@@ -262,6 +262,36 @@ struct VERA_SPRITE {
     // - bits 0-3 Palette offset (if 4bpp Color index 1-15 is modified by adding 16 x palette offset)
     char CTRL2;
 };
+
 // xBPP sprite modes
 const unsigned int VERA_SPRITE_4BPP = 0x0000;
 const unsigned int VERA_SPRITE_8BPP = 0x8000;
+
+// Sprite flip
+const unsigned byte VERA_SPRITE_HFLIP = 0x01;
+const unsigned byte VERA_SPRITE_VFLIP = 0x02;
+
+// Sprite ZDepth
+const unsigned byte VERA_SPRITE_ZDEPTH_DISABLED = 0x00;
+const unsigned byte VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0 = 0x04;
+const unsigned byte VERA_SPRITE_ZDEPTH_BETWEEN_LAYER0_AND_LAYER1 = 0x08;
+const unsigned byte VERA_SPRITE_ZDEPTH_IN_FRONT = 0x0B;
+const unsigned byte VERA_SPRITE_ZDEPTH_MASK = 0x0B;
+
+// Sprite width
+const unsigned byte VERA_SPRITE_WIDTH_8    = 0x00;
+const unsigned byte VERA_SPRITE_WIDTH_16   = 0x10;
+const unsigned byte VERA_SPRITE_WIDTH_32   = 0x20;
+const unsigned byte VERA_SPRITE_WIDTH_64   = 0x30;
+const unsigned byte VERA_SPRITE_WIDTH_MASK = 0x30;
+
+// Sprite height
+const unsigned byte VERA_SPRITE_HEIGHT_8    = 0x00;
+const unsigned byte VERA_SPRITE_HEIGHT_16   = 0x40;
+const unsigned byte VERA_SPRITE_HEIGHT_32   = 0x80;
+const unsigned byte VERA_SPRITE_HEIGHT_64   = 0xC0;
+const unsigned byte VERA_SPRITE_HEIGHT_MASK = 0xC0;
+
+// Set the layer with which the conio will interact.
+// - layer: value of 0 or 1.
+void screenlayer(unsigned byte layer);

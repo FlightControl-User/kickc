@@ -326,3 +326,25 @@ void vera_layer_mode_text(byte layer, dword mapbase_address, dword tilebase_addr
 // - color_mode: The color mode, which can be 16 or 256.
 void vera_layer_mode_bitmap(byte layer, dword bitmap_address, word mapwidth, word color_depth );
 
+inline void vera_sprite_address(byte sprite, word address);
+inline void vera_sprite_xy(byte sprite, word x, word y);
+inline void vera_sprite_4bpp(byte sprite, byte bpp);
+inline void vera_sprite_8bpp(byte sprite);
+inline void vera_sprite_HFlip_on(byte sprite);
+inline void vera_sprite_HFlip_off(byte sprite);
+inline void vera_sprite_VFlip_on(byte sprite);
+inline void vera_sprite_VFlip_off(byte sprite);
+inline void vera_sprite_zdepth_disable(byte sprite);
+inline void vera_sprite_zdepth_between_background_and_layer0(byte sprite);
+inline void vera_sprite_zdepth_between_layer0_and_layer1(byte sprite);
+inline void vera_sprite_zdepth_in_front(byte sprite);
+inline void vera_sprite_width_8(byte sprite);
+inline void vera_sprite_width_16(byte sprite);
+inline void vera_sprite_width_32(byte sprite);
+inline void vera_sprite_width_64(byte sprite);
+inline void vera_sprite_height_8(byte sprite);
+inline void vera_sprite_height_16(byte sprite);
+inline void vera_sprite_height_32(byte sprite);
+inline void vera_sprite_height_64(byte sprite);
+void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr);
+inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE sprite_attr);

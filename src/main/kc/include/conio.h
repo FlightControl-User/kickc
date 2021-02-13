@@ -64,6 +64,3 @@ unsigned char cursor(unsigned char onoff);
 // The function returns the old scroll setting.
 unsigned char scroll(unsigned char onoff);
 
-// Set the layer with which the conio will interact.
-// - layer: value of 0 or 1.
-void screenlayer(unsigned byte layer);

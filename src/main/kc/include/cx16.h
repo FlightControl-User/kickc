@@ -46,55 +46,22 @@ char * const DEFAULT_SCREEN = 0x0000;
 // VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = 0;
 
+void cx16_ram_bank(char bank);
+char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, dword address);
 
-// Load a file to memory
-// Returns a status:
-// - 0xff: Success
-// - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-char LoadFileBanked( char device, char* filename, dword address);
-
-// Put a single byte into VRAM.
-// Uses VERA DATA0
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vaddr: The address in VRAM
-// - data: The data to put into VRAM
 void vpoke(char vbank, char* vaddr, char data);
 
-// Read a single byte from VRAM.
-// Uses VERA DATA0
-// - bank: Which 64K VRAM bank to put data into (0/1)
-// - addr: The address in VRAM
-// - returns: The data to put into VRAM
 char vpeek(char vbank, char* vaddr);
 
-// Copy block of memory (from RAM to VRAM)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vdest: The destination address in VRAM
-// - src: The source address in RAM
-// - num: The number of bytes to copy
 void memcpy_to_vram(char vbank, void* vdest, void* src, unsigned int num );
 
 void memcpy_vram_address(dword vdest, byte* src, unsigned int num );
 
-// Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vdest: dword of the destination address in VRAM
-// - src: dword of source banked address in RAM. This address is a linair project of the banked memory of 512K to 2048K.
-// - num: dword of the number of bytes to copy
 void bnkcpy_vram_address(dword vdest, dword src, dword num );
 
-// Copy block of memory (from VRAM to VRAM)
-// Copies the values from the location pointed by src to the location pointed by dest.
-// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - src_bank:  64K VRAM bank number to copy from (0/1).
-// - src: pointer to the location to copy from. Note that the address is a 16 bit value!
-// - src_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - dest_bank:  64K VRAM bank number to copy to (0/1).
-// - dest: pointer to the location to copy to. Note that the address is a 16 bit value!
-// - dest_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - num: The number of bytes to copy
 void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_bank, void *src, char src_increment, unsigned int num );
+
+void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num );
 
 void memset_vram_address(dword vdest_address, byte data, dword num);
 

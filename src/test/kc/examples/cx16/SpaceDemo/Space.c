@@ -64,13 +64,13 @@ export char SPRITE_PIXELS[] = kickasm(resource "Ship_1/ship_1_360_1.png") {{
                 .var rgb = pic.getPixel(x,y);
                 .var idx1 = palette.get(rgb)
                 .if(idx1==null) {
-                    .printnow "unknown rgb value!"
+                    .error "unknown rgb value!"
                 }
                 // Find palette index (add if not known)
                 .eval rgb = pic.getPixel(x+1,y);
                 .var idx2 = palette.get(rgb)
                 .if(idx2==null) {
-                    .printnow "unknown rgb value!"
+                    .error "unknown rgb value!"
                 }
                 .byte idx1*16+idx2;
             }

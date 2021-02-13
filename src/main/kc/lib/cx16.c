@@ -3,24 +3,52 @@
 // https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
 
 #include <cx16.h>
-#include <cx16-kernal.h>
+#include <kernal.h>
 
-#define POKE(addr,val)     (*(unsigned char*) (addr) = (val))
+// Configure the bank of a banked ram.
+void cx16_ram_bank(char bank) {
+    VIA1->PORT_A = bank;  
+}
 
-// Load a file to memory
+// Load a file to cx16 banked RAM at address A000-BFFF.
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-char LoadFileBanked( char device, char* filename, dword address) {
-    setnam(filename);
-    setlfs(device);
+char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, dword address) {
+    byte status = 0;
+    char ch = 0;
     byte bank = (byte)(((((word)<(>address)<<8)|>(<address))>>5)+((word)<(>address)<<3));
     byte* addr = ((<address)&0x1FFF); // stip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
-    POKE(0x9f61, (byte)bank); // select the bank
-    return load(addr, 0);
-}
+    
+    cx16_ram_bank(bank);
 
+    cbm_k_setnam(filename);
+    cbm_k_setlfs(channel, device, secondary);
+    status = cbm_k_open();
+    if(status!=$FF) return status;
+    status = cbm_k_chkin(channel);
+    if(status!=$FF) return status;
+    ch = cbm_k_chrin();
+    status = cbm_k_readst();
+    while (!status) {
+        if(addr == 0xC000) {
+            bank++;
+            //printf(", %u", (word)bank);
+            cx16_ram_bank(bank); // select the bank
+            addr = 0xA000;
+        }
+        *addr = ch;
+        addr++;
+        ch = cbm_k_chrin();
+        status = cbm_k_readst();
+    }
+    status = cbm_k_close(channel);
+    cbm_k_clrchn();
+
+    cx16_ram_bank(1);
+    return status;
+}
 
 // Put a single byte into VRAM.
 // Uses VERA DATA0
@@ -91,6 +119,26 @@ void memcpy_vram_address(dword vdest, byte* src, unsigned int num ) {
         *VERA_DATA0 = *src++;
 }
 
+// Get block of memory (from VRAM to RAM)
+// Gets the values from VRAM into RAM.
+// - vbank: Which 64K VRAM bank to get data from (0/1)
+// - vsrc: The source address in VRAM
+// - dest: The destination address in RAM
+// - num: The number of bytes to copy
+void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num ) {
+    // Select DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    // Set address
+    *VERA_ADDRX_L = <vsrc;
+    *VERA_ADDRX_M = >vsrc;
+    *VERA_ADDRX_H = VERA_INC_1 | vbank;
+    // Get the data
+    char *end = (char*)dest+num;
+    for(char *s = dest; s!=end; s++)
+        *s = *VERA_DATA0;
+}
+
+
 // Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
 // - vdest: dword of the destination address in VRAM
@@ -110,13 +158,13 @@ void bnkcpy_vram_address(dword vdest, dword src, dword num ) {
 
     byte bank = (byte)(((((word)<(>beg)<<8)|>(<beg))>>5)+((word)<(>beg)<<3));
 
-    byte* addr = ((<beg)&0x1FFF); // stip off the top 3 bits, which are representing the bank of the word!
+    byte* addr = ((<beg)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
-
-    POKE(0x9f61, (byte)bank); // select the bank
+    //printf("bank = %u\n", (word)bank);
+    cx16_ram_bank(bank); // select the bank
     for(dword pos=beg; pos<end; pos++) {
         if(addr == 0xC000) {
-            POKE(0x9f61, (byte)++bank); // select the bank
+            cx16_ram_bank(++bank); // select the bank
             addr = 0xA000;
         }
         *VERA_DATA0 = *addr;

@@ -1,0 +1,31 @@
+parsing
+flex pass 1
+   tile small: rgb = 263172, i = 0
+   tile small: rgb = 1582112, i = 1
+   tile small: rgb = 4869202, i = 2
+   tile small: rgb = 4867129, i = 3
+   tile small: rgb = 5397850, i = 4
+   tile small: rgb = 3752001, i = 5
+   tile small: rgb = 9739659, i = 6
+   tile small: rgb = 8092002, i = 7
+   tile small: rgb = 12959396, i = 8
+   tile small: rgb = 14597738, i = 9
+   tile small: rgb = 16186102, i = 10
+   tile small: rgb = 5927274, i = 11
+   tile small: rgb = 13483668, i = 12
+   tile small: rgb = 13490901, i = 13
+   tile small: rgb = 11846324, i = 14
+   tile small: rgb = 11319980, i = 15
+   small count = 2048
+   count = 8192
+flex pass 2
+  __b1:
+    lda.z r
+    cmp #$2a
+    bcc __b4
+        ^
+
+Error: relative address is illegal (jump distance is too far).
+at line 697, column 9 in Space.asm
+
+

@@ -1,14 +1,11 @@
-// Kernal SETNAM function
-// SETNAM. Set file name parameters.
-void setnam(char* filename);
 
 
-// SETLFS. Set file parameters.
-void setlfs(char device);
-
-
-// LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
-// - verify: 0 = Load, 1-255 = Verify
-//
-// Returns a status, 0xff: Success other: Kernal Error Code
-char load(char* address, char verify);
+void cbm_k_setlfs(char channel, char device, char secondary);
+void cbm_k_setnam(char* filename);
+char cbm_k_open();
+char cbm_k_close(char channel);
+char cbm_k_chkin(char channel);
+void cbm_k_clrchn();
+char cbm_k_chrin();
+char cbm_k_readst();
+char cbm_k_load(char* address, char verify);

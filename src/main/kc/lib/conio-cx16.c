@@ -253,7 +253,7 @@ void clearline() {
 }
 
 // Insert a new line, and scroll the lower part of the screen down.
-void insertdown() {
+void insertdown(byte rows) {
     unsigned byte cy = CONIO_HEIGHT - conio_cursor_y[conio_screen_layer];
     cy -= 1;
     unsigned byte width = CONIO_WIDTH * 2;
