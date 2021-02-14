@@ -457,3 +457,14 @@ char cbm_k_load(char* address, char verify) {
     }
     return status;
 }
+
+// GETIN. Read a byte from the input channel
+// return: next byte in buffer or 0 if buffer is empty.
+char getin() {
+    char ch;
+    asm {
+        jsr $ffe4
+        sta ch
+    }
+    return ch;
+}

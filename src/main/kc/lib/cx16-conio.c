@@ -4,7 +4,7 @@
 
 #include <conio.h>
 #include <cx16.h>
-#include <veralib.h>
+#include <cx16-veralib.h>
 
 // The text screen base address, which is a 16:0 bit value in VERA VRAM.
 // That is 128KB addressable space, thus 17 bits in total.

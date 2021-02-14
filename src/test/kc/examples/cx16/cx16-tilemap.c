@@ -8,8 +8,9 @@
 // The map base is address 0x00000 in VERA VRAM, the tile map is address 0x0F800.
 
 #pragma target(cx16)
+#include <cx16.h>
 #include <conio.h>
-#include <veralib.h>
+#include <cx16-veralib.h>
 #include <stdio.h>
 #include <6502.h>
 

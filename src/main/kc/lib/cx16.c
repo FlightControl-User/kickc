@@ -141,10 +141,11 @@ void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num ) {
 
 // Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vdest: dword of the destination address in VRAM
-// - src: dword of source banked address in RAM. This address is a linair project of the banked memory of 512K to 2048K.
+// - vdest: absolute address in VRAM
+// - src: absolute address in the banked RAM  of the CX16.
 // - num: dword of the number of bytes to copy
-void bnkcpy_vram_address(dword vdest, dword src, dword num ) {
+// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks.
+void memcpy_bank_to_vram(unsigned long vdest, unsigned long src, unsigned long num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
@@ -153,8 +154,8 @@ void bnkcpy_vram_address(dword vdest, dword src, dword num ) {
     *VERA_ADDRX_H = <(>vdest);
     *VERA_ADDRX_H |= VERA_INC_1;
 
-    dword beg = src;
-    dword end = src+num; 
+    unsigned long beg = src;
+    unsigned long end = src+num;
 
     byte bank = (byte)(((((word)<(>beg)<<8)|>(<beg))>>5)+((word)<(>beg)<<3));
 
@@ -177,8 +178,8 @@ void bnkcpy_vram_address(dword vdest, dword src, dword num ) {
 // - vbank: Which 64K VRAM bank to put data into (0/1)
 // - vdest: The destination address in VRAM
 // - data: The value to set the vram with.
-// - num: The number of bytes to copy
-void memset_vram(char vbank, void* vdest, byte data, word num ) {
+// - num: The number of bytes to set
+void memset_vram(char vbank, void* vdest, char data, unsigned long num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
@@ -186,39 +187,25 @@ void memset_vram(char vbank, void* vdest, byte data, word num ) {
     *VERA_ADDRX_M = >vdest;
     *VERA_ADDRX_H = VERA_INC_1 | vbank;
     // Transfer the data
-    for(word i = 0; i<num; i++)
+    for(unsigned long i = 0; i<num; i++)
         *VERA_DATA0 = data;
 }
 
-// Set block of dword memory to a value in VRAM.
-// Sets num bytes to a value to the memory block pointed to by destination in VRAM.
+// Set block of memory in VRAM to a word value .
+// Sets num words  to a value to the memory block pointed to by destination in VRAM.
 // - vbank: Which 64K VRAM bank to put data into (0/1)
 // - vdest: The destination address in VRAM
 // - data: The value to set the vram with.
-// - num: The number of bytes to copy
-void memset_vram_address(dword vdest_address, byte data, dword num) {
+// - num: The number of bytes to set
+void memset_vram_word(char vbank, void* vdest, unsigned int data, unsigned long num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vdest_address);
-    *VERA_ADDRX_M = >(<vdest_address);
-    *VERA_ADDRX_H = <(>vdest_address);
-    *VERA_ADDRX_H |= VERA_INC_1;
+    *VERA_ADDRX_L = <vdest;
+    *VERA_ADDRX_M = >vdest;
+    *VERA_ADDRX_H = VERA_INC_1 | vbank;
     // Transfer the data
-    for(dword i = 0; i<num; i++)
-        *VERA_DATA0 = data;
-}
-
-void memset_vram_word(dword vdest_address, word data, dword num) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<vdest_address);
-    *VERA_ADDRX_M = >(<vdest_address);
-    *VERA_ADDRX_H = <(>vdest_address);
-    *VERA_ADDRX_H |= VERA_INC_1;
-    // Transfer the data
-    for(dword i = 0; i<num; i++) {
+    for(unsigned long i = 0; i<num; i++) {
         *VERA_DATA0 = <data;
         *VERA_DATA0 = >data;
     }
@@ -255,3 +242,18 @@ void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_ba
         }
 }
 
+// Load a file into one of the 256 8KB RAM banks.
+// - device: The device to load from
+// - filename: The file name
+// - address: The absolute address in banked memory to load the file too
+// - returns: 0xff: Success, other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+// Note: This function only works if the entire file fits within the selected bank. The function cannot load to multiple banks.
+char load_to_bank( char device, char* filename, dword address) {
+    setnam(filename);
+    setlfs(device);
+    char bank = (byte)(((((word)<(>address)<<8)|>(<address))>>5)+((word)<(>address)<<3));
+    char* addr = ((<address)&0x1FFF); // stip off the top 3 bits, which are representing the bank of the word!
+    addr += 0xA000;
+    VIA1->PORT_A = (char)bank; // select the bank
+    return load(addr, 0);
+}
