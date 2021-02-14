@@ -701,9 +701,8 @@ inline void vera_sprite_address(byte sprite, dword address) {
     *VERA_ADDRX_L = <sprite_offset;
     *VERA_ADDRX_M = >sprite_offset;
     *VERA_ADDRX_H = VERA_INC_1 | <(>VERA_SPRITE_ATTR);
-    address = address >> 5;
-    *VERA_DATA0 = <(<address);
-    *VERA_DATA0 = >(<address);
+    *VERA_DATA0 = <((<address)>>5);
+    *VERA_DATA0 = ((>(<address))>>5)|((<(>address))<<3);
 }
 
 inline void vera_sprite_xy(byte sprite, word x, word y) {
@@ -906,7 +905,7 @@ inline void vera_sprite_on() {
 
 inline void vera_sprite_off() {
     *VERA_CTRL &= ~VERA_DCSEL;
-    *VERA_DC_VIDEO &= ~VERA_SPRITES_ENABLE;
+    *VERA_DC_VIDEO &= VERA_SPRITES_ENABLE;
 }
 
 // --- TILE FUNCTIONS ---

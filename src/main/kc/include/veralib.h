@@ -7,9 +7,9 @@
 
 // --- VERA function encapsulation ---
 
-__ma word  vera_mapbase_offset[2] = {0,0};
-__ma byte  vera_mapbase_bank[2] = {0,0};
-__ma dword vera_mapbase_address[2] = {0,0};
+word  vera_mapbase_offset[2] = {0,0};
+byte  vera_mapbase_bank[2] = {0,0};
+dword vera_mapbase_address[2] = {0,0};
 
 word  vera_tilebase_offset[2] = {0,0};
 byte  vera_tilebase_bank[2] = {0,0};
