@@ -161,11 +161,11 @@ void memcpy_bank_to_vram(unsigned long vdest, unsigned long src, unsigned long n
 
     byte* addr = ((<beg)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
-    //printf("bank = %u\n", (word)bank);
     cx16_ram_bank(bank); // select the bank
     for(dword pos=beg; pos<end; pos++) {
         if(addr == 0xC000) {
-            cx16_ram_bank(++bank); // select the bank
+            bank++;
+            cx16_ram_bank(bank); // select the bank
             addr = 0xA000;
         }
         *VERA_DATA0 = *addr;
@@ -179,7 +179,7 @@ void memcpy_bank_to_vram(unsigned long vdest, unsigned long src, unsigned long n
 // - vdest: The destination address in VRAM
 // - data: The value to set the vram with.
 // - num: The number of bytes to set
-void memset_vram(char vbank, void* vdest, char data, unsigned long num ) {
+void memset_vram_address(char vbank, void* vdest, char data, unsigned long num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
@@ -197,7 +197,7 @@ void memset_vram(char vbank, void* vdest, char data, unsigned long num ) {
 // - vdest: The destination address in VRAM
 // - data: The value to set the vram with.
 // - num: The number of bytes to set
-void memset_vram_word(char vbank, void* vdest, unsigned int data, unsigned long num ) {
+void memset_vram(char vbank, void* vdest, unsigned int data, unsigned long num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
@@ -240,20 +240,4 @@ void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_ba
     for(unsigned int i=0; i<num; i++) {
         *VERA_DATA1 = *VERA_DATA0;
         }
-}
-
-// Load a file into one of the 256 8KB RAM banks.
-// - device: The device to load from
-// - filename: The file name
-// - address: The absolute address in banked memory to load the file too
-// - returns: 0xff: Success, other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-// Note: This function only works if the entire file fits within the selected bank. The function cannot load to multiple banks.
-char load_to_bank( char device, char* filename, dword address) {
-    setnam(filename);
-    setlfs(device);
-    char bank = (byte)(((((word)<(>address)<<8)|>(<address))>>5)+((word)<(>address)<<3));
-    char* addr = ((<address)&0x1FFF); // stip off the top 3 bits, which are representing the bank of the word!
-    addr += 0xA000;
-    VIA1->PORT_A = (char)bank; // select the bank
-    return load(addr, 0);
 }

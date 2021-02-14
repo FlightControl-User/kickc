@@ -54,13 +54,13 @@ void memcpy_to_vram(char vbank, void* vdest, void* src, unsigned int num );
 
 void memcpy_vram_address(dword vdest, byte* src, unsigned int num );
 
-void bnkcpy_vram_address(dword vdest, dword src, dword num );
+void memcpy_bank_to_vram(unsigned long vdest, unsigned long src, unsigned long num );
 
 void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_bank, void *src, char src_increment, unsigned int num );
 
 void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num );
 
-void memset_vram_address(dword vdest_address, byte data, dword num);
+void memset_vram_address(char vbank, void* vdest, char data, unsigned long num );
 
 // Set block of memory in VRAM to a word value .
 // Sets num words  to a value to the memory block pointed to by destination in VRAM.
@@ -68,12 +68,4 @@ void memset_vram_address(dword vdest_address, byte data, dword num);
 // - vdest: The destination address in VRAM
 // - data: The value to set the vram with.
 // - num: The number of bytes to set
-void memset_vram_word(char vbank, void* vdest, unsigned int data, unsigned long num );
-
-// Load a file into one of the 256 8KB RAM banks.
-// - device: The device to load from
-// - filename: The file name
-// - address: The absolute address in banked memory to load the file too
-// - returns: 0xff: Success, other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-// Note: This function only works if the entire file fits within the selected bank. The function cannot load to multiple banks.
-char load_to_bank( char device, char* filename, unsigned long address);
+void memset_vram(char vbank, void* vdest, unsigned int data, unsigned long num );
