@@ -695,15 +695,15 @@ void vera_layer_mode_bitmap(byte layer, dword bitmap_address, word mapwidth, wor
 
 
 // --- SPRITE FUNCTIONS ---
-inline void vera_sprite_address(byte sprite, word address) {
+inline void vera_sprite_address(byte sprite, dword address) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset;
     *VERA_ADDRX_M = >sprite_offset;
-    *VERA_ADDRX_H = VERA_INC_1 | 1;
+    *VERA_ADDRX_H = VERA_INC_1 | <(>VERA_SPRITE_ATTR);
     address = address >> 5;
-    *VERA_DATA0 = <address;
-    *VERA_DATA0 = >address;
+    *VERA_DATA0 = <(<address);
+    *VERA_DATA0 = >(<address);
 }
 
 inline void vera_sprite_xy(byte sprite, word x, word y) {
@@ -711,19 +711,19 @@ inline void vera_sprite_xy(byte sprite, word x, word y) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+2;
     *VERA_ADDRX_M = >sprite_offset+2;
-    *VERA_ADDRX_H = VERA_INC_1 | 1;
+    *VERA_ADDRX_H = VERA_INC_1 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = <x;
     *VERA_DATA0 = >x;
     *VERA_DATA0 = <y;
     *VERA_DATA0 = >y;
 }
 
-inline void vera_sprite_4bpp(byte sprite, byte bpp) {
+inline void vera_sprite_4bpp(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+1;
     *VERA_ADDRX_M = >sprite_offset+1;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~>VERA_SPRITE_8BPP;
 }
 
@@ -732,7 +732,7 @@ inline void vera_sprite_8bpp(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+1;
     *VERA_ADDRX_M = >sprite_offset+1;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 | >VERA_SPRITE_8BPP;
 }
 
@@ -741,7 +741,7 @@ inline void vera_sprite_HFlip_on(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 | VERA_SPRITE_HFLIP;
 }
 
@@ -750,7 +750,7 @@ inline void vera_sprite_HFlip_off(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HFLIP;
 }
 
@@ -759,7 +759,7 @@ inline void vera_sprite_VFlip_on(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 | VERA_SPRITE_VFLIP;
 }
 
@@ -768,7 +768,7 @@ inline void vera_sprite_VFlip_off(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_VFLIP;
 }
 
@@ -777,7 +777,7 @@ inline void vera_sprite_zdepth_disable(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK;
 }
 
@@ -786,7 +786,7 @@ inline void vera_sprite_zdepth_between_background_and_layer0(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0;
 }
 
@@ -795,7 +795,7 @@ inline void vera_sprite_zdepth_between_layer0_and_layer1(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_BETWEEN_LAYER0_AND_LAYER1;
 }
 
@@ -804,7 +804,7 @@ inline void vera_sprite_zdepth_in_front(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_IN_FRONT;
 }
 
@@ -813,7 +813,7 @@ inline void vera_sprite_width_8(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_8;
 }
 
@@ -822,7 +822,7 @@ inline void vera_sprite_width_16(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_16;
 }
 
@@ -831,7 +831,7 @@ inline void vera_sprite_width_32(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_32;
 }
 
@@ -840,7 +840,7 @@ inline void vera_sprite_width_64(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_64;
 }
 
@@ -849,7 +849,7 @@ inline void vera_sprite_height_8(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_8;
 }
 
@@ -858,7 +858,7 @@ inline void vera_sprite_height_16(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_16;
 }
 
@@ -867,7 +867,7 @@ inline void vera_sprite_height_32(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_32;
 }
 
@@ -876,11 +876,20 @@ inline void vera_sprite_height_64(byte sprite) {
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+7;
     *VERA_ADDRX_M = >sprite_offset+7;
-    *VERA_ADDRX_H = VERA_INC_0 | 1;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_64;
 }
 
-void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr) {
+inline void vera_sprite_palette_offset(byte sprite, byte palette_offset) {
+    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = <sprite_offset+7;
+    *VERA_ADDRX_M = >sprite_offset+7;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
+    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_PALETTE_OFFSET_MASK | palette_offset;
+}
+
+inline void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     memcpy_to_vram(1, sprite_offset, &sprite_attr, sizeof(sprite_attr));
 }
@@ -888,6 +897,16 @@ void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr) {
 inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     memget_from_vram(1, sprite_offset, &sprite_attr, sizeof(sprite_attr));
+}
+
+inline void vera_sprite_on() {
+    *VERA_CTRL &= ~VERA_DCSEL;
+    *VERA_DC_VIDEO |= VERA_SPRITES_ENABLE;
+}
+
+inline void vera_sprite_off() {
+    *VERA_CTRL &= ~VERA_DCSEL;
+    *VERA_DC_VIDEO &= ~VERA_SPRITES_ENABLE;
 }
 
 // --- TILE FUNCTIONS ---
