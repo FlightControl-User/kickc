@@ -19,13 +19,13 @@
             "cStandard": "c17",
             "cppStandard": "c++17",
             "intelliSenseMode": "windows-clang-x86",
-            "forcedInclude": [
-            ]
+            "forcedInclude": []
         },
         {
             "name": "build",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/src/main/kc/include"
             ],
             "defines": [
                 "_DEBUG",

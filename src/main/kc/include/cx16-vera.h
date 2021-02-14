@@ -275,8 +275,8 @@ const unsigned byte VERA_SPRITE_VFLIP = 0x02;
 const unsigned byte VERA_SPRITE_ZDEPTH_DISABLED = 0x00;
 const unsigned byte VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0 = 0x04;
 const unsigned byte VERA_SPRITE_ZDEPTH_BETWEEN_LAYER0_AND_LAYER1 = 0x08;
-const unsigned byte VERA_SPRITE_ZDEPTH_IN_FRONT = 0x0B;
-const unsigned byte VERA_SPRITE_ZDEPTH_MASK = 0x0B;
+const unsigned byte VERA_SPRITE_ZDEPTH_IN_FRONT = 0x0C;
+const unsigned byte VERA_SPRITE_ZDEPTH_MASK = 0x0C;
 
 // Sprite width
 const unsigned byte VERA_SPRITE_WIDTH_8    = 0x00;
@@ -292,6 +292,4 @@ const unsigned byte VERA_SPRITE_HEIGHT_32   = 0x80;
 const unsigned byte VERA_SPRITE_HEIGHT_64   = 0xC0;
 const unsigned byte VERA_SPRITE_HEIGHT_MASK = 0xC0;
 
-// Set the layer with which the conio will interact.
-// - layer: value of 0 or 1.
-void screenlayer(unsigned byte layer);
+const unsigned byte VERA_SPRITE_PALETTE_OFFSET_MASK = 0x0F;

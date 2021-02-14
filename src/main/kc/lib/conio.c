@@ -18,7 +18,7 @@
 #elif defined(__ATARIXL__)
 #include "conio-atarixl.c"
 #elif defined(__CX16__)
-#include "conio-cx16.c"
+#include "cx16-conio.c"
 #else
 #error "Target platform does not support conio.h"
 #endif
