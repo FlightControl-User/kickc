@@ -1,8 +1,9 @@
-*/*.mon
-*/*.vs
-*/*.brk
-*/*.prg
-*/*.sym
+*.mon
+*.vs
+*.brk
+*.prg
+*.sym
+*.klog
 */.tmpdirs
 */bin/
 */workspace.xml
@@ -11,3 +12,5 @@ target/
 **/.DS_Store
 .project
 .tmpdirs
+*.dbg
+*.asm

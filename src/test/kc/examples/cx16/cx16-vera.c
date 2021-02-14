@@ -10,6 +10,8 @@
 #include <stdlib.h>
 #include <division.h>
 
+#pragma zp_reserve(0x01, 0x02, 0x80..0xA8)
+
 void main() {
 
     do {
@@ -22,7 +24,7 @@ void main() {
         bgcolor(BLUE);
         clrscr();
 
-        printf( "\n *** vera demo ***\n\n" );
+        printf( "\n *** vera modes demo - v1.0.1 ***\n\n" );
         printf( "1. bitmap - 320x240 - 1 bpp.\n");
         printf( "2. bitmap - 640x480 - 1 bpp.\n");
         printf( "3. bitmap - 320x240 - 2 bpp.\n");
