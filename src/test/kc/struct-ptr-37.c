@@ -14,7 +14,7 @@ void print_list(struct List *head) {
     struct List *node = head;
     while(node) {
         printf("name = %d ", node->number);
-        asm{.byte $db}
+        //asm{.byte $db}
         if(node->next==0x0) {
             printf("this is the last node\n");
         }
