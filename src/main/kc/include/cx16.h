@@ -43,23 +43,17 @@ char * const DEFAULT_SCREEN = 0x0000;
 // VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = 0;
 
-void cx16_ram_bank(char bank);
+char cx16_ram_bank(char bank);
+char cx16_rom_bank(char bank);
 char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, dword address);
 
 void vpoke(char vbank, char* vaddr, char data);
-
 char vpeek(char vbank, char* vaddr);
 
 void memcpy_to_vram(char vbank, void* vdest, void* src, unsigned int num );
-
 void memcpy_vram_address(dword vdest, byte* src, unsigned int num );
-
-void memcpy_bank_to_vram(unsigned long vdest, unsigned long src, unsigned long num );
-
 void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_bank, void *src, char src_increment, unsigned int num );
-
 void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num );
-
 void memset_vram_address(char vbank, void* vdest, char data, unsigned long num );
 
 // Set block of memory in VRAM to a word value .

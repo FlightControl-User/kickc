@@ -5,9 +5,18 @@
 #include <cx16.h>
 #include <kernal.h>
 
-// Configure the bank of a banked ram.
-void cx16_ram_bank(char bank) {
-    VIA1->PORT_A = bank;  
+// Configure the bank of a banked ram on the X16.
+char cx16_ram_bank(char bank) {
+    char current_bank = VIA1->PORT_A;
+    VIA1->PORT_A = bank;
+    return current_bank;  
+}
+
+// Configure the bank of a banked rom on the X16.
+char cx16_rom_bank(char bank) {
+    char current_bank = VIA1->PORT_B;
+    VIA1->PORT_B = bank;  
+    return current_bank;  
 }
 
 // Load a file to cx16 banked RAM at address A000-BFFF.
@@ -139,39 +148,6 @@ void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num ) {
 }
 
 
-// Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vdest: absolute address in VRAM
-// - src: absolute address in the banked RAM  of the CX16.
-// - num: dword of the number of bytes to copy
-// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks.
-void memcpy_bank_to_vram(unsigned long vdest, unsigned long src, unsigned long num ) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
-    *VERA_ADDRX_H |= VERA_INC_1;
-
-    unsigned long beg = src;
-    unsigned long end = src+num;
-
-    byte bank = (byte)(((((word)<(>beg)<<8)|>(<beg))>>5)+((word)<(>beg)<<3));
-
-    byte* addr = ((<beg)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
-    addr += 0xA000;
-    cx16_ram_bank(bank); // select the bank
-    for(dword pos=beg; pos<end; pos++) {
-        if(addr == 0xC000) {
-            bank++;
-            cx16_ram_bank(bank); // select the bank
-            addr = 0xA000;
-        }
-        *VERA_DATA0 = *addr;
-        addr++;
-    }
-}
 
 // Set block of memory to a value in VRAM.
 // Sets num bytes to a value to the memory block pointed to by destination in VRAM.

@@ -128,3 +128,4 @@ inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE sprite_at
 inline void vera_sprite_palette_offset(byte sprite, byte palette_offset);
 inline void vera_sprite_on();
 inline void vera_sprite_off();
+

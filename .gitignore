@@ -13,4 +13,4 @@ target/
 .project
 .tmpdirs
 *.dbg
-*.asm
+src/test/**/*.asm
