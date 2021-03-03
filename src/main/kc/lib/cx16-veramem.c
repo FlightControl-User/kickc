@@ -19,6 +19,11 @@ dword vera_heap_segment_init( byte segmentid, dword base, dword size ) {
     segment->next_address = base;
     segment->head_block = 0x0000;
     segment->tail_block = 0x0000;
+    return segment->base_address;
+}
+
+dword vera_heap_segment_ceiling(byte segmentid) {
+    struct vera_heap_segment *segment = &vera_heap_segments[segmentid];
     return segment->ceil_address;
 }
 
@@ -91,6 +96,17 @@ struct vera_heap *vera_heap_block_free_find(struct vera_heap_segment *segment, d
     return 0x0000;
 }
 
+struct vera_heap *vera_heap_block_find(struct vera_heap_segment *segment, struct vera_heap *block) {
+    struct vera_heap *node = segment->head_block;
+    while(node) {
+        if(node==block) {
+            return node;
+        }
+        node = node->next;
+    }
+    return 0x0000;
+}
+
 dword vera_heap_malloc(byte segmentid, word size) {
 
 	dword address;
@@ -129,9 +145,9 @@ dword vera_heap_malloc(byte segmentid, word size) {
 		return 0;
 	}
 
-    struct vera_heap *head_block = segment->head_block;
+    //struct vera_heap *head_block = segment->head_block;
     // If the first block ever, en setup the head and start from A000.
-	if (head_block==0x0000) {
+	if (segment->head_block==0x0000) {
         segment->head_block = 0xA000;
         segment->tail_block = 0xA000;
         block = 0xA000;
@@ -139,8 +155,7 @@ dword vera_heap_malloc(byte segmentid, word size) {
         block->prev = 0x0000;
     } else {
         // Increase the heap size (increase vera_heap_tail_block).
-        block = segment->tail_block; // TODO: fragment
-        block += sizeof(struct vera_heap); // TODO: fragment
+        block = segment->tail_block + sizeof(struct vera_heap);
         struct vera_heap *tail_block = segment->tail_block; //TODO: error or fragment
         block->prev = tail_block;
         tail_block->next = block;
@@ -156,63 +171,29 @@ dword vera_heap_malloc(byte segmentid, word size) {
 	return address;
 }
 
-// mem copy
+dword vera_heap_free(byte segmentid, struct vera_heap *block) {
 
-// Copy block of memory (from VRAM to VRAM)
-// Copies the values from the location pointed by src to the location pointed by dest.
-// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - vdest: pointer to the location to copy to. Note that the address is a dword value!
-// - vsrc: pointer to the location to copy from. Note that the address is a dword value!
-// - num: The number of bytes to copy
-void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
+	dword address;
+    struct vera_heap_segment *segment = &(vera_heap_segments[segmentid]);
 
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<vsrc);
-    *VERA_ADDRX_M = >(<vsrc);
-    *VERA_ADDRX_H = VERA_INC_1 | <(>vsrc);
+    // Configure the correct bank to access the heap.
+    byte cx16_ram_bank_current = cx16_ram_bank(vera_heap_ram_bank);
 
-    // Select DATA1
-    *VERA_CTRL |= VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = VERA_INC_1 | <(>vdest);
+    cx16_ram_bank(cx16_ram_bank_current);
 
-    // Transfer the data
-    for(dword i=0; i<num; i++) {
-        *VERA_DATA1 = *VERA_DATA0;
-        }
-}
+    // Search if block of vram memory in vera exists on the heap, if not exit with error.
+	if (!vera_heap_block_find(segment, block)) {
+        cx16_ram_bank(cx16_ram_bank_current);
+		return 0x0000;
+	}
 
-// Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vdest: absolute address in VERA VRAM
-// - bsrc: absolute address in the banked RAM of the CX16
-// - num: dword of the number of bytes to copy
-// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks.
-void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num ) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
-    *VERA_ADDRX_H |= VERA_INC_1;
-
-    byte bank = (byte)(((((word)<(>bsrc)<<8)|>(<bsrc))>>5)+((word)<(>bsrc)<<3));
-
-    byte* addr = ((<bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
-    addr += 0xA000;
-    cx16_ram_bank(bank); // select the bank
-    for(dword i=0; i<num; i++) {
-        if(addr == 0xC000) {
-            bank++;
-            cx16_ram_bank(bank); // select the bank
-            addr = 0xA000;
-        }
-        *VERA_DATA0 = *addr;
-        addr++;
+    // Check if the block is not already empty, if it is, exit with error.
+    if(vera_heap_block_is_empty(block)) {
+        cx16_ram_bank(cx16_ram_bank_current);
+        return 0x0000;
     }
+
+    vera_heap_block_empty_set(block, 0);
+
+    return 0x1;
 }

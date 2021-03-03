@@ -8,8 +8,6 @@ struct List {
     struct List *next;
 };
 
-__mem struct List *base = 0x8000; // We use this memory to allocated the blocks.
-
 void print_list(struct List *head) {
     struct List *node = head;
     while(node) {
@@ -60,6 +58,11 @@ void main() {
     new->next = 0x0;
     node->next = new;
 
+    struct List *nodetest = node;
+
+    if(node->next==nodetest->next) {
+        printf("this assignment was done properly\n");
+    }
 
     // this works ... 
     // (check the next statement, which results in error by commenting the below and uncomment the statement in error...)

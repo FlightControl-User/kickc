@@ -19,6 +19,10 @@ char cx16_rom_bank(char bank) {
     return current_bank;  
 }
 
+inline dword cx16_get_bram_base() {
+    return 0x02000; // cx16 bank 1 is the start, bank 0 is used by the cx16 roms.
+}
+
 // Load a file to cx16 banked RAM at address A000-BFFF.
 // Returns a status:
 // - 0xff: Success

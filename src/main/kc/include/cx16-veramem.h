@@ -30,6 +30,7 @@ word const VERA_HEAP_SIZE_MASK = 0xFFE0;
 // byte vera_block_free(byte block);
 
 dword vera_heap_segment_init( byte segmentid, dword base, dword size );
+dword vera_heap_segment_ceiling(byte segmentid);
 
 void vera_heap_base_address_set(struct vera_heap_segment *segment, dword base_address);
 void vera_heap_ceil_address_set(struct vera_heap_segment *segment, dword ceil_address);
@@ -41,7 +42,9 @@ void vera_heap_block_address_set(struct vera_heap *block, dword *address);
 void vera_heap_block_size_set(struct vera_heap *block, dword *size);
 void vera_heap_block_empty_set(struct vera_heap *block, byte empty);
 void vera_heap_ram_bank_set(byte ram_bank);
+
+struct vera_heap *vera_heap_block_find(struct vera_heap_segment *segment, struct vera_heap *block);
 struct vera_heap *vera_heap_block_free_find(struct vera_heap_segment *segment, dword size);
+
 dword vera_heap_malloc(byte segmentid, word size);
-void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num );
-void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num );
+dword vera_heap_free(byte segmentid, struct vera_heap *block);

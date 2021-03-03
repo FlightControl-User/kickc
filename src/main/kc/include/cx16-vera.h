@@ -272,8 +272,9 @@ word const VERA_SPRITE_4BPP = 0x0000;
 word const VERA_SPRITE_8BPP = 0x8000;
 
 // Sprite flip
-byte const VERA_SPRITE_HFLIP = 0x01;
-byte const VERA_SPRITE_VFLIP = 0x02;
+byte const VERA_SPRITE_HFLIP = 0x01; // Horizontal flip of sprite
+byte const VERA_SPRITE_VFLIP = 0x02; // Vertical flip of sprite
+byte const VERA_SPRITE_NFLIP = 0x00; // No flip of sprite
 
 // Sprite ZDepth
 byte const VERA_SPRITE_ZDEPTH_DISABLED = 0x00;

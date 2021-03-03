@@ -734,7 +734,15 @@ inline void vera_sprite_8bpp(byte sprite) {
     *VERA_DATA0 = *VERA_DATA0 | >VERA_SPRITE_8BPP;
 }
 
-inline void vera_sprite_HFlip_on(byte sprite) {
+inline void vera_sprite_bpp(byte sprite, byte bpp) {
+    if(bpp==4) {
+        vera_sprite_4bpp(sprite);
+    } else {
+        vera_sprite_8bpp(sprite);
+    }
+}
+
+inline void vera_sprite_hflip_on(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
@@ -743,7 +751,7 @@ inline void vera_sprite_HFlip_on(byte sprite) {
     *VERA_DATA0 = *VERA_DATA0 | VERA_SPRITE_HFLIP;
 }
 
-inline void vera_sprite_HFlip_off(byte sprite) {
+inline void vera_sprite_hflip_off(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
@@ -752,7 +760,15 @@ inline void vera_sprite_HFlip_off(byte sprite) {
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HFLIP;
 }
 
-inline void vera_sprite_VFlip_on(byte sprite) {
+void vera_sprite_hflip(byte sprite, byte hflip) {
+    if(hflip) {
+        vera_sprite_hflip_on(sprite);
+    } else {
+        vera_sprite_hflip_off(sprite);
+    }
+}
+
+inline void vera_sprite_vflip_on(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
@@ -761,13 +777,21 @@ inline void vera_sprite_VFlip_on(byte sprite) {
     *VERA_DATA0 = *VERA_DATA0 | VERA_SPRITE_VFLIP;
 }
 
-inline void vera_sprite_VFlip_off(byte sprite) {
+inline void vera_sprite_vflip_off(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
     *VERA_ADDRX_M = >sprite_offset+6;
     *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_VFLIP;
+}
+
+void vera_sprite_vflip(byte sprite, byte vflip) {
+    if(vflip) {
+        vera_sprite_vflip_on(sprite);
+    } else {
+        vera_sprite_vflip_off(sprite);
+    }
 }
 
 inline void vera_sprite_zdepth_disable(byte sprite) {
@@ -806,6 +830,23 @@ inline void vera_sprite_zdepth_in_front(byte sprite) {
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_IN_FRONT;
 }
 
+void vera_sprite_zdepth(byte sprite, byte zdepth) {
+    switch(zdepth) {
+        case 3:
+            vera_sprite_zdepth_in_front(sprite);
+            break;
+        case 2:
+            vera_sprite_zdepth_between_layer0_and_layer1(sprite);
+            break;
+        case 1:
+            vera_sprite_zdepth_between_background_and_layer0(sprite);
+            break;
+        case 0:
+            vera_sprite_zdepth_disable(sprite);
+            break;
+    }
+}
+
 inline void vera_sprite_width_8(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -842,6 +883,24 @@ inline void vera_sprite_width_64(byte sprite) {
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_64;
 }
 
+void vera_sprite_width(byte sprite, byte width) {
+    switch(width) {
+        case 8:
+            vera_sprite_width_8(sprite);
+            break;
+        case 16:
+            vera_sprite_width_16(sprite);
+            break;
+        case 32:
+            vera_sprite_width_32(sprite);
+            break;
+        case 64:
+            vera_sprite_width_64(sprite);
+            break;
+    }
+}
+
+
 inline void vera_sprite_height_8(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -876,6 +935,23 @@ inline void vera_sprite_height_64(byte sprite) {
     *VERA_ADDRX_M = >sprite_offset+7;
     *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_64;
+}
+
+inline void vera_sprite_height(byte sprite, byte height) {
+    switch(height) {
+        case 8:
+            vera_sprite_height_8(sprite);
+            break;
+        case 16:
+            vera_sprite_height_16(sprite);
+            break;
+        case 32:
+            vera_sprite_height_32(sprite);
+            break;
+        case 64:
+            vera_sprite_height_64(sprite);
+            break;
+    }
 }
 
 inline void vera_sprite_palette_offset(byte sprite, byte palette_offset) {
@@ -935,3 +1011,63 @@ void vera_tile_area(byte layer, word tileindex, byte x, byte y, byte w, byte h, 
 
 }
 
+// mem copy
+
+// Copy block of memory (from VRAM to VRAM)
+// Copies the values from the location pointed by src to the location pointed by dest.
+// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
+// - vdest: pointer to the location to copy to. Note that the address is a dword value!
+// - vsrc: pointer to the location to copy from. Note that the address is a dword value!
+// - num: The number of bytes to copy
+void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
+
+    // Select DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    // Set address
+    *VERA_ADDRX_L = <(<vsrc);
+    *VERA_ADDRX_M = >(<vsrc);
+    *VERA_ADDRX_H = VERA_INC_1 | <(>vsrc);
+
+    // Select DATA1
+    *VERA_CTRL |= VERA_ADDRSEL;
+    // Set address
+    *VERA_ADDRX_L = <(<vdest);
+    *VERA_ADDRX_M = >(<vdest);
+    *VERA_ADDRX_H = VERA_INC_1 | <(>vdest);
+
+    // Transfer the data
+    for(dword i=0; i<num; i++) {
+        *VERA_DATA1 = *VERA_DATA0;
+        }
+}
+
+// Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
+// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
+// - vdest: absolute address in VERA VRAM
+// - bsrc: absolute address in the banked RAM of the CX16
+// - num: dword of the number of bytes to copy
+// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks.
+void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num ) {
+    // Select DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    // Set address
+    *VERA_ADDRX_L = <(<vdest);
+    *VERA_ADDRX_M = >(<vdest);
+    *VERA_ADDRX_H = <(>vdest);
+    *VERA_ADDRX_H |= VERA_INC_1;
+
+    byte bank = (byte)(((((word)<(>bsrc)<<8)|>(<bsrc))>>5)+((word)<(>bsrc)<<3));
+
+    byte* addr = ((<bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
+    addr += 0xA000;
+    cx16_ram_bank(bank); // select the bank
+    for(dword i=0; i<num; i++) {
+        if(addr == 0xC000) {
+            bank++;
+            cx16_ram_bank(bank); // select the bank
+            addr = 0xA000;
+        }
+        *VERA_DATA0 = *addr;
+        addr++;
+    }
+}
