@@ -9800,120 +9800,120 @@ Uplift Scope [printf_buffer_number]
 Uplift Scope [printf_format_string] 
 Uplift Scope [__start] 
 
-Uplifting [memcpy_in_vram] best 1056559 combination zp[2]:59 [ memcpy_in_vram::i#2 memcpy_in_vram::i#1 ] zp[2]:281 [ memcpy_in_vram::num#0 ] reg byte a [ memcpy_in_vram::$0 ] reg byte a [ memcpy_in_vram::$1 ] reg byte a [ memcpy_in_vram::$3 ] reg byte a [ memcpy_in_vram::$4 ] zp[2]:279 [ memcpy_in_vram::dest#0 ] zp[2]:277 [ memcpy_in_vram::src#0 ] 
+Uplifting [memcpy_in_vram] best 1055753 combination zp[2]:59 [ memcpy_in_vram::i#2 memcpy_in_vram::i#1 ] zp[2]:281 [ memcpy_in_vram::num#0 ] reg byte a [ memcpy_in_vram::$0 ] reg byte a [ memcpy_in_vram::$1 ] reg byte a [ memcpy_in_vram::$3 ] reg byte a [ memcpy_in_vram::$4 ] zp[2]:279 [ memcpy_in_vram::dest#0 ] zp[2]:277 [ memcpy_in_vram::src#0 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [clearline] best 1053540 combination zp[2]:57 [ clearline::c#2 clearline::c#1 ] reg byte x [ clearline::color#0 ] reg byte a [ clearline::$5 ] reg byte a [ clearline::$1 ] reg byte a [ clearline::$2 ] zp[2]:284 [ clearline::addr#0 ] 
+Uplifting [clearline] best 1052734 combination zp[2]:57 [ clearline::c#2 clearline::c#1 ] reg byte x [ clearline::color#0 ] reg byte a [ clearline::$5 ] reg byte a [ clearline::$1 ] reg byte a [ clearline::$2 ] zp[2]:284 [ clearline::addr#0 ] 
 Limited combination testing to 100 combinations of 192 possible.
-Uplifting [insertup] best 1045540 combination reg byte x [ insertup::i#2 insertup::i#1 ] reg byte a [ insertup::$3 ] zp[2]:273 [ insertup::line#0 ] zp[2]:275 [ insertup::start#0 ] zp[1]:271 [ insertup::width#0 ] zp[1]:270 [ insertup::cy#0 ] 
-Uplifting [vera_layer_get_color] best 1045512 combination reg byte a [ vera_layer_get_color::return#2 vera_layer_get_color::return#0 vera_layer_get_color::return#1 ] reg byte a [ vera_layer_get_color::$3 ] zp[2]:260 [ vera_layer_get_color::addr#0 ] reg byte a [ vera_layer_get_color::$0 ] reg byte a [ vera_layer_get_color::$1 ] zp[1]:44 [ vera_layer_get_color::layer#2 vera_layer_get_color::layer#1 vera_layer_get_color::layer#0 ] zp[1]:288 [ vera_layer_get_color::return#4 ] zp[1]:204 [ vera_layer_get_color::return#3 ] 
+Uplifting [insertup] best 1044734 combination reg byte x [ insertup::i#2 insertup::i#1 ] reg byte a [ insertup::$3 ] zp[2]:273 [ insertup::line#0 ] zp[2]:275 [ insertup::start#0 ] zp[1]:271 [ insertup::width#0 ] zp[1]:270 [ insertup::cy#0 ] 
+Uplifting [vera_layer_get_color] best 1044708 combination reg byte a [ vera_layer_get_color::return#2 vera_layer_get_color::return#0 vera_layer_get_color::return#1 ] reg byte a [ vera_layer_get_color::$3 ] zp[2]:260 [ vera_layer_get_color::addr#0 ] reg byte a [ vera_layer_get_color::$0 ] reg byte a [ vera_layer_get_color::$1 ] zp[1]:44 [ vera_layer_get_color::layer#2 vera_layer_get_color::layer#1 vera_layer_get_color::layer#0 ] zp[1]:288 [ vera_layer_get_color::return#4 ] zp[1]:204 [ vera_layer_get_color::return#3 ] 
 Limited combination testing to 100 combinations of 8192 possible.
-Uplifting [] best 1045512 combination zp[1]:61 [ conio_screen_width ] zp[2]:69 [ conio_rowskip ] zp[1]:68 [ conio_rowshift ] zp[1]:63 [ conio_screen_layer ] zp[1]:62 [ conio_screen_height ] zp[2]:66 [ conio_height ] zp[2]:64 [ conio_width ] zp[1]:145 [ CONIO_SCREEN_BANK#10 ] zp[2]:149 [ CONIO_SCREEN_TEXT#101 ] mem[12] [ printf_buffer ] 
-Uplifting [gotoxy] best 1045500 combination zp[2]:188 [ gotoxy::$6 ] reg byte a [ gotoxy::$5 ] reg byte x [ gotoxy::y#4 gotoxy::y#3 gotoxy::y#0 gotoxy::y#2 ] zp[2]:190 [ gotoxy::line_offset#0 ] 
-Uplifting [uctoa_append] best 1033297 combination reg byte x [ uctoa_append::value#2 uctoa_append::value#0 uctoa_append::value#1 ] reg byte y [ uctoa_append::digit#2 uctoa_append::digit#1 ] zp[1]:241 [ uctoa_append::sub#0 ] reg byte x [ uctoa_append::return#0 ] zp[2]:239 [ uctoa_append::buffer#0 ] 
-Uplifting [utoa_append] best 1027294 combination zp[2]:53 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ] zp[2]:251 [ utoa_append::sub#0 ] zp[2]:253 [ utoa_append::return#0 ] zp[2]:249 [ utoa_append::buffer#0 ] 
-Uplifting [ultoa_append] best 1021291 combination zp[4]:46 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] reg byte x [ ultoa_append::digit#2 ultoa_append::digit#1 ] zp[4]:228 [ ultoa_append::sub#0 ] zp[4]:232 [ ultoa_append::return#0 ] zp[2]:226 [ ultoa_append::buffer#0 ] 
-Uplifting [cputln] best 1021283 combination reg byte a [ cputln::$2 ] zp[2]:265 [ cputln::temp#0 ] reg byte a [ cputln::$3 ] zp[2]:267 [ cputln::temp#1 ] 
-Uplifting [cputc] best 1021261 combination reg byte a [ cputc::$15 ] reg byte a [ cputc::$2 ] reg byte a [ cputc::$4 ] reg byte a [ cputc::$5 ] zp[1]:214 [ cputc::$6 ] zp[1]:215 [ cputc::scroll_enable#0 ] zp[2]:216 [ cputc::$16 ] zp[2]:207 [ cputc::conio_addr#0 ] zp[2]:210 [ cputc::conio_addr#1 ] zp[1]:23 [ cputc::c#3 cputc::c#0 cputc::c#2 ] zp[1]:205 [ cputc::color#0 ] 
+Uplifting [] best 1044708 combination zp[1]:61 [ conio_screen_width ] zp[2]:69 [ conio_rowskip ] zp[1]:68 [ conio_rowshift ] zp[1]:63 [ conio_screen_layer ] zp[1]:62 [ conio_screen_height ] zp[2]:66 [ conio_height ] zp[2]:64 [ conio_width ] zp[1]:145 [ CONIO_SCREEN_BANK#10 ] zp[2]:149 [ CONIO_SCREEN_TEXT#101 ] mem[12] [ printf_buffer ] 
+Uplifting [gotoxy] best 1044696 combination zp[2]:188 [ gotoxy::$6 ] reg byte a [ gotoxy::$5 ] reg byte x [ gotoxy::y#4 gotoxy::y#3 gotoxy::y#0 gotoxy::y#2 ] zp[2]:190 [ gotoxy::line_offset#0 ] 
+Uplifting [uctoa_append] best 1032493 combination reg byte x [ uctoa_append::value#2 uctoa_append::value#0 uctoa_append::value#1 ] reg byte y [ uctoa_append::digit#2 uctoa_append::digit#1 ] zp[1]:241 [ uctoa_append::sub#0 ] reg byte x [ uctoa_append::return#0 ] zp[2]:239 [ uctoa_append::buffer#0 ] 
+Uplifting [utoa_append] best 1026490 combination zp[2]:53 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ] zp[2]:251 [ utoa_append::sub#0 ] zp[2]:253 [ utoa_append::return#0 ] zp[2]:249 [ utoa_append::buffer#0 ] 
+Uplifting [ultoa_append] best 1020487 combination zp[4]:46 [ ultoa_append::value#2 ultoa_append::value#0 ultoa_append::value#1 ] reg byte x [ ultoa_append::digit#2 ultoa_append::digit#1 ] zp[4]:228 [ ultoa_append::sub#0 ] zp[4]:232 [ ultoa_append::return#0 ] zp[2]:226 [ ultoa_append::buffer#0 ] 
+Uplifting [cputln] best 1020479 combination reg byte a [ cputln::$2 ] zp[2]:265 [ cputln::temp#0 ] reg byte a [ cputln::$3 ] zp[2]:267 [ cputln::temp#1 ] 
+Uplifting [cputc] best 1020457 combination reg byte a [ cputc::$15 ] reg byte a [ cputc::$2 ] reg byte a [ cputc::$4 ] reg byte a [ cputc::$5 ] zp[1]:214 [ cputc::$6 ] zp[1]:215 [ cputc::scroll_enable#0 ] zp[2]:216 [ cputc::$16 ] zp[2]:207 [ cputc::conio_addr#0 ] zp[2]:210 [ cputc::conio_addr#1 ] zp[1]:23 [ cputc::c#3 cputc::c#0 cputc::c#2 ] zp[1]:205 [ cputc::color#0 ] 
 Limited combination testing to 100 combinations of 24576 possible.
-Uplifting [cputs] best 1020361 combination zp[2]:14 [ cputs::s#10 cputs::s#11 cputs::s#0 ] reg byte a [ cputs::c#1 ] 
-Uplifting [utoa] best 1019057 combination zp[2]:42 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#4 ] zp[2]:39 [ utoa::value#2 utoa::value#6 utoa::value#1 utoa::value#0 ] zp[1]:38 [ utoa::digit#2 utoa::digit#1 ] reg byte a [ utoa::$10 ] reg byte x [ utoa::started#2 utoa::started#4 ] zp[2]:247 [ utoa::digit_value#0 ] reg byte a [ utoa::$11 ] zp[2]:244 [ utoa::buffer#3 ] 
-Uplifting [ultoa] best 1017753 combination zp[2]:30 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#4 ] zp[4]:25 [ ultoa::value#2 ultoa::value#6 ultoa::value#1 ultoa::value#0 ] zp[1]:24 [ ultoa::digit#2 ultoa::digit#1 ] reg byte a [ ultoa::$10 ] reg byte x [ ultoa::started#2 ultoa::started#4 ] zp[4]:222 [ ultoa::digit_value#0 ] reg byte a [ ultoa::$11 ] zp[2]:219 [ ultoa::buffer#3 ] 
-Uplifting [uctoa] best 1016847 combination zp[2]:36 [ uctoa::buffer#11 uctoa::buffer#14 uctoa::buffer#4 ] reg byte x [ uctoa::value#2 uctoa::value#6 uctoa::value#1 uctoa::value#0 ] zp[1]:33 [ uctoa::digit#2 uctoa::digit#1 ] zp[1]:35 [ uctoa::started#2 uctoa::started#4 ] zp[1]:238 [ uctoa::digit_value#0 ] zp[2]:236 [ uctoa::buffer#3 ] 
-Uplifting [vera_layer_set_mapbase] best 1016821 combination reg byte a [ vera_layer_set_mapbase::$0 ] zp[2]:186 [ vera_layer_set_mapbase::addr#0 ] reg byte a [ vera_layer_set_mapbase::layer#3 ] reg byte x [ vera_layer_set_mapbase::mapbase#3 ] 
-Uplifting [vera_layer_set_config] best 1016821 combination zp[2]:255 [ vera_layer_set_config::addr#0 ] 
-Uplifting [vera_layer_set_tilebase] best 1016821 combination zp[2]:257 [ vera_layer_set_tilebase::addr#0 ] 
-Uplifting [printf_number_buffer] best 1016806 combination reg byte a [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#2 printf_number_buffer::buffer_sign#1 printf_number_buffer::buffer_sign#0 ] 
-Uplifting [main] best 1016606 combination zp[4]:3 [ main::src1#10 main::src1#1 ] zp[4]:71 [ main::$1 ] zp[2]:79 [ main::$3 ] zp[2]:81 [ main::$4 ] zp[2]:84 [ main::$6 ] zp[2]:87 [ main::$30 ] zp[2]:89 [ main::$8 ] zp[2]:93 [ main::$10 ] zp[2]:95 [ main::$11 ] zp[2]:98 [ main::$31 ] zp[2]:103 [ main::$14 ] zp[2]:105 [ main::$15 ] zp[2]:108 [ main::$17 ] zp[2]:111 [ main::$32 ] zp[2]:113 [ main::$19 ] zp[2]:117 [ main::$21 ] zp[2]:119 [ main::$22 ] zp[2]:122 [ main::$33 ] zp[2]:127 [ main::$25 ] zp[2]:131 [ main::$27 ] zp[4]:7 [ main::num#10 main::num#1 ] reg byte x [ main::$7 ] reg byte a [ main::$12 ] zp[2]:100 [ main::$13 ] reg byte x [ main::$18 ] reg byte a [ main::$23 ] zp[2]:124 [ main::$24 ] zp[2]:133 [ main::end#0 ] zp[2]:129 [ main::beg#0 ] zp[2]:91 [ main::$9 ] zp[2]:115 [ main::$20 ] zp[1]:83 [ main::$5 ] zp[1]:107 [ main::$16 ] zp[4]:75 [ main::calcend#0 ] zp[2]:135 [ main::beg#1 ] zp[1]:126 [ main::bankend#0 ] zp[2]:137 [ main::end#1 ] zp[1]:102 [ main::bankbeg#0 ] 
+Uplifting [cputs] best 1019757 combination zp[2]:14 [ cputs::s#10 cputs::s#11 cputs::s#0 ] reg byte a [ cputs::c#1 ] 
+Uplifting [utoa] best 1018653 combination zp[2]:42 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#4 ] zp[2]:39 [ utoa::value#2 utoa::value#6 utoa::value#1 utoa::value#0 ] zp[1]:38 [ utoa::digit#2 utoa::digit#1 ] reg byte a [ utoa::$10 ] reg byte x [ utoa::started#2 utoa::started#4 ] zp[2]:247 [ utoa::digit_value#0 ] reg byte a [ utoa::$11 ] zp[2]:244 [ utoa::buffer#3 ] 
+Uplifting [ultoa] best 1017549 combination zp[2]:30 [ ultoa::buffer#11 ultoa::buffer#14 ultoa::buffer#4 ] zp[4]:25 [ ultoa::value#2 ultoa::value#6 ultoa::value#1 ultoa::value#0 ] zp[1]:24 [ ultoa::digit#2 ultoa::digit#1 ] reg byte a [ ultoa::$10 ] reg byte x [ ultoa::started#2 ultoa::started#4 ] zp[4]:222 [ ultoa::digit_value#0 ] reg byte a [ ultoa::$11 ] zp[2]:219 [ ultoa::buffer#3 ] 
+Uplifting [uctoa] best 1016643 combination zp[2]:36 [ uctoa::buffer#11 uctoa::buffer#14 uctoa::buffer#4 ] reg byte x [ uctoa::value#2 uctoa::value#6 uctoa::value#1 uctoa::value#0 ] zp[1]:33 [ uctoa::digit#2 uctoa::digit#1 ] zp[1]:35 [ uctoa::started#2 uctoa::started#4 ] zp[1]:238 [ uctoa::digit_value#0 ] zp[2]:236 [ uctoa::buffer#3 ] 
+Uplifting [vera_layer_set_mapbase] best 1016617 combination reg byte a [ vera_layer_set_mapbase::$0 ] zp[2]:186 [ vera_layer_set_mapbase::addr#0 ] reg byte a [ vera_layer_set_mapbase::layer#3 ] reg byte x [ vera_layer_set_mapbase::mapbase#3 ] 
+Uplifting [vera_layer_set_config] best 1016617 combination zp[2]:255 [ vera_layer_set_config::addr#0 ] 
+Uplifting [vera_layer_set_tilebase] best 1016617 combination zp[2]:257 [ vera_layer_set_tilebase::addr#0 ] 
+Uplifting [printf_number_buffer] best 1016604 combination reg byte a [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#2 printf_number_buffer::buffer_sign#1 printf_number_buffer::buffer_sign#0 ] 
+Uplifting [main] best 1016404 combination zp[4]:3 [ main::src1#10 main::src1#1 ] zp[4]:71 [ main::$1 ] zp[2]:79 [ main::$3 ] zp[2]:81 [ main::$4 ] zp[2]:84 [ main::$6 ] zp[2]:87 [ main::$30 ] zp[2]:89 [ main::$8 ] zp[2]:93 [ main::$10 ] zp[2]:95 [ main::$11 ] zp[2]:98 [ main::$31 ] zp[2]:103 [ main::$14 ] zp[2]:105 [ main::$15 ] zp[2]:108 [ main::$17 ] zp[2]:111 [ main::$32 ] zp[2]:113 [ main::$19 ] zp[2]:117 [ main::$21 ] zp[2]:119 [ main::$22 ] zp[2]:122 [ main::$33 ] zp[2]:127 [ main::$25 ] zp[2]:131 [ main::$27 ] zp[4]:7 [ main::num#10 main::num#1 ] reg byte x [ main::$7 ] reg byte a [ main::$12 ] zp[2]:100 [ main::$13 ] reg byte x [ main::$18 ] reg byte a [ main::$23 ] zp[2]:124 [ main::$24 ] zp[2]:133 [ main::end#0 ] zp[2]:129 [ main::beg#0 ] zp[2]:91 [ main::$9 ] zp[2]:115 [ main::$20 ] zp[1]:83 [ main::$5 ] zp[1]:107 [ main::$16 ] zp[4]:75 [ main::calcend#0 ] zp[2]:135 [ main::beg#1 ] zp[1]:126 [ main::bankend#0 ] zp[2]:137 [ main::end#1 ] zp[1]:102 [ main::bankbeg#0 ] 
 Limited combination testing to 100 combinations of 1296 possible.
-Uplifting [screenlayer] best 1016584 combination reg byte a [ screenlayer::vera_layer_get_width1_layer#0 ] reg byte a [ screenlayer::vera_layer_get_width1_$2 ] zp[2]:153 [ screenlayer::vera_layer_get_width1_config#0 ] reg byte a [ screenlayer::vera_layer_get_width1_$0 ] reg byte a [ screenlayer::vera_layer_get_width1_$1 ] zp[1]:157 [ screenlayer::vera_layer_get_width1_$3 ] zp[2]:158 [ screenlayer::vera_layer_get_width1_return#0 ] zp[2]:160 [ screenlayer::vera_layer_get_width1_return#1 ] zp[2]:162 [ screenlayer::$2 ] zp[1]:166 [ screenlayer::$3 ] zp[2]:170 [ screenlayer::$4 ] zp[1]:172 [ screenlayer::vera_layer_get_height1_layer#0 ] zp[1]:173 [ screenlayer::vera_layer_get_height1_$2 ] zp[2]:174 [ screenlayer::vera_layer_get_height1_config#0 ] zp[1]:176 [ screenlayer::vera_layer_get_height1_$0 ] zp[1]:177 [ screenlayer::vera_layer_get_height1_$1 ] zp[1]:178 [ screenlayer::vera_layer_get_height1_$3 ] zp[2]:179 [ screenlayer::vera_layer_get_height1_return#0 ] zp[2]:181 [ screenlayer::vera_layer_get_height1_return#1 ] zp[2]:183 [ screenlayer::$5 ] 
+Uplifting [screenlayer] best 1016382 combination reg byte a [ screenlayer::vera_layer_get_width1_layer#0 ] reg byte a [ screenlayer::vera_layer_get_width1_$2 ] zp[2]:153 [ screenlayer::vera_layer_get_width1_config#0 ] reg byte a [ screenlayer::vera_layer_get_width1_$0 ] reg byte a [ screenlayer::vera_layer_get_width1_$1 ] zp[1]:157 [ screenlayer::vera_layer_get_width1_$3 ] zp[2]:158 [ screenlayer::vera_layer_get_width1_return#0 ] zp[2]:160 [ screenlayer::vera_layer_get_width1_return#1 ] zp[2]:162 [ screenlayer::$2 ] zp[1]:166 [ screenlayer::$3 ] zp[2]:170 [ screenlayer::$4 ] zp[1]:172 [ screenlayer::vera_layer_get_height1_layer#0 ] zp[1]:173 [ screenlayer::vera_layer_get_height1_$2 ] zp[2]:174 [ screenlayer::vera_layer_get_height1_config#0 ] zp[1]:176 [ screenlayer::vera_layer_get_height1_$0 ] zp[1]:177 [ screenlayer::vera_layer_get_height1_$1 ] zp[1]:178 [ screenlayer::vera_layer_get_height1_$3 ] zp[2]:179 [ screenlayer::vera_layer_get_height1_return#0 ] zp[2]:181 [ screenlayer::vera_layer_get_height1_return#1 ] zp[2]:183 [ screenlayer::$5 ] 
 Limited combination testing to 100 combinations of 4194304 possible.
-Uplifting [vera_layer_get_mapbase_offset] best 1016574 combination reg byte a [ vera_layer_get_mapbase_offset::$0 ] reg byte a [ vera_layer_get_mapbase_offset::layer#0 ] zp[2]:198 [ vera_layer_get_mapbase_offset::return#0 ] zp[2]:147 [ vera_layer_get_mapbase_offset::return#2 ] 
-Uplifting [vera_layer_get_rowskip] best 1016564 combination reg byte a [ vera_layer_get_rowskip::$0 ] reg byte a [ vera_layer_get_rowskip::layer#0 ] zp[2]:202 [ vera_layer_get_rowskip::return#0 ] zp[2]:168 [ vera_layer_get_rowskip::return#2 ] 
-Uplifting [vera_layer_set_text_color_mode] best 1016564 combination zp[2]:194 [ vera_layer_set_text_color_mode::addr#0 ] 
-Uplifting [vera_layer_get_mapbase_bank] best 1016546 combination reg byte x [ vera_layer_get_mapbase_bank::layer#0 ] reg byte a [ vera_layer_get_mapbase_bank::return#0 ] reg byte a [ vera_layer_get_mapbase_bank::return#2 ] 
-Uplifting [vera_layer_get_rowshift] best 1016528 combination reg byte x [ vera_layer_get_rowshift::layer#0 ] reg byte a [ vera_layer_get_rowshift::return#0 ] reg byte a [ vera_layer_get_rowshift::return#2 ] 
-Uplifting [printf_ulong] best 1016528 combination zp[4]:16 [ printf_ulong::uvalue#3 printf_ulong::uvalue#0 printf_ulong::uvalue#1 printf_ulong::uvalue#2 ] 
-Uplifting [printf_uint] best 1016528 combination zp[2]:21 [ printf_uint::uvalue#2 printf_uint::uvalue#0 printf_uint::uvalue#1 ] 
-Uplifting [printf_uchar] best 1016465 combination reg byte x [ printf_uchar::uvalue#2 printf_uchar::uvalue#1 printf_uchar::uvalue#0 ] 
-Uplifting [screensize] best 1016445 combination reg byte a [ screensize::hscale#0 ] reg byte a [ screensize::$1 ] reg byte a [ screensize::vscale#0 ] reg byte a [ screensize::$3 ] 
+Uplifting [vera_layer_get_mapbase_offset] best 1016372 combination reg byte a [ vera_layer_get_mapbase_offset::$0 ] reg byte a [ vera_layer_get_mapbase_offset::layer#0 ] zp[2]:198 [ vera_layer_get_mapbase_offset::return#0 ] zp[2]:147 [ vera_layer_get_mapbase_offset::return#2 ] 
+Uplifting [vera_layer_get_rowskip] best 1016362 combination reg byte a [ vera_layer_get_rowskip::$0 ] reg byte a [ vera_layer_get_rowskip::layer#0 ] zp[2]:202 [ vera_layer_get_rowskip::return#0 ] zp[2]:168 [ vera_layer_get_rowskip::return#2 ] 
+Uplifting [vera_layer_set_text_color_mode] best 1016362 combination zp[2]:194 [ vera_layer_set_text_color_mode::addr#0 ] 
+Uplifting [vera_layer_get_mapbase_bank] best 1016344 combination reg byte x [ vera_layer_get_mapbase_bank::layer#0 ] reg byte a [ vera_layer_get_mapbase_bank::return#0 ] reg byte a [ vera_layer_get_mapbase_bank::return#2 ] 
+Uplifting [vera_layer_get_rowshift] best 1016326 combination reg byte x [ vera_layer_get_rowshift::layer#0 ] reg byte a [ vera_layer_get_rowshift::return#0 ] reg byte a [ vera_layer_get_rowshift::return#2 ] 
+Uplifting [printf_ulong] best 1016326 combination zp[4]:16 [ printf_ulong::uvalue#3 printf_ulong::uvalue#0 printf_ulong::uvalue#1 printf_ulong::uvalue#2 ] 
+Uplifting [printf_uint] best 1016326 combination zp[2]:21 [ printf_uint::uvalue#2 printf_uint::uvalue#0 printf_uint::uvalue#1 ] 
+Uplifting [printf_uchar] best 1016263 combination reg byte x [ printf_uchar::uvalue#2 printf_uchar::uvalue#1 printf_uchar::uvalue#0 ] 
+Uplifting [screensize] best 1016243 combination reg byte a [ screensize::hscale#0 ] reg byte a [ screensize::$1 ] reg byte a [ screensize::vscale#0 ] reg byte a [ screensize::$3 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [conio_x16_init] best 1016445 combination zp[1]:2 [ conio_x16_init::line#3 conio_x16_init::line#1 conio_x16_init::line#0 ] 
-Uplifting [VERA_SPRITE] best 1016445 combination 
-Uplifting [MOS6522_VIA] best 1016445 combination 
-Uplifting [vera_layer_set_textcolor] best 1016445 combination 
-Uplifting [vera_layer_set_backcolor] best 1016445 combination 
-Uplifting [vera_layer_mode_tile] best 1016445 combination 
-Uplifting [vera_layer_mode_text] best 1016445 combination 
-Uplifting [cscroll] best 1016445 combination 
-Uplifting [RADIX] best 1016445 combination 
-Uplifting [printf_format_number] best 1016445 combination 
-Uplifting [printf_buffer_number] best 1016445 combination 
-Uplifting [printf_format_string] best 1016445 combination 
-Uplifting [__start] best 1016445 combination 
+Uplifting [conio_x16_init] best 1016243 combination zp[1]:2 [ conio_x16_init::line#3 conio_x16_init::line#1 conio_x16_init::line#0 ] 
+Uplifting [VERA_SPRITE] best 1016243 combination 
+Uplifting [MOS6522_VIA] best 1016243 combination 
+Uplifting [vera_layer_set_textcolor] best 1016243 combination 
+Uplifting [vera_layer_set_backcolor] best 1016243 combination 
+Uplifting [vera_layer_mode_tile] best 1016243 combination 
+Uplifting [vera_layer_mode_text] best 1016243 combination 
+Uplifting [cscroll] best 1016243 combination 
+Uplifting [RADIX] best 1016243 combination 
+Uplifting [printf_format_number] best 1016243 combination 
+Uplifting [printf_buffer_number] best 1016243 combination 
+Uplifting [printf_format_string] best 1016243 combination 
+Uplifting [__start] best 1016243 combination 
 Attempting to uplift remaining variables inzp[1]:271 [ insertup::width#0 ]
-Uplifting [insertup] best 1016445 combination zp[1]:271 [ insertup::width#0 ] 
+Uplifting [insertup] best 1016243 combination zp[1]:271 [ insertup::width#0 ] 
 Attempting to uplift remaining variables inzp[1]:44 [ vera_layer_get_color::layer#2 vera_layer_get_color::layer#1 vera_layer_get_color::layer#0 ]
-Uplifting [vera_layer_get_color] best 1016429 combination reg byte x [ vera_layer_get_color::layer#2 vera_layer_get_color::layer#1 vera_layer_get_color::layer#0 ] 
+Uplifting [vera_layer_get_color] best 1016227 combination reg byte x [ vera_layer_get_color::layer#2 vera_layer_get_color::layer#1 vera_layer_get_color::layer#0 ] 
 Attempting to uplift remaining variables inzp[1]:270 [ insertup::cy#0 ]
-Uplifting [insertup] best 1016429 combination zp[1]:270 [ insertup::cy#0 ] 
+Uplifting [insertup] best 1016227 combination zp[1]:270 [ insertup::cy#0 ] 
 Attempting to uplift remaining variables inzp[1]:61 [ conio_screen_width ]
-Uplifting [] best 1016429 combination zp[1]:61 [ conio_screen_width ] 
+Uplifting [] best 1016227 combination zp[1]:61 [ conio_screen_width ] 
 Attempting to uplift remaining variables inzp[1]:288 [ vera_layer_get_color::return#4 ]
-Uplifting [vera_layer_get_color] best 1016425 combination reg byte a [ vera_layer_get_color::return#4 ] 
+Uplifting [vera_layer_get_color] best 1016223 combination reg byte a [ vera_layer_get_color::return#4 ] 
 Attempting to uplift remaining variables inzp[1]:68 [ conio_rowshift ]
-Uplifting [] best 1016425 combination zp[1]:68 [ conio_rowshift ] 
+Uplifting [] best 1016223 combination zp[1]:68 [ conio_rowshift ] 
 Attempting to uplift remaining variables inzp[1]:63 [ conio_screen_layer ]
-Uplifting [] best 1016425 combination zp[1]:63 [ conio_screen_layer ] 
+Uplifting [] best 1016223 combination zp[1]:63 [ conio_screen_layer ] 
 Attempting to uplift remaining variables inzp[1]:241 [ uctoa_append::sub#0 ]
-Uplifting [uctoa_append] best 1016425 combination zp[1]:241 [ uctoa_append::sub#0 ] 
+Uplifting [uctoa_append] best 1016223 combination zp[1]:241 [ uctoa_append::sub#0 ] 
 Attempting to uplift remaining variables inzp[1]:62 [ conio_screen_height ]
-Uplifting [] best 1016425 combination zp[1]:62 [ conio_screen_height ] 
+Uplifting [] best 1016223 combination zp[1]:62 [ conio_screen_height ] 
 Attempting to uplift remaining variables inzp[1]:204 [ vera_layer_get_color::return#3 ]
-Uplifting [vera_layer_get_color] best 1016419 combination reg byte a [ vera_layer_get_color::return#3 ] 
+Uplifting [vera_layer_get_color] best 1016217 combination reg byte a [ vera_layer_get_color::return#3 ] 
 Attempting to uplift remaining variables inzp[1]:214 [ cputc::$6 ]
-Uplifting [cputc] best 1016413 combination reg byte a [ cputc::$6 ] 
+Uplifting [cputc] best 1016211 combination reg byte a [ cputc::$6 ] 
 Attempting to uplift remaining variables inzp[1]:215 [ cputc::scroll_enable#0 ]
-Uplifting [cputc] best 1016407 combination reg byte a [ cputc::scroll_enable#0 ] 
+Uplifting [cputc] best 1016207 combination reg byte a [ cputc::scroll_enable#0 ] 
 Attempting to uplift remaining variables inzp[1]:23 [ cputc::c#3 cputc::c#0 cputc::c#2 ]
-Uplifting [cputc] best 1016407 combination zp[1]:23 [ cputc::c#3 cputc::c#0 cputc::c#2 ] 
+Uplifting [cputc] best 1016207 combination zp[1]:23 [ cputc::c#3 cputc::c#0 cputc::c#2 ] 
 Attempting to uplift remaining variables inzp[1]:205 [ cputc::color#0 ]
-Uplifting [cputc] best 1016403 combination reg byte x [ cputc::color#0 ] 
+Uplifting [cputc] best 1016203 combination reg byte x [ cputc::color#0 ] 
 Attempting to uplift remaining variables inzp[1]:33 [ uctoa::digit#2 uctoa::digit#1 ]
-Uplifting [uctoa] best 1016403 combination zp[1]:33 [ uctoa::digit#2 uctoa::digit#1 ] 
+Uplifting [uctoa] best 1016203 combination zp[1]:33 [ uctoa::digit#2 uctoa::digit#1 ] 
 Attempting to uplift remaining variables inzp[1]:24 [ ultoa::digit#2 ultoa::digit#1 ]
-Uplifting [ultoa] best 1016403 combination zp[1]:24 [ ultoa::digit#2 ultoa::digit#1 ] 
+Uplifting [ultoa] best 1016203 combination zp[1]:24 [ ultoa::digit#2 ultoa::digit#1 ] 
 Attempting to uplift remaining variables inzp[1]:38 [ utoa::digit#2 utoa::digit#1 ]
-Uplifting [utoa] best 1016403 combination zp[1]:38 [ utoa::digit#2 utoa::digit#1 ] 
+Uplifting [utoa] best 1016203 combination zp[1]:38 [ utoa::digit#2 utoa::digit#1 ] 
 Attempting to uplift remaining variables inzp[1]:35 [ uctoa::started#2 uctoa::started#4 ]
-Uplifting [uctoa] best 1016403 combination zp[1]:35 [ uctoa::started#2 uctoa::started#4 ] 
+Uplifting [uctoa] best 1016203 combination zp[1]:35 [ uctoa::started#2 uctoa::started#4 ] 
 Attempting to uplift remaining variables inzp[1]:238 [ uctoa::digit_value#0 ]
-Uplifting [uctoa] best 1016403 combination zp[1]:238 [ uctoa::digit_value#0 ] 
+Uplifting [uctoa] best 1016203 combination zp[1]:238 [ uctoa::digit_value#0 ] 
 Attempting to uplift remaining variables inzp[1]:145 [ CONIO_SCREEN_BANK#10 ]
-Uplifting [] best 1016403 combination zp[1]:145 [ CONIO_SCREEN_BANK#10 ] 
+Uplifting [] best 1016203 combination zp[1]:145 [ CONIO_SCREEN_BANK#10 ] 
 Attempting to uplift remaining variables inzp[1]:157 [ screenlayer::vera_layer_get_width1_$3 ]
-Uplifting [screenlayer] best 1016399 combination reg byte a [ screenlayer::vera_layer_get_width1_$3 ] 
+Uplifting [screenlayer] best 1016199 combination reg byte a [ screenlayer::vera_layer_get_width1_$3 ] 
 Attempting to uplift remaining variables inzp[1]:166 [ screenlayer::$3 ]
-Uplifting [screenlayer] best 1016393 combination reg byte a [ screenlayer::$3 ] 
+Uplifting [screenlayer] best 1016193 combination reg byte a [ screenlayer::$3 ] 
 Attempting to uplift remaining variables inzp[1]:172 [ screenlayer::vera_layer_get_height1_layer#0 ]
-Uplifting [screenlayer] best 1016387 combination reg byte a [ screenlayer::vera_layer_get_height1_layer#0 ] 
+Uplifting [screenlayer] best 1016187 combination reg byte a [ screenlayer::vera_layer_get_height1_layer#0 ] 
 Attempting to uplift remaining variables inzp[1]:173 [ screenlayer::vera_layer_get_height1_$2 ]
-Uplifting [screenlayer] best 1016383 combination reg byte a [ screenlayer::vera_layer_get_height1_$2 ] 
+Uplifting [screenlayer] best 1016183 combination reg byte a [ screenlayer::vera_layer_get_height1_$2 ] 
 Attempting to uplift remaining variables inzp[1]:176 [ screenlayer::vera_layer_get_height1_$0 ]
-Uplifting [screenlayer] best 1016377 combination reg byte a [ screenlayer::vera_layer_get_height1_$0 ] 
+Uplifting [screenlayer] best 1016177 combination reg byte a [ screenlayer::vera_layer_get_height1_$0 ] 
 Attempting to uplift remaining variables inzp[1]:177 [ screenlayer::vera_layer_get_height1_$1 ]
-Uplifting [screenlayer] best 1016371 combination reg byte a [ screenlayer::vera_layer_get_height1_$1 ] 
+Uplifting [screenlayer] best 1016171 combination reg byte a [ screenlayer::vera_layer_get_height1_$1 ] 
 Attempting to uplift remaining variables inzp[1]:178 [ screenlayer::vera_layer_get_height1_$3 ]
-Uplifting [screenlayer] best 1016367 combination reg byte a [ screenlayer::vera_layer_get_height1_$3 ] 
+Uplifting [screenlayer] best 1016167 combination reg byte a [ screenlayer::vera_layer_get_height1_$3 ] 
 Attempting to uplift remaining variables inzp[1]:2 [ conio_x16_init::line#3 conio_x16_init::line#1 conio_x16_init::line#0 ]
-Uplifting [conio_x16_init] best 1016367 combination zp[1]:2 [ conio_x16_init::line#3 conio_x16_init::line#1 conio_x16_init::line#0 ] 
+Uplifting [conio_x16_init] best 1016167 combination zp[1]:2 [ conio_x16_init::line#3 conio_x16_init::line#1 conio_x16_init::line#0 ] 
 Attempting to uplift remaining variables inzp[1]:83 [ main::$5 ]
-Uplifting [main] best 1016327 combination reg byte y [ main::$5 ] 
+Uplifting [main] best 1016127 combination reg byte y [ main::$5 ] 
 Attempting to uplift remaining variables inzp[1]:107 [ main::$16 ]
-Uplifting [main] best 1016287 combination reg byte y [ main::$16 ] 
+Uplifting [main] best 1016087 combination reg byte y [ main::$16 ] 
 Attempting to uplift remaining variables inzp[1]:126 [ main::bankend#0 ]
-Uplifting [main] best 1016287 combination zp[1]:126 [ main::bankend#0 ] 
+Uplifting [main] best 1016087 combination zp[1]:126 [ main::bankend#0 ] 
 Attempting to uplift remaining variables inzp[1]:102 [ main::bankbeg#0 ]
-Uplifting [main] best 1016287 combination zp[1]:102 [ main::bankbeg#0 ] 
+Uplifting [main] best 1016087 combination zp[1]:102 [ main::bankbeg#0 ] 
 Coalescing zero page register [ zp[4]:16 [ printf_ulong::uvalue#3 printf_ulong::uvalue#0 printf_ulong::uvalue#1 printf_ulong::uvalue#2 ] ] with [ zp[4]:25 [ ultoa::value#2 ultoa::value#6 ultoa::value#1 ultoa::value#0 ] ] - score: 1
 Coalescing zero page register [ zp[2]:21 [ printf_uint::uvalue#2 printf_uint::uvalue#0 printf_uint::uvalue#1 ] ] with [ zp[2]:39 [ utoa::value#2 utoa::value#6 utoa::value#1 utoa::value#0 ] ] - score: 1
 Coalescing zero page register [ zp[2]:21 [ printf_uint::uvalue#2 printf_uint::uvalue#0 printf_uint::uvalue#1 utoa::value#2 utoa::value#6 utoa::value#1 utoa::value#0 ] ] with [ zp[2]:135 [ main::beg#1 ] ] - score: 1
@@ -11903,7 +11903,6 @@ uctoa: {
     sta.z digit_value
     // [303] if(0!=uctoa::started#2) goto uctoa::@5 -- 0_neq_vbuz1_then_la1 
     lda.z started
-    cmp #0
     bne __b5
     jmp __b7
     // uctoa::@7
@@ -13846,7 +13845,7 @@ mem[12] [ printf_buffer ]
 
 
 FINAL ASSEMBLER
-Score: 866535
+Score: 866335
 
   // File Comments
 // Example program for the Commander X16
@@ -15672,7 +15671,6 @@ uctoa: {
     // if (started || value >= digit_value)
     // [303] if(0!=uctoa::started#2) goto uctoa::@5 -- 0_neq_vbuz1_then_la1 
     lda.z started
-    cmp #0
     bne __b5
     // uctoa::@7
     // [304] if(uctoa::value#2>=uctoa::digit_value#0) goto uctoa::@5 -- vbuxx_ge_vbuz1_then_la1 

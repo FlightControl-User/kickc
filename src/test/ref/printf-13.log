@@ -6852,77 +6852,77 @@ Uplift Scope [printf_format_string]
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [memcpy] best 31234 combination zp[2]:59 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] zp[2]:61 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] zp[2]:112 [ memcpy::src_end#0 ] zp[2]:55 [ memcpy::source#2 ] zp[2]:57 [ memcpy::destination#2 ] 
-Uplifting [memset] best 31128 combination zp[2]:66 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:114 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:63 [ memset::str#3 ] 
-Uplifting [utoa_append] best 30525 combination zp[2]:50 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ] zp[2]:102 [ utoa_append::sub#0 ] zp[2]:104 [ utoa_append::return#0 ] zp[2]:100 [ utoa_append::buffer#0 ] 
-Uplifting [toupper] best 30398 combination reg byte a [ toupper::return#2 toupper::return#0 toupper::ch#0 ] reg byte a [ toupper::return#3 ] 
-Uplifting [] best 30398 combination zp[1]:70 [ conio_cursor_y ] zp[2]:73 [ conio_line_color ] zp[2]:71 [ conio_line_text ] zp[1]:69 [ conio_cursor_x ] mem[12] [ printf_buffer ] 
-Uplifting [cputc] best 30302 combination reg byte a [ cputc::c#12 cputc::c#0 cputc::c#2 cputc::c#1 ] 
-Uplifting [strupr] best 30242 combination zp[2]:53 [ strupr::src#2 strupr::src#1 ] reg byte a [ strupr::$0 ] 
-Uplifting [strlen] best 30242 combination zp[2]:26 [ strlen::str#3 strlen::str#5 strlen::str#2 strlen::str#0 ] zp[2]:28 [ strlen::len#2 strlen::len#1 ] zp[2]:106 [ strlen::return#2 ] zp[2]:88 [ strlen::return#3 ] 
-Uplifting [cputs] best 30152 combination zp[2]:11 [ cputs::s#48 cputs::s#49 cputs::s#2 cputs::s#0 ] reg byte a [ cputs::c#1 ] 
-Uplifting [printf_padding] best 30152 combination zp[1]:32 [ printf_padding::i#2 printf_padding::i#1 ] zp[1]:30 [ printf_padding::length#6 printf_padding::length#1 printf_padding::length#2 printf_padding::length#0 printf_padding::length#3 printf_padding::length#4 ] zp[1]:31 [ printf_padding::pad#7 ] 
-Uplifting [utoa] best 30007 combination zp[2]:41 [ utoa::buffer#10 utoa::buffer#15 utoa::buffer#4 ] zp[2]:38 [ utoa::value#3 utoa::value#7 utoa::value#10 utoa::value#1 utoa::value#2 utoa::value#0 ] zp[1]:37 [ utoa::digit#2 utoa::digit#1 ] reg byte a [ utoa::$4 ] reg byte a [ utoa::$10 ] reg byte x [ utoa::started#2 utoa::started#4 ] zp[2]:98 [ utoa::digit_value#0 ] zp[1]:94 [ utoa::$11 ] zp[2]:95 [ utoa::buffer#3 ] zp[1]:33 [ utoa::radix#2 utoa::radix#1 ] zp[1]:34 [ utoa::max_digits#7 ] zp[2]:35 [ utoa::digit_values#8 ] 
+Uplifting [memcpy] best 31170 combination zp[2]:59 [ memcpy::src#2 memcpy::src#4 memcpy::src#1 ] zp[2]:61 [ memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ] zp[2]:112 [ memcpy::src_end#0 ] zp[2]:55 [ memcpy::source#2 ] zp[2]:57 [ memcpy::destination#2 ] 
+Uplifting [memset] best 31064 combination zp[2]:66 [ memset::dst#2 memset::dst#4 memset::dst#1 ] zp[2]:114 [ memset::end#0 ] reg byte x [ memset::c#4 ] zp[2]:63 [ memset::str#3 ] 
+Uplifting [utoa_append] best 30461 combination zp[2]:50 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ] zp[2]:102 [ utoa_append::sub#0 ] zp[2]:104 [ utoa_append::return#0 ] zp[2]:100 [ utoa_append::buffer#0 ] 
+Uplifting [toupper] best 30334 combination reg byte a [ toupper::return#2 toupper::return#0 toupper::ch#0 ] reg byte a [ toupper::return#3 ] 
+Uplifting [] best 30334 combination zp[1]:70 [ conio_cursor_y ] zp[2]:73 [ conio_line_color ] zp[2]:71 [ conio_line_text ] zp[1]:69 [ conio_cursor_x ] mem[12] [ printf_buffer ] 
+Uplifting [cputc] best 30238 combination reg byte a [ cputc::c#12 cputc::c#0 cputc::c#2 cputc::c#1 ] 
+Uplifting [strupr] best 30178 combination zp[2]:53 [ strupr::src#2 strupr::src#1 ] reg byte a [ strupr::$0 ] 
+Uplifting [strlen] best 30178 combination zp[2]:26 [ strlen::str#3 strlen::str#5 strlen::str#2 strlen::str#0 ] zp[2]:28 [ strlen::len#2 strlen::len#1 ] zp[2]:106 [ strlen::return#2 ] zp[2]:88 [ strlen::return#3 ] 
+Uplifting [cputs] best 30108 combination zp[2]:11 [ cputs::s#48 cputs::s#49 cputs::s#2 cputs::s#0 ] reg byte a [ cputs::c#1 ] 
+Uplifting [printf_padding] best 30108 combination zp[1]:32 [ printf_padding::i#2 printf_padding::i#1 ] zp[1]:30 [ printf_padding::length#6 printf_padding::length#1 printf_padding::length#2 printf_padding::length#0 printf_padding::length#3 printf_padding::length#4 ] zp[1]:31 [ printf_padding::pad#7 ] 
+Uplifting [utoa] best 29983 combination zp[2]:41 [ utoa::buffer#10 utoa::buffer#15 utoa::buffer#4 ] zp[2]:38 [ utoa::value#3 utoa::value#7 utoa::value#10 utoa::value#1 utoa::value#2 utoa::value#0 ] zp[1]:37 [ utoa::digit#2 utoa::digit#1 ] reg byte a [ utoa::$4 ] reg byte a [ utoa::$10 ] reg byte x [ utoa::started#2 utoa::started#4 ] zp[2]:98 [ utoa::digit_value#0 ] zp[1]:94 [ utoa::$11 ] zp[2]:95 [ utoa::buffer#3 ] zp[1]:33 [ utoa::radix#2 utoa::radix#1 ] zp[1]:34 [ utoa::max_digits#7 ] zp[2]:35 [ utoa::digit_values#8 ] 
 Limited combination testing to 100 combinations of 2048 possible.
-Uplifting [clrscr] best 28417 combination reg byte y [ clrscr::c#2 clrscr::c#1 ] zp[2]:7 [ clrscr::line_cols#5 clrscr::line_cols#1 ] zp[2]:5 [ clrscr::line_text#5 clrscr::line_text#1 ] reg byte x [ clrscr::l#2 clrscr::l#1 ] 
-Uplifting [printf_number_buffer] best 28412 combination reg byte x [ printf_number_buffer::len#2 printf_number_buffer::len#0 printf_number_buffer::len#1 ] zp[1]:49 [ printf_number_buffer::padding#10 printf_number_buffer::padding#1 ] zp[2]:108 [ printf_number_buffer::$19 ] zp[1]:46 [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#0 printf_number_buffer::buffer_sign#1 ] zp[1]:45 [ printf_number_buffer::format_zero_padding#10 printf_number_buffer::format_zero_padding#0 ] zp[1]:47 [ printf_number_buffer::format_upper_case#10 printf_number_buffer::format_upper_case#1 ] zp[1]:44 [ printf_number_buffer::format_justify_left#10 printf_number_buffer::format_justify_left#0 ] zp[1]:43 [ printf_number_buffer::format_min_length#2 ] 
+Uplifting [clrscr] best 28393 combination reg byte y [ clrscr::c#2 clrscr::c#1 ] zp[2]:7 [ clrscr::line_cols#5 clrscr::line_cols#1 ] zp[2]:5 [ clrscr::line_text#5 clrscr::line_text#1 ] reg byte x [ clrscr::l#2 clrscr::l#1 ] 
+Uplifting [printf_number_buffer] best 28388 combination reg byte x [ printf_number_buffer::len#2 printf_number_buffer::len#0 printf_number_buffer::len#1 ] zp[1]:49 [ printf_number_buffer::padding#10 printf_number_buffer::padding#1 ] zp[2]:108 [ printf_number_buffer::$19 ] zp[1]:46 [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#0 printf_number_buffer::buffer_sign#1 ] zp[1]:45 [ printf_number_buffer::format_zero_padding#10 printf_number_buffer::format_zero_padding#0 ] zp[1]:47 [ printf_number_buffer::format_upper_case#10 printf_number_buffer::format_upper_case#1 ] zp[1]:44 [ printf_number_buffer::format_justify_left#10 printf_number_buffer::format_justify_left#0 ] zp[1]:43 [ printf_number_buffer::format_min_length#2 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [gotoxy] best 28399 combination zp[2]:77 [ gotoxy::$8 ] zp[2]:79 [ gotoxy::$9 ] zp[2]:83 [ gotoxy::$5 ] zp[2]:85 [ gotoxy::$6 ] zp[2]:75 [ gotoxy::$7 ] reg byte x [ gotoxy::y#4 gotoxy::y#2 ] zp[2]:81 [ gotoxy::line_offset#0 ] 
-Uplifting [printf_sint] best 28348 combination zp[2]:20 [ printf_sint::value#19 printf_sint::value#0 printf_sint::value#17 ] reg byte x [ printf_sint::format_sign_always#16 ] zp[1]:18 [ printf_sint::format_justify_left#16 ] zp[1]:19 [ printf_sint::format_zero_padding#16 ] 
-Uplifting [printf_string] best 28344 combination reg byte a [ printf_string::len#0 ] zp[1]:16 [ printf_string::padding#3 printf_string::padding#1 ] zp[2]:90 [ printf_string::$9 ] zp[2]:14 [ printf_string::str#10 ] zp[1]:13 [ printf_string::format_justify_left#10 ] 
-Uplifting [printf_uint] best 28305 combination zp[2]:22 [ printf_uint::uvalue#12 ] reg byte x [ printf_uint::format_radix#12 ] zp[1]:25 [ printf_uint::format_upper_case#12 ] 
-Uplifting [conio_c64_init] best 28293 combination reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
-Uplifting [RADIX] best 28293 combination 
-Uplifting [MOS6526_CIA] best 28293 combination 
-Uplifting [MOS6569_VICII] best 28293 combination 
-Uplifting [MOS6581_SID] best 28293 combination 
-Uplifting [cputln] best 28293 combination 
-Uplifting [cscroll] best 28293 combination 
-Uplifting [printf_format_number] best 28293 combination 
-Uplifting [printf_buffer_number] best 28293 combination 
-Uplifting [printf_format_string] best 28293 combination 
-Uplifting [main] best 28293 combination 
-Uplifting [__start] best 28293 combination 
+Uplifting [gotoxy] best 28375 combination zp[2]:77 [ gotoxy::$8 ] zp[2]:79 [ gotoxy::$9 ] zp[2]:83 [ gotoxy::$5 ] zp[2]:85 [ gotoxy::$6 ] zp[2]:75 [ gotoxy::$7 ] reg byte x [ gotoxy::y#4 gotoxy::y#2 ] zp[2]:81 [ gotoxy::line_offset#0 ] 
+Uplifting [printf_sint] best 28326 combination zp[2]:20 [ printf_sint::value#19 printf_sint::value#0 printf_sint::value#17 ] reg byte x [ printf_sint::format_sign_always#16 ] zp[1]:18 [ printf_sint::format_justify_left#16 ] zp[1]:19 [ printf_sint::format_zero_padding#16 ] 
+Uplifting [printf_string] best 28322 combination reg byte a [ printf_string::len#0 ] zp[1]:16 [ printf_string::padding#3 printf_string::padding#1 ] zp[2]:90 [ printf_string::$9 ] zp[2]:14 [ printf_string::str#10 ] zp[1]:13 [ printf_string::format_justify_left#10 ] 
+Uplifting [printf_uint] best 28283 combination zp[2]:22 [ printf_uint::uvalue#12 ] reg byte x [ printf_uint::format_radix#12 ] zp[1]:25 [ printf_uint::format_upper_case#12 ] 
+Uplifting [conio_c64_init] best 28271 combination reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ] 
+Uplifting [RADIX] best 28271 combination 
+Uplifting [MOS6526_CIA] best 28271 combination 
+Uplifting [MOS6569_VICII] best 28271 combination 
+Uplifting [MOS6581_SID] best 28271 combination 
+Uplifting [cputln] best 28271 combination 
+Uplifting [cscroll] best 28271 combination 
+Uplifting [printf_format_number] best 28271 combination 
+Uplifting [printf_buffer_number] best 28271 combination 
+Uplifting [printf_format_string] best 28271 combination 
+Uplifting [main] best 28271 combination 
+Uplifting [__start] best 28271 combination 
 Attempting to uplift remaining variables inzp[1]:70 [ conio_cursor_y ]
-Uplifting [] best 28293 combination zp[1]:70 [ conio_cursor_y ] 
+Uplifting [] best 28271 combination zp[1]:70 [ conio_cursor_y ] 
 Attempting to uplift remaining variables inzp[1]:32 [ printf_padding::i#2 printf_padding::i#1 ]
-Uplifting [printf_padding] best 28293 combination zp[1]:32 [ printf_padding::i#2 printf_padding::i#1 ] 
+Uplifting [printf_padding] best 28271 combination zp[1]:32 [ printf_padding::i#2 printf_padding::i#1 ] 
 Attempting to uplift remaining variables inzp[1]:69 [ conio_cursor_x ]
-Uplifting [] best 28293 combination zp[1]:69 [ conio_cursor_x ] 
+Uplifting [] best 28271 combination zp[1]:69 [ conio_cursor_x ] 
 Attempting to uplift remaining variables inzp[1]:30 [ printf_padding::length#6 printf_padding::length#1 printf_padding::length#2 printf_padding::length#0 printf_padding::length#3 printf_padding::length#4 ]
-Uplifting [printf_padding] best 28293 combination zp[1]:30 [ printf_padding::length#6 printf_padding::length#1 printf_padding::length#2 printf_padding::length#0 printf_padding::length#3 printf_padding::length#4 ] 
+Uplifting [printf_padding] best 28271 combination zp[1]:30 [ printf_padding::length#6 printf_padding::length#1 printf_padding::length#2 printf_padding::length#0 printf_padding::length#3 printf_padding::length#4 ] 
 Attempting to uplift remaining variables inzp[1]:37 [ utoa::digit#2 utoa::digit#1 ]
-Uplifting [utoa] best 28293 combination zp[1]:37 [ utoa::digit#2 utoa::digit#1 ] 
+Uplifting [utoa] best 28271 combination zp[1]:37 [ utoa::digit#2 utoa::digit#1 ] 
 Attempting to uplift remaining variables inzp[1]:31 [ printf_padding::pad#7 ]
-Uplifting [printf_padding] best 28293 combination zp[1]:31 [ printf_padding::pad#7 ] 
+Uplifting [printf_padding] best 28271 combination zp[1]:31 [ printf_padding::pad#7 ] 
 Attempting to uplift remaining variables inzp[1]:94 [ utoa::$11 ]
-Uplifting [utoa] best 28289 combination reg byte a [ utoa::$11 ] 
+Uplifting [utoa] best 28267 combination reg byte a [ utoa::$11 ] 
 Attempting to uplift remaining variables inzp[1]:33 [ utoa::radix#2 utoa::radix#1 ]
-Uplifting [utoa] best 28271 combination reg byte x [ utoa::radix#2 utoa::radix#1 ] 
+Uplifting [utoa] best 28249 combination reg byte x [ utoa::radix#2 utoa::radix#1 ] 
 Attempting to uplift remaining variables inzp[1]:49 [ printf_number_buffer::padding#10 printf_number_buffer::padding#1 ]
-Uplifting [printf_number_buffer] best 28271 combination zp[1]:49 [ printf_number_buffer::padding#10 printf_number_buffer::padding#1 ] 
+Uplifting [printf_number_buffer] best 28249 combination zp[1]:49 [ printf_number_buffer::padding#10 printf_number_buffer::padding#1 ] 
 Attempting to uplift remaining variables inzp[1]:34 [ utoa::max_digits#7 ]
-Uplifting [utoa] best 28271 combination zp[1]:34 [ utoa::max_digits#7 ] 
+Uplifting [utoa] best 28249 combination zp[1]:34 [ utoa::max_digits#7 ] 
 Attempting to uplift remaining variables inzp[1]:46 [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#0 printf_number_buffer::buffer_sign#1 ]
-Uplifting [printf_number_buffer] best 28271 combination zp[1]:46 [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#0 printf_number_buffer::buffer_sign#1 ] 
+Uplifting [printf_number_buffer] best 28249 combination zp[1]:46 [ printf_number_buffer::buffer_sign#10 printf_number_buffer::buffer_sign#0 printf_number_buffer::buffer_sign#1 ] 
 Attempting to uplift remaining variables inzp[1]:45 [ printf_number_buffer::format_zero_padding#10 printf_number_buffer::format_zero_padding#0 ]
-Uplifting [printf_number_buffer] best 28271 combination zp[1]:45 [ printf_number_buffer::format_zero_padding#10 printf_number_buffer::format_zero_padding#0 ] 
+Uplifting [printf_number_buffer] best 28249 combination zp[1]:45 [ printf_number_buffer::format_zero_padding#10 printf_number_buffer::format_zero_padding#0 ] 
 Attempting to uplift remaining variables inzp[1]:47 [ printf_number_buffer::format_upper_case#10 printf_number_buffer::format_upper_case#1 ]
-Uplifting [printf_number_buffer] best 28271 combination zp[1]:47 [ printf_number_buffer::format_upper_case#10 printf_number_buffer::format_upper_case#1 ] 
+Uplifting [printf_number_buffer] best 28249 combination zp[1]:47 [ printf_number_buffer::format_upper_case#10 printf_number_buffer::format_upper_case#1 ] 
 Attempting to uplift remaining variables inzp[1]:44 [ printf_number_buffer::format_justify_left#10 printf_number_buffer::format_justify_left#0 ]
-Uplifting [printf_number_buffer] best 28271 combination zp[1]:44 [ printf_number_buffer::format_justify_left#10 printf_number_buffer::format_justify_left#0 ] 
+Uplifting [printf_number_buffer] best 28249 combination zp[1]:44 [ printf_number_buffer::format_justify_left#10 printf_number_buffer::format_justify_left#0 ] 
 Attempting to uplift remaining variables inzp[1]:16 [ printf_string::padding#3 printf_string::padding#1 ]
-Uplifting [printf_string] best 28271 combination zp[1]:16 [ printf_string::padding#3 printf_string::padding#1 ] 
+Uplifting [printf_string] best 28249 combination zp[1]:16 [ printf_string::padding#3 printf_string::padding#1 ] 
 Attempting to uplift remaining variables inzp[1]:43 [ printf_number_buffer::format_min_length#2 ]
-Uplifting [printf_number_buffer] best 28271 combination zp[1]:43 [ printf_number_buffer::format_min_length#2 ] 
+Uplifting [printf_number_buffer] best 28249 combination zp[1]:43 [ printf_number_buffer::format_min_length#2 ] 
 Attempting to uplift remaining variables inzp[1]:25 [ printf_uint::format_upper_case#12 ]
-Uplifting [printf_uint] best 28271 combination zp[1]:25 [ printf_uint::format_upper_case#12 ] 
+Uplifting [printf_uint] best 28249 combination zp[1]:25 [ printf_uint::format_upper_case#12 ] 
 Attempting to uplift remaining variables inzp[1]:13 [ printf_string::format_justify_left#10 ]
-Uplifting [printf_string] best 28271 combination zp[1]:13 [ printf_string::format_justify_left#10 ] 
+Uplifting [printf_string] best 28249 combination zp[1]:13 [ printf_string::format_justify_left#10 ] 
 Attempting to uplift remaining variables inzp[1]:18 [ printf_sint::format_justify_left#16 ]
-Uplifting [printf_sint] best 28271 combination zp[1]:18 [ printf_sint::format_justify_left#16 ] 
+Uplifting [printf_sint] best 28249 combination zp[1]:18 [ printf_sint::format_justify_left#16 ] 
 Attempting to uplift remaining variables inzp[1]:19 [ printf_sint::format_zero_padding#16 ]
-Uplifting [printf_sint] best 28271 combination zp[1]:19 [ printf_sint::format_zero_padding#16 ] 
+Uplifting [printf_sint] best 28249 combination zp[1]:19 [ printf_sint::format_zero_padding#16 ] 
 Coalescing zero page register [ zp[2]:11 [ cputs::s#48 cputs::s#49 cputs::s#2 cputs::s#0 ] ] with [ zp[2]:14 [ printf_string::str#10 ] ] - score: 1
 Coalescing zero page register [ zp[1]:18 [ printf_sint::format_justify_left#16 ] ] with [ zp[1]:44 [ printf_number_buffer::format_justify_left#10 printf_number_buffer::format_justify_left#0 ] ] - score: 1
 Coalescing zero page register [ zp[1]:19 [ printf_sint::format_zero_padding#16 ] ] with [ zp[1]:45 [ printf_number_buffer::format_zero_padding#10 printf_number_buffer::format_zero_padding#0 ] ] - score: 1
@@ -8917,7 +8917,6 @@ printf_string: {
   __b1:
     // [258] if(0!=printf_string::format_justify_left#10) goto printf_string::@2 -- 0_neq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     bne __b2
     jmp __b8
     // printf_string::@8
@@ -8954,7 +8953,6 @@ printf_string: {
   __b7:
     // [264] if(0==printf_string::format_justify_left#10) goto printf_string::@return -- 0_eq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     beq __breturn
     jmp __b9
     // printf_string::@9
@@ -9471,7 +9469,6 @@ printf_number_buffer: {
     .label format_min_length = $e
     // [344] if(0==printf_number_buffer::format_min_length#2) goto printf_number_buffer::@1 -- 0_eq_vbuz1_then_la1 
     lda.z format_min_length
-    cmp #0
     beq __b1_from_printf_number_buffer
     // [345] phi from printf_number_buffer to printf_number_buffer::@6 [phi:printf_number_buffer->printf_number_buffer::@6]
   __b6_from_printf_number_buffer:
@@ -9497,7 +9494,6 @@ printf_number_buffer: {
     ldx.z __19
     // [350] if(0==printf_number_buffer::buffer_sign#10) goto printf_number_buffer::@13 -- 0_eq_vbuz1_then_la1 
     lda.z buffer_sign
-    cmp #0
     beq __b13_from___b14
     jmp __b7
     // printf_number_buffer::@7
@@ -9541,14 +9537,12 @@ printf_number_buffer: {
   __b1:
     // [357] if(0!=printf_number_buffer::format_justify_left#10) goto printf_number_buffer::@2 -- 0_neq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     bne __b2
     jmp __b17
     // printf_number_buffer::@17
   __b17:
     // [358] if(0!=printf_number_buffer::format_zero_padding#10) goto printf_number_buffer::@2 -- 0_neq_vbuz1_then_la1 
     lda.z format_zero_padding
-    cmp #0
     bne __b2
     jmp __b16
     // printf_number_buffer::@16
@@ -9576,7 +9570,6 @@ printf_number_buffer: {
   __b2:
     // [362] if(0==printf_number_buffer::buffer_sign#10) goto printf_number_buffer::@3 -- 0_eq_vbuz1_then_la1 
     lda.z buffer_sign
-    cmp #0
     beq __b3
     jmp __b9
     // printf_number_buffer::@9
@@ -9593,7 +9586,6 @@ printf_number_buffer: {
   __b3:
     // [365] if(0==printf_number_buffer::format_zero_padding#10) goto printf_number_buffer::@4 -- 0_eq_vbuz1_then_la1 
     lda.z format_zero_padding
-    cmp #0
     beq __b4
     jmp __b18
     // printf_number_buffer::@18
@@ -9621,7 +9613,6 @@ printf_number_buffer: {
   __b4:
     // [369] if(0==printf_number_buffer::format_upper_case#10) goto printf_number_buffer::@5 -- 0_eq_vbuz1_then_la1 
     lda.z format_upper_case
-    cmp #0
     beq __b5_from___b4
     // [370] phi from printf_number_buffer::@4 to printf_number_buffer::@11 [phi:printf_number_buffer::@4->printf_number_buffer::@11]
   __b11_from___b4:
@@ -9652,14 +9643,12 @@ printf_number_buffer: {
   __b15:
     // [374] if(0==printf_number_buffer::format_justify_left#10) goto printf_number_buffer::@return -- 0_eq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     beq __breturn
     jmp __b20
     // printf_number_buffer::@20
   __b20:
     // [375] if(0!=printf_number_buffer::format_zero_padding#10) goto printf_number_buffer::@return -- 0_neq_vbuz1_then_la1 
     lda.z format_zero_padding
-    cmp #0
     bne __breturn
     jmp __b19
     // printf_number_buffer::@19
@@ -11055,7 +11044,7 @@ mem[12] [ printf_buffer ]
 
 
 FINAL ASSEMBLER
-Score: 23737
+Score: 23715
 
   // File Comments
 // Tests printf function call rewriting
@@ -12691,7 +12680,6 @@ printf_string: {
     // if(!format.justify_left && padding)
     // [258] if(0!=printf_string::format_justify_left#10) goto printf_string::@2 -- 0_neq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     bne __b2
     // printf_string::@8
     // [259] if(0!=printf_string::padding#3) goto printf_string::@4 -- 0_neq_vbsz1_then_la1 
@@ -12724,7 +12712,6 @@ printf_string: {
     // if(format.justify_left && padding)
     // [264] if(0==printf_string::format_justify_left#10) goto printf_string::@return -- 0_eq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     beq __breturn
     // printf_string::@9
     // [265] if(0!=printf_string::padding#3) goto printf_string::@5 -- 0_neq_vbsz1_then_la1 
@@ -13221,7 +13208,6 @@ printf_number_buffer: {
     // if(format.min_length)
     // [344] if(0==printf_number_buffer::format_min_length#2) goto printf_number_buffer::@1 -- 0_eq_vbuz1_then_la1 
     lda.z format_min_length
-    cmp #0
     beq __b6
     // [345] phi from printf_number_buffer to printf_number_buffer::@6 [phi:printf_number_buffer->printf_number_buffer::@6]
     // printf_number_buffer::@6
@@ -13245,7 +13231,6 @@ printf_number_buffer: {
     // if(buffer.sign)
     // [350] if(0==printf_number_buffer::buffer_sign#10) goto printf_number_buffer::@13 -- 0_eq_vbuz1_then_la1 
     lda.z buffer_sign
-    cmp #0
     beq __b13
     // printf_number_buffer::@7
     // len++;
@@ -13280,12 +13265,10 @@ printf_number_buffer: {
     // if(!format.justify_left && !format.zero_padding && padding)
     // [357] if(0!=printf_number_buffer::format_justify_left#10) goto printf_number_buffer::@2 -- 0_neq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     bne __b2
     // printf_number_buffer::@17
     // [358] if(0!=printf_number_buffer::format_zero_padding#10) goto printf_number_buffer::@2 -- 0_neq_vbuz1_then_la1 
     lda.z format_zero_padding
-    cmp #0
     bne __b2
     // printf_number_buffer::@16
     // [359] if(0!=printf_number_buffer::padding#10) goto printf_number_buffer::@8 -- 0_neq_vbsz1_then_la1 
@@ -13311,7 +13294,6 @@ printf_number_buffer: {
     // if(buffer.sign)
     // [362] if(0==printf_number_buffer::buffer_sign#10) goto printf_number_buffer::@3 -- 0_eq_vbuz1_then_la1 
     lda.z buffer_sign
-    cmp #0
     beq __b3
     // printf_number_buffer::@9
     // cputc(buffer.sign)
@@ -13325,7 +13307,6 @@ printf_number_buffer: {
     // if(format.zero_padding && padding)
     // [365] if(0==printf_number_buffer::format_zero_padding#10) goto printf_number_buffer::@4 -- 0_eq_vbuz1_then_la1 
     lda.z format_zero_padding
-    cmp #0
     beq __b4
     // printf_number_buffer::@18
     // [366] if(0!=printf_number_buffer::padding#10) goto printf_number_buffer::@10 -- 0_neq_vbsz1_then_la1 
@@ -13351,7 +13332,6 @@ printf_number_buffer: {
     // if(format.upper_case)
     // [369] if(0==printf_number_buffer::format_upper_case#10) goto printf_number_buffer::@5 -- 0_eq_vbuz1_then_la1 
     lda.z format_upper_case
-    cmp #0
     beq __b5
     // [370] phi from printf_number_buffer::@4 to printf_number_buffer::@11 [phi:printf_number_buffer::@4->printf_number_buffer::@11]
     // printf_number_buffer::@11
@@ -13375,12 +13355,10 @@ printf_number_buffer: {
     // if(format.justify_left && !format.zero_padding && padding)
     // [374] if(0==printf_number_buffer::format_justify_left#10) goto printf_number_buffer::@return -- 0_eq_vbuz1_then_la1 
     lda.z format_justify_left
-    cmp #0
     beq __breturn
     // printf_number_buffer::@20
     // [375] if(0!=printf_number_buffer::format_zero_padding#10) goto printf_number_buffer::@return -- 0_neq_vbuz1_then_la1 
     lda.z format_zero_padding
-    cmp #0
     bne __breturn
     // printf_number_buffer::@19
     // [376] if(0!=printf_number_buffer::padding#10) goto printf_number_buffer::@12 -- 0_neq_vbsz1_then_la1 
