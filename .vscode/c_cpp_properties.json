@@ -12,7 +12,10 @@
                 "_UNICODE",
                 "byte = unsigned char",
                 "word = unsigned int",
-                "dword = unsigned long"
+                "dword = unsigned long",
+                "__mem=",
+                "__ssa=",
+                "__ma="
             ],
             "windowsSdkVersion": "10.0.17763.0",
             "compilerPath": "D:/Users/svenv/OneDrive/Documents/6502/bin/kickc_dev.bat",
