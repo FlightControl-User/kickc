@@ -7,16 +7,16 @@
 
 // --- VERA function encapsulation ---
 
-word  vera_mapbase_offset[2] = {0,0};
-byte  vera_mapbase_bank[2] = {0,0};
-dword vera_mapbase_address[2] = {0,0};
+volatile word  vera_mapbase_offset[2] = {0,0};
+volatile byte  vera_mapbase_bank[2] = {0,0};
+volatile dword vera_mapbase_address[2] = {0,0};
 
-word  vera_tilebase_offset[2] = {0,0};
-byte  vera_tilebase_bank[2] = {0,0};
-dword vera_tilebase_address[2] = {0,0};
+volatile word  vera_tilebase_offset[2] = {0,0};
+volatile byte  vera_tilebase_bank[2] = {0,0};
+volatile dword vera_tilebase_address[2] = {0,0};
 
-byte vera_layer_rowshift[2] = {0,0};
-word vera_layer_rowskip[2] = {0,0};
+volatile byte vera_layer_rowshift[2] = {0,0};
+volatile word vera_layer_rowskip[2] = {0,0};
 
 const byte vera_layer_hflip[2] = {0,0x04};
 const byte vera_layer_vflip[2] = {0,0x08};

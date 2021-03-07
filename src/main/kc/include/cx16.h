@@ -38,6 +38,9 @@ void()** const KERNEL_IRQ = 0x0314;
 void()** const KERNEL_BRK = 0x0316;
 
 
+byte const CX16_ROM_KERNAL = 0;
+byte const CX16_ROM_BASIC = 4;
+
 // VRAM Address of the default screen
 char * const DEFAULT_SCREEN = 0x0000;
 // VRAM Bank (0/1) of the default screen

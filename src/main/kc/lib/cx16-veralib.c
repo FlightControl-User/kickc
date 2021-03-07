@@ -1026,14 +1026,16 @@ void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
     // Set address
     *VERA_ADDRX_L = <(<vsrc);
     *VERA_ADDRX_M = >(<vsrc);
-    *VERA_ADDRX_H = VERA_INC_1 | <(>vsrc);
+    *VERA_ADDRX_H = <(>vsrc);
+    *VERA_ADDRX_H |= VERA_INC_1;
 
     // Select DATA1
     *VERA_CTRL |= VERA_ADDRSEL;
     // Set address
     *VERA_ADDRX_L = <(<vdest);
     *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = VERA_INC_1 | <(>vdest);
+    *VERA_ADDRX_H = <(>vdest);
+    *VERA_ADDRX_H |= VERA_INC_1;
 
     // Transfer the data
     for(dword i=0; i<num; i++) {
