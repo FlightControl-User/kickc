@@ -75,9 +75,9 @@ byte const VERA_DECR_160 = 0xd8;
 byte const VERA_DECR_320 = 0xe8;
 byte const VERA_DECR_640 = 0xf8;
 // $9F23	DATA0	VRAM Data port 0
-byte* const VERA_DATA0 = 0x9f23;
+byte* VERA_DATA0 = 0x9f23;
 // $9F24	DATA1	VRAM Data port 1
-byte* const VERA_DATA1 = 0x9f24;
+byte* VERA_DATA1 = 0x9f24;
 // $9F25	CTRL Control
 // Bit 7: Reset
 // Bit 1: DCSEL
