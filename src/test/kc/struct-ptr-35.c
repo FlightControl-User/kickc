@@ -1,8 +1,3 @@
-#include <conio.h>
-#include <stdlib.h>
-#include <division.h>
-#include <printf.h>
-
 struct Tile {
     dword *Tiles;
     word Offset;
@@ -18,15 +13,10 @@ struct Tile S2 = {Enemy2Sprites, 50, 128, "Jesper" };
 struct Tile *TileDB[2] = {&S1, &S2}; 
 
 void main() {
+    char * const SCREEN = 0x0400;
 
-    // TileDB[0] = &S1;
-    // TileDB[1] = &S2;
-
-
-    for(int i:0..9) {
-        byte rnd = (byte)modr16u(rand(),2,0);
-        asm {.byte $db}
-        struct Tile *Tile = TileDB[rnd];
-        printf("rnd = %d, offset = %u, name = %s\n", (int)rnd, Tile->Offset, Tile->Name);
+    for(int i:0..1) {
+        struct Tile *tile = TileDB[i];
+        SCREEN[i] =  tile->Count;
     }
 }
