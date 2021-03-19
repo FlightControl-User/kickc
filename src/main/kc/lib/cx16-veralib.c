@@ -1037,10 +1037,28 @@ void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
     *VERA_ADDRX_H = <(>vdest);
     *VERA_ADDRX_H |= VERA_INC_1;
 
-    // Transfer the data
-    for(dword i=0; i<num; i++) {
-        *VERA_DATA1 = *VERA_DATA0;
+    // Transfer the data efficiently, we make different loops for byte, word and dword size!
+    if( >num == 0x0000 ) {
+        if( >(<num) == 0x00 ) {
+            // the size is only a byte, this is the fastest loop!
+            byte c = <(<num);
+            for(byte i=0; i<c; i++) {
+                *VERA_DATA1 = *VERA_DATA0;
+            }
+        } else {
+            // the size is a word.
+            word c = <num;
+            for(word i=0; i<c; i++) {
+                *VERA_DATA1 = *VERA_DATA0;
+            }
+        } 
+    } else {
+        // the size is a dword.
+        dword c = num;
+        for(dword i=0; i<c; i++) {
+            *VERA_DATA1 = *VERA_DATA0;
         }
+    }
 }
 
 // Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.

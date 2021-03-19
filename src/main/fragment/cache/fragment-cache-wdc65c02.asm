@@ -5118,3 +5118,11 @@ sta {z1}
 lsr $ff
 ror {z1}+1
 ror {z1}
+//FRAGMENT vbuz1_eq_vbuz2_then_la1
+lda {z1}
+cmp {z2}
+beq {la1}
+//FRAGMENT vwuz1_eq_0_then_la1
+lda {z1}
+ora {z1}+1
+beq {la1}
