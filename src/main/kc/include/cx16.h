@@ -7,6 +7,8 @@
 #include <cx16-vera.h>
 #include <mos6522.h>
 
+#pragma zp_reserve(0x01, 0x02, 0x80..0xA8)
+
 // The VIA#1: ROM/RAM Bank Control
 // Port A Bits 0-7 RAM bank
 // Port B Bits 0-2 ROM bank

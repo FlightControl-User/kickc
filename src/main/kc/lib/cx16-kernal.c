@@ -376,7 +376,7 @@ char cbm_k_readst() {
 
 
 /*
-B-15. Function Name: LOAD
+Function Name: LOAD
 
   Purpose: Load RAM from device
   Call address: $FFD5 (hex) 65493 (decimal)
@@ -468,3 +468,4 @@ char getin() {
     }
     return ch;
 }
+

@@ -34,7 +34,7 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
     byte* addr = ((<address)&0x1FFF); // stip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
     
-    cx16_ram_bank(bank);
+    char current_bank = cx16_ram_bank(bank);
 
     cbm_k_setnam(filename);
     cbm_k_setlfs(channel, device, secondary);
@@ -59,7 +59,7 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
     status = cbm_k_close(channel);
     cbm_k_clrchn();
 
-    cx16_ram_bank(1);
+    cx16_ram_bank(current_bank);
     return status;
 }
 

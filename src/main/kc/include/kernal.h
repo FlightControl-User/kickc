@@ -13,6 +13,8 @@ const word CBM_CLOSE  = 0xFFC3; // Close a logical file.
 const word CBM_CLRCHN = 0xFFCC; // Close all logical files.
 const word CBM_LOAD   = 0xFFD5; // Load a logical file.
 
+
+
 #if defined(__CX16__)
 #include "cx16-kernal.h"
 #else
