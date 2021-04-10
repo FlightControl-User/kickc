@@ -130,7 +130,7 @@ inline void vera_sprite_height_32(byte sprite);
 inline void vera_sprite_height_64(byte sprite);
 void vera_sprite_height(byte sprite, byte height);
 inline void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr);
-inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE sprite_attr);
+inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE *sprite_attr);
 inline void vera_sprite_palette_offset(byte sprite, byte palette_offset);
 inline void vera_sprite_on();
 inline void vera_sprite_off();

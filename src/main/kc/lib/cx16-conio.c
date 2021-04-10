@@ -30,17 +30,17 @@
 #include <string.h>
 
 // The current cursor x-position
-volatile __mem unsigned byte conio_cursor_x[2] = {0,0};
+__mem volatile unsigned byte conio_cursor_x[2] = {0,0};
 // The current cursor y-position
-volatile __mem unsigned byte conio_cursor_y[2] = {0,0};
+__mem volatile unsigned byte conio_cursor_y[2] = {0,0};
 // The current text cursor line start
-volatile __mem unsigned word conio_line_text[2] = {0x0000,0x0000};
+__mem volatile unsigned word conio_line_text[2] = {0x0000,0x0000};
 // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
 // If disabled the cursor just moves back to (0,0) instead
-volatile __mem unsigned byte conio_scroll_enable[2] = {1,1};
+__mem volatile unsigned byte conio_scroll_enable[2] = {1,1};
 
 
-volatile __mem struct CX16_CONIO cx16_conio;
+__mem volatile struct CX16_CONIO cx16_conio;
 
 
 
