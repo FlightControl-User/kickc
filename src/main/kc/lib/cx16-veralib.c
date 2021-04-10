@@ -794,7 +794,7 @@ void vera_sprite_vflip(byte sprite, byte vflip) {
     }
 }
 
-inline void vera_sprite_zdepth_disable(byte sprite) {
+inline void vera_sprite_disable(byte sprite) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = <sprite_offset+6;
@@ -842,7 +842,7 @@ void vera_sprite_zdepth(byte sprite, byte zdepth) {
             vera_sprite_zdepth_between_background_and_layer0(sprite);
             break;
         case 0:
-            vera_sprite_zdepth_disable(sprite);
+            vera_sprite_disable(sprite);
             break;
     }
 }

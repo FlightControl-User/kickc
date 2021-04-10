@@ -5434,3 +5434,156 @@ bne {la1}
 lda {c1}
 ldy #0
 sta ({z1}),y
+//FRAGMENT vwsz1=pwsz2_derefidx_vbuc1
+ldy #{c1}
+lda ({z2}),y
+sta {z1}
+iny
+lda ({z2}),y
+sta {z1}+1
+//FRAGMENT vwsz1=vwsz2_plus_vbuz3
+lda {z3}
+clc
+adc {z2}
+sta {z1}
+lda {z2}+1
+adc #0
+sta {z1}+1
+//FRAGMENT pwsz1_derefidx_vbuc1=vwsz2
+ldy #{c1}
+lda {z2}
+sta ({z1}),y
+iny
+lda {z2}+1
+sta ({z1}),y
+//FRAGMENT vwsz1_gt_0_then_la1
+lda {z1}+1
+bne !+
+lda {z1}
+beq !e+
+lsr
+!:
+bpl {la1}
+!e:
+//FRAGMENT vbuz1=vbuz2_plus_2
+lda {z2}
+clc
+adc #2
+sta {z1}
+//FRAGMENT 0_eq__deref_pbuz1_then_la1
+ldy #0
+lda ({z1}),y
+cmp #0
+beq {la1}
+//FRAGMENT vwsz1=vwsz1_plus_vbuz2
+clc
+lda {z1}
+adc {z2}
+sta {z1}
+lda {z1}+1
+adc #0
+sta {z1}+1
+//FRAGMENT pssz1=_ptr_vbuz2
+lda {z2}
+sta {z1}
+lda #0
+sta {z1}+1
+//FRAGMENT vbsz1=pbsz2_derefidx_vbuc1
+ldy #{c1}
+lda ({z2}),y
+sta {z1}
+//FRAGMENT vwsz1=vwsz2_plus_vbsz3
+lda {z3}
+pha
+clc
+adc {z2}
+sta {z1}
+pla
+ora #$7f
+bmi !+
+lda #0
+!:
+adc {z2}+1
+sta {z1}+1
+//FRAGMENT pbsz1_derefidx_vbuc1=vbsc2
+lda #{c2}
+ldy #{c1}
+sta ({z1}),y
+//FRAGMENT vwsz1=vwsz1_plus_vbsz2
+lda {z2}
+pha
+clc
+adc {z1}
+sta {z1}
+pla
+ora #$7f
+bmi !+
+lda #0
+!:
+adc {z1}+1
+sta {z1}+1
+//FRAGMENT pwsz1_derefidx_vbuc1=pwsz1_derefidx_vbuc1_plus_pbsz1_derefidx_vbuc2
+ldy #{c2}
+lda ({z1}),y
+sta $fe
+ora #$7f
+bmi !+
+lda #0
+!:
+sta $ff
+ldy #{c1}
+clc
+lda ({z1}),y
+adc $fe
+sta ({z1}),y
+iny
+lda ({z1}),y
+adc $fe
+sta ({z1}),y
+//FRAGMENT vwsz1_ge_0_then_la1
+lda {z1}+1
+bpl {la1}
+//FRAGMENT pbsz1_derefidx_vbuc1=pbsz1_derefidx_vbuc1_plus_pbsz1_derefidx_vbuc2
+ldy #{c2}
+lda ({z1}),y
+ldy #{c1}
+tax
+lda ({z1}),y
+stx $ff
+clc
+adc $ff
+sta ({z1}),y
+//FRAGMENT vbsz1_gt_0_then_la1
+lda {z1}
+cmp #0
+beq !+
+bpl {la1}
+!:
+//FRAGMENT vwuz1=_word_vbsz2
+lda {z2}
+sta {z1}
+// sign-extend the byte
+ora #$7f
+bmi !+
+lda #0
+!:
+sta {z1}+1
+//FRAGMENT vbsz1=vbsz2_ror_1
+lda {z2}
+cmp #$80
+ror
+sta {z1}
+//FRAGMENT pbsz1_derefidx_vbuc1=vbsz2
+lda {z2}
+ldy #{c1}
+sta ({z1}),y
+//FRAGMENT vbsz1=vbsz1_ror_1
+lda {z1}
+cmp #$80
+ror
+sta {z1}
+//FRAGMENT vwsz1=vwsz2
+lda {z2}
+sta {z1}
+lda {z2}+1
+sta {z1}+1

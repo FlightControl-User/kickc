@@ -74,15 +74,15 @@ Function Name: MOUSE_GET
   The caller passes the offset of a zero-page location in .X, 
   which the routine will populate with the mouse position in 4 consecutive bytes:
 
-  Offset	Size	Description
-  0	        2	    X Position
-  2	        2	    Y Position
+  Offset  Size    Description
+  0	      2       X Position
+  2	      2       Y Position
   The state of the mouse buttons is returned in the .A register:
 
-  Bit	Description
-  0     Left Button
-  1     Right Button
-  2     Middle Button
+  Bit      Description
+  0        Left Button
+  1        Right Button
+  2        Middle Button
   If a button is pressed, the corresponding bit is set.
 
   EXAMPLE:

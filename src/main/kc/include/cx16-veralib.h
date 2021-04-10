@@ -114,7 +114,7 @@ void vera_sprite_hflip(byte sprite, byte hflip);
 inline void vera_sprite_vflip_on(byte sprite);
 inline void vera_sprite_vflip_off(byte sprite);
 void vera_sprite_vflip(byte sprite, byte vflip);
-inline void vera_sprite_zdepth_disable(byte sprite);
+inline void vera_sprite_disable(byte sprite);
 inline void vera_sprite_zdepth_between_background_and_layer0(byte sprite);
 inline void vera_sprite_zdepth_between_layer0_and_layer1(byte sprite);
 inline void vera_sprite_zdepth_in_front(byte sprite);
