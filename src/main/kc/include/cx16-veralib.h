@@ -132,8 +132,14 @@ void vera_sprite_height(byte sprite, byte height);
 inline void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr);
 inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE *sprite_attr);
 inline void vera_sprite_palette_offset(byte sprite, byte palette_offset);
-inline void vera_sprite_on();
-inline void vera_sprite_off();
+inline void vera_sprite_collision_mask(byte sprite, byte mask);
+inline void vera_sprites_show();
+inline void vera_sprites_hide();
+
+inline void vera_sprites_collision_on();
+inline void vera_sprites_collision_off();
+inline char vera_sprite_is_collision();
+inline void vera_sprite_collision_clear();
 
 void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num );
 void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num );

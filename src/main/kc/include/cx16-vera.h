@@ -120,6 +120,7 @@ byte* const VERA_IRQLINE_L = 0x9f28;
 // Bit 0-1: Output Mode     0: Video disabled, 1: VGA output, 2: NTSC composite, 3: RGB interlaced, composite sync (via VGA connector)
 byte* const VERA_DC_VIDEO = 0x9f29;
 byte const VERA_SPRITES_ENABLE = 0x40;
+byte const VERA_SPRITES_COLLISIONS = 0x04;
 byte const VERA_LAYER1_ENABLE = 0x20;
 byte const VERA_LAYER0_ENABLE = 0x10;
 byte const VERA_CROMA_DISABLE = 0x04;
@@ -298,3 +299,5 @@ byte const VERA_SPRITE_HEIGHT_64   = 0xC0;
 byte const VERA_SPRITE_HEIGHT_MASK = 0xC0;
 
 byte const VERA_SPRITE_PALETTE_OFFSET_MASK = 0x0F;
+
+byte const VERA_SPRITE_COLLISION_MASK = 0xF0;

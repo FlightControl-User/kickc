@@ -963,6 +963,15 @@ inline void vera_sprite_palette_offset(byte sprite, byte palette_offset) {
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_PALETTE_OFFSET_MASK | palette_offset;
 }
 
+inline void vera_sprite_collision_mask(byte sprite, byte mask) {
+    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = <sprite_offset+6;
+    *VERA_ADDRX_M = >sprite_offset+6;
+    *VERA_ADDRX_H = VERA_INC_0 | <(>VERA_SPRITE_ATTR);
+    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_COLLISION_MASK | mask << 4;
+}
+
 inline void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     memcpy_to_vram(1, sprite_offset, &sprite_attr, sizeof(sprite_attr));
@@ -973,14 +982,30 @@ inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE *sprite_a
     memget_from_vram(1, sprite_offset, sprite_attr, sizeof(struct VERA_SPRITE));
 }
 
-inline void vera_sprite_on() {
+inline void vera_sprites_show() {
     *VERA_CTRL &= ~VERA_DCSEL;
     *VERA_DC_VIDEO |= VERA_SPRITES_ENABLE;
 }
 
-inline void vera_sprite_off() {
+inline void vera_sprites_hide() {
     *VERA_CTRL &= ~VERA_DCSEL;
-    *VERA_DC_VIDEO &= VERA_SPRITES_ENABLE;
+    *VERA_DC_VIDEO &= ~VERA_SPRITES_ENABLE;
+}
+
+inline void vera_sprites_collision_on() {
+    *VERA_IEN |= VERA_SPRITES_COLLISIONS;
+}
+
+inline void vera_sprites_collision_off() {
+    *VERA_IEN &= ~VERA_SPRITES_COLLISIONS;
+}
+
+inline char vera_sprite_is_collision() {
+    return( *VERA_ISR & VERA_SPRITES_COLLISIONS );
+}
+
+inline void vera_sprite_collision_clear() {
+    *VERA_ISR &= VERA_SPRITES_COLLISIONS;
 }
 
 // --- TILE FUNCTIONS ---

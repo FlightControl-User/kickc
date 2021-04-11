@@ -5587,3 +5587,128 @@ lda {z2}
 sta {z1}
 lda {z2}+1
 sta {z1}+1
+//FRAGMENT pbuz1_derefidx_vbuc1_eq_vbuc2_then_la1
+lda #{c2}
+ldy #{c1}
+cmp ({z1}),y
+beq {la1}
+//FRAGMENT pbuz1_derefidx_vbuc1_lt_vbuc2_then_la1
+ldy #{c1}
+lda ({z1}),y
+
+cmp #{c2}
+bcc {la1}
+//FRAGMENT vbuz1=pbuz2_derefidx_vbuc1_plus_1
+ldy #{c1}
+lda ({z2}),y
+inc
+sta {z1}
+//FRAGMENT vbuz1=vbuc1_plus_vbuz1
+lda #{c1}
+clc
+adc {z1}
+sta {z1}
+//FRAGMENT vwsz1=vwsz2_rol_3
+lda {z2}
+asl
+sta {z1}
+lda {z2}+1
+rol
+sta {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT vwsz1=vwsz2_rol_2
+lda {z2}
+asl
+sta {z1}
+lda {z2}+1
+rol
+sta {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT vwsz1=vbsc1_plus_vwsz2
+clc
+lda {z2}
+adc #<{c1}
+sta {z1}
+lda {z2}+1
+adc #>{c1}
+sta {z1}+1
+//FRAGMENT pwsz1_derefidx_vbuc1=vbsc2
+NO_SYNTHESIS
+//FRAGMENT pwsz1_derefidx_vbuc1=vwuc2
+NO_SYNTHESIS
+//FRAGMENT pwsz1_derefidx_vbuc1=vwsc2
+ldy #{c1}
+lda #<{c2}
+sta ({z1}),y
+iny
+lda #>{c2}
+sta ({z1}),y
+//FRAGMENT vwsz1=vwsz2_plus_vwsz1
+lda {z1}
+clc
+adc {z2}
+sta {z1}
+lda {z1}+1
+adc {z2}+1
+sta {z1}+1
+//FRAGMENT vwsz1=vbsc1_plus_vwsz1
+clc
+lda {z1}
+adc #<{c1}
+sta {z1}
+lda {z1}+1
+adc #>{c1}
+sta {z1}+1
+//FRAGMENT vwsz1=vwsz1_rol_2
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT pbuz1_derefidx_vbuc1=_dec_pbuz1_derefidx_vbuc1
+ldy #{c1}
+lda ({z1}),y
+sec
+sbc #1
+sta ({z1}),y
+//FRAGMENT 0_eq_pbuz1_derefidx_vbuc1_then_la1
+ldy #{c1}
+lda ({z1}),y
+
+cmp #0
+beq {la1}
+//FRAGMENT 0_neq_pbuz1_derefidx_vbuc1_then_la1
+ldy #{c1}
+lda ({z1}),y
+
+cmp #0
+bne {la1}
+//FRAGMENT vwsz1=vwsz2_plus_vbsc1
+clc
+lda {z2}
+adc #<{c1}
+sta {z1}
+lda {z2}+1
+adc #>{c1}
+sta {z1}+1
+//FRAGMENT vwsz1_lt_vwsz2_then_la1
+lda {z1}
+cmp {z2}
+lda {z1}+1
+sbc {z2}+1
+bvc !+
+eor #$80
+!:
+bmi {la1}
+//FRAGMENT vwsz1_le_vwsz2_then_la1
+lda {z2}
+cmp {z1}
+lda {z2}+1
+sbc {z1}+1
+bvc !+
+eor #$80
+!:
+bpl {la1}
