@@ -100,7 +100,7 @@ byte main::y#3
 byte main::y#4
 byte main::y#5
 void print(byte print::idx , byte print::val)
-const byte* print::SCREEN = (byte*)$400
+constant byte* print::SCREEN = (byte*)$400
 byte print::idx !reg byte x
 byte print::idx#0 !reg byte x
 byte print::idx#1 !reg byte x
@@ -448,7 +448,7 @@ byte main::y
 byte main::y#1 reg byte x 151.5
 byte main::y#4 reg byte x 150.375
 void print(byte print::idx , byte print::val)
-const byte* print::SCREEN = (byte*) 1024
+constant byte* print::SCREEN = (byte*) 1024
 byte print::idx !reg byte x
 byte print::idx#0 !reg byte x 1001.0
 byte print::idx#1 !reg byte x 11002.0
@@ -507,7 +507,7 @@ main: {
     // [3] phi main::a#2 = main::a#1 [phi:main::@6->main::@3#1] -- register_copy 
     // main::@3
   __b3:
-    // val1 = a+x
+    // register(A) byte val1 = a+x
     // [4] main::val1#0 = main::a#2 + main::x#2 -- vbuaa=vbuz1_plus_vbuyy 
     tya
     clc

@@ -590,21 +590,21 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte* BITMAP = (byte*)$2000
-const nomodify byte BLACK = 0
-const byte* COSTAB = SINTAB+$40
-const nomodify byte* D011 = (byte*)$d011
-const nomodify byte* D018 = (byte*)$d018
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const byte* SCREEN = (byte*)$400
-const byte* SINTAB[$180]  = kickasm {{ .fill $180, 99.5+99.5*sin(i*2*PI/256)  }}
-const nomodify byte VICII_BMM = $20
-const nomodify byte VICII_DEN = $10
-const nomodify byte VICII_RSEL = 8
-const nomodify byte WHITE = 1
+constant byte* BITMAP = (byte*)$2000
+constant const byte BLACK = 0
+constant byte* COSTAB = SINTAB+$40
+constant byte* const D011 = (byte*)$d011
+constant byte* const D018 = (byte*)$d018
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant byte* SCREEN = (byte*)$400
+constant byte* SINTAB[$180]  = kickasm {{ .fill $180, 99.5+99.5*sin(i*2*PI/256)  }}
+constant const byte VICII_BMM = $20
+constant const byte VICII_DEN = $10
+constant const byte VICII_RSEL = 8
+constant const byte WHITE = 1
 void __start()
 word abs_u16(word abs_u16::w)
 byte~ abs_u16::$0
@@ -910,9 +910,9 @@ byte bitmap_plot::y#1
 byte bitmap_plot::y#2
 byte bitmap_plot::y#3
 byte bitmap_plot::y#4
-const to_nomodify byte* bitmap_plot_bit[$100]  = { fill( $100, 0) }
-const to_nomodify byte* bitmap_plot_yhi[$100]  = { fill( $100, 0) }
-const to_nomodify byte* bitmap_plot_ylo[$100]  = { fill( $100, 0) }
+constant const byte* bitmap_plot_bit[$100]  = { fill( $100, 0) }
+constant const byte* bitmap_plot_yhi[$100]  = { fill( $100, 0) }
+constant const byte* bitmap_plot_ylo[$100]  = { fill( $100, 0) }
 byte* bitmap_screen
 byte* bitmap_screen#0
 byte* bitmap_screen#1
@@ -1420,6 +1420,8 @@ Resolved ranged next value [40] bitmap_init::y#1 = ++ bitmap_init::y#2 to ++
 Resolved ranged comparison value [42] if(bitmap_init::y#1!=rangelast(0,$ff)) goto bitmap_init::@5 to 0
 Simplifying expression containing zero bitmap_clear::$0 in [47] bitmap_clear::col#0 = bitmap_clear::$0 + bitmap_clear::bgcol#0
 Successful SSA optimization PassNSimplifyExpressionWithZero
+Removing unused block main::@return
+Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused variable memset::return#2 and assignment [35] memset::return#2 = memset::str#3
 Eliminating unused variable memset::return#3 and assignment [37] memset::return#3 = memset::str#3
 Eliminating unused constant bitmap_clear::bgcol#0
@@ -1428,8 +1430,6 @@ Eliminating unused constant bitmap_gfx#17
 Successful SSA optimization PassNEliminateUnusedVars
 Eliminating unused constant BLACK
 Successful SSA optimization PassNEliminateUnusedVars
-Removing unused block main::@return
-Successful SSA optimization Pass2EliminateUnusedBlocks
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
@@ -3483,20 +3483,20 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Fixing long branch [198] beq __b4 to bne
 
 FINAL SYMBOL TABLE
-const byte* BITMAP = (byte*) 8192
-const byte* COSTAB = SINTAB+$40
-const nomodify byte* D011 = (byte*) 53265
-const nomodify byte* D018 = (byte*) 53272
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const byte* SCREEN = (byte*) 1024
-const byte* SINTAB[$180]  = kickasm {{ .fill $180, 99.5+99.5*sin(i*2*PI/256)  }}
-const nomodify byte VICII_BMM = $20
-const nomodify byte VICII_DEN = $10
-const nomodify byte VICII_RSEL = 8
-const nomodify byte WHITE = 1
+constant byte* BITMAP = (byte*) 8192
+constant byte* COSTAB = SINTAB+$40
+constant byte* const D011 = (byte*) 53265
+constant byte* const D018 = (byte*) 53272
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant byte* SCREEN = (byte*) 1024
+constant byte* SINTAB[$180]  = kickasm {{ .fill $180, 99.5+99.5*sin(i*2*PI/256)  }}
+constant const byte VICII_BMM = $20
+constant const byte VICII_DEN = $10
+constant const byte VICII_RSEL = 8
+constant const byte WHITE = 1
 word abs_u16(word abs_u16::w)
 byte~ abs_u16::$0 reg byte a 2002.0
 byte~ abs_u16::$1 reg byte a 2002.0
@@ -3512,7 +3512,7 @@ word abs_u16::w#2 w zp[2]:12 801.25
 void bitmap_clear(byte bitmap_clear::bgcol , byte bitmap_clear::fgcol)
 byte bitmap_clear::bgcol
 byte bitmap_clear::col
-const byte bitmap_clear::col#0 col = WHITE*$10
+constant byte bitmap_clear::col#0 col = WHITE*$10
 byte bitmap_clear::fgcol
 byte* bitmap_gfx
 void bitmap_init(byte* bitmap_init::gfx , byte* bitmap_init::screen)
@@ -3597,9 +3597,9 @@ byte bitmap_plot::y#1 reg byte a 20002.0
 byte bitmap_plot::y#2 reg byte a 202.0
 byte bitmap_plot::y#3 reg byte a 20002.0
 byte bitmap_plot::y#4 reg byte a 220206.0
-const to_nomodify byte* bitmap_plot_bit[$100]  = { fill( $100, 0) }
-const to_nomodify byte* bitmap_plot_yhi[$100]  = { fill( $100, 0) }
-const to_nomodify byte* bitmap_plot_ylo[$100]  = { fill( $100, 0) }
+constant const byte* bitmap_plot_bit[$100]  = { fill( $100, 0) }
+constant const byte* bitmap_plot_yhi[$100]  = { fill( $100, 0) }
+constant const byte* bitmap_plot_ylo[$100]  = { fill( $100, 0) }
 byte* bitmap_screen
 void main()
 word~ main::$13 zp[2]:6 22.0
@@ -3612,7 +3612,7 @@ byte main::i#1 i zp[1]:2 22.0
 byte main::i#2 i zp[1]:2 3.3000000000000003
 byte* main::toD0181_gfx
 byte main::toD0181_return
-const byte main::toD0181_return#0 toD0181_return = >(word)SCREEN&$3fff*4|>(word)BITMAP/4&$f
+constant byte main::toD0181_return#0 toD0181_return = >(word)SCREEN&$3fff*4|>(word)BITMAP/4&$f
 byte* main::toD0181_screen
 void* memset(void* memset::str , byte memset::c , word memset::num)
 byte memset::c
@@ -3987,7 +3987,7 @@ bitmap_line: {
     // abs_u16(x2-x1)
     // [48] abs_u16::return#0 = abs_u16::return#4
     // bitmap_line::@12
-    // dx = abs_u16(x2-x1)
+    // unsigned int dx = abs_u16(x2-x1)
     // [49] bitmap_line::dx#0 = abs_u16::return#0 -- vwuz1=vwuz2 
     lda.z abs_u16.return
     sta.z dx
@@ -4009,7 +4009,7 @@ bitmap_line: {
     // abs_u16(y2-y1)
     // [52] abs_u16::return#1 = abs_u16::return#4
     // bitmap_line::@13
-    // dy = abs_u16(y2-y1)
+    // unsigned int dy = abs_u16(y2-y1)
     // [53] bitmap_line::dy#0 = abs_u16::return#1
     // if(dx==0 && dy==0)
     // [54] if(bitmap_line::dx#0!=0) goto bitmap_line::@1 -- vwuz1_neq_0_then_la1 
@@ -4041,7 +4041,7 @@ bitmap_line: {
     // sgn_u16(x2-x1)
     // [58] sgn_u16::return#0 = sgn_u16::return#4
     // bitmap_line::@14
-    // sx = sgn_u16(x2-x1)
+    // unsigned int sx = sgn_u16(x2-x1)
     // [59] bitmap_line::sx#0 = sgn_u16::return#0 -- vwuz1=vwuz2 
     lda.z sgn_u16.return
     sta.z sx
@@ -4063,7 +4063,7 @@ bitmap_line: {
     // sgn_u16(y2-y1)
     // [62] sgn_u16::return#1 = sgn_u16::return#4
     // bitmap_line::@15
-    // sy = sgn_u16(y2-y1)
+    // unsigned int sy = sgn_u16(y2-y1)
     // [63] bitmap_line::sy#0 = sgn_u16::return#1
     // if(dx > dy)
     // [64] if(bitmap_line::dx#0>bitmap_line::dy#0) goto bitmap_line::@2 -- vwuz1_gt_vwuz2_then_la1 
@@ -4076,7 +4076,7 @@ bitmap_line: {
     bcc __b2
   !:
     // bitmap_line::@5
-    // e = dx/2
+    // unsigned int e = dx/2
     // [65] bitmap_line::e#0 = bitmap_line::dx#0 >> 1 -- vwuz1=vwuz2_ror_1 
     lda.z dx+1
     lsr
@@ -4179,7 +4179,7 @@ bitmap_line: {
     rts
     // bitmap_line::@2
   __b2:
-    // e = dy/2
+    // unsigned int e = dy/2
     // [82] bitmap_line::e1#0 = bitmap_line::dy#0 >> 1 -- vwuz1=vwuz2_ror_1 
     lda.z dy+1
     lsr
@@ -4292,7 +4292,7 @@ memset: {
     beq __breturn
   !:
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [99] memset::end#0 = (byte*)memset::str#3 + memset::num#2 -- pbuz1=pbuz2_plus_vwuz1 
     lda.z end
     clc
@@ -4413,7 +4413,7 @@ bitmap_plot: {
     .label __0 = $1b
     .label plotter = $19
     .label x = 6
-    // plotter = (char*) { bitmap_plot_yhi[y], bitmap_plot_ylo[y] }
+    // char* plotter = (char*) { bitmap_plot_yhi[y], bitmap_plot_ylo[y] }
     // [121] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuaa_word_pbuc2_derefidx_vbuaa 
     tay
     lda bitmap_plot_yhi,y

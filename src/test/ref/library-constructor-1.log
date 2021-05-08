@@ -47,7 +47,7 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* SCREEN = (byte*)$400
+constant byte* const SCREEN = (byte*)$400
 void __start()
 void main()
 void my_init()
@@ -248,7 +248,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* SCREEN = (byte*) 1024
+constant byte* const SCREEN = (byte*) 1024
 void __start()
 void main()
 void my_init()
@@ -280,7 +280,7 @@ Score: 59
   // __start
 __start: {
     // __start::__init1
-    // my_value
+    // volatile char my_value
     // [1] my_value = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z my_value

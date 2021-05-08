@@ -1,5 +1,9 @@
 package dk.camelot64.kickc.model.types;
 
+import dk.camelot64.kickc.model.symbols.ArraySpec;
+
+import java.util.Objects;
+
 /** A pointer */
 public class SymbolTypePointer implements SymbolType {
 
@@ -8,8 +12,36 @@ public class SymbolTypePointer implements SymbolType {
 
    private SymbolType elementType;
 
-   public SymbolTypePointer(SymbolType elementType) {
+   /** If non-null the pointer is an array. */
+   private ArraySpec arraySpec;
+
+   private final boolean isVolatile;
+   private final boolean isNomodify;
+
+   public SymbolTypePointer(SymbolType elementType, ArraySpec arraySpec, boolean isVolatile, boolean isNomodify) {
       this.elementType = elementType;
+      this.arraySpec = arraySpec;
+      this.isVolatile = isVolatile;
+      this.isNomodify = isNomodify;
+   }
+
+   public SymbolTypePointer(SymbolType elementType) {
+      this(elementType, null, false, false);
+   }
+
+   @Override
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return new SymbolTypePointer(this.elementType, this.arraySpec, isVolatile, isNomodify);
+   }
+
+   @Override
+   public boolean isVolatile() {
+      return isVolatile;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return isNomodify;
    }
 
    public SymbolType getElementType() {
@@ -20,8 +52,22 @@ public class SymbolTypePointer implements SymbolType {
       this.elementType = elementType;
    }
 
+   public ArraySpec getArraySpec() {
+      return arraySpec;
+   }
+
    @Override
    public String getTypeName() {
+      String name = elementType.getTypeName() + "*";
+      if(isVolatile)
+         name += " volatile";
+      if(isNomodify)
+         name += " const";
+      return name;
+   }
+
+   @Override
+   public String getTypeBaseName() {
       return elementType.getTypeName() + "*";
    }
 
@@ -32,19 +78,15 @@ public class SymbolTypePointer implements SymbolType {
 
    @Override
    public boolean equals(Object o) {
-      if(this == o) {
-         return true;
-      }
-      if(o == null || getClass() != o.getClass()) {
-         return false;
-      }
+      if(this == o) return true;
+      if(o == null || getClass() != o.getClass()) return false;
       SymbolTypePointer that = (SymbolTypePointer) o;
-      return elementType != null ? elementType.equals(that.elementType) : that.elementType == null;
+      return Objects.equals(elementType, that.elementType);
    }
 
    @Override
    public int hashCode() {
-      return elementType != null ? elementType.hashCode() : 0;
+      return Objects.hash(elementType);
    }
 
    @Override

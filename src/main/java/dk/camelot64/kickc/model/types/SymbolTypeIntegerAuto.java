@@ -12,7 +12,22 @@ public class SymbolTypeIntegerAuto implements SymbolTypeInteger {
    }
 
    @Override
-   public String getTypeName() {
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return this;
+   }
+
+   @Override
+   public boolean isVolatile() {
+      return false;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return false;
+   }
+
+   @Override
+   public String getTypeBaseName() {
       return typeName;
    }
 
@@ -25,7 +40,6 @@ public class SymbolTypeIntegerAuto implements SymbolTypeInteger {
    public String toString() {
       return getTypeName();
    }
-
 
    @Override
    public boolean equals(Object o) {

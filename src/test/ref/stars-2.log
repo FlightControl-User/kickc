@@ -1,5 +1,6 @@
 Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Added struct type cast to parameter value list call printf_uchar (stars.star_x)[main::i] (struct printf_format_number){ 0, 0, 0, 0, 0, DECIMAL } 
@@ -548,7 +549,7 @@ cscroll::@return: scope:[cscroll]  from cscroll cscroll::@7 cscroll::@8
   return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@4 main::@6 printf_number_buffer::@5
   cputs::s#5 = phi( main::@4/cputs::s#2, main::@6/cputs::s#3, printf_number_buffer::@5/cputs::s#1 )
   cputs::c#0 = 0
@@ -989,29 +990,29 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-const byte BINARY = 2
-const nomodify byte* COLORRAM = (byte*)$d800
-const nomodify byte* CONIO_SCREEN_COLORS = COLORRAM
-const nomodify byte* CONIO_SCREEN_TEXT = DEFAULT_SCREEN
-const nomodify byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
-const byte DECIMAL = $a
-const nomodify byte* DEFAULT_SCREEN = (byte*)$400
-const byte* DIGITS[]  = "0123456789abcdef"z
-const byte HEXADECIMAL = $10
-const nomodify byte LIGHT_BLUE = $e
-const byte OCTAL = 8
-const byte OFFSET_STRUCT_$0_STAR_X = 0
-const byte OFFSET_STRUCT_$0_STAR_Y = 5
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const byte* RADIX_BINARY_VALUES_CHAR[]  = { $80, $40, $20, $10, 8, 4, 2 }
-const byte* RADIX_DECIMAL_VALUES_CHAR[]  = { $64, $a }
-const byte* RADIX_HEXADECIMAL_VALUES_CHAR[]  = { $10 }
-const byte* RADIX_OCTAL_VALUES_CHAR[]  = { $40, 8 }
+constant byte BINARY = 2
+constant byte* const COLORRAM = (byte*)$d800
+constant byte* const CONIO_SCREEN_COLORS = COLORRAM
+constant byte* const CONIO_SCREEN_TEXT = DEFAULT_SCREEN
+constant const byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
+constant byte DECIMAL = $a
+constant byte* const DEFAULT_SCREEN = (byte*)$400
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant byte HEXADECIMAL = $10
+constant const byte LIGHT_BLUE = $e
+constant byte OCTAL = 8
+constant byte OFFSET_STRUCT_$0_STAR_X = 0
+constant byte OFFSET_STRUCT_$0_STAR_Y = 5
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant byte* RADIX_BINARY_VALUES_CHAR[]  = { $80, $40, $20, $10, 8, 4, 2 }
+constant byte* RADIX_DECIMAL_VALUES_CHAR[]  = { $64, $a }
+constant byte* RADIX_HEXADECIMAL_VALUES_CHAR[]  = { $10 }
+constant byte* RADIX_OCTAL_VALUES_CHAR[]  = { $40, 8 }
 void __start()
 void clrscr()
 bool~ clrscr::$0
@@ -1048,7 +1049,7 @@ byte* clrscr::line_text#6
 void conio_c64_init()
 bool~ conio_c64_init::$0
 bool~ conio_c64_init::$1
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
 byte conio_c64_init::line
 byte conio_c64_init::line#0
 byte conio_c64_init::line#1
@@ -1070,22 +1071,22 @@ byte cputc::c#2
 byte cputc::c#3
 byte cputc::c#4
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte~ cputs::$0
 bool~ cputs::$2
 byte cputs::c
 byte cputs::c#0
 byte cputs::c#1
 byte cputs::c#2
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0
-to_nomodify byte* cputs::s#1
-to_nomodify byte* cputs::s#2
-to_nomodify byte* cputs::s#3
-to_nomodify byte* cputs::s#4
-to_nomodify byte* cputs::s#5
-to_nomodify byte* cputs::s#6
-to_nomodify byte* cputs::s#7
+const byte* cputs::s
+const byte* cputs::s#0
+const byte* cputs::s#1
+const byte* cputs::s#2
+const byte* cputs::s#3
+const byte* cputs::s#4
+const byte* cputs::s#5
+const byte* cputs::s#6
+const byte* cputs::s#7
 void cscroll()
 bool~ cscroll::$0
 bool~ cscroll::$1
@@ -1128,8 +1129,8 @@ byte main::i#4
 byte main::i#5
 byte main::i#6
 byte main::i#7
-const byte* main::s[2]  = " "
-const byte* main::s1[2]  = "
+constant byte* main::s[2]  = " "
+constant byte* main::s1[2]  = "
 "
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 byte*~ memcpy::$0
@@ -2198,25 +2199,27 @@ Simplifying expression containing zero (byte*)&printf_buffer in [234] *((byte*)&
 Simplifying expression containing zero (byte*)&printf_buffer in [239] printf_number_buffer::buffer_sign#0 = *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN)
 Simplifying expression containing zero (byte*)&stars in [308] printf_uchar::uvalue#0 = ((byte*)&stars+OFFSET_STRUCT_$0_STAR_X)[main::i#2]
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused variable memcpy::return#2 and assignment [125] memcpy::return#2 = memcpy::destination#2
-Eliminating unused variable memcpy::return#3 and assignment [127] memcpy::return#3 = memcpy::destination#2
-Eliminating unused variable memset::return#2 and assignment [129] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [131] memset::return#3 = memset::str#3
-Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [168] printf_number_buffer::format_sign_always#0 = printf_uchar::format_sign_always#2
-Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [171] printf_number_buffer::format_radix#0 = printf_uchar::format_radix#2
-Eliminating unused constant strupr::return#2
-Eliminating unused constant uctoa::max_digits#0
-Eliminating unused constant uctoa::digit_values#0
-Eliminating unused constant cputs::c#0
-Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
-Eliminating unused constant OFFSET_STRUCT_$0_STAR_X
-Eliminating unused constant conio_scroll_enable
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing unused block cscroll::@2
 Removing unused block cscroll::@8
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable memcpy::return#2 and assignment [125] memcpy::return#2 = memcpy::destination#2
+Eliminating unused variable memcpy::return#3 and assignment [127] memcpy::return#3 = memcpy::destination#2
+Eliminating unused variable memset::return#2 and assignment [129] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [131] memset::return#3 = memset::str#3
+Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [167] printf_number_buffer::format_sign_always#0 = printf_uchar::format_sign_always#2
+Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [170] printf_number_buffer::format_radix#0 = printf_uchar::format_radix#2
+Eliminating unused constant strupr::return#2
+Eliminating unused constant uctoa::max_digits#0
+Eliminating unused constant uctoa::digit_values#0
+Eliminating unused constant gotoxy::x#1
+Eliminating unused constant gotoxy::y#1
+Eliminating unused constant cputs::c#0
+Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
+Eliminating unused constant OFFSET_STRUCT_$0_STAR_X
+Eliminating unused constant conio_scroll_enable
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) 0 in uctoa::$11 = 0 != uctoa::started#2
 Adding number conversion cast (unumber) $19+1 in if(gotoxy::y#3<$19+1) goto gotoxy::@1
 Adding number conversion cast (unumber) 1 in if(gotoxy::y#3<(unumber)$19+1) goto gotoxy::@1
@@ -2274,12 +2277,11 @@ Constant uctoa::buffer#0 = ++uctoa::buffer#5
 Successful SSA optimization Pass2ConstantIdentification
 if() condition always true - replacing block destination [97] if(gotoxy::x#2<$28) goto gotoxy::@2
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant gotoxy::x#1
-Eliminating unused constant gotoxy::y#1
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (gotoxy::@4) in block gotoxy::@2
 Removing unused block gotoxy::@4
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant gotoxy::x#0
+Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Identical Phi Values gotoxy::x#4 gotoxy::x#2
@@ -2288,8 +2290,6 @@ Constant right-side identified [45] uctoa::buffer#1 = ++ uctoa::buffer#0
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant uctoa::buffer#1 = ++uctoa::buffer#0
 Successful SSA optimization Pass2ConstantIdentification
-Eliminating unused constant gotoxy::x#0
-Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Constant right-side identified [46] uctoa::buffer#2 = ++ uctoa::buffer#1
@@ -2491,17 +2491,6 @@ Simplifying constant evaluating to zero (signed byte)printf_number_buffer::forma
 Successful SSA optimization PassNSimplifyConstantZero
 Simplifying expression containing zero printf_number_buffer::len#2 in [163] printf_number_buffer::padding#1 = 0 - printf_number_buffer::len#2
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant BINARY
-Eliminating unused constant OCTAL
-Eliminating unused constant HEXADECIMAL
-Eliminating unused constant uctoa::radix#0
-Eliminating unused constant printf_number_buffer::format_min_length#0
-Eliminating unused constant printf_number_buffer::format_justify_left#0
-Eliminating unused constant printf_number_buffer::format_zero_padding#0
-Eliminating unused constant printf_number_buffer::format_upper_case#0
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant DECIMAL
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable toupper::return#0 from unused block toupper::@1
 Eliminating variable toupper::return#2 from unused block toupper::@return
 Eliminating variable strupr::src#2 from unused block strupr::@1
@@ -2582,6 +2571,20 @@ Removing unused block printf_number_buffer::@24
 Removing unused block printf_number_buffer::@25
 Removing unused block printf_number_buffer::@26
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant BINARY
+Eliminating unused constant OCTAL
+Eliminating unused constant HEXADECIMAL
+Eliminating unused constant RADIX_BINARY_VALUES_CHAR
+Eliminating unused constant RADIX_OCTAL_VALUES_CHAR
+Eliminating unused constant RADIX_HEXADECIMAL_VALUES_CHAR
+Eliminating unused constant uctoa::radix#0
+Eliminating unused constant printf_number_buffer::format_min_length#0
+Eliminating unused constant printf_number_buffer::format_justify_left#0
+Eliminating unused constant printf_number_buffer::format_zero_padding#0
+Eliminating unused constant printf_number_buffer::format_upper_case#0
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant DECIMAL
+Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Identical Phi Values uctoa::max_digits#7 3
@@ -2603,11 +2606,6 @@ if() condition always false - eliminating [148] if(0!=0) goto printf_number_buff
 Successful SSA optimization Pass2ConstantIfs
 Simplifying constant evaluating to zero (byte)0 in 
 Successful SSA optimization PassNSimplifyConstantZero
-Eliminating unused constant RADIX_BINARY_VALUES_CHAR
-Eliminating unused constant RADIX_OCTAL_VALUES_CHAR
-Eliminating unused constant RADIX_HEXADECIMAL_VALUES_CHAR
-Eliminating unused constant printf_padding::length#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable printf_padding::i#2 from unused block printf_padding::@1
 Eliminating variable printf_padding::i#1 from unused block printf_padding::@3
 Removing unused procedure printf_padding
@@ -2621,9 +2619,9 @@ Removing unused procedure block printf_padding::@return
 Removing unused block printf_number_buffer::@8
 Removing unused block printf_number_buffer::@16
 Successful SSA optimization Pass2EliminateUnusedBlocks
-Inlining constant with var siblings cputc::c#1
+Eliminating unused constant cputc::c#1
+Successful SSA optimization PassNEliminateUnusedVars
 Constant inlined uctoa::$4 = 3-1
-Constant inlined cputc::c#1 = ' '
 Successful SSA optimization Pass2ConstantInlining
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
@@ -2965,7 +2963,7 @@ printf_uchar::@return: scope:[printf_uchar]  from printf_uchar::@2
   [66] return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@3 main::@5 printf_number_buffer::@2
   [67] cputs::s#5 = phi( main::@3/main::s, main::@5/main::s1, printf_number_buffer::@2/printf_number_buffer::buffer_digits#0 )
   to:cputs::@1
@@ -3204,13 +3202,13 @@ byte cputc::c#0 2.0000002E7
 byte cputc::c#2 20002.0
 byte cputc::c#3 1.05005002E8
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 1.0000001E7
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 5000000.5
-to_nomodify byte* cputs::s#4 1.5050002E7
-to_nomodify byte* cputs::s#5 100001.0
+const byte* cputs::s
+const byte* cputs::s#0 5000000.5
+const byte* cputs::s#4 1.5050002E7
+const byte* cputs::s#5 100001.0
 void cscroll()
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte*~ gotoxy::$5 202.0
@@ -4135,7 +4133,7 @@ printf_uchar: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(3) s)
+// cputs(const byte* zp(3) s)
 cputs: {
     .label s = 3
     // [68] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -4852,17 +4850,17 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* COLORRAM = (byte*) 55296
-const nomodify byte* DEFAULT_SCREEN = (byte*) 1024
-const byte* DIGITS[]  = "0123456789abcdef"z
-const nomodify byte LIGHT_BLUE = $e
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const byte* RADIX_DECIMAL_VALUES_CHAR[]  = { $64, $a }
-const byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
+constant byte* const COLORRAM = (byte*) 55296
+constant byte* const DEFAULT_SCREEN = (byte*) 1024
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant const byte LIGHT_BLUE = $e
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant byte* RADIX_DECIMAL_VALUES_CHAR[]  = { $64, $a }
+constant byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
 void __start()
 void clrscr()
 byte clrscr::c
@@ -4878,7 +4876,7 @@ byte* clrscr::line_text
 byte* clrscr::line_text#1 line_text zp[2]:3 667.3333333333334
 byte* clrscr::line_text#5 line_text zp[2]:3 1714.7142857142858
 void conio_c64_init()
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
 byte conio_c64_init::line
 byte conio_c64_init::line#0 reg byte x 11.0
 byte conio_c64_init::line#2 reg byte x 22.0
@@ -4892,13 +4890,13 @@ byte cputc::c#0 reg byte a 2.0000002E7
 byte cputc::c#2 reg byte a 20002.0
 byte cputc::c#3 reg byte a 1.05005002E8
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 reg byte a 1.0000001E7
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 s zp[2]:3 5000000.5
-to_nomodify byte* cputs::s#4 s zp[2]:3 1.5050002E7
-to_nomodify byte* cputs::s#5 s zp[2]:3 100001.0
+const byte* cputs::s
+const byte* cputs::s#0 s zp[2]:3 5000000.5
+const byte* cputs::s#4 s zp[2]:3 1.5050002E7
+const byte* cputs::s#5 s zp[2]:3 100001.0
 void cscroll()
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte*~ gotoxy::$5 zp[2]:19 202.0
@@ -4909,7 +4907,7 @@ word~ gotoxy::$9 zp[2]:15 202.0
 word gotoxy::line_offset
 word gotoxy::line_offset#0 line_offset zp[2]:15 101.0
 byte gotoxy::x
-const byte gotoxy::x#2 x = 0
+constant byte gotoxy::x#2 x = 0
 byte gotoxy::y
 byte gotoxy::y#2 reg byte x 71.0
 byte gotoxy::y#4 reg byte x 67.33333333333333
@@ -4917,8 +4915,8 @@ void main()
 byte main::i
 byte main::i#1 i zp[1]:2 202.0
 byte main::i#2 i zp[1]:2 50.5
-const byte* main::s[2]  = " "
-const byte* main::s1[2]  = "
+constant byte* main::s[2]  = " "
+constant byte* main::s1[2]  = "
 "
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 void* memcpy::destination
@@ -4954,7 +4952,7 @@ struct printf_buffer_number printf_buffer loadstore mem[12] = {}
 void printf_number_buffer(byte printf_number_buffer::buffer_sign , byte* printf_number_buffer::buffer_digits , byte printf_number_buffer::format_min_length , byte printf_number_buffer::format_justify_left , byte printf_number_buffer::format_sign_always , byte printf_number_buffer::format_zero_padding , byte printf_number_buffer::format_upper_case , byte printf_number_buffer::format_radix)
 struct printf_buffer_number printf_number_buffer::buffer
 byte* printf_number_buffer::buffer_digits
-const byte* printf_number_buffer::buffer_digits#0 buffer_digits = (byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+constant byte* printf_number_buffer::buffer_digits#0 buffer_digits = (byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
 byte printf_number_buffer::buffer_sign
 byte printf_number_buffer::buffer_sign#0 reg byte a 7001.0
 struct printf_format_number printf_number_buffer::format
@@ -5084,20 +5082,20 @@ Score: 137036
   // __start
 __start: {
     // __start::__init1
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
+    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
     // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
@@ -5120,7 +5118,7 @@ __start: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // line = *BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
     // [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
     ldx BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
@@ -5260,7 +5258,7 @@ gotoxy: {
     sta.z __7
     lda #0
     sta.z __7+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     // [36] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __7
     asl
@@ -5453,7 +5451,7 @@ printf_uchar: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(3) s)
+// cputs(const byte* zp(3) s)
 cputs: {
     .label s = 3
     // [68] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -5540,7 +5538,7 @@ uctoa: {
     rts
     // uctoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned char digit_value = digit_values[digit]
     // [82] uctoa::digit_value#0 = RADIX_DECIMAL_VALUES_CHAR[uctoa::digit#2] -- vbuz1=pbuc1_derefidx_vbuz2 
     ldy.z digit
     lda RADIX_DECIMAL_VALUES_CHAR,y
@@ -5863,7 +5861,7 @@ memcpy: {
     .label src = 7
     .label source = 7
     .label destination = $18
-    // src_end = (char*)source+num
+    // char* src_end = (char*)source+num
     // [139] memcpy::src_end#0 = (byte*)memcpy::source#2 + (word)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z source
@@ -5919,7 +5917,7 @@ memset: {
     .label dst = 7
     .label str = 7
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [149] memset::end#0 = (byte*)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc

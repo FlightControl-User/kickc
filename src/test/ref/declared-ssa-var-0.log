@@ -110,10 +110,10 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* SCREEN1 = (byte*)$400
-const nomodify byte* SCREEN2 = (byte*)$400+$28
-const nomodify byte* SCREEN3 = (byte*)$400+$50
-const nomodify byte* SCREEN4 = (byte*)$400+$78
+constant byte* const SCREEN1 = (byte*)$400
+constant byte* const SCREEN2 = (byte*)$400+$28
+constant byte* const SCREEN3 = (byte*)$400+$50
+constant byte* const SCREEN4 = (byte*)$400+$78
 void __start()
 byte idx_nssa_g loadstore
 byte idx_ssa_g
@@ -717,10 +717,10 @@ Removing instruction jmp __b7
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* SCREEN1 = (byte*) 1024
-const nomodify byte* SCREEN2 = (byte*)$400+$28
-const nomodify byte* SCREEN3 = (byte*)$400+$50
-const nomodify byte* SCREEN4 = (byte*)$400+$78
+constant byte* const SCREEN1 = (byte*) 1024
+constant byte* const SCREEN2 = (byte*)$400+$28
+constant byte* const SCREEN3 = (byte*)$400+$50
+constant byte* const SCREEN4 = (byte*)$400+$78
 void __start()
 byte idx_nssa_g loadstore zp[1]:2 20.61111111111111
 byte idx_ssa_g
@@ -778,7 +778,7 @@ Score: 974
   // __start
 __start: {
     // __start::__init1
-    // idx_nssa_g
+    // char __ma idx_nssa_g
     // [1] idx_nssa_g = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z idx_nssa_g
@@ -793,7 +793,7 @@ __start: {
   // main
 main: {
     .label idx_nssa_l = 3
-    // idx_nssa_l
+    // char __ma idx_nssa_l
     // [5] main::idx_nssa_l = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z idx_nssa_l

@@ -54,7 +54,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* SCREEN = (byte*)$400
+constant byte* const SCREEN = (byte*)$400
 void __start()
 byte b
 byte b#0
@@ -101,16 +101,17 @@ Constant b#14 = 0
 Successful SSA optimization Pass2ConstantIdentification
 Simplifying expression containing zero SCREEN in [1] SCREEN[0] = b#14
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused variable - keeping the phi block b#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable b#15 from unused block main::@1
 Eliminating variable b#11 from unused block bb
 Removing unused block main::@1
+Removing PHI-reference to removed block (main::@2) in block main::@return
 Removing unused block main::@2
 Removing unused procedure bb
 Removing unused procedure block bb
 Removing unused procedure block bb::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable - keeping the phi block b#0
+Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
@@ -186,9 +187,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* SCREEN = (byte*) 1024
+constant byte* const SCREEN = (byte*) 1024
 byte b
-const byte b#14 b = 0
+constant byte b#14 b = 0
 void main()
 
 

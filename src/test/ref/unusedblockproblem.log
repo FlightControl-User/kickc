@@ -38,7 +38,7 @@ SYMBOL TABLE SSA
 void __start()
 void main()
 bool~ main::$1
-const byte* main::SCREEN = (byte*)$400
+constant byte* main::SCREEN = (byte*)$400
 byte main::line
 byte main::line#0
 byte main::line#1
@@ -61,13 +61,13 @@ Removing unused block main::@3
 Removing unused block main::@4
 Removing unused block main::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant main::line#0
+Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Eliminating unused constant main::line#0
-Successful SSA optimization PassNEliminateUnusedVars
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
@@ -136,7 +136,7 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 void main()
-const byte* main::SCREEN = (byte*) 1024
+constant byte* main::SCREEN = (byte*) 1024
 byte main::line
 
 

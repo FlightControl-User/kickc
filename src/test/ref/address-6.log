@@ -46,7 +46,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* SCREEN = (byte*)$400
+constant byte* const SCREEN = (byte*)$400
 void __start()
 volatile byte idx loadstore !mem[-1]:12288
 void main()
@@ -255,7 +255,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* SCREEN = (byte*) 1024
+constant byte* const SCREEN = (byte*) 1024
 void __start()
 volatile byte idx loadstore !mem[-1]:12288 mem[1]:12288 0.2222222222222222
 void main()
@@ -288,7 +288,7 @@ Score: 85
   // __start
 __start: {
     // __start::__init1
-    // idx
+    // volatile char __address(0x3000) idx
     // [1] idx = 0 -- vbum1=vbuc1 
     lda #0
     sta idx

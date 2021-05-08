@@ -273,27 +273,27 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* BG_COLOR = (byte*)$d021
-const nomodify byte* BG_COLOR1 = (byte*)$d022
-const nomodify byte* BG_COLOR2 = (byte*)$d023
-const nomodify byte* BG_COLOR3 = (byte*)$d024
-const nomodify byte BLACK = 0
-const nomodify byte BLUE = 6
-const nomodify byte* BORDER_COLOR = (byte*)$d020
-const nomodify byte* D018 = (byte*)$d018
-const nomodify byte GREEN = 5
-const nomodify byte RED = 2
-const nomodify byte* SPRITES_COLOR = (byte*)$d027
-const nomodify byte* SPRITES_ENABLE = (byte*)$d015
-const nomodify byte* SPRITES_EXPAND_X = (byte*)$d01d
-const nomodify byte* SPRITES_EXPAND_Y = (byte*)$d017
-const nomodify byte* SPRITES_MC = (byte*)$d01c
-const nomodify byte* SPRITES_XMSB = (byte*)$d010
-const nomodify byte WHITE = 1
-const nomodify byte YELLOW = 7
+constant byte* const BG_COLOR = (byte*)$d021
+constant byte* const BG_COLOR1 = (byte*)$d022
+constant byte* const BG_COLOR2 = (byte*)$d023
+constant byte* const BG_COLOR3 = (byte*)$d024
+constant const byte BLACK = 0
+constant const byte BLUE = 6
+constant byte* const BORDER_COLOR = (byte*)$d020
+constant byte* const D018 = (byte*)$d018
+constant const byte GREEN = 5
+constant const byte RED = 2
+constant byte* const SPRITES_COLOR = (byte*)$d027
+constant byte* const SPRITES_ENABLE = (byte*)$d015
+constant byte* const SPRITES_EXPAND_X = (byte*)$d01d
+constant byte* const SPRITES_EXPAND_Y = (byte*)$d017
+constant byte* const SPRITES_MC = (byte*)$d01c
+constant byte* const SPRITES_XMSB = (byte*)$d010
+constant const byte WHITE = 1
+constant const byte YELLOW = 7
 void __start()
-const nomodify byte* charset = (byte*)$2000
-const nomodify byte* colors = (byte*)$d800
+constant byte* const charset = (byte*)$2000
+constant byte* const colors = (byte*)$d800
 void draw_block(byte draw_block::tileno , byte draw_block::x , byte draw_block::y , byte draw_block::color)
 byte~ draw_block::$0
 byte~ draw_block::$1
@@ -350,7 +350,7 @@ byte* init::toD0181_screen
 byte* init::toD0181_screen#0
 byte* init::toD0181_screen#1
 void init_sprites()
-const nomodify byte* level_address = (byte*)$3000
+constant byte* const level_address = (byte*)$3000
 void main()
 bool~ main::$1
 bool~ main::$2
@@ -455,8 +455,8 @@ word mul8u::return#1
 word mul8u::return#2
 word mul8u::return#3
 word mul8u::return#4
-const nomodify byte* screen = (byte*)$400
-const nomodify byte* tileset = (byte*)$2800
+constant byte* const screen = (byte*)$400
+constant byte* const tileset = (byte*)$2800
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) 0 in mul8u::$0 = mul8u::a#2 != 0
@@ -705,12 +705,12 @@ De-inlining pointer[w] to *(pointer+w)   [103] colors[draw_block::$8] = YELLOW
 De-inlining pointer[w] to *(pointer+w)   [105] screen[draw_block::$9] = 3
 De-inlining pointer[w] to *(pointer+w)   [107] colors[draw_block::$10] = YELLOW
 Successful SSA optimization Pass2DeInlineWordDerefIdx
-Eliminating unused variable memset::return#2 and assignment [35] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [37] memset::return#3 = memset::str#3
-Eliminating unused constant draw_block::color#0
-Successful SSA optimization PassNEliminateUnusedVars
 Removing unused block main::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable memset::return#2 and assignment [34] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [36] memset::return#3 = memset::str#3
+Eliminating unused constant draw_block::color#0
+Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
@@ -1952,26 +1952,26 @@ Relabelling long label __b2_from___b1 to __b4
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-const nomodify byte* BG_COLOR = (byte*) 53281
-const nomodify byte* BG_COLOR1 = (byte*) 53282
-const nomodify byte* BG_COLOR2 = (byte*) 53283
-const nomodify byte* BG_COLOR3 = (byte*) 53284
-const nomodify byte BLACK = 0
-const nomodify byte BLUE = 6
-const nomodify byte* BORDER_COLOR = (byte*) 53280
-const nomodify byte* D018 = (byte*) 53272
-const nomodify byte GREEN = 5
-const nomodify byte RED = 2
-const nomodify byte* SPRITES_COLOR = (byte*) 53287
-const nomodify byte* SPRITES_ENABLE = (byte*) 53269
-const nomodify byte* SPRITES_EXPAND_X = (byte*) 53277
-const nomodify byte* SPRITES_EXPAND_Y = (byte*) 53271
-const nomodify byte* SPRITES_MC = (byte*) 53276
-const nomodify byte* SPRITES_XMSB = (byte*) 53264
-const nomodify byte WHITE = 1
-const nomodify byte YELLOW = 7
-const nomodify byte* charset = (byte*) 8192
-const nomodify byte* colors = (byte*) 55296
+constant byte* const BG_COLOR = (byte*) 53281
+constant byte* const BG_COLOR1 = (byte*) 53282
+constant byte* const BG_COLOR2 = (byte*) 53283
+constant byte* const BG_COLOR3 = (byte*) 53284
+constant const byte BLACK = 0
+constant const byte BLUE = 6
+constant byte* const BORDER_COLOR = (byte*) 53280
+constant byte* const D018 = (byte*) 53272
+constant const byte GREEN = 5
+constant const byte RED = 2
+constant byte* const SPRITES_COLOR = (byte*) 53287
+constant byte* const SPRITES_ENABLE = (byte*) 53269
+constant byte* const SPRITES_EXPAND_X = (byte*) 53277
+constant byte* const SPRITES_EXPAND_Y = (byte*) 53271
+constant byte* const SPRITES_MC = (byte*) 53276
+constant byte* const SPRITES_XMSB = (byte*) 53264
+constant const byte WHITE = 1
+constant const byte YELLOW = 7
+constant byte* const charset = (byte*) 8192
+constant byte* const colors = (byte*) 55296
 void draw_block(byte draw_block::tileno , byte draw_block::x , byte draw_block::y , byte draw_block::color)
 word~ draw_block::$10 zp[2]:20 1001.0
 byte*~ draw_block::$11 zp[2]:6 2002.0
@@ -2003,10 +2003,10 @@ word draw_block::z#1 z_1 zp[2]:20 375.375
 void init()
 byte* init::toD0181_gfx
 byte init::toD0181_return
-const byte init::toD0181_return#0 toD0181_return = >(word)screen&$3fff*4|>(word)charset/4&$f
+constant byte init::toD0181_return#0 toD0181_return = >(word)screen&$3fff*4|>(word)charset/4&$f
 byte* init::toD0181_screen
 void init_sprites()
-const nomodify byte* level_address = (byte*) 12288
+constant byte* const level_address = (byte*) 12288
 void main()
 byte main::tile
 byte main::tile#0 reg byte y 202.0
@@ -2038,7 +2038,7 @@ byte mul8u::a#0 reg byte x 1.0000001E7
 byte mul8u::a#1 reg byte x 5501.0
 byte mul8u::a#2 reg byte x 6668334.166666666
 byte mul8u::b
-const byte mul8u::b#0 b = $28
+constant byte mul8u::b#0 b = $28
 word mul8u::mb
 word mul8u::mb#1 mb zp[2]:6 2.0000002E7
 word mul8u::mb#2 mb zp[2]:6 4285714.714285715
@@ -2048,8 +2048,8 @@ word mul8u::res#2 res zp[2]:4 5000167.333333333
 word mul8u::res#6 res zp[2]:4 1.0000001E7
 word mul8u::return
 word mul8u::return#2 return zp[2]:4 2002.0
-const nomodify byte* screen = (byte*) 1024
-const nomodify byte* tileset = (byte*) 10240
+constant byte* const screen = (byte*) 1024
+constant byte* const tileset = (byte*) 10240
 
 zp[1]:2 [ main::x#2 main::x#1 ]
 zp[1]:3 [ main::y#2 main::y#1 draw_block::y#0 ]
@@ -2161,12 +2161,12 @@ main: {
     jmp __b1
     // main::@3
   __b3:
-    // z = x+y
+    // byte z = x+y
     // [8] main::z#0 = main::x#2 + main::y#2 -- vbuaa=vbuz1_plus_vbuz2 
     lda.z x
     clc
     adc.z y
-    // tile = level_address[z]
+    // byte tile = level_address[z]
     // [9] main::tile#0 = level_address[main::z#0] -- vbuyy=pbuc1_derefidx_vbuaa 
     tax
     ldy level_address,x
@@ -2276,7 +2276,7 @@ draw_block: {
     asl
     asl
     tay
-    // x1 = x << 1
+    // word x1 = x << 1
     // [31] draw_block::x1#0 = draw_block::x#0 << 1 -- vwuz1=vbuxx_rol_1 
     txa
     asl
@@ -2297,7 +2297,7 @@ draw_block: {
     // mul8u(y,40)
     // [35] mul8u::return#2 = mul8u::res#2
     // draw_block::@1
-    // z = mul8u(y,40)
+    // word z = mul8u(y,40)
     // [36] draw_block::z#0 = mul8u::return#2
     // z = z + x1
     // [37] draw_block::z#1 = draw_block::z#0 + draw_block::x1#0 -- vwuz1=vwuz2_plus_vwuz1 
@@ -2308,7 +2308,7 @@ draw_block: {
     lda.z z_1+1
     adc.z z+1
     sta.z z_1+1
-    // drawtile = tileset[tileno]
+    // byte drawtile = tileset[tileno]
     // [38] draw_block::drawtile#0 = tileset[draw_block::tileno#1] -- vbuxx=pbuc1_derefidx_vbuyy 
     ldx tileset,y
     // screen[z] = drawtile
@@ -2479,7 +2479,7 @@ memset: {
     .label dst = 4
     .label str = 4
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [67] memset::end#0 = (byte*)memset::str#3 + $3e8 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z str

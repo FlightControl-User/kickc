@@ -508,15 +508,15 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* CHARGEN = (byte*)$d000
-const nomodify byte* D018 = (byte*)$d018
-const nomodify byte* FONT_COMPRESSED = (byte*)$2800
-const byte* FONT_COMPRESSED_MAP[$100]  = { fill( $100, 0) }
-const nomodify byte* FONT_ORIGINAL = (byte*)$2000
-const nomodify byte* PROCPORT = (byte*)1
-const nomodify byte PROCPORT_BASIC_KERNEL_IO = 7
-const nomodify byte PROCPORT_RAM_CHARROM = 1
-const nomodify byte* SCREEN = (byte*)$400
+constant byte* const CHARGEN = (byte*)$d000
+constant byte* const D018 = (byte*)$d018
+constant byte* const FONT_COMPRESSED = (byte*)$2800
+constant byte* FONT_COMPRESSED_MAP[$100]  = { fill( $100, 0) }
+constant byte* const FONT_ORIGINAL = (byte*)$2000
+constant byte* const PROCPORT = (byte*)1
+constant const byte PROCPORT_BASIC_KERNEL_IO = 7
+constant const byte PROCPORT_RAM_CHARROM = 1
+constant byte* const SCREEN = (byte*)$400
 void __start()
 void font_2x2(byte* font_2x2::font_original , byte* font_2x2::font_2x2)
 byte*~ font_2x2::$0
@@ -1280,11 +1280,11 @@ Resolved ranged next value [164] font_find::l#1 = ++ font_find::l#2 to ++
 Resolved ranged comparison value [166] if(font_find::l#1!=rangelast(0,7)) goto font_find::@4 to 8
 Simplifying expression containing zero show::ptr#0 in [67] show::ptr#0[0] = show::font_mapping#0[show::c#0]
 Successful SSA optimization PassNSimplifyExpressionWithZero
+Removing unused block main::@return
+Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused variable font_compress::return#0 and assignment [12] font_compress::return#0 = font_compress::return#1
 Eliminating unused constant memset::return#2
 Successful SSA optimization PassNEliminateUnusedVars
-Removing unused block main::@return
-Successful SSA optimization Pass2EliminateUnusedBlocks
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::@1
@@ -3190,15 +3190,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Fixing long branch [191] bne __b1 to beq
 
 FINAL SYMBOL TABLE
-const nomodify byte* CHARGEN = (byte*) 53248
-const nomodify byte* D018 = (byte*) 53272
-const nomodify byte* FONT_COMPRESSED = (byte*) 10240
-const byte* FONT_COMPRESSED_MAP[$100]  = { fill( $100, 0) }
-const nomodify byte* FONT_ORIGINAL = (byte*) 8192
-const nomodify byte* PROCPORT = (byte*) 1
-const nomodify byte PROCPORT_BASIC_KERNEL_IO = 7
-const nomodify byte PROCPORT_RAM_CHARROM = 1
-const nomodify byte* SCREEN = (byte*) 1024
+constant byte* const CHARGEN = (byte*) 53248
+constant byte* const D018 = (byte*) 53272
+constant byte* const FONT_COMPRESSED = (byte*) 10240
+constant byte* FONT_COMPRESSED_MAP[$100]  = { fill( $100, 0) }
+constant byte* const FONT_ORIGINAL = (byte*) 8192
+constant byte* const PROCPORT = (byte*) 1
+constant const byte PROCPORT_BASIC_KERNEL_IO = 7
+constant const byte PROCPORT_RAM_CHARROM = 1
+constant byte* const SCREEN = (byte*) 1024
 void font_2x2(byte* font_2x2::font_original , byte* font_2x2::font_2x2)
 byte~ font_2x2::$1 reg byte a 20002.0
 byte~ font_2x2::$10 reg byte a 2002.0
@@ -3304,7 +3304,7 @@ byte main::c#2 c zp[1]:3 62.8
 byte main::c#4 c zp[1]:3 22.0
 byte* main::toD0181_gfx
 byte main::toD0181_return
-const byte main::toD0181_return#0 toD0181_return = >(word)SCREEN&$3fff*4|>(word)FONT_COMPRESSED/4&$f
+constant byte main::toD0181_return#0 toD0181_return = >(word)SCREEN&$3fff*4|>(word)FONT_COMPRESSED/4&$f
 byte* main::toD0181_screen
 byte main::x
 byte main::x#1 x zp[1]:4 151.5
@@ -3319,12 +3319,12 @@ byte* memset::dst
 byte* memset::dst#1 dst zp[2]:11 202.0
 byte* memset::dst#2 dst zp[2]:11 134.66666666666666
 byte* memset::end
-const byte* memset::end#0 end = (byte*)memset::str#0+memset::num#0
+constant byte* memset::end#0 end = (byte*)memset::str#0+memset::num#0
 word memset::num
-const word memset::num#0 num = $400
+constant word memset::num#0 num = $400
 void* memset::return
 void* memset::str
-const void* memset::str#0 str = (void*)SCREEN
+constant void* memset::str#0 str = (void*)SCREEN
 void show(byte show::c , byte show::x , byte show::y , byte* show::font_mapping)
 word~ show::$0 zp[2]:15 2002.0
 byte*~ show::$1 zp[2]:15 1001.0
@@ -3544,7 +3544,7 @@ font_2x2: {
     // [23] phi font_2x2::next_2x2_left#0 = font_2x2::next_2x2#1 [phi:font_2x2::@9->font_2x2::@1#2] -- register_copy 
     // font_2x2::@1
   __b1:
-    // next_2x2_right = next_2x2 + 0x40*8
+    // char* next_2x2_right = next_2x2 + 0x40*8
     // [24] font_2x2::next_2x2_right#0 = font_2x2::next_2x2_left#0 + (word)$40*8 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z next_2x2_left
@@ -3573,7 +3573,7 @@ font_2x2: {
     // [26] phi font_2x2::l#2 = font_2x2::l#1 [phi:font_2x2::@8->font_2x2::@2#3] -- register_copy 
     // font_2x2::@2
   __b2:
-    // glyph_bits = next_original[l]
+    // char glyph_bits = next_original[l]
     // [27] font_2x2::glyph_bits#0 = font_2x2::next_original#4[font_2x2::l#2] -- vbuz1=pbuz2_derefidx_vbuz3 
     ldy.z l
     lda (next_original),y
@@ -3792,7 +3792,7 @@ font_compress: {
     // [67] font_find::return#0 = font_find::return#3 -- vbuaa=vbuxx 
     txa
     // font_compress::@5
-    // found = font_find(next_original, font_compressed, font_size)
+    // char found = font_find(next_original, font_compressed, font_size)
     // [68] font_compress::found#0 = font_find::return#0
     // if(found==0xff)
     // [69] if(font_compress::found#0!=$ff) goto font_compress::@7 -- vbuaa_neq_vbuc1_then_la1 
@@ -3977,7 +3977,7 @@ show: {
     // [96] show::$2 = show::x#0 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
-    // ptr = SCREEN + (unsigned int)y*80 + x*2
+    // char* ptr = SCREEN + (unsigned int)y*80 + x*2
     // [97] show::ptr#0 = show::$1 + show::$2 -- pbuz1=pbuz1_plus_vbuaa 
     clc
     adc.z ptr

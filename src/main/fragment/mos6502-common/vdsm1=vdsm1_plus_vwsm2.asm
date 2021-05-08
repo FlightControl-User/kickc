@@ -17,4 +17,3 @@ sta {m1}+2
 lda {m1}+3
 adc $ff
 sta {m1}+3
-

@@ -8,11 +8,15 @@ options { tokenVocab=KickCLexer; }
 
 
 @members {
+    // The C parser
     CParser cParser;
+    // true when a typedef is being created
+    boolean isTypedef;
 
 	public KickCParser(TokenStream input, CParser cParser) {
 		this(input);
 		this.cParser = cParser;
+		this.isTypedef = false;
 	}
 
 }
@@ -31,41 +35,33 @@ declSeq
 
 decl
     : declVariables ';'
+    | declFunction
     | structDef ';'
     | enumDef ';'
-    | declFunction
     | pragma
     | typeDef ';'
     ;
 
 declVariables
-    : declType declVariableList
+    : declType declaratorInitList
     ;
 
-declVariableList
-    : declPointer* declVariableInit
-    | declVariableList COMMA declPointer* declVariableInit
+declaratorInitList
+    : declaratorInit
+    | declaratorInitList COMMA declaratorInit
+    ;
+
+declaratorInit
+    : declarator ('=' expr)? #declVariableInitExpr
+    | declarator '=' kasmContent #declVariableInitKasm
     ;
 
 typeDef
-    : TYPEDEF declType declPointer* NAME declArray* {cParser.addTypedef($NAME.text);}
-    ;
-
-declVariableInit
-    : NAME declArray* ('=' expr)? #declVariableInitExpr
-    | NAME declArray* '=' kasmContent #declVariableInitKasm
+    : TYPEDEF declType { isTypedef=true; }  declarator
     ;
 
 declType
     : directive* type directive*
-    ;
-
-declPointer
-    : ASTERISK directive*
-    ;
-
-declArray
-    : BRACKET_BEGIN (expr)? BRACKET_END
     ;
 
 typeSpecifier
@@ -74,12 +70,17 @@ typeSpecifier
     | typeSpecifier BRACKET_BEGIN (expr)? BRACKET_END #typeSpecifierArray
     ;
 
+declarator
+    : NAME {if(isTypedef) { cParser.addTypedef($NAME.text); isTypedef=false; } } #declaratorName
+    | declarator BRACKET_BEGIN (expr)? BRACKET_END #declaratorArray
+    | ASTERISK directive* declarator #declaratorPointer
+    | PAR_BEGIN declarator PAR_END #declaratorPar
+    ;
+
 type
-    : PAR_BEGIN type PAR_END #typePar
-    | SIMPLETYPE  #typeSimple
+    : SIMPLETYPE  #typeSimple
     | SIGNEDNESS SIMPLETYPE?  #typeSignedSimple
-    | type BRACKET_BEGIN (expr)? BRACKET_END #typeArray
-    | type PAR_BEGIN PAR_END #typeProcedure
+    | type PAR_BEGIN PAR_END #typeProcedure // TODO: Move to declarator
     | structDef  #typeStructDef
     | structRef  #typeStructRef
     | enumDef  #typeEnumDef
@@ -117,7 +118,7 @@ enumMember
     ;
 
 declFunction
-    : declType declPointer* NAME PAR_BEGIN parameterListDecl? PAR_END (declFunctionBody | ';' )
+    : declType declarator PAR_BEGIN parameterListDecl? PAR_END (declFunctionBody | ';' )
     ;
 
 declFunctionBody
@@ -128,7 +129,7 @@ parameterListDecl
     : parameterDecl (COMMA parameterDecl)* ;
 
 parameterDecl
-    : declType declPointer* NAME #parameterDeclType
+    : declType declarator #parameterDeclType
     | SIMPLETYPE #parameterDeclVoid
     | PARAM_LIST #parameterDeclList
     ;
@@ -196,7 +197,7 @@ switchCase:
 
 forLoop
     : forClassicInit ';' forClassicCondition? ';' commaExpr? #forClassic
-    | (declType declPointer*)? NAME COLON expr RANGE expr  #forRange
+    | declType declarator COLON expr RANGE expr  #forRange
     ;
 
 forClassicInit

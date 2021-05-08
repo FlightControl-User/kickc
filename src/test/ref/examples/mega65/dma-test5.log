@@ -34,12 +34,12 @@ Setting inferred volatile on symbol affected by address-of: memoryRemap::aVal in
 Setting inferred volatile on symbol affected by address-of: memoryRemap::xVal in asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Setting inferred volatile on symbol affected by address-of: memoryRemap::yVal in asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Setting inferred volatile on symbol affected by address-of: memoryRemap::zVal in asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::lMb in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::uMb in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::aVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::xVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::yVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::zVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::lMb in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::uMb in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::aVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::xVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::yVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::zVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
 Eliminating unused variable with no statement memcpy_dma_command
 Eliminating unused variable with no statement memcpy_dma_command4
@@ -121,17 +121,17 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* DEFAULT_SCREEN = (byte*)$800
-const nomodify struct F018_DMAGIC* DMA = (struct F018_DMAGIC*)$d700
-const nomodify byte DMA_COMMAND_FILL = 3
-const byte OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-const byte OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-const byte OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRLSBTRIG = 0
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-const byte OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+constant byte* const DEFAULT_SCREEN = (byte*)$800
+constant struct F018_DMAGIC* const DMA = (struct F018_DMAGIC*)$d700
+constant const byte DMA_COMMAND_FILL = 3
+constant byte OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+constant byte OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+constant byte OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRLSBTRIG = 0
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+constant byte OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
 void __start()
 void main()
 void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
@@ -689,16 +689,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* DEFAULT_SCREEN = (byte*) 2048
-const nomodify struct F018_DMAGIC* DMA = (struct F018_DMAGIC*) 55040
-const nomodify byte DMA_COMMAND_FILL = 3
-const byte OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-const byte OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-const byte OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-const byte OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-const byte OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+constant byte* const DEFAULT_SCREEN = (byte*) 2048
+constant struct F018_DMAGIC* const DMA = (struct F018_DMAGIC*) 55040
+constant const byte DMA_COMMAND_FILL = 3
+constant byte OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+constant byte OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+constant byte OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+constant byte OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+constant byte OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
 void main()
 void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
 volatile byte memoryRemap::aVal loadstore zp[1]:2 2.75
@@ -710,13 +710,13 @@ volatile byte memoryRemap::yVal loadstore zp[1]:4 5.5
 volatile byte memoryRemap::zVal loadstore zp[1]:5 11.0
 void memset_dma(void* memset_dma::dest , byte memset_dma::fill , word memset_dma::num)
 void* memset_dma::dest
-const void* memset_dma::dest#0 dest = (void*)DEFAULT_SCREEN
+constant void* memset_dma::dest#0 dest = (void*)DEFAULT_SCREEN
 byte memset_dma::dmaMode
 byte memset_dma::dmaMode#0 reg byte x 2.4444444444444446
 byte memset_dma::fill
-const byte memset_dma::fill#0 fill = '*'
+constant byte memset_dma::fill#0 fill = '*'
 word memset_dma::num
-const word memset_dma::num#0 num = (word)$50*$a
+constant word memset_dma::num#0 num = (word)$50*$a
 volatile struct DMA_LIST_F018B memset_dma_command loadstore mem[12] = { command: DMA_COMMAND_FILL, count: 0, src: (byte*) 0, src_bank: 0, dest: (byte*) 0, dest_bank: 0, sub_command: 0, modulo: 0 }
 
 zp[1]:2 [ memoryRemap::aVal ]
@@ -812,20 +812,20 @@ memoryRemap: {
     .label xVal = 3
     .label yVal = 4
     .label zVal = 5
-    // aVal = <lowerPageOffset
+    // char aVal = <lowerPageOffset
     // [5] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
     // lower blocks offset page low
     lda #0
     sta.z aVal
-    // xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
+    // char xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
     // [6] memoryRemap::xVal = 0 -- vbuz1=vbuc1 
     // lower blocks to map + lower blocks offset high nibble
     sta.z xVal
-    // yVal = <upperPageOffset
+    // char yVal = <upperPageOffset
     // [7] memoryRemap::yVal = 0 -- vbuz1=vbuc1 
     // upper blocks offset page
     sta.z yVal
-    // zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
+    // char zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
     // [8] memoryRemap::zVal = 0 -- vbuz1=vbuc1 
     // upper blocks to map + upper blocks offset page high nibble
     sta.z zVal
@@ -852,7 +852,7 @@ memset_dma: {
     .const fill = '*'
     .const num = $50*$a
     .label dest = DEFAULT_SCREEN
-    // dmaMode = DMA->EN018B
+    // char dmaMode = DMA->EN018B
     // [11] memset_dma::dmaMode#0 = *((byte*)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B

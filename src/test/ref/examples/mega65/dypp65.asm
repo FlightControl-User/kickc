@@ -32,15 +32,15 @@
   .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
   .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
   .const OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
+  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .const OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
   .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
   .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_HI = $5d
   .const OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_LO = $48
   .const OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_HI = $49
   .const OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_LO = $4a
   .const OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_HI = $4b
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
   .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
   .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
   .const OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
@@ -78,22 +78,6 @@ main: {
     // memoryRemap(0,0,0)
     // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
     jsr memoryRemap
-    // VICIV->SIDBDRWD_LO = 0
-    // Set sideborder width=0, disable raster delay and hot registers
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
-    // VICIV->SIDBDRWD_HI = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_HI
-    // VICIV->TBDRPOS_LO = 0
-    // Disable top/bottom borders
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_LO
-    // VICIV->TBDRPOS_HI = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_HI
-    // VICIV->BBDRPOS_LO = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_LO
-    // VICIV->BBDRPOS_HI = 2
-    lda #2
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_HI
     // VICIV->CONTROLB |= 0x40
     // Enable 48MHz fast mode
     lda #$40
@@ -110,6 +94,22 @@ main: {
     // VICIV->KEY = 0x53
     lda #$53
     sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_KEY
+    // VICIV->SIDBDRWD_LO = 0
+    // Set sideborder width=0, disable raster delay and hot registers
+    lda #0
+    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
+    // VICIV->SIDBDRWD_HI = 0
+    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_HI
+    // VICIV->TBDRPOS_LO = 0
+    // Disable top/bottom borders
+    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_LO
+    // VICIV->TBDRPOS_HI = 0
+    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_HI
+    // VICIV->BBDRPOS_LO = 0
+    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_LO
+    // VICIV->BBDRPOS_HI = 2
+    lda #2
+    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_HI
     // VICIV->CONTROLC |= 1
     // Enable Super Extended Attribute Mode
     lda #1
@@ -245,7 +245,7 @@ main: {
     iny
     jmp __b7
   __b2:
-    // c = r
+    // unsigned int c = r
     txa
     sta.z c
     lda #0
@@ -317,17 +317,17 @@ memoryRemap: {
     .label xVal = $f
     .label yVal = $10
     .label zVal = $11
-    // aVal = <lowerPageOffset
+    // char aVal = <lowerPageOffset
     // lower blocks offset page low
     lda #0
     sta.z aVal
-    // xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
+    // char xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
     // lower blocks to map + lower blocks offset high nibble
     sta.z xVal
-    // yVal = <upperPageOffset
+    // char yVal = <upperPageOffset
     // upper blocks offset page
     sta.z yVal
-    // zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
+    // char zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
     // upper blocks to map + upper blocks offset page high nibble
     sta.z zVal
     // asm
@@ -349,7 +349,7 @@ memoryRemap: {
 memset_dma: {
     .label num = $a
     .label dest = $c
-    // dmaMode = DMA->EN018B
+    // char dmaMode = DMA->EN018B
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // memset_dma_command.count = num
@@ -403,7 +403,7 @@ memset_dma256: {
     .const num = $2d*$19*2
     .label dest = 0
     .label f018b = memset_dma_command256+4
-    // dmaMode = DMA->EN018B
+    // char dmaMode = DMA->EN018B
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // memset_dma_command256[1] = dest_mb

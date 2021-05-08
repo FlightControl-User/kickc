@@ -83,7 +83,7 @@ byte main::k#1
 byte main::k#2
 word main::w
 word main::w#0
-const byte* main::zpptr = (byte*)$1000
+constant byte* main::zpptr = (byte*)$1000
 byte* main::zpptr2
 byte* main::zpptr2#0
 byte* main::zpptr2#1
@@ -414,7 +414,7 @@ byte main::k#1 reg byte x 1501.5
 byte main::k#2 reg byte x 600.5999999999999
 word main::w
 word main::w#0 w zp[2]:6 2002.0
-const byte* main::zpptr = (byte*) 4096
+constant byte* main::zpptr = (byte*) 4096
 byte* main::zpptr2
 byte* main::zpptr2#0 zpptr2 zp[2]:4 1001.0
 byte* main::zpptr2#1 zpptr2 zp[2]:4 2002.0
@@ -471,7 +471,7 @@ main: {
     // [3] phi main::k#2 = main::k#1 [phi:main::@3->main::@3#0] -- register_copy 
     // main::@3
   __b3:
-    // zpptr2 = zpptr+i
+    // byte* zpptr2 = zpptr+i
     // [4] main::zpptr2#0 = main::zpptr + main::i#4 -- pbuz1=pbuc1_plus_vbuz2 
     lda.z i
     clc
@@ -480,7 +480,7 @@ main: {
     lda #>zpptr
     adc #0
     sta.z zpptr2+1
-    // w = (word)j
+    // word w = (word)j
     // [5] main::w#0 = (word)main::j#6 -- vwuz1=_word_vbuz2 
     lda.z j
     sta.z w

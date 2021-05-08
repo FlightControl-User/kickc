@@ -47,7 +47,7 @@ public class OperatorTypeId extends OperatorUnary {
       if(typeIdConstant == null) {
          // Constant not found - create it
          long typeSize = getTypeId(type);
-         typeIdConstant = Variable.createConstant(typeConstName, SymbolType.BYTE, programScope, null, new ConstantInteger(typeSize), Scope.SEGMENT_DATA_DEFAULT);
+         typeIdConstant = Variable.createConstant(typeConstName, SymbolType.BYTE, programScope, new ConstantInteger(typeSize), Scope.SEGMENT_DATA_DEFAULT);
          programScope.add(typeIdConstant);
       }
       return typeIdConstant.getConstantRef();
@@ -65,7 +65,7 @@ public class OperatorTypeId extends OperatorUnary {
       } else if(type instanceof SymbolTypePointer) {
          return "POINTER_" + getTypeIdConstantName(((SymbolTypePointer) type).getElementType());
       } else {
-         return type.getTypeName().toUpperCase(Locale.ENGLISH).replace(" ", "_");
+         return type.getTypeBaseName().toUpperCase(Locale.ENGLISH).replace(" ", "_");
       }
    }
 

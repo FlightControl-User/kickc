@@ -3,6 +3,7 @@ Fixing struct type size struct ATARI_GTIA_READ to 32
 Fixing struct type size struct ATARI_POKEY_READ to 16
 Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct ATARI_GTIA_READ to 32
 Fixing struct type SIZE_OF struct ATARI_POKEY_READ to 16
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
@@ -650,7 +651,7 @@ putchar::@return: scope:[putchar]  from putchar::@2
   return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@13 main::@18 main::@19 main::@21 main::@24 main::@27 main::@29 main::@3 main::@31 main::@33 main::@35 main::@37 main::@39 main::@42 main::@44 main::@46 main::@48 main::@50 main::@52 main::@54 main::@57 main::@59 main::@6 main::@8 printf_number_buffer::@5
   cputs::s#27 = phi( main::@13/cputs::s#15, main::@18/cputs::s#16, main::@19/cputs::s#2, main::@21/cputs::s#3, main::@24/cputs::s#5, main::@27/cputs::s#8, main::@29/cputs::s#9, main::@3/cputs::s#4, main::@31/cputs::s#10, main::@33/cputs::s#11, main::@35/cputs::s#12, main::@37/cputs::s#13, main::@39/cputs::s#14, main::@42/cputs::s#17, main::@44/cputs::s#18, main::@46/cputs::s#19, main::@48/cputs::s#20, main::@50/cputs::s#21, main::@52/cputs::s#22, main::@54/cputs::s#23, main::@57/cputs::s#24, main::@59/cputs::s#25, main::@6/cputs::s#6, main::@8/cputs::s#7, printf_number_buffer::@5/cputs::s#1 )
   cputs::c#0 = 0
@@ -1809,33 +1810,33 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte BINARY = 2
-const word* COLCRS = (word*)$55
-const nomodify byte* CRSINH = (byte*)$2f0
-const byte DECIMAL = $a
-const byte* DIGITS[]  = "0123456789abcdef"atz
-const byte HEXADECIMAL = $10
-const byte OCTAL = 8
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
-const nomodify byte** OLDADR = (byte**)$5e
-const nomodify byte* OLDCHR = (byte*)$5d
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-const dword* RADIX_BINARY_VALUES_LONG[]  = { $80000000, $40000000, $20000000, $10000000, $8000000, $4000000, $2000000, $1000000, $800000, $400000, $200000, $100000, $80000, $40000, $20000, $10000, $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
-const dword* RADIX_DECIMAL_VALUES_LONG[]  = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
-const word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
-const dword* RADIX_HEXADECIMAL_VALUES_LONG[]  = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
-const word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
-const dword* RADIX_OCTAL_VALUES_LONG[]  = { $40000000, $8000000, $1000000, $200000, $40000, $8000, $1000, $200, $40, 8 }
-const byte* ROWCRS = (byte*)$54
-const nomodify byte** SAVMSC = (byte**)$58
-const byte SIZEOF_DWORD = 4
-const byte SIZEOF_WORD = 2
+constant byte BINARY = 2
+constant word* COLCRS = (word*)$55
+constant byte* const CRSINH = (byte*)$2f0
+constant byte DECIMAL = $a
+constant byte* DIGITS[]  = "0123456789abcdef"atz
+constant byte HEXADECIMAL = $10
+constant byte OCTAL = 8
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
+constant byte** const OLDADR = (byte**)$5e
+constant byte* const OLDCHR = (byte*)$5d
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+constant dword* RADIX_BINARY_VALUES_LONG[]  = { $80000000, $40000000, $20000000, $10000000, $8000000, $4000000, $2000000, $1000000, $800000, $400000, $200000, $100000, $80000, $40000, $20000, $10000, $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant dword* RADIX_DECIMAL_VALUES_LONG[]  = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
+constant word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
+constant dword* RADIX_HEXADECIMAL_VALUES_LONG[]  = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
+constant word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
+constant dword* RADIX_OCTAL_VALUES_LONG[]  = { $40000000, $8000000, $1000000, $200000, $40000, $8000, $1000, $200, $40, 8 }
+constant byte* ROWCRS = (byte*)$54
+constant byte** const SAVMSC = (byte**)$58
+constant byte SIZEOF_DWORD = 4
+constant byte SIZEOF_WORD = 2
 void __start()
 void clrscr()
 byte conio_display_cursor loadstore
@@ -1857,44 +1858,44 @@ byte cputc::convertToScreenCode1_return#3
 byte* cputc::convertToScreenCode1_v
 byte* cputc::convertToScreenCode1_v#0
 byte* cputc::convertToScreenCode1_v#1
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte~ cputs::$0
 bool~ cputs::$2
 byte cputs::c
 byte cputs::c#0
 byte cputs::c#1
 byte cputs::c#2
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0
-to_nomodify byte* cputs::s#1
-to_nomodify byte* cputs::s#10
-to_nomodify byte* cputs::s#11
-to_nomodify byte* cputs::s#12
-to_nomodify byte* cputs::s#13
-to_nomodify byte* cputs::s#14
-to_nomodify byte* cputs::s#15
-to_nomodify byte* cputs::s#16
-to_nomodify byte* cputs::s#17
-to_nomodify byte* cputs::s#18
-to_nomodify byte* cputs::s#19
-to_nomodify byte* cputs::s#2
-to_nomodify byte* cputs::s#20
-to_nomodify byte* cputs::s#21
-to_nomodify byte* cputs::s#22
-to_nomodify byte* cputs::s#23
-to_nomodify byte* cputs::s#24
-to_nomodify byte* cputs::s#25
-to_nomodify byte* cputs::s#26
-to_nomodify byte* cputs::s#27
-to_nomodify byte* cputs::s#28
-to_nomodify byte* cputs::s#29
-to_nomodify byte* cputs::s#3
-to_nomodify byte* cputs::s#4
-to_nomodify byte* cputs::s#5
-to_nomodify byte* cputs::s#6
-to_nomodify byte* cputs::s#7
-to_nomodify byte* cputs::s#8
-to_nomodify byte* cputs::s#9
+const byte* cputs::s
+const byte* cputs::s#0
+const byte* cputs::s#1
+const byte* cputs::s#10
+const byte* cputs::s#11
+const byte* cputs::s#12
+const byte* cputs::s#13
+const byte* cputs::s#14
+const byte* cputs::s#15
+const byte* cputs::s#16
+const byte* cputs::s#17
+const byte* cputs::s#18
+const byte* cputs::s#19
+const byte* cputs::s#2
+const byte* cputs::s#20
+const byte* cputs::s#21
+const byte* cputs::s#22
+const byte* cputs::s#23
+const byte* cputs::s#24
+const byte* cputs::s#25
+const byte* cputs::s#26
+const byte* cputs::s#27
+const byte* cputs::s#28
+const byte* cputs::s#29
+const byte* cputs::s#3
+const byte* cputs::s#4
+const byte* cputs::s#5
+const byte* cputs::s#6
+const byte* cputs::s#7
+const byte* cputs::s#8
+const byte* cputs::s#9
 byte* cursorLocation()
 number~ cursorLocation::$0
 byte*~ cursorLocation::$1
@@ -1908,7 +1909,7 @@ byte* cursorLocation::return#3
 byte* cursorLocation::return#4
 byte* cursorLocation::return#5
 byte* cursorLocation::return#6
-const word* entries[]  = { $78f, $7a4, $7c7, $591, $687, $601, $7c0, $621, $751, $730, $6b8, $791, $71f, $659, $6bf, $714, $6b2, $76c, $793, $78b, $79f, $6dc, $796, $64b, $7bb, $78a, $7cc, $7d0, $608, $6f4, $697, $6e0, $72c, $716, $69b, $719, $7ac, $76b, $629, $60b, $362, $618, $7c4, $641, $7b2, $6ca, $5e3, $683, $73b, $78d, $5eb, $740, $7b1, $744, $709, $7d7, $74a, $708, $6d5, $733, $6af, $5d7, $771, $2fb, $688, $742, $7c3, $5d4, $739, $7c9, $6c9, $752, $67a, $712, $681, $6e8, $79e, $757, $718, $74c, $7cb, $6e3, $6f7, $729, $7b0, $737, $6d4, $6bd, $763, $6db, $11e, $7b8, $7b9, $677, $710, $7c2, $6f3, $745, $7a1, $760, $700, $713, $750, $6fe, $72f, $7c1, $723, $732, $785, $6c7, $663, $71d, $71c, $7b5, $5fb, $6ea, $3b, $736, $78c, $773, $6c2, $3a5, $573, $6d9, $6d7, $169, $5fa, $6f6, $43f, $635, $789, $703, $717, $6c4, $6e5, $755, $6ba, $20e, $6ad, $6fd, $764, $779, $67e, $711, $686, $79b, $72b, $633, $6de, $7be, $7d9, $6dd, $29e, $7bf, $5f4, $756, $704, $7a0, $236, $782, $75a, $74e, $707, $6c3, $6bc, $70d, $7d3, $63c, $61e, $73d, $777, $741, $6cb, $6d0, $65b, $6c1, $6d1, $735, $62e, $75c, $75b, $795, $6e4, $695, $6ff, $72d, $6a1, $6ce, $6f5, $79c, $754, $7c5, $66b, $74f, $772, $6be, $7a6, $5de, $787, $79a }
+constant word* entries[]  = { $78f, $7a4, $7c7, $591, $687, $601, $7c0, $621, $751, $730, $6b8, $791, $71f, $659, $6bf, $714, $6b2, $76c, $793, $78b, $79f, $6dc, $796, $64b, $7bb, $78a, $7cc, $7d0, $608, $6f4, $697, $6e0, $72c, $716, $69b, $719, $7ac, $76b, $629, $60b, $362, $618, $7c4, $641, $7b2, $6ca, $5e3, $683, $73b, $78d, $5eb, $740, $7b1, $744, $709, $7d7, $74a, $708, $6d5, $733, $6af, $5d7, $771, $2fb, $688, $742, $7c3, $5d4, $739, $7c9, $6c9, $752, $67a, $712, $681, $6e8, $79e, $757, $718, $74c, $7cb, $6e3, $6f7, $729, $7b0, $737, $6d4, $6bd, $763, $6db, $11e, $7b8, $7b9, $677, $710, $7c2, $6f3, $745, $7a1, $760, $700, $713, $750, $6fe, $72f, $7c1, $723, $732, $785, $6c7, $663, $71d, $71c, $7b5, $5fb, $6ea, $3b, $736, $78c, $773, $6c2, $3a5, $573, $6d9, $6d7, $169, $5fa, $6f6, $43f, $635, $789, $703, $717, $6c4, $6e5, $755, $6ba, $20e, $6ad, $6fd, $764, $779, $67e, $711, $686, $79b, $72b, $633, $6de, $7be, $7d9, $6dd, $29e, $7bf, $5f4, $756, $704, $7a0, $236, $782, $75a, $74e, $707, $6c3, $6bc, $70d, $7d3, $63c, $61e, $73d, $777, $741, $6cb, $6d0, $65b, $6c1, $6d1, $735, $62e, $75c, $75b, $795, $6e4, $695, $6ff, $72d, $6a1, $6ce, $6f5, $79c, $754, $7c5, $66b, $74f, $772, $6be, $7a6, $5de, $787, $79a }
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte gotoxy::x
 byte gotoxy::x#0
@@ -2159,39 +2160,39 @@ word main::num_entries#60
 word main::num_entries#7
 word main::num_entries#8
 word main::num_entries#9
-const byte* main::s[$19]  = "looking a+b=2020 within "at
-const byte* main::s1[$a]  = " entries
+constant byte* main::s[$19]  = "looking a+b=2020 within "at
+constant byte* main::s1[$a]  = " entries
 "at
-const byte* main::s10[7]  = "=2020
+constant byte* main::s10[7]  = "=2020
 "at
-const byte* main::s11[$c]  = "multiplied "at
-const byte* main::s12[2]  = "
+constant byte* main::s11[$c]  = "multiplied "at
+constant byte* main::s12[2]  = "
 "at
-const byte* main::s13[2]  = "."at
-const byte* main::s14[2]  = "
+constant byte* main::s13[2]  = "."at
+constant byte* main::s14[2]  = "
 "at
-const byte* main::s15[$e]  = "match found ["at
-const byte* main::s16[2]  = "]"at
-const byte* main::s17[3]  = "+["at
-const byte* main::s18[2]  = "]"at
-const byte* main::s19[3]  = "+["at
-const byte* main::s2[$1c]  = "
+constant byte* main::s15[$e]  = "match found ["at
+constant byte* main::s16[2]  = "]"at
+constant byte* main::s17[3]  = "+["at
+constant byte* main::s18[2]  = "]"at
+constant byte* main::s19[3]  = "+["at
+constant byte* main::s2[$1c]  = "
 looking a+b+c=2020 within "at
-const byte* main::s20[2]  = "]"at
-const byte* main::s21[7]  = "=2020
+constant byte* main::s20[2]  = "]"at
+constant byte* main::s21[7]  = "=2020
 "at
-const byte* main::s22[$c]  = "multiplied "at
-const byte* main::s23[2]  = "
+constant byte* main::s22[$c]  = "multiplied "at
+constant byte* main::s23[2]  = "
 "at
-const byte* main::s3[$a]  = " entries
+constant byte* main::s3[$a]  = " entries
 "at
-const byte* main::s4[2]  = "."at
-const byte* main::s5[2]  = "
+constant byte* main::s4[2]  = "."at
+constant byte* main::s5[2]  = "
 "at
-const byte* main::s6[$e]  = "match found ["at
-const byte* main::s7[2]  = "]"at
-const byte* main::s8[3]  = "+["at
-const byte* main::s9[2]  = "]"at
+constant byte* main::s6[$e]  = "match found ["at
+constant byte* main::s7[2]  = "]"at
+constant byte* main::s8[3]  = "+["at
+constant byte* main::s9[2]  = "]"at
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 byte*~ memcpy::$0
 bool~ memcpy::$1
@@ -2724,7 +2725,7 @@ byte* putchar::loc
 byte* putchar::loc#0
 byte putchar::newChar
 byte putchar::newChar#0
-const byte* rawmap[$100]  = kickasm {{ .var ht = Hashtable().put(0,64, 1,0, 2,32, 3,96) // the table for converting bit 6,7 into ora value
+constant byte* rawmap[$100]  = kickasm {{ .var ht = Hashtable().put(0,64, 1,0, 2,32, 3,96) // the table for converting bit 6,7 into ora value
 	.for(var i=0; i<256; i++) {
 		.var idx = (i & $60) / 32
 		.var mask = i & $9f
@@ -3924,24 +3925,6 @@ Simplifying expression containing zero (byte*)&printf_buffer in [300] printf_num
 Simplifying expression containing zero (byte*)&printf_buffer in [316] *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN) = printf_uint::$2
 Simplifying expression containing zero (byte*)&printf_buffer in [321] printf_number_buffer::buffer_sign#1 = *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN)
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused variable memcpy::return#2 and assignment [167] memcpy::return#2 = memcpy::destination#0
-Eliminating unused variable memset::return#2 and assignment [171] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [195] memset::return#3 = memset::str#3
-Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [216] printf_number_buffer::format_sign_always#0 = printf_ulong::format_sign_always#2
-Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [219] printf_number_buffer::format_radix#0 = printf_ulong::format_radix#2
-Eliminating unused variable printf_number_buffer::format_sign_always#1 and assignment [232] printf_number_buffer::format_sign_always#1 = printf_uint::format_sign_always#12
-Eliminating unused variable printf_number_buffer::format_radix#1 and assignment [235] printf_number_buffer::format_radix#1 = printf_uint::format_radix#12
-Eliminating unused variable strupr::return#2 and assignment [272] strupr::return#2 = strupr::str#0
-Eliminating unused constant utoa::max_digits#0
-Eliminating unused constant utoa::digit_values#0
-Eliminating unused constant ultoa::max_digits#0
-Eliminating unused constant ultoa::digit_values#0
-Eliminating unused constant cputs::c#0
-Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
-Eliminating unused constant conio_reverse_value
-Eliminating unused constant conio_display_cursor
-Eliminating unused constant conio_scroll_enable
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (newline::@3) in block gotoxy
 Removing PHI-reference to removed block (newline::@3) in block gotoxy
 Removing unused block newline::@3
@@ -3949,6 +3932,26 @@ Removing unused block newline::@8
 Removing PHI-reference to removed block (setcursor::@1) in block setcursor::@2
 Removing unused block setcursor::@1
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable memcpy::return#2 and assignment [166] memcpy::return#2 = memcpy::destination#0
+Eliminating unused variable memset::return#2 and assignment [170] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [193] memset::return#3 = memset::str#3
+Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [214] printf_number_buffer::format_sign_always#0 = printf_ulong::format_sign_always#2
+Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [217] printf_number_buffer::format_radix#0 = printf_ulong::format_radix#2
+Eliminating unused variable printf_number_buffer::format_sign_always#1 and assignment [230] printf_number_buffer::format_sign_always#1 = printf_uint::format_sign_always#12
+Eliminating unused variable printf_number_buffer::format_radix#1 and assignment [233] printf_number_buffer::format_radix#1 = printf_uint::format_radix#12
+Eliminating unused variable strupr::return#2 and assignment [270] strupr::return#2 = strupr::str#0
+Eliminating unused constant utoa::max_digits#0
+Eliminating unused constant utoa::digit_values#0
+Eliminating unused constant ultoa::max_digits#0
+Eliminating unused constant ultoa::digit_values#0
+Eliminating unused constant cputs::c#0
+Eliminating unused constant gotoxy::x#0
+Eliminating unused constant gotoxy::y#0
+Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
+Eliminating unused constant conio_reverse_value
+Eliminating unused constant conio_display_cursor
+Eliminating unused constant conio_scroll_enable
+Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
@@ -4023,9 +4026,6 @@ Successful SSA optimization Pass2ConstantIdentification
 Constant printf_uint::uvalue#0 = main::num_entries#0
 Constant printf_uint::uvalue#1 = main::num_entries#0
 Successful SSA optimization Pass2ConstantIdentification
-Eliminating unused constant gotoxy::x#0
-Eliminating unused constant gotoxy::y#0
-Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) $c8 in 
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast $c8
@@ -4496,15 +4496,6 @@ if() condition always false - eliminating [71] if(ultoa::radix#0==BINARY) goto u
 if() condition always false - eliminating [180] if(0!=0) goto printf_ulong::@1
 if() condition always false - eliminating [194] if(0!=0) goto printf_uint::@1
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant BINARY
-Eliminating unused constant OCTAL
-Eliminating unused constant HEXADECIMAL
-Eliminating unused constant utoa::radix#0
-Eliminating unused constant ultoa::radix#0
-Eliminating unused constant SIZEOF_DWORD
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant DECIMAL
-Successful SSA optimization PassNEliminateUnusedVars
 Removing unused block utoa::@6
 Removing PHI-reference to removed block (utoa::@2) in block utoa::@5
 Removing PHI-reference to removed block (utoa::@2) in block utoa::@5
@@ -4536,6 +4527,21 @@ Removing unused block printf_ulong::@1
 Removing PHI-reference to removed block (printf_uint::@1) in block printf_uint::@3
 Removing unused block printf_uint::@1
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant BINARY
+Eliminating unused constant OCTAL
+Eliminating unused constant HEXADECIMAL
+Eliminating unused constant RADIX_BINARY_VALUES
+Eliminating unused constant RADIX_OCTAL_VALUES
+Eliminating unused constant RADIX_HEXADECIMAL_VALUES
+Eliminating unused constant utoa::radix#0
+Eliminating unused constant RADIX_BINARY_VALUES_LONG
+Eliminating unused constant RADIX_OCTAL_VALUES_LONG
+Eliminating unused constant RADIX_HEXADECIMAL_VALUES_LONG
+Eliminating unused constant ultoa::radix#0
+Eliminating unused constant SIZEOF_DWORD
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant DECIMAL
+Successful SSA optimization PassNEliminateUnusedVars
 Inlining constant with var siblings strlen::str#1
 Inlining constant with var siblings cputs::s#1
 Inlining constant with var siblings printf_number_buffer::format_min_length#0
@@ -4594,13 +4600,6 @@ Simplifying constant evaluating to zero (signed byte)0 in [189] printf_number_bu
 Successful SSA optimization PassNSimplifyConstantZero
 Simplifying expression containing zero printf_number_buffer::len#2 in [189] printf_number_buffer::padding#1 = 0 - printf_number_buffer::len#2
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant RADIX_BINARY_VALUES
-Eliminating unused constant RADIX_OCTAL_VALUES
-Eliminating unused constant RADIX_HEXADECIMAL_VALUES
-Eliminating unused constant RADIX_BINARY_VALUES_LONG
-Eliminating unused constant RADIX_OCTAL_VALUES_LONG
-Eliminating unused constant RADIX_HEXADECIMAL_VALUES_LONG
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable toupper::return#0 from unused block toupper::@1
 Eliminating variable toupper::return#2 from unused block toupper::@return
 Eliminating variable strupr::src#2 from unused block strupr::@1
@@ -4682,8 +4681,6 @@ if() condition always false - eliminating [288] if(0!=0) goto printf_number_buff
 Successful SSA optimization Pass2ConstantIfs
 Simplifying constant evaluating to zero (byte)0 in 
 Successful SSA optimization PassNSimplifyConstantZero
-Eliminating unused constant printf_padding::length#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable printf_padding::i#2 from unused block printf_padding::@1
 Eliminating variable printf_padding::i#1 from unused block printf_padding::@3
 Removing unused procedure printf_padding
@@ -5280,7 +5277,7 @@ clrscr::@return: scope:[clrscr]  from clrscr::@1
   [139] return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@13 main::@18 main::@19 main::@21 main::@23 main::@25 main::@27 main::@29 main::@3 main::@31 main::@33 main::@35 main::@37 main::@39 main::@41 main::@43 main::@45 main::@47 main::@49 main::@51 main::@54 main::@56 main::@6 main::@8 printf_number_buffer::@2
   [140] cputs::s#27 = phi( main::@13/main::s4, main::@18/main::s5, main::@19/main::s, main::@21/main::s1, main::@23/main::s1, main::@25/main::s6, main::@27/main::s7, main::@3/main::s2, main::@29/main::s8, main::@31/main::s7, main::@33/main::s10, main::@35/main::s11, main::@37/main::s5, main::@39/main::s6, main::@41/main::s7, main::@43/main::s8, main::@45/main::s7, main::@47/main::s8, main::@49/main::s7, main::@51/main::s10, main::@54/main::s11, main::@56/main::s5, main::@6/main::s4, main::@8/main::s5, printf_number_buffer::@2/(byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS )
   to:cputs::@1
@@ -5696,13 +5693,13 @@ volatile byte cputc::c loadstore 7.750002500125E10
 byte cputc::convertToScreenCode1_return
 byte cputc::convertToScreenCode1_return#0 1.833333333336667E11
 byte* cputc::convertToScreenCode1_v
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 1.0000000001E10
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 5.0000000005E9
-to_nomodify byte* cputs::s#26 1.5000500002E10
-to_nomodify byte* cputs::s#27 1000001.0
+const byte* cputs::s
+const byte* cputs::s#0 5.0000000005E9
+const byte* cputs::s#26 1.5000500002E10
+const byte* cputs::s#27 1000001.0
 byte* cursorLocation()
 word~ cursorLocation::$0 2.00000000000002E14
 byte*~ cursorLocation::$1 2.00000000000002E14
@@ -7923,7 +7920,7 @@ clrscr: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp($8a) s)
+// cputs(const byte* zp($8a) s)
 cputs: {
     .label s = $8a
     // [141] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -9418,36 +9415,36 @@ Fixing long branch [480] bne __b7 to beq
 Fixing long branch [485] bne __b7 to beq
 
 FINAL SYMBOL TABLE
-const word* COLCRS = (word*) 85
-const nomodify byte* CRSINH = (byte*) 752
-const byte* DIGITS[]  = "0123456789abcdef"atz
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const nomodify byte** OLDADR = (byte**) 94
-const nomodify byte* OLDCHR = (byte*) 93
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
-const dword* RADIX_DECIMAL_VALUES_LONG[]  = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
-const byte* ROWCRS = (byte*) 84
-const nomodify byte** SAVMSC = (byte**) 88
-const byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
-const byte SIZEOF_WORD = 2
+constant word* COLCRS = (word*) 85
+constant byte* const CRSINH = (byte*) 752
+constant byte* DIGITS[]  = "0123456789abcdef"atz
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte** const OLDADR = (byte**) 94
+constant byte* const OLDCHR = (byte*) 93
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant dword* RADIX_DECIMAL_VALUES_LONG[]  = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
+constant byte* ROWCRS = (byte*) 84
+constant byte** const SAVMSC = (byte**) 88
+constant byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
+constant byte SIZEOF_WORD = 2
 void clrscr()
 void cputc(volatile byte cputc::c)
 volatile byte cputc::c loadstore zp[1]:161 7.750002500125E10
 byte cputc::convertToScreenCode1_return
 byte cputc::convertToScreenCode1_return#0 reg byte x 1.833333333336667E11
 byte* cputc::convertToScreenCode1_v
-const byte* cputc::convertToScreenCode1_v#0 convertToScreenCode1_v = &cputc::c
-void cputs(to_nomodify byte* cputs::s)
+constant byte* cputc::convertToScreenCode1_v#0 convertToScreenCode1_v = &cputc::c
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 reg byte a 1.0000000001E10
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 s zp[2]:138 5.0000000005E9
-to_nomodify byte* cputs::s#26 s zp[2]:138 1.5000500002E10
-to_nomodify byte* cputs::s#27 s zp[2]:138 1000001.0
+const byte* cputs::s
+const byte* cputs::s#0 s zp[2]:138 5.0000000005E9
+const byte* cputs::s#26 s zp[2]:138 1.5000500002E10
+const byte* cputs::s#27 s zp[2]:138 1000001.0
 byte* cursorLocation()
 word~ cursorLocation::$0 zp[2]:166 2.00000000000002E14
 byte*~ cursorLocation::$1 zp[2]:166 2.00000000000002E14
@@ -9458,12 +9455,12 @@ byte* cursorLocation::return
 byte* cursorLocation::return#0 return zp[2]:166 2.000000000002E12
 byte* cursorLocation::return#1 return zp[2]:166 2.775000000000075E13
 byte* cursorLocation::return#3 return zp[2]:166 2.0000000000002E13
-const word* entries[]  = { $78f, $7a4, $7c7, $591, $687, $601, $7c0, $621, $751, $730, $6b8, $791, $71f, $659, $6bf, $714, $6b2, $76c, $793, $78b, $79f, $6dc, $796, $64b, $7bb, $78a, $7cc, $7d0, $608, $6f4, $697, $6e0, $72c, $716, $69b, $719, $7ac, $76b, $629, $60b, $362, $618, $7c4, $641, $7b2, $6ca, $5e3, $683, $73b, $78d, $5eb, $740, $7b1, $744, $709, $7d7, $74a, $708, $6d5, $733, $6af, $5d7, $771, $2fb, $688, $742, $7c3, $5d4, $739, $7c9, $6c9, $752, $67a, $712, $681, $6e8, $79e, $757, $718, $74c, $7cb, $6e3, $6f7, $729, $7b0, $737, $6d4, $6bd, $763, $6db, $11e, $7b8, $7b9, $677, $710, $7c2, $6f3, $745, $7a1, $760, $700, $713, $750, $6fe, $72f, $7c1, $723, $732, $785, $6c7, $663, $71d, $71c, $7b5, $5fb, $6ea, $3b, $736, $78c, $773, $6c2, $3a5, $573, $6d9, $6d7, $169, $5fa, $6f6, $43f, $635, $789, $703, $717, $6c4, $6e5, $755, $6ba, $20e, $6ad, $6fd, $764, $779, $67e, $711, $686, $79b, $72b, $633, $6de, $7be, $7d9, $6dd, $29e, $7bf, $5f4, $756, $704, $7a0, $236, $782, $75a, $74e, $707, $6c3, $6bc, $70d, $7d3, $63c, $61e, $73d, $777, $741, $6cb, $6d0, $65b, $6c1, $6d1, $735, $62e, $75c, $75b, $795, $6e4, $695, $6ff, $72d, $6a1, $6ce, $6f5, $79c, $754, $7c5, $66b, $74f, $772, $6be, $7a6, $5de, $787, $79a }
+constant word* entries[]  = { $78f, $7a4, $7c7, $591, $687, $601, $7c0, $621, $751, $730, $6b8, $791, $71f, $659, $6bf, $714, $6b2, $76c, $793, $78b, $79f, $6dc, $796, $64b, $7bb, $78a, $7cc, $7d0, $608, $6f4, $697, $6e0, $72c, $716, $69b, $719, $7ac, $76b, $629, $60b, $362, $618, $7c4, $641, $7b2, $6ca, $5e3, $683, $73b, $78d, $5eb, $740, $7b1, $744, $709, $7d7, $74a, $708, $6d5, $733, $6af, $5d7, $771, $2fb, $688, $742, $7c3, $5d4, $739, $7c9, $6c9, $752, $67a, $712, $681, $6e8, $79e, $757, $718, $74c, $7cb, $6e3, $6f7, $729, $7b0, $737, $6d4, $6bd, $763, $6db, $11e, $7b8, $7b9, $677, $710, $7c2, $6f3, $745, $7a1, $760, $700, $713, $750, $6fe, $72f, $7c1, $723, $732, $785, $6c7, $663, $71d, $71c, $7b5, $5fb, $6ea, $3b, $736, $78c, $773, $6c2, $3a5, $573, $6d9, $6d7, $169, $5fa, $6f6, $43f, $635, $789, $703, $717, $6c4, $6e5, $755, $6ba, $20e, $6ad, $6fd, $764, $779, $67e, $711, $686, $79b, $72b, $633, $6de, $7be, $7d9, $6dd, $29e, $7bf, $5f4, $756, $704, $7a0, $236, $782, $75a, $74e, $707, $6c3, $6bc, $70d, $7d3, $63c, $61e, $73d, $777, $741, $6cb, $6d0, $65b, $6c1, $6d1, $735, $62e, $75c, $75b, $795, $6e4, $695, $6ff, $72d, $6a1, $6ce, $6f5, $79c, $754, $7c5, $66b, $74f, $772, $6be, $7a6, $5de, $787, $79a }
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte gotoxy::x
-const byte gotoxy::x#1 x = 0
+constant byte gotoxy::x#1 x = 0
 byte gotoxy::y
-const byte gotoxy::y#1 y = 0
+constant byte gotoxy::y#1 y = 0
 void main()
 word~ main::$21 zp[2]:151 667.3333333333334
 word~ main::$22 zp[2]:155 2002.0
@@ -9513,21 +9510,21 @@ dword main::mul1#0 mul1 zp[4]:144 2002.0
 dword main::mul2
 dword main::mul2#0 mul2 zp[4]:144 1001.0
 word main::num_entries
-const word main::num_entries#0 num_entries = $c8*SIZEOF_WORD/SIZEOF_WORD
-const byte* main::s[$19]  = "looking a+b=2020 within "at
-const byte* main::s1[$a]  = " entries
+constant word main::num_entries#0 num_entries = $c8*SIZEOF_WORD/SIZEOF_WORD
+constant byte* main::s[$19]  = "looking a+b=2020 within "at
+constant byte* main::s1[$a]  = " entries
 "at
-const byte* main::s10[7]  = "=2020
+constant byte* main::s10[7]  = "=2020
 "at
-const byte* main::s11[$c]  = "multiplied "at
-const byte* main::s2[$1c]  = "
+constant byte* main::s11[$c]  = "multiplied "at
+constant byte* main::s2[$1c]  = "
 looking a+b+c=2020 within "at
-const byte* main::s4[2]  = "."at
-const byte* main::s5[2]  = "
+constant byte* main::s4[2]  = "."at
+constant byte* main::s5[2]  = "
 "at
-const byte* main::s6[$e]  = "match found ["at
-const byte* main::s7[2]  = "]"at
-const byte* main::s8[3]  = "+["at
+constant byte* main::s6[$e]  = "match found ["at
+constant byte* main::s7[2]  = "]"at
+constant byte* main::s8[3]  = "+["at
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 void* memcpy::destination
 void* memcpy::destination#0 destination zp[2]:153 3.333333333336667E11
@@ -9536,7 +9533,7 @@ byte* memcpy::dst#1 dst zp[2]:153 1.0E18
 byte* memcpy::dst#2 dst zp[2]:153 1.00000333333333325E18
 byte* memcpy::dst#4 dst zp[2]:153 2.0000000000002E13
 word memcpy::num
-const word memcpy::num#0 num = (word)$28*$17
+constant word memcpy::num#0 num = (word)$28*$17
 void* memcpy::return
 void* memcpy::source
 byte* memcpy::source#0 source zp[2]:151 3.333333333336667E11
@@ -9646,7 +9643,7 @@ byte* putchar::loc
 byte* putchar::loc#0 loc zp[2]:166 1.000000000001E12
 byte putchar::newChar
 byte putchar::newChar#0 reg byte a 1.5000000000015E12
-const byte* rawmap[$100]  = kickasm {{ .var ht = Hashtable().put(0,64, 1,0, 2,32, 3,96) // the table for converting bit 6,7 into ora value
+constant byte* rawmap[$100]  = kickasm {{ .var ht = Hashtable().put(0,64, 1,0, 2,32, 3,96) // the table for converting bit 6,7 into ora value
 	.for(var i=0; i<256; i++) {
 		.var idx = (i & $60) / 32
 		.var mask = i & $9f
@@ -9955,7 +9952,7 @@ main: {
     rts
     // main::@10
   __b10:
-    // j=i+1
+    // unsigned int j=i+1
     // [19] main::j1#0 = main::i1#2 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z i1
@@ -10001,7 +9998,7 @@ main: {
     jmp __b9
     // main::@12
   __b12:
-    // k=j+1
+    // unsigned int k=j+1
     // [25] main::k#0 = main::j1#2 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z j1
@@ -10351,7 +10348,7 @@ main: {
     // mul16u(entries[i],entries[k])
     // [74] mul16u::return#3 = mul16u::res#2
     // main::@53
-    // mul1 = mul16u(entries[i],entries[k])
+    // unsigned long mul1 = mul16u(entries[i],entries[k])
     // [75] main::mul1#0 = mul16u::return#3
     // mul16u( <mul1 ,entries[j] )
     // [76] mul16u::a#3 = < main::mul1#0 -- vwuz1=_lo_vduz2 
@@ -10384,7 +10381,7 @@ main: {
     // mul16u( <mul1 ,entries[j] )
     // [80] mul16u::return#4 = mul16u::res#2
     // main::@54
-    // mul2 = mul16u( <mul1 ,entries[j] )
+    // unsigned long mul2 = mul16u( <mul1 ,entries[j] )
     // [81] main::mul2#0 = mul16u::return#4
     // printf("multiplied %lu\n", mul2)
     // [82] call cputs 
@@ -10424,7 +10421,7 @@ main: {
     jmp __b14
     // main::@2
   __b2:
-    // j=i+1
+    // unsigned int j=i+1
     // [88] main::j#0 = main::i#2 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z i
@@ -10703,7 +10700,7 @@ main: {
     // mul16u(entries[i],entries[j])
     // [127] mul16u::return#2 = mul16u::res#2
     // main::@35
-    // mul = mul16u(entries[i],entries[j])
+    // unsigned long mul = mul16u(entries[i],entries[j])
     // [128] main::mul#0 = mul16u::return#2
     // printf("multiplied %lu\n", mul)
     // [129] call cputs 
@@ -10801,7 +10798,7 @@ clrscr: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp($8a) s)
+// cputs(const byte* zp($8a) s)
 cputs: {
     .label s = $8a
     // [141] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -10873,7 +10870,7 @@ mul16u: {
     .label res = $90
     .label b = $8c
     .label return = $90
-    // mb = b
+    // unsigned long mb = b
     // [156] mul16u::mb#0 = (dword)mul16u::b#3 -- vduz1=_dword_vwuz2 
     lda.z b
     sta.z mb
@@ -10996,7 +10993,7 @@ memset: {
     beq __breturn
   !:
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [175] memset::end#0 = (byte*)memset::str#3 + memset::num#2 -- pbuz1=pbuz2_plus_vwuz1 
     lda.z end
     clc
@@ -11211,7 +11208,7 @@ utoa: {
     rts
     // utoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     // [211] utoa::$10 = utoa::digit#2 << 1 -- vbuaa=vbuz1_rol_1 
     lda.z digit
     asl
@@ -11366,7 +11363,7 @@ ultoa: {
     rts
     // ultoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned long digit_value = digit_values[digit]
     // [239] ultoa::$10 = ultoa::digit#2 << 2 -- vbuaa=vbuz1_rol_2 
     lda.z digit
     asl
@@ -11464,9 +11461,9 @@ setcursor: {
     jsr cursorLocation
     // [254] cursorLocation::return#3 = cursorLocation::return#1
     // setcursor::@3
-    // loc = cursorLocation()
+    // char * loc = cursorLocation()
     // [255] setcursor::loc#0 = cursorLocation::return#3
-    // c = *loc
+    // char c = *loc
     // [256] setcursor::c#0 = *setcursor::loc#0 -- vbuxx=_deref_pbuz1 
     ldy #0
     lda (loc),y
@@ -11522,9 +11519,9 @@ putchar: {
     jsr cursorLocation
     // [265] cursorLocation::return#0 = cursorLocation::return#1
     // putchar::@1
-    // loc = cursorLocation()
+    // char * loc = cursorLocation()
     // [266] putchar::loc#0 = cursorLocation::return#0
-    // newChar = code | conio_reverse_value
+    // char newChar = code | conio_reverse_value
     // [267] putchar::newChar#0 = cputc::convertToScreenCode1_return#0 -- vbuaa=vbuxx 
     txa
     // *loc = newChar
@@ -11564,7 +11561,7 @@ newline: {
     eor #$80
     sta ($fe),y
     // newline::@2
-    // start = *SAVMSC
+    // char * start = *SAVMSC
     // [275] newline::start#0 = *SAVMSC -- pbuz1=_deref_qbuc1 
     // move screen up 1 line
     lda SAVMSC
@@ -11832,7 +11829,7 @@ memcpy: {
     .label src = $97
     .label destination = $99
     .label source = $97
-    // src_end = (char*)source+num
+    // char* src_end = (char*)source+num
     // [307] memcpy::src_end#0 = (byte*)(void*)memcpy::source#0 + memcpy::num#0 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z source

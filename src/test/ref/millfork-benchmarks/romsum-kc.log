@@ -550,20 +550,20 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte BINARY = 2
-const byte DECIMAL = $a
-const byte* DIGITS[]  = "0123456789abcdef"z
-const byte HEXADECIMAL = $10
-const byte OCTAL = 8
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
-const word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
-const word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
-const byte SIZEOF_WORD = 2
+constant byte BINARY = 2
+constant byte DECIMAL = $a
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant byte HEXADECIMAL = $10
+constant byte OCTAL = 8
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
+constant word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
+constant byte SIZEOF_WORD = 2
 word Ticks
 word Ticks#0
 word Ticks#1
@@ -591,7 +591,7 @@ word Ticks#7
 word Ticks#8
 word Ticks#9
 void __start()
-const byte* decimal_digits[6]  = { fill( 6, 0) }
+constant byte* decimal_digits[6]  = { fill( 6, 0) }
 void end()
 volatile word last_time loadstore
 signed word main()
@@ -682,7 +682,7 @@ byte* print_char_cursor#63
 byte* print_char_cursor#7
 byte* print_char_cursor#8
 byte* print_char_cursor#9
-const to_nomodify byte* print_hextab[]  = "0123456789abcdef"z
+constant const byte* print_hextab[]  = "0123456789abcdef"z
 byte* print_line_cursor
 byte* print_line_cursor#0
 byte* print_line_cursor#1
@@ -753,9 +753,9 @@ void print_uint_decimal(word print_uint_decimal::w)
 word print_uint_decimal::w
 word print_uint_decimal::w#0
 word print_uint_decimal::w#1
-const nomodify byte* rom = (byte*)$e000
+constant byte* const rom = (byte*)$e000
 void start()
-const nomodify word* start::LAST_TIME = &last_time
+constant word* const start::LAST_TIME = &last_time
 word sum()
 bool~ sum::$0
 bool~ sum::$1
@@ -1191,24 +1191,6 @@ if() condition always false - eliminating [16] if(utoa::radix#0==BINARY) goto ut
 Successful SSA optimization Pass2ConstantIfs
 Consolidated constant strings into DIGITS
 Successful SSA optimization Pass2ConstantStringConsolidation
-Eliminating unused constant BINARY
-Eliminating unused constant OCTAL
-Eliminating unused constant HEXADECIMAL
-Eliminating unused constant utoa::max_digits#0
-Eliminating unused constant utoa::digit_values#0
-Eliminating unused constant utoa::radix#0
-Eliminating unused constant sum::s#0
-Eliminating unused constant sum::p#0
-Eliminating unused constant sum::page#0
-Eliminating unused constant sum::i#0
-Eliminating unused constant sum::tmp#0
-Eliminating unused constant main::i#0
-Eliminating unused constant main::return#2
-Eliminating unused constant Ticks#16
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant DECIMAL
-Eliminating unused constant main::return#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable utoa::buffer#0 from unused block utoa::@9
 Eliminating variable utoa::buffer#1 from unused block utoa::@9
 Eliminating variable utoa::buffer#2 from unused block utoa::@9
@@ -1226,6 +1208,33 @@ Removing PHI-reference to removed block (utoa::@4) in block utoa::@5
 Removing unused block utoa::@4
 Removing unused block utoa::@9
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant BINARY
+Eliminating unused constant OCTAL
+Eliminating unused constant HEXADECIMAL
+Eliminating unused constant utoa::max_digits#0
+Eliminating unused constant utoa::digit_values#0
+Eliminating unused constant utoa::max_digits#2
+Eliminating unused constant utoa::digit_values#2
+Eliminating unused constant utoa::max_digits#3
+Eliminating unused constant utoa::digit_values#3
+Eliminating unused constant utoa::max_digits#4
+Eliminating unused constant utoa::digit_values#4
+Eliminating unused constant utoa::radix#0
+Eliminating unused constant sum::s#0
+Eliminating unused constant sum::p#0
+Eliminating unused constant sum::page#0
+Eliminating unused constant sum::i#0
+Eliminating unused constant sum::tmp#0
+Eliminating unused constant main::i#0
+Eliminating unused constant main::return#2
+Eliminating unused constant Ticks#16
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant DECIMAL
+Eliminating unused constant RADIX_BINARY_VALUES
+Eliminating unused constant RADIX_OCTAL_VALUES
+Eliminating unused constant RADIX_HEXADECIMAL_VALUES
+Eliminating unused constant main::return#0
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) 0 in utoa::$12 = 0 != utoa::started#2
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast 0
@@ -1242,17 +1251,6 @@ Constant right-side identified [3] utoa::$4 = utoa::max_digits#1 - 1
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant utoa::$4 = utoa::max_digits#1-1
 Successful SSA optimization Pass2ConstantIdentification
-Eliminating unused constant utoa::max_digits#2
-Eliminating unused constant utoa::digit_values#2
-Eliminating unused constant utoa::max_digits#3
-Eliminating unused constant utoa::digit_values#3
-Eliminating unused constant utoa::max_digits#4
-Eliminating unused constant utoa::digit_values#4
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant RADIX_BINARY_VALUES
-Eliminating unused constant RADIX_OCTAL_VALUES
-Eliminating unused constant RADIX_HEXADECIMAL_VALUES
-Successful SSA optimization PassNEliminateUnusedVars
 Rewriting multiplication to use shift [3] utoa::$10 = utoa::digit#2 * SIZEOF_WORD
 Successful SSA optimization Pass2MultiplyToShiftRewriting
 Inlining constant with var siblings utoa::started#0
@@ -2835,17 +2833,17 @@ Removing instruction lda.z digit_value+1
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-const byte* DIGITS[]  = "0123456789abcdef"z
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
 word Ticks
 word Ticks#0 Ticks zp[2]:11 101.0
 word Ticks#1 Ticks_1 zp[2]:13 202.0
 void __start()
-const byte* decimal_digits[6]  = { fill( 6, 0) }
+constant byte* decimal_digits[6]  = { fill( 6, 0) }
 void end()
 volatile word last_time loadstore zp[2]:9 21.368421052631582
 signed word main()
@@ -2873,7 +2871,7 @@ byte* print_line_cursor#10 print_line_cursor zp[2]:2 201003.0
 byte* print_line_cursor#22 print_line_cursor zp[2]:2 64.82352941176471
 void print_ln()
 byte* print_screen
-const byte* print_screen#0 print_screen = (byte*) 1024
+constant byte* print_screen#0 print_screen = (byte*) 1024
 void print_str(byte* print_str::str)
 byte* print_str::str
 byte* print_str::str#0 str zp[2]:15 2000002.0
@@ -2891,9 +2889,9 @@ word print_uint::w#0 w zp[2]:13 701.0
 void print_uint_decimal(word print_uint_decimal::w)
 word print_uint_decimal::w
 word print_uint_decimal::w#0 w zp[2]:13 1102.0
-const nomodify byte* rom = (byte*) 57344
+constant byte* const rom = (byte*) 57344
 void start()
-const nomodify word* start::LAST_TIME = &last_time
+constant word* const start::LAST_TIME = &last_time
 word sum()
 byte sum::i
 byte sum::i#2 reg byte y 1500001.5
@@ -2927,7 +2925,7 @@ word utoa::digit_value
 word utoa::digit_value#0 digit_value zp[2]:15 600000.6000000001
 word* utoa::digit_values
 byte utoa::max_digits
-const byte utoa::max_digits#1 max_digits = 5
+constant byte utoa::max_digits#1 max_digits = 5
 byte utoa::radix
 byte utoa::started
 byte utoa::started#2 reg byte x 500000.5
@@ -3000,7 +2998,7 @@ Score: 99336
   // __start
 __start: {
     // __start::__init1
-    // last_time
+    // unsigned int last_time
     // [1] last_time = 0 -- vwuz1=vwuc1 
     lda #<0
     sta.z last_time
@@ -3361,7 +3359,7 @@ utoa: {
     rts
     // utoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     // [66] utoa::$10 = utoa::digit#2 << 1 -- vbuaa=vbuz1_rol_1 
     lda.z digit
     asl

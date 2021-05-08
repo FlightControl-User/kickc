@@ -1,5 +1,6 @@
 Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
@@ -230,7 +231,7 @@ cscroll::@return: scope:[cscroll]  from cscroll cscroll::@7 cscroll::@8
   return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from hello world
   cputs::s#4 = phi( hello/cputs::s#1, world/cputs::s#2 )
   cputs::c#0 = 0
@@ -348,21 +349,21 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* COLORRAM = (byte*)$d800
-const nomodify byte* CONIO_SCREEN_COLORS = COLORRAM
-const nomodify byte* CONIO_SCREEN_TEXT = DEFAULT_SCREEN
-const nomodify byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
-const nomodify byte* DEFAULT_SCREEN = (byte*)$400
-const nomodify byte LIGHT_BLUE = $e
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
+constant byte* const COLORRAM = (byte*)$d800
+constant byte* const CONIO_SCREEN_COLORS = COLORRAM
+constant byte* const CONIO_SCREEN_TEXT = DEFAULT_SCREEN
+constant const byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
+constant byte* const DEFAULT_SCREEN = (byte*)$400
+constant const byte LIGHT_BLUE = $e
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
 void __start()
 void conio_c64_init()
 bool~ conio_c64_init::$0
 bool~ conio_c64_init::$1
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
 byte conio_c64_init::line
 byte conio_c64_init::line#0
 byte conio_c64_init::line#1
@@ -382,21 +383,21 @@ byte cputc::c#0
 byte cputc::c#1
 byte cputc::c#2
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte~ cputs::$0
 bool~ cputs::$2
 byte cputs::c
 byte cputs::c#0
 byte cputs::c#1
 byte cputs::c#2
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0
-to_nomodify byte* cputs::s#1
-to_nomodify byte* cputs::s#2
-to_nomodify byte* cputs::s#3
-to_nomodify byte* cputs::s#4
-to_nomodify byte* cputs::s#5
-to_nomodify byte* cputs::s#6
+const byte* cputs::s
+const byte* cputs::s#0
+const byte* cputs::s#1
+const byte* cputs::s#2
+const byte* cputs::s#3
+const byte* cputs::s#4
+const byte* cputs::s#5
+const byte* cputs::s#6
 void cscroll()
 bool~ cscroll::$0
 bool~ cscroll::$1
@@ -434,7 +435,7 @@ byte gotoxy::y#4
 byte gotoxy::y#5
 byte gotoxy::y#6
 void hello()
-const byte* hello::s[7]  = "hello "
+constant byte* hello::s[7]  = "hello "
 void main()
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 byte*~ memcpy::$0
@@ -517,7 +518,7 @@ void* memset::str#4
 void* memset::str#5
 void* memset::str#6
 void world()
-const byte* world::s[7]  = "world!"
+constant byte* world::s[7]  = "world!"
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) $19 in gotoxy::$0 = gotoxy::y#3 > $19
@@ -715,18 +716,20 @@ Successful SSA optimization Pass2ConstantIdentification
 if() condition always true - replacing block destination [63] if(0!=conio_scroll_enable) goto cscroll::@3
 Successful SSA optimization Pass2ConstantIfs
 Rewriting conditional comparison [27] if(gotoxy::y#3<=$19) goto gotoxy::@1
-Eliminating unused variable memcpy::return#2 and assignment [51] memcpy::return#2 = memcpy::destination#2
-Eliminating unused variable memcpy::return#3 and assignment [53] memcpy::return#3 = memcpy::destination#2
-Eliminating unused variable memset::return#2 and assignment [55] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [57] memset::return#3 = memset::str#3
-Eliminating unused constant cputs::c#0
-Eliminating unused constant conio_scroll_enable
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing unused block cscroll::@2
 Removing unused block cscroll::@8
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable memcpy::return#2 and assignment [51] memcpy::return#2 = memcpy::destination#2
+Eliminating unused variable memcpy::return#3 and assignment [53] memcpy::return#3 = memcpy::destination#2
+Eliminating unused variable memset::return#2 and assignment [55] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [57] memset::return#3 = memset::str#3
+Eliminating unused constant gotoxy::x#1
+Eliminating unused constant gotoxy::y#1
+Eliminating unused constant cputs::c#0
+Eliminating unused constant conio_scroll_enable
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) $19+1 in if(gotoxy::y#3<$19+1) goto gotoxy::@1
 Adding number conversion cast (unumber) 1 in if(gotoxy::y#3<(unumber)$19+1) goto gotoxy::@1
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -742,18 +745,15 @@ Identical Phi Values gotoxy::x#3 gotoxy::x#2
 Successful SSA optimization Pass2IdenticalPhiElimination
 if() condition always true - replacing block destination [24] if(gotoxy::x#2<$28) goto gotoxy::@2
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant gotoxy::x#1
-Eliminating unused constant gotoxy::y#1
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (gotoxy::@4) in block gotoxy::@2
 Removing unused block gotoxy::@4
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant gotoxy::x#0
+Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Identical Phi Values gotoxy::x#4 gotoxy::x#2
 Successful SSA optimization Pass2IdenticalPhiElimination
-Eliminating unused constant gotoxy::x#0
-Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Inlining Noop Cast [1] memcpy::src#0 = (byte*)memcpy::source#2 keeping memcpy::source#2
@@ -996,7 +996,7 @@ main::@return: scope:[main]  from main::@1
   [26] return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from hello world
   [27] cputs::s#4 = phi( hello/hello::s, world/world::s )
   to:cputs::@1
@@ -1171,13 +1171,13 @@ void cputc(byte cputc::c)
 byte cputc::c
 byte cputc::c#0 1051.5
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 101.0
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 50.5
-to_nomodify byte* cputs::s#3 157.0
-to_nomodify byte* cputs::s#4 11.0
+const byte* cputs::s
+const byte* cputs::s#0 50.5
+const byte* cputs::s#3 157.0
+const byte* cputs::s#4 11.0
 void cscroll()
 void f1(void()* f1::fn)
 void()* f1::fn
@@ -1646,7 +1646,7 @@ main: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(2) s)
+// cputs(const byte* zp(2) s)
 cputs: {
     .label s = 2
     // [28] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -2194,16 +2194,16 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* COLORRAM = (byte*) 55296
-const nomodify byte* DEFAULT_SCREEN = (byte*) 1024
-const nomodify byte LIGHT_BLUE = $e
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
+constant byte* const COLORRAM = (byte*) 55296
+constant byte* const DEFAULT_SCREEN = (byte*) 1024
+constant const byte LIGHT_BLUE = $e
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
 void __start()
 void conio_c64_init()
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
 byte conio_c64_init::line
 byte conio_c64_init::line#0 reg byte x 11.0
 byte conio_c64_init::line#2 reg byte x 22.0
@@ -2215,13 +2215,13 @@ void cputc(byte cputc::c)
 byte cputc::c
 byte cputc::c#0 reg byte a 1051.5
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 reg byte a 101.0
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 s zp[2]:2 50.5
-to_nomodify byte* cputs::s#3 s zp[2]:2 157.0
-to_nomodify byte* cputs::s#4 s zp[2]:2 11.0
+const byte* cputs::s
+const byte* cputs::s#0 s zp[2]:2 50.5
+const byte* cputs::s#3 s zp[2]:2 157.0
+const byte* cputs::s#4 s zp[2]:2 11.0
 void cscroll()
 void f1(void()* f1::fn)
 void()* f1::fn
@@ -2235,12 +2235,12 @@ word~ gotoxy::$9 zp[2]:14 202.0
 word gotoxy::line_offset
 word gotoxy::line_offset#0 line_offset zp[2]:14 101.0
 byte gotoxy::x
-const byte gotoxy::x#2 x = 0
+constant byte gotoxy::x#2 x = 0
 byte gotoxy::y
 byte gotoxy::y#2 reg byte x 71.0
 byte gotoxy::y#4 reg byte x 67.33333333333333
 void hello()
-const byte* hello::s[7]  = "hello "
+constant byte* hello::s[7]  = "hello "
 void main()
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 void* memcpy::destination
@@ -2273,7 +2273,7 @@ void* memset::return
 void* memset::str
 void* memset::str#3 str zp[2]:6
 void world()
-const byte* world::s[7]  = "world!"
+constant byte* world::s[7]  = "world!"
 
 reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ]
 zp[2]:2 [ cputs::s#3 cputs::s#4 cputs::s#0 ]
@@ -2327,20 +2327,20 @@ Score: 11077
   // __start
 __start: {
     // __start::__init1
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
+    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
     // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
@@ -2403,7 +2403,7 @@ hello: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // line = *BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
     // [15] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
     ldx BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
@@ -2457,7 +2457,7 @@ main: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(2) s)
+// cputs(const byte* zp(2) s)
 cputs: {
     .label s = 2
     // [28] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -2526,7 +2526,7 @@ gotoxy: {
     sta.z __7
     lda #0
     sta.z __7+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     // [41] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __7
     asl
@@ -2783,7 +2783,7 @@ memcpy: {
     .label src = 6
     .label source = 6
     .label destination = $16
-    // src_end = (char*)source+num
+    // char* src_end = (char*)source+num
     // [82] memcpy::src_end#0 = (byte*)memcpy::source#2 + (word)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z source
@@ -2839,7 +2839,7 @@ memset: {
     .label dst = 6
     .label str = 6
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [92] memset::end#0 = (byte*)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc

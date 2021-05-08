@@ -407,12 +407,12 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* COLORRAM = (byte*)$d800
-const nomodify byte* CONIO_SCREEN_COLORS = COLORRAM
-const nomodify byte* CONIO_SCREEN_TEXT = DEFAULT_SCREEN
-const nomodify byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
-const nomodify byte* DEFAULT_SCREEN = (byte*)$400
-const nomodify byte LIGHT_BLUE = $e
+constant byte* const COLORRAM = (byte*)$d800
+constant byte* const CONIO_SCREEN_COLORS = COLORRAM
+constant byte* const CONIO_SCREEN_TEXT = DEFAULT_SCREEN
+constant const byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
+constant byte* const DEFAULT_SCREEN = (byte*)$400
+constant const byte LIGHT_BLUE = $e
 void __start()
 void clrscr()
 bool~ clrscr::$0
@@ -449,7 +449,7 @@ byte* clrscr::line_text#6
 void conio_c64_init()
 bool~ conio_c64_init::$0
 bool~ conio_c64_init::$1
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
 byte conio_c64_init::line
 byte conio_c64_init::line#0
 byte conio_c64_init::line#1
@@ -878,17 +878,19 @@ Resolved ranged comparison value [137] if(main::c#1!=rangelast(0,$ff)) goto main
 Resolved ranged next value [149] main::c1#1 = ++ main::c1#2 to ++
 Resolved ranged comparison value [151] if(main::c1#1!=rangelast(0,$ff)) goto main::@2 to 0
 Rewriting conditional comparison [56] if(gotoxy::y#4<=$19) goto gotoxy::@1
-Eliminating unused variable memcpy::return#2 and assignment [73] memcpy::return#2 = memcpy::destination#2
-Eliminating unused variable memcpy::return#3 and assignment [75] memcpy::return#3 = memcpy::destination#2
-Eliminating unused variable memset::return#2 and assignment [77] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [79] memset::return#3 = memset::str#3
-Eliminating unused constant conio_scroll_enable
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing unused block cscroll::@2
 Removing unused block cscroll::@8
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable memcpy::return#2 and assignment [73] memcpy::return#2 = memcpy::destination#2
+Eliminating unused variable memcpy::return#3 and assignment [75] memcpy::return#3 = memcpy::destination#2
+Eliminating unused variable memset::return#2 and assignment [77] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [79] memset::return#3 = memset::str#3
+Eliminating unused constant gotoxy::x#1
+Eliminating unused constant gotoxy::y#1
+Eliminating unused constant conio_scroll_enable
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) $19+1 in if(gotoxy::y#4<$19+1) goto gotoxy::@1
 Adding number conversion cast (unumber) 1 in if(gotoxy::y#4<(unumber)$19+1) goto gotoxy::@1
 Adding number conversion cast (unumber) 0 in if(main::c#1!=0) goto main::@1
@@ -910,9 +912,6 @@ Simple Condition toupper::$1 [112] if(toupper::ch#0<='z') goto toupper::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Negating conditional jump and destination [2] if(toupper::ch#0<'a') goto toupper::@2
 Successful SSA optimization Pass2ConditionalJumpSequenceImprovement
-Eliminating unused constant gotoxy::x#1
-Eliminating unused constant gotoxy::y#1
-Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Inlining Noop Cast [5] memcpy::src#0 = (byte*)memcpy::source#2 keeping memcpy::source#2
@@ -2611,9 +2610,9 @@ Removing instruction __b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* COLORRAM = (byte*) 55296
-const nomodify byte* DEFAULT_SCREEN = (byte*) 1024
-const nomodify byte LIGHT_BLUE = $e
+constant byte* const COLORRAM = (byte*) 55296
+constant byte* const DEFAULT_SCREEN = (byte*) 1024
+constant const byte LIGHT_BLUE = $e
 void __start()
 void clrscr()
 byte clrscr::c
@@ -2629,7 +2628,7 @@ byte* clrscr::line_text
 byte* clrscr::line_text#1 line_text zp[2]:20 667.3333333333334
 byte* clrscr::line_text#5 line_text zp[2]:20 1714.7142857142858
 void conio_c64_init()
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
 byte conio_c64_init::line
 byte conio_c64_init::line#0 reg byte x 11.0
 byte conio_c64_init::line#2 reg byte x 22.0
@@ -2761,20 +2760,20 @@ Score: 14586
   // __start
 __start: {
     // __start::__init1
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
+    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
     // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
@@ -2796,7 +2795,7 @@ __start: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // line = *BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
     // [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
     ldx BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
@@ -2944,7 +2943,7 @@ gotoxy: {
     sta.z __7
     lda #0
     sta.z __7+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     // [42] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __7
     asl
@@ -3318,7 +3317,7 @@ memcpy: {
     .label src = $14
     .label source = $14
     .label destination = 4
-    // src_end = (char*)source+num
+    // char* src_end = (char*)source+num
     // [102] memcpy::src_end#0 = (byte*)memcpy::source#2 + (word)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z source
@@ -3374,7 +3373,7 @@ memset: {
     .label dst = $12
     .label str = $12
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [112] memset::end#0 = (byte*)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc

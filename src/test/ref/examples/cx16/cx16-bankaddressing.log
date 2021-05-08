@@ -1,5 +1,6 @@
 Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Setting inferred volatile on symbol affected by address-of kbhit::ch
@@ -1109,7 +1110,7 @@ cscroll::@return: scope:[cscroll]  from cscroll cscroll::@2 cscroll::@3 cscroll:
   return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@10 main::@12 main::@14 main::@16 main::@2 main::@4 main::@6 main::@8 printf_number_buffer::@5
   CONIO_SCREEN_BANK#36 = phi( main::@10/CONIO_SCREEN_BANK#44, main::@12/CONIO_SCREEN_BANK#45, main::@14/CONIO_SCREEN_BANK#46, main::@16/CONIO_SCREEN_BANK#47, main::@2/CONIO_SCREEN_BANK#48, main::@4/CONIO_SCREEN_BANK#49, main::@6/CONIO_SCREEN_BANK#50, main::@8/CONIO_SCREEN_BANK#51, printf_number_buffer::@5/CONIO_SCREEN_BANK#52 )
   CONIO_SCREEN_TEXT#41 = phi( main::@10/CONIO_SCREEN_TEXT#50, main::@12/CONIO_SCREEN_TEXT#51, main::@14/CONIO_SCREEN_TEXT#52, main::@16/CONIO_SCREEN_TEXT#53, main::@2/CONIO_SCREEN_TEXT#54, main::@4/CONIO_SCREEN_TEXT#55, main::@6/CONIO_SCREEN_TEXT#56, main::@8/CONIO_SCREEN_TEXT#57, printf_number_buffer::@5/CONIO_SCREEN_TEXT#58 )
@@ -2630,8 +2631,8 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-const byte BINARY = 2
-const nomodify byte BLUE = 6
+constant byte BINARY = 2
+constant const byte BLUE = 6
 byte CONIO_SCREEN_BANK
 byte CONIO_SCREEN_BANK#0
 byte CONIO_SCREEN_BANK#1
@@ -2844,72 +2845,72 @@ byte* CONIO_SCREEN_TEXT#96
 byte* CONIO_SCREEN_TEXT#97
 byte* CONIO_SCREEN_TEXT#98
 byte* CONIO_SCREEN_TEXT#99
-const byte DECIMAL = $a
-const nomodify byte* DEFAULT_SCREEN = (byte*)0
-const byte* DIGITS[]  = "0123456789abcdef"z
-const byte HEXADECIMAL = $10
-const byte OCTAL = 8
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-const byte* RADIX_BINARY_VALUES_CHAR[]  = { $80, $40, $20, $10, 8, 4, 2 }
-const dword* RADIX_BINARY_VALUES_LONG[]  = { $80000000, $40000000, $20000000, $10000000, $8000000, $4000000, $2000000, $1000000, $800000, $400000, $200000, $100000, $80000, $40000, $20000, $10000, $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
-const byte* RADIX_DECIMAL_VALUES_CHAR[]  = { $64, $a }
-const dword* RADIX_DECIMAL_VALUES_LONG[]  = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
-const word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
-const byte* RADIX_HEXADECIMAL_VALUES_CHAR[]  = { $10 }
-const dword* RADIX_HEXADECIMAL_VALUES_LONG[]  = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
-const word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
-const byte* RADIX_OCTAL_VALUES_CHAR[]  = { $40, 8 }
-const dword* RADIX_OCTAL_VALUES_LONG[]  = { $40000000, $8000000, $1000000, $200000, $40000, $8000, $1000, $200, $40, 8 }
-const byte SIZEOF_DWORD = 4
-const byte SIZEOF_POINTER = 2
-const byte SIZEOF_WORD = 2
-const nomodify byte VERA_ADDRSEL = 1
-const nomodify byte* VERA_ADDRX_H = (byte*)$9f22
-const nomodify byte* VERA_ADDRX_L = (byte*)$9f20
-const nomodify byte* VERA_ADDRX_M = (byte*)$9f21
-const nomodify byte* VERA_CTRL = (byte*)$9f25
-const nomodify byte* VERA_DATA0 = (byte*)$9f23
-const nomodify byte* VERA_DATA1 = (byte*)$9f24
-const nomodify byte* VERA_DC_HSCALE = (byte*)$9f2a
-const nomodify byte* VERA_DC_VSCALE = (byte*)$9f2b
-const nomodify byte VERA_INC_1 = $10
-const nomodify byte* VERA_L0_CONFIG = (byte*)$9f2d
-const nomodify byte* VERA_L0_MAPBASE = (byte*)$9f2e
-const nomodify byte* VERA_L0_TILEBASE = (byte*)$9f2f
-const nomodify byte* VERA_L1_CONFIG = (byte*)$9f34
-const nomodify byte* VERA_L1_MAPBASE = (byte*)$9f35
-const nomodify byte* VERA_L1_TILEBASE = (byte*)$9f36
-const nomodify byte VERA_LAYER_COLOR_DEPTH_1BPP = 0
-const nomodify byte VERA_LAYER_COLOR_DEPTH_2BPP = 1
-const nomodify byte VERA_LAYER_COLOR_DEPTH_4BPP = 2
-const nomodify byte VERA_LAYER_COLOR_DEPTH_8BPP = 3
-const nomodify byte VERA_LAYER_CONFIG_16C = 0
-const nomodify byte VERA_LAYER_CONFIG_256C = 8
-const to_nomodify word* VERA_LAYER_HEIGHT[4]  = { $20, $40, $80, $100 }
-const nomodify byte VERA_LAYER_HEIGHT_128 = $80
-const nomodify byte VERA_LAYER_HEIGHT_256 = $c0
-const nomodify byte VERA_LAYER_HEIGHT_32 = 0
-const nomodify byte VERA_LAYER_HEIGHT_64 = $40
-const nomodify byte VERA_LAYER_HEIGHT_MASK = $c0
-const nomodify byte VERA_LAYER_TILEBASE_MASK = $fc
-const to_nomodify word* VERA_LAYER_WIDTH[4]  = { $20, $40, $80, $100 }
-const nomodify byte VERA_LAYER_WIDTH_128 = $20
-const nomodify byte VERA_LAYER_WIDTH_256 = $30
-const nomodify byte VERA_LAYER_WIDTH_32 = 0
-const nomodify byte VERA_LAYER_WIDTH_64 = $10
-const nomodify byte VERA_LAYER_WIDTH_MASK = $30
-const nomodify byte VERA_TILEBASE_HEIGHT_16 = 2
-const nomodify byte VERA_TILEBASE_HEIGHT_8 = 0
-const nomodify byte VERA_TILEBASE_WIDTH_16 = 1
-const nomodify byte VERA_TILEBASE_WIDTH_8 = 0
-const nomodify byte WHITE = 1
+constant byte DECIMAL = $a
+constant byte* const DEFAULT_SCREEN = (byte*)0
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant byte HEXADECIMAL = $10
+constant byte OCTAL = 8
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+constant byte* RADIX_BINARY_VALUES_CHAR[]  = { $80, $40, $20, $10, 8, 4, 2 }
+constant dword* RADIX_BINARY_VALUES_LONG[]  = { $80000000, $40000000, $20000000, $10000000, $8000000, $4000000, $2000000, $1000000, $800000, $400000, $200000, $100000, $80000, $40000, $20000, $10000, $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant byte* RADIX_DECIMAL_VALUES_CHAR[]  = { $64, $a }
+constant dword* RADIX_DECIMAL_VALUES_LONG[]  = { $3b9aca00, $5f5e100, $989680, $f4240, $186a0, $2710, $3e8, $64, $a }
+constant word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
+constant byte* RADIX_HEXADECIMAL_VALUES_CHAR[]  = { $10 }
+constant dword* RADIX_HEXADECIMAL_VALUES_LONG[]  = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
+constant word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
+constant byte* RADIX_OCTAL_VALUES_CHAR[]  = { $40, 8 }
+constant dword* RADIX_OCTAL_VALUES_LONG[]  = { $40000000, $8000000, $1000000, $200000, $40000, $8000, $1000, $200, $40, 8 }
+constant byte SIZEOF_DWORD = 4
+constant byte SIZEOF_POINTER = 2
+constant byte SIZEOF_WORD = 2
+constant const byte VERA_ADDRSEL = 1
+constant byte* const VERA_ADDRX_H = (byte*)$9f22
+constant byte* const VERA_ADDRX_L = (byte*)$9f20
+constant byte* const VERA_ADDRX_M = (byte*)$9f21
+constant byte* const VERA_CTRL = (byte*)$9f25
+constant byte* const VERA_DATA0 = (byte*)$9f23
+constant byte* const VERA_DATA1 = (byte*)$9f24
+constant byte* const VERA_DC_HSCALE = (byte*)$9f2a
+constant byte* const VERA_DC_VSCALE = (byte*)$9f2b
+constant const byte VERA_INC_1 = $10
+constant byte* const VERA_L0_CONFIG = (byte*)$9f2d
+constant byte* const VERA_L0_MAPBASE = (byte*)$9f2e
+constant byte* const VERA_L0_TILEBASE = (byte*)$9f2f
+constant byte* const VERA_L1_CONFIG = (byte*)$9f34
+constant byte* const VERA_L1_MAPBASE = (byte*)$9f35
+constant byte* const VERA_L1_TILEBASE = (byte*)$9f36
+constant const byte VERA_LAYER_COLOR_DEPTH_1BPP = 0
+constant const byte VERA_LAYER_COLOR_DEPTH_2BPP = 1
+constant const byte VERA_LAYER_COLOR_DEPTH_4BPP = 2
+constant const byte VERA_LAYER_COLOR_DEPTH_8BPP = 3
+constant const byte VERA_LAYER_CONFIG_16C = 0
+constant const byte VERA_LAYER_CONFIG_256C = 8
+constant const word* VERA_LAYER_HEIGHT[4]  = { $20, $40, $80, $100 }
+constant const byte VERA_LAYER_HEIGHT_128 = $80
+constant const byte VERA_LAYER_HEIGHT_256 = $c0
+constant const byte VERA_LAYER_HEIGHT_32 = 0
+constant const byte VERA_LAYER_HEIGHT_64 = $40
+constant const byte VERA_LAYER_HEIGHT_MASK = $c0
+constant const byte VERA_LAYER_TILEBASE_MASK = $fc
+constant const word* VERA_LAYER_WIDTH[4]  = { $20, $40, $80, $100 }
+constant const byte VERA_LAYER_WIDTH_128 = $20
+constant const byte VERA_LAYER_WIDTH_256 = $30
+constant const byte VERA_LAYER_WIDTH_32 = 0
+constant const byte VERA_LAYER_WIDTH_64 = $10
+constant const byte VERA_LAYER_WIDTH_MASK = $30
+constant const byte VERA_TILEBASE_HEIGHT_16 = 2
+constant const byte VERA_TILEBASE_HEIGHT_8 = 0
+constant const byte VERA_TILEBASE_WIDTH_16 = 1
+constant const byte VERA_TILEBASE_WIDTH_8 = 0
+constant const byte WHITE = 1
 void __start()
 void clearline()
 byte*~ clearline::$0
@@ -2929,22 +2930,22 @@ byte clearline::color
 byte clearline::color#0
 byte clearline::color#1
 byte clearline::color#2
-const byte* conio_cursor_x[2]  = { 0, 0 }
-const byte* conio_cursor_y[2]  = { 0, 0 }
+constant byte* conio_cursor_x[2]  = { 0, 0 }
+constant byte* conio_cursor_y[2]  = { 0, 0 }
 word conio_height loadstore
-const word* conio_line_text[2]  = { 0, 0 }
+constant word* conio_line_text[2]  = { 0, 0 }
 byte conio_rowshift loadstore
 word conio_rowskip loadstore
 volatile byte conio_screen_height loadstore
 byte conio_screen_layer loadstore
 volatile byte conio_screen_width loadstore
-const byte* conio_scroll_enable[2]  = { 1, 1 }
+constant byte* conio_scroll_enable[2]  = { 1, 1 }
 word conio_width loadstore
 void conio_x16_init()
 bool~ conio_x16_init::$7
 bool~ conio_x16_init::$8
 number~ conio_x16_init::$9
-const nomodify byte* conio_x16_init::BASIC_CURSOR_LINE = (byte*)$d6
+constant byte* const conio_x16_init::BASIC_CURSOR_LINE = (byte*)$d6
 byte conio_x16_init::line
 byte conio_x16_init::line#0
 byte conio_x16_init::line#1
@@ -2993,28 +2994,28 @@ byte~ cputln::$3
 word cputln::temp
 word cputln::temp#0
 word cputln::temp#1
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte~ cputs::$0
 bool~ cputs::$2
 byte cputs::c
 byte cputs::c#0
 byte cputs::c#1
 byte cputs::c#2
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0
-to_nomodify byte* cputs::s#1
-to_nomodify byte* cputs::s#10
-to_nomodify byte* cputs::s#11
-to_nomodify byte* cputs::s#12
-to_nomodify byte* cputs::s#13
-to_nomodify byte* cputs::s#2
-to_nomodify byte* cputs::s#3
-to_nomodify byte* cputs::s#4
-to_nomodify byte* cputs::s#5
-to_nomodify byte* cputs::s#6
-to_nomodify byte* cputs::s#7
-to_nomodify byte* cputs::s#8
-to_nomodify byte* cputs::s#9
+const byte* cputs::s
+const byte* cputs::s#0
+const byte* cputs::s#1
+const byte* cputs::s#10
+const byte* cputs::s#11
+const byte* cputs::s#12
+const byte* cputs::s#13
+const byte* cputs::s#2
+const byte* cputs::s#3
+const byte* cputs::s#4
+const byte* cputs::s#5
+const byte* cputs::s#6
+const byte* cputs::s#7
+const byte* cputs::s#8
+const byte* cputs::s#9
 void cscroll()
 bool~ cscroll::$0
 bool~ cscroll::$1
@@ -3143,7 +3144,7 @@ word main::beg#6
 word main::beg#7
 word main::beg#8
 word main::beg#9
-const nomodify word main::borderbeg = $a000
+constant const word main::borderbeg = $a000
 dword main::calcbeg
 dword main::calcbeg#0
 dword main::calcbeg#1
@@ -3170,7 +3171,7 @@ word main::end#6
 word main::end#7
 word main::end#8
 word main::end#9
-const word main::inc = $123
+constant word main::inc = $123
 dword main::num
 dword main::num#0
 dword main::num#1
@@ -3191,14 +3192,14 @@ dword main::num#6
 dword main::num#7
 dword main::num#8
 dword main::num#9
-const byte* main::s[6]  = "cbeg="
-const byte* main::s1[7]  = ", add="
-const byte* main::s2[8]  = ", cend="
-const byte* main::s3[8]  = ", bbeg="
-const byte* main::s4[8]  = ", bend="
-const byte* main::s5[7]  = ", beg="
-const byte* main::s6[7]  = ", end="
-const byte* main::s7[2]  = "
+constant byte* main::s[6]  = "cbeg="
+constant byte* main::s1[7]  = ", add="
+constant byte* main::s2[8]  = ", cend="
+constant byte* main::s3[8]  = ", bbeg="
+constant byte* main::s4[8]  = ", bend="
+constant byte* main::s5[7]  = ", beg="
+constant byte* main::s6[7]  = ", end="
+constant byte* main::s7[2]  = "
 "
 dword main::src1
 dword main::src1#0
@@ -4154,8 +4155,8 @@ word utoa_append::value#2
 word utoa_append::value#3
 word utoa_append::value#4
 word utoa_append::value#5
-const byte* vera_layer_backcolor[2]  = { BLUE, BLUE }
-const byte** vera_layer_config[2]  = { VERA_L0_CONFIG, VERA_L1_CONFIG }
+constant byte* vera_layer_backcolor[2]  = { BLUE, BLUE }
+constant byte** vera_layer_config[2]  = { VERA_L0_CONFIG, VERA_L1_CONFIG }
 byte vera_layer_get_color(byte vera_layer_get_color::layer)
 byte~ vera_layer_get_color::$0
 byte~ vera_layer_get_color::$1
@@ -4221,7 +4222,7 @@ word vera_layer_get_rowskip::return#1
 word vera_layer_get_rowskip::return#2
 word vera_layer_get_rowskip::return#3
 word vera_layer_get_rowskip::return#4
-const byte** vera_layer_mapbase[2]  = { VERA_L0_MAPBASE, VERA_L1_MAPBASE }
+constant byte** vera_layer_mapbase[2]  = { VERA_L0_MAPBASE, VERA_L1_MAPBASE }
 void vera_layer_mode_text(byte vera_layer_mode_text::layer , dword vera_layer_mode_text::mapbase_address , dword vera_layer_mode_text::tilebase_address , word vera_layer_mode_text::mapwidth , word vera_layer_mode_text::mapheight , byte vera_layer_mode_text::tilewidth , byte vera_layer_mode_text::tileheight , word vera_layer_mode_text::color_mode)
 word vera_layer_mode_text::color_mode
 word vera_layer_mode_text::color_mode#0
@@ -4529,8 +4530,8 @@ byte vera_layer_mode_tile::tilewidth#6
 byte vera_layer_mode_tile::tilewidth#7
 byte vera_layer_mode_tile::tilewidth#8
 byte vera_layer_mode_tile::tilewidth#9
-const byte* vera_layer_rowshift[2]  = { 0, 0 }
-const word* vera_layer_rowskip[2]  = { 0, 0 }
+constant byte* vera_layer_rowshift[2]  = { 0, 0 }
+constant word* vera_layer_rowskip[2]  = { 0, 0 }
 byte vera_layer_set_backcolor(byte vera_layer_set_backcolor::layer , byte vera_layer_set_backcolor::color)
 byte vera_layer_set_backcolor::color
 byte vera_layer_set_backcolor::color#0
@@ -4605,14 +4606,14 @@ byte vera_layer_set_tilebase::layer#1
 byte vera_layer_set_tilebase::tilebase
 byte vera_layer_set_tilebase::tilebase#0
 byte vera_layer_set_tilebase::tilebase#1
-const byte* vera_layer_textcolor[2]  = { WHITE, WHITE }
-const byte** vera_layer_tilebase[2]  = { VERA_L0_TILEBASE, VERA_L1_TILEBASE }
-const dword* vera_mapbase_address[2]  = { 0, 0 }
-const byte* vera_mapbase_bank[2]  = { 0, 0 }
-const word* vera_mapbase_offset[2]  = { 0, 0 }
-const dword* vera_tilebase_address[2]  = { 0, 0 }
-const byte* vera_tilebase_bank[2]  = { 0, 0 }
-const word* vera_tilebase_offset[2]  = { 0, 0 }
+constant byte* vera_layer_textcolor[2]  = { WHITE, WHITE }
+constant byte** vera_layer_tilebase[2]  = { VERA_L0_TILEBASE, VERA_L1_TILEBASE }
+constant dword* vera_mapbase_address[2]  = { 0, 0 }
+constant byte* vera_mapbase_bank[2]  = { 0, 0 }
+constant word* vera_mapbase_offset[2]  = { 0, 0 }
+constant dword* vera_tilebase_address[2]  = { 0, 0 }
+constant byte* vera_tilebase_bank[2]  = { 0, 0 }
+constant word* vera_tilebase_offset[2]  = { 0, 0 }
 
 Adding number conversion cast (unumber) 0 in strupr::$1 = 0 != *strupr::src#2
 Adding number conversion cast (unumber) 0 in strlen::$0 = 0 != *strlen::str#2
@@ -5918,46 +5919,6 @@ Simplifying expression containing zero (byte*)&printf_buffer in [650] printf_num
 Simplifying expression containing zero (byte*)&printf_buffer in [666] *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN) = printf_uchar::$2
 Simplifying expression containing zero (byte*)&printf_buffer in [671] printf_number_buffer::buffer_sign#2 = *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN)
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused variable vera_layer_set_textcolor::return#2 and assignment [154] vera_layer_set_textcolor::return#2 = vera_layer_set_textcolor::return#0
-Eliminating unused variable vera_layer_set_backcolor::return#2 and assignment [156] vera_layer_set_backcolor::return#2 = vera_layer_set_backcolor::return#0
-Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [447] printf_number_buffer::format_sign_always#0 = printf_ulong::format_sign_always#3
-Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [450] printf_number_buffer::format_radix#0 = printf_ulong::format_radix#3
-Eliminating unused variable printf_number_buffer::format_sign_always#1 and assignment [463] printf_number_buffer::format_sign_always#1 = printf_uint::format_sign_always#2
-Eliminating unused variable printf_number_buffer::format_radix#1 and assignment [466] printf_number_buffer::format_radix#1 = printf_uint::format_radix#2
-Eliminating unused variable printf_number_buffer::format_sign_always#2 and assignment [479] printf_number_buffer::format_sign_always#2 = printf_uchar::format_sign_always#2
-Eliminating unused variable printf_number_buffer::format_radix#2 and assignment [482] printf_number_buffer::format_radix#2 = printf_uchar::format_radix#2
-Eliminating unused variable strupr::return#2 and assignment [519] strupr::return#2 = strupr::str#0
-Eliminating unused constant VERA_LAYER_WIDTH_32
-Eliminating unused constant VERA_LAYER_HEIGHT_32
-Eliminating unused constant VERA_TILEBASE_WIDTH_8
-Eliminating unused constant VERA_TILEBASE_HEIGHT_8
-Eliminating unused constant memcpy_in_vram::dest_bank#0
-Eliminating unused constant memcpy_in_vram::src_bank#0
-Eliminating unused constant vera_layer_mode_tile::color_depth#0
-Eliminating unused constant vera_layer_mode_tile::mapwidth#0
-Eliminating unused constant vera_layer_mode_tile::mapheight#0
-Eliminating unused constant vera_layer_mode_tile::tilewidth#0
-Eliminating unused constant vera_layer_mode_tile::tileheight#0
-Eliminating unused constant vera_layer_mode_text::color_mode#0
-Eliminating unused constant cputs::c#0
-Eliminating unused constant uctoa::max_digits#0
-Eliminating unused constant uctoa::digit_values#0
-Eliminating unused constant utoa::max_digits#0
-Eliminating unused constant utoa::digit_values#0
-Eliminating unused constant ultoa::max_digits#0
-Eliminating unused constant ultoa::digit_values#0
-Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
-Eliminating unused constant CONIO_SCREEN_TEXT#4
-Eliminating unused constant CONIO_SCREEN_BANK#4
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused variable vera_layer_set_textcolor::return#0 and assignment [63] vera_layer_set_textcolor::return#0 = vera_layer_textcolor[vera_layer_set_textcolor::layer#0]
-Eliminating unused variable vera_layer_set_backcolor::return#0 and assignment [66] vera_layer_set_backcolor::return#0 = vera_layer_backcolor[vera_layer_set_backcolor::layer#0]
-Eliminating unused constant DEFAULT_SCREEN
-Eliminating unused constant vera_layer_mode_text::mapwidth#0
-Eliminating unused constant vera_layer_mode_text::mapheight#0
-Eliminating unused constant vera_layer_mode_text::tilewidth#0
-Eliminating unused constant vera_layer_mode_text::tileheight#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable vera_layer_mode_tile::config#2 from unused block vera_layer_mode_tile::@5
 Eliminating variable vera_layer_mode_tile::config#3 from unused block vera_layer_mode_tile::@6
 Eliminating variable vera_layer_mode_tile::config#4 from unused block vera_layer_mode_tile::@7
@@ -6013,6 +5974,58 @@ Removing PHI-reference to removed block (vera_layer_mode_text::@3) in block vera
 Removing unused block vera_layer_mode_text::@3
 Removing unused block vera_layer_mode_text::@6
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable vera_layer_set_textcolor::return#2 and assignment [133] vera_layer_set_textcolor::return#2 = vera_layer_set_textcolor::return#0
+Eliminating unused variable vera_layer_set_backcolor::return#2 and assignment [135] vera_layer_set_backcolor::return#2 = vera_layer_set_backcolor::return#0
+Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [426] printf_number_buffer::format_sign_always#0 = printf_ulong::format_sign_always#3
+Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [429] printf_number_buffer::format_radix#0 = printf_ulong::format_radix#3
+Eliminating unused variable printf_number_buffer::format_sign_always#1 and assignment [442] printf_number_buffer::format_sign_always#1 = printf_uint::format_sign_always#2
+Eliminating unused variable printf_number_buffer::format_radix#1 and assignment [445] printf_number_buffer::format_radix#1 = printf_uint::format_radix#2
+Eliminating unused variable printf_number_buffer::format_sign_always#2 and assignment [458] printf_number_buffer::format_sign_always#2 = printf_uchar::format_sign_always#2
+Eliminating unused variable printf_number_buffer::format_radix#2 and assignment [461] printf_number_buffer::format_radix#2 = printf_uchar::format_radix#2
+Eliminating unused variable strupr::return#2 and assignment [498] strupr::return#2 = strupr::str#0
+Eliminating unused constant VERA_LAYER_WIDTH_32
+Eliminating unused constant VERA_LAYER_WIDTH_64
+Eliminating unused constant VERA_LAYER_WIDTH_256
+Eliminating unused constant VERA_LAYER_HEIGHT_32
+Eliminating unused constant VERA_LAYER_HEIGHT_128
+Eliminating unused constant VERA_LAYER_HEIGHT_256
+Eliminating unused constant VERA_LAYER_COLOR_DEPTH_2BPP
+Eliminating unused constant VERA_LAYER_COLOR_DEPTH_4BPP
+Eliminating unused constant VERA_LAYER_COLOR_DEPTH_8BPP
+Eliminating unused constant VERA_TILEBASE_WIDTH_8
+Eliminating unused constant VERA_TILEBASE_WIDTH_16
+Eliminating unused constant VERA_TILEBASE_HEIGHT_8
+Eliminating unused constant VERA_TILEBASE_HEIGHT_16
+Eliminating unused constant memcpy_in_vram::dest_bank#0
+Eliminating unused constant memcpy_in_vram::src_bank#0
+Eliminating unused constant vera_layer_set_text_color_mode::color_mode#1
+Eliminating unused constant vera_layer_set_text_color_mode::layer#1
+Eliminating unused constant vera_layer_mode_tile::config#0
+Eliminating unused constant vera_layer_mode_tile::color_depth#0
+Eliminating unused constant vera_layer_mode_tile::mapwidth#0
+Eliminating unused constant vera_layer_mode_tile::mapheight#0
+Eliminating unused constant vera_layer_mode_tile::tilewidth#0
+Eliminating unused constant vera_layer_mode_tile::tileheight#0
+Eliminating unused constant vera_layer_mode_text::color_mode#0
+Eliminating unused constant cputs::c#0
+Eliminating unused constant uctoa::max_digits#0
+Eliminating unused constant uctoa::digit_values#0
+Eliminating unused constant utoa::max_digits#0
+Eliminating unused constant utoa::digit_values#0
+Eliminating unused constant ultoa::max_digits#0
+Eliminating unused constant ultoa::digit_values#0
+Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
+Eliminating unused constant CONIO_SCREEN_TEXT#4
+Eliminating unused constant CONIO_SCREEN_BANK#4
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused variable vera_layer_set_textcolor::return#0 and assignment [63] vera_layer_set_textcolor::return#0 = vera_layer_textcolor[vera_layer_set_textcolor::layer#0]
+Eliminating unused variable vera_layer_set_backcolor::return#0 and assignment [66] vera_layer_set_backcolor::return#0 = vera_layer_backcolor[vera_layer_set_backcolor::layer#0]
+Eliminating unused constant DEFAULT_SCREEN
+Eliminating unused constant vera_layer_mode_text::mapwidth#0
+Eliminating unused constant vera_layer_mode_text::mapheight#0
+Eliminating unused constant vera_layer_mode_text::tilewidth#0
+Eliminating unused constant vera_layer_mode_text::tileheight#0
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) 0 in uctoa::$11 = 0 != uctoa::started#2
 Adding number conversion cast (unumber) 0 in utoa::$12 = 0 != utoa::started#2
 Adding number conversion cast (unumber) 0 in ultoa::$12 = 0 != ultoa::started#2
@@ -6132,19 +6145,7 @@ Successful SSA optimization PassNSimplifyConstantZero
 Simplifying expression containing zero *vera_layer_set_text_color_mode::addr#0 in [47] *vera_layer_set_text_color_mode::addr#0 = *vera_layer_set_text_color_mode::addr#0 | vera_layer_set_text_color_mode::color_mode#0
 Simplifying expression containing zero VERA_LAYER_WIDTH_128 in [83] vera_layer_mode_tile::config#21 = vera_layer_mode_tile::config#1 | VERA_LAYER_WIDTH_128
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant VERA_LAYER_WIDTH_64
-Eliminating unused constant VERA_LAYER_WIDTH_256
-Eliminating unused constant VERA_LAYER_HEIGHT_128
-Eliminating unused constant VERA_LAYER_HEIGHT_256
-Eliminating unused constant VERA_LAYER_COLOR_DEPTH_2BPP
-Eliminating unused constant VERA_LAYER_COLOR_DEPTH_4BPP
-Eliminating unused constant VERA_LAYER_COLOR_DEPTH_8BPP
-Eliminating unused constant VERA_TILEBASE_WIDTH_16
-Eliminating unused constant VERA_TILEBASE_HEIGHT_16
 Eliminating unused constant vera_layer_set_text_color_mode::color_mode#0
-Eliminating unused constant vera_layer_set_text_color_mode::color_mode#1
-Eliminating unused constant vera_layer_set_text_color_mode::layer#1
-Eliminating unused constant vera_layer_mode_tile::config#0
 Eliminating unused constant vera_layer_mode_tile::config#1
 Eliminating unused constant vera_layer_mode_tile::$2
 Eliminating unused constant vera_layer_mode_tile::$8
@@ -6642,15 +6643,6 @@ if() condition always false - eliminating [359] if(0!=0) goto printf_ulong::@1
 if() condition always false - eliminating [373] if(0!=0) goto printf_uint::@1
 if() condition always false - eliminating [387] if(0!=0) goto printf_uchar::@1
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant BINARY
-Eliminating unused constant OCTAL
-Eliminating unused constant DECIMAL
-Eliminating unused constant uctoa::radix#0
-Eliminating unused constant utoa::radix#0
-Eliminating unused constant ultoa::radix#0
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant HEXADECIMAL
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (uctoa::@1) in block uctoa::@5
 Removing PHI-reference to removed block (uctoa::@1) in block uctoa::@5
 Removing unused block uctoa::@1
@@ -6694,6 +6686,24 @@ Removing unused block printf_uint::@1
 Removing PHI-reference to removed block (printf_uchar::@1) in block printf_uchar::@3
 Removing unused block printf_uchar::@1
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant BINARY
+Eliminating unused constant OCTAL
+Eliminating unused constant DECIMAL
+Eliminating unused constant RADIX_BINARY_VALUES_CHAR
+Eliminating unused constant RADIX_OCTAL_VALUES_CHAR
+Eliminating unused constant RADIX_DECIMAL_VALUES_CHAR
+Eliminating unused constant uctoa::radix#0
+Eliminating unused constant RADIX_BINARY_VALUES
+Eliminating unused constant RADIX_OCTAL_VALUES
+Eliminating unused constant RADIX_DECIMAL_VALUES
+Eliminating unused constant utoa::radix#0
+Eliminating unused constant RADIX_BINARY_VALUES_LONG
+Eliminating unused constant RADIX_OCTAL_VALUES_LONG
+Eliminating unused constant RADIX_DECIMAL_VALUES_LONG
+Eliminating unused constant ultoa::radix#0
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant HEXADECIMAL
+Successful SSA optimization PassNEliminateUnusedVars
 Inlining constant with var siblings strlen::str#1
 Inlining constant with var siblings cputs::s#1
 Inlining constant with var siblings printf_number_buffer::format_min_length#0
@@ -6763,16 +6773,6 @@ Simplifying constant evaluating to zero (signed byte)0 in [367] printf_number_bu
 Successful SSA optimization PassNSimplifyConstantZero
 Simplifying expression containing zero printf_number_buffer::len#2 in [367] printf_number_buffer::padding#1 = 0 - printf_number_buffer::len#2
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant RADIX_BINARY_VALUES_CHAR
-Eliminating unused constant RADIX_OCTAL_VALUES_CHAR
-Eliminating unused constant RADIX_DECIMAL_VALUES_CHAR
-Eliminating unused constant RADIX_BINARY_VALUES
-Eliminating unused constant RADIX_OCTAL_VALUES
-Eliminating unused constant RADIX_DECIMAL_VALUES
-Eliminating unused constant RADIX_BINARY_VALUES_LONG
-Eliminating unused constant RADIX_OCTAL_VALUES_LONG
-Eliminating unused constant RADIX_DECIMAL_VALUES_LONG
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable toupper::return#0 from unused block toupper::@1
 Eliminating variable toupper::return#2 from unused block toupper::@return
 Eliminating variable strupr::src#2 from unused block strupr::@1
@@ -6860,8 +6860,6 @@ if() condition always false - eliminating [415] if(0!=0) goto printf_number_buff
 Successful SSA optimization Pass2ConstantIfs
 Simplifying constant evaluating to zero (byte)0 in 
 Successful SSA optimization PassNSimplifyConstantZero
-Eliminating unused constant printf_padding::length#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable printf_padding::i#2 from unused block printf_padding::@1
 Eliminating variable printf_padding::i#1 from unused block printf_padding::@3
 Removing unused procedure printf_padding
@@ -6875,13 +6873,8 @@ Removing unused procedure block printf_padding::@return
 Removing unused block printf_number_buffer::@8
 Removing unused block printf_number_buffer::@16
 Successful SSA optimization Pass2EliminateUnusedBlocks
-Inlining constant with var siblings cputc::c#1
-Constant inlined cputc::c#1 = ' '
-Successful SSA optimization Pass2ConstantInlining
-Alias candidate removed (volatile)screenlayer::vera_layer_get_width1_return#0 = screenlayer::vera_layer_get_width1_return#1 screenlayer::$2 conio_width 
-Alias candidate removed (volatile)conio_rowshift = screenlayer::$3 
-Alias candidate removed (volatile)conio_rowskip = screenlayer::$4 
-Alias candidate removed (volatile)screenlayer::vera_layer_get_height1_return#0 = screenlayer::vera_layer_get_height1_return#1 screenlayer::$5 conio_height 
+Eliminating unused constant cputc::c#1
+Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)screenlayer::vera_layer_get_width1_return#0 = screenlayer::vera_layer_get_width1_return#1 screenlayer::$2 conio_width 
 Alias candidate removed (volatile)conio_rowshift = screenlayer::$3 
 Alias candidate removed (volatile)conio_rowskip = screenlayer::$4 
@@ -7544,7 +7537,7 @@ gotoxy::@return: scope:[gotoxy]  from gotoxy::@2
   [176] return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@10 main::@12 main::@14 main::@16 main::@2 main::@4 main::@6 main::@8 printf_number_buffer::@2
   [177] cputs::s#11 = phi( main::@10/main::s4, main::@12/main::s5, main::@14/main::s6, main::@16/main::s7, main::@2/main::s, main::@4/main::s1, main::@6/main::s2, main::@8/main::s3, printf_number_buffer::@2/(byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS )
   to:cputs::@1
@@ -8180,13 +8173,13 @@ byte~ cputln::$3 2.000000002E9
 word cputln::temp
 word cputln::temp#0 2.000000002E9
 word cputln::temp#1 1.000000001E9
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 1.0000001E7
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 5000000.5
-to_nomodify byte* cputs::s#10 1.5050002E7
-to_nomodify byte* cputs::s#11 100001.0
+const byte* cputs::s
+const byte* cputs::s#0 5000000.5
+const byte* cputs::s#10 1.5050002E7
+const byte* cputs::s#11 100001.0
 void cscroll()
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte~ gotoxy::$5 2.00000000002E11
@@ -11181,7 +11174,7 @@ gotoxy: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp($22) s)
+// cputs(const byte* zp($22) s)
 cputs: {
     .label s = $22
     // [178] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -13190,49 +13183,49 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte BLUE = 6
+constant const byte BLUE = 6
 byte CONIO_SCREEN_BANK
 byte CONIO_SCREEN_BANK#10 CONIO_SCREEN_BANK zp[1]:56 523560.7434554974
 byte* CONIO_SCREEN_TEXT
 word CONIO_SCREEN_TEXT#101 CONIO_SCREEN_TEXT zp[2]:57 0.4225941422594142
-const byte* DIGITS[]  = "0123456789abcdef"z
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
-const byte* RADIX_HEXADECIMAL_VALUES_CHAR[]  = { $10 }
-const dword* RADIX_HEXADECIMAL_VALUES_LONG[]  = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
-const byte SIZEOF_DWORD = 4
-const byte SIZEOF_POINTER = 2
-const byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
-const byte SIZEOF_WORD = 2
-const nomodify byte VERA_ADDRSEL = 1
-const nomodify byte* VERA_ADDRX_H = (byte*) 40738
-const nomodify byte* VERA_ADDRX_L = (byte*) 40736
-const nomodify byte* VERA_ADDRX_M = (byte*) 40737
-const nomodify byte* VERA_CTRL = (byte*) 40741
-const nomodify byte* VERA_DATA0 = (byte*) 40739
-const nomodify byte* VERA_DATA1 = (byte*) 40740
-const nomodify byte* VERA_DC_HSCALE = (byte*) 40746
-const nomodify byte* VERA_DC_VSCALE = (byte*) 40747
-const nomodify byte VERA_INC_1 = $10
-const nomodify byte* VERA_L0_CONFIG = (byte*) 40749
-const nomodify byte* VERA_L0_MAPBASE = (byte*) 40750
-const nomodify byte* VERA_L0_TILEBASE = (byte*) 40751
-const nomodify byte* VERA_L1_CONFIG = (byte*) 40756
-const nomodify byte* VERA_L1_MAPBASE = (byte*) 40757
-const nomodify byte* VERA_L1_TILEBASE = (byte*) 40758
-const nomodify byte VERA_LAYER_CONFIG_256C = 8
-const to_nomodify word* VERA_LAYER_HEIGHT[4]  = { $20, $40, $80, $100 }
-const nomodify byte VERA_LAYER_HEIGHT_64 = $40
-const nomodify byte VERA_LAYER_HEIGHT_MASK = $c0
-const nomodify byte VERA_LAYER_TILEBASE_MASK = $fc
-const to_nomodify word* VERA_LAYER_WIDTH[4]  = { $20, $40, $80, $100 }
-const nomodify byte VERA_LAYER_WIDTH_128 = $20
-const nomodify byte VERA_LAYER_WIDTH_MASK = $30
-const nomodify byte WHITE = 1
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
+constant byte* RADIX_HEXADECIMAL_VALUES_CHAR[]  = { $10 }
+constant dword* RADIX_HEXADECIMAL_VALUES_LONG[]  = { $10000000, $1000000, $100000, $10000, $1000, $100, $10 }
+constant byte SIZEOF_DWORD = 4
+constant byte SIZEOF_POINTER = 2
+constant byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
+constant byte SIZEOF_WORD = 2
+constant const byte VERA_ADDRSEL = 1
+constant byte* const VERA_ADDRX_H = (byte*) 40738
+constant byte* const VERA_ADDRX_L = (byte*) 40736
+constant byte* const VERA_ADDRX_M = (byte*) 40737
+constant byte* const VERA_CTRL = (byte*) 40741
+constant byte* const VERA_DATA0 = (byte*) 40739
+constant byte* const VERA_DATA1 = (byte*) 40740
+constant byte* const VERA_DC_HSCALE = (byte*) 40746
+constant byte* const VERA_DC_VSCALE = (byte*) 40747
+constant const byte VERA_INC_1 = $10
+constant byte* const VERA_L0_CONFIG = (byte*) 40749
+constant byte* const VERA_L0_MAPBASE = (byte*) 40750
+constant byte* const VERA_L0_TILEBASE = (byte*) 40751
+constant byte* const VERA_L1_CONFIG = (byte*) 40756
+constant byte* const VERA_L1_MAPBASE = (byte*) 40757
+constant byte* const VERA_L1_TILEBASE = (byte*) 40758
+constant const byte VERA_LAYER_CONFIG_256C = 8
+constant const word* VERA_LAYER_HEIGHT[4]  = { $20, $40, $80, $100 }
+constant const byte VERA_LAYER_HEIGHT_64 = $40
+constant const byte VERA_LAYER_HEIGHT_MASK = $c0
+constant const byte VERA_LAYER_TILEBASE_MASK = $fc
+constant const word* VERA_LAYER_WIDTH[4]  = { $20, $40, $80, $100 }
+constant const byte VERA_LAYER_WIDTH_128 = $20
+constant const byte VERA_LAYER_WIDTH_MASK = $30
+constant const byte WHITE = 1
 void __start()
 void clearline()
 byte~ clearline::$1 reg byte a 2.000000000002E12
@@ -13245,19 +13238,19 @@ word clearline::c#1 c zp[2]:32 2.000000000000002E15
 word clearline::c#2 c zp[2]:32 7.500000000000008E14
 byte clearline::color
 byte clearline::color#0 reg byte x 1.668333333333337E14
-const byte* conio_cursor_x[2]  = { 0, 0 }
-const byte* conio_cursor_y[2]  = { 0, 0 }
+constant byte* conio_cursor_x[2]  = { 0, 0 }
+constant byte* conio_cursor_y[2]  = { 0, 0 }
 word conio_height loadstore zp[2]:23 5.714285773714286E7
-const word* conio_line_text[2]  = { 0, 0 }
+constant word* conio_line_text[2]  = { 0, 0 }
 byte conio_rowshift loadstore zp[1]:25 4.5917431192708716E11
 word conio_rowskip loadstore zp[2]:26 5.00005000000525E11
 volatile byte conio_screen_height loadstore zp[1]:19 6.091370559746193E8
 byte conio_screen_layer loadstore zp[1]:20 1.3214230772042307E10
 volatile byte conio_screen_width loadstore zp[1]:18 4.311207327586233E12
-const byte* conio_scroll_enable[2]  = { 1, 1 }
+constant byte* conio_scroll_enable[2]  = { 1, 1 }
 word conio_width loadstore zp[2]:21 564972.3389830509
 void conio_x16_init()
-const nomodify byte* conio_x16_init::BASIC_CURSOR_LINE = (byte*) 214
+constant byte* const conio_x16_init::BASIC_CURSOR_LINE = (byte*) 214
 byte conio_x16_init::line
 byte conio_x16_init::line#0 line zp[1]:2 2.1999999999999997
 byte conio_x16_init::line#1 line zp[1]:2 22.0
@@ -13286,13 +13279,13 @@ byte~ cputln::$3 reg byte a 2.000000002E9
 word cputln::temp
 word cputln::temp#0 temp zp[2]:77 2.000000002E9
 word cputln::temp#1 temp zp[2]:77 1.000000001E9
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 reg byte a 1.0000001E7
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 s zp[2]:34 5000000.5
-to_nomodify byte* cputs::s#10 s zp[2]:34 1.5050002E7
-to_nomodify byte* cputs::s#11 s zp[2]:34 100001.0
+const byte* cputs::s
+const byte* cputs::s#0 s zp[2]:34 5000000.5
+const byte* cputs::s#10 s zp[2]:34 1.5050002E7
+const byte* cputs::s#11 s zp[2]:34 100001.0
 void cscroll()
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte~ gotoxy::$5 reg byte a 2.00000000002E11
@@ -13355,25 +13348,25 @@ byte main::bankend#0 bankend zp[1]:53 8.416666666666666
 word main::beg
 word main::beg#0 beg zp[2]:15 67.33333333333333
 word main::beg#1 beg zp[2]:15 8.782608695652174
-const nomodify word main::borderbeg = $a000
+constant const word main::borderbeg = $a000
 dword main::calcbeg
 dword main::calcend
 dword main::calcend#0 calcend zp[4]:28 13.772727272727272
 word main::end
 word main::end#0 end zp[2]:54 101.0
 word main::end#1 end zp[2]:54 7.769230769230769
-const word main::inc = $123
+constant word main::inc = $123
 dword main::num
 dword main::num#1 num zp[4]:7 151.5
 dword main::num#10 num zp[4]:7 6.029850746268656
-const byte* main::s[6]  = "cbeg="
-const byte* main::s1[7]  = ", add="
-const byte* main::s2[8]  = ", cend="
-const byte* main::s3[8]  = ", bbeg="
-const byte* main::s4[8]  = ", bend="
-const byte* main::s5[7]  = ", beg="
-const byte* main::s6[7]  = ", end="
-const byte* main::s7[2]  = "
+constant byte* main::s[6]  = "cbeg="
+constant byte* main::s1[7]  = ", add="
+constant byte* main::s2[8]  = ", cend="
+constant byte* main::s3[8]  = ", bbeg="
+constant byte* main::s4[8]  = ", bend="
+constant byte* main::s5[7]  = ", beg="
+constant byte* main::s6[7]  = ", end="
+constant byte* main::s7[2]  = "
 "
 dword main::src1
 dword main::src1#1 src1 zp[4]:3 202.0
@@ -13457,7 +13450,7 @@ byte~ screenlayer::$3 reg byte a 202.0
 word~ screenlayer::$4 zp[2]:61 202.0
 word~ screenlayer::$5 zp[2]:73 202.0
 byte screenlayer::layer
-const byte screenlayer::layer#0 layer = 1
+constant byte screenlayer::layer#0 layer = 1
 byte~ screenlayer::vera_layer_get_height1_$0 reg byte a 202.0
 byte~ screenlayer::vera_layer_get_height1_$1 reg byte a 202.0
 byte~ screenlayer::vera_layer_get_height1_$2 reg byte a 202.0
@@ -13488,9 +13481,9 @@ byte screensize::hscale#0 reg byte a 202.0
 byte screensize::vscale
 byte screensize::vscale#0 reg byte a 202.0
 byte* screensize::x
-const byte* screensize::x#0 x = &conio_screen_width
+constant byte* screensize::x#0 x = &conio_screen_width
 byte* screensize::y
-const byte* screensize::y#0 y = &conio_screen_height
+constant byte* screensize::y#0 y = &conio_screen_height
 void uctoa(byte uctoa::value , byte* uctoa::buffer , byte uctoa::radix)
 byte* uctoa::buffer
 byte* uctoa::buffer#11 buffer zp[2]:34 335000.50000000006
@@ -13603,8 +13596,8 @@ word utoa_append::value
 word utoa_append::value#0 value zp[2]:15 3666667.333333333
 word utoa_append::value#1 value zp[2]:15 2.0000000002E10
 word utoa_append::value#2 value zp[2]:15 5.001833334166666E9
-const byte* vera_layer_backcolor[2]  = { BLUE, BLUE }
-const byte** vera_layer_config[2]  = { VERA_L0_CONFIG, VERA_L1_CONFIG }
+constant byte* vera_layer_backcolor[2]  = { BLUE, BLUE }
+constant byte** vera_layer_config[2]  = { VERA_L0_CONFIG, VERA_L1_CONFIG }
 byte vera_layer_get_color(byte vera_layer_get_color::layer)
 byte~ vera_layer_get_color::$0 reg byte a 2.0000000000002E13
 byte~ vera_layer_get_color::$1 reg byte a 2.0000000000002E13
@@ -13647,40 +13640,40 @@ byte vera_layer_get_rowskip::layer#0 reg byte a 1102.0
 word vera_layer_get_rowskip::return
 word vera_layer_get_rowskip::return#0 return zp[2]:61 367.33333333333337
 word vera_layer_get_rowskip::return#2 return zp[2]:61 202.0
-const byte** vera_layer_mapbase[2]  = { VERA_L0_MAPBASE, VERA_L1_MAPBASE }
+constant byte** vera_layer_mapbase[2]  = { VERA_L0_MAPBASE, VERA_L1_MAPBASE }
 void vera_layer_mode_text(byte vera_layer_mode_text::layer , dword vera_layer_mode_text::mapbase_address , dword vera_layer_mode_text::tilebase_address , word vera_layer_mode_text::mapwidth , word vera_layer_mode_text::mapheight , byte vera_layer_mode_text::tilewidth , byte vera_layer_mode_text::tileheight , word vera_layer_mode_text::color_mode)
 word vera_layer_mode_text::color_mode
 byte vera_layer_mode_text::layer
-const byte vera_layer_mode_text::layer#0 layer = 1
+constant byte vera_layer_mode_text::layer#0 layer = 1
 dword vera_layer_mode_text::mapbase_address
-const dword vera_layer_mode_text::mapbase_address#0 mapbase_address = 0
+constant dword vera_layer_mode_text::mapbase_address#0 mapbase_address = 0
 word vera_layer_mode_text::mapheight
 word vera_layer_mode_text::mapwidth
 dword vera_layer_mode_text::tilebase_address
-const dword vera_layer_mode_text::tilebase_address#0 tilebase_address = $f800
+constant dword vera_layer_mode_text::tilebase_address#0 tilebase_address = $f800
 byte vera_layer_mode_text::tileheight
 byte vera_layer_mode_text::tilewidth
 void vera_layer_mode_tile(byte vera_layer_mode_tile::layer , dword vera_layer_mode_tile::mapbase_address , dword vera_layer_mode_tile::tilebase_address , word vera_layer_mode_tile::mapwidth , word vera_layer_mode_tile::mapheight , byte vera_layer_mode_tile::tilewidth , byte vera_layer_mode_tile::tileheight , byte vera_layer_mode_tile::color_depth)
 byte vera_layer_mode_tile::color_depth
 byte vera_layer_mode_tile::config
-const byte vera_layer_mode_tile::config#10 config = VERA_LAYER_WIDTH_128|VERA_LAYER_HEIGHT_64
+constant byte vera_layer_mode_tile::config#10 config = VERA_LAYER_WIDTH_128|VERA_LAYER_HEIGHT_64
 byte vera_layer_mode_tile::layer
 byte vera_layer_mode_tile::mapbase
-const byte vera_layer_mode_tile::mapbase#0 mapbase = 0
+constant byte vera_layer_mode_tile::mapbase#0 mapbase = 0
 dword vera_layer_mode_tile::mapbase_address
 word vera_layer_mode_tile::mapheight
 word vera_layer_mode_tile::mapwidth
 byte vera_layer_mode_tile::tilebase
 dword vera_layer_mode_tile::tilebase_address
-const dword vera_layer_mode_tile::tilebase_address#0 tilebase_address = vera_layer_mode_text::tilebase_address#0>>1
+constant dword vera_layer_mode_tile::tilebase_address#0 tilebase_address = vera_layer_mode_text::tilebase_address#0>>1
 byte vera_layer_mode_tile::tileheight
 byte vera_layer_mode_tile::tilewidth
-const byte* vera_layer_rowshift[2]  = { 0, 0 }
-const word* vera_layer_rowskip[2]  = { 0, 0 }
+constant byte* vera_layer_rowshift[2]  = { 0, 0 }
+constant word* vera_layer_rowskip[2]  = { 0, 0 }
 byte vera_layer_set_backcolor(byte vera_layer_set_backcolor::layer , byte vera_layer_set_backcolor::color)
 byte vera_layer_set_backcolor::color
 byte vera_layer_set_backcolor::layer
-const byte vera_layer_set_backcolor::layer#0 layer = 1
+constant byte vera_layer_set_backcolor::layer#0 layer = 1
 byte vera_layer_set_backcolor::old
 byte vera_layer_set_backcolor::return
 void vera_layer_set_config(byte vera_layer_set_config::layer , byte vera_layer_set_config::config)
@@ -13704,7 +13697,7 @@ byte vera_layer_set_text_color_mode::layer
 byte vera_layer_set_textcolor(byte vera_layer_set_textcolor::layer , byte vera_layer_set_textcolor::color)
 byte vera_layer_set_textcolor::color
 byte vera_layer_set_textcolor::layer
-const byte vera_layer_set_textcolor::layer#0 layer = 1
+constant byte vera_layer_set_textcolor::layer#0 layer = 1
 byte vera_layer_set_textcolor::old
 byte vera_layer_set_textcolor::return
 void vera_layer_set_tilebase(byte vera_layer_set_tilebase::layer , byte vera_layer_set_tilebase::tilebase)
@@ -13712,14 +13705,14 @@ byte* vera_layer_set_tilebase::addr
 byte* vera_layer_set_tilebase::addr#0 addr zp[2]:75 20002.0
 byte vera_layer_set_tilebase::layer
 byte vera_layer_set_tilebase::tilebase
-const byte* vera_layer_textcolor[2]  = { WHITE, WHITE }
-const byte** vera_layer_tilebase[2]  = { VERA_L0_TILEBASE, VERA_L1_TILEBASE }
-const dword* vera_mapbase_address[2]  = { 0, 0 }
-const byte* vera_mapbase_bank[2]  = { 0, 0 }
-const word* vera_mapbase_offset[2]  = { 0, 0 }
-const dword* vera_tilebase_address[2]  = { 0, 0 }
-const byte* vera_tilebase_bank[2]  = { 0, 0 }
-const word* vera_tilebase_offset[2]  = { 0, 0 }
+constant byte* vera_layer_textcolor[2]  = { WHITE, WHITE }
+constant byte** vera_layer_tilebase[2]  = { VERA_L0_TILEBASE, VERA_L1_TILEBASE }
+constant dword* vera_mapbase_address[2]  = { 0, 0 }
+constant byte* vera_mapbase_bank[2]  = { 0, 0 }
+constant word* vera_mapbase_offset[2]  = { 0, 0 }
+constant dword* vera_tilebase_address[2]  = { 0, 0 }
+constant byte* vera_tilebase_bank[2]  = { 0, 0 }
+constant word* vera_tilebase_offset[2]  = { 0, 0 }
 
 zp[1]:2 [ conio_x16_init::line#3 conio_x16_init::line#1 conio_x16_init::line#0 ]
 zp[4]:3 [ main::src1#10 main::src1#1 ]
@@ -13945,30 +13938,30 @@ Score: 866335
   // __start
 __start: {
     // __start::__init1
-    // conio_screen_width = 0
+    // __ma unsigned byte conio_screen_width = 0
     // [1] conio_screen_width = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_screen_width
-    // conio_screen_height = 0
+    // __ma unsigned byte conio_screen_height = 0
     // [2] conio_screen_height = 0 -- vbuz1=vbuc1 
     sta.z conio_screen_height
-    // conio_screen_layer = 1
+    // __ma unsigned byte conio_screen_layer = 1
     // [3] conio_screen_layer = 1 -- vbuz1=vbuc1 
     lda #1
     sta.z conio_screen_layer
-    // conio_width = 0
+    // __ma word conio_width = 0
     // [4] conio_width = 0 -- vwuz1=vwuc1 
     lda #<0
     sta.z conio_width
     sta.z conio_width+1
-    // conio_height = 0
+    // __ma word conio_height = 0
     // [5] conio_height = 0 -- vwuz1=vwuc1 
     sta.z conio_height
     sta.z conio_height+1
-    // conio_rowshift = 0
+    // __ma byte conio_rowshift = 0
     // [6] conio_rowshift = 0 -- vbuz1=vbuc1 
     sta.z conio_rowshift
-    // conio_rowskip = 0
+    // __ma word conio_rowskip = 0
     // [7] conio_rowskip = 0 -- vwuz1=vwuc1 
     sta.z conio_rowskip
     sta.z conio_rowskip+1
@@ -13990,7 +13983,7 @@ conio_x16_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
     .label line = 2
-    // line = *BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
     // [12] conio_x16_init::line#0 = *conio_x16_init::BASIC_CURSOR_LINE -- vbuz1=_deref_pbuc1 
     lda BASIC_CURSOR_LINE
     sta.z line
@@ -14160,7 +14153,7 @@ main: {
     lda.z src1+3
     adc.z num+3
     sta.z __1+3
-    // calcend = src+num+(-1)
+    // dword calcend = src+num+(-1)
     // [37] main::calcend#0 = main::$1 + -1 -- vduz1=vduz1_plus_vbuc1 
     lda.z calcend
     clc
@@ -14248,7 +14241,7 @@ main: {
     lda.z __13+1
     adc.z __31+1
     sta.z __13+1
-    // bankbeg = (byte)(((((word)<(>calcbeg)<<8)|>(<calcbeg))>>5)+((word)<(>calcbeg)<<3))
+    // byte bankbeg = (byte)(((((word)<(>calcbeg)<<8)|>(<calcbeg))>>5)+((word)<(>calcbeg)<<3))
     // [51] main::bankbeg#0 = (byte)main::$13 -- vbuz1=_byte_vwuz2 
     lda.z __13
     sta.z bankbeg
@@ -14327,7 +14320,7 @@ main: {
     lda.z __24+1
     adc.z __33+1
     sta.z __24+1
-    // bankend = (byte)(((((word)<(>calcend)<<8)|>(<calcend))>>5)+((word)<(>calcend)<<3))
+    // byte bankend = (byte)(((((word)<(>calcend)<<8)|>(<calcend))>>5)+((word)<(>calcend)<<3))
     // [65] main::bankend#0 = (byte)main::$24 -- vbuz1=_byte_vwuz2 
     lda.z __24
     sta.z bankend
@@ -14337,7 +14330,7 @@ main: {
     sta.z __25
     lda.z src1+1
     sta.z __25+1
-    // beg = ((<calcbeg)&0x1FFF)
+    // word beg = ((<calcbeg)&0x1FFF)
     // [67] main::beg#0 = main::$25 & $1fff -- vwuz1=vwuz1_band_vwuc1 
     lda.z beg
     and #<$1fff
@@ -14351,7 +14344,7 @@ main: {
     sta.z __27
     lda.z calcend+1
     sta.z __27+1
-    // end = ((<calcend)&0x1FFF)
+    // word end = ((<calcend)&0x1FFF)
     // [69] main::end#0 = main::$27 & $1fff -- vwuz1=vwuz1_band_vwuc1 
     lda.z end
     and #<$1fff
@@ -14638,7 +14631,7 @@ vera_layer_mode_text: {
 screensize: {
     .label x = conio_screen_width
     .label y = conio_screen_height
-    // hscale = (*VERA_DC_HSCALE) >> 7
+    // char hscale = (*VERA_DC_HSCALE) >> 7
     // [108] screensize::hscale#0 = *VERA_DC_HSCALE >> 7 -- vbuaa=_deref_pbuc1_ror_7 
     lda VERA_DC_HSCALE
     rol
@@ -14658,7 +14651,7 @@ screensize: {
     // *x = 40 << hscale
     // [110] *screensize::x#0 = screensize::$1 -- _deref_pbuc1=vbuaa 
     sta.z x
-    // vscale = (*VERA_DC_VSCALE) >> 7
+    // char vscale = (*VERA_DC_VSCALE) >> 7
     // [111] screensize::vscale#0 = *VERA_DC_VSCALE >> 7 -- vbuaa=_deref_pbuc1_ror_7 
     lda VERA_DC_VSCALE
     rol
@@ -14724,7 +14717,7 @@ screenlayer: {
     // [124] screenlayer::vera_layer_get_width1_layer#0 = conio_screen_layer -- vbuaa=vbuz1 
     lda.z conio_screen_layer
     // screenlayer::vera_layer_get_width1
-    // config = vera_layer_config[layer]
+    // byte* config = vera_layer_config[layer]
     // [125] screenlayer::vera_layer_get_width1_$2 = screenlayer::vera_layer_get_width1_layer#0 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     // [126] screenlayer::vera_layer_get_width1_config#0 = vera_layer_config[screenlayer::vera_layer_get_width1_$2] -- pbuz1=qbuc1_derefidx_vbuaa 
@@ -14794,7 +14787,7 @@ screenlayer: {
     // [144] screenlayer::vera_layer_get_height1_layer#0 = conio_screen_layer -- vbuaa=vbuz1 
     lda.z conio_screen_layer
     // screenlayer::vera_layer_get_height1
-    // config = vera_layer_config[layer]
+    // byte* config = vera_layer_config[layer]
     // [145] screenlayer::vera_layer_get_height1_$2 = screenlayer::vera_layer_get_height1_layer#0 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     // [146] screenlayer::vera_layer_get_height1_config#0 = vera_layer_config[screenlayer::vera_layer_get_height1_$2] -- pbuz1=qbuc1_derefidx_vbuaa 
@@ -14883,7 +14876,7 @@ vera_layer_set_backcolor: {
 // vera_layer_set_mapbase(byte register(A) layer, byte register(X) mapbase)
 vera_layer_set_mapbase: {
     .label addr = $3b
-    // addr = vera_layer_mapbase[layer]
+    // byte* addr = vera_layer_mapbase[layer]
     // [160] vera_layer_set_mapbase::$0 = vera_layer_set_mapbase::layer#3 << 1 -- vbuaa=vbuaa_rol_1 
     asl
     // [161] vera_layer_set_mapbase::addr#0 = vera_layer_mapbase[vera_layer_set_mapbase::$0] -- pbuz1=qbuc1_derefidx_vbuaa 
@@ -14944,7 +14937,7 @@ gotoxy: {
     sta.z __6
     lda #0
     sta.z __6+1
-    // line_offset = (unsigned int)y << conio_rowshift
+    // unsigned int line_offset = (unsigned int)y << conio_rowshift
     // [173] gotoxy::line_offset#0 = gotoxy::$6 << conio_rowshift -- vwuz1=vwuz1_rol_vbuz2 
     ldy.z conio_rowshift
     beq !e+
@@ -14971,7 +14964,7 @@ gotoxy: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp($22) s)
+// cputs(const byte* zp($22) s)
 cputs: {
     .label s = $22
     // [178] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -15202,7 +15195,7 @@ vera_layer_mode_tile: {
 // - color_mode: Specifies the color mode to be VERA_LAYER_CONFIG_16 or VERA_LAYER_CONFIG_256 for text mode.
 vera_layer_set_text_color_mode: {
     .label addr = $3f
-    // addr = vera_layer_config[layer]
+    // byte* addr = vera_layer_config[layer]
     // [221] vera_layer_set_text_color_mode::addr#0 = *(vera_layer_config+vera_layer_mode_text::layer#0*SIZEOF_POINTER) -- pbuz1=_deref_qbuc1 
     lda vera_layer_config+vera_layer_mode_text.layer*SIZEOF_POINTER
     sta.z addr
@@ -15311,14 +15304,14 @@ cputc: {
     // vera_layer_get_color( conio_screen_layer)
     // [238] vera_layer_get_color::return#3 = vera_layer_get_color::return#2
     // cputc::@7
-    // color = vera_layer_get_color( conio_screen_layer)
+    // char color = vera_layer_get_color( conio_screen_layer)
     // [239] cputc::color#0 = vera_layer_get_color::return#3 -- vbuxx=vbuaa 
     tax
     // CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
     // [240] cputc::$15 = conio_screen_layer << 1 -- vbuaa=vbuz1_rol_1 
     lda.z conio_screen_layer
     asl
-    // conio_addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
+    // char* conio_addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
     // [241] cputc::conio_addr#0 = (byte*)CONIO_SCREEN_TEXT#101 + conio_line_text[cputc::$15] -- pbuz1=pbuz2_plus_pwuc1_derefidx_vbuaa 
     tay
     clc
@@ -15384,7 +15377,7 @@ cputc: {
     // [254] conio_cursor_x[conio_screen_layer] = ++ conio_cursor_x[conio_screen_layer] -- pbuc1_derefidx_vbuz1=_inc_pbuc1_derefidx_vbuz1 
     ldx.z conio_screen_layer
     inc conio_cursor_x,x
-    // scroll_enable = conio_scroll_enable[conio_screen_layer]
+    // byte scroll_enable = conio_scroll_enable[conio_screen_layer]
     // [255] cputc::scroll_enable#0 = conio_scroll_enable[conio_screen_layer] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z conio_screen_layer
     lda conio_scroll_enable,y
@@ -15495,7 +15488,7 @@ ultoa: {
     rts
     // ultoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned long digit_value = digit_values[digit]
     // [275] ultoa::$10 = ultoa::digit#2 << 2 -- vbuaa=vbuz1_rol_2 
     lda.z digit
     asl
@@ -15663,7 +15656,7 @@ uctoa: {
     rts
     // uctoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned char digit_value = digit_values[digit]
     // [302] uctoa::digit_value#0 = RADIX_HEXADECIMAL_VALUES_CHAR[uctoa::digit#2] -- vbuz1=pbuc1_derefidx_vbuz2 
     ldy.z digit
     lda RADIX_HEXADECIMAL_VALUES_CHAR,y
@@ -15776,7 +15769,7 @@ utoa: {
     rts
     // utoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     // [322] utoa::$10 = utoa::digit#2 << 1 -- vbuaa=vbuz1_rol_1 
     lda.z digit
     asl
@@ -15847,7 +15840,7 @@ utoa: {
 // - config: Specifies the modes which are specified using T256C / 'Bitmap Mode' / 'Color Depth'.
 vera_layer_set_config: {
     .label addr = $49
-    // addr = vera_layer_config[layer]
+    // byte* addr = vera_layer_config[layer]
     // [335] vera_layer_set_config::addr#0 = *(vera_layer_config+vera_layer_mode_text::layer#0*SIZEOF_POINTER) -- pbuz1=_deref_qbuc1 
     lda vera_layer_config+vera_layer_mode_text.layer*SIZEOF_POINTER
     sta.z addr
@@ -15871,7 +15864,7 @@ vera_layer_set_config: {
 //   so the resulting address in the VERA VRAM is always aligned to a multiple of 2048 bytes!
 vera_layer_set_tilebase: {
     .label addr = $4b
-    // addr = vera_layer_tilebase[layer]
+    // byte* addr = vera_layer_tilebase[layer]
     // [338] vera_layer_set_tilebase::addr#0 = *(vera_layer_tilebase+vera_layer_mode_text::layer#0*SIZEOF_POINTER) -- pbuz1=_deref_qbuc1 
     lda vera_layer_tilebase+vera_layer_mode_text.layer*SIZEOF_POINTER
     sta.z addr
@@ -15896,7 +15889,7 @@ vera_layer_set_tilebase: {
 // vera_layer_get_color(byte register(X) layer)
 vera_layer_get_color: {
     .label addr = $4d
-    // addr = vera_layer_config[layer]
+    // byte* addr = vera_layer_config[layer]
     // [342] vera_layer_get_color::$3 = vera_layer_get_color::layer#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
@@ -15943,7 +15936,7 @@ vera_layer_get_color: {
 // Print a newline
 cputln: {
     .label temp = $4d
-    // temp = conio_line_text[conio_screen_layer]
+    // word temp = conio_line_text[conio_screen_layer]
     // [351] cputln::$2 = conio_screen_layer << 1 -- vbuaa=vbuz1_rol_1 
     lda.z conio_screen_layer
     asl
@@ -16226,12 +16219,12 @@ insertup: {
     .label width = $50
     .label line = $51
     .label start = $51
-    // cy = conio_cursor_y[conio_screen_layer]
+    // unsigned byte cy = conio_cursor_y[conio_screen_layer]
     // [390] insertup::cy#0 = conio_cursor_y[conio_screen_layer] -- vbuz1=pbuc1_derefidx_vbuz2 
     ldy.z conio_screen_layer
     lda conio_cursor_y,y
     sta.z cy
-    // width = CONIO_WIDTH * 2
+    // unsigned byte width = CONIO_WIDTH * 2
     // [391] insertup::width#0 = conio_screen_width << 1 -- vbuz1=vbuz2_rol_1 
     lda.z conio_screen_width
     asl
@@ -16263,7 +16256,7 @@ insertup: {
     txa
     sec
     sbc #1
-    // line = (i-1) << conio_rowshift
+    // unsigned int line = (i-1) << conio_rowshift
     // [398] insertup::line#0 = insertup::$3 << conio_rowshift -- vwuz1=vbuaa_rol_vbuz2 
     ldy.z conio_rowshift
     sta.z line
@@ -16277,7 +16270,7 @@ insertup: {
     dey
     bne !-
   !e:
-    // start = CONIO_SCREEN_TEXT + line
+    // unsigned char* start = CONIO_SCREEN_TEXT + line
     // [399] insertup::start#0 = (byte*)CONIO_SCREEN_TEXT#101 + insertup::line#0 -- pbuz1=pbuz2_plus_vwuz1 
     lda.z start
     clc
@@ -16326,7 +16319,7 @@ clearline: {
     // [406] clearline::$5 = conio_screen_layer << 1 -- vbuaa=vbuz1_rol_1 
     lda.z conio_screen_layer
     asl
-    // addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
+    // byte* addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
     // [407] clearline::addr#0 = (byte*)CONIO_SCREEN_TEXT#101 + conio_line_text[clearline::$5] -- pbuz1=pbuz2_plus_pwuc1_derefidx_vbuaa 
     tay
     clc
@@ -16362,7 +16355,7 @@ clearline: {
     // vera_layer_get_color( conio_screen_layer)
     // [415] vera_layer_get_color::return#4 = vera_layer_get_color::return#2
     // clearline::@4
-    // color = vera_layer_get_color( conio_screen_layer)
+    // char color = vera_layer_get_color( conio_screen_layer)
     // [416] clearline::color#0 = vera_layer_get_color::return#4 -- vbuxx=vbuaa 
     tax
     // [417] phi from clearline::@4 to clearline::@1 [phi:clearline::@4->clearline::@1]

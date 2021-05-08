@@ -8,19 +8,39 @@ import java.util.Objects;
 public class SymbolTypeEnum implements SymbolType {
 
    /** Name of the enum type. */
-   private String name;
+   private String enumName;
 
    /** The enum definition. */
    private EnumDefinition definition;
 
-   public SymbolTypeEnum(EnumDefinition definition) {
+   private final boolean isVolatile;
+   private final boolean isNomodify;
+
+   public SymbolTypeEnum(EnumDefinition definition, boolean isVolatile, boolean isNomodify) {
       this.definition = definition;
-      this.name = definition.getLocalName();
+      this.enumName = definition.getLocalName();
+      this.isVolatile = isVolatile;
+      this.isNomodify = isNomodify;
    }
 
    @Override
-   public String getTypeName() {
-      return "enum " + name;
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return new SymbolTypeEnum(this.definition, isVolatile, isNomodify);
+   }
+
+   @Override
+   public boolean isVolatile() {
+      return isVolatile;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return isNomodify;
+   }
+
+   @Override
+   public String getTypeBaseName() {
+      return  "enum  " + this.enumName;
    }
 
    @Override
@@ -42,12 +62,12 @@ public class SymbolTypeEnum implements SymbolType {
       if(this == o) return true;
       if(o == null || getClass() != o.getClass()) return false;
       SymbolTypeEnum that = (SymbolTypeEnum) o;
-      return Objects.equals(name, that.name);
+      return Objects.equals(enumName, that.enumName);
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(name);
+      return Objects.hash(enumName);
    }
 
 }

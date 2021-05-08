@@ -52,8 +52,8 @@ number~ main::$2
 number~ main::$3
 bool~ main::$4
 bool~ main::$5
-const byte* main::BASIC = (byte*)$a000
-const byte* main::SCREEN = (byte*)$400
+constant byte* main::BASIC = (byte*)$a000
+constant byte* main::SCREEN = (byte*)$400
 byte main::glyph_bit
 byte main::glyph_bit#0
 byte main::glyph_bits
@@ -292,8 +292,8 @@ Succesful ASM optimization Pass5NextJumpElimination
 FINAL SYMBOL TABLE
 void main()
 byte~ main::$0 reg byte a 22.0
-const byte* main::BASIC = (byte*) 40960
-const byte* main::SCREEN = (byte*) 1024
+constant byte* main::BASIC = (byte*) 40960
+constant byte* main::SCREEN = (byte*) 1024
 byte main::glyph_bit
 byte main::glyph_bit#0 reg byte a 11.0
 byte main::glyph_bits
@@ -336,7 +336,7 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     // main::@1
   __b1:
-    // glyph_bits = BASIC[i]
+    // char glyph_bits = BASIC[i]
     // [2] main::glyph_bits#0 = main::BASIC[main::i#2] -- vbuaa=pbuc1_derefidx_vbuxx 
     lda BASIC,x
     // glyph_bits&0x80

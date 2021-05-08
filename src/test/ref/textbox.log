@@ -572,9 +572,9 @@ byte main::x#4
 byte main::x#5
 byte main::x#6
 byte main::x#7
-const nomodify byte* screen = (byte*)$400
-const to_nomodify byte* text[]  = "this is a small test with word wrap, if a word is too long it moves it to the next line. isn't that supercalifragilisticexpialidocious? i think it's cool!"
-const to_nomodify byte* text2[]  = "textbox by scan of desire"
+constant byte* const screen = (byte*)$400
+constant const byte* text[]  = "this is a small test with word wrap, if a word is too long it moves it to the next line. isn't that supercalifragilisticexpialidocious? i think it's cool!"
+constant const byte* text2[]  = "textbox by scan of desire"
 void textbox(byte textbox::x1 , byte textbox::y1 , byte textbox::x2 , byte textbox::y2 , byte* textbox::text)
 number~ textbox::$1
 bool~ textbox::$10
@@ -3318,9 +3318,9 @@ word main::wait#2 wait zp[2]:3 151.5
 byte main::x
 byte main::x#1 x zp[1]:2 22.0
 byte main::x#2 x zp[1]:2 8.0
-const nomodify byte* screen = (byte*) 1024
-const to_nomodify byte* text[]  = "this is a small test with word wrap, if a word is too long it moves it to the next line. isn't that supercalifragilisticexpialidocious? i think it's cool!"
-const to_nomodify byte* text2[]  = "textbox by scan of desire"
+constant byte* const screen = (byte*) 1024
+constant const byte* text[]  = "this is a small test with word wrap, if a word is too long it moves it to the next line. isn't that supercalifragilisticexpialidocious? i think it's cool!"
+constant const byte* text2[]  = "textbox by scan of desire"
 void textbox(byte textbox::x1 , byte textbox::y1 , byte textbox::x2 , byte textbox::y2 , byte* textbox::text)
 byte~ textbox::$15 reg byte y 10001.0
 byte~ textbox::$17 zp[1]:18 10001.0
@@ -3628,10 +3628,10 @@ textbox: {
     // [25] call draw_window 
     jsr draw_window
     // textbox::@12
-    // y = y1+1
+    // byte y = y1+1
     // [26] textbox::y#0 = textbox::y1#4 + 1 -- vbuz1=vbuz1_plus_1 
     inc.z y
-    // x = x1+1
+    // byte x = x1+1
     // [27] textbox::x#0 = textbox::x1#4 + 1 -- vbuz1=vbuz2_plus_1 
     ldy.z x1
     iny
@@ -3642,7 +3642,7 @@ textbox: {
     sta.z __31
     lda #0
     sta.z __31+1
-    // z = (word)y*40
+    // word z = (word)y*40
     // [29] textbox::$33 = textbox::$31 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __31
     asl
@@ -3721,7 +3721,7 @@ textbox: {
     cmp #$20
     bne __b2
     // textbox::@10
-    // ls = i+1
+    // byte ls = i+1
     // [39] textbox::ls#0 = textbox::i#2 + 1 -- vbuyy=vbuz1_plus_1 
     iny
     // [40] phi from textbox::@10 to textbox::@3 [phi:textbox::@10->textbox::@3]
@@ -3912,7 +3912,7 @@ draw_window: {
     .label __33 = $19
     .label __34 = $15
     .label __35 = $1d
-    // z = y1*40
+    // word z = y1*40
     // [68] draw_window::$36 = draw_window::y1#0 << 2 -- vbuaa=vbuz1_rol_2 
     lda.z y1
     asl
@@ -3930,7 +3930,7 @@ draw_window: {
     rol.z z+1
     asl.z z
     rol.z z+1
-    // q = y2*40
+    // word q = y2*40
     // [71] draw_window::$39 = draw_window::y2#0 << 2 -- vbuaa=vbuz1_rol_2 
     lda.z y2
     asl
@@ -3948,7 +3948,7 @@ draw_window: {
     rol.z q+1
     asl.z q
     rol.z q+1
-    // x = x1+1
+    // byte x = x1+1
     // [74] draw_window::x#0 = draw_window::x1#0 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z x1
     inx
@@ -4009,7 +4009,7 @@ draw_window: {
     lda #$49
     ldy #0
     sta (__30),y
-    // y = y1+1
+    // byte y = y1+1
     // [83] draw_window::y#0 = draw_window::y1#0 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z y1
     inx
@@ -4096,7 +4096,7 @@ draw_window: {
     rts
     // draw_window::@7
   __b7:
-    // y = y1+1
+    // byte y = y1+1
     // [97] draw_window::y3#0 = draw_window::y1#0 + 1 -- vbuz1=vbuz2_plus_1 
     ldy.z y1
     iny
@@ -4132,7 +4132,7 @@ draw_window: {
     rol.z z_2+1
     asl.z z_2
     rol.z z_2+1
-    // x = x1+1
+    // byte x = x1+1
     // [103] draw_window::x3#0 = draw_window::x1#0 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z x1
     inx

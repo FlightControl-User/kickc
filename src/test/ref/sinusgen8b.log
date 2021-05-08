@@ -979,17 +979,17 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify word PI2_u4f12 = $6488
-const nomodify dword PI2_u4f28 = $6487ed51
-const nomodify word PI_HALF_u4f12 = $1922
-const nomodify dword PI_HALF_u4f28 = $1921fb54
-const nomodify word PI_u4f12 = $3244
-const nomodify dword PI_u4f28 = $3243f6a9
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const byte SIZEOF_SIGNED_WORD = 2
+constant const word PI2_u4f12 = $6488
+constant const dword PI2_u4f28 = $6487ed51
+constant const word PI_HALF_u4f12 = $1922
+constant const dword PI_HALF_u4f28 = $1921fb54
+constant const word PI_u4f12 = $3244
+constant const dword PI_u4f28 = $3243f6a9
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant byte SIZEOF_SIGNED_WORD = 2
 void __start()
 word div16u(word div16u::dividend , word div16u::divisor)
 word~ div16u::$0
@@ -1125,12 +1125,12 @@ signed byte main::sb
 signed byte main::sb#0
 signed byte main::sd
 signed byte main::sd#0
-const signed byte* main::sintabb[$c0]  = { fill( $c0, 0) }
-const signed word* main::sintabw[$c0]  = { fill( $c0, 0) }
-const byte* main::str[3]  = "  "
+constant signed byte* main::sintabb[$c0]  = { fill( $c0, 0) }
+constant signed word* main::sintabw[$c0]  = { fill( $c0, 0) }
+constant byte* main::str[3]  = "  "
 signed word main::sw
 signed word main::sw#0
-const word main::wavelength = $c0
+constant word main::wavelength = $c0
 void* memset(void* memset::str , byte memset::c , word memset::num)
 bool~ memset::$0
 bool~ memset::$1
@@ -1389,7 +1389,7 @@ byte* print_char_cursor#7
 byte* print_char_cursor#8
 byte* print_char_cursor#9
 void print_cls()
-const to_nomodify byte* print_hextab[]  = "0123456789abcdef"z
+constant const byte* print_hextab[]  = "0123456789abcdef"z
 byte* print_line_cursor
 byte* print_line_cursor#0
 byte* print_line_cursor#1
@@ -1632,7 +1632,7 @@ byte~ sin8s::$6
 byte~ sin8s::$7
 byte~ sin8s::$8
 byte~ sin8s::$9
-const nomodify byte sin8s::DIV_6 = $2b
+constant const byte sin8s::DIV_6 = $2b
 byte sin8s::isUpper
 byte sin8s::isUpper#0
 byte sin8s::isUpper#1
@@ -5940,17 +5940,17 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
-const nomodify word PI2_u4f12 = $6488
-const nomodify dword PI2_u4f28 = $6487ed51
-const nomodify word PI_HALF_u4f12 = $1922
-const nomodify dword PI_HALF_u4f28 = $1921fb54
-const nomodify word PI_u4f12 = $3244
-const nomodify dword PI_u4f28 = $3243f6a9
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const byte SIZEOF_SIGNED_WORD = 2
+constant const word PI2_u4f12 = $6488
+constant const dword PI2_u4f28 = $6487ed51
+constant const word PI_HALF_u4f12 = $1922
+constant const dword PI_HALF_u4f28 = $1921fb54
+constant const word PI_u4f12 = $3244
+constant const dword PI_u4f28 = $3243f6a9
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant byte SIZEOF_SIGNED_WORD = 2
 word div16u(word div16u::dividend , word div16u::divisor)
 word div16u::dividend
 word div16u::divisor
@@ -6009,25 +6009,25 @@ signed byte main::sb
 signed byte main::sb#0 sb zp[1]:24 3.6666666666666665
 signed byte main::sd
 signed byte main::sd#0 reg byte a 22.0
-const signed byte* main::sintabb[$c0]  = { fill( $c0, 0) }
-const signed word* main::sintabw[$c0]  = { fill( $c0, 0) }
-const byte* main::str[3]  = "  "
+constant signed byte* main::sintabb[$c0]  = { fill( $c0, 0) }
+constant signed word* main::sintabw[$c0]  = { fill( $c0, 0) }
+constant byte* main::str[3]  = "  "
 signed word main::sw
 signed word main::sw#0 sw zp[2]:25 22.0
-const word main::wavelength = $c0
+constant word main::wavelength = $c0
 void* memset(void* memset::str , byte memset::c , word memset::num)
 byte memset::c
-const byte memset::c#0 c = ' '
+constant byte memset::c#0 c = ' '
 byte* memset::dst
 byte* memset::dst#1 dst zp[2]:15 2002.0
 byte* memset::dst#2 dst zp[2]:15 1334.6666666666667
 byte* memset::end
-const byte* memset::end#0 end = (byte*)memset::str#0+memset::num#0
+constant byte* memset::end#0 end = (byte*)memset::str#0+memset::num#0
 word memset::num
-const word memset::num#0 num = $3e8
+constant word memset::num#0 num = $3e8
 void* memset::return
 void* memset::str
-const void* memset::str#0 str = (void*)print_screen#0
+constant void* memset::str#0 str = (void*)print_screen#0
 dword mul16u(word mul16u::a , word mul16u::b)
 byte~ mul16u::$1 reg byte a 2.0000002E7
 word mul16u::a
@@ -6125,7 +6125,7 @@ byte* print_char_cursor#10 print_char_cursor zp[2]:15 4000.535714285714
 byte* print_char_cursor#29 print_char_cursor zp[2]:15 106103.5
 byte* print_char_cursor#45 print_char_cursor zp[2]:15 17.75
 void print_cls()
-const to_nomodify byte* print_hextab[]  = "0123456789abcdef"z
+constant const byte* print_hextab[]  = "0123456789abcdef"z
 byte* print_line_cursor
 void print_schar(signed byte print_schar::b)
 signed byte print_schar::b
@@ -6133,7 +6133,7 @@ signed byte print_schar::b#0 reg byte x 202.0
 signed byte print_schar::b#1 reg byte x 52.33333333333333
 signed byte print_schar::b#4 reg byte x 202.0
 byte* print_screen
-const byte* print_screen#0 print_screen = (byte*) 1024
+constant byte* print_screen#0 print_screen = (byte*) 1024
 void print_str(byte* print_str::str)
 byte* print_str::str
 byte* print_str::str#0 str zp[2]:40 20002.0
@@ -6194,7 +6194,7 @@ dword sin16s_gen::x#1 x zp[4]:3 101.0
 dword sin16s_gen::x#2 x zp[4]:3 37.875
 signed byte sin8s(word sin8s::x)
 word~ sin8s::$4 zp[2]:13 2002.0
-const nomodify byte sin8s::DIV_6 = $2b
+constant const byte sin8s::DIV_6 = $2b
 byte sin8s::isUpper
 byte sin8s::isUpper#10 isUpper zp[1]:24 27.805555555555557
 signed byte sin8s::return
@@ -6373,7 +6373,7 @@ main: {
     // [6] phi main::i#2 = main::i#1 [phi:main::@5->main::@1#1] -- register_copy 
     // main::@1
   __b1:
-    // sb = sintabb[i]
+    // signed byte sb = sintabb[i]
     // [7] main::sb#0 = main::sintabb[main::i#2] -- vbsz1=pbsc1_derefidx_vbuz2 
     ldy.z i
     lda sintabb,y
@@ -6395,7 +6395,7 @@ main: {
     lda.z __3+1
     adc #>sintabw
     sta.z __3+1
-    // sw = *(sintabw+(word)i)
+    // signed word sw = *(sintabw+(word)i)
     // [11] main::sw#0 = *main::$3 -- vwsz1=_deref_pwsz1 
     ldy #0
     lda (sw),y
@@ -6408,7 +6408,7 @@ main: {
     // >sw
     // [12] main::$11 = > main::sw#0 -- vbuaa=_hi_vwsz1 
     lda.z sw+1
-    // sd = sb-(signed byte)>sw
+    // signed byte sd = sb-(signed byte)>sw
     // [13] main::sd#0 = main::sb#0 - (signed byte)main::$11 -- vbsaa=vbsz1_minus_vbsaa 
     eor #$ff
     sec
@@ -6462,7 +6462,7 @@ sin8s_gen: {
     // div16u(PI2_u4f12, wavelength)
     // [23] div16u::return#2 = div16u::return#0
     // sin8s_gen::@3
-    // step = div16u(PI2_u4f12, wavelength)
+    // unsigned int step = div16u(PI2_u4f12, wavelength)
     // [24] sin8s_gen::step#0 = div16u::return#2
     // [25] phi from sin8s_gen::@3 to sin8s_gen::@1 [phi:sin8s_gen::@3->sin8s_gen::@1]
     // [25] phi sin8s_gen::sintab#2 = main::sintabb [phi:sin8s_gen::@3->sin8s_gen::@1#0] -- pbsz1=pbsc1 
@@ -6558,7 +6558,7 @@ sin16s_gen: {
     // div32u16u(PI2_u4f28, wavelength)
     // [38] div32u16u::return#2 = div32u16u::return#0
     // sin16s_gen::@3
-    // step = div32u16u(PI2_u4f28, wavelength)
+    // unsigned long step = div32u16u(PI2_u4f28, wavelength)
     // [39] sin16s_gen::step#0 = div32u16u::return#2
     // [40] phi from sin16s_gen::@3 to sin16s_gen::@1 [phi:sin16s_gen::@3->sin16s_gen::@1]
     // [40] phi sin16s_gen::sintab#2 = main::sintabw [phi:sin16s_gen::@3->sin16s_gen::@1#0] -- pwsz1=pwsc1 
@@ -6872,7 +6872,7 @@ sin8s: {
     rol.z __4+1
     asl.z __4
     rol.z __4+1
-    // x1 = >x<<3
+    // char x1 = >x<<3
     // [83] sin8s::x1#0 = > sin8s::$4 -- vbuz1=_hi_vwuz2 
     lda.z __4+1
     sta.z x1
@@ -6892,7 +6892,7 @@ sin8s: {
     // mulu8_sel(x1, x1, 0)
     // [87] mulu8_sel::return#0 = mulu8_sel::return#12
     // sin8s::@9
-    // x2 = mulu8_sel(x1, x1, 0)
+    // char x2 = mulu8_sel(x1, x1, 0)
     // [88] sin8s::x2#0 = mulu8_sel::return#0
     // mulu8_sel(x2, x1, 1)
     // [89] mulu8_sel::v1#1 = sin8s::x2#0 -- vbuxx=vbuaa 
@@ -6910,7 +6910,7 @@ sin8s: {
     // mulu8_sel(x2, x1, 1)
     // [92] mulu8_sel::return#1 = mulu8_sel::return#12
     // sin8s::@10
-    // x3 = mulu8_sel(x2, x1, 1)
+    // char x3 = mulu8_sel(x2, x1, 1)
     // [93] sin8s::x3#0 = mulu8_sel::return#1 -- vbuz1=vbuaa 
     sta.z x3
     // mulu8_sel(x3, DIV_6, 1)
@@ -6928,9 +6928,9 @@ sin8s: {
     // mulu8_sel(x3, DIV_6, 1)
     // [96] mulu8_sel::return#2 = mulu8_sel::return#12
     // sin8s::@11
-    // x3_6 = mulu8_sel(x3, DIV_6, 1)
+    // char x3_6 = mulu8_sel(x3, DIV_6, 1)
     // [97] sin8s::x3_6#0 = mulu8_sel::return#2
-    // usinx = x1 - x3_6
+    // char usinx = x1 - x3_6
     // [98] sin8s::usinx#0 = sin8s::x1#0 - sin8s::x3_6#0 -- vbuz1=vbuz2_minus_vbuaa 
     eor #$ff
     sec
@@ -6952,7 +6952,7 @@ sin8s: {
     // mulu8_sel(x3, x1, 0)
     // [102] mulu8_sel::return#10 = mulu8_sel::return#12
     // sin8s::@12
-    // x4 = mulu8_sel(x3, x1, 0)
+    // char x4 = mulu8_sel(x3, x1, 0)
     // [103] sin8s::x4#0 = mulu8_sel::return#10
     // mulu8_sel(x4, x1, 0)
     // [104] mulu8_sel::v1#4 = sin8s::x4#0 -- vbuxx=vbuaa 
@@ -6970,9 +6970,9 @@ sin8s: {
     // mulu8_sel(x4, x1, 0)
     // [107] mulu8_sel::return#11 = mulu8_sel::return#12
     // sin8s::@13
-    // x5 = mulu8_sel(x4, x1, 0)
+    // char x5 = mulu8_sel(x4, x1, 0)
     // [108] sin8s::x5#0 = mulu8_sel::return#11
-    // x5_128 = x5>>4
+    // char x5_128 = x5>>4
     // [109] sin8s::x5_128#0 = sin8s::x5#0 >> 4 -- vbuaa=vbuaa_ror_4 
     lsr
     lsr
@@ -7042,7 +7042,7 @@ div32u16u: {
     // divr16u(>dividend, divisor, 0)
     // [121] divr16u::return#3 = divr16u::return#0
     // div32u16u::@1
-    // quotient_hi = divr16u(>dividend, divisor, 0)
+    // unsigned int quotient_hi = divr16u(>dividend, divisor, 0)
     // [122] div32u16u::quotient_hi#0 = divr16u::return#3 -- vwuz1=vwuz2 
     lda.z divr16u.return
     sta.z quotient_hi
@@ -7062,9 +7062,9 @@ div32u16u: {
     // divr16u(<dividend, divisor, rem16u)
     // [125] divr16u::return#4 = divr16u::return#0
     // div32u16u::@2
-    // quotient_lo = divr16u(<dividend, divisor, rem16u)
+    // unsigned int quotient_lo = divr16u(<dividend, divisor, rem16u)
     // [126] div32u16u::quotient_lo#0 = divr16u::return#4
-    // quotient = { quotient_hi, quotient_lo}
+    // unsigned long quotient = { quotient_hi, quotient_lo}
     // [127] div32u16u::return#0 = div32u16u::quotient_hi#0 dw= div32u16u::quotient_lo#0 -- vduz1=vwuz2_dword_vwuz3 
     lda.z quotient_hi
     sta.z return+2
@@ -7203,7 +7203,7 @@ sin16s: {
     rol.z __4+1
     rol.z __4+2
     rol.z __4+3
-    // x1 = >x<<3
+    // unsigned int x1 = >x<<3
     // [136] sin16s::x1#0 = > sin16s::$4 -- vwuz1=_hi_vduz2 
     lda.z __4+2
     sta.z x1
@@ -7230,7 +7230,7 @@ sin16s: {
     // mulu16_sel(x1, x1, 0)
     // [140] mulu16_sel::return#0 = mulu16_sel::return#12
     // sin16s::@7
-    // x2 = mulu16_sel(x1, x1, 0)
+    // unsigned int x2 = mulu16_sel(x1, x1, 0)
     // [141] sin16s::x2#0 = mulu16_sel::return#0 -- vwuz1=vwuz2 
     lda.z mulu16_sel.return
     sta.z x2
@@ -7257,7 +7257,7 @@ sin16s: {
     lda.z mulu16_sel.return+1
     sta.z mulu16_sel.return_1+1
     // sin16s::@8
-    // x3 = mulu16_sel(x2, x1, 1)
+    // unsigned int x3 = mulu16_sel(x2, x1, 1)
     // [146] sin16s::x3#0 = mulu16_sel::return#1
     // mulu16_sel(x3, $10000/6, 1)
     // [147] mulu16_sel::v1#2 = sin16s::x3#0
@@ -7275,9 +7275,9 @@ sin16s: {
     // mulu16_sel(x3, $10000/6, 1)
     // [149] mulu16_sel::return#2 = mulu16_sel::return#12
     // sin16s::@9
-    // x3_6 = mulu16_sel(x3, $10000/6, 1)
+    // unsigned int x3_6 = mulu16_sel(x3, $10000/6, 1)
     // [150] sin16s::x3_6#0 = mulu16_sel::return#2
-    // usinx = x1 - x3_6
+    // unsigned int usinx = x1 - x3_6
     // [151] sin16s::usinx#0 = sin16s::x1#0 - sin16s::x3_6#0 -- vwuz1=vwuz2_minus_vwuz3 
     lda.z x1
     sec
@@ -7307,7 +7307,7 @@ sin16s: {
     lda.z mulu16_sel.return+1
     sta.z mulu16_sel.return_1+1
     // sin16s::@10
-    // x4 = mulu16_sel(x3, x1, 0)
+    // unsigned int x4 = mulu16_sel(x3, x1, 0)
     // [156] sin16s::x4#0 = mulu16_sel::return#10
     // mulu16_sel(x4, x1, 0)
     // [157] mulu16_sel::v1#4 = sin16s::x4#0
@@ -7326,9 +7326,9 @@ sin16s: {
     // mulu16_sel(x4, x1, 0)
     // [160] mulu16_sel::return#11 = mulu16_sel::return#12
     // sin16s::@11
-    // x5 = mulu16_sel(x4, x1, 0)
+    // unsigned int x5 = mulu16_sel(x4, x1, 0)
     // [161] sin16s::x5#0 = mulu16_sel::return#11
-    // x5_128 = x5>>4
+    // unsigned int x5_128 = x5>>4
     // [162] sin16s::x5_128#0 = sin16s::x5#0 >> 4 -- vwuz1=vwuz1_ror_4 
     lsr.z x5_128+1
     ror.z x5_128
@@ -7667,7 +7667,7 @@ mul8u: {
     .label mb = $22
     .label res = $19
     .label return = $19
-    // mb = b
+    // unsigned int mb = b
     // [222] mul8u::mb#0 = (word)mul8u::b#0 -- vwuz1=_word_vbuaa 
     sta.z mb
     lda #0
@@ -7736,7 +7736,7 @@ mul16u: {
     .label res = $24
     .label b = $12
     .label return = $24
-    // mb = b
+    // unsigned long mb = b
     // [232] mul16u::mb#0 = (dword)mul16u::b#0 -- vduz1=_dword_vwuz2 
     lda.z b
     sta.z mb

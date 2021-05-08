@@ -327,42 +327,42 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* BORDER_COLOR = (byte*)$d020
-const nomodify struct MOS6526_CIA* CIA1 = (struct MOS6526_CIA*)$dc00
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify byte* D011 = (byte*)$d011
-const nomodify byte GREEN = 5
-const nomodify byte* IRQ_ENABLE = (byte*)$d01a
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*)$d019
-const nomodify void()** KERNEL_IRQ = (void()**)$314
-const byte OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-const nomodify byte PLEX_COUNT = $20
-const byte* PLEX_FREE_YPOS[8]  = { fill( 8, 0) }
-const byte* PLEX_PTR[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-volatile byte* PLEX_SCREEN_PTR loadstore
-const byte* PLEX_SORTED_IDX[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-const word* PLEX_XPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-const byte* PLEX_YPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-const nomodify byte* RASTER = (byte*)$d012
-const nomodify byte RED = 2
-const byte* SCREEN = (byte*)$400
-const byte SIZEOF_WORD = 2
-const byte* SPRITE[$40]  = kickasm {{ .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
+constant byte* const BORDER_COLOR = (byte*)$d020
+constant struct MOS6526_CIA* const CIA1 = (struct MOS6526_CIA*)$dc00
+constant const byte CIA_INTERRUPT_CLEAR = $7f
+constant byte* const D011 = (byte*)$d011
+constant const byte GREEN = 5
+constant byte* const IRQ_ENABLE = (byte*)$d01a
+constant const byte IRQ_RASTER = 1
+constant byte* const IRQ_STATUS = (byte*)$d019
+constant void()** const KERNEL_IRQ = (void()**)$314
+constant byte OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+constant const byte PLEX_COUNT = $20
+constant byte* PLEX_FREE_YPOS[8]  = { fill( 8, 0) }
+constant byte* PLEX_PTR[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+byte* volatile PLEX_SCREEN_PTR loadstore
+constant byte* PLEX_SORTED_IDX[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+constant word* PLEX_XPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+constant byte* PLEX_YPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+constant byte* const RASTER = (byte*)$d012
+constant const byte RED = 2
+constant byte* SCREEN = (byte*)$400
+constant byte SIZEOF_WORD = 2
+constant byte* SPRITE[$40]  = kickasm {{ .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
     .for (var y=0; y<21; y++)
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
  }}
-const nomodify byte* SPRITES_COLOR = (byte*)$d027
-const nomodify byte* SPRITES_ENABLE = (byte*)$d015
-const nomodify byte* SPRITES_XMSB = (byte*)$d010
-const nomodify byte* SPRITES_XPOS = (byte*)$d000
-const nomodify byte* SPRITES_YPOS = (byte*)$d001
-const nomodify byte* VICII_CONTROL1 = (byte*)$d011
-const nomodify byte VICII_DEN = $10
-const nomodify byte VICII_RSEL = 8
-const nomodify byte WHITE = 1
-const byte* YSIN[$100]  = kickasm {{ .fill $100, round(139.5+89.5*sin(toRadians(360*i/256)))
+constant byte* const SPRITES_COLOR = (byte*)$d027
+constant byte* const SPRITES_ENABLE = (byte*)$d015
+constant byte* const SPRITES_XMSB = (byte*)$d010
+constant byte* const SPRITES_XPOS = (byte*)$d000
+constant byte* const SPRITES_YPOS = (byte*)$d001
+constant byte* const VICII_CONTROL1 = (byte*)$d011
+constant const byte VICII_DEN = $10
+constant const byte VICII_RSEL = 8
+constant const byte WHITE = 1
+constant byte* YSIN[$100]  = kickasm {{ .fill $100, round(139.5+89.5*sin(toRadians(360*i/256)))
  }}
 void __start()
 volatile bool framedone loadstore
@@ -731,10 +731,10 @@ Resolved ranged next value [92] init::ss#1 = ++ init::ss#2 to ++
 Resolved ranged comparison value [94] if(init::ss#1!=rangelast(0,7)) goto init::@3 to 8
 Resolved ranged next value [134] loop::sy#1 = ++ loop::sy#2 to ++
 Resolved ranged comparison value [136] if(loop::sy#1!=rangelast(0,PLEX_COUNT-1)) goto loop::@4 to PLEX_COUNT-1+1
-Eliminating unused constant plex_irq::rasterY#0
-Successful SSA optimization PassNEliminateUnusedVars
 Removing unused block loop::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant plex_irq::rasterY#0
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) PLEX_COUNT-1+1 in if(plexInit::i#1!=PLEX_COUNT-1+1) goto plexInit::@1
 Adding number conversion cast (unumber) 1 in if(plexInit::i#1!=(unumber)PLEX_COUNT-1+1) goto plexInit::@1
 Adding number conversion cast (unumber) PLEX_COUNT-2+1 in if(plexSort::m#1!=PLEX_COUNT-2+1) goto plexSort::@1
@@ -1156,7 +1156,7 @@ plexSort::@return: scope:[plexSort]  from plexSort::plexFreePrepare1_@2
 
 
 VARIABLE REGISTER WEIGHTS
-volatile byte* PLEX_SCREEN_PTR loadstore 32.470588235294116
+byte* volatile PLEX_SCREEN_PTR loadstore 32.470588235294116
 void __start()
 volatile bool framedone loadstore 1222.8888888888887
 void init()
@@ -2464,41 +2464,41 @@ Removing instruction lda #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* BORDER_COLOR = (byte*) 53280
-const nomodify struct MOS6526_CIA* CIA1 = (struct MOS6526_CIA*) 56320
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify byte* D011 = (byte*) 53265
-const nomodify byte GREEN = 5
-const nomodify byte* IRQ_ENABLE = (byte*) 53274
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*) 53273
-const nomodify void()** KERNEL_IRQ = (void()**) 788
-const byte OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-const nomodify byte PLEX_COUNT = $20
-const byte* PLEX_FREE_YPOS[8]  = { fill( 8, 0) }
-const byte* PLEX_PTR[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-volatile byte* PLEX_SCREEN_PTR loadstore zp[2]:6 32.470588235294116
-const byte* PLEX_SORTED_IDX[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-const word* PLEX_XPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-const byte* PLEX_YPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
-const nomodify byte* RASTER = (byte*) 53266
-const nomodify byte RED = 2
-const byte* SCREEN = (byte*) 1024
-const byte* SPRITE[$40]  = kickasm {{ .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
+constant byte* const BORDER_COLOR = (byte*) 53280
+constant struct MOS6526_CIA* const CIA1 = (struct MOS6526_CIA*) 56320
+constant const byte CIA_INTERRUPT_CLEAR = $7f
+constant byte* const D011 = (byte*) 53265
+constant const byte GREEN = 5
+constant byte* const IRQ_ENABLE = (byte*) 53274
+constant const byte IRQ_RASTER = 1
+constant byte* const IRQ_STATUS = (byte*) 53273
+constant void()** const KERNEL_IRQ = (void()**) 788
+constant byte OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+constant const byte PLEX_COUNT = $20
+constant byte* PLEX_FREE_YPOS[8]  = { fill( 8, 0) }
+constant byte* PLEX_PTR[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+byte* volatile PLEX_SCREEN_PTR loadstore zp[2]:6 32.470588235294116
+constant byte* PLEX_SORTED_IDX[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+constant word* PLEX_XPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+constant byte* PLEX_YPOS[PLEX_COUNT]  = { fill( PLEX_COUNT, 0) }
+constant byte* const RASTER = (byte*) 53266
+constant const byte RED = 2
+constant byte* SCREEN = (byte*) 1024
+constant byte* SPRITE[$40]  = kickasm {{ .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
     .for (var y=0; y<21; y++)
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
  }}
-const nomodify byte* SPRITES_COLOR = (byte*) 53287
-const nomodify byte* SPRITES_ENABLE = (byte*) 53269
-const nomodify byte* SPRITES_XMSB = (byte*) 53264
-const nomodify byte* SPRITES_XPOS = (byte*) 53248
-const nomodify byte* SPRITES_YPOS = (byte*) 53249
-const nomodify byte* VICII_CONTROL1 = (byte*) 53265
-const nomodify byte VICII_DEN = $10
-const nomodify byte VICII_RSEL = 8
-const nomodify byte WHITE = 1
-const byte* YSIN[$100]  = kickasm {{ .fill $100, round(139.5+89.5*sin(toRadians(360*i/256)))
+constant byte* const SPRITES_COLOR = (byte*) 53287
+constant byte* const SPRITES_ENABLE = (byte*) 53269
+constant byte* const SPRITES_XMSB = (byte*) 53264
+constant byte* const SPRITES_XPOS = (byte*) 53248
+constant byte* const SPRITES_YPOS = (byte*) 53249
+constant byte* const VICII_CONTROL1 = (byte*) 53265
+constant const byte VICII_DEN = $10
+constant const byte VICII_RSEL = 8
+constant const byte WHITE = 1
+constant byte* YSIN[$100]  = kickasm {{ .fill $100, round(139.5+89.5*sin(toRadians(360*i/256)))
  }}
 void __start()
 volatile bool framedone loadstore zp[1]:12 1222.8888888888887
@@ -2674,28 +2674,28 @@ Score: 43652
   // __start
 __start: {
     // __start::__init1
-    // PLEX_SCREEN_PTR = 0x400+0x3f8
+    // char* volatile PLEX_SCREEN_PTR = 0x400+0x3f8
     // [1] PLEX_SCREEN_PTR = (byte*)$400+$3f8 -- pbuz1=pbuc1 
     lda #<$400+$3f8
     sta.z PLEX_SCREEN_PTR
     lda #>$400+$3f8
     sta.z PLEX_SCREEN_PTR+1
-    // plex_show_idx=0
+    // volatile char plex_show_idx=0
     // [2] plex_show_idx = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z plex_show_idx
-    // plex_sprite_idx=0
+    // volatile char plex_sprite_idx=0
     // [3] plex_sprite_idx = 0 -- vbuz1=vbuc1 
     sta.z plex_sprite_idx
-    // plex_sprite_msb=1
+    // volatile char plex_sprite_msb=1
     // [4] plex_sprite_msb = 1 -- vbuz1=vbuc1 
     lda #1
     sta.z plex_sprite_msb
-    // plex_free_next = 0
+    // volatile char plex_free_next = 0
     // [5] plex_free_next = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z plex_free_next
-    // framedone = true
+    // volatile bool framedone = true
     // [6] framedone = true -- vboz1=vboc1 
     lda #1
     sta.z framedone
@@ -2810,12 +2810,12 @@ main: {
 // plexSort() prepares showing the sprites
 plexShowSprite: {
     .label plex_sprite_idx2 = $e
-    // plex_sprite_idx2 = plex_sprite_idx*2
+    // char plex_sprite_idx2 = plex_sprite_idx*2
     // [31] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 -- vbuz1=vbuz2_rol_1 
     lda.z plex_sprite_idx
     asl
     sta.z plex_sprite_idx2
-    // ypos = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]]
+    // char ypos = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]]
     // [32] plexShowSprite::plexFreeAdd1_ypos#0 = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]] -- vbuaa=pbuc1_derefidx_(pbuc2_derefidx_vbuz1) 
     ldx.z plex_show_idx
     ldy PLEX_SORTED_IDX,x
@@ -2852,7 +2852,7 @@ plexShowSprite: {
     lda PLEX_PTR,y
     ldy.z plex_sprite_idx
     sta (PLEX_SCREEN_PTR),y
-    // xpos_idx = PLEX_SORTED_IDX[plex_show_idx]
+    // char xpos_idx = PLEX_SORTED_IDX[plex_show_idx]
     // [40] plexShowSprite::xpos_idx#0 = PLEX_SORTED_IDX[plex_show_idx] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z plex_show_idx
     lda PLEX_SORTED_IDX,y
@@ -3169,12 +3169,12 @@ plexSort: {
     // [103] phi plexSort::m#2 = plexSort::m#1 [phi:plexSort::@2->plexSort::@1#0] -- register_copy 
     // plexSort::@1
   __b1:
-    // nxt_idx = PLEX_SORTED_IDX[m+1]
+    // char nxt_idx = PLEX_SORTED_IDX[m+1]
     // [104] plexSort::nxt_idx#0 = (PLEX_SORTED_IDX+1)[plexSort::m#2] -- vbuz1=pbuc1_derefidx_vbuz2 
     ldy.z m
     lda PLEX_SORTED_IDX+1,y
     sta.z nxt_idx
-    // nxt_y = PLEX_YPOS[nxt_idx]
+    // char nxt_y = PLEX_YPOS[nxt_idx]
     // [105] plexSort::nxt_y#0 = PLEX_YPOS[plexSort::nxt_idx#0] -- vbuz1=pbuc1_derefidx_vbuz2 
     tay
     lda PLEX_YPOS,y

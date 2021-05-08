@@ -148,11 +148,11 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte* HEAP_TOP = (byte*)$a000
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
+constant byte* HEAP_TOP = (byte*)$a000
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
 void SolveMaze(byte* SolveMaze::maze , word SolveMaze::width , word SolveMaze::height)
 number~ SolveMaze::$0
 bool~ SolveMaze::$1
@@ -201,8 +201,8 @@ word SolveMaze::width#5
 word SolveMaze::width#6
 word SolveMaze::width#7
 word SolveMaze::width#8
-const word SolveMaze::x = 3
-const word SolveMaze::y = 2
+constant word SolveMaze::x = 3
+constant word SolveMaze::y = 2
 void __start()
 void free(void* free::ptr)
 void* free::ptr
@@ -228,12 +228,12 @@ byte* heap_head#9
 void main()
 word~ main::$0
 void*~ main::$1
-const word main::height = (word)6*2+3
+constant word main::height = (word)6*2+3
 byte* main::maze
 byte* main::maze#0
 byte* main::maze#1
 byte* main::maze#2
-const word main::width = (word)$12*2+3
+constant word main::width = (word)$12*2+3
 void* malloc(word malloc::size)
 byte*~ malloc::$0
 byte* malloc::mem
@@ -332,13 +332,14 @@ if() condition always true - replacing block destination [23] if(1==1) goto Solv
 Successful SSA optimization Pass2ConstantIfs
 De-inlining pointer[w] to *(pointer+w)   [22] SolveMaze::maze#0[SolveMaze::$6] = (unumber)SolveMaze::$9
 Successful SSA optimization Pass2DeInlineWordDerefIdx
-Eliminating unused variable heap_head#0 and assignment [1] heap_head#0 = malloc::mem#0
-Eliminating unused variable free::ptr#0 and assignment [24] free::ptr#0 = (void*)main::maze#1
-Eliminating unused constant main::maze#0
-Successful SSA optimization PassNEliminateUnusedVars
 Removing PHI-reference to removed block (SolveMaze::@7) in block SolveMaze::@1
 Removing unused block SolveMaze::@7
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable heap_head#0 and assignment [1] heap_head#0 = malloc::mem#0
+Eliminating unused variable free::ptr#0 and assignment [24] free::ptr#0 = (void*)main::maze#1
+Eliminating unused constant SolveMaze::forward#2
+Eliminating unused constant main::maze#0
+Successful SSA optimization PassNEliminateUnusedVars
 Removing call to empty procedure [23] call free 
 Removing unused procedure free
 Removing unused procedure block free
@@ -377,15 +378,14 @@ Successful SSA optimization Pass2ConstantIdentification
 if() condition always true - replacing block destination [8] if(SolveMaze::x!=SolveMaze::$0) goto SolveMaze::@2
 if() condition always true - replacing block destination [24] if(SolveMaze::y!=SolveMaze::$2) goto SolveMaze::@2
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant SolveMaze::forward#2
+Removing unused block SolveMaze::@return
+Removing unused block SolveMaze::@8
+Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused constant SolveMaze::$0
 Eliminating unused constant SolveMaze::$2
 Successful SSA optimization PassNEliminateUnusedVars
 Eliminating unused constant SolveMaze::height#0
 Successful SSA optimization PassNEliminateUnusedVars
-Removing unused block SolveMaze::@return
-Removing unused block SolveMaze::@8
-Successful SSA optimization Pass2EliminateUnusedBlocks
 Constant right-side identified [2] SolveMaze::$6 = SolveMaze::$5 + SolveMaze::x
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant SolveMaze::$6 = SolveMaze::$5+SolveMaze::x
@@ -684,11 +684,11 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
-const byte* HEAP_TOP = (byte*) 40960
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
+constant byte* HEAP_TOP = (byte*) 40960
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
 void SolveMaze(byte* SolveMaze::maze , word SolveMaze::width , word SolveMaze::height)
 byte~ SolveMaze::$9 reg byte a 101.0
 word SolveMaze::forward
@@ -696,21 +696,21 @@ word SolveMaze::forward#3 forward zp[2]:2 101.0
 word SolveMaze::height
 byte* SolveMaze::maze
 word SolveMaze::width
-const word SolveMaze::x = 3
-const word SolveMaze::y = 2
+constant word SolveMaze::x = 3
+constant word SolveMaze::y = 2
 byte* heap_head
 void main()
-const word main::height = (word)6*2+3
+constant word main::height = (word)6*2+3
 byte* main::maze
-const byte* main::maze#1 maze = (byte*)malloc::return#0
-const word main::width = (word)$12*2+3
+constant byte* main::maze#1 maze = (byte*)malloc::return#0
+constant word main::width = (word)$12*2+3
 void* malloc(word malloc::size)
 byte* malloc::mem
-const byte* malloc::mem#0 mem = HEAP_TOP-malloc::size#0
+constant byte* malloc::mem#0 mem = HEAP_TOP-malloc::size#0
 void* malloc::return
-const void* malloc::return#0 return = (void*)malloc::mem#0
+constant void* malloc::return#0 return = (void*)malloc::mem#0
 word malloc::size
-const word malloc::size#0 size = main::width*main::height
+constant word malloc::size#0 size = main::width*main::height
 
 zp[2]:2 [ SolveMaze::forward#3 ]
 reg byte a [ SolveMaze::$9 ]

@@ -313,12 +313,12 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte* COLORS = (byte*)$d800
-const byte* COLS[]  = { 1, 2, 3, 4, 5, 7 }
-const byte FILL = $e6
-const byte* SCREEN = (byte*)$400
-const byte* XPOS[]  = { 5, $f, 6, $22, $15, $1f }
-const byte* YPOS[]  = { 5, 8, $e, 2, $11, $16 }
+constant byte* COLORS = (byte*)$d800
+constant byte* COLS[]  = { 1, 2, 3, 4, 5, 7 }
+constant byte FILL = $e6
+constant byte* SCREEN = (byte*)$400
+constant byte* XPOS[]  = { 5, $f, 6, $22, $15, $1f }
+constant byte* YPOS[]  = { 5, 8, $e, 2, $11, $16 }
 void __start()
 void animate()
 number~ animate::$0
@@ -472,7 +472,7 @@ byte* initscreen::screen#1
 byte* initscreen::screen#2
 byte* initscreen::screen#3
 void main()
-const byte numpoints = 6
+constant byte numpoints = 6
 void render()
 byte~ render::$0
 bool~ render::$1
@@ -771,10 +771,10 @@ Simplifying expression containing zero YPOS in [12] if(YPOS[0]!=$19) goto animat
 Simplifying expression containing zero XPOS in [13] XPOS[0] = 0
 Simplifying expression containing zero YPOS in [18] YPOS[0] = 0
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant findcol::diff#0
-Successful SSA optimization PassNEliminateUnusedVars
 Removing unused block main::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant findcol::diff#0
+Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::__init1
@@ -1867,12 +1867,12 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const byte* COLORS = (byte*) 55296
-const byte* COLS[]  = { 1, 2, 3, 4, 5, 7 }
-const byte FILL = $e6
-const byte* SCREEN = (byte*) 1024
-const byte* XPOS[]  = { 5, $f, 6, $22, $15, $1f }
-const byte* YPOS[]  = { 5, 8, $e, 2, $11, $16 }
+constant byte* COLORS = (byte*) 55296
+constant byte* COLS[]  = { 1, 2, 3, 4, 5, 7 }
+constant byte FILL = $e6
+constant byte* SCREEN = (byte*) 1024
+constant byte* XPOS[]  = { 5, $f, 6, $22, $15, $1f }
+constant byte* YPOS[]  = { 5, 8, $e, 2, $11, $16 }
 void animate()
 byte~ animate::$0 reg byte x 202.0
 byte~ animate::$12 reg byte x 202.0
@@ -1919,7 +1919,7 @@ byte* initscreen::screen
 byte* initscreen::screen#1 screen zp[2]:3 202.0
 byte* initscreen::screen#2 screen zp[2]:3 134.66666666666666
 void main()
-const byte numpoints = 6
+constant byte numpoints = 6
 void render()
 byte render::col
 byte render::col#0 reg byte a 200002.0
@@ -2076,7 +2076,7 @@ render: {
     // [18] findcol::return#0 = findcol::return#3 -- vbuaa=vbuxx 
     txa
     // render::@4
-    // col = findcol(x, y)
+    // byte col = findcol(x, y)
     // [19] render::col#0 = findcol::return#0
     // colline[x] = col
     // [20] render::colline#5[render::x#2] = render::col#0 -- pbuz1_derefidx_vbuz2=vbuaa 
@@ -2266,12 +2266,12 @@ findcol: {
     rts
     // findcol::@2
   __b2:
-    // xp = XPOS[i]
+    // byte xp = XPOS[i]
     // [58] findcol::xp#0 = XPOS[findcol::i#10] -- vbuz1=pbuc1_derefidx_vbuz2 
     ldy.z i
     lda XPOS,y
     sta.z xp
-    // yp = YPOS[i]
+    // byte yp = YPOS[i]
     // [59] findcol::yp#0 = YPOS[findcol::i#10] -- vbuz1=pbuc1_derefidx_vbuz2 
     lda YPOS,y
     sta.z yp

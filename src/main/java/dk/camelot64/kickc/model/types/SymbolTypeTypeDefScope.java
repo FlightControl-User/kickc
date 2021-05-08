@@ -4,11 +4,25 @@ package dk.camelot64.kickc.model.types;
 public class SymbolTypeTypeDefScope implements SymbolType {
 
    public SymbolTypeTypeDefScope() {
-
    }
 
    @Override
-   public String getTypeName() {
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return this;
+   }
+
+   @Override
+   public boolean isVolatile() {
+      return false;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return false;
+   }
+
+   @Override
+   public String getTypeBaseName() {
       return "TYPEDEF";
    }
 

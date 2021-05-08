@@ -1,6 +1,8 @@
 Fixing struct type size struct Person to 17
 Fixing struct type size struct Person to 17
 Fixing struct type size struct Person to 17
+Fixing struct type size struct Person to 17
+Fixing struct type size struct Person to 17
 Fixing struct type SIZE_OF struct Person to 17
 Fixing struct type SIZE_OF struct Person to 17
 Setting struct to load/store in variable affected by address-of main::$0 = call print_person &main::jesper 
@@ -98,13 +100,13 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const struct Person $0 = { id: 4, name: "jesper" }
-const struct Person $1 = { id: 7, name: "henriette" }
-const byte* DIGIT[]  = "0123456789"
-const byte OFFSET_STRUCT_PERSON_ID = 0
-const byte OFFSET_STRUCT_PERSON_NAME = 1
-const nomodify byte* SCREEN = (byte*)$400
-const byte SIZEOF_STRUCT_PERSON = $11
+constant struct Person $0 = { id: 4, name: "jesper" }
+constant struct Person $1 = { id: 7, name: "henriette" }
+constant byte* DIGIT[]  = "0123456789"
+constant byte OFFSET_STRUCT_PERSON_ID = 0
+constant byte OFFSET_STRUCT_PERSON_NAME = 1
+constant byte* const SCREEN = (byte*)$400
+constant byte SIZEOF_STRUCT_PERSON = $11
 void __start()
 byte idx
 byte idx#0
@@ -543,12 +545,12 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const struct Person $0 = { id: 4, name: "jesper" }
-const struct Person $1 = { id: 7, name: "henriette" }
-const byte* DIGIT[]  = "0123456789"
-const byte OFFSET_STRUCT_PERSON_NAME = 1
-const nomodify byte* SCREEN = (byte*) 1024
-const byte SIZEOF_STRUCT_PERSON = $11
+constant struct Person $0 = { id: 4, name: "jesper" }
+constant struct Person $1 = { id: 7, name: "henriette" }
+constant byte* DIGIT[]  = "0123456789"
+constant byte OFFSET_STRUCT_PERSON_NAME = 1
+constant byte* const SCREEN = (byte*) 1024
+constant byte SIZEOF_STRUCT_PERSON = $11
 byte idx
 byte idx#14 reg byte x 12.0
 byte idx#15 reg byte x 55.999999999999986
@@ -604,7 +606,7 @@ Score: 772
 main: {
     .label jesper = 8
     .label henriette = $19
-    // jesper = { 4, "jesper" }
+    // struct Person jesper = { 4, "jesper" }
     // [0] *(&main::jesper) = memcpy(*(&$0), struct Person, SIZEOF_STRUCT_PERSON) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_PERSON
   !:
@@ -624,7 +626,7 @@ main: {
     sta.z print_person.person+1
     jsr print_person
     // main::@1
-    // henriette = { 7, "henriette" }
+    // struct Person henriette = { 7, "henriette" }
     // [2] *(&main::henriette) = memcpy(*(&$1), struct Person, SIZEOF_STRUCT_PERSON) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_PERSON
   !:

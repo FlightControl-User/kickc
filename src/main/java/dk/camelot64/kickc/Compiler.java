@@ -231,6 +231,7 @@ public class Compiler {
          getLog().append(program.getGraph().toString(program));
       }
       new Pass1ResolveForwardReferences(program).execute();
+      new Pass1ByteXIntrinsicRewrite(program).execute();
       new Pass1AssertProcedureDefined(program).execute();
       new Pass1AssertVariableDefined(program).execute();
       new PassNAssertStructMembers(program).execute();
@@ -412,8 +413,8 @@ public class Compiler {
       optimizations.add(new PassNSimplifyConstantZero(program));
       optimizations.add(new PassNSimplifyExpressionWithZero(program));
       optimizations.add(new PassNEliminateUnusedConstructors(program));
-      optimizations.add(new PassNEliminateUnusedVars(program, true));
-      optimizations.add(new Pass2EliminateUnusedBlocks(program));
+      optimizations.add(new Pass2EliminateUnusedBlocks(program));       // Notice sequence is important
+      optimizations.add(new PassNEliminateUnusedVars(program, true));   // Notice sequence is important
       optimizations.add(new PassNEliminateEmptyProcedure(program));
       optimizations.add(new PassNEliminateEmptyStart(program));
       if(enableLoopHeadConstant) {

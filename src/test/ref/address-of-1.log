@@ -55,7 +55,7 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-const byte* main::SCREEN = (byte*)$400
+constant byte* main::SCREEN = (byte*)$400
 volatile byte main::b1 loadstore
 volatile byte main::b2 loadstore
 volatile byte main::b3 loadstore
@@ -353,7 +353,7 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 void main()
-const byte* main::SCREEN = (byte*) 1024
+constant byte* main::SCREEN = (byte*) 1024
 volatile byte main::b1 loadstore zp[1]:4 0.36363636363636365
 volatile byte main::b2 loadstore zp[1]:5 0.36363636363636365
 volatile byte main::b3 loadstore zp[1]:6 0.36363636363636365
@@ -392,14 +392,14 @@ main: {
     .label b1 = 4
     .label b2 = 5
     .label b3 = 6
-    // b1 = 0
+    // byte b1 = 0
     // [0] main::b1 = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z b1
-    // b2 = 0
+    // byte b2 = 0
     // [1] main::b2 = 0 -- vbuz1=vbuc1 
     sta.z b2
-    // b3 = 0
+    // byte b3 = 0
     // [2] main::b3 = 0 -- vbuz1=vbuc1 
     sta.z b3
     // setByte(&b1, 'c')

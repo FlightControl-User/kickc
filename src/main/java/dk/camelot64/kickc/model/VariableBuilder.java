@@ -29,9 +29,6 @@ public class VariableBuilder {
    /** The type of the variable. */
    private SymbolType type;
 
-   /** Non-null if the variable is an array. */
-   private ArraySpec arraySpec;
-
    /** The directives of the variable declaration. */
    private List<Directive> directives;
 
@@ -41,12 +38,11 @@ public class VariableBuilder {
    /** Configuration of how to setup optimization/memory area for variables. */
    private VariableBuilderConfig config;
 
-   public VariableBuilder(String varName, Scope scope, boolean isParameter, SymbolType type, ArraySpec arraySpec, List<Directive> directives, String dataSegment, VariableBuilderConfig config) {
+   public VariableBuilder(String varName, Scope scope, boolean isParameter, SymbolType type, List<Directive> directives, String dataSegment, VariableBuilderConfig config) {
       this.varName = varName;
       this.scope = scope;
       this.isParameter = isParameter;
       this.type = type;
-      this.arraySpec = arraySpec;
       this.directives = directives;
       this.dataSegment = dataSegment;
       this.config = config;
@@ -58,13 +54,10 @@ public class VariableBuilder {
     * @return The variable
     */
    public Variable build() {
-      Variable variable = new Variable(varName, getKind(), type, scope, getMemoryArea(), dataSegment, arraySpec, null);
-      variable.setNoModify(this.isNoModify());
-      variable.setVolatile(this.isVolatile());
+
+      Variable variable = new Variable(this.varName, getKind(), this.type, scope, getMemoryArea(), this.dataSegment, null);
       variable.setExport(this.isExport());
       variable.setPermanent(this.isPermanent());
-      variable.setToNoModify(this.isToNoModify());
-      variable.setToVolatile(this.isToVolatile());
       variable.setOptimize(this.isOptimize());
       variable.setRegister(this.getRegister());
       if(variable.getRegister() instanceof Registers.RegisterMainMem) {
@@ -76,7 +69,7 @@ public class VariableBuilder {
       variable.setDeclarationOnly(this.isDeclarationOnly());
 
       // Check if the symbol has already been declared
-      Symbol declaredSymbol = scope.getLocalSymbol(varName);
+      Symbol declaredSymbol = this.scope.getLocalSymbol(this.varName);
       if(declaredSymbol != null && !declaredSymbol.getFullName().equals(variable.getFullName()))
          // We found another symbol!
          declaredSymbol = null;
@@ -92,12 +85,12 @@ public class VariableBuilder {
 
          // Update the variable with the definition
          if(!variable.isDeclarationOnly()) {
-            scope.remove(declaredSymbol);
-            scope.add(variable);
+            this.scope.remove(declaredSymbol);
+            this.scope.add(variable);
          }
       } else {
          // Not already declared - add it
-         scope.add(variable);
+         this.scope.add(variable);
       }
 
       return variable;
@@ -113,21 +106,21 @@ public class VariableBuilder {
    }
 
    /**
-    * Is the type is a pointer type.
-    *
-    * @return True if the type is a pointer type.
-    */
-   public boolean isTypePointer() {
-      return type instanceof SymbolTypePointer;
-   }
-
-   /**
     * Is the type is a struct type.
     *
     * @return True if the type is a struct type.
     */
    public boolean isTypeStruct() {
       return type instanceof SymbolTypeStruct;
+   }
+
+   /**
+    * Is the type is a pointer type.
+    *
+    * @return True if the type is a pointer type.
+    */
+   public boolean isTypePointer() {
+      return type instanceof SymbolTypePointer;
    }
 
    /**
@@ -178,7 +171,7 @@ public class VariableBuilder {
     * @return true if the variable is an array declaration
     */
    public boolean isArray() {
-      return arraySpec != null;
+      return isTypePointer() && ((SymbolTypePointer)type).getArraySpec()!=null;
    }
 
    /**
@@ -187,13 +180,13 @@ public class VariableBuilder {
     * @return true if the variable is a compile-time constant
     */
    public boolean isConstant() {
-      if(isScopeGlobal() && hasDirective(Directive.Const.class) && !hasDirective(Directive.Volatile.class))
+      if(isScopeGlobal() && isNoModify() && !isVolatile())
          // Global const
          return true;
-      else if(isScopeLocal() && hasDirective(Directive.Const.class) && hasDirective(Directive.Static.class) && !hasDirective(Directive.Volatile.class))
+      else if(isScopeLocal() && isNoModify() && hasDirective(Directive.Static.class) && !isVolatile())
          // Global static const
          return true;
-      else if(isScopeLocal() && hasDirective(Directive.Const.class) && !hasDirective(Directive.Volatile.class))
+      else if(isScopeLocal() && isNoModify() && !isVolatile())
          // Local const
          // TODO: Only allow local const variables with an init-value that is instanceof ConstantValue
          return true;
@@ -216,27 +209,17 @@ public class VariableBuilder {
 
    /** Declared as volatile (volatile keyword) */
    public boolean isVolatile() {
-      return hasDirective(Directive.Volatile.class);
+      return type.isVolatile();
    }
 
    /** Declared as no-modify (const keyword) */
    public boolean isNoModify() {
-      return hasDirective(Directive.Const.class);
+      return type.isNomodify();
    }
 
    /** Declared as optimize (register keyword) */
    public boolean isOptimize() {
       return hasDirective(Directive.Register.class) || hasDirective(Directive.NamedRegister.class);
-   }
-
-   /** Declared as pointer to volatile (volatile* keyword) */
-   public boolean isToVolatile() {
-      return hasDirective(Directive.ToVolatile.class);
-   }
-
-   /** Declared as pointer to no-modify (const* keyword) */
-   public boolean isToNoModify() {
-      return hasDirective(Directive.ToConst.class);
    }
 
    /**

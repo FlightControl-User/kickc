@@ -1,5 +1,6 @@
 Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type size struct printf_buffer_number to 12
+Fixing struct type size struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Added struct type cast to parameter value list call printf_string main::$3 (struct printf_format_string){ 0, 0 } 
@@ -500,7 +501,7 @@ cscroll::@return: scope:[cscroll]  from cscroll cscroll::@7 cscroll::@8
   return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@4 main::@9 printf_number_buffer::@5 printf_string::@2
   cputs::s#6 = phi( main::@4/cputs::s#4, main::@9/cputs::s#3, printf_number_buffer::@5/cputs::s#1, printf_string::@2/cputs::s#2 )
   cputs::c#0 = 0
@@ -1163,45 +1164,45 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-const byte BINARY = 2
-const nomodify struct MOS6526_CIA* CIA1 = (struct MOS6526_CIA*)$dc00
-const nomodify byte* COLORRAM = (byte*)$d800
-const nomodify byte* CONIO_SCREEN_COLORS = COLORRAM
-const nomodify byte* CONIO_SCREEN_TEXT = DEFAULT_SCREEN
-const nomodify byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
-const byte DECIMAL = $a
-const nomodify byte* DEFAULT_SCREEN = (byte*)$400
-const byte* DIGITS[]  = "0123456789abcdef"z
-const byte HEXADECIMAL = $10
-const nomodify byte LIGHT_BLUE = $e
-const byte OCTAL = 8
-const byte OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
-const byte OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_10THS = 8
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS = $b
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_MIN = $a
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_SEC = 9
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
-const byte OFFSET_STRUCT_TIME_OF_DAY_HOURS = 3
-const byte OFFSET_STRUCT_TIME_OF_DAY_MIN = 2
-const byte OFFSET_STRUCT_TIME_OF_DAY_SEC = 1
-const byte OFFSET_STRUCT_TIME_OF_DAY_TENTHS = 0
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
-const word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
-const word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
-const byte SIZEOF_WORD = 2
+constant byte BINARY = 2
+constant struct MOS6526_CIA* const CIA1 = (struct MOS6526_CIA*)$dc00
+constant byte* const COLORRAM = (byte*)$d800
+constant byte* const CONIO_SCREEN_COLORS = COLORRAM
+constant byte* const CONIO_SCREEN_TEXT = DEFAULT_SCREEN
+constant const byte CONIO_TEXTCOLOR_DEFAULT = LIGHT_BLUE
+constant byte DECIMAL = $a
+constant byte* const DEFAULT_SCREEN = (byte*)$400
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant byte HEXADECIMAL = $10
+constant const byte LIGHT_BLUE = $e
+constant byte OCTAL = 8
+constant byte OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
+constant byte OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_10THS = 8
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS = $b
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_MIN = $a
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_SEC = 9
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN = 0
+constant byte OFFSET_STRUCT_TIME_OF_DAY_HOURS = 3
+constant byte OFFSET_STRUCT_TIME_OF_DAY_MIN = 2
+constant byte OFFSET_STRUCT_TIME_OF_DAY_SEC = 1
+constant byte OFFSET_STRUCT_TIME_OF_DAY_TENTHS = 0
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_BINARY_VALUES[]  = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant word* RADIX_HEXADECIMAL_VALUES[]  = { $1000, $100, $10 }
+constant word* RADIX_OCTAL_VALUES[]  = { $8000, $1000, $200, $40, 8 }
+constant byte SIZEOF_WORD = 2
 struct TIME_OF_DAY TOD_ZERO loadstore = { TENTHS: 0, SEC: 0, MIN: 0, HOURS: 0 }
 void __start()
 void conio_c64_init()
 bool~ conio_c64_init::$0
 bool~ conio_c64_init::$1
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*)$d6
 byte conio_c64_init::line
 byte conio_c64_init::line#0
 byte conio_c64_init::line#1
@@ -1223,23 +1224,23 @@ byte cputc::c#2
 byte cputc::c#3
 byte cputc::c#4
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte~ cputs::$0
 bool~ cputs::$2
 byte cputs::c
 byte cputs::c#0
 byte cputs::c#1
 byte cputs::c#2
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0
-to_nomodify byte* cputs::s#1
-to_nomodify byte* cputs::s#2
-to_nomodify byte* cputs::s#3
-to_nomodify byte* cputs::s#4
-to_nomodify byte* cputs::s#5
-to_nomodify byte* cputs::s#6
-to_nomodify byte* cputs::s#7
-to_nomodify byte* cputs::s#8
+const byte* cputs::s
+const byte* cputs::s#0
+const byte* cputs::s#1
+const byte* cputs::s#2
+const byte* cputs::s#3
+const byte* cputs::s#4
+const byte* cputs::s#5
+const byte* cputs::s#6
+const byte* cputs::s#7
+const byte* cputs::s#8
 void cscroll()
 bool~ cscroll::$0
 bool~ cscroll::$1
@@ -1298,8 +1299,8 @@ word main::i#6
 word main::i#7
 word main::i#8
 word main::i#9
-const byte* main::s[7]  = "time: "
-const byte* main::s1[5]  = "qwe "
+constant byte* main::s[7]  = "time: "
+constant byte* main::s1[5]  = "qwe "
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 byte*~ memcpy::$0
 bool~ memcpy::$1
@@ -1721,7 +1722,7 @@ byte* strupr::str#2
 byte* strupr::str#3
 byte* strupr::str#4
 byte* strupr::str#5
-const byte* tod_buffer[]  = "00:00:00:00"
+constant byte* tod_buffer[]  = "00:00:00:00"
 void tod_init(byte tod_init::tod_TENTHS , byte tod_init::tod_SEC , byte tod_init::tod_MIN , byte tod_init::tod_HOURS)
 struct TIME_OF_DAY tod_init::tod
 byte tod_init::tod_HOURS
@@ -2690,38 +2691,6 @@ Simplifying expression containing zero printf_string::len#0 in [299] printf_stri
 Simplifying expression containing zero tod_buffer in [333] tod_buffer[0] = tod_str::$1
 Simplifying expression containing zero (byte*)&TOD_ZERO in [357] tod_init::tod_TENTHS#0 = *((byte*)&TOD_ZERO+OFFSET_STRUCT_TIME_OF_DAY_TENTHS)
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused variable memcpy::return#2 and assignment [109] memcpy::return#2 = memcpy::destination#2
-Eliminating unused variable memcpy::return#3 and assignment [111] memcpy::return#3 = memcpy::destination#2
-Eliminating unused variable memset::return#2 and assignment [113] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [115] memset::return#3 = memset::str#3
-Eliminating unused variable tod_read::return#0 and assignment [207] tod_read::return#0 = struct-unwound {tod_read::return_TENTHS#0, tod_read::return_SEC#0, tod_read::return_MIN#0, tod_read::return_HOURS#0}
-Eliminating unused variable tod_read::return#1 and assignment [208] tod_read::return#1 = struct-unwound {tod_read::return_TENTHS#0, tod_read::return_SEC#0, tod_read::return_MIN#0, tod_read::return_HOURS#0}
-Eliminating unused constant strupr::return#2
-Eliminating unused constant BINARY
-Eliminating unused constant OCTAL
-Eliminating unused constant HEXADECIMAL
-Eliminating unused constant utoa::max_digits#0
-Eliminating unused constant utoa::digit_values#0
-Eliminating unused constant utoa::radix#0
-Eliminating unused constant cputs::c#0
-Eliminating unused constant printf_number_buffer::format_min_length#0
-Eliminating unused constant printf_number_buffer::format_sign_always#0
-Eliminating unused constant printf_number_buffer::format_upper_case#0
-Eliminating unused constant printf_number_buffer::format_radix#0
-Eliminating unused constant printf_number_buffer::$25
-Eliminating unused constant printf_string::format_min_length#0
-Eliminating unused constant printf_string::$13
-Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
-Eliminating unused constant OFFSET_STRUCT_TIME_OF_DAY_TENTHS
-Eliminating unused constant conio_scroll_enable
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant printf_uint::format_min_length#0
-Eliminating unused constant printf_uint::format_sign_always#0
-Eliminating unused constant printf_uint::format_upper_case#0
-Eliminating unused constant printf_uint::format_radix#0
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant DECIMAL
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable toupper::$0 from unused block toupper
 Eliminating variable toupper::$1 from unused block toupper
 Eliminating variable toupper::return#0 from unused block toupper::@1
@@ -2808,6 +2777,51 @@ Removing unused block printf_string::@7
 Removing PHI-reference to removed block (printf_string::@4) in block printf_string::@1
 Removing unused block printf_string::@4
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable memcpy::return#2 and assignment [81] memcpy::return#2 = memcpy::destination#2
+Eliminating unused variable memcpy::return#3 and assignment [83] memcpy::return#3 = memcpy::destination#2
+Eliminating unused variable memset::return#2 and assignment [85] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [87] memset::return#3 = memset::str#3
+Eliminating unused variable tod_read::return#0 and assignment [162] tod_read::return#0 = struct-unwound {tod_read::return_TENTHS#0, tod_read::return_SEC#0, tod_read::return_MIN#0, tod_read::return_HOURS#0}
+Eliminating unused variable tod_read::return#1 and assignment [163] tod_read::return#1 = struct-unwound {tod_read::return_TENTHS#0, tod_read::return_SEC#0, tod_read::return_MIN#0, tod_read::return_HOURS#0}
+Eliminating unused constant BINARY
+Eliminating unused constant OCTAL
+Eliminating unused constant HEXADECIMAL
+Eliminating unused constant utoa::max_digits#0
+Eliminating unused constant utoa::digit_values#0
+Eliminating unused constant utoa::max_digits#2
+Eliminating unused constant utoa::digit_values#2
+Eliminating unused constant utoa::max_digits#3
+Eliminating unused constant utoa::digit_values#3
+Eliminating unused constant utoa::max_digits#4
+Eliminating unused constant utoa::digit_values#4
+Eliminating unused constant utoa::radix#0
+Eliminating unused constant gotoxy::x#1
+Eliminating unused constant gotoxy::y#1
+Eliminating unused constant cputs::c#0
+Eliminating unused constant printf_uint::$1
+Eliminating unused constant printf_number_buffer::padding#2
+Eliminating unused constant printf_number_buffer::format_min_length#0
+Eliminating unused constant printf_number_buffer::format_sign_always#0
+Eliminating unused constant printf_number_buffer::format_upper_case#0
+Eliminating unused constant printf_number_buffer::format_radix#0
+Eliminating unused constant printf_number_buffer::$25
+Eliminating unused constant printf_string::padding#2
+Eliminating unused constant printf_string::format_min_length#0
+Eliminating unused constant printf_string::$13
+Eliminating unused constant OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN
+Eliminating unused constant OFFSET_STRUCT_TIME_OF_DAY_TENTHS
+Eliminating unused constant conio_scroll_enable
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant RADIX_BINARY_VALUES
+Eliminating unused constant RADIX_OCTAL_VALUES
+Eliminating unused constant RADIX_HEXADECIMAL_VALUES
+Eliminating unused constant printf_uint::format_min_length#0
+Eliminating unused constant printf_uint::format_sign_always#0
+Eliminating unused constant printf_uint::format_upper_case#0
+Eliminating unused constant printf_uint::format_radix#0
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant DECIMAL
+Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) 0 in utoa::$12 = 0 != utoa::started#2
 Adding number conversion cast (unumber) $19+1 in if(gotoxy::y#6<$19+1) goto gotoxy::@1
 Adding number conversion cast (unumber) 1 in if(gotoxy::y#6<(unumber)$19+1) goto gotoxy::@1
@@ -2907,29 +2921,6 @@ Simplifying constant evaluating to zero (byte)printf_number_buffer::padding#0 in
 Simplifying constant evaluating to zero (byte)printf_string::padding#0 in 
 Simplifying constant evaluating to zero (byte)printf_string::padding#0 in 
 Successful SSA optimization PassNSimplifyConstantZero
-Eliminating unused constant utoa::max_digits#2
-Eliminating unused constant utoa::digit_values#2
-Eliminating unused constant utoa::max_digits#3
-Eliminating unused constant utoa::digit_values#3
-Eliminating unused constant utoa::max_digits#4
-Eliminating unused constant utoa::digit_values#4
-Eliminating unused constant gotoxy::x#1
-Eliminating unused constant gotoxy::y#1
-Eliminating unused constant printf_uint::$1
-Eliminating unused constant printf_number_buffer::padding#0
-Eliminating unused constant printf_number_buffer::padding#2
-Eliminating unused constant printf_number_buffer::format_justify_left#0
-Eliminating unused constant printf_number_buffer::format_zero_padding#0
-Eliminating unused constant printf_string::padding#0
-Eliminating unused constant printf_string::padding#2
-Eliminating unused constant printf_string::format_justify_left#0
-Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused constant RADIX_BINARY_VALUES
-Eliminating unused constant RADIX_OCTAL_VALUES
-Eliminating unused constant RADIX_HEXADECIMAL_VALUES
-Eliminating unused constant printf_uint::format_justify_left#0
-Eliminating unused constant printf_uint::format_zero_padding#0
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable printf_padding::length#6 from unused block printf_padding
 Eliminating variable printf_padding::pad#7 from unused block printf_padding
 Eliminating variable printf_padding::i#2 from unused block printf_padding::@1
@@ -2958,6 +2949,15 @@ Removing unused block printf_number_buffer::@25
 Removing unused block printf_number_buffer::@26
 Removing unused block printf_string::@12
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant printf_number_buffer::padding#0
+Eliminating unused constant printf_number_buffer::format_justify_left#0
+Eliminating unused constant printf_number_buffer::format_zero_padding#0
+Eliminating unused constant printf_string::padding#0
+Eliminating unused constant printf_string::format_justify_left#0
+Successful SSA optimization PassNEliminateUnusedVars
+Eliminating unused constant printf_uint::format_justify_left#0
+Eliminating unused constant printf_uint::format_zero_padding#0
+Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Inlining Noop Cast [1] memcpy::src#0 = (byte*)memcpy::source#2 keeping memcpy::source#2
@@ -3067,10 +3067,10 @@ Successful SSA optimization Pass2IdenticalPhiElimination
 if() condition always false - eliminating [9] if($28<=0) goto memset::@1
 if() condition always true - replacing block destination [44] if(0<$28) goto gotoxy::@2
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant SIZEOF_WORD
-Successful SSA optimization PassNEliminateUnusedVars
 Removing unused block gotoxy::@4
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant SIZEOF_WORD
+Successful SSA optimization PassNEliminateUnusedVars
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Finalized unsigned number type (byte) 2
@@ -3456,7 +3456,7 @@ tod_str::@return: scope:[tod_str]  from tod_str
   [103] return 
   to:@return
 
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 cputs: scope:[cputs]  from main::@4 main::@8 printf_number_buffer::@2 printf_string::@1
   [104] cputs::s#6 = phi( main::@4/main::s1, main::@8/main::s, printf_number_buffer::@2/printf_number_buffer::buffer_digits#0, printf_string::@1/tod_buffer )
   to:cputs::@1
@@ -3714,13 +3714,13 @@ byte cputc::c#0 2.0000002E7
 byte cputc::c#2 20002.0
 byte cputc::c#3 1.05005002E8
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 1.0000001E7
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 5000000.5
-to_nomodify byte* cputs::s#5 1.5050002E7
-to_nomodify byte* cputs::s#6 100001.0
+const byte* cputs::s
+const byte* cputs::s#0 5000000.5
+const byte* cputs::s#5 1.5050002E7
+const byte* cputs::s#6 100001.0
 void cscroll()
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte*~ gotoxy::$5 2002.0
@@ -5027,7 +5027,7 @@ tod_str: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(4) s)
+// cputs(const byte* zp(4) s)
 cputs: {
     .label s = 4
     // [105] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -5855,31 +5855,31 @@ Removing instruction lda.z digit_value+1
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-const nomodify struct MOS6526_CIA* CIA1 = (struct MOS6526_CIA*) 56320
-const nomodify byte* COLORRAM = (byte*) 55296
-const nomodify byte* DEFAULT_SCREEN = (byte*) 1024
-const byte* DIGITS[]  = "0123456789abcdef"z
-const nomodify byte LIGHT_BLUE = $e
-const byte OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
-const byte OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_10THS = 8
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS = $b
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_MIN = $a
-const byte OFFSET_STRUCT_MOS6526_CIA_TOD_SEC = 9
-const byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
-const byte OFFSET_STRUCT_TIME_OF_DAY_HOURS = 3
-const byte OFFSET_STRUCT_TIME_OF_DAY_MIN = 2
-const byte OFFSET_STRUCT_TIME_OF_DAY_SEC = 1
-const byte RADIX::BINARY = 2
-const byte RADIX::DECIMAL = $a
-const byte RADIX::HEXADECIMAL = $10
-const byte RADIX::OCTAL = 8
-const word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
-const byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
+constant struct MOS6526_CIA* const CIA1 = (struct MOS6526_CIA*) 56320
+constant byte* const COLORRAM = (byte*) 55296
+constant byte* const DEFAULT_SCREEN = (byte*) 1024
+constant byte* DIGITS[]  = "0123456789abcdef"z
+constant const byte LIGHT_BLUE = $e
+constant byte OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
+constant byte OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_10THS = 8
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS = $b
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_MIN = $a
+constant byte OFFSET_STRUCT_MOS6526_CIA_TOD_SEC = 9
+constant byte OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+constant byte OFFSET_STRUCT_TIME_OF_DAY_HOURS = 3
+constant byte OFFSET_STRUCT_TIME_OF_DAY_MIN = 2
+constant byte OFFSET_STRUCT_TIME_OF_DAY_SEC = 1
+constant byte RADIX::BINARY = 2
+constant byte RADIX::DECIMAL = $a
+constant byte RADIX::HEXADECIMAL = $10
+constant byte RADIX::OCTAL = 8
+constant word* RADIX_DECIMAL_VALUES[]  = { $2710, $3e8, $64, $a }
+constant byte SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
 struct TIME_OF_DAY TOD_ZERO loadstore mem[4] = { TENTHS: 0, SEC: 0, MIN: 0, HOURS: 0 }
 void __start()
 void conio_c64_init()
-const nomodify byte* conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
+constant byte* const conio_c64_init::BASIC_CURSOR_LINE = (byte*) 214
 byte conio_c64_init::line
 byte conio_c64_init::line#0 reg byte x 11.0
 byte conio_c64_init::line#2 reg byte x 22.0
@@ -5893,13 +5893,13 @@ byte cputc::c#0 reg byte a 2.0000002E7
 byte cputc::c#2 reg byte a 20002.0
 byte cputc::c#3 reg byte a 1.05005002E8
 void cputln()
-void cputs(to_nomodify byte* cputs::s)
+void cputs(const byte* cputs::s)
 byte cputs::c
 byte cputs::c#1 reg byte a 1.0000001E7
-to_nomodify byte* cputs::s
-to_nomodify byte* cputs::s#0 s zp[2]:4 5000000.5
-to_nomodify byte* cputs::s#5 s zp[2]:4 1.5050002E7
-to_nomodify byte* cputs::s#6 s zp[2]:4 100001.0
+const byte* cputs::s
+const byte* cputs::s#0 s zp[2]:4 5000000.5
+const byte* cputs::s#5 s zp[2]:4 1.5050002E7
+const byte* cputs::s#6 s zp[2]:4 100001.0
 void cscroll()
 void gotoxy(byte gotoxy::x , byte gotoxy::y)
 byte*~ gotoxy::$5 zp[2]:20 2002.0
@@ -5919,8 +5919,8 @@ byte~ main::$6 reg byte a 202.0
 word main::i
 word main::i#1 i zp[2]:2 202.0
 word main::i#2 i zp[2]:2 42.08333333333333
-const byte* main::s[7]  = "time: "
-const byte* main::s1[5]  = "qwe "
+constant byte* main::s[7]  = "time: "
+constant byte* main::s1[5]  = "qwe "
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 void* memcpy::destination
 void* memcpy::destination#2 destination zp[2]:6
@@ -5955,7 +5955,7 @@ struct printf_buffer_number printf_buffer loadstore mem[12] = {}
 void printf_number_buffer(byte printf_number_buffer::buffer_sign , byte* printf_number_buffer::buffer_digits , byte printf_number_buffer::format_min_length , byte printf_number_buffer::format_justify_left , byte printf_number_buffer::format_sign_always , byte printf_number_buffer::format_zero_padding , byte printf_number_buffer::format_upper_case , byte printf_number_buffer::format_radix)
 struct printf_buffer_number printf_number_buffer::buffer
 byte* printf_number_buffer::buffer_digits
-const byte* printf_number_buffer::buffer_digits#0 buffer_digits = (byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
+constant byte* printf_number_buffer::buffer_digits#0 buffer_digits = (byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
 byte printf_number_buffer::buffer_sign
 byte printf_number_buffer::buffer_sign#0 reg byte a 7001.0
 struct printf_format_number printf_number_buffer::format
@@ -5984,7 +5984,7 @@ byte printf_uint::format_upper_case
 byte printf_uint::format_zero_padding
 word printf_uint::uvalue
 word printf_uint::uvalue#0 uvalue zp[2]:2 367.33333333333337
-const byte* tod_buffer[]  = "00:00:00:00"
+constant byte* tod_buffer[]  = "00:00:00:00"
 void tod_init(byte tod_init::tod_TENTHS , byte tod_init::tod_SEC , byte tod_init::tod_MIN , byte tod_init::tod_HOURS)
 struct TIME_OF_DAY tod_init::tod
 byte tod_init::tod_HOURS
@@ -6059,7 +6059,7 @@ word utoa::digit_value
 word utoa::digit_value#0 digit_value zp[2]:23 600000.6000000001
 word* utoa::digit_values
 byte utoa::max_digits
-const byte utoa::max_digits#1 max_digits = 5
+constant byte utoa::max_digits#1 max_digits = 5
 byte utoa::radix
 byte utoa::started
 byte utoa::started#2 reg byte x 500000.5
@@ -6187,20 +6187,20 @@ Score: 160804
   // __start
 __start: {
     // __start::__init1
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     // [1] conio_cursor_x = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     // [2] conio_cursor_y = 0 -- vbuz1=vbuc1 
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     // [3] conio_line_text = DEFAULT_SCREEN -- pbuz1=pbuc1 
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
+    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
     // [4] conio_line_color = COLORRAM -- pbuz1=pbuc1 
     lda #<COLORRAM
     sta.z conio_line_color
@@ -6222,7 +6222,7 @@ __start: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // line = *BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
     // [9] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuxx=_deref_pbuc1 
     ldx BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
@@ -6432,7 +6432,7 @@ gotoxy: {
     sta.z __7
     lda #0
     sta.z __7+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     // [59] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z __7
     asl
@@ -6537,18 +6537,18 @@ tod_init: {
 tod_read: {
     .label return_HOURS = $16
     .label return_MIN = $e
-    // hours = CIA1->TOD_HOURS
+    // char hours = CIA1->TOD_HOURS
     // [74] tod_read::return_HOURS#0 = *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS) -- vbuz1=_deref_pbuc1 
     // Reading sequence is important. TOD latches on reading hours until 10ths is read.
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS
     sta.z return_HOURS
-    // mins = CIA1->TOD_MIN
+    // char mins = CIA1->TOD_MIN
     // [75] tod_read::return_MIN#0 = *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_MIN) -- vbuaa=_deref_pbuc1 
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_MIN
-    // secs = CIA1->TOD_SEC
+    // char secs = CIA1->TOD_SEC
     // [76] tod_read::return_SEC#0 = *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_SEC) -- vbuxx=_deref_pbuc1 
     ldx CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_SEC
-    // tenths = CIA1->TOD_10THS
+    // char tenths = CIA1->TOD_10THS
     // [77] tod_read::return_TENTHS#0 = *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_10THS) -- vbuyy=_deref_pbuc1 
     ldy CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_10THS
     // tod_read::@return
@@ -6669,7 +6669,7 @@ tod_str: {
 }
   // cputs
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(4) s)
+// cputs(const byte* zp(4) s)
 cputs: {
     .label s = 4
     // [105] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
@@ -6857,7 +6857,7 @@ utoa: {
     rts
     // utoa::@2
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     // [142] utoa::$10 = utoa::digit#2 << 1 -- vbuaa=vbuz1_rol_1 
     lda.z digit
     asl
@@ -7157,7 +7157,7 @@ memcpy: {
     .label src = $19
     .label source = $19
     .label destination = 6
-    // src_end = (char*)source+num
+    // char* src_end = (char*)source+num
     // [189] memcpy::src_end#0 = (byte*)memcpy::source#2 + (word)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
     clc
     lda.z source
@@ -7213,7 +7213,7 @@ memset: {
     .label dst = 6
     .label str = 6
     // memset::@1
-    // end = (char*)str + num
+    // char* end = (char*)str + num
     // [199] memset::end#0 = (byte*)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #$28
     clc

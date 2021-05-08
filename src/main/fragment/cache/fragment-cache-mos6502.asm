@@ -1,4 +1,4 @@
-//KICKC FRAGMENT CACHE fdb40b9db fdb40d86d
+//KICKC FRAGMENT CACHE 108dd16dc1 108dd18d7f
 //FRAGMENT vbuz1=vbuc1
 lda #{c1}
 sta {z1}

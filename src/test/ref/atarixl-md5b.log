@@ -199,7 +199,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte* HEX[]  = "0123456789abcdef"
+constant byte* HEX[]  = "0123456789abcdef"
 void __start()
 byte idx loadstore
 byte* line loadstore
@@ -409,10 +409,10 @@ Constant md5::b#0 = $ef
 Constant md5::c#0 = $98
 Constant md5::i#0 = 0
 Successful SSA optimization Pass2ConstantIdentification
-Eliminating unused variable md5::a#2 and assignment [58] md5::a#2 = ++ md5::a#3
-Successful SSA optimization PassNEliminateUnusedVars
 Removing unused block main::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused variable md5::a#2 and assignment [57] md5::a#2 = ++ md5::a#3
+Successful SSA optimization PassNEliminateUnusedVars
 Rewriting division to use shift [6] print::print321_$0 = print::print321_l#0 / $10
 Rewriting division to use shift [14] print::print322_$0 = print::a#2 / $10
 Rewriting division to use shift [22] print::print323_$0 = print::b#2 / $10
@@ -1288,7 +1288,7 @@ Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const byte* HEX[]  = "0123456789abcdef"
+constant byte* HEX[]  = "0123456789abcdef"
 void __start()
 byte idx loadstore zp[1]:11 5873.634920634922
 byte* line loadstore zp[2]:9 2121.4545454545455
@@ -1308,7 +1308,7 @@ byte md5::b#1 b zp[1]:7 375.375
 byte md5::b#2 b_1 zp[1]:4 263.42105263157896
 byte md5::b#8 b_1 zp[1]:4 1001.0
 byte md5::c
-const byte md5::c#0 c = $98
+constant byte md5::c#0 c = $98
 byte md5::i
 byte md5::i#1 reg byte x 500.5
 byte md5::i#2 reg byte x 375.375
@@ -1386,13 +1386,13 @@ Score: 1690
   // __start
 __start: {
     // __start::__init1
-    // line = 0x0400
+    // __ma char * line = 0x0400
     // [1] line = (byte*) 1024 -- pbuz1=pbuc1 
     lda #<$400
     sta.z line
     lda #>$400
     sta.z line+1
-    // idx = 0
+    // __ma char idx = 0
     // [2] idx = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z idx

@@ -12,6 +12,21 @@ public class SymbolTypeProcedure implements SymbolType {
    }
 
    @Override
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return this;
+   }
+
+   @Override
+   public boolean isVolatile() {
+      return false;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return false;
+   }
+
+   @Override
    public int getSizeBytes() {
       return -1;
    }
@@ -21,7 +36,7 @@ public class SymbolTypeProcedure implements SymbolType {
    }
 
    @Override
-   public String getTypeName() {
+   public String getTypeBaseName() {
       return returnType.getTypeName() + "()";
    }
 
