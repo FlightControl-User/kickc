@@ -12,6 +12,11 @@ char cx16_ram_bank(char bank) {
     return current_bank;  
 }
 
+// Get the current bank of a banked ram on the X16.
+char cx16_ram_bank_get() {
+    return VIA1->PORT_A;
+}
+
 // Configure the bank of a banked rom on the X16.
 char cx16_rom_bank(char bank) {
     char current_bank = VIA1->PORT_B;

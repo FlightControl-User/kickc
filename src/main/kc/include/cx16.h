@@ -49,6 +49,8 @@ char * const DEFAULT_SCREEN = 0x0000;
 char * const DEFAULT_SCREEN_VBANK = 0;
 
 char cx16_ram_bank(char bank);
+char cx16_ram_bank_get();
+
 char cx16_rom_bank(char bank);
 
 inline dword cx16_get_bram_base();

@@ -4,11 +4,6 @@
 //
 // Currently CX16/C64/PLUS4/VIC20 platforms are supported
 
-#if defined(__CX16__)
-#include "cx16-conio.h"
-#endif
-
-
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 void clrscr(void);
 

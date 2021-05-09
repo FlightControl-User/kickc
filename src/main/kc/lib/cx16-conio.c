@@ -29,15 +29,33 @@
 
 #include <string.h>
 
+#define CONIO_TEXTCOLOR_DEFAULT WHITE; // The default text color
+#define CONIO_BACKCOLOR_DEFAULT BLUE; // The default back color
+
+struct CX16_CONIO {
+    byte conio_screen_layer;
+    char* conio_screen_text; // Base pointer to the tile map base of the conio screen.
+    char conio_screen_bank; // Default screen of the CX16 emulator uses memory bank 0 for text.
+    
+    byte conio_screen_width; // Variable holding the screen width;
+    byte conio_screen_height; // Variable holding the screen height; 
+    word conio_map_width; // Variable holding the map width;
+    word conio_map_height; // Variable holding the map height;
+    byte conio_rowshift;
+    word conio_rowskip;
+    unsigned byte conio_display_cursor; // Is a cursor whown when waiting for input (0: no, other: yes)
+
+};
+
 // The current cursor x-position
-__mem volatile unsigned byte conio_cursor_x[2] = {0,0};
+unsigned byte conio_cursor_x[2] = {0,0};
 // The current cursor y-position
-__mem volatile unsigned byte conio_cursor_y[2] = {0,0};
+unsigned byte conio_cursor_y[2] = {0,0};
 // The current text cursor line start
-__mem volatile unsigned word conio_line_text[2] = {0x0000,0x0000};
+unsigned word conio_line_text[2] = {0x0000,0x0000};
 // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
 // If disabled the cursor just moves back to (0,0) instead
-__mem volatile unsigned byte conio_scroll_enable[2] = {1,1};
+unsigned byte conio_scroll_enable[2] = {1,1};
 
 
 __mem volatile struct CX16_CONIO cx16_conio;
