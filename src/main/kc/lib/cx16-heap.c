@@ -10,7 +10,7 @@
  */
 struct HEAP_HEADER {
 	heap_header_address data;
-	heap_size size;
+	heap_header_size size;
 	heap_header_address next;
 	heap_header_address prev;
 };
@@ -18,80 +18,73 @@ struct HEAP_HEADER {
 struct HEAP_HEADER heap_header;
 typedef struct HEAP_HEADER* heap_header_ptr;
 
-heap_segment heap_segments[10];
+heap_segment_type heap_segments[10];
+
 
 /**
-* Unpack bank
-*/
-heap_bank heap_unpack_bank(heap_header_address address) {
-	// return (heap_bank)((address & 0xFC00) >> 10);
-	return (heap_bank)(>address) >> 2;
-}
-
-/**
-* Pack bank
-*/
-heap_header_address heap_pack_bank(heap_header_address address, heap_bank bank) {
-	return (address & ~0xFC00) | (heap_header_address)bank << 10;
-}
-
-/**
-* Get pointer
+* Get header pointer and bank in bram.
 */
 heap_header_ptr heap_header_get(heap_header_address address) {
-	// printf("heap_header_get address:%p\n",address);
-	unsigned char bank = heap_unpack_bank(address);
-	cx16_ram_bank(bank);
+
 	/* bank */
-	// ...
+	cx16_ram_bank((heap_bank)(>address) >> 2);
+	// unsigned char bank = (heap_bank)(>address) >> 2;
 	// printf("heap_header_get bank:%p\n",bank);
+
 	heap_header_address heap_address = address;
 	heap_address &= 0x03FF;
 	heap_address = heap_address << 3;
-	heap_header_ptr ptr = (heap_header_ptr)(heap_address+0xA000);
-	return ptr;
+	return (heap_header_ptr)(heap_address+0xA000);
 }
 
 /**
 * Get data header pointer with offset
 */
 heap_header_ptr heap_header_offset_get(heap_header_address address, unsigned int offset) {
-	unsigned char bank = heap_unpack_bank(address);
+
 	/* bank */
-	// ...
+	cx16_ram_bank((heap_bank)(>address) >> 2);
+	// unsigned char bank = (heap_bank)(>address) >> 2;
+	// printf("heap_header_get bank:%p\n",bank);
+
 	heap_header_address heap_address = address;
 	heap_address &= 0x03FF;
 	heap_address = heap_address << 3;
-	cx16_ram_bank(bank);
-	heap_header_ptr ptr = (heap_header_ptr)(heap_address);
-	return ptr;
+	return (heap_header_ptr)(heap_address);
 }
 
 /**
-* Get data header pointer
+* Get data header pointer and bank or prepare vera registers.
 */
 heap_ptr heap_data_get(heap_header_address address) {
-	/* bank */
-	// ...
-	heap_header_address data_address = heap_header_get(address)->data;
-	heap_bank bank = heap_unpack_bank(data_address);
-	//printf("data address: $%04p, bank: $%02p\n", data_address, bank);
-	data_address &= 0x03FF;
-	data_address = data_address << 3;
-	cx16_ram_bank(bank);
-	heap_ptr ptr = (heap_ptr)(data_address+0xA000);
-	return ptr;
+
+	heap_header_address header_data = heap_header_get(address)->data;
+	heap_header_info header_info = heap_header_get(address)->size;
+
+	// Data blocks in bram or in vram are handled differently.
+	// We only need to bank if the data is in bram, otherwise the programmer will handle it.
+	if((>header_info & heap_type_mask) == heap_type_bram) {
+		cx16_ram_bank((heap_bank)(>header_data) >> 2);
+		// unsigned char bank = (heap_bank)(>header_data) >> 2;
+		// printf("heap_header_get bank:%p\n",bank);
+		header_data &= 0x03FF;
+		header_data = header_data << 3;
+		heap_ptr ptr = (heap_ptr)(header_data+0xA000);
+		return ptr;
+	} else {
+		// set registers of vera...
+		return header_data;
+	}
 }
 
 
 /**
 * Get size
 */
-heap_size heap_header_size_get(heap_header_address address) {
-	/* bank */
-	// ...
+heap_header_size heap_header_size_get(heap_header_address address) {
 	char oldbank = cx16_ram_bank_get();
-	heap_size size = heap_header_get(address)->size;
+	heap_header_info header_info = heap_header_get(address)->size; 
+	heap_header_size size = header_info & heap_size_mask;
 	cx16_ram_bank(oldbank);
 	size = size << 3;
 	return size;
@@ -193,39 +186,41 @@ void heap_print(char prefix, heap_header_address list) {
 /**
  * Returns total allocation size, aligned to 8 bytes;
  */
-inline heap_size heap_alloc_size(heap_size size) {
+inline heap_header_size heap_alloc_size(heap_header_size size) {
 	return ((size - 1) >> 3) + 1;
 }
 
 
 
-heap_header_address heap_header_add(heap_segment_ptr s, heap_size size) {
+heap_header_address heap_header_add(heap_segment s, heap_header_size size) {
 
-	// Missing ASM fragment Fragment not found _deref_pwuc1=_deref_pwuc1_minus_vwuz1. Attempted variations _deref_pwuc1=_deref_pwuc1_minus_vwuz1
-	s->heapTop -= size;
-	// bram_heap_ptr heapTop = s->heapTop;
-	// heapTop -= size;
-	// s->heapTop = heapTop;
-	heap_header_address header = s->headerTop;
-	// printf("headerTop: $%p\n", (word)(s->headerTop));
-	// printf("heaptop: $%x\n", (word)(s->heapTop));
-	// heap_header_get(header)->data = s->heapTop;
+	s->HeapPosition -= size;
+
+	heap_header_address header = s->HeaderPosition;
+	// printf("HeaderPosition: $%p\n", (word)(s->HeaderPosition));
+	// printf("heaptop: $%x\n", (word)(s->HeapPosition));
+	// heap_header_get(header)->data = s->HeapPosition;
 	// printf("header: $%p\n", header);
-	heap_header_get(header)->data = s->heapTop;
+
+	heap_header_get(header)->data = s->HeapPosition;
 	// printf("data: $%p\n", header->data);
-	heap_header_get(header)->size = size;
+
+	heap_header_info header_info = size | s->HeapType; // We add the heaptype to validate at each header block move the type of heap we are dealing with.
+	heap_header_get(header)->size = header_info;
+
 	// Missing ASM fragment Fragment not found _deref_pwuc1=_deref_pwuc1_plus_1. Attempted variations _deref_pwuc1=_deref_pwuc1_plus_1
-	// s->headerTop += 1; // add 8 aligned bytes
-	heap_header_address headerTop = s->headerTop;
-	headerTop += 1; 
-	s->headerTop = headerTop; // add 8 aligned bytes 
+	// s->HeaderPosition += 1; // add 8 aligned bytes
+	heap_header_address HeaderPosition = s->HeaderPosition;
+	HeaderPosition += 1; 
+	s->HeaderPosition = HeaderPosition; // add 8 aligned bytes 
+
 	return header;
 }
 
 /**
  * Splits the header on two, returns the pointer to the smaller sub-header.
  */
-heap_header_address heap_header_split(heap_segment_ptr s, heap_header_address header, heap_size size) {
+heap_header_address heap_header_split(heap_segment s, heap_header_address header, heap_header_size size) {
 
 	heap_header_address freeBlock = 0;
 
@@ -248,11 +243,11 @@ heap_header_address heap_header_split(heap_segment_ptr s, heap_header_address he
 /**
  * Whether this header can be split.
  */
-heap_size heap_header_can_split(heap_header_address header, heap_size size) {
+heap_header_size heap_header_can_split(heap_header_address header, heap_header_size size) {
 	// error: Unknown fragment for statement [859] heap_header_can_split::$5 = ((word*)heap_header_can_split::$4)[OFFSET_STRUCT_BLOCK_SIZE] - heap_header_can_split::size#0
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_minus_vwuz3
-	// return (heap_size)(heap_header_get(header)->size - size) > 0;
-	heap_size ret = ((heap_header_ptr)heap_header_get(header))->size;
+	// return (heap_header_size)(heap_header_get(header)->size - size) > 0;
+	heap_header_size ret = ((heap_header_ptr)heap_header_get(header))->size;
 	ret -= size;
 	return ret;
 }
@@ -260,7 +255,7 @@ heap_size heap_header_can_split(heap_header_address header, heap_size size) {
 /**
  * Allocates a header from the list, splitting if needed.
  */
-heap_header_address heap_header_list_allocate(heap_segment_ptr s, heap_header_address header, heap_size size) {
+heap_header_address heap_header_list_allocate(heap_segment s, heap_header_address header, heap_header_size size) {
 	// Split the larger header, reusing the free part.
 	if (heap_header_can_split(header, size)) {
 		header = heap_header_split(s, header, size);
@@ -280,7 +275,7 @@ heap_header_address heap_header_list_allocate(heap_segment_ptr s, heap_header_ad
 /**
  * First-fit algorithm.
  */
-heap_header_address heap_header_find_free(heap_segment_ptr s, heap_size size) {
+heap_header_address heap_header_find_free(heap_segment s, heap_header_size size) {
 
 	if (s->freeList == 0xffff) {
 		return 0xffff;
@@ -291,7 +286,7 @@ heap_header_address heap_header_find_free(heap_segment_ptr s, heap_size size) {
 
 	do {
 		// O(n) search.
-		heap_size block_size = heap_header_get(header)->size;
+		heap_header_size block_size = heap_header_get(header)->size;
 		if (block_size < size) {
 			header = heap_header_get(header)->next;
 			continue;
@@ -312,7 +307,7 @@ heap_header_address heap_header_find_free(heap_segment_ptr s, heap_size size) {
  * Coalesces two adjacent blocks to the left.
  * The free header remains free, and the header to the left becomes unused.
  */
-heap_header_address heap_header_coalesce_left(heap_segment_ptr s, heap_header_address freeBlock, heap_header_address header) {
+heap_header_address heap_header_coalesce_left(heap_segment s, heap_header_address freeBlock, heap_header_address header) {
 
 	heap_header_address size_freeblock = heap_header_get(freeBlock)->size;
 	heap_header_address size_block = heap_header_get(header)->size;
@@ -326,7 +321,7 @@ heap_header_address heap_header_coalesce_left(heap_segment_ptr s, heap_header_ad
 	// error: Unknown fragment for statement [612] heap_header_coalesce_left::$10 = ((word*)heap_header_coalesce_left::$25)[OFFSET_STRUCT_BLOCK_SIZE] + heap_header_coalesce_left::size_freeblock#0
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_plus_vwuz300
 	// heap_header_get(header)->size = heap_header_get(header)->size + size_freeblock;
-	heap_size size = heap_header_get(header)->size;
+	heap_header_size size = heap_header_get(header)->size;
 	size += size_freeblock;
 	heap_header_get(header)->size = size;
 
@@ -337,7 +332,7 @@ heap_header_address heap_header_coalesce_left(heap_segment_ptr s, heap_header_ad
  * Coalesces two adjacent blocks to the right.
  * The free header remains free, and the header to the right becomes unused.
  */
-heap_header_address heap_header_coalesce_right(heap_segment_ptr s, heap_header_address header, heap_header_address freeBlock) {
+heap_header_address heap_header_coalesce_right(heap_segment s, heap_header_address header, heap_header_address freeBlock) {
 
 	heap_header_address size_freeblock = heap_header_get(freeBlock)->size;
 	heap_header_address size_block = heap_header_get(header)->size;
@@ -353,7 +348,7 @@ heap_header_address heap_header_coalesce_right(heap_segment_ptr s, heap_header_a
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_plus_vwuz3
 	// heap_header_get(header)->size = heap_header_get(header)->size + size_freeblock;
 
-	heap_size size = heap_header_get(header)->size;
+	heap_header_size size = heap_header_get(header)->size;
 	size += size_freeblock;
 	heap_header_get(header)->size = size;
 	heap_header_get(header)->data -= size_freeblock;
@@ -364,7 +359,7 @@ heap_header_address heap_header_coalesce_right(heap_segment_ptr s, heap_header_a
 /**
  * Whether we should merge this header to the left.
  */
-heap_header_address heap_header_can_coalesce_left(heap_segment_ptr s, heap_header_address header) {
+heap_header_address heap_header_can_coalesce_left(heap_segment s, heap_header_address header) {
 
 	// Search the freeList if there is an address equal to the header address + free Block + size in the same bank!
 	heap_header_address freeBlock = s->freeList;
@@ -374,7 +369,7 @@ heap_header_address heap_header_can_coalesce_left(heap_segment_ptr s, heap_heade
 	heap_header_address freeAnchor = s->freeList;
 
 	do {
-		heap_size size = heap_header_get(header)->size;
+		heap_header_size size = heap_header_get(header)->size;
 		heap_header_address heapAddress = heap_header_get(header)->data + size;
 		heap_header_address freeAddress = heap_header_get(freeBlock)->data;
 		if (heapAddress == freeAddress) {
@@ -389,7 +384,7 @@ heap_header_address heap_header_can_coalesce_left(heap_segment_ptr s, heap_heade
 /**
  * Whether we should merge this header to the right.
  */
-heap_header_address heap_header_can_coalesce_right(heap_segment_ptr s, heap_header_address header) {
+heap_header_address heap_header_can_coalesce_right(heap_segment s, heap_header_address header) {
 
 	// Search the freeList if there is an free header to the right in the same bank!
 	heap_header_address freeBlock = s->freeList;
@@ -401,7 +396,7 @@ heap_header_address heap_header_can_coalesce_right(heap_segment_ptr s, heap_head
 
 	do {
 		heap_header_address heapAddress = heap_header_get(header)->data;
-		heap_size size = heap_header_get(freeBlock)->size;
+		heap_header_size size = heap_header_get(freeBlock)->size;
 		heap_header_address freeAddress = heap_header_get(freeBlock)->data + size;
 		if (freeAddress == heapAddress) {
 			return freeBlock;
@@ -417,7 +412,7 @@ heap_header_address heap_header_can_coalesce_right(heap_segment_ptr s, heap_head
 /**
  * Tries to find a header that fits.
  */
-heap_header_address heap_header_find(heap_segment_ptr s, heap_size size) {
+heap_header_address heap_header_find(heap_segment s, heap_header_size size) {
 	return heap_header_find_free(s, size);
 }
 
@@ -425,24 +420,85 @@ heap_header_address heap_header_find(heap_segment_ptr s, heap_size size) {
 /**
  * defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory.
  */
-heap_segment_ptr heap_segment_bram(unsigned char segment, heap_bank bottomBank, heap_bank topBank) {
+heap_segment heap_segment_bram(
+	unsigned char segment, 
+	heap_bank HeapFloorBank, 
+	heap_bank HeapCeilBank
+	) {
 
-	heap_segment_ptr s = &heap_segments[segment];
+	heap_segment s = &heap_segments[segment];
 
 	// TODO: check bank conflicts over segments.0
 
-	s->bottomBank = bottomBank;
-	s->topBank = topBank;
+	s->HeapType = heap_type_bram;
+
+	s->HeapFloorBank = HeapFloorBank;
+	s->HeapFloorPtr = 0xA000;
+	s->HeapCeilBank = HeapCeilBank;
+	s->HeapCeilPtr = 0xC000;
+	s->HeaderFloorBank = HeapFloorBank;
+	s->HeaderFloorPtr = 0xA000;
+	s->HeaderCeilBank = HeapCeilBank;
+	s->HeaderCeilPtr = 0xC000;
 
 
-	// s->heapTop = topBank * 8192 + 8192;
-	// s->headerTop = bottomBank * 8192;
+	// s->HeapPosition = HeapCeilBank * 8192 + 8192;
+	// s->HeaderPosition = HeapFloorBank * 8192;
+
+
+	word HeapFloorPtr = (word)s->HeapFloorPtr;
 
     s->freeList = 0xffff;
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
-	s->headerTop = ((word)bottomBank << 10) | (0x0000 >> 3);
-	s->heapTop = ((word)topBank << 10) | (0x1FFF >> 3);
+	s->HeaderPosition = ((word)HeapFloorBank << 10) | (0xA000 >> 3);
+	s->HeapPosition = ((word)HeapCeilBank << 10) | (0xC000 >> 3);
+
+	return s;
+}
+
+/**
+ * defines a heap segment in cx16 vera vram banked memory.
+ */
+heap_segment heap_segment_vram(
+	unsigned char segment, 
+	heap_bank HeapFloorBank, 
+	heap_ptr HeapFloorPtr, 
+	heap_bank HeapCeilBank, 
+	heap_ptr HeapCeilPtr,
+	heap_bank HeaderBank,
+	heap_ptr HeaderFloorPtr,
+	heap_ptr HeaderCeilPtr
+	) {
+
+	heap_segment s = &heap_segments[segment];
+
+	// TODO: check bank conflicts over segments.0
+
+	s->HeapType = heap_type_vram;
+
+	// IN VERA VRAM
+	s->HeapFloorBank = HeapFloorBank;
+	s->HeapFloorPtr = HeapFloorPtr;
+	s->HeapCeilBank = HeapCeilBank;
+	s->HeapCeilPtr = HeapCeilPtr;
+
+	// IN CX16 BANKED RAM
+	s->HeaderFloorBank = HeaderBank;
+	s->HeaderFloorPtr = HeaderFloorPtr;
+	s->HeaderCeilBank = HeaderBank;
+	s->HeaderCeilPtr = HeaderCeilPtr;
+
+
+	// s->HeapPosition = HeapCeilBank * 8192 + 8192;
+	// s->HeaderPosition = HeapFloorBank * 8192;
+
+    s->freeList = 0xffff;
+	s->idleList = 0xffff;
+	s->heapList = 0xffff;
+
+	s->HeaderPosition = ((word)HeaderBank << 10) | ((word)HeaderCeilPtr >> 3); // CX16 BANKED RAM HANDLE
+	s->HeapPosition = ((word)HeapCeilBank << 12) | ((word)HeapCeilPtr >> 3); // VERA VRAM HANDLE
 
 	return s;
 }
@@ -450,7 +506,7 @@ heap_segment_ptr heap_segment_bram(unsigned char segment, heap_bank bottomBank, 
 /**
  * Allocates a header of memory of (at least) `size` bytes.
  */
-heap_handle heap_alloc(heap_segment_ptr s, heap_size size) {
+heap_handle heap_alloc(heap_segment s, heap_header_size size) {
 
 	// Adjust given size to 8 bytes boundary (shift right with 3 bits).
 	size = heap_alloc_size(size);
@@ -487,7 +543,7 @@ heap_handle heap_alloc(heap_segment_ptr s, heap_size size) {
 /**
  * Frees the previously allocated header.
  */
-void heap_free(heap_segment_ptr s, heap_handle block_handle) {
+void heap_free(heap_segment s, heap_handle block_handle) {
 
 	heap_header_address header = block_handle;
 	{
@@ -526,7 +582,7 @@ void heap_free(heap_segment_ptr s, heap_handle block_handle) {
 }
 
 
-void heap_dump(heap_segment_ptr s) {
+void heap_dump(heap_segment s) {
 	heap_print('I', s->idleList);
 	heap_print('F', s->freeList);
 	heap_print('H', s->heapList);
