@@ -1,7 +1,7 @@
 // Example program for the Commander X16
 
 
-#pragma var_model(ma_ssa_mem)
+#pragma var_model(local_ssa_mem)
 
 #include <cx16.h>
 #include <cx16-veralib.h>
