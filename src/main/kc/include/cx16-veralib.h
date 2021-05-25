@@ -7,38 +7,10 @@
 
 // --- VERA function encapsulation ---
 
-volatile word  vera_mapbase_offset[2] = {0,0};
-volatile byte  vera_mapbase_bank[2] = {0,0};
-volatile dword vera_mapbase_address[2] = {0,0};
-
-volatile word  vera_tilebase_offset[2] = {0,0};
-volatile byte  vera_tilebase_bank[2] = {0,0};
-volatile dword vera_tilebase_address[2] = {0,0};
-
-volatile byte vera_layer_rowshift[2] = {0,0};
-volatile word vera_layer_rowskip[2] = {0,0};
-
-const byte vera_layer_hflip[2] = {0,0x04};
-const byte vera_layer_vflip[2] = {0,0x08};
-
-
-byte* vera_layer_config[2] = {VERA_L0_CONFIG, VERA_L1_CONFIG};
-byte vera_layer_enable[2] = { VERA_LAYER0_ENABLE, VERA_LAYER1_ENABLE };
-
-byte* vera_layer_mapbase[2] = {VERA_L0_MAPBASE, VERA_L1_MAPBASE};
-byte* vera_layer_tilebase[2] = {VERA_L0_TILEBASE, VERA_L1_TILEBASE};
-byte* vera_layer_vscroll_l[2] = {VERA_L0_VSCROLL_L, VERA_L1_VSCROLL_L};
-byte* vera_layer_vscroll_h[2] = {VERA_L0_VSCROLL_H, VERA_L1_VSCROLL_H};
-byte* vera_layer_hscroll_l[2] = {VERA_L0_HSCROLL_L, VERA_L1_HSCROLL_L};
-byte* vera_layer_hscroll_h[2] = {VERA_L0_HSCROLL_H, VERA_L1_HSCROLL_H};
-
-byte vera_layer_textcolor[2] = {WHITE, WHITE};
-byte vera_layer_backcolor[2] = {BLUE, BLUE};
-
-byte hscale[4] = {0,128,64,32};
 
 // --- VERA addressing ---
 
+dword vera_ptr_to_address(byte bank, char* ptr);
 inline void vera_vram_bank_offset(byte bank, word offset, byte incr);
 inline void vera_vram_address0(dword bankaddr, byte incr);
 inline void vera_vram_address1(dword bankaddr, byte incr);
@@ -104,6 +76,7 @@ void vera_layer_mode_bitmap(byte layer, dword bitmap_address, word mapwidth, wor
 // --- SPRITES ---
 
 inline void vera_sprite_address(byte sprite, dword address);
+inline void vera_sprite_ptr(byte sprite, char bank, void* ptr);
 inline void vera_sprite_xy(byte sprite, word x, word y);
 inline void vera_sprite_4bpp(byte sprite);
 inline void vera_sprite_8bpp(byte sprite);
@@ -142,4 +115,3 @@ inline char vera_sprite_is_collision();
 inline void vera_sprite_collision_clear();
 
 void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num );
-void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num );

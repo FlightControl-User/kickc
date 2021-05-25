@@ -4,7 +4,38 @@
 // Author: Sven Van de Velde
 
 #include <cx16.h>
-#include <cx16-veralib.h>
+#include "cx16-veralib.h"
+
+__mem volatile word  vera_mapbase_offset[2] = {0,0};
+__mem volatile byte  vera_mapbase_bank[2] = {0,0};
+__mem volatile dword vera_mapbase_address[2] = {0,0};
+
+__mem volatile word  vera_tilebase_offset[2] = {0,0};
+__mem volatile byte  vera_tilebase_bank[2] = {0,0};
+__mem volatile dword vera_tilebase_address[2] = {0,0};
+
+__mem volatile byte vera_layer_rowshift[2] = {0,0};
+__mem volatile word vera_layer_rowskip[2] = {0,0};
+
+__mem const byte vera_layer_hflip[2] = {0,0x04};
+__mem const byte vera_layer_vflip[2] = {0,0x08};
+
+
+__mem byte* vera_layer_config[2] = {VERA_L0_CONFIG, VERA_L1_CONFIG};
+__mem byte vera_layer_enable[2] = { VERA_LAYER0_ENABLE, VERA_LAYER1_ENABLE };
+
+__mem byte* vera_layer_mapbase[2] = {VERA_L0_MAPBASE, VERA_L1_MAPBASE};
+__mem byte* vera_layer_tilebase[2] = {VERA_L0_TILEBASE, VERA_L1_TILEBASE};
+__mem byte* vera_layer_vscroll_l[2] = {VERA_L0_VSCROLL_L, VERA_L1_VSCROLL_L};
+__mem byte* vera_layer_vscroll_h[2] = {VERA_L0_VSCROLL_H, VERA_L1_VSCROLL_H};
+__mem byte* vera_layer_hscroll_l[2] = {VERA_L0_HSCROLL_L, VERA_L1_HSCROLL_L};
+__mem byte* vera_layer_hscroll_h[2] = {VERA_L0_HSCROLL_H, VERA_L1_HSCROLL_H};
+
+__mem byte vera_layer_textcolor[2] = {WHITE, WHITE};
+__mem byte vera_layer_backcolor[2] = {BLUE, BLUE};
+
+__mem byte hscale[4] = {0,128,64,32};
+
 
 // --- VERA function encapsulation ---
 
@@ -12,6 +43,20 @@
 
 
 // --- VERA addressing ---
+
+dword vera_ptr_to_address( byte bank, char* ptr ) {
+    dword r = (word)ptr;
+    r += bank?(dword)0x10000:(dword)0;
+    return r;
+}
+
+char* vera_address_to_ptr( dword address ) {
+    return (<address);
+}
+
+char vera_address_to_bank( dword address ) {
+    return <(>address);
+}
 
 inline void vera_vram_bank_offset(byte bank, word offset, byte incr) {
     // Select DATA0
@@ -507,6 +552,7 @@ word vera_layer_get_rowskip(byte layer) {
 // - color_depth: The color depth in bits per pixel (BPP), which can be 1, 2, 4 or 8.
 void vera_layer_mode_tile(byte layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, byte color_depth ) {
     // config
+
     byte config = 0x00;
     switch(color_depth) {
         case 1:
@@ -702,6 +748,16 @@ inline void vera_sprite_address(byte sprite, dword address) {
     *VERA_ADDRX_H = VERA_INC_1 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = <((<address)>>5);
     *VERA_DATA0 = ((>(<address))>>5)|((<(>address))<<3);
+}
+
+inline void vera_sprite_ptr(byte sprite, char bank, void* ptr) {
+    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = <sprite_offset;
+    *VERA_ADDRX_M = >sprite_offset;
+    *VERA_ADDRX_H = VERA_INC_1 | <(>VERA_SPRITE_ATTR);
+    *VERA_DATA0 = <((word)ptr>>5);
+    *VERA_DATA0 = ((>(word)ptr)>>5)|(bank<<4);
 }
 
 inline void vera_sprite_xy(byte sprite, word x, word y) {
@@ -974,12 +1030,12 @@ inline void vera_sprite_collision_mask(byte sprite, byte mask) {
 
 inline void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
-    memcpy_to_vram(1, sprite_offset, &sprite_attr, sizeof(sprite_attr));
+    cx16_cpy_vram_from_ram(1, sprite_offset, &sprite_attr, sizeof(sprite_attr));
 }
 
 inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE *sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
-    memget_from_vram(1, sprite_offset, sprite_attr, sizeof(struct VERA_SPRITE));
+    cx16_cpy_ram_from_vram(sprite_attr, 1, sprite_offset, sizeof(struct VERA_SPRITE));
 }
 
 inline void vera_sprites_show() {
@@ -1105,11 +1161,11 @@ void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num ) {
 
     byte* addr = ((<bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
-    cx16_ram_bank(bank); // select the bank
+    cx16_bram_set(bank); // select the bank
     for(dword i=0; i<num; i++) {
         if(addr == 0xC000) {
             bank++;
-            cx16_ram_bank(bank); // select the bank
+            cx16_bram_set(bank); // select the bank
             addr = 0xA000;
         }
         *VERA_DATA0 = *addr;

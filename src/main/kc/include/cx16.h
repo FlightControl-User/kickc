@@ -5,9 +5,10 @@
 #error "Target platform must be cx16"
 #endif
 #include <cx16-vera.h>
+#include <cx16-veralib.h>
 #include <mos6522.h>
 
-#pragma zp_reserve(0x01, 0x02, 0x80..0xA8, $fe, $ff)
+#pragma zp_reserve(0x01, 0x02, 0x80..0xA8, 0xFE, 0xFF)
 
 // The VIA#1: ROM/RAM Bank Control
 // Port A Bits 0-7 RAM bank
@@ -48,28 +49,23 @@ char * const DEFAULT_SCREEN = 0x0000;
 // VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = 0;
 
-char cx16_ram_bank(char bank);
-char cx16_ram_bank_get();
+char cx16_bram_set(char bank);
+char cx16_bram_get();
+void* cx16_bram_ptr_inc(void* sptr, unsigned int inc);
 
-char cx16_rom_bank(char bank);
+char cx16_brom_set(char bank);
+char cx16_brom_get();
 
-inline dword cx16_get_bram_base();
+inline dword cx16_bram_user();
 
-char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, dword address);
+char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, void* ptr);
 
 void vpoke(char vbank, char* vaddr, char data);
 char vpeek(char vbank, char* vaddr);
 
-void memcpy_to_vram(char vbank, void* vdest, void* src, unsigned int num );
-void memcpy_vram_address(dword vdest, byte* src, unsigned int num );
-void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_bank, void *src, char src_increment, unsigned int num );
-void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num );
-void memset_vram_address(char vbank, void* vdest, char data, unsigned long num );
-
-// Set block of memory in VRAM to a word value .
-// Sets num words  to a value to the memory block pointed to by destination in VRAM.
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vdest: The destination address in VRAM
-// - data: The value to set the vram with.
-// - num: The number of bytes to set
-void memset_vram(char vbank, void* vdest, unsigned int data, unsigned long num );
+void cx16_cpy_vram_from_ram(char dbank_vram, void* dptr_vram, void* sptr_vram, unsigned int num );
+void cx16_cpy_ram_from_vram(void* dptr, char sbank_vram, void* sptr_vram, unsigned int num );
+void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, void* sptr_bram, unsigned int num );
+void cx16_cpy_vram_from_vram_inc(byte dbank_vram, char* dptr_vram, byte dinc, byte sbank_vram, char* sptr_vram, byte sinc, unsigned int num );
+void cx16_cpy_vram_from_vram(byte dbank_vram, word dptr_vram, byte sbank_vram, word sptr_vram, unsigned int num );
+void cx16_set_vram(char dbank_vram, void* dptr_vram, unsigned int data, unsigned int num );

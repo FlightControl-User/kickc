@@ -6,25 +6,43 @@
 #include <kernal.h>
 
 // Configure the bank of a banked ram on the X16.
-char cx16_ram_bank(char bank) {
+char cx16_bram_set(char bank) {
     char current_bank = VIA1->PORT_A;
     VIA1->PORT_A = bank;
     return current_bank;  
 }
 
 // Get the current bank of a banked ram on the X16.
-char cx16_ram_bank_get() {
+char cx16_bram_get() {
     return VIA1->PORT_A;
 }
 
+// Increase acx16 banked pointer, so that the bank setting evolves with the increment. 
+void* cx16_bram_ptr_inc(void* sptr, unsigned int inc) {
+    unsigned int count = (unsigned int)sptr - 0xa000;
+    char bank = cx16_bram_get();
+    char banks = <(inc >> 13);
+    unsigned int rptr = (((unsigned int)sptr - 0xa000) + (inc & 0x1FFF));
+    char diff = <(rptr >> 13); // if the inc crosses the 0x2000 boundary, then this bit will be set.
+    cx16_bram_set(bank+banks+diff);
+    rptr = rptr & 0x1FFF + 0xA000;
+    return (void*)rptr;
+
+}
+
 // Configure the bank of a banked rom on the X16.
-char cx16_rom_bank(char bank) {
+char cx16_brom_set(char bank) {
     char current_bank = VIA1->PORT_B;
     VIA1->PORT_B = bank;  
     return current_bank;  
 }
 
-inline dword cx16_get_bram_base() {
+// Get the current bank of a banked rom on the X16.
+char cx16_brom_get() {
+    return VIA1->PORT_B;
+}
+
+inline dword cx16_bram_user() {
     return 0x02000; // cx16 bank 1 is the start, bank 0 is used by the cx16 roms.
 }
 
@@ -32,28 +50,31 @@ inline dword cx16_get_bram_base() {
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, dword address) {
+char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, void* ptr) {
     byte status = 0;
     char ch = 0;
-    byte bank = (byte)(((((word)<(>address)<<8)|>(<address))>>5)+((word)<(>address)<<3));
-    byte* addr = ((<address)&0x1FFF); // stip off the top 3 bits, which are representing the bank of the word!
-    addr += 0xA000;
+    byte bank = cx16_bram_get();
+    byte* addr = (byte*)ptr;
     
-    char current_bank = cx16_ram_bank(bank);
+    char current_bank = cx16_bram_set(bank);
 
     cbm_k_setnam(filename);
     cbm_k_setlfs(channel, device, secondary);
+
     status = cbm_k_open();
     if(status!=$FF) return status;
+
     status = cbm_k_chkin(channel);
     if(status!=$FF) return status;
+
     ch = cbm_k_chrin();
     status = cbm_k_readst();
+
     while (!status) {
         if(addr == 0xC000) {
             bank++;
             //printf(", %u", (word)bank);
-            cx16_ram_bank(bank); // select the bank
+            cx16_bram_set(bank); // select the bank
             addr = 0xA000;
         }
         *addr = ch;
@@ -64,7 +85,7 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
     status = cbm_k_close(channel);
     cbm_k_clrchn();
 
-    cx16_ram_bank(current_bank);
+    cx16_bram_set(current_bank);
     return status;
 }
 
@@ -102,127 +123,151 @@ char vpeek(char vbank, char* vaddr) {
 
 // Copy block of memory (from RAM to VRAM)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vdest: The destination address in VRAM
-// - src: The source address in RAM
+// - dbank_vram: Which 64K VRAM bank to put data into (0/1)
+// - dptr_vram: The destination pointer in VERA VRAM (0x0000 till 0xffff)
+// - sptr_vram: The source address in cx16 main RAM (cx16 banked ram can be included if bank is properly set).
 // - num: The number of bytes to copy
-void memcpy_to_vram(char vbank, void* vdest, void* src, unsigned int num ) {
+void cx16_cpy_vram_from_ram(char dbank_vram, void* dptr_vram, void* sptr_vram, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <vdest;
-    *VERA_ADDRX_M = >vdest;
-    *VERA_ADDRX_H = VERA_INC_1 | vbank;
+    *VERA_ADDRX_L = <dptr_vram;
+    *VERA_ADDRX_M = >dptr_vram;
+    *VERA_ADDRX_H = VERA_INC_1 | dbank_vram;
     // Transfer the data
-    char *end = (char*)src+num;
-    for(char *s = src; s!=end; s++)
+    char *end = (char*)sptr_vram+num;
+    for(char *s = sptr_vram; s!=end; s++)
         *VERA_DATA0 = *s;
 }
 
-// Copy block of memory (from RAM to VRAM)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vdest: dword of the destination address in VRAM
-// - src: The source address in RAM
+// Copies block of memory from VRAM to RAM
+// - dptr: The destination address in RAM
+// - sbank_vram: Which 64K VRAM bank to get data from (0/1)
+// - sptr_vram: The source address in VRAM
 // - num: The number of bytes to copy
-void memcpy_vram_address(dword vdest, byte* src, unsigned int num ) {
+void cx16_cpy_ram_from_vram(void* dptr, char sbank_vram, void* sptr_vram, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
-    *VERA_ADDRX_H |= VERA_INC_1;
-    // Transfer the data
-    for(word c=0; c<num; c++)
-        *VERA_DATA0 = *src++;
-}
-
-// Get block of memory (from VRAM to RAM)
-// Gets the values from VRAM into RAM.
-// - vbank: Which 64K VRAM bank to get data from (0/1)
-// - vsrc: The source address in VRAM
-// - dest: The destination address in RAM
-// - num: The number of bytes to copy
-void memget_from_vram(char vbank, void* vsrc, void* dest, unsigned int num ) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <vsrc;
-    *VERA_ADDRX_M = >vsrc;
-    *VERA_ADDRX_H = VERA_INC_1 | vbank;
+    *VERA_ADDRX_L = <sptr_vram;
+    *VERA_ADDRX_M = >sptr_vram;
+    *VERA_ADDRX_H = VERA_INC_1 | sbank_vram;
     // Get the data
-    char *end = (char*)dest+num;
-    for(char *s = dest; s!=end; s++)
+    char *end = (char*)dptr+num;
+    for(char *s = dptr; s!=end; s++)
         *s = *VERA_DATA0;
 }
 
+// Copy block of memory (from VRAM to VRAM)
+// Copies the values from the location pointed by src to the location pointed by dest.
+// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
+// - dbank_vram:  64K VRAM bank number to copy to (0/1).
+// - dptr_vram: pointer to the location to copy to. Note that the address is a 16 bit value!
+// - dinc: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
+// - sbank_vram:  64K VRAM bank number to copy from (0/1).
+// - sptr_vram: pointer to the location to copy from. Note that the address is a 16 bit value!
+// - sinc: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
+// - num: The number of bytes to copy
+void cx16_cpy_vram_from_vram_inc(byte dbank_vram, char* dptr_vram, byte dinc, byte sbank_vram, char* sptr_vram, byte sinc, unsigned int num ) {
 
-
-// Set block of memory to a value in VRAM.
-// Sets num bytes to a value to the memory block pointed to by destination in VRAM.
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vdest: The destination address in VRAM
-// - data: The value to set the vram with.
-// - num: The number of bytes to set
-void memset_vram_address(char vbank, void* vdest, char data, unsigned long num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <vdest;
-    *VERA_ADDRX_M = >vdest;
-    *VERA_ADDRX_H = VERA_INC_1 | vbank;
-    // Transfer the data
-    for(unsigned long i = 0; i<num; i++)
-        *VERA_DATA0 = data;
-}
+    *VERA_ADDRX_L = <sptr_vram;
+    *VERA_ADDRX_M = >sptr_vram;
+    *VERA_ADDRX_H = sinc | sbank_vram;
 
-// Set block of memory in VRAM to a word value .
-// Sets num words  to a value to the memory block pointed to by destination in VRAM.
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vdest: The destination address in VRAM
-// - data: The value to set the vram with.
-// - num: The number of bytes to set
-void memset_vram(char vbank, void* vdest, unsigned int data, unsigned long num ) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
+    // Select DATA1
+    *VERA_CTRL |= VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <vdest;
-    *VERA_ADDRX_M = >vdest;
-    *VERA_ADDRX_H = VERA_INC_1 | vbank;
+    *VERA_ADDRX_L = <dptr_vram;
+    *VERA_ADDRX_M = >dptr_vram;
+    *VERA_ADDRX_H = dinc | dbank_vram;
+
     // Transfer the data
-    for(unsigned long i = 0; i<num; i++) {
-        *VERA_DATA0 = <data;
-        *VERA_DATA0 = >data;
+    for(unsigned int i=0; i<num; i++) {
+        *VERA_DATA1 = *VERA_DATA0;
     }
 }
 
 // Copy block of memory (from VRAM to VRAM)
 // Copies the values from the location pointed by src to the location pointed by dest.
 // The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - src_bank:  64K VRAM bank number to copy from (0/1).
-// - src: pointer to the location to copy from. Note that the address is a 16 bit value!
-// - src_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - dest_bank:  64K VRAM bank number to copy to (0/1).
-// - dest: pointer to the location to copy to. Note that the address is a 16 bit value!
-// - dest_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
+// - dbank_vram:  64K VRAM bank number to copy to (0/1).
+// - dptr_vram: pointer to the location to copy to. Note that the address is a 16 bit value!
+// - sbank_vram:  64K VRAM bank number to copy from (0/1).
+// - sptr_vram: pointer to the location to copy from. Note that the address is a 16 bit value!
 // - num: The number of bytes to copy
-void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_bank, void *src, char src_increment, unsigned int num ) {
+void cx16_cpy_vram_from_vram(byte dbank_vram, word dptr_vram, byte sbank_vram, word sptr_vram, unsigned int num ) {
+
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <src;
-    *VERA_ADDRX_M = >src;
-    *VERA_ADDRX_H = src_increment | src_bank;
+    *VERA_ADDRX_L = <sptr_vram;
+    *VERA_ADDRX_M = >sptr_vram;
+    *VERA_ADDRX_H = VERA_INC_1 | sbank_vram;
 
     // Select DATA1
     *VERA_CTRL |= VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <dest;
-    *VERA_ADDRX_M = >dest;
-    *VERA_ADDRX_H = dest_increment | dest_bank;
+    *VERA_ADDRX_L = <dptr_vram;
+    *VERA_ADDRX_M = >dptr_vram;
+    *VERA_ADDRX_H = VERA_INC_1 | dbank_vram;
 
     // Transfer the data
     for(unsigned int i=0; i<num; i++) {
         *VERA_DATA1 = *VERA_DATA0;
-        }
+    }
 }
+
+// Copy block of cx16 banked ram (256 banks at A000-BFFF) to vera vram.
+// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
+// - dbank_vram:  64K VRAM bank number to copy to (0/1).
+// - dptr_vram: pointer to the location to copy to. Note that the address is a 16 bit value!
+// - sptr_bram: pointer in the 0xA000 to 0xBFFF address space. The cx16 bank must be set before this routine call.
+// - num: word of the number of bytes to copy.
+// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks, but the bank is reset after copying.
+void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, void* sptr_bram, unsigned int num ) {
+    // Select DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    // Set address
+    *VERA_ADDRX_L = <dptr_vram;
+    *VERA_ADDRX_M = >dptr_vram;
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
+
+    char bank = cx16_bram_get();
+
+    char* ptr = (char*)sptr_bram;
+    for(unsigned int i=0; i<num; i++) {
+        if(ptr == 0xC000) {
+            bank++;
+            cx16_bram_set(bank); // select the bank
+            ptr = 0xA000;
+        }
+        *VERA_DATA0 = *ptr;
+        ptr++;
+    }
+
+    cx16_bram_set(bank);
+}
+
+// Set block of memory in VRAM to a word value .
+// Sets num words  to a value to the memory block pointed to by destination in VRAM.
+// - dbank_vram: Which 64K VRAM bank to put data into (0/1)
+// - dptr_vram: The destination address in VRAM
+// - data: The unsigned int value to initialize the vram.
+// - num: The number of bytes to set.
+void cx16_set_vram(char dbank_vram, void* dptr_vram, unsigned int data, unsigned int num ) {
+    // Select DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    // Set address
+    *VERA_ADDRX_L = <dptr_vram;
+    *VERA_ADDRX_M = >dptr_vram;
+    *VERA_ADDRX_H = VERA_INC_1 | dbank_vram;
+    // Transfer the data
+    for(unsigned int i = 0; i<num; i++) {
+        *VERA_DATA0 = <data;
+        *VERA_DATA0 = >data;
+    }
+}
+

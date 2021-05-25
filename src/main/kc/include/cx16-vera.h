@@ -20,7 +20,7 @@ byte const LIGHT_BLUE = 0xe;
 byte const LIGHT_GREY = 0xf;
 
 // Location of default PETSCII character tiles in the VERA
-dword const VERA_PETSCII_TILE = 0x0F800;
+word const VERA_PETSCII_TILE = 0xF800;
 word const VERA_PETSCII_TILE_SIZE = 128*8;
 
 // To access the VRAM (which is 128kB in size) an indirection mechanism is used.
@@ -239,6 +239,8 @@ byte* const VERA_SPI_CTRL = 0x9f3f;
 // byte 0 bits 4-7: Green
 // byte 0 bits 0-3: Blue
 // byte 1 bits 0-3: Red
+const char VERA_PALETTE_BANK = 0x1;
+const char* VERA_PALETTE_PTR = 0xFA00;
 const dword VERA_PALETTE = 0x1FA00;
 
 // Sprite Attributes address in VERA VRAM $1FC00 - $1FFFF

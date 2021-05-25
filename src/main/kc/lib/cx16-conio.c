@@ -48,14 +48,14 @@ struct CX16_CONIO {
 };
 
 // The current cursor x-position
-unsigned byte conio_cursor_x[2] = {0,0};
+__mem unsigned byte conio_cursor_x[2] = {0,0};
 // The current cursor y-position
-unsigned byte conio_cursor_y[2] = {0,0};
+__mem unsigned byte conio_cursor_y[2] = {0,0};
 // The current text cursor line start
-unsigned word conio_line_text[2] = {0x0000,0x0000};
+__mem unsigned word conio_line_text[2] = {0x0000,0x0000};
 // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
 // If disabled the cursor just moves back to (0,0) instead
-unsigned byte conio_scroll_enable[2] = {1,1};
+__mem unsigned byte conio_scroll_enable[2] = {1,1};
 
 
 __mem volatile struct CX16_CONIO cx16_conio;
@@ -177,22 +177,22 @@ void screensize(unsigned byte* x, unsigned byte* y) {
 }
 
 // Return the current screen size X width.
-inline unsigned byte screensizex() {
+unsigned byte screensizex() {
     return cx16_conio.conio_screen_width;
 }
 
 // Return the current screen size Y height.
-inline unsigned byte screensizey() {
+unsigned byte screensizey() {
     return cx16_conio.conio_screen_height;
 }
 
 // Return the X position of the cursor
-inline unsigned byte wherex(void) {
+unsigned byte wherex(void) {
     return conio_cursor_x[cx16_conio.conio_screen_layer];
 }
 
 // Return the Y position of the cursor
-inline unsigned byte wherey(void) {
+unsigned byte wherey(void) {
     return conio_cursor_y[cx16_conio.conio_screen_layer];
 }
 
@@ -267,7 +267,7 @@ void insertdown(byte rows) {
     for(unsigned byte i=cy; i>0; i--) {
         unsigned int line = (conio_cursor_y[cx16_conio.conio_screen_layer] + i - 1) << cx16_conio.conio_rowshift;
         unsigned char* start = cx16_conio.conio_screen_text + line;
-        memcpy_in_vram(0, start+cx16_conio.conio_rowskip, VERA_INC_1, 0, start, VERA_INC_1, width);
+        cx16_cpy_vram_from_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
     }
     clearline();
 }
@@ -279,7 +279,7 @@ void insertup() {
     for(unsigned byte i=1; i<=cy; i++) {
         unsigned int line = (i-1) << cx16_conio.conio_rowshift;
         unsigned char* start = cx16_conio.conio_screen_text + line;
-        memcpy_in_vram(0, start, VERA_INC_1,  0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
+        cx16_cpy_vram_from_vram_inc(0, start+cx16_conio.conio_rowskip, VERA_INC_1, 0, start, VERA_INC_1,  width);
     }
     clearline();
 }
@@ -359,7 +359,7 @@ void screenlayer(unsigned byte layer) {
 // - color: a 4 bit value ( decimal between 0 and 15).
 //   This will only work when the VERA is in 16 color mode!
 //   Note that on the VERA, the transparent color has value 0.
-inline char textcolor(char color) {
+char textcolor(char color) {
     return vera_layer_set_textcolor(cx16_conio.conio_screen_layer, color);
 }
 
@@ -367,7 +367,7 @@ inline char textcolor(char color) {
 // - color: a 4 bit value ( decimal between 0 and 15).
 //   This will only work when the VERA is in 16 color mode!
 //   Note that on the VERA, the transparent color has value 0.
-inline char bgcolor(char color) {
+char bgcolor(char color) {
     return vera_layer_set_backcolor(cx16_conio.conio_screen_layer, color);
 }
 

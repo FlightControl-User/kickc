@@ -28,13 +28,13 @@ void main() {
     };
 
     word tilebase = 0x4000;
-    memcpy_to_vram(1, tilebase, tiles, 64);
+    cx16_cpy_vram_from_ram(1, tilebase, tiles, 64);
     tilebase+=64;
     for(byte t:1..255) {
         for(byte p:0..63) {
             tiles[p]+=1;
         }
-        memcpy_to_vram(1, tilebase, tiles, 64);
+        cx16_cpy_vram_from_ram(1, tilebase, tiles, 64);
         tilebase+=64;
     }
 
