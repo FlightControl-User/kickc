@@ -51,21 +51,21 @@ char * const DEFAULT_SCREEN_VBANK = 0;
 
 char cx16_bram_set(char bank);
 char cx16_bram_get();
-void* cx16_bram_ptr_inc(void* sptr, unsigned int inc);
+void* cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc);
 
 char cx16_brom_set(char bank);
 char cx16_brom_get();
 
 inline dword cx16_bram_user();
 
-char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, void* ptr);
+char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, char bank, char* ptr);
 
 void vpoke(char vbank, char* vaddr, char data);
 char vpeek(char vbank, char* vaddr);
 
 void cx16_cpy_vram_from_ram(char dbank_vram, void* dptr_vram, void* sptr_vram, unsigned int num );
 void cx16_cpy_ram_from_vram(void* dptr, char sbank_vram, void* sptr_vram, unsigned int num );
-void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, void* sptr_bram, unsigned int num );
+void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, char sbank_bram, void* sptr_bram, unsigned int num );
 void cx16_cpy_vram_from_vram_inc(byte dbank_vram, char* dptr_vram, byte dinc, byte sbank_vram, char* sptr_vram, byte sinc, unsigned int num );
 void cx16_cpy_vram_from_vram(byte dbank_vram, word dptr_vram, byte sbank_vram, word sptr_vram, unsigned int num );
 void cx16_set_vram(char dbank_vram, void* dptr_vram, unsigned int data, unsigned int num );

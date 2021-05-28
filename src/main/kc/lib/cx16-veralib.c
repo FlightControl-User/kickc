@@ -757,7 +757,7 @@ inline void vera_sprite_ptr(byte sprite, char bank, void* ptr) {
     *VERA_ADDRX_M = >sprite_offset;
     *VERA_ADDRX_H = VERA_INC_1 | <(>VERA_SPRITE_ATTR);
     *VERA_DATA0 = <((word)ptr>>5);
-    *VERA_DATA0 = ((>(word)ptr)>>5)|(bank<<4);
+    *VERA_DATA0 = ((>(word)ptr)>>5)|(bank<<3);
 }
 
 inline void vera_sprite_xy(byte sprite, word x, word y) {

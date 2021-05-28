@@ -21,7 +21,7 @@ byte const LIGHT_GREY = 0xf;
 
 // Location of default PETSCII character tiles in the VERA
 word const VERA_PETSCII_TILE = 0xF800;
-word const VERA_PETSCII_TILE_SIZE = 128*8;
+word const VERA_PETSCII_TILE_SIZE = 0x0800;
 
 // To access the VRAM (which is 128kB in size) an indirection mechanism is used.
 // First the address to be accessed needs to be set (ADDRx_L/ADDRx_M/ADDRx_H) and

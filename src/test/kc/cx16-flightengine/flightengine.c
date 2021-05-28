@@ -19,6 +19,9 @@
 
 #include "flightengine.h"
 
+// This frees up the maximum space in VERA VRAM available for graphics.
+const word VRAM_PETSCII_MAP_SIZE = 128*64*2;
+
 
 __mem volatile byte j = 0;
 __mem volatile byte a = 4;
@@ -89,6 +92,7 @@ const char FILE_PALETTES[] = "PALETTES";
 
 void sprite_cpy_vram(heap_segment segment_vram_sprite, struct Sprite *Sprite) {
     heap_ptr ptr_bram_sprite = heap_data_ptr(Sprite->BRAM_Handle);
+    heap_bank bank_bram_sprite = cx16_bram_get();
     byte SpriteCount = Sprite->SpriteCount;
     word SpriteSize = Sprite->SpriteSize;
     byte SpriteOffset = Sprite->SpriteOffset;
@@ -102,11 +106,17 @@ void sprite_cpy_vram(heap_segment segment_vram_sprite, struct Sprite *Sprite) {
         heap_bank bank_vram_sprite = heap_data_bank(handle_vram_sprite);
         heap_ptr ptr_vram_sprite = heap_data_ptr(handle_vram_sprite);
 
-        cx16_cpy_vram_from_bram(bank_vram_sprite, ptr_vram_sprite, ptr_bram_sprite, SpriteSize);
+        printf("bram->vram: bank_vram_sprite = %x, ptr_vram_sprite = %p, bank_bram_sprite = %x, ptr_bram_sprite = %p, SpriteSize = %x", bank_vram_sprite, ptr_vram_sprite, bank_bram_sprite, ptr_bram_sprite, SpriteSize);
+        while(!getin());
+        cx16_cpy_vram_from_bram(bank_vram_sprite, ptr_vram_sprite, bank_vram_sprite, ptr_bram_sprite, SpriteSize);
 
         Sprite->VRAM_Handle[s] = handle_vram_sprite;
-        ptr_bram_sprite = cx16_bram_ptr_inc(ptr_bram_sprite, SpriteSize);
+        ptr_bram_sprite = cx16_bram_ptr_inc(bank_bram_sprite, ptr_bram_sprite, SpriteSize);
+        bank_bram_sprite = cx16_bram_get();
+    // while(!getin());
     }
+    printf("\n");
+
 }
 
 // Load the sprite into bram using the new cx16 heap manager.
@@ -114,9 +124,13 @@ heap_handle sprite_load( struct Sprite *Sprite, heap_segment segment_bram_sprite
 
     heap_handle handle_bram_sprite = heap_alloc(segment_bram_sprites, Sprite->TotalSize);  // Reserve enough memory on the heap for the sprite loading.
     heap_ptr ptr_bram_sprite = heap_data_ptr(handle_bram_sprite);
-    printf("sprite handle = %x, sprite ptr = %p\n", handle_bram_sprite, ptr_bram_sprite);
+    heap_bank bank_bram_sprite = heap_data_bank(handle_bram_sprite);
+    heap_handle data_handle_bram_sprite = heap_data_handle(handle_bram_sprite);
+    printf("sprite_load: data_handle = %x, sprite bank = %x, sprite ptr = %p\n", data_handle_bram_sprite, bank_bram_sprite, ptr_bram_sprite);
+    // while(!getin());
 
-    char status = cx16_load_ram_banked(1, 8, 0, Sprite->File, ptr_bram_sprite);
+
+    char status = cx16_load_ram_banked(1, 8, 0, Sprite->File, bank_bram_sprite, ptr_bram_sprite);
     if(status!=$ff) printf("error file %s: %x\n", Sprite->File, status);
 
     Sprite->BRAM_Handle = handle_bram_sprite;
@@ -141,9 +155,9 @@ void show_memory_map() {
         struct Sprite *Sprite = SpriteDB[i];
         byte offset = Sprite->SpriteOffset;
         gotoxy(0, 30+i);
-        printf("s:%u bram:%x, vram:", i, Sprite->BRAM_Handle);
+        printf("s:%u bram:b%x/p%p, vram:", i, heap_data_bank(Sprite->BRAM_Handle), heap_data_ptr(Sprite->BRAM_Handle));
         for(byte j=0;j<Sprite->SpriteCount;j++) {
-            printf("%x ", Sprite->VRAM_Handle[j]);
+            printf("b%x/p%p ", heap_data_bank(Sprite->VRAM_Handle[j]), heap_data_word(Sprite->VRAM_Handle[j]));
         }
     }
 }
@@ -156,17 +170,13 @@ void show_sprite_config(byte sprite, byte x, byte y) {
     printf("%x %x ", SpriteAttributes.CTRL1, SpriteAttributes.CTRL2);
 }
 
-void petscii() {
-
-    // Handle the relocation of the CX16 petscii character set and map to the most upper corner in VERA VRAM.
-    // This frees up the maximum space in VERA VRAM available for graphics.
-    const word VRAM_PETSCII_MAP_SIZE = 128*64*2;
+void petscii(heap_segment segment_vram_petscii) {
     
-    // vera_heap_segment_init(HEAP_SEGMENT_VRAM_PETSCII, 0x1B000, VRAM_PETSCII_MAP_SIZE + VERA_PETSCII_TILE_SIZE);
-    heap_segment segment_vram_petscii = heap_segment_vram(HEAP_SEGMENT_VRAM_PETSCII, 1, 0xF800, VRAM_PETSCII_MAP_SIZE+VERA_PETSCII_TILE_SIZE, 1, 0xC000, 16);
-    
-    heap_handle handle_vram_petscii_map = heap_alloc(segment_vram_petscii, VRAM_PETSCII_MAP_SIZE);
+    // Tiles must be aligned to 2048 bytes, to allocate the tile map first. Note that the size parameter does the actual alignment to 2048 bytes.
     heap_handle handle_vram_petscii_tile = heap_alloc(segment_vram_petscii, VERA_PETSCII_TILE_SIZE);
+
+    // Maps must be aligned to 512 bytes, so allocate the map second.
+    heap_handle handle_vram_petscii_map = heap_alloc(segment_vram_petscii, VRAM_PETSCII_MAP_SIZE);
 
     //vera_cpy_vram_vram(VERA_PETSCII_TILE, VRAM_PETSCII_TILE, VERA_PETSCII_TILE_SIZE);
     heap_word word_vram_petscii_map = heap_data_word(handle_vram_petscii_map);
@@ -193,14 +203,17 @@ void main() {
     // We are going to use only the kernal on the X16.
     cx16_brom_set(CX16_ROM_KERNAL);
 
-    petscii();
+    // Handle the relocation of the CX16 petscii character set and map to the most upper corner in VERA VRAM.
+    
+    // vera_heap_segment_init(HEAP_SEGMENT_VRAM_PETSCII, 0x1B000, VRAM_PETSCII_MAP_SIZE + VERA_PETSCII_TILE_SIZE);
+    heap_segment segment_vram_petscii = heap_segment_vram(HEAP_SEGMENT_VRAM_PETSCII, 1, 0xF800, 1, (0xF800-VRAM_PETSCII_MAP_SIZE-VERA_PETSCII_TILE_SIZE), 1, heap_bram_ptr_min, 16);
 
-    while(!getin());
+    petscii(segment_vram_petscii);
 
     // Initialize the bram heap for sprite loading.
-    __mem heap_segment segment_bram_sprites = heap_segment_bram(HEAP_SEGMENT_BRAM_SPRITES,2,32);
+    heap_segment segment_bram_sprites = heap_segment_bram(HEAP_SEGMENT_BRAM_SPRITES,2,32);
 
-    gotoxy(0, 30);
+    gotoxy(0, 10);
 
     // Loading the graphics in main banked memory.
     for(byte i=0; i<SPRITE_TYPES;i++) {
@@ -208,19 +221,23 @@ void main() {
     }
 
     // Load the palettes in main banked memory.
-    __mem heap_segment segment_bram_palettes = heap_segment_bram(HEAP_SEGMENT_BRAM_PALETTES,63,63);
-    __mem heap_handle handle_bram_palettes = heap_alloc(segment_bram_palettes, 8192);
-    __mem heap_ptr ptr_bram_palettes = heap_data_ptr(handle_bram_palettes);
+    heap_segment segment_bram_palettes = heap_segment_bram(HEAP_SEGMENT_BRAM_PALETTES,63,63);
+    heap_handle handle_bram_palettes = heap_alloc(segment_bram_palettes, 8192);
+    heap_ptr ptr_bram_palettes = heap_data_ptr(handle_bram_palettes);
+    heap_bank bank_bram_palettes = heap_data_bank(handle_bram_palettes);
 
-    __mem byte status = cx16_load_ram_banked(1, 8, 0, FILE_PALETTES, ptr_bram_palettes);
+    byte status = cx16_load_ram_banked(1, 8, 0, FILE_PALETTES, bank_bram_palettes, ptr_bram_palettes);
     if(status!=$ff) printf("error file_palettes = %u",status);
 
     // Load the palette in VERA palette registers, but keep the first 16 colors untouched.
     // vera_cpy_bank_vram(bram_palette, VERA_PALETTE+32, (dword)32*15);
-    cx16_cpy_vram_from_bram( VERA_PALETTE_BANK, VERA_PALETTE_PTR+32, ptr_bram_palettes, 32*15 );
+    cx16_cpy_vram_from_bram( VERA_PALETTE_BANK, VERA_PALETTE_PTR+32, bank_bram_palettes, ptr_bram_palettes, 32*15 );
  
     // Allocate the segment for the sprites in vram.
-    __mem heap_segment segment_vram_sprites = heap_segment_vram(HEAP_VRAM_SPRITES, 1, 0x4000, 0x14000, 1, 0xB000, 256);
+    heap_ptr heap_vram_ceil_ptr = heap_vram_floor_ptr(segment_vram_petscii);
+    heap_bank heap_vram_ceil_bank = heap_vram_floor_bank(segment_vram_petscii);
+
+    heap_segment segment_vram_sprites = heap_segment_vram(HEAP_VRAM_SPRITES, heap_vram_ceil_bank, heap_vram_ceil_ptr, 0, 0x0000, 1, 0xA200, 0x200);
 
     // Now we activate the tile mode.
     for(byte i=0;i<SPRITE_TYPES;i++) {
@@ -256,9 +273,11 @@ void sprite_animate(byte SpriteOffset, byte SpriteType, byte Index) {
     struct Sprite *Sprite = SpriteDB[SpriteType];
     byte SpriteCount = Sprite->SpriteCount;
     Index = (Index>=SpriteCount)?Index-SpriteCount:Index;
+    gotoxy(20,5+Index);
     heap_bank bank_vram_sprite = heap_data_bank(Sprite->VRAM_Handle[Index]);
     heap_ptr ptr_vram_sprite = heap_data_ptr(Sprite->VRAM_Handle[Index]);
     vera_sprite_ptr(SpriteOffset, bank_vram_sprite, ptr_vram_sprite);
+    printf("bank_vram_sprite = %x, ptr_vram_sprite = %p", bank_vram_sprite, ptr_vram_sprite);
 }
 
 void sprite_position(byte SpriteOffset, word x, word y) {

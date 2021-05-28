@@ -11,6 +11,21 @@ const byte heap_type_bram = 0x00;
 const byte heap_type_vram = 0x80;
 const byte heap_type_mask = 0x80;
 
+const unsigned int heap_bram_bank_min = 0;
+const unsigned int heap_bram_ptr_min = 0xA000;
+const unsigned int heap_bram_bank_max = 64;
+const unsigned int heap_bram_ptr_max = 0xC000;
+const unsigned int heap_bram_ptr_mask = 0x1FFF;
+const unsigned int heap_bram_ptr_base = 0xA000;
+
+const unsigned int heap_vram_bank_min = 0;
+const unsigned int heap_vram_ptr_min = 0x0000;
+const unsigned int heap_vram_bank_max = 1;
+const unsigned int heap_vram_ptr_max = 0xF800;
+const unsigned int heap_vram_ptr_mask = 0xFFFF;
+const unsigned int heap_vram_ptr_base = 0x0000;
+
+
 const byte heap_size_mask = 0x7F;
 
 struct HEAP_SEGMENT {
@@ -65,9 +80,10 @@ heap_segment heap_segment_vram(
 	unsigned char segment, 
 	heap_bank HeapCeilBank, 
 	heap_ptr HeapCeilPtr, 
-	dword HeapSize,
-	heap_bank HeaderBank,
-	heap_ptr HeaderCeilPtr,
+	heap_bank HeapFloorBank,
+	heap_ptr HeapFloorPtr,
+	heap_bank HeaderFloorBank,
+	heap_ptr HeaderFloorPtr,
 	word HeaderSize
 	);
 
@@ -88,4 +104,15 @@ heap_bank heap_data_bank(
 	heap_handle handle
 	);
 
+heap_handle heap_data_handle(
+	heap_handle handle
+	);
+
+heap_bank heap_vram_floor_bank(
+	heap_segment segment
+	);
+
+heap_ptr heap_vram_floor_ptr(
+	heap_segment segment
+	);
 

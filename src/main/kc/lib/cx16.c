@@ -17,15 +17,26 @@ char cx16_bram_get() {
     return VIA1->PORT_A;
 }
 
-// Increase acx16 banked pointer, so that the bank setting evolves with the increment. 
-void* cx16_bram_ptr_inc(void* sptr, unsigned int inc) {
-    unsigned int count = (unsigned int)sptr - 0xa000;
-    char bank = cx16_bram_get();
-    char banks = <(inc >> 13);
-    unsigned int rptr = (((unsigned int)sptr - 0xa000) + (inc & 0x1FFF));
-    char diff = <(rptr >> 13); // if the inc crosses the 0x2000 boundary, then this bit will be set.
-    cx16_bram_set(bank+banks+diff);
-    rptr = rptr & 0x1FFF + 0xA000;
+// Increase a cx16 banked pointer, so that the bank setting evolves with the increment. 
+void* cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
+
+    char banks = (>inc) >> 5;
+
+    // printf("bank = %x, sptr = %p, inc = %x, banks = %x ", bank, sptr, inc, banks);
+    // while(!getin());
+
+    sptr -= 0xa000;
+    unsigned int rptr = ((unsigned int)sptr + (inc & 0x1FFF));
+    char diff = (>rptr) >> 5; // if the inc crosses the 0x2000 boundary, then this bit will be set.
+
+    bank = bank + banks + diff;
+    cx16_bram_set(bank);
+
+    rptr = (rptr & 0x1FFF) + 0xA000;
+
+    // printf("bank = %x, diff = %x, rptr = %x\n", bank, diff, rptr);
+    // while(!getin());
+
     return (void*)rptr;
 
 }
@@ -50,14 +61,10 @@ inline dword cx16_bram_user() {
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, void* ptr) {
+char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, char bank, char* ptr) {
     byte status = 0;
     char ch = 0;
-    byte bank = cx16_bram_get();
-    byte* addr = (byte*)ptr;
     
-    char current_bank = cx16_bram_set(bank);
-
     cbm_k_setnam(filename);
     cbm_k_setlfs(channel, device, secondary);
 
@@ -70,22 +77,23 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
     ch = cbm_k_chrin();
     status = cbm_k_readst();
 
+    byte bank_old = cx16_bram_set(bank);
     while (!status) {
-        if(addr == 0xC000) {
+        if(ptr == 0xC000) {
             bank++;
             //printf(", %u", (word)bank);
             cx16_bram_set(bank); // select the bank
-            addr = 0xA000;
+            ptr = 0xA000;
         }
-        *addr = ch;
-        addr++;
+        *ptr = ch;
+        ptr++;
         ch = cbm_k_chrin();
         status = cbm_k_readst();
     }
     status = cbm_k_close(channel);
     cbm_k_clrchn();
 
-    cx16_bram_set(current_bank);
+    cx16_bram_set(bank_old);
     return status;
 }
 
@@ -227,7 +235,7 @@ void cx16_cpy_vram_from_vram(byte dbank_vram, word dptr_vram, byte sbank_vram, w
 // - sptr_bram: pointer in the 0xA000 to 0xBFFF address space. The cx16 bank must be set before this routine call.
 // - num: word of the number of bytes to copy.
 // Note: This function can switch RAM bank during copying to copy data from multiple RAM banks, but the bank is reset after copying.
-void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, void* sptr_bram, unsigned int num ) {
+void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, char sbank_bram, void* sptr_bram, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
@@ -235,7 +243,7 @@ void cx16_cpy_vram_from_bram(char dbank_vram, void *dptr_vram, void* sptr_bram, 
     *VERA_ADDRX_M = >dptr_vram;
     *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
 
-    char bank = cx16_bram_get();
+    char bank = cx16_bram_set(sbank_bram);
 
     char* ptr = (char*)sptr_bram;
     for(unsigned int i=0; i<num; i++) {

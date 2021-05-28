@@ -1,25 +1,85 @@
 #include <stdio.h>
 #include <string.h>
 #include <cx16.h>
-#include "cx16-heap.h"
+#include <cx16-heap.h>
 #include <cx16-veralib.h>
 
 heap_segment_type heap_segments[10];
+
+/**
+ * Pack bram handle.
+ */
+heap_handle heap_handle_bram( heap_bank bank_bram, heap_ptr ptr_bram) {
+	return ((unsigned int)bank_bram << 10) | (((unsigned int)ptr_bram & heap_bram_ptr_mask) >> 3);	
+}
+
+/**
+ * Pack bram handle.
+ */
+heap_handle heap_handle_vram( heap_bank bank_vram, heap_ptr ptr_vram) {
+	return ((unsigned int)bank_vram << 13) | (((unsigned int)ptr_vram & heap_vram_ptr_mask) >> 3);	
+}
+
+/**
+ * Get vram floor bank currently defined for a segment.
+ */
+heap_bank heap_vram_floor_bank(heap_segment segment) {
+	return segment->HeapFloorBank;
+}
+
+/**
+ * Get vram floor pointer currently defined for a segment.
+ */
+heap_ptr heap_vram_floor_ptr(heap_segment segment) {
+	return segment->HeapFloorPtr;
+}
 
 
 /**
 * Get header pointer and bank in bram.
 */
-heap_header_ptr heap_header_get(heap_handle address) {
+heap_header_ptr heap_header_get(heap_handle handle) {
 
 	/* bank */
-	cx16_bram_set((heap_bank)(>address) >> 2);
-	// unsigned char bank = (heap_bank)(>address) >> 2;
+	cx16_bram_set((heap_bank)(>handle) >> 2);
+	// unsigned char bank = (heap_bank)(>handle) >> 2;
 	// printf("heap_header_get bank:%p\n",bank);
 
-	address &= 0x03FF;
-	address = address << 3;
-	return (heap_header_ptr)(address+0xA000);
+	handle &= 0x03FF;
+	handle = handle << 3;
+	return (heap_header_ptr)(handle + heap_bram_ptr_base);
+}
+
+/**
+* Get data header pointer and bank or prepare vera registers.
+*/
+heap_bank heap_data_bank(heap_handle handle) {
+
+	// printf("handle = %x\n", handle);
+	heap_handle data_handle = heap_header_get(handle)->data;
+	heap_header_info header_info = heap_header_get(handle)->size;
+
+	// Data blocks in bram or in vram are handled differently.
+	// We only need to bank if the data is in bram, otherwise the programmer will handle it.
+	//printf("heap_data_bank: header info = %x\n", header_info);
+	if((>header_info & heap_type_mask) == heap_type_bram) {
+		// return the bank of the data handle, which is expressed in bram format.
+		return (>data_handle)>>2;
+	} else {
+		// return the bank of the data handle, which is expressed in vram format.
+		// printf("return = %x\n", (>data_handle)>>5);
+		return (>data_handle)>>5;
+	}
+}
+
+/**
+* Get data handle.
+*/
+heap_handle heap_data_handle(heap_handle handle) {
+
+	// printf("handle = %x\n", handle);
+	heap_handle data_handle = heap_header_get(handle)->data;
+	return data_handle;
 }
 
 /**
@@ -38,12 +98,11 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 		// printf("heap_header_get bank:%p\n",bank);
 		data_handle &= 0x03FF;
 		data_handle = data_handle << 3;
-		return (heap_ptr)(data_handle+0xA000);
+		return (heap_ptr)(data_handle + heap_bram_ptr_base);
 	} else {
 		// set registers of vera...
-		data_handle &= 0x1FFF;
 		data_handle = data_handle << 3;
-		return (heap_ptr)(data_handle);
+		return (heap_ptr)(data_handle + heap_vram_ptr_base);
 	}
 }
 
@@ -63,36 +122,16 @@ heap_word heap_data_word(heap_handle handle) {
 		// printf("heap_header_get bank:%p\n",bank);
 		data_handle &= 0x03FF;
 		data_handle = data_handle << 3;
-		return (heap_word)(data_handle+0xA000);
+		return (heap_word)(data_handle + heap_bram_ptr_base);
 	} else {
 		// set registers of vera...
 		data_handle &= 0x1FFF;
 		data_handle = data_handle << 3;
-		return (heap_word)(data_handle);
+		return (heap_word)(data_handle + heap_vram_ptr_base);
 	}
 }
 
-/**
-* Get data header pointer and bank or prepare vera registers.
-*/
-heap_bank heap_data_bank(heap_handle handle) {
 
-	// printf("handle = %x\n", handle);
-	heap_handle data_handle = heap_header_get(handle)->data;
-	heap_header_info header_info = heap_header_get(handle)->size;
-
-	// Data blocks in bram or in vram are handled differently.
-	// We only need to bank if the data is in bram, otherwise the programmer will handle it.
-	// printf("header info = %x\n", header_info);
-	if((>header_info & heap_type_mask) == heap_type_bram) {
-		// return the bank of the data handle, which is expressed in bram format.
-		return (>data_handle)>>2;
-	} else {
-		// return the bank of the data handle, which is expressed in vram format.
-		// printf("return = %x\n", (>data_handle)>>5);
-		return (>data_handle)>>5;
-	}
-}
 
 
 /**
@@ -211,28 +250,34 @@ inline heap_header_size heap_alloc_size(heap_header_size size) {
 
 heap_handle heap_header_add(heap_segment s, heap_header_size size) {
 
+	// Decrease the current heap position handle with the size needed to be newly allocated.
 	heap_handle heap_position = s->HeapPosition;
 	heap_position -= size;
 	s->HeapPosition = heap_position;
 
+	// The current header gets the current heap position handle.
 	heap_handle header = s->HeaderPosition;
-	printf("HeaderPosition: $%p\n", (s->HeaderPosition));
-	printf("HeapPosition: $%p\n", (s->HeapPosition));
-	// heap_header_get(header)->data = s->HeapPosition;
-	// printf("header: $%p\n", header);
 
+	// printf("HeaderPosition: $%p\n", (s->HeaderPosition));
+	// printf("HeapPosition: $%p\n", (s->HeapPosition));
+
+	// The data handle of the header gets appointed with the current heap position handle.
 	heap_header_get(header)->data = s->HeapPosition;
 	//printf("data: $%p\n", header->data);
 
+	// We fill out the header info with the type of heap, and the size information of the heap data.
 	heap_header_info header_info = ((word)s->HeapType<<8); // We add the heaptype to validate at each header block move the type of heap we are dealing with.
 	header_info |= size;
 	heap_header_get(header)->size = header_info;
 
+	// We adjust to the next header position.
 	// Missing ASM fragment Fragment not found _deref_pwuc1=_deref_pwuc1_plus_1. Attempted variations _deref_pwuc1=_deref_pwuc1_plus_1
 	// s->HeaderPosition += 1; // add 8 aligned bytes
 	heap_handle HeaderPosition = s->HeaderPosition;
 	HeaderPosition += 1; 
 	s->HeaderPosition = HeaderPosition; // add 8 aligned bytes 
+
+	// TODO: out of memory check.
 
 	return header;
 }
@@ -453,26 +498,23 @@ heap_segment heap_segment_bram(
 	s->HeapType = heap_type_bram;
 
 	s->HeapFloorBank = HeapFloorBank;
-	s->HeapFloorPtr = 0xA000;
+	s->HeapFloorPtr = heap_bram_ptr_min;
 	s->HeapCeilBank = HeapCeilBank;
-	s->HeapCeilPtr = 0xC000;
+	s->HeapCeilPtr = heap_bram_ptr_max;
 	s->HeaderFloorBank = HeapFloorBank;
-	s->HeaderFloorPtr = 0xA000;
+	s->HeaderFloorPtr = heap_bram_ptr_min;
 	s->HeaderCeilBank = HeapCeilBank;
-	s->HeaderCeilPtr = 0xC000;
-
-
-	// s->HeapPosition = HeapCeilBank * 8192 + 8192;
-	// s->HeaderPosition = HeapFloorBank * 8192;
-
-
-	word HeapFloorPtr = (word)s->HeapFloorPtr;
+	s->HeaderCeilPtr = heap_bram_ptr_max;
 
     s->freeList = 0xffff;
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
-	s->HeaderPosition = ((word)HeapFloorBank << 11) | (0xA000 >> 3);
-	s->HeapPosition = ((word)HeapCeilBank << 11) | (0xC000 >> 3);
+
+	heap_ptr HeapCeilPtr = s->HeapCeilPtr;
+	heap_ptr HeaderFloorPtr = s->HeaderFloorPtr;
+
+	s->HeaderPosition =  heap_handle_bram(HeapFloorBank, HeaderFloorPtr);
+	s->HeapPosition = heap_handle_bram(HeapCeilBank, HeapCeilPtr);
 
 	return s;
 }
@@ -485,48 +527,40 @@ heap_segment heap_segment_vram(
 	unsigned char segment, 
 	heap_bank HeapCeilBank, 
 	heap_ptr HeapCeilPtr, 
-	dword HeapSize,
-	heap_bank HeaderBank,
-	heap_ptr HeaderCeilPtr,
+	heap_bank HeapFloorBank,
+	heap_ptr HeapFloorPtr,
+	heap_bank HeaderFloorBank,
+	heap_ptr HeaderFloorPtr,
 	word HeaderSize
 	) {
 
+	printf("segment:HeapFloorPtr = %p\n", HeapFloorPtr);
+	while(!getin());
+
 	heap_segment s = &heap_segments[segment];
-
-	dword HeapFloor = vera_ptr_to_address(HeapCeilBank, HeapCeilPtr);
-	HeapFloor -= HeapSize;
-
-	heap_bank HeapFloorBank = vera_address_to_bank(HeapFloor);
-	heap_ptr HeapFloorPtr = vera_address_to_ptr(HeapFloor);
-
-	// TODO: check bank conflicts over segments.
 
 	s->HeapType = heap_type_vram;
 
 	// IN VERA VRAM
-	s->HeapFloorBank = HeapFloorBank;
-	s->HeapFloorPtr = HeapFloorPtr;
 	s->HeapCeilBank = HeapCeilBank;
 	s->HeapCeilPtr = HeapCeilPtr;
+	s->HeapFloorBank = HeapFloorBank;
+	s->HeapFloorPtr = HeapFloorPtr;
 
-	heap_ptr HeaderFloorPtr = (word)HeaderCeilPtr - HeaderSize; 
+	heap_ptr HeaderCeilPtr = (word)HeaderFloorPtr + HeaderSize; 
 
 	// IN CX16 BANKED RAM
-	s->HeaderFloorBank = HeaderBank;
+	s->HeaderFloorBank = HeaderFloorBank;
 	s->HeaderFloorPtr = HeaderFloorPtr;
-	s->HeaderCeilBank = HeaderBank;
+	s->HeaderCeilBank = HeaderFloorBank;
 	s->HeaderCeilPtr = HeaderCeilPtr;
-
-
-	// s->HeapPosition = HeapCeilBank * 8192 + 8192;
-	// s->HeaderPosition = HeapFloorBank * 8192;
 
     s->freeList = 0xffff;
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
 
-	s->HeaderPosition = ((word)HeaderBank << 11) | ((word)HeaderFloorPtr >> 3); // CX16 BANKED RAM HANDLE
-	s->HeapPosition = ((word)HeapCeilBank << 13) | ((word)HeapCeilPtr >> 3); // VERA VRAM HANDLE
+	s->HeaderPosition =  heap_handle_bram(s->HeaderFloorBank, s->HeaderFloorPtr); // CX16 BANKED RAM HANDLE
+	s->HeapPosition = heap_handle_vram(s->HeapCeilBank, s->HeapCeilPtr); // VERA VRAM HANDLE
 
 	return s;
 }
@@ -545,11 +579,8 @@ heap_handle heap_alloc(heap_segment s, heap_header_size size) {
 	// Adjust given size to 8 bytes boundary (shift right with 3 bits).
 	size = heap_alloc_size(size);
 
-	// ---------------------------------------------------------
-	// 1. Search for a free header in the free-list:
-	//
 	// Traverse the blocks list, searching for a header of
-	// the appropriate size
+	// the appropriate size.
 
 	{
 		heap_handle header = heap_header_find(s, size);
@@ -558,11 +589,7 @@ heap_handle heap_alloc(heap_segment s, heap_header_size size) {
 		}
 	}
 
-	// ---------------------------------------------------------
-	// 2. If header not found in the free list, request from OS:
-
-	// No header found, request to map more memory from the OS,
-	// bumping the program break (brk).
+	// No header found, request to map more memory.
 	heap_handle header = heap_header_add(s, size);
 
 	heap_header_get(header)->next = 0;
