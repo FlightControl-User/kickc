@@ -2,7 +2,7 @@
 typedef unsigned short heap_handle;
 typedef unsigned short heap_header_size;
 typedef unsigned short heap_header_info;
-typedef unsigned char heap_bank;
+typedef byte heap_bank;
 typedef unsigned long heap_address;
 typedef void* heap_ptr;
 typedef unsigned int heap_word;
@@ -96,9 +96,6 @@ heap_ptr heap_data_ptr(
 	heap_handle handle
 	);
 
-heap_word heap_data_word(
-	heap_handle handle
-	);
 
 heap_bank heap_data_bank(
 	heap_handle handle

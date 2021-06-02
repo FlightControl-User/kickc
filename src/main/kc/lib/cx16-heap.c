@@ -51,6 +51,16 @@ heap_header_ptr heap_header_get(heap_handle handle) {
 }
 
 /**
+* Get data handle.
+*/
+heap_handle heap_data_handle(heap_handle handle) {
+
+	// printf("handle = %x\n", handle);
+	heap_handle data_handle = heap_header_get(handle)->data;
+	return data_handle;
+}
+
+/**
 * Get data header pointer and bank or prepare vera registers.
 */
 heap_bank heap_data_bank(heap_handle handle) {
@@ -67,19 +77,9 @@ heap_bank heap_data_bank(heap_handle handle) {
 		return (>data_handle)>>2;
 	} else {
 		// return the bank of the data handle, which is expressed in vram format.
-		// printf("return = %x\n", (>data_handle)>>5);
+		printf("return = %x\n", (>data_handle)>>5);
 		return (>data_handle)>>5;
 	}
-}
-
-/**
-* Get data handle.
-*/
-heap_handle heap_data_handle(heap_handle handle) {
-
-	// printf("handle = %x\n", handle);
-	heap_handle data_handle = heap_header_get(handle)->data;
-	return data_handle;
 }
 
 /**
@@ -106,30 +106,6 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 	}
 }
 
-/**
-* Get data header pointer and bank or prepare vera registers.
-*/
-heap_word heap_data_word(heap_handle handle) {
-
-	heap_handle data_handle = heap_header_get(handle)->data;
-	heap_header_info header_info = heap_header_get(handle)->size;
-
-	// Data blocks in bram or in vram are handled differently.
-	// We only need to bank if the data is in bram, otherwise the programmer will handle it.
-	if((>header_info & heap_type_mask) == heap_type_bram) {
-		cx16_bram_set((heap_bank)(>data_handle) >> 2);
-		// unsigned char bank = (heap_bank)(>header_data) >> 2;
-		// printf("heap_header_get bank:%p\n",bank);
-		data_handle &= 0x03FF;
-		data_handle = data_handle << 3;
-		return (heap_word)(data_handle + heap_bram_ptr_base);
-	} else {
-		// set registers of vera...
-		data_handle &= 0x1FFF;
-		data_handle = data_handle << 3;
-		return (heap_word)(data_handle + heap_vram_ptr_base);
-	}
-}
 
 
 
@@ -251,6 +227,7 @@ inline heap_header_size heap_alloc_size(heap_header_size size) {
 heap_handle heap_header_add(heap_segment s, heap_header_size size) {
 
 	// Decrease the current heap position handle with the size needed to be newly allocated.
+	// printf("HeapPosition: $%x\n", (s->HeapPosition));
 	heap_handle heap_position = s->HeapPosition;
 	heap_position -= size;
 	s->HeapPosition = heap_position;
@@ -259,7 +236,6 @@ heap_handle heap_header_add(heap_segment s, heap_header_size size) {
 	heap_handle header = s->HeaderPosition;
 
 	// printf("HeaderPosition: $%p\n", (s->HeaderPosition));
-	// printf("HeapPosition: $%p\n", (s->HeapPosition));
 
 	// The data handle of the header gets appointed with the current heap position handle.
 	heap_header_get(header)->data = s->HeapPosition;
@@ -499,11 +475,11 @@ heap_segment heap_segment_bram(
 
 	s->HeapFloorBank = HeapFloorBank;
 	s->HeapFloorPtr = heap_bram_ptr_min;
-	s->HeapCeilBank = HeapCeilBank;
+	s->HeapCeilBank = HeapCeilBank+1;
 	s->HeapCeilPtr = heap_bram_ptr_max;
 	s->HeaderFloorBank = HeapFloorBank;
 	s->HeaderFloorPtr = heap_bram_ptr_min;
-	s->HeaderCeilBank = HeapCeilBank;
+	s->HeaderCeilBank = HeapCeilBank+1;
 	s->HeaderCeilPtr = heap_bram_ptr_max;
 
     s->freeList = 0xffff;
@@ -514,7 +490,7 @@ heap_segment heap_segment_bram(
 	heap_ptr HeaderFloorPtr = s->HeaderFloorPtr;
 
 	s->HeaderPosition =  heap_handle_bram(HeapFloorBank, HeaderFloorPtr);
-	s->HeapPosition = heap_handle_bram(HeapCeilBank, HeapCeilPtr);
+	s->HeapPosition = heap_handle_bram(s->HeapCeilBank, s->HeapCeilPtr);
 
 	return s;
 }

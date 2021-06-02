@@ -6382,3 +6382,83 @@ sta {c1},y
 //FRAGMENT vbuyy_lt__deref_pbuc1_then_la1
 cpy {c1}
 bcc {la1}
+//FRAGMENT vbuxx_lt_vbum1_then_la1
+cpx {m1}
+bcc {la1}
+//FRAGMENT vbuz1=vbuz2_plus_1
+lda {z2}
+inc
+sta {z1}
+//FRAGMENT vbuaa=vbuz1_plus_1
+lda {z1}
+inc
+//FRAGMENT vbuxx=vbuz1_plus_1
+ldx {z1}
+inx
+//FRAGMENT vbuyy=vbuz1_plus_1
+ldy {z1}
+iny
+//FRAGMENT vbuz1=vbum2_plus_1
+lda {m2}
+inc
+sta {z1}
+//FRAGMENT vwuz1=vbuz2_rol_3
+lda {z2}
+sta {z1}
+lda #0
+sta {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT vbuaa=vbum1_plus_1
+lda {m1}
+inc
+//FRAGMENT vbuxx=vbum1_plus_1
+ldx {m1}
+inx
+//FRAGMENT vwuz1=vbuaa_rol_3
+sta {z1}
+lda #0
+sta {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT vwuz1=vbuxx_rol_3
+txa
+sta {z1}
+lda #0
+sta {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT vwuz1=vbuyy_rol_3
+tya
+sta {z1}
+lda #0
+sta {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+asl {z1}
+rol {z1}+1
+//FRAGMENT vbuxx=vbuxx_bor_vbuaa
+stx $ff
+ora $ff
+tax
+//FRAGMENT vbuyy=vbuxx_bor_vbuaa
+stx $ff
+ora $ff
+tay
+//FRAGMENT vbuyy=vbum1_plus_1
+ldy {m1}
+iny
