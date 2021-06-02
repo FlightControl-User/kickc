@@ -77,7 +77,6 @@ heap_bank heap_data_bank(heap_handle handle) {
 		return (>data_handle)>>2;
 	} else {
 		// return the bank of the data handle, which is expressed in vram format.
-		printf("return = %x\n", (>data_handle)>>5);
 		return (>data_handle)>>5;
 	}
 }
@@ -509,9 +508,6 @@ heap_segment heap_segment_vram(
 	heap_ptr HeaderFloorPtr,
 	word HeaderSize
 	) {
-
-	printf("segment:HeapFloorPtr = %p\n", HeapFloorPtr);
-	while(!getin());
 
 	heap_segment s = &heap_segments[segment];
 
