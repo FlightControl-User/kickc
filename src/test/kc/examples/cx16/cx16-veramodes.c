@@ -153,7 +153,7 @@ void tile_16_x_16_8BPP_256_color() {
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x10000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
 
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_tile(1, 0x10000, 0x1F000, 128, 64, 8, 8, 1);
     vera_display_set_scale_none();
 
@@ -230,7 +230,7 @@ void tile_16_x_16_8BPP_256_color() {
 
     while(!getin());
 
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 
@@ -314,7 +314,7 @@ void tile_8_x_8_8BPP_256_color() {
 
     while(!getin());
 
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 
@@ -865,7 +865,7 @@ void bitmap_320_x_240_1BPP() {
     // realign the moved character set to 0xf000 as the new tile base for layer 1.
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x14000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_bitmap(0, (dword)0x00000, 320, 1);
 
     vera_layer_mode_tile(1, 0x14000, 0x1F000, 128, 64, 8, 8, 1);
@@ -914,7 +914,7 @@ void bitmap_320_x_240_1BPP() {
         x++;
         if(x>319) x=0;
     };
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 void bitmap_640_x_480_1BPP() {
@@ -929,7 +929,7 @@ void bitmap_640_x_480_1BPP() {
     // realign the moved character set to 0xf000 as the new tile base for layer 1.
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x14000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_tile(1, 0x14000, 0x1F000, 128, 64, 8, 8, 1);
 
     vera_layer_mode_bitmap(0, (dword)0x00000, 640, 1);
@@ -978,7 +978,7 @@ void bitmap_640_x_480_1BPP() {
         x++;
         if(x>639) x=0;
     };
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 void bitmap_320_x_240_2BPP() {
@@ -991,7 +991,7 @@ void bitmap_320_x_240_2BPP() {
     // realign the moved character set to 0xf000 as the new tile base for layer 1.
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x14000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_tile(1, 0x14000, 0x1F000, 128, 64, 8, 8, 1);
 
     vera_layer_mode_bitmap(0, (dword)0x00000, 320, 2);
@@ -1040,7 +1040,7 @@ void bitmap_320_x_240_2BPP() {
         x++;
         if(x>319) x=0;
     };
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 void bitmap_640_x_480_2BPP() {
@@ -1053,7 +1053,7 @@ void bitmap_640_x_480_2BPP() {
     // realign the moved character set to 0xf000 as the new tile base for layer 1.
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x14000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_tile(1, 0x14000, 0x1F000, 128, 64, 8, 8, 1);
 
     vera_layer_mode_bitmap(0, (dword)0x00000, 640, 2);
@@ -1102,7 +1102,7 @@ void bitmap_640_x_480_2BPP() {
         x++;
         if(x>639) x=0;
     };
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 void bitmap_320_x_240_4BPP() {
@@ -1116,7 +1116,7 @@ void bitmap_320_x_240_4BPP() {
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x14000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
 
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_tile(1, 0x14000, 0x1F000, 128, 64, 8, 8, 1);
 
     vera_layer_mode_bitmap(0, (dword)0x00000, 320, 4);
@@ -1166,7 +1166,7 @@ void bitmap_320_x_240_4BPP() {
         if(x>319) x=0;
     };
 
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }
 
 void bitmap_320_x_240_8BPP() {
@@ -1179,7 +1179,7 @@ void bitmap_320_x_240_8BPP() {
     // realign the moved character set to 0xf000 as the new tile base for layer 1.
     // We also will need to realign for layer 1 the map base from 0x00000 to 0x14000.
     // This is now all easily done with a few statements in the new kickc vera lib ...
-    cx16_cpy_vram_from_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(1, 0xF000, 0, 0xF800, 256*8); // We copy the 128 character set of 8 bytes each.
     vera_layer_mode_tile(1, 0x14000, 0x1F000, 128, 64, 8, 8, 1);
 
     vera_layer_mode_bitmap(0, (dword)0x00000, 320, 8);
@@ -1228,5 +1228,5 @@ void bitmap_320_x_240_8BPP() {
         if(x>319) x=0;
     };
 
-    cx16_cpy_vram_from_vram(0, 0xF800, VERA_INC_1, 1, 0xF000, VERA_INC_1, 256*8); // We copy the 128 character set of 8 bytes each.
+    cx16_cpy_vram_from_vram(0, 0xF800, 1, 0xF000, 256*8); // We copy the 128 character set of 8 bytes each.
 }

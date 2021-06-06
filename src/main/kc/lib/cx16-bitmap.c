@@ -12,7 +12,7 @@ const byte  __bitmap_plot_bitmask[640];
 const byte  __bitmap_plot_bitshift[640];
 
 __mem __ma dword __bitmap_address = 0;
-___mem _ma byte __bitmap_layer = 0;
+__mem __ma byte __bitmap_layer = 0;
 __mem __ma byte __bitmap_hscale = 0;
 __mem __ma byte __bitmap_vscale = 0;
 __mem __ma byte __bitmap_color_depth = 0;
@@ -93,7 +93,7 @@ void bitmap_clear() {
     byte bitmask = bitmasks[__bitmap_color_depth];
     word vdelta = vdeltas[__bitmap_vscale];
     word hdelta = hdeltas[(__bitmap_color_depth<<2)+__bitmap_hscale];
-    dword count = mul16u(hdelta,vdelta);
+    word count = (word)mul16u(hdelta,vdelta);
     char vbank = <(>__bitmap_address);
     void* vdest = <__bitmap_address;
     cx16_set_vram(vbank, vdest, 0, count); // TODO: check this out if it still works properly.

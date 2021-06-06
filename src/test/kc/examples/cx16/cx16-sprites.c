@@ -104,7 +104,7 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
         SPRITE_ATTR.X = SINX[i_x];
         SPRITE_ATTR.Y = SINY[i_y];
         // Copy sprite positions to VRAM (the 4 relevant bytes in VERA_SPRITE_ATTR)
-        memcpy_to_vram(vram_sprite_attr_bank, vram_sprite_pos, &SPRITE_ATTR+2, 4);
+        cx16_cpy_vram_from_ram(vram_sprite_attr_bank, vram_sprite_pos, &SPRITE_ATTR+2, 4);
         vram_sprite_pos += sizeof(SPRITE_ATTR);
         i_x += 25; if(i_x>=SINX_LEN) i_x -= SINX_LEN;
         i_y += 19; if(i_y>=SINY_LEN) i_y -= SINY_LEN;
