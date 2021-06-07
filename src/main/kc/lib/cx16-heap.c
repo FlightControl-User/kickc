@@ -4,7 +4,7 @@
 #include <cx16-heap.h>
 #include <cx16-veralib.h>
 
-heap_segment_type heap_segments[10];
+heap_segment_type heap_segments[16];
 
 /**
  * Pack bram handle.
@@ -474,11 +474,11 @@ heap_segment heap_segment_bram(
 
 	s->HeapType = heap_type_bram;
 
-	s->HeapCeilBank = HeapCeilBankBram+1;
+	s->HeapCeilBank = HeapCeilBankBram;
 	s->HeapCeilPtr = HeapCeilPtrBram;
 	s->HeapFloorBank = HeapFloorBankBram;
 	s->HeapFloorPtr = HeapFloorPtrBram;
-	s->HeaderCeilBank = HeapCeilBankBram+1;
+	s->HeaderCeilBank = HeapCeilBankBram;
 	s->HeaderCeilPtr = HeapCeilPtrBram;
 	s->HeaderFloorBank = HeapFloorBankBram;
 	s->HeaderFloorPtr = HeapFloorPtrBram;

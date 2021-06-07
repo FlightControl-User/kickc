@@ -279,17 +279,18 @@ void insertup() {
     for(unsigned byte i=1; i<=cy; i++) {
         unsigned int line = (i-1) << cx16_conio.conio_rowshift;
         unsigned char* start = cx16_conio.conio_screen_text + line;
-        cx16_cpy_vram_from_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1,  width);
+        cx16_cpy_vram_from_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
     }
     clearline();
 }
 
 // Scroll the entire screen if the cursor is beyond the last line
 void cscroll() {
-    if(conio_cursor_y[cx16_conio.conio_screen_layer]>cx16_conio.conio_screen_height) {
+    if(conio_cursor_y[cx16_conio.conio_screen_layer]>=cx16_conio.conio_screen_height) {
         if(conio_scroll_enable[cx16_conio.conio_screen_layer]) {
             insertup();
             gotoxy( 0, cx16_conio.conio_screen_height-1);
+            clearline();
         } else {
             if(conio_cursor_y[cx16_conio.conio_screen_layer]>=cx16_conio.conio_screen_height) {
                //gotoxy(0,0);

@@ -7934,3 +7934,6 @@ sta {c1}+1
 //FRAGMENT vbuaa=vbuxx_plus_1
 txa
 inc
+//FRAGMENT vbuyy_ge_vbuz1_then_la1
+cpy {z1}
+bcs {la1}
