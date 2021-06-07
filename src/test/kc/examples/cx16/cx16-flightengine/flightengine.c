@@ -1,7 +1,7 @@
 // Example program for the Commander X16
 
 
-#pragma var_model(local_ssa_mem)
+#pragma var_model(mem)
 
 #include <cx16.h>
 #include <cx16-veralib.h>
@@ -207,22 +207,22 @@ void main() {
 
 
     // Handle the relocation of the CX16 petscii character set and map to the most upper corner in VERA VRAM.
-    heap_segment segment_vram_petscii = heap_segment_vram(HEAP_SEGMENT_VRAM_PETSCII, 1, 0xF800, 1, (0xF800-VRAM_PETSCII_MAP_SIZE-VERA_PETSCII_TILE_SIZE), 1, 0xA000, 16);
+    heap_segment segment_vram_petscii = heap_segment_vram(HEAP_SEGMENT_VRAM_PETSCII, 1, (heap_ptr)0xF800, 1, (heap_ptr)((word)0xF800-VRAM_PETSCII_MAP_SIZE-VERA_PETSCII_TILE_SIZE), 1, (heap_ptr)0xA000, 16);
     petscii(segment_vram_petscii);
 
     // Allocate the segment for the sprites in vram.
     heap_bank heap_vram_ceil_bank = heap_segment_vram_floor_bank(segment_vram_petscii);
     heap_ptr heap_vram_ceil_ptr = heap_segment_vram_floor_ptr(segment_vram_petscii);
-    heap_segment segment_vram_sprites = heap_segment_vram(HEAP_SEGMENT_VRAM_SPRITES, heap_vram_ceil_bank, heap_vram_ceil_ptr, 0, 0x0000, 1, 0xA400, 0x02c0);
+    heap_segment segment_vram_sprites = heap_segment_vram(HEAP_SEGMENT_VRAM_SPRITES, heap_vram_ceil_bank, heap_vram_ceil_ptr, 0, (heap_ptr)0x0000, 1, (heap_ptr)0xA400, 0x02c0);
 
     // Load the palettes in main banked memory.
-    heap_segment segment_bram_palettes = heap_segment_bram(HEAP_SEGMENT_BRAM_PALETTES, 63, 0xC000, 63, 0xA000);
+    heap_segment segment_bram_palettes = heap_segment_bram(HEAP_SEGMENT_BRAM_PALETTES, 63, (heap_ptr)0xC000, 63, (heap_ptr)0xA000);
     heap_handle handle_bram_palettes = heap_alloc(segment_bram_palettes, 8192);
     heap_ptr ptr_bram_palettes = heap_data_ptr(handle_bram_palettes);
     heap_bank bank_bram_palettes = heap_data_bank(handle_bram_palettes);
 
     // Initialize the bram heap for sprite loading.
-    heap_segment segment_bram_sprites = heap_segment_bram(HEAP_SEGMENT_BRAM_SPRITES, 32, 0xC000, 2, 0xA000);
+    heap_segment segment_bram_sprites = heap_segment_bram(HEAP_SEGMENT_BRAM_SPRITES, 32, (heap_ptr)0xC000, 2, (heap_ptr)0xA000);
 
     gotoxy(0, 10);
     vera_sprites_show();

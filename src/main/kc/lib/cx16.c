@@ -87,7 +87,7 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
             bank++;
             // printf(", %x", (word)bank);
             cx16_bram_set(bank); // select the bank
-            ptr = 0xA000;
+            ptr = (byte*)0xA000;
         }
         *ptr = ch;
         // gotoxy(0,10);
@@ -257,7 +257,7 @@ void cx16_cpy_vram_from_bram(byte dbank_vram, word dptr_vram, byte sbank_bram, b
         if(ptr == 0xC000) {
             bank++;
             cx16_bram_set(bank); // select the bank
-            ptr = 0xA000;
+            ptr = (byte*)0xA000;
         }
         *VERA_DATA0 = *ptr;
         ptr++;

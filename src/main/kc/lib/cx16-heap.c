@@ -46,7 +46,7 @@ heap_bank heap_handle_vram_unpack_bank(heap_handle handle) {
  * Unpack vram handle to ptr.
  */
 heap_ptr heap_handle_vram_unpack_ptr(heap_handle handle) {
-	return (heap_ptr)(handle << 3) & heap_vram_ptr_mask;	
+	return (heap_ptr)((handle << 3) & heap_vram_ptr_mask);	
 }
 
 /**
@@ -561,7 +561,7 @@ heap_segment heap_segment_vram(
 	s->HeapFloorBank = HeapFloorBankVram;
 	s->HeapFloorPtr = HeapFloorPtrVram;
 
-	heap_ptr HeaderCeilPtr = (word)HeaderFloorPtrBram + HeaderCount; 
+	heap_ptr HeaderCeilPtr = (heap_ptr)((word)HeaderFloorPtrBram + HeaderCount); 
 
 	// IN CX16 BANKED RAM
 	s->HeaderFloorBank = HeaderFloorBankBram;

@@ -69,7 +69,7 @@ __mem volatile struct CX16_CONIO cx16_conio;
 // Set initial cursor position
 void conio_x16_init() {
     // Position cursor at current line
-    char * const BASIC_CURSOR_LINE = 0xD6;
+    char * const BASIC_CURSOR_LINE = (char*)0xD6;
     char line = *BASIC_CURSOR_LINE;
     vera_layer_mode_text(1,(dword)0x00000,(dword)0x0F800,128,64,8,8,16);
     screensize(&cx16_conio.conio_screen_width, &cx16_conio.conio_screen_height);
@@ -89,8 +89,8 @@ unsigned char kbhit(void) {
     char ch = 0;
     char* const chptr = &ch;
 
-    char* const IN_DEV = $028A;        // Current input device number
-    char* const GETIN  = $FFE4;        // CBM GETIN API
+    char* const IN_DEV = (char*)$028A;        // Current input device number
+    char* const GETIN  = (char*)$FFE4;        // CBM GETIN API
 
     kickasm(uses chptr, uses IN_DEV, uses GETIN) {{
 
@@ -246,7 +246,7 @@ void clearline() {
     // Set address
     word conio_screen_text =  (word)cx16_conio.conio_screen_text;
     word conio_line = conio_line_text[cx16_conio.conio_screen_layer];
-    byte* addr = ( conio_screen_text + conio_line );
+    byte* addr = (byte*)( conio_screen_text + conio_line );
     *VERA_ADDRX_L = <addr;
     *VERA_ADDRX_M = >addr;
     *VERA_ADDRX_H = VERA_INC_1; // TODO need to check this!
@@ -348,7 +348,7 @@ unsigned byte scroll(unsigned byte onoff) {
 void screenlayer(unsigned byte layer) {
     cx16_conio.conio_screen_layer = layer;
     cx16_conio.conio_screen_bank = vera_layer_get_mapbase_bank(layer);
-    cx16_conio.conio_screen_text = vera_layer_get_mapbase_offset(layer);
+    cx16_conio.conio_screen_text = (byte*)vera_layer_get_mapbase_offset(layer);
     cx16_conio.conio_map_width = vera_layer_get_width(layer);
     cx16_conio.conio_map_height = vera_layer_get_height(layer);
     cx16_conio.conio_rowshift = vera_layer_get_rowshift(layer);
