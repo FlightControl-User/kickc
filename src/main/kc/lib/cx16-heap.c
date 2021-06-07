@@ -461,34 +461,33 @@ heap_handle heap_header_find(heap_segment s, heap_header_size size) {
  * defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory.
  */
 heap_segment heap_segment_bram(
-	unsigned char segment, 
-	heap_bank HeapFloorBank, 
-	heap_bank HeapCeilBank
+	unsigned char Segment, 
+	heap_bank HeapCeilBankBram,
+	heap_ptr HeapCeilPtrBram,
+	heap_bank HeapFloorBankBram,
+	heap_ptr HeapFloorPtrBram 
 	) {
 
-	heap_segment s = &heap_segments[segment];
+	heap_segment s = &heap_segments[Segment];
 
 	// TODO: check bank conflicts over segments.0
 
 	s->HeapType = heap_type_bram;
 
-	s->HeapFloorBank = HeapFloorBank;
-	s->HeapFloorPtr = heap_bram_ptr_min;
-	s->HeapCeilBank = HeapCeilBank+1;
-	s->HeapCeilPtr = heap_bram_ptr_max;
-	s->HeaderFloorBank = HeapFloorBank;
-	s->HeaderFloorPtr = heap_bram_ptr_min;
-	s->HeaderCeilBank = HeapCeilBank+1;
-	s->HeaderCeilPtr = heap_bram_ptr_max;
+	s->HeapCeilBank = HeapCeilBankBram+1;
+	s->HeapCeilPtr = HeapCeilPtrBram;
+	s->HeapFloorBank = HeapFloorBankBram;
+	s->HeapFloorPtr = HeapFloorPtrBram;
+	s->HeaderCeilBank = HeapCeilBankBram+1;
+	s->HeaderCeilPtr = HeapCeilPtrBram;
+	s->HeaderFloorBank = HeapFloorBankBram;
+	s->HeaderFloorPtr = HeapFloorPtrBram;
 
     s->freeList = 0xffff;
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
 
-	heap_ptr HeapCeilPtr = s->HeapCeilPtr;
-	heap_ptr HeaderFloorPtr = s->HeaderFloorPtr;
-
-	s->HeaderPosition =  heap_handle_bram(HeapFloorBank, HeaderFloorPtr);
+	s->HeaderPosition =  heap_handle_bram(s->HeapFloorBank, s->HeaderFloorPtr);
 	s->HeapPosition = heap_handle_bram(s->HeapCeilBank, s->HeapCeilPtr);
 
 	return s;
@@ -499,32 +498,32 @@ heap_segment heap_segment_bram(
  * defines a heap segment in cx16 vera vram banked memory.
  */
 heap_segment heap_segment_vram(
-	unsigned char segment, 
-	heap_bank HeapCeilBank, 
-	heap_ptr HeapCeilPtr, 
-	heap_bank HeapFloorBank,
-	heap_ptr HeapFloorPtr,
-	heap_bank HeaderFloorBank,
-	heap_ptr HeaderFloorPtr,
-	word HeaderSize
+	unsigned char Segment, 
+	heap_bank HeapCeilBankVram, 
+	heap_ptr HeapCeilPtrVram, 
+	heap_bank HeapFloorBankVram,
+	heap_ptr HeapFloorPtrVram,
+	heap_bank HeaderFloorBankBram,
+	heap_ptr HeaderFloorPtrBram,
+	word HeaderCount
 	) {
 
-	heap_segment s = &heap_segments[segment];
+	heap_segment s = &heap_segments[Segment];
 
 	s->HeapType = heap_type_vram;
 
 	// IN VERA VRAM
-	s->HeapCeilBank = HeapCeilBank;
-	s->HeapCeilPtr = HeapCeilPtr;
-	s->HeapFloorBank = HeapFloorBank;
-	s->HeapFloorPtr = HeapFloorPtr;
+	s->HeapCeilBank = HeapCeilBankVram;
+	s->HeapCeilPtr = HeapCeilPtrVram;
+	s->HeapFloorBank = HeapFloorBankVram;
+	s->HeapFloorPtr = HeapFloorPtrVram;
 
-	heap_ptr HeaderCeilPtr = (word)HeaderFloorPtr + HeaderSize; 
+	heap_ptr HeaderCeilPtr = (word)HeaderFloorPtrBram + HeaderCount; 
 
 	// IN CX16 BANKED RAM
-	s->HeaderFloorBank = HeaderFloorBank;
-	s->HeaderFloorPtr = HeaderFloorPtr;
-	s->HeaderCeilBank = HeaderFloorBank;
+	s->HeaderFloorBank = HeaderFloorBankBram;
+	s->HeaderFloorPtr = HeaderFloorPtrBram;
+	s->HeaderCeilBank = HeaderFloorBankBram;
 	s->HeaderCeilPtr = HeaderCeilPtr;
 
     s->freeList = 0xffff;

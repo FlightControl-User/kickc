@@ -71,21 +71,24 @@ typedef struct HEAP_HEADER heap_header;
 typedef struct HEAP_HEADER* heap_header_ptr;
 
 heap_segment heap_segment_bram(
-	unsigned char segment, 
-	heap_bank HeapFloorBank, 
-	heap_bank HeapCeilBank
+	unsigned char Segment, 
+	heap_bank HeapCeilBankBram,
+	heap_ptr HeapCeilPtrBram,
+	heap_bank HeapFloorBankBram,
+	heap_ptr HeapFloorPtrBram 
 	);
 
 heap_segment heap_segment_vram(
-	unsigned char segment, 
-	heap_bank HeapCeilBank, 
-	heap_ptr HeapCeilPtr, 
-	heap_bank HeapFloorBank,
-	heap_ptr HeapFloorPtr,
-	heap_bank HeaderFloorBank,
-	heap_ptr HeaderFloorPtr,
-	word HeaderSize
+	unsigned char Segment, 
+	heap_bank HeapCeilBankVram, 
+	heap_ptr HeapCeilPtrVram, 
+	heap_bank HeapFloorBankVram,
+	heap_ptr HeapFloorPtrVram,
+	heap_bank HeaderFloorBankBram,
+	heap_ptr HeaderFloorPtrBram,
+	word HeaderCount
 	);
+
 
 heap_handle heap_alloc(
 	heap_segment s,
