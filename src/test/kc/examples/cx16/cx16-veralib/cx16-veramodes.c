@@ -13,8 +13,6 @@
 #include <stdlib.h>
 #include <division.h>
 
-#pragma zp_reserve(0x01, 0x02, 0x80..0xA8)
-
 void main() {
 
     do {
