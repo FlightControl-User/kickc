@@ -9,30 +9,71 @@ heap_segment_type heap_segments[16];
 /**
  * Pack bram handle.
  */
-heap_handle heap_handle_bram( heap_bank bank_bram, heap_ptr ptr_bram) {
+heap_handle heap_handle_bram_pack( heap_bank bank_bram, heap_ptr ptr_bram) {
 	return ((unsigned int)bank_bram << 10) | (((unsigned int)ptr_bram & heap_bram_ptr_mask) >> 3);	
 }
 
 /**
- * Pack bram handle.
+ * Unpack bram handle to bank.
  */
-heap_handle heap_handle_vram( heap_bank bank_vram, heap_ptr ptr_vram) {
+heap_bank heap_handle_bram_unpack_bank(heap_handle handle) {
+	return (heap_bank)>handle >> 2;	
+}
+
+/**
+ * Unpack bram handle to ptr.
+ */
+heap_ptr heap_handle_bram_unpack_ptr(heap_handle handle) {
+	return ((heap_ptr)((handle << 3) & heap_bram_ptr_mask) + heap_bram_ptr_base);	
+}
+
+
+/**
+ * Pack vram handle.
+ */
+heap_handle heap_handle_vram_pack(heap_bank bank_vram, heap_ptr ptr_vram) {
 	return ((unsigned int)bank_vram << 13) | (((unsigned int)ptr_vram & heap_vram_ptr_mask) >> 3);	
 }
 
 /**
- * Get vram floor bank currently defined for a segment.
+ * Unpack vram handle to bank.
  */
-heap_bank heap_vram_floor_bank(heap_segment segment) {
+heap_bank heap_handle_vram_unpack_bank(heap_handle handle) {
+	return (heap_bank)>handle >> 5;	
+}
+
+/**
+ * Unpack vram handle to ptr.
+ */
+heap_ptr heap_handle_vram_unpack_ptr(heap_handle handle) {
+	return (heap_ptr)(handle << 3) & heap_vram_ptr_mask;	
+}
+
+/**
+ * Get vram floor bank defined for a segment.
+ */
+heap_bank heap_segment_vram_floor_bank(heap_segment segment) {
 	return segment->HeapFloorBank;
 }
 
 /**
- * Get vram floor pointer currently defined for a segment.
+ * Get vram floor pointer defined for a segment.
  */
-heap_ptr heap_vram_floor_ptr(heap_segment segment) {
+heap_ptr heap_segment_vram_floor_ptr(heap_segment segment) {
 	return segment->HeapFloorPtr;
 }
+
+/**
+ * Get vram floor unsigned long defined for a segment.
+ */
+ unsigned long heap_segment_vram_floor_ulong(heap_segment segment) {
+	heap_bank bank = segment->HeapFloorBank;
+	unsigned long ulong = ((dword)bank)*0x10000;
+	heap_ptr ptr = segment->HeapFloorPtr;
+	ulong = ulong + (word)ptr;
+	return ulong;
+}
+
 
 
 /**
@@ -474,8 +515,10 @@ heap_segment heap_segment_bram(
 
 	s->HeapType = heap_type_bram;
 
+	if(HeapCeilPtrBram == 0xC000) HeapCeilBankBram++;
 	s->HeapCeilBank = HeapCeilBankBram;
 	s->HeapCeilPtr = HeapCeilPtrBram;
+	if(HeapFloorPtrBram == 0xC000) HeapFloorBankBram++;
 	s->HeapFloorBank = HeapFloorBankBram;
 	s->HeapFloorPtr = HeapFloorPtrBram;
 	s->HeaderCeilBank = HeapCeilBankBram;
@@ -487,8 +530,8 @@ heap_segment heap_segment_bram(
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
 
-	s->HeaderPosition =  heap_handle_bram(s->HeapFloorBank, s->HeaderFloorPtr);
-	s->HeapPosition = heap_handle_bram(s->HeapCeilBank, s->HeapCeilPtr);
+	s->HeaderPosition =  heap_handle_bram_pack(s->HeapFloorBank, s->HeaderFloorPtr);
+	s->HeapPosition = heap_handle_bram_pack(s->HeapCeilBank, s->HeapCeilPtr);
 
 	return s;
 }
@@ -530,12 +573,39 @@ heap_segment heap_segment_vram(
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
 
-	s->HeaderPosition =  heap_handle_bram(s->HeaderFloorBank, s->HeaderFloorPtr); // CX16 BANKED RAM HANDLE
-	s->HeapPosition = heap_handle_vram(s->HeapCeilBank, s->HeapCeilPtr); // VERA VRAM HANDLE
+	s->HeaderPosition =  heap_handle_bram_pack(s->HeaderFloorBank, s->HeaderFloorPtr); // CX16 BANKED RAM HANDLE
+	s->HeapPosition = heap_handle_vram_pack(s->HeapCeilBank, s->HeapCeilPtr); // VERA VRAM HANDLE
 
 	return s;
 }
 
+/**
+ * defines a heap segment in cx16 vera vram banked memory linked to a previous cx16 vera vram segment.
+ */
+heap_segment heap_segment_vram_linked(
+	unsigned char Segment, 
+	heap_segment HeapCeilSegment,
+	heap_size HeapSegmentSize,
+	heap_bank HeaderFloorBankBram,
+	heap_ptr HeaderFloorPtrBram,
+	word HeaderCount
+	) {
+	
+	HeapSegmentSize = HeapSegmentSize >> 3;
+	heap_handle HeapFloorHandle = heap_handle_vram_pack(HeapCeilSegment->HeapCeilBank, HeapCeilSegment->HeapCeilPtr) - HeapSegmentSize;
+	heap_segment s = heap_segment_vram(
+		Segment, 
+		HeapCeilSegment->HeapCeilBank, 
+		HeapCeilSegment->HeapCeilPtr, 
+		heap_handle_vram_unpack_bank(HeapFloorHandle), 
+		heap_handle_vram_unpack_ptr(HeapFloorHandle), 
+		HeaderFloorBankBram, 
+		HeaderFloorPtrBram, 
+		HeaderCount
+		);
+
+	return s;
+}
 /**
  * defines a heap segment in cx16 vera vram banked memory.
  */

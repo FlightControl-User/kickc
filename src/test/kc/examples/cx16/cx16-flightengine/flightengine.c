@@ -211,8 +211,8 @@ void main() {
     petscii(segment_vram_petscii);
 
     // Allocate the segment for the sprites in vram.
-    heap_bank heap_vram_ceil_bank = heap_vram_floor_bank(segment_vram_petscii);
-    heap_ptr heap_vram_ceil_ptr = heap_vram_floor_ptr(segment_vram_petscii);
+    heap_bank heap_vram_ceil_bank = heap_segment_vram_floor_bank(segment_vram_petscii);
+    heap_ptr heap_vram_ceil_ptr = heap_segment_vram_floor_ptr(segment_vram_petscii);
     heap_segment segment_vram_sprites = heap_segment_vram(HEAP_SEGMENT_VRAM_SPRITES, heap_vram_ceil_bank, heap_vram_ceil_ptr, 0, 0x0000, 1, 0xA400, 0x02c0);
 
     // Load the palettes in main banked memory.

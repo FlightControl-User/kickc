@@ -2,9 +2,10 @@
 typedef unsigned short heap_handle;
 typedef unsigned short heap_header_size;
 typedef unsigned short heap_header_info;
+typedef unsigned int heap_size;
 typedef byte heap_bank;
 typedef unsigned long heap_address;
-typedef void* heap_ptr;
+typedef byte* heap_ptr;
 typedef unsigned int heap_word;
 
 const byte heap_type_bram = 0x00;
@@ -89,6 +90,14 @@ heap_segment heap_segment_vram(
 	word HeaderCount
 	);
 
+heap_segment heap_segment_vram_linked(
+	unsigned char Segment, 
+	heap_segment HeapCeilSegment,
+	heap_size HeapSegmentSize,
+	heap_bank HeaderFloorBankBram,
+	heap_ptr HeaderFloorPtrBram,
+	word HeaderCount
+	);
 
 heap_handle heap_alloc(
 	heap_segment s,
@@ -108,11 +117,16 @@ heap_handle heap_data_handle(
 	heap_handle handle
 	);
 
-heap_bank heap_vram_floor_bank(
-	heap_segment segment
-	);
+unsigned long heap_segment_vram_floor_ulong(heap_segment segment);
+heap_bank heap_segment_vram_floor_bank(heap_segment segment);
+heap_ptr heap_segment_vram_floor_ptr(heap_segment segment);
 
-heap_ptr heap_vram_floor_ptr(
-	heap_segment segment
-	);
+heap_handle heap_handle_bram_pack( heap_bank bank_bram, heap_ptr ptr_bram);
+heap_bank heap_handle_bram_unpack_bank(heap_handle handle);
+heap_ptr heap_handle_bram_unpack_ptr(heap_handle handle);
+
+heap_handle heap_handle_vram_pack(heap_bank bank_vram, heap_ptr ptr_vram);
+heap_bank heap_handle_vram_unpack_bank(heap_handle handle);
+heap_ptr heap_handle_vram_unpack_ptr(heap_handle handle);
+
 
