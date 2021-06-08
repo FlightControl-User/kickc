@@ -210,7 +210,7 @@ main: {
     .label __40 = $13
     .label color = 5
     .label x = 3
-    // memcpy_in_vram(1, 0xF000, VERA_INC_1, 0, 0xF800, VERA_INC_1, 256*8)
+    // memcpy_in_vram(1, (char*)0xF000, VERA_INC_1, 0, (char*)0xF800, VERA_INC_1, 256*8)
   // Before we configure the bitmap pane into vera  memory we need to re-arrange a few things!
   // It is better to load all in bank 0, but then there is an issue.
   // So the default CX16 character set is located in bank 0, at address 0xF800.
@@ -2516,11 +2516,11 @@ vera_display_get_vscale: {
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
 // mul16u(word zp($15) a, word zp($41) b)
 mul16u: {
-    .label mb = $64
     .label a = $15
-    .label res = $5e
     .label b = $41
     .label return = $5e
+    .label mb = $64
+    .label res = $5e
     // unsigned long mb = b
     lda.z b
     sta.z mb

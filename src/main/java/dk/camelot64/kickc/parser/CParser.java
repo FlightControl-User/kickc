@@ -1,6 +1,6 @@
 package dk.camelot64.kickc.parser;
 
-import dk.camelot64.kickc.Compiler;
+import dk.camelot64.kickc.FileNameUtils;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.Program;
@@ -97,7 +97,8 @@ public class CParser {
                int charPositionInLine,
                String msg,
                RecognitionException e) {
-            StatementSource source = new StatementSource(recognizer.getInputStream().getSourceName(), line, charPositionInLine, null, -1, -1);
+            final CommonToken offendingToken = (CommonToken) offendingSymbol;
+            StatementSource source = new StatementSource(offendingToken.getInputStream().getSourceName(), line, charPositionInLine, null, -1, -1);
             throw new CompileError("Error parsing file: " + msg, source);
          }
       });
@@ -203,7 +204,7 @@ public class CParser {
       final TokenSource fileTokens = loadCFile(fileName, currentSourceFolderPath, program.getIncludePaths(), false);
       if(fileName.endsWith(".h")) {
          // The included file was a H-file - attempt to find the matching library C-file
-         String libFileName = Compiler.removeFileNameExtension(fileName) + ".c";
+         String libFileName = FileNameUtils.removeExtension(fileName) + ".c";
          final TokenSource cLibFileTokens = loadCFile(libFileName, currentSourceFolderPath, program.getLibraryPaths(), true);
          addSourceFirst(cLibFileTokens);
       }
@@ -264,6 +265,9 @@ public class CParser {
                define(macroName, program.getTargetPlatform().getDefines().get(macroName));
          // Add reserved ZP's from new platform
          program.addReservedZps(program.getTargetPlatform().getReservedZps());
+         // Set the output file extension
+         program.getOutputFileManager().setBinaryExtension(targetPlatform.getOutFileExtension());
+
       } else {
          StringBuilder supported = new StringBuilder();
          final List<File> platformFiles = SourceLoader.listFiles(currentPath, program.getTargetPlatformPaths(), CTargetPlatformParser.FILE_EXTENSION);

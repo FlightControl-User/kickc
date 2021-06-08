@@ -1,6 +1,6 @@
 // Tests calling into a function pointer which modifies global volatile
 
-byte* const SCREEN = $0400;
+byte* const SCREEN = (byte*)$0400;
 
 volatile byte idx = 0;
 
@@ -9,7 +9,7 @@ void fn1() {
 }
 
 void main() {
-    void()* f = &fn1;
+    void(*f)() = &fn1;
     (*f)();
     SCREEN[idx] = 'a';
     (*f)();

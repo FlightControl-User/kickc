@@ -1,9 +1,9 @@
 // Tests creating and assigning pointers to non-args no-return functions - plus inline kickasm-based calling
 
 void main() {
-    byte* const SCREEN = $400;
+    byte* const SCREEN = (char*)$400;
 
-    void()* f;
+    void (*f)();
 
     byte i = 0;
     while(true) {
@@ -25,11 +25,11 @@ char ff[] = kickasm {{
 }};
 
 void fn1() {
-    byte* const BORDER_COLOR = $d020;
+    byte* const BORDER_COLOR = (char*)$d020;
     (*BORDER_COLOR)++;
 }
 
 void fn2() {
-    byte* const BG_COLOR = $d021;
+    byte* const BG_COLOR = (char*)$d021;
     (*BG_COLOR)++;
 }

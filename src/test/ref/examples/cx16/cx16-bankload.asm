@@ -275,7 +275,7 @@ main: {
     sta SPRITE_ATTR+OFFSET_STRUCT_VERA_SPRITE_Y+1
     lda #<$64
     sta SPRITE_ATTR+OFFSET_STRUCT_VERA_SPRITE_Y
-    // memcpy_to_vram((char)>VERA_SPRITE_ATTR, <VERA_SPRITE_ATTR, &SPRITE_ATTR, sizeof(SPRITE_ATTR))
+    // memcpy_to_vram((char)>VERA_SPRITE_ATTR, (char*)<VERA_SPRITE_ATTR, &SPRITE_ATTR, sizeof(SPRITE_ATTR))
     jsr memcpy_to_vram
     // *VERA_CTRL &= ~VERA_DCSEL
     // Enable sprites
@@ -1451,9 +1451,9 @@ cputln: {
 // Computes the length of the string str up to but not including the terminating null character.
 // strlen(byte* zp($2b) str)
 strlen: {
-    .label len = $2d
     .label str = $2b
     .label return = $2d
+    .label len = $2d
     lda #<0
     sta.z len
     sta.z len+1

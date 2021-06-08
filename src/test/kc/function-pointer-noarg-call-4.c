@@ -7,12 +7,13 @@ void main() {
     }
 }
 
-void()* getfn(byte b) {
+// declare getfn as function (char b) returning pointer to function (void) returning void
+void (*getfn(char b))(void) {
     return &fn1;
 }
 
 void fn1() {
-    byte* const BORDER_COLOR = $d020;
+    byte* const BORDER_COLOR = (char*)$d020;
     (*BORDER_COLOR)++;
 }
 

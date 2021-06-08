@@ -294,7 +294,7 @@ initEntry: {
     lda #>$1111
     adc #0
     sta.z __1+1
-    // *entryBufDisk(entry) = 0x1111+n
+    // *entryBufDisk(entry) = (byte*)(0x1111+n)
     ldy #0
     lda.z __1
     sta (entry),y
@@ -309,7 +309,7 @@ initEntry: {
     lda #>$2222
     adc #0
     sta.z __3+1
-    // *entryBufEdit(entry) = 0x2222+n
+    // *entryBufEdit(entry) = (byte*)(0x2222+n)
     ldy #2
     lda.z __3
     sta (entry),y
@@ -339,7 +339,7 @@ initEntry: {
     lda #>$4444
     adc #0
     sta.z __7+1
-    // *entryTsOrder(entry) = 0x4444+n
+    // *entryTsOrder(entry) = (word*)(0x4444+n)
     ldy #6
     lda.z __7
     sta (entry),y

@@ -16,8 +16,8 @@
 // Pass a char parameter
 #define CALL_CHAR(name) param_char=name; asm { lda param_char pha }
 
-char * const SCREEN1 = 0x0400;
-char * const SCREEN2 = 0x0428;
+char * const SCREEN1 = (char*)0x0400;
+char * const SCREEN2 = (char*)0x0428;
 
 volatile char idx1 = 0;
 volatile char idx2 = 0;
@@ -44,14 +44,14 @@ void fn2() {
 
 void main() {
 
-    void()* fns[2] = { &fn1, &fn2 };
+    void (*fns[2])() = { &fn1, &fn2 };
 
     for(char i='a';i<='p';i++)
         for(char j=0;j<2;j++) {
             CALL_BEGIN;
             CALL_CHAR(i);
             CALL_CHAR(j);
-            void()* f = fns[j];
+            void(*f)() = fns[j];
             (*f)();
         }
 

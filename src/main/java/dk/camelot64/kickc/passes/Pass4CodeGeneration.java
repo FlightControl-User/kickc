@@ -90,7 +90,7 @@ public class Pass4CodeGeneration {
          asm.addLine(new AsmSetCpu(targetCpu));
 
       String linkScriptBody = targetPlatform.getLinkScriptBody();
-      String outputFileName = new File(program.getPrimaryFileName()).getName() + "." + program.getTargetPlatform().getOutFileExtension();
+      String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
       linkScriptBody = linkScriptBody.replace("%O", outputFileName);
       linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
       linkScriptBody = linkScriptBody.replace("%^O", outputFileName.toUpperCase());
@@ -588,8 +588,9 @@ public class Pass4CodeGeneration {
                   // Add any comments
                   generateComments(asm, variable.getComments());
                   final String mainAsmName = AsmFormat.getAsmConstant(program, new ConstantSymbolPointer(mainVar.getRef()), 99, scopeRef);
-                  if(!mainAsmName.equals(variable.getAsmName())) {
-                     asm.addLabelDecl(variable.getAsmName(), mainAsmName);
+                  final String asmSymbolName = AsmFormat.getAsmSymbolName(program, variable, scopeRef);
+                  if(!mainAsmName.equals(asmSymbolName)) {
+                     asm.addLabelDecl(asmSymbolName, mainAsmName);
                   } else {
                      // Add any alignment
                      Integer declaredAlignment = variable.getMemoryAlignment();

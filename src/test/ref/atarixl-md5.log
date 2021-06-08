@@ -61,29 +61,6 @@ Eliminating unused variable with no statement md5::$63
 
 CONTROL FLOW GRAPH SSA
 
-byte toupper(byte toupper::ch)
-toupper: scope:[toupper]  from strupr::@2
-  toupper::ch#1 = phi( strupr::@2/toupper::ch#0 )
-  toupper::$0 = toupper::ch#1 >= 'a'at
-  toupper::$1 = toupper::ch#1 <= 'z'at
-  toupper::$2 = toupper::$0 && toupper::$1
-  if(toupper::$2) goto toupper::@1
-  to:toupper::@2
-toupper::@1: scope:[toupper]  from toupper
-  toupper::ch#2 = phi( toupper/toupper::ch#1 )
-  toupper::$3 = toupper::ch#2 + 'A'at-'a'at
-  toupper::return#0 = toupper::$3
-  to:toupper::@return
-toupper::@2: scope:[toupper]  from toupper
-  toupper::ch#3 = phi( toupper/toupper::ch#1 )
-  toupper::return#1 = toupper::ch#3
-  to:toupper::@return
-toupper::@return: scope:[toupper]  from toupper::@1 toupper::@2
-  toupper::return#4 = phi( toupper::@1/toupper::return#0, toupper::@2/toupper::return#1 )
-  toupper::return#2 = toupper::return#4
-  return 
-  to:@return
-
 void* memcpy(void* memcpy::destination , void* memcpy::source , word memcpy::num)
 memcpy: scope:[memcpy]  from md5::@18 md5::@19 newline::@5
   memcpy::num#3 = phi( md5::@18/memcpy::num#1, md5::@19/memcpy::num#2, newline::@5/memcpy::num#0 )
@@ -166,6 +143,56 @@ memset::@return: scope:[memset]  from memset::@1
   return 
   to:@return
 
+word strlen(byte* strlen::str)
+strlen: scope:[strlen]  from main::@2 printf_number_buffer::@6
+  strlen::str#5 = phi( main::@2/strlen::str#2, printf_number_buffer::@6/strlen::str#1 )
+  strlen::len#0 = 0
+  to:strlen::@1
+strlen::@1: scope:[strlen]  from strlen strlen::@2
+  strlen::len#4 = phi( strlen/strlen::len#0, strlen::@2/strlen::len#1 )
+  strlen::str#3 = phi( strlen/strlen::str#5, strlen::@2/strlen::str#0 )
+  strlen::$0 = 0 != *strlen::str#3
+  if(strlen::$0) goto strlen::@2
+  to:strlen::@3
+strlen::@2: scope:[strlen]  from strlen::@1
+  strlen::str#4 = phi( strlen::@1/strlen::str#3 )
+  strlen::len#2 = phi( strlen::@1/strlen::len#4 )
+  strlen::len#1 = ++ strlen::len#2
+  strlen::str#0 = ++ strlen::str#4
+  to:strlen::@1
+strlen::@3: scope:[strlen]  from strlen::@1
+  strlen::len#3 = phi( strlen::@1/strlen::len#4 )
+  strlen::return#0 = strlen::len#3
+  to:strlen::@return
+strlen::@return: scope:[strlen]  from strlen::@3
+  strlen::return#4 = phi( strlen::@3/strlen::return#0 )
+  strlen::return#1 = strlen::return#4
+  return 
+  to:@return
+
+byte toupper(byte toupper::ch)
+toupper: scope:[toupper]  from strupr::@2
+  toupper::ch#1 = phi( strupr::@2/toupper::ch#0 )
+  toupper::$0 = toupper::ch#1 >= 'a'at
+  toupper::$1 = toupper::ch#1 <= 'z'at
+  toupper::$2 = toupper::$0 && toupper::$1
+  if(toupper::$2) goto toupper::@1
+  to:toupper::@2
+toupper::@1: scope:[toupper]  from toupper
+  toupper::ch#2 = phi( toupper/toupper::ch#1 )
+  toupper::$3 = toupper::ch#2 + 'A'at-'a'at
+  toupper::return#0 = toupper::$3
+  to:toupper::@return
+toupper::@2: scope:[toupper]  from toupper
+  toupper::ch#3 = phi( toupper/toupper::ch#1 )
+  toupper::return#1 = toupper::ch#3
+  to:toupper::@return
+toupper::@return: scope:[toupper]  from toupper::@1 toupper::@2
+  toupper::return#4 = phi( toupper::@1/toupper::return#0, toupper::@2/toupper::return#1 )
+  toupper::return#2 = toupper::return#4
+  return 
+  to:@return
+
 byte* strupr(byte* strupr::str)
 strupr: scope:[strupr]  from printf_number_buffer::@11
   strupr::str#1 = phi( printf_number_buffer::@11/strupr::str#0 )
@@ -199,33 +226,6 @@ strupr::@3: scope:[strupr]  from strupr::@1
 strupr::@return: scope:[strupr]  from strupr::@3
   strupr::return#3 = phi( strupr::@3/strupr::return#0 )
   strupr::return#1 = strupr::return#3
-  return 
-  to:@return
-
-word strlen(byte* strlen::str)
-strlen: scope:[strlen]  from main::@2 printf_number_buffer::@6
-  strlen::str#5 = phi( main::@2/strlen::str#2, printf_number_buffer::@6/strlen::str#1 )
-  strlen::len#0 = 0
-  to:strlen::@1
-strlen::@1: scope:[strlen]  from strlen strlen::@2
-  strlen::len#4 = phi( strlen/strlen::len#0, strlen::@2/strlen::len#1 )
-  strlen::str#3 = phi( strlen/strlen::str#5, strlen::@2/strlen::str#0 )
-  strlen::$0 = 0 != *strlen::str#3
-  if(strlen::$0) goto strlen::@2
-  to:strlen::@3
-strlen::@2: scope:[strlen]  from strlen::@1
-  strlen::str#4 = phi( strlen::@1/strlen::str#3 )
-  strlen::len#2 = phi( strlen::@1/strlen::len#4 )
-  strlen::len#1 = ++ strlen::len#2
-  strlen::str#0 = ++ strlen::str#4
-  to:strlen::@1
-strlen::@3: scope:[strlen]  from strlen::@1
-  strlen::len#3 = phi( strlen::@1/strlen::len#4 )
-  strlen::return#0 = strlen::len#3
-  to:strlen::@return
-strlen::@return: scope:[strlen]  from strlen::@3
-  strlen::return#4 = phi( strlen::@3/strlen::return#0 )
-  strlen::return#1 = strlen::return#4
   return 
   to:@return
 
@@ -462,6 +462,20 @@ uctoa_append::@return: scope:[uctoa_append]  from uctoa_append::@3
   return 
   to:@return
 
+void gotoxy(byte gotoxy::x , byte gotoxy::y)
+gotoxy: scope:[gotoxy]  from newline::@3
+  gotoxy::y#1 = phi( newline::@3/gotoxy::y#0 )
+  gotoxy::x#1 = phi( newline::@3/gotoxy::x#0 )
+  *COLCRS = gotoxy::x#1
+  *ROWCRS = gotoxy::y#1
+  call setcursor 
+  to:gotoxy::@1
+gotoxy::@1: scope:[gotoxy]  from gotoxy
+  to:gotoxy::@return
+gotoxy::@return: scope:[gotoxy]  from gotoxy::@1
+  return 
+  to:@return
+
 void cputc(volatile byte cputc::c)
 cputc: scope:[cputc]  from cputs::@2 md5::@23 md5::@25 md5::@27 md5::@38 md5::@46 md5::@48 md5::@50 md5::@52 printf_number_buffer::@9 printf_padding::@2
   cputc::$0 = cputc::c == ''at
@@ -523,27 +537,14 @@ cputc::@return: scope:[cputc]  from cputc::@11 cputc::@12 cputc::@8 cputc::@9
   return 
   to:@return
 
-void putchar(byte putchar::code)
-putchar: scope:[putchar]  from cputc::@7
-  putchar::code#2 = phi( cputc::@7/putchar::code#0 )
-  *(*OLDADR) = *OLDCHR
-  call cursorLocation 
-  cursorLocation::return#0 = cursorLocation::return#2
-  to:putchar::@1
-putchar::@1: scope:[putchar]  from putchar
-  putchar::code#1 = phi( putchar/putchar::code#2 )
-  cursorLocation::return#4 = phi( putchar/cursorLocation::return#0 )
-  putchar::$0 = cursorLocation::return#4
-  putchar::loc#0 = putchar::$0
-  putchar::$1 = putchar::code#1 | conio_reverse_value
-  putchar::newChar#0 = putchar::$1
-  *putchar::loc#0 = putchar::newChar#0
-  *OLDCHR = putchar::newChar#0
-  call setcursor 
-  to:putchar::@2
-putchar::@2: scope:[putchar]  from putchar::@1
-  to:putchar::@return
-putchar::@return: scope:[putchar]  from putchar::@2
+void cputln()
+cputln: scope:[cputln]  from md5::@29 md5::@43
+  *COLCRS = 0
+  call newline 
+  to:cputln::@1
+cputln::@1: scope:[cputln]  from cputln
+  to:cputln::@return
+cputln::@return: scope:[cputln]  from cputln::@1
   return 
   to:@return
 
@@ -570,6 +571,30 @@ cputs::@3: scope:[cputs]  from cputs::@2
   cputs::s#12 = phi( cputs::@2/cputs::s#13 )
   to:cputs::@1
 cputs::@return: scope:[cputs]  from cputs::@1
+  return 
+  to:@return
+
+void putchar(byte putchar::code)
+putchar: scope:[putchar]  from cputc::@7
+  putchar::code#2 = phi( cputc::@7/putchar::code#0 )
+  *(*OLDADR) = *OLDCHR
+  call cursorLocation 
+  cursorLocation::return#0 = cursorLocation::return#2
+  to:putchar::@1
+putchar::@1: scope:[putchar]  from putchar
+  putchar::code#1 = phi( putchar/putchar::code#2 )
+  cursorLocation::return#4 = phi( putchar/cursorLocation::return#0 )
+  putchar::$0 = cursorLocation::return#4
+  putchar::loc#0 = putchar::$0
+  putchar::$1 = putchar::code#1 | conio_reverse_value
+  putchar::newChar#0 = putchar::$1
+  *putchar::loc#0 = putchar::newChar#0
+  *OLDCHR = putchar::newChar#0
+  call setcursor 
+  to:putchar::@2
+putchar::@2: scope:[putchar]  from putchar::@1
+  to:putchar::@return
+putchar::@return: scope:[putchar]  from putchar::@2
   return 
   to:@return
 
@@ -674,31 +699,6 @@ setcursor::@2: scope:[setcursor]  from setcursor::@1 setcursor::@3
   *(*OLDADR) = setcursor::c#3
   to:setcursor::@return
 setcursor::@return: scope:[setcursor]  from setcursor::@2
-  return 
-  to:@return
-
-void cputln()
-cputln: scope:[cputln]  from md5::@29 md5::@43
-  *COLCRS = 0
-  call newline 
-  to:cputln::@1
-cputln::@1: scope:[cputln]  from cputln
-  to:cputln::@return
-cputln::@return: scope:[cputln]  from cputln::@1
-  return 
-  to:@return
-
-void gotoxy(byte gotoxy::x , byte gotoxy::y)
-gotoxy: scope:[gotoxy]  from newline::@3
-  gotoxy::y#1 = phi( newline::@3/gotoxy::y#0 )
-  gotoxy::x#1 = phi( newline::@3/gotoxy::x#0 )
-  *COLCRS = gotoxy::x#1
-  *ROWCRS = gotoxy::y#1
-  call setcursor 
-  to:gotoxy::@1
-gotoxy::@1: scope:[gotoxy]  from gotoxy
-  to:gotoxy::@return
-gotoxy::@return: scope:[gotoxy]  from gotoxy::@1
   return 
   to:@return
 
@@ -4580,8 +4580,8 @@ byte uctoa_append::value#4
 byte uctoa_append::value#5
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
-Adding number conversion cast (unumber) 0 in strupr::$1 = 0 != *strupr::src#2
 Adding number conversion cast (unumber) 0 in strlen::$0 = 0 != *strlen::str#3
+Adding number conversion cast (unumber) 0 in strupr::$1 = 0 != *strupr::src#2
 Adding number conversion cast (unumber) 0 in memset::c#0 = 0
 Adding number conversion cast (unumber) 3 in uctoa::max_digits#1 = 3
 Adding number conversion cast (unumber) 2 in uctoa::max_digits#2 = 2
@@ -4596,6 +4596,7 @@ Adding number conversion cast (unumber) 0 in *COLCRS = 0
 Adding number conversion cast (unumber) $9b in cputc::$2 = cputc::c == $9b
 Adding number conversion cast (unumber) 0 in *COLCRS = 0
 Adding number conversion cast (unumber) $28 in cputc::$7 = *COLCRS == $28
+Adding number conversion cast (unumber) 0 in *COLCRS = 0
 Adding number conversion cast (unumber) 0 in *COLCRS = 0
 Adding number conversion cast (unumber) 0 in cputs::$2 = 0 != cputs::$0
 Adding number conversion cast (unumber) $28 in cursorLocation::$0 = cursorLocation::$3 * $28
@@ -4617,7 +4618,6 @@ Adding number conversion cast (unumber) 1 in *CRSINH = 1
 Adding number conversion cast (unumber) 0 in *CRSINH = 0
 Adding number conversion cast (unumber) $80 in setcursor::$2 = setcursor::c#2 ^ $80
 Adding number conversion cast (unumber) setcursor::$2 in setcursor::$2 = setcursor::c#2 ^ (unumber)$80
-Adding number conversion cast (unumber) 0 in *COLCRS = 0
 Adding number conversion cast (unumber) 0 in printf_uchar::$5 = 0 != printf_uchar::format_sign_always#7
 Adding number conversion cast (unumber) printf_uchar::$2 in printf_uchar::format_upper_case#8 = phi( printf_uchar::@1/printf_uchar::format_upper_case#9, printf_uchar::@2/printf_uchar::format_upper_case#10 )
   printf_uchar::format_zero_padding#8 = phi( printf_uchar::@1/printf_uchar::format_zero_padding#9, printf_uchar::@2/printf_uchar::format_zero_padding#10 )
@@ -4732,6 +4732,7 @@ Inlining cast uctoa::started#1 = (unumber)1
 Inlining cast *COLCRS = (unumber)0
 Inlining cast *COLCRS = (unumber)0
 Inlining cast *COLCRS = (unumber)0
+Inlining cast *COLCRS = (unumber)0
 Inlining cast gotoxy::x#0 = (unumber)0
 Inlining cast gotoxy::y#0 = (unumber)0
 Inlining cast memcpy::num#0 = (unumber)$28*$17
@@ -4740,7 +4741,6 @@ Inlining cast memset::num#1 = (unumber)$28
 Inlining cast *ROWCRS = (unumber)$18-1
 Inlining cast *CRSINH = (unumber)1
 Inlining cast *CRSINH = (unumber)0
-Inlining cast *COLCRS = (unumber)0
 Inlining cast printf_uchar::$0 = (unumber)0
 Inlining cast printf_number_buffer::padding#2 = (snumber)0
 Inlining cast h0#2 = (unumber)$67452301
@@ -4778,6 +4778,7 @@ Simplifying constant integer cast 0
 Simplifying constant integer cast $28
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
+Simplifying constant integer cast 0
 Simplifying constant integer cast $28
 Simplifying constant integer cast $18
 Simplifying constant integer cast 1
@@ -4792,7 +4793,6 @@ Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Simplifying constant integer cast 0
 Simplifying constant integer cast $80
-Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
@@ -4875,6 +4875,7 @@ Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) $28
 Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) 0
+Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) $28
 Finalized unsigned number type (byte) $18
 Finalized unsigned number type (byte) 1
@@ -4889,7 +4890,6 @@ Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) 1
 Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) $80
-Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) 0
@@ -4976,9 +4976,9 @@ Inferred type updated to word in md5::$8 = md5::initial_len#3 * 8
 Inferred type updated to byte in md5::$25 = md5::$24 & 3
 Inferred type updated to word in md5::$35 = md5::$34 + 1
 Inferred type updated to word in md5::$40 = md5::$39 + 5
-Inversing boolean not [33] memset::$1 = memset::num#2 <= 0 from [32] memset::$0 = memset::num#2 > 0
-Inversing boolean not [254] newline::$1 = *ROWCRS != $18 from [252] newline::$0 = *ROWCRS == $18
-Inversing boolean not [260] newline::$6 = conio_display_cursor != 1 from [259] newline::$5 = conio_display_cursor == 1
+Inversing boolean not [20] memset::$1 = memset::num#2 <= 0 from [19] memset::$0 = memset::num#2 > 0
+Inversing boolean not [262] newline::$1 = *ROWCRS != $18 from [260] newline::$0 = *ROWCRS == $18
+Inversing boolean not [268] newline::$6 = conio_display_cursor != 1 from [267] newline::$5 = conio_display_cursor == 1
 Inversing boolean not [348] printf_number_buffer::$0 = 0 == printf_number_buffer::format_min_length#1 from [347] printf_number_buffer::$26 = 0 != printf_number_buffer::format_min_length#1
 Inversing boolean not [352] printf_number_buffer::$1 = 0 == printf_number_buffer::format_justify_left#1 from [351] printf_number_buffer::$27 = 0 != printf_number_buffer::format_justify_left#1
 Inversing boolean not [354] printf_number_buffer::$2 = 0 == printf_number_buffer::format_zero_padding#1 from [353] printf_number_buffer::$28 = 0 != printf_number_buffer::format_zero_padding#1
@@ -4991,9 +4991,6 @@ Successful SSA optimization Pass2UnaryNotSimplification
 Alias candidate removed (volatile)rotateLeft::r = leftRotate::$9 leftRotate::$5 
 Alias candidate removed (volatile)md5::bits_len = md5::$8 
 Alias candidate removed (volatile)leftRotate::a = md5::$67 
-Alias toupper::ch#1 = toupper::ch#2 toupper::ch#3 toupper::return#1 
-Alias toupper::return#0 = toupper::$3 
-Alias toupper::return#2 = toupper::return#4 
 Alias memcpy::src_end#0 = memcpy::$0 
 Alias memcpy::src#2 = memcpy::src#3 
 Alias memcpy::dst#2 = memcpy::dst#3 
@@ -5008,12 +5005,15 @@ Alias memset::c#2 = memset::c#3
 Alias memset::dst#2 = memset::dst#3 
 Alias memset::end#1 = memset::end#2 
 Alias memset::str#5 = memset::str#6 
+Alias strlen::len#2 = strlen::len#4 strlen::len#3 strlen::return#0 strlen::return#4 strlen::return#1 
+Alias strlen::str#3 = strlen::str#4 
+Alias toupper::ch#1 = toupper::ch#2 toupper::ch#3 toupper::return#1 
+Alias toupper::return#0 = toupper::$3 
+Alias toupper::return#2 = toupper::return#4 
 Alias strupr::src#0 = strupr::str#1 
 Alias strupr::src#2 = strupr::src#3 strupr::src#4 
 Alias strupr::str#2 = strupr::str#5 strupr::str#3 strupr::str#4 strupr::return#0 strupr::return#3 strupr::return#1 
 Alias toupper::return#3 = toupper::return#5 
-Alias strlen::len#2 = strlen::len#4 strlen::len#3 strlen::return#0 strlen::return#4 strlen::return#1 
-Alias strlen::str#3 = strlen::str#4 
 Alias malloc::mem#0 = malloc::$0 
 Alias malloc::return#0 = malloc::return#3 malloc::return#1 
 Alias heap_head#0 = heap_head#12 heap_head#1 
@@ -5042,12 +5042,12 @@ Alias uctoa_append::sub#1 = uctoa_append::sub#2
 Alias uctoa_append::buffer#1 = uctoa_append::buffer#4 uctoa_append::buffer#2 
 Alias cputc::convertToScreenCode1_v#0 = cputc::convertToScreenCode1_v#1 
 Alias cputc::convertToScreenCode1_return#0 = cputc::convertToScreenCode1_return#2 cputc::convertToScreenCode1_return#1 cputc::convertToScreenCode1_return#3 cputc::$4 putchar::code#0 
+Alias cputs::c#1 = cputs::$0 cputs::c#2 
+Alias cputs::s#0 = cputs::s#13 cputs::s#12 
 Alias cursorLocation::return#0 = cursorLocation::return#4 
 Alias putchar::code#1 = putchar::code#2 
 Alias putchar::loc#0 = putchar::$0 
 Alias putchar::newChar#0 = putchar::$1 
-Alias cputs::c#1 = cputs::$0 cputs::c#2 
-Alias cputs::s#0 = cputs::s#13 cputs::s#12 
 Alias cursorLocation::return#1 = cursorLocation::$2 cursorLocation::return#5 cursorLocation::return#2 
 Alias newline::start#0 = newline::start#1 
 Alias cursorLocation::return#3 = cursorLocation::return#6 
@@ -5274,12 +5274,12 @@ Alias candidate removed (phi-usage) md5::b#10 = md5::b#16
 Alias candidate removed (volatile)rotateLeft::r = leftRotate::$9 leftRotate::$5 
 Alias candidate removed (volatile)md5::bits_len = md5::$8 
 Alias candidate removed (volatile)leftRotate::a = md5::$67 
-Identical Phi Values toupper::ch#1 toupper::ch#0
 Identical Phi Values memcpy::src_end#1 memcpy::src_end#0
 Identical Phi Values memcpy::destination#4 memcpy::destination#3
 Identical Phi Values memset::end#1 memset::end#0
 Identical Phi Values memset::str#5 memset::str#3
 Identical Phi Values memset::c#2 memset::c#4
+Identical Phi Values toupper::ch#1 toupper::ch#0
 Identical Phi Values strupr::src#0 strupr::str#0
 Identical Phi Values strupr::str#2 strupr::src#0
 Identical Phi Values heap_head#11 heap_head#21
@@ -5298,9 +5298,9 @@ Identical Phi Values uctoa_append::sub#3 uctoa_append::sub#0
 Identical Phi Values uctoa_append::buffer#3 uctoa_append::buffer#0
 Identical Phi Values uctoa_append::sub#1 uctoa_append::sub#3
 Identical Phi Values uctoa_append::buffer#1 uctoa_append::buffer#3
-Identical Phi Values putchar::code#1 cputc::convertToScreenCode1_return#0
 Identical Phi Values gotoxy::x#1 gotoxy::x#0
 Identical Phi Values gotoxy::y#1 gotoxy::y#0
+Identical Phi Values putchar::code#1 cputc::convertToScreenCode1_return#0
 Identical Phi Values printf_padding::length#3 printf_padding::length#4
 Identical Phi Values printf_padding::pad#3 printf_padding::pad#5
 Identical Phi Values printf_number_buffer::format_min_length#1 printf_number_buffer::format_min_length#0
@@ -5356,24 +5356,24 @@ Identified duplicate assignment right side [539] move16Left::$3 = move16Left::p#
 Identified duplicate assignment right side [542] move16Left::$5 = move16Left::p#2 + 2
 Identified duplicate assignment right side [544] move16Left::$6 = move16Left::p#2 + 3
 Successful SSA optimization Pass2DuplicateRValueIdentification
-Simple Condition memcpy::$1 [15] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
-Simple Condition memset::$1 [22] if(memset::num#2<=0) goto memset::@1
-Simple Condition memset::$3 [29] if(memset::dst#2!=memset::end#0) goto memset::@4
-Simple Condition strupr::$1 [36] if(0!=*strupr::src#2) goto strupr::@2
-Simple Condition strlen::$0 [48] if(0!=*strlen::str#3) goto strlen::@2
+Simple Condition memcpy::$1 [7] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
+Simple Condition memset::$1 [14] if(memset::num#2<=0) goto memset::@1
+Simple Condition memset::$3 [21] if(memset::dst#2!=memset::end#0) goto memset::@4
+Simple Condition strlen::$0 [29] if(0!=*strlen::str#3) goto strlen::@2
+Simple Condition strupr::$1 [44] if(0!=*strupr::src#2) goto strupr::@2
 Simple Condition uctoa::$0 [73] if(uctoa::radix#0==DECIMAL) goto uctoa::@1
 Simple Condition uctoa::$1 [77] if(uctoa::radix#0==HEXADECIMAL) goto uctoa::@2
 Simple Condition uctoa::$2 [81] if(uctoa::radix#0==OCTAL) goto uctoa::@3
 Simple Condition uctoa::$3 [85] if(uctoa::radix#0==BINARY) goto uctoa::@4
 Simple Condition uctoa::$5 [102] if(uctoa::digit#2<uctoa::$4) goto uctoa::@11
 Simple Condition uctoa_append::$0 [125] if(uctoa_append::value#2>=uctoa_append::sub#0) goto uctoa_append::@2
-Simple Condition cputc::$0 [131] if(cputc::c==''at) goto cputc::@1
-Simple Condition cputc::$7 [145] if(*COLCRS==$28) goto cputc::@6
-Simple Condition cputs::$2 [166] if(0!=cputs::c#1) goto cputs::@2
-Simple Condition newline::$1 [177] if(*ROWCRS!=$18) goto newline::@1
-Simple Condition newline::$3 [180] if(conio_scroll_enable==1) goto newline::@4
-Simple Condition newline::$6 [182] if(conio_display_cursor!=1) goto newline::@5
-Simple Condition setcursor::$1 [210] if(conio_display_cursor==0) goto setcursor::@1
+Simple Condition cputc::$0 [136] if(cputc::c==''at) goto cputc::@1
+Simple Condition cputc::$7 [150] if(*COLCRS==$28) goto cputc::@6
+Simple Condition cputs::$2 [164] if(0!=cputs::c#1) goto cputs::@2
+Simple Condition newline::$1 [185] if(*ROWCRS!=$18) goto newline::@1
+Simple Condition newline::$3 [188] if(conio_scroll_enable==1) goto newline::@4
+Simple Condition newline::$6 [190] if(conio_display_cursor!=1) goto newline::@5
+Simple Condition setcursor::$1 [218] if(conio_display_cursor==0) goto setcursor::@1
 Simple Condition printf_padding::$0 [229] if(printf_padding::i#2<printf_padding::length#4) goto printf_padding::@2
 Simple Condition printf_uchar::$5 [236] if(0!=printf_uchar::format_sign_always#10) goto printf_uchar::@1
 Simple Condition printf_number_buffer::$0 [258] if(0==printf_number_buffer::format_min_length#0) goto printf_number_buffer::@1
@@ -5388,10 +5388,10 @@ Simple Condition leftRotate::$3 [425] if(leftRotate::r#0==$10) goto leftRotate::
 Simple Condition md5::$11 [472] if(md5::offset#2<md5::new_len#0) goto md5::@2
 Simple Condition md5::$13 [482] if(md5::i#10<$40) goto md5::@4
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Rewriting && if()-condition to two if()s [3] toupper::$2 = toupper::$0 && toupper::$1
+Rewriting && if()-condition to two if()s [36] toupper::$2 = toupper::$0 && toupper::$1
 Rewriting ! if()-condition to reversed if() [106] uctoa::$8 = ! uctoa::$7
 Rewriting || if()-condition to two if()s [105] uctoa::$7 = uctoa::started#2 || uctoa::$6
-Rewriting || if()-condition to two if()s [136] cputc::$3 = cputc::$1 || cputc::$2
+Rewriting || if()-condition to two if()s [141] cputc::$3 = cputc::$1 || cputc::$2
 Rewriting ! if()-condition to reversed if() [264] printf_number_buffer::$5 = ! printf_number_buffer::$4
 Rewriting && if()-condition to two if()s [263] printf_number_buffer::$4 = printf_number_buffer::$3 && printf_number_buffer::padding#10
 Rewriting && if()-condition to two if()s [262] printf_number_buffer::$3 = printf_number_buffer::$1 && printf_number_buffer::$2
@@ -5407,8 +5407,8 @@ Warning! Adding boolean cast to non-boolean condition printf_number_buffer::form
 Warning! Adding boolean cast to non-boolean condition printf_number_buffer::padding#10
 Warning! Adding boolean cast to non-boolean condition printf_number_buffer::padding#10
 Warning! Adding boolean cast to non-boolean condition printf_number_buffer::padding#10
-Constant right-side identified [190] memcpy::num#0 = (unumber)$28*$17
-Constant right-side identified [199] *ROWCRS = (unumber)$18-1
+Constant right-side identified [198] memcpy::num#0 = (unumber)$28*$17
+Constant right-side identified [207] *ROWCRS = (unumber)$18-1
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant strlen::len#0 = 0
 Constant memset::c#0 = 0
@@ -5532,9 +5532,9 @@ Constant memcpy::source#1 = (void*)md5::initial_msg#0
 Successful SSA optimization Pass2ConstantIdentification
 Constant strupr::return#2 = strupr::str#0
 Successful SSA optimization Pass2ConstantIdentification
-if() condition always true - replacing block destination [180] if(conio_scroll_enable==1) goto newline::@4
-if() condition always false - eliminating [182] if(conio_display_cursor!=1) goto newline::@5
-if() condition always false - eliminating [210] if(conio_display_cursor==0) goto setcursor::@1
+if() condition always true - replacing block destination [188] if(conio_scroll_enable==1) goto newline::@4
+if() condition always false - eliminating [190] if(conio_display_cursor!=1) goto newline::@5
+if() condition always false - eliminating [218] if(conio_display_cursor==0) goto setcursor::@1
 Successful SSA optimization Pass2ConstantIfs
 Converting *(pointer+n) to pointer[n] [377] *move8Left::$0 = *move8Left::$1  -- move8Left::p#2[1]
 Converting *(pointer+n) to pointer[n] [377] *move8Left::$0 = move8Left::p#2[1]  -- move8Left::p#2[0]
@@ -5553,7 +5553,7 @@ Converting *(pointer+n) to pointer[n] [400] *move16Left::$6 = move16Left::t#0  -
 Successful SSA optimization Pass2InlineDerefIdx
 De-inlining pointer[w] to *(pointer+w)   [460] md5::msg#1[md5::initial_len#0] = $80
 Successful SSA optimization Pass2DeInlineWordDerefIdx
-Simplifying expression containing zero cputc::convertToScreenCode1_return#0 in [155] putchar::newChar#0 = cputc::convertToScreenCode1_return#0 | conio_reverse_value
+Simplifying expression containing zero cputc::convertToScreenCode1_return#0 in [173] putchar::newChar#0 = cputc::convertToScreenCode1_return#0 | conio_reverse_value
 Simplifying expression containing zero (byte*)&printf_buffer in [240] *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN) = printf_uchar::$2
 Simplifying expression containing zero (byte*)&printf_buffer in [245] printf_number_buffer::buffer_sign#0 = *((byte*)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_SIGN)
 Simplifying expression containing zero print32::dp#1 in [340] printf_uchar::uvalue#0 = print32::dp#1[0]
@@ -5567,20 +5567,20 @@ Eliminating variable h1#1 from unused block main::@return
 Eliminating variable h2#1 from unused block main::@return
 Eliminating variable h3#1 from unused block main::@return
 Eliminating variable heap_head#16 from unused block main::@return
-Removing unused block newline::@3
-Removing unused block newline::@8
-Removing PHI-reference to removed block (setcursor::@1) in block setcursor::@2
-Removing unused block setcursor::@1
 Removing unused procedure gotoxy
 Removing unused procedure block gotoxy
 Removing unused procedure block gotoxy::@1
 Removing unused procedure block gotoxy::@return
+Removing unused block newline::@3
+Removing unused block newline::@8
+Removing PHI-reference to removed block (setcursor::@1) in block setcursor::@2
+Removing unused block setcursor::@1
 Removing unused block main::@return
 Successful SSA optimization Pass2EliminateUnusedBlocks
 Eliminating unused variable heap_head#0 and assignment [43] heap_head#0 = malloc::mem#0
 Eliminating unused variable memset::return#2 and assignment [53] memset::return#2 = memset::str#3
-Eliminating unused variable memcpy::return#2 and assignment [139] memcpy::return#2 = memcpy::destination#3
-Eliminating unused variable memset::return#3 and assignment [143] memset::return#3 = memset::str#3
+Eliminating unused variable memcpy::return#2 and assignment [142] memcpy::return#2 = memcpy::destination#3
+Eliminating unused variable memset::return#3 and assignment [146] memset::return#3 = memset::str#3
 Eliminating unused variable printf_number_buffer::format_sign_always#0 and assignment [179] printf_number_buffer::format_sign_always#0 = printf_uchar::format_sign_always#10
 Eliminating unused variable printf_number_buffer::format_radix#0 and assignment [182] printf_number_buffer::format_radix#0 = printf_uchar::format_radix#10
 Eliminating unused variable move8Left::$0 and assignment [248] move8Left::$0 = move8Left::p#2
@@ -5654,7 +5654,7 @@ Successful SSA optimization Pass2AliasElimination
 Alias candidate removed (volatile)rotateLeft::r = leftRotate::$9 leftRotate::$5 
 Alias candidate removed (volatile)md5::bits_len = md5::$8 
 Alias candidate removed (volatile)leftRotate::a = md5::$67 
-Simple Condition toupper::$0 [2] if(toupper::ch#0>='a'at) goto toupper::@3
+Simple Condition toupper::$0 [29] if(toupper::ch#0>='a'at) goto toupper::@3
 Simple Condition uctoa::$11 [72] if(0!=uctoa::started#2) goto uctoa::@14
 Simple Condition cputc::$1 [96] if(cputc::c=='
 'at) goto cputc::@2
@@ -5670,7 +5670,7 @@ Simple Condition printf_number_buffer::$36 [431] if(0!=printf_number_buffer::pad
 Simple Condition printf_number_buffer::$37 [433] if(0!=printf_number_buffer::padding#10) goto printf_number_buffer::@12
 Simple Condition printf_number_buffer::$14 [434] if(0==printf_number_buffer::format_zero_padding#0) goto printf_number_buffer::@25
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Negating conditional jump and destination [2] if(toupper::ch#0<'a'at) goto toupper::@2
+Negating conditional jump and destination [29] if(toupper::ch#0<'a'at) goto toupper::@2
 Negating conditional jump and destination [182] if(0!=printf_number_buffer::format_justify_left#0) goto printf_number_buffer::@2
 Negating conditional jump and destination [197] if(0==printf_number_buffer::format_zero_padding#0) goto printf_number_buffer::@4
 Negating conditional jump and destination [206] if(0==printf_number_buffer::format_justify_left#0) goto printf_number_buffer::@return
@@ -5698,18 +5698,18 @@ Successful SSA optimization Pass2ConstantIdentification
 Alias candidate removed (volatile)rotateLeft::r = leftRotate::$9 leftRotate::$5 
 Alias candidate removed (volatile)md5::bits_len = md5::$8 
 Alias candidate removed (volatile)leftRotate::a = md5::$67 
-Inlining Noop Cast [5] memcpy::src#0 = (byte*)memcpy::source#3 keeping memcpy::source#3
-Inlining Noop Cast [6] memcpy::dst#0 = (byte*)memcpy::destination#3 keeping memcpy::destination#3
-Inlining Noop Cast [7] memcpy::$2 = (byte*)memcpy::source#3 keeping memcpy::source#3
-Inlining Noop Cast [17] memset::$4 = (byte*)memset::str#3 keeping memset::str#3
-Inlining Noop Cast [19] memset::dst#0 = (byte*)memset::str#3 keeping memset::str#3
+Inlining Noop Cast [1] memcpy::src#0 = (byte*)memcpy::source#3 keeping memcpy::source#3
+Inlining Noop Cast [2] memcpy::dst#0 = (byte*)memcpy::destination#3 keeping memcpy::destination#3
+Inlining Noop Cast [3] memcpy::$2 = (byte*)memcpy::source#3 keeping memcpy::source#3
+Inlining Noop Cast [13] memset::$4 = (byte*)memset::str#3 keeping memset::str#3
+Inlining Noop Cast [15] memset::dst#0 = (byte*)memset::str#3 keeping memset::str#3
 Inlining Noop Cast [41] malloc::return#0 = (void*)malloc::mem#0 keeping malloc::mem#0
 Inlining Noop Cast [178] printf_number_buffer::$25 = (signed byte)printf_number_buffer::format_min_length#0 keeping printf_number_buffer::format_min_length#0
 Successful SSA optimization Pass2NopCastInlining
 Inlining Noop Cast [45] malloc::return#2 = (void*)malloc::mem#0 keeping malloc::mem#0
 Successful SSA optimization Pass2NopCastInlining
-Inlining Noop Cast [126] memcpy::source#0 = (void*)newline::$7 keeping memcpy::source#0
-Inlining Noop Cast [129] memset::str#1 = (void*)newline::$9 keeping memset::str#1
+Inlining Noop Cast [129] memcpy::source#0 = (void*)newline::$7 keeping memcpy::source#0
+Inlining Noop Cast [132] memset::str#1 = (void*)newline::$9 keeping memset::str#1
 Inlining Noop Cast [271] md5::msg#1 = (byte*)md5::$6 keeping md5::msg#1
 Inlining Noop Cast [280] memcpy::destination#2 = (void*)md5::$9 keeping memcpy::destination#2
 Inlining Noop Cast [285] md5::w#0 = (dword*)md5::$12 keeping md5::w#0
@@ -5718,7 +5718,7 @@ Inlining Noop Cast [272] memcpy::destination#1 = (void*)(byte*)md5::msg#1 keepin
 Successful SSA optimization Pass2NopCastInlining
 Rewriting multiplication to remove identity multiply/divide [43] malloc::size#0 = calloc::nitems#0 * calloc::size#0
 Rewriting multiplication to remove identity multiply/divide [47] memset::num#0 = calloc::nitems#0 * calloc::size#0
-Rewriting multiplication to use shift and addition[116] cursorLocation::$0 = cursorLocation::$3 * $28
+Rewriting multiplication to use shift and addition[119] cursorLocation::$0 = cursorLocation::$3 * $28
 Rewriting multiplication to use shift and addition[203] mul3::return#0 = mul3::$1 * 3
 Rewriting multiplication to use shift and addition[206] mul5::return#0 = mul5::$1 * 5
 Rewriting multiplication to use shift and addition[209] mul7::return#0 = mul7::$1 * 7
@@ -6041,10 +6041,10 @@ Removing unused block printf_number_buffer::@21
 Removing unused block printf_number_buffer::@25
 Removing unused block printf_number_buffer::@26
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant calloc::size#0
 Eliminating unused constant BINARY
 Eliminating unused constant OCTAL
 Eliminating unused constant DECIMAL
-Eliminating unused constant calloc::size#0
 Eliminating unused constant RADIX_BINARY_VALUES_CHAR
 Eliminating unused constant RADIX_OCTAL_VALUES_CHAR
 Eliminating unused constant RADIX_DECIMAL_VALUES_CHAR
@@ -8823,12 +8823,12 @@ Uplift Scope [malloc] 1,102: zp[2]:330 [ malloc::size#0 ] 333.67: zp[2]:389 [ ma
 Uplift Scope [] 103.26: zp[4]:148 [ h3#10 h3#3 ] 69.61: zp[4]:144 [ h2#10 h2#3 ] 52.8: zp[4]:140 [ h1#10 h1#3 ] 42.71: zp[4]:136 [ h0#10 h0#3 ] 0: mem[12] [ printf_buffer ] 
 Uplift Scope [calloc] 53.25: zp[2]:222 [ calloc::nitems#0 ] 35.5: zp[2]:332 [ calloc::return#0 ] 22: zp[2]:224 [ calloc::return#2 ] 
 Uplift Scope [RADIX] 
+Uplift Scope [cputln] 
 Uplift Scope [ATARI_ANTIC] 
 Uplift Scope [ATARI_GTIA_READ] 
 Uplift Scope [ATARI_GTIA_WRITE] 
 Uplift Scope [ATARI_POKEY_READ] 
 Uplift Scope [ATARI_POKEY_WRITE] 
-Uplift Scope [cputln] 
 Uplift Scope [printf_format_number] 
 Uplift Scope [printf_buffer_number] 
 Uplift Scope [printf_format_string] 
@@ -8864,12 +8864,12 @@ Uplifting [malloc] best 793715 combination zp[2]:330 [ malloc::size#0 ] zp[2]:38
 Uplifting [] best 793715 combination zp[4]:148 [ h3#10 h3#3 ] zp[4]:144 [ h2#10 h2#3 ] zp[4]:140 [ h1#10 h1#3 ] zp[4]:136 [ h0#10 h0#3 ] mem[12] [ printf_buffer ] 
 Uplifting [calloc] best 793715 combination zp[2]:222 [ calloc::nitems#0 ] zp[2]:332 [ calloc::return#0 ] zp[2]:224 [ calloc::return#2 ] 
 Uplifting [RADIX] best 793715 combination 
+Uplifting [cputln] best 793715 combination 
 Uplifting [ATARI_ANTIC] best 793715 combination 
 Uplifting [ATARI_GTIA_READ] best 793715 combination 
 Uplifting [ATARI_GTIA_WRITE] best 793715 combination 
 Uplifting [ATARI_POKEY_READ] best 793715 combination 
 Uplifting [ATARI_POKEY_WRITE] best 793715 combination 
-Uplifting [cputln] best 793715 combination 
 Uplifting [printf_format_number] best 793715 combination 
 Uplifting [printf_buffer_number] best 793715 combination 
 Uplifting [printf_format_string] best 793715 combination 

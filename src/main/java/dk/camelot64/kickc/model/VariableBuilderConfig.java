@@ -9,7 +9,7 @@ import java.util.*;
  * Holds settings specified using <code>#pragma var_model(...)</code>
  * The parameters to the pragma has the form <i>scope</i>_<i>type</i>_<i>optimization</i>_<i>memoryarea</i>.
  * <ul>
- *    <li><i>scope</i> is one of <i>global</i>, <i>local</i> or <i>parameter</i></li>
+ *    <li><i>scope</i> is one of <i>global</i>, <i>local</i>, <i>intermediate</i>, <i>parameter</i> or <i>member</i></li>
  *    <li><i>type</i> is one of <i>struct</i>, <i>array</i>, <i>integer</i>, <i>pointer</i></li>
  *    <li><i>optimization</i> is one of <i>ma</i> (meaning multiple-assignment or load/store), <i>ssa</i> (meaning single-static-assignment)</li>
  *    <li><i>memoryarea</i> is one of <i>zp</i> (meaning zeropage), <i>mem</i> (meaning main memory)</li>
@@ -93,16 +93,18 @@ public class VariableBuilderConfig {
       config.addSetting("parameter_ssa", StatementSource.NONE);
       // Pointers are always on zeropage
       config.addSetting("pointer_zp", StatementSource.NONE);
+      // Pointers are always on zeropage
+      config.addSetting("intermediate_var_zp", StatementSource.NONE);
    }
 
    /** The different scopes. */
    public enum Scope {
-      LOCAL, GLOBAL, PARAMETER, MEMBER
+      INTERMEDIATE, LOCAL, GLOBAL, PARAMETER, MEMBER
    }
 
    /** The different types. */
    public enum Type {
-      INTEGER, POINTER, STRUCT, ARRAY
+      INTEGER, POINTER, STRUCT, ARRAY, VAR
    }
 
    /** The optimizations. */
@@ -207,6 +209,9 @@ public class VariableBuilderConfig {
       } else if(paramElement.equals("parameter")) {
          paramElements.remove(0);
          return Arrays.asList(Scope.PARAMETER);
+      } else if(paramElement.equals("intermediate")) {
+         paramElements.remove(0);
+         return Arrays.asList(Scope.INTERMEDIATE);
       } else
          return Arrays.asList(Scope.values());
    }
@@ -232,6 +237,9 @@ public class VariableBuilderConfig {
       } else if(paramElement.equals("struct")) {
          paramElements.remove(0);
          return Arrays.asList(Type.STRUCT);
+      } else if(paramElement.equals("var")) {
+         paramElements.remove(0);
+         return Arrays.asList(Type.VAR);
       } else
          return Arrays.asList(Type.values());
    }
@@ -289,9 +297,11 @@ public class VariableBuilderConfig {
       return settings.get(new ScopeType(scope, type));
    }
 
-   public static Scope getScope(boolean isScopeGlobal, boolean isScopeLocal, boolean isScopeParameter, boolean isScopeMember) {
+   public static Scope getScope(boolean isScopeGlobal, boolean isScopeLocal, boolean isScopeIntermediate, boolean isScopeParameter, boolean isScopeMember) {
       if(isScopeGlobal)
          return Scope.GLOBAL;
+      if(isScopeIntermediate)
+         return Scope.INTERMEDIATE;
       if(isScopeLocal)
          return Scope.LOCAL;
       if(isScopeParameter)
@@ -301,7 +311,7 @@ public class VariableBuilderConfig {
       throw new InternalError("Unknown scope!");
    }
 
-   public static Type getType(boolean isTypeInteger, boolean isTypeArray, boolean isTypePointer, boolean isTypeStruct) {
+   public static Type getType(boolean isTypeInteger, boolean isTypeArray, boolean isTypePointer, boolean isTypeStruct, boolean isTypeVar) {
       if(isTypeInteger)
          return Type.INTEGER;
       if(isTypeArray)
@@ -310,6 +320,8 @@ public class VariableBuilderConfig {
          return Type.POINTER;
       if(isTypeStruct)
          return Type.STRUCT;
+      if(isTypeVar)
+         return Type.VAR;
       throw new InternalError("Unknown type!");
    }
 

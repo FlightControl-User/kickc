@@ -750,7 +750,7 @@ splash_run::@17: scope:[splash_run]  from splash_run::SEI1
   *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
   *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   *PROCPORT = PROCPORT_RAM_ALL
-  memset::str#0 = (void*)$4000
+  memset::str#0 = (void*)(byte*)$4000
   memset::c#0 = 0
   memset::num#0 = $c00
   call memset 
@@ -3698,7 +3698,7 @@ constant byte* const RENDER_INDEX = (byte*)$b600
 constant const byte RENDER_OFFSET_CANVAS_HI = $50
 constant const byte RENDER_OFFSET_CANVAS_LO = 0
 constant const byte RENDER_OFFSET_YPOS_INC = $a0
-constant byte** RENDER_XCOLS[$1a]  = { (byte*)0, (byte*)1, (byte*)2, (byte*)$400, (byte*)$401, (byte*)$402, (byte*)$800, (byte*)$801, (byte*)$802, (byte*)$c00, (byte*)$c01, (byte*)$c02, (byte*)$1000, (byte*)$1001, (byte*)$1002, (byte*)$1400, (byte*)$1401, (byte*)$1402, (byte*)$1800, (byte*)$1801, (byte*)$1802, (byte*)$1c00, (byte*)$1c01, (byte*)$1c02, (byte*)0, (byte*)0 }
+constant byte** RENDER_XCOLS[$1a]  = { 0, 1, 2, $400, $401, $402, $800, $801, $802, $c00, $c01, $c02, $1000, $1001, $1002, $1400, $1401, $1402, $1800, $1801, $1802, $1c00, $1c01, $1c02, 0, 0 }
 constant word* RENDER_YPOS[$95]  = { (word)0+0, (word)0+0, (word)0+0, (word)0+6, (word)0+$c, (word)0+$12, (word)0+$18, (word)0+$1e, (word)0+$24, (word)0+$2a, (word)0+$30, (word)0+$36, (word)0+$3c, (word)$40+3, (word)$40+9, (word)$40+$f, (word)$40+$15, (word)$40+$1b, (word)$40+$21, (word)$40+$27, (word)$40+$2d, (word)$40+$33, (word)$40+$39, (word)$80+0, (word)$80+6, (word)$80+$c, (word)$80+$12, (word)$80+$18, (word)$80+$1e, (word)$80+$24, (word)$80+$2a, (word)$80+$30, (word)$80+$36, (word)$80+$3c, (word)$c0+3, (word)$c0+9, (word)$c0+$f, (word)$c0+$15, (word)$c0+$1b, (word)$c0+$21, (word)$c0+$27, (word)$c0+$2d, (word)$c0+$33, (word)$c0+$39, (word)$100+0, (word)$100+6, (word)$100+$c, (word)$100+$12, (word)$100+$18, (word)$100+$1e, (word)$100+$24, (word)$100+$2a, (word)$100+$30, (word)$100+$36, (word)$100+$3c, (word)$140+3, (word)$140+9, (word)$140+$f, (word)$140+$15, (word)$140+$1b, (word)$140+$21, (word)$140+$27, (word)$140+$2d, (word)$140+$33, (word)$140+$39, (word)$180+0, (word)$180+6, (word)$180+$c, (word)$180+$12, (word)$180+$18, (word)$180+$1e, (word)$180+$24, (word)$180+$2a, (word)$180+$30, (word)$180+$36, (word)$180+$3c, (word)$1c0+3, (word)$1c0+9, (word)$1c0+$f, (word)$1c0+$15, (word)$1c0+$1b, (word)$1c0+$21, (word)$1c0+$27, (word)$1c0+$2d, (word)$1c0+$33, (word)$1c0+$39, (word)$200+0, (word)$200+6, (word)$200+$c, (word)$200+$12, (word)$200+$18, (word)$200+$1e, (word)$200+$24, (word)$200+$2a, (word)$200+$30, (word)$200+$36, (word)$200+$3c, (word)$240+3, (word)$240+9, (word)$240+$f, (word)$240+$15, (word)$240+$1b, (word)$240+$21, (word)$240+$27, (word)$240+$2d, (word)$240+$33, (word)$240+$39, (word)$280+0, (word)$280+6, (word)$280+$c, (word)$280+$12, (word)$280+$18, (word)$280+$1e, (word)$280+$24, (word)$280+$2a, (word)$280+$30, (word)$280+$36, (word)$280+$3c, (word)$2c0+3, (word)$2c0+9, (word)$2c0+$f, (word)$2c0+$15, (word)$2c0+$1b, (word)$2c0+$21, (word)$2c0+$27, (word)$2c0+$2d, (word)$2c0+$33, (word)$2c0+$39, (word)$300+0, (word)$300+6, (word)$300+$c, (word)$300+$12, (word)$300+$18, (word)$300+$1e, (word)$300+$24, (word)$300+$2a, (word)$300+$30, (word)$300+$36, (word)$300+$3c, (word)$340+3, (word)$340+9, (word)$340+$f, (word)$340+$15, (word)$340+$1b, (word)$340+$21, (word)$340+$27, (word)$340+$2d, (word)$340+$33, (word)$340+$39 }
 constant word* RENDER_YPOS_9TH[$95]  = { (word)0+3, (word)0+3, (word)0+3, (word)0+9, (word)0+$f, (word)0+$15, (word)0+$1b, (word)0+$21, (word)0+$27, (word)0+$2d, (word)0+$33, (word)0+$39, (word)$40+0, (word)$40+6, (word)$40+$c, (word)$40+$12, (word)$40+$18, (word)$40+$1e, (word)$40+$24, (word)$40+$2a, (word)$40+$30, (word)$40+$36, (word)$40+$3c, (word)$80+3, (word)$80+9, (word)$80+$f, (word)$80+$15, (word)$80+$1b, (word)$80+$21, (word)$80+$27, (word)$80+$2d, (word)$80+$33, (word)$80+$39, (word)$c0+0, (word)$c0+6, (word)$c0+$c, (word)$c0+$12, (word)$c0+$18, (word)$c0+$1e, (word)$c0+$24, (word)$c0+$2a, (word)$c0+$30, (word)$c0+$36, (word)$c0+$3c, (word)$100+3, (word)$100+9, (word)$100+$f, (word)$100+$15, (word)$100+$1b, (word)$100+$21, (word)$100+$27, (word)$100+$2d, (word)$100+$33, (word)$100+$39, (word)$140+0, (word)$140+6, (word)$140+$c, (word)$140+$12, (word)$140+$18, (word)$140+$1e, (word)$140+$24, (word)$140+$2a, (word)$140+$30, (word)$140+$36, (word)$140+$3c, (word)$180+3, (word)$180+9, (word)$180+$f, (word)$180+$15, (word)$180+$1b, (word)$180+$21, (word)$180+$27, (word)$180+$2d, (word)$180+$33, (word)$180+$39, (word)$1c0+0, (word)$1c0+6, (word)$1c0+$c, (word)$1c0+$12, (word)$1c0+$18, (word)$1c0+$1e, (word)$1c0+$24, (word)$1c0+$2a, (word)$1c0+$30, (word)$1c0+$36, (word)$1c0+$3c, (word)$200+3, (word)$200+9, (word)$200+$f, (word)$200+$15, (word)$200+$1b, (word)$200+$21, (word)$200+$27, (word)$200+$2d, (word)$200+$33, (word)$200+$39, (word)$240+0, (word)$240+6, (word)$240+$c, (word)$240+$12, (word)$240+$18, (word)$240+$1e, (word)$240+$24, (word)$240+$2a, (word)$240+$30, (word)$240+$36, (word)$240+$3c, (word)$280+3, (word)$280+9, (word)$280+$f, (word)$280+$15, (word)$280+$1b, (word)$280+$21, (word)$280+$27, (word)$280+$2d, (word)$280+$33, (word)$280+$39, (word)$2c0+0, (word)$2c0+6, (word)$2c0+$c, (word)$2c0+$12, (word)$2c0+$18, (word)$2c0+$1e, (word)$2c0+$24, (word)$2c0+$2a, (word)$2c0+$30, (word)$2c0+$36, (word)$2c0+$3c, (word)$300+3, (word)$300+9, (word)$300+$f, (word)$300+$15, (word)$300+$1b, (word)$300+$21, (word)$300+$27, (word)$300+$2d, (word)$300+$33, (word)$300+$39, (word)$340+0, (word)$340+6, (word)$340+$c, (word)$340+$12, (word)$340+$18, (word)$340+$1e, (word)$340+$24, (word)$340+$2a, (word)$340+$30, (word)$340+$36, (word)$340+$3c }
 constant byte* RENDER_YPOS_INC[$a0]  = { 0, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7 }
@@ -5120,7 +5120,7 @@ volatile byte pacman_lives loadstore
 void pacman_sound_init()
 void pacman_sound_play()
 bool~ pacman_sound_play::$0
-byte~ pacman_sound_play::$1
+word~ pacman_sound_play::$1
 bool~ pacman_sound_play::$2
 bool~ pacman_sound_play::$3
 bool~ pacman_sound_play::$4
@@ -6085,32 +6085,6 @@ Simplifying constant integer cast $c
 Simplifying constant integer cast BOB_ROW_SIZE*(unumber)$12
 Simplifying constant integer cast $12
 Simplifying constant pointer cast (byte*) 46592
-Simplifying constant pointer cast (byte*) 0
-Simplifying constant pointer cast (byte*) 1
-Simplifying constant pointer cast (byte*) 2
-Simplifying constant pointer cast (byte*) 1024
-Simplifying constant pointer cast (byte*) 1025
-Simplifying constant pointer cast (byte*) 1026
-Simplifying constant pointer cast (byte*) 2048
-Simplifying constant pointer cast (byte*) 2049
-Simplifying constant pointer cast (byte*) 2050
-Simplifying constant pointer cast (byte*) 3072
-Simplifying constant pointer cast (byte*) 3073
-Simplifying constant pointer cast (byte*) 3074
-Simplifying constant pointer cast (byte*) 4096
-Simplifying constant pointer cast (byte*) 4097
-Simplifying constant pointer cast (byte*) 4098
-Simplifying constant pointer cast (byte*) 5120
-Simplifying constant pointer cast (byte*) 5121
-Simplifying constant pointer cast (byte*) 5122
-Simplifying constant pointer cast (byte*) 6144
-Simplifying constant pointer cast (byte*) 6145
-Simplifying constant pointer cast (byte*) 6146
-Simplifying constant pointer cast (byte*) 7168
-Simplifying constant pointer cast (byte*) 7169
-Simplifying constant pointer cast (byte*) 7170
-Simplifying constant pointer cast (byte*) 0
-Simplifying constant pointer cast (byte*) 0
 Simplifying constant integer cast 2
 Simplifying constant pointer cast (byte*) 59904
 Simplifying constant pointer cast (byte*) 42752
@@ -6188,7 +6162,7 @@ Simplifying constant integer cast $19
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
-Simplifying constant pointer cast (void*) 16384
+Simplifying constant pointer cast (byte*) 16384
 Simplifying constant integer cast 0
 Simplifying constant integer cast $c00
 Simplifying constant integer cast $2000
@@ -7012,59 +6986,56 @@ Inferred type updated to byte in choose_direction::$10 = choose_direction::ydiff
 Inferred type updated to byte in choose_direction::$14 = choose_direction::ydiff#2 + 1
 Inferred type updated to byte in choose_direction::$18 = choose_direction::xdiff#3 - 1
 Inferred type updated to byte in choose_direction::$22 = choose_direction::xdiff#4 + 1
-Adding pointer type conversion cast (byte*) render::$7 in render::$7 = render::$1 w= (byte)render::$2
-Adding pointer type conversion cast (byte*) render_tiles::$10 in render_tiles::$10 = render_tiles::$4 w= (byte)render_tiles::$5
-Successful SSA optimization PassNAddTypeConversionAssignment
 Inversing boolean not [20] memset::$1 = memset::num#5 <= 0 from [19] memset::$0 = memset::num#5 > 0
 Inversing boolean not [53] merge_code::$2 = merge_code::cycle_budget#0 != merge_code::RASTER_EXIT from [52] merge_code::$1 = merge_code::cycle_budget#0 == merge_code::RASTER_EXIT
 Inversing boolean not [122] pacman_sound_play::$0 = 0 == pacman_ch1_enabled from [121] pacman_sound_play::$4 = 0 != pacman_ch1_enabled
 Inversing boolean not [129] pacman_sound_play::$3 = pacman_ch1_idx != pacman_sound_play::$1 from [128] pacman_sound_play::$2 = pacman_ch1_idx == pacman_sound_play::$1
 Inversing boolean not [143] init_render_index::$2 = init_render_index::x_col#3 < $18 from [142] init_render_index::$1 = init_render_index::x_col#3 >= $18
 Inversing boolean not [170] init_render_index::$8 = init_render_index::ypos_inc_offset#2 < $17 from [169] init_render_index::$7 = init_render_index::ypos_inc_offset#2 >= $17
-Inversing boolean not [329] done_run::$9 = 0 == done_run::$8 from [328] done_run::$13 = 0 != done_run::$8
-Inversing boolean not [332] done_run::$10 = 0 == music_play_next from [331] done_run::$14 = 0 != music_play_next
-Inversing boolean not [406] splash_run::$26 = 0 == splash_run::$25 from [405] splash_run::$35 = 0 != splash_run::$25
-Inversing boolean not [495] splash_run::$31 = 0 == splash_run::$30 from [494] splash_run::$36 = 0 != splash_run::$30
-Inversing boolean not [498] splash_run::$32 = 0 == music_play_next from [497] splash_run::$37 = 0 != music_play_next
-Inversing boolean not [618] level_show::$3 = TILES_TYPE[level_show::tile_left#0] != PILL from [617] level_show::$2 = TILES_TYPE[level_show::tile_left#0] == PILL
-Inversing boolean not [627] level_show::$5 = TILES_TYPE[level_show::tile_right#0] != PILL from [626] level_show::$4 = TILES_TYPE[level_show::tile_right#0] == PILL
-Inversing boolean not [694] init_level_tile_directions::$5 = TILES_TYPE[init_level_tile_directions::$3] == WALL from [693] init_level_tile_directions::$4 = TILES_TYPE[init_level_tile_directions::$3] != WALL
-Inversing boolean not [708] init_level_tile_directions::$9 = TILES_TYPE[init_level_tile_directions::$7] == WALL from [707] init_level_tile_directions::$8 = TILES_TYPE[init_level_tile_directions::$7] != WALL
-Inversing boolean not [721] init_level_tile_directions::$13 = TILES_TYPE[init_level_tile_directions::$11] == WALL from [720] init_level_tile_directions::$12 = TILES_TYPE[init_level_tile_directions::$11] != WALL
-Inversing boolean not [734] init_level_tile_directions::$17 = TILES_TYPE[init_level_tile_directions::$15] == WALL from [733] init_level_tile_directions::$16 = TILES_TYPE[init_level_tile_directions::$15] != WALL
-Inversing boolean not [838] game_logic::$1 = game_playable != 0 from [837] game_logic::$0 = game_playable == 0
-Inversing boolean not [890] game_logic::$23 = ghosts_mode != FRIGHTENED from [889] game_logic::$22 = ghosts_mode == FRIGHTENED
-Inversing boolean not [937] game_logic::$57 = ghosts_mode_count <= $32 from [936] game_logic::$56 = ghosts_mode_count > $32
-Inversing boolean not [944] game_logic::$55 = ghosts_mode_count <= $96 from [943] game_logic::$54 = ghosts_mode_count > $96
-Inversing boolean not [948] game_logic::$51 = ghosts_mode != FRIGHTENED from [947] game_logic::$50 = ghosts_mode == FRIGHTENED
-Inversing boolean not [952] game_logic::$53 = ghosts_mode_count <= $32 from [951] game_logic::$52 = ghosts_mode_count > $32
-Inversing boolean not [962] game_logic::$58 = 0 == game_logic::do_reverse#4 from [961] game_logic::$219 = 0 != game_logic::do_reverse#4
-Inversing boolean not [992] game_logic::$74 = pill_count != 0 from [991] game_logic::$73 = pill_count == 0
-Inversing boolean not [996] game_logic::$64 = TILES_TYPE[game_logic::tile_id#1] != POWERUP from [995] game_logic::$63 = TILES_TYPE[game_logic::tile_id#1] == POWERUP
-Inversing boolean not [1073] game_logic::$124 = ghost4_respawn != 0 from [1072] game_logic::$123 = ghost4_respawn == 0
-Inversing boolean not [1085] game_logic::$108 = ghost4_direction != UP from [1084] game_logic::$107 = ghost4_direction == UP
-Inversing boolean not [1142] game_logic::$122 = ghost4_xfine != $61 from [1141] game_logic::$121 = ghost4_xfine == $61
-Inversing boolean not [1151] game_logic::$145 = ghost3_respawn != 0 from [1150] game_logic::$144 = ghost3_respawn == 0
-Inversing boolean not [1163] game_logic::$129 = ghost3_direction != UP from [1162] game_logic::$128 = ghost3_direction == UP
-Inversing boolean not [1220] game_logic::$143 = ghost3_xfine != $61 from [1219] game_logic::$142 = ghost3_xfine == $61
-Inversing boolean not [1229] game_logic::$166 = ghost2_respawn != 0 from [1228] game_logic::$165 = ghost2_respawn == 0
-Inversing boolean not [1241] game_logic::$150 = ghost2_direction != UP from [1240] game_logic::$149 = ghost2_direction == UP
-Inversing boolean not [1298] game_logic::$164 = ghost2_xfine != $61 from [1297] game_logic::$163 = ghost2_xfine == $61
-Inversing boolean not [1307] game_logic::$187 = ghost1_respawn != 0 from [1306] game_logic::$186 = ghost1_respawn == 0
-Inversing boolean not [1319] game_logic::$171 = ghost1_direction != UP from [1318] game_logic::$170 = ghost1_direction == UP
-Inversing boolean not [1376] game_logic::$185 = ghost1_xfine != $61 from [1375] game_logic::$184 = ghost1_xfine == $61
-Inversing boolean not [1391] game_logic::$192 = pacman_direction != UP from [1390] game_logic::$191 = pacman_direction == UP
-Inversing boolean not [1419] game_logic::$203 = game_logic::joy_directions#0 == 0 from [1418] game_logic::$202 = game_logic::joy_directions#0 != 0
-Inversing boolean not [1427] game_logic::$206 = game_logic::new_direction#0 == 0 from [1426] game_logic::$205 = game_logic::new_direction#0 != 0
-Inversing boolean not [1433] game_logic::$209 = pacman_xfine != $61 from [1432] game_logic::$208 = pacman_xfine == $61
-Inversing boolean not [1445] choose_direction::$3 = 0 == choose_direction::$2 from [1444] choose_direction::$26 = 0 != choose_direction::$2
-Inversing boolean not [1450] choose_direction::$5 = 0 == choose_direction::$4 from [1449] choose_direction::$27 = 0 != choose_direction::$4
-Inversing boolean not [1457] choose_direction::$13 = choose_direction::dist_up#0 >= choose_direction::dist_min#5 from [1456] choose_direction::$12 = choose_direction::dist_up#0 < choose_direction::dist_min#5
-Inversing boolean not [1465] choose_direction::$7 = 0 == choose_direction::$6 from [1464] choose_direction::$28 = 0 != choose_direction::$6
-Inversing boolean not [1472] choose_direction::$17 = choose_direction::dist_down#0 >= choose_direction::dist_min#6 from [1471] choose_direction::$16 = choose_direction::dist_down#0 < choose_direction::dist_min#6
-Inversing boolean not [1480] choose_direction::$9 = 0 == choose_direction::$8 from [1479] choose_direction::$29 = 0 != choose_direction::$8
-Inversing boolean not [1487] choose_direction::$21 = choose_direction::dist_left#0 >= choose_direction::dist_min#7 from [1486] choose_direction::$20 = choose_direction::dist_left#0 < choose_direction::dist_min#7
-Inversing boolean not [1499] choose_direction::$25 = choose_direction::dist_right#0 >= choose_direction::dist_min#8 from [1498] choose_direction::$24 = choose_direction::dist_right#0 < choose_direction::dist_min#8
+Inversing boolean not [327] done_run::$9 = 0 == done_run::$8 from [326] done_run::$13 = 0 != done_run::$8
+Inversing boolean not [330] done_run::$10 = 0 == music_play_next from [329] done_run::$14 = 0 != music_play_next
+Inversing boolean not [404] splash_run::$26 = 0 == splash_run::$25 from [403] splash_run::$35 = 0 != splash_run::$25
+Inversing boolean not [493] splash_run::$31 = 0 == splash_run::$30 from [492] splash_run::$36 = 0 != splash_run::$30
+Inversing boolean not [496] splash_run::$32 = 0 == music_play_next from [495] splash_run::$37 = 0 != music_play_next
+Inversing boolean not [616] level_show::$3 = TILES_TYPE[level_show::tile_left#0] != PILL from [615] level_show::$2 = TILES_TYPE[level_show::tile_left#0] == PILL
+Inversing boolean not [625] level_show::$5 = TILES_TYPE[level_show::tile_right#0] != PILL from [624] level_show::$4 = TILES_TYPE[level_show::tile_right#0] == PILL
+Inversing boolean not [692] init_level_tile_directions::$5 = TILES_TYPE[init_level_tile_directions::$3] == WALL from [691] init_level_tile_directions::$4 = TILES_TYPE[init_level_tile_directions::$3] != WALL
+Inversing boolean not [706] init_level_tile_directions::$9 = TILES_TYPE[init_level_tile_directions::$7] == WALL from [705] init_level_tile_directions::$8 = TILES_TYPE[init_level_tile_directions::$7] != WALL
+Inversing boolean not [719] init_level_tile_directions::$13 = TILES_TYPE[init_level_tile_directions::$11] == WALL from [718] init_level_tile_directions::$12 = TILES_TYPE[init_level_tile_directions::$11] != WALL
+Inversing boolean not [732] init_level_tile_directions::$17 = TILES_TYPE[init_level_tile_directions::$15] == WALL from [731] init_level_tile_directions::$16 = TILES_TYPE[init_level_tile_directions::$15] != WALL
+Inversing boolean not [836] game_logic::$1 = game_playable != 0 from [835] game_logic::$0 = game_playable == 0
+Inversing boolean not [888] game_logic::$23 = ghosts_mode != FRIGHTENED from [887] game_logic::$22 = ghosts_mode == FRIGHTENED
+Inversing boolean not [935] game_logic::$57 = ghosts_mode_count <= $32 from [934] game_logic::$56 = ghosts_mode_count > $32
+Inversing boolean not [942] game_logic::$55 = ghosts_mode_count <= $96 from [941] game_logic::$54 = ghosts_mode_count > $96
+Inversing boolean not [946] game_logic::$51 = ghosts_mode != FRIGHTENED from [945] game_logic::$50 = ghosts_mode == FRIGHTENED
+Inversing boolean not [950] game_logic::$53 = ghosts_mode_count <= $32 from [949] game_logic::$52 = ghosts_mode_count > $32
+Inversing boolean not [960] game_logic::$58 = 0 == game_logic::do_reverse#4 from [959] game_logic::$219 = 0 != game_logic::do_reverse#4
+Inversing boolean not [990] game_logic::$74 = pill_count != 0 from [989] game_logic::$73 = pill_count == 0
+Inversing boolean not [994] game_logic::$64 = TILES_TYPE[game_logic::tile_id#1] != POWERUP from [993] game_logic::$63 = TILES_TYPE[game_logic::tile_id#1] == POWERUP
+Inversing boolean not [1071] game_logic::$124 = ghost4_respawn != 0 from [1070] game_logic::$123 = ghost4_respawn == 0
+Inversing boolean not [1083] game_logic::$108 = ghost4_direction != UP from [1082] game_logic::$107 = ghost4_direction == UP
+Inversing boolean not [1140] game_logic::$122 = ghost4_xfine != $61 from [1139] game_logic::$121 = ghost4_xfine == $61
+Inversing boolean not [1149] game_logic::$145 = ghost3_respawn != 0 from [1148] game_logic::$144 = ghost3_respawn == 0
+Inversing boolean not [1161] game_logic::$129 = ghost3_direction != UP from [1160] game_logic::$128 = ghost3_direction == UP
+Inversing boolean not [1218] game_logic::$143 = ghost3_xfine != $61 from [1217] game_logic::$142 = ghost3_xfine == $61
+Inversing boolean not [1227] game_logic::$166 = ghost2_respawn != 0 from [1226] game_logic::$165 = ghost2_respawn == 0
+Inversing boolean not [1239] game_logic::$150 = ghost2_direction != UP from [1238] game_logic::$149 = ghost2_direction == UP
+Inversing boolean not [1296] game_logic::$164 = ghost2_xfine != $61 from [1295] game_logic::$163 = ghost2_xfine == $61
+Inversing boolean not [1305] game_logic::$187 = ghost1_respawn != 0 from [1304] game_logic::$186 = ghost1_respawn == 0
+Inversing boolean not [1317] game_logic::$171 = ghost1_direction != UP from [1316] game_logic::$170 = ghost1_direction == UP
+Inversing boolean not [1374] game_logic::$185 = ghost1_xfine != $61 from [1373] game_logic::$184 = ghost1_xfine == $61
+Inversing boolean not [1389] game_logic::$192 = pacman_direction != UP from [1388] game_logic::$191 = pacman_direction == UP
+Inversing boolean not [1417] game_logic::$203 = game_logic::joy_directions#0 == 0 from [1416] game_logic::$202 = game_logic::joy_directions#0 != 0
+Inversing boolean not [1425] game_logic::$206 = game_logic::new_direction#0 == 0 from [1424] game_logic::$205 = game_logic::new_direction#0 != 0
+Inversing boolean not [1431] game_logic::$209 = pacman_xfine != $61 from [1430] game_logic::$208 = pacman_xfine == $61
+Inversing boolean not [1443] choose_direction::$3 = 0 == choose_direction::$2 from [1442] choose_direction::$26 = 0 != choose_direction::$2
+Inversing boolean not [1448] choose_direction::$5 = 0 == choose_direction::$4 from [1447] choose_direction::$27 = 0 != choose_direction::$4
+Inversing boolean not [1455] choose_direction::$13 = choose_direction::dist_up#0 >= choose_direction::dist_min#5 from [1454] choose_direction::$12 = choose_direction::dist_up#0 < choose_direction::dist_min#5
+Inversing boolean not [1463] choose_direction::$7 = 0 == choose_direction::$6 from [1462] choose_direction::$28 = 0 != choose_direction::$6
+Inversing boolean not [1470] choose_direction::$17 = choose_direction::dist_down#0 >= choose_direction::dist_min#6 from [1469] choose_direction::$16 = choose_direction::dist_down#0 < choose_direction::dist_min#6
+Inversing boolean not [1478] choose_direction::$9 = 0 == choose_direction::$8 from [1477] choose_direction::$29 = 0 != choose_direction::$8
+Inversing boolean not [1485] choose_direction::$21 = choose_direction::dist_left#0 >= choose_direction::dist_min#7 from [1484] choose_direction::$20 = choose_direction::dist_left#0 < choose_direction::dist_min#7
+Inversing boolean not [1497] choose_direction::$25 = choose_direction::dist_right#0 >= choose_direction::dist_min#8 from [1496] choose_direction::$24 = choose_direction::dist_right#0 < choose_direction::dist_min#8
 Successful SSA optimization Pass2UnaryNotSimplification
 Alias candidate removed (volatile)pill_count = gameplay_run::$4 
 Alias candidate removed (volatile)frame = irq_screen_top::$2 
@@ -7125,7 +7096,6 @@ Alias init_render_index::x_col#10 = init_render_index::x_col#9 init_render_index
 Alias init_render_index::canvas#0 = init_render_index::$4 
 Alias init_render_index::ypos_inc_offset#2 = init_render_index::ypos_inc_offset#5 
 Alias render::ytile#0 = render::$0 
-Alias render::render_index_xcol#0 = render::$7 
 Alias render::canvas_offset#0 = render::$8 
 Alias render::canvas1#0 = render::$3 
 Alias render::canvas2#0 = render::$4 
@@ -7138,7 +7108,6 @@ Alias render::ypix#1 = render::ypix#2
 Alias render::pixels#2 = render::pixels#5 render::pixels#3 
 Alias render_tiles::tile_left_pixels#0 = render_tiles::$1 
 Alias render_tiles::tile_right_pixels#0 = render_tiles::$3 
-Alias render_tiles::render_index_xcol#0 = render_tiles::$10 
 Alias render_tiles::canvas_offset#0 = render_tiles::$11 
 Alias render_tiles::canvas1#0 = render_tiles::$6 
 Alias render_tiles::canvas2#0 = render_tiles::$7 
@@ -7431,7 +7400,7 @@ Successful SSA optimization Pass2IdenticalPhiElimination
 Identical Phi Values memset::return#0 memset::str#6
 Identical Phi Values merge_code::raster_code#11 merge_code::raster_code#2
 Successful SSA optimization Pass2IdenticalPhiElimination
-Identified duplicate assignment right side [401] splash_run::$24 = splash_run::i#2 * 2
+Identified duplicate assignment right side [399] splash_run::$24 = splash_run::i#2 * 2
 Successful SSA optimization Pass2DuplicateRValueIdentification
 Simple Condition memcpy::$1 [7] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
 Simple Condition memset::$1 [14] if(memset::num#5<=0) goto memset::@1
@@ -7625,7 +7594,7 @@ Constant done_run::i1#0 = 0
 Constant done_run::gfx#0 = WIN_GFX
 Constant done_run::xcol#0 = 0
 Constant done_run::ypos#0 = 0
-Constant memset::str#0 = (void*) 16384
+Constant memset::str#0 = (void*)(byte*) 16384
 Constant memset::c#0 = 0
 Constant memset::num#0 = $c00
 Constant merge_code::dest_code#7 = RASTER_CODE
@@ -7810,9 +7779,6 @@ Adding number conversion cast (unumber) 1 in if(ghosts_mode_count<(unumber)$96+1
 Adding number conversion cast (unumber) $32+1 in if(ghosts_mode_count<$32+1) goto game_logic::@47
 Adding number conversion cast (unumber) 1 in if(ghosts_mode_count<(unumber)$32+1) goto game_logic::@47
 Successful SSA optimization PassNAddNumberTypeConversions
-Inlining cast render::render_index_xcol#0 = (byte*)render::$9
-Inlining cast render_tiles::render_index_xcol#0 = (byte*)render_tiles::$12
-Successful SSA optimization Pass2InlineCast
 Simplifying constant integer cast 6
 Simplifying constant integer cast $c
 Simplifying constant integer cast $12
@@ -8137,8 +8103,8 @@ Alias candidate removed (volatile)ghost1_direction = game_logic::$182
 Inlining Noop Cast [8] memset::$4 = (byte*)memset::str#6 keeping memset::str#6
 Inlining Noop Cast [10] memset::dst#0 = (byte*)memset::str#6 keeping memset::str#6
 Successful SSA optimization Pass2NopCastInlining
-Inlining Noop Cast [110] render::render_index_xcol#0 = (byte*)render::$9 keeping render::render_index_xcol#0
-Inlining Noop Cast [132] render_tiles::render_index_xcol#0 = (byte*)render_tiles::$12 keeping render_tiles::render_index_xcol#0
+Inlining Noop Cast [110] render::render_index_xcol#0 = (byte*)render::$7 keeping render::render_index_xcol#0
+Inlining Noop Cast [132] render_tiles::render_index_xcol#0 = (byte*)render_tiles::$10 keeping render_tiles::render_index_xcol#0
 Successful SSA optimization Pass2NopCastInlining
 Rewriting multiplication to use shift [83] init_render_index::$9 = init_render_index::x_col#2 * SIZEOF_POINTER
 Rewriting multiplication to use shift [88] init_render_index::$10 = init_render_index::$11 * SIZEOF_WORD
@@ -8350,7 +8316,7 @@ Constant inlined init_bobs_restore::$2 = 0
 Constant inlined init_bobs_restore::$3 = >init_bobs_restore::CANVAS_HIDDEN
 Constant inlined memset::str#2 = (void*)BANK_2
 Constant inlined memset::str#1 = (void*)BANK_1+$2000
-Constant inlined memset::str#0 = (void*) 16384
+Constant inlined memset::str#0 = (void*)(byte*) 16384
 Constant inlined memset::str#4 = (void*)INTRO_MUSIC_CRUNCHED_UPPER
 Constant inlined memset::str#3 = (void*)BANK_1
 Constant inlined game_logic::target_xtile1#1 = 2
@@ -8462,6 +8428,32 @@ Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) 1
 Finalized unsigned number type (byte) 2
 Finalized unsigned number type (byte) 4
+Finalized unsigned number type (byte) 0
+Finalized unsigned number type (byte) 1
+Finalized unsigned number type (byte) 2
+Finalized unsigned number type (word) $400
+Finalized unsigned number type (word) $401
+Finalized unsigned number type (word) $402
+Finalized unsigned number type (word) $800
+Finalized unsigned number type (word) $801
+Finalized unsigned number type (word) $802
+Finalized unsigned number type (word) $c00
+Finalized unsigned number type (word) $c01
+Finalized unsigned number type (word) $c02
+Finalized unsigned number type (word) $1000
+Finalized unsigned number type (word) $1001
+Finalized unsigned number type (word) $1002
+Finalized unsigned number type (word) $1400
+Finalized unsigned number type (word) $1401
+Finalized unsigned number type (word) $1402
+Finalized unsigned number type (word) $1800
+Finalized unsigned number type (word) $1801
+Finalized unsigned number type (word) $1802
+Finalized unsigned number type (word) $1c00
+Finalized unsigned number type (word) $1c01
+Finalized unsigned number type (word) $1c02
+Finalized unsigned number type (byte) 0
+Finalized unsigned number type (byte) 0
 Finalized unsigned number type (byte) $1a
 Finalized unsigned number type (byte) $40
 Finalized unsigned number type (byte) 3
@@ -11281,7 +11273,7 @@ choose_direction::@10: scope:[choose_direction]  from choose_direction::@1
 
 void* memset(void* memset::str , byte memset::c , word memset::num)
 memset: scope:[memset]  from splash_run::@16 splash_run::@23 splash_run::@24 splash_run::@28 splash_run::@34
-  [776] memset::str#6 = phi( splash_run::@16/(void*) 16384, splash_run::@23/(void*)BANK_1+$2000, splash_run::@24/(void*)BANK_2, splash_run::@28/(void*)BANK_1, splash_run::@34/(void*)INTRO_MUSIC_CRUNCHED_UPPER )
+  [776] memset::str#6 = phi( splash_run::@16/(void*)(byte*) 16384, splash_run::@23/(void*)BANK_1+$2000, splash_run::@24/(void*)BANK_2, splash_run::@28/(void*)BANK_1, splash_run::@34/(void*)INTRO_MUSIC_CRUNCHED_UPPER )
   [776] memset::num#5 = phi( splash_run::@16/$c00, splash_run::@23/$1fff, splash_run::@24/$3fff, splash_run::@28/$1fff, splash_run::@34/INTRO_MUSIC_CRUNCHED_SIZE )
   [777] if(memset::num#5<=0) goto memset::@return
   to:memset::@1
@@ -18417,7 +18409,7 @@ splash_run: {
   // Reset memory to avoid crashes
     // [776] phi from splash_run::@16 to memset [phi:splash_run::@16->memset]
   memset_from___b16:
-    // [776] phi memset::str#6 = (void*) 16384 [phi:splash_run::@16->memset#0] -- pvoz1=pvoc1 
+    // [776] phi memset::str#6 = (void*)(byte*) 16384 [phi:splash_run::@16->memset#0] -- pvoz1=pvoc1 
     lda #<$4000
     sta.z memset.str
     lda #>$4000
@@ -23947,7 +23939,7 @@ constant byte* const RENDER_INDEX = (byte*) 46592
 constant const byte RENDER_OFFSET_CANVAS_HI = $50
 constant const byte RENDER_OFFSET_CANVAS_LO = 0
 constant const byte RENDER_OFFSET_YPOS_INC = $a0
-constant byte** RENDER_XCOLS[$1a]  = { (byte*) 0, (byte*) 1, (byte*) 2, (byte*) 1024, (byte*) 1025, (byte*) 1026, (byte*) 2048, (byte*) 2049, (byte*) 2050, (byte*) 3072, (byte*) 3073, (byte*) 3074, (byte*) 4096, (byte*) 4097, (byte*) 4098, (byte*) 5120, (byte*) 5121, (byte*) 5122, (byte*) 6144, (byte*) 6145, (byte*) 6146, (byte*) 7168, (byte*) 7169, (byte*) 7170, (byte*) 0, (byte*) 0 }
+constant byte** RENDER_XCOLS[$1a]  = { 0, 1, 2, $400, $401, $402, $800, $801, $802, $c00, $c01, $c02, $1000, $1001, $1002, $1400, $1401, $1402, $1800, $1801, $1802, $1c00, $1c01, $1c02, 0, 0 }
 constant word* RENDER_YPOS[$95]  = { 0, 0, 0, 6, $c, $12, $18, $1e, $24, $2a, $30, $36, $3c, (word)$40+3, (word)$40+9, (word)$40+$f, (word)$40+$15, (word)$40+$1b, (word)$40+$21, (word)$40+$27, (word)$40+$2d, (word)$40+$33, (word)$40+$39, $80, (word)$80+6, (word)$80+$c, (word)$80+$12, (word)$80+$18, (word)$80+$1e, (word)$80+$24, (word)$80+$2a, (word)$80+$30, (word)$80+$36, (word)$80+$3c, (word)$c0+3, (word)$c0+9, (word)$c0+$f, (word)$c0+$15, (word)$c0+$1b, (word)$c0+$21, (word)$c0+$27, (word)$c0+$2d, (word)$c0+$33, (word)$c0+$39, $100, $100+6, $100+$c, $100+$12, $100+$18, $100+$1e, $100+$24, $100+$2a, $100+$30, $100+$36, $100+$3c, $140+3, $140+9, $140+$f, $140+$15, $140+$1b, $140+$21, $140+$27, $140+$2d, $140+$33, $140+$39, $180, $180+6, $180+$c, $180+$12, $180+$18, $180+$1e, $180+$24, $180+$2a, $180+$30, $180+$36, $180+$3c, $1c0+3, $1c0+9, $1c0+$f, $1c0+$15, $1c0+$1b, $1c0+$21, $1c0+$27, $1c0+$2d, $1c0+$33, $1c0+$39, $200, $200+6, $200+$c, $200+$12, $200+$18, $200+$1e, $200+$24, $200+$2a, $200+$30, $200+$36, $200+$3c, $240+3, $240+9, $240+$f, $240+$15, $240+$1b, $240+$21, $240+$27, $240+$2d, $240+$33, $240+$39, $280, $280+6, $280+$c, $280+$12, $280+$18, $280+$1e, $280+$24, $280+$2a, $280+$30, $280+$36, $280+$3c, $2c0+3, $2c0+9, $2c0+$f, $2c0+$15, $2c0+$1b, $2c0+$21, $2c0+$27, $2c0+$2d, $2c0+$33, $2c0+$39, $300, $300+6, $300+$c, $300+$12, $300+$18, $300+$1e, $300+$24, $300+$2a, $300+$30, $300+$36, $300+$3c, $340+3, $340+9, $340+$f, $340+$15, $340+$1b, $340+$21, $340+$27, $340+$2d, $340+$33, $340+$39 }
 constant word* RENDER_YPOS_9TH[$95]  = { 3, 3, 3, 9, $f, $15, $1b, $21, $27, $2d, $33, $39, $40, (word)$40+6, (word)$40+$c, (word)$40+$12, (word)$40+$18, (word)$40+$1e, (word)$40+$24, (word)$40+$2a, (word)$40+$30, (word)$40+$36, (word)$40+$3c, (word)$80+3, (word)$80+9, (word)$80+$f, (word)$80+$15, (word)$80+$1b, (word)$80+$21, (word)$80+$27, (word)$80+$2d, (word)$80+$33, (word)$80+$39, $c0, (word)$c0+6, (word)$c0+$c, (word)$c0+$12, (word)$c0+$18, (word)$c0+$1e, (word)$c0+$24, (word)$c0+$2a, (word)$c0+$30, (word)$c0+$36, (word)$c0+$3c, $100+3, $100+9, $100+$f, $100+$15, $100+$1b, $100+$21, $100+$27, $100+$2d, $100+$33, $100+$39, $140, $140+6, $140+$c, $140+$12, $140+$18, $140+$1e, $140+$24, $140+$2a, $140+$30, $140+$36, $140+$3c, $180+3, $180+9, $180+$f, $180+$15, $180+$1b, $180+$21, $180+$27, $180+$2d, $180+$33, $180+$39, $1c0, $1c0+6, $1c0+$c, $1c0+$12, $1c0+$18, $1c0+$1e, $1c0+$24, $1c0+$2a, $1c0+$30, $1c0+$36, $1c0+$3c, $200+3, $200+9, $200+$f, $200+$15, $200+$1b, $200+$21, $200+$27, $200+$2d, $200+$33, $200+$39, $240, $240+6, $240+$c, $240+$12, $240+$18, $240+$1e, $240+$24, $240+$2a, $240+$30, $240+$36, $240+$3c, $280+3, $280+9, $280+$f, $280+$15, $280+$1b, $280+$21, $280+$27, $280+$2d, $280+$33, $280+$39, $2c0, $2c0+6, $2c0+$c, $2c0+$12, $2c0+$18, $2c0+$1e, $2c0+$24, $2c0+$2a, $2c0+$30, $2c0+$36, $2c0+$3c, $300+3, $300+9, $300+$f, $300+$15, $300+$1b, $300+$21, $300+$27, $300+$2d, $300+$33, $300+$39, $340, $340+6, $340+$c, $340+$12, $340+$18, $340+$1e, $340+$24, $340+$2a, $340+$30, $340+$36, $340+$3c }
 constant byte* RENDER_YPOS_INC[$a0]  = { 0, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7 }
@@ -27788,11 +27780,11 @@ splash_run: {
     // [513] *PROCPORT = PROCPORT_RAM_ALL -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_ALL
     sta PROCPORT
-    // memset(0x4000, 0, 0xc00)
+    // memset((char*)0x4000, 0, 0xc00)
     // [514] call memset 
   // Reset memory to avoid crashes
     // [776] phi from splash_run::@16 to memset [phi:splash_run::@16->memset]
-    // [776] phi memset::str#6 = (void*) 16384 [phi:splash_run::@16->memset#0] -- pvoz1=pvoc1 
+    // [776] phi memset::str#6 = (void*)(byte*) 16384 [phi:splash_run::@16->memset#0] -- pvoz1=pvoc1 
     lda #<$4000
     sta.z memset.str
     lda #>$4000

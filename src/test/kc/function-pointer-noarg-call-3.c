@@ -7,7 +7,8 @@ void main() {
     }
 }
 
-void()* getfn(byte b) {
+// declare getfn as function (char b) returning pointer to function (void) returning void
+void (*getfn(char b))(void) {
     if((b&1)==0) {
         return &fn1;
     } else {
@@ -16,11 +17,11 @@ void()* getfn(byte b) {
 }
 
 void fn1() {
-    byte* const BORDER_COLOR = $d020;
+    byte* const BORDER_COLOR = (char*)$d020;
     (*BORDER_COLOR)++;
 }
 
 void fn2() {
-    byte* const BG_COLOR = $d021;
+    byte* const BG_COLOR = (char*)$d021;
     (*BG_COLOR)++;
 }
