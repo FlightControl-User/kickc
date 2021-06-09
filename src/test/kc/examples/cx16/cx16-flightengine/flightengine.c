@@ -162,7 +162,7 @@ void show_sprite_config(byte sprite, byte x, byte y) {
     printf("%x %x ", SpriteAttributes.CTRL1, SpriteAttributes.CTRL2);
 }
 
-cx16_vram_address petscii() {
+heap_address petscii() {
 
     cx16_vram_address vram_floor_petscii = heap_segment_vram_ceil(
         HEAP_SEGMENT_VRAM_PETSCII, 
