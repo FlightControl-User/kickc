@@ -4,77 +4,20 @@
 #include <cx16-heap.h>
 #include <cx16-veralib.h>
 
-heap_segment_type heap_segments[16];
-
-/**
- * Pack bram handle.
- */
-heap_handle heap_handle_bram_pack( heap_bank bank_bram, heap_ptr ptr_bram) {
-	return ((unsigned int)bank_bram << 10) | (((unsigned int)ptr_bram & heap_bram_ptr_mask) >> 3);	
-}
-
-/**
- * Unpack bram handle to bank.
- */
-heap_bank heap_handle_bram_unpack_bank(heap_handle handle) {
-	return (heap_bank)>handle >> 2;	
-}
-
-/**
- * Unpack bram handle to ptr.
- */
-heap_ptr heap_handle_bram_unpack_ptr(heap_handle handle) {
-	return ((heap_ptr)((handle << 3) & heap_bram_ptr_mask) + heap_bram_ptr_base);	
-}
+struct HEAP_SEGMENT heap_segments[16];
 
 
-/**
- * Pack vram handle.
- */
-heap_handle heap_handle_vram_pack(heap_bank bank_vram, heap_ptr ptr_vram) {
-	return ((unsigned int)bank_vram << 13) | (((unsigned int)ptr_vram & heap_vram_ptr_mask) >> 3);	
-}
-
-/**
- * Unpack vram handle to bank.
- */
-heap_bank heap_handle_vram_unpack_bank(heap_handle handle) {
-	return (heap_bank)>handle >> 5;	
-}
-
-/**
- * Unpack vram handle to ptr.
- */
-heap_ptr heap_handle_vram_unpack_ptr(heap_handle handle) {
-	return (heap_ptr)((handle << 3) & heap_vram_ptr_mask);	
-}
-
-/**
- * Get vram floor bank defined for a segment.
- */
-heap_bank heap_segment_vram_floor_bank(heap_segment segment) {
-	return segment->HeapFloorBank;
-}
-
-/**
- * Get vram floor pointer defined for a segment.
- */
-heap_ptr heap_segment_vram_floor_ptr(heap_segment segment) {
-	return segment->HeapFloorPtr;
-}
 
 /**
  * Get vram floor unsigned long defined for a segment.
  */
- unsigned long heap_segment_vram_floor_ulong(heap_segment segment) {
-	heap_bank bank = segment->HeapFloorBank;
-	unsigned long ulong = ((dword)bank)*0x10000;
-	heap_ptr ptr = segment->HeapFloorPtr;
-	ulong = ulong + (word)ptr;
+ dword heap_segment_vram_floor_ulong(struct HEAP_SEGMENT* Segment) {
+	heap_bank bank = cx16_vram_unpack_bank(Segment->HeapFloor);
+	dword ulong = ((dword)bank)*0x10000;
+	heap_offset offset = cx16_vram_unpack_offset(Segment->HeapFloor);
+	ulong = ulong + (word)offset;
 	return ulong;
 }
-
-
 
 /**
 * Get header pointer and bank in bram.
@@ -82,13 +25,11 @@ heap_ptr heap_segment_vram_floor_ptr(heap_segment segment) {
 heap_header_ptr heap_header_get(heap_handle handle) {
 
 	/* bank */
-	cx16_bram_set((heap_bank)(>handle) >> 2);
+	cx16_bram_bank_set((heap_bank)(>handle) >> 2);
 	// unsigned char bank = (heap_bank)(>handle) >> 2;
 	// printf("heap_header_get bank:%p\n",bank);
 
-	handle &= 0x03FF;
-	handle = handle << 3;
-	return (heap_header_ptr)(handle + heap_bram_ptr_base);
+	return (heap_header_ptr)cx16_bram_unpack_ptr(handle);
 }
 
 /**
@@ -100,6 +41,7 @@ heap_handle heap_data_handle(heap_handle handle) {
 	heap_handle data_handle = heap_header_get(handle)->data;
 	return data_handle;
 }
+
 
 /**
 * Get data header pointer and bank or prepare vera registers.
@@ -115,10 +57,10 @@ heap_bank heap_data_bank(heap_handle handle) {
 	//printf("heap_data_bank: header info = %x\n", header_info);
 	if((>header_info & heap_type_mask) == heap_type_bram) {
 		// return the bank of the data handle, which is expressed in bram format.
-		return (>data_handle)>>2;
+		return cx16_bram_unpack_bank(data_handle);
 	} else {
 		// return the bank of the data handle, which is expressed in vram format.
-		return (>data_handle)>>5;
+		return cx16_vram_unpack_bank(data_handle);
 	}
 }
 
@@ -133,16 +75,10 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 	// Data blocks in bram or in vram are handled differently.
 	// We only need to bank if the data is in bram, otherwise the programmer will handle it.
 	if((>header_info & heap_type_mask) == heap_type_bram) {
-		cx16_bram_set((heap_bank)(>data_handle) >> 2);
-		// unsigned char bank = (heap_bank)(>header_data) >> 2;
-		// printf("heap_header_get bank:%p\n",bank);
-		data_handle &= 0x03FF;
-		data_handle = data_handle << 3;
-		return (heap_ptr)(data_handle + heap_bram_ptr_base);
+		cx16_bram_bank_set((heap_bank)(>data_handle) >> 2);
+		return (heap_ptr)cx16_bram_unpack_ptr(data_handle);
 	} else {
-		// set registers of vera...
-		data_handle = data_handle << 3;
-		return (heap_ptr)(data_handle + heap_vram_ptr_base);
+		return (heap_ptr)cx16_vram_unpack_offset(data_handle);
 	}
 }
 
@@ -154,10 +90,10 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 * Get size
 */
 heap_header_size heap_header_size_get(heap_handle address) {
-	char oldbank = cx16_bram_get();
+	char oldbank = cx16_bram_bank_get();
 	heap_header_info header_info = heap_header_get(address)->size; 
 	heap_header_size size = header_info & heap_size_mask;
-	cx16_bram_set(oldbank);
+	cx16_bram_bank_set(oldbank);
 	size = size << 3;
 	return size;
 }
@@ -264,7 +200,7 @@ inline heap_header_size heap_alloc_size(heap_header_size size) {
 
 
 
-heap_handle heap_header_add(heap_segment s, heap_header_size size) {
+heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
 
 	// Decrease the current heap position handle with the size needed to be newly allocated.
 	// printf("HeapPosition: $%x\n", (s->HeapPosition));
@@ -301,7 +237,7 @@ heap_handle heap_header_add(heap_segment s, heap_header_size size) {
 /**
  * Splits the header on two, returns the pointer to the smaller sub-header.
  */
-heap_handle heap_header_split(heap_segment s, heap_handle header, heap_header_size size) {
+heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle header, heap_header_size size) {
 
 	heap_handle freeBlock = 0;
 
@@ -336,7 +272,7 @@ heap_header_size heap_header_can_split(heap_handle header, heap_header_size size
 /**
  * Allocates a header from the list, splitting if needed.
  */
-heap_handle heap_header_list_allocate(heap_segment s, heap_handle header, heap_header_size size) {
+heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle header, heap_header_size size) {
 	// Split the larger header, reusing the free part.
 	if (heap_header_can_split(header, size)) {
 		header = heap_header_split(s, header, size);
@@ -356,7 +292,7 @@ heap_handle heap_header_list_allocate(heap_segment s, heap_handle header, heap_h
 /**
  * First-fit algorithm.
  */
-heap_handle heap_header_find_free(heap_segment s, heap_header_size size) {
+heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size) {
 
 	if (s->freeList == 0xffff) {
 		return 0xffff;
@@ -388,7 +324,7 @@ heap_handle heap_header_find_free(heap_segment s, heap_header_size size) {
  * Coalesces two adjacent blocks to the left.
  * The free header remains free, and the header to the left becomes unused.
  */
-heap_handle heap_header_coalesce_left(heap_segment s, heap_handle freeBlock, heap_handle header) {
+heap_handle heap_header_coalesce_left(struct HEAP_SEGMENT* s, heap_handle freeBlock, heap_handle header) {
 
 	heap_handle size_freeblock = heap_header_get(freeBlock)->size;
 	heap_handle size_block = heap_header_get(header)->size;
@@ -413,7 +349,7 @@ heap_handle heap_header_coalesce_left(heap_segment s, heap_handle freeBlock, hea
  * Coalesces two adjacent blocks to the right.
  * The free header remains free, and the header to the right becomes unused.
  */
-heap_handle heap_header_coalesce_right(heap_segment s, heap_handle header, heap_handle freeBlock) {
+heap_handle heap_header_coalesce_right(struct HEAP_SEGMENT* s, heap_handle header, heap_handle freeBlock) {
 
 	heap_handle size_freeblock = heap_header_get(freeBlock)->size;
 	heap_handle size_block = heap_header_get(header)->size;
@@ -440,7 +376,7 @@ heap_handle heap_header_coalesce_right(heap_segment s, heap_handle header, heap_
 /**
  * Whether we should merge this header to the left.
  */
-heap_handle heap_header_can_coalesce_left(heap_segment s, heap_handle header) {
+heap_handle heap_header_can_coalesce_left(struct HEAP_SEGMENT* s, heap_handle header) {
 
 	// Search the freeList if there is an address equal to the header address + free Block + size in the same bank!
 	heap_handle freeBlock = s->freeList;
@@ -465,7 +401,7 @@ heap_handle heap_header_can_coalesce_left(heap_segment s, heap_handle header) {
 /**
  * Whether we should merge this header to the right.
  */
-heap_handle heap_header_can_coalesce_right(heap_segment s, heap_handle header) {
+heap_handle heap_header_can_coalesce_right(struct HEAP_SEGMENT* s, heap_handle header) {
 
 	// Search the freeList if there is an free header to the right in the same bank!
 	heap_handle freeBlock = s->freeList;
@@ -489,11 +425,10 @@ heap_handle heap_header_can_coalesce_right(heap_segment s, heap_handle header) {
 }
 
 
-
 /**
  * Tries to find a header that fits.
  */
-heap_handle heap_header_find(heap_segment s, heap_header_size size) {
+heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_header_size size) {
 	return heap_header_find_free(s, size);
 }
 
@@ -501,137 +436,117 @@ heap_handle heap_header_find(heap_segment s, heap_header_size size) {
 /**
  * defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory.
  */
-heap_segment heap_segment_bram(
-	unsigned char Segment, 
-	heap_bank HeapCeilBankBram,
-	heap_ptr HeapCeilPtrBram,
-	heap_bank HeapFloorBankBram,
-	heap_ptr HeapFloorPtrBram 
+heap_address heap_segment_bram(
+	heap_segment Segment, 
+	cx16_vram_address HeapFloorBram,
+	cx16_size_packed HeapSizeBram
 	) {
 
-	heap_segment s = &heap_segments[Segment];
-
-	// TODO: check bank conflicts over segments.0
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
 	s->HeapType = heap_type_bram;
 
-	if(HeapCeilPtrBram == 0xC000) HeapCeilBankBram++;
-	s->HeapCeilBank = HeapCeilBankBram;
-	s->HeapCeilPtr = HeapCeilPtrBram;
-	if(HeapFloorPtrBram == 0xC000) HeapFloorBankBram++;
-	s->HeapFloorBank = HeapFloorBankBram;
-	s->HeapFloorPtr = HeapFloorPtrBram;
-	s->HeaderCeilBank = HeapCeilBankBram;
-	s->HeaderCeilPtr = HeapCeilPtrBram;
-	s->HeaderFloorBank = HeapFloorBankBram;
-	s->HeaderFloorPtr = HeapFloorPtrBram;
+	s->HeapFloor = HeapFloorBram;
+	s->HeapCeil = HeapFloorBram+HeapSizeBram;
+	s->HeaderFloor = HeapFloorBram;
+	s->HeaderCeil = HeapFloorBram+HeapSizeBram; 
+
+	s->HeapSize = HeapSizeBram;
+	s->HeaderSize = HeapSizeBram;
+
+	s->HeaderPosition = s->HeapFloor;
+	s->HeapPosition = s->HeapCeil;
 
     s->freeList = 0xffff;
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
 
-	s->HeaderPosition =  heap_handle_bram_pack(s->HeapFloorBank, s->HeaderFloorPtr);
-	s->HeapPosition = heap_handle_bram_pack(s->HeapCeilBank, s->HeapCeilPtr);
-
-	return s;
+	return s->HeapCeil;
 }
 
 
 /**
- * defines a heap segment in cx16 vera vram banked memory.
+ * defines a heap segment in cx16 vera vram banked memory starting from the ceiling address, returning the floor address.
  */
-heap_segment heap_segment_vram(
-	unsigned char Segment, 
-	heap_bank HeapCeilBankVram, 
-	heap_ptr HeapCeilPtrVram, 
-	heap_bank HeapFloorBankVram,
-	heap_ptr HeapFloorPtrVram,
-	heap_bank HeaderFloorBankBram,
-	heap_ptr HeaderFloorPtrBram,
-	word HeaderCount
+heap_address heap_segment_vram_ceil(
+	heap_segment Segment, 
+	cx16_vram_address HeapCeilVram,
+	cx16_size_packed HeapSizeVram,
+	cx16_bram_address HeaderFloorBram,
+	cx16_size_packed HeaderSizeBram
 	) {
 
-	heap_segment s = &heap_segments[Segment];
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
 	s->HeapType = heap_type_vram;
 
-	// IN VERA VRAM
-	s->HeapCeilBank = HeapCeilBankVram;
-	s->HeapCeilPtr = HeapCeilPtrVram;
-	s->HeapFloorBank = HeapFloorBankVram;
-	s->HeapFloorPtr = HeapFloorPtrVram;
+	s->HeapFloor = HeapCeilVram-HeapSizeVram;
+	s->HeapCeil = HeapCeilVram;
+	s->HeaderFloor = HeaderFloorBram;
+	s->HeaderCeil = HeaderFloorBram+HeaderSizeBram; 
 
-	heap_ptr HeaderCeilPtr = (heap_ptr)((word)HeaderFloorPtrBram + HeaderCount); 
-
-	// IN CX16 BANKED RAM
-	s->HeaderFloorBank = HeaderFloorBankBram;
-	s->HeaderFloorPtr = HeaderFloorPtrBram;
-	s->HeaderCeilBank = HeaderFloorBankBram;
-	s->HeaderCeilPtr = HeaderCeilPtr;
+	s->HeaderPosition = s->HeaderFloor; // CX16 BANKED RAM HANDLE
+	s->HeapPosition = s->HeapCeil; // VERA VRAM HANDLE
 
     s->freeList = 0xffff;
 	s->idleList = 0xffff;
 	s->heapList = 0xffff;
 
-	s->HeaderPosition =  heap_handle_bram_pack(s->HeaderFloorBank, s->HeaderFloorPtr); // CX16 BANKED RAM HANDLE
-	s->HeapPosition = heap_handle_vram_pack(s->HeapCeilBank, s->HeapCeilPtr); // VERA VRAM HANDLE
-
-	return s;
-}
-
-/**
- * defines a heap segment in cx16 vera vram banked memory linked to a previous cx16 vera vram segment.
- */
-heap_segment heap_segment_vram_linked(
-	unsigned char Segment, 
-	heap_segment HeapCeilSegment,
-	heap_size HeapSegmentSize,
-	heap_bank HeaderFloorBankBram,
-	heap_ptr HeaderFloorPtrBram,
-	word HeaderCount
-	) {
-	
-	HeapSegmentSize = HeapSegmentSize >> 3;
-	heap_handle HeapFloorHandle = heap_handle_vram_pack(HeapCeilSegment->HeapCeilBank, HeapCeilSegment->HeapCeilPtr) - HeapSegmentSize;
-	heap_segment s = heap_segment_vram(
-		Segment, 
-		HeapCeilSegment->HeapCeilBank, 
-		HeapCeilSegment->HeapCeilPtr, 
-		heap_handle_vram_unpack_bank(HeapFloorHandle), 
-		heap_handle_vram_unpack_ptr(HeapFloorHandle), 
-		HeaderFloorBankBram, 
-		HeaderFloorPtrBram, 
-		HeaderCount
-		);
-
-	return s;
-}
-/**
- * defines a heap segment in cx16 vera vram banked memory.
- */
-dword heap_segment_vram_floor( heap_segment s ) {
 	return s->HeapFloor;
 }
+
+/**
+ * defines a heap segment in cx16 vera vram banked memory starting from the floor address, returning the ceiling address.
+ */
+heap_address heap_segment_vram_floor(
+	heap_segment Segment, 
+	cx16_vram_address HeapFloorVram,
+	cx16_size_packed HeapSizeVram,
+	cx16_bram_address HeaderFloorBram,
+	cx16_size_packed HeaderSizeBram
+	) {
+
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+
+	s->HeapType = heap_type_vram;
+
+	s->HeapFloor = HeapFloorVram;
+	s->HeapCeil = HeapFloorVram+HeapSizeVram;
+	s->HeaderFloor = HeaderFloorBram;
+	s->HeaderCeil = HeaderFloorBram+HeaderSizeBram; 
+
+	s->HeaderPosition = s->HeaderFloor; // CX16 BANKED RAM HANDLE
+	s->HeapPosition = s->HeapCeil; // VERA VRAM HANDLE
+
+    s->freeList = 0xffff;
+	s->idleList = 0xffff;
+	s->heapList = 0xffff;
+
+	return s->HeapCeil;
+}
+
 /**
  * Allocates a header of memory of (at least) `size` bytes.
  */
-heap_handle heap_alloc(heap_segment s, heap_header_size size) {
+heap_handle heap_alloc(heap_segment Segment, heap_size Size) {
+
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
 	// Adjust given size to 8 bytes boundary (shift right with 3 bits).
-	size = heap_alloc_size(size);
+	Size = heap_alloc_size(Size);
 
 	// Traverse the blocks list, searching for a header of
 	// the appropriate size.
 
 	{
-		heap_handle header = heap_header_find(s, size);
+		heap_handle header = heap_header_find(s, Size);
 		if (header != 0xffff) {
 			return (heap_handle)header;
 		}
 	}
 
 	// No header found, request to map more memory.
-	heap_handle header = heap_header_add(s, size);
+	heap_handle header = heap_header_add(s, Size);
 
 	heap_header_get(header)->next = 0;
 
@@ -643,9 +558,11 @@ heap_handle heap_alloc(heap_segment s, heap_header_size size) {
 /**
  * Frees the previously allocated header.
  */
-void heap_free(heap_segment s, heap_handle block_handle) {
+void heap_free(heap_segment Segment, heap_handle handle) {
 
-	heap_handle header = block_handle;
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+
+	heap_handle header = handle;
 	{
 		heap_handle freeBlock = heap_header_can_coalesce_left(s, header);
 		if (freeBlock != 0xffff) {
@@ -682,7 +599,10 @@ void heap_free(heap_segment s, heap_handle block_handle) {
 }
 
 
-void heap_dump(heap_segment s) {
+void heap_dump(heap_segment Segment) {
+
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+
 	heap_print('I', s->idleList);
 	heap_print('F', s->freeList);
 	heap_print('H', s->heapList);

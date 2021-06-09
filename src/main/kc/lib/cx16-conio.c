@@ -34,7 +34,7 @@
 
 struct CX16_CONIO {
     byte conio_screen_layer;
-    char* conio_screen_text; // Base pointer to the tile map base of the conio screen.
+    unsigned int conio_screen_text; // Base pointer to the tile map base of the conio screen.
     char conio_screen_bank; // Default screen of the CX16 emulator uses memory bank 0 for text.
 
     byte conio_screen_width; // Variable holding the screen width;
@@ -129,12 +129,12 @@ unsigned char kbhit(void) {
 
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 void clrscr(void) {
-    char* line_text = cx16_conio.conio_screen_text;
+    unsigned int line_text = cx16_conio.conio_screen_text;
     char color = ( vera_layer_get_backcolor(cx16_conio.conio_screen_layer) << 4 ) | vera_layer_get_textcolor(cx16_conio.conio_screen_layer);
     word conio_map_height = cx16_conio.conio_map_height;
     word conio_map_width = cx16_conio.conio_map_width;
     for( char l=0;l<conio_map_height; l++ ) {
-        char *ch = line_text;
+        unsigned int ch = line_text;
         // Select DATA0
         *VERA_CTRL &= ~VERA_ADDRSEL;
         // Set address
@@ -200,9 +200,9 @@ unsigned byte wherey(void) {
 // Moves the cursor forward. Scrolls the entire screen if needed
 void cputc(char c) {
     char color = vera_layer_get_color(cx16_conio.conio_screen_layer);
-    char* conio_screen_text = cx16_conio.conio_screen_text;
+    unsigned int conio_screen_text = cx16_conio.conio_screen_text;
     word conio_map_width = cx16_conio.conio_map_width;
-    char* conio_addr = conio_screen_text + conio_line_text[cx16_conio.conio_screen_layer];
+    unsigned int conio_addr = conio_screen_text + conio_line_text[cx16_conio.conio_screen_layer];
 
     conio_addr += conio_cursor_x[cx16_conio.conio_screen_layer] << 1;
     if(c=='\n') {
@@ -266,7 +266,7 @@ void insertdown(byte rows) {
     unsigned byte width = cx16_conio.conio_screen_width * 2;
     for(unsigned byte i=cy; i>0; i--) {
         unsigned int line = (conio_cursor_y[cx16_conio.conio_screen_layer] + i - 1) << cx16_conio.conio_rowshift;
-        unsigned char* start = cx16_conio.conio_screen_text + line;
+        unsigned int start = cx16_conio.conio_screen_text + line;
         cx16_cpy_vram_from_vram_inc(0, start+cx16_conio.conio_rowskip, VERA_INC_1, 0, start, VERA_INC_1, width);
     }
     clearline();
@@ -278,7 +278,7 @@ void insertup() {
     unsigned byte width = cx16_conio.conio_screen_width * 2;
     for(unsigned byte i=1; i<=cy; i++) {
         unsigned int line = (i-1) << cx16_conio.conio_rowshift;
-        unsigned char* start = cx16_conio.conio_screen_text + line;
+        unsigned int start = cx16_conio.conio_screen_text + line;
         cx16_cpy_vram_from_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
     }
     clearline();
@@ -348,7 +348,7 @@ unsigned byte scroll(unsigned byte onoff) {
 void screenlayer(unsigned byte layer) {
     cx16_conio.conio_screen_layer = layer;
     cx16_conio.conio_screen_bank = vera_layer_get_mapbase_bank(layer);
-    cx16_conio.conio_screen_text = (byte*)vera_layer_get_mapbase_offset(layer);
+    cx16_conio.conio_screen_text = vera_layer_get_mapbase_offset(layer);
     cx16_conio.conio_map_width = vera_layer_get_width(layer);
     cx16_conio.conio_map_height = vera_layer_get_height(layer);
     cx16_conio.conio_rowshift = vera_layer_get_rowshift(layer);

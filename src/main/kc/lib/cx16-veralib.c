@@ -1030,12 +1030,12 @@ inline void vera_sprite_collision_mask(byte sprite, byte mask) {
 
 inline void vera_sprite_attributes_set(byte sprite, struct VERA_SPRITE sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
-    cx16_cpy_vram_from_ram(1, (void*)sprite_offset, &sprite_attr, sizeof(sprite_attr));
+    cx16_cpy_vram_from_ram(1, (word)sprite_offset, (unsigned char*)&sprite_attr, sizeof(sprite_attr));
 }
 
 inline void vera_sprite_attributes_get(byte sprite, struct VERA_SPRITE *sprite_attr) {
     word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
-    cx16_cpy_ram_from_vram(sprite_attr, 1, (void*)sprite_offset, sizeof(struct VERA_SPRITE));
+    cx16_cpy_ram_from_vram(sprite_attr, 1, sprite_offset, sizeof(struct VERA_SPRITE));
 }
 
 inline void vera_sprites_show() {
@@ -1161,11 +1161,11 @@ void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num ) {
 
     byte* addr = (byte*)((<bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
-    cx16_bram_set(bank); // select the bank
+    cx16_bram_bank_set(bank); // select the bank
     for(dword i=0; i<num; i++) {
         if(addr == 0xC000) {
             bank++;
-            cx16_bram_set(bank); // select the bank
+            cx16_bram_bank_set(bank); // select the bank
             addr = (byte*)0xA000;
         }
         *VERA_DATA0 = *addr;
