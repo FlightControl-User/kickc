@@ -26,8 +26,6 @@ void vera_tile_clear( byte layer ) {
 
     dword mapbase = vera_mapbase_address[layer];
 
-    printf("mapbase: %u, %x\n", layer, mapbase);
-
     vera_vram_address0(mapbase,VERA_INC_1);
 
     for(word i=0;i<64*20;i++) {
@@ -63,9 +61,10 @@ void vera_tile_element( byte layer, byte x, byte y, word Segment ) {
                     byte s = sc + sr;
                     struct TilePart *TilePart = &TilePartDB[(word)TileSegment->Composition[s]];
                     struct Tile *Tile = TilePart->Tile; 
-                    word TileOffset = (word)TileSegment->Composition[s];
-                    TileOffset *= 4;
-                    word Offset = TileOffset + c + r;
+                    word TileOffset = TilePart->TileOffset;
+                    // word TileOffset = (word)TileSegment->Composition[s];
+                    // TileOffset *= 4;
+                    word Offset = TileOffset + r + c;
                     *VERA_DATA0 = <Offset;
                     *VERA_DATA0 = Tile->PaletteOffset << 4 | >Offset;
                 }
@@ -259,6 +258,10 @@ void tile_cpy_vram_from_bram(struct Tile *Tile) {
         cx16_cpy_vram_from_bram(bank_vram_tile, (word)ptr_vram_tile, bank_bram_tile, (byte*)ptr_bram_tile, TileSize);
 
         struct TilePart *TilePart = &TilePartDB[(word)(TileOffset+t)];
+        word Offset = ((word)ptr_vram_tile - (word)0x2000);
+        Offset = Offset >> 4;
+        Offset = Offset >> 3;
+        TilePart->TileOffset = Offset;
         TilePart->VRAM_Handle = handle_vram_tile;
         ptr_bram_tile = cx16_bram_ptr_inc(bank_bram_tile, ptr_bram_tile, TileSize);
         bank_bram_tile = cx16_bram_bank_get();
@@ -357,7 +360,7 @@ void main() {
 
     vera_layer_show(0);
 
-    // floor_init();
+    //floor_init();
     tile_background();
 
     // Enable VSYNC IRQ (also set line bit 8 to 0)

@@ -22,7 +22,7 @@ __mem const byte vera_layer_vflip[2] = {0,0x08};
 
 
 __mem byte* vera_layer_config[2] = {VERA_L0_CONFIG, VERA_L1_CONFIG};
-byte const vera_layer_enable[2] = { VERA_LAYER0_ENABLE, VERA_LAYER1_ENABLE };
+__mem byte vera_layer_enable[2] = { VERA_LAYER0_ENABLE, VERA_LAYER1_ENABLE };
 
 __mem byte* vera_layer_mapbase[2] = {VERA_L0_MAPBASE, VERA_L1_MAPBASE};
 __mem byte* vera_layer_tilebase[2] = {VERA_L0_TILEBASE, VERA_L1_TILEBASE};
