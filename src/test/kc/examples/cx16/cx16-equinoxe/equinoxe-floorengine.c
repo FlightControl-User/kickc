@@ -1,7 +1,7 @@
 // Space tile scrolling engine for a space game written in kickc for the Commander X16.
 
 
-#pragma var_model(local_ssa_mem)
+#pragma var_model(mem)
 
 #include <cx16.h>
 #include <cx16-veralib.h>
@@ -309,20 +309,20 @@ void main() {
     const word VRAM_FLOOR_TILE_SIZE = TILE_FLOOR_COUNT*32*32/2;
     
     // Allocate the segment for the floor map in vram.
-    cx16_vram_address vram_floor_map = heap_segment_vram_ceil(
-        HEAP_SEGMENT_VRAM_SPRITES, 
-        cx16_vram_pack_address(1, 0x2000), 
+    cx16_vram_address vram_floor_map = heap_segment_vram_floor(
+        HEAP_SEGMENT_VRAM_FLOOR_MAP, 
         cx16_vram_pack_address(1, 0x0000), 
+        cx16_size_pack(0x2000), 
         cx16_bram_pack_address(1, (heap_ptr)0xA400), 
         0
         );
 
     //heap_segment segment_vram_floor_map = heap_segment_vram(HEAP_SEGMENT_VRAM_FLOOR_MAP, 1, 0x2000, 1, 0x0000, 1, 0xA400, 0);
 
-    cx16_vram_address vram_floor_tile = heap_segment_vram_ceil(
-        HEAP_SEGMENT_VRAM_SPRITES, 
-        cx16_vram_pack_address(1, (cx16_offset)0xA000), 
-        cx16_size_pack(0xA000), 
+    cx16_vram_address vram_floor_tile = heap_segment_vram_floor(
+        HEAP_SEGMENT_VRAM_FLOOR_TILE, 
+        cx16_vram_pack_address(1, (cx16_offset)0x2000), 
+        cx16_size_pack(0x8000), 
         cx16_bram_pack_address(1, (cx16_ptr)0xA400), 
         0x100
         );
