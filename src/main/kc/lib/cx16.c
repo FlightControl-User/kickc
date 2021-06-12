@@ -95,7 +95,7 @@ inline dword cx16_bram_user() {
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
-char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, byte bank, byte* sptr) {
+cx16_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_ptr sptr) {
     byte status = 0;
     char ch = 0;
 
@@ -105,10 +105,10 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
     cbm_k_setlfs(channel, device, secondary);
 
     status = cbm_k_open();
-    if(status!=$FF) return status;
+    if(status!=$FF) return (cx16_ptr)0;
 
     status = cbm_k_chkin(channel);
-    if(status!=$FF) return status;
+    if(status!=$FF) return (cx16_ptr)0;
 
     ch = cbm_k_chrin();
     status = cbm_k_readst();
@@ -135,7 +135,10 @@ char cx16_load_ram_banked(char channel, char device, char secondary, char* filen
     // printf("\n");
 
     cx16_bram_bank_set(bank_old);
-    return status;
+    if(status==0xFF)
+        return ptr;
+    else
+        return (cx16_ptr)0x0000;
 }
 
 // Put a single byte into VRAM.
@@ -319,4 +322,5 @@ void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned int 
         *VERA_DATA0 = >data;
     }
 }
+
 

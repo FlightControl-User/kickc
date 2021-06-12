@@ -87,7 +87,7 @@ inline cx16_size_unpacked cx16_size_unpack(cx16_size_packed size);
 
 inline dword cx16_bram_user();
 
-char cx16_load_ram_banked(char channel, char device, char secondary, char* filename, byte bank, byte* sptr);
+cx16_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_ptr sptr);
 
 void vpoke(char vbank, char* vaddr, char data);
 char vpeek(char vbank, char* vaddr);
@@ -98,4 +98,5 @@ void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram,
 void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned int num );
 void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_bram, cx16_ptr sptr_bram, unsigned int num );
 void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned int data, unsigned int num );
+
 
