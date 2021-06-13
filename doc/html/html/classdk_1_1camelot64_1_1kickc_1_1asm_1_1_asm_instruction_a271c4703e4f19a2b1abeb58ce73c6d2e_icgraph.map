@@ -1,0 +1,6 @@
+<map id="dk.camelot64.kickc.asm.AsmInstruction.getOperand1" name="dk.camelot64.kickc.asm.AsmInstruction.getOperand1">
+<area shape="rect" id="node1" title=" " alt="" coords="327,71,521,112"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_add_main_rts.html#af96808f0704743309a0bd1bac9bdd961" title=" " alt="" coords="49,5,235,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_double_jump_elimination.html#ae616c95ed02cbab522b0040664939b82" title=" " alt="" coords="19,71,265,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_unnecesary_load_elimination.html#a2dabbedbec97974e1f82b4fcb4ff4753" title=" " alt="" coords="5,136,279,177"/>
+</map>

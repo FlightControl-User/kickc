@@ -1,0 +1,12 @@
+<map id="dk.camelot64.kickc.model.symbols.Procedure.getCallingConvention" name="dk.camelot64.kickc.model.symbols.Procedure.getCallingConvention">
+<area shape="rect" id="node1" title=" " alt="" coords="309,267,540,308"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_call_lvalues.html#a7966e488a37a19fa72a4d2dcc6bc8c2e" title=" " alt="" coords="25,5,242,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_call_parameters.html#add4c4c3ca9c9cecc0cb8e3d40285ec94" title=" " alt="" coords="13,71,254,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_return_values.html#af136f00aad1a2d3a092abfd42cfe0b27" title=" " alt="" coords="18,136,249,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_phi_parameters.html#a0336351816a40e9c653cb7a0a1820da8" title=" " alt="" coords="25,201,242,243"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_phi_return.html#a8f344f0cc96bde594d91663101c06622" title=" " alt="" coords="39,267,227,308"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_stack_var_convert.html#a78f91e4e47f3dfeb5f6dec02c373b952" title=" " alt="" coords="30,332,237,373"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_var.html#a18b0c3687e0c68869995b51c51ea2c92" title=" " alt="" coords="41,397,226,439"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#a3c4f438225fbbca659e1fe0e4b0c6e89" title=" " alt="" coords="18,463,249,504"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a994357acc73509666912d3334ad3f665" title=" " alt="" coords="5,529,261,585"/>
+</map>

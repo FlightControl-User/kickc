@@ -1,0 +1,14 @@
+<map id="dk.camelot64.kickc.model.StatementInfos.getBlock" name="dk.camelot64.kickc.model.StatementInfos.getBlock">
+<area shape="rect" id="node1" title=" " alt="" coords="885,173,1064,214"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_live_range_variables_effective_call_paths.html#a687b5e901a1f48fa90a528d9af6bd365" title=" " alt="" coords="610,5,815,61"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a230359e083b7f87283c28aaef7cf21ff" title=" " alt="" coords="594,85,831,141"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a3b45b74b02fe5f44e404812f564e64c6" title=" " alt="" coords="605,165,820,221"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a7f63b0b3fa1af6a75858af7119a6256e" title=" " alt="" coords="588,245,837,301"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#a6c05530b59bbd982150b373e9b911056" title=" " alt="" coords="594,325,831,381"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_live_range_variables_effective_call_paths.html#ab15aa352e6b687dcedaf41bf020629cc" title=" " alt="" coords="303,5,508,61"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_static.html#a25b0feb56765ec451542439fb02f1e5c" title=" " alt="" coords="5,172,223,228"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a2c6c7a06a2876c5e98f177781ed46427" title=" " alt="" coords="296,179,515,221"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a872f91ef3004ecf8123d7f0a49de904f" title=" " alt="" coords="271,245,540,301"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#ac5b0017df1c6bdf43becce44fad3c152" title=" " alt="" coords="285,329,526,370"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_start.html#a164fa8250021bbb45342515e4eb37fb8" title=" " alt="" coords="300,394,511,435"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="vera_sprite_attributes_set" name="vera_sprite_attributes_set">
+<area shape="rect" id="node1" title=" " alt="" coords="5,5,176,32"/>
+<area shape="rect" id="node2" href="$cx16_8h.html#a01812c103e81241c4738efb59a56c4da" title="Copy block of memory from ram to vram. &#160;&#160;Copies num bytes from the ram source pointer to the vram ban..." alt="" coords="224,5,397,32"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="cbm_k_open" name="cbm_k_open">
+<area shape="rect" id="node1" title=" " alt="" coords="212,5,308,32"/>
+<area shape="rect" id="node2" href="$cx16_8h.html#af1647e0038ba3f38426da1db251bdb9d" title="Load a file to banked ram located between address 0xA000&#45;0xC000 incrementing the banks." alt="" coords="5,5,164,32"/>
+</map>

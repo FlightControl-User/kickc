@@ -1,0 +1,13 @@
+<map id="dk.camelot64.kickc.model.statements.StatementAssignment.setOperator" name="dk.camelot64.kickc.model.statements.StatementAssignment.setOperator">
+<area shape="rect" id="node1" title=" " alt="" coords="344,359,591,401"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp3a2a80bed1fd65792c0c243c86eea1fa.html#a5c4dbc8bfcf2025e62e967f0996a15c4" title=" " alt="" coords="5,5,296,61"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp52c500a011857dc10027e4b61e990481.html#a3388de12085465bbc0aad6fd25ec08e7" title=" " alt="" coords="5,85,296,141"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_unary_1_1_program_expression_unary_assignment_r_value.html#a2b4d77eaabf2da5dbecf384331ed9850" title=" " alt="" coords="7,165,295,221"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp52c500a011857dc10027e4b61e990481.html#a1376a930b0e4c3211c6b5690b1e5e502" title=" " alt="" coords="5,245,296,301"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_r_value_consolidation.html#a981c4857cdd44452fc6a4374fa341607" title=" " alt="" coords="21,326,281,367"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_inline_cast.html#a1cd1b3c59ed45a7a890530f2e8037389" title=" " alt="" coords="58,391,243,433"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_multiply_to_shift_rewriting.html#a779b9251a9ae3e24123dfa5fed0bfefb" title=" " alt="" coords="37,457,264,498"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_range_resolving.html#aafb822403589e2680e0e02a8eeddab92" title=" " alt="" coords="58,522,243,563"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_array_element_address_of_rewriting.html#ab419276e6f75bf5c60550c4267d18579" title=" " alt="" coords="9,587,292,629"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_size_of_simplification.html#a5ae7f6a4b5cbebf5e160c2982b0c302d" title=" " alt="" coords="47,653,254,694"/>
+</map>

@@ -1,0 +1,217 @@
+\hypertarget{stdlib_8h}{}\doxysection{include/stdlib.h File Reference}
+\label{stdlib_8h}\index{include/stdlib.h@{include/stdlib.h}}
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for stdlib.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{stdlib_8h_a690f251553b39fd4f31894826141b61a}{RAND\+\_\+\+MAX}}~65335
+\end{DoxyCompactItemize}
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}{RADIX}} \{ \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986}{BINARY}} =2
+, \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643}{OCTAL}} =8
+, \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6}{DECIMAL}} =10
+, \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710}{HEXADECIMAL}} =16
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void $\ast$ \mbox{\hyperlink{stdlib_8h_ac0a811fd8b7a378500f100a2d9a1f1a2}{malloc}} (unsigned int size)
+\item 
+void \mbox{\hyperlink{stdlib_8h_afbedc913aa4651b3c3b4b3aecd9b4711}{free}} (void $\ast$ptr)
+\item 
+void $\ast$ \mbox{\hyperlink{stdlib_8h_ac24f5b6170658bc9d8d18d2bead61f65}{calloc}} (\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} nitems, \mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} size)
+\item 
+unsigned int $\ast$ \mbox{\hyperlink{stdlib_8h_a59a87e8bfc73ee1f3e32f3f6f3990c4d}{bsearch16u}} (unsigned int key, unsigned int $\ast$items, char num)
+\item 
+void \mbox{\hyperlink{stdlib_8h_a68976ddd9b2853bc5eeef6b812d73dfd}{utoa}} (unsigned int value, char $\ast$buffer, enum \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}{RADIX}} radix)
+\item 
+void \mbox{\hyperlink{stdlib_8h_afa93a6048507b4c0b1c7b4fe6e414c7d}{ultoa}} (unsigned long value, char $\ast$buffer, enum \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}{RADIX}} radix)
+\item 
+int \mbox{\hyperlink{stdlib_8h_aec327ac88a4cd588e82a8b0ac752b089}{atoi}} (const char $\ast$str)
+\item 
+int \mbox{\hyperlink{stdlib_8h_a196e7f007a501cf9d0907cb2bab0b622}{abs}} (int x)
+\item 
+long \mbox{\hyperlink{stdlib_8h_a3f92c2acf1bc6bc1edfa5d082cedef4c}{labs}} (long x)
+\item 
+unsigned int \mbox{\hyperlink{stdlib_8h_a866c3f5e3e89035c3ba01b22d786d8bc}{rand}} ()
+\item 
+void \mbox{\hyperlink{stdlib_8h_a83a727cc697aea22e24cad5f39198dd2}{srand}} (unsigned int seed)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{stdlib_8h_a690f251553b39fd4f31894826141b61a}\label{stdlib_8h_a690f251553b39fd4f31894826141b61a}} 
+\index{stdlib.h@{stdlib.h}!RAND\_MAX@{RAND\_MAX}}
+\index{RAND\_MAX@{RAND\_MAX}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{RAND\_MAX}{RAND\_MAX}}
+{\footnotesize\ttfamily \#define RAND\+\_\+\+MAX~65335}
+
+
+
+Definition at line 52 of file stdlib.\+h.
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\mbox{\Hypertarget{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}\label{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}} 
+\index{stdlib.h@{stdlib.h}!RADIX@{RADIX}}
+\index{RADIX@{RADIX}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{RADIX}{RADIX}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}{RADIX}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BINARY@{BINARY}!stdlib.h@{stdlib.h}}\index{stdlib.h@{stdlib.h}!BINARY@{BINARY}}}\mbox{\Hypertarget{stdlib_8h_a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986}\label{stdlib_8h_a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986}} 
+BINARY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OCTAL@{OCTAL}!stdlib.h@{stdlib.h}}\index{stdlib.h@{stdlib.h}!OCTAL@{OCTAL}}}\mbox{\Hypertarget{stdlib_8h_a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643}\label{stdlib_8h_a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643}} 
+OCTAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DECIMAL@{DECIMAL}!stdlib.h@{stdlib.h}}\index{stdlib.h@{stdlib.h}!DECIMAL@{DECIMAL}}}\mbox{\Hypertarget{stdlib_8h_a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6}\label{stdlib_8h_a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6}} 
+DECIMAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HEXADECIMAL@{HEXADECIMAL}!stdlib.h@{stdlib.h}}\index{stdlib.h@{stdlib.h}!HEXADECIMAL@{HEXADECIMAL}}}\mbox{\Hypertarget{stdlib_8h_a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710}\label{stdlib_8h_a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710}} 
+HEXADECIMAL&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+Definition at line 26 of file stdlib.\+h.
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{stdlib_8h_a196e7f007a501cf9d0907cb2bab0b622}\label{stdlib_8h_a196e7f007a501cf9d0907cb2bab0b622}} 
+\index{stdlib.h@{stdlib.h}!abs@{abs}}
+\index{abs@{abs}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{abs()}{abs()}}
+{\footnotesize\ttfamily int abs (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 273 of file stdlib.\+c.
+
+\mbox{\Hypertarget{stdlib_8h_aec327ac88a4cd588e82a8b0ac752b089}\label{stdlib_8h_aec327ac88a4cd588e82a8b0ac752b089}} 
+\index{stdlib.h@{stdlib.h}!atoi@{atoi}}
+\index{atoi@{atoi}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{atoi()}{atoi()}}
+{\footnotesize\ttfamily int atoi (\begin{DoxyParamCaption}\item[{const char $\ast$}]{str }\end{DoxyParamCaption})}
+
+
+
+Definition at line 253 of file stdlib.\+c.
+
+\mbox{\Hypertarget{stdlib_8h_a59a87e8bfc73ee1f3e32f3f6f3990c4d}\label{stdlib_8h_a59a87e8bfc73ee1f3e32f3f6f3990c4d}} 
+\index{stdlib.h@{stdlib.h}!bsearch16u@{bsearch16u}}
+\index{bsearch16u@{bsearch16u}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{bsearch16u()}{bsearch16u()}}
+{\footnotesize\ttfamily unsigned int$\ast$ bsearch16u (\begin{DoxyParamCaption}\item[{unsigned int}]{key,  }\item[{unsigned int $\ast$}]{items,  }\item[{char}]{num }\end{DoxyParamCaption})}
+
+
+
+Definition at line 40 of file stdlib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{stdlib_8h_ac24f5b6170658bc9d8d18d2bead61f65}\label{stdlib_8h_ac24f5b6170658bc9d8d18d2bead61f65}} 
+\index{stdlib.h@{stdlib.h}!calloc@{calloc}}
+\index{calloc@{calloc}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{calloc()}{calloc()}}
+{\footnotesize\ttfamily void$\ast$ calloc (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}}}]{nitems,  }\item[{\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}}}]{size }\end{DoxyParamCaption})}
+
+
+
+Definition at line 29 of file stdlib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{stdlib_8h_afbedc913aa4651b3c3b4b3aecd9b4711}\label{stdlib_8h_afbedc913aa4651b3c3b4b3aecd9b4711}} 
+\index{stdlib.h@{stdlib.h}!free@{free}}
+\index{free@{free}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{free()}{free()}}
+{\footnotesize\ttfamily void free (\begin{DoxyParamCaption}\item[{void $\ast$}]{ptr }\end{DoxyParamCaption})}
+
+
+
+Definition at line 22 of file stdlib.\+c.
+
+\mbox{\Hypertarget{stdlib_8h_a3f92c2acf1bc6bc1edfa5d082cedef4c}\label{stdlib_8h_a3f92c2acf1bc6bc1edfa5d082cedef4c}} 
+\index{stdlib.h@{stdlib.h}!labs@{labs}}
+\index{labs@{labs}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{labs()}{labs()}}
+{\footnotesize\ttfamily long labs (\begin{DoxyParamCaption}\item[{long}]{x }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 281 of file stdlib.\+c.
+
+\mbox{\Hypertarget{stdlib_8h_ac0a811fd8b7a378500f100a2d9a1f1a2}\label{stdlib_8h_ac0a811fd8b7a378500f100a2d9a1f1a2}} 
+\index{stdlib.h@{stdlib.h}!malloc@{malloc}}
+\index{malloc@{malloc}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{malloc()}{malloc()}}
+{\footnotesize\ttfamily void$\ast$ malloc (\begin{DoxyParamCaption}\item[{unsigned int}]{size }\end{DoxyParamCaption})}
+
+
+
+Definition at line 14 of file stdlib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{stdlib_8h_a866c3f5e3e89035c3ba01b22d786d8bc}\label{stdlib_8h_a866c3f5e3e89035c3ba01b22d786d8bc}} 
+\index{stdlib.h@{stdlib.h}!rand@{rand}}
+\index{rand@{rand}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{rand()}{rand()}}
+{\footnotesize\ttfamily unsigned int rand (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 295 of file stdlib.\+c.
+
+\mbox{\Hypertarget{stdlib_8h_a83a727cc697aea22e24cad5f39198dd2}\label{stdlib_8h_a83a727cc697aea22e24cad5f39198dd2}} 
+\index{stdlib.h@{stdlib.h}!srand@{srand}}
+\index{srand@{srand}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{srand()}{srand()}}
+{\footnotesize\ttfamily void srand (\begin{DoxyParamCaption}\item[{unsigned int}]{seed }\end{DoxyParamCaption})}
+
+
+
+Definition at line 303 of file stdlib.\+c.
+
+\mbox{\Hypertarget{stdlib_8h_afa93a6048507b4c0b1c7b4fe6e414c7d}\label{stdlib_8h_afa93a6048507b4c0b1c7b4fe6e414c7d}} 
+\index{stdlib.h@{stdlib.h}!ultoa@{ultoa}}
+\index{ultoa@{ultoa}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{ultoa()}{ultoa()}}
+{\footnotesize\ttfamily void ultoa (\begin{DoxyParamCaption}\item[{unsigned long}]{value,  }\item[{char $\ast$}]{buffer,  }\item[{enum \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}{RADIX}}}]{radix }\end{DoxyParamCaption})}
+
+
+
+Definition at line 202 of file stdlib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+Here is the caller graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{stdlib_8h_a68976ddd9b2853bc5eeef6b812d73dfd}\label{stdlib_8h_a68976ddd9b2853bc5eeef6b812d73dfd}} 
+\index{stdlib.h@{stdlib.h}!utoa@{utoa}}
+\index{utoa@{utoa}!stdlib.h@{stdlib.h}}
+\doxysubsubsection{\texorpdfstring{utoa()}{utoa()}}
+{\footnotesize\ttfamily void utoa (\begin{DoxyParamCaption}\item[{unsigned int}]{value,  }\item[{char $\ast$}]{buffer,  }\item[{enum \mbox{\hyperlink{stdlib_8h_a3f737742835a486e0e168f213aabf3c5}{RADIX}}}]{radix }\end{DoxyParamCaption})}
+
+
+
+Definition at line 138 of file stdlib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 7
+Here is the caller graph for this function\+:
+% FIG 8

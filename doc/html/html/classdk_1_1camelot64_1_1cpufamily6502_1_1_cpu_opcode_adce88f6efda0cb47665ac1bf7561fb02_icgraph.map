@@ -1,0 +1,9 @@
+<map id="dk.camelot64.cpufamily6502.CpuOpcode.isJump" name="dk.camelot64.cpufamily6502.CpuOpcode.isJump">
+<area shape="rect" id="node1" title=" " alt="" coords="591,128,781,169"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_instruction.html#a90a3da69a7d78b692dbff10dde05e6c6" title=" " alt="" coords="323,157,543,199"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_double_jump_elimination.html#ae616c95ed02cbab522b0040664939b82" title=" " alt="" coords="17,33,263,75"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_next_jump_elimination.html#a7b0b4e95f162c874d20f75f2adcb9262" title=" " alt="" coords="23,248,257,289"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_redundant_label_elimination.html#af3f5a681ce6da685b39aaccf0c94e27e" title=" " alt="" coords="5,99,275,140"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_relabel_long_labels.html#a51d78570a95d81a0e5df397d42017665" title=" " alt="" coords="29,164,251,205"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_instruction.html#a7b8e86ba816f253f35318a8cc597cc59" title=" " alt="" coords="323,40,543,81"/>
+</map>

@@ -1,0 +1,751 @@
+.TH "include/cx16.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/cx16.h \- Contains functions to control the features of the Commander X16\&. Commander X16 Functions\&. 
+.br
+ https://www.commanderx16.com/forum/index.php?/about-faq/ 
+.br
+ https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md 
+.br
+  
+
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <cx16\-vera\&.h>\fP
+.br
+\fC#include <cx16\-veralib\&.h>\fP
+.br
+\fC#include <mos6522\&.h>\fP
+.br
+
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef void(* \fBIRQ_TYPE\fP) (void)"
+.br
+.RI "Pointer to interrupt function\&. "
+.ti -1c
+.RI "typedef unsigned int \fBcx16_bram_packed\fP"
+.br
+.RI "Packed pointer to a location in banked ram between A000 and C000\&. "
+.ti -1c
+.RI "typedef unsigned int \fBcx16_vram_packed\fP"
+.br
+.RI "Packed pointer to a location in banked vera ram\&. "
+.ti -1c
+.RI "typedef unsigned char \fBcx16_bank\fP"
+.br
+.RI "A bank representation for banked ram or banked vera ram\&. "
+.ti -1c
+.RI "typedef unsigned char * \fBcx16_ptr\fP"
+.br
+.RI "A pointer location in ram or banked ram, excluding any bank information! "
+.ti -1c
+.RI "typedef void * \fBcx16_ram_ptr\fP"
+.br
+.RI "Pointer to a location in ram, excluding any bank information\&. "
+.ti -1c
+.RI "typedef unsigned int \fBcx16_offset\fP"
+.br
+.RI "A pointer location in vera ram, excluding any bank information! "
+.ti -1c
+.RI "typedef unsigned int \fBcx16_size_packed\fP"
+.br
+.RI "Packed size information in 2 byte word, for bram and vram sizes\&. "
+.ti -1c
+.RI "typedef unsigned long \fBcx16_size\fP"
+.br
+.RI "Unpacked size information in a 4 byte dword, for bram and vram sizes\&. "
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBcx16_bram_packed\fP \fBcx16_bram_pack\fP (\fBcx16_bank\fP bank, \fBcx16_ptr\fP ptr)"
+.br
+.RI "Create a packed banked ram pointer from an 8 bit bank and 16 bit pointer, which is compressed in a 2 byte word\&. 
+.br
+ The returned address is aligned to 8 bytes in bram, and holds the pointer in 64 banks\&. 
+.br
+ So remember the loss of precision: 
+.br
+ "
+.ti -1c
+.RI "\fBcx16_vram_packed\fP \fBcx16_vram_pack\fP (\fBcx16_bank\fP bank, \fBcx16_offset\fP offset)"
+.br
+.RI "Create a packed vera ram pointer from an 8 bit bank and 16 bit offset, which is compressed in a 2 byte word\&. 
+.br
+ The returned address is aligned to 2 bytes in vram in 2 banks\&. 
+.br
+ So remember the loss of precision: 
+.br
+ "
+.ti -1c
+.RI "\fBcx16_bank\fP \fBcx16_bram_unpack_bank\fP (\fBcx16_bram_packed\fP bram_packed)"
+.br
+.RI "Return from a packed banked ram pointer the embedded bank in an 8-bit byte\&. "
+.ti -1c
+.RI "\fBcx16_ptr\fP \fBcx16_bram_unpack_ptr\fP (\fBcx16_bram_packed\fP bram_packed)"
+.br
+.RI "Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory space! (due to the loss of precision)\&. "
+.ti -1c
+.RI "\fBcx16_bank\fP \fBcx16_vram_unpack_bank\fP (\fBcx16_vram_packed\fP vram_packed)"
+.br
+.RI "Return from a packed vera ram address the embedded bank in an 8-bit byte\&. "
+.ti -1c
+.RI "\fBcx16_offset\fP \fBcx16_vram_unpack_offset\fP (\fBcx16_vram_packed\fP vram_packed)"
+.br
+.RI "Return from a packed vera ram address the 16 bit offset, but is now aligned to 2 bytes in vera ram! (due to the loss of precision)\&. "
+.ti -1c
+.RI "unsigned char \fBcx16_bram_bank_set\fP (\fBcx16_bank\fP bank)"
+.br
+.ti -1c
+.RI "unsigned char \fBcx16_bram_bank_get\fP ()"
+.br
+.ti -1c
+.RI "unsigned char * \fBcx16_bram_ptr_inc\fP (char bank, char *sptr, unsigned int inc)"
+.br
+.ti -1c
+.RI "unsigned char \fBcx16_brom_bank_set\fP (unsigned char bank)"
+.br
+.ti -1c
+.RI "unsigned char \fBcx16_brom_bank_get\fP ()"
+.br
+.ti -1c
+.RI "\fBcx16_size_packed\fP \fBcx16_size_pack\fP (\fBcx16_size\fP size)"
+.br
+.ti -1c
+.RI "\fBcx16_size\fP \fBcx16_size_unpack\fP (\fBcx16_size_packed\fP size_packed)"
+.br
+.ti -1c
+.RI "dword \fBcx16_bram_user\fP ()"
+.br
+.ti -1c
+.RI "\fBcx16_ptr\fP \fBcx16_load_ram_banked\fP (char channel, char device, char secondary, char *filename, \fBcx16_bank\fP bank, \fBcx16_ptr\fP sptr)"
+.br
+.RI "Load a file to banked ram located between address 0xA000-0xC000 incrementing the banks\&. "
+.ti -1c
+.RI "void \fBvpoke\fP (char vbank, char *vaddr, char data)"
+.br
+.ti -1c
+.RI "char \fBvpeek\fP (char vbank, char *vaddr)"
+.br
+.ti -1c
+.RI "void \fBcx16_cpy_vram_from_ram\fP (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, \fBcx16_ram_ptr\fP sptr_ram, unsigned int num)"
+.br
+.RI "Copy block of memory from ram to vram\&. 
+.br
+ Copies num bytes from the ram source pointer to the vram bank/offset\&. "
+.ti -1c
+.RI "void \fBcx16_cpy_ram_from_vram\fP (\fBcx16_ram_ptr\fP dptr, \fBcx16_bank\fP sbank_vram, \fBcx16_offset\fP soffset_vram, unsigned int num)"
+.br
+.RI "Copy block of memory from vram to ram\&. 
+.br
+ Copies num bytes from the source vram bank/offset to the ram destination pointer\&. "
+.ti -1c
+.RI "void \fBcx16_cpy_vram_from_vram_inc\fP (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, unsigned char dinc, \fBcx16_bank\fP sbank_vram, \fBcx16_offset\fP soffset_vram, unsigned char sinc, unsigned int num)"
+.br
+.RI "Copy block of memory from vram to vram with specified vera increments/decrements\&. 
+.br
+ Copies num bytes from the source vram bank/offset to the destination vram bank/offset, with specified increment/decrement\&. "
+.ti -1c
+.RI "void \fBcx16_cpy_vram_from_vram\fP (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, \fBcx16_bank\fP sbank_vram, \fBcx16_offset\fP soffset_vram, unsigned int num)"
+.br
+.RI "Copy block of memory from vram to vram\&. 
+.br
+ Copies num bytes from the source vram bank/offset to the destination vram bank/offset\&. "
+.ti -1c
+.RI "void \fBcx16_cpy_vram_from_bram\fP (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, \fBcx16_bank\fP sbank_bram, \fBcx16_ptr\fP sptr_bram, unsigned int num)"
+.br
+.RI "Copy block of memory from bram to vram\&. 
+.br
+ Copies num bytes from the source bram bank/pointer to the destination vram bank/offset\&. "
+.ti -1c
+.RI "void \fBcx16_set_vram\fP (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, unsigned int data, unsigned int num)"
+.br
+.RI "Set block of memory in vram to a value\&. 
+.br
+ Sets num bytes to the destination vram bank/offset to the specified data value\&. "
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMOS6522_VIA\fP *const \fBVIA1\fP = (struct \fBMOS6522_VIA\fP*)0x9f60"
+.br
+.RI "The VIA#1: ROM/RAM Bank Control Port A Bits 0-7 RAM bank Port B Bits 0-2 ROM bank Port B Bits 3-7 [TBD] * * * * *\&. "
+.ti -1c
+.RI "struct \fBMOS6522_VIA\fP *const \fBVIA2\fP = (struct \fBMOS6522_VIA\fP*)0x9f70"
+.br
+.RI "The VIA#2: Peripherals control 
+.br
+ Port A Bit 0 KBD PS/2 DAT 
+.br
+ Port A Bit 1 KBD PS/2 CLK 
+.br
+ Port A Bit 2 [TBD] 
+.br
+ Port A Bit 3 JOY1/2 LATCH 
+.br
+ Port A Bit 4 JOY1 DATA 
+.br
+ Port A Bit 5 JOY1/2 CLK 
+.br
+ Port A Bit 6 JOY2 DATA 
+.br
+ Port A Bit 7 [TBD] 
+.br
+ Port B Bit 0 MOUSE PS/2 DAT 
+.br
+ Port B Bit 1 MOUSE PS/2 CLK 
+.br
+ Port B Bits 2-7 [TBD] 
+.br
+ NOTE: The pin assignment of the NES/SNES controller is likely to change\&. 
+.br
+ "
+.ti -1c
+.RI "\fBIRQ_TYPE\fP *const \fBHARDWARE_IRQ\fP = (\fBIRQ_TYPE\fP*)0xfffe"
+.br
+.RI "$FFFE (ROM) Universal interrupt vector - The vector used when the HARDWARE serves IRQ interrupts "
+.ti -1c
+.RI "\fBIRQ_TYPE\fP *const \fBKERNEL_IRQ\fP = (\fBIRQ_TYPE\fP*)0x0314"
+.br
+.RI "$0314 (RAM) IRQ vector - The vector used when the KERNAL serves IRQ interrupts "
+.ti -1c
+.RI "\fBIRQ_TYPE\fP *const \fBKERNEL_BRK\fP = (\fBIRQ_TYPE\fP*)0x0316"
+.br
+.RI "$0316 (RAM) BRK vector - The vector used when the KERNAL serves IRQ caused by a BRK "
+.ti -1c
+.RI "byte const \fBCX16_ROM_KERNAL\fP = 0"
+.br
+.ti -1c
+.RI "byte const \fBCX16_ROM_BASIC\fP = 4"
+.br
+.ti -1c
+.RI "char *const \fBDEFAULT_SCREEN\fP = (char*)0x0000"
+.br
+.RI "VRAM Address of the default screen\&. "
+.ti -1c
+.RI "char *const \fBDEFAULT_SCREEN_VBANK\fP = (char*)0"
+.br
+.RI "VRAM Bank (0/1) of the default screen\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+Contains functions to control the features of the Commander X16\&. Commander X16 Functions\&. 
+.br
+ https://www.commanderx16.com/forum/index.php?/about-faq/ 
+.br
+ https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md 
+.br
+ 
+
+
+.PP
+\fBAuthor\fP
+.RS 4
+Jesper Gravgaard / Sven Van de Velde 
+.RE
+.PP
+\fBVersion\fP
+.RS 4
+0\&.1 
+.RE
+.PP
+\fBDate\fP
+.RS 4
+2021-06-13
+.RE
+.PP
+\fBCopyright\fP
+.RS 4
+Copyright (c) 2021 
+.RE
+.PP
+
+.PP
+Definition in file \fBcx16\&.h\fP\&.
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef unsigned char \fBcx16_bank\fP"
+
+.PP
+A bank representation for banked ram or banked vera ram\&. 
+.PP
+Definition at line 78 of file cx16\&.h\&.
+.SS "typedef unsigned int \fBcx16_bram_packed\fP"
+
+.PP
+Packed pointer to a location in banked ram between A000 and C000\&. 
+.PP
+Definition at line 76 of file cx16\&.h\&.
+.SS "typedef unsigned int \fBcx16_offset\fP"
+
+.PP
+A pointer location in vera ram, excluding any bank information! 
+.PP
+Definition at line 81 of file cx16\&.h\&.
+.SS "typedef unsigned char* \fBcx16_ptr\fP"
+
+.PP
+A pointer location in ram or banked ram, excluding any bank information! 
+.PP
+Definition at line 79 of file cx16\&.h\&.
+.SS "typedef void* \fBcx16_ram_ptr\fP"
+
+.PP
+Pointer to a location in ram, excluding any bank information\&. 
+.PP
+Definition at line 80 of file cx16\&.h\&.
+.SS "typedef unsigned long \fBcx16_size\fP"
+
+.PP
+Unpacked size information in a 4 byte dword, for bram and vram sizes\&. 
+.PP
+Definition at line 97 of file cx16\&.h\&.
+.SS "typedef unsigned int \fBcx16_size_packed\fP"
+
+.PP
+Packed size information in 2 byte word, for bram and vram sizes\&. 
+.PP
+Definition at line 96 of file cx16\&.h\&.
+.SS "typedef unsigned int \fBcx16_vram_packed\fP"
+
+.PP
+Packed pointer to a location in banked vera ram\&. 
+.PP
+Definition at line 77 of file cx16\&.h\&.
+.SS "typedef void(* IRQ_TYPE) (void)"
+
+.PP
+Pointer to interrupt function\&. 
+.PP
+Definition at line 56 of file cx16\&.h\&.
+.SH "Function Documentation"
+.PP 
+.SS "unsigned char cx16_bram_bank_get ()\fC [inline]\fP"
+
+.PP
+Definition at line 27 of file cx16\&.c\&.
+.SS "unsigned char cx16_bram_bank_set (\fBcx16_bank\fP bank)\fC [inline]\fP"
+
+.PP
+Definition at line 20 of file cx16\&.c\&.
+.SS "\fBcx16_bram_packed\fP cx16_bram_pack (\fBcx16_bank\fP bank, \fBcx16_ptr\fP ptr)\fC [inline]\fP"
+
+.PP
+Create a packed banked ram pointer from an 8 bit bank and 16 bit pointer, which is compressed in a 2 byte word\&. 
+.br
+ The returned address is aligned to 8 bytes in bram, and holds the pointer in 64 banks\&. 
+.br
+ So remember the loss of precision: 
+.br
+ 
+.IP "\(bu" 2
+The 8 bit bank is compressed to 6 bits\&. The 2 upper bits of the bank are discarded\&.
+.IP "\(bu" 2
+The 13 bit pointer from A000 till C0000 is compressed to a 10 bit pointer!
+.PP
+.PP
+\fBParameters\fP
+.RS 4
+\fIbank\fP The 8 bit bank\&. 
+.br
+\fIptr\fP The 16 bit pointer in banked ram between A000 and C000\&. 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_bram_packed 
+.RE
+.PP
+
+.PP
+Definition at line 78 of file cx16\&.c\&.
+.SS "unsigned char* cx16_bram_ptr_inc (char bank, char * sptr, unsigned int inc)\fC [inline]\fP"
+
+.PP
+Definition at line 32 of file cx16\&.c\&.
+.SS "\fBcx16_bank\fP cx16_bram_unpack_bank (\fBcx16_bram_packed\fP bram_packed)\fC [inline]\fP"
+
+.PP
+Return from a packed banked ram pointer the embedded bank in an 8-bit byte\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIbram_packed\fP The packed banked ram pointer\&. 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_bank The 8 bit bank\&. 
+.RE
+.PP
+
+.PP
+Definition at line 88 of file cx16\&.c\&.
+.SS "\fBcx16_ptr\fP cx16_bram_unpack_ptr (\fBcx16_bram_packed\fP bram_packed)\fC [inline]\fP"
+
+.PP
+Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory space! (due to the loss of precision)\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIbram_packed\fP The packed banked ram pointer\&. 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_ptr The 16 bit pointer, pointing to a location in banked ram between A000 and C000\&. 
+.RE
+.PP
+
+.PP
+Definition at line 98 of file cx16\&.c\&.
+.SS "dword cx16_bram_user ()\fC [inline]\fP"
+
+.PP
+Definition at line 147 of file cx16\&.c\&.
+.SS "unsigned char cx16_brom_bank_get ()\fC [inline]\fP"
+
+.PP
+Definition at line 63 of file cx16\&.c\&.
+.SS "unsigned char cx16_brom_bank_set (unsigned char bank)\fC [inline]\fP"
+
+.SS "void cx16_cpy_ram_from_vram (\fBcx16_ram_ptr\fP dptr, \fBcx16_bank\fP sbank_vram, \fBcx16_offset\fP soffset_vram, unsigned int num)"
+
+.PP
+Copy block of memory from vram to ram\&. 
+.br
+ Copies num bytes from the source vram bank/offset to the ram destination pointer\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdptr\fP Destination vram pointer\&. 
+.br
+\fIsbank_vram\fP Source vram bank\&. 
+.br
+\fIsoffset_vram\fP Source vram offset\&. 
+.br
+\fInum\fP Amount of bytes to copy\&. 
+.RE
+.PP
+
+.PP
+Definition at line 275 of file cx16\&.c\&.
+.SS "void cx16_cpy_vram_from_bram (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, \fBcx16_bank\fP sbank_bram, \fBcx16_ptr\fP sptr_bram, unsigned int num)"
+
+.PP
+Copy block of memory from bram to vram\&. 
+.br
+ Copies num bytes from the source bram bank/pointer to the destination vram bank/offset\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdbank_vram\fP Destination vram bank between 0 and 1\&. 
+.br
+\fIdoffset_vram\fP Destination vram offset between 0x0000 and 0xFFFF\&. 
+.br
+\fIsbank_vram\fP Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255)\&. 
+.br
+\fIsptr_bram\fP Source bram pointer between 0xA000 and 0xC000\&. 
+.br
+\fInum\fP Amount of bytes to copy\&. 
+.RE
+.PP
+
+.PP
+Definition at line 367 of file cx16\&.c\&.
+.SS "void cx16_cpy_vram_from_ram (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, \fBcx16_ram_ptr\fP sptr_ram, unsigned int num)"
+
+.PP
+Copy block of memory from ram to vram\&. 
+.br
+ Copies num bytes from the ram source pointer to the vram bank/offset\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdbank_vram\fP Destination vram bank\&. 
+.br
+\fIdoffset_vram\fP The destination vram offset, 0x0000 till 0xFFFF) 
+.br
+\fIsptr_ram\fP Source pointer in ram\&. 
+.br
+\fInum\fP Amount of bytes to copy\&. 
+.RE
+.PP
+
+.PP
+Definition at line 252 of file cx16\&.c\&.
+.SS "void cx16_cpy_vram_from_vram (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, \fBcx16_bank\fP sbank_vram, \fBcx16_offset\fP soffset_vram, unsigned int num)"
+
+.PP
+Copy block of memory from vram to vram\&. 
+.br
+ Copies num bytes from the source vram bank/offset to the destination vram bank/offset\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdbank_vram\fP Destination vram bank\&. 
+.br
+\fIdoffset_vram\fP Destination vram offset\&. 
+.br
+\fIsbank_vram\fP Source vram bank\&. 
+.br
+\fIsoffset_vram\fP Source vram offset\&. 
+.br
+\fInum\fP Amount of bytes to copy\&. 
+.RE
+.PP
+
+.PP
+Definition at line 334 of file cx16\&.c\&.
+.SS "void cx16_cpy_vram_from_vram_inc (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, unsigned char dinc, \fBcx16_bank\fP sbank_vram, \fBcx16_offset\fP soffset_vram, unsigned char sinc, unsigned int num)"
+
+.PP
+Copy block of memory from vram to vram with specified vera increments/decrements\&. 
+.br
+ Copies num bytes from the source vram bank/offset to the destination vram bank/offset, with specified increment/decrement\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdbank_vram\fP Destination vram bank\&. 
+.br
+\fIdoffset_vram\fP Destination vram offset\&. 
+.br
+\fIdinc\fP Destination vram increment/decrement\&. 
+.br
+\fIsbank_vram\fP Source vram bank\&. 
+.br
+\fIsoffset_vram\fP Source vram offset\&. 
+.br
+\fIsinc\fP Source vram increment/decrement\&. 
+.br
+\fInum\fP Amount of bytes to copy\&. 
+.RE
+.PP
+
+.PP
+Definition at line 301 of file cx16\&.c\&.
+.SS "\fBcx16_ptr\fP cx16_load_ram_banked (char channel, char device, char secondary, char * filename, \fBcx16_bank\fP bank, \fBcx16_ptr\fP sptr)"
+
+.PP
+Load a file to banked ram located between address 0xA000-0xC000 incrementing the banks\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIchannel\fP 
+.br
+\fIdevice\fP 
+.br
+\fIsecondary\fP 
+.br
+\fIfilename\fP 
+.br
+\fIbank\fP 
+.br
+\fIsptr\fP 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_ptr
+.IP "\(bu" 2
+0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+.IP "\(bu" 2
+other: OK! The last pointer between 0xA000 and 0xC000 is returned\&. Note that the last pointer is indicating the first free byte\&. 
+.PP
+.RE
+.PP
+
+.PP
+Definition at line 164 of file cx16\&.c\&.
+.SS "void cx16_set_vram (\fBcx16_bank\fP dbank_vram, \fBcx16_offset\fP doffset_vram, unsigned int data, unsigned int num)"
+
+.PP
+Set block of memory in vram to a value\&. 
+.br
+ Sets num bytes to the destination vram bank/offset to the specified data value\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdbank_vram\fP Destination vram bank between 0 and 1\&. 
+.br
+\fIdoffset_vram\fP Destination vram offset between 0x0000 and 0xFFFF\&. 
+.br
+\fIdata\fP The data to be set in word value\&. 
+.br
+\fInum\fP Amount of bytes to set\&. 
+.RE
+.PP
+
+.PP
+Definition at line 401 of file cx16\&.c\&.
+.SS "\fBcx16_size_packed\fP cx16_size_pack (\fBcx16_size\fP size)\fC [inline]\fP"
+
+.PP
+Definition at line 138 of file cx16\&.c\&.
+.SS "\fBcx16_size\fP cx16_size_unpack (\fBcx16_size_packed\fP size_packed)\fC [inline]\fP"
+
+.PP
+Definition at line 142 of file cx16\&.c\&.
+.SS "\fBcx16_vram_packed\fP cx16_vram_pack (\fBcx16_bank\fP bank, \fBcx16_offset\fP offset)\fC [inline]\fP"
+
+.PP
+Create a packed vera ram pointer from an 8 bit bank and 16 bit offset, which is compressed in a 2 byte word\&. 
+.br
+ The returned address is aligned to 2 bytes in vram in 2 banks\&. 
+.br
+ So remember the loss of precision: 
+.br
+ 
+.IP "\(bu" 2
+The 1 bit bank is stored in bit 16 of the packed address\&.
+.IP "\(bu" 2
+The 16 bit offset from 0x0000 till 0xFFFF is 1x shifted to the right to a 15 bit offset, aligning to 2 bytes in vram\&.
+.PP
+.PP
+\fBParameters\fP
+.RS 4
+\fIbank\fP The 1 bit bank in vram\&. 
+.br
+\fIoffset\fP The 16 bit offset in vram\&. 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_vram_packed The packed vera ram address\&. 
+.RE
+.PP
+
+.PP
+Definition at line 113 of file cx16\&.c\&.
+.SS "\fBcx16_bank\fP cx16_vram_unpack_bank (\fBcx16_vram_packed\fP vram_packed)\fC [inline]\fP"
+
+.PP
+Return from a packed vera ram address the embedded bank in an 8-bit byte\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIvram_packed\fP The packed vera ram address\&. 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_bank The 8 bit bank\&. 
+.RE
+.PP
+
+.PP
+Definition at line 123 of file cx16\&.c\&.
+.SS "\fBcx16_offset\fP cx16_vram_unpack_offset (\fBcx16_vram_packed\fP vram_packed)\fC [inline]\fP"
+
+.PP
+Return from a packed vera ram address the 16 bit offset, but is now aligned to 2 bytes in vera ram! (due to the loss of precision)\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIbram_packed\fP The packed vera ram address\&. 
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+cx16_offset The 16 bit offset, pointing to a location in vera ram between 0x0000 and 0xFFFF in a bank\&. 
+.RE
+.PP
+
+.PP
+Definition at line 133 of file cx16\&.c\&.
+.SS "char vpeek (char vbank, char * vaddr)"
+
+.PP
+Definition at line 231 of file cx16\&.c\&.
+.SS "void vpoke (char vbank, char * vaddr, char data)"
+
+.PP
+Definition at line 215 of file cx16\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "byte const CX16_ROM_BASIC = 4"
+
+.PP
+Definition at line 69 of file cx16\&.h\&.
+.SS "byte const CX16_ROM_KERNAL = 0"
+
+.PP
+Definition at line 68 of file cx16\&.h\&.
+.SS "char* const DEFAULT_SCREEN = (char*)0x0000"
+
+.PP
+VRAM Address of the default screen\&. 
+.PP
+Definition at line 72 of file cx16\&.h\&.
+.SS "char* const DEFAULT_SCREEN_VBANK = (char*)0"
+
+.PP
+VRAM Bank (0/1) of the default screen\&. 
+.PP
+Definition at line 74 of file cx16\&.h\&.
+.SS "\fBIRQ_TYPE\fP* const HARDWARE_IRQ = (\fBIRQ_TYPE\fP*)0xfffe"
+
+.PP
+$FFFE (ROM) Universal interrupt vector - The vector used when the HARDWARE serves IRQ interrupts 
+.PP
+Definition at line 61 of file cx16\&.h\&.
+.SS "\fBIRQ_TYPE\fP* const KERNEL_BRK = (\fBIRQ_TYPE\fP*)0x0316"
+
+.PP
+$0316 (RAM) BRK vector - The vector used when the KERNAL serves IRQ caused by a BRK 
+.PP
+Definition at line 65 of file cx16\&.h\&.
+.SS "\fBIRQ_TYPE\fP* const KERNEL_IRQ = (\fBIRQ_TYPE\fP*)0x0314"
+
+.PP
+$0314 (RAM) IRQ vector - The vector used when the KERNAL serves IRQ interrupts 
+.PP
+Definition at line 63 of file cx16\&.h\&.
+.SS "struct \fBMOS6522_VIA\fP* const VIA1 = (struct \fBMOS6522_VIA\fP*)0x9f60"
+
+.PP
+The VIA#1: ROM/RAM Bank Control Port A Bits 0-7 RAM bank Port B Bits 0-2 ROM bank Port B Bits 3-7 [TBD] * * * * *\&. 
+.PP
+Definition at line 30 of file cx16\&.h\&.
+.SS "struct \fBMOS6522_VIA\fP* const VIA2 = (struct \fBMOS6522_VIA\fP*)0x9f70"
+
+.PP
+The VIA#2: Peripherals control 
+.br
+ Port A Bit 0 KBD PS/2 DAT 
+.br
+ Port A Bit 1 KBD PS/2 CLK 
+.br
+ Port A Bit 2 [TBD] 
+.br
+ Port A Bit 3 JOY1/2 LATCH 
+.br
+ Port A Bit 4 JOY1 DATA 
+.br
+ Port A Bit 5 JOY1/2 CLK 
+.br
+ Port A Bit 6 JOY2 DATA 
+.br
+ Port A Bit 7 [TBD] 
+.br
+ Port B Bit 0 MOUSE PS/2 DAT 
+.br
+ Port B Bit 1 MOUSE PS/2 CLK 
+.br
+ Port B Bits 2-7 [TBD] 
+.br
+ NOTE: The pin assignment of the NES/SNES controller is likely to change\&. 
+.br
+ 
+.PP
+Definition at line 47 of file cx16\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

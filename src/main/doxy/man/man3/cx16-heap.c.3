@@ -1,0 +1,223 @@
+.TH "lib/cx16-heap.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/cx16-heap.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <stdio\&.h>\fP
+.br
+\fC#include <string\&.h>\fP
+.br
+\fC#include <cx16\&.h>\fP
+.br
+\fC#include <cx16\-heap\&.h>\fP
+.br
+\fC#include <cx16\-veralib\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "dword \fBheap_segment_vram_floor_ulong\fP (struct \fBHEAP_SEGMENT\fP *Segment)"
+.br
+.ti -1c
+.RI "\fBheap_header_ptr\fP \fBheap_header_get\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_data_handle\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "\fBheap_bank\fP \fBheap_data_bank\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "\fBheap_ptr\fP \fBheap_data_ptr\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "\fBheap_header_size\fP \fBheap_header_size_get\fP (\fBheap_handle\fP address)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_list_insert\fP (\fBheap_handle\fP *list, \fBheap_handle\fP header)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_list_remove\fP (\fBheap_handle\fP *list, \fBheap_handle\fP header)"
+.br
+.ti -1c
+.RI "void \fBheap_print\fP (char prefix, \fBheap_handle\fP list)"
+.br
+.ti -1c
+.RI "\fBheap_header_size\fP \fBheap_alloc_size\fP (\fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_add\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_split\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_handle\fP header, \fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_header_size\fP \fBheap_header_can_split\fP (\fBheap_handle\fP header, \fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_list_allocate\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_handle\fP header, \fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_find_free\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_coalesce_left\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_handle\fP freeBlock, \fBheap_handle\fP header)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_coalesce_right\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_handle\fP header, \fBheap_handle\fP freeBlock)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_can_coalesce_left\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_handle\fP header)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_can_coalesce_right\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_handle\fP header)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_header_find\fP (struct \fBHEAP_SEGMENT\fP *s, \fBheap_header_size\fP size)"
+.br
+.ti -1c
+.RI "\fBheap_address\fP \fBheap_segment_bram\fP (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorBram, \fBcx16_size_packed\fP HeapSizeBram)"
+.br
+.ti -1c
+.RI "\fBheap_address\fP \fBheap_segment_vram_ceil\fP (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapCeilVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+.br
+.ti -1c
+.RI "\fBheap_address\fP \fBheap_segment_vram_floor\fP (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_alloc\fP (\fBheap_segment\fP Segment, \fBheap_size\fP Size)"
+.br
+.ti -1c
+.RI "void \fBheap_free\fP (\fBheap_segment\fP Segment, \fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "void \fBheap_dump\fP (\fBheap_segment\fP Segment)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "struct \fBHEAP_SEGMENT\fP \fBheap_segments\fP [16]"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "\fBheap_handle\fP heap_alloc (\fBheap_segment\fP Segment, \fBheap_size\fP Size)"
+Allocates a header of memory of (at least) \fCsize\fP bytes\&. 
+.PP
+Definition at line 531 of file cx16\-heap\&.c\&.
+.SS "\fBheap_header_size\fP heap_alloc_size (\fBheap_header_size\fP size)\fC [inline]\fP"
+Returns total allocation size, aligned to 8 bytes; 
+.PP
+Definition at line 197 of file cx16\-heap\&.c\&.
+.SS "\fBheap_bank\fP heap_data_bank (\fBheap_handle\fP handle)"
+Get data header pointer and bank or prepare vera registers\&. 
+.PP
+Definition at line 49 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_data_handle (\fBheap_handle\fP handle)"
+Get data handle\&. 
+.PP
+Definition at line 38 of file cx16\-heap\&.c\&.
+.SS "\fBheap_ptr\fP heap_data_ptr (\fBheap_handle\fP handle)"
+Get data header pointer and bank or prepare vera registers\&. 
+.PP
+Definition at line 70 of file cx16\-heap\&.c\&.
+.SS "void heap_dump (\fBheap_segment\fP Segment)"
+
+.PP
+Definition at line 602 of file cx16\-heap\&.c\&.
+.SS "void heap_free (\fBheap_segment\fP Segment, \fBheap_handle\fP handle)"
+Frees the previously allocated header\&. 
+.PP
+Definition at line 561 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_add (struct \fBHEAP_SEGMENT\fP * s, \fBheap_header_size\fP size)"
+
+.PP
+Definition at line 203 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_can_coalesce_left (struct \fBHEAP_SEGMENT\fP * s, \fBheap_handle\fP header)"
+Whether we should merge this header to the left\&. 
+.PP
+Definition at line 379 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_can_coalesce_right (struct \fBHEAP_SEGMENT\fP * s, \fBheap_handle\fP header)"
+Whether we should merge this header to the right\&. 
+.PP
+Definition at line 404 of file cx16\-heap\&.c\&.
+.SS "\fBheap_header_size\fP heap_header_can_split (\fBheap_handle\fP header, \fBheap_header_size\fP size)"
+Whether this header can be split\&. 
+.PP
+Definition at line 263 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_coalesce_left (struct \fBHEAP_SEGMENT\fP * s, \fBheap_handle\fP freeBlock, \fBheap_handle\fP header)"
+Coalesces two adjacent blocks to the left\&. The free header remains free, and the header to the left becomes unused\&. 
+.PP
+Definition at line 327 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_coalesce_right (struct \fBHEAP_SEGMENT\fP * s, \fBheap_handle\fP header, \fBheap_handle\fP freeBlock)"
+Coalesces two adjacent blocks to the right\&. The free header remains free, and the header to the right becomes unused\&. 
+.PP
+Definition at line 352 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_find (struct \fBHEAP_SEGMENT\fP * s, \fBheap_header_size\fP size)"
+Tries to find a header that fits\&. 
+.PP
+Definition at line 431 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_find_free (struct \fBHEAP_SEGMENT\fP * s, \fBheap_header_size\fP size)"
+First-fit algorithm\&. 
+.PP
+Definition at line 295 of file cx16\-heap\&.c\&.
+.SS "\fBheap_header_ptr\fP heap_header_get (\fBheap_handle\fP handle)"
+Get header pointer and bank in bram\&. 
+.PP
+Definition at line 25 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_list_allocate (struct \fBHEAP_SEGMENT\fP * s, \fBheap_handle\fP header, \fBheap_header_size\fP size)"
+Allocates a header from the list, splitting if needed\&. 
+.PP
+Definition at line 275 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_list_insert (\fBheap_handle\fP * list, \fBheap_handle\fP header)"
+Insert header in List 
+.PP
+Definition at line 104 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_list_remove (\fBheap_handle\fP * list, \fBheap_handle\fP header)"
+Remove header from List 
+.PP
+Definition at line 133 of file cx16\-heap\&.c\&.
+.SS "\fBheap_header_size\fP heap_header_size_get (\fBheap_handle\fP address)"
+Get size 
+.PP
+Definition at line 92 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_header_split (struct \fBHEAP_SEGMENT\fP * s, \fBheap_handle\fP header, \fBheap_header_size\fP size)"
+Splits the header on two, returns the pointer to the smaller sub-header\&. 
+.PP
+Definition at line 240 of file cx16\-heap\&.c\&.
+.SS "void heap_print (char prefix, \fBheap_handle\fP list)"
+
+.PP
+Definition at line 174 of file cx16\-heap\&.c\&.
+.SS "\fBheap_address\fP heap_segment_bram (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorBram, \fBcx16_size_packed\fP HeapSizeBram)"
+defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory\&. 
+.PP
+Definition at line 439 of file cx16\-heap\&.c\&.
+.SS "\fBheap_address\fP heap_segment_vram_ceil (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapCeilVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+defines a heap segment in cx16 vera vram banked memory starting from the ceiling address, returning the floor address\&. 
+.PP
+Definition at line 471 of file cx16\-heap\&.c\&.
+.SS "\fBheap_address\fP heap_segment_vram_floor (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+defines a heap segment in cx16 vera vram banked memory starting from the floor address, returning the ceiling address\&. 
+.PP
+Definition at line 501 of file cx16\-heap\&.c\&.
+.SS "dword heap_segment_vram_floor_ulong (struct \fBHEAP_SEGMENT\fP * Segment)"
+Get vram floor unsigned long defined for a segment\&. 
+.PP
+Definition at line 14 of file cx16\-heap\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "struct \fBHEAP_SEGMENT\fP heap_segments[16]"
+
+.PP
+Definition at line 1 of file cx16\-heap\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

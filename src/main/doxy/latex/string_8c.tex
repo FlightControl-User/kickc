@@ -1,0 +1,108 @@
+\hypertarget{string_8c}{}\doxysection{lib/string.c File Reference}
+\label{string_8c}\index{lib/string.c@{lib/string.c}}
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+Include dependency graph for string.\+c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void $\ast$ \mbox{\hyperlink{string_8c_a144edc3322c38480943628e0ac81aacd}{memcpy}} (void $\ast$destination, void $\ast$source, \mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} num)
+\item 
+void $\ast$ \mbox{\hyperlink{string_8c_a35aa96f02817ce178347fd1b756bbe58}{memmove}} (void $\ast$destination, void $\ast$source, \mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} num)
+\item 
+void $\ast$ \mbox{\hyperlink{string_8c_a1e75227138c7a39467d90485305b1270}{memset}} (void $\ast$str, char c, \mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} num)
+\item 
+char $\ast$ \mbox{\hyperlink{string_8c_a209edee36fc03d0fa66113c3fb224883}{strcpy}} (char $\ast$destination, char $\ast$source)
+\item 
+char $\ast$ \mbox{\hyperlink{string_8c_a4f566a519caf1dc1bbc9a4f94b22c815}{strupr}} (char $\ast$str)
+\item 
+\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} \mbox{\hyperlink{string_8c_a1b466f2a1e360235424abfb1b426f648}{strlen}} (char $\ast$str)
+\item 
+void $\ast$ \mbox{\hyperlink{string_8c_a0c482accd89cbc19bbfdbff69a7c8c11}{memchr}} (const void $\ast$str, char c, \mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} n)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{string_8c_a0c482accd89cbc19bbfdbff69a7c8c11}\label{string_8c_a0c482accd89cbc19bbfdbff69a7c8c11}} 
+\index{string.c@{string.c}!memchr@{memchr}}
+\index{memchr@{memchr}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{memchr()}{memchr()}}
+{\footnotesize\ttfamily void$\ast$ memchr (\begin{DoxyParamCaption}\item[{const void $\ast$}]{str,  }\item[{char}]{c,  }\item[{\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}}}]{n }\end{DoxyParamCaption})}
+
+
+
+Definition at line 74 of file string.\+c.
+
+\mbox{\Hypertarget{string_8c_a144edc3322c38480943628e0ac81aacd}\label{string_8c_a144edc3322c38480943628e0ac81aacd}} 
+\index{string.c@{string.c}!memcpy@{memcpy}}
+\index{memcpy@{memcpy}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{memcpy()}{memcpy()}}
+{\footnotesize\ttfamily void$\ast$ memcpy (\begin{DoxyParamCaption}\item[{void $\ast$}]{destination,  }\item[{void $\ast$}]{source,  }\item[{\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}}}]{num }\end{DoxyParamCaption})}
+
+
+
+Definition at line 8 of file string.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{string_8c_a35aa96f02817ce178347fd1b756bbe58}\label{string_8c_a35aa96f02817ce178347fd1b756bbe58}} 
+\index{string.c@{string.c}!memmove@{memmove}}
+\index{memmove@{memmove}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{memmove()}{memmove()}}
+{\footnotesize\ttfamily void$\ast$ memmove (\begin{DoxyParamCaption}\item[{void $\ast$}]{destination,  }\item[{void $\ast$}]{source,  }\item[{\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}}}]{num }\end{DoxyParamCaption})}
+
+
+
+Definition at line 18 of file string.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{string_8c_a1e75227138c7a39467d90485305b1270}\label{string_8c_a1e75227138c7a39467d90485305b1270}} 
+\index{string.c@{string.c}!memset@{memset}}
+\index{memset@{memset}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{memset()}{memset()}}
+{\footnotesize\ttfamily void$\ast$ memset (\begin{DoxyParamCaption}\item[{void $\ast$}]{str,  }\item[{char}]{c,  }\item[{\mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}}}]{num }\end{DoxyParamCaption})}
+
+
+
+Definition at line 31 of file string.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{string_8c_a209edee36fc03d0fa66113c3fb224883}\label{string_8c_a209edee36fc03d0fa66113c3fb224883}} 
+\index{string.c@{string.c}!strcpy@{strcpy}}
+\index{strcpy@{strcpy}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{strcpy()}{strcpy()}}
+{\footnotesize\ttfamily char$\ast$ strcpy (\begin{DoxyParamCaption}\item[{char $\ast$}]{destination,  }\item[{char $\ast$}]{source }\end{DoxyParamCaption})}
+
+
+
+Definition at line 41 of file string.\+c.
+
+\mbox{\Hypertarget{string_8c_a1b466f2a1e360235424abfb1b426f648}\label{string_8c_a1b466f2a1e360235424abfb1b426f648}} 
+\index{string.c@{string.c}!strlen@{strlen}}
+\index{strlen@{strlen}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{strlen()}{strlen()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{string_8h_a7c94ea6f8948649f8d181ae55911eeaf}{size\+\_\+t}} strlen (\begin{DoxyParamCaption}\item[{char $\ast$}]{str }\end{DoxyParamCaption})}
+
+
+
+Definition at line 60 of file string.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{string_8c_a4f566a519caf1dc1bbc9a4f94b22c815}\label{string_8c_a4f566a519caf1dc1bbc9a4f94b22c815}} 
+\index{string.c@{string.c}!strupr@{strupr}}
+\index{strupr@{strupr}!string.c@{string.c}}
+\doxysubsubsection{\texorpdfstring{strupr()}{strupr()}}
+{\footnotesize\ttfamily char$\ast$ strupr (\begin{DoxyParamCaption}\item[{char $\ast$}]{str }\end{DoxyParamCaption})}
+
+
+
+Definition at line 50 of file string.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+Here is the caller graph for this function\+:
+% FIG 6

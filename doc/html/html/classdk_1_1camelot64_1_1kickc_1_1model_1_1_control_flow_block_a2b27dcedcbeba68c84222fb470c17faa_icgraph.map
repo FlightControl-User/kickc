@@ -1,0 +1,7 @@
+<map id="dk.camelot64.kickc.model.ControlFlowBlock.getConditionalSuccessor" name="dk.camelot64.kickc.model.ControlFlowBlock.getConditionalSuccessor">
+<area shape="rect" id="node1" title=" " alt="" coords="705,35,915,91"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_value_1_1_block_conditional_successor.html#a7945bd66feb6848f4bdf91088869045c" title=" " alt="" coords="368,5,657,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a81c6d1c2b19118471827c19006c5e086" title=" " alt="" coords="407,71,618,127"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_conditional_jump_sequence_improvement.html#a47a0ac5f48968bd48eb7fa5091617551" title=" " alt="" coords="5,45,320,87"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_block_sequence_planner.html#ad408c6fd78f603167d70db6438c09faa" title=" " alt="" coords="50,111,275,152"/>
+</map>

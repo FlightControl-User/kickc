@@ -1,0 +1,14 @@
+<map id="dk.camelot64.kickc.passes.Pass2ConstantIdentification.isAddressOfUsed" name="dk.camelot64.kickc.passes.Pass2ConstantIdentification.isAddressOfUsed">
+<area shape="rect" id="node1" title=" " alt="" coords="944,80,1141,136"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_generate_single_static_assignment_form.html#ae1bcae08fa319f9fc3b11e0913e1240e" title=" " alt="" coords="645,24,896,80"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1utils_1_1_procedure_utils.html#ae5360dba48bca0330e2129307a022c99" title=" " alt="" coords="664,123,877,165"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_phi_predecessors.html#ab6e450f96222e6586e3dbc8b75f2a1d4" title=" " alt="" coords="351,13,585,54"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a619c50359952792704f356e8cd0bc2c0" title=" " alt="" coords="364,79,572,135"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce.html#a14445ed2c22132242f72e6ece6ddd46e" title=" " alt="" coords="339,159,597,201"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_eliminate_uncalled_procedures.html#a77e2d8dc877b240fea73bbd99eccd82c" title=" " alt="" coords="339,225,597,266"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_loop_depth_analysis.html#a8fb566c570c594b9730fde0c492e2d81" title=" " alt="" coords="37,5,259,61"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_block_sequence_planner.html#ad408c6fd78f603167d70db6438c09faa" title=" " alt="" coords="35,86,261,127"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_assignment.html#ad1fb9eed048236fd7070e3f2c836e5c1" title=" " alt="" coords="5,151,291,193"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_call_graph.html#ad4aeca523ec10ae3d50aeb25aeaa341e" title=" " alt="" coords="11,217,285,258"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_exhaustive.html#a22c86898da8a443e1c57aa7d41d351eb" title=" " alt="" coords="9,282,287,323"/>
+</map>

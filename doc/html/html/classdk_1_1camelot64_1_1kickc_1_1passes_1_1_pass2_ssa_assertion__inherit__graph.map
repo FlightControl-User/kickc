@@ -1,0 +1,22 @@
+<map id="dk.camelot64.kickc.passes.Pass2SsaAssertion" name="dk.camelot64.kickc.passes.Pass2SsaAssertion">
+<area shape="rect" id="node1" title=" " alt="" coords="5,593,191,635"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_blocks.html" title=" " alt="" coords="265,5,451,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_call_lvalues.html" title=" " alt="" coords="265,71,451,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_call_parameters.html" title=" " alt="" coords="257,136,459,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_l_value_object_equality.html" title=" " alt="" coords="239,201,477,243"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_labels.html" title=" " alt="" coords="265,267,451,308"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_procs.html" title=" " alt="" coords="265,332,451,373"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_no_return_values.html" title=" " alt="" coords="263,397,453,439"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_phi_predecessors.html" title=" " alt="" coords="260,463,456,504"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_r_values.html" title=" " alt="" coords="265,528,451,569"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_single_assignment.html" title=" " alt="" coords="257,593,459,635"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_assert_symbols.html" title=" " alt="" coords="265,659,451,700"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_array_lengths.html" title=" " alt="" coords="265,724,451,765"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_constants.html" title=" " alt="" coords="265,789,451,831"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_no_mul_div_mod.html" title=" " alt="" coords="265,855,451,896"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_no_numbers.html" title=" " alt="" coords="265,920,451,961"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_no_type_id.html" title=" " alt="" coords="265,985,451,1027"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_r_values.html" title=" " alt="" coords="265,1051,451,1092"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_assert_type_deref.html" title=" " alt="" coords="265,1116,451,1157"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_assert_type_match.html" title=" " alt="" coords="265,1181,451,1223"/>
+</map>

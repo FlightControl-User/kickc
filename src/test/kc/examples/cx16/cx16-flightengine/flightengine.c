@@ -164,11 +164,11 @@ void show_sprite_config(byte sprite, byte x, byte y) {
 
 heap_address petscii() {
 
-    cx16_vram_address vram_floor_petscii = heap_segment_vram_ceil(
+    cx16_vram_packed vram_floor_petscii = heap_segment_vram_ceil(
         HEAP_SEGMENT_VRAM_PETSCII, 
-        cx16_vram_pack_address(1, 0xF800),
+        cx16_vram_pack(1, 0xF800),
         cx16_size_pack(VRAM_PETSCII_MAP_SIZE + VERA_PETSCII_TILE_SIZE),
-        cx16_bram_pack_address(1, (cx16_ptr)0xA000), 
+        cx16_bram_pack(1, (cx16_ptr)0xA000), 
         cx16_size_pack(16*8)
         );
 
@@ -230,21 +230,21 @@ void main() {
 
     // Handle the relocation of the CX16 petscii character set and map to the most upper corner in VERA VRAM.
         
-    cx16_vram_address vram_petscii = petscii();
+    cx16_vram_packed vram_petscii = petscii();
 
     // Allocate the segment for the sprites in vram.
-    cx16_vram_address vram_sprites = heap_segment_vram_ceil(
+    cx16_vram_packed vram_sprites = heap_segment_vram_ceil(
         HEAP_SEGMENT_VRAM_SPRITES, 
         vram_petscii, 
         vram_petscii, 
-        cx16_bram_pack_address(1, (heap_ptr)0xA200), 
+        cx16_bram_pack(1, (heap_ptr)0xA200), 
         0x02c0
         );
 
     // Load the palettes in main banked memory.
-    cx16_bram_address bram_palettes = heap_segment_bram(
+    cx16_bram_packed bram_palettes = heap_segment_bram(
         HEAP_SEGMENT_BRAM_PALETTES, 
-        cx16_bram_pack_address(63, (heap_ptr)0xA000), 
+        cx16_bram_pack(63, (heap_ptr)0xA000), 
         cx16_size_pack(0x2000)
         );
 
@@ -253,9 +253,9 @@ void main() {
     heap_bank bank_bram_palettes = heap_data_bank(handle_bram_palettes);
 
     // Initialize the bram heap for sprite loading.
-    cx16_bram_address bram_sprites = heap_segment_bram(
+    cx16_bram_packed bram_sprites = heap_segment_bram(
         HEAP_SEGMENT_BRAM_SPRITES, 
-        cx16_bram_pack_address(2, (heap_ptr)0xA000),
+        cx16_bram_pack(2, (heap_ptr)0xA000),
         cx16_size_pack(0x2000*30)
         );
 

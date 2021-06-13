@@ -1,0 +1,35 @@
+<map id="dk.camelot64.kickc.model.symbols.Symbol.getType" name="dk.camelot64.kickc.model.symbols.Symbol.getType">
+<area shape="rect" id="node1" title=" " alt="" coords="915,777,1145,818"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_symbol_pointer.html#a5e3b34c06bc4be18f01cbb269b158686" title=" " alt="" coords="648,711,867,753"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_inference.html#a1c8a369b61cce5129e7014e9f636c4fe" title=" " alt="" coords="650,777,865,818"/>
+<area shape="rect" id="node33" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_lifting.html#a5beea4eba68ce398fbe0b71e5a8ed1db" title=" " alt="" coords="665,842,850,883"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp3a2a80bed1fd65792c0c243c86eea1fa.html#ac72a12798ca8c69bd0d8e2461cdf8f8a" title=" " alt="" coords="309,5,600,61"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp3a2a80bed1fd65792c0c243c86eea1fa.html#a5c4dbc8bfcf2025e62e967f0996a15c4" title=" " alt="" coords="309,85,600,141"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_inline_deref_idx.html#a4888574789184f06d861c29f73bf0826" title=" " alt="" coords="333,166,577,207"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec_builder.html#a4e19cd151ecaf75616d86618b2abeb97" title=" " alt="" coords="329,231,580,273"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_no_numbers.html#abbb0d9fa4a0e07493ce1fc564f496e32" title=" " alt="" coords="336,297,573,338"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_initializers.html#abc2b60ab1684bce5d2cbb726678fe0e1" title=" " alt="" coords="365,414,544,455"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_unwind_struct_prepare.html#af865463a1108dd1a9da85c74cce1ba25" title=" " alt="" coords="28,359,239,401"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_pointer_dereference_indexed.html#a21189d0bf6759373ce179751885bf3c5" title=" " alt="" coords="318,480,591,536"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_conversion.html#a8218e8241f178d9b44779afd61708e53" title=" " alt="" coords="315,561,594,602"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_number_type_conversions.html#abc5ce7fda86ca963f15f17891b8babd4" title=" " alt="" coords="5,582,261,623"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_binary.html#a0a3e55440594bbcdaf0aba53b406c9b7" title=" " alt="" coords="345,678,564,719"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_unary.html#adbeab997715ec98d19c94095779be9df" title=" " alt="" coords="345,743,564,785"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_factory.html#a27872d0e573c8ec1a3146f3ae6660d3c" title=" " alt="" coords="331,809,578,850"/>
+<area shape="rect" id="node22" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_unwind_struct_values.html#ad1e1cc2535cf76a4fcf0bb2db3f25e91" title=" " alt="" coords="23,881,243,937"/>
+<area shape="rect" id="node23" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_procedure_call_parameters.html#a514ac960b6ff2ac6ad514d233e60dbfa" title=" " alt="" coords="317,926,592,967"/>
+<area shape="rect" id="node24" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_printf_intrinsic_rewrite.html#a6367d1e4a0cf267d5b31be2cdc787a68" title=" " alt="" coords="351,991,558,1033"/>
+<area shape="rect" id="node25" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_comparison_optimization.html#a30628fb37f66c882ada9450967ccc831" title=" " alt="" coords="339,1057,570,1098"/>
+<area shape="rect" id="node26" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_identification.html#a59e53712169c2f56f3b573b3b6d1cbd9" title=" " alt="" coords="349,1122,561,1163"/>
+<area shape="rect" id="node27" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_r_value_consolidation.html#a981c4857cdd44452fc6a4374fa341607" title=" " alt="" coords="325,1187,585,1229"/>
+<area shape="rect" id="node28" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_multiply_to_shift_rewriting.html#a779b9251a9ae3e24123dfa5fed0bfefb" title=" " alt="" coords="341,1253,568,1294"/>
+<area shape="rect" id="node29" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_nop_cast_inlining.html#ae3fb2563a22b803ad794f059122566a6" title=" " alt="" coords="362,1318,547,1359"/>
+<area shape="rect" id="node30" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_boolean_casts.html#a68650e6317f029e9aeb36a0628beafd7" title=" " alt="" coords="357,1383,552,1425"/>
+<area shape="rect" id="node31" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_type_conversion_assignment.html#a78603376a11bbae830779c1f1815491d" title=" " alt="" coords="318,1449,591,1490"/>
+<area shape="rect" id="node32" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_type_id_simplification.html#a05fd4a0fbbf9794d39e02cbd812aff6f" title=" " alt="" coords="352,1514,557,1555"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_no_numbers.html#af3109dc67fc8824601a9494ca7bae3e8" title=" " alt="" coords="31,294,235,335"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a561eaa7ecbe3273b4da8f7ecab4d4600" title=" " alt="" coords="5,425,261,481"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_binary.html#a5678fed530c435f27ed22d3e22e2b765" title=" " alt="" coords="24,670,243,711"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_unary.html#a70d0cc03ef676b85c9c01fc18dce33db" title=" " alt="" coords="24,735,243,777"/>
+<area shape="rect" id="node21" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_struct_value_list.html#a6d27e33425d6409df442d4df63018604" title=" " alt="" coords="6,801,261,857"/>
+</map>

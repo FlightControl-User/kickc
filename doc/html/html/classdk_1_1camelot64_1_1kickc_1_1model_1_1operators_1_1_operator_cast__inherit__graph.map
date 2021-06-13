@@ -1,0 +1,17 @@
+<map id="dk.camelot64.kickc.model.operators.OperatorCast" name="dk.camelot64.kickc.model.operators.OperatorCast">
+<area shape="rect" id="node1" title=" " alt="" coords="711,332,947,373"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_bool.html" title=" " alt="" coords="995,5,1231,47"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_byte.html" title=" " alt="" coords="995,71,1231,112"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_d_word.html" title=" " alt="" coords="995,136,1231,177"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_ptr.html" title=" " alt="" coords="995,201,1231,243"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_s_byte.html" title=" " alt="" coords="995,267,1231,308"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_s_d_word.html" title=" " alt="" coords="995,332,1231,373"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_s_number.html" title=" " alt="" coords="995,397,1231,439"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_s_word.html" title=" " alt="" coords="995,463,1231,504"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_struct.html" title=" " alt="" coords="995,528,1231,569"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_u_number.html" title=" " alt="" coords="995,593,1231,635"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_cast_word.html" title=" " alt="" coords="995,659,1231,700"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_unary.html" title=" " alt="" coords="427,332,663,373"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator.html" title=" " alt="" coords="143,332,379,373"/>
+<area shape="rect" id="node4" title=" " alt="" coords="5,339,95,366"/>
+</map>

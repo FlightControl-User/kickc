@@ -1,0 +1,100 @@
+.TH "include/mega65-memorymapper.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/mega65-memorymapper.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBmemoryRemap\fP (unsigned char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)"
+.br
+.ti -1c
+.RI "void \fBmemoryRemapBlock\fP (unsigned char blockPage, unsigned int memoryPage)"
+.br
+.ti -1c
+.RI "void \fBmemoryRemap256M\fP (unsigned char remapBlocks, unsigned long lowerPageOffset, unsigned long upperPageOffset)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_0000\fP = 0b00000001"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_2000\fP = 0b00000010"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_4000\fP = 0b00000100"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_6000\fP = 0b00001000"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_8000\fP = 0b00010000"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_A000\fP = 0b00100000"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_C000\fP = 0b01000000"
+.br
+.ti -1c
+.RI "const unsigned char \fBMEMORYBLOCK_E000\fP = 0b10000000"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "void memoryRemap (unsigned char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)"
+
+.PP
+Definition at line 34 of file mega65\-memorymapper\&.c\&.
+.SS "void memoryRemap256M (unsigned char remapBlocks, unsigned long lowerPageOffset, unsigned long upperPageOffset)"
+
+.PP
+Definition at line 92 of file mega65\-memorymapper\&.c\&.
+.SS "void memoryRemapBlock (unsigned char blockPage, unsigned int memoryPage)"
+
+.PP
+Definition at line 58 of file mega65\-memorymapper\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "const unsigned char MEMORYBLOCK_0000 = 0b00000001"
+
+.PP
+Definition at line 10 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_2000 = 0b00000010"
+
+.PP
+Definition at line 12 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_4000 = 0b00000100"
+
+.PP
+Definition at line 14 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_6000 = 0b00001000"
+
+.PP
+Definition at line 16 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_8000 = 0b00010000"
+
+.PP
+Definition at line 18 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_A000 = 0b00100000"
+
+.PP
+Definition at line 20 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_C000 = 0b01000000"
+
+.PP
+Definition at line 22 of file mega65\-memorymapper\&.h\&.
+.SS "const unsigned char MEMORYBLOCK_E000 = 0b10000000"
+
+.PP
+Definition at line 24 of file mega65\-memorymapper\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

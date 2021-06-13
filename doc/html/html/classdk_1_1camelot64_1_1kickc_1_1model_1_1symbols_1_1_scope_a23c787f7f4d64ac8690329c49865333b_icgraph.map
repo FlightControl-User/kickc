@@ -1,0 +1,11 @@
+<map id="dk.camelot64.kickc.model.symbols.Scope.getAllConstants" name="dk.camelot64.kickc.model.symbols.Scope.getAllConstants">
+<area shape="rect" id="node1" title=" " alt="" coords="599,181,829,223"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_assert_array_lengths.html#a524de33ccd4297de3cefa19521e0d6ea" title=" " alt="" coords="316,5,529,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_program_scope.html#a16afc84a2187e581b0a410b317df7b44" title=" " alt="" coords="307,71,538,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#a6c05530b59bbd982150b373e9b911056" title=" " alt="" coords="304,137,541,193"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_unused_vars.html#a4d233c56af5a7dd0173c68bf66897f5a" title=" " alt="" coords="315,217,530,259"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a251216b4c94c3a66f23c1f46a9e87912" title=" " alt="" coords="295,283,551,339"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a13456f5875872720103a20cb96ae921d" title=" " alt="" coords="295,363,551,419"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#ac5b0017df1c6bdf43becce44fad3c152" title=" " alt="" coords="5,112,247,153"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_start.html#a164fa8250021bbb45342515e4eb37fb8" title=" " alt="" coords="21,177,231,219"/>
+</map>

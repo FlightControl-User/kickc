@@ -1,0 +1,10 @@
+digraph "cbm_k_chrin"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="cbm_k_chrin",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="cx16_load_ram_banked",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#af1647e0038ba3f38426da1db251bdb9d",tooltip="Load a file to banked ram located between address 0xA000-0xC000 incrementing the banks."];
+}

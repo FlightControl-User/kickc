@@ -1,0 +1,164 @@
+.TH "include/mos6581.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/mos6581.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Data Structures"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMOS6581_SID\fP"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "char *const \fBSID_CH1_FREQ_LO\fP = (char*)0xd400"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH1_FREQ_HI\fP = (char*)0xd401"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH1_PULSE_WIDTH_LO\fP = (char*)0xd402"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH1_PULSE_WIDTH_HI\fP = (char*)0xd403"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH2_FREQ_LO\fP = (char*)0xd407"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH2_FREQ_HI\fP = (char*)0xd408"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH2_PULSE_WIDTH_LO\fP = (char*)0xd409"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH2_PULSE_WIDTH_HI\fP = (char*)0xd40a"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH3_FREQ_LO\fP = (char*)0xd40e"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH3_FREQ_HI\fP = (char*)0xd40f"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH3_PULSE_WIDTH_LO\fP = (char*)0xd410"
+.br
+.ti -1c
+.RI "char *const \fBSID_CH3_PULSE_WIDTH_HI\fP = (char*)0xd411"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_NOISE\fP = 0x80"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_PULSE\fP = 0x40"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_SAWTOOTH\fP = 0x20"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_TRIANGLE\fP = 0x10"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_TEST\fP = 0x08"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_RING\fP = 0x04"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_SYNC\fP = 0x02"
+.br
+.ti -1c
+.RI "const char \fBSID_CONTROL_GATE\fP = 0x01"
+.br
+.in -1c
+.SH "Variable Documentation"
+.PP 
+.SS "char* const SID_CH1_FREQ_HI = (char*)0xd401"
+
+.PP
+Definition at line 55 of file mos6581\&.h\&.
+.SS "char* const SID_CH1_FREQ_LO = (char*)0xd400"
+
+.PP
+Definition at line 53 of file mos6581\&.h\&.
+.SS "char* const SID_CH1_PULSE_WIDTH_HI = (char*)0xd403"
+
+.PP
+Definition at line 59 of file mos6581\&.h\&.
+.SS "char* const SID_CH1_PULSE_WIDTH_LO = (char*)0xd402"
+
+.PP
+Definition at line 57 of file mos6581\&.h\&.
+.SS "char* const SID_CH2_FREQ_HI = (char*)0xd408"
+
+.PP
+Definition at line 63 of file mos6581\&.h\&.
+.SS "char* const SID_CH2_FREQ_LO = (char*)0xd407"
+
+.PP
+Definition at line 61 of file mos6581\&.h\&.
+.SS "char* const SID_CH2_PULSE_WIDTH_HI = (char*)0xd40a"
+
+.PP
+Definition at line 67 of file mos6581\&.h\&.
+.SS "char* const SID_CH2_PULSE_WIDTH_LO = (char*)0xd409"
+
+.PP
+Definition at line 65 of file mos6581\&.h\&.
+.SS "char* const SID_CH3_FREQ_HI = (char*)0xd40f"
+
+.PP
+Definition at line 71 of file mos6581\&.h\&.
+.SS "char* const SID_CH3_FREQ_LO = (char*)0xd40e"
+
+.PP
+Definition at line 69 of file mos6581\&.h\&.
+.SS "char* const SID_CH3_PULSE_WIDTH_HI = (char*)0xd411"
+
+.PP
+Definition at line 75 of file mos6581\&.h\&.
+.SS "char* const SID_CH3_PULSE_WIDTH_LO = (char*)0xd410"
+
+.PP
+Definition at line 73 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_GATE = 0x01"
+
+.PP
+Definition at line 92 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_NOISE = 0x80"
+
+.PP
+Definition at line 78 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_PULSE = 0x40"
+
+.PP
+Definition at line 80 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_RING = 0x04"
+
+.PP
+Definition at line 88 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_SAWTOOTH = 0x20"
+
+.PP
+Definition at line 82 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_SYNC = 0x02"
+
+.PP
+Definition at line 90 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_TEST = 0x08"
+
+.PP
+Definition at line 86 of file mos6581\&.h\&.
+.SS "const char SID_CONTROL_TRIANGLE = 0x10"
+
+.PP
+Definition at line 84 of file mos6581\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

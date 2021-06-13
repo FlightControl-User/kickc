@@ -1,0 +1,593 @@
+\hypertarget{c64_8h}{}\doxysection{include/c64.h File Reference}
+\label{c64_8h}\index{include/c64.h@{include/c64.h}}
+{\ttfamily \#include $<$mos6526.\+h$>$}\newline
+{\ttfamily \#include $<$mos6569.\+h$>$}\newline
+{\ttfamily \#include $<$mos6581.\+h$>$}\newline
+Include dependency graph for c64.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void($\ast$ \mbox{\hyperlink{c64_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}) (void)
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{c64_8h_abe9b1ca0159d6469fefd7a2f99fada8b}{to\+D018}} (char $\ast$screen, char $\ast$gfx)
+\item 
+char \mbox{\hyperlink{c64_8h_a85ad901bba066deaf64b214afd963b89}{to\+Dd00}} (char $\ast$gfx)
+\item 
+char \mbox{\hyperlink{c64_8h_af55380bd688099b7dac0aa58a2c54146}{to\+Sprite\+Ptr}} (char $\ast$sprite)
+\item 
+void \mbox{\hyperlink{c64_8h_a3156011277faa9f92e61989fec40e867}{vic\+Select\+Gfx\+Bank}} (char $\ast$gfx)
+\item 
+void \mbox{\hyperlink{c64_8h_a176fe4dfd7e5a318deaf29fef3191977}{sid\+\_\+rnd\+\_\+init}} ()
+\item 
+char \mbox{\hyperlink{c64_8h_a49051f587af1be0bd93b2accc23ea10f}{sid\+\_\+rnd}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_ac4c1eff7e7316458377d9f82397d6d68}{PROCPORT\+\_\+\+DDR}} = (char$\ast$)0x00
+\item 
+const char \mbox{\hyperlink{c64_8h_a72f96ff7dd48528f459ea0e0a0823365}{PROCPORT\+\_\+\+DDR\+\_\+\+MEMORY\+\_\+\+MASK}} = 0b00000111
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a5ff50c91f6d205f436104b0e3dd1d880}{PROCPORT}} = (char$\ast$)0x01
+\item 
+const char \mbox{\hyperlink{c64_8h_ac2722a2fe4e5f6cf5df3b82d1ed04c29}{PROCPORT\+\_\+\+RAM\+\_\+\+ALL}} = 0b00000000
+\item 
+const char \mbox{\hyperlink{c64_8h_a30d82fe2203e6c7002ee7ff78dfc60d0}{PROCPORT\+\_\+\+RAM\+\_\+\+IO}} = 0b00000101
+\item 
+const char \mbox{\hyperlink{c64_8h_a3bd410379d3ca98953c43b818ef37929}{PROCPORT\+\_\+\+RAM\+\_\+\+CHARROM}} = 0b00000001
+\item 
+const char \mbox{\hyperlink{c64_8h_a235035c193bc8cf792d1bbbef32afbd2}{PROCPORT\+\_\+\+KERNEL\+\_\+\+IO}} = 0b00000110
+\item 
+const char \mbox{\hyperlink{c64_8h_abafc15782f0319fdbf07822e78496acd}{PROCPORT\+\_\+\+BASIC\+\_\+\+KERNEL\+\_\+\+IO}} = 0b00000111
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a2263b0cad4f0292f7d3d6c7565b1e3e4}{CHARGEN}} = (char$\ast$)0xd000
+\item 
+struct \mbox{\hyperlink{struct_m_o_s6581___s_i_d}{MOS6581\+\_\+\+SID}} $\ast$const \mbox{\hyperlink{c64_8h_aafad36ebaac2c460dc7e8184c96d8d82}{SID}} = (struct \mbox{\hyperlink{struct_m_o_s6581___s_i_d}{MOS6581\+\_\+\+SID}} $\ast$)0xd400
+\item 
+struct \mbox{\hyperlink{struct_m_o_s6569___v_i_c_i_i}{MOS6569\+\_\+\+VICII}} $\ast$const \mbox{\hyperlink{c64_8h_a92011dcdca2d0622e3aa24356678018b}{VICII}} = (struct \mbox{\hyperlink{struct_m_o_s6569___v_i_c_i_i}{MOS6569\+\_\+\+VICII}}$\ast$)0xd000
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a8a287e85af5b27833940051d07cc9207}{COLORRAM}} = (char$\ast$)0xd800
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a781b2c1e24cd060b2c9b39a96b760ad2}{COLS}} = (char$\ast$)0xd800
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a1182c0f2d6e1f1336991ca863b68638f}{DEFAULT\+\_\+\+SCREEN}} = (char$\ast$)0x0400
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a45e8e5ad6ee48419abd94ee10883803b}{DEFAULT\+\_\+\+FONT\+\_\+\+UPPER}} = (char$\ast$)0x1000
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a87e7c189e50fde60530df5a21a664f09}{DEFAULT\+\_\+\+FONT\+\_\+\+MIXED}} = (char$\ast$)0x1800
+\item 
+struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}} $\ast$const \mbox{\hyperlink{c64_8h_a162999edaa58b028249712479ac0db53}{CIA1}} = (struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}} $\ast$)0xdc00
+\item 
+struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}} $\ast$const \mbox{\hyperlink{c64_8h_a92a39837276d32a5fa2756dca693cfb5}{CIA2}} = (struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}} $\ast$)0xdd00
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_aefb21dd252ca647883f25485f5f8e247}{CIA1\+\_\+\+INTERRUPT}} = (char$\ast$)0xdc0d
+\item 
+unsigned long $\ast$const \mbox{\hyperlink{c64_8h_a7fe70361a4975acd6cf1c666ec529da0}{CIA2\+\_\+\+TIMER\+\_\+\+AB}} = (unsigned long$\ast$)0xdd04
+\item 
+char $\ast$const \mbox{\hyperlink{c64_8h_a03d7acd9f75716ee5666515ac10bc130}{CIA2\+\_\+\+INTERRUPT}} = (char$\ast$)0xdd0d
+\item 
+\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}} $\ast$const \mbox{\hyperlink{c64_8h_a91dac3f9333414b61fcae914519e7be7}{KERNEL\+\_\+\+IRQ}} = (\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$)0x0314
+\item 
+\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}} $\ast$const \mbox{\hyperlink{c64_8h_a73fad48520f08f5534171d90a575bef4}{KERNEL\+\_\+\+NMI}} = (\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$)0x0318
+\item 
+\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}} $\ast$const \mbox{\hyperlink{c64_8h_a4459404916a67735f40f8428f2e90b60}{HARDWARE\+\_\+\+IRQ}} = (\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$)0xfffe
+\item 
+const char \mbox{\hyperlink{c64_8h_ac8d4d070dc9aa133fbdbc8d3eb11b90b}{BLACK}} = 0x0
+\item 
+const char \mbox{\hyperlink{c64_8h_ab1819f3edb4afbd5fdd44eb050acecc8}{WHITE}} = 0x1
+\item 
+const char \mbox{\hyperlink{c64_8h_a6643ade0345f73c90e353d8c798de49f}{RED}} = 0x2
+\item 
+const char \mbox{\hyperlink{c64_8h_aa122dbbb18530770bb572113ef0b0675}{CYAN}} = 0x3
+\item 
+const char \mbox{\hyperlink{c64_8h_a8f9b82fde1bc3ac92053d93057b62342}{PURPLE}} = 0x4
+\item 
+const char \mbox{\hyperlink{c64_8h_aefa183f252d9925671715fd6c273c477}{GREEN}} = 0x5
+\item 
+const char \mbox{\hyperlink{c64_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}} = 0x6
+\item 
+const char \mbox{\hyperlink{c64_8h_af5f2d3f6afbf98367275cb2fcb3898c0}{YELLOW}} = 0x7
+\item 
+const char \mbox{\hyperlink{c64_8h_a8a9a48c7e53d8507731c84d44a66ae23}{ORANGE}} = 0x8
+\item 
+const char \mbox{\hyperlink{c64_8h_a6abe0760afbd7a2be0e7cafb2d6d3c63}{BROWN}} = 0x9
+\item 
+const char \mbox{\hyperlink{c64_8h_a1b99e66d893f076e4b8ceaea0e637dd9}{PINK}} = 0xa
+\item 
+const char \mbox{\hyperlink{c64_8h_a6b8c2f2524d1cc57de875a7dcd89ce47}{DARK\+\_\+\+GREY}} = 0xb
+\item 
+const char \mbox{\hyperlink{c64_8h_a42e1ef9240fcb6d5378e1a0ed094fedc}{GREY}} = 0xc
+\item 
+const char \mbox{\hyperlink{c64_8h_a0f2875aab5c5886599f135c77d145644}{LIGHT\+\_\+\+GREEN}} = 0xd
+\item 
+const char \mbox{\hyperlink{c64_8h_ae343fb056be8816bb033aeeb54b18ac1}{LIGHT\+\_\+\+BLUE}} = 0xe
+\item 
+const char \mbox{\hyperlink{c64_8h_aed98f760dfa2478ed6b1946bd3bcf678}{LIGHT\+\_\+\+GREY}} = 0xf
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\mbox{\Hypertarget{c64_8h_a3afb703064bb74f5d1deb17e86b405b2}\label{c64_8h_a3afb703064bb74f5d1deb17e86b405b2}} 
+\index{c64.h@{c64.h}!IRQ\_TYPE@{IRQ\_TYPE}}
+\index{IRQ\_TYPE@{IRQ\_TYPE}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_TYPE}{IRQ\_TYPE}}
+{\footnotesize\ttfamily typedef void($\ast$ IRQ\+\_\+\+TYPE) (void)}
+
+
+
+Definition at line 57 of file c64.\+h.
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{c64_8h_a49051f587af1be0bd93b2accc23ea10f}\label{c64_8h_a49051f587af1be0bd93b2accc23ea10f}} 
+\index{c64.h@{c64.h}!sid\_rnd@{sid\_rnd}}
+\index{sid\_rnd@{sid\_rnd}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{sid\_rnd()}{sid\_rnd()}}
+{\footnotesize\ttfamily char sid\+\_\+rnd (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 37 of file c64.\+c.
+
+\mbox{\Hypertarget{c64_8h_a176fe4dfd7e5a318deaf29fef3191977}\label{c64_8h_a176fe4dfd7e5a318deaf29fef3191977}} 
+\index{c64.h@{c64.h}!sid\_rnd\_init@{sid\_rnd\_init}}
+\index{sid\_rnd\_init@{sid\_rnd\_init}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{sid\_rnd\_init()}{sid\_rnd\_init()}}
+{\footnotesize\ttfamily void sid\+\_\+rnd\+\_\+init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 30 of file c64.\+c.
+
+\mbox{\Hypertarget{c64_8h_abe9b1ca0159d6469fefd7a2f99fada8b}\label{c64_8h_abe9b1ca0159d6469fefd7a2f99fada8b}} 
+\index{c64.h@{c64.h}!toD018@{toD018}}
+\index{toD018@{toD018}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{toD018()}{toD018()}}
+{\footnotesize\ttfamily char to\+D018 (\begin{DoxyParamCaption}\item[{char $\ast$}]{screen,  }\item[{char $\ast$}]{gfx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 6 of file c64.\+c.
+
+\mbox{\Hypertarget{c64_8h_a85ad901bba066deaf64b214afd963b89}\label{c64_8h_a85ad901bba066deaf64b214afd963b89}} 
+\index{c64.h@{c64.h}!toDd00@{toDd00}}
+\index{toDd00@{toDd00}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{toDd00()}{toDd00()}}
+{\footnotesize\ttfamily char to\+Dd00 (\begin{DoxyParamCaption}\item[{char $\ast$}]{gfx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 12 of file c64.\+c.
+
+\mbox{\Hypertarget{c64_8h_af55380bd688099b7dac0aa58a2c54146}\label{c64_8h_af55380bd688099b7dac0aa58a2c54146}} 
+\index{c64.h@{c64.h}!toSpritePtr@{toSpritePtr}}
+\index{toSpritePtr@{toSpritePtr}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{toSpritePtr()}{toSpritePtr()}}
+{\footnotesize\ttfamily char to\+Sprite\+Ptr (\begin{DoxyParamCaption}\item[{char $\ast$}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 19 of file c64.\+c.
+
+\mbox{\Hypertarget{c64_8h_a3156011277faa9f92e61989fec40e867}\label{c64_8h_a3156011277faa9f92e61989fec40e867}} 
+\index{c64.h@{c64.h}!vicSelectGfxBank@{vicSelectGfxBank}}
+\index{vicSelectGfxBank@{vicSelectGfxBank}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{vicSelectGfxBank()}{vicSelectGfxBank()}}
+{\footnotesize\ttfamily void vic\+Select\+Gfx\+Bank (\begin{DoxyParamCaption}\item[{char $\ast$}]{gfx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 24 of file c64.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{c64_8h_ac8d4d070dc9aa133fbdbc8d3eb11b90b}\label{c64_8h_ac8d4d070dc9aa133fbdbc8d3eb11b90b}} 
+\index{c64.h@{c64.h}!BLACK@{BLACK}}
+\index{BLACK@{BLACK}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{BLACK}{BLACK}}
+{\footnotesize\ttfamily const char BLACK = 0x0}
+
+
+
+Definition at line 67 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_adaaf7d2c463592be5b005e0aa9e60b23}\label{c64_8h_adaaf7d2c463592be5b005e0aa9e60b23}} 
+\index{c64.h@{c64.h}!BLUE@{BLUE}}
+\index{BLUE@{BLUE}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{BLUE}{BLUE}}
+{\footnotesize\ttfamily const char BLUE = 0x6}
+
+
+
+Definition at line 73 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a6abe0760afbd7a2be0e7cafb2d6d3c63}\label{c64_8h_a6abe0760afbd7a2be0e7cafb2d6d3c63}} 
+\index{c64.h@{c64.h}!BROWN@{BROWN}}
+\index{BROWN@{BROWN}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{BROWN}{BROWN}}
+{\footnotesize\ttfamily const char BROWN = 0x9}
+
+
+
+Definition at line 76 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a2263b0cad4f0292f7d3d6c7565b1e3e4}\label{c64_8h_a2263b0cad4f0292f7d3d6c7565b1e3e4}} 
+\index{c64.h@{c64.h}!CHARGEN@{CHARGEN}}
+\index{CHARGEN@{CHARGEN}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CHARGEN}{CHARGEN}}
+{\footnotesize\ttfamily char$\ast$ const CHARGEN = (char$\ast$)0xd000}
+
+
+
+Definition at line 28 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a162999edaa58b028249712479ac0db53}\label{c64_8h_a162999edaa58b028249712479ac0db53}} 
+\index{c64.h@{c64.h}!CIA1@{CIA1}}
+\index{CIA1@{CIA1}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CIA1}{CIA1}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}}$\ast$ const CIA1 = (struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}} $\ast$)0xdc00}
+
+
+
+Definition at line 46 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_aefb21dd252ca647883f25485f5f8e247}\label{c64_8h_aefb21dd252ca647883f25485f5f8e247}} 
+\index{c64.h@{c64.h}!CIA1\_INTERRUPT@{CIA1\_INTERRUPT}}
+\index{CIA1\_INTERRUPT@{CIA1\_INTERRUPT}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CIA1\_INTERRUPT}{CIA1\_INTERRUPT}}
+{\footnotesize\ttfamily char$\ast$ const CIA1\+\_\+\+INTERRUPT = (char$\ast$)0xdc0d}
+
+
+
+Definition at line 50 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a92a39837276d32a5fa2756dca693cfb5}\label{c64_8h_a92a39837276d32a5fa2756dca693cfb5}} 
+\index{c64.h@{c64.h}!CIA2@{CIA2}}
+\index{CIA2@{CIA2}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CIA2}{CIA2}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}}$\ast$ const CIA2 = (struct \mbox{\hyperlink{struct_m_o_s6526___c_i_a}{MOS6526\+\_\+\+CIA}} $\ast$)0xdd00}
+
+
+
+Definition at line 48 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a03d7acd9f75716ee5666515ac10bc130}\label{c64_8h_a03d7acd9f75716ee5666515ac10bc130}} 
+\index{c64.h@{c64.h}!CIA2\_INTERRUPT@{CIA2\_INTERRUPT}}
+\index{CIA2\_INTERRUPT@{CIA2\_INTERRUPT}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CIA2\_INTERRUPT}{CIA2\_INTERRUPT}}
+{\footnotesize\ttfamily char$\ast$ const CIA2\+\_\+\+INTERRUPT = (char$\ast$)0xdd0d}
+
+
+
+Definition at line 54 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a7fe70361a4975acd6cf1c666ec529da0}\label{c64_8h_a7fe70361a4975acd6cf1c666ec529da0}} 
+\index{c64.h@{c64.h}!CIA2\_TIMER\_AB@{CIA2\_TIMER\_AB}}
+\index{CIA2\_TIMER\_AB@{CIA2\_TIMER\_AB}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CIA2\_TIMER\_AB}{CIA2\_TIMER\_AB}}
+{\footnotesize\ttfamily unsigned long$\ast$ const CIA2\+\_\+\+TIMER\+\_\+\+AB = (unsigned long$\ast$)0xdd04}
+
+
+
+Definition at line 52 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a8a287e85af5b27833940051d07cc9207}\label{c64_8h_a8a287e85af5b27833940051d07cc9207}} 
+\index{c64.h@{c64.h}!COLORRAM@{COLORRAM}}
+\index{COLORRAM@{COLORRAM}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{COLORRAM}{COLORRAM}}
+{\footnotesize\ttfamily char$\ast$ const COLORRAM = (char$\ast$)0xd800}
+
+
+
+Definition at line 34 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a781b2c1e24cd060b2c9b39a96b760ad2}\label{c64_8h_a781b2c1e24cd060b2c9b39a96b760ad2}} 
+\index{c64.h@{c64.h}!COLS@{COLS}}
+\index{COLS@{COLS}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{COLS}{COLS}}
+{\footnotesize\ttfamily char$\ast$ const COLS = (char$\ast$)0xd800}
+
+
+
+Definition at line 36 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_aa122dbbb18530770bb572113ef0b0675}\label{c64_8h_aa122dbbb18530770bb572113ef0b0675}} 
+\index{c64.h@{c64.h}!CYAN@{CYAN}}
+\index{CYAN@{CYAN}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{CYAN}{CYAN}}
+{\footnotesize\ttfamily const char CYAN = 0x3}
+
+
+
+Definition at line 70 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a6b8c2f2524d1cc57de875a7dcd89ce47}\label{c64_8h_a6b8c2f2524d1cc57de875a7dcd89ce47}} 
+\index{c64.h@{c64.h}!DARK\_GREY@{DARK\_GREY}}
+\index{DARK\_GREY@{DARK\_GREY}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{DARK\_GREY}{DARK\_GREY}}
+{\footnotesize\ttfamily const char DARK\+\_\+\+GREY = 0xb}
+
+
+
+Definition at line 78 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a87e7c189e50fde60530df5a21a664f09}\label{c64_8h_a87e7c189e50fde60530df5a21a664f09}} 
+\index{c64.h@{c64.h}!DEFAULT\_FONT\_MIXED@{DEFAULT\_FONT\_MIXED}}
+\index{DEFAULT\_FONT\_MIXED@{DEFAULT\_FONT\_MIXED}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_FONT\_MIXED}{DEFAULT\_FONT\_MIXED}}
+{\footnotesize\ttfamily char$\ast$ const DEFAULT\+\_\+\+FONT\+\_\+\+MIXED = (char$\ast$)0x1800}
+
+
+
+Definition at line 43 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a45e8e5ad6ee48419abd94ee10883803b}\label{c64_8h_a45e8e5ad6ee48419abd94ee10883803b}} 
+\index{c64.h@{c64.h}!DEFAULT\_FONT\_UPPER@{DEFAULT\_FONT\_UPPER}}
+\index{DEFAULT\_FONT\_UPPER@{DEFAULT\_FONT\_UPPER}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_FONT\_UPPER}{DEFAULT\_FONT\_UPPER}}
+{\footnotesize\ttfamily char$\ast$ const DEFAULT\+\_\+\+FONT\+\_\+\+UPPER = (char$\ast$)0x1000}
+
+
+
+Definition at line 41 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a1182c0f2d6e1f1336991ca863b68638f}\label{c64_8h_a1182c0f2d6e1f1336991ca863b68638f}} 
+\index{c64.h@{c64.h}!DEFAULT\_SCREEN@{DEFAULT\_SCREEN}}
+\index{DEFAULT\_SCREEN@{DEFAULT\_SCREEN}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_SCREEN}{DEFAULT\_SCREEN}}
+{\footnotesize\ttfamily char$\ast$ const DEFAULT\+\_\+\+SCREEN = (char$\ast$)0x0400}
+
+
+
+Definition at line 39 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_aefa183f252d9925671715fd6c273c477}\label{c64_8h_aefa183f252d9925671715fd6c273c477}} 
+\index{c64.h@{c64.h}!GREEN@{GREEN}}
+\index{GREEN@{GREEN}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{GREEN}{GREEN}}
+{\footnotesize\ttfamily const char GREEN = 0x5}
+
+
+
+Definition at line 72 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a42e1ef9240fcb6d5378e1a0ed094fedc}\label{c64_8h_a42e1ef9240fcb6d5378e1a0ed094fedc}} 
+\index{c64.h@{c64.h}!GREY@{GREY}}
+\index{GREY@{GREY}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{GREY}{GREY}}
+{\footnotesize\ttfamily const char GREY = 0xc}
+
+
+
+Definition at line 79 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a4459404916a67735f40f8428f2e90b60}\label{c64_8h_a4459404916a67735f40f8428f2e90b60}} 
+\index{c64.h@{c64.h}!HARDWARE\_IRQ@{HARDWARE\_IRQ}}
+\index{HARDWARE\_IRQ@{HARDWARE\_IRQ}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{HARDWARE\_IRQ}{HARDWARE\_IRQ}}
+{\footnotesize\ttfamily \mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$ const HARDWARE\+\_\+\+IRQ = (\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$)0xfffe}
+
+
+
+Definition at line 64 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a91dac3f9333414b61fcae914519e7be7}\label{c64_8h_a91dac3f9333414b61fcae914519e7be7}} 
+\index{c64.h@{c64.h}!KERNEL\_IRQ@{KERNEL\_IRQ}}
+\index{KERNEL\_IRQ@{KERNEL\_IRQ}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{KERNEL\_IRQ}{KERNEL\_IRQ}}
+{\footnotesize\ttfamily \mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$ const KERNEL\+\_\+\+IRQ = (\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$)0x0314}
+
+
+
+Definition at line 60 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a73fad48520f08f5534171d90a575bef4}\label{c64_8h_a73fad48520f08f5534171d90a575bef4}} 
+\index{c64.h@{c64.h}!KERNEL\_NMI@{KERNEL\_NMI}}
+\index{KERNEL\_NMI@{KERNEL\_NMI}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{KERNEL\_NMI}{KERNEL\_NMI}}
+{\footnotesize\ttfamily \mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$ const KERNEL\+\_\+\+NMI = (\mbox{\hyperlink{mega65_8h_a3afb703064bb74f5d1deb17e86b405b2}{IRQ\+\_\+\+TYPE}}$\ast$)0x0318}
+
+
+
+Definition at line 62 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_ae343fb056be8816bb033aeeb54b18ac1}\label{c64_8h_ae343fb056be8816bb033aeeb54b18ac1}} 
+\index{c64.h@{c64.h}!LIGHT\_BLUE@{LIGHT\_BLUE}}
+\index{LIGHT\_BLUE@{LIGHT\_BLUE}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_BLUE}{LIGHT\_BLUE}}
+{\footnotesize\ttfamily const char LIGHT\+\_\+\+BLUE = 0xe}
+
+
+
+Definition at line 81 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a0f2875aab5c5886599f135c77d145644}\label{c64_8h_a0f2875aab5c5886599f135c77d145644}} 
+\index{c64.h@{c64.h}!LIGHT\_GREEN@{LIGHT\_GREEN}}
+\index{LIGHT\_GREEN@{LIGHT\_GREEN}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_GREEN}{LIGHT\_GREEN}}
+{\footnotesize\ttfamily const char LIGHT\+\_\+\+GREEN = 0xd}
+
+
+
+Definition at line 80 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_aed98f760dfa2478ed6b1946bd3bcf678}\label{c64_8h_aed98f760dfa2478ed6b1946bd3bcf678}} 
+\index{c64.h@{c64.h}!LIGHT\_GREY@{LIGHT\_GREY}}
+\index{LIGHT\_GREY@{LIGHT\_GREY}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_GREY}{LIGHT\_GREY}}
+{\footnotesize\ttfamily const char LIGHT\+\_\+\+GREY = 0xf}
+
+
+
+Definition at line 82 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a8a9a48c7e53d8507731c84d44a66ae23}\label{c64_8h_a8a9a48c7e53d8507731c84d44a66ae23}} 
+\index{c64.h@{c64.h}!ORANGE@{ORANGE}}
+\index{ORANGE@{ORANGE}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{ORANGE}{ORANGE}}
+{\footnotesize\ttfamily const char ORANGE = 0x8}
+
+
+
+Definition at line 75 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a1b99e66d893f076e4b8ceaea0e637dd9}\label{c64_8h_a1b99e66d893f076e4b8ceaea0e637dd9}} 
+\index{c64.h@{c64.h}!PINK@{PINK}}
+\index{PINK@{PINK}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PINK}{PINK}}
+{\footnotesize\ttfamily const char PINK = 0xa}
+
+
+
+Definition at line 77 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a5ff50c91f6d205f436104b0e3dd1d880}\label{c64_8h_a5ff50c91f6d205f436104b0e3dd1d880}} 
+\index{c64.h@{c64.h}!PROCPORT@{PROCPORT}}
+\index{PROCPORT@{PROCPORT}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT}{PROCPORT}}
+{\footnotesize\ttfamily char$\ast$ const PROCPORT = (char$\ast$)0x01}
+
+
+
+Definition at line 15 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_abafc15782f0319fdbf07822e78496acd}\label{c64_8h_abafc15782f0319fdbf07822e78496acd}} 
+\index{c64.h@{c64.h}!PROCPORT\_BASIC\_KERNEL\_IO@{PROCPORT\_BASIC\_KERNEL\_IO}}
+\index{PROCPORT\_BASIC\_KERNEL\_IO@{PROCPORT\_BASIC\_KERNEL\_IO}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_BASIC\_KERNEL\_IO}{PROCPORT\_BASIC\_KERNEL\_IO}}
+{\footnotesize\ttfamily const char PROCPORT\+\_\+\+BASIC\+\_\+\+KERNEL\+\_\+\+IO = 0b00000111}
+
+
+
+Definition at line 25 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_ac4c1eff7e7316458377d9f82397d6d68}\label{c64_8h_ac4c1eff7e7316458377d9f82397d6d68}} 
+\index{c64.h@{c64.h}!PROCPORT\_DDR@{PROCPORT\_DDR}}
+\index{PROCPORT\_DDR@{PROCPORT\_DDR}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_DDR}{PROCPORT\_DDR}}
+{\footnotesize\ttfamily char$\ast$ const PROCPORT\+\_\+\+DDR = (char$\ast$)0x00}
+
+
+
+Definition at line 11 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a72f96ff7dd48528f459ea0e0a0823365}\label{c64_8h_a72f96ff7dd48528f459ea0e0a0823365}} 
+\index{c64.h@{c64.h}!PROCPORT\_DDR\_MEMORY\_MASK@{PROCPORT\_DDR\_MEMORY\_MASK}}
+\index{PROCPORT\_DDR\_MEMORY\_MASK@{PROCPORT\_DDR\_MEMORY\_MASK}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_DDR\_MEMORY\_MASK}{PROCPORT\_DDR\_MEMORY\_MASK}}
+{\footnotesize\ttfamily const char PROCPORT\+\_\+\+DDR\+\_\+\+MEMORY\+\_\+\+MASK = 0b00000111}
+
+
+
+Definition at line 13 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a235035c193bc8cf792d1bbbef32afbd2}\label{c64_8h_a235035c193bc8cf792d1bbbef32afbd2}} 
+\index{c64.h@{c64.h}!PROCPORT\_KERNEL\_IO@{PROCPORT\_KERNEL\_IO}}
+\index{PROCPORT\_KERNEL\_IO@{PROCPORT\_KERNEL\_IO}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_KERNEL\_IO}{PROCPORT\_KERNEL\_IO}}
+{\footnotesize\ttfamily const char PROCPORT\+\_\+\+KERNEL\+\_\+\+IO = 0b00000110}
+
+
+
+Definition at line 23 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_ac2722a2fe4e5f6cf5df3b82d1ed04c29}\label{c64_8h_ac2722a2fe4e5f6cf5df3b82d1ed04c29}} 
+\index{c64.h@{c64.h}!PROCPORT\_RAM\_ALL@{PROCPORT\_RAM\_ALL}}
+\index{PROCPORT\_RAM\_ALL@{PROCPORT\_RAM\_ALL}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_RAM\_ALL}{PROCPORT\_RAM\_ALL}}
+{\footnotesize\ttfamily const char PROCPORT\+\_\+\+RAM\+\_\+\+ALL = 0b00000000}
+
+
+
+Definition at line 17 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a3bd410379d3ca98953c43b818ef37929}\label{c64_8h_a3bd410379d3ca98953c43b818ef37929}} 
+\index{c64.h@{c64.h}!PROCPORT\_RAM\_CHARROM@{PROCPORT\_RAM\_CHARROM}}
+\index{PROCPORT\_RAM\_CHARROM@{PROCPORT\_RAM\_CHARROM}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_RAM\_CHARROM}{PROCPORT\_RAM\_CHARROM}}
+{\footnotesize\ttfamily const char PROCPORT\+\_\+\+RAM\+\_\+\+CHARROM = 0b00000001}
+
+
+
+Definition at line 21 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a30d82fe2203e6c7002ee7ff78dfc60d0}\label{c64_8h_a30d82fe2203e6c7002ee7ff78dfc60d0}} 
+\index{c64.h@{c64.h}!PROCPORT\_RAM\_IO@{PROCPORT\_RAM\_IO}}
+\index{PROCPORT\_RAM\_IO@{PROCPORT\_RAM\_IO}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PROCPORT\_RAM\_IO}{PROCPORT\_RAM\_IO}}
+{\footnotesize\ttfamily const char PROCPORT\+\_\+\+RAM\+\_\+\+IO = 0b00000101}
+
+
+
+Definition at line 19 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a8f9b82fde1bc3ac92053d93057b62342}\label{c64_8h_a8f9b82fde1bc3ac92053d93057b62342}} 
+\index{c64.h@{c64.h}!PURPLE@{PURPLE}}
+\index{PURPLE@{PURPLE}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{PURPLE}{PURPLE}}
+{\footnotesize\ttfamily const char PURPLE = 0x4}
+
+
+
+Definition at line 71 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a6643ade0345f73c90e353d8c798de49f}\label{c64_8h_a6643ade0345f73c90e353d8c798de49f}} 
+\index{c64.h@{c64.h}!RED@{RED}}
+\index{RED@{RED}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{RED}{RED}}
+{\footnotesize\ttfamily const char RED = 0x2}
+
+
+
+Definition at line 69 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_aafad36ebaac2c460dc7e8184c96d8d82}\label{c64_8h_aafad36ebaac2c460dc7e8184c96d8d82}} 
+\index{c64.h@{c64.h}!SID@{SID}}
+\index{SID@{SID}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{SID}{SID}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_m_o_s6581___s_i_d}{MOS6581\+\_\+\+SID}}$\ast$ const SID = (struct \mbox{\hyperlink{struct_m_o_s6581___s_i_d}{MOS6581\+\_\+\+SID}} $\ast$)0xd400}
+
+
+
+Definition at line 30 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_a92011dcdca2d0622e3aa24356678018b}\label{c64_8h_a92011dcdca2d0622e3aa24356678018b}} 
+\index{c64.h@{c64.h}!VICII@{VICII}}
+\index{VICII@{VICII}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{VICII}{VICII}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_m_o_s6569___v_i_c_i_i}{MOS6569\+\_\+\+VICII}}$\ast$ const VICII = (struct \mbox{\hyperlink{struct_m_o_s6569___v_i_c_i_i}{MOS6569\+\_\+\+VICII}}$\ast$)0xd000}
+
+
+
+Definition at line 32 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_ab1819f3edb4afbd5fdd44eb050acecc8}\label{c64_8h_ab1819f3edb4afbd5fdd44eb050acecc8}} 
+\index{c64.h@{c64.h}!WHITE@{WHITE}}
+\index{WHITE@{WHITE}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{WHITE}{WHITE}}
+{\footnotesize\ttfamily const char WHITE = 0x1}
+
+
+
+Definition at line 68 of file c64.\+h.
+
+\mbox{\Hypertarget{c64_8h_af5f2d3f6afbf98367275cb2fcb3898c0}\label{c64_8h_af5f2d3f6afbf98367275cb2fcb3898c0}} 
+\index{c64.h@{c64.h}!YELLOW@{YELLOW}}
+\index{YELLOW@{YELLOW}!c64.h@{c64.h}}
+\doxysubsubsection{\texorpdfstring{YELLOW}{YELLOW}}
+{\footnotesize\ttfamily const char YELLOW = 0x7}
+
+
+
+Definition at line 74 of file c64.\+h.
+

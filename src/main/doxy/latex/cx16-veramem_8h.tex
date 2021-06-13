@@ -1,0 +1,221 @@
+\hypertarget{cx16-veramem_8h}{}\doxysection{include/cx16-\/veramem.h File Reference}
+\label{cx16-veramem_8h}\index{include/cx16-\/veramem.h@{include/cx16-\/veramem.h}}
+\doxysubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}}
+\item 
+struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_a5d86e483e17ade052cae8c47d2e03889}{vera\+\_\+heap\+\_\+segment\+\_\+init}} (byte segmentid, dword base, dword size)
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_a709594355986e8617fe71d6b12674659}{vera\+\_\+heap\+\_\+segment\+\_\+ceiling}} (byte segmentid)
+\item 
+void \mbox{\hyperlink{cx16-veramem_8h_acc8e0abf37a4c25a469660a768808f92}{vera\+\_\+heap\+\_\+base\+\_\+address\+\_\+set}} (struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$segment, dword base\+\_\+address)
+\item 
+void \mbox{\hyperlink{cx16-veramem_8h_a22632e0e48cb7a522d65067dacb61b16}{vera\+\_\+heap\+\_\+ceil\+\_\+address\+\_\+set}} (struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$segment, dword ceil\+\_\+address)
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_aad835315603cb405fb88df52f1e4630a}{vera\+\_\+heap\+\_\+address}} (struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$segment, dword size)
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_a019bca83fc9f2cb23516c32c538ee3fd}{vera\+\_\+heap\+\_\+block\+\_\+address\+\_\+get}} (struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block)
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_a74d1cfb98824e0abf7306b39daa40060}{vera\+\_\+heap\+\_\+block\+\_\+size\+\_\+get}} (struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block)
+\item 
+word \mbox{\hyperlink{cx16-veramem_8h_a6c71bad0936145539710fa92f263e241}{vera\+\_\+heap\+\_\+block\+\_\+is\+\_\+empty}} (struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block)
+\item 
+void \mbox{\hyperlink{cx16-veramem_8h_a8000836562fad965ef593fb4507aa9e2}{vera\+\_\+heap\+\_\+block\+\_\+address\+\_\+set}} (struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block, dword $\ast$address)
+\item 
+void \mbox{\hyperlink{cx16-veramem_8h_affe796663affe9059e2473710690da52}{vera\+\_\+heap\+\_\+block\+\_\+size\+\_\+set}} (struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block, dword $\ast$size)
+\item 
+void \mbox{\hyperlink{cx16-veramem_8h_a13fcfa02bc98a0f7bcd0939c9d846f2f}{vera\+\_\+heap\+\_\+block\+\_\+empty\+\_\+set}} (struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block, byte empty)
+\item 
+void \mbox{\hyperlink{cx16-veramem_8h_a5f12c6d274ab44a25be03de907f5fd9b}{vera\+\_\+heap\+\_\+ram\+\_\+bank\+\_\+set}} (byte ram\+\_\+bank)
+\item 
+struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$ \mbox{\hyperlink{cx16-veramem_8h_ac00d42fd8d7a3ba584531156f916e488}{vera\+\_\+heap\+\_\+block\+\_\+find}} (struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$segment, struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block)
+\item 
+struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$ \mbox{\hyperlink{cx16-veramem_8h_abeb1341f3a0ec91232bf9b07c3f7b05d}{vera\+\_\+heap\+\_\+block\+\_\+free\+\_\+find}} (struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$segment, dword size)
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_aed52da98b01ebaef751a0b55f7820052}{vera\+\_\+heap\+\_\+malloc}} (byte segmentid, word size)
+\item 
+dword \mbox{\hyperlink{cx16-veramem_8h_a94bc71a48490cb8addfa1845cc3fe1c9}{vera\+\_\+heap\+\_\+free}} (byte segmentid, struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$block)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const byte \mbox{\hyperlink{cx16-veramem_8h_a763bbb4285e70ba9a8b360bb4a6d0205}{VERA\+\_\+\+HEAP\+\_\+\+STATIC}} = 0
+\item 
+const byte \mbox{\hyperlink{cx16-veramem_8h_afcb8147baf0c8e610813a657a1e84be0}{VERA\+\_\+\+HEAP\+\_\+\+DYNAMIC}} = 1
+\item 
+word const \mbox{\hyperlink{cx16-veramem_8h_a08fa4e3572657ca6f90828b570b1f993}{VERA\+\_\+\+HEAP\+\_\+\+EMPTY}} = 0x0001
+\item 
+word const \mbox{\hyperlink{cx16-veramem_8h_a6923b95d23fe0d46446603823c97569a}{VERA\+\_\+\+HEAP\+\_\+\+ADDRESS\+\_\+16}} = 0x0002
+\item 
+word const \mbox{\hyperlink{cx16-veramem_8h_ac4657965f12add7221f9a1f7fbfdd72a}{VERA\+\_\+\+HEAP\+\_\+\+SIZE\+\_\+16}} = 0x0004
+\item 
+word const \mbox{\hyperlink{cx16-veramem_8h_a276a51dc236a12bcb8a836e8e423181d}{VERA\+\_\+\+HEAP\+\_\+\+SIZE\+\_\+\+MASK}} = 0x\+FFE0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{cx16-veramem_8h_aad835315603cb405fb88df52f1e4630a}\label{cx16-veramem_8h_aad835315603cb405fb88df52f1e4630a}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_address@{vera\_heap\_address}}
+\index{vera\_heap\_address@{vera\_heap\_address}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_address()}{vera\_heap\_address()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+address (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$}]{segment,  }\item[{dword}]{size }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_acc8e0abf37a4c25a469660a768808f92}\label{cx16-veramem_8h_acc8e0abf37a4c25a469660a768808f92}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_base\_address\_set@{vera\_heap\_base\_address\_set}}
+\index{vera\_heap\_base\_address\_set@{vera\_heap\_base\_address\_set}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_base\_address\_set()}{vera\_heap\_base\_address\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+heap\+\_\+base\+\_\+address\+\_\+set (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$}]{segment,  }\item[{dword}]{base\+\_\+address }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a019bca83fc9f2cb23516c32c538ee3fd}\label{cx16-veramem_8h_a019bca83fc9f2cb23516c32c538ee3fd}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_address\_get@{vera\_heap\_block\_address\_get}}
+\index{vera\_heap\_block\_address\_get@{vera\_heap\_block\_address\_get}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_address\_get()}{vera\_heap\_block\_address\_get()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+block\+\_\+address\+\_\+get (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a8000836562fad965ef593fb4507aa9e2}\label{cx16-veramem_8h_a8000836562fad965ef593fb4507aa9e2}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_address\_set@{vera\_heap\_block\_address\_set}}
+\index{vera\_heap\_block\_address\_set@{vera\_heap\_block\_address\_set}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_address\_set()}{vera\_heap\_block\_address\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+heap\+\_\+block\+\_\+address\+\_\+set (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block,  }\item[{dword $\ast$}]{address }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a13fcfa02bc98a0f7bcd0939c9d846f2f}\label{cx16-veramem_8h_a13fcfa02bc98a0f7bcd0939c9d846f2f}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_empty\_set@{vera\_heap\_block\_empty\_set}}
+\index{vera\_heap\_block\_empty\_set@{vera\_heap\_block\_empty\_set}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_empty\_set()}{vera\_heap\_block\_empty\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+heap\+\_\+block\+\_\+empty\+\_\+set (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block,  }\item[{byte}]{empty }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_ac00d42fd8d7a3ba584531156f916e488}\label{cx16-veramem_8h_ac00d42fd8d7a3ba584531156f916e488}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_find@{vera\_heap\_block\_find}}
+\index{vera\_heap\_block\_find@{vera\_heap\_block\_find}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_find()}{vera\_heap\_block\_find()}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}}$\ast$ vera\+\_\+heap\+\_\+block\+\_\+find (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$}]{segment,  }\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_abeb1341f3a0ec91232bf9b07c3f7b05d}\label{cx16-veramem_8h_abeb1341f3a0ec91232bf9b07c3f7b05d}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_free\_find@{vera\_heap\_block\_free\_find}}
+\index{vera\_heap\_block\_free\_find@{vera\_heap\_block\_free\_find}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_free\_find()}{vera\_heap\_block\_free\_find()}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}}$\ast$ vera\+\_\+heap\+\_\+block\+\_\+free\+\_\+find (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$}]{segment,  }\item[{dword}]{size }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a6c71bad0936145539710fa92f263e241}\label{cx16-veramem_8h_a6c71bad0936145539710fa92f263e241}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_is\_empty@{vera\_heap\_block\_is\_empty}}
+\index{vera\_heap\_block\_is\_empty@{vera\_heap\_block\_is\_empty}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_is\_empty()}{vera\_heap\_block\_is\_empty()}}
+{\footnotesize\ttfamily word vera\+\_\+heap\+\_\+block\+\_\+is\+\_\+empty (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a74d1cfb98824e0abf7306b39daa40060}\label{cx16-veramem_8h_a74d1cfb98824e0abf7306b39daa40060}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_size\_get@{vera\_heap\_block\_size\_get}}
+\index{vera\_heap\_block\_size\_get@{vera\_heap\_block\_size\_get}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_size\_get()}{vera\_heap\_block\_size\_get()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+block\+\_\+size\+\_\+get (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_affe796663affe9059e2473710690da52}\label{cx16-veramem_8h_affe796663affe9059e2473710690da52}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_block\_size\_set@{vera\_heap\_block\_size\_set}}
+\index{vera\_heap\_block\_size\_set@{vera\_heap\_block\_size\_set}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_block\_size\_set()}{vera\_heap\_block\_size\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+heap\+\_\+block\+\_\+size\+\_\+set (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block,  }\item[{dword $\ast$}]{size }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a22632e0e48cb7a522d65067dacb61b16}\label{cx16-veramem_8h_a22632e0e48cb7a522d65067dacb61b16}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_ceil\_address\_set@{vera\_heap\_ceil\_address\_set}}
+\index{vera\_heap\_ceil\_address\_set@{vera\_heap\_ceil\_address\_set}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_ceil\_address\_set()}{vera\_heap\_ceil\_address\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+heap\+\_\+ceil\+\_\+address\+\_\+set (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structvera__heap__segment}{vera\+\_\+heap\+\_\+segment}} $\ast$}]{segment,  }\item[{dword}]{ceil\+\_\+address }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a94bc71a48490cb8addfa1845cc3fe1c9}\label{cx16-veramem_8h_a94bc71a48490cb8addfa1845cc3fe1c9}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_free@{vera\_heap\_free}}
+\index{vera\_heap\_free@{vera\_heap\_free}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_free()}{vera\_heap\_free()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+free (\begin{DoxyParamCaption}\item[{byte}]{segmentid,  }\item[{struct \mbox{\hyperlink{structvera__heap}{vera\+\_\+heap}} $\ast$}]{block }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_aed52da98b01ebaef751a0b55f7820052}\label{cx16-veramem_8h_aed52da98b01ebaef751a0b55f7820052}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_malloc@{vera\_heap\_malloc}}
+\index{vera\_heap\_malloc@{vera\_heap\_malloc}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_malloc()}{vera\_heap\_malloc()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+malloc (\begin{DoxyParamCaption}\item[{byte}]{segmentid,  }\item[{word}]{size }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a5f12c6d274ab44a25be03de907f5fd9b}\label{cx16-veramem_8h_a5f12c6d274ab44a25be03de907f5fd9b}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_ram\_bank\_set@{vera\_heap\_ram\_bank\_set}}
+\index{vera\_heap\_ram\_bank\_set@{vera\_heap\_ram\_bank\_set}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_ram\_bank\_set()}{vera\_heap\_ram\_bank\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+heap\+\_\+ram\+\_\+bank\+\_\+set (\begin{DoxyParamCaption}\item[{byte}]{ram\+\_\+bank }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a709594355986e8617fe71d6b12674659}\label{cx16-veramem_8h_a709594355986e8617fe71d6b12674659}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_segment\_ceiling@{vera\_heap\_segment\_ceiling}}
+\index{vera\_heap\_segment\_ceiling@{vera\_heap\_segment\_ceiling}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_segment\_ceiling()}{vera\_heap\_segment\_ceiling()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+segment\+\_\+ceiling (\begin{DoxyParamCaption}\item[{byte}]{segmentid }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{cx16-veramem_8h_a5d86e483e17ade052cae8c47d2e03889}\label{cx16-veramem_8h_a5d86e483e17ade052cae8c47d2e03889}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!vera\_heap\_segment\_init@{vera\_heap\_segment\_init}}
+\index{vera\_heap\_segment\_init@{vera\_heap\_segment\_init}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{vera\_heap\_segment\_init()}{vera\_heap\_segment\_init()}}
+{\footnotesize\ttfamily dword vera\+\_\+heap\+\_\+segment\+\_\+init (\begin{DoxyParamCaption}\item[{byte}]{segmentid,  }\item[{dword}]{base,  }\item[{dword}]{size }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{cx16-veramem_8h_a6923b95d23fe0d46446603823c97569a}\label{cx16-veramem_8h_a6923b95d23fe0d46446603823c97569a}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!VERA\_HEAP\_ADDRESS\_16@{VERA\_HEAP\_ADDRESS\_16}}
+\index{VERA\_HEAP\_ADDRESS\_16@{VERA\_HEAP\_ADDRESS\_16}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_HEAP\_ADDRESS\_16}{VERA\_HEAP\_ADDRESS\_16}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+HEAP\+\_\+\+ADDRESS\+\_\+16 = 0x0002}
+
+
+
+Definition at line 24 of file cx16-\/veramem.\+h.
+
+\mbox{\Hypertarget{cx16-veramem_8h_afcb8147baf0c8e610813a657a1e84be0}\label{cx16-veramem_8h_afcb8147baf0c8e610813a657a1e84be0}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!VERA\_HEAP\_DYNAMIC@{VERA\_HEAP\_DYNAMIC}}
+\index{VERA\_HEAP\_DYNAMIC@{VERA\_HEAP\_DYNAMIC}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_HEAP\_DYNAMIC}{VERA\_HEAP\_DYNAMIC}}
+{\footnotesize\ttfamily const byte VERA\+\_\+\+HEAP\+\_\+\+DYNAMIC = 1}
+
+
+
+Definition at line 4 of file cx16-\/veramem.\+h.
+
+\mbox{\Hypertarget{cx16-veramem_8h_a08fa4e3572657ca6f90828b570b1f993}\label{cx16-veramem_8h_a08fa4e3572657ca6f90828b570b1f993}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!VERA\_HEAP\_EMPTY@{VERA\_HEAP\_EMPTY}}
+\index{VERA\_HEAP\_EMPTY@{VERA\_HEAP\_EMPTY}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_HEAP\_EMPTY}{VERA\_HEAP\_EMPTY}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+HEAP\+\_\+\+EMPTY = 0x0001}
+
+
+
+Definition at line 23 of file cx16-\/veramem.\+h.
+
+\mbox{\Hypertarget{cx16-veramem_8h_ac4657965f12add7221f9a1f7fbfdd72a}\label{cx16-veramem_8h_ac4657965f12add7221f9a1f7fbfdd72a}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!VERA\_HEAP\_SIZE\_16@{VERA\_HEAP\_SIZE\_16}}
+\index{VERA\_HEAP\_SIZE\_16@{VERA\_HEAP\_SIZE\_16}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_HEAP\_SIZE\_16}{VERA\_HEAP\_SIZE\_16}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+HEAP\+\_\+\+SIZE\+\_\+16 = 0x0004}
+
+
+
+Definition at line 25 of file cx16-\/veramem.\+h.
+
+\mbox{\Hypertarget{cx16-veramem_8h_a276a51dc236a12bcb8a836e8e423181d}\label{cx16-veramem_8h_a276a51dc236a12bcb8a836e8e423181d}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!VERA\_HEAP\_SIZE\_MASK@{VERA\_HEAP\_SIZE\_MASK}}
+\index{VERA\_HEAP\_SIZE\_MASK@{VERA\_HEAP\_SIZE\_MASK}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_HEAP\_SIZE\_MASK}{VERA\_HEAP\_SIZE\_MASK}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+HEAP\+\_\+\+SIZE\+\_\+\+MASK = 0x\+FFE0}
+
+
+
+Definition at line 27 of file cx16-\/veramem.\+h.
+
+\mbox{\Hypertarget{cx16-veramem_8h_a763bbb4285e70ba9a8b360bb4a6d0205}\label{cx16-veramem_8h_a763bbb4285e70ba9a8b360bb4a6d0205}} 
+\index{cx16-\/veramem.h@{cx16-\/veramem.h}!VERA\_HEAP\_STATIC@{VERA\_HEAP\_STATIC}}
+\index{VERA\_HEAP\_STATIC@{VERA\_HEAP\_STATIC}!cx16-\/veramem.h@{cx16-\/veramem.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_HEAP\_STATIC}{VERA\_HEAP\_STATIC}}
+{\footnotesize\ttfamily const byte VERA\+\_\+\+HEAP\+\_\+\+STATIC = 0}
+
+
+
+Definition at line 3 of file cx16-\/veramem.\+h.
+

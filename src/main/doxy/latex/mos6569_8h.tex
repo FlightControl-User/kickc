@@ -1,0 +1,519 @@
+\hypertarget{mos6569_8h}{}\doxysection{include/mos6569.h File Reference}
+\label{mos6569_8h}\index{include/mos6569.h@{include/mos6569.h}}
+This graph shows which files directly or indirectly include this file\+:
+% FIG 0
+\doxysubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_m_o_s6569___v_i_c_i_i}{MOS6569\+\_\+\+VICII}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a77591892d4ae79be41ec12c408f420db}{BORDER\+\_\+\+XPOS\+\_\+\+LEFT}} =24
+\item 
+const unsigned int \mbox{\hyperlink{mos6569_8h_afd97864f2ed0ad39f3dec3d0d1e294bb}{BORDER\+\_\+\+XPOS\+\_\+\+RIGHT}} =344
+\item 
+const char \mbox{\hyperlink{mos6569_8h_acd00893cf780c20b1fb617710fc9e85a}{BORDER\+\_\+\+YPOS\+\_\+\+TOP}} =50
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a50fdb99789a84599c7edfd70881491d5}{BORDER\+\_\+\+YPOS\+\_\+\+BOTTOM}} =250
+\item 
+const unsigned int \mbox{\hyperlink{mos6569_8h_a3815a6ddacb71f86dfa1441bff0d671c}{OFFSET\+\_\+\+SPRITE\+\_\+\+PTRS}} = 0x3f8
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_aa1818481480438e4772ab7594c475478}{SPRITES\+\_\+\+XPOS}} = (char$\ast$)\$d000
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_ace9ba97c372b4829853537a595586038}{SPRITES\+\_\+\+YPOS}} = (char$\ast$)\$d001
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_ae9b8289259db7c6c49d97a90435df981}{SPRITES\+\_\+\+XMSB}} = (char$\ast$)\$d010
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_adeb46997bdfa7eec468bbd710403f40e}{SPRITES\+\_\+\+COLOR}} = (char$\ast$)\$d027
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_aa06832fce1aad17be60268e6b547e246}{SPRITES\+\_\+\+ENABLE}} = (char$\ast$)\$d015
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a037d17a11eb72fedad3bb3a393ec7386}{SPRITES\+\_\+\+EXPAND\+\_\+Y}} = (char$\ast$)\$d017
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a8932110a2da105ea77ce7abb75227f88}{SPRITES\+\_\+\+PRIORITY}} = (char$\ast$)\$d01b
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_adb760d50a03f956d6a4365382a85559b}{SPRITES\+\_\+\+MC}} = (char$\ast$)\$d01c
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a2d45a1ffd6640f073bc377fbf6a248a0}{SPRITES\+\_\+\+EXPAND\+\_\+X}} = (char$\ast$)\$d01d
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_af66feaee39a9fda1fd932b6b5a7ec25b}{RASTER}} = (char$\ast$)\$d012
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a3d9214e7b6e4fe2826eacb82943312de}{BORDER\+\_\+\+COLOR}} = (char$\ast$)\$d020
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a2d884f7a4db2724734f23ab848a1d849}{BG\+\_\+\+COLOR}} = (char$\ast$)\$d021
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a29d007fb4fa45b73dfe1a85dc0929205}{BG\+\_\+\+COLOR0}} = (char$\ast$)\$d021
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a48d6699f29b0c4ae188f947145fb8774}{BG\+\_\+\+COLOR1}} = (char$\ast$)\$d022
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a6cb9dd7bd5d7c69f6d9be7174b1d6fc4}{BG\+\_\+\+COLOR2}} = (char$\ast$)\$d023
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a09f3e50580dbc31342b5a8ee34adf69c}{BG\+\_\+\+COLOR3}} = (char$\ast$)\$d024
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_aee9ec0b81e3f99492205ae30ffa1d120}{SPRITES\+\_\+\+MC1}} = (char$\ast$)\$d025
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_aa7eb38c77b29d41bd49ebe92c3ded9ca}{SPRITES\+\_\+\+MC2}} = (char$\ast$)\$d026
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_abb9b21bfb1c81ec8b6d477122a23edcc}{VICII\+\_\+\+CONTROL1}} = (char$\ast$)\$d011
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a8418e32535797a52a71186a9296d8d73}{D011}} = (char$\ast$)\$d011
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a7a8e9bbebbf17712cb8c4bdc7b236674}{VICII\+\_\+\+RST8}} = \%10000000
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a80b1bc28010b09bcc505fba29c5d9ae3}{VICII\+\_\+\+ECM}} = \%01000000
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a0c41bb46e2b74bfa11cd0acb12c9ecf0}{VICII\+\_\+\+BMM}} = \%00100000
+\item 
+const char \mbox{\hyperlink{mos6569_8h_ae9941cff0e36d6118225be316686a8fa}{VICII\+\_\+\+DEN}} = \%00010000
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a7866ee2fafe41838360394a52fb675fa}{VICII\+\_\+\+RSEL}} = \%00001000
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a6e35bc27f53218b7589f8477ff48a97d}{VICII\+\_\+\+CONTROL2}} = (char$\ast$)\$d016
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a00e736ed4af47ade4fb16fc0511e1fe5}{D016}} = (char$\ast$)\$d016
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a7abf973be9fc615b2f853607f1e6560f}{VICII\+\_\+\+MCM}} = \%00010000
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a16843f8ef14c5e2cc09bd53c58fc2d26}{VICII\+\_\+\+CSEL}} = \%00001000
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a4f278328b4a3304b80ee48581239a125}{VICII\+\_\+\+MEMORY}} = (char$\ast$)\$d018
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a1e84e1ebf26d0afede4885f73e2a89b0}{D018}} = (char$\ast$)\$d018
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a54f5ba4bf1c06113aca87c14ee3ba968}{IRQ\+\_\+\+STATUS}} = (char$\ast$)\$d019
+\item 
+char $\ast$const \mbox{\hyperlink{mos6569_8h_a3e60d58798a15d89b7965de249ed427b}{IRQ\+\_\+\+ENABLE}} = (char$\ast$)\$d01a
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a030fa34fca8226f0ef8fbbf10603b113}{IRQ\+\_\+\+RASTER}} = \%00000001
+\item 
+const char \mbox{\hyperlink{mos6569_8h_aea15e906b115029f9f082bc1c1f6ffb1}{IRQ\+\_\+\+COLLISION\+\_\+\+BG}} = \%00000010
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a20852022384d1a232d3d367ec8301019}{IRQ\+\_\+\+COLLISION\+\_\+\+SPRITE}} = \%00000100
+\item 
+const char \mbox{\hyperlink{mos6569_8h_a6127120ca7bbf3fa1bf81615ba689efb}{IRQ\+\_\+\+LIGHTPEN}} = \%00001000
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{mos6569_8h_a2d884f7a4db2724734f23ab848a1d849}\label{mos6569_8h_a2d884f7a4db2724734f23ab848a1d849}} 
+\index{mos6569.h@{mos6569.h}!BG\_COLOR@{BG\_COLOR}}
+\index{BG\_COLOR@{BG\_COLOR}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BG\_COLOR}{BG\_COLOR}}
+{\footnotesize\ttfamily char$\ast$ const BG\+\_\+\+COLOR = (char$\ast$)\$d021}
+
+
+
+Definition at line 167 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a29d007fb4fa45b73dfe1a85dc0929205}\label{mos6569_8h_a29d007fb4fa45b73dfe1a85dc0929205}} 
+\index{mos6569.h@{mos6569.h}!BG\_COLOR0@{BG\_COLOR0}}
+\index{BG\_COLOR0@{BG\_COLOR0}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BG\_COLOR0}{BG\_COLOR0}}
+{\footnotesize\ttfamily char$\ast$ const BG\+\_\+\+COLOR0 = (char$\ast$)\$d021}
+
+
+
+Definition at line 168 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a48d6699f29b0c4ae188f947145fb8774}\label{mos6569_8h_a48d6699f29b0c4ae188f947145fb8774}} 
+\index{mos6569.h@{mos6569.h}!BG\_COLOR1@{BG\_COLOR1}}
+\index{BG\_COLOR1@{BG\_COLOR1}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BG\_COLOR1}{BG\_COLOR1}}
+{\footnotesize\ttfamily char$\ast$ const BG\+\_\+\+COLOR1 = (char$\ast$)\$d022}
+
+
+
+Definition at line 169 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a6cb9dd7bd5d7c69f6d9be7174b1d6fc4}\label{mos6569_8h_a6cb9dd7bd5d7c69f6d9be7174b1d6fc4}} 
+\index{mos6569.h@{mos6569.h}!BG\_COLOR2@{BG\_COLOR2}}
+\index{BG\_COLOR2@{BG\_COLOR2}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BG\_COLOR2}{BG\_COLOR2}}
+{\footnotesize\ttfamily char$\ast$ const BG\+\_\+\+COLOR2 = (char$\ast$)\$d023}
+
+
+
+Definition at line 170 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a09f3e50580dbc31342b5a8ee34adf69c}\label{mos6569_8h_a09f3e50580dbc31342b5a8ee34adf69c}} 
+\index{mos6569.h@{mos6569.h}!BG\_COLOR3@{BG\_COLOR3}}
+\index{BG\_COLOR3@{BG\_COLOR3}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BG\_COLOR3}{BG\_COLOR3}}
+{\footnotesize\ttfamily char$\ast$ const BG\+\_\+\+COLOR3 = (char$\ast$)\$d024}
+
+
+
+Definition at line 171 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a3d9214e7b6e4fe2826eacb82943312de}\label{mos6569_8h_a3d9214e7b6e4fe2826eacb82943312de}} 
+\index{mos6569.h@{mos6569.h}!BORDER\_COLOR@{BORDER\_COLOR}}
+\index{BORDER\_COLOR@{BORDER\_COLOR}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BORDER\_COLOR}{BORDER\_COLOR}}
+{\footnotesize\ttfamily char$\ast$ const BORDER\+\_\+\+COLOR = (char$\ast$)\$d020}
+
+
+
+Definition at line 166 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a77591892d4ae79be41ec12c408f420db}\label{mos6569_8h_a77591892d4ae79be41ec12c408f420db}} 
+\index{mos6569.h@{mos6569.h}!BORDER\_XPOS\_LEFT@{BORDER\_XPOS\_LEFT}}
+\index{BORDER\_XPOS\_LEFT@{BORDER\_XPOS\_LEFT}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BORDER\_XPOS\_LEFT}{BORDER\_XPOS\_LEFT}}
+{\footnotesize\ttfamily const char BORDER\+\_\+\+XPOS\+\_\+\+LEFT =24}
+
+
+
+Definition at line 147 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_afd97864f2ed0ad39f3dec3d0d1e294bb}\label{mos6569_8h_afd97864f2ed0ad39f3dec3d0d1e294bb}} 
+\index{mos6569.h@{mos6569.h}!BORDER\_XPOS\_RIGHT@{BORDER\_XPOS\_RIGHT}}
+\index{BORDER\_XPOS\_RIGHT@{BORDER\_XPOS\_RIGHT}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BORDER\_XPOS\_RIGHT}{BORDER\_XPOS\_RIGHT}}
+{\footnotesize\ttfamily const unsigned int BORDER\+\_\+\+XPOS\+\_\+\+RIGHT =344}
+
+
+
+Definition at line 148 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a50fdb99789a84599c7edfd70881491d5}\label{mos6569_8h_a50fdb99789a84599c7edfd70881491d5}} 
+\index{mos6569.h@{mos6569.h}!BORDER\_YPOS\_BOTTOM@{BORDER\_YPOS\_BOTTOM}}
+\index{BORDER\_YPOS\_BOTTOM@{BORDER\_YPOS\_BOTTOM}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BORDER\_YPOS\_BOTTOM}{BORDER\_YPOS\_BOTTOM}}
+{\footnotesize\ttfamily const char BORDER\+\_\+\+YPOS\+\_\+\+BOTTOM =250}
+
+
+
+Definition at line 150 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_acd00893cf780c20b1fb617710fc9e85a}\label{mos6569_8h_acd00893cf780c20b1fb617710fc9e85a}} 
+\index{mos6569.h@{mos6569.h}!BORDER\_YPOS\_TOP@{BORDER\_YPOS\_TOP}}
+\index{BORDER\_YPOS\_TOP@{BORDER\_YPOS\_TOP}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{BORDER\_YPOS\_TOP}{BORDER\_YPOS\_TOP}}
+{\footnotesize\ttfamily const char BORDER\+\_\+\+YPOS\+\_\+\+TOP =50}
+
+
+
+Definition at line 149 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a8418e32535797a52a71186a9296d8d73}\label{mos6569_8h_a8418e32535797a52a71186a9296d8d73}} 
+\index{mos6569.h@{mos6569.h}!D011@{D011}}
+\index{D011@{D011}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{D011}{D011}}
+{\footnotesize\ttfamily char$\ast$ const D011 = (char$\ast$)\$d011}
+
+
+
+Definition at line 176 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a00e736ed4af47ade4fb16fc0511e1fe5}\label{mos6569_8h_a00e736ed4af47ade4fb16fc0511e1fe5}} 
+\index{mos6569.h@{mos6569.h}!D016@{D016}}
+\index{D016@{D016}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{D016}{D016}}
+{\footnotesize\ttfamily char$\ast$ const D016 = (char$\ast$)\$d016}
+
+
+
+Definition at line 184 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a1e84e1ebf26d0afede4885f73e2a89b0}\label{mos6569_8h_a1e84e1ebf26d0afede4885f73e2a89b0}} 
+\index{mos6569.h@{mos6569.h}!D018@{D018}}
+\index{D018@{D018}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{D018}{D018}}
+{\footnotesize\ttfamily char$\ast$ const D018 = (char$\ast$)\$d018}
+
+
+
+Definition at line 189 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_aea15e906b115029f9f082bc1c1f6ffb1}\label{mos6569_8h_aea15e906b115029f9f082bc1c1f6ffb1}} 
+\index{mos6569.h@{mos6569.h}!IRQ\_COLLISION\_BG@{IRQ\_COLLISION\_BG}}
+\index{IRQ\_COLLISION\_BG@{IRQ\_COLLISION\_BG}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_COLLISION\_BG}{IRQ\_COLLISION\_BG}}
+{\footnotesize\ttfamily const char IRQ\+\_\+\+COLLISION\+\_\+\+BG = \%00000010}
+
+
+
+Definition at line 198 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a20852022384d1a232d3d367ec8301019}\label{mos6569_8h_a20852022384d1a232d3d367ec8301019}} 
+\index{mos6569.h@{mos6569.h}!IRQ\_COLLISION\_SPRITE@{IRQ\_COLLISION\_SPRITE}}
+\index{IRQ\_COLLISION\_SPRITE@{IRQ\_COLLISION\_SPRITE}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_COLLISION\_SPRITE}{IRQ\_COLLISION\_SPRITE}}
+{\footnotesize\ttfamily const char IRQ\+\_\+\+COLLISION\+\_\+\+SPRITE = \%00000100}
+
+
+
+Definition at line 199 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a3e60d58798a15d89b7965de249ed427b}\label{mos6569_8h_a3e60d58798a15d89b7965de249ed427b}} 
+\index{mos6569.h@{mos6569.h}!IRQ\_ENABLE@{IRQ\_ENABLE}}
+\index{IRQ\_ENABLE@{IRQ\_ENABLE}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_ENABLE}{IRQ\_ENABLE}}
+{\footnotesize\ttfamily char$\ast$ const IRQ\+\_\+\+ENABLE = (char$\ast$)\$d01a}
+
+
+
+Definition at line 194 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a6127120ca7bbf3fa1bf81615ba689efb}\label{mos6569_8h_a6127120ca7bbf3fa1bf81615ba689efb}} 
+\index{mos6569.h@{mos6569.h}!IRQ\_LIGHTPEN@{IRQ\_LIGHTPEN}}
+\index{IRQ\_LIGHTPEN@{IRQ\_LIGHTPEN}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_LIGHTPEN}{IRQ\_LIGHTPEN}}
+{\footnotesize\ttfamily const char IRQ\+\_\+\+LIGHTPEN = \%00001000}
+
+
+
+Definition at line 200 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a030fa34fca8226f0ef8fbbf10603b113}\label{mos6569_8h_a030fa34fca8226f0ef8fbbf10603b113}} 
+\index{mos6569.h@{mos6569.h}!IRQ\_RASTER@{IRQ\_RASTER}}
+\index{IRQ\_RASTER@{IRQ\_RASTER}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_RASTER}{IRQ\_RASTER}}
+{\footnotesize\ttfamily const char IRQ\+\_\+\+RASTER = \%00000001}
+
+
+
+Definition at line 197 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a54f5ba4bf1c06113aca87c14ee3ba968}\label{mos6569_8h_a54f5ba4bf1c06113aca87c14ee3ba968}} 
+\index{mos6569.h@{mos6569.h}!IRQ\_STATUS@{IRQ\_STATUS}}
+\index{IRQ\_STATUS@{IRQ\_STATUS}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{IRQ\_STATUS}{IRQ\_STATUS}}
+{\footnotesize\ttfamily char$\ast$ const IRQ\+\_\+\+STATUS = (char$\ast$)\$d019}
+
+
+
+Definition at line 192 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a3815a6ddacb71f86dfa1441bff0d671c}\label{mos6569_8h_a3815a6ddacb71f86dfa1441bff0d671c}} 
+\index{mos6569.h@{mos6569.h}!OFFSET\_SPRITE\_PTRS@{OFFSET\_SPRITE\_PTRS}}
+\index{OFFSET\_SPRITE\_PTRS@{OFFSET\_SPRITE\_PTRS}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{OFFSET\_SPRITE\_PTRS}{OFFSET\_SPRITE\_PTRS}}
+{\footnotesize\ttfamily const unsigned int OFFSET\+\_\+\+SPRITE\+\_\+\+PTRS = 0x3f8}
+
+
+
+Definition at line 153 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_af66feaee39a9fda1fd932b6b5a7ec25b}\label{mos6569_8h_af66feaee39a9fda1fd932b6b5a7ec25b}} 
+\index{mos6569.h@{mos6569.h}!RASTER@{RASTER}}
+\index{RASTER@{RASTER}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{RASTER}{RASTER}}
+{\footnotesize\ttfamily char$\ast$ const RASTER = (char$\ast$)\$d012}
+
+
+
+Definition at line 165 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_adeb46997bdfa7eec468bbd710403f40e}\label{mos6569_8h_adeb46997bdfa7eec468bbd710403f40e}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_COLOR@{SPRITES\_COLOR}}
+\index{SPRITES\_COLOR@{SPRITES\_COLOR}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_COLOR}{SPRITES\_COLOR}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+COLOR = (char$\ast$)\$d027}
+
+
+
+Definition at line 158 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_aa06832fce1aad17be60268e6b547e246}\label{mos6569_8h_aa06832fce1aad17be60268e6b547e246}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_ENABLE@{SPRITES\_ENABLE}}
+\index{SPRITES\_ENABLE@{SPRITES\_ENABLE}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_ENABLE}{SPRITES\_ENABLE}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+ENABLE = (char$\ast$)\$d015}
+
+
+
+Definition at line 159 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a2d45a1ffd6640f073bc377fbf6a248a0}\label{mos6569_8h_a2d45a1ffd6640f073bc377fbf6a248a0}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_EXPAND\_X@{SPRITES\_EXPAND\_X}}
+\index{SPRITES\_EXPAND\_X@{SPRITES\_EXPAND\_X}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_EXPAND\_X}{SPRITES\_EXPAND\_X}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+EXPAND\+\_\+X = (char$\ast$)\$d01d}
+
+
+
+Definition at line 163 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a037d17a11eb72fedad3bb3a393ec7386}\label{mos6569_8h_a037d17a11eb72fedad3bb3a393ec7386}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_EXPAND\_Y@{SPRITES\_EXPAND\_Y}}
+\index{SPRITES\_EXPAND\_Y@{SPRITES\_EXPAND\_Y}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_EXPAND\_Y}{SPRITES\_EXPAND\_Y}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+EXPAND\+\_\+Y = (char$\ast$)\$d017}
+
+
+
+Definition at line 160 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_adb760d50a03f956d6a4365382a85559b}\label{mos6569_8h_adb760d50a03f956d6a4365382a85559b}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_MC@{SPRITES\_MC}}
+\index{SPRITES\_MC@{SPRITES\_MC}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_MC}{SPRITES\_MC}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+MC = (char$\ast$)\$d01c}
+
+
+
+Definition at line 162 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_aee9ec0b81e3f99492205ae30ffa1d120}\label{mos6569_8h_aee9ec0b81e3f99492205ae30ffa1d120}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_MC1@{SPRITES\_MC1}}
+\index{SPRITES\_MC1@{SPRITES\_MC1}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_MC1}{SPRITES\_MC1}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+MC1 = (char$\ast$)\$d025}
+
+
+
+Definition at line 172 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_aa7eb38c77b29d41bd49ebe92c3ded9ca}\label{mos6569_8h_aa7eb38c77b29d41bd49ebe92c3ded9ca}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_MC2@{SPRITES\_MC2}}
+\index{SPRITES\_MC2@{SPRITES\_MC2}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_MC2}{SPRITES\_MC2}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+MC2 = (char$\ast$)\$d026}
+
+
+
+Definition at line 173 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a8932110a2da105ea77ce7abb75227f88}\label{mos6569_8h_a8932110a2da105ea77ce7abb75227f88}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_PRIORITY@{SPRITES\_PRIORITY}}
+\index{SPRITES\_PRIORITY@{SPRITES\_PRIORITY}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_PRIORITY}{SPRITES\_PRIORITY}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+PRIORITY = (char$\ast$)\$d01b}
+
+
+
+Definition at line 161 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_ae9b8289259db7c6c49d97a90435df981}\label{mos6569_8h_ae9b8289259db7c6c49d97a90435df981}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_XMSB@{SPRITES\_XMSB}}
+\index{SPRITES\_XMSB@{SPRITES\_XMSB}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_XMSB}{SPRITES\_XMSB}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+XMSB = (char$\ast$)\$d010}
+
+
+
+Definition at line 157 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_aa1818481480438e4772ab7594c475478}\label{mos6569_8h_aa1818481480438e4772ab7594c475478}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_XPOS@{SPRITES\_XPOS}}
+\index{SPRITES\_XPOS@{SPRITES\_XPOS}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_XPOS}{SPRITES\_XPOS}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+XPOS = (char$\ast$)\$d000}
+
+
+
+Definition at line 155 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_ace9ba97c372b4829853537a595586038}\label{mos6569_8h_ace9ba97c372b4829853537a595586038}} 
+\index{mos6569.h@{mos6569.h}!SPRITES\_YPOS@{SPRITES\_YPOS}}
+\index{SPRITES\_YPOS@{SPRITES\_YPOS}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{SPRITES\_YPOS}{SPRITES\_YPOS}}
+{\footnotesize\ttfamily char$\ast$ const SPRITES\+\_\+\+YPOS = (char$\ast$)\$d001}
+
+
+
+Definition at line 156 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a0c41bb46e2b74bfa11cd0acb12c9ecf0}\label{mos6569_8h_a0c41bb46e2b74bfa11cd0acb12c9ecf0}} 
+\index{mos6569.h@{mos6569.h}!VICII\_BMM@{VICII\_BMM}}
+\index{VICII\_BMM@{VICII\_BMM}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_BMM}{VICII\_BMM}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+BMM = \%00100000}
+
+
+
+Definition at line 179 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_abb9b21bfb1c81ec8b6d477122a23edcc}\label{mos6569_8h_abb9b21bfb1c81ec8b6d477122a23edcc}} 
+\index{mos6569.h@{mos6569.h}!VICII\_CONTROL1@{VICII\_CONTROL1}}
+\index{VICII\_CONTROL1@{VICII\_CONTROL1}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_CONTROL1}{VICII\_CONTROL1}}
+{\footnotesize\ttfamily char$\ast$ const VICII\+\_\+\+CONTROL1 = (char$\ast$)\$d011}
+
+
+
+Definition at line 175 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a6e35bc27f53218b7589f8477ff48a97d}\label{mos6569_8h_a6e35bc27f53218b7589f8477ff48a97d}} 
+\index{mos6569.h@{mos6569.h}!VICII\_CONTROL2@{VICII\_CONTROL2}}
+\index{VICII\_CONTROL2@{VICII\_CONTROL2}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_CONTROL2}{VICII\_CONTROL2}}
+{\footnotesize\ttfamily char$\ast$ const VICII\+\_\+\+CONTROL2 = (char$\ast$)\$d016}
+
+
+
+Definition at line 183 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a16843f8ef14c5e2cc09bd53c58fc2d26}\label{mos6569_8h_a16843f8ef14c5e2cc09bd53c58fc2d26}} 
+\index{mos6569.h@{mos6569.h}!VICII\_CSEL@{VICII\_CSEL}}
+\index{VICII\_CSEL@{VICII\_CSEL}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_CSEL}{VICII\_CSEL}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+CSEL = \%00001000}
+
+
+
+Definition at line 186 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_ae9941cff0e36d6118225be316686a8fa}\label{mos6569_8h_ae9941cff0e36d6118225be316686a8fa}} 
+\index{mos6569.h@{mos6569.h}!VICII\_DEN@{VICII\_DEN}}
+\index{VICII\_DEN@{VICII\_DEN}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_DEN}{VICII\_DEN}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+DEN = \%00010000}
+
+
+
+Definition at line 180 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a80b1bc28010b09bcc505fba29c5d9ae3}\label{mos6569_8h_a80b1bc28010b09bcc505fba29c5d9ae3}} 
+\index{mos6569.h@{mos6569.h}!VICII\_ECM@{VICII\_ECM}}
+\index{VICII\_ECM@{VICII\_ECM}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_ECM}{VICII\_ECM}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+ECM = \%01000000}
+
+
+
+Definition at line 178 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a7abf973be9fc615b2f853607f1e6560f}\label{mos6569_8h_a7abf973be9fc615b2f853607f1e6560f}} 
+\index{mos6569.h@{mos6569.h}!VICII\_MCM@{VICII\_MCM}}
+\index{VICII\_MCM@{VICII\_MCM}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_MCM}{VICII\_MCM}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+MCM = \%00010000}
+
+
+
+Definition at line 185 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a4f278328b4a3304b80ee48581239a125}\label{mos6569_8h_a4f278328b4a3304b80ee48581239a125}} 
+\index{mos6569.h@{mos6569.h}!VICII\_MEMORY@{VICII\_MEMORY}}
+\index{VICII\_MEMORY@{VICII\_MEMORY}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_MEMORY}{VICII\_MEMORY}}
+{\footnotesize\ttfamily char$\ast$ const VICII\+\_\+\+MEMORY = (char$\ast$)\$d018}
+
+
+
+Definition at line 188 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a7866ee2fafe41838360394a52fb675fa}\label{mos6569_8h_a7866ee2fafe41838360394a52fb675fa}} 
+\index{mos6569.h@{mos6569.h}!VICII\_RSEL@{VICII\_RSEL}}
+\index{VICII\_RSEL@{VICII\_RSEL}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_RSEL}{VICII\_RSEL}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+RSEL = \%00001000}
+
+
+
+Definition at line 181 of file mos6569.\+h.
+
+\mbox{\Hypertarget{mos6569_8h_a7a8e9bbebbf17712cb8c4bdc7b236674}\label{mos6569_8h_a7a8e9bbebbf17712cb8c4bdc7b236674}} 
+\index{mos6569.h@{mos6569.h}!VICII\_RST8@{VICII\_RST8}}
+\index{VICII\_RST8@{VICII\_RST8}!mos6569.h@{mos6569.h}}
+\doxysubsubsection{\texorpdfstring{VICII\_RST8}{VICII\_RST8}}
+{\footnotesize\ttfamily const char VICII\+\_\+\+RST8 = \%10000000}
+
+
+
+Definition at line 177 of file mos6569.\+h.
+

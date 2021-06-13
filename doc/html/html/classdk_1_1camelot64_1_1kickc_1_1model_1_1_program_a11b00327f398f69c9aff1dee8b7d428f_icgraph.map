@@ -1,0 +1,19 @@
+<map id="dk.camelot64.kickc.model.Program.getLiveRangeEquivalenceClassSet" name="dk.camelot64.kickc.model.Program.getLiveRangeEquivalenceClassSet">
+<area shape="rect" id="node1" title=" " alt="" coords="976,348,1197,404"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_registers_finalize.html#a5cc599781beb299a84938029b715054b" title=" " alt="" coords="685,17,893,58"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce.html#add4f9aadff185393144c5028016bfb96" title=" " alt="" coords="657,86,920,127"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1calcs_1_1_pass_n_calc_register_uplift_program.html#a37b6ecdfe021fd8e0c7c67191054e636" title=" " alt="" coords="654,151,923,193"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_call_graph.html#ad4aeca523ec10ae3d50aeb25aeaa341e" title=" " alt="" coords="652,217,925,258"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_exhaustive.html#a22c86898da8a443e1c57aa7d41d351eb" title=" " alt="" coords="649,282,928,323"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_potential_alu_analysis.html#a9c4e546bf415b4231dbb29b87fdacb21" title=" " alt="" coords="685,348,892,404"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_potential_register_analysis.html#a81e6171a596722da2cce8476effbf3e3" title=" " alt="" coords="671,428,906,484"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a7398ec7ae099dff36b7d33df223a7e76" title=" " alt="" coords="699,509,878,550"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_potential_initialize.html#ae256882f23be0b61cb4d2d66530a05c5" title=" " alt="" coords="661,575,916,631"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_remains.html#a4de094081badf2f88f1f3b7c69230e9d" title=" " alt="" coords="671,655,906,711"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_program_scope.html#a565e1d96a5fe6dcc878f7ae6f69eeca9" title=" " alt="" coords="673,735,904,777"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a872f91ef3004ecf8123d7f0a49de904f" title=" " alt="" coords="324,5,593,61"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_static.html#a25b0feb56765ec451542439fb02f1e5c" title=" " alt="" coords="28,5,245,61"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_assignment.html#ad1fb9eed048236fd7070e3f2c836e5c1" title=" " alt="" coords="316,86,601,127"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#aa50dfa77a82bcd54689e2c3c02ae2f9a" title=" " alt="" coords="349,151,568,193"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a6d59f617bb9b363d7cbbf0cf8fe9838c" title=" " alt="" coords="5,144,268,200"/>
+</map>

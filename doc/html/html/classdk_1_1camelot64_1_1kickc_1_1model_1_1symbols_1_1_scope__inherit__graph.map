@@ -1,0 +1,12 @@
+<map id="dk.camelot64.kickc.model.symbols.Scope" name="dk.camelot64.kickc.model.symbols.Scope">
+<area shape="rect" id="node1" title=" " alt="" coords="688,169,919,211"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_block_scope.html" title=" " alt="" coords="967,5,1197,47"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_enum_definition.html" title=" " alt="" coords="967,71,1197,112"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html" title=" " alt="" coords="967,136,1197,177"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_program_scope.html" title=" " alt="" coords="967,201,1197,243"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_struct_definition.html" title=" " alt="" coords="967,267,1197,308"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_type_defs_scope.html" title=" " alt="" coords="967,332,1197,373"/>
+<area shape="rect" id="node2" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_symbol.html" title=" " alt="" coords="409,199,640,240"/>
+<area shape="rect" id="node3" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_value.html" title=" " alt="" coords="143,199,361,240"/>
+<area shape="rect" id="node4" title=" " alt="" coords="5,177,95,203"/>
+</map>

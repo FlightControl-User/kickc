@@ -1,0 +1,142 @@
+\hypertarget{cx16-kernal_8c}{}\doxysection{lib/cx16-\/kernal.c File Reference}
+\label{cx16-kernal_8c}\index{lib/cx16-\/kernal.c@{lib/cx16-\/kernal.c}}
+{\ttfamily \#include $<$kernal.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for cx16-\/kernal.c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{cx16-kernal_8c_ace7d9b745097759bf5f6455e0607c678}{cbm\+\_\+k\+\_\+setlfs}} (char channel, char device, char secondary)
+\item 
+void \mbox{\hyperlink{cx16-kernal_8c_a72a1248a749eb84923bbf641d20bd72e}{cbm\+\_\+k\+\_\+setnam}} (char $\ast$filename)
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_a235d863f70307ff86d55b14c9dfde8b3}{cbm\+\_\+k\+\_\+open}} ()
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_a7d11103b4037afc85cf84f30b846760b}{cbm\+\_\+k\+\_\+close}} (char channel)
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_a56973690d89ef44ac05dfaaffdae8e52}{cbm\+\_\+k\+\_\+chkin}} (char channel)
+\item 
+void \mbox{\hyperlink{cx16-kernal_8c_a9d30e58a70e7b00d74522d0a578126dd}{cbm\+\_\+k\+\_\+clrchn}} ()
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_aad9a5b675614ab8582a64258c9c2068f}{cbm\+\_\+k\+\_\+chrin}} ()
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_ae5d5839ff3bd17e3d66e38f7b64407eb}{cbm\+\_\+k\+\_\+readst}} ()
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_aab296799ec0ba2bfda86fb1f2b12e01e}{cbm\+\_\+k\+\_\+load}} (char $\ast$address, char verify)
+\item 
+char \mbox{\hyperlink{cx16-kernal_8c_aa7ea54f8fce4a2dcb42d7b75af378a27}{getin}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{cx16-kernal_8c_a56973690d89ef44ac05dfaaffdae8e52}\label{cx16-kernal_8c_a56973690d89ef44ac05dfaaffdae8e52}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_chkin@{cbm\_k\_chkin}}
+\index{cbm\_k\_chkin@{cbm\_k\_chkin}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_chkin()}{cbm\_k\_chkin()}}
+{\footnotesize\ttfamily char cbm\+\_\+k\+\_\+chkin (\begin{DoxyParamCaption}\item[{char}]{channel }\end{DoxyParamCaption})}
+
+
+
+Definition at line 218 of file cx16-\/kernal.\+c.
+
+\mbox{\Hypertarget{cx16-kernal_8c_aad9a5b675614ab8582a64258c9c2068f}\label{cx16-kernal_8c_aad9a5b675614ab8582a64258c9c2068f}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_chrin@{cbm\_k\_chrin}}
+\index{cbm\_k\_chrin@{cbm\_k\_chrin}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_chrin()}{cbm\_k\_chrin()}}
+{\footnotesize\ttfamily char cbm\+\_\+k\+\_\+chrin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 307 of file cx16-\/kernal.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{cx16-kernal_8c_a7d11103b4037afc85cf84f30b846760b}\label{cx16-kernal_8c_a7d11103b4037afc85cf84f30b846760b}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_close@{cbm\_k\_close}}
+\index{cbm\_k\_close@{cbm\_k\_close}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_close()}{cbm\_k\_close()}}
+{\footnotesize\ttfamily char cbm\+\_\+k\+\_\+close (\begin{DoxyParamCaption}\item[{char}]{channel }\end{DoxyParamCaption})}
+
+
+
+Definition at line 167 of file cx16-\/kernal.\+c.
+
+\mbox{\Hypertarget{cx16-kernal_8c_a9d30e58a70e7b00d74522d0a578126dd}\label{cx16-kernal_8c_a9d30e58a70e7b00d74522d0a578126dd}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_clrchn@{cbm\_k\_clrchn}}
+\index{cbm\_k\_clrchn@{cbm\_k\_clrchn}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_clrchn()}{cbm\_k\_clrchn()}}
+{\footnotesize\ttfamily void cbm\+\_\+k\+\_\+clrchn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 260 of file cx16-\/kernal.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{cx16-kernal_8c_aab296799ec0ba2bfda86fb1f2b12e01e}\label{cx16-kernal_8c_aab296799ec0ba2bfda86fb1f2b12e01e}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_load@{cbm\_k\_load}}
+\index{cbm\_k\_load@{cbm\_k\_load}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_load()}{cbm\_k\_load()}}
+{\footnotesize\ttfamily char cbm\+\_\+k\+\_\+load (\begin{DoxyParamCaption}\item[{char $\ast$}]{address,  }\item[{char}]{verify }\end{DoxyParamCaption})}
+
+
+
+Definition at line 442 of file cx16-\/kernal.\+c.
+
+\mbox{\Hypertarget{cx16-kernal_8c_a235d863f70307ff86d55b14c9dfde8b3}\label{cx16-kernal_8c_a235d863f70307ff86d55b14c9dfde8b3}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_open@{cbm\_k\_open}}
+\index{cbm\_k\_open@{cbm\_k\_open}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_open()}{cbm\_k\_open()}}
+{\footnotesize\ttfamily char cbm\+\_\+k\+\_\+open (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 132 of file cx16-\/kernal.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{cx16-kernal_8c_ae5d5839ff3bd17e3d66e38f7b64407eb}\label{cx16-kernal_8c_ae5d5839ff3bd17e3d66e38f7b64407eb}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_readst@{cbm\_k\_readst}}
+\index{cbm\_k\_readst@{cbm\_k\_readst}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_readst()}{cbm\_k\_readst()}}
+{\footnotesize\ttfamily char cbm\+\_\+k\+\_\+readst (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 367 of file cx16-\/kernal.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{cx16-kernal_8c_ace7d9b745097759bf5f6455e0607c678}\label{cx16-kernal_8c_ace7d9b745097759bf5f6455e0607c678}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_setlfs@{cbm\_k\_setlfs}}
+\index{cbm\_k\_setlfs@{cbm\_k\_setlfs}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_setlfs()}{cbm\_k\_setlfs()}}
+{\footnotesize\ttfamily void cbm\+\_\+k\+\_\+setlfs (\begin{DoxyParamCaption}\item[{char}]{channel,  }\item[{char}]{device,  }\item[{char}]{secondary }\end{DoxyParamCaption})}
+
+
+
+Definition at line 55 of file cx16-\/kernal.\+c.
+
+\mbox{\Hypertarget{cx16-kernal_8c_a72a1248a749eb84923bbf641d20bd72e}\label{cx16-kernal_8c_a72a1248a749eb84923bbf641d20bd72e}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!cbm\_k\_setnam@{cbm\_k\_setnam}}
+\index{cbm\_k\_setnam@{cbm\_k\_setnam}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{cbm\_k\_setnam()}{cbm\_k\_setnam()}}
+{\footnotesize\ttfamily void cbm\+\_\+k\+\_\+setnam (\begin{DoxyParamCaption}\item[{char $\ast$}]{filename }\end{DoxyParamCaption})}
+
+
+
+Definition at line 98 of file cx16-\/kernal.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{cx16-kernal_8c_aa7ea54f8fce4a2dcb42d7b75af378a27}\label{cx16-kernal_8c_aa7ea54f8fce4a2dcb42d7b75af378a27}} 
+\index{cx16-\/kernal.c@{cx16-\/kernal.c}!getin@{getin}}
+\index{getin@{getin}!cx16-\/kernal.c@{cx16-\/kernal.c}}
+\doxysubsubsection{\texorpdfstring{getin()}{getin()}}
+{\footnotesize\ttfamily char getin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 463 of file cx16-\/kernal.\+c.
+

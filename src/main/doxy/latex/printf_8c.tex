@@ -1,0 +1,170 @@
+\hypertarget{printf_8c}{}\doxysection{lib/printf.c File Reference}
+\label{printf_8c}\index{lib/printf.c@{lib/printf.c}}
+{\ttfamily \#include $<$conio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$printf.\+h$>$}\newline
+Include dependency graph for printf.\+c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+intrinsic void \mbox{\hyperlink{printf_8c_a0f7b986a7b147022f924048644acfad8}{printf}} (char $\ast$format,...)
+\item 
+void \mbox{\hyperlink{printf_8c_af09a0872bc1bb00726d98e82b5fa8f78}{printf\+\_\+padding}} (char pad, char length)
+\item 
+void \mbox{\hyperlink{printf_8c_af25e2eb7b70010a47c6987432b47033b}{printf\+\_\+slong}} (signed long value, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_a08f1b5b681573aae61d0b8c00bfe3d5e}{printf\+\_\+ulong}} (unsigned long uvalue, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_a3e7fd4713c68ab67a4e236057f8e9682}{printf\+\_\+sint}} (signed int value, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_a85523fcf03c1d62100a1659b5089716d}{printf\+\_\+uint}} (unsigned int uvalue, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_a046f3ef1807508c5a3e4bec3fb005183}{printf\+\_\+schar}} (signed char value, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_acae16a38221a30060e30c3dee0dadbb6}{printf\+\_\+uchar}} (unsigned char uvalue, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_a1cdde3b555d5a073b441bb4cf1fcd859}{printf\+\_\+number\+\_\+buffer}} (struct \mbox{\hyperlink{structprintf__buffer__number}{printf\+\_\+buffer\+\_\+number}} buffer, struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}} format)
+\item 
+void \mbox{\hyperlink{printf_8c_aa4eb170d6a8ea589639dfe666518d77b}{printf\+\_\+string}} (char $\ast$str, struct \mbox{\hyperlink{structprintf__format__string}{printf\+\_\+format\+\_\+string}} format)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structprintf__buffer__number}{printf\+\_\+buffer\+\_\+number}} \mbox{\hyperlink{printf_8c_a9e285a5bbfdeddc222f4c628b985dbed}{printf\+\_\+buffer}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{printf_8c_a0f7b986a7b147022f924048644acfad8}\label{printf_8c_a0f7b986a7b147022f924048644acfad8}} 
+\index{printf.c@{printf.c}!printf@{printf}}
+\index{printf@{printf}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf()}{printf()}}
+{\footnotesize\ttfamily \+\_\+\+\_\+intrinsic void printf (\begin{DoxyParamCaption}\item[{char $\ast$}]{format,  }\item[{}]{... }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{printf_8c_a1cdde3b555d5a073b441bb4cf1fcd859}\label{printf_8c_a1cdde3b555d5a073b441bb4cf1fcd859}} 
+\index{printf.c@{printf.c}!printf\_number\_buffer@{printf\_number\_buffer}}
+\index{printf\_number\_buffer@{printf\_number\_buffer}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_number\_buffer()}{printf\_number\_buffer()}}
+{\footnotesize\ttfamily void printf\+\_\+number\+\_\+buffer (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structprintf__buffer__number}{printf\+\_\+buffer\+\_\+number}}}]{buffer,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 112 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+Here is the caller graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{printf_8c_af09a0872bc1bb00726d98e82b5fa8f78}\label{printf_8c_af09a0872bc1bb00726d98e82b5fa8f78}} 
+\index{printf.c@{printf.c}!printf\_padding@{printf\_padding}}
+\index{printf\_padding@{printf\_padding}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_padding()}{printf\_padding()}}
+{\footnotesize\ttfamily void printf\+\_\+padding (\begin{DoxyParamCaption}\item[{char}]{pad,  }\item[{char}]{length }\end{DoxyParamCaption})}
+
+
+
+Definition at line 15 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 3
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{printf_8c_a046f3ef1807508c5a3e4bec3fb005183}\label{printf_8c_a046f3ef1807508c5a3e4bec3fb005183}} 
+\index{printf.c@{printf.c}!printf\_schar@{printf\_schar}}
+\index{printf\_schar@{printf\_schar}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_schar()}{printf\_schar()}}
+{\footnotesize\ttfamily void printf\+\_\+schar (\begin{DoxyParamCaption}\item[{signed char}]{value,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 81 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{printf_8c_a3e7fd4713c68ab67a4e236057f8e9682}\label{printf_8c_a3e7fd4713c68ab67a4e236057f8e9682}} 
+\index{printf.c@{printf.c}!printf\_sint@{printf\_sint}}
+\index{printf\_sint@{printf\_sint}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_sint()}{printf\_sint()}}
+{\footnotesize\ttfamily void printf\+\_\+sint (\begin{DoxyParamCaption}\item[{signed int}]{value,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 51 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{printf_8c_af25e2eb7b70010a47c6987432b47033b}\label{printf_8c_af25e2eb7b70010a47c6987432b47033b}} 
+\index{printf.c@{printf.c}!printf\_slong@{printf\_slong}}
+\index{printf\_slong@{printf\_slong}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_slong()}{printf\_slong()}}
+{\footnotesize\ttfamily void printf\+\_\+slong (\begin{DoxyParamCaption}\item[{signed long}]{value,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 21 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{printf_8c_aa4eb170d6a8ea589639dfe666518d77b}\label{printf_8c_aa4eb170d6a8ea589639dfe666518d77b}} 
+\index{printf.c@{printf.c}!printf\_string@{printf\_string}}
+\index{printf\_string@{printf\_string}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_string()}{printf\_string()}}
+{\footnotesize\ttfamily void printf\+\_\+string (\begin{DoxyParamCaption}\item[{char $\ast$}]{str,  }\item[{struct \mbox{\hyperlink{structprintf__format__string}{printf\+\_\+format\+\_\+string}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 137 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 8
+\mbox{\Hypertarget{printf_8c_acae16a38221a30060e30c3dee0dadbb6}\label{printf_8c_acae16a38221a30060e30c3dee0dadbb6}} 
+\index{printf.c@{printf.c}!printf\_uchar@{printf\_uchar}}
+\index{printf\_uchar@{printf\_uchar}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_uchar()}{printf\_uchar()}}
+{\footnotesize\ttfamily void printf\+\_\+uchar (\begin{DoxyParamCaption}\item[{unsigned char}]{uvalue,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 101 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{printf_8c_a85523fcf03c1d62100a1659b5089716d}\label{printf_8c_a85523fcf03c1d62100a1659b5089716d}} 
+\index{printf.c@{printf.c}!printf\_uint@{printf\_uint}}
+\index{printf\_uint@{printf\_uint}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_uint()}{printf\_uint()}}
+{\footnotesize\ttfamily void printf\+\_\+uint (\begin{DoxyParamCaption}\item[{unsigned int}]{uvalue,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 71 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 10
+\mbox{\Hypertarget{printf_8c_a08f1b5b681573aae61d0b8c00bfe3d5e}\label{printf_8c_a08f1b5b681573aae61d0b8c00bfe3d5e}} 
+\index{printf.c@{printf.c}!printf\_ulong@{printf\_ulong}}
+\index{printf\_ulong@{printf\_ulong}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_ulong()}{printf\_ulong()}}
+{\footnotesize\ttfamily void printf\+\_\+ulong (\begin{DoxyParamCaption}\item[{unsigned long}]{uvalue,  }\item[{struct \mbox{\hyperlink{structprintf__format__number}{printf\+\_\+format\+\_\+number}}}]{format }\end{DoxyParamCaption})}
+
+
+
+Definition at line 41 of file printf.\+c.
+
+Here is the call graph for this function\+:
+% FIG 11
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{printf_8c_a9e285a5bbfdeddc222f4c628b985dbed}\label{printf_8c_a9e285a5bbfdeddc222f4c628b985dbed}} 
+\index{printf.c@{printf.c}!printf\_buffer@{printf\_buffer}}
+\index{printf\_buffer@{printf\_buffer}!printf.c@{printf.c}}
+\doxysubsubsection{\texorpdfstring{printf\_buffer}{printf\_buffer}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structprintf__buffer__number}{printf\+\_\+buffer\+\_\+number}} printf\+\_\+buffer}
+
+
+
+Definition at line 1 of file printf.\+c.
+

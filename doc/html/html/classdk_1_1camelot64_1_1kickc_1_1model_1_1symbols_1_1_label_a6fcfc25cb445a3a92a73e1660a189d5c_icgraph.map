@@ -1,0 +1,23 @@
+<map id="dk.camelot64.kickc.model.symbols.Label.getRef" name="dk.camelot64.kickc.model.symbols.Label.getRef">
+<area shape="rect" id="node1" title=" " alt="" coords="871,556,1101,597"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#ac96f06b9239ad70936ccf674ee8085e4" title=" " alt="" coords="539,5,823,47"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a619c50359952792704f356e8cd0bc2c0" title=" " alt="" coords="577,71,785,127"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_lifting.html#a5beea4eba68ce398fbe0b71e5a8ed1db" title=" " alt="" coords="588,152,773,193"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_procedure_defined.html#a13ccb6e17d807b6f692db6c8a45f839b" title=" " alt="" coords="567,217,795,259"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_generate_control_flow_graph.html#a2ee3b921a29803f80f18c3d7c26e7831" title=" " alt="" coords="559,283,803,324"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a994357acc73509666912d3334ad3f665" title=" " alt="" coords="553,349,809,405"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#ab542310a2d261da5cc6f14a8496fd561" title=" " alt="" coords="553,429,809,485"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a69bdbb50391f14a130bf4e1ac3eb6496" title=" " alt="" coords="553,509,809,565"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a89af234f796d54f849b58a1d580dcba2" title=" " alt="" coords="553,589,809,645"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a241823afd197eeaba8d2e94909b6ce85" title=" " alt="" coords="553,669,809,725"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#aa64157472d2dcbdd45142c37640aa0d0" title=" " alt="" coords="553,749,809,805"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a0b9efb38e31d9a39039f705ee6d67e9a" title=" " alt="" coords="553,829,809,885"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a868db62d54572836af711e09acec2ae3" title=" " alt="" coords="553,909,809,965"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a618eff833f931ecc6241122f1d6d4894" title=" " alt="" coords="553,989,809,1045"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a01d7ba0e75eb91aa8a3bf99d379e1e44" title=" " alt="" coords="553,1069,809,1125"/>
+<area shape="rect" id="node21" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#afb7f5ea4813b51a029fc1932f510ab5d" title=" " alt="" coords="553,1149,809,1205"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1_compiler.html#ad3fdbecd59bf7e16c442f1abe302328c" title=" " alt="" coords="252,13,491,39"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1_kick_c.html#ac2aeafa6f86c57f5ba2db0cdd51bf83f" title=" " alt="" coords="5,13,204,39"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_loop_depth_analysis.html#a8fb566c570c594b9730fde0c492e2d81" title=" " alt="" coords="260,67,483,123"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_block_sequence_planner.html#ad408c6fd78f603167d70db6438c09faa" title=" " alt="" coords="259,148,484,189"/>
+</map>

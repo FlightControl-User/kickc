@@ -1,0 +1,20 @@
+digraph "mul16u"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="mul16u",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="bitmap_clear",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-bitmap_8h.html#a8f458383d871a98b3aff19845329109a",tooltip=" "];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="mul16s",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$multiply_8c.html#a0cbab43b7b87bfcc1dc62d0ef86e6d77",tooltip=" "];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="mulu16_sel",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$sine_8h.html#a68f7f42dbf7e8d3764e157c13078bcbf",tooltip=" "];
+  Node4 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="sin16s",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$sine_8h.html#a4692bdf8529122b6ae3fde3c71df2dc3",tooltip=" "];
+  Node5 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="sin16s_gen",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$sine_8c.html#a0c85c6276cc665439c22ee38af99231c",tooltip=" "];
+  Node5 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="sin16s_gen2",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$sine_8c.html#a762d7c02268f356bad7cc47a18a79a4c",tooltip=" "];
+}

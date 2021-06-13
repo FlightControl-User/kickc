@@ -1,0 +1,89 @@
+.TH "include/plus4.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/plus4.h
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <mos7360\&.h>\fP
+.br
+\fC#include <mos6551\&.h>\fP
+.br
+\fC#include <mos6529\&.h>\fP
+.br
+\fC#include <mos7501\&.h>\fP
+.br
+
+.SS "Data Structures"
+
+.in +1c
+.ti -1c
+.RI "struct \fBPLUS4_ROM_BANKING\fP"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMOS7501_PORT\fP *const \fBPROCESSOR_PORT\fP = (struct \fBMOS7501_PORT\fP *)0x00"
+.br
+.ti -1c
+.RI "char *const \fBDEFAULT_COLORRAM\fP = (char*)0x0800"
+.br
+.ti -1c
+.RI "char *const \fBDEFAULT_SCREEN\fP = (char*)0x0c00"
+.br
+.ti -1c
+.RI "struct \fBMOS6551_ACIA\fP *const \fBACIA\fP = (struct \fBMOS6551_ACIA\fP *)0xfd00"
+.br
+.ti -1c
+.RI "struct \fBMOS6529_PIO\fP *const \fBUSER_PORT\fP = (struct \fBMOS6529_PIO\fP *)0xfd10"
+.br
+.ti -1c
+.RI "struct \fBMOS6529_PIO\fP *const \fBKEYBOARD_PORT\fP = (struct \fBMOS6529_PIO\fP *)0xfd30"
+.br
+.ti -1c
+.RI "struct \fBPLUS4_ROM_BANKING\fP *const \fBROM_BANKING\fP = (struct \fBPLUS4_ROM_BANKING\fP *)0xfdd0"
+.br
+.ti -1c
+.RI "struct \fBMOS7360_TED\fP *const \fBTED\fP = (struct \fBMOS7360_TED\fP *)0xff00"
+.br
+.in -1c
+.SH "Variable Documentation"
+.PP 
+.SS "struct \fBMOS6551_ACIA\fP* const ACIA = (struct \fBMOS6551_ACIA\fP *)0xfd00"
+
+.PP
+Definition at line 25 of file plus4\&.h\&.
+.SS "char* const DEFAULT_COLORRAM = (char*)0x0800"
+
+.PP
+Definition at line 19 of file plus4\&.h\&.
+.SS "char* const DEFAULT_SCREEN = (char*)0x0c00"
+
+.PP
+Definition at line 22 of file plus4\&.h\&.
+.SS "struct \fBMOS6529_PIO\fP* const KEYBOARD_PORT = (struct \fBMOS6529_PIO\fP *)0xfd30"
+
+.PP
+Definition at line 33 of file plus4\&.h\&.
+.SS "struct \fBMOS7501_PORT\fP* const PROCESSOR_PORT = (struct \fBMOS7501_PORT\fP *)0x00"
+
+.PP
+Definition at line 16 of file plus4\&.h\&.
+.SS "struct \fBPLUS4_ROM_BANKING\fP* const ROM_BANKING = (struct \fBPLUS4_ROM_BANKING\fP *)0xfdd0"
+
+.PP
+Definition at line 55 of file plus4\&.h\&.
+.SS "struct \fBMOS7360_TED\fP* const TED = (struct \fBMOS7360_TED\fP *)0xff00"
+
+.PP
+Definition at line 58 of file plus4\&.h\&.
+.SS "struct \fBMOS6529_PIO\fP* const USER_PORT = (struct \fBMOS6529_PIO\fP *)0xfd10"
+
+.PP
+Definition at line 29 of file plus4\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

@@ -1,0 +1,5 @@
+<map id="dk.camelot64.kickc.model.statements.StatementCalling.getProcedure" name="dk.camelot64.kickc.model.statements.StatementCalling.getProcedure">
+<area shape="rect" id="node1" title=" " alt="" coords="624,5,871,47"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a622e586ca28e8065e7d247e759787445" title=" " alt="" coords="312,5,576,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_eliminate_uncalled_procedures.html#a77e2d8dc877b240fea73bbd99eccd82c" title=" " alt="" coords="5,5,264,47"/>
+</map>

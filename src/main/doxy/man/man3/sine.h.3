@@ -1,0 +1,110 @@
+.TH "include/sine.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/sine.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBsin16s_gen\fP (int *sintab, unsigned int wavelength)"
+.br
+.ti -1c
+.RI "void \fBsin16s_gen2\fP (int *sintab, unsigned int wavelength, int min, int max)"
+.br
+.ti -1c
+.RI "void \fBsin8s_gen\fP (signed char *sintab, unsigned int wavelength)"
+.br
+.ti -1c
+.RI "int \fBsin16s\fP (unsigned long x)"
+.br
+.ti -1c
+.RI "signed char \fBsin8s\fP (unsigned int x)"
+.br
+.ti -1c
+.RI "unsigned int \fBmulu16_sel\fP (unsigned int v1, unsigned int v2, char select)"
+.br
+.ti -1c
+.RI "char \fBmulu8_sel\fP (char v1, char v2, char select)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "const unsigned long \fBPI2_u4f28\fP"
+.br
+.ti -1c
+.RI "const unsigned long \fBPI_u4f28\fP"
+.br
+.ti -1c
+.RI "const unsigned long \fBPI_HALF_u4f28\fP"
+.br
+.ti -1c
+.RI "const unsigned int \fBPI2_u4f12\fP"
+.br
+.ti -1c
+.RI "const unsigned int \fBPI_u4f12\fP"
+.br
+.ti -1c
+.RI "const unsigned int \fBPI_HALF_u4f12\fP"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "unsigned int mulu16_sel (unsigned int v1, unsigned int v2, char select)"
+
+.PP
+Definition at line 133 of file sine\&.c\&.
+.SS "char mulu8_sel (char v1, char v2, char select)"
+
+.PP
+Definition at line 139 of file sine\&.c\&.
+.SS "int sin16s (unsigned long x)"
+
+.PP
+Definition at line 72 of file sine\&.c\&.
+.SS "void sin16s_gen (int * sintab, unsigned int wavelength)"
+
+.SS "void sin16s_gen2 (int * sintab, unsigned int wavelength, int min, int max)"
+
+.SS "signed char sin8s (unsigned int x)"
+
+.PP
+Definition at line 102 of file sine\&.c\&.
+.SS "void sin8s_gen (signed char * sintab, unsigned int wavelength)"
+
+.PP
+Definition at line 58 of file sine\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "const unsigned int PI2_u4f12\fC [extern]\fP"
+
+.PP
+Definition at line 19 of file sine\&.c\&.
+.SS "const unsigned long PI2_u4f28\fC [extern]\fP"
+
+.PP
+Definition at line 12 of file sine\&.c\&.
+.SS "const unsigned int PI_HALF_u4f12\fC [extern]\fP"
+
+.PP
+Definition at line 23 of file sine\&.c\&.
+.SS "const unsigned long PI_HALF_u4f28\fC [extern]\fP"
+
+.PP
+Definition at line 16 of file sine\&.c\&.
+.SS "const unsigned int PI_u4f12\fC [extern]\fP"
+
+.PP
+Definition at line 21 of file sine\&.c\&.
+.SS "const unsigned long PI_u4f28\fC [extern]\fP"
+
+.PP
+Definition at line 14 of file sine\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

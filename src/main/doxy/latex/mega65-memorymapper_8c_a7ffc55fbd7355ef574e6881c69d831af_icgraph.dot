@@ -1,0 +1,12 @@
+digraph "memoryRemap"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="memoryRemap",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="conio_mega65_init",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-mega65_8c.html#a41ba9419c6759cd1ccd9d88b9d39e385",tooltip=" "];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="memoryRemapBlock",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$mega65-memorymapper_8h.html#a676d03637e3e779b93f255e2b58cbec0",tooltip=" "];
+}

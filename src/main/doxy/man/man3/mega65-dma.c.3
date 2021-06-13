@@ -1,0 +1,170 @@
+.TH "lib/mega65-dma.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/mega65-dma.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <mega65\-dma\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBmemcpy_dma\fP (void *dest, void *src, unsigned int num)"
+.br
+.ti -1c
+.RI "void \fBmemcpy_dma4\fP (char dest_bank, void *dest, char src_bank, void *src, unsigned int num)"
+.br
+.ti -1c
+.RI "void \fBmemcpy_dma256\fP (char dest_mb, char dest_bank, void *dest, char src_mb, char src_bank, void *src, unsigned int num)"
+.br
+.ti -1c
+.RI "void \fBmemset_dma\fP (void *dest, char fill, unsigned int num)"
+.br
+.ti -1c
+.RI "void \fBmemset_dma256\fP (char dest_mb, char dest_bank, void *dest, char fill, unsigned int num)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "struct \fBDMA_LIST_F018B\fP \fBmemcpy_dma_command\fP"
+.br
+.ti -1c
+.RI "struct \fBDMA_LIST_F018B\fP \fBmemcpy_dma_command4\fP"
+.br
+.ti -1c
+.RI "char \fBmemcpy_dma_command256\fP []"
+.br
+.ti -1c
+.RI "struct \fBDMA_LIST_F018B\fP \fBmemset_dma_command\fP"
+.br
+.ti -1c
+.RI "char \fBmemset_dma_command256\fP []"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "void memcpy_dma (void * dest, void * src, unsigned int num)"
+
+.PP
+Definition at line 9 of file mega65\-dma\&.c\&.
+.SS "void memcpy_dma256 (char dest_mb, char dest_bank, void * dest, char src_mb, char src_bank, void * src, unsigned int num)"
+
+.PP
+Definition at line 89 of file mega65\-dma\&.c\&.
+.SS "void memcpy_dma4 (char dest_bank, void * dest, char src_bank, void * src, unsigned int num)"
+
+.PP
+Definition at line 47 of file mega65\-dma\&.c\&.
+.SS "void memset_dma (void * dest, char fill, unsigned int num)"
+
+.PP
+Definition at line 137 of file mega65\-dma\&.c\&.
+.SS "void memset_dma256 (char dest_mb, char dest_bank, void * dest, char fill, unsigned int num)"
+
+.PP
+Definition at line 175 of file mega65\-dma\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "struct \fBDMA_LIST_F018B\fP memcpy_dma_command"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    DMA_COMMAND_COPY,   
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0                   
+}
+.fi
+.PP
+Definition at line 9 of file mega65\-dma\&.c\&.
+.SS "char memcpy_dma_command256[]"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    DMA_OPTION_SRC_MB, 0x00,         
+    DMA_OPTION_DEST_MB, 0x00,        
+    DMA_OPTION_FORMAT_F018B,         
+    DMA_OPTION_END,                  
+                                     
+    DMA_COMMAND_COPY,                
+    0, 0,                            
+    0, 0,                            
+    0,                               
+    0, 0,                            
+    0,                               
+    0,                               
+    0, 0                             
+}
+.fi
+.PP
+Definition at line 115 of file mega65\-dma\&.c\&.
+.SS "struct \fBDMA_LIST_F018B\fP memcpy_dma_command4"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    DMA_COMMAND_COPY,   
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0                   
+}
+.fi
+.PP
+Definition at line 47 of file mega65\-dma\&.c\&.
+.SS "struct \fBDMA_LIST_F018B\fP memset_dma_command"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    DMA_COMMAND_FILL,   
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0,                  
+    0                   
+}
+.fi
+.PP
+Definition at line 137 of file mega65\-dma\&.c\&.
+.SS "char memset_dma_command256[]"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    DMA_OPTION_DEST_MB, 0x00,        
+    DMA_OPTION_FORMAT_F018B,         
+    DMA_OPTION_END,                  
+                                     
+    DMA_COMMAND_FILL,                
+    0, 0,                            
+    0, 0,                            
+    0,                               
+    0, 0,                            
+    0,                               
+    0,                               
+    0, 0                             
+}
+.fi
+.PP
+Definition at line 200 of file mega65\-dma\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

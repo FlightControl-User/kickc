@@ -1,0 +1,9 @@
+<map id="dk.camelot64.kickc.model.ControlFlowBlock.getCallSuccessor" name="dk.camelot64.kickc.model.ControlFlowBlock.getCallSuccessor">
+<area shape="rect" id="node1" title=" " alt="" coords="553,152,783,193"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_value_1_1_block_call_successor.html#a7eb398053e87e3d7d94fff8e0afa9302" title=" " alt="" coords="259,5,505,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_live_range_variables_effective_call_paths.html#a687b5e901a1f48fa90a528d9af6bd365" title=" " alt="" coords="279,71,485,127"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#acc5d21cfeb84a9289afebb75c1c9aae1" title=" " alt="" coords="267,152,497,193"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_lifting.html#a5beea4eba68ce398fbe0b71e5a8ed1db" title=" " alt="" coords="289,217,475,259"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_block_sequence_planner.html#ad408c6fd78f603167d70db6438c09faa" title=" " alt="" coords="269,283,495,324"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_live_range_variables_effective_call_paths.html#ab15aa352e6b687dcedaf41bf020629cc" title=" " alt="" coords="5,71,211,127"/>
+</map>

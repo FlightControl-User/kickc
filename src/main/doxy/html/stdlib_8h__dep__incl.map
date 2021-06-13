@@ -1,0 +1,10 @@
+<map id="include/stdlib.h" name="include/stdlib.h">
+<area shape="rect" id="node1" title=" " alt="" coords="211,5,321,32"/>
+<area shape="rect" id="node2" href="$printf_8h.html" title=" " alt="" coords="34,80,141,107"/>
+<area shape="rect" id="node5" href="$printf_8c.html" title=" " alt="" coords="139,155,217,181"/>
+<area shape="rect" id="node6" href="$c64-print_8c.html" title=" " alt="" coords="216,80,316,107"/>
+<area shape="rect" id="node7" href="$sqr_8c.html" title=" " alt="" coords="340,80,408,107"/>
+<area shape="rect" id="node8" href="$stdlib_8c.html" title=" " alt="" coords="432,80,513,107"/>
+<area shape="rect" id="node3" href="$stdio_8h.html" title=" " alt="" coords="7,155,114,181"/>
+<area shape="rect" id="node4" href="$cx16-heap_8c.html" title=" " alt="" coords="5,229,116,256"/>
+</map>

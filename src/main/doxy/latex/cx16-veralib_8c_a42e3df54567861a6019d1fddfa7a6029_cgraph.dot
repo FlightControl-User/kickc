@@ -1,0 +1,14 @@
+digraph "vera_layer_mode_tile"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="vera_layer_mode_tile",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="vera_layer_set_config",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-veralib_8c.html#ab403b1aef9648f558c63b7a905d849e9",tooltip=" "];
+  Node1 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="vera_layer_set_mapbase",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-veralib_8c.html#aa1b6724f7f555fe573a2da5d08fa767b",tooltip=" "];
+  Node1 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="vera_layer_set_tilebase",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-veralib_8c.html#aa85baebf6cacc5f39362323b47bc202e",tooltip=" "];
+}

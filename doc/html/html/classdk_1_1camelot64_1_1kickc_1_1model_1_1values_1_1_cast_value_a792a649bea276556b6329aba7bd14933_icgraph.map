@@ -1,0 +1,18 @@
+<map id="dk.camelot64.kickc.model.values.CastValue.getToType" name="dk.camelot64.kickc.model.values.CastValue.getToType">
+<area shape="rect" id="node1" title=" " alt="" coords="949,201,1168,243"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_inline_deref_idx.html#a4821581f39ae4672fdf3faa6161e0fc1" title=" " alt="" coords="631,5,875,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec_builder.html#a4e19cd151ecaf75616d86618b2abeb97" title=" " alt="" coords="627,71,878,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1calcs_1_1_pass_n_calc_live_ranges_effective_simple.html#aa9cd54f734f4c6784fd2837d286a6034" title=" " alt="" coords="604,136,901,177"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_initializers.html#abc2b60ab1684bce5d2cbb726678fe0e1" title=" " alt="" coords="663,201,842,243"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_identification.html#a68962da0bd89e4dbe87a0f608e565f22" title=" " alt="" coords="650,267,855,323"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_factory.html#a27872d0e573c8ec1a3146f3ae6660d3c" title=" " alt="" coords="629,348,876,389"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_nop_cast_inlining.html#ae3fb2563a22b803ad794f059122566a6" title=" " alt="" coords="660,413,845,455"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#ab2bc678b142acf8168a56bc5503968b0" title=" " alt="" coords="301,63,555,104"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_base.html#acb2cea13862d39686bb9c7c1f4e0a2b5" title=" " alt="" coords="5,27,252,68"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_potential_register_analysis.html#a81e6171a596722da2cce8476effbf3e3" title=" " alt="" coords="11,93,246,149"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_unwind_struct_prepare.html#af865463a1108dd1a9da85c74cce1ba25" title=" " alt="" coords="323,128,533,169"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a561eaa7ecbe3273b4da8f7ecab4d4600" title=" " alt="" coords="300,194,556,250"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_values.html#a33881076833b9ac0c2f4be9c851656b6" title=" " alt="" coords="335,275,521,316"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_struct_value_list.html#a6d27e33425d6409df442d4df63018604" title=" " alt="" coords="301,341,555,397"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_unwind_struct_values.html#ad1e1cc2535cf76a4fcf0bb2db3f25e91" title=" " alt="" coords="318,421,538,477"/>
+</map>

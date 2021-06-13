@@ -1,0 +1,105 @@
+.TH "lib/c64-bitmap.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/c64-bitmap.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <c64\-bitmap\&.h>\fP
+.br
+\fC#include <string\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBbitmap_init\fP (char *gfx, char *screen)"
+.br
+.ti -1c
+.RI "void \fBbitmap_clear\fP (char bgcol, char fgcol)"
+.br
+.ti -1c
+.RI "void \fBbitmap_plot\fP (unsigned int x, char y)"
+.br
+.ti -1c
+.RI "void \fBbitmap_line\fP (unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2)"
+.br
+.ti -1c
+.RI "unsigned int \fBabs_u16\fP (unsigned int w)"
+.br
+.ti -1c
+.RI "unsigned int \fBsgn_u16\fP (unsigned int w)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "char * \fBbitmap_screen\fP"
+.br
+.ti -1c
+.RI "char * \fBbitmap_gfx\fP"
+.br
+.ti -1c
+.RI "const char \fBbitmap_plot_ylo\fP [256]"
+.br
+.ti -1c
+.RI "const char \fBbitmap_plot_yhi\fP [256]"
+.br
+.ti -1c
+.RI "const char \fBbitmap_plot_bit\fP [256]"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "unsigned int abs_u16 (unsigned int w)"
+
+.PP
+Definition at line 94 of file c64\-bitmap\&.c\&.
+.SS "void bitmap_clear (char bgcol, char fgcol)"
+
+.PP
+Definition at line 40 of file c64\-bitmap\&.c\&.
+.SS "void bitmap_init (char * gfx, char * screen)"
+
+.PP
+Definition at line 16 of file c64\-bitmap\&.c\&.
+.SS "void bitmap_line (unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2)"
+
+.PP
+Definition at line 54 of file c64\-bitmap\&.c\&.
+.SS "void bitmap_plot (unsigned int x, char y)"
+
+.PP
+Definition at line 47 of file c64\-bitmap\&.c\&.
+.SS "unsigned int sgn_u16 (unsigned int w)"
+
+.PP
+Definition at line 104 of file c64\-bitmap\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "char* bitmap_gfx"
+
+.PP
+Definition at line 8 of file c64\-bitmap\&.c\&.
+.SS "const char bitmap_plot_bit[256]"
+
+.PP
+Definition at line 13 of file c64\-bitmap\&.c\&.
+.SS "const char bitmap_plot_yhi[256]"
+
+.PP
+Definition at line 12 of file c64\-bitmap\&.c\&.
+.SS "const char bitmap_plot_ylo[256]"
+
+.PP
+Definition at line 11 of file c64\-bitmap\&.c\&.
+.SS "char* bitmap_screen"
+
+.PP
+Definition at line 6 of file c64\-bitmap\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

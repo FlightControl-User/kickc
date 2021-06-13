@@ -1,0 +1,10 @@
+<map id="dk.camelot64.kickc.passes.Pass3AssertArrayLengths.check" name="dk.camelot64.kickc.passes.Pass3AssertArrayLengths.check">
+<area shape="rect" id="node1" title=" " alt="" coords="5,104,219,145"/>
+<area shape="rect" id="node2" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_value.html#a8a96c028d9fea1d87496e9e4e2cd5d76" title=" " alt="" coords="273,5,491,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a23c787f7f4d64ac8690329c49865333b" title=" " alt="" coords="267,71,497,112"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_ssa_assertion.html#ae957b0b3c4d879f952aefc66c7f1c9a2" title=" " alt="" coords="278,136,486,177"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_ssa_assertion.html#aa977b88a0aaf8738561a4bcb586de62d" title=" " alt="" coords="284,201,480,243"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a7bb42ea0939fd3db61e004d447dfb1e3" title=" " alt="" coords="545,71,776,112"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a591a9b5ae4b787cdcbb4c4b101b41de4" title=" " alt="" coords="824,71,1055,112"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#ab1d98c93567aade18808e073a4ff3ff2" title=" " alt="" coords="571,201,750,243"/>
+</map>

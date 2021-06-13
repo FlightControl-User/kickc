@@ -1,0 +1,14 @@
+digraph "heap_header_can_coalesce_right"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="heap_header_can_coalesce\l_right",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="heap_header_get",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#ae3d7183871d4c4ded3135b7f69ced18a",tooltip=" "];
+  Node2 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="cx16_bram_bank_set",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ab606f05fde21248c2bbaba72de907ed3",tooltip=" "];
+  Node2 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="cx16_bram_unpack_ptr",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ae5a8885c1c7e8b3ac215274211401d33",tooltip="Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory s..."];
+}

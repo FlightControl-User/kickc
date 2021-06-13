@@ -1,0 +1,26 @@
+digraph "prepareMEM"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="prepareMEM",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="addMEMtoFAC",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a7d3904264f372789a8b5494ceb6e3277",tooltip=" "];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="divMEMbyFAC",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a7d0c5f02c3da35d6e65ae14e5a23ddff",tooltip=" "];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="mulFACbyMEM",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a182de5e46af86277bd588b31f62c3cea",tooltip=" "];
+  Node1 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="pwrMEMbyFAC",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a9cce5c066060c3fc4882099e381121c3",tooltip=" "];
+  Node1 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="setARGtoMEM",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a95ec03ae5d9ec1606630d58c3284b466",tooltip=" "];
+  Node1 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="setFAC",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#aed58d432bd0a046db1332dbc68e97f29",tooltip=" "];
+  Node1 -> Node8 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node8 [label="setFACtoMEM",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#ab161f88a0472af23bf1ee383271b6812",tooltip=" "];
+  Node1 -> Node9 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="setMEMtoFAC",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a2e16bbc3307a082252f8ef7e7aa0b975",tooltip=" "];
+  Node1 -> Node10 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node10 [label="subFACfromMEM",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-basic-floats_8h.html#a0b9e3fee977284a089ef5bef739f78a8",tooltip=" "];
+}

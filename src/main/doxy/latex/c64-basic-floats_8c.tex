@@ -1,0 +1,385 @@
+\hypertarget{c64-basic-floats_8c}{}\doxysection{lib/c64-\/basic-\/floats.c File Reference}
+\label{c64-basic-floats_8c}\index{lib/c64-\/basic-\/floats.c@{lib/c64-\/basic-\/floats.c}}
+{\ttfamily \#include $<$c64-\/basic-\/floats.\+h$>$}\newline
+Include dependency graph for c64-\/basic-\/floats.c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a77e24d5eedb6db14297561c6b02bb82f}{prepare\+MEM}} (unsigned int mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_aed58d432bd0a046db1332dbc68e97f29}{set\+FAC}} (unsigned int w)
+\item 
+unsigned int \mbox{\hyperlink{c64-basic-floats_8c_aa0f0a260a8e59230bb49dee59d7983d1}{get\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a1ede0f59af5b2be5a8482dab52377d83}{set\+ARGto\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_adf3e3d04999e3824ba59e84d05cec199}{set\+FACto\+ARG}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a2e16bbc3307a082252f8ef7e7aa0b975}{set\+MEMto\+FAC}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_ab161f88a0472af23bf1ee383271b6812}{set\+FACto\+MEM}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a255a9e55d5ffa22e4555ec95ddf60318}{set\+FACto\+PIhalf}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a2ec8a33cff7dc3527a90dd2d9e0562c8}{set\+FACto2\+PI}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a95ec03ae5d9ec1606630d58c3284b466}{set\+ARGto\+MEM}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a7d3904264f372789a8b5494ceb6e3277}{add\+MEMto\+FAC}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a2fa16daed371fa75dee0dadaa8de256c}{add\+ARGto\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a0b9e3fee977284a089ef5bef739f78a8}{sub\+FACfrom\+MEM}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_aac1ea7a6cd6ece1b1e507927d2c69d59}{sub\+FACfrom\+ARG}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a7d0c5f02c3da35d6e65ae14e5a23ddff}{div\+MEMby\+FAC}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a182de5e46af86277bd588b31f62c3cea}{mul\+FACby\+MEM}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a9cce5c066060c3fc4882099e381121c3}{pwr\+MEMby\+FAC}} (char $\ast$mem)
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_afbf008cebf489d4aca78bcb9aaaf9e4d}{int\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a66cc0e1a9459ef67739501e32c368400}{sin\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a9e419234ec0cafa1ffc70afe09506091}{cos\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a18f9739330fb4c4fcc9867ec8b5230a7}{tan\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_aa4d4fb259c22e3bf7da806ad2289c158}{atn\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a949c5ceed3c900bc84bff3bbf7018b0b}{sqr\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_a2d1bac48b32a958b352400ec63769c1b}{exp\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_adbca252bfdd83681f4db5f046d025b55}{log\+FAC}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_ac8bf6fd761620d1a6321f8348edcc8a0}{div\+FACby10}} ()
+\item 
+void \mbox{\hyperlink{c64-basic-floats_8c_ab876add6d7f18e56d642bcfab66b957f}{mul\+FACby10}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+char $\ast$const \mbox{\hyperlink{c64-basic-floats_8c_a234c82ad89c8fedb834d537bf7a3598e}{mem\+Lo}} = (char$\ast$)0xfe
+\item 
+char $\ast$const \mbox{\hyperlink{c64-basic-floats_8c_ab6fa32f6260cd44ca4bbbe828bb10c75}{mem\+Hi}} = (char$\ast$)0xff
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{c64-basic-floats_8c_a2fa16daed371fa75dee0dadaa8de256c}\label{c64-basic-floats_8c_a2fa16daed371fa75dee0dadaa8de256c}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!addARGtoFAC@{addARGtoFAC}}
+\index{addARGtoFAC@{addARGtoFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{addARGtoFAC()}{addARGtoFAC()}}
+{\footnotesize\ttfamily void add\+ARGto\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 131 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a7d3904264f372789a8b5494ceb6e3277}\label{c64-basic-floats_8c_a7d3904264f372789a8b5494ceb6e3277}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!addMEMtoFAC@{addMEMtoFAC}}
+\index{addMEMtoFAC@{addMEMtoFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{addMEMtoFAC()}{addMEMtoFAC()}}
+{\footnotesize\ttfamily void add\+MEMto\+FAC (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 120 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{c64-basic-floats_8c_aa4d4fb259c22e3bf7da806ad2289c158}\label{c64-basic-floats_8c_aa4d4fb259c22e3bf7da806ad2289c158}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!atnFAC@{atnFAC}}
+\index{atnFAC@{atnFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{atnFAC()}{atnFAC()}}
+{\footnotesize\ttfamily void atn\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 232 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a9e419234ec0cafa1ffc70afe09506091}\label{c64-basic-floats_8c_a9e419234ec0cafa1ffc70afe09506091}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!cosFAC@{cosFAC}}
+\index{cosFAC@{cosFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{cosFAC()}{cosFAC()}}
+{\footnotesize\ttfamily void cos\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 214 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_ac8bf6fd761620d1a6321f8348edcc8a0}\label{c64-basic-floats_8c_ac8bf6fd761620d1a6321f8348edcc8a0}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!divFACby10@{divFACby10}}
+\index{divFACby10@{divFACby10}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{divFACby10()}{divFACby10()}}
+{\footnotesize\ttfamily void div\+FACby10 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 266 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a7d0c5f02c3da35d6e65ae14e5a23ddff}\label{c64-basic-floats_8c_a7d0c5f02c3da35d6e65ae14e5a23ddff}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!divMEMbyFAC@{divMEMbyFAC}}
+\index{divMEMbyFAC@{divMEMbyFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{divMEMbyFAC()}{divMEMbyFAC()}}
+{\footnotesize\ttfamily void div\+MEMby\+FAC (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 160 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{c64-basic-floats_8c_a2d1bac48b32a958b352400ec63769c1b}\label{c64-basic-floats_8c_a2d1bac48b32a958b352400ec63769c1b}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!expFAC@{expFAC}}
+\index{expFAC@{expFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{expFAC()}{expFAC()}}
+{\footnotesize\ttfamily void exp\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 249 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_aa0f0a260a8e59230bb49dee59d7983d1}\label{c64-basic-floats_8c_aa0f0a260a8e59230bb49dee59d7983d1}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!getFAC@{getFAC}}
+\index{getFAC@{getFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{getFAC()}{getFAC()}}
+{\footnotesize\ttfamily unsigned int get\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 32 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_afbf008cebf489d4aca78bcb9aaaf9e4d}\label{c64-basic-floats_8c_afbf008cebf489d4aca78bcb9aaaf9e4d}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!intFAC@{intFAC}}
+\index{intFAC@{intFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{intFAC()}{intFAC()}}
+{\footnotesize\ttfamily void int\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 196 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_adbca252bfdd83681f4db5f046d025b55}\label{c64-basic-floats_8c_adbca252bfdd83681f4db5f046d025b55}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!logFAC@{logFAC}}
+\index{logFAC@{logFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{logFAC()}{logFAC()}}
+{\footnotesize\ttfamily void log\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 258 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_ab876add6d7f18e56d642bcfab66b957f}\label{c64-basic-floats_8c_ab876add6d7f18e56d642bcfab66b957f}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!mulFACby10@{mulFACby10}}
+\index{mulFACby10@{mulFACby10}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{mulFACby10()}{mulFACby10()}}
+{\footnotesize\ttfamily void mul\+FACby10 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 274 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a182de5e46af86277bd588b31f62c3cea}\label{c64-basic-floats_8c_a182de5e46af86277bd588b31f62c3cea}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!mulFACbyMEM@{mulFACbyMEM}}
+\index{mulFACbyMEM@{mulFACbyMEM}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{mulFACbyMEM()}{mulFACbyMEM()}}
+{\footnotesize\ttfamily void mul\+FACby\+MEM (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 172 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{c64-basic-floats_8c_a77e24d5eedb6db14297561c6b02bb82f}\label{c64-basic-floats_8c_a77e24d5eedb6db14297561c6b02bb82f}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!prepareMEM@{prepareMEM}}
+\index{prepareMEM@{prepareMEM}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{prepareMEM()}{prepareMEM()}}
+{\footnotesize\ttfamily void prepare\+MEM (\begin{DoxyParamCaption}\item[{unsigned int}]{mem }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 12 of file c64-\/basic-\/floats.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{c64-basic-floats_8c_a9cce5c066060c3fc4882099e381121c3}\label{c64-basic-floats_8c_a9cce5c066060c3fc4882099e381121c3}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!pwrMEMbyFAC@{pwrMEMbyFAC}}
+\index{pwrMEMbyFAC@{pwrMEMbyFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{pwrMEMbyFAC()}{pwrMEMbyFAC()}}
+{\footnotesize\ttfamily void pwr\+MEMby\+FAC (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 184 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{c64-basic-floats_8c_a1ede0f59af5b2be5a8482dab52377d83}\label{c64-basic-floats_8c_a1ede0f59af5b2be5a8482dab52377d83}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setARGtoFAC@{setARGtoFAC}}
+\index{setARGtoFAC@{setARGtoFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setARGtoFAC()}{setARGtoFAC()}}
+{\footnotesize\ttfamily void set\+ARGto\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 45 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a95ec03ae5d9ec1606630d58c3284b466}\label{c64-basic-floats_8c_a95ec03ae5d9ec1606630d58c3284b466}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setARGtoMEM@{setARGtoMEM}}
+\index{setARGtoMEM@{setARGtoMEM}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setARGtoMEM()}{setARGtoMEM()}}
+{\footnotesize\ttfamily void set\+ARGto\+MEM (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 108 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{c64-basic-floats_8c_aed58d432bd0a046db1332dbc68e97f29}\label{c64-basic-floats_8c_aed58d432bd0a046db1332dbc68e97f29}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setFAC@{setFAC}}
+\index{setFAC@{setFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setFAC()}{setFAC()}}
+{\footnotesize\ttfamily void set\+FAC (\begin{DoxyParamCaption}\item[{unsigned int}]{w }\end{DoxyParamCaption})}
+
+
+
+Definition at line 19 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{c64-basic-floats_8c_a2ec8a33cff7dc3527a90dd2d9e0562c8}\label{c64-basic-floats_8c_a2ec8a33cff7dc3527a90dd2d9e0562c8}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setFACto2PI@{setFACto2PI}}
+\index{setFACto2PI@{setFACto2PI}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setFACto2PI()}{setFACto2PI()}}
+{\footnotesize\ttfamily void set\+FACto2\+PI (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 97 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_adf3e3d04999e3824ba59e84d05cec199}\label{c64-basic-floats_8c_adf3e3d04999e3824ba59e84d05cec199}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setFACtoARG@{setFACtoARG}}
+\index{setFACtoARG@{setFACtoARG}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setFACtoARG()}{setFACtoARG()}}
+{\footnotesize\ttfamily void set\+FACto\+ARG (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 53 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_ab161f88a0472af23bf1ee383271b6812}\label{c64-basic-floats_8c_ab161f88a0472af23bf1ee383271b6812}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setFACtoMEM@{setFACtoMEM}}
+\index{setFACtoMEM@{setFACtoMEM}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setFACtoMEM()}{setFACtoMEM()}}
+{\footnotesize\ttfamily void set\+FACto\+MEM (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 74 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 8
+\mbox{\Hypertarget{c64-basic-floats_8c_a255a9e55d5ffa22e4555ec95ddf60318}\label{c64-basic-floats_8c_a255a9e55d5ffa22e4555ec95ddf60318}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setFACtoPIhalf@{setFACtoPIhalf}}
+\index{setFACtoPIhalf@{setFACtoPIhalf}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setFACtoPIhalf()}{setFACtoPIhalf()}}
+{\footnotesize\ttfamily void set\+FACto\+PIhalf (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 86 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a2e16bbc3307a082252f8ef7e7aa0b975}\label{c64-basic-floats_8c_a2e16bbc3307a082252f8ef7e7aa0b975}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!setMEMtoFAC@{setMEMtoFAC}}
+\index{setMEMtoFAC@{setMEMtoFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{setMEMtoFAC()}{setMEMtoFAC()}}
+{\footnotesize\ttfamily void set\+MEMto\+FAC (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 62 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{c64-basic-floats_8c_a66cc0e1a9459ef67739501e32c368400}\label{c64-basic-floats_8c_a66cc0e1a9459ef67739501e32c368400}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!sinFAC@{sinFAC}}
+\index{sinFAC@{sinFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{sinFAC()}{sinFAC()}}
+{\footnotesize\ttfamily void sin\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 205 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a949c5ceed3c900bc84bff3bbf7018b0b}\label{c64-basic-floats_8c_a949c5ceed3c900bc84bff3bbf7018b0b}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!sqrFAC@{sqrFAC}}
+\index{sqrFAC@{sqrFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{sqrFAC()}{sqrFAC()}}
+{\footnotesize\ttfamily void sqr\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 240 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_aac1ea7a6cd6ece1b1e507927d2c69d59}\label{c64-basic-floats_8c_aac1ea7a6cd6ece1b1e507927d2c69d59}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!subFACfromARG@{subFACfromARG}}
+\index{subFACfromARG@{subFACfromARG}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{subFACfromARG()}{subFACfromARG()}}
+{\footnotesize\ttfamily void sub\+FACfrom\+ARG (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 151 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a0b9e3fee977284a089ef5bef739f78a8}\label{c64-basic-floats_8c_a0b9e3fee977284a089ef5bef739f78a8}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!subFACfromMEM@{subFACfromMEM}}
+\index{subFACfromMEM@{subFACfromMEM}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{subFACfromMEM()}{subFACfromMEM()}}
+{\footnotesize\ttfamily void sub\+FACfrom\+MEM (\begin{DoxyParamCaption}\item[{char $\ast$}]{mem }\end{DoxyParamCaption})}
+
+
+
+Definition at line 140 of file c64-\/basic-\/floats.\+c.
+
+Here is the call graph for this function\+:
+% FIG 10
+\mbox{\Hypertarget{c64-basic-floats_8c_a18f9739330fb4c4fcc9867ec8b5230a7}\label{c64-basic-floats_8c_a18f9739330fb4c4fcc9867ec8b5230a7}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!tanFAC@{tanFAC}}
+\index{tanFAC@{tanFAC}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{tanFAC()}{tanFAC()}}
+{\footnotesize\ttfamily void tan\+FAC (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 223 of file c64-\/basic-\/floats.\+c.
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{c64-basic-floats_8c_ab6fa32f6260cd44ca4bbbe828bb10c75}\label{c64-basic-floats_8c_ab6fa32f6260cd44ca4bbbe828bb10c75}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!memHi@{memHi}}
+\index{memHi@{memHi}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{memHi}{memHi}}
+{\footnotesize\ttfamily char$\ast$ const mem\+Hi = (char$\ast$)0xff}
+
+
+
+Definition at line 9 of file c64-\/basic-\/floats.\+c.
+
+\mbox{\Hypertarget{c64-basic-floats_8c_a234c82ad89c8fedb834d537bf7a3598e}\label{c64-basic-floats_8c_a234c82ad89c8fedb834d537bf7a3598e}} 
+\index{c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}!memLo@{memLo}}
+\index{memLo@{memLo}!c64-\/basic-\/floats.c@{c64-\/basic-\/floats.c}}
+\doxysubsubsection{\texorpdfstring{memLo}{memLo}}
+{\footnotesize\ttfamily char$\ast$ const mem\+Lo = (char$\ast$)0xfe}
+
+
+
+Definition at line 8 of file c64-\/basic-\/floats.\+c.
+

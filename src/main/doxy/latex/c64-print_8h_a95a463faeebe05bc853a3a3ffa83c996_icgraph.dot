@@ -1,0 +1,38 @@
+digraph "print_char"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="print_char",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="print_schar",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a8428d117f0f03c568fb44855b885d1a5",tooltip=" "];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="print_sint",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a1b4c76ee4429672ce85232fe5b9a6865",tooltip=" "];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="print_sint_decimal",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8c.html#a3130c2de72619c988fceb7759d5a3c96",tooltip=" "];
+  Node1 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="print_slong",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a39af98d8c65e1af2d4559991db67ddac",tooltip=" "];
+  Node1 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="print_str",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#acbdfad44b656d380d425d40d57b8922b",tooltip=" "];
+  Node6 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="print_str_ln",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a9d7be686be71086e69d1f84ae0afa452",tooltip=" "];
+  Node6 -> Node8 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node8 [label="print_uchar_decimal",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a779b306d293c54fb58d11ed47184d904",tooltip=" "];
+  Node6 -> Node9 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="print_uint_decimal",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#aa6fcae4a4669ee2199cdf229a6761bb5",tooltip=" "];
+  Node6 -> Node10 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node10 [label="print_ulong_decimal",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#ade8bbd849ddc1858050b1e0ee053f60f",tooltip=" "];
+  Node1 -> Node11 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 [label="print_str_lines",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#adf982d1a5c4dbee0e392e3b8a68c8839",tooltip=" "];
+  Node1 -> Node12 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node12 [label="print_uchar",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a6700301f0968f4eeab0433e2f28fd96b",tooltip=" "];
+  Node12 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node12 -> Node13 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node13 [label="print_uint",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a73f338a29c1352379d272dda4b95366c",tooltip=" "];
+  Node13 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node13 -> Node14 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node14 [label="print_ulong",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$c64-print_8h.html#a1ed8ba70fca08fbbaf829cfc1199b97f",tooltip=" "];
+  Node14 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+}

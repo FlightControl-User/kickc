@@ -1,0 +1,31 @@
+digraph "heap_header_list_allocate"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="heap_header_list_allocate",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="heap_header_can_split",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#af7489369ffa87e603e43fc05fd00775c",tooltip=" "];
+  Node2 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="heap_header_get",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#ae3d7183871d4c4ded3135b7f69ced18a",tooltip=" "];
+  Node3 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="cx16_bram_bank_set",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ab606f05fde21248c2bbaba72de907ed3",tooltip=" "];
+  Node3 -> Node5 [color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="cx16_bram_unpack_ptr",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ae5a8885c1c7e8b3ac215274211401d33",tooltip="Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory s..."];
+  Node1 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node6 [color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="heap_header_list_insert",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#acc9cda3bdb717ed9ce335ace24823358",tooltip=" "];
+  Node6 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node7 [color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="heap_header_list_remove",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#afcb8a764d6b3067f7507d943ce489706",tooltip=" "];
+  Node7 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node8 [color="midnightblue",fontsize="10",style="solid"];
+  Node8 [label="heap_header_split",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#ab460f98a66cc1411153b6ecaf105a9ff",tooltip=" "];
+  Node8 -> Node9 [color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="heap_header_add",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#a51a27e9cd1103bfee4f5c53f7e519f45",tooltip=" "];
+  Node9 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node8 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node8 -> Node6 [color="midnightblue",fontsize="10",style="solid"];
+  Node8 -> Node7 [color="midnightblue",fontsize="10",style="solid"];
+}

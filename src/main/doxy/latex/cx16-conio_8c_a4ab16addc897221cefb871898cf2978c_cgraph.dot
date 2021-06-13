@@ -1,0 +1,14 @@
+digraph "insertup"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="insertup",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="clearline",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d",tooltip=" "];
+  Node2 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="vera_layer_get_color",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932",tooltip=" "];
+  Node1 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="cx16_cpy_vram_from\l_vram_inc",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae",tooltip="Copy block of memory from vram to vram with specified vera increments/decrements.   Copies num bytes ..."];
+}

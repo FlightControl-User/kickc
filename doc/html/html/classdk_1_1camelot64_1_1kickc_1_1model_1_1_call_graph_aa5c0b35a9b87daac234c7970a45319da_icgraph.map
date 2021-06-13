@@ -1,0 +1,5 @@
+<map id="dk.camelot64.kickc.model.CallGraph.getRecursiveCalls" name="dk.camelot64.kickc.model.CallGraph.getRecursiveCalls">
+<area shape="rect" id="node1" title=" " alt="" coords="253,39,440,80"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_call_graph.html#abfaf383012a298ff01796029ae8281df" title=" " alt="" coords="16,5,195,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_no_recursion.html#a8fa2ddc0df1d19ea7dc5f91060eaa86b" title=" " alt="" coords="5,71,205,112"/>
+</map>

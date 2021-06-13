@@ -1,0 +1,186 @@
+.TH "lib/cx16-bitmap.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/cx16-bitmap.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <cx16\-bitmap\&.h>\fP
+.br
+\fC#include <cx16\-veralib\&.h>\fP
+.br
+\fC#include <multiply\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBbitmap_init\fP (byte layer, dword address)"
+.br
+.ti -1c
+.RI "void \fBbitmap_clear\fP ()"
+.br
+.ti -1c
+.RI "void \fBbitmap_plot\fP (word x, word y, byte c)"
+.br
+.ti -1c
+.RI "void \fBbitmap_line\fP (word x0, word x1, word y0, word y1, byte c)"
+.br
+.ti -1c
+.RI "void \fBbitmap_line_xdyi\fP (word x, word y, word x1, word xd, word yd, byte c)"
+.br
+.ti -1c
+.RI "void \fBbitmap_line_xdyd\fP (word x, word y, word x1, word xd, word yd, byte c)"
+.br
+.ti -1c
+.RI "void \fBbitmap_line_ydxi\fP (word y, word x, word y1, word yd, word xd, byte c)"
+.br
+.ti -1c
+.RI "void \fBbitmap_line_ydxd\fP (word y, word x, word y1, word yd, word xd, byte c)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "const word \fB__bitmap_plot_x\fP [640]"
+.br
+.ti -1c
+.RI "const dword \fB__bitmap_plot_y\fP [480]"
+.br
+.ti -1c
+.RI "const byte \fB__bitmap_plot_bitmask\fP [640]"
+.br
+.ti -1c
+.RI "const byte \fB__bitmap_plot_bitshift\fP [640]"
+.br
+.ti -1c
+.RI "__ma dword \fB__bitmap_address\fP = 0"
+.br
+.ti -1c
+.RI "__ma byte \fB__bitmap_layer\fP = 0"
+.br
+.ti -1c
+.RI "__ma byte \fB__bitmap_hscale\fP = 0"
+.br
+.ti -1c
+.RI "__ma byte \fB__bitmap_vscale\fP = 0"
+.br
+.ti -1c
+.RI "__ma byte \fB__bitmap_color_depth\fP = 0"
+.br
+.ti -1c
+.RI "word \fBhdeltas\fP [16]"
+.br
+.ti -1c
+.RI "const word \fBvdeltas\fP [4] = {0, 480, 240, 160}"
+.br
+.ti -1c
+.RI "const byte \fBbitmasks\fP [5] = {$80, $C0, $F0, $FF}"
+.br
+.ti -1c
+.RI "const signed byte \fBbitshifts\fP [5] = {7, 6, 4, 0}"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "void bitmap_clear ()"
+
+.PP
+Definition at line 92 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_init (byte layer, dword address)"
+
+.PP
+Definition at line 32 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_line (word x0, word x1, word y0, word y1, byte c)"
+
+.PP
+Definition at line 115 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_line_xdyd (word x, word y, word x1, word xd, word yd, byte c)"
+
+.PP
+Definition at line 168 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_line_xdyi (word x, word y, word x1, word xd, word yd, byte c)"
+
+.PP
+Definition at line 155 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_line_ydxd (word y, word x, word y1, word yd, word xd, byte c)"
+
+.PP
+Definition at line 194 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_line_ydxi (word y, word x, word y1, word yd, word xd, byte c)"
+
+.PP
+Definition at line 181 of file cx16\-bitmap\&.c\&.
+.SS "void bitmap_plot (word x, word y, byte c)"
+
+.PP
+Definition at line 102 of file cx16\-bitmap\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "__ma dword __bitmap_address = 0"
+
+.PP
+Definition at line 14 of file cx16\-bitmap\&.c\&.
+.SS "__ma byte __bitmap_color_depth = 0"
+
+.PP
+Definition at line 18 of file cx16\-bitmap\&.c\&.
+.SS "__ma byte __bitmap_hscale = 0"
+
+.PP
+Definition at line 16 of file cx16\-bitmap\&.c\&.
+.SS "__ma byte __bitmap_layer = 0"
+
+.PP
+Definition at line 15 of file cx16\-bitmap\&.c\&.
+.SS "const byte __bitmap_plot_bitmask[640]"
+
+.PP
+Definition at line 11 of file cx16\-bitmap\&.c\&.
+.SS "const byte __bitmap_plot_bitshift[640]"
+
+.PP
+Definition at line 12 of file cx16\-bitmap\&.c\&.
+.SS "const word __bitmap_plot_x[640]"
+
+.PP
+Definition at line 9 of file cx16\-bitmap\&.c\&.
+.SS "const dword __bitmap_plot_y[480]"
+
+.PP
+Definition at line 10 of file cx16\-bitmap\&.c\&.
+.SS "__ma byte __bitmap_vscale = 0"
+
+.PP
+Definition at line 17 of file cx16\-bitmap\&.c\&.
+.SS "const byte bitmasks[5] = {$80, $C0, $F0, $FF}"
+
+.PP
+Definition at line 27 of file cx16\-bitmap\&.c\&.
+.SS "const signed byte bitshifts[5] = {7, 6, 4, 0}"
+
+.PP
+Definition at line 28 of file cx16\-bitmap\&.c\&.
+.SS "word hdeltas[16]"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    0, 80, 40, 20,    
+    0, 160, 80, 40,   
+    0, 320, 160, 80,  
+    0, 640, 320, 160  
+    }
+.fi
+.PP
+Definition at line 20 of file cx16\-bitmap\&.c\&.
+.SS "const word vdeltas[4] = {0, 480, 240, 160}"
+
+.PP
+Definition at line 26 of file cx16\-bitmap\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

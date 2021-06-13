@@ -1,0 +1,13 @@
+<map id="dk.camelot64.kickc.passes.Pass5AsmOptimization" name="dk.camelot64.kickc.passes.Pass5AsmOptimization">
+<area shape="rect" id="node1" title=" " alt="" coords="5,300,191,341"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_add_main_rts.html" title=" " alt="" coords="259,5,444,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_double_jump_elimination.html" title=" " alt="" coords="254,71,449,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_fix_long_branches.html" title=" " alt="" coords="259,136,444,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_next_jump_elimination.html" title=" " alt="" coords="259,201,444,243"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_redundant_label_elimination.html" title=" " alt="" coords="243,267,459,308"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_reindex_asm_lines.html" title=" " alt="" coords="259,332,444,373"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_relabel_long_labels.html" title=" " alt="" coords="259,397,444,439"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_unnecesary_load_elimination.html" title=" " alt="" coords="241,463,461,504"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_unreachable_code_elimination.html" title=" " alt="" coords="239,528,464,569"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_unused_label_elimination.html" title=" " alt="" coords="252,593,451,635"/>
+</map>

@@ -1,0 +1,27 @@
+<map id="dk.camelot64.kickc.model.statements.StatementSource.StatementSource" name="dk.camelot64.kickc.model.statements.StatementSource.StatementSource">
+<area shape="rect" id="node1" title=" " alt="" coords="604,467,851,509"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a4aa0c58b4ec883b27844e144588addb3" title=" " alt="" coords="309,23,556,65"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#ac456610c55ab0cf0790c2ba221ba9f40" title=" " alt="" coords="309,99,556,141"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a4681ae50f3ec91fa47632f4a3b3ec0cd" title=" " alt="" coords="309,173,556,214"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a9cf1b6233f94f72551bbd28af8d5adfe" title=" " alt="" coords="309,238,556,279"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#ad9a680bbf9019ccd033ee011845331e0" title=" " alt="" coords="309,303,556,345"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a41bf06c53cbc73748acb4493256e113d" title=" " alt="" coords="309,369,556,410"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#aae45cb8bd2b411b3943f040303017926" title=" " alt="" coords="309,434,556,475"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a5fbfdd61a668b1a252bb7b9f3dde7463" title=" " alt="" coords="309,499,556,541"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a75c0c118601e856ce84cabf86af2fcb4" title=" " alt="" coords="309,565,556,606"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a78fd25690a84b0877f2c16be95a67df2" title=" " alt="" coords="309,630,556,671"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#ac91af8324e036adcdd48f636a6aa5180" title=" " alt="" coords="309,695,556,737"/>
+<area shape="rect" id="node22" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#acf4776e3b661a5d7b8c2fc3b3f0fe363" title=" " alt="" coords="309,761,556,802"/>
+<area shape="rect" id="node23" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#a45883275581b6a3504ad13ce4b858717" title=" " alt="" coords="309,826,556,867"/>
+<area shape="rect" id="node24" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_source.html#aeac00e56a94cf38bfaa4e76f9cbae2ea" title=" " alt="" coords="309,891,556,933"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a76e9334fd3e3502ee1a0dda263c80f42" title=" " alt="" coords="5,5,261,61"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a0b9efb38e31d9a39039f705ee6d67e9a" title=" " alt="" coords="5,85,261,141"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a69bdbb50391f14a130bf4e1ac3eb6496" title=" " alt="" coords="5,165,261,221"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a89af234f796d54f849b58a1d580dcba2" title=" " alt="" coords="5,245,261,301"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a868db62d54572836af711e09acec2ae3" title=" " alt="" coords="5,325,261,381"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a5502e4301ebeca023c8aa01904f37f0d" title=" " alt="" coords="5,405,261,461"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#afe97dc57d37f46ee782333747040baed" title=" " alt="" coords="5,485,261,541"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a994357acc73509666912d3334ad3f665" title=" " alt="" coords="5,565,261,621"/>
+<area shape="rect" id="node21" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a01d7ba0e75eb91aa8a3bf99d379e1e44" title=" " alt="" coords="5,753,261,809"/>
+<area shape="rect" id="node25" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#afb7f5ea4813b51a029fc1932f510ab5d" title=" " alt="" coords="5,884,261,940"/>
+</map>

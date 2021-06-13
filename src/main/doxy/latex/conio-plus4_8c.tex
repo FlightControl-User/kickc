@@ -1,0 +1,135 @@
+\hypertarget{conio-plus4_8c}{}\doxysection{lib/conio-\/plus4.c File Reference}
+\label{conio-plus4_8c}\index{lib/conio-\/plus4.c@{lib/conio-\/plus4.c}}
+{\ttfamily \#include $<$conio.\+h$>$}\newline
+{\ttfamily \#include $<$plus4.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}conio-\/cbm-\/shared.\+c\char`\"{}}\newline
+Include dependency graph for conio-\/plus4.c\+:
+% FIG 0
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{conio-plus4_8c_a8c6f5e558106b215fd2fb8498557b9d4}{CONIO\+\_\+\+WIDTH}}~40
+\item 
+\#define \mbox{\hyperlink{conio-plus4_8c_a554dcce71077d9c148183b2eb6e9fe9d}{CONIO\+\_\+\+HEIGHT}}~25
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{conio-plus4_8c_a70306d3e141b6d706461976bf684c1b2}{conio\+\_\+plus4\+\_\+init}} ()
+\item 
+unsigned char \mbox{\hyperlink{conio-plus4_8c_a355e3b9dd6d02551dc4528e228ce5a6f}{kbhit}} (void)
+\item 
+unsigned char \mbox{\hyperlink{conio-plus4_8c_a9024259a494ae0917c262d781fac552c}{bgcolor}} (unsigned char color)
+\item 
+unsigned char \mbox{\hyperlink{conio-plus4_8c_abe3ffc9b505cf0f0bdf8a47bfe5cfa58}{bordercolor}} (unsigned char color)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+char $\ast$const \mbox{\hyperlink{conio-plus4_8c_a1171eb3503a442800db01740f567d5b3}{CONIO\+\_\+\+SCREEN\+\_\+\+TEXT}} = \mbox{\hyperlink{vic20_8h_a1182c0f2d6e1f1336991ca863b68638f}{DEFAULT\+\_\+\+SCREEN}}
+\item 
+char $\ast$const \mbox{\hyperlink{conio-plus4_8c_a61bebb02d724ecb02dd0a10dd73d484e}{CONIO\+\_\+\+SCREEN\+\_\+\+COLORS}} = \mbox{\hyperlink{vic20_8h_a11d951f34cd9626a550f534d473aea02}{DEFAULT\+\_\+\+COLORRAM}}
+\item 
+const char \mbox{\hyperlink{conio-plus4_8c_aa7176d1db36d03e6465585b52119293a}{CONIO\+\_\+\+TEXTCOLOR\+\_\+\+DEFAULT}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{conio-plus4_8c_a554dcce71077d9c148183b2eb6e9fe9d}\label{conio-plus4_8c_a554dcce71077d9c148183b2eb6e9fe9d}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!CONIO\_HEIGHT@{CONIO\_HEIGHT}}
+\index{CONIO\_HEIGHT@{CONIO\_HEIGHT}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_HEIGHT}{CONIO\_HEIGHT}}
+{\footnotesize\ttfamily \#define CONIO\+\_\+\+HEIGHT~25}
+
+
+
+Definition at line 8 of file conio-\/plus4.\+c.
+
+\mbox{\Hypertarget{conio-plus4_8c_a8c6f5e558106b215fd2fb8498557b9d4}\label{conio-plus4_8c_a8c6f5e558106b215fd2fb8498557b9d4}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!CONIO\_WIDTH@{CONIO\_WIDTH}}
+\index{CONIO\_WIDTH@{CONIO\_WIDTH}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_WIDTH}{CONIO\_WIDTH}}
+{\footnotesize\ttfamily \#define CONIO\+\_\+\+WIDTH~40}
+
+
+
+Definition at line 6 of file conio-\/plus4.\+c.
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{conio-plus4_8c_a9024259a494ae0917c262d781fac552c}\label{conio-plus4_8c_a9024259a494ae0917c262d781fac552c}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!bgcolor@{bgcolor}}
+\index{bgcolor@{bgcolor}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{bgcolor()}{bgcolor()}}
+{\footnotesize\ttfamily unsigned char bgcolor (\begin{DoxyParamCaption}\item[{unsigned char}]{color }\end{DoxyParamCaption})}
+
+
+
+Definition at line 44 of file conio-\/plus4.\+c.
+
+\mbox{\Hypertarget{conio-plus4_8c_abe3ffc9b505cf0f0bdf8a47bfe5cfa58}\label{conio-plus4_8c_abe3ffc9b505cf0f0bdf8a47bfe5cfa58}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!bordercolor@{bordercolor}}
+\index{bordercolor@{bordercolor}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{bordercolor()}{bordercolor()}}
+{\footnotesize\ttfamily unsigned char bordercolor (\begin{DoxyParamCaption}\item[{unsigned char}]{color }\end{DoxyParamCaption})}
+
+
+
+Definition at line 51 of file conio-\/plus4.\+c.
+
+\mbox{\Hypertarget{conio-plus4_8c_a70306d3e141b6d706461976bf684c1b2}\label{conio-plus4_8c_a70306d3e141b6d706461976bf684c1b2}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!conio\_plus4\_init@{conio\_plus4\_init}}
+\index{conio\_plus4\_init@{conio\_plus4\_init}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{conio\_plus4\_init()}{conio\_plus4\_init()}}
+{\footnotesize\ttfamily void conio\+\_\+plus4\+\_\+init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 23 of file conio-\/plus4.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{conio-plus4_8c_a355e3b9dd6d02551dc4528e228ce5a6f}\label{conio-plus4_8c_a355e3b9dd6d02551dc4528e228ce5a6f}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!kbhit@{kbhit}}
+\index{kbhit@{kbhit}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{kbhit()}{kbhit()}}
+{\footnotesize\ttfamily unsigned char kbhit (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 32 of file conio-\/plus4.\+c.
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{conio-plus4_8c_a61bebb02d724ecb02dd0a10dd73d484e}\label{conio-plus4_8c_a61bebb02d724ecb02dd0a10dd73d484e}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!CONIO\_SCREEN\_COLORS@{CONIO\_SCREEN\_COLORS}}
+\index{CONIO\_SCREEN\_COLORS@{CONIO\_SCREEN\_COLORS}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_SCREEN\_COLORS}{CONIO\_SCREEN\_COLORS}}
+{\footnotesize\ttfamily char$\ast$ const CONIO\+\_\+\+SCREEN\+\_\+\+COLORS = \mbox{\hyperlink{vic20_8h_a11d951f34cd9626a550f534d473aea02}{DEFAULT\+\_\+\+COLORRAM}}}
+
+
+
+Definition at line 12 of file conio-\/plus4.\+c.
+
+\mbox{\Hypertarget{conio-plus4_8c_a1171eb3503a442800db01740f567d5b3}\label{conio-plus4_8c_a1171eb3503a442800db01740f567d5b3}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!CONIO\_SCREEN\_TEXT@{CONIO\_SCREEN\_TEXT}}
+\index{CONIO\_SCREEN\_TEXT@{CONIO\_SCREEN\_TEXT}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_SCREEN\_TEXT}{CONIO\_SCREEN\_TEXT}}
+{\footnotesize\ttfamily char$\ast$ const CONIO\+\_\+\+SCREEN\+\_\+\+TEXT = \mbox{\hyperlink{vic20_8h_a1182c0f2d6e1f1336991ca863b68638f}{DEFAULT\+\_\+\+SCREEN}}}
+
+
+
+Definition at line 10 of file conio-\/plus4.\+c.
+
+\mbox{\Hypertarget{conio-plus4_8c_aa7176d1db36d03e6465585b52119293a}\label{conio-plus4_8c_aa7176d1db36d03e6465585b52119293a}} 
+\index{conio-\/plus4.c@{conio-\/plus4.c}!CONIO\_TEXTCOLOR\_DEFAULT@{CONIO\_TEXTCOLOR\_DEFAULT}}
+\index{CONIO\_TEXTCOLOR\_DEFAULT@{CONIO\_TEXTCOLOR\_DEFAULT}!conio-\/plus4.c@{conio-\/plus4.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_TEXTCOLOR\_DEFAULT}{CONIO\_TEXTCOLOR\_DEFAULT}}
+{\footnotesize\ttfamily const char CONIO\+\_\+\+TEXTCOLOR\+\_\+\+DEFAULT = 0}
+
+
+
+Definition at line 14 of file conio-\/plus4.\+c.
+

@@ -1,0 +1,264 @@
+.TH "lib/conio-atarixl.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/conio-atarixl.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <string\&.h>\fP
+.br
+\fC#include <conio\&.h>\fP
+.br
+\fC#include <atari\-xl\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBCONIO_WIDTH\fP   40"
+.br
+.ti -1c
+.RI "#define \fBCONIO_HEIGHT\fP   24"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBcputcxy\fP (unsigned char x, unsigned char y, char c)"
+.br
+.ti -1c
+.RI "void \fBcputc\fP (char c)"
+.br
+.ti -1c
+.RI "void \fBputchar\fP (unsigned char code)"
+.br
+.ti -1c
+.RI "void \fBcputs\fP (const char *s)"
+.br
+.ti -1c
+.RI "void \fBcputsxy\fP (unsigned char x, unsigned char y, const char *s)"
+.br
+.ti -1c
+.RI "char * \fBcursorLocation\fP ()"
+.br
+.ti -1c
+.RI "void \fBnewline\fP ()"
+.br
+.ti -1c
+.RI "void \fBsetcursor\fP ()"
+.br
+.ti -1c
+.RI "void \fBcputln\fP ()"
+.br
+.ti -1c
+.RI "void \fBgotoxy\fP (unsigned char x, unsigned char y)"
+.br
+.ti -1c
+.RI "unsigned char \fBrevers\fP (unsigned char onoff)"
+.br
+.ti -1c
+.RI "unsigned char \fBscroll\fP (unsigned char onoff)"
+.br
+.ti -1c
+.RI "void \fBclrscr\fP ()"
+.br
+.ti -1c
+.RI "unsigned char \fBcursor\fP (unsigned char onoff)"
+.br
+.ti -1c
+.RI "unsigned char \fBwherex\fP ()"
+.br
+.ti -1c
+.RI "unsigned char \fBwherey\fP ()"
+.br
+.ti -1c
+.RI "void \fBscreensize\fP (unsigned char *x, unsigned char *y)"
+.br
+.ti -1c
+.RI "char \fBscreensizex\fP ()"
+.br
+.ti -1c
+.RI "char \fBscreensizey\fP ()"
+.br
+.ti -1c
+.RI "unsigned char \fBkbhit\fP ()"
+.br
+.ti -1c
+.RI "void \fBclrkb\fP ()"
+.br
+.ti -1c
+.RI "unsigned char \fBtextcolor\fP (unsigned char color)"
+.br
+.ti -1c
+.RI "unsigned char \fBbgcolor\fP (unsigned char color)"
+.br
+.ti -1c
+.RI "unsigned char \fBbordercolor\fP (unsigned char color)"
+.br
+.ti -1c
+.RI "unsigned char \fBconvertToScreenCode\fP (unsigned char *v)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "__ma char \fBconio_reverse_value\fP = 0"
+.br
+.ti -1c
+.RI "__ma char \fBconio_display_cursor\fP = 1"
+.br
+.ti -1c
+.RI "__ma char \fBconio_scroll_enable\fP = 1"
+.br
+.ti -1c
+.RI "char \fBrawmap\fP [0x100]"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define CONIO_HEIGHT   24"
+
+.PP
+Definition at line 11 of file conio\-atarixl\&.c\&.
+.SS "#define CONIO_WIDTH   40"
+
+.PP
+Definition at line 9 of file conio\-atarixl\&.c\&.
+.SH "Function Documentation"
+.PP 
+.SS "unsigned char bgcolor (unsigned char color)"
+
+.PP
+Definition at line 213 of file conio\-atarixl\&.c\&.
+.SS "unsigned char bordercolor (unsigned char color)"
+
+.PP
+Definition at line 220 of file conio\-atarixl\&.c\&.
+.SS "void clrkb ()\fC [inline]\fP"
+
+.PP
+Definition at line 201 of file conio\-atarixl\&.c\&.
+.SS "void clrscr (void)"
+
+.PP
+Definition at line 150 of file conio\-atarixl\&.c\&.
+.SS "unsigned char convertToScreenCode (unsigned char * v)\fC [inline]\fP"
+
+.PP
+Definition at line 227 of file conio\-atarixl\&.c\&.
+.SS "void cputc (char c)"
+
+.PP
+Definition at line 31 of file conio\-atarixl\&.c\&.
+.SS "void cputcxy (unsigned char x, unsigned char y, char c)"
+
+.PP
+Definition at line 24 of file conio\-atarixl\&.c\&.
+.SS "void cputln ()"
+
+.PP
+Definition at line 121 of file conio\-atarixl\&.c\&.
+.SS "void cputs (const char * s)"
+
+.PP
+Definition at line 62 of file conio\-atarixl\&.c\&.
+.SS "void cputsxy (unsigned char x, unsigned char y, const char * s)"
+
+.PP
+Definition at line 71 of file conio\-atarixl\&.c\&.
+.SS "unsigned char cursor (unsigned char onoff)"
+
+.PP
+Definition at line 160 of file conio\-atarixl\&.c\&.
+.SS "char* cursorLocation ()"
+
+.PP
+Definition at line 77 of file conio\-atarixl\&.c\&.
+.SS "void gotoxy (unsigned char x, unsigned char y)"
+
+.PP
+Definition at line 127 of file conio\-atarixl\&.c\&.
+.SS "unsigned char kbhit (void)"
+
+.PP
+Definition at line 196 of file conio\-atarixl\&.c\&.
+.SS "void newline ()"
+
+.PP
+Definition at line 81 of file conio\-atarixl\&.c\&.
+.SS "void putchar (unsigned char code)"
+
+.PP
+Definition at line 52 of file conio\-atarixl\&.c\&.
+.SS "unsigned char revers (unsigned char onoff)"
+
+.PP
+Definition at line 134 of file conio\-atarixl\&.c\&.
+.SS "void screensize (unsigned char * x, unsigned char * y)"
+
+.PP
+Definition at line 180 of file conio\-atarixl\&.c\&.
+.SS "char screensizex ()"
+
+.PP
+Definition at line 186 of file conio\-atarixl\&.c\&.
+.SS "char screensizey ()"
+
+.PP
+Definition at line 191 of file conio\-atarixl\&.c\&.
+.SS "unsigned char scroll (unsigned char onoff)"
+
+.PP
+Definition at line 143 of file conio\-atarixl\&.c\&.
+.SS "void setcursor ()"
+
+.PP
+Definition at line 101 of file conio\-atarixl\&.c\&.
+.SS "unsigned char textcolor (unsigned char color)"
+
+.PP
+Definition at line 206 of file conio\-atarixl\&.c\&.
+.SS "unsigned char wherex (void)"
+
+.PP
+Definition at line 170 of file conio\-atarixl\&.c\&.
+.SS "unsigned char wherey (void)"
+
+.PP
+Definition at line 175 of file conio\-atarixl\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "__ma char conio_display_cursor = 1"
+
+.PP
+Definition at line 17 of file conio\-atarixl\&.c\&.
+.SS "__ma char conio_reverse_value = 0"
+
+.PP
+Definition at line 14 of file conio\-atarixl\&.c\&.
+.SS "__ma char conio_scroll_enable = 1"
+
+.PP
+Definition at line 20 of file conio\-atarixl\&.c\&.
+.SS "char rawmap[0x100]"
+\fBInitial value:\fP
+.PP
+.nf
+= kickasm {{
+    \&.var ht = Hashtable()\&.put(0,64, 1,0, 2,32, 3,96) 
+    \&.for(var i=0; i<256; i++) {
+        \&.var idx = (i & $60) / 32
+        \&.var mask = i & $9f
+        \&.byte mask | ht\&.get(idx)
+    }
+}}
+.fi
+.PP
+Definition at line 233 of file conio\-atarixl\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

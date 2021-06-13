@@ -1,6 +1,17 @@
-// Commander X16 Functions
-// https://www.commanderx16.com/forum/index.php?/about-faq/
-// https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
+
+/**
+ * @file cx16.c
+ * @author Jesper Gravgaard / Sven Van de Velde
+ * @brief Contains functions to control the features of the Commander X16.
+ * Commander X16 Functions.  
+ * https://www.commanderx16.com/forum/index.php?/about-faq/  
+ * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md  
+ * @version 0.1
+ * @date 2021-06-13
+ * 
+ * @copyright Copyright (c) 2021
+ * 
+ */
 
 #include <cx16.h>
 #include <kernal.h>
@@ -18,16 +29,16 @@ inline unsigned char  cx16_bram_bank_get() {
 }
 
 // Increase a cx16 banked pointer, so that the bank setting evolves with the increment.
-inline unsigned char* cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
+inline cx16_ptr cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
 
-    char banks = (>inc) >> 5;
+    char banks = BYTE1(inc) >> 5;
 
     // printf("bank = %x, sptr = %p, inc = %x, banks = %x ", bank, sptr, inc, banks);
     // while(!getin());
 
     sptr -= 0xa000;
     unsigned int rptr = ((unsigned int)sptr + (inc & 0x1FFF));
-    char diff = (>rptr) >> 5; // if the inc crosses the 0x2000 boundary, then this bit will be set.
+    char diff = BYTE1(rptr) >> 5; // if the inc crosses the 0x2000 boundary, then this bit will be set.
 
     bank = bank + banks + diff;
     cx16_bram_bank_set(bank);
@@ -37,7 +48,7 @@ inline unsigned char* cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc)
     // printf("bank = %x, diff = %x, rptr = %x\n", bank, diff, rptr);
     // while(!getin());
 
-    return (unsigned char*)rptr;
+    return (cx16_ptr)rptr;
 
 }
 
@@ -53,37 +64,83 @@ char cx16_brom_bank_get() {
     return VIA1->PORT_B;
 }
 
-inline cx16_bram_address cx16_bram_pack_address(cx16_bank bank, cx16_ptr ptr) {
-    return (cx16_bram_address)bank << 10 + (cx16_bram_address)((ptr-0xA000) >> 3);
+/**
+ * @brief Create a packed banked ram pointer from an 8 bit bank and 16 bit pointer, which is compressed in a 2 byte word.  
+ * The returned address is aligned to 8 bytes in bram, and holds the pointer in 64 banks.  
+ * So remember the loss of precision:  
+ *   - The 8 bit bank is compressed to 6 bits. The 2 upper bits of the bank are discarded.
+ *   - The 13 bit pointer from A000 till C0000 is compressed to a 10 bit pointer!
+ * 
+ * @param bank The 8 bit bank.
+ * @param ptr The 16 bit pointer in banked ram between A000 and C000.
+ * @return cx16_bram_packed 
+ */
+inline cx16_bram_packed cx16_bram_pack(cx16_bank bank, cx16_ptr ptr) {
+    return (cx16_bram_packed)bank << 10 + (cx16_bram_packed)((ptr-0xA000) >> 3);
 }
 
-inline cx16_bank    cx16_bram_unpack_bank(cx16_bram_address address) {
-    return (cx16_bank)>address >> 2;
+/**
+ * @brief Return from a packed banked ram pointer the embedded bank in an 8-bit byte.
+ * 
+ * @param bram_packed The packed banked ram pointer.
+ * @return cx16_bank The 8 bit bank.
+ */
+inline cx16_bank    cx16_bram_unpack_bank(cx16_bram_packed bram_packed) {
+    return (cx16_bank)BYTE1(bram_packed) >> 2;
 }
 
-inline cx16_ptr     cx16_bram_unpack_ptr(cx16_bram_address address) {
-    return (cx16_ptr)((address << 3 ) & 0x1FFF ) + 0xA000;
+/**
+ * @brief Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory space! (due to the loss of precision).
+ * 
+ * @param bram_packed The packed banked ram pointer.
+ * @return cx16_ptr The 16 bit pointer, pointing to a location in banked ram between A000 and C000.
+ */
+inline cx16_ptr     cx16_bram_unpack_ptr(cx16_bram_packed bram_packed) {
+    return (cx16_ptr)((bram_packed << 3 ) & 0x1FFF ) + 0xA000;
 }
 
-inline cx16_vram_address cx16_vram_pack_address(cx16_bank bank, cx16_offset offset) {
-    return (cx16_vram_address)bank << 13 + (cx16_vram_address)(offset) >> 3;
+/**
+ * @brief Create a packed vera ram pointer from an 8 bit bank and 16 bit offset, which is compressed in a 2 byte word.  
+ * The returned address is aligned to 2 bytes in vram in 2 banks.  
+ * So remember the loss of precision:  
+ *   - The 1 bit bank is stored in bit 16 of the packed address.
+ *   - The 16 bit offset from 0x0000 till 0xFFFF is 1x shifted to the right to a 15 bit offset, aligning to 2 bytes in vram.
+ * 
+ * @param bank The 1 bit bank in vram. 
+ * @param offset The 16 bit offset in vram.
+ * @return cx16_vram_packed The packed vera ram address.
+ */
+inline cx16_vram_packed cx16_vram_pack(cx16_bank bank, cx16_offset offset) {
+    return (cx16_vram_packed)bank << 13 + (cx16_vram_packed)(offset) >> 3;
 }
 
-inline cx16_bank    cx16_vram_unpack_bank(cx16_vram_address address) {
-    return (cx16_bank)>address >> 5;
+/**
+ * @brief Return from a packed vera ram address the embedded bank in an 8-bit byte.
+ * 
+ * @param vram_packed The packed vera ram address.
+ * @return cx16_bank The 8 bit bank.
+ */
+inline cx16_bank    cx16_vram_unpack_bank(cx16_vram_packed vram_packed) {
+    return (cx16_bank)BYTE1(vram_packed) >> 5;
 }
 
-inline cx16_offset  cx16_vram_unpack_offset(cx16_vram_address address) {
-    return (cx16_offset)address << 3;
+/**
+ * @brief Return from a packed vera ram address the 16 bit offset, but is now aligned to 2 bytes in vera ram! (due to the loss of precision).
+ * 
+ * @param bram_packed The packed vera ram address.
+ * @return cx16_offset The 16 bit offset, pointing to a location in vera ram between 0x0000 and 0xFFFF in a bank.
+ */
+inline cx16_offset  cx16_vram_unpack_offset(cx16_vram_packed vram_packed) {
+    return (cx16_offset)vram_packed << 3;
 }
 
 
-inline cx16_size_packed cx16_size_pack(cx16_size_unpacked size) {
+inline cx16_size_packed cx16_size_pack(cx16_size size) {
     return (cx16_size_packed)size >> 3;
 }
 
-inline cx16_size_unpacked cx16_size_unpack(cx16_size_packed size) {
-    return (cx16_size_unpacked)size << 3;
+inline cx16_size cx16_size_unpack(cx16_size_packed size_packed) {
+    return (cx16_size)size_packed << 3;
 }
 
 
@@ -91,10 +148,19 @@ inline dword cx16_bram_user() {
     return 0x02000; // cx16 bank 1 is the start, bank 0 is used by the cx16 roms.
 }
 
-// Load a file to cx16 banked RAM at address A000-BFFF.
-// Returns a status:
-// - 0xff: Success
-// - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+/**
+ * @brief Load a file to banked ram located between address 0xA000-0xC000 incrementing the banks.
+ * 
+ * @param channel 
+ * @param device 
+ * @param secondary 
+ * @param filename 
+ * @param bank 
+ * @param sptr 
+ * @return cx16_ptr 
+ *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+ *  - other: OK! The last pointer between 0xA000 and 0xC000 is returned. Note that the last pointer is indicating the first free byte.
+ */
 cx16_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_ptr sptr) {
     byte status = 0;
     char ch = 0;
@@ -173,12 +239,16 @@ char vpeek(char vbank, char* vaddr) {
     return *VERA_DATA0;
 }
 
-// Copy block of memory (from RAM to VRAM)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - dbank_vram: Which 64K VRAM bank to put data into (0/1)
-// - doffset_vram: The destination pointer in VERA VRAM (0x0000 till 0xffff)
-// - sptr_ram: The source address in cx16 main RAM (cx16 banked ram can be included if bank is properly set).
-// - num: The number of bytes to copy
+
+/**
+ * @brief Copy block of memory from ram to vram.  
+ * Copies num bytes from the ram source pointer to the vram bank/offset.
+ * 
+ * @param dbank_vram Destination vram bank.
+ * @param doffset_vram The destination vram offset, 0x0000 till 0xFFFF)
+ * @param sptr_ram Source pointer in ram.
+ * @param num Amount of bytes to copy.
+ */
 void cx16_cpy_vram_from_ram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_ram_ptr sptr_ram, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -192,11 +262,16 @@ void cx16_cpy_vram_from_ram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16
         *VERA_DATA0 = *s;
 }
 
-// Copies block of memory from VRAM to RAM
-// - dptr: The destination address in RAM
-// - sbank_vram: Which 64K VRAM bank to get data from (0/1)
-// - soffset_vram: The source address in VRAM
-// - num: The number of bytes to copy
+
+/**
+ * @brief Copy block of memory from vram to ram.  
+ * Copies num bytes from the source vram bank/offset to the ram destination pointer.
+ * 
+ * @param dptr Destination vram pointer.
+ * @param sbank_vram Source vram bank.
+ * @param soffset_vram Source vram offset.
+ * @param num Amount of bytes to copy.
+ */
 void cx16_cpy_ram_from_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -210,16 +285,19 @@ void cx16_cpy_ram_from_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_offset
         *s = *VERA_DATA0;
 }
 
-// Copy block of memory (from VRAM to VRAM)
-// Copies the values from the location pointed by src to the location pointed by dest.
-// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - dbank_vram:  64K VRAM bank number to copy to (0/1).
-// - doffset_vram: pointer to the location to copy to. Note that the address is a 16 bit value!
-// - dinc: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - sbank_vram:  64K VRAM bank number to copy from (0/1).
-// - soffset_vram: pointer to the location to copy from. Note that the address is a 16 bit value!
-// - sinc: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - num: The number of bytes to copy
+
+/**
+ * @brief Copy block of memory from vram to vram with specified vera increments/decrements.  
+ * Copies num bytes from the source vram bank/offset to the destination vram bank/offset, with specified increment/decrement.
+ * 
+ * @param dbank_vram Destination vram bank.
+ * @param doffset_vram Destination vram offset.
+ * @param dinc Destination vram increment/decrement. 
+ * @param sbank_vram Source vram bank.
+ * @param soffset_vram Source vram offset.
+ * @param sinc Source vram increment/decrement.
+ * @param num Amount of bytes to copy.
+ */
 void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned char dinc, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned char sinc, unsigned int num ) {
 
     // Select DATA0
@@ -242,28 +320,31 @@ void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram,
     }
 }
 
-// Copy block of memory (from VRAM to VRAM)
-// Copies the values from the location pointed by src to the location pointed by dest.
-// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - dbank_vram:  64K VRAM bank number to copy to (0/1).
-// - doffset_vram: offset to the location to copy to. Note that the address is a 16 bit value!
-// - sbank_vram:  64K VRAM bank number to copy from (0/1).
-// - sptr_vram: offset to the location to copy from. Note that the address is a 16 bit value!
-// - num: The number of bytes to copy
+
+/**
+ * @brief Copy block of memory from vram to vram.  
+ * Copies num bytes from the source vram bank/offset to the destination vram bank/offset.
+ * 
+ * @param dbank_vram Destination vram bank.
+ * @param doffset_vram Destination vram offset.
+ * @param sbank_vram Source vram bank.
+ * @param soffset_vram Source vram offset.
+ * @param num Amount of bytes to copy.
+ */
 void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned int num ) {
 
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <soffset_vram;
-    *VERA_ADDRX_M = >soffset_vram;
+    *VERA_ADDRX_L = BYTE0(soffset_vram);
+    *VERA_ADDRX_M = BYTE1(soffset_vram);
     *VERA_ADDRX_H = VERA_INC_1 | sbank_vram;
 
     // Select DATA1
     *VERA_CTRL |= VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <doffset_vram;
-    *VERA_ADDRX_M = >doffset_vram;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
     *VERA_ADDRX_H = VERA_INC_1 | dbank_vram;
 
     // Transfer the data
@@ -272,19 +353,23 @@ void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx1
     }
 }
 
-// Copy block of cx16 banked ram (256 banks at A000-BFFF) to vera vram.
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - dbank_vram:  64K VRAM bank number to copy to (0/1).
-// - doffset_vram: pointer to the location to copy to. Note that the address is a 16 bit value!
-// - sptr_bram: pointer in the 0xA000 to 0xBFFF address space. The cx16 bank must be set before this routine call.
-// - num: word of the number of bytes to copy.
-// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks, but the bank is reset after copying.
+
+/**
+ * @brief Copy block of memory from bram to vram.  
+ * Copies num bytes from the source bram bank/pointer to the destination vram bank/offset.
+ * 
+ * @param dbank_vram Destination vram bank between 0 and 1.
+ * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
+ * @param sbank_vram Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255). 
+ * @param sptr_bram Source bram pointer between 0xA000 and 0xC000.
+ * @param num Amount of bytes to copy.
+ */
 void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_bram, cx16_ptr sptr_bram, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <doffset_vram;
-    *VERA_ADDRX_M = >doffset_vram;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
     *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
 
     byte bank = cx16_bram_bank_set(sbank_bram);
@@ -303,23 +388,27 @@ void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx1
     cx16_bram_bank_set(bank);
 }
 
-// Set block of memory in VRAM to a word value .
-// Sets num words  to a value to the memory block pointed to by destination in VRAM.
-// - dbank_vram: Which 64K VRAM bank to put data into (0/1)
-// - doffset_vram: The destination address in VRAM
-// - data: The unsigned int value to initialize the vram.
-// - num: The number of bytes to set.
+
+/**
+ * @brief Set block of memory in vram to a value.  
+ * Sets num bytes to the destination vram bank/offset to the specified data value.
+ * 
+ * @param dbank_vram Destination vram bank between 0 and 1.
+ * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
+ * @param data The data to be set in word value.
+ * @param num Amount of bytes to set.
+ */
 void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned int data, unsigned int num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <doffset_vram;
-    *VERA_ADDRX_M = >doffset_vram;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
     *VERA_ADDRX_H = VERA_INC_1 | dbank_vram;
     // Transfer the data
     for(unsigned int i = 0; i<num; i++) {
-        *VERA_DATA0 = <data;
-        *VERA_DATA0 = >data;
+        *VERA_DATA0 = BYTE0(data);
+        *VERA_DATA0 = BYTE1(data);
     }
 }
 

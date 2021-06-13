@@ -1,0 +1,6 @@
+<map id="dk.camelot64.kickc.passes.Pass2RangeResolving" name="dk.camelot64.kickc.passes.Pass2RangeResolving">
+<area shape="rect" id="node1" title=" " alt="" coords="5,273,191,315"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_ssa_optimization.html" title=" " alt="" coords="5,184,191,225"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_base.html" title=" " alt="" coords="71,95,256,136"/>
+<area shape="rect" id="node4" href="$interfacedk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_step.html" title=" " alt="" coords="5,5,191,47"/>
+</map>

@@ -1,0 +1,41 @@
+digraph "cputc"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="cputc",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="chline",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-lines_8h.html#a8f2a5b6b526f42a90e0e649e80674d31",tooltip=" "];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="cputcxy",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-conio_8c.html#ad60997daac70585fad7eb321f72a10c0",tooltip=" "];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="cputs",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-conio_8c.html#aa07942da126bd9b74f9dfd7c369fb2eb",tooltip=" "];
+  Node4 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="cputsxy",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-conio_8c.html#a79ccafaae06e656009ac3217bb7ff73b",tooltip=" "];
+  Node4 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="printf_number_buffer",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#a1cdde3b555d5a073b441bb4cf1fcd859",tooltip=" "];
+  Node6 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="printf_schar",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#a046f3ef1807508c5a3e4bec3fb005183",tooltip=" "];
+  Node6 -> Node8 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node8 [label="printf_sint",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#a3e7fd4713c68ab67a4e236057f8e9682",tooltip=" "];
+  Node6 -> Node9 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="printf_slong",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#af25e2eb7b70010a47c6987432b47033b",tooltip=" "];
+  Node6 -> Node10 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node10 [label="printf_uchar",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#acae16a38221a30060e30c3dee0dadbb6",tooltip=" "];
+  Node6 -> Node11 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 [label="printf_uint",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#a85523fcf03c1d62100a1659b5089716d",tooltip=" "];
+  Node6 -> Node12 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node12 [label="printf_ulong",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#a08f1b5b681573aae61d0b8c00bfe3d5e",tooltip=" "];
+  Node4 -> Node13 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node13 [label="printf_string",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#aa4eb170d6a8ea589639dfe666518d77b",tooltip=" "];
+  Node1 -> Node14 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node14 [label="cvline",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-lines_8h.html#a046fc44869300e2a0a1b2cb0ce1e90a4",tooltip=" "];
+  Node14 -> Node15 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node15 [label="cvlinexy",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-lines_8h.html#af8db8ccad1c7c140f4b0e4bfa050fddb",tooltip=" "];
+  Node1 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node16 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node16 [label="printf_padding",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$printf_8h.html#af09a0872bc1bb00726d98e82b5fa8f78",tooltip=" "];
+  Node16 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node16 -> Node13 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+}

@@ -1,0 +1,20 @@
+<map id="dk.camelot64.kickc.model.symbols.Variable.getScope" name="dk.camelot64.kickc.model.symbols.Variable.getScope">
+<area shape="rect" id="node1" title=" " alt="" coords="899,435,1129,477"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_live_range_equivalence_classes_finalize.html#a0381eda246f23b3e622f7ae41b9164c8" title=" " alt="" coords="605,5,840,61"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_symbol_pointer.html#a080b2e470af746f513a79a2d70abffb4" title=" " alt="" coords="5,110,256,151"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a80e25dcf46f28635e1e8f89026dee2e1" title=" " alt="" coords="607,137,838,178"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a6e0c6bd81f7c2ee25a37df29d1dd8b20" title=" " alt="" coords="607,435,838,477"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#abf89dc663f1ed8153b11eb9d29efa254" title=" " alt="" coords="310,319,541,361"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_lifting.html#a5beea4eba68ce398fbe0b71e5a8ed1db" title=" " alt="" coords="38,261,223,302"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a7433409b61546f5d0c56dcd0196324ce" title=" " alt="" coords="601,370,845,411"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a5d5c7ba17084e734361cce16ccfe0b2f" title=" " alt="" coords="607,202,838,243"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_early_constant_identification.html#ad8b33c95f6b551ab5c806058d2ded80a" title=" " alt="" coords="609,501,836,557"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_remains.html#a4de094081badf2f88f1f3b7c69230e9d" title=" " alt="" coords="605,581,840,637"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_void_returns.html#ab4cdaac881aede6ed1d88245b7a568b5" title=" " alt="" coords="630,662,815,703"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_identification.html#a59e53712169c2f56f3b573b3b6d1cbd9" title=" " alt="" coords="617,727,829,769"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_eliminate_unused_blocks.html#ae21c54ff83ef2b688cf3a8fe347c6efc" title=" " alt="" coords="609,793,836,834"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_unused_vars.html#a4d233c56af5a7dd0173c68bf66897f5a" title=" " alt="" coords="615,858,830,899"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a561eaa7ecbe3273b4da8f7ecab4d4600" title=" " alt="" coords="595,924,851,980"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#ad8de7d3fc69c64a29463d3713a0dcc84" title=" " alt="" coords="310,142,541,183"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_early_constant_identification.html#ae81fe2cd0fc7e572ce2c4700f3816e8e" title=" " alt="" coords="304,509,547,550"/>
+</map>

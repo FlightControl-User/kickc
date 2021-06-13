@@ -1,0 +1,10 @@
+digraph "vera_layer_get_backcolor"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="vera_layer_get_backcolor",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="clrscr",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-conio_8c.html#a209453284e1e2ed32261e11e00d53760",tooltip=" "];
+}

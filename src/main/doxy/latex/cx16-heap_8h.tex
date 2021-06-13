@@ -1,0 +1,473 @@
+\hypertarget{cx16-heap_8h}{}\doxysection{include/cx16-\/heap.h File Reference}
+\label{cx16-heap_8h}\index{include/cx16-\/heap.h@{include/cx16-\/heap.h}}
+This graph shows which files directly or indirectly include this file\+:
+% FIG 0
+\doxysubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_h_e_a_p___s_e_g_m_e_n_t}{HEAP\+\_\+\+SEGMENT}}
+\item 
+struct \mbox{\hyperlink{struct_h_e_a_p___h_e_a_d_e_r}{HEAP\+\_\+\+HEADER}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a08fad95c4b45944f9de047687cb30c6c}{heap\+\_\+header\+\_\+size}}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a88c09bb6124b4385c4c9c4937ad8411c}{heap\+\_\+header\+\_\+info}}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_aa46b84296a576df7255d445e190f8d27}{heap\+\_\+size}}
+\item 
+typedef byte \mbox{\hyperlink{cx16-heap_8h_a79debd49c9dea1be52eb51c72344dacd}{heap\+\_\+bank}}
+\item 
+typedef unsigned char $\ast$ \mbox{\hyperlink{cx16-heap_8h_a1fb45efeb18336657f3c31fd4576dbaf}{heap\+\_\+ptr}}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a429e810cb6d47aa4975e70e8f31b7bbe}{heap\+\_\+offset}}
+\item 
+typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a1bf3ff1f0336742952f1863dc8694535}{heap\+\_\+word}}
+\item 
+typedef unsigned char \mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}}
+\item 
+typedef struct \mbox{\hyperlink{struct_h_e_a_p___h_e_a_d_e_r}{HEAP\+\_\+\+HEADER}} \mbox{\hyperlink{cx16-heap_8h_a04447791bf638e809b603c624a0da7e3}{heap\+\_\+header}}
+\item 
+typedef struct \mbox{\hyperlink{struct_h_e_a_p___h_e_a_d_e_r}{HEAP\+\_\+\+HEADER}} $\ast$ \mbox{\hyperlink{cx16-heap_8h_aad05c929a76fd71cc129f88ad61b0023}{heap\+\_\+header\+\_\+ptr}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}} \mbox{\hyperlink{cx16-heap_8h_ae980db9cce91543e60b9e07f8a95327a}{heap\+\_\+segment\+\_\+bram}} (\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}} Segment, \mbox{\hyperlink{cx16_8h_a69853b4f5d9d0876b7335f608b69cd54}{cx16\+\_\+vram\+\_\+packed}} Heap\+Floor\+Bram, \mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}} Heap\+Size\+Bram)
+\item 
+\mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}} \mbox{\hyperlink{cx16-heap_8h_a0171e26c4831250097086a0409a62af4}{heap\+\_\+segment\+\_\+vram\+\_\+floor}} (\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}} Segment, \mbox{\hyperlink{cx16_8h_a69853b4f5d9d0876b7335f608b69cd54}{cx16\+\_\+vram\+\_\+packed}} Heap\+Floor\+Vram, \mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}} Heap\+Size\+Vram, \mbox{\hyperlink{cx16_8h_ab1e5403f636dc2300b684b1dba29e4c1}{cx16\+\_\+bram\+\_\+packed}} Header\+Floor\+Bram, \mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}} Header\+Size\+Bram)
+\item 
+\mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}} \mbox{\hyperlink{cx16-heap_8h_ac687f3c62073fd59aa7c4bee1e944602}{heap\+\_\+segment\+\_\+vram\+\_\+ceil}} (\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}} Segment, \mbox{\hyperlink{cx16_8h_a69853b4f5d9d0876b7335f608b69cd54}{cx16\+\_\+vram\+\_\+packed}} Heap\+Ceil\+Vram, \mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}} Heap\+Size\+Vram, \mbox{\hyperlink{cx16_8h_ab1e5403f636dc2300b684b1dba29e4c1}{cx16\+\_\+bram\+\_\+packed}} Header\+Floor\+Bram, \mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}} Header\+Size\+Bram)
+\item 
+\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} \mbox{\hyperlink{cx16-heap_8h_a00b33488bca659988e30062e0264af7a}{heap\+\_\+alloc}} (\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}} Segment, \mbox{\hyperlink{cx16-heap_8h_aa46b84296a576df7255d445e190f8d27}{heap\+\_\+size}} Size)
+\item 
+\mbox{\hyperlink{cx16-heap_8h_a1fb45efeb18336657f3c31fd4576dbaf}{heap\+\_\+ptr}} \mbox{\hyperlink{cx16-heap_8h_a90b8f590de0a80cc643fad5f17e6a719}{heap\+\_\+data\+\_\+ptr}} (\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} handle)
+\item 
+\mbox{\hyperlink{cx16-heap_8h_a79debd49c9dea1be52eb51c72344dacd}{heap\+\_\+bank}} \mbox{\hyperlink{cx16-heap_8h_a0a48f10030633b8fe84b4692d145f9c0}{heap\+\_\+data\+\_\+bank}} (\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} handle)
+\item 
+\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} \mbox{\hyperlink{cx16-heap_8h_a616caae8492296d9cddcc82bfeb170b8}{heap\+\_\+data\+\_\+handle}} (\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} handle)
+\item 
+dword \mbox{\hyperlink{cx16-heap_8h_a6cdfac7a61ee36d9c31b9e7ec94e79a4}{heap\+\_\+segment\+\_\+vram\+\_\+floor\+\_\+ulong}} (struct \mbox{\hyperlink{struct_h_e_a_p___s_e_g_m_e_n_t}{HEAP\+\_\+\+SEGMENT}} $\ast$Segment)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const byte \mbox{\hyperlink{cx16-heap_8h_a3d41ee91e596a0a73411358e3d621a15}{heap\+\_\+type\+\_\+bram}} = 0x00
+\item 
+const byte \mbox{\hyperlink{cx16-heap_8h_a2adee8be8dcd25ee8f1275f8f434ee14}{heap\+\_\+type\+\_\+vram}} = 0x80
+\item 
+const byte \mbox{\hyperlink{cx16-heap_8h_a0ab97484eca5c475b5f827a507af9e65}{heap\+\_\+type\+\_\+mask}} = 0x80
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_aee0c00debb7e73c5857056cd915ddf7c}{heap\+\_\+bram\+\_\+bank\+\_\+min}} = 0
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_a1255a8efe77ed6afa5d1465b0d393a84}{heap\+\_\+bram\+\_\+ptr\+\_\+min}} = 0x\+A000
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_a7dfe935351f7e2abfe4d97a219845903}{heap\+\_\+bram\+\_\+bank\+\_\+max}} = 64
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_a8d651d7f995405259b3f2951e16f74b0}{heap\+\_\+bram\+\_\+ptr\+\_\+max}} = 0x\+C000
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_aa20b045bb88bf0e24bbe9197a2e65e4a}{heap\+\_\+bram\+\_\+ptr\+\_\+mask}} = 0x1\+FFF
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_afb3afce7ad1bd7e452caa1b4c32a7d45}{heap\+\_\+bram\+\_\+ptr\+\_\+base}} = 0x\+A000
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_ad3fc23698f837027f964bfed8a2cc4d2}{heap\+\_\+vram\+\_\+bank\+\_\+min}} = 0
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_aec163596c44934e38adc61f3dbc2b182}{heap\+\_\+vram\+\_\+ptr\+\_\+min}} = 0x0000
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_aaded9dcb9ddec162255330182b6707a8}{heap\+\_\+vram\+\_\+bank\+\_\+max}} = 1
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_aae57b9a7b19465b9cdb4a5379b5ae287}{heap\+\_\+vram\+\_\+ptr\+\_\+max}} = 0x\+F800
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_a8869073dbb515256d4e6bbcf0ab044fc}{heap\+\_\+vram\+\_\+ptr\+\_\+mask}} = 0x\+FFFF
+\item 
+const unsigned int \mbox{\hyperlink{cx16-heap_8h_a92e1bafa07d68aa4126c26e282970733}{heap\+\_\+vram\+\_\+ptr\+\_\+base}} = 0x0000
+\item 
+const byte \mbox{\hyperlink{cx16-heap_8h_ad02a967b6044a27e1f7db99778371493}{heap\+\_\+size\+\_\+mask}} = 0x7F
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\mbox{\Hypertarget{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}\label{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_address@{heap\_address}}
+\index{heap\_address@{heap\_address}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_address}{heap\_address}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}}}
+
+
+
+Definition at line 2 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a79debd49c9dea1be52eb51c72344dacd}\label{cx16-heap_8h_a79debd49c9dea1be52eb51c72344dacd}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bank@{heap\_bank}}
+\index{heap\_bank@{heap\_bank}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bank}{heap\_bank}}
+{\footnotesize\ttfamily typedef byte \mbox{\hyperlink{cx16-heap_8h_a79debd49c9dea1be52eb51c72344dacd}{heap\+\_\+bank}}}
+
+
+
+Definition at line 7 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}\label{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_handle@{heap\_handle}}
+\index{heap\_handle@{heap\_handle}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_handle}{heap\_handle}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}}}
+
+
+
+Definition at line 3 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a04447791bf638e809b603c624a0da7e3}\label{cx16-heap_8h_a04447791bf638e809b603c624a0da7e3}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_header@{heap\_header}}
+\index{heap\_header@{heap\_header}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_header}{heap\_header}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{struct_h_e_a_p___h_e_a_d_e_r}{HEAP\+\_\+\+HEADER}} \mbox{\hyperlink{cx16-heap_8h_a04447791bf638e809b603c624a0da7e3}{heap\+\_\+header}}}
+
+
+
+Definition at line 52 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a88c09bb6124b4385c4c9c4937ad8411c}\label{cx16-heap_8h_a88c09bb6124b4385c4c9c4937ad8411c}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_header\_info@{heap\_header\_info}}
+\index{heap\_header\_info@{heap\_header\_info}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_header\_info}{heap\_header\_info}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a88c09bb6124b4385c4c9c4937ad8411c}{heap\+\_\+header\+\_\+info}}}
+
+
+
+Definition at line 5 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aad05c929a76fd71cc129f88ad61b0023}\label{cx16-heap_8h_aad05c929a76fd71cc129f88ad61b0023}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_header\_ptr@{heap\_header\_ptr}}
+\index{heap\_header\_ptr@{heap\_header\_ptr}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_header\_ptr}{heap\_header\_ptr}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{struct_h_e_a_p___h_e_a_d_e_r}{HEAP\+\_\+\+HEADER}}$\ast$ \mbox{\hyperlink{cx16-heap_8h_aad05c929a76fd71cc129f88ad61b0023}{heap\+\_\+header\+\_\+ptr}}}
+
+
+
+Definition at line 68 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a08fad95c4b45944f9de047687cb30c6c}\label{cx16-heap_8h_a08fad95c4b45944f9de047687cb30c6c}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_header\_size@{heap\_header\_size}}
+\index{heap\_header\_size@{heap\_header\_size}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_header\_size}{heap\_header\_size}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a08fad95c4b45944f9de047687cb30c6c}{heap\+\_\+header\+\_\+size}}}
+
+
+
+Definition at line 4 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a429e810cb6d47aa4975e70e8f31b7bbe}\label{cx16-heap_8h_a429e810cb6d47aa4975e70e8f31b7bbe}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_offset@{heap\_offset}}
+\index{heap\_offset@{heap\_offset}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_offset}{heap\_offset}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a429e810cb6d47aa4975e70e8f31b7bbe}{heap\+\_\+offset}}}
+
+
+
+Definition at line 9 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a1fb45efeb18336657f3c31fd4576dbaf}\label{cx16-heap_8h_a1fb45efeb18336657f3c31fd4576dbaf}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_ptr@{heap\_ptr}}
+\index{heap\_ptr@{heap\_ptr}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_ptr}{heap\_ptr}}
+{\footnotesize\ttfamily typedef unsigned char$\ast$ \mbox{\hyperlink{cx16-heap_8h_a1fb45efeb18336657f3c31fd4576dbaf}{heap\+\_\+ptr}}}
+
+
+
+Definition at line 8 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}\label{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_segment@{heap\_segment}}
+\index{heap\_segment@{heap\_segment}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_segment}{heap\_segment}}
+{\footnotesize\ttfamily typedef unsigned char \mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}}}
+
+
+
+Definition at line 52 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aa46b84296a576df7255d445e190f8d27}\label{cx16-heap_8h_aa46b84296a576df7255d445e190f8d27}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_size@{heap\_size}}
+\index{heap\_size@{heap\_size}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_size}{heap\_size}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_aa46b84296a576df7255d445e190f8d27}{heap\+\_\+size}}}
+
+
+
+Definition at line 6 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a1bf3ff1f0336742952f1863dc8694535}\label{cx16-heap_8h_a1bf3ff1f0336742952f1863dc8694535}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_word@{heap\_word}}
+\index{heap\_word@{heap\_word}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_word}{heap\_word}}
+{\footnotesize\ttfamily typedef unsigned int \mbox{\hyperlink{cx16-heap_8h_a1bf3ff1f0336742952f1863dc8694535}{heap\+\_\+word}}}
+
+
+
+Definition at line 10 of file cx16-\/heap.\+h.
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{cx16-heap_8h_a00b33488bca659988e30062e0264af7a}\label{cx16-heap_8h_a00b33488bca659988e30062e0264af7a}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_alloc@{heap\_alloc}}
+\index{heap\_alloc@{heap\_alloc}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_alloc()}{heap\_alloc()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} heap\+\_\+alloc (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}}}]{Segment,  }\item[{\mbox{\hyperlink{cx16-heap_8h_aa46b84296a576df7255d445e190f8d27}{heap\+\_\+size}}}]{Size }\end{DoxyParamCaption})}
+
+Allocates a header of memory of (at least) {\ttfamily size} bytes. 
+
+Definition at line 531 of file cx16-\/heap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{cx16-heap_8h_a0a48f10030633b8fe84b4692d145f9c0}\label{cx16-heap_8h_a0a48f10030633b8fe84b4692d145f9c0}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_data\_bank@{heap\_data\_bank}}
+\index{heap\_data\_bank@{heap\_data\_bank}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_data\_bank()}{heap\_data\_bank()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_a79debd49c9dea1be52eb51c72344dacd}{heap\+\_\+bank}} heap\+\_\+data\+\_\+bank (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}}}]{handle }\end{DoxyParamCaption})}
+
+Get data header pointer and bank or prepare vera registers. 
+
+Definition at line 49 of file cx16-\/heap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{cx16-heap_8h_a616caae8492296d9cddcc82bfeb170b8}\label{cx16-heap_8h_a616caae8492296d9cddcc82bfeb170b8}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_data\_handle@{heap\_data\_handle}}
+\index{heap\_data\_handle@{heap\_data\_handle}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_data\_handle()}{heap\_data\_handle()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}} heap\+\_\+data\+\_\+handle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}}}]{handle }\end{DoxyParamCaption})}
+
+Get data handle. 
+
+Definition at line 38 of file cx16-\/heap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{cx16-heap_8h_a90b8f590de0a80cc643fad5f17e6a719}\label{cx16-heap_8h_a90b8f590de0a80cc643fad5f17e6a719}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_data\_ptr@{heap\_data\_ptr}}
+\index{heap\_data\_ptr@{heap\_data\_ptr}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_data\_ptr()}{heap\_data\_ptr()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_a1fb45efeb18336657f3c31fd4576dbaf}{heap\+\_\+ptr}} heap\+\_\+data\+\_\+ptr (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a3c556a4011556bf68e2d3a37fe050e37}{heap\+\_\+handle}}}]{handle }\end{DoxyParamCaption})}
+
+Get data header pointer and bank or prepare vera registers. 
+
+Definition at line 70 of file cx16-\/heap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 4
+Here is the caller graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{cx16-heap_8h_ae980db9cce91543e60b9e07f8a95327a}\label{cx16-heap_8h_ae980db9cce91543e60b9e07f8a95327a}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_segment\_bram@{heap\_segment\_bram}}
+\index{heap\_segment\_bram@{heap\_segment\_bram}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_segment\_bram()}{heap\_segment\_bram()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}} heap\+\_\+segment\+\_\+bram (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}}}]{Segment,  }\item[{\mbox{\hyperlink{cx16_8h_a69853b4f5d9d0876b7335f608b69cd54}{cx16\+\_\+vram\+\_\+packed}}}]{Heap\+Floor\+Bram,  }\item[{\mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}}}]{Heap\+Size\+Bram }\end{DoxyParamCaption})}
+
+defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory. 
+
+Definition at line 439 of file cx16-\/heap.\+c.
+
+\mbox{\Hypertarget{cx16-heap_8h_ac687f3c62073fd59aa7c4bee1e944602}\label{cx16-heap_8h_ac687f3c62073fd59aa7c4bee1e944602}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_segment\_vram\_ceil@{heap\_segment\_vram\_ceil}}
+\index{heap\_segment\_vram\_ceil@{heap\_segment\_vram\_ceil}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_segment\_vram\_ceil()}{heap\_segment\_vram\_ceil()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}} heap\+\_\+segment\+\_\+vram\+\_\+ceil (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}}}]{Segment,  }\item[{\mbox{\hyperlink{cx16_8h_a69853b4f5d9d0876b7335f608b69cd54}{cx16\+\_\+vram\+\_\+packed}}}]{Heap\+Ceil\+Vram,  }\item[{\mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}}}]{Heap\+Size\+Vram,  }\item[{\mbox{\hyperlink{cx16_8h_ab1e5403f636dc2300b684b1dba29e4c1}{cx16\+\_\+bram\+\_\+packed}}}]{Header\+Floor\+Bram,  }\item[{\mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}}}]{Header\+Size\+Bram }\end{DoxyParamCaption})}
+
+defines a heap segment in cx16 vera vram banked memory starting from the ceiling address, returning the floor address. 
+
+Definition at line 471 of file cx16-\/heap.\+c.
+
+\mbox{\Hypertarget{cx16-heap_8h_a0171e26c4831250097086a0409a62af4}\label{cx16-heap_8h_a0171e26c4831250097086a0409a62af4}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_segment\_vram\_floor@{heap\_segment\_vram\_floor}}
+\index{heap\_segment\_vram\_floor@{heap\_segment\_vram\_floor}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_segment\_vram\_floor()}{heap\_segment\_vram\_floor()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{cx16-heap_8h_adf788b6b721333705c60aa63657c6bbe}{heap\+\_\+address}} heap\+\_\+segment\+\_\+vram\+\_\+floor (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{cx16-heap_8h_a86c575d293c21b3cb40c4e95ea3eb85a}{heap\+\_\+segment}}}]{Segment,  }\item[{\mbox{\hyperlink{cx16_8h_a69853b4f5d9d0876b7335f608b69cd54}{cx16\+\_\+vram\+\_\+packed}}}]{Heap\+Floor\+Vram,  }\item[{\mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}}}]{Heap\+Size\+Vram,  }\item[{\mbox{\hyperlink{cx16_8h_ab1e5403f636dc2300b684b1dba29e4c1}{cx16\+\_\+bram\+\_\+packed}}}]{Header\+Floor\+Bram,  }\item[{\mbox{\hyperlink{cx16_8h_a4d1a2bd4aa36b6d672cab622992eb8a6}{cx16\+\_\+size\+\_\+packed}}}]{Header\+Size\+Bram }\end{DoxyParamCaption})}
+
+defines a heap segment in cx16 vera vram banked memory starting from the floor address, returning the ceiling address. 
+
+Definition at line 501 of file cx16-\/heap.\+c.
+
+\mbox{\Hypertarget{cx16-heap_8h_a6cdfac7a61ee36d9c31b9e7ec94e79a4}\label{cx16-heap_8h_a6cdfac7a61ee36d9c31b9e7ec94e79a4}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_segment\_vram\_floor\_ulong@{heap\_segment\_vram\_floor\_ulong}}
+\index{heap\_segment\_vram\_floor\_ulong@{heap\_segment\_vram\_floor\_ulong}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_segment\_vram\_floor\_ulong()}{heap\_segment\_vram\_floor\_ulong()}}
+{\footnotesize\ttfamily dword heap\+\_\+segment\+\_\+vram\+\_\+floor\+\_\+ulong (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{struct_h_e_a_p___s_e_g_m_e_n_t}{HEAP\+\_\+\+SEGMENT}} $\ast$}]{Segment }\end{DoxyParamCaption})}
+
+Get vram floor unsigned long defined for a segment. 
+
+Definition at line 14 of file cx16-\/heap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 6
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{cx16-heap_8h_a7dfe935351f7e2abfe4d97a219845903}\label{cx16-heap_8h_a7dfe935351f7e2abfe4d97a219845903}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bram\_bank\_max@{heap\_bram\_bank\_max}}
+\index{heap\_bram\_bank\_max@{heap\_bram\_bank\_max}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bram\_bank\_max}{heap\_bram\_bank\_max}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+bram\+\_\+bank\+\_\+max = 64}
+
+
+
+Definition at line 18 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aee0c00debb7e73c5857056cd915ddf7c}\label{cx16-heap_8h_aee0c00debb7e73c5857056cd915ddf7c}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bram\_bank\_min@{heap\_bram\_bank\_min}}
+\index{heap\_bram\_bank\_min@{heap\_bram\_bank\_min}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bram\_bank\_min}{heap\_bram\_bank\_min}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+bram\+\_\+bank\+\_\+min = 0}
+
+
+
+Definition at line 16 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_afb3afce7ad1bd7e452caa1b4c32a7d45}\label{cx16-heap_8h_afb3afce7ad1bd7e452caa1b4c32a7d45}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bram\_ptr\_base@{heap\_bram\_ptr\_base}}
+\index{heap\_bram\_ptr\_base@{heap\_bram\_ptr\_base}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bram\_ptr\_base}{heap\_bram\_ptr\_base}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+bram\+\_\+ptr\+\_\+base = 0x\+A000}
+
+
+
+Definition at line 21 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aa20b045bb88bf0e24bbe9197a2e65e4a}\label{cx16-heap_8h_aa20b045bb88bf0e24bbe9197a2e65e4a}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bram\_ptr\_mask@{heap\_bram\_ptr\_mask}}
+\index{heap\_bram\_ptr\_mask@{heap\_bram\_ptr\_mask}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bram\_ptr\_mask}{heap\_bram\_ptr\_mask}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+bram\+\_\+ptr\+\_\+mask = 0x1\+FFF}
+
+
+
+Definition at line 20 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a8d651d7f995405259b3f2951e16f74b0}\label{cx16-heap_8h_a8d651d7f995405259b3f2951e16f74b0}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bram\_ptr\_max@{heap\_bram\_ptr\_max}}
+\index{heap\_bram\_ptr\_max@{heap\_bram\_ptr\_max}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bram\_ptr\_max}{heap\_bram\_ptr\_max}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+bram\+\_\+ptr\+\_\+max = 0x\+C000}
+
+
+
+Definition at line 19 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a1255a8efe77ed6afa5d1465b0d393a84}\label{cx16-heap_8h_a1255a8efe77ed6afa5d1465b0d393a84}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_bram\_ptr\_min@{heap\_bram\_ptr\_min}}
+\index{heap\_bram\_ptr\_min@{heap\_bram\_ptr\_min}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_bram\_ptr\_min}{heap\_bram\_ptr\_min}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+bram\+\_\+ptr\+\_\+min = 0x\+A000}
+
+
+
+Definition at line 17 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_ad02a967b6044a27e1f7db99778371493}\label{cx16-heap_8h_ad02a967b6044a27e1f7db99778371493}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_size\_mask@{heap\_size\_mask}}
+\index{heap\_size\_mask@{heap\_size\_mask}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_size\_mask}{heap\_size\_mask}}
+{\footnotesize\ttfamily const byte heap\+\_\+size\+\_\+mask = 0x7F}
+
+
+
+Definition at line 31 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a3d41ee91e596a0a73411358e3d621a15}\label{cx16-heap_8h_a3d41ee91e596a0a73411358e3d621a15}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_type\_bram@{heap\_type\_bram}}
+\index{heap\_type\_bram@{heap\_type\_bram}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_type\_bram}{heap\_type\_bram}}
+{\footnotesize\ttfamily const byte heap\+\_\+type\+\_\+bram = 0x00}
+
+
+
+Definition at line 12 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a0ab97484eca5c475b5f827a507af9e65}\label{cx16-heap_8h_a0ab97484eca5c475b5f827a507af9e65}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_type\_mask@{heap\_type\_mask}}
+\index{heap\_type\_mask@{heap\_type\_mask}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_type\_mask}{heap\_type\_mask}}
+{\footnotesize\ttfamily const byte heap\+\_\+type\+\_\+mask = 0x80}
+
+
+
+Definition at line 14 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a2adee8be8dcd25ee8f1275f8f434ee14}\label{cx16-heap_8h_a2adee8be8dcd25ee8f1275f8f434ee14}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_type\_vram@{heap\_type\_vram}}
+\index{heap\_type\_vram@{heap\_type\_vram}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_type\_vram}{heap\_type\_vram}}
+{\footnotesize\ttfamily const byte heap\+\_\+type\+\_\+vram = 0x80}
+
+
+
+Definition at line 13 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aaded9dcb9ddec162255330182b6707a8}\label{cx16-heap_8h_aaded9dcb9ddec162255330182b6707a8}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_vram\_bank\_max@{heap\_vram\_bank\_max}}
+\index{heap\_vram\_bank\_max@{heap\_vram\_bank\_max}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_vram\_bank\_max}{heap\_vram\_bank\_max}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+vram\+\_\+bank\+\_\+max = 1}
+
+
+
+Definition at line 25 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_ad3fc23698f837027f964bfed8a2cc4d2}\label{cx16-heap_8h_ad3fc23698f837027f964bfed8a2cc4d2}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_vram\_bank\_min@{heap\_vram\_bank\_min}}
+\index{heap\_vram\_bank\_min@{heap\_vram\_bank\_min}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_vram\_bank\_min}{heap\_vram\_bank\_min}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+vram\+\_\+bank\+\_\+min = 0}
+
+
+
+Definition at line 23 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a92e1bafa07d68aa4126c26e282970733}\label{cx16-heap_8h_a92e1bafa07d68aa4126c26e282970733}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_vram\_ptr\_base@{heap\_vram\_ptr\_base}}
+\index{heap\_vram\_ptr\_base@{heap\_vram\_ptr\_base}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_vram\_ptr\_base}{heap\_vram\_ptr\_base}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+vram\+\_\+ptr\+\_\+base = 0x0000}
+
+
+
+Definition at line 28 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_a8869073dbb515256d4e6bbcf0ab044fc}\label{cx16-heap_8h_a8869073dbb515256d4e6bbcf0ab044fc}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_vram\_ptr\_mask@{heap\_vram\_ptr\_mask}}
+\index{heap\_vram\_ptr\_mask@{heap\_vram\_ptr\_mask}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_vram\_ptr\_mask}{heap\_vram\_ptr\_mask}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+vram\+\_\+ptr\+\_\+mask = 0x\+FFFF}
+
+
+
+Definition at line 27 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aae57b9a7b19465b9cdb4a5379b5ae287}\label{cx16-heap_8h_aae57b9a7b19465b9cdb4a5379b5ae287}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_vram\_ptr\_max@{heap\_vram\_ptr\_max}}
+\index{heap\_vram\_ptr\_max@{heap\_vram\_ptr\_max}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_vram\_ptr\_max}{heap\_vram\_ptr\_max}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+vram\+\_\+ptr\+\_\+max = 0x\+F800}
+
+
+
+Definition at line 26 of file cx16-\/heap.\+h.
+
+\mbox{\Hypertarget{cx16-heap_8h_aec163596c44934e38adc61f3dbc2b182}\label{cx16-heap_8h_aec163596c44934e38adc61f3dbc2b182}} 
+\index{cx16-\/heap.h@{cx16-\/heap.h}!heap\_vram\_ptr\_min@{heap\_vram\_ptr\_min}}
+\index{heap\_vram\_ptr\_min@{heap\_vram\_ptr\_min}!cx16-\/heap.h@{cx16-\/heap.h}}
+\doxysubsubsection{\texorpdfstring{heap\_vram\_ptr\_min}{heap\_vram\_ptr\_min}}
+{\footnotesize\ttfamily const unsigned int heap\+\_\+vram\+\_\+ptr\+\_\+min = 0x0000}
+
+
+
+Definition at line 24 of file cx16-\/heap.\+h.
+

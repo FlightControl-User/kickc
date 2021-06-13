@@ -1,0 +1,135 @@
+\hypertarget{conio-vic20_8c}{}\doxysection{lib/conio-\/vic20.c File Reference}
+\label{conio-vic20_8c}\index{lib/conio-\/vic20.c@{lib/conio-\/vic20.c}}
+{\ttfamily \#include $<$conio.\+h$>$}\newline
+{\ttfamily \#include $<$vic20.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}conio-\/cbm-\/shared.\+c\char`\"{}}\newline
+Include dependency graph for conio-\/vic20.c\+:
+% FIG 0
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{conio-vic20_8c_a8c6f5e558106b215fd2fb8498557b9d4}{CONIO\+\_\+\+WIDTH}}~22
+\item 
+\#define \mbox{\hyperlink{conio-vic20_8c_a554dcce71077d9c148183b2eb6e9fe9d}{CONIO\+\_\+\+HEIGHT}}~23
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{conio-vic20_8c_ad9e0d939c9ac3b7f036cdc64044f811c}{conio\+\_\+vic20\+\_\+init}} ()
+\item 
+unsigned char \mbox{\hyperlink{conio-vic20_8c_a355e3b9dd6d02551dc4528e228ce5a6f}{kbhit}} (void)
+\item 
+unsigned char \mbox{\hyperlink{conio-vic20_8c_a9024259a494ae0917c262d781fac552c}{bgcolor}} (unsigned char color)
+\item 
+unsigned char \mbox{\hyperlink{conio-vic20_8c_abe3ffc9b505cf0f0bdf8a47bfe5cfa58}{bordercolor}} (unsigned char color)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+char $\ast$const \mbox{\hyperlink{conio-vic20_8c_a1171eb3503a442800db01740f567d5b3}{CONIO\+\_\+\+SCREEN\+\_\+\+TEXT}} = \mbox{\hyperlink{vic20_8h_a1182c0f2d6e1f1336991ca863b68638f}{DEFAULT\+\_\+\+SCREEN}}
+\item 
+char $\ast$const \mbox{\hyperlink{conio-vic20_8c_a61bebb02d724ecb02dd0a10dd73d484e}{CONIO\+\_\+\+SCREEN\+\_\+\+COLORS}} = \mbox{\hyperlink{vic20_8h_a11d951f34cd9626a550f534d473aea02}{DEFAULT\+\_\+\+COLORRAM}}
+\item 
+const char \mbox{\hyperlink{conio-vic20_8c_aa7176d1db36d03e6465585b52119293a}{CONIO\+\_\+\+TEXTCOLOR\+\_\+\+DEFAULT}} = \mbox{\hyperlink{vic20_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{conio-vic20_8c_a554dcce71077d9c148183b2eb6e9fe9d}\label{conio-vic20_8c_a554dcce71077d9c148183b2eb6e9fe9d}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!CONIO\_HEIGHT@{CONIO\_HEIGHT}}
+\index{CONIO\_HEIGHT@{CONIO\_HEIGHT}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_HEIGHT}{CONIO\_HEIGHT}}
+{\footnotesize\ttfamily \#define CONIO\+\_\+\+HEIGHT~23}
+
+
+
+Definition at line 8 of file conio-\/vic20.\+c.
+
+\mbox{\Hypertarget{conio-vic20_8c_a8c6f5e558106b215fd2fb8498557b9d4}\label{conio-vic20_8c_a8c6f5e558106b215fd2fb8498557b9d4}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!CONIO\_WIDTH@{CONIO\_WIDTH}}
+\index{CONIO\_WIDTH@{CONIO\_WIDTH}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_WIDTH}{CONIO\_WIDTH}}
+{\footnotesize\ttfamily \#define CONIO\+\_\+\+WIDTH~22}
+
+
+
+Definition at line 6 of file conio-\/vic20.\+c.
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{conio-vic20_8c_a9024259a494ae0917c262d781fac552c}\label{conio-vic20_8c_a9024259a494ae0917c262d781fac552c}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!bgcolor@{bgcolor}}
+\index{bgcolor@{bgcolor}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{bgcolor()}{bgcolor()}}
+{\footnotesize\ttfamily unsigned char bgcolor (\begin{DoxyParamCaption}\item[{unsigned char}]{color }\end{DoxyParamCaption})}
+
+
+
+Definition at line 40 of file conio-\/vic20.\+c.
+
+\mbox{\Hypertarget{conio-vic20_8c_abe3ffc9b505cf0f0bdf8a47bfe5cfa58}\label{conio-vic20_8c_abe3ffc9b505cf0f0bdf8a47bfe5cfa58}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!bordercolor@{bordercolor}}
+\index{bordercolor@{bordercolor}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{bordercolor()}{bordercolor()}}
+{\footnotesize\ttfamily unsigned char bordercolor (\begin{DoxyParamCaption}\item[{unsigned char}]{color }\end{DoxyParamCaption})}
+
+
+
+Definition at line 47 of file conio-\/vic20.\+c.
+
+\mbox{\Hypertarget{conio-vic20_8c_ad9e0d939c9ac3b7f036cdc64044f811c}\label{conio-vic20_8c_ad9e0d939c9ac3b7f036cdc64044f811c}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!conio\_vic20\_init@{conio\_vic20\_init}}
+\index{conio\_vic20\_init@{conio\_vic20\_init}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{conio\_vic20\_init()}{conio\_vic20\_init()}}
+{\footnotesize\ttfamily void conio\+\_\+vic20\+\_\+init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 23 of file conio-\/vic20.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{conio-vic20_8c_a355e3b9dd6d02551dc4528e228ce5a6f}\label{conio-vic20_8c_a355e3b9dd6d02551dc4528e228ce5a6f}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!kbhit@{kbhit}}
+\index{kbhit@{kbhit}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{kbhit()}{kbhit()}}
+{\footnotesize\ttfamily unsigned char kbhit (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 32 of file conio-\/vic20.\+c.
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{conio-vic20_8c_a61bebb02d724ecb02dd0a10dd73d484e}\label{conio-vic20_8c_a61bebb02d724ecb02dd0a10dd73d484e}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!CONIO\_SCREEN\_COLORS@{CONIO\_SCREEN\_COLORS}}
+\index{CONIO\_SCREEN\_COLORS@{CONIO\_SCREEN\_COLORS}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_SCREEN\_COLORS}{CONIO\_SCREEN\_COLORS}}
+{\footnotesize\ttfamily char$\ast$ const CONIO\+\_\+\+SCREEN\+\_\+\+COLORS = \mbox{\hyperlink{vic20_8h_a11d951f34cd9626a550f534d473aea02}{DEFAULT\+\_\+\+COLORRAM}}}
+
+
+
+Definition at line 12 of file conio-\/vic20.\+c.
+
+\mbox{\Hypertarget{conio-vic20_8c_a1171eb3503a442800db01740f567d5b3}\label{conio-vic20_8c_a1171eb3503a442800db01740f567d5b3}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!CONIO\_SCREEN\_TEXT@{CONIO\_SCREEN\_TEXT}}
+\index{CONIO\_SCREEN\_TEXT@{CONIO\_SCREEN\_TEXT}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_SCREEN\_TEXT}{CONIO\_SCREEN\_TEXT}}
+{\footnotesize\ttfamily char$\ast$ const CONIO\+\_\+\+SCREEN\+\_\+\+TEXT = \mbox{\hyperlink{vic20_8h_a1182c0f2d6e1f1336991ca863b68638f}{DEFAULT\+\_\+\+SCREEN}}}
+
+
+
+Definition at line 10 of file conio-\/vic20.\+c.
+
+\mbox{\Hypertarget{conio-vic20_8c_aa7176d1db36d03e6465585b52119293a}\label{conio-vic20_8c_aa7176d1db36d03e6465585b52119293a}} 
+\index{conio-\/vic20.c@{conio-\/vic20.c}!CONIO\_TEXTCOLOR\_DEFAULT@{CONIO\_TEXTCOLOR\_DEFAULT}}
+\index{CONIO\_TEXTCOLOR\_DEFAULT@{CONIO\_TEXTCOLOR\_DEFAULT}!conio-\/vic20.c@{conio-\/vic20.c}}
+\doxysubsubsection{\texorpdfstring{CONIO\_TEXTCOLOR\_DEFAULT}{CONIO\_TEXTCOLOR\_DEFAULT}}
+{\footnotesize\ttfamily const char CONIO\+\_\+\+TEXTCOLOR\+\_\+\+DEFAULT = \mbox{\hyperlink{vic20_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}}}
+
+
+
+Definition at line 14 of file conio-\/vic20.\+c.
+

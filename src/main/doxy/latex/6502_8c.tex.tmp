@@ -1,0 +1,46 @@
+\hypertarget{6502_8c}{}\doxysection{lib/6502.c File Reference}
+\label{6502_8c}\index{lib/6502.c@{lib/6502.c}}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{6502_8c_af055224f182307b22de270908bdfda18}{SEI}} ()
+\item 
+void \mbox{\hyperlink{6502_8c_a44d1fb770b7cce1d861e1ebd52e7b752}{CLI}} ()
+\item 
+void \mbox{\hyperlink{6502_8c_ad1ba448adfc9fdd9c33a7b7dc4bc99be}{BREAK}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{6502_8c_ad1ba448adfc9fdd9c33a7b7dc4bc99be}\label{6502_8c_ad1ba448adfc9fdd9c33a7b7dc4bc99be}} 
+\index{6502.c@{6502.c}!BREAK@{BREAK}}
+\index{BREAK@{BREAK}!6502.c@{6502.c}}
+\doxysubsubsection{\texorpdfstring{BREAK()}{BREAK()}}
+{\footnotesize\ttfamily void BREAK (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 19 of file 6502.\+c.
+
+\mbox{\Hypertarget{6502_8c_a44d1fb770b7cce1d861e1ebd52e7b752}\label{6502_8c_a44d1fb770b7cce1d861e1ebd52e7b752}} 
+\index{6502.c@{6502.c}!CLI@{CLI}}
+\index{CLI@{CLI}!6502.c@{6502.c}}
+\doxysubsubsection{\texorpdfstring{CLI()}{CLI()}}
+{\footnotesize\ttfamily void CLI (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 12 of file 6502.\+c.
+
+\mbox{\Hypertarget{6502_8c_af055224f182307b22de270908bdfda18}\label{6502_8c_af055224f182307b22de270908bdfda18}} 
+\index{6502.c@{6502.c}!SEI@{SEI}}
+\index{SEI@{SEI}!6502.c@{6502.c}}
+\doxysubsubsection{\texorpdfstring{SEI()}{SEI()}}
+{\footnotesize\ttfamily void SEI (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 6 of file 6502.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 0

@@ -1,0 +1,92 @@
+.TH "lib/cx16-kernal.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/cx16-kernal.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <kernal\&.h>\fP
+.br
+\fC#include <string\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBcbm_k_setlfs\fP (char channel, char device, char secondary)"
+.br
+.ti -1c
+.RI "void \fBcbm_k_setnam\fP (char *filename)"
+.br
+.ti -1c
+.RI "char \fBcbm_k_open\fP ()"
+.br
+.ti -1c
+.RI "char \fBcbm_k_close\fP (char channel)"
+.br
+.ti -1c
+.RI "char \fBcbm_k_chkin\fP (char channel)"
+.br
+.ti -1c
+.RI "void \fBcbm_k_clrchn\fP ()"
+.br
+.ti -1c
+.RI "char \fBcbm_k_chrin\fP ()"
+.br
+.ti -1c
+.RI "char \fBcbm_k_readst\fP ()"
+.br
+.ti -1c
+.RI "char \fBcbm_k_load\fP (char *address, char verify)"
+.br
+.ti -1c
+.RI "char \fBgetin\fP ()"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "char cbm_k_chkin (char channel)"
+
+.PP
+Definition at line 218 of file cx16\-kernal\&.c\&.
+.SS "char cbm_k_chrin ()"
+
+.PP
+Definition at line 307 of file cx16\-kernal\&.c\&.
+.SS "char cbm_k_close (char channel)"
+
+.PP
+Definition at line 167 of file cx16\-kernal\&.c\&.
+.SS "void cbm_k_clrchn ()"
+
+.PP
+Definition at line 260 of file cx16\-kernal\&.c\&.
+.SS "char cbm_k_load (char * address, char verify)"
+
+.PP
+Definition at line 442 of file cx16\-kernal\&.c\&.
+.SS "char cbm_k_open (void)"
+
+.PP
+Definition at line 132 of file cx16\-kernal\&.c\&.
+.SS "char cbm_k_readst (void)"
+
+.PP
+Definition at line 367 of file cx16\-kernal\&.c\&.
+.SS "void cbm_k_setlfs (char channel, char device, char secondary)"
+
+.PP
+Definition at line 55 of file cx16\-kernal\&.c\&.
+.SS "void cbm_k_setnam (char * filename)"
+
+.PP
+Definition at line 98 of file cx16\-kernal\&.c\&.
+.SS "char getin ()"
+
+.PP
+Definition at line 463 of file cx16\-kernal\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

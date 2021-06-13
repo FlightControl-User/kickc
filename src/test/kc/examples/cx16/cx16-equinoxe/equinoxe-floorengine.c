@@ -312,21 +312,21 @@ void main() {
     const word VRAM_FLOOR_TILE_SIZE = TILE_FLOOR_COUNT*32*32/2;
     
     // Allocate the segment for the floor map in vram.
-    cx16_vram_address vram_floor_map = heap_segment_vram_floor(
+    cx16_vram_packed vram_floor_map = heap_segment_vram_floor(
         HEAP_SEGMENT_VRAM_FLOOR_MAP, 
-        cx16_vram_pack_address(1, 0x0000), 
+        cx16_vram_pack(1, 0x0000), 
         cx16_size_pack(0x2000), 
-        cx16_bram_pack_address(1, (heap_ptr)0xA400), 
+        cx16_bram_pack(1, (heap_ptr)0xA400), 
         0
         );
 
     //heap_segment segment_vram_floor_map = heap_segment_vram(HEAP_SEGMENT_VRAM_FLOOR_MAP, 1, 0x2000, 1, 0x0000, 1, 0xA400, 0);
 
-    cx16_vram_address vram_floor_tile = heap_segment_vram_floor(
+    cx16_vram_packed vram_floor_tile = heap_segment_vram_floor(
         HEAP_SEGMENT_VRAM_FLOOR_TILE, 
-        cx16_vram_pack_address(1, (cx16_offset)0x2000), 
+        cx16_vram_pack(1, (cx16_offset)0x2000), 
         cx16_size_pack(0x8000), 
-        cx16_bram_pack_address(1, (cx16_ptr)0xA400), 
+        cx16_bram_pack(1, (cx16_ptr)0xA400), 
         0x100
         );
 
@@ -337,7 +337,7 @@ void main() {
     // Initialize the bram heap for tile loading.
     heap_address bram_floor_tile = heap_segment_bram(
         HEAP_SEGMENT_BRAM_TILES,
-        cx16_bram_pack_address(33,(cx16_ptr)0xA000),
+        cx16_bram_pack(33,(cx16_ptr)0xA000),
         cx16_size_pack(0x2000*8)
         );
 

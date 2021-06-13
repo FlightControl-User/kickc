@@ -1,0 +1,307 @@
+\hypertarget{cx16-bitmap_8c}{}\doxysection{lib/cx16-\/bitmap.c File Reference}
+\label{cx16-bitmap_8c}\index{lib/cx16-\/bitmap.c@{lib/cx16-\/bitmap.c}}
+{\ttfamily \#include $<$cx16-\/bitmap.\+h$>$}\newline
+{\ttfamily \#include $<$cx16-\/veralib.\+h$>$}\newline
+{\ttfamily \#include $<$multiply.\+h$>$}\newline
+Include dependency graph for cx16-\/bitmap.c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_adfdf6ab22f9b59413acb1878a81bd4b5}{bitmap\+\_\+init}} (byte layer, dword address)
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_a8f458383d871a98b3aff19845329109a}{bitmap\+\_\+clear}} ()
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_a6f17392a3381d985727e950216afe6d6}{bitmap\+\_\+plot}} (word x, word y, byte c)
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_aa387af8c07fd3343f63d86baee1c9d0e}{bitmap\+\_\+line}} (word x0, word x1, word y0, word y1, byte c)
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_ad1954268c83726f7a6707a8097a3c912}{bitmap\+\_\+line\+\_\+xdyi}} (word x, word y, word x1, word xd, word yd, byte c)
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_ae993f40ef3f75c04022667dea8a7e222}{bitmap\+\_\+line\+\_\+xdyd}} (word x, word y, word x1, word xd, word yd, byte c)
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_ace98537e657f5247be44d0a10d38714a}{bitmap\+\_\+line\+\_\+ydxi}} (word y, word x, word y1, word yd, word xd, byte c)
+\item 
+void \mbox{\hyperlink{cx16-bitmap_8c_a5ee2094669e7abad2a41ab71701514b7}{bitmap\+\_\+line\+\_\+ydxd}} (word y, word x, word y1, word yd, word xd, byte c)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const word \mbox{\hyperlink{cx16-bitmap_8c_a9246e62ab350174f9c25f76d435ee8c3}{\+\_\+\+\_\+bitmap\+\_\+plot\+\_\+x}} \mbox{[}640\mbox{]}
+\item 
+const dword \mbox{\hyperlink{cx16-bitmap_8c_a86b0f567846dc6d3e331e60862bd104f}{\+\_\+\+\_\+bitmap\+\_\+plot\+\_\+y}} \mbox{[}480\mbox{]}
+\item 
+const byte \mbox{\hyperlink{cx16-bitmap_8c_afed28d539ec8e1e2ef27b1d74ae8ad42}{\+\_\+\+\_\+bitmap\+\_\+plot\+\_\+bitmask}} \mbox{[}640\mbox{]}
+\item 
+const byte \mbox{\hyperlink{cx16-bitmap_8c_ab8bb7d96c0068e108d2ec5583e207c59}{\+\_\+\+\_\+bitmap\+\_\+plot\+\_\+bitshift}} \mbox{[}640\mbox{]}
+\item 
+\+\_\+\+\_\+ma dword \mbox{\hyperlink{cx16-bitmap_8c_a4c5b6b4ca15bf1e1c501e43c0b38042b}{\+\_\+\+\_\+bitmap\+\_\+address}} = 0
+\item 
+\+\_\+\+\_\+ma byte \mbox{\hyperlink{cx16-bitmap_8c_a326893dccd5ff0cf7b09f2b8e0bdf5f1}{\+\_\+\+\_\+bitmap\+\_\+layer}} = 0
+\item 
+\+\_\+\+\_\+ma byte \mbox{\hyperlink{cx16-bitmap_8c_acefb113c97d1150b278ed4b566eeff1c}{\+\_\+\+\_\+bitmap\+\_\+hscale}} = 0
+\item 
+\+\_\+\+\_\+ma byte \mbox{\hyperlink{cx16-bitmap_8c_aaf49226a150f7b16968dd952cb4cb14a}{\+\_\+\+\_\+bitmap\+\_\+vscale}} = 0
+\item 
+\+\_\+\+\_\+ma byte \mbox{\hyperlink{cx16-bitmap_8c_a113dac8c1779f8b63b9fb462ad423f6a}{\+\_\+\+\_\+bitmap\+\_\+color\+\_\+depth}} = 0
+\item 
+word \mbox{\hyperlink{cx16-bitmap_8c_a1fe0daac0721188ac9a695ef85352bb1}{hdeltas}} \mbox{[}16\mbox{]}
+\item 
+const word \mbox{\hyperlink{cx16-bitmap_8c_a5245f5dbefecba8e9045582f75de8583}{vdeltas}} \mbox{[}4\mbox{]} = \{0, 480, 240, 160\}
+\item 
+const byte \mbox{\hyperlink{cx16-bitmap_8c_add54e57b71b8aff9cace3bcd29fac71f}{bitmasks}} \mbox{[}5\mbox{]} = \{\$80, \$C0, \$F0, \$FF\}
+\item 
+const signed byte \mbox{\hyperlink{cx16-bitmap_8c_ac7009605f1d9d61b63998d732546e984}{bitshifts}} \mbox{[}5\mbox{]} = \{7, 6, 4, 0\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{cx16-bitmap_8c_a8f458383d871a98b3aff19845329109a}\label{cx16-bitmap_8c_a8f458383d871a98b3aff19845329109a}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_clear@{bitmap\_clear}}
+\index{bitmap\_clear@{bitmap\_clear}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_clear()}{bitmap\_clear()}}
+{\footnotesize\ttfamily void bitmap\+\_\+clear (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 92 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{cx16-bitmap_8c_adfdf6ab22f9b59413acb1878a81bd4b5}\label{cx16-bitmap_8c_adfdf6ab22f9b59413acb1878a81bd4b5}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_init@{bitmap\_init}}
+\index{bitmap\_init@{bitmap\_init}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_init()}{bitmap\_init()}}
+{\footnotesize\ttfamily void bitmap\+\_\+init (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{dword}]{address }\end{DoxyParamCaption})}
+
+
+
+Definition at line 32 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{cx16-bitmap_8c_aa387af8c07fd3343f63d86baee1c9d0e}\label{cx16-bitmap_8c_aa387af8c07fd3343f63d86baee1c9d0e}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_line@{bitmap\_line}}
+\index{bitmap\_line@{bitmap\_line}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_line()}{bitmap\_line()}}
+{\footnotesize\ttfamily void bitmap\+\_\+line (\begin{DoxyParamCaption}\item[{word}]{x0,  }\item[{word}]{x1,  }\item[{word}]{y0,  }\item[{word}]{y1,  }\item[{byte}]{c }\end{DoxyParamCaption})}
+
+
+
+Definition at line 115 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{cx16-bitmap_8c_ae993f40ef3f75c04022667dea8a7e222}\label{cx16-bitmap_8c_ae993f40ef3f75c04022667dea8a7e222}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_line\_xdyd@{bitmap\_line\_xdyd}}
+\index{bitmap\_line\_xdyd@{bitmap\_line\_xdyd}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_line\_xdyd()}{bitmap\_line\_xdyd()}}
+{\footnotesize\ttfamily void bitmap\+\_\+line\+\_\+xdyd (\begin{DoxyParamCaption}\item[{word}]{x,  }\item[{word}]{y,  }\item[{word}]{x1,  }\item[{word}]{xd,  }\item[{word}]{yd,  }\item[{byte}]{c }\end{DoxyParamCaption})}
+
+
+
+Definition at line 168 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 4
+Here is the caller graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{cx16-bitmap_8c_ad1954268c83726f7a6707a8097a3c912}\label{cx16-bitmap_8c_ad1954268c83726f7a6707a8097a3c912}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_line\_xdyi@{bitmap\_line\_xdyi}}
+\index{bitmap\_line\_xdyi@{bitmap\_line\_xdyi}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_line\_xdyi()}{bitmap\_line\_xdyi()}}
+{\footnotesize\ttfamily void bitmap\+\_\+line\+\_\+xdyi (\begin{DoxyParamCaption}\item[{word}]{x,  }\item[{word}]{y,  }\item[{word}]{x1,  }\item[{word}]{xd,  }\item[{word}]{yd,  }\item[{byte}]{c }\end{DoxyParamCaption})}
+
+
+
+Definition at line 155 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 6
+Here is the caller graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{cx16-bitmap_8c_a5ee2094669e7abad2a41ab71701514b7}\label{cx16-bitmap_8c_a5ee2094669e7abad2a41ab71701514b7}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_line\_ydxd@{bitmap\_line\_ydxd}}
+\index{bitmap\_line\_ydxd@{bitmap\_line\_ydxd}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_line\_ydxd()}{bitmap\_line\_ydxd()}}
+{\footnotesize\ttfamily void bitmap\+\_\+line\+\_\+ydxd (\begin{DoxyParamCaption}\item[{word}]{y,  }\item[{word}]{x,  }\item[{word}]{y1,  }\item[{word}]{yd,  }\item[{word}]{xd,  }\item[{byte}]{c }\end{DoxyParamCaption})}
+
+
+
+Definition at line 194 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 8
+Here is the caller graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{cx16-bitmap_8c_ace98537e657f5247be44d0a10d38714a}\label{cx16-bitmap_8c_ace98537e657f5247be44d0a10d38714a}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_line\_ydxi@{bitmap\_line\_ydxi}}
+\index{bitmap\_line\_ydxi@{bitmap\_line\_ydxi}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_line\_ydxi()}{bitmap\_line\_ydxi()}}
+{\footnotesize\ttfamily void bitmap\+\_\+line\+\_\+ydxi (\begin{DoxyParamCaption}\item[{word}]{y,  }\item[{word}]{x,  }\item[{word}]{y1,  }\item[{word}]{yd,  }\item[{word}]{xd,  }\item[{byte}]{c }\end{DoxyParamCaption})}
+
+
+
+Definition at line 181 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 10
+Here is the caller graph for this function\+:
+% FIG 11
+\mbox{\Hypertarget{cx16-bitmap_8c_a6f17392a3381d985727e950216afe6d6}\label{cx16-bitmap_8c_a6f17392a3381d985727e950216afe6d6}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmap\_plot@{bitmap\_plot}}
+\index{bitmap\_plot@{bitmap\_plot}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmap\_plot()}{bitmap\_plot()}}
+{\footnotesize\ttfamily void bitmap\+\_\+plot (\begin{DoxyParamCaption}\item[{word}]{x,  }\item[{word}]{y,  }\item[{byte}]{c }\end{DoxyParamCaption})}
+
+
+
+Definition at line 102 of file cx16-\/bitmap.\+c.
+
+Here is the call graph for this function\+:
+% FIG 12
+Here is the caller graph for this function\+:
+% FIG 13
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{cx16-bitmap_8c_a4c5b6b4ca15bf1e1c501e43c0b38042b}\label{cx16-bitmap_8c_a4c5b6b4ca15bf1e1c501e43c0b38042b}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_address@{\_\_bitmap\_address}}
+\index{\_\_bitmap\_address@{\_\_bitmap\_address}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_address}{\_\_bitmap\_address}}
+{\footnotesize\ttfamily \+\_\+\+\_\+ma dword \+\_\+\+\_\+bitmap\+\_\+address = 0}
+
+
+
+Definition at line 14 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_a113dac8c1779f8b63b9fb462ad423f6a}\label{cx16-bitmap_8c_a113dac8c1779f8b63b9fb462ad423f6a}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_color\_depth@{\_\_bitmap\_color\_depth}}
+\index{\_\_bitmap\_color\_depth@{\_\_bitmap\_color\_depth}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_color\_depth}{\_\_bitmap\_color\_depth}}
+{\footnotesize\ttfamily \+\_\+\+\_\+ma byte \+\_\+\+\_\+bitmap\+\_\+color\+\_\+depth = 0}
+
+
+
+Definition at line 18 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_acefb113c97d1150b278ed4b566eeff1c}\label{cx16-bitmap_8c_acefb113c97d1150b278ed4b566eeff1c}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_hscale@{\_\_bitmap\_hscale}}
+\index{\_\_bitmap\_hscale@{\_\_bitmap\_hscale}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_hscale}{\_\_bitmap\_hscale}}
+{\footnotesize\ttfamily \+\_\+\+\_\+ma byte \+\_\+\+\_\+bitmap\+\_\+hscale = 0}
+
+
+
+Definition at line 16 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_a326893dccd5ff0cf7b09f2b8e0bdf5f1}\label{cx16-bitmap_8c_a326893dccd5ff0cf7b09f2b8e0bdf5f1}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_layer@{\_\_bitmap\_layer}}
+\index{\_\_bitmap\_layer@{\_\_bitmap\_layer}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_layer}{\_\_bitmap\_layer}}
+{\footnotesize\ttfamily \+\_\+\+\_\+ma byte \+\_\+\+\_\+bitmap\+\_\+layer = 0}
+
+
+
+Definition at line 15 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_afed28d539ec8e1e2ef27b1d74ae8ad42}\label{cx16-bitmap_8c_afed28d539ec8e1e2ef27b1d74ae8ad42}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_plot\_bitmask@{\_\_bitmap\_plot\_bitmask}}
+\index{\_\_bitmap\_plot\_bitmask@{\_\_bitmap\_plot\_bitmask}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_plot\_bitmask}{\_\_bitmap\_plot\_bitmask}}
+{\footnotesize\ttfamily const byte \+\_\+\+\_\+bitmap\+\_\+plot\+\_\+bitmask\mbox{[}640\mbox{]}}
+
+
+
+Definition at line 11 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_ab8bb7d96c0068e108d2ec5583e207c59}\label{cx16-bitmap_8c_ab8bb7d96c0068e108d2ec5583e207c59}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_plot\_bitshift@{\_\_bitmap\_plot\_bitshift}}
+\index{\_\_bitmap\_plot\_bitshift@{\_\_bitmap\_plot\_bitshift}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_plot\_bitshift}{\_\_bitmap\_plot\_bitshift}}
+{\footnotesize\ttfamily const byte \+\_\+\+\_\+bitmap\+\_\+plot\+\_\+bitshift\mbox{[}640\mbox{]}}
+
+
+
+Definition at line 12 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_a9246e62ab350174f9c25f76d435ee8c3}\label{cx16-bitmap_8c_a9246e62ab350174f9c25f76d435ee8c3}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_plot\_x@{\_\_bitmap\_plot\_x}}
+\index{\_\_bitmap\_plot\_x@{\_\_bitmap\_plot\_x}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_plot\_x}{\_\_bitmap\_plot\_x}}
+{\footnotesize\ttfamily const word \+\_\+\+\_\+bitmap\+\_\+plot\+\_\+x\mbox{[}640\mbox{]}}
+
+
+
+Definition at line 9 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_a86b0f567846dc6d3e331e60862bd104f}\label{cx16-bitmap_8c_a86b0f567846dc6d3e331e60862bd104f}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_plot\_y@{\_\_bitmap\_plot\_y}}
+\index{\_\_bitmap\_plot\_y@{\_\_bitmap\_plot\_y}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_plot\_y}{\_\_bitmap\_plot\_y}}
+{\footnotesize\ttfamily const dword \+\_\+\+\_\+bitmap\+\_\+plot\+\_\+y\mbox{[}480\mbox{]}}
+
+
+
+Definition at line 10 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_aaf49226a150f7b16968dd952cb4cb14a}\label{cx16-bitmap_8c_aaf49226a150f7b16968dd952cb4cb14a}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!\_\_bitmap\_vscale@{\_\_bitmap\_vscale}}
+\index{\_\_bitmap\_vscale@{\_\_bitmap\_vscale}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{\_\_bitmap\_vscale}{\_\_bitmap\_vscale}}
+{\footnotesize\ttfamily \+\_\+\+\_\+ma byte \+\_\+\+\_\+bitmap\+\_\+vscale = 0}
+
+
+
+Definition at line 17 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_add54e57b71b8aff9cace3bcd29fac71f}\label{cx16-bitmap_8c_add54e57b71b8aff9cace3bcd29fac71f}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitmasks@{bitmasks}}
+\index{bitmasks@{bitmasks}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitmasks}{bitmasks}}
+{\footnotesize\ttfamily const byte bitmasks\mbox{[}5\mbox{]} = \{\$80, \$C0, \$F0, \$FF\}}
+
+
+
+Definition at line 27 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_ac7009605f1d9d61b63998d732546e984}\label{cx16-bitmap_8c_ac7009605f1d9d61b63998d732546e984}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!bitshifts@{bitshifts}}
+\index{bitshifts@{bitshifts}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{bitshifts}{bitshifts}}
+{\footnotesize\ttfamily const signed byte bitshifts\mbox{[}5\mbox{]} = \{7, 6, 4, 0\}}
+
+
+
+Definition at line 28 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_a1fe0daac0721188ac9a695ef85352bb1}\label{cx16-bitmap_8c_a1fe0daac0721188ac9a695ef85352bb1}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!hdeltas@{hdeltas}}
+\index{hdeltas@{hdeltas}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{hdeltas}{hdeltas}}
+{\footnotesize\ttfamily word hdeltas\mbox{[}16\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{= \{}
+\DoxyCodeLine{    0, 80, 40, 20,    }
+\DoxyCodeLine{    0, 160, 80, 40,   }
+\DoxyCodeLine{    0, 320, 160, 80,  }
+\DoxyCodeLine{    0, 640, 320, 160  }
+\DoxyCodeLine{    \}}
+
+\end{DoxyCode}
+
+
+Definition at line 20 of file cx16-\/bitmap.\+c.
+
+\mbox{\Hypertarget{cx16-bitmap_8c_a5245f5dbefecba8e9045582f75de8583}\label{cx16-bitmap_8c_a5245f5dbefecba8e9045582f75de8583}} 
+\index{cx16-\/bitmap.c@{cx16-\/bitmap.c}!vdeltas@{vdeltas}}
+\index{vdeltas@{vdeltas}!cx16-\/bitmap.c@{cx16-\/bitmap.c}}
+\doxysubsubsection{\texorpdfstring{vdeltas}{vdeltas}}
+{\footnotesize\ttfamily const word vdeltas\mbox{[}4\mbox{]} = \{0, 480, 240, 160\}}
+
+
+
+Definition at line 26 of file cx16-\/bitmap.\+c.
+

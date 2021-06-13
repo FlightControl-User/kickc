@@ -1,0 +1,7 @@
+<map id="dk.camelot64.kickc.model.Program.clearStatementIndices" name="dk.camelot64.kickc.model.Program.clearStatementIndices">
+<area shape="rect" id="node1" title=" " alt="" coords="324,104,528,145"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_used_vars.html#a6a9879fb2b4377669c2d9c29e4bc4fcc" title=" " alt="" coords="48,5,233,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_void_returns.html#ab4cdaac881aede6ed1d88245b7a568b5" title=" " alt="" coords="48,71,233,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_loop_head_constant_identification.html#aaa3150802dd4dc0f73213b5b10d48d4f" title=" " alt="" coords="5,136,276,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_unused_vars.html#a4d233c56af5a7dd0173c68bf66897f5a" title=" " alt="" coords="33,201,248,243"/>
+</map>

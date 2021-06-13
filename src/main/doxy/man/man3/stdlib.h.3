@@ -1,0 +1,134 @@
+.TH "include/stdlib.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/stdlib.h
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <string\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBRAND_MAX\fP   65335"
+.br
+.in -1c
+.SS "Enumerations"
+
+.in +1c
+.ti -1c
+.RI "enum \fBRADIX\fP { \fBBINARY\fP =2, \fBOCTAL\fP =8, \fBDECIMAL\fP =10, \fBHEXADECIMAL\fP =16 }"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBmalloc\fP (unsigned int size)"
+.br
+.ti -1c
+.RI "void \fBfree\fP (void *ptr)"
+.br
+.ti -1c
+.RI "void * \fBcalloc\fP (\fBsize_t\fP nitems, \fBsize_t\fP size)"
+.br
+.ti -1c
+.RI "unsigned int * \fBbsearch16u\fP (unsigned int key, unsigned int *items, char num)"
+.br
+.ti -1c
+.RI "void \fButoa\fP (unsigned int value, char *buffer, enum \fBRADIX\fP radix)"
+.br
+.ti -1c
+.RI "void \fBultoa\fP (unsigned long value, char *buffer, enum \fBRADIX\fP radix)"
+.br
+.ti -1c
+.RI "int \fBatoi\fP (const char *str)"
+.br
+.ti -1c
+.RI "int \fBabs\fP (int x)"
+.br
+.ti -1c
+.RI "long \fBlabs\fP (long x)"
+.br
+.ti -1c
+.RI "unsigned int \fBrand\fP ()"
+.br
+.ti -1c
+.RI "void \fBsrand\fP (unsigned int seed)"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define RAND_MAX   65335"
+
+.PP
+Definition at line 52 of file stdlib\&.h\&.
+.SH "Enumeration Type Documentation"
+.PP 
+.SS "enum \fBRADIX\fP"
+
+.PP
+\fBEnumerator\fP
+.in +1c
+.TP
+\fB\fIBINARY \fP\fP
+.TP
+\fB\fIOCTAL \fP\fP
+.TP
+\fB\fIDECIMAL \fP\fP
+.TP
+\fB\fIHEXADECIMAL \fP\fP
+.PP
+Definition at line 26 of file stdlib\&.h\&.
+.SH "Function Documentation"
+.PP 
+.SS "int abs (int x)\fC [inline]\fP"
+
+.PP
+Definition at line 273 of file stdlib\&.c\&.
+.SS "int atoi (const char * str)"
+
+.PP
+Definition at line 253 of file stdlib\&.c\&.
+.SS "unsigned int* bsearch16u (unsigned int key, unsigned int * items, char num)"
+
+.PP
+Definition at line 40 of file stdlib\&.c\&.
+.SS "void* calloc (\fBsize_t\fP nitems, \fBsize_t\fP size)"
+
+.PP
+Definition at line 29 of file stdlib\&.c\&.
+.SS "void free (void * ptr)"
+
+.PP
+Definition at line 22 of file stdlib\&.c\&.
+.SS "long labs (long x)\fC [inline]\fP"
+
+.PP
+Definition at line 281 of file stdlib\&.c\&.
+.SS "void* malloc (unsigned int size)"
+
+.PP
+Definition at line 14 of file stdlib\&.c\&.
+.SS "unsigned int rand ()"
+
+.PP
+Definition at line 295 of file stdlib\&.c\&.
+.SS "void srand (unsigned int seed)"
+
+.PP
+Definition at line 303 of file stdlib\&.c\&.
+.SS "void ultoa (unsigned long value, char * buffer, enum \fBRADIX\fP radix)"
+
+.PP
+Definition at line 202 of file stdlib\&.c\&.
+.SS "void utoa (unsigned int value, char * buffer, enum \fBRADIX\fP radix)"
+
+.PP
+Definition at line 138 of file stdlib\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

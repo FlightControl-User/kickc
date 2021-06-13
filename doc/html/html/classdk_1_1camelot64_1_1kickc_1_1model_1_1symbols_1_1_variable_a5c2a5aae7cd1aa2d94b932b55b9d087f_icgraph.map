@@ -1,0 +1,11 @@
+<map id="dk.camelot64.kickc.model.symbols.Variable.getAllocation" name="dk.camelot64.kickc.model.symbols.Variable.getAllocation">
+<area shape="rect" id="node1" title=" " alt="" coords="887,136,1117,177"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec_builder.html#a4e19cd151ecaf75616d86618b2abeb97" title=" " alt="" coords="588,5,839,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_symbol_pointer.html#a080b2e470af746f513a79a2d70abffb4" title=" " alt="" coords="588,71,839,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance.html#ae468b6b9cea6abcfd17f5b6eac11c495" title=" " alt="" coords="591,136,836,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a7f63b0b3fa1af6a75858af7119a6256e" title=" " alt="" coords="589,202,838,258"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a9352701ae73c64f24c95e91074b6a235" title=" " alt="" coords="598,283,829,324"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a2c6c7a06a2876c5e98f177781ed46427" title=" " alt="" coords="296,173,515,215"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a872f91ef3004ecf8123d7f0a49de904f" title=" " alt="" coords="271,239,540,295"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_static.html#a25b0feb56765ec451542439fb02f1e5c" title=" " alt="" coords="5,203,223,259"/>
+</map>

@@ -1,0 +1,45 @@
+.TH "include/peekpoke.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/peekpoke.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBPEEK\fP(addr)   (*(unsigned char*) (addr))"
+.br
+.ti -1c
+.RI "#define \fBPEEKW\fP(addr)   (*(unsigned int*) (addr))"
+.br
+.ti -1c
+.RI "#define \fBPOKE\fP(addr,  val)   (*(unsigned char*) (addr) = (val))"
+.br
+.ti -1c
+.RI "#define \fBPOKEW\fP(addr,  val)   (*(unsigned int*) (addr) = (val))"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define PEEK(addr)   (*(unsigned char*) (addr))"
+
+.PP
+Definition at line 5 of file peekpoke\&.h\&.
+.SS "#define PEEKW(addr)   (*(unsigned int*) (addr))"
+
+.PP
+Definition at line 9 of file peekpoke\&.h\&.
+.SS "#define POKE(addr, val)   (*(unsigned char*) (addr) = (val))"
+
+.PP
+Definition at line 12 of file peekpoke\&.h\&.
+.SS "#define POKEW(addr, val)   (*(unsigned int*) (addr) = (val))"
+
+.PP
+Definition at line 16 of file peekpoke\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

@@ -1,0 +1,8 @@
+<map id="dk.camelot64.kickc.model.iterator.ProgramExpressionUnary" name="dk.camelot64.kickc.model.iterator.ProgramExpressionUnary">
+<area shape="rect" id="node1" title=" " alt="" coords="276,133,499,174"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_unary_1_1_program_expression_unary_assignment_r_value.html" title=" " alt="" coords="547,5,835,61"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_unary_1_1_program_expression_unary_cast.html" title=" " alt="" coords="547,85,835,141"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_unary_1_1_program_expression_unary_constant.html" title=" " alt="" coords="547,165,835,221"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_unary_1_1_program_expression_unary_constant_cast.html" title=" " alt="" coords="547,245,835,301"/>
+<area shape="rect" id="node2" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression.html" title=" " alt="" coords="5,133,228,174"/>
+</map>

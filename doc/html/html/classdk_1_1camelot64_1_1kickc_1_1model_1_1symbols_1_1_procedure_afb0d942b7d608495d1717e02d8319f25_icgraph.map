@@ -1,0 +1,24 @@
+<map id="dk.camelot64.kickc.model.symbols.Procedure.getParameters" name="dk.camelot64.kickc.model.symbols.Procedure.getParameters">
+<area shape="rect" id="node1" title=" " alt="" coords="883,853,1113,895"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_iterator.html#a5de37e890e63e320d8c58bef4ac67e03" title=" " alt="" coords="584,332,811,373"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_calling_convention_stack.html#a188e9f4f11e6c74d112973b897dcda2d" title=" " alt="" coords="577,659,817,715"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_calling_convention_stack.html#a7e6c41a248dd17aabc3af33063d4e9a2" title=" " alt="" coords="574,739,821,795"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_procedure_call_parameters.html#a514ac960b6ff2ac6ad514d233e60dbfa" title=" " alt="" coords="560,820,835,861"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_var.html#a18b0c3687e0c68869995b51c51ea2c92" title=" " alt="" coords="605,885,790,927"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_procedures.html#a040cfa923e09bc11d0c555daa79cf981" title=" " alt="" coords="605,951,790,992"/>
+<area shape="rect" id="node21" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_unwind_struct_prepare.html#af865463a1108dd1a9da85c74cce1ba25" title=" " alt="" coords="592,1016,803,1057"/>
+<area shape="rect" id="node22" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#a3c4f438225fbbca659e1fe0e4b0c6e89" title=" " alt="" coords="582,1081,813,1123"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_address_of_handling.html#a0cd320a7ca089460d4c43d6ae1277ebf" title=" " alt="" coords="276,5,475,47"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_fix_inline_constructors.html#aae1d01e49e408041682981671d399910" title=" " alt="" coords="270,71,481,112"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_modulo_to_and_rewriting.html#a5dc1f1338771259936b35fe8dc637f09" title=" " alt="" coords="265,136,485,177"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_boolean_casts.html#a68650e6317f029e9aeb36a0628beafd7" title=" " alt="" coords="278,201,473,243"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_number_type_conversions.html#abc5ce7fda86ca963f15f17891b8babd4" title=" " alt="" coords="247,267,503,308"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_type_conversion_assignment.html#a78603376a11bbae830779c1f1815491d" title=" " alt="" coords="239,332,512,373"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_cast_simplification.html#a2af677226f655c47345bfe934d3fa094" title=" " alt="" coords="278,397,473,439"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_de_inline_cast_values.html#ad1d8ed0f3e9b4907fc86ae0732f85d3d" title=" " alt="" coords="274,463,477,504"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_simplify_expression_with_zero.html#a6943c888479056d8b5e388e08d18d021" title=" " alt="" coords="249,528,502,569"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_type_id_simplification.html#a05fd4a0fbbf9794d39e02cbd812aff6f" title=" " alt="" coords="273,593,478,635"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_calling_convention_stack.html#aa3be485b98f5d0cbecd23467c53bed38" title=" " alt="" coords="255,659,495,715"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_stack.html#a8139eab66aed9def5f2c8437c767709b" title=" " alt="" coords="5,667,191,708"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_calling_convention_stack.html#a120f2a6e529afc8e89202829cdfd4441" title=" " alt="" coords="268,739,483,795"/>
+</map>

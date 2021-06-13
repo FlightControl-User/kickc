@@ -1,0 +1,365 @@
+.TH "include/c64.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/c64.h
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <mos6526\&.h>\fP
+.br
+\fC#include <mos6569\&.h>\fP
+.br
+\fC#include <mos6581\&.h>\fP
+.br
+
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef void(* \fBIRQ_TYPE\fP) (void)"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "char \fBtoD018\fP (char *screen, char *gfx)"
+.br
+.ti -1c
+.RI "char \fBtoDd00\fP (char *gfx)"
+.br
+.ti -1c
+.RI "char \fBtoSpritePtr\fP (char *sprite)"
+.br
+.ti -1c
+.RI "void \fBvicSelectGfxBank\fP (char *gfx)"
+.br
+.ti -1c
+.RI "void \fBsid_rnd_init\fP ()"
+.br
+.ti -1c
+.RI "char \fBsid_rnd\fP ()"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "char *const \fBPROCPORT_DDR\fP = (char*)0x00"
+.br
+.ti -1c
+.RI "const char \fBPROCPORT_DDR_MEMORY_MASK\fP = 0b00000111"
+.br
+.ti -1c
+.RI "char *const \fBPROCPORT\fP = (char*)0x01"
+.br
+.ti -1c
+.RI "const char \fBPROCPORT_RAM_ALL\fP = 0b00000000"
+.br
+.ti -1c
+.RI "const char \fBPROCPORT_RAM_IO\fP = 0b00000101"
+.br
+.ti -1c
+.RI "const char \fBPROCPORT_RAM_CHARROM\fP = 0b00000001"
+.br
+.ti -1c
+.RI "const char \fBPROCPORT_KERNEL_IO\fP = 0b00000110"
+.br
+.ti -1c
+.RI "const char \fBPROCPORT_BASIC_KERNEL_IO\fP = 0b00000111"
+.br
+.ti -1c
+.RI "char *const \fBCHARGEN\fP = (char*)0xd000"
+.br
+.ti -1c
+.RI "struct \fBMOS6581_SID\fP *const \fBSID\fP = (struct \fBMOS6581_SID\fP *)0xd400"
+.br
+.ti -1c
+.RI "struct \fBMOS6569_VICII\fP *const \fBVICII\fP = (struct \fBMOS6569_VICII\fP*)0xd000"
+.br
+.ti -1c
+.RI "char *const \fBCOLORRAM\fP = (char*)0xd800"
+.br
+.ti -1c
+.RI "char *const \fBCOLS\fP = (char*)0xd800"
+.br
+.ti -1c
+.RI "char *const \fBDEFAULT_SCREEN\fP = (char*)0x0400"
+.br
+.ti -1c
+.RI "char *const \fBDEFAULT_FONT_UPPER\fP = (char*)0x1000"
+.br
+.ti -1c
+.RI "char *const \fBDEFAULT_FONT_MIXED\fP = (char*)0x1800"
+.br
+.ti -1c
+.RI "struct \fBMOS6526_CIA\fP *const \fBCIA1\fP = (struct \fBMOS6526_CIA\fP *)0xdc00"
+.br
+.ti -1c
+.RI "struct \fBMOS6526_CIA\fP *const \fBCIA2\fP = (struct \fBMOS6526_CIA\fP *)0xdd00"
+.br
+.ti -1c
+.RI "char *const \fBCIA1_INTERRUPT\fP = (char*)0xdc0d"
+.br
+.ti -1c
+.RI "unsigned long *const \fBCIA2_TIMER_AB\fP = (unsigned long*)0xdd04"
+.br
+.ti -1c
+.RI "char *const \fBCIA2_INTERRUPT\fP = (char*)0xdd0d"
+.br
+.ti -1c
+.RI "\fBIRQ_TYPE\fP *const \fBKERNEL_IRQ\fP = (\fBIRQ_TYPE\fP*)0x0314"
+.br
+.ti -1c
+.RI "\fBIRQ_TYPE\fP *const \fBKERNEL_NMI\fP = (\fBIRQ_TYPE\fP*)0x0318"
+.br
+.ti -1c
+.RI "\fBIRQ_TYPE\fP *const \fBHARDWARE_IRQ\fP = (\fBIRQ_TYPE\fP*)0xfffe"
+.br
+.ti -1c
+.RI "const char \fBBLACK\fP = 0x0"
+.br
+.ti -1c
+.RI "const char \fBWHITE\fP = 0x1"
+.br
+.ti -1c
+.RI "const char \fBRED\fP = 0x2"
+.br
+.ti -1c
+.RI "const char \fBCYAN\fP = 0x3"
+.br
+.ti -1c
+.RI "const char \fBPURPLE\fP = 0x4"
+.br
+.ti -1c
+.RI "const char \fBGREEN\fP = 0x5"
+.br
+.ti -1c
+.RI "const char \fBBLUE\fP = 0x6"
+.br
+.ti -1c
+.RI "const char \fBYELLOW\fP = 0x7"
+.br
+.ti -1c
+.RI "const char \fBORANGE\fP = 0x8"
+.br
+.ti -1c
+.RI "const char \fBBROWN\fP = 0x9"
+.br
+.ti -1c
+.RI "const char \fBPINK\fP = 0xa"
+.br
+.ti -1c
+.RI "const char \fBDARK_GREY\fP = 0xb"
+.br
+.ti -1c
+.RI "const char \fBGREY\fP = 0xc"
+.br
+.ti -1c
+.RI "const char \fBLIGHT_GREEN\fP = 0xd"
+.br
+.ti -1c
+.RI "const char \fBLIGHT_BLUE\fP = 0xe"
+.br
+.ti -1c
+.RI "const char \fBLIGHT_GREY\fP = 0xf"
+.br
+.in -1c
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef void(* IRQ_TYPE) (void)"
+
+.PP
+Definition at line 57 of file c64\&.h\&.
+.SH "Function Documentation"
+.PP 
+.SS "char sid_rnd ()\fC [inline]\fP"
+
+.PP
+Definition at line 37 of file c64\&.c\&.
+.SS "void sid_rnd_init ()\fC [inline]\fP"
+
+.PP
+Definition at line 30 of file c64\&.c\&.
+.SS "char toD018 (char * screen, char * gfx)\fC [inline]\fP"
+
+.PP
+Definition at line 6 of file c64\&.c\&.
+.SS "char toDd00 (char * gfx)\fC [inline]\fP"
+
+.PP
+Definition at line 12 of file c64\&.c\&.
+.SS "char toSpritePtr (char * sprite)\fC [inline]\fP"
+
+.PP
+Definition at line 19 of file c64\&.c\&.
+.SS "void vicSelectGfxBank (char * gfx)\fC [inline]\fP"
+
+.PP
+Definition at line 24 of file c64\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "const char BLACK = 0x0"
+
+.PP
+Definition at line 67 of file c64\&.h\&.
+.SS "const char BLUE = 0x6"
+
+.PP
+Definition at line 73 of file c64\&.h\&.
+.SS "const char BROWN = 0x9"
+
+.PP
+Definition at line 76 of file c64\&.h\&.
+.SS "char* const CHARGEN = (char*)0xd000"
+
+.PP
+Definition at line 28 of file c64\&.h\&.
+.SS "struct \fBMOS6526_CIA\fP* const CIA1 = (struct \fBMOS6526_CIA\fP *)0xdc00"
+
+.PP
+Definition at line 46 of file c64\&.h\&.
+.SS "char* const CIA1_INTERRUPT = (char*)0xdc0d"
+
+.PP
+Definition at line 50 of file c64\&.h\&.
+.SS "struct \fBMOS6526_CIA\fP* const CIA2 = (struct \fBMOS6526_CIA\fP *)0xdd00"
+
+.PP
+Definition at line 48 of file c64\&.h\&.
+.SS "char* const CIA2_INTERRUPT = (char*)0xdd0d"
+
+.PP
+Definition at line 54 of file c64\&.h\&.
+.SS "unsigned long* const CIA2_TIMER_AB = (unsigned long*)0xdd04"
+
+.PP
+Definition at line 52 of file c64\&.h\&.
+.SS "char* const COLORRAM = (char*)0xd800"
+
+.PP
+Definition at line 34 of file c64\&.h\&.
+.SS "char* const COLS = (char*)0xd800"
+
+.PP
+Definition at line 36 of file c64\&.h\&.
+.SS "const char CYAN = 0x3"
+
+.PP
+Definition at line 70 of file c64\&.h\&.
+.SS "const char DARK_GREY = 0xb"
+
+.PP
+Definition at line 78 of file c64\&.h\&.
+.SS "char* const DEFAULT_FONT_MIXED = (char*)0x1800"
+
+.PP
+Definition at line 43 of file c64\&.h\&.
+.SS "char* const DEFAULT_FONT_UPPER = (char*)0x1000"
+
+.PP
+Definition at line 41 of file c64\&.h\&.
+.SS "char* const DEFAULT_SCREEN = (char*)0x0400"
+
+.PP
+Definition at line 39 of file c64\&.h\&.
+.SS "const char GREEN = 0x5"
+
+.PP
+Definition at line 72 of file c64\&.h\&.
+.SS "const char GREY = 0xc"
+
+.PP
+Definition at line 79 of file c64\&.h\&.
+.SS "\fBIRQ_TYPE\fP* const HARDWARE_IRQ = (\fBIRQ_TYPE\fP*)0xfffe"
+
+.PP
+Definition at line 64 of file c64\&.h\&.
+.SS "\fBIRQ_TYPE\fP* const KERNEL_IRQ = (\fBIRQ_TYPE\fP*)0x0314"
+
+.PP
+Definition at line 60 of file c64\&.h\&.
+.SS "\fBIRQ_TYPE\fP* const KERNEL_NMI = (\fBIRQ_TYPE\fP*)0x0318"
+
+.PP
+Definition at line 62 of file c64\&.h\&.
+.SS "const char LIGHT_BLUE = 0xe"
+
+.PP
+Definition at line 81 of file c64\&.h\&.
+.SS "const char LIGHT_GREEN = 0xd"
+
+.PP
+Definition at line 80 of file c64\&.h\&.
+.SS "const char LIGHT_GREY = 0xf"
+
+.PP
+Definition at line 82 of file c64\&.h\&.
+.SS "const char ORANGE = 0x8"
+
+.PP
+Definition at line 75 of file c64\&.h\&.
+.SS "const char PINK = 0xa"
+
+.PP
+Definition at line 77 of file c64\&.h\&.
+.SS "char* const PROCPORT = (char*)0x01"
+
+.PP
+Definition at line 15 of file c64\&.h\&.
+.SS "const char PROCPORT_BASIC_KERNEL_IO = 0b00000111"
+
+.PP
+Definition at line 25 of file c64\&.h\&.
+.SS "char* const PROCPORT_DDR = (char*)0x00"
+
+.PP
+Definition at line 11 of file c64\&.h\&.
+.SS "const char PROCPORT_DDR_MEMORY_MASK = 0b00000111"
+
+.PP
+Definition at line 13 of file c64\&.h\&.
+.SS "const char PROCPORT_KERNEL_IO = 0b00000110"
+
+.PP
+Definition at line 23 of file c64\&.h\&.
+.SS "const char PROCPORT_RAM_ALL = 0b00000000"
+
+.PP
+Definition at line 17 of file c64\&.h\&.
+.SS "const char PROCPORT_RAM_CHARROM = 0b00000001"
+
+.PP
+Definition at line 21 of file c64\&.h\&.
+.SS "const char PROCPORT_RAM_IO = 0b00000101"
+
+.PP
+Definition at line 19 of file c64\&.h\&.
+.SS "const char PURPLE = 0x4"
+
+.PP
+Definition at line 71 of file c64\&.h\&.
+.SS "const char RED = 0x2"
+
+.PP
+Definition at line 69 of file c64\&.h\&.
+.SS "struct \fBMOS6581_SID\fP* const SID = (struct \fBMOS6581_SID\fP *)0xd400"
+
+.PP
+Definition at line 30 of file c64\&.h\&.
+.SS "struct \fBMOS6569_VICII\fP* const VICII = (struct \fBMOS6569_VICII\fP*)0xd000"
+
+.PP
+Definition at line 32 of file c64\&.h\&.
+.SS "const char WHITE = 0x1"
+
+.PP
+Definition at line 68 of file c64\&.h\&.
+.SS "const char YELLOW = 0x7"
+
+.PP
+Definition at line 74 of file c64\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

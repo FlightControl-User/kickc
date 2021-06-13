@@ -1,0 +1,7 @@
+<map id="include/cx16.h" name="include/cx16.h">
+<area shape="rect" id="node1" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="214,5,321,32"/>
+<area shape="rect" id="node2" href="$cx16-conio_8c.html" title=" " alt="" coords="5,80,119,107"/>
+<area shape="rect" id="node3" href="$cx16-heap_8c.html" title=" " alt="" coords="143,80,253,107"/>
+<area shape="rect" id="node4" href="$cx16-veralib_8c.html" title=" " alt="" coords="277,80,396,107"/>
+<area shape="rect" id="node5" href="$cx16_8c.html" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="420,80,499,107"/>
+</map>

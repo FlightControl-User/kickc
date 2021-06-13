@@ -1,0 +1,919 @@
+.TH "MEGA65_VICIV" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MEGA65_VICIV
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fC#include <mega65\-viciv\&.h>\fP
+.SS "Data Fields"
+
+.in +1c
+.ti -1c
+.RI "char \fBSPRITE0_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE0_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE1_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE1_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE2_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE2_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE3_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE3_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE4_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE4_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE5_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE5_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE6_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE6_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE7_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE7_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_XMSB\fP"
+.br
+.ti -1c
+.RI "char \fBCONTROL1\fP"
+.br
+.ti -1c
+.RI "char \fBRASTER\fP"
+.br
+.ti -1c
+.RI "char \fBLIGHTPEN_X\fP"
+.br
+.ti -1c
+.RI "char \fBLIGHTPEN_Y\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_ENABLE\fP"
+.br
+.ti -1c
+.RI "char \fBCONTROL2\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_EXPAND_Y\fP"
+.br
+.ti -1c
+.RI "char \fBMEMORY\fP"
+.br
+.ti -1c
+.RI "char \fBIRQ_STATUS\fP"
+.br
+.ti -1c
+.RI "char \fBIRQ_ENABLE\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_PRIORITY\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_MC\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_EXPAND_X\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_COLLISION\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_BG_COLLISION\fP"
+.br
+.ti -1c
+.RI "char \fBBORDER_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBBG_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBBG_COLOR1\fP"
+.br
+.ti -1c
+.RI "char \fBBG_COLOR2\fP"
+.br
+.ti -1c
+.RI "char \fBBG_COLOR3\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_MCOLOR1\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITES_MCOLOR2\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE0_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE1_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE2_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE3_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE4_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE5_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE6_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBSPRITE7_COLOR\fP"
+.br
+.ti -1c
+.RI "char \fBKEY\fP"
+.br
+.ti -1c
+.RI "char \fBCONTROLA\fP"
+.br
+.ti -1c
+.RI "char \fBCONTROLB\fP"
+.br
+.ti -1c
+.RI "char \fBUNUSED\fP"
+.br
+.ti -1c
+.RI "char \fBB0_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB1_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB2_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB3_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB4_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB5_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB6_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBB7_ADDR\fP"
+.br
+.ti -1c
+.RI "char \fBBPCOMP\fP"
+.br
+.ti -1c
+.RI "char \fBBPX\fP"
+.br
+.ti -1c
+.RI "char \fBBPY\fP"
+.br
+.ti -1c
+.RI "char \fBHPOS\fP"
+.br
+.ti -1c
+.RI "char \fBVPOS\fP"
+.br
+.ti -1c
+.RI "char \fBB0PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB1PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB2PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB3PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB4PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB5PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB6PIX\fP"
+.br
+.ti -1c
+.RI "char \fBB7PIX\fP"
+.br
+.ti -1c
+.RI "char \fBTBDRPOS_LO\fP"
+.br
+.ti -1c
+.RI "char \fBTBDRPOS_HI\fP"
+.br
+.ti -1c
+.RI "char \fBBBDRPOS_LO\fP"
+.br
+.ti -1c
+.RI "char \fBBBDRPOS_HI\fP"
+.br
+.ti -1c
+.RI "char \fBTEXTXPOS_LO\fP"
+.br
+.ti -1c
+.RI "char \fBTEXTXPOS_HI\fP"
+.br
+.ti -1c
+.RI "char \fBTEXTYPOS_LO\fP"
+.br
+.ti -1c
+.RI "char \fBTEXTYPOS_HI\fP"
+.br
+.ti -1c
+.RI "char \fBXPOS_LO\fP"
+.br
+.ti -1c
+.RI "char \fBXPOS_HI\fP"
+.br
+.ti -1c
+.RI "char \fBFNRASTER_LO\fP"
+.br
+.ti -1c
+.RI "char \fBFNRASTER_HI\fP"
+.br
+.ti -1c
+.RI "char \fBCONTROLC\fP"
+.br
+.ti -1c
+.RI "char \fBSPRHGTEN\fP"
+.br
+.ti -1c
+.RI "char \fBSPRHGHT\fP"
+.br
+.ti -1c
+.RI "char \fBSPRX64EN\fP"
+.br
+.ti -1c
+.RI "char \fBCHARSTEP_LO\fP"
+.br
+.ti -1c
+.RI "char \fBCHARSTEP_HI\fP"
+.br
+.ti -1c
+.RI "char \fBCHRXSCL\fP"
+.br
+.ti -1c
+.RI "char \fBCHRYSCL\fP"
+.br
+.ti -1c
+.RI "char \fBSIDBDRWD_LO\fP"
+.br
+.ti -1c
+.RI "char \fBSIDBDRWD_HI\fP"
+.br
+.ti -1c
+.RI "char \fBCHRCOUNT\fP"
+.br
+.ti -1c
+.RI "char \fBSPRXSMSBS\fP"
+.br
+.ti -1c
+.RI "char \fBSCRNPTR_LOLO\fP"
+.br
+.ti -1c
+.RI "char \fBSCRNPTR_LOHI\fP"
+.br
+.ti -1c
+.RI "char \fBSCRNPTR_HILO\fP"
+.br
+.ti -1c
+.RI "char \fBSCRNPTR_HIHI\fP"
+.br
+.ti -1c
+.RI "char \fBCOLPTR_LO\fP"
+.br
+.ti -1c
+.RI "char \fBCOLPTR_HI\fP"
+.br
+.ti -1c
+.RI "char \fBDEBUG1\fP"
+.br
+.ti -1c
+.RI "char \fBSBPDEBUG\fP"
+.br
+.ti -1c
+.RI "char \fBCHARPTR_LOLO\fP"
+.br
+.ti -1c
+.RI "char \fBCHARPTR_LOHI\fP"
+.br
+.ti -1c
+.RI "char \fBCHARPTR_HILO\fP"
+.br
+.ti -1c
+.RI "char \fBSPR16EN\fP"
+.br
+.ti -1c
+.RI "char \fBSPRPTRADR_LOLO\fP"
+.br
+.ti -1c
+.RI "char \fBSPRPTRADR_LOHI\fP"
+.br
+.ti -1c
+.RI "char \fBSPRPTRADR_HILO\fP"
+.br
+.ti -1c
+.RI "char \fBRASLINE0\fP"
+.br
+.ti -1c
+.RI "char \fBPALSEL\fP"
+.br
+.ti -1c
+.RI "char \fBBP16ENS\fP"
+.br
+.ti -1c
+.RI "char \fBVSYNDEL\fP"
+.br
+.ti -1c
+.RI "char \fBALPHADELAY\fP"
+.br
+.ti -1c
+.RI "char \fBSPRENALPHA\fP"
+.br
+.ti -1c
+.RI "char \fBSPRALPHAVAL\fP"
+.br
+.ti -1c
+.RI "char \fBSPRENV400\fP"
+.br
+.ti -1c
+.RI "char \fBSRPYMSBS\fP"
+.br
+.ti -1c
+.RI "char \fBSPRYSMSBSM\fP"
+.br
+.ti -1c
+.RI "char \fBRSTCOMP\fP"
+.br
+.ti -1c
+.RI "char \fBRSTCMP\fP"
+.br
+.ti -1c
+.RI "char \fBROWCOUNT\fP"
+.br
+.ti -1c
+.RI "char \fBSYNCPOL\fP"
+.br
+.ti -1c
+.RI "char \fBDEBUGX\fP"
+.br
+.ti -1c
+.RI "char \fBDEBUGY\fP"
+.br
+.ti -1c
+.RI "char \fBDEBUGXY\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+Definition at line 4 of file mega65\-viciv\&.h\&.
+.SH "Field Documentation"
+.PP 
+.SS "char ALPHADELAY"
+
+.PP
+Definition at line 272 of file mega65\-viciv\&.h\&.
+.SS "char B0_ADDR"
+
+.PP
+Definition at line 99 of file mega65\-viciv\&.h\&.
+.SS "char B0PIX"
+
+.PP
+Definition at line 125 of file mega65\-viciv\&.h\&.
+.SS "char B1_ADDR"
+
+.PP
+Definition at line 101 of file mega65\-viciv\&.h\&.
+.SS "char B1PIX"
+
+.PP
+Definition at line 127 of file mega65\-viciv\&.h\&.
+.SS "char B2_ADDR"
+
+.PP
+Definition at line 103 of file mega65\-viciv\&.h\&.
+.SS "char B2PIX"
+
+.PP
+Definition at line 129 of file mega65\-viciv\&.h\&.
+.SS "char B3_ADDR"
+
+.PP
+Definition at line 105 of file mega65\-viciv\&.h\&.
+.SS "char B3PIX"
+
+.PP
+Definition at line 131 of file mega65\-viciv\&.h\&.
+.SS "char B4_ADDR"
+
+.PP
+Definition at line 107 of file mega65\-viciv\&.h\&.
+.SS "char B4PIX"
+
+.PP
+Definition at line 133 of file mega65\-viciv\&.h\&.
+.SS "char B5_ADDR"
+
+.PP
+Definition at line 109 of file mega65\-viciv\&.h\&.
+.SS "char B5PIX"
+
+.PP
+Definition at line 135 of file mega65\-viciv\&.h\&.
+.SS "char B6_ADDR"
+
+.PP
+Definition at line 111 of file mega65\-viciv\&.h\&.
+.SS "char B6PIX"
+
+.PP
+Definition at line 137 of file mega65\-viciv\&.h\&.
+.SS "char B7_ADDR"
+
+.PP
+Definition at line 113 of file mega65\-viciv\&.h\&.
+.SS "char B7PIX"
+
+.PP
+Definition at line 139 of file mega65\-viciv\&.h\&.
+.SS "char BBDRPOS_HI"
+
+.PP
+Definition at line 151 of file mega65\-viciv\&.h\&.
+.SS "char BBDRPOS_LO"
+
+.PP
+Definition at line 147 of file mega65\-viciv\&.h\&.
+.SS "char BG_COLOR"
+
+.PP
+Definition at line 40 of file mega65\-viciv\&.h\&.
+.SS "char BG_COLOR1"
+
+.PP
+Definition at line 42 of file mega65\-viciv\&.h\&.
+.SS "char BG_COLOR2"
+
+.PP
+Definition at line 44 of file mega65\-viciv\&.h\&.
+.SS "char BG_COLOR3"
+
+.PP
+Definition at line 46 of file mega65\-viciv\&.h\&.
+.SS "char BORDER_COLOR"
+
+.PP
+Definition at line 38 of file mega65\-viciv\&.h\&.
+.SS "char BP16ENS"
+
+.PP
+Definition at line 266 of file mega65\-viciv\&.h\&.
+.SS "char BPCOMP"
+
+.PP
+Definition at line 115 of file mega65\-viciv\&.h\&.
+.SS "char BPX"
+
+.PP
+Definition at line 117 of file mega65\-viciv\&.h\&.
+.SS "char BPY"
+
+.PP
+Definition at line 119 of file mega65\-viciv\&.h\&.
+.SS "char CHARPTR_HILO"
+
+.PP
+Definition at line 237 of file mega65\-viciv\&.h\&.
+.SS "char CHARPTR_LOHI"
+
+.PP
+Definition at line 235 of file mega65\-viciv\&.h\&.
+.SS "char CHARPTR_LOLO"
+
+.PP
+Definition at line 233 of file mega65\-viciv\&.h\&.
+.SS "char CHARSTEP_HI"
+
+.PP
+Definition at line 197 of file mega65\-viciv\&.h\&.
+.SS "char CHARSTEP_LO"
+
+.PP
+Definition at line 195 of file mega65\-viciv\&.h\&.
+.SS "char CHRCOUNT"
+
+.PP
+Definition at line 210 of file mega65\-viciv\&.h\&.
+.SS "char CHRXSCL"
+
+.PP
+Definition at line 199 of file mega65\-viciv\&.h\&.
+.SS "char CHRYSCL"
+
+.PP
+Definition at line 201 of file mega65\-viciv\&.h\&.
+.SS "char COLPTR_HI"
+
+.PP
+Definition at line 224 of file mega65\-viciv\&.h\&.
+.SS "char COLPTR_LO"
+
+.PP
+Definition at line 222 of file mega65\-viciv\&.h\&.
+.SS "char CONTROL1"
+
+.PP
+Definition at line 22 of file mega65\-viciv\&.h\&.
+.SS "char CONTROL2"
+
+.PP
+Definition at line 27 of file mega65\-viciv\&.h\&.
+.SS "char CONTROLA"
+
+.PP
+Definition at line 83 of file mega65\-viciv\&.h\&.
+.SS "char CONTROLB"
+
+.PP
+Definition at line 94 of file mega65\-viciv\&.h\&.
+.SS "char CONTROLC"
+
+.PP
+Definition at line 187 of file mega65\-viciv\&.h\&.
+.SS "char DEBUG1"
+
+.PP
+Definition at line 229 of file mega65\-viciv\&.h\&.
+.SS "char DEBUGX"
+
+.PP
+Definition at line 299 of file mega65\-viciv\&.h\&.
+.SS "char DEBUGXY"
+
+.PP
+Definition at line 306 of file mega65\-viciv\&.h\&.
+.SS "char DEBUGY"
+
+.PP
+Definition at line 301 of file mega65\-viciv\&.h\&.
+.SS "char FNRASTER_HI"
+
+.PP
+Definition at line 177 of file mega65\-viciv\&.h\&.
+.SS "char FNRASTER_LO"
+
+.PP
+Definition at line 172 of file mega65\-viciv\&.h\&.
+.SS "char HPOS"
+
+.PP
+Definition at line 121 of file mega65\-viciv\&.h\&.
+.SS "char IRQ_ENABLE"
+
+.PP
+Definition at line 31 of file mega65\-viciv\&.h\&.
+.SS "char IRQ_STATUS"
+
+.PP
+Definition at line 30 of file mega65\-viciv\&.h\&.
+.SS "char KEY"
+
+.PP
+Definition at line 73 of file mega65\-viciv\&.h\&.
+.SS "char LIGHTPEN_X"
+
+.PP
+Definition at line 24 of file mega65\-viciv\&.h\&.
+.SS "char LIGHTPEN_Y"
+
+.PP
+Definition at line 25 of file mega65\-viciv\&.h\&.
+.SS "char MEMORY"
+
+.PP
+Definition at line 29 of file mega65\-viciv\&.h\&.
+.SS "char PALSEL"
+
+.PP
+Definition at line 264 of file mega65\-viciv\&.h\&.
+.SS "char RASLINE0"
+
+.PP
+Definition at line 258 of file mega65\-viciv\&.h\&.
+.SS "char RASTER"
+
+.PP
+Definition at line 23 of file mega65\-viciv\&.h\&.
+.SS "char ROWCOUNT"
+
+.PP
+Definition at line 291 of file mega65\-viciv\&.h\&.
+.SS "char RSTCMP"
+
+.PP
+Definition at line 289 of file mega65\-viciv\&.h\&.
+.SS "char RSTCOMP"
+
+.PP
+Definition at line 284 of file mega65\-viciv\&.h\&.
+.SS "char SBPDEBUG"
+
+.PP
+Definition at line 231 of file mega65\-viciv\&.h\&.
+.SS "char SCRNPTR_HIHI"
+
+.PP
+Definition at line 220 of file mega65\-viciv\&.h\&.
+.SS "char SCRNPTR_HILO"
+
+.PP
+Definition at line 218 of file mega65\-viciv\&.h\&.
+.SS "char SCRNPTR_LOHI"
+
+.PP
+Definition at line 216 of file mega65\-viciv\&.h\&.
+.SS "char SCRNPTR_LOLO"
+
+.PP
+Definition at line 214 of file mega65\-viciv\&.h\&.
+.SS "char SIDBDRWD_HI"
+
+.PP
+Definition at line 208 of file mega65\-viciv\&.h\&.
+.SS "char SIDBDRWD_LO"
+
+.PP
+Definition at line 203 of file mega65\-viciv\&.h\&.
+.SS "char SPR16EN"
+
+.PP
+Definition at line 239 of file mega65\-viciv\&.h\&.
+.SS "char SPRALPHAVAL"
+
+.PP
+Definition at line 276 of file mega65\-viciv\&.h\&.
+.SS "char SPRENALPHA"
+
+.PP
+Definition at line 274 of file mega65\-viciv\&.h\&.
+.SS "char SPRENV400"
+
+.PP
+Definition at line 278 of file mega65\-viciv\&.h\&.
+.SS "char SPRHGHT"
+
+.PP
+Definition at line 191 of file mega65\-viciv\&.h\&.
+.SS "char SPRHGTEN"
+
+.PP
+Definition at line 189 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE0_COLOR"
+
+.PP
+Definition at line 52 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE0_X"
+
+.PP
+Definition at line 5 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE0_Y"
+
+.PP
+Definition at line 6 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE1_COLOR"
+
+.PP
+Definition at line 54 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE1_X"
+
+.PP
+Definition at line 7 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE1_Y"
+
+.PP
+Definition at line 8 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE2_COLOR"
+
+.PP
+Definition at line 56 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE2_X"
+
+.PP
+Definition at line 9 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE2_Y"
+
+.PP
+Definition at line 10 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE3_COLOR"
+
+.PP
+Definition at line 58 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE3_X"
+
+.PP
+Definition at line 11 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE3_Y"
+
+.PP
+Definition at line 12 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE4_COLOR"
+
+.PP
+Definition at line 60 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE4_X"
+
+.PP
+Definition at line 13 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE4_Y"
+
+.PP
+Definition at line 14 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE5_COLOR"
+
+.PP
+Definition at line 62 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE5_X"
+
+.PP
+Definition at line 15 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE5_Y"
+
+.PP
+Definition at line 16 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE6_COLOR"
+
+.PP
+Definition at line 64 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE6_X"
+
+.PP
+Definition at line 17 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE6_Y"
+
+.PP
+Definition at line 18 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE7_COLOR"
+
+.PP
+Definition at line 66 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE7_X"
+
+.PP
+Definition at line 19 of file mega65\-viciv\&.h\&.
+.SS "char SPRITE7_Y"
+
+.PP
+Definition at line 20 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_BG_COLLISION"
+
+.PP
+Definition at line 36 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_COLLISION"
+
+.PP
+Definition at line 35 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_ENABLE"
+
+.PP
+Definition at line 26 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_EXPAND_X"
+
+.PP
+Definition at line 34 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_EXPAND_Y"
+
+.PP
+Definition at line 28 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_MC"
+
+.PP
+Definition at line 33 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_MCOLOR1"
+
+.PP
+Definition at line 48 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_MCOLOR2"
+
+.PP
+Definition at line 50 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_PRIORITY"
+
+.PP
+Definition at line 32 of file mega65\-viciv\&.h\&.
+.SS "char SPRITES_XMSB"
+
+.PP
+Definition at line 21 of file mega65\-viciv\&.h\&.
+.SS "char SPRPTRADR_HILO"
+
+.PP
+Definition at line 247 of file mega65\-viciv\&.h\&.
+.SS "char SPRPTRADR_LOHI"
+
+.PP
+Definition at line 243 of file mega65\-viciv\&.h\&.
+.SS "char SPRPTRADR_LOLO"
+
+.PP
+Definition at line 241 of file mega65\-viciv\&.h\&.
+.SS "char SPRX64EN"
+
+.PP
+Definition at line 193 of file mega65\-viciv\&.h\&.
+.SS "char SPRXSMSBS"
+
+.PP
+Definition at line 212 of file mega65\-viciv\&.h\&.
+.SS "char SPRYSMSBSM"
+
+.PP
+Definition at line 282 of file mega65\-viciv\&.h\&.
+.SS "char SRPYMSBS"
+
+.PP
+Definition at line 280 of file mega65\-viciv\&.h\&.
+.SS "char SYNCPOL"
+
+.PP
+Definition at line 297 of file mega65\-viciv\&.h\&.
+.SS "char TBDRPOS_HI"
+
+.PP
+Definition at line 145 of file mega65\-viciv\&.h\&.
+.SS "char TBDRPOS_LO"
+
+.PP
+Definition at line 141 of file mega65\-viciv\&.h\&.
+.SS "char TEXTXPOS_HI"
+
+.PP
+Definition at line 157 of file mega65\-viciv\&.h\&.
+.SS "char TEXTXPOS_LO"
+
+.PP
+Definition at line 153 of file mega65\-viciv\&.h\&.
+.SS "char TEXTYPOS_HI"
+
+.PP
+Definition at line 163 of file mega65\-viciv\&.h\&.
+.SS "char TEXTYPOS_LO"
+
+.PP
+Definition at line 159 of file mega65\-viciv\&.h\&.
+.SS "char UNUSED"
+
+.PP
+Definition at line 95 of file mega65\-viciv\&.h\&.
+.SS "char VPOS"
+
+.PP
+Definition at line 123 of file mega65\-viciv\&.h\&.
+.SS "char VSYNDEL"
+
+.PP
+Definition at line 268 of file mega65\-viciv\&.h\&.
+.SS "char XPOS_HI"
+
+.PP
+Definition at line 169 of file mega65\-viciv\&.h\&.
+.SS "char XPOS_LO"
+
+.PP
+Definition at line 165 of file mega65\-viciv\&.h\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

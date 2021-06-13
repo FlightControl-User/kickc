@@ -1790,3 +1790,21 @@ lsr {m1}+1
 ror {m1}
 lsr {m1}+1
 ror {m1}
+//FRAGMENT vbum1=_byte1_vwum2
+lda {m2}+1
+sta {m1}
+//FRAGMENT vbum1=vbum2_ror_7
+lda {m2}
+rol
+rol
+and #$01
+sta {m1}
+//FRAGMENT vbum1=_byte0_vwum2
+lda {m2}
+sta {m1}
+//FRAGMENT vbum1=vbum1_ror_7
+lda {m1}
+rol
+rol
+and #$01
+sta {m1}

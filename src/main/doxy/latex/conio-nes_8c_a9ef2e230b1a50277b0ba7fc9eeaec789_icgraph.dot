@@ -1,0 +1,35 @@
+digraph "gotoxy"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="gotoxy",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="conio_c64_init",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-c64_8c.html#ab28d488ce29988b56b3f01114709f6b1",tooltip=" "];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="conio_mega65_init",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-mega65_8c.html#a41ba9419c6759cd1ccd9d88b9d39e385",tooltip=" "];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="conio_plus4_init",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-plus4_8c.html#a70306d3e141b6d706461976bf684c1b2",tooltip=" "];
+  Node1 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="conio_vic20_init",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-vic20_8c.html#ad9e0d939c9ac3b7f036cdc64044f811c",tooltip=" "];
+  Node1 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="cputcxy",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-nes_8c.html#ab781d17acfbe04de590018a5117312c6",tooltip=" "];
+  Node1 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="cputsxy",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-nes_8c.html#ad43e579fd92549a34b9adfe2eb871b16",tooltip=" "];
+  Node1 -> Node8 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node8 [label="cscroll",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-nes_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee",tooltip=" "];
+  Node8 -> Node9 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="cputln",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-nes_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f",tooltip=" "];
+  Node9 -> Node10 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node10 [label="cputc",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-nes_8c.html#a5308b55039690f6cc3f500d9d18e409a",tooltip=" "];
+  Node10 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node10 -> Node11 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 [label="cputs",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-nes_8c.html#aa07942da126bd9b74f9dfd7c369fb2eb",tooltip=" "];
+  Node11 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node12 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node12 [label="cvline",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-lines_8h.html#a046fc44869300e2a0a1b2cb0ce1e90a4",tooltip=" "];
+  Node12 -> Node13 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node13 [label="cvlinexy",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$conio-lines_8h.html#af8db8ccad1c7c140f4b0e4bfa050fddb",tooltip=" "];
+  Node1 -> Node13 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+}

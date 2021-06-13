@@ -1,0 +1,10 @@
+<map id="dk.camelot64.kickc.model.operators.OperatorMinus.inferType" name="dk.camelot64.kickc.model.operators.OperatorMinus.inferType">
+<area shape="rect" id="node1" title=" " alt="" coords="5,136,241,177"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_conversion.html#a1aac56dd5bd010b2b7dd8dd019454e2a" title=" " alt="" coords="289,71,563,112"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator.html#a04f633e6dd844da3afc6e3d0eca9cf2f" title=" " alt="" coords="308,136,544,177"/>
+<area shape="rect" id="node7" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type.html#a665e746819fc4c1402b5526703166704" title=" " alt="" coords="319,201,533,243"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer_auto.html#a91fabdcc10396e73dd900bdc77e00578" title=" " alt="" coords="613,160,827,201"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer_fixed.html#a9d8a3abdd5be6f258ee6c4d458e3c670" title=" " alt="" coords="613,5,827,47"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer_fixed.html#a7197b28999ecafd79afd3b5b9b32e831" title=" " alt="" coords="611,71,829,112"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer_fixed.html#a6bd1858b4770acbd288744e25f0d7f82" title=" " alt="" coords="613,249,827,291"/>
+</map>

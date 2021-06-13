@@ -1,0 +1,1566 @@
+\hypertarget{cx16-veralib_8c}{}\doxysection{lib/cx16-\/veralib.c File Reference}
+\label{cx16-veralib_8c}\index{lib/cx16-\/veralib.c@{lib/cx16-\/veralib.c}}
+{\ttfamily \#include $<$cx16.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}cx16-\/veralib.\+h\char`\"{}}\newline
+Include dependency graph for cx16-\/veralib.c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+dword \mbox{\hyperlink{cx16-veralib_8c_a7e97f184e2178b40811ded4734466828}{vera\+\_\+ptr\+\_\+to\+\_\+address}} (byte bank, char $\ast$ptr)
+\item 
+char $\ast$ \mbox{\hyperlink{cx16-veralib_8c_a25093ddfdd908a539e6d3d358eb40973}{vera\+\_\+address\+\_\+to\+\_\+ptr}} (dword address)
+\item 
+char \mbox{\hyperlink{cx16-veralib_8c_ac87f066a648594898efc424a9efca922}{vera\+\_\+address\+\_\+to\+\_\+bank}} (dword address)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a508fbcde2f743f1008e14c41e2605154}{vera\+\_\+vram\+\_\+bank\+\_\+offset}} (byte bank, word offset, byte incr)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a6ec456b8d85ef4a7107a70340ba2dc01}{vera\+\_\+vram\+\_\+address0}} (dword bankaddr, byte incr)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a7a88ce1322bb034d77a1fe039b6cbdae}{vera\+\_\+vram\+\_\+address1}} (dword bankaddr, byte incr)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_af3744dd39d6ed68343b0dc177113c246}{vera\+\_\+display\+\_\+set\+\_\+scale\+\_\+none}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a491beea020fb4318b12e2cccb030c9b8}{vera\+\_\+display\+\_\+set\+\_\+scale\+\_\+double}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a15b7727bb9a6e6be9d2367bcf38cbf4a}{vera\+\_\+display\+\_\+set\+\_\+scale\+\_\+triple}} ()
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a74dd92aae431f90ad1b9aede933f5410}{vera\+\_\+display\+\_\+get\+\_\+hscale}} ()
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a8b4341883d6ec8f33d7196b9b94a520a}{vera\+\_\+display\+\_\+get\+\_\+vscale}} ()
+\item 
+word \mbox{\hyperlink{cx16-veralib_8c_aa2580f2ea1dc9a1baf4e09af8a0f296e}{vera\+\_\+display\+\_\+get\+\_\+height}} ()
+\item 
+word \mbox{\hyperlink{cx16-veralib_8c_aa318039c59b6faca561235266fccd06e}{vera\+\_\+display\+\_\+get\+\_\+width}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ab403b1aef9648f558c63b7a905d849e9}{vera\+\_\+layer\+\_\+set\+\_\+config}} (byte layer, byte config)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_ad65e7a3f226e041b9f8f71807ea451b8}{vera\+\_\+layer\+\_\+get\+\_\+config}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aeeccbc259ea120ca2cf9fac96ffe57f3}{vera\+\_\+layer\+\_\+set\+\_\+text\+\_\+color\+\_\+mode}} (byte layer, byte color\+\_\+mode)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aee6070a9c209b86a341eb4ad1c1ba8b6}{vera\+\_\+layer\+\_\+set\+\_\+bitmap\+\_\+mode}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aed115fc2d23b54e85e09abdd17c7343b}{vera\+\_\+layer\+\_\+set\+\_\+tilemap\+\_\+mode}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a61846c52c7da9fe067fee01f6eba091d}{vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+32}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ac3616e93cd4f7daccb424eb34d6a7ca9}{vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+64}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a86d08726744def6d988c537d5809d47e}{vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+128}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ae600abec8510f185eaefa91dd85af6b0}{vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+256}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ab834d6dfd692613b6cbad8aa26d6e877}{vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+32}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_af084578e30fdc206319894179cf7fb0b}{vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+64}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a5534b1696d52844eba05ce382ab84994}{vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+128}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ae41d6a71f1488cbdb24183b992868175}{vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+256}} (byte layer)
+\item 
+word \mbox{\hyperlink{cx16-veralib_8c_a2f8fc9875e972aaf46adf7d27d8db3c6}{vera\+\_\+layer\+\_\+get\+\_\+width}} (byte layer)
+\item 
+word \mbox{\hyperlink{cx16-veralib_8c_adf5e85a781920e7adefed1ffb76f08c0}{vera\+\_\+layer\+\_\+get\+\_\+height}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a6f2b170b81d52ba11e5cb13ce0361d4c}{vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+1\+BPP}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a37afce28b1abfb6582b32b39cf466d1b}{vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+2\+BPP}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aea394dfd352e2f3eb7282c0b6517d8b5}{vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+4\+BPP}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a6f5eecf2def598438edadb9281b8bee5}{vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+8\+BPP}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_aa290864b9aeeb1324a84adbd6bdf92d5}{vera\+\_\+layer\+\_\+get\+\_\+color\+\_\+depth}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aefd4fcb1300f9f4381937dd9299aabae}{vera\+\_\+layer\+\_\+show}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a15f661f304fc030698f0afae19f93ccd}{vera\+\_\+layer\+\_\+hide}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_aa0003e78d9d7ed4bb4e8005b0eed6afd}{vera\+\_\+layer\+\_\+is\+\_\+visible}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aa1b6724f7f555fe573a2da5d08fa767b}{vera\+\_\+layer\+\_\+set\+\_\+mapbase}} (byte layer, byte mapbase)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_afa3560f55c8c78c27024d252cacec140}{vera\+\_\+layer\+\_\+set\+\_\+mapbase\+\_\+address}} (byte layer, dword mapbase\+\_\+address)
+\item 
+dword \mbox{\hyperlink{cx16-veralib_8c_aabe24f572a9362fda74ade16a863ea00}{vera\+\_\+layer\+\_\+get\+\_\+mapbase\+\_\+address}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a393c7db17d3b795ea9dd2948da1af995}{vera\+\_\+layer\+\_\+get\+\_\+mapbase\+\_\+bank}} (byte layer)
+\item 
+word \mbox{\hyperlink{cx16-veralib_8c_a5abd9e1e8e3a25eba7b866a9cd85b670}{vera\+\_\+layer\+\_\+get\+\_\+mapbase\+\_\+offset}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_af22e0bf09749052afe781642216bddb2}{vera\+\_\+layer\+\_\+get\+\_\+mapbase}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aa85baebf6cacc5f39362323b47bc202e}{vera\+\_\+layer\+\_\+set\+\_\+tilebase}} (byte layer, byte tilebase)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a5dce2e7b0c290ec388f9211948f8a74f}{vera\+\_\+layer\+\_\+get\+\_\+tilebase}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a5644a536b4ff2b500e1222e5f15b7c82}{vera\+\_\+layer\+\_\+set\+\_\+tilebase\+\_\+address}} (byte layer, dword tilebase\+\_\+address)
+\item 
+dword \mbox{\hyperlink{cx16-veralib_8c_a91e63e63e0d6aa19f9eeb95d638b2174}{vera\+\_\+layer\+\_\+get\+\_\+tilebase\+\_\+address}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a3fa83b1c12e9d60e8b696f2014003ab0}{vera\+\_\+layer\+\_\+set\+\_\+textcolor}} (byte layer, byte color)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_aa19e97edafbd1f0c2aff155f8c3c5082}{vera\+\_\+layer\+\_\+get\+\_\+textcolor}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_ab8e76e682949d0a0b16751d81f769b35}{vera\+\_\+layer\+\_\+set\+\_\+backcolor}} (byte layer, byte color)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a4b6eca37d6603e39538d9f33e262367c}{vera\+\_\+layer\+\_\+get\+\_\+backcolor}} (byte layer)
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_ab7c5703bfe8d1e3c54f7ac7acc476932}{vera\+\_\+layer\+\_\+get\+\_\+color}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_adfc46a190ab36635479a603966f9378e}{vera\+\_\+layer\+\_\+set\+\_\+horizontal\+\_\+scroll}} (byte layer, word \mbox{\hyperlink{cx16-conio_8c_ab5b88d60a1ae4b230d9012fb6dc85daf}{scroll}})
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a754b449b4a4ae283976391b98e124331}{vera\+\_\+layer\+\_\+set\+\_\+vertical\+\_\+scroll}} (byte layer, word \mbox{\hyperlink{cx16-conio_8c_ab5b88d60a1ae4b230d9012fb6dc85daf}{scroll}})
+\item 
+byte \mbox{\hyperlink{cx16-veralib_8c_a5716e23b53578781bb391d51dfdca6e4}{vera\+\_\+layer\+\_\+get\+\_\+rowshift}} (byte layer)
+\item 
+word \mbox{\hyperlink{cx16-veralib_8c_a0d8a6566895ce4910013648ddd17c41b}{vera\+\_\+layer\+\_\+get\+\_\+rowskip}} (byte layer)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a42e3df54567861a6019d1fddfa7a6029}{vera\+\_\+layer\+\_\+mode\+\_\+tile}} (byte layer, dword mapbase\+\_\+address, dword tilebase\+\_\+address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, byte color\+\_\+depth)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a7d8c37528eff8cee225bf91d9bd3d99f}{vera\+\_\+layer\+\_\+mode\+\_\+text}} (byte layer, dword mapbase\+\_\+address, dword tilebase\+\_\+address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, word color\+\_\+mode)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a91f66e8de4ad32bf296d6e606dc08819}{vera\+\_\+layer\+\_\+mode\+\_\+bitmap}} (byte layer, dword bitmap\+\_\+address, word mapwidth, word color\+\_\+depth)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a0e9972914dfc0d8a5882221dce44ba9d}{vera\+\_\+sprite\+\_\+address}} (byte sprite, dword address)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a05bff18279d9b1a60070d376f0b71586}{vera\+\_\+sprite\+\_\+ptr}} (byte sprite, char bank, void $\ast$ptr)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a51219016095a7655a86658687722ace8}{vera\+\_\+sprite\+\_\+xy}} (byte sprite, word x, word y)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a2da8f06b2945a52191b555e6c723d129}{vera\+\_\+sprite\+\_\+4bpp}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a2ed02c6ce5cc98ddf6c881c50028e1f4}{vera\+\_\+sprite\+\_\+8bpp}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a6c7d324fb3d066ae7518ce43d727140e}{vera\+\_\+sprite\+\_\+bpp}} (byte sprite, byte bpp)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a4f2187d17fb00a40a47ec44b6c1d341f}{vera\+\_\+sprite\+\_\+hflip\+\_\+on}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ab6a9e26766a0ad7f791fce0ada5c6c45}{vera\+\_\+sprite\+\_\+hflip\+\_\+off}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ac57b8368c2c7c8dfa9b6120cddd1771e}{vera\+\_\+sprite\+\_\+hflip}} (byte sprite, byte hflip)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a2286025c737bcae761a61e2ee8112e7c}{vera\+\_\+sprite\+\_\+vflip\+\_\+on}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a833436344fa73878e1ab3eafaf96d431}{vera\+\_\+sprite\+\_\+vflip\+\_\+off}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a4c7a7af507b922bcd869ad38104bbed4}{vera\+\_\+sprite\+\_\+vflip}} (byte sprite, byte vflip)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aece6237f61792fd72739a9759a648fb2}{vera\+\_\+sprite\+\_\+disable}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a9c3a480dd4756ddd233560bd25df6244}{vera\+\_\+sprite\+\_\+zdepth\+\_\+between\+\_\+background\+\_\+and\+\_\+layer0}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a1d2d5fd9749b5945a232bbdb57713487}{vera\+\_\+sprite\+\_\+zdepth\+\_\+between\+\_\+layer0\+\_\+and\+\_\+layer1}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a76920c9886cfa4765f011655e72d1fc2}{vera\+\_\+sprite\+\_\+zdepth\+\_\+in\+\_\+front}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ad84d57deb9efeb92a7f246af1cbcffe9}{vera\+\_\+sprite\+\_\+zdepth}} (byte sprite, byte zdepth)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a05282b1e091e584ef101889998e641de}{vera\+\_\+sprite\+\_\+width\+\_\+8}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a82967f81f929c3f35ef7378b0378512a}{vera\+\_\+sprite\+\_\+width\+\_\+16}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ae21841beda27c6de095dea7ab727255b}{vera\+\_\+sprite\+\_\+width\+\_\+32}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a2eeb383b12b3ece9d434692b56703a49}{vera\+\_\+sprite\+\_\+width\+\_\+64}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a2e0273c34d3426d6be5bf06b8e09f837}{vera\+\_\+sprite\+\_\+width}} (byte sprite, byte width)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a947743d12e6f2aabd611d1b8e3b8cc72}{vera\+\_\+sprite\+\_\+height\+\_\+8}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a105fedd950aff5352e2b9869fd053e70}{vera\+\_\+sprite\+\_\+height\+\_\+16}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a3f0a5988a7791b0e0d70501a8cb0e870}{vera\+\_\+sprite\+\_\+height\+\_\+32}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ad1e23a8f91943c407d613df32543011b}{vera\+\_\+sprite\+\_\+height\+\_\+64}} (byte sprite)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a9782d14688a0e2ab9f700a9029803bba}{vera\+\_\+sprite\+\_\+height}} (byte sprite, byte height)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a3fdf4ac309f21690b4e6dcc42c099b85}{vera\+\_\+sprite\+\_\+palette\+\_\+offset}} (byte sprite, byte palette\+\_\+offset)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_af72beb9b51cf38119935d5e50eb581ff}{vera\+\_\+sprite\+\_\+collision\+\_\+mask}} (byte sprite, byte mask)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a5682170d20074bd3f026876a9503e3ec}{vera\+\_\+sprite\+\_\+attributes\+\_\+set}} (byte sprite, struct \mbox{\hyperlink{struct_v_e_r_a___s_p_r_i_t_e}{VERA\+\_\+\+SPRITE}} sprite\+\_\+attr)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aba902fba0a1a4cdddbe3e95600e502e6}{vera\+\_\+sprite\+\_\+attributes\+\_\+get}} (byte sprite, struct \mbox{\hyperlink{struct_v_e_r_a___s_p_r_i_t_e}{VERA\+\_\+\+SPRITE}} $\ast$sprite\+\_\+attr)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a3d9bacf1607310975023a2b5923ddcc4}{vera\+\_\+sprites\+\_\+show}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a370646c9566b22dd58bd837ee4176693}{vera\+\_\+sprites\+\_\+hide}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a555af7ade72c4e7143bc8eada3af6b8a}{vera\+\_\+sprites\+\_\+collision\+\_\+on}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aa61b24cc3417e31010897719eb3f50c3}{vera\+\_\+sprites\+\_\+collision\+\_\+off}} ()
+\item 
+char \mbox{\hyperlink{cx16-veralib_8c_aed1e9a91f7da50e367a7f48eabbe6236}{vera\+\_\+sprite\+\_\+is\+\_\+collision}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aea2add5c4d30e5ffe89a83bb89c8baf1}{vera\+\_\+sprite\+\_\+collision\+\_\+clear}} ()
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_a0bdd6d8f8bc988a5c9f018ac99b7879d}{vera\+\_\+tile\+\_\+area}} (byte layer, word tileindex, byte x, byte y, byte w, byte h, byte hflip, byte vflip, byte offset)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_ab9543a1bc2d3eb090e89f103b76d69e6}{vera\+\_\+cpy\+\_\+vram\+\_\+vram}} (dword vsrc, dword vdest, dword num)
+\item 
+void \mbox{\hyperlink{cx16-veralib_8c_aa91ba297964748d08bda1eb52d411476}{vera\+\_\+cpy\+\_\+bank\+\_\+vram}} (dword bsrc, dword vdest, dword num)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+mem volatile word \mbox{\hyperlink{cx16-veralib_8c_aebaa5928f6e880d5e2026c5a36c48c3d}{vera\+\_\+mapbase\+\_\+offset}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile byte \mbox{\hyperlink{cx16-veralib_8c_a961b0495a1b11774f564f816994e6f61}{vera\+\_\+mapbase\+\_\+bank}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile dword \mbox{\hyperlink{cx16-veralib_8c_ab08f618f5894c8f7fb91b36db9a4287a}{vera\+\_\+mapbase\+\_\+address}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile word \mbox{\hyperlink{cx16-veralib_8c_aa3f86ffb2521f6a467b39689678b98a3}{vera\+\_\+tilebase\+\_\+offset}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile byte \mbox{\hyperlink{cx16-veralib_8c_af1c902dcf55b0bbf6ed1b9a1b6fd5583}{vera\+\_\+tilebase\+\_\+bank}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile dword \mbox{\hyperlink{cx16-veralib_8c_abda9ce87cda92c3377a1245b27343872}{vera\+\_\+tilebase\+\_\+address}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile byte \mbox{\hyperlink{cx16-veralib_8c_a5d73e1c4467d8e7d521bc4d90754bc7e}{vera\+\_\+layer\+\_\+rowshift}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem volatile word \mbox{\hyperlink{cx16-veralib_8c_a0dc177d48963be5dfe9a9172b4dec223}{vera\+\_\+layer\+\_\+rowskip}} \mbox{[}2\mbox{]} = \{0,0\}
+\item 
+\+\_\+\+\_\+mem const byte \mbox{\hyperlink{cx16-veralib_8c_a54868bd8997536e2e78e456ca0bf5642}{vera\+\_\+layer\+\_\+hflip}} \mbox{[}2\mbox{]} = \{0,0x04\}
+\item 
+\+\_\+\+\_\+mem const byte \mbox{\hyperlink{cx16-veralib_8c_a6eba695aca5c1b6be13d804242f3d1ef}{vera\+\_\+layer\+\_\+vflip}} \mbox{[}2\mbox{]} = \{0,0x08\}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_a0f4ca76bd3e4b3f8f3a4918605a4e543}{vera\+\_\+layer\+\_\+config}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a0a8dab4773e16f9ab29f369cd3ca138e}{VERA\+\_\+\+L0\+\_\+\+CONFIG}}, \mbox{\hyperlink{cx16-vera_8h_a7ec9dd1c5d687edd293fb0a950343cee}{VERA\+\_\+\+L1\+\_\+\+CONFIG}}\}
+\item 
+\+\_\+\+\_\+mem byte \mbox{\hyperlink{cx16-veralib_8c_a0834e76e2da775f1090d66e93e747fce}{vera\+\_\+layer\+\_\+enable}} \mbox{[}2\mbox{]} = \{ \mbox{\hyperlink{cx16-vera_8h_a42ff44eeb96843f8d06cb5a4c87e4021}{VERA\+\_\+\+LAYER0\+\_\+\+ENABLE}}, \mbox{\hyperlink{cx16-vera_8h_af23936639b2efaa0f52891932b04e6fb}{VERA\+\_\+\+LAYER1\+\_\+\+ENABLE}} \}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_a16d5f01453f7b0162328337a345d5623}{vera\+\_\+layer\+\_\+mapbase}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_ab9573542a15f14e6fef283ed21cbe4a7}{VERA\+\_\+\+L0\+\_\+\+MAPBASE}}, \mbox{\hyperlink{cx16-vera_8h_ac4dd34a58c3d8e13201041dafdb5908a}{VERA\+\_\+\+L1\+\_\+\+MAPBASE}}\}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_aff14821f8c0e96c715b2f12e83d189f0}{vera\+\_\+layer\+\_\+tilebase}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a309b9d22de3dfc9476bc0a8f232991a8}{VERA\+\_\+\+L0\+\_\+\+TILEBASE}}, \mbox{\hyperlink{cx16-vera_8h_ad00e792b8436d17eb385830e2815ebbd}{VERA\+\_\+\+L1\+\_\+\+TILEBASE}}\}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_aeed06339d7d1f4d0338732f179d8d7dd}{vera\+\_\+layer\+\_\+vscroll\+\_\+l}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a4a0dd59e2e67b8e2d9fbb31b1da8e516}{VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+L}}, \mbox{\hyperlink{cx16-vera_8h_a061d49d89d747d60e3c21d1b77113a97}{VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+L}}\}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_af9bd5921831e6d0bd8a278984f3532be}{vera\+\_\+layer\+\_\+vscroll\+\_\+h}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a6c54511eb99bf64dc3b36bcfb7af4956}{VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+H}}, \mbox{\hyperlink{cx16-vera_8h_a568c759e3d11aa733cbb7c50ef9b487d}{VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+H}}\}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_adb84f9dd86bd644dcbc956cb14b0db99}{vera\+\_\+layer\+\_\+hscroll\+\_\+l}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_af111d53b79ecf3c80b16b5bfaeb5fd8e}{VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+L}}, \mbox{\hyperlink{cx16-vera_8h_a631f36668bc3c03062bd3c5099b1e4b3}{VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+L}}\}
+\item 
+\+\_\+\+\_\+mem byte $\ast$ \mbox{\hyperlink{cx16-veralib_8c_a43df102ce6e017c2cee55ab806b8f2d5}{vera\+\_\+layer\+\_\+hscroll\+\_\+h}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_af080494929265c9b62bc32707947c9ec}{VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+H}}, \mbox{\hyperlink{cx16-vera_8h_ae7c03b1f40811c3e07812c30494643b8}{VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+H}}\}
+\item 
+\+\_\+\+\_\+mem byte \mbox{\hyperlink{cx16-veralib_8c_a944ccec6e1a350448573a565430504bd}{vera\+\_\+layer\+\_\+textcolor}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{vic20_8h_ab1819f3edb4afbd5fdd44eb050acecc8}{WHITE}}, \mbox{\hyperlink{vic20_8h_ab1819f3edb4afbd5fdd44eb050acecc8}{WHITE}}\}
+\item 
+\+\_\+\+\_\+mem byte \mbox{\hyperlink{cx16-veralib_8c_a747b6c6c6419f84a51ec638d7d685347}{vera\+\_\+layer\+\_\+backcolor}} \mbox{[}2\mbox{]} = \{\mbox{\hyperlink{vic20_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}}, \mbox{\hyperlink{vic20_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}}\}
+\item 
+\+\_\+\+\_\+mem byte \mbox{\hyperlink{cx16-veralib_8c_a75eaf2891a844e2d37429012a4c1cdeb}{hscale}} \mbox{[}4\mbox{]} = \{0,128,64,32\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{cx16-veralib_8c_ac87f066a648594898efc424a9efca922}\label{cx16-veralib_8c_ac87f066a648594898efc424a9efca922}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_address\_to\_bank@{vera\_address\_to\_bank}}
+\index{vera\_address\_to\_bank@{vera\_address\_to\_bank}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_address\_to\_bank()}{vera\_address\_to\_bank()}}
+{\footnotesize\ttfamily char vera\+\_\+address\+\_\+to\+\_\+bank (\begin{DoxyParamCaption}\item[{dword}]{address }\end{DoxyParamCaption})}
+
+
+
+Definition at line 57 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a25093ddfdd908a539e6d3d358eb40973}\label{cx16-veralib_8c_a25093ddfdd908a539e6d3d358eb40973}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_address\_to\_ptr@{vera\_address\_to\_ptr}}
+\index{vera\_address\_to\_ptr@{vera\_address\_to\_ptr}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_address\_to\_ptr()}{vera\_address\_to\_ptr()}}
+{\footnotesize\ttfamily char$\ast$ vera\+\_\+address\+\_\+to\+\_\+ptr (\begin{DoxyParamCaption}\item[{dword}]{address }\end{DoxyParamCaption})}
+
+
+
+Definition at line 53 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aa91ba297964748d08bda1eb52d411476}\label{cx16-veralib_8c_aa91ba297964748d08bda1eb52d411476}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_cpy\_bank\_vram@{vera\_cpy\_bank\_vram}}
+\index{vera\_cpy\_bank\_vram@{vera\_cpy\_bank\_vram}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_cpy\_bank\_vram()}{vera\_cpy\_bank\_vram()}}
+{\footnotesize\ttfamily void vera\+\_\+cpy\+\_\+bank\+\_\+vram (\begin{DoxyParamCaption}\item[{dword}]{bsrc,  }\item[{dword}]{vdest,  }\item[{dword}]{num }\end{DoxyParamCaption})}
+
+
+
+Definition at line 1151 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{cx16-veralib_8c_ab9543a1bc2d3eb090e89f103b76d69e6}\label{cx16-veralib_8c_ab9543a1bc2d3eb090e89f103b76d69e6}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_cpy\_vram\_vram@{vera\_cpy\_vram\_vram}}
+\index{vera\_cpy\_vram\_vram@{vera\_cpy\_vram\_vram}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_cpy\_vram\_vram()}{vera\_cpy\_vram\_vram()}}
+{\footnotesize\ttfamily void vera\+\_\+cpy\+\_\+vram\+\_\+vram (\begin{DoxyParamCaption}\item[{dword}]{vsrc,  }\item[{dword}]{vdest,  }\item[{dword}]{num }\end{DoxyParamCaption})}
+
+
+
+Definition at line 1103 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aa2580f2ea1dc9a1baf4e09af8a0f296e}\label{cx16-veralib_8c_aa2580f2ea1dc9a1baf4e09af8a0f296e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_get\_height@{vera\_display\_get\_height}}
+\index{vera\_display\_get\_height@{vera\_display\_get\_height}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_get\_height()}{vera\_display\_get\_height()}}
+{\footnotesize\ttfamily word vera\+\_\+display\+\_\+get\+\_\+height (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 129 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{cx16-veralib_8c_a74dd92aae431f90ad1b9aede933f5410}\label{cx16-veralib_8c_a74dd92aae431f90ad1b9aede933f5410}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_get\_hscale@{vera\_display\_get\_hscale}}
+\index{vera\_display\_get\_hscale@{vera\_display\_get\_hscale}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_get\_hscale()}{vera\_display\_get\_hscale()}}
+{\footnotesize\ttfamily byte vera\+\_\+display\+\_\+get\+\_\+hscale (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 105 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{cx16-veralib_8c_a8b4341883d6ec8f33d7196b9b94a520a}\label{cx16-veralib_8c_a8b4341883d6ec8f33d7196b9b94a520a}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_get\_vscale@{vera\_display\_get\_vscale}}
+\index{vera\_display\_get\_vscale@{vera\_display\_get\_vscale}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_get\_vscale()}{vera\_display\_get\_vscale()}}
+{\footnotesize\ttfamily byte vera\+\_\+display\+\_\+get\+\_\+vscale (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 117 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{cx16-veralib_8c_aa318039c59b6faca561235266fccd06e}\label{cx16-veralib_8c_aa318039c59b6faca561235266fccd06e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_get\_width@{vera\_display\_get\_width}}
+\index{vera\_display\_get\_width@{vera\_display\_get\_width}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_get\_width()}{vera\_display\_get\_width()}}
+{\footnotesize\ttfamily word vera\+\_\+display\+\_\+get\+\_\+width (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 145 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{cx16-veralib_8c_a491beea020fb4318b12e2cccb030c9b8}\label{cx16-veralib_8c_a491beea020fb4318b12e2cccb030c9b8}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_set\_scale\_double@{vera\_display\_set\_scale\_double}}
+\index{vera\_display\_set\_scale\_double@{vera\_display\_set\_scale\_double}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_set\_scale\_double()}{vera\_display\_set\_scale\_double()}}
+{\footnotesize\ttfamily void vera\+\_\+display\+\_\+set\+\_\+scale\+\_\+double (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 95 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{cx16-veralib_8c_af3744dd39d6ed68343b0dc177113c246}\label{cx16-veralib_8c_af3744dd39d6ed68343b0dc177113c246}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_set\_scale\_none@{vera\_display\_set\_scale\_none}}
+\index{vera\_display\_set\_scale\_none@{vera\_display\_set\_scale\_none}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_set\_scale\_none()}{vera\_display\_set\_scale\_none()}}
+{\footnotesize\ttfamily void vera\+\_\+display\+\_\+set\+\_\+scale\+\_\+none (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 90 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{cx16-veralib_8c_a15b7727bb9a6e6be9d2367bcf38cbf4a}\label{cx16-veralib_8c_a15b7727bb9a6e6be9d2367bcf38cbf4a}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_display\_set\_scale\_triple@{vera\_display\_set\_scale\_triple}}
+\index{vera\_display\_set\_scale\_triple@{vera\_display\_set\_scale\_triple}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_display\_set\_scale\_triple()}{vera\_display\_set\_scale\_triple()}}
+{\footnotesize\ttfamily void vera\+\_\+display\+\_\+set\+\_\+scale\+\_\+triple (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 100 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a4b6eca37d6603e39538d9f33e262367c}\label{cx16-veralib_8c_a4b6eca37d6603e39538d9f33e262367c}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_backcolor@{vera\_layer\_get\_backcolor}}
+\index{vera\_layer\_get\_backcolor@{vera\_layer\_get\_backcolor}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_backcolor()}{vera\_layer\_get\_backcolor()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+backcolor (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 486 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 8
+\mbox{\Hypertarget{cx16-veralib_8c_ab7c5703bfe8d1e3c54f7ac7acc476932}\label{cx16-veralib_8c_ab7c5703bfe8d1e3c54f7ac7acc476932}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_color@{vera\_layer\_get\_color}}
+\index{vera\_layer\_get\_color@{vera\_layer\_get\_color}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_color()}{vera\_layer\_get\_color()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+color (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 495 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{cx16-veralib_8c_aa290864b9aeeb1324a84adbd6bdf92d5}\label{cx16-veralib_8c_aa290864b9aeeb1324a84adbd6bdf92d5}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_color\_depth@{vera\_layer\_get\_color\_depth}}
+\index{vera\_layer\_get\_color\_depth@{vera\_layer\_get\_color\_depth}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_color\_depth()}{vera\_layer\_get\_color\_depth()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+color\+\_\+depth (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 296 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 10
+\mbox{\Hypertarget{cx16-veralib_8c_ad65e7a3f226e041b9f8f71807ea451b8}\label{cx16-veralib_8c_ad65e7a3f226e041b9f8f71807ea451b8}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_config@{vera\_layer\_get\_config}}
+\index{vera\_layer\_get\_config@{vera\_layer\_get\_config}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_config()}{vera\_layer\_get\_config()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+config (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 174 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_adf5e85a781920e7adefed1ffb76f08c0}\label{cx16-veralib_8c_adf5e85a781920e7adefed1ffb76f08c0}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_height@{vera\_layer\_get\_height}}
+\index{vera\_layer\_get\_height@{vera\_layer\_get\_height}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_height()}{vera\_layer\_get\_height()}}
+{\footnotesize\ttfamily word vera\+\_\+layer\+\_\+get\+\_\+height (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 256 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 11
+\mbox{\Hypertarget{cx16-veralib_8c_af22e0bf09749052afe781642216bddb2}\label{cx16-veralib_8c_af22e0bf09749052afe781642216bddb2}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_mapbase@{vera\_layer\_get\_mapbase}}
+\index{vera\_layer\_get\_mapbase@{vera\_layer\_get\_mapbase}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_mapbase()}{vera\_layer\_get\_mapbase()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+mapbase (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 382 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aabe24f572a9362fda74ade16a863ea00}\label{cx16-veralib_8c_aabe24f572a9362fda74ade16a863ea00}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_mapbase\_address@{vera\_layer\_get\_mapbase\_address}}
+\index{vera\_layer\_get\_mapbase\_address@{vera\_layer\_get\_mapbase\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_mapbase\_address()}{vera\_layer\_get\_mapbase\_address()}}
+{\footnotesize\ttfamily dword vera\+\_\+layer\+\_\+get\+\_\+mapbase\+\_\+address (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 359 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a393c7db17d3b795ea9dd2948da1af995}\label{cx16-veralib_8c_a393c7db17d3b795ea9dd2948da1af995}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_mapbase\_bank@{vera\_layer\_get\_mapbase\_bank}}
+\index{vera\_layer\_get\_mapbase\_bank@{vera\_layer\_get\_mapbase\_bank}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_mapbase\_bank()}{vera\_layer\_get\_mapbase\_bank()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+mapbase\+\_\+bank (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 366 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 12
+\mbox{\Hypertarget{cx16-veralib_8c_a5abd9e1e8e3a25eba7b866a9cd85b670}\label{cx16-veralib_8c_a5abd9e1e8e3a25eba7b866a9cd85b670}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_mapbase\_offset@{vera\_layer\_get\_mapbase\_offset}}
+\index{vera\_layer\_get\_mapbase\_offset@{vera\_layer\_get\_mapbase\_offset}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_mapbase\_offset()}{vera\_layer\_get\_mapbase\_offset()}}
+{\footnotesize\ttfamily word vera\+\_\+layer\+\_\+get\+\_\+mapbase\+\_\+offset (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 373 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 13
+\mbox{\Hypertarget{cx16-veralib_8c_a5716e23b53578781bb391d51dfdca6e4}\label{cx16-veralib_8c_a5716e23b53578781bb391d51dfdca6e4}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_rowshift@{vera\_layer\_get\_rowshift}}
+\index{vera\_layer\_get\_rowshift@{vera\_layer\_get\_rowshift}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_rowshift()}{vera\_layer\_get\_rowshift()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+rowshift (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 523 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 14
+\mbox{\Hypertarget{cx16-veralib_8c_a0d8a6566895ce4910013648ddd17c41b}\label{cx16-veralib_8c_a0d8a6566895ce4910013648ddd17c41b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_rowskip@{vera\_layer\_get\_rowskip}}
+\index{vera\_layer\_get\_rowskip@{vera\_layer\_get\_rowskip}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_rowskip()}{vera\_layer\_get\_rowskip()}}
+{\footnotesize\ttfamily word vera\+\_\+layer\+\_\+get\+\_\+rowskip (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 530 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 15
+\mbox{\Hypertarget{cx16-veralib_8c_aa19e97edafbd1f0c2aff155f8c3c5082}\label{cx16-veralib_8c_aa19e97edafbd1f0c2aff155f8c3c5082}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_textcolor@{vera\_layer\_get\_textcolor}}
+\index{vera\_layer\_get\_textcolor@{vera\_layer\_get\_textcolor}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_textcolor()}{vera\_layer\_get\_textcolor()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+textcolor (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 466 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 16
+\mbox{\Hypertarget{cx16-veralib_8c_a5dce2e7b0c290ec388f9211948f8a74f}\label{cx16-veralib_8c_a5dce2e7b0c290ec388f9211948f8a74f}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_tilebase@{vera\_layer\_get\_tilebase}}
+\index{vera\_layer\_get\_tilebase@{vera\_layer\_get\_tilebase}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_tilebase()}{vera\_layer\_get\_tilebase()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+get\+\_\+tilebase (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 402 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a91e63e63e0d6aa19f9eeb95d638b2174}\label{cx16-veralib_8c_a91e63e63e0d6aa19f9eeb95d638b2174}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_tilebase\_address@{vera\_layer\_get\_tilebase\_address}}
+\index{vera\_layer\_get\_tilebase\_address@{vera\_layer\_get\_tilebase\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_tilebase\_address()}{vera\_layer\_get\_tilebase\_address()}}
+{\footnotesize\ttfamily dword vera\+\_\+layer\+\_\+get\+\_\+tilebase\+\_\+address (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 439 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a2f8fc9875e972aaf46adf7d27d8db3c6}\label{cx16-veralib_8c_a2f8fc9875e972aaf46adf7d27d8db3c6}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_get\_width@{vera\_layer\_get\_width}}
+\index{vera\_layer\_get\_width@{vera\_layer\_get\_width}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_get\_width()}{vera\_layer\_get\_width()}}
+{\footnotesize\ttfamily word vera\+\_\+layer\+\_\+get\+\_\+width (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 249 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 17
+\mbox{\Hypertarget{cx16-veralib_8c_a15f661f304fc030698f0afae19f93ccd}\label{cx16-veralib_8c_a15f661f304fc030698f0afae19f93ccd}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_hide@{vera\_layer\_hide}}
+\index{vera\_layer\_hide@{vera\_layer\_hide}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_hide()}{vera\_layer\_hide()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+hide (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 311 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aa0003e78d9d7ed4bb4e8005b0eed6afd}\label{cx16-veralib_8c_aa0003e78d9d7ed4bb4e8005b0eed6afd}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_is\_visible@{vera\_layer\_is\_visible}}
+\index{vera\_layer\_is\_visible@{vera\_layer\_is\_visible}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_is\_visible()}{vera\_layer\_is\_visible()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+is\+\_\+visible (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 318 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a91f66e8de4ad32bf296d6e606dc08819}\label{cx16-veralib_8c_a91f66e8de4ad32bf296d6e606dc08819}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_mode\_bitmap@{vera\_layer\_mode\_bitmap}}
+\index{vera\_layer\_mode\_bitmap@{vera\_layer\_mode\_bitmap}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_mode\_bitmap()}{vera\_layer\_mode\_bitmap()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+mode\+\_\+bitmap (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{dword}]{bitmap\+\_\+address,  }\item[{word}]{mapwidth,  }\item[{word}]{color\+\_\+depth }\end{DoxyParamCaption})}
+
+
+
+Definition at line 693 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 18
+\mbox{\Hypertarget{cx16-veralib_8c_a7d8c37528eff8cee225bf91d9bd3d99f}\label{cx16-veralib_8c_a7d8c37528eff8cee225bf91d9bd3d99f}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_mode\_text@{vera\_layer\_mode\_text}}
+\index{vera\_layer\_mode\_text@{vera\_layer\_mode\_text}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_mode\_text()}{vera\_layer\_mode\_text()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+mode\+\_\+text (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{dword}]{mapbase\+\_\+address,  }\item[{dword}]{tilebase\+\_\+address,  }\item[{word}]{mapwidth,  }\item[{word}]{mapheight,  }\item[{byte}]{tilewidth,  }\item[{byte}]{tileheight,  }\item[{word}]{color\+\_\+mode }\end{DoxyParamCaption})}
+
+
+
+Definition at line 664 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 19
+Here is the caller graph for this function\+:
+% FIG 20
+\mbox{\Hypertarget{cx16-veralib_8c_a42e3df54567861a6019d1fddfa7a6029}\label{cx16-veralib_8c_a42e3df54567861a6019d1fddfa7a6029}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_mode\_tile@{vera\_layer\_mode\_tile}}
+\index{vera\_layer\_mode\_tile@{vera\_layer\_mode\_tile}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_mode\_tile()}{vera\_layer\_mode\_tile()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+mode\+\_\+tile (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{dword}]{mapbase\+\_\+address,  }\item[{dword}]{tilebase\+\_\+address,  }\item[{word}]{mapwidth,  }\item[{word}]{mapheight,  }\item[{byte}]{tilewidth,  }\item[{byte}]{tileheight,  }\item[{byte}]{color\+\_\+depth }\end{DoxyParamCaption})}
+
+
+
+Definition at line 553 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 21
+Here is the caller graph for this function\+:
+% FIG 22
+\mbox{\Hypertarget{cx16-veralib_8c_ab8e76e682949d0a0b16751d81f769b35}\label{cx16-veralib_8c_ab8e76e682949d0a0b16751d81f769b35}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_backcolor@{vera\_layer\_set\_backcolor}}
+\index{vera\_layer\_set\_backcolor@{vera\_layer\_set\_backcolor}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_backcolor()}{vera\_layer\_set\_backcolor()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+set\+\_\+backcolor (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{byte}]{color }\end{DoxyParamCaption})}
+
+
+
+Definition at line 475 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 23
+\mbox{\Hypertarget{cx16-veralib_8c_aee6070a9c209b86a341eb4ad1c1ba8b6}\label{cx16-veralib_8c_aee6070a9c209b86a341eb4ad1c1ba8b6}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_bitmap\_mode@{vera\_layer\_set\_bitmap\_mode}}
+\index{vera\_layer\_set\_bitmap\_mode@{vera\_layer\_set\_bitmap\_mode}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_bitmap\_mode()}{vera\_layer\_set\_bitmap\_mode()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+bitmap\+\_\+mode (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 189 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a6f2b170b81d52ba11e5cb13ce0361d4c}\label{cx16-veralib_8c_a6f2b170b81d52ba11e5cb13ce0361d4c}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_color\_depth\_1BPP@{vera\_layer\_set\_color\_depth\_1BPP}}
+\index{vera\_layer\_set\_color\_depth\_1BPP@{vera\_layer\_set\_color\_depth\_1BPP}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_color\_depth\_1BPP()}{vera\_layer\_set\_color\_depth\_1BPP()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+1\+BPP (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 263 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a37afce28b1abfb6582b32b39cf466d1b}\label{cx16-veralib_8c_a37afce28b1abfb6582b32b39cf466d1b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_color\_depth\_2BPP@{vera\_layer\_set\_color\_depth\_2BPP}}
+\index{vera\_layer\_set\_color\_depth\_2BPP@{vera\_layer\_set\_color\_depth\_2BPP}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_color\_depth\_2BPP()}{vera\_layer\_set\_color\_depth\_2BPP()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+2\+BPP (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 271 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aea394dfd352e2f3eb7282c0b6517d8b5}\label{cx16-veralib_8c_aea394dfd352e2f3eb7282c0b6517d8b5}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_color\_depth\_4BPP@{vera\_layer\_set\_color\_depth\_4BPP}}
+\index{vera\_layer\_set\_color\_depth\_4BPP@{vera\_layer\_set\_color\_depth\_4BPP}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_color\_depth\_4BPP()}{vera\_layer\_set\_color\_depth\_4BPP()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+4\+BPP (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 279 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a6f5eecf2def598438edadb9281b8bee5}\label{cx16-veralib_8c_a6f5eecf2def598438edadb9281b8bee5}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_color\_depth\_8BPP@{vera\_layer\_set\_color\_depth\_8BPP}}
+\index{vera\_layer\_set\_color\_depth\_8BPP@{vera\_layer\_set\_color\_depth\_8BPP}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_color\_depth\_8BPP()}{vera\_layer\_set\_color\_depth\_8BPP()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+color\+\_\+depth\+\_\+8\+BPP (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 287 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ab403b1aef9648f558c63b7a905d849e9}\label{cx16-veralib_8c_ab403b1aef9648f558c63b7a905d849e9}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_config@{vera\_layer\_set\_config}}
+\index{vera\_layer\_set\_config@{vera\_layer\_set\_config}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_config()}{vera\_layer\_set\_config()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+config (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{byte}]{config }\end{DoxyParamCaption})}
+
+
+
+Definition at line 166 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 24
+\mbox{\Hypertarget{cx16-veralib_8c_a5534b1696d52844eba05ce382ab84994}\label{cx16-veralib_8c_a5534b1696d52844eba05ce382ab84994}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_height\_128@{vera\_layer\_set\_height\_128}}
+\index{vera\_layer\_set\_height\_128@{vera\_layer\_set\_height\_128}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_height\_128()}{vera\_layer\_set\_height\_128()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+128 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 236 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ae41d6a71f1488cbdb24183b992868175}\label{cx16-veralib_8c_ae41d6a71f1488cbdb24183b992868175}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_height\_256@{vera\_layer\_set\_height\_256}}
+\index{vera\_layer\_set\_height\_256@{vera\_layer\_set\_height\_256}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_height\_256()}{vera\_layer\_set\_height\_256()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+256 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 241 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ab834d6dfd692613b6cbad8aa26d6e877}\label{cx16-veralib_8c_ab834d6dfd692613b6cbad8aa26d6e877}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_height\_32@{vera\_layer\_set\_height\_32}}
+\index{vera\_layer\_set\_height\_32@{vera\_layer\_set\_height\_32}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_height\_32()}{vera\_layer\_set\_height\_32()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+32 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 226 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_af084578e30fdc206319894179cf7fb0b}\label{cx16-veralib_8c_af084578e30fdc206319894179cf7fb0b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_height\_64@{vera\_layer\_set\_height\_64}}
+\index{vera\_layer\_set\_height\_64@{vera\_layer\_set\_height\_64}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_height\_64()}{vera\_layer\_set\_height\_64()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+height\+\_\+64 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 231 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_adfc46a190ab36635479a603966f9378e}\label{cx16-veralib_8c_adfc46a190ab36635479a603966f9378e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_horizontal\_scroll@{vera\_layer\_set\_horizontal\_scroll}}
+\index{vera\_layer\_set\_horizontal\_scroll@{vera\_layer\_set\_horizontal\_scroll}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_horizontal\_scroll()}{vera\_layer\_set\_horizontal\_scroll()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+horizontal\+\_\+scroll (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{word}]{scroll }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 507 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 25
+\mbox{\Hypertarget{cx16-veralib_8c_aa1b6724f7f555fe573a2da5d08fa767b}\label{cx16-veralib_8c_aa1b6724f7f555fe573a2da5d08fa767b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_mapbase@{vera\_layer\_set\_mapbase}}
+\index{vera\_layer\_set\_mapbase@{vera\_layer\_set\_mapbase}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_mapbase()}{vera\_layer\_set\_mapbase()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+mapbase (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{byte}]{mapbase }\end{DoxyParamCaption})}
+
+
+
+Definition at line 328 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 26
+\mbox{\Hypertarget{cx16-veralib_8c_afa3560f55c8c78c27024d252cacec140}\label{cx16-veralib_8c_afa3560f55c8c78c27024d252cacec140}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_mapbase\_address@{vera\_layer\_set\_mapbase\_address}}
+\index{vera\_layer\_set\_mapbase\_address@{vera\_layer\_set\_mapbase\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_mapbase\_address()}{vera\_layer\_set\_mapbase\_address()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+mapbase\+\_\+address (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{dword}]{mapbase\+\_\+address }\end{DoxyParamCaption})}
+
+
+
+Definition at line 340 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 27
+\mbox{\Hypertarget{cx16-veralib_8c_aeeccbc259ea120ca2cf9fac96ffe57f3}\label{cx16-veralib_8c_aeeccbc259ea120ca2cf9fac96ffe57f3}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_text\_color\_mode@{vera\_layer\_set\_text\_color\_mode}}
+\index{vera\_layer\_set\_text\_color\_mode@{vera\_layer\_set\_text\_color\_mode}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_text\_color\_mode()}{vera\_layer\_set\_text\_color\_mode()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+text\+\_\+color\+\_\+mode (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{byte}]{color\+\_\+mode }\end{DoxyParamCaption})}
+
+
+
+Definition at line 181 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 28
+\mbox{\Hypertarget{cx16-veralib_8c_a3fa83b1c12e9d60e8b696f2014003ab0}\label{cx16-veralib_8c_a3fa83b1c12e9d60e8b696f2014003ab0}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_textcolor@{vera\_layer\_set\_textcolor}}
+\index{vera\_layer\_set\_textcolor@{vera\_layer\_set\_textcolor}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_textcolor()}{vera\_layer\_set\_textcolor()}}
+{\footnotesize\ttfamily byte vera\+\_\+layer\+\_\+set\+\_\+textcolor (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{byte}]{color }\end{DoxyParamCaption})}
+
+
+
+Definition at line 455 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 29
+\mbox{\Hypertarget{cx16-veralib_8c_aa85baebf6cacc5f39362323b47bc202e}\label{cx16-veralib_8c_aa85baebf6cacc5f39362323b47bc202e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_tilebase@{vera\_layer\_set\_tilebase}}
+\index{vera\_layer\_set\_tilebase@{vera\_layer\_set\_tilebase}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_tilebase()}{vera\_layer\_set\_tilebase()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+tilebase (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{byte}]{tilebase }\end{DoxyParamCaption})}
+
+
+
+Definition at line 392 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 30
+\mbox{\Hypertarget{cx16-veralib_8c_a5644a536b4ff2b500e1222e5f15b7c82}\label{cx16-veralib_8c_a5644a536b4ff2b500e1222e5f15b7c82}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_tilebase\_address@{vera\_layer\_set\_tilebase\_address}}
+\index{vera\_layer\_set\_tilebase\_address@{vera\_layer\_set\_tilebase\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_tilebase\_address()}{vera\_layer\_set\_tilebase\_address()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+tilebase\+\_\+address (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{dword}]{tilebase\+\_\+address }\end{DoxyParamCaption})}
+
+
+
+Definition at line 414 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 31
+\mbox{\Hypertarget{cx16-veralib_8c_aed115fc2d23b54e85e09abdd17c7343b}\label{cx16-veralib_8c_aed115fc2d23b54e85e09abdd17c7343b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_tilemap\_mode@{vera\_layer\_set\_tilemap\_mode}}
+\index{vera\_layer\_set\_tilemap\_mode@{vera\_layer\_set\_tilemap\_mode}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_tilemap\_mode()}{vera\_layer\_set\_tilemap\_mode()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+tilemap\+\_\+mode (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})}
+
+
+
+Definition at line 197 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a754b449b4a4ae283976391b98e124331}\label{cx16-veralib_8c_a754b449b4a4ae283976391b98e124331}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_vertical\_scroll@{vera\_layer\_set\_vertical\_scroll}}
+\index{vera\_layer\_set\_vertical\_scroll@{vera\_layer\_set\_vertical\_scroll}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_vertical\_scroll()}{vera\_layer\_set\_vertical\_scroll()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+vertical\+\_\+scroll (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{word}]{scroll }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 515 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 32
+\mbox{\Hypertarget{cx16-veralib_8c_a86d08726744def6d988c537d5809d47e}\label{cx16-veralib_8c_a86d08726744def6d988c537d5809d47e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_width\_128@{vera\_layer\_set\_width\_128}}
+\index{vera\_layer\_set\_width\_128@{vera\_layer\_set\_width\_128}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_width\_128()}{vera\_layer\_set\_width\_128()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+128 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 216 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ae600abec8510f185eaefa91dd85af6b0}\label{cx16-veralib_8c_ae600abec8510f185eaefa91dd85af6b0}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_width\_256@{vera\_layer\_set\_width\_256}}
+\index{vera\_layer\_set\_width\_256@{vera\_layer\_set\_width\_256}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_width\_256()}{vera\_layer\_set\_width\_256()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+256 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 221 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a61846c52c7da9fe067fee01f6eba091d}\label{cx16-veralib_8c_a61846c52c7da9fe067fee01f6eba091d}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_width\_32@{vera\_layer\_set\_width\_32}}
+\index{vera\_layer\_set\_width\_32@{vera\_layer\_set\_width\_32}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_width\_32()}{vera\_layer\_set\_width\_32()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+32 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 205 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ac3616e93cd4f7daccb424eb34d6a7ca9}\label{cx16-veralib_8c_ac3616e93cd4f7daccb424eb34d6a7ca9}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_set\_width\_64@{vera\_layer\_set\_width\_64}}
+\index{vera\_layer\_set\_width\_64@{vera\_layer\_set\_width\_64}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_set\_width\_64()}{vera\_layer\_set\_width\_64()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+set\+\_\+width\+\_\+64 (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 210 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aefd4fcb1300f9f4381937dd9299aabae}\label{cx16-veralib_8c_aefd4fcb1300f9f4381937dd9299aabae}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_show@{vera\_layer\_show}}
+\index{vera\_layer\_show@{vera\_layer\_show}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_show()}{vera\_layer\_show()}}
+{\footnotesize\ttfamily void vera\+\_\+layer\+\_\+show (\begin{DoxyParamCaption}\item[{byte}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 303 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a7e97f184e2178b40811ded4734466828}\label{cx16-veralib_8c_a7e97f184e2178b40811ded4734466828}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_ptr\_to\_address@{vera\_ptr\_to\_address}}
+\index{vera\_ptr\_to\_address@{vera\_ptr\_to\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_ptr\_to\_address()}{vera\_ptr\_to\_address()}}
+{\footnotesize\ttfamily dword vera\+\_\+ptr\+\_\+to\+\_\+address (\begin{DoxyParamCaption}\item[{byte}]{bank,  }\item[{char $\ast$}]{ptr }\end{DoxyParamCaption})}
+
+
+
+Definition at line 47 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a2da8f06b2945a52191b555e6c723d129}\label{cx16-veralib_8c_a2da8f06b2945a52191b555e6c723d129}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_4bpp@{vera\_sprite\_4bpp}}
+\index{vera\_sprite\_4bpp@{vera\_sprite\_4bpp}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_4bpp()}{vera\_sprite\_4bpp()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+4bpp (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 775 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 33
+\mbox{\Hypertarget{cx16-veralib_8c_a2ed02c6ce5cc98ddf6c881c50028e1f4}\label{cx16-veralib_8c_a2ed02c6ce5cc98ddf6c881c50028e1f4}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_8bpp@{vera\_sprite\_8bpp}}
+\index{vera\_sprite\_8bpp@{vera\_sprite\_8bpp}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_8bpp()}{vera\_sprite\_8bpp()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+8bpp (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 784 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 34
+\mbox{\Hypertarget{cx16-veralib_8c_a0e9972914dfc0d8a5882221dce44ba9d}\label{cx16-veralib_8c_a0e9972914dfc0d8a5882221dce44ba9d}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_address@{vera\_sprite\_address}}
+\index{vera\_sprite\_address@{vera\_sprite\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_address()}{vera\_sprite\_address()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+address (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{dword}]{address }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 743 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aba902fba0a1a4cdddbe3e95600e502e6}\label{cx16-veralib_8c_aba902fba0a1a4cdddbe3e95600e502e6}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_attributes\_get@{vera\_sprite\_attributes\_get}}
+\index{vera\_sprite\_attributes\_get@{vera\_sprite\_attributes\_get}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_attributes\_get()}{vera\_sprite\_attributes\_get()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+attributes\+\_\+get (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{struct \mbox{\hyperlink{struct_v_e_r_a___s_p_r_i_t_e}{VERA\+\_\+\+SPRITE}} $\ast$}]{sprite\+\_\+attr }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1036 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 35
+\mbox{\Hypertarget{cx16-veralib_8c_a5682170d20074bd3f026876a9503e3ec}\label{cx16-veralib_8c_a5682170d20074bd3f026876a9503e3ec}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_attributes\_set@{vera\_sprite\_attributes\_set}}
+\index{vera\_sprite\_attributes\_set@{vera\_sprite\_attributes\_set}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_attributes\_set()}{vera\_sprite\_attributes\_set()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+attributes\+\_\+set (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{struct \mbox{\hyperlink{struct_v_e_r_a___s_p_r_i_t_e}{VERA\+\_\+\+SPRITE}}}]{sprite\+\_\+attr }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1031 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 36
+\mbox{\Hypertarget{cx16-veralib_8c_a6c7d324fb3d066ae7518ce43d727140e}\label{cx16-veralib_8c_a6c7d324fb3d066ae7518ce43d727140e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_bpp@{vera\_sprite\_bpp}}
+\index{vera\_sprite\_bpp@{vera\_sprite\_bpp}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_bpp()}{vera\_sprite\_bpp()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+bpp (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{bpp }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 793 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 37
+\mbox{\Hypertarget{cx16-veralib_8c_aea2add5c4d30e5ffe89a83bb89c8baf1}\label{cx16-veralib_8c_aea2add5c4d30e5ffe89a83bb89c8baf1}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_collision\_clear@{vera\_sprite\_collision\_clear}}
+\index{vera\_sprite\_collision\_clear@{vera\_sprite\_collision\_clear}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_collision\_clear()}{vera\_sprite\_collision\_clear()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+collision\+\_\+clear (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1063 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_af72beb9b51cf38119935d5e50eb581ff}\label{cx16-veralib_8c_af72beb9b51cf38119935d5e50eb581ff}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_collision\_mask@{vera\_sprite\_collision\_mask}}
+\index{vera\_sprite\_collision\_mask@{vera\_sprite\_collision\_mask}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_collision\_mask()}{vera\_sprite\_collision\_mask()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+collision\+\_\+mask (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{mask }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1022 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aece6237f61792fd72739a9759a648fb2}\label{cx16-veralib_8c_aece6237f61792fd72739a9759a648fb2}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_disable@{vera\_sprite\_disable}}
+\index{vera\_sprite\_disable@{vera\_sprite\_disable}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_disable()}{vera\_sprite\_disable()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+disable (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 853 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 38
+\mbox{\Hypertarget{cx16-veralib_8c_a9782d14688a0e2ab9f700a9029803bba}\label{cx16-veralib_8c_a9782d14688a0e2ab9f700a9029803bba}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_height@{vera\_sprite\_height}}
+\index{vera\_sprite\_height@{vera\_sprite\_height}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_height()}{vera\_sprite\_height()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+height (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{height }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 996 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 39
+\mbox{\Hypertarget{cx16-veralib_8c_a105fedd950aff5352e2b9869fd053e70}\label{cx16-veralib_8c_a105fedd950aff5352e2b9869fd053e70}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_height\_16@{vera\_sprite\_height\_16}}
+\index{vera\_sprite\_height\_16@{vera\_sprite\_height\_16}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_height\_16()}{vera\_sprite\_height\_16()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+height\+\_\+16 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 969 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 40
+\mbox{\Hypertarget{cx16-veralib_8c_a3f0a5988a7791b0e0d70501a8cb0e870}\label{cx16-veralib_8c_a3f0a5988a7791b0e0d70501a8cb0e870}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_height\_32@{vera\_sprite\_height\_32}}
+\index{vera\_sprite\_height\_32@{vera\_sprite\_height\_32}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_height\_32()}{vera\_sprite\_height\_32()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+height\+\_\+32 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 978 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 41
+\mbox{\Hypertarget{cx16-veralib_8c_ad1e23a8f91943c407d613df32543011b}\label{cx16-veralib_8c_ad1e23a8f91943c407d613df32543011b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_height\_64@{vera\_sprite\_height\_64}}
+\index{vera\_sprite\_height\_64@{vera\_sprite\_height\_64}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_height\_64()}{vera\_sprite\_height\_64()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+height\+\_\+64 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 987 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 42
+\mbox{\Hypertarget{cx16-veralib_8c_a947743d12e6f2aabd611d1b8e3b8cc72}\label{cx16-veralib_8c_a947743d12e6f2aabd611d1b8e3b8cc72}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_height\_8@{vera\_sprite\_height\_8}}
+\index{vera\_sprite\_height\_8@{vera\_sprite\_height\_8}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_height\_8()}{vera\_sprite\_height\_8()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+height\+\_\+8 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 960 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 43
+\mbox{\Hypertarget{cx16-veralib_8c_ac57b8368c2c7c8dfa9b6120cddd1771e}\label{cx16-veralib_8c_ac57b8368c2c7c8dfa9b6120cddd1771e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_hflip@{vera\_sprite\_hflip}}
+\index{vera\_sprite\_hflip@{vera\_sprite\_hflip}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_hflip()}{vera\_sprite\_hflip()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+hflip (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{hflip }\end{DoxyParamCaption})}
+
+
+
+Definition at line 819 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 44
+\mbox{\Hypertarget{cx16-veralib_8c_ab6a9e26766a0ad7f791fce0ada5c6c45}\label{cx16-veralib_8c_ab6a9e26766a0ad7f791fce0ada5c6c45}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_hflip\_off@{vera\_sprite\_hflip\_off}}
+\index{vera\_sprite\_hflip\_off@{vera\_sprite\_hflip\_off}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_hflip\_off()}{vera\_sprite\_hflip\_off()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+hflip\+\_\+off (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 810 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 45
+\mbox{\Hypertarget{cx16-veralib_8c_a4f2187d17fb00a40a47ec44b6c1d341f}\label{cx16-veralib_8c_a4f2187d17fb00a40a47ec44b6c1d341f}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_hflip\_on@{vera\_sprite\_hflip\_on}}
+\index{vera\_sprite\_hflip\_on@{vera\_sprite\_hflip\_on}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_hflip\_on()}{vera\_sprite\_hflip\_on()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+hflip\+\_\+on (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 801 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 46
+\mbox{\Hypertarget{cx16-veralib_8c_aed1e9a91f7da50e367a7f48eabbe6236}\label{cx16-veralib_8c_aed1e9a91f7da50e367a7f48eabbe6236}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_is\_collision@{vera\_sprite\_is\_collision}}
+\index{vera\_sprite\_is\_collision@{vera\_sprite\_is\_collision}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_is\_collision()}{vera\_sprite\_is\_collision()}}
+{\footnotesize\ttfamily char vera\+\_\+sprite\+\_\+is\+\_\+collision (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1059 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a3fdf4ac309f21690b4e6dcc42c099b85}\label{cx16-veralib_8c_a3fdf4ac309f21690b4e6dcc42c099b85}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_palette\_offset@{vera\_sprite\_palette\_offset}}
+\index{vera\_sprite\_palette\_offset@{vera\_sprite\_palette\_offset}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_palette\_offset()}{vera\_sprite\_palette\_offset()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+palette\+\_\+offset (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{palette\+\_\+offset }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1013 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a05bff18279d9b1a60070d376f0b71586}\label{cx16-veralib_8c_a05bff18279d9b1a60070d376f0b71586}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_ptr@{vera\_sprite\_ptr}}
+\index{vera\_sprite\_ptr@{vera\_sprite\_ptr}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_ptr()}{vera\_sprite\_ptr()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+ptr (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{char}]{bank,  }\item[{void $\ast$}]{ptr }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 753 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a4c7a7af507b922bcd869ad38104bbed4}\label{cx16-veralib_8c_a4c7a7af507b922bcd869ad38104bbed4}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_vflip@{vera\_sprite\_vflip}}
+\index{vera\_sprite\_vflip@{vera\_sprite\_vflip}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_vflip()}{vera\_sprite\_vflip()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+vflip (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{vflip }\end{DoxyParamCaption})}
+
+
+
+Definition at line 845 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 47
+\mbox{\Hypertarget{cx16-veralib_8c_a833436344fa73878e1ab3eafaf96d431}\label{cx16-veralib_8c_a833436344fa73878e1ab3eafaf96d431}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_vflip\_off@{vera\_sprite\_vflip\_off}}
+\index{vera\_sprite\_vflip\_off@{vera\_sprite\_vflip\_off}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_vflip\_off()}{vera\_sprite\_vflip\_off()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+vflip\+\_\+off (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 836 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 48
+\mbox{\Hypertarget{cx16-veralib_8c_a2286025c737bcae761a61e2ee8112e7c}\label{cx16-veralib_8c_a2286025c737bcae761a61e2ee8112e7c}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_vflip\_on@{vera\_sprite\_vflip\_on}}
+\index{vera\_sprite\_vflip\_on@{vera\_sprite\_vflip\_on}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_vflip\_on()}{vera\_sprite\_vflip\_on()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+vflip\+\_\+on (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 827 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 49
+\mbox{\Hypertarget{cx16-veralib_8c_a2e0273c34d3426d6be5bf06b8e09f837}\label{cx16-veralib_8c_a2e0273c34d3426d6be5bf06b8e09f837}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_width@{vera\_sprite\_width}}
+\index{vera\_sprite\_width@{vera\_sprite\_width}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_width()}{vera\_sprite\_width()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+width (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{width }\end{DoxyParamCaption})}
+
+
+
+Definition at line 942 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 50
+\mbox{\Hypertarget{cx16-veralib_8c_a82967f81f929c3f35ef7378b0378512a}\label{cx16-veralib_8c_a82967f81f929c3f35ef7378b0378512a}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_width\_16@{vera\_sprite\_width\_16}}
+\index{vera\_sprite\_width\_16@{vera\_sprite\_width\_16}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_width\_16()}{vera\_sprite\_width\_16()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+width\+\_\+16 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 915 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 51
+\mbox{\Hypertarget{cx16-veralib_8c_ae21841beda27c6de095dea7ab727255b}\label{cx16-veralib_8c_ae21841beda27c6de095dea7ab727255b}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_width\_32@{vera\_sprite\_width\_32}}
+\index{vera\_sprite\_width\_32@{vera\_sprite\_width\_32}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_width\_32()}{vera\_sprite\_width\_32()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+width\+\_\+32 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 924 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 52
+\mbox{\Hypertarget{cx16-veralib_8c_a2eeb383b12b3ece9d434692b56703a49}\label{cx16-veralib_8c_a2eeb383b12b3ece9d434692b56703a49}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_width\_64@{vera\_sprite\_width\_64}}
+\index{vera\_sprite\_width\_64@{vera\_sprite\_width\_64}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_width\_64()}{vera\_sprite\_width\_64()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+width\+\_\+64 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 933 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 53
+\mbox{\Hypertarget{cx16-veralib_8c_a05282b1e091e584ef101889998e641de}\label{cx16-veralib_8c_a05282b1e091e584ef101889998e641de}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_width\_8@{vera\_sprite\_width\_8}}
+\index{vera\_sprite\_width\_8@{vera\_sprite\_width\_8}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_width\_8()}{vera\_sprite\_width\_8()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+width\+\_\+8 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 906 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 54
+\mbox{\Hypertarget{cx16-veralib_8c_a51219016095a7655a86658687722ace8}\label{cx16-veralib_8c_a51219016095a7655a86658687722ace8}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_xy@{vera\_sprite\_xy}}
+\index{vera\_sprite\_xy@{vera\_sprite\_xy}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_xy()}{vera\_sprite\_xy()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+xy (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{word}]{x,  }\item[{word}]{y }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 763 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ad84d57deb9efeb92a7f246af1cbcffe9}\label{cx16-veralib_8c_ad84d57deb9efeb92a7f246af1cbcffe9}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_zdepth@{vera\_sprite\_zdepth}}
+\index{vera\_sprite\_zdepth@{vera\_sprite\_zdepth}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_zdepth()}{vera\_sprite\_zdepth()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+zdepth (\begin{DoxyParamCaption}\item[{byte}]{sprite,  }\item[{byte}]{zdepth }\end{DoxyParamCaption})}
+
+
+
+Definition at line 889 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 55
+\mbox{\Hypertarget{cx16-veralib_8c_a9c3a480dd4756ddd233560bd25df6244}\label{cx16-veralib_8c_a9c3a480dd4756ddd233560bd25df6244}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_zdepth\_between\_background\_and\_layer0@{vera\_sprite\_zdepth\_between\_background\_and\_layer0}}
+\index{vera\_sprite\_zdepth\_between\_background\_and\_layer0@{vera\_sprite\_zdepth\_between\_background\_and\_layer0}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_zdepth\_between\_background\_and\_layer0()}{vera\_sprite\_zdepth\_between\_background\_and\_layer0()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+zdepth\+\_\+between\+\_\+background\+\_\+and\+\_\+layer0 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 862 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 56
+\mbox{\Hypertarget{cx16-veralib_8c_a1d2d5fd9749b5945a232bbdb57713487}\label{cx16-veralib_8c_a1d2d5fd9749b5945a232bbdb57713487}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_zdepth\_between\_layer0\_and\_layer1@{vera\_sprite\_zdepth\_between\_layer0\_and\_layer1}}
+\index{vera\_sprite\_zdepth\_between\_layer0\_and\_layer1@{vera\_sprite\_zdepth\_between\_layer0\_and\_layer1}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_zdepth\_between\_layer0\_and\_layer1()}{vera\_sprite\_zdepth\_between\_layer0\_and\_layer1()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+zdepth\+\_\+between\+\_\+layer0\+\_\+and\+\_\+layer1 (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 871 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 57
+\mbox{\Hypertarget{cx16-veralib_8c_a76920c9886cfa4765f011655e72d1fc2}\label{cx16-veralib_8c_a76920c9886cfa4765f011655e72d1fc2}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprite\_zdepth\_in\_front@{vera\_sprite\_zdepth\_in\_front}}
+\index{vera\_sprite\_zdepth\_in\_front@{vera\_sprite\_zdepth\_in\_front}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprite\_zdepth\_in\_front()}{vera\_sprite\_zdepth\_in\_front()}}
+{\footnotesize\ttfamily void vera\+\_\+sprite\+\_\+zdepth\+\_\+in\+\_\+front (\begin{DoxyParamCaption}\item[{byte}]{sprite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 880 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 58
+\mbox{\Hypertarget{cx16-veralib_8c_aa61b24cc3417e31010897719eb3f50c3}\label{cx16-veralib_8c_aa61b24cc3417e31010897719eb3f50c3}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprites\_collision\_off@{vera\_sprites\_collision\_off}}
+\index{vera\_sprites\_collision\_off@{vera\_sprites\_collision\_off}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprites\_collision\_off()}{vera\_sprites\_collision\_off()}}
+{\footnotesize\ttfamily void vera\+\_\+sprites\+\_\+collision\+\_\+off (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1055 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a555af7ade72c4e7143bc8eada3af6b8a}\label{cx16-veralib_8c_a555af7ade72c4e7143bc8eada3af6b8a}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprites\_collision\_on@{vera\_sprites\_collision\_on}}
+\index{vera\_sprites\_collision\_on@{vera\_sprites\_collision\_on}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprites\_collision\_on()}{vera\_sprites\_collision\_on()}}
+{\footnotesize\ttfamily void vera\+\_\+sprites\+\_\+collision\+\_\+on (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1051 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a370646c9566b22dd58bd837ee4176693}\label{cx16-veralib_8c_a370646c9566b22dd58bd837ee4176693}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprites\_hide@{vera\_sprites\_hide}}
+\index{vera\_sprites\_hide@{vera\_sprites\_hide}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprites\_hide()}{vera\_sprites\_hide()}}
+{\footnotesize\ttfamily void vera\+\_\+sprites\+\_\+hide (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1046 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a3d9bacf1607310975023a2b5923ddcc4}\label{cx16-veralib_8c_a3d9bacf1607310975023a2b5923ddcc4}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_sprites\_show@{vera\_sprites\_show}}
+\index{vera\_sprites\_show@{vera\_sprites\_show}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_sprites\_show()}{vera\_sprites\_show()}}
+{\footnotesize\ttfamily void vera\+\_\+sprites\+\_\+show (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 1041 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a0bdd6d8f8bc988a5c9f018ac99b7879d}\label{cx16-veralib_8c_a0bdd6d8f8bc988a5c9f018ac99b7879d}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_tile\_area@{vera\_tile\_area}}
+\index{vera\_tile\_area@{vera\_tile\_area}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_tile\_area()}{vera\_tile\_area()}}
+{\footnotesize\ttfamily void vera\+\_\+tile\+\_\+area (\begin{DoxyParamCaption}\item[{byte}]{layer,  }\item[{word}]{tileindex,  }\item[{byte}]{x,  }\item[{byte}]{y,  }\item[{byte}]{w,  }\item[{byte}]{h,  }\item[{byte}]{hflip,  }\item[{byte}]{vflip,  }\item[{byte}]{offset }\end{DoxyParamCaption})}
+
+
+
+Definition at line 1069 of file cx16-\/veralib.\+c.
+
+Here is the call graph for this function\+:
+% FIG 59
+\mbox{\Hypertarget{cx16-veralib_8c_a6ec456b8d85ef4a7107a70340ba2dc01}\label{cx16-veralib_8c_a6ec456b8d85ef4a7107a70340ba2dc01}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_vram\_address0@{vera\_vram\_address0}}
+\index{vera\_vram\_address0@{vera\_vram\_address0}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_vram\_address0()}{vera\_vram\_address0()}}
+{\footnotesize\ttfamily void vera\+\_\+vram\+\_\+address0 (\begin{DoxyParamCaption}\item[{dword}]{bankaddr,  }\item[{byte}]{incr }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 70 of file cx16-\/veralib.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 60
+\mbox{\Hypertarget{cx16-veralib_8c_a7a88ce1322bb034d77a1fe039b6cbdae}\label{cx16-veralib_8c_a7a88ce1322bb034d77a1fe039b6cbdae}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_vram\_address1@{vera\_vram\_address1}}
+\index{vera\_vram\_address1@{vera\_vram\_address1}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_vram\_address1()}{vera\_vram\_address1()}}
+{\footnotesize\ttfamily void vera\+\_\+vram\+\_\+address1 (\begin{DoxyParamCaption}\item[{dword}]{bankaddr,  }\item[{byte}]{incr }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 79 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a508fbcde2f743f1008e14c41e2605154}\label{cx16-veralib_8c_a508fbcde2f743f1008e14c41e2605154}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_vram\_bank\_offset@{vera\_vram\_bank\_offset}}
+\index{vera\_vram\_bank\_offset@{vera\_vram\_bank\_offset}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_vram\_bank\_offset()}{vera\_vram\_bank\_offset()}}
+{\footnotesize\ttfamily void vera\+\_\+vram\+\_\+bank\+\_\+offset (\begin{DoxyParamCaption}\item[{byte}]{bank,  }\item[{word}]{offset,  }\item[{byte}]{incr }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 61 of file cx16-\/veralib.\+c.
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{cx16-veralib_8c_a75eaf2891a844e2d37429012a4c1cdeb}\label{cx16-veralib_8c_a75eaf2891a844e2d37429012a4c1cdeb}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!hscale@{hscale}}
+\index{hscale@{hscale}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{hscale}{hscale}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte hscale\mbox{[}4\mbox{]} = \{0,128,64,32\}}
+
+
+
+Definition at line 37 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a747b6c6c6419f84a51ec638d7d685347}\label{cx16-veralib_8c_a747b6c6c6419f84a51ec638d7d685347}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_backcolor@{vera\_layer\_backcolor}}
+\index{vera\_layer\_backcolor@{vera\_layer\_backcolor}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_backcolor}{vera\_layer\_backcolor}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte vera\+\_\+layer\+\_\+backcolor\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{vic20_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}}, \mbox{\hyperlink{vic20_8h_adaaf7d2c463592be5b005e0aa9e60b23}{BLUE}}\}}
+
+
+
+Definition at line 35 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a0f4ca76bd3e4b3f8f3a4918605a4e543}\label{cx16-veralib_8c_a0f4ca76bd3e4b3f8f3a4918605a4e543}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_config@{vera\_layer\_config}}
+\index{vera\_layer\_config@{vera\_layer\_config}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_config}{vera\_layer\_config}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+config\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a0a8dab4773e16f9ab29f369cd3ca138e}{VERA\+\_\+\+L0\+\_\+\+CONFIG}}, \mbox{\hyperlink{cx16-vera_8h_a7ec9dd1c5d687edd293fb0a950343cee}{VERA\+\_\+\+L1\+\_\+\+CONFIG}}\}}
+
+
+
+Definition at line 24 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a0834e76e2da775f1090d66e93e747fce}\label{cx16-veralib_8c_a0834e76e2da775f1090d66e93e747fce}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_enable@{vera\_layer\_enable}}
+\index{vera\_layer\_enable@{vera\_layer\_enable}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_enable}{vera\_layer\_enable}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte vera\+\_\+layer\+\_\+enable\mbox{[}2\mbox{]} = \{ \mbox{\hyperlink{cx16-vera_8h_a42ff44eeb96843f8d06cb5a4c87e4021}{VERA\+\_\+\+LAYER0\+\_\+\+ENABLE}}, \mbox{\hyperlink{cx16-vera_8h_af23936639b2efaa0f52891932b04e6fb}{VERA\+\_\+\+LAYER1\+\_\+\+ENABLE}} \}}
+
+
+
+Definition at line 25 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a54868bd8997536e2e78e456ca0bf5642}\label{cx16-veralib_8c_a54868bd8997536e2e78e456ca0bf5642}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_hflip@{vera\_layer\_hflip}}
+\index{vera\_layer\_hflip@{vera\_layer\_hflip}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_hflip}{vera\_layer\_hflip}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem const byte vera\+\_\+layer\+\_\+hflip\mbox{[}2\mbox{]} = \{0,0x04\}}
+
+
+
+Definition at line 20 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a43df102ce6e017c2cee55ab806b8f2d5}\label{cx16-veralib_8c_a43df102ce6e017c2cee55ab806b8f2d5}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_hscroll\_h@{vera\_layer\_hscroll\_h}}
+\index{vera\_layer\_hscroll\_h@{vera\_layer\_hscroll\_h}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_hscroll\_h}{vera\_layer\_hscroll\_h}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+hscroll\+\_\+h\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_af080494929265c9b62bc32707947c9ec}{VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+H}}, \mbox{\hyperlink{cx16-vera_8h_ae7c03b1f40811c3e07812c30494643b8}{VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+H}}\}}
+
+
+
+Definition at line 32 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_adb84f9dd86bd644dcbc956cb14b0db99}\label{cx16-veralib_8c_adb84f9dd86bd644dcbc956cb14b0db99}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_hscroll\_l@{vera\_layer\_hscroll\_l}}
+\index{vera\_layer\_hscroll\_l@{vera\_layer\_hscroll\_l}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_hscroll\_l}{vera\_layer\_hscroll\_l}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+hscroll\+\_\+l\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_af111d53b79ecf3c80b16b5bfaeb5fd8e}{VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+L}}, \mbox{\hyperlink{cx16-vera_8h_a631f36668bc3c03062bd3c5099b1e4b3}{VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+L}}\}}
+
+
+
+Definition at line 31 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a16d5f01453f7b0162328337a345d5623}\label{cx16-veralib_8c_a16d5f01453f7b0162328337a345d5623}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_mapbase@{vera\_layer\_mapbase}}
+\index{vera\_layer\_mapbase@{vera\_layer\_mapbase}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_mapbase}{vera\_layer\_mapbase}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+mapbase\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_ab9573542a15f14e6fef283ed21cbe4a7}{VERA\+\_\+\+L0\+\_\+\+MAPBASE}}, \mbox{\hyperlink{cx16-vera_8h_ac4dd34a58c3d8e13201041dafdb5908a}{VERA\+\_\+\+L1\+\_\+\+MAPBASE}}\}}
+
+
+
+Definition at line 27 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a5d73e1c4467d8e7d521bc4d90754bc7e}\label{cx16-veralib_8c_a5d73e1c4467d8e7d521bc4d90754bc7e}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_rowshift@{vera\_layer\_rowshift}}
+\index{vera\_layer\_rowshift@{vera\_layer\_rowshift}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_rowshift}{vera\_layer\_rowshift}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile byte vera\+\_\+layer\+\_\+rowshift\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 17 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a0dc177d48963be5dfe9a9172b4dec223}\label{cx16-veralib_8c_a0dc177d48963be5dfe9a9172b4dec223}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_rowskip@{vera\_layer\_rowskip}}
+\index{vera\_layer\_rowskip@{vera\_layer\_rowskip}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_rowskip}{vera\_layer\_rowskip}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile word vera\+\_\+layer\+\_\+rowskip\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 18 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a944ccec6e1a350448573a565430504bd}\label{cx16-veralib_8c_a944ccec6e1a350448573a565430504bd}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_textcolor@{vera\_layer\_textcolor}}
+\index{vera\_layer\_textcolor@{vera\_layer\_textcolor}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_textcolor}{vera\_layer\_textcolor}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte vera\+\_\+layer\+\_\+textcolor\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{vic20_8h_ab1819f3edb4afbd5fdd44eb050acecc8}{WHITE}}, \mbox{\hyperlink{vic20_8h_ab1819f3edb4afbd5fdd44eb050acecc8}{WHITE}}\}}
+
+
+
+Definition at line 34 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aff14821f8c0e96c715b2f12e83d189f0}\label{cx16-veralib_8c_aff14821f8c0e96c715b2f12e83d189f0}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_tilebase@{vera\_layer\_tilebase}}
+\index{vera\_layer\_tilebase@{vera\_layer\_tilebase}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_tilebase}{vera\_layer\_tilebase}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+tilebase\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a309b9d22de3dfc9476bc0a8f232991a8}{VERA\+\_\+\+L0\+\_\+\+TILEBASE}}, \mbox{\hyperlink{cx16-vera_8h_ad00e792b8436d17eb385830e2815ebbd}{VERA\+\_\+\+L1\+\_\+\+TILEBASE}}\}}
+
+
+
+Definition at line 28 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a6eba695aca5c1b6be13d804242f3d1ef}\label{cx16-veralib_8c_a6eba695aca5c1b6be13d804242f3d1ef}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_vflip@{vera\_layer\_vflip}}
+\index{vera\_layer\_vflip@{vera\_layer\_vflip}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_vflip}{vera\_layer\_vflip}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem const byte vera\+\_\+layer\+\_\+vflip\mbox{[}2\mbox{]} = \{0,0x08\}}
+
+
+
+Definition at line 21 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_af9bd5921831e6d0bd8a278984f3532be}\label{cx16-veralib_8c_af9bd5921831e6d0bd8a278984f3532be}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_vscroll\_h@{vera\_layer\_vscroll\_h}}
+\index{vera\_layer\_vscroll\_h@{vera\_layer\_vscroll\_h}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_vscroll\_h}{vera\_layer\_vscroll\_h}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+vscroll\+\_\+h\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a6c54511eb99bf64dc3b36bcfb7af4956}{VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+H}}, \mbox{\hyperlink{cx16-vera_8h_a568c759e3d11aa733cbb7c50ef9b487d}{VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+H}}\}}
+
+
+
+Definition at line 30 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aeed06339d7d1f4d0338732f179d8d7dd}\label{cx16-veralib_8c_aeed06339d7d1f4d0338732f179d8d7dd}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_layer\_vscroll\_l@{vera\_layer\_vscroll\_l}}
+\index{vera\_layer\_vscroll\_l@{vera\_layer\_vscroll\_l}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_layer\_vscroll\_l}{vera\_layer\_vscroll\_l}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem byte$\ast$ vera\+\_\+layer\+\_\+vscroll\+\_\+l\mbox{[}2\mbox{]} = \{\mbox{\hyperlink{cx16-vera_8h_a4a0dd59e2e67b8e2d9fbb31b1da8e516}{VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+L}}, \mbox{\hyperlink{cx16-vera_8h_a061d49d89d747d60e3c21d1b77113a97}{VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+L}}\}}
+
+
+
+Definition at line 29 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_ab08f618f5894c8f7fb91b36db9a4287a}\label{cx16-veralib_8c_ab08f618f5894c8f7fb91b36db9a4287a}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_mapbase\_address@{vera\_mapbase\_address}}
+\index{vera\_mapbase\_address@{vera\_mapbase\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_mapbase\_address}{vera\_mapbase\_address}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile dword vera\+\_\+mapbase\+\_\+address\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 11 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_a961b0495a1b11774f564f816994e6f61}\label{cx16-veralib_8c_a961b0495a1b11774f564f816994e6f61}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_mapbase\_bank@{vera\_mapbase\_bank}}
+\index{vera\_mapbase\_bank@{vera\_mapbase\_bank}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_mapbase\_bank}{vera\_mapbase\_bank}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile byte vera\+\_\+mapbase\+\_\+bank\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 10 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aebaa5928f6e880d5e2026c5a36c48c3d}\label{cx16-veralib_8c_aebaa5928f6e880d5e2026c5a36c48c3d}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_mapbase\_offset@{vera\_mapbase\_offset}}
+\index{vera\_mapbase\_offset@{vera\_mapbase\_offset}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_mapbase\_offset}{vera\_mapbase\_offset}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile word vera\+\_\+mapbase\+\_\+offset\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 9 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_abda9ce87cda92c3377a1245b27343872}\label{cx16-veralib_8c_abda9ce87cda92c3377a1245b27343872}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_tilebase\_address@{vera\_tilebase\_address}}
+\index{vera\_tilebase\_address@{vera\_tilebase\_address}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_tilebase\_address}{vera\_tilebase\_address}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile dword vera\+\_\+tilebase\+\_\+address\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 15 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_af1c902dcf55b0bbf6ed1b9a1b6fd5583}\label{cx16-veralib_8c_af1c902dcf55b0bbf6ed1b9a1b6fd5583}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_tilebase\_bank@{vera\_tilebase\_bank}}
+\index{vera\_tilebase\_bank@{vera\_tilebase\_bank}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_tilebase\_bank}{vera\_tilebase\_bank}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile byte vera\+\_\+tilebase\+\_\+bank\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 14 of file cx16-\/veralib.\+c.
+
+\mbox{\Hypertarget{cx16-veralib_8c_aa3f86ffb2521f6a467b39689678b98a3}\label{cx16-veralib_8c_aa3f86ffb2521f6a467b39689678b98a3}} 
+\index{cx16-\/veralib.c@{cx16-\/veralib.c}!vera\_tilebase\_offset@{vera\_tilebase\_offset}}
+\index{vera\_tilebase\_offset@{vera\_tilebase\_offset}!cx16-\/veralib.c@{cx16-\/veralib.c}}
+\doxysubsubsection{\texorpdfstring{vera\_tilebase\_offset}{vera\_tilebase\_offset}}
+{\footnotesize\ttfamily \+\_\+\+\_\+mem volatile word vera\+\_\+tilebase\+\_\+offset\mbox{[}2\mbox{]} = \{0,0\}}
+
+
+
+Definition at line 13 of file cx16-\/veralib.\+c.
+

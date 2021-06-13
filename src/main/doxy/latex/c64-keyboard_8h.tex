@@ -1,0 +1,960 @@
+\hypertarget{c64-keyboard_8h}{}\doxysection{include/c64-\/keyboard.h File Reference}
+\label{c64-keyboard_8h}\index{include/c64-\/keyboard.h@{include/c64-\/keyboard.h}}
+This graph shows which files directly or indirectly include this file\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{c64-keyboard_8h_aaeb4e4a3c4813ee1efc6b98bba9ec781}{keyboard\+\_\+init}} ()
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_a442bf5a79121f33962a3b332c878b123}{keyboard\+\_\+matrix\+\_\+any}} (void)
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_a399df84260a4d38a828381c3aa8df877}{keyboard\+\_\+matrix\+\_\+read}} (char rowid)
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_a962dd33371986bb7b97da82225619dfd}{keyboard\+\_\+key\+\_\+pressed}} (char key)
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_a626dde03c51a9a8014e0a87a8f562bb0}{keyboard\+\_\+get\+\_\+keycode}} (char ch)
+\item 
+void \mbox{\hyperlink{c64-keyboard_8h_a05df512ed5772be22eaaea61d72e1664}{keyboard\+\_\+event\+\_\+scan}} ()
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_ae7e082cbbb5c6ddb7ff36829dc5923c1}{keyboard\+\_\+event\+\_\+pressed}} (char keycode)
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_a919a94075c51c28d32c3e62da618ff55}{keyboard\+\_\+event\+\_\+get}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a30196f8740076759b8733ac1ab492f36}{KEY\+\_\+\+DEL}} = \$00
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aed85a1dc9b8ee9f60e4344fd8e28bbba}{KEY\+\_\+\+RETURN}} = \$01
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a176253bb076998ae116dbe6c7b565d8e}{KEY\+\_\+\+CRSR\+\_\+\+RIGHT}} = \$02
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a76b16bcc4c9639646fd951972a3c0eda}{KEY\+\_\+\+F7}} = \$03
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aa136e6f935621f4d5eb7244b01384df7}{KEY\+\_\+\+F1}} = \$04
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a891b31f6406037b18ee3c181367ce609}{KEY\+\_\+\+F3}} = \$05
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a6d49f1e1692567a4a41b171548faae47}{KEY\+\_\+\+F5}} = \$06
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a81a70ef872b8d22574580ab58296c2e2}{KEY\+\_\+\+CRSR\+\_\+\+DOWN}} = \$07
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a20742c1244f28a3a3ab4de9013b9e1f5}{KEY\+\_\+3}} = \$08
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ad2c63a2035664c61420f7b481932387c}{KEY\+\_\+W}} = \$09
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ab33653e1136603d8d9aa7cf86a84fd4f}{KEY\+\_\+A}} = \$0a
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a5c241206cf88cdcf887ad01a6c81dae0}{KEY\+\_\+4}} = \$0b
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a05982911e0971e72fb3dc18cc27e04e9}{KEY\+\_\+Z}} = \$0c
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aeb21b9a571fadb109dc158adf4acf8cf}{KEY\+\_\+S}} = \$0d
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a6595d9fbeb46a99534545515658ac3e9}{KEY\+\_\+E}} = \$0e
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a7a3e795b64442c9631bc6fd1147bfd8b}{KEY\+\_\+\+LSHIFT}} = \$0f
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a5fc9db9ab031fe04edf85a1236e52482}{KEY\+\_\+5}} = \$10
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ae1c8664569713ed551a548ce60a1ef82}{KEY\+\_\+R}} = \$11
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_abefc27631580d96a5c4602aacfd05805}{KEY\+\_\+D}} = \$12
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ab4be11ee4f5afc7f0244b06f4a111b69}{KEY\+\_\+6}} = \$13
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aac5b5605b1efdbd0cc9dbf577b682e16}{KEY\+\_\+C}} = \$14
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_adfd2933bb35a7ff4a9eebe0acc9f0fa4}{KEY\+\_\+F}} = \$15
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a91fa6d4c0c4f72a8480127bb807fc243}{KEY\+\_\+T}} = \$16
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a8a96824c949c499287f2dba4d1f02517}{KEY\+\_\+X}} = \$17
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_af3538d7866957a88ce796f125833db7e}{KEY\+\_\+7}} = \$18
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a1a744b6d07c21a7e3f33dd008b302ade}{KEY\+\_\+Y}} = \$19
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a215730683b87f6f6464e490fa49fefab}{KEY\+\_\+G}} = \$1a
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a8b18c0799aaa01d7851647221355d51d}{KEY\+\_\+8}} = \$1b
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a3531a24c726a8edbc2ee9ef8ee54c14e}{KEY\+\_\+B}} = \$1c
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ada1c81b23759bf8d8012a29f7b0a9d2f}{KEY\+\_\+H}} = \$1d
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a1446a76d67e5f2ec52827faefd6476fa}{KEY\+\_\+U}} = \$1e
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a20649b01dbbcbe2d5cd6e5f2223d17ee}{KEY\+\_\+V}} = \$1f
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ab82ae0194724f11e3e0fc125183bca47}{KEY\+\_\+9}} = \$20
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a83529a29dda1919be3f7be72568c6bd9}{KEY\+\_\+I}} = \$21
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a63c53b4d24082815bb17ce0ee4f9cb58}{KEY\+\_\+J}} = \$22
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_afe2184c7e9041f96e6197270f1d8f574}{KEY\+\_\+0}} = \$23
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a303ef571b095c8fbc994dbc25c3fafea}{KEY\+\_\+M}} = \$24
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a1462fcf7002cccc504bc7bf40bf4dd02}{KEY\+\_\+K}} = \$25
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a0e004808239012cc824d4bd30f8f841c}{KEY\+\_\+O}} = \$26
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a1225a91729d50f9e00b966a98b9dcd65}{KEY\+\_\+N}} = \$27
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ad7a6bb0d630c74c1f850411f5bfc8149}{KEY\+\_\+\+PLUS}} = \$28
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aa12cd9b219a30d4b318a1e4c8f76bba5}{KEY\+\_\+P}} = \$29
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ad9bbf6e0a6e046a3f2163de9e15cce9d}{KEY\+\_\+L}} = \$2a
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aad192c7d08aabac360f19772bc089e36}{KEY\+\_\+\+MINUS}} = \$2b
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a48ce5df3c4962f812ac36c409ffe1799}{KEY\+\_\+\+DOT}} = \$2c
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a30a23c45039b1ef2835db598e6871bd0}{KEY\+\_\+\+COLON}} = \$2d
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a01370162270b7c3d99386392342f39db}{KEY\+\_\+\+AT}} = \$2e
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a5bf4af7659e6aee212e89f8b88ec30a4}{KEY\+\_\+\+COMMA}} = \$2f
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a3e886e6a1e885368c8b42a061db2fcf7}{KEY\+\_\+\+POUND}} = \$30
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a6f631bd34b092c02658023a3f0e9dc7f}{KEY\+\_\+\+ASTERISK}} = \$31
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ae6912c86583d32ee77602cb189cab3b6}{KEY\+\_\+\+SEMICOLON}} = \$32
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a2e3b3676dd6045b9c7f725d9e2b80a3f}{KEY\+\_\+\+HOME}} = \$33
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_aad62f81420b77ec01ef8b1a9897b8777}{KEY\+\_\+\+RSHIFT}} = \$34
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_af11f8d73afdbed9f9594134eca4d5be5}{KEY\+\_\+\+EQUALS}} = \$35
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a618bdea112701d7a1a5a60297630058a}{KEY\+\_\+\+ARROW\+\_\+\+UP}} = \$36
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a7112658497f8f81ead87b53306080935}{KEY\+\_\+\+SLASH}} = \$37
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_ade09963522449ba4b2419dc4d8a7a118}{KEY\+\_\+1}} = \$38
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_afde789076378a59110d1218d4a0abe62}{KEY\+\_\+\+ARROW\+\_\+\+LEFT}} = \$39
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a70ee4d1984bab37996bd5ff1603abe1c}{KEY\+\_\+\+CTRL}} = \$3a
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a6f845ba7b8dc194993d9d444d5632a00}{KEY\+\_\+2}} = \$3b
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a02518b7c7b8568cdec59e7f7622b4881}{KEY\+\_\+\+SPACE}} = \$3c
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a9ecfc72b025d083716000124459cda58}{KEY\+\_\+\+COMMODORE}} = \$3d
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_adedc4eefd8e77486671d0315f464167b}{KEY\+\_\+Q}} = \$3e
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a8e52afb25c02d052ffa985d21c225458}{KEY\+\_\+\+RUNSTOP}} = \$3f
+\item 
+char \mbox{\hyperlink{c64-keyboard_8h_a2beed9033fb3434bc66b75c6d692e6f9}{keyboard\+\_\+modifiers}}
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a759dcb43726870952c91ed5d1b5d8a7c}{KEY\+\_\+\+MODIFIER\+\_\+\+LSHIFT}}
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a0b1d1e1b372801555550beccf171d126}{KEY\+\_\+\+MODIFIER\+\_\+\+RSHIFT}}
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_af3bb6a6fbd50833a9b52e44d361f45e8}{KEY\+\_\+\+MODIFIER\+\_\+\+CTRL}}
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_a2f1ab76db0344723140683ac3a7fba97}{KEY\+\_\+\+MODIFIER\+\_\+\+COMMODORE}}
+\item 
+const char \mbox{\hyperlink{c64-keyboard_8h_adabe302ad655685c90900beabd501b55}{KEY\+\_\+\+MODIFIER\+\_\+\+SHIFT}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{c64-keyboard_8h_a919a94075c51c28d32c3e62da618ff55}\label{c64-keyboard_8h_a919a94075c51c28d32c3e62da618ff55}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_event\_get@{keyboard\_event\_get}}
+\index{keyboard\_event\_get@{keyboard\_event\_get}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_event\_get()}{keyboard\_event\_get()}}
+{\footnotesize\ttfamily char keyboard\+\_\+event\+\_\+get (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 166 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ae7e082cbbb5c6ddb7ff36829dc5923c1}\label{c64-keyboard_8h_ae7e082cbbb5c6ddb7ff36829dc5923c1}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_event\_pressed@{keyboard\_event\_pressed}}
+\index{keyboard\_event\_pressed@{keyboard\_event\_pressed}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_event\_pressed()}{keyboard\_event\_pressed()}}
+{\footnotesize\ttfamily char keyboard\+\_\+event\+\_\+pressed (\begin{DoxyParamCaption}\item[{char}]{keycode }\end{DoxyParamCaption})}
+
+
+
+Definition at line 158 of file c64-\/keyboard.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{c64-keyboard_8h_a05df512ed5772be22eaaea61d72e1664}\label{c64-keyboard_8h_a05df512ed5772be22eaaea61d72e1664}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_event\_scan@{keyboard\_event\_scan}}
+\index{keyboard\_event\_scan@{keyboard\_event\_scan}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_event\_scan()}{keyboard\_event\_scan()}}
+{\footnotesize\ttfamily void keyboard\+\_\+event\+\_\+scan (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 108 of file c64-\/keyboard.\+c.
+
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{c64-keyboard_8h_a626dde03c51a9a8014e0a87a8f562bb0}\label{c64-keyboard_8h_a626dde03c51a9a8014e0a87a8f562bb0}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_get\_keycode@{keyboard\_get\_keycode}}
+\index{keyboard\_get\_keycode@{keyboard\_get\_keycode}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_get\_keycode()}{keyboard\_get\_keycode()}}
+{\footnotesize\ttfamily char keyboard\+\_\+get\+\_\+keycode (\begin{DoxyParamCaption}\item[{char}]{ch }\end{DoxyParamCaption})}
+
+
+
+Definition at line 81 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aaeb4e4a3c4813ee1efc6b98bba9ec781}\label{c64-keyboard_8h_aaeb4e4a3c4813ee1efc6b98bba9ec781}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_init@{keyboard\_init}}
+\index{keyboard\_init@{keyboard\_init}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_init()}{keyboard\_init()}}
+{\footnotesize\ttfamily void keyboard\+\_\+init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 42 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a962dd33371986bb7b97da82225619dfd}\label{c64-keyboard_8h_a962dd33371986bb7b97da82225619dfd}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_key\_pressed@{keyboard\_key\_pressed}}
+\index{keyboard\_key\_pressed@{keyboard\_key\_pressed}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_key\_pressed()}{keyboard\_key\_pressed()}}
+{\footnotesize\ttfamily char keyboard\+\_\+key\+\_\+pressed (\begin{DoxyParamCaption}\item[{char}]{key }\end{DoxyParamCaption})}
+
+
+
+Definition at line 71 of file c64-\/keyboard.\+c.
+
+Here is the call graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{c64-keyboard_8h_a442bf5a79121f33962a3b332c878b123}\label{c64-keyboard_8h_a442bf5a79121f33962a3b332c878b123}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_matrix\_any@{keyboard\_matrix\_any}}
+\index{keyboard\_matrix\_any@{keyboard\_matrix\_any}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_matrix\_any()}{keyboard\_matrix\_any()}}
+{\footnotesize\ttfamily char keyboard\+\_\+matrix\+\_\+any (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 51 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a399df84260a4d38a828381c3aa8df877}\label{c64-keyboard_8h_a399df84260a4d38a828381c3aa8df877}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_matrix\_read@{keyboard\_matrix\_read}}
+\index{keyboard\_matrix\_read@{keyboard\_matrix\_read}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_matrix\_read()}{keyboard\_matrix\_read()}}
+{\footnotesize\ttfamily char keyboard\+\_\+matrix\+\_\+read (\begin{DoxyParamCaption}\item[{char}]{rowid }\end{DoxyParamCaption})}
+
+
+
+Definition at line 61 of file c64-\/keyboard.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 4
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{c64-keyboard_8h_afe2184c7e9041f96e6197270f1d8f574}\label{c64-keyboard_8h_afe2184c7e9041f96e6197270f1d8f574}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_0@{KEY\_0}}
+\index{KEY\_0@{KEY\_0}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_0}{KEY\_0}}
+{\footnotesize\ttfamily const char KEY\+\_\+0 = \$23}
+
+
+
+Definition at line 57 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ade09963522449ba4b2419dc4d8a7a118}\label{c64-keyboard_8h_ade09963522449ba4b2419dc4d8a7a118}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_1@{KEY\_1}}
+\index{KEY\_1@{KEY\_1}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_1}{KEY\_1}}
+{\footnotesize\ttfamily const char KEY\+\_\+1 = \$38}
+
+
+
+Definition at line 78 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a6f845ba7b8dc194993d9d444d5632a00}\label{c64-keyboard_8h_a6f845ba7b8dc194993d9d444d5632a00}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_2@{KEY\_2}}
+\index{KEY\_2@{KEY\_2}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_2}{KEY\_2}}
+{\footnotesize\ttfamily const char KEY\+\_\+2 = \$3b}
+
+
+
+Definition at line 81 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a20742c1244f28a3a3ab4de9013b9e1f5}\label{c64-keyboard_8h_a20742c1244f28a3a3ab4de9013b9e1f5}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_3@{KEY\_3}}
+\index{KEY\_3@{KEY\_3}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_3}{KEY\_3}}
+{\footnotesize\ttfamily const char KEY\+\_\+3 = \$08}
+
+
+
+Definition at line 30 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a5c241206cf88cdcf887ad01a6c81dae0}\label{c64-keyboard_8h_a5c241206cf88cdcf887ad01a6c81dae0}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_4@{KEY\_4}}
+\index{KEY\_4@{KEY\_4}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_4}{KEY\_4}}
+{\footnotesize\ttfamily const char KEY\+\_\+4 = \$0b}
+
+
+
+Definition at line 33 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a5fc9db9ab031fe04edf85a1236e52482}\label{c64-keyboard_8h_a5fc9db9ab031fe04edf85a1236e52482}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_5@{KEY\_5}}
+\index{KEY\_5@{KEY\_5}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_5}{KEY\_5}}
+{\footnotesize\ttfamily const char KEY\+\_\+5 = \$10}
+
+
+
+Definition at line 38 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ab4be11ee4f5afc7f0244b06f4a111b69}\label{c64-keyboard_8h_ab4be11ee4f5afc7f0244b06f4a111b69}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_6@{KEY\_6}}
+\index{KEY\_6@{KEY\_6}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_6}{KEY\_6}}
+{\footnotesize\ttfamily const char KEY\+\_\+6 = \$13}
+
+
+
+Definition at line 41 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_af3538d7866957a88ce796f125833db7e}\label{c64-keyboard_8h_af3538d7866957a88ce796f125833db7e}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_7@{KEY\_7}}
+\index{KEY\_7@{KEY\_7}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_7}{KEY\_7}}
+{\footnotesize\ttfamily const char KEY\+\_\+7 = \$18}
+
+
+
+Definition at line 46 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a8b18c0799aaa01d7851647221355d51d}\label{c64-keyboard_8h_a8b18c0799aaa01d7851647221355d51d}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_8@{KEY\_8}}
+\index{KEY\_8@{KEY\_8}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_8}{KEY\_8}}
+{\footnotesize\ttfamily const char KEY\+\_\+8 = \$1b}
+
+
+
+Definition at line 49 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ab82ae0194724f11e3e0fc125183bca47}\label{c64-keyboard_8h_ab82ae0194724f11e3e0fc125183bca47}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_9@{KEY\_9}}
+\index{KEY\_9@{KEY\_9}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_9}{KEY\_9}}
+{\footnotesize\ttfamily const char KEY\+\_\+9 = \$20}
+
+
+
+Definition at line 54 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ab33653e1136603d8d9aa7cf86a84fd4f}\label{c64-keyboard_8h_ab33653e1136603d8d9aa7cf86a84fd4f}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_A@{KEY\_A}}
+\index{KEY\_A@{KEY\_A}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_A}{KEY\_A}}
+{\footnotesize\ttfamily const char KEY\+\_\+A = \$0a}
+
+
+
+Definition at line 32 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_afde789076378a59110d1218d4a0abe62}\label{c64-keyboard_8h_afde789076378a59110d1218d4a0abe62}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_ARROW\_LEFT@{KEY\_ARROW\_LEFT}}
+\index{KEY\_ARROW\_LEFT@{KEY\_ARROW\_LEFT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_ARROW\_LEFT}{KEY\_ARROW\_LEFT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+ARROW\+\_\+\+LEFT = \$39}
+
+
+
+Definition at line 79 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a618bdea112701d7a1a5a60297630058a}\label{c64-keyboard_8h_a618bdea112701d7a1a5a60297630058a}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_ARROW\_UP@{KEY\_ARROW\_UP}}
+\index{KEY\_ARROW\_UP@{KEY\_ARROW\_UP}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_ARROW\_UP}{KEY\_ARROW\_UP}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+ARROW\+\_\+\+UP = \$36}
+
+
+
+Definition at line 76 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a6f631bd34b092c02658023a3f0e9dc7f}\label{c64-keyboard_8h_a6f631bd34b092c02658023a3f0e9dc7f}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_ASTERISK@{KEY\_ASTERISK}}
+\index{KEY\_ASTERISK@{KEY\_ASTERISK}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_ASTERISK}{KEY\_ASTERISK}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+ASTERISK = \$31}
+
+
+
+Definition at line 71 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a01370162270b7c3d99386392342f39db}\label{c64-keyboard_8h_a01370162270b7c3d99386392342f39db}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_AT@{KEY\_AT}}
+\index{KEY\_AT@{KEY\_AT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_AT}{KEY\_AT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+AT = \$2e}
+
+
+
+Definition at line 68 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a3531a24c726a8edbc2ee9ef8ee54c14e}\label{c64-keyboard_8h_a3531a24c726a8edbc2ee9ef8ee54c14e}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_B@{KEY\_B}}
+\index{KEY\_B@{KEY\_B}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_B}{KEY\_B}}
+{\footnotesize\ttfamily const char KEY\+\_\+B = \$1c}
+
+
+
+Definition at line 50 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aac5b5605b1efdbd0cc9dbf577b682e16}\label{c64-keyboard_8h_aac5b5605b1efdbd0cc9dbf577b682e16}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_C@{KEY\_C}}
+\index{KEY\_C@{KEY\_C}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_C}{KEY\_C}}
+{\footnotesize\ttfamily const char KEY\+\_\+C = \$14}
+
+
+
+Definition at line 42 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a30a23c45039b1ef2835db598e6871bd0}\label{c64-keyboard_8h_a30a23c45039b1ef2835db598e6871bd0}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_COLON@{KEY\_COLON}}
+\index{KEY\_COLON@{KEY\_COLON}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_COLON}{KEY\_COLON}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+COLON = \$2d}
+
+
+
+Definition at line 67 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a5bf4af7659e6aee212e89f8b88ec30a4}\label{c64-keyboard_8h_a5bf4af7659e6aee212e89f8b88ec30a4}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_COMMA@{KEY\_COMMA}}
+\index{KEY\_COMMA@{KEY\_COMMA}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_COMMA}{KEY\_COMMA}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+COMMA = \$2f}
+
+
+
+Definition at line 69 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a9ecfc72b025d083716000124459cda58}\label{c64-keyboard_8h_a9ecfc72b025d083716000124459cda58}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_COMMODORE@{KEY\_COMMODORE}}
+\index{KEY\_COMMODORE@{KEY\_COMMODORE}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_COMMODORE}{KEY\_COMMODORE}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+COMMODORE = \$3d}
+
+
+
+Definition at line 83 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a81a70ef872b8d22574580ab58296c2e2}\label{c64-keyboard_8h_a81a70ef872b8d22574580ab58296c2e2}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_CRSR\_DOWN@{KEY\_CRSR\_DOWN}}
+\index{KEY\_CRSR\_DOWN@{KEY\_CRSR\_DOWN}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_CRSR\_DOWN}{KEY\_CRSR\_DOWN}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+CRSR\+\_\+\+DOWN = \$07}
+
+
+
+Definition at line 29 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a176253bb076998ae116dbe6c7b565d8e}\label{c64-keyboard_8h_a176253bb076998ae116dbe6c7b565d8e}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_CRSR\_RIGHT@{KEY\_CRSR\_RIGHT}}
+\index{KEY\_CRSR\_RIGHT@{KEY\_CRSR\_RIGHT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_CRSR\_RIGHT}{KEY\_CRSR\_RIGHT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+CRSR\+\_\+\+RIGHT = \$02}
+
+
+
+Definition at line 24 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a70ee4d1984bab37996bd5ff1603abe1c}\label{c64-keyboard_8h_a70ee4d1984bab37996bd5ff1603abe1c}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_CTRL@{KEY\_CTRL}}
+\index{KEY\_CTRL@{KEY\_CTRL}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_CTRL}{KEY\_CTRL}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+CTRL = \$3a}
+
+
+
+Definition at line 80 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_abefc27631580d96a5c4602aacfd05805}\label{c64-keyboard_8h_abefc27631580d96a5c4602aacfd05805}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_D@{KEY\_D}}
+\index{KEY\_D@{KEY\_D}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_D}{KEY\_D}}
+{\footnotesize\ttfamily const char KEY\+\_\+D = \$12}
+
+
+
+Definition at line 40 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a30196f8740076759b8733ac1ab492f36}\label{c64-keyboard_8h_a30196f8740076759b8733ac1ab492f36}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_DEL@{KEY\_DEL}}
+\index{KEY\_DEL@{KEY\_DEL}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_DEL}{KEY\_DEL}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+DEL = \$00}
+
+
+
+Definition at line 22 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a48ce5df3c4962f812ac36c409ffe1799}\label{c64-keyboard_8h_a48ce5df3c4962f812ac36c409ffe1799}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_DOT@{KEY\_DOT}}
+\index{KEY\_DOT@{KEY\_DOT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_DOT}{KEY\_DOT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+DOT = \$2c}
+
+
+
+Definition at line 66 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a6595d9fbeb46a99534545515658ac3e9}\label{c64-keyboard_8h_a6595d9fbeb46a99534545515658ac3e9}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_E@{KEY\_E}}
+\index{KEY\_E@{KEY\_E}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_E}{KEY\_E}}
+{\footnotesize\ttfamily const char KEY\+\_\+E = \$0e}
+
+
+
+Definition at line 36 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_af11f8d73afdbed9f9594134eca4d5be5}\label{c64-keyboard_8h_af11f8d73afdbed9f9594134eca4d5be5}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_EQUALS@{KEY\_EQUALS}}
+\index{KEY\_EQUALS@{KEY\_EQUALS}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_EQUALS}{KEY\_EQUALS}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+EQUALS = \$35}
+
+
+
+Definition at line 75 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_adfd2933bb35a7ff4a9eebe0acc9f0fa4}\label{c64-keyboard_8h_adfd2933bb35a7ff4a9eebe0acc9f0fa4}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_F@{KEY\_F}}
+\index{KEY\_F@{KEY\_F}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_F}{KEY\_F}}
+{\footnotesize\ttfamily const char KEY\+\_\+F = \$15}
+
+
+
+Definition at line 43 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aa136e6f935621f4d5eb7244b01384df7}\label{c64-keyboard_8h_aa136e6f935621f4d5eb7244b01384df7}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_F1@{KEY\_F1}}
+\index{KEY\_F1@{KEY\_F1}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_F1}{KEY\_F1}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+F1 = \$04}
+
+
+
+Definition at line 26 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a891b31f6406037b18ee3c181367ce609}\label{c64-keyboard_8h_a891b31f6406037b18ee3c181367ce609}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_F3@{KEY\_F3}}
+\index{KEY\_F3@{KEY\_F3}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_F3}{KEY\_F3}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+F3 = \$05}
+
+
+
+Definition at line 27 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a6d49f1e1692567a4a41b171548faae47}\label{c64-keyboard_8h_a6d49f1e1692567a4a41b171548faae47}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_F5@{KEY\_F5}}
+\index{KEY\_F5@{KEY\_F5}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_F5}{KEY\_F5}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+F5 = \$06}
+
+
+
+Definition at line 28 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a76b16bcc4c9639646fd951972a3c0eda}\label{c64-keyboard_8h_a76b16bcc4c9639646fd951972a3c0eda}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_F7@{KEY\_F7}}
+\index{KEY\_F7@{KEY\_F7}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_F7}{KEY\_F7}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+F7 = \$03}
+
+
+
+Definition at line 25 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a215730683b87f6f6464e490fa49fefab}\label{c64-keyboard_8h_a215730683b87f6f6464e490fa49fefab}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_G@{KEY\_G}}
+\index{KEY\_G@{KEY\_G}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_G}{KEY\_G}}
+{\footnotesize\ttfamily const char KEY\+\_\+G = \$1a}
+
+
+
+Definition at line 48 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ada1c81b23759bf8d8012a29f7b0a9d2f}\label{c64-keyboard_8h_ada1c81b23759bf8d8012a29f7b0a9d2f}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_H@{KEY\_H}}
+\index{KEY\_H@{KEY\_H}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_H}{KEY\_H}}
+{\footnotesize\ttfamily const char KEY\+\_\+H = \$1d}
+
+
+
+Definition at line 51 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a2e3b3676dd6045b9c7f725d9e2b80a3f}\label{c64-keyboard_8h_a2e3b3676dd6045b9c7f725d9e2b80a3f}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_HOME@{KEY\_HOME}}
+\index{KEY\_HOME@{KEY\_HOME}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_HOME}{KEY\_HOME}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+HOME = \$33}
+
+
+
+Definition at line 73 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a83529a29dda1919be3f7be72568c6bd9}\label{c64-keyboard_8h_a83529a29dda1919be3f7be72568c6bd9}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_I@{KEY\_I}}
+\index{KEY\_I@{KEY\_I}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_I}{KEY\_I}}
+{\footnotesize\ttfamily const char KEY\+\_\+I = \$21}
+
+
+
+Definition at line 55 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a63c53b4d24082815bb17ce0ee4f9cb58}\label{c64-keyboard_8h_a63c53b4d24082815bb17ce0ee4f9cb58}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_J@{KEY\_J}}
+\index{KEY\_J@{KEY\_J}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_J}{KEY\_J}}
+{\footnotesize\ttfamily const char KEY\+\_\+J = \$22}
+
+
+
+Definition at line 56 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a1462fcf7002cccc504bc7bf40bf4dd02}\label{c64-keyboard_8h_a1462fcf7002cccc504bc7bf40bf4dd02}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_K@{KEY\_K}}
+\index{KEY\_K@{KEY\_K}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_K}{KEY\_K}}
+{\footnotesize\ttfamily const char KEY\+\_\+K = \$25}
+
+
+
+Definition at line 59 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ad9bbf6e0a6e046a3f2163de9e15cce9d}\label{c64-keyboard_8h_ad9bbf6e0a6e046a3f2163de9e15cce9d}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_L@{KEY\_L}}
+\index{KEY\_L@{KEY\_L}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_L}{KEY\_L}}
+{\footnotesize\ttfamily const char KEY\+\_\+L = \$2a}
+
+
+
+Definition at line 64 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a7a3e795b64442c9631bc6fd1147bfd8b}\label{c64-keyboard_8h_a7a3e795b64442c9631bc6fd1147bfd8b}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_LSHIFT@{KEY\_LSHIFT}}
+\index{KEY\_LSHIFT@{KEY\_LSHIFT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_LSHIFT}{KEY\_LSHIFT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+LSHIFT = \$0f}
+
+
+
+Definition at line 37 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a303ef571b095c8fbc994dbc25c3fafea}\label{c64-keyboard_8h_a303ef571b095c8fbc994dbc25c3fafea}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_M@{KEY\_M}}
+\index{KEY\_M@{KEY\_M}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_M}{KEY\_M}}
+{\footnotesize\ttfamily const char KEY\+\_\+M = \$24}
+
+
+
+Definition at line 58 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aad192c7d08aabac360f19772bc089e36}\label{c64-keyboard_8h_aad192c7d08aabac360f19772bc089e36}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_MINUS@{KEY\_MINUS}}
+\index{KEY\_MINUS@{KEY\_MINUS}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_MINUS}{KEY\_MINUS}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+MINUS = \$2b}
+
+
+
+Definition at line 65 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a2f1ab76db0344723140683ac3a7fba97}\label{c64-keyboard_8h_a2f1ab76db0344723140683ac3a7fba97}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_MODIFIER\_COMMODORE@{KEY\_MODIFIER\_COMMODORE}}
+\index{KEY\_MODIFIER\_COMMODORE@{KEY\_MODIFIER\_COMMODORE}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_MODIFIER\_COMMODORE}{KEY\_MODIFIER\_COMMODORE}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+MODIFIER\+\_\+\+COMMODORE\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Definition at line 98 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_af3bb6a6fbd50833a9b52e44d361f45e8}\label{c64-keyboard_8h_af3bb6a6fbd50833a9b52e44d361f45e8}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_MODIFIER\_CTRL@{KEY\_MODIFIER\_CTRL}}
+\index{KEY\_MODIFIER\_CTRL@{KEY\_MODIFIER\_CTRL}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_MODIFIER\_CTRL}{KEY\_MODIFIER\_CTRL}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+MODIFIER\+\_\+\+CTRL\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Definition at line 96 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a759dcb43726870952c91ed5d1b5d8a7c}\label{c64-keyboard_8h_a759dcb43726870952c91ed5d1b5d8a7c}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_MODIFIER\_LSHIFT@{KEY\_MODIFIER\_LSHIFT}}
+\index{KEY\_MODIFIER\_LSHIFT@{KEY\_MODIFIER\_LSHIFT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_MODIFIER\_LSHIFT}{KEY\_MODIFIER\_LSHIFT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+MODIFIER\+\_\+\+LSHIFT\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Definition at line 92 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a0b1d1e1b372801555550beccf171d126}\label{c64-keyboard_8h_a0b1d1e1b372801555550beccf171d126}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_MODIFIER\_RSHIFT@{KEY\_MODIFIER\_RSHIFT}}
+\index{KEY\_MODIFIER\_RSHIFT@{KEY\_MODIFIER\_RSHIFT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_MODIFIER\_RSHIFT}{KEY\_MODIFIER\_RSHIFT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+MODIFIER\+\_\+\+RSHIFT\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Definition at line 94 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_adabe302ad655685c90900beabd501b55}\label{c64-keyboard_8h_adabe302ad655685c90900beabd501b55}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_MODIFIER\_SHIFT@{KEY\_MODIFIER\_SHIFT}}
+\index{KEY\_MODIFIER\_SHIFT@{KEY\_MODIFIER\_SHIFT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_MODIFIER\_SHIFT}{KEY\_MODIFIER\_SHIFT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+MODIFIER\+\_\+\+SHIFT\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Definition at line 100 of file c64-\/keyboard.\+c.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a1225a91729d50f9e00b966a98b9dcd65}\label{c64-keyboard_8h_a1225a91729d50f9e00b966a98b9dcd65}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_N@{KEY\_N}}
+\index{KEY\_N@{KEY\_N}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_N}{KEY\_N}}
+{\footnotesize\ttfamily const char KEY\+\_\+N = \$27}
+
+
+
+Definition at line 61 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a0e004808239012cc824d4bd30f8f841c}\label{c64-keyboard_8h_a0e004808239012cc824d4bd30f8f841c}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_O@{KEY\_O}}
+\index{KEY\_O@{KEY\_O}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_O}{KEY\_O}}
+{\footnotesize\ttfamily const char KEY\+\_\+O = \$26}
+
+
+
+Definition at line 60 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aa12cd9b219a30d4b318a1e4c8f76bba5}\label{c64-keyboard_8h_aa12cd9b219a30d4b318a1e4c8f76bba5}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_P@{KEY\_P}}
+\index{KEY\_P@{KEY\_P}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_P}{KEY\_P}}
+{\footnotesize\ttfamily const char KEY\+\_\+P = \$29}
+
+
+
+Definition at line 63 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ad7a6bb0d630c74c1f850411f5bfc8149}\label{c64-keyboard_8h_ad7a6bb0d630c74c1f850411f5bfc8149}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_PLUS@{KEY\_PLUS}}
+\index{KEY\_PLUS@{KEY\_PLUS}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_PLUS}{KEY\_PLUS}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+PLUS = \$28}
+
+
+
+Definition at line 62 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a3e886e6a1e885368c8b42a061db2fcf7}\label{c64-keyboard_8h_a3e886e6a1e885368c8b42a061db2fcf7}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_POUND@{KEY\_POUND}}
+\index{KEY\_POUND@{KEY\_POUND}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_POUND}{KEY\_POUND}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+POUND = \$30}
+
+
+
+Definition at line 70 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_adedc4eefd8e77486671d0315f464167b}\label{c64-keyboard_8h_adedc4eefd8e77486671d0315f464167b}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_Q@{KEY\_Q}}
+\index{KEY\_Q@{KEY\_Q}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_Q}{KEY\_Q}}
+{\footnotesize\ttfamily const char KEY\+\_\+Q = \$3e}
+
+
+
+Definition at line 84 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ae1c8664569713ed551a548ce60a1ef82}\label{c64-keyboard_8h_ae1c8664569713ed551a548ce60a1ef82}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_R@{KEY\_R}}
+\index{KEY\_R@{KEY\_R}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_R}{KEY\_R}}
+{\footnotesize\ttfamily const char KEY\+\_\+R = \$11}
+
+
+
+Definition at line 39 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aed85a1dc9b8ee9f60e4344fd8e28bbba}\label{c64-keyboard_8h_aed85a1dc9b8ee9f60e4344fd8e28bbba}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_RETURN@{KEY\_RETURN}}
+\index{KEY\_RETURN@{KEY\_RETURN}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_RETURN}{KEY\_RETURN}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+RETURN = \$01}
+
+
+
+Definition at line 23 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aad62f81420b77ec01ef8b1a9897b8777}\label{c64-keyboard_8h_aad62f81420b77ec01ef8b1a9897b8777}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_RSHIFT@{KEY\_RSHIFT}}
+\index{KEY\_RSHIFT@{KEY\_RSHIFT}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_RSHIFT}{KEY\_RSHIFT}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+RSHIFT = \$34}
+
+
+
+Definition at line 74 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a8e52afb25c02d052ffa985d21c225458}\label{c64-keyboard_8h_a8e52afb25c02d052ffa985d21c225458}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_RUNSTOP@{KEY\_RUNSTOP}}
+\index{KEY\_RUNSTOP@{KEY\_RUNSTOP}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_RUNSTOP}{KEY\_RUNSTOP}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+RUNSTOP = \$3f}
+
+
+
+Definition at line 85 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_aeb21b9a571fadb109dc158adf4acf8cf}\label{c64-keyboard_8h_aeb21b9a571fadb109dc158adf4acf8cf}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_S@{KEY\_S}}
+\index{KEY\_S@{KEY\_S}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_S}{KEY\_S}}
+{\footnotesize\ttfamily const char KEY\+\_\+S = \$0d}
+
+
+
+Definition at line 35 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ae6912c86583d32ee77602cb189cab3b6}\label{c64-keyboard_8h_ae6912c86583d32ee77602cb189cab3b6}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_SEMICOLON@{KEY\_SEMICOLON}}
+\index{KEY\_SEMICOLON@{KEY\_SEMICOLON}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_SEMICOLON}{KEY\_SEMICOLON}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+SEMICOLON = \$32}
+
+
+
+Definition at line 72 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a7112658497f8f81ead87b53306080935}\label{c64-keyboard_8h_a7112658497f8f81ead87b53306080935}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_SLASH@{KEY\_SLASH}}
+\index{KEY\_SLASH@{KEY\_SLASH}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_SLASH}{KEY\_SLASH}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+SLASH = \$37}
+
+
+
+Definition at line 77 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a02518b7c7b8568cdec59e7f7622b4881}\label{c64-keyboard_8h_a02518b7c7b8568cdec59e7f7622b4881}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_SPACE@{KEY\_SPACE}}
+\index{KEY\_SPACE@{KEY\_SPACE}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_SPACE}{KEY\_SPACE}}
+{\footnotesize\ttfamily const char KEY\+\_\+\+SPACE = \$3c}
+
+
+
+Definition at line 82 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a91fa6d4c0c4f72a8480127bb807fc243}\label{c64-keyboard_8h_a91fa6d4c0c4f72a8480127bb807fc243}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_T@{KEY\_T}}
+\index{KEY\_T@{KEY\_T}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_T}{KEY\_T}}
+{\footnotesize\ttfamily const char KEY\+\_\+T = \$16}
+
+
+
+Definition at line 44 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a1446a76d67e5f2ec52827faefd6476fa}\label{c64-keyboard_8h_a1446a76d67e5f2ec52827faefd6476fa}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_U@{KEY\_U}}
+\index{KEY\_U@{KEY\_U}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_U}{KEY\_U}}
+{\footnotesize\ttfamily const char KEY\+\_\+U = \$1e}
+
+
+
+Definition at line 52 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a20649b01dbbcbe2d5cd6e5f2223d17ee}\label{c64-keyboard_8h_a20649b01dbbcbe2d5cd6e5f2223d17ee}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_V@{KEY\_V}}
+\index{KEY\_V@{KEY\_V}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_V}{KEY\_V}}
+{\footnotesize\ttfamily const char KEY\+\_\+V = \$1f}
+
+
+
+Definition at line 53 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_ad2c63a2035664c61420f7b481932387c}\label{c64-keyboard_8h_ad2c63a2035664c61420f7b481932387c}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_W@{KEY\_W}}
+\index{KEY\_W@{KEY\_W}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_W}{KEY\_W}}
+{\footnotesize\ttfamily const char KEY\+\_\+W = \$09}
+
+
+
+Definition at line 31 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a8a96824c949c499287f2dba4d1f02517}\label{c64-keyboard_8h_a8a96824c949c499287f2dba4d1f02517}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_X@{KEY\_X}}
+\index{KEY\_X@{KEY\_X}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_X}{KEY\_X}}
+{\footnotesize\ttfamily const char KEY\+\_\+X = \$17}
+
+
+
+Definition at line 45 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a1a744b6d07c21a7e3f33dd008b302ade}\label{c64-keyboard_8h_a1a744b6d07c21a7e3f33dd008b302ade}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_Y@{KEY\_Y}}
+\index{KEY\_Y@{KEY\_Y}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_Y}{KEY\_Y}}
+{\footnotesize\ttfamily const char KEY\+\_\+Y = \$19}
+
+
+
+Definition at line 47 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a05982911e0971e72fb3dc18cc27e04e9}\label{c64-keyboard_8h_a05982911e0971e72fb3dc18cc27e04e9}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!KEY\_Z@{KEY\_Z}}
+\index{KEY\_Z@{KEY\_Z}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{KEY\_Z}{KEY\_Z}}
+{\footnotesize\ttfamily const char KEY\+\_\+Z = \$0c}
+
+
+
+Definition at line 34 of file c64-\/keyboard.\+h.
+
+\mbox{\Hypertarget{c64-keyboard_8h_a2beed9033fb3434bc66b75c6d692e6f9}\label{c64-keyboard_8h_a2beed9033fb3434bc66b75c6d692e6f9}} 
+\index{c64-\/keyboard.h@{c64-\/keyboard.h}!keyboard\_modifiers@{keyboard\_modifiers}}
+\index{keyboard\_modifiers@{keyboard\_modifiers}!c64-\/keyboard.h@{c64-\/keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_modifiers}{keyboard\_modifiers}}
+{\footnotesize\ttfamily char keyboard\+\_\+modifiers\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Definition at line 90 of file c64-\/keyboard.\+c.
+

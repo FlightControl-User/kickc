@@ -1,0 +1,8 @@
+<map id="dk.camelot64.kickc.model.PhiTransitions.getTransition" name="dk.camelot64.kickc.model.PhiTransitions.getTransition">
+<area shape="rect" id="node1" title=" " alt="" coords="885,50,1068,91"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_code_generation.html#aea874a8f845e1115f1c33ad81c79953d" title=" " alt="" coords="609,13,816,54"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a7f63b0b3fa1af6a75858af7119a6256e" title=" " alt="" coords="588,79,837,135"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a872f91ef3004ecf8123d7f0a49de904f" title=" " alt="" coords="271,5,540,61"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_static.html#a25b0feb56765ec451542439fb02f1e5c" title=" " alt="" coords="5,43,223,99"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a2c6c7a06a2876c5e98f177781ed46427" title=" " alt="" coords="296,86,515,127"/>
+</map>

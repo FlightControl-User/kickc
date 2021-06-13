@@ -1,0 +1,6 @@
+<map id="dk.camelot64.kickc.model.LiveRangeVariablesEffectiveCallPaths.LiveRangeVariablesEffectiveCallPaths" name="dk.camelot64.kickc.model.LiveRangeVariablesEffectiveCallPaths.LiveRangeVariablesEffectiveCallPaths">
+<area shape="rect" id="node1" title=" " alt="" coords="5,63,283,119"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_live_range_variables.html#a1cfe2f0c60c90d8ac53641005fdd4910" title=" " alt="" coords="340,5,524,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a9f066f0f172ea4765e454538c0ed7981" title=" " alt="" coords="331,71,533,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a54abe588f6a3600aa8c8e2d6a7b3dea8" title=" " alt="" coords="343,136,521,177"/>
+</map>

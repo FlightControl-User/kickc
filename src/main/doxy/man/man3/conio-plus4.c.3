@@ -1,0 +1,99 @@
+.TH "lib/conio-plus4.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/conio-plus4.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <conio\&.h>\fP
+.br
+\fC#include <plus4\&.h>\fP
+.br
+\fC#include 'conio\-cbm\-shared\&.c'\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBCONIO_WIDTH\fP   40"
+.br
+.ti -1c
+.RI "#define \fBCONIO_HEIGHT\fP   25"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBconio_plus4_init\fP ()"
+.br
+.ti -1c
+.RI "unsigned char \fBkbhit\fP (void)"
+.br
+.ti -1c
+.RI "unsigned char \fBbgcolor\fP (unsigned char color)"
+.br
+.ti -1c
+.RI "unsigned char \fBbordercolor\fP (unsigned char color)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "char *const \fBCONIO_SCREEN_TEXT\fP = \fBDEFAULT_SCREEN\fP"
+.br
+.ti -1c
+.RI "char *const \fBCONIO_SCREEN_COLORS\fP = \fBDEFAULT_COLORRAM\fP"
+.br
+.ti -1c
+.RI "const char \fBCONIO_TEXTCOLOR_DEFAULT\fP = 0"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define CONIO_HEIGHT   25"
+
+.PP
+Definition at line 8 of file conio\-plus4\&.c\&.
+.SS "#define CONIO_WIDTH   40"
+
+.PP
+Definition at line 6 of file conio\-plus4\&.c\&.
+.SH "Function Documentation"
+.PP 
+.SS "unsigned char bgcolor (unsigned char color)"
+
+.PP
+Definition at line 44 of file conio\-plus4\&.c\&.
+.SS "unsigned char bordercolor (unsigned char color)"
+
+.PP
+Definition at line 51 of file conio\-plus4\&.c\&.
+.SS "void conio_plus4_init ()"
+
+.PP
+Definition at line 23 of file conio\-plus4\&.c\&.
+.SS "unsigned char kbhit (void)"
+
+.PP
+Definition at line 32 of file conio\-plus4\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "char* const CONIO_SCREEN_COLORS = \fBDEFAULT_COLORRAM\fP"
+
+.PP
+Definition at line 12 of file conio\-plus4\&.c\&.
+.SS "char* const CONIO_SCREEN_TEXT = \fBDEFAULT_SCREEN\fP"
+
+.PP
+Definition at line 10 of file conio\-plus4\&.c\&.
+.SS "const char CONIO_TEXTCOLOR_DEFAULT = 0"
+
+.PP
+Definition at line 14 of file conio\-plus4\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

@@ -1,0 +1,6 @@
+<map id="dk.camelot64.kickc.passes.Pass4MemoryCoalesce.getThreadHeads" name="dk.camelot64.kickc.passes.Pass4MemoryCoalesce.getThreadHeads">
+<area shape="rect" id="node1" title=" " alt="" coords="339,71,597,112"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_assignment.html#ad1fb9eed048236fd7070e3f2c836e5c1" title=" " alt="" coords="5,5,291,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_call_graph.html#ad4aeca523ec10ae3d50aeb25aeaa341e" title=" " alt="" coords="11,71,285,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_exhaustive.html#a22c86898da8a443e1c57aa7d41d351eb" title=" " alt="" coords="9,136,287,177"/>
+</map>

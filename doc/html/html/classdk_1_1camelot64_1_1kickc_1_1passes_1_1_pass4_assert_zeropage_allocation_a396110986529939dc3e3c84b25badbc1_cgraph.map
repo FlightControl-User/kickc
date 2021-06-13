@@ -1,0 +1,11 @@
+<map id="dk.camelot64.kickc.passes.Pass4AssertZeropageAllocation.check" name="dk.camelot64.kickc.passes.Pass4AssertZeropageAllocation.check">
+<area shape="rect" id="node1" title=" " alt="" coords="5,160,252,201"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a3a1ef46579f3d1e39bbf5d9e819baa1b" title=" " alt="" coords="300,95,531,136"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_base.html#aa87419a650e10b7215fa75db4f8528ff" title=" " alt="" coords="323,160,508,201"/>
+<area shape="rect" id="node9" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1_registers_1_1_register.html#af2c8cd3eb799d8c4173d36cd69b9777f" title=" " alt="" coords="326,225,505,267"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a7bb42ea0939fd3db61e004d447dfb1e3" title=" " alt="" coords="579,29,809,71"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a07d66cde2f23ab6623fe6a89fc7d4b9f" title=" " alt="" coords="579,95,809,136"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#a591a9b5ae4b787cdcbb4c4b101b41de4" title=" " alt="" coords="857,29,1088,71"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a657d23e6f32a89c7d00c4f6bc6f0b7b6" title=" " alt="" coords="857,95,1088,136"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#ab1d98c93567aade18808e073a4ff3ff2" title=" " alt="" coords="605,160,783,201"/>
+</map>

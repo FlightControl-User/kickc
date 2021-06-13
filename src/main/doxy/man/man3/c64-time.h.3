@@ -1,0 +1,78 @@
+.TH "include/c64-time.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/c64-time.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef unsigned long \fBclock_t\fP"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBclock_t\fP \fBclock\fP (void)"
+.br
+.ti -1c
+.RI "void \fBclock_start\fP (void)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "const unsigned int \fBCLOCKS_PER_FRAME\fP = 19656"
+.br
+.ti -1c
+.RI "const char \fBFRAMES_PER_SEC\fP = 60"
+.br
+.ti -1c
+.RI "const \fBclock_t\fP \fBCLOCKS_PER_SEC\fP = \fBCLOCKS_PER_FRAME\fP*\fBFRAMES_PER_SEC\fP"
+.br
+.ti -1c
+.RI "const unsigned long \fBCLOCKS_PER_INIT\fP = 0x12"
+.br
+.in -1c
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef unsigned long \fBclock_t\fP"
+
+.PP
+Definition at line 5 of file c64\-time\&.h\&.
+.SH "Function Documentation"
+.PP 
+.SS "\fBclock_t\fP clock (void)"
+
+.PP
+Definition at line 9 of file c64\-time\&.c\&.
+.SS "void clock_start (void)"
+
+.PP
+Definition at line 15 of file c64\-time\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "const unsigned int CLOCKS_PER_FRAME = 19656"
+
+.PP
+Definition at line 8 of file c64\-time\&.h\&.
+.SS "const unsigned long CLOCKS_PER_INIT = 0x12"
+
+.PP
+Definition at line 18 of file c64\-time\&.h\&.
+.SS "const \fBclock_t\fP CLOCKS_PER_SEC = \fBCLOCKS_PER_FRAME\fP*\fBFRAMES_PER_SEC\fP"
+
+.PP
+Definition at line 14 of file c64\-time\&.h\&.
+.SS "const char FRAMES_PER_SEC = 60"
+
+.PP
+Definition at line 11 of file c64\-time\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

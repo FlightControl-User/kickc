@@ -69,23 +69,23 @@ typedef struct HEAP_HEADER* heap_header_ptr;
 
 heap_address heap_segment_bram(
 	heap_segment Segment, 
-	cx16_vram_address HeapFloorBram,
+	cx16_vram_packed HeapFloorBram,
 	cx16_size_packed HeapSizeBram
 	);
 
 heap_address heap_segment_vram_floor(
 	heap_segment Segment, 
-	cx16_vram_address HeapFloorVram,
+	cx16_vram_packed HeapFloorVram,
 	cx16_size_packed HeapSizeVram,
-	cx16_bram_address HeaderFloorBram,
+	cx16_bram_packed HeaderFloorBram,
 	cx16_size_packed HeaderSizeBram
 	);
 
 heap_address heap_segment_vram_ceil(
 	heap_segment Segment, 
-	cx16_vram_address HeapCeilVram,
+	cx16_vram_packed HeapCeilVram,
 	cx16_size_packed HeapSizeVram,
-	cx16_bram_address HeaderFloorBram,
+	cx16_bram_packed HeaderFloorBram,
 	cx16_size_packed HeaderSizeBram
 	);
 

@@ -1,0 +1,11 @@
+<map id="dk.camelot64.kickc.model.values.ConstantLiteral.calculateLiteral" name="dk.camelot64.kickc.model.values.ConstantLiteral.calculateLiteral">
+<area shape="rect" id="node1" title=" " alt="" coords="627,181,845,223"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_binary.html#a5678fed530c435f27ed22d3e22e2b765" title=" " alt="" coords="338,5,557,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_unary.html#a70d0cc03ef676b85c9c01fc18dce33db" title=" " alt="" coords="338,71,557,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec.html#a87f5964a15ab2ac88200aface25de639" title=" " alt="" coords="330,137,565,193"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_simplify_expression_with_zero.html#ac5eb18ae9e5c6e193f55b348cb9ddcb7" title=" " alt="" coords="316,217,579,259"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_printf_intrinsic_rewrite.html#a6367d1e4a0cf267d5b31be2cdc787a68" title=" " alt="" coords="344,283,551,324"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_simplify_constant_zero.html#acd1446f0a613148c28620d9d480575c3" title=" " alt="" coords="341,348,554,389"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec.html#a17a4090995b19b948d1092851adc0779" title=" " alt="" coords="5,144,268,185"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_simplify_expression_with_zero.html#a6943c888479056d8b5e388e08d18d021" title=" " alt="" coords="10,217,263,259"/>
+</map>

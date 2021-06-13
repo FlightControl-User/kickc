@@ -1,0 +1,180 @@
+.TH "lib/c64-keyboard.c" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lib/c64-keyboard.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <c64\&.h>\fP
+.br
+\fC#include <c64\-keyboard\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBkeyboard_init\fP ()"
+.br
+.ti -1c
+.RI "char \fBkeyboard_matrix_any\fP (void)"
+.br
+.ti -1c
+.RI "char \fBkeyboard_matrix_read\fP (char rowid)"
+.br
+.ti -1c
+.RI "char \fBkeyboard_key_pressed\fP (char key)"
+.br
+.ti -1c
+.RI "char \fBkeyboard_get_keycode\fP (char ch)"
+.br
+.ti -1c
+.RI "void \fBkeyboard_event_scan\fP ()"
+.br
+.ti -1c
+.RI "char \fBkeyboard_event_pressed\fP (char keycode)"
+.br
+.ti -1c
+.RI "char \fBkeyboard_event_get\fP ()"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "const char \fBkeyboard_char_keycodes\fP []"
+.br
+.ti -1c
+.RI "char \fBkeyboard_matrix_row_bitmask\fP [8] = { %11111110, %11111101, %11111011, %11110111, %11101111, %11011111, %10111111, %01111111 }"
+.br
+.ti -1c
+.RI "char \fBkeyboard_matrix_col_bitmask\fP [8] = { %00000001, %00000010, %00000100, %00001000, %00010000, %00100000, %01000000, %10000000 }"
+.br
+.ti -1c
+.RI "char \fBkeyboard_events\fP [8]"
+.br
+.ti -1c
+.RI "char \fBkeyboard_events_size\fP = 0"
+.br
+.ti -1c
+.RI "char \fBkeyboard_modifiers\fP = 0"
+.br
+.ti -1c
+.RI "const char \fBKEY_MODIFIER_LSHIFT\fP = 1"
+.br
+.ti -1c
+.RI "const char \fBKEY_MODIFIER_RSHIFT\fP = 2"
+.br
+.ti -1c
+.RI "const char \fBKEY_MODIFIER_CTRL\fP = 4"
+.br
+.ti -1c
+.RI "const char \fBKEY_MODIFIER_COMMODORE\fP = 8"
+.br
+.ti -1c
+.RI "const char \fBKEY_MODIFIER_SHIFT\fP = \fBKEY_MODIFIER_LSHIFT\fP|\fBKEY_MODIFIER_RSHIFT\fP"
+.br
+.ti -1c
+.RI "char \fBkeyboard_scan_values\fP [8]"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "char keyboard_event_get ()"
+
+.PP
+Definition at line 166 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_event_pressed (char keycode)"
+
+.PP
+Definition at line 158 of file c64\-keyboard\&.c\&.
+.SS "void keyboard_event_scan ()"
+
+.PP
+Definition at line 108 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_get_keycode (char ch)"
+
+.PP
+Definition at line 81 of file c64\-keyboard\&.c\&.
+.SS "void keyboard_init ()"
+
+.PP
+Definition at line 42 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_key_pressed (char key)"
+
+.PP
+Definition at line 71 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_matrix_any (void)"
+
+.PP
+Definition at line 51 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_matrix_read (char rowid)"
+
+.PP
+Definition at line 61 of file c64\-keyboard\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "const char KEY_MODIFIER_COMMODORE = 8"
+
+.PP
+Definition at line 98 of file c64\-keyboard\&.c\&.
+.SS "const char KEY_MODIFIER_CTRL = 4"
+
+.PP
+Definition at line 96 of file c64\-keyboard\&.c\&.
+.SS "const char KEY_MODIFIER_LSHIFT = 1"
+
+.PP
+Definition at line 92 of file c64\-keyboard\&.c\&.
+.SS "const char KEY_MODIFIER_RSHIFT = 2"
+
+.PP
+Definition at line 94 of file c64\-keyboard\&.c\&.
+.SS "const char KEY_MODIFIER_SHIFT = \fBKEY_MODIFIER_LSHIFT\fP|\fBKEY_MODIFIER_RSHIFT\fP"
+
+.PP
+Definition at line 100 of file c64\-keyboard\&.c\&.
+.SS "const char keyboard_char_keycodes[]"
+\fBInitial value:\fP
+.PP
+.nf
+= {
+    KEY_AT,    KEY_A,   KEY_B,        KEY_C,         KEY_D,     KEY_E,      KEY_F,        KEY_G,
+    KEY_H,     KEY_I,   KEY_J,        KEY_K,         KEY_L,     KEY_M,      KEY_N,        KEY_O,
+    KEY_P,     KEY_Q,   KEY_R,        KEY_S,         KEY_T,     KEY_U,      KEY_V,        KEY_W,
+    KEY_X,     KEY_Y,   KEY_Z,        $3f,           KEY_POUND, $3f,        KEY_ARROW_UP, KEY_ARROW_LEFT,
+    KEY_SPACE, $3f,     $3f,          $3f,           $3f,       $3f,        $3f,          $3f,
+    $3f,       $3f,     KEY_ASTERISK, KEY_PLUS,      KEY_COMMA, KEY_MINUS,  KEY_DOT,      KEY_0,     KEY_1,   KEY_2,        KEY_3,         KEY_4,     KEY_5,      KEY_6,        KEY_7,
+    KEY_8,     KEY_9,   KEY_COLON,    KEY_SEMICOLON, $3f,       KEY_EQUALS, $3f,          $3f
+}
+.fi
+.PP
+Definition at line 24 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_events[8]"
+
+.PP
+Definition at line 86 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_events_size = 0"
+
+.PP
+Definition at line 88 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_matrix_col_bitmask[8] = { %00000001, %00000010, %00000100, %00001000, %00010000, %00100000, %01000000, %10000000 }"
+
+.PP
+Definition at line 39 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_matrix_row_bitmask[8] = { %11111110, %11111101, %11111011, %11110111, %11101111, %11011111, %10111111, %01111111 }"
+
+.PP
+Definition at line 36 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_modifiers = 0"
+
+.PP
+Definition at line 90 of file c64\-keyboard\&.c\&.
+.SS "char keyboard_scan_values[8]"
+
+.PP
+Definition at line 102 of file c64\-keyboard\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

@@ -1,0 +1,291 @@
+.TH "include/cx16-heap.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/cx16-heap.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Data Structures"
+
+.in +1c
+.ti -1c
+.RI "struct \fBHEAP_SEGMENT\fP"
+.br
+.ti -1c
+.RI "struct \fBHEAP_HEADER\fP"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef unsigned int \fBheap_address\fP"
+.br
+.ti -1c
+.RI "typedef unsigned int \fBheap_handle\fP"
+.br
+.ti -1c
+.RI "typedef unsigned int \fBheap_header_size\fP"
+.br
+.ti -1c
+.RI "typedef unsigned int \fBheap_header_info\fP"
+.br
+.ti -1c
+.RI "typedef unsigned int \fBheap_size\fP"
+.br
+.ti -1c
+.RI "typedef byte \fBheap_bank\fP"
+.br
+.ti -1c
+.RI "typedef unsigned char * \fBheap_ptr\fP"
+.br
+.ti -1c
+.RI "typedef unsigned int \fBheap_offset\fP"
+.br
+.ti -1c
+.RI "typedef unsigned int \fBheap_word\fP"
+.br
+.ti -1c
+.RI "typedef unsigned char \fBheap_segment\fP"
+.br
+.ti -1c
+.RI "typedef struct \fBHEAP_HEADER\fP \fBheap_header\fP"
+.br
+.ti -1c
+.RI "typedef struct \fBHEAP_HEADER\fP * \fBheap_header_ptr\fP"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBheap_address\fP \fBheap_segment_bram\fP (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorBram, \fBcx16_size_packed\fP HeapSizeBram)"
+.br
+.ti -1c
+.RI "\fBheap_address\fP \fBheap_segment_vram_floor\fP (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+.br
+.ti -1c
+.RI "\fBheap_address\fP \fBheap_segment_vram_ceil\fP (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapCeilVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_alloc\fP (\fBheap_segment\fP Segment, \fBheap_size\fP Size)"
+.br
+.ti -1c
+.RI "\fBheap_ptr\fP \fBheap_data_ptr\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "\fBheap_bank\fP \fBheap_data_bank\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "\fBheap_handle\fP \fBheap_data_handle\fP (\fBheap_handle\fP handle)"
+.br
+.ti -1c
+.RI "dword \fBheap_segment_vram_floor_ulong\fP (struct \fBHEAP_SEGMENT\fP *Segment)"
+.br
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "const byte \fBheap_type_bram\fP = 0x00"
+.br
+.ti -1c
+.RI "const byte \fBheap_type_vram\fP = 0x80"
+.br
+.ti -1c
+.RI "const byte \fBheap_type_mask\fP = 0x80"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_bram_bank_min\fP = 0"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_bram_ptr_min\fP = 0xA000"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_bram_bank_max\fP = 64"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_bram_ptr_max\fP = 0xC000"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_bram_ptr_mask\fP = 0x1FFF"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_bram_ptr_base\fP = 0xA000"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_vram_bank_min\fP = 0"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_vram_ptr_min\fP = 0x0000"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_vram_bank_max\fP = 1"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_vram_ptr_max\fP = 0xF800"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_vram_ptr_mask\fP = 0xFFFF"
+.br
+.ti -1c
+.RI "const unsigned int \fBheap_vram_ptr_base\fP = 0x0000"
+.br
+.ti -1c
+.RI "const byte \fBheap_size_mask\fP = 0x7F"
+.br
+.in -1c
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef unsigned int \fBheap_address\fP"
+
+.PP
+Definition at line 2 of file cx16\-heap\&.h\&.
+.SS "typedef byte \fBheap_bank\fP"
+
+.PP
+Definition at line 7 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned int \fBheap_handle\fP"
+
+.PP
+Definition at line 3 of file cx16\-heap\&.h\&.
+.SS "typedef struct \fBHEAP_HEADER\fP \fBheap_header\fP"
+
+.PP
+Definition at line 52 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned int \fBheap_header_info\fP"
+
+.PP
+Definition at line 5 of file cx16\-heap\&.h\&.
+.SS "typedef struct \fBHEAP_HEADER\fP* \fBheap_header_ptr\fP"
+
+.PP
+Definition at line 68 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned int \fBheap_header_size\fP"
+
+.PP
+Definition at line 4 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned int \fBheap_offset\fP"
+
+.PP
+Definition at line 9 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned char* \fBheap_ptr\fP"
+
+.PP
+Definition at line 8 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned char \fBheap_segment\fP"
+
+.PP
+Definition at line 52 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned int \fBheap_size\fP"
+
+.PP
+Definition at line 6 of file cx16\-heap\&.h\&.
+.SS "typedef unsigned int \fBheap_word\fP"
+
+.PP
+Definition at line 10 of file cx16\-heap\&.h\&.
+.SH "Function Documentation"
+.PP 
+.SS "\fBheap_handle\fP heap_alloc (\fBheap_segment\fP Segment, \fBheap_size\fP Size)"
+Allocates a header of memory of (at least) \fCsize\fP bytes\&. 
+.PP
+Definition at line 531 of file cx16\-heap\&.c\&.
+.SS "\fBheap_bank\fP heap_data_bank (\fBheap_handle\fP handle)"
+Get data header pointer and bank or prepare vera registers\&. 
+.PP
+Definition at line 49 of file cx16\-heap\&.c\&.
+.SS "\fBheap_handle\fP heap_data_handle (\fBheap_handle\fP handle)"
+Get data handle\&. 
+.PP
+Definition at line 38 of file cx16\-heap\&.c\&.
+.SS "\fBheap_ptr\fP heap_data_ptr (\fBheap_handle\fP handle)"
+Get data header pointer and bank or prepare vera registers\&. 
+.PP
+Definition at line 70 of file cx16\-heap\&.c\&.
+.SS "\fBheap_address\fP heap_segment_bram (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorBram, \fBcx16_size_packed\fP HeapSizeBram)"
+defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory\&. 
+.PP
+Definition at line 439 of file cx16\-heap\&.c\&.
+.SS "\fBheap_address\fP heap_segment_vram_ceil (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapCeilVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+defines a heap segment in cx16 vera vram banked memory starting from the ceiling address, returning the floor address\&. 
+.PP
+Definition at line 471 of file cx16\-heap\&.c\&.
+.SS "\fBheap_address\fP heap_segment_vram_floor (\fBheap_segment\fP Segment, \fBcx16_vram_packed\fP HeapFloorVram, \fBcx16_size_packed\fP HeapSizeVram, \fBcx16_bram_packed\fP HeaderFloorBram, \fBcx16_size_packed\fP HeaderSizeBram)"
+defines a heap segment in cx16 vera vram banked memory starting from the floor address, returning the ceiling address\&. 
+.PP
+Definition at line 501 of file cx16\-heap\&.c\&.
+.SS "dword heap_segment_vram_floor_ulong (struct \fBHEAP_SEGMENT\fP * Segment)"
+Get vram floor unsigned long defined for a segment\&. 
+.PP
+Definition at line 14 of file cx16\-heap\&.c\&.
+.SH "Variable Documentation"
+.PP 
+.SS "const unsigned int heap_bram_bank_max = 64"
+
+.PP
+Definition at line 18 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_bram_bank_min = 0"
+
+.PP
+Definition at line 16 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_bram_ptr_base = 0xA000"
+
+.PP
+Definition at line 21 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_bram_ptr_mask = 0x1FFF"
+
+.PP
+Definition at line 20 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_bram_ptr_max = 0xC000"
+
+.PP
+Definition at line 19 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_bram_ptr_min = 0xA000"
+
+.PP
+Definition at line 17 of file cx16\-heap\&.h\&.
+.SS "const byte heap_size_mask = 0x7F"
+
+.PP
+Definition at line 31 of file cx16\-heap\&.h\&.
+.SS "const byte heap_type_bram = 0x00"
+
+.PP
+Definition at line 12 of file cx16\-heap\&.h\&.
+.SS "const byte heap_type_mask = 0x80"
+
+.PP
+Definition at line 14 of file cx16\-heap\&.h\&.
+.SS "const byte heap_type_vram = 0x80"
+
+.PP
+Definition at line 13 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_vram_bank_max = 1"
+
+.PP
+Definition at line 25 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_vram_bank_min = 0"
+
+.PP
+Definition at line 23 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_vram_ptr_base = 0x0000"
+
+.PP
+Definition at line 28 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_vram_ptr_mask = 0xFFFF"
+
+.PP
+Definition at line 27 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_vram_ptr_max = 0xF800"
+
+.PP
+Definition at line 26 of file cx16\-heap\&.h\&.
+.SS "const unsigned int heap_vram_ptr_min = 0x0000"
+
+.PP
+Definition at line 24 of file cx16\-heap\&.h\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

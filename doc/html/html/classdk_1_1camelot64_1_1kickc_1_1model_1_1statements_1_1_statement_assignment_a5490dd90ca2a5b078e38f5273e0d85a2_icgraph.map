@@ -1,0 +1,10 @@
+<map id="dk.camelot64.kickc.model.statements.StatementAssignment.setrValue1" name="dk.camelot64.kickc.model.statements.StatementAssignment.setrValue1">
+<area shape="rect" id="node1" title=" " alt="" coords="344,231,591,273"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp52c500a011857dc10027e4b61e990481.html#ae7d065f77a3db6d0ee5d6d1a7bb1882c" title=" " alt="" coords="5,5,296,61"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp52c500a011857dc10027e4b61e990481.html#a3388de12085465bbc0aad6fd25ec08e7" title=" " alt="" coords="5,85,296,141"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_value_1_1_r_value1.html#a3b571f7e2fd01abece64bc6aa404d679" title=" " alt="" coords="39,166,262,207"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_r_value_consolidation.html#a981c4857cdd44452fc6a4374fa341607" title=" " alt="" coords="21,231,281,273"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_multiply_to_shift_rewriting.html#a779b9251a9ae3e24123dfa5fed0bfefb" title=" " alt="" coords="37,297,264,338"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_range_resolving.html#aafb822403589e2680e0e02a8eeddab92" title=" " alt="" coords="58,362,243,403"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_array_element_address_of_rewriting.html#ab419276e6f75bf5c60550c4267d18579" title=" " alt="" coords="9,427,292,469"/>
+</map>

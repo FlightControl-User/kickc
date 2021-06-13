@@ -1,0 +1,1887 @@
+\hypertarget{cx16-vera_8h}{}\doxysection{include/cx16-\/vera.h File Reference}
+\label{cx16-vera_8h}\index{include/cx16-\/vera.h@{include/cx16-\/vera.h}}
+This graph shows which files directly or indirectly include this file\+:
+% FIG 0
+\doxysubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_v_e_r_a___s_p_r_i_t_e}{VERA\+\_\+\+SPRITE}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a8e7997de74273b6ad6c7c9c1fc25562b}{BLACK}} = 0x0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ad343bb94ec9ef21c822834042ddffdb2}{WHITE}} = 0x1
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a1c1d88b32c161ebaa549fd6252ae5fbe}{RED}} = 0x2
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ab17e10cd9ab75a12e5cb4b7f1e822cba}{CYAN}} = 0x3
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a5fc4a42cb02cf1f8b696d141f3bc7335}{PURPLE}} = 0x4
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a6281473fabb9e828a8723be666e9ff8e}{GREEN}} = 0x5
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a2a507e478a1a78b5b2c2f826de7c51f6}{BLUE}} = 0x6
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a74386e7a4e9aaca6a3d652eb15ab613c}{YELLOW}} = 0x7
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9d4b92ee21f3b3006db745350be562bf}{ORANGE}} = 0x8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a7240c9ac5b6e8df4dd6b971d1527e85b}{BROWN}} = 0x9
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a0f9a7a9016056bee9249bff63e553f68}{PINK}} = 0xa
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a85bcad77963b1f12e7f39bc8eeaa3da2}{DARK\+\_\+\+GREY}} = 0xb
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_abdec825c1facc8bcc05d8830375682d3}{GREY}} = 0xc
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a1c5cbddc864ef2132761bfc0b62185fe}{LIGHT\+\_\+\+GREEN}} = 0xd
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a150e159d2e6ec959796a3fb6d487eeb6}{LIGHT\+\_\+\+BLUE}} = 0xe
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a80d997fef374f12e04a8fb314a2e3f0c}{LIGHT\+\_\+\+GREY}} = 0xf
+\item 
+word const \mbox{\hyperlink{cx16-vera_8h_a54ac716de4775e78223226380c3672d0}{VERA\+\_\+\+PETSCII\+\_\+\+TILE}} = 0x\+F800
+\item 
+word const \mbox{\hyperlink{cx16-vera_8h_a86fa1e062cd0c783bd26333c051e4a39}{VERA\+\_\+\+PETSCII\+\_\+\+TILE\+\_\+\+SIZE}} = 0x0800
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a450f0f53291d9a8037254f424fdf6085}{VERA\+\_\+\+ADDRX\+\_\+L}} = (byte$\ast$)0x9f20
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a8b9454b8a212695dd9000834caacdc83}{VERA\+\_\+\+ADDRX\+\_\+M}} = (byte$\ast$)0x9f21
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a4a0a9956ce8ca1b39621d43d6f0a9cab}{VERA\+\_\+\+ADDRX\+\_\+H}} = (byte$\ast$)0x9f22
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a3042903765058d1842413e1eb233985c}{VERA\+\_\+\+INC\+\_\+0}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa31a7dd339f45a8c053380a8c383c109}{VERA\+\_\+\+INC\+\_\+1}} = 0x10
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ab9530151bba28a08d47931e5f9a52d21}{VERA\+\_\+\+INC\+\_\+2}} = 0x20
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9236deedf2e2d3eb026edcba2cd51808}{VERA\+\_\+\+INC\+\_\+4}} = 0x30
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a1c1f5f3e49a0bd5ca8ef63cb1972eca3}{VERA\+\_\+\+INC\+\_\+8}} = 0x40
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ac7279aca111c32d82c6c51c9cc59dbbb}{VERA\+\_\+\+INC\+\_\+16}} = 0x50
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a4918216a662de474444ed66070d268b5}{VERA\+\_\+\+INC\+\_\+32}} = 0x60
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ab46d065e8b28eb2fbf2633cb13f08812}{VERA\+\_\+\+INC\+\_\+64}} = 0x70
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ae184b0f4c178dbf468e1b6088ddfc0a0}{VERA\+\_\+\+INC\+\_\+128}} = 0x80
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a60770282f0226e1f9da9e2c9068f8920}{VERA\+\_\+\+INC\+\_\+256}} = 0x90
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a8b98293b8aa6d007a9f2ec883dca8fa0}{VERA\+\_\+\+INC\+\_\+512}} = 0xa0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a55b120166416d341e2e57277ec7e469d}{VERA\+\_\+\+INC\+\_\+40}} = 0xb0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a5ac33db4e33755cc2b5d4c7bcd47a51b}{VERA\+\_\+\+INC\+\_\+80}} = 0xc0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a16d8b648c1bda45d16d8f7e61aa9265a}{VERA\+\_\+\+INC\+\_\+160}} = 0xd0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a63bfa5b934f084c15c3865799e127f1c}{VERA\+\_\+\+INC\+\_\+320}} = 0xe0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a6dc5e4f71c13a22a6ca776fcb06e4871}{VERA\+\_\+\+INC\+\_\+640}} = 0xf0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a533dd10b83e828be114bdbd890903cf8}{VERA\+\_\+\+DECR\+\_\+0}} = 0x08
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_af4723db8192f8e120f65ec96f0187038}{VERA\+\_\+\+DECR\+\_\+1}} = 0x18
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa3bda6df885b0211382f8654fb9b98fd}{VERA\+\_\+\+DECR\+\_\+2}} = 0x28
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_afa869b6fe3541a720bfea6953314d192}{VERA\+\_\+\+DECR\+\_\+4}} = 0x38
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9a5b55148cd8d81258fae6e6d9e14ab9}{VERA\+\_\+\+DECR\+\_\+8}} = 0x48
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a5ec9f04c0010d014e952b3fd9782c7c4}{VERA\+\_\+\+DECR\+\_\+16}} = 0x58
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a7060a44d5f52609da147392266fd3901}{VERA\+\_\+\+DECR\+\_\+32}} = 0x68
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ad9c86cd52bfb7ab250dd631f022ba395}{VERA\+\_\+\+DECR\+\_\+64}} = 0x78
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a857b9a7daca38f6628dbf56a54df65e0}{VERA\+\_\+\+DECR\+\_\+128}} = 0x88
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_af49102f9292a606a66e38d2c356fdb0e}{VERA\+\_\+\+DECR\+\_\+256}} = 0x98
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9c11494b092906b79118ca43b6d9e273}{VERA\+\_\+\+DECR\+\_\+512}} = 0xa8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a514d1c6d1697645a1560a86ccdcd1d88}{VERA\+\_\+\+DECR\+\_\+40}} = 0xb8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aad779f948d293afef23f981d680a4d74}{VERA\+\_\+\+DECR\+\_\+80}} = 0xc8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aede3867648ef2c8496e80e5414a24812}{VERA\+\_\+\+DECR\+\_\+160}} = 0xd8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a5d918d3d32727709c941a8ea2379f74e}{VERA\+\_\+\+DECR\+\_\+320}} = 0xe8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9aafef4343e57d3650a3e9c8d55f4b5c}{VERA\+\_\+\+DECR\+\_\+640}} = 0xf8
+\item 
+const byte $\ast$ \mbox{\hyperlink{cx16-vera_8h_ad0200f6969acbb30de46038e81a25cb0}{VERA\+\_\+\+DATA0}} = (byte$\ast$)0x9f23
+\item 
+const byte $\ast$ \mbox{\hyperlink{cx16-vera_8h_a1d941aabdf0eecaa6f07ac301eaa1391}{VERA\+\_\+\+DATA1}} = (byte$\ast$)0x9f24
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a9e321ba152a59e39ad3d2c394257a031}{VERA\+\_\+\+CTRL}} = (byte$\ast$)0x9f25
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_abaa1d66a7242c0fcc15bf8671f0fd9fd}{VERA\+\_\+\+DCSEL}} = 2
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa7b2803b2fc2ce3097bd1f1316b4907e}{VERA\+\_\+\+ADDRSEL}} = 1
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_aca6878acffb1fa0e96430964d4c530d6}{VERA\+\_\+\+IEN}} = (byte$\ast$)0x9f26
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_afac8722c8cd4b64675d91ac8ae104955}{VERA\+\_\+\+AFLOW}} = 8
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_acc5482f8cd693511f6897e4f324f28b6}{VERA\+\_\+\+SPRCOL}} = 4
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a5ecbfc7936c356a3e6f689a4161a42a1}{VERA\+\_\+\+LINE}} = 2
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a350950073708f87c92d920d455da6a6c}{VERA\+\_\+\+VSYNC}} = 1
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ab432c070ffa26780523f6627b4d33db7}{VERA\+\_\+\+ISR}} = (byte$\ast$)0x9f27
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a9b12efaccf4b5052572024473a8d29b6}{VERA\+\_\+\+IRQLINE\+\_\+L}} = (byte$\ast$)0x9f28
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a2740e7d2dac0cfadab39127b0eb82a4e}{VERA\+\_\+\+DC\+\_\+\+VIDEO}} = (byte$\ast$)0x9f29
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a8c2dc5fcefff1acbd967f10336011724}{VERA\+\_\+\+SPRITES\+\_\+\+ENABLE}} = 0x40
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a0d26d3eedd6361780bbfc0e5a3b4f576}{VERA\+\_\+\+SPRITES\+\_\+\+COLLISIONS}} = 0x04
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_af23936639b2efaa0f52891932b04e6fb}{VERA\+\_\+\+LAYER1\+\_\+\+ENABLE}} = 0x20
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a42ff44eeb96843f8d06cb5a4c87e4021}{VERA\+\_\+\+LAYER0\+\_\+\+ENABLE}} = 0x10
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_afd89d09e7f865ebd2ea8118920859695}{VERA\+\_\+\+CROMA\+\_\+\+DISABLE}} = 0x04
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ab714bf8ac5a0564e48cc92745df8a9f3}{VERA\+\_\+\+OUTPUT\+\_\+\+DISABLE}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a8e5ca89e0bf5ac06c4b104e05cdb3c1c}{VERA\+\_\+\+OUTPUT\+\_\+\+VGA}} = 0x01
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a93d03516be7556bcad36e19c7c8032bb}{VERA\+\_\+\+OUTPUT\+\_\+\+NTSC}} = 0x02
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a1bfa6189e6fd9f094e0cf847e280ebb2}{VERA\+\_\+\+OUTPUT\+\_\+\+RGB}} = 0x03
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_aea4a34a4c8e5a938ed170f4132412c9d}{VERA\+\_\+\+DC\+\_\+\+HSCALE}} = (byte$\ast$)0x9f2a
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ac25c06bac6af6f9ac6f45d6eca5eb561}{VERA\+\_\+\+DC\+\_\+\+VSCALE}} = (byte$\ast$)0x9f2b
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a93fbcbdc879064ff8eeb7bc9a421223e}{VERA\+\_\+\+DC\+\_\+\+BORDER}} = (byte$\ast$)0x9f2c
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a6d84aea4b63ed40556323ffc6dcc29bc}{VERA\+\_\+\+DC\+\_\+\+HSTART}} = (byte$\ast$)0x9f29
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ab2130598cabb9af687359cc0c3954367}{VERA\+\_\+\+DC\+\_\+\+HSTOP}} = (byte$\ast$)0x9f2a
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a354ed38c110999915d17c4d7c1f20c60}{VERA\+\_\+\+DC\+\_\+\+VSTART}} = (byte$\ast$)0x9f2b
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ab8cbaade03a43e6f2b86e9e5c5557acd}{VERA\+\_\+\+DC\+\_\+\+VSTOP}} = (byte$\ast$)0x9f2c
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a30f54d95170f5c2328090493c37595c0}{VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+32}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa80b9768cf4d5366942b9369f986fe03}{VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+64}} = 0x10
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a3679ae13d03a4ac7ec4b1c439a88f499}{VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+128}} = 0x20
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a5cb5e1c23d4fcb2b9ffdd5dff30cba71}{VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+256}} = 0x30
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a58c9b4902144eea615dfe42b0767b074}{VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+\+MASK}} = 0x30
+\item 
+word const \mbox{\hyperlink{cx16-vera_8h_adb119f17d589b5b503b888575834fbf9}{VERA\+\_\+\+LAYER\+\_\+\+WIDTH}} \mbox{[}4\mbox{]} = \{32, 64, 128, 256\}
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a0b56c148922a1b95024861c7d3da6fd3}{VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+32}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_adb4c5ba84b68927285e49f2efa59ab04}{VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+64}} = 0x40
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a0b20f591dda6f4212f5672277f9ef616}{VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+128}} = 0x80
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aea626e1bbd9f82ec846361f5da30d411}{VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+256}} = 0x\+C0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a3b38ff93fe3655453763a9d4e57be702}{VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+\+MASK}} = 0x\+C0
+\item 
+word const \mbox{\hyperlink{cx16-vera_8h_a7c690a16748cb8f14da0f8448de5888b}{VERA\+\_\+\+LAYER\+\_\+\+HEIGHT}} \mbox{[}4\mbox{]} = \{32, 64, 128, 256\}
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa9d521269f9e14a5f56b860fa3ad2c31}{VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+1\+BPP}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa19a6615acc033ec07a2ccc75e226200}{VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+2\+BPP}} = 0x01
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_abeaf7c48e96a51f766a083838b7b15d0}{VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+4\+BPP}} = 0x02
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a2498bbf56b0102ca6eb18671e6f35b43}{VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+8\+BPP}} = 0x03
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a3f66f76d4ce8fbd465a8ebcbf0e50bf8}{VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+\+MASK}} = 0x03
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ae6dbc8e631deacfcad54e3bd5fc8c009}{VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH}} \mbox{[}4\mbox{]} = \{1, 2, 4, 8\}
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a0a8dab4773e16f9ab29f369cd3ca138e}{VERA\+\_\+\+L0\+\_\+\+CONFIG}} = (byte$\ast$)0x9f2d
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ae3fc5fcaf2e200b0a6b45db0a53b0933}{VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+\+MODE\+\_\+\+TILE}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9214a6313ecacf6cf9d275763d122dd1}{VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+\+MODE\+\_\+\+BITMAP}} = 0x04
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a6a22806438a9f9e7a50ba47956f3d78f}{VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+16C}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a6963155adf6b74c12cead413cc84e633}{VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+256C}} = 0x08
+\item 
+byte $\ast$const const \mbox{\hyperlink{cx16-vera_8h_ab9573542a15f14e6fef283ed21cbe4a7}{VERA\+\_\+\+L0\+\_\+\+MAPBASE}} = (byte$\ast$)0x9f2e
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a63d289a7d1fb489bdded5ed77b73c17b}{VERA\+\_\+\+TILEBASE\+\_\+\+WIDTH\+\_\+8}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a57c985a4fbf67855de82f2a628ebe837}{VERA\+\_\+\+TILEBASE\+\_\+\+WIDTH\+\_\+16}} = 0x01
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa5d228ef5edb0ee46e3fc6d4fe2fc3f7}{VERA\+\_\+\+TILEBASE\+\_\+\+WIDTH\+\_\+\+MASK}} = 0x01
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_aa4301a6ba5ea8cba41884673c83ccba7}{VERA\+\_\+\+TILEBASE\+\_\+\+HEIGHT\+\_\+8}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a041966975b6f647d1675caed16f82a12}{VERA\+\_\+\+TILEBASE\+\_\+\+HEIGHT\+\_\+16}} = 0x02
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a774b80a3650fba796863363af080d96a}{VERA\+\_\+\+TILEBASE\+\_\+\+HEIGHT\+\_\+\+MASK}} = 0x02
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_abf4f1a20ff0063e1148c9a34f8c0a670}{VERA\+\_\+\+LAYER\+\_\+\+TILEBASE\+\_\+\+MASK}} = 0xfC
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a309b9d22de3dfc9476bc0a8f232991a8}{VERA\+\_\+\+L0\+\_\+\+TILEBASE}} = (byte$\ast$)0x9f2f
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_af111d53b79ecf3c80b16b5bfaeb5fd8e}{VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+L}} = (byte$\ast$)0x9f30
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_af080494929265c9b62bc32707947c9ec}{VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+H}} = (byte$\ast$)0x9f31
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a4a0dd59e2e67b8e2d9fbb31b1da8e516}{VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+L}} = (byte$\ast$)0x9f32
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a6c54511eb99bf64dc3b36bcfb7af4956}{VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+H}} = (byte$\ast$)0x9f33
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a7ec9dd1c5d687edd293fb0a950343cee}{VERA\+\_\+\+L1\+\_\+\+CONFIG}} = (byte$\ast$)0x9f34
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ac4dd34a58c3d8e13201041dafdb5908a}{VERA\+\_\+\+L1\+\_\+\+MAPBASE}} = (byte$\ast$)0x9f35
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ad00e792b8436d17eb385830e2815ebbd}{VERA\+\_\+\+L1\+\_\+\+TILEBASE}} = (byte$\ast$)0x9f36
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a631f36668bc3c03062bd3c5099b1e4b3}{VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+L}} = (byte$\ast$)0x9f37
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_ae7c03b1f40811c3e07812c30494643b8}{VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+H}} = (byte$\ast$)0x9f38
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a061d49d89d747d60e3c21d1b77113a97}{VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+L}} = (byte$\ast$)0x9f39
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a568c759e3d11aa733cbb7c50ef9b487d}{VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+H}} = (byte$\ast$)0x9f3a
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a6e4ec3820b6a1c8428846603c0de0a9b}{VERA\+\_\+\+AUDIO\+\_\+\+CTRL}} = (byte$\ast$)0x9f3b
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a83121ae4517f331aaa09844b7c1a953e}{VERA\+\_\+\+AUDIO\+\_\+\+RATE}} = (byte$\ast$)0x9f3c
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a6dc95c2441d9516ff6ddf98f72bcdca1}{VERA\+\_\+\+AUDIO\+\_\+\+DATA}} = (byte$\ast$)0x9f3d
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a760d3b98580905a792fa8027fb985886}{VERA\+\_\+\+SPI\+\_\+\+DATA}} = (byte$\ast$)0x9f3e
+\item 
+byte $\ast$const \mbox{\hyperlink{cx16-vera_8h_a45ff07892d21280f87c0590145ea6fe8}{VERA\+\_\+\+SPI\+\_\+\+CTRL}} = (byte$\ast$)0x9f3f
+\item 
+const char \mbox{\hyperlink{cx16-vera_8h_aae2da812c7497a58cbd503379f6a7c76}{VERA\+\_\+\+PALETTE\+\_\+\+BANK}} = 0x1
+\item 
+const char $\ast$ \mbox{\hyperlink{cx16-vera_8h_a44f7db293f3f86a7b581914334eac512}{VERA\+\_\+\+PALETTE\+\_\+\+PTR}} = (char$\ast$)0x\+FA00
+\item 
+const dword \mbox{\hyperlink{cx16-vera_8h_aa7cf23a91586d981be3ce955a5937205}{VERA\+\_\+\+PALETTE}} = 0x1\+FA00
+\item 
+const dword \mbox{\hyperlink{cx16-vera_8h_a8ec9486722d8ccf85d0f458e68632d65}{VERA\+\_\+\+SPRITE\+\_\+\+ATTR}} = 0x1\+FC00
+\item 
+word const \mbox{\hyperlink{cx16-vera_8h_ad7ece453eba369c3a4b370253f4dbd7c}{VERA\+\_\+\+SPRITE\+\_\+4\+BPP}} = 0x0000
+\item 
+word const \mbox{\hyperlink{cx16-vera_8h_ae8550f50ad6ddf3d9ab77bd14db192b9}{VERA\+\_\+\+SPRITE\+\_\+8\+BPP}} = 0x8000
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_ad40e2073d77ff515210ce0deb2f8d1cf}{VERA\+\_\+\+SPRITE\+\_\+\+HFLIP}} = 0x01
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a44bb77213c9cd08d0e515e11d329a72b}{VERA\+\_\+\+SPRITE\+\_\+\+VFLIP}} = 0x02
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a9ab19c6dc657b3853b0e391b6fa0bd7a}{VERA\+\_\+\+SPRITE\+\_\+\+NFLIP}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a8540ef1f8a56626314cbcd2c271d9f0b}{VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+DISABLED}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_abfabf1b6c011b2a9b72839f21c0a3280}{VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+BETWEEN\+\_\+\+BACKGROUND\+\_\+\+AND\+\_\+\+LAYER0}} = 0x04
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_afaf37e4acc98c41d107b9e134e66371e}{VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+BETWEEN\+\_\+\+LAYER0\+\_\+\+AND\+\_\+\+LAYER1}} = 0x08
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a31a894b738ff0d8a3725f3e703964fab}{VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+IN\+\_\+\+FRONT}} = 0x0C
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a01ca8120d4def00ce4f9208b0da68565}{VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+MASK}} = 0x0C
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_afc4eac70a2472b3a41cd069ae2a36110}{VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+8}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a3472e03b34a30ab878afda8d4e696446}{VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+16}} = 0x10
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_afc8cad73ebc7d55592c5845dcfbc147b}{VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+32}} = 0x20
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a2a0a6914122ee058f70a0858da74ce9e}{VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+64}} = 0x30
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a72ce8d04bfc8b302539bd8fd98f3ad2c}{VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+\+MASK}} = 0x30
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a1328272d89c99ca2a99443f624957606}{VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+8}} = 0x00
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a6a7bcf15f1325bf7c49c8dc80949a9e3}{VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+16}} = 0x40
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a871f3184d0d65bcd05bfb3edffc5362d}{VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+32}} = 0x80
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a0706bfbeca0837a5f05ec2ac5c571f17}{VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+64}} = 0x\+C0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a0001088bcbf27a0a6fdd3cacadff96f0}{VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+\+MASK}} = 0x\+C0
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a64b568d1fc679c1afbac6cc776ea5a3f}{VERA\+\_\+\+SPRITE\+\_\+\+PALETTE\+\_\+\+OFFSET\+\_\+\+MASK}} = 0x0F
+\item 
+byte const \mbox{\hyperlink{cx16-vera_8h_a23606dd5d18b59508da6644edeced7b3}{VERA\+\_\+\+SPRITE\+\_\+\+COLLISION\+\_\+\+MASK}} = 0x\+F0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{cx16-vera_8h_a8e7997de74273b6ad6c7c9c1fc25562b}\label{cx16-vera_8h_a8e7997de74273b6ad6c7c9c1fc25562b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!BLACK@{BLACK}}
+\index{BLACK@{BLACK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{BLACK}{BLACK}}
+{\footnotesize\ttfamily byte const BLACK = 0x0}
+
+
+
+Definition at line 5 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a2a507e478a1a78b5b2c2f826de7c51f6}\label{cx16-vera_8h_a2a507e478a1a78b5b2c2f826de7c51f6}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!BLUE@{BLUE}}
+\index{BLUE@{BLUE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{BLUE}{BLUE}}
+{\footnotesize\ttfamily byte const BLUE = 0x6}
+
+
+
+Definition at line 11 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a7240c9ac5b6e8df4dd6b971d1527e85b}\label{cx16-vera_8h_a7240c9ac5b6e8df4dd6b971d1527e85b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!BROWN@{BROWN}}
+\index{BROWN@{BROWN}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{BROWN}{BROWN}}
+{\footnotesize\ttfamily byte const BROWN = 0x9}
+
+
+
+Definition at line 14 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab17e10cd9ab75a12e5cb4b7f1e822cba}\label{cx16-vera_8h_ab17e10cd9ab75a12e5cb4b7f1e822cba}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!CYAN@{CYAN}}
+\index{CYAN@{CYAN}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{CYAN}{CYAN}}
+{\footnotesize\ttfamily byte const CYAN = 0x3}
+
+
+
+Definition at line 8 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a85bcad77963b1f12e7f39bc8eeaa3da2}\label{cx16-vera_8h_a85bcad77963b1f12e7f39bc8eeaa3da2}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!DARK\_GREY@{DARK\_GREY}}
+\index{DARK\_GREY@{DARK\_GREY}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{DARK\_GREY}{DARK\_GREY}}
+{\footnotesize\ttfamily byte const DARK\+\_\+\+GREY = 0xb}
+
+
+
+Definition at line 16 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6281473fabb9e828a8723be666e9ff8e}\label{cx16-vera_8h_a6281473fabb9e828a8723be666e9ff8e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!GREEN@{GREEN}}
+\index{GREEN@{GREEN}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{GREEN}{GREEN}}
+{\footnotesize\ttfamily byte const GREEN = 0x5}
+
+
+
+Definition at line 10 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_abdec825c1facc8bcc05d8830375682d3}\label{cx16-vera_8h_abdec825c1facc8bcc05d8830375682d3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!GREY@{GREY}}
+\index{GREY@{GREY}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{GREY}{GREY}}
+{\footnotesize\ttfamily byte const GREY = 0xc}
+
+
+
+Definition at line 17 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a150e159d2e6ec959796a3fb6d487eeb6}\label{cx16-vera_8h_a150e159d2e6ec959796a3fb6d487eeb6}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!LIGHT\_BLUE@{LIGHT\_BLUE}}
+\index{LIGHT\_BLUE@{LIGHT\_BLUE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_BLUE}{LIGHT\_BLUE}}
+{\footnotesize\ttfamily byte const LIGHT\+\_\+\+BLUE = 0xe}
+
+
+
+Definition at line 19 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a1c5cbddc864ef2132761bfc0b62185fe}\label{cx16-vera_8h_a1c5cbddc864ef2132761bfc0b62185fe}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!LIGHT\_GREEN@{LIGHT\_GREEN}}
+\index{LIGHT\_GREEN@{LIGHT\_GREEN}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_GREEN}{LIGHT\_GREEN}}
+{\footnotesize\ttfamily byte const LIGHT\+\_\+\+GREEN = 0xd}
+
+
+
+Definition at line 18 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a80d997fef374f12e04a8fb314a2e3f0c}\label{cx16-vera_8h_a80d997fef374f12e04a8fb314a2e3f0c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!LIGHT\_GREY@{LIGHT\_GREY}}
+\index{LIGHT\_GREY@{LIGHT\_GREY}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_GREY}{LIGHT\_GREY}}
+{\footnotesize\ttfamily byte const LIGHT\+\_\+\+GREY = 0xf}
+
+
+
+Definition at line 20 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9d4b92ee21f3b3006db745350be562bf}\label{cx16-vera_8h_a9d4b92ee21f3b3006db745350be562bf}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!ORANGE@{ORANGE}}
+\index{ORANGE@{ORANGE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{ORANGE}{ORANGE}}
+{\footnotesize\ttfamily byte const ORANGE = 0x8}
+
+
+
+Definition at line 13 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0f9a7a9016056bee9249bff63e553f68}\label{cx16-vera_8h_a0f9a7a9016056bee9249bff63e553f68}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!PINK@{PINK}}
+\index{PINK@{PINK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{PINK}{PINK}}
+{\footnotesize\ttfamily byte const PINK = 0xa}
+
+
+
+Definition at line 15 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a5fc4a42cb02cf1f8b696d141f3bc7335}\label{cx16-vera_8h_a5fc4a42cb02cf1f8b696d141f3bc7335}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!PURPLE@{PURPLE}}
+\index{PURPLE@{PURPLE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{PURPLE}{PURPLE}}
+{\footnotesize\ttfamily byte const PURPLE = 0x4}
+
+
+
+Definition at line 9 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a1c1d88b32c161ebaa549fd6252ae5fbe}\label{cx16-vera_8h_a1c1d88b32c161ebaa549fd6252ae5fbe}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!RED@{RED}}
+\index{RED@{RED}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{RED}{RED}}
+{\footnotesize\ttfamily byte const RED = 0x2}
+
+
+
+Definition at line 7 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa7b2803b2fc2ce3097bd1f1316b4907e}\label{cx16-vera_8h_aa7b2803b2fc2ce3097bd1f1316b4907e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_ADDRSEL@{VERA\_ADDRSEL}}
+\index{VERA\_ADDRSEL@{VERA\_ADDRSEL}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_ADDRSEL}{VERA\_ADDRSEL}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+ADDRSEL = 1}
+
+
+
+Definition at line 87 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a4a0a9956ce8ca1b39621d43d6f0a9cab}\label{cx16-vera_8h_a4a0a9956ce8ca1b39621d43d6f0a9cab}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_ADDRX\_H@{VERA\_ADDRX\_H}}
+\index{VERA\_ADDRX\_H@{VERA\_ADDRX\_H}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_ADDRX\_H}{VERA\_ADDRX\_H}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+ADDRX\+\_\+H = (byte$\ast$)0x9f22}
+
+
+
+Definition at line 44 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a450f0f53291d9a8037254f424fdf6085}\label{cx16-vera_8h_a450f0f53291d9a8037254f424fdf6085}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_ADDRX\_L@{VERA\_ADDRX\_L}}
+\index{VERA\_ADDRX\_L@{VERA\_ADDRX\_L}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_ADDRX\_L}{VERA\_ADDRX\_L}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+ADDRX\+\_\+L = (byte$\ast$)0x9f20}
+
+
+
+Definition at line 36 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a8b9454b8a212695dd9000834caacdc83}\label{cx16-vera_8h_a8b9454b8a212695dd9000834caacdc83}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_ADDRX\_M@{VERA\_ADDRX\_M}}
+\index{VERA\_ADDRX\_M@{VERA\_ADDRX\_M}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_ADDRX\_M}{VERA\_ADDRX\_M}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+ADDRX\+\_\+M = (byte$\ast$)0x9f21}
+
+
+
+Definition at line 38 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_afac8722c8cd4b64675d91ac8ae104955}\label{cx16-vera_8h_afac8722c8cd4b64675d91ac8ae104955}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_AFLOW@{VERA\_AFLOW}}
+\index{VERA\_AFLOW@{VERA\_AFLOW}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_AFLOW}{VERA\_AFLOW}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+AFLOW = 8}
+
+
+
+Definition at line 95 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6e4ec3820b6a1c8428846603c0de0a9b}\label{cx16-vera_8h_a6e4ec3820b6a1c8428846603c0de0a9b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_AUDIO\_CTRL@{VERA\_AUDIO\_CTRL}}
+\index{VERA\_AUDIO\_CTRL@{VERA\_AUDIO\_CTRL}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_AUDIO\_CTRL}{VERA\_AUDIO\_CTRL}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+AUDIO\+\_\+\+CTRL = (byte$\ast$)0x9f3b}
+
+
+
+Definition at line 224 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6dc95c2441d9516ff6ddf98f72bcdca1}\label{cx16-vera_8h_a6dc95c2441d9516ff6ddf98f72bcdca1}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_AUDIO\_DATA@{VERA\_AUDIO\_DATA}}
+\index{VERA\_AUDIO\_DATA@{VERA\_AUDIO\_DATA}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_AUDIO\_DATA}{VERA\_AUDIO\_DATA}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+AUDIO\+\_\+\+DATA = (byte$\ast$)0x9f3d}
+
+
+
+Definition at line 228 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a83121ae4517f331aaa09844b7c1a953e}\label{cx16-vera_8h_a83121ae4517f331aaa09844b7c1a953e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_AUDIO\_RATE@{VERA\_AUDIO\_RATE}}
+\index{VERA\_AUDIO\_RATE@{VERA\_AUDIO\_RATE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_AUDIO\_RATE}{VERA\_AUDIO\_RATE}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+AUDIO\+\_\+\+RATE = (byte$\ast$)0x9f3c}
+
+
+
+Definition at line 226 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_afd89d09e7f865ebd2ea8118920859695}\label{cx16-vera_8h_afd89d09e7f865ebd2ea8118920859695}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_CROMA\_DISABLE@{VERA\_CROMA\_DISABLE}}
+\index{VERA\_CROMA\_DISABLE@{VERA\_CROMA\_DISABLE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_CROMA\_DISABLE}{VERA\_CROMA\_DISABLE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+CROMA\+\_\+\+DISABLE = 0x04}
+
+
+
+Definition at line 126 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9e321ba152a59e39ad3d2c394257a031}\label{cx16-vera_8h_a9e321ba152a59e39ad3d2c394257a031}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_CTRL@{VERA\_CTRL}}
+\index{VERA\_CTRL@{VERA\_CTRL}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_CTRL}{VERA\_CTRL}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+CTRL = (byte$\ast$)0x9f25}
+
+
+
+Definition at line 85 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ad0200f6969acbb30de46038e81a25cb0}\label{cx16-vera_8h_ad0200f6969acbb30de46038e81a25cb0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DATA0@{VERA\_DATA0}}
+\index{VERA\_DATA0@{VERA\_DATA0}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DATA0}{VERA\_DATA0}}
+{\footnotesize\ttfamily const byte$\ast$ VERA\+\_\+\+DATA0 = (byte$\ast$)0x9f23}
+
+
+
+Definition at line 78 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a1d941aabdf0eecaa6f07ac301eaa1391}\label{cx16-vera_8h_a1d941aabdf0eecaa6f07ac301eaa1391}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DATA1@{VERA\_DATA1}}
+\index{VERA\_DATA1@{VERA\_DATA1}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DATA1}{VERA\_DATA1}}
+{\footnotesize\ttfamily const byte$\ast$ VERA\+\_\+\+DATA1 = (byte$\ast$)0x9f24}
+
+
+
+Definition at line 80 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a93fbcbdc879064ff8eeb7bc9a421223e}\label{cx16-vera_8h_a93fbcbdc879064ff8eeb7bc9a421223e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_BORDER@{VERA\_DC\_BORDER}}
+\index{VERA\_DC\_BORDER@{VERA\_DC\_BORDER}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_BORDER}{VERA\_DC\_BORDER}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+BORDER = (byte$\ast$)0x9f2c}
+
+
+
+Definition at line 136 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aea4a34a4c8e5a938ed170f4132412c9d}\label{cx16-vera_8h_aea4a34a4c8e5a938ed170f4132412c9d}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_HSCALE@{VERA\_DC\_HSCALE}}
+\index{VERA\_DC\_HSCALE@{VERA\_DC\_HSCALE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_HSCALE}{VERA\_DC\_HSCALE}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+HSCALE = (byte$\ast$)0x9f2a}
+
+
+
+Definition at line 132 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6d84aea4b63ed40556323ffc6dcc29bc}\label{cx16-vera_8h_a6d84aea4b63ed40556323ffc6dcc29bc}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_HSTART@{VERA\_DC\_HSTART}}
+\index{VERA\_DC\_HSTART@{VERA\_DC\_HSTART}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_HSTART}{VERA\_DC\_HSTART}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+HSTART = (byte$\ast$)0x9f29}
+
+
+
+Definition at line 138 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab2130598cabb9af687359cc0c3954367}\label{cx16-vera_8h_ab2130598cabb9af687359cc0c3954367}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_HSTOP@{VERA\_DC\_HSTOP}}
+\index{VERA\_DC\_HSTOP@{VERA\_DC\_HSTOP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_HSTOP}{VERA\_DC\_HSTOP}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+HSTOP = (byte$\ast$)0x9f2a}
+
+
+
+Definition at line 140 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a2740e7d2dac0cfadab39127b0eb82a4e}\label{cx16-vera_8h_a2740e7d2dac0cfadab39127b0eb82a4e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_VIDEO@{VERA\_DC\_VIDEO}}
+\index{VERA\_DC\_VIDEO@{VERA\_DC\_VIDEO}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_VIDEO}{VERA\_DC\_VIDEO}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+VIDEO = (byte$\ast$)0x9f29}
+
+
+
+Definition at line 121 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ac25c06bac6af6f9ac6f45d6eca5eb561}\label{cx16-vera_8h_ac25c06bac6af6f9ac6f45d6eca5eb561}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_VSCALE@{VERA\_DC\_VSCALE}}
+\index{VERA\_DC\_VSCALE@{VERA\_DC\_VSCALE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_VSCALE}{VERA\_DC\_VSCALE}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+VSCALE = (byte$\ast$)0x9f2b}
+
+
+
+Definition at line 134 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a354ed38c110999915d17c4d7c1f20c60}\label{cx16-vera_8h_a354ed38c110999915d17c4d7c1f20c60}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_VSTART@{VERA\_DC\_VSTART}}
+\index{VERA\_DC\_VSTART@{VERA\_DC\_VSTART}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_VSTART}{VERA\_DC\_VSTART}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+VSTART = (byte$\ast$)0x9f2b}
+
+
+
+Definition at line 142 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab8cbaade03a43e6f2b86e9e5c5557acd}\label{cx16-vera_8h_ab8cbaade03a43e6f2b86e9e5c5557acd}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DC\_VSTOP@{VERA\_DC\_VSTOP}}
+\index{VERA\_DC\_VSTOP@{VERA\_DC\_VSTOP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DC\_VSTOP}{VERA\_DC\_VSTOP}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+DC\+\_\+\+VSTOP = (byte$\ast$)0x9f2c}
+
+
+
+Definition at line 144 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_abaa1d66a7242c0fcc15bf8671f0fd9fd}\label{cx16-vera_8h_abaa1d66a7242c0fcc15bf8671f0fd9fd}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DCSEL@{VERA\_DCSEL}}
+\index{VERA\_DCSEL@{VERA\_DCSEL}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DCSEL}{VERA\_DCSEL}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DCSEL = 2}
+
+
+
+Definition at line 86 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a533dd10b83e828be114bdbd890903cf8}\label{cx16-vera_8h_a533dd10b83e828be114bdbd890903cf8}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_0@{VERA\_DECR\_0}}
+\index{VERA\_DECR\_0@{VERA\_DECR\_0}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_0}{VERA\_DECR\_0}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+0 = 0x08}
+
+
+
+Definition at line 61 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_af4723db8192f8e120f65ec96f0187038}\label{cx16-vera_8h_af4723db8192f8e120f65ec96f0187038}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_1@{VERA\_DECR\_1}}
+\index{VERA\_DECR\_1@{VERA\_DECR\_1}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_1}{VERA\_DECR\_1}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+1 = 0x18}
+
+
+
+Definition at line 62 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a857b9a7daca38f6628dbf56a54df65e0}\label{cx16-vera_8h_a857b9a7daca38f6628dbf56a54df65e0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_128@{VERA\_DECR\_128}}
+\index{VERA\_DECR\_128@{VERA\_DECR\_128}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_128}{VERA\_DECR\_128}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+128 = 0x88}
+
+
+
+Definition at line 69 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a5ec9f04c0010d014e952b3fd9782c7c4}\label{cx16-vera_8h_a5ec9f04c0010d014e952b3fd9782c7c4}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_16@{VERA\_DECR\_16}}
+\index{VERA\_DECR\_16@{VERA\_DECR\_16}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_16}{VERA\_DECR\_16}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+16 = 0x58}
+
+
+
+Definition at line 66 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aede3867648ef2c8496e80e5414a24812}\label{cx16-vera_8h_aede3867648ef2c8496e80e5414a24812}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_160@{VERA\_DECR\_160}}
+\index{VERA\_DECR\_160@{VERA\_DECR\_160}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_160}{VERA\_DECR\_160}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+160 = 0xd8}
+
+
+
+Definition at line 74 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa3bda6df885b0211382f8654fb9b98fd}\label{cx16-vera_8h_aa3bda6df885b0211382f8654fb9b98fd}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_2@{VERA\_DECR\_2}}
+\index{VERA\_DECR\_2@{VERA\_DECR\_2}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_2}{VERA\_DECR\_2}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+2 = 0x28}
+
+
+
+Definition at line 63 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_af49102f9292a606a66e38d2c356fdb0e}\label{cx16-vera_8h_af49102f9292a606a66e38d2c356fdb0e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_256@{VERA\_DECR\_256}}
+\index{VERA\_DECR\_256@{VERA\_DECR\_256}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_256}{VERA\_DECR\_256}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+256 = 0x98}
+
+
+
+Definition at line 70 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a7060a44d5f52609da147392266fd3901}\label{cx16-vera_8h_a7060a44d5f52609da147392266fd3901}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_32@{VERA\_DECR\_32}}
+\index{VERA\_DECR\_32@{VERA\_DECR\_32}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_32}{VERA\_DECR\_32}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+32 = 0x68}
+
+
+
+Definition at line 67 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a5d918d3d32727709c941a8ea2379f74e}\label{cx16-vera_8h_a5d918d3d32727709c941a8ea2379f74e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_320@{VERA\_DECR\_320}}
+\index{VERA\_DECR\_320@{VERA\_DECR\_320}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_320}{VERA\_DECR\_320}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+320 = 0xe8}
+
+
+
+Definition at line 75 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_afa869b6fe3541a720bfea6953314d192}\label{cx16-vera_8h_afa869b6fe3541a720bfea6953314d192}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_4@{VERA\_DECR\_4}}
+\index{VERA\_DECR\_4@{VERA\_DECR\_4}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_4}{VERA\_DECR\_4}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+4 = 0x38}
+
+
+
+Definition at line 64 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a514d1c6d1697645a1560a86ccdcd1d88}\label{cx16-vera_8h_a514d1c6d1697645a1560a86ccdcd1d88}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_40@{VERA\_DECR\_40}}
+\index{VERA\_DECR\_40@{VERA\_DECR\_40}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_40}{VERA\_DECR\_40}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+40 = 0xb8}
+
+
+
+Definition at line 72 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9c11494b092906b79118ca43b6d9e273}\label{cx16-vera_8h_a9c11494b092906b79118ca43b6d9e273}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_512@{VERA\_DECR\_512}}
+\index{VERA\_DECR\_512@{VERA\_DECR\_512}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_512}{VERA\_DECR\_512}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+512 = 0xa8}
+
+
+
+Definition at line 71 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ad9c86cd52bfb7ab250dd631f022ba395}\label{cx16-vera_8h_ad9c86cd52bfb7ab250dd631f022ba395}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_64@{VERA\_DECR\_64}}
+\index{VERA\_DECR\_64@{VERA\_DECR\_64}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_64}{VERA\_DECR\_64}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+64 = 0x78}
+
+
+
+Definition at line 68 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9aafef4343e57d3650a3e9c8d55f4b5c}\label{cx16-vera_8h_a9aafef4343e57d3650a3e9c8d55f4b5c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_640@{VERA\_DECR\_640}}
+\index{VERA\_DECR\_640@{VERA\_DECR\_640}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_640}{VERA\_DECR\_640}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+640 = 0xf8}
+
+
+
+Definition at line 76 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9a5b55148cd8d81258fae6e6d9e14ab9}\label{cx16-vera_8h_a9a5b55148cd8d81258fae6e6d9e14ab9}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_8@{VERA\_DECR\_8}}
+\index{VERA\_DECR\_8@{VERA\_DECR\_8}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_8}{VERA\_DECR\_8}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+8 = 0x48}
+
+
+
+Definition at line 65 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aad779f948d293afef23f981d680a4d74}\label{cx16-vera_8h_aad779f948d293afef23f981d680a4d74}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_DECR\_80@{VERA\_DECR\_80}}
+\index{VERA\_DECR\_80@{VERA\_DECR\_80}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_DECR\_80}{VERA\_DECR\_80}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+DECR\+\_\+80 = 0xc8}
+
+
+
+Definition at line 73 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aca6878acffb1fa0e96430964d4c530d6}\label{cx16-vera_8h_aca6878acffb1fa0e96430964d4c530d6}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_IEN@{VERA\_IEN}}
+\index{VERA\_IEN@{VERA\_IEN}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_IEN}{VERA\_IEN}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+IEN = (byte$\ast$)0x9f26}
+
+
+
+Definition at line 94 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a3042903765058d1842413e1eb233985c}\label{cx16-vera_8h_a3042903765058d1842413e1eb233985c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_0@{VERA\_INC\_0}}
+\index{VERA\_INC\_0@{VERA\_INC\_0}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_0}{VERA\_INC\_0}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+0 = 0x00}
+
+
+
+Definition at line 45 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa31a7dd339f45a8c053380a8c383c109}\label{cx16-vera_8h_aa31a7dd339f45a8c053380a8c383c109}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_1@{VERA\_INC\_1}}
+\index{VERA\_INC\_1@{VERA\_INC\_1}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_1}{VERA\_INC\_1}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+1 = 0x10}
+
+
+
+Definition at line 46 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ae184b0f4c178dbf468e1b6088ddfc0a0}\label{cx16-vera_8h_ae184b0f4c178dbf468e1b6088ddfc0a0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_128@{VERA\_INC\_128}}
+\index{VERA\_INC\_128@{VERA\_INC\_128}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_128}{VERA\_INC\_128}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+128 = 0x80}
+
+
+
+Definition at line 53 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ac7279aca111c32d82c6c51c9cc59dbbb}\label{cx16-vera_8h_ac7279aca111c32d82c6c51c9cc59dbbb}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_16@{VERA\_INC\_16}}
+\index{VERA\_INC\_16@{VERA\_INC\_16}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_16}{VERA\_INC\_16}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+16 = 0x50}
+
+
+
+Definition at line 50 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a16d8b648c1bda45d16d8f7e61aa9265a}\label{cx16-vera_8h_a16d8b648c1bda45d16d8f7e61aa9265a}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_160@{VERA\_INC\_160}}
+\index{VERA\_INC\_160@{VERA\_INC\_160}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_160}{VERA\_INC\_160}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+160 = 0xd0}
+
+
+
+Definition at line 58 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab9530151bba28a08d47931e5f9a52d21}\label{cx16-vera_8h_ab9530151bba28a08d47931e5f9a52d21}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_2@{VERA\_INC\_2}}
+\index{VERA\_INC\_2@{VERA\_INC\_2}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_2}{VERA\_INC\_2}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+2 = 0x20}
+
+
+
+Definition at line 47 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a60770282f0226e1f9da9e2c9068f8920}\label{cx16-vera_8h_a60770282f0226e1f9da9e2c9068f8920}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_256@{VERA\_INC\_256}}
+\index{VERA\_INC\_256@{VERA\_INC\_256}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_256}{VERA\_INC\_256}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+256 = 0x90}
+
+
+
+Definition at line 54 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a4918216a662de474444ed66070d268b5}\label{cx16-vera_8h_a4918216a662de474444ed66070d268b5}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_32@{VERA\_INC\_32}}
+\index{VERA\_INC\_32@{VERA\_INC\_32}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_32}{VERA\_INC\_32}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+32 = 0x60}
+
+
+
+Definition at line 51 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a63bfa5b934f084c15c3865799e127f1c}\label{cx16-vera_8h_a63bfa5b934f084c15c3865799e127f1c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_320@{VERA\_INC\_320}}
+\index{VERA\_INC\_320@{VERA\_INC\_320}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_320}{VERA\_INC\_320}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+320 = 0xe0}
+
+
+
+Definition at line 59 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9236deedf2e2d3eb026edcba2cd51808}\label{cx16-vera_8h_a9236deedf2e2d3eb026edcba2cd51808}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_4@{VERA\_INC\_4}}
+\index{VERA\_INC\_4@{VERA\_INC\_4}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_4}{VERA\_INC\_4}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+4 = 0x30}
+
+
+
+Definition at line 48 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a55b120166416d341e2e57277ec7e469d}\label{cx16-vera_8h_a55b120166416d341e2e57277ec7e469d}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_40@{VERA\_INC\_40}}
+\index{VERA\_INC\_40@{VERA\_INC\_40}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_40}{VERA\_INC\_40}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+40 = 0xb0}
+
+
+
+Definition at line 56 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a8b98293b8aa6d007a9f2ec883dca8fa0}\label{cx16-vera_8h_a8b98293b8aa6d007a9f2ec883dca8fa0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_512@{VERA\_INC\_512}}
+\index{VERA\_INC\_512@{VERA\_INC\_512}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_512}{VERA\_INC\_512}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+512 = 0xa0}
+
+
+
+Definition at line 55 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab46d065e8b28eb2fbf2633cb13f08812}\label{cx16-vera_8h_ab46d065e8b28eb2fbf2633cb13f08812}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_64@{VERA\_INC\_64}}
+\index{VERA\_INC\_64@{VERA\_INC\_64}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_64}{VERA\_INC\_64}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+64 = 0x70}
+
+
+
+Definition at line 52 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6dc5e4f71c13a22a6ca776fcb06e4871}\label{cx16-vera_8h_a6dc5e4f71c13a22a6ca776fcb06e4871}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_640@{VERA\_INC\_640}}
+\index{VERA\_INC\_640@{VERA\_INC\_640}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_640}{VERA\_INC\_640}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+640 = 0xf0}
+
+
+
+Definition at line 60 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a1c1f5f3e49a0bd5ca8ef63cb1972eca3}\label{cx16-vera_8h_a1c1f5f3e49a0bd5ca8ef63cb1972eca3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_8@{VERA\_INC\_8}}
+\index{VERA\_INC\_8@{VERA\_INC\_8}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_8}{VERA\_INC\_8}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+8 = 0x40}
+
+
+
+Definition at line 49 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a5ac33db4e33755cc2b5d4c7bcd47a51b}\label{cx16-vera_8h_a5ac33db4e33755cc2b5d4c7bcd47a51b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_INC\_80@{VERA\_INC\_80}}
+\index{VERA\_INC\_80@{VERA\_INC\_80}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_INC\_80}{VERA\_INC\_80}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+INC\+\_\+80 = 0xc0}
+
+
+
+Definition at line 57 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9b12efaccf4b5052572024473a8d29b6}\label{cx16-vera_8h_a9b12efaccf4b5052572024473a8d29b6}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_IRQLINE\_L@{VERA\_IRQLINE\_L}}
+\index{VERA\_IRQLINE\_L@{VERA\_IRQLINE\_L}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_IRQLINE\_L}{VERA\_IRQLINE\_L}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+IRQLINE\+\_\+L = (byte$\ast$)0x9f28}
+
+
+
+Definition at line 112 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab432c070ffa26780523f6627b4d33db7}\label{cx16-vera_8h_ab432c070ffa26780523f6627b4d33db7}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_ISR@{VERA\_ISR}}
+\index{VERA\_ISR@{VERA\_ISR}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_ISR}{VERA\_ISR}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+ISR = (byte$\ast$)0x9f27}
+
+
+
+Definition at line 107 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0a8dab4773e16f9ab29f369cd3ca138e}\label{cx16-vera_8h_a0a8dab4773e16f9ab29f369cd3ca138e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_CONFIG@{VERA\_L0\_CONFIG}}
+\index{VERA\_L0\_CONFIG@{VERA\_L0\_CONFIG}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_CONFIG}{VERA\_L0\_CONFIG}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L0\+\_\+\+CONFIG = (byte$\ast$)0x9f2d}
+
+
+
+Definition at line 173 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_af080494929265c9b62bc32707947c9ec}\label{cx16-vera_8h_af080494929265c9b62bc32707947c9ec}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_HSCROLL\_H@{VERA\_L0\_HSCROLL\_H}}
+\index{VERA\_L0\_HSCROLL\_H@{VERA\_L0\_HSCROLL\_H}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_HSCROLL\_H}{VERA\_L0\_HSCROLL\_H}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+H = (byte$\ast$)0x9f31}
+
+
+
+Definition at line 197 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_af111d53b79ecf3c80b16b5bfaeb5fd8e}\label{cx16-vera_8h_af111d53b79ecf3c80b16b5bfaeb5fd8e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_HSCROLL\_L@{VERA\_L0\_HSCROLL\_L}}
+\index{VERA\_L0\_HSCROLL\_L@{VERA\_L0\_HSCROLL\_L}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_HSCROLL\_L}{VERA\_L0\_HSCROLL\_L}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L0\+\_\+\+HSCROLL\+\_\+L = (byte$\ast$)0x9f30}
+
+
+
+Definition at line 195 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab9573542a15f14e6fef283ed21cbe4a7}\label{cx16-vera_8h_ab9573542a15f14e6fef283ed21cbe4a7}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_MAPBASE@{VERA\_L0\_MAPBASE}}
+\index{VERA\_L0\_MAPBASE@{VERA\_L0\_MAPBASE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_MAPBASE}{VERA\_L0\_MAPBASE}}
+{\footnotesize\ttfamily byte$\ast$ const const VERA\+\_\+\+L0\+\_\+\+MAPBASE = (byte$\ast$)0x9f2e}
+
+
+
+Definition at line 181 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a309b9d22de3dfc9476bc0a8f232991a8}\label{cx16-vera_8h_a309b9d22de3dfc9476bc0a8f232991a8}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_TILEBASE@{VERA\_L0\_TILEBASE}}
+\index{VERA\_L0\_TILEBASE@{VERA\_L0\_TILEBASE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_TILEBASE}{VERA\_L0\_TILEBASE}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L0\+\_\+\+TILEBASE = (byte$\ast$)0x9f2f}
+
+
+
+Definition at line 193 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6c54511eb99bf64dc3b36bcfb7af4956}\label{cx16-vera_8h_a6c54511eb99bf64dc3b36bcfb7af4956}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_VSCROLL\_H@{VERA\_L0\_VSCROLL\_H}}
+\index{VERA\_L0\_VSCROLL\_H@{VERA\_L0\_VSCROLL\_H}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_VSCROLL\_H}{VERA\_L0\_VSCROLL\_H}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+H = (byte$\ast$)0x9f33}
+
+
+
+Definition at line 201 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a4a0dd59e2e67b8e2d9fbb31b1da8e516}\label{cx16-vera_8h_a4a0dd59e2e67b8e2d9fbb31b1da8e516}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L0\_VSCROLL\_L@{VERA\_L0\_VSCROLL\_L}}
+\index{VERA\_L0\_VSCROLL\_L@{VERA\_L0\_VSCROLL\_L}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L0\_VSCROLL\_L}{VERA\_L0\_VSCROLL\_L}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L0\+\_\+\+VSCROLL\+\_\+L = (byte$\ast$)0x9f32}
+
+
+
+Definition at line 199 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a7ec9dd1c5d687edd293fb0a950343cee}\label{cx16-vera_8h_a7ec9dd1c5d687edd293fb0a950343cee}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_CONFIG@{VERA\_L1\_CONFIG}}
+\index{VERA\_L1\_CONFIG@{VERA\_L1\_CONFIG}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_CONFIG}{VERA\_L1\_CONFIG}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+CONFIG = (byte$\ast$)0x9f34}
+
+
+
+Definition at line 203 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ae7c03b1f40811c3e07812c30494643b8}\label{cx16-vera_8h_ae7c03b1f40811c3e07812c30494643b8}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_HSCROLL\_H@{VERA\_L1\_HSCROLL\_H}}
+\index{VERA\_L1\_HSCROLL\_H@{VERA\_L1\_HSCROLL\_H}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_HSCROLL\_H}{VERA\_L1\_HSCROLL\_H}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+H = (byte$\ast$)0x9f38}
+
+
+
+Definition at line 214 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a631f36668bc3c03062bd3c5099b1e4b3}\label{cx16-vera_8h_a631f36668bc3c03062bd3c5099b1e4b3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_HSCROLL\_L@{VERA\_L1\_HSCROLL\_L}}
+\index{VERA\_L1\_HSCROLL\_L@{VERA\_L1\_HSCROLL\_L}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_HSCROLL\_L}{VERA\_L1\_HSCROLL\_L}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+HSCROLL\+\_\+L = (byte$\ast$)0x9f37}
+
+
+
+Definition at line 212 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ac4dd34a58c3d8e13201041dafdb5908a}\label{cx16-vera_8h_ac4dd34a58c3d8e13201041dafdb5908a}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_MAPBASE@{VERA\_L1\_MAPBASE}}
+\index{VERA\_L1\_MAPBASE@{VERA\_L1\_MAPBASE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_MAPBASE}{VERA\_L1\_MAPBASE}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+MAPBASE = (byte$\ast$)0x9f35}
+
+
+
+Definition at line 205 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ad00e792b8436d17eb385830e2815ebbd}\label{cx16-vera_8h_ad00e792b8436d17eb385830e2815ebbd}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_TILEBASE@{VERA\_L1\_TILEBASE}}
+\index{VERA\_L1\_TILEBASE@{VERA\_L1\_TILEBASE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_TILEBASE}{VERA\_L1\_TILEBASE}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+TILEBASE = (byte$\ast$)0x9f36}
+
+
+
+Definition at line 210 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a568c759e3d11aa733cbb7c50ef9b487d}\label{cx16-vera_8h_a568c759e3d11aa733cbb7c50ef9b487d}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_VSCROLL\_H@{VERA\_L1\_VSCROLL\_H}}
+\index{VERA\_L1\_VSCROLL\_H@{VERA\_L1\_VSCROLL\_H}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_VSCROLL\_H}{VERA\_L1\_VSCROLL\_H}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+H = (byte$\ast$)0x9f3a}
+
+
+
+Definition at line 218 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a061d49d89d747d60e3c21d1b77113a97}\label{cx16-vera_8h_a061d49d89d747d60e3c21d1b77113a97}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_L1\_VSCROLL\_L@{VERA\_L1\_VSCROLL\_L}}
+\index{VERA\_L1\_VSCROLL\_L@{VERA\_L1\_VSCROLL\_L}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_L1\_VSCROLL\_L}{VERA\_L1\_VSCROLL\_L}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+L1\+\_\+\+VSCROLL\+\_\+L = (byte$\ast$)0x9f39}
+
+
+
+Definition at line 216 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a42ff44eeb96843f8d06cb5a4c87e4021}\label{cx16-vera_8h_a42ff44eeb96843f8d06cb5a4c87e4021}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER0\_ENABLE@{VERA\_LAYER0\_ENABLE}}
+\index{VERA\_LAYER0\_ENABLE@{VERA\_LAYER0\_ENABLE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER0\_ENABLE}{VERA\_LAYER0\_ENABLE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER0\+\_\+\+ENABLE = 0x10}
+
+
+
+Definition at line 125 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_af23936639b2efaa0f52891932b04e6fb}\label{cx16-vera_8h_af23936639b2efaa0f52891932b04e6fb}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER1\_ENABLE@{VERA\_LAYER1\_ENABLE}}
+\index{VERA\_LAYER1\_ENABLE@{VERA\_LAYER1\_ENABLE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER1\_ENABLE}{VERA\_LAYER1\_ENABLE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER1\+\_\+\+ENABLE = 0x20}
+
+
+
+Definition at line 124 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ae6dbc8e631deacfcad54e3bd5fc8c009}\label{cx16-vera_8h_ae6dbc8e631deacfcad54e3bd5fc8c009}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_COLOR\_DEPTH@{VERA\_LAYER\_COLOR\_DEPTH}}
+\index{VERA\_LAYER\_COLOR\_DEPTH@{VERA\_LAYER\_COLOR\_DEPTH}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_COLOR\_DEPTH}{VERA\_LAYER\_COLOR\_DEPTH}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\mbox{[}4\mbox{]} = \{1, 2, 4, 8\}}
+
+
+
+Definition at line 170 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa9d521269f9e14a5f56b860fa3ad2c31}\label{cx16-vera_8h_aa9d521269f9e14a5f56b860fa3ad2c31}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_COLOR\_DEPTH\_1BPP@{VERA\_LAYER\_COLOR\_DEPTH\_1BPP}}
+\index{VERA\_LAYER\_COLOR\_DEPTH\_1BPP@{VERA\_LAYER\_COLOR\_DEPTH\_1BPP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_COLOR\_DEPTH\_1BPP}{VERA\_LAYER\_COLOR\_DEPTH\_1BPP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+1\+BPP = 0x00}
+
+
+
+Definition at line 165 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa19a6615acc033ec07a2ccc75e226200}\label{cx16-vera_8h_aa19a6615acc033ec07a2ccc75e226200}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_COLOR\_DEPTH\_2BPP@{VERA\_LAYER\_COLOR\_DEPTH\_2BPP}}
+\index{VERA\_LAYER\_COLOR\_DEPTH\_2BPP@{VERA\_LAYER\_COLOR\_DEPTH\_2BPP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_COLOR\_DEPTH\_2BPP}{VERA\_LAYER\_COLOR\_DEPTH\_2BPP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+2\+BPP = 0x01}
+
+
+
+Definition at line 166 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_abeaf7c48e96a51f766a083838b7b15d0}\label{cx16-vera_8h_abeaf7c48e96a51f766a083838b7b15d0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_COLOR\_DEPTH\_4BPP@{VERA\_LAYER\_COLOR\_DEPTH\_4BPP}}
+\index{VERA\_LAYER\_COLOR\_DEPTH\_4BPP@{VERA\_LAYER\_COLOR\_DEPTH\_4BPP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_COLOR\_DEPTH\_4BPP}{VERA\_LAYER\_COLOR\_DEPTH\_4BPP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+4\+BPP = 0x02}
+
+
+
+Definition at line 167 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a2498bbf56b0102ca6eb18671e6f35b43}\label{cx16-vera_8h_a2498bbf56b0102ca6eb18671e6f35b43}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_COLOR\_DEPTH\_8BPP@{VERA\_LAYER\_COLOR\_DEPTH\_8BPP}}
+\index{VERA\_LAYER\_COLOR\_DEPTH\_8BPP@{VERA\_LAYER\_COLOR\_DEPTH\_8BPP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_COLOR\_DEPTH\_8BPP}{VERA\_LAYER\_COLOR\_DEPTH\_8BPP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+8\+BPP = 0x03}
+
+
+
+Definition at line 168 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a3f66f76d4ce8fbd465a8ebcbf0e50bf8}\label{cx16-vera_8h_a3f66f76d4ce8fbd465a8ebcbf0e50bf8}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_COLOR\_DEPTH\_MASK@{VERA\_LAYER\_COLOR\_DEPTH\_MASK}}
+\index{VERA\_LAYER\_COLOR\_DEPTH\_MASK@{VERA\_LAYER\_COLOR\_DEPTH\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_COLOR\_DEPTH\_MASK}{VERA\_LAYER\_COLOR\_DEPTH\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+COLOR\+\_\+\+DEPTH\+\_\+\+MASK = 0x03}
+
+
+
+Definition at line 169 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6a22806438a9f9e7a50ba47956f3d78f}\label{cx16-vera_8h_a6a22806438a9f9e7a50ba47956f3d78f}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_CONFIG\_16C@{VERA\_LAYER\_CONFIG\_16C}}
+\index{VERA\_LAYER\_CONFIG\_16C@{VERA\_LAYER\_CONFIG\_16C}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_CONFIG\_16C}{VERA\_LAYER\_CONFIG\_16C}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+16C = 0x00}
+
+
+
+Definition at line 178 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6963155adf6b74c12cead413cc84e633}\label{cx16-vera_8h_a6963155adf6b74c12cead413cc84e633}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_CONFIG\_256C@{VERA\_LAYER\_CONFIG\_256C}}
+\index{VERA\_LAYER\_CONFIG\_256C@{VERA\_LAYER\_CONFIG\_256C}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_CONFIG\_256C}{VERA\_LAYER\_CONFIG\_256C}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+256C = 0x08}
+
+
+
+Definition at line 179 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9214a6313ecacf6cf9d275763d122dd1}\label{cx16-vera_8h_a9214a6313ecacf6cf9d275763d122dd1}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_CONFIG\_MODE\_BITMAP@{VERA\_LAYER\_CONFIG\_MODE\_BITMAP}}
+\index{VERA\_LAYER\_CONFIG\_MODE\_BITMAP@{VERA\_LAYER\_CONFIG\_MODE\_BITMAP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_CONFIG\_MODE\_BITMAP}{VERA\_LAYER\_CONFIG\_MODE\_BITMAP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+\+MODE\+\_\+\+BITMAP = 0x04}
+
+
+
+Definition at line 176 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ae3fc5fcaf2e200b0a6b45db0a53b0933}\label{cx16-vera_8h_ae3fc5fcaf2e200b0a6b45db0a53b0933}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_CONFIG\_MODE\_TILE@{VERA\_LAYER\_CONFIG\_MODE\_TILE}}
+\index{VERA\_LAYER\_CONFIG\_MODE\_TILE@{VERA\_LAYER\_CONFIG\_MODE\_TILE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_CONFIG\_MODE\_TILE}{VERA\_LAYER\_CONFIG\_MODE\_TILE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+CONFIG\+\_\+\+MODE\+\_\+\+TILE = 0x00}
+
+
+
+Definition at line 175 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a7c690a16748cb8f14da0f8448de5888b}\label{cx16-vera_8h_a7c690a16748cb8f14da0f8448de5888b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_HEIGHT@{VERA\_LAYER\_HEIGHT}}
+\index{VERA\_LAYER\_HEIGHT@{VERA\_LAYER\_HEIGHT}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_HEIGHT}{VERA\_LAYER\_HEIGHT}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\mbox{[}4\mbox{]} = \{32, 64, 128, 256\}}
+
+
+
+Definition at line 162 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0b20f591dda6f4212f5672277f9ef616}\label{cx16-vera_8h_a0b20f591dda6f4212f5672277f9ef616}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_HEIGHT\_128@{VERA\_LAYER\_HEIGHT\_128}}
+\index{VERA\_LAYER\_HEIGHT\_128@{VERA\_LAYER\_HEIGHT\_128}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_HEIGHT\_128}{VERA\_LAYER\_HEIGHT\_128}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+128 = 0x80}
+
+
+
+Definition at line 159 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aea626e1bbd9f82ec846361f5da30d411}\label{cx16-vera_8h_aea626e1bbd9f82ec846361f5da30d411}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_HEIGHT\_256@{VERA\_LAYER\_HEIGHT\_256}}
+\index{VERA\_LAYER\_HEIGHT\_256@{VERA\_LAYER\_HEIGHT\_256}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_HEIGHT\_256}{VERA\_LAYER\_HEIGHT\_256}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+256 = 0x\+C0}
+
+
+
+Definition at line 160 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0b56c148922a1b95024861c7d3da6fd3}\label{cx16-vera_8h_a0b56c148922a1b95024861c7d3da6fd3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_HEIGHT\_32@{VERA\_LAYER\_HEIGHT\_32}}
+\index{VERA\_LAYER\_HEIGHT\_32@{VERA\_LAYER\_HEIGHT\_32}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_HEIGHT\_32}{VERA\_LAYER\_HEIGHT\_32}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+32 = 0x00}
+
+
+
+Definition at line 157 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_adb4c5ba84b68927285e49f2efa59ab04}\label{cx16-vera_8h_adb4c5ba84b68927285e49f2efa59ab04}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_HEIGHT\_64@{VERA\_LAYER\_HEIGHT\_64}}
+\index{VERA\_LAYER\_HEIGHT\_64@{VERA\_LAYER\_HEIGHT\_64}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_HEIGHT\_64}{VERA\_LAYER\_HEIGHT\_64}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+64 = 0x40}
+
+
+
+Definition at line 158 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a3b38ff93fe3655453763a9d4e57be702}\label{cx16-vera_8h_a3b38ff93fe3655453763a9d4e57be702}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_HEIGHT\_MASK@{VERA\_LAYER\_HEIGHT\_MASK}}
+\index{VERA\_LAYER\_HEIGHT\_MASK@{VERA\_LAYER\_HEIGHT\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_HEIGHT\_MASK}{VERA\_LAYER\_HEIGHT\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+HEIGHT\+\_\+\+MASK = 0x\+C0}
+
+
+
+Definition at line 161 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_abf4f1a20ff0063e1148c9a34f8c0a670}\label{cx16-vera_8h_abf4f1a20ff0063e1148c9a34f8c0a670}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_TILEBASE\_MASK@{VERA\_LAYER\_TILEBASE\_MASK}}
+\index{VERA\_LAYER\_TILEBASE\_MASK@{VERA\_LAYER\_TILEBASE\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_TILEBASE\_MASK}{VERA\_LAYER\_TILEBASE\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+TILEBASE\+\_\+\+MASK = 0xfC}
+
+
+
+Definition at line 191 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_adb119f17d589b5b503b888575834fbf9}\label{cx16-vera_8h_adb119f17d589b5b503b888575834fbf9}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_WIDTH@{VERA\_LAYER\_WIDTH}}
+\index{VERA\_LAYER\_WIDTH@{VERA\_LAYER\_WIDTH}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_WIDTH}{VERA\_LAYER\_WIDTH}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+LAYER\+\_\+\+WIDTH\mbox{[}4\mbox{]} = \{32, 64, 128, 256\}}
+
+
+
+Definition at line 154 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a3679ae13d03a4ac7ec4b1c439a88f499}\label{cx16-vera_8h_a3679ae13d03a4ac7ec4b1c439a88f499}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_WIDTH\_128@{VERA\_LAYER\_WIDTH\_128}}
+\index{VERA\_LAYER\_WIDTH\_128@{VERA\_LAYER\_WIDTH\_128}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_WIDTH\_128}{VERA\_LAYER\_WIDTH\_128}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+128 = 0x20}
+
+
+
+Definition at line 151 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a5cb5e1c23d4fcb2b9ffdd5dff30cba71}\label{cx16-vera_8h_a5cb5e1c23d4fcb2b9ffdd5dff30cba71}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_WIDTH\_256@{VERA\_LAYER\_WIDTH\_256}}
+\index{VERA\_LAYER\_WIDTH\_256@{VERA\_LAYER\_WIDTH\_256}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_WIDTH\_256}{VERA\_LAYER\_WIDTH\_256}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+256 = 0x30}
+
+
+
+Definition at line 152 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a30f54d95170f5c2328090493c37595c0}\label{cx16-vera_8h_a30f54d95170f5c2328090493c37595c0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_WIDTH\_32@{VERA\_LAYER\_WIDTH\_32}}
+\index{VERA\_LAYER\_WIDTH\_32@{VERA\_LAYER\_WIDTH\_32}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_WIDTH\_32}{VERA\_LAYER\_WIDTH\_32}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+32 = 0x00}
+
+
+
+Definition at line 149 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa80b9768cf4d5366942b9369f986fe03}\label{cx16-vera_8h_aa80b9768cf4d5366942b9369f986fe03}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_WIDTH\_64@{VERA\_LAYER\_WIDTH\_64}}
+\index{VERA\_LAYER\_WIDTH\_64@{VERA\_LAYER\_WIDTH\_64}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_WIDTH\_64}{VERA\_LAYER\_WIDTH\_64}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+64 = 0x10}
+
+
+
+Definition at line 150 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a58c9b4902144eea615dfe42b0767b074}\label{cx16-vera_8h_a58c9b4902144eea615dfe42b0767b074}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LAYER\_WIDTH\_MASK@{VERA\_LAYER\_WIDTH\_MASK}}
+\index{VERA\_LAYER\_WIDTH\_MASK@{VERA\_LAYER\_WIDTH\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LAYER\_WIDTH\_MASK}{VERA\_LAYER\_WIDTH\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LAYER\+\_\+\+WIDTH\+\_\+\+MASK = 0x30}
+
+
+
+Definition at line 153 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a5ecbfc7936c356a3e6f689a4161a42a1}\label{cx16-vera_8h_a5ecbfc7936c356a3e6f689a4161a42a1}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_LINE@{VERA\_LINE}}
+\index{VERA\_LINE@{VERA\_LINE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_LINE}{VERA\_LINE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+LINE = 2}
+
+
+
+Definition at line 97 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ab714bf8ac5a0564e48cc92745df8a9f3}\label{cx16-vera_8h_ab714bf8ac5a0564e48cc92745df8a9f3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_OUTPUT\_DISABLE@{VERA\_OUTPUT\_DISABLE}}
+\index{VERA\_OUTPUT\_DISABLE@{VERA\_OUTPUT\_DISABLE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_OUTPUT\_DISABLE}{VERA\_OUTPUT\_DISABLE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+OUTPUT\+\_\+\+DISABLE = 0x00}
+
+
+
+Definition at line 127 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a93d03516be7556bcad36e19c7c8032bb}\label{cx16-vera_8h_a93d03516be7556bcad36e19c7c8032bb}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_OUTPUT\_NTSC@{VERA\_OUTPUT\_NTSC}}
+\index{VERA\_OUTPUT\_NTSC@{VERA\_OUTPUT\_NTSC}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_OUTPUT\_NTSC}{VERA\_OUTPUT\_NTSC}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+OUTPUT\+\_\+\+NTSC = 0x02}
+
+
+
+Definition at line 129 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a1bfa6189e6fd9f094e0cf847e280ebb2}\label{cx16-vera_8h_a1bfa6189e6fd9f094e0cf847e280ebb2}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_OUTPUT\_RGB@{VERA\_OUTPUT\_RGB}}
+\index{VERA\_OUTPUT\_RGB@{VERA\_OUTPUT\_RGB}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_OUTPUT\_RGB}{VERA\_OUTPUT\_RGB}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+OUTPUT\+\_\+\+RGB = 0x03}
+
+
+
+Definition at line 130 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a8e5ca89e0bf5ac06c4b104e05cdb3c1c}\label{cx16-vera_8h_a8e5ca89e0bf5ac06c4b104e05cdb3c1c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_OUTPUT\_VGA@{VERA\_OUTPUT\_VGA}}
+\index{VERA\_OUTPUT\_VGA@{VERA\_OUTPUT\_VGA}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_OUTPUT\_VGA}{VERA\_OUTPUT\_VGA}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+OUTPUT\+\_\+\+VGA = 0x01}
+
+
+
+Definition at line 128 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa7cf23a91586d981be3ce955a5937205}\label{cx16-vera_8h_aa7cf23a91586d981be3ce955a5937205}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_PALETTE@{VERA\_PALETTE}}
+\index{VERA\_PALETTE@{VERA\_PALETTE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_PALETTE}{VERA\_PALETTE}}
+{\footnotesize\ttfamily const dword VERA\+\_\+\+PALETTE = 0x1\+FA00}
+
+
+
+Definition at line 244 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aae2da812c7497a58cbd503379f6a7c76}\label{cx16-vera_8h_aae2da812c7497a58cbd503379f6a7c76}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_PALETTE\_BANK@{VERA\_PALETTE\_BANK}}
+\index{VERA\_PALETTE\_BANK@{VERA\_PALETTE\_BANK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_PALETTE\_BANK}{VERA\_PALETTE\_BANK}}
+{\footnotesize\ttfamily const char VERA\+\_\+\+PALETTE\+\_\+\+BANK = 0x1}
+
+
+
+Definition at line 242 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a44f7db293f3f86a7b581914334eac512}\label{cx16-vera_8h_a44f7db293f3f86a7b581914334eac512}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_PALETTE\_PTR@{VERA\_PALETTE\_PTR}}
+\index{VERA\_PALETTE\_PTR@{VERA\_PALETTE\_PTR}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_PALETTE\_PTR}{VERA\_PALETTE\_PTR}}
+{\footnotesize\ttfamily const char$\ast$ VERA\+\_\+\+PALETTE\+\_\+\+PTR = (char$\ast$)0x\+FA00}
+
+
+
+Definition at line 243 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a54ac716de4775e78223226380c3672d0}\label{cx16-vera_8h_a54ac716de4775e78223226380c3672d0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_PETSCII\_TILE@{VERA\_PETSCII\_TILE}}
+\index{VERA\_PETSCII\_TILE@{VERA\_PETSCII\_TILE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_PETSCII\_TILE}{VERA\_PETSCII\_TILE}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+PETSCII\+\_\+\+TILE = 0x\+F800}
+
+
+
+Definition at line 23 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a86fa1e062cd0c783bd26333c051e4a39}\label{cx16-vera_8h_a86fa1e062cd0c783bd26333c051e4a39}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_PETSCII\_TILE\_SIZE@{VERA\_PETSCII\_TILE\_SIZE}}
+\index{VERA\_PETSCII\_TILE\_SIZE@{VERA\_PETSCII\_TILE\_SIZE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_PETSCII\_TILE\_SIZE}{VERA\_PETSCII\_TILE\_SIZE}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+PETSCII\+\_\+\+TILE\+\_\+\+SIZE = 0x0800}
+
+
+
+Definition at line 24 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a45ff07892d21280f87c0590145ea6fe8}\label{cx16-vera_8h_a45ff07892d21280f87c0590145ea6fe8}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPI\_CTRL@{VERA\_SPI\_CTRL}}
+\index{VERA\_SPI\_CTRL@{VERA\_SPI\_CTRL}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPI\_CTRL}{VERA\_SPI\_CTRL}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+SPI\+\_\+\+CTRL = (byte$\ast$)0x9f3f}
+
+
+
+Definition at line 235 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a760d3b98580905a792fa8027fb985886}\label{cx16-vera_8h_a760d3b98580905a792fa8027fb985886}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPI\_DATA@{VERA\_SPI\_DATA}}
+\index{VERA\_SPI\_DATA@{VERA\_SPI\_DATA}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPI\_DATA}{VERA\_SPI\_DATA}}
+{\footnotesize\ttfamily byte$\ast$ const VERA\+\_\+\+SPI\+\_\+\+DATA = (byte$\ast$)0x9f3e}
+
+
+
+Definition at line 230 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_acc5482f8cd693511f6897e4f324f28b6}\label{cx16-vera_8h_acc5482f8cd693511f6897e4f324f28b6}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRCOL@{VERA\_SPRCOL}}
+\index{VERA\_SPRCOL@{VERA\_SPRCOL}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRCOL}{VERA\_SPRCOL}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRCOL = 4}
+
+
+
+Definition at line 96 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ad7ece453eba369c3a4b370253f4dbd7c}\label{cx16-vera_8h_ad7ece453eba369c3a4b370253f4dbd7c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_4BPP@{VERA\_SPRITE\_4BPP}}
+\index{VERA\_SPRITE\_4BPP@{VERA\_SPRITE\_4BPP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_4BPP}{VERA\_SPRITE\_4BPP}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+SPRITE\+\_\+4\+BPP = 0x0000}
+
+
+
+Definition at line 274 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ae8550f50ad6ddf3d9ab77bd14db192b9}\label{cx16-vera_8h_ae8550f50ad6ddf3d9ab77bd14db192b9}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_8BPP@{VERA\_SPRITE\_8BPP}}
+\index{VERA\_SPRITE\_8BPP@{VERA\_SPRITE\_8BPP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_8BPP}{VERA\_SPRITE\_8BPP}}
+{\footnotesize\ttfamily word const VERA\+\_\+\+SPRITE\+\_\+8\+BPP = 0x8000}
+
+
+
+Definition at line 275 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a8ec9486722d8ccf85d0f458e68632d65}\label{cx16-vera_8h_a8ec9486722d8ccf85d0f458e68632d65}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_ATTR@{VERA\_SPRITE\_ATTR}}
+\index{VERA\_SPRITE\_ATTR@{VERA\_SPRITE\_ATTR}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_ATTR}{VERA\_SPRITE\_ATTR}}
+{\footnotesize\ttfamily const dword VERA\+\_\+\+SPRITE\+\_\+\+ATTR = 0x1\+FC00}
+
+
+
+Definition at line 247 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a23606dd5d18b59508da6644edeced7b3}\label{cx16-vera_8h_a23606dd5d18b59508da6644edeced7b3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_COLLISION\_MASK@{VERA\_SPRITE\_COLLISION\_MASK}}
+\index{VERA\_SPRITE\_COLLISION\_MASK@{VERA\_SPRITE\_COLLISION\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_COLLISION\_MASK}{VERA\_SPRITE\_COLLISION\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+COLLISION\+\_\+\+MASK = 0x\+F0}
+
+
+
+Definition at line 305 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a6a7bcf15f1325bf7c49c8dc80949a9e3}\label{cx16-vera_8h_a6a7bcf15f1325bf7c49c8dc80949a9e3}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_HEIGHT\_16@{VERA\_SPRITE\_HEIGHT\_16}}
+\index{VERA\_SPRITE\_HEIGHT\_16@{VERA\_SPRITE\_HEIGHT\_16}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_HEIGHT\_16}{VERA\_SPRITE\_HEIGHT\_16}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+16 = 0x40}
+
+
+
+Definition at line 298 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a871f3184d0d65bcd05bfb3edffc5362d}\label{cx16-vera_8h_a871f3184d0d65bcd05bfb3edffc5362d}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_HEIGHT\_32@{VERA\_SPRITE\_HEIGHT\_32}}
+\index{VERA\_SPRITE\_HEIGHT\_32@{VERA\_SPRITE\_HEIGHT\_32}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_HEIGHT\_32}{VERA\_SPRITE\_HEIGHT\_32}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+32 = 0x80}
+
+
+
+Definition at line 299 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0706bfbeca0837a5f05ec2ac5c571f17}\label{cx16-vera_8h_a0706bfbeca0837a5f05ec2ac5c571f17}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_HEIGHT\_64@{VERA\_SPRITE\_HEIGHT\_64}}
+\index{VERA\_SPRITE\_HEIGHT\_64@{VERA\_SPRITE\_HEIGHT\_64}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_HEIGHT\_64}{VERA\_SPRITE\_HEIGHT\_64}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+64 = 0x\+C0}
+
+
+
+Definition at line 300 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a1328272d89c99ca2a99443f624957606}\label{cx16-vera_8h_a1328272d89c99ca2a99443f624957606}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_HEIGHT\_8@{VERA\_SPRITE\_HEIGHT\_8}}
+\index{VERA\_SPRITE\_HEIGHT\_8@{VERA\_SPRITE\_HEIGHT\_8}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_HEIGHT\_8}{VERA\_SPRITE\_HEIGHT\_8}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+8 = 0x00}
+
+
+
+Definition at line 297 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0001088bcbf27a0a6fdd3cacadff96f0}\label{cx16-vera_8h_a0001088bcbf27a0a6fdd3cacadff96f0}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_HEIGHT\_MASK@{VERA\_SPRITE\_HEIGHT\_MASK}}
+\index{VERA\_SPRITE\_HEIGHT\_MASK@{VERA\_SPRITE\_HEIGHT\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_HEIGHT\_MASK}{VERA\_SPRITE\_HEIGHT\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+HEIGHT\+\_\+\+MASK = 0x\+C0}
+
+
+
+Definition at line 301 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ad40e2073d77ff515210ce0deb2f8d1cf}\label{cx16-vera_8h_ad40e2073d77ff515210ce0deb2f8d1cf}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_HFLIP@{VERA\_SPRITE\_HFLIP}}
+\index{VERA\_SPRITE\_HFLIP@{VERA\_SPRITE\_HFLIP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_HFLIP}{VERA\_SPRITE\_HFLIP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+HFLIP = 0x01}
+
+
+
+Definition at line 278 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a9ab19c6dc657b3853b0e391b6fa0bd7a}\label{cx16-vera_8h_a9ab19c6dc657b3853b0e391b6fa0bd7a}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_NFLIP@{VERA\_SPRITE\_NFLIP}}
+\index{VERA\_SPRITE\_NFLIP@{VERA\_SPRITE\_NFLIP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_NFLIP}{VERA\_SPRITE\_NFLIP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+NFLIP = 0x00}
+
+
+
+Definition at line 280 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a64b568d1fc679c1afbac6cc776ea5a3f}\label{cx16-vera_8h_a64b568d1fc679c1afbac6cc776ea5a3f}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_PALETTE\_OFFSET\_MASK@{VERA\_SPRITE\_PALETTE\_OFFSET\_MASK}}
+\index{VERA\_SPRITE\_PALETTE\_OFFSET\_MASK@{VERA\_SPRITE\_PALETTE\_OFFSET\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_PALETTE\_OFFSET\_MASK}{VERA\_SPRITE\_PALETTE\_OFFSET\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+PALETTE\+\_\+\+OFFSET\+\_\+\+MASK = 0x0F}
+
+
+
+Definition at line 303 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a44bb77213c9cd08d0e515e11d329a72b}\label{cx16-vera_8h_a44bb77213c9cd08d0e515e11d329a72b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_VFLIP@{VERA\_SPRITE\_VFLIP}}
+\index{VERA\_SPRITE\_VFLIP@{VERA\_SPRITE\_VFLIP}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_VFLIP}{VERA\_SPRITE\_VFLIP}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+VFLIP = 0x02}
+
+
+
+Definition at line 279 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a3472e03b34a30ab878afda8d4e696446}\label{cx16-vera_8h_a3472e03b34a30ab878afda8d4e696446}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_WIDTH\_16@{VERA\_SPRITE\_WIDTH\_16}}
+\index{VERA\_SPRITE\_WIDTH\_16@{VERA\_SPRITE\_WIDTH\_16}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_WIDTH\_16}{VERA\_SPRITE\_WIDTH\_16}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+16 = 0x10}
+
+
+
+Definition at line 291 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_afc8cad73ebc7d55592c5845dcfbc147b}\label{cx16-vera_8h_afc8cad73ebc7d55592c5845dcfbc147b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_WIDTH\_32@{VERA\_SPRITE\_WIDTH\_32}}
+\index{VERA\_SPRITE\_WIDTH\_32@{VERA\_SPRITE\_WIDTH\_32}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_WIDTH\_32}{VERA\_SPRITE\_WIDTH\_32}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+32 = 0x20}
+
+
+
+Definition at line 292 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a2a0a6914122ee058f70a0858da74ce9e}\label{cx16-vera_8h_a2a0a6914122ee058f70a0858da74ce9e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_WIDTH\_64@{VERA\_SPRITE\_WIDTH\_64}}
+\index{VERA\_SPRITE\_WIDTH\_64@{VERA\_SPRITE\_WIDTH\_64}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_WIDTH\_64}{VERA\_SPRITE\_WIDTH\_64}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+64 = 0x30}
+
+
+
+Definition at line 293 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_afc4eac70a2472b3a41cd069ae2a36110}\label{cx16-vera_8h_afc4eac70a2472b3a41cd069ae2a36110}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_WIDTH\_8@{VERA\_SPRITE\_WIDTH\_8}}
+\index{VERA\_SPRITE\_WIDTH\_8@{VERA\_SPRITE\_WIDTH\_8}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_WIDTH\_8}{VERA\_SPRITE\_WIDTH\_8}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+8 = 0x00}
+
+
+
+Definition at line 290 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a72ce8d04bfc8b302539bd8fd98f3ad2c}\label{cx16-vera_8h_a72ce8d04bfc8b302539bd8fd98f3ad2c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_WIDTH\_MASK@{VERA\_SPRITE\_WIDTH\_MASK}}
+\index{VERA\_SPRITE\_WIDTH\_MASK@{VERA\_SPRITE\_WIDTH\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_WIDTH\_MASK}{VERA\_SPRITE\_WIDTH\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+WIDTH\+\_\+\+MASK = 0x30}
+
+
+
+Definition at line 294 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_abfabf1b6c011b2a9b72839f21c0a3280}\label{cx16-vera_8h_abfabf1b6c011b2a9b72839f21c0a3280}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_ZDEPTH\_BETWEEN\_BACKGROUND\_AND\_LAYER0@{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_BACKGROUND\_AND\_LAYER0}}
+\index{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_BACKGROUND\_AND\_LAYER0@{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_BACKGROUND\_AND\_LAYER0}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_BACKGROUND\_AND\_LAYER0}{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_BACKGROUND\_AND\_LAYER0}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+BETWEEN\+\_\+\+BACKGROUND\+\_\+\+AND\+\_\+\+LAYER0 = 0x04}
+
+
+
+Definition at line 284 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_afaf37e4acc98c41d107b9e134e66371e}\label{cx16-vera_8h_afaf37e4acc98c41d107b9e134e66371e}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_ZDEPTH\_BETWEEN\_LAYER0\_AND\_LAYER1@{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_LAYER0\_AND\_LAYER1}}
+\index{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_LAYER0\_AND\_LAYER1@{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_LAYER0\_AND\_LAYER1}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_LAYER0\_AND\_LAYER1}{VERA\_SPRITE\_ZDEPTH\_BETWEEN\_LAYER0\_AND\_LAYER1}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+BETWEEN\+\_\+\+LAYER0\+\_\+\+AND\+\_\+\+LAYER1 = 0x08}
+
+
+
+Definition at line 285 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a8540ef1f8a56626314cbcd2c271d9f0b}\label{cx16-vera_8h_a8540ef1f8a56626314cbcd2c271d9f0b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_ZDEPTH\_DISABLED@{VERA\_SPRITE\_ZDEPTH\_DISABLED}}
+\index{VERA\_SPRITE\_ZDEPTH\_DISABLED@{VERA\_SPRITE\_ZDEPTH\_DISABLED}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_ZDEPTH\_DISABLED}{VERA\_SPRITE\_ZDEPTH\_DISABLED}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+DISABLED = 0x00}
+
+
+
+Definition at line 283 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a31a894b738ff0d8a3725f3e703964fab}\label{cx16-vera_8h_a31a894b738ff0d8a3725f3e703964fab}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_ZDEPTH\_IN\_FRONT@{VERA\_SPRITE\_ZDEPTH\_IN\_FRONT}}
+\index{VERA\_SPRITE\_ZDEPTH\_IN\_FRONT@{VERA\_SPRITE\_ZDEPTH\_IN\_FRONT}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_ZDEPTH\_IN\_FRONT}{VERA\_SPRITE\_ZDEPTH\_IN\_FRONT}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+IN\+\_\+\+FRONT = 0x0C}
+
+
+
+Definition at line 286 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a01ca8120d4def00ce4f9208b0da68565}\label{cx16-vera_8h_a01ca8120d4def00ce4f9208b0da68565}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITE\_ZDEPTH\_MASK@{VERA\_SPRITE\_ZDEPTH\_MASK}}
+\index{VERA\_SPRITE\_ZDEPTH\_MASK@{VERA\_SPRITE\_ZDEPTH\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITE\_ZDEPTH\_MASK}{VERA\_SPRITE\_ZDEPTH\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITE\+\_\+\+ZDEPTH\+\_\+\+MASK = 0x0C}
+
+
+
+Definition at line 287 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a0d26d3eedd6361780bbfc0e5a3b4f576}\label{cx16-vera_8h_a0d26d3eedd6361780bbfc0e5a3b4f576}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITES\_COLLISIONS@{VERA\_SPRITES\_COLLISIONS}}
+\index{VERA\_SPRITES\_COLLISIONS@{VERA\_SPRITES\_COLLISIONS}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITES\_COLLISIONS}{VERA\_SPRITES\_COLLISIONS}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITES\+\_\+\+COLLISIONS = 0x04}
+
+
+
+Definition at line 123 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a8c2dc5fcefff1acbd967f10336011724}\label{cx16-vera_8h_a8c2dc5fcefff1acbd967f10336011724}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_SPRITES\_ENABLE@{VERA\_SPRITES\_ENABLE}}
+\index{VERA\_SPRITES\_ENABLE@{VERA\_SPRITES\_ENABLE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_SPRITES\_ENABLE}{VERA\_SPRITES\_ENABLE}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+SPRITES\+\_\+\+ENABLE = 0x40}
+
+
+
+Definition at line 122 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a041966975b6f647d1675caed16f82a12}\label{cx16-vera_8h_a041966975b6f647d1675caed16f82a12}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_TILEBASE\_HEIGHT\_16@{VERA\_TILEBASE\_HEIGHT\_16}}
+\index{VERA\_TILEBASE\_HEIGHT\_16@{VERA\_TILEBASE\_HEIGHT\_16}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_TILEBASE\_HEIGHT\_16}{VERA\_TILEBASE\_HEIGHT\_16}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+TILEBASE\+\_\+\+HEIGHT\+\_\+16 = 0x02}
+
+
+
+Definition at line 189 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa4301a6ba5ea8cba41884673c83ccba7}\label{cx16-vera_8h_aa4301a6ba5ea8cba41884673c83ccba7}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_TILEBASE\_HEIGHT\_8@{VERA\_TILEBASE\_HEIGHT\_8}}
+\index{VERA\_TILEBASE\_HEIGHT\_8@{VERA\_TILEBASE\_HEIGHT\_8}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_TILEBASE\_HEIGHT\_8}{VERA\_TILEBASE\_HEIGHT\_8}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+TILEBASE\+\_\+\+HEIGHT\+\_\+8 = 0x00}
+
+
+
+Definition at line 188 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a774b80a3650fba796863363af080d96a}\label{cx16-vera_8h_a774b80a3650fba796863363af080d96a}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_TILEBASE\_HEIGHT\_MASK@{VERA\_TILEBASE\_HEIGHT\_MASK}}
+\index{VERA\_TILEBASE\_HEIGHT\_MASK@{VERA\_TILEBASE\_HEIGHT\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_TILEBASE\_HEIGHT\_MASK}{VERA\_TILEBASE\_HEIGHT\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+TILEBASE\+\_\+\+HEIGHT\+\_\+\+MASK = 0x02}
+
+
+
+Definition at line 190 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a57c985a4fbf67855de82f2a628ebe837}\label{cx16-vera_8h_a57c985a4fbf67855de82f2a628ebe837}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_TILEBASE\_WIDTH\_16@{VERA\_TILEBASE\_WIDTH\_16}}
+\index{VERA\_TILEBASE\_WIDTH\_16@{VERA\_TILEBASE\_WIDTH\_16}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_TILEBASE\_WIDTH\_16}{VERA\_TILEBASE\_WIDTH\_16}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+TILEBASE\+\_\+\+WIDTH\+\_\+16 = 0x01}
+
+
+
+Definition at line 186 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a63d289a7d1fb489bdded5ed77b73c17b}\label{cx16-vera_8h_a63d289a7d1fb489bdded5ed77b73c17b}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_TILEBASE\_WIDTH\_8@{VERA\_TILEBASE\_WIDTH\_8}}
+\index{VERA\_TILEBASE\_WIDTH\_8@{VERA\_TILEBASE\_WIDTH\_8}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_TILEBASE\_WIDTH\_8}{VERA\_TILEBASE\_WIDTH\_8}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+TILEBASE\+\_\+\+WIDTH\+\_\+8 = 0x00}
+
+
+
+Definition at line 185 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_aa5d228ef5edb0ee46e3fc6d4fe2fc3f7}\label{cx16-vera_8h_aa5d228ef5edb0ee46e3fc6d4fe2fc3f7}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_TILEBASE\_WIDTH\_MASK@{VERA\_TILEBASE\_WIDTH\_MASK}}
+\index{VERA\_TILEBASE\_WIDTH\_MASK@{VERA\_TILEBASE\_WIDTH\_MASK}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_TILEBASE\_WIDTH\_MASK}{VERA\_TILEBASE\_WIDTH\_MASK}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+TILEBASE\+\_\+\+WIDTH\+\_\+\+MASK = 0x01}
+
+
+
+Definition at line 187 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a350950073708f87c92d920d455da6a6c}\label{cx16-vera_8h_a350950073708f87c92d920d455da6a6c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!VERA\_VSYNC@{VERA\_VSYNC}}
+\index{VERA\_VSYNC@{VERA\_VSYNC}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{VERA\_VSYNC}{VERA\_VSYNC}}
+{\footnotesize\ttfamily byte const VERA\+\_\+\+VSYNC = 1}
+
+
+
+Definition at line 98 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_ad343bb94ec9ef21c822834042ddffdb2}\label{cx16-vera_8h_ad343bb94ec9ef21c822834042ddffdb2}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!WHITE@{WHITE}}
+\index{WHITE@{WHITE}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{WHITE}{WHITE}}
+{\footnotesize\ttfamily byte const WHITE = 0x1}
+
+
+
+Definition at line 6 of file cx16-\/vera.\+h.
+
+\mbox{\Hypertarget{cx16-vera_8h_a74386e7a4e9aaca6a3d652eb15ab613c}\label{cx16-vera_8h_a74386e7a4e9aaca6a3d652eb15ab613c}} 
+\index{cx16-\/vera.h@{cx16-\/vera.h}!YELLOW@{YELLOW}}
+\index{YELLOW@{YELLOW}!cx16-\/vera.h@{cx16-\/vera.h}}
+\doxysubsubsection{\texorpdfstring{YELLOW}{YELLOW}}
+{\footnotesize\ttfamily byte const YELLOW = 0x7}
+
+
+
+Definition at line 12 of file cx16-\/vera.\+h.
+

@@ -1,0 +1,12 @@
+<map id="dk.camelot64.kickc.model.values.ConstantInteger.getInteger" name="dk.camelot64.kickc.model.values.ConstantInteger.getInteger">
+<area shape="rect" id="node1" title=" " alt="" coords="304,267,523,308"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec_builder.html#a4e19cd151ecaf75616d86618b2abeb97" title=" " alt="" coords="5,5,256,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_byte0.html#a4bcd50b79b61dcd9db0961bf0e3fb964" title=" " alt="" coords="13,71,249,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_byte1.html#a62fa9968e170d56f57bccbadec7a601e" title=" " alt="" coords="13,136,249,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_byte2.html#a87bda0c2e672c9d201b50596d3b6c48a" title=" " alt="" coords="13,201,249,243"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_byte3.html#a6da2a647509efe0b0f69ac0ce15514d5" title=" " alt="" coords="13,267,249,308"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_high.html#af81344e160e5ba14c1b9e77d652f9306" title=" " alt="" coords="13,332,249,373"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_low.html#ad2e9238d214994562dbbb68ddde3c409" title=" " alt="" coords="13,397,249,439"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_word0.html#a2b7c9286116f7dd2e00b0267e750453b" title=" " alt="" coords="13,463,249,504"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_get_word1.html#a5ebfbc44d18ac0e212ad378174470599" title=" " alt="" coords="13,528,249,569"/>
+</map>

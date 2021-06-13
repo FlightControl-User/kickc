@@ -1,0 +1,253 @@
+\hypertarget{nes_8c}{}\doxysection{lib/nes.c File Reference}
+\label{nes_8c}\index{lib/nes.c@{lib/nes.c}}
+{\ttfamily \#include $<$nes.\+h$>$}\newline
+Include dependency graph for nes.\+c\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{nes_8c_adf0c2b307440e11cab3cace75e3aa2ce}{disable\+Audio\+Output}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_a09f64b253054089ad1148a73f990aca9}{disable\+Video\+Output}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_a8c448831cb6eac84e7767e74f1e4d0fa}{enable\+Video\+Output}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_aa66b47c415abc2d66be824893ad1d079}{wait\+For\+VBlank}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_a0ecd18fcba4d7ae29d46836e2339793e}{clear\+VBlank\+Flag}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_a1675fb824411d378ac3f43c0008b4ca7}{init\+NES}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_ac9d3c3b2559ce5e958ced149ebdfd27e}{ppu\+Sprite\+Buffer\+Dma\+Transfer}} (struct \mbox{\hyperlink{struct_sprite_data}{Sprite\+Data}} $\ast$sprite\+Buffer)
+\item 
+char \mbox{\hyperlink{nes_8c_a0fc5e227b6614db0b91ec4cb25a46b44}{read\+Joy1}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_a5aeb1e4af355b87509662d40bdc37ae8}{ppu\+Data\+Prepare}} (void $\ast$const ppu\+Data)
+\item 
+void \mbox{\hyperlink{nes_8c_abdcb2261d4513ef832b3180d78b2ede4}{ppu\+Data\+Put}} (char val)
+\item 
+char \mbox{\hyperlink{nes_8c_a9336e000abcb30eae7f268a54ec86edf}{ppu\+Data\+Read}} ()
+\item 
+void \mbox{\hyperlink{nes_8c_a88c823b7fa241570ee0d32817e0a65ef}{ppu\+Data\+Fill}} (void $\ast$const ppu\+Data, char val, unsigned int size)
+\item 
+void \mbox{\hyperlink{nes_8c_a64f2c9aa9d13c8e0b253a4c90da87594}{ppu\+Data\+Transfer}} (void $\ast$const ppu\+Data, void $\ast$const cpu\+Data, unsigned int size)
+\item 
+void \mbox{\hyperlink{nes_8c_a3a7bcf1154dad72116bac141da7c69cd}{ppu\+Data\+Fetch}} (void $\ast$const cpu\+Data, void $\ast$const ppu\+Data, unsigned int size)
+\item 
+void \mbox{\hyperlink{nes_8c_acbe7d2a18f78b00bffbb5d1a9cec198e}{ppu\+Data\+Put\+Tile}} (void $\ast$const ppu\+Data, char $\ast$tile)
+\item 
+void \mbox{\hyperlink{nes_8c_a18e9600a8d0c63bc2027346c51216f99}{ppu\+Data\+Set}} (void $\ast$const ppu\+Data, char val)
+\item 
+char \mbox{\hyperlink{nes_8c_a321fdb0944070cdd8be6c94b06b52e7b}{ppu\+Data\+Get}} (void $\ast$const ppu\+Data)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{nes_8c_a0ecd18fcba4d7ae29d46836e2339793e}\label{nes_8c_a0ecd18fcba4d7ae29d46836e2339793e}} 
+\index{nes.c@{nes.c}!clearVBlankFlag@{clearVBlankFlag}}
+\index{clearVBlankFlag@{clearVBlankFlag}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{clearVBlankFlag()}{clearVBlankFlag()}}
+{\footnotesize\ttfamily void clear\+VBlank\+Flag (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 36 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{nes_8c_adf0c2b307440e11cab3cace75e3aa2ce}\label{nes_8c_adf0c2b307440e11cab3cace75e3aa2ce}} 
+\index{nes.c@{nes.c}!disableAudioOutput@{disableAudioOutput}}
+\index{disableAudioOutput@{disableAudioOutput}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{disableAudioOutput()}{disableAudioOutput()}}
+{\footnotesize\ttfamily void disable\+Audio\+Output (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 7 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{nes_8c_a09f64b253054089ad1148a73f990aca9}\label{nes_8c_a09f64b253054089ad1148a73f990aca9}} 
+\index{nes.c@{nes.c}!disableVideoOutput@{disableVideoOutput}}
+\index{disableVideoOutput@{disableVideoOutput}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{disableVideoOutput()}{disableVideoOutput()}}
+{\footnotesize\ttfamily void disable\+Video\+Output (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 15 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{nes_8c_a8c448831cb6eac84e7767e74f1e4d0fa}\label{nes_8c_a8c448831cb6eac84e7767e74f1e4d0fa}} 
+\index{nes.c@{nes.c}!enableVideoOutput@{enableVideoOutput}}
+\index{enableVideoOutput@{enableVideoOutput}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{enableVideoOutput()}{enableVideoOutput()}}
+{\footnotesize\ttfamily void enable\+Video\+Output (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 23 of file nes.\+c.
+
+\mbox{\Hypertarget{nes_8c_a1675fb824411d378ac3f43c0008b4ca7}\label{nes_8c_a1675fb824411d378ac3f43c0008b4ca7}} 
+\index{nes.c@{nes.c}!initNES@{initNES}}
+\index{initNES@{initNES}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{initNES()}{initNES()}}
+{\footnotesize\ttfamily void init\+NES (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 43 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{nes_8c_a3a7bcf1154dad72116bac141da7c69cd}\label{nes_8c_a3a7bcf1154dad72116bac141da7c69cd}} 
+\index{nes.c@{nes.c}!ppuDataFetch@{ppuDataFetch}}
+\index{ppuDataFetch@{ppuDataFetch}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataFetch()}{ppuDataFetch()}}
+{\footnotesize\ttfamily void ppu\+Data\+Fetch (\begin{DoxyParamCaption}\item[{void $\ast$const}]{cpu\+Data,  }\item[{void $\ast$const}]{ppu\+Data,  }\item[{unsigned int}]{size }\end{DoxyParamCaption})}
+
+
+
+Definition at line 160 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 5
+Here is the caller graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{nes_8c_a88c823b7fa241570ee0d32817e0a65ef}\label{nes_8c_a88c823b7fa241570ee0d32817e0a65ef}} 
+\index{nes.c@{nes.c}!ppuDataFill@{ppuDataFill}}
+\index{ppuDataFill@{ppuDataFill}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataFill()}{ppuDataFill()}}
+{\footnotesize\ttfamily void ppu\+Data\+Fill (\begin{DoxyParamCaption}\item[{void $\ast$const}]{ppu\+Data,  }\item[{char}]{val,  }\item[{unsigned int}]{size }\end{DoxyParamCaption})}
+
+
+
+Definition at line 137 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 7
+Here is the caller graph for this function\+:
+% FIG 8
+\mbox{\Hypertarget{nes_8c_a321fdb0944070cdd8be6c94b06b52e7b}\label{nes_8c_a321fdb0944070cdd8be6c94b06b52e7b}} 
+\index{nes.c@{nes.c}!ppuDataGet@{ppuDataGet}}
+\index{ppuDataGet@{ppuDataGet}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataGet()}{ppuDataGet()}}
+{\footnotesize\ttfamily char ppu\+Data\+Get (\begin{DoxyParamCaption}\item[{void $\ast$const}]{ppu\+Data }\end{DoxyParamCaption})}
+
+
+
+Definition at line 192 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{nes_8c_a5aeb1e4af355b87509662d40bdc37ae8}\label{nes_8c_a5aeb1e4af355b87509662d40bdc37ae8}} 
+\index{nes.c@{nes.c}!ppuDataPrepare@{ppuDataPrepare}}
+\index{ppuDataPrepare@{ppuDataPrepare}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataPrepare()}{ppuDataPrepare()}}
+{\footnotesize\ttfamily void ppu\+Data\+Prepare (\begin{DoxyParamCaption}\item[{void $\ast$const}]{ppu\+Data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 109 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 10
+\mbox{\Hypertarget{nes_8c_abdcb2261d4513ef832b3180d78b2ede4}\label{nes_8c_abdcb2261d4513ef832b3180d78b2ede4}} 
+\index{nes.c@{nes.c}!ppuDataPut@{ppuDataPut}}
+\index{ppuDataPut@{ppuDataPut}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataPut()}{ppuDataPut()}}
+{\footnotesize\ttfamily void ppu\+Data\+Put (\begin{DoxyParamCaption}\item[{char}]{val }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 118 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 11
+\mbox{\Hypertarget{nes_8c_acbe7d2a18f78b00bffbb5d1a9cec198e}\label{nes_8c_acbe7d2a18f78b00bffbb5d1a9cec198e}} 
+\index{nes.c@{nes.c}!ppuDataPutTile@{ppuDataPutTile}}
+\index{ppuDataPutTile@{ppuDataPutTile}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataPutTile()}{ppuDataPutTile()}}
+{\footnotesize\ttfamily void ppu\+Data\+Put\+Tile (\begin{DoxyParamCaption}\item[{void $\ast$const}]{ppu\+Data,  }\item[{char $\ast$}]{tile }\end{DoxyParamCaption})}
+
+
+
+Definition at line 173 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 12
+\mbox{\Hypertarget{nes_8c_a9336e000abcb30eae7f268a54ec86edf}\label{nes_8c_a9336e000abcb30eae7f268a54ec86edf}} 
+\index{nes.c@{nes.c}!ppuDataRead@{ppuDataRead}}
+\index{ppuDataRead@{ppuDataRead}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataRead()}{ppuDataRead()}}
+{\footnotesize\ttfamily char ppu\+Data\+Read (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 129 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 13
+\mbox{\Hypertarget{nes_8c_a18e9600a8d0c63bc2027346c51216f99}\label{nes_8c_a18e9600a8d0c63bc2027346c51216f99}} 
+\index{nes.c@{nes.c}!ppuDataSet@{ppuDataSet}}
+\index{ppuDataSet@{ppuDataSet}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataSet()}{ppuDataSet()}}
+{\footnotesize\ttfamily void ppu\+Data\+Set (\begin{DoxyParamCaption}\item[{void $\ast$const}]{ppu\+Data,  }\item[{char}]{val }\end{DoxyParamCaption})}
+
+
+
+Definition at line 185 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 14
+Here is the caller graph for this function\+:
+% FIG 15
+\mbox{\Hypertarget{nes_8c_a64f2c9aa9d13c8e0b253a4c90da87594}\label{nes_8c_a64f2c9aa9d13c8e0b253a4c90da87594}} 
+\index{nes.c@{nes.c}!ppuDataTransfer@{ppuDataTransfer}}
+\index{ppuDataTransfer@{ppuDataTransfer}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuDataTransfer()}{ppuDataTransfer()}}
+{\footnotesize\ttfamily void ppu\+Data\+Transfer (\begin{DoxyParamCaption}\item[{void $\ast$const}]{ppu\+Data,  }\item[{void $\ast$const}]{cpu\+Data,  }\item[{unsigned int}]{size }\end{DoxyParamCaption})}
+
+
+
+Definition at line 148 of file nes.\+c.
+
+Here is the call graph for this function\+:
+% FIG 16
+Here is the caller graph for this function\+:
+% FIG 17
+\mbox{\Hypertarget{nes_8c_ac9d3c3b2559ce5e958ced149ebdfd27e}\label{nes_8c_ac9d3c3b2559ce5e958ced149ebdfd27e}} 
+\index{nes.c@{nes.c}!ppuSpriteBufferDmaTransfer@{ppuSpriteBufferDmaTransfer}}
+\index{ppuSpriteBufferDmaTransfer@{ppuSpriteBufferDmaTransfer}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{ppuSpriteBufferDmaTransfer()}{ppuSpriteBufferDmaTransfer()}}
+{\footnotesize\ttfamily void ppu\+Sprite\+Buffer\+Dma\+Transfer (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{struct_sprite_data}{Sprite\+Data}} $\ast$}]{sprite\+Buffer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 80 of file nes.\+c.
+
+\mbox{\Hypertarget{nes_8c_a0fc5e227b6614db0b91ec4cb25a46b44}\label{nes_8c_a0fc5e227b6614db0b91ec4cb25a46b44}} 
+\index{nes.c@{nes.c}!readJoy1@{readJoy1}}
+\index{readJoy1@{readJoy1}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{readJoy1()}{readJoy1()}}
+{\footnotesize\ttfamily char read\+Joy1 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 97 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 18
+\mbox{\Hypertarget{nes_8c_aa66b47c415abc2d66be824893ad1d079}\label{nes_8c_aa66b47c415abc2d66be824893ad1d079}} 
+\index{nes.c@{nes.c}!waitForVBlank@{waitForVBlank}}
+\index{waitForVBlank@{waitForVBlank}!nes.c@{nes.c}}
+\doxysubsubsection{\texorpdfstring{waitForVBlank()}{waitForVBlank()}}
+{\footnotesize\ttfamily void wait\+For\+VBlank (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line 31 of file nes.\+c.
+
+Here is the caller graph for this function\+:
+% FIG 19

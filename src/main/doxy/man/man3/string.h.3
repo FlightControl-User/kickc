@@ -1,0 +1,72 @@
+.TH "include/string.h" 3 "Sun Jun 13 2021" "KICKC C-Library" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+include/string.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef unsigned int \fBsize_t\fP"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBmemcpy\fP (void *destination, void *source, \fBsize_t\fP num)"
+.br
+.ti -1c
+.RI "void * \fBmemmove\fP (void *destination, void *source, \fBsize_t\fP num)"
+.br
+.ti -1c
+.RI "void * \fBmemset\fP (void *str, char c, \fBsize_t\fP num)"
+.br
+.ti -1c
+.RI "char * \fBstrcpy\fP (char *destination, char *source)"
+.br
+.ti -1c
+.RI "\fBsize_t\fP \fBstrlen\fP (char *str)"
+.br
+.ti -1c
+.RI "void * \fBmemchr\fP (const void *str, char c, \fBsize_t\fP n)"
+.br
+.in -1c
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef unsigned int \fBsize_t\fP"
+
+.PP
+Definition at line 4 of file string\&.h\&.
+.SH "Function Documentation"
+.PP 
+.SS "void* memchr (const void * str, char c, \fBsize_t\fP n)"
+
+.PP
+Definition at line 74 of file string\&.c\&.
+.SS "void* memcpy (void * destination, void * source, \fBsize_t\fP num)"
+
+.PP
+Definition at line 8 of file string\&.c\&.
+.SS "void* memmove (void * destination, void * source, \fBsize_t\fP num)"
+
+.PP
+Definition at line 18 of file string\&.c\&.
+.SS "void* memset (void * str, char c, \fBsize_t\fP num)"
+
+.PP
+Definition at line 31 of file string\&.c\&.
+.SS "char* strcpy (char * destination, char * source)"
+
+.PP
+Definition at line 41 of file string\&.c\&.
+.SS "\fBsize_t\fP strlen (char * str)"
+
+.PP
+Definition at line 60 of file string\&.c\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for KICKC C-Library from the source code\&.

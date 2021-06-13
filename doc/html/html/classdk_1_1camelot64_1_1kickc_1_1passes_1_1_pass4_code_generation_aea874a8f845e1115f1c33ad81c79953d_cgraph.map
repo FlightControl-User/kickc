@@ -1,0 +1,31 @@
+<map id="dk.camelot64.kickc.passes.Pass4CodeGeneration.generate" name="dk.camelot64.kickc.passes.Pass4CodeGeneration.generate">
+<area shape="rect" id="node1" title=" " alt="" coords="5,659,212,700"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_format.html#aaf8011c737cb2348103b47e841aeb2b8" title=" " alt="" coords="287,5,482,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_format.html#a81356d1a62a80eeb1a0f48f5ec6b1163" title=" " alt="" coords="287,71,482,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1_output_file_manager.html#a0be9be64f8c958dd5084780c48c045c3" title=" " alt="" coords="279,136,491,177"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#a6ad05f253d3039171c01cac93926335a" title=" " alt="" coords="269,201,500,243"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#aff6baa66b7b3c43a275ea5622f0f1b86" title=" " alt="" coords="269,267,500,308"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a87fba6b440d416c567d9a8a37d932d06" title=" " alt="" coords="260,332,509,373"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_symbol_ref.html#af7b683ef51ce1f507dbe42045e519126" title=" " alt="" coords="275,397,494,439"/>
+<area shape="rect" id="node14" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#a03880bdd738c5b0e44b7b291dd339d9e" title=" " alt="" coords="269,463,500,504"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#aa40f2ebc46fdecb38fb1adb6d4453d69" title=" " alt="" coords="295,528,474,569"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a3a208f7fd7c7a4868c2fc9c9a16d9122" title=" " alt="" coords="277,593,493,635"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_symbol_ref.html#a660f715da2521841197a1447bcdfe889" title=" " alt="" coords="275,659,494,700"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a974dbc1538e609e471da75757378c310" title=" " alt="" coords="282,724,487,765"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a227c800106213100223c85eb7f6403e6" title=" " alt="" coords="283,789,486,831"/>
+<area shape="rect" id="node21" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#a1b70841d7daacfc9afb37f955f12a98c" title=" " alt="" coords="293,855,476,896"/>
+<area shape="rect" id="node22" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a4d657e69d8fe3db8401bf61fb6e77b06" title=" " alt="" coords="283,920,487,961"/>
+<area shape="rect" id="node23" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#af537dc3ea5ffbbeaa25ddc69f51a639d" title=" " alt="" coords="295,985,475,1027"/>
+<area shape="rect" id="node24" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#aa9a15a446a74a2d21a06e68bd44d3a57" title=" " alt="" coords="295,1051,474,1092"/>
+<area shape="rect" id="node26" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#addc92e254d18616672067e060cb3576f" title=" " alt="" coords="591,1109,770,1151"/>
+<area shape="rect" id="node27" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_phi_transitions.html#adb82114ad1196093571cd952187f1f3b" title=" " alt="" coords="293,1168,476,1209"/>
+<area shape="rect" id="node28" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#a8f2e8cc4cda30faaba3756565835a388" title=" " alt="" coords="285,1233,485,1275"/>
+<area shape="rect" id="node29" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#ad6d9f8aaad737ba06f8215314cff759a" title=" " alt="" coords="295,1299,474,1340"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1_output_file_manager.html#a0b041585e4a471115ccacfe8f61987c4" title=" " alt="" coords="575,77,786,119"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1_output_file_manager.html#a9f9bda9ec90fe2612c527a322b4b9498" title=" " alt="" coords="852,165,1059,207"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1_output_file_manager.html#a80ddacf08ae06bd77d0bad28873221cb" title=" " alt="" coords="591,195,770,236"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a9b2cbb1ea6e3e4746cb37e1fe14126aa" title=" " alt="" coords="591,300,771,341"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#a38b9ccd7c801a37daa334d52c4bcd02c" title=" " alt="" coords="557,365,804,407"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a24596bbe87e8dcf6d60580cb8270e7b5" title=" " alt="" coords="577,593,784,635"/>
+<area shape="rect" id="node25" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#ad21ab989f892c0543d954a18dece0469" title=" " alt="" coords="591,1044,770,1085"/>
+</map>

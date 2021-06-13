@@ -1,0 +1,26 @@
+<map id="dk.camelot64.kickc.passes.Pass0GenerateStatementSequence.visitPragma" name="dk.camelot64.kickc.passes.Pass0GenerateStatementSequence.visitPragma">
+<area shape="rect" id="node1" title=" " alt="" coords="5,554,261,610"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#aec7e36ef4faac85c2e37d8b2b4e81934" title=" " alt="" coords="339,5,518,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1_compile_log.html#a2af943cd0049860a90ac788084ea469d" title=" " alt="" coords="335,71,522,112"/>
+<area shape="rect" id="node4" href="$enumdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_string_encoding.html#a6b0fcb135aee6a7fe3d97ed590d27154" title=" " alt="" coords="319,136,538,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_builder_config.html#a0df5f308d5e71b58803204872bf2a6c9" title=" " alt="" coords="317,201,540,243"/>
+<area shape="rect" id="node11" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a54e4a64bcfa822ed33d2b9a28a1e7d66" title=" " alt="" coords="339,267,518,308"/>
+<area shape="rect" id="node12" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a227c800106213100223c85eb7f6403e6" title=" " alt="" coords="327,332,530,373"/>
+<area shape="rect" id="node13" href="$classdk_1_1camelot64_1_1kickc_1_1parser_1_1_c_parser.html#a5f3669150bdf7d7883ca2a4a6c522c8a" title=" " alt="" coords="331,397,526,439"/>
+<area shape="rect" id="node14" href="$enumdk_1_1camelot64_1_1kickc_1_1model_1_1_target_cpu.html#a95747617a91b105fa862f2c946135777" title=" " alt="" coords="339,463,518,504"/>
+<area shape="rect" id="node15" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#addc92e254d18616672067e060cb3576f" title=" " alt="" coords="339,528,518,569"/>
+<area shape="rect" id="node16" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a625922b0aa5555f0d7ae21369288f4b3" title=" " alt="" coords="323,593,534,635"/>
+<area shape="rect" id="node17" href="$classdk_1_1camelot64_1_1kickc_1_1_source_loader.html#a73449126340d82ba8188d7922a6cf7cb" title=" " alt="" coords="339,659,519,700"/>
+<area shape="rect" id="node18" href="$classdk_1_1camelot64_1_1kickc_1_1_output_file_manager.html#ad1487718bba80a2ef1067999b71a70fb" title=" " alt="" coords="323,724,534,765"/>
+<area shape="rect" id="node19" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a2018a1aa5c50a49ab1f9481b301a2df6" title=" " alt="" coords="339,789,518,831"/>
+<area shape="rect" id="node20" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a70d6241ee89f09c11c34b325651e80f9" title=" " alt="" coords="309,855,548,896"/>
+<area shape="rect" id="node21" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#ac3d38802f81d43425247ad64169eff52" title=" " alt="" coords="325,920,532,961"/>
+<area shape="rect" id="node22" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a9744dc5ddd0d8ba200e9f22ea722cc0e" title=" " alt="" coords="315,985,543,1027"/>
+<area shape="rect" id="node23" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a62adcf5190c7b12496c9c1cb77b1c043" title=" " alt="" coords="327,1051,531,1092"/>
+<area shape="rect" id="node24" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_target_platform.html#a07e9ea93d3f9f6c19a2ce61a98332bcd" title=" " alt="" coords="321,1117,536,1173"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_builder_config.html#ab996ccc9bf3d7ab52818eb7d4586a9fe" title=" " alt="" coords="859,161,1069,203"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_builder_config.html#a5b10f804dce506eac89b6378005bbcca" title=" " alt="" coords="596,154,811,210"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_builder_config.html#a2c73a690706467330bdfb8a9fd806633" title=" " alt="" coords="600,234,807,290"/>
+<area shape="rect" id="node10" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_builder_config.html#a0c57d9c10c4ee19e4c711b0fc94bbfae" title=" " alt="" coords="605,314,801,370"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_builder_config.html#adddf8cc24ad72aafa526bc5b118b3115" title=" " alt="" coords="1117,161,1325,203"/>
+</map>

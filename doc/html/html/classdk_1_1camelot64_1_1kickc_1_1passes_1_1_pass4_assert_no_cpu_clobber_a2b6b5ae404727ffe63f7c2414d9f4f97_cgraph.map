@@ -1,0 +1,11 @@
+<map id="dk.camelot64.kickc.passes.Pass4AssertNoCpuClobber.getClobberRegisters" name="dk.camelot64.kickc.passes.Pass4AssertNoCpuClobber.getClobberRegisters">
+<area shape="rect" id="node1" title=" " alt="" coords="5,227,252,283"/>
+<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_registers.html#a8f65c53f91b56b4a50e3f6bc50f33e21" title=" " alt="" coords="306,5,485,47"/>
+<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_registers.html#af399e53aa31b96763be2f75dac0c0287" title=" " alt="" coords="306,71,485,112"/>
+<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_registers.html#aeaad12b2db74bdb55b9f1fd0e0c40dc6" title=" " alt="" coords="306,136,485,177"/>
+<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_registers.html#a1a23e36982f0757d4af23aa96bec50c2" title=" " alt="" coords="306,201,485,243"/>
+<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_clobber.html#ab3d53b7cef4bb562ccfab3d4af649f77" title=" " alt="" coords="300,267,491,308"/>
+<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_clobber.html#aa6e94ff99f68c4cbcc4ba76d5e467b13" title=" " alt="" coords="300,332,491,373"/>
+<area shape="rect" id="node8" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_clobber.html#a43673b77f921ae507cde8685510e029d" title=" " alt="" coords="300,397,491,439"/>
+<area shape="rect" id="node9" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_clobber.html#ab0f4c1670889ff87b97be0ab0aedad12" title=" " alt="" coords="300,463,491,504"/>
+</map>

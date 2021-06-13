@@ -1,0 +1,18 @@
+digraph "heap_data_bank"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="heap_data_bank",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="cx16_bram_unpack_bank",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#a969a7c774293cd48e76d3959662a1a96",tooltip="Return from a packed banked ram pointer the embedded bank in an 8-bit byte."];
+  Node1 -> Node3 [color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="cx16_vram_unpack_bank",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#adafc2960cafd670f4d4d2a5693ef0fc3",tooltip="Return from a packed vera ram address the embedded bank in an 8-bit byte."];
+  Node1 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="heap_header_get",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16-heap_8c.html#ae3d7183871d4c4ded3135b7f69ced18a",tooltip=" "];
+  Node4 -> Node5 [color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="cx16_bram_bank_set",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ab606f05fde21248c2bbaba72de907ed3",tooltip=" "];
+  Node4 -> Node6 [color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="cx16_bram_unpack_ptr",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$cx16_8h.html#ae5a8885c1c7e8b3ac215274211401d33",tooltip="Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory s..."];
+}
