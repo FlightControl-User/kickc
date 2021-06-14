@@ -2,7 +2,7 @@
 <area shape="rect" id="node1" title=" " alt="" coords="1425,157,1572,184"/>
 <area shape="rect" id="node2" href="$cx16_8h.html#a0138b3d8413f646f2f9b67252fa2fde5" title=" " alt="" coords="1221,5,1353,32"/>
 <area shape="rect" id="node3" href="$cx16_8h.html#ad52fcc20dfaa21b8f632ae5048b26332" title="Copy block of memory from bram to vram. &#160;&#160;Copies num bytes from the source bram bank/pointer to the d..." alt="" coords="1197,56,1377,83"/>
-<area shape="rect" id="node4" href="$cx16_8h.html#af1647e0038ba3f38426da1db251bdb9d" title="Load a file to banked ram located between address 0xA000&#45;0xC000 incrementing the banks." alt="" coords="1208,107,1367,133"/>
+<area shape="rect" id="node4" href="$cx16_8h.html#af1647e0038ba3f38426da1db251bdb9d" title="Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks." alt="" coords="1208,107,1367,133"/>
 <area shape="rect" id="node5" href="$cx16-heap_8h.html#a90b8f590de0a80cc643fad5f17e6a719" title=" " alt="" coords="1013,81,1117,108"/>
 <area shape="rect" id="node8" href="$cx16-heap_8c.html#ae3d7183871d4c4ded3135b7f69ced18a" title=" " alt="" coords="1227,385,1348,412"/>
 <area shape="rect" id="node25" href="$cx16-heap_8c.html#a8df792d230fe546e78354dde793b3ea4" title=" " alt="" coords="989,31,1141,57"/>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['spritedata_1962',['SpriteData',['../struct_sprite_data.html',1,'']]]
+  ['spritedata_1998',['SpriteData',['../struct_sprite_data.html',1,'']]]
 ];

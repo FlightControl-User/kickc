@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('cx16_8c.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('cx16_8c.html',''); initResizable(); })
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#func-members">Functions</a>  </div>
@@ -94,21 +78,24 @@ $(document).ready(function(){initNavTree('cx16_8c.html',''); initResizable(); })
   
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="cx16_8h_source.html">cx16.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="cx16-veralib_8h_source.html">cx16-veralib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="kernal_8h_source.html">kernal.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for cx16.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c__incl.png" border="0" usemap="#alib_2cx16_8c" alt=""/></div>
 <map name="alib_2cx16_8c" id="alib_2cx16_8c">
-<area shape="rect" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="98,5,177,32"/>
-<area shape="rect" href="cx16_8h.html" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="63,80,124,107"/>
-<area shape="rect" href="kernal_8h.html" title=" " alt="" coords="149,80,217,107"/>
-<area shape="rect" href="cx16-vera_8h.html" title=" " alt="" coords="5,229,93,256"/>
-<area shape="rect" href="cx16-veralib_8h.html" title=" " alt="" coords="43,155,144,181"/>
-<area shape="rect" href="mos6522_8h.html" title=" " alt="" coords="169,155,255,181"/>
+<area shape="rect" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="173,5,252,32"/>
+<area shape="rect" href="cx16_8h.html" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="109,80,170,107"/>
+<area shape="rect" href="cx16-veralib_8h.html" title=" " alt="" coords="167,155,269,181"/>
+<area shape="rect" href="kernal_8h.html" title=" " alt="" coords="251,80,319,107"/>
+<area shape="rect" href="mos6522_8h.html" title=" " alt="" coords="5,155,92,181"/>
+<area shape="rect" href="cx16-vera_8h.html" title=" " alt="" coords="130,229,218,256"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="cx16_8c_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a24907d890886df0414c9076093100f0b"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a> (unsigned char bank)</td></tr>
@@ -152,7 +139,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac5fed2955474dc32250597f522e90067"><td class="memItemLeft" align="right" valign="top">dword&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cx16_8c.html#ac5fed2955474dc32250597f522e90067">cx16_bram_user</a> ()</td></tr>
 <tr class="separator:ac5fed2955474dc32250597f522e90067"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1647e0038ba3f38426da1db251bdb9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cx16_8c.html#af1647e0038ba3f38426da1db251bdb9d">cx16_load_ram_banked</a> (char channel, char device, char secondary, char *filename, <a class="el" href="cx16_8h.html#a34e6dc3495fb07bc92d534b8e6dfd948">cx16_bank</a> bank, <a class="el" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a> sptr)</td></tr>
-<tr class="memdesc:af1647e0038ba3f38426da1db251bdb9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a file to banked ram located between address 0xA000-0xC000 incrementing the banks.  <a href="cx16_8c.html#af1647e0038ba3f38426da1db251bdb9d">More...</a><br /></td></tr>
+<tr class="memdesc:af1647e0038ba3f38426da1db251bdb9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.  <a href="cx16_8c.html#af1647e0038ba3f38426da1db251bdb9d">More...</a><br /></td></tr>
 <tr class="separator:af1647e0038ba3f38426da1db251bdb9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab422a99274aae84876bb121c7b7345b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cx16_8c.html#ab422a99274aae84876bb121c7b7345b7">vpoke</a> (char vbank, char *vaddr, char data)</td></tr>
 <tr class="separator:ab422a99274aae84876bb121c7b7345b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -192,6 +179,8 @@ Functions</h2></td></tr>
 <dl class="section version"><dt>Version</dt><dd>0.1 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2021-06-13</dd></dl>
 <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2021 </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="ade5bb38fc1c5896c6ef3e049fdcd305b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ade5bb38fc1c5896c6ef3e049fdcd305b">&#9670;&nbsp;</a></span>cx16_bram_bank_get()</h2>
@@ -215,7 +204,14 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00028">28</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;                                           {</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">PORT_A</a>;</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_af1754efe1ec4d9b26120d1c71656abe8"><div class="ttname"><a href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a></div><div class="ttdeci">struct MOS6522_VIA *const VIA1</div><div class="ttdoc">The VIA#1: ROM/RAM Bank Control Port A Bits 0-7 RAM bank Port B Bits 0-2 ROM bank Port B Bits 3-7 [TB...</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00028">cx16.h:28</a></div></div>
+<div class="ttc" id="astruct_m_o_s6522___v_i_a_html_a7fdc59efbdfd9b64f42426ef940cb18a"><div class="ttname"><a href="struct_m_o_s6522___v_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">MOS6522_VIA::PORT_A</a></div><div class="ttdeci">char PORT_A</div><div class="ttdef"><b>Definition:</b> <a href="mos6522_8h_source.html#l00010">mos6522.h:10</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_ade5bb38fc1c5896c6ef3e049fdcd305b_icgraph.png" border="0" usemap="#acx16_8c_ade5bb38fc1c5896c6ef3e049fdcd305b_icgraph" alt=""/></div>
@@ -252,7 +248,14 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00021">21</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;                                                             {</div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;    <span class="keywordtype">char</span> current_bank = <a class="code" href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">PORT_A</a>;</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;    <a class="code" href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">PORT_A</a> = bank;</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;    <span class="keywordflow">return</span> current_bank;</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_a24907d890886df0414c9076093100f0b_icgraph.png" border="0" usemap="#acx16_8c_a24907d890886df0414c9076093100f0b_icgraph" alt=""/></div>
@@ -260,7 +263,7 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="1425,157,1572,184"/>
 <area shape="rect" href="cx16_8h.html#a0138b3d8413f646f2f9b67252fa2fde5" title=" " alt="" coords="1221,5,1353,32"/>
 <area shape="rect" href="cx16_8h.html#ad52fcc20dfaa21b8f632ae5048b26332" title="Copy block of memory from bram to vram. &#160;&#160;Copies num bytes from the source bram bank/pointer to the d..." alt="" coords="1197,56,1377,83"/>
-<area shape="rect" href="cx16_8h.html#af1647e0038ba3f38426da1db251bdb9d" title="Load a file to banked ram located between address 0xA000&#45;0xC000 incrementing the banks." alt="" coords="1208,107,1367,133"/>
+<area shape="rect" href="cx16_8h.html#af1647e0038ba3f38426da1db251bdb9d" title="Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks." alt="" coords="1208,107,1367,133"/>
 <area shape="rect" href="cx16-heap_8h.html#a90b8f590de0a80cc643fad5f17e6a719" title=" " alt="" coords="1013,81,1117,108"/>
 <area shape="rect" href="cx16-heap_8c.html#ae3d7183871d4c4ded3135b7f69ced18a" title=" " alt="" coords="1227,385,1348,412"/>
 <area shape="rect" href="cx16-heap_8c.html#a8df792d230fe546e78354dde793b3ea4" title=" " alt="" coords="989,31,1141,57"/>
@@ -328,17 +331,23 @@ Here is the caller graph for this function:</div>
  </p>
 <ul>
 <li>The 8 bit bank is compressed to 6 bits. The 2 upper bits of the bank are discarded.</li>
-<li>The 13 bit pointer from A000 till C0000 is compressed to a 10 bit pointer!</li>
+<li>The 13 bit pointer between 0xA000 and 0xBFFF is compressed to a 10 bit pointer!</li>
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">bank</td><td>The 8 bit bank. </td></tr>
-    <tr><td class="paramname">ptr</td><td>The 16 bit pointer in banked ram between A000 and C000. </td></tr>
+    <tr><td class="paramname">ptr</td><td>The 16 bit pointer in banked ram between 0xA000 and 0xBFFF. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>cx16_bram_packed </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00079">79</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;                                                                     {</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#ab1e5403f636dc2300b684b1dba29e4c1">cx16_bram_packed</a>)bank &lt;&lt; 10 + (<a class="code" href="cx16_8h.html#ab1e5403f636dc2300b684b1dba29e4c1">cx16_bram_packed</a>)((ptr-0xA000) &gt;&gt; 3);</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_ab1e5403f636dc2300b684b1dba29e4c1"><div class="ttname"><a href="cx16_8h.html#ab1e5403f636dc2300b684b1dba29e4c1">cx16_bram_packed</a></div><div class="ttdeci">unsigned int cx16_bram_packed</div><div class="ttdoc">Packed pointer to a location in banked ram between A000 and C000.</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00074">cx16.h:74</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ac97d6915397f16198c2b81af206e9f22"></a>
@@ -380,7 +389,33 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00033">33</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;                                                                           {</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160; </div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;    <span class="keywordtype">char</span> banks = BYTE1(inc) &gt;&gt; 5;</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    <span class="comment">// printf(&quot;bank = %x, sptr = %p, inc = %x, banks = %x &quot;, bank, sptr, inc, banks);</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="comment">// while(!getin());</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    sptr -=  0xA000;</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> rptr = ((<span class="keywordtype">unsigned</span> int)sptr + (inc &amp; 0x1FFF));</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    <span class="keywordtype">char</span> diff = BYTE1(rptr) &gt;&gt; 5; <span class="comment">// if the inc crosses the 0x2000 boundary, then this bit will be set.</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    bank = bank + banks + diff;</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(bank);</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    rptr = (rptr &amp; 0x1FFF) + 0xA000;</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160; </div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="comment">// printf(&quot;bank = %x, diff = %x, rptr = %x\n&quot;, bank, diff, rptr);</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="comment">// while(!getin());</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160; </div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a>)rptr;</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;}</div>
+<div class="ttc" id="acx16_8c_html_a24907d890886df0414c9076093100f0b"><div class="ttname"><a href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a></div><div class="ttdeci">unsigned char cx16_bram_bank_set(unsigned char bank)</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8c_source.html#l00021">cx16.c:21</a></div></div>
+<div class="ttc" id="acx16_8h_html_a83f3359ac986d485598e0d970778ca57"><div class="ttname"><a href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a></div><div class="ttdeci">unsigned char * cx16_ptr</div><div class="ttdoc">A pointer location in ram or banked ram, excluding any bank information!</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00077">cx16.h:77</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_ac97d6915397f16198c2b81af206e9f22_cgraph.png" border="0" usemap="#acx16_8c_ac97d6915397f16198c2b81af206e9f22_cgraph" alt=""/></div>
@@ -424,7 +459,13 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>cx16_bank The 8 bit bank. </dd></dl>
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00089">89</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;                                                                        {</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a34e6dc3495fb07bc92d534b8e6dfd948">cx16_bank</a>)BYTE1(bram_packed) &gt;&gt; 2;</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_a34e6dc3495fb07bc92d534b8e6dfd948"><div class="ttname"><a href="cx16_8h.html#a34e6dc3495fb07bc92d534b8e6dfd948">cx16_bank</a></div><div class="ttdeci">unsigned char cx16_bank</div><div class="ttdoc">A bank representation for banked ram or banked vera ram.</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00076">cx16.h:76</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_a969a7c774293cd48e76d3959662a1a96_icgraph.png" border="0" usemap="#acx16_8c_a969a7c774293cd48e76d3959662a1a96_icgraph" alt=""/></div>
@@ -467,8 +508,13 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>cx16_ptr The 16 bit pointer, pointing to a location in banked ram between A000 and C000. </dd></dl>
-<div class="dynheader">
+<dl class="section return"><dt>Returns</dt><dd>cx16_ptr The 16 bit pointer, pointing to a location in banked ram between 0xA000 and 0xBFFF. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00099">99</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;                                                                       {</div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a>)((bram_packed &lt;&lt; 3 ) &amp; 0x1FFF ) + 0xA000;</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_ae5a8885c1c7e8b3ac215274211401d33_icgraph.png" border="0" usemap="#acx16_8c_ae5a8885c1c7e8b3ac215274211401d33_icgraph" alt=""/></div>
@@ -523,6 +569,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00148">148</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;                              {</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;    <span class="keywordflow">return</span> 0x02000; <span class="comment">// cx16 bank 1 is the start, bank 0 is used by the cx16 roms.</span></div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a9690034ee49af668c46e85e20a7a267a"></a>
@@ -548,6 +599,12 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00064">64</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;                          {</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#ab631a4c894c1b908f385fbeda62cba3a">PORT_B</a>;</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;}</div>
+<div class="ttc" id="astruct_m_o_s6522___v_i_a_html_ab631a4c894c1b908f385fbeda62cba3a"><div class="ttname"><a href="struct_m_o_s6522___v_i_a.html#ab631a4c894c1b908f385fbeda62cba3a">MOS6522_VIA::PORT_B</a></div><div class="ttdeci">char PORT_B</div><div class="ttdef"><b>Definition:</b> <a href="mos6522_8h_source.html#l00008">mos6522.h:8</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a41ef4b529d4593317ddc29370b893411"></a>
@@ -566,6 +623,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00057">57</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;                                   {</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordtype">char</span> current_bank = <a class="code" href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#ab631a4c894c1b908f385fbeda62cba3a">PORT_B</a>;</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <a class="code" href="cx16_8h.html#af1754efe1ec4d9b26120d1c71656abe8">VIA1</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#ab631a4c894c1b908f385fbeda62cba3a">PORT_B</a> = bank;</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="keywordflow">return</span> current_bank;</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="acff08bb37dee1658ae7e88a4f175b029"></a>
@@ -617,6 +681,29 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00273">273</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00273"></a><span class="lineno">  273</span>&#160;                                                                                                                  {</div>
+<div class="line"><a name="l00274"></a><span class="lineno">  274</span>&#160; </div>
+<div class="line"><a name="l00275"></a><span class="lineno">  275</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a>(sbank_vram,soffset_vram,<a class="code" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a>);</div>
+<div class="line"><a name="l00276"></a><span class="lineno">  276</span>&#160; </div>
+<div class="line"><a name="l00277"></a><span class="lineno">  277</span>&#160;    <span class="comment">// Get the data</span></div>
+<div class="line"><a name="l00278"></a><span class="lineno">  278</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *end = (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*)dptr+num;</div>
+<div class="line"><a name="l00279"></a><span class="lineno">  279</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *s = dptr; s!=end; s++)</div>
+<div class="line"><a name="l00280"></a><span class="lineno">  280</span>&#160;        *s = *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a>;</div>
+<div class="line"><a name="l00281"></a><span class="lineno">  281</span>&#160;}</div>
+<div class="ttc" id="acx16-vera_8h_html_ad0200f6969acbb30de46038e81a25cb0"><div class="ttname"><a href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a></div><div class="ttdeci">const byte * VERA_DATA0</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00078">cx16-vera.h:78</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a5d8d4ff49df4408210a62b42da6882f4"><div class="ttname"><a href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a></div><div class="ttdeci">void vera_vram_data0_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec)</div></div>
+<div class="ttc" id="acx16-veralib_8h_html_af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e"><div class="ttname"><a href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a></div><div class="ttdeci">@ vera_inc_1</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8h_source.html#l00013">cx16-veralib.h:13</a></div></div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="cx16_8c_acff08bb37dee1658ae7e88a4f175b029_cgraph.png" border="0" usemap="#acx16_8c_acff08bb37dee1658ae7e88a4f175b029_cgraph" alt=""/></div>
+<map name="acx16_8c_acff08bb37dee1658ae7e88a4f175b029_cgraph" id="acx16_8c_acff08bb37dee1658ae7e88a4f175b029_cgraph">
+<area shape="rect" title="Copy block of memory from vram to ram. &#160;&#160;Copies num bytes from the source vram bank/offset to the ram..." alt="" coords="5,13,179,39"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="227,5,380,47"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -680,18 +767,40 @@ Here is the caller graph for this function:</div>
     <tr><td class="paramname">dbank_vram</td><td>Destination vram bank between 0 and 1. </td></tr>
     <tr><td class="paramname">doffset_vram</td><td>Destination vram offset between 0x0000 and 0xFFFF. </td></tr>
     <tr><td class="paramname">sbank_vram</td><td>Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255). </td></tr>
-    <tr><td class="paramname">sptr_bram</td><td>Source bram pointer between 0xA000 and 0xC000. </td></tr>
+    <tr><td class="paramname">sptr_bram</td><td>Source bram pointer between 0xA000 and 0xBFFF. </td></tr>
     <tr><td class="paramname">num</td><td>Amount of bytes to copy. </td></tr>
   </table>
   </dd>
 </dl>
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00340">340</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00340"></a><span class="lineno">  340</span>&#160;                                                                                                                                          {</div>
+<div class="line"><a name="l00341"></a><span class="lineno">  341</span>&#160; </div>
+<div class="line"><a name="l00342"></a><span class="lineno">  342</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a>(dbank_vram, doffset_vram, <a class="code" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a>);</div>
+<div class="line"><a name="l00343"></a><span class="lineno">  343</span>&#160; </div>
+<div class="line"><a name="l00344"></a><span class="lineno">  344</span>&#160;    <span class="keywordtype">byte</span> bank = <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(sbank_bram);</div>
+<div class="line"><a name="l00345"></a><span class="lineno">  345</span>&#160; </div>
+<div class="line"><a name="l00346"></a><span class="lineno">  346</span>&#160;    <span class="keywordtype">byte</span>* ptr = (<span class="keywordtype">byte</span>*)sptr_bram;</div>
+<div class="line"><a name="l00347"></a><span class="lineno">  347</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;num; i++) {</div>
+<div class="line"><a name="l00348"></a><span class="lineno">  348</span>&#160;        <span class="keywordflow">if</span>(ptr == 0xC000) {</div>
+<div class="line"><a name="l00349"></a><span class="lineno">  349</span>&#160;            bank++;</div>
+<div class="line"><a name="l00350"></a><span class="lineno">  350</span>&#160;            <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(bank); <span class="comment">// select the bank</span></div>
+<div class="line"><a name="l00351"></a><span class="lineno">  351</span>&#160;            ptr = (<span class="keywordtype">byte</span>*)0xA000;</div>
+<div class="line"><a name="l00352"></a><span class="lineno">  352</span>&#160;        }</div>
+<div class="line"><a name="l00353"></a><span class="lineno">  353</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = *ptr;</div>
+<div class="line"><a name="l00354"></a><span class="lineno">  354</span>&#160;        ptr++;</div>
+<div class="line"><a name="l00355"></a><span class="lineno">  355</span>&#160;    }</div>
+<div class="line"><a name="l00356"></a><span class="lineno">  356</span>&#160; </div>
+<div class="line"><a name="l00357"></a><span class="lineno">  357</span>&#160;    <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(bank);</div>
+<div class="line"><a name="l00358"></a><span class="lineno">  358</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_ad52fcc20dfaa21b8f632ae5048b26332_cgraph.png" border="0" usemap="#acx16_8c_ad52fcc20dfaa21b8f632ae5048b26332_cgraph" alt=""/></div>
 <map name="acx16_8c_ad52fcc20dfaa21b8f632ae5048b26332_cgraph" id="acx16_8c_ad52fcc20dfaa21b8f632ae5048b26332_cgraph">
-<area shape="rect" title="Copy block of memory from bram to vram. &#160;&#160;Copies num bytes from the source bram bank/pointer to the d..." alt="" coords="5,5,185,32"/>
-<area shape="rect" href="cx16_8c.html#a24907d890886df0414c9076093100f0b" title=" " alt="" coords="233,5,380,32"/>
+<area shape="rect" title="Copy block of memory from bram to vram. &#160;&#160;Copies num bytes from the source bram bank/pointer to the d..." alt="" coords="5,35,185,61"/>
+<area shape="rect" href="cx16_8c.html#a24907d890886df0414c9076093100f0b" title=" " alt="" coords="237,5,383,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="233,57,387,98"/>
 </map>
 </div>
 
@@ -746,6 +855,26 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00253">253</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00253"></a><span class="lineno">  253</span>&#160;                                                                                                                      {</div>
+<div class="line"><a name="l00254"></a><span class="lineno">  254</span>&#160; </div>
+<div class="line"><a name="l00255"></a><span class="lineno">  255</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a>(dbank_vram, doffset_vram, <a class="code" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a>);</div>
+<div class="line"><a name="l00256"></a><span class="lineno">  256</span>&#160; </div>
+<div class="line"><a name="l00257"></a><span class="lineno">  257</span>&#160;    <span class="comment">// Transfer the data</span></div>
+<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *end = (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*)sptr_ram+num;</div>
+<div class="line"><a name="l00259"></a><span class="lineno">  259</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">char</span> *s = sptr_ram; s!=end; s++)</div>
+<div class="line"><a name="l00260"></a><span class="lineno">  260</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = *s;</div>
+<div class="line"><a name="l00261"></a><span class="lineno">  261</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="cx16_8c_a01812c103e81241c4738efb59a56c4da_cgraph.png" border="0" usemap="#acx16_8c_a01812c103e81241c4738efb59a56c4da_cgraph" alt=""/></div>
+<map name="acx16_8c_a01812c103e81241c4738efb59a56c4da_cgraph" id="acx16_8c_a01812c103e81241c4738efb59a56c4da_cgraph">
+<area shape="rect" title="Copy block of memory from ram to vram. &#160;&#160;Copies num bytes from the ram source pointer to the vram ban..." alt="" coords="5,13,179,39"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="227,5,380,47"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -814,6 +943,30 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00318">318</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00318"></a><span class="lineno">  318</span>&#160;                                                                                                                                                {</div>
+<div class="line"><a name="l00319"></a><span class="lineno">  319</span>&#160; </div>
+<div class="line"><a name="l00320"></a><span class="lineno">  320</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a>(sbank_vram, soffset_vram, <a class="code" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a>);</div>
+<div class="line"><a name="l00321"></a><span class="lineno">  321</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f">vera_vram_data1_bank_offset</a>(dbank_vram, doffset_vram, <a class="code" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a>);</div>
+<div class="line"><a name="l00322"></a><span class="lineno">  322</span>&#160; </div>
+<div class="line"><a name="l00323"></a><span class="lineno">  323</span>&#160;    <span class="comment">// Transfer the data</span></div>
+<div class="line"><a name="l00324"></a><span class="lineno">  324</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;num; i++) {</div>
+<div class="line"><a name="l00325"></a><span class="lineno">  325</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a1d941aabdf0eecaa6f07ac301eaa1391">VERA_DATA1</a> = *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a>;</div>
+<div class="line"><a name="l00326"></a><span class="lineno">  326</span>&#160;    }</div>
+<div class="line"><a name="l00327"></a><span class="lineno">  327</span>&#160;}</div>
+<div class="ttc" id="acx16-vera_8h_html_a1d941aabdf0eecaa6f07ac301eaa1391"><div class="ttname"><a href="cx16-vera_8h.html#a1d941aabdf0eecaa6f07ac301eaa1391">VERA_DATA1</a></div><div class="ttdeci">const byte * VERA_DATA1</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00080">cx16-vera.h:80</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a46829504472507546290d9bf10283d1f"><div class="ttname"><a href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f">vera_vram_data1_bank_offset</a></div><div class="ttdeci">void vera_vram_data1_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec)</div></div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="cx16_8c_a67cfc4e830febddc11d957003e55dd2a_cgraph.png" border="0" usemap="#acx16_8c_a67cfc4e830febddc11d957003e55dd2a_cgraph" alt=""/></div>
+<map name="acx16_8c_a67cfc4e830febddc11d957003e55dd2a_cgraph" id="acx16_8c_a67cfc4e830febddc11d957003e55dd2a_cgraph">
+<area shape="rect" title="Copy block of memory from vram to vram. &#160;&#160;Copies num bytes from the source vram bank/offset to the de..." alt="" coords="5,46,184,73"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="232,5,385,47"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="232,71,385,112"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -887,6 +1040,28 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00296">296</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00296"></a><span class="lineno">  296</span>&#160;                                                                                                                                                                                            {</div>
+<div class="line"><a name="l00297"></a><span class="lineno">  297</span>&#160; </div>
+<div class="line"><a name="l00298"></a><span class="lineno">  298</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a>(sbank_vram,soffset_vram,sinc);</div>
+<div class="line"><a name="l00299"></a><span class="lineno">  299</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f">vera_vram_data1_bank_offset</a>(dbank_vram,doffset_vram,dinc);</div>
+<div class="line"><a name="l00300"></a><span class="lineno">  300</span>&#160; </div>
+<div class="line"><a name="l00301"></a><span class="lineno">  301</span>&#160;    <span class="comment">// Transfer the data</span></div>
+<div class="line"><a name="l00302"></a><span class="lineno">  302</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;num; i++) {</div>
+<div class="line"><a name="l00303"></a><span class="lineno">  303</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a1d941aabdf0eecaa6f07ac301eaa1391">VERA_DATA1</a> = *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a>;</div>
+<div class="line"><a name="l00304"></a><span class="lineno">  304</span>&#160;    }</div>
+<div class="line"><a name="l00305"></a><span class="lineno">  305</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="cx16_8c_ae302ed11ecaad0539cdfce00749240ae_cgraph.png" border="0" usemap="#acx16_8c_ae302ed11ecaad0539cdfce00749240ae_cgraph" alt=""/></div>
+<map name="acx16_8c_ae302ed11ecaad0539cdfce00749240ae_cgraph" id="acx16_8c_ae302ed11ecaad0539cdfce00749240ae_cgraph">
+<area shape="rect" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="5,39,149,80"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="197,5,351,47"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="197,71,351,112"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -968,7 +1143,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Load a file to banked ram located between address 0xA000-0xC000 incrementing the banks. </p>
+<p>Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">channel</td><td></td></tr>
@@ -982,15 +1157,70 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>cx16_ptr<ul>
 <li>0x0000: Something is wrong! Kernal Error Code (<a href="https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf">https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf</a>)</li>
-<li>other: OK! The last pointer between 0xA000 and 0xC000 is returned. Note that the last pointer is indicating the first free byte. </li>
+<li>other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte. </li>
 </ul>
 </dd></dl>
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00165">165</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;                                                                                                                        {</div>
+<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;    <span class="keywordtype">byte</span> status = 0;</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;    <span class="keywordtype">char</span> ch = 0;</div>
+<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160; </div>
+<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;    <span class="keywordtype">byte</span> bank_old = <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(bank);</div>
+<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160; </div>
+<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;    <a class="code" href="cbm_8h.html#a6cfd19301121a64abcbbe79a3cef9fce">cbm_k_setnam</a>(filename);</div>
+<div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160;    <a class="code" href="cbm_8h.html#a145805fd273ebdd44041e327a7e0708e">cbm_k_setlfs</a>(channel, device, secondary);</div>
+<div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160; </div>
+<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;    status = <a class="code" href="cbm_8h.html#a449137036c297699f84131449badb846">cbm_k_open</a>();</div>
+<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;    <span class="keywordflow">if</span>(status!=$FF) <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a>)0;</div>
+<div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160; </div>
+<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;    status = <a class="code" href="cbm_8h.html#a8a639edfd94dcab6a10a102e3e9b271d">cbm_k_chkin</a>(channel);</div>
+<div class="line"><a name="l00178"></a><span class="lineno">  178</span>&#160;    <span class="keywordflow">if</span>(status!=$FF) <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a>)0;</div>
+<div class="line"><a name="l00179"></a><span class="lineno">  179</span>&#160; </div>
+<div class="line"><a name="l00180"></a><span class="lineno">  180</span>&#160;    ch = <a class="code" href="cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f">cbm_k_chrin</a>();</div>
+<div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160;    status = <a class="code" href="cbm_8h.html#a11ca4276b87f487149adbc3b2a63c51d">cbm_k_readst</a>();</div>
+<div class="line"><a name="l00182"></a><span class="lineno">  182</span>&#160; </div>
+<div class="line"><a name="l00183"></a><span class="lineno">  183</span>&#160;    <span class="keywordtype">byte</span>* ptr = sptr;</div>
+<div class="line"><a name="l00184"></a><span class="lineno">  184</span>&#160;    <span class="comment">// gotoxy(0,10);</span></div>
+<div class="line"><a name="l00185"></a><span class="lineno">  185</span>&#160;    <span class="comment">// printf(&quot;load: ptr = %p, bank = %x&quot;, ptr, bank);</span></div>
+<div class="line"><a name="l00186"></a><span class="lineno">  186</span>&#160;    <span class="keywordflow">while</span> (!status) {</div>
+<div class="line"><a name="l00187"></a><span class="lineno">  187</span>&#160;        <span class="keywordflow">if</span>(ptr == 0xC000) {</div>
+<div class="line"><a name="l00188"></a><span class="lineno">  188</span>&#160;            bank++;</div>
+<div class="line"><a name="l00189"></a><span class="lineno">  189</span>&#160;            <span class="comment">// printf(&quot;, %x&quot;, (word)bank);</span></div>
+<div class="line"><a name="l00190"></a><span class="lineno">  190</span>&#160;            <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(bank); <span class="comment">// select the bank</span></div>
+<div class="line"><a name="l00191"></a><span class="lineno">  191</span>&#160;            ptr = (<span class="keywordtype">byte</span>*)0xA000;</div>
+<div class="line"><a name="l00192"></a><span class="lineno">  192</span>&#160;        }</div>
+<div class="line"><a name="l00193"></a><span class="lineno">  193</span>&#160;        *ptr = ch;</div>
+<div class="line"><a name="l00194"></a><span class="lineno">  194</span>&#160;        <span class="comment">// gotoxy(0,10);</span></div>
+<div class="line"><a name="l00195"></a><span class="lineno">  195</span>&#160;        <span class="comment">// printf(&quot;load: ptr = %p, bank = %x&quot;, ptr, bank);</span></div>
+<div class="line"><a name="l00196"></a><span class="lineno">  196</span>&#160;        ptr++;</div>
+<div class="line"><a name="l00197"></a><span class="lineno">  197</span>&#160;        ch = <a class="code" href="cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f">cbm_k_chrin</a>();</div>
+<div class="line"><a name="l00198"></a><span class="lineno">  198</span>&#160;        status = <a class="code" href="cbm_8h.html#a11ca4276b87f487149adbc3b2a63c51d">cbm_k_readst</a>();</div>
+<div class="line"><a name="l00199"></a><span class="lineno">  199</span>&#160;    }</div>
+<div class="line"><a name="l00200"></a><span class="lineno">  200</span>&#160;    status = <a class="code" href="cbm_8h.html#aa621e242f26ad10b109b7ff3c3e927ef">cbm_k_close</a>(channel);</div>
+<div class="line"><a name="l00201"></a><span class="lineno">  201</span>&#160;    <a class="code" href="cx16-kernal_8h.html#a9d30e58a70e7b00d74522d0a578126dd">cbm_k_clrchn</a>();</div>
+<div class="line"><a name="l00202"></a><span class="lineno">  202</span>&#160;    <span class="comment">// printf(&quot;\n&quot;);</span></div>
+<div class="line"><a name="l00203"></a><span class="lineno">  203</span>&#160; </div>
+<div class="line"><a name="l00204"></a><span class="lineno">  204</span>&#160;    <a class="code" href="cx16_8c.html#a24907d890886df0414c9076093100f0b">cx16_bram_bank_set</a>(bank_old);</div>
+<div class="line"><a name="l00205"></a><span class="lineno">  205</span>&#160;    <span class="keywordflow">if</span>(status==0xFF)</div>
+<div class="line"><a name="l00206"></a><span class="lineno">  206</span>&#160;        <span class="keywordflow">return</span> ptr;</div>
+<div class="line"><a name="l00207"></a><span class="lineno">  207</span>&#160;    <span class="keywordflow">else</span></div>
+<div class="line"><a name="l00208"></a><span class="lineno">  208</span>&#160;        <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a83f3359ac986d485598e0d970778ca57">cx16_ptr</a>)0x0000;</div>
+<div class="line"><a name="l00209"></a><span class="lineno">  209</span>&#160;}</div>
+<div class="ttc" id="acbm_8h_html_a11ca4276b87f487149adbc3b2a63c51d"><div class="ttname"><a href="cbm_8h.html#a11ca4276b87f487149adbc3b2a63c51d">cbm_k_readst</a></div><div class="ttdeci">unsigned char cbm_k_readst(void)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00367">cx16-kernal.c:367</a></div></div>
+<div class="ttc" id="acbm_8h_html_a145805fd273ebdd44041e327a7e0708e"><div class="ttname"><a href="cbm_8h.html#a145805fd273ebdd44041e327a7e0708e">cbm_k_setlfs</a></div><div class="ttdeci">void cbm_k_setlfs(unsigned char lfn, unsigned char dev, unsigned char sa)</div></div>
+<div class="ttc" id="acbm_8h_html_a449137036c297699f84131449badb846"><div class="ttname"><a href="cbm_8h.html#a449137036c297699f84131449badb846">cbm_k_open</a></div><div class="ttdeci">unsigned char cbm_k_open(void)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00132">cx16-kernal.c:132</a></div></div>
+<div class="ttc" id="acbm_8h_html_a6cfd19301121a64abcbbe79a3cef9fce"><div class="ttname"><a href="cbm_8h.html#a6cfd19301121a64abcbbe79a3cef9fce">cbm_k_setnam</a></div><div class="ttdeci">void cbm_k_setnam(const char *name)</div></div>
+<div class="ttc" id="acbm_8h_html_a8a639edfd94dcab6a10a102e3e9b271d"><div class="ttname"><a href="cbm_8h.html#a8a639edfd94dcab6a10a102e3e9b271d">cbm_k_chkin</a></div><div class="ttdeci">unsigned char cbm_k_chkin(unsigned char FN)</div></div>
+<div class="ttc" id="acbm_8h_html_aa621e242f26ad10b109b7ff3c3e927ef"><div class="ttname"><a href="cbm_8h.html#aa621e242f26ad10b109b7ff3c3e927ef">cbm_k_close</a></div><div class="ttdeci">void cbm_k_close(unsigned char lfn)</div></div>
+<div class="ttc" id="acx16-kernal_8h_html_a9d30e58a70e7b00d74522d0a578126dd"><div class="ttname"><a href="cx16-kernal_8h.html#a9d30e58a70e7b00d74522d0a578126dd">cbm_k_clrchn</a></div><div class="ttdeci">void cbm_k_clrchn()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00260">cx16-kernal.c:260</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_aad9a5b675614ab8582a64258c9c2068f"><div class="ttname"><a href="cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f">cbm_k_chrin</a></div><div class="ttdeci">char cbm_k_chrin()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00307">cx16-kernal.c:307</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_af1647e0038ba3f38426da1db251bdb9d_cgraph.png" border="0" usemap="#acx16_8c_af1647e0038ba3f38426da1db251bdb9d_cgraph" alt=""/></div>
 <map name="acx16_8c_af1647e0038ba3f38426da1db251bdb9d_cgraph" id="acx16_8c_af1647e0038ba3f38426da1db251bdb9d_cgraph">
-<area shape="rect" title="Load a file to banked ram located between address 0xA000&#45;0xC000 incrementing the banks." alt="" coords="5,208,164,235"/>
+<area shape="rect" title="Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks." alt="" coords="5,208,164,235"/>
 <area shape="rect" href="cbm_8h.html#a8a639edfd94dcab6a10a102e3e9b271d" title=" " alt="" coords="236,5,335,32"/>
 <area shape="rect" href="cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f" title=" " alt="" coords="237,56,333,83"/>
 <area shape="rect" href="cbm_8h.html#aa621e242f26ad10b109b7ff3c3e927ef" title=" " alt="" coords="236,107,335,133"/>
@@ -1054,6 +1284,27 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00370">370</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00370"></a><span class="lineno">  370</span>&#160;                                                                                                         {</div>
+<div class="line"><a name="l00371"></a><span class="lineno">  371</span>&#160; </div>
+<div class="line"><a name="l00372"></a><span class="lineno">  372</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">vera_vram_data0_bank_offset</a>(dbank_vram, doffset_vram, <a class="code" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">vera_inc_1</a>);</div>
+<div class="line"><a name="l00373"></a><span class="lineno">  373</span>&#160; </div>
+<div class="line"><a name="l00374"></a><span class="lineno">  374</span>&#160;    <span class="comment">// Transfer the data</span></div>
+<div class="line"><a name="l00375"></a><span class="lineno">  375</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i&lt;num; i++) {</div>
+<div class="line"><a name="l00376"></a><span class="lineno">  376</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = BYTE0(data);</div>
+<div class="line"><a name="l00377"></a><span class="lineno">  377</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = BYTE1(data);</div>
+<div class="line"><a name="l00378"></a><span class="lineno">  378</span>&#160;    }</div>
+<div class="line"><a name="l00379"></a><span class="lineno">  379</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="cx16_8c_a9537f4a1e779b03b48443f291b21a6e5_cgraph.png" border="0" usemap="#acx16_8c_a9537f4a1e779b03b48443f291b21a6e5_cgraph" alt=""/></div>
+<map name="acx16_8c_a9537f4a1e779b03b48443f291b21a6e5_cgraph" id="acx16_8c_a9537f4a1e779b03b48443f291b21a6e5_cgraph">
+<area shape="rect" title="Set block of memory in vram to a value. &#160;&#160;Sets num bytes to the destination vram bank/offset to the s..." alt="" coords="5,13,115,39"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="163,5,316,47"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1090,6 +1341,12 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00139">139</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;                                                       {</div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a4d1a2bd4aa36b6d672cab622992eb8a6">cx16_size_packed</a>)size &gt;&gt; 3;</div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_a4d1a2bd4aa36b6d672cab622992eb8a6"><div class="ttname"><a href="cx16_8h.html#a4d1a2bd4aa36b6d672cab622992eb8a6">cx16_size_packed</a></div><div class="ttdeci">unsigned int cx16_size_packed</div><div class="ttdoc">Packed size information in 2 byte word, for bram and vram sizes.</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00094">cx16.h:94</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a377968dc96ca903214e4db5e26bcb5bb"></a>
@@ -1116,6 +1373,12 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00143">143</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;                                                                {</div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#ab21b110dad8107de526f062ab2d935c9">cx16_size</a>)size_packed &lt;&lt; 3;</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_ab21b110dad8107de526f062ab2d935c9"><div class="ttname"><a href="cx16_8h.html#ab21b110dad8107de526f062ab2d935c9">cx16_size</a></div><div class="ttdeci">unsigned long cx16_size</div><div class="ttdoc">Unpacked size information in a 4 byte dword, for bram and vram sizes.</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00095">cx16.h:95</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ac902874d357e29150c04011f014f3192"></a>
@@ -1169,6 +1432,12 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>cx16_vram_packed The packed vera ram address. </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00114">114</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;                                                                           {</div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a69853b4f5d9d0876b7335f608b69cd54">cx16_vram_packed</a>)bank &lt;&lt; 13 + (<a class="code" href="cx16_8h.html#a69853b4f5d9d0876b7335f608b69cd54">cx16_vram_packed</a>)(offset) &gt;&gt; 3;</div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_a69853b4f5d9d0876b7335f608b69cd54"><div class="ttname"><a href="cx16_8h.html#a69853b4f5d9d0876b7335f608b69cd54">cx16_vram_packed</a></div><div class="ttdeci">unsigned int cx16_vram_packed</div><div class="ttdoc">Packed pointer to a location in banked vera ram.</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00075">cx16.h:75</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="adafc2960cafd670f4d4d2a5693ef0fc3"></a>
@@ -1203,7 +1472,12 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>cx16_bank The 8 bit bank. </dd></dl>
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00124">124</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;                                                                        {</div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a34e6dc3495fb07bc92d534b8e6dfd948">cx16_bank</a>)BYTE1(vram_packed) &gt;&gt; 5;</div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_adafc2960cafd670f4d4d2a5693ef0fc3_icgraph.png" border="0" usemap="#acx16_8c_adafc2960cafd670f4d4d2a5693ef0fc3_icgraph" alt=""/></div>
@@ -1248,7 +1522,13 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>cx16_offset The 16 bit offset, pointing to a location in vera ram between 0x0000 and 0xFFFF in a bank. </dd></dl>
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00134">134</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;                                                                          {</div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    <span class="keywordflow">return</span> (<a class="code" href="cx16_8h.html#a065d3fbe3bfd482312b89678371ac29f">cx16_offset</a>)vram_packed &lt;&lt; 3;</div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_a065d3fbe3bfd482312b89678371ac29f"><div class="ttname"><a href="cx16_8h.html#a065d3fbe3bfd482312b89678371ac29f">cx16_offset</a></div><div class="ttdeci">unsigned int cx16_offset</div><div class="ttdoc">A pointer location in vera ram, excluding any bank information!</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00079">cx16.h:79</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16_8c_ae7775332be17fc18c96e8f35a2410802_icgraph.png" border="0" usemap="#acx16_8c_ae7775332be17fc18c96e8f35a2410802_icgraph" alt=""/></div>
@@ -1289,6 +1569,24 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00232">232</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00232"></a><span class="lineno">  232</span>&#160;                                    {</div>
+<div class="line"><a name="l00233"></a><span class="lineno">  233</span>&#160;    <span class="comment">// Select DATA0</span></div>
+<div class="line"><a name="l00234"></a><span class="lineno">  234</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a> &amp;= ~<a class="code" href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a>;</div>
+<div class="line"><a name="l00235"></a><span class="lineno">  235</span>&#160;    <span class="comment">// Set address</span></div>
+<div class="line"><a name="l00236"></a><span class="lineno">  236</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a> = &lt;vaddr;</div>
+<div class="line"><a name="l00237"></a><span class="lineno">  237</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a> = &gt;vaddr;</div>
+<div class="line"><a name="l00238"></a><span class="lineno">  238</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a> = <a class="code" href="cx16-vera_8h.html#a3042903765058d1842413e1eb233985c">VERA_INC_0</a> | vbank;</div>
+<div class="line"><a name="l00239"></a><span class="lineno">  239</span>&#160;    <span class="comment">// Get data</span></div>
+<div class="line"><a name="l00240"></a><span class="lineno">  240</span>&#160;    <span class="keywordflow">return</span> *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a>;</div>
+<div class="line"><a name="l00241"></a><span class="lineno">  241</span>&#160;}</div>
+<div class="ttc" id="acx16-vera_8h_html_a3042903765058d1842413e1eb233985c"><div class="ttname"><a href="cx16-vera_8h.html#a3042903765058d1842413e1eb233985c">VERA_INC_0</a></div><div class="ttdeci">byte const VERA_INC_0</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00045">cx16-vera.h:45</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a450f0f53291d9a8037254f424fdf6085"><div class="ttname"><a href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a></div><div class="ttdeci">byte *const VERA_ADDRX_L</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00036">cx16-vera.h:36</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a4a0a9956ce8ca1b39621d43d6f0a9cab"><div class="ttname"><a href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a></div><div class="ttdeci">byte *const VERA_ADDRX_H</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00044">cx16-vera.h:44</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a8b9454b8a212695dd9000834caacdc83"><div class="ttname"><a href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a></div><div class="ttdeci">byte *const VERA_ADDRX_M</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00038">cx16-vera.h:38</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a9e321ba152a59e39ad3d2c394257a031"><div class="ttname"><a href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a></div><div class="ttdeci">byte *const VERA_CTRL</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00085">cx16-vera.h:85</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_aa7b2803b2fc2ce3097bd1f1316b4907e"><div class="ttname"><a href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a></div><div class="ttdeci">byte const VERA_ADDRSEL</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00087">cx16-vera.h:87</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ab422a99274aae84876bb121c7b7345b7"></a>
@@ -1323,16 +1621,24 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16_8c_source.html#l00216">216</a> of file <a class="el" href="cx16_8c_source.html">cx16.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00216"></a><span class="lineno">  216</span>&#160;                                               {</div>
+<div class="line"><a name="l00217"></a><span class="lineno">  217</span>&#160;    <span class="comment">// Select DATA0</span></div>
+<div class="line"><a name="l00218"></a><span class="lineno">  218</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a> &amp;= ~<a class="code" href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a>;</div>
+<div class="line"><a name="l00219"></a><span class="lineno">  219</span>&#160;    <span class="comment">// Set address</span></div>
+<div class="line"><a name="l00220"></a><span class="lineno">  220</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a> = &lt;vaddr;</div>
+<div class="line"><a name="l00221"></a><span class="lineno">  221</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a> = &gt;vaddr;</div>
+<div class="line"><a name="l00222"></a><span class="lineno">  222</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a> = <a class="code" href="cx16-vera_8h.html#a3042903765058d1842413e1eb233985c">VERA_INC_0</a> | vbank;</div>
+<div class="line"><a name="l00223"></a><span class="lineno">  223</span>&#160;    <span class="comment">// Set data</span></div>
+<div class="line"><a name="l00224"></a><span class="lineno">  224</span>&#160;    *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = data;</div>
+<div class="line"><a name="l00225"></a><span class="lineno">  225</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li><li class="navelem"><a class="el" href="cx16_8c.html">cx16.c</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

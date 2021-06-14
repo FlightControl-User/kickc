@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('ricoh__2a03_8h_source.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('ricoh__2a03_8h_source.html',''); initR
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="headertitle">
 <div class="title">ricoh_2a03.h</div>  </div>
@@ -208,40 +192,36 @@ $(document).ready(function(){initNavTree('ricoh__2a03_8h_source.html',''); initR
 <div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160; </div>
 <div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160; </div>
 <div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160; </div>
-<div class="ttc" id="aricoh__2a03_8h_html_a1b0c64414d3860ce4749f3c4628356d6"><div class="ttname"><a href="ricoh__2a03_8h.html#a1b0c64414d3860ce4749f3c4628356d6">FR_COUNTER</a></div><div class="ttdeci">char *const FR_COUNTER</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:119</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html">RICOH_2A03</a></div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:11</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a0dca445ce057bb906852055c95006743"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a0dca445ce057bb906852055c95006743">RICOH_2A03::JOY1</a></div><div class="ttdeci">char JOY1</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:100</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a0ece6773dc2ce252b8f9dfff8ab6eb02"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a0ece6773dc2ce252b8f9dfff8ab6eb02">RICOH_2A03::SND_CHN</a></div><div class="ttdeci">char SND_CHN</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:89</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a119c9732be1aa1ba4f941e02e028a5b6"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a119c9732be1aa1ba4f941e02e028a5b6">RICOH_2A03::UNUSED1</a></div><div class="ttdeci">char UNUSED1</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:36</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a12f48901a537ea7ae1e05a786c52e1d4"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a12f48901a537ea7ae1e05a786c52e1d4">RICOH_2A03::NOISE_LO</a></div><div class="ttdeci">char NOISE_LO</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:48</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a1f99900ea3ca3ee8db80e92da9122fa4"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a1f99900ea3ca3ee8db80e92da9122fa4">RICOH_2A03::SQ1_HI</a></div><div class="ttdeci">char SQ1_HI</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:22</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a35c8a87289dfb7033301ad5e67849098"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a35c8a87289dfb7033301ad5e67849098">RICOH_2A03::SQ2_LO</a></div><div class="ttdeci">char SQ2_LO</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:28</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a391ff2ed30df455c77704679837474d1"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a391ff2ed30df455c77704679837474d1">RICOH_2A03::SQ2_SWEEP</a></div><div class="ttdeci">char SQ2_SWEEP</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:26</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a3d5beaab24ed26af1f12b560b88cec88"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a3d5beaab24ed26af1f12b560b88cec88">RICOH_2A03::TRI_LINEAR</a></div><div class="ttdeci">char TRI_LINEAR</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:34</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a4906a67cd990d666284a62fcb1cf7640"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a4906a67cd990d666284a62fcb1cf7640">RICOH_2A03::SQ1_SWEEP</a></div><div class="ttdeci">char SQ1_SWEEP</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:18</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a609f8381efe9ab824005a6cae61a7d0b"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a609f8381efe9ab824005a6cae61a7d0b">RICOH_2A03::DMC_RAW</a></div><div class="ttdeci">char DMC_RAW</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:70</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a6c2109634e25c0c972899203e3de9c35"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a6c2109634e25c0c972899203e3de9c35">RICOH_2A03::TRI_LO</a></div><div class="ttdeci">char TRI_LO</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:38</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a84523bd8a6cf830a1def6b8eb7fb1b1d"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a84523bd8a6cf830a1def6b8eb7fb1b1d">RICOH_2A03::OAMDMA</a></div><div class="ttdeci">char OAMDMA</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:77</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a87368d37fb3f2b00a7162a0058222d4f"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a87368d37fb3f2b00a7162a0058222d4f">RICOH_2A03::SQ2_VOL</a></div><div class="ttdeci">char SQ2_VOL</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:24</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a8bf5901397e5d092b888929b9df5b8e5"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a8bf5901397e5d092b888929b9df5b8e5">RICOH_2A03::SQ2_HI</a></div><div class="ttdeci">char SQ2_HI</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:30</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a8cc3eecf71298f4e58f5024d59e30170"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a8cc3eecf71298f4e58f5024d59e30170">RICOH_2A03::SQ1_LO</a></div><div class="ttdeci">char SQ1_LO</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:20</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a928eb96929da1b868f1995af4d879c11"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a928eb96929da1b868f1995af4d879c11">RICOH_2A03::NOISE_HI</a></div><div class="ttdeci">char NOISE_HI</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:50</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a983b9a085ff31d964a5f04d4de4452c7"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a983b9a085ff31d964a5f04d4de4452c7">RICOH_2A03::SQ1_VOL</a></div><div class="ttdeci">char SQ1_VOL</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:16</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_aa60bc62cd9629534b993f371553184da"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#aa60bc62cd9629534b993f371553184da">RICOH_2A03::DMC_LEN</a></div><div class="ttdeci">char DMC_LEN</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:74</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_aa69ca610e4ce716ff566fadbdef05355"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#aa69ca610e4ce716ff566fadbdef05355">RICOH_2A03::JOY2</a></div><div class="ttdeci">char JOY2</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:105</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_ab8a6b315bf2996394fe2100b1b2eed52"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#ab8a6b315bf2996394fe2100b1b2eed52">RICOH_2A03::DMC_START</a></div><div class="ttdeci">char DMC_START</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:72</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_aeddc912f2c88e32e7fff0ef9102668df"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#aeddc912f2c88e32e7fff0ef9102668df">RICOH_2A03::UNUSED2</a></div><div class="ttdeci">char UNUSED2</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:46</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_af51113cf2d1658f24d2312be9742e405"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#af51113cf2d1658f24d2312be9742e405">RICOH_2A03::TRI_HI</a></div><div class="ttdeci">char TRI_HI</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:40</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_afda735a8216ebbbd3efc0661d2730fa6"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#afda735a8216ebbbd3efc0661d2730fa6">RICOH_2A03::DMC_FREQ</a></div><div class="ttdeci">char DMC_FREQ</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:68</div></div>
-<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_affbe3b00339246a9b5374307378fcb7a"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#affbe3b00339246a9b5374307378fcb7a">RICOH_2A03::NOISE_VOL</a></div><div class="ttdeci">char NOISE_VOL</div><div class="ttdef"><b>Definition:</b> ricoh_2a03.h:44</div></div>
+<div class="ttc" id="aricoh__2a03_8h_html_a1b0c64414d3860ce4749f3c4628356d6"><div class="ttname"><a href="ricoh__2a03_8h.html#a1b0c64414d3860ce4749f3c4628356d6">FR_COUNTER</a></div><div class="ttdeci">char *const FR_COUNTER</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00119">ricoh_2a03.h:119</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html">RICOH_2A03</a></div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00011">ricoh_2a03.h:11</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a0dca445ce057bb906852055c95006743"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a0dca445ce057bb906852055c95006743">RICOH_2A03::JOY1</a></div><div class="ttdeci">char JOY1</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00100">ricoh_2a03.h:100</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a0ece6773dc2ce252b8f9dfff8ab6eb02"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a0ece6773dc2ce252b8f9dfff8ab6eb02">RICOH_2A03::SND_CHN</a></div><div class="ttdeci">char SND_CHN</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00089">ricoh_2a03.h:89</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a119c9732be1aa1ba4f941e02e028a5b6"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a119c9732be1aa1ba4f941e02e028a5b6">RICOH_2A03::UNUSED1</a></div><div class="ttdeci">char UNUSED1</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00036">ricoh_2a03.h:36</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a12f48901a537ea7ae1e05a786c52e1d4"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a12f48901a537ea7ae1e05a786c52e1d4">RICOH_2A03::NOISE_LO</a></div><div class="ttdeci">char NOISE_LO</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00048">ricoh_2a03.h:48</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a1f99900ea3ca3ee8db80e92da9122fa4"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a1f99900ea3ca3ee8db80e92da9122fa4">RICOH_2A03::SQ1_HI</a></div><div class="ttdeci">char SQ1_HI</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00022">ricoh_2a03.h:22</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a35c8a87289dfb7033301ad5e67849098"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a35c8a87289dfb7033301ad5e67849098">RICOH_2A03::SQ2_LO</a></div><div class="ttdeci">char SQ2_LO</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00028">ricoh_2a03.h:28</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a391ff2ed30df455c77704679837474d1"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a391ff2ed30df455c77704679837474d1">RICOH_2A03::SQ2_SWEEP</a></div><div class="ttdeci">char SQ2_SWEEP</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00026">ricoh_2a03.h:26</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a3d5beaab24ed26af1f12b560b88cec88"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a3d5beaab24ed26af1f12b560b88cec88">RICOH_2A03::TRI_LINEAR</a></div><div class="ttdeci">char TRI_LINEAR</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00034">ricoh_2a03.h:34</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a4906a67cd990d666284a62fcb1cf7640"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a4906a67cd990d666284a62fcb1cf7640">RICOH_2A03::SQ1_SWEEP</a></div><div class="ttdeci">char SQ1_SWEEP</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00018">ricoh_2a03.h:18</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a609f8381efe9ab824005a6cae61a7d0b"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a609f8381efe9ab824005a6cae61a7d0b">RICOH_2A03::DMC_RAW</a></div><div class="ttdeci">char DMC_RAW</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00070">ricoh_2a03.h:70</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a6c2109634e25c0c972899203e3de9c35"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a6c2109634e25c0c972899203e3de9c35">RICOH_2A03::TRI_LO</a></div><div class="ttdeci">char TRI_LO</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00038">ricoh_2a03.h:38</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a84523bd8a6cf830a1def6b8eb7fb1b1d"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a84523bd8a6cf830a1def6b8eb7fb1b1d">RICOH_2A03::OAMDMA</a></div><div class="ttdeci">char OAMDMA</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00077">ricoh_2a03.h:77</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a87368d37fb3f2b00a7162a0058222d4f"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a87368d37fb3f2b00a7162a0058222d4f">RICOH_2A03::SQ2_VOL</a></div><div class="ttdeci">char SQ2_VOL</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00024">ricoh_2a03.h:24</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a8bf5901397e5d092b888929b9df5b8e5"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a8bf5901397e5d092b888929b9df5b8e5">RICOH_2A03::SQ2_HI</a></div><div class="ttdeci">char SQ2_HI</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00030">ricoh_2a03.h:30</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a8cc3eecf71298f4e58f5024d59e30170"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a8cc3eecf71298f4e58f5024d59e30170">RICOH_2A03::SQ1_LO</a></div><div class="ttdeci">char SQ1_LO</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00020">ricoh_2a03.h:20</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a928eb96929da1b868f1995af4d879c11"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a928eb96929da1b868f1995af4d879c11">RICOH_2A03::NOISE_HI</a></div><div class="ttdeci">char NOISE_HI</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00050">ricoh_2a03.h:50</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_a983b9a085ff31d964a5f04d4de4452c7"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#a983b9a085ff31d964a5f04d4de4452c7">RICOH_2A03::SQ1_VOL</a></div><div class="ttdeci">char SQ1_VOL</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00016">ricoh_2a03.h:16</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_aa60bc62cd9629534b993f371553184da"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#aa60bc62cd9629534b993f371553184da">RICOH_2A03::DMC_LEN</a></div><div class="ttdeci">char DMC_LEN</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00074">ricoh_2a03.h:74</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_aa69ca610e4ce716ff566fadbdef05355"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#aa69ca610e4ce716ff566fadbdef05355">RICOH_2A03::JOY2</a></div><div class="ttdeci">char JOY2</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00105">ricoh_2a03.h:105</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_ab8a6b315bf2996394fe2100b1b2eed52"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#ab8a6b315bf2996394fe2100b1b2eed52">RICOH_2A03::DMC_START</a></div><div class="ttdeci">char DMC_START</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00072">ricoh_2a03.h:72</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_aeddc912f2c88e32e7fff0ef9102668df"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#aeddc912f2c88e32e7fff0ef9102668df">RICOH_2A03::UNUSED2</a></div><div class="ttdeci">char UNUSED2</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00046">ricoh_2a03.h:46</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_af51113cf2d1658f24d2312be9742e405"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#af51113cf2d1658f24d2312be9742e405">RICOH_2A03::TRI_HI</a></div><div class="ttdeci">char TRI_HI</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00040">ricoh_2a03.h:40</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_afda735a8216ebbbd3efc0661d2730fa6"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#afda735a8216ebbbd3efc0661d2730fa6">RICOH_2A03::DMC_FREQ</a></div><div class="ttdeci">char DMC_FREQ</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00068">ricoh_2a03.h:68</a></div></div>
+<div class="ttc" id="astruct_r_i_c_o_h__2_a03_html_affbe3b00339246a9b5374307378fcb7a"><div class="ttname"><a href="struct_r_i_c_o_h__2_a03.html#affbe3b00339246a9b5374307378fcb7a">RICOH_2A03::NOISE_VOL</a></div><div class="ttdeci">char NOISE_VOL</div><div class="ttdef"><b>Definition:</b> <a href="ricoh__2a03_8h_source.html#l00044">ricoh_2a03.h:44</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="ricoh__2a03_8h.html">ricoh_2a03.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

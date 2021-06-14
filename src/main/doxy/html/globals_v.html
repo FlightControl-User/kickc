@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -50,22 +46,6 @@ $(function() {
 /* @license-end */</script>
 <div id="main-nav"></div>
 </div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -117,6 +97,9 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_AUDIO_RATE
 : <a class="el" href="cx16-vera_8h.html#a83121ae4517f331aaa09844b7c1a953e">cx16-vera.h</a>
 </li>
+<li>vera_bank
+: <a class="el" href="cx16-veralib_8h.html#a53c7500c5ff7fcc80f2ba95eb8878501">cx16-veralib.h</a>
+</li>
 <li>vera_cpy_bank_vram()
 : <a class="el" href="cx16-veralib_8c.html#aa91ba297964748d08bda1eb52d411476">cx16-veralib.c</a>
 </li>
@@ -162,6 +145,54 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 </li>
 <li>VERA_DCSEL
 : <a class="el" href="cx16-vera_8h.html#abaa1d66a7242c0fcc15bf8671f0fd9fd">cx16-vera.h</a>
+</li>
+<li>vera_dec_0
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8ad84d0909bff83101d1535df38afd1231">cx16-veralib.h</a>
+</li>
+<li>vera_dec_1
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8ad4dfe0cc6829b9fafc8d85627360efcb">cx16-veralib.h</a>
+</li>
+<li>vera_dec_128
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8ae5d7810aba6279debf10ef8792dddc05">cx16-veralib.h</a>
+</li>
+<li>vera_dec_16
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8ab6710bd74eacda1de795717003132ec6">cx16-veralib.h</a>
+</li>
+<li>vera_dec_160
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8add93597317fd1683aa9de298a3a25476">cx16-veralib.h</a>
+</li>
+<li>vera_dec_2
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8af188f0ce43ed8bcb925248327b958421">cx16-veralib.h</a>
+</li>
+<li>vera_dec_256
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8aa9786c20d424b0da7a201a482425c7f7">cx16-veralib.h</a>
+</li>
+<li>vera_dec_32
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a06ae9e6d6e9caab7ca48bd32e42d0ab2">cx16-veralib.h</a>
+</li>
+<li>vera_dec_320
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a111bdf55c0344316637255fc8ca5f07f">cx16-veralib.h</a>
+</li>
+<li>vera_dec_4
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a6d31f16d6efb5ef80b78f29f2fc186b1">cx16-veralib.h</a>
+</li>
+<li>vera_dec_40
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8aabb686cec4a17ef3753b1a5e66f7cdb1">cx16-veralib.h</a>
+</li>
+<li>vera_dec_512
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a9753ef29e5a8bd7c8929ee06479c0aae">cx16-veralib.h</a>
+</li>
+<li>vera_dec_64
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8aa116c231726691c9256b10a59d79f9af">cx16-veralib.h</a>
+</li>
+<li>vera_dec_640
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a0e8c9822f5e542aac0a5fceb585fad3b">cx16-veralib.h</a>
+</li>
+<li>vera_dec_8
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a1dfc9b830da235d814ea6f7fa1ecdd9c">cx16-veralib.h</a>
+</li>
+<li>vera_dec_80
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8af185289b222475853b86bd1de0c91cff">cx16-veralib.h</a>
 </li>
 <li>VERA_DECR_0
 : <a class="el" href="cx16-vera_8h.html#a533dd10b83e828be114bdbd890903cf8">cx16-vera.h</a>
@@ -311,17 +342,35 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_INC_0
 : <a class="el" href="cx16-vera_8h.html#a3042903765058d1842413e1eb233985c">cx16-vera.h</a>
 </li>
+<li>vera_inc_0
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a647e56a036e782997c44dbf316330147">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_1
 : <a class="el" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">cx16-vera.h</a>
+</li>
+<li>vera_inc_1
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8afce7d677cfff9e7fd9bd5be6a4cbc46e">cx16-veralib.h</a>
 </li>
 <li>VERA_INC_128
 : <a class="el" href="cx16-vera_8h.html#ae184b0f4c178dbf468e1b6088ddfc0a0">cx16-vera.h</a>
 </li>
+<li>vera_inc_128
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8acf2c5e779af69d0fe1b927e6717d1be9">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_16
 : <a class="el" href="cx16-vera_8h.html#ac7279aca111c32d82c6c51c9cc59dbbb">cx16-vera.h</a>
 </li>
+<li>vera_inc_16
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8ab17ea7a797f678b954a594c719fa8168">cx16-veralib.h</a>
+</li>
+<li>vera_inc_160
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a44a3b1a36f63ab68987765f001e5f1b4">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_160
 : <a class="el" href="cx16-vera_8h.html#a16d8b648c1bda45d16d8f7e61aa9265a">cx16-vera.h</a>
+</li>
+<li>vera_inc_2
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8ab7524235d6a11e9b6e70ffe563ad9b41">cx16-veralib.h</a>
 </li>
 <li>VERA_INC_2
 : <a class="el" href="cx16-vera_8h.html#ab9530151bba28a08d47931e5f9a52d21">cx16-vera.h</a>
@@ -329,14 +378,29 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_INC_256
 : <a class="el" href="cx16-vera_8h.html#a60770282f0226e1f9da9e2c9068f8920">cx16-vera.h</a>
 </li>
+<li>vera_inc_256
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a6497b6253ee1af3ee4872007ea56241f">cx16-veralib.h</a>
+</li>
+<li>vera_inc_32
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a0b14b9b57c01f5e85c9904893a77060b">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_32
 : <a class="el" href="cx16-vera_8h.html#a4918216a662de474444ed66070d268b5">cx16-vera.h</a>
+</li>
+<li>vera_inc_320
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8aff6ab5f9bfb6369f15fd26dd8e9c3ed5">cx16-veralib.h</a>
 </li>
 <li>VERA_INC_320
 : <a class="el" href="cx16-vera_8h.html#a63bfa5b934f084c15c3865799e127f1c">cx16-vera.h</a>
 </li>
+<li>vera_inc_4
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a184dfac42e53cf0a9a6cd6c9831dc287">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_4
 : <a class="el" href="cx16-vera_8h.html#a9236deedf2e2d3eb026edcba2cd51808">cx16-vera.h</a>
+</li>
+<li>vera_inc_40
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8aa4900ae3dde9a0c6bbc34f3866269a0c">cx16-veralib.h</a>
 </li>
 <li>VERA_INC_40
 : <a class="el" href="cx16-vera_8h.html#a55b120166416d341e2e57277ec7e469d">cx16-vera.h</a>
@@ -344,17 +408,35 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_INC_512
 : <a class="el" href="cx16-vera_8h.html#a8b98293b8aa6d007a9f2ec883dca8fa0">cx16-vera.h</a>
 </li>
+<li>vera_inc_512
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a1392f4686b68cb70cf2989285017a3ff">cx16-veralib.h</a>
+</li>
+<li>vera_inc_64
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8adf4bf0ff32c5ff9f506fa43a3a93ab26">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_64
 : <a class="el" href="cx16-vera_8h.html#ab46d065e8b28eb2fbf2633cb13f08812">cx16-vera.h</a>
 </li>
 <li>VERA_INC_640
 : <a class="el" href="cx16-vera_8h.html#a6dc5e4f71c13a22a6ca776fcb06e4871">cx16-vera.h</a>
 </li>
+<li>vera_inc_640
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8a93680a9e1a340d4609f4299537593f0c">cx16-veralib.h</a>
+</li>
+<li>vera_inc_8
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8adaf25330cec7434d40e373650768f00f">cx16-veralib.h</a>
+</li>
 <li>VERA_INC_8
 : <a class="el" href="cx16-vera_8h.html#a1c1f5f3e49a0bd5ca8ef63cb1972eca3">cx16-vera.h</a>
 </li>
 <li>VERA_INC_80
 : <a class="el" href="cx16-vera_8h.html#a5ac33db4e33755cc2b5d4c7bcd47a51b">cx16-vera.h</a>
+</li>
+<li>vera_inc_80
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8aed081f7d1f54c21b1d5cfedaa7f05c2c">cx16-veralib.h</a>
+</li>
+<li>vera_inc_dec
+: <a class="el" href="cx16-veralib_8h.html#af9909f7834c5f3108cd393596963dbd8">cx16-veralib.h</a>
 </li>
 <li>VERA_IRQLINE_L
 : <a class="el" href="cx16-vera_8h.html#a9b12efaccf4b5052572024473a8d29b6">cx16-vera.h</a>
@@ -713,6 +795,9 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>vera_mapbase_offset
 : <a class="el" href="cx16-veralib_8c.html#aebaa5928f6e880d5e2026c5a36c48c3d">cx16-veralib.c</a>
 </li>
+<li>vera_offset
+: <a class="el" href="cx16-veralib_8h.html#ad807d5b083ea5b7fb968fcb3a13157a3">cx16-veralib.h</a>
+</li>
 <li>VERA_OUTPUT_DISABLE
 : <a class="el" href="cx16-vera_8h.html#ab714bf8ac5a0564e48cc92745df8a9f3">cx16-vera.h</a>
 </li>
@@ -753,19 +838,19 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_SPRCOL
 : <a class="el" href="cx16-vera_8h.html#acc5482f8cd693511f6897e4f324f28b6">cx16-vera.h</a>
 </li>
-<li>VERA_SPRITE_4BPP
-: <a class="el" href="cx16-vera_8h.html#ad7ece453eba369c3a4b370253f4dbd7c">cx16-vera.h</a>
-</li>
 <li>vera_sprite_4bpp()
 : <a class="el" href="cx16-veralib_8h.html#a2da8f06b2945a52191b555e6c723d129">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#a2da8f06b2945a52191b555e6c723d129">cx16-veralib.c</a>
 </li>
-<li>VERA_SPRITE_8BPP
-: <a class="el" href="cx16-vera_8h.html#ae8550f50ad6ddf3d9ab77bd14db192b9">cx16-vera.h</a>
+<li>VERA_SPRITE_4BPP
+: <a class="el" href="cx16-vera_8h.html#ad7ece453eba369c3a4b370253f4dbd7c">cx16-vera.h</a>
 </li>
 <li>vera_sprite_8bpp()
 : <a class="el" href="cx16-veralib_8h.html#a2ed02c6ce5cc98ddf6c881c50028e1f4">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#a2ed02c6ce5cc98ddf6c881c50028e1f4">cx16-veralib.c</a>
+</li>
+<li>VERA_SPRITE_8BPP
+: <a class="el" href="cx16-vera_8h.html#ae8550f50ad6ddf3d9ab77bd14db192b9">cx16-vera.h</a>
 </li>
 <li>vera_sprite_address()
 : <a class="el" href="cx16-veralib_8h.html#a0e9972914dfc0d8a5882221dce44ba9d">cx16-veralib.h</a>
@@ -790,12 +875,12 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 : <a class="el" href="cx16-veralib_8h.html#aea2add5c4d30e5ffe89a83bb89c8baf1">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#aea2add5c4d30e5ffe89a83bb89c8baf1">cx16-veralib.c</a>
 </li>
-<li>VERA_SPRITE_COLLISION_MASK
-: <a class="el" href="cx16-vera_8h.html#a23606dd5d18b59508da6644edeced7b3">cx16-vera.h</a>
-</li>
 <li>vera_sprite_collision_mask()
 : <a class="el" href="cx16-veralib_8h.html#af72beb9b51cf38119935d5e50eb581ff">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#af72beb9b51cf38119935d5e50eb581ff">cx16-veralib.c</a>
+</li>
+<li>VERA_SPRITE_COLLISION_MASK
+: <a class="el" href="cx16-vera_8h.html#a23606dd5d18b59508da6644edeced7b3">cx16-vera.h</a>
 </li>
 <li>vera_sprite_disable()
 : <a class="el" href="cx16-veralib_8h.html#aece6237f61792fd72739a9759a648fb2">cx16-veralib.h</a>
@@ -888,12 +973,12 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 : <a class="el" href="cx16-veralib_8h.html#a2e0273c34d3426d6be5bf06b8e09f837">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#a2e0273c34d3426d6be5bf06b8e09f837">cx16-veralib.c</a>
 </li>
-<li>VERA_SPRITE_WIDTH_16
-: <a class="el" href="cx16-vera_8h.html#a3472e03b34a30ab878afda8d4e696446">cx16-vera.h</a>
-</li>
 <li>vera_sprite_width_16()
 : <a class="el" href="cx16-veralib_8h.html#a82967f81f929c3f35ef7378b0378512a">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#a82967f81f929c3f35ef7378b0378512a">cx16-veralib.c</a>
+</li>
+<li>VERA_SPRITE_WIDTH_16
+: <a class="el" href="cx16-vera_8h.html#a3472e03b34a30ab878afda8d4e696446">cx16-vera.h</a>
 </li>
 <li>vera_sprite_width_32()
 : <a class="el" href="cx16-veralib_8h.html#ae21841beda27c6de095dea7ab727255b">cx16-veralib.h</a>
@@ -927,12 +1012,12 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 : <a class="el" href="cx16-veralib_8h.html#ad84d57deb9efeb92a7f246af1cbcffe9">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#ad84d57deb9efeb92a7f246af1cbcffe9">cx16-veralib.c</a>
 </li>
+<li>VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0
+: <a class="el" href="cx16-vera_8h.html#abfabf1b6c011b2a9b72839f21c0a3280">cx16-vera.h</a>
+</li>
 <li>vera_sprite_zdepth_between_background_and_layer0()
 : <a class="el" href="cx16-veralib_8h.html#a9c3a480dd4756ddd233560bd25df6244">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#a9c3a480dd4756ddd233560bd25df6244">cx16-veralib.c</a>
-</li>
-<li>VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0
-: <a class="el" href="cx16-vera_8h.html#abfabf1b6c011b2a9b72839f21c0a3280">cx16-vera.h</a>
 </li>
 <li>vera_sprite_zdepth_between_layer0_and_layer1()
 : <a class="el" href="cx16-veralib_8h.html#a1d2d5fd9749b5945a232bbdb57713487">cx16-veralib.h</a>
@@ -944,12 +1029,12 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_SPRITE_ZDEPTH_DISABLED
 : <a class="el" href="cx16-vera_8h.html#a8540ef1f8a56626314cbcd2c271d9f0b">cx16-vera.h</a>
 </li>
-<li>VERA_SPRITE_ZDEPTH_IN_FRONT
-: <a class="el" href="cx16-vera_8h.html#a31a894b738ff0d8a3725f3e703964fab">cx16-vera.h</a>
-</li>
 <li>vera_sprite_zdepth_in_front()
 : <a class="el" href="cx16-veralib_8h.html#a76920c9886cfa4765f011655e72d1fc2">cx16-veralib.h</a>
 , <a class="el" href="cx16-veralib_8c.html#a76920c9886cfa4765f011655e72d1fc2">cx16-veralib.c</a>
+</li>
+<li>VERA_SPRITE_ZDEPTH_IN_FRONT
+: <a class="el" href="cx16-vera_8h.html#a31a894b738ff0d8a3725f3e703964fab">cx16-vera.h</a>
 </li>
 <li>VERA_SPRITE_ZDEPTH_MASK
 : <a class="el" href="cx16-vera_8h.html#a01ca8120d4def00ce4f9208b0da68565">cx16-vera.h</a>
@@ -1006,17 +1091,21 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 <li>VERA_TILEBASE_WIDTH_MASK
 : <a class="el" href="cx16-vera_8h.html#aa5d228ef5edb0ee46e3fc6d4fe2fc3f7">cx16-vera.h</a>
 </li>
-<li>vera_vram_address0()
-: <a class="el" href="cx16-veralib_8h.html#a6ec456b8d85ef4a7107a70340ba2dc01">cx16-veralib.h</a>
-, <a class="el" href="cx16-veralib_8c.html#a6ec456b8d85ef4a7107a70340ba2dc01">cx16-veralib.c</a>
+<li>vera_vram_data0_address()
+: <a class="el" href="cx16-veralib_8h.html#a86d4a5524eee5d68241683d2cc7a9a22">cx16-veralib.h</a>
+, <a class="el" href="cx16-veralib_8c.html#a86d4a5524eee5d68241683d2cc7a9a22">cx16-veralib.c</a>
 </li>
-<li>vera_vram_address1()
-: <a class="el" href="cx16-veralib_8h.html#a7a88ce1322bb034d77a1fe039b6cbdae">cx16-veralib.h</a>
-, <a class="el" href="cx16-veralib_8c.html#a7a88ce1322bb034d77a1fe039b6cbdae">cx16-veralib.c</a>
+<li>vera_vram_data0_bank_offset()
+: <a class="el" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4">cx16-veralib.h</a>
+, <a class="el" href="cx16-veralib_8c.html#a42fa4984cc1f3d6a2fa4a680d85565b3">cx16-veralib.c</a>
 </li>
-<li>vera_vram_bank_offset()
-: <a class="el" href="cx16-veralib_8h.html#a508fbcde2f743f1008e14c41e2605154">cx16-veralib.h</a>
-, <a class="el" href="cx16-veralib_8c.html#a508fbcde2f743f1008e14c41e2605154">cx16-veralib.c</a>
+<li>vera_vram_data1_address()
+: <a class="el" href="cx16-veralib_8h.html#afa44624ed74634a354b60dcc18ec25fe">cx16-veralib.h</a>
+, <a class="el" href="cx16-veralib_8c.html#afa44624ed74634a354b60dcc18ec25fe">cx16-veralib.c</a>
+</li>
+<li>vera_vram_data1_bank_offset()
+: <a class="el" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f">cx16-veralib.h</a>
+, <a class="el" href="cx16-veralib_8c.html#a78a3bade84e97dbe5d5fdd9c6f9ac1b8">cx16-veralib.c</a>
 </li>
 <li>VERA_VSYNC
 : <a class="el" href="cx16-vera_8h.html#a350950073708f87c92d920d455da6a6c">cx16-vera.h</a>
@@ -1181,12 +1270,9 @@ $(document).ready(function(){initNavTree('globals_v.html',''); initResizable(); 
 </li>
 </ul>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

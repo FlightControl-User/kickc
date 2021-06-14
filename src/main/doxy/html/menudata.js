@@ -159,7 +159,13 @@ var menudata={children:[
 {text:"h",url:"globals_type.html#index_h"},
 {text:"i",url:"globals_type.html#index_i"},
 {text:"s",url:"globals_type.html#index_s"},
-{text:"u",url:"globals_type.html#index_u"}]},
+{text:"u",url:"globals_type.html#index_u"},
+{text:"v",url:"globals_type.html#index_v"}]},
 {text:"Enumerations",url:"globals_enum.html"},
-{text:"Enumerator",url:"globals_eval.html"},
+{text:"Enumerator",url:"globals_eval.html",children:[
+{text:"b",url:"globals_eval.html#index_b"},
+{text:"d",url:"globals_eval.html#index_d"},
+{text:"h",url:"globals_eval.html#index_h"},
+{text:"o",url:"globals_eval.html#index_o"},
+{text:"v",url:"globals_eval.html#index_v"}]},
 {text:"Macros",url:"globals_defs.html"}]}]}]}

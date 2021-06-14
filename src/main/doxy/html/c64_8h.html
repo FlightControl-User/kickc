@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('c64_8h.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('c64_8h.html',''); initResizable(); });
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#typedef-members">Typedefs</a> &#124;
@@ -239,6 +223,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00057">57</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
@@ -265,6 +251,13 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8c_source.html#l00037">37</a> of file <a class="el" href="c64_8c_source.html">c64.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;                      {</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="c64_8h.html#aafad36ebaac2c460dc7e8184c96d8d82">SID</a>-&gt;<a class="code" href="struct_m_o_s6581___s_i_d.html#a1dd982a6ce8083c4ecd2abd0e6f15a4a">CH3_OSC</a>;</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;}</div>
+<div class="ttc" id="ac64_8h_html_aafad36ebaac2c460dc7e8184c96d8d82"><div class="ttname"><a href="c64_8h.html#aafad36ebaac2c460dc7e8184c96d8d82">SID</a></div><div class="ttdeci">struct MOS6581_SID *const SID</div><div class="ttdef"><b>Definition:</b> <a href="c64_8h_source.html#l00030">c64.h:30</a></div></div>
+<div class="ttc" id="astruct_m_o_s6581___s_i_d_html_a1dd982a6ce8083c4ecd2abd0e6f15a4a"><div class="ttname"><a href="struct_m_o_s6581___s_i_d.html#a1dd982a6ce8083c4ecd2abd0e6f15a4a">MOS6581_SID::CH3_OSC</a></div><div class="ttdeci">char CH3_OSC</div><div class="ttdef"><b>Definition:</b> <a href="mos6581_8h_source.html#l00047">mos6581.h:47</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a176fe4dfd7e5a318deaf29fef3191977"></a>
@@ -290,6 +283,15 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8c_source.html#l00030">30</a> of file <a class="el" href="c64_8c_source.html">c64.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;                           {</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;    <a class="code" href="c64_8h.html#aafad36ebaac2c460dc7e8184c96d8d82">SID</a>-&gt;<a class="code" href="struct_m_o_s6581___s_i_d.html#a0f5ddce4b2a212d29bc68dbc92cc10d9">CH3_FREQ</a> = 0xffff;</div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;    <a class="code" href="c64_8h.html#aafad36ebaac2c460dc7e8184c96d8d82">SID</a>-&gt;<a class="code" href="struct_m_o_s6581___s_i_d.html#ac3716f2a288315a3bf023353150c620a">CH3_CONTROL</a> = <a class="code" href="mos6581_8h.html#ac5a1b5d284518d29c5cceefc04f1703a">SID_CONTROL_NOISE</a>;</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;}</div>
+<div class="ttc" id="amos6581_8h_html_ac5a1b5d284518d29c5cceefc04f1703a"><div class="ttname"><a href="mos6581_8h.html#ac5a1b5d284518d29c5cceefc04f1703a">SID_CONTROL_NOISE</a></div><div class="ttdeci">const char SID_CONTROL_NOISE</div><div class="ttdef"><b>Definition:</b> <a href="mos6581_8h_source.html#l00078">mos6581.h:78</a></div></div>
+<div class="ttc" id="astruct_m_o_s6581___s_i_d_html_a0f5ddce4b2a212d29bc68dbc92cc10d9"><div class="ttname"><a href="struct_m_o_s6581___s_i_d.html#a0f5ddce4b2a212d29bc68dbc92cc10d9">MOS6581_SID::CH3_FREQ</a></div><div class="ttdeci">unsigned int CH3_FREQ</div><div class="ttdef"><b>Definition:</b> <a href="mos6581_8h_source.html#l00025">mos6581.h:25</a></div></div>
+<div class="ttc" id="astruct_m_o_s6581___s_i_d_html_ac3716f2a288315a3bf023353150c620a"><div class="ttname"><a href="struct_m_o_s6581___s_i_d.html#ac3716f2a288315a3bf023353150c620a">MOS6581_SID::CH3_CONTROL</a></div><div class="ttdeci">char CH3_CONTROL</div><div class="ttdef"><b>Definition:</b> <a href="mos6581_8h_source.html#l00029">mos6581.h:29</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="abe9b1ca0159d6469fefd7a2f99fada8b"></a>
@@ -326,6 +328,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8c_source.html#l00006">6</a> of file <a class="el" href="c64_8c_source.html">c64.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;                                              {</div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;    <span class="keywordflow">return</span> (&gt;((((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)screen&amp;$3fff)*4)))|(((&gt;((<span class="keywordtype">unsigned</span> int)gfx))/4)&amp;$f);</div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a85ad901bba066deaf64b214afd963b89"></a>
@@ -352,6 +359,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8c_source.html#l00012">12</a> of file <a class="el" href="c64_8c_source.html">c64.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;                               {</div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;    <span class="keywordflow">return</span> %00000011 ^ (&gt;((<span class="keywordtype">unsigned</span> int)gfx))/$40;</div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="af55380bd688099b7dac0aa58a2c54146"></a>
@@ -378,6 +390,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8c_source.html#l00019">19</a> of file <a class="el" href="c64_8c_source.html">c64.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;                                       {</div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    <span class="keywordflow">return</span> (<span class="keywordtype">char</span>)(((<span class="keywordtype">unsigned</span> int)sprite)/$40);</div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a3156011277faa9f92e61989fec40e867"></a>
@@ -403,7 +420,17 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="c64_8c_source.html#l00024">24</a> of file <a class="el" href="c64_8c_source.html">c64.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;                                         {</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;    <a class="code" href="c64_8h.html#a92a39837276d32a5fa2756dca693cfb5">CIA2</a>-&gt;<a class="code" href="struct_m_o_s6526___c_i_a.html#a94ec61753a4438779c30955f9a8117b9">PORT_A_DDR</a> = %00000011;</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;    <a class="code" href="c64_8h.html#a92a39837276d32a5fa2756dca693cfb5">CIA2</a>-&gt;<a class="code" href="struct_m_o_s6526___c_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">PORT_A</a> = <a class="code" href="c64_8c.html#a85ad901bba066deaf64b214afd963b89">toDd00</a>(gfx);</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;}</div>
+<div class="ttc" id="ac64_8c_html_a85ad901bba066deaf64b214afd963b89"><div class="ttname"><a href="c64_8c.html#a85ad901bba066deaf64b214afd963b89">toDd00</a></div><div class="ttdeci">char toDd00(char *gfx)</div><div class="ttdef"><b>Definition:</b> <a href="c64_8c_source.html#l00012">c64.c:12</a></div></div>
+<div class="ttc" id="ac64_8h_html_a92a39837276d32a5fa2756dca693cfb5"><div class="ttname"><a href="c64_8h.html#a92a39837276d32a5fa2756dca693cfb5">CIA2</a></div><div class="ttdeci">struct MOS6526_CIA *const CIA2</div><div class="ttdef"><b>Definition:</b> <a href="c64_8h_source.html#l00048">c64.h:48</a></div></div>
+<div class="ttc" id="astruct_m_o_s6526___c_i_a_html_a7fdc59efbdfd9b64f42426ef940cb18a"><div class="ttname"><a href="struct_m_o_s6526___c_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">MOS6526_CIA::PORT_A</a></div><div class="ttdeci">char PORT_A</div><div class="ttdef"><b>Definition:</b> <a href="mos6526_8h_source.html#l00005">mos6526.h:5</a></div></div>
+<div class="ttc" id="astruct_m_o_s6526___c_i_a_html_a94ec61753a4438779c30955f9a8117b9"><div class="ttname"><a href="struct_m_o_s6526___c_i_a.html#a94ec61753a4438779c30955f9a8117b9">MOS6526_CIA::PORT_A_DDR</a></div><div class="ttdeci">char PORT_A_DDR</div><div class="ttdef"><b>Definition:</b> <a href="mos6526_8h_source.html#l00009">mos6526.h:9</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="c64_8h_a3156011277faa9f92e61989fec40e867_cgraph.png" border="0" usemap="#ac64_8h_a3156011277faa9f92e61989fec40e867_cgraph" alt=""/></div>
@@ -428,6 +455,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00067">67</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="adaaf7d2c463592be5b005e0aa9e60b23"></a>
@@ -441,6 +470,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00073">73</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -456,6 +487,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00076">76</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a2263b0cad4f0292f7d3d6c7565b1e3e4"></a>
@@ -469,6 +502,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00028">28</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -484,6 +519,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00046">46</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="aefb21dd252ca647883f25485f5f8e247"></a>
@@ -497,6 +534,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00050">50</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -512,6 +551,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00048">48</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a03d7acd9f75716ee5666515ac10bc130"></a>
@@ -525,6 +566,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00054">54</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -540,6 +583,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00052">52</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a8a287e85af5b27833940051d07cc9207"></a>
@@ -553,6 +598,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00034">34</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -568,6 +615,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00036">36</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="aa122dbbb18530770bb572113ef0b0675"></a>
@@ -581,6 +630,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00070">70</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -596,6 +647,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00078">78</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a87e7c189e50fde60530df5a21a664f09"></a>
@@ -609,6 +662,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00043">43</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -624,6 +679,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00041">41</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a1182c0f2d6e1f1336991ca863b68638f"></a>
@@ -637,6 +694,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00039">39</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -652,6 +711,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00072">72</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a42e1ef9240fcb6d5378e1a0ed094fedc"></a>
@@ -665,6 +726,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00079">79</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -680,6 +743,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00064">64</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a91dac3f9333414b61fcae914519e7be7"></a>
@@ -693,6 +758,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00060">60</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -708,6 +775,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00062">62</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="ae343fb056be8816bb033aeeb54b18ac1"></a>
@@ -721,6 +790,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00081">81</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -736,6 +807,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00080">80</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="aed98f760dfa2478ed6b1946bd3bcf678"></a>
@@ -749,6 +822,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00082">82</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -764,6 +839,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00075">75</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a1b99e66d893f076e4b8ceaea0e637dd9"></a>
@@ -777,6 +854,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00077">77</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -792,6 +871,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00015">15</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="abafc15782f0319fdbf07822e78496acd"></a>
@@ -805,6 +886,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00025">25</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -820,6 +903,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00011">11</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a72f96ff7dd48528f459ea0e0a0823365"></a>
@@ -833,6 +918,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00013">13</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -848,6 +935,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00023">23</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="ac2722a2fe4e5f6cf5df3b82d1ed04c29"></a>
@@ -861,6 +950,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00017">17</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -876,6 +967,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00021">21</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a30d82fe2203e6c7002ee7ff78dfc60d0"></a>
@@ -889,6 +982,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00019">19</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -904,6 +999,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00071">71</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a6643ade0345f73c90e353d8c798de49f"></a>
@@ -917,6 +1014,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00069">69</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -932,6 +1031,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00030">30</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="a92011dcdca2d0622e3aa24356678018b"></a>
@@ -945,6 +1046,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00032">32</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
 
 </div>
 </div>
@@ -960,6 +1063,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00068">68</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 <a id="af5f2d3f6afbf98367275cb2fcb3898c0"></a>
@@ -974,16 +1079,14 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="c64_8h_source.html#l00074">74</a> of file <a class="el" href="c64_8h_source.html">c64.h</a>.</p>
+
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="c64_8h.html">c64.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('cbm_8h_source.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('cbm_8h_source.html',''); initResizable
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="headertitle">
 <div class="title">cbm.h</div>  </div>
@@ -151,14 +135,14 @@ $(document).ready(function(){initNavTree('cbm_8h_source.html',''); initResizable
 <div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="cbm_8h.html#ae7d0b496a22c0f9eae67d010480d98eb">   64</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="cbm_8h.html#ae7d0b496a22c0f9eae67d010480d98eb">cbm_k_untlk</a> (<span class="keywordtype">void</span>);</div>
 <div class="ttc" id="acbm_8h_html_a0a1bbb075a45499803910a9975f157c2"><div class="ttname"><a href="cbm_8h.html#a0a1bbb075a45499803910a9975f157c2">cbm_k_clall</a></div><div class="ttdeci">void cbm_k_clall(void)</div></div>
 <div class="ttc" id="acbm_8h_html_a11c331a22729cf41a7a913338b3add67"><div class="ttname"><a href="cbm_8h.html#a11c331a22729cf41a7a913338b3add67">cbm_k_save</a></div><div class="ttdeci">unsigned char cbm_k_save(char *start, char *end)</div></div>
-<div class="ttc" id="acbm_8h_html_a11ca4276b87f487149adbc3b2a63c51d"><div class="ttname"><a href="cbm_8h.html#a11ca4276b87f487149adbc3b2a63c51d">cbm_k_readst</a></div><div class="ttdeci">unsigned char cbm_k_readst(void)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:367</div></div>
+<div class="ttc" id="acbm_8h_html_a11ca4276b87f487149adbc3b2a63c51d"><div class="ttname"><a href="cbm_8h.html#a11ca4276b87f487149adbc3b2a63c51d">cbm_k_readst</a></div><div class="ttdeci">unsigned char cbm_k_readst(void)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00367">cx16-kernal.c:367</a></div></div>
 <div class="ttc" id="acbm_8h_html_a145805fd273ebdd44041e327a7e0708e"><div class="ttname"><a href="cbm_8h.html#a145805fd273ebdd44041e327a7e0708e">cbm_k_setlfs</a></div><div class="ttdeci">void cbm_k_setlfs(unsigned char lfn, unsigned char dev, unsigned char sa)</div></div>
 <div class="ttc" id="acbm_8h_html_a26632162f3a8e94f8009f178a20f8b90"><div class="ttname"><a href="cbm_8h.html#a26632162f3a8e94f8009f178a20f8b90">cbm_k_second</a></div><div class="ttdeci">void cbm_k_second(unsigned char addr)</div></div>
 <div class="ttc" id="acbm_8h_html_a27f5dfa71ca4a3101e476d1984469d21"><div class="ttname"><a href="cbm_8h.html#a27f5dfa71ca4a3101e476d1984469d21">cbm_k_acptr</a></div><div class="ttdeci">unsigned char cbm_k_acptr(void)</div></div>
 <div class="ttc" id="acbm_8h_html_a33cd8ba660764bff9f224f6fcb50f1a4"><div class="ttname"><a href="cbm_8h.html#a33cd8ba660764bff9f224f6fcb50f1a4">cbm_k_udtim</a></div><div class="ttdeci">void cbm_k_udtim(void)</div></div>
 <div class="ttc" id="acbm_8h_html_a38652d19a9bb122bb1c2174d231ce346"><div class="ttname"><a href="cbm_8h.html#a38652d19a9bb122bb1c2174d231ce346">cbm_k_iobase</a></div><div class="ttdeci">unsigned cbm_k_iobase(void)</div></div>
 <div class="ttc" id="acbm_8h_html_a440f090ed5f69f1f212df0ea4fab8b4f"><div class="ttname"><a href="cbm_8h.html#a440f090ed5f69f1f212df0ea4fab8b4f">cbm_k_unlsn</a></div><div class="ttdeci">void cbm_k_unlsn(void)</div></div>
-<div class="ttc" id="acbm_8h_html_a449137036c297699f84131449badb846"><div class="ttname"><a href="cbm_8h.html#a449137036c297699f84131449badb846">cbm_k_open</a></div><div class="ttdeci">unsigned char cbm_k_open(void)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:132</div></div>
+<div class="ttc" id="acbm_8h_html_a449137036c297699f84131449badb846"><div class="ttname"><a href="cbm_8h.html#a449137036c297699f84131449badb846">cbm_k_open</a></div><div class="ttdeci">unsigned char cbm_k_open(void)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00132">cx16-kernal.c:132</a></div></div>
 <div class="ttc" id="acbm_8h_html_a4541a63c5ae82b1f629eb4beea59728e"><div class="ttname"><a href="cbm_8h.html#a4541a63c5ae82b1f629eb4beea59728e">cbm_k_load</a></div><div class="ttdeci">char * cbm_k_load(unsigned char flag, char *addr)</div></div>
 <div class="ttc" id="acbm_8h_html_a5545fdad070627fc4824a829c1ff7386"><div class="ttname"><a href="cbm_8h.html#a5545fdad070627fc4824a829c1ff7386">cbm_k_scnkey</a></div><div class="ttdeci">void cbm_k_scnkey(void)</div></div>
 <div class="ttc" id="acbm_8h_html_a6cfd19301121a64abcbbe79a3cef9fce"><div class="ttname"><a href="cbm_8h.html#a6cfd19301121a64abcbbe79a3cef9fce">cbm_k_setnam</a></div><div class="ttdeci">void cbm_k_setnam(const char *name)</div></div>
@@ -174,13 +158,9 @@ $(document).ready(function(){initNavTree('cbm_8h_source.html',''); initResizable
 <div class="ttc" id="acbm_8h_html_ae7d0b496a22c0f9eae67d010480d98eb"><div class="ttname"><a href="cbm_8h.html#ae7d0b496a22c0f9eae67d010480d98eb">cbm_k_untlk</a></div><div class="ttdeci">void cbm_k_untlk(void)</div></div>
 <div class="ttc" id="acbm_8h_html_aebb7828360543f12bb29d6dbb84436c6"><div class="ttname"><a href="cbm_8h.html#aebb7828360543f12bb29d6dbb84436c6">cbm_k_clrch</a></div><div class="ttdeci">void cbm_k_clrch(void)</div></div>
 </div><!-- fragment --></div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="cbm_8h.html">cbm.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

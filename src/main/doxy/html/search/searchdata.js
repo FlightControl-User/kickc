@@ -5,9 +5,9 @@ var indexSectionsWithContent =
   2: "6acdfklmnprsv",
   3: "_abcdefghiklmnprstuvw",
   4: "_abcdefghijklmnoprstuvwxyz",
-  5: "chisu",
-  6: "r",
-  7: "bdho",
+  5: "chisuv",
+  6: "rv",
+  7: "bdhov",
   8: "_cpr"
 };
 

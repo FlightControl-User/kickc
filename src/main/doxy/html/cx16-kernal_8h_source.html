@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('cx16-kernal_8h_source.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('cx16-kernal_8h_source.html',''); initR
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="headertitle">
 <div class="title">cx16-kernal.h</div>  </div>
@@ -96,23 +80,19 @@ $(document).ready(function(){initNavTree('cx16-kernal_8h_source.html',''); initR
 <div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="keywordtype">char</span> <a class="code" href="cx16-kernal_8h.html#ae5d5839ff3bd17e3d66e38f7b64407eb">cbm_k_readst</a>();</div>
 <div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="keywordtype">char</span> <a class="code" href="cx16-kernal_8h.html#aab296799ec0ba2bfda86fb1f2b12e01e">cbm_k_load</a>(<span class="keywordtype">char</span>* address, <span class="keywordtype">char</span> verify);</div>
 <div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160; </div>
-<div class="ttc" id="acx16-kernal_8h_html_a235d863f70307ff86d55b14c9dfde8b3"><div class="ttname"><a href="cx16-kernal_8h.html#a235d863f70307ff86d55b14c9dfde8b3">cbm_k_open</a></div><div class="ttdeci">char cbm_k_open()</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:132</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_a56973690d89ef44ac05dfaaffdae8e52"><div class="ttname"><a href="cx16-kernal_8h.html#a56973690d89ef44ac05dfaaffdae8e52">cbm_k_chkin</a></div><div class="ttdeci">char cbm_k_chkin(char channel)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:218</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_a72a1248a749eb84923bbf641d20bd72e"><div class="ttname"><a href="cx16-kernal_8h.html#a72a1248a749eb84923bbf641d20bd72e">cbm_k_setnam</a></div><div class="ttdeci">void cbm_k_setnam(char *filename)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:98</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_a7d11103b4037afc85cf84f30b846760b"><div class="ttname"><a href="cx16-kernal_8h.html#a7d11103b4037afc85cf84f30b846760b">cbm_k_close</a></div><div class="ttdeci">char cbm_k_close(char channel)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:167</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_a9d30e58a70e7b00d74522d0a578126dd"><div class="ttname"><a href="cx16-kernal_8h.html#a9d30e58a70e7b00d74522d0a578126dd">cbm_k_clrchn</a></div><div class="ttdeci">void cbm_k_clrchn()</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:260</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_aab296799ec0ba2bfda86fb1f2b12e01e"><div class="ttname"><a href="cx16-kernal_8h.html#aab296799ec0ba2bfda86fb1f2b12e01e">cbm_k_load</a></div><div class="ttdeci">char cbm_k_load(char *address, char verify)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:442</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_aad9a5b675614ab8582a64258c9c2068f"><div class="ttname"><a href="cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f">cbm_k_chrin</a></div><div class="ttdeci">char cbm_k_chrin()</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:307</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_ace7d9b745097759bf5f6455e0607c678"><div class="ttname"><a href="cx16-kernal_8h.html#ace7d9b745097759bf5f6455e0607c678">cbm_k_setlfs</a></div><div class="ttdeci">void cbm_k_setlfs(char channel, char device, char secondary)</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:55</div></div>
-<div class="ttc" id="acx16-kernal_8h_html_ae5d5839ff3bd17e3d66e38f7b64407eb"><div class="ttname"><a href="cx16-kernal_8h.html#ae5d5839ff3bd17e3d66e38f7b64407eb">cbm_k_readst</a></div><div class="ttdeci">char cbm_k_readst()</div><div class="ttdef"><b>Definition:</b> cx16-kernal.c:367</div></div>
+<div class="ttc" id="acx16-kernal_8h_html_a235d863f70307ff86d55b14c9dfde8b3"><div class="ttname"><a href="cx16-kernal_8h.html#a235d863f70307ff86d55b14c9dfde8b3">cbm_k_open</a></div><div class="ttdeci">char cbm_k_open()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00132">cx16-kernal.c:132</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_a56973690d89ef44ac05dfaaffdae8e52"><div class="ttname"><a href="cx16-kernal_8h.html#a56973690d89ef44ac05dfaaffdae8e52">cbm_k_chkin</a></div><div class="ttdeci">char cbm_k_chkin(char channel)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00218">cx16-kernal.c:218</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_a72a1248a749eb84923bbf641d20bd72e"><div class="ttname"><a href="cx16-kernal_8h.html#a72a1248a749eb84923bbf641d20bd72e">cbm_k_setnam</a></div><div class="ttdeci">void cbm_k_setnam(char *filename)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00098">cx16-kernal.c:98</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_a7d11103b4037afc85cf84f30b846760b"><div class="ttname"><a href="cx16-kernal_8h.html#a7d11103b4037afc85cf84f30b846760b">cbm_k_close</a></div><div class="ttdeci">char cbm_k_close(char channel)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00167">cx16-kernal.c:167</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_a9d30e58a70e7b00d74522d0a578126dd"><div class="ttname"><a href="cx16-kernal_8h.html#a9d30e58a70e7b00d74522d0a578126dd">cbm_k_clrchn</a></div><div class="ttdeci">void cbm_k_clrchn()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00260">cx16-kernal.c:260</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_aab296799ec0ba2bfda86fb1f2b12e01e"><div class="ttname"><a href="cx16-kernal_8h.html#aab296799ec0ba2bfda86fb1f2b12e01e">cbm_k_load</a></div><div class="ttdeci">char cbm_k_load(char *address, char verify)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00442">cx16-kernal.c:442</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_aad9a5b675614ab8582a64258c9c2068f"><div class="ttname"><a href="cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f">cbm_k_chrin</a></div><div class="ttdeci">char cbm_k_chrin()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00307">cx16-kernal.c:307</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_ace7d9b745097759bf5f6455e0607c678"><div class="ttname"><a href="cx16-kernal_8h.html#ace7d9b745097759bf5f6455e0607c678">cbm_k_setlfs</a></div><div class="ttdeci">void cbm_k_setlfs(char channel, char device, char secondary)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00055">cx16-kernal.c:55</a></div></div>
+<div class="ttc" id="acx16-kernal_8h_html_ae5d5839ff3bd17e3d66e38f7b64407eb"><div class="ttname"><a href="cx16-kernal_8h.html#ae5d5839ff3bd17e3d66e38f7b64407eb">cbm_k_readst</a></div><div class="ttdeci">char cbm_k_readst()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-kernal_8c_source.html#l00367">cx16-kernal.c:367</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="cx16-kernal_8h.html">cx16-kernal.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

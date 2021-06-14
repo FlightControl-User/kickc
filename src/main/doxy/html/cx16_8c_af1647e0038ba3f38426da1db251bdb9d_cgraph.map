@@ -1,5 +1,5 @@
 <map id="cx16_load_ram_banked" name="cx16_load_ram_banked">
-<area shape="rect" id="node1" title="Load a file to banked ram located between address 0xA000&#45;0xC000 incrementing the banks." alt="" coords="5,208,164,235"/>
+<area shape="rect" id="node1" title="Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks." alt="" coords="5,208,164,235"/>
 <area shape="rect" id="node2" href="$cbm_8h.html#a8a639edfd94dcab6a10a102e3e9b271d" title=" " alt="" coords="236,5,335,32"/>
 <area shape="rect" id="node3" href="$cx16-kernal_8h.html#aad9a5b675614ab8582a64258c9c2068f" title=" " alt="" coords="237,56,333,83"/>
 <area shape="rect" id="node4" href="$cbm_8h.html#aa621e242f26ad10b109b7ff3c3e927ef" title=" " alt="" coords="236,107,335,133"/>

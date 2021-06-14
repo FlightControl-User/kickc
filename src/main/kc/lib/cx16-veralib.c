@@ -58,32 +58,54 @@ char vera_address_to_bank( dword address ) {
     return <(>address);
 }
 
-inline void vera_vram_bank_offset(byte bank, word offset, byte incr) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(offset);
-    *VERA_ADDRX_M = >(offset);
-    *VERA_ADDRX_H = bank | incr;
+/**
+ * @brief Configure data port 0 of the vera using bank and offset.
+ * 
+ * @param bank The 8 bit bank of the vera to set.
+ * @param offset The 16 bit offset of the vera to set.
+ * @param inc_dec The vera increment/decrement enum.
+ */
+inline void vera_vram_data0_bank_offset(cx16_bank bank, cx16_offset offset, enum vera_inc_dec inc_dec) {
+    *VERA_CTRL &= ~VERA_ADDRSEL;     // Select DATA0
+    *VERA_ADDRX_L = BYTE0(offset); 
+    *VERA_ADDRX_M = BYTE1(offset);
+    *VERA_ADDRX_H = bank | inc_dec;
 }
 
-inline void vera_vram_address0(dword bankaddr, byte incr) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<bankaddr);
-    *VERA_ADDRX_M = >(<bankaddr);
-    *VERA_ADDRX_H = <(>bankaddr) | incr;
+/**
+ * @brief Configure data port 1 of the vera using bank and offset.
+ * 
+ * @param bank The 8 bit bank of the vera to set.
+ * @param offset The 16 bit offset of the vera to set.
+ * @param inc_dec The vera increment/decrement enum.
+ */
+inline void vera_vram_data1_bank_offset(cx16_bank bank, cx16_offset offset, enum vera_inc_dec inc_dec) {
+    *VERA_CTRL |= VERA_ADDRSEL;     // Select DATA1
+    *VERA_ADDRX_L = BYTE0(offset); 
+    *VERA_ADDRX_M = BYTE1(offset);
+    *VERA_ADDRX_H = bank | inc_dec;
 }
 
-inline void vera_vram_address1(dword bankaddr, byte incr) {
-    // Select DATA1
-    *VERA_CTRL |= VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<bankaddr);
-    *VERA_ADDRX_M = >(<bankaddr);
-    *VERA_ADDRX_H = <(>bankaddr) | incr;
+/**
+ * @brief Configure data port 0 of the vera using an address structure.
+ * 
+ * @param bankaddr The packed address containing the bank and offset, possibly aligned to x bytes in vera memory.
+ * @param inc_dec The vera increment/decrement enum.
+ */
+inline void vera_vram_data0_address(dword bankaddr, enum vera_inc_dec inc_dec) {
+    vera_vram_data0_bank_offset( BYTE2(bankaddr), WORD0(bankaddr), inc_dec );
 }
+
+/**
+ * @brief Configure data port 1 of the vera using an address structure.
+ * 
+ * @param bankaddr The packed address containing the bank and offset, possibly aligned to x bytes in vera memory.
+ * @param inc_dec The vera increment/decrement enum.
+ */
+inline void vera_vram_data1_address(dword bankaddr, enum vera_inc_dec inc_dec) {
+    vera_vram_data1_bank_offset( BYTE2(bankaddr), WORD0(bankaddr), inc_dec );
+}
+
 
 // --- VERA active display management ---
 
@@ -1082,7 +1104,7 @@ void vera_tile_area(byte layer, word tileindex, byte x, byte y, byte w, byte h, 
     mapbase += ((word)y << shift);
     mapbase += (x << 1);
     for(byte r=0; r<h; r++) {
-        vera_vram_address0(mapbase,VERA_INC_1);
+        vera_vram_data0_address(mapbase,VERA_INC_1);
         for(byte c=0; c<w; c++) {
             *VERA_DATA0 = index_l;
             *VERA_DATA0 = index_h;

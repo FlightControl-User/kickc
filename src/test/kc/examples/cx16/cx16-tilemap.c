@@ -86,7 +86,7 @@ void draw_characters(dword tilebase) {
         for(byte r:0..7) {
             tilecolumn = tilerow;
             for(byte x:0..15) {
-                vera_vram_address0(tilecolumn,VERA_INC_0);
+                vera_vram_data0_address(tilecolumn,VERA_INC_0);
                 byte data = *VERA_DATA0;
                 byte bit = data;
                 for(byte b:8..1) {

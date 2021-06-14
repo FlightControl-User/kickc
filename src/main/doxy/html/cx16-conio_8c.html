@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('cx16-conio_8c.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('cx16-conio_8c.html',''); initResizable
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Data Structures</a> &#124;
@@ -99,16 +83,18 @@ Include dependency graph for cx16-conio.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c__incl.png" border="0" usemap="#alib_2cx16-conio_8c" alt=""/></div>
 <map name="alib_2cx16-conio_8c" id="alib_2cx16-conio_8c">
-<area shape="rect" title=" " alt="" coords="101,5,214,32"/>
-<area shape="rect" href="conio_8h.html" title=" " alt="" coords="5,80,69,107"/>
-<area shape="rect" href="cx16_8h.html" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="93,80,155,107"/>
-<area shape="rect" href="cx16-veralib_8h.html" title=" " alt="" coords="167,155,268,181"/>
-<area shape="rect" href="string_8h.html" title=" " alt="" coords="230,80,295,107"/>
-<area shape="rect" href="cx16-vera_8h.html" title=" " alt="" coords="73,229,161,256"/>
-<area shape="rect" href="mos6522_8h.html" title=" " alt="" coords="55,155,142,181"/>
+<area shape="rect" title=" " alt="" coords="117,5,231,32"/>
+<area shape="rect" href="conio_8h.html" title=" " alt="" coords="22,80,86,107"/>
+<area shape="rect" href="cx16_8h.html" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="110,80,171,107"/>
+<area shape="rect" href="cx16-veralib_8h.html" title=" " alt="" coords="167,155,269,181"/>
+<area shape="rect" href="string_8h.html" title=" " alt="" coords="247,80,312,107"/>
+<area shape="rect" href="mos6522_8h.html" title=" " alt="" coords="5,155,92,181"/>
+<area shape="rect" href="cx16-vera_8h.html" title=" " alt="" coords="130,229,218,256"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="cx16-conio_8c_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_c_x16___c_o_n_i_o.html">CX16_CONIO</a></td></tr>
@@ -200,6 +186,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00003">3</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+
 </div>
 </div>
 <a id="a975f2e02f1c190604115d414d555807c"></a>
@@ -214,6 +202,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00033">33</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+
 </div>
 </div>
 <a id="a2eb69396ee43923b32ad21c3dded6fce"></a>
@@ -227,6 +217,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00032">32</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
 
 </div>
 </div>
@@ -246,7 +238,15 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00371">371</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00371"></a><span class="lineno">  371</span>&#160;                         {</div>
+<div class="line"><a name="l00372"></a><span class="lineno">  372</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16-veralib_8h.html#ab8e76e682949d0a0b16751d81f769b35">vera_layer_set_backcolor</a>(<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>, color);</div>
+<div class="line"><a name="l00373"></a><span class="lineno">  373</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_ad538ec70a21f0622e31b827126abe438"><div class="ttname"><a href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a></div><div class="ttdeci">__mem volatile struct CX16_CONIO cx16_conio</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00061">cx16-conio.c:61</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_ab8e76e682949d0a0b16751d81f769b35"><div class="ttname"><a href="cx16-veralib_8h.html#ab8e76e682949d0a0b16751d81f769b35">vera_layer_set_backcolor</a></div><div class="ttdeci">byte vera_layer_set_backcolor(byte layer, byte color)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00497">cx16-veralib.c:497</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_abbae980ec306819c4f529a7644ab419e"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">CX16_CONIO::conio_screen_layer</a></div><div class="ttdeci">byte conio_screen_layer</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00036">cx16-conio.c:36</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a98f2b9e6a41212a12a9c5b6cda93a007_cgraph.png" border="0" usemap="#acx16-conio_8c_a98f2b9e6a41212a12a9c5b6cda93a007_cgraph" alt=""/></div>
@@ -274,6 +274,15 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00376">376</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00376"></a><span class="lineno">  376</span>&#160;                                      {</div>
+<div class="line"><a name="l00377"></a><span class="lineno">  377</span>&#160;    <span class="comment">// The border color register address</span></div>
+<div class="line"><a name="l00378"></a><span class="lineno">  378</span>&#160;    <span class="keywordtype">char</span> old = *<a class="code" href="cx16-vera_8h.html#a93fbcbdc879064ff8eeb7bc9a421223e">VERA_DC_BORDER</a>;</div>
+<div class="line"><a name="l00379"></a><span class="lineno">  379</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a93fbcbdc879064ff8eeb7bc9a421223e">VERA_DC_BORDER</a> = color;</div>
+<div class="line"><a name="l00380"></a><span class="lineno">  380</span>&#160;    <span class="keywordflow">return</span> old;</div>
+<div class="line"><a name="l00381"></a><span class="lineno">  381</span>&#160;}</div>
+<div class="ttc" id="acx16-vera_8h_html_a93fbcbdc879064ff8eeb7bc9a421223e"><div class="ttname"><a href="cx16-vera_8h.html#a93fbcbdc879064ff8eeb7bc9a421223e">VERA_DC_BORDER</a></div><div class="ttdeci">byte *const VERA_DC_BORDER</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00136">cx16-vera.h:136</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ab078246aecda8d4b0b3235597292412d"></a>
@@ -290,7 +299,39 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00243">243</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00243"></a><span class="lineno">  243</span>&#160;                 {</div>
+<div class="line"><a name="l00244"></a><span class="lineno">  244</span>&#160;    <span class="comment">// Select DATA0</span></div>
+<div class="line"><a name="l00245"></a><span class="lineno">  245</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a> &amp;= ~<a class="code" href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a>;</div>
+<div class="line"><a name="l00246"></a><span class="lineno">  246</span>&#160;    <span class="comment">// Set address</span></div>
+<div class="line"><a name="l00247"></a><span class="lineno">  247</span>&#160;    word conio_screen_text =  (word)<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">conio_screen_text</a>;</div>
+<div class="line"><a name="l00248"></a><span class="lineno">  248</span>&#160;    word conio_line = <a class="code" href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00249"></a><span class="lineno">  249</span>&#160;    <span class="keywordtype">byte</span>* addr = (<span class="keywordtype">byte</span>*)( conio_screen_text + conio_line );</div>
+<div class="line"><a name="l00250"></a><span class="lineno">  250</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a> = &lt;addr;</div>
+<div class="line"><a name="l00251"></a><span class="lineno">  251</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a> = &gt;addr;</div>
+<div class="line"><a name="l00252"></a><span class="lineno">  252</span>&#160;    *<a class="code" href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a> = <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>; <span class="comment">// TODO need to check this!</span></div>
+<div class="line"><a name="l00253"></a><span class="lineno">  253</span>&#160;    <span class="keywordtype">char</span> color = <a class="code" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932">vera_layer_get_color</a>(<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>);</div>
+<div class="line"><a name="l00254"></a><span class="lineno">  254</span>&#160;    <span class="keywordflow">for</span>( <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> c=0;c&lt;<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a>; c++ ) {</div>
+<div class="line"><a name="l00255"></a><span class="lineno">  255</span>&#160;        <span class="comment">// Set data</span></div>
+<div class="line"><a name="l00256"></a><span class="lineno">  256</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line"><a name="l00257"></a><span class="lineno">  257</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = color;</div>
+<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    }</div>
+<div class="line"><a name="l00259"></a><span class="lineno">  259</span>&#160;    <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = 0;</div>
+<div class="line"><a name="l00260"></a><span class="lineno">  260</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_a3b29b962a5a54203d342df21de3d3bce"><div class="ttname"><a href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a></div><div class="ttdeci">__mem unsigned word conio_line_text[2]</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00055">cx16-conio.c:55</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_adaf13211d96ba1434266afcdae142768"><div class="ttname"><a href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a></div><div class="ttdeci">__mem unsigned byte conio_cursor_x[2]</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00051">cx16-conio.c:51</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a450f0f53291d9a8037254f424fdf6085"><div class="ttname"><a href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a></div><div class="ttdeci">byte *const VERA_ADDRX_L</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00036">cx16-vera.h:36</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a4a0a9956ce8ca1b39621d43d6f0a9cab"><div class="ttname"><a href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a></div><div class="ttdeci">byte *const VERA_ADDRX_H</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00044">cx16-vera.h:44</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a8b9454b8a212695dd9000834caacdc83"><div class="ttname"><a href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a></div><div class="ttdeci">byte *const VERA_ADDRX_M</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00038">cx16-vera.h:38</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_a9e321ba152a59e39ad3d2c394257a031"><div class="ttname"><a href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a></div><div class="ttdeci">byte *const VERA_CTRL</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00085">cx16-vera.h:85</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_aa31a7dd339f45a8c053380a8c383c109"><div class="ttname"><a href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a></div><div class="ttdeci">byte const VERA_INC_1</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00046">cx16-vera.h:46</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_aa7b2803b2fc2ce3097bd1f1316b4907e"><div class="ttname"><a href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a></div><div class="ttdeci">byte const VERA_ADDRSEL</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00087">cx16-vera.h:87</a></div></div>
+<div class="ttc" id="acx16-vera_8h_html_ad0200f6969acbb30de46038e81a25cb0"><div class="ttname"><a href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a></div><div class="ttdeci">const byte * VERA_DATA0</div><div class="ttdef"><b>Definition:</b> <a href="cx16-vera_8h_source.html#l00078">cx16-vera.h:78</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_ab7c5703bfe8d1e3c54f7ac7acc476932"><div class="ttname"><a href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932">vera_layer_get_color</a></div><div class="ttdeci">byte vera_layer_get_color(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00517">cx16-veralib.c:517</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_a497f3c015aaf2d25a2f303e56c7995b7"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">CX16_CONIO::conio_screen_text</a></div><div class="ttdeci">unsigned int conio_screen_text</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00037">cx16-conio.c:37</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_a646f7cbfcfd210da096c790270ae143b"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">CX16_CONIO::conio_screen_width</a></div><div class="ttdeci">byte conio_screen_width</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00040">cx16-conio.c:40</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_ab078246aecda8d4b0b3235597292412d_cgraph.png" border="0" usemap="#acx16-conio_8c_ab078246aecda8d4b0b3235597292412d_cgraph" alt=""/></div>
@@ -345,7 +386,39 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00131">131</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;                  {</div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> line_text = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">conio_screen_text</a>;</div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="keywordtype">char</span> color = ( <a class="code" href="cx16-veralib_8h.html#a4b6eca37d6603e39538d9f33e262367c">vera_layer_get_backcolor</a>(<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>) &lt;&lt; 4 ) | <a class="code" href="cx16-veralib_8h.html#aa19e97edafbd1f0c2aff155f8c3c5082">vera_layer_get_textcolor</a>(<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>);</div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;    word conio_map_height = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#aa77f695147700f5c0cd3d3d195d0cdbd">conio_map_height</a>;</div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    word conio_map_width = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#aab314f2e36ad3e73c9aa090a816196d9">conio_map_width</a>;</div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="keywordflow">for</span>( <span class="keywordtype">char</span> l=0;l&lt;conio_map_height; l++ ) {</div>
+<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ch = line_text;</div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;        <span class="comment">// Select DATA0</span></div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a> &amp;= ~<a class="code" href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a>;</div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;        <span class="comment">// Set address</span></div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a> = &lt;ch;</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a> = &gt;ch;</div>
+<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a> = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#ac4d2e8cb4105226e228e340c2cf0b94f">conio_screen_bank</a> | <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>;</div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;        <span class="keywordflow">for</span>( <span class="keywordtype">char</span> c=0;c&lt;conio_map_width; c++ ) {</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;            *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;            *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = color;</div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160;        }</div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;        line_text += <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a588aff1076afcfc2554b01e7afbd9140">conio_rowskip</a>;</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;    }</div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = 0;</div>
+<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;    <a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = 0;</div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;    <a class="code" href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = 0;</div>
+<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_ae1c88876fe57321035a40975f510a3bd"><div class="ttname"><a href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a></div><div class="ttdeci">__mem unsigned byte conio_cursor_y[2]</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00053">cx16-conio.c:53</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a4b6eca37d6603e39538d9f33e262367c"><div class="ttname"><a href="cx16-veralib_8h.html#a4b6eca37d6603e39538d9f33e262367c">vera_layer_get_backcolor</a></div><div class="ttdeci">byte vera_layer_get_backcolor(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00508">cx16-veralib.c:508</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_aa19e97edafbd1f0c2aff155f8c3c5082"><div class="ttname"><a href="cx16-veralib_8h.html#aa19e97edafbd1f0c2aff155f8c3c5082">vera_layer_get_textcolor</a></div><div class="ttdeci">byte vera_layer_get_textcolor(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00488">cx16-veralib.c:488</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_a588aff1076afcfc2554b01e7afbd9140"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#a588aff1076afcfc2554b01e7afbd9140">CX16_CONIO::conio_rowskip</a></div><div class="ttdeci">word conio_rowskip</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00045">cx16-conio.c:45</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_aa77f695147700f5c0cd3d3d195d0cdbd"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#aa77f695147700f5c0cd3d3d195d0cdbd">CX16_CONIO::conio_map_height</a></div><div class="ttdeci">word conio_map_height</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00043">cx16-conio.c:43</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_aab314f2e36ad3e73c9aa090a816196d9"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#aab314f2e36ad3e73c9aa090a816196d9">CX16_CONIO::conio_map_width</a></div><div class="ttdeci">word conio_map_width</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00042">cx16-conio.c:42</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_ac4d2e8cb4105226e228e340c2cf0b94f"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#ac4d2e8cb4105226e228e340c2cf0b94f">CX16_CONIO::conio_screen_bank</a></div><div class="ttdeci">char conio_screen_bank</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00038">cx16-conio.c:38</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a209453284e1e2ed32261e11e00d53760_cgraph.png" border="0" usemap="#acx16-conio_8c_a209453284e1e2ed32261e11e00d53760_cgraph" alt=""/></div>
@@ -374,7 +447,34 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00070">70</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;                      {</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// Position cursor at current line</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keywordtype">char</span> * <span class="keyword">const</span> BASIC_CURSOR_LINE = (<span class="keywordtype">char</span>*)0xD6;</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keywordtype">char</span> line = *BASIC_CURSOR_LINE;</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a7d8c37528eff8cee225bf91d9bd3d99f">vera_layer_mode_text</a>(1,(dword)0x00000,(dword)0x0F800,128,64,8,8,16);</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <a class="code" href="cx16-conio_8c.html#a0786950909533b415a812ed89e9f42f8">screensize</a>(&amp;<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a>, &amp;<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>);</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <a class="code" href="cx16-conio_8c.html#aa9c95d1a4e04fe66e549d723776e0b24">screenlayer</a>(1);</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <a class="code" href="cx16-veralib_8h.html#a3fa83b1c12e9d60e8b696f2014003ab0">vera_layer_set_textcolor</a>(1, <a class="code" href="atari-xl_8h.html#ab1819f3edb4afbd5fdd44eb050acecc8">WHITE</a>);</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <a class="code" href="cx16-veralib_8h.html#ab8e76e682949d0a0b16751d81f769b35">vera_layer_set_backcolor</a>(1, <a class="code" href="c64_8h.html#adaaf7d2c463592be5b005e0aa9e60b23">BLUE</a>);</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <a class="code" href="cx16-veralib_8h.html#aa1b6724f7f555fe573a2da5d08fa767b">vera_layer_set_mapbase</a>(0,0x20);</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <a class="code" href="cx16-veralib_8h.html#aa1b6724f7f555fe573a2da5d08fa767b">vera_layer_set_mapbase</a>(1,0x00);</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <a class="code" href="cx16-conio_8c.html#aa41c3e749d387a36503898e82f4a3a8f">cursor</a>(0);</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="keywordflow">if</span>(line&gt;=<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>) line=<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>-1;</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <a class="code" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427">gotoxy</a>(0, line);</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;}</div>
+<div class="ttc" id="aatari-xl_8h_html_ab1819f3edb4afbd5fdd44eb050acecc8"><div class="ttname"><a href="atari-xl_8h.html#ab1819f3edb4afbd5fdd44eb050acecc8">WHITE</a></div><div class="ttdeci">const char WHITE</div><div class="ttdef"><b>Definition:</b> <a href="atari-xl_8h_source.html#l00086">atari-xl.h:86</a></div></div>
+<div class="ttc" id="ac64_8h_html_adaaf7d2c463592be5b005e0aa9e60b23"><div class="ttname"><a href="c64_8h.html#adaaf7d2c463592be5b005e0aa9e60b23">BLUE</a></div><div class="ttdeci">const char BLUE</div><div class="ttdef"><b>Definition:</b> <a href="c64_8h_source.html#l00073">c64.h:73</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_a0786950909533b415a812ed89e9f42f8"><div class="ttname"><a href="cx16-conio_8c.html#a0786950909533b415a812ed89e9f42f8">screensize</a></div><div class="ttdeci">void screensize(unsigned byte *x, unsigned byte *y)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00166">cx16-conio.c:166</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_aa41c3e749d387a36503898e82f4a3a8f"><div class="ttname"><a href="cx16-conio_8c.html#aa41c3e749d387a36503898e82f4a3a8f">cursor</a></div><div class="ttdeci">unsigned byte cursor(unsigned byte onoff)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00327">cx16-conio.c:327</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_aa9c95d1a4e04fe66e549d723776e0b24"><div class="ttname"><a href="cx16-conio_8c.html#aa9c95d1a4e04fe66e549d723776e0b24">screenlayer</a></div><div class="ttdeci">void screenlayer(unsigned byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00348">cx16-conio.c:348</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_aad870ca9565b19650c2ad56e8ffb1427"><div class="ttname"><a href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427">gotoxy</a></div><div class="ttdeci">void gotoxy(unsigned byte x, unsigned byte y)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00156">cx16-conio.c:156</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a3fa83b1c12e9d60e8b696f2014003ab0"><div class="ttname"><a href="cx16-veralib_8h.html#a3fa83b1c12e9d60e8b696f2014003ab0">vera_layer_set_textcolor</a></div><div class="ttdeci">byte vera_layer_set_textcolor(byte layer, byte color)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00477">cx16-veralib.c:477</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a7d8c37528eff8cee225bf91d9bd3d99f"><div class="ttname"><a href="cx16-veralib_8h.html#a7d8c37528eff8cee225bf91d9bd3d99f">vera_layer_mode_text</a></div><div class="ttdeci">void vera_layer_mode_text(byte layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, word color_mode)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00686">cx16-veralib.c:686</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_aa1b6724f7f555fe573a2da5d08fa767b"><div class="ttname"><a href="cx16-veralib_8h.html#aa1b6724f7f555fe573a2da5d08fa767b">vera_layer_set_mapbase</a></div><div class="ttdeci">void vera_layer_set_mapbase(byte layer, byte mapbase)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00350">cx16-veralib.c:350</a></div></div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_a080e5a3f3e9ca321e2ff0d951b94ad86"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">CX16_CONIO::conio_screen_height</a></div><div class="ttdeci">byte conio_screen_height</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00041">cx16-conio.c:41</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a43b2e29a45bd5e05d7e5796a0035e2e7_cgraph.png" border="0" usemap="#acx16-conio_8c_a43b2e29a45bd5e05d7e5796a0035e2e7_cgraph" alt=""/></div>
@@ -419,7 +519,41 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00201">201</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00201"></a><span class="lineno">  201</span>&#160;                   {</div>
+<div class="line"><a name="l00202"></a><span class="lineno">  202</span>&#160;    <span class="keywordtype">char</span> color = <a class="code" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932">vera_layer_get_color</a>(<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>);</div>
+<div class="line"><a name="l00203"></a><span class="lineno">  203</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> conio_screen_text = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">conio_screen_text</a>;</div>
+<div class="line"><a name="l00204"></a><span class="lineno">  204</span>&#160;    word conio_map_width = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#aab314f2e36ad3e73c9aa090a816196d9">conio_map_width</a>;</div>
+<div class="line"><a name="l00205"></a><span class="lineno">  205</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> conio_addr = conio_screen_text + <a class="code" href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00206"></a><span class="lineno">  206</span>&#160; </div>
+<div class="line"><a name="l00207"></a><span class="lineno">  207</span>&#160;    conio_addr += <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] &lt;&lt; 1;</div>
+<div class="line"><a name="l00208"></a><span class="lineno">  208</span>&#160;    <span class="keywordflow">if</span>(c==<span class="charliteral">&#39;\n&#39;</span>) {</div>
+<div class="line"><a name="l00209"></a><span class="lineno">  209</span>&#160;        <a class="code" href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f">cputln</a>();</div>
+<div class="line"><a name="l00210"></a><span class="lineno">  210</span>&#160;    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00211"></a><span class="lineno">  211</span>&#160;        <span class="comment">// Select DATA0</span></div>
+<div class="line"><a name="l00212"></a><span class="lineno">  212</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a9e321ba152a59e39ad3d2c394257a031">VERA_CTRL</a> &amp;= ~<a class="code" href="cx16-vera_8h.html#aa7b2803b2fc2ce3097bd1f1316b4907e">VERA_ADDRSEL</a>;</div>
+<div class="line"><a name="l00213"></a><span class="lineno">  213</span>&#160;        <span class="comment">// Set address</span></div>
+<div class="line"><a name="l00214"></a><span class="lineno">  214</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a450f0f53291d9a8037254f424fdf6085">VERA_ADDRX_L</a> = &lt;conio_addr;</div>
+<div class="line"><a name="l00215"></a><span class="lineno">  215</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a8b9454b8a212695dd9000834caacdc83">VERA_ADDRX_M</a> = &gt;conio_addr;</div>
+<div class="line"><a name="l00216"></a><span class="lineno">  216</span>&#160;        *<a class="code" href="cx16-vera_8h.html#a4a0a9956ce8ca1b39621d43d6f0a9cab">VERA_ADDRX_H</a> = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#ac4d2e8cb4105226e228e340c2cf0b94f">conio_screen_bank</a> | <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>;</div>
+<div class="line"><a name="l00217"></a><span class="lineno">  217</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = c;</div>
+<div class="line"><a name="l00218"></a><span class="lineno">  218</span>&#160;        *<a class="code" href="cx16-vera_8h.html#ad0200f6969acbb30de46038e81a25cb0">VERA_DATA0</a> = color;</div>
+<div class="line"><a name="l00219"></a><span class="lineno">  219</span>&#160; </div>
+<div class="line"><a name="l00220"></a><span class="lineno">  220</span>&#160;        <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>]++;</div>
+<div class="line"><a name="l00221"></a><span class="lineno">  221</span>&#160;        <span class="keywordtype">byte</span> scroll_enable = <a class="code" href="cx16-conio_8c.html#a723a86e9a45ec6b38a5b92f2d71432ee">conio_scroll_enable</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00222"></a><span class="lineno">  222</span>&#160;        <span class="keywordflow">if</span>(scroll_enable) {</div>
+<div class="line"><a name="l00223"></a><span class="lineno">  223</span>&#160;            <span class="keywordflow">if</span>(<a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] == <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a>)</div>
+<div class="line"><a name="l00224"></a><span class="lineno">  224</span>&#160;                <a class="code" href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f">cputln</a>();</div>
+<div class="line"><a name="l00225"></a><span class="lineno">  225</span>&#160;        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00226"></a><span class="lineno">  226</span>&#160;            <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)<a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] == conio_map_width)</div>
+<div class="line"><a name="l00227"></a><span class="lineno">  227</span>&#160;                <a class="code" href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f">cputln</a>();</div>
+<div class="line"><a name="l00228"></a><span class="lineno">  228</span>&#160;        }</div>
+<div class="line"><a name="l00229"></a><span class="lineno">  229</span>&#160;    }</div>
+<div class="line"><a name="l00230"></a><span class="lineno">  230</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_a4bdb86b4da4001163b7ef9cdad2eb74f"><div class="ttname"><a href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f">cputln</a></div><div class="ttdeci">void cputln()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00233">cx16-conio.c:233</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_a723a86e9a45ec6b38a5b92f2d71432ee"><div class="ttname"><a href="cx16-conio_8c.html#a723a86e9a45ec6b38a5b92f2d71432ee">conio_scroll_enable</a></div><div class="ttdeci">__mem unsigned byte conio_scroll_enable[2]</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00058">cx16-conio.c:58</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a5308b55039690f6cc3f500d9d18e409a_cgraph.png" border="0" usemap="#acx16-conio_8c_a5308b55039690f6cc3f500d9d18e409a_cgraph" alt=""/></div>
@@ -427,7 +561,7 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,284,60,311"/>
 <area shape="rect" href="conio-atarixl_8c.html#a4362217d220ec837acd039a5803f8d14" title=" " alt="" coords="108,5,256,32"/>
 <area shape="rect" href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f" title=" " alt="" coords="153,259,211,285"/>
-<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="733,81,873,108"/>
+<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="740,81,880,108"/>
 <area shape="rect" href="conio-atarixl_8c.html#ab5159a45ba6da86b4085607bea7569dc" title=" " alt="" coords="304,309,369,336"/>
 <area shape="rect" href="conio-atarixl_8c.html#a55b9c0a71f9aab86d6c59430c7b6271e" title=" " alt="" coords="417,411,493,437"/>
 <area shape="rect" href="conio-atarixl_8c.html#a425ccf59578cc44df30b3a78dfbafcdd" title=" " alt="" coords="304,411,369,437"/>
@@ -436,6 +570,8 @@ Here is the call graph for this function:</div>
 <area shape="rect" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427" title=" " alt="" coords="425,208,486,235"/>
 <area shape="rect" href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c" title=" " alt="" coords="421,157,489,184"/>
 <area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="541,158,685,199"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="733,133,887,174"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="733,198,887,239"/>
 <area shape="rect" href="conio-atarixl_8c.html#a9ef2e230b1a50277b0ba7fc9eeaec789" title=" " alt="" coords="425,259,486,285"/>
 <area shape="rect" href="string_8h.html#a144edc3322c38480943628e0ac81aacd" title=" " alt="" coords="419,309,491,336"/>
 <area shape="rect" href="string_8h.html#a1e75227138c7a39467d90485305b1270" title=" " alt="" coords="421,360,490,387"/>
@@ -499,28 +635,37 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00312">312</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00312"></a><span class="lineno">  312</span>&#160;                                                       {</div>
+<div class="line"><a name="l00313"></a><span class="lineno">  313</span>&#160;    <a class="code" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427">gotoxy</a>(x, y);</div>
+<div class="line"><a name="l00314"></a><span class="lineno">  314</span>&#160;    <a class="code" href="cx16-conio_8c.html#a5308b55039690f6cc3f500d9d18e409a">cputc</a>(c);</div>
+<div class="line"><a name="l00315"></a><span class="lineno">  315</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_a5308b55039690f6cc3f500d9d18e409a"><div class="ttname"><a href="cx16-conio_8c.html#a5308b55039690f6cc3f500d9d18e409a">cputc</a></div><div class="ttdeci">void cputc(char c)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00201">cx16-conio.c:201</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_ad60997daac70585fad7eb321f72a10c0_cgraph.png" border="0" usemap="#acx16-conio_8c_ad60997daac70585fad7eb321f72a10c0_cgraph" alt=""/></div>
 <map name="acx16-conio_8c_ad60997daac70585fad7eb321f72a10c0_cgraph" id="acx16-conio_8c_ad60997daac70585fad7eb321f72a10c0_cgraph">
-<area shape="rect" title=" " alt="" coords="5,194,73,221"/>
-<area shape="rect" href="cx16-conio_8c.html#a5308b55039690f6cc3f500d9d18e409a" title=" " alt="" coords="121,270,176,297"/>
-<area shape="rect" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427" title=" " alt="" coords="541,118,602,145"/>
-<area shape="rect" href="conio-atarixl_8c.html#a4362217d220ec837acd039a5803f8d14" title=" " alt="" coords="224,270,372,297"/>
-<area shape="rect" href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f" title=" " alt="" coords="269,169,327,195"/>
-<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="849,198,989,225"/>
-<area shape="rect" href="conio-atarixl_8c.html#ab5159a45ba6da86b4085607bea7569dc" title=" " alt="" coords="420,219,485,246"/>
-<area shape="rect" href="conio-atarixl_8c.html#a55b9c0a71f9aab86d6c59430c7b6271e" title=" " alt="" coords="533,371,609,398"/>
-<area shape="rect" href="conio-atarixl_8c.html#a425ccf59578cc44df30b3a78dfbafcdd" title=" " alt="" coords="420,422,485,449"/>
-<area shape="rect" href="cx16-conio_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee" title=" " alt="" coords="423,67,483,94"/>
-<area shape="rect" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="694,71,765,98"/>
-<area shape="rect" href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c" title=" " alt="" coords="537,17,605,43"/>
-<area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="657,5,801,47"/>
-<area shape="rect" href="conio-atarixl_8c.html#a9ef2e230b1a50277b0ba7fc9eeaec789" title=" " alt="" coords="541,219,602,246"/>
-<area shape="rect" href="string_8h.html#a144edc3322c38480943628e0ac81aacd" title=" " alt="" coords="535,270,607,297"/>
-<area shape="rect" href="string_8h.html#a1e75227138c7a39467d90485305b1270" title=" " alt="" coords="537,169,606,195"/>
-<area shape="rect" href="conio-atarixl_8c.html#a04260b9ab7cc5cf4017c3ca04856c506" title=" " alt="" coords="676,397,783,423"/>
+<area shape="rect" title=" " alt="" coords="5,107,73,133"/>
+<area shape="rect" href="cx16-conio_8c.html#a5308b55039690f6cc3f500d9d18e409a" title=" " alt="" coords="121,208,176,235"/>
+<area shape="rect" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427" title=" " alt="" coords="541,5,602,32"/>
+<area shape="rect" href="conio-atarixl_8c.html#a4362217d220ec837acd039a5803f8d14" title=" " alt="" coords="224,208,372,235"/>
+<area shape="rect" href="cx16-conio_8c.html#a4bdb86b4da4001163b7ef9cdad2eb74f" title=" " alt="" coords="269,157,327,184"/>
+<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="856,81,996,108"/>
+<area shape="rect" href="conio-atarixl_8c.html#ab5159a45ba6da86b4085607bea7569dc" title=" " alt="" coords="420,259,485,285"/>
+<area shape="rect" href="conio-atarixl_8c.html#a55b9c0a71f9aab86d6c59430c7b6271e" title=" " alt="" coords="533,360,609,387"/>
+<area shape="rect" href="conio-atarixl_8c.html#a425ccf59578cc44df30b3a78dfbafcdd" title=" " alt="" coords="420,360,485,387"/>
+<area shape="rect" href="cx16-conio_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee" title=" " alt="" coords="423,132,483,159"/>
+<area shape="rect" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="694,107,765,133"/>
+<area shape="rect" href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c" title=" " alt="" coords="537,157,605,184"/>
+<area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="657,158,801,199"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="849,198,1003,239"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="849,133,1003,174"/>
+<area shape="rect" href="conio-atarixl_8c.html#a9ef2e230b1a50277b0ba7fc9eeaec789" title=" " alt="" coords="541,309,602,336"/>
+<area shape="rect" href="string_8h.html#a144edc3322c38480943628e0ac81aacd" title=" " alt="" coords="535,208,607,235"/>
+<area shape="rect" href="string_8h.html#a1e75227138c7a39467d90485305b1270" title=" " alt="" coords="537,259,606,285"/>
+<area shape="rect" href="conio-atarixl_8c.html#a04260b9ab7cc5cf4017c3ca04856c506" title=" " alt="" coords="676,385,783,412"/>
 </map>
 </div>
 
@@ -540,7 +685,19 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00233">233</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00233"></a><span class="lineno">  233</span>&#160;              {</div>
+<div class="line"><a name="l00234"></a><span class="lineno">  234</span>&#160;    <span class="comment">// TODO: This needs to be optimized! other variations don&#39;t compile because of sections not available!</span></div>
+<div class="line"><a name="l00235"></a><span class="lineno">  235</span>&#160;    word temp = <a class="code" href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00236"></a><span class="lineno">  236</span>&#160;    temp += <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a588aff1076afcfc2554b01e7afbd9140">conio_rowskip</a>;</div>
+<div class="line"><a name="l00237"></a><span class="lineno">  237</span>&#160;    <a class="code" href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = temp;</div>
+<div class="line"><a name="l00238"></a><span class="lineno">  238</span>&#160;    <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = 0;</div>
+<div class="line"><a name="l00239"></a><span class="lineno">  239</span>&#160;    <a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>]++;</div>
+<div class="line"><a name="l00240"></a><span class="lineno">  240</span>&#160;    <a class="code" href="cx16-conio_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee">cscroll</a>();</div>
+<div class="line"><a name="l00241"></a><span class="lineno">  241</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_ab2dccac35e06f7a5be2f0fae66b175ee"><div class="ttname"><a href="cx16-conio_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee">cscroll</a></div><div class="ttdeci">void cscroll()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00288">cx16-conio.c:288</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a4bdb86b4da4001163b7ef9cdad2eb74f_cgraph.png" border="0" usemap="#acx16-conio_8c_a4bdb86b4da4001163b7ef9cdad2eb74f_cgraph" alt=""/></div>
@@ -551,8 +708,10 @@ Here is the call graph for this function:</div>
 <area shape="rect" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="385,5,455,32"/>
 <area shape="rect" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427" title=" " alt="" coords="231,35,293,61"/>
 <area shape="rect" href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c" title=" " alt="" coords="228,85,296,112"/>
-<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="540,5,680,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="547,5,687,32"/>
 <area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="348,78,492,119"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="540,67,693,109"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="540,133,693,174"/>
 <area shape="rect" href="conio-atarixl_8c.html#a9ef2e230b1a50277b0ba7fc9eeaec789" title=" " alt="" coords="231,136,293,163"/>
 <area shape="rect" href="string_8h.html#a144edc3322c38480943628e0ac81aacd" title=" " alt="" coords="226,187,298,213"/>
 <area shape="rect" href="string_8h.html#a1e75227138c7a39467d90485305b1270" title=" " alt="" coords="227,237,297,264"/>
@@ -602,7 +761,14 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00304">304</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00304"></a><span class="lineno">  304</span>&#160;                          {</div>
+<div class="line"><a name="l00305"></a><span class="lineno">  305</span>&#160;    <span class="keywordtype">char</span> c;</div>
+<div class="line"><a name="l00306"></a><span class="lineno">  306</span>&#160;    <span class="keywordflow">while</span>(c=*s++)</div>
+<div class="line"><a name="l00307"></a><span class="lineno">  307</span>&#160;        <a class="code" href="cx16-conio_8c.html#a5308b55039690f6cc3f500d9d18e409a">cputc</a>(c);</div>
+<div class="line"><a name="l00308"></a><span class="lineno">  308</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_aa07942da126bd9b74f9dfd7c369fb2eb_cgraph.png" border="0" usemap="#acx16-conio_8c_aa07942da126bd9b74f9dfd7c369fb2eb_cgraph" alt=""/></div>
@@ -662,7 +828,14 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00319">319</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00319"></a><span class="lineno">  319</span>&#160;                                                              {</div>
+<div class="line"><a name="l00320"></a><span class="lineno">  320</span>&#160;    <a class="code" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427">gotoxy</a>(x, y);</div>
+<div class="line"><a name="l00321"></a><span class="lineno">  321</span>&#160;    <a class="code" href="cx16-conio_8c.html#aa07942da126bd9b74f9dfd7c369fb2eb">cputs</a>(s);</div>
+<div class="line"><a name="l00322"></a><span class="lineno">  322</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_aa07942da126bd9b74f9dfd7c369fb2eb"><div class="ttname"><a href="cx16-conio_8c.html#aa07942da126bd9b74f9dfd7c369fb2eb">cputs</a></div><div class="ttdeci">void cputs(const char *s)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00304">cx16-conio.c:304</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a79ccafaae06e656009ac3217bb7ff73b_cgraph.png" border="0" usemap="#acx16-conio_8c_a79ccafaae06e656009ac3217bb7ff73b_cgraph" alt=""/></div>
@@ -690,7 +863,24 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00288">288</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00288"></a><span class="lineno">  288</span>&#160;               {</div>
+<div class="line"><a name="l00289"></a><span class="lineno">  289</span>&#160;    <span class="keywordflow">if</span>(<a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>]&gt;=<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>) {</div>
+<div class="line"><a name="l00290"></a><span class="lineno">  290</span>&#160;        <span class="keywordflow">if</span>(<a class="code" href="cx16-conio_8c.html#a723a86e9a45ec6b38a5b92f2d71432ee">conio_scroll_enable</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>]) {</div>
+<div class="line"><a name="l00291"></a><span class="lineno">  291</span>&#160;            <a class="code" href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c">insertup</a>();</div>
+<div class="line"><a name="l00292"></a><span class="lineno">  292</span>&#160;            <a class="code" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427">gotoxy</a>( 0, <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>-1);</div>
+<div class="line"><a name="l00293"></a><span class="lineno">  293</span>&#160;            <a class="code" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d">clearline</a>();</div>
+<div class="line"><a name="l00294"></a><span class="lineno">  294</span>&#160;        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00295"></a><span class="lineno">  295</span>&#160;            <span class="keywordflow">if</span>(<a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>]&gt;=<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>) {</div>
+<div class="line"><a name="l00296"></a><span class="lineno">  296</span>&#160;               <span class="comment">//gotoxy(0,0);</span></div>
+<div class="line"><a name="l00297"></a><span class="lineno">  297</span>&#160;            }</div>
+<div class="line"><a name="l00298"></a><span class="lineno">  298</span>&#160;        }</div>
+<div class="line"><a name="l00299"></a><span class="lineno">  299</span>&#160;    }</div>
+<div class="line"><a name="l00300"></a><span class="lineno">  300</span>&#160;}</div>
+<div class="ttc" id="acx16-conio_8c_html_a4ab16addc897221cefb871898cf2978c"><div class="ttname"><a href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c">insertup</a></div><div class="ttdeci">void insertup()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00276">cx16-conio.c:276</a></div></div>
+<div class="ttc" id="acx16-conio_8c_html_ab078246aecda8d4b0b3235597292412d"><div class="ttname"><a href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d">clearline</a></div><div class="ttdeci">void clearline()</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00243">cx16-conio.c:243</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_ab2dccac35e06f7a5be2f0fae66b175ee_cgraph.png" border="0" usemap="#acx16-conio_8c_ab2dccac35e06f7a5be2f0fae66b175ee_cgraph" alt=""/></div>
@@ -699,8 +889,10 @@ Here is the call graph for this function:</div>
 <area shape="rect" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="266,5,337,32"/>
 <area shape="rect" href="cx16-conio_8c.html#aad870ca9565b19650c2ad56e8ffb1427" title=" " alt="" coords="117,35,178,61"/>
 <area shape="rect" href="cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c" title=" " alt="" coords="113,85,181,112"/>
-<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="421,5,561,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="428,5,568,32"/>
 <area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="229,78,373,119"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="421,67,575,109"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="421,133,575,174"/>
 </map>
 </div>
 <div class="dynheader">
@@ -746,7 +938,15 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00327">327</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00327"></a><span class="lineno">  327</span>&#160;                                          {</div>
+<div class="line"><a name="l00328"></a><span class="lineno">  328</span>&#160;    <span class="keywordtype">char</span> old = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a3e6ebb695467a1c1c88fdcd093e7ad4e">conio_display_cursor</a>;</div>
+<div class="line"><a name="l00329"></a><span class="lineno">  329</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a3e6ebb695467a1c1c88fdcd093e7ad4e">conio_display_cursor</a> = onoff;</div>
+<div class="line"><a name="l00330"></a><span class="lineno">  330</span>&#160;    <span class="keywordflow">return</span> old;</div>
+<div class="line"><a name="l00331"></a><span class="lineno">  331</span>&#160;}</div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_a3e6ebb695467a1c1c88fdcd093e7ad4e"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#a3e6ebb695467a1c1c88fdcd093e7ad4e">CX16_CONIO::conio_display_cursor</a></div><div class="ttdeci">unsigned byte conio_display_cursor</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00046">cx16-conio.c:46</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_aa41c3e749d387a36503898e82f4a3a8f_icgraph.png" border="0" usemap="#acx16-conio_8c_aa41c3e749d387a36503898e82f4a3a8f_icgraph" alt=""/></div>
@@ -783,7 +983,18 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00156">156</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;                                              {</div>
+<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;    <span class="keywordflow">if</span>(y&gt;<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>) y = 0;</div>
+<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;    <span class="keywordflow">if</span>(x&gt;=<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a>) x = 0;</div>
+<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160;    <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = x;</div>
+<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;    <a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = y;</div>
+<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> line_offset = (<span class="keywordtype">unsigned</span> int)y &lt;&lt; <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a52fb9d39196ef1784b708521754f013b">conio_rowshift</a>;</div>
+<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;    <a class="code" href="cx16-conio_8c.html#a3b29b962a5a54203d342df21de3d3bce">conio_line_text</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = line_offset;</div>
+<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160;}</div>
+<div class="ttc" id="astruct_c_x16___c_o_n_i_o_html_a52fb9d39196ef1784b708521754f013b"><div class="ttname"><a href="struct_c_x16___c_o_n_i_o.html#a52fb9d39196ef1784b708521754f013b">CX16_CONIO::conio_rowshift</a></div><div class="ttdeci">byte conio_rowshift</div><div class="ttdef"><b>Definition:</b> <a href="cx16-conio_8c_source.html#l00044">cx16-conio.c:44</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_aad870ca9565b19650c2ad56e8ffb1427_icgraph.png" border="0" usemap="#acx16-conio_8c_aad870ca9565b19650c2ad56e8ffb1427_icgraph" alt=""/></div>
@@ -828,7 +1039,21 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00263">263</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00263"></a><span class="lineno">  263</span>&#160;                           {</div>
+<div class="line"><a name="l00264"></a><span class="lineno">  264</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">byte</span> cy = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a> - <a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00265"></a><span class="lineno">  265</span>&#160;    cy -= 1;</div>
+<div class="line"><a name="l00266"></a><span class="lineno">  266</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">byte</span> width = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a> * 2;</div>
+<div class="line"><a name="l00267"></a><span class="lineno">  267</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">byte</span> i=cy; i&gt;0; i--) {</div>
+<div class="line"><a name="l00268"></a><span class="lineno">  268</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> line = (<a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] + i - 1) &lt;&lt; <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a52fb9d39196ef1784b708521754f013b">conio_rowshift</a>;</div>
+<div class="line"><a name="l00269"></a><span class="lineno">  269</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> start = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">conio_screen_text</a> + line;</div>
+<div class="line"><a name="l00270"></a><span class="lineno">  270</span>&#160;        <a class="code" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae">cx16_cpy_vram_from_vram_inc</a>(0, start+<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a588aff1076afcfc2554b01e7afbd9140">conio_rowskip</a>, <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>, 0, start, <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>, width);</div>
+<div class="line"><a name="l00271"></a><span class="lineno">  271</span>&#160;    }</div>
+<div class="line"><a name="l00272"></a><span class="lineno">  272</span>&#160;    <a class="code" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d">clearline</a>();</div>
+<div class="line"><a name="l00273"></a><span class="lineno">  273</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_ae302ed11ecaad0539cdfce00749240ae"><div class="ttname"><a href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae">cx16_cpy_vram_from_vram_inc</a></div><div class="ttdeci">void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned char dinc, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned char sinc, unsigned int num)</div><div class="ttdoc">Copy block of memory from vram to vram with specified vera increments/decrements.   Copies num bytes ...</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8c_source.html#l00296">cx16.c:296</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a7cbf9482f10916c510261a893aa9c86b_cgraph.png" border="0" usemap="#acx16-conio_8c_a7cbf9482f10916c510261a893aa9c86b_cgraph" alt=""/></div>
@@ -836,7 +1061,9 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,35,89,61"/>
 <area shape="rect" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="174,5,245,32"/>
 <area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="137,57,281,98"/>
-<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="329,5,469,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="336,5,476,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="329,57,483,98"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="329,122,483,163"/>
 </map>
 </div>
 
@@ -856,7 +1083,19 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00276">276</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00276"></a><span class="lineno">  276</span>&#160;                {</div>
+<div class="line"><a name="l00277"></a><span class="lineno">  277</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">byte</span> cy = <a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00278"></a><span class="lineno">  278</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">byte</span> width = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a> * 2;</div>
+<div class="line"><a name="l00279"></a><span class="lineno">  279</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">byte</span> i=1; i&lt;=cy; i++) {</div>
+<div class="line"><a name="l00280"></a><span class="lineno">  280</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> line = (i-1) &lt;&lt; <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a52fb9d39196ef1784b708521754f013b">conio_rowshift</a>;</div>
+<div class="line"><a name="l00281"></a><span class="lineno">  281</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> start = <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">conio_screen_text</a> + line;</div>
+<div class="line"><a name="l00282"></a><span class="lineno">  282</span>&#160;        <a class="code" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae">cx16_cpy_vram_from_vram_inc</a>(0, start, <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>, 0, start+<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a588aff1076afcfc2554b01e7afbd9140">conio_rowskip</a>, <a class="code" href="cx16-vera_8h.html#aa31a7dd339f45a8c053380a8c383c109">VERA_INC_1</a>, width);</div>
+<div class="line"><a name="l00283"></a><span class="lineno">  283</span>&#160;    }</div>
+<div class="line"><a name="l00284"></a><span class="lineno">  284</span>&#160;    <a class="code" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d">clearline</a>();</div>
+<div class="line"><a name="l00285"></a><span class="lineno">  285</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a4ab16addc897221cefb871898cf2978c_cgraph.png" border="0" usemap="#acx16-conio_8c_a4ab16addc897221cefb871898cf2978c_cgraph" alt=""/></div>
@@ -864,7 +1103,9 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,35,73,61"/>
 <area shape="rect" href="cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="158,5,229,32"/>
 <area shape="rect" href="cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="121,57,265,98"/>
-<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="313,5,453,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#ab7c5703bfe8d1e3c54f7ac7acc476932" title=" " alt="" coords="320,5,460,32"/>
+<area shape="rect" href="cx16-veralib_8h.html#a5d8d4ff49df4408210a62b42da6882f4" title=" " alt="" coords="313,57,467,98"/>
+<area shape="rect" href="cx16-veralib_8h.html#a46829504472507546290d9bf10283d1f" title=" " alt="" coords="313,122,467,163"/>
 </map>
 </div>
 <div class="dynheader">
@@ -912,6 +1153,50 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00087">87</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;                          {</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160; </div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="keywordtype">char</span> ch = 0;</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="keywordtype">char</span>* <span class="keyword">const</span> chptr = &amp;ch;</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="keywordtype">char</span>* <span class="keyword">const</span> IN_DEV = (<span class="keywordtype">char</span>*)$028A;        <span class="comment">// Current input device number</span></div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="keywordtype">char</span>* <span class="keyword">const</span> GETIN  = (<span class="keywordtype">char</span>*)$FFE4;        <span class="comment">// CBM GETIN API</span></div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160; </div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    kickasm(uses chptr, uses IN_DEV, uses GETIN) {{</div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160; </div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;        jsr _kbhit</div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;        bne L3</div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160; </div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;        jmp continue1</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160; </div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;        .var via1 = $9f60                  <span class="comment">//VIA#1</span></div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;        .var d1pra = via1+1</div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160; </div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    _kbhit:</div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;        ldy     d1pra       <span class="comment">// The count of keys pressed is stored in RAM bank 0.</span></div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;        stz     d1pra       <span class="comment">// Set d1pra to zero to access RAM bank 0.</span></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;        lda     $A00A       <span class="comment">// Get number of characters from this address in the ROM of the CX16 (ROM 38).</span></div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;        sty     d1pra       <span class="comment">// Set d1pra to previous value.</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;        rts</div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160; </div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    L3:</div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;        ldy     IN_DEV          <span class="comment">// Save current input device</span></div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;        stz     IN_DEV          <span class="comment">// Keyboard</span></div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;        phy</div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;        jsr     GETIN           <span class="comment">// Read char, and return in .A</span></div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;        ply</div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;        sta     chptr           <span class="comment">// Store the character read in ch</span></div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;        sty     IN_DEV          <span class="comment">// Restore input device</span></div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;        ldx     #&gt;$0000</div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;        rts</div>
+<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160; </div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;    continue1:</div>
+<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;        nop</div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;     }}</div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160; </div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;    <span class="keywordflow">return</span> ch;</div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="aa9c95d1a4e04fe66e549d723776e0b24"></a>
@@ -929,7 +1214,24 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00348">348</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00348"></a><span class="lineno">  348</span>&#160;                                      {</div>
+<div class="line"><a name="l00349"></a><span class="lineno">  349</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a> = layer;</div>
+<div class="line"><a name="l00350"></a><span class="lineno">  350</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#ac4d2e8cb4105226e228e340c2cf0b94f">conio_screen_bank</a> = <a class="code" href="cx16-veralib_8h.html#a393c7db17d3b795ea9dd2948da1af995">vera_layer_get_mapbase_bank</a>(layer);</div>
+<div class="line"><a name="l00351"></a><span class="lineno">  351</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a497f3c015aaf2d25a2f303e56c7995b7">conio_screen_text</a> = <a class="code" href="cx16-veralib_8h.html#a5abd9e1e8e3a25eba7b866a9cd85b670">vera_layer_get_mapbase_offset</a>(layer);</div>
+<div class="line"><a name="l00352"></a><span class="lineno">  352</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#aab314f2e36ad3e73c9aa090a816196d9">conio_map_width</a> = <a class="code" href="cx16-veralib_8h.html#a2f8fc9875e972aaf46adf7d27d8db3c6">vera_layer_get_width</a>(layer);</div>
+<div class="line"><a name="l00353"></a><span class="lineno">  353</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#aa77f695147700f5c0cd3d3d195d0cdbd">conio_map_height</a> = <a class="code" href="cx16-veralib_8h.html#adf5e85a781920e7adefed1ffb76f08c0">vera_layer_get_height</a>(layer);</div>
+<div class="line"><a name="l00354"></a><span class="lineno">  354</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a52fb9d39196ef1784b708521754f013b">conio_rowshift</a> = <a class="code" href="cx16-veralib_8h.html#a5716e23b53578781bb391d51dfdca6e4">vera_layer_get_rowshift</a>(layer);</div>
+<div class="line"><a name="l00355"></a><span class="lineno">  355</span>&#160;    <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a588aff1076afcfc2554b01e7afbd9140">conio_rowskip</a> = <a class="code" href="cx16-veralib_8h.html#a0d8a6566895ce4910013648ddd17c41b">vera_layer_get_rowskip</a>(layer);</div>
+<div class="line"><a name="l00356"></a><span class="lineno">  356</span>&#160;}</div>
+<div class="ttc" id="acx16-veralib_8h_html_a0d8a6566895ce4910013648ddd17c41b"><div class="ttname"><a href="cx16-veralib_8h.html#a0d8a6566895ce4910013648ddd17c41b">vera_layer_get_rowskip</a></div><div class="ttdeci">word vera_layer_get_rowskip(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00552">cx16-veralib.c:552</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a2f8fc9875e972aaf46adf7d27d8db3c6"><div class="ttname"><a href="cx16-veralib_8h.html#a2f8fc9875e972aaf46adf7d27d8db3c6">vera_layer_get_width</a></div><div class="ttdeci">word vera_layer_get_width(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00271">cx16-veralib.c:271</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a393c7db17d3b795ea9dd2948da1af995"><div class="ttname"><a href="cx16-veralib_8h.html#a393c7db17d3b795ea9dd2948da1af995">vera_layer_get_mapbase_bank</a></div><div class="ttdeci">byte vera_layer_get_mapbase_bank(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00388">cx16-veralib.c:388</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a5716e23b53578781bb391d51dfdca6e4"><div class="ttname"><a href="cx16-veralib_8h.html#a5716e23b53578781bb391d51dfdca6e4">vera_layer_get_rowshift</a></div><div class="ttdeci">byte vera_layer_get_rowshift(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00545">cx16-veralib.c:545</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_a5abd9e1e8e3a25eba7b866a9cd85b670"><div class="ttname"><a href="cx16-veralib_8h.html#a5abd9e1e8e3a25eba7b866a9cd85b670">vera_layer_get_mapbase_offset</a></div><div class="ttdeci">word vera_layer_get_mapbase_offset(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00395">cx16-veralib.c:395</a></div></div>
+<div class="ttc" id="acx16-veralib_8h_html_adf5e85a781920e7adefed1ffb76f08c0"><div class="ttname"><a href="cx16-veralib_8h.html#adf5e85a781920e7adefed1ffb76f08c0">vera_layer_get_height</a></div><div class="ttdeci">word vera_layer_get_height(byte layer)</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00278">cx16-veralib.c:278</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_aa9c95d1a4e04fe66e549d723776e0b24_cgraph.png" border="0" usemap="#acx16-conio_8c_aa9c95d1a4e04fe66e549d723776e0b24_cgraph" alt=""/></div>
@@ -980,7 +1282,22 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00166">166</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;                                                    {</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;    <span class="comment">// VERA returns in VERA_DC_HSCALE the value of 128 when 80 columns is used in text mode,</span></div>
+<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;    <span class="comment">// and the value of 64 when 40 columns is used in text mode.</span></div>
+<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;    <span class="comment">// Basically, 40 columns mode in the VERA is a double scan mode.</span></div>
+<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160;    <span class="comment">// Same for the VERA_DC_VSCALE mode, but then the subdivision is 60 or 30 rows.</span></div>
+<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;    <span class="comment">// I still need to test the other modes, but this will suffice for now for the pure text modes.</span></div>
+<div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160;    <span class="keywordtype">char</span> <a class="code" href="cx16-veralib_8c.html#a75eaf2891a844e2d37429012a4c1cdeb">hscale</a> = (*VERA_DC_HSCALE) &gt;&gt; 7;</div>
+<div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160;    *x = 40 &lt;&lt; <a class="code" href="cx16-veralib_8c.html#a75eaf2891a844e2d37429012a4c1cdeb">hscale</a>;</div>
+<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;    <span class="keywordtype">char</span> vscale = (*VERA_DC_VSCALE) &gt;&gt; 7;</div>
+<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;    *y = 30 &lt;&lt; vscale;</div>
+<div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160;    <span class="comment">//printf(&quot;%u, %u\n&quot;, *x, *y);</span></div>
+<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;}</div>
+<div class="ttc" id="acx16-veralib_8c_html_a75eaf2891a844e2d37429012a4c1cdeb"><div class="ttname"><a href="cx16-veralib_8c.html#a75eaf2891a844e2d37429012a4c1cdeb">hscale</a></div><div class="ttdeci">__mem byte hscale[4]</div><div class="ttdef"><b>Definition:</b> <a href="cx16-veralib_8c_source.html#l00037">cx16-veralib.c:37</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_a0786950909533b415a812ed89e9f42f8_icgraph.png" border="0" usemap="#acx16-conio_8c_a0786950909533b415a812ed89e9f42f8_icgraph" alt=""/></div>
@@ -1015,6 +1332,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00180">180</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00180"></a><span class="lineno">  180</span>&#160;                            {</div>
+<div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a646f7cbfcfd210da096c790270ae143b">conio_screen_width</a>;</div>
+<div class="line"><a name="l00182"></a><span class="lineno">  182</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a31b779f33fd32e9bdd79df4a94cb7eee"></a>
@@ -1040,6 +1362,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00185">185</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00185"></a><span class="lineno">  185</span>&#160;                            {</div>
+<div class="line"><a name="l00186"></a><span class="lineno">  186</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#a080e5a3f3e9ca321e2ff0d951b94ad86">conio_screen_height</a>;</div>
+<div class="line"><a name="l00187"></a><span class="lineno">  187</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ab5b88d60a1ae4b230d9012fb6dc85daf"></a>
@@ -1058,6 +1385,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00336">336</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00336"></a><span class="lineno">  336</span>&#160;                                          {</div>
+<div class="line"><a name="l00337"></a><span class="lineno">  337</span>&#160;    <span class="keywordtype">char</span> old = <a class="code" href="cx16-conio_8c.html#a723a86e9a45ec6b38a5b92f2d71432ee">conio_scroll_enable</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00338"></a><span class="lineno">  338</span>&#160;    <a class="code" href="cx16-conio_8c.html#a723a86e9a45ec6b38a5b92f2d71432ee">conio_scroll_enable</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>] = onoff;</div>
+<div class="line"><a name="l00339"></a><span class="lineno">  339</span>&#160;    <span class="keywordflow">return</span> old;</div>
+<div class="line"><a name="l00340"></a><span class="lineno">  340</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ac9ca3e866961544a489cc8e12babba5c"></a>
@@ -1075,7 +1409,12 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00363">363</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00363"></a><span class="lineno">  363</span>&#160;                           {</div>
+<div class="line"><a name="l00364"></a><span class="lineno">  364</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16-veralib_8h.html#a3fa83b1c12e9d60e8b696f2014003ab0">vera_layer_set_textcolor</a>(<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>, color);</div>
+<div class="line"><a name="l00365"></a><span class="lineno">  365</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="cx16-conio_8c_ac9ca3e866961544a489cc8e12babba5c_cgraph.png" border="0" usemap="#acx16-conio_8c_ac9ca3e866961544a489cc8e12babba5c_cgraph" alt=""/></div>
@@ -1111,6 +1450,11 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00190">190</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00190"></a><span class="lineno">  190</span>&#160;                           {</div>
+<div class="line"><a name="l00191"></a><span class="lineno">  191</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16-conio_8c.html#adaf13211d96ba1434266afcdae142768">conio_cursor_x</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00192"></a><span class="lineno">  192</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="add38816a8cfde5be230110f58792f6f8"></a>
@@ -1137,6 +1481,11 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00195">195</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00195"></a><span class="lineno">  195</span>&#160;                           {</div>
+<div class="line"><a name="l00196"></a><span class="lineno">  196</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="cx16-conio_8c.html#ae1c88876fe57321035a40975f510a3bd">conio_cursor_y</a>[<a class="code" href="cx16-conio_8c.html#ad538ec70a21f0622e31b827126abe438">cx16_conio</a>.<a class="code" href="struct_c_x16___c_o_n_i_o.html#abbae980ec306819c4f529a7644ab419e">conio_screen_layer</a>];</div>
+<div class="line"><a name="l00197"></a><span class="lineno">  197</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
@@ -1152,6 +1501,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00051">51</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+
 </div>
 </div>
 <a id="ae1c88876fe57321035a40975f510a3bd"></a>
@@ -1165,6 +1516,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00053">53</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
 
 </div>
 </div>
@@ -1180,6 +1533,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00055">55</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+
 </div>
 </div>
 <a id="a723a86e9a45ec6b38a5b92f2d71432ee"></a>
@@ -1193,6 +1548,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00058">58</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
 
 </div>
 </div>
@@ -1208,16 +1565,14 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="cx16-conio_8c_source.html#l00061">61</a> of file <a class="el" href="cx16-conio_8c_source.html">cx16-conio.c</a>.</p>
+
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li><li class="navelem"><a class="el" href="cx16-conio_8c.html">cx16-conio.c</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

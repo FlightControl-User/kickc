@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('mega65-memorymapper_8h.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('mega65-memorymapper_8h.html',''); init
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#func-members">Functions</a> &#124;
@@ -164,7 +148,27 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8c_source.html#l00034">34</a> of file <a class="el" href="mega65-memorymapper_8c_source.html">mega65-memorymapper.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;                                                                                                        {</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;    <span class="comment">// lower blocks offset page low</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;    <span class="keywordtype">char</span> aVal = &lt;lowerPageOffset;</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    <span class="comment">// lower blocks to map + lower blocks offset high nibble</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="keywordtype">char</span> xVal = (remapBlocks &lt;&lt; 4)   | (&gt;lowerPageOffset &amp; 0xf);</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    <span class="comment">// upper blocks offset page</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    <span class="keywordtype">char</span> yVal = &lt;upperPageOffset;</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    <span class="comment">// upper blocks to map + upper blocks offset page high nibble</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    <span class="keywordtype">char</span> zVal = (remapBlocks &amp; 0xf0) | (&gt;upperPageOffset &amp; 0xf);</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    <span class="keyword">asm</span> {</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;        lda aVal    <span class="comment">// lower blocks offset page low</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;        ldx xVal    <span class="comment">// lower blocks to map + lower blocks offset high nibble</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;        ldy yVal    <span class="comment">// upper blocks offset page</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;        ldz zVal    <span class="comment">// upper blocks to map + upper blocks offset page high nibble</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;        map</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        eom</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    }</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="mega65-memorymapper_8h_a7ffc55fbd7355ef574e6881c69d831af_icgraph.png" border="0" usemap="#amega65-memorymapper_8h_a7ffc55fbd7355ef574e6881c69d831af_icgraph" alt=""/></div>
@@ -209,6 +213,35 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8c_source.html#l00092">92</a> of file <a class="el" href="mega65-memorymapper_8c_source.html">mega65-memorymapper.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;                                                                                                              {</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="comment">// lower blocks offset megabytes</span></div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keywordtype">char</span> lMb = &gt;((<span class="keywordtype">unsigned</span> int)(lowerPageOffset&gt;&gt;4));</div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="comment">// upper blocks offset megabytes</span></div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="keywordtype">char</span> uMb = &gt;((<span class="keywordtype">unsigned</span> int)(upperPageOffset&gt;&gt;4));</div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="comment">// lower blocks offset page low</span></div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keywordtype">char</span> aVal = &lt; &lt;lowerPageOffset;</div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="comment">// lower blocks to map + lower blocks offset high nibble</span></div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="keywordtype">char</span> xVal = (remapBlocks &lt;&lt; 4)   | (&gt; &lt;lowerPageOffset &amp; 0xf);</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="comment">// upper blocks offset page</span></div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="keywordtype">char</span> yVal = &lt; &lt;upperPageOffset;</div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="comment">// upper blocks to map + upper blocks offset page high nibble</span></div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keywordtype">char</span> zVal = (remapBlocks &amp; 0xf0) | (&gt; &lt;upperPageOffset &amp; 0xf);</div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="keyword">asm</span> {</div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;        lda lMb     <span class="comment">// lower blocks offset megabytes</span></div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;        ldx #$0f    <span class="comment">// lower signal for MB offset</span></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;        ldy uMb     <span class="comment">// upper blocks offset megabytes</span></div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;        ldz #$0f    <span class="comment">// upper signal for MB offset</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;        map</div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;        lda aVal    <span class="comment">// lower blocks offset page low</span></div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;        ldx xVal    <span class="comment">// lower blocks to map + lower blocks offset high nibble</span></div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;        ldy yVal    <span class="comment">// upper blocks offset page</span></div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;        ldz zVal    <span class="comment">// upper blocks to map + upper blocks offset page high nibble</span></div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;        map</div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;        eom</div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    }</div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a676d03637e3e779b93f255e2b58cbec0"></a>
@@ -236,7 +269,18 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8c_source.html#l00058">58</a> of file <a class="el" href="mega65-memorymapper_8c_source.html">mega65-memorymapper.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;                                                                        {</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// Find the page offset (the number of pages to offset the block)</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> pageOffset = memoryPage-blockPage;</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// Which block is being remapped? (0-7)</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="keywordtype">char</span> block = blockPage / $20;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="keywordtype">char</span> blockBits = 1&lt;&lt;block;</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <a class="code" href="mega65-memorymapper_8c.html#a7ffc55fbd7355ef574e6881c69d831af">memoryRemap</a>(blockBits, pageOffset, pageOffset);</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;}</div>
+<div class="ttc" id="amega65-memorymapper_8c_html_a7ffc55fbd7355ef574e6881c69d831af"><div class="ttname"><a href="mega65-memorymapper_8c.html#a7ffc55fbd7355ef574e6881c69d831af">memoryRemap</a></div><div class="ttdeci">void memoryRemap(unsigned char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)</div><div class="ttdef"><b>Definition:</b> <a href="mega65-memorymapper_8c_source.html#l00034">mega65-memorymapper.c:34</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="mega65-memorymapper_8h_a676d03637e3e779b93f255e2b58cbec0_cgraph.png" border="0" usemap="#amega65-memorymapper_8h_a676d03637e3e779b93f255e2b58cbec0_cgraph" alt=""/></div>
@@ -261,6 +305,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00010">10</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
+
 </div>
 </div>
 <a id="a579a692c7de456583d3d5491fc38aeaa"></a>
@@ -274,6 +320,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00012">12</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
 
 </div>
 </div>
@@ -289,6 +337,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00014">14</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
+
 </div>
 </div>
 <a id="a2b4e3d056998305d20295e6d16ee4fcc"></a>
@@ -302,6 +352,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00016">16</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
 
 </div>
 </div>
@@ -317,6 +369,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00018">18</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
+
 </div>
 </div>
 <a id="afa172b14273acadd102c4a29686f834b"></a>
@@ -330,6 +384,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00020">20</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
 
 </div>
 </div>
@@ -345,6 +401,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00022">22</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
+
 </div>
 </div>
 <a id="a2ee8461f2071d746a2bde0352d3bec99"></a>
@@ -359,16 +417,14 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="mega65-memorymapper_8h_source.html#l00024">24</a> of file <a class="el" href="mega65-memorymapper_8h_source.html">mega65-memorymapper.h</a>.</p>
+
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="mega65-memorymapper_8h.html">mega65-memorymapper.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

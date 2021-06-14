@@ -106,7 +106,7 @@ void bitmap_plot(word x, word y, byte c) {
     dword plotter = plot_x+plot_y;
     byte bitshift = __bitmap_plot_bitshift[x];
     c = bitshift?c<<(bitshift):c;
-    vera_vram_address0(plotter,VERA_INC_0);
+    vera_vram_data0_address(plotter,VERA_INC_0);
     *VERA_DATA0 = (*VERA_DATA0 & ~__bitmap_plot_bitmask[x]) | c;
 }
 

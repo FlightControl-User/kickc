@@ -3,17 +3,57 @@
 
 // Author: Sven Van de Velde
 
+
 #include <cx16-vera.h>
 
 // --- VERA function encapsulation ---
 
+enum vera_inc_dec {
+    vera_inc_0 = 0,
+    vera_inc_1 = 16,
+    vera_inc_2 = 32,
+    vera_inc_4 = 48,
+    vera_inc_8 = 64,
+    vera_inc_16 = 80,
+    vera_inc_32 = 96,
+    vera_inc_64 = 112,
+    vera_inc_128 = 128,
+    vera_inc_256 = 144,
+    vera_inc_512 = 160,
+    vera_inc_40 = 176,
+    vera_inc_80 = 192,
+    vera_inc_160 = 208,
+    vera_inc_320 = 224,
+    vera_inc_640 = 240,
+    vera_dec_0 = 8,
+    vera_dec_1 = 24,
+    vera_dec_2 = 40,
+    vera_dec_4 = 56,
+    vera_dec_8 = 72,
+    vera_dec_16 = 88,
+    vera_dec_32 = 104,
+    vera_dec_64 = 120,
+    vera_dec_128 = 136,
+    vera_dec_256 = 152,
+    vera_dec_512 = 168,
+    vera_dec_40 = 184,
+    vera_dec_80 = 200,
+    vera_dec_160 = 216,
+    vera_dec_320 = 232,
+    vera_dec_640 = 248
+};
+
+typedef char vera_bank;
+typedef unsigned int vera_offset;
 
 // --- VERA addressing ---
 
 dword vera_ptr_to_address(byte bank, char* ptr);
-inline void vera_vram_bank_offset(byte bank, word offset, byte incr);
-inline void vera_vram_address0(dword bankaddr, byte incr);
-inline void vera_vram_address1(dword bankaddr, byte incr);
+
+inline void vera_vram_data0_address(dword bankaddr, enum vera_inc_dec inc_dec);
+inline void vera_vram_data1_address(dword bankaddr, enum vera_inc_dec inc_dec);
+inline void vera_vram_data0_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
+inline void vera_vram_data1_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
 
 // --- VERA active display management ---
 
@@ -30,8 +70,8 @@ word vera_display_get_width();
 void vera_layer_set_config(byte layer, byte config);
 byte vera_layer_get_config(byte layer);
 void vera_layer_set_text_color_mode( byte layer, byte color_mode );
-void vera_layer_set_bitmap_mode( byte layer );
-void vera_layer_set_tilemap_mode( byte layer );
+void vera_layer_set_bitmap_mode(byte layer );
+void vera_layer_set_tilemap_mode(byte layer );
 inline void vera_layer_set_width_32(byte layer);
 inline void vera_layer_set_width_64(byte layer);
 inline void vera_layer_set_width_128(byte layer);

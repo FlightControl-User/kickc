@@ -15,8 +15,6 @@
 #ifndef __CX16__
 #error "Target platform must be cx16"
 #endif
-#include <cx16-vera.h>
-#include <cx16-veralib.h>
 #include <mos6522.h>
 
 #pragma zp_reserve(0x01, 0x02, 0x80..0xA8, 0xFE, 0xFF)
@@ -42,7 +40,7 @@ struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
  * Port B Bit  0   MOUSE PS/2 DAT  
  * Port B Bit  1   MOUSE PS/2 CLK  
  * Port B Bits 2-7 [TBD]  
- * NOTE: The pin assignment of the NES/SNES controller is likely to change.   
+ * kNOTE: The pin assignment of the NES/SNES controller is likely to change.   
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
@@ -100,6 +98,8 @@ inline cx16_size_packed  cx16_size_pack(cx16_size size);
 inline cx16_size         cx16_size_unpack(cx16_size_packed size_packed);
 
 
+#include <cx16-vera.h>
+#include <cx16-veralib.h>
 
 inline dword cx16_bram_user();
 
@@ -114,5 +114,6 @@ void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram,
 void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned int num );
 void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_bram, cx16_ptr sptr_bram, unsigned int num );
 void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned int data, unsigned int num );
+
 
 

@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('c64-print_8h_source.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('c64-print_8h_source.html',''); initRes
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="headertitle">
 <div class="title">c64-print.h</div>  </div>
@@ -165,39 +149,35 @@ $(document).ready(function(){initNavTree('c64-print_8h_source.html',''); initRes
 <div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160; </div>
 <div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;<span class="comment">// Set the screen to print on. Also resets current line/char cursor.</span></div>
 <div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;<span class="keywordtype">void</span> <a class="code" href="c64-print_8h.html#ae82917de71375c8035b16be6af99a108">print_set_screen</a>(<span class="keywordtype">char</span>*  screen);</div>
-<div class="ttc" id="ac64-print_8h_html_a1b4c76ee4429672ce85232fe5b9a6865"><div class="ttname"><a href="c64-print_8h.html#a1b4c76ee4429672ce85232fe5b9a6865">print_sint</a></div><div class="ttdeci">void print_sint(signed int w)</div><div class="ttdef"><b>Definition:</b> c64-print.c:50</div></div>
-<div class="ttc" id="ac64-print_8h_html_a1ed8ba70fca08fbbaf829cfc1199b97f"><div class="ttname"><a href="c64-print_8h.html#a1ed8ba70fca08fbbaf829cfc1199b97f">print_ulong</a></div><div class="ttdeci">void print_ulong(unsigned long dw)</div><div class="ttdef"><b>Definition:</b> c64-print.c:129</div></div>
-<div class="ttc" id="ac64-print_8h_html_a39af98d8c65e1af2d4559991db67ddac"><div class="ttname"><a href="c64-print_8h.html#a39af98d8c65e1af2d4559991db67ddac">print_slong</a></div><div class="ttdeci">void print_slong(signed long dw)</div><div class="ttdef"><b>Definition:</b> c64-print.c:150</div></div>
-<div class="ttc" id="ac64-print_8h_html_a44021f10814fdb94a8e770f2c046d10b"><div class="ttname"><a href="c64-print_8h.html#a44021f10814fdb94a8e770f2c046d10b">print_schar_at</a></div><div class="ttdeci">void print_schar_at(signed char b, char *at)</div><div class="ttdef"><b>Definition:</b> c64-print.c:78</div></div>
-<div class="ttc" id="ac64-print_8h_html_a558bc3e357c26bca3b4a3ad3e021e28d"><div class="ttname"><a href="c64-print_8h.html#a558bc3e357c26bca3b4a3ad3e021e28d">print_ulong_at</a></div><div class="ttdeci">void print_ulong_at(unsigned long dw, char *at)</div><div class="ttdef"><b>Definition:</b> c64-print.c:144</div></div>
-<div class="ttc" id="ac64-print_8h_html_a6700301f0968f4eeab0433e2f28fd96b"><div class="ttname"><a href="c64-print_8h.html#a6700301f0968f4eeab0433e2f28fd96b">print_uchar</a></div><div class="ttdeci">void print_uchar(char b)</div><div class="ttdef"><b>Definition:</b> c64-print.c:163</div></div>
-<div class="ttc" id="ac64-print_8h_html_a73f338a29c1352379d272dda4b95366c"><div class="ttname"><a href="c64-print_8h.html#a73f338a29c1352379d272dda4b95366c">print_uint</a></div><div class="ttdeci">void print_uint(unsigned int w)</div><div class="ttdef"><b>Definition:</b> c64-print.c:89</div></div>
-<div class="ttc" id="ac64-print_8h_html_a779b306d293c54fb58d11ed47184d904"><div class="ttname"><a href="c64-print_8h.html#a779b306d293c54fb58d11ed47184d904">print_uchar_decimal</a></div><div class="ttdeci">void print_uchar_decimal(char b)</div><div class="ttdef"><b>Definition:</b> c64-print.c:98</div></div>
+<div class="ttc" id="ac64-print_8h_html_a1b4c76ee4429672ce85232fe5b9a6865"><div class="ttname"><a href="c64-print_8h.html#a1b4c76ee4429672ce85232fe5b9a6865">print_sint</a></div><div class="ttdeci">void print_sint(signed int w)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00050">c64-print.c:50</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a1ed8ba70fca08fbbaf829cfc1199b97f"><div class="ttname"><a href="c64-print_8h.html#a1ed8ba70fca08fbbaf829cfc1199b97f">print_ulong</a></div><div class="ttdeci">void print_ulong(unsigned long dw)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00129">c64-print.c:129</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a39af98d8c65e1af2d4559991db67ddac"><div class="ttname"><a href="c64-print_8h.html#a39af98d8c65e1af2d4559991db67ddac">print_slong</a></div><div class="ttdeci">void print_slong(signed long dw)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00150">c64-print.c:150</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a44021f10814fdb94a8e770f2c046d10b"><div class="ttname"><a href="c64-print_8h.html#a44021f10814fdb94a8e770f2c046d10b">print_schar_at</a></div><div class="ttdeci">void print_schar_at(signed char b, char *at)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00078">c64-print.c:78</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a558bc3e357c26bca3b4a3ad3e021e28d"><div class="ttname"><a href="c64-print_8h.html#a558bc3e357c26bca3b4a3ad3e021e28d">print_ulong_at</a></div><div class="ttdeci">void print_ulong_at(unsigned long dw, char *at)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00144">c64-print.c:144</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a6700301f0968f4eeab0433e2f28fd96b"><div class="ttname"><a href="c64-print_8h.html#a6700301f0968f4eeab0433e2f28fd96b">print_uchar</a></div><div class="ttdeci">void print_uchar(char b)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00163">c64-print.c:163</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a73f338a29c1352379d272dda4b95366c"><div class="ttname"><a href="c64-print_8h.html#a73f338a29c1352379d272dda4b95366c">print_uint</a></div><div class="ttdeci">void print_uint(unsigned int w)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00089">c64-print.c:89</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a779b306d293c54fb58d11ed47184d904"><div class="ttname"><a href="c64-print_8h.html#a779b306d293c54fb58d11ed47184d904">print_uchar_decimal</a></div><div class="ttdeci">void print_uchar_decimal(char b)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00098">c64-print.c:98</a></div></div>
 <div class="ttc" id="ac64-print_8h_html_a7a2ec9dfd93048f66566e5eafb266111"><div class="ttname"><a href="c64-print_8h.html#a7a2ec9dfd93048f66566e5eafb266111">print_sint_decimal</a></div><div class="ttdeci">void print_sint_decimal(int w)</div></div>
-<div class="ttc" id="ac64-print_8h_html_a81ac385b6a58687a8a1e036b544d0ada"><div class="ttname"><a href="c64-print_8h.html#a81ac385b6a58687a8a1e036b544d0ada">print_str_at</a></div><div class="ttdeci">void print_str_at(char *str, char *at)</div><div class="ttdef"><b>Definition:</b> c64-print.c:35</div></div>
-<div class="ttc" id="ac64-print_8h_html_a8428d117f0f03c568fb44855b885d1a5"><div class="ttname"><a href="c64-print_8h.html#a8428d117f0f03c568fb44855b885d1a5">print_schar</a></div><div class="ttdeci">void print_schar(signed char b)</div><div class="ttdef"><b>Definition:</b> c64-print.c:61</div></div>
-<div class="ttc" id="ac64-print_8h_html_a95a463faeebe05bc853a3a3ffa83c996"><div class="ttname"><a href="c64-print_8h.html#a95a463faeebe05bc853a3a3ffa83c996">print_char</a></div><div class="ttdeci">void print_char(char ch)</div><div class="ttdef"><b>Definition:</b> c64-print.c:183</div></div>
-<div class="ttc" id="ac64-print_8h_html_a9b7afb2f838d7c12c1d454baefcaba71"><div class="ttname"><a href="c64-print_8h.html#a9b7afb2f838d7c12c1d454baefcaba71">print_uchar_at</a></div><div class="ttdeci">void print_uchar_at(char b, char *at)</div><div class="ttdef"><b>Definition:</b> c64-print.c:176</div></div>
-<div class="ttc" id="ac64-print_8h_html_a9d7be686be71086e69d1f84ae0afa452"><div class="ttname"><a href="c64-print_8h.html#a9d7be686be71086e69d1f84ae0afa452">print_str_ln</a></div><div class="ttdeci">void print_str_ln(char *str)</div><div class="ttdef"><b>Definition:</b> c64-print.c:22</div></div>
-<div class="ttc" id="ac64-print_8h_html_aa6fcae4a4669ee2199cdf229a6761bb5"><div class="ttname"><a href="c64-print_8h.html#aa6fcae4a4669ee2199cdf229a6761bb5">print_uint_decimal</a></div><div class="ttdeci">void print_uint_decimal(unsigned int w)</div><div class="ttdef"><b>Definition:</b> c64-print.c:104</div></div>
-<div class="ttc" id="ac64-print_8h_html_aab61864dcf759bae6e6e26c0ba76e41f"><div class="ttname"><a href="c64-print_8h.html#aab61864dcf759bae6e6e26c0ba76e41f">print_uint_at</a></div><div class="ttdeci">void print_uint_at(unsigned int w, char *at)</div><div class="ttdef"><b>Definition:</b> c64-print.c:123</div></div>
-<div class="ttc" id="ac64-print_8h_html_ab585bc531acb24759f2bdc42f2a04297"><div class="ttname"><a href="c64-print_8h.html#ab585bc531acb24759f2bdc42f2a04297">print_ln</a></div><div class="ttdeci">void print_ln()</div><div class="ttdef"><b>Definition:</b> c64-print.c:42</div></div>
-<div class="ttc" id="ac64-print_8h_html_abdf4af845c39a0fd7872f98563efea02"><div class="ttname"><a href="c64-print_8h.html#abdf4af845c39a0fd7872f98563efea02">print_cls</a></div><div class="ttdeci">void print_cls()</div><div class="ttdef"><b>Definition:</b> c64-print.c:193</div></div>
-<div class="ttc" id="ac64-print_8h_html_acbdfad44b656d380d425d40d57b8922b"><div class="ttname"><a href="c64-print_8h.html#acbdfad44b656d380d425d40d57b8922b">print_str</a></div><div class="ttdeci">void print_str(char *str)</div><div class="ttdef"><b>Definition:</b> c64-print.c:28</div></div>
-<div class="ttc" id="ac64-print_8h_html_adc50e2dfafda8279744fb6d737ee12eb"><div class="ttname"><a href="c64-print_8h.html#adc50e2dfafda8279744fb6d737ee12eb">print_schar_pos</a></div><div class="ttdeci">void print_schar_pos(signed char sb, char row, char col)</div><div class="ttdef"><b>Definition:</b> c64-print.c:73</div></div>
-<div class="ttc" id="ac64-print_8h_html_ade8bbd849ddc1858050b1e0ee053f60f"><div class="ttname"><a href="c64-print_8h.html#ade8bbd849ddc1858050b1e0ee053f60f">print_ulong_decimal</a></div><div class="ttdeci">void print_ulong_decimal(unsigned long w)</div><div class="ttdef"><b>Definition:</b> c64-print.c:138</div></div>
-<div class="ttc" id="ac64-print_8h_html_adf982d1a5c4dbee0e392e3b8a68c8839"><div class="ttname"><a href="c64-print_8h.html#adf982d1a5c4dbee0e392e3b8a68c8839">print_str_lines</a></div><div class="ttdeci">void print_str_lines(char *str)</div><div class="ttdef"><b>Definition:</b> c64-print.c:10</div></div>
-<div class="ttc" id="ac64-print_8h_html_ae82917de71375c8035b16be6af99a108"><div class="ttname"><a href="c64-print_8h.html#ae82917de71375c8035b16be6af99a108">print_set_screen</a></div><div class="ttdeci">void print_set_screen(char *screen)</div><div class="ttdef"><b>Definition:</b> c64-print.c:200</div></div>
-<div class="ttc" id="ac64-print_8h_html_af2dcaca0bee0431e7713dc0acc29fd13"><div class="ttname"><a href="c64-print_8h.html#af2dcaca0bee0431e7713dc0acc29fd13">print_char_at</a></div><div class="ttdeci">void print_char_at(char ch, char *at)</div><div class="ttdef"><b>Definition:</b> c64-print.c:188</div></div>
-<div class="ttc" id="ac64-print_8h_html_afb57ce89d1d47183bd5987681bf56731"><div class="ttname"><a href="c64-print_8h.html#afb57ce89d1d47183bd5987681bf56731">print_uchar_pos</a></div><div class="ttdeci">void print_uchar_pos(char b, char row, char col)</div><div class="ttdef"><b>Definition:</b> c64-print.c:171</div></div>
+<div class="ttc" id="ac64-print_8h_html_a81ac385b6a58687a8a1e036b544d0ada"><div class="ttname"><a href="c64-print_8h.html#a81ac385b6a58687a8a1e036b544d0ada">print_str_at</a></div><div class="ttdeci">void print_str_at(char *str, char *at)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00035">c64-print.c:35</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a8428d117f0f03c568fb44855b885d1a5"><div class="ttname"><a href="c64-print_8h.html#a8428d117f0f03c568fb44855b885d1a5">print_schar</a></div><div class="ttdeci">void print_schar(signed char b)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00061">c64-print.c:61</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a95a463faeebe05bc853a3a3ffa83c996"><div class="ttname"><a href="c64-print_8h.html#a95a463faeebe05bc853a3a3ffa83c996">print_char</a></div><div class="ttdeci">void print_char(char ch)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00183">c64-print.c:183</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a9b7afb2f838d7c12c1d454baefcaba71"><div class="ttname"><a href="c64-print_8h.html#a9b7afb2f838d7c12c1d454baefcaba71">print_uchar_at</a></div><div class="ttdeci">void print_uchar_at(char b, char *at)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00176">c64-print.c:176</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_a9d7be686be71086e69d1f84ae0afa452"><div class="ttname"><a href="c64-print_8h.html#a9d7be686be71086e69d1f84ae0afa452">print_str_ln</a></div><div class="ttdeci">void print_str_ln(char *str)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00022">c64-print.c:22</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_aa6fcae4a4669ee2199cdf229a6761bb5"><div class="ttname"><a href="c64-print_8h.html#aa6fcae4a4669ee2199cdf229a6761bb5">print_uint_decimal</a></div><div class="ttdeci">void print_uint_decimal(unsigned int w)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00104">c64-print.c:104</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_aab61864dcf759bae6e6e26c0ba76e41f"><div class="ttname"><a href="c64-print_8h.html#aab61864dcf759bae6e6e26c0ba76e41f">print_uint_at</a></div><div class="ttdeci">void print_uint_at(unsigned int w, char *at)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00123">c64-print.c:123</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_ab585bc531acb24759f2bdc42f2a04297"><div class="ttname"><a href="c64-print_8h.html#ab585bc531acb24759f2bdc42f2a04297">print_ln</a></div><div class="ttdeci">void print_ln()</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00042">c64-print.c:42</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_abdf4af845c39a0fd7872f98563efea02"><div class="ttname"><a href="c64-print_8h.html#abdf4af845c39a0fd7872f98563efea02">print_cls</a></div><div class="ttdeci">void print_cls()</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00193">c64-print.c:193</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_acbdfad44b656d380d425d40d57b8922b"><div class="ttname"><a href="c64-print_8h.html#acbdfad44b656d380d425d40d57b8922b">print_str</a></div><div class="ttdeci">void print_str(char *str)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00028">c64-print.c:28</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_adc50e2dfafda8279744fb6d737ee12eb"><div class="ttname"><a href="c64-print_8h.html#adc50e2dfafda8279744fb6d737ee12eb">print_schar_pos</a></div><div class="ttdeci">void print_schar_pos(signed char sb, char row, char col)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00073">c64-print.c:73</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_ade8bbd849ddc1858050b1e0ee053f60f"><div class="ttname"><a href="c64-print_8h.html#ade8bbd849ddc1858050b1e0ee053f60f">print_ulong_decimal</a></div><div class="ttdeci">void print_ulong_decimal(unsigned long w)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00138">c64-print.c:138</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_adf982d1a5c4dbee0e392e3b8a68c8839"><div class="ttname"><a href="c64-print_8h.html#adf982d1a5c4dbee0e392e3b8a68c8839">print_str_lines</a></div><div class="ttdeci">void print_str_lines(char *str)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00010">c64-print.c:10</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_ae82917de71375c8035b16be6af99a108"><div class="ttname"><a href="c64-print_8h.html#ae82917de71375c8035b16be6af99a108">print_set_screen</a></div><div class="ttdeci">void print_set_screen(char *screen)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00200">c64-print.c:200</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_af2dcaca0bee0431e7713dc0acc29fd13"><div class="ttname"><a href="c64-print_8h.html#af2dcaca0bee0431e7713dc0acc29fd13">print_char_at</a></div><div class="ttdeci">void print_char_at(char ch, char *at)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00188">c64-print.c:188</a></div></div>
+<div class="ttc" id="ac64-print_8h_html_afb57ce89d1d47183bd5987681bf56731"><div class="ttname"><a href="c64-print_8h.html#afb57ce89d1d47183bd5987681bf56731">print_uchar_pos</a></div><div class="ttdeci">void print_uchar_pos(char b, char row, char col)</div><div class="ttdef"><b>Definition:</b> <a href="c64-print_8c_source.html#l00171">c64-print.c:171</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="c64-print_8h.html">c64-print.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

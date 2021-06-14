@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('stdlib_8h.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('stdlib_8h.html',''); initResizable(); 
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#define-members">Macros</a> &#124;
@@ -169,6 +153,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8h_source.html#l00052">52</a> of file <a class="el" href="stdlib_8h_source.html">stdlib.h</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
@@ -190,6 +176,13 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710"></a>HEXADECIMAL&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8h_source.html#l00026">26</a> of file <a class="el" href="stdlib_8h_source.html">stdlib.h</a>.</p>
+<div class="fragment"><div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;{ <a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986">BINARY</a>=2, <a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643">OCTAL</a>=8, <a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6">DECIMAL</a>=10, <a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710">HEXADECIMAL</a>=16 };</div>
+<div class="ttc" id="astdlib_8h_html_a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643"><div class="ttname"><a href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643">OCTAL</a></div><div class="ttdeci">@ OCTAL</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8h_source.html#l00026">stdlib.h:26</a></div></div>
+<div class="ttc" id="astdlib_8h_html_a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710"><div class="ttname"><a href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710">HEXADECIMAL</a></div><div class="ttdeci">@ HEXADECIMAL</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8h_source.html#l00026">stdlib.h:26</a></div></div>
+<div class="ttc" id="astdlib_8h_html_a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986"><div class="ttname"><a href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986">BINARY</a></div><div class="ttdeci">@ BINARY</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8h_source.html#l00026">stdlib.h:26</a></div></div>
+<div class="ttc" id="astdlib_8h_html_a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6"><div class="ttname"><a href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6">DECIMAL</a></div><div class="ttdeci">@ DECIMAL</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8h_source.html#l00026">stdlib.h:26</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
@@ -217,6 +210,14 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00273">273</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00273"></a><span class="lineno">  273</span>&#160;                      {</div>
+<div class="line"><a name="l00274"></a><span class="lineno">  274</span>&#160;    <span class="keywordflow">if</span>(x&lt;0)</div>
+<div class="line"><a name="l00275"></a><span class="lineno">  275</span>&#160;        <span class="keywordflow">return</span> -x;</div>
+<div class="line"><a name="l00276"></a><span class="lineno">  276</span>&#160;    <span class="keywordflow">else</span></div>
+<div class="line"><a name="l00277"></a><span class="lineno">  277</span>&#160;        <span class="keywordflow">return</span> x;</div>
+<div class="line"><a name="l00278"></a><span class="lineno">  278</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="aec327ac88a4cd588e82a8b0ac752b089"></a>
@@ -235,6 +236,26 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00253">253</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00253"></a><span class="lineno">  253</span>&#160;                          {</div>
+<div class="line"><a name="l00254"></a><span class="lineno">  254</span>&#160;    <span class="keywordtype">int</span> res = 0; <span class="comment">// Initialize result</span></div>
+<div class="line"><a name="l00255"></a><span class="lineno">  255</span>&#160;    <span class="keywordtype">char</span> negative = 0; <span class="comment">// Initialize sign as positive</span></div>
+<div class="line"><a name="l00256"></a><span class="lineno">  256</span>&#160;    <span class="keywordtype">char</span> i = 0; <span class="comment">// Initialize index of first digit</span></div>
+<div class="line"><a name="l00257"></a><span class="lineno">  257</span>&#160; </div>
+<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    <span class="keywordflow">if</span> (str[i] == <span class="charliteral">&#39;-&#39;</span>) {</div>
+<div class="line"><a name="l00259"></a><span class="lineno">  259</span>&#160;        negative = 1;</div>
+<div class="line"><a name="l00260"></a><span class="lineno">  260</span>&#160;        i++;</div>
+<div class="line"><a name="l00261"></a><span class="lineno">  261</span>&#160;    }</div>
+<div class="line"><a name="l00262"></a><span class="lineno">  262</span>&#160;    <span class="comment">// Iterate through all digits and update the result</span></div>
+<div class="line"><a name="l00263"></a><span class="lineno">  263</span>&#160;    <span class="keywordflow">for</span> (; str[i]; ++i)</div>
+<div class="line"><a name="l00264"></a><span class="lineno">  264</span>&#160;        res = res * 10 + str[i] - <span class="charliteral">&#39;0&#39;</span>;</div>
+<div class="line"><a name="l00265"></a><span class="lineno">  265</span>&#160;    <span class="comment">// Return result with sign</span></div>
+<div class="line"><a name="l00266"></a><span class="lineno">  266</span>&#160;    <span class="keywordflow">if</span>(negative)</div>
+<div class="line"><a name="l00267"></a><span class="lineno">  267</span>&#160;        <span class="keywordflow">return</span> -res;</div>
+<div class="line"><a name="l00268"></a><span class="lineno">  268</span>&#160;    <span class="keywordflow">else</span></div>
+<div class="line"><a name="l00269"></a><span class="lineno">  269</span>&#160;        <span class="keywordflow">return</span> res;</div>
+<div class="line"><a name="l00270"></a><span class="lineno">  270</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a59a87e8bfc73ee1f3e32f3f6f3990c4d"></a>
@@ -268,7 +289,24 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00040">40</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;                                                                          {</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    <span class="keywordflow">while</span> (num &gt; 0) {</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>* pivot = items + (num &gt;&gt; 1);</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;        <span class="keywordtype">signed</span> <span class="keywordtype">int</span> result = (<span class="keywordtype">signed</span> int)key-(<span class="keywordtype">signed</span> <span class="keywordtype">int</span>)*pivot;</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;        <span class="keywordflow">if</span> (result == 0)</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;            <span class="keywordflow">return</span> pivot;</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;        <span class="keywordflow">if</span> (result &gt; 0) {</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;            items = pivot+1;</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;            num--;</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        }</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;        num &gt;&gt;= 1;</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    }</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="comment">// not found - return closest lower value</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keywordflow">return</span> *items&lt;=key?items:items-1;</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;}</div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="stdlib_8h_a59a87e8bfc73ee1f3e32f3f6f3990c4d_icgraph.png" border="0" usemap="#astdlib_8h_a59a87e8bfc73ee1f3e32f3f6f3990c4d_icgraph" alt=""/></div>
@@ -305,7 +343,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00029">29</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;                                         {</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;    <span class="keywordtype">void</span>* mem = <a class="code" href="stdlib_8c.html#ac0a811fd8b7a378500f100a2d9a1f1a2">malloc</a>(nitems*size);</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;    <a class="code" href="string_8h.html#a1e75227138c7a39467d90485305b1270">memset</a>(mem, 0, nitems*size);</div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;    <span class="keywordflow">return</span> mem;</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;}</div>
+<div class="ttc" id="astdlib_8c_html_ac0a811fd8b7a378500f100a2d9a1f1a2"><div class="ttname"><a href="stdlib_8c.html#ac0a811fd8b7a378500f100a2d9a1f1a2">malloc</a></div><div class="ttdeci">void * malloc(unsigned int size)</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00014">stdlib.c:14</a></div></div>
+<div class="ttc" id="astring_8h_html_a1e75227138c7a39467d90485305b1270"><div class="ttname"><a href="string_8h.html#a1e75227138c7a39467d90485305b1270">memset</a></div><div class="ttdeci">void * memset(void *str, char c, size_t num)</div><div class="ttdef"><b>Definition:</b> <a href="string_8c_source.html#l00031">string.c:31</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="stdlib_8h_ac24f5b6170658bc9d8d18d2bead61f65_cgraph.png" border="0" usemap="#astdlib_8h_ac24f5b6170658bc9d8d18d2bead61f65_cgraph" alt=""/></div>
@@ -334,6 +381,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00022">22</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;                     {</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;    <span class="comment">// TODO: So far no support for freeing stuff</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a3f92c2acf1bc6bc1edfa5d082cedef4c"></a>
@@ -360,6 +412,14 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00281">281</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00281"></a><span class="lineno">  281</span>&#160;                         {</div>
+<div class="line"><a name="l00282"></a><span class="lineno">  282</span>&#160;    <span class="keywordflow">if</span>(x&lt;0)</div>
+<div class="line"><a name="l00283"></a><span class="lineno">  283</span>&#160;        <span class="keywordflow">return</span> -x;</div>
+<div class="line"><a name="l00284"></a><span class="lineno">  284</span>&#160;    <span class="keywordflow">else</span></div>
+<div class="line"><a name="l00285"></a><span class="lineno">  285</span>&#160;        <span class="keywordflow">return</span> x;</div>
+<div class="line"><a name="l00286"></a><span class="lineno">  286</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ac0a811fd8b7a378500f100a2d9a1f1a2"></a>
@@ -377,7 +437,15 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00014">14</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;                                {</div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>* mem = <a class="code" href="stdlib_8c.html#ad33f34b939ababc0b60da84f8c5f11e4">heap_head</a>-size;</div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;    <a class="code" href="stdlib_8c.html#ad33f34b939ababc0b60da84f8c5f11e4">heap_head</a> = mem;</div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;    <span class="keywordflow">return</span> mem;</div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;}</div>
+<div class="ttc" id="astdlib_8c_html_ad33f34b939ababc0b60da84f8c5f11e4"><div class="ttname"><a href="stdlib_8c.html#ad33f34b939ababc0b60da84f8c5f11e4">heap_head</a></div><div class="ttdeci">unsigned char * heap_head</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00010">stdlib.c:10</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="stdlib_8h_ac0a811fd8b7a378500f100a2d9a1f1a2_icgraph.png" border="0" usemap="#astdlib_8h_ac0a811fd8b7a378500f100a2d9a1f1a2_icgraph" alt=""/></div>
@@ -405,6 +473,15 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00295">295</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00295"></a><span class="lineno">  295</span>&#160;                    {</div>
+<div class="line"><a name="l00296"></a><span class="lineno">  296</span>&#160;    <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> ^= <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> &lt;&lt; 7;</div>
+<div class="line"><a name="l00297"></a><span class="lineno">  297</span>&#160;    <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> ^= <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> &gt;&gt; 9;</div>
+<div class="line"><a name="l00298"></a><span class="lineno">  298</span>&#160;    <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> ^= <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> &lt;&lt; 8;</div>
+<div class="line"><a name="l00299"></a><span class="lineno">  299</span>&#160;    <span class="keywordflow">return</span> <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a>;</div>
+<div class="line"><a name="l00300"></a><span class="lineno">  300</span>&#160;}</div>
+<div class="ttc" id="astdlib_8c_html_a4d0a558ca9a4b263a97b3b8531717f9b"><div class="ttname"><a href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a></div><div class="ttdeci">unsigned int rand_state</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00289">stdlib.c:289</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a83a727cc697aea22e24cad5f39198dd2"></a>
@@ -423,6 +500,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00303">303</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00303"></a><span class="lineno">  303</span>&#160;                              {</div>
+<div class="line"><a name="l00304"></a><span class="lineno">  304</span>&#160;    <a class="code" href="stdlib_8c.html#a4d0a558ca9a4b263a97b3b8531717f9b">rand_state</a> = seed;</div>
+<div class="line"><a name="l00305"></a><span class="lineno">  305</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="afa93a6048507b4c0b1c7b4fe6e414c7d"></a>
@@ -456,7 +538,49 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00202">202</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00202"></a><span class="lineno">  202</span>&#160;                                                               {</div>
+<div class="line"><a name="l00203"></a><span class="lineno">  203</span>&#160;    <span class="keywordtype">char</span> max_digits;</div>
+<div class="line"><a name="l00204"></a><span class="lineno">  204</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>* digit_values;</div>
+<div class="line"><a name="l00205"></a><span class="lineno">  205</span>&#160;    <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6">DECIMAL</a>) {</div>
+<div class="line"><a name="l00206"></a><span class="lineno">  206</span>&#160;        max_digits = 10;</div>
+<div class="line"><a name="l00207"></a><span class="lineno">  207</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#a2ead62a4f41fb9efa875786b0aeb21a3">RADIX_DECIMAL_VALUES_LONG</a>;</div>
+<div class="line"><a name="l00208"></a><span class="lineno">  208</span>&#160;    } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710">HEXADECIMAL</a>) {</div>
+<div class="line"><a name="l00209"></a><span class="lineno">  209</span>&#160;        max_digits = 8;</div>
+<div class="line"><a name="l00210"></a><span class="lineno">  210</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#a25618d14488422bfccf50e5d1088e503">RADIX_HEXADECIMAL_VALUES_LONG</a>;</div>
+<div class="line"><a name="l00211"></a><span class="lineno">  211</span>&#160;    } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643">OCTAL</a>) {</div>
+<div class="line"><a name="l00212"></a><span class="lineno">  212</span>&#160;        max_digits = 11;</div>
+<div class="line"><a name="l00213"></a><span class="lineno">  213</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#a04ea4e21d5993449df1fdf9274f9f465">RADIX_OCTAL_VALUES_LONG</a>;</div>
+<div class="line"><a name="l00214"></a><span class="lineno">  214</span>&#160;    } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986">BINARY</a>) {</div>
+<div class="line"><a name="l00215"></a><span class="lineno">  215</span>&#160;        max_digits = 32;</div>
+<div class="line"><a name="l00216"></a><span class="lineno">  216</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#ae04932f50af64c50d9e7225f24f840f6">RADIX_BINARY_VALUES_LONG</a>;</div>
+<div class="line"><a name="l00217"></a><span class="lineno">  217</span>&#160;    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00218"></a><span class="lineno">  218</span>&#160;        <span class="comment">// Unknown radix</span></div>
+<div class="line"><a name="l00219"></a><span class="lineno">  219</span>&#160;        *buffer++ = <span class="charliteral">&#39;e&#39;</span>;</div>
+<div class="line"><a name="l00220"></a><span class="lineno">  220</span>&#160;        *buffer++ = <span class="charliteral">&#39;r&#39;</span>;</div>
+<div class="line"><a name="l00221"></a><span class="lineno">  221</span>&#160;        *buffer++ = <span class="charliteral">&#39;r&#39;</span>;</div>
+<div class="line"><a name="l00222"></a><span class="lineno">  222</span>&#160;        *buffer = 0;</div>
+<div class="line"><a name="l00223"></a><span class="lineno">  223</span>&#160;        <span class="keywordflow">return</span>;</div>
+<div class="line"><a name="l00224"></a><span class="lineno">  224</span>&#160;    }</div>
+<div class="line"><a name="l00225"></a><span class="lineno">  225</span>&#160;    <span class="keywordtype">char</span> started = 0;</div>
+<div class="line"><a name="l00226"></a><span class="lineno">  226</span>&#160;    <span class="keywordflow">for</span>( <span class="keywordtype">char</span> digit=0; digit&lt;max_digits-1; digit++ ) {</div>
+<div class="line"><a name="l00227"></a><span class="lineno">  227</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> digit_value = digit_values[digit];</div>
+<div class="line"><a name="l00228"></a><span class="lineno">  228</span>&#160;        <span class="keywordflow">if</span> (started || value &gt;= digit_value){</div>
+<div class="line"><a name="l00229"></a><span class="lineno">  229</span>&#160;            value = <a class="code" href="stdlib_8c.html#aed9113fd730e4fe4afc9201f98f1ad46">ultoa_append</a>(buffer++, value, digit_value);</div>
+<div class="line"><a name="l00230"></a><span class="lineno">  230</span>&#160;            started = 1;</div>
+<div class="line"><a name="l00231"></a><span class="lineno">  231</span>&#160;        }</div>
+<div class="line"><a name="l00232"></a><span class="lineno">  232</span>&#160;    }</div>
+<div class="line"><a name="l00233"></a><span class="lineno">  233</span>&#160;    *buffer++ = <a class="code" href="stdlib_8c.html#a244baed0094b47a1c0a311260cdb7581">DIGITS</a>[(char)value];</div>
+<div class="line"><a name="l00234"></a><span class="lineno">  234</span>&#160;    *buffer = 0;</div>
+<div class="line"><a name="l00235"></a><span class="lineno">  235</span>&#160;}</div>
+<div class="ttc" id="astdlib_8c_html_a04ea4e21d5993449df1fdf9274f9f465"><div class="ttname"><a href="stdlib_8c.html#a04ea4e21d5993449df1fdf9274f9f465">RADIX_OCTAL_VALUES_LONG</a></div><div class="ttdeci">unsigned long RADIX_OCTAL_VALUES_LONG[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00191">stdlib.c:191</a></div></div>
+<div class="ttc" id="astdlib_8c_html_a244baed0094b47a1c0a311260cdb7581"><div class="ttname"><a href="stdlib_8c.html#a244baed0094b47a1c0a311260cdb7581">DIGITS</a></div><div class="ttdeci">char DIGITS[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00057">stdlib.c:57</a></div></div>
+<div class="ttc" id="astdlib_8c_html_a25618d14488422bfccf50e5d1088e503"><div class="ttname"><a href="stdlib_8c.html#a25618d14488422bfccf50e5d1088e503">RADIX_HEXADECIMAL_VALUES_LONG</a></div><div class="ttdeci">unsigned long RADIX_HEXADECIMAL_VALUES_LONG[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00195">stdlib.c:195</a></div></div>
+<div class="ttc" id="astdlib_8c_html_a2ead62a4f41fb9efa875786b0aeb21a3"><div class="ttname"><a href="stdlib_8c.html#a2ead62a4f41fb9efa875786b0aeb21a3">RADIX_DECIMAL_VALUES_LONG</a></div><div class="ttdeci">unsigned long RADIX_DECIMAL_VALUES_LONG[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00193">stdlib.c:193</a></div></div>
+<div class="ttc" id="astdlib_8c_html_ae04932f50af64c50d9e7225f24f840f6"><div class="ttname"><a href="stdlib_8c.html#ae04932f50af64c50d9e7225f24f840f6">RADIX_BINARY_VALUES_LONG</a></div><div class="ttdeci">unsigned long RADIX_BINARY_VALUES_LONG[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00189">stdlib.c:189</a></div></div>
+<div class="ttc" id="astdlib_8c_html_aed9113fd730e4fe4afc9201f98f1ad46"><div class="ttname"><a href="stdlib_8c.html#aed9113fd730e4fe4afc9201f98f1ad46">ultoa_append</a></div><div class="ttdeci">unsigned long ultoa_append(char *buffer, unsigned long value, unsigned long sub)</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00245">stdlib.c:245</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="stdlib_8h_afa93a6048507b4c0b1c7b4fe6e414c7d_cgraph.png" border="0" usemap="#astdlib_8h_afa93a6048507b4c0b1c7b4fe6e414c7d_cgraph" alt=""/></div>
@@ -510,7 +634,48 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="stdlib_8c_source.html#l00138">138</a> of file <a class="el" href="stdlib_8c_source.html">stdlib.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;                                                              {</div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;    <span class="keywordtype">char</span> max_digits;</div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>* digit_values;</div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;    <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5af08a543d5a1549321682e12569d0fbd6">DECIMAL</a>) {</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;        max_digits = 5;</div>
+<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#a62810b5efaeb9e9a041b9df18335c383">RADIX_DECIMAL_VALUES</a>;</div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad291187b973c32b575bbb9e59e497710">HEXADECIMAL</a>) {</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;        max_digits = 4;</div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#ab5c8c2438e7127c9516082da406fb18b">RADIX_HEXADECIMAL_VALUES</a>;</div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160;    } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5ad22d8f78a1a8ceced0215c3aef7d6643">OCTAL</a>) {</div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;        max_digits = 6;</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#a248a2747690ebb9d1f1dc4c656238ac9">RADIX_OCTAL_VALUES</a>;</div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(radix==<a class="code" href="stdlib_8h.html#a3f737742835a486e0e168f213aabf3c5aecafbc1299672a8c1521cc0d5f1ae986">BINARY</a>) {</div>
+<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;        max_digits = 16;</div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;        digit_values = <a class="code" href="stdlib_8c.html#a0f4e207a6515732e6225a11c9bb06633">RADIX_BINARY_VALUES</a>;</div>
+<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;        <span class="comment">// Unknown radix</span></div>
+<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;        *buffer++ = <span class="charliteral">&#39;e&#39;</span>;</div>
+<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;        *buffer++ = <span class="charliteral">&#39;r&#39;</span>;</div>
+<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;        *buffer++ = <span class="charliteral">&#39;r&#39;</span>;</div>
+<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;        *buffer = 0;</div>
+<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160;        <span class="keywordflow">return</span>;</div>
+<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;    }</div>
+<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160;    <span class="keywordtype">char</span> started = 0;</div>
+<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;    <span class="keywordflow">for</span>( <span class="keywordtype">char</span> digit=0; digit&lt;max_digits-1; digit++ ) {</div>
+<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> digit_value = digit_values[digit];</div>
+<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160;        <span class="keywordflow">if</span> (started || value &gt;= digit_value){</div>
+<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;            value = <a class="code" href="stdlib_8c.html#a785ac62da8d2a46b58adf07e7a355cf3">utoa_append</a>(buffer++, value, digit_value);</div>
+<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;            started = 1;</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;        }</div>
+<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;    }</div>
+<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;    *buffer++ = <a class="code" href="stdlib_8c.html#a244baed0094b47a1c0a311260cdb7581">DIGITS</a>[(char)value];</div>
+<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160;    *buffer = 0;</div>
+<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;}</div>
+<div class="ttc" id="astdlib_8c_html_a0f4e207a6515732e6225a11c9bb06633"><div class="ttname"><a href="stdlib_8c.html#a0f4e207a6515732e6225a11c9bb06633">RADIX_BINARY_VALUES</a></div><div class="ttdeci">unsigned int RADIX_BINARY_VALUES[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00125">stdlib.c:125</a></div></div>
+<div class="ttc" id="astdlib_8c_html_a248a2747690ebb9d1f1dc4c656238ac9"><div class="ttname"><a href="stdlib_8c.html#a248a2747690ebb9d1f1dc4c656238ac9">RADIX_OCTAL_VALUES</a></div><div class="ttdeci">unsigned int RADIX_OCTAL_VALUES[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00127">stdlib.c:127</a></div></div>
+<div class="ttc" id="astdlib_8c_html_a62810b5efaeb9e9a041b9df18335c383"><div class="ttname"><a href="stdlib_8c.html#a62810b5efaeb9e9a041b9df18335c383">RADIX_DECIMAL_VALUES</a></div><div class="ttdeci">unsigned int RADIX_DECIMAL_VALUES[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00129">stdlib.c:129</a></div></div>
+<div class="ttc" id="astdlib_8c_html_a785ac62da8d2a46b58adf07e7a355cf3"><div class="ttname"><a href="stdlib_8c.html#a785ac62da8d2a46b58adf07e7a355cf3">utoa_append</a></div><div class="ttdeci">unsigned int utoa_append(char *buffer, unsigned int value, unsigned int sub)</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00181">stdlib.c:181</a></div></div>
+<div class="ttc" id="astdlib_8c_html_ab5c8c2438e7127c9516082da406fb18b"><div class="ttname"><a href="stdlib_8c.html#ab5c8c2438e7127c9516082da406fb18b">RADIX_HEXADECIMAL_VALUES</a></div><div class="ttdeci">unsigned int RADIX_HEXADECIMAL_VALUES[]</div><div class="ttdef"><b>Definition:</b> <a href="stdlib_8c_source.html#l00131">stdlib.c:131</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="stdlib_8h_a68976ddd9b2853bc5eeef6b812d73dfd_cgraph.png" border="0" usemap="#astdlib_8h_a68976ddd9b2853bc5eeef6b812d73dfd_cgraph" alt=""/></div>
@@ -536,13 +701,9 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="stdlib_8h.html">stdlib.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

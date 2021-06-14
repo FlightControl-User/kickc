@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('conio-lines_8c.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('conio-lines_8c.html',''); initResizabl
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#func-members">Functions</a>  </div>
@@ -98,7 +82,9 @@ Include dependency graph for conio-lines.c:</div>
 <area shape="rect" href="conio_8h.html" title=" " alt="" coords="29,155,93,181"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="conio-lines_8c_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a8f2a5b6b526f42a90e0e649e80674d31"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conio-lines_8c.html#a8f2a5b6b526f42a90e0e649e80674d31">chline</a> (unsigned char length)</td></tr>
@@ -124,7 +110,15 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="conio-lines_8c_source.html#l00006">6</a> of file <a class="el" href="conio-lines_8c_source.html">conio-lines.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;                                  {</div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">char</span> i=0;i&lt;length;i++)</div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;        <a class="code" href="conio_8h.html#a5308b55039690f6cc3f500d9d18e409a">cputc</a>(<a class="code" href="conio-lines_8h.html#a38a10883b22c62947682e44cd1d8e1c5">CH_HLINE</a>);</div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;}</div>
+<div class="ttc" id="aconio-lines_8h_html_a38a10883b22c62947682e44cd1d8e1c5"><div class="ttname"><a href="conio-lines_8h.html#a38a10883b22c62947682e44cd1d8e1c5">CH_HLINE</a></div><div class="ttdeci">const char CH_HLINE</div><div class="ttdef"><b>Definition:</b> <a href="conio-lines_8h_source.html#l00007">conio-lines.h:7</a></div></div>
+<div class="ttc" id="aconio_8h_html_a5308b55039690f6cc3f500d9d18e409a"><div class="ttname"><a href="conio_8h.html#a5308b55039690f6cc3f500d9d18e409a">cputc</a></div><div class="ttdeci">void cputc(char c)</div><div class="ttdef"><b>Definition:</b> <a href="conio-atarixl_8c_source.html#l00031">conio-atarixl.c:31</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="conio-lines_8c_a8f2a5b6b526f42a90e0e649e80674d31_cgraph.png" border="0" usemap="#aconio-lines_8c_a8f2a5b6b526f42a90e0e649e80674d31_cgraph" alt=""/></div>
@@ -166,7 +160,21 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="conio-lines_8c_source.html#l00012">12</a> of file <a class="el" href="conio-lines_8c_source.html">conio-lines.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;                                  {</div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;    <span class="keywordtype">char</span> x = <a class="code" href="conio-cbm-shared_8c.html#a6dace7aa4702969746ebd32bc037833b">conio_cursor_x</a>;</div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;    <span class="keywordtype">char</span> y = <a class="code" href="conio-cbm-shared_8c.html#a68379acb059378355cb1899afb2a1bea">conio_cursor_y</a>;</div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <span class="keywordflow">for</span>(<span class="keywordtype">char</span> i=0;i&lt;length;i++) {</div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;        <a class="code" href="conio_8h.html#a5308b55039690f6cc3f500d9d18e409a">cputc</a>(<a class="code" href="conio-lines_8h.html#af2214482e32d6fb476d05b6f095baee6">CH_VLINE</a>);</div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;        <a class="code" href="conio_8h.html#a9ef2e230b1a50277b0ba7fc9eeaec789">gotoxy</a>(x, ++y);</div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;    }</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;}</div>
+<div class="ttc" id="aconio-cbm-shared_8c_html_a68379acb059378355cb1899afb2a1bea"><div class="ttname"><a href="conio-cbm-shared_8c.html#a68379acb059378355cb1899afb2a1bea">conio_cursor_y</a></div><div class="ttdeci">__ma char conio_cursor_y</div><div class="ttdef"><b>Definition:</b> <a href="conio-cbm-shared_8c_source.html#l00017">conio-cbm-shared.c:17</a></div></div>
+<div class="ttc" id="aconio-cbm-shared_8c_html_a6dace7aa4702969746ebd32bc037833b"><div class="ttname"><a href="conio-cbm-shared_8c.html#a6dace7aa4702969746ebd32bc037833b">conio_cursor_x</a></div><div class="ttdeci">__ma char conio_cursor_x</div><div class="ttdef"><b>Definition:</b> <a href="conio-cbm-shared_8c_source.html#l00015">conio-cbm-shared.c:15</a></div></div>
+<div class="ttc" id="aconio-lines_8h_html_af2214482e32d6fb476d05b6f095baee6"><div class="ttname"><a href="conio-lines_8h.html#af2214482e32d6fb476d05b6f095baee6">CH_VLINE</a></div><div class="ttdeci">const char CH_VLINE</div><div class="ttdef"><b>Definition:</b> <a href="conio-lines_8h_source.html#l00009">conio-lines.h:9</a></div></div>
+<div class="ttc" id="aconio_8h_html_a9ef2e230b1a50277b0ba7fc9eeaec789"><div class="ttname"><a href="conio_8h.html#a9ef2e230b1a50277b0ba7fc9eeaec789">gotoxy</a></div><div class="ttdeci">void gotoxy(unsigned char x, unsigned char y)</div><div class="ttdef"><b>Definition:</b> <a href="conio-atarixl_8c_source.html#l00127">conio-atarixl.c:127</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="conio-lines_8c_a046fc44869300e2a0a1b2cb0ce1e90a4_cgraph.png" border="0" usemap="#aconio-lines_8c_a046fc44869300e2a0a1b2cb0ce1e90a4_cgraph" alt=""/></div>
@@ -234,7 +242,14 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="conio-lines_8c_source.html#l00023">23</a> of file <a class="el" href="conio-lines_8c_source.html">conio-lines.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;                                                                      {</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;    <a class="code" href="conio_8h.html#a9ef2e230b1a50277b0ba7fc9eeaec789">gotoxy</a>(x,y);</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;    <a class="code" href="conio-lines_8c.html#a046fc44869300e2a0a1b2cb0ce1e90a4">cvline</a>(length);</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;}</div>
+<div class="ttc" id="aconio-lines_8c_html_a046fc44869300e2a0a1b2cb0ce1e90a4"><div class="ttname"><a href="conio-lines_8c.html#a046fc44869300e2a0a1b2cb0ce1e90a4">cvline</a></div><div class="ttdeci">void cvline(unsigned char length)</div><div class="ttdef"><b>Definition:</b> <a href="conio-lines_8c_source.html#l00012">conio-lines.c:12</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="conio-lines_8c_af8db8ccad1c7c140f4b0e4bfa050fddb_cgraph.png" border="0" usemap="#aconio-lines_8c_af8db8ccad1c7c140f4b0e4bfa050fddb_cgraph" alt=""/></div>
@@ -264,13 +279,9 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li><li class="navelem"><a class="el" href="conio-lines_8c.html">conio-lines.c</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>

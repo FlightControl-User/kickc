@@ -9,10 +9,6 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
@@ -49,23 +45,6 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-</div><!-- top -->
-<div id="side-nav" class="ui-resizable side-nav-resizable">
-  <div id="nav-tree">
-    <div id="nav-tree-contents">
-      <div id="nav-sync" class="sync"></div>
-    </div>
-  </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
-  </div>
-</div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
-$(document).ready(function(){initNavTree('conio-vic20_8c.html',''); initResizable(); });
-/* @license-end */
-</script>
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -80,6 +59,11 @@ $(document).ready(function(){initNavTree('conio-vic20_8c.html',''); initResizabl
 </iframe>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#define-members">Macros</a> &#124;
@@ -91,7 +75,7 @@ $(document).ready(function(){initNavTree('conio-vic20_8c.html',''); initResizabl
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="conio_8h_source.html">conio.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="vic20_8h_source.html">vic20.h</a>&gt;</code><br />
-<code>#include &quot;<a class="el" href="conio-cbm-shared_8c.html">conio-cbm-shared.c</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="conio-cbm-shared_8c_source.html">conio-cbm-shared.c</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for conio-vic20.c:</div>
 <div class="dyncontent">
@@ -106,7 +90,9 @@ Include dependency graph for conio-vic20.c:</div>
 <area shape="rect" href="string_8h.html" title=" " alt="" coords="239,155,304,181"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="conio-vic20_8c_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a8c6f5e558106b215fd2fb8498557b9d4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conio-vic20_8c.html#a8c6f5e558106b215fd2fb8498557b9d4">CONIO_WIDTH</a>&#160;&#160;&#160;22</td></tr>
@@ -147,6 +133,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00008">8</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+
 </div>
 </div>
 <a id="a8c6f5e558106b215fd2fb8498557b9d4"></a>
@@ -160,6 +148,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00006">6</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
 
 </div>
 </div>
@@ -180,6 +170,15 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00040">40</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;                                           {</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    <span class="keywordtype">char</span> old = <a class="code" href="vic20_8h.html#ac554a0ff7d73294889fe1237635d66ad">VIC</a>-&gt;<a class="code" href="struct_m_o_s6561___v_i_c.html#a9ef9fe98051d250008a3cbd68cfafa7a">BORDER_BACKGROUND_COLOR</a>;</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    <a class="code" href="vic20_8h.html#ac554a0ff7d73294889fe1237635d66ad">VIC</a>-&gt;<a class="code" href="struct_m_o_s6561___v_i_c.html#a9ef9fe98051d250008a3cbd68cfafa7a">BORDER_BACKGROUND_COLOR</a> = old&amp;0x0f|(color&lt;&lt;4);</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    <span class="keywordflow">return</span> old&gt;&gt;4;</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;}</div>
+<div class="ttc" id="astruct_m_o_s6561___v_i_c_html_a9ef9fe98051d250008a3cbd68cfafa7a"><div class="ttname"><a href="struct_m_o_s6561___v_i_c.html#a9ef9fe98051d250008a3cbd68cfafa7a">MOS6561_VIC::BORDER_BACKGROUND_COLOR</a></div><div class="ttdeci">char BORDER_BACKGROUND_COLOR</div><div class="ttdef"><b>Definition:</b> <a href="mos6561_8h_source.html#l00064">mos6561.h:64</a></div></div>
+<div class="ttc" id="avic20_8h_html_ac554a0ff7d73294889fe1237635d66ad"><div class="ttname"><a href="vic20_8h.html#ac554a0ff7d73294889fe1237635d66ad">VIC</a></div><div class="ttdeci">struct MOS6561_VIC *const VIC</div><div class="ttdef"><b>Definition:</b> <a href="vic20_8h_source.html#l00022">vic20.h:22</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="abe3ffc9b505cf0f0bdf8a47bfe5cfa58"></a>
@@ -198,6 +197,13 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00047">47</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;                                               {</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="keywordtype">char</span> old = <a class="code" href="vic20_8h.html#ac554a0ff7d73294889fe1237635d66ad">VIC</a>-&gt;<a class="code" href="struct_m_o_s6561___v_i_c.html#a9ef9fe98051d250008a3cbd68cfafa7a">BORDER_BACKGROUND_COLOR</a>;</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <a class="code" href="vic20_8h.html#ac554a0ff7d73294889fe1237635d66ad">VIC</a>-&gt;<a class="code" href="struct_m_o_s6561___v_i_c.html#a9ef9fe98051d250008a3cbd68cfafa7a">BORDER_BACKGROUND_COLOR</a> = old&amp;0xf8|color;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keywordflow">return</span> old&amp;0x07;</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ad9e0d939c9ac3b7f036cdc64044f811c"></a>
@@ -214,7 +220,18 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
+
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00023">23</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;                        {</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;    <span class="comment">// Position cursor at current line</span></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;    <span class="keywordtype">char</span> * <span class="keyword">const</span> BASIC_CURSOR_LINE = (<span class="keywordtype">char</span>*)0xD6;</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;    <span class="keywordtype">char</span> line = *BASIC_CURSOR_LINE;</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;    <span class="keywordflow">if</span>(line&gt;=<a class="code" href="conio-vic20_8c.html#a554dcce71077d9c148183b2eb6e9fe9d">CONIO_HEIGHT</a>) line=<a class="code" href="conio-vic20_8c.html#a554dcce71077d9c148183b2eb6e9fe9d">CONIO_HEIGHT</a>-1;</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;    <a class="code" href="conio_8h.html#a9ef2e230b1a50277b0ba7fc9eeaec789">gotoxy</a>(0, line);</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;}</div>
+<div class="ttc" id="aconio-vic20_8c_html_a554dcce71077d9c148183b2eb6e9fe9d"><div class="ttname"><a href="conio-vic20_8c.html#a554dcce71077d9c148183b2eb6e9fe9d">CONIO_HEIGHT</a></div><div class="ttdeci">#define CONIO_HEIGHT</div><div class="ttdef"><b>Definition:</b> <a href="conio-vic20_8c_source.html#l00008">conio-vic20.c:8</a></div></div>
+<div class="ttc" id="aconio_8h_html_a9ef2e230b1a50277b0ba7fc9eeaec789"><div class="ttname"><a href="conio_8h.html#a9ef2e230b1a50277b0ba7fc9eeaec789">gotoxy</a></div><div class="ttdeci">void gotoxy(unsigned char x, unsigned char y)</div><div class="ttdef"><b>Definition:</b> <a href="conio-atarixl_8c_source.html#l00127">conio-atarixl.c:127</a></div></div>
+</div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="conio-vic20_8c_ad9e0d939c9ac3b7f036cdc64044f811c_cgraph.png" border="0" usemap="#aconio-vic20_8c_ad9e0d939c9ac3b7f036cdc64044f811c_cgraph" alt=""/></div>
@@ -244,6 +261,17 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00032">32</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+<div class="fragment"><div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;                           {</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;    <span class="comment">// Read all keyboard matrix rows</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;    <a class="code" href="cx16_8h.html#a961783cad36a1f23f9696098520a3bd8">VIA2</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#ab631a4c894c1b908f385fbeda62cba3a">PORT_B</a> = 0x00;</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;    <span class="comment">// Read the keyboard input</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;    <span class="keywordflow">return</span> ~<a class="code" href="cx16_8h.html#a961783cad36a1f23f9696098520a3bd8">VIA2</a>-&gt;<a class="code" href="struct_m_o_s6522___v_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">PORT_A</a>;</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;}</div>
+<div class="ttc" id="acx16_8h_html_a961783cad36a1f23f9696098520a3bd8"><div class="ttname"><a href="cx16_8h.html#a961783cad36a1f23f9696098520a3bd8">VIA2</a></div><div class="ttdeci">struct MOS6522_VIA *const VIA2</div><div class="ttdoc">The VIA#2: Peripherals control   Port A Bit 0 KBD PS/2 DAT   Port A Bit 1 KBD PS/2 CLK   Port A Bit 2...</div><div class="ttdef"><b>Definition:</b> <a href="cx16_8h_source.html#l00045">cx16.h:45</a></div></div>
+<div class="ttc" id="astruct_m_o_s6522___v_i_a_html_a7fdc59efbdfd9b64f42426ef940cb18a"><div class="ttname"><a href="struct_m_o_s6522___v_i_a.html#a7fdc59efbdfd9b64f42426ef940cb18a">MOS6522_VIA::PORT_A</a></div><div class="ttdeci">char PORT_A</div><div class="ttdef"><b>Definition:</b> <a href="mos6522_8h_source.html#l00010">mos6522.h:10</a></div></div>
+<div class="ttc" id="astruct_m_o_s6522___v_i_a_html_ab631a4c894c1b908f385fbeda62cba3a"><div class="ttname"><a href="struct_m_o_s6522___v_i_a.html#ab631a4c894c1b908f385fbeda62cba3a">MOS6522_VIA::PORT_B</a></div><div class="ttdeci">char PORT_B</div><div class="ttdef"><b>Definition:</b> <a href="mos6522_8h_source.html#l00008">mos6522.h:8</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
@@ -259,6 +287,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00012">12</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+
 </div>
 </div>
 <a id="a1171eb3503a442800db01740f567d5b3"></a>
@@ -272,6 +302,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00010">10</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
 
 </div>
 </div>
@@ -287,16 +319,14 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="conio-vic20_8c_source.html#l00014">14</a> of file <a class="el" href="conio-vic20_8c_source.html">conio-vic20.c</a>.</p>
+
 </div>
 </div>
 </div><!-- contents -->
-</div><!-- doc-content -->
 <!-- start footer part -->
-<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
-  <ul>
-    <li class="navelem"><a class="el" href="dir_97aefd0d527b934f1d99a682da8fe6a9.html">lib</a></li><li class="navelem"><a class="el" href="conio-vic20_8c.html">conio-vic20.c</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
-  </ul>
-</div>
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
 </body>
 </html>
