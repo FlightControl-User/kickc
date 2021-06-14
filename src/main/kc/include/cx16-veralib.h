@@ -1,13 +1,20 @@
-// Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
-// https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
-
-// Author: Sven Van de Velde
+/**
+ * @file cx16-veralib.h
+ * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
+ * @brief Commander X16 vera library for the kickc compiler.
+ * Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
+ * https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
+ * @version 0.1
+ * @date 2021-06-14
+ * 
+ * @copyright Copyright (c) 2021
+ * 
+ */
 
 
 #include <cx16-vera.h>
 
-// --- VERA function encapsulation ---
-
+/// vera increment / decrement enumeration to be used in @ref vera addressing.
 enum vera_inc_dec {
     vera_inc_0 = 0,
     vera_inc_1 = 16,
@@ -43,10 +50,14 @@ enum vera_inc_dec {
     vera_dec_640 = 248
 };
 
-typedef char vera_bank;
-typedef unsigned int vera_offset;
-
-// --- VERA addressing ---
+typedef char vera_bank; ///< Expresses a bank in vera memory.
+typedef unsigned int vera_offset; ///< Expresses an offset in vera memory.
+typedef char vera_scale; ///< Expresses a scale of the display.
+typedef unsigned int vera_height; ///< Expresses a height.
+typedef unsigned int vera_width; ///< Expresses a width.
+typedef char vera_layer; ///< Expresses a layer of the vera display.
+typedef char vera_config; ///< Expresses the configuration register value of the vera.
+typedef char vera_color_mode; ///< Expresses the vera color mode.
 
 dword vera_ptr_to_address(byte bank, char* ptr);
 
@@ -60,58 +71,58 @@ inline void vera_vram_data1_bank_offset(vera_bank bank, vera_offset offset, enum
 inline void vera_display_set_scale_none();
 inline void vera_display_set_scale_double();
 inline void vera_display_set_scale_triple();
-byte vera_display_get_hscale();
-byte vera_display_get_vscale();
-word vera_display_get_height();
-word vera_display_get_width();
+vera_scale vera_display_get_hscale();
+vera_scale vera_display_get_vscale();
+vera_height vera_display_get_height();
+vera_width vera_display_get_width();
 
 // --- VERA LAYERS ---
 
-void vera_layer_set_config(byte layer, byte config);
-byte vera_layer_get_config(byte layer);
-void vera_layer_set_text_color_mode( byte layer, byte color_mode );
-void vera_layer_set_bitmap_mode(byte layer );
-void vera_layer_set_tilemap_mode(byte layer );
-inline void vera_layer_set_width_32(byte layer);
-inline void vera_layer_set_width_64(byte layer);
-inline void vera_layer_set_width_128(byte layer);
-inline void vera_layer_set_width_256(byte layer);
-inline void vera_layer_set_height_32(byte layer);
-inline void vera_layer_set_height_64(byte layer);
-inline void vera_layer_set_height_128(byte layer);
-inline void vera_layer_set_height_256(byte layer);
-inline word vera_layer_get_width(byte layer);
-inline word vera_layer_get_height(byte layer);
-inline void vera_layer_set_color_depth_1BPP(byte layer);
-inline void vera_layer_set_color_depth_2BPP(byte layer);
-inline void vera_layer_set_color_depth_4BPP(byte layer);
-inline void vera_layer_set_color_depth_8BPP(byte layer);
-inline byte vera_layer_get_color_depth(byte layer);
-inline void vera_layer_show(byte layer);
-inline void vera_layer_hide(byte layer);
-inline byte vera_layer_is_visible(byte layer);
-void vera_layer_set_mapbase(byte layer, byte mapbase);
-void vera_layer_set_mapbase_address(byte layer, dword mapbase_address);
-byte vera_layer_get_mapbase(byte layer);
-dword vera_layer_get_mapbase_address(byte layer);
-byte vera_layer_get_mapbase_bank(byte layer);
-word vera_layer_get_mapbase_offset(byte layer);
-void vera_layer_set_tilebase(byte layer, byte tilebase);
-void vera_layer_set_tilebase_address(byte layer, dword tilebase_address);
-byte vera_layer_get_tilebase(byte layer);
-dword vera_layer_get_tilebase_address(byte layer);
-byte vera_layer_set_textcolor(byte layer, byte color);
-byte vera_layer_get_textcolor(byte layer);
-byte vera_layer_set_backcolor(byte layer, byte color);
-byte vera_layer_get_backcolor(byte layer);
-byte vera_layer_get_color(byte layer);
-inline void vera_layer_set_horizontal_scroll(byte layer, word scroll);
-inline void vera_layer_set_vertical_scroll(byte layer, word scroll);
-byte vera_layer_get_rowshift(byte layer);
-word vera_layer_get_rowskip(byte layer);
-void vera_layer_mode_tile(byte layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, byte color_depth );
-void vera_layer_mode_text(byte layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, word color_mode );
-void vera_layer_mode_bitmap(byte layer, dword bitmap_address, word mapwidth, word color_depth );
+void vera_layer_set_config(vera_layer layer, vera_config config);
+vera_config vera_layer_get_config(vera_layer layer);
+void vera_layer_set_text_color_mode(vera_layer layer, vera_color_mode color_mode);
+void vera_layer_set_bitmap_mode(vera_layer layer );
+void vera_layer_set_tilemap_mode(vera_layer layer );
+inline void vera_layer_set_width_32(vera_layer layer);
+inline void vera_layer_set_width_64(vera_layer layer);
+inline void vera_layer_set_width_128(vera_layer layer);
+inline void vera_layer_set_width_256(vera_layer layer);
+inline void vera_layer_set_height_32(vera_layer layer);
+inline void vera_layer_set_height_64(vera_layer layer);
+inline void vera_layer_set_height_128(vera_layer layer);
+inline void vera_layer_set_height_256(vera_layer layer);
+inline word vera_layer_get_width(vera_layer layer);
+inline word vera_layer_get_height(vera_layer layer);
+inline void vera_layer_set_color_depth_1BPP(vera_layer layer);
+inline void vera_layer_set_color_depth_2BPP(vera_layer layer);
+inline void vera_layer_set_color_depth_4BPP(vera_layer layer);
+inline void vera_layer_set_color_depth_8BPP(vera_layer layer);
+inline byte vera_layer_get_color_depth(vera_layer layer);
+inline void vera_layer_show(vera_layer layer);
+inline void vera_layer_hide(vera_layer layer);
+inline byte vera_layer_is_visible(vera_layer layer);
+void vera_layer_set_mapbase(vera_layer layer, byte mapbase);
+void vera_layer_set_mapbase_address(vera_layer layer, dword mapbase_address);
+byte vera_layer_get_mapbase(vera_layer layer);
+dword vera_layer_get_mapbase_address(vera_layer layer);
+byte vera_layer_get_mapbase_bank(vera_layer layer);
+word vera_layer_get_mapbase_offset(vera_layer layer);
+void vera_layer_set_tilebase(vera_layer layer, byte tilebase);
+void vera_layer_set_tilebase_address(vera_layer layer, dword tilebase_address);
+byte vera_layer_get_tilebase(vera_layer layer);
+dword vera_layer_get_tilebase_address(vera_layer layer);
+byte vera_layer_set_textcolor(vera_layer layer, byte color);
+byte vera_layer_get_textcolor(vera_layer layer);
+byte vera_layer_set_backcolor(vera_layer layer, byte color);
+byte vera_layer_get_backcolor(vera_layer layer);
+byte vera_layer_get_color(vera_layer layer);
+inline void vera_layer_set_horizontal_scroll(vera_layer layer, word scroll);
+inline void vera_layer_set_vertical_scroll(vera_layer layer, word scroll);
+byte vera_layer_get_rowshift(vera_layer layer);
+word vera_layer_get_rowskip(vera_layer layer);
+void vera_layer_mode_tile(vera_layer layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, byte color_depth );
+void vera_layer_mode_text(vera_layer layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, word color_mode );
+void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidth, word color_depth );
 
 // --- SPRITES ---
 

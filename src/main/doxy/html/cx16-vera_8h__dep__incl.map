@@ -1,6 +1,6 @@
 <map id="include/cx16&#45;vera.h" name="include/cx16&#45;vera.h">
 <area shape="rect" id="node1" title=" " alt="" coords="243,5,377,32"/>
-<area shape="rect" id="node2" href="$cx16-veralib_8h.html" title=" " alt="" coords="182,80,329,107"/>
+<area shape="rect" id="node2" href="$cx16-veralib_8h.html" title="Commander X16 vera library for the kickc compiler. Commander X16 VERA (Versatile Embedded Retro Adapt..." alt="" coords="182,80,329,107"/>
 <area shape="rect" id="node3" href="$cx16_8h.html" title="Contains functions to control the features of the Commander X16. Commander X16 Functions...." alt="" coords="313,155,419,181"/>
 <area shape="rect" id="node4" href="$cx16-conio_8c.html" title=" " alt="" coords="116,229,229,256"/>
 <area shape="rect" id="node5" href="$cx16-heap_8c.html" title=" " alt="" coords="257,229,368,256"/>

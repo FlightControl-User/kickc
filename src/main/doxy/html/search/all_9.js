@@ -92,7 +92,7 @@ var searchData=
   ['hposp2_750',['HPOSP2',['../struct_a_t_a_r_i___g_t_i_a___w_r_i_t_e.html#ae425caa98bcf833cd12adf51d092cc37',1,'ATARI_GTIA_WRITE']]],
   ['hposp3_751',['HPOSP3',['../struct_a_t_a_r_i___g_t_i_a___w_r_i_t_e.html#a21ddddac46e69635234e492756b81545',1,'ATARI_GTIA_WRITE']]],
   ['hs_752',['HS',['../atari-antic_8h.html#a8e2d439c093b87ac07daf436b03f4da8',1,'atari-antic.h']]],
-  ['hscale_753',['hscale',['../cx16-veralib_8c.html#a75eaf2891a844e2d37429012a4c1cdeb',1,'cx16-veralib.c']]],
+  ['hscale_753',['hscale',['../cx16-veralib_8c.html#a306e91b5eec89ded2cd973f9c6322108',1,'cx16-veralib.c']]],
   ['hscan_5fpos_754',['HSCAN_POS',['../struct_m_o_s7360___t_e_d.html#a17022b2b56ff86b2c8df338ae03cd002',1,'MOS7360_TED']]],
   ['hscrol_755',['HSCROL',['../struct_a_t_a_r_i___a_n_t_i_c.html#aa8f46a352671bb754022e176a8373f1c',1,'ATARI_ANTIC']]]
 ];
