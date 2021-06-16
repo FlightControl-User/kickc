@@ -1,0 +1,4 @@
+<map id="vera_layer_get_backcolor" name="vera_layer_get_backcolor">
+<area shape="rect" id="node1" title="Get the back color for text output. The old back text color setting is returned." alt="" coords="108,5,276,32"/>
+<area shape="rect" id="node2" href="$cx16-conio_8c.html#a209453284e1e2ed32261e11e00d53760" title=" " alt="" coords="5,5,60,32"/>
+</map>

@@ -1,5 +1,5 @@
-<map id="include/vic20.h" name="include/vic20.h">
-<area shape="rect" id="node1" title=" " alt="" coords="50,5,157,32"/>
-<area shape="rect" id="node2" href="$mos6561_8h.html" title=" " alt="" coords="5,80,92,107"/>
-<area shape="rect" id="node3" href="$mos6522_8h.html" title=" " alt="" coords="116,80,203,107"/>
+<map id="src/main/kc/include/vic20.h" name="src/main/kc/include/vic20.h">
+<area shape="rect" id="node1" title=" " alt="" coords="36,5,171,47"/>
+<area shape="rect" id="node2" href="$mos6561_8h.html" title=" " alt="" coords="5,95,92,121"/>
+<area shape="rect" id="node3" href="$mos6522_8h.html" title=" " alt="" coords="116,95,203,121"/>
 </map>

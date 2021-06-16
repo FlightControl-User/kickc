@@ -1,5 +1,5 @@
-<map id="include/mos7360.h" name="include/mos7360.h">
-<area shape="rect" id="node1" title=" " alt="" coords="5,5,136,32"/>
-<area shape="rect" id="node2" href="$plus4_8h.html" title=" " alt="" coords="16,80,125,107"/>
-<area shape="rect" id="node3" href="$conio-plus4_8c.html" title=" " alt="" coords="13,155,129,181"/>
+<map id="src/main/kc/include/mos7360.h" name="src/main/kc/include/mos7360.h">
+<area shape="rect" id="node1" title=" " alt="" coords="9,5,144,47"/>
+<area shape="rect" id="node2" href="$plus4_8h.html" title=" " alt="" coords="9,95,144,136"/>
+<area shape="rect" id="node3" href="$conio-plus4_8c.html" title=" " alt="" coords="5,184,148,225"/>
 </map>

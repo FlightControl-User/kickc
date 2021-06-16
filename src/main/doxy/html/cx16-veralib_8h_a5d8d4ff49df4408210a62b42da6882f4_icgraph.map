@@ -6,8 +6,8 @@
 <area shape="rect" id="node7" href="$cx16_8h.html#a67cfc4e830febddc11d957003e55dd2a" title="Copy block of memory from vram to vram. &#160;&#160;Copies num bytes from the source vram bank/offset to the de..." alt="" coords="1015,157,1194,184"/>
 <area shape="rect" id="node8" href="$cx16_8h.html#ae302ed11ecaad0539cdfce00749240ae" title="Copy block of memory from vram to vram with specified vera increments/decrements. &#160;&#160;Copies num bytes ..." alt="" coords="1033,209,1177,250"/>
 <area shape="rect" id="node29" href="$cx16_8h.html#a9537f4a1e779b03b48443f291b21a6e5" title="Set block of memory in vram to a value. &#160;&#160;Sets num bytes to the destination vram bank/offset to the s..." alt="" coords="1050,275,1159,301"/>
-<area shape="rect" id="node3" href="$cx16-veralib_8h.html#aba902fba0a1a4cdddbe3e95600e502e6" title=" " alt="" coords="796,5,967,32"/>
-<area shape="rect" id="node6" href="$cx16-veralib_8h.html#a5682170d20074bd3f026876a9503e3ec" title=" " alt="" coords="796,107,967,133"/>
+<area shape="rect" id="node3" href="$cx16-veralib_8h.html#a33c928e0ad87485a5cfaa8f75e6c2b4f" title="Get all the sprite attributes in one go, returning the VERA_SPRITE structure." alt="" coords="796,5,967,32"/>
+<area shape="rect" id="node6" href="$cx16-veralib_8h.html#a1797a0a9076a83f5ccaad4fb2240dde9" title="Set all the sprite attributes in one go using the struct VERA_SPRITE. When configuring a lot of attri..." alt="" coords="796,107,967,133"/>
 <area shape="rect" id="node9" href="$cx16-conio_8c.html#a7cbf9482f10916c510261a893aa9c86b" title=" " alt="" coords="839,220,923,247"/>
 <area shape="rect" id="node10" href="$cx16-conio_8c.html#a4ab16addc897221cefb871898cf2978c" title=" " alt="" coords="847,169,915,196"/>
 <area shape="rect" id="node11" href="$cx16-conio_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee" title=" " alt="" coords="688,169,748,196"/>

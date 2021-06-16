@@ -1,8 +1,8 @@
-<map id="lib/c64&#45;multiplexer.c" name="lib/c64&#45;multiplexer.c">
-<area shape="rect" id="node1" title=" " alt="" coords="90,5,229,32"/>
-<area shape="rect" id="node2" href="$c64-multiplexer_8h.html" title=" " alt="" coords="49,80,171,107"/>
-<area shape="rect" id="node3" href="$c64_8h.html" title=" " alt="" coords="132,155,187,181"/>
-<area shape="rect" id="node4" href="$mos6526_8h.html" title=" " alt="" coords="5,229,92,256"/>
-<area shape="rect" id="node5" href="$mos6569_8h.html" title=" " alt="" coords="116,229,203,256"/>
-<area shape="rect" id="node6" href="$mos6581_8h.html" title=" " alt="" coords="227,229,313,256"/>
+<map id="src/main/kc/lib/c64&#45;multiplexer.c" name="src/main/kc/lib/c64&#45;multiplexer.c">
+<area shape="rect" id="node1" title=" " alt="" coords="93,5,225,47"/>
+<area shape="rect" id="node2" href="$c64-multiplexer_8h.html" title=" " alt="" coords="49,95,171,121"/>
+<area shape="rect" id="node3" href="$c64_8h.html" title=" " alt="" coords="132,169,187,196"/>
+<area shape="rect" id="node4" href="$mos6526_8h.html" title=" " alt="" coords="5,244,92,271"/>
+<area shape="rect" id="node5" href="$mos6569_8h.html" title=" " alt="" coords="116,244,203,271"/>
+<area shape="rect" id="node6" href="$mos6581_8h.html" title=" " alt="" coords="227,244,313,271"/>
 </map>

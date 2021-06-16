@@ -1,5 +1,5 @@
-<map id="lib/cx16&#45;kernal.c" name="lib/cx16&#45;kernal.c">
-<area shape="rect" id="node1" title=" " alt="" coords="26,5,143,32"/>
-<area shape="rect" id="node2" href="$kernal_8h.html" title=" " alt="" coords="5,80,73,107"/>
-<area shape="rect" id="node3" href="$string_8h.html" title=" " alt="" coords="97,80,163,107"/>
+<map id="src/main/kc/lib/cx16&#45;kernal.c" name="src/main/kc/lib/cx16&#45;kernal.c">
+<area shape="rect" id="node1" title=" " alt="" coords="15,5,154,47"/>
+<area shape="rect" id="node2" href="$kernal_8h.html" title=" " alt="" coords="5,95,73,121"/>
+<area shape="rect" id="node3" href="$string_8h.html" title=" " alt="" coords="97,95,163,121"/>
 </map>

@@ -3,5 +3,5 @@
 <area shape="rect" id="node2" href="$cx16-veralib_8c.html#a491beea020fb4318b12e2cccb030c9b8" title="Double scaling of the vera display. &#160;&#160;The characters and graphics will work at a 320x240 resolution." alt="" coords="236,5,392,47"/>
 <area shape="rect" id="node3" href="$cx16-veralib_8c.html#af3744dd39d6ed68343b0dc177113c246" title="Disable all scaling of the vera display." alt="" coords="219,71,409,98"/>
 <area shape="rect" id="node4" href="$cx16-veralib_8c.html#a8df6e71d9d674fdd1e890278488a298f" title="Set the configuration of the layer." alt="" coords="241,122,387,149"/>
-<area shape="rect" id="node5" href="$cx16-veralib_8c.html#a9782e07821b7780042ac6fa640ae481a" title=" " alt="" coords="235,173,393,199"/>
+<area shape="rect" id="node5" href="$cx16-veralib_8c.html#a9782e07821b7780042ac6fa640ae481a" title="Set the base of the tiles for the layer with which the conio will interact." alt="" coords="235,173,393,199"/>
 </map>

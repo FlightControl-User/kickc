@@ -1,8 +1,8 @@
-<map id="lib/c64&#45;time.c" name="lib/c64&#45;time.c">
-<area shape="rect" id="node1" title=" " alt="" coords="156,5,256,32"/>
-<area shape="rect" id="node2" href="$c64_8h.html" title=" " alt="" coords="132,80,187,107"/>
-<area shape="rect" id="node6" href="$c64-time_8h.html" title=" " alt="" coords="211,80,294,107"/>
-<area shape="rect" id="node3" href="$mos6526_8h.html" title=" " alt="" coords="5,155,92,181"/>
-<area shape="rect" id="node4" href="$mos6569_8h.html" title=" " alt="" coords="116,155,203,181"/>
-<area shape="rect" id="node5" href="$mos6581_8h.html" title=" " alt="" coords="227,155,313,181"/>
+<map id="src/main/kc/lib/c64&#45;time.c" name="src/main/kc/lib/c64&#45;time.c">
+<area shape="rect" id="node1" title=" " alt="" coords="140,5,272,47"/>
+<area shape="rect" id="node2" href="$c64_8h.html" title=" " alt="" coords="132,95,187,121"/>
+<area shape="rect" id="node6" href="$c64-time_8h.html" title=" " alt="" coords="211,95,294,121"/>
+<area shape="rect" id="node3" href="$mos6526_8h.html" title=" " alt="" coords="5,169,92,196"/>
+<area shape="rect" id="node4" href="$mos6569_8h.html" title=" " alt="" coords="116,169,203,196"/>
+<area shape="rect" id="node5" href="$mos6581_8h.html" title=" " alt="" coords="227,169,313,196"/>
 </map>

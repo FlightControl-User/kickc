@@ -1,5 +1,5 @@
 <map id="scroll" name="scroll">
 <area shape="rect" id="node1" title=" " alt="" coords="221,46,275,73"/>
-<area shape="rect" id="node2" href="$cx16-veralib_8h.html#a89ba0ae42f01f50f399e4709e14749ec" title=" " alt="" coords="5,5,173,47"/>
-<area shape="rect" id="node3" href="$cx16-veralib_8h.html#a26cc5768b000eb8e6eaf860f63eeef3d" title=" " alt="" coords="13,71,165,112"/>
+<area shape="rect" id="node2" href="$cx16-veralib_8h.html#a89ba0ae42f01f50f399e4709e14749ec" title="Scroll the horizontal (X) axis of the layer visible area over the layer tile map area." alt="" coords="5,5,173,47"/>
+<area shape="rect" id="node3" href="$cx16-veralib_8h.html#a26cc5768b000eb8e6eaf860f63eeef3d" title="Scroll the vertical (Y) axis of the layer visible area over the layer tile map area." alt="" coords="13,71,165,112"/>
 </map>

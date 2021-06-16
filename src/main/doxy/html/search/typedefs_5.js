@@ -1,11 +1,23 @@
 var searchData=
 [
-  ['vera_5fbank_3885',['vera_bank',['../cx16-veralib_8h.html#a53c7500c5ff7fcc80f2ba95eb8878501',1,'cx16-veralib.h']]],
-  ['vera_5fcolor_5fmode_3886',['vera_color_mode',['../cx16-veralib_8h.html#ad0885f5a172f28216b8b0c1cc9f19939',1,'cx16-veralib.h']]],
-  ['vera_5fconfig_3887',['vera_config',['../cx16-veralib_8h.html#a4ab506cfc50cf09e9eb48e4b721a4667',1,'cx16-veralib.h']]],
-  ['vera_5fheight_3888',['vera_height',['../cx16-veralib_8h.html#afbc968aec92df872b630c44adcf603bf',1,'cx16-veralib.h']]],
-  ['vera_5flayer_3889',['vera_layer',['../cx16-veralib_8h.html#a2e2bcdc00333e6f1c94ce9bd0aefec24',1,'cx16-veralib.h']]],
-  ['vera_5foffset_3890',['vera_offset',['../cx16-veralib_8h.html#ad807d5b083ea5b7fb968fcb3a13157a3',1,'cx16-veralib.h']]],
-  ['vera_5fscale_3891',['vera_scale',['../cx16-veralib_8h.html#af4859b650ffc5ba86b5f431a3f75c40d',1,'cx16-veralib.h']]],
-  ['vera_5fwidth_3892',['vera_width',['../cx16-veralib_8h.html#af4a9d5fa7207f133d3602fecbef182fd',1,'cx16-veralib.h']]]
+  ['vera_5fbackcolor_3897',['vera_backcolor',['../cx16-veralib_8h.html#a4a1dbf0a78e4deec08b0256f68f0ce11',1,'cx16-veralib.h']]],
+  ['vera_5fbank_3898',['vera_bank',['../cx16-veralib_8h.html#a53c7500c5ff7fcc80f2ba95eb8878501',1,'cx16-veralib.h']]],
+  ['vera_5fcollision_5fmask_3899',['vera_collision_mask',['../cx16-veralib_8h.html#aae855d70f37b8e4df4c485f4564b6eed',1,'cx16-veralib.h']]],
+  ['vera_5fcolor_5fdepth_3900',['vera_color_depth',['../cx16-veralib_8h.html#a7737a76112649e33e3a65991989c012d',1,'cx16-veralib.h']]],
+  ['vera_5fcolor_5fmode_3901',['vera_color_mode',['../cx16-veralib_8h.html#ad0885f5a172f28216b8b0c1cc9f19939',1,'cx16-veralib.h']]],
+  ['vera_5fconfig_3902',['vera_config',['../cx16-veralib_8h.html#a4ab506cfc50cf09e9eb48e4b721a4667',1,'cx16-veralib.h']]],
+  ['vera_5fforecolor_3903',['vera_forecolor',['../cx16-veralib_8h.html#a50fad331a272fb95f2676b9c7cd669ad',1,'cx16-veralib.h']]],
+  ['vera_5fheight_3904',['vera_height',['../cx16-veralib_8h.html#afbc968aec92df872b630c44adcf603bf',1,'cx16-veralib.h']]],
+  ['vera_5flayer_3905',['vera_layer',['../cx16-veralib_8h.html#a2e2bcdc00333e6f1c94ce9bd0aefec24',1,'cx16-veralib.h']]],
+  ['vera_5flayer_5fvisible_3906',['vera_layer_visible',['../cx16-veralib_8h.html#af426fe1a885ef9132135adee1c39a2db',1,'cx16-veralib.h']]],
+  ['vera_5fmap_5foffset_3907',['vera_map_offset',['../cx16-veralib_8h.html#a82b2863abcbfe2fbccd5fd0f1d56a00e',1,'cx16-veralib.h']]],
+  ['vera_5foffset_3908',['vera_offset',['../cx16-veralib_8h.html#ad807d5b083ea5b7fb968fcb3a13157a3',1,'cx16-veralib.h']]],
+  ['vera_5fpalette_5foffset_3909',['vera_palette_offset',['../cx16-veralib_8h.html#a1d5336b2359bf55ed8718e4db73f53fd',1,'cx16-veralib.h']]],
+  ['vera_5fscale_3910',['vera_scale',['../cx16-veralib_8h.html#af4859b650ffc5ba86b5f431a3f75c40d',1,'cx16-veralib.h']]],
+  ['vera_5fscroll_3911',['vera_scroll',['../cx16-veralib_8h.html#af5a274314369e06f8e9fddee944af767',1,'cx16-veralib.h']]],
+  ['vera_5fsprite_3912',['vera_sprite',['../cx16-veralib_8h.html#a476343e74c3cb06856232511fc8e59bb',1,'cx16-veralib.h']]],
+  ['vera_5fsprite_5fcoordinate_3913',['vera_sprite_coordinate',['../cx16-veralib_8h.html#a2561ee5e67bff3264078f7e988181ec5',1,'cx16-veralib.h']]],
+  ['vera_5ftextcolor_3914',['vera_textcolor',['../cx16-veralib_8h.html#ad20bee50bdb7597c0d681e998201ee1b',1,'cx16-veralib.h']]],
+  ['vera_5ftile_5foffset_3915',['vera_tile_offset',['../cx16-veralib_8h.html#a648c7eeb30ded22dc238617200797715',1,'cx16-veralib.h']]],
+  ['vera_5fwidth_3916',['vera_width',['../cx16-veralib_8h.html#af4a9d5fa7207f133d3602fecbef182fd',1,'cx16-veralib.h']]]
 ];

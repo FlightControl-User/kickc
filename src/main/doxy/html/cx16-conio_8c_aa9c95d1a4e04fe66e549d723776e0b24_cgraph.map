@@ -1,8 +1,8 @@
 <map id="screenlayer" name="screenlayer">
 <area shape="rect" id="node1" title=" " alt="" coords="5,144,95,171"/>
 <area shape="rect" id="node2" href="$cx16-veralib_8h.html#afb72f522459f905d210db984de7180a5" title="Get the map width of the layer." alt="" coords="169,5,316,32"/>
-<area shape="rect" id="node3" href="$cx16-veralib_8h.html#a7eb4e03f987a5796e7c4bbff2bd0eca1" title=" " alt="" coords="143,56,343,83"/>
-<area shape="rect" id="node4" href="$cx16-veralib_8h.html#a7915fd19f13d79328210f6f1abf86d64" title=" " alt="" coords="160,107,325,149"/>
+<area shape="rect" id="node3" href="$cx16-veralib_8h.html#a7eb4e03f987a5796e7c4bbff2bd0eca1" title="Get the map base bank of the tiles for the layer." alt="" coords="143,56,343,83"/>
+<area shape="rect" id="node4" href="$cx16-veralib_8h.html#a7915fd19f13d79328210f6f1abf86d64" title="Get the map base lower 16&#45;bit address (offset) of the tiles for the layer." alt="" coords="160,107,325,149"/>
 <area shape="rect" id="node5" href="$cx16-veralib_8h.html#ad39a8a74c1c5e38d30f17c573a5fdca6" title=" " alt="" coords="165,173,321,200"/>
 <area shape="rect" id="node6" href="$cx16-veralib_8h.html#a1ed2b2d916ce5ee351df55fa87e85d06" title=" " alt="" coords="165,224,321,251"/>
 <area shape="rect" id="node7" href="$cx16-veralib_8h.html#a815e7e9908d5066f19396196c95ad95e" title="Get the map width of the layer." alt="" coords="171,275,314,301"/>

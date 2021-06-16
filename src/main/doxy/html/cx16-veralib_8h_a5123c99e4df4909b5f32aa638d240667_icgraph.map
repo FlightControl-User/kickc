@@ -1,0 +1,4 @@
+<map id="vera_sprite_vflip_on" name="vera_sprite_vflip_on">
+<area shape="rect" id="node1" title="Flip the sprite vertically." alt="" coords="165,5,299,32"/>
+<area shape="rect" id="node2" href="$cx16-veralib_8h.html#ad89069c3d9d93cba3b953b83eea3d8b5" title=" " alt="" coords="5,5,117,32"/>
+</map>

@@ -1,8 +1,8 @@
-<map id="include/mega65&#45;viciv.h" name="include/mega65&#45;viciv.h">
-<area shape="rect" id="node1" title=" " alt="" coords="173,5,324,32"/>
-<area shape="rect" id="node2" href="$mega65_8h.html" title=" " alt="" coords="187,80,311,107"/>
-<area shape="rect" id="node3" href="$mega65-dma_8h.html" title=" " alt="" coords="5,155,159,181"/>
-<area shape="rect" id="node5" href="$conio-mega65_8c.html" title=" " alt="" coords="183,155,314,181"/>
-<area shape="rect" id="node6" href="$mega65_8c.html" title=" " alt="" coords="338,155,434,181"/>
-<area shape="rect" id="node4" href="$mega65-dma_8c.html" title=" " alt="" coords="19,229,145,256"/>
+<map id="src/main/kc/include/mega65&#45;viciv.h" name="src/main/kc/include/mega65&#45;viciv.h">
+<area shape="rect" id="node1" title=" " alt="" coords="179,5,314,47"/>
+<area shape="rect" id="node2" href="$mega65_8h.html" title=" " alt="" coords="179,95,314,136"/>
+<area shape="rect" id="node3" href="$mega65-dma_8h.html" title=" " alt="" coords="17,184,151,225"/>
+<area shape="rect" id="node5" href="$conio-mega65_8c.html" title=" " alt="" coords="175,184,318,225"/>
+<area shape="rect" id="node6" href="$mega65_8c.html" title=" " alt="" coords="343,191,511,218"/>
+<area shape="rect" id="node4" href="$mega65-dma_8c.html" title=" " alt="" coords="5,273,163,315"/>
 </map>

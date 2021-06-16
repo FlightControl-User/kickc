@@ -1,0 +1,6 @@
+<map id="vera_sprite_bpp" name="vera_sprite_bpp">
+<area shape="rect" id="node1" title=" " alt="" coords="5,31,117,57"/>
+<area shape="rect" id="node2" href="$cx16-veralib_8c.html#ad302d9a8700f2669113468bc6afc3e11" title="Set the color depth of a sprite to 4 bits per pixel (16 color)." alt="" coords="165,5,284,32"/>
+<area shape="rect" id="node4" href="$cx16-veralib_8c.html#a7e9326eeaed03b2126dc7d6133cbf3da" title="Set the color depth of a sprite to 8 bits per pixel (256 color)." alt="" coords="165,56,284,83"/>
+<area shape="rect" id="node3" href="$cx16-veralib_8c.html#a42fa4984cc1f3d6a2fa4a680d85565b3" title="Configure data port 0 of the vera using bank and offset." alt="" coords="332,23,485,65"/>
+</map>

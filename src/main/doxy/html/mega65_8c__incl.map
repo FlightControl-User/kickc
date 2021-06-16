@@ -1,5 +1,5 @@
-<map id="lib/mega65.c" name="lib/mega65.c">
-<area shape="rect" id="node1" title=" " alt="" coords="393,5,489,32"/>
+<map id="src/main/kc/lib/mega65.c" name="src/main/kc/lib/mega65.c">
+<area shape="rect" id="node1" title=" " alt="" coords="357,5,525,32"/>
 <area shape="rect" id="node2" href="$mega65_8h.html" title=" " alt="" coords="401,80,480,107"/>
 <area shape="rect" id="node3" href="$mos6526_8h.html" title=" " alt="" coords="5,155,92,181"/>
 <area shape="rect" id="node4" href="$mos6569_8h.html" title=" " alt="" coords="116,155,203,181"/>

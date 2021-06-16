@@ -1,6 +1,6 @@
-<map id="lib/sqr.c" name="lib/sqr.c">
-<area shape="rect" id="node1" title=" " alt="" coords="37,5,105,32"/>
-<area shape="rect" id="node2" href="$sqr_8h.html" title=" " alt="" coords="5,80,56,107"/>
-<area shape="rect" id="node3" href="$stdlib_8h.html" title=" " alt="" coords="80,80,144,107"/>
-<area shape="rect" id="node4" href="$string_8h.html" title=" " alt="" coords="79,155,145,181"/>
+<map id="src/main/kc/lib/sqr.c" name="src/main/kc/lib/sqr.c">
+<area shape="rect" id="node1" title=" " alt="" coords="5,5,145,32"/>
+<area shape="rect" id="node2" href="$sqr_8h.html" title=" " alt="" coords="10,80,61,107"/>
+<area shape="rect" id="node3" href="$stdlib_8h.html" title=" " alt="" coords="85,80,149,107"/>
+<area shape="rect" id="node4" href="$string_8h.html" title=" " alt="" coords="84,155,149,181"/>
 </map>

@@ -2159,3 +2159,77 @@ sta {m1}
 lda {m1}+1
 adc #>{c1}
 sta {m1}+1
+//FRAGMENT vwsz1=vwsc1
+lda #<{c1}
+sta {z1}
+lda #>{c1}
+sta {z1}+1
+//FRAGMENT vwsz1_ge_vwsm2_then_la1
+lda {z1}
+cmp {m2}
+lda {z1}+1
+sbc {m2}+1
+bvc !+
+eor #$80
+!:
+bpl {la1}
+//FRAGMENT vwsz1_le_vwsm2_then_la1
+lda {m2}
+cmp {z1}
+lda {m2}+1
+sbc {z1}+1
+bvc !+
+eor #$80
+!:
+bpl {la1}
+//FRAGMENT vwsm1=vwsz2_plus_vbsc1
+clc
+lda {z2}
+adc #<{c1}
+sta {m1}
+lda {z2}+1
+adc #>{c1}
+sta {m1}+1
+//FRAGMENT vwsm1=vwsm2
+lda {m2}
+sta {m1}
+lda {m2}+1
+sta {m1}+1
+//FRAGMENT vbum1=_lo_vwsm2
+lda {m2}
+sta {m1}
+//FRAGMENT vbum1=_hi_vwsm2
+lda {m2}+1
+sta {m1}
+//FRAGMENT vwsm1_lt_0_then_la1
+lda {m1}+1
+bmi {la1}
+//FRAGMENT vwsm1=_neg_vwsm1
+sec
+lda #0
+sbc {m1}
+sta {m1}
+lda #0
+sbc {m1}+1
+sta {m1}+1
+//FRAGMENT vbum1_le_vbuc1_then_la1
+lda #{c1}
+cmp {m1}
+bcs {la1}
+//FRAGMENT vbum1=vbum1_plus_vbuc1
+lda #{c1}
+clc
+adc {m1}
+sta {m1}
+//FRAGMENT vbsm1=vbsm1_minus_vbsm2
+lda {m1}
+sec
+sbc {m2}
+sta {m1}
+//FRAGMENT vbom1=vbom2
+lda {m2}
+sta {m1}
+//FRAGMENT vbom1_then_la1
+lda {m1}
+cmp #0
+bne {la1}

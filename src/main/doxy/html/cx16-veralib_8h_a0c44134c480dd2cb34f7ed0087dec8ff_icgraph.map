@@ -1,5 +1,5 @@
 <map id="vera_layer_get_color" name="vera_layer_get_color">
-<area shape="rect" id="node1" title=" " alt="" coords="1047,157,1187,184"/>
+<area shape="rect" id="node1" title="Get the text and back color for text output in 16 color mode." alt="" coords="1047,157,1187,184"/>
 <area shape="rect" id="node2" href="$cx16-conio_8c.html#ab078246aecda8d4b0b3235597292412d" title=" " alt="" coords="928,208,999,235"/>
 <area shape="rect" id="node5" href="$cx16-conio_8c.html#a5308b55039690f6cc3f500d9d18e409a" title=" " alt="" coords="480,157,535,184"/>
 <area shape="rect" id="node3" href="$cx16-conio_8c.html#ab2dccac35e06f7a5be2f0fae66b175ee" title=" " alt="" coords="688,183,748,209"/>

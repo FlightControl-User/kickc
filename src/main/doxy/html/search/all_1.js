@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['_5f_5faddress_2',['__address',['../cx16-mouse_8h.html#a046e1ccbe21a6a4ae4885b61fbcb51ea',1,'__address(0x03) word cx16_mousex=0:&#160;cx16-mouse.h'],['../cx16-mouse_8h.html#a3a1da7a537c9f127e64e718df1fd5407',1,'__address(0x05) word cx16_mousey=0:&#160;cx16-mouse.h']]],
+  ['_5f_5faddress_2',['__address',['../cx16-mouse_8h.html#a7882ba19a900ca46d6c7f58f61d99410',1,'__address(0x03) int cx16_mousex=0:&#160;cx16-mouse.h'],['../cx16-mouse_8h.html#a64bb5eb8c97e135357510dc00ef18f89',1,'__address(0x05) int cx16_mousey=0:&#160;cx16-mouse.h']]],
   ['_5f_5falign_3',['__align',['../fastmultiply_8c.html#af42a4a5215688e6a732ecfbf90de9394',1,'fastmultiply.c']]],
   ['_5f_5fbitmap_5faddress_4',['__bitmap_address',['../cx16-bitmap_8c.html#a4c5b6b4ca15bf1e1c501e43c0b38042b',1,'cx16-bitmap.c']]],
   ['_5f_5fbitmap_5fcolor_5fdepth_5',['__bitmap_color_depth',['../cx16-bitmap_8c.html#a113dac8c1779f8b63b9fb462ad423f6a',1,'cx16-bitmap.c']]],

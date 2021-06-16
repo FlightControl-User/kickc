@@ -1,0 +1,6 @@
+<map id="vera_sprite_hflip" name="vera_sprite_hflip">
+<area shape="rect" id="node1" title=" " alt="" coords="5,31,120,57"/>
+<area shape="rect" id="node2" href="$cx16-veralib_8c.html#acbf27349c7267de19c5246aa1c8601e0" title="Put the sprite back in normal horizontal form." alt="" coords="168,5,303,32"/>
+<area shape="rect" id="node4" href="$cx16-veralib_8c.html#a003e0f76ad75e43a98b3bb3c17cd3b28" title="Flip the sprite horizontally." alt="" coords="168,56,303,83"/>
+<area shape="rect" id="node3" href="$cx16-veralib_8c.html#a42fa4984cc1f3d6a2fa4a680d85565b3" title="Configure data port 0 of the vera using bank and offset." alt="" coords="351,23,504,65"/>
+</map>
