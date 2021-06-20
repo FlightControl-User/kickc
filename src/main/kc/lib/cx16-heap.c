@@ -37,8 +37,10 @@ heap_header_ptr heap_header_get(heap_handle handle) {
 */
 heap_handle heap_data_handle(heap_handle handle) {
 
+	cx16_bank old_bank = cx16_bram_bank_get();
 	// printf("handle = %x\n", handle);
 	heap_handle data_handle = heap_header_get(handle)->data;
+	cx16_bram_bank_set(old_bank);
 	return data_handle;
 }
 
@@ -48,9 +50,11 @@ heap_handle heap_data_handle(heap_handle handle) {
 */
 heap_bank heap_data_bank(heap_handle handle) {
 
+	cx16_bank old_bank = cx16_bram_bank_get();
 	// printf("handle = %x\n", handle);
 	heap_handle data_handle = heap_header_get(handle)->data;
 	heap_header_info header_info = heap_header_get(handle)->size;
+	cx16_bram_bank_set(old_bank);
 
 	// Data blocks in bram or in vram are handled differently.
 	// We only need to bank if the data is in bram, otherwise the programmer will handle it.
@@ -62,6 +66,7 @@ heap_bank heap_data_bank(heap_handle handle) {
 		// return the bank of the data handle, which is expressed in vram format.
 		return cx16_vram_unpack_bank(data_handle);
 	}
+
 }
 
 /**

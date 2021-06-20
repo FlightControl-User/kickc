@@ -1031,10 +1031,10 @@ inline void vera_sprite_8bpp(vera_sprite sprite) {
 
 
 /**
- * @brief 
+ * @brief Set the sprite bits per pixel.
  * 
- * @param sprite 
- * @param bpp 
+ * @param sprite The sprite id, a byte between 0 and 127.
+ * @param bpp Bits per pixel of the sprite graphics color depth, which can be a value of 4 or 8.
  */
 inline void vera_sprite_bpp(vera_sprite sprite, byte bpp) {
     if(bpp==4) {

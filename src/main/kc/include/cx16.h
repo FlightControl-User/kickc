@@ -71,6 +71,7 @@ char * const DEFAULT_SCREEN = (char*)0x0000;
 /// VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = (char*)0;
 
+typedef unsigned int     cx16_packed; ///< Packed pointer to a banked location in various rams.
 typedef unsigned int     cx16_bram_packed; ///< Packed pointer to a location in banked ram between A000 and C000.
 typedef unsigned int     cx16_vram_packed; ///< Packed pointer to a location in banked vera ram.
 typedef unsigned char    cx16_bank; ///< A bank representation for banked ram or banked vera ram.
