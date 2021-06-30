@@ -16,10 +16,10 @@ const byte HEAP_SEGMENT_VRAM_FLOOR_MAP = 5;
 const byte HEAP_SEGMENT_VRAM_FLOOR_TILE = 6;
 const byte HEAP_SEGMENT_BRAM_ENTITIES = 7;
 
-const byte HEAP_SEGMENT_BRAM_SPRITES_BANK = 4;
-const byte HEAP_SEGMENT_BRAM_SPRITES_BANKS = 28;
-const byte HEAP_SEGMENT_BRAM_ENTITIES_BANK = 2;
-const byte HEAP_SEGMENT_BRAM_ENTITIES_BANKS = 2;
+const byte HEAP_SEGMENT_BRAM_SPRITES_BANK = 5;
+const byte HEAP_SEGMENT_BRAM_SPRITES_BANKS = 10;
+const byte HEAP_SEGMENT_BRAM_ENTITIES_BANK = 30;
+const byte HEAP_SEGMENT_BRAM_ENTITIES_BANKS = 1;
 
 // File declarations
 const char FILE_PALETTES_SPRITE01[] = "PALSPRITE01";
@@ -74,6 +74,7 @@ typedef struct {
     byte wait_animation;
     byte speed_animation;
     byte health;
+    byte gun;
     byte strength;
     byte reload;
     byte moved;
@@ -92,8 +93,9 @@ typedef struct {
 typedef struct {
     heap_handle fighter_head;
     heap_handle fighter_tail;
-    heap_handle bullet_head;
     heap_handle bullet_tail;
+    heap_handle bullet_list;
+    char bullet_count;
 } Stage;
 
 typedef struct {
@@ -102,6 +104,7 @@ typedef struct {
     int curr_mousey;
     int prev_mousex;
     int prev_mousey;
+    char status_mouse;
 } Game;
 
 
@@ -138,6 +141,6 @@ void sprite_disable(byte sprite_offset);
 void Logic();
 
 
-void Draw();
+// void Draw();
 
 

@@ -1,4 +1,3 @@
-
 typedef unsigned int heap_address;
 typedef unsigned int heap_handle;
 typedef unsigned int heap_header_size;
@@ -9,9 +8,9 @@ typedef unsigned char* heap_ptr;
 typedef unsigned int heap_offset;
 typedef unsigned int heap_word;
 
-const byte heap_type_bram = 0x00;
-const byte heap_type_vram = 0x80;
-const byte heap_type_mask = 0x80;
+const unsigned int heap_type_bram = 0x0000;
+const unsigned int heap_type_vram = 0x8000;
+const unsigned int heap_type_mask = 0x8000;
 
 const unsigned int heap_bram_bank_min = 0;
 const unsigned int heap_bram_ptr_min = 0xA000;
@@ -28,11 +27,11 @@ const unsigned int heap_vram_ptr_mask = 0xFFFF;
 const unsigned int heap_vram_ptr_base = 0x0000;
 
 
-const byte heap_size_mask = 0x7F;
+const unsigned int heap_size_mask = 0x7FFF;
 
 struct HEAP_SEGMENT {
 
-	byte HeapType;
+	unsigned int HeapType;
 
 	heap_handle HeapFloor;
 	heap_handle HeapCeil;
@@ -90,6 +89,7 @@ heap_address heap_segment_vram_ceil(
 	);
 
 heap_handle heap_alloc(heap_segment Segment, heap_size Size);
+void heap_free(heap_segment Segment, heap_handle handle);
 
 heap_ptr heap_data_ptr(
 	heap_handle handle

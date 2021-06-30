@@ -6,6 +6,7 @@
 void InitPlayer() {
 	player_handle = heap_alloc(HEAP_SEGMENT_BRAM_ENTITIES, sizeof(Entity)); ///< Global
 	Entity* player = (Entity*)heap_data_ptr(player_handle);
+	printf("init - ph = %x, *p = %x, b = %u\n", player_handle, (word)player, cx16_bram_bank_get());
 
 	memset(player, 0, sizeof(Entity));
 
@@ -30,6 +31,7 @@ void InitPlayer() {
 	heap_handle engine_handle = heap_alloc(HEAP_SEGMENT_BRAM_ENTITIES, sizeof(Entity)); ///< Global
 	((Entity*)heap_data_ptr(player_handle))->engine_handle = engine_handle;
 	Entity* engine = (Entity*)heap_data_ptr(engine_handle);
+	printf("init - engine_handle = %x, *engine = %p\n", engine_handle, engine);
 	engine->health = 1;
 	engine->x = 0;
 	engine->y = 0;
@@ -44,41 +46,45 @@ void InitPlayer() {
 void LogicPlayer() {
 
 	if (player_handle) {
+		
 		Entity* player = (Entity*)heap_data_ptr(player_handle);
-		// gotoxy(0, 1);
-		// printf("player_handle = %x, *player = %p", player_handle, player);
-		player->dx = player->dy = 0;
+		asm{.byte $db}
+		byte bank = cx16_bram_bank_get();
+		printf("logic - ph = %x, *p = %x, b = %u\n", player_handle, (word)player, bank);
+		// player->dx = player->dy = 0;
 
-		if (player->reload > 0) {
-			player->reload--;
-		}
+		// if (player->reload > 0) {
+		// 	player->reload--;
+		// }
 
-		if (!player->wait_animation--) {
-			player->wait_animation = player->speed_animation;
-			if (game.curr_mousex < game.prev_mousex && player->state_animation > 0) {
-				// Added fragment
-				player->state_animation -= 1;
-				player->moved = 2;
-			}
-			if (game.curr_mousex > game.prev_mousex && player->state_animation < 6) {
-				player->state_animation += 1;
-				player->moved = 2;
-			}
+		// if (!player->wait_animation--) {
+		// 	player->wait_animation = player->speed_animation;
+		// 	if (game.curr_mousex < game.prev_mousex && player->state_animation > 0) {
+		// 		// Added fragment
+		// 		player->state_animation -= 1;
+		// 		player->moved = 2;
+		// 	}
+		// 	if (game.curr_mousex > game.prev_mousex && player->state_animation < 6) {
+		// 		player->state_animation += 1;
+		// 		player->moved = 2;
+		// 	}
 
-			if (player->moved == 1) {
-				if (player->state_animation < 3) {
-					player->state_animation += 1;
-				}
-				if (player->state_animation > 3) {
-					player->state_animation -= 1;
-				}
-				if (player->state_animation == 3) {
-					player->moved = 0;
-				}
-			} else {
-				player->moved--;
-			}
-		}
+		// 	if (player->moved == 1) {
+		// 		if (player->state_animation < 3) {
+		// 			player->state_animation += 1;
+		// 		}
+		// 		if (player->state_animation > 3) {
+		// 			player->state_animation -= 1;
+		// 		}
+		// 		if (player->state_animation == 3) {
+		// 			player->moved = 0;
+		// 		}
+		// 	}
+
+		// 	if(player->moved == 2) {
+		// 		player->moved--;
+		// 	}
+		// }
 
 
 		// Added fragment
@@ -91,30 +97,29 @@ void LogicPlayer() {
         int playery = player->y;
 
 		// gotoxy(0, 3);
-		// printf("pl x=%i,y=%i, m=%u, s=%x, a=%x       ", player->x, player->y, player->moved, player->state_animation);
+		// printf("pl x=%i,y=%i, m=%u, s=%x      ", player->x, player->y, player->moved, player->state_animation);
 
-		heap_handle engine_handle = player->engine_handle;
+		// heap_handle engine_handle = player->engine_handle;
 
-		Entity* engine = (Entity*)heap_data_ptr(engine_handle);
+		// Entity* engine = (Entity*)heap_data_ptr(engine_handle);
 
-		// gotoxy(40, 1);
-		// printf("engine_handle = %x, *e = %p", engine_handle, engine);
+		// printf("logic - engine_handle = %x, *engine = %p\n", engine_handle, engine);
 
-		if (engine->wait_animation--) {
-			engine->state_animation++;
-			engine->state_animation &= 0xF;
-			engine->wait_animation = engine->speed_animation;
-		}
+		// if (engine->wait_animation--) {
+		// 	engine->state_animation++;
+		// 	engine->state_animation &= 0xF;
+		// 	engine->wait_animation = engine->speed_animation;
+		// }
 
-		engine->x = playerx + 8;
-		engine->y = playery + 22;
+		// engine->x = playerx + 8;
+		// engine->y = playery + 22;
 
 		// gotoxy(40, 3);
 		// printf("engine logic x = %i, y = %i       ", ((Entity*)heap_data_ptr(engine_handle))->x, ((Entity*)heap_data_ptr(engine_handle))->y);
 
-		// if (app.keyboard[SDL_SCANCODE_LCTRL] && player->reload <= 0)
+		// if (game.status_mouse == 1 && player->reload <= 0)
 		// {
-		// 	fireBullet();
+		// 	FireBullet();
 		// }
 	}
 }

@@ -1,10 +1,19 @@
+#pragma var_model(mem)
+
 #include <stdio.h>
 #include <string.h>
+#include <cx16.h>
 #include <cx16-heap.h>
 
 void main() {
 
-	heap_segment s1 = heap_segment_bram(0, 10, 0xB000, 1, 0xA000 ); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
+	byte s1 = 0;
+
+	heap_address ha1 = heap_segment_bram(
+		s1,
+		cx16_bram_pack(1, (cx16_ptr)0xA000),
+		cx16_size_pack(1*0x2000)
+	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 	printf("\nTC01: First allocation of header 0[8,\"A:8\"] bytes.\n");
 	heap_handle h1 = heap_alloc(s1, 6);
@@ -92,19 +101,46 @@ void main() {
 	printf("\nTC11: Allocate new header of 32 bytes,\n");
 	printf("splitting header 3[40,\"E:8\"] into free header 4[8,\"E:8\",7,7],\n");
 	printf("and used header 3[32,\"I:32\",0,5].\n");
-	heap_handle p10 = heap_alloc(s1, 32);
-	char* p10_data = (char*)heap_data_ptr(p10);
+	heap_handle h10 = heap_alloc(s1, 32);
+	char* p10_data = (char*)heap_data_ptr(h10);
 	strcpy(p10_data, "I:32");
 	heap_dump(s1);
 
 	printf("\nTC12: Allocate blocks of 8 bytes.\n");
-	heap_handle p11 = heap_alloc(s1, 8);
-	strcpy((char*)heap_data_ptr(p11), "J:8");
+	heap_handle h11 = heap_alloc(s1, 8);
+	strcpy((char*)heap_data_ptr(h11), "J:8");
 	heap_dump(s1);
 
 	printf("\nTC13: Allocate blocks of 8 bytes.\n");
-	heap_handle p12 = heap_alloc(s1, 8);
-	strcpy((char*)heap_data_ptr(p12), "K:8");
+	heap_handle h12 = heap_alloc(s1, 8);
+	strcpy((char*)heap_data_ptr(h12), "K:8");
+	heap_dump(s1);
+
+	printf("\nFree all memory...\n");
+	while(!getin());
+
+	printf("\nTC14: Free all memory,\n");
+	heap_free(s1, h12);
+	heap_free(s1, h10);
+	heap_free(s1, h11);
+	heap_free(s1, h6);
+	heap_free(s1, h1);
+
+	heap_dump(s1);
+
+	printf("\nTC15: Allocate blocks of 8 bytes.\n");
+	heap_handle h13 = heap_alloc(s1, 32);
+	strcpy((char*)heap_data_ptr(h13), "L:32");
+	heap_dump(s1);
+
+	printf("\nTC16: Free all memory,\n");
+	heap_free(s1, h13);
+	heap_dump(s1);
+
+
+	printf("\nTC17: Allocate blocks of 60 bytes.\n");
+	heap_handle h14 = heap_alloc(s1, 60);
+	strcpy((char*)heap_data_ptr(h14), "M:60");
 	heap_dump(s1);
 
 }

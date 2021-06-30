@@ -41,8 +41,8 @@ byte const SPRITE_ENGINE01_COUNT = 16;
 Sprite SpriteEngine01 =       { "ENGINE01", SPRITE_ENGINE01_COUNT, 7+12, 16*16*SPRITE_ENGINE01_COUNT/2, 128, 16, 16, 3, 0, 0, 4, 3, 0x0, { 0x0 } };
 
 byte const SPRITE_BULLET01_COUNT = 1;
-Sprite SpriteBullet01 =       { "BULLET01", SPRITE_BULLET01_COUNT, 7+12+16, 16*16*SPRITE_BULLET01_COUNT/2, 128, 16, 16, 3, 0, 0, 4, 4, 0x0, { 0x0 } };
 
+Sprite SpriteBullet01 =       { "BULLET01", SPRITE_BULLET01_COUNT, 7+12+16, 16*16*SPRITE_BULLET01_COUNT/2, 128, 16, 16, 3, 0, 0, 4, 4, 0x0, { 0x0 } };
 
 byte const SPRITE_TYPES = 4;
 byte const SPRITE_PLAYER01 = 0;

@@ -3,7 +3,7 @@
 
 void StageInit(void) {
 	game.delegate.Logic = &Logic;
-	game.delegate.Draw = &Draw;
+	// game.delegate.Draw = &Draw;
 
 	memset(&stage, 0, sizeof(Stage));
 
@@ -49,6 +49,10 @@ static void StageReset(void) {
 	// stage.explosionTail = &stage.explosionHead;
 	// stage.debrisTail = &stage.debrisHead;
 
+	stage.fighter_head = 0;
+	stage.bullet_list = 0;
+	stage.bullet_count = 0;
+	
 	InitPlayer();
 
 	// initStarfield();
