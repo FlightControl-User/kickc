@@ -178,8 +178,8 @@ void main() {
 
     cx16_mouse_config(0xFF, 1);
     while (!getin()) {
-    // heap_dump_bram(HEAP_SEGMENT_BRAM_ENTITIES);
-    };
+        // gotoxy(0,0);    
+    }; 
 
     // Back to basic.
     cx16_brom_bank_set(CX16_ROM_BASIC);
@@ -222,25 +222,25 @@ void Logic(void) {
     LogicPlayer();
     // LogicEnemies();
     // LogicFighters();
-    // LogicBullets();
+    LogicBullets();
     // SpawnEnemies();
 }
 
-// void Draw(void) {
-//     DrawFighters();
-//     // DrawBullets();
-// }
+void Draw(void) {
+    DrawFighters();
+    DrawBullets();
+}
 
 
 //VSYNC Interrupt Routine
 
 __interrupt(rom_sys_cx16) void irq_vsync() {
 
-    // cx16_bank oldbank = cx16_bram_bank_get();
+    cx16_bank oldbank = cx16_bram_bank_get();
     // byte curx = wherex();
     // byte cury = wherey();
 
-    // heap_dump_bram(HEAP_SEGMENT_BRAM_ENTITIES);
+        // heap_dump(HEAP_SEGMENT_BRAM_ENTITIES);
 
 
     // Check if collision interrupt
@@ -251,7 +251,7 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
     // } else {
 
 
-        // char cx16_mouse_status = cx16_mouse_get();
+        char cx16_mouse_status = cx16_mouse_get();
 
         // background scrolling
         // if (!scroll_action--) {
@@ -318,11 +318,11 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
         // }
 
 
-        // game.prev_mousex = game.curr_mousex;
-        // game.prev_mousey = game.curr_mousey;
-        // game.curr_mousex = cx16_mousex;
-        // game.curr_mousey = cx16_mousey;
-        // game.status_mouse = cx16_mouse_status;
+        game.prev_mousex = game.curr_mousex;
+        game.prev_mousey = game.curr_mousey;
+        game.curr_mousex = cx16_mousex;
+        game.curr_mousey = cx16_mousey;
+        game.status_mouse = cx16_mouse_status;
 
         // gotoxy(0, 18);
         // printf("mouse: %i %i %u       ", game.curr_mousex, game.curr_mousey, game.status_mouse);
@@ -330,8 +330,8 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
         volatile void (*fn)();
         fn = game.delegate.Logic;
         (*fn)();
-        // fn = game.delegate.Draw;
-        // (*fn)();
+        fn = game.delegate.Draw;
+        (*fn)();
 
         // Enemies
         // for (byte e = 0;e < 32;e++) {
@@ -419,7 +419,7 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
     *VERA_ISR = VERA_VSYNC;
     // vera_sprites_collision_on();
 
-    // cx16_bram_bank_set(oldbank);
+    cx16_bram_bank_set(oldbank);
     // gotoxy(curx, cury);
 
 }

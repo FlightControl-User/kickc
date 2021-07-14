@@ -106,6 +106,6 @@ heap_handle heap_data_handle(
 
 dword heap_segment_vram_floor_ulong(struct HEAP_SEGMENT* Segment);
 
-
-
+void heap_dump(heap_segment Segment);
+void heap_dump_bram(heap_segment Segment);
 

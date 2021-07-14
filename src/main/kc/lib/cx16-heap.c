@@ -83,7 +83,6 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 	if(header_info == heap_type_bram) {
 		// cx16_bram_bank_set((heap_bank)(>data_handle) >> 2);
 		byte bank = cx16_bram_unpack_bank(data_handle);
-		printf("handle = %x, data_handle = %x, bank = %u\n", handle, data_handle, bank);
 		cx16_bram_bank_set(bank);
 		return (heap_ptr)cx16_bram_unpack_ptr(data_handle);
 	} else {
@@ -155,8 +154,8 @@ heap_handle heap_header_list_remove(heap_handle *list, heap_handle header) {
 
 	if (*list == heap_header_get(*list)->next) {
 		// the free make the list empty
-		*list = 0xffff;
-		return *list;
+		*list = 0xffff; // We initialize the start of the list to null.
+		return header; // We return the original header handle.
 	}
 
 	// the free makes the first header if the list change!
@@ -280,6 +279,8 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle header, heap_h
 
 	heap_handle freeBlock = 0;
 
+
+
 	if (s->idleList != 0xffff) {
 		freeBlock = heap_header_list_remove(&s->idleList, heap_header_get(s->idleList)->prev);
 	}
@@ -292,6 +293,10 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle header, heap_h
 	heap_header_get(freeBlock)->size = heap_header_get(header)->size - size;
 	heap_header_list_insert(&s->freeList, freeBlock);
 
+	// printf("\ndebug after header split\n");
+	// heap_print('I', s->idleList);
+	// heap_print('F', s->freeList);
+	// heap_print('H', s->heapList);
 
 	return header;
 }
@@ -342,6 +347,8 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
 	heap_handle end = s->freeList;
 
 	do {
+
+
 		// O(n) search.
 		heap_header_size block_size = heap_header_get(header)->size;
 		block_size &= heap_size_mask;
@@ -616,10 +623,10 @@ void heap_free(heap_segment Segment, heap_handle handle) {
 		heap_handle freeBlock = heap_header_can_coalesce_left(s, header);
 		if (freeBlock != 0xffff) {
 			header = heap_header_coalesce_left(s, freeBlock, header);
-			//printf("debug after coalesce left\n");
-			//heap_print('I', idleList);
-			//heap_print('F', freeList);
-			//heap_print('H', heapList);
+			// printf("debug after coalesce left\n");
+			// heap_print('I', idleList);
+			// heap_print('F', freeList);
+			// heap_print('H', heapList);
 		}
 	}
 
@@ -628,10 +635,10 @@ void heap_free(heap_segment Segment, heap_handle handle) {
 		heap_handle freeBlock = heap_header_can_coalesce_right(s, header);
 		if (freeBlock != 0xffff) {
 			header = heap_header_coalesce_right(s, header, freeBlock);
-			//printf("debug after coalesce right\n");
-			//heap_print('I', idleList);
-			//heap_print('F', freeList);
-			//heap_print('H', heapList);
+			// printf("debug after coalesce right\n");
+			// heap_print('I', idleList);
+			// heap_print('F', freeList);
+			// heap_print('H', heapList);
 		}
 	}
 

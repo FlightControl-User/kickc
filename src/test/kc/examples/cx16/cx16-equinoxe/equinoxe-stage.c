@@ -3,7 +3,7 @@
 
 void StageInit(void) {
 	game.delegate.Logic = &Logic;
-	// game.delegate.Draw = &Draw;
+	game.delegate.Draw = &Draw;
 
 	memset(&stage, 0, sizeof(Stage));
 

@@ -51,6 +51,8 @@ volatile byte sprite_engine_flame = 0;
 volatile byte scroll_action = 2;
 volatile byte sprite_action = 0;
 
+volatile unsigned int debug_count = 0; 
+
 
 struct sprite_bullet {
     byte active;
@@ -141,6 +143,6 @@ void sprite_disable(byte sprite_offset);
 void Logic();
 
 
-// void Draw();
+void Draw();
 
 

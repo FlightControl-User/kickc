@@ -77,6 +77,28 @@ char cx16_brom_bank_get() {
  * @return cx16_bram_packed 
  */
 inline cx16_bram_packed cx16_bram_pack(cx16_bank bank, cx16_ptr ptr) {
+    // byte shift[8] = { 0, 0x20, 0x40, 0x60, 0x80, 0xA0, 0xC0, 0xE0 };
+    // byte temp = 0;
+    //ptr = (cx16_ptr)((word)ptr & (word)0x1FFF); // Remove the A000 part from the pointer, we don't need it.
+    // asm {
+    //     ; ptr = 7654 3210 fedc ba98
+    //     lda ptr      ; A = 7654 3210
+    //     lsr          ; A = 0765 4321
+    //     lsr          ; A = 0076 5432
+    //     lsr          ; A = 0007 6543
+    //     tay
+    //     lda ptr+1    ; A = 000c ba98
+    //     and #$07     ; A = 0000 0111 / Y = 0001 1111
+    //     tax          ; A = 0000 0111 / Y = 0001 1111 / X = 0000 0111
+    //     tya
+    //     ora shift, x 
+    //     sta ptr
+    //     lda ptr+1
+    //     lsr
+    //     lsr
+    //     lsr
+    //     sta ptr+1
+    // }
     return (cx16_bram_packed)bank << 10 + (cx16_bram_packed)((ptr-0xA000) >> 3);
 }
 
