@@ -23,6 +23,7 @@ void InitPlayer() {
 	player->wait_animation = player->speed_animation;
 	player->state_animation = 3;
 	player->moved = 2;
+	player->firegun = 0;
 
 	player->side = SIDE_PLAYER;
 

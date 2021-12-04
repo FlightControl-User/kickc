@@ -1702,3 +1702,45 @@ sta {m1}
 lda {c1}
 cmp #0
 bne {la1}
+//FRAGMENT 0_neq__deref_pwuz1_then_la1
+ldy #0
+lda ({z1}),y
+iny
+ora ({z1}),y
+bne {la1}
+//FRAGMENT vbsm1=vbsm2_minus_vbsm1
+lda {m2}
+sec
+sbc {m1}
+sta {m1}
+//FRAGMENT vwsm1_lt_0_then_la1
+lda {m1}+1
+bmi {la1}
+//FRAGMENT vwsm1=_neg_vwsm1
+sec
+lda #0
+sbc {m1}
+sta {m1}
+lda #0
+sbc {m1}+1
+sta {m1}+1
+//FRAGMENT _deref_pbuc1_lt_vbuc2_then_la1
+lda {c1}
+cmp #{c2}
+bcc {la1}
+//FRAGMENT vwsm1=_deref_pwsc1
+lda {c1}
+sta {m1}
+lda {c1}+1
+sta {m1}+1
+//FRAGMENT 0_eq_pbuz1_derefidx_vbuc1_then_la1
+ldy #{c1}
+lda ({z1}),y
+
+cmp #0
+beq {la1}
+//FRAGMENT vbum1=pbuz2_derefidx_vbuc1_bxor_vbuc2
+lda #{c2}
+ldy #{c1}
+eor ({z2}),y
+sta {m1}

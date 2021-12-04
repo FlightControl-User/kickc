@@ -6,6 +6,9 @@
 void FireBullet()
 {
 
+    // To fire bullets, we need the player entity to control the bullets and the reloading of bullets.
+	Entity* player = (Entity*)heap_data_ptr(player_handle);
+
     heap_handle bullet_handle = heap_alloc(HEAP_SEGMENT_BRAM_ENTITIES, sizeof(Entity)); ///< Global
     // TODO fragment
     heap_handle bullet_list = stage.bullet_list;
@@ -19,24 +22,26 @@ void FireBullet()
 
     bullet->next = bullet_list;
     bullet->sprite_type = &SpriteBullet01;
-    bullet->x = game.curr_mousex;
-    bullet->x += (signed char)(bullet->gun ? 16 : 0);
-    bullet->y = game.curr_mousey;
+    signed int x = game.curr_mousex;
+    signed int y = game.curr_mousey;
+    if (player->firegun)
+        x += (signed char)16;
+    bullet->x = x;
+    bullet->y = y;
     bullet->dx = 0;
     bullet->dy = -8;
     bullet->health = 1;
     bullet->side = SIDE_PLAYER;
-    bullet->gun = bullet->gun ? 0 : 1;
+    player->firegun = player->firegun^1;
 
-    stage.bullet_count++;
-    bullet->sprite_offset = SPRITE_OFFSET_BULLET + stage.bullet_count;
+    stage.bullet_sprite = (stage.bullet_sprite<15)?stage.bullet_sprite++:0;
+    bullet->sprite_offset = BULLET_SPRITE_OFFSET + stage.bullet_sprite;
 
     // gotoxy(0, 37);
     // printf("fb: list = %x, count = %u - ", stage.bullet_list, stage.bullet_count);
     // printf("%u %i %i   ", bullet->sprite_offset, bullet->x, bullet->y);
 
-    Entity *player = (Entity *)heap_data_ptr(player_handle);
-    player->reload = 8;
+    player->reload = 4;
 }
 
 void LogicBullets()
@@ -49,7 +54,7 @@ void LogicBullets()
     char l = 0;
 
     heap_handle bullet_handle = stage.bullet_list;
-    heap_handle prev_handle = stage.bullet_list;;
+    heap_handle prev_handle = stage.bullet_list;
     while (bullet_handle)
     {
 
@@ -70,26 +75,18 @@ void LogicBullets()
         }
         else
         {
-            stage.bullet_count--;
             sprite_disable(bullet->sprite_offset);
 
             heap_handle next_handle = bullet->next;
             if (prev_handle==bullet_handle)
             {
-                if (next_handle)
-                {
-                    stage.bullet_list = next_handle;
-                }
-                else
-                {
-                    stage.bullet_list = 0;
-                    stage.bullet_count = 0;
-                }
+                // when it is the first element in the list.
+                stage.bullet_list = 0;
                 prev_handle = 0;
             }
             else
             {
-                ((Entity *)heap_data_ptr(prev_handle))->next = next_handle;
+                ((Entity *)heap_data_ptr(prev_handle))->next = 0;
             }
             // gotoxy(20, 39 + (l - 1));
             // printf("free = %x, prev = %x ", bullet_handle, prev_handle);

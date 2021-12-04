@@ -51,7 +51,7 @@ static void StageReset(void) {
 
 	stage.fighter_head = 0;
 	stage.bullet_list = 0;
-	stage.bullet_count = 0;
+	stage.bullet_sprite = 0;
 	
 	InitPlayer();
 

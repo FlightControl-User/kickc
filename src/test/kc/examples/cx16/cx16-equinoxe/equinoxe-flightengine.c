@@ -240,7 +240,7 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
     // byte curx = wherex();
     // byte cury = wherey();
 
-        // heap_dump(HEAP_SEGMENT_BRAM_ENTITIES);
+    //heap_dump(HEAP_SEGMENT_BRAM_ENTITIES);
 
 
     // Check if collision interrupt
@@ -259,6 +259,7 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
             // gotoxy(0,2);
             // printf("i:%02u",i);
         // }
+
 
         // if (sprite_collided) {
         //     // check which bullet collides with which enemy ...

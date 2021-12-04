@@ -29,7 +29,7 @@ const char FILE_PALETTES_FLOOR01[] = "PALFLOOR01";
 const byte SPRITE_OFFSET_PLAYER = 1;
 const byte SPRITE_OFFSET_ENGINE = 2;
 const byte SPRITE_OFFSET_ENEMY = 3;
-const byte SPRITE_OFFSET_BULLET = 64;
+const byte BULLET_SPRITE_OFFSET = 64;
 
 // Side constants to determine the coalition.
 const byte SIDE_PLAYER = 0;
@@ -81,6 +81,7 @@ typedef struct {
     byte reload;
     byte moved;
     byte side;
+    byte firegun;
     Sprite* sprite_type;
     byte sprite_offset;
 
@@ -97,7 +98,7 @@ typedef struct {
     heap_handle fighter_tail;
     heap_handle bullet_tail;
     heap_handle bullet_list;
-    char bullet_count;
+    char bullet_sprite;
 } Stage;
 
 typedef struct {
