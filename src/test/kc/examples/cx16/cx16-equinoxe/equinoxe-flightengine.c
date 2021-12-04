@@ -240,9 +240,6 @@ __interrupt(rom_sys_cx16) void irq_vsync() {
     // byte curx = wherex();
     // byte cury = wherey();
 
-    //heap_dump(HEAP_SEGMENT_BRAM_ENTITIES);
-
-
     // Check if collision interrupt
     // if (vera_sprite_is_collision()) {
     //     gotoxy(0, 20);
