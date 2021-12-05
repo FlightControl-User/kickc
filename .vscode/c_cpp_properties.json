@@ -4,7 +4,8 @@
             "name": "kickc",
             "includePath": [
                 "${workspaceFolder}/**",
-                "D:/Users/svenv/OneDrive/Documents/GitHub/kickc/src/main/kc/include"
+                //"D:/Users/svenv/OneDrive/Documents/GitHub/kickc/src/main/kc/include"
+                "${workspaceFolder}/kickc/src/main/kc/include"
             ],
             "defines": [
                 "_DEBUG",
