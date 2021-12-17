@@ -64,7 +64,7 @@ struct HEAP_HEADER {
 };
 
 typedef struct HEAP_HEADER heap_header;
-typedef struct HEAP_HEADER* heap_header_ptr;
+typedef struct HEAP_HEADER* heap_index_ptr;
 
 heap_address heap_segment_bram(
 	heap_segment Segment, 

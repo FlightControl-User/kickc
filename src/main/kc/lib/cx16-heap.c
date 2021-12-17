@@ -20,7 +20,7 @@ struct HEAP_SEGMENT heap_segments[16];
 /**
 * Get header pointer and bank in bram.
 */
-heap_header_ptr heap_header_get(heap_handle handle) {
+heap_index_ptr heap_index_get(heap_handle handle) {
 
 	/* bank */
 	byte bank = cx16_bram_unpack_bank(handle);
@@ -28,7 +28,7 @@ heap_header_ptr heap_header_get(heap_handle handle) {
 	// unsigned char bank = (heap_bank)(>handle) >> 2;
 	// printf("heap_header_get bank:%p\n",bank);
 
-	return (heap_header_ptr)cx16_bram_unpack_ptr(handle);
+	return (heap_index_ptr)cx16_bram_unpack_ptr(handle);
 }
 
 /**
@@ -38,7 +38,7 @@ heap_handle heap_data_handle(heap_handle handle) {
 
 	cx16_bank old_bank = cx16_bram_bank_get();
 	// printf("handle = %x\n", handle);
-	heap_handle data_handle = heap_header_get(handle)->data;
+	heap_handle data_handle = heap_index_get(handle)->data;
 	cx16_bram_bank_set(old_bank);
 	return data_handle;
 }
@@ -51,8 +51,8 @@ heap_bank heap_data_bank(heap_handle handle) {
 
 	cx16_bank old_bank = cx16_bram_bank_get();
 	// printf("handle = %x\n", handle);
-	heap_handle data_handle = heap_header_get(handle)->data;
-	heap_header_info header_info = heap_header_get(handle)->size;
+	heap_handle data_handle = heap_index_get(handle)->data;
+	heap_header_info header_info = heap_index_get(handle)->size;
 	header_info &= heap_type_mask;
 	cx16_bram_bank_set(old_bank);
 
@@ -74,8 +74,8 @@ heap_bank heap_data_bank(heap_handle handle) {
 */
 heap_ptr heap_data_ptr(heap_handle handle) {
 
-	heap_handle data_handle = heap_header_get(handle)->data;
-	heap_header_info header_info = heap_header_get(handle)->size;
+	heap_handle data_handle = heap_index_get(handle)->data;
+	heap_header_info header_info = heap_index_get(handle)->size;
 	header_info &= heap_type_mask;
 
 	// Data blocks in bram or in vram are handled differently.
@@ -91,7 +91,40 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 }
 
 
+/**
+* Set the next handle in the index block to the next header block.
+*/
+void heap_next_set(heap_handle handle, heap_handle next) {
 
+		heap_index_ptr header_ptr = heap_index_get(handle);
+		header_ptr->next = next;
+}
+
+/**
+* Set the prev handle in the index block to the next header block.
+*/
+void heap_prev_set(heap_handle handle, heap_handle prev) {
+
+		heap_index_ptr header_ptr = heap_index_get(handle);
+		header_ptr->prev = prev;
+}
+
+
+/**
+* Get the next handle in the index block.
+*/
+heap_handle heap_next_get(heap_handle handle) {
+
+		return heap_index_get(handle)->next;
+}
+
+/**
+* Get the prev handle in the index block.
+*/
+heap_handle heap_prev_get(heap_handle handle) {
+
+		return heap_index_get(handle)->prev;
+}
 
 
 /**
@@ -99,7 +132,7 @@ heap_ptr heap_data_ptr(heap_handle handle) {
 */
 heap_header_size heap_header_size_get(heap_handle address) {
 	char oldbank = cx16_bram_bank_get();
-	heap_header_info header_info = heap_header_get(address)->size;
+	heap_header_info header_info = heap_index_get(address)->size;
 	header_info &= heap_size_mask;
 	heap_header_size size = header_info;
 	cx16_bram_bank_set(oldbank);
@@ -108,38 +141,52 @@ heap_header_size heap_header_size_get(heap_handle address) {
 }
 
 /**
-* Insert header in List
+* Insert index in list at sorted position.
 */
-heap_handle heap_header_list_insert(heap_handle *list, heap_handle header) {
+heap_handle heap_header_list_insert(heap_handle *list, heap_handle index) {
 
 	// Missing ASM fragment Fragment not found _deref_pwuz1_neq_vwuc1_then_la1. Attempted variations _deref_pwuz1_neq_vwuc1_then_la1 _deref_pwuz1_neq_vduc1_then_la1 _deref_pwuz1_neq_vdsc1_then_la1
 	// if (*list == 0xffff) {
 	if (*list == 0xffff) {
 		// empty list
-		*list = header;
+		*list = index;
 		// Missing ASM fragment Fragment not found pwuz1_derefidx_vbuc1=_deref_pwuz2. Attempted variations pwuz1_derefidx_vbuc1=_deref_pwuz2 pwuz1_derefidx_vbsc1=_deref_pwuz2 pwuz1_derefidx_vwuc1=_deref_pwuz2 pwuz1_derefidx_vwsc1=_deref_pwuz2 pwuz1_derefidx_vduc1=_deref_pwuz2 pwuz1_derefidx_vdsc1=_deref_pwuz20
-		heap_header_get(*list)->prev = *list;
-		heap_header_get(*list)->next = *list;
+		heap_next_set(*list, *list);
+		heap_prev_set(*list, *list);
 	}
 
 	// Get last node
-	heap_handle end = heap_header_get(*list)->prev;
-	heap_handle beg = *list;
+	heap_handle index_next = *list;
+	heap_handle index_data = heap_data_handle(index);
+	// printf("\n index_data = %x", index_data );
+	// printf(", index = %x \n", index);
+	if(index_data > heap_data_handle(heap_index_get(index_next)->prev)) {
+		while(index_data < heap_data_handle(index_next)) {
+			index_next = heap_index_get(index_next)->next;
+		}
+	}
+	heap_handle index_prev = heap_index_get(index_next)->prev;
 
-	// Add node to end of list
-	heap_header_get(end)->next = header;
-	heap_header_get(header)->prev = end;
-	heap_header_get(beg)->prev = header;
-	heap_header_get(header)->next = beg;
+	// Add index to list at anchor position.
+	heap_index_get(index_next)->prev = index;
+	heap_index_get(index)->next = index_next;
+	heap_index_get(index_prev)->next = index;
+	heap_index_get(index)->prev = index_prev;
 
-	return header;
+	// If the start of the list is smaller than the index, then change the start of the list.
+	if(*list > index) {
+		// Index becomes start of the list.
+		*list = index;
+	}
+
+	return index;
 }
 
 
 /**
 * Remove header from List
 */
-heap_handle heap_header_list_remove(heap_handle *list, heap_handle header) {
+heap_handle heap_header_list_remove(heap_handle *list, heap_handle index) {
 
 	// error: Unknown fragment for statement [671] if(*heap_header_list_remove::list#10!=$ffff) goto heap_header_list_remove::@1
 	// Missing ASM fragment Fragment not found _deref_pwuz1_neq_vwuc1_then_la1. Attempted variations _deref_pwuz1_neq_vwuc1_then_la1 _deref_pwuz1_neq_vduc1_then_la1 _deref_pwuz1_neq_vdsc1_then_la1
@@ -149,35 +196,27 @@ heap_handle heap_header_list_remove(heap_handle *list, heap_handle header) {
 		return *list;
 	}
 
-	heap_handle anchor = *list;
 	heap_handle end = *list;
 
-	if (*list == heap_header_get(*list)->next) {
-		// the free make the list empty
+		// The free makes the list empty!
+	if (*list == heap_index_get(*list)->next) {
 		*list = 0xffff; // We initialize the start of the list to null.
-		return header; // We return the original header handle.
+		return index; // We return the original header handle.
 	}
 
-	// the free makes the first header if the list change!
+	// The free changes the first header of the list!
 	// error: Unknown fragment for statement [685] *heap_header_list_remove::list#10 = ((word*)heap_header_list_remove::$28)[OFFSET_STRUCT_BLOCK_NEXT]
 	// Missing ASM fragment Fragment not found _deref_pwuz1=pwuz2_derefidx_vbuc1. Attempted variations _deref_pwuz1=pwuz2_derefidx_vbuc1 _deref_pwuz1=pwuz2_derefidx_vbsc1 _deref_pwuz1=pwuz2_derefidx_vwuc1 _deref_pwuz1=pwuz2_derefidx_vwsc1 _deref_pwuz1=pwuz2_derefidx_vduc1 _deref_pwuz1=pwuz2_derefidx_vdsc1
-	if (header == *list) *list = heap_header_get(*list)->next;
+	if (index == *list) { 
+		*list = heap_index_get(*list)->next;
+	}
 
-	// bram_heap_ptr list2 = heap_header_get(list)->next;
-	// if (header == list) *list_ptr = list2;
+	// error: Unknown fragment for statement [699] ((word*)heap_header_list_remove::$32)[OFFSET_STRUCT_BLOCK_NEXT] = ((word*)heap_header_list_remove::$31)[OFFSET_STRUCT_BLOCK_NEXT]
+	// Missing ASM fragment Fragment not found pwuz1_derefidx_vbuc1=pwuz2_derefidx_vbuc1. Attempted variations pwuz1_derefidx_vbuc1=pwuz2_derefidx_vbuc1 pwuz1_derefidx_vbsc1=pwuz2_derefidx_vbsc1 pwuz1_derefidx_vwuc1=pwuz2_derefidx_vwuc1 pwuz1_derefidx_vwsc1=pwuz2_derefidx_vwsc1 pwuz1_derefidx_vduc1=pwuz2_derefidx_vduc1 pwuz1_derefidx_vdsc1=pwuz2_derefidx_vdsc1			
+	heap_index_get(heap_index_get(index)->prev)->next = heap_index_get(index)->next;
+	heap_index_get(heap_index_get(index)->next)->prev = heap_index_get(index)->prev;
+	return index;
 
-	do {
-		if (anchor == header) {
-			// error: Unknown fragment for statement [699] ((word*)heap_header_list_remove::$32)[OFFSET_STRUCT_BLOCK_NEXT] = ((word*)heap_header_list_remove::$31)[OFFSET_STRUCT_BLOCK_NEXT]
-			// Missing ASM fragment Fragment not found pwuz1_derefidx_vbuc1=pwuz2_derefidx_vbuc1. Attempted variations pwuz1_derefidx_vbuc1=pwuz2_derefidx_vbuc1 pwuz1_derefidx_vbsc1=pwuz2_derefidx_vbsc1 pwuz1_derefidx_vwuc1=pwuz2_derefidx_vwuc1 pwuz1_derefidx_vwsc1=pwuz2_derefidx_vwsc1 pwuz1_derefidx_vduc1=pwuz2_derefidx_vduc1 pwuz1_derefidx_vdsc1=pwuz2_derefidx_vdsc1			
-			heap_header_get(heap_header_get(anchor)->prev)->next = heap_header_get(anchor)->next;
-			heap_header_get(heap_header_get(anchor)->next)->prev = heap_header_get(anchor)->prev;
-			return anchor;
-		}
-		anchor = heap_header_get(anchor)->next;
-	} while (anchor != end);
-
-	return 0xffff;
 }
 
 void heap_print(char prefix, heap_handle list) {
@@ -185,16 +224,17 @@ void heap_print(char prefix, heap_handle list) {
 	if (list == 0xffff) return;
 	heap_handle header = list;
 	heap_handle end = list;
-	printf("%c:", prefix);
 	do {
-		printf("%04x[%u,%04x", header, heap_header_size_get(header), heap_header_get(header)->data );
-		if(heap_header_get(header)->data) {
-			printf("\"%s\"", (char*)heap_data_ptr(header));
+		printf("%c:", prefix);
+		printf("%04x[%04u,%04x", header, heap_header_size_get(header), heap_index_get(header)->data );
+		printf(",%04x,%04x", heap_index_get(header)->next, heap_index_get(header)->prev );
+		if(heap_index_get(header)->data) {
+			printf(",\"%s\"", (char*)heap_data_ptr(header));
 		} else {
-			printf("");
+			printf("-");
 		}
-		printf(",%04x,%04x] ", heap_header_get(header)->next, heap_header_get(header)->prev );
-		header = heap_header_get(header)->next;
+		printf("]\n");
+		header = heap_index_get(header)->next;
 	} while (header != end);
 	printf("\n");
 }
@@ -222,7 +262,7 @@ void heap_print_bram(char prefix, heap_handle list) {
 			gotoxy(63-x,15-y);
 			printf("%c", prefix);
 		}
-		header = heap_header_get(header)->next;
+		header = heap_index_get(header)->next;
 	} while (header != end);
 }
 
@@ -249,14 +289,14 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
 	// printf("HeaderPosition = %p, ", (s->HeaderPosition));
 
 	// The data handle of the header gets appointed with the current heap position handle.
-	heap_header_get(header)->data = s->HeapPosition;
+	heap_index_get(header)->data = s->HeapPosition;
 
 	// printf("HeapPosition = %x, ", (s->HeapPosition));
 
 	// We fill out the header info with the type of heap, and the size information of the heap data.
 	heap_header_info header_info = s->HeapType; // We add the heaptype to validate at each header block move the type of heap we are dealing with.
 	header_info |= size;
-	heap_header_get(header)->size = header_info;
+	heap_index_get(header)->size = header_info;
 
 	// printf("HeaderInfo = %x \n ", header_info);
 
@@ -282,15 +322,15 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle header, heap_h
 
 
 	if (s->idleList != 0xffff) {
-		freeBlock = heap_header_list_remove(&s->idleList, heap_header_get(s->idleList)->prev);
+		freeBlock = heap_header_list_remove(&s->idleList, heap_index_get(s->idleList)->prev);
 	}
 	else {
 		freeBlock = heap_header_add(s, 0); // this should never happen
 	}
 
 	// Add the freeBlock to the freeList
-	heap_header_get(freeBlock)->data = (heap_header_get(header)->data) + size;
-	heap_header_get(freeBlock)->size = heap_header_get(header)->size - size;
+	heap_index_get(freeBlock)->data = (heap_index_get(header)->data) + size;
+	heap_index_get(freeBlock)->size = heap_index_get(header)->size - size;
 	heap_header_list_insert(&s->freeList, freeBlock);
 
 	// printf("\ndebug after header split\n");
@@ -308,7 +348,7 @@ heap_header_size heap_header_can_split(heap_handle header, heap_header_size size
 	// error: Unknown fragment for statement [859] heap_header_can_split::$5 = ((word*)heap_header_can_split::$4)[OFFSET_STRUCT_BLOCK_SIZE] - heap_header_can_split::size#0
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_minus_vwuz3
 	// return (heap_header_size)(heap_header_get(header)->size - size) > 0;
-	heap_header_size ret = ((heap_header_ptr)heap_header_get(header))->size;
+	heap_header_size ret = ((heap_index_ptr)heap_index_get(header))->size;
 	ret &= heap_size_mask;
 	ret -= size;
 	return ret;
@@ -326,7 +366,7 @@ heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle header
 	// Insert adjusted and now used header in heapList;
 	heap_header_list_remove(&s->freeList, header);
 	heap_header_list_insert(&s->heapList, header);
-	heap_header_get(header)->size = size;
+	heap_index_get(header)->size = size;
 
 	return header;
 }
@@ -350,10 +390,10 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
 
 
 		// O(n) search.
-		heap_header_size block_size = heap_header_get(header)->size;
+		heap_header_size block_size = heap_index_get(header)->size;
 		block_size &= heap_size_mask;
 		if (block_size < size) {
-			header = heap_header_get(header)->next;
+			header = heap_index_get(header)->next;
 			continue;
 		}
 
@@ -374,21 +414,21 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
  */
 heap_handle heap_header_coalesce_left(struct HEAP_SEGMENT* s, heap_handle freeBlock, heap_handle header) {
 
-	heap_handle size_freeblock = heap_header_get(freeBlock)->size;
+	heap_handle size_freeblock = heap_index_get(freeBlock)->size;
 	size_freeblock &= heap_size_mask;
 
 	// Detach freeBlock from freeList and add to unusedList.
 	heap_header_list_remove(&s->freeList, freeBlock);
 	heap_header_list_insert(&s->idleList, freeBlock);
-	heap_header_get(freeBlock)->size = 0;
-	heap_header_get(freeBlock)->data = 0;
+	heap_index_get(freeBlock)->size = 0;
+	heap_index_get(freeBlock)->data = 0;
 
 	// error: Unknown fragment for statement [612] heap_header_coalesce_left::$10 = ((word*)heap_header_coalesce_left::$25)[OFFSET_STRUCT_BLOCK_SIZE] + heap_header_coalesce_left::size_freeblock#0
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_plus_vwuz300
 	// heap_header_get(header)->size = heap_header_get(header)->size + size_freeblock;
-	heap_header_size size = heap_header_get(header)->size;
+	heap_header_size size = heap_index_get(header)->size;
 	size += size_freeblock;
-	heap_header_get(header)->size = size;
+	heap_index_get(header)->size = size;
 
 	return header;
 }
@@ -399,24 +439,24 @@ heap_handle heap_header_coalesce_left(struct HEAP_SEGMENT* s, heap_handle freeBl
  */
 heap_handle heap_header_coalesce_right(struct HEAP_SEGMENT* s, heap_handle header, heap_handle freeBlock) {
 
-	heap_handle size_freeblock = heap_header_get(freeBlock)->size;
+	heap_handle size_freeblock = heap_index_get(freeBlock)->size;
 	size_freeblock &= heap_size_mask;
 
 	// Detach freeBlock from freeList and add to unusedList.
 	heap_header_list_remove(&s->freeList, freeBlock);
 	heap_header_list_insert(&s->idleList, freeBlock);
-	heap_header_get(freeBlock)->size = 0;
-	heap_header_get(freeBlock)->data = 0;
+	heap_index_get(freeBlock)->size = 0;
+	heap_index_get(freeBlock)->data = 0;
 
 
 	// error: Unknown fragment for statement [662] heap_header_coalesce_right::$10 = ((word*)heap_header_coalesce_right::$28)[OFFSET_STRUCT_BLOCK_SIZE] + heap_header_coalesce_right::size_freeblock#0
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_plus_vwuz3
 	// heap_header_get(header)->size = heap_header_get(header)->size + size_freeblock;
 
-	heap_header_size size = heap_header_get(header)->size;
+	heap_header_size size = heap_index_get(header)->size;
 	size += size_freeblock;
-	heap_header_get(header)->size = size;
-	heap_header_get(header)->data -= size_freeblock;
+	heap_index_get(header)->size = size;
+	heap_index_get(header)->data -= size_freeblock;
 
 	return header;
 }
@@ -434,14 +474,14 @@ heap_handle heap_header_can_coalesce_left(struct HEAP_SEGMENT* s, heap_handle he
 	heap_handle freeAnchor = s->freeList;
 
 	do {
-		heap_header_size size = heap_header_get(header)->size;
+		heap_header_size size = heap_index_get(header)->size;
 		size &= heap_size_mask;
-		heap_handle heapAddress = heap_header_get(header)->data + size;
-		heap_handle freeAddress = heap_header_get(freeBlock)->data;
+		heap_handle heapAddress = heap_index_get(header)->data + size;
+		heap_handle freeAddress = heap_index_get(freeBlock)->data;
 		if (heapAddress == freeAddress) {
 			return freeBlock;
 		}
-		freeBlock = heap_header_get(freeBlock)->next;
+		freeBlock = heap_index_get(freeBlock)->next;
 	} while (freeBlock != freeAnchor);
 
 	return 0xffff;
@@ -461,14 +501,14 @@ heap_handle heap_header_can_coalesce_right(struct HEAP_SEGMENT* s, heap_handle h
 	heap_handle freeAnchor = s->freeList;
 
 	do {
-		heap_handle heapAddress = heap_header_get(header)->data;
-		heap_header_size size = heap_header_get(freeBlock)->size;
+		heap_handle heapAddress = heap_index_get(header)->data;
+		heap_header_size size = heap_index_get(freeBlock)->size;
 		size &= heap_size_mask;
-		heap_handle freeAddress = heap_header_get(freeBlock)->data + size;
+		heap_handle freeAddress = heap_index_get(freeBlock)->data + size;
 		if (freeAddress == heapAddress) {
 			return freeBlock;
 		}
-		freeBlock = heap_header_get(freeBlock)->next;
+		freeBlock = heap_index_get(freeBlock)->next;
 	} while (freeBlock != freeAnchor);
 
 	return 0xffff;
@@ -600,7 +640,7 @@ heap_handle heap_alloc(heap_segment Segment, heap_size Size) {
 	// No header found, request to map more memory.
 	heap_handle header = heap_header_add(s, Size);
 
-	heap_header_get(header)->next = 0xFFFF;
+	heap_index_get(header)->next = 0xFFFF;
 
 	heap_header_list_insert(&s->heapList, header);
 
@@ -612,41 +652,40 @@ heap_handle heap_alloc(heap_segment Segment, heap_size Size) {
 /**
  * Frees the previously allocated header.
  */
-void heap_free(heap_segment Segment, heap_handle handle) {
+void heap_free(heap_segment Segment, heap_handle index) {
 
 	heap_bank bank_old = cx16_bram_bank_get();
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
-	heap_handle header = handle;
 	{
-		heap_handle freeBlock = heap_header_can_coalesce_left(s, header);
-		if (freeBlock != 0xffff) {
-			header = heap_header_coalesce_left(s, freeBlock, header);
+		// heap_handle freeBlock = heap_header_can_coalesce_left(s, index);
+		// if (freeBlock != 0xffff) {
+			// index = heap_header_coalesce_left(s, freeBlock, index);
 			// printf("debug after coalesce left\n");
 			// heap_print('I', idleList);
 			// heap_print('F', freeList);
 			// heap_print('H', heapList);
-		}
+		// }
 	}
 
 
 	{
-		heap_handle freeBlock = heap_header_can_coalesce_right(s, header);
-		if (freeBlock != 0xffff) {
-			header = heap_header_coalesce_right(s, header, freeBlock);
+		// heap_handle freeBlock = heap_header_can_coalesce_right(s, index);
+		// if (freeBlock != 0xffff) {
+			// index = heap_header_coalesce_right(s, index, freeBlock);
 			// printf("debug after coalesce right\n");
 			// heap_print('I', idleList);
 			// heap_print('F', freeList);
 			// heap_print('H', heapList);
-		}
+		// }
 	}
 
 	// Remove header from heapList
-	heap_header_list_remove(&s->heapList, header);
+	heap_header_list_remove(&s->heapList, index);
 
 	// Attach Block to freeList
-	heap_header_list_insert(&s->freeList, header);
+	heap_header_list_insert(&s->freeList, index);
 
 	//printf("debug after free\n");
 	//heap_print('I', idleList);

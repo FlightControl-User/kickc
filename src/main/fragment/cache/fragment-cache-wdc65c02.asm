@@ -1744,3 +1744,125 @@ lda #{c2}
 ldy #{c1}
 eor ({z2}),y
 sta {m1}
+//FRAGMENT _deref_pwuc1=vwuc2
+lda #<{c2}
+sta {c1}
+lda #>{c2}
+sta {c1}+1
+//FRAGMENT _deref_pwuc1=_deref_pwuc2
+lda {c2}
+sta {c1}
+lda {c2}+1
+sta {c1}+1
+//FRAGMENT _deref_pbuz1=_deref_pbuz2
+ldy #0
+lda ({z2}),y
+ldy #0
+sta ({z1}),y
+//FRAGMENT _deref_pduc1=vduc2
+lda #<{c2}
+sta {c1}
+lda #>{c2}
+sta {c1}+1
+lda #<{c2}>>$10
+sta {c1}+2
+lda #>{c2}>>$10
+sta {c1}+3
+//FRAGMENT _deref_pwuz1=_deref_pwuc1
+ldy #0
+lda {c1}
+sta ({z1}),y
+iny
+lda {c1}+1
+sta ({z1}),y
+//FRAGMENT _deref_pwuc1_neq_vwuc2_then_la1
+lda {c1}+1
+cmp #>{c2}
+bne {la1}
+lda {c1}
+cmp #<{c2}
+bne {la1}
+//FRAGMENT _deref_pwuz1_le_vwum2_then_la1
+ldy #1
+lda ({z1}),y
+cmp {m2}+1
+bne !+
+dey
+lda ({z1}),y
+cmp {m2}
+beq {la1}
+!:
+bcc {la1}
+//FRAGMENT vwum1_le_vwum2_then_la1
+lda {m1}+1
+cmp {m2}+1
+bne !+
+lda {m1}
+cmp {m2}
+beq {la1}
+!:
+bcc {la1}
+//FRAGMENT vwum1_ge_vwuc1_then_la1
+lda {m1}+1
+cmp #>{c1}
+bcc !+
+bne {la1}
+lda {m1}
+cmp #<{c1}
+bcs {la1}
+!:
+//FRAGMENT vwum1=vwum2_minus_vwuc1
+lda {m2}
+sec
+sbc #<{c1}
+sta {m1}
+lda {m2}+1
+sbc #>{c1}
+sta {m1}+1
+//FRAGMENT vwum1=_deref_pwuz2_plus_vwuc1
+ldy #0
+clc
+lda ({z2}),y
+adc #<{c1}
+sta {m1}
+iny
+lda ({z2}),y
+adc #>{c1}
+sta {m1}+1
+//FRAGMENT vwum1=pwuz2_derefidx_vbuc1_minus_vwuc2
+ldy #{c1}
+lda ({z2}),y
+sec
+sbc #<{c2}
+sta {m1}
+iny
+lda ({z2}),y
+sbc #>{c2}
+sta {m1}+1
+//FRAGMENT vwum1=vwum1_minus_vwuc1
+lda {m1}
+sec
+sbc #<{c1}
+sta {m1}
+lda {m1}+1
+sbc #>{c1}
+sta {m1}+1
+//FRAGMENT vbsm1=vbsc1_minus_vbsm2
+lda #{c1}
+sec
+sbc {m2}
+sta {m1}
+//FRAGMENT vbsm1=vbsc1_minus_vbsm1
+lda #{c1}
+sec
+sbc {m1}
+sta {m1}
+//FRAGMENT vwum1_gt_vwum2_then_la1
+lda {m2}+1
+cmp {m1}+1
+bcc {la1}
+bne !+
+lda {m2}
+cmp {m1}
+bcc {la1}
+!:
