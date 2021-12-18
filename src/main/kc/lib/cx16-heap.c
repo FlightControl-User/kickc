@@ -151,7 +151,8 @@ heap_handle heap_index_find(heap_handle list, heap_handle index) {
 	do {
 		// O(n) search.
 		heap_handle data = heap_index_get(anchor)->data; 
-		if (index ^= data) {
+		printf("anchor = %x, data = %x\n", anchor, data);
+		if (index != data) {
 			anchor = heap_index_get(anchor)->next;
 			continue;
 		}
@@ -653,6 +654,7 @@ void heap_free(heap_segment Segment, heap_handle index) {
 
 	{
 		heap_handle freeIndex = heap_header_can_coalesce_low(s, index);
+		printf("Can coalesce %x low %x\n", freeIndex, index);
 		if (freeIndex) {
 			heap_header_coalesce_low(s, freeIndex, index);
 			printf("debug after coalesce %x low %x\n", freeIndex, index);
@@ -665,6 +667,7 @@ void heap_free(heap_segment Segment, heap_handle index) {
 
 	{
 		heap_handle freeIndex = heap_header_can_coalesce_high(s, index);
+		printf("Can coalesce %x high %x\n", index, freeIndex);
 		if (freeIndex) {
 			heap_header_coalesce_high(s, index, freeIndex);
 			printf("debug after coalesce %x high %x\n", index, freeIndex);

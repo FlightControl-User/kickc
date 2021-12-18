@@ -78,10 +78,10 @@ void main() {
 	heap_free(s1, h1);
 	heap_dump(s1);
 
-	printf("\nTC09: Free of header 7[8,\"7:8\"] bytes,\n");
-	printf("coalescing to the left with header 6[8,\"6:16\"]\n");
-	heap_free(s1, h7);
-	heap_dump(s1);
+	// printf("\nTC09: Free of header 7[8,\"7:8\"] bytes,\n");
+	// printf("coalescing to the left with header 6[8,\"6:16\"]\n");
+	// heap_free(s1, h7);
+	// heap_dump(s1);
 
 	// printf("\nTC10: Free of header 3[8,\"D:8\"] bytes,\n");
 	// printf("coalescing to the left with header 1[8,\"E:8\"],\n");
