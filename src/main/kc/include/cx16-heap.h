@@ -56,15 +56,15 @@ typedef unsigned char heap_segment;
  * Contains size of data header.
  * Contains condensed pointers to next and previous header blocks.
  */
-struct HEAP_HEADER {
+struct HEAP_INDEX {
 	heap_handle data;
 	heap_header_size size;
 	heap_handle next;
 	heap_handle prev;
 };
 
-typedef struct HEAP_HEADER heap_header;
-typedef struct HEAP_HEADER* heap_index_ptr;
+typedef struct HEAP_INDEX heap_index;
+typedef struct HEAP_INDEX* heap_index_ptr;
 
 heap_address heap_segment_bram(
 	heap_segment Segment, 
