@@ -151,7 +151,7 @@ heap_handle heap_index_find(heap_handle list, heap_handle index) {
 	do {
 		// O(n) search.
 		heap_handle data = heap_index_get(anchor)->data; 
-		printf("anchor = %x, data = %x\n", anchor, data);
+		printf("index = %x, anchor = %x, data = %x\n", index, anchor, data);
 		if (index != data) {
 			anchor = heap_index_get(anchor)->next;
 			continue;
@@ -430,11 +430,13 @@ heap_handle heap_header_coalesce_low(struct HEAP_SEGMENT* s, heap_handle freeInd
 	size_freeblock &= heap_size_mask;
 
 	// Detach freeBlock from freeList and add to idleList.
-	heap_list_remove(&s->heapList, freeIndex);
+	heap_list_remove(&s->freeList, freeIndex);
 	heap_list_insert(&s->idleList, freeIndex);
 	heap_list_remove(&s->heapList, freeData);
 	heap_list_insert(&s->idleList, freeData);
 
+	heap_index_get(freeIndex)->size = 0;
+	heap_index_get(freeIndex)->data = 0;
 	heap_index_get(freeData)->size = 0;
 	heap_index_get(freeData)->data = 0;
 
@@ -456,19 +458,19 @@ heap_handle heap_header_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index,
 
 	heap_handle freeData = heap_index_get(freeIndex)->data;
 
-	heap_handle size_freeblock = heap_index_get(freeIndex)->size;
+	heap_handle size_freeblock = heap_index_get(freeData)->size;
 	size_freeblock &= heap_size_mask;
 
 	// Detach freeBlock from freeList and add to unusedList.
-	heap_list_remove(&s->freeList, freeIndex);
-	heap_list_insert(&s->idleList, freeIndex);
 	heap_list_remove(&s->heapList, freeData);
 	heap_list_insert(&s->idleList, freeData);
+	heap_list_remove(&s->freeList, freeIndex);
+	heap_list_insert(&s->idleList, freeIndex);
 
-	heap_index_get(freeData)->size = 0;
-	heap_index_get(freeData)->data = 0;
 	heap_index_get(freeIndex)->size = 0;
 	heap_index_get(freeIndex)->data = 0;
+	heap_index_get(freeData)->size = 0;
+	heap_index_get(freeData)->data = 0;
 
 
 	// error: Unknown fragment for statement [662] heap_header_coalesce_right::$10 = ((word*)heap_header_coalesce_right::$28)[OFFSET_STRUCT_BLOCK_SIZE] + heap_header_coalesce_right::size_freeblock#0
@@ -654,13 +656,13 @@ void heap_free(heap_segment Segment, heap_handle index) {
 
 	{
 		heap_handle freeIndex = heap_header_can_coalesce_low(s, index);
-		printf("Can coalesce %x low %x\n", freeIndex, index);
+		// printf("Can coalesce %x low %x\n", freeIndex, index);
 		if (freeIndex) {
 			heap_header_coalesce_low(s, freeIndex, index);
-			printf("debug after coalesce %x low %x\n", freeIndex, index);
-			heap_print('I', s->idleList);
-			heap_print('F', s->freeList);
-			heap_print('H', s->heapList);
+			// printf("debug after coalesce %x low %x\n", freeIndex, index);
+			// heap_print('I', s->idleList);
+			// heap_print('F', s->freeList);
+			// heap_print('H', s->heapList);
 		}
 	}
 
@@ -670,10 +672,10 @@ void heap_free(heap_segment Segment, heap_handle index) {
 		printf("Can coalesce %x high %x\n", index, freeIndex);
 		if (freeIndex) {
 			heap_header_coalesce_high(s, index, freeIndex);
-			printf("debug after coalesce %x high %x\n", index, freeIndex);
-			heap_print('I', s->idleList);
-			heap_print('F', s->freeList);
-			heap_print('H', s->heapList);
+			// printf("debug after coalesce %x high %x\n", index, freeIndex);
+			// heap_print('I', s->idleList);
+			// heap_print('F', s->freeList);
+			// heap_print('H', s->heapList);
 		}
 	}
 

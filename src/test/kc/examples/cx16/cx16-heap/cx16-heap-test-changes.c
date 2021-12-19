@@ -71,23 +71,21 @@ void main() {
 	printf("\nEnd of free memory without coalescing, press any key to continue ...\n");
 	while(!getin());
 
-	printf("\n\nStart Heap position before free memory with coalescing:\n");
-
 	printf("\nTC08: Free of handle 1[16,\"1:16\"] bytes,\n");
-	printf("coalescing to the right with handle 2[8,\"2:8\"]\n");
+	printf("coalescing low with handle 2[8,\"2:8\"]\n");
 	heap_free(s1, h1);
 	heap_dump(s1);
 
-	// printf("\nTC09: Free of header 7[8,\"7:8\"] bytes,\n");
-	// printf("coalescing to the left with header 6[8,\"6:16\"]\n");
-	// heap_free(s1, h7);
-	// heap_dump(s1);
+	printf("\nTC09: Free of header 7[8,\"7:8\"] bytes,\n");
+	printf("coalescing high with header 6[8,\"6:16\"]\n");
+	heap_free(s1, h7);
+	heap_dump(s1);
 
-	// printf("\nTC10: Free of header 3[8,\"D:8\"] bytes,\n");
-	// printf("coalescing to the left with header 1[8,\"E:8\"],\n");
-	// printf("coalescing to the right with header 4[24,\"B:16\"].\n");
-	// heap_free(s1, h3);
-	// heap_dump(s1);
+	printf("\nTC10: Free of header 3[8,\"3:8\"] bytes,\n");
+	printf("coalescing high with header 1[8,\"1:8\"],\n");
+	printf("coalescing low with header 4[24,\"4:16\"].\n");
+	heap_free(s1, h3);
+	heap_dump(s1);
 
 	printf("\nEnd of free memory with coalescing, press any key to continue ...\n");
 	while(!getin());
