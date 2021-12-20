@@ -1877,3 +1877,10 @@ sta {m1}+1
 lda {c1}
 ora {c1}+1
 bne {la1}
+//FRAGMENT _deref_pwuz1=_deref_pwuz2
+ldy #0
+lda ({z2}),y
+sta ({z1}),y
+iny
+lda ({z2}),y
+sta ({z1}),y

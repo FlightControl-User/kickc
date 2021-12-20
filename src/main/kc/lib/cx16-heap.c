@@ -151,7 +151,6 @@ heap_handle heap_index_find(heap_handle list, heap_handle index) {
 	do {
 		// O(n) search.
 		heap_handle data = heap_index_get(anchor)->data; 
-		printf("index = %x, anchor = %x, data = %x\n", index, anchor, data);
 		if (index != data) {
 			anchor = heap_index_get(anchor)->next;
 			continue;
@@ -230,7 +229,7 @@ void heap_print(char prefix, heap_handle list) {
 		if(heap_index_get(header)->data) {
 			printf(",\"%s\"", (char*)heap_data_ptr(header));
 		} else {
-			printf("-");
+			printf(",-");
 		}
 		printf("]\n");
 		header = heap_index_get(header)->next;
@@ -325,30 +324,26 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
 /**
  * Splits the header on two, returns the pointer to the smaller sub-header.
  */
-heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle header, heap_header_size size) {
+heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_header_size size) {
 
-	heap_handle freeBlock = 0;
-
-
-
-	if (s->idleList) {
-		freeBlock = heap_list_remove(&s->idleList, heap_index_get(s->idleList)->prev);
-	}
-	else {
-		freeBlock = heap_header_add(s, 0); // this should never happen
-	}
+	heap_handle freeBlock = heap_index_add(s);
+	heap_handle freeIndex = heap_index_add(s);
 
 	// Add the freeBlock to the freeList
-	heap_index_get(freeBlock)->data = (heap_index_get(header)->data) + size;
-	heap_index_get(freeBlock)->size = heap_index_get(header)->size - size;
-	heap_list_insert(&s->freeList, freeBlock);
+	heap_index_get(freeBlock)->data = (heap_index_get(heapIndex)->data) + size;
+	heap_index_get(freeBlock)->size = heap_index_get(heapIndex)->size - size;
+	heap_list_insert(&s->heapList, freeBlock);
+
+	heap_index_get(freeIndex)->data = heap_index_get(freeBlock)->data;
+	heap_index_get(freeIndex)->size = heap_index_get(freeBlock)->size;
+	heap_list_insert(&s->freeList, freeIndex);
 
 	// printf("\ndebug after header split\n");
 	// heap_print('I', s->idleList);
 	// heap_print('F', s->freeList);
 	// heap_print('H', s->heapList);
 
-	return header;
+	return heapIndex;
 }
 
 /**
@@ -367,18 +362,18 @@ heap_header_size heap_header_can_split(heap_handle header, heap_header_size size
 /**
  * Allocates a header from the list, splitting if needed.
  */
-heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle header, heap_header_size size) {
+heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_header_size size) {
 	// Split the larger header, reusing the free part.
-	if (heap_header_can_split(header, size)) {
-		header = heap_header_split(s, header, size);
+	if (heap_header_can_split(heapIndex, size)) {
+		heapIndex = heap_header_split(s, heapIndex, size);
 	}
 
 	// Insert adjusted and now used header in heapList;
-	heap_list_remove(&s->freeList, header);
-	heap_list_insert(&s->heapList, header);
-	heap_index_get(header)->size = size;
+	heap_list_remove(&s->freeList, heapIndex);
+	// heap_list_insert(&s->heapList, heapIndex);
+	heap_index_get(heapIndex)->size = size;
 
-	return header;
+	return heapIndex;
 }
 
 
@@ -393,23 +388,23 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
 		return 0;
 	}
 
-	heap_handle header = s->freeList;
+	heap_handle freeIndex = s->freeList;
 	heap_handle end = s->freeList;
 
 	do {
 
-
 		// O(n) search.
-		heap_header_size block_size = heap_index_get(header)->size;
+		heap_header_size block_size = heap_index_get(freeIndex)->size;
 		block_size &= heap_size_mask;
 		if (block_size < size) {
-			header = heap_index_get(header)->next;
+			freeIndex = heap_index_get(freeIndex)->next;
 			continue;
 		}
 
 		// Found the header:
-		return heap_header_list_allocate(s, header, size);
-	} while (header != end);
+		heap_handle Index = heap_index_get(freeIndex)->data;
+		return heap_header_list_allocate(s, Index, size);
+	} while (freeIndex != end);
 
 	return 0;
 }
@@ -669,7 +664,6 @@ void heap_free(heap_segment Segment, heap_handle index) {
 
 	{
 		heap_handle freeIndex = heap_header_can_coalesce_high(s, index);
-		printf("Can coalesce %x high %x\n", index, freeIndex);
 		if (freeIndex) {
 			heap_header_coalesce_high(s, index, freeIndex);
 			// printf("debug after coalesce %x high %x\n", index, freeIndex);
@@ -681,11 +675,11 @@ void heap_free(heap_segment Segment, heap_handle index) {
 
 	heap_handle free_index = heap_index_add(s);
 
-
 	// Attach Block to freeList
 	heap_list_insert(&s->freeList, free_index);
 
 	heap_index_get(free_index)->data = index;
+	heap_index_get(free_index)->size = heap_index_get(index)->size;
 
 	//printf("debug after free\n");
 	//heap_print('I', idleList);

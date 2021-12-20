@@ -90,13 +90,13 @@ void main() {
 	printf("\nEnd of free memory with coalescing, press any key to continue ...\n");
 	while(!getin());
 
-	// printf("\nTC11: Allocate new header of 32 bytes,\n");
-	// printf("splitting header 3[40,\"E:8\"] into free header 4[8,\"E:8\",7,7],\n");
-	// printf("and used header 3[32,\"I:32\",0,5].\n");
-	// heap_handle h10 = heap_alloc(s1, 32);
-	// char* p10_data = (char*)heap_data_ptr(h10);
-	// strcpy(p10_data, "I:32");
-	// heap_dump(s1);
+	printf("\nTC11: Allocate new header of 32 bytes,\n");
+	printf("splitting header 3[40,\"5:8\"] into free header 4[8,\"5:8\",7,7],\n");
+	printf("and used header 3[32,\"8:32\",0,5].\n");
+	heap_handle h10 = heap_alloc(s1, 32);
+	char* p10_data = (char*)heap_data_ptr(h10);
+	strcpy(p10_data, "8:32");
+	heap_dump(s1);
 
 	// printf("\nTC12: Allocate blocks of 8 bytes.\n");
 	// heap_handle h11 = heap_alloc(s1, 8);
