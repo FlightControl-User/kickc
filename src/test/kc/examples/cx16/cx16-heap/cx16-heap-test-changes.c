@@ -12,7 +12,7 @@ void main() {
 	heap_address ha1 = heap_segment_bram(
 		s1,
 		cx16_bram_pack(1, (cx16_ptr)0xA000),
-		cx16_size_pack(1*0x2000)
+		cx16_size_pack(40*0x2000)
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 	printf("\nTC01: First allocation of header 0[8,\"0:8\"] bytes.\n");
@@ -91,48 +91,87 @@ void main() {
 	while(!getin());
 
 	printf("\nTC11: Allocate new header of 32 bytes,\n");
-	printf("splitting header 3[40,\"5:8\"] into free header 4[8,\"5:8\",7,7],\n");
-	printf("and used header 3[32,\"8:32\",0,5].\n");
 	heap_handle h10 = heap_alloc(s1, 32);
 	char* p10_data = (char*)heap_data_ptr(h10);
 	strcpy(p10_data, "8:32");
 	heap_dump(s1);
 
-	// printf("\nTC12: Allocate blocks of 8 bytes.\n");
-	// heap_handle h11 = heap_alloc(s1, 8);
-	// strcpy((char*)heap_data_ptr(h11), "J:8");
-	// heap_dump(s1);
+	printf("\nTC12: Allocate blocks of 8 bytes.\n");
+	heap_handle h11 = heap_alloc(s1, 8);
+	strcpy((char*)heap_data_ptr(h11), "9:8");
+	heap_dump(s1);
 
-	// printf("\nTC13: Allocate blocks of 8 bytes.\n");
-	// heap_handle h12 = heap_alloc(s1, 8);
-	// strcpy((char*)heap_data_ptr(h12), "K:8");
-	// heap_dump(s1);
+	printf("\nTC13: Allocate blocks of 8 bytes.\n");
+	heap_handle h12 = heap_alloc(s1, 8);
+	strcpy((char*)heap_data_ptr(h12), "10:8");
+	heap_dump(s1);
 
-	// printf("\nFree all memory...\n");
-	// while(!getin());
+	printf("\nEnd of memory allocation with splits, press any key to continue ...\n");
+	while(!getin());
 
-	// printf("\nTC14: Free all memory,\n");
-	// heap_free(s1, h12);
-	// heap_free(s1, h10);
-	// heap_free(s1, h11);
-	// heap_free(s1, h5);
-	// heap_free(s1, h0);
+	printf("\nTC14: Free all memory,\n");
+	heap_free(s1, h12);
+	heap_free(s1, h10);
+	heap_free(s1, h11);
+	heap_free(s1, h5);
+	heap_free(s1, h0);
 
-	// heap_dump(s1);
+	heap_dump(s1);
 
-	// printf("\nTC15: Allocate blocks of 8 bytes.\n");
-	// heap_handle h13 = heap_alloc(s1, 32);
-	// strcpy((char*)heap_data_ptr(h13), "L:32");
-	// heap_dump(s1);
+	printf("\nEnd of free all memory, press any key to continue ...\n");
+	while(!getin());
 
-	// printf("\nTC16: Free all memory,\n");
-	// heap_free(s1, h13);
-	// heap_dump(s1);
+	printf("\nTC15: Allocate blocks of 32 bytes.\n");
+	heap_handle h13 = heap_alloc(s1, 32);
+	strcpy((char*)heap_data_ptr(h13), "L:32");
+	heap_dump(s1);
+
+	printf("\nTC16: Free all memory,\n");
+	heap_free(s1, h13);
+	heap_dump(s1);
 
 
-	// printf("\nTC17: Allocate blocks of 60 bytes.\n");
-	// heap_handle h14 = heap_alloc(s1, 60);
-	// strcpy((char*)heap_data_ptr(h14), "M:60");
-	// heap_dump(s1);
+	printf("\nTC17: Allocate blocks of 60 bytes.\n");
+	heap_handle h14 = heap_alloc(s1, 60);
+	strcpy((char*)heap_data_ptr(h14), "M:60");
+	heap_dump(s1);
+
+
+	unsigned int c = 256;
+	heap_handle heap_handles[256];
+
+	printf("\nAllocate %u heap blocks.\n", c);
+	while(!getin());
+
+	for(int i=0; i<c; i++) {
+		heap_size size = rand() >> 8;
+		heap_handles[i] = heap_alloc(s1, size);
+	}
+
+	printf("\nDone.\n");
+	while(!getin());
+
+	for(int x=0; x<3600; x++) {
+		unsigned int low = rand() >> 8;
+		unsigned int high = rand() >> 8;
+		heap_handle temp = 0;
+		temp = heap_handles[low];
+		heap_handles[low] = heap_handles[high];
+		heap_handles[high] = temp;
+	}
+
+	printf("\nFree %u heap blocks in random order.\n", c);
+	while(!getin());
+
+	for(int i=0; i<c; i++) {
+		heap_free(s1, heap_handles[i]);
+	}
+
+	printf("\nDone.\n");
+	while(!getin());
+
+	printf("\nDumping heap.\n");
+
+	heap_dump(s1);
 
 }

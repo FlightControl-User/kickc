@@ -220,20 +220,20 @@ heap_handle heap_list_remove(heap_handle *list, heap_handle index) {
 void heap_print(char prefix, heap_handle list) {
 
 	if (!list) return;
-	heap_handle header = list;
-	heap_handle end = list;
+	heap_handle anchor_index = list;
+	heap_handle end_index = list;
 	do {
 		printf("%c:", prefix);
-		printf("%04x[%04u,%04x", header, heap_header_size_get(header), heap_index_get(header)->data );
-		printf(",%04x,%04x", heap_index_get(header)->next, heap_index_get(header)->prev );
-		if(heap_index_get(header)->data) {
-			printf(",\"%s\"", (char*)heap_data_ptr(header));
+		printf("%04x[%04x,%04u", anchor_index, heap_index_get(anchor_index)->data, heap_header_size_get(anchor_index) );
+		printf(",%04x,%04x", heap_index_get(anchor_index)->next, heap_index_get(anchor_index)->prev );
+		if(heap_index_get(anchor_index)->data) {
+			printf(",\"%s\"", (char*)heap_data_ptr(anchor_index));
 		} else {
 			printf(",-");
 		}
 		printf("]\n");
-		header = heap_index_get(header)->next;
-	} while (header != end);
+		anchor_index = heap_index_get(anchor_index)->next;
+	} while (anchor_index != end_index);
 	printf("\n");
 }
 
@@ -324,36 +324,33 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
 /**
  * Splits the header on two, returns the pointer to the smaller sub-header.
  */
-heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_header_size size) {
+heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeIndex, heap_header_size size) {
 
+	heap_handle heapBlock = heap_index_add(s);
 	heap_handle freeBlock = heap_index_add(s);
-	heap_handle freeIndex = heap_index_add(s);
+	heap_handle heapIndex = heap_index_get(freeIndex)->data;
 
+	// printf("freeBlock = %x, freeIndex = %x\n", heapBlock, freeBlock);
 	// Add the freeBlock to the freeList
-	heap_index_get(freeBlock)->data = (heap_index_get(heapIndex)->data) + size;
-	heap_index_get(freeBlock)->size = heap_index_get(heapIndex)->size - size;
-	heap_list_insert(&s->heapList, freeBlock);
+	heap_index_get(heapBlock)->data = (heap_index_get(heapIndex)->data) + size;
+	heap_index_get(heapBlock)->size = heap_index_get(heapIndex)->size - size;
+	heap_list_insert(&s->heapList, heapBlock);
 
-	heap_index_get(freeIndex)->data = heap_index_get(freeBlock)->data;
-	heap_index_get(freeIndex)->size = heap_index_get(freeBlock)->size;
-	heap_list_insert(&s->freeList, freeIndex);
+	heap_index_get(freeBlock)->data = heapBlock;
+	heap_index_get(freeBlock)->size = heap_index_get(heapBlock)->size;
+	heap_list_insert(&s->freeList, freeBlock);
 
-	// printf("\ndebug after header split\n");
-	// heap_print('I', s->idleList);
-	// heap_print('F', s->freeList);
-	// heap_print('H', s->heapList);
-
-	return heapIndex;
+	return freeIndex;
 }
 
 /**
  * Whether this header can be split.
  */
-heap_header_size heap_header_can_split(heap_handle header, heap_header_size size) {
+heap_header_size heap_header_can_split(heap_handle freeIndex, heap_header_size size) {
 	// error: Unknown fragment for statement [859] heap_header_can_split::$5 = ((word*)heap_header_can_split::$4)[OFFSET_STRUCT_BLOCK_SIZE] - heap_header_can_split::size#0
 	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_minus_vwuz3
 	// return (heap_header_size)(heap_header_get(header)->size - size) > 0;
-	heap_header_size ret = ((heap_index_ptr)heap_index_get(header))->size;
+	heap_header_size ret = ((heap_index_ptr)heap_index_get(freeIndex))->size;
 	ret &= heap_size_mask;
 	ret -= size;
 	return ret;
@@ -362,15 +359,16 @@ heap_header_size heap_header_can_split(heap_handle header, heap_header_size size
 /**
  * Allocates a header from the list, splitting if needed.
  */
-heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_header_size size) {
+heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeIndex, heap_header_size size) {
 	// Split the larger header, reusing the free part.
-	if (heap_header_can_split(heapIndex, size)) {
-		heapIndex = heap_header_split(s, heapIndex, size);
+	if (heap_header_can_split(freeIndex, size)) {
+		freeIndex = heap_header_split(s, freeIndex, size);
 	}
 
 	// Insert adjusted and now used header in heapList;
-	heap_list_remove(&s->freeList, heapIndex);
-	// heap_list_insert(&s->heapList, heapIndex);
+
+	heap_handle heapIndex = heap_index_get(freeIndex)->data;
+	heap_list_remove(&s->freeList, freeIndex);
 	heap_index_get(heapIndex)->size = size;
 
 	return heapIndex;
@@ -402,8 +400,8 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
 		}
 
 		// Found the header:
-		heap_handle Index = heap_index_get(freeIndex)->data;
-		return heap_header_list_allocate(s, Index, size);
+		// printf("freeIndex = %x, size = %x, block_size = %x\n", freeIndex, size, block_size);
+		return heap_header_list_allocate(s, freeIndex, size);
 	} while (freeIndex != end);
 
 	return 0;
@@ -680,6 +678,8 @@ void heap_free(heap_segment Segment, heap_handle index) {
 
 	heap_index_get(free_index)->data = index;
 	heap_index_get(free_index)->size = heap_index_get(index)->size;
+
+	*(char*)heap_data_ptr(heap_index_get(index)->data) = 0;
 
 	//printf("debug after free\n");
 	//heap_print('I', idleList);

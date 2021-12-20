@@ -1884,3 +1884,113 @@ sta ({z1}),y
 iny
 lda ({z2}),y
 sta ({z1}),y
+//FRAGMENT _deref_(_deref_qbuz1)=vbuc1
+lda #{c1}
+pha
+ldy #1
+lda ({z1}),y
+sta $ff
+dey
+lda ({z1}),y
+sta $fe
+pla
+sta ($fe),y
+//FRAGMENT vwsm1=vwsc1
+lda #<{c1}
+sta {m1}
+lda #>{c1}
+sta {m1}+1
+//FRAGMENT vwsm1_lt_vwuc1_then_la1
+lda {m1}+1
+bmi {la1}
+cmp #>{c1}
+bcc {la1}
+bne !+
+lda {m1}
+cmp #<{c1}
+bcc {la1}
+!:
+//FRAGMENT vwsm1_lt_vwsc1_then_la1
+lda {m1}
+cmp #<{c1}
+lda {m1}+1
+sbc #>{c1}
+bvc !+
+eor #$80
+!:
+bmi {la1}
+//FRAGMENT vwsm1=vwsm2_rol_1
+lda {m2}
+asl
+sta {m1}
+lda {m2}+1
+rol
+sta {m1}+1
+//FRAGMENT pwuz1=pwuc1_plus_vwsm2
+clc
+lda {m2}
+adc #<{c1}
+sta {z1}
+lda {m2}+1
+adc #>{c1}
+sta {z1}+1
+//FRAGMENT vwsm1=_inc_vwsm1
+inc {m1}
+bne !+
+inc {m1}+1
+!:
+//FRAGMENT vwum1=vwum2_ror_8
+lda {m2}+1
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vwum1=vwum2_rol_1
+lda {m2}
+asl
+sta {m1}
+lda {m2}+1
+rol
+sta {m1}+1
+//FRAGMENT pwuz1=pwuc1_plus_vwum2
+clc
+lda {m2}
+adc #<{c1}
+sta {z1}
+lda {m2}+1
+adc #>{c1}
+sta {z1}+1
+//FRAGMENT vwum1=vwum2_rol_7
+lda {m2}+1
+lsr
+lda {m2}
+ror
+sta {m1}+1
+lda #0
+ror
+sta {m1}
+//FRAGMENT vwum1=vwum2_bxor_vwum3
+lda {m2}
+eor {m3}
+sta {m1}
+lda {m2}+1
+eor {m3}+1
+sta {m1}+1
+//FRAGMENT vwum1=vwum2_ror_9
+lda {m2}+1
+lsr
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vwum1=vwum2_rol_8
+lda {m2}
+sta {m1}+1
+lda #0
+sta {m1}
+//FRAGMENT vwum1=vwum1_rol_1
+asl {m1}
+rol {m1}+1
+//FRAGMENT vwum1=vwum1_ror_8
+lda {m1}+1
+sta {m1}
+lda #0
+sta {m1}+1
