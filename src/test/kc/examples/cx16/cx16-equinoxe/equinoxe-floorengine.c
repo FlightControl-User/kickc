@@ -274,7 +274,7 @@ heap_handle tile_load( struct Tile *Tile) {
     heap_handle handle_bram_tile = heap_alloc(HEAP_SEGMENT_BRAM_TILES, Tile->TotalSize);  // Reserve enough memory on the heap for the tile loading.
     heap_ptr ptr_bram_tile = heap_data_ptr(handle_bram_tile);
     heap_bank bank_bram_tile = heap_data_bank(handle_bram_tile);
-    heap_handle data_handle_bram_tile = heap_data_handle(handle_bram_tile);
+    heap_handle data_handle_bram_tile = heap_data_get(handle_bram_tile);
 
     printf("bram: %x:%p\n", heap_data_bank(handle_bram_tile), heap_data_ptr(handle_bram_tile));
 

@@ -89,18 +89,20 @@ heap_address heap_segment_vram_ceil(
 	);
 
 heap_handle heap_alloc(heap_segment Segment, heap_size Size);
-void heap_free(heap_segment Segment, heap_handle handle);
+heap_handle heap_free(heap_segment Segment, heap_handle handle);
 
 heap_ptr heap_data_ptr(
 	heap_handle handle
 	);
 
+heap_handle heap_data_get(heap_handle indexHeap);
+heap_size heap_size_get(heap_handle indexHeap);
 
 heap_bank heap_data_bank(
 	heap_handle handle
 	);
 
-heap_handle heap_data_handle(
+heap_handle heap_data_get(
 	heap_handle handle
 	);
 

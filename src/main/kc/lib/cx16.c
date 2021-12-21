@@ -159,7 +159,7 @@ inline cx16_offset  cx16_vram_unpack_offset(cx16_vram_packed vram_packed) {
 
 
 inline cx16_size_packed cx16_size_pack(cx16_size size) {
-    return (cx16_size_packed)size >> 3;
+    return (cx16_size_packed)(size >> 3);
 }
 
 inline cx16_size cx16_size_unpack(cx16_size_packed size_packed) {
@@ -389,12 +389,12 @@ void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx1
  * @param data The data to be set in word value.
  * @param num Amount of bytes to set.
  */
-void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned int data, unsigned int num ) {
+void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, word data, word num ) {
 
     vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
 
     // Transfer the data
-    for(unsigned int i = 0; i<num; i++) {
+    for(word i = 0; i<num; i++) {
         *VERA_DATA0 = BYTE0(data);
         *VERA_DATA0 = BYTE1(data);
     }

@@ -1,6 +1,7 @@
 // Plot and line drawing routines for HIRES bitmaps
 // Currently it can only plot on the first 256 x-positions.
 
+#include <cx16.h>
 #include <cx16-bitmap.h>
 #include <cx16-veralib.h>
 #include <multiply.h>
@@ -93,9 +94,10 @@ void bitmap_clear() {
     byte bitmask = bitmasks[__bitmap_color_depth];
     word vdelta = vdeltas[__bitmap_vscale];
     word hdelta = hdeltas[(__bitmap_color_depth<<2)+__bitmap_hscale];
-    dword count = mul16u(hdelta,vdelta);
-    char vbank = <(>__bitmap_address);
-    void* vdest = (void*)   <__bitmap_address;
+    hdelta = hdelta >> 1;
+    word count = (word)mul16u(hdelta,vdelta);
+    cx16_bank vbank = <(>__bitmap_address);
+    cx16_offset vdest = <__bitmap_address;
     cx16_set_vram(vbank, vdest, 0, count); // TODO: check this out if it still works properly.
 }
 

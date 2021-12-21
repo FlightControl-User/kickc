@@ -906,16 +906,8 @@ void vera_layer_mode_text(vera_layer layer, dword mapbase_address, dword tilebas
 //   to the respective mapbase vera register.
 //   Note that the register only specifies bits 16:9 of the address,
 //   so the resulting address in the VERA VRAM is always aligned to a multiple of 512 bytes.
-// - tilebase_address: A dword typed address (4 bytes), that specifies the base address of the tile map.
-//   The function does the translation from the dword that contains the 17 bit address,
-//   to the respective tilebase vera register.
-//   Note that the resulting vera register holds only specifies bits 16:11 of the address,
-//   so the resulting address in the VERA VRAM is always aligned to a multiple of 2048 bytes!
-// - mapwidth: The width of the map in number of tiles.
-// - mapheight: The height of the map in number of tiles.
-// - tilewidth: The width of a tile, which can be 8 or 16 pixels.
-// - tileheight: The height of a tile, which can be 8 or 16 pixels.
-// - color_mode: The color mode, which can be 16 or 256.
+// - mapwidth: The width of the map, which can be 320 or 640.
+// - color_depth: The color color depth, which can have values 1, 2, 4, 8, for 1 color, 4 colors, 16 colors or 256 colors respectively.
 void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidth, word color_depth ) {
 
 

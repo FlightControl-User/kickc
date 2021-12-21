@@ -53,7 +53,7 @@ heap_handle sprite_load(struct sprite* sprite) {
     heap_handle handle_bram_sprite = heap_alloc(HEAP_SEGMENT_BRAM_SPRITES, sprite->TotalSize);  // Reserve enough memory on the heap for the sprite loading.
     heap_ptr ptr_bram_sprite = heap_data_ptr(handle_bram_sprite);
     heap_bank bank_bram_sprite = heap_data_bank(handle_bram_sprite);
-    heap_handle data_handle_bram_sprite = heap_data_handle(handle_bram_sprite);
+    heap_handle data_handle_bram_sprite = heap_data_get(handle_bram_sprite);
 
     cx16_ptr ptr_end = cx16_load_ram_banked(1, 8, 0, sprite->File, bank_bram_sprite, ptr_bram_sprite);
     if (!ptr_end) printf("error file %s\n", sprite->File);
