@@ -22,8 +22,6 @@ void main() {
 		heap_handle h0 = heap_alloc(s1, 16);
 		strcpy((char*)heap_data_ptr(h0), "feel");
 
-		heap_handle h1 = heap_alloc(s1, 32);
-		strcpy((char*)heap_data_ptr(h1), "good");
 
 		heap_handle h2 = heap_alloc(s1, 64);
 		strcpy((char*)heap_data_ptr(h2), "again");
@@ -31,11 +29,11 @@ void main() {
 
 		printf("\nFree:\n");
 
-		heap_free(s1, h0);
-
-		heap_free(s1, h1);
-
 		heap_free(s1, h2);
+		heap_free(s1, h0);
+		// heap_handle h1 = heap_alloc(s1, 32);
+		// strcpy((char*)heap_data_ptr(h1), "good");
+		// heap_free(s1, h1);
 		heap_dump(s1);
 	}
 

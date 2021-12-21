@@ -197,6 +197,40 @@ heap_handle heap_list_insert(heap_handle *list, heap_handle index) {
 	return index;
 }
 
+/**
+* Insert index in list at sorted position.
+*/
+heap_handle heap_list_insert_at(heap_handle *list, heap_handle index, heap_handle at) {
+
+	// Missing ASM fragment Fragment not found _deref_pwuz1_neq_vwuc1_then_la1. Attempted variations _deref_pwuz1_neq_vwuc1_then_la1 _deref_pwuz1_neq_vduc1_then_la1 _deref_pwuz1_neq_vdsc1_then_la1
+	// if (*list == 0xffff) {
+	if (!(*list)) {
+		// empty list
+		*list = index;
+		heap_index_get(*list)->prev = index;
+		heap_index_get(*list)->next = index;
+	}
+
+
+
+	heap_handle prev = heap_index_get(at)->prev;
+	heap_handle curr = at;
+
+	// Add index to list at last position.
+	heap_index_get(index)->prev = prev;
+	heap_index_get(prev)->next = index;
+	heap_index_get(index)->next = curr;
+	heap_index_get(curr)->prev = index;
+
+	heap_handle dataList = heap_index_get(*list)->data;
+	heap_handle dataIndex = heap_index_get(index)->data;
+	if(dataIndex>dataList) {
+		*list = index;
+	}
+
+	return index;
+}
+
 
 /**
 * Remove header from List
@@ -234,11 +268,11 @@ void heap_print(char prefix, heap_handle list) {
 		printf("%c:", prefix);
 		printf("%04x[%04x,%04u", anchor_index, heap_index_get(anchor_index)->data, heap_size_get(anchor_index) );
 		printf(",%04x,%04x", heap_index_get(anchor_index)->next, heap_index_get(anchor_index)->prev );
-		if(heap_index_get(anchor_index)->data) {
-			printf(",\"%s\"", (char*)heap_data_ptr(anchor_index));
-		} else {
-			printf(",-");
-		}
+		// if(heap_index_get(anchor_index)->data) {
+		// 	printf(",\"%s\"", (char*)heap_data_ptr(anchor_index));
+		// } else {
+		// 	printf(",-");
+		// }
 		printf("]\n");
 		anchor_index = heap_index_get(anchor_index)->next;
 	} while (anchor_index != end_index);
@@ -342,7 +376,7 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
 	heap_size sizeIndex = heap_index_get(freeHeap)->size;
 	heap_index_get(heapIndex)->data = dataIndex;
 	heap_index_get(heapIndex)->size = size;
-	heap_list_insert(&s->heapList, heapIndex);
+	heap_list_insert_at(&s->heapList, heapIndex, freeHeap);
 
 	heap_index_get(freeHeap)->data = dataIndex + size;
 	heap_index_get(freeHeap)->size = sizeIndex - size;
@@ -410,7 +444,7 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
 		}
 
 		// Found the header:
-		// printf("freeIndex = %x, size = %x, block_size = %x\n", freeIndex, size, block_size);
+		printf("Found FreeIndex = %x, size = %x, block_size = %x\n", freeIndex, size, block_size);
 		heap_handle freeHeap = heap_index_get(freeIndex)->data;
 
 		// Clean Free Index
@@ -460,7 +494,7 @@ heap_handle heap_header_coalesce_low(struct HEAP_SEGMENT* s, heap_handle freeInd
 	heap_index_get(index)->size = size;
 	heap_index_get(index)->data = data;
 
-	printf("coalesce low: lowdata = %x, data = %x, freeIndex = %x, index = %x\n", lowdata, data, freeIndex, index);
+	// printf("coalesce low: lowdata = %x, data = %x, freeIndex = %x, index = %x\n", lowdata, data, freeIndex, index);
 
 	return freeData;
 }
@@ -499,7 +533,7 @@ heap_handle heap_header_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index,
 	size += size_freeblock;
 	heap_index_get(index)->size = size;
 
-	printf("coalesce high: lowdata = %x, data = %x, freeIndex = %x, index = %x\n", lowdata, data, freeIndex, index);
+	// printf("coalesce high: lowdata = %x, data = %x, freeIndex = %x, index = %x\n", lowdata, data, freeIndex, index);
 
 	return index;
 }
@@ -734,7 +768,7 @@ void heap_dump(heap_segment Segment) {
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
-	printf("\n");
+	printf("\nHeap Dump: List:%x Free:%x Idle:%x\n", s->heapList, s->freeList, s->idleList);
 	heap_print('I', s->idleList);
 	heap_print('F', s->freeList);
 	heap_print('H', s->heapList);
@@ -743,7 +777,7 @@ void heap_dump(heap_segment Segment) {
 void heap_dump_bram(heap_segment Segment) {
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
-
+ 
 	heap_print_bram('.', s->idleList);
 	heap_print_bram('-', s->freeList);
 	heap_print_bram('+', s->heapList);
