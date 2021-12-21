@@ -3357,3 +3357,27 @@ iny
 lda ({z1}),y
 cmp {m2}+1
 bne {la1}
+//FRAGMENT qbuz1=qbuc1_plus_vwum2
+lda #<{c1}
+clc
+adc {m2}
+sta {z1}
+lda #>{c1}
+adc {m2}+1
+sta {z1}+1
+//FRAGMENT pbuz1=_deref_qbuz2
+ldy #0
+lda ({z2}),y
+sta {z1}
+iny
+lda ({z2}),y
+sta {z1}+1
+//FRAGMENT pbuz1=_deref_qbuz1
+ldy #0
+lda ({z1}),y
+pha
+iny
+lda ({z1}),y
+sta {z1}+1
+pla
+sta {z1}

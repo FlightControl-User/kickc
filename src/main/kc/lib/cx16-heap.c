@@ -370,13 +370,13 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
 	heap_handle heapIndex = heap_index_add(s);
 	heap_handle freeIndex = heap_index_add(s);
 
-	// printf("freeBlock = %x, freeIndex = %x\n", heapBlock, freeBlock);
+	// printf("Split: freeHeap = %x\n", freeHeap);
 	// Add the freeBlock to the freeList
 	heap_handle dataIndex = heap_index_get(freeHeap)->data;
 	heap_size sizeIndex = heap_index_get(freeHeap)->size;
 	heap_index_get(heapIndex)->data = dataIndex;
 	heap_index_get(heapIndex)->size = size;
-	heap_list_insert_at(&s->heapList, heapIndex, freeHeap);
+	heap_list_insert_at(&s->heapList, heapIndex, heap_index_get(freeHeap)->next);
 
 	heap_index_get(freeHeap)->data = dataIndex + size;
 	heap_index_get(freeHeap)->size = sizeIndex - size;
@@ -444,7 +444,7 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
 		}
 
 		// Found the header:
-		printf("Found FreeIndex = %x, size = %x, block_size = %x\n", freeIndex, size, block_size);
+		// printf("Found FreeIndex = %x, size = %x, block_size = %x\n", freeIndex, size, block_size);
 		heap_handle freeHeap = heap_index_get(freeIndex)->data;
 
 		// Clean Free Index

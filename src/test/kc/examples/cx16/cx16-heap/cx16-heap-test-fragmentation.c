@@ -67,19 +67,19 @@ void main() {
 	heap_address ha1 = heap_segment_bram(
 		s1,
 		cx16_bram_pack(1, (cx16_ptr)0xA000),
-		cx16_size_pack((dword)0x27E00)
+		cx16_size_pack((dword)0x44000)
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 
-	unsigned int c = 4;
+	unsigned int c = 1024;
 	heap_handle heap_handles[2048] = {0};
 
 	gotoxy(0,22);
 	printf("Allocate and Free heap blocks in random order.\n");
 	while(!getin()) {
 		unsigned int i = modr16u(rand(),c,0);
-		gotoxy(0,23);
-		printf("i = %x", i);
+		// gotoxy(0,23);
+		// printf("i = %x", i);
 		heap_handle indexHeap = heap_handles[i];
 		if(indexHeap) {
 			heap_handles[i] = 0;
@@ -89,19 +89,19 @@ void main() {
 			plot_handle(dataHeap, sizeHeap / 8, 2);
 			plot_handle(indexHeap, 1, 2);
 			plot_handle(indexFree, 1, 2);
-			gotoxy(0,24);
-			printf("free = %x   ", indexFree);
+			// gotoxy(0,24);
+			// printf("free = %x   ", indexFree);
 		} else {
-			heap_size size = 63;
-			// heap_size size = modr16u(rand(),126,0)+1;
+			// heap_size size = 63;
+			heap_size size = modr16u(rand(), 127,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
 			heap_size sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
 			plot_handle(dataHeap, sizeHeap / 8, 1);
 			plot_handle(indexHeap, 1, 1);
 			heap_handles[i] = indexHeap;
-			gotoxy(0,24);
-			printf("alloc = %x  ", indexHeap);
+			// gotoxy(0,24);
+			// printf("alloc = %x  ", indexHeap);
 		}
 	}
 
