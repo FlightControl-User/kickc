@@ -15,7 +15,8 @@ void main() {
 		cx16_size_pack(40*0x2000)
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
-	printf("\nTC01: First allocation of header 0[8,\"0:8\"] bytes.\n");
+
+	printf("\nTC01: First allocation of 8 bytes: %x\n", h0);
 	heap_handle h0 = heap_alloc(s1, 6);
 	char* p0_data = (char*)heap_data_ptr(h0);
 	strcpy(p0_data, "0:8");

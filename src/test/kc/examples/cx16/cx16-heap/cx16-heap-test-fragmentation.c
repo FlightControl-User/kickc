@@ -43,24 +43,9 @@ void main() {
     bgcolor(BLACK);
     clrscr();
 
-    gotoxy(0,54);
-    printf("Vera in bitmap mode,\n");
-    printf("color depth 2 bits per pixel.\n");
-
-
-    gotoxy(0,59);
-    textcolor(YELLOW);
-    printf("press a key ...");
-	while(!getin());
-
     bitmap_init(0, 0x00000);
     bitmap_clear();
 	vera_layer_show(0);
-
-    gotoxy(0,54);
-    printf("Vera in bitmap mode,\n");
-    printf("color depth 2 bits per pixel.\n");
-
 
 	byte s1 = 0; // Heap Segment 0, we have 16 of them ...
 
@@ -75,7 +60,7 @@ void main() {
 	heap_handle heap_handles[2048] = {0};
 
 	gotoxy(0,22);
-	printf("Allocate and Free heap blocks in random order.\n");
+	printf("allocate and free memory blocks in bram.\n");
 	while(!getin()) {
 		unsigned int i = modr16u(rand(),c,0);
 		// gotoxy(0,23);
@@ -93,7 +78,7 @@ void main() {
 			// printf("free = %x   ", indexFree);
 		} else {
 			// heap_size size = 63;
-			heap_size size = modr16u(rand(), 127,0)+1;
+			heap_size size = modr16u(rand(), 511,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
 			heap_size sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
@@ -106,7 +91,7 @@ void main() {
 	}
 
 	gotoxy(0,23);
-	printf("Done.\n", c);
+	printf("done.\n", c);
 
 	while(!getin());
 
