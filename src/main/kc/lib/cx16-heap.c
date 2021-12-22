@@ -52,7 +52,7 @@ heap_bank heap_data_bank(heap_handle handle) {
 	cx16_bank old_bank = cx16_bram_bank_get();
 	// printf("handle = %x\n", handle);
 	heap_handle data_handle = heap_index_get(handle)->data;
-	heap_header_info header_info = heap_index_get(handle)->size;
+	heap_index_info header_info = heap_index_get(handle)->size;
 	header_info &= heap_type_mask;
 	cx16_bram_bank_set(old_bank);
 
@@ -75,7 +75,7 @@ heap_bank heap_data_bank(heap_handle handle) {
 heap_ptr heap_data_ptr(heap_handle handle) {
 
 	heap_handle data_handle = heap_index_get(handle)->data;
-	heap_header_info header_info = heap_index_get(handle)->size;
+	heap_index_info header_info = heap_index_get(handle)->size;
 	header_info &= heap_type_mask;
 
 	// Data blocks in bram or in vram are handled differently.
@@ -126,17 +126,32 @@ heap_handle heap_prev_get(heap_handle handle) {
 		return heap_index_get(handle)->prev;
 }
 
+/**
+* Set the packed size of a heap memory block.
+*/
+void heap_size_packed_set(heap_handle heapIndex, heap_size size) {
+	heap_index_ptr index_ptr = heap_index_get(heapIndex);
+	heap_index_info header_info = index_ptr->size;
+	header_info &= ~heap_size_mask;
+	size |= header_info;
+	index_ptr->size = size;
+}
 
 /**
-* Get size
+* Get the packed size of a heap memory block.
 */
-heap_size heap_size_get(heap_handle indexHeap) {
+heap_size heap_size_packed_get(heap_handle heapIndex) {
+	return (heap_size)(heap_index_get(heapIndex)->size) & heap_size_mask;
+}
+
+
+/**
+* Get the size of a heap memory block.
+*/
+heap_size heap_size_get(heap_handle heapIndex) {
 	char oldbank = cx16_bram_bank_get();
-	heap_header_info header_info = heap_index_get(indexHeap)->size;
-	header_info &= heap_size_mask;
-	heap_header_size size = header_info;
+	heap_size size = heap_size_packed_get(heapIndex) << 3;
 	cx16_bram_bank_set(oldbank);
-	size = size << 3;
 	return size;
 }
 
@@ -308,7 +323,7 @@ void heap_print_bram(char prefix, heap_handle list) {
 /**
  * Returns total allocation size, aligned to 8 bytes;
  */
-inline heap_header_size heap_alloc_size(heap_header_size size) {
+inline heap_size heap_alloc_size(heap_size size) {
 	return ((size - 1) >> 3) + 1;
 }
 
@@ -340,7 +355,7 @@ heap_handle heap_index_add(struct HEAP_SEGMENT* s) {
 }
 
 
-heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
+heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_size size) {
 
 
 	// Add a new index.
@@ -355,7 +370,7 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
 	heap_index_get(index)->data = s->HeapPosition;
 
 	// We fill out the header info with the type of heap, and the size information of the heap data.
-	heap_header_info header_info = s->HeapType; // We add the heaptype to validate at each header block move the type of heap we are dealing with.
+	heap_index_info header_info = s->HeapType; // We add the heaptype to validate at each header block move the type of heap we are dealing with.
 	header_info |= size;
 	heap_index_get(index)->size = header_info;
 
@@ -365,7 +380,7 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_header_size size) {
 /**
  * Splits the header on two, returns the pointer to the smaller sub-header.
  */
-heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_header_size size) {
+heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_size size) {
 
 	heap_handle heapIndex = heap_index_add(s);
 	heap_handle freeIndex = heap_index_add(s);
@@ -373,47 +388,44 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
 	// printf("Split: freeHeap = %x\n", freeHeap);
 	// Add the freeBlock to the freeList
 	heap_handle dataIndex = heap_index_get(freeHeap)->data;
-	heap_size sizeIndex = heap_index_get(freeHeap)->size;
+	heap_size sizeHeap = heap_size_packed_get(freeHeap);
 	heap_index_get(heapIndex)->data = dataIndex;
-	heap_index_get(heapIndex)->size = size;
+	heap_size_packed_set(heapIndex, size);
 	heap_list_insert_at(&s->heapList, heapIndex, heap_index_get(freeHeap)->next);
 
 	heap_index_get(freeHeap)->data = dataIndex + size;
-	heap_index_get(freeHeap)->size = sizeIndex - size;
+
+	heap_size sizeFree = sizeHeap - size;
+	heap_size_packed_set(freeHeap, sizeFree);
 
 	heap_index_get(freeIndex)->data = freeHeap;
-	heap_index_get(freeIndex)->size = heap_index_get(freeHeap)->size;
+	heap_size_packed_set(freeIndex, sizeFree);
 	heap_list_insert(&s->freeList, freeIndex);
 
 	return heapIndex;
 }
 
 /**
- * Whether this header can be split.
+ * Whether the free memory block can be split. 
+ * A spllit can occur when the free memory block is larger than the required size to be allocated.
  */
-heap_header_size heap_header_can_split(heap_handle freeHeap, heap_header_size size) {
-	// error: Unknown fragment for statement [859] heap_header_can_split::$5 = ((word*)heap_header_can_split::$4)[OFFSET_STRUCT_BLOCK_SIZE] - heap_header_can_split::size#0
-	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_minus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_minus_vwuz3
-	// return (heap_header_size)(heap_header_get(header)->size - size) > 0;
-	heap_header_size ret = ((heap_index_ptr)heap_index_get(freeHeap))->size;
-	ret &= heap_size_mask;
-	ret -= size;
-	return ret;
+heap_size heap_header_can_split(heap_handle freeHeap, heap_size sizeRequired) {
+	heap_size sizeFree = heap_size_packed_get(freeHeap);
+	return sizeFree - sizeRequired;
 }
 
 /**
  * Allocates a header from the list, splitting if needed.
  */
-heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_header_size size) {
+heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_size sizeRequired) {
 
 
 	// Split the larger header, reusing the free part.
-	if (heap_header_can_split(freeHeap, size)) {
-		freeHeap = heap_header_split(s, freeHeap, size);
+	if (heap_header_can_split(freeHeap, sizeRequired)) {
+		freeHeap = heap_header_split(s, freeHeap, sizeRequired);
 	}
 
-
-	heap_index_get(freeHeap)->size = size;
+	heap_size_packed_set(freeHeap, sizeRequired);
 
 	return freeHeap;
 }
@@ -424,37 +436,36 @@ heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeHe
 /**
  * First-fit algorithm.
  */
-heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size) {
+heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_size sizeRequired) {
 
 	if (!s->freeList) {
 		return 0;
 	}
 
-	heap_handle freeIndex = s->freeList;
+	heap_handle indexFree = s->freeList;
 	heap_handle end = s->freeList;
 
 	do {
 
 		// O(n) search.
-		heap_header_size block_size = heap_index_get(freeIndex)->size;
-		block_size &= heap_size_mask;
-		if (block_size < size) {
-			freeIndex = heap_index_get(freeIndex)->next;
+		heap_size sizeFree = heap_size_packed_get(indexFree);
+		if (sizeFree < sizeRequired) {
+			indexFree = heap_index_get(indexFree)->next;
 			continue;
 		}
 
 		// Found the header:
 		// printf("Found FreeIndex = %x, size = %x, block_size = %x\n", freeIndex, size, block_size);
-		heap_handle freeHeap = heap_index_get(freeIndex)->data;
+		heap_handle freeHeap = heap_index_get(indexFree)->data;
 
 		// Clean Free Index
-		heap_list_remove(&s->freeList, freeIndex);
-		heap_list_insert(&s->idleList, freeIndex);
-		heap_index_get(freeIndex)->data = 0;
-		heap_index_get(freeIndex)->size = 0;
-
-		return heap_header_list_allocate(s, freeHeap, size);
-	} while (freeIndex != end);
+		heap_list_remove(&s->freeList, indexFree);
+		heap_list_insert(&s->idleList, indexFree);
+		heap_index_get(indexFree)->data = 0;
+		heap_size_packed_set(indexFree, 0);
+	
+		return heap_header_list_allocate(s, freeHeap, sizeRequired);
+	} while (indexFree != end);
 
 	return 0;
 }
@@ -467,48 +478,42 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_header_size size)
  * Coalesces two adjacent blocks to the left.
  * The free header remains free, and the header to the left becomes unused.
  */
-heap_handle heap_header_coalesce_low(struct HEAP_SEGMENT* s, heap_handle freeIndex, heap_handle index) {
+heap_handle heap_coalesce_low(struct HEAP_SEGMENT* s, heap_handle freeIndex, heap_handle index) {
 
-	heap_handle freeData = heap_index_get(freeIndex)->data;
+	heap_handle freeHeap = heap_index_get(freeIndex)->data;
 
-	heap_handle size_freeblock = heap_index_get(freeData)->size;
-	size_freeblock &= heap_size_mask;
-	heap_handle data = heap_index_get(freeData)->data;
+	heap_handle sizeFree = heap_size_packed_get(freeHeap);
+	heap_handle data = heap_index_get(freeHeap)->data;
 	heap_handle lowdata = heap_index_get(index)->data;
 	// Detach freeBlock from freeList and add to idleList.
 	heap_list_remove(&s->freeList, freeIndex);
 	heap_list_insert(&s->idleList, freeIndex);
-	heap_list_remove(&s->heapList, freeData);
-	heap_list_insert(&s->idleList, freeData);
+	heap_list_remove(&s->heapList, freeHeap);
+	heap_list_insert(&s->idleList, freeHeap);
 
-	heap_index_get(freeIndex)->size = 0;
+	heap_size_packed_set(freeIndex, 0);
 	heap_index_get(freeIndex)->data = 0;
-	heap_index_get(freeData)->size = 0;
-	heap_index_get(freeData)->data = 0;
+	heap_size_packed_set(freeHeap, 0);
+	heap_index_get(freeHeap)->data = 0;
 
-	// error: Unknown fragment for statement [612] heap_header_coalesce_left::$10 = ((word*)heap_header_coalesce_left::$25)[OFFSET_STRUCT_BLOCK_SIZE] + heap_header_coalesce_left::size_freeblock#0
-	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_plus_vwuz300
-	// heap_header_get(header)->size = heap_header_get(header)->size + size_freeblock;
-	heap_header_size size = heap_index_get(index)->size;
-	size += size_freeblock;
-	heap_index_get(index)->size = size;
+	heap_size_packed_set(index, heap_size_packed_get(index) + sizeFree);
+
 	heap_index_get(index)->data = data;
 
 	// printf("coalesce low: lowdata = %x, data = %x, freeIndex = %x, index = %x\n", lowdata, data, freeIndex, index);
 
-	return freeData;
+	return freeHeap;
 }
 
 /**
  * Coalesces two adjacent blocks to the right.
  * The free header remains free, and the header to the right becomes unused.
  */
-heap_handle heap_header_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index, heap_handle freeIndex) {
+heap_handle heap_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index, heap_handle freeIndex) {
 
 	heap_handle freeData = heap_index_get(freeIndex)->data;
 
-	heap_handle size_freeblock = heap_index_get(freeData)->size;
-	size_freeblock &= heap_size_mask;
+	heap_handle sizeFree = heap_size_packed_get(freeData);
 
 	heap_handle data = heap_index_get(freeData)->data;
 	heap_handle lowdata = heap_index_get(index)->data;
@@ -519,19 +524,12 @@ heap_handle heap_header_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index,
 	heap_list_remove(&s->freeList, freeIndex);
 	heap_list_insert(&s->idleList, freeIndex);
 
-	heap_index_get(freeIndex)->size = 0;
+	heap_size_packed_set(freeIndex, 0);
 	heap_index_get(freeIndex)->data = 0;
-	heap_index_get(freeData)->size = 0;
+	heap_size_packed_set(freeData, 0);
 	heap_index_get(freeData)->data = 0;
 
-
-	// error: Unknown fragment for statement [662] heap_header_coalesce_right::$10 = ((word*)heap_header_coalesce_right::$28)[OFFSET_STRUCT_BLOCK_SIZE] + heap_header_coalesce_right::size_freeblock#0
-	// Missing ASM fragment Fragment not found vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3. Attempted variations vwuz1=pwuz2_derefidx_vbuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vbsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwuc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vwsc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vduc1_plus_vwuz3 vwuz1=pwuz2_derefidx_vdsc1_plus_vwuz3
-	// heap_header_get(header)->size = heap_header_get(header)->size + size_freeblock;
-
-	heap_header_size size = heap_index_get(index)->size;
-	size += size_freeblock;
-	heap_index_get(index)->size = size;
+	heap_size_packed_set(index, heap_size_packed_get(index) + sizeFree);
 
 	// printf("coalesce high: lowdata = %x, data = %x, freeIndex = %x, index = %x\n", lowdata, data, freeIndex, index);
 
@@ -541,15 +539,15 @@ heap_handle heap_header_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index,
 /**
  * Whether we should merge this header to the left.
  */
-heap_handle heap_header_can_coalesce_low(struct HEAP_SEGMENT* s, heap_handle index) {
+heap_handle heap_can_coalesce_low(struct HEAP_SEGMENT* s, heap_handle index) {
 
 	heap_handle next = heap_index_get(index)->next;
 	heap_handle free = heap_index_find(s->freeList, next);
 
 
-	if(free ) {
+	if(free) {
 		heap_handle data = heap_index_get(next)->data;
-		heap_handle size = heap_index_get(next)->size;
+		heap_handle size = heap_size_packed_get(next);
 		if(heap_index_get(index)->data == data+size) {
 			return free;
 		}
@@ -561,14 +559,14 @@ heap_handle heap_header_can_coalesce_low(struct HEAP_SEGMENT* s, heap_handle ind
 /**
  * Whether we should merge this header to the right.
  */
-heap_handle heap_header_can_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index) {
+heap_handle heap_can_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index) {
 
 	heap_handle prev = heap_index_get(index)->prev;
 	heap_handle free = heap_index_find(s->freeList, prev);
 
 	if(free) {
 		heap_handle data = heap_index_get(index)->data;
-		heap_handle size = heap_index_get(index)->size;
+		heap_handle size = heap_size_packed_get(index);
 		if(heap_index_get(prev)->data == data+size) {
 			return free;
 		}
@@ -581,7 +579,7 @@ heap_handle heap_header_can_coalesce_high(struct HEAP_SEGMENT* s, heap_handle in
 /**
  * Tries to find a header that fits.
  */
-heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_header_size size) {
+heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_size size) {
 	return heap_header_find_free(s, size);
 }
 
@@ -720,10 +718,10 @@ heap_handle heap_free(heap_segment Segment, heap_handle index) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
 	{
-		heap_handle freeIndex = heap_header_can_coalesce_low(s, index);
+		heap_handle freeIndex = heap_can_coalesce_low(s, index);
 		// printf("Can coalesce %x low %x\n", freeIndex, index);
 		if (freeIndex) {
-			heap_header_coalesce_low(s, freeIndex, index);
+			heap_coalesce_low(s, freeIndex, index);
 			// printf("debug after coalesce %x low %x\n", freeIndex, index);
 			// heap_print('I', s->idleList);
 			// heap_print('F', s->freeList);
@@ -733,9 +731,9 @@ heap_handle heap_free(heap_segment Segment, heap_handle index) {
 
 
 	{
-		heap_handle freeIndex = heap_header_can_coalesce_high(s, index);
+		heap_handle freeIndex = heap_can_coalesce_high(s, index);
 		if (freeIndex) {
-			heap_header_coalesce_high(s, index, freeIndex);
+			heap_coalesce_high(s, index, freeIndex);
 			// printf("debug after coalesce %x high %x\n", index, freeIndex);
 			// heap_print('I', s->idleList);
 			// heap_print('F', s->freeList);
@@ -749,7 +747,8 @@ heap_handle heap_free(heap_segment Segment, heap_handle index) {
 	heap_list_insert(&s->freeList, free_index);
 
 	heap_index_get(free_index)->data = index;
-	heap_index_get(free_index)->size = heap_index_get(index)->size;
+
+	heap_size_packed_set(free_index, heap_size_packed_get(index));
 
 	*(char*)heap_data_ptr(heap_index_get(index)->data) = 0;
 

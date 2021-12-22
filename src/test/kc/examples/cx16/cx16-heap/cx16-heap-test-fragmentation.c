@@ -56,7 +56,7 @@ void main() {
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 
-	unsigned int c = 1024;
+	unsigned int c = 512;
 	heap_handle heap_handles[2048] = {0};
 
 	gotoxy(0,22);

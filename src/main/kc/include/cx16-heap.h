@@ -1,8 +1,7 @@
 typedef unsigned int heap_address;
 typedef unsigned int heap_handle;
-typedef unsigned int heap_header_size;
-typedef unsigned int heap_header_info;
 typedef unsigned int heap_size;
+typedef unsigned int heap_index_info;
 typedef byte heap_bank;
 typedef unsigned char* heap_ptr;
 typedef unsigned int heap_offset;
@@ -58,7 +57,7 @@ typedef unsigned char heap_segment;
  */
 struct HEAP_INDEX {
 	heap_handle data;
-	heap_header_size size;
+	heap_size size;
 	heap_handle next;
 	heap_handle prev;
 };
