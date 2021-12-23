@@ -88,6 +88,9 @@ void main() {
 			// gotoxy(0,24);
 			// printf("alloc = %x  ", indexHeap);
 		}
+		gotoxy(0,23);
+		printf("allocated bytes: %8u    free bytes: %8u\n", heap_alloc_size(s1), heap_free_size(s1));
+		printf("allocated count: %8u    free count: %8u\n", heap_alloc_count(s1), heap_free_count(s1));
 	}
 
 	gotoxy(0,23);

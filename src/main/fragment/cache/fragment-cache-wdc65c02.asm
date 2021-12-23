@@ -3381,3 +3381,23 @@ lda ({z1}),y
 sta {z1}+1
 pla
 sta {z1}
+//FRAGMENT vwum1=vwum2_bor_vwum1
+lda {m1}
+ora {m2}
+sta {m1}
+lda {m1}+1
+ora {m2}+1
+sta {m1}+1
+//FRAGMENT vwum1=vwum2_plus_vwum1
+lda {m1}
+clc
+adc {m2}
+sta {m1}
+lda {m1}+1
+adc {m2}+1
+sta {m1}+1
+//FRAGMENT _deref_pwuc1=_inc__deref_pwuc1
+inc {c1}
+bne !+
+inc {c1}+1
+!:

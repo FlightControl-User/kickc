@@ -45,6 +45,12 @@ struct HEAP_SEGMENT {
 	
 	heap_handle HeaderPosition;
 	heap_handle HeapPosition;
+
+	unsigned int heapCount;
+	unsigned int freeCount;
+	unsigned int idleCount;
+	unsigned int heapSize;
+	unsigned int freeSize;
 };
 
 typedef unsigned char heap_segment;
@@ -110,3 +116,7 @@ dword heap_segment_vram_floor_ulong(struct HEAP_SEGMENT* Segment);
 void heap_dump(heap_segment Segment);
 void heap_dump_bram(heap_segment Segment);
 
+unsigned long heap_free_size(heap_segment Segment);
+unsigned long heap_alloc_size(heap_segment Segment);
+unsigned long heap_free_count(heap_segment Segment);
+unsigned long heap_alloc_count(heap_segment Segment);
