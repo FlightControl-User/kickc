@@ -118,5 +118,5 @@ void heap_dump_bram(heap_segment Segment);
 
 unsigned long heap_free_size(heap_segment Segment);
 unsigned long heap_alloc_size(heap_segment Segment);
-unsigned long heap_free_count(heap_segment Segment);
-unsigned long heap_alloc_count(heap_segment Segment);
+unsigned int heap_free_count(heap_segment Segment);
+unsigned int heap_alloc_count(heap_segment Segment);
