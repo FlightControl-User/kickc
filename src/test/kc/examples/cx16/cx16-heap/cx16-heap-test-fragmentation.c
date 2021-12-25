@@ -79,7 +79,7 @@ void main() {
 			// printf("free = %x   ", indexFree);
 		} else {
 			// heap_size size = 63;
-			heap_size size = modr16u(rand(), 511,0)+1;
+			heap_size size = modr16u(rand(), 63,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
 			heap_size sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
@@ -112,6 +112,6 @@ void main() {
 	}
 
 	gotoxy(0,24);
-	printf("Done Freeing.\n");
+	printf("Done.\n");
 
 }
