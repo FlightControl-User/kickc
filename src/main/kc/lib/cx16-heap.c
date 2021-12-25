@@ -294,20 +294,20 @@ heap_handle heap_list_remove(heap_handle *list, heap_handle index) {
 
 heap_handle heap_heap_insert(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_size size) {
 	heap_list_insert(&s->heapList, heapIndex);
-	heap_size_packed_set(heapIndex, size);
+	heap_size_packed_set(heapIndex, size & heap_size_mask);
 	s->heapCount++;
 	heap_size heapSize = s->heapSize;
-	heapSize += size;
+	heapSize += (size & heap_size_mask);
 	s->heapSize = heapSize;
 	return heapIndex;
 }
 
 heap_handle heap_heap_insert_at(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_handle at, heap_size size) {
 	heap_list_insert_at(&s->heapList, heapIndex, at);
-	heap_size_packed_set(heapIndex, size);
+	heap_size_packed_set(heapIndex, size & heap_size_mask);
 	s->heapCount++;
 	heap_size heapSize = s->heapSize;
-	heapSize += size;
+	heapSize += size & heap_size_mask;
 	s->heapSize = heapSize;
 	return heapIndex;
 }
@@ -443,13 +443,12 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_size size) {
 
 	// The data handle of the header gets appointed with the current heap position handle.
 	heap_data_packed_set(index, s->HeapPosition);
+	heap_heap_insert(s, index, size);
 
 	// We fill out the header info with the type of heap, and the size information of the heap data.
 	heap_index_info header_info = s->HeapType; // We add the heaptype to validate at each header block move the type of heap we are dealing with.
 	header_info |= size;
 	heap_get(index)->size = header_info;
-
-	heap_heap_insert(s, index, size);
 
 	return index;
 }
@@ -472,8 +471,6 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
 	heap_data_packed_set(freeHeap, dataIndex + size);
 
 	heap_size sizeFree = sizeHeap - size;
-	heap_size_packed_set(freeHeap, sizeFree);
-
 	heap_free_insert(s, freeIndex, freeHeap, sizeFree);
 
 	return heapIndex;
@@ -554,7 +551,7 @@ heap_handle heap_coalesce_low(struct HEAP_SEGMENT* s, heap_handle freeIndex, hea
 
 	heap_handle freeHeap = heap_data_packed_get(freeIndex);
 
-	heap_handle sizeFree = heap_size_packed_get(freeHeap);
+	heap_size sizeFree = heap_size_packed_get(freeHeap);
 	heap_handle data = heap_data_packed_get(freeHeap);
 	heap_handle lowdata = heap_data_packed_get(index);
 	// Detach freeBlock from freeList and add to idleList.
@@ -674,6 +671,12 @@ heap_address heap_segment_bram(
 	s->idleList = 0;
 	s->heapList = 0;
 
+	s->heapCount = 0;
+	s->heapSize = 0;
+	s->freeCount = 0;
+	s->freeSize = 0;
+	s->idleCount = 0;
+
 	return s->HeapCeil;
 }
 
@@ -701,9 +704,15 @@ heap_address heap_segment_vram_ceil(
 	s->HeaderPosition = s->HeaderFloor; // CX16 BANKED RAM HANDLE
 	s->HeapPosition = s->HeapCeil; // VERA VRAM HANDLE
 
+	s->heapList = 0;
     s->freeList = 0;
 	s->idleList = 0;
-	s->heapList = 0;
+
+	s->heapCount = 0;
+	s->heapSize = 0;
+	s->freeCount = 0;
+	s->freeSize = 0;
+	s->idleCount = 0;
 
 	return s->HeapFloor;
 }
@@ -731,9 +740,15 @@ heap_address heap_segment_vram_floor(
 	s->HeaderPosition = s->HeaderFloor; // CX16 BANKED RAM HANDLE
 	s->HeapPosition = s->HeapCeil; // VERA VRAM HANDLE
 
+	s->heapList = 0;
     s->freeList = 0;
 	s->idleList = 0;
-	s->heapList = 0;
+
+	s->heapCount = 0;
+	s->heapSize = 0;
+	s->freeCount = 0;
+	s->freeSize = 0;
+	s->idleCount = 0;
 
 	return s->HeapCeil;
 }
@@ -741,27 +756,27 @@ heap_address heap_segment_vram_floor(
 /**
  * Allocates a header of memory of (at least) `size` bytes.
  */
-heap_handle heap_alloc(heap_segment Segment, heap_size Size) {
+heap_handle heap_alloc(heap_segment Segment, heap_size sizeRequired) {
 
 	heap_bank bank_old = cx16_bram_bank_get();
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
 	// Adjust given size to 8 bytes boundary (shift right with 3 bits).
-	Size = heap_alloc_size_get(Size);
+	sizeRequired = heap_alloc_size_get(sizeRequired);
 
 	// Traverse the blocks list, searching for a header of
 	// the appropriate size.
 
 	{
-		heap_handle header = heap_header_find(s, Size);
+		heap_handle header = heap_header_find(s, sizeRequired);
 		if (header) {
 			return (heap_handle)header;
 		}
 	}
 
 	// No header found, request to map more memory.
-	heap_handle header = heap_header_add(s, Size);
+	heap_handle header = heap_header_add(s, sizeRequired);
 	
 
 	cx16_bram_bank_set(bank_old);
@@ -842,14 +857,14 @@ void heap_dump_bram(heap_segment Segment) {
 unsigned long heap_free_size(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 	heap_size freeSize = s->freeSize;
-	return (dword)freeSize << 3;
+	return (dword)freeSize;
 }
 
 unsigned long heap_alloc_size(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 	heap_size freeSize = s->freeSize;
 	heap_size heapSize = s->heapSize;
-	return ((dword)heapSize << 3) - ((dword)freeSize << 3);
+	return (dword)(heapSize-freeSize);
 }
 
 unsigned int heap_free_count(heap_segment Segment) {

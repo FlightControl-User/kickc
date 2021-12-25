@@ -1436,3 +1436,54 @@ sta {c1}
 lda {c1}+1
 sbc {m1}+1
 sta {c1}+1
+//FRAGMENT vbsm1=vbsm2_minus_vbsm3
+lda {m2}
+sec
+sbc {m3}
+sta {m1}
+//FRAGMENT pduz1=pduc1
+lda #<{c1}
+sta {z1}
+lda #>{c1}
+sta {z1}+1
+//FRAGMENT vdum1=pduz2_derefidx_vbum3
+ldy {m3}
+lda ({z2}),y
+sta {m1}
+iny
+lda ({z2}),y
+sta {m1}+1
+iny
+lda ({z2}),y
+sta {m1}+2
+iny
+lda ({z2}),y
+sta {m1}+3
+//FRAGMENT vbsm1=vbsm2_minus_vbsm1
+lda {m2}
+sec
+sbc {m1}
+sta {m1}
+//FRAGMENT pwuz1_derefidx_vbuc1=vwuc2
+ldy #{c1}
+lda #<{c2}
+sta ({z1}),y
+iny
+lda #>{c2}
+sta ({z1}),y
+//FRAGMENT vwum1=pwuz2_derefidx_vbum3
+ldy {m3}
+lda ({z2}),y
+sta {m1}
+iny
+lda ({z2}),y
+sta {m1}+1
+//FRAGMENT vbum1_le_vbuc1_then_la1
+lda #{c1}
+cmp {m1}
+bcs {la1}
+//FRAGMENT vbum1=vbum1_plus_vbuc1
+lda #{c1}
+clc
+adc {m1}
+sta {m1}

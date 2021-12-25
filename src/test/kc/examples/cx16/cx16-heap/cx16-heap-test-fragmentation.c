@@ -56,7 +56,7 @@ void main() {
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 
-	unsigned int c = 512;
+	unsigned int c = 32;
 	heap_handle heap_handles[2048] = {0};
 
 	gotoxy(0,22);
@@ -86,12 +86,11 @@ void main() {
 			plot_handle(dataHeap, sizeHeap / 8, 1);
 			plot_handle(indexHeap, 1, 1);
 			heap_handles[i] = indexHeap;
-			// gotoxy(0,24);
-			// printf("alloc = %x  ", indexHeap);
 		}
 		gotoxy(0,24);
 		printf("allocated: %8u  free: %8u\n", heap_alloc_size(s1), heap_free_size(s1));
 		printf("allocated: %8u  free: %8u\n", heap_alloc_count(s1), heap_free_count(s1));
+		while(!getin());
 	}
 
 	gotoxy(0,23);
