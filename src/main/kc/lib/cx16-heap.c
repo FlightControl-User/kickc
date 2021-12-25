@@ -461,6 +461,7 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
 
 	heap_size sizeFree = sizeHeap - size;
 	heap_free_insert(s, freeIndex, freeHeap, sizeFree);
+	heap_size_packed_set(freeHeap, sizeFree);
 
 	return heapIndex;
 }

@@ -74,7 +74,13 @@ void main() {
 	key();
 	
 	heapfree(s1, 1); // Coalesce low
+	heap_dump(s1);
+	key();
+
 	heapfree(s1, 7); // Coalesce high
+	heap_dump(s1);
+	key();
+
 	heapfree(s1, 3); // Coalesce low and high
 	heap_dump(s1);
 	key();

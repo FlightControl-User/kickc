@@ -600,14 +600,6 @@ sta {m1}
 iny
 lda ({z2}),y
 sta {m1}+1
-//FRAGMENT _deref_pwuc1=_deref_pwuc1_minus_vwum1
-sec
-lda {c1}
-sbc {m1}
-sta {c1}
-lda {c1}+1
-sbc {m1}+1
-sta {c1}+1
 //FRAGMENT _deref_pwuc1=_deref_pwuc1_plus_vwum1
 clc
 lda {c1}
@@ -615,6 +607,14 @@ adc {m1}
 sta {c1}
 lda {c1}+1
 adc {m1}+1
+sta {c1}+1
+//FRAGMENT _deref_pwuc1=_deref_pwuc1_minus_vwum1
+sec
+lda {c1}
+sbc {m1}
+sta {c1}
+lda {c1}+1
+sbc {m1}+1
 sta {c1}+1
 //FRAGMENT pbuz1=pbuz2
 lda {z2}
@@ -1247,6 +1247,13 @@ sta {m1}
 lda {m1}+1
 eor {m2}+1
 sta {m1}+1
+//FRAGMENT vwum1=vwum1_band_vwuc1
+lda {m1}
+and #<{c1}
+sta {m1}
+lda {m1}+1
+and #>{c1}
+sta {m1}+1
 //FRAGMENT vwum1=vwum1_bor_vwum2
 lda {m1}
 ora {m2}
@@ -1308,13 +1315,6 @@ lda {m1}
 clc
 adc {m2}
 sta {m1}
-//FRAGMENT vwum1=vwum1_band_vwuc1
-lda {m1}
-and #<{c1}
-sta {m1}
-lda {m1}+1
-and #>{c1}
-sta {m1}+1
 //FRAGMENT vwum1=vwum2_bor_vwum1
 lda {m1}
 ora {m2}
@@ -1399,4 +1399,21 @@ asl
 asl
 asl
 asl
+sta {m1}
+//FRAGMENT vwum1=pwuz2_derefidx_vbum3
+ldy {m3}
+lda ({z2}),y
+sta {m1}
+iny
+lda ({z2}),y
+sta {m1}+1
+//FRAGMENT vbsm1=vbsm2_minus_vbsm3
+lda {m2}
+sec
+sbc {m3}
+sta {m1}
+//FRAGMENT vbsm1=vbsm2_minus_vbsm1
+lda {m2}
+sec
+sbc {m1}
 sta {m1}
