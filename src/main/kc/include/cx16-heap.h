@@ -1,13 +1,29 @@
-typedef unsigned int heap_address;            // Represents an address.
-typedef unsigned int heap_handle;             // Generic handle for heap references.
-typedef unsigned int heap_size_packed;        // The size packed in a word, shifted 3 bits to the right.
-typedef unsigned int heap_size;               // The size in real buytes, max word size.
-typedef unsigned long heap_memory;             // The size in real buytes, max dword size.
-typedef unsigned int heap_index_info;
-typedef byte heap_bank;
-typedef unsigned char* heap_ptr;
-typedef unsigned int heap_offset;
-typedef unsigned int heap_word;
+/**
+ * @file cx16-heap.h
+ * @author Sven VAn de Velde (sven.van.de.velde@outlook.com)
+ * @brief Commander x16 memory manager.
+ * @version 0.1
+ * @date 2021-12-26
+ * 
+ * @copyright Copyright (c) 2021
+ * 
+ */
+
+typedef unsigned int    heap_packed; 		///< Packed pointer to a banked location in various rams.
+typedef unsigned int    heap_bram_packed; 	///< Packed pointer to a location in banked ram between A000 and C000.
+typedef unsigned int    heap_vram_packed; 	///< Packed pointer to a location in banked vera ram.
+typedef unsigned char   heap_bank; 			///< A bank representation for banked ram or banked vera ram.
+
+typedef unsigned int 	heap_address;       ///< Represents an address.
+typedef unsigned int 	heap_handle;        ///< Generic handle for heap references.
+typedef unsigned int 	heap_size_packed;   ///< The size packed in a word, shifted 3 bits to the right.
+typedef unsigned int 	heap_size;          ///< The size in real buytes, max word size.
+typedef unsigned long 	heap_memory;        ///< The size in real buytes, max dword size.
+typedef unsigned int 	heap_count;         ///< Counters.
+typedef unsigned int 	heap_index_info;
+typedef unsigned char* 	heap_ptr;
+typedef unsigned int 	heap_offset;
+typedef unsigned int 	heap_word;
 
 const unsigned int heap_type_bram = 0x0000;
 const unsigned int heap_type_vram = 0x8000;
@@ -72,6 +88,14 @@ struct HEAP_INDEX {
 
 typedef struct HEAP_INDEX heap_index;
 typedef struct HEAP_INDEX* heap_index_ptr;
+
+inline heap_bram_packed  heap_bram_pack(cx16_bank bank, cx16_ptr ptr);
+inline heap_vram_packed  heap_vram_pack(cx16_bank bank, cx16_offset offset);
+inline heap_bank         heap_bram_unpack_bank(cx16_bram_packed bram_packed);
+inline heap_ptr          heap_bram_unpack_ptr(cx16_bram_packed bram_packed);
+inline heap_bank         heap_vram_unpack_bank(cx16_vram_packed vram_packed);
+inline heap_offset       heap_vram_unpack_offset(cx16_vram_packed vram_packed);
+
 
 heap_address heap_segment_bram(
 	heap_segment Segment, 

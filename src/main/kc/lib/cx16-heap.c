@@ -1,3 +1,14 @@
+/**
+ * @file cx16-heap.c
+ * @author Sven Van de Velde (sven.van.de.velde@outlook.com)
+ * @brief Commander x16 memory manager.
+ * @version 0.1
+ * @date 2021-12-26
+ * 
+ * @copyright Copyright (c) 2021
+ * 
+ */
+
 #include <stdio.h>
 #include <string.h>
 #include <cx16.h>
@@ -5,6 +16,14 @@
 #include <cx16-veralib.h>
 
 struct HEAP_SEGMENT heap_segments[16];
+
+inline heap_bram_packed  cx16_bram_pack(cx16_bank bank, cx16_ptr ptr);
+inline cx16_vram_packed  cx16_vram_pack(cx16_bank bank, cx16_offset offset);
+inline cx16_bank         cx16_bram_unpack_bank(cx16_bram_packed bram_packed);
+inline cx16_ptr          cx16_bram_unpack_ptr(cx16_bram_packed bram_packed);
+inline cx16_bank         cx16_vram_unpack_bank(cx16_vram_packed vram_packed);
+inline cx16_offset       cx16_vram_unpack_offset(cx16_vram_packed vram_packed);
+
 
 /**
  * Get vram floor unsigned long defined for a segment.
@@ -15,6 +34,96 @@ struct HEAP_SEGMENT heap_segments[16];
 	heap_offset offset = cx16_vram_unpack_offset(Segment->HeapFloor);
 	ulong = ulong + (word)offset;
 	return ulong;
+}
+
+/**
+ * @brief Create a packed banked ram pointer from an 8 bit bank and 16 bit pointer, which is compressed in a 2 byte word.  
+ * The returned address is aligned to 8 bytes in bram, and holds the pointer in 64 banks.  
+ * So remember the loss of precision:  
+ *   - The 8 bit bank is compressed to 6 bits. The 2 upper bits of the bank are discarded.
+ *   - The 13 bit pointer between 0xA000 and 0xBFFF is compressed to a 10 bit pointer!
+ * 
+ * @param bank The 8 bit bank.
+ * @param ptr The 16 bit pointer in banked ram between 0xA000 and 0xBFFF.
+ * @return heap_bram_packed 
+ */
+inline heap_bram_packed heap_bram_pack(heap_bank bank, heap_ptr ptr) {
+    return cx16_bram_pack(bank, ptr);
+}
+
+/**
+ * @brief Return from a packed banked ram pointer the embedded bank in an 8-bit byte.
+ * 
+ * @param bram_packed The packed banked ram pointer.
+ * @return heap_bank The 8 bit bank.
+ */
+inline heap_bank heap_bram_unpack_bank(heap_bram_packed bram_packed) {
+    return (heap_bank)cx16_bram_unpack_bank(bram_packed);
+}
+
+/**
+ * @brief Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory space! (due to the loss of precision).
+ * 
+ * @param bram_packed The packed banked ram pointer.
+ * @return heap_ptr The 16 bit pointer, pointing to a location in banked ram between 0xA000 and 0xBFFF.
+ */
+inline heap_ptr heap_bram_unpack_ptr(heap_bram_packed bram_packed) {
+    return (heap_ptr)cx16_bram_unpack_ptr(bram_packed);
+}
+
+/**
+ * @brief Create a packed vera ram pointer from an 8 bit bank and 16 bit offset, which is compressed in a 2 byte word.  
+ * The returned address is aligned to 2 bytes in vram in 2 banks.  
+ * So remember the loss of precision:  
+ *   - The 1 bit bank is stored in bit 16 of the packed address.
+ *   - The 16 bit offset from 0x0000 till 0xFFFF is 1x shifted to the right to a 15 bit offset, aligning to 2 bytes in vram.
+ * 
+ * @param bank The 1 bit bank in vram. 
+ * @param offset The 16 bit offset in vram.
+ * @return heap_vram_packed The packed vera ram address.
+ */
+inline heap_vram_packed heap_vram_pack(heap_bank bank, heap_offset offset) {
+    return (heap_vram_packed)cx16_vram_pack(bank, offset);
+}
+
+/**
+ * @brief Return from a packed vera ram address the embedded bank in an 8-bit byte.
+ * 
+ * @param vram_packed The packed vera ram address.
+ * @return heap_bank The 8 bit bank.
+ */
+inline heap_bank heap_vram_unpack_bank(heap_vram_packed vram_packed) {
+    return (heap_bank)cx16_vram_unpack_bank(vram_packed);
+}
+
+/**
+ * @brief Return from a packed vera ram address the 16 bit offset, but is now aligned to 2 bytes in vera ram! (due to the loss of precision).
+ * 
+ * @param bram_packed The packed vera ram address.
+ * @return heap_offset The 16 bit offset, pointing to a location in vera ram between 0x0000 and 0xFFFF in a bank.
+ */
+inline heap_offset  heap_vram_unpack_offset(heap_vram_packed vram_packed) {
+    return (heap_offset)cx16_vram_unpack_offset(vram_packed);
+}
+
+/**
+ * @brief 
+ * 
+ * @param size 
+ * @return heap_size_packed 
+ */
+inline heap_size_packed heap_size_pack(heap_memory size) {
+    return (heap_size_packed)cx16_size_pack(size);
+}
+
+/**
+ * @brief 
+ * 
+ * @param size_packed 
+ * @return heap_size 
+ */
+inline heap_size heap_size_unpack(heap_size_packed size_packed) {
+    return (heap_size)cx16_size_unpack(size_packed);
 }
 
 /**
@@ -191,10 +300,6 @@ heap_handle heap_index_find(heap_handle list, heap_handle index) {
 	return 0;
 }
 
-//TODO: make one insert method, probably insert at is the best way ...
-
-
-
 /**
 * Insert index in list at sorted position.
 */
@@ -339,32 +444,6 @@ heap_handle heap_idle_remove(struct HEAP_SEGMENT* s, heap_handle Index) {
 
 
 
-// BFFF - BC00 : ........................................
-// BC00 - 
-//
-
-void heap_print_bram(char prefix, heap_handle list) {
-
-	if (!list) return;
-	heap_handle header = list;
-	heap_handle end = list;
-
-	do {
-		heap_ptr ptr = heap_data_ptr(header);
-		heap_size_packed size = heap_size_get(header);
-		size = size / 8;
-		word wptr = (word)ptr;
-		wptr = wptr - 0xA000;
-		wptr = wptr / 8;
-		for(heap_size_packed p = 0; p<size; p++) {
-			byte y = (byte)((wptr+p) / 64);
-			byte x = (byte)((wptr+p) % 64);
-			gotoxy(63-x,15-y);
-			printf("%c", prefix);
-		}
-		header = heap_get(header)->next;
-	} while (header != end);
-}
 
 /**
  * Returns total allocation size, aligned to 8 bytes;
@@ -616,7 +695,7 @@ heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_size_packed size) {
  */
 heap_address heap_segment_bram(
 	heap_segment Segment, 
-	cx16_vram_packed HeapFloorBram,
+	heap_vram_packed HeapFloorBram,
 	heap_size_packed HeapSizeBram
 	) {
 
@@ -654,9 +733,9 @@ heap_address heap_segment_bram(
  */
 heap_address heap_segment_vram_ceil(
 	heap_segment Segment, 
-	cx16_vram_packed HeapCeilVram,
+	heap_vram_packed HeapCeilVram,
 	heap_size_packed HeapSizeVram,
-	cx16_bram_packed HeaderFloorBram,
+	heap_bram_packed HeaderFloorBram,
 	heap_size_packed HeaderSizeBram
 	) {
 
@@ -690,9 +769,9 @@ heap_address heap_segment_vram_ceil(
  */
 heap_address heap_segment_vram_floor(
 	heap_segment Segment, 
-	cx16_vram_packed HeapFloorVram,
+	heap_vram_packed HeapFloorVram,
 	heap_size_packed HeapSizeVram,
-	cx16_bram_packed HeaderFloorBram,
+	heap_bram_packed HeaderFloorBram,
 	heap_size_packed HeaderSizeBram
 	) {
 
@@ -721,8 +800,15 @@ heap_address heap_segment_vram_floor(
 	return s->HeapCeil;
 }
 
+
 /**
- * Allocates a header of memory of (at least) `size` bytes.
+ * @brief Allocated a specified size of memory on the heap of the segment.
+ * 
+ * @param segment 
+ * @param size Specifies the size of memory to be allocated.
+ * Note that the size is aligned to an 8 byte boundary by the memory manager.
+ * When the size of the memory block is enquired, an 8 byte aligned value will be returned.
+ * @return heap_handle The handle referring to the free record in the index.
  */
 heap_handle heap_alloc(heap_segment segment, heap_size size) {
 	struct HEAP_SEGMENT* s = &heap_segments[segment];
@@ -743,7 +829,7 @@ heap_handle heap_alloc(heap_segment segment, heap_size size) {
 		}
 	}
 
-	// No header found, request to map more memory.
+	// No free heap found, request to map more memory.
 	heap_handle heapIndex = heap_header_add(s, sizePacked);
 	s->heapSize += sizePacked;
 
@@ -753,7 +839,11 @@ heap_handle heap_alloc(heap_segment segment, heap_size size) {
 }
 
 /**
- * Frees the previously allocated header.
+ * @brief Free a memory block from the heap using the handle of allocated memory of the segment.
+ * 
+ * @param segment 
+ * @param handle The handle referring to the heap memory block.
+ * @return heap_handle 
  */
 heap_handle heap_free(heap_segment segment, heap_handle handle) {
 	struct HEAP_SEGMENT* s = &heap_segments[segment];
@@ -788,6 +878,36 @@ heap_handle heap_free(heap_segment segment, heap_handle handle) {
 	return freeIndex;
 }
 
+void heap_print_bram(char prefix, heap_handle list) {
+
+	if (!list) return;
+	heap_handle header = list;
+	heap_handle end = list;
+
+	do {
+		heap_ptr ptr = heap_data_ptr(header);
+		heap_size_packed size = heap_size_get(header);
+		size = size / 8;
+		word wptr = (word)ptr;
+		wptr = wptr - 0xA000;
+		wptr = wptr / 8;
+		for(heap_size_packed p = 0; p<size; p++) {
+			byte y = (byte)((wptr+p) / 64);
+			byte x = (byte)((wptr+p) % 64);
+			gotoxy(63-x,15-y);
+			printf("%c", prefix);
+		}
+		header = heap_get(header)->next;
+	} while (header != end);
+}
+
+
+/**
+ * @brief Print an index list.
+ * 
+ * @param prefix The chain code.
+ * @param list The index list with packed next and prev pointers.
+ */
 void heap_dump_index_print(char prefix, heap_handle list) {
 
 	if (!list) return;
@@ -802,15 +922,25 @@ void heap_dump_index_print(char prefix, heap_handle list) {
 	} while (anchor_index != end_index);
 }
 
-void heap_dump_stats(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Print the heap memory manager statistics of the segment.
+ * 
+ * @param segment 
+ */
+void heap_dump_stats(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
-	printf("size  alloc:%7u free:%7u\n", heap_alloc_size(Segment), heap_free_size(Segment));
-	printf("count alloc:%4u free:%4u idle:%4u\n", heap_alloc_count(Segment), heap_free_count(Segment), heap_idle_count(Segment));
+	printf("size  alloc:%7u free:%7u\n", heap_alloc_size(segment), heap_free_size(segment));
+	printf("count alloc:%4u free:%4u idle:%4u\n", heap_alloc_count(segment), heap_free_count(segment), heap_idle_count(segment));
 }
 
-void heap_dump_index(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Ddump the index of the segment.
+ * 
+ * @param segment 
+ */
+void heap_dump_index(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
 	printf("list  heap:%05x free:%05x idle:%05x\n", s->heapList, s->freeList, s->idleList);
 	heap_dump_index_print('i', s->idleList);
@@ -818,37 +948,72 @@ void heap_dump_index(heap_segment Segment) {
 	heap_dump_index_print('h', s->heapList);
 }
 
-void heap_dump(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Print the heap memory manager statistics and dump the index of the segment.
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ */
+void heap_dump(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
-	heap_dump_stats(Segment);
-	heap_dump_index(Segment);
+	heap_dump_stats(segment);
+	heap_dump_index(segment);
 }
 
-heap_memory heap_free_size(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Return the size of allocated heap records of the segment.
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @return heap_memory
+ */
+heap_memory heap_free_size(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	heap_size_packed freeSize = s->freeSize;
 	return (heap_memory)freeSize<<3;
 }
 
-heap_memory heap_alloc_size(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Return the size of allocated heap records of the segment.
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @return heap_memory 
+ */
+heap_memory heap_alloc_size(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	heap_size_packed freeSize = s->freeSize;
 	heap_size_packed heapSize = s->heapSize;
 	return (heap_memory)(heapSize-freeSize)<<3;
 }
 
-unsigned int heap_alloc_count(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Return the amount of heap records in the index of the segment.
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @return heap_count 
+ */
+heap_count heap_alloc_count(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	return s->heapCount - s->freeCount;
 }
 
-unsigned int heap_free_count(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Return the amount of free records in the index of the segment.
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @return heap_count 
+ */
+heap_count heap_free_count(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	return s->freeCount;
 }
 
-unsigned int heap_idle_count(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+/**
+ * @brief Return the amount of idle records in the index of the segment.
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @return heap_count 
+ */
+heap_count heap_idle_count(heap_segment segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	return s->idleCount;
 }
