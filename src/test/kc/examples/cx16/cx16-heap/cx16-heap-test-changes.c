@@ -145,7 +145,7 @@ void main() {
 	while(!getin());
 
 	for(int i=0; i<c; i++) {
-		heap_size size = rand() >> 8;
+		heap_size_packed size = rand() >> 8;
 		heap_handles[i] = heap_alloc(s1, size);
 	}
 

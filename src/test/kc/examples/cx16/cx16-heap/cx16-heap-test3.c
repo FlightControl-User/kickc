@@ -8,7 +8,7 @@
 
 unsigned int c = 8;
 heap_handle heap_handles[256] = {0};
-heap_size heap_sizes[256] = {8, 16, 8, 8, 8, 8, 16, 8};
+heap_size_packed heap_sizes[256] = {8, 16, 8, 8, 8, 8, 16, 8};
 
 void key() {
 	printf("print any key ...\n");
@@ -24,7 +24,7 @@ void handles() {
 }
 
 heap_handle heapalloc(heap_segment s1, word i) {
-	heap_size size = heap_sizes[i];
+	heap_size_packed size = heap_sizes[i];
 	heap_handle h = heap_alloc(s1, size);
 	printf("\nAllocate %u:%04x - ", i, h);
 	heap_handles[i] = h;

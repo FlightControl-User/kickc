@@ -1,6 +1,7 @@
-typedef unsigned int heap_address;
-typedef unsigned int heap_handle;
-typedef unsigned int heap_size;
+typedef unsigned int heap_address;            // Represents an address.
+typedef unsigned int heap_handle;             // Generic handle for heap references.
+typedef unsigned int heap_size_packed;        // The size packed in a word, shifted 3 bits to the right.
+typedef unsigned int heap_size;               // The size in real buytes, max word size.
 typedef unsigned int heap_index_info;
 typedef byte heap_bank;
 typedef unsigned char* heap_ptr;
@@ -63,7 +64,7 @@ typedef unsigned char heap_segment;
  */
 struct HEAP_INDEX {
 	heap_handle data;
-	heap_size size;
+	heap_size_packed size;
 	heap_handle next;
 	heap_handle prev;
 };
@@ -74,34 +75,34 @@ typedef struct HEAP_INDEX* heap_index_ptr;
 heap_address heap_segment_bram(
 	heap_segment Segment, 
 	cx16_vram_packed HeapFloorBram,
-	cx16_size_packed HeapSizeBram
+	heap_size_packed HeapSizeBram
 	);
 
 heap_address heap_segment_vram_floor(
 	heap_segment Segment, 
 	cx16_vram_packed HeapFloorVram,
-	cx16_size_packed HeapSizeVram,
+	heap_size_packed HeapSizeVram,
 	cx16_bram_packed HeaderFloorBram,
-	cx16_size_packed HeaderSizeBram
+	heap_size_packed HeaderSizeBram
 	);
 
 heap_address heap_segment_vram_ceil(
 	heap_segment Segment, 
 	cx16_vram_packed HeapCeilVram,
-	cx16_size_packed HeapSizeVram,
+	heap_size_packed HeapSizeVram,
 	cx16_bram_packed HeaderFloorBram,
-	cx16_size_packed HeaderSizeBram
+	heap_size_packed HeaderSizeBram
 	);
 
-heap_handle heap_alloc(heap_segment Segment, heap_size Size);
-heap_handle heap_free(heap_segment Segment, heap_handle handle);
+heap_handle heap_alloc(heap_segment segment, heap_size size);
+heap_handle heap_free(heap_segment segment, heap_handle handle);
 
 heap_ptr heap_data_ptr(
 	heap_handle handle
 	);
 
 heap_handle heap_data_get(heap_handle indexHeap);
-heap_size heap_size_get(heap_handle indexHeap);
+heap_size_packed heap_size_get(heap_handle indexHeap);
 
 heap_bank heap_data_bank(
 	heap_handle handle
@@ -114,10 +115,11 @@ heap_handle heap_data_get(
 dword heap_segment_vram_floor_ulong(struct HEAP_SEGMENT* Segment);
 
 void heap_dump(heap_segment Segment);
-void heap_dump_bram(heap_segment Segment);
+void heap_dump_stats(heap_segment Segment);
+void heap_dump_index(heap_segment Segment);
 
-unsigned long heap_alloc_size(heap_segment Segment);
-unsigned long heap_free_size(heap_segment Segment);
+heap_size heap_alloc_size(heap_segment Segment);
+heap_size heap_free_size(heap_segment Segment);
 unsigned int heap_alloc_count(heap_segment Segment);
 unsigned int heap_free_count(heap_segment Segment);
 unsigned int heap_idle_count(heap_segment Segment);

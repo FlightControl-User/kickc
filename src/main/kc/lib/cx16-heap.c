@@ -142,7 +142,7 @@ heap_handle heap_prev_get(heap_handle handle) {
 /**
 * Set the packed size of a heap memory block.
 */
-inline void heap_size_packed_set(heap_handle heapIndex, heap_size size) {
+inline void heap_size_packed_set(heap_handle heapIndex, heap_size_packed size) {
 	heap_index_ptr index_ptr = heap_get(heapIndex);
 	heap_index_info header_info = index_ptr->size;
 	header_info &= ~heap_size_mask;
@@ -153,17 +153,17 @@ inline void heap_size_packed_set(heap_handle heapIndex, heap_size size) {
 /**
 * Get the packed size of a heap memory block.
 */
-inline heap_size heap_size_packed_get(heap_handle heapIndex) {
-	return (heap_size)(heap_get(heapIndex)->size) & heap_size_mask;
+inline heap_size_packed heap_size_packed_get(heap_handle heapIndex) {
+	return (heap_size_packed)(heap_get(heapIndex)->size) & heap_size_mask;
 }
 
 
 /**
 * Get the size of a heap memory block.
 */
-heap_size heap_size_get(heap_handle heapIndex) {
+heap_size_packed heap_size_get(heap_handle heapIndex) {
 	char oldbank = cx16_bram_bank_get();
-	heap_size size = heap_size_packed_get(heapIndex) << 3;
+	heap_size_packed size = heap_size_packed_get(heapIndex) << 3;
 	cx16_bram_bank_set(oldbank);
 	return size;
 }
@@ -292,14 +292,14 @@ heap_handle heap_list_remove(heap_handle *list, heap_handle index) {
 
 }
 
-heap_handle heap_heap_insert(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_size size) {
+heap_handle heap_heap_insert(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_size_packed size) {
 	heap_list_insert(&s->heapList, heapIndex);
 	heap_size_packed_set(heapIndex, size & heap_size_mask);
 	s->heapCount++;
 	return heapIndex;
 }
 
-heap_handle heap_heap_insert_at(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_handle at, heap_size size) {
+heap_handle heap_heap_insert_at(struct HEAP_SEGMENT* s, heap_handle heapIndex, heap_handle at, heap_size_packed size) {
 	heap_list_insert_at(&s->heapList, heapIndex, at);
 	heap_size_packed_set(heapIndex, size & heap_size_mask);
 	s->heapCount++;
@@ -311,7 +311,7 @@ heap_handle heap_heap_remove(struct HEAP_SEGMENT* s, heap_handle heapIndex) {
 	return heap_list_remove(&s->heapList, heapIndex);
 }
 
-heap_handle heap_free_insert(struct HEAP_SEGMENT* s, heap_handle freeIndex, heap_handle data, heap_size size) {
+heap_handle heap_free_insert(struct HEAP_SEGMENT* s, heap_handle freeIndex, heap_handle data, heap_size_packed size) {
 	heap_list_insert(&s->freeList, freeIndex);
 	heap_data_packed_set(freeIndex, data);
 	heap_size_packed_set(freeIndex, size);
@@ -338,24 +338,6 @@ heap_handle heap_idle_remove(struct HEAP_SEGMENT* s, heap_handle Index) {
 }
 
 
-void heap_print(char prefix, heap_handle list) {
-
-	if (!list) return;
-	heap_handle anchor_index = list;
-	heap_handle end_index = list;
-	do {
-		printf("%c:", prefix);
-		printf("%06x[%06x,%06u", anchor_index, heap_data_packed_get(anchor_index), heap_size_get(anchor_index) );
-		printf(",%06x,%06x", heap_get(anchor_index)->next, heap_get(anchor_index)->prev );
-		// if(heap_data_packed_get(anchor_index)) {
-		// 	printf(",\"%s\"", (char*)heap_data_ptr(anchor_index));
-		// } else {
-		// 	printf(",-");
-		// }
-		printf("]\n");
-		anchor_index = heap_get(anchor_index)->next;
-	} while (anchor_index != end_index);
-}
 
 // BFFF - BC00 : ........................................
 // BC00 - 
@@ -369,12 +351,12 @@ void heap_print_bram(char prefix, heap_handle list) {
 
 	do {
 		heap_ptr ptr = heap_data_ptr(header);
-		heap_size size = heap_size_get(header);
+		heap_size_packed size = heap_size_get(header);
 		size = size / 8;
 		word wptr = (word)ptr;
 		wptr = wptr - 0xA000;
 		wptr = wptr / 8;
-		for(heap_size p = 0; p<size; p++) {
+		for(heap_size_packed p = 0; p<size; p++) {
 			byte y = (byte)((wptr+p) / 64);
 			byte x = (byte)((wptr+p) % 64);
 			gotoxy(63-x,15-y);
@@ -387,8 +369,8 @@ void heap_print_bram(char prefix, heap_handle list) {
 /**
  * Returns total allocation size, aligned to 8 bytes;
  */
-inline heap_size heap_alloc_size_get(heap_size size) {
-	return ((size - 1) >> 3) + 1;
+inline heap_size_packed heap_alloc_size_get(heap_size size) {
+	return (heap_size_packed)((size - 1) >> 3) + 1;
 }
 
 
@@ -419,7 +401,7 @@ heap_handle heap_index_add(struct HEAP_SEGMENT* s) {
 }
 
 
-heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_size size) {
+heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_size_packed size) {
 
 
 	// Add a new index.
@@ -445,7 +427,7 @@ heap_handle heap_header_add(struct HEAP_SEGMENT* s, heap_size size) {
 /**
  * Splits the header on two, returns the pointer to the smaller sub-header.
  */
-heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_size size) {
+heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_size_packed size) {
 
 	heap_handle heapIndex = heap_index_add(s);
 	heap_handle freeIndex = heap_index_add(s);
@@ -453,13 +435,13 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
 	// printf("Split: freeHeap = %x\n", freeHeap);
 	// Add the freeBlock to the freeList
 	heap_handle dataIndex = heap_data_packed_get(freeHeap);
-	heap_size sizeHeap = heap_size_packed_get(freeHeap);
+	heap_size_packed sizeHeap = heap_size_packed_get(freeHeap);
 	heap_data_packed_set(heapIndex, dataIndex);
 	heap_heap_insert_at(s, heapIndex, heap_get(freeHeap)->next, size);
 
 	heap_data_packed_set(freeHeap, dataIndex + size);
 
-	heap_size sizeFree = sizeHeap - size;
+	heap_size_packed sizeFree = sizeHeap - size;
 	heap_free_insert(s, freeIndex, freeHeap, sizeFree);
 	heap_size_packed_set(freeHeap, sizeFree);
 
@@ -470,15 +452,15 @@ heap_handle heap_header_split(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap
  * Whether the free memory block can be split. 
  * A spllit can occur when the free memory block is larger than the required size to be allocated.
  */
-heap_size heap_header_can_split(heap_handle freeHeap, heap_size sizeRequired) {
-	heap_size sizeFree = heap_size_packed_get(freeHeap);
+heap_size_packed heap_header_can_split(heap_handle freeHeap, heap_size_packed sizeRequired) {
+	heap_size_packed sizeFree = heap_size_packed_get(freeHeap);
 	return sizeFree - sizeRequired;
 }
 
 /**
  * Allocates a header from the list, splitting if needed.
  */
-heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_size sizeRequired) {
+heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeHeap, heap_size_packed sizeRequired) {
 
 
 	// Split the larger header, reusing the free part.
@@ -497,7 +479,7 @@ heap_handle heap_header_list_allocate(struct HEAP_SEGMENT* s, heap_handle freeHe
 /**
  * First-fit algorithm.
  */
-heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_size sizeRequired) {
+heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_size_packed sizeRequired) {
 
 	if (!s->freeList) {
 		return 0;
@@ -509,7 +491,7 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_size sizeRequired
 	do {
 
 		// O(n) search.
-		heap_size freeSize = heap_size_packed_get(freeIndex);
+		heap_size_packed freeSize = heap_size_packed_get(freeIndex);
 		if (freeSize < sizeRequired) {
 			freeIndex = heap_get(freeIndex)->next;
 			continue;
@@ -529,10 +511,6 @@ heap_handle heap_header_find_free(struct HEAP_SEGMENT* s, heap_size sizeRequired
 	return 0;
 }
 
-
-
-
-
 /**
  * Coalesces two adjacent blocks to the left.
  * The free header remains free, and the header to the left becomes unused.
@@ -541,7 +519,7 @@ heap_handle heap_coalesce_low(struct HEAP_SEGMENT* s, heap_handle freeIndex, hea
 
 	heap_handle freeHeap = heap_data_packed_get(freeIndex);
 
-	heap_size sizeFree = heap_size_packed_get(freeHeap);
+	heap_size_packed sizeFree = heap_size_packed_get(freeHeap);
 	heap_handle data = heap_data_packed_get(freeHeap);
 	heap_handle lowdata = heap_data_packed_get(index);
 	// Detach freeBlock from freeList and add to idleList.
@@ -628,7 +606,7 @@ heap_handle heap_can_coalesce_high(struct HEAP_SEGMENT* s, heap_handle index) {
 /**
  * Tries to find a header that fits.
  */
-heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_size size) {
+heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_size_packed size) {
 	return heap_header_find_free(s, size);
 }
 
@@ -639,7 +617,7 @@ heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_size size) {
 heap_address heap_segment_bram(
 	heap_segment Segment, 
 	cx16_vram_packed HeapFloorBram,
-	cx16_size_packed HeapSizeBram
+	heap_size_packed HeapSizeBram
 	) {
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
@@ -677,9 +655,9 @@ heap_address heap_segment_bram(
 heap_address heap_segment_vram_ceil(
 	heap_segment Segment, 
 	cx16_vram_packed HeapCeilVram,
-	cx16_size_packed HeapSizeVram,
+	heap_size_packed HeapSizeVram,
 	cx16_bram_packed HeaderFloorBram,
-	cx16_size_packed HeaderSizeBram
+	heap_size_packed HeaderSizeBram
 	) {
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
@@ -713,9 +691,9 @@ heap_address heap_segment_vram_ceil(
 heap_address heap_segment_vram_floor(
 	heap_segment Segment, 
 	cx16_vram_packed HeapFloorVram,
-	cx16_size_packed HeapSizeVram,
+	heap_size_packed HeapSizeVram,
 	cx16_bram_packed HeaderFloorBram,
-	cx16_size_packed HeaderSizeBram
+	heap_size_packed HeaderSizeBram
 	) {
 
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
@@ -746,115 +724,118 @@ heap_address heap_segment_vram_floor(
 /**
  * Allocates a header of memory of (at least) `size` bytes.
  */
-heap_handle heap_alloc(heap_segment Segment, heap_size sizeRequired) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+heap_handle heap_alloc(heap_segment segment, heap_size size) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
 	heap_bank bank_old = cx16_bram_bank_get();
 
 	// Adjust given size to 8 bytes boundary (shift right with 3 bits).
-	sizeRequired = heap_alloc_size_get(sizeRequired);
+	heap_size_packed sizePacked = heap_alloc_size_get(size);
 
 	// Traverse the blocks list, searching for a header of
 	// the appropriate size.
 
 	{
-		heap_handle header = heap_header_find(s, sizeRequired);
-		if (header) {
-			s->freeSize -= sizeRequired;
-			return (heap_handle)header;
+		heap_handle index = heap_header_find(s, sizePacked);
+		if (index) {
+			s->freeSize -= sizePacked;
+			return (heap_handle)index;
 		}
 	}
 
 	// No header found, request to map more memory.
-	heap_handle header = heap_header_add(s, sizeRequired);
-	s->heapSize += sizeRequired;
+	heap_handle heapIndex = heap_header_add(s, sizePacked);
+	s->heapSize += sizePacked;
 
 	cx16_bram_bank_set(bank_old);
 
-	return (heap_handle)header;
+	return (heap_handle)heapIndex;
 }
 
 /**
  * Frees the previously allocated header.
  */
-heap_handle heap_free(heap_segment Segment, heap_handle index) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+heap_handle heap_free(heap_segment segment, heap_handle handle) {
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
 	heap_bank bank_old = cx16_bram_bank_get();
-	heap_size freeSize = heap_size_packed_get(index);
+	heap_size_packed freeSize = heap_size_packed_get(handle);
 	s->freeSize += freeSize;
 
 	{
-		heap_handle freeIndex = heap_can_coalesce_low(s, index);
+		heap_handle freeIndex = heap_can_coalesce_low(s, handle);
 		// printf("Can coalesce %x low %x\n", freeIndex, index);
 		if (freeIndex) {
-			heap_coalesce_low(s, freeIndex, index);
-			// printf("debug after coalesce %x low %x\n", freeIndex, index);
-			// heap_print('I', s->idleList);
-			// heap_print('F', s->freeList);
-			// heap_print('H', s->heapList);
+			heap_coalesce_low(s, freeIndex, handle);
 		}
 	}
 
 
 	{
-		heap_handle freeIndex = heap_can_coalesce_high(s, index);
+		heap_handle freeIndex = heap_can_coalesce_high(s, handle);
 		if (freeIndex) {
-			heap_coalesce_high(s, index, freeIndex);
-			// printf("debug after coalesce %x high %x\n", index, freeIndex);
-			// heap_print('I', s->idleList);
-			// heap_print('F', s->freeList);
-			// heap_print('H', s->heapList);
+			heap_coalesce_high(s, handle, freeIndex);
 		}
 	}
 
-	heap_handle free_index = heap_index_add(s);
-	heap_free_insert(s, free_index, index, heap_size_packed_get(index));
+	heap_handle freeIndex = heap_index_add(s);
+	heap_free_insert(s, freeIndex, handle, heap_size_packed_get(handle));
 
-	*(char*)heap_data_ptr(heap_data_packed_get(index)) = 0;
-
-
-	//printf("debug after free\n");
-	//heap_print('I', idleList);
-	//heap_print('F', freeList);
-	//heap_print('H', heapList);
+	*(char*)heap_data_ptr(heap_data_packed_get(handle)) = 0;
 
 	cx16_bram_bank_set(bank_old);
 
-	return free_index;
+	return freeIndex;
 }
 
+void heap_dump_index_print(char prefix, heap_handle list) {
+
+	if (!list) return;
+	heap_handle anchor_index = list;
+	heap_handle end_index = list;
+	do {
+		printf("%c:", prefix);
+		printf("%05x[%05x,%06u", anchor_index, heap_data_packed_get(anchor_index), heap_size_get(anchor_index) );
+		printf(",%05x,%05x", heap_get(anchor_index)->next, heap_get(anchor_index)->prev );
+		printf("]\n");
+		anchor_index = heap_get(anchor_index)->next;
+	} while (anchor_index != end_index);
+}
+
+void heap_dump_stats(heap_segment Segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+
+	printf("size  alloc:%7u free:%7u\n", heap_alloc_size(Segment), heap_free_size(Segment));
+	printf("count alloc:%4u free:%4u idle:%4u\n", heap_alloc_count(Segment), heap_free_count(Segment), heap_idle_count(Segment));
+}
+
+void heap_dump_index(heap_segment Segment) {
+	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+
+	printf("list  heap:%05x free:%05x idle:%05x\n", s->heapList, s->freeList, s->idleList);
+	heap_dump_index_print('i', s->idleList);
+	heap_dump_index_print('f', s->freeList);
+	heap_dump_index_print('h', s->heapList);
+}
 
 void heap_dump(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 
-	printf("list:  heap:%x free:%x idle:%x\n", s->heapList, s->freeList, s->idleList);
-	printf("size:  alloc:%u free:%u\n", heap_alloc_size(Segment), heap_free_size(Segment));
-	printf("count: alloc:%u Free:%u idle:%u\n", heap_alloc_count(Segment), heap_free_count(Segment), heap_idle_count(Segment));
-	heap_print('i', s->idleList);
-	heap_print('f', s->freeList);
-	heap_print('h', s->heapList);
+	heap_dump_stats(Segment);
+	heap_dump_index(Segment);
 }
 
-void heap_dump_bram(heap_segment Segment) {
+heap_size heap_free_size(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
- 
-	heap_print_bram('.', s->idleList);
-	heap_print_bram('-', s->freeList);
-	heap_print_bram('+', s->heapList);
+	heap_size_packed freeSize = s->freeSize;
+	return (heap_size)freeSize<<3;
 }
 
-unsigned long heap_free_size(heap_segment Segment) {
+heap_size heap_alloc_size(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
-	heap_size freeSize = s->freeSize;
-	return (dword)freeSize<<3;
-}
-
-unsigned long heap_alloc_size(heap_segment Segment) {
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
-	heap_size freeSize = s->freeSize;
-	heap_size heapSize = s->heapSize;
-	return (dword)(heapSize-freeSize)<<3;
+	heap_size_packed freeSize = s->freeSize;
+	heap_size_packed heapSize = s->heapSize;
+	return (heap_size)(heapSize-freeSize)<<3;
 }
 
 unsigned int heap_alloc_count(heap_segment Segment) {
@@ -869,5 +850,5 @@ unsigned int heap_free_count(heap_segment Segment) {
 
 unsigned int heap_idle_count(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
-	return s->heapCount - s->freeCount;
+	return s->idleCount;
 }

@@ -31,7 +31,7 @@ void main() {
 			heap_free(s1, indexHeap);
 			heap_handles[i] = 0;
 		} else {
-			heap_size size = modr16u(rand(),126,0)+1;
+			heap_size_packed size = modr16u(rand(),126,0)+1;
 			heap_handle h = heap_alloc(s1, size);
 			printf("\nAllocate %x - ", h);
 			*(word*)heap_data_ptr(h) = i;

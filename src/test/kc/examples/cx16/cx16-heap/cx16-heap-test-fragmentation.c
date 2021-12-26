@@ -67,7 +67,7 @@ void main() {
 		if(indexHeap) {
 			heap_handles[i] = 0;
 			heap_handle indexFree = heap_free(s1, indexHeap);
-			heap_size sizeHeap = heap_size_get(indexHeap);
+			heap_size_packed sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
 			plot_handle(dataHeap, sizeHeap / 8, 2);
 			plot_handle(indexHeap, 1, 2);
@@ -76,16 +76,16 @@ void main() {
 			// printf("free = %x   ", indexFree);
 		} else {
 			// heap_size size = 63;
-			heap_size size = modr16u(rand(), 0x3FFF,0)+1;
+			heap_size_packed size = modr16u(rand(), 0x3FFF,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
-			heap_size sizeHeap = heap_size_get(indexHeap);
+			heap_size_packed sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
 			plot_handle(dataHeap, sizeHeap / 8, 1);
 			plot_handle(indexHeap, 1, 1);
 			heap_handles[i] = indexHeap;
 		}
 		gotoxy(0,18);
-		heap_dump(s1);
+		heap_dump_stats(s1);
 		while(!getin());
 	}
 
@@ -99,7 +99,7 @@ void main() {
 		if(indexHeap) {
 			heap_handle indexFree = heap_free(s1, heap_handles[i]);
 			heap_handle indexHeap = heap_handles[i];
-			heap_size sizeHeap = heap_size_get(indexHeap);
+			heap_size_packed sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
 			plot_handle(dataHeap, sizeHeap / 8, 2);
 			plot_handle(indexHeap, 1, 2);
