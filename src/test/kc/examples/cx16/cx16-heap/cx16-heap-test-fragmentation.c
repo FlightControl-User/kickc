@@ -56,12 +56,9 @@ void main() {
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 
-	unsigned int c = 32;
+	unsigned int c = 3;
 	heap_handle heap_handles[2048] = {0};
 
-	gotoxy(0,22);
-	printf("allocate and free memory blocks in bram.\n");
-	printf("                     count                    free");
 	while(!getin()) {
 		unsigned int i = modr16u(rand(),c,0);
 		// gotoxy(0,23);
@@ -79,7 +76,7 @@ void main() {
 			// printf("free = %x   ", indexFree);
 		} else {
 			// heap_size size = 63;
-			heap_size size = modr16u(rand(), 4095,0)+1;
+			heap_size size = modr16u(rand(), 0x3FFF,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
 			heap_size sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
@@ -87,10 +84,9 @@ void main() {
 			plot_handle(indexHeap, 1, 1);
 			heap_handles[i] = indexHeap;
 		}
-		gotoxy(0,24);
-		printf("allocated: %8u  free: %8u\n", heap_alloc_size(s1), heap_free_size(s1));
-		printf("allocated: %8u  free: %8u\n", heap_alloc_count(s1), heap_free_count(s1));
-		// while(!getin());
+		gotoxy(0,18);
+		heap_dump(s1);
+		while(!getin());
 	}
 
 	gotoxy(0,23);

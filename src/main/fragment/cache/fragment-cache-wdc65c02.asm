@@ -1417,3 +1417,33 @@ lda {m2}
 sec
 sbc {m1}
 sta {m1}
+//FRAGMENT vdum1=vdum2_rol_3
+lda {m2}
+asl
+sta {m1}
+lda {m2}+1
+rol
+sta {m1}+1
+lda {m2}+2
+rol
+sta {m1}+2
+lda {m2}+3
+rol
+sta {m1}+3
+asl {m1}
+rol {m1}+1
+rol {m1}+2
+rol {m1}+3
+asl {m1}
+rol {m1}+1
+rol {m1}+2
+rol {m1}+3
+//FRAGMENT vdum1=vdum1_rol_3
+ldy #3
+!:
+asl {m1}
+rol {m1}+1
+rol {m1}+2
+rol {m1}+3
+dey
+bne !-

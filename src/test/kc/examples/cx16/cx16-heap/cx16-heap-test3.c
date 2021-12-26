@@ -93,6 +93,22 @@ void main() {
 	heap_dump(s1);
 	key();
 
+	heapfree(s1, 0); // Coalesce low and high
+	heap_dump(s1);
+	key();
+
+	heapfree(s1, 7); // Coalesce low and high
+	heap_dump(s1);
+	key();
+
+	heapfree(s1, 5); // Coalesce low and high
+	heap_dump(s1);
+	key();
+
+	heapfree(s1, 2); // Coalesce low and high
+	heap_dump(s1);
+	key();
+
 	printf("\nDone.\n");
 
 }
