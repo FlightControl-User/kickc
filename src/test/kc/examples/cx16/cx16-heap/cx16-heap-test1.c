@@ -22,7 +22,6 @@ void main() {
 		heap_handle h0 = heap_alloc(s1, 16);
 		strcpy((char*)heap_data_ptr(h0), "feel");
 
-
 		heap_handle h2 = heap_alloc(s1, 64);
 		strcpy((char*)heap_data_ptr(h2), "again");
 		heap_dump(s1);

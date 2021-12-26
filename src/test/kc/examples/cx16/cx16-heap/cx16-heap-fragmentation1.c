@@ -71,7 +71,7 @@ void main() {
 			plot_handle(indexHeap, 1, 2);
 			plot_handle(indexFree, 1, 2);
 		} else {
-			heap_size_packed size = modr16u(rand(), 0x7F,0)+1;
+			heap_size_packed size = modr16u(rand(), 0x1FF,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
 			heap_size_packed sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
@@ -81,7 +81,7 @@ void main() {
 		}
 		gotoxy(0,18);
 		heap_dump_stats(s1);
-		while(!getin());
+		// while(!getin());
 	}
 
 	gotoxy(0,23);
