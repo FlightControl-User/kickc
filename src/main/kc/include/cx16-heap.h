@@ -2,6 +2,7 @@ typedef unsigned int heap_address;            // Represents an address.
 typedef unsigned int heap_handle;             // Generic handle for heap references.
 typedef unsigned int heap_size_packed;        // The size packed in a word, shifted 3 bits to the right.
 typedef unsigned int heap_size;               // The size in real buytes, max word size.
+typedef unsigned long heap_memory;             // The size in real buytes, max dword size.
 typedef unsigned int heap_index_info;
 typedef byte heap_bank;
 typedef unsigned char* heap_ptr;
@@ -118,8 +119,8 @@ void heap_dump(heap_segment Segment);
 void heap_dump_stats(heap_segment Segment);
 void heap_dump_index(heap_segment Segment);
 
-heap_size heap_alloc_size(heap_segment Segment);
-heap_size heap_free_size(heap_segment Segment);
+heap_memory heap_alloc_size(heap_segment Segment);
+heap_memory heap_free_size(heap_segment Segment);
 unsigned int heap_alloc_count(heap_segment Segment);
 unsigned int heap_free_count(heap_segment Segment);
 unsigned int heap_idle_count(heap_segment Segment);

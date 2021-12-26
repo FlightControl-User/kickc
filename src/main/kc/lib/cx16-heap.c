@@ -825,17 +825,17 @@ void heap_dump(heap_segment Segment) {
 	heap_dump_index(Segment);
 }
 
-heap_size heap_free_size(heap_segment Segment) {
+heap_memory heap_free_size(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 	heap_size_packed freeSize = s->freeSize;
-	return (heap_size)freeSize<<3;
+	return (heap_memory)freeSize<<3;
 }
 
-heap_size heap_alloc_size(heap_segment Segment) {
+heap_memory heap_alloc_size(heap_segment Segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[Segment];
 	heap_size_packed freeSize = s->freeSize;
 	heap_size_packed heapSize = s->heapSize;
-	return (heap_size)(heapSize-freeSize)<<3;
+	return (heap_memory)(heapSize-freeSize)<<3;
 }
 
 unsigned int heap_alloc_count(heap_segment Segment) {
