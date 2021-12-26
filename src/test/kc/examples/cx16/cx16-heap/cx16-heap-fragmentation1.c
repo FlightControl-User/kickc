@@ -49,12 +49,11 @@ void main() {
 
 	byte s1 = 0; // Heap Segment 0, we have 16 of them ...
 
-	heap_address ha1 = heap_segment_bram(
+	heap_address ha1 = heap_segment_bram( 
 		s1,
-		cx16_bram_pack(1, (cx16_ptr)0xA000),
-		cx16_size_pack((dword)0x44000)
+		heap_bram_pack(1, (heap_ptr)0xA000),
+		heap_size_pack((heap_memory)0x44000)
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
-
 
 	unsigned int c = 1024;
 	heap_handle heap_handles[2048] = {0};
