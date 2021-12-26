@@ -56,13 +56,11 @@ void main() {
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 
-	unsigned int c = 3;
+	unsigned int c = 1024;
 	heap_handle heap_handles[2048] = {0};
 
 	while(!getin()) {
 		unsigned int i = modr16u(rand(),c,0);
-		// gotoxy(0,23);
-		// printf("i = %x", i);
 		heap_handle indexHeap = heap_handles[i];
 		if(indexHeap) {
 			heap_handles[i] = 0;
@@ -72,11 +70,8 @@ void main() {
 			plot_handle(dataHeap, sizeHeap / 8, 2);
 			plot_handle(indexHeap, 1, 2);
 			plot_handle(indexFree, 1, 2);
-			// gotoxy(0,24);
-			// printf("free = %x   ", indexFree);
 		} else {
-			// heap_size size = 63;
-			heap_size_packed size = modr16u(rand(), 0x3FFF,0)+1;
+			heap_size_packed size = modr16u(rand(), 0x7F,0)+1;
 			heap_handle indexHeap = heap_alloc(s1, size);
 			heap_size_packed sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);

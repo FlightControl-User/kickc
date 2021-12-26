@@ -1491,3 +1491,19 @@ asl
 asl
 asl
 sta {m1}
+//FRAGMENT vwum1=vwum2_minus_1
+lda {m2}
+sec
+sbc #1
+sta {m1}
+lda {m2}+1
+sbc #0
+sta {m1}+1
+//FRAGMENT vwum1=vwum1_minus_1
+lda {m1}
+sec
+sbc #1
+sta {m1}
+lda {m1}+1
+sbc #0
+sta {m1}+1
