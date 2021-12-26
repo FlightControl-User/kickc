@@ -59,9 +59,6 @@ void main() {
 			heap_handle indexHeap = heap_handles[i];
 			heap_size_packed sizeHeap = heap_size_get(indexHeap);
 			heap_handle dataHeap = heap_data_get(indexHeap);
-			plot_handle(dataHeap, sizeHeap / 8, 2);
-			plot_handle(indexHeap, 1, 2);
-			plot_handle(indexFree, 1, 2);
 		}
 	}
 
