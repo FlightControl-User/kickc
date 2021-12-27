@@ -28,10 +28,10 @@ inline cx16_offset       cx16_vram_unpack_offset(cx16_vram_packed vram_packed);
 /**
  * Get vram floor unsigned long defined for a segment.
  */
- dword heap_segment_vram_floor_ulong(struct HEAP_SEGMENT* Segment) {
-	heap_bank bank = cx16_vram_unpack_bank(Segment->HeapFloor);
+ dword heap_segment_vram_floor_ulong(struct HEAP_SEGMENT* segment) {
+	heap_bank bank = cx16_vram_unpack_bank(segment->HeapFloor);
 	dword ulong = ((dword)bank)*0x10000;
-	heap_offset offset = cx16_vram_unpack_offset(Segment->HeapFloor);
+	heap_offset offset = cx16_vram_unpack_offset(segment->HeapFloor);
 	ulong = ulong + (word)offset;
 	return ulong;
 }
@@ -112,7 +112,7 @@ inline heap_offset  heap_vram_unpack_offset(heap_vram_packed vram_packed) {
  * @param size 
  * @return heap_size_packed 
  */
-inline heap_size_packed heap_size_pack(heap_memory size) {
+inline heap_size_packed heap_size_pack(heap_size_large size) {
     return (heap_size_packed)cx16_size_pack(size);
 }
 
@@ -689,31 +689,8 @@ heap_handle heap_header_find(struct HEAP_SEGMENT* s, heap_size_packed size) {
 	return heap_header_find_free(s, size);
 }
 
-
-/**
- * defines a heap segment in cx16 bram with a begin and end bank in cx16 banked memory.
- */
-heap_address heap_segment_bram(
-	heap_segment Segment, 
-	heap_vram_packed HeapFloorBram,
-	heap_size_packed HeapSizeBram
-	) {
-
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
-
-	s->HeapType = heap_type_bram;
-
-	s->HeapFloor = HeapFloorBram;
-	s->HeapCeil = HeapFloorBram+HeapSizeBram;
-	s->HeaderFloor = HeapFloorBram;
-	s->HeaderCeil = HeapFloorBram+HeapSizeBram; 
-
-	s->HeapSize = HeapSizeBram;
-	s->HeaderSize = HeapSizeBram;
-
-	s->HeaderPosition = s->HeapFloor;
-	s->HeapPosition = s->HeapCeil;
-
+// Initialize the segment.
+void heap_segment_init(struct HEAP_SEGMENT* s) {
     s->freeList = 0;
 	s->idleList = 0;
 	s->heapList = 0;
@@ -723,79 +700,180 @@ heap_address heap_segment_bram(
 	s->freeCount = 0;
 	s->freeSize = 0;
 	s->idleCount = 0;
+}
+
+
+/**
+ * @brief Create a heap segment in cx16 banked ram.
+ * For the given segment, a value between 0 and 15, define a heap in banked ram.
+ * The heapFloorBram defines a packed bram memory address, 
+ * which must be declared using the function heap_bram_pack.
+ * The size of the heap must be given through heapSizeBram, 
+ * but is in heap_size_packed format.
+ * Use the function heap_size_pack to declare the size, which can be larger than
+ * 0xFFFF.
+ * 
+ * @example
+ *   // Initialize the bram heap for dynamic allocation of the entities.
+ *   heap_bram_packed bram_entities = heap_segment_bram( 0,
+ *   	heap_bram_pack(1, (heap_ptr)0xA000),
+ *   	heap_size_pack( 0x2000 * 20)
+ *   );
+ * 
+ * @param segment 
+ * @param heapFloorBram 
+ * @param heapSizeBram 
+ * @return heap_address 
+ */
+heap_address heap_segment_bram(
+	heap_segment segment, 
+	heap_bram_packed heapFloorBram,
+	heap_size_packed heapSizeBram
+	) {
+
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
+
+	s->HeapType = heap_type_bram;
+
+	s->HeapFloor = heapFloorBram;
+	s->HeapCeil = heapFloorBram+heapSizeBram;
+	s->HeaderFloor = heapFloorBram;
+	s->HeaderCeil = heapFloorBram+heapSizeBram; 
+
+	s->HeapSize = heapSizeBram;
+	s->HeaderSize = heapSizeBram;
+
+	s->HeaderPosition = s->HeapFloor;
+	s->HeapPosition = s->HeapCeil;
+
+	heap_segment_init(s);
 
 	return s->HeapCeil;
 }
 
 
+ 
 /**
- * defines a heap segment in cx16 vera vram banked memory starting from the ceiling address, returning the floor address.
+ * @brief Create a heap segment in cx16 vera ram.
+ * For the given segment, a value between 0 and 15, define a heap in vera ram.
+ * A heap in vera ram is useful to dynamically load tiles or sprites 
+ * without having to be concerned of memmory management anymore.
+ * The heap memory manager will manage the memory for you!
+ * The heapCeilVram and heapSizeVram define the heap in the VERA ram.
+ * An index needs to be created, and is managed by the heap memory manager, which
+ * is specified by the indexFloorBram and indexSizeBram parameters.
+ * Note that all these parameters are in packed format, and must be specified using
+ * the respective packed functions.
+ * 
+ * @example 
+ * // Allocate the segment for the sprites in vram.
+ * heap_vram_packed vram_sprites = heap_segment_vram_ceil( 1,
+ *    vram_petscii,
+ *    vram_petscii,
+ *    heap_bram_pack(2, (heap_ptr)0xA000),
+ *    heap_size_pack(0x2000)
+ * );
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @param heapCeilVram This specifies the top address in vera ram from where the heap
+ * will populate downwards. Use the function heap_vram_packed to
+ * specify the bank and offset in vera ram. The offset is aligned in
+ * vera ram at 8 bytes boundaries.
+ * @param heapSizeVram This specifies the size of the heap in vera ram.
+ * Note that the size is in packed format, so use the function heap_size_packed to
+ * specify the size of the heap.
+ * @param indexFloorBram This specifies the floor address in banked ram, from where the index
+ * of the heap will populate upwards. Each block in the index is 8 bytes.
+ * Typically, one bank in banked ram is used to define the index of the vera heap.
+ * @param indexSizeBram This specifies the size in banked ram to be reserved for the index
+ * of the heap. Each block in the index is 8 bytes, so in one banked ram bank, there can be
+ * 1024 heap index blocks administered by the memory manager, which is more than sufficient.
+ * @return heap_address 
  */
 heap_address heap_segment_vram_ceil(
-	heap_segment Segment, 
-	heap_vram_packed HeapCeilVram,
-	heap_size_packed HeapSizeVram,
-	heap_bram_packed HeaderFloorBram,
-	heap_size_packed HeaderSizeBram
+	heap_segment segment, 
+	heap_vram_packed heapCeilVram,
+	heap_size_packed heapSizeVram,
+	heap_bram_packed indexFloorBram,
+	heap_size_packed indexSizeBram
 	) {
 
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
 	s->HeapType = heap_type_vram;
 
-	s->HeapFloor = HeapCeilVram-HeapSizeVram;
-	s->HeapCeil = HeapCeilVram;
-	s->HeaderFloor = HeaderFloorBram;
-	s->HeaderCeil = HeaderFloorBram+HeaderSizeBram; 
+	s->HeapFloor = heapCeilVram-heapSizeVram;
+	s->HeapCeil = heapCeilVram;
+	s->HeaderFloor = indexFloorBram;
+	s->HeaderCeil = indexFloorBram+indexSizeBram; 
 
 	s->HeaderPosition = s->HeaderFloor; // CX16 BANKED RAM HANDLE
 	s->HeapPosition = s->HeapCeil; // VERA VRAM HANDLE
 
-	s->heapList = 0;
-    s->freeList = 0;
-	s->idleList = 0;
-
-	s->heapCount = 0;
-	s->heapSize = 0;
-	s->freeCount = 0;
-	s->freeSize = 0;
-	s->idleCount = 0;
+	heap_segment_init(s);
 
 	return s->HeapFloor;
 }
 
 /**
- * defines a heap segment in cx16 vera vram banked memory starting from the floor address, returning the ceiling address.
+ * @brief Create a heap segment in cx16 vera ram.
+ * For the given segment, a value between 0 and 15, define a heap in vera ram.
+ * A heap in vera ram is useful to dynamically load tiles or sprites 
+ * without having to be concerned of memmory management anymore.
+ * The heap memory manager will manage the memory for you!
+ * The heapCeilVram and heapSizeVram define the heap in the VERA ram.
+ * An index needs to be created, and is managed by the heap memory manager, which
+ * is specified by the indexFloorBram and indexSizeBram parameters.
+ * Note that all these parameters are in packed format, and must be specified using
+ * the respective packed functions.
+ * 
+ * @example 
+ * // Allocate the segment for the sprites in vram.
+ * heap_vram_packed vram_sprites = heap_segment_vram_ceil( 1,
+ *    vram_petscii,
+ *    vram_petscii,
+ *    heap_bram_pack(2, (heap_ptr)0xA000),
+ *    heap_size_pack(0x2000)
+ * );
+ * 
+ * @param segment The segment identifier, a value between 0 and 15.
+ * @param heapFloorVram This specifies the bottom address in vera ram from where the heap
+ * is defined. Note that the heap will populate downwards, so the heapSizeVram 
+ * will define the top address in vera ram. Use the function heap_vram_packed to
+ * specify the bank and offset in vera ram. The offset is aligned in
+ * vera ram at 8 bytes boundaries.
+ * @param heapSizeVram This specifies the size of the heap in vera ram.
+ * Note that the size is in packed format, so use the function heap_size_packed to
+ * specify the size of the heap.
+ * @param indexFloorBram This specifies the floor address in banked ram, from where the index
+ * of the heap will populate upwards. Each block in the index is 8 bytes.
+ * Typically, one bank in banked ram is used to define the index of the vera heap.
+ * @param indexSizeBram This specifies the size in banked ram to be reserved for the index
+ * of the heap. Each block in the index is 8 bytes, so in one banked ram bank, there can be
+ * 1024 heap index blocks administered by the memory manager, which is more than sufficient.
+ * @return heap_address 
  */
 heap_address heap_segment_vram_floor(
-	heap_segment Segment, 
-	heap_vram_packed HeapFloorVram,
-	heap_size_packed HeapSizeVram,
-	heap_bram_packed HeaderFloorBram,
-	heap_size_packed HeaderSizeBram
+	heap_segment segment, 
+	heap_vram_packed heapFloorVram,
+	heap_size_packed heapSizeVram,
+	heap_bram_packed indexFloorBram,
+	heap_size_packed indexSizeBram
 	) {
 
-	struct HEAP_SEGMENT* s = &heap_segments[Segment];
+	struct HEAP_SEGMENT* s = &heap_segments[segment];
 
 	s->HeapType = heap_type_vram;
 
-	s->HeapFloor = HeapFloorVram;
-	s->HeapCeil = HeapFloorVram+HeapSizeVram;
-	s->HeaderFloor = HeaderFloorBram;
-	s->HeaderCeil = HeaderFloorBram+HeaderSizeBram; 
+	s->HeapFloor = heapFloorVram;
+	s->HeapCeil = heapFloorVram+heapSizeVram;
+	s->HeaderFloor = indexFloorBram;
+	s->HeaderCeil = indexFloorBram+indexSizeBram; 
 
 	s->HeaderPosition = s->HeaderFloor; // CX16 BANKED RAM HANDLE
 	s->HeapPosition = s->HeapCeil; // VERA VRAM HANDLE
 
-	s->heapList = 0;
-    s->freeList = 0;
-	s->idleList = 0;
-
-	s->heapCount = 0;
-	s->heapSize = 0;
-	s->freeCount = 0;
-	s->freeSize = 0;
-	s->idleCount = 0;
+	heap_segment_init(s);
 
 	return s->HeapCeil;
 }
@@ -804,7 +882,7 @@ heap_address heap_segment_vram_floor(
 /**
  * @brief Allocated a specified size of memory on the heap of the segment.
  * 
- * @param segment 
+ * @param segment The segment identifier, a value between 0 and 15.
  * @param size Specifies the size of memory to be allocated.
  * Note that the size is aligned to an 8 byte boundary by the memory manager.
  * When the size of the memory block is enquired, an 8 byte aligned value will be returned.
@@ -841,7 +919,7 @@ heap_handle heap_alloc(heap_segment segment, heap_size size) {
 /**
  * @brief Free a memory block from the heap using the handle of allocated memory of the segment.
  * 
- * @param segment 
+ * @param segment The segment identifier, a value between 0 and 15.
  * @param handle The handle referring to the heap memory block.
  * @return heap_handle 
  */
@@ -925,7 +1003,7 @@ void heap_dump_index_print(char prefix, heap_handle list) {
 /**
  * @brief Print the heap memory manager statistics of the segment.
  * 
- * @param segment 
+ * @param segment The segment identifier, a value between 0 and 15.
  */
 void heap_dump_stats(heap_segment segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[segment];
@@ -937,7 +1015,7 @@ void heap_dump_stats(heap_segment segment) {
 /**
  * @brief Ddump the index of the segment.
  * 
- * @param segment 
+ * @param segment The segment identifier, a value between 0 and 15.
  */
 void heap_dump_index(heap_segment segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[segment];
@@ -964,25 +1042,25 @@ void heap_dump(heap_segment segment) {
  * @brief Return the size of allocated heap records of the segment.
  * 
  * @param segment The segment identifier, a value between 0 and 15.
- * @return heap_memory
+ * @return heap_size_large
  */
-heap_memory heap_free_size(heap_segment segment) {
+heap_size_large heap_free_size(heap_segment segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	heap_size_packed freeSize = s->freeSize;
-	return (heap_memory)freeSize<<3;
+	return (heap_size_large)freeSize<<3;
 }
 
 /**
  * @brief Return the size of allocated heap records of the segment.
  * 
  * @param segment The segment identifier, a value between 0 and 15.
- * @return heap_memory 
+ * @return heap_size_large 
  */
-heap_memory heap_alloc_size(heap_segment segment) {
+heap_size_large heap_alloc_size(heap_segment segment) {
 	struct HEAP_SEGMENT* s = &heap_segments[segment];
 	heap_size_packed freeSize = s->freeSize;
 	heap_size_packed heapSize = s->heapSize;
-	return (heap_memory)(heapSize-freeSize)<<3;
+	return (heap_size_large)(heapSize-freeSize)<<3;
 }
 
 /**

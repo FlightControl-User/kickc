@@ -52,7 +52,7 @@ void main() {
 	heap_address ha1 = heap_segment_bram( 
 		s1,
 		heap_bram_pack(1, (heap_ptr)0xA000),
-		heap_size_pack((heap_memory)0x44000)
+		heap_size_pack((heap_size_large)0x44000)
 	); // add a segment of 8 banks * $2000 bytes + 1 bank of $1000 bytes;
 
 	unsigned int c = 1024;

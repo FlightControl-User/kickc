@@ -117,28 +117,28 @@ void main() {
 
 
     // Allocate the segment for the sprites in vram.
-    cx16_vram_packed vram_sprites = heap_segment_vram_ceil(
+    heap_vram_packed vram_sprites = heap_segment_vram_ceil(
         HEAP_SEGMENT_VRAM_SPRITES,
         vram_petscii,
         vram_petscii,
-        cx16_bram_pack(2, (heap_ptr)0xA000),
-        cx16_size_pack(0x2000)
+        heap_bram_pack(2, (heap_ptr)0xA000),
+        heap_size_pack(0x2000)
     );
 
 #include "equinoxe-palettes.c"
 
     // Initialize the bram heap for sprite loading.
-    cx16_bram_packed bram_sprites = heap_segment_bram(
+    heap_bram_packed bram_sprites = heap_segment_bram(
         HEAP_SEGMENT_BRAM_SPRITES,
-        cx16_bram_pack(HEAP_SEGMENT_BRAM_SPRITES_BANK, (heap_ptr)0xA000),
-        cx16_size_pack(0x2000 * HEAP_SEGMENT_BRAM_SPRITES_BANKS)
+        heap_bram_pack(HEAP_SEGMENT_BRAM_SPRITES_BANK, (heap_ptr)0xA000),
+        heap_size_pack(0x2000 * HEAP_SEGMENT_BRAM_SPRITES_BANKS)
     );
 
     // Initialize the bram heap for dynamic allocation of the entities.
-    cx16_bram_packed bram_entities = heap_segment_bram(
+    heap_bram_packed bram_entities = heap_segment_bram(
         HEAP_SEGMENT_BRAM_ENTITIES,
-        cx16_bram_pack(HEAP_SEGMENT_BRAM_ENTITIES_BANK, (heap_ptr)0xA000),
-        cx16_size_pack(0x2000 * HEAP_SEGMENT_BRAM_ENTITIES_BANKS)
+        heap_bram_pack(HEAP_SEGMENT_BRAM_ENTITIES_BANK, (heap_ptr)0xA000),
+        heap_size_pack(0x2000 * HEAP_SEGMENT_BRAM_ENTITIES_BANKS)
     );
 
     // gotoxy(0, 0);
