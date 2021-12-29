@@ -2094,3 +2094,10 @@ rol {m1}+1
 lda {c1}
 and {m1}
 sta {m1}
+//FRAGMENT pvoc1_neq_pvoz1_then_la1
+lda {z1}+1
+cmp #>{c1}
+bne {la1}
+lda {z1}
+cmp #<{c1}
+bne {la1}

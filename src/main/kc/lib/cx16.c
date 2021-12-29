@@ -30,7 +30,7 @@ inline unsigned char  cx16_bram_bank_get() {
 }
 
 // Increase a cx16 banked pointer, so that the bank setting evolves with the increment.
-inline cx16_ptr cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
+inline cx16_bram_ptr cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
 
     char banks = BYTE1(inc) >> 5;
 
@@ -49,7 +49,7 @@ inline cx16_ptr cx16_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
     // printf("bank = %x, diff = %x, rptr = %x\n", bank, diff, rptr);
     // while(!getin());
 
-    return (cx16_ptr)rptr;
+    return (cx16_bram_ptr)rptr;
 
 }
 
@@ -63,107 +63,6 @@ char cx16_brom_bank_set(char bank) {
 // Get the current bank of a banked rom on the X16.
 char cx16_brom_bank_get() {
     return VIA1->PORT_B;
-}
-
-/**
- * @brief Create a packed banked ram pointer from an 8 bit bank and 16 bit pointer, which is compressed in a 2 byte word.  
- * The returned address is aligned to 8 bytes in bram, and holds the pointer in 64 banks.  
- * So remember the loss of precision:  
- *   - The 8 bit bank is compressed to 6 bits. The 2 upper bits of the bank are discarded.
- *   - The 13 bit pointer between 0xA000 and 0xBFFF is compressed to a 10 bit pointer!
- * 
- * @param bank The 8 bit bank.
- * @param ptr The 16 bit pointer in banked ram between 0xA000 and 0xBFFF.
- * @return cx16_bram_packed 
- */
-inline cx16_bram_packed cx16_bram_pack(cx16_bank bank, cx16_ptr ptr) {
-    // byte shift[8] = { 0, 0x20, 0x40, 0x60, 0x80, 0xA0, 0xC0, 0xE0 };
-    // byte temp = 0;
-    //ptr = (cx16_ptr)((word)ptr & (word)0x1FFF); // Remove the A000 part from the pointer, we don't need it.
-    // asm {
-    //     ; ptr = 7654 3210 fedc ba98
-    //     lda ptr      ; A = 7654 3210
-    //     lsr          ; A = 0765 4321
-    //     lsr          ; A = 0076 5432
-    //     lsr          ; A = 0007 6543
-    //     tay
-    //     lda ptr+1    ; A = 000c ba98
-    //     and #$07     ; A = 0000 0111 / Y = 0001 1111
-    //     tax          ; A = 0000 0111 / Y = 0001 1111 / X = 0000 0111
-    //     tya
-    //     ora shift, x 
-    //     sta ptr
-    //     lda ptr+1
-    //     lsr
-    //     lsr
-    //     lsr
-    //     sta ptr+1
-    // }
-    return (cx16_bram_packed)bank << 10 + (cx16_bram_packed)((ptr-0xA000) >> 3);
-}
-
-/**
- * @brief Return from a packed banked ram pointer the embedded bank in an 8-bit byte.
- * 
- * @param bram_packed The packed banked ram pointer.
- * @return cx16_bank The 8 bit bank.
- */
-inline cx16_bank    cx16_bram_unpack_bank(cx16_bram_packed bram_packed) {
-    return (cx16_bank)BYTE1(bram_packed) >> 2;
-}
-
-/**
- * @brief Return from a packed banked ram pointer the 16 bit address, but is now aligned to 8 bytes in memory space! (due to the loss of precision).
- * 
- * @param bram_packed The packed banked ram pointer.
- * @return cx16_ptr The 16 bit pointer, pointing to a location in banked ram between 0xA000 and 0xBFFF.
- */
-inline cx16_ptr     cx16_bram_unpack_ptr(cx16_bram_packed bram_packed) {
-    return (cx16_ptr)((bram_packed << 3 ) & 0x1FFF ) + 0xA000;
-}
-
-/**
- * @brief Create a packed vera ram pointer from an 8 bit bank and 16 bit offset, which is compressed in a 2 byte word.  
- * The returned address is aligned to 2 bytes in vram in 2 banks.  
- * So remember the loss of precision:  
- *   - The 1 bit bank is stored in bit 16 of the packed address.
- *   - The 16 bit offset from 0x0000 till 0xFFFF is 1x shifted to the right to a 15 bit offset, aligning to 2 bytes in vram.
- * 
- * @param bank The 1 bit bank in vram. 
- * @param offset The 16 bit offset in vram.
- * @return cx16_vram_packed The packed vera ram address.
- */
-inline cx16_vram_packed cx16_vram_pack(cx16_bank bank, cx16_offset offset) {
-    return (cx16_vram_packed)bank << 13 + (cx16_vram_packed)(offset) >> 3;
-}
-
-/**
- * @brief Return from a packed vera ram address the embedded bank in an 8-bit byte.
- * 
- * @param vram_packed The packed vera ram address.
- * @return cx16_bank The 8 bit bank.
- */
-inline cx16_bank    cx16_vram_unpack_bank(cx16_vram_packed vram_packed) {
-    return (cx16_bank)BYTE1(vram_packed) >> 5;
-}
-
-/**
- * @brief Return from a packed vera ram address the 16 bit offset, but is now aligned to 2 bytes in vera ram! (due to the loss of precision).
- * 
- * @param bram_packed The packed vera ram address.
- * @return cx16_offset The 16 bit offset, pointing to a location in vera ram between 0x0000 and 0xFFFF in a bank.
- */
-inline cx16_offset  cx16_vram_unpack_offset(cx16_vram_packed vram_packed) {
-    return (cx16_offset)vram_packed << 3;
-}
-
-
-inline cx16_size_packed cx16_size_pack(cx16_size size) {
-    return (cx16_size_packed)(size >> 3);
-}
-
-inline cx16_size cx16_size_unpack(cx16_size_packed size_packed) {
-    return (cx16_size)size_packed << 3;
 }
 
 
@@ -180,11 +79,11 @@ inline dword cx16_bram_user() {
  * @param filename 
  * @param bank 
  * @param sptr 
- * @return cx16_ptr 
+ * @return cx16_bram_ptr 
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-cx16_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_ptr sptr) {
+cx16_bram_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_bram_ptr sptr) {
     byte status = 0;
     char ch = 0;
 
@@ -194,10 +93,10 @@ cx16_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* f
     cbm_k_setlfs(channel, device, secondary);
 
     status = cbm_k_open();
-    if(status!=$FF) return (cx16_ptr)0;
+    if(status!=$FF) return (cx16_bram_ptr)0;
 
     status = cbm_k_chkin(channel);
-    if(status!=$FF) return (cx16_ptr)0;
+    if(status!=$FF) return (cx16_bram_ptr)0;
 
     ch = cbm_k_chrin();
     status = cbm_k_readst();
@@ -227,7 +126,7 @@ cx16_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* f
     if(status==0xFF)
         return ptr;
     else
-        return (cx16_ptr)0x0000;
+        return (cx16_bram_ptr)0x0000;
 }
 
 // Put a single byte into VRAM.
@@ -272,7 +171,7 @@ char vpeek(char vbank, char* vaddr) {
  * @param sptr_ram Source pointer in ram.
  * @param num Amount of bytes to copy.
  */
-void cx16_cpy_vram_from_ram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_ram_ptr sptr_ram, unsigned int num ) {
+void cx16_cpy_vram_from_ram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_ram_ptr sptr_ram, unsigned int num ) {
 
     vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
 
@@ -292,7 +191,7 @@ void cx16_cpy_vram_from_ram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16
  * @param soffset_vram Source vram offset.
  * @param num Amount of bytes to copy.
  */
-void cx16_cpy_ram_from_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned int num ) {
+void cx16_cpy_ram_from_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned int num ) {
 
     vera_vram_data0_bank_offset(sbank_vram,soffset_vram,vera_inc_1);
 
@@ -315,7 +214,7 @@ void cx16_cpy_ram_from_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_offset
  * @param sinc Source vram increment/decrement.
  * @param num Amount of bytes to copy.
  */
-void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram, unsigned char dinc, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned char sinc, unsigned int num ) {
+void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, unsigned char dinc, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned char sinc, unsigned int num ) {
 
     vera_vram_data0_bank_offset(sbank_vram,soffset_vram,sinc);
     vera_vram_data1_bank_offset(dbank_vram,doffset_vram,dinc);
@@ -337,7 +236,7 @@ void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_offset doffset_vram,
  * @param soffset_vram Source vram offset.
  * @param num Amount of bytes to copy.
  */
-void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_vram, cx16_offset soffset_vram, unsigned int num ) {
+void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned int num ) {
 
     vera_vram_data0_bank_offset(sbank_vram, soffset_vram, vera_inc_1);
     vera_vram_data1_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
@@ -359,7 +258,7 @@ void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx1
  * @param sptr_bram Source bram pointer between 0xA000 and 0xBFFF.
  * @param num Amount of bytes to copy.
  */
-void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx16_bank sbank_bram, cx16_ptr sptr_bram, unsigned int num ) {
+void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_bram, cx16_bram_ptr sptr_bram, unsigned int num ) {
 
     vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
 
@@ -389,7 +288,7 @@ void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_offset doffset_vram, cx1
  * @param data The data to be set in word value.
  * @param num Amount of bytes to set.
  */
-void cx16_set_vram(cx16_bank dbank_vram, cx16_offset doffset_vram, word data, word num ) {
+void cx16_set_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, word data, word num ) {
 
     vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
 
