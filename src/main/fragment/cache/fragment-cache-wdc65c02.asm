@@ -2117,3 +2117,9 @@ sta {z1}
 lda {z1}+1
 sbc {m2}+1
 sta {z1}+1
+//FRAGMENT pbuz1_derefidx_vbuc1=pbuz1_derefidx_vbuc1_plus_vbuc2
+lda #{c2}
+ldy #{c1}
+clc
+adc ({z1}),y
+sta ({z1}),y
