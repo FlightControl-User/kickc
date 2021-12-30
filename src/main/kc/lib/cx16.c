@@ -83,9 +83,10 @@ inline dword cx16_bram_user() {
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-cx16_bram_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_bram_ptr sptr) {
+unsigned int cx16_bram_load(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_bram_ptr sptr) {
     byte status = 0;
     char ch = 0;
+    unsigned int size = 0;
 
     byte bank_old = cx16_bram_bank_set(bank);
 
@@ -93,10 +94,10 @@ cx16_bram_ptr cx16_load_ram_banked(char channel, char device, char secondary, ch
     cbm_k_setlfs(channel, device, secondary);
 
     status = cbm_k_open();
-    if(status!=$FF) return (cx16_bram_ptr)0;
+    if(status!=$FF) return 0;
 
     status = cbm_k_chkin(channel);
-    if(status!=$FF) return (cx16_bram_ptr)0;
+    if(status!=$FF) return 0;
 
     ch = cbm_k_chrin();
     status = cbm_k_readst();
@@ -115,6 +116,7 @@ cx16_bram_ptr cx16_load_ram_banked(char channel, char device, char secondary, ch
         // gotoxy(0,10);
         // printf("load: ptr = %p, bank = %x", ptr, bank);
         ptr++;
+        size++;
         ch = cbm_k_chrin();
         status = cbm_k_readst();
     }
@@ -124,9 +126,9 @@ cx16_bram_ptr cx16_load_ram_banked(char channel, char device, char secondary, ch
 
     cx16_bram_bank_set(bank_old);
     if(status==0xFF)
-        return ptr;
+        return size;
     else
-        return (cx16_bram_ptr)0x0000;
+        return 0;
 }
 
 // Put a single byte into VRAM.

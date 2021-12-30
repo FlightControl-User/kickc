@@ -2101,3 +2101,19 @@ bne {la1}
 lda {z1}
 cmp #<{c1}
 bne {la1}
+//FRAGMENT pbuz1=pbuz2_minus_vwum3
+lda {z2}
+sec
+sbc {m3}
+sta {z1}
+lda {z2}+1
+sbc {m3}+1
+sta {z1}+1
+//FRAGMENT pbuz1=pbuz1_minus_vwum2
+lda {z1}
+sec
+sbc {m2}
+sta {z1}
+lda {z1}+1
+sbc {m2}+1
+sta {z1}+1

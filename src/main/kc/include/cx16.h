@@ -73,7 +73,7 @@ char * const DEFAULT_SCREEN_VBANK = (char*)0;
 
 typedef unsigned char    cx16_bank;             ///< A bank representation for banked ram or banked vera ram.
 typedef void*            cx16_ram_ptr;          ///< Expresses a pointer to a location in main ram of the CX16..
-typedef void*            cx16_bram_ptr;         ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
+typedef unsigned char*   cx16_bram_ptr;         ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
 typedef unsigned int     cx16_vram_offset;      ///< Expresses an offset location in vera ram, excluding any bank information!
 
 inline cx16_bank         cx16_bram_bank_set(cx16_bank bank);
@@ -87,7 +87,7 @@ inline cx16_bank         cx16_brom_bank_get();
 
 inline dword cx16_bram_user();
 
-cx16_bram_ptr cx16_load_ram_banked(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_bram_ptr sptr);
+unsigned int cx16_bram_load(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_bram_ptr sptr);
 
 void vpoke(char vbank, char* vaddr, char data);
 char vpeek(char vbank, char* vaddr);
