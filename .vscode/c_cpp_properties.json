@@ -4,7 +4,6 @@
             "name": "kickc",
             "includePath": [
                 "${workspaceFolder}/**",
-                //"D:/Users/svenv/OneDrive/Documents/GitHub/kickc/src/main/kc/include"
                 "${workspaceFolder}/kickc/src/main/kc/include"
             ],
             "defines": [
@@ -19,7 +18,6 @@
                 "__ma="
             ],
             "windowsSdkVersion": "10.0.17763.0",
-            //"compilerPath": "D:/Users/svenv/OneDrive/Documents/6502/bin/kickc_dev.bat",
             "cStandard": "c17",
             "cppStandard": "c++17",
             "intelliSenseMode": "windows-clang-x86",

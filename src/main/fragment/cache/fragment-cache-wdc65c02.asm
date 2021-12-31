@@ -2123,3 +2123,13 @@ ldy #{c1}
 clc
 adc ({z1}),y
 sta ({z1}),y
+//FRAGMENT vwsm1=vbsc1
+lda #<{c1}
+sta {m1}
+lda #>{c1}
+sta {m1}+1
+//FRAGMENT 0_neq_pbuc1_derefidx_vbum1_then_la1
+ldy {m1}
+lda {c1},y
+cmp #0
+bne {la1}
