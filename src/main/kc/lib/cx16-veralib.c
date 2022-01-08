@@ -60,11 +60,11 @@ dword vera_ptr_to_address( byte bank, char* ptr ) {
 }
 
 char* vera_address_to_ptr( dword address ) {
-    return (char*)(<address);
+    return (char*)(WORD0(address));
 }
 
 char vera_address_to_bank( dword address ) {
-    return <(>address);
+    return BYTE2(address);
 }
 
 /**
@@ -727,8 +727,8 @@ vera_textcolor vera_layer_get_color(vera_layer layer) {
  * @param scroll A value between 0 and 4096.
  */
 inline void vera_layer_set_horizontal_scroll(vera_layer layer, word scroll) {
-    *vera_layer_hscroll_l[layer] = <scroll;
-    *vera_layer_hscroll_h[layer] = >scroll;
+    *vera_layer_hscroll_l[layer] = BYTE0(scroll);
+    *vera_layer_hscroll_h[layer] = BYTE1(scroll);
 }
 
 /**
@@ -738,8 +738,8 @@ inline void vera_layer_set_horizontal_scroll(vera_layer layer, word scroll) {
  * @param scroll A value between 0 and 4096.
  */
 inline void vera_layer_set_vertical_scroll(vera_layer layer, word scroll) {
-    *vera_layer_vscroll_l[layer] = <scroll;
-    *vera_layer_vscroll_h[layer] = >scroll;
+    *vera_layer_vscroll_l[layer] = BYTE0(scroll);
+    *vera_layer_vscroll_h[layer] = BYTE1(scroll);
 }
 
 
@@ -960,10 +960,10 @@ void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidt
 // --- SPRITE FUNCTIONS ---
 
 inline void vera_sprite_address(vera_sprite sprite, dword address) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset, vera_inc_1);
-    *VERA_DATA0 = <((<address)>>5);
-    *VERA_DATA0 = ((>(<address))>>5)|((<(>address))<<3);
+    *VERA_DATA0 = BYTE0(WORD0(address) >> 5);
+    *VERA_DATA0 = BYTE1(address) >> 5 | BYTE2(address) << 3;
 }
 
 /**
@@ -974,10 +974,10 @@ inline void vera_sprite_address(vera_sprite sprite, dword address) {
  * @param offset The offset in vera memory.
  */
 inline void vera_sprite_bank_offset(vera_sprite sprite, vera_bank bank, vera_offset offset) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset, vera_inc_1);
-    *VERA_DATA0 = <((word)offset>>5);
-    *VERA_DATA0 = ((>(word)offset)>>5)|(bank<<3);
+    *VERA_DATA0 = BYTE0(offset >> 5);
+    *VERA_DATA0 = BYTE1(offset) >> 5 | bank << 3;
 }
 
 /**
@@ -989,12 +989,12 @@ inline void vera_sprite_bank_offset(vera_sprite sprite, vera_bank bank, vera_off
  * @param y The y coordinate.
  */
 inline void vera_sprite_xy(vera_sprite sprite, vera_sprite_coordinate x, vera_sprite_coordinate y) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+2, vera_inc_1);
-    *VERA_DATA0 = <x;
-    *VERA_DATA0 = >x;
-    *VERA_DATA0 = <y;
-    *VERA_DATA0 = >y;
+    *VERA_DATA0 = BYTE0(x);
+    *VERA_DATA0 = BYTE1(x);
+    *VERA_DATA0 = BYTE0(y);
+    *VERA_DATA0 = BYTE1(y);
 }
 
 
@@ -1004,9 +1004,9 @@ inline void vera_sprite_xy(vera_sprite sprite, vera_sprite_coordinate x, vera_sp
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_4bpp(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+1, vera_inc_0);
-    *VERA_DATA0 = *VERA_DATA0 & ~>VERA_SPRITE_8BPP;
+    *VERA_DATA0 = *VERA_DATA0 & ~BYTE1(VERA_SPRITE_8BPP);
 }
 
 
@@ -1016,9 +1016,9 @@ inline void vera_sprite_4bpp(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_8bpp(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+1, vera_inc_0);
-    *VERA_DATA0 = *VERA_DATA0 | >VERA_SPRITE_8BPP;
+    *VERA_DATA0 = *VERA_DATA0 | BYTE1(VERA_SPRITE_8BPP);
 }
 
 
@@ -1042,7 +1042,7 @@ inline void vera_sprite_bpp(vera_sprite sprite, byte bpp) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_hflip_on(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 | VERA_SPRITE_HFLIP;
 }
@@ -1054,7 +1054,7 @@ inline void vera_sprite_hflip_on(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_hflip_off(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HFLIP;
 }
@@ -1075,7 +1075,7 @@ void vera_sprite_hflip(vera_sprite sprite, byte hflip) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_vflip_on(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 | VERA_SPRITE_VFLIP;
 }
@@ -1087,7 +1087,7 @@ inline void vera_sprite_vflip_on(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_vflip_off(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_VFLIP;
 }
@@ -1106,7 +1106,7 @@ void vera_sprite_vflip(vera_sprite sprite, byte vflip) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_disable(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK;
 }
@@ -1118,7 +1118,7 @@ inline void vera_sprite_disable(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0;
 }
@@ -1130,7 +1130,7 @@ inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite sprite)
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_BETWEEN_LAYER0_AND_LAYER1;
 }
@@ -1142,7 +1142,7 @@ inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_zdepth_in_front(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_IN_FRONT;
 }
@@ -1171,7 +1171,7 @@ void vera_sprite_zdepth(vera_sprite sprite, byte zdepth) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_8(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_8;
 }
@@ -1183,7 +1183,7 @@ inline void vera_sprite_width_8(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_16(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_16;
 }
@@ -1195,7 +1195,7 @@ inline void vera_sprite_width_16(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_32(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_32;
 }
@@ -1207,7 +1207,7 @@ inline void vera_sprite_width_32(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_64(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_WIDTH_MASK | VERA_SPRITE_WIDTH_64;
 }
@@ -1236,7 +1236,7 @@ void vera_sprite_width(vera_sprite sprite, byte width) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_8(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_8;
 }
@@ -1248,7 +1248,7 @@ inline void vera_sprite_height_8(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_16(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_16;
 }
@@ -1260,7 +1260,7 @@ inline void vera_sprite_height_16(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_32(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_32;
 }
@@ -1272,7 +1272,7 @@ inline void vera_sprite_height_32(vera_sprite sprite) {
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_64(vera_sprite sprite) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_HEIGHT_MASK | VERA_SPRITE_HEIGHT_64;
 }
@@ -1301,7 +1301,7 @@ inline void vera_sprite_height(vera_sprite sprite, byte height) {
  * @param palette_offset The palette offset, a byte between 0 and 15.
  */
 inline void vera_sprite_palette_offset(vera_sprite sprite, vera_palette_offset palette_offset) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_PALETTE_OFFSET_MASK | palette_offset;
 }
@@ -1313,7 +1313,7 @@ inline void vera_sprite_palette_offset(vera_sprite sprite, vera_palette_offset p
  * @param mask The collision mask, a byte containing 4 bits in the lower tetrade indicating the groups for which collision detection will be performed.
  */
 inline void vera_sprite_collision_mask(vera_sprite sprite, vera_collision_mask mask) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_COLLISION_MASK | mask << 4;
 }
@@ -1327,7 +1327,7 @@ inline void vera_sprite_collision_mask(vera_sprite sprite, vera_collision_mask m
  * @param sprite_attr The sprite attributes contained in a VERA_SPRITE structure.
  */
 inline void vera_sprite_attributes_set(vera_sprite sprite, struct VERA_SPRITE sprite_attr) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     cx16_cpy_vram_from_ram(1, (word)sprite_offset, (unsigned char*)&sprite_attr, sizeof(sprite_attr));
 }
 
@@ -1339,7 +1339,7 @@ inline void vera_sprite_attributes_set(vera_sprite sprite, struct VERA_SPRITE sp
  * @param sprite_attr A pointer to a VERA_SPRITE structure containing the sprite attributes to be returned.
  */
 inline void vera_sprite_attributes_get(vera_sprite sprite, struct VERA_SPRITE *sprite_attr) {
-    word sprite_offset = (<VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
+    word sprite_offset = WORD0(VERA_SPRITE_ATTR)+(word)sprite << 3; // The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
     cx16_cpy_ram_from_vram(sprite_attr, 1, sprite_offset, sizeof(struct VERA_SPRITE));
 }
 
@@ -1441,30 +1441,30 @@ void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vsrc);
-    *VERA_ADDRX_M = >(<vsrc);
-    *VERA_ADDRX_H = <(>vsrc);
+    *VERA_ADDRX_L = BYTE0(vsrc);
+    *VERA_ADDRX_M = BYTE1(vsrc);
+    *VERA_ADDRX_H = BYTE2(vsrc);
     *VERA_ADDRX_H |= VERA_INC_1;
 
     // Select DATA1
     *VERA_CTRL |= VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
+    *VERA_ADDRX_L = BYTE0(vdest);
+    *VERA_ADDRX_M = BYTE1(vdest);
+    *VERA_ADDRX_H = BYTE2(vdest);
     *VERA_ADDRX_H |= VERA_INC_1;
 
     // Transfer the data efficiently, we make different loops for byte, word and dword size!
-    if( >num == 0x0000 ) {
-        if( >(<num) == 0x00 ) {
+    if( WORD1(num) == 0x0000 ) {
+        if( BYTE1(num) == 0x00 ) {
             // the size is only a byte, this is the fastest loop!
-            byte c = <(<num);
+            byte c = BYTE0(num);
             for(byte i=0; i<c; i++) {
                 *VERA_DATA1 = *VERA_DATA0;
             }
         } else {
             // the size is a word.
-            word c = <num;
+            word c = WORD0(num);
             for(word i=0; i<c; i++) {
                 *VERA_DATA1 = *VERA_DATA0;
             }
@@ -1488,14 +1488,14 @@ void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
+    *VERA_ADDRX_L = BYTE0(vdest);
+    *VERA_ADDRX_M = BYTE1(vdest);
+    *VERA_ADDRX_H = BYTE2(vdest);
     *VERA_ADDRX_H |= VERA_INC_1;
 
-    byte bank = (byte)(((((word)<(>bsrc)<<8)|>(<bsrc))>>5)+((word)<(>bsrc)<<3));
+    byte bank = (byte)(((((word)BYTE2(bsrc)<<8)|BYTE1(bsrc))>>5)+((word)BYTE2(bsrc)<<3));
 
-    byte* addr = (byte*)((<bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
+    byte* addr = (byte*)(WORD0(bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
     addr += 0xA000;
     cx16_bram_bank_set(bank); // select the bank
     for(dword i=0; i<num; i++) {

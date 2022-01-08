@@ -140,8 +140,8 @@ void clrscr(void) {
         // Set address
         *VERA_ADDRX_L = BYTE0(ch);
         *VERA_ADDRX_M = BYTE1(ch);
-        *VERA_ADDRX_H = CONIO_SCREEN_BANK | VERA_INC_1;
-        for( char c=0;c<conio_width; c++ ) {
+        *VERA_ADDRX_H = cx16_conio.conio_screen_bank | VERA_INC_1;
+        for( char c=0;c<conio_map_width; c++ ) {
             *VERA_DATA0 = ' ';
             *VERA_DATA0 = color;
         }
