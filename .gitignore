@@ -13,3 +13,6 @@
 .tmpdirs
 *.dbg
 src/test/**/*.asm
+/.idea/*
+*.iml
+*.xml
