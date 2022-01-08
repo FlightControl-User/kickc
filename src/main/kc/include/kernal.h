@@ -12,6 +12,7 @@ const word CBM_CHRIN  = 0xFFCF; // Read a character from the current channel for
 const word CBM_CLOSE  = 0xFFC3; // Close a logical file.
 const word CBM_CLRCHN = 0xFFCC; // Close all logical files.
 const word CBM_LOAD   = 0xFFD5; // Load a logical file.
+const word CBM_PLOT   = 0xFFF0; // Set or get current cursor location.
 
 
 
