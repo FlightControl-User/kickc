@@ -66,7 +66,8 @@ typedef char vera_forecolor; ///< Expresses the foreground color of the text.
 typedef char vera_backcolor; ///< Expresses the background color of the text.
 typedef char vera_textcolor; ///< Expresses the foreground and background color of the text.
 typedef char vera_scroll; ///< Expresses a scroll position of a layer.
-typedef char vera_sprite; ///< Expresses a sprite identifier.
+typedef unsigned char vera_sprite_id; ///< Expresses a sprite identifier.
+typedef unsigned int vera_sprite_offset; ///< Expresses a sprite offset in vera memory0.
 typedef signed int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
 typedef char vera_palette_offset; ///< Expresses a palette offset, which is a number between 0 and 15.
 typedef char vera_collision_mask; ///< Expresses the collision mask, with the lower 4 bits indicating the selection of the 4 groups to perform the collision detection.
@@ -87,6 +88,12 @@ vera_scale vera_display_get_hscale();
 vera_scale vera_display_get_vscale();
 vera_height vera_display_get_height();
 vera_width vera_display_get_width();
+inline void vera_display_set_border_color(char color);
+inline void vera_display_set_hstart(char start);
+inline void vera_display_set_hstop(char stop);
+inline void vera_display_set_vstart(char start);
+inline void vera_display_set_vstop(char stop);
+
 
 // --- VERA LAYERS ---
 
@@ -138,37 +145,39 @@ void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidt
 
 // --- SPRITES ---
 
-inline void vera_sprite_address(vera_sprite sprite, dword address);
-inline void vera_sprite_bank_offset(vera_sprite sprite, vera_bank bank, vera_offset offfset);
-inline void vera_sprite_xy(vera_sprite sprite, vera_sprite_coordinate x, vera_sprite_coordinate y);
-inline void vera_sprite_4bpp(vera_sprite sprite);
-inline void vera_sprite_8bpp(vera_sprite sprite);
-inline void vera_sprite_bpp(vera_sprite sprite, byte bpp);
-inline void vera_sprite_hflip_on(vera_sprite sprite);
-inline void vera_sprite_hflip_off(vera_sprite sprite);
-void vera_sprite_hflip(vera_sprite sprite, byte hflip);
-inline void vera_sprite_vflip_on(vera_sprite sprite);
-inline void vera_sprite_vflip_off(vera_sprite sprite);
-void vera_sprite_vflip(vera_sprite sprite, byte vflip);
-inline void vera_sprite_disable(vera_sprite sprite);
-inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite sprite);
-inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite sprite);
-inline void vera_sprite_zdepth_in_front(vera_sprite sprite);
-void vera_sprite_zdepth(vera_sprite sprite, byte zdepth);
-inline void vera_sprite_width_8(vera_sprite sprite);
-inline void vera_sprite_width_16(vera_sprite sprite);
-inline void vera_sprite_width_32(vera_sprite sprite);
-inline void vera_sprite_width_64(vera_sprite sprite);
-void vera_sprite_width(vera_sprite sprite, byte width);
-inline void vera_sprite_height_8(vera_sprite sprite);
-inline void vera_sprite_height_16(vera_sprite sprite);
-inline void vera_sprite_height_32(vera_sprite sprite);
-inline void vera_sprite_height_64(vera_sprite sprite);
-void vera_sprite_height(vera_sprite sprite, byte height);
-inline void vera_sprite_attributes_set(vera_sprite sprite, struct VERA_SPRITE sprite_attr);
-inline void vera_sprite_attributes_get(vera_sprite sprite, struct VERA_SPRITE *sprite_attr);
-inline void vera_sprite_palette_offset(vera_sprite sprite, vera_palette_offset palette_offset);
-inline void vera_sprite_collision_mask(vera_sprite sprite, vera_collision_mask mask);
+inline vera_sprite_offset vera_sprite_get_offset(vera_sprite_id sprite_id);
+inline vera_sprite_id vera_sprite_get_id(vera_sprite_offset sprite_offset);
+inline void vera_sprite_address(vera_sprite_offset sprite_offset, dword address);
+inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank bank, vera_offset offfset);
+inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y);
+inline void vera_sprite_4bpp(vera_sprite_offset sprite_offset);
+inline void vera_sprite_8bpp(vera_sprite_offset sprite_offset);
+inline void vera_sprite_bpp(vera_sprite_offset sprite_offset, byte bpp);
+inline void vera_sprite_hflip_on(vera_sprite_offset sprite_offset);
+inline void vera_sprite_hflip_off(vera_sprite_offset sprite_offset);
+void vera_sprite_hflip(vera_sprite_offset sprite_offset, byte hflip);
+inline void vera_sprite_vflip_on(vera_sprite_offset sprite_offset);
+inline void vera_sprite_vflip_off(vera_sprite_offset sprite_offset);
+void vera_sprite_vflip(vera_sprite_offset sprite_offset, byte vflip);
+inline void vera_sprite_disable(vera_sprite_offset sprite_offset);
+inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite_offset sprite_offset);
+inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite_offset sprite_offset);
+inline void vera_sprite_zdepth_in_front(vera_sprite_offset sprite_offset);
+void vera_sprite_zdepth(vera_sprite_offset sprite_offset, byte zdepth);
+inline void vera_sprite_width_8(vera_sprite_offset sprite_offset);
+inline void vera_sprite_width_16(vera_sprite_offset sprite_offset);
+inline void vera_sprite_width_32(vera_sprite_offset sprite_offset);
+inline void vera_sprite_width_64(vera_sprite_offset sprite_offset);
+void vera_sprite_width(vera_sprite_offset sprite_offset, byte width);
+inline void vera_sprite_height_8(vera_sprite_offset sprite_offset);
+inline void vera_sprite_height_16(vera_sprite_offset sprite_offset);
+inline void vera_sprite_height_32(vera_sprite_offset sprite_offset);
+inline void vera_sprite_height_64(vera_sprite_offset sprite_offset);
+void vera_sprite_height(vera_sprite_offset sprite_offset, byte height);
+inline void vera_sprite_attributes_set(vera_sprite_offset sprite_offset, struct VERA_SPRITE sprite_attr);
+inline void vera_sprite_attributes_get(vera_sprite_offset sprite_offset, struct VERA_SPRITE *sprite_attr);
+inline void vera_sprite_palette_offset(vera_sprite_offset sprite_offset, vera_palette_offset palette_offset);
+inline void vera_sprite_collision_mask(vera_sprite_offset sprite_offset, vera_collision_mask mask);
 inline void vera_sprites_show();
 inline void vera_sprites_hide();
 

@@ -8,8 +8,10 @@
 void* memcpy_fast( void* destination, void* source, char num ) {
     char* src = source;
     char* dst = destination;
-    char* src_end = (char*)source+num;
-    while(src!=src_end) *dst++ = *src++;
+    while(num) {
+        *dst++ = *src++;
+        num--;
+    }
     return destination;
 }
 
