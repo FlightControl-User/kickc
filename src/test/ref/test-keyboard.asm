@@ -60,17 +60,18 @@
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
 .segment Code
 main: {
-    .label sc = 2
-    .label screen = 5
-    .label row = 4
-    .label ch = 7
+    .label sc = 7
+    .label screen = 3
+    .label row = 6
+    .label ch = 5
     // Checks all specific chars $00-$3f
-    .label i = 8
+    .label i = 2
     lda #<$400
     sta.z sc
     lda #>$400
@@ -106,10 +107,9 @@ main: {
     sta.z row
   // Read & print keyboard matrix
   __b5:
-    // keyboard_matrix_read(row)
+    // byte row_pressed_bits = keyboard_matrix_read(row)
     ldx.z row
     jsr keyboard_matrix_read
-    // keyboard_matrix_read(row)
     // byte row_pressed_bits = keyboard_matrix_read(row)
     tax
     ldy #0
@@ -157,10 +157,9 @@ main: {
     sta.z i
     sta.z ch
   __b12:
-    // keyboard_get_keycode(ch)
+    // byte key = keyboard_get_keycode(ch)
     ldx.z ch
     jsr keyboard_get_keycode
-    // byte key = keyboard_get_keycode(ch)
     // if(key!=$3f)
     cmp #$3f
     beq __b13
@@ -230,12 +229,12 @@ keyboard_init: {
 // Returns the keys pressed on the row as bits according to the C64 key matrix.
 // Notice: If the C64 normal interrupt is still running it will occasionally interrupt right between the read & write
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
-// keyboard_matrix_read(byte register(X) rowid)
+// __register(A) char keyboard_matrix_read(__register(X) char rowid)
 keyboard_matrix_read: {
     // CIA1->PORT_A = keyboard_matrix_row_bitmask[rowid]
     lda keyboard_matrix_row_bitmask,x
     sta CIA1
-    // ~CIA1->PORT_B
+    // char row_pressed_bits = ~CIA1->PORT_B
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B
     eor #$ff
     // }
@@ -245,7 +244,7 @@ keyboard_matrix_read: {
 // ch is the character to get the key code for ($00-$3f)
 // Returns the key code corresponding to the passed character. Only characters with a non-shifted key are handled.
 // If there is no non-shifted key representing the char $3f is returned (representing RUN/STOP) .
-// keyboard_get_keycode(byte register(X) ch)
+// __register(A) char keyboard_get_keycode(__register(X) char ch)
 keyboard_get_keycode: {
     // return keyboard_char_keycodes[ch];
     lda keyboard_char_keycodes,x
@@ -256,7 +255,7 @@ keyboard_get_keycode: {
 // The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
 // All keys exist as as KEY_XXX constants.
 // Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
-// keyboard_key_pressed(byte register(X) key)
+// __register(A) char keyboard_key_pressed(__register(X) char key)
 keyboard_key_pressed: {
     // char colidx = key&7
     txa

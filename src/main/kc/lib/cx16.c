@@ -3,14 +3,14 @@
  * @file cx16.c
  * @author Jesper Gravgaard / Sven Van de Velde
  * @brief Contains functions to control the features of the Commander X16.
- * Commander X16 Functions.  
- * https://www.commanderx16.com/forum/index.php?/about-faq/  
- * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md  
+ * Commander X16 Functions.
+ * https://www.commanderx16.com/forum/index.php?/about-faq/
+ * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
  * @version 0.1
  * @date 2021-06-13
- * 
+ *
  * @copyright Copyright (c) 2021
- * 
+ *
  */
 
 #include <cx16.h>
@@ -72,14 +72,14 @@ inline dword cx16_bram_user() {
 
 /**
  * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
- * 
- * @param channel 
- * @param device 
- * @param secondary 
- * @param filename 
- * @param bank 
- * @param sptr 
- * @return cx16_bram_ptr 
+ *
+ * @param channel
+ * @param device
+ * @param secondary
+ * @param filename
+ * @param bank
+ * @param sptr
+ * @return cx16_bram_ptr
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
@@ -140,8 +140,8 @@ void vpoke(char vbank, char* vaddr, char data) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <vaddr;
-    *VERA_ADDRX_M = >vaddr;
+    *VERA_ADDRX_L = BYTE0(vaddr);
+    *VERA_ADDRX_M = BYTE1(vaddr);
     *VERA_ADDRX_H = VERA_INC_0 | vbank;
     // Set data
     *VERA_DATA0 = data;
@@ -156,8 +156,8 @@ char vpeek(char vbank, char* vaddr) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <vaddr;
-    *VERA_ADDRX_M = >vaddr;
+    *VERA_ADDRX_L = BYTE0(vaddr);
+    *VERA_ADDRX_M = BYTE1(vaddr);
     *VERA_ADDRX_H = VERA_INC_0 | vbank;
     // Get data
     return *VERA_DATA0;
@@ -165,9 +165,9 @@ char vpeek(char vbank, char* vaddr) {
 
 
 /**
- * @brief Copy block of memory from ram to vram.  
+ * @brief Copy block of memory from ram to vram.
  * Copies num bytes from the ram source pointer to the vram bank/offset.
- * 
+ *
  * @param dbank_vram Destination vram bank.
  * @param doffset_vram The destination vram offset, 0x0000 till 0xFFFF)
  * @param sptr_ram Source pointer in ram.
@@ -185,9 +185,9 @@ void cx16_cpy_vram_from_ram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram,
 
 
 /**
- * @brief Copy block of memory from vram to ram.  
+ * @brief Copy block of memory from vram to ram.
  * Copies num bytes from the source vram bank/offset to the ram destination pointer.
- * 
+ *
  * @param dptr Destination vram pointer.
  * @param sbank_vram Source vram bank.
  * @param soffset_vram Source vram offset.
@@ -205,12 +205,12 @@ void cx16_cpy_ram_from_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_vram_o
 
 
 /**
- * @brief Copy block of memory from vram to vram with specified vera increments/decrements.  
+ * @brief Copy block of memory from vram to vram with specified vera increments/decrements.
  * Copies num bytes from the source vram bank/offset to the destination vram bank/offset, with specified increment/decrement.
- * 
+ *
  * @param dbank_vram Destination vram bank.
  * @param doffset_vram Destination vram offset.
- * @param dinc Destination vram increment/decrement. 
+ * @param dinc Destination vram increment/decrement.
  * @param sbank_vram Source vram bank.
  * @param soffset_vram Source vram offset.
  * @param sinc Source vram increment/decrement.
@@ -229,9 +229,9 @@ void cx16_cpy_vram_from_vram_inc(cx16_bank dbank_vram, cx16_vram_offset doffset_
 
 
 /**
- * @brief Copy block of memory from vram to vram.  
+ * @brief Copy block of memory from vram to vram.
  * Copies num bytes from the source vram bank/offset to the destination vram bank/offset.
- * 
+ *
  * @param dbank_vram Destination vram bank.
  * @param doffset_vram Destination vram offset.
  * @param sbank_vram Source vram bank.
@@ -251,12 +251,12 @@ void cx16_cpy_vram_from_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram
 
 
 /**
- * @brief Copy block of memory from bram to vram.  
+ * @brief Copy block of memory from bram to vram.
  * Copies num bytes from the source bram bank/pointer to the destination vram bank/offset.
- * 
+ *
  * @param dbank_vram Destination vram bank between 0 and 1.
  * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
- * @param sbank_vram Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255). 
+ * @param sbank_vram Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255).
  * @param sptr_bram Source bram pointer between 0xA000 and 0xBFFF.
  * @param num Amount of bytes to copy.
  */
@@ -282,9 +282,9 @@ void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram
 
 
 /**
- * @brief Set block of memory in vram to a value.  
+ * @brief Set block of memory in vram to a value.
  * Sets num bytes to the destination vram bank/offset to the specified data value.
- * 
+ *
  * @param dbank_vram Destination vram bank between 0 and 1.
  * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
  * @param data The data to be set in word value.

@@ -12,13 +12,13 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __2 = 6
-    .label __3 = 8
-    .label __5 = 6
-    .label i = 2
-    .label i1 = 4
+    .label __2 = 2
+    .label __3 = 4
+    .label __5 = 2
+    .label i = 6
+    .label i1 = 8
     .label __6 = $a
-    .label __7 = 8
+    .label __7 = 4
     lda #<0
     sta.z i
     sta.z i+1
@@ -30,8 +30,8 @@ main: {
     lda.z i+1
     rol
     sta.z __2+1
-    clc
     lda.z __5
+    clc
     adc #<points
     sta.z __5
     lda.z __5+1
@@ -65,15 +65,15 @@ main: {
     lda.z i1+1
     rol
     sta.z __3+1
-    clc
     lda.z __3
+    clc
     adc #<points
     sta.z __6
     lda.z __3+1
     adc #>points
     sta.z __6+1
-    clc
     lda.z __7
+    clc
     adc #<SCREEN
     sta.z __7
     lda.z __7+1

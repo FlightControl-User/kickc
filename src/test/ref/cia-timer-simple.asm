@@ -7,15 +7,15 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Timer Control - Start/stop timer (0:stop, 1: start)
+  /// Timer Control - Start/stop timer (0:stop, 1: start)
   .const CIA_TIMER_CONTROL_START = 1
-  // Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
+  /// Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
   .const CIA_TIMER_CONTROL_B_COUNT_UNDERFLOW_A = $40
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // CIA#2 timer A&B as one single 32-bit value
+  /// CIA#2 timer A&B as one single 32-bit value
   .label CIA2_TIMER_AB = $dd04
   .label SCREEN = $400
 .segment Code
@@ -62,7 +62,11 @@ clock_start: {
 // This uses CIA #2 Timer A+B on the C64, and must be initialized using clock_start()
 clock: {
     .label return = 9
-    // 0xffffffff - *CIA2_TIMER_AB
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_STOP | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Stop the timer
+    lda #0
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
+    // clock_t ticks = 0xffffffff - *CIA2_TIMER_AB
     lda #<$ffffffff
     sec
     sbc CIA2_TIMER_AB
@@ -76,14 +80,18 @@ clock: {
     lda #>$ffffffff>>$10
     sbc CIA2_TIMER_AB+3
     sta.z return+3
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_START | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Start the timer
+    lda #CIA_TIMER_CONTROL_START
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
     // }
     rts
 }
 // Print a unsigned long as HEX at a specific position
-// print_ulong_at(dword zp(9) dw)
+// void print_ulong_at(__zp(9) unsigned long dw, char *at)
 print_ulong_at: {
     .label dw = 9
-    // print_uint_at(>dw, at)
+    // print_uint_at(WORD1(dw), at)
     lda.z dw+2
     sta.z print_uint_at.w
     lda.z dw+3
@@ -93,7 +101,7 @@ print_ulong_at: {
     lda #>SCREEN
     sta.z print_uint_at.at+1
     jsr print_uint_at
-    // print_uint_at(<dw, at+4)
+    // print_uint_at(WORD0(dw), at+4)
     lda.z dw
     sta.z print_uint_at.w
     lda.z dw+1
@@ -107,15 +115,15 @@ print_ulong_at: {
     rts
 }
 // Print a unsigned int as HEX at a specific position
-// print_uint_at(word zp(2) w, byte* zp(4) at)
+// void print_uint_at(__zp(7) unsigned int w, __zp(4) char *at)
 print_uint_at: {
-    .label w = 2
+    .label w = 7
     .label at = 4
-    // print_uchar_at(>w, at)
+    // print_uchar_at(BYTE1(w), at)
     lda.z w+1
     sta.z print_uchar_at.b
     jsr print_uchar_at
-    // print_uchar_at(<w, at+2)
+    // print_uchar_at(BYTE0(w), at+2)
     lda.z w
     sta.z print_uchar_at.b
     lda #2
@@ -130,7 +138,7 @@ print_uint_at: {
     rts
 }
 // Print a char as HEX at a specific position
-// print_uchar_at(byte zp(6) b, byte* zp(4) at)
+// void print_uchar_at(__zp(6) char b, __zp(4) char *at)
 print_uchar_at: {
     .label b = 6
     .label at = 4
@@ -167,9 +175,9 @@ print_uchar_at: {
     rts
 }
 // Print a single char
-// print_char_at(byte register(X) ch, byte* zp(7) at)
+// void print_char_at(__register(X) char ch, __zp(2) char *at)
 print_char_at: {
-    .label at = 7
+    .label at = 2
     // *(at) = ch
     txa
     ldy #0

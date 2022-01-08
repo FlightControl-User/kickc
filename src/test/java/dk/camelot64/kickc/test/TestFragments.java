@@ -1,9 +1,9 @@
 package dk.camelot64.kickc.test;
 
 import dk.camelot64.kickc.CompileLog;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateUsages;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSynthesisResult;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.operators.Operators;
 import org.junit.jupiter.api.AfterAll;
@@ -32,6 +32,11 @@ public class TestFragments {
       CompileLog log = new CompileLog();
       log.setSysOut(true);
       AsmFragmentTemplateUsages.logUsages(asmFragmentTemplateSynthesizer, log, false, false, false, false, false, false);
+   }
+
+   @Test
+   public void testSynthesis() throws IOException {
+      testFragmentExists("vbuz1=pbuz2_derefidx_(pbuz3_derefidx_vbuz4)_plus_pbuz5_derefidx_(pbuz6_derefidx_vbuz4)");
    }
 
    @Test
@@ -140,11 +145,6 @@ public class TestFragments {
       testFragments("fragments-complex", signaturesComplex);
    }
 
-  // @Test
-  // public void testPointers() throws IOException {
-  //    List<String> signatures = Arrays.asList("vbuz1=pbuz2_derefidx_vbuc1");
-  //    testFragments("fragments-complex", signatures);
-  // }
 
 
    @Test
@@ -196,11 +196,11 @@ public class TestFragments {
       asmFragmentTemplateSynthesizer = new AsmFragmentTemplateSynthesizer(TargetCpu.MOS6502X, new File("src/main/fragment/").toPath(), false, new CompileLog());
       log.setSysOut(true);
       //log.setVerboseFragmentLog(true);
-      List<AsmFragmentTemplate> templates =
+      List<AsmFragmentSynthesisResult> templates =
             new ArrayList<>(asmFragmentTemplateSynthesizer.getBestTemplates(signature, log));
       if(templates.size() > 0) {
          log.append("");
-         for(AsmFragmentTemplate template : templates) {
+         for(AsmFragmentSynthesisResult template : templates) {
             AsmFragmentTemplateUsages.logTemplate(log, template, "");
          }
          log.append("");
@@ -227,14 +227,14 @@ public class TestFragments {
 
          String signature = sigs.get(testIdx);
 
-         List<AsmFragmentTemplate> templates =
+         List<AsmFragmentSynthesisResult> templates =
                new ArrayList<>(asmFragmentTemplateSynthesizer.getBestTemplates(signature, log));
-         Collections.sort(templates, Comparator.comparing(AsmFragmentTemplate::getClobber));
+         Collections.sort(templates, Comparator.comparing(AsmFragmentSynthesisResult::getClobber));
          if(templates.size() == 0) {
             log.append("CANNOT SYNTHESIZE " + signature);
          }
 
-         for(AsmFragmentTemplate template : templates) {
+         for(AsmFragmentSynthesisResult template : templates) {
             String prefix = "";
             if(template.isCache()) {
                prefix = "cached ";

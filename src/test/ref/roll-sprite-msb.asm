@@ -7,8 +7,11 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
 .segment Code
 main: {
@@ -37,7 +40,7 @@ main: {
     // }
     rts
 }
-// position_sprite(byte zp(4) spriteno, word zp(2) x)
+// void position_sprite(__zp(4) char spriteno, __zp(2) unsigned int x, char y)
 position_sprite: {
     .const y = $32
     .label spriteno = 4
@@ -49,9 +52,9 @@ position_sprite: {
     // SPRITES_YPOS[spriteno * 2] = y
     lda #y
     sta SPRITES_YPOS,y
-    // <x
+    // BYTE0(x)
     lda.z x
-    // SPRITES_XPOS[spriteno * 2] = <x
+    // SPRITES_XPOS[spriteno * 2] = BYTE0(x)
     sta SPRITES_XPOS,y
     // if (x > 255)
     lda.z x+1

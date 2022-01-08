@@ -11,7 +11,7 @@ Setting inferred volatile on symbol affected by address-of: memoryRemap256M::aVa
 Setting inferred volatile on symbol affected by address-of: memoryRemap256M::xVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Setting inferred volatile on symbol affected by address-of: memoryRemap256M::yVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Setting inferred volatile on symbol affected by address-of: memoryRemap256M::zVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 
 CONTROL FLOW GRAPH SSA
 
@@ -43,12 +43,11 @@ main::@4: scope:[main]  from main::@3 main::@5
   to:main::@6
 main::@5: scope:[main]  from main::@4
   main::col#3 = phi( main::@4/main::col#2 )
-  main::$2 = < main::col#3
-  *main::col#3 = main::$2
+  *main::col#3 = (char)main::col#3
   main::col#1 = ++ main::col#3
   to:main::@4
 main::@6: scope:[main]  from main::@4 main::@6
-  *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)
+  *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)
   to:main::@6
 main::@return: scope:[main]  from
   return 
@@ -56,7 +55,7 @@ main::@return: scope:[main]  from
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -65,29 +64,28 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-constant byte* const COLORS = (byte*)$d800
-constant const byte CRAM2K = 1
-constant volatile byte* const IO_BANK = (byte*)$d030
-constant volatile byte* const IO_KEY = (byte*)$d02f
-constant byte OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-constant byte OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-constant byte* const SCREEN = (byte*)$800
-constant struct MOS6569_VICII* const VICII = (struct MOS6569_VICII*)$d000
+__constant char * const COLORS = (char *)$d800
+__constant const char CRAM2K = 1
+__constant volatile char * const IO_BANK = (char *)$d030
+__constant volatile char * const IO_KEY = (char *)$d02f
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char * const SCREEN = (char *)$800
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
 void __start()
 void main()
-bool~ main::$0
-bool~ main::$1
-byte~ main::$2
-byte* main::col
-byte* main::col#0
-byte* main::col#1
-byte* main::col#2
-byte* main::col#3
-byte* main::sc
-byte* main::sc#0
-byte* main::sc#1
-byte* main::sc#2
-byte* main::sc#3
+bool main::$0
+bool main::$1
+char *main::col
+char *main::col#0
+char *main::col#1
+char *main::col#2
+char *main::col#3
+char *main::sc
+char *main::sc#0
+char *main::sc#1
+char *main::sc#2
+char *main::sc#3
 
 Adding number conversion cast (unumber) $47 in *IO_KEY = $47
 Adding number conversion cast (unumber) $53 in *IO_KEY = $53
@@ -97,20 +95,20 @@ Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast *IO_KEY = (unumber)$47
 Inlining cast *IO_KEY = (unumber)$53
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 53295
-Simplifying constant pointer cast (byte*) 53296
-Simplifying constant pointer cast (struct MOS6569_VICII*) 53248
-Simplifying constant pointer cast (byte*) 2048
-Simplifying constant pointer cast (byte*) 55296
+Simplifying constant pointer cast (char *) 53295
+Simplifying constant pointer cast (char *) 53296
+Simplifying constant pointer cast (struct MOS6569_VICII *) 53248
+Simplifying constant pointer cast (char *) 2048
+Simplifying constant pointer cast (char *) 55296
 Simplifying constant integer cast $47
 Simplifying constant integer cast $53
 Simplifying constant integer cast $7d0
 Simplifying constant integer cast $7d0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $47
-Finalized unsigned number type (byte) $53
-Finalized unsigned number type (word) $7d0
-Finalized unsigned number type (word) $7d0
+Finalized unsigned number type (char) $47
+Finalized unsigned number type (char) $53
+Finalized unsigned number type (unsigned int) $7d0
+Finalized unsigned number type (unsigned int) $7d0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias main::sc#2 = main::sc#3 
 Alias main::col#2 = main::col#3 
@@ -133,15 +131,15 @@ Inlining constant with var siblings main::col#0
 Constant inlined main::col#0 = COLORS
 Constant inlined main::sc#0 = SCREEN
 Successful SSA optimization Pass2ConstantInlining
-Finalized unsigned number type (byte) 8
-Finalized unsigned number type (byte) 8
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (char) 8
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main::@3
 CALL GRAPH
 
 Created 2 initial phi equivalence classes
-Coalesced [13] main::col#4 = main::col#1
-Coalesced [16] main::sc#4 = main::sc#1
+Coalesced [12] main::col#4 = main::col#1
+Coalesced [15] main::sc#4 = main::sc#1
 Coalesced down to 2 phi equivalence classes
 Culled Empty Block label main::@3
 Renumbering block main::@4 to main::@3
@@ -166,56 +164,50 @@ main::@3: scope:[main]  from main::@1 main::@4
   [7] if(main::col#2<COLORS+$7d0) goto main::@4
   to:main::@5
 main::@5: scope:[main]  from main::@3 main::@5
-  [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)
+  [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)
   to:main::@5
 main::@4: scope:[main]  from main::@3
-  [9] main::$2 = < main::col#2
-  [10] *main::col#2 = main::$2
-  [11] main::col#1 = ++ main::col#2
+  [9] *main::col#2 = (char)main::col#2
+  [10] main::col#1 = ++ main::col#2
   to:main::@3
 main::@2: scope:[main]  from main::@1
-  [12] *main::sc#2 = '*'
-  [13] main::sc#1 = ++ main::sc#2
+  [11] *main::sc#2 = '*'
+  [12] main::sc#1 = ++ main::sc#2
   to:main::@1
 
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte~ main::$2 22.0
-byte* main::col
-byte* main::col#1 22.0
-byte* main::col#2 13.75
-byte* main::sc
-byte* main::sc#1 22.0
-byte* main::sc#2 14.666666666666666
+char *main::col
+char *main::col#1 // 22.0
+char *main::col#2 // 14.666666666666666
+char *main::sc
+char *main::sc#1 // 22.0
+char *main::sc#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::sc#2 main::sc#1 ]
 [ main::col#2 main::col#1 ]
-Added variable main::$2 to live range equivalence class [ main::$2 ]
 Complete equivalence classes
 [ main::sc#2 main::sc#1 ]
 [ main::col#2 main::col#1 ]
-[ main::$2 ]
 Allocated zp[2]:2 [ main::sc#2 main::sc#1 ]
 Allocated zp[2]:4 [ main::col#2 main::col#1 ]
-Allocated zp[1]:6 [ main::$2 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement asm { sei lda#0 tax tay taz map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
-Statement [1] *IO_KEY = $47 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] *IO_KEY = $53 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] *IO_KEY = $47 [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [2] *IO_KEY = $53 [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [3] *IO_BANK = *IO_BANK | CRAM2K [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] if(main::sc#2<SCREEN+$7d0) goto main::@2 [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a 
 Statement [7] if(main::col#2<COLORS+$7d0) goto main::@4 [ main::col#2 ] (  [ main::col#2 ] { }  ) always clobbers reg byte a 
-Statement [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [10] *main::col#2 = main::$2 [ main::col#2 ] (  [ main::col#2 ] { }  ) always clobbers reg byte y 
-Statement [12] *main::sc#2 = '*' [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [9] *main::col#2 = (char)main::col#2 [ main::col#2 ] (  [ main::col#2 ] { }  ) always clobbers reg byte a reg byte y 
+Statement [11] *main::sc#2 = '*' [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
 Potential registers zp[2]:2 [ main::sc#2 main::sc#1 ] : zp[2]:2 , 
 Potential registers zp[2]:4 [ main::col#2 main::col#1 ] : zp[2]:4 , 
-Potential registers zp[1]:6 [ main::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , reg byte z , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 36.67: zp[2]:2 [ main::sc#2 main::sc#1 ] 35.75: zp[2]:4 [ main::col#2 main::col#1 ] 22: zp[1]:6 [ main::$2 ] 
+Uplift Scope [main] 36.67: zp[2]:2 [ main::sc#2 main::sc#1 ] 36.67: zp[2]:4 [ main::col#2 main::col#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -226,7 +218,7 @@ Uplift Scope [DMA_LIST_F018A]
 Uplift Scope [DMA_LIST_F018B] 
 Uplift Scope [] 
 
-Uplifting [main] best 1154 combination zp[2]:2 [ main::sc#2 main::sc#1 ] zp[2]:4 [ main::col#2 main::col#1 ] reg byte a [ main::$2 ] 
+Uplifting [main] best 1154 combination zp[2]:2 [ main::sc#2 main::sc#1 ] zp[2]:4 [ main::col#2 main::col#1 ] 
 Uplifting [MOS6526_CIA] best 1154 combination 
 Uplifting [MOS6569_VICII] best 1154 combination 
 Uplifting [MOS6581_SID] best 1154 combination 
@@ -240,9 +232,12 @@ Uplifting [] best 1154 combination
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
 // Test a few VIC 3/4 features
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -257,15 +252,15 @@ ASSEMBLER BEFORE OPTIMIZATION
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
   // Global Constants & labels
-  // Map 2nd KB of colour RAM $DC00-$DFFF (hiding CIA's)
+  /// Map 2nd KB of colour RAM $DC00-$DFFF (hiding CIA's)
   .const CRAM2K = 1
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  // I/O Personality selection
+  /// I/O Personality selection
   .label IO_KEY = $d02f
-  // C65 Banking Register
+  /// C65 Banking Register
   .label IO_BANK = $d030
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $800
   .label COLORS = $d800
@@ -285,11 +280,11 @@ main: {
     eom
     // [1] *IO_KEY = $47 -- _deref_pbuc1=vbuc2 
     // Enable the VIC 4
-    lda #$47
-    sta IO_KEY
+    ldz #$47
+    stz IO_KEY
     // [2] *IO_KEY = $53 -- _deref_pbuc1=vbuc2 
-    lda #$53
-    sta IO_KEY
+    ldz #$53
+    stz IO_KEY
     // [3] *IO_BANK = *IO_BANK | CRAM2K -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Enable 2K Color RAM
     lda #CRAM2K
@@ -338,18 +333,17 @@ main: {
     jmp __b5
     // main::@5
   __b5:
-    // [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) -- _deref_pbuc1=_deref_pbuc2 
+    // [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) -- _deref_pbuc1=_deref_pbuc2 
     lda VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     jmp __b5
     // main::@4
   __b4:
-    // [9] main::$2 = < main::col#2 -- vbuaa=_lo_pbuz1 
+    // [9] *main::col#2 = (char)main::col#2 -- _deref_pbuz1=_byte_pbuz1 
     lda.z col
-    // [10] *main::col#2 = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (col),y
-    // [11] main::col#1 = ++ main::col#2 -- pbuz1=_inc_pbuz1 
+    // [10] main::col#1 = ++ main::col#2 -- pbuz1=_inc_pbuz1 
     inw.z col
     // [6] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
   __b3_from___b4:
@@ -357,11 +351,11 @@ main: {
     jmp __b3
     // main::@2
   __b2:
-    // [12] *main::sc#2 = '*' -- _deref_pbuz1=vbuc1 
+    // [11] *main::sc#2 = '*' -- _deref_pbuz1=vbuc1 
     lda #'*'
     ldy #0
     sta (sc),y
-    // [13] main::sc#1 = ++ main::sc#2 -- pbuz1=_inc_pbuz1 
+    // [12] main::sc#1 = ++ main::sc#2 -- pbuz1=_inc_pbuz1 
     inw.z sc
     // [4] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
   __b1_from___b2:
@@ -382,26 +376,24 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-constant byte* const COLORS = (byte*) 55296
-constant const byte CRAM2K = 1
-constant volatile byte* const IO_BANK = (byte*) 53296
-constant volatile byte* const IO_KEY = (byte*) 53295
-constant byte OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-constant byte OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-constant byte* const SCREEN = (byte*) 2048
-constant struct MOS6569_VICII* const VICII = (struct MOS6569_VICII*) 53248
+__constant char * const COLORS = (char *) 55296
+__constant const char CRAM2K = 1
+__constant volatile char * const IO_BANK = (char *) 53296
+__constant volatile char * const IO_KEY = (char *) 53295
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char * const SCREEN = (char *) 2048
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
 void main()
-byte~ main::$2 reg byte a 22.0
-byte* main::col
-byte* main::col#1 col zp[2]:4 22.0
-byte* main::col#2 col zp[2]:4 13.75
-byte* main::sc
-byte* main::sc#1 sc zp[2]:2 22.0
-byte* main::sc#2 sc zp[2]:2 14.666666666666666
+char *main::col
+char *main::col#1 // col zp[2]:4 22.0
+char *main::col#2 // col zp[2]:4 14.666666666666666
+char *main::sc
+char *main::sc#1 // sc zp[2]:2 22.0
+char *main::sc#2 // sc zp[2]:2 14.666666666666666
 
 zp[2]:2 [ main::sc#2 main::sc#1 ]
 zp[2]:4 [ main::col#2 main::col#1 ]
-reg byte a [ main::$2 ]
 
 
 FINAL ASSEMBLER
@@ -409,9 +401,12 @@ Score: 1064
 
   // File Comments
 // Test a few VIC 3/4 features
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -426,15 +421,15 @@ Score: 1064
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
   // Global Constants & labels
-  // Map 2nd KB of colour RAM $DC00-$DFFF (hiding CIA's)
+  /// Map 2nd KB of colour RAM $DC00-$DFFF (hiding CIA's)
   .const CRAM2K = 1
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  // I/O Personality selection
+  /// I/O Personality selection
   .label IO_KEY = $d02f
-  // C65 Banking Register
+  /// C65 Banking Register
   .label IO_BANK = $d030
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $800
   .label COLORS = $d800
@@ -456,12 +451,12 @@ main: {
     // *IO_KEY = 0x47
     // [1] *IO_KEY = $47 -- _deref_pbuc1=vbuc2 
     // Enable the VIC 4
-    lda #$47
-    sta IO_KEY
+    ldz #$47
+    stz IO_KEY
     // *IO_KEY = 0x53
     // [2] *IO_KEY = $53 -- _deref_pbuc1=vbuc2 
-    lda #$53
-    sta IO_KEY
+    ldz #$53
+    stz IO_KEY
     // *IO_BANK |= CRAM2K
     // [3] *IO_BANK = *IO_BANK | CRAM2K -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Enable 2K Color RAM
@@ -509,21 +504,19 @@ main: {
     // main::@5
   __b5:
     // VICII->BORDER_COLOR = VICII->RASTER
-    // [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) -- _deref_pbuc1=_deref_pbuc2 
+    // [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) -- _deref_pbuc1=_deref_pbuc2 
     lda VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     jmp __b5
     // main::@4
   __b4:
-    // <col
-    // [9] main::$2 = < main::col#2 -- vbuaa=_lo_pbuz1 
+    // *col = (char)col
+    // [9] *main::col#2 = (char)main::col#2 -- _deref_pbuz1=_byte_pbuz1 
     lda.z col
-    // *col = <col
-    // [10] *main::col#2 = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (col),y
     // for( char *col = COLORS; col<COLORS+2000; col++)
-    // [11] main::col#1 = ++ main::col#2 -- pbuz1=_inc_pbuz1 
+    // [10] main::col#1 = ++ main::col#2 -- pbuz1=_inc_pbuz1 
     inw.z col
     // [6] phi from main::@4 to main::@3 [phi:main::@4->main::@3]
     // [6] phi main::col#2 = main::col#1 [phi:main::@4->main::@3#0] -- register_copy 
@@ -531,12 +524,12 @@ main: {
     // main::@2
   __b2:
     // *sc = '*'
-    // [12] *main::sc#2 = '*' -- _deref_pbuz1=vbuc1 
+    // [11] *main::sc#2 = '*' -- _deref_pbuz1=vbuc1 
     lda #'*'
     ldy #0
     sta (sc),y
     // for( char *sc = SCREEN; sc<SCREEN+2000; sc++)
-    // [13] main::sc#1 = ++ main::sc#2 -- pbuz1=_inc_pbuz1 
+    // [12] main::sc#1 = ++ main::sc#2 -- pbuz1=_inc_pbuz1 
     inw.z sc
     // [4] phi from main::@2 to main::@1 [phi:main::@2->main::@1]
     // [4] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 

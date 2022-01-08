@@ -9,15 +9,15 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label w = 3
-    .label h = 2
+    .label w = 2
+    .label h = 4
     lda #0
     sta.z h
   // constant array
   __b1:
     ldx #4
   __b2:
-    // word w = { his[h], l }
+    // word w = MAKEWORD( his[h], l )
     ldy.z h
     lda his,y
     sta.z w+1

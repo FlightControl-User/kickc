@@ -12,10 +12,10 @@
   .const OFFSET_STRUCT_BALL_SYM = 2
 .segment Code
 main: {
-    .label __2 = 4
-    .label __8 = 4
-    .label i = 2
-    .label __10 = 4
+    .label __2 = 2
+    .label __8 = 2
+    .label i = 4
+    .label __10 = 2
     lda #<0
     sta.z i
     sta.z i+1
@@ -37,15 +37,15 @@ main: {
     lda.z i+1
     rol
     sta.z __10+1
-    lda.z __2
     clc
+    lda.z __2
     adc.z i
     sta.z __2
     lda.z __2+1
     adc.z i+1
     sta.z __2+1
-    clc
     lda.z __8
+    clc
     adc #<balls
     sta.z __8
     lda.z __8+1

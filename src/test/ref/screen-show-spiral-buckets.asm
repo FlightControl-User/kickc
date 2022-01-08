@@ -8,45 +8,47 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
   // The number of iterations performed during 16-bit CORDIC atan2 calculation
   .const CORDIC_ITERATIONS_16 = $f
   // Char to fill with
   .const FILL_CHAR = '*'
   // The number of buckets in our bucket sort
   .const NUM_BUCKETS = $30
-  .const SIZEOF_BYTE = 1
+  .const SIZEOF_CHAR = 1
   .const SIZEOF_POINTER = 2
   // The number of squares to pre-calculate. Limits what values sqr() can calculate and the result of sqrt()
   .const NUM_SQUARES = $30
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
   // Screen containing angle to center
   .label SCREEN_FILL = $400
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   // Head of the heap. Moved backward each malloc()
-  .label heap_head = 3
+  .label heap_head = $18
   // Squares for each char value SQUARES[i] = i*i
   // Initialized by init_squares()
-  .label SQUARES = 6
+  .label SQUARES = $14
   // Screen containing distance to center
-  .label SCREEN_DIST = $1d
+  .label SCREEN_DIST = $21
   // Screen containing angle to center
-  .label SCREEN_ANGLE = $14
+  .label SCREEN_ANGLE = $2a
   // Array containing the bucket size for each of the distance buckets
-  .label BUCKET_SIZES = $16
+  .label BUCKET_SIZES = $26
   // Buckets containing screen indices for each distance from the center.
   // BUCKETS[dist] is an array of words containing screen indices.
   // The size of the array BUCKETS[dist] is BUCKET_SIZES[dist]
-  .label BUCKETS = $18
+  .label BUCKETS = $28
   // Current index into each bucket. Used while populating the buckets. (After population the end the values will be equal to the bucket sizes)
-  .label BUCKET_IDX = $1f
+  .label BUCKET_IDX = $23
 .segment Code
 __start: {
-    // malloc(1000)
+    // byte* SCREEN_DIST = malloc(1000)
     lda #<$3e8
     sta.z malloc.size
     lda #>$3e8
@@ -56,50 +58,51 @@ __start: {
     lda #>HEAP_TOP
     sta.z heap_head+1
     jsr malloc
-    // malloc(1000)
+    // byte* SCREEN_DIST = malloc(1000)
     lda.z malloc.mem
     sta.z SCREEN_DIST
     lda.z malloc.mem+1
     sta.z SCREEN_DIST+1
+    // byte* SCREEN_ANGLE= malloc(1000)
     lda #<$3e8
     sta.z malloc.size
     lda #>$3e8
     sta.z malloc.size+1
     jsr malloc
-    // malloc(1000)
+    // byte* SCREEN_ANGLE= malloc(1000)
     lda.z malloc.mem
     sta.z SCREEN_ANGLE
     lda.z malloc.mem+1
     sta.z SCREEN_ANGLE+1
-    // malloc(NUM_BUCKETS*sizeof(byte))
-    lda #<NUM_BUCKETS*SIZEOF_BYTE
+    // byte* BUCKET_SIZES = malloc(NUM_BUCKETS*sizeof(byte))
+    lda #<NUM_BUCKETS*SIZEOF_CHAR
     sta.z malloc.size
-    lda #>NUM_BUCKETS*SIZEOF_BYTE
+    lda #>NUM_BUCKETS*SIZEOF_CHAR
     sta.z malloc.size+1
     jsr malloc
-    // malloc(NUM_BUCKETS*sizeof(byte))
+    // byte* BUCKET_SIZES = malloc(NUM_BUCKETS*sizeof(byte))
     lda.z malloc.mem
     sta.z BUCKET_SIZES
     lda.z malloc.mem+1
     sta.z BUCKET_SIZES+1
-    // malloc(NUM_BUCKETS*sizeof(word*))
+    // word** BUCKETS = malloc(NUM_BUCKETS*sizeof(word*))
     lda #<NUM_BUCKETS*SIZEOF_POINTER
     sta.z malloc.size
     lda #>NUM_BUCKETS*SIZEOF_POINTER
     sta.z malloc.size+1
     jsr malloc
-    // malloc(NUM_BUCKETS*sizeof(word*))
+    // word** BUCKETS = malloc(NUM_BUCKETS*sizeof(word*))
     lda.z malloc.mem
     sta.z BUCKETS
     lda.z malloc.mem+1
     sta.z BUCKETS+1
-    // malloc(NUM_BUCKETS*sizeof(byte))
-    lda #<NUM_BUCKETS*SIZEOF_BYTE
+    // byte* BUCKET_IDX = malloc(NUM_BUCKETS*sizeof(byte))
+    lda #<NUM_BUCKETS*SIZEOF_CHAR
     sta.z malloc.size
-    lda #>NUM_BUCKETS*SIZEOF_BYTE
+    lda #>NUM_BUCKETS*SIZEOF_CHAR
     sta.z malloc.size+1
     jsr malloc
-    // malloc(NUM_BUCKETS*sizeof(byte))
+    // byte* BUCKET_IDX = malloc(NUM_BUCKETS*sizeof(byte))
     lda.z malloc.mem
     sta.z BUCKET_IDX
     lda.z malloc.mem+1
@@ -109,10 +112,10 @@ __start: {
 }
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
-// malloc(word zp(6) size)
+// void * malloc(__zp($14) unsigned int size)
 malloc: {
-    .label mem = 6
-    .label size = 6
+    .label mem = $14
+    .label size = $14
     // unsigned char* mem = heap_head-size
     lda.z heap_head
     sec
@@ -130,18 +133,18 @@ malloc: {
     rts
 }
 main: {
-    .label bucket = $1a
-    .label bucket_size = $1c
+    .label bucket = 4
+    .label bucket_size = $1e
     // Animate a spiral walking through the buckets one at a time
-    .label bucket_idx = 2
-    .label offset = 6
-    .label fill = $1d
-    .label angle = $1f
+    .label bucket_idx = $25
+    .label offset = $14
+    .label fill = $21
+    .label angle = $23
     // Find the minimum unfilled angle in the current bucket
-    .label min_angle = 5
-    .label fill1 = 3
-    .label min_offset = 3
-    .label min_offset_1 = 6
+    .label min_angle = $1d
+    .label fill1 = $18
+    .label min_offset = $18
+    .label min_offset_1 = $14
     // asm
     sei
     // init_dist_screen(SCREEN_DIST)
@@ -203,8 +206,9 @@ main: {
     beq __b4
   !:
     // byte* fill = SCREEN_FILL+min_offset
-    clc
+    // Found something to fill!
     lda.z fill1
+    clc
     adc #<SCREEN_FILL
     sta.z fill1
     lda.z fill1+1
@@ -245,8 +249,8 @@ main: {
     lda (bucket),y
     sta.z offset+1
     // byte* fill = SCREEN_FILL+offset
-    clc
     lda.z offset
+    clc
     adc #<SCREEN_FILL
     sta.z fill
     lda.z offset+1
@@ -299,22 +303,22 @@ main: {
 // Populates 1000 bytes (a screen) with values representing the distance to the center.
 // The actual value stored is distance*2 to increase precision
 // Utilizes symmetry around the center
-// init_dist_screen(byte* zp($26) screen)
+// void init_dist_screen(__zp($1b) char *screen)
 init_dist_screen: {
-    .label screen = $26
-    .label screen_bottomline = 8
-    .label yds = $21
-    .label screen_topline = $26
-    .label y = $1c
-    .label xds = $23
-    .label ds = $23
-    .label x = $a
-    .label xb = $b
+    .label screen = $1b
+    .label screen_bottomline = $1f
+    .label yds = $16
+    .label screen_topline = $1b
+    .label y = $1e
+    .label xds = $10
+    .label ds = $10
+    .label x = $13
+    .label xb = $12
     // init_squares()
     jsr init_squares
     // byte *screen_bottomline = screen+40*24
-    clc
     lda.z screen
+    clc
     adc #<$28*$18
     sta.z screen_bottomline
     lda.z screen+1
@@ -333,14 +337,13 @@ init_dist_screen: {
     sec
     adc #$18
   __b4:
-    // sqr(yd)
+    // word yds = sqr(yd)
     jsr sqr
-    // sqr(yd)
+    // word yds = sqr(yd)
     lda.z sqr.return
     sta.z sqr.return_1
     lda.z sqr.return+1
     sta.z sqr.return_1+1
-    // word yds = sqr(yd)
     lda #$27
     sta.z xb
     lda #0
@@ -384,21 +387,19 @@ init_dist_screen: {
     sec
     adc #$27
   __b10:
-    // sqr(xd)
+    // word xds = sqr(xd)
     jsr sqr
-    // sqr(xd)
     // word xds = sqr(xd)
     // word ds = xds+yds
-    lda.z ds
     clc
+    lda.z ds
     adc.z yds
     sta.z ds
     lda.z ds+1
     adc.z yds+1
     sta.z ds+1
-    // sqrt(ds)
-    jsr sqrt
     // byte d = sqrt(ds)
+    jsr sqrt
     // screen_topline[x] = d
     ldy.z x
     sta (screen_topline),y
@@ -426,22 +427,22 @@ init_dist_screen: {
 }
 // Populates 1000 bytes (a screen) with values representing the angle to the center.
 // Utilizes symmetry around the center
-// init_angle_screen(byte* zp(8) screen)
+// void init_angle_screen(__zp($1f) char *screen)
 init_angle_screen: {
-    .label __7 = $10
-    .label screen = 8
-    .label screen_bottomline = 8
-    .label xw = $21
-    .label yw = $23
-    .label angle_w = $10
-    .label ang_w = $25
-    .label x = $a
-    .label xb = $b
-    .label screen_topline = $26
-    .label y = $1c
+    .label __9 = 8
+    .label screen = $1f
+    .label screen_bottomline = $1f
+    .label xw = $16
+    .label yw = $10
+    .label angle_w = 8
+    .label ang_w = $1a
+    .label x = $13
+    .label xb = $12
+    .label screen_topline = $1b
+    .label y = $1e
     // byte* screen_topline = screen+40*12
-    clc
     lda.z screen_bottomline
+    clc
     adc #<$28*$c
     sta.z screen_bottomline
     lda.z screen_bottomline+1
@@ -494,29 +495,28 @@ init_angle_screen: {
     eor #$ff
     sec
     adc #$27
-    // signed word xw = (signed word)(word){ 39-x*2, 0 }
+    // MAKEWORD( 39-x*2, 0 )
     ldy #0
     sta.z xw+1
     sty.z xw
     // y*2
     lda.z y
     asl
-    // signed word yw = (signed word)(word){ y*2, 0 }
+    // MAKEWORD( y*2, 0 )
     sta.z yw+1
     sty.z yw
-    // atan2_16(xw, yw)
-    jsr atan2_16
     // word angle_w = atan2_16(xw, yw)
+    jsr atan2_16
     // angle_w+0x0080
     lda #$80
     clc
-    adc.z __7
-    sta.z __7
+    adc.z __9
+    sta.z __9
     bcc !+
-    inc.z __7+1
+    inc.z __9+1
   !:
-    // byte ang_w = >(angle_w+0x0080)
-    lda.z __7+1
+    // byte ang_w = BYTE1(angle_w+0x0080)
+    lda.z __9+1
     sta.z ang_w
     // screen_bottomline[xb] = ang_w
     ldy.z xb
@@ -546,24 +546,24 @@ init_angle_screen: {
     jmp __b2
 }
 // Initialize buckets containing indices of chars on the screen with specific distances to the center.
-// init_buckets(byte* zp($1d) screen)
+// void init_buckets(__zp($21) char *screen)
 init_buckets: {
-    .label __4 = 6
-    .label __7 = $26
-    .label __11 = $28
-    .label __12 = $2a
-    .label __14 = $2a
-    .label screen = $1d
-    .label dist = $12
-    .label i1 = $1a
+    .label __4 = $14
+    .label __7 = $1b
+    .label __11 = $a
+    .label __12 = 6
+    .label __14 = 6
+    .label screen = $21
+    .label dist = 2
+    .label i1 = 4
     .label i2 = $c
-    .label distance = $25
-    .label bucket = $2a
+    .label distance = $1a
+    .label bucket = 6
     .label dist_1 = $e
-    .label i4 = $10
-    .label __15 = 6
-    .label __16 = $28
-    .label __17 = $2a
+    .label i4 = 8
+    .label __15 = $14
+    .label __16 = $a
+    .label __17 = 6
     ldy #0
   // Init bucket sizes to 0
   __b1:
@@ -586,8 +586,8 @@ init_buckets: {
     ldy #0
     lda (dist),y
     tay
-    lda (BUCKET_SIZES),y
     clc
+    lda (BUCKET_SIZES),y
     adc #1
     sta (BUCKET_SIZES),y
     // dist++;
@@ -654,10 +654,9 @@ init_buckets: {
     inc.z i2+1
   !:
     lda.z i2+1
-    cmp #>NUM_BUCKETS-1+1
     bne __b4
     lda.z i2
-    cmp #<NUM_BUCKETS-1+1
+    cmp #NUM_BUCKETS-1+1
     bne __b4
     ldy #0
   // Iterate all distances and fill the buckets with indices into the screens
@@ -721,8 +720,8 @@ init_buckets: {
     sta (bucket),y
     // BUCKET_IDX[distance]++;
     ldy.z distance
-    lda (BUCKET_IDX),y
     clc
+    lda (BUCKET_IDX),y
     adc #1
     sta (BUCKET_IDX),y
     // *dist++;
@@ -747,12 +746,12 @@ init_buckets: {
 // Initialize squares table
 // Uses iterative formula (x+1)^2 = x^2 + 2*x + 1
 init_squares: {
-    .label squares = $1a
-    .label sqr = $12
+    .label squares = 4
+    .label sqr = 2
     // malloc(NUM_SQUARES*sizeof(unsigned int))
-    lda #<NUM_SQUARES*SIZEOF_WORD
+    lda #<NUM_SQUARES*SIZEOF_UNSIGNED_INT
     sta.z malloc.size
-    lda #>NUM_SQUARES*SIZEOF_WORD
+    lda #>NUM_SQUARES*SIZEOF_UNSIGNED_INT
     sta.z malloc.size+1
     jsr malloc
     // malloc(NUM_SQUARES*sizeof(unsigned int))
@@ -780,7 +779,7 @@ init_squares: {
     lda.z sqr+1
     sta (squares),y
     // *squares++ = sqr;
-    lda #SIZEOF_WORD
+    lda #SIZEOF_UNSIGNED_INT
     clc
     adc.z squares
     sta.z squares
@@ -806,10 +805,10 @@ init_squares: {
 }
 // Find the square of a char value
 // Uses a table of squares that must be initialized by calling init_squares()
-// sqr(byte register(A) val)
+// __zp($10) unsigned int sqr(__register(A) char val)
 sqr: {
-    .label return = $23
-    .label return_1 = $21
+    .label return = $10
+    .label return_1 = $16
     // return SQUARES[val];
     asl
     tay
@@ -824,19 +823,18 @@ sqr: {
 // Find the (integer) square root of a unsigned int value
 // If the square is not an integer then it returns the largest integer N where N*N <= val
 // Uses a table of squares that must be initialized by calling init_squares()
-// sqrt(word zp($23) val)
+// __register(A) char sqrt(__zp($10) unsigned int val)
 sqrt: {
-    .label __1 = $12
-    .label __2 = $12
-    .label found = $12
-    .label val = $23
-    // bsearch16u(val, SQUARES, NUM_SQUARES)
+    .label __1 = 2
+    .label __2 = 2
+    .label found = 2
+    .label val = $10
+    // unsigned int* found = bsearch16u(val, SQUARES, NUM_SQUARES)
     lda.z SQUARES
     sta.z bsearch16u.items
     lda.z SQUARES+1
     sta.z bsearch16u.items+1
     jsr bsearch16u
-    // bsearch16u(val, SQUARES, NUM_SQUARES)
     // unsigned int* found = bsearch16u(val, SQUARES, NUM_SQUARES)
     // found-SQUARES
     lda.z __2
@@ -856,18 +854,18 @@ sqrt: {
 // Find the atan2(x, y) - which is the angle of the line from (0,0) to (x,y)
 // Finding the angle requires a binary search using CORDIC_ITERATIONS_16
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
-// atan2_16(signed word zp($21) x, signed word zp($23) y)
+// __zp(8) unsigned int atan2_16(__zp($16) int x, __zp($10) int y)
 atan2_16: {
     .label __2 = $c
     .label __7 = $e
     .label yi = $c
     .label xi = $e
-    .label angle = $10
-    .label xd = $1a
-    .label yd = $12
-    .label return = $10
-    .label x = $21
-    .label y = $23
+    .label angle = 8
+    .label xd = 4
+    .label yd = 2
+    .label return = 8
+    .label x = $16
+    .label y = $10
     // (y>=0)?y:-y
     lda.z y+1
     bmi !__b1+
@@ -911,8 +909,8 @@ atan2_16: {
     lda.z x+1
     bpl __b7
     // angle = 0x8000-angle
-    sec
     lda #<$8000
+    sec
     sbc.z angle
     sta.z angle
     lda #>$8000
@@ -974,8 +972,8 @@ atan2_16: {
     sbc.z yd+1
     sta.z xi+1
     // yi += xd
-    lda.z yi
     clc
+    lda.z yi
     adc.z xd
     sta.z yi
     lda.z yi+1
@@ -985,8 +983,8 @@ atan2_16: {
     txa
     asl
     tay
-    sec
     lda.z angle
+    sec
     sbc CORDIC_ATAN2_ANGLES_16,y
     sta.z angle
     lda.z angle+1
@@ -1002,8 +1000,8 @@ atan2_16: {
     jmp __b10
   __b18:
     // xi += yd
-    lda.z xi
     clc
+    lda.z xi
     adc.z yd
     sta.z xi
     lda.z xi+1
@@ -1072,14 +1070,14 @@ atan2_16: {
 // - items - Pointer to the start of the array to search in
 // - num - The number of items in the array
 // Returns pointer to an entry in the array that matches the search key
-// bsearch16u(word zp($23) key, word* zp($12) items, byte register(X) num)
+// __zp(2) unsigned int * bsearch16u(__zp($10) unsigned int key, __zp(2) unsigned int *items, __register(X) char num)
 bsearch16u: {
-    .label __2 = $12
-    .label pivot = $28
-    .label result = $2a
-    .label return = $12
-    .label items = $12
-    .label key = $23
+    .label __2 = 2
+    .label pivot = $a
+    .label result = 6
+    .label return = 2
+    .label items = 2
+    .label key = $10
     ldx #NUM_SQUARES
   __b3:
     // while (num > 0)
@@ -1098,7 +1096,7 @@ bsearch16u: {
     bcc __b2
     sec
     lda.z __2
-    sbc #1*SIZEOF_WORD
+    sbc #1*SIZEOF_UNSIGNED_INT
     sta.z __2
     lda.z __2+1
     sbc #0
@@ -1110,7 +1108,7 @@ bsearch16u: {
     // num >> 1
     txa
     lsr
-    // items + (num >> 1)
+    // unsigned int* pivot = items + (num >> 1)
     asl
     clc
     adc.z items
@@ -1145,7 +1143,7 @@ bsearch16u: {
     beq __b7
   !:
     // items = pivot+1
-    lda #1*SIZEOF_WORD
+    lda #1*SIZEOF_UNSIGNED_INT
     clc
     adc.z pivot
     sta.z items

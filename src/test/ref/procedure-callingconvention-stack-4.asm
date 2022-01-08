@@ -10,7 +10,7 @@
 :BasicUpstart(__start)
   .const STACK_BASE = $103
   .label SCREEN = $400
-  .label i = 3
+  .label i = 4
 .segment Code
 __start: {
     // char i = 0
@@ -19,12 +19,12 @@ __start: {
     jsr main
     rts
 }
-// plus(byte zp(4) a, byte register(A) b)
+// __register(A) char plus(__zp(2) char a, __register(A) char b)
 plus: {
     .const OFFSET_STACK_A = 1
     .const OFFSET_STACK_B = 0
-    .const OFFSET_STACK_RETURN = 1
-    .label a = 4
+    .const OFFSET_STACK_RETURN_1 = 1
+    .label a = 2
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a
@@ -37,25 +37,24 @@ plus: {
     adc.z a
     // }
     tsx
-    sta STACK_BASE+OFFSET_STACK_RETURN,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_1,x
     rts
 }
 main: {
-    .label a = 2
+    .label a = 3
     lda #0
     sta.z a
   __b1:
     // char v = a+1
     ldx.z a
     inx
-    // plus('0', v)
+    // char w = plus('0', v)
     lda #'0'
     pha
     txa
     pha
     jsr plus
     pla
-    // char w = plus('0', v)
     pla
     // w+a
     clc

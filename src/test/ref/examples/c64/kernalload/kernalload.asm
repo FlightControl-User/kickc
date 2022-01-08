@@ -14,15 +14,18 @@
 .segment Basic
 :BasicUpstart(main)
 .segment Code
-  // The offset of the sprite pointers from the screen start address
+  /// The offset of the sprite pointers from the screen start address
   .const OFFSET_SPRITE_PTRS = $3f8
   .const GREEN = 5
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   // Address to load to
   .label LOAD_SPRITE = $3000
@@ -31,9 +34,9 @@
 .segment Code
 main: {
     .const toSpritePtr1_return = LOAD_SPRITE/$40
-    // loadFileToMemory(8, "SPRITE", LOAD_SPRITE)
-    jsr loadFileToMemory
     // char status = loadFileToMemory(8, "SPRITE", LOAD_SPRITE)
+    // Load sprite file into memory
+    jsr loadFileToMemory
     tax
     // if(status!=0xff)
     cpx #$ff
@@ -72,6 +75,7 @@ main: {
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+// __register(A) char loadFileToMemory(char device, char *filename, char *address)
 loadFileToMemory: {
     .const device = 8
     // setnam(filename)
@@ -97,9 +101,9 @@ loadFileToMemory: {
 }
 // Basic ERROR function
 // ERROR. Show error.
-// error(byte zp(6) err)
+// void error(__zp($e) volatile char err)
 error: {
-    .label err = 6
+    .label err = $e
     // asm
     ldx err
     jsr $a437
@@ -108,10 +112,10 @@ error: {
 }
 // Kernal SETNAM function
 // SETNAM. Set file name parameters.
-// setnam(byte* zp(7) filename)
+// void setnam(__zp(8) char * volatile filename)
 setnam: {
-    .label filename = 7
-    .label filename_len = $d
+    .label filename = 8
+    .label filename_len = 6
     .label __0 = 4
     // strlen(filename)
     lda.z filename
@@ -131,9 +135,9 @@ setnam: {
     rts
 }
 // SETLFS. Set file parameters.
-// setlfs(byte zp(9) device)
+// void setlfs(__zp($a) volatile char device)
 setlfs: {
-    .label device = 9
+    .label device = $a
     // asm
     ldx device
     lda #1
@@ -146,11 +150,11 @@ setlfs: {
 // - verify: 0 = Load, 1-255 = Verify
 //
 // Returns a status, 0xff: Success other: Kernal Error Code
-// load(byte* zp($a) address, byte zp($c) verify)
+// __register(A) char load(__zp($c) char * volatile address, __zp($b) volatile char verify)
 load: {
-    .label address = $a
-    .label verify = $c
-    .label status = $e
+    .label address = $c
+    .label verify = $b
+    .label status = 7
     // char status
     lda #0
     sta.z status
@@ -168,7 +172,7 @@ load: {
     rts
 }
 // Computes the length of the string str up to but not including the terminating null character.
-// strlen(byte* zp(2) str)
+// __zp(4) unsigned int strlen(__zp(2) char *str)
 strlen: {
     .label len = 4
     .label str = 2

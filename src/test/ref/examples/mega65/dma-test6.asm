@@ -1,9 +1,13 @@
 // MEGA65 DMA test using memset
 // Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
-// Functions for using the F018 DMA for very fast copying or filling of memory
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Functions for using the F018 DMA for very fast copying or filling of memory
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
 .file [name="dma-test6.prg", type="prg", segments="Program"]
@@ -16,13 +20,13 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // DMA command fill
+  /// DMA command fill
   .const DMA_COMMAND_FILL = 3
-  // $00 = End of options
+  /// $00 = End of options
   .const DMA_OPTION_END = 0
-  // $0B = Use F018B list format
+  /// $0B = Use F018B list format
   .const DMA_OPTION_FORMAT_F018B = $a
-  // $81 $xx = Set MB of destination address
+  /// $81 $xx = Set MB of destination address
   .const DMA_OPTION_DEST_MB = $81
   .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
   .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
@@ -33,9 +37,9 @@
   .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
   .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
   .const OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
-  // DMAgic F018 Controller
+  /// DMAgic F018 Controller
   .label DMA = $d700
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
 .segment Code
 main: {
@@ -72,29 +76,29 @@ main: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
+// void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 2
-    .label xVal = 3
-    .label yVal = 4
-    .label zVal = 5
-    // char aVal = <lowerPageOffset
+    .label aVal = 5
+    .label xVal = 4
+    .label yVal = 3
+    .label zVal = 2
+    // char aVal = BYTE0(lowerPageOffset)
     // lower blocks offset page low
-    lda #0
-    sta.z aVal
-    // char xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
+    ldz #0
+    stz.z aVal
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // lower blocks to map + lower blocks offset high nibble
-    sta.z xVal
-    // char yVal = <upperPageOffset
+    stz.z xVal
+    // char yVal = BYTE0(upperPageOffset)
     // upper blocks offset page
-    sta.z yVal
-    // char zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
+    stz.z yVal
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
     // upper blocks to map + upper blocks offset page high nibble
-    sta.z zVal
+    stz.z zVal
     // asm
     lda aVal
     ldx xVal
     ldy yVal
-    ldz zVal
     map
     eom
     // }
@@ -106,6 +110,7 @@ memoryRemap: {
 // - dest_bank The 64KB bank for the destination (0-15)
 // - dest The destination address (within the MB and bank)
 // - num The number of bytes to copy
+// void memset_dma256(char dest_mb, char dest_bank, void *dest, char fill, unsigned int num)
 memset_dma256: {
     .const dest_mb = 0
     .const dest_bank = 0
@@ -118,16 +123,16 @@ memset_dma256: {
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // memset_dma_command256[1] = dest_mb
     // Set up command
-    lda #dest_mb
-    sta memset_dma_command256+1
+    ldz #dest_mb
+    stz memset_dma_command256+1
     // f018b->count = num
     lda #<num
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT
     lda #>num
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT+1
     // f018b->dest_bank = dest_bank
-    lda #dest_bank
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
+    ldz #dest_bank
+    stz f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
     // f018b->dest = dest
     lda #<dest
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST
@@ -141,21 +146,21 @@ memset_dma256: {
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC+1
     // DMA->EN018B = 1
     // Set F018B mode
-    lda #1
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+    ldz #1
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // DMA->ADDRMB = 0
     // Set address of DMA list
-    lda #0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
+    ldz #0
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
     // DMA->ADDRBANK = 0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
-    // DMA-> ADDRMSB = >memset_dma_command256
-    lda #>memset_dma_command256
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
-    // DMA-> ETRIG = <memset_dma_command256
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
+    // DMA-> ADDRMSB = BYTE1(memset_dma_command256)
+    ldz #>memset_dma_command256
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
+    // DMA-> ETRIG = BYTE0(memset_dma_command256)
     // Trigger the DMA (with option lists)
-    lda #<memset_dma_command256
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG
+    ldz #<memset_dma_command256
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG
     // DMA->EN018B = dmaMode
     // Re-enable F018A mode
     stx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B

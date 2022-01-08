@@ -15,11 +15,13 @@ public class Operators {
    public static final OperatorUnary LOGIC_NOT = new OperatorLogicNot(2);
    public static final OperatorUnary DEREF = new OperatorDeref(2);
    public static final OperatorUnary ADDRESS_OF = new OperatorAddressOf(2);
-   public static final OperatorBinary WORD = new OperatorWord(2);
-   public static final OperatorBinary DWORD = new OperatorDWord(2);
    public static final OperatorBinary DEREF_IDX = new OperatorDerefIdx(2);
-   public static final OperatorBinary SET_LOWBYTE = new OperatorSetLow(2);
-   public static final OperatorBinary SET_HIBYTE = new OperatorSetHigh(2);
+   public static final OperatorBinary SET_BYTE0 = new OperatorSetByte0(2);
+   public static final OperatorBinary SET_BYTE1 = new OperatorSetByte1(2);
+   public static final OperatorBinary SET_BYTE2 = new OperatorSetByte2(2);
+   public static final OperatorBinary SET_BYTE3 = new OperatorSetByte3(2);
+   public static final OperatorBinary SET_WORD0 = new OperatorSetWord0(2);
+   public static final OperatorBinary SET_WORD1 = new OperatorSetWord1(2);
    public static final OperatorUnary CAST_BYTE = new OperatorCastByte(2);
    public static final OperatorUnary CAST_SBYTE = new OperatorCastSByte(2);
    public static final OperatorUnary CAST_WORD = new OperatorCastWord(2);
@@ -36,6 +38,8 @@ public class Operators {
    public static final OperatorBinary MODULO = new OperatorModulo(3);
    public static final OperatorBinary PLUS = new OperatorPlus(4);
    public static final OperatorBinary MINUS = new OperatorMinus(4);
+   public static final OperatorBinary WORD = new OperatorWord(4);
+   public static final OperatorBinary DWORD = new OperatorDWord(4);
    public static final OperatorBinary SHIFT_LEFT = new OperatorShiftLeft(5);
    public static final OperatorBinary SHIFT_RIGHT = new OperatorShiftRight(5);
    public static final OperatorBinary LT = new OperatorLessThan(7);
@@ -50,8 +54,6 @@ public class Operators {
    public static final OperatorBinary LOGIC_AND = new OperatorLogicAnd(12);
    public static final OperatorBinary LOGIC_OR = new OperatorLogicOr(13);
    public static final OperatorBinary ASSIGNMENT = new OperatorAssignment(14);
-   public static final OperatorUnary LOWBYTE = new OperatorGetLow(14);
-   public static final OperatorUnary HIBYTE = new OperatorGetHigh(14);
    public static final OperatorUnary BYTE0 = new OperatorGetByte0(14);
    public static final OperatorUnary BYTE1 = new OperatorGetByte1(14);
    public static final OperatorUnary BYTE2 = new OperatorGetByte2(14);
@@ -59,7 +61,7 @@ public class Operators {
    public static final OperatorUnary WORD0 = new OperatorGetWord0(14);
    public static final OperatorUnary WORD1 = new OperatorGetWord1(14);
 
-   public static Operator getBinary(String op) {
+   public static OperatorBinary getBinary(String op) {
       switch(op) {
          case "+":
             return PLUS;
@@ -99,10 +101,61 @@ public class Operators {
             return SHIFT_LEFT;
          case ">>":
             return SHIFT_RIGHT;
-         case "lo=":
-            return SET_LOWBYTE;
-         case "hi=":
-            return SET_HIBYTE;
+         default:
+            throw new RuntimeException("Unknown operator " + op);
+      }
+   }
+
+   public static OperatorBinary getBinaryFromAsmName(String op) {
+      switch(op) {
+         case "plus":
+            return PLUS;
+         case "minus":
+            return MINUS;
+         case "eq":
+            return EQ;
+         case "neq":
+            return NEQ;
+         case "lt":
+            return LT;
+         case "le":
+            return LE;
+         case "gt":
+            return GT;
+         case "ge":
+            return GE;
+         case "derefidx":
+            return DEREF_IDX;
+         case "and":
+            return LOGIC_AND;
+         case "or":
+            return LOGIC_OR;
+         case "band":
+            return BOOL_AND;
+         case "bor":
+            return BOOL_OR;
+         case "bxor":
+            return BOOL_XOR;
+         case "rol":
+            return SHIFT_LEFT;
+         case "ror":
+            return SHIFT_RIGHT;
+         case "word":
+            return WORD;
+         case "dword":
+            return DWORD;
+         case "setbyte0":
+            return SET_BYTE0;
+         case "setbyte1":
+            return SET_BYTE1;
+         case "setbyte2":
+            return SET_BYTE2;
+         case "setbyte3":
+            return SET_BYTE3;
+         case "setword0":
+            return SET_WORD0;
+         case "setword1":
+            return SET_WORD1;
          default:
             throw new RuntimeException("Unknown operator " + op);
       }
@@ -118,7 +171,7 @@ public class Operators {
    }
 
 
-   public static Operator getUnary(String op) {
+   public static OperatorUnary getUnary(String op) {
       switch(op) {
          case "+":
             return POS;
@@ -134,10 +187,6 @@ public class Operators {
             return BOOL_NOT;
          case "*":
             return DEREF;
-         case "<":
-            return LOWBYTE;
-         case ">":
-            return HIBYTE;
          case "byte0":
             return BYTE0;
          case "byte1":
@@ -148,8 +197,59 @@ public class Operators {
             return BYTE3;
          case "word0":
             return WORD0;
+         case "word1":
+            return WORD1;
          case "&":
             return ADDRESS_OF;
+         default:
+            throw new RuntimeException("Unknown operator " + op);
+      }
+   }
+
+   public static OperatorUnary getUnaryFromAsmName(String op) {
+      switch(op) {
+         case "pos":
+            return POS;
+         case "neg":
+            return NEG;
+         case "inc":
+            return INCREMENT;
+         case "dec":
+            return DECREMENT;
+         case "not":
+            return LOGIC_NOT;
+         case "bnot":
+            return BOOL_NOT;
+         case "deref":
+            return DEREF;
+         case "byte0":
+            return BYTE0;
+         case "byte1":
+            return BYTE1;
+         case "byte2":
+            return BYTE2;
+         case "byte3":
+            return BYTE3;
+         case "word0":
+            return WORD0;
+         case "word1":
+            return WORD1;
+         case "addr":
+            return ADDRESS_OF;
+         case "byte":
+            return getCastUnary(SymbolType.BYTE);
+         case "sbyte":
+            return getCastUnary(SymbolType.SBYTE);
+         case "word":
+            return getCastUnary(SymbolType.WORD);
+         case "sword":
+            return getCastUnary(SymbolType.SWORD);
+         case "dword":
+            return getCastUnary(SymbolType.DWORD);
+         case "sdword":
+            return getCastUnary(SymbolType.SDWORD);
+         case "ptr":
+            return getCastUnary(new SymbolTypePointer(SymbolType.VOID));
          default:
             throw new RuntimeException("Unknown operator " + op);
       }

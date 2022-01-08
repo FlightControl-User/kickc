@@ -15,6 +15,7 @@ public class NumberParser {
       }
 
       SymbolType type = SymbolType.NUMBER;
+      literal = literal.toLowerCase();
       if(literal.endsWith("ub") || literal.endsWith("uc")) {
          type = SymbolType.BYTE;
          literal = literal.substring(0, literal.length()-2);
@@ -35,6 +36,9 @@ public class NumberParser {
          literal = literal.substring(0, literal.length()-2);
       }  else if(literal.endsWith("l")) {
          type = SymbolType.SDWORD;
+         literal = literal.substring(0, literal.length()-1);
+      }  else if(literal.endsWith("u")) {
+         type = SymbolType.WORD;
          literal = literal.substring(0, literal.length()-1);
       }
 

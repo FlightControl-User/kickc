@@ -169,14 +169,19 @@ public class TestPrograms {
       final Map<String, String> defines = new HashMap<>();
       defines.put("__KICKC__", "1");
       defines.putAll(program.getTargetPlatform().getDefines());
-      compiler.compile(files, defines);
+      try {
+         compiler.compile(files, defines);
+      } catch(CompileError e) {
+         System.out.println(e.format());
+         throw e;
+      }
 
       compileAsm(fileName, program);
       boolean success = true;
       ReferenceHelper helper = new ReferenceHelperFolder(refPath);
       String baseFileName = FileNameUtils.removeExtension(fileName);
       success &= helper.testOutput(baseFileName, ".asm", program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, false, false), program));
-      success &= helper.testOutput(baseFileName, ".sym", program.getScope().toString(program, false));
+      success &= helper.testOutput(baseFileName, ".sym", program.getScope().toStringVars(program, false));
       success &= helper.testOutput(baseFileName, ".cfg", program.getGraph().toString(program));
       success &= helper.testOutput(baseFileName, ".log", program.getLog().toString());
       if(!success) {

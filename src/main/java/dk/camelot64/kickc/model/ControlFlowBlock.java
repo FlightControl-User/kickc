@@ -1,15 +1,12 @@
 package dk.camelot64.kickc.model;
 
-import dk.camelot64.kickc.model.statements.Statement;
-import dk.camelot64.kickc.model.statements.StatementCalling;
-import dk.camelot64.kickc.model.statements.StatementPhiBlock;
+import dk.camelot64.kickc.model.statements.*;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ScopeRef;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -20,7 +17,7 @@ import java.util.ListIterator;
  * The connections defines the control flow of the program.
  * The block only knows its own successors. To find predecessor blocks access to the entire graph is needed.
  */
-public class ControlFlowBlock implements Serializable {
+public class ControlFlowBlock {
 
    /** The label representing the block. */
    private LabelRef label;
@@ -87,7 +84,7 @@ public class ControlFlowBlock implements Serializable {
       ListIterator<Statement> listIterator = statements.listIterator();
       while(listIterator.hasNext()) {
          Statement statement = listIterator.next();
-         if(statement instanceof StatementCalling) {
+         if(statement instanceof StatementCall) {
             listIterator.previous();
             listIterator.add(newStatement);
             return;

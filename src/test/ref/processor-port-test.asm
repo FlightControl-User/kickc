@@ -8,29 +8,29 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in all three areas 0xA000, 0xD000, 0xE000
+  /// RAM in all three areas 0xA000, 0xD000, 0xE000
   .const PROCPORT_RAM_ALL = 0
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
-  // RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
+  /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
   .const PROCPORT_RAM_CHARROM = 1
-  // RAM in 0xA000, I/O in 0xD000, KERNEL in 0xE000
+  /// RAM in 0xA000, I/O in 0xD000, KERNEL in 0xE000
   .const PROCPORT_KERNEL_IO = 6
-  // BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
+  /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
   .const PROCPORT_BASIC_KERNEL_IO = 7
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
   .label BASIC_ROM = $a000
   .label KERNAL_ROM = $e000
   .label IO_RAM = $d000
   .label SCREEN = $400
   .label print_screen = $400
-  .label print_char_cursor = 8
-  .label print_line_cursor = 2
+  .label print_char_cursor = 2
+  .label print_line_cursor = 6
 .segment Code
 main: {
     // asm
@@ -39,10 +39,10 @@ main: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Write recognizable values into memory
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_ALL
     lda #PROCPORT_RAM_ALL
-    sta PROCPORT
+    sta.z PROCPORT
     // *BASIC_ROM = $a0
     lda #$a0
     sta BASIC_ROM
@@ -54,10 +54,10 @@ main: {
     sta IO_RAM
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_BASIC_KERNEL_IO
     lda #PROCPORT_BASIC_KERNEL_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // *IO_RAM = $dd
     lda #$dd
     sta IO_RAM
@@ -238,10 +238,10 @@ main: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Return to normal settings
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_BASIC_KERNEL_IO
     lda #PROCPORT_BASIC_KERNEL_IO
-    sta PROCPORT
+    sta.z PROCPORT
   __b1:
     // (*(SCREEN+999))++;
     inc SCREEN+$3e7
@@ -259,9 +259,9 @@ print_cls: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp(6) str)
+// void print_str(__zp(4) char *str)
 print_str: {
-    .label str = 6
+    .label str = 4
   __b1:
     // while(*str)
     ldy #0
@@ -305,24 +305,24 @@ print_ln: {
     // }
     rts
 }
-// testProcport(byte register(X) ddr, byte zp(4) port, byte zp(5) ddr2)
+// void testProcport(__register(X) char ddr, __zp(8) char port, __zp(9) char ddr2)
 testProcport: {
-    .label port = 4
-    .label ddr2 = 5
+    .label port = 8
+    .label ddr2 = 9
     // *PROCPORT_DDR = $ff
     lda #$ff
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = $00
     lda #0
-    sta PROCPORT
+    sta.z PROCPORT
     // *PROCPORT_DDR = ddr
-    stx PROCPORT_DDR
+    stx.z PROCPORT_DDR
     // *PROCPORT = port
     lda.z port
-    sta PROCPORT
+    sta.z PROCPORT
     // *PROCPORT_DDR = ddr2
     lda.z ddr2
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
@@ -360,7 +360,7 @@ testProcport: {
     sta.z print_str.str+1
     jsr print_str
     // print_uchar(*PROCPORT_DDR)
-    ldx PROCPORT_DDR
+    ldx.z PROCPORT_DDR
     jsr print_uchar
     // print_str("  ")
     lda #<str3
@@ -369,7 +369,7 @@ testProcport: {
     sta.z print_str.str+1
     jsr print_str
     // print_uchar(*PROCPORT)
-    ldx PROCPORT
+    ldx.z PROCPORT
     jsr print_uchar
     // print_str("    ")
     lda #<str5
@@ -414,12 +414,13 @@ testProcport: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 6
+    .label dst = 4
     lda #<str
     sta.z dst
     lda #>str
@@ -447,7 +448,7 @@ memset: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -461,7 +462,7 @@ print_char: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

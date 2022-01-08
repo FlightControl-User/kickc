@@ -1,6 +1,8 @@
 // Test the binary division library
-// A lightweight library for printing on the C64.
-// Printing with this library is done by calling print_ function for each element
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="test-division.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,12 +12,12 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_line_cursor = 4
-  .label print_char_cursor = $c
+  .label print_line_cursor = $f
+  .label print_char_cursor = 7
   // Remainder after unsigned 16-bit division
-  .label rem16u = $a
+  .label rem16u = 2
   // Remainder after signed 16 bit division
-  .label rem16s = $a
+  .label rem16s = 2
 .segment Code
 main: {
     // print_cls()
@@ -39,10 +41,10 @@ print_cls: {
     rts
 }
 test_8u: {
-    .label dividend = 3
-    .label divisor = $10
-    .label res = $11
-    .label i = 2
+    .label dividend = $11
+    .label divisor = $12
+    .label res = 9
+    .label i = $13
     lda #<print_screen
     sta.z print_line_cursor
     lda #>print_screen
@@ -61,10 +63,9 @@ test_8u: {
     // byte divisor = divisors[i]
     lda divisors,y
     sta.z divisor
-    // div8u(dividend, divisor)
+    // byte res = div8u(dividend, divisor)
     ldx.z dividend
     jsr div8u
-    // div8u(dividend, divisor)
     // byte res = div8u(dividend, divisor)
     sta.z res
     // print_uchar(dividend)
@@ -119,10 +120,10 @@ test_8u: {
 }
 .segment Code
 test_16u: {
-    .label dividend = 6
-    .label divisor = 8
-    .label res = $e
-    .label i = 2
+    .label dividend = $d
+    .label divisor = $a
+    .label res = 5
+    .label i = $13
     lda #0
     sta.z i
   __b1:
@@ -139,13 +140,12 @@ test_16u: {
     sta.z divisor
     lda divisors+1,x
     sta.z divisor+1
-    // div16u(dividend, divisor)
+    // word res = div16u(dividend, divisor)
     lda.z dividend
     sta.z div16u.dividend
     lda.z dividend+1
     sta.z div16u.dividend+1
     jsr div16u
-    // word res = div16u(dividend, divisor)
     // print_uint(dividend)
     lda.z print_line_cursor
     sta.z print_char_cursor
@@ -204,10 +204,10 @@ test_16u: {
 }
 .segment Code
 test_8s: {
-    .label dividend = 3
-    .label divisor = $12
-    .label res = $13
-    .label i = 2
+    .label dividend = $11
+    .label divisor = $16
+    .label res = 4
+    .label i = $13
     lda #0
     sta.z i
   __b1:
@@ -218,11 +218,10 @@ test_8s: {
     // signed byte divisor = divisors[i]
     lda divisors,y
     sta.z divisor
-    // div8s(dividend, divisor)
+    // signed byte res = div8s(dividend, divisor)
     ldx.z dividend
     tay
     jsr div8s
-    // signed byte res = div8s(dividend, divisor)
     sta.z res
     // print_schar(dividend)
     lda.z print_line_cursor
@@ -275,10 +274,10 @@ test_8s: {
 }
 .segment Code
 test_16s: {
-    .label dividend = 6
+    .label dividend = $d
     .label divisor = $14
-    .label res = $e
-    .label i = 2
+    .label res = 5
+    .label i = $13
     lda #0
     sta.z i
   __b1:
@@ -295,9 +294,8 @@ test_16s: {
     sta.z divisor
     lda divisors+1,x
     sta.z divisor+1
-    // div16s(dividend, divisor)
-    jsr div16s
     // signed word res = div16s(dividend, divisor)
+    jsr div16s
     // print_sint(dividend)
     lda.z print_line_cursor
     sta.z print_char_cursor
@@ -356,12 +354,13 @@ test_16s: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 6
+    .label dst = $d
     lda #<str
     sta.z dst
     lda #>str
@@ -392,7 +391,7 @@ memset: {
 // Returns dividend/divisor.
 // The remainder will be set into the global variable rem8u
 // Implemented using simple binary division
-// div8u(byte register(X) dividend, byte register(A) divisor)
+// __register(A) char div8u(__register(X) char dividend, __register(A) char divisor)
 div8u: {
     // divr8u(dividend, divisor, 0)
     stx.z divr8u.dividend
@@ -404,9 +403,9 @@ div8u: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte zp(3) b)
+// void print_uchar(__zp($11) char b)
 print_uchar: {
-    .label b = 3
+    .label b = $11
     // b>>4
     lda.z b
     lsr
@@ -429,9 +428,9 @@ print_uchar: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp(6) str)
+// void print_str(__zp($d) char *str)
 print_str: {
-    .label str = 6
+    .label str = $d
   __b1:
     // while(*str)
     ldy #0
@@ -479,11 +478,11 @@ print_ln: {
 // Returns the quotient dividend/divisor.
 // The remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// div16u(word zp($c) dividend, word zp(8) divisor)
+// __zp(5) unsigned int div16u(__zp(7) unsigned int dividend, __zp($a) unsigned int divisor)
 div16u: {
-    .label return = $e
-    .label dividend = $c
-    .label divisor = 8
+    .label return = 5
+    .label dividend = 7
+    .label divisor = $a
     // divr16u(dividend, divisor, 0)
     jsr divr16u
     // divr16u(dividend, divisor, 0)
@@ -491,14 +490,14 @@ div16u: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(6) w)
+// void print_uint(__zp($d) unsigned int w)
 print_uint: {
-    .label w = 6
-    // print_uchar(>w)
+    .label w = $d
+    // print_uchar(BYTE1(w))
     lda.z w+1
     sta.z print_uchar.b
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     lda.z w
     sta.z print_uchar.b
     jsr print_uchar
@@ -511,9 +510,9 @@ print_uint: {
 // Implemented using simple binary division
 // Follows the C99 standard by truncating toward zero on negative results.
 // See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
-// div8s(signed byte register(X) dividend, signed byte register(Y) divisor)
+// __register(A) signed char div8s(__register(X) signed char dividend, __register(Y) signed char divisor)
 div8s: {
-    .label neg = $10
+    .label neg = $12
     // if(dividend<0)
     cpx #0
     bmi __b1
@@ -525,9 +524,8 @@ div8s: {
     bmi __b3
     tya
   __b4:
-    // div8u(dividendu, divisoru)
+    // char resultu = div8u(dividendu, divisoru)
     jsr div8u
-    // div8u(dividendu, divisoru)
     // char resultu = div8u(dividendu, divisoru)
     tay
     // if(neg==0)
@@ -574,9 +572,9 @@ div8s: {
     jmp __b2
 }
 // Print a signed char as HEX
-// print_schar(signed byte zp(3) b)
+// void print_schar(__zp($11) signed char b)
 print_schar: {
-    .label b = 3
+    .label b = $11
     // if(b<0)
     lda.z b
     bmi __b1
@@ -606,10 +604,10 @@ print_schar: {
 // Implemented using simple binary division
 // Follows the C99 standard by truncating toward zero on negative results.
 // See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
-// div16s(signed word zp(6) dividend, signed word zp($14) divisor)
+// __zp(5) int div16s(__zp($d) int dividend, __zp($14) int divisor)
 div16s: {
-    .label return = $e
-    .label dividend = 6
+    .label return = 5
+    .label dividend = $d
     .label divisor = $14
     // divr16s(dividend, divisor, 0)
     lda.z dividend
@@ -625,9 +623,9 @@ div16s: {
     rts
 }
 // Print a signed int as HEX
-// print_sint(signed word zp(6) w)
+// void print_sint(__zp($d) int w)
 print_sint: {
-    .label w = 6
+    .label w = $d
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -644,8 +642,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -657,12 +655,12 @@ print_sint: {
 // Returns dividend/divisor.
 // The final remainder will be set into the global variable rem8u
 // Implemented using simple binary division
-// divr8u(byte zp($11) dividend, byte zp($16) divisor, byte register(Y) rem)
+// __zp(4) char divr8u(__zp(9) char dividend, __zp($c) char divisor, __register(Y) char rem)
 divr8u: {
-    .label dividend = $11
-    .label divisor = $16
-    .label quotient = $13
-    .label return = $13
+    .label dividend = 9
+    .label divisor = $c
+    .label quotient = 4
+    .label return = 4
     ldx #0
     txa
     sta.z quotient
@@ -709,7 +707,7 @@ divr8u: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -726,13 +724,13 @@ print_char: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp($c) dividend, word zp(8) divisor, word zp($a) rem)
+// __zp(5) unsigned int divr16u(__zp(7) unsigned int dividend, __zp($a) unsigned int divisor, __zp(2) unsigned int rem)
 divr16u: {
-    .label rem = $a
-    .label dividend = $c
-    .label quotient = $e
-    .label return = $e
-    .label divisor = 8
+    .label rem = 2
+    .label dividend = 7
+    .label quotient = 5
+    .label return = 5
+    .label divisor = $a
     ldx #0
     txa
     sta.z quotient
@@ -743,11 +741,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -797,14 +795,14 @@ divr16u: {
 // Implemented using simple binary division
 // Follows the C99 standard by truncating toward zero on negative results.
 // See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
-// divr16s(signed word zp($c) dividend, signed word zp(8) divisor)
+// __zp(5) int divr16s(__zp(7) int dividend, __zp($a) int divisor, int rem)
 divr16s: {
-    .label dividendu = $c
-    .label divisoru = 8
-    .label resultu = $e
-    .label return = $e
-    .label dividend = $c
-    .label divisor = 8
+    .label dividendu = 7
+    .label divisoru = $a
+    .label resultu = 5
+    .label return = 5
+    .label dividend = 7
+    .label divisor = $a
     // if(dividend<0 || rem<0)
     lda.z dividend+1
     bmi __b1
@@ -814,24 +812,23 @@ divr16s: {
     lda.z divisor+1
     bmi __b3
   __b4:
-    // divr16u(dividendu, divisoru, remu)
+    // unsigned int resultu = divr16u(dividendu, divisoru, remu)
     jsr divr16u
-    // divr16u(dividendu, divisoru, remu)
     // unsigned int resultu = divr16u(dividendu, divisoru, remu)
     // if(neg==0)
     cpy #0
     beq __breturn
     // rem16s = -(signed int)rem16u
-    sec
     lda #0
+    sec
     sbc.z rem16s
     sta.z rem16s
     lda #0
     sbc.z rem16s+1
     sta.z rem16s+1
     // return -(signed int)resultu;
-    sec
     lda #0
+    sec
     sbc.z return
     sta.z return
     lda #0
@@ -842,8 +839,8 @@ divr16s: {
     rts
   __b3:
     // -divisor
-    sec
     lda #0
+    sec
     sbc.z divisoru
     sta.z divisoru
     lda #0
@@ -856,8 +853,8 @@ divr16s: {
     jmp __b4
   __b1:
     // -dividend
-    sec
     lda #0
+    sec
     sbc.z dividendu
     sta.z dividendu
     lda #0

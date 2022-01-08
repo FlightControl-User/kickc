@@ -7,12 +7,12 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_SIGNED_WORD = 2
+  .const SIZEOF_INT = 2
   .label SCREEN = $400
-  .label idx = 3
+  .label idx = 2
 .segment Code
 main: {
-    .label i = 2
+    .label i = 5
     // print(VALS)
     lda #<VALS
     sta.z print.p
@@ -22,9 +22,9 @@ main: {
     sta.z idx
     jsr print
     // print(&VALS[1])
-    lda #<VALS+1*SIZEOF_SIGNED_WORD
+    lda #<VALS+1*SIZEOF_INT
     sta.z print.p
-    lda #>VALS+1*SIZEOF_SIGNED_WORD
+    lda #>VALS+1*SIZEOF_INT
     sta.z print.p+1
     jsr print
     lda #2
@@ -49,9 +49,9 @@ main: {
     // }
     rts
 }
-// print(signed word* zp(4) p)
+// void print(__zp(3) int *p)
 print: {
-    .label p = 4
+    .label p = 3
     // SCREEN[idx++] = *p
     lda.z idx
     asl

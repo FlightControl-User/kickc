@@ -90,39 +90,39 @@ cls: {
     rts
 }
 // Hexadecimal utoa() for an unsigned int (16bits)
-// utoa16w(word zp(2) value, byte* zp(4) dst)
+// void utoa16w(__zp(2) unsigned int value, __zp(4) char * volatile dst)
 utoa16w: {
     .label dst = 4
     .label value = 2
-    // >value
+    // BYTE1(value)
     lda.z value+1
-    // utoa16n((>value)>>4, &dst, started)
+    // utoa16n(BYTE1(value)>>4, &dst, started)
     lsr
     lsr
     lsr
     lsr
     ldx #0
     jsr utoa16n
-    // utoa16n((>value)>>4, &dst, started)
-    // started = utoa16n((>value)>>4, &dst, started)
-    // >value
+    // utoa16n(BYTE1(value)>>4, &dst, started)
+    // started = utoa16n(BYTE1(value)>>4, &dst, started)
+    // BYTE1(value)
     lda.z value+1
-    // utoa16n((>value)&0x0f, &dst, started)
+    // utoa16n(BYTE1(value)&0x0f, &dst, started)
     and #$f
     jsr utoa16n
-    // utoa16n((>value)&0x0f, &dst, started)
-    // started = utoa16n((>value)&0x0f, &dst, started)
-    // <value
+    // utoa16n(BYTE1(value)&0x0f, &dst, started)
+    // started = utoa16n(BYTE1(value)&0x0f, &dst, started)
+    // BYTE0(value)
     lda.z value
-    // utoa16n((<value)>>4, &dst, started)
+    // utoa16n(BYTE0(value)>>4, &dst, started)
     lsr
     lsr
     lsr
     lsr
     jsr utoa16n
-    // <value
+    // BYTE0(value)
     lda.z value
-    // utoa16n((<value)&0x0f, &dst, 1)
+    // utoa16n(BYTE0(value)&0x0f, &dst, 1)
     and #$f
     ldx #1
     jsr utoa16n
@@ -134,7 +134,7 @@ utoa16w: {
     rts
 }
 // Hexadecimal utoa() for a single nybble
-// utoa16n(byte register(A) nybble, byte register(X) started)
+// __register(X) char utoa16n(__register(A) char nybble, unsigned int **dst, __register(X) char started)
 utoa16n: {
     // if(nybble!=0)
     cmp #0

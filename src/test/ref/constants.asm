@@ -1,5 +1,7 @@
-// A lightweight library for printing on the C64.
-// Printing with this library is done by calling print_ function for each element
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="constants.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -12,8 +14,8 @@
   .const RED = 2
   .label BG_COLOR = $d021
   .label print_screen = $400
-  .label print_char_cursor = 5
-  .label print_line_cursor = 7
+  .label print_char_cursor = 2
+  .label print_line_cursor = 6
 .segment Code
 main: {
     // print_cls()
@@ -154,12 +156,13 @@ test_sbytes: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 2
+    .label dst = 4
     lda #<str
     sta.z dst
     lda #>str
@@ -186,10 +189,10 @@ memset: {
   !:
     jmp __b1
 }
-// assert_byte(byte* zp(2) msg, byte register(X) b, byte zp(4) c)
+// void assert_byte(__zp(4) char *msg, __register(X) char b, __zp(8) char c)
 assert_byte: {
-    .label msg = 2
-    .label c = 4
+    .label msg = 4
+    .label c = 8
     // print_str(msg)
     jsr print_str
     // print_str(" ")
@@ -224,10 +227,10 @@ assert_byte: {
     jsr print_str
     jmp __b2
 }
-// assert_sbyte(byte* zp(2) msg, signed byte register(X) b, signed byte zp(4) c)
+// void assert_sbyte(__zp(4) char *msg, __register(X) signed char b, __zp(8) signed char c)
 assert_sbyte: {
-    .label msg = 2
-    .label c = 4
+    .label msg = 4
+    .label c = 8
     // print_str(msg)
     lda.z print_line_cursor
     sta.z print_char_cursor
@@ -268,9 +271,9 @@ assert_sbyte: {
     jmp __b2
 }
 // Print a zero-terminated string
-// print_str(byte* zp(2) str)
+// void print_str(__zp(4) char *str)
 print_str: {
-    .label str = 2
+    .label str = 4
   __b1:
     // while(*str)
     ldy #0
@@ -315,7 +318,7 @@ print_ln: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

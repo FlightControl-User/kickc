@@ -1,8 +1,10 @@
 // Linear table generator
 // Work in progress towards a sine generator
-// Simple binary division implementation
-// Follows the C99 standard by truncating toward zero on negative results.
-// See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
+/// @file
+/// Simple binary division implementation
+///
+/// Follows the C99 standard by truncating toward zero on negative results.
+/// See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
   // Commodore 64 PRG executable file
 .file [name="linegen.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -11,16 +13,16 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
   .label print_screen = $400
   // Remainder after unsigned 16-bit division
-  .label rem16u = $18
-  .label print_char_cursor = $f
-  .label print_line_cursor = $b
+  .label rem16u = 8
+  .label print_char_cursor = 2
+  .label print_line_cursor = 6
 .segment Code
 main: {
-    .label __28 = $11
-    .label i = 2
+    .label __28 = $17
+    .label i = $12
     // lin16u_gen(557, 29793, lintab1, 20)
     lda #<lintab1
     sta.z lin16u_gen.lintab
@@ -229,18 +231,18 @@ main: {
 // Generate word linear table
 // lintab - the table to generate into
 // length - the number of points in a total sine wavelength (the size of the table)
-// lin16u_gen(word zp(9) min, word zp(7) max, word* zp($d) lintab)
+// void lin16u_gen(__zp($10) unsigned int min, __zp(4) unsigned int max, __zp($a) unsigned int *lintab, unsigned int length)
 lin16u_gen: {
-    .label __6 = $18
-    .label ampl = 7
-    .label stepi = $12
-    .label stepf = $f
-    .label step = $14
-    .label val = 3
-    .label lintab = $d
-    .label i = $b
-    .label max = 7
-    .label min = 9
+    .label __8 = 8
+    .label ampl = 4
+    .label stepi = $18
+    .label stepf = 2
+    .label step = $13
+    .label val = $c
+    .label lintab = $a
+    .label i = 6
+    .label max = 4
+    .label min = $10
     // word ampl = max-min
     lda.z ampl
     sec
@@ -249,25 +251,23 @@ lin16u_gen: {
     lda.z ampl+1
     sbc.z min+1
     sta.z ampl+1
-    // divr16u(ampl, length-1, 0)
+    // word stepi = divr16u(ampl, length-1, 0)
     lda #<0
     sta.z divr16u.rem
     sta.z divr16u.rem+1
     jsr divr16u
-    // divr16u(ampl, length-1, 0)
     // word stepi = divr16u(ampl, length-1, 0)
     lda.z divr16u.return
     sta.z stepi
     lda.z divr16u.return+1
     sta.z stepi+1
-    // divr16u(0, length-1, rem16u)
+    // word stepf = divr16u(0, length-1, rem16u)
     lda #<0
     sta.z divr16u.dividend
     sta.z divr16u.dividend+1
     jsr divr16u
-    // divr16u(0, length-1, rem16u)
     // word stepf = divr16u(0, length-1, rem16u)
-    // dword step = { stepi, stepf }
+    // dword step = MAKELONG( stepi, stepf )
     lda.z stepi
     sta.z step+2
     lda.z stepi+1
@@ -276,15 +276,14 @@ lin16u_gen: {
     sta.z step
     lda.z stepf+1
     sta.z step+1
-    // dword val = { min, 0 }
-    lda #<0
-    sta.z val
-    sta.z val+1
+    // dword val = MAKELONG( min, 0 )
     lda.z min
     sta.z val+2
     lda.z min+1
     sta.z val+3
-    lda #<0
+    lda #0
+    sta.z val
+    sta.z val+1
     sta.z i
     sta.z i+1
   __b1:
@@ -298,21 +297,21 @@ lin16u_gen: {
     // }
     rts
   __b2:
-    // >val
+    // WORD1(val)
     lda.z val+2
-    sta.z __6
+    sta.z __8
     lda.z val+3
-    sta.z __6+1
-    // *lintab = >val
+    sta.z __8+1
+    // *lintab = WORD1(val)
     ldy #0
-    lda.z __6
+    lda.z __8
     sta (lintab),y
     iny
-    lda.z __6+1
+    lda.z __8+1
     sta (lintab),y
     // val = val + step
-    lda.z val
     clc
+    lda.z val
     adc.z step
     sta.z val
     lda.z val+1
@@ -325,7 +324,7 @@ lin16u_gen: {
     adc.z step+3
     sta.z val+3
     // lintab++;
-    lda #SIZEOF_WORD
+    lda #SIZEOF_UNSIGNED_INT
     clc
     adc.z lintab
     sta.z lintab
@@ -347,9 +346,9 @@ print_cls: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp(7) str)
+// void print_str(__zp(4) char *str)
 print_str: {
-    .label str = 7
+    .label str = 4
   __b1:
     // while(*str)
     ldy #0
@@ -371,13 +370,13 @@ print_str: {
     jmp __b1
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(9) w)
+// void print_uint(__zp($10) unsigned int w)
 print_uint: {
-    .label w = 9
-    // print_uchar(>w)
+    .label w = $10
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -407,7 +406,7 @@ print_ln: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -433,12 +432,12 @@ print_uchar: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp(7) dividend, word zp($18) rem)
+// __zp(2) unsigned int divr16u(__zp(4) unsigned int dividend, unsigned int divisor, __zp(8) unsigned int rem)
 divr16u: {
-    .label rem = $18
-    .label dividend = 7
-    .label quotient = $f
-    .label return = $f
+    .label rem = 8
+    .label dividend = 4
+    .label quotient = 2
+    .label return = 2
     ldx #0
     txa
     sta.z quotient
@@ -447,11 +446,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -495,12 +494,13 @@ divr16u: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $d
+    .label dst = $a
     lda #<str
     sta.z dst
     lda #>str
@@ -528,7 +528,7 @@ memset: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

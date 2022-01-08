@@ -1,7 +1,9 @@
-// Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
-// https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
+/// @file
+/// Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
+///
+/// https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
 
-// The colors of the CX16
+/// The colors of the CX16
 byte const BLACK = 0x0;
 byte const WHITE = 0x1;
 byte const RED = 0x2;
@@ -23,14 +25,14 @@ byte const LIGHT_GREY = 0xf;
 word const VERA_PETSCII_TILE = 0xF800;
 word const VERA_PETSCII_TILE_SIZE = 0x0800;
 
-// To access the VRAM (which is 128kB in size) an indirection mechanism is used.
-// First the address to be accessed needs to be set (ADDRx_L/ADDRx_M/ADDRx_H) and
-// then the data on that VRAM address can be read from or written to via the DATA0/1 register.
-// To make accessing the VRAM more efficient an auto-increment mechanism is present.
-// These 3 registers are multiplexed using the ADDR_SEL in the CTRL register.
-// When ADDR_SEL = 0, ADDRx_L/ADDRx_M/ADDRx_H become ADDR0_L/ADDR0_M/ADDR0_H.
-// When ADDR_SEL = 1, ADDRx_L/ADDRx_M/ADDRx_H become ADDR1_L/ADDR1_M/ADDR1_H.
-// See https://github.com/commanderx16/x16-emulator/wiki/(VERA-0.8)-Registers-$9F23-and-$9F24-(and-$9F25)
+/// To access the VRAM (which is 128kB in size) an indirection mechanism is used.
+/// First the address to be accessed needs to be set (ADDRx_L/ADDRx_M/ADDRx_H) and
+/// then the data on that VRAM address can be read from or written to via the DATA0/1 register.
+/// To make accessing the VRAM more efficient an auto-increment mechanism is present.
+/// These 3 registers are multiplexed using the ADDR_SEL in the CTRL register.
+/// When ADDR_SEL = 0, ADDRx_L/ADDRx_M/ADDRx_H become ADDR0_L/ADDR0_M/ADDR0_H.
+/// When ADDR_SEL = 1, ADDRx_L/ADDRx_M/ADDRx_H become ADDR1_L/ADDR1_M/ADDR1_H.
+/// See https://github.com/commanderx16/x16-emulator/wiki/(VERA-0.8)-Registers-$9F23-and-$9F24-(and-$9F25)
 
 // $9F20 VRAM Address (7:0)
 byte* const VERA_ADDRX_L = (byte*)0x9f20;
@@ -143,9 +145,9 @@ byte* const VERA_DC_VSTART = (byte*)0x9f2b;
 // $9F2C	DC_VSTOP (DCSEL=1)	Active Display V-Stop (8:1)
 byte* const VERA_DC_VSTOP = (byte*)0x9f2c;
 
-// Configuration work tables
+/// Configuration work tables
 
-// Bit 4-5. Map Width	(0:32 tiles, 1:64 tiles, 2:128 tiles, 3:256 tiles)
+/// Bit 4-5. Map Width	(0:32 tiles, 1:64 tiles, 2:128 tiles, 3:256 tiles)
 byte const VERA_LAYER_WIDTH_32 = 0x00;
 byte const VERA_LAYER_WIDTH_64 = 0x10;
 byte const VERA_LAYER_WIDTH_128 = 0x20;
@@ -153,7 +155,7 @@ byte const VERA_LAYER_WIDTH_256 = 0x30;
 byte const VERA_LAYER_WIDTH_MASK = 0x30;
 word const VERA_LAYER_WIDTH[4] = {32, 64, 128, 256};
 
-// Bit 6-7: Map Height	(0:32 tiles, 1:64 tiles, 2:128 tiles, 3:256 tiles)
+/// Bit 6-7: Map Height	(0:32 tiles, 1:64 tiles, 2:128 tiles, 3:256 tiles)
 byte const VERA_LAYER_HEIGHT_32 = 0x00;
 byte const VERA_LAYER_HEIGHT_64 = 0x40;
 byte const VERA_LAYER_HEIGHT_128 = 0x80;
@@ -161,7 +163,7 @@ byte const VERA_LAYER_HEIGHT_256 = 0xC0;
 byte const VERA_LAYER_HEIGHT_MASK = 0xC0;
 word const VERA_LAYER_HEIGHT[4] = {32, 64, 128, 256};
 
-// Bit 0-1: Color Depth (0: 1 bpp, 1: 2 bpp, 2: 4 bpp, 3: 8 bpp)
+/// Bit 0-1: Color Depth (0: 1 bpp, 1: 2 bpp, 2: 4 bpp, 3: 8 bpp)
 byte const VERA_LAYER_COLOR_DEPTH_1BPP = 0x00;
 byte const VERA_LAYER_COLOR_DEPTH_2BPP = 0x01;
 byte const VERA_LAYER_COLOR_DEPTH_4BPP = 0x02;
@@ -246,27 +248,27 @@ const dword VERA_PALETTE = 0x1FA00;
 // Sprite Attributes address in VERA VRAM $1FC00 - $1FFFF
 const dword VERA_SPRITE_ATTR = 0x1FC00;
 
-// The VERA structure of a sprite (8 bytes)
-// 128*8 bytes located at $1FC00-$1FFFF
+/// The VERA structure of a sprite (8 bytes)
+/// 128*8 bytes located at $1FC00-$1FFFF
 struct VERA_SPRITE {
-    // 0-1 ADDRESS Address and mode
-    // - bits 0-11: Address (16:5)
-    // - bits 15: Mode (0:4 bpp 1:8 bpp)
+    /// 0-1 ADDRESS Address and mode
+    /// - bits 0-11: Address (16:5)
+    /// - bits 15: Mode (0:4 bpp 1:8 bpp)
     unsigned int ADDR;
-    // 2-3	X (9:0)
+    /// 2-3	X (9:0)
     unsigned int X;
-    // 4-5	Y (9:0)
+    /// 4-5	Y (9:0)
     unsigned int Y;
-    // 6 CTRL1 Control 1
-    // - bits 4-7 Collision mask
-    // - bits 2-3 Z-depth ( 0:Sprite disabled, 1:Sprite between background and layer 0, 2:Sprite between layer 0 and layer 1, 3:Sprite in front of layer 1 )
-    // - bits   1 V-flip
-    // - bits   0 H-flip
+    /// 6 CTRL1 Control 1
+    /// - bits 4-7 Collision mask
+    /// - bits 2-3 Z-depth ( 0:Sprite disabled, 1:Sprite between background and layer 0, 2:Sprite between layer 0 and layer 1, 3:Sprite in front of layer 1 )
+    /// - bits   1 V-flip
+    /// - bits   0 H-flip
     char CTRL1;
-    // 7 CTRL2 Control 2
-    // - bits 6-7 Sprite height ( 0:8 pixels, 1:16 pixels, 2:32 pixels, 3:64 pixels )
-    // - bits 4-5 Sprite width ( 0:8 pixels, 1:16 pixels, 2:32 pixels, 3:64 pixels )
-    // - bits 0-3 Palette offset (if 4bpp Color index 1-15 is modified by adding 16 x palette offset)
+    /// 7 CTRL2 Control 2
+    /// - bits 6-7 Sprite height ( 0:8 pixels, 1:16 pixels, 2:32 pixels, 3:64 pixels )
+    /// - bits 4-5 Sprite width ( 0:8 pixels, 1:16 pixels, 2:32 pixels, 3:64 pixels )
+    /// - bits 0-3 Palette offset (if 4bpp Color index 1-15 is modified by adding 16 x palette offset)
     char CTRL2;
 };
 

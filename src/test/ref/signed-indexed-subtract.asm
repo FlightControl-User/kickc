@@ -8,11 +8,11 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_line_cursor = 3
-  .label print_char_cursor = 7
+  .label print_line_cursor = 4
+  .label print_char_cursor = 2
 .segment Code
 main: {
-    .label j = 2
+    .label j = 8
     ldy #0
   __b1:
     // sub(i, $80)
@@ -69,14 +69,14 @@ main: {
     sta.z print_char_cursor+1
     jmp __b3
 }
-// sub(byte register(A) idx, byte register(X) s)
+// void sub(__register(A) char idx, __register(X) char s)
 sub: {
     // words[idx] -= s
     asl
-    sec
     stx.z $ff
     tax
     lda words,x
+    sec
     sbc.z $ff
     sta words,x
     bcs !+
@@ -93,9 +93,9 @@ print_cls: {
     rts
 }
 // Print a signed int as HEX
-// print_sint(signed word zp(5) w)
+// void print_sint(__zp(6) int w)
 print_sint: {
-    .label w = 5
+    .label w = 6
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -112,8 +112,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -145,12 +145,13 @@ print_ln: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 5
+    .label dst = 6
     lda #<str
     sta.z dst
     lda #>str
@@ -178,7 +179,7 @@ memset: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -192,20 +193,20 @@ print_char: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(5) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = 5
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

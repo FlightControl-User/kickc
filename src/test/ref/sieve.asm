@@ -1,5 +1,8 @@
-// C standard library string.h
-// Functions to manipulate C strings and arrays.
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
   // Commodore 64 PRG executable file
 .file [name="sieve.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -8,52 +11,54 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Clock cycles per frame (on a C64 PAL)
+  /// Clock cycles per frame (on a C64 PAL)
   .const CLOCKS_PER_FRAME = $4cc8
-  // Frames per second (on a C64 PAL)
+  /// Frames per second (on a C64 PAL)
   .const FRAMES_PER_SEC = $3c
-  // Clock cycles per second (on a C64 PAL)
+  /// Clock cycles per second (on a C64 PAL)
   .const CLOCKS_PER_SEC = CLOCKS_PER_FRAME*FRAMES_PER_SEC
-  // Clock cycles used to start & read the cycle clock by calling clock_start() and clock() once. Can be subtracted when calculating the number of cycles used by a routine.
-  // To make precise cycle measurements interrupts and the display must be disabled so neither steals any cycles from the code.
+  /// Clock cycles used to start & read the cycle clock by calling clock_start() and clock() once. Can be subtracted when calculating the number of cycles used by a routine.
+  /// To make precise cycle measurements interrupts and the display must be disabled so neither steals any cycles from the code.
   .const CLOCKS_PER_INIT = $12
-  // Timer Control - Start/stop timer (0:stop, 1: start)
+  /// Timer Control - Start/stop timer (0:stop, 1: start)
   .const CIA_TIMER_CONTROL_START = 1
-  // Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
+  /// Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
   .const CIA_TIMER_CONTROL_B_COUNT_UNDERFLOW_A = $40
   .const COUNT = $4000
   /* Up to what number? */
   .const SQRT_COUNT = $80
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // CIA#2 timer A&B as one single 32-bit value
+  /// CIA#2 timer A&B as one single 32-bit value
   .label CIA2_TIMER_AB = $dd04
   .label SCREEN = $400
   /* Sqrt of COUNT */
   .label sieve = $1000
   .label print_screen = $400
   // Remainder after unsigned 16-bit division
-  .label rem16u = $e
-  .label print_char_cursor = $a
-  .label print_line_cursor = $c
-  .label print_char_cursor_1 = $c
+  .label rem16u = $a
+  .label print_char_cursor = $10
+  .label print_line_cursor = $13
+  .label print_char_cursor_1 = $13
 .segment Code
 main: {
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>toD0181_gfx)/4&$f
     .label toD0181_gfx = $1800
-    .label __10 = $11
-    .label __12 = $17
-    .label cyclecount = $11
-    .label sec100s = 4
-    .label i = $a
-    .label sieve_i = 2
-    .label j = 6
-    .label s = 8
-    .label i_1 = 4
-    .label __33 = $1b
+    .label __10 = 6
+    .label __12 = $1f
+    .label cyclecount = 6
+    .label sec100s = $1b
+    .label i = $10
+    .label sieve_i = $1d
+    .label j = $17
+    .label s = $19
+    .label i_1 = $1b
+    .label __33 = $15
     // *D018 = toD018(SCREEN, (char*)0x1800)
     //Show lower case font
     lda #toD0181_return
@@ -201,8 +206,8 @@ main: {
     jmp __b13
   __b9:
     // if (!sieve[i])
-    clc
     lda.z i_1
+    clc
     adc #<sieve
     sta.z __33
     lda.z i_1+1
@@ -236,6 +241,7 @@ main: {
     cmp #0
     bne __b4
     // unsigned int j = i*2
+    /* Prime number - mark all multiples */
     lda.z i
     asl
     sta.z j
@@ -243,8 +249,8 @@ main: {
     rol
     sta.z j+1
     // unsigned char* s = &sieve[j]
-    clc
     lda.z j
+    clc
     adc #<sieve
     sta.z s
     lda.z j+1
@@ -278,16 +284,16 @@ main: {
     ldy #0
     sta (s),y
     // s += i
-    lda.z s
     clc
+    lda.z s
     adc.z i
     sta.z s
     lda.z s+1
     adc.z i+1
     sta.z s+1
     // j += i
-    lda.z j
     clc
+    lda.z j
     adc.z i
     sta.z j
     lda.z j+1
@@ -324,9 +330,9 @@ print_cls: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp($e) str)
+// void print_str(__zp($a) char *str)
 print_str: {
-    .label str = $e
+    .label str = $a
   __b1:
     // while(*str)
     ldy #0
@@ -375,9 +381,9 @@ print_ln: {
     rts
 }
 // Print a unsigned int as DECIMAL
-// print_uint_decimal(word zp(4) w)
+// void print_uint_decimal(__zp($1b) unsigned int w)
 print_uint_decimal: {
-    .label w = 4
+    .label w = $1b
     // utoa(w, decimal_digits, DECIMAL)
     lda.z w
     sta.z utoa.value
@@ -394,12 +400,12 @@ print_uint_decimal: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp($15) str, byte register(X) c, word zp($e) num)
+// void * memset(__zp(2) void *str, __register(X) char c, __zp($a) unsigned int num)
 memset: {
-    .label end = $e
-    .label dst = $15
-    .label num = $e
-    .label str = $15
+    .label end = $a
+    .label dst = 2
+    .label num = $a
+    .label str = 2
     // if(num>0)
     lda.z num
     bne !+
@@ -407,8 +413,8 @@ memset: {
     beq __breturn
   !:
     // char* end = (char*)str + num
-    lda.z end
     clc
+    lda.z end
     adc.z str
     sta.z end
     lda.z end+1
@@ -468,8 +474,12 @@ clock_start: {
 // Returns the processor clock time used since the beginning of an implementation defined era (normally the beginning of the program).
 // This uses CIA #2 Timer A+B on the C64, and must be initialized using clock_start()
 clock: {
-    .label return = $11
-    // 0xffffffff - *CIA2_TIMER_AB
+    .label return = 6
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_STOP | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Stop the timer
+    lda #0
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
+    // clock_t ticks = 0xffffffff - *CIA2_TIMER_AB
     lda #<$ffffffff
     sec
     sbc CIA2_TIMER_AB
@@ -483,19 +493,23 @@ clock: {
     lda #>$ffffffff>>$10
     sbc CIA2_TIMER_AB+3
     sta.z return+3
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_START | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Start the timer
+    lda #CIA_TIMER_CONTROL_START
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
     // }
     rts
 }
 // Divide unsigned 32-bit unsigned long dividend with a 16-bit unsigned int divisor
 // The 16-bit unsigned int remainder can be found in rem16u after the division
-// div32u16u(dword zp($11) dividend)
+// __zp($1f) unsigned long div32u16u(__zp(6) unsigned long dividend, unsigned int divisor)
 div32u16u: {
     .label divisor = CLOCKS_PER_SEC/$64
-    .label quotient_hi = $1d
-    .label quotient_lo = $1b
-    .label return = $17
-    .label dividend = $11
-    // divr16u(>dividend, divisor, 0)
+    .label quotient_hi = 4
+    .label quotient_lo = $15
+    .label return = $1f
+    .label dividend = 6
+    // unsigned int quotient_hi = divr16u(WORD1(dividend), divisor, 0)
     lda.z dividend+2
     sta.z divr16u.dividend
     lda.z dividend+3
@@ -504,21 +518,19 @@ div32u16u: {
     sta.z divr16u.rem
     sta.z divr16u.rem+1
     jsr divr16u
-    // divr16u(>dividend, divisor, 0)
-    // unsigned int quotient_hi = divr16u(>dividend, divisor, 0)
+    // unsigned int quotient_hi = divr16u(WORD1(dividend), divisor, 0)
     lda.z divr16u.return
     sta.z quotient_hi
     lda.z divr16u.return+1
     sta.z quotient_hi+1
-    // divr16u(<dividend, divisor, rem16u)
+    // unsigned int quotient_lo = divr16u(WORD0(dividend), divisor, rem16u)
     lda.z dividend
     sta.z divr16u.dividend
     lda.z dividend+1
     sta.z divr16u.dividend+1
     jsr divr16u
-    // divr16u(<dividend, divisor, rem16u)
-    // unsigned int quotient_lo = divr16u(<dividend, divisor, rem16u)
-    // unsigned long quotient = { quotient_hi, quotient_lo}
+    // unsigned int quotient_lo = divr16u(WORD0(dividend), divisor, rem16u)
+    // unsigned long quotient = MAKELONG( quotient_hi, quotient_lo )
     lda.z quotient_hi
     sta.z return+2
     lda.z quotient_hi+1
@@ -531,9 +543,9 @@ div32u16u: {
     rts
 }
 // Print a unsigned long as DECIMAL
-// print_ulong_decimal(dword zp($11) w)
+// void print_ulong_decimal(__zp(6) unsigned long w)
 print_ulong_decimal: {
-    .label w = $11
+    .label w = 6
     // ultoa(w, decimal_digits_long, DECIMAL)
     jsr ultoa
     // print_str(decimal_digits_long)
@@ -546,7 +558,7 @@ print_ulong_decimal: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -567,13 +579,13 @@ print_char: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// utoa(word zp($15) value, byte* zp($e) buffer)
+// void utoa(__zp(2) unsigned int value, __zp($a) char *buffer, char radix)
 utoa: {
     .const max_digits = 5
-    .label value = $15
-    .label digit_value = $1d
-    .label buffer = $e
-    .label digit = $10
+    .label value = 2
+    .label digit_value = 4
+    .label buffer = $a
+    .label digit = $12
     lda #<decimal_digits
     sta.z buffer
     lda #>decimal_digits
@@ -587,9 +599,8 @@ utoa: {
     cmp #max_digits-1
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (buffer),y
     // *buffer++ = DIGITS[(char)value];
@@ -643,12 +654,12 @@ utoa: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp($15) dividend, word zp($e) rem)
+// __zp($15) unsigned int divr16u(__zp(2) unsigned int dividend, unsigned int divisor, __zp($a) unsigned int rem)
 divr16u: {
-    .label rem = $e
-    .label dividend = $15
-    .label quotient = $1b
-    .label return = $1b
+    .label rem = $a
+    .label dividend = 2
+    .label quotient = $15
+    .label return = $15
     ldx #0
     txa
     sta.z quotient
@@ -657,11 +668,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -711,13 +722,13 @@ divr16u: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// ultoa(dword zp($11) value, byte* zp($15) buffer)
+// void ultoa(__zp(6) unsigned long value, __zp(2) char *buffer, char radix)
 ultoa: {
     .const max_digits = $a
-    .label value = $11
-    .label digit_value = $1f
-    .label buffer = $15
-    .label digit = $10
+    .label value = 6
+    .label digit_value = $c
+    .label buffer = 2
+    .label digit = $12
     lda #<decimal_digits_long
     sta.z buffer
     lda #>decimal_digits_long
@@ -805,12 +816,12 @@ ultoa: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// utoa_append(byte* zp($e) buffer, word zp($15) value, word zp($1d) sub)
+// __zp(2) unsigned int utoa_append(__zp($a) char *buffer, __zp(2) unsigned int value, __zp(4) unsigned int sub)
 utoa_append: {
-    .label buffer = $e
-    .label value = $15
-    .label sub = $1d
-    .label return = $15
+    .label buffer = $a
+    .label value = 2
+    .label sub = 4
+    .label return = 2
     ldx #0
   __b1:
     // while (value >= sub)
@@ -849,12 +860,12 @@ utoa_append: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// ultoa_append(byte* zp($15) buffer, dword zp($11) value, dword zp($1f) sub)
+// __zp(6) unsigned long ultoa_append(__zp(2) char *buffer, __zp(6) unsigned long value, __zp($c) unsigned long sub)
 ultoa_append: {
-    .label buffer = $15
-    .label value = $11
-    .label sub = $1f
-    .label return = $11
+    .label buffer = 2
+    .label value = 6
+    .label sub = $c
+    .label return = 6
     ldx #0
   __b1:
     // while (value >= sub)

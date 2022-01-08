@@ -9,12 +9,27 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
   .const BLUE = 6
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
@@ -57,14 +72,14 @@ main: {
     jmp __b1
 }
 // Fill some memory with a value
-// fill(signed word zp(2) size, byte register(X) val)
+// void fill(char *start, __zp($e) int size, __register(X) char val)
 fill: {
-    .label end = 2
-    .label addr = 4
-    .label size = 2
+    .label end = $e
+    .label addr = $c
+    .label size = $e
     // byte* end = start + size
-    lda.z end
     clc
+    lda.z end
     adc.z addr
     sta.z end
     lda.z end+1
@@ -92,18 +107,19 @@ fill: {
   !:
     jmp __b1
 }
+// void circle(int xc, int yc, int r)
 circle: {
     .const xc = $64
     .const yc = $64
     .const r = $32
     .label __5 = 8
     .label __6 = 8
-    .label __7 = 6
-    .label __9 = $a
-    .label __10 = 6
-    .label p = 6
-    .label y = 4
-    .label x1 = 2
+    .label __7 = $a
+    .label __9 = 6
+    .label __10 = $a
+    .label p = $a
+    .label y = $c
+    .label x1 = $e
     lda #<3-(r<<1)
     sta.z p
     lda #>3-(r<<1)
@@ -155,16 +171,16 @@ circle: {
     asl.z __6
     rol.z __6+1
     // p + ((x-y) << 2)
-    lda.z __7
     clc
+    lda.z __7
     adc.z __6
     sta.z __7
     lda.z __7+1
     adc.z __6+1
     sta.z __7+1
     // p = p + ((x-y) << 2) + 10
-    clc
     lda.z p
+    clc
     adc #<$a
     sta.z p
     lda.z p+1
@@ -316,16 +332,16 @@ circle: {
     asl.z __9
     rol.z __9+1
     // p + (x << 2)
-    lda.z __10
     clc
+    lda.z __10
     adc.z __9
     sta.z __10
     lda.z __10+1
     adc.z __9+1
     sta.z __10+1
     // p = p + (x << 2) + 6
-    clc
     lda.z p
+    clc
     adc #<6
     sta.z p
     lda.z p+1
@@ -333,16 +349,16 @@ circle: {
     sta.z p+1
     jmp __b4
 }
-// plot(signed word zp(8) x, signed word zp($a) y)
+// void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __0 = $c
-    .label __3 = $a
-    .label __4 = $e
+    .label __0 = 4
+    .label __2 = 6
+    .label __3 = 2
     .label x = 8
-    .label y = $a
-    .label location = $c
-    .label __7 = $e
-    .label __8 = $e
+    .label y = 6
+    .label location = 4
+    .label __7 = 2
+    .label __8 = 2
     // x & $fff8
     lda.z x
     and #<$fff8
@@ -351,18 +367,17 @@ plot: {
     and #>$fff8
     sta.z __0+1
     // location += x & $fff8
+    lda #<BITMAP
     clc
-    lda.z location
-    adc #<BITMAP
+    adc.z location
     sta.z location
-    lda.z location+1
-    adc #>BITMAP
+    lda #>BITMAP
+    adc.z location+1
     sta.z location+1
-    // <y
+    // (char)y & 7
     lda.z y
-    // <y & 7
     and #7
-    // location += <y & 7
+    // location += (char)y & 7
     clc
     adc.z location
     sta.z location
@@ -370,53 +385,53 @@ plot: {
     inc.z location+1
   !:
     // y >> 3
-    lda.z __3+1
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    lda.z __3+1
+    ror.z __2+1
+    ror.z __2
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    lda.z __3+1
+    ror.z __2+1
+    ror.z __2
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
+    ror.z __2+1
+    ror.z __2
     // (y >> 3) * 320
-    lda.z __3
+    lda.z __2
     asl
     sta.z __7
-    lda.z __3+1
+    lda.z __2+1
     rol
     sta.z __7+1
     asl.z __7
     rol.z __7+1
-    lda.z __8
     clc
-    adc.z __3
+    lda.z __8
+    adc.z __2
     sta.z __8
     lda.z __8+1
-    adc.z __3+1
+    adc.z __2+1
     sta.z __8+1
-    lda.z __4+1
+    lda.z __3+1
     sta.z $ff
-    lda.z __4
-    sta.z __4+1
+    lda.z __3
+    sta.z __3+1
     lda #0
-    sta.z __4
+    sta.z __3
     lsr.z $ff
-    ror.z __4+1
-    ror.z __4
+    ror.z __3+1
+    ror.z __3
     lsr.z $ff
-    ror.z __4+1
-    ror.z __4
+    ror.z __3+1
+    ror.z __3
     // location += ((y >> 3) * 320)
-    lda.z location
     clc
-    adc.z __4
+    lda.z location
+    adc.z __3
     sta.z location
     lda.z location+1
-    adc.z __4+1
+    adc.z __3+1
     sta.z location+1
     // x & 7
     lda #7

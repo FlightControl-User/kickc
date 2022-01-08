@@ -4,10 +4,8 @@ import dk.camelot64.cpufamily6502.CpuAddressingMode;
 import dk.camelot64.cpufamily6502.CpuOpcode;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.asm.*;
-import dk.camelot64.kickc.model.ConstantNotLiteral;
+import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
-import dk.camelot64.kickc.model.Program;
-import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.symbols.Label;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -105,6 +103,12 @@ public class AsmFragmentInstance {
       } else if(boundValue instanceof Label) {
          String param = AsmFormat.asmFix(((Label) boundValue).getLocalName());
          return new AsmParameter(param, false);
+      } else if(boundValue instanceof LabelRef) {
+         String param = AsmFormat.asmFix(((LabelRef) boundValue).getLocalName());
+         return new AsmParameter(param, false);
+      } else if(boundValue instanceof ProcedureRef) {
+         String param = AsmFormat.asmFix(((ProcedureRef) boundValue).getFullName());
+         return new AsmParameter(param, false);
       } else {
          throw new InternalError("Bound Value Type not implemented " + boundValue);
       }
@@ -126,6 +130,9 @@ public class AsmFragmentInstance {
          if(literal instanceof ConstantInteger) {
             Long integer = ((ConstantInteger) literal).getInteger();
             return integer <= 255 && integer >= 0;
+         }  else if (literal instanceof ConstantPointer) {
+            final Long location = ((ConstantPointer) literal).getLocation();
+            return location <= 255 && location >= 0;
          }
       } catch(ConstantNotLiteral e) {
          // ignore
@@ -200,6 +207,16 @@ public class AsmFragmentInstance {
          this.visit(context);
       }
 
+      public void handleTags(AsmLine asmLine, List<TerminalNode> tags) {
+         AsmLine line = addTags(asmLine, tags);
+         if(line.getTags().has("outside_flow")) {
+            // Outside the normal ASM flow - stash them in the program for later
+            asmProgram.stashLine(line);
+         } else {
+            asmProgram.addLine(line);
+         }
+      }
+
       private static AsmLine addTags(AsmLine asmLine, List<TerminalNode> asmTags) {
          if(asmTags != null)
             for(TerminalNode asmTag : asmTags) {
@@ -211,13 +228,23 @@ public class AsmFragmentInstance {
 
       @Override
       public Object visitAsmLabelName(KickCParser.AsmLabelNameContext ctx) {
-         asmProgram.addLine(addTags(new AsmLabel(ctx.ASM_NAME().getText()), ctx.ASM_TAG()));
+         AsmLabel label = new AsmLabel(ctx.ASM_NAME().getText());
+         handleTags(label, ctx.ASM_TAG());
          return null;
       }
 
       @Override
       public Object visitAsmLabelMulti(KickCParser.AsmLabelMultiContext ctx) {
-         asmProgram.addLine(addTags(new AsmLabel(ctx.ASM_MULTI_NAME().getText()), ctx.ASM_TAG()));
+         AsmLabel label = new AsmLabel(ctx.ASM_MULTI_NAME().getText());
+         handleTags(label, ctx.ASM_TAG());
+         return null;
+      }
+
+      @Override
+      public Object visitAsmLabelReplace(KickCParser.AsmLabelReplaceContext ctx) {
+         String replaceName = ctx.ASM_NAME().getText();
+         AsmParameter boundValue = fragmentInstance.getBoundValue(replaceName);
+         handleTags(new AsmLabel(boundValue.getParam()), ctx.ASM_TAG());
          return null;
       }
 
@@ -227,7 +254,8 @@ public class AsmFragmentInstance {
          for(int i = 1; i < ctx.getChildCount(); i = i + 2) {
             values.add(ctx.getChild(i).getText());
          }
-         asmProgram.addLine(addTags(new AsmDataNumeric(null, AsmDataNumeric.Type.BYTE, values), ctx.ASM_TAG()));
+         AsmDataNumeric data = new AsmDataNumeric(null, AsmDataNumeric.Type.BYTE, values);
+         handleTags(data, ctx.ASM_TAG());
          return null;
       }
 
@@ -241,7 +269,7 @@ public class AsmFragmentInstance {
             instruction = (AsmInstruction) this.visit(paramModeCtx);
          }
          if(instruction != null) {
-            asmProgram.addLine(addTags(instruction, ctx.ASM_TAG()));
+            handleTags(instruction, ctx.ASM_TAG());
          } else {
             throw new RuntimeException("Error parsing ASM fragment line " + name + ".asm\n - Line: " + ctx.getText());
          }
@@ -345,10 +373,14 @@ public class AsmFragmentInstance {
          // Convert to ZP-addressing mode if possible
          boolean isZp = param1 != null && param1.isZp();
          CpuOpcode cpuOpcode = this.getAsmProgram().getTargetCpu().getCpu65xx().getOpcode(mnemonic, addressingMode, isZp);
+         if(!isZp && cpuOpcode==null) {
+            // Fallback to ZP-addressing
+            cpuOpcode = this.getAsmProgram().getTargetCpu().getCpu65xx().getOpcode(mnemonic, addressingMode, true);
+         }
          String operand1 = param1 == null ? null : param1.getParam();
          String operand2 = param2 == null ? null : param2.getParam();
          if(cpuOpcode == null) {
-            throw new InternalError("Error in " + name + ".asm line " + instructionCtx.getStart().getLine() + " - Instruction type not supported  " + addressingMode.getAsm(mnemonic, operand1, operand2) + " by CPU " + this.fragmentInstance.fragmentTemplate.getTargetCpu().getName());
+            throw new CompileError("Error in " + name + ".asm line " + instructionCtx.getStart().getLine() + " - Instruction type not supported  " + addressingMode.getAsm(mnemonic, operand1, operand2) + " by CPU " + this.fragmentInstance.fragmentTemplate.getTargetCpu().getName());
          }
          return new AsmInstruction(cpuOpcode, operand1, operand2);
       }
@@ -417,17 +449,6 @@ public class AsmFragmentInstance {
       public AsmParameter visitAsmExprReplace(KickCParser.AsmExprReplaceContext ctx) {
          String replaceName = ctx.ASM_NAME().getSymbol().getText();
          return fragmentInstance.getBoundValue(replaceName);
-      }
-   }
-
-   public static class AluNotApplicableException extends RuntimeException {
-
-      public AluNotApplicableException() {
-         super("ALU register not appicable.");
-      }
-
-      public AluNotApplicableException(String message) {
-         super(message);
       }
    }
 

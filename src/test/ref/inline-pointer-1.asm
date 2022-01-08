@@ -20,10 +20,10 @@ main: {
     // }
     rts
 }
-// puta(byte register(X) ph, byte register(A) pl)
+// void puta(__register(X) char ph, __register(A) char pl)
 puta: {
     .label screen = 2
-    // byte* screen = (byte*) { ph, pl }
+    // MAKEWORD( ph, pl )
     stx.z screen+1
     sta.z screen
     // *screen = 'a'

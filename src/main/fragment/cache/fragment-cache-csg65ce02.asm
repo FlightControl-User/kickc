@@ -1,4 +1,4 @@
-//KICKC FRAGMENT CACHE 11c7923005 11c7925062
+//KICKC FRAGMENT CACHE 1377b54b6c 1377b57075
 //FRAGMENT vbuzz=vbuc1
 ldz #{c1}
 //FRAGMENT vbuzz_lt_vbuc1_then_la1
@@ -230,12 +230,10 @@ taz
 //FRAGMENT vbsyy=_deref_pbsc1
 ldy {c1}
 //FRAGMENT vbszz=_deref_pbsc1
-lda {c1}
-taz
+ldz {c1}
 //FRAGMENT _deref_pbsc1=vbsxx
 stx {c1}
 //FRAGMENT _deref_pbsc1=vbsyy
 sty {c1}
 //FRAGMENT _deref_pbsc1=vbszz
-tza
-sta {c1}
+stz {c1}

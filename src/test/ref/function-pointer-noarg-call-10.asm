@@ -8,7 +8,7 @@
 .segment Basic
 :BasicUpstart(__start)
   .label SCREEN = $400
-  .label idx = 7
+  .label idx = 3
 .segment Code
 __start: {
     // volatile byte idx = 0
@@ -61,9 +61,9 @@ main: {
     // }
     rts
 }
-// print(byte* zp(2) msg)
+// void print(__zp(4) char *msg)
 print: {
-    .label msg = 2
+    .label msg = 4
     ldy #0
   __b1:
     // SCREEN[idx++] = msg[i++]
@@ -80,15 +80,15 @@ print: {
     // }
     rts
 }
-// do10(void()* zp(4) fn)
+// void do10(__zp(6) void (*fn)())
 do10: {
-    .label i = 6
-    .label fn = 4
+    .label i = 2
+    .label fn = 6
     lda #0
     sta.z i
   __b1:
     // (*fn)()
-    jsr bi_fn
+    jsr icall1
     // for( byte i: 0..9)
     inc.z i
     lda #$a
@@ -96,6 +96,6 @@ do10: {
     bne __b1
     // }
     rts
-  bi_fn:
+  icall1:
     jmp (fn)
 }

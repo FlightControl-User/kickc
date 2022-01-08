@@ -1,7 +1,10 @@
 // A raster IRQ that opens the top/bottom border.
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="irq-hyperscreen.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,14 +13,25 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
   .const WHITE = 1
   .const RED = 2
@@ -27,15 +41,15 @@
   .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
   .label GHOST_BYTE = $3fff
 .segment Code
@@ -54,8 +68,8 @@ irq_bottom_2: {
     // Acknowledge the IRQ
     lda #IRQ_RASTER
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS
-    // VICII->RASTER = $fa
-    // Trigger IRQ 1 at line $fa
+    // VICII->RASTER = 0xfa
+    // Trigger IRQ 1 at line 0xfa
     lda #$fa
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     // *HARDWARE_IRQ = &irq_bottom_1
@@ -77,7 +91,7 @@ irq_bottom_1: {
     // VICII->BORDER_COLOR = WHITE
     lda #WHITE
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
-    // VICII->CONTROL1 &= ($ff^VICII_RSEL)
+    // VICII->CONTROL1 &= (0xff^VICII_RSEL)
     // Set screen height to 24 lines - this is done after the border should have started drawing - so it wont start
     lda #$ff^VICII_RSEL
     and VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
@@ -86,8 +100,8 @@ irq_bottom_1: {
     // Acknowledge the IRQ
     lda #IRQ_RASTER
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS
-    // VICII->RASTER = $fd
-    // Trigger IRQ 2 at line $fd
+    // VICII->RASTER = 0xfd
+    // Trigger IRQ 2 at line 0xfd
     lda #$fd
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     // *HARDWARE_IRQ = &irq_bottom_2
@@ -113,12 +127,12 @@ main: {
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
-    // VICII->CONTROL1 &=$7f
-    // Set raster line to $fa
+    // VICII->CONTROL1 &= 0x7f
+    // Set raster line to 0xfa
     lda #$7f
     and VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
-    // VICII->RASTER = $fa
+    // VICII->RASTER = 0xfa
     lda #$fa
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     // VICII->IRQ_ENABLE = IRQ_RASTER
@@ -134,10 +148,10 @@ main: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // no kernal or BASIC rom visible
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
   __b1:

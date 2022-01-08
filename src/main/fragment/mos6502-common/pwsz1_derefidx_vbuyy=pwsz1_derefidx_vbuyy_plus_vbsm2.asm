@@ -1,15 +1,13 @@
-lda ({z1}),y
+lda {m2}
+sta $ff
 clc
-adc {m2}
+adc ({z1}),y
 sta ({z1}),y
 iny
-ldx {m2}
-bmi !n+
-lda ({z1}),y
-adc #$00
-jmp !e+
-!n:
-lda ({z1}),y
-adc #$FF
-!e:
+lda $ff
+ora #$7f
+bmi !+
+lda #0
+!:
+adc ({z1}),y
 sta ({z1}),y

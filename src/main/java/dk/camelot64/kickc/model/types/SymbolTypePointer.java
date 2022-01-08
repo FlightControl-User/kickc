@@ -57,21 +57,6 @@ public class SymbolTypePointer implements SymbolType {
    }
 
    @Override
-   public String getTypeName() {
-      String name = elementType.getTypeName() + "*";
-      if(isVolatile)
-         name += " volatile";
-      if(isNomodify)
-         name += " const";
-      return name;
-   }
-
-   @Override
-   public String getTypeBaseName() {
-      return elementType.getTypeName() + "*";
-   }
-
-   @Override
    public int getSizeBytes() {
       return SIZE_POINTER_BYTES;
    }
@@ -91,7 +76,42 @@ public class SymbolTypePointer implements SymbolType {
 
    @Override
    public String toString() {
-      return getTypeName();
+      return toCDecl();
+   }
+
+   @Override
+   public String toCDecl(String parentCDecl) {
+      if(getArraySpec() != null) {
+         // Array
+         StringBuilder cdecl = new StringBuilder();
+         if(parentCDecl.contains("*"))
+            cdecl.append("(");
+         cdecl.append(parentCDecl);
+         if(parentCDecl.contains("*"))
+            cdecl.append(")");
+         cdecl.append("[");
+         if(getArraySpec().getArraySize()!=null)
+            cdecl.append(getArraySpec().getArraySize().toString());
+         cdecl.append("]");
+         return this.getElementType().toCDecl(cdecl.toString());
+      } else {
+         // Normal pointer
+         StringBuilder cdecl = new StringBuilder();
+         cdecl.append("*");
+         if(isVolatile())
+            cdecl.append(" volatile");
+         if(isNomodify())
+            cdecl.append(" const");
+         if(isVolatile() || isNomodify())
+            cdecl.append(" ");
+         cdecl.append(parentCDecl);
+         return this.getElementType().toCDecl(cdecl.toString());
+      }
+   }
+
+   @Override
+   public String getConstantFriendlyName() {
+      return "POINTER_"+elementType.getConstantFriendlyName();
    }
 
 }

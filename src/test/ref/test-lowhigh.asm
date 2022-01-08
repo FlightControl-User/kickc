@@ -1,5 +1,7 @@
-// A lightweight library for printing on the C64.
-// Printing with this library is done by calling print_ function for each element
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="test-lowhigh.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -9,22 +11,18 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_line_cursor = $10
-  .label print_char_cursor = $e
-  .label print_char_cursor_1 = $10
-  .label print_line_cursor_1 = 6
+  .label print_line_cursor = 6
+  .label print_char_cursor = 2
+  .label print_char_cursor_1 = 6
+  .label print_line_cursor_1 = 4
 .segment Code
 main: {
     .label __3 = 8
-    .label __6 = $e
-    .label __16 = $10
-    .label __20 = $12
-    .label __24 = $14
-    .label __28 = $16
-    .label __32 = 8
-    .label __33 = $e
+    .label __6 = 2
+    .label __28 = 8
+    .label __29 = 2
     .label dw2 = $a
-    .label dw = 2
+    .label dw = $e
     // print_cls()
     jsr print_cls
     lda #<print_screen
@@ -60,43 +58,43 @@ main: {
     // }
     rts
   __b2:
-    // >dw
+    // WORD1(dw)
     lda.z dw+2
     sta.z __3
     lda.z dw+3
     sta.z __3+1
-    // >dw2 = (>dw) + $1111
+    // WORD1(dw2) = WORD1(dw) + $1111
+    lda.z __28
     clc
-    lda.z __32
     adc #<$1111
-    sta.z __32
-    lda.z __32+1
+    sta.z __28
+    lda.z __28+1
     adc #>$1111
-    sta.z __32+1
+    sta.z __28+1
     lda.z dw
     sta.z dw2
     lda.z dw+1
     sta.z dw2+1
-    lda.z __32
+    lda.z __28
     sta.z dw2+2
-    lda.z __32+1
+    lda.z __28+1
     sta.z dw2+3
-    // <dw
+    // WORD0(dw)
     lda.z dw
     sta.z __6
     lda.z dw+1
     sta.z __6+1
-    // <dw2 = (<dw) + $1111
+    // WORD0(dw2) = WORD0(dw) + $1111
+    lda.z __29
     clc
-    lda.z __33
     adc #<$1111
-    sta.z __33
-    lda.z __33+1
+    sta.z __29
+    lda.z __29+1
     adc #>$1111
-    sta.z __33+1
-    lda.z __33
+    sta.z __29+1
+    lda.z __29
     sta.z dw2
-    lda.z __33+1
+    lda.z __29+1
     sta.z dw2+1
     // print_ulong(dw2)
     // Test set/get low word of dword
@@ -104,7 +102,7 @@ main: {
     // print_char(' ')
     lda #' '
     jsr print_char
-    // print_uint(>dw2)
+    // print_uint(WORD1(dw2))
     lda.z dw2+2
     sta.z print_uint.w
     lda.z dw2+3
@@ -114,7 +112,7 @@ main: {
   // Test get high word of dword
     lda #' '
     jsr print_char
-    // print_uint(<dw2)
+    // print_uint(WORD0(dw2))
     lda.z dw2
     sta.z print_uint.w
     lda.z dw2+1
@@ -124,49 +122,29 @@ main: {
   // Test get low word of dword
     lda #' '
     jsr print_char
-    // >dw2
-    lda.z dw2+2
-    sta.z __16
-    lda.z dw2+3
-    sta.z __16+1
-    // print_uchar(> >dw2)
-    tax
+    // print_uchar(BYTE3(dw2))
+    ldx.z dw2+3
     jsr print_uchar
     // print_char(' ')
   // Test get high high byte of dword
     lda #' '
     jsr print_char
-    // >dw2
-    lda.z dw2+2
-    sta.z __20
-    lda.z dw2+3
-    sta.z __20+1
-    // print_uchar(< >dw2)
-    ldx.z __20
+    // print_uchar(BYTE2(dw2))
+    ldx.z dw2+2
     jsr print_uchar
     // print_char(' ')
   // Test get low high byte of dword
     lda #' '
     jsr print_char
-    // <dw2
-    lda.z dw2
-    sta.z __24
-    lda.z dw2+1
-    sta.z __24+1
-    // print_uchar(> <dw2)
-    tax
+    // print_uchar(BYTE1(dw2))
+    ldx.z dw2+1
     jsr print_uchar
     // print_char(' ')
   // Test get high low byte of dword
     lda #' '
     jsr print_char
-    // <dw2
-    lda.z dw2
-    sta.z __28
-    lda.z dw2+1
-    sta.z __28+1
-    // print_uchar(< <dw2)
-    ldx.z __28
+    // print_uchar(BYTE0(dw2))
+    ldx.z dw2
     jsr print_uchar
     // print_ln()
   // Test get low low byte of dword
@@ -194,10 +172,10 @@ print_cls: {
     rts
 }
 // Print a unsigned long as HEX
-// print_ulong(dword zp($a) dw)
+// void print_ulong(__zp($a) unsigned long dw)
 print_ulong: {
     .label dw = $a
-    // print_uint(>dw)
+    // print_uint(WORD1(dw))
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
@@ -206,9 +184,9 @@ print_ulong: {
     sta.z print_char_cursor
     lda.z print_char_cursor_1+1
     sta.z print_char_cursor+1
-    // print_uint(>dw)
+    // print_uint(WORD1(dw))
     jsr print_uint
-    // print_uint(<dw)
+    // print_uint(WORD0(dw))
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
@@ -218,7 +196,7 @@ print_ulong: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -232,20 +210,20 @@ print_char: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(8) w)
+// void print_uint(__zp(8) unsigned int w)
 print_uint: {
     .label w = 8
-    // print_uchar(>w)
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -296,12 +274,13 @@ print_ln: {
     jmp __b1
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $10
+    .label dst = 6
     lda #<str
     sta.z dst
     lda #>str

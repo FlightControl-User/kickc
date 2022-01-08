@@ -24,7 +24,7 @@ main: {
     lda #>w
     sta.z print.w+1
     jsr print
-    // print( {0x12,0x34} )
+    // print( MAKEWORD(0x12,0x34) )
     lda #<$12*$100+$34
     sta.z print.w
     lda #>$12*$100+$34
@@ -33,7 +33,7 @@ main: {
     // }
     rts
 }
-// print(word zp(2) w)
+// void print(__zp(2) unsigned int w)
 print: {
     .label w = 2
     // SCREEN[idx++] = w

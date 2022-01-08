@@ -1,4 +1,4 @@
-Inlined call call __init 
+Inlined call call __init
 
 CONTROL FLOW GRAPH SSA
 
@@ -37,7 +37,7 @@ __start: scope:[__start]  from
 __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  call main 
+  call main
   to:__start::@2
 __start::@2: scope:[__start]  from __start::@1
   to:__start::@return
@@ -46,33 +46,33 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-constant dword* SCREEN = (byte*)$400
+__constant unsigned long *SCREEN = (char *)$400
 void __start()
 void main()
-bool~ main::$0
-dword main::addend
-dword main::addend#0
-dword main::addend#1
-dword main::addend#2
-dword main::addend#3
-byte main::i
-byte main::i#0
-byte main::i#1
-byte main::i#2
-byte main::i#3
-dword main::sum
-dword main::sum#0
-dword main::sum#1
-dword main::sum#2
-dword main::sum#3
-dword main::sum#4
+bool main::$0
+unsigned long main::addend
+unsigned long main::addend#0
+unsigned long main::addend#1
+unsigned long main::addend#2
+unsigned long main::addend#3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+unsigned long main::sum
+unsigned long main::sum#0
+unsigned long main::sum#1
+unsigned long main::sum#2
+unsigned long main::sum#3
+unsigned long main::sum#4
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::i#2 < $64
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $64
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $64
+Finalized unsigned number type (char) $64
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias main::sum#2 = main::sum#4 main::sum#3 
 Alias main::addend#2 = main::addend#3 
@@ -135,15 +135,15 @@ main::@2: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 void main()
-dword main::addend
-dword main::addend#1 11.0
-dword main::addend#2 11.0
-byte main::i
-byte main::i#1 22.0
-byte main::i#2 11.0
-dword main::sum
-dword main::sum#1 7.333333333333333
-dword main::sum#2 12.0
+unsigned long main::addend
+unsigned long main::addend#1 // 11.0
+unsigned long main::addend#2 // 11.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 11.0
+unsigned long main::sum
+unsigned long main::sum#1 // 7.333333333333333
+unsigned long main::sum#2 // 12.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -154,8 +154,8 @@ Complete equivalence classes
 [ main::sum#2 main::sum#1 ]
 [ main::addend#2 main::addend#1 ]
 Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[4]:3 [ main::sum#2 main::sum#1 ]
-Allocated zp[4]:7 [ main::addend#2 main::addend#1 ]
+Allocated zp[4]:3 [ main::addend#2 main::addend#1 ]
+Allocated zp[4]:7 [ main::sum#2 main::sum#1 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] *SCREEN = main::sum#2 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [5] main::sum#1 = main::sum#2 + main::addend#2 [ main::i#2 main::addend#2 main::sum#1 ] (  [ main::i#2 main::addend#2 main::sum#1 ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
@@ -169,14 +169,14 @@ Statement [3] *SCREEN = main::sum#2 [ ] (  [ ] { }  ) always clobbers reg byte a
 Statement [5] main::sum#1 = main::sum#2 + main::addend#2 [ main::i#2 main::addend#2 main::sum#1 ] (  [ main::i#2 main::addend#2 main::sum#1 ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [6] main::addend#1 = main::addend#2 + main::i#2 [ main::i#2 main::sum#1 main::addend#1 ] (  [ main::i#2 main::sum#1 main::addend#1 ] { }  ) always clobbers reg byte a 
 Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , 
-Potential registers zp[4]:3 [ main::sum#2 main::sum#1 ] : zp[4]:3 , 
-Potential registers zp[4]:7 [ main::addend#2 main::addend#1 ] : zp[4]:7 , 
+Potential registers zp[4]:7 [ main::sum#2 main::sum#1 ] : zp[4]:7 , 
+Potential registers zp[4]:3 [ main::addend#2 main::addend#1 ] : zp[4]:3 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[4]:7 [ main::addend#2 main::addend#1 ] 19.33: zp[4]:3 [ main::sum#2 main::sum#1 ] 
+Uplift Scope [main] 33: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[4]:3 [ main::addend#2 main::addend#1 ] 19.33: zp[4]:7 [ main::sum#2 main::sum#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1301 combination zp[1]:2 [ main::i#2 main::i#1 ] zp[4]:7 [ main::addend#2 main::addend#1 ] zp[4]:3 [ main::sum#2 main::sum#1 ] 
+Uplifting [main] best 1301 combination zp[1]:2 [ main::i#2 main::i#1 ] zp[4]:3 [ main::addend#2 main::addend#1 ] zp[4]:7 [ main::sum#2 main::sum#1 ] 
 Uplifting [] best 1301 combination 
 Attempting to uplift remaining variables inzp[1]:2 [ main::i#2 main::i#1 ]
 Uplifting [main] best 1301 combination zp[1]:2 [ main::i#2 main::i#1 ] 
@@ -200,8 +200,8 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label sum = 3
-    .label addend = 7
+    .label sum = 7
+    .label addend = 3
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -224,8 +224,8 @@ main: {
     lda #>0>>$10
     sta.z sum+3
     // [1] phi main::i#2 = 0 [phi:main->main::@1#2] -- vbuz1=vbuc1 
-    lda #0
-    sta.z i
+    ldz #0
+    stz.z i
     jmp __b1
     // main::@1
   __b1:
@@ -291,21 +291,21 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-constant dword* SCREEN = (byte*) 1024
+__constant unsigned long *SCREEN = (char *) 1024
 void main()
-dword main::addend
-dword main::addend#1 addend zp[4]:7 11.0
-dword main::addend#2 addend zp[4]:7 11.0
-byte main::i
-byte main::i#1 i zp[1]:2 22.0
-byte main::i#2 i zp[1]:2 11.0
-dword main::sum
-dword main::sum#1 sum zp[4]:3 7.333333333333333
-dword main::sum#2 sum zp[4]:3 12.0
+unsigned long main::addend
+unsigned long main::addend#1 // addend zp[4]:3 11.0
+unsigned long main::addend#2 // addend zp[4]:3 11.0
+char main::i
+char main::i#1 // i zp[1]:2 22.0
+char main::i#2 // i zp[1]:2 11.0
+unsigned long main::sum
+unsigned long main::sum#1 // sum zp[4]:7 7.333333333333333
+unsigned long main::sum#2 // sum zp[4]:7 12.0
 
 zp[1]:2 [ main::i#2 main::i#1 ]
-zp[4]:3 [ main::sum#2 main::sum#1 ]
-zp[4]:7 [ main::addend#2 main::addend#1 ]
+zp[4]:7 [ main::sum#2 main::sum#1 ]
+zp[4]:3 [ main::addend#2 main::addend#1 ]
 
 
 FINAL ASSEMBLER
@@ -329,8 +329,8 @@ Score: 1218
 .segment Code
   // main
 main: {
-    .label sum = 3
-    .label addend = 7
+    .label sum = 7
+    .label addend = 3
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::addend#2 = $1e240 [phi:main->main::@1#0] -- vduz1=vduc1 
@@ -351,8 +351,8 @@ main: {
     lda #>0>>$10
     sta.z sum+3
     // [1] phi main::i#2 = 0 [phi:main->main::@1#2] -- vbuz1=vbuc1 
-    lda #0
-    sta.z i
+    ldz #0
+    stz.z i
     // main::@1
   __b1:
     // for(char i=0;i<100;i++)

@@ -1,9 +1,8 @@
-*.mon
-*.vs
-*.brk
-*.prg
-*.sym
-*.klog
+*/*.mon
+*/*.vs
+*/*.brk
+*/*.prg
+*/*.sym
 */.tmpdirs
 */bin/
 /target/
@@ -13,3 +12,5 @@
 .tmpdirs
 *.dbg
 src/test/**/*.asm
+**/.vscode/*.log
+/.idea/*

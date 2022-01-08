@@ -2,14 +2,14 @@
  * @file cx16.h
  * @author Jesper Gravgaard / Sven Van de Velde
  * @brief Contains functions to control the features of the Commander X16.
- * Commander X16 Functions.  
- * https://www.commanderx16.com/forum/index.php?/about-faq/  
- * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md  
+ * Commander X16 Functions.
+ * https://www.commanderx16.com/forum/index.php?/about-faq/
+ * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
  * @version 0.1
  * @date 2021-06-13
- * 
+ *
  * @copyright Copyright (c) 2021
- * 
+ *
  */
 
 #ifndef __CX16__
@@ -20,36 +20,36 @@
 #pragma zp_reserve(0x00..0x01, 0x80..0xA8, 0xFE, 0xFF)
 
 /**
- * @brief The VIA#1: ROM/RAM Bank Control 
+ * @brief The VIA#1: ROM/RAM Bank Control
  * Port A Bits 0-7 RAM bank
  * Port B Bits 0-2 ROM bank
- * Port B Bits 3-7 [TBD] *  *  *  *  * 
+ * Port B Bits 3-7 [TBD] *  *  *  *  *
  */
 struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
 
 /**
- * @brief The VIA#2: Peripherals control  
- * Port A Bit  0   KBD PS/2 DAT  
- * Port A Bit  1   KBD PS/2 CLK  
- * Port A Bit  2   [TBD]  
- * Port A Bit  3   JOY1/2 LATCH  
- * Port A Bit  4   JOY1 DATA  
- * Port A Bit  5   JOY1/2 CLK  
- * Port A Bit  6   JOY2 DATA  
- * Port A Bit  7   [TBD]  
- * Port B Bit  0   MOUSE PS/2 DAT  
- * Port B Bit  1   MOUSE PS/2 CLK  
- * Port B Bits 2-7 [TBD]  
- * kNOTE: The pin assignment of the NES/SNES controller is likely to change.   
+ * @brief The VIA#2: Keyboard/Joy/Mouse
+ * Port A Bit  0   KBD PS/2 DAT
+ * Port A Bit  1   KBD PS/2 CLK
+ * Port A Bit  2   [TBD]
+ * Port A Bit  3   JOY1/2 LATCH
+ * Port A Bit  4   JOY1 DATA
+ * Port A Bit  5   JOY1/2 CLK
+ * Port A Bit  6   JOY2 DATA
+ * Port A Bit  7   [TBD]
+ * Port B Bit  0   MOUSE PS/2 DAT
+ * Port B Bit  1   MOUSE PS/2 CLK
+ * Port B Bits 2-7 [TBD]
+ * kNOTE: The pin assignment of the NES/SNES controller is likely to change.
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
-// Interrupt Vectors
-// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
+/// Interrupt Vectors
+/// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
 
 /**
  * @brief Pointer to interrupt function
- * 
+ *
  */
 typedef void (*IRQ_TYPE)(void);
 

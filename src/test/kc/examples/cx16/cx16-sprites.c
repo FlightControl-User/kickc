@@ -49,7 +49,7 @@ __align(0x0400) char SPRITE_PIXELS[64*64+0x200] = kickasm(resource "tut.png") {{
 const unsigned long SPRITE_PIXELS_VRAM = 0x08000; 
 
 // Sprite attributes: 8bpp, in front, 64x64, address SPRITE_PIXELS_VRAM
-struct VERA_SPRITE SPRITE_ATTR = { <(SPRITE_PIXELS_VRAM/32)|VERA_SPRITE_8BPP, 320-32, 240-32, 0x0c, 0xf0 };
+struct VERA_SPRITE SPRITE_ATTR = { WORD0(SPRITE_PIXELS_VRAM/32)|VERA_SPRITE_8BPP, 320-32, 240-32, 0x0c, 0xf0 };
 
 void main() {
     // Copy sprite data to VRAM
@@ -61,7 +61,7 @@ void main() {
     for(char s=0;s<NUM_SPRITES;s++) {
         SPRITE_ATTR.X += 10;
         SPRITE_ATTR.Y += 10;
-        memcpy_to_vram((char)>VERA_SPRITE_ATTR, vram_sprite_attr, &SPRITE_ATTR, sizeof(SPRITE_ATTR));
+        memcpy_to_vram((char)WORD1(VERA_SPRITE_ATTR), vram_sprite_attr, &SPRITE_ATTR, sizeof(SPRITE_ATTR));
         vram_sprite_attr += sizeof(SPRITE_ATTR);
     }    
     // Enable sprites

@@ -10,8 +10,10 @@
 :BasicUpstart(main)
   // The number of iterations performed during 16-bit CORDIC atan2 calculation
   .const CORDIC_ITERATIONS_16 = $f
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
   .label CHARSET = $2000
   .label SCREEN = $2800
@@ -19,13 +21,13 @@
 main: {
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>CHARSET)/4&$f
     .label col00 = COLS+$c*$28+$13
-    .label __3 = $d
-    .label xw = $13
-    .label yw = $15
-    .label angle_w = $d
-    .label screen = 4
-    .label x = 3
-    .label y = 2
+    .label __5 = 6
+    .label xw = $11
+    .label yw = $13
+    .label angle_w = 6
+    .label screen = $15
+    .label x = $f
+    .label y = $17
     // init_font_hex(CHARSET)
     jsr init_font_hex
     // *D018 = toD018(SCREEN, CHARSET)
@@ -41,28 +43,27 @@ main: {
     lda #-$13
     sta.z x
   __b2:
-    // signed word xw = (signed word)(word){ (byte)x, 0 }
+    // MAKEWORD( (byte)x, 0 )
     lda #0
     ldy.z x
     sty.z xw+1
     sta.z xw
-    // signed word yw = (signed word)(word){ (byte)y, 0 }
+    // MAKEWORD( (byte)y, 0 )
     ldy.z y
     sty.z yw+1
     sta.z yw
-    // atan2_16(xw, yw)
-    jsr atan2_16
     // word angle_w = atan2_16(xw, yw)
+    jsr atan2_16
     // angle_w+0x0080
     lda #$80
     clc
-    adc.z __3
-    sta.z __3
+    adc.z __5
+    sta.z __5
     bcc !+
-    inc.z __3+1
+    inc.z __5+1
   !:
-    // byte ang_w = >(angle_w+0x0080)
-    lda.z __3+1
+    // byte ang_w = BYTE1(angle_w+0x0080)
+    lda.z __5+1
     // *screen++ = ang_w
     ldy #0
     sta (screen),y
@@ -87,15 +88,15 @@ main: {
     jmp __b4
 }
 // Make charset from proto chars
-// init_font_hex(byte* zp($b) charset)
+// void init_font_hex(__zp($a) char *charset)
 init_font_hex: {
-    .label __0 = $17
-    .label idx = 8
-    .label proto_lo = $d
-    .label charset = $b
-    .label c1 = 7
-    .label proto_hi = 9
-    .label c = 6
+    .label __0 = $d
+    .label idx = $c
+    .label proto_lo = 6
+    .label charset = $a
+    .label c1 = $e
+    .label proto_hi = 8
+    .label c = $10
     lda #0
     sta.z c
     lda #<FONT_HEX_PROTO
@@ -195,18 +196,18 @@ init_font_hex: {
 // Find the atan2(x, y) - which is the angle of the line from (0,0) to (x,y)
 // Finding the angle requires a binary search using CORDIC_ITERATIONS_16
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
-// atan2_16(signed word zp($13) x, signed word zp($15) y)
+// __zp(6) unsigned int atan2_16(__zp($11) int x, __zp($13) int y)
 atan2_16: {
-    .label __2 = 9
-    .label __7 = $b
-    .label yi = 9
-    .label xi = $b
-    .label angle = $d
-    .label xd = $11
-    .label yd = $f
-    .label return = $d
-    .label x = $13
-    .label y = $15
+    .label __2 = 8
+    .label __7 = $a
+    .label yi = 8
+    .label xi = $a
+    .label angle = 6
+    .label xd = 4
+    .label yd = 2
+    .label return = 6
+    .label x = $11
+    .label y = $13
     // (y>=0)?y:-y
     lda.z y+1
     bmi !__b1+
@@ -250,8 +251,8 @@ atan2_16: {
     lda.z x+1
     bpl __b7
     // angle = 0x8000-angle
-    sec
     lda #<$8000
+    sec
     sbc.z angle
     sta.z angle
     lda #>$8000
@@ -313,8 +314,8 @@ atan2_16: {
     sbc.z yd+1
     sta.z xi+1
     // yi += xd
-    lda.z yi
     clc
+    lda.z yi
     adc.z xd
     sta.z yi
     lda.z yi+1
@@ -324,8 +325,8 @@ atan2_16: {
     txa
     asl
     tay
-    sec
     lda.z angle
+    sec
     sbc CORDIC_ATAN2_ANGLES_16,y
     sta.z angle
     lda.z angle+1
@@ -341,8 +342,8 @@ atan2_16: {
     jmp __b10
   __b18:
     // xi += yd
-    lda.z xi
     clc
+    lda.z xi
     adc.z yd
     sta.z xi
     lda.z xi+1

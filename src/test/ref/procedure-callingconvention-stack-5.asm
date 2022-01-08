@@ -8,7 +8,7 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  .const SIZEOF_SIGNED_WORD = 2
+  .const SIZEOF_INT = 2
   .const STACK_BASE = $103
   .label SCREEN = $400
   .label current = 4
@@ -23,7 +23,7 @@ __start: {
     rts
 }
 next: {
-    .const OFFSET_STACK_RETURN = 0
+    .const OFFSET_STACK_RETURN_0 = 0
     .label return = 2
     // return current++;
     lda.z current
@@ -37,9 +37,9 @@ next: {
     // }
     tsx
     lda.z return
-    sta STACK_BASE+OFFSET_STACK_RETURN,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_0,x
     lda.z return+1
-    sta STACK_BASE+OFFSET_STACK_RETURN+1,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_0+1,x
     rts
 }
 main: {
@@ -68,9 +68,9 @@ main: {
     sta.z __1+1
     // SCREEN[1] = next()
     lda.z __1
-    sta SCREEN+1*SIZEOF_SIGNED_WORD
+    sta SCREEN+1*SIZEOF_INT
     lda.z __1+1
-    sta SCREEN+1*SIZEOF_SIGNED_WORD+1
+    sta SCREEN+1*SIZEOF_INT+1
     // }
     rts
 }

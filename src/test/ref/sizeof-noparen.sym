@@ -1,0 +1,7 @@
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_CHAR = 1
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_NUMBER = -1
+void main()
+char main::idx
+

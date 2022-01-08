@@ -2,6 +2,7 @@ package dk.camelot64.kickc.model.types;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Objects;
 
 /** Integer type with a fixed size (byte, signed byte, word, ...). */
@@ -9,6 +10,8 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
 
    /** The basename of the the type (without any qualifiers). */
    private final String typeBaseName;
+   /** The basename of the the C type (without any qualifiers). */
+   private final String cTypeBaseName;
 
    private final long minValue;
    private final long maxValue;
@@ -18,8 +21,9 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
    private final boolean isVolatile;
    private final boolean isNomodify;
 
-   SymbolTypeIntegerFixed(String typeBaseName, long minValue, long maxValue, boolean signed, int bits, boolean isVolatile, boolean isNomodify) {
+   SymbolTypeIntegerFixed(String typeBaseName, String cTypeBaseName, long minValue, long maxValue, boolean signed, int bits, boolean isVolatile, boolean isNomodify) {
       this.typeBaseName = typeBaseName;
+      this.cTypeBaseName = cTypeBaseName;
       this.minValue = minValue;
       this.maxValue = maxValue;
       this.signed = signed;
@@ -30,7 +34,7 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
 
    @Override
    public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
-      return new SymbolTypeIntegerFixed(this.typeBaseName, this.minValue, this.maxValue, this.signed, this.bits, isVolatile, isNomodify);
+      return new SymbolTypeIntegerFixed(this.typeBaseName, this.cTypeBaseName, this.minValue, this.maxValue, this.signed, this.bits, isVolatile, isNomodify);
    }
 
    /**
@@ -84,19 +88,23 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
       return isNomodify;
    }
 
+   @Override
+   public String getTypeName() {
+      return typeBaseName;
+   }
+
    /**
     * Determines if a value can be represented by the type without loss of information
     *
-    * @param value The value to examine
+    * @param number The value to examine
     * @return true if the type contains the value
     */
    public boolean contains(Long number) {
       return number >= getMinValue() && number <= getMaxValue();
    }
 
-   @Override
-   public String getTypeBaseName() {
-      return typeBaseName;
+   public String getCTypeBaseName() {
+      return cTypeBaseName;
    }
 
    public long getMinValue() {
@@ -122,7 +130,26 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
 
    @Override
    public String toString() {
-      return getTypeName();
+      return toCDecl();
+   }
+
+   @Override
+   public String toCDecl(String parentCDecl) {
+      StringBuilder cdecl = new StringBuilder();
+      if(isVolatile())
+         cdecl.append("volatile ");
+      if(isNomodify())
+         cdecl.append("const ");
+      cdecl.append(this.getCTypeBaseName());
+      if(parentCDecl.length()>0)
+         cdecl.append(" ");
+      cdecl.append(parentCDecl);
+      return cdecl.toString();
+   }
+
+   @Override
+   public String getConstantFriendlyName() {
+      return cTypeBaseName.toUpperCase(Locale.ENGLISH).replace(" ", "_");
    }
 
    @Override

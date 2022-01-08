@@ -10,15 +10,15 @@
 :BasicUpstart(main)
   .label BGCOL = $d020
 .segment Code
-// plus(signed word zp(2) a, signed word zp(4) b)
+// __zp(2) int plus(__zp(2) int a, __zp(4) int b)
 plus: {
     .label a = 2
     .label b = 4
     .label return = 2
     .label __0 = 2
     // a+b
-    lda.z __0
     clc
+    lda.z __0
     adc.z b
     sta.z __0
     lda.z __0+1

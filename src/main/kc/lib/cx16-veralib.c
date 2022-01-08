@@ -6,9 +6,9 @@
  * [https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md]()
  * @version 0.1
  * @date 2021-06-14
- * 
+ *
  * @copyright Copyright (c) 2021
- * 
+ *
  */
 
 
@@ -69,35 +69,35 @@ char vera_address_to_bank( dword address ) {
 
 /**
  * @brief Configure data port 0 of the vera using bank and offset.
- * 
+ *
  * @param bank The 8 bit bank of the vera to set.
  * @param offset The 16 bit offset of the vera to set.
  * @param inc_dec The vera increment/decrement enum.
  */
 inline void vera_vram_data0_bank_offset(cx16_bank bank, cx16_vram_offset offset, enum vera_inc_dec inc_dec) {
     *VERA_CTRL &= ~VERA_ADDRSEL;     // Select DATA0
-    *VERA_ADDRX_L = BYTE0(offset); 
+    *VERA_ADDRX_L = BYTE0(offset);
     *VERA_ADDRX_M = BYTE1(offset);
     *VERA_ADDRX_H = bank | inc_dec;
 }
 
 /**
  * @brief Configure data port 1 of the vera using bank and offset.
- * 
+ *
  * @param bank The 8 bit bank of the vera to set.
  * @param offset The 16 bit offset of the vera to set.
  * @param inc_dec The vera increment/decrement enum.
  */
 inline void vera_vram_data1_bank_offset(cx16_bank bank, cx16_vram_offset offset, enum vera_inc_dec inc_dec) {
     *VERA_CTRL |= VERA_ADDRSEL;     // Select DATA1
-    *VERA_ADDRX_L = BYTE0(offset); 
+    *VERA_ADDRX_L = BYTE0(offset);
     *VERA_ADDRX_M = BYTE1(offset);
     *VERA_ADDRX_H = bank | inc_dec;
 }
 
 /**
  * @brief Configure data port 0 of the vera using an address structure.
- * 
+ *
  * @param bankaddr The packed address containing the bank and offset, possibly aligned to x bytes in vera memory.
  * @param inc_dec The vera increment/decrement enum.
  */
@@ -107,7 +107,7 @@ inline void vera_vram_data0_address(dword bankaddr, enum vera_inc_dec inc_dec) {
 
 /**
  * @brief Configure data port 1 of the vera using an address structure.
- * 
+ *
  * @param bankaddr The packed address containing the bank and offset, possibly aligned to x bytes in vera memory.
  * @param inc_dec The vera increment/decrement enum.
  */
@@ -120,7 +120,7 @@ inline void vera_vram_data1_address(dword bankaddr, enum vera_inc_dec inc_dec) {
 
 /**
  * @brief Disable all scaling of the vera display.
- * 
+ *
  */
 inline void vera_display_set_scale_none() {
     *VERA_DC_HSCALE = 128;
@@ -128,9 +128,9 @@ inline void vera_display_set_scale_none() {
 }
 
 /**
- * @brief Double scaling of the vera display.  
+ * @brief Double scaling of the vera display.
  * The characters and graphics will work at a 320x240 resolution.
- * 
+ *
  */
 inline void vera_display_set_scale_double() {
     *VERA_DC_HSCALE = 64;
@@ -140,7 +140,7 @@ inline void vera_display_set_scale_double() {
 /**
  * @brief Triple scaling of the vera display.
  * Never tried this. TODO.
- * 
+ *
  */
 inline void vera_display_set_scale_triple() {
     *VERA_DC_HSCALE = 32;
@@ -149,8 +149,8 @@ inline void vera_display_set_scale_triple() {
 
 /**
  * @brief Return the current horizonal scale of the vera display.
- * 
- * @return vera_scale 
+ *
+ * @return vera_scale
  */
 vera_scale vera_display_get_hscale() {
     vera_scale hscale[4] = {0,128,64,32};
@@ -166,8 +166,8 @@ vera_scale vera_display_get_hscale() {
 
 /**
  * @brief Return the current vertical scale of the vera display.
- * 
- * @return vera_scale 
+ *
+ * @return vera_scale
  */
 vera_scale vera_display_get_vscale() {
     vera_scale vscale[4] = {0,128,64,32};
@@ -183,8 +183,8 @@ vera_scale vera_display_get_vscale() {
 
 /**
  * @brief Return the current height of the vera display.
- * 
- * @return vera_height 
+ *
+ * @return vera_height
  */
 vera_height vera_display_get_height() {
     vera_scale scale = vera_display_get_vscale();
@@ -204,8 +204,8 @@ vera_height vera_display_get_height() {
 
 /**
  * @brief Return the current width of the vera display.
- * 
- * @return vera_width 
+ *
+ * @return vera_width
  */
 vera_width vera_display_get_width() {
     vera_scale scale = vera_display_get_hscale();
@@ -224,12 +224,12 @@ vera_width vera_display_get_width() {
 }
 
 /**
- * @section VERA LAYER MANAGEMENT 
+ * @section VERA LAYER MANAGEMENT
  */
 
 /**
  * @brief Set the configuration of the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param config Specifies the modes which are specified using T256C / 'Bitmap Mode' / 'Color Depth'.
  */
@@ -240,7 +240,7 @@ void vera_layer_set_config(vera_layer layer, byte config) {
 
 /**
  * @brief Get the configuration of the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_config Specifies the modes which are specified using T256C / 'Bitmap Mode' / 'Color Depth'.
  */
@@ -252,7 +252,7 @@ vera_config vera_layer_get_config(vera_layer layer) {
 
 /**
  * @brief Set the configuration of the layer text color mode.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param color_mode Specifies the color mode to be VERA_LAYER_CONFIG_16 or VERA_LAYER_CONFIG_256 for text mode.
  */
@@ -265,7 +265,7 @@ void vera_layer_set_text_color_mode(vera_layer layer, vera_color_mode color_mode
 
 /**
  * @brief Set the configuration of the layer to bitmap mode.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 void vera_layer_set_bitmap_mode(vera_layer layer) {
@@ -277,7 +277,7 @@ void vera_layer_set_bitmap_mode(vera_layer layer) {
 
 /**
  * @brief Set the configuration of the layer to tilemap mode.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 void vera_layer_set_tilemap_mode( vera_layer layer ) {
@@ -289,7 +289,7 @@ void vera_layer_set_tilemap_mode( vera_layer layer ) {
 
 /**
  * @brief Set the map width of the layer to 32 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_width_32(vera_layer layer) {
@@ -301,7 +301,7 @@ inline void vera_layer_set_width_32(vera_layer layer) {
 
 /**
  * @brief Set the map width of the layer to 64 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_width_64(vera_layer layer) {
@@ -314,7 +314,7 @@ inline void vera_layer_set_width_64(vera_layer layer) {
 
 /**
  * @brief Set the map width of the layer to 128 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_width_128(vera_layer layer) {
@@ -325,7 +325,7 @@ inline void vera_layer_set_width_128(vera_layer layer) {
 
 /**
  * @brief Set the map width of the layer to 256 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_width_256(vera_layer layer) {
@@ -336,7 +336,7 @@ inline void vera_layer_set_width_256(vera_layer layer) {
 
 /**
  * @brief Set the map height of the layer to 32 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_height_32(vera_layer layer) {
@@ -347,7 +347,7 @@ inline void vera_layer_set_height_32(vera_layer layer) {
 
 /**
  * @brief Set the map height of the layer to 64 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_height_64(vera_layer layer) {
@@ -358,7 +358,7 @@ inline void vera_layer_set_height_64(vera_layer layer) {
 
 /**
  * @brief Set the map height of the layer to 128 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_height_128(vera_layer layer) {
@@ -369,7 +369,7 @@ inline void vera_layer_set_height_128(vera_layer layer) {
 
 /**
  * @brief Set the map height of the layer to 256 characters.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_height_256(vera_layer layer) {
@@ -381,9 +381,9 @@ inline void vera_layer_set_height_256(vera_layer layer) {
 
 /**
  * @brief Get the map width of the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
- * @return vera_width  
+ * @return vera_width
  */
 inline vera_width vera_layer_get_width(vera_layer layer) {
     byte* config = vera_layer_config[layer];
@@ -393,9 +393,9 @@ inline vera_width vera_layer_get_width(vera_layer layer) {
 
 /**
  * @brief Get the map width of the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
- * @return vera_height  
+ * @return vera_height
  */
 inline vera_height vera_layer_get_height(vera_layer layer) {
     byte* config = vera_layer_config[layer];
@@ -405,7 +405,7 @@ inline vera_height vera_layer_get_height(vera_layer layer) {
 
 /**
  * @brief Set the color depth of the layer in bit per pixel (BPP) to 1.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_color_depth_1BPP(vera_layer layer) {
@@ -416,7 +416,7 @@ inline void vera_layer_set_color_depth_1BPP(vera_layer layer) {
 
 /**
  * @brief Set the color depth of the layer in bit per pixel (BPP) to 2.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_color_depth_2BPP(vera_layer layer) {
@@ -427,7 +427,7 @@ inline void vera_layer_set_color_depth_2BPP(vera_layer layer) {
 
 /**
  * @brief Set the color depth of the layer in bit per pixel (BPP) to 4.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_color_depth_4BPP(vera_layer layer) {
@@ -438,7 +438,7 @@ inline void vera_layer_set_color_depth_4BPP(vera_layer layer) {
 
 /**
  * @brief Set the color depth of the layer in bit per pixel (BPP) to 8.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_set_color_depth_8BPP(vera_layer layer) {
@@ -450,7 +450,7 @@ inline void vera_layer_set_color_depth_8BPP(vera_layer layer) {
 
 /**
  * @brief Get the color depth of the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_color_depth 0 = 1 color, 1 = 2 colors, 2 = 4 colors or 3 = 8 colors.
  */
@@ -462,7 +462,7 @@ inline vera_color_depth vera_layer_get_color_depth(vera_layer layer) {
 
 /**
  * @brief Enable the layer to be displayed on the screen.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_show(vera_layer layer) {
@@ -473,7 +473,7 @@ inline void vera_layer_show(vera_layer layer) {
 
 /**
  * @brief Hide the layer to be displayed from the screen.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  */
 inline void vera_layer_hide(vera_layer layer) {
@@ -484,7 +484,7 @@ inline void vera_layer_hide(vera_layer layer) {
 
 /**
  * @brief Is the layer shown on the screen?
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_layer_visible 1 if layer is displayed on the screen, 0 if not.
  */
@@ -496,12 +496,12 @@ inline vera_layer_visible vera_layer_is_visible(vera_layer layer) {
 
 /**
  * @brief Set the base of the map layer with which the conio will interact.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param mapbase Specifies the base address of the tile map.
  * Note that the register only specifies bits 16:9 of the address,
  * so the resulting address in the VERA VRAM is always aligned to a multiple of 512 bytes.
- * 
+ *
  */
 void vera_layer_set_mapbase(vera_layer layer, vera_map_offset mapbase) {
     byte* addr = vera_layer_mapbase[layer];
@@ -518,14 +518,14 @@ void vera_layer_set_mapbase(vera_layer layer, vera_map_offset mapbase) {
 void vera_layer_set_mapbase_address(vera_layer layer, dword mapbase_address) {
 
     mapbase_address = mapbase_address & 0x1FF00; // Aligned to 2048 bit zones.
-    byte bank_mapbase = (byte)>mapbase_address;
-    word offset_mapbase = <mapbase_address;
+    byte bank_mapbase = BYTE2(mapbase_address);
+    word offset_mapbase = WORD0(mapbase_address);
 
     vera_mapbase_address[layer] = mapbase_address;
     vera_mapbase_offset[layer] = offset_mapbase;
     vera_mapbase_bank[layer] = bank_mapbase;
 
-    byte mapbase = >(<(mapbase_address>>1));
+    byte mapbase = BYTE1(mapbase_address>>1);
     vera_layer_set_mapbase(layer,mapbase);
 }
 
@@ -541,7 +541,7 @@ dword vera_layer_get_mapbase_address(vera_layer layer) {
 
 /**
  * @brief Get the map base bank of the tiles for the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_bank Bank in vera vram.
  */
@@ -552,7 +552,7 @@ vera_bank vera_layer_get_mapbase_bank(vera_layer layer) {
 
 /**
  * @brief Get the map base lower 16-bit address (offset) of the tiles for the layer.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_offset Offset in vera vram of the specified bank.
  */
@@ -563,7 +563,7 @@ vera_offset vera_layer_get_mapbase_offset(vera_layer layer) {
 
 /**
  * @brief Get the base of the map layer with which the conio will interact.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_map_offset Returns the base address of the tile map.
  * Note that the register is a byte, specifying only bits 16:9 of the address,
@@ -577,7 +577,7 @@ vera_map_offset vera_layer_get_mapbase(vera_layer layer) {
 
 /**
  * @brief Set the base of the tiles for the layer with which the conio will interact.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param tilebase Specifies the base address of the tile map.
  * Note that the register only specifies bits 16:11 of the address,
@@ -591,7 +591,7 @@ void vera_layer_set_tilebase(vera_layer layer, byte tilebase) {
 
 /**
  * @brief Get the base of the tiles for the layer with which the conio will interact.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_tile_offset Specifies the base address of the tile map.
  * Note that the register only specifies bits 16:11 of the address,
@@ -613,15 +613,15 @@ vera_tile_offset vera_layer_get_tilebase(vera_layer layer) {
 void vera_layer_set_tilebase_address(vera_layer layer, dword tilebase_address) {
 
     tilebase_address = tilebase_address & 0x1FC00; // Aligned to 2048 bit zones.
-    byte bank_tilebase = (byte)>tilebase_address;
-    word word_tilebase = <tilebase_address;
+    byte bank_tilebase = BYTE2(tilebase_address);
+    word word_tilebase = WORD0(tilebase_address);
 
     vera_tilebase_address[layer] = tilebase_address;
     vera_tilebase_offset[layer] = word_tilebase;
     vera_tilebase_bank[layer] = bank_tilebase;
 
     byte* vera_tilebase = vera_layer_tilebase[layer];
-    byte tilebase = >(<(tilebase_address>>1));
+    byte tilebase = BYTE1(tilebase_address>>1);
     tilebase &= VERA_LAYER_TILEBASE_MASK; // Ensure that only tilebase is blanked, but keep the rest!
     //printf("tilebase = %x\n",tilebase);
     //while(!kbhit());
@@ -648,12 +648,12 @@ dword vera_layer_get_tilebase_address(vera_layer layer) {
 
 /**
  * @brief Set the front color for text output. The old front text color setting is returned.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param color a 4 bit value ( decimal between 0 and 15) when the VERA works in 16x16 color text mode.
  * An 8 bit value (decimal between 0 and 255) when the VERA works in 256 text mode.
  * Note that on the VERA, the transparent color has value 0.
- * @return vera_forecolor 
+ * @return vera_forecolor
  */
 vera_forecolor vera_layer_set_textcolor(vera_layer layer, byte color) {
     byte old = vera_layer_textcolor[layer];
@@ -664,7 +664,7 @@ vera_forecolor vera_layer_set_textcolor(vera_layer layer, byte color) {
 
 /**
  * @brief Get the front color for text output. The old front text color setting is returned.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_forecolor A 4 bit value ( decimal between 0 and 15).
  * This will only work when the VERA is in 16 color mode!
@@ -676,12 +676,12 @@ vera_forecolor vera_layer_get_textcolor(vera_layer layer) {
 
 /**
  * @brief Set the back color for text output. The old back text color setting is returned.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param color a 4 bit value ( decimal between 0 and 15).
  * This will only work when the VERA is in 16 color mode!
  * Note that on the VERA, the transparent color has value 0.
- * @return vera_backcolor 
+ * @return vera_backcolor
  */
 vera_backcolor vera_layer_set_backcolor(vera_layer layer, vera_backcolor color) {
     byte old = vera_layer_backcolor[layer];
@@ -692,7 +692,7 @@ vera_backcolor vera_layer_set_backcolor(vera_layer layer, vera_backcolor color) 
 
 /**
  * @brief Get the back color for text output. The old back text color setting is returned.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_backcolor a 4 bit value ( decimal between 0 and 15).
  * This will only work when the VERA is in 16 color mode!
@@ -705,7 +705,7 @@ vera_backcolor vera_layer_get_backcolor(vera_layer layer) {
 
 /**
  * @brief Get the text and back color for text output in 16 color mode.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @return vera_textcolor an 8 bit value with bit 7:4 containing the back color and bit 3:0 containing the front color.
  * This will only work when the VERA is in 16 color mode!
@@ -722,7 +722,7 @@ vera_textcolor vera_layer_get_color(vera_layer layer) {
 
 /**
  * @brief Scroll the horizontal (X) axis of the layer visible area over the layer tile map area.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param scroll A value between 0 and 4096.
  */
@@ -733,7 +733,7 @@ inline void vera_layer_set_horizontal_scroll(vera_layer layer, word scroll) {
 
 /**
  * @brief Scroll the vertical (Y) axis of the layer visible area over the layer tile map area.
- * 
+ *
  * @param layer The layer of the vera 0/1.
  * @param scroll A value between 0 and 4096.
  */
@@ -834,21 +834,21 @@ void vera_layer_mode_tile(vera_layer layer, dword mapbase_address, dword tilebas
     vera_layer_set_config(layer, config);
 
     // mapbase
-    vera_mapbase_offset[layer] = <mapbase_address;
-    vera_mapbase_bank[layer] = (byte)(>mapbase_address);
+    vera_mapbase_offset[layer] = WORD0(mapbase_address);
+    vera_mapbase_bank[layer] = BYTE2(mapbase_address);
     vera_mapbase_address[layer] = mapbase_address;
 
     mapbase_address = mapbase_address >> 1;
-    byte mapbase = >(<mapbase_address);
+    byte mapbase = BYTE1(mapbase_address);
     vera_layer_set_mapbase(layer,mapbase);
 
     // tilebase
-    vera_tilebase_offset[layer] = <tilebase_address;
-    vera_tilebase_bank[layer] = (byte)>tilebase_address;
+    vera_tilebase_offset[layer] = WORD0(tilebase_address);
+    vera_tilebase_bank[layer] = BYTE2(tilebase_address);
     vera_tilebase_address[layer] = tilebase_address;
 
     tilebase_address = tilebase_address >> 1;
-    byte tilebase = >(<tilebase_address);
+    byte tilebase = BYTE1(tilebase_address);
     tilebase &= VERA_LAYER_TILEBASE_MASK;
     switch(tilewidth) {
         case 8:
@@ -930,12 +930,12 @@ void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidt
     config = config | VERA_LAYER_CONFIG_MODE_BITMAP;
 
     // tilebase
-    vera_tilebase_offset[layer] = <bitmap_address;
-    vera_tilebase_bank[layer] = (byte)>bitmap_address;
+    vera_tilebase_offset[layer] = WORD0(bitmap_address);
+    vera_tilebase_bank[layer] = BYTE2(bitmap_address);
     vera_tilebase_address[layer] = bitmap_address;
 
     bitmap_address = bitmap_address >> 1;
-    byte tilebase = >(<bitmap_address);
+    byte tilebase = BYTE1(bitmap_address);
     tilebase &= VERA_LAYER_TILEBASE_MASK;
 
     // mapwidth
@@ -968,7 +968,7 @@ inline void vera_sprite_address(vera_sprite sprite, dword address) {
 
 /**
  * @brief Set a sprite offset in vera memory.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param bank The bank in vera memory.
  * @param offset The offset in vera memory.
@@ -983,7 +983,7 @@ inline void vera_sprite_bank_offset(vera_sprite sprite, vera_bank bank, vera_off
 /**
  * @brief Set a sprite position on the display.
  * Note that the x and y coordinates are expressed in 2s complement, so a negative position will hide a sprite on the top or left border!
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param x The x coordinate.
  * @param y The y coordinate.
@@ -1000,7 +1000,7 @@ inline void vera_sprite_xy(vera_sprite sprite, vera_sprite_coordinate x, vera_sp
 
 /**
  * @brief Set the color depth of a sprite to 4 bits per pixel (16 color).
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_4bpp(vera_sprite sprite) {
@@ -1012,7 +1012,7 @@ inline void vera_sprite_4bpp(vera_sprite sprite) {
 
 /**
  * @brief Set the color depth of a sprite to 8 bits per pixel (256 color).
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_8bpp(vera_sprite sprite) {
@@ -1024,7 +1024,7 @@ inline void vera_sprite_8bpp(vera_sprite sprite) {
 
 /**
  * @brief Set the sprite bits per pixel.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param bpp Bits per pixel of the sprite graphics color depth, which can be a value of 4 or 8.
  */
@@ -1038,7 +1038,7 @@ inline void vera_sprite_bpp(vera_sprite sprite, byte bpp) {
 
 /**
  * @brief Flip the sprite horizontally.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_hflip_on(vera_sprite sprite) {
@@ -1050,7 +1050,7 @@ inline void vera_sprite_hflip_on(vera_sprite sprite) {
 
 /**
  * @brief Put the sprite back in normal horizontal form.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_hflip_off(vera_sprite sprite) {
@@ -1071,7 +1071,7 @@ void vera_sprite_hflip(vera_sprite sprite, byte hflip) {
 
 /**
  * @brief Flip the sprite vertically.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_vflip_on(vera_sprite sprite) {
@@ -1083,7 +1083,7 @@ inline void vera_sprite_vflip_on(vera_sprite sprite) {
 
 /**
  * @brief Put the sprite back in normal vertical form.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_vflip_off(vera_sprite sprite) {
@@ -1102,7 +1102,7 @@ void vera_sprite_vflip(vera_sprite sprite, byte vflip) {
 
 /**
  * @brief Hide a sprite.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_disable(vera_sprite sprite) {
@@ -1114,7 +1114,7 @@ inline void vera_sprite_disable(vera_sprite sprite) {
 
 /**
  * @brief Position the z depth of the sprite between the background and layer 0.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite sprite) {
@@ -1126,7 +1126,7 @@ inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite sprite)
 
 /**
  * @brief Position the z depth of the sprite between layer 0 and layer 1.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite sprite) {
@@ -1138,7 +1138,7 @@ inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite sprite) {
 
 /**
  * @brief Position the z depth of the sprite in front of everything.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_zdepth_in_front(vera_sprite sprite) {
@@ -1167,7 +1167,7 @@ void vera_sprite_zdepth(vera_sprite sprite, byte zdepth) {
 
 /**
  * @brief Set the width of the sprite to 8 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_8(vera_sprite sprite) {
@@ -1179,7 +1179,7 @@ inline void vera_sprite_width_8(vera_sprite sprite) {
 
 /**
  * @brief Set the width of the sprite to 16 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_16(vera_sprite sprite) {
@@ -1191,7 +1191,7 @@ inline void vera_sprite_width_16(vera_sprite sprite) {
 
 /**
  * @brief Set the width of the sprite to 32 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_32(vera_sprite sprite) {
@@ -1203,7 +1203,7 @@ inline void vera_sprite_width_32(vera_sprite sprite) {
 
 /**
  * @brief Set the width of the sprite to 64 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_width_64(vera_sprite sprite) {
@@ -1232,7 +1232,7 @@ void vera_sprite_width(vera_sprite sprite, byte width) {
 
 /**
  * @brief Set the height of the sprite to 8 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_8(vera_sprite sprite) {
@@ -1244,7 +1244,7 @@ inline void vera_sprite_height_8(vera_sprite sprite) {
 
 /**
  * @brief Set the height of the sprite to 16 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_16(vera_sprite sprite) {
@@ -1256,7 +1256,7 @@ inline void vera_sprite_height_16(vera_sprite sprite) {
 
 /**
  * @brief Set the height of the sprite to 32 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_32(vera_sprite sprite) {
@@ -1268,7 +1268,7 @@ inline void vera_sprite_height_32(vera_sprite sprite) {
 
 /**
  * @brief Set the height of the sprite to 64 pixels.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  */
 inline void vera_sprite_height_64(vera_sprite sprite) {
@@ -1296,7 +1296,7 @@ inline void vera_sprite_height(vera_sprite sprite, byte height) {
 
 /**
  * @brief Set the palette offset of the sprite.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param palette_offset The palette offset, a byte between 0 and 15.
  */
@@ -1308,7 +1308,7 @@ inline void vera_sprite_palette_offset(vera_sprite sprite, vera_palette_offset p
 
 /**
  * @brief Set the collision mask for a sprite.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param mask The collision mask, a byte containing 4 bits in the lower tetrade indicating the groups for which collision detection will be performed.
  */
@@ -1320,9 +1320,9 @@ inline void vera_sprite_collision_mask(vera_sprite sprite, vera_collision_mask m
 
 
 /**
- * @brief Set all the sprite attributes in one go using the struct VERA_SPRITE. 
+ * @brief Set all the sprite attributes in one go using the struct VERA_SPRITE.
  * When configuring a lot of attributes for a sprite, this is faster than calling each individual function.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param sprite_attr The sprite attributes contained in a VERA_SPRITE structure.
  */
@@ -1334,7 +1334,7 @@ inline void vera_sprite_attributes_set(vera_sprite sprite, struct VERA_SPRITE sp
 
 /**
  * @brief Get all the sprite attributes in one go, returning the VERA_SPRITE structure.
- * 
+ *
  * @param sprite The sprite id, a byte between 0 and 127.
  * @param sprite_attr A pointer to a VERA_SPRITE structure containing the sprite attributes to be returned.
  */
@@ -1346,7 +1346,7 @@ inline void vera_sprite_attributes_get(vera_sprite sprite, struct VERA_SPRITE *s
 
 /**
  * @brief Show all sprites.
- * 
+ *
  */
 inline void vera_sprites_show() {
     *VERA_CTRL &= ~VERA_DCSEL;
@@ -1356,7 +1356,7 @@ inline void vera_sprites_show() {
 
 /**
  * @brief Hide all sprites.
- * 
+ *
  */
 inline void vera_sprites_hide() {
     *VERA_CTRL &= ~VERA_DCSEL;
@@ -1366,7 +1366,7 @@ inline void vera_sprites_hide() {
 
 /**
  * @brief Switch collision detection on for all sprites.
- * 
+ *
  */
 inline void vera_sprites_collision_on() {
     *VERA_IEN |= VERA_SPRITES_COLLISIONS;
@@ -1374,7 +1374,7 @@ inline void vera_sprites_collision_on() {
 
 /**
  * @brief Switch collision detection off for all sprites.
- * 
+ *
  */
 inline void vera_sprites_collision_off() {
     *VERA_IEN &= ~VERA_SPRITES_COLLISIONS;
@@ -1383,9 +1383,9 @@ inline void vera_sprites_collision_off() {
 
 /**
  * @brief Returns if collission detection is on or off.
- * 
+ *
  * @return true collision detection is switched on.
- * @return false collision detection is switched off. 
+ * @return false collision detection is switched off.
  */
 inline bool vera_sprite_is_collision() {
     return(bool)(*VERA_ISR & VERA_SPRITES_COLLISIONS);
@@ -1394,7 +1394,7 @@ inline bool vera_sprite_is_collision() {
 
 /**
  * @brief Clear all collision detection grouping.
- * 
+ *
  */
 inline void vera_sprite_collision_clear() {
     *VERA_ISR &= VERA_SPRITES_COLLISIONS;
@@ -1410,8 +1410,8 @@ void vera_tile_area(vera_layer layer, word tileindex, byte x, byte y, byte w, by
     hflip = vera_layer_hflip[hflip];
     vflip = vera_layer_vflip[vflip];
     offset = offset << 4;
-    byte index_l = <tileindex;
-    byte index_h = >tileindex;
+    byte index_l = BYTE0(tileindex);
+    byte index_h = BYTE1(tileindex);
     index_h |= hflip;
     index_h |= vflip;
     index_h |= offset;
@@ -1468,7 +1468,7 @@ void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
             for(word i=0; i<c; i++) {
                 *VERA_DATA1 = *VERA_DATA0;
             }
-        } 
+        }
     } else {
         // the size is a dword.
         dword c = num;

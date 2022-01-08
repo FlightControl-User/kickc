@@ -11,7 +11,10 @@
 :BasicUpstart(main)
   // The number of iterations performed during 16-bit CORDIC atan2 calculation
   .const CORDIC_ITERATIONS_16 = $f
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
   .label CHARSET = $2000
   .label SCREEN = $2800
@@ -19,7 +22,7 @@
 main: {
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>CHARSET)/4&$f
     // Clear the screen by modifying the charset
-    .label clear_char = 2
+    .label clear_char = $18
     // init_font_hex(CHARSET)
     jsr init_font_hex
     // *D018 = toD018(SCREEN, CHARSET)
@@ -57,15 +60,15 @@ main: {
     jmp __b2
 }
 // Make charset from proto chars
-// init_font_hex(byte* zp(7) charset)
+// void init_font_hex(__zp($f) char *charset)
 init_font_hex: {
-    .label __0 = $19
-    .label idx = $a
-    .label proto_lo = $b
-    .label charset = 7
-    .label c1 = 9
-    .label proto_hi = 5
-    .label c = 4
+    .label __0 = $d
+    .label idx = $c
+    .label proto_lo = 8
+    .label charset = $f
+    .label c1 = $e
+    .label proto_hi = $15
+    .label c = $17
     lda #0
     sta.z c
     lda #<FONT_HEX_PROTO
@@ -164,17 +167,18 @@ init_font_hex: {
 }
 // Populates 1000 bytes (a screen) with values representing the angle to the center.
 // Utilizes symmetry around the  center
+// void init_angle_screen(char *screen)
 init_angle_screen: {
-    .label __7 = $f
-    .label xw = $15
-    .label yw = $17
-    .label angle_w = $f
-    .label ang_w = $19
-    .label x = 9
-    .label xb = $a
-    .label screen_topline = 5
-    .label screen_bottomline = 7
-    .label y = 4
+    .label __9 = 6
+    .label xw = $13
+    .label yw = $11
+    .label angle_w = 6
+    .label ang_w = $d
+    .label x = $e
+    .label xb = $c
+    .label screen_topline = $15
+    .label screen_bottomline = $f
+    .label y = $17
     lda #<SCREEN+$28*$c
     sta.z screen_bottomline
     lda #>SCREEN+$28*$c
@@ -226,29 +230,28 @@ init_angle_screen: {
     eor #$ff
     sec
     adc #$27
-    // signed word xw = (signed word)(word){ 39-x*2, 0 }
+    // MAKEWORD( 39-x*2, 0 )
     ldy #0
     sta.z xw+1
     sty.z xw
     // y*2
     lda.z y
     asl
-    // signed word yw = (signed word)(word){ y*2, 0 }
+    // MAKEWORD( y*2, 0 )
     sta.z yw+1
     sty.z yw
-    // atan2_16(xw, yw)
-    jsr atan2_16
     // word angle_w = atan2_16(xw, yw)
+    jsr atan2_16
     // angle_w+0x0080
     lda #$80
     clc
-    adc.z __7
-    sta.z __7
+    adc.z __9
+    sta.z __9
     bcc !+
-    inc.z __7+1
+    inc.z __9+1
   !:
-    // byte ang_w = >(angle_w+0x0080)
-    lda.z __7+1
+    // byte ang_w = BYTE1(angle_w+0x0080)
+    lda.z __9+1
     sta.z ang_w
     // 0x80+ang_w
     lda #$80
@@ -282,18 +285,18 @@ init_angle_screen: {
 // Find the atan2(x, y) - which is the angle of the line from (0,0) to (x,y)
 // Finding the angle requires a binary search using CORDIC_ITERATIONS_16
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
-// atan2_16(signed word zp($15) x, signed word zp($17) y)
+// __zp(6) unsigned int atan2_16(__zp($13) int x, __zp($11) int y)
 atan2_16: {
-    .label __2 = $b
-    .label __7 = $d
-    .label yi = $b
-    .label xi = $d
-    .label angle = $f
-    .label xd = $13
-    .label yd = $11
-    .label return = $f
-    .label x = $15
-    .label y = $17
+    .label __2 = 8
+    .label __7 = $a
+    .label yi = 8
+    .label xi = $a
+    .label angle = 6
+    .label xd = 4
+    .label yd = 2
+    .label return = 6
+    .label x = $13
+    .label y = $11
     // (y>=0)?y:-y
     lda.z y+1
     bmi !__b1+
@@ -337,8 +340,8 @@ atan2_16: {
     lda.z x+1
     bpl __b7
     // angle = 0x8000-angle
-    sec
     lda #<$8000
+    sec
     sbc.z angle
     sta.z angle
     lda #>$8000
@@ -400,8 +403,8 @@ atan2_16: {
     sbc.z yd+1
     sta.z xi+1
     // yi += xd
-    lda.z yi
     clc
+    lda.z yi
     adc.z xd
     sta.z yi
     lda.z yi+1
@@ -411,8 +414,8 @@ atan2_16: {
     txa
     asl
     tay
-    sec
     lda.z angle
+    sec
     sbc CORDIC_ATAN2_ANGLES_16,y
     sta.z angle
     lda.z angle+1
@@ -428,8 +431,8 @@ atan2_16: {
     jmp __b10
   __b18:
     // xi += yd
-    lda.z xi
     clc
+    lda.z xi
     adc.z yd
     sta.z xi
     lda.z xi+1

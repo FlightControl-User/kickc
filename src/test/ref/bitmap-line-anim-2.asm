@@ -8,18 +8,34 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
   .const WHITE = 1
   .const PURPLE = 4
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
-  .label next = 2
+  .label next = $14
 .segment Code
 main: {
     // *BORDER_COLOR = 0
@@ -61,9 +77,10 @@ main: {
     jmp __b1
 }
 // Initialize bitmap plotting tables
+// void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $10
-    .label yoffs = 2
+    .label __7 = $18
+    .label yoffs = $14
     ldx #0
     lda #$80
   __b1:
@@ -89,23 +106,23 @@ bitmap_init: {
     // y&$7
     lda #7
     sax.z __7
-    // <yoffs
+    // BYTE0(yoffs)
     lda.z yoffs
-    // y&$7 | <yoffs
+    // y&$7 | BYTE0(yoffs)
     ora.z __7
-    // bitmap_plot_ylo[y] = y&$7 | <yoffs
+    // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
     sta bitmap_plot_ylo,x
-    // >yoffs
+    // BYTE1(yoffs)
     lda.z yoffs+1
-    // bitmap_plot_yhi[y] = >yoffs
+    // bitmap_plot_yhi[y] = BYTE1(yoffs)
     sta bitmap_plot_yhi,x
     // if((y&$7)==7)
     lda #7
     cmp.z __7
     bne __b4
     // yoffs = yoffs + 40*8
-    clc
     lda.z yoffs
+    clc
     adc #<$28*8
     sta.z yoffs
     lda.z yoffs+1
@@ -122,6 +139,7 @@ bitmap_init: {
 // Clear all graphics on the bitmap
 // bgcol - the background color to fill the screen with
 // fgcol - the foreground color to fill the screen with
+// void bitmap_clear(char bgcol, char fgcol)
 bitmap_clear: {
     .const col = WHITE*$10+PURPLE
     // memset(bitmap_screen, col, 1000uw)
@@ -150,39 +168,37 @@ bitmap_clear: {
     rts
 }
 // Draw a line on the bitmap using bresenhams algorithm
-// bitmap_line(word zp(2) x2)
+// void bitmap_line(unsigned int x1, unsigned int y1, __zp($14) unsigned int x2, unsigned int y2)
 bitmap_line: {
     .const x1 = 0
     .const y1 = 0
     .const y2 = $64
-    .label dx = $11
-    .label dy = $c
-    .label sx = $13
-    .label sy = $e
-    .label e1 = 6
-    .label e = 8
-    .label y = 4
-    .label x = $a
-    .label x2 = 2
-    // abs_u16(x2-x1)
+    .label dx = $12
+    .label dy = $e
+    .label sx = $16
+    .label sy = $10
+    .label e1 = $c
+    .label e = $a
+    .label y = 8
+    .label x = 6
+    .label x2 = $14
+    // unsigned int dx = abs_u16(x2-x1)
     lda.z x2
     sta.z abs_u16.w
     lda.z x2+1
     sta.z abs_u16.w+1
     jsr abs_u16
-    // abs_u16(x2-x1)
     // unsigned int dx = abs_u16(x2-x1)
     lda.z abs_u16.return
     sta.z dx
     lda.z abs_u16.return+1
     sta.z dx+1
-    // abs_u16(y2-y1)
+    // unsigned int dy = abs_u16(y2-y1)
     lda #<y2
     sta.z abs_u16.w
     lda #>y2
     sta.z abs_u16.w+1
     jsr abs_u16
-    // abs_u16(y2-y1)
     // unsigned int dy = abs_u16(y2-y1)
     // if(dx==0 && dy==0)
     lda.z dx
@@ -194,25 +210,23 @@ bitmap_line: {
     jmp __b4
   !__b4:
   __b1:
-    // sgn_u16(x2-x1)
+    // unsigned int sx = sgn_u16(x2-x1)
     lda.z x2
     sta.z sgn_u16.w
     lda.z x2+1
     sta.z sgn_u16.w+1
     jsr sgn_u16
-    // sgn_u16(x2-x1)
     // unsigned int sx = sgn_u16(x2-x1)
     lda.z sgn_u16.return
     sta.z sx
     lda.z sgn_u16.return+1
     sta.z sx+1
-    // sgn_u16(y2-y1)
+    // unsigned int sy = sgn_u16(y2-y1)
     lda #<y2
     sta.z sgn_u16.w
     lda #>y2
     sta.z sgn_u16.w+1
     jsr sgn_u16
-    // sgn_u16(y2-y1)
     // unsigned int sy = sgn_u16(y2-y1)
     // if(dx > dy)
     lda.z dy+1
@@ -224,6 +238,7 @@ bitmap_line: {
     bcc __b2
   !:
     // unsigned int e = dx/2
+    // Y is the driver
     lda.z dx+1
     lsr
     sta.z e+1
@@ -240,20 +255,19 @@ bitmap_line: {
     sta.z x+1
   __b6:
     // bitmap_plot(x,(char)y)
-    lda.z y
-    tax
+    ldx.z y
     jsr bitmap_plot
     // y += sy
-    lda.z y
     clc
+    lda.z y
     adc.z sy
     sta.z y
     lda.z y+1
     adc.z sy+1
     sta.z y+1
     // e += dx
-    lda.z e
     clc
+    lda.z e
     adc.z dx
     sta.z e
     lda.z e+1
@@ -268,8 +282,8 @@ bitmap_line: {
   !:
     bcc __b7
     // x += sx
-    lda.z x
     clc
+    lda.z x
     adc.z sx
     sta.z x
     lda.z x+1
@@ -293,13 +307,13 @@ bitmap_line: {
     bne __b6
   __b3:
     // bitmap_plot(x,(char)y)
-    lda.z y
-    tax
+    ldx.z y
     jsr bitmap_plot
     // }
     rts
   __b2:
     // unsigned int e = dy/2
+    // X is the driver
     lda.z dy+1
     lsr
     sta.z e1+1
@@ -316,20 +330,19 @@ bitmap_line: {
     sta.z x+1
   __b9:
     // bitmap_plot(x,(char)y)
-    lda.z y
-    tax
+    ldx.z y
     jsr bitmap_plot
     // x += sx
-    lda.z x
     clc
+    lda.z x
     adc.z sx
     sta.z x
     lda.z x+1
     adc.z sx+1
     sta.z x+1
     // e += dy
-    lda.z e1
     clc
+    lda.z e1
     adc.z dy
     sta.z e1
     lda.z e1+1
@@ -344,8 +357,8 @@ bitmap_line: {
   !:
     bcc __b10
     // y += sy
-    lda.z y
     clc
+    lda.z y
     adc.z sy
     sta.z y
     lda.z y+1
@@ -379,12 +392,12 @@ bitmap_line: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp($a) str, byte register(X) c, word zp(8) num)
+// void * memset(__zp(6) void *str, __register(X) char c, __zp($a) unsigned int num)
 memset: {
-    .label end = 8
-    .label dst = $a
-    .label num = 8
-    .label str = $a
+    .label end = $a
+    .label dst = 6
+    .label num = $a
+    .label str = 6
     // if(num>0)
     lda.z num
     bne !+
@@ -392,8 +405,8 @@ memset: {
     beq __breturn
   !:
     // char* end = (char*)str + num
-    lda.z end
     clc
+    lda.z end
     adc.z str
     sta.z end
     lda.z end+1
@@ -423,15 +436,15 @@ memset: {
     jmp __b2
 }
 // Get the absolute value of a 16-bit unsigned number treated as a signed number.
-// abs_u16(word zp($c) w)
+// __zp($e) unsigned int abs_u16(__zp($e) unsigned int w)
 abs_u16: {
-    .label w = $c
-    .label return = $c
-    // >w
+    .label w = $e
+    .label return = $e
+    // BYTE1(w)
     lda.z w+1
-    // >w&0x80
+    // BYTE1(w)&0x80
     and #$80
-    // if(>w&0x80)
+    // if(BYTE1(w)&0x80)
     cmp #0
     bne __b1
     rts
@@ -449,15 +462,15 @@ abs_u16: {
 }
 // Get the sign of a 16-bit unsigned number treated as a signed number.
 // Returns unsigned -1 if the number is
-// sgn_u16(word zp($15) w)
+// __zp($10) unsigned int sgn_u16(__zp(2) unsigned int w)
 sgn_u16: {
-    .label w = $15
-    .label return = $e
-    // >w
+    .label w = 2
+    .label return = $10
+    // BYTE1(w)
     lda.z w+1
-    // >w&0x80
+    // BYTE1(w)&0x80
     and #$80
-    // if(>w&0x80)
+    // if(BYTE1(w)&0x80)
     cmp #0
     bne __b1
     lda #<1
@@ -473,12 +486,12 @@ sgn_u16: {
     rts
 }
 // Plot a single dot in the bitmap
-// bitmap_plot(word zp($a) x, byte register(X) y)
+// void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __0 = $17
-    .label plotter = $15
-    .label x = $a
-    // char* plotter = (char*) { bitmap_plot_yhi[y], bitmap_plot_ylo[y] }
+    .label __1 = 4
+    .label plotter = 2
+    .label x = 6
+    // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
     lda bitmap_plot_yhi,x
     sta.z plotter+1
     lda bitmap_plot_ylo,x
@@ -486,21 +499,21 @@ bitmap_plot: {
     // x & $fff8
     lda.z x
     and #<$fff8
-    sta.z __0
+    sta.z __1
     lda.z x+1
     and #>$fff8
-    sta.z __0+1
+    sta.z __1+1
     // plotter += ( x & $fff8 )
-    lda.z plotter
     clc
-    adc.z __0
+    lda.z plotter
+    adc.z __1
     sta.z plotter
     lda.z plotter+1
-    adc.z __0+1
+    adc.z __1+1
     sta.z plotter+1
-    // <x
+    // BYTE0(x)
     ldx.z x
-    // *plotter |= bitmap_plot_bit[<x]
+    // *plotter |= bitmap_plot_bit[BYTE0(x)]
     lda bitmap_plot_bit,x
     ldy #0
     ora (plotter),y

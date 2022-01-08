@@ -1,6 +1,8 @@
 // Test the fast multiplication library
-// A lightweight library for printing on the C64.
-// Printing with this library is done by calling print_ function for each element
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="test-multiply-8bit.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -11,8 +13,8 @@
 :BasicUpstart(main)
   .label BG_COLOR = $d021
   .label print_screen = $400
-  .label print_char_cursor = $e
-  .label print_line_cursor = 8
+  .label print_char_cursor = $b
+  .label print_line_cursor = $f
 .segment Code
 main: {
     // *BG_COLOR = 5
@@ -43,17 +45,17 @@ print_cls: {
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x/4)
 mulf_init: {
     // x/2
-    .label c = 4
+    .label c = 8
     // Counter used for determining x%2==0
-    .label sqr1_hi = 2
+    .label sqr1_hi = 6
     // Fill mulf_sqr1 = f(x) = int(x*x/4): If f(x) = x*x/4 then f(x+1) = f(x) + x/2 + 1/4
-    .label sqr = 8
-    .label sqr1_lo = $a
+    .label sqr = $f
+    .label sqr1_lo = 2
     // Decrease or increase x_255 - initially we decrease
-    .label sqr2_hi = 6
-    .label sqr2_lo = $c
+    .label sqr2_hi = $d
+    .label sqr2_lo = 4
     //Start with g(0)=f(255)
-    .label dir = 5
+    .label dir = $12
     ldx #0
     lda #<mulf_sqr1_hi+1
     sta.z sqr1_hi
@@ -150,16 +152,16 @@ mulf_init: {
     inc.z sqr+1
   !:
   __b3:
-    // <sqr
+    // BYTE0(sqr)
     lda.z sqr
-    // *sqr1_lo = <sqr
+    // *sqr1_lo = BYTE0(sqr)
     ldy #0
     sta (sqr1_lo),y
-    // >sqr
+    // BYTE1(sqr)
     lda.z sqr+1
-    // *sqr1_hi++ = >sqr
+    // *sqr1_hi++ = BYTE1(sqr)
     sta (sqr1_hi),y
-    // *sqr1_hi++ = >sqr;
+    // *sqr1_hi++ = BYTE1(sqr);
     inc.z sqr1_hi
     bne !+
     inc.z sqr1_hi+1
@@ -225,24 +227,24 @@ mulf_init_asm: {
     bne !-
     // *mem = *mula_sqr1_lo
     lda mula_sqr1_lo
-    sta mem
+    sta.z mem
     // *mem = *mula_sqr1_hi
     lda mula_sqr1_hi
-    sta mem
+    sta.z mem
     // *mem = *mula_sqr2_lo
     lda mula_sqr2_lo
-    sta mem
+    sta.z mem
     // *mem = *mula_sqr2_hi
     lda mula_sqr2_hi
-    sta mem
+    sta.z mem
     // }
     rts
 }
 // Compare the ASM-based mul tables with the KC-based mul tables
 // Red screen on failure - green on success
 mulf_tables_cmp: {
-    .label asm_sqr = 2
-    .label kc_sqr = $a
+    .label asm_sqr = 6
+    .label kc_sqr = 2
     lda #<mula_sqr1_lo
     sta.z asm_sqr
     lda #>mula_sqr1_lo
@@ -344,31 +346,28 @@ mulf_tables_cmp: {
 .segment Code
 // Perform all possible byte multiplications (slow and fast) and compare the results
 mul8u_compare: {
-    .label ms = 2
-    .label mf = $10
-    .label mn = $a
-    .label b = 5
-    .label a = 4
+    .label ms = 6
+    .label mf = 9
+    .label mn = 2
+    .label b = $12
+    .label a = 8
     lda #0
     sta.z a
   __b1:
     lda #0
     sta.z b
   __b2:
-    // muls8u(a, b)
+    // word ms = muls8u(a, b)
     ldx.z b
     jsr muls8u
-    // word ms = muls8u(a, b)
-    // mulf8u(a,b)
+    // word mf = mulf8u(a,b)
     lda.z a
     ldx.z b
     jsr mulf8u
-    // word mf = mulf8u(a,b)
-    // mul8u(a,b)
+    // word mn = mul8u(a,b)
     ldx.z a
     lda.z b
     jsr mul8u
-    // mul8u(a,b)
     // word mn = mul8u(a,b)
     // if(ms!=mf)
     lda.z ms
@@ -429,11 +428,11 @@ mul8u_compare: {
 .segment Code
 // Perform all possible signed byte multiplications (slow and fast) and compare the results
 mul8s_compare: {
-    .label ms = 2
-    .label mf = $10
-    .label mn = $a
-    .label a = 4
-    .label b = 5
+    .label ms = 6
+    .label mf = 9
+    .label mn = 2
+    .label a = 8
+    .label b = $12
     lda #-$80
     sta.z a
   __b1:
@@ -467,20 +466,17 @@ mul8s_compare: {
     inc.z a
     jmp __b1
   __b4:
-    // muls8s(a, b)
+    // signed word ms = muls8s(a, b)
     ldx.z b
     jsr muls8s
-    // signed word ms = muls8s(a, b)
-    // mulf8s(a,b)
+    // signed word mf = mulf8s(a,b)
     lda.z a
     ldx.z b
     jsr mulf8s
-    // mulf8s(a,b)
     // signed word mf = mulf8s(a,b)
-    // mul8s(a,b)
+    // signed word mn = mul8s(a,b)
     ldy.z b
     jsr mul8s
-    // signed word mn = mul8s(a,b)
     // if(ms!=mf)
     lda.z ms
     cmp.z mf
@@ -524,12 +520,13 @@ mul8s_compare: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $c
+    .label dst = 4
     lda #<str
     sta.z dst
     lda #>str
@@ -557,9 +554,9 @@ memset: {
     jmp __b1
 }
 // Print a zero-terminated string
-// print_str(byte* zp(6) str)
+// void print_str(__zp($d) char *str)
 print_str: {
-    .label str = 6
+    .label str = $d
   __b1:
     // while(*str)
     ldy #0
@@ -604,13 +601,13 @@ print_ln: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(2) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = 2
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -618,11 +615,11 @@ print_uint: {
 }
 // Slow multiplication of unsigned bytes
 // Calculate an unsigned multiplication by repeated addition
-// muls8u(byte zp(4) a, byte register(X) b)
+// __zp(6) unsigned int muls8u(__zp(8) char a, __register(X) char b)
 muls8u: {
-    .label return = 2
-    .label m = 2
-    .label a = 4
+    .label return = 6
+    .label m = 6
+    .label a = 8
     // if(a!=0)
     lda.z a
     beq __b4
@@ -655,9 +652,9 @@ muls8u: {
     jmp __b2
 }
 // Fast multiply two unsigned chars to a unsigned int result
-// mulf8u(byte register(A) a, byte register(X) b)
+// __zp(9) unsigned int mulf8u(__register(A) char a, __register(X) char b)
 mulf8u: {
-    .label return = $10
+    .label return = 9
     // mulf8u_prepare(a)
     jsr mulf8u_prepare
     // mulf8u_prepared(b)
@@ -668,11 +665,11 @@ mulf8u: {
     rts
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a, byte register(A) b)
+// __zp(2) unsigned int mul8u(__register(X) char a, __register(A) char b)
 mul8u: {
-    .label mb = $c
-    .label res = $a
-    .label return = $a
+    .label mb = 4
+    .label res = 2
+    .label return = 2
     // unsigned int mb = b
     sta.z mb
     lda #0
@@ -693,8 +690,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -710,12 +707,12 @@ mul8u: {
     rol.z mb+1
     jmp __b1
 }
-// mul8u_error(byte register(X) a, byte zp(5) b, word zp(2) ms, word zp($a) mn, word zp($10) mf)
+// void mul8u_error(__register(X) char a, __zp($12) char b, __zp(6) unsigned int ms, __zp(2) unsigned int mn, __zp(9) unsigned int mf)
 mul8u_error: {
-    .label b = 5
-    .label ms = 2
-    .label mn = $a
-    .label mf = $10
+    .label b = $12
+    .label ms = 6
+    .label mn = 2
+    .label mf = 9
     // print_str("multiply mismatch ")
     lda #<str
     sta.z print_str.str
@@ -776,11 +773,11 @@ mul8u_error: {
 .segment Code
 // Slow multiplication of signed bytes
 // Perform a signed multiplication by repeated addition/subtraction
-// muls8s(signed byte zp(4) a, signed byte register(X) b)
+// __zp(6) int muls8s(__zp(8) signed char a, __register(X) signed char b)
 muls8s: {
-    .label m = 2
-    .label return = 2
-    .label a = 4
+    .label m = 6
+    .label return = 6
+    .label a = 8
     // if(a<0)
     lda.z a
     bmi __b8
@@ -805,11 +802,11 @@ muls8s: {
   __b4:
     // m = m + b
     txa
-    pha
+    sta.z $ff
     clc
     adc.z m
     sta.z m
-    pla
+    lda.z $ff
     ora #$7f
     bmi !+
     lda #0
@@ -838,8 +835,8 @@ muls8s: {
     lda #0
   !:
     sta.z $ff
-    sec
     lda.z m
+    sec
     sbc.z $fe
     sta.z m
     lda.z m+1
@@ -850,9 +847,9 @@ muls8s: {
     jmp __b5
 }
 // Fast multiply two signed chars to a unsigned int result
-// mulf8s(signed byte register(A) a, signed byte register(X) b)
+// __zp(9) int mulf8s(__register(A) signed char a, __register(X) signed char b)
 mulf8s: {
-    .label return = $10
+    .label return = 9
     // mulf8u_prepare((char)a)
     jsr mulf8u_prepare
     // mulf8s_prepared(b)
@@ -863,23 +860,22 @@ mulf8s: {
 }
 // Multiply of two signed chars to a signed int
 // Fixes offsets introduced by using unsigned multiplication
-// mul8s(signed byte zp(4) a, signed byte register(Y) b)
+// int mul8s(__zp(8) signed char a, __register(Y) signed char b)
 mul8s: {
-    .label m = $a
-    .label a = 4
-    // mul8u((char)a, (char) b)
+    .label m = 2
+    .label a = 8
+    // unsigned int m = mul8u((char)a, (char) b)
     ldx.z a
     tya
     jsr mul8u
-    // mul8u((char)a, (char) b)
     // unsigned int m = mul8u((char)a, (char) b)
     // if(a<0)
     lda.z a
     cmp #0
     bpl __b1
-    // >m
+    // BYTE1(m)
     lda.z m+1
-    // >m = (>m)-(char)b
+    // BYTE1(m) = BYTE1(m)-(char)b
     sty.z $ff
     sec
     sbc.z $ff
@@ -888,9 +884,9 @@ mul8s: {
     // if(b<0)
     cpy #0
     bpl __b2
-    // >m
+    // BYTE1(m)
     lda.z m+1
-    // >m = (>m)-(char)a
+    // BYTE1(m) = BYTE1(m)-(char)a
     sec
     sbc.z a
     sta.z m+1
@@ -898,12 +894,12 @@ mul8s: {
     // }
     rts
 }
-// mul8s_error(signed byte register(X) a, signed byte zp(5) b, signed word zp(2) ms, signed word zp($a) mn, signed word zp($10) mf)
+// void mul8s_error(__register(X) signed char a, __zp($12) signed char b, __zp(6) int ms, __zp(2) int mn, __zp(9) int mf)
 mul8s_error: {
-    .label b = 5
-    .label ms = 2
-    .label mn = $a
-    .label mf = $10
+    .label b = $12
+    .label ms = 6
+    .label mn = 2
+    .label mf = 9
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
@@ -967,7 +963,7 @@ mul8s_error: {
 }
 .segment Code
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -981,7 +977,7 @@ print_char: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -1004,11 +1000,11 @@ print_uchar: {
     rts
 }
 // Prepare for fast multiply with an unsigned char to a unsigned int result
-// mulf8u_prepare(byte register(A) a)
+// void mulf8u_prepare(__register(A) char a)
 mulf8u_prepare: {
     .label memA = $fd
     // *memA = a
-    sta memA
+    sta.z memA
     // asm
     sta mulf8u_prepared.sm1+1
     sta mulf8u_prepared.sm3+1
@@ -1020,13 +1016,13 @@ mulf8u_prepare: {
 }
 // Calculate fast multiply with a prepared unsigned char to a unsigned int result
 // The prepared number is set by calling mulf8u_prepare(char a)
-// mulf8u_prepared(byte register(A) b)
+// __zp(9) unsigned int mulf8u_prepared(__register(A) char b)
 mulf8u_prepared: {
     .label resL = $fe
     .label memB = $ff
-    .label return = $10
+    .label return = 9
     // *memB = b
-    sta memB
+    sta.z memB
     // asm
     tax
     sec
@@ -1040,33 +1036,31 @@ mulf8u_prepared: {
   sm4:
     sbc mulf_sqr2_hi,x
     sta memB
-    // return { *memB, *resL };
-    lda resL
-    sta.z return
-    lda memB
+    // MAKEWORD( *memB, *resL )
     sta.z return+1
+    lda.z resL
+    sta.z return
     // }
     rts
 }
 // Calculate fast multiply with a prepared unsigned char to a unsigned int result
 // The prepared number is set by calling mulf8s_prepare(char a)
-// mulf8s_prepared(signed byte zp($12) b)
+// int mulf8s_prepared(__zp($11) signed char b)
 mulf8s_prepared: {
     .label memA = $fd
-    .label m = $10
-    .label b = $12
-    // mulf8u_prepared((char) b)
+    .label m = 9
+    .label b = $11
+    // unsigned int m = mulf8u_prepared((char) b)
     lda.z b
     jsr mulf8u_prepared
-    // mulf8u_prepared((char) b)
     // unsigned int m = mulf8u_prepared((char) b)
     // if(*memA<0)
-    lda memA
+    lda.z memA
     cmp #0
     bpl __b1
-    // >m
+    // BYTE1(m)
     lda.z m+1
-    // >m = (>m)-(char)b
+    // BYTE1(m) = BYTE1(m)-(char)b
     sec
     sbc.z b
     sta.z m+1
@@ -1075,18 +1069,18 @@ mulf8s_prepared: {
     lda.z b
     cmp #0
     bpl __b2
-    // >m
+    // BYTE1(m)
     lda.z m+1
-    // >m = (>m)-(char)*memA
+    // BYTE1(m) = BYTE1(m)-(char)*memA
     sec
-    sbc memA
+    sbc.z memA
     sta.z m+1
   __b2:
     // }
     rts
 }
 // Print a signed char as HEX
-// print_schar(signed byte register(X) b)
+// void print_schar(__register(X) signed char b)
 print_schar: {
     // if(b<0)
     cpx #0
@@ -1112,9 +1106,9 @@ print_schar: {
     jmp __b2
 }
 // Print a signed int as HEX
-// print_sint(signed word zp(2) w)
+// void print_sint(__zp(6) int w)
 print_sint: {
-    .label w = 2
+    .label w = 6
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -1131,8 +1125,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0

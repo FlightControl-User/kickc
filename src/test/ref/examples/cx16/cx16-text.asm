@@ -11,29 +11,29 @@
 :BasicUpstart(main)
   .const VERA_INC_1 = $10
   .const VERA_ADDRSEL = 1
-  .const SIZEOF_BYTE = 1
-  // $9F20 VRAM Address (7:0)
+  .const SIZEOF_CHAR = 1
+  /// $9F20 VRAM Address (7:0)
   .label VERA_ADDRX_L = $9f20
-  // $9F21 VRAM Address (15:8)
+  /// $9F21 VRAM Address (15:8)
   .label VERA_ADDRX_M = $9f21
-  // $9F22 VRAM Address (7:0)
-  // Bit 4-7: Address Increment  The following is the amount incremented per value value:increment
-  //                             0:0, 1:1, 2:2, 3:4, 4:8, 5:16, 6:32, 7:64, 8:128, 9:256, 10:512, 11:40, 12:80, 13:160, 14:320, 15:640
-  // Bit 3: DECR Setting the DECR bit, will decrement instead of increment by the value set by the 'Address Increment' field.
-  // Bit 0: VRAM Address (16)
+  /// $9F22 VRAM Address (7:0)
+  /// Bit 4-7: Address Increment  The following is the amount incremented per value value:increment
+  ///                             0:0, 1:1, 2:2, 3:4, 4:8, 5:16, 6:32, 7:64, 8:128, 9:256, 10:512, 11:40, 12:80, 13:160, 14:320, 15:640
+  /// Bit 3: DECR Setting the DECR bit, will decrement instead of increment by the value set by the 'Address Increment' field.
+  /// Bit 0: VRAM Address (16)
   .label VERA_ADDRX_H = $9f22
-  // $9F23	DATA0	VRAM Data port 0
+  /// $9F23	DATA0	VRAM Data port 0
   .label VERA_DATA0 = $9f23
-  // $9F25	CTRL Control
-  // Bit 7: Reset
-  // Bit 1: DCSEL
-  // Bit 2: ADDRSEL
+  /// $9F25	CTRL Control
+  /// Bit 7: Reset
+  /// Bit 1: DCSEL
+  /// Bit 2: ADDRSEL
   .label VERA_CTRL = $9f25
-  // VRAM Address of the default screen
+  /// VRAM Address of the default screen
   .label DEFAULT_SCREEN = 0
 .segment Code
 main: {
-    .label vaddr = 2
+    .label vaddr = 4
     lda #<DEFAULT_SCREEN
     sta.z vaddr
     lda #>DEFAULT_SCREEN
@@ -85,22 +85,24 @@ main: {
 // - vdest: The destination address in VRAM
 // - src: The source address in RAM
 // - num: The number of bytes to copy
+// void memcpy_to_vram(char vbank, void *vdest, void *src, unsigned int num)
 memcpy_to_vram: {
-    .const num = $19*SIZEOF_BYTE
+    .const num = $19*SIZEOF_CHAR
     .label vdest = DEFAULT_SCREEN+$100
     .label src = main.MSG2
+    // Transfer the data
     .label end = src+num
-    .label s = 4
+    .label s = 2
     // *VERA_CTRL &= ~VERA_ADDRSEL
     // Select DATA0
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // *VERA_ADDRX_L = <vdest
+    // *VERA_ADDRX_L = BYTE0(vdest)
     // Set address
     lda #0
     sta VERA_ADDRX_L
-    // *VERA_ADDRX_M = >vdest
+    // *VERA_ADDRX_M = BYTE1(vdest)
     lda #>vdest
     sta VERA_ADDRX_M
     // *VERA_ADDRX_H = VERA_INC_1 | vbank
@@ -137,22 +139,22 @@ memcpy_to_vram: {
 // - bank: Which 64K VRAM bank to put data into (0/1)
 // - addr: The address in VRAM
 // - data: The data to put into VRAM
-// vpoke(byte* zp(2) vaddr, byte register(X) data)
+// void vpoke(char vbank, __zp(4) char *vaddr, __register(X) char data)
 vpoke: {
-    .label vaddr = 2
+    .label vaddr = 4
     // *VERA_CTRL &= ~VERA_ADDRSEL
     // Select DATA0
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // <vaddr
+    // BYTE0(vaddr)
     lda.z vaddr
-    // *VERA_ADDRX_L = <vaddr
+    // *VERA_ADDRX_L = BYTE0(vaddr)
     // Set address
     sta VERA_ADDRX_L
-    // >vaddr
+    // BYTE1(vaddr)
     lda.z vaddr+1
-    // *VERA_ADDRX_M = >vaddr
+    // *VERA_ADDRX_M = BYTE1(vaddr)
     sta VERA_ADDRX_M
     // *VERA_ADDRX_H = VERA_INC_0 | vbank
     lda #0

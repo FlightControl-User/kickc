@@ -2,9 +2,12 @@
 // Based on RASTER65 assembler demo made in 2015 and updated in 2020 by DEFT 
 // https://mega.scryptos.com/sharefolder/MEGA/MEGA65+filehost
 // https://www.forum64.de/index.php?thread/104591-xemu-vic-iv-implementation-update/&postID=1560511#post1560511
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
 .cpu _45gs02
   // MEGA65 platform executable starting in C64 mode.
 .file [name="raster65.prg", type="prg", segments="Program"]
@@ -14,13 +17,19 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
   // Logo start screen row 
   .const LOGO_ROW = 3
@@ -53,70 +62,71 @@
   .const OFFSET_STRUCT_MOS4569_VICIII_BG_COLOR = $21
   .const OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
   .const OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL = $5a
-  .const SIZEOF_BYTE = 1
-  // Processor port data direction register
+  .const SIZEOF_CHAR = 1
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // The VIC III MOS 4567/4569
+  /// The VIC III MOS 4567/4569
   .label VICIII = $d000
-  // The VIC IV
+  /// The VIC IV
   .label VICIV = $d000
-  // Palette RED
+  /// Palette RED
   .label PALETTE_RED = $d100
-  // Palette GREEN
+  /// Palette GREEN
   .label PALETTE_GREEN = $d200
-  // Palette BLUE
+  /// Palette BLUE
   .label PALETTE_BLUE = $d300
-  // Color Ram
+  /// Color Ram
   .label COLORRAM = $d800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
   // Pointer to the song init routine
   .label songInit = SONG
   // Pointer to the song play routine
   .label songPlay = SONG+3
   // Sine Position (used across effects)
-  .label sin_idx = 6
+  .label sin_idx = 9
   // scroll soft position of text scrolly (0-7)
-  .label scroll_soft = 7
+  .label scroll_soft = $a
   // scroll text pointer to next char
-  .label scroll_ptr = 8
+  .label scroll_ptr = $b
   // Zoom Position
-  .label greet_zoomx = $a
+  .label greet_zoomx = 7
   // The greeting currently being shown
-  .label greet_idx = $b
+  .label greet_idx = 8
 .segment Code
 __start: {
     // volatile char sin_idx
-    lda #0
-    sta.z sin_idx
+    ldz #0
+    stz.z sin_idx
     // volatile char scroll_soft = 7
-    lda #7
-    sta.z scroll_soft
+    ldz #7
+    stz.z scroll_soft
     // char * volatile scroll_ptr = SCROLL_TEXT
     lda #<SCROLL_TEXT
     sta.z scroll_ptr
     lda #>SCROLL_TEXT
     sta.z scroll_ptr+1
     // volatile char greet_zoomx
-    lda #0
-    sta.z greet_zoomx
+    ldz #0
+    stz.z greet_zoomx
     // volatile char greet_idx
-    sta.z greet_idx
+    stz.z greet_idx
     jsr main
     rts
 }
 // BIG INTERRUPT LOOP
 irq: {
-    .label sin_bar = 3
-    .label barcnt = 2
+    .label line = 4
+    .label sin_bar = 6
+    .label barcnt = 5
     pha
     phx
     phy
@@ -128,23 +138,24 @@ irq: {
     sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_RASLINE0
     // VICII->IRQ_STATUS = IRQ_RASTER
     // Acknowledge the IRQ
-    lda #IRQ_RASTER
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS
+    ldz #IRQ_RASTER
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS
     // VICII->CONTROL2 = 0
     // reset x scroll
-    lda #0
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL2
+    ldz #0
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL2
     // char wobble_idx = ++sin_idx
     inc.z sin_idx
     // Generate Raster Bars and more
     ldx.z sin_idx
-    ldz #0
-  __b1:
+    stz.z line
+  __b2:
     // for(char line=0;line!=RASTER_LINES;line++)
-    cpz #RASTER_LINES
-    beq !__b2+
-    jmp __b2
-  !__b2:
+    ldz #RASTER_LINES
+    cpz.z line
+    beq !__b3+
+    jmp __b3
+  !__b3:
     // (*songPlay)()
     // play music
     jsr songPlay
@@ -152,38 +163,39 @@ irq: {
     // Set up colors behind logo, scroll and greets
     ldy.z sin_idx
     ldx #0
-  __b16:
+  __b17:
     // for(char i=0;i<40;i++)
     cpx #$28
-    bcs !__b17+
-    jmp __b17
-  !__b17:
+    bcs !__b18+
+    jmp __b18
+  !__b18:
     ldx #0
   // Set all raster bars to black
-  __b18:
+  __b19:
     // for(char l=0;l!=RASTER_LINES;l++)
     cpx #RASTER_LINES
-    beq !__b19+
-    jmp __b19
-  !__b19:
+    beq !__b20+
+    jmp __b20
+  !__b20:
     // char sin_bar = sin_idx
     // Big block of bars (16)
     lda.z sin_idx
     sta.z sin_bar
-    lda #0
-    sta.z barcnt
-  __b21:
+    ldz #0
+    stz.z barcnt
+  __b22:
     // for(char barcnt=0; barcnt<16; barcnt++)
     lda.z barcnt
     cmp #$10
-    bcc __b22
+    bcc __b23
     ldx #0
   // Produce dark area behind text
-  __b28:
+  __b29:
     // for(char i=0;i<19;i++)
     cpx #$13
-    bcc __b29
+    bcc __b30
     // char greet_offset = greet_idx*16
+    // Set up greetings    
     lda.z greet_idx
     asl
     asl
@@ -191,24 +203,24 @@ irq: {
     asl
     tay
     ldx #0
-  __b31:
+  __b32:
     // for(char i=0;i<16;i++)
     cpx #$10
-    bcc __b32
+    bcc __b33
     // if(--scroll_soft == 0xff)
     dec.z scroll_soft
-    lda #$ff
-    cmp.z scroll_soft
+    ldz #$ff
+    cpz.z scroll_soft
     bne __breturn
     // scroll_soft = 7
-    lda #7
-    sta.z scroll_soft
+    ldz #7
+    stz.z scroll_soft
     ldx #0
   // Move scroll on screen
-  __b35:
+  __b36:
     // for(char i=0;i<39;i++)
     cpx #$27
-    bcc __b36
+    bcc __b37
     // char nxt = *(scroll_ptr++)
     // Show next char
     ldy #0
@@ -216,7 +228,7 @@ irq: {
     inw.z scroll_ptr
     // if(nxt == 0)
     cmp #0
-    bne __b39
+    bne __b40
     // scroll_ptr = SCROLL_TEXT
     lda #<SCROLL_TEXT
     sta.z scroll_ptr
@@ -224,7 +236,7 @@ irq: {
     sta.z scroll_ptr+1
     // nxt = *scroll_ptr
     lda (scroll_ptr),y
-  __b39:
+  __b40:
     // nxt & 0xbf
     and #$bf
     // *(SCREEN + SCROLL_ROW*40 + 39) = nxt & 0xbf
@@ -236,14 +248,14 @@ irq: {
     plx
     pla
     rti
-  __b36:
+  __b37:
     // (SCREEN + SCROLL_ROW*40)[i] = (SCREEN + SCROLL_ROW*40 + 1)[i]
     lda DEFAULT_SCREEN+SCROLL_ROW*$28+1,x
     sta DEFAULT_SCREEN+SCROLL_ROW*$28,x
     // for(char i=0;i<39;i++)
     inx
-    jmp __b35
-  __b32:
+    jmp __b36
+  __b33:
     // GREETING[greet_offset++] & 0xbf
     lda #$bf
     and GREETING,y
@@ -253,8 +265,8 @@ irq: {
     iny
     // for(char i=0;i<16;i++)
     inx
-    jmp __b31
-  __b29:
+    jmp __b32
+  __b30:
     // rasters[SCROLL_Y+i] /2
     lda rasters+SCROLL_Y,x
     lsr
@@ -264,8 +276,8 @@ irq: {
     sta rasters+SCROLL_Y,x
     // for(char i=0;i<19;i++)
     inx
-    jmp __b28
-  __b22:
+    jmp __b29
+  __b23:
     // char idx = SINE[sin_bar]
     ldy.z sin_bar
     ldx SINE,y
@@ -275,17 +287,17 @@ irq: {
     asl
     asl
     asl
-    taz
-    ldy #0
-  __b23:
+    tay
+    ldz #0
+  __b24:
     // for(char i=0;i<16;i++)
-    cpy #$10
-    bcc __b24
-    ldy #0
-  __b25:
+    cpz #$10
+    bcc __b25
+    ldz #0
+  __b26:
     // for(char i=0;i<15;i++)
-    cpy #$f
-    bcc __b26
+    cpz #$f
+    bcc __b27
     // sin_bar += 10
     lda #$a
     clc
@@ -293,37 +305,38 @@ irq: {
     sta.z sin_bar
     // for(char barcnt=0; barcnt<16; barcnt++)
     inc.z barcnt
-    jmp __b21
-  __b26:
+    jmp __b22
+  __b27:
     // rasters[idx++] = --barcol;
-    dez
+    dey
     // rasters[idx++] = --barcol
-    tza
+    tya
     sta rasters,x
     // rasters[idx++] = --barcol;
     inx
     // for(char i=0;i<15;i++)
-    iny
-    jmp __b25
-  __b24:
+    inz
+    jmp __b26
+  __b25:
     // rasters[idx++] = barcol++
-    tza
+    tya
     sta rasters,x
     // rasters[idx++] = barcol++;
     inx
-    inz
-    // for(char i=0;i<16;i++)
     iny
-    jmp __b23
-  __b19:
+    // for(char i=0;i<16;i++)
+    inz
+    jmp __b24
+  __b20:
     // rasters[l] = 0
     lda #0
     sta rasters,x
     // for(char l=0;l!=RASTER_LINES;l++)
     inx
-    jmp __b18
-  __b17:
+    jmp __b19
+  __b18:
     // char col = SINE[sin_col]/4
+    // Greeting colors
     lda SINE,y
     lsr
     lsr
@@ -352,28 +365,31 @@ irq: {
     iny
     // for(char i=0;i<40;i++)
     inx
-    jmp __b16
-  __b2:
+    jmp __b17
+  __b3:
     // char col = rasters[line]
-    tza
-    tay
+    ldy.z line
     lda rasters,y
     // VICIII->BORDER_COLOR = col
     sta VICIII+OFFSET_STRUCT_MOS4569_VICIII_BORDER_COLOR
     // VICIII->BG_COLOR = col
     sta VICIII+OFFSET_STRUCT_MOS4569_VICIII_BG_COLOR
     // if(line < SCROLL_Y)
-    cpz #SCROLL_Y
-    bcc __b4
+    tya
+    cmp #SCROLL_Y
+    bcc __b5
     // if(line == SCROLL_Y)
-    cpz #SCROLL_Y
-    beq __b5
-    // if(line == SCROLL_Y+SCROLL_BLACKBARS)
-    cpz #SCROLL_Y+SCROLL_BLACKBARS
+    ldz #SCROLL_Y
+    cpz.z line
     beq __b6
+    // if(line == SCROLL_Y+SCROLL_BLACKBARS)
+    ldz #SCROLL_Y+SCROLL_BLACKBARS
+    cpz.z line
+    beq __b7
     // if(line == SCROLL_Y+SCROLL_BLACKBARS+1)
-    cpz #SCROLL_Y+SCROLL_BLACKBARS+1
-    bne __b7
+    ldz #SCROLL_Y+SCROLL_BLACKBARS+1
+    cpz.z line
+    bne __b8
     // char zoomval = SINE[greet_zoomx++]
     // if raster position > SCROLL_Y pos do zoom
     ldy.z greet_zoomx
@@ -387,44 +403,44 @@ irq: {
     sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
     // if(greet_zoomx==0)
     lda.z greet_zoomx
-    bne __b7
+    bne __b8
     // if(++greet_idx == GREET_COUNT)
     inc.z greet_idx
-    lda #GREET_COUNT
-    cmp.z greet_idx
-    bne __b7
+    ldz #GREET_COUNT
+    cpz.z greet_idx
+    bne __b8
     // greet_idx = 0
-    lda #0
-    sta.z greet_idx
-  __b7:
+    ldz #0
+    stz.z greet_idx
+  __b8:
     // char raster = VICII->RASTER
     // Wait for the next raster line
     lda VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
-  __b8:
+  __b9:
     // while(raster == VICII->RASTER)
     cmp VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
-    beq __b8
+    beq __b9
     // for(char line=0;line!=RASTER_LINES;line++)
-    inz
-    jmp __b1
-  __b6:
+    inc.z line
+    jmp __b2
+  __b7:
     // VICIV->TEXTXPOS_LO = 0x50
     // if raster position > SCROLL_Y pos do nozoom
     // default value
-    lda #$50
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
-    jmp __b7
-  __b5:
+    ldz #$50
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
+    jmp __b8
+  __b6:
     // if raster position = SCROLL_Y pos do scroll
     // no wobbling from this point
-    lda #$50
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
+    ldz #$50
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
     // VICII->CONTROL2 = scroll_soft
     // set softscroll
     lda.z scroll_soft
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL2
-    jmp __b7
-  __b4:
+    jmp __b8
+  __b5:
     // VICIV->TEXTXPOS_LO =  SINE[wobble_idx++]
     // if raster position < SCROLL_Y pos do wobble Logo!
     lda SINE,x
@@ -433,18 +449,18 @@ irq: {
     inx
     // VICIV->CHRXSCL = 0x66
     // No zooming
-    lda #$66
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL
-    jmp __b7
+    ldz #$66
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHRXSCL
+    jmp __b8
 }
 main: {
     // VICIII->KEY = 0x47
     // Enable MEGA65 features
-    lda #$47
-    sta VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
+    ldz #$47
+    stz VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
     // VICIII->KEY = 0x53
-    lda #$53
-    sta VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
+    ldz #$53
+    stz VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
     // VICIV->CONTROLB |= 0x40
     // Enable 48MHz fast mode
     lda #$40
@@ -464,18 +480,18 @@ main: {
     jsr memset
     ldx #0
   // Put MEGA logo on screen
-  __b1:
+  __b2:
     // for( char i=0; i<sizeof(MEGA_LOGO); i++)
-    cpx #$bc*SIZEOF_BYTE
-    bcc __b2
+    cpx #$bc*SIZEOF_CHAR
+    bcc __b3
     ldx #0
   // Put '*' as default greeting
-  __b3:
+  __b4:
     // for( char i=0;i<40;i++)
     cpx #$28
-    bcc __b4
+    bcc __b5
     ldx #0
-  __b5:
+  __b6:
     // PALETTE_RED[i] = PAL_RED[i]
     lda PAL_RED,x
     sta PALETTE_RED,x
@@ -488,26 +504,26 @@ main: {
     // while(++i!=0)
     inx
     cpx #0
-    bne __b5
+    bne __b6
     // asm
     // Set up raster interrupts C64 style
     sei
     // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
-    sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
+    ldz #CIA_INTERRUPT_CLEAR
+    stz CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // VICII->RASTER = IRQ_Y
     // Set raster line to 0x16
-    lda #IRQ_Y
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
+    ldz #IRQ_Y
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     // VICII->CONTROL1 &= 0x7f
     lda #$7f
     and VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
     // VICII->IRQ_ENABLE = IRQ_RASTER
     // Enable Raster Interrupt
-    lda #IRQ_RASTER
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE
+    ldz #IRQ_RASTER
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE
     // *HARDWARE_IRQ = &irq
     // Set the IRQ routine
     lda #<irq
@@ -516,42 +532,43 @@ main: {
     sta HARDWARE_IRQ+1
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // no kernal or BASIC rom visible
-    lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    ldz #PROCPORT_DDR_MEMORY_MASK
+    stz.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
-    lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    ldz #PROCPORT_RAM_IO
+    stz.z PROCPORT
     // VICIV->SIDBDRWD_LO = 1
     // open sideborder
-    lda #1
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
+    ldz #1
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
     // asm
     // Enable IRQ
     cli
-  __b7:
-    jmp __b7
-  __b4:
+  __b8:
+    jmp __b8
+  __b5:
     // (SCREEN + GREET_ROW*40)[i] = '*'
     lda #'*'
     sta DEFAULT_SCREEN+GREET_ROW*$28,x
     // for( char i=0;i<40;i++)
     inx
-    jmp __b3
-  __b2:
+    jmp __b4
+  __b3:
     // (SCREEN + LOGO_ROW*40)[i] = MEGA_LOGO[i]
     lda MEGA_LOGO,x
     sta DEFAULT_SCREEN+LOGO_ROW*$28,x
     // for( char i=0; i<sizeof(MEGA_LOGO); i++)
     inx
-    jmp __b1
+    jmp __b2
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $28*$19
     .label str = DEFAULT_SCREEN
     .label end = str+num
-    .label dst = 4
+    .label dst = 2
     lda #<str
     sta.z dst
     lda #>str

@@ -1,0 +1,6 @@
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_UNION_IPV4 = 4
+__loadstore union IPV4 ipv4 = {} // mem[4]
+void main()
+
+mem[4] [ ipv4 ]

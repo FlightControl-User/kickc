@@ -8,34 +8,35 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
 .segment Code
 main: {
     .label result = 2
     .label kaputt = $a
-    // mul16u(4,123)
-    jsr mul16u
-    // mul16u(4,123)
     // dword result = mul16u(4,123)
-    // word kaputt = <result
+    jsr mul16u
+    // dword result = mul16u(4,123)
+    // word kaputt = WORD0(result)
     lda.z result
     sta.z kaputt
     lda.z result+1
     sta.z kaputt+1
-    // <kaputt
+    // BYTE0(kaputt)
     lda.z kaputt
-    // *BORDER_COLOR = <kaputt
+    // *BORDER_COLOR = BYTE0(kaputt)
     sta BORDER_COLOR
-    // >kaputt
+    // BYTE1(kaputt)
     lda.z kaputt+1
-    // *BG_COLOR = >kaputt
+    // *BG_COLOR = BYTE1(kaputt)
     sta BG_COLOR
     // }
     rts
 }
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
-// mul16u(word zp($a) a)
+// __zp(2) unsigned long mul16u(__zp($a) unsigned int a, unsigned int b)
 mul16u: {
     .const b = $7b
     .label a = $a
@@ -76,8 +77,8 @@ mul16u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1

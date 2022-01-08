@@ -1,7 +1,10 @@
 // Allows analysis of the CHARGEN ROM font
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="chargen-analysis.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -66,22 +69,22 @@
   .const KEY_SPACE = $3c
   .const KEY_Q = $3e
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The address of the CHARGEN character set
+  /// The address of the CHARGEN character set
   .label CHARGEN = $d000
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
   .label SCREEN = $400
 .segment Code
 main: {
-    .label sc = 2
-    .label i = 4
-    .label ch = 7
+    .label sc = $a
+    .label i = $c
+    .label ch = 8
     // Which char canvas to use
-    .label cur_pos = 5
+    .label cur_pos = 9
     // Is shift pressed
-    .label shift = 6
+    .label shift = $d
     lda #<SCREEN
     sta.z sc
     lda #>SCREEN
@@ -216,10 +219,9 @@ main: {
     sta.z ch
   // Check for key presses - and plot char if found
   __b12:
-    // keyboard_get_keycode(ch)
+    // char key = keyboard_get_keycode(ch)
     ldx.z ch
     jsr keyboard_get_keycode
-    // char key = keyboard_get_keycode(ch)
     // if(key!=$3f)
     cmp #$3f
     beq __b3
@@ -270,10 +272,10 @@ main: {
 }
 .segment Code
 // Print a string at a specific screen position
-// print_str_at(byte* zp(8) str, byte* zp($c) at)
+// void print_str_at(__zp(6) char *str, __zp(3) char *at)
 print_str_at: {
-    .label at = $c
-    .label str = 8
+    .label at = 3
+    .label str = 6
   __b1:
     // while(*str)
     ldy #0
@@ -299,14 +301,14 @@ print_str_at: {
     jmp __b1
 }
 // Render 8x8 char (ch) as pixels on char canvas #pos
-// plot_chargen(byte register(Y) pos, byte register(A) ch, byte register(X) shift)
+// void plot_chargen(__register(Y) char pos, __register(A) char ch, __register(X) char shift)
 plot_chargen: {
-    .label __0 = 8
-    .label __15 = 8
-    .label chargen = 8
-    .label sc = $c
-    .label bits = $b
-    .label y = $a
+    .label __0 = 6
+    .label __15 = 6
+    .label chargen = 6
+    .label sc = 3
+    .label bits = 2
+    .label y = 5
     // asm
     sei
     // (unsigned int)ch*8
@@ -320,8 +322,8 @@ plot_chargen: {
     asl.z __0
     rol.z __0+1
     // char* chargen = CHARGEN+(unsigned int)ch*8
-    clc
     lda.z chargen
+    clc
     adc #<CHARGEN
     sta.z chargen
     lda.z chargen+1
@@ -331,8 +333,8 @@ plot_chargen: {
     cpx #0
     beq __b1
     // chargen = chargen + $0800
-    clc
     lda.z chargen
+    clc
     adc #<$800
     sta.z chargen
     lda.z chargen+1
@@ -341,7 +343,7 @@ plot_chargen: {
   __b1:
     // *PROCPORT = $32
     lda #$32
-    sta PROCPORT
+    sta.z PROCPORT
     // pos*10
     tya
     asl
@@ -406,7 +408,7 @@ plot_chargen: {
     bne __b3
     // *PROCPORT = $37
     lda #$37
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
     // }
@@ -416,7 +418,7 @@ plot_chargen: {
 // The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
 // All keys exist as as KEY_XXX constants.
 // Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
-// keyboard_key_pressed(byte register(X) key)
+// __register(A) char keyboard_key_pressed(__register(X) char key)
 keyboard_key_pressed: {
     // char colidx = key&7
     txa
@@ -439,7 +441,7 @@ keyboard_key_pressed: {
 // ch is the character to get the key code for ($00-$3f)
 // Returns the key code corresponding to the passed character. Only characters with a non-shifted key are handled.
 // If there is no non-shifted key representing the char $3f is returned (representing RUN/STOP) .
-// keyboard_get_keycode(byte register(X) ch)
+// __register(A) char keyboard_get_keycode(__register(X) char ch)
 keyboard_get_keycode: {
     // return keyboard_char_keycodes[ch];
     lda keyboard_char_keycodes,x
@@ -451,12 +453,12 @@ keyboard_get_keycode: {
 // Returns the keys pressed on the row as bits according to the C64 key matrix.
 // Notice: If the C64 normal interrupt is still running it will occasionally interrupt right between the read & write
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
-// keyboard_matrix_read(byte register(X) rowid)
+// __register(A) char keyboard_matrix_read(__register(X) char rowid)
 keyboard_matrix_read: {
     // CIA1->PORT_A = keyboard_matrix_row_bitmask[rowid]
     lda keyboard_matrix_row_bitmask,x
     sta CIA1
-    // ~CIA1->PORT_B
+    // char row_pressed_bits = ~CIA1->PORT_B
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B
     eor #$ff
     // }

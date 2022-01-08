@@ -2,6 +2,7 @@ package dk.camelot64.kickc.model.types;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.StringJoiner;
 
 /** A function returning another type */
 public class SymbolTypeProcedure implements SymbolType {
@@ -47,24 +48,8 @@ public class SymbolTypeProcedure implements SymbolType {
    }
 
    @Override
-   public String getTypeBaseName() {
-      final StringBuilder typeBaseName = new StringBuilder();
-      typeBaseName.append(returnType.getTypeBaseName());
-      typeBaseName.append("(");
-      boolean first = true;
-      for(SymbolType paramType : paramTypes) {
-         if(!first)
-            typeBaseName.append(",");
-         first = false;
-         typeBaseName.append(paramType.getTypeBaseName());
-      }
-      typeBaseName.append(")");
-      return typeBaseName.toString();
-   }
-
-   @Override
    public String toString() {
-      return getTypeName();
+      return toCDecl();
    }
 
    @Override
@@ -81,4 +66,24 @@ public class SymbolTypeProcedure implements SymbolType {
       return Objects.hash(returnType, paramTypes);
    }
 
+   @Override
+   public String toCDecl(String parentCDecl) {
+      final StringBuilder cdecl = new StringBuilder();
+      if(parentCDecl.contains("*") || parentCDecl.contains("["))
+         cdecl.append("(");
+      cdecl.append(parentCDecl);
+      if(parentCDecl.contains("*") || parentCDecl.contains("["))
+         cdecl.append(")");
+      cdecl.append("(");
+      StringJoiner joiner = new StringJoiner(", ");
+      paramTypes.stream().forEach(symbolType -> joiner.add(symbolType.toCDecl()));
+      cdecl.append(joiner);
+      cdecl.append(")");
+      return getReturnType().toCDecl(cdecl.toString());
+   }
+
+   @Override
+   public String getConstantFriendlyName() {
+      return "PROCEDURE";
+   }
 }

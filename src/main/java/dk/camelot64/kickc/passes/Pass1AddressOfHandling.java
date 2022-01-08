@@ -64,6 +64,7 @@ public class Pass1AddressOfHandling extends Pass2SsaOptimization {
                   variable.setKind(Variable.Kind.LOAD_STORE);
                   SymbolType typeQualified = variable.getType().getQualified(true, variable.getType().isNomodify());
                   variable.setType(typeQualified);
+                  variable.setStructUnwind(false);
                   getLog().append("Setting struct to load/store in variable affected by address-of " + stmtStr);
                   //getLog().append("Setting struct to load/store in variable affected by address-of: " + variable.toString() + " in " + stmtStr);
                } else {
@@ -75,10 +76,10 @@ public class Pass1AddressOfHandling extends Pass2SsaOptimization {
                }
             }
          } else if(toSymbol instanceof Procedure) {
-            if(((Procedure) toSymbol).getParameters().size() > 0) {
-               ((Procedure) toSymbol).setCallingConvention(Procedure.CallingConvention.STACK_CALL);
+            Procedure procedure = (Procedure) toSymbol;
+            if(procedure.getParameters().size() > 0 || !SymbolType.VOID.equals(procedure.getReturnType())) {
+               procedure.setCallingConvention(Procedure.CallingConvention.STACK_CALL);
                getLog().append("Setting inferred __stackcall on procedure affected by address-of " + toSymbol.toString(getProgram()) + " caused by statement " + stmtStr);
-               ;
             }
          }
       }

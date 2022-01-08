@@ -1,0 +1,9 @@
+__constant char * const SCREEN = (char *) 1024
+__loadstore union Data data = { b: $c } // mem[2]
+void main()
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+
+reg byte a [ main::$0 ]
+reg byte a [ main::$1 ]
+mem[2] [ data ]

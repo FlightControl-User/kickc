@@ -1,23 +1,27 @@
-Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
-Inlined call call __init 
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
+Inlined call call __init
+Calling convention STACK_CALL adding prepare/execute/finalize for call *musicInit 
+Calling convention STACK_CALL adding prepare/execute/finalize for call *musicPlay 
 
 CONTROL FLOW GRAPH SSA
 
 void main()
 main: scope:[main]  from __start::@1
-  call *musicInit 
+  callexecute *musicInit 
   to:main::@1
-main::@1: scope:[main]  from main main::@1 main::@2
-  main::$1 = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $fd
+main::@1: scope:[main]  from main main::@1 main::@3
+  main::$1 = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $fd
   if(main::$1) goto main::@1
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
-  call *musicPlay 
-  *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
+  *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
+  callexecute *musicPlay 
+  to:main::@3
+main::@3: scope:[main]  from main::@2
+  *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
   if(true) goto main::@1
   to:main::@return
-main::@return: scope:[main]  from main::@2
+main::@return: scope:[main]  from main::@3
   return 
   to:@return
 
@@ -27,7 +31,7 @@ __start: scope:[__start]  from
 __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  call main 
+  call main
   to:__start::@2
 __start::@2: scope:[__start]  from __start::@1
   to:__start::@return
@@ -36,29 +40,29 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-constant byte* MUSIC[]  = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
+__constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
     .fill music.size, music.getData(i)
  }}
-constant byte OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-constant byte OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-constant struct MOS6569_VICII* const VICII = (struct MOS6569_VICII*)$d000
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
 void __start()
 void main()
-bool~ main::$1
-constant void()* musicInit = (void()*)MUSIC
-constant void()* musicPlay = (void()*)MUSIC+3
+bool main::$1
+__constant void (*musicInit)() = (void (*)())MUSIC
+__constant void (*musicPlay)() = (void (*)())MUSIC+3
 
 Adding number conversion cast (unumber) 3 in 
-Adding number conversion cast (unumber) $fd in main::$1 = *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $fd
+Adding number conversion cast (unumber) $fd in main::$1 = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $fd
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (struct MOS6569_VICII*) 53248
+Simplifying constant pointer cast (struct MOS6569_VICII *) 53248
 Simplifying constant integer cast 3
 Simplifying constant integer cast $fd
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 3
-Finalized unsigned number type (byte) $fd
+Finalized unsigned number type (char) 3
+Finalized unsigned number type (char) $fd
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Simple Condition main::$1 [2] if(*((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1
+Simple Condition main::$1 [2] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
 if() condition always true - replacing block destination [6] if(true) goto main::@1
 Successful SSA optimization Pass2ConstantIfs
@@ -71,26 +75,32 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Finalized unsigned number type (word) $1000
+Finalized unsigned number type (unsigned int) $1000
 Successful SSA optimization PassNFinalizeNumberTypeConversions
+Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to null:1 null:4 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of main
 
 FINAL CONTROL FLOW GRAPH
 
 void main()
 main: scope:[main]  from
-  [0] call *musicInit 
+  [0] phi()
+  [1] callexecute *musicInit 
   to:main::@1
-main::@1: scope:[main]  from main main::@1 main::@2
-  [1] if(*((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1
+main::@1: scope:[main]  from main main::@1 main::@3
+  [2] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1
   to:main::@2
 main::@2: scope:[main]  from main::@1
-  [2] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
-  [3] call *musicPlay 
-  [4] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
+  [3] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
+  [4] callexecute *musicPlay 
+  to:main::@3
+main::@3: scope:[main]  from main::@2
+  [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR)
   to:main::@1
 
 
@@ -100,9 +110,9 @@ void main()
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] call *musicInit  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [1] if(*((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] call *musicPlay  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [1] callexecute *musicInit  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [4] callexecute *musicPlay  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [MOS6526_CIA] 
@@ -111,18 +121,21 @@ Uplift Scope [MOS6581_SID]
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [MOS6526_CIA] best 1369 combination 
-Uplifting [MOS6569_VICII] best 1369 combination 
-Uplifting [MOS6581_SID] best 1369 combination 
-Uplifting [main] best 1369 combination 
-Uplifting [] best 1369 combination 
+Uplifting [MOS6526_CIA] best 1399 combination 
+Uplifting [MOS6569_VICII] best 1399 combination 
+Uplifting [MOS6581_SID] best 1399 combination 
+Uplifting [main] best 1399 combination 
+Uplifting [] best 1399 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
 // A simple SID music player playing music in the main loop.
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="music.prg", type="prg", segments="Program"]
@@ -135,7 +148,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // Global Constants & labels
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   // Pointer to the music init routine
   .label musicInit = MUSIC
@@ -145,26 +158,29 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 // Play the music 
 main: {
-    // [0] call *musicInit 
+    // [1] callexecute *musicInit  -- call__deref_pprc1 
     // Initialize the music
     jsr musicInit
     jmp __b1
   // Wait for the RASTER
     // main::@1
   __b1:
-    // [1] if(*((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1 -- _deref_pbuc1_neq_vbuc2_then_la1 
+    // [2] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1 -- _deref_pbuc1_neq_vbuc2_then_la1 
     lda #$fd
     cmp VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     bne __b1
     jmp __b2
     // main::@2
   __b2:
-    // [2] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_inc__deref_pbuc1 
+    // [3] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_inc__deref_pbuc1 
     inc VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
-    // [3] call *musicPlay 
+    // [4] callexecute *musicPlay  -- call__deref_pprc1 
     // Play the music
     jsr musicPlay
-    // [4] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_dec__deref_pbuc1 
+    jmp __b3
+    // main::@3
+  __b3:
+    // [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_dec__deref_pbuc1 
     dec VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     jmp __b1
 }
@@ -180,20 +196,22 @@ MUSIC:
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Removing instruction jmp __b2
+Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction __b2:
+Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-constant byte* MUSIC[]  = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
+__constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
     .fill music.size, music.getData(i)
  }}
-constant byte OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-constant byte OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-constant struct MOS6569_VICII* const VICII = (struct MOS6569_VICII*) 53248
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
 void main()
-constant void()* musicInit = (void()*)MUSIC
-constant void()* musicPlay = (void()*)MUSIC+3
+__constant void (*musicInit)() = (void (*)())MUSIC
+__constant void (*musicPlay)() = (void (*)())MUSIC+3
 
 
 
@@ -202,9 +220,12 @@ Score: 1066
 
   // File Comments
 // A simple SID music player playing music in the main loop.
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="music.prg", type="prg", segments="Program"]
@@ -217,7 +238,7 @@ Score: 1066
   // Global Constants & labels
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   // Pointer to the music init routine
   .label musicInit = MUSIC
@@ -228,27 +249,28 @@ Score: 1066
 // Play the music 
 main: {
     // (*musicInit)()
-    // [0] call *musicInit 
+    // [1] callexecute *musicInit  -- call__deref_pprc1 
     // Initialize the music
     jsr musicInit
   // Wait for the RASTER
     // main::@1
   __b1:
     // while (VICII->RASTER != $fd)
-    // [1] if(*((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1 -- _deref_pbuc1_neq_vbuc2_then_la1 
+    // [2] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$fd) goto main::@1 -- _deref_pbuc1_neq_vbuc2_then_la1 
     lda #$fd
     cmp VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     bne __b1
     // main::@2
     // (VICII->BORDER_COLOR)++;
-    // [2] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_inc__deref_pbuc1 
+    // [3] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = ++ *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_inc__deref_pbuc1 
     inc VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // (*musicPlay)()
-    // [3] call *musicPlay 
+    // [4] callexecute *musicPlay  -- call__deref_pprc1 
     // Play the music
     jsr musicPlay
+    // main::@3
     // (VICII->BORDER_COLOR)--;
-    // [4] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_dec__deref_pbuc1 
+    // [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = -- *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) -- _deref_pbuc1=_dec__deref_pbuc1 
     dec VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     jmp __b1
 }

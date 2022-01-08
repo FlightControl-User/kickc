@@ -7,12 +7,12 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_SIGNED_WORD = 2
+  .const SIZEOF_INT = 2
 .segment Code
 main: {
-    .label __0 = 6
-    .label vram_ptr = 4
-    .label pos_ptr = 2
+    .label __0 = 4
+    .label vram_ptr = 2
+    .label pos_ptr = 6
     ldx #0
     lda #<$428
     sta.z vram_ptr
@@ -39,30 +39,30 @@ main: {
     lda (pos_ptr),y
     and #>$aa55
     sta.z __0+1
-    // <(*pos_ptr&(int)0xAA55)
+    // BYTE0(*pos_ptr&(int)0xAA55)
     lda.z __0
-    // *vram_ptr++=<(*pos_ptr&(int)0xAA55)
+    // *vram_ptr++=BYTE0(*pos_ptr&(int)0xAA55)
     ldy #0
     sta (vram_ptr),y
-    // *vram_ptr++=<(*pos_ptr&(int)0xAA55);
+    // *vram_ptr++=BYTE0(*pos_ptr&(int)0xAA55);
     inc.z vram_ptr
     bne !+
     inc.z vram_ptr+1
   !:
-    // >*pos_ptr
+    // BYTE1(*pos_ptr)
     ldy #1
     lda (pos_ptr),y
-    // *vram_ptr++=>*pos_ptr
+    // *vram_ptr++=BYTE1(*pos_ptr)
     // stores 0x00
     ldy #0
     sta (vram_ptr),y
-    // *vram_ptr++=>*pos_ptr;
+    // *vram_ptr++=BYTE1(*pos_ptr);
     inc.z vram_ptr
     bne !+
     inc.z vram_ptr+1
   !:
     // pos_ptr++;
-    lda #SIZEOF_SIGNED_WORD
+    lda #SIZEOF_INT
     clc
     adc.z pos_ptr
     sta.z pos_ptr

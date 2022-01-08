@@ -9,10 +9,10 @@
 .segment Code
 main: {
     .label zpptr = $1000
-    .label zpptr2 = 4
-    .label w = 6
-    .label i = 3
-    .label j = 2
+    .label zpptr2 = 2
+    .label w = 4
+    .label i = 6
+    .label j = 7
     lda #0
     sta.z j
   __b1:
@@ -35,8 +35,8 @@ main: {
     lda #0
     sta.z w+1
     // zpptr2 = zpptr2 + w
-    lda.z zpptr2
     clc
+    lda.z zpptr2
     adc.z w
     sta.z zpptr2
     lda.z zpptr2+1

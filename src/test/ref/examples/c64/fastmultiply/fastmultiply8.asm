@@ -16,13 +16,13 @@
   .label print_screen = $400
 .segment Code
 main: {
-    .label at = 3
-    .label k = 2
-    .label at_1 = 5
+    .label at = $11
+    .label k = $10
+    .label at_1 = $d
     .label at_2 = 8
     .label j = $a
-    .label i = 7
-    .label at_line = 5
+    .label i = $f
+    .label at_line = $d
     // init_screen()
     jsr init_screen
     lda #<$400+4
@@ -93,7 +93,7 @@ main: {
     bcc !+
     inc.z at_2+1
   !:
-    // fmul8(vals[i], vals[j])
+    // signed char r = fmul8(vals[i], vals[j])
     ldy.z i
     lda vals,y
     sta.z fmul8.aa
@@ -101,7 +101,6 @@ main: {
     lda vals,y
     sta.z fmul8.bb
     jsr fmul8
-    // signed char r = fmul8(vals[i], vals[j])
     // print_schar_at(r, at)
     sta.z print_schar_at.b
     lda.z at_2
@@ -123,7 +122,7 @@ main: {
 }
 init_screen: {
     .const WHITE = 1
-    .label COLS = $b
+    .label COLS = 2
     // print_cls()
     jsr print_cls
     ldx #0
@@ -170,10 +169,10 @@ init_screen: {
     rts
 }
 // Print a signed char as hex at a specific screen position
-// print_schar_at(signed byte zp($d) b, byte* zp($b) at)
+// void print_schar_at(__zp(6) signed char b, __zp(2) char *at)
 print_schar_at: {
-    .label b = $d
-    .label at = $b
+    .label b = 6
+    .label at = 2
     // if(b<0)
     lda.z b
     bmi __b1
@@ -201,11 +200,11 @@ print_schar_at: {
     sta.z b
     jmp __b2
 }
-// fmul8(signed byte zp($10) aa, signed byte zp($11) bb)
+// __register(A) signed char fmul8(__zp($c) volatile signed char aa, __zp($b) volatile signed char bb)
 fmul8: {
-    .label aa = $10
-    .label bb = $11
-    .label cc = $12
+    .label aa = $c
+    .label bb = $b
+    .label cc = 7
     // signed char cc
     lda #0
     sta.z cc
@@ -233,9 +232,9 @@ print_cls: {
     rts
 }
 // Print a single char
-// print_char_at(byte register(X) ch, byte* zp($b) at)
+// void print_char_at(__register(X) char ch, __zp(2) char *at)
 print_char_at: {
-    .label at = $b
+    .label at = 2
     // *(at) = ch
     txa
     ldy #0
@@ -244,10 +243,10 @@ print_char_at: {
     rts
 }
 // Print a char as HEX at a specific position
-// print_uchar_at(byte zp($d) b, byte* zp($b) at)
+// void print_uchar_at(__zp(6) char b, __zp(2) char *at)
 print_uchar_at: {
-    .label b = $d
-    .label at = $b
+    .label b = 6
+    .label at = 2
     // b>>4
     lda.z b
     lsr
@@ -274,12 +273,13 @@ print_uchar_at: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $e
+    .label dst = 4
     lda #<str
     sta.z dst
     lda #>str

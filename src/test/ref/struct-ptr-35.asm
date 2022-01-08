@@ -10,10 +10,10 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __1 = 4
-    .label tile = 4
-    .label i = 2
-    .label __4 = 4
+    .label __1 = 2
+    .label tile = 2
+    .label i = 4
+    .label __4 = 2
     .label __5 = 6
     lda #<0
     sta.z i
@@ -26,8 +26,8 @@ main: {
     lda.z i+1
     rol
     sta.z __1+1
-    lda #<TileDB
     clc
+    lda #<TileDB
     adc.z __4
     sta.z __4
     lda #>TileDB
@@ -42,12 +42,12 @@ main: {
     pla
     sta.z tile
     // SCREEN[i] =  tile->Count
+    lda #<SCREEN
     clc
-    lda.z i
-    adc #<SCREEN
+    adc.z i
     sta.z __5
-    lda.z i+1
-    adc #>SCREEN
+    lda #>SCREEN
+    adc.z i+1
     sta.z __5+1
     ldy #OFFSET_STRUCT_TILE_COUNT
     lda (tile),y

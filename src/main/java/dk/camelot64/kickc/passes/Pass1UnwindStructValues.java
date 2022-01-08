@@ -5,6 +5,7 @@ import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.iterator.ProgramValueIterator;
 import dk.camelot64.kickc.model.statements.*;
 import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.StructDefinition;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeInference;
@@ -12,6 +13,7 @@ import dk.camelot64.kickc.model.types.SymbolTypeStruct;
 import dk.camelot64.kickc.model.values.*;
 import dk.camelot64.kickc.passes.unwinding.ValueSource;
 import dk.camelot64.kickc.passes.unwinding.ValueSourceFactory;
+import dk.camelot64.kickc.passes.unwinding.ValueSourceParamValue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,7 +100,7 @@ public class Pass1UnwindStructValues extends Pass1Base {
       Variable procReturnVar = procedure.getLocalVariable("return");
       // TODO: Return-variable has been unwound - detect that instead - use getProgram().getStructVariableMemberUnwinding().getUnwindingMaster() like for parameters
       if(procReturnVar != null && procReturnVar.isStructUnwind()) {
-         if(!(call.getlValue() instanceof ValueList)) {
+         if(call.getlValue() != null && !(call.getlValue() instanceof ValueList)) {
             // Return value already unwound - move on
             final ValueSource valueSource = ValueSourceFactory.getValueSource(call.getlValue(), getProgram(), getScope(), call, stmtIt, currentBlock);
             RValue unwoundLValue = unwindValue(valueSource, call, stmtIt, currentBlock);
@@ -118,30 +120,32 @@ public class Pass1UnwindStructValues extends Pass1Base {
       boolean anyParameterUnwound = false;
       final List<Variable> procParameters = procedure.getParameters();
       final List<RValue> callParameters = call.getParameters();
-      for(int idx_call = 0, idx_proc = 0; idx_call < callParameters.size(); idx_call++) {
-         final RValue callParameter = callParameters.get(idx_call);
-         final Variable procParameter = procParameters.get(idx_proc);
-         boolean unwound = false;
-         final SymbolVariableRef unwindingMaster = getProgram().getStructVariableMemberUnwinding().getUnwindingMaster(procParameter.getRef());
-         if(unwindingMaster != null) {
-            // The procedure parameter is unwound
-            final ValueSource parameterSource = ValueSourceFactory.getValueSource(callParameter, getProgram(), getScope(), call, stmtIt, currentBlock);
-            if(parameterSource != null && parameterSource.isUnwindable())
-               // Passing an unwinding struct value
-               for(String memberName : parameterSource.getMemberNames(getScope())) {
-                  ValueSource memberUnwinding = parameterSource.getMemberUnwinding(memberName, getProgram(), getScope(), call, stmtIt, currentBlock);
-                  unwoundParameters.add(memberUnwinding.getSimpleValue(getScope()));
-                  unwound = true;
-                  anyParameterUnwound = true;
+      if(callParameters != null && callParameters.size() > 0) {
+         for(int idx_call = 0, idx_proc = 0; idx_call < callParameters.size(); idx_call++) {
+            final RValue callParameter = callParameters.get(idx_call);
+            final Variable procParameter = procParameters.get(idx_proc);
+            boolean unwound = false;
+            final SymbolVariableRef unwindingMaster = getProgram().getStructVariableMemberUnwinding().getUnwindingMaster(procParameter.getRef());
+            if(unwindingMaster != null) {
+               // The procedure parameter is unwound
+               final ValueSource parameterSource = ValueSourceFactory.getValueSource(callParameter, getProgram(), getScope(), call, stmtIt, currentBlock);
+               if(parameterSource != null && parameterSource.isUnwindable())
+                  // Passing an unwinding struct value
+                  for(String memberName : parameterSource.getMemberNames(getScope())) {
+                     ValueSource memberUnwinding = parameterSource.getMemberUnwinding(memberName, getProgram(), getScope(), call, stmtIt, currentBlock);
+                     unwoundParameters.add(memberUnwinding.getSimpleValue(getScope()));
+                     unwound = true;
+                     anyParameterUnwound = true;
+                     idx_proc++;
+                  }
+               else
                   idx_proc++;
-               }
-            else
+            } else {
                idx_proc++;
-         } else {
-            idx_proc++;
-         }
-         if(!unwound) {
-            unwoundParameters.add(callParameter);
+            }
+            if(!unwound) {
+               unwoundParameters.add(callParameter);
+            }
          }
       }
 
@@ -186,10 +190,16 @@ public class Pass1UnwindStructValues extends Pass1Base {
     */
 
    private boolean unwindReturn(StatementReturn statementReturn, ListIterator<Statement> stmtIt, ControlFlowBlock currentBlock) {
+      final RValue returnValue = statementReturn.getValue();
+      if(returnValue == null)
+         return false;
+      if(returnValue instanceof SymbolVariableRef)
+         if(getScope().getVar((SymbolVariableRef) returnValue).isStructClassic())
+            return false;
       boolean unwound = false;
-      final ValueSource valueSource = ValueSourceFactory.getValueSource(statementReturn.getValue(), getProgram(), getScope(), statementReturn, stmtIt, currentBlock);
+      final ValueSource valueSource = ValueSourceFactory.getValueSource(returnValue, getProgram(), getScope(), statementReturn, stmtIt, currentBlock);
       RValue unwoundValue = unwindValue(valueSource, statementReturn, stmtIt, currentBlock);
-      if(unwoundValue != null && !statementReturn.getValue().equals(unwoundValue)) {
+      if(unwoundValue != null && !returnValue.equals(unwoundValue)) {
          statementReturn.setValue(unwoundValue);
          if(getLog().isVerboseStructUnwind())
             getLog().append("Converted procedure struct return value to member unwinding " + statementReturn.toString(getProgram(), false));
@@ -272,6 +282,10 @@ public class Pass1UnwindStructValues extends Pass1Base {
    public static boolean copyValues(ValueSource lValueSource, ValueSource rValueSource, List<RValue> lValueUnwoundList, boolean initialAssignment, Statement currentStmt, ControlFlowBlock currentBlock, ListIterator<Statement> stmtIt, Program program) {
       if(lValueSource == null || rValueSource == null)
          return false;
+      if(rValueSource instanceof ValueSourceParamValue && lValueSource.equals(((ValueSourceParamValue) rValueSource).getValueSource()))
+         return false;
+      if(lValueSource.equals(rValueSource))
+         return true;
       if(lValueSource.isSimple() && rValueSource.isSimple()) {
          stmtIt.previous();
          LValue lValueRef = (LValue) lValueSource.getSimpleValue(program.getScope());
@@ -285,6 +299,13 @@ public class Pass1UnwindStructValues extends Pass1Base {
             program.getLog().append("Adding value simple copy " + copyStmt.toString(program, false));
          return true;
       } else if(lValueSource.isBulkCopyable() && rValueSource.isBulkCopyable()) {
+
+         /* TODO: Attempt to mix struct mode classic with unwinding
+         if(lValueSource instanceof ValueSourceVariable && rValueSource instanceof ValueSourceVariable)
+            if(((ValueSourceVariable) lValueSource).getVariable().isStructClassic() && ((ValueSourceVariable) rValueSource).getVariable().isStructClassic())
+               return false;
+          */
+
          // Use bulk unwinding for a struct member that is an array
          stmtIt.previous();
          if(lValueSource.getArraySpec() != null)
@@ -303,6 +324,31 @@ public class Pass1UnwindStructValues extends Pass1Base {
       } else if(lValueSource.isUnwindable() && rValueSource.isUnwindable()) {
          if(program.getLog().isVerboseStructUnwind())
             program.getLog().append("Unwinding value copy " + currentStmt.toString(program, false));
+
+         //Special handling of unions
+         if(lValueSource.getSymbolType() instanceof SymbolTypeStruct) {
+            SymbolTypeStruct structType = (SymbolTypeStruct) lValueSource.getSymbolType();
+            if(structType.isUnion()) {
+               // Find the largest member to unwind to
+               final StructDefinition unionDefinition = structType.getStructDefinition(program.getScope());
+               int unionBytes = structType.getSizeBytes();
+               for(String memberName : lValueSource.getMemberNames(program.getScope())) {
+                  final Variable unionMember = unionDefinition.getMember(memberName);
+                  final int memberBytes = unionMember.getType().getSizeBytes();
+                  if(memberBytes==unionBytes) {
+                     // Found a union member with the total number of bytes - unwind to this member
+                     ValueSource lValueSubSource = lValueSource.getMemberUnwinding(memberName, program, program.getScope(), currentStmt, stmtIt, currentBlock);
+                     ValueSource rValueSubSource = rValueSource.getMemberUnwinding(memberName, program, program.getScope(), currentStmt, stmtIt, currentBlock);
+                     boolean success = copyValues(lValueSubSource, rValueSubSource, lValueUnwoundList, initialAssignment, currentStmt, currentBlock, stmtIt, program);
+                     if(!success)
+                        throw new InternalError("Error during value unwinding copy! ", currentStmt);
+                     return true;
+                  }
+               }
+            }
+         }
+
+         // Normal unwinding of non-unions
          for(String memberName : lValueSource.getMemberNames(program.getScope())) {
             ValueSource lValueSubSource = lValueSource.getMemberUnwinding(memberName, program, program.getScope(), currentStmt, stmtIt, currentBlock);
             ValueSource rValueSubSource = rValueSource.getMemberUnwinding(memberName, program, program.getScope(), currentStmt, stmtIt, currentBlock);
