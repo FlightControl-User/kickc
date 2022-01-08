@@ -5,6 +5,16 @@
 
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
+void* memcpy_fast( void* destination, void* source, char num ) {
+    char* src = source;
+    char* dst = destination;
+    char* src_end = (char*)source+num;
+    while(src!=src_end) *dst++ = *src++;
+    return destination;
+}
+
+// Copy block of memory (forwards)
+// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 void* memcpy( void* destination, void* source, size_t num ) {
     char* src = source;
     char* dst = destination;
@@ -29,6 +39,16 @@ void* memmove( void* destination, void* source, size_t num ) {
 
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 void *memset(void *str, char c, size_t num) {
+    if(num>0) {
+        char* end = (char*)str + num;
+        for(char* dst = str; dst!=end; dst++)
+            *dst = c;
+    }
+    return str;
+}
+
+// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+void *memset_fast(void *str, char c, unsigned char num) {
     if(num>0) {
         char* end = (char*)str + num;
         for(char* dst = str; dst!=end; dst++)
