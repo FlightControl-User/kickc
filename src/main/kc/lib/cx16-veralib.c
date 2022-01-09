@@ -807,14 +807,14 @@ inline void vera_layer_set_vertical_scroll(vera_layer layer, word scroll) {
 // Get the bit shift value required to skip a whole line fast.
 // - layer: Value of 0 or 1.
 // - return: Rowshift value to calculate fast from a y value to line offset in tile mode.
-byte vera_layer_get_rowshift(vera_layer layer) {
+inline unsigned char vera_layer_get_rowshift(vera_layer layer) {
     return vera_layer_rowshift[layer];
 }
 
 // Get the value required to skip a whole line fast.
 // - layer: Value of 0 or 1.
 // - return: Skip value to calculate fast from a y value to line offset in tile mode.
-word vera_layer_get_rowskip(vera_layer layer) {
+inline unsigned int vera_layer_get_rowskip(vera_layer layer) {
     return vera_layer_rowskip[layer];
 }
 
