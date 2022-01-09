@@ -163,7 +163,7 @@ inline void vera_sprite_disable(vera_sprite_offset sprite_offset);
 inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite_offset sprite_offset);
 inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite_offset sprite_offset);
 inline void vera_sprite_zdepth_in_front(vera_sprite_offset sprite_offset);
-void vera_sprite_zdepth(vera_sprite_offset sprite_offset, byte zdepth);
+inline void vera_sprite_zdepth(vera_sprite_offset sprite_offset, unsigned char zdepth);
 inline void vera_sprite_width_8(vera_sprite_offset sprite_offset);
 inline void vera_sprite_width_16(vera_sprite_offset sprite_offset);
 inline void vera_sprite_width_32(vera_sprite_offset sprite_offset);

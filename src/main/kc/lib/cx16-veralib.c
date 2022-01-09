@@ -1205,21 +1205,9 @@ inline void vera_sprite_zdepth_in_front(vera_sprite_offset sprite_offset) {
     *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | VERA_SPRITE_ZDEPTH_IN_FRONT;
 }
 
-void vera_sprite_zdepth(vera_sprite_offset sprite_offset, byte zdepth) {
-    switch(zdepth) {
-        case 3:
-            vera_sprite_zdepth_in_front(sprite_offset);
-            break;
-        case 2:
-            vera_sprite_zdepth_between_layer0_and_layer1(sprite_offset);
-            break;
-        case 1:
-            vera_sprite_zdepth_between_background_and_layer0(sprite_offset);
-            break;
-        case 0:
-            vera_sprite_disable(sprite_offset);
-            break;
-    }
+inline void vera_sprite_zdepth(vera_sprite_offset sprite_offset, unsigned char zdepth) {
+    vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
+    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_ZDEPTH_MASK | zdepth;
 }
 
 
