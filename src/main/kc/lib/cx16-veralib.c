@@ -13,7 +13,7 @@
 
 
 #include <cx16.h>
-#include "cx16-veralib.h"
+#include <cx16-veralib.h>
 
 __mem volatile word  vera_mapbase_offset[2] = {0,0};
 __mem volatile byte  vera_mapbase_bank[2] = {0,0};
@@ -1028,6 +1028,19 @@ inline vera_sprite_offset vera_sprite_get_offset(vera_sprite_id sprite_id) {
 /// The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
 inline vera_sprite_id vera_sprite_get_id(vera_sprite_offset sprite_offset) {
     return BYTE0(sprite_offset - (<VERA_SPRITE_ATTR)) >> 3;
+}
+
+/// Obtain the offset of the image, aligned with the sprite control data structure.
+inline vera_sprite_image_offset vera_sprite_get_image_offset(vera_bank bank, vera_offset offset) {
+    vera_sprite_image_offset sprite_image_offset = offset >> 5;
+    sprite_image_offset |= ((word)bank << 11);
+    return sprite_image_offset;
+}
+
+inline void vera_sprite_set_image_offset(vera_sprite_offset sprite_offset, vera_sprite_image_offset sprite_image_offset) {
+    vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset, vera_inc_1);
+    *VERA_DATA0 = BYTE0(sprite_image_offset);
+    *VERA_DATA0 = BYTE1(sprite_image_offset);
 }
 
 inline void vera_sprite_address(vera_sprite_offset sprite_offset, dword address) {

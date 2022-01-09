@@ -67,7 +67,8 @@ typedef char vera_backcolor; ///< Expresses the background color of the text.
 typedef char vera_textcolor; ///< Expresses the foreground and background color of the text.
 typedef char vera_scroll; ///< Expresses a scroll position of a layer.
 typedef unsigned char vera_sprite_id; ///< Expresses a sprite identifier.
-typedef unsigned int vera_sprite_offset; ///< Expresses a sprite offset in vera memory0.
+typedef unsigned int vera_sprite_offset; ///< Expresses a sprite offset in vera memory.
+typedef unsigned int vera_sprite_image_offset; ///< Expresses a sprite image offset in vera memory, aligned to 32 bytes.
 typedef signed int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
 typedef char vera_palette_offset; ///< Expresses a palette offset, which is a number between 0 and 15.
 typedef char vera_collision_mask; ///< Expresses the collision mask, with the lower 4 bits indicating the selection of the 4 groups to perform the collision detection.
@@ -147,6 +148,9 @@ void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidt
 
 inline vera_sprite_offset vera_sprite_get_offset(vera_sprite_id sprite_id);
 inline vera_sprite_id vera_sprite_get_id(vera_sprite_offset sprite_offset);
+inline vera_sprite_image_offset vera_sprite_get_image_offset(vera_bank bank, vera_offset offset);
+inline void vera_sprite_set_image_offset(vera_sprite_offset sprite_offset, vera_sprite_image_offset sprite_image_offset);
+
 inline void vera_sprite_address(vera_sprite_offset sprite_offset, dword address);
 inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank bank, vera_offset offfset);
 inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y);
