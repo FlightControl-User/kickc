@@ -12,6 +12,12 @@
 .tmpdirs
 *.dbg
 src/test/**/*.asm
+<<<<<<< HEAD
 **/.vscode/*.log
 /.idea/*
 src/main/fragment/cache/fragment-cache-wdc65c02.asm
+=======
+/.idea/*
+*.iml
+*.xml
+>>>>>>> CX16_MINOR
