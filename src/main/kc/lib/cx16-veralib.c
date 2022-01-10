@@ -60,11 +60,11 @@ dword vera_ptr_to_address( byte bank, char* ptr ) {
 }
 
 char* vera_address_to_ptr( dword address ) {
-    return (char*)(<address);
+    return (char*)WORD0(address);
 }
 
 char vera_address_to_bank( dword address ) {
-    return <(>address);
+    return BYTE2(address);
 }
 
 /**
@@ -1027,7 +1027,7 @@ inline vera_sprite_offset vera_sprite_get_offset(vera_sprite_id sprite_id) {
 
 /// The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
 inline vera_sprite_id vera_sprite_get_id(vera_sprite_offset sprite_offset) {
-    return BYTE0(sprite_offset - (<VERA_SPRITE_ATTR)) >> 3;
+    return BYTE0(sprite_offset - (WORD0(VERA_SPRITE_ATTR))) >> 3;
 }
 
 /// Obtain the offset of the image, aligned with the sprite control data structure.
@@ -1045,8 +1045,8 @@ inline void vera_sprite_set_image_offset(vera_sprite_offset sprite_offset, vera_
 
 inline void vera_sprite_address(vera_sprite_offset sprite_offset, dword address) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset, vera_inc_1);
-    *VERA_DATA0 = <((<address)>>5);
-    *VERA_DATA0 = ((>(<address))>>5)|((<(>address))<<3);
+    *VERA_DATA0 = BYTE0(WORD0(address)>>5);
+    *VERA_DATA0 = (BYTE1(WORD0(address))>>5)|(BYTE0(WORD1(address))<<3);
 }
 
 /**
@@ -1058,8 +1058,8 @@ inline void vera_sprite_address(vera_sprite_offset sprite_offset, dword address)
  */
 inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank bank, vera_offset offset) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset, vera_inc_1);
-    *VERA_DATA0 = <((word)offset>>5);
-    *VERA_DATA0 = ((>(word)offset)>>5)|(bank<<3);
+    *VERA_DATA0 = BYTE0((word)offset>>5);
+    *VERA_DATA0 = ((BYTE1((word)offset))>>5)|(bank<<3);
 }
 
 /**
@@ -1072,10 +1072,10 @@ inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank 
  */
 inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+2, vera_inc_1);
-    *VERA_DATA0 = <x;
-    *VERA_DATA0 = >x;
-    *VERA_DATA0 = <y;
-    *VERA_DATA0 = >y;
+    *VERA_DATA0 = BYTE0(x);
+    *VERA_DATA0 = BYTE1(x);
+    *VERA_DATA0 = BYTE0(y);
+    *VERA_DATA0 = BYTE1(y);
 }
 
 
@@ -1086,7 +1086,7 @@ inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordin
  */
 inline void vera_sprite_4bpp(vera_sprite_offset sprite_offset) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+1, vera_inc_0);
-    *VERA_DATA0 = *VERA_DATA0 & ~>VERA_SPRITE_8BPP;
+    *VERA_DATA0 = *VERA_DATA0 & ~BYTE1(VERA_SPRITE_8BPP);
 }
 
 
@@ -1097,7 +1097,7 @@ inline void vera_sprite_4bpp(vera_sprite_offset sprite_offset) {
  */
 inline void vera_sprite_8bpp(vera_sprite_offset sprite_offset) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+1, vera_inc_0);
-    *VERA_DATA0 = *VERA_DATA0 | >VERA_SPRITE_8BPP;
+    *VERA_DATA0 = *VERA_DATA0 | BYTE1(VERA_SPRITE_8BPP);
 }
 
 
@@ -1488,30 +1488,30 @@ void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vsrc);
-    *VERA_ADDRX_M = >(<vsrc);
-    *VERA_ADDRX_H = <(>vsrc);
+    *VERA_ADDRX_L = BYTE0(vsrc);
+    *VERA_ADDRX_M = BYTE1(vsrc);
+    *VERA_ADDRX_H = BYTE2(vsrc);
     *VERA_ADDRX_H |= VERA_INC_1;
 
     // Select DATA1
     *VERA_CTRL |= VERA_ADDRSEL;
     // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
+    *VERA_ADDRX_L = BYTE0(vdest);
+    *VERA_ADDRX_M = BYTE1(vdest);
+    *VERA_ADDRX_H = BYTE2(vdest);
     *VERA_ADDRX_H |= VERA_INC_1;
 
     // Transfer the data efficiently, we make different loops for byte, word and dword size!
-    if( >num == 0x0000 ) {
-        if( >(<num) == 0x00 ) {
+    if( WORD1(num) == 0x0000 ) {
+        if( BYTE1(num) == 0x00 ) {
             // the size is only a byte, this is the fastest loop!
-            byte c = <(<num);
+            byte c = BYTE0(num);
             for(byte i=0; i<c; i++) {
                 *VERA_DATA1 = *VERA_DATA0;
             }
         } else {
             // the size is a word.
-            word c = <num;
+            word c = WORD0(num);
             for(word i=0; i<c; i++) {
                 *VERA_DATA1 = *VERA_DATA0;
             }
@@ -1525,33 +1525,4 @@ void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num ) {
     }
 }
 
-// Copy block of banked internal memory (256 banks at A000-BFFF) to VERA VRAM.
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vdest: absolute address in VERA VRAM
-// - bsrc: absolute address in the banked RAM of the CX16
-// - num: dword of the number of bytes to copy
-// Note: This function can switch RAM bank during copying to copy data from multiple RAM banks.
-void vera_cpy_bank_vram(dword bsrc, dword vdest, dword num ) {
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = <(<vdest);
-    *VERA_ADDRX_M = >(<vdest);
-    *VERA_ADDRX_H = <(>vdest);
-    *VERA_ADDRX_H |= VERA_INC_1;
 
-    byte bank = (byte)(((((word)<(>bsrc)<<8)|>(<bsrc))>>5)+((word)<(>bsrc)<<3));
-
-    byte* addr = (byte*)((<bsrc)&0x1FFF); // strip off the top 3 bits, which are representing the bank of the word!
-    addr += 0xA000;
-    cx16_bram_bank_set(bank); // select the bank
-    for(dword i=0; i<num; i++) {
-        if(addr == 0xC000) {
-            bank++;
-            cx16_bram_bank_set(bank); // select the bank
-            addr = (byte*)0xA000;
-        }
-        *VERA_DATA0 = *addr;
-        addr++;
-    }
-}
