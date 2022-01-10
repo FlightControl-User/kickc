@@ -7,9 +7,9 @@ main: scope:[main]  from __start
   to:main::@1
 main::@1: scope:[main]  from main main::@1
   main::w#2 = phi( main/main::w#0, main::@1/main::w#1 )
-  main::$0 = < main::w#2
+  main::$0 = byte0  main::w#2
   main::SCREEN[0] = main::$0
-  main::$1 = > main::w#2
+  main::$1 = byte1  main::w#2
   main::SCREEN[1] = main::$1
   main::w#1 = main::w#2 + rangenext(0,$ffff)
   main::$2 = main::w#1 != rangelast(0,$ffff)
@@ -20,9 +20,9 @@ main::@2: scope:[main]  from main::@1
   to:main::@3
 main::@3: scope:[main]  from main::@2 main::@3
   main::sw#2 = phi( main::@2/main::sw#0, main::@3/main::sw#1 )
-  main::$3 = < main::sw#2
+  main::$3 = byte0  main::sw#2
   main::SCREEN[3] = main::$3
-  main::$4 = > main::sw#2
+  main::$4 = byte1  main::sw#2
   main::SCREEN[4] = main::$4
   main::sw#1 = main::sw#2 + rangenext(-$7fff,$7ffe)
   main::$5 = main::sw#1 != rangelast(-$7fff,$7ffe)
@@ -34,7 +34,7 @@ main::@return: scope:[main]  from main::@3
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -45,37 +45,37 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-byte~ main::$0
-byte~ main::$1
-bool~ main::$2
-byte~ main::$3
-byte~ main::$4
-bool~ main::$5
-constant byte* main::SCREEN = (byte*)$400
-signed word main::sw
-signed word main::sw#0
-signed word main::sw#1
-signed word main::sw#2
-word main::w
-word main::w#0
-word main::w#1
-word main::w#2
+char main::$0
+char main::$1
+bool main::$2
+char main::$3
+char main::$4
+bool main::$5
+__constant char *main::SCREEN = (char *)$400
+int main::sw
+int main::sw#0
+int main::sw#1
+int main::sw#2
+unsigned int main::w
+unsigned int main::w#0
+unsigned int main::w#1
+unsigned int main::w#2
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::$0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::$1
 Adding number conversion cast (unumber) 3 in main::SCREEN[3] = main::$3
 Adding number conversion cast (unumber) 4 in main::SCREEN[4] = main::$4
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Simplifying constant integer cast 3
 Simplifying constant integer cast 4
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) 3
-Finalized unsigned number type (byte) 4
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 3
+Finalized unsigned number type (char) 4
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simple Condition main::$2 [8] if(main::w#1!=rangelast(0,$ffff)) goto main::@1
 Simple Condition main::$5 [17] if(main::sw#1!=rangelast(-$7fff,$7ffe)) goto main::@3
@@ -100,8 +100,8 @@ Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast 0
 Simplifying constant integer cast $7fff
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized signed number type (signed word) $7fff
+Finalized unsigned number type (char) 0
+Finalized signed number type (int) $7fff
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inlining constant with var siblings main::w#0
 Inlining constant with var siblings main::sw#0
@@ -136,18 +136,18 @@ main: scope:[main]  from
   to:main::@1
 main::@1: scope:[main]  from main main::@1
   [1] main::w#2 = phi( main/0, main::@1/main::w#1 )
-  [2] main::$0 = < main::w#2
+  [2] main::$0 = byte0  main::w#2
   [3] *main::SCREEN = main::$0
-  [4] main::$1 = > main::w#2
+  [4] main::$1 = byte1  main::w#2
   [5] *(main::SCREEN+1) = main::$1
   [6] main::w#1 = ++ main::w#2
   [7] if(main::w#1!=0) goto main::@1
   to:main::@2
 main::@2: scope:[main]  from main::@1 main::@2
   [8] main::sw#2 = phi( main::@1/-$7fff, main::@2/main::sw#1 )
-  [9] main::$3 = < main::sw#2
+  [9] main::$3 = byte0  main::sw#2
   [10] *(main::SCREEN+3) = main::$3
-  [11] main::$4 = > main::sw#2
+  [11] main::$4 = byte1  main::sw#2
   [12] *(main::SCREEN+4) = main::$4
   [13] main::sw#1 = ++ main::sw#2
   [14] if(main::sw#1!=$7fff) goto main::@2
@@ -159,16 +159,16 @@ main::@return: scope:[main]  from main::@2
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte~ main::$0 22.0
-byte~ main::$1 22.0
-byte~ main::$3 22.0
-byte~ main::$4 22.0
-signed word main::sw
-signed word main::sw#1 16.5
-signed word main::sw#2 8.8
-word main::w
-word main::w#1 16.5
-word main::w#2 8.8
+char main::$0 // 22.0
+char main::$1 // 22.0
+char main::$3 // 22.0
+char main::$4 // 22.0
+int main::sw
+int main::sw#1 // 16.5
+int main::sw#2 // 8.8
+unsigned int main::w
+unsigned int main::w#1 // 16.5
+unsigned int main::w#2 // 8.8
 
 Initial phi equivalence classes
 [ main::w#2 main::w#1 ]
@@ -240,11 +240,11 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [2] main::$0 = < main::w#2 -- vbuaa=_lo_vwuz1 
+    // [2] main::$0 = byte0  main::w#2 -- vbuaa=_byte0_vwuz1 
     lda.z w
     // [3] *main::SCREEN = main::$0 -- _deref_pbuc1=vbuaa 
     sta SCREEN
-    // [4] main::$1 = > main::w#2 -- vbuaa=_hi_vwuz1 
+    // [4] main::$1 = byte1  main::w#2 -- vbuaa=_byte1_vwuz1 
     lda.z w+1
     // [5] *(main::SCREEN+1) = main::$1 -- _deref_pbuc1=vbuaa 
     sta SCREEN+1
@@ -271,11 +271,11 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [9] main::$3 = < main::sw#2 -- vbuaa=_lo_vwsz1 
+    // [9] main::$3 = byte0  main::sw#2 -- vbuaa=_byte0_vwsz1 
     lda.z sw
     // [10] *(main::SCREEN+3) = main::$3 -- _deref_pbuc1=vbuaa 
     sta SCREEN+3
-    // [11] main::$4 = > main::sw#2 -- vbuaa=_hi_vwsz1 
+    // [11] main::$4 = byte1  main::sw#2 -- vbuaa=_byte1_vwsz1 
     lda.z sw+1
     // [12] *(main::SCREEN+4) = main::$4 -- _deref_pbuc1=vbuaa 
     sta SCREEN+4
@@ -322,17 +322,17 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 void main()
-byte~ main::$0 reg byte a 22.0
-byte~ main::$1 reg byte a 22.0
-byte~ main::$3 reg byte a 22.0
-byte~ main::$4 reg byte a 22.0
-constant byte* main::SCREEN = (byte*) 1024
-signed word main::sw
-signed word main::sw#1 sw zp[2]:4 16.5
-signed word main::sw#2 sw zp[2]:4 8.8
-word main::w
-word main::w#1 w zp[2]:2 16.5
-word main::w#2 w zp[2]:2 8.8
+char main::$0 // reg byte a 22.0
+char main::$1 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+char main::$4 // reg byte a 22.0
+__constant char *main::SCREEN = (char *) 1024
+int main::sw
+int main::sw#1 // sw zp[2]:4 16.5
+int main::sw#2 // sw zp[2]:4 8.8
+unsigned int main::w
+unsigned int main::w#1 // w zp[2]:2 16.5
+unsigned int main::w#2 // w zp[2]:2 8.8
 
 zp[2]:2 [ main::w#2 main::w#1 ]
 zp[2]:4 [ main::sw#2 main::sw#1 ]
@@ -371,16 +371,16 @@ main: {
     // [1] phi main::w#2 = main::w#1 [phi:main::@1->main::@1#0] -- register_copy 
     // main::@1
   __b1:
-    // <w
-    // [2] main::$0 = < main::w#2 -- vbuaa=_lo_vwuz1 
+    // BYTE0(w)
+    // [2] main::$0 = byte0  main::w#2 -- vbuaa=_byte0_vwuz1 
     lda.z w
-    // SCREEN[0] = <w
+    // SCREEN[0] = BYTE0(w)
     // [3] *main::SCREEN = main::$0 -- _deref_pbuc1=vbuaa 
     sta SCREEN
-    // >w
-    // [4] main::$1 = > main::w#2 -- vbuaa=_hi_vwuz1 
+    // BYTE1(w)
+    // [4] main::$1 = byte1  main::w#2 -- vbuaa=_byte1_vwuz1 
     lda.z w+1
-    // SCREEN[1] = >w
+    // SCREEN[1] = BYTE1(w)
     // [5] *(main::SCREEN+1) = main::$1 -- _deref_pbuc1=vbuaa 
     sta SCREEN+1
     // for( word w: 0..$ffff)
@@ -403,16 +403,16 @@ main: {
     // [8] phi main::sw#2 = main::sw#1 [phi:main::@2->main::@2#0] -- register_copy 
     // main::@2
   __b2:
-    // <sw
-    // [9] main::$3 = < main::sw#2 -- vbuaa=_lo_vwsz1 
+    // BYTE0(sw)
+    // [9] main::$3 = byte0  main::sw#2 -- vbuaa=_byte0_vwsz1 
     lda.z sw
-    // SCREEN[3] = <sw
+    // SCREEN[3] = BYTE0(sw)
     // [10] *(main::SCREEN+3) = main::$3 -- _deref_pbuc1=vbuaa 
     sta SCREEN+3
-    // >sw
-    // [11] main::$4 = > main::sw#2 -- vbuaa=_hi_vwsz1 
+    // BYTE1(sw)
+    // [11] main::$4 = byte1  main::sw#2 -- vbuaa=_byte1_vwsz1 
     lda.z sw+1
-    // SCREEN[4] = >sw
+    // SCREEN[4] = BYTE1(sw)
     // [12] *(main::SCREEN+4) = main::$4 -- _deref_pbuc1=vbuaa 
     sta SCREEN+4
     // for( signed word sw: -$7fff..$7ffe)

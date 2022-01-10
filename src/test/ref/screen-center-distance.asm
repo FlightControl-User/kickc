@@ -7,22 +7,24 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
-  // Timer Control - Start/stop timer (0:stop, 1: start)
+  .const SIZEOF_UNSIGNED_INT = 2
+  /// Timer Control - Start/stop timer (0:stop, 1: start)
   .const CIA_TIMER_CONTROL_START = 1
-  // Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
+  /// Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
   .const CIA_TIMER_CONTROL_B_COUNT_UNDERFLOW_A = $40
-  // Clock cycles used to start & read the cycle clock by calling clock_start() and clock() once. Can be subtracted when calculating the number of cycles used by a routine.
-  // To make precise cycle measurements interrupts and the display must be disabled so neither steals any cycles from the code.
+  /// Clock cycles used to start & read the cycle clock by calling clock_start() and clock() once. Can be subtracted when calculating the number of cycles used by a routine.
+  /// To make precise cycle measurements interrupts and the display must be disabled so neither steals any cycles from the code.
   .const CLOCKS_PER_INIT = $12
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
   // The number of squares to pre-calculate. Limits what values sqr() can calculate and the result of sqrt()
   .const NUM_SQUARES = $30
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // CIA#2 timer A&B as one single 32-bit value
+  /// CIA#2 timer A&B as one single 32-bit value
   .label CIA2_TIMER_AB = $dd04
   .label CHARSET = $2000
   .label SCREEN = $2800
@@ -37,8 +39,8 @@ main: {
     .const toD0182_return = (>(BASE_SCREEN&$3fff)*4)|(>BASE_CHARSET)/4&$f
     .label BASE_SCREEN = $400
     .label BASE_CHARSET = $1000
-    .label __4 = $c
-    .label cyclecount = $c
+    .label __4 = $15
+    .label cyclecount = $15
     // init_font_hex(CHARSET)
     jsr init_font_hex
     // *D018 = toD018(SCREEN, CHARSET)
@@ -73,15 +75,15 @@ main: {
     rts
 }
 // Make charset from proto chars
-// init_font_hex(byte* zp(5) charset)
+// void init_font_hex(__zp($10) char *charset)
 init_font_hex: {
-    .label __0 = $10
-    .label idx = 9
-    .label proto_lo = $a
-    .label charset = 5
-    .label c1 = 7
-    .label proto_hi = 3
-    .label c = 2
+    .label __0 = $e
+    .label idx = $d
+    .label proto_lo = 2
+    .label charset = $10
+    .label c1 = $f
+    .label proto_hi = $12
+    .label c = $14
     lda #0
     sta.z c
     lda #<FONT_HEX_PROTO
@@ -208,15 +210,16 @@ clock_start: {
 }
 // Populates 1000 bytes (a screen) with values representing the distance to the center.
 // The actual value stored is distance*2 to increase precision
+// void init_dist_screen(char *screen)
 init_dist_screen: {
-    .label yds = $11
-    .label screen_topline = 3
-    .label screen_bottomline = 5
-    .label y = 2
-    .label xds = $13
-    .label ds = $13
-    .label x = 7
-    .label xb = 9
+    .label yds = $b
+    .label screen_topline = $12
+    .label screen_bottomline = $10
+    .label y = $14
+    .label xds = 9
+    .label ds = 9
+    .label x = $f
+    .label xb = $d
     // init_squares()
     jsr init_squares
     lda #<SCREEN+$28*$18
@@ -240,14 +243,13 @@ init_dist_screen: {
     sec
     adc #$18
   __b4:
-    // sqr(yd)
+    // word yds = sqr(yd)
     jsr sqr
-    // sqr(yd)
+    // word yds = sqr(yd)
     lda.z sqr.return
     sta.z sqr.return_1
     lda.z sqr.return+1
     sta.z sqr.return_1+1
-    // word yds = sqr(yd)
     lda #$27
     sta.z xb
     lda #0
@@ -291,21 +293,19 @@ init_dist_screen: {
     sec
     adc #$27
   __b10:
-    // sqr(xd)
+    // word xds = sqr(xd)
     jsr sqr
-    // sqr(xd)
     // word xds = sqr(xd)
     // word ds = xds+yds
-    lda.z ds
     clc
+    lda.z ds
     adc.z yds
     sta.z ds
     lda.z ds+1
     adc.z yds+1
     sta.z ds+1
-    // sqrt(ds)
-    jsr sqrt
     // byte d = sqrt(ds)
+    jsr sqrt
     // screen_topline[x] = d
     ldy.z x
     sta (screen_topline),y
@@ -334,8 +334,12 @@ init_dist_screen: {
 // Returns the processor clock time used since the beginning of an implementation defined era (normally the beginning of the program).
 // This uses CIA #2 Timer A+B on the C64, and must be initialized using clock_start()
 clock: {
-    .label return = $c
-    // 0xffffffff - *CIA2_TIMER_AB
+    .label return = $15
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_STOP | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Stop the timer
+    lda #0
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
+    // clock_t ticks = 0xffffffff - *CIA2_TIMER_AB
     lda #<$ffffffff
     sec
     sbc CIA2_TIMER_AB
@@ -349,14 +353,18 @@ clock: {
     lda #>$ffffffff>>$10
     sbc CIA2_TIMER_AB+3
     sta.z return+3
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_START | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Start the timer
+    lda #CIA_TIMER_CONTROL_START
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
     // }
     rts
 }
 // Print a unsigned long as HEX at a specific position
-// print_ulong_at(dword zp($c) dw)
+// void print_ulong_at(__zp($15) unsigned long dw, char *at)
 print_ulong_at: {
-    .label dw = $c
-    // print_uint_at(>dw, at)
+    .label dw = $15
+    // print_uint_at(WORD1(dw), at)
     lda.z dw+2
     sta.z print_uint_at.w
     lda.z dw+3
@@ -366,7 +374,7 @@ print_ulong_at: {
     lda #>main.BASE_SCREEN
     sta.z print_uint_at.at+1
     jsr print_uint_at
-    // print_uint_at(<dw, at+4)
+    // print_uint_at(WORD0(dw), at+4)
     lda.z dw
     sta.z print_uint_at.w
     lda.z dw+1
@@ -382,8 +390,8 @@ print_ulong_at: {
 // Initialize squares table
 // Uses iterative formula (x+1)^2 = x^2 + 2*x + 1
 init_squares: {
-    .label squares = $13
-    .label sqr = $a
+    .label squares = 9
+    .label sqr = 2
     // malloc(NUM_SQUARES*sizeof(unsigned int))
     jsr malloc
     lda #<SQUARES
@@ -409,7 +417,7 @@ init_squares: {
     lda.z sqr+1
     sta (squares),y
     // *squares++ = sqr;
-    lda #SIZEOF_WORD
+    lda #SIZEOF_UNSIGNED_INT
     clc
     adc.z squares
     sta.z squares
@@ -435,10 +443,10 @@ init_squares: {
 }
 // Find the square of a char value
 // Uses a table of squares that must be initialized by calling init_squares()
-// sqr(byte register(A) val)
+// __zp(9) unsigned int sqr(__register(A) char val)
 sqr: {
-    .label return = $13
-    .label return_1 = $11
+    .label return = 9
+    .label return_1 = $b
     // return SQUARES[val];
     asl
     tay
@@ -452,15 +460,14 @@ sqr: {
 // Find the (integer) square root of a unsigned int value
 // If the square is not an integer then it returns the largest integer N where N*N <= val
 // Uses a table of squares that must be initialized by calling init_squares()
-// sqrt(word zp($13) val)
+// __register(A) char sqrt(__zp(9) unsigned int val)
 sqrt: {
-    .label __1 = $a
-    .label __2 = $a
-    .label found = $a
-    .label val = $13
-    // bsearch16u(val, SQUARES, NUM_SQUARES)
+    .label __1 = 2
+    .label __2 = 2
+    .label found = 2
+    .label val = 9
+    // unsigned int* found = bsearch16u(val, SQUARES, NUM_SQUARES)
     jsr bsearch16u
-    // bsearch16u(val, SQUARES, NUM_SQUARES)
     // unsigned int* found = bsearch16u(val, SQUARES, NUM_SQUARES)
     // found-SQUARES
     lda.z __2
@@ -478,15 +485,15 @@ sqrt: {
     rts
 }
 // Print a unsigned int as HEX at a specific position
-// print_uint_at(word zp($13) w, byte* zp($a) at)
+// void print_uint_at(__zp(9) unsigned int w, __zp(2) char *at)
 print_uint_at: {
-    .label w = $13
-    .label at = $a
-    // print_uchar_at(>w, at)
+    .label w = 9
+    .label at = 2
+    // print_uchar_at(BYTE1(w), at)
     lda.z w+1
     sta.z print_uchar_at.b
     jsr print_uchar_at
-    // print_uchar_at(<w, at+2)
+    // print_uchar_at(BYTE0(w), at+2)
     lda.z w
     sta.z print_uchar_at.b
     lda #2
@@ -502,8 +509,9 @@ print_uint_at: {
 }
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
+// void * malloc(unsigned int size)
 malloc: {
-    .const size = NUM_SQUARES*SIZEOF_WORD
+    .const size = NUM_SQUARES*SIZEOF_UNSIGNED_INT
     .label mem = HEAP_TOP-size
     .label return = mem
     rts
@@ -513,14 +521,14 @@ malloc: {
 // - items - Pointer to the start of the array to search in
 // - num - The number of items in the array
 // Returns pointer to an entry in the array that matches the search key
-// bsearch16u(word zp($13) key, word* zp($a) items, byte register(X) num)
+// __zp(2) unsigned int * bsearch16u(__zp(9) unsigned int key, __zp(2) unsigned int *items, __register(X) char num)
 bsearch16u: {
-    .label __2 = $a
-    .label pivot = $15
-    .label result = $17
-    .label return = $a
-    .label items = $a
-    .label key = $13
+    .label __2 = 2
+    .label pivot = 6
+    .label result = 4
+    .label return = 2
+    .label items = 2
+    .label key = 9
     lda #<SQUARES
     sta.z items
     lda #>SQUARES
@@ -543,7 +551,7 @@ bsearch16u: {
     bcc __b2
     sec
     lda.z __2
-    sbc #1*SIZEOF_WORD
+    sbc #1*SIZEOF_UNSIGNED_INT
     sta.z __2
     lda.z __2+1
     sbc #0
@@ -555,7 +563,7 @@ bsearch16u: {
     // num >> 1
     txa
     lsr
-    // items + (num >> 1)
+    // unsigned int* pivot = items + (num >> 1)
     asl
     clc
     adc.z items
@@ -590,7 +598,7 @@ bsearch16u: {
     beq __b7
   !:
     // items = pivot+1
-    lda #1*SIZEOF_WORD
+    lda #1*SIZEOF_UNSIGNED_INT
     clc
     adc.z pivot
     sta.z items
@@ -607,10 +615,10 @@ bsearch16u: {
     jmp __b3
 }
 // Print a char as HEX at a specific position
-// print_uchar_at(byte zp($10) b, byte* zp($a) at)
+// void print_uchar_at(__zp($e) char b, __zp(2) char *at)
 print_uchar_at: {
-    .label b = $10
-    .label at = $a
+    .label b = $e
+    .label at = 2
     // b>>4
     lda.z b
     lsr
@@ -644,9 +652,9 @@ print_uchar_at: {
     rts
 }
 // Print a single char
-// print_char_at(byte register(X) ch, byte* zp($11) at)
+// void print_char_at(__register(X) char ch, __zp($b) char *at)
 print_char_at: {
-    .label at = $11
+    .label at = $b
     // *(at) = ch
     txa
     ldy #0

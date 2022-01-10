@@ -13,22 +13,23 @@
 :BasicUpstart(__start)
   .const LIGHT_BLUE = $e
   .const OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+  .const STACK_BASE = $103
   .const SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
-  // Color Ram
+  /// Color Ram
   .label COLORRAM = $d800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
   // The number of bytes on the screen
   // The current cursor x-position
-  .label conio_cursor_x = $17
+  .label conio_cursor_x = $27
   // The current cursor y-position
-  .label conio_cursor_y = $18
+  .label conio_cursor_y = $2c
   // The current text cursor line start
-  .label conio_line_text = $19
+  .label conio_line_text = $28
   // The current color cursor line start
-  .label conio_line_color = $1b
+  .label conio_line_color = $2a
   // The number of found solutions
-  .label count = 2
+  .label count = $2f
 .segment Code
 __start: {
     // __ma char conio_cursor_x = 0
@@ -56,7 +57,7 @@ conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
     // char line = *BASIC_CURSOR_LINE
-    ldx BASIC_CURSOR_LINE
+    ldx.z BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
     cpx #$19
     bcc __b1
@@ -67,31 +68,74 @@ conio_c64_init: {
     // }
     rts
 }
+// Output one character at the current cursor position
+// Moves the cursor forward. Scrolls the entire screen if needed
+// void cputc(__register(A) char c)
+cputc: {
+    .const OFFSET_STACK_C = 0
+    tsx
+    lda STACK_BASE+OFFSET_STACK_C,x
+    // if(c=='\n')
+    cmp #'\n'
+    beq __b1
+    // conio_line_text[conio_cursor_x] = c
+    ldy.z conio_cursor_x
+    sta (conio_line_text),y
+    // conio_line_color[conio_cursor_x] = conio_textcolor
+    lda #LIGHT_BLUE
+    sta (conio_line_color),y
+    // if(++conio_cursor_x==CONIO_WIDTH)
+    inc.z conio_cursor_x
+    lda #$28
+    cmp.z conio_cursor_x
+    bne __breturn
+    // cputln()
+    jsr cputln
+  __breturn:
+    // }
+    rts
+  __b1:
+    // cputln()
+    jsr cputln
+    rts
+}
 main: {
     // clrscr()
     jsr clrscr
     // printf(" - n queens problem using backtracking -")
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("\nnumber of queens:%u",QUEENS)
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s1
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s1
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("\nnumber of queens:%u",QUEENS)
     jsr printf_uint
     // queens()
     jsr queens
     // printf("\n\nsolutions: %lu\n",count)
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s2
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s2
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("\n\nsolutions: %lu\n",count)
     lda.z count
     sta.z printf_ulong.uvalue
@@ -103,11 +147,15 @@ main: {
     sta.z printf_ulong.uvalue+3
     jsr printf_ulong
     // printf("\n\nsolutions: %lu\n",count)
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s3
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s3
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
   __b1:
     // kbhit()
     jsr kbhit
@@ -126,14 +174,14 @@ main: {
 }
 .segment Code
 // Set the cursor to the specified position
-// gotoxy(byte register(X) y)
+// void gotoxy(char x, __register(X) char y)
 gotoxy: {
     .label __5 = $21
-    .label __6 = $1d
-    .label __7 = $1d
-    .label line_offset = $1d
+    .label __6 = $1c
+    .label __7 = $1c
+    .label line_offset = $1c
     .label __8 = $1f
-    .label __9 = $1d
+    .label __9 = $1c
     // if(y>CONIO_HEIGHT)
     cpx #$19+1
     bcc __b2
@@ -144,12 +192,11 @@ gotoxy: {
     sta.z conio_cursor_x
     // conio_cursor_y = y
     stx.z conio_cursor_y
-    // (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     txa
     sta.z __7
     lda #0
     sta.z __7+1
-    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     lda.z __7
     asl
     sta.z __8
@@ -158,8 +205,8 @@ gotoxy: {
     sta.z __8+1
     asl.z __8
     rol.z __8+1
-    lda.z __9
     clc
+    lda.z __9
     adc.z __8
     sta.z __9
     lda.z __9+1
@@ -172,8 +219,8 @@ gotoxy: {
     asl.z line_offset
     rol.z line_offset+1
     // CONIO_SCREEN_TEXT + line_offset
-    clc
     lda.z line_offset
+    clc
     adc #<DEFAULT_SCREEN
     sta.z __5
     lda.z line_offset+1
@@ -185,8 +232,8 @@ gotoxy: {
     lda.z __5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    clc
     lda.z __6
+    clc
     adc #<COLORRAM
     sta.z __6
     lda.z __6+1
@@ -200,10 +247,38 @@ gotoxy: {
     // }
     rts
 }
+// Print a newline
+cputln: {
+    // conio_line_text +=  CONIO_WIDTH
+    lda #$28
+    clc
+    adc.z conio_line_text
+    sta.z conio_line_text
+    bcc !+
+    inc.z conio_line_text+1
+  !:
+    // conio_line_color += CONIO_WIDTH
+    lda #$28
+    clc
+    adc.z conio_line_color
+    sta.z conio_line_color
+    bcc !+
+    inc.z conio_line_color+1
+  !:
+    // conio_cursor_x = 0
+    lda #0
+    sta.z conio_cursor_x
+    // conio_cursor_y++;
+    inc.z conio_cursor_y
+    // cscroll()
+    jsr cscroll
+    // }
+    rts
+}
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 clrscr: {
-    .label line_text = $13
-    .label line_cols = $15
+    .label line_text = $15
+    .label line_cols = 3
     lda #<COLORRAM
     sta.z line_cols
     lda #>COLORRAM
@@ -270,10 +345,11 @@ clrscr: {
     iny
     jmp __b3
 }
-// Output a NUL-terminated string at the current cursor position
-// cputs(const byte* zp($13) s)
-cputs: {
-    .label s = $13
+/// Print a NUL-terminated string
+// void printf_str(__zp($15) void (*putc)(char), __zp(3) const char *s)
+printf_str: {
+    .label s = 3
+    .label putc = $15
   __b1:
     // while(c=*s++)
     ldy #0
@@ -287,16 +363,22 @@ cputs: {
     // }
     rts
   __b2:
-    // cputc(c)
-    jsr cputc
+    // putc(c)
+    pha
+    jsr icall1
+    pla
     jmp __b1
+  icall1:
+    jmp (putc)
 }
 // Print an unsigned int using a specific format
+// void printf_uint(void (*putc)(char), unsigned int uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_uint: {
     .const format_min_length = 0
     .const format_justify_left = 0
     .const format_zero_padding = 0
     .const format_upper_case = 0
+    .label putc = cputc
     .label uvalue = 8
     // printf_buffer.sign = format.sign_always?'+':0
     // Handle any sign
@@ -305,12 +387,16 @@ printf_uint: {
     // utoa(uvalue, printf_buffer.digits, format.radix)
   // Format number into buffer
     jsr utoa
-    // printf_number_buffer(printf_buffer, format)
+    // printf_number_buffer(putc, printf_buffer, format)
     lda printf_buffer
     sta.z printf_number_buffer.buffer_sign
   // Print using format
     lda #format_upper_case
     sta.z printf_number_buffer.format_upper_case
+    lda #<putc
+    sta.z printf_number_buffer.putc
+    lda #>putc
+    sta.z printf_number_buffer.putc+1
     lda #format_zero_padding
     sta.z printf_number_buffer.format_zero_padding
     lda #format_justify_left
@@ -328,7 +414,7 @@ printf_uint: {
 // When all columns on a row is exhausted move back down to the lower level and move forward one position until we are done with the last position on the first row
 queens: {
     // The current row where the queen is moving
-    .label row = $a
+    .label row = $1e
     lda #<0
     sta.z count
     sta.z count+1
@@ -394,9 +480,9 @@ queens: {
     rts
 }
 // Print an unsigned int using a specific format
-// printf_ulong(dword zp(6) uvalue)
+// void printf_ulong(void (*putc)(char), __zp(8) unsigned long uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_ulong: {
-    .label uvalue = 6
+    .label uvalue = 8
     // printf_buffer.sign = format.sign_always?'+':0
     // Handle any sign
     lda #0
@@ -404,12 +490,17 @@ printf_ulong: {
     // ultoa(uvalue, printf_buffer.digits, format.radix)
   // Format number into buffer
     jsr ultoa
-    // printf_number_buffer(printf_buffer, format)
+    // printf_number_buffer(putc, printf_buffer, format)
     lda printf_buffer
     sta.z printf_number_buffer.buffer_sign
   // Print using format
     lda #0
     sta.z printf_number_buffer.format_upper_case
+    lda #<cputc
+    sta.z printf_number_buffer.putc
+    lda #>cputc
+    sta.z printf_number_buffer.putc+1
+    lda #0
     sta.z printf_number_buffer.format_zero_padding
     sta.z printf_number_buffer.format_justify_left
     tax
@@ -432,32 +523,66 @@ kbhit: {
     // }
     rts
 }
-// Output one character at the current cursor position
-// Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte register(A) c)
-cputc: {
-    // if(c=='\n')
-    cmp #'\n'
-    beq __b1
-    // conio_line_text[conio_cursor_x] = c
-    ldy.z conio_cursor_x
-    sta (conio_line_text),y
-    // conio_line_color[conio_cursor_x] = conio_textcolor
-    lda #LIGHT_BLUE
-    sta (conio_line_color),y
-    // if(++conio_cursor_x==CONIO_WIDTH)
-    inc.z conio_cursor_x
-    lda #$28
-    cmp.z conio_cursor_x
+// Scroll the entire screen if the cursor is beyond the last line
+cscroll: {
+    // if(conio_cursor_y==CONIO_HEIGHT)
+    lda #$19
+    cmp.z conio_cursor_y
     bne __breturn
-    // cputln()
-    jsr cputln
+    // memcpy(CONIO_SCREEN_TEXT, CONIO_SCREEN_TEXT+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
+    lda #<DEFAULT_SCREEN
+    sta.z memcpy.destination
+    lda #>DEFAULT_SCREEN
+    sta.z memcpy.destination+1
+    lda #<DEFAULT_SCREEN+$28
+    sta.z memcpy.source
+    lda #>DEFAULT_SCREEN+$28
+    sta.z memcpy.source+1
+    jsr memcpy
+    // memcpy(CONIO_SCREEN_COLORS, CONIO_SCREEN_COLORS+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
+    lda #<COLORRAM
+    sta.z memcpy.destination
+    lda #>COLORRAM
+    sta.z memcpy.destination+1
+    lda #<COLORRAM+$28
+    sta.z memcpy.source
+    lda #>COLORRAM+$28
+    sta.z memcpy.source+1
+    jsr memcpy
+    // memset(CONIO_SCREEN_TEXT+CONIO_BYTES-CONIO_WIDTH, ' ', CONIO_WIDTH)
+    ldx #' '
+    lda #<DEFAULT_SCREEN+$19*$28-$28
+    sta.z memset.str
+    lda #>DEFAULT_SCREEN+$19*$28-$28
+    sta.z memset.str+1
+    jsr memset
+    // memset(CONIO_SCREEN_COLORS+CONIO_BYTES-CONIO_WIDTH, conio_textcolor, CONIO_WIDTH)
+    ldx #LIGHT_BLUE
+    lda #<COLORRAM+$19*$28-$28
+    sta.z memset.str
+    lda #>COLORRAM+$19*$28-$28
+    sta.z memset.str+1
+    jsr memset
+    // conio_line_text -= CONIO_WIDTH
+    sec
+    lda.z conio_line_text
+    sbc #$28
+    sta.z conio_line_text
+    lda.z conio_line_text+1
+    sbc #0
+    sta.z conio_line_text+1
+    // conio_line_color -= CONIO_WIDTH
+    sec
+    lda.z conio_line_color
+    sbc #$28
+    sta.z conio_line_color
+    lda.z conio_line_color+1
+    sbc #0
+    sta.z conio_line_color+1
+    // conio_cursor_y--;
+    dec.z conio_cursor_y
   __breturn:
     // }
-    rts
-  __b1:
-    // cputln()
-    jsr cputln
     rts
 }
 // Converts unsigned number value to a string representing it in RADIX format.
@@ -465,12 +590,12 @@ cputc: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// utoa(word zp($15) value, byte* zp($13) buffer)
+// void utoa(__zp($15) unsigned int value, __zp(3) char *buffer, char radix)
 utoa: {
     .const max_digits = 5
-    .label digit_value = $24
-    .label buffer = $13
-    .label digit = $a
+    .label digit_value = 6
+    .label buffer = 3
+    .label digit = $1e
     .label value = $15
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z buffer
@@ -489,9 +614,8 @@ utoa: {
     cmp #max_digits-1
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (buffer),y
     // *buffer++ = DIGITS[(char)value];
@@ -543,14 +667,15 @@ utoa: {
 }
 // Print the contents of the number buffer using a specific format.
 // This handles minimum length, zero-filling, and left/right justification from the format
-// printf_number_buffer(byte zp($e) buffer_sign, byte register(X) format_min_length, byte zp($b) format_justify_left, byte zp($d) format_zero_padding, byte zp($11) format_upper_case)
+// void printf_number_buffer(__zp($15) void (*putc)(char), __zp($17) char buffer_sign, char *buffer_digits, __register(X) char format_min_length, __zp($19) char format_justify_left, char format_sign_always, __zp($18) char format_zero_padding, __zp($12) char format_upper_case, char format_radix)
 printf_number_buffer: {
-    .label __19 = $13
-    .label buffer_sign = $e
-    .label padding = $12
-    .label format_zero_padding = $d
-    .label format_justify_left = $b
-    .label format_upper_case = $11
+    .label __19 = $c
+    .label buffer_sign = $17
+    .label padding = $14
+    .label format_zero_padding = $18
+    .label putc = $15
+    .label format_justify_left = $19
+    .label format_upper_case = $12
     // if(format.min_length)
     cpx #0
     beq __b6
@@ -589,7 +714,7 @@ printf_number_buffer: {
     bne __b8
     jmp __b2
   __b8:
-    // printf_padding(' ',(char)padding)
+    // printf_padding(putc, ' ',(char)padding)
     lda.z padding
     sta.z printf_padding.length
     lda #' '
@@ -599,8 +724,10 @@ printf_number_buffer: {
     // if(buffer.sign)
     lda.z buffer_sign
     beq __b3
-    // cputc(buffer.sign)
-    jsr cputc
+    // putc(buffer.sign)
+    pha
+    jsr icall2
+    pla
   __b3:
     // if(format.zero_padding && padding)
     lda.z format_zero_padding
@@ -610,7 +737,7 @@ printf_number_buffer: {
     bne __b10
     jmp __b4
   __b10:
-    // printf_padding('0',(char)padding)
+    // printf_padding(putc, '0',(char)padding)
     lda.z padding
     sta.z printf_padding.length
     lda #'0'
@@ -623,12 +750,12 @@ printf_number_buffer: {
     // strupr(buffer.digits)
     jsr strupr
   __b5:
-    // cputs(buffer.digits)
+    // printf_str(putc, buffer.digits)
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // if(format.justify_left && !format.zero_padding && padding)
     lda.z format_justify_left
     beq __breturn
@@ -639,7 +766,7 @@ printf_number_buffer: {
     bne __b12
     rts
   __b12:
-    // printf_padding(' ',(char)padding)
+    // printf_padding(putc, ' ',(char)padding)
     lda.z padding
     sta.z printf_padding.length
     lda #' '
@@ -648,15 +775,17 @@ printf_number_buffer: {
   __breturn:
     // }
     rts
+  icall2:
+    jmp (putc)
 }
 // Checks is a placement of the queen on the board is legal.
 // Checks the passed (row, column) against all queens placed on the board on lower rows.
 // If no conflict for desired position returns 1 otherwise returns 0
-// legal(byte zp($a) row, byte zp($23) column)
+// __register(A) char legal(__zp($1e) char row, __zp($1a) char column)
 legal: {
-    .label row = $a
-    .label column = $23
-    .label diff1_return = $b
+    .label row = $1e
+    .label column = $1a
+    .label diff1_return = $19
     ldy #1
   __b1:
     // row-1
@@ -719,18 +848,22 @@ legal: {
 }
 // Print the board with a legal placement.
 print: {
-    .label i = $23
-    .label i1 = $c
-    .label j = $d
+    .label i = $1a
+    .label i1 = $1b
+    .label j = $18
     // gotoxy(0,5)
     ldx #5
     jsr gotoxy
     // printf("\n#%lu:\n ",count)
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("\n#%lu:\n ",count)
     lda.z count
     sta.z printf_ulong.uvalue
@@ -742,11 +875,15 @@ print: {
     sta.z printf_ulong.uvalue+3
     jsr printf_ulong
     // printf("\n#%lu:\n ",count)
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s1
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s1
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     lda #1
     sta.z i
   __b1:
@@ -765,11 +902,15 @@ print: {
     rts
   __b4:
     // printf("\n%x",i)
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<@s3
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>@s3
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("\n%x",i)
     ldx.z i1
     jsr printf_uchar
@@ -790,22 +931,30 @@ print: {
     cmp.z j
     beq __b8
     // printf("-")
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s4
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s4
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
   __b9:
     // for(char j=1;j<=QUEENS;++j)
     inc.z j
     jmp __b5
   __b8:
     // printf("Q")
+    lda #<cputc
+    sta.z printf_str.putc
+    lda #>cputc
+    sta.z printf_str.putc+1
     lda #<s3
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s3
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     jmp __b9
   __b2:
     // printf("%x",i)
@@ -830,12 +979,12 @@ print: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// ultoa(dword zp(6) value, byte* zp($13) buffer)
+// void ultoa(__zp(8) unsigned long value, __zp($15) char *buffer, char radix)
 ultoa: {
-    .label digit_value = $26
-    .label buffer = $13
-    .label digit = $e
-    .label value = 6
+    .label digit_value = $e
+    .label buffer = $15
+    .label digit = $17
+    .label value = 8
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z buffer
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -915,33 +1064,84 @@ ultoa: {
     ldx #1
     jmp __b4
 }
-// Print a newline
-cputln: {
-    // conio_line_text +=  CONIO_WIDTH
-    lda #$28
+// Copy block of memory (forwards)
+// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
+// void * memcpy(__zp($25) void *destination, __zp($23) void *source, unsigned int num)
+memcpy: {
+    .label src_end = $2d
+    .label dst = $25
+    .label src = $23
+    .label source = $23
+    .label destination = $25
+    // char* src_end = (char*)source+num
+    lda.z source
     clc
-    adc.z conio_line_text
-    sta.z conio_line_text
-    bcc !+
-    inc.z conio_line_text+1
-  !:
-    // conio_line_color += CONIO_WIDTH
-    lda #$28
-    clc
-    adc.z conio_line_color
-    sta.z conio_line_color
-    bcc !+
-    inc.z conio_line_color+1
-  !:
-    // conio_cursor_x = 0
-    lda #0
-    sta.z conio_cursor_x
-    // conio_cursor_y++;
-    inc.z conio_cursor_y
-    // cscroll()
-    jsr cscroll
+    adc #<$19*$28-$28
+    sta.z src_end
+    lda.z source+1
+    adc #>$19*$28-$28
+    sta.z src_end+1
+  __b1:
+    // while(src!=src_end)
+    lda.z src+1
+    cmp.z src_end+1
+    bne __b2
+    lda.z src
+    cmp.z src_end
+    bne __b2
     // }
     rts
+  __b2:
+    // *dst++ = *src++
+    ldy #0
+    lda (src),y
+    sta (dst),y
+    // *dst++ = *src++;
+    inc.z dst
+    bne !+
+    inc.z dst+1
+  !:
+    inc.z src
+    bne !+
+    inc.z src+1
+  !:
+    jmp __b1
+}
+// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(__zp($23) void *str, __register(X) char c, unsigned int num)
+memset: {
+    .label end = $25
+    .label dst = $23
+    .label str = $23
+    // char* end = (char*)str + num
+    lda #$28
+    clc
+    adc.z str
+    sta.z end
+    lda #0
+    adc.z str+1
+    sta.z end+1
+  __b2:
+    // for(char* dst = str; dst!=end; dst++)
+    lda.z dst+1
+    cmp.z end+1
+    bne __b3
+    lda.z dst
+    cmp.z end
+    bne __b3
+    // }
+    rts
+  __b3:
+    // *dst = c
+    txa
+    ldy #0
+    sta (dst),y
+    // for(char* dst = str; dst!=end; dst++)
+    inc.z dst
+    bne !+
+    inc.z dst+1
+  !:
+    jmp __b2
 }
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
@@ -951,11 +1151,11 @@ cputln: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// utoa_append(byte* zp($13) buffer, word zp($15) value, word zp($24) sub)
+// __zp($15) unsigned int utoa_append(__zp(3) char *buffer, __zp($15) unsigned int value, __zp(6) unsigned int sub)
 utoa_append: {
-    .label buffer = $13
+    .label buffer = 3
     .label value = $15
-    .label sub = $24
+    .label sub = 6
     .label return = $15
     ldx #0
   __b1:
@@ -988,11 +1188,11 @@ utoa_append: {
     jmp __b1
 }
 // Computes the length of the string str up to but not including the terminating null character.
-// strlen(byte* zp($15) str)
+// __zp($c) unsigned int strlen(__zp(3) char *str)
 strlen: {
-    .label len = $13
-    .label str = $15
-    .label return = $13
+    .label len = $c
+    .label str = 3
+    .label return = $c
     lda #<0
     sta.z len
     sta.z len+1
@@ -1022,11 +1222,12 @@ strlen: {
     jmp __b1
 }
 // Print a padding char a number of times
-// printf_padding(byte zp($f) pad, byte zp($2a) length)
+// void printf_padding(__zp($15) void (*putc)(char), __zp($13) char pad, __zp(2) char length)
 printf_padding: {
-    .label i = $10
-    .label length = $2a
-    .label pad = $f
+    .label i = 5
+    .label putc = $15
+    .label length = 2
+    .label pad = $13
     lda #0
     sta.z i
   __b1:
@@ -1037,17 +1238,22 @@ printf_padding: {
     // }
     rts
   __b2:
-    // cputc(pad)
+    // putc(pad)
     lda.z pad
-    jsr cputc
+    pha
+    jsr icall3
+    pla
     // for(char i=0;i<length; i++)
     inc.z i
     jmp __b1
+  icall3:
+    jmp (putc)
 }
 // Converts a string to uppercase.
+// char * strupr(char *str)
 strupr: {
     .label str = printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    .label src = $15
+    .label src = 6
     lda #<str
     sta.z src
     lda #>str
@@ -1076,7 +1282,7 @@ strupr: {
     jmp __b1
 }
 // Print an unsigned char using a specific format
-// printf_uchar(byte register(X) uvalue)
+// void printf_uchar(void (*putc)(char), __register(X) char uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_uchar: {
     // printf_buffer.sign = format.sign_always?'+':0
     // Handle any sign
@@ -1085,12 +1291,17 @@ printf_uchar: {
     // uctoa(uvalue, printf_buffer.digits, format.radix)
   // Format number into buffer
     jsr uctoa
-    // printf_number_buffer(printf_buffer, format)
+    // printf_number_buffer(putc, printf_buffer, format)
     lda printf_buffer
     sta.z printf_number_buffer.buffer_sign
   // Print using format
     lda #0
     sta.z printf_number_buffer.format_upper_case
+    lda #<cputc
+    sta.z printf_number_buffer.putc
+    lda #>cputc
+    sta.z printf_number_buffer.putc+1
+    lda #0
     sta.z printf_number_buffer.format_zero_padding
     sta.z printf_number_buffer.format_justify_left
     tax
@@ -1106,12 +1317,12 @@ printf_uchar: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// ultoa_append(byte* zp($13) buffer, dword zp(6) value, dword zp($26) sub)
+// __zp(8) unsigned long ultoa_append(__zp($15) char *buffer, __zp(8) unsigned long value, __zp($e) unsigned long sub)
 ultoa_append: {
-    .label buffer = $13
-    .label value = 6
-    .label sub = $26
-    .label return = 6
+    .label buffer = $15
+    .label value = 8
+    .label sub = $e
+    .label return = 8
     ldx #0
   __b1:
     // while (value >= sub)
@@ -1156,71 +1367,9 @@ ultoa_append: {
     sta.z value+3
     jmp __b1
 }
-// Scroll the entire screen if the cursor is beyond the last line
-cscroll: {
-    // if(conio_cursor_y==CONIO_HEIGHT)
-    lda #$19
-    cmp.z conio_cursor_y
-    bne __breturn
-    // memcpy(CONIO_SCREEN_TEXT, CONIO_SCREEN_TEXT+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
-    lda #<DEFAULT_SCREEN
-    sta.z memcpy.destination
-    lda #>DEFAULT_SCREEN
-    sta.z memcpy.destination+1
-    lda #<DEFAULT_SCREEN+$28
-    sta.z memcpy.source
-    lda #>DEFAULT_SCREEN+$28
-    sta.z memcpy.source+1
-    jsr memcpy
-    // memcpy(CONIO_SCREEN_COLORS, CONIO_SCREEN_COLORS+CONIO_WIDTH, CONIO_BYTES-CONIO_WIDTH)
-    lda #<COLORRAM
-    sta.z memcpy.destination
-    lda #>COLORRAM
-    sta.z memcpy.destination+1
-    lda #<COLORRAM+$28
-    sta.z memcpy.source
-    lda #>COLORRAM+$28
-    sta.z memcpy.source+1
-    jsr memcpy
-    // memset(CONIO_SCREEN_TEXT+CONIO_BYTES-CONIO_WIDTH, ' ', CONIO_WIDTH)
-    ldx #' '
-    lda #<DEFAULT_SCREEN+$19*$28-$28
-    sta.z memset.str
-    lda #>DEFAULT_SCREEN+$19*$28-$28
-    sta.z memset.str+1
-    jsr memset
-    // memset(CONIO_SCREEN_COLORS+CONIO_BYTES-CONIO_WIDTH, conio_textcolor, CONIO_WIDTH)
-    ldx #LIGHT_BLUE
-    lda #<COLORRAM+$19*$28-$28
-    sta.z memset.str
-    lda #>COLORRAM+$19*$28-$28
-    sta.z memset.str+1
-    jsr memset
-    // conio_line_text -= CONIO_WIDTH
-    sec
-    lda.z conio_line_text
-    sbc #$28
-    sta.z conio_line_text
-    lda.z conio_line_text+1
-    sbc #0
-    sta.z conio_line_text+1
-    // conio_line_color -= CONIO_WIDTH
-    sec
-    lda.z conio_line_color
-    sbc #$28
-    sta.z conio_line_color
-    lda.z conio_line_color+1
-    sbc #0
-    sta.z conio_line_color+1
-    // conio_cursor_y--;
-    dec.z conio_cursor_y
-  __breturn:
-    // }
-    rts
-}
 // Convert lowercase alphabet to uppercase
 // Returns uppercase equivalent to c, if such value exists, else c remains unchanged
-// toupper(byte register(A) ch)
+// __register(A) char toupper(__register(A) char ch)
 toupper: {
     // if(ch>='a' && ch<='z')
     cmp #'a'
@@ -1242,12 +1391,12 @@ toupper: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// uctoa(byte register(X) value, byte* zp($13) buffer)
+// void uctoa(__register(X) char value, __zp($c) char *buffer, char radix)
 uctoa: {
-    .label digit_value = $2a
-    .label buffer = $13
-    .label digit = $11
-    .label started = $12
+    .label digit_value = 2
+    .label buffer = $c
+    .label digit = $12
+    .label started = $14
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z buffer
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -1303,85 +1452,6 @@ uctoa: {
     sta.z started
     jmp __b4
 }
-// Copy block of memory (forwards)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp($24) destination, void* zp($15) source)
-memcpy: {
-    .label src_end = $2b
-    .label dst = $24
-    .label src = $15
-    .label source = $15
-    .label destination = $24
-    // char* src_end = (char*)source+num
-    clc
-    lda.z source
-    adc #<$19*$28-$28
-    sta.z src_end
-    lda.z source+1
-    adc #>$19*$28-$28
-    sta.z src_end+1
-  __b1:
-    // while(src!=src_end)
-    lda.z src+1
-    cmp.z src_end+1
-    bne __b2
-    lda.z src
-    cmp.z src_end
-    bne __b2
-    // }
-    rts
-  __b2:
-    // *dst++ = *src++
-    ldy #0
-    lda (src),y
-    sta (dst),y
-    // *dst++ = *src++;
-    inc.z dst
-    bne !+
-    inc.z dst+1
-  !:
-    inc.z src
-    bne !+
-    inc.z src+1
-  !:
-    jmp __b1
-}
-// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp($15) str, byte register(X) c)
-memset: {
-    .label end = $2b
-    .label dst = $15
-    .label str = $15
-    // char* end = (char*)str + num
-    lda #$28
-    clc
-    adc.z str
-    sta.z end
-    lda #0
-    adc.z str+1
-    sta.z end+1
-  __b2:
-    // for(char* dst = str; dst!=end; dst++)
-    lda.z dst+1
-    cmp.z end+1
-    bne __b3
-    lda.z dst
-    cmp.z end
-    bne __b3
-    // }
-    rts
-  __b3:
-    // *dst = c
-    txa
-    ldy #0
-    sta (dst),y
-    // for(char* dst = str; dst!=end; dst++)
-    inc.z dst
-    bne !+
-    inc.z dst+1
-  !:
-    jmp __b2
-}
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
 // Each time the digit is increased sub is subtracted from value.
@@ -1390,10 +1460,10 @@ memset: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// uctoa_append(byte* zp($13) buffer, byte register(X) value, byte zp($2a) sub)
+// __register(X) char uctoa_append(__zp($c) char *buffer, __register(X) char value, __zp(2) char sub)
 uctoa_append: {
-    .label buffer = $13
-    .label sub = $2a
+    .label buffer = $c
+    .label sub = 2
     ldy #0
   __b1:
     // while (value >= sub)

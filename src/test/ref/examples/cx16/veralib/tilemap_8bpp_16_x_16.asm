@@ -9,7 +9,7 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // The colors of the CX16
+  /// The colors of the CX16
   .const BLACK = 0
   .const WHITE = 1
   .const BLUE = 6
@@ -25,7 +25,7 @@
   .const VERA_LAYER_HEIGHT_128 = $80
   .const VERA_LAYER_HEIGHT_256 = $c0
   .const VERA_LAYER_HEIGHT_MASK = $c0
-  // Bit 0-1: Color Depth (0: 1 bpp, 1: 2 bpp, 2: 4 bpp, 3: 8 bpp)
+  /// Bit 0-1: Color Depth (0: 1 bpp, 1: 2 bpp, 2: 4 bpp, 3: 8 bpp)
   .const VERA_LAYER_COLOR_DEPTH_1BPP = 0
   .const VERA_LAYER_COLOR_DEPTH_2BPP = 1
   .const VERA_LAYER_COLOR_DEPTH_4BPP = 2
@@ -35,64 +35,64 @@
   .const VERA_TILEBASE_HEIGHT_16 = 2
   .const VERA_LAYER_TILEBASE_MASK = $fc
   .const SIZEOF_POINTER = 2
-  // $9F20 VRAM Address (7:0)
+  .const STACK_BASE = $103
+  /// $9F20 VRAM Address (7:0)
   .label VERA_ADDRX_L = $9f20
-  // $9F21 VRAM Address (15:8)
+  /// $9F21 VRAM Address (15:8)
   .label VERA_ADDRX_M = $9f21
-  // $9F22 VRAM Address (7:0)
-  // Bit 4-7: Address Increment  The following is the amount incremented per value value:increment
-  //                             0:0, 1:1, 2:2, 3:4, 4:8, 5:16, 6:32, 7:64, 8:128, 9:256, 10:512, 11:40, 12:80, 13:160, 14:320, 15:640
-  // Bit 3: DECR Setting the DECR bit, will decrement instead of increment by the value set by the 'Address Increment' field.
-  // Bit 0: VRAM Address (16)
+  /// $9F22 VRAM Address (7:0)
+  /// Bit 4-7: Address Increment  The following is the amount incremented per value value:increment
+  ///                             0:0, 1:1, 2:2, 3:4, 4:8, 5:16, 6:32, 7:64, 8:128, 9:256, 10:512, 11:40, 12:80, 13:160, 14:320, 15:640
+  /// Bit 3: DECR Setting the DECR bit, will decrement instead of increment by the value set by the 'Address Increment' field.
+  /// Bit 0: VRAM Address (16)
   .label VERA_ADDRX_H = $9f22
-  // $9F23	DATA0	VRAM Data port 0
+  /// $9F23	DATA0	VRAM Data port 0
   .label VERA_DATA0 = $9f23
-  // $9F24	DATA1	VRAM Data port 1
+  /// $9F24	DATA1	VRAM Data port 1
   .label VERA_DATA1 = $9f24
-  // $9F25	CTRL Control
-  // Bit 7: Reset
-  // Bit 1: DCSEL
-  // Bit 2: ADDRSEL
+  /// $9F25	CTRL Control
+  /// Bit 7: Reset
+  /// Bit 1: DCSEL
+  /// Bit 2: ADDRSEL
   .label VERA_CTRL = $9f25
-  // $9F29	DC_VIDEO (DCSEL=0)
-  // Bit 7: Current Field     Read-only bit which reflects the active interlaced field in composite and RGB modes. (0: even, 1: odd)
-  // Bit 6: Sprites Enable	Enable output from the Sprites renderer
-  // Bit 5: Layer1 Enable	    Enable output from the Layer1 renderer
-  // Bit 4: Layer0 Enable	    Enable output from the Layer0 renderer
-  // Bit 2: Chroma Disable    Setting 'Chroma Disable' disables output of chroma in NTSC composite mode and will give a better picture on a monochrome display. (Setting this bit will also disable the chroma output on the S-video output.)
-  // Bit 0-1: Output Mode     0: Video disabled, 1: VGA output, 2: NTSC composite, 3: RGB interlaced, composite sync (via VGA connector)
+  /// $9F29	DC_VIDEO (DCSEL=0)
+  /// Bit 7: Current Field     Read-only bit which reflects the active interlaced field in composite and RGB modes. (0: even, 1: odd)
+  /// Bit 6: Sprites Enable	Enable output from the Sprites renderer
+  /// Bit 5: Layer1 Enable	    Enable output from the Layer1 renderer
+  /// Bit 4: Layer0 Enable	    Enable output from the Layer0 renderer
+  /// Bit 2: Chroma Disable    Setting 'Chroma Disable' disables output of chroma in NTSC composite mode and will give a better picture on a monochrome display. (Setting this bit will also disable the chroma output on the S-video output.)
+  /// Bit 0-1: Output Mode     0: Video disabled, 1: VGA output, 2: NTSC composite, 3: RGB interlaced, composite sync (via VGA connector)
   .label VERA_DC_VIDEO = $9f29
-  // $9F2A	DC_HSCALE (DCSEL=0)	Active Display H-Scale
+  /// $9F2A	DC_HSCALE (DCSEL=0)	Active Display H-Scale
   .label VERA_DC_HSCALE = $9f2a
-  // $9F2B	DC_VSCALE (DCSEL=0)	Active Display V-Scale
+  /// $9F2B	DC_VSCALE (DCSEL=0)	Active Display V-Scale
   .label VERA_DC_VSCALE = $9f2b
-  // $9F2D	L0_CONFIG   Layer 0 Configuration
+  /// $9F2D	L0_CONFIG   Layer 0 Configuration
   .label VERA_L0_CONFIG = $9f2d
-  // $9F2E	L0_MAPBASE	    Layer 0 Map Base Address (16:9)
+  /// $9F2E	L0_MAPBASE	    Layer 0 Map Base Address (16:9)
   .label VERA_L0_MAPBASE = $9f2e
-  // Bit 0:	Tile Width (0:8 pixels, 1:16 pixels)
+  /// Bit 0:	Tile Width (0:8 pixels, 1:16 pixels)
   .label VERA_L0_TILEBASE = $9f2f
-  // $9F34	L1_CONFIG   Layer 1 Configuration
+  /// $9F34	L1_CONFIG   Layer 1 Configuration
   .label VERA_L1_CONFIG = $9f34
-  // $9F35	L1_MAPBASE	    Layer 1 Map Base Address (16:9)
+  /// $9F35	L1_MAPBASE	    Layer 1 Map Base Address (16:9)
   .label VERA_L1_MAPBASE = $9f35
-  // $9F36	L1_TILEBASE	    Layer 1 Tile Base
-  // Bit 2-7: Tile Base Address (16:11)
-  // Bit 1:   Tile Height (0:8 pixels, 1:16 pixels)
-  // Bit 0:	Tile Width (0:8 pixels, 1:16 pixels)
+  /// $9F36	L1_TILEBASE	    Layer 1 Tile Base
+  /// Bit 2-7: Tile Base Address (16:11)
+  /// Bit 1:   Tile Height (0:8 pixels, 1:16 pixels)
+  /// Bit 0:	Tile Width (0:8 pixels, 1:16 pixels)
   .label VERA_L1_TILEBASE = $9f36
   // Variable holding the screen width;
-  .label conio_screen_width = $1d
+  .label conio_screen_width = $f
   // Variable holding the screen height;
-  .label conio_screen_height = $1e
+  .label conio_screen_height = $21
   // Variable holding the screen layer on the VERA card with which conio interacts;
-  .label conio_screen_layer = $1f
+  .label conio_screen_layer = $1d
   // Variables holding the current map width and map height of the layer.
-  .label conio_width = $20
-  .label conio_height = $22
-  .label conio_rowshift = $24
-  .label conio_rowskip = $25
-  .label CONIO_SCREEN_BANK = $27
+  .label conio_width = $46
+  .label conio_height = $26
+  .label conio_rowshift = $18
+  .label conio_rowskip = $19
   // The screen width
   // The screen height
   // The text screen base address, which is a 16:0 bit value in VERA VRAM.
@@ -107,7 +107,23 @@
   // based on the values of VERA_L0_MAPBASE or VERA_L1_MAPBASE, mapping the base address of the selected layer.
   // The function setscreenlayermapbase(layer,mapbase) allows to configure bit 16:9 of the
   // mapbase address of the time map in VRAM of the selected layer VERA_L0_MAPBASE or VERA_L1_MAPBASE.
-  .label CONIO_SCREEN_TEXT = $28
+  .label CONIO_SCREEN_TEXT = $12
+  .label CONIO_SCREEN_BANK = $39
+  // The screen width
+  // The screen height
+  // The text screen base address, which is a 16:0 bit value in VERA VRAM.
+  // That is 128KB addressable space, thus 17 bits in total.
+  // CONIO_SCREEN_TEXT contains bits 15:0 of the address.
+  // CONIO_SCREEN_BANK contains bit 16, the the 64K memory bank in VERA VRAM (the upper 17th bit).
+  // !!! note that these values are not const for the cx16!
+  // This conio implements the two layers of VERA, which can be layer 0 or layer 1.
+  // Configuring conio to output to a different layer, will change these fields to the address base
+  // configured using VERA_L0_MAPBASE = 0x9f2e or VERA_L1_MAPBASE = 0x9f35.
+  // Using the function setscreenlayer(layer) will re-calculate using CONIO_SCREEN_TEXT and CONIO_SCREEN_BASE
+  // based on the values of VERA_L0_MAPBASE or VERA_L1_MAPBASE, mapping the base address of the selected layer.
+  // The function setscreenlayermapbase(layer,mapbase) allows to configure bit 16:9 of the
+  // mapbase address of the time map in VRAM of the selected layer VERA_L0_MAPBASE or VERA_L1_MAPBASE.
+  .label CONIO_SCREEN_TEXT_1 = $56
 .segment Code
 __start: {
     // __ma unsigned byte conio_screen_width = 0
@@ -139,9 +155,9 @@ __start: {
 conio_x16_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    .label line = 2
+    .label line = $52
     // char line = *BASIC_CURSOR_LINE
-    lda BASIC_CURSOR_LINE
+    lda.z BASIC_CURSOR_LINE
     sta.z line
     // vera_layer_mode_text(1,(dword)0x00000,(dword)0x0F800,128,64,8,8,16)
     jsr vera_layer_mode_text
@@ -150,11 +166,11 @@ conio_x16_init: {
     // screenlayer(1)
     jsr screenlayer
     // vera_layer_set_textcolor(1, WHITE)
-    ldx #1
+    ldy #1
     jsr vera_layer_set_textcolor
     // vera_layer_set_backcolor(1, BLUE)
     lda #BLUE
-    ldx #1
+    ldy #1
     jsr vera_layer_set_backcolor
     // vera_layer_set_mapbase(0,0x20)
     ldx #$20
@@ -179,16 +195,123 @@ conio_x16_init: {
     // }
     rts
 }
-main: {
-    .label tilebase = 3
-    .label t = 5
-    .label tile = 8
+// Output one character at the current cursor position
+// Moves the cursor forward. Scrolls the entire screen if needed
+// void cputc(__zp($a) char c)
+cputc: {
+    .const OFFSET_STACK_C = 0
+    .label __16 = 6
     .label c = $a
+    .label conio_addr = 8
+    tsx
+    lda STACK_BASE+OFFSET_STACK_C,x
+    sta.z c
+    // char color = vera_layer_get_color( conio_screen_layer)
+    ldx.z conio_screen_layer
+    jsr vera_layer_get_color
+    // char color = vera_layer_get_color( conio_screen_layer)
+    tax
+    // char* conio_addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
+    lda.z conio_screen_layer
+    asl
+    tay
+    clc
+    lda.z CONIO_SCREEN_TEXT
+    adc conio_line_text,y
+    sta.z conio_addr
+    lda.z CONIO_SCREEN_TEXT+1
+    adc conio_line_text+1,y
+    sta.z conio_addr+1
+    // conio_cursor_x[conio_screen_layer] << 1
+    ldy.z conio_screen_layer
+    lda conio_cursor_x,y
+    asl
+    // conio_addr += conio_cursor_x[conio_screen_layer] << 1
+    clc
+    adc.z conio_addr
+    sta.z conio_addr
+    bcc !+
+    inc.z conio_addr+1
+  !:
+    // if(c=='\n')
+    lda #'\n'
+    cmp.z c
+    beq __b1
+    // *VERA_CTRL &= ~VERA_ADDRSEL
+    // Select DATA0
+    lda #VERA_ADDRSEL^$ff
+    and VERA_CTRL
+    sta VERA_CTRL
+    // BYTE0(conio_addr)
+    lda.z conio_addr
+    // *VERA_ADDRX_L = BYTE0(conio_addr)
+    // Set address
+    sta VERA_ADDRX_L
+    // BYTE1(conio_addr)
+    lda.z conio_addr+1
+    // *VERA_ADDRX_M = BYTE1(conio_addr)
+    sta VERA_ADDRX_M
+    // CONIO_SCREEN_BANK | VERA_INC_1
+    lda #VERA_INC_1
+    ora.z CONIO_SCREEN_BANK
+    // *VERA_ADDRX_H = CONIO_SCREEN_BANK | VERA_INC_1
+    sta VERA_ADDRX_H
+    // *VERA_DATA0 = c
+    lda.z c
+    sta VERA_DATA0
+    // *VERA_DATA0 = color
+    stx VERA_DATA0
+    // conio_cursor_x[conio_screen_layer]++;
+    ldx.z conio_screen_layer
+    inc conio_cursor_x,x
+    // byte scroll_enable = conio_scroll_enable[conio_screen_layer]
+    ldy.z conio_screen_layer
+    lda conio_scroll_enable,y
+    // if(scroll_enable)
+    cmp #0
+    bne __b5
+    // (unsigned int)conio_cursor_x[conio_screen_layer] == conio_width
+    lda conio_cursor_x,y
+    sta.z __16
+    lda #0
+    sta.z __16+1
+    // if((unsigned int)conio_cursor_x[conio_screen_layer] == conio_width)
+    cmp.z conio_width+1
+    bne __breturn
+    lda.z __16
+    cmp.z conio_width
+    bne __breturn
+    // cputln()
+    jsr cputln
+  __breturn:
+    // }
+    rts
+  __b5:
+    // if(conio_cursor_x[conio_screen_layer] == CONIO_WIDTH)
+    lda.z conio_screen_width
+    ldy.z conio_screen_layer
+    cmp conio_cursor_x,y
+    bne __breturn
+    // cputln()
+    jsr cputln
+    rts
+  __b1:
+    // cputln()
+    jsr cputln
+    rts
+}
+main: {
+    .label tilebase = $48
+    .label t = $3f
+    .label tile = $24
+    .label c = $37
     // Draw 4 squares with each tile, starting from row 4, width 1, height 1, separated by 2 characters.
-    .label row = 6
-    .label r = 7
-    .label column1 = $c
-    .label r1 = $b
+    .label row = $40
+    .label r = $42
+    .label column1 = $29
+    // Draw 4 squares with each tile, starting from row 4, width 1, height 1, separated by 2 characters.
+    .label row_1 = $41
+    .label r1 = $43
     // memcpy_in_vram(1, (char*)0xF000, VERA_INC_1, 0, (char*)0xF800, VERA_INC_1, 256*8)
   // Before we can load the tiles into memory we need to re-arrange a few things!
   // The amount of tiles is 256, the color depth is 256, so each tile is 256 bytes!
@@ -223,21 +346,21 @@ main: {
     sta.z vera_layer_mode_tile.tileheight
     sta.z vera_layer_mode_tile.tilewidth
     lda #<$1f000
-    sta.z vera_layer_mode_tile.tilebase_address
+    sta.z vera_layer_mode_tile.tilebase_address_1
     lda #>$1f000
-    sta.z vera_layer_mode_tile.tilebase_address+1
+    sta.z vera_layer_mode_tile.tilebase_address_1+1
     lda #<$1f000>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+2
+    sta.z vera_layer_mode_tile.tilebase_address_1+2
     lda #>$1f000>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+3
+    sta.z vera_layer_mode_tile.tilebase_address_1+3
     lda #<$10000
-    sta.z vera_layer_mode_tile.mapbase_address
+    sta.z vera_layer_mode_tile.mapbase_address_1
     lda #>$10000
-    sta.z vera_layer_mode_tile.mapbase_address+1
+    sta.z vera_layer_mode_tile.mapbase_address_1+1
     lda #<$10000>>$10
-    sta.z vera_layer_mode_tile.mapbase_address+2
+    sta.z vera_layer_mode_tile.mapbase_address_1+2
     lda #>$10000>>$10
-    sta.z vera_layer_mode_tile.mapbase_address+3
+    sta.z vera_layer_mode_tile.mapbase_address_1+3
     lda #<$40
     sta.z vera_layer_mode_tile.mapheight
     lda #>$40
@@ -253,10 +376,10 @@ main: {
     // screenlayer(1)
     jsr screenlayer
     // vera_layer_set_textcolor(conio_screen_layer, color)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     jsr vera_layer_set_textcolor
     // vera_layer_set_backcolor(conio_screen_layer, color)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     lda #BLACK
     jsr vera_layer_set_backcolor
     // clrscr()
@@ -269,18 +392,18 @@ main: {
     sta.z vera_layer_mode_tile.tileheight
     sta.z vera_layer_mode_tile.tilewidth
     lda #0
-    sta.z vera_layer_mode_tile.tilebase_address
-    sta.z vera_layer_mode_tile.tilebase_address+1
-    sta.z vera_layer_mode_tile.tilebase_address+2
-    sta.z vera_layer_mode_tile.tilebase_address+3
+    sta.z vera_layer_mode_tile.tilebase_address_1
+    sta.z vera_layer_mode_tile.tilebase_address_1+1
+    sta.z vera_layer_mode_tile.tilebase_address_1+2
+    sta.z vera_layer_mode_tile.tilebase_address_1+3
     lda #<$14000
-    sta.z vera_layer_mode_tile.mapbase_address
+    sta.z vera_layer_mode_tile.mapbase_address_1
     lda #>$14000
-    sta.z vera_layer_mode_tile.mapbase_address+1
+    sta.z vera_layer_mode_tile.mapbase_address_1+1
     lda #<$14000>>$10
-    sta.z vera_layer_mode_tile.mapbase_address+2
+    sta.z vera_layer_mode_tile.mapbase_address_1+2
     lda #>$14000>>$10
-    sta.z vera_layer_mode_tile.mapbase_address+3
+    sta.z vera_layer_mode_tile.mapbase_address_1+3
     lda #<$40
     sta.z vera_layer_mode_tile.mapheight
     lda #>$40
@@ -322,8 +445,8 @@ main: {
     sta.z memcpy_to_vram.vdest+1
     jsr memcpy_to_vram
     // tilebase+=256
-    clc
     lda.z tilebase
+    clc
     adc #<$100
     sta.z tilebase
     lda.z tilebase+1
@@ -359,6 +482,8 @@ main: {
   __b6:
     // vera_tile_area(0, tile, column, row, 1, 1, 0, 0, 0)
     stx.z vera_tile_area.x
+    lda.z row
+    sta.z vera_tile_area.y
     lda #1
     sta.z vera_tile_area.w
     sta.z vera_tile_area.h
@@ -397,52 +522,52 @@ main: {
     jsr gotoxy
     // printf("vera in tile mode 8 x 8, color depth 8 bits per pixel.\n")
     lda #<s
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("in this mode, tiles are 8 pixels wide and 8 pixels tall.\n")
     lda #<s1
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s1
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("each tile can have a variation of 256 colors.\n")
     lda #<s2
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s2
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("the vera palette of 256 colors, can be used by setting the palette\n")
     lda #<s3
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s3
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("offset for each tile.\n")
     lda #<s4
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s4
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("here each column is displaying the same tile, but with different offsets!\n")
     lda #<s5
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s5
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("each offset aligns to multiples of 16 colors in the palette!.\n")
     lda #<s6
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s6
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("however, the first color will always be transparent (black).\n")
     lda #<s7
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s7
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // *VERA_DC_VIDEO |= vera_layer_enable[layer]
     lda VERA_DC_VIDEO
     ora vera_layer_enable
@@ -466,7 +591,7 @@ main: {
     jsr vera_tile_area
     lda #0
     sta.z r1
-    sta.z row
+    sta.z row_1
     sta.z tile
     sta.z tile+1
   __b11:
@@ -475,6 +600,8 @@ main: {
     sta.z column1
   __b12:
     // vera_tile_area(0, tile, column, row, 2, 2, 0, 0, 0)
+    lda.z row_1
+    sta.z vera_tile_area.y
     lda #2
     sta.z vera_tile_area.w
     sta.z vera_tile_area.h
@@ -500,10 +627,10 @@ main: {
     cpx #$14
     bne __b12
     // row += 2
-    lda.z row
+    lda.z row_1
     clc
     adc #2
-    sta.z row
+    sta.z row_1
     // for(byte r:0..11)
     inc.z r1
     lda #$c
@@ -555,18 +682,18 @@ main: {
     sta.z vera_layer_mode_tile.tileheight
     sta.z vera_layer_mode_tile.tilewidth
     lda #<$f800
-    sta.z vera_layer_mode_tile.tilebase_address
+    sta.z vera_layer_mode_tile.tilebase_address_1
     lda #>$f800
-    sta.z vera_layer_mode_tile.tilebase_address+1
+    sta.z vera_layer_mode_tile.tilebase_address_1+1
     lda #<$f800>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+2
+    sta.z vera_layer_mode_tile.tilebase_address_1+2
     lda #>$f800>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+3
+    sta.z vera_layer_mode_tile.tilebase_address_1+3
     lda #0
-    sta.z vera_layer_mode_tile.mapbase_address
-    sta.z vera_layer_mode_tile.mapbase_address+1
-    sta.z vera_layer_mode_tile.mapbase_address+2
-    sta.z vera_layer_mode_tile.mapbase_address+3
+    sta.z vera_layer_mode_tile.mapbase_address_1
+    sta.z vera_layer_mode_tile.mapbase_address_1+1
+    sta.z vera_layer_mode_tile.mapbase_address_1+2
+    sta.z vera_layer_mode_tile.mapbase_address_1+3
     lda #<$80
     sta.z vera_layer_mode_tile.mapheight
     lda #>$80
@@ -584,18 +711,18 @@ main: {
     sta.z vera_layer_mode_tile.tileheight
     sta.z vera_layer_mode_tile.tilewidth
     lda #<$f800
-    sta.z vera_layer_mode_tile.tilebase_address
+    sta.z vera_layer_mode_tile.tilebase_address_1
     lda #>$f800
-    sta.z vera_layer_mode_tile.tilebase_address+1
+    sta.z vera_layer_mode_tile.tilebase_address_1+1
     lda #<$f800>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+2
+    sta.z vera_layer_mode_tile.tilebase_address_1+2
     lda #>$f800>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+3
+    sta.z vera_layer_mode_tile.tilebase_address_1+3
     lda #0
-    sta.z vera_layer_mode_tile.mapbase_address
-    sta.z vera_layer_mode_tile.mapbase_address+1
-    sta.z vera_layer_mode_tile.mapbase_address+2
-    sta.z vera_layer_mode_tile.mapbase_address+3
+    sta.z vera_layer_mode_tile.mapbase_address_1
+    sta.z vera_layer_mode_tile.mapbase_address_1+1
+    sta.z vera_layer_mode_tile.mapbase_address_1+2
+    sta.z vera_layer_mode_tile.mapbase_address_1+3
     lda #<$80
     sta.z vera_layer_mode_tile.mapheight
     lda #>$80
@@ -611,10 +738,10 @@ main: {
     // screenlayer(1)
     jsr screenlayer
     // vera_layer_set_textcolor(conio_screen_layer, color)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     jsr vera_layer_set_textcolor
     // vera_layer_set_backcolor(conio_screen_layer, color)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     lda #BLUE
     jsr vera_layer_set_backcolor
     // clrscr()
@@ -658,6 +785,7 @@ main: {
 // - tilewidth: The width of a tile, which can be 8 or 16 pixels.
 // - tileheight: The height of a tile, which can be 8 or 16 pixels.
 // - color_mode: The color mode, which can be 16 or 256.
+// void vera_layer_mode_text(char layer, unsigned long mapbase_address, unsigned long tilebase_address, unsigned int mapwidth, unsigned int mapheight, char tilewidth, char tileheight, unsigned int color_mode)
 vera_layer_mode_text: {
     .const mapbase_address = 0
     .const tilebase_address = $f800
@@ -672,21 +800,21 @@ vera_layer_mode_text: {
     lda #tilewidth
     sta.z vera_layer_mode_tile.tilewidth
     lda #<tilebase_address
-    sta.z vera_layer_mode_tile.tilebase_address
+    sta.z vera_layer_mode_tile.tilebase_address_1
     lda #>tilebase_address
-    sta.z vera_layer_mode_tile.tilebase_address+1
+    sta.z vera_layer_mode_tile.tilebase_address_1+1
     lda #<tilebase_address>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+2
+    sta.z vera_layer_mode_tile.tilebase_address_1+2
     lda #>tilebase_address>>$10
-    sta.z vera_layer_mode_tile.tilebase_address+3
+    sta.z vera_layer_mode_tile.tilebase_address_1+3
     lda #<mapbase_address
-    sta.z vera_layer_mode_tile.mapbase_address
+    sta.z vera_layer_mode_tile.mapbase_address_1
     lda #>mapbase_address
-    sta.z vera_layer_mode_tile.mapbase_address+1
+    sta.z vera_layer_mode_tile.mapbase_address_1+1
     lda #<mapbase_address>>$10
-    sta.z vera_layer_mode_tile.mapbase_address+2
+    sta.z vera_layer_mode_tile.mapbase_address_1+2
     lda #>mapbase_address>>$10
-    sta.z vera_layer_mode_tile.mapbase_address+3
+    sta.z vera_layer_mode_tile.mapbase_address_1+3
     lda #<mapheight
     sta.z vera_layer_mode_tile.mapheight
     lda #>mapheight
@@ -705,10 +833,16 @@ vera_layer_mode_text: {
     rts
 }
 // Return the current screen size.
+// void screensize(char *x, char *y)
 screensize: {
     .label x = conio_screen_width
     .label y = conio_screen_height
     // char hscale = (*VERA_DC_HSCALE) >> 7
+    // VERA returns in VERA_DC_HSCALE the value of 128 when 80 columns is used in text mode,
+    // and the value of 64 when 40 columns is used in text mode.
+    // Basically, 40 columns mode in the VERA is a double scan mode.
+    // Same for the VERA_DC_VSCALE mode, but then the subdivision is 60 or 30 rows.
+    // I still need to test the other modes, but this will suffice for now for the pure text modes.
     lda VERA_DC_HSCALE
     rol
     rol
@@ -747,28 +881,28 @@ screensize: {
 }
 // Set the layer with which the conio will interact.
 // - layer: value of 0 or 1.
+// void screenlayer(char layer)
 screenlayer: {
-    .label __2 = $34
-    .label __4 = $2c
-    .label __5 = $31
-    .label vera_layer_get_width1_config = $2a
-    .label vera_layer_get_width1_return = $34
-    .label vera_layer_get_height1_config = $2e
-    .label vera_layer_get_height1_return = $31
+    .label __2 = $10
+    .label __4 = $35
+    .label __5 = $3a
+    .label vera_layer_get_width1_config = $22
+    .label vera_layer_get_width1_return = $10
+    .label vera_layer_get_height1_config = $2b
+    .label vera_layer_get_height1_return = $3a
     // conio_screen_layer = layer
     lda #1
     sta.z conio_screen_layer
     // vera_layer_get_mapbase_bank(conio_screen_layer)
-    tax
+    tay
     jsr vera_layer_get_mapbase_bank
-    sta.z CONIO_SCREEN_BANK
     // vera_layer_get_mapbase_offset(conio_screen_layer)
     lda.z conio_screen_layer
     jsr vera_layer_get_mapbase_offset
     lda.z vera_layer_get_mapbase_offset.return
-    sta.z CONIO_SCREEN_TEXT
+    sta.z CONIO_SCREEN_TEXT_1
     lda.z vera_layer_get_mapbase_offset.return+1
-    sta.z CONIO_SCREEN_TEXT+1
+    sta.z CONIO_SCREEN_TEXT_1+1
     // vera_layer_get_width(conio_screen_layer)
     lda.z conio_screen_layer
     // byte* config = vera_layer_config[layer]
@@ -802,7 +936,7 @@ screenlayer: {
     lda.z __2+1
     sta.z conio_width+1
     // vera_layer_get_rowshift(conio_screen_layer)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     jsr vera_layer_get_rowshift
     // conio_rowshift = vera_layer_get_rowshift(conio_screen_layer)
     sta.z conio_rowshift
@@ -854,11 +988,11 @@ screenlayer: {
 // - color: a 4 bit value ( decimal between 0 and 15) when the VERA works in 16x16 color text mode.
 //   An 8 bit value (decimal between 0 and 255) when the VERA works in 256 text mode.
 //   Note that on the VERA, the transparent color has value 0.
-// vera_layer_set_textcolor(byte register(X) layer)
+// char vera_layer_set_textcolor(__register(Y) char layer, char color)
 vera_layer_set_textcolor: {
     // vera_layer_textcolor[layer] = color
     lda #WHITE
-    sta vera_layer_textcolor,x
+    sta vera_layer_textcolor,y
     // }
     rts
 }
@@ -867,10 +1001,10 @@ vera_layer_set_textcolor: {
 // - color: a 4 bit value ( decimal between 0 and 15).
 //   This will only work when the VERA is in 16 color mode!
 //   Note that on the VERA, the transparent color has value 0.
-// vera_layer_set_backcolor(byte register(X) layer, byte register(A) color)
+// char vera_layer_set_backcolor(__register(Y) char layer, __register(A) char color)
 vera_layer_set_backcolor: {
     // vera_layer_backcolor[layer] = color
-    sta vera_layer_backcolor,x
+    sta vera_layer_backcolor,y
     // }
     rts
 }
@@ -879,9 +1013,9 @@ vera_layer_set_backcolor: {
 // - mapbase: Specifies the base address of the tile map.
 //   Note that the register only specifies bits 16:9 of the address,
 //   so the resulting address in the VERA VRAM is always aligned to a multiple of 512 bytes.
-// vera_layer_set_mapbase(byte register(A) layer, byte register(X) mapbase)
+// void vera_layer_set_mapbase(__register(A) char layer, __register(X) char mapbase)
 vera_layer_set_mapbase: {
-    .label addr = $34
+    .label addr = $22
     // byte* addr = vera_layer_mapbase[layer]
     asl
     tay
@@ -897,10 +1031,10 @@ vera_layer_set_mapbase: {
     rts
 }
 // Set the cursor to the specified position
-// gotoxy(byte register(X) y)
+// void gotoxy(char x, __register(X) char y)
 gotoxy: {
-    .label __6 = $2c
-    .label line_offset = $2c
+    .label __6 = $10
+    .label line_offset = $10
     // if(y>CONIO_HEIGHT)
     lda.z conio_screen_height
     stx.z $ff
@@ -917,12 +1051,11 @@ gotoxy: {
     // conio_cursor_y[conio_screen_layer] = y
     txa
     sta conio_cursor_y,y
-    // (unsigned int)y << conio_rowshift
+    // unsigned int line_offset = (unsigned int)y << conio_rowshift
     txa
     sta.z __6
     lda #0
     sta.z __6+1
-    // unsigned int line_offset = (unsigned int)y << conio_rowshift
     ldy.z conio_rowshift
     beq !e+
   !:
@@ -942,6 +1075,84 @@ gotoxy: {
     // }
     rts
 }
+// Get the text and back color for text output in 16 color mode.
+// - layer: Value of 0 or 1.
+// - return: an 8 bit value with bit 7:4 containing the back color and bit 3:0 containing the front color.
+//   This will only work when the VERA is in 16 color mode!
+//   Note that on the VERA, the transparent color has value 0.
+// __register(A) char vera_layer_get_color(__register(X) char layer)
+vera_layer_get_color: {
+    .label addr = 4
+    // byte* addr = vera_layer_config[layer]
+    txa
+    asl
+    tay
+    lda vera_layer_config,y
+    sta.z addr
+    lda vera_layer_config+1,y
+    sta.z addr+1
+    // *addr & VERA_LAYER_CONFIG_256C
+    lda #VERA_LAYER_CONFIG_256C
+    ldy #0
+    and (addr),y
+    // if( *addr & VERA_LAYER_CONFIG_256C )
+    cmp #0
+    bne __b1
+    // vera_layer_backcolor[layer] << 4
+    lda vera_layer_backcolor,x
+    asl
+    asl
+    asl
+    asl
+    // return ((vera_layer_backcolor[layer] << 4) | vera_layer_textcolor[layer]);
+    ora vera_layer_textcolor,x
+    // }
+    rts
+  __b1:
+    // return (vera_layer_textcolor[layer]);
+    lda vera_layer_textcolor,x
+    rts
+}
+// Print a newline
+cputln: {
+    .label temp = 4
+    // word temp = conio_line_text[conio_screen_layer]
+    lda.z conio_screen_layer
+    asl
+    // TODO: This needs to be optimized! other variations don't compile because of sections not available!
+    tay
+    lda conio_line_text,y
+    sta.z temp
+    lda conio_line_text+1,y
+    sta.z temp+1
+    // temp += conio_rowskip
+    clc
+    lda.z temp
+    adc.z conio_rowskip
+    sta.z temp
+    lda.z temp+1
+    adc.z conio_rowskip+1
+    sta.z temp+1
+    // conio_line_text[conio_screen_layer] = temp
+    lda.z conio_screen_layer
+    asl
+    tay
+    lda.z temp
+    sta conio_line_text,y
+    lda.z temp+1
+    sta conio_line_text+1,y
+    // conio_cursor_x[conio_screen_layer] = 0
+    lda #0
+    ldy.z conio_screen_layer
+    sta conio_cursor_x,y
+    // conio_cursor_y[conio_screen_layer]++;
+    ldx.z conio_screen_layer
+    inc conio_cursor_y,x
+    // cscroll()
+    jsr cscroll
+    // }
+    rts
+}
 // Copy block of memory (from VRAM to VRAM)
 // Copies the values from the location pointed by src to the location pointed by dest.
 // The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
@@ -952,26 +1163,26 @@ gotoxy: {
 // - dest: pointer to the location to copy to. Note that the address is a 16 bit value!
 // - dest_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
 // - num: The number of bytes to copy
-// memcpy_in_vram(byte zp($18) dest_bank, void* zp($47) dest, byte register(Y) src_bank, byte* zp($45) src, word zp($4d) num)
+// void memcpy_in_vram(__zp($a) char dest_bank, __zp(8) void *dest, char dest_increment, __register(Y) char src_bank, __zp(6) char *src, char src_increment, __zp(4) unsigned int num)
 memcpy_in_vram: {
-    .label i = $49
-    .label dest = $47
-    .label src = $45
-    .label num = $4d
-    .label dest_bank = $18
+    .label i = 2
+    .label dest = 8
+    .label src = 6
+    .label num = 4
+    .label dest_bank = $a
     // *VERA_CTRL &= ~VERA_ADDRSEL
     // Select DATA0
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // <src
+    // BYTE0(src)
     lda.z src
-    // *VERA_ADDRX_L = <src
+    // *VERA_ADDRX_L = BYTE0(src)
     // Set address
     sta VERA_ADDRX_L
-    // >src
+    // BYTE1(src)
     lda.z src+1
-    // *VERA_ADDRX_M = >src
+    // *VERA_ADDRX_M = BYTE1(src)
     sta VERA_ADDRX_M
     // src_increment | src_bank
     tya
@@ -983,14 +1194,14 @@ memcpy_in_vram: {
     lda #VERA_ADDRSEL
     ora VERA_CTRL
     sta VERA_CTRL
-    // <dest
+    // BYTE0(dest)
     lda.z dest
-    // *VERA_ADDRX_L = <dest
+    // *VERA_ADDRX_L = BYTE0(dest)
     // Set address
     sta VERA_ADDRX_L
-    // >dest
+    // BYTE1(dest)
     lda.z dest+1
-    // *VERA_ADDRX_M = >dest
+    // *VERA_ADDRX_M = BYTE1(dest)
     sta VERA_ADDRX_M
     // dest_increment | dest_bank
     lda #VERA_INC_1
@@ -1041,23 +1252,21 @@ memcpy_in_vram: {
 // - tilewidth: The width of a tile, which can be 8 or 16 pixels.
 // - tileheight: The height of a tile, which can be 8 or 16 pixels.
 // - color_depth: The color depth in bits per pixel (BPP), which can be 1, 2, 4 or 8.
-// vera_layer_mode_tile(byte zp($d) layer, dword zp($e) mapbase_address, dword zp($12) tilebase_address, word zp($2c) mapwidth, word zp($2a) mapheight, byte zp($16) tilewidth, byte zp($17) tileheight, byte register(X) color_depth)
+// void vera_layer_mode_tile(__zp($3e) char layer, __zp($2d) unsigned long mapbase_address, __zp($31) unsigned long tilebase_address, __zp($10) unsigned int mapwidth, __zp($44) unsigned int mapheight, __zp($54) char tilewidth, __zp($55) char tileheight, __register(X) char color_depth)
 vera_layer_mode_tile: {
-    .label __1 = $2e
-    .label __2 = $31
-    .label __4 = $41
-    .label __7 = $34
-    .label __8 = $36
-    .label __10 = $38
-    .label __19 = $30
-    .label __20 = $33
-    .label mapbase_address = $e
-    .label tilebase_address = $12
-    .label layer = $d
-    .label mapwidth = $2c
-    .label mapheight = $2a
-    .label tileheight = $17
-    .label tilewidth = $16
+    .label __1 = $35
+    .label __6 = $2b
+    .label __17 = $3d
+    .label __18 = $3c
+    .label mapbase_address = $2d
+    .label tilebase_address = $31
+    .label layer = $3e
+    .label mapwidth = $10
+    .label mapheight = $44
+    .label mapbase_address_1 = $4a
+    .label tileheight = $55
+    .label tilebase_address_1 = $4e
+    .label tilewidth = $54
     // case 1:
     //             config |= VERA_LAYER_COLOR_DEPTH_1BPP;
     //             break;
@@ -1097,36 +1306,39 @@ vera_layer_mode_tile: {
     //             vera_layer_rowshift[layer] = 6;
     //             vera_layer_rowskip[layer] = 64;
     //             break;
-    lda #$20
-    cmp.z mapwidth
-    bne !+
     lda.z mapwidth+1
     bne !+
+    lda.z mapwidth
+    cmp #$20
+    bne !__b9+
     jmp __b9
+  !__b9:
   !:
     // case 64:
     //             config |= VERA_LAYER_WIDTH_64;
     //             vera_layer_rowshift[layer] = 7;
     //             vera_layer_rowskip[layer] = 128;
     //             break;
-    lda #$40
-    cmp.z mapwidth
-    bne !+
     lda.z mapwidth+1
     bne !+
+    lda.z mapwidth
+    cmp #$40
+    bne !__b10+
     jmp __b10
+  !__b10:
   !:
     // case 128:
     //             config |= VERA_LAYER_WIDTH_128;
     //             vera_layer_rowshift[layer] = 8;
     //             vera_layer_rowskip[layer] = 256;
     //             break;
-    lda #$80
-    cmp.z mapwidth
-    bne !+
     lda.z mapwidth+1
     bne !+
+    lda.z mapwidth
+    cmp #$80
+    bne !__b11+
     jmp __b11
+  !__b11:
   !:
     // case 256:
     //             config |= VERA_LAYER_WIDTH_256;
@@ -1159,32 +1371,33 @@ vera_layer_mode_tile: {
     // case 32:
     //             config |= VERA_LAYER_HEIGHT_32;
     //             break;
-    lda #$20
-    cmp.z mapheight
-    bne !+
     lda.z mapheight+1
     bne !+
-    jmp __b20
+    lda.z mapheight
+    cmp #$20
+    beq __b20
   !:
     // case 64:
     //             config |= VERA_LAYER_HEIGHT_64;
     //             break;
-    lda #$40
-    cmp.z mapheight
-    bne !+
     lda.z mapheight+1
     bne !+
+    lda.z mapheight
+    cmp #$40
+    bne !__b17+
     jmp __b17
+  !__b17:
   !:
     // case 128:
     //             config |= VERA_LAYER_HEIGHT_128;
     //             break;
-    lda #$80
-    cmp.z mapheight
-    bne !+
     lda.z mapheight+1
     bne !+
+    lda.z mapheight
+    cmp #$80
+    bne !__b18+
     jmp __b18
+  !__b18:
   !:
     // case 256:
     //             config |= VERA_LAYER_HEIGHT_256;
@@ -1203,101 +1416,98 @@ vera_layer_mode_tile: {
     // vera_layer_set_config(layer, config)
     lda.z layer
     jsr vera_layer_set_config
-    // <mapbase_address
-    lda.z mapbase_address
+    // WORD0(mapbase_address)
+    lda.z mapbase_address_1
     sta.z __1
-    lda.z mapbase_address+1
+    lda.z mapbase_address_1+1
     sta.z __1+1
-    // vera_mapbase_offset[layer] = <mapbase_address
+    // vera_mapbase_offset[layer] = WORD0(mapbase_address)
     lda.z layer
     asl
-    sta.z __19
+    sta.z __17
     // mapbase
     tay
     lda.z __1
     sta vera_mapbase_offset,y
     lda.z __1+1
     sta vera_mapbase_offset+1,y
-    // >mapbase_address
-    lda.z mapbase_address+2
-    sta.z __2
-    lda.z mapbase_address+3
-    sta.z __2+1
-    // vera_mapbase_bank[layer] = (byte)(>mapbase_address)
+    // BYTE2(mapbase_address)
+    lda.z mapbase_address_1+2
+    // vera_mapbase_bank[layer] = BYTE2(mapbase_address)
     ldy.z layer
-    lda.z __2
     sta vera_mapbase_bank,y
     // vera_mapbase_address[layer] = mapbase_address
     tya
     asl
     asl
-    sta.z __20
+    sta.z __18
     tay
-    lda.z mapbase_address
+    lda.z mapbase_address_1
     sta vera_mapbase_address,y
-    lda.z mapbase_address+1
+    lda.z mapbase_address_1+1
     sta vera_mapbase_address+1,y
-    lda.z mapbase_address+2
+    lda.z mapbase_address_1+2
     sta vera_mapbase_address+2,y
-    lda.z mapbase_address+3
+    lda.z mapbase_address_1+3
     sta vera_mapbase_address+3,y
     // mapbase_address = mapbase_address >> 1
-    lsr.z mapbase_address+3
-    ror.z mapbase_address+2
-    ror.z mapbase_address+1
-    ror.z mapbase_address
-    // <mapbase_address
-    lda.z mapbase_address
-    sta.z __4
-    lda.z mapbase_address+1
-    sta.z __4+1
-    // byte mapbase = >(<mapbase_address)
-    tax
+    lsr
+    sta.z mapbase_address+3
+    lda.z mapbase_address_1+2
+    ror
+    sta.z mapbase_address+2
+    lda.z mapbase_address_1+1
+    ror
+    sta.z mapbase_address+1
+    lda.z mapbase_address_1
+    ror
+    sta.z mapbase_address
+    // byte mapbase = BYTE1(mapbase_address)
+    ldx.z mapbase_address+1
     // vera_layer_set_mapbase(layer,mapbase)
     lda.z layer
     jsr vera_layer_set_mapbase
-    // <tilebase_address
-    lda.z tilebase_address
-    sta.z __7
-    lda.z tilebase_address+1
-    sta.z __7+1
-    // vera_tilebase_offset[layer] = <tilebase_address
+    // WORD0(tilebase_address)
+    lda.z tilebase_address_1
+    sta.z __6
+    lda.z tilebase_address_1+1
+    sta.z __6+1
+    // vera_tilebase_offset[layer] = WORD0(tilebase_address)
     // tilebase
-    ldy.z __19
-    lda.z __7
+    ldy.z __17
+    lda.z __6
     sta vera_tilebase_offset,y
-    lda.z __7+1
+    lda.z __6+1
     sta vera_tilebase_offset+1,y
-    // >tilebase_address
-    lda.z tilebase_address+2
-    sta.z __8
-    lda.z tilebase_address+3
-    sta.z __8+1
-    // vera_tilebase_bank[layer] = (byte)>tilebase_address
+    // BYTE2(tilebase_address)
+    lda.z tilebase_address_1+2
+    // vera_tilebase_bank[layer] = BYTE2(tilebase_address)
     ldy.z layer
-    lda.z __8
     sta vera_tilebase_bank,y
     // vera_tilebase_address[layer] = tilebase_address
-    ldy.z __20
-    lda.z tilebase_address
+    ldy.z __18
+    lda.z tilebase_address_1
     sta vera_tilebase_address,y
-    lda.z tilebase_address+1
+    lda.z tilebase_address_1+1
     sta vera_tilebase_address+1,y
-    lda.z tilebase_address+2
+    lda.z tilebase_address_1+2
     sta vera_tilebase_address+2,y
-    lda.z tilebase_address+3
+    lda.z tilebase_address_1+3
     sta vera_tilebase_address+3,y
     // tilebase_address = tilebase_address >> 1
-    lsr.z tilebase_address+3
-    ror.z tilebase_address+2
-    ror.z tilebase_address+1
-    ror.z tilebase_address
-    // <tilebase_address
-    lda.z tilebase_address
-    sta.z __10
+    lsr
+    sta.z tilebase_address+3
+    lda.z tilebase_address_1+2
+    ror
+    sta.z tilebase_address+2
+    lda.z tilebase_address_1+1
+    ror
+    sta.z tilebase_address+1
+    lda.z tilebase_address_1
+    ror
+    sta.z tilebase_address
+    // byte tilebase = BYTE1(tilebase_address)
     lda.z tilebase_address+1
-    sta.z __10+1
-    // byte tilebase = >(<tilebase_address)
     // tilebase &= VERA_LAYER_TILEBASE_MASK
     and #VERA_LAYER_TILEBASE_MASK
     tax
@@ -1405,16 +1615,17 @@ vera_layer_mode_tile: {
 }
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 clrscr: {
-    .label __1 = $3a
-    .label line_text = $45
-    .label color = $3a
+    .label __1 = $53
+    .label line_text = 6
+    .label color = $20
+    .label l = $a
     // char* line_text = CONIO_SCREEN_TEXT
-    lda.z CONIO_SCREEN_TEXT
+    lda.z CONIO_SCREEN_TEXT_1
     sta.z line_text
-    lda.z CONIO_SCREEN_TEXT+1
+    lda.z CONIO_SCREEN_TEXT_1+1
     sta.z line_text+1
     // vera_layer_get_backcolor(conio_screen_layer)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     jsr vera_layer_get_backcolor
     // vera_layer_get_backcolor(conio_screen_layer) << 4
     asl
@@ -1423,17 +1634,19 @@ clrscr: {
     asl
     sta.z __1
     // vera_layer_get_textcolor(conio_screen_layer)
-    ldx.z conio_screen_layer
+    ldy.z conio_screen_layer
     jsr vera_layer_get_textcolor
     // char color = ( vera_layer_get_backcolor(conio_screen_layer) << 4 ) | vera_layer_get_textcolor(conio_screen_layer)
-    ora.z color
+    ora.z __1
     sta.z color
-    ldx #0
+    lda #0
+    sta.z l
   __b1:
     // for( char l=0;l<conio_height; l++ )
     lda.z conio_height+1
     bne __b2
-    cpx.z conio_height
+    lda.z l
+    cmp.z conio_height
     bcc __b2
     // conio_cursor_x[conio_screen_layer] = 0
     lda #0
@@ -1456,18 +1669,18 @@ clrscr: {
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // <ch
+    // BYTE0(ch)
     lda.z line_text
-    // *VERA_ADDRX_L = <ch
+    // *VERA_ADDRX_L = BYTE0(ch)
     // Set address
     sta VERA_ADDRX_L
-    // >ch
+    // BYTE1(ch)
     lda.z line_text+1
-    // *VERA_ADDRX_M = >ch
+    // *VERA_ADDRX_M = BYTE1(ch)
     sta VERA_ADDRX_M
     // CONIO_SCREEN_BANK | VERA_INC_1
-    lda #VERA_INC_1
-    ora.z CONIO_SCREEN_BANK
+    txa
+    ora #VERA_INC_1
     // *VERA_ADDRX_H = CONIO_SCREEN_BANK | VERA_INC_1
     sta VERA_ADDRX_H
     ldy #0
@@ -1478,15 +1691,15 @@ clrscr: {
     cpy.z conio_width
     bcc __b5
     // line_text += conio_rowskip
-    lda.z line_text
     clc
+    lda.z line_text
     adc.z conio_rowskip
     sta.z line_text
     lda.z line_text+1
     adc.z conio_rowskip+1
     sta.z line_text+1
     // for( char l=0;l<conio_height; l++ )
-    inx
+    inc.z l
     jmp __b1
   __b5:
     // *VERA_DATA0 = ' '
@@ -1505,24 +1718,25 @@ clrscr: {
 // - vdest: The destination address in VRAM
 // - src: The source address in RAM
 // - num: The number of bytes to copy
-// memcpy_to_vram(void* zp($47) vdest)
+// void memcpy_to_vram(char vbank, __zp(8) void *vdest, void *src, unsigned int num)
 memcpy_to_vram: {
+    // Transfer the data
     .label end = main.tiles+$100
-    .label s = $4d
-    .label vdest = $47
+    .label s = 4
+    .label vdest = 8
     // *VERA_CTRL &= ~VERA_ADDRSEL
     // Select DATA0
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // <vdest
+    // BYTE0(vdest)
     lda.z vdest
-    // *VERA_ADDRX_L = <vdest
+    // *VERA_ADDRX_L = BYTE0(vdest)
     // Set address
     sta VERA_ADDRX_L
-    // >vdest
+    // BYTE1(vdest)
     lda.z vdest+1
-    // *VERA_ADDRX_M = >vdest
+    // *VERA_ADDRX_M = BYTE1(vdest)
     sta VERA_ADDRX_M
     // *VERA_ADDRX_H = VERA_INC_1 | vbank
     lda #VERA_INC_1
@@ -1554,26 +1768,23 @@ memcpy_to_vram: {
     jmp __b1
 }
 // --- TILE FUNCTIONS ---
-// vera_tile_area(word zp(8) tileindex, byte zp($c) x, byte zp(6) y, byte zp($3a) w, byte zp($18) h, byte zp($4c) hflip, byte zp($3d) vflip)
+// void vera_tile_area(char layer, __zp($24) unsigned int tileindex, __zp($29) char x, __zp($a) char y, __zp($e) char w, __zp($20) char h, __zp($28) char hflip, __zp($1b) char vflip, char offset)
 vera_tile_area: {
-    .label __4 = $45
-    .label __10 = $45
-    .label vera_vram_address01___0 = $47
-    .label vera_vram_address01___2 = $4d
-    .label vera_vram_address01___4 = $49
-    .label mapbase = $19
-    .label shift = $4b
-    .label rowskip = $3b
-    .label hflip = $4c
-    .label vflip = $3d
-    .label index_l = $3e
-    .label index_h = $3d
-    .label r = $3f
-    .label tileindex = 8
-    .label x = $c
-    .label y = 6
-    .label h = $18
-    .label w = $3a
+    .label __4 = 8
+    .label __10 = 8
+    .label mapbase = $14
+    .label shift = $2a
+    .label rowskip = $1e
+    .label hflip = $28
+    .label vflip = $1b
+    .label index_l = $1c
+    .label index_h = $1b
+    .label r = $b
+    .label tileindex = $24
+    .label x = $29
+    .label y = $a
+    .label h = $20
+    .label w = $e
     // dword mapbase = vera_mapbase_address[layer]
     lda vera_mapbase_address
     sta.z mapbase
@@ -1606,10 +1817,10 @@ vera_tile_area: {
     // vflip = vera_layer_vflip[vflip]
     lda vera_layer_vflip
     sta.z vflip
-    // byte index_l = <tileindex
+    // byte index_l = BYTE0(tileindex)
     lda.z tileindex
     sta.z index_l
-    // byte index_h = >tileindex
+    // byte index_h = BYTE1(tileindex)
     lda.z tileindex+1
     // index_h |= hflip
     ora.z hflip
@@ -1673,33 +1884,19 @@ vera_tile_area: {
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // <bankaddr
+    // BYTE0(bankaddr)
     lda.z mapbase
-    sta.z vera_vram_address01___0
-    lda.z mapbase+1
-    sta.z vera_vram_address01___0+1
-    // <(<bankaddr)
-    lda.z vera_vram_address01___0
-    // *VERA_ADDRX_L = <(<bankaddr)
+    // *VERA_ADDRX_L = BYTE0(bankaddr)
     sta VERA_ADDRX_L
-    // <bankaddr
-    lda.z mapbase
-    sta.z vera_vram_address01___2
+    // BYTE1(bankaddr)
     lda.z mapbase+1
-    sta.z vera_vram_address01___2+1
-    // >(<bankaddr)
-    // *VERA_ADDRX_M = >(<bankaddr)
+    // *VERA_ADDRX_M = BYTE1(bankaddr)
     sta VERA_ADDRX_M
-    // >bankaddr
+    // BYTE2(bankaddr)
     lda.z mapbase+2
-    sta.z vera_vram_address01___4
-    lda.z mapbase+3
-    sta.z vera_vram_address01___4+1
-    // <(>bankaddr)
-    lda.z vera_vram_address01___4
-    // <(>bankaddr) | incr
+    // BYTE2(bankaddr) | incr
     ora #VERA_INC_1
-    // *VERA_ADDRX_H = <(>bankaddr) | incr
+    // *VERA_ADDRX_H = BYTE2(bankaddr) | incr
     sta VERA_ADDRX_H
     ldy #0
   __b2:
@@ -1734,10 +1931,10 @@ vera_tile_area: {
     iny
     jmp __b2
 }
-// Output a NUL-terminated string at the current cursor position
-// cputs(const byte* zp($3b) s)
-cputs: {
-    .label s = $3b
+/// Print a NUL-terminated string
+// void printf_str(void (*putc)(char), __zp($1e) const char *s)
+printf_str: {
+    .label s = $1e
   __b1:
     // while(c=*s++)
     ldy #0
@@ -1751,9 +1948,10 @@ cputs: {
     // }
     rts
   __b2:
-    // cputc(c)
-    sta.z cputc.c
+    // putc(c)
+    pha
     jsr cputc
+    pla
     jmp __b1
 }
 // Return true if there's a key waiting, return false if not
@@ -1762,7 +1960,7 @@ kbhit: {
     .label IN_DEV = $28a
     // Current input device number
     .label GETIN = $ffe4
-    .label ch = $40
+    .label ch = $38
     // char ch = 0
     lda #0
     sta.z ch
@@ -1798,14 +1996,16 @@ kbhit: {
         nop
      
     // return ch;
+    lda.z ch
     // }
     rts
 }
 // Set the configuration of the layer text color mode.
 // - layer: Value of 0 or 1.
 // - color_mode: Specifies the color mode to be VERA_LAYER_CONFIG_16 or VERA_LAYER_CONFIG_256 for text mode.
+// void vera_layer_set_text_color_mode(char layer, char color_mode)
 vera_layer_set_text_color_mode: {
-    .label addr = $41
+    .label addr = $22
     // byte* addr = vera_layer_config[layer]
     lda vera_layer_config+vera_layer_mode_text.layer*SIZEOF_POINTER
     sta.z addr
@@ -1825,19 +2025,19 @@ vera_layer_set_text_color_mode: {
 // Get the map base bank of the tiles for the layer.
 // - layer: Value of 0 or 1.
 // - return: Bank in vera vram.
-// vera_layer_get_mapbase_bank(byte register(X) layer)
+// __register(X) char vera_layer_get_mapbase_bank(__register(Y) char layer)
 vera_layer_get_mapbase_bank: {
     // return vera_mapbase_bank[layer];
-    lda vera_mapbase_bank,x
+    ldx vera_mapbase_bank,y
     // }
     rts
 }
 // Get the map base lower 16-bit address (offset) of the tiles for the layer.
 // - layer: Value of 0 or 1.
 // - return: Offset in vera vram of the specified bank.
-// vera_layer_get_mapbase_offset(byte register(A) layer)
+// __zp($10) unsigned int vera_layer_get_mapbase_offset(__register(A) char layer)
 vera_layer_get_mapbase_offset: {
-    .label return = $2c
+    .label return = $10
     // return vera_mapbase_offset[layer];
     asl
     tay
@@ -1851,19 +2051,19 @@ vera_layer_get_mapbase_offset: {
 // Get the bit shift value required to skip a whole line fast.
 // - layer: Value of 0 or 1.
 // - return: Rowshift value to calculate fast from a y value to line offset in tile mode.
-// vera_layer_get_rowshift(byte register(X) layer)
+// __register(A) char vera_layer_get_rowshift(__register(Y) char layer)
 vera_layer_get_rowshift: {
     // return vera_layer_rowshift[layer];
-    lda vera_layer_rowshift,x
+    lda vera_layer_rowshift,y
     // }
     rts
 }
 // Get the value required to skip a whole line fast.
 // - layer: Value of 0 or 1.
 // - return: Skip value to calculate fast from a y value to line offset in tile mode.
-// vera_layer_get_rowskip(byte register(A) layer)
+// __zp($35) unsigned int vera_layer_get_rowskip(__register(A) char layer)
 vera_layer_get_rowskip: {
-    .label return = $2c
+    .label return = $35
     // return vera_layer_rowskip[layer];
     asl
     tay
@@ -1871,253 +2071,6 @@ vera_layer_get_rowskip: {
     sta.z return
     lda vera_layer_rowskip+1,y
     sta.z return+1
-    // }
-    rts
-}
-// Set the configuration of the layer.
-// - layer: Value of 0 or 1.
-// - config: Specifies the modes which are specified using T256C / 'Bitmap Mode' / 'Color Depth'.
-// vera_layer_set_config(byte register(A) layer, byte register(X) config)
-vera_layer_set_config: {
-    .label addr = $43
-    // byte* addr = vera_layer_config[layer]
-    asl
-    tay
-    lda vera_layer_config,y
-    sta.z addr
-    lda vera_layer_config+1,y
-    sta.z addr+1
-    // *addr = config
-    txa
-    ldy #0
-    sta (addr),y
-    // }
-    rts
-}
-// Set the base of the tiles for the layer with which the conio will interact.
-// - layer: Value of 0 or 1.
-// - tilebase: Specifies the base address of the tile map.
-//   Note that the register only specifies bits 16:11 of the address,
-//   so the resulting address in the VERA VRAM is always aligned to a multiple of 2048 bytes!
-// vera_layer_set_tilebase(byte register(A) layer, byte register(X) tilebase)
-vera_layer_set_tilebase: {
-    .label addr = $43
-    // byte* addr = vera_layer_tilebase[layer]
-    asl
-    tay
-    lda vera_layer_tilebase,y
-    sta.z addr
-    lda vera_layer_tilebase+1,y
-    sta.z addr+1
-    // *addr = tilebase
-    txa
-    ldy #0
-    sta (addr),y
-    // }
-    rts
-}
-// Get the back color for text output. The old back text color setting is returned.
-// - layer: Value of 0 or 1.
-// - return: a 4 bit value ( decimal between 0 and 15).
-//   This will only work when the VERA is in 16 color mode!
-//   Note that on the VERA, the transparent color has value 0.
-// vera_layer_get_backcolor(byte register(X) layer)
-vera_layer_get_backcolor: {
-    // return vera_layer_backcolor[layer];
-    lda vera_layer_backcolor,x
-    // }
-    rts
-}
-// Get the front color for text output. The old front text color setting is returned.
-// - layer: Value of 0 or 1.
-// - return: a 4 bit value ( decimal between 0 and 15).
-//   This will only work when the VERA is in 16 color mode!
-//   Note that on the VERA, the transparent color has value 0.
-// vera_layer_get_textcolor(byte register(X) layer)
-vera_layer_get_textcolor: {
-    // return vera_layer_textcolor[layer];
-    lda vera_layer_textcolor,x
-    // }
-    rts
-}
-// Output one character at the current cursor position
-// Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte zp($3f) c)
-cputc: {
-    .label __16 = $47
-    .label conio_addr = $45
-    .label c = $3f
-    // vera_layer_get_color( conio_screen_layer)
-    ldx.z conio_screen_layer
-    jsr vera_layer_get_color
-    // vera_layer_get_color( conio_screen_layer)
-    // char color = vera_layer_get_color( conio_screen_layer)
-    tax
-    // CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
-    lda.z conio_screen_layer
-    asl
-    // char* conio_addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
-    tay
-    clc
-    lda.z CONIO_SCREEN_TEXT
-    adc conio_line_text,y
-    sta.z conio_addr
-    lda.z CONIO_SCREEN_TEXT+1
-    adc conio_line_text+1,y
-    sta.z conio_addr+1
-    // conio_cursor_x[conio_screen_layer] << 1
-    ldy.z conio_screen_layer
-    lda conio_cursor_x,y
-    asl
-    // conio_addr += conio_cursor_x[conio_screen_layer] << 1
-    clc
-    adc.z conio_addr
-    sta.z conio_addr
-    bcc !+
-    inc.z conio_addr+1
-  !:
-    // if(c=='\n')
-    lda #'\n'
-    cmp.z c
-    beq __b1
-    // *VERA_CTRL &= ~VERA_ADDRSEL
-    // Select DATA0
-    lda #VERA_ADDRSEL^$ff
-    and VERA_CTRL
-    sta VERA_CTRL
-    // <conio_addr
-    lda.z conio_addr
-    // *VERA_ADDRX_L = <conio_addr
-    // Set address
-    sta VERA_ADDRX_L
-    // >conio_addr
-    lda.z conio_addr+1
-    // *VERA_ADDRX_M = >conio_addr
-    sta VERA_ADDRX_M
-    // CONIO_SCREEN_BANK | VERA_INC_1
-    lda #VERA_INC_1
-    ora.z CONIO_SCREEN_BANK
-    // *VERA_ADDRX_H = CONIO_SCREEN_BANK | VERA_INC_1
-    sta VERA_ADDRX_H
-    // *VERA_DATA0 = c
-    lda.z c
-    sta VERA_DATA0
-    // *VERA_DATA0 = color
-    stx VERA_DATA0
-    // conio_cursor_x[conio_screen_layer]++;
-    ldx.z conio_screen_layer
-    inc conio_cursor_x,x
-    // byte scroll_enable = conio_scroll_enable[conio_screen_layer]
-    ldy.z conio_screen_layer
-    lda conio_scroll_enable,y
-    // if(scroll_enable)
-    cmp #0
-    bne __b5
-    // (unsigned int)conio_cursor_x[conio_screen_layer] == conio_width
-    lda conio_cursor_x,y
-    sta.z __16
-    lda #0
-    sta.z __16+1
-    // if((unsigned int)conio_cursor_x[conio_screen_layer] == conio_width)
-    cmp.z conio_width+1
-    bne __breturn
-    lda.z __16
-    cmp.z conio_width
-    bne __breturn
-    // cputln()
-    jsr cputln
-  __breturn:
-    // }
-    rts
-  __b5:
-    // if(conio_cursor_x[conio_screen_layer] == CONIO_WIDTH)
-    lda.z conio_screen_width
-    ldy.z conio_screen_layer
-    cmp conio_cursor_x,y
-    bne __breturn
-    // cputln()
-    jsr cputln
-    rts
-  __b1:
-    // cputln()
-    jsr cputln
-    rts
-}
-// Get the text and back color for text output in 16 color mode.
-// - layer: Value of 0 or 1.
-// - return: an 8 bit value with bit 7:4 containing the back color and bit 3:0 containing the front color.
-//   This will only work when the VERA is in 16 color mode!
-//   Note that on the VERA, the transparent color has value 0.
-// vera_layer_get_color(byte register(X) layer)
-vera_layer_get_color: {
-    .label addr = $4d
-    // byte* addr = vera_layer_config[layer]
-    txa
-    asl
-    tay
-    lda vera_layer_config,y
-    sta.z addr
-    lda vera_layer_config+1,y
-    sta.z addr+1
-    // *addr & VERA_LAYER_CONFIG_256C
-    lda #VERA_LAYER_CONFIG_256C
-    ldy #0
-    and (addr),y
-    // if( *addr & VERA_LAYER_CONFIG_256C )
-    cmp #0
-    bne __b1
-    // vera_layer_backcolor[layer] << 4
-    lda vera_layer_backcolor,x
-    asl
-    asl
-    asl
-    asl
-    // return ((vera_layer_backcolor[layer] << 4) | vera_layer_textcolor[layer]);
-    ora vera_layer_textcolor,x
-    // }
-    rts
-  __b1:
-    // return (vera_layer_textcolor[layer]);
-    lda vera_layer_textcolor,x
-    rts
-}
-// Print a newline
-cputln: {
-    .label temp = $49
-    // word temp = conio_line_text[conio_screen_layer]
-    lda.z conio_screen_layer
-    asl
-    // TODO: This needs to be optimized! other variations don't compile because of sections not available!
-    tay
-    lda conio_line_text,y
-    sta.z temp
-    lda conio_line_text+1,y
-    sta.z temp+1
-    // temp += conio_rowskip
-    lda.z temp
-    clc
-    adc.z conio_rowskip
-    sta.z temp
-    lda.z temp+1
-    adc.z conio_rowskip+1
-    sta.z temp+1
-    // conio_line_text[conio_screen_layer] = temp
-    lda.z conio_screen_layer
-    asl
-    tay
-    lda.z temp
-    sta conio_line_text,y
-    lda.z temp+1
-    sta conio_line_text+1,y
-    // conio_cursor_x[conio_screen_layer] = 0
-    lda #0
-    ldy.z conio_screen_layer
-    sta conio_cursor_x,y
-    // conio_cursor_y[conio_screen_layer]++;
-    ldx.z conio_screen_layer
-    inc conio_cursor_y,x
-    // cscroll()
-    jsr cscroll
     // }
     rts
 }
@@ -2149,12 +2102,78 @@ cscroll: {
     jsr gotoxy
     rts
 }
+// Set the configuration of the layer.
+// - layer: Value of 0 or 1.
+// - config: Specifies the modes which are specified using T256C / 'Bitmap Mode' / 'Color Depth'.
+// void vera_layer_set_config(__register(A) char layer, __register(X) char config)
+vera_layer_set_config: {
+    .label addr = $22
+    // byte* addr = vera_layer_config[layer]
+    asl
+    tay
+    lda vera_layer_config,y
+    sta.z addr
+    lda vera_layer_config+1,y
+    sta.z addr+1
+    // *addr = config
+    txa
+    ldy #0
+    sta (addr),y
+    // }
+    rts
+}
+// Set the base of the tiles for the layer with which the conio will interact.
+// - layer: Value of 0 or 1.
+// - tilebase: Specifies the base address of the tile map.
+//   Note that the register only specifies bits 16:11 of the address,
+//   so the resulting address in the VERA VRAM is always aligned to a multiple of 2048 bytes!
+// void vera_layer_set_tilebase(__register(A) char layer, __register(X) char tilebase)
+vera_layer_set_tilebase: {
+    .label addr = $22
+    // byte* addr = vera_layer_tilebase[layer]
+    asl
+    tay
+    lda vera_layer_tilebase,y
+    sta.z addr
+    lda vera_layer_tilebase+1,y
+    sta.z addr+1
+    // *addr = tilebase
+    txa
+    ldy #0
+    sta (addr),y
+    // }
+    rts
+}
+// Get the back color for text output. The old back text color setting is returned.
+// - layer: Value of 0 or 1.
+// - return: a 4 bit value ( decimal between 0 and 15).
+//   This will only work when the VERA is in 16 color mode!
+//   Note that on the VERA, the transparent color has value 0.
+// __register(A) char vera_layer_get_backcolor(__register(Y) char layer)
+vera_layer_get_backcolor: {
+    // return vera_layer_backcolor[layer];
+    lda vera_layer_backcolor,y
+    // }
+    rts
+}
+// Get the front color for text output. The old front text color setting is returned.
+// - layer: Value of 0 or 1.
+// - return: a 4 bit value ( decimal between 0 and 15).
+//   This will only work when the VERA is in 16 color mode!
+//   Note that on the VERA, the transparent color has value 0.
+// __register(A) char vera_layer_get_textcolor(__register(Y) char layer)
+vera_layer_get_textcolor: {
+    // return vera_layer_textcolor[layer];
+    lda vera_layer_textcolor,y
+    // }
+    rts
+}
 // Insert a new line, and scroll the upper part of the screen up.
 insertup: {
-    .label cy = $4b
-    .label width = $4c
-    .label line = $47
-    .label start = $47
+    .label cy = $e
+    .label width = $b
+    .label line = 8
+    .label start = 8
     // unsigned byte cy = conio_cursor_y[conio_screen_layer]
     ldy.z conio_screen_layer
     lda conio_cursor_y,y
@@ -2193,8 +2212,8 @@ insertup: {
     bne !-
   !e:
     // unsigned char* start = CONIO_SCREEN_TEXT + line
-    lda.z start
     clc
+    lda.z start
     adc.z CONIO_SCREEN_TEXT
     sta.z start
     lda.z start+1
@@ -2222,17 +2241,17 @@ insertup: {
     jmp __b1
 }
 clearline: {
-    .label addr = $4d
-    .label c = $49
+    .label addr = $c
+    .label c = 2
     // *VERA_CTRL &= ~VERA_ADDRSEL
     // Select DATA0
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
-    // CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
+    // byte* addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
     lda.z conio_screen_layer
     asl
-    // byte* addr = CONIO_SCREEN_TEXT + conio_line_text[conio_screen_layer]
+    // Set address
     tay
     clc
     lda.z CONIO_SCREEN_TEXT
@@ -2241,21 +2260,20 @@ clearline: {
     lda.z CONIO_SCREEN_TEXT+1
     adc conio_line_text+1,y
     sta.z addr+1
-    // <addr
+    // BYTE0(addr)
     lda.z addr
-    // *VERA_ADDRX_L = <addr
+    // *VERA_ADDRX_L = BYTE0(addr)
     sta VERA_ADDRX_L
-    // >addr
+    // BYTE1(addr)
     lda.z addr+1
-    // *VERA_ADDRX_M = >addr
+    // *VERA_ADDRX_M = BYTE1(addr)
     sta VERA_ADDRX_M
     // *VERA_ADDRX_H = VERA_INC_1
     lda #VERA_INC_1
     sta VERA_ADDRX_H
-    // vera_layer_get_color( conio_screen_layer)
+    // char color = vera_layer_get_color( conio_screen_layer)
     ldx.z conio_screen_layer
     jsr vera_layer_get_color
-    // vera_layer_get_color( conio_screen_layer)
     // char color = vera_layer_get_color( conio_screen_layer)
     tax
     lda #<0
@@ -2292,7 +2310,7 @@ clearline: {
 .segment Data
   VERA_LAYER_WIDTH: .word $20, $40, $80, $100
   VERA_LAYER_HEIGHT: .word $20, $40, $80, $100
-  // --- VERA function encapsulation ---
+  /// --- VERA function encapsulation ---
   vera_mapbase_offset: .word 0, 0
   vera_mapbase_bank: .byte 0, 0
   vera_mapbase_address: .dword 0, 0

@@ -30,16 +30,16 @@ main: {
     bne !-
     // print(point1)
     ldx.z point1
-    lda point1+OFFSET_STRUCT_POINT_Y
+    lda.z point1+OFFSET_STRUCT_POINT_Y
     jsr print
     // print(point2)
     ldx.z point2
-    lda point2+OFFSET_STRUCT_POINT_Y
+    lda.z point2+OFFSET_STRUCT_POINT_Y
     jsr print
     // }
     rts
 }
-// print(byte register(X) p_x, byte register(A) p_y)
+// void print(__register(X) char p_x, __register(A) char p_y)
 print: {
     // SCREEN[0] = p.x
     stx SCREEN

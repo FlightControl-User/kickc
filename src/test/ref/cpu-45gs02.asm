@@ -12,8 +12,8 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label sum = 3
-    .label addend = 7
+    .label sum = 7
+    .label addend = 3
     .label i = 2
     lda #<$1e240
     sta.z addend
@@ -30,8 +30,8 @@ main: {
     sta.z sum+2
     lda #>0>>$10
     sta.z sum+3
-    lda #0
-    sta.z i
+    ldz #0
+    stz.z i
   __b1:
     // for(char i=0;i<100;i++)
     lda.z i

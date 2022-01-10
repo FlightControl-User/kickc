@@ -9,64 +9,65 @@
 .segmentdef Program [segments="Code, Data"]
 .segmentdef Code [start=$2000]
 .segmentdef Data [startAfter="Code"]
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
   .const OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS = 1
+  .const STACK_BASE = $103
   .const SIZEOF_STRUCT_PRINTF_BUFFER_NUMBER = $c
-  // 2-byte saved memory scan counter
+  /// 2-byte saved memory scan counter
   .label SAVMSC = $58
-  // data under cursor
+  /// data under cursor
   .label OLDCHR = $5d
-  // 2-byte saved cursor memory address
+  /// 2-byte saved cursor memory address
   .label OLDADR = $5e
-  // Cursor inhibit flag, 0 turns on, any other number turns off. Cursor doesn't change until it moves next.
+  /// Cursor inhibit flag, 0 turns on, any other number turns off. Cursor doesn't change until it moves next.
   .label CRSINH = $2f0
-  // Atari ZP registers
-  // 1-byte cursor row
+  /// Atari ZP registers
+  /// 1-byte cursor row
   .label ROWCRS = $54
-  // 2-byte cursor column
+  /// 2-byte cursor column
   .label COLCRS = $55
 .segment Code
 main: {
-    .const num_entries = $c8*SIZEOF_WORD/SIZEOF_WORD
-    .label __8 = $9d
-    .label __21 = $97
-    .label __22 = $9b
-    .label __34 = $8e
-    .label __35 = $8c
-    .label __41 = $8e
-    .label __42 = $95
-    .label __43 = $8c
-    .label j = $88
-    .label i = $80
-    .label mul = $90
-    .label j1 = $84
-    .label k = $86
-    .label i1 = $82
-    .label mul1 = $90
-    .label mul2 = $90
-    .label __47 = $9d
-    .label __48 = $9f
-    .label __49 = $8a
-    .label __50 = $8a
-    .label __51 = $8e
-    .label __52 = $8c
-    .label __53 = $97
-    .label __54 = $99
-    .label __55 = $9b
-    .label __56 = $8a
-    .label __57 = $8a
-    .label __58 = $8a
-    .label __59 = $8e
-    .label __60 = $8c
-    .label __61 = $8c
+    .const num_entries = $c8*SIZEOF_UNSIGNED_INT/SIZEOF_UNSIGNED_INT
+    .label __8 = $ae
+    .label __21 = $9a
+    .label __22 = $9a
+    .label __34 = $b8
+    .label __35 = $ba
+    .label __41 = $a4
+    .label __42 = $a6
+    .label __43 = $a2
+    .label j = $b6
+    .label i = $c4
+    .label mul = $b0
+    .label j1 = $b4
+    .label k = $a0
+    .label i1 = $c2
+    .label mul1 = $96
+    .label mul2 = $9c
+    .label __47 = $ae
+    .label __48 = $bc
+    .label __49 = $be
+    .label __50 = $c0
+    .label __51 = $b8
+    .label __52 = $ba
+    .label __53 = $9a
+    .label __54 = $82
+    .label __55 = $84
+    .label __56 = $a8
+    .label __57 = $aa
+    .label __58 = $ac
+    .label __59 = $a4
+    .label __60 = $a2
+    .label __61 = $a6
     // clrscr()
     jsr clrscr
     // printf("looking a+b=2020 within %u entries\n",num_entries)
     lda #<s
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("looking a+b=2020 within %u entries\n",num_entries)
     lda #<num_entries
     sta.z printf_uint.uvalue
@@ -75,10 +76,10 @@ main: {
     jsr printf_uint
     // printf("looking a+b=2020 within %u entries\n",num_entries)
     lda #<s1
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s1
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     lda #<0
     sta.z i
     sta.z i+1
@@ -98,10 +99,10 @@ main: {
   !:
     // printf("\nlooking a+b+c=2020 within %u entries\n",num_entries)
     lda #<s2
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s2
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("\nlooking a+b+c=2020 within %u entries\n",num_entries)
     lda #<num_entries
     sta.z printf_uint.uvalue
@@ -110,10 +111,10 @@ main: {
     jsr printf_uint
     // printf("\nlooking a+b+c=2020 within %u entries\n",num_entries)
     lda #<s1
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s1
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     lda #<0
     sta.z i1
     sta.z i1+1
@@ -150,10 +151,10 @@ main: {
   !:
     // printf(".")
     lda #<s4
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s4
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // for(unsigned int i=0;i<num_entries;i++)
     inc.z i1
     bne !+
@@ -199,15 +200,15 @@ main: {
     lda.z j1+1
     rol
     sta.z __42+1
-    clc
     lda.z __41
+    clc
     adc #<entries
     sta.z __53
     lda.z __41+1
     adc #>entries
     sta.z __53+1
-    clc
     lda.z __42
+    clc
     adc #<entries
     sta.z __54
     lda.z __42+1
@@ -231,24 +232,14 @@ main: {
     lda.z k+1
     rol
     sta.z __43+1
-    clc
     lda.z __43
+    clc
     adc #<entries
     sta.z __55
     lda.z __43+1
     adc #>entries
     sta.z __55+1
-    ldy #0
-    clc
-    lda (__22),y
-    adc.z __21
-    pha
-    iny
-    lda (__22),y
-    adc.z __21+1
-    sta.z __22+1
-    pla
-    sta.z __22
+    .assert "Missing ASM fragment Fragment not found vwuz1=vwuz1_plus__deref_pwuz2. Attempted variations vwuz1=vwuz1_plus__deref_pwuz2 ", 0, 1
     // if(entries[i]+entries[j]+entries[k]==2020)
     lda.z __22+1
     cmp #>$7e4
@@ -262,16 +253,16 @@ main: {
   !__b17:
     // printf("\n")
     lda #<s5
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s5
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s6
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s6
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda.z i1
     sta.z printf_uint.uvalue
@@ -280,33 +271,31 @@ main: {
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s7
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s7
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
-    clc
     lda.z __41
+    clc
     adc #<entries
     sta.z __56
     lda.z __41+1
     adc #>entries
     sta.z __56+1
     ldy #0
-    lda (printf_uint.uvalue),y
-    pha
-    iny
-    lda (printf_uint.uvalue),y
-    sta.z printf_uint.uvalue+1
-    pla
+    lda (__56),y
     sta.z printf_uint.uvalue
+    iny
+    lda (__56),y
+    sta.z printf_uint.uvalue+1
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s8
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s8
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda.z j1
     sta.z printf_uint.uvalue
@@ -315,33 +304,31 @@ main: {
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s7
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s7
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
-    clc
     lda.z __42
+    clc
     adc #<entries
     sta.z __57
     lda.z __42+1
     adc #>entries
     sta.z __57+1
     ldy #0
-    lda (printf_uint.uvalue),y
-    pha
-    iny
-    lda (printf_uint.uvalue),y
-    sta.z printf_uint.uvalue+1
-    pla
+    lda (__57),y
     sta.z printf_uint.uvalue
+    iny
+    lda (__57),y
+    sta.z printf_uint.uvalue+1
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s8
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s8
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda.z k
     sta.z printf_uint.uvalue
@@ -350,104 +337,119 @@ main: {
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s7
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s7
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
-    clc
     lda.z __43
+    clc
     adc #<entries
     sta.z __58
     lda.z __43+1
     adc #>entries
     sta.z __58+1
     ldy #0
-    lda (printf_uint.uvalue),y
-    pha
-    iny
-    lda (printf_uint.uvalue),y
-    sta.z printf_uint.uvalue+1
-    pla
+    lda (__58),y
     sta.z printf_uint.uvalue
+    iny
+    lda (__58),y
+    sta.z printf_uint.uvalue+1
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j], k,entries[k])
     lda #<s10
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s10
-    sta.z cputs.s+1
-    jsr cputs
-    // mul16u(entries[i],entries[k])
-    clc
+    sta.z printf_str.s+1
+    jsr printf_str
+    // unsigned long mul1 = mul16u(entries[i],entries[k])
     lda.z __59
+    clc
     adc #<entries
     sta.z __59
     lda.z __59+1
     adc #>entries
     sta.z __59+1
     ldy #0
-    lda (mul16u.a),y
-    pha
-    iny
-    lda (mul16u.a),y
-    sta.z mul16u.a+1
-    pla
+    lda (__59),y
     sta.z mul16u.a
-    clc
+    iny
+    lda (__59),y
+    sta.z mul16u.a+1
     lda.z __60
+    clc
     adc #<entries
     sta.z __60
     lda.z __60+1
     adc #>entries
     sta.z __60+1
     ldy #0
-    lda (mul16u.b),y
-    pha
-    iny
-    lda (mul16u.b),y
-    sta.z mul16u.b+1
-    pla
+    lda (__60),y
     sta.z mul16u.b
+    iny
+    lda (__60),y
+    sta.z mul16u.b+1
     jsr mul16u
-    // mul16u(entries[i],entries[k])
     // unsigned long mul1 = mul16u(entries[i],entries[k])
-    // mul16u( <mul1 ,entries[j] )
+    lda.z mul16u.res
+    sta.z mul16u.return_1
+    lda.z mul16u.res+1
+    sta.z mul16u.return_1+1
+    lda.z mul16u.res+2
+    sta.z mul16u.return_1+2
+    lda.z mul16u.res+3
+    sta.z mul16u.return_1+3
+    // unsigned long mul2 = mul16u( WORD0(mul1) ,entries[j] )
     lda.z mul1
     sta.z mul16u.a
     lda.z mul1+1
     sta.z mul16u.a+1
+    lda.z __61
     clc
-    lda.z __42
     adc #<entries
     sta.z __61
-    lda.z __42+1
+    lda.z __61+1
     adc #>entries
     sta.z __61+1
     ldy #0
-    lda (mul16u.b),y
-    pha
-    iny
-    lda (mul16u.b),y
-    sta.z mul16u.b+1
-    pla
+    lda (__61),y
     sta.z mul16u.b
+    iny
+    lda (__61),y
+    sta.z mul16u.b+1
+  // I am cheating a bit here multiplying entry i&k first
     jsr mul16u
-    // mul16u( <mul1 ,entries[j] )
-    // unsigned long mul2 = mul16u( <mul1 ,entries[j] )
+    // unsigned long mul2 = mul16u( WORD0(mul1) ,entries[j] )
+    lda.z mul16u.res
+    sta.z mul16u.return_2
+    lda.z mul16u.res+1
+    sta.z mul16u.return_2+1
+    lda.z mul16u.res+2
+    sta.z mul16u.return_2+2
+    lda.z mul16u.res+3
+    sta.z mul16u.return_2+3
     // printf("multiplied %lu\n", mul2)
     lda #<s11
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s11
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("multiplied %lu\n", mul2)
+    lda.z mul2
+    sta.z printf_ulong.uvalue
+    lda.z mul2+1
+    sta.z printf_ulong.uvalue+1
+    lda.z mul2+2
+    sta.z printf_ulong.uvalue+2
+    lda.z mul2+3
+    sta.z printf_ulong.uvalue+3
     jsr printf_ulong
     // printf("multiplied %lu\n", mul2)
     lda #<s5
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s5
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
   __b17:
     // for(unsigned int k=j+1;k<num_entries;k++)
     inc.z k
@@ -476,10 +478,10 @@ main: {
   !:
     // printf(".")
     lda #<s4
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s4
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // for(unsigned int i=0;i<num_entries;i++)
     inc.z i
     bne !+
@@ -500,15 +502,15 @@ main: {
     lda.z j+1
     rol
     sta.z __35+1
-    clc
     lda.z __34
+    clc
     adc #<entries
     sta.z __47
     lda.z __34+1
     adc #>entries
     sta.z __47+1
-    clc
     lda.z __35
+    clc
     adc #<entries
     sta.z __48
     lda.z __35+1
@@ -538,16 +540,16 @@ main: {
   !__b7:
     // printf("\n")
     lda #<s5
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s5
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda #<s6
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s6
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda.z i
     sta.z printf_uint.uvalue
@@ -556,33 +558,31 @@ main: {
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda #<s7
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s7
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
-    clc
     lda.z __34
+    clc
     adc #<entries
     sta.z __49
     lda.z __34+1
     adc #>entries
     sta.z __49+1
     ldy #0
-    lda (printf_uint.uvalue),y
-    pha
-    iny
-    lda (printf_uint.uvalue),y
-    sta.z printf_uint.uvalue+1
-    pla
+    lda (__49),y
     sta.z printf_uint.uvalue
+    iny
+    lda (__49),y
+    sta.z printf_uint.uvalue+1
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda #<s8
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s8
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda.z j
     sta.z printf_uint.uvalue
@@ -591,81 +591,90 @@ main: {
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda #<s7
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s7
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
-    clc
     lda.z __35
+    clc
     adc #<entries
     sta.z __50
     lda.z __35+1
     adc #>entries
     sta.z __50+1
     ldy #0
-    lda (printf_uint.uvalue),y
-    pha
-    iny
-    lda (printf_uint.uvalue),y
-    sta.z printf_uint.uvalue+1
-    pla
+    lda (__50),y
     sta.z printf_uint.uvalue
+    iny
+    lda (__50),y
+    sta.z printf_uint.uvalue+1
     jsr printf_uint
     // printf("match found [%u]%u+[%u]%u=2020\n", i,entries[i], j,entries[j])
     lda #<s10
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s10
-    sta.z cputs.s+1
-    jsr cputs
-    // mul16u(entries[i],entries[j])
-    clc
+    sta.z printf_str.s+1
+    jsr printf_str
+    // unsigned long mul = mul16u(entries[i],entries[j])
     lda.z __51
+    clc
     adc #<entries
     sta.z __51
     lda.z __51+1
     adc #>entries
     sta.z __51+1
     ldy #0
-    lda (mul16u.a),y
-    pha
-    iny
-    lda (mul16u.a),y
-    sta.z mul16u.a+1
-    pla
+    lda (__51),y
     sta.z mul16u.a
-    clc
+    iny
+    lda (__51),y
+    sta.z mul16u.a+1
     lda.z __52
+    clc
     adc #<entries
     sta.z __52
     lda.z __52+1
     adc #>entries
     sta.z __52+1
     ldy #0
-    lda (mul16u.b),y
-    pha
-    iny
-    lda (mul16u.b),y
-    sta.z mul16u.b+1
-    pla
+    lda (__52),y
     sta.z mul16u.b
+    iny
+    lda (__52),y
+    sta.z mul16u.b+1
     jsr mul16u
-    // mul16u(entries[i],entries[j])
     // unsigned long mul = mul16u(entries[i],entries[j])
+    lda.z mul16u.res
+    sta.z mul16u.return
+    lda.z mul16u.res+1
+    sta.z mul16u.return+1
+    lda.z mul16u.res+2
+    sta.z mul16u.return+2
+    lda.z mul16u.res+3
+    sta.z mul16u.return+3
     // printf("multiplied %lu\n", mul)
     lda #<s11
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s11
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // printf("multiplied %lu\n", mul)
+    lda.z mul
+    sta.z printf_ulong.uvalue
+    lda.z mul+1
+    sta.z printf_ulong.uvalue+1
+    lda.z mul+2
+    sta.z printf_ulong.uvalue+2
+    lda.z mul+3
+    sta.z printf_ulong.uvalue+3
     jsr printf_ulong
     // printf("multiplied %lu\n", mul)
     lda #<s5
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s5
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
   __b7:
     // for(unsigned int j=i+1;j<num_entries;j++)
     inc.z j
@@ -697,11 +706,80 @@ main: {
     .byte 0
 }
 .segment Code
+// Output one character at the current cursor position
+// Moves the cursor forward. Scrolls the entire screen if needed
+// void cputc(__zp($94) volatile char c)
+cputc: {
+    .const OFFSET_STACK_C = 0
+    .label convertToScreenCode1_v = c
+    .label c = $94
+    tsx
+    lda STACK_BASE+OFFSET_STACK_C,x
+    sta.z c
+    // if (c == '\r')
+    lda #'\r'
+    cmp.z c
+    beq __b1
+    // if(c == '\n' || c == 0x9b)
+    lda #'\$9b'
+    cmp.z c
+    beq __b2
+    lda #$9b
+    cmp.z c
+    beq __b2
+    // return rawmap[*v];
+    ldy.z convertToScreenCode1_v
+    ldx rawmap,y
+    // putchar(convertToScreenCode(&c))
+    jsr putchar
+    // (*COLCRS)++;
+    inc.z COLCRS
+    bne !+
+    inc.z COLCRS+1
+  !:
+    // if (*COLCRS == CONIO_WIDTH)
+    lda.z COLCRS+1
+    bne !+
+    lda.z COLCRS
+    cmp #$28
+    beq __b5
+  !:
+    // setcursor()
+    jsr setcursor
+    // }
+    rts
+  __b5:
+    // *COLCRS = 0
+    lda #<0
+    sta.z COLCRS
+    sta.z COLCRS+1
+    // newline()
+    jsr newline
+    rts
+  __b2:
+    // *COLCRS = 0
+    // 0x0a LF, or atascii EOL
+    lda #<0
+    sta.z COLCRS
+    sta.z COLCRS+1
+    // newline()
+    jsr newline
+    rts
+  __b1:
+    // *COLCRS = 0
+    // 0x0d, CR = just set the cursor x value to 0
+    lda #<0
+    sta.z COLCRS
+    sta.z COLCRS+1
+    // setcursor()
+    jsr setcursor
+    rts
+}
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 clrscr: {
-    lda SAVMSC
+    lda.z SAVMSC
     sta.z memset.str
-    lda SAVMSC+1
+    lda.z SAVMSC+1
     sta.z memset.str+1
     // memset(*SAVMSC, 0x00, CONIO_WIDTH * CONIO_HEIGHT)
   // Fill entire screen with spaces
@@ -714,18 +792,18 @@ clrscr: {
     // 0x00 is screencode for space character
     // set the old character to a space so the cursor doesn't reappear at the last position it was at
     lda #0
-    sta OLDCHR
+    sta.z OLDCHR
     // gotoxy(0,0)
     jsr gotoxy
     // }
     rts
 }
-// Output a NUL-terminated string at the current cursor position
-// cputs(const byte* zp($8a) s)
-cputs: {
-    .label s = $8a
+/// Print a NUL-terminated string
+// void printf_str(void (*putc)(char), __zp($88) const char *s)
+printf_str: {
+    .label s = $88
   __b1:
-    // while (c = *s++)
+    // while(c=*s++)
     ldy #0
     lda (s),y
     inc.z s
@@ -737,15 +815,16 @@ cputs: {
     // }
     rts
   __b2:
-    // cputc(c)
-    sta.z cputc.c
+    // putc(c)
+    pha
     jsr cputc
+    pla
     jmp __b1
 }
 // Print an unsigned int using a specific format
-// printf_uint(word zp($8a) uvalue)
+// void printf_uint(void (*putc)(char), __zp($88) unsigned int uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_uint: {
-    .label uvalue = $8a
+    .label uvalue = $88
     // printf_buffer.sign = format.sign_always?'+':0
     // Handle any sign
     lda #0
@@ -753,7 +832,7 @@ printf_uint: {
     // utoa(uvalue, printf_buffer.digits, format.radix)
   // Format number into buffer
     jsr utoa
-    // printf_number_buffer(printf_buffer, format)
+    // printf_number_buffer(putc, printf_buffer, format)
     lda printf_buffer
   // Print using format
     jsr printf_number_buffer
@@ -761,13 +840,15 @@ printf_uint: {
     rts
 }
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
-// mul16u(word zp($8e) a, word zp($8c) b)
+// __zp($9c) unsigned long mul16u(__zp($80) unsigned int a, __zp($82) unsigned int b)
 mul16u: {
-    .label mb = $a2
-    .label a = $8e
-    .label res = $90
-    .label b = $8c
-    .label return = $90
+    .label mb = $90
+    .label a = $80
+    .label res = $8a
+    .label b = $82
+    .label return = $b0
+    .label return_1 = $96
+    .label return_2 = $9c
     // unsigned long mb = b
     lda.z b
     sta.z mb
@@ -797,8 +878,8 @@ mul16u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -822,9 +903,9 @@ mul16u: {
     jmp __b1
 }
 // Print an unsigned int using a specific format
-// printf_ulong(dword zp($90) uvalue)
+// void printf_ulong(void (*putc)(char), __zp($8a) unsigned long uvalue, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_ulong: {
-    .label uvalue = $90
+    .label uvalue = $8a
     // printf_buffer.sign = format.sign_always?'+':0
     // Handle any sign
     lda #0
@@ -832,20 +913,148 @@ printf_ulong: {
     // ultoa(uvalue, printf_buffer.digits, format.radix)
   // Format number into buffer
     jsr ultoa
-    // printf_number_buffer(printf_buffer, format)
+    // printf_number_buffer(putc, printf_buffer, format)
     lda printf_buffer
   // Print using format
     jsr printf_number_buffer
     // }
     rts
 }
+// Puts a character to the screen a the current location. Uses internal screencode. Deals with storing the old cursor value
+// void putchar(char code)
+putchar: {
+    .label loc = $8e
+    // **OLDADR = *OLDCHR
+    lda.z OLDCHR
+    ldy.z OLDADR
+    sty.z $fe
+    ldy.z OLDADR+1
+    sty.z $ff
+    ldy #0
+    sta ($fe),y
+    // char * loc = cursorLocation()
+    jsr cursorLocation
+    // char newChar = code | conio_reverse_value
+    txa
+    // *loc = newChar
+    ldy #0
+    sta (loc),y
+    // *OLDCHR = newChar
+    sta.z OLDCHR
+    // setcursor()
+    jsr setcursor
+    // }
+    rts
+}
+// Handles cursor movement, displaying it if required, and inverting character it is over if there is one (and enabled)
+setcursor: {
+    .label loc = $8e
+    // **OLDADR = *OLDCHR
+    // save the current oldchr into oldadr
+    lda.z OLDCHR
+    ldy.z OLDADR
+    sty.z $fe
+    ldy.z OLDADR+1
+    sty.z $ff
+    ldy #0
+    sta ($fe),y
+    // char * loc = cursorLocation()
+    // work out the new location for oldadr based on new column/row
+    jsr cursorLocation
+    // char c = *loc
+    ldy #0
+    lda (loc),y
+    tax
+    // *OLDCHR = c
+    stx.z OLDCHR
+    // *OLDADR = loc
+    lda.z loc
+    sta.z OLDADR
+    lda.z loc+1
+    sta.z OLDADR+1
+    // *CRSINH = 0
+    // cursor is on, so invert the inverse bit and turn cursor on
+    tya
+    sta CRSINH
+    // c = c ^ 0x80
+    txa
+    eor #$80
+    // **OLDADR = c
+    ldy.z OLDADR
+    sty.z $fe
+    ldy.z OLDADR+1
+    sty.z $ff
+    ldy #0
+    sta ($fe),y
+    // }
+    rts
+}
+newline: {
+    .label start = $80
+    // if ((*ROWCRS)++ == CONIO_HEIGHT)
+    inc.z ROWCRS
+    lda #$18
+    cmp.z ROWCRS
+    bne __b1
+    // **OLDADR ^= 0x80
+    ldy.z OLDADR
+    sty.z $fe
+    ldy.z OLDADR+1
+    sty.z $ff
+    ldy #0
+    lda ($fe),y
+    eor #$80
+    sta ($fe),y
+    // char * start = *SAVMSC
+    // move screen up 1 line
+    lda.z SAVMSC
+    sta.z start
+    lda.z SAVMSC+1
+    sta.z start+1
+    // start + CONIO_WIDTH
+    lda #$28
+    clc
+    adc.z start
+    sta.z memcpy.source
+    tya
+    adc.z start+1
+    sta.z memcpy.source+1
+    // memcpy(start, start + CONIO_WIDTH, CONIO_WIDTH * 23)
+    lda.z start
+    sta.z memcpy.destination
+    lda.z start+1
+    sta.z memcpy.destination+1
+    jsr memcpy
+    // start + CONIO_WIDTH * 23
+    lda.z memset.str
+    clc
+    adc #<$28*$17
+    sta.z memset.str
+    lda.z memset.str+1
+    adc #>$28*$17
+    sta.z memset.str+1
+    // memset(start + CONIO_WIDTH * 23, 0x00, CONIO_WIDTH)
+    lda #<$28
+    sta.z memset.num
+    lda #>$28
+    sta.z memset.num+1
+    jsr memset
+    // *ROWCRS = CONIO_HEIGHT - 1
+    lda #$18-1
+    sta.z ROWCRS
+  __b1:
+    // setcursor()
+    jsr setcursor
+    // }
+    rts
+}
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(byte* zp($9b) str, word zp($97) num)
+// void * memset(__zp($80) char *str, char c, __zp($82) unsigned int num)
 memset: {
-    .label end = $97
-    .label dst = $9b
-    .label str = $9b
-    .label num = $97
+    .label end = $82
+    .label dst = $80
+    .label str = $80
+    .label num = $82
     // if(num>0)
     lda.z num
     bne !+
@@ -853,8 +1062,8 @@ memset: {
     beq __breturn
   !:
     // char* end = (char*)str + num
-    lda.z end
     clc
+    lda.z end
     adc.z str
     sta.z end
     lda.z end+1
@@ -884,85 +1093,21 @@ memset: {
     jmp __b2
 }
 // Set the cursor to the specified position
+// void gotoxy(char x, char y)
 gotoxy: {
     .const x = 0
     .const y = 0
     // *COLCRS = x
-    lda #0
-    sta COLCRS+1
     lda #<x
-    sta COLCRS
+    sta.z COLCRS
+    lda #>x
+    sta.z COLCRS+1
     // *ROWCRS = y
     lda #y
-    sta ROWCRS
+    sta.z ROWCRS
     // setcursor()
     jsr setcursor
     // }
-    rts
-}
-// Output one character at the current cursor position
-// Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte zp($a1) c)
-cputc: {
-    .label convertToScreenCode1_v = c
-    .label c = $a1
-    // if (c == '\r')
-    lda #'\r'
-    cmp.z c
-    beq __b1
-    // if(c == '\n' || c == 0x9b)
-    lda #'\$9b'
-    cmp.z c
-    beq __b2
-    lda #$9b
-    cmp.z c
-    beq __b2
-    // return rawmap[*v];
-    ldy.z convertToScreenCode1_v
-    ldx rawmap,y
-    // putchar(convertToScreenCode(&c))
-    jsr putchar
-    // (*COLCRS)++;
-    inc COLCRS
-    bne !+
-    inc COLCRS+1
-  !:
-    // if (*COLCRS == CONIO_WIDTH)
-    lda COLCRS+1
-    bne !+
-    lda COLCRS
-    cmp #$28
-    beq __b5
-  !:
-    // setcursor()
-    jsr setcursor
-    // }
-    rts
-  __b5:
-    // *COLCRS = 0
-    lda #0
-    sta COLCRS+1
-    sta COLCRS
-    // newline()
-    jsr newline
-    rts
-  __b2:
-    // *COLCRS = 0
-    // 0x0a LF, or atascii EOL
-    lda #0
-    sta COLCRS+1
-    sta COLCRS
-    // newline()
-    jsr newline
-    rts
-  __b1:
-    // *COLCRS = 0
-    // 0x0d, CR = just set the cursor x value to 0
-    lda #0
-    sta COLCRS+1
-    sta COLCRS
-    // setcursor()
-    jsr setcursor
     rts
 }
 // Converts unsigned number value to a string representing it in RADIX format.
@@ -970,12 +1115,12 @@ cputc: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// utoa(word zp($8a) value, byte* zp($97) buffer)
+// void utoa(__zp($88) unsigned int value, __zp($82) char *buffer, char radix)
 utoa: {
-    .label digit_value = $a6
-    .label buffer = $97
-    .label digit = $94
-    .label value = $8a
+    .label digit_value = $8e
+    .label buffer = $82
+    .label digit = $95
+    .label value = $88
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z buffer
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -989,9 +1134,8 @@ utoa: {
     cmp #5-1
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (buffer),y
     // *buffer++ = DIGITS[(char)value];
@@ -1043,21 +1187,22 @@ utoa: {
 }
 // Print the contents of the number buffer using a specific format.
 // This handles minimum length, zero-filling, and left/right justification from the format
-// printf_number_buffer(byte register(A) buffer_sign)
+// void printf_number_buffer(void (*putc)(char), __register(A) char buffer_sign, char *buffer_digits, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_number_buffer: {
     // if(buffer.sign)
     cmp #0
     beq __b2
-    // cputc(buffer.sign)
-    sta.z cputc.c
+    // putc(buffer.sign)
+    pha
     jsr cputc
+    pla
   __b2:
-    // cputs(buffer.digits)
+    // printf_str(putc, buffer.digits)
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // }
     rts
 }
@@ -1066,12 +1211,12 @@ printf_number_buffer: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// ultoa(dword zp($90) value, byte* zp($9b) buffer)
+// void ultoa(__zp($8a) unsigned long value, __zp($82) char *buffer, char radix)
 ultoa: {
-    .label digit_value = $a2
-    .label buffer = $9b
-    .label digit = $94
-    .label value = $90
+    .label digit_value = $90
+    .label buffer = $82
+    .label digit = $95
+    .label value = $8a
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z buffer
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -1151,133 +1296,102 @@ ultoa: {
     ldx #1
     jmp __b4
 }
-// Handles cursor movement, displaying it if required, and inverting character it is over if there is one (and enabled)
-setcursor: {
-    .label loc = $a6
-    // **OLDADR = *OLDCHR
-    // save the current oldchr into oldadr
-    lda OLDCHR
-    ldy OLDADR
-    sty.z $fe
-    ldy OLDADR+1
-    sty.z $ff
-    ldy #0
-    sta ($fe),y
-    // cursorLocation()
-    jsr cursorLocation
-    // char * loc = cursorLocation()
-    // char c = *loc
-    ldy #0
-    lda (loc),y
-    tax
-    // *OLDCHR = c
-    stx OLDCHR
-    // *OLDADR = loc
-    lda.z loc
-    sta OLDADR
-    lda.z loc+1
-    sta OLDADR+1
-    // *CRSINH = 0
-    // cursor is on, so invert the inverse bit and turn cursor on
-    tya
-    sta CRSINH
-    // c = c ^ 0x80
-    txa
-    eor #$80
-    // **OLDADR = c
-    ldy OLDADR
-    sty.z $fe
-    ldy OLDADR+1
-    sty.z $ff
-    ldy #0
-    sta ($fe),y
+// Return a pointer to the location of the cursor
+cursorLocation: {
+    .label __0 = $8e
+    .label __1 = $8e
+    .label __3 = $8e
+    .label return = $8e
+    .label __4 = $86
+    .label __5 = $8e
+    // (word)(*ROWCRS)*CONIO_WIDTH
+    lda.z ROWCRS
+    sta.z __3
+    lda #0
+    sta.z __3+1
+    lda.z __3
+    asl
+    sta.z __4
+    lda.z __3+1
+    rol
+    sta.z __4+1
+    asl.z __4
+    rol.z __4+1
+    clc
+    lda.z __5
+    adc.z __4
+    sta.z __5
+    lda.z __5+1
+    adc.z __4+1
+    sta.z __5+1
+    asl.z __0
+    rol.z __0+1
+    asl.z __0
+    rol.z __0+1
+    asl.z __0
+    rol.z __0+1
+    // *SAVMSC + (word)(*ROWCRS)*CONIO_WIDTH
+    clc
+    lda.z __1
+    adc.z SAVMSC
+    sta.z __1
+    lda.z __1+1
+    adc.z SAVMSC+1
+    sta.z __1+1
+    // *SAVMSC + (word)(*ROWCRS)*CONIO_WIDTH + *COLCRS
+    clc
+    lda.z return
+    adc.z COLCRS
+    sta.z return
+    lda.z return+1
+    adc.z COLCRS+1
+    sta.z return+1
     // }
     rts
 }
-// Puts a character to the screen a the current location. Uses internal screencode. Deals with storing the old cursor value
-putchar: {
-    .label loc = $a6
-    // **OLDADR = *OLDCHR
-    lda OLDCHR
-    ldy OLDADR
-    sty.z $fe
-    ldy OLDADR+1
-    sty.z $ff
-    ldy #0
-    sta ($fe),y
-    // cursorLocation()
-    jsr cursorLocation
-    // char * loc = cursorLocation()
-    // char newChar = code | conio_reverse_value
-    txa
-    // *loc = newChar
-    ldy #0
-    sta (loc),y
-    // *OLDCHR = newChar
-    sta OLDCHR
-    // setcursor()
-    jsr setcursor
-    // }
-    rts
-}
-newline: {
-    .label start = $9b
-    // if ((*ROWCRS)++ == CONIO_HEIGHT)
-    inc ROWCRS
-    lda #$18
-    cmp ROWCRS
-    bne __b1
-    // **OLDADR ^= 0x80
-    ldy OLDADR
-    sty.z $fe
-    ldy OLDADR+1
-    sty.z $ff
-    ldy #0
-    lda ($fe),y
-    eor #$80
-    sta ($fe),y
-    // char * start = *SAVMSC
-    // move screen up 1 line
-    lda SAVMSC
-    sta.z start
-    lda SAVMSC+1
-    sta.z start+1
-    // start + CONIO_WIDTH
-    lda #$28
+// Copy block of memory (forwards)
+// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
+// void * memcpy(__zp($84) void *destination, __zp($82) char *source, unsigned int num)
+memcpy: {
+    .const num = $28*$17
+    .label src_end = $86
+    .label dst = $84
+    .label src = $82
+    .label destination = $84
+    .label source = $82
+    // char* src_end = (char*)source+num
+    lda.z source
     clc
-    adc.z start
-    sta.z memcpy.source
-    tya
-    adc.z start+1
-    sta.z memcpy.source+1
-    // memcpy(start, start + CONIO_WIDTH, CONIO_WIDTH * 23)
-    lda.z start
-    sta.z memcpy.destination
-    lda.z start+1
-    sta.z memcpy.destination+1
-    jsr memcpy
-    // start + CONIO_WIDTH * 23
-    clc
-    lda.z memset.str
-    adc #<$28*$17
-    sta.z memset.str
-    lda.z memset.str+1
-    adc #>$28*$17
-    sta.z memset.str+1
-    // memset(start + CONIO_WIDTH * 23, 0x00, CONIO_WIDTH)
-    lda #<$28
-    sta.z memset.num
-    lda #>$28
-    sta.z memset.num+1
-    jsr memset
-    // *ROWCRS = CONIO_HEIGHT - 1
-    lda #$18-1
-    sta ROWCRS
+    adc #<num
+    sta.z src_end
+    lda.z source+1
+    adc #>num
+    sta.z src_end+1
   __b1:
-    // setcursor()
-    jsr setcursor
+    // while(src!=src_end)
+    lda.z src+1
+    cmp.z src_end+1
+    bne __b2
+    lda.z src
+    cmp.z src_end
+    bne __b2
     // }
     rts
+  __b2:
+    // *dst++ = *src++
+    ldy #0
+    lda (src),y
+    sta (dst),y
+    // *dst++ = *src++;
+    inc.z dst
+    bne !+
+    inc.z dst+1
+  !:
+    inc.z src
+    bne !+
+    inc.z src+1
+  !:
+    jmp __b1
 }
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
@@ -1287,12 +1401,12 @@ newline: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// utoa_append(byte* zp($97) buffer, word zp($8a) value, word zp($a6) sub)
+// __zp($88) unsigned int utoa_append(__zp($82) char *buffer, __zp($88) unsigned int value, __zp($8e) unsigned int sub)
 utoa_append: {
-    .label buffer = $97
-    .label value = $8a
-    .label sub = $a6
-    .label return = $8a
+    .label buffer = $82
+    .label value = $88
+    .label sub = $8e
+    .label return = $88
     ldx #0
   __b1:
     // while (value >= sub)
@@ -1331,12 +1445,12 @@ utoa_append: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// ultoa_append(byte* zp($9b) buffer, dword zp($90) value, dword zp($a2) sub)
+// __zp($8a) unsigned long ultoa_append(__zp($82) char *buffer, __zp($8a) unsigned long value, __zp($90) unsigned long sub)
 ultoa_append: {
-    .label buffer = $9b
-    .label value = $90
-    .label sub = $a2
-    .label return = $90
+    .label buffer = $82
+    .label value = $8a
+    .label sub = $90
+    .label return = $8a
     ldx #0
   __b1:
     // while (value >= sub)
@@ -1379,103 +1493,6 @@ ultoa_append: {
     lda.z value+3
     sbc.z sub+3
     sta.z value+3
-    jmp __b1
-}
-// Return a pointer to the location of the cursor
-cursorLocation: {
-    .label __0 = $a6
-    .label __1 = $a6
-    .label __3 = $a6
-    .label return = $a6
-    .label __4 = $a8
-    .label __5 = $a6
-    // (word)(*ROWCRS)*CONIO_WIDTH
-    lda ROWCRS
-    sta.z __3
-    lda #0
-    sta.z __3+1
-    lda.z __3
-    asl
-    sta.z __4
-    lda.z __3+1
-    rol
-    sta.z __4+1
-    asl.z __4
-    rol.z __4+1
-    lda.z __5
-    clc
-    adc.z __4
-    sta.z __5
-    lda.z __5+1
-    adc.z __4+1
-    sta.z __5+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    // *SAVMSC + (word)(*ROWCRS)*CONIO_WIDTH
-    clc
-    lda.z __1
-    adc SAVMSC
-    sta.z __1
-    lda.z __1+1
-    adc SAVMSC+1
-    sta.z __1+1
-    // *SAVMSC + (word)(*ROWCRS)*CONIO_WIDTH + *COLCRS
-    clc
-    lda COLCRS
-    adc.z return
-    sta.z return
-    lda COLCRS+1
-    adc.z return+1
-    sta.z return+1
-    // }
-    rts
-}
-// Copy block of memory (forwards)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp($99) destination, byte* zp($97) source)
-memcpy: {
-    .const num = $28*$17
-    .label src_end = $a8
-    .label dst = $99
-    .label src = $97
-    .label destination = $99
-    .label source = $97
-    // char* src_end = (char*)source+num
-    clc
-    lda.z source
-    adc #<num
-    sta.z src_end
-    lda.z source+1
-    adc #>num
-    sta.z src_end+1
-  __b1:
-    // while(src!=src_end)
-    lda.z src+1
-    cmp.z src_end+1
-    bne __b2
-    lda.z src
-    cmp.z src_end
-    bne __b2
-    // }
-    rts
-  __b2:
-    // *dst++ = *src++
-    ldy #0
-    lda (src),y
-    sta (dst),y
-    // *dst++ = *src++;
-    inc.z dst
-    bne !+
-    inc.z dst+1
-  !:
-    inc.z src
-    bne !+
-    inc.z src+1
-  !:
     jmp __b1
 }
 .segment Data

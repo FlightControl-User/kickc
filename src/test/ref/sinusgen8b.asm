@@ -1,8 +1,10 @@
-// Sine Generator functions using only multiplication, addition and bit shifting
-// Uses a single division for converting the wavelength to a reciprocal.
-// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
-// Uses the approximation sin(x) = x - x^/6 + x^/128
-// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
+/// @file
+/// Sine Generator functions using only multiplication, addition and bit shifting
+///
+/// Uses a single division for converting the wavelength to a reciprocal.
+/// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
+/// Uses the approximation sin(x) = x - x^/6 + x^/128
+/// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
   // Commodore 64 PRG executable file
 .file [name="sinusgen8b.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -23,20 +25,20 @@
   .const PI_u4f12 = $3244
   // PI/2 in u[4.12] format
   .const PI_HALF_u4f12 = $1922
-  .const SIZEOF_SIGNED_WORD = 2
+  .const SIZEOF_INT = 2
   .label print_screen = $400
-  .label print_char_cursor = $f
+  .label print_char_cursor = $10
   // Remainder after unsigned 16-bit division
-  .label rem16u = $19
+  .label rem16u = 2
 .segment Code
 main: {
     .label wavelength = $c0
-    .label __3 = $19
-    .label __9 = $19
-    .label __10 = $19
-    .label sb = $18
-    .label sw = $19
-    .label i = 2
+    .label __3 = 2
+    .label __9 = 2
+    .label __10 = 2
+    .label sb = $2a
+    .label sw = 2
+    .label i = $2b
     // sin8s_gen(sintabb, wavelength)
     jsr sin8s_gen
     // sin16s_gen(sintabw, wavelength)
@@ -61,8 +63,8 @@ main: {
     sta.z __10+1
     asl.z __9
     rol.z __9+1
-    clc
     lda.z __3
+    clc
     adc #<sintabw
     sta.z __3
     lda.z __3+1
@@ -77,9 +79,9 @@ main: {
     sta.z sw+1
     pla
     sta.z sw
-    // >sw
+    // BYTE1(sw)
     lda.z sw+1
-    // signed byte sd = sb-(signed byte)>sw
+    // signed byte sd = sb-(signed byte)BYTE1(sw)
     eor #$ff
     sec
     adc.z sb
@@ -105,17 +107,17 @@ main: {
 // Generate signed char sine table - on the full -$7f - $7f range
 // sintab - the table to generate into
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
-// sin8s_gen(signed byte* zp($28) sintab)
+// void sin8s_gen(__zp($14) signed char *sintab, unsigned int wavelength)
 sin8s_gen: {
-    .label step = $2a
-    .label sintab = $28
+    .label step = $e
+    .label sintab = $14
     // u[4.12]
     // Iterate over the table
-    .label x = 7
-    .label i = $f
-    // div16u(PI2_u4f12, wavelength)
+    .label x = $1f
+    .label i = $10
+    // unsigned int step = div16u(PI2_u4f12, wavelength)
+  // u[4.28] step = PI*2/wavelength
     jsr div16u
-    // div16u(PI2_u4f12, wavelength)
     // unsigned int step = div16u(PI2_u4f12, wavelength)
     lda #<main.sintabb
     sta.z sintab
@@ -155,8 +157,8 @@ sin8s_gen: {
     inc.z sintab+1
   !:
     // x = x + step
-    lda.z x
     clc
+    lda.z x
     adc.z step
     sta.z x
     lda.z x+1
@@ -172,18 +174,18 @@ sin8s_gen: {
 // Generate signed (large) unsigned int sine table - on the full -$7fff - $7fff range
 // sintab - the table to generate into
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
-// sin16s_gen(signed word* zp(7) sintab)
+// void sin16s_gen(__zp($1f) int *sintab, unsigned int wavelength)
 sin16s_gen: {
-    .label __2 = $d
-    .label step = $1b
-    .label sintab = 7
+    .label __2 = $16
+    .label step = $26
+    .label sintab = $1f
     // u[4.28]
     // Iterate over the table
-    .label x = 3
-    .label i = $f
-    // div32u16u(PI2_u4f28, wavelength)
+    .label x = $22
+    .label i = $10
+    // unsigned long step = div32u16u(PI2_u4f28, wavelength)
+  // u[4.28] step = PI*2/wavelength
     jsr div32u16u
-    // div32u16u(PI2_u4f28, wavelength)
     // unsigned long step = div32u16u(PI2_u4f28, wavelength)
     lda #<main.sintabw
     sta.z sintab
@@ -231,7 +233,7 @@ sin16s_gen: {
     lda.z __2+1
     sta (sintab),y
     // *sintab++ = sin16s(x);
-    lda #SIZEOF_SIGNED_WORD
+    lda #SIZEOF_INT
     clc
     adc.z sintab
     sta.z sintab
@@ -239,8 +241,8 @@ sin16s_gen: {
     inc.z sintab+1
   !:
     // x = x + step
-    lda.z x
     clc
+    lda.z x
     adc.z step
     sta.z x
     lda.z x+1
@@ -267,7 +269,7 @@ print_cls: {
     rts
 }
 // Print a signed char as HEX
-// print_schar(signed byte register(X) b)
+// void print_schar(__register(X) signed char b)
 print_schar: {
     // if(b<0)
     cpx #0
@@ -293,9 +295,9 @@ print_schar: {
     jmp __b2
 }
 // Print a zero-terminated string
-// print_str(byte* zp($28) str)
+// void print_str(__zp($14) char *str)
 print_str: {
-    .label str = $28
+    .label str = $14
     lda #<main.str
     sta.z str
     lda #>main.str
@@ -324,8 +326,9 @@ print_str: {
 // Returns the quotient dividend/divisor.
 // The remainder will be set into the global variable rem16u
 // Implemented using simple binary division
+// __zp($e) unsigned int div16u(unsigned int dividend, unsigned int divisor)
 div16u: {
-    .label return = $2a
+    .label return = $e
     // divr16u(dividend, divisor, 0)
     lda #<PI2_u4f12
     sta.z divr16u.dividend
@@ -342,17 +345,17 @@ div16u: {
 // Calculate signed char sine sin(x)
 // x: unsigned int input u[4.12] in the interval $0000 - PI2_u4f12
 // result: signed char sin(x) s[0.7] - using the full range  -$7f - $7f
-// sin8s(word zp($d) x)
+// __register(A) signed char sin8s(__zp($16) unsigned int x)
 sin8s: {
     // u[2.6] x^3
     .const DIV_6 = $2b
-    .label __4 = $d
-    .label x = $d
-    .label x1 = $1f
-    .label x3 = $20
+    .label __4 = $16
+    .label x = $16
+    .label x1 = $1e
+    .label x3 = $1d
     .label usinx = $21
     // Move x1 into the range 0-PI/2 using sine mirror symmetries
-    .label isUpper = $18
+    .label isUpper = $2a
     // if(x >= PI_u4f12 )
     lda.z x+1
     cmp #>PI_u4f12
@@ -387,8 +390,8 @@ sin8s: {
     bcc __b2
   !:
     // x = PI_u4f12 - x
-    sec
     lda #<PI_u4f12
+    sec
     sbc.z x
     sta.z x
     lda #>PI_u4f12
@@ -402,56 +405,59 @@ sin8s: {
     rol.z __4+1
     asl.z __4
     rol.z __4+1
-    // char x1 = >x<<3
+    // char x1 = BYTE1(x<<3)
+    // sinx = x - x^3/6 + x5/128;
     lda.z __4+1
     sta.z x1
-    // mulu8_sel(x1, x1, 0)
+    // char x2 = mulu8_sel(x1, x1, 0)
     tax
     tay
+  // u[1.7]
     lda #0
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x1, x1, 0)
     // char x2 = mulu8_sel(x1, x1, 0)
-    // mulu8_sel(x2, x1, 1)
+    // char x3 = mulu8_sel(x2, x1, 1)
     tax
     ldy.z x1
+  // u[2.6] x^2
     lda #1
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x2, x1, 1)
     // char x3 = mulu8_sel(x2, x1, 1)
     sta.z x3
-    // mulu8_sel(x3, DIV_6, 1)
+    // char x3_6 = mulu8_sel(x3, DIV_6, 1)
     tax
+  // u[0.7] - $2a.aa rounded to $2b
     lda #1
     sta.z mulu8_sel.select
     ldy #DIV_6
     jsr mulu8_sel
-    // mulu8_sel(x3, DIV_6, 1)
     // char x3_6 = mulu8_sel(x3, DIV_6, 1)
     // char usinx = x1 - x3_6
+    // u[1.7] x^3/6;
     eor #$ff
     sec
     adc.z x1
     sta.z usinx
-    // mulu8_sel(x3, x1, 0)
+    // char x4 = mulu8_sel(x3, x1, 0)
     ldx.z x3
     ldy.z x1
+  // u[1.7] x - x^3/6
     lda #0
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x3, x1, 0)
     // char x4 = mulu8_sel(x3, x1, 0)
-    // mulu8_sel(x4, x1, 0)
+    // char x5 = mulu8_sel(x4, x1, 0)
     tax
     ldy.z x1
+  // u[3.5] x^4
     lda #0
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x4, x1, 0)
     // char x5 = mulu8_sel(x4, x1, 0)
     // char x5_128 = x5>>4
+    // u[4.4] x^5
     lsr
     lsr
     lsr
@@ -482,11 +488,12 @@ sin8s: {
 }
 // Divide unsigned 32-bit unsigned long dividend with a 16-bit unsigned int divisor
 // The 16-bit unsigned int remainder can be found in rem16u after the division
+// __zp($26) unsigned long div32u16u(unsigned long dividend, unsigned int divisor)
 div32u16u: {
-    .label return = $1b
-    .label quotient_hi = $22
-    .label quotient_lo = $2a
-    // divr16u(>dividend, divisor, 0)
+    .label return = $26
+    .label quotient_hi = 8
+    .label quotient_lo = $e
+    // unsigned int quotient_hi = divr16u(WORD1(dividend), divisor, 0)
     lda #<PI2_u4f28>>$10
     sta.z divr16u.dividend
     lda #>PI2_u4f28>>$10
@@ -495,21 +502,19 @@ div32u16u: {
     sta.z divr16u.rem
     sta.z divr16u.rem+1
     jsr divr16u
-    // divr16u(>dividend, divisor, 0)
-    // unsigned int quotient_hi = divr16u(>dividend, divisor, 0)
+    // unsigned int quotient_hi = divr16u(WORD1(dividend), divisor, 0)
     lda.z divr16u.return
     sta.z quotient_hi
     lda.z divr16u.return+1
     sta.z quotient_hi+1
-    // divr16u(<dividend, divisor, rem16u)
+    // unsigned int quotient_lo = divr16u(WORD0(dividend), divisor, rem16u)
     lda #<PI2_u4f28&$ffff
     sta.z divr16u.dividend
     lda #>PI2_u4f28&$ffff
     sta.z divr16u.dividend+1
     jsr divr16u
-    // divr16u(<dividend, divisor, rem16u)
-    // unsigned int quotient_lo = divr16u(<dividend, divisor, rem16u)
-    // unsigned long quotient = { quotient_hi, quotient_lo}
+    // unsigned int quotient_lo = divr16u(WORD0(dividend), divisor, rem16u)
+    // unsigned long quotient = MAKELONG( quotient_hi, quotient_lo )
     lda.z quotient_hi
     sta.z return+2
     lda.z quotient_hi+1
@@ -524,20 +529,20 @@ div32u16u: {
 // Calculate signed int sine sin(x)
 // x: unsigned long input u[4.28] in the interval $00000000 - PI2_u4f28
 // result: signed int sin(x) s[0.15] - using the full range  -$7fff - $7fff
-// sin16s(dword zp(9) x)
+// __zp($16) int sin16s(__zp($18) unsigned long x)
 sin16s: {
-    .label __4 = $24
-    .label x = 9
-    .label return = $d
-    .label x1 = $28
-    .label x2 = $19
-    .label x3 = $19
-    .label x3_6 = $2a
-    .label usinx = $d
-    .label x4 = $19
-    .label x5 = $2a
-    .label x5_128 = $2a
-    .label sinx = $d
+    .label __4 = 4
+    .label x = $18
+    .label return = $16
+    .label x1 = $14
+    .label x2 = 2
+    .label x3 = 2
+    .label x3_6 = $e
+    .label usinx = $16
+    .label x4 = 2
+    .label x5 = $e
+    .label x5_128 = $e
+    .label sinx = $16
     // if(x >= PI_u4f28 )
     lda.z x+3
     cmp #>PI_u4f28>>$10
@@ -627,12 +632,13 @@ sin16s: {
     rol.z __4+1
     rol.z __4+2
     rol.z __4+3
-    // unsigned int x1 = >x<<3
+    // unsigned int x1 = WORD1(x<<3)
+    // sinx = x - x^3/6 + x5/128;
     lda.z __4+2
     sta.z x1
     lda.z __4+3
     sta.z x1+1
-    // mulu16_sel(x1, x1, 0)
+    // unsigned int x2 = mulu16_sel(x1, x1, 0)
     lda.z x1
     sta.z mulu16_sel.v1
     lda.z x1+1
@@ -641,37 +647,38 @@ sin16s: {
     sta.z mulu16_sel.v2
     lda.z x1+1
     sta.z mulu16_sel.v2+1
+  // u[1.15]
     ldx #0
     jsr mulu16_sel
-    // mulu16_sel(x1, x1, 0)
     // unsigned int x2 = mulu16_sel(x1, x1, 0)
     lda.z mulu16_sel.return
     sta.z x2
     lda.z mulu16_sel.return+1
     sta.z x2+1
-    // mulu16_sel(x2, x1, 1)
+    // unsigned int x3 = mulu16_sel(x2, x1, 1)
     lda.z x1
     sta.z mulu16_sel.v2
     lda.z x1+1
     sta.z mulu16_sel.v2+1
+  // u[2.14] x^2
     ldx #1
     jsr mulu16_sel
-    // mulu16_sel(x2, x1, 1)
+    // unsigned int x3 = mulu16_sel(x2, x1, 1)
     lda.z mulu16_sel.return
     sta.z mulu16_sel.return_1
     lda.z mulu16_sel.return+1
     sta.z mulu16_sel.return_1+1
-    // unsigned int x3 = mulu16_sel(x2, x1, 1)
-    // mulu16_sel(x3, $10000/6, 1)
+    // unsigned int x3_6 = mulu16_sel(x3, $10000/6, 1)
+  // u[2.14] x^3
     ldx #1
     lda #<$10000/6
     sta.z mulu16_sel.v2
     lda #>$10000/6
     sta.z mulu16_sel.v2+1
     jsr mulu16_sel
-    // mulu16_sel(x3, $10000/6, 1)
     // unsigned int x3_6 = mulu16_sel(x3, $10000/6, 1)
     // unsigned int usinx = x1 - x3_6
+    // u[1.15] x^3/6;
     lda.z x1
     sec
     sbc.z x3_6
@@ -679,29 +686,30 @@ sin16s: {
     lda.z x1+1
     sbc.z x3_6+1
     sta.z usinx+1
-    // mulu16_sel(x3, x1, 0)
+    // unsigned int x4 = mulu16_sel(x3, x1, 0)
     lda.z x1
     sta.z mulu16_sel.v2
     lda.z x1+1
     sta.z mulu16_sel.v2+1
+  // u[1.15] x - x^3/6
     ldx #0
     jsr mulu16_sel
-    // mulu16_sel(x3, x1, 0)
+    // unsigned int x4 = mulu16_sel(x3, x1, 0)
     lda.z mulu16_sel.return
     sta.z mulu16_sel.return_1
     lda.z mulu16_sel.return+1
     sta.z mulu16_sel.return_1+1
-    // unsigned int x4 = mulu16_sel(x3, x1, 0)
-    // mulu16_sel(x4, x1, 0)
+    // unsigned int x5 = mulu16_sel(x4, x1, 0)
     lda.z x1
     sta.z mulu16_sel.v2
     lda.z x1+1
     sta.z mulu16_sel.v2+1
+  // u[3.13] x^4
     ldx #0
     jsr mulu16_sel
-    // mulu16_sel(x4, x1, 0)
     // unsigned int x5 = mulu16_sel(x4, x1, 0)
     // unsigned int x5_128 = x5>>4
+    // u[4.12] x^5
     lsr.z x5_128+1
     ror.z x5_128
     lsr.z x5_128+1
@@ -711,8 +719,8 @@ sin16s: {
     lsr.z x5_128+1
     ror.z x5_128
     // usinx = usinx + x5_128
-    lda.z usinx
     clc
+    lda.z usinx
     adc.z x5_128
     sta.z usinx
     lda.z usinx+1
@@ -722,8 +730,8 @@ sin16s: {
     cpy #0
     beq __b3
     // sinx = -(signed int)usinx
-    sec
     lda #0
+    sec
     sbc.z sinx
     sta.z sinx
     lda #0
@@ -734,12 +742,13 @@ sin16s: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $f
+    .label dst = $10
     lda #<str
     sta.z dst
     lda #>str
@@ -767,7 +776,7 @@ memset: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -781,7 +790,7 @@ print_char: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -807,12 +816,12 @@ print_uchar: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp($12) dividend, word zp($19) rem)
+// __zp($e) unsigned int divr16u(__zp($12) unsigned int dividend, unsigned int divisor, __zp(2) unsigned int rem)
 divr16u: {
-    .label rem = $19
+    .label rem = 2
     .label dividend = $12
-    .label quotient = $2a
-    .label return = $2a
+    .label quotient = $e
+    .label return = $e
     ldx #0
     txa
     sta.z quotient
@@ -821,11 +830,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -872,11 +881,11 @@ divr16u: {
 }
 // Calculate val*val for two unsigned char values - the result is 8 selected bits of the 16-bit result.
 // The select parameter indicates how many of the highest bits of the 16-bit result to skip
-// mulu8_sel(byte register(X) v1, byte register(Y) v2, byte zp($11) select)
+// __register(A) char mulu8_sel(__register(X) char v1, __register(Y) char v2, __zp($1c) char select)
 mulu8_sel: {
-    .label __0 = $19
-    .label __1 = $19
-    .label select = $11
+    .label __0 = 2
+    .label __1 = 2
+    .label select = $1c
     // mul8u(v1, v2)
     tya
     jsr mul8u
@@ -889,21 +898,21 @@ mulu8_sel: {
     dey
     bne !-
   !e:
-    // >mul8u(v1, v2)<<select
+    // BYTE1(mul8u(v1, v2)<<select)
     lda.z __1+1
     // }
     rts
 }
 // Calculate val*val for two unsigned int values - the result is 16 selected bits of the 32-bit result.
 // The select parameter indicates how many of the highest bits of the 32-bit result to skip
-// mulu16_sel(word zp($19) v1, word zp($12) v2, byte register(X) select)
+// __zp($e) unsigned int mulu16_sel(__zp(2) unsigned int v1, __zp($12) unsigned int v2, __register(X) char select)
 mulu16_sel: {
-    .label __0 = $24
-    .label __1 = $24
-    .label v1 = $19
+    .label __0 = 4
+    .label __1 = 4
+    .label v1 = 2
     .label v2 = $12
-    .label return = $2a
-    .label return_1 = $19
+    .label return = $e
+    .label return_1 = 2
     // mul16u(v1, v2)
     lda.z v1
     sta.z mul16u.a
@@ -921,7 +930,7 @@ mulu16_sel: {
     dex
     bne !-
   !e:
-    // >mul16u(v1, v2)<<select
+    // WORD1(mul16u(v1, v2)<<select)
     lda.z __1+2
     sta.z return
     lda.z __1+3
@@ -930,11 +939,11 @@ mulu16_sel: {
     rts
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a, byte register(A) b)
+// __zp(2) unsigned int mul8u(__register(X) char a, __register(A) char b)
 mul8u: {
-    .label return = $19
-    .label mb = $22
-    .label res = $19
+    .label return = 2
+    .label mb = 8
+    .label res = 2
     // unsigned int mb = b
     sta.z mb
     lda #0
@@ -955,8 +964,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -973,13 +982,13 @@ mul8u: {
     jmp __b1
 }
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
-// mul16u(word zp($2a) a, word zp($12) b)
+// __zp(4) unsigned long mul16u(__zp($e) unsigned int a, __zp($12) unsigned int b)
 mul16u: {
-    .label a = $2a
+    .label a = $e
     .label b = $12
-    .label return = $24
-    .label mb = $14
-    .label res = $24
+    .label return = 4
+    .label mb = $a
+    .label res = 4
     // unsigned long mb = b
     lda.z b
     sta.z mb
@@ -1009,8 +1018,8 @@ mul16u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1

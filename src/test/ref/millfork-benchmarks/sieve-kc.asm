@@ -1,5 +1,7 @@
-// A lightweight library for printing on the C64.
-// Printing with this library is done by calling print_ function for each element
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="sieve-kc.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -11,11 +13,11 @@
   .const COUNT = $4000
   .const SQRT_COUNT = $80
   .label print_screen = $400
-  .label last_time = 6
-  .label print_line_cursor = 2
+  .label last_time = $a
+  .label print_line_cursor = 4
   .label Ticks = 8
-  .label Ticks_1 = $a
-  .label print_char_cursor = 4
+  .label Ticks_1 = 6
+  .label print_char_cursor = 2
 .segment Code
 __start: {
     // unsigned int last_time
@@ -63,8 +65,8 @@ start: {
     rts
 }
 round: {
-    .label p = 2
-    .label S = 4
+    .label p = 4
+    .label S = 2
     lda #<Sieve
     sta.z p
     lda #>Sieve
@@ -170,17 +172,17 @@ end: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($a) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = $a
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -214,7 +216,7 @@ print_ln: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -237,7 +239,7 @@ print_uchar: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

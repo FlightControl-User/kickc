@@ -11,8 +11,8 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label sw = 2
-    .label w = 4
+    .label sw = 4
+    .label w = 2
     ldx #0
     lda #<-$14
     sta.z sw
@@ -48,17 +48,16 @@ main: {
     inc.z w+1
   !:
     lda.z w+1
-    cmp #>$28
     bne __b2
     lda.z w
-    cmp #<$28
+    cmp #$28
     bne __b2
     // }
     rts
 }
-// outsw(signed word zp(4) sw)
+// void outsw(__zp(2) int sw)
 outsw: {
-    .label sw = 4
+    .label sw = 2
     // if(sw<0)
     lda.z sw+1
     bpl __b1
@@ -66,8 +65,8 @@ outsw: {
     lda #'-'
     jsr out
     // sw = -sw
-    sec
     lda #0
+    sec
     sbc.z sw
     sta.z sw
     lda #0
@@ -79,51 +78,51 @@ outsw: {
     // }
     rts
 }
-// outw(word zp(4) w)
+// void outw(__zp(2) unsigned int w)
 outw: {
-    .label w = 4
-    // >w
+    .label w = 2
+    // BYTE1(w)
     lda.z w+1
-    // (>w)<<4
+    // BYTE1(w)<<4
     asl
     asl
     asl
     asl
-    // out(HEXTAB[(>w)<<4])
+    // out(HEXTAB[BYTE1(w)<<4])
     tay
     lda HEXTAB,y
     jsr out
-    // >w
+    // BYTE1(w)
     lda.z w+1
-    // (>w)&0x0f
+    // BYTE1(w)&0x0f
     and #$f
-    // out(HEXTAB[(>w)&0x0f])
+    // out(HEXTAB[BYTE1(w)&0x0f])
     tay
     lda HEXTAB,y
     jsr out
-    // <w
+    // BYTE0(w)
     lda.z w
-    // (<w)<<4
+    // BYTE0(w)<<4
     asl
     asl
     asl
     asl
-    // out(HEXTAB[(<w)<<4])
+    // out(HEXTAB[BYTE0(w)<<4])
     tay
     lda HEXTAB,y
     jsr out
-    // <w
+    // BYTE0(w)
     lda.z w
-    // (<w)&0x0f
+    // BYTE0(w)&0x0f
     and #$f
-    // out(HEXTAB[(<w)&0x0f])
+    // out(HEXTAB[BYTE0(w)&0x0f])
     tay
     lda HEXTAB,y
     jsr out
     // }
     rts
 }
-// out(byte register(A) c)
+// void out(__register(A) char c)
 out: {
     // idx++;
     inx

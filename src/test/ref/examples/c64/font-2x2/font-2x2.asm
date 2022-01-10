@@ -7,14 +7,16 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
+  /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
   .const PROCPORT_RAM_CHARROM = 1
-  // BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
+  /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
   .const PROCPORT_BASIC_KERNEL_IO = 7
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The address of the CHARGEN character set
+  /// The address of the CHARGEN character set
   .label CHARGEN = $d000
   .label SCREEN = $400
   .label FONT_ORIGINAL = $2000
@@ -22,23 +24,24 @@
 .segment Code
 main: {
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>FONT_COMPRESSED)/4&$f
-    .label c = 3
-    .label x = 4
-    .label y = 2
+    .label c = $e
+    .label x = $11
+    .label y = $12
     // asm
     // Create 2x2 font from CHARGEN
     sei
     // *PROCPORT = PROCPORT_RAM_CHARROM
     lda #PROCPORT_RAM_CHARROM
-    sta PROCPORT
+    sta.z PROCPORT
     // font_2x2(CHARGEN, FONT_ORIGINAL)
     jsr font_2x2
     // *PROCPORT = PROCPORT_BASIC_KERNEL_IO
     lda #PROCPORT_BASIC_KERNEL_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
-    // font_compress(FONT_ORIGINAL, FONT_COMPRESSED, FONT_COMPRESSED_MAP)
+    // char size = font_compress(FONT_ORIGINAL, FONT_COMPRESSED, FONT_COMPRESSED_MAP)
+  // Compress the font finding identical characters
     jsr font_compress
     // *D018 = toD018(SCREEN, FONT_COMPRESSED)
     // Show compressed font
@@ -76,19 +79,20 @@ main: {
     jmp __b4
 }
 // Create a 2x2-font by doubling all pixels of the 64 first chars
+// void font_2x2(char *font_original, char *font_2x2)
 font_2x2: {
-    .label __5 = $f
-    .label __7 = $f
-    .label next_2x2_left = $11
-    .label next_2x2_right = $d
-    .label glyph_bits = 6
-    .label glyph_bits_2x2 = $f
-    .label l2 = 5
-    .label l = 8
-    .label next_2x2_left_1 = $b
-    .label next_2x2 = $11
-    .label next_original = 9
-    .label c = 7
+    .label __5 = 6
+    .label __7 = 6
+    .label next_2x2_left = 4
+    .label next_2x2_right = 2
+    .label glyph_bits = 8
+    .label glyph_bits_2x2 = 6
+    .label l2 = $c
+    .label l = $d
+    .label next_2x2_left_1 = $a
+    .label next_2x2 = 4
+    .label next_original = $f
+    .label c = 9
     lda #0
     sta.z c
     lda #<CHARGEN
@@ -101,8 +105,8 @@ font_2x2: {
     sta.z next_2x2_left+1
   __b1:
     // char* next_2x2_right = next_2x2 + 0x40*8
-    clc
     lda.z next_2x2_left
+    clc
     adc #<$40*8
     sta.z next_2x2_right
     lda.z next_2x2_left+1
@@ -158,26 +162,26 @@ font_2x2: {
     iny
     cpy #8
     bne __b3
-    // >glyph_bits_2x2
+    // BYTE1(glyph_bits_2x2)
     lda.z glyph_bits_2x2+1
-    // next_2x2_left[l2] = >glyph_bits_2x2
+    // next_2x2_left[l2] = BYTE1(glyph_bits_2x2)
     // Put the generated 2x2-line into the 2x2-font twice
     ldy.z l2
     sta (next_2x2_left_1),y
     // l2+1
     iny
-    // >glyph_bits_2x2
-    // next_2x2_left[l2+1] = >glyph_bits_2x2
+    // BYTE1(glyph_bits_2x2)
+    // next_2x2_left[l2+1] = BYTE1(glyph_bits_2x2)
     sta (next_2x2_left_1),y
-    // <glyph_bits_2x2
+    // BYTE0(glyph_bits_2x2)
     lda.z glyph_bits_2x2
-    // next_2x2_right[l2] = <glyph_bits_2x2
+    // next_2x2_right[l2] = BYTE0(glyph_bits_2x2)
     ldy.z l2
     sta (next_2x2_right),y
     // l2+1
     iny
-    // <glyph_bits_2x2
-    // next_2x2_right[l2+1] = <glyph_bits_2x2
+    // BYTE0(glyph_bits_2x2)
+    // next_2x2_right[l2+1] = BYTE0(glyph_bits_2x2)
     sta (next_2x2_right),y
     // l2 += 2
     lda.z l2
@@ -189,16 +193,16 @@ font_2x2: {
     cmp.z l2
     bne __b8
     // next_2x2_left = next_2x2 + 0x80*8
-    clc
     lda.z next_2x2_left
+    clc
     adc #<$80*8
     sta.z next_2x2_left_1
     lda.z next_2x2_left+1
     adc #>$80*8
     sta.z next_2x2_left_1+1
     // next_2x2_right = next_2x2 + 0xc0*8
-    clc
     lda.z next_2x2_left
+    clc
     adc #<$c0*8
     sta.z next_2x2_right
     lda.z next_2x2_left+1
@@ -241,11 +245,12 @@ font_2x2: {
 // The compressed font is put into font_compressed and the compress_mapping is updated
 // so that compress_mapping[c] points to the char in font_compressed that is identical to char c in font_original
 // Returns the size of the compressed font (in chars)
+// __register(X) char font_compress(char *font_original, char *font_compressed, char *compress_mapping)
 font_compress: {
-    .label next_original = $11
-    .label i = 8
-    .label next_compressed = 9
-    .label font_size = 7
+    .label next_original = 4
+    .label i = $d
+    .label next_compressed = $f
+    .label font_size = 9
     lda #<FONT_COMPRESSED
     sta.z next_compressed
     lda #>FONT_COMPRESSED
@@ -258,11 +263,11 @@ font_compress: {
     lda #>FONT_ORIGINAL
     sta.z next_original+1
   __b1:
-    // font_find(next_original, font_compressed, font_size)
-    jsr font_find
-    // font_find(next_original, font_compressed, font_size)
-    txa
     // char found = font_find(next_original, font_compressed, font_size)
+  // Look for the char in font_compressed
+    jsr font_find
+    // char found = font_find(next_original, font_compressed, font_size)
+    txa
     // if(found==0xff)
     cmp #$ff
     bne __b7
@@ -314,12 +319,12 @@ font_compress: {
     jmp __b2
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(byte register(X) c)
+// void * memset(void *str, __register(X) char c, unsigned int num)
 memset: {
     .const num = $400
     .label str = SCREEN
     .label end = str+num
-    .label dst = $b
+    .label dst = $a
     lda #<str
     sta.z dst
     lda #>str
@@ -347,15 +352,15 @@ memset: {
     jmp __b1
 }
 // Show a 2x2 char on the screen at 2x2-position (x, y) using a font compress mapping
-// show(byte zp(3) c, byte register(X) x, byte register(A) y)
+// void show(__zp($e) char c, __register(X) char x, __register(A) char y, char *font_mapping)
 show: {
-    .label __0 = $f
-    .label __1 = $f
-    .label __7 = $f
-    .label c = 3
-    .label ptr = $f
-    .label __8 = $11
-    .label __9 = $f
+    .label __0 = 6
+    .label __1 = 6
+    .label __7 = 6
+    .label c = $e
+    .label ptr = 6
+    .label __8 = 4
+    .label __9 = 6
     // (unsigned int)y*80
     sta.z __7
     lda #0
@@ -368,8 +373,8 @@ show: {
     sta.z __8+1
     asl.z __8
     rol.z __8+1
-    lda.z __9
     clc
+    lda.z __9
     adc.z __8
     sta.z __9
     lda.z __9+1
@@ -384,8 +389,8 @@ show: {
     asl.z __0
     rol.z __0+1
     // SCREEN + (unsigned int)y*80
-    clc
     lda.z __1
+    clc
     adc #<SCREEN
     sta.z __1
     lda.z __1+1
@@ -432,11 +437,11 @@ show: {
 // Look for a glyph within a font
 // Only looks at the first font_size glyphs
 // Returns the index of the glyph within the font. Returns 0xff if the glyph is not found.
-// font_find(byte* zp($11) glyph, byte* zp($d) font, byte zp(7) font_size)
+// __register(X) char font_find(__zp(4) char *glyph, __zp(2) char *font, __zp(9) char font_size)
 font_find: {
-    .label glyph = $11
-    .label font_size = 7
-    .label font = $d
+    .label glyph = 4
+    .label font_size = 9
+    .label font = 2
     lda #<FONT_COMPRESSED
     sta.z font
     lda #>FONT_COMPRESSED

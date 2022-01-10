@@ -1,12 +1,16 @@
 // Random walk with color fading for Commodore Plus/4 / C16
-// Plus/4 / Commodore 16 registers and memory layout
-// http://zimmers.net/anonftp/pub/cbm/schematics/computers/plus4/264_Hardware_Spec.pdf
-// http://www.zimmers.net/anonftp/pub/cbm/schematics/computers/plus4/Plus_4_Technical_Docs.pdf
-// http://personalpages.tds.net/~rcarlsen/cbm/c16/C16_Service_Manual_314001-03_(1984_Oct).pdf
-// https://www.floodgap.com/retrobits/ckb/secret/264memory.txt
-// The MOS 7360/8360 TED chip used for graphics and sound in Plus/4 and Commodore 16
-// https://www.karlstechnology.com/commodore/TED7360-datasheet.pdf
-// http://mclauchlan.site.net.au/scott/C=Hacking/C-Hacking12/gfx.html
+/// @file
+/// Plus/4 / Commodore 16 registers and memory layout
+///
+/// http://zimmers.net/anonftp/pub/cbm/schematics/computers/plus4/264_Hardware_Spec.pdf
+/// http://www.zimmers.net/anonftp/pub/cbm/schematics/computers/plus4/Plus_4_Technical_Docs.pdf
+/// http://personalpages.tds.net/~rcarlsen/cbm/c16/C16_Service_Manual_314001-03_(1984_Oct).pdf
+/// https://www.floodgap.com/retrobits/ckb/secret/264memory.txt
+/// @file
+/// The MOS 7360/8360 TED chip used for graphics and sound in Plus/4 and Commodore 16
+///
+/// https://www.karlstechnology.com/commodore/TED7360-datasheet.pdf
+/// http://mclauchlan.site.net.au/scott/C=Hacking/C-Hacking12/gfx.html
   // Commodore 16 / Plus/4 executable PRG file
 .file [name="plus4-randomwalk.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -18,25 +22,25 @@
   .const OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
   .const OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
   .const OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
-  // Default address of screen luminance/color matrix
+  /// Default address of screen luminance/color matrix
   .label DEFAULT_COLORRAM = $800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $c00
-  // The TED chip controlling video and sound on the Plus/4 and Commodore 16
+  /// The TED chip controlling video and sound on the Plus/4 and Commodore 16
   .label TED = $ff00
   // The random state variable
-  .label rand_state = 3
+  .label rand_state = 2
 .segment Code
 main: {
-    .label __3 = 5
-    .label __6 = 9
-    .label __8 = 5
+    .label __3 = $d
+    .label __6 = $11
+    .label __8 = $d
     .label __10 = $b
-    .label __24 = 5
-    .label offset = 5
-    .label y = 2
-    .label __29 = 7
-    .label __30 = 5
+    .label __24 = $d
+    .label offset = $d
+    .label y = 6
+    .label __29 = $f
+    .label __30 = $d
     // memset(DEFAULT_SCREEN, 0xa0, 1000)
     ldx #$a0
     lda #<DEFAULT_SCREEN
@@ -84,8 +88,8 @@ main: {
     sta.z __29+1
     asl.z __29
     rol.z __29+1
-    lda.z __30
     clc
+    lda.z __30
     adc.z __29
     sta.z __30
     lda.z __30+1
@@ -106,8 +110,8 @@ main: {
     inc.z offset+1
   !:
     // VISITS+offset
-    clc
     lda.z offset
+    clc
     adc #<VISITS
     sta.z __6
     lda.z offset+1
@@ -122,8 +126,8 @@ main: {
     lda (__6),y
     tay
     // DEFAULT_COLORRAM+offset
-    clc
     lda.z __8
+    clc
     adc #<DEFAULT_COLORRAM
     sta.z __8
     lda.z __8+1
@@ -139,7 +143,7 @@ main: {
     sta (__8),y
     // rand()
     jsr rand
-    // char rnd = >rand()
+    // char rnd = BYTE1(rand())
     ldy.z __10+1
     // rnd & 0x80
     tya
@@ -201,14 +205,14 @@ main: {
     jmp __b6
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp(3) str, byte register(X) c)
+// void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
-    .label end = $d
-    .label dst = 3
-    .label str = 3
+    .label end = 4
+    .label dst = 2
+    .label str = 2
     // char* end = (char*)str + num
-    clc
     lda.z str
+    clc
     adc #<$3e8
     sta.z end
     lda.z str+1
@@ -241,9 +245,9 @@ memset: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = $d
-    .label __1 = $f
-    .label __2 = $11
+    .label __0 = 4
+    .label __1 = 7
+    .label __2 = 9
     .label return = $b
     // rand_state << 7
     lda.z rand_state+1

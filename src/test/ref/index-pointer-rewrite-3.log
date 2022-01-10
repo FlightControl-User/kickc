@@ -12,7 +12,7 @@ main::@1: scope:[main]  from main main::@2
   to:main::@return
 main::@2: scope:[main]  from main::@1
   main::i#3 = phi( main::@1/main::i#2 )
-  main::$1 = main::i#3 * SIZEOF_WORD
+  main::$1 = main::i#3 * SIZEOF_UNSIGNED_INT
   entities[main::$1] = 7
   main::i#1 = ++ main::i#3
   to:main::@1
@@ -22,7 +22,7 @@ main::@return: scope:[main]  from main::@1
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -31,17 +31,17 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-constant byte SIZEOF_WORD = 2
+__constant char SIZEOF_UNSIGNED_INT = 2
 void __start()
-constant word* entities[$19]  = { fill( $19, 0) }
+__constant unsigned int entities[$19] = { fill( $19, 0) }
 void main()
-bool~ main::$0
-word~ main::$1
-word main::i
-word main::i#0
-word main::i#1
-word main::i#2
-word main::i#3
+bool main::$0
+unsigned int main::$1
+unsigned int main::i
+unsigned int main::i#0
+unsigned int main::i#1
+unsigned int main::i#2
+unsigned int main::i#3
 
 Adding number conversion cast (unumber) $19 in main::$0 = main::i#2 < $19
 Adding number conversion cast (unumber) 7 in entities[main::$1] = 7
@@ -51,8 +51,8 @@ Successful SSA optimization Pass2InlineCast
 Simplifying constant integer cast $19
 Simplifying constant integer cast 7
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $19
-Finalized unsigned number type (byte) 7
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) 7
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias main::i#2 = main::i#3 
 Successful SSA optimization Pass2AliasElimination
@@ -67,15 +67,15 @@ Removing unused procedure block __start
 Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Rewriting multiplication to use shift [2] main::$1 = main::i#2 * SIZEOF_WORD
+Rewriting multiplication to use shift [2] main::$1 = main::i#2 * SIZEOF_UNSIGNED_INT
 Successful SSA optimization Pass2MultiplyToShiftRewriting
 Inlining constant with var siblings main::i#0
 Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
-Eliminating unused constant SIZEOF_WORD
+Eliminating unused constant SIZEOF_UNSIGNED_INT
 Successful SSA optimization PassNEliminateUnusedVars
-Finalized unsigned number type (byte) $19
-Finalized unsigned number type (byte) $19
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) $19
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 CALL GRAPH
@@ -108,11 +108,11 @@ main::@2: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 void main()
-word~ main::$1 22.0
-word*~ main::$2 22.0
-word main::i
-word main::i#1 22.0
-word main::i#2 8.8
+unsigned int main::$1 // 22.0
+unsigned int *main::$2 // 22.0
+unsigned int main::i
+unsigned int main::i#1 // 22.0
+unsigned int main::i#2 // 8.8
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -141,6 +141,8 @@ Uplift Scope []
 Uplifting [main] best 991 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$1 ] zp[2]:6 [ main::$2 ] 
 Uplifting [] best 991 combination 
 Coalescing zero page register [ zp[2]:4 [ main::$1 ] ] with [ zp[2]:6 [ main::$2 ] ] - score: 1
+Allocated (was zp[2]:4) zp[2]:2 [ main::$1 main::$2 ]
+Allocated (was zp[2]:2) zp[2]:4 [ main::i#2 main::i#1 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -159,9 +161,9 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 4
-    .label i = 2
-    .label __2 = 4
+    .label __1 = 2
+    .label i = 4
+    .label __2 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -194,8 +196,8 @@ main: {
     rol
     sta.z __1+1
     // [5] main::$2 = entities + main::$1 -- pwuz1=pwuc1_plus_vwuz1 
-    clc
     lda.z __2
+    clc
     adc #<entities
     sta.z __2
     lda.z __2+1
@@ -234,16 +236,16 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-constant word* entities[$19]  = { fill( $19, 0) }
+__constant unsigned int entities[$19] = { fill( $19, 0) }
 void main()
-word~ main::$1 zp[2]:4 22.0
-word*~ main::$2 zp[2]:4 22.0
-word main::i
-word main::i#1 i zp[2]:2 22.0
-word main::i#2 i zp[2]:2 8.8
+unsigned int main::$1 // zp[2]:2 22.0
+unsigned int *main::$2 // zp[2]:2 22.0
+unsigned int main::i
+unsigned int main::i#1 // i zp[2]:4 22.0
+unsigned int main::i#2 // i zp[2]:4 8.8
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:4 [ main::$1 main::$2 ]
+zp[2]:4 [ main::i#2 main::i#1 ]
+zp[2]:2 [ main::$1 main::$2 ]
 
 
 FINAL ASSEMBLER
@@ -265,9 +267,9 @@ Score: 911
 .segment Code
   // main
 main: {
-    .label __1 = 4
-    .label i = 2
-    .label __2 = 4
+    .label __1 = 2
+    .label i = 4
+    .label __2 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -298,8 +300,8 @@ main: {
     rol
     sta.z __1+1
     // [5] main::$2 = entities + main::$1 -- pwuz1=pwuc1_plus_vwuz1 
-    clc
     lda.z __2
+    clc
     adc #<entities
     sta.z __2
     lda.z __2+1

@@ -1,0 +1,6 @@
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_UNION_DATA = 2
+__loadstore union Data data = {} // mem[2]
+void main()
+
+mem[2] [ data ]

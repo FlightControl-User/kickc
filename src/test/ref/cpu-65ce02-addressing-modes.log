@@ -12,7 +12,7 @@ main::@return: scope:[main]  from main
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -22,7 +22,7 @@ __start::@return: scope:[__start]  from __start::@1
 
 SYMBOL TABLE SSA
 void __start()
-constant byte* far[]  = { $60 }
+__constant char far[] = { $60 }
 void main()
 
 Removing unused procedure __start
@@ -30,7 +30,7 @@ Removing unused procedure block __start
 Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Finalized unsigned number type (word) $2000
+Finalized unsigned number type (unsigned int) $2000
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
 
@@ -89,8 +89,8 @@ main: {
     ldx.z $12,y
     lda ($12,x)
     lda ($12),y
-    ora.z ($12),z
-    lda.z ($12,sp),y
+    ora ($12),z
+    lda ($12,sp),y
     lda $1234
     lda $1234,x
     lda $1234,y
@@ -121,7 +121,7 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
-constant byte* far[]  = { $60 }
+__constant char far[] = { $60 }
 void main()
 
 
@@ -155,8 +155,8 @@ main: {
     ldx.z $12,y
     lda ($12,x)
     lda ($12),y
-    ora.z ($12),z
-    lda.z ($12,sp),y
+    ora ($12),z
+    lda ($12,sp),y
     lda $1234
     lda $1234,x
     lda $1234,y

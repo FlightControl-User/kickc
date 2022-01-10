@@ -7,24 +7,39 @@
 .segmentdef Code [start=$810]
 .segmentdef Data [startAfter="Code"]
 .segmentdef Init [startAfter="Data"]
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
-  // The offset of the sprite pointers from the screen start address
+  /// The offset of the sprite pointers from the screen start address
   .const OFFSET_SPRITE_PTRS = $3f8
+  /// $D011 Control Register #1 Bit#7: RST8 9th Bit for $D012 Rasterline counter
   .const VICII_RST8 = $80
+  /// $D011 Control Register #1 Bit#6: ECM Turn Extended Color Mode on/off
   .const VICII_ECM = $40
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in all three areas 0xA000, 0xD000, 0xE000
+  /// RAM in all three areas 0xA000, 0xD000, 0xE000
   .const PROCPORT_RAM_ALL = 0
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const RED = 2
   .const BLUE = 6
@@ -85,34 +100,66 @@
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITE0_COLOR = $27
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITE1_COLOR = $28
   .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
-  .const SIZEOF_BYTE = 1
+  .const SIZEOF_CHAR = 1
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D011 Control Register #1
+  /// - Bit#0-#2: YSCROLL Screen Soft Scroll Vertical
+  /// - Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
+  /// - Bit#4: DEN Switch VIC-II output on/off
+  /// - Bit#5: BMM Turn Bitmap Mode on/off
+  /// - Bit#6: ECM Turn Extended Color Mode on/off
+  /// - Bit#7: RST8 9th Bit for $D012 Rasterline counter
+  /// Initial Value: %10011011
   .label VICII_CONTROL1 = $d011
+  /// $D016 Control register 2
+  /// -  Bit#0-#2: XSCROLL Screen Soft Scroll Horizontal
+  /// -  Bit#3: CSEL Switch betweem 40 or 38 visible columns
+  ///           CSEL|   Display window width   | First X coo. | Last X coo.
+  ///           ----+--------------------------+--------------+------------
+  ///             0 | 38 characters/304 pixels |   31 ($1f)   |  334 ($14e)
+  ///             1 | 40 characters/320 pixels |   24 ($18)   |  343 ($157)
+  /// -  Bit#4: MCM Turn Multicolor Mode on/off
+  /// -  Bit#5-#7: not used
+  /// Initial Value: %00001000
   .label VICII_CONTROL2 = $d016
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
-  // VIC II IRQ Status Register
+  /// VIC II IRQ Status Register
   .label IRQ_STATUS = $d019
-  // Channel 1 Frequency High byte
+  /// Channel 1 Frequency High byte
   .label SID_CH1_FREQ_HI = $d401
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The SID MOS 6581/8580
+  /// The SID MOS 6581/8580
   .label SID = $d400
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // CIA#1 Interrupt for reading in ASM
+  /// CIA#1 Interrupt for reading in ASM
   .label CIA1_INTERRUPT = $dc0d
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
   // Graphics Bank 1
   // Address of the sprites
@@ -169,116 +216,116 @@
   // Pointer to the music play routine
   .label musicPlay = INTRO_MUSIC+6
   // Is the pacman eating sound enabled
-  .label pacman_ch1_enabled = $d
+  .label pacman_ch1_enabled = $6e
   // Index into the eating sound
-  .label pacman_ch1_idx = $e
+  .label pacman_ch1_idx = $66
   // Pointer to the tile to render in the logic code
-  .label logic_tile_ptr = $f
+  .label logic_tile_ptr = $1a
   // The x-column of the tile to render
-  .label logic_tile_xcol = $11
+  .label logic_tile_xcol = $1c
   // The y-fine of the tile to render
-  .label logic_tile_yfine = $12
+  .label logic_tile_yfine = $1d
   // The ID*4 of the left tile to render
-  .label logic_tile_left_idx = $13
+  .label logic_tile_left_idx = $4d
   // The ID*4 of the right tile to render
-  .label logic_tile_right_idx = $14
+  .label logic_tile_right_idx = $4e
   // Variables used by the logic-code renderer and restorer
-  .label left_render_index_xcol = $15
-  .label left_canvas = $17
-  .label left_ypos_inc_offset = $19
-  .label rigt_render_index_xcol = $1a
-  .label rigt_canvas = $1c
-  .label rigt_ypos_inc_offset = $1e
+  .label left_render_index_xcol = $4f
+  .label left_canvas = $51
+  .label left_ypos_inc_offset = $53
+  .label rigt_render_index_xcol = $54
+  .label rigt_canvas = $56
+  .label rigt_ypos_inc_offset = $58
   // The high-byte of the start-address of the canvas currently being rendered to
-  .label canvas_base_hi = $1f
+  .label canvas_base_hi = $20
   // The offset used for bobs_restore - used to achieve double buffering
-  .label bobs_restore_base = $20
+  .label bobs_restore_base = $21
   // Sprite settings used for the top/side/bottom sprites. 
   // Used for achieving single-color sprites on the splash and multi-color sprites in the game
-  .label top_sprites_color = $21
-  .label top_sprites_mc = $22
-  .label side_sprites_color = $23
-  .label side_sprites_mc = $24
-  .label bottom_sprites_color = $25
-  .label bottom_sprites_mc = $26
+  .label top_sprites_color = $1e
+  .label top_sprites_mc = $3a
+  .label side_sprites_color = $16
+  .label side_sprites_mc = $17
+  .label bottom_sprites_color = $18
+  .label bottom_sprites_mc = $19
   // The number of pills left
-  .label pill_count = $27
+  .label pill_count = $59
   // 1 When pacman wins
-  .label pacman_wins = $29
+  .label pacman_wins = $1f
   // The number of pacman lives left
-  .label pacman_lives = $2a
+  .label pacman_lives = $23
   // Signal for playing th next music frame during the intro
-  .label music_play_next = $2b
+  .label music_play_next = $15
   // 0: intro, 1: game
-  .label phase = $2c
+  .label phase = $3d
   // The double buffer frame (0=BANK_1, 1=BANK_2)
-  .label frame = $2d
+  .label frame = $6d
   // The animation frame IDX (within the current direction) [0-3] 
-  .label anim_frame_idx = $2e
+  .label anim_frame_idx = $68
   // Pacman x fine position (0-99). 
-  .label pacman_xfine = $2f
+  .label pacman_xfine = $47
   // Pacman y fine position (0-70). 
-  .label pacman_yfine = $30
+  .label pacman_yfine = $48
   // The pacman movement current direction 
-  .label pacman_direction = $31
+  .label pacman_direction = $34
   // Pacman movement substep (0: on tile, 1: between tiles). 
-  .label pacman_substep = $32
+  .label pacman_substep = $2c
   // Mode determining ghost target mode. 0: chase, 1: scatter
-  .label ghosts_mode = $33
+  .label ghosts_mode = $67
   // Counts frames to change ghost mode (7 seconds scatter, 20 seconds chase )
-  .label ghosts_mode_count = $34
+  .label ghosts_mode_count = $2b
   // Ghost 1 x fine position (0-99). 
-  .label ghost1_xfine = $35
+  .label ghost1_xfine = $3b
   // Ghost 1 y fine position (0-70). 
-  .label ghost1_yfine = $36
+  .label ghost1_yfine = $3c
   // Ghost 1 movement current direction 
-  .label ghost1_direction = $37
+  .label ghost1_direction = $35
   // Ghost 1 movement substep (0: on tile, 1: between tiles). 
-  .label ghost1_substep = $38
+  .label ghost1_substep = $2d
   // Ghost 1 movement should be reversed  (0: normal, 1: reverse direction)
-  .label ghost1_reverse = $39
+  .label ghost1_reverse = $69
   // Ghost 1 respawn timer
-  .label ghost1_respawn = $3a
+  .label ghost1_respawn = $26
   // Ghost 2 x fine position (0-99). 
-  .label ghost2_xfine = $3b
+  .label ghost2_xfine = $3e
   // Ghost 2 y fine position (0-70). 
-  .label ghost2_yfine = $3c
+  .label ghost2_yfine = $3f
   // Ghost 2 movement current direction 
-  .label ghost2_direction = $3d
+  .label ghost2_direction = $36
   // Ghost 2 movement substep (0: on tile, 1: between tiles). 
-  .label ghost2_substep = $3e
+  .label ghost2_substep = $2e
   // Ghost 2 movement should be reversed  (0: normal, 1: reverse direction)
-  .label ghost2_reverse = $3f
+  .label ghost2_reverse = $6a
   // Ghost 2 respawn timer
-  .label ghost2_respawn = $40
+  .label ghost2_respawn = $28
   // Ghost 3 x fine position (0-99). 
-  .label ghost3_xfine = $41
+  .label ghost3_xfine = $40
   // Ghost 3 y fine position (0-70). 
   .label ghost3_yfine = $42
   // Ghost 3 movement current direction 
-  .label ghost3_direction = $43
+  .label ghost3_direction = $38
   // Ghost 3 movement substep (0: on tile, 1: between tiles). 
-  .label ghost3_substep = $44
+  .label ghost3_substep = $2f
   // Ghost 3 movement should be reversed  (0: normal, 1: reverse direction)
-  .label ghost3_reverse = $45
+  .label ghost3_reverse = $6b
   // Ghost 3 respawn timer
-  .label ghost3_respawn = $46
+  .label ghost3_respawn = $29
   // Ghost 4 x fine position (0-99). 
-  .label ghost4_xfine = $47
+  .label ghost4_xfine = $43
   // Ghost 4 y fine position (0-70). 
-  .label ghost4_yfine = $48
+  .label ghost4_yfine = $44
   // Ghost 4 movement current direction 
-  .label ghost4_direction = $49
+  .label ghost4_direction = $39
   // Ghost 4 movement substep (0: on tile, 1: between tiles). 
-  .label ghost4_substep = $4a
+  .label ghost4_substep = $30
   // Ghost 4 movement should be reversed  (0: normal, 1: reverse direction)
-  .label ghost4_reverse = $4b
+  .label ghost4_reverse = $6c
   // Ghost 4 respawn timer
-  .label ghost4_respawn = $4c
+  .label ghost4_respawn = $2a
   // Game logic sub-step [0-7]. Each frame a different sub-step is animated
-  .label game_logic_substep = $4d
+  .label game_logic_substep = $5c
   // 1 when the game is playable and characters should move around
-  .label game_playable = $4e
+  .label game_playable = $41
 .segment Code
 __start: {
     // volatile char pacman_ch1_enabled = 0
@@ -521,7 +568,7 @@ irq_screen_top: {
     // Change graphics bank
     lda #toDd002_return
     sta CIA2
-    // canvas_base_hi = >SPRITES_2
+    // canvas_base_hi = BYTE1(SPRITES_2)
     // Set the next canvas base address
     lda #>SPRITES_2
     sta.z canvas_base_hi
@@ -573,7 +620,7 @@ irq_screen_top: {
     // Change graphics bank
     lda #toDd001_return
     sta CIA2
-    // canvas_base_hi = >SPRITES_1
+    // canvas_base_hi = BYTE1(SPRITES_1)
     // Set the next canvas base address
     lda #>SPRITES_1
     sta.z canvas_base_hi
@@ -597,24 +644,24 @@ main: {
 }
 // Perform game logic such as moving pacman and ghosts
 game_logic: {
-    .label __67 = $51
-    .label __71 = $51
-    .label __210 = $50
-    .label ghost_frame_idx = 2
-    .label pacman_xtile = $4f
-    .label ytiles = $51
-    .label ghost4_xtile = $53
-    .label ghost4_ytile = 4
-    .label target_ytile = 3
-    .label ghost3_xtile = $54
-    .label ghost3_ytile = 4
-    .label target_ytile1 = 3
-    .label ghost2_xtile = $55
-    .label ghost2_ytile = 4
-    .label target_ytile2 = 3
-    .label ghost1_xtile = $56
-    .label ghost1_ytile = 4
-    .label target_ytile3 = 3
+    .label __67 = $45
+    .label __71 = $45
+    .label __210 = $5d
+    .label ghost_frame_idx = $49
+    .label pacman_xtile = $5b
+    .label ytiles = $45
+    .label ghost4_xtile = $5e
+    .label ghost4_ytile = $5f
+    .label target_ytile = $27
+    .label ghost3_xtile = $60
+    .label ghost3_ytile = $61
+    .label target_ytile1 = $27
+    .label ghost2_xtile = $62
+    .label ghost2_ytile = $63
+    .label target_ytile2 = $27
+    .label ghost1_xtile = $64
+    .label ghost1_ytile = $65
+    .label target_ytile3 = $27
     // if(game_playable==0)
     lda.z game_playable
     bne __b1
@@ -880,16 +927,16 @@ game_logic: {
     sta.z ghost4_reverse
   __b48:
     // char pacman_xtile = pacman_xfine/2
+    // Examine if pacman is on a pill tile - and handle it
     lda.z pacman_xfine
     lsr
     sta.z pacman_xtile
     // char pacman_ytile = pacman_yfine/2
     lda.z pacman_yfine
     lsr
-    // LEVEL_TILES + LEVEL_YTILE_OFFSET[pacman_ytile]
+    // char* ytiles = LEVEL_TILES + LEVEL_YTILE_OFFSET[pacman_ytile]
     asl
     sta.z __210
-    // char* ytiles = LEVEL_TILES + LEVEL_YTILE_OFFSET[pacman_ytile]
     tay
     clc
     lda #<LEVEL_TILES
@@ -1258,6 +1305,7 @@ game_logic: {
     lda.z ghost4_reverse
     bne __b78
     // char ghost4_xtile = ghost4_xfine/2
+    // Examine open directions from the new tile to determine next action
     lda.z ghost4_xfine
     lsr
     sta.z ghost4_xtile
@@ -1265,10 +1313,9 @@ game_logic: {
     lda.z ghost4_yfine
     lsr
     sta.z ghost4_ytile
-    // level_tile_directions(ghost4_xtile, ghost4_ytile)
+    // char open_directions = level_tile_directions(ghost4_xtile, ghost4_ytile)
     ldx.z ghost4_xtile
     jsr level_tile_directions
-    // level_tile_directions(ghost4_xtile, ghost4_ytile)
     // char open_directions = level_tile_directions(ghost4_xtile, ghost4_ytile)
     // open_directions &= DIRECTION_ELIMINATE[ghost4_direction]
     // Eliminate the direction ghost came from
@@ -1300,6 +1347,8 @@ game_logic: {
     // choose_direction( open_directions, ghost4_xtile, ghost4_ytile, target_xtile, target_ytile )
     sty.z choose_direction.open_directions
     ldy.z ghost4_xtile
+    lda.z ghost4_ytile
+    sta.z choose_direction.ghost_ytile
     jsr choose_direction
     // choose_direction( open_directions, ghost4_xtile, ghost4_ytile, target_xtile, target_ytile )
     lda.z choose_direction.return
@@ -1427,6 +1476,7 @@ game_logic: {
     lda.z ghost3_reverse
     bne __b95
     // char ghost3_xtile = ghost3_xfine/2
+    // Examine open directions from the new tile to determine next action
     lda.z ghost3_xfine
     lsr
     sta.z ghost3_xtile
@@ -1434,10 +1484,9 @@ game_logic: {
     lda.z ghost3_yfine
     lsr
     sta.z ghost3_ytile
-    // level_tile_directions(ghost3_xtile, ghost3_ytile)
+    // char open_directions = level_tile_directions(ghost3_xtile, ghost3_ytile)
     ldx.z ghost3_xtile
     jsr level_tile_directions
-    // level_tile_directions(ghost3_xtile, ghost3_ytile)
     // char open_directions = level_tile_directions(ghost3_xtile, ghost3_ytile)
     // open_directions &= DIRECTION_ELIMINATE[ghost3_direction]
     // Eliminate the direction ghost came from
@@ -1469,6 +1518,8 @@ game_logic: {
     // choose_direction( open_directions, ghost3_xtile, ghost3_ytile, target_xtile, target_ytile )
     sty.z choose_direction.open_directions
     ldy.z ghost3_xtile
+    lda.z ghost3_ytile
+    sta.z choose_direction.ghost_ytile
     jsr choose_direction
     // choose_direction( open_directions, ghost3_xtile, ghost3_ytile, target_xtile, target_ytile )
     lda.z choose_direction.return
@@ -1597,6 +1648,7 @@ game_logic: {
     lda.z ghost2_reverse
     bne __b112
     // char ghost2_xtile = ghost2_xfine/2
+    // Examine open directions from the new tile to determine next action
     lda.z ghost2_xfine
     lsr
     sta.z ghost2_xtile
@@ -1604,10 +1656,9 @@ game_logic: {
     lda.z ghost2_yfine
     lsr
     sta.z ghost2_ytile
-    // level_tile_directions(ghost2_xtile, ghost2_ytile)
+    // char open_directions = level_tile_directions(ghost2_xtile, ghost2_ytile)
     ldx.z ghost2_xtile
     jsr level_tile_directions
-    // level_tile_directions(ghost2_xtile, ghost2_ytile)
     // char open_directions = level_tile_directions(ghost2_xtile, ghost2_ytile)
     // open_directions &= DIRECTION_ELIMINATE[ghost2_direction]
     // Eliminate the direction ghost came from
@@ -1639,6 +1690,8 @@ game_logic: {
     // choose_direction( open_directions, ghost2_xtile, ghost2_ytile, target_xtile, target_ytile )
     sty.z choose_direction.open_directions
     ldy.z ghost2_xtile
+    lda.z ghost2_ytile
+    sta.z choose_direction.ghost_ytile
     jsr choose_direction
     // choose_direction( open_directions, ghost2_xtile, ghost2_ytile, target_xtile, target_ytile )
     lda.z choose_direction.return
@@ -1768,6 +1821,7 @@ game_logic: {
     lda.z ghost1_reverse
     bne __b129
     // char ghost1_xtile = ghost1_xfine/2
+    // Examine open directions from the new tile to determine next action
     lda.z ghost1_xfine
     lsr
     sta.z ghost1_xtile
@@ -1775,10 +1829,9 @@ game_logic: {
     lda.z ghost1_yfine
     lsr
     sta.z ghost1_ytile
-    // level_tile_directions(ghost1_xtile, ghost1_ytile)
+    // char open_directions = level_tile_directions(ghost1_xtile, ghost1_ytile)
     ldx.z ghost1_xtile
     jsr level_tile_directions
-    // level_tile_directions(ghost1_xtile, ghost1_ytile)
     // char open_directions = level_tile_directions(ghost1_xtile, ghost1_ytile)
     // open_directions &= DIRECTION_ELIMINATE[ghost1_direction]
     // Eliminate the direction ghost came from
@@ -1810,6 +1863,8 @@ game_logic: {
     // choose_direction( open_directions, ghost1_xtile, ghost1_ytile, target_xtile, target_ytile )
     sty.z choose_direction.open_directions
     ldy.z ghost1_xtile
+    lda.z ghost1_ytile
+    sta.z choose_direction.ghost_ytile
     jsr choose_direction
     // choose_direction( open_directions, ghost1_xtile, ghost1_ytile, target_xtile, target_ytile )
     lda.z choose_direction.return
@@ -1924,15 +1979,15 @@ game_logic: {
     lda #0
     sta.z pacman_substep
     // char pacman_xtile = pacman_xfine/2
+    // Examine open directions from the new tile to determine next action
     lda.z pacman_xfine
     lsr
     tax
     // char pacman_ytile = pacman_yfine/2
     lda.z pacman_yfine
     lsr
-    // level_tile_directions(pacman_xtile, pacman_ytile)
+    // char open_directions = level_tile_directions(pacman_xtile, pacman_ytile)
     jsr level_tile_directions
-    // level_tile_directions(pacman_xtile, pacman_ytile)
     // char open_directions = level_tile_directions(pacman_xtile, pacman_ytile)
     tax
     // CIA1->PORT_A & 0x0f
@@ -1941,6 +1996,7 @@ game_logic: {
     // (CIA1->PORT_A & 0x0f)^0x0f
     eor #$f
     // char joy_directions = ((CIA1->PORT_A & 0x0f)^0x0f)*4
+    // Read joystick#2 - arrange bits to match DIRECTION
     asl
     asl
     // if(joy_directions!=0)
@@ -2017,7 +2073,7 @@ pacman_sound_play: {
     sta SID+OFFSET_STRUCT_MOS6581_SID_CH1_CONTROL
     // if(++pacman_ch1_idx==sizeof(PACMAN_CH1_FREQ_HI))
     inc.z pacman_ch1_idx
-    lda #$16*SIZEOF_BYTE
+    lda #$16*SIZEOF_CHAR
     cmp.z pacman_ch1_idx
     bne __breturn
     // pacman_ch1_idx = 0
@@ -2034,8 +2090,8 @@ pacman_sound_play: {
 splash_run: {
     .const toDd001_return = 3^(>SCREENS_1)/$40
     .const toD0181_return = 0
-    .label xpos = $59
-    .label i = 5
+    .label xpos = 5
+    .label i = $14
     // asm
     sei
     // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
@@ -2045,10 +2101,10 @@ splash_run: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Disable kernal & basic & IO
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_ALL
     lda #PROCPORT_RAM_ALL
-    sta PROCPORT
+    sta.z PROCPORT
     // memset((char*)0x4000, 0, 0xc00)
   // Reset memory to avoid crashes
     lda #<$4000
@@ -2161,25 +2217,25 @@ splash_run: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Disable kernal & basic - enable IO
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     ldx #0
     txa
     sta.z i
-  __b1:
+  __b2:
     // for(char i=0;i<8;i++)
     lda.z i
     cmp #8
-    bcs !__b2+
-    jmp __b2
-  !__b2:
+    bcs !__b3+
+    jmp __b3
+  !__b3:
     // CIA2->PORT_A = toDd00(SCREENS_1)
     // Set initial graphics bank
     lda #toDd001_return
     sta CIA2
-    // canvas_base_hi = >SPRITES_2
+    // canvas_base_hi = BYTE1(SPRITES_2)
     // Set initial render/restore buffer
     lda #>SPRITES_2
     sta.z canvas_base_hi
@@ -2234,20 +2290,20 @@ splash_run: {
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_MC
     ldx #0
   // Set initial Sprite Color
-  __b5:
+  __b6:
     // for(char i=0;i<8;i++)
     cpx #8
-    bcc __b6
+    bcc __b7
     // VICII->CONTROL2 = 0x08
     // Set VICII CONTROL2 ($d016) to 8 to allow ASL, LSR to be used for opening the border
     lda #8
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL2
     ldx #0
   // Move the bobs to the center to avoid interference while rendering the level
-  __b8:
+  __b9:
     // for(char i=0;i<4;i++)
     cpx #4
-    bcc __b9
+    bcc __b10
     // asm
     // Disable SID CH#3
     lda #1
@@ -2267,11 +2323,11 @@ splash_run: {
     lda #VICII_RSEL|VICII_DEN|VICII_ECM|VICII_BMM
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
   // Wait for line 0xfa (lower border)
-  __b11:
+  __b12:
     // while(VICII->RASTER!=0xfa)
     lda #$fa
     cmp VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
-    bne __b11
+    bne __b12
     // VICII->CONTROL1 &= ~(VICII_RST8|VICII_RSEL|VICII_DEN)
     // Open lower/upper border using RSEL - and disable all graphics (except sprites)
     // Set up RASTER IRQ to start at irq_screen_top() (RST8=0)
@@ -2306,18 +2362,18 @@ splash_run: {
     // Wait for fire
     lda #0
     sta.z music_play_next
-  __b13:
+  __b14:
     // joyfire()
     jsr joyfire
     // while(!joyfire())
     cmp #0
-    beq __b14
+    beq __b15
     // }
     rts
-  __b14:
+  __b15:
     // if(music_play_next)
     lda.z music_play_next
-    beq __b13
+    beq __b14
     // (*musicPlay)()
     //VICII->BG_COLOR=1;
     jsr musicPlay
@@ -2325,8 +2381,8 @@ splash_run: {
     //VICII->BG_COLOR=0;
     lda #0
     sta.z music_play_next
-    jmp __b13
-  __b9:
+    jmp __b14
+  __b10:
     // bobs_xcol[i] = 10
     lda #$a
     sta bobs_xcol,x
@@ -2338,15 +2394,15 @@ splash_run: {
     sta bobs_bob_id,x
     // for(char i=0;i<4;i++)
     inx
-    jmp __b8
-  __b6:
+    jmp __b9
+  __b7:
     // SPRITES_COLOR[i] = top_sprites_color
     lda.z top_sprites_color
     sta SPRITES_COLOR,x
     // for(char i=0;i<8;i++)
     inx
-    jmp __b5
-  __b2:
+    jmp __b6
+  __b3:
     // i*2
     lda.z i
     asl
@@ -2366,19 +2422,19 @@ splash_run: {
     txa
     lsr
     tax
-    // >xpos
+    // BYTE1(xpos)
     lda.z xpos+1
-    // if((>xpos))
+    // if(BYTE1(xpos))
     cmp #0
-    beq __b3
+    beq __b4
     // msb |=0x80
     txa
     ora #$80
     tax
-  __b3:
+  __b4:
     // for(char i=0;i<8;i++)
     inc.z i
-    jmp __b1
+    jmp __b2
   .segment Data
     // Sprite positions
     sprites_xpos: .word $1e7, $13f, $10f, $df, $af, $7f, $4f, $1f
@@ -2387,7 +2443,7 @@ splash_run: {
 // Initialize all data for gameplay and runs the game. 
 // Exits when the user has won or lost
 gameplay_run: {
-    .label __4 = $b
+    .label __4 = 9
     // asm
     sei
     ldx #0
@@ -2568,9 +2624,9 @@ gameplay_run: {
 // Returns when the user clicks the joystick button
 done_run: {
     // Show the win graphics
-    .label gfx = $59
-    .label ypos = 6
-    .label xcol = 5
+    .label gfx = 5
+    .label ypos = $10
+    .label xcol = $14
     // game_playable = 0
     // Stop the game play
     lda #0
@@ -2580,18 +2636,18 @@ done_run: {
     sta.z phase
     tax
   // Stop any sound
-  __b2:
+  __b4:
     // for(char i=0;i<0x2f;i++)
     cpx #$2f
-    bcs !__b3+
-    jmp __b3
-  !__b3:
+    bcs !__b5+
+    jmp __b5
+  !__b5:
     ldx #0
   // Move the bobs to the center to avoid interference while rendering the level
-  __b4:
+  __b6:
     // for(char i=0;i<4;i++)
     cpx #4
-    bcc __b5
+    bcc __b7
     // asm
     // Init music
     lda #0
@@ -2599,7 +2655,7 @@ done_run: {
     jsr musicInit
     // if(pacman_wins)
     lda.z pacman_wins
-    bne __b1
+    bne __b2
     // byteboozer_decrunch(GAMEOVER_GFX_CRUNCHED)
     lda #<GAMEOVER_GFX_CRUNCHED
     sta.z byteboozer_decrunch.crunched
@@ -2607,34 +2663,34 @@ done_run: {
     sta.z byteboozer_decrunch.crunched+1
     // decrunch game over graphics 
     jsr byteboozer_decrunch
-  __b6:
+  __b1:
     lda #<WIN_GFX
     sta.z gfx
     lda #>WIN_GFX
     sta.z gfx+1
     lda #0
     sta.z xcol
-  __b8:
+  __b9:
     // for(char xcol=0;xcol<25;xcol++)
     lda.z xcol
     cmp #$19
-    bcc __b7
+    bcc __b3
     // music_play_next = 0
     // Wait for fire
     lda #0
     sta.z music_play_next
-  __b13:
+  __b14:
     // joyfire()
     jsr joyfire
     // while(!joyfire())
     cmp #0
-    beq __b14
+    beq __b15
     // }
     rts
-  __b14:
+  __b15:
     // if(music_play_next)
     lda.z music_play_next
-    beq __b13
+    beq __b14
     // (*musicPlay)()
     //VICII->BG_COLOR=1;
     jsr musicPlay
@@ -2642,19 +2698,19 @@ done_run: {
     //VICII->BG_COLOR=0;
     lda #0
     sta.z music_play_next
-    jmp __b13
-  __b7:
+    jmp __b14
+  __b3:
     lda #0
     sta.z ypos
-  __b10:
+  __b11:
     // for(char ypos=0;ypos<25;ypos++)
     lda.z ypos
     cmp #$19
-    bcc __b11
+    bcc __b12
     // for(char xcol=0;xcol<25;xcol++)
     inc.z xcol
-    jmp __b8
-  __b11:
+    jmp __b9
+  __b12:
     // char pixels = *gfx++
     // Render 8px x 1px
     ldy #0
@@ -2669,8 +2725,8 @@ done_run: {
     jsr render
     // for(char ypos=0;ypos<25;ypos++)
     inc.z ypos
-    jmp __b10
-  __b1:
+    jmp __b11
+  __b2:
     // byteboozer_decrunch(WIN_GFX_CRUNCHED)
     lda #<WIN_GFX_CRUNCHED
     sta.z byteboozer_decrunch.crunched
@@ -2678,8 +2734,8 @@ done_run: {
     sta.z byteboozer_decrunch.crunched+1
     // decrunch win graphics 
     jsr byteboozer_decrunch
-    jmp __b6
-  __b5:
+    jmp __b1
+  __b7:
     // bobs_xcol[i] = 10
     lda #$a
     sta bobs_xcol,x
@@ -2691,14 +2747,14 @@ done_run: {
     sta bobs_bob_id,x
     // for(char i=0;i<4;i++)
     inx
-    jmp __b4
-  __b3:
+    jmp __b6
+  __b5:
     // ((char*)SID)[i] = 0
     lda #0
     sta SID,x
     // for(char i=0;i<0x2f;i++)
     inx
-    jmp __b2
+    jmp __b4
 }
 // Spawn pacman and all ghosts
 spawn_all: {
@@ -2767,17 +2823,16 @@ spawn_all: {
 // Get the open directions at a given (xtile, ytile) position
 // Returns the open DIRECTIONs as bits
 // If xtile of ytile is outside the legal range the empty tile (0) is returned
-// level_tile_directions(byte register(X) xtile, byte register(A) ytile)
+// __register(A) char level_tile_directions(__register(X) char xtile, __register(A) char ytile)
 level_tile_directions: {
-    .label ytiles = $5b
+    .label ytiles = $31
     // if(xtile>49 || ytile>36)
     cpx #$31+1
     bcs __b1
     cmp #$24+1
     bcs __b1
-    // LEVEL_TILES_DIRECTIONS + LEVEL_YTILE_OFFSET[ytile]
-    asl
     // char* ytiles = LEVEL_TILES_DIRECTIONS + LEVEL_YTILE_OFFSET[ytile]
+    asl
     tay
     clc
     lda #<LEVEL_TILES_DIRECTIONS
@@ -2798,17 +2853,17 @@ level_tile_directions: {
 }
 // Choose the open direction that brings the ghost closest to the target
 // Uses Manhattan distance calculation
-// choose_direction(byte zp($4f) open_directions, byte register(Y) ghost_xtile, byte zp(4) ghost_ytile, byte register(X) target_xtile, byte zp(3) target_ytile)
+// __zp($33) char choose_direction(__zp($4a) char open_directions, __register(Y) char ghost_xtile, __zp($37) char ghost_ytile, __register(X) char target_xtile, __zp($27) char target_ytile)
 choose_direction: {
-    .label open_directions = $4f
-    .label ghost_ytile = 4
-    .label target_ytile = 3
-    .label xdiff = $5d
-    .label ydiff = 4
-    .label dist_left = $50
-    .label return = $53
-    .label direction = $53
-    .label dist_min = $50
+    .label open_directions = $4a
+    .label ghost_ytile = $37
+    .label target_ytile = $27
+    .label xdiff = $4c
+    .label ydiff = $4b
+    .label dist_left = $22
+    .label return = $33
+    .label direction = $33
+    .label dist_min = $22
     // char xdiff = ghost_xtile-target_xtile
     tya
     stx.z $ff
@@ -2816,7 +2871,7 @@ choose_direction: {
     sbc.z $ff
     sta.z xdiff
     // char ydiff = ghost_ytile-target_ytile
-    lda.z ydiff
+    lda.z ghost_ytile
     sec
     sbc.z target_ytile
     sta.z ydiff
@@ -2826,7 +2881,7 @@ choose_direction: {
     // if(open_directions&UP)
     cmp #0
     beq __b5
-    // ABS[xdiff] + ABS[ydiff-1]
+    // char dist_up = ABS[xdiff] + ABS[ydiff-1]
     ldy.z xdiff
     lda ABS,y
     ldy.z ydiff
@@ -2850,7 +2905,7 @@ choose_direction: {
     // if(open_directions&DOWN)
     cmp #0
     beq __b10
-    // ABS[xdiff] + ABS[ydiff+1]
+    // char dist_down = ABS[xdiff] + ABS[ydiff+1]
     ldx.z xdiff
     lda ABS,x
     ldx.z ydiff
@@ -2874,7 +2929,7 @@ choose_direction: {
     // if(open_directions&LEFT)
     cmp #0
     beq __b12
-    // ABS[xdiff-1] + ABS[ydiff]
+    // char dist_left = ABS[xdiff-1] + ABS[ydiff]
     ldy.z xdiff
     lda ABS+-1,y
     ldy.z ydiff
@@ -2897,7 +2952,7 @@ choose_direction: {
     // if(open_directions&RIGHT)
     cmp #0
     beq __b4
-    // ABS[xdiff+1] + ABS[ydiff]
+    // char dist_right = ABS[xdiff+1] + ABS[ydiff]
     ldy.z xdiff
     lda ABS+1,y
     ldy.z ydiff
@@ -2921,12 +2976,12 @@ choose_direction: {
     jmp __b2
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp($63) str, word zp($59) num)
+// void * memset(__zp($6f) void *str, char c, __zp(5) unsigned int num)
 memset: {
-    .label end = $59
-    .label dst = $63
-    .label num = $59
-    .label str = $63
+    .label end = 5
+    .label dst = $b
+    .label num = 5
+    .label str = $6f
     // if(num>0)
     lda.z num
     bne !+
@@ -2934,13 +2989,17 @@ memset: {
     beq __breturn
   !:
     // char* end = (char*)str + num
-    lda.z end
     clc
+    lda.z end
     adc.z str
     sta.z end
     lda.z end+1
     adc.z str+1
     sta.z end+1
+    lda.z str
+    sta.z dst
+    lda.z str+1
+    sta.z dst+1
   __b2:
     // for(char* dst = str; dst!=end; dst++)
     lda.z dst+1
@@ -2966,9 +3025,9 @@ memset: {
 }
 // Decrunch crunched data using ByteBoozer
 // - crunched: Pointer to the start of the crunched data
-// byteboozer_decrunch(byte* zp($57) crunched)
+// void byteboozer_decrunch(__zp($24) char * volatile crunched)
 byteboozer_decrunch: {
-    .label crunched = $57
+    .label crunched = $24
     // asm
     ldy crunched
     ldx crunched+1
@@ -3002,7 +3061,7 @@ byteboozer_decrunch: {
 //         If <cc> is non-zero it holds the number of cycles used by the block of code.
 // <nn>* : some bytes of code. any number of bytes are allowed. This code uses exactly the number of cycles specified by <cc>
 // 0xff  : signals the end of a block.
-// merge_code(byte* zp($b) dest_code, byte* zp($63) raster_code, byte* zp($59) logic_code)
+// void merge_code(__zp(9) char *dest_code, __zp($b) char *raster_code, __zp(5) char *logic_code)
 merge_code: {
     // Cycle-count signalling the last block of the logic-code
     .const LOGIC_EXIT = 0
@@ -3012,10 +3071,10 @@ merge_code: {
     .const RASTER_EXIT = 0
     // Value signalling the end of a block of the raster-code
     .const RASTER_END = $ff
-    .label dest_code = $b
-    .label raster_code = $63
-    .label logic_cycles = $60
-    .label logic_code = $59
+    .label dest_code = 9
+    .label raster_code = $b
+    .label logic_cycles = 2
+    .label logic_code = 5
     lda #<LOGIC_CODE_UNMERGED
     sta.z logic_code
     lda #>LOGIC_CODE_UNMERGED
@@ -3235,18 +3294,18 @@ merge_code: {
 }
 // Initialize the RENDER_INDEX table from sub-tables
 init_render_index: {
-    .label __10 = $61
-    .label __11 = $61
-    .label render_index_xcol = $59
-    .label canvas_xcol = $5e
-    .label canvas = $61
-    .label render_index = $59
-    .label x_col = 5
-    .label render_index_xcol_1 = $63
-    .label y_pos = 6
+    .label __10 = $d
+    .label __11 = $d
+    .label render_index_xcol = 5
+    .label canvas_xcol = 3
+    .label canvas = $d
+    .label render_index = 5
+    .label x_col = $14
+    .label render_index_xcol_1 = $b
+    .label y_pos = $10
     // Special column in sprite#9
-    .label render_ypos_table = $b
-    .label __12 = $61
+    .label render_ypos_table = 9
+    .label __12 = $d
     lda #<RENDER_INDEX
     sta.z render_index_xcol
     lda #>RENDER_INDEX
@@ -3304,8 +3363,8 @@ init_render_index: {
     cmp #$94
     bcc __b6
     // render_index += 0x100
-    clc
     lda.z render_index
+    clc
     adc #<$100
     sta.z render_index
     lda.z render_index+1
@@ -3315,16 +3374,15 @@ init_render_index: {
     inc.z x_col
     jmp __b1
   __b6:
-    // canvas_xcol + render_ypos_table[(unsigned int)y_pos]
+    // char * canvas = canvas_xcol + render_ypos_table[(unsigned int)y_pos]
     lda.z y_pos
     sta.z __11
     lda #0
     sta.z __11+1
     asl.z __10
     rol.z __10+1
-    // char * canvas = canvas_xcol + render_ypos_table[(unsigned int)y_pos]
-    lda.z __12
     clc
+    lda.z __12
     adc.z render_ypos_table
     sta.z __12
     lda.z __12+1
@@ -3341,13 +3399,13 @@ init_render_index: {
     sta.z canvas+1
     pla
     sta.z canvas
-    // <canvas
-    // render_index_xcol[RENDER_OFFSET_CANVAS_LO] = <canvas
+    // BYTE0(canvas)
+    // render_index_xcol[RENDER_OFFSET_CANVAS_LO] = BYTE0(canvas)
     ldy #0
     sta (render_index_xcol_1),y
-    // >canvas
+    // BYTE1(canvas)
     lda.z canvas+1
-    // render_index_xcol[RENDER_OFFSET_CANVAS_HI] = >canvas
+    // render_index_xcol[RENDER_OFFSET_CANVAS_HI] = BYTE1(canvas)
     ldy #RENDER_OFFSET_CANVAS_HI
     sta (render_index_xcol_1),y
     // render_index_xcol[RENDER_OFFSET_YPOS_INC] = ypos_inc_offset
@@ -3379,9 +3437,9 @@ init_render_index: {
 // Show the splash screen
 splash_show: {
     // Show splash screen
-    .label splash = $63
-    .label ypos = 6
-    .label xcol = 5
+    .label splash = $b
+    .label ypos = $10
+    .label xcol = $14
     lda #<SPLASH
     sta.z splash
     lda #>SPLASH
@@ -3426,7 +3484,7 @@ splash_show: {
 // Initialize bobs_restore with data to prevent crash on the first call
 init_bobs_restore: {
     .label CANVAS_HIDDEN = $ea00
-    .label bob_restore = $b
+    .label bob_restore = 9
     lda #<bobs_restore
     sta.z bob_restore
     lda #>bobs_restore
@@ -3456,19 +3514,19 @@ init_bobs_restore: {
     // for(char i=0;i<SIZE_BOB_RESTORE;i++)
     cpy #SIZE_BOB_RESTORE
     bcc __b4
-    // bob_restore[0] = <CANVAS_HIDDEN
+    // bob_restore[0] = BYTE0(CANVAS_HIDDEN)
     lda #0
     tay
     sta (bob_restore),y
-    // bob_restore[1] = >CANVAS_HIDDEN
+    // bob_restore[1] = BYTE1(CANVAS_HIDDEN)
     lda #>CANVAS_HIDDEN
     ldy #1
     sta (bob_restore),y
-    // bob_restore[3] = <CANVAS_HIDDEN
+    // bob_restore[3] = BYTE0(CANVAS_HIDDEN)
     lda #0
     ldy #3
     sta (bob_restore),y
-    // bob_restore[4] = >CANVAS_HIDDEN
+    // bob_restore[4] = BYTE1(CANVAS_HIDDEN)
     lda #>CANVAS_HIDDEN
     ldy #4
     sta (bob_restore),y
@@ -3494,8 +3552,8 @@ init_bobs_restore: {
 // Initialize sprite pointers on all screens (in both graphics banks)
 init_sprite_pointers: {
     .const SPRITE_ID_0 = $ff&(SPRITES_1&$3fff)/$40
-    .label sprites_ptr_1 = $b
-    .label sprites_ptr_2 = 9
+    .label sprites_ptr_1 = 9
+    .label sprites_ptr_2 = 7
     lda #<SCREENS_2+OFFSET_SPRITE_PTRS
     sta.z sprites_ptr_2
     lda #>SCREENS_2+OFFSET_SPRITE_PTRS
@@ -3518,16 +3576,16 @@ init_sprite_pointers: {
     cpy #8
     bcc __b3
     // sprites_ptr_1 += 0x400
-    clc
     lda.z sprites_ptr_1
+    clc
     adc #<$400
     sta.z sprites_ptr_1
     lda.z sprites_ptr_1+1
     adc #>$400
     sta.z sprites_ptr_1+1
     // sprites_ptr_2 += 0x400
-    clc
     lda.z sprites_ptr_2
+    clc
     adc #<$400
     sta.z sprites_ptr_2
     lda.z sprites_ptr_2+1
@@ -3557,12 +3615,13 @@ init_sprite_pointers: {
 .segment Code
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
+// void * memcpy(void *destination, void *source, unsigned int num)
 memcpy: {
     .label destination = INTRO_MUSIC_CRUNCHED_UPPER
     .label source = INTRO_MUSIC_CRUNCHED
     .label src_end = source+INTRO_MUSIC_CRUNCHED_SIZE
-    .label dst = $b
-    .label src = 9
+    .label dst = 9
+    .label src = 7
     lda #<destination
     sta.z dst
     lda #>destination
@@ -3623,10 +3682,10 @@ joyfire: {
 }
 // Initialize the LEVEL_TILES_DIRECTIONS table with bits representing all open (non-blocked) movement directions from a tile
 init_level_tile_directions: {
-    .label directions = $b
-    .label ytile = 5
-    .label open_directions = 7
-    .label xtile = 6
+    .label directions = 9
+    .label ytile = $14
+    .label open_directions = $f
+    .label xtile = $10
     lda #<LEVEL_TILES_DIRECTIONS
     sta.z directions
     lda #>LEVEL_TILES_DIRECTIONS
@@ -3739,13 +3798,13 @@ init_level_tile_directions: {
 // Show the level by rendering all tiles
 // Returns the number of pills on the level
 level_show: {
-    .label return = $b
-    .label level = 9
-    .label ytile = 6
-    .label tile_right = $60
-    .label xtile = 8
-    .label count = $b
-    .label xcol = 7
+    .label return = 9
+    .label level = 7
+    .label ytile = $10
+    .label tile_right = 2
+    .label xtile = $13
+    .label count = 9
+    .label xcol = $f
     lda #<LEVEL_TILES
     sta.z level
     lda #>LEVEL_TILES
@@ -3828,12 +3887,12 @@ pacman_sound_init: {
     sta SID+OFFSET_STRUCT_MOS6581_SID_VOLUME_FILTER_MODE
     // SID->CH1_FREQ = 0
     // Channel 1 is Pacman eating sound
-    lda #0
-    sta SID+1
+    lda #<0
     sta SID
+    sta SID+1
     // SID->CH1_PULSE_WIDTH = 0
-    sta SID+OFFSET_STRUCT_MOS6581_SID_CH1_PULSE_WIDTH+1
     sta SID+OFFSET_STRUCT_MOS6581_SID_CH1_PULSE_WIDTH
+    sta SID+OFFSET_STRUCT_MOS6581_SID_CH1_PULSE_WIDTH+1
     // SID->CH1_CONTROL = 0
     sta SID+OFFSET_STRUCT_MOS6581_SID_CH1_CONTROL
     // SID->CH1_ATTACK_DECAY = 0
@@ -3848,31 +3907,31 @@ pacman_sound_init: {
 // - xcol: x column (0-24). The x-column represents 8 bits of data, 4 mc pixels, 16 on-screen pixels (due to x-expanded sprites)
 // - ypos: y position (0-145). The y-position is a line on the screen. Since every second line is black each ypos represents a 2 pixel distance.
 // - pixels: The pixel data to set 
-// render(byte zp(5) xcol, byte zp(6) ypos, byte zp(8) pixels)
+// void render(__zp($14) char xcol, __zp($10) char ypos, __zp($13) char pixels)
 render: {
-    .label render_index_xcol = $61
-    .label canvas_offset = $b
-    .label canvas1 = 9
-    .label canvas2 = $b
-    .label ypix = $60
-    .label xcol = 5
-    .label ypos = 6
-    .label pixels = 8
+    .label render_index_xcol = $d
+    .label canvas_offset = 9
+    .label canvas1 = 7
+    .label canvas2 = 9
+    .label ypix = 2
+    .label xcol = $14
+    .label ypos = $10
+    .label pixels = $13
     // char ytile = ypos/4
     lda.z ypos
     lsr
     lsr
     tay
-    // (>RENDER_INDEX) + xcol
+    // BYTE1(RENDER_INDEX) + xcol
     lax.z xcol
     axs #-[>RENDER_INDEX]
     // ytile*2
     tya
     asl
-    // char * render_index_xcol = (char*){ (>RENDER_INDEX) + xcol, ytile*2 }
+    // MAKEWORD( BYTE1(RENDER_INDEX) + xcol, ytile*2 )
     stx.z render_index_xcol+1
     sta.z render_index_xcol
-    // unsigned int canvas_offset = { render_index_xcol[RENDER_OFFSET_CANVAS_HI], render_index_xcol[RENDER_OFFSET_CANVAS_LO] }
+    // unsigned int canvas_offset = MAKEWORD( render_index_xcol[RENDER_OFFSET_CANVAS_HI], render_index_xcol[RENDER_OFFSET_CANVAS_LO] )
     ldy #RENDER_OFFSET_CANVAS_HI
     lda (render_index_xcol),y
     sta.z canvas_offset+1
@@ -3887,8 +3946,8 @@ render: {
     adc #>SPRITES_1
     sta.z canvas1+1
     // char * canvas2 = SPRITES_2 + canvas_offset
-    clc
     lda.z canvas2
+    clc
     adc #<SPRITES_2
     sta.z canvas2
     lda.z canvas2+1
@@ -3899,6 +3958,7 @@ render: {
     lda (render_index_xcol),y
     tax
     // char ypix = ypos&3
+    // Move the last few y-pixels
     lda #3
     and.z ypos
     sta.z ypix
@@ -3942,17 +4002,16 @@ render: {
 // Get the level tile at a given (xtile, ytile) position
 // Returns the TILE ID
 // If xtile of ytile is outside the legal range the empty tile (0) is returned
-// level_tile_get(byte register(X) xtile, byte register(A) ytile)
+// __register(A) char level_tile_get(__register(X) char xtile, __register(A) char ytile)
 level_tile_get: {
-    .label ytiles = $61
+    .label ytiles = $d
     // if(xtile>49 || ytile>36)
     cpx #$31+1
     bcs __b1
     cmp #$24+1
     bcs __b1
-    // LEVEL_TILES + LEVEL_YTILE_OFFSET[ytile]
-    asl
     // char* ytiles = LEVEL_TILES + LEVEL_YTILE_OFFSET[ytile]
+    asl
     tay
     clc
     lda #<LEVEL_TILES
@@ -3977,17 +4036,17 @@ level_tile_get: {
 // - ytile: The y tile position (0-37). Tile y position 0 is a special half-tile at the top of the screen.
 // - tile_left:  The left tile ID.
 // - tile_right:  The right tile ID.
-// render_tiles(byte zp(7) xcol, byte zp(6) ytile, byte register(X) tile_left, byte register(Y) tile_right)
+// void render_tiles(__zp($f) char xcol, __zp($10) char ytile, __register(X) char tile_left, __register(Y) char tile_right)
 render_tiles: {
-    .label tile_left_pixels = $61
-    .label tile_right_pixels = $63
-    .label render_index_xcol = $65
-    .label canvas_offset = $5e
-    .label canvas1 = $59
-    .label canvas2 = $5e
-    .label y = $60
-    .label xcol = 7
-    .label ytile = 6
+    .label tile_left_pixels = $d
+    .label tile_right_pixels = $b
+    .label render_index_xcol = $11
+    .label canvas_offset = 3
+    .label canvas1 = 5
+    .label canvas2 = 3
+    .label y = 2
+    .label xcol = $f
+    .label ytile = $10
     // tile_left*4
     txa
     asl
@@ -4010,16 +4069,16 @@ render_tiles: {
     lda #>TILES_RIGHT
     adc #0
     sta.z tile_right_pixels+1
-    // (>RENDER_INDEX) + xcol
+    // BYTE1(RENDER_INDEX) + xcol
     lax.z xcol
     axs #-[>RENDER_INDEX]
     // ytile*2
     lda.z ytile
     asl
-    // char * render_index_xcol = (char*){ (>RENDER_INDEX) + xcol, ytile*2 }
+    // MAKEWORD( BYTE1(RENDER_INDEX) + xcol, ytile*2 )
     stx.z render_index_xcol+1
     sta.z render_index_xcol
-    // unsigned int canvas_offset = {render_index_xcol[RENDER_OFFSET_CANVAS_HI], render_index_xcol[RENDER_OFFSET_CANVAS_LO] }
+    // unsigned int canvas_offset = MAKEWORD( render_index_xcol[RENDER_OFFSET_CANVAS_HI], render_index_xcol[RENDER_OFFSET_CANVAS_LO] )
     ldy #RENDER_OFFSET_CANVAS_HI
     lda (render_index_xcol),y
     sta.z canvas_offset+1
@@ -4034,8 +4093,8 @@ render_tiles: {
     adc #>SPRITES_1
     sta.z canvas1+1
     // char * canvas2 = SPRITES_2 + canvas_offset
-    clc
     lda.z canvas2
+    clc
     adc #<SPRITES_2
     sta.z canvas2
     lda.z canvas2+1

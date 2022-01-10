@@ -11,29 +11,30 @@
 .segment Basic
 :BasicUpstart(__start)
   .label MEM = 2
-  .label SCREEN_1 = 4
-  .label SCREEN_2 = 6
+  .label SCREEN_1 = 6
+  .label SCREEN_2 = 4
 .segment Code
 __start: {
-    // malloc()
+    // byte* SCREEN_1 = malloc()
     lda #<$400
     sta.z MEM
     lda #>$400
     sta.z MEM+1
     jsr malloc
-    // malloc()
+    // byte* SCREEN_1 = malloc()
     lda.z malloc.return
     sta.z malloc.return_1
     lda.z malloc.return+1
     sta.z malloc.return_1+1
+    // byte* SCREEN_2 = malloc()
     jsr malloc
-    // malloc()
+    // byte* SCREEN_2 = malloc()
     jsr main
     rts
 }
 malloc: {
-    .label return = 6
-    .label return_1 = 4
+    .label return = 4
+    .label return_1 = 6
     // return ++MEM;
     inc.z MEM
     bne !+

@@ -1,9 +1,10 @@
-*.mon
-*.vs
-*.brk
-*.prg
-*.sym
-*.klog
+*/*.mon
+*/*.vs
+*/*.brk
+*/*.prg
+*/*.sym
+*/*.klog
+*/*.dbg
 */.tmpdirs
 */bin/
 /target/
@@ -11,8 +12,5 @@
 **/.DS_Store
 .project
 .tmpdirs
-*.dbg
-src/test/**/*.asm
+**/.vscode/*.log
 /.idea/*
-*.iml
-*.xml

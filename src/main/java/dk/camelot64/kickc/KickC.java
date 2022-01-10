@@ -1,14 +1,14 @@
 package dk.camelot64.kickc;
 
 import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplate;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateMasterSynthesizer;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateUsages;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSynthesisResult;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.Procedure;
-import dk.camelot64.kickc.parser.CTargetPlatformParser;
+import dk.camelot64.kickc.parser.CParser;
 import kickass.KickAssembler65CE02;
 import kickass.nonasm.c64.CharToPetsciiConverter;
 import picocli.CommandLine;
@@ -89,6 +89,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-Onouplift"}, description = "Optimization Option. Disable the register uplift allocation phase. This will be much faster but produce significantly slower ASM.")
    private boolean optimizeNoUplift = false;
 
+   @CommandLine.Option(names = {"-Onolongbranchfix"}, description = "Optimization Option. Disable the pass that fixes long branches. This is relevant when using the PCEAS assembler.")
+   private boolean optimizeDisableLongBranchFix = false;
+
    @CommandLine.Option(names = {"-Ocoalesce"}, description = "Optimization Option. Enables zero-page coalesce pass which limits zero-page usage significantly, but takes a lot of compile time.")
    private boolean optimizeZeroPageCoalesce = false;
 
@@ -146,6 +149,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-vasmoptimize"}, description = "Verbosity Option. Assembler optimization.")
    private boolean verboseAsmOptimize = false;
 
+   @CommandLine.Option(names = {"-vfixlongbranch"}, description = "Verbosity Option. Fix Long ASM branches.")
+   private boolean verboseFixLongBranch = false;
+
    @CommandLine.Option(names = {"-Wfragment"}, description = "Warning Option. Missing fragments produces a warning instead of an error.")
    private boolean warnFragmentMissing = false;
 
@@ -175,6 +181,9 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-var_model"}, description = "Configure variable optimization/memory area. Default is ssa_zp. See #pragma var_model")
    private String varModel = null;
+
+   @CommandLine.Option(names = {"-struct_model"}, description = "Configure struct model (Values: 'unwind' or 'classic'). Default is unwind. See #pragma struct_model")
+   private String structModel = null;
 
    @CommandLine.Option(names = {"-calling"}, description = "Configure calling convention. Default is __phicall. See #pragma calling")
    private String calling = null;
@@ -235,10 +244,9 @@ public class KickC implements Callable<Integer> {
 
       // Set up Target Platform
       try {
-         final File platformFile = SourceLoader.loadFile(targetPlatform + "." + CTargetPlatformParser.FILE_EXTENSION, currentPath, program.getTargetPlatformPaths());
-         final TargetPlatform targetPlatform = CTargetPlatformParser.parseTargetPlatformFile(this.targetPlatform, platformFile, currentPath, program.getTargetPlatformPaths());
-         program.setTargetPlatform(targetPlatform);
-         program.getOutputFileManager().setBinaryExtension(targetPlatform.getOutFileExtension());
+         final TargetPlatform platform = CParser.loadPlatformFile(targetPlatform, currentPath, program.getTargetPlatformPaths());
+         program.setTargetPlatform(platform);
+         program.getOutputFileManager().setBinaryExtension(platform.getOutFileExtension());
       } catch(CompileError e) {
          // Print the error and exit with compile error
          System.err.println(e.getMessage());
@@ -267,11 +275,21 @@ public class KickC implements Callable<Integer> {
             compiler.getLog().setVerboseFragmentLog(true);
          }
          compiler.getLog().setSysOut(true);
-         final AsmFragmentTemplateMasterSynthesizer masterSynthesizer = compiler.getAsmFragmentMasterSynthesizer();
-         final AsmFragmentTemplateSynthesizer cpuSynthesizer = masterSynthesizer.getSynthesizer(program.getTargetCpu());
-         Collection<AsmFragmentTemplate> fragmentTemplates = cpuSynthesizer.getBestTemplates(fragment, compiler.getLog());
-         for(AsmFragmentTemplate fragmentTemplate : fragmentTemplates) {
-            AsmFragmentTemplateUsages.logTemplate(compiler.getLog(), fragmentTemplate, "");
+         try {
+            final AsmFragmentTemplateMasterSynthesizer masterSynthesizer = compiler.getAsmFragmentMasterSynthesizer();
+            final AsmFragmentTemplateSynthesizer cpuSynthesizer = masterSynthesizer.getSynthesizer(program.getTargetCpu());
+            Collection<AsmFragmentSynthesisResult> fragmentTemplates = cpuSynthesizer.getBestTemplates(fragment, compiler.getLog());
+            for(AsmFragmentSynthesisResult fragmentTemplate : fragmentTemplates) {
+               AsmFragmentTemplateUsages.logTemplate(compiler.getLog(), fragmentTemplate, "");
+            }
+            if(fragmentTemplates.size() == 0) {
+               compiler.getLog().append("Cannot create " + fragment);
+               return COMPILE_ERROR;
+            }
+         } catch (CompileError e) {
+            // Print the error and exit with compile error
+            System.err.println(e.format());
+            return COMPILE_ERROR;
          }
       }
 
@@ -285,11 +303,14 @@ public class KickC implements Callable<Integer> {
          if(outputDir != null)
             program.getOutputFileManager().setOutputDir(outputDir);
 
-         if(outputFileName!=null)
+         if(outputFileName != null)
             program.getOutputFileManager().setOutputFileName(outputFileName);
 
          if(optimizeNoUplift)
             compiler.setDisableUplift(true);
+
+         if(optimizeDisableLongBranchFix)
+            compiler.setDisableLongBranchFix(true);
 
          if(optimizeUpliftCombinations != null)
             compiler.setUpliftCombinations(optimizeUpliftCombinations);
@@ -315,11 +336,17 @@ public class KickC implements Callable<Integer> {
             settings = settings.stream().map(String::trim).collect(Collectors.toList());
             try {
                VariableBuilderConfig config = VariableBuilderConfig.fromSettings(settings, StatementSource.NONE);
+               config.setStructModelClassic(program.getTargetPlatform().getVariableBuilderConfig().isStructModelClassic());
                program.getTargetPlatform().setVariableBuilderConfig(config);
             } catch(CompileError e) {
                System.err.println(e.getMessage());
                return COMPILE_ERROR;
             }
+         }
+
+         if(structModel != null) {
+            boolean isClassic = structModel.equalsIgnoreCase("classic");
+            program.getTargetPlatform().getVariableBuilderConfig().setStructModelClassic(isClassic);
          }
 
          if(calling != null) {
@@ -338,7 +365,7 @@ public class KickC implements Callable<Integer> {
          }
 
          StringBuilder CFileNames = new StringBuilder();
-         cFiles.stream().forEach(path -> CFileNames.append(path.toString()).append(" "));
+         cFiles.forEach(path -> CFileNames.append(path.toString()).append(" "));
 
          Map<String, String> effectiveDefines = new LinkedHashMap<>();
          effectiveDefines.put("__KICKC__", "1");
@@ -551,6 +578,11 @@ public class KickC implements Callable<Integer> {
          compiler.getLog().setVerboseAsmOptimize(true);
          compiler.getLog().setSysOut(true);
       }
+      if(verboseFixLongBranch) {
+         compiler.getLog().setVerboseFixLongBranch(true);
+         compiler.getLog().setSysOut(true);
+      }
+
    }
 
    /**

@@ -10,16 +10,19 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // The offset of the sprite pointers from the screen start address
+  /// The offset of the sprite pointers from the screen start address
   .const OFFSET_SPRITE_PTRS = $3f8
   .const GREEN = 5
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
   // Address to decrunch the sprite to
   .label SPRITE = $2000
@@ -56,7 +59,7 @@ main: {
 }
 // Decrunch crunched data using ByteBoozer
 // - crunched: Pointer to the start of the crunched data
-// byteboozer_decrunch(byte* zp(2) crunched)
+// void byteboozer_decrunch(__zp(2) char * volatile crunched)
 byteboozer_decrunch: {
     .label crunched = 2
     // asm

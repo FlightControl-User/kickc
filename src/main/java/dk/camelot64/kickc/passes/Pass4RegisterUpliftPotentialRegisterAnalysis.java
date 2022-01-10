@@ -2,8 +2,7 @@ package dk.camelot64.kickc.passes;
 
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.fragment.AsmFragmentInstance;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateSynthesizer;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementLValue;
@@ -88,13 +87,6 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
                referencedClasses.add(liveRangeEquivalenceClassSet.getEquivalenceClass(var));
             }
 
-            // If statement assigns to an ALU potential equivalence class then always clobbered is empty
-            for(LiveRangeEquivalenceClass assignedClass : assignedClasses) {
-               if(registerPotentials.getPotentialRegisters(assignedClass).contains(Registers.getRegisterALU())) {
-                  continue;
-               }
-            }
-
             // Generate all combinations of potential register allocations for the referenced equivalence classes
             // one statement has so few references that all combinations wont explode
             RegisterCombinationIterator combinationIterator = registerPotentials.getAllCombinations(referencedClasses);
@@ -167,15 +159,14 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
       while(combinations.hasNext()) {
          RegisterCombination combination = combinations.next();
          // Reset register allocation to original zero page allocation
-         new Pass4RegistersFinalize(getProgram()).allocate(false);
+         new Pass4RegistersFinalize(getProgram()).allocate(false, false);
          // Apply the combination
          combination.allocate(getProgram());
          // Generate ASM
          AsmProgram asm = new AsmProgram(getProgram().getTargetCpu());
          asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(getProgram(), false));
-         Pass4CodeGeneration.AsmCodegenAluState aluState = new Pass4CodeGeneration.AsmCodegenAluState();
          try {
-            (new Pass4CodeGeneration(getProgram(), false, false)).generateStatementAsm(asm, block, statement, aluState, false);
+            (new Pass4CodeGeneration(getProgram(), false, false)).generateStatementAsm(asm, block, statement, false);
          } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
             unknownFragments.add(e.getFragmentSignature());
             StringBuilder msg = new StringBuilder();
@@ -183,15 +174,6 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
             msg.append(" missing fragment " + e.getFragmentSignature());
             msg.append(" allocation: ").append(combination.toString());
             getLog().append(msg.toString());
-            continue;
-         } catch(AsmFragmentInstance.AluNotApplicableException e) {
-            if(getProgram().getLog().isVerboseUplift()) {
-               StringBuilder msg = new StringBuilder();
-               msg.append("Potential register analysis ");
-               msg.append("alu not applicable");
-               msg.append(" allocation: ").append(combination.toString());
-               getProgram().getLog().append(msg.toString());
-            }
             continue;
          }
          CpuClobber clobber = asm.getClobber();

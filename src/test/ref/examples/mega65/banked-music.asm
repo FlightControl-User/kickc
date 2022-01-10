@@ -16,15 +16,21 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // DMA command copy
+  /// DMA command copy
   .const DMA_COMMAND_COPY = 0
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
   .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
   .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
@@ -45,23 +51,23 @@
   .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
   .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // The VIC III MOS 4567/4569
+  /// The VIC III MOS 4567/4569
   .label VICIII = $d000
-  // The VIC IV
+  /// The VIC IV
   .label VICIV = $d000
-  // DMAgic F018 Controller
+  /// DMAgic F018 Controller
   .label DMA = $d700
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
   // Address after the end of the music
   .label MUSIC_END = $5200
@@ -78,8 +84,8 @@ irq: {
     phz
     // VICII->IRQ_STATUS = IRQ_RASTER
     // Acknowledge the IRQ
-    lda #IRQ_RASTER
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS
+    ldz #IRQ_RASTER
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS
     // (VICII->BORDER_COLOR)++;
     inc VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // memoryRemapBlock(0x40, 0x100)
@@ -93,17 +99,17 @@ irq: {
     lda #<0
     sta.z memoryRemap.upperPageOffset
     sta.z memoryRemap.upperPageOffset+1
-    ldz #0
+    taz
     sta.z memoryRemap.lowerPageOffset
     sta.z memoryRemap.lowerPageOffset+1
     jsr memoryRemap
     // char raster = VICII->RASTER
     // Wait for the next raster line
     lda VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
-  __b1:
+  __b2:
     // while(VICII->RASTER==raster)
     cmp VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
-    beq __b1
+    beq __b2
     // (VICII->BORDER_COLOR)--;
     dec VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // }
@@ -122,17 +128,17 @@ main: {
     lda #<0
     sta.z memoryRemap.upperPageOffset
     sta.z memoryRemap.upperPageOffset+1
-    ldz #0
+    taz
     sta.z memoryRemap.lowerPageOffset
     sta.z memoryRemap.lowerPageOffset+1
     jsr memoryRemap
     // VICIII->KEY = 0x47
     // Enable MEGA65 features
-    lda #$47
-    sta VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
+    ldz #$47
+    stz VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
     // VICIII->KEY = 0x53
-    lda #$53
-    sta VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
+    ldz #$53
+    stz VICIII+OFFSET_STRUCT_MOS4569_VICIII_KEY
     // VICIV->CONTROLB |= 0x40
     // Enable 48MHz fast mode
     lda #$40
@@ -144,15 +150,15 @@ main: {
     sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CONTROLC
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // no kernal or BASIC rom visible
-    lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    ldz #PROCPORT_DDR_MEMORY_MASK
+    stz.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
-    lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    ldz #PROCPORT_RAM_IO
+    stz.z PROCPORT
     // VICIV->SIDBDRWD_LO = 1
     // open sideborder
-    lda #1
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
+    ldz #1
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
     // memcpy_dma4(1, (void*)0x0000, 0, upperCodeData, MUSIC_END-MUSIC)
     // Transfer banked code/data to upper memory ($10000)
     jsr memcpy_dma4
@@ -169,27 +175,27 @@ main: {
     lda #<0
     sta.z memoryRemap.upperPageOffset
     sta.z memoryRemap.upperPageOffset+1
-    ldz #0
+    taz
     sta.z memoryRemap.lowerPageOffset
     sta.z memoryRemap.lowerPageOffset+1
     jsr memoryRemap
     // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
     // Set up raster interrupts C64 style
     // Disable CIA 1 Timer IRQ
-    lda #CIA_INTERRUPT_CLEAR
-    sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
+    ldz #CIA_INTERRUPT_CLEAR
+    stz CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
     // VICII->RASTER = 0xff
     // Set raster line to 0xff
-    lda #$ff
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
+    ldz #$ff
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
     // VICII->CONTROL1 &= 0x7f
     lda #$7f
     and VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1
     // VICII->IRQ_ENABLE = IRQ_RASTER
     // Enable Raster Interrupt
-    lda #IRQ_RASTER
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE
+    ldz #IRQ_RASTER
+    stz VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE
     // *HARDWARE_IRQ = &irq
     // Set the IRQ routine
     lda #<irq
@@ -200,32 +206,35 @@ main: {
     // Enable IRQ
     cli
     ldx #0
-  __b1:
+  __b2:
     // MUSIC[mem_destroy_i++]++;
     inc MUSIC,x
     inx
     ldy #0
   // Show unmapped MUSIC memory
-  __b2:
+  __b3:
     // for(char i=0;i<240;i++)
     cpy #$f0
-    bcc __b3
-    jmp __b1
-  __b3:
+    bcc __b4
+    jmp __b2
+  __b4:
     // DEFAULT_SCREEN[i] = MUSIC[i]
     lda MUSIC,y
     sta DEFAULT_SCREEN,y
     // for(char i=0;i<240;i++)
     iny
-    jmp __b2
+    jmp __b3
 }
 // Remap a single 8K memory block in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // All the other 8K memory blocks will not be mapped and will point to their own address in the lowest 64K of the MEGA65 memory.
 // blockPage: Page address of the 8K memory block to remap (ie. the block that is remapped is $100 * the passed page address.)
 // memoryPage: Page address of the memory that the block should point to in the 1MB memory space of the MEGA65.
 // Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
+// void memoryRemapBlock(char blockPage, unsigned int memoryPage)
 memoryRemapBlock: {
+    // Find the page offset (the number of pages to offset the block)
     .const pageOffset = $100-$40
+    // Which block is being remapped? (0-7)
     .const block = $40>>5
     .const blockBits = 1<<block
     // memoryRemap(blockBits, pageOffset, pageOffset)
@@ -266,20 +275,19 @@ memoryRemapBlock: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap(byte register(Z) remapBlocks, word zp(2) lowerPageOffset, word zp(4) upperPageOffset)
+// void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 6
-    .label xVal = 8
-    .label __1 = 7
+    .label aVal = $b
+    .label xVal = $a
+    .label __1 = 5
     .label yVal = 9
-    .label zVal = $b
-    .label __6 = $a
-    .label lowerPageOffset = 2
-    .label upperPageOffset = 4
-    // <lowerPageOffset
-    lda.z lowerPageOffset
-    // char aVal = <lowerPageOffset
+    .label zVal = 2
+    .label __6 = 6
+    .label lowerPageOffset = 3
+    .label upperPageOffset = 7
+    // char aVal = BYTE0(lowerPageOffset)
     // lower blocks offset page low
+    lda.z lowerPageOffset
     sta.z aVal
     // remapBlocks << 4
     tza
@@ -288,32 +296,29 @@ memoryRemap: {
     asl
     asl
     sta.z __1
-    // >lowerPageOffset
+    // BYTE1(lowerPageOffset)
     lda.z lowerPageOffset+1
-    // >lowerPageOffset & 0xf
+    // BYTE1(lowerPageOffset) & 0xf
     and #$f
-    // (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
-    ora.z __1
-    // char xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __1
     sta.z xVal
-    // <upperPageOffset
-    lda.z upperPageOffset
-    // char yVal = <upperPageOffset
+    // char yVal = BYTE0(upperPageOffset)
     // upper blocks offset page
+    lda.z upperPageOffset
     sta.z yVal
     // remapBlocks & 0xf0
     tza
     and #$f0
     sta.z __6
-    // >upperPageOffset
+    // BYTE1(upperPageOffset)
     lda.z upperPageOffset+1
-    // >upperPageOffset & 0xf
+    // BYTE1(upperPageOffset) & 0xf
     and #$f
-    // (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
-    ora.z __6
-    // char zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
     // upper blocks to map + upper blocks offset page high nibble
+    ora.z __6
     sta.z zVal
     // asm
     lda aVal
@@ -327,11 +332,12 @@ memoryRemap: {
 }
 // Copy a memory block anywhere in first 4MB memory space using MEGA65 DMagic DMA
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// - dest_bank The 64KB bank for the destination (0-63)
+// - dest_bank The 64KB bank for the destination (0-127)
 // - dest The destination address (within the MB and bank)
-// - src_bank The 64KB bank for the source (0-63)
+// - src_bank The 64KB bank for the source (0-127)
 // - src The source address (within the MB and bank)
 // - num The number of bytes to copy
+// void memcpy_dma4(char dest_bank, void *dest, char src_bank, void *src, unsigned int num)
 memcpy_dma4: {
     .const num = MUSIC_END-MUSIC
     .const dest_bank = 1
@@ -348,16 +354,16 @@ memcpy_dma4: {
     lda #>num
     sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_COUNT+1
     // memcpy_dma_command4.src_bank = src_bank
-    lda #src_bank
-    sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK
+    ldz #src_bank
+    stz memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK
     // memcpy_dma_command4.src = src
     lda #<src
     sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC
     lda #>src
     sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC+1
     // memcpy_dma_command4.dest_bank = dest_bank
-    lda #dest_bank
-    sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
+    ldz #dest_bank
+    stz memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
     // memcpy_dma_command4.dest = dest
     lda #<dest
     sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST
@@ -365,21 +371,21 @@ memcpy_dma4: {
     sta memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST+1
     // DMA->EN018B = 1
     // Set F018B mode
-    lda #1
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+    ldz #1
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // DMA->ADDRMB = 0
     // Set address of DMA list
-    lda #0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
+    ldz #0
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
     // DMA->ADDRBANK = 0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
-    // DMA-> ADDRMSB = >&memcpy_dma_command4
-    lda #>memcpy_dma_command4
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
-    // DMA-> ADDRLSBTRIG = <&memcpy_dma_command4
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
+    // DMA-> ADDRMSB = BYTE1(&memcpy_dma_command4)
+    ldz #>memcpy_dma_command4
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
+    // DMA-> ADDRLSBTRIG = BYTE0(&memcpy_dma_command4)
     // Trigger the DMA (without option lists)
-    lda #<memcpy_dma_command4
-    sta DMA
+    ldz #<memcpy_dma_command4
+    stz DMA
     // DMA->EN018B = dmaMode
     // Re-enable F018A mode
     stx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B

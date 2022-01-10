@@ -2,8 +2,7 @@ package dk.camelot64.kickc.passes;
 
 import dk.camelot64.kickc.asm.AsmChunk;
 import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.fragment.AsmFragmentInstance;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateSynthesizer;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.symbols.Variable;
@@ -92,7 +91,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          Set<String> unknownFragments,
          ScopeRef scope) {
       // Reset register allocation to original zero page allocation
-      new Pass4RegistersFinalize(program).allocate(false);
+      new Pass4RegistersFinalize(program).allocate(false, false);
       // Apply the uplift combination
       combination.allocate(program);
       // Check the register allocation for whether any register is being allocated to two variables with overlapping live ranges
@@ -117,15 +116,6 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             StringBuilder msg = new StringBuilder();
             msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
             msg.append("missing fragment " + e.getFragmentSignature());
-            msg.append(" allocation: ").append(combination.toString());
-            program.getLog().append(msg.toString());
-         }
-         return false;
-      } catch(AsmFragmentInstance.AluNotApplicableException e) {
-         if(program.getLog().isVerboseUplift()) {
-            StringBuilder msg = new StringBuilder();
-            msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
-            msg.append("alu not applicable");
             msg.append(" allocation: ").append(combination.toString());
             program.getLog().append(msg.toString());
          }

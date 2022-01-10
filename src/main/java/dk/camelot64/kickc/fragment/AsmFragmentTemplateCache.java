@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.fragment;
 
 import dk.camelot64.kickc.CompileLog;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.TargetCpu;
 import org.antlr.v4.runtime.CharStream;
@@ -47,7 +48,7 @@ public class AsmFragmentTemplateCache {
    }
 
    /** Special singleton representing that the fragment can not be synthesized or loaded. */
-   public static AsmFragmentTemplate NO_SYNTHESIS = new AsmFragmentTemplate("NO_SYNTHESIS", "NO_SYNTHESIS", null, false);
+   public static AsmFragmentTemplate NO_SYNTHESIS = new AsmFragmentTemplate("NO_SYNTHESIS", "NO_SYNTHESIS", null);
 
    /** Prefix for the fragment hash file header. */
    public static final String HASH_HEADER = "//KICKC FRAGMENT CACHE ";
@@ -72,7 +73,7 @@ public class AsmFragmentTemplateCache {
     * @param asmFragmentTemplate The ASM fragment template.  NO_SYNTHESIS if synthesis was unsuccessful.
     */
    public void put(String signature, AsmFragmentTemplate asmFragmentTemplate) {
-      this.cache.put(signature, asmFragmentTemplate);
+      this.cache.put(signature.intern(), asmFragmentTemplate);
       this.modified = true;
    }
 
@@ -185,11 +186,11 @@ public class AsmFragmentTemplateCache {
    private static void addFragment(LinkedHashMap<String, AsmFragmentTemplate> cache, String signature, StringBuilder body, TargetCpu targetCpu) {
       final String bodyString = body.toString();
       if(bodyString.startsWith(NO_SYNTHESIS.getBody())) {
-         cache.put(signature, NO_SYNTHESIS);
+         cache.put(signature.intern(), NO_SYNTHESIS);
       } else {
          CharStream fragmentCharStream = CharStreams.fromString(bodyString);
-         AsmFragmentTemplate template = new AsmFragmentTemplate(signature, AsmFragmentTemplateSynthesizer.fixNewlines(fragmentCharStream.toString()), targetCpu, true);
-         cache.put(signature, template);
+         AsmFragmentTemplate template = new AsmFragmentTemplate(signature, AsmFragmentTemplateSynthesizer.fixNewlines(fragmentCharStream.toString()), targetCpu);
+         cache.put(signature.intern(), template);
       }
    }
 

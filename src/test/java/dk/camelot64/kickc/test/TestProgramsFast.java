@@ -10,6 +10,189 @@ import java.io.IOException;
 public class TestProgramsFast extends TestPrograms {
 
    @Test
+   public void testSepaOptimizeProblem1() throws IOException {
+      compileAndCompare("sepa-optimize-problem-1.c");
+   }
+
+   @Test
+   public void testLoByte1() throws IOException {
+      compileAndCompare("lobyte-1.c");
+   }
+
+   @Test
+   public void testPceaPointer1() throws IOException {
+      compileAndCompare("pcea-pointer-1.c");
+   }
+
+   /* Fix problem where removing empty method can cause NPE (because a local variable in the method is still used)
+   https://gitlab.com/camelot/kickc/-/issues/724
+   @Test
+   public void testStructOptimizeProblem() throws IOException {
+      compileAndCompare("struct-optimize-problem.c",log().verboseSSAOptimize());
+   }
+    */
+
+   @Test
+   public void testTmpZpProblem() throws IOException {
+      compileAndCompare("tmp-zp-problem.c");
+   }
+
+   @Test
+   public void testConstBoolReturnProblem() throws IOException {
+      compileAndCompare("const-bool-return-problem.c");
+   }
+
+   @Test
+   public void testStructFunction() throws IOException {
+      compileAndCompare("struct-function.c");
+   }
+
+   @Test
+   public void testStructWithHugeArray() throws IOException {
+      compileAndCompare("struct-with-huge-array.c");
+   }
+
+   @Test
+   public void testOldKeywords() throws IOException {
+      compileAndCompare("old-keywords.c");
+   }
+
+   @Test
+   public void testStrcmp0() throws IOException {
+      compileAndCompare("strcmp-0.c");
+   }
+
+   @Test
+   public void testLabelGoto5() throws IOException {
+      compileAndCompare("labelgoto-5.c");
+   }
+
+   @Test
+   public void testLabelGoto4() throws IOException {
+      assertError("labelgoto-4.c", "goto label undefined 'skip'");
+   }
+
+   @Test
+   public void testLabelGoto3() throws IOException {
+      compileAndCompare("labelgoto-3.c");
+   }
+
+   @Test
+   public void testLabelGoto2() throws IOException {
+      compileAndCompare("labelgoto-2.c");
+   }
+
+   @Test
+   public void testLabelGoto1() throws IOException {
+      assertError("labelgoto-1.c", "label already defined 'label1'.");
+   }
+
+   @Test
+   public void testLabelGoto0() throws IOException {
+      compileAndCompare("labelgoto-0.c");
+   }
+
+   //@Test
+   //public void testShadowVariableError1() throws IOException {
+   //   compileAndCompare("shadow-variable-error-1.c");
+   //}
+
+   @Test
+   public void testMainWrong3() throws IOException {
+      assertError("main-wrong-3.c", "return of main() must be 'void' or of type 'int'");
+   }
+
+   @Test
+   public void testMainWrong2() throws IOException {
+      assertError("main-wrong-2.c", "second parameter of main() must be of type 'char **'");
+   }
+
+   @Test
+   public void testMainWrong1() throws IOException {
+      assertError("main-wrong-1.c", "first parameter of main() must be of type 'int'");
+   }
+
+   @Test
+   public void testMainWrong0() throws IOException {
+      assertError("main-wrong-0.c", "main() has wrong number of parameters. It must have zero or 2 parameters");
+   }
+
+   @Test
+   public void testMainMissing() throws IOException {
+      assertError("main-missing.c", "Required main() not defined in program.", false);
+   }
+
+   @Test
+   public void testMainParam1() throws IOException {
+      compileAndCompare("main-param-1.c");
+   }
+
+   @Test
+   public void testMainParam0() throws IOException {
+      compileAndCompare("main-param-0.c");
+   }
+
+   @Test
+   public void testMainReturn() throws IOException {
+      compileAndCompare("main-return.c");
+   }
+
+   @Test
+   public void testNullConstant() throws IOException {
+      compileAndCompare("null-constant.c");
+   }
+
+   @Test
+   public void testNullConstant1() throws IOException {
+      compileAndCompare("null-constant-1.c");
+   }
+
+   @Test
+   public void testBlockError2() throws IOException {
+      compileAndCompare("block-error-2.c");
+   }
+
+   @Test
+   public void testBlockError1() throws IOException {
+      compileAndCompare("block-error-1.c");
+   }
+
+   @Test
+   public void testMakeLong42() throws IOException {
+      assertError("makelong4-2.c", "Wrong number of parameters in call. Expected 4.");
+   }
+
+   @Test
+   public void testMakeLong41() throws IOException {
+      compileAndCompare("makelong4-1.c");
+   }
+
+   @Test
+   public void testMakeLong40() throws IOException {
+      compileAndCompare("makelong4-0.c");
+   }
+
+   @Test
+   public void testMakeLong0() throws IOException {
+      compileAndCompare("makelong-0.c");
+   }
+
+   @Test
+   public void testMakeWord1() throws IOException {
+      compileAndCompare("makeword-1.c");
+   }
+
+   @Test
+   public void testMakeWord0() throws IOException {
+      compileAndCompare("makeword-0.c");
+   }
+
+   @Test
+   public void testMissingInstruction() throws IOException {
+      compileAndCompare("missing-instruction.c");
+   }
+
+   @Test
    public void testNpeProblem0() throws IOException {
       compileAndCompare("npe-problem-0.c");
    }
@@ -75,6 +258,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testSizeNoParen() throws IOException {
+      compileAndCompare("sizeof-noparen.c");
+   }
+
+   @Test
    public void testSizeOfProblem() throws IOException {
       compileAndCompare("sizeof-problem.c");
    }
@@ -87,6 +275,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testInitValueNpe() throws IOException {
       compileAndCompare("init-value-npe.c");
+   }
+
+   @Test
+   public void testOperatorByte0LValue1() throws IOException {
+      compileAndCompare("operator-byte0-lvalue-1.c");
    }
 
    @Test
@@ -131,7 +324,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testLocalVarShadowingProcedure() throws IOException {
-      assertError("local-var-shadowing-procedure.c", "Called symbol is not a procedure. main::doit");
+      assertError("local-var-shadowing-procedure.c", "Called object is not a function or function pointer main::doit");
    }
 
    @Test
@@ -166,11 +359,15 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("struct-unwinding-1.c");
    }
 
-   // TODO: Fix __varcall returning structs
    //@Test
-   //public void testVarCall4() throws IOException {
-   //   compileAndCompare("varcall-4.c", log().verboseStructUnwind().verboseCreateSsa());
+   //public void testVarCall5() throws IOException {
+   //   compileAndCompare("varcall-5.c", log().verboseCreateSsa().verboseStructUnwind());
    //}
+
+   @Test
+   public void testVarCall4() throws IOException {
+      compileAndCompare("varcall-4.c");
+   }
 
    @Test
    public void testVarCall3() throws IOException {
@@ -488,6 +685,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testPrecedence1() throws IOException {
+      compileAndCompare("precedence-1.c");
+   }
+
+   @Test
    public void testMinusPrecedenceProblem() throws IOException {
       compileAndCompare("minus-precedence-problem.c");
    }
@@ -506,6 +708,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testCx16Rasterbars() throws IOException {
       compileAndCompare("examples/cx16/cx16-rasterbars.c");
+   }
+
+   @Test
+   public void testMega65Camelot1536Dots() throws IOException {
+      compileAndCompare("examples/mega65/camelot-1536dots.c");
    }
 
    @Test
@@ -609,6 +816,16 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testVic20_3kSimple() throws IOException {
+      compileAndCompare("vic20-3k-simple.c");
+   }
+
+   @Test
+   public void testVic20_8kSimple() throws IOException {
+      compileAndCompare("vic20-8k-simple.c");
+   }
+
+   @Test
    public void testPlus4KeyboardTest() throws IOException {
       compileAndCompare("plus4-keyboard-test.c");
    }
@@ -646,6 +863,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testStars2() throws IOException {
       compileAndCompare("stars-2.c");
+   }
+
+   @Test
+   public void testMultiply4() throws IOException {
+      compileAndCompare("multiply-4.c");
    }
 
    /* TODO: Add support for var*var
@@ -726,6 +948,21 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testPrintf19() throws IOException {
+      compileAndCompare("printf-19.c");
+   }
+
+   @Test
+   public void testPrintf18() throws IOException {
+      compileAndCompare("printf-18.c");
+   }
+
+   @Test
+   public void testPrintf17() throws IOException {
+      compileAndCompare("printf-17.c");
+   }
+
+   @Test
    public void testPrintf15() throws IOException {
       compileAndCompare("printf-15.c");
    }
@@ -733,6 +970,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testPrintf14() throws IOException {
       compileAndCompare("printf-14.c");
+   }
+
+   @Test
+   public void testPrintf12() throws IOException {
+      compileAndCompare("printf-12.c");
    }
 
    @Test
@@ -863,6 +1105,21 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testCStyleDeclFunction() throws IOException {
       compileAndCompare("cstyle-decl-function.c");
+   }
+
+   @Test
+   public void testPreprocessor17() throws IOException {
+      compileAndCompare("preprocessor-17.c");
+   }
+
+   @Test
+   public void testPreprocessor16() throws IOException {
+      compileAndCompare("preprocessor-16.c");
+   }
+
+   @Test
+   public void testPreprocessor15() throws IOException {
+      assertError("preprocessor-15.c", "Error parsing file: extraneous input 'X' ");
    }
 
    @Test
@@ -1424,7 +1681,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testFunctionAsArray() throws IOException {
-      assertError("function-as-array.c", "Dereferencing a non-pointer type void(byte)");
+      assertError("function-as-array.c", "Dereferencing a non-pointer type void (char)");
    }
 
    //@Test
@@ -1443,6 +1700,16 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testStringEscapesErr3() throws IOException {
+      assertError("string-escapes-err-3.c", "Unfinished string escape sequence at end of string");
+   }
+
+   @Test
+   public void testStringEscapesErr2() throws IOException {
+      assertError("string-escapes-err-2.c", "Unfinished string escape sequence at end of string");
+   }
+
+   @Test
    public void testStringEscapesErr1() throws IOException {
       assertError("string-escapes-err-1.c", "Illegal string escape sequence");
    }
@@ -1450,6 +1717,31 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testStringEscapesErr0() throws IOException {
       assertError("string-escapes-err-0.c", "Unfinished string escape sequence at end of string");
+   }
+
+   @Test
+   public void testStringEscapes10() throws IOException {
+      compileAndCompare("string-escapes-10.c");
+   }
+
+   @Test
+   public void testStringEscapes9() throws IOException {
+      compileAndCompare("string-escapes-9.c");
+   }
+
+   @Test
+   public void testStringEscapes8() throws IOException {
+      compileAndCompare("string-escapes-8.c");
+   }
+
+   @Test
+   public void testStringEscapes7() throws IOException {
+      compileAndCompare("string-escapes-7.c");
+   }
+
+   @Test
+   public void testStringEscapes6() throws IOException {
+      compileAndCompare("string-escapes-6.c");
    }
 
    @Test
@@ -1608,13 +1900,23 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testZeropageOverflow() throws IOException {
+      compileAndCompare("zeropage-overflow.c");
+   }
+
+   @Test
    public void testZeropageExhausted() throws IOException {
-      assertError("zeropage-exhausted.c", "Variables used in program do not fit on zeropage", false);
+      compileAndCompare("zeropage-exhausted.c");
    }
 
    @Test
    public void testPlatformAsm6502() throws IOException {
       compileAndCompare("platform-asm6502.c");
+   }
+
+   @Test
+   public void testPlatformUnknown() throws IOException {
+      assertError("platform-unknown.c", "Unknown target platform 'unknown'. Supported: ", false);
    }
 
    @Test
@@ -1630,6 +1932,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testEuclidProblem() throws IOException {
       compileAndCompare("euclid-problem.c");
+   }
+
+   @Test
+   public void testProblemCallIllegal() throws IOException {
+      assertError("problem-call-illegal.c", "Called object is not a function or function pointer");
    }
 
    @Test
@@ -1709,7 +2016,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testUnsignedVoidError() throws IOException {
-      assertError("unsigned-void-error.c", "Unknown type unsigned void");
+      assertError("unsigned-void-error.c", "Unknown type 'unsigned void'");
    }
 
    @Test
@@ -1833,6 +2140,16 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testTypedef9() throws IOException {
+      compileAndCompare("typedef-9.c");
+   }
+
+   @Test
+   public void testTypedef8() throws IOException {
+      compileAndCompare("typedef-8.c");
+   }
+
+   @Test
    public void testTypedef7() throws IOException {
       compileAndCompare("typedef-7.c");
    }
@@ -1891,6 +2208,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testNumberTernaryFail3() throws IOException {
       compileAndCompare("number-ternary-fail-3.c");
+   }
+
+   @Test
+   public void testInitializerUnsupported0() throws IOException {
+      assertError("initializer-unsupported-0.c", "Initializer list not supported.");
    }
 
    @Test
@@ -1960,11 +2282,10 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("struct-ptr-30.c");
    }
 
-   // TODO: Fix problem with structs containing pointer elements
-   //@Test
-   //public void testStructPtr29() throws IOException {
-   //   compileAndCompare("struct-ptr-29.c");
-   //}
+   @Test
+   public void testStructPtr29() throws IOException {
+      compileAndCompare("struct-ptr-29.c");
+   }
 
    @Test
    public void testStructPtr28() throws IOException {
@@ -2113,7 +2434,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testStructError7() throws IOException {
-      assertError("struct-err-7.c", "Unknown struct member");
+      assertError("struct-err-7.c", "Type mismatch (int) cannot be assigned from '*main::per.qwe'");
    }
 
    @Test
@@ -2156,6 +2477,107 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testStructDirectives() throws IOException {
       compileAndCompare("struct-directives.c");
+   }
+
+   @Test
+   public void testIntermediatesStruct() throws IOException {
+      compileAndCompare("intermediates-struct.c");
+   }
+
+   @Test
+   public void testIntermediatesSimple() throws IOException {
+      compileAndCompare("intermediates-simple.c");
+   }
+
+
+   @Test
+   public void testWeeipIpV4() throws IOException {
+      compileAndCompare("weeip-ipv4.c");
+   }
+
+   @Test
+   public void testWeeipChecksum() throws IOException {
+      compileAndCompare("weeip-checksum.c");
+   }
+
+   @Test
+   public void testWeeipBbbsList() throws IOException {
+      compileAndCompare("weeip-bbslist.c");
+   }
+
+   @Test
+   public void testUnion8() throws IOException {
+      compileAndCompare("union-8.c");
+   }
+
+   @Test
+   public void testUnion7() throws IOException {
+      compileAndCompare("union-7.c");
+   }
+
+   @Test
+   public void testUnion6() throws IOException {
+      compileAndCompare("union-6.c");
+   }
+
+   @Test
+   public void testUnion5() throws IOException {
+      compileAndCompare("union-5.c");
+   }
+
+   @Test
+   public void testUnion4() throws IOException {
+      compileAndCompare("union-4.c");
+   }
+
+   @Test
+   public void testUnion3() throws IOException {
+      compileAndCompare("union-3.c");
+   }
+
+   @Test
+   public void testUnion2() throws IOException {
+      compileAndCompare("union-2.c");
+   }
+
+   @Test
+   public void testUnion1() throws IOException {
+      compileAndCompare("union-1.c");
+   }
+
+   @Test
+   public void testUnion0() throws IOException {
+      compileAndCompare("union-0.c");
+   }
+
+   @Test
+   public void testStruct49() throws IOException {
+      compileAndCompare("struct-49.c");
+   }
+
+   @Test
+   public void testStruct48() throws IOException {
+      compileAndCompare("struct-48.c");
+   }
+
+   @Test
+   public void testStruct47() throws IOException {
+      compileAndCompare("struct-47.c");
+   }
+
+   @Test
+   public void testStruct46() throws IOException {
+      compileAndCompare("struct-46.c");
+   }
+
+   @Test
+   public void testStruct45() throws IOException {
+      compileAndCompare("struct-45.c");
+   }
+
+   @Test
+   public void testStruct44() throws IOException {
+      compileAndCompare("struct-44.c");
    }
 
    @Test
@@ -2708,7 +3130,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testTypeIdPlusBytes() throws IOException {
-      compileAndCompare("typeid-plus-bytes.c", log());
+      compileAndCompare("typeid-plus-bytes.c");
    }
 
    @Test
@@ -2911,26 +3333,20 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("pointer-cast.c");
    }
 
-   // TODO: Fix literal string array initialization. https://gitlab.com/camelot/kickc/issues/297
-   /*
    @Test
    public void testLiteralStringArray() throws IOException {
       compileAndCompare("literal-string-array.c");
    }
-    */
 
    @Test
    public void testLiteralWordPointer0() throws IOException {
       compileAndCompare("literal-word-pointer-0.c");
    }
 
-   // TODO: Fix casting literal char* to word https://gitlab.com/camelot/kickc/issues/298
-   /*
    @Test
    public void testLiteralWordPointer1() throws IOException {
       compileAndCompare("literal-word-pointer-1.c");
    }
-    */
 
    @Test
    public void testLiteralStrings() throws IOException {
@@ -3006,6 +3422,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testFunctionPointerAdvanced1() throws IOException {
+      compileAndCompare("function-pointer-advanced-1.c");
+   }
+
+   @Test
    public void testPointerPointer3() throws IOException {
       compileAndCompare("pointer-pointer-3.c");
    }
@@ -3025,10 +3446,10 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("function-pointer-param-workaround.c");
    }
 
-   //@Test
-   //public void testFunctionPointerParam0() throws IOException {
-   //   compileAndCompare("function-pointer-param-0.c", log().verboseParse().verboseCreateSsa());
-   //}
+   @Test
+   public void testFunctionPointerParam0() throws IOException {
+      compileAndCompare("function-pointer-param-0.c");
+   }
 
    @Test
    public void testFunctionPointerNoargCall14() throws IOException {
@@ -3101,7 +3522,22 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
-   public void testFunctionPointerReturn() throws IOException {
+   public void testFunctionPointerReturn3() throws IOException {
+      compileAndCompare("function-pointer-return-3.c");
+   }
+
+   @Test
+   public void testFunctionPointerReturn2() throws IOException {
+      compileAndCompare("function-pointer-return-2.c");
+   }
+
+   @Test
+   public void testFunctionPointerReturn1() throws IOException {
+      compileAndCompare("function-pointer-return-1.c");
+   }
+
+   @Test
+   public void testFunctionPointerReturn0() throws IOException {
       compileAndCompare("function-pointer-return.c");
    }
 
@@ -3235,6 +3671,11 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("inline-kasm-clobber.c");
    }
 
+   @Test
+   public void testInlineKickAsmClobberMem() throws IOException {
+      compileAndCompare("inline-kasm-clobbermem.c");
+   }
+
 
    @Test
    public void testInlineAsmClobberNone() throws IOException {
@@ -3320,6 +3761,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testInlineKasmResource2() throws IOException {
+      compileAndCompare("inline-kasm-resource-2.c");
+   }
+
+   @Test
    public void testInlineKasmResource() throws IOException {
       compileAndCompare("inline-kasm-resource.c");
    }
@@ -3335,13 +3781,18 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
-   public void testCastNotNeeded2() throws IOException {
-      compileAndCompare("cast-not-needed-2.c");
+   public void testCastNotNeeded4() throws IOException {
+      compileAndCompare("cast-not-needed-4.c");
    }
 
    @Test
    public void testCastNotNeeded3() throws IOException {
       compileAndCompare("cast-not-needed-3.c");
+   }
+
+   @Test
+   public void testCastNotNeeded2() throws IOException {
+      compileAndCompare("cast-not-needed-2.c");
    }
 
    @Test
@@ -3473,6 +3924,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testConsolidateConstantProblem() throws IOException {
       compileAndCompare("consolidate-constant-problem.c");
+   }
+
+   @Test
+   public void testConsolidateConstantProblem2() throws IOException {
+      compileAndCompare("consolidate-constant-problem-2.c");
    }
 
    @Test
@@ -3702,7 +4158,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testKasmPcError() throws IOException {
-      assertError("test-kasm-pc-error.c", "mismatched input 'pc' expecting");
+      assertError("test-kasm-pc-error.c", "Unknown ASM directive 'pc'");
    }
 
    @Test
@@ -3921,6 +4377,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testCbmKeyboard() throws IOException {
+      compileAndCompare("cbm-keyboard.c");
+   }
+
+   @Test
    public void testC64DtvColor() throws IOException {
       compileAndCompare("c64dtv-color.c");
    }
@@ -3953,6 +4414,11 @@ public class TestProgramsFast extends TestPrograms {
    @Test
    public void testLowHigh() throws IOException {
       compileAndCompare("test-lowhigh.c");
+   }
+
+   @Test
+   public void testLongJump3() throws IOException {
+      assertError("longjump3.c", "Error! Failed to compile using KickAss", false);
    }
 
    @Test
@@ -4512,8 +4978,8 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
-   public void testTypeMismatch() throws IOException {
-      assertError("typemismatch.c", "Type mismatch (byte) cannot be assigned from (word)");
+   public void testTypeTruncate() throws IOException {
+      compileAndCompare("type-truncate.c");
    }
 
    @Test

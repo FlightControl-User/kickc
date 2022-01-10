@@ -1,9 +1,10 @@
 // Exploring C64DTV Screen Modes
-// C64 DTV version 2 Registers and Constants
-//
-// Sources
-// (J) https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide
-// (H) http://dtvhacking.cbm8bit.com/dtv_wiki/images/d/d9/Dtv_registers_full.txt
+/// @file
+/// C64 DTV version 2 Registers and Constants
+///
+/// Sources
+/// (J) https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide
+/// (H) http://dtvhacking.cbm8bit.com/dtv_wiki/images/d/d9/Dtv_registers_full.txt
   // Commodore 64 PRG executable file
 .file [name="c64dtv-gfxmodes.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -12,19 +13,33 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D011 Control Register #1 Bit#6: ECM Turn Extended Color Mode on/off
   .const VICII_ECM = $40
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
+  /// $D016 Control register #2 Bit#4: MCM Turn Multicolor Mode on/off
   .const VICII_MCM = $10
+  /// $D016 Control register #2 Bit#3: CSEL Switch betweem 40 or 38 visible columns
+  ///           CSEL|   Display window width   | First X coo. | Last X coo.
+  ///           ----+--------------------------+--------------+------------
+  ///             0 | 38 characters/304 pixels |   31 ($1f)   |  334 ($14e)
+  ///             1 | 40 characters/320 pixels |   24 ($18)   |  343 ($157)
   .const VICII_CSEL = 8
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
-  // RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
+  /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
   .const PROCPORT_RAM_CHARROM = 1
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const WHITE = 1
   .const GREEN = 5
@@ -58,58 +73,91 @@
   .const KEY_SPACE = $3c
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
+  /// $D022 Background Color 1
   .label BG_COLOR1 = $d022
+  /// $D023 Background Color 2
   .label BG_COLOR2 = $d023
+  /// $D024 Background Color 3
   .label BG_COLOR3 = $d024
+  /// $D011 Control Register #1
+  /// - Bit#0-#2: YSCROLL Screen Soft Scroll Vertical
+  /// - Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
+  /// - Bit#4: DEN Switch VIC-II output on/off
+  /// - Bit#5: BMM Turn Bitmap Mode on/off
+  /// - Bit#6: ECM Turn Extended Color Mode on/off
+  /// - Bit#7: RST8 9th Bit for $D012 Rasterline counter
+  /// Initial Value: %10011011
   .label VICII_CONTROL1 = $d011
+  /// $D016 Control register 2
+  /// -  Bit#0-#2: XSCROLL Screen Soft Scroll Horizontal
+  /// -  Bit#3: CSEL Switch betweem 40 or 38 visible columns
+  ///           CSEL|   Display window width   | First X coo. | Last X coo.
+  ///           ----+--------------------------+--------------+------------
+  ///             0 | 38 characters/304 pixels |   31 ($1f)   |  334 ($14e)
+  ///             1 | 40 characters/320 pixels |   24 ($18)   |  343 ($157)
+  /// -  Bit#4: MCM Turn Multicolor Mode on/off
+  /// -  Bit#5-#7: not used
+  /// Initial Value: %00001000
   .label VICII_CONTROL2 = $d016
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // Feature enables or disables the extra C64 DTV features
+  /// Feature enables or disables the extra C64 DTV features
   .label DTV_FEATURE = $d03f
-  // Controls the graphics modes of the C64 DTV
+  /// Controls the graphics modes of the C64 DTV
   .label DTV_CONTROL = $d03c
-  // Defines colors for the 16 first colors ($00-$0f)
+  /// Defines colors for the 16 first colors ($00-$0f)
   .label DTV_PALETTE = $d200
-  // Linear Graphics Plane A Counter Control
+  /// Linear Graphics Plane A Counter Control
   .label DTV_PLANEA_START_LO = $d03a
   .label DTV_PLANEA_START_MI = $d03b
   .label DTV_PLANEA_START_HI = $d045
   .label DTV_PLANEA_STEP = $d046
   .label DTV_PLANEA_MODULO_LO = $d038
   .label DTV_PLANEA_MODULO_HI = $d039
-  // Linear Graphics Plane B Counter Control
+  /// Linear Graphics Plane B Counter Control
   .label DTV_PLANEB_START_LO = $d049
   .label DTV_PLANEB_START_MI = $d04a
   .label DTV_PLANEB_START_HI = $d04b
   .label DTV_PLANEB_STEP = $d04c
   .label DTV_PLANEB_MODULO_LO = $d047
   .label DTV_PLANEB_MODULO_HI = $d048
-  // Select memory bank where color data is fetched from (bits 11:0)
-  // Memory address of Color RAM is ColorBank*$400
+  /// Select memory bank where color data is fetched from (bits 11:0)
+  /// Memory address of Color RAM is ColorBank*$400
   .label DTV_COLOR_BANK_LO = $d036
   .label DTV_COLOR_BANK_HI = $d037
-  // Selects memory bank for normal VIC color mode and lower data for high color modes. (bits 5:0)
-  // Memory address of VIC Graphics is GraphicsBank*$10000
+  /// Selects memory bank for normal VIC color mode and lower data for high color modes. (bits 5:0)
+  /// Memory address of VIC Graphics is GraphicsBank*$10000
   .label DTV_GRAPHICS_VIC_BANK = $d03d
-  .label print_char_cursor = 2
-  .label print_line_cursor = 9
+  .label print_char_cursor = $a
+  .label print_line_cursor = $e
   // The adddress of the bitmap graphics (used for pixels)
-  .label bitmap_gfx = 4
+  .label bitmap_gfx = $33
   // The adddress of the bitmap screen (used for colors)
-  .label bitmap_screen = $b
+  .label bitmap_screen = $35
 .segment Code
 main: {
     // asm
@@ -118,10 +166,10 @@ main: {
     // Disable normal interrupt (prevent keyboard reading glitches and allows to hide basic/kernal)
     // Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // *DTV_FEATURE = DTV_FEATURE_ENABLE
     // Enable DTV extended modes
     lda #DTV_FEATURE_ENABLE
@@ -140,17 +188,17 @@ main: {
 menu: {
     .label SCREEN = $8000
     .label CHARSET = $9800
-    .label c = 2
+    .label c = $31
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // Charset ROM
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(DTV_COLOR_BANK_DEFAULT/$400))
     // DTV Color Bank
     lda #<DTV_COLOR_BANK_DEFAULT/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(DTV_COLOR_BANK_DEFAULT/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = 0
@@ -386,9 +434,9 @@ print_cls: {
 }
 // Print a number of zero-terminated strings, each followed by a newline.
 // The sequence of lines is terminated by another zero.
-// print_str_lines(byte* zp($d) str)
+// void print_str_lines(__zp($1d) char *str)
 print_str_lines: {
-    .label str = $d
+    .label str = $1d
     lda #<menu.SCREEN
     sta.z print_line_cursor
     lda #>menu.SCREEN
@@ -438,9 +486,9 @@ print_str_lines: {
 // The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
 // All keys exist as as KEY_XXX constants.
 // Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
-// keyboard_key_pressed(byte register(Y) key)
+// __register(A) char keyboard_key_pressed(__register(Y) char key)
 keyboard_key_pressed: {
-    .label colidx = $1c
+    .label colidx = $17
     // char colidx = key&7
     tya
     and #7
@@ -471,20 +519,20 @@ mode_stdchar: {
     .label CHARSET = $9000
     // Charset ROM
     .label COLORS = $d800
-    .label __5 = $18
+    .label __5 = $1f
     // Char Colors and screen chars
-    .label col = $d
-    .label ch = $f
-    .label cy = 6
+    .label col = $1d
+    .label ch = $a
+    .label cy = $20
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(DTV_COLOR_BANK_DEFAULT/$400))
     // DTV Color Bank
     lda #<DTV_COLOR_BANK_DEFAULT/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(DTV_COLOR_BANK_DEFAULT/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = 0
@@ -606,20 +654,20 @@ mode_ecmchar: {
     .label CHARSET = $9000
     // Charset ROM
     .label COLORS = $d800
-    .label __5 = $19
+    .label __5 = $10
     // Char Colors and screen chars
-    .label col = $f
-    .label ch = $d
-    .label cy = 6
+    .label col = $1d
+    .label ch = $a
+    .label cy = $20
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(DTV_COLOR_BANK_DEFAULT/$400))
     // DTV Color Bank
     lda #<DTV_COLOR_BANK_DEFAULT/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(DTV_COLOR_BANK_DEFAULT/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = 0
@@ -753,18 +801,18 @@ mode_mcchar: {
     .label COLORS = $d800
     .label __5 = $1c
     // Char Colors and screen chars
-    .label col = $d
-    .label ch = $f
-    .label cy = 6
+    .label col = $1d
+    .label ch = $a
+    .label cy = $20
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(DTV_COLOR_BANK_DEFAULT/$400))
     // DTV Color Bank
     lda #<DTV_COLOR_BANK_DEFAULT/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(DTV_COLOR_BANK_DEFAULT/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(DTV_COLOR_BANK_DEFAULT/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = 0
@@ -888,11 +936,11 @@ mode_stdbitmap: {
     .const lines_cnt = 9
     .label SCREEN = $4000
     .label BITMAP = $6000
-    .label col2 = $17
+    .label col2 = $10
     // Bitmap Colors
-    .label ch = 4
-    .label cy = 6
-    .label l = 7
+    .label ch = $1d
+    .label cy = $25
+    .label l = $20
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)BITMAP/$10000)
     // DTV Graphics Bank
     lda #0
@@ -1042,18 +1090,18 @@ mode_hicolstdchar: {
     .label COLORS = $8400
     .label __3 = $17
     // Char Colors and screen chars
-    .label col = $f
-    .label ch = $d
-    .label cy = 7
+    .label col = $1d
+    .label ch = $a
+    .label cy = $27
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(COLORS/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(COLORS/$400))
     // DTV Color Bank
     lda #<COLORS/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(COLORS/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(COLORS/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = DTV_HIGHCOLOR
@@ -1170,20 +1218,20 @@ mode_hicolecmchar: {
     .label CHARSET = $9000
     // Charset ROM
     .label COLORS = $8400
-    .label __3 = $18
+    .label __3 = $10
     // Char Colors and screen chars
-    .label col = $d
-    .label ch = $f
-    .label cy = 7
+    .label col = $a
+    .label ch = $1d
+    .label cy = $28
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(COLORS/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(COLORS/$400))
     // DTV Color Bank
     lda #<COLORS/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(COLORS/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(COLORS/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = DTV_HIGHCOLOR
@@ -1311,20 +1359,20 @@ mode_hicolmcchar: {
     .label CHARSET = $9000
     // Charset ROM
     .label COLORS = $8400
-    .label __3 = $18
+    .label __3 = $10
     // Char Colors and screen chars
-    .label col = $f
-    .label ch = $d
-    .label cy = 7
+    .label col = $1d
+    .label ch = $a
+    .label cy = $29
     // *DTV_GRAPHICS_VIC_BANK = (byte)((dword)CHARSET/$10000)
     // DTV Graphics Bank
     lda #0
     sta DTV_GRAPHICS_VIC_BANK
-    // *DTV_COLOR_BANK_LO = <((word)(COLORS/$400))
+    // *DTV_COLOR_BANK_LO = BYTE0((word)(COLORS/$400))
     // DTV Color Bank
     lda #<COLORS/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >((word)(COLORS/$400))
+    // *DTV_COLOR_BANK_HI = BYTE1((word)(COLORS/$400))
     lda #0
     sta DTV_COLOR_BANK_HI
     // *DTV_CONTROL = DTV_HIGHCOLOR
@@ -1442,16 +1490,16 @@ mode_sixsfred2: {
     .label PLANEA = $4000
     .label PLANEB = $6000
     .label COLORS = $8000
-    .label __3 = $19
+    .label __3 = $1c
     // Colors for high 4 bits of 8bpp
-    .label col = $d
-    .label cy = 6
+    .label col = $a
+    .label cy = $22
     // Graphics for Plane A () - horizontal stripes every 2 pixels
-    .label gfxa = $f
-    .label ay = 7
+    .label gfxa = $e
+    .label ay = $1f
     // Graphics for Plane B - vertical stripes every 2 pixels
-    .label gfxb = 9
-    .label by = 8
+    .label gfxb = 8
+    .label by = $2b
     // *DTV_CONTROL = DTV_LINEAR
     lda #DTV_LINEAR
     sta DTV_CONTROL
@@ -1462,11 +1510,11 @@ mode_sixsfred2: {
     // *VICII_CONTROL2 = VICII_MCM|VICII_CSEL
     lda #VICII_MCM|VICII_CSEL
     sta VICII_CONTROL2
-    // *DTV_PLANEA_START_LO = <PLANEA
+    // *DTV_PLANEA_START_LO = BYTE0(PLANEA)
     // Linear Graphics Plane A Counter
     lda #0
     sta DTV_PLANEA_START_LO
-    // *DTV_PLANEA_START_MI = >PLANEA
+    // *DTV_PLANEA_START_MI = BYTE1(PLANEA)
     lda #>PLANEA
     sta DTV_PLANEA_START_MI
     // *DTV_PLANEA_START_HI = 0
@@ -1480,10 +1528,10 @@ mode_sixsfred2: {
     sta DTV_PLANEA_MODULO_LO
     // *DTV_PLANEA_MODULO_HI = 0
     sta DTV_PLANEA_MODULO_HI
-    // *DTV_PLANEB_START_LO = <PLANEB
+    // *DTV_PLANEB_START_LO = BYTE0(PLANEB)
     // Linear Graphics Plane B Counter
     sta DTV_PLANEB_START_LO
-    // *DTV_PLANEB_START_MI = >PLANEB
+    // *DTV_PLANEB_START_MI = BYTE1(PLANEB)
     lda #>PLANEB
     sta DTV_PLANEB_START_MI
     // *DTV_PLANEB_START_HI = 0
@@ -1497,11 +1545,11 @@ mode_sixsfred2: {
     sta DTV_PLANEB_MODULO_LO
     // *DTV_PLANEB_MODULO_HI = 0
     sta DTV_PLANEB_MODULO_HI
-    // *DTV_COLOR_BANK_LO = <(COLORS/$400)
+    // *DTV_COLOR_BANK_LO = BYTE0(COLORS/$400)
     // DTV Color Bank
     lda #<COLORS/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >(COLORS/$400)
+    // *DTV_COLOR_BANK_HI = BYTE1(COLORS/$400)
     lda #0
     sta DTV_COLOR_BANK_HI
     tax
@@ -1641,17 +1689,17 @@ mode_twoplanebitmap: {
     .label PLANEA = $4000
     .label PLANEB = $6000
     .label COLORS = $8000
-    .label __3 = $19
+    .label __3 = $1c
     // Color for bits 11
     // Colors for bits 01 / 10
-    .label col = $f
-    .label cy = 6
+    .label col = $e
+    .label cy = $23
     // Graphics for Plane A - horizontal stripes
-    .label gfxa = 9
-    .label ay = 7
+    .label gfxa = 8
+    .label ay = $26
     // Graphics for Plane B - vertical stripes
-    .label gfxb = $d
-    .label by = 8
+    .label gfxb = $a
+    .label by = $2c
     // *DTV_CONTROL = DTV_HIGHCOLOR | DTV_LINEAR
     lda #DTV_HIGHCOLOR|DTV_LINEAR
     sta DTV_CONTROL
@@ -1662,11 +1710,11 @@ mode_twoplanebitmap: {
     // *VICII_CONTROL2 = VICII_CSEL
     lda #VICII_CSEL
     sta VICII_CONTROL2
-    // *DTV_PLANEA_START_LO = <PLANEA
+    // *DTV_PLANEA_START_LO = BYTE0(PLANEA)
     // Linear Graphics Plane A Counter
     lda #0
     sta DTV_PLANEA_START_LO
-    // *DTV_PLANEA_START_MI = >PLANEA
+    // *DTV_PLANEA_START_MI = BYTE1(PLANEA)
     lda #>PLANEA
     sta DTV_PLANEA_START_MI
     // *DTV_PLANEA_START_HI = 0
@@ -1680,10 +1728,10 @@ mode_twoplanebitmap: {
     sta DTV_PLANEA_MODULO_LO
     // *DTV_PLANEA_MODULO_HI = 0
     sta DTV_PLANEA_MODULO_HI
-    // *DTV_PLANEB_START_LO = <PLANEB
+    // *DTV_PLANEB_START_LO = BYTE0(PLANEB)
     // Linear Graphics Plane B Counter
     sta DTV_PLANEB_START_LO
-    // *DTV_PLANEB_START_MI = >PLANEB
+    // *DTV_PLANEB_START_MI = BYTE1(PLANEB)
     lda #>PLANEB
     sta DTV_PLANEB_START_MI
     // *DTV_PLANEB_START_HI = 0
@@ -1697,11 +1745,11 @@ mode_twoplanebitmap: {
     sta DTV_PLANEB_MODULO_LO
     // *DTV_PLANEB_MODULO_HI = 0
     sta DTV_PLANEB_MODULO_HI
-    // *DTV_COLOR_BANK_LO = <(COLORS/$400)
+    // *DTV_COLOR_BANK_LO = BYTE0(COLORS/$400)
     // DTV Color Bank
     lda #<COLORS/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >(COLORS/$400)
+    // *DTV_COLOR_BANK_HI = BYTE1(COLORS/$400)
     lda #0
     sta DTV_COLOR_BANK_HI
     tax
@@ -1855,14 +1903,14 @@ mode_sixsfred: {
     .label PLANEB = $6000
     .label COLORS = $8000
     // Colors for high 4 bits of 8bpp
-    .label col = $d
-    .label cy = 6
+    .label col = $a
+    .label cy = $1f
     // Graphics for Plane A () - horizontal stripes every 2 pixels
-    .label gfxa = 9
-    .label ay = 7
+    .label gfxa = $e
+    .label ay = $21
     // Graphics for Plane B - vertical stripes every 2 pixels
-    .label gfxb = $f
-    .label by = 8
+    .label gfxb = 8
+    .label by = $2d
     // *DTV_CONTROL = DTV_HIGHCOLOR | DTV_LINEAR
     lda #DTV_HIGHCOLOR|DTV_LINEAR
     sta DTV_CONTROL
@@ -1873,11 +1921,11 @@ mode_sixsfred: {
     // *VICII_CONTROL2 = VICII_MCM|VICII_CSEL
     lda #VICII_MCM|VICII_CSEL
     sta VICII_CONTROL2
-    // *DTV_PLANEA_START_LO = <PLANEA
+    // *DTV_PLANEA_START_LO = BYTE0(PLANEA)
     // Linear Graphics Plane A Counter
     lda #0
     sta DTV_PLANEA_START_LO
-    // *DTV_PLANEA_START_MI = >PLANEA
+    // *DTV_PLANEA_START_MI = BYTE1(PLANEA)
     lda #>PLANEA
     sta DTV_PLANEA_START_MI
     // *DTV_PLANEA_START_HI = 0
@@ -1891,10 +1939,10 @@ mode_sixsfred: {
     sta DTV_PLANEA_MODULO_LO
     // *DTV_PLANEA_MODULO_HI = 0
     sta DTV_PLANEA_MODULO_HI
-    // *DTV_PLANEB_START_LO = <PLANEB
+    // *DTV_PLANEB_START_LO = BYTE0(PLANEB)
     // Linear Graphics Plane B Counter
     sta DTV_PLANEB_START_LO
-    // *DTV_PLANEB_START_MI = >PLANEB
+    // *DTV_PLANEB_START_MI = BYTE1(PLANEB)
     lda #>PLANEB
     sta DTV_PLANEB_START_MI
     // *DTV_PLANEB_START_HI = 0
@@ -1908,11 +1956,11 @@ mode_sixsfred: {
     sta DTV_PLANEB_MODULO_LO
     // *DTV_PLANEB_MODULO_HI = 0
     sta DTV_PLANEB_MODULO_HI
-    // *DTV_COLOR_BANK_LO = <(COLORS/$400)
+    // *DTV_COLOR_BANK_LO = BYTE0(COLORS/$400)
     // DTV Color Bank
     lda #<COLORS/$400
     sta DTV_COLOR_BANK_LO
-    // *DTV_COLOR_BANK_HI = >(COLORS/$400)
+    // *DTV_COLOR_BANK_HI = BYTE1(COLORS/$400)
     lda #0
     sta DTV_COLOR_BANK_HI
     tax
@@ -2046,16 +2094,16 @@ mode_8bpppixelcell: {
     // 8BPP Pixel Cell Charset (contains 256 64 byte chars)
     .label PLANEB = $4000
     .label CHARGEN = $d000
-    .label __3 = $1c
+    .label __3 = $17
     // Screen Chars for Plane A (screen) - 16x16 repeating
-    .label gfxa = 9
-    .label ay = 6
-    .label bits = $17
-    .label chargen = $f
-    .label gfxb = $d
-    .label col = $18
-    .label cr = 8
-    .label ch = 7
+    .label gfxa = $e
+    .label ay = $24
+    .label bits = $10
+    .label chargen = 8
+    .label gfxb = $a
+    .label col = $1c
+    .label cr = $1f
+    .label ch = $2e
     // *DTV_CONTROL = DTV_HIGHCOLOR | DTV_LINEAR | DTV_CHUNKY
     lda #DTV_HIGHCOLOR|DTV_LINEAR|DTV_CHUNKY
     sta DTV_CONTROL
@@ -2066,11 +2114,11 @@ mode_8bpppixelcell: {
     // *VICII_CONTROL2 = VICII_MCM|VICII_CSEL
     lda #VICII_MCM|VICII_CSEL
     sta VICII_CONTROL2
-    // *DTV_PLANEA_START_LO = <PLANEA
+    // *DTV_PLANEA_START_LO = BYTE0(PLANEA)
     // Linear Graphics Plane A Counter
     lda #0
     sta DTV_PLANEA_START_LO
-    // *DTV_PLANEA_START_MI = >PLANEA
+    // *DTV_PLANEA_START_MI = BYTE1(PLANEA)
     lda #>PLANEA
     sta DTV_PLANEA_START_MI
     // *DTV_PLANEA_START_HI = 0
@@ -2084,10 +2132,10 @@ mode_8bpppixelcell: {
     sta DTV_PLANEA_MODULO_LO
     // *DTV_PLANEA_MODULO_HI = 0
     sta DTV_PLANEA_MODULO_HI
-    // *DTV_PLANEB_START_LO = <PLANEB
+    // *DTV_PLANEB_START_LO = BYTE0(PLANEB)
     // Linear Graphics Plane B Counter
     sta DTV_PLANEB_START_LO
-    // *DTV_PLANEB_START_MI = >PLANEB
+    // *DTV_PLANEB_START_MI = BYTE1(PLANEB)
     lda #>PLANEB
     sta DTV_PLANEB_START_MI
     // *DTV_PLANEB_START_HI = 0
@@ -2155,7 +2203,7 @@ mode_8bpppixelcell: {
     // *PROCPORT = PROCPORT_RAM_CHARROM
     // 8bpp cells for Plane B (charset) - ROM charset with 256 colors
     lda #PROCPORT_RAM_CHARROM
-    sta PROCPORT
+    sta.z PROCPORT
     lda #0
     sta.z ch
     sta.z col
@@ -2219,7 +2267,7 @@ mode_8bpppixelcell: {
     bne __b6
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // mode_ctrl()
   // Leave control to the user until exit
     ldx #DTV_HIGHCOLOR|DTV_LINEAR|DTV_CHUNKY
@@ -2236,10 +2284,10 @@ mode_8bpppixelcell: {
 mode_8bppchunkybmm: {
     // 8BPP Chunky Bitmap (contains 8bpp pixels)
     .const PLANEB = $20000
-    .label __7 = $1a
-    .label gfxb = $f
-    .label x = $d
-    .label y = $17
+    .label __7 = $c
+    .label gfxb = $e
+    .label x = $a
+    .label y = $2a
     // *DTV_CONTROL = DTV_HIGHCOLOR | DTV_LINEAR | DTV_CHUNKY | DTV_COLORRAM_OFF
     lda #DTV_HIGHCOLOR|DTV_LINEAR|DTV_CHUNKY|DTV_COLORRAM_OFF
     sta DTV_CONTROL
@@ -2250,13 +2298,13 @@ mode_8bppchunkybmm: {
     // *VICII_CONTROL2 = VICII_MCM | VICII_CSEL
     lda #VICII_MCM|VICII_CSEL
     sta VICII_CONTROL2
-    // *DTV_PLANEB_START_LO = < < PLANEB
+    // *DTV_PLANEB_START_LO = BYTE0(PLANEB)
     // Linear Graphics Plane B Counter
     lda #0
     sta DTV_PLANEB_START_LO
-    // *DTV_PLANEB_START_MI = > < PLANEB
+    // *DTV_PLANEB_START_MI = BYTE1(PLANEB)
     sta DTV_PLANEB_START_MI
-    // *DTV_PLANEB_START_HI = < > PLANEB
+    // *DTV_PLANEB_START_HI = BYTE2(PLANEB)
     lda #<PLANEB>>$10
     sta DTV_PLANEB_START_HI
     // *DTV_PLANEB_STEP = 8
@@ -2358,12 +2406,12 @@ mode_8bppchunkybmm: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp(9) str, byte register(X) c, word zp($f) num)
+// void * memset(__zp($37) void *str, __register(X) char c, __zp($2f) unsigned int num)
 memset: {
-    .label end = $f
-    .label dst = 9
-    .label num = $f
-    .label str = 9
+    .label end = 6
+    .label dst = $e
+    .label num = $2f
+    .label str = $37
     // if(num>0)
     lda.z num
     bne !+
@@ -2371,13 +2419,17 @@ memset: {
     beq __breturn
   !:
     // char* end = (char*)str + num
-    lda.z end
+    lda.z str
     clc
-    adc.z str
+    adc.z num
     sta.z end
-    lda.z end+1
-    adc.z str+1
+    lda.z str+1
+    adc.z num+1
     sta.z end+1
+    lda.z str
+    sta.z dst
+    lda.z str+1
+    sta.z dst+1
   __b2:
     // for(char* dst = str; dst!=end; dst++)
     lda.z dst+1
@@ -2402,7 +2454,7 @@ memset: {
     jmp __b2
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -2443,12 +2495,12 @@ print_ln: {
 // Returns the keys pressed on the row as bits according to the C64 key matrix.
 // Notice: If the C64 normal interrupt is still running it will occasionally interrupt right between the read & write
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
-// keyboard_matrix_read(byte register(Y) rowid)
+// __register(A) char keyboard_matrix_read(__register(Y) char rowid)
 keyboard_matrix_read: {
     // CIA1->PORT_A = keyboard_matrix_row_bitmask[rowid]
     lda keyboard_matrix_row_bitmask,y
     sta CIA1
-    // ~CIA1->PORT_B
+    // char row_pressed_bits = ~CIA1->PORT_B
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B
     eor #$ff
     // }
@@ -2457,7 +2509,7 @@ keyboard_matrix_read: {
 // Allow the user to control the DTV graphics using different keys
 mode_ctrl: {
     // DTV Graphics Mode - Reset
-    .label ctrl = $19
+    .label ctrl = $10
   __b1:
   // Wait for the raster
   __b2:
@@ -2574,9 +2626,10 @@ mode_ctrl: {
     jmp __b1
 }
 // Initialize bitmap plotting tables
+// void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $1c
-    .label yoffs = $b
+    .label __7 = $17
+    .label yoffs = $e
     ldx #0
     lda #$80
   __b1:
@@ -2602,23 +2655,23 @@ bitmap_init: {
     // y&$7
     lda #7
     sax.z __7
-    // <yoffs
+    // BYTE0(yoffs)
     lda.z yoffs
-    // y&$7 | <yoffs
+    // y&$7 | BYTE0(yoffs)
     ora.z __7
-    // bitmap_plot_ylo[y] = y&$7 | <yoffs
+    // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
     sta bitmap_plot_ylo,x
-    // >yoffs
+    // BYTE1(yoffs)
     lda.z yoffs+1
-    // bitmap_plot_yhi[y] = >yoffs
+    // bitmap_plot_yhi[y] = BYTE1(yoffs)
     sta bitmap_plot_yhi,x
     // if((y&$7)==7)
     lda #7
     cmp.z __7
     bne __b4
     // yoffs = yoffs + 40*8
-    clc
     lda.z yoffs
+    clc
     adc #<$28*8
     sta.z yoffs
     lda.z yoffs+1
@@ -2635,6 +2688,7 @@ bitmap_init: {
 // Clear all graphics on the bitmap
 // bgcol - the background color to fill the screen with
 // fgcol - the foreground color to fill the screen with
+// void bitmap_clear(char bgcol, char fgcol)
 bitmap_clear: {
     .const col = WHITE*$10
     // memset(bitmap_screen, col, 1000uw)
@@ -2663,21 +2717,21 @@ bitmap_clear: {
     rts
 }
 // Draw a line on the bitmap using bresenhams algorithm
-// bitmap_line(word zp(9) x1, word zp($b) y1, word zp($13) x2, word zp($15) y2)
+// void bitmap_line(__zp(6) unsigned int x1, __zp(8) unsigned int y1, __zp($1a) unsigned int x2, __zp($18) unsigned int y2)
 bitmap_line: {
-    .label dx = $1d
-    .label dy = $f
-    .label sx = $1f
+    .label dx = $13
+    .label dy = $e
+    .label sx = $15
     .label sy = $11
-    .label e1 = $d
-    .label e = $1a
-    .label y = $b
-    .label x = 9
-    .label x1 = 9
-    .label y1 = $b
-    .label x2 = $13
-    .label y2 = $15
-    // abs_u16(x2-x1)
+    .label e1 = $a
+    .label e = $c
+    .label y = 8
+    .label x = 6
+    .label x1 = 6
+    .label y1 = 8
+    .label x2 = $1a
+    .label y2 = $18
+    // unsigned int dx = abs_u16(x2-x1)
     lda.z x2
     sec
     sbc.z x1
@@ -2686,13 +2740,12 @@ bitmap_line: {
     sbc.z x1+1
     sta.z abs_u16.w+1
     jsr abs_u16
-    // abs_u16(x2-x1)
     // unsigned int dx = abs_u16(x2-x1)
     lda.z abs_u16.return
     sta.z dx
     lda.z abs_u16.return+1
     sta.z dx+1
-    // abs_u16(y2-y1)
+    // unsigned int dy = abs_u16(y2-y1)
     lda.z y2
     sec
     sbc.z y1
@@ -2701,7 +2754,6 @@ bitmap_line: {
     sbc.z y1+1
     sta.z abs_u16.w+1
     jsr abs_u16
-    // abs_u16(y2-y1)
     // unsigned int dy = abs_u16(y2-y1)
     // if(dx==0 && dy==0)
     lda.z dx
@@ -2713,7 +2765,7 @@ bitmap_line: {
     jmp __b4
   !__b4:
   __b1:
-    // sgn_u16(x2-x1)
+    // unsigned int sx = sgn_u16(x2-x1)
     lda.z x2
     sec
     sbc.z x1
@@ -2722,13 +2774,12 @@ bitmap_line: {
     sbc.z x1+1
     sta.z sgn_u16.w+1
     jsr sgn_u16
-    // sgn_u16(x2-x1)
     // unsigned int sx = sgn_u16(x2-x1)
     lda.z sgn_u16.return
     sta.z sx
     lda.z sgn_u16.return+1
     sta.z sx+1
-    // sgn_u16(y2-y1)
+    // unsigned int sy = sgn_u16(y2-y1)
     lda.z y2
     sec
     sbc.z y1
@@ -2737,7 +2788,6 @@ bitmap_line: {
     sbc.z y1+1
     sta.z sgn_u16.w+1
     jsr sgn_u16
-    // sgn_u16(y2-y1)
     // unsigned int sy = sgn_u16(y2-y1)
     // if(dx > dy)
     lda.z dy+1
@@ -2749,6 +2799,7 @@ bitmap_line: {
     bcc __b2
   !:
     // unsigned int e = dx/2
+    // Y is the driver
     lda.z dx+1
     lsr
     sta.z e+1
@@ -2757,19 +2808,19 @@ bitmap_line: {
     sta.z e
   __b6:
     // bitmap_plot(x,(char)y)
-    lda.z y
+    ldx.z y
     jsr bitmap_plot
     // y += sy
-    lda.z y
     clc
+    lda.z y
     adc.z sy
     sta.z y
     lda.z y+1
     adc.z sy+1
     sta.z y+1
     // e += dx
-    lda.z e
     clc
+    lda.z e
     adc.z dx
     sta.z e
     lda.z e+1
@@ -2784,8 +2835,8 @@ bitmap_line: {
   !:
     bcc __b7
     // x += sx
-    lda.z x
     clc
+    lda.z x
     adc.z sx
     sta.z x
     lda.z x+1
@@ -2809,12 +2860,13 @@ bitmap_line: {
     bne __b6
   __b3:
     // bitmap_plot(x,(char)y)
-    lda.z y
+    ldx.z y
     jsr bitmap_plot
     // }
     rts
   __b2:
     // unsigned int e = dy/2
+    // X is the driver
     lda.z dy+1
     lsr
     sta.z e1+1
@@ -2823,19 +2875,19 @@ bitmap_line: {
     sta.z e1
   __b9:
     // bitmap_plot(x,(char)y)
-    lda.z y
+    ldx.z y
     jsr bitmap_plot
     // x += sx
-    lda.z x
     clc
+    lda.z x
     adc.z sx
     sta.z x
     lda.z x+1
     adc.z sx+1
     sta.z x+1
     // e += dy
-    lda.z e1
     clc
+    lda.z e1
     adc.z dy
     sta.z e1
     lda.z e1+1
@@ -2850,8 +2902,8 @@ bitmap_line: {
   !:
     bcc __b10
     // y += sy
-    lda.z y
     clc
+    lda.z y
     adc.z sy
     sta.z y
     lda.z y+1
@@ -2876,19 +2928,19 @@ bitmap_line: {
     jmp __b3
   __b4:
     // bitmap_plot(x,(char)y)
-    lda.z y1
+    ldx.z y1
     jsr bitmap_plot
     rts
 }
 // Set the memory pointed to by CPU BANK 1 SEGMENT ($4000-$7fff)
 // This sets which actual memory is addressed when the CPU reads/writes to $4000-$7fff
 // The actual memory addressed will be $4000*cpuSegmentIdx
-// dtvSetCpuBankSegment1(byte register(A) cpuBankIdx)
+// void dtvSetCpuBankSegment1(__register(A) char cpuBankIdx)
 dtvSetCpuBankSegment1: {
     // Move CPU BANK 1 SEGMENT ($4000-$7fff)
     .label cpuBank = $ff
     // *cpuBank = cpuBankIdx
-    sta cpuBank
+    sta.z cpuBank
     // asm
     .byte $32, $dd
     lda.z $ff
@@ -2897,15 +2949,15 @@ dtvSetCpuBankSegment1: {
     rts
 }
 // Get the absolute value of a 16-bit unsigned number treated as a signed number.
-// abs_u16(word zp($f) w)
+// __zp($e) unsigned int abs_u16(__zp($e) unsigned int w)
 abs_u16: {
-    .label w = $f
-    .label return = $f
-    // >w
+    .label w = $e
+    .label return = $e
+    // BYTE1(w)
     lda.z w+1
-    // >w&0x80
+    // BYTE1(w)&0x80
     and #$80
-    // if(>w&0x80)
+    // if(BYTE1(w)&0x80)
     cmp #0
     bne __b1
     rts
@@ -2923,15 +2975,15 @@ abs_u16: {
 }
 // Get the sign of a 16-bit unsigned number treated as a signed number.
 // Returns unsigned -1 if the number is
-// sgn_u16(word zp($21) w)
+// __zp($11) unsigned int sgn_u16(__zp(2) unsigned int w)
 sgn_u16: {
-    .label w = $21
+    .label w = 2
     .label return = $11
-    // >w
+    // BYTE1(w)
     lda.z w+1
-    // >w&0x80
+    // BYTE1(w)&0x80
     and #$80
-    // if(>w&0x80)
+    // if(BYTE1(w)&0x80)
     cmp #0
     bne __b1
     lda #<1
@@ -2947,35 +2999,34 @@ sgn_u16: {
     rts
 }
 // Plot a single dot in the bitmap
-// bitmap_plot(word zp(9) x, byte register(A) y)
+// void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __0 = $23
-    .label plotter = $21
-    .label x = 9
-    // char* plotter = (char*) { bitmap_plot_yhi[y], bitmap_plot_ylo[y] }
-    tay
-    lda bitmap_plot_yhi,y
+    .label __1 = 4
+    .label plotter = 2
+    .label x = 6
+    // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
+    lda bitmap_plot_yhi,x
     sta.z plotter+1
-    lda bitmap_plot_ylo,y
+    lda bitmap_plot_ylo,x
     sta.z plotter
     // x & $fff8
     lda.z x
     and #<$fff8
-    sta.z __0
+    sta.z __1
     lda.z x+1
     and #>$fff8
-    sta.z __0+1
+    sta.z __1+1
     // plotter += ( x & $fff8 )
-    lda.z plotter
     clc
-    adc.z __0
+    lda.z plotter
+    adc.z __1
     sta.z plotter
     lda.z plotter+1
-    adc.z __0+1
+    adc.z __1+1
     sta.z plotter+1
-    // <x
+    // BYTE0(x)
     ldx.z x
-    // *plotter |= bitmap_plot_bit[<x]
+    // *plotter |= bitmap_plot_bit[BYTE0(x)]
     lda bitmap_plot_bit,x
     ldy #0
     ora (plotter),y
@@ -2984,7 +3035,7 @@ bitmap_plot: {
     rts
 }
 .segment Data
-  // Default vallues for the palette
+  /// Default vallues for the palette
   DTV_PALETTE_DEFAULT: .byte 0, $f, $36, $be, $58, $db, $86, $ff, $29, $26, $3b, 5, 7, $df, $9a, $a
   // Keyboard row bitmask as expected by CIA#1 Port A when reading a specific keyboard matrix row (rows are numbered 0-7)
   keyboard_matrix_row_bitmask: .byte $fe, $fd, $fb, $f7, $ef, $df, $bf, $7f

@@ -6,9 +6,9 @@
  * https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
  * @version 0.1
  * @date 2021-06-14
- * 
+ *
  * @copyright Copyright (c) 2021
- * 
+ *
  */
 
 
@@ -80,7 +80,7 @@ inline void vera_vram_data1_address(dword bankaddr, enum vera_inc_dec inc_dec);
 inline void vera_vram_data0_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
 inline void vera_vram_data1_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
 
-// --- VERA active display management ---
+/// --- VERA active display management ---
 
 inline void vera_display_set_scale_none();
 inline void vera_display_set_scale_double();
@@ -96,7 +96,7 @@ inline void vera_display_set_vstart(char start);
 inline void vera_display_set_vstop(char stop);
 
 
-// --- VERA LAYERS ---
+/// --- VERA LAYERS ---
 
 void vera_layer_set_config(vera_layer layer, vera_config config);
 vera_config vera_layer_get_config(vera_layer layer);

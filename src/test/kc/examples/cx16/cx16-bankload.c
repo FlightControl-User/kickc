@@ -13,7 +13,7 @@
 #include <stdio.h>
 
 #pragma data_seg(Sprite)
-export char SPRITE_PIXELS[] = kickasm(resource "ship.png") {{
+__export char SPRITE_PIXELS[] = kickasm(resource "ship.png") {{
     .var pic = LoadPicture("ship.png")
     // palette: rgb->idx
     .var palette = Hashtable()
@@ -80,7 +80,7 @@ void main() {
     // VRAM address of sprite
     const dword VRAM_SPRITE = 0x10000;
     // Sprite attributes: 8bpp, in front, 64x64, address SPRITE_PIXELS_VRAM
-    struct VERA_SPRITE SPRITE_ATTR = { <(VRAM_SPRITE/32)|VERA_SPRITE_8BPP, 320-32, 240-32, 0x0c, 0xf1 };
+    struct VERA_SPRITE SPRITE_ATTR = { WORD0(VRAM_SPRITE/32)|VERA_SPRITE_8BPP, 320-32, 240-32, 0x0c, 0xf1 };
 
     char status = load_to_bank(8, "SPRITE", BANK_SPRITE );
 

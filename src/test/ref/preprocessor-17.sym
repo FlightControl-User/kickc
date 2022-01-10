@@ -1,0 +1,4 @@
+void main()
+char main::CLEAR
+__constant char * const main::SCREEN = (char *) 1024
+

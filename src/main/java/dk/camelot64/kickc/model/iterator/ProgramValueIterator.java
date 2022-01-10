@@ -133,6 +133,8 @@ public class ProgramValueIterator {
                execute(new ProgramValue.CallPrepareParameter(call, i), handler, statement, statementsIt, block);
             }
          }
+      } else if(statement instanceof StatementCallExecute) {
+         execute(new ProgramValue.CallExecuteProcedure((StatementCallExecute) statement), handler, statement, statementsIt, block);
       } else if(statement instanceof StatementCallFinalize) {
          execute(new ProgramValue.ProgramValueLValue((StatementLValue) statement), handler, statement, statementsIt, block);
       } else if(statement instanceof StatementCallPointer) {
@@ -269,10 +271,10 @@ public class ProgramValueIterator {
          subValues.add(new ProgramValue.ProgramValueMempySource((MemcpyValue) value));
       } else if(value instanceof StackIdxValue) {
          subValues.add(new ProgramValue.ProgramValueStackIdxValue((StackIdxValue) value));
-      } else if(value instanceof StackPullBytes) {
-         subValues.add(new ProgramValue.ProgramValueStackPullBytes((StackPullBytes) value));
-      } else if(value instanceof StackPushBytes) {
-         subValues.add(new ProgramValue.ProgramValueStackPushBytes((StackPushBytes) value));
+      } else if(value instanceof StackPullPadding) {
+         subValues.add(new ProgramValue.ProgramValueStackPullPadding((StackPullPadding) value));
+      } else if(value instanceof StackPushPadding) {
+         subValues.add(new ProgramValue.ProgramValueStackPushPadding((StackPushPadding) value));
       } else if(value == null ||
             value instanceof SymbolVariableRef ||
             value instanceof Variable ||

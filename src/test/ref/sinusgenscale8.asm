@@ -1,8 +1,10 @@
-// Sine Generator functions using only multiplication, addition and bit shifting
-// Uses a single division for converting the wavelength to a reciprocal.
-// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
-// Uses the approximation sin(x) = x - x^/6 + x^/128
-// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
+/// @file
+/// Sine Generator functions using only multiplication, addition and bit shifting
+///
+/// Uses a single division for converting the wavelength to a reciprocal.
+/// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
+/// Uses the approximation sin(x) = x - x^/6 + x^/128
+/// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
   // Commodore 64 PRG executable file
 .file [name="sinusgenscale8.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -18,8 +20,8 @@
   // PI/2 in u[4.12] format
   .const PI_HALF_u4f12 = $1922
   .label print_screen = $400
-  .label print_char_cursor = $10
-  .label print_line_cursor = $a
+  .label print_char_cursor = 4
+  .label print_line_cursor = 8
 .segment Code
 main: {
     .label tabsize = $14
@@ -45,24 +47,25 @@ print_cls: {
 // tabsize - the number of sine points (the size of the table)
 // min - the minimal value
 // max - the maximal value
-// sin8u_table(byte* zp(4) sintab)
+// void sin8u_table(__zp($15) char *sintab, unsigned int tabsize, char min, char max)
 sin8u_table: {
     .const min = $a
     .const max = $ff
     .const sum = min+max
     .const mid = sum/2+1
     .label amplitude = max-min
-    .label step = $e
-    .label sinx = $12
-    .label sinx_sc = 8
-    .label sinx_tr = $13
-    .label sintab = 4
+    .label step = $a
+    .label sinx = $14
+    .label sinx_sc = 2
+    .label sinx_tr = $e
+    .label sintab = $15
     // Iterate over the table
-    .label x = 2
-    .label i = 6
-    // div16u(PI2_u4f12, tabsize)
+    .label x = $12
+    .label i = $c
+    // word step = div16u(PI2_u4f12, tabsize)
+  //if( sum & 1 > 0) mid++;
+  // u[4.28] step = PI*2/wavelength
     jsr div16u
-    // div16u(PI2_u4f12, tabsize)
     // word step = div16u(PI2_u4f12, tabsize)
     // print_str("step:")
   // u[4.12]
@@ -146,21 +149,19 @@ sin8u_table: {
     // }
     rts
   __b2:
-    // sin8s(x)
+    // signed byte sinx = sin8s(x)
     lda.z x
     sta.z sin8s.x
     lda.z x+1
     sta.z sin8s.x+1
     jsr sin8s
-    // signed byte sinx = sin8s(x)
     sta.z sinx
-    // mul8su(sinx, amplitude+1)
+    // signed word sinx_sc = mul8su(sinx, amplitude+1)
     tay
     jsr mul8su
-    // signed word sinx_sc = mul8su(sinx, amplitude+1)
-    // >sinx_sc
+    // BYTE1(sinx_sc)
     lda.z sinx_sc+1
-    // byte sinx_tr = mid+>sinx_sc
+    // byte sinx_tr = mid+BYTE1(sinx_sc)
     clc
     adc #mid
     sta.z sinx_tr
@@ -221,8 +222,8 @@ sin8u_table: {
     // print_ln()
     jsr print_ln
     // x = x + step
-    lda.z x
     clc
+    lda.z x
     adc.z step
     sta.z x
     lda.z x+1
@@ -256,12 +257,13 @@ sin8u_table: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 6
+    .label dst = $c
     lda #<str
     sta.z dst
     lda #>str
@@ -292,8 +294,9 @@ memset: {
 // Returns the quotient dividend/divisor.
 // The remainder will be set into the global variable rem16u
 // Implemented using simple binary division
+// __zp($a) unsigned int div16u(unsigned int dividend, unsigned int divisor)
 div16u: {
-    .label return = $e
+    .label return = $a
     // divr16u(dividend, divisor, 0)
     jsr divr16u
     // divr16u(dividend, divisor, 0)
@@ -301,9 +304,9 @@ div16u: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp($c) str)
+// void print_str(__zp(6) char *str)
 print_str: {
-    .label str = $c
+    .label str = 6
   __b1:
     // while(*str)
     ldy #0
@@ -325,20 +328,20 @@ print_str: {
     jmp __b1
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($c) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = $c
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -386,17 +389,17 @@ print_ln: {
 // Calculate signed char sine sin(x)
 // x: unsigned int input u[4.12] in the interval $0000 - PI2_u4f12
 // result: signed char sin(x) s[0.7] - using the full range  -$7f - $7f
-// sin8s(word zp($c) x)
+// __register(A) signed char sin8s(__zp(6) unsigned int x)
 sin8s: {
     // u[2.6] x^3
     .const DIV_6 = $2b
-    .label __4 = $c
-    .label x = $c
-    .label x1 = $14
-    .label x3 = $15
-    .label usinx = $16
+    .label __4 = 6
+    .label x = 6
+    .label x1 = $10
+    .label x3 = $f
+    .label usinx = $11
     // Move x1 into the range 0-PI/2 using sine mirror symmetries
-    .label isUpper = $12
+    .label isUpper = $14
     // if(x >= PI_u4f12 )
     lda.z x+1
     cmp #>PI_u4f12
@@ -431,8 +434,8 @@ sin8s: {
     bcc __b2
   !:
     // x = PI_u4f12 - x
-    sec
     lda #<PI_u4f12
+    sec
     sbc.z x
     sta.z x
     lda #>PI_u4f12
@@ -446,56 +449,59 @@ sin8s: {
     rol.z __4+1
     asl.z __4
     rol.z __4+1
-    // char x1 = >x<<3
+    // char x1 = BYTE1(x<<3)
+    // sinx = x - x^3/6 + x5/128;
     lda.z __4+1
     sta.z x1
-    // mulu8_sel(x1, x1, 0)
+    // char x2 = mulu8_sel(x1, x1, 0)
     tax
     tay
+  // u[1.7]
     lda #0
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x1, x1, 0)
     // char x2 = mulu8_sel(x1, x1, 0)
-    // mulu8_sel(x2, x1, 1)
+    // char x3 = mulu8_sel(x2, x1, 1)
     tax
     ldy.z x1
+  // u[2.6] x^2
     lda #1
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x2, x1, 1)
     // char x3 = mulu8_sel(x2, x1, 1)
     sta.z x3
-    // mulu8_sel(x3, DIV_6, 1)
+    // char x3_6 = mulu8_sel(x3, DIV_6, 1)
     tax
+  // u[0.7] - $2a.aa rounded to $2b
     lda #1
     sta.z mulu8_sel.select
     ldy #DIV_6
     jsr mulu8_sel
-    // mulu8_sel(x3, DIV_6, 1)
     // char x3_6 = mulu8_sel(x3, DIV_6, 1)
     // char usinx = x1 - x3_6
+    // u[1.7] x^3/6;
     eor #$ff
     sec
     adc.z x1
     sta.z usinx
-    // mulu8_sel(x3, x1, 0)
+    // char x4 = mulu8_sel(x3, x1, 0)
     ldx.z x3
     ldy.z x1
+  // u[1.7] x - x^3/6
     lda #0
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x3, x1, 0)
     // char x4 = mulu8_sel(x3, x1, 0)
-    // mulu8_sel(x4, x1, 0)
+    // char x5 = mulu8_sel(x4, x1, 0)
     tax
     ldy.z x1
+  // u[3.5] x^4
     lda #0
     sta.z mulu8_sel.select
     jsr mulu8_sel
-    // mulu8_sel(x4, x1, 0)
     // char x5 = mulu8_sel(x4, x1, 0)
     // char x5_128 = x5>>4
+    // u[4.4] x^5
     lsr
     lsr
     lsr
@@ -526,23 +532,22 @@ sin8s: {
 }
 // Multiply a signed char and an unsigned char (into a signed int)
 // Fixes offsets introduced by using unsigned multiplication
-// mul8su(signed byte register(Y) a)
+// int mul8su(__register(Y) signed char a, char b)
 mul8su: {
     .const b = sin8u_table.amplitude+1
-    .label m = 8
-    // mul8u((char)a, (char) b)
+    .label m = 2
+    // unsigned int m = mul8u((char)a, (char) b)
     tya
     tax
     lda #b
     jsr mul8u
-    // mul8u((char)a, (char) b)
     // unsigned int m = mul8u((char)a, (char) b)
     // if(a<0)
     cpy #0
     bpl __b1
-    // >m
+    // BYTE1(m)
     lda.z m+1
-    // >m = (>m)-(char)b
+    // BYTE1(m) = BYTE1(m)-(char)b
     sec
     sbc #b
     sta.z m+1
@@ -551,7 +556,7 @@ mul8su: {
     rts
 }
 // Print a signed char as HEX
-// print_schar(signed byte register(X) b)
+// void print_schar(__register(X) signed char b)
 print_schar: {
     // if(b<0)
     cpx #0
@@ -577,9 +582,9 @@ print_schar: {
     jmp __b2
 }
 // Print a signed int as HEX
-// print_sint(signed word zp($c) w)
+// void print_sint(__zp(6) int w)
 print_sint: {
-    .label w = $c
+    .label w = 6
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -596,8 +601,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -609,12 +614,12 @@ print_sint: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp($c) dividend, word zp($a) rem)
+// __zp($a) unsigned int divr16u(__zp(6) unsigned int dividend, unsigned int divisor, __zp(8) unsigned int rem)
 divr16u: {
-    .label rem = $a
-    .label dividend = $c
-    .label quotient = $e
-    .label return = $e
+    .label rem = 8
+    .label dividend = 6
+    .label quotient = $a
+    .label return = $a
     ldx #0
     txa
     sta.z quotient
@@ -630,11 +635,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -679,7 +684,7 @@ divr16u: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -694,11 +699,11 @@ print_char: {
 }
 // Calculate val*val for two unsigned char values - the result is 8 selected bits of the 16-bit result.
 // The select parameter indicates how many of the highest bits of the 16-bit result to skip
-// mulu8_sel(byte register(X) v1, byte register(Y) v2, byte zp($13) select)
+// __register(A) char mulu8_sel(__register(X) char v1, __register(Y) char v2, __zp($e) char select)
 mulu8_sel: {
-    .label __0 = 8
-    .label __1 = 8
-    .label select = $13
+    .label __0 = 2
+    .label __1 = 2
+    .label select = $e
     // mul8u(v1, v2)
     tya
     jsr mul8u
@@ -712,17 +717,17 @@ mulu8_sel: {
     dey
     bne !-
   !e:
-    // >mul8u(v1, v2)<<select
+    // BYTE1(mul8u(v1, v2)<<select)
     lda.z __1+1
     // }
     rts
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a, byte register(A) b)
+// __zp(2) unsigned int mul8u(__register(X) char a, __register(A) char b)
 mul8u: {
-    .label return = 8
-    .label mb = $10
-    .label res = 8
+    .label return = 2
+    .label mb = 4
+    .label res = 2
     // unsigned int mb = b
     sta.z mb
     lda #0
@@ -743,8 +748,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1

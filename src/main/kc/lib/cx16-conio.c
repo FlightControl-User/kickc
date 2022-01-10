@@ -138,8 +138,8 @@ void clrscr(void) {
         // Select DATA0
         *VERA_CTRL &= ~VERA_ADDRSEL;
         // Set address
-        *VERA_ADDRX_L = <ch;
-        *VERA_ADDRX_M = >ch;
+        *VERA_ADDRX_L = BYTE0(ch);
+        *VERA_ADDRX_M = BYTE1(ch);
         *VERA_ADDRX_H = cx16_conio.conio_screen_bank | VERA_INC_1;
         for( char c=0;c<conio_map_width; c++ ) {
             *VERA_DATA0 = ' ';
@@ -211,8 +211,8 @@ void cputc(char c) {
         // Select DATA0
         *VERA_CTRL &= ~VERA_ADDRSEL;
         // Set address
-        *VERA_ADDRX_L = <conio_addr;
-        *VERA_ADDRX_M = >conio_addr;
+        *VERA_ADDRX_L = BYTE0(conio_addr);
+        *VERA_ADDRX_M = BYTE1(conio_addr);
         *VERA_ADDRX_H = cx16_conio.conio_screen_bank | VERA_INC_1;
         *VERA_DATA0 = c;
         *VERA_DATA0 = color;
@@ -247,8 +247,8 @@ void clearline() {
     word conio_screen_text =  (word)cx16_conio.conio_screen_text;
     word conio_line = conio_line_text[cx16_conio.conio_screen_layer];
     byte* addr = (byte*)( conio_screen_text + conio_line );
-    *VERA_ADDRX_L = <addr;
-    *VERA_ADDRX_M = >addr;
+    *VERA_ADDRX_L = BYTE0(addr);
+    *VERA_ADDRX_M = BYTE1(addr);
     *VERA_ADDRX_H = VERA_INC_1; // TODO need to check this!
     char color = vera_layer_get_color(cx16_conio.conio_screen_layer);
     for( unsigned int c=0;c<cx16_conio.conio_screen_width; c++ ) {

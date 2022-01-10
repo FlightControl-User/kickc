@@ -1,6 +1,10 @@
 package dk.camelot64.kickc.passes;
 
-import dk.camelot64.kickc.model.*;
+import dk.camelot64.kickc.model.CompileError;
+import dk.camelot64.kickc.model.ConstantNotLiteral;
+import dk.camelot64.kickc.model.ControlFlowBlock;
+import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.iterator.ProgramValue;
 import dk.camelot64.kickc.model.iterator.ProgramValueIterator;
 import dk.camelot64.kickc.model.operators.OperatorBinary;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
@@ -14,6 +18,7 @@ import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeConversion;
 import dk.camelot64.kickc.model.types.SymbolTypeInference;
+import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.values.*;
 import dk.camelot64.kickc.passes.utils.VarAssignments;
 
@@ -53,7 +58,10 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
             continue;
          }
 
-         if(!SymbolTypeConversion.assignmentTypeMatch(variableType, valueType)) {
+         if(variableType instanceof SymbolTypePointer && constVal instanceof ConstantInteger && ((ConstantInteger) constVal).getInteger().equals(0L))
+            // NULL pointer assigment is OK
+            ;
+         else if(!SymbolTypeConversion.assignmentTypeMatch(variableType, valueType)) {
             ConstantLiteral constantLiteral = null;
             try {
                constantLiteral = constVal.calculateLiteral(getScope());
@@ -137,7 +145,7 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
                   if(var.isVolatile() || var.isKindLoadStore())
                      // Do not examine volatiles and non-versioned variables
                      continue;
-                  if(var.getRegister()!=null && var.getRegister().isMem())
+                  if(var.getRegister() != null && var.getRegister().isMem())
                      // Skip variables allocated into memory
                      continue;
                   ConstantValue constant = getConstant(assignment.getrValue2());
@@ -170,7 +178,7 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
          if(variable.isVolatile() || !variable.isKindLoadStore())
             // Do not examine volatiles, non-constants or versioned variables
             continue;
-         if(variable.getRegister()!=null && variable.getRegister().isMem())
+         if(variable.getRegister() != null && variable.getRegister().isMem())
             // Skip variables allocated into memory
             continue;
          final List<VarAssignments.VarAssignment> varAssignments = VarAssignments.get(variable.getRef(), getGraph(), getScope());
@@ -254,6 +262,18 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
             return new ConstantBinary(new ConstantBinary(c1, Operators.MULTIPLY, new ConstantInteger(256L)), Operators.PLUS, c2);
          case "dw=":
             return new ConstantBinary(new ConstantBinary(c1, Operators.MULTIPLY, new ConstantInteger(65536L)), Operators.PLUS, c2);
+         case "byte0=":
+            return new ConstantBinary(new ConstantBinary(c1, Operators.BOOL_AND, new ConstantInteger(0xffffff00L)), Operators.BOOL_OR, c2);
+         case "byte1=":
+            return new ConstantBinary(new ConstantBinary(c1, Operators.BOOL_AND, new ConstantInteger(0xffff00ffL)), Operators.BOOL_OR, new ConstantBinary(c2, Operators.MULTIPLY, new ConstantInteger(0x100L)));
+         case "byte2=":
+            return new ConstantBinary(new ConstantBinary(c1, Operators.BOOL_AND, new ConstantInteger(0xff00ffffL)), Operators.BOOL_OR, new ConstantBinary(c2, Operators.MULTIPLY, new ConstantInteger(0x10000L)));
+         case "byte3=":
+            return new ConstantBinary(new ConstantBinary(c1, Operators.BOOL_AND, new ConstantInteger(0x00ffffffL)), Operators.BOOL_OR, new ConstantBinary(c2, Operators.MULTIPLY, new ConstantInteger(0x1000000L)));
+         case "word0=":
+            return new ConstantBinary(new ConstantBinary(c1, Operators.BOOL_AND, new ConstantInteger(0xffff0000L)), Operators.BOOL_OR, c2);
+         case "word1=":
+            return new ConstantBinary(new ConstantBinary(c1, Operators.BOOL_AND, new ConstantInteger(0x0000ffffL)), Operators.BOOL_OR, new ConstantBinary(c2, Operators.MULTIPLY, new ConstantInteger(0x10000L)));
          case "*idx":
             // Pointer dereference - not constant
             return null;
@@ -275,7 +295,8 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
       ProgramValueIterator.execute(program, (programValue, currentStmt, stmtIt, currentBlock) -> {
          Value value = programValue.get();
          if(value instanceof ProcedureRef && value.equals(procedureRef)) {
-            found[0] = true;
+            if(!(programValue instanceof ProgramValue.CallExecuteProcedure))
+               found[0] = true;
          }
       });
       if(found[0]) {

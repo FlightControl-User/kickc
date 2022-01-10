@@ -12,9 +12,9 @@
 .segment Code
 main: {
     .label i = 2
-    .label __4 = 4
-    .label __5 = 6
-    .label __6 = 8
+    .label __4 = 8
+    .label __5 = 4
+    .label __6 = 6
     // fibs[0] = 0
     lda #0
     sta fibs
@@ -36,15 +36,15 @@ main: {
     rts
   __b2:
     // fibs[i]+fibs[i+1]
-    clc
     lda.z i
+    clc
     adc #<fibs
     sta.z __4
     lda.z i+1
     adc #>fibs
     sta.z __4+1
-    clc
     lda.z i
+    clc
     adc #<fibs+1
     sta.z __5
     lda.z i+1
@@ -56,8 +56,8 @@ main: {
     adc (__5),y
     tax
     // fibs[i+2] = fibs[i]+fibs[i+1]
-    clc
     lda.z i
+    clc
     adc #<fibs+2
     sta.z __6
     lda.z i+1

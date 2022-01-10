@@ -1,9 +1,11 @@
 // Time of Day / RTOS test using the 6526 CIA on C64
-// Provides provide console input/output
-// Implements similar functions as conio.h from CC65 for compatibility
-// See https://github.com/cc65/cc65/blob/master/include/conio.h
+/// @file
+/// Provides provide console input/output
+///
+/// Implements similar functions as conio.h from CC65 for compatibility
+/// See https://github.com/cc65/cc65/blob/master/include/conio.h
 //
-// Currently C64/PLUS4/VIC20 platforms are supported
+/// Currently C64/PLUS4/VIC20 platforms are supported
   // Commodore 64 PRG executable file
 .file [name="tod-1.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -22,21 +24,21 @@
   .const OFFSET_STRUCT_MOS6526_CIA_TOD_MIN = $a
   .const OFFSET_STRUCT_MOS6526_CIA_TOD_SEC = 9
   .const OFFSET_STRUCT_MOS6526_CIA_TOD_10THS = 8
-  // Color Ram
+  /// Color Ram
   .label COLORRAM = $d800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
   // The number of bytes on the screen
   // The current cursor x-position
-  .label conio_cursor_x = 6
+  .label conio_cursor_x = $d
   // The current cursor y-position
-  .label conio_cursor_y = 7
+  .label conio_cursor_y = 8
   // The current text cursor line start
-  .label conio_line_text = 8
+  .label conio_line_text = $b
   // The current color cursor line start
-  .label conio_line_color = $a
+  .label conio_line_color = 9
 .segment Code
 __start: {
     // __ma char conio_cursor_x = 0
@@ -64,7 +66,7 @@ conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
     // char line = *BASIC_CURSOR_LINE
-    ldx BASIC_CURSOR_LINE
+    ldx.z BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
     cpx #$19
     bcc __b1
@@ -103,14 +105,14 @@ main: {
     jmp __b1
 }
 // Set the cursor to the specified position
-// gotoxy(byte register(X) y)
+// void gotoxy(char x, __register(X) char y)
 gotoxy: {
-    .label __5 = $12
-    .label __6 = $e
-    .label __7 = $e
-    .label line_offset = $e
-    .label __8 = $10
-    .label __9 = $e
+    .label __5 = $14
+    .label __6 = $10
+    .label __7 = $10
+    .label line_offset = $10
+    .label __8 = $12
+    .label __9 = $10
     // if(y>CONIO_HEIGHT)
     cpx #$19+1
     bcc __b2
@@ -121,12 +123,11 @@ gotoxy: {
     sta.z conio_cursor_x
     // conio_cursor_y = y
     stx.z conio_cursor_y
-    // (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     txa
     sta.z __7
     lda #0
     sta.z __7+1
-    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     lda.z __7
     asl
     sta.z __8
@@ -135,8 +136,8 @@ gotoxy: {
     sta.z __8+1
     asl.z __8
     rol.z __8+1
-    lda.z __9
     clc
+    lda.z __9
     adc.z __8
     sta.z __9
     lda.z __9+1
@@ -149,8 +150,8 @@ gotoxy: {
     asl.z line_offset
     rol.z line_offset+1
     // CONIO_SCREEN_TEXT + line_offset
-    clc
     lda.z line_offset
+    clc
     adc #<DEFAULT_SCREEN
     sta.z __5
     lda.z line_offset+1
@@ -162,8 +163,8 @@ gotoxy: {
     lda.z __5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    clc
     lda.z __6
+    clc
     adc #<COLORRAM
     sta.z __6
     lda.z __6+1
@@ -179,10 +180,10 @@ gotoxy: {
 }
 // Initialize time-of-day clock
 // This uses the MOS6526 CIA#1
-// tod_init(byte zp($c) tod_TENTHS, byte zp($d) tod_SEC, byte register(X) tod_MIN, byte register(Y) tod_HOURS)
+// void tod_init(__zp($18) char tod_TENTHS, __zp($17) char tod_SEC, __register(X) char tod_MIN, __register(Y) char tod_HOURS)
 tod_init: {
-    .label tod_TENTHS = $c
-    .label tod_SEC = $d
+    .label tod_TENTHS = $18
+    .label tod_SEC = $17
     // CIA1->TIMER_A_CONTROL |= 0x80
     // Set 50hz (this assumes PAL!) (bit7=1)
     lda #$80
@@ -210,8 +211,8 @@ tod_init: {
 }
 // Read time of day
 tod_read: {
-    .label return_HOURS = $14
-    .label return_MIN = $c
+    .label return_HOURS = $16
+    .label return_MIN = $18
     // char hours = CIA1->TOD_HOURS
     // Reading sequence is important. TOD latches on reading hours until 10ths is read.
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS
@@ -226,10 +227,10 @@ tod_read: {
     rts
 }
 // Convert time of day to a human-readable string "hh:mm:ss:10"
-// tod_str(byte zp($d) tod_TENTHS, byte zp($14) tod_SEC, byte register(Y) tod_MIN, byte register(X) tod_HOURS)
+// char * tod_str(__zp($17) char tod_TENTHS, __zp($16) char tod_SEC, __register(Y) char tod_MIN, __register(X) char tod_HOURS)
 tod_str: {
-    .label tod_TENTHS = $d
-    .label tod_SEC = $14
+    .label tod_TENTHS = $17
+    .label tod_SEC = $16
     // tod.HOURS>>4
     txa
     lsr
@@ -310,9 +311,9 @@ tod_str: {
     rts
 }
 // Output a NUL-terminated string at the current cursor position
-// cputs(const byte* zp(2) s)
+// void cputs(__zp($e) const char *s)
 cputs: {
-    .label s = 2
+    .label s = $e
     lda #<tod_buffer
     sta.z s
     lda #>tod_buffer
@@ -336,7 +337,7 @@ cputs: {
 }
 // Output one character at the current cursor position
 // Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte register(A) c)
+// void cputc(__register(A) char c)
 cputc: {
     // if(c=='\n')
     cmp #'\n'
@@ -454,16 +455,16 @@ cscroll: {
 }
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp($17) destination, void* zp(4) source)
+// void * memcpy(__zp(4) void *destination, __zp(2) void *source, unsigned int num)
 memcpy: {
-    .label src_end = $15
-    .label dst = $17
-    .label src = 4
-    .label source = 4
-    .label destination = $17
+    .label src_end = 6
+    .label dst = 4
+    .label src = 2
+    .label source = 2
+    .label destination = 4
     // char* src_end = (char*)source+num
-    clc
     lda.z source
+    clc
     adc #<$19*$28-$28
     sta.z src_end
     lda.z source+1
@@ -496,11 +497,11 @@ memcpy: {
     jmp __b1
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp(4) str, byte register(X) c)
+// void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
-    .label end = $17
-    .label dst = 4
-    .label str = 4
+    .label end = 4
+    .label dst = 2
+    .label str = 2
     // char* end = (char*)str + num
     lda #$28
     clc
@@ -535,5 +536,5 @@ memset: {
   // The buffer used by tod_str()
   tod_buffer: .text "00:00:00:00"
   .byte 0
-  // Time of Day 00:00:00:00
+  /// Time of Day 00:00:00:00
   TOD_ZERO: .byte 0, 0, 0, 0

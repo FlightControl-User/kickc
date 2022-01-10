@@ -1,6 +1,9 @@
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="sinus-sprites.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -17,16 +20,19 @@
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_EXPAND_X = $1d
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_EXPAND_Y = $17
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The address of the CHARGEN character set
+  /// The address of the CHARGEN character set
   .label CHARGEN = $d000
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
   // Zeropage addresses used to hold lo/hi-bytes of addresses of float numbers in MEM
   .label memLo = $fe
@@ -34,11 +40,11 @@
   .label sprites = $2000
   .label SCREEN = $400
   // Current index within the progress cursor (0-7)
-  .label progress_idx = 6
+  .label progress_idx = 5
   // Current position of the progress cursor
-  .label progress_cursor = $a
-  .label sin_idx_x = 4
-  .label sin_idx_y = 5
+  .label progress_cursor = 3
+  .label sin_idx_x = 9
+  .label sin_idx_y = 6
 .segment Code
 main: {
     // init()
@@ -115,12 +121,12 @@ init: {
 }
 anim: {
     .label __7 = 8
-    .label xidx = 6
-    .label yidx = 2
+    .label xidx = 5
+    .label yidx = $c
     .label x = $13
     .label x_msb = 8
-    .label j2 = 9
-    .label j = 3
+    .label j2 = 2
+    .label j = $11
     // (VICII->BORDER_COLOR)++;
     inc VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // char xidx = sin_idx_x
@@ -147,13 +153,13 @@ anim: {
     sta.z x+1
     // x_msb*2
     asl.z __7
-    // >x
-    // x_msb = x_msb*2 | >x
+    // BYTE1(x)
+    // x_msb = x_msb*2 | BYTE1(x)
     ora.z x_msb
     sta.z x_msb
-    // <x
+    // BYTE0(x)
     lda.z x
-    // SPRITES_XPOS[j2] = <x
+    // SPRITES_XPOS[j2] = BYTE0(x)
     ldy.z j2
     sta SPRITES_XPOS,y
     // SPRITES_YPOS[j2] = sintab_y[yidx]
@@ -251,11 +257,11 @@ clear_screen: {
 }
 place_sprites: {
     .label sprites_ptr = SCREEN+$3f8
-    .label spr_id = 4
-    .label spr_x = 6
-    .label col = 9
+    .label spr_id = 9
+    .label spr_x = 5
+    .label col = 2
     .label j2 = 8
-    .label j = 5
+    .label j = 6
     // VICII->SPRITES_ENABLE = %01111111
     lda #$7f
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE
@@ -314,7 +320,7 @@ place_sprites: {
 }
 gen_sprites: {
     .label spr = $f
-    .label i = 2
+    .label i = $c
     lda #<sprites
     sta.z spr
     lda #>sprites
@@ -350,9 +356,9 @@ gen_sprites: {
 }
 .segment Code
 // Initialize the PETSCII progress bar
-// progress_init(byte* zp($a) line)
+// void progress_init(__zp(3) char *line)
 progress_init: {
-    .label line = $a
+    .label line = 3
     // progress_cursor = line
     // }
     rts
@@ -362,14 +368,14 @@ progress_init: {
 // - length is the length of the sine table
 // - min is the minimum value of the generated sine
 // - max is the maximum value of the generated sine
-// gen_sintab(byte* zp($13) sintab, byte zp(4) length, byte zp(3) min, byte register(X) max)
+// void gen_sintab(__zp($13) char *sintab, __zp(9) char length, __zp($11) char min, __register(X) char max)
 gen_sintab: {
     // amplitude/2
     .label f_2pi = $e2e5
-    .label __20 = $15
-    .label i = 5
-    .label min = 3
-    .label length = 4
+    .label __20 = $a
+    .label i = 6
+    .label min = $11
+    .label length = 9
     .label sintab = $13
     // setFAC((unsigned int)max)
     txa
@@ -518,17 +524,17 @@ gen_sintab: {
 // Generate a sprite from a C64 CHARGEN character (by making each pixel 3x3 pixels large)
 // - c is the character to generate
 // - sprite is a pointer to the position of the sprite to generate
-// gen_chargen_sprite(byte register(X) ch, byte* zp($a) sprite)
+// void gen_chargen_sprite(__register(X) char ch, __zp(3) char *sprite)
 gen_chargen_sprite: {
-    .label __0 = $15
-    .label __14 = $15
-    .label sprite = $a
-    .label chargen = $15
-    .label bits = 5
+    .label __0 = $a
+    .label __14 = $a
+    .label sprite = 3
+    .label chargen = $a
+    .label bits = 6
     // current sprite char
-    .label s_gen = 9
-    .label x = 6
-    .label y = 4
+    .label s_gen = 2
+    .label x = 5
+    .label y = 9
     // Find the current chargen pixel (c)
     .label c = 8
     // ((unsigned int)ch)*8
@@ -543,8 +549,8 @@ gen_chargen_sprite: {
     asl.z __0
     rol.z __0+1
     // char* chargen = CHARGEN+((unsigned int)ch)*8
-    clc
     lda.z chargen
+    clc
     adc #<CHARGEN
     sta.z chargen
     lda.z chargen+1
@@ -554,7 +560,7 @@ gen_chargen_sprite: {
     sei
     // *PROCPORT = $32
     lda #$32
-    sta PROCPORT
+    sta.z PROCPORT
     lda #0
     sta.z y
   __b1:
@@ -639,7 +645,7 @@ gen_chargen_sprite: {
     bne __b1
     // *PROCPORT = $37
     lda #$37
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
     // }
@@ -647,18 +653,18 @@ gen_chargen_sprite: {
 }
 // FAC = unsigned int
 // Set the FAC (floating point accumulator) to the integer value of a 16bit unsigned int
-// setFAC(word zp($f) w)
+// void setFAC(__zp($f) unsigned int w)
 setFAC: {
     .label prepareMEM1_mem = $f
     .label w = $f
-    // <mem
+    // BYTE0(mem)
     lda.z prepareMEM1_mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z prepareMEM1_mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     // Load unsigned int register Y,A into FAC (floating point accumulator)
     ldy memLo
@@ -677,17 +683,17 @@ setARGtoFAC: {
 // MEM = FAC
 // Stores the value of the FAC to memory
 // Stores 5 chars (means it is necessary to allocate 5 chars to avoid clobbering other data using eg. char[] mem = {0, 0, 0, 0, 0};)
-// setMEMtoFAC(byte* zp($f) mem)
+// void setMEMtoFAC(__zp($f) char *mem)
 setMEMtoFAC: {
     .label mem = $f
-    // <mem
+    // BYTE0(mem)
     lda.z mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     ldx memLo
     tay
@@ -706,17 +712,17 @@ subFACfromARG: {
 // FAC = MEM/FAC
 // Set FAC to MEM (float saved in memory) divided by FAC (float accumulator)
 // Reads 5 chars from memory
-// divMEMbyFAC(byte* zp($15) mem)
+// void divMEMbyFAC(__zp($a) char *mem)
 divMEMbyFAC: {
-    .label mem = $15
-    // <mem
+    .label mem = $a
+    // BYTE0(mem)
     lda.z mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     lda memLo
     ldy memHi
@@ -727,13 +733,14 @@ divMEMbyFAC: {
 // FAC = MEM+FAC
 // Set FAC to MEM (float saved in memory) plus FAC (float accumulator)
 // Reads 5 chars from memory
+// void addMEMtoFAC(char *mem)
 addMEMtoFAC: {
-    // *memLo = <mem
+    // *memLo = BYTE0(mem)
     lda #<gen_sintab.f_min
-    sta memLo
-    // *memHi = >mem
+    sta.z memLo
+    // *memHi = BYTE1(mem)
     lda #>gen_sintab.f_min
-    sta memHi
+    sta.z memHi
     // asm
     lda memLo
     ldy memHi
@@ -744,17 +751,17 @@ addMEMtoFAC: {
 // FAC = MEM*FAC
 // Set FAC to MEM (float saved in memory) multiplied by FAC (float accumulator)
 // Reads 5 chars from memory
-// mulFACbyMEM(byte* zp($15) mem)
+// void mulFACbyMEM(__zp($a) char *mem)
 mulFACbyMEM: {
-    .label mem = $15
-    // <mem
+    .label mem = $a
+    // BYTE0(mem)
     lda.z mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     lda memLo
     ldy memHi
@@ -775,17 +782,16 @@ sinFAC: {
 // Get the value of the FAC (floating point accumulator) as an integer 16bit unsigned int
 // Destroys the value in the FAC in the process
 getFAC: {
-    .label return = $15
+    .label return = $a
     // asm
     // Load FAC (floating point accumulator) integer part into unsigned int register Y,A
     jsr $b1aa
     sty memLo
     sta memHi
-    // unsigned int w = { *memHi, *memLo }
+    // unsigned int w = MAKEWORD( *memHi, *memLo )
+    sta.z return+1
     tya
     sta.z return
-    lda memHi
-    sta.z return+1
     // }
     rts
 }

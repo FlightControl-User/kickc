@@ -1,6 +1,5 @@
 package dk.camelot64.kickc.model;
 
-import dk.camelot64.kickc.model.operators.Operators;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.ArraySpec;
 import dk.camelot64.kickc.model.symbols.StructDefinition;
@@ -43,7 +42,7 @@ public class Initializers {
             return new ConstantArrayFilled(typePointer.getElementType(), typePointer.getArraySpec().getArraySize());
          }
       } else {
-         throw new CompileError("Default initializer not implemented for type " + typeSpec.getType().getTypeName(), statementSource);
+         throw new CompileError("Default initializer not implemented for type " + typeSpec.getType().toCDecl(), statementSource);
       }
    }
 
@@ -92,18 +91,12 @@ public class Initializers {
          }
       } else if(initValue instanceof ValueList) {
          ValueList initList = (ValueList) initValue;
-         if(typeSpec.getType() instanceof SymbolTypePointer && ((SymbolTypePointer)typeSpec.getType()).getArraySpec() != null) {
+         if(typeSpec.getType() instanceof SymbolTypePointer && ((SymbolTypePointer) typeSpec.getType()).getArraySpec() != null) {
             // Type is an array
             initValue = constantifyArray(initList, (SymbolTypePointer) typeSpec.getType(), program, source);
          } else if(typeSpec.getType() instanceof SymbolTypeStruct) {
             // Type is a struct
             initValue = constantifyStruct(initList, (SymbolTypeStruct) typeSpec.getType(), program, source);
-         } else if(typeSpec.getType().equals(SymbolType.WORD) && initList.getList().size() == 2) {
-            // Type is an inline word
-            initValue = constantifyWord(initList, program, source);
-         } else if(typeSpec.getType().equals(SymbolType.DWORD) && initList.getList().size() == 2) {
-            // Type is an inline dword
-            initValue = constantifyDWord(initList, program, source);
          } else {
             throw new CompileError("Value list cannot initialize type " + typeSpec.getType(), source);
          }
@@ -113,7 +106,7 @@ public class Initializers {
             if(typeSpec.getType() instanceof SymbolTypeIntegerFixed) {
                SymbolTypeIntegerFixed typeIntegerFixed = (SymbolTypeIntegerFixed) typeSpec.getType();
                if(!typeIntegerFixed.contains(integer)) {
-                  throw new CompileError( "Constant init-value has a non-matching type \n type: " + typeSpec.getType().toString() +"\n value: " + initValue.toString(), source);
+                  throw new CompileError("Constant init-value has a non-matching type \n type: " + typeSpec.getType().toString() + "\n value: " + initValue.toString(), source);
                }
             }
             initValue = new ConstantInteger(integer, typeSpec.getType());
@@ -123,51 +116,15 @@ public class Initializers {
                initValue = new ConstantCastValue(typeSpec.getType(), (ConstantValue) initValue);
          } else {
             SymbolType inferredType = SymbolTypeInference.inferType(program.getScope(), initValue);
-            if(!inferredType.equals(typeSpec.getType()) && !inferredType.equals(SymbolType.VAR)) {
+            if(!typeSpec.getType().equals(inferredType) && !SymbolType.VAR.equals(inferredType)) {
                if(SymbolTypeConversion.assignmentTypeMatch(typeSpec.getType(), inferredType))
                   initValue = new CastValue(typeSpec.getType(), initValue);
                else
-                  throw new CompileError("Type mismatch (" + typeSpec.getType().getTypeName() + ") cannot be assigned from (" + inferredType.getTypeName() + ").", source);
+                  throw new CompileError("Type mismatch (" + typeSpec.getType().toCDecl() + ") cannot be assigned from '" + initValue + "'.", source);
             }
          }
       }
       return initValue;
-   }
-
-   private static RValue constantifyWord(ValueList valueList, Program program, StatementSource source) {
-      boolean allConst = true;
-      List<RValue> constantifiedList = new ArrayList<>();
-      for(RValue elementValue : valueList.getList()) {
-         RValue constantifiedElement = constantify(elementValue, new ValueTypeSpec(SymbolType.BYTE), program, source);
-         constantifiedList.add(constantifiedElement);
-         if(!(constantifiedElement instanceof ConstantValue))
-            allConst = false;
-      }
-      if(allConst) {
-         ConstantValue hiByte = (ConstantValue) constantifiedList.get(0);
-         ConstantValue loByte = (ConstantValue) constantifiedList.get(1);
-         return new ConstantBinary(new ConstantBinary(hiByte, Operators.MULTIPLY, new ConstantInteger(0x100L, SymbolType.WORD)), Operators.PLUS, loByte);
-      } else {
-         return new CastValue(SymbolType.WORD, new ValueList(constantifiedList));
-      }
-   }
-
-   private static RValue constantifyDWord(ValueList valueList, Program program, StatementSource source) {
-      boolean allConst = true;
-      List<RValue> constantifiedList = new ArrayList<>();
-      for(RValue elementValue : valueList.getList()) {
-         RValue constantifiedElement = constantify(elementValue, new ValueTypeSpec(SymbolType.WORD), program, source);
-         constantifiedList.add(constantifiedElement);
-         if(!(constantifiedElement instanceof ConstantValue))
-            allConst = false;
-      }
-      if(allConst) {
-         ConstantValue hiWord = (ConstantValue) constantifiedList.get(0);
-         ConstantValue loWord = (ConstantValue) constantifiedList.get(1);
-         return new ConstantBinary(new ConstantBinary(hiWord, Operators.MULTIPLY, new ConstantInteger(0x10000L, SymbolType.DWORD)), Operators.PLUS, loWord);
-      } else {
-         return new CastValue(SymbolType.DWORD, new ValueList(constantifiedList));
-      }
    }
 
    /**
@@ -183,13 +140,21 @@ public class Initializers {
       // Recursively cast all sub-elements
       StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
       Collection<Variable> memberDefinitions = structDefinition.getAllVars(false);
-      int size = memberDefinitions.size();
-      if(size != valueList.getList().size()) {
-         throw new CompileError(
-               "Struct initializer has wrong size (" + valueList.getList().size() + "), " +
-                     "which does not match the number of members in " + structType.getTypeName() + " (" + size + " members).\n" +
-                     " Struct initializer: " + valueList.toString(program),
-               source);
+      int structInitNeedSize = structDefinition.isUnion() ? 1 : memberDefinitions.size();
+      if(structInitNeedSize != valueList.getList().size()) {
+         if(structDefinition.isUnion()) {
+            throw new CompileError(
+                  "Union initializer has too many values, since only one is allowed.\n" +
+                        " Union initializer: " + valueList.toString(program),
+                  source);
+         } else {
+            throw new CompileError(
+                  "Struct initializer has wrong size (" + valueList.getList().size() + "), " +
+                        "which does not match the number of members in " + structType.toCDecl() + " (" + structInitNeedSize + " members).\n" +
+                        " Struct initializer: " + valueList.toString(program),
+                  source);
+
+         }
       }
 
       boolean allConst = true;
@@ -199,7 +164,7 @@ public class Initializers {
       LinkedHashMap<SymbolVariableRef, ConstantValue> constMemberMap = new LinkedHashMap<>();
       Iterator<Variable> memberDefIt = memberDefinitions.iterator();
       Iterator<RValue> valueIt = valueList.getList().iterator();
-      for(int i = 0; i < size; i++) {
+      for(int i = 0; i < structInitNeedSize; i++) {
          Variable memberDef = memberDefIt.next();
          RValue memberValue = valueIt.next();
          RValue constantifiedMemberValue = constantify(memberValue, new ValueTypeSpec(memberDef.getType()), program, source);

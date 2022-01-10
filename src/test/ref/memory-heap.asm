@@ -14,21 +14,22 @@
 .segment Code
 main: {
     .label screen = $400
-    .label buf1 = 4
-    .label buf2 = 6
-    // malloc(100)
+    .label buf1 = 6
+    .label buf2 = 4
+    // unsigned char* buf1 = malloc(100)
     lda #<HEAP_TOP
     sta.z heap_head
     lda #>HEAP_TOP
     sta.z heap_head+1
     jsr malloc
-    // malloc(100)
+    // unsigned char* buf1 = malloc(100)
     lda.z malloc.mem
     sta.z buf1
     lda.z malloc.mem+1
     sta.z buf1+1
+    // unsigned char* buf2 = malloc(100)
     jsr malloc
-    // malloc(100)
+    // unsigned char* buf2 = malloc(100)
     ldy #0
   __b1:
     // buf1[i] = i
@@ -57,8 +58,9 @@ main: {
 }
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
+// void * malloc(unsigned int size)
 malloc: {
-    .label mem = 6
+    .label mem = 4
     // unsigned char* mem = heap_head-size
     sec
     lda.z heap_head

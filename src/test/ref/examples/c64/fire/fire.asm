@@ -11,9 +11,9 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // SID Channel Control Register Noise Waveform
+  /// SID Channel Control Register Noise Waveform
   .const SID_CONTROL_NOISE = $80
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const YELLOW = 7
   .const OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
@@ -21,12 +21,14 @@
   .const OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // The SID MOS 6581/8580
+  /// The SID MOS 6581/8580
   .label SID = $d400
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
   .label SCREEN1 = $3800
   .label SCREEN2 = $3c00
@@ -103,10 +105,10 @@ main: {
     jmp __b1
 }
 // Fill a screen (1000 chars) with a specific char
-// fillscreen(byte* zp(5) screen, byte register(X) fill)
+// void fillscreen(__zp(2) char *screen, __register(X) char fill)
 fillscreen: {
-    .label screen = 5
-    .label i = 7
+    .label screen = 2
+    .label i = $a
     lda #<0
     sta.z i
     sta.z i+1
@@ -135,17 +137,18 @@ fillscreen: {
     rts
 }
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
+// void makecharset(char *charset)
 makecharset: {
-    .label __13 = $d
-    .label __15 = $b
-    .label __16 = $b
-    .label __17 = $b
-    .label font = 5
-    .label font1 = 7
-    .label c = 2
-    .label i = 3
-    .label ii = 4
-    .label __18 = $b
+    .label __13 = 9
+    .label __15 = 7
+    .label __16 = 7
+    .label __17 = 7
+    .label font = 2
+    .label font1 = $a
+    .label c = $d
+    .label i = $c
+    .label ii = 6
+    .label __18 = 7
     lda #<CHARSET
     sta.z font
     lda #>CHARSET
@@ -228,8 +231,8 @@ makecharset: {
     inc.z __16+1
   !:
     // (charset + (1 * 8)) [(((unsigned short)c) << 3) + i] = b
-    clc
     lda.z __18
+    clc
     adc #<CHARSET+1*8
     sta.z __18
     lda.z __18+1
@@ -299,11 +302,12 @@ makecharset: {
 }
 .segment Code
 // Animate the fire on the passed screen. Uses BUFFER to store the current values.
+// void fire(char *screenbase)
 fire: {
-    .label screen = $b
-    .label screen_1 = 7
-    .label buffer = 5
-    .label buffer_1 = 9
+    .label screen = 7
+    .label screen_1 = $a
+    .label buffer = 2
+    .label buffer_1 = 4
     lda.z screen
     sta.z screen_1
     lda.z screen+1
@@ -321,8 +325,8 @@ fire: {
     cmp #<BUFFER+$18*$28
     bne __b2
     // screen = (screenbase + (24 * 40))
-    clc
     lda.z screen
+    clc
     adc #<$18*$28
     sta.z screen
     lda.z screen+1

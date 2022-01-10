@@ -1,4 +1,4 @@
-//KICKC FRAGMENT CACHE 11c7923005 11c7925062
+//KICKC FRAGMENT CACHE 1472899f88 147289c4f1
 //FRAGMENT _deref_pbuc1=_inc__deref_pbuc1
 inc {c1}
 //FRAGMENT isr_hardware_all_entry
@@ -179,10 +179,10 @@ inc {z1}
 bne !+
 inc {z1}+1
 !:
-//FRAGMENT vbuz1=_hi_pvoz2
+//FRAGMENT vbuz1=_byte1_pvoz2
 lda {z2}+1
 sta {z1}
-//FRAGMENT vbuz1=_lo_pvoz2
+//FRAGMENT vbuz1=_byte0_pvoz2
 lda {z2}
 sta {z1}
 //FRAGMENT vwuz1_lt_vwuz2_then_la1
@@ -650,21 +650,21 @@ lda ({z1}),y
 tay
 //FRAGMENT _deref_pbuc1=vbuaa
 sta {c1}
-//FRAGMENT vbuaa=_hi_pvoz1
+//FRAGMENT vbuaa=_byte1_pvoz1
 lda {z1}+1
-//FRAGMENT vbuxx=_hi_pvoz1
+//FRAGMENT vbuxx=_byte1_pvoz1
 ldx {z1}+1
-//FRAGMENT vbuaa=_lo_pvoz1
+//FRAGMENT vbuaa=_byte0_pvoz1
 lda {z1}
-//FRAGMENT vbuxx=_lo_pvoz1
+//FRAGMENT vbuxx=_byte0_pvoz1
 ldx {z1}
 //FRAGMENT _deref_pbuc1=vbuxx
 stx {c1}
 //FRAGMENT _deref_pbuc1=vbuyy
 sty {c1}
-//FRAGMENT vbuyy=_hi_pvoz1
+//FRAGMENT vbuyy=_byte1_pvoz1
 ldy {z1}+1
-//FRAGMENT vbuyy=_lo_pvoz1
+//FRAGMENT vbuyy=_byte0_pvoz1
 ldy {z1}
 //FRAGMENT vbuyy_lt_vbuc1_then_la1
 cpy #{c1}

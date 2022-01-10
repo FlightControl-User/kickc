@@ -1,4 +1,4 @@
-Inlined call call __init 
+Inlined call call __init
 
 CONTROL FLOW GRAPH SSA
 
@@ -6,13 +6,13 @@ void main()
 main: scope:[main]  from __start::@1
   print2::at#0 = screen
   print2::msg#0 = main::msg
-  call print2 
+  call print2
   to:main::@1
 main::@1: scope:[main]  from main
   main::$1 = screen + $50
   print2::at#1 = main::$1
   print2::msg#1 = main::msg1
-  call print2 
+  call print2
   to:main::@2
 main::@2: scope:[main]  from main::@1
   to:main::@return
@@ -20,7 +20,7 @@ main::@return: scope:[main]  from main::@2
   return 
   to:@return
 
-void print2(byte* print2::at , byte* print2::msg)
+void print2(char *at , char *msg)
 print2: scope:[print2]  from main main::@1
   print2::at#4 = phi( main/print2::at#0, main::@1/print2::at#1 )
   print2::msg#4 = phi( main/print2::msg#0, main::@1/print2::msg#1 )
@@ -43,7 +43,7 @@ print2::@2: scope:[print2]  from print2::@1
   print_char::at#0 = print2::at#2
   print_char::idx#0 = print2::j#2
   print_char::ch#0 = print2::msg#3[print2::i#3]
-  call print_char 
+  call print_char
   to:print2::@3
 print2::@3: scope:[print2]  from print2::@2
   print2::at#5 = phi( print2::@2/print2::at#2 )
@@ -57,7 +57,7 @@ print2::@return: scope:[print2]  from print2::@1
   return 
   to:@return
 
-void print_char(byte* print_char::at , byte print_char::idx , byte print_char::ch)
+void print_char(char *at , char idx , char ch)
 print_char: scope:[print_char]  from print2::@2
   print_char::idx#1 = phi( print2::@2/print_char::idx#0 )
   print_char::at#1 = phi( print2::@2/print_char::at#0 )
@@ -74,7 +74,7 @@ __start: scope:[__start]  from
 __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  call main 
+  call main
   to:__start::@2
 __start::@2: scope:[__start]  from __start::@1
   to:__start::@return
@@ -85,61 +85,61 @@ __start::@return: scope:[__start]  from __start::@2
 SYMBOL TABLE SSA
 void __start()
 void main()
-byte*~ main::$1
-constant byte* main::msg[6]  = "hello"
-constant byte* main::msg1[6]  = "world"
-void print2(byte* print2::at , byte* print2::msg)
-bool~ print2::$1
-byte* print2::at
-byte* print2::at#0
-byte* print2::at#1
-byte* print2::at#2
-byte* print2::at#3
-byte* print2::at#4
-byte* print2::at#5
-byte print2::i
-byte print2::i#0
-byte print2::i#1
-byte print2::i#2
-byte print2::i#3
-byte print2::i#4
-byte print2::j
-byte print2::j#0
-byte print2::j#1
-byte print2::j#2
-byte print2::j#3
-byte print2::j#4
-byte* print2::msg
-byte* print2::msg#0
-byte* print2::msg#1
-byte* print2::msg#2
-byte* print2::msg#3
-byte* print2::msg#4
-byte* print2::msg#5
-void print_char(byte* print_char::at , byte print_char::idx , byte print_char::ch)
-byte* print_char::at
-byte* print_char::at#0
-byte* print_char::at#1
-byte print_char::ch
-byte print_char::ch#0
-byte print_char::ch#1
-byte print_char::idx
-byte print_char::idx#0
-byte print_char::idx#1
-constant byte* screen = (byte*)$400
+char *main::$1
+__constant char main::msg[6] = "hello"
+__constant char main::msg1[6] = "world"
+void print2(char *at , char *msg)
+bool print2::$1
+char *print2::at
+char *print2::at#0
+char *print2::at#1
+char *print2::at#2
+char *print2::at#3
+char *print2::at#4
+char *print2::at#5
+char print2::i
+char print2::i#0
+char print2::i#1
+char print2::i#2
+char print2::i#3
+char print2::i#4
+char print2::j
+char print2::j#0
+char print2::j#1
+char print2::j#2
+char print2::j#3
+char print2::j#4
+char *print2::msg
+char *print2::msg#0
+char *print2::msg#1
+char *print2::msg#2
+char *print2::msg#3
+char *print2::msg#4
+char *print2::msg#5
+void print_char(char *at , char idx , char ch)
+char *print_char::at
+char *print_char::at#0
+char *print_char::at#1
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char print_char::idx
+char print_char::idx#0
+char print_char::idx#1
+__constant char *screen = (char *)$400
 
 Adding number conversion cast (unumber) $50 in main::$1 = screen + $50
 Adding number conversion cast (unumber) 0 in print2::$1 = 0 != print2::msg#2[print2::i#2]
 Adding number conversion cast (unumber) 2 in print2::j#1 = print2::j#3 + 2
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $50
 Simplifying constant integer cast 0
 Simplifying constant integer cast 2
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $50
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 2
+Finalized unsigned number type (char) $50
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias print2::at#1 = main::$1 
 Alias print2::at#2 = print2::at#3 print2::at#5 
@@ -204,17 +204,17 @@ FINAL CONTROL FLOW GRAPH
 void main()
 main: scope:[main]  from
   [0] phi()
-  [1] call print2 
+  [1] call print2
   to:main::@1
 main::@1: scope:[main]  from main
   [2] phi()
-  [3] call print2 
+  [3] call print2
   to:main::@return
 main::@return: scope:[main]  from main::@1
   [4] return 
   to:@return
 
-void print2(byte* print2::at , byte* print2::msg)
+void print2(char *at , char *msg)
 print2: scope:[print2]  from main main::@1
   [5] print2::at#4 = phi( main/screen, main::@1/screen+$50 )
   [5] print2::msg#4 = phi( main/main::msg, main::@1/main::msg1 )
@@ -231,14 +231,14 @@ print2::@2: scope:[print2]  from print2::@1
   [9] print_char::at#0 = print2::at#4
   [10] print_char::idx#0 = print2::j#2
   [11] print_char::ch#0 = print2::msg#4[print2::i#2]
-  [12] call print_char 
+  [12] call print_char
   to:print2::@3
 print2::@3: scope:[print2]  from print2::@2
   [13] print2::j#1 = print2::j#2 + 2
   [14] print2::i#1 = ++ print2::i#2
   to:print2::@1
 
-void print_char(byte* print_char::at , byte print_char::idx , byte print_char::ch)
+void print_char(char *at , char idx , char ch)
 print_char: scope:[print_char]  from print2::@2
   [15] print_char::at#0[print_char::idx#0] = print_char::ch#0
   to:print_char::@return
@@ -249,24 +249,24 @@ print_char::@return: scope:[print_char]  from print_char
 
 VARIABLE REGISTER WEIGHTS
 void main()
-void print2(byte* print2::at , byte* print2::msg)
-byte* print2::at
-byte* print2::at#4 11.222222222222221
-byte print2::i
-byte print2::i#1 202.0
-byte print2::i#2 57.714285714285715
-byte print2::j
-byte print2::j#1 101.0
-byte print2::j#2 50.5
-byte* print2::msg
-byte* print2::msg#4 22.444444444444443
-void print_char(byte* print_char::at , byte print_char::idx , byte print_char::ch)
-byte* print_char::at
-byte* print_char::at#0 367.33333333333337
-byte print_char::ch
-byte print_char::ch#0 1102.0
-byte print_char::idx
-byte print_char::idx#0 551.0
+void print2(char *at , char *msg)
+char *print2::at
+char *print2::at#4 // 11.222222222222221
+char print2::i
+char print2::i#1 // 202.0
+char print2::i#2 // 57.714285714285715
+char print2::j
+char print2::j#1 // 101.0
+char print2::j#2 // 50.5
+char *print2::msg
+char *print2::msg#4 // 22.444444444444443
+void print_char(char *at , char idx , char ch)
+char *print_char::at
+char *print_char::at#0 // 367.33333333333337
+char print_char::ch
+char print_char::ch#0 // 1102.0
+char print_char::idx
+char print_char::idx#0 // 551.0
 
 Initial phi equivalence classes
 [ print2::msg#4 ]
@@ -284,44 +284,47 @@ Complete equivalence classes
 [ print_char::at#0 ]
 [ print_char::idx#0 ]
 [ print_char::ch#0 ]
-Allocated zp[2]:2 [ print2::msg#4 ]
-Allocated zp[2]:4 [ print2::at#4 ]
+Allocated zp[1]:2 [ print_char::ch#0 ]
+Allocated zp[1]:3 [ print_char::idx#0 ]
+Allocated zp[2]:4 [ print_char::at#0 ]
 Allocated zp[1]:6 [ print2::i#2 print2::i#1 ]
 Allocated zp[1]:7 [ print2::j#2 print2::j#1 ]
-Allocated zp[2]:8 [ print_char::at#0 ]
-Allocated zp[1]:10 [ print_char::idx#0 ]
-Allocated zp[1]:11 [ print_char::ch#0 ]
+Allocated zp[2]:8 [ print2::msg#4 ]
+Allocated zp[2]:10 [ print2::at#4 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] if(0!=print2::msg#4[print2::i#2]) goto print2::@2 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:6 [ print2::i#2 print2::i#1 ]
 Removing always clobbered register reg byte a as potential for zp[1]:7 [ print2::j#2 print2::j#1 ]
 Statement [9] print_char::at#0 = print2::at#4 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
 Statement [11] print_char::ch#0 = print2::msg#4[print2::i#2] [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ print_char::idx#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:3 [ print_char::idx#0 ]
 Statement [7] if(0!=print2::msg#4[print2::i#2]) goto print2::@2 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
 Statement [9] print_char::at#0 = print2::at#4 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
 Statement [11] print_char::ch#0 = print2::msg#4[print2::i#2] [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] ( print2:1 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  print2:3 [ print2::msg#4 print2::at#4 print2::i#2 print2::j#2 print_char::at#0 print_char::idx#0 print_char::ch#0 ] { { print_char::at#0 = print2::at#4 } { print_char::idx#0 = print2::j#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ print2::msg#4 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ print2::at#4 ] : zp[2]:4 , 
+Potential registers zp[2]:8 [ print2::msg#4 ] : zp[2]:8 , 
+Potential registers zp[2]:10 [ print2::at#4 ] : zp[2]:10 , 
 Potential registers zp[1]:6 [ print2::i#2 print2::i#1 ] : zp[1]:6 , reg byte x , reg byte y , 
 Potential registers zp[1]:7 [ print2::j#2 print2::j#1 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[2]:8 [ print_char::at#0 ] : zp[2]:8 , 
-Potential registers zp[1]:10 [ print_char::idx#0 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ print_char::ch#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:4 [ print_char::at#0 ] : zp[2]:4 , 
+Potential registers zp[1]:3 [ print_char::idx#0 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:2 [ print_char::ch#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 1,102: zp[1]:11 [ print_char::ch#0 ] 551: zp[1]:10 [ print_char::idx#0 ] 367.33: zp[2]:8 [ print_char::at#0 ] 
-Uplift Scope [print2] 259.71: zp[1]:6 [ print2::i#2 print2::i#1 ] 151.5: zp[1]:7 [ print2::j#2 print2::j#1 ] 22.44: zp[2]:2 [ print2::msg#4 ] 11.22: zp[2]:4 [ print2::at#4 ] 
+Uplift Scope [print_char] 1,102: zp[1]:2 [ print_char::ch#0 ] 551: zp[1]:3 [ print_char::idx#0 ] 367.33: zp[2]:4 [ print_char::at#0 ] 
+Uplift Scope [print2] 259.71: zp[1]:6 [ print2::i#2 print2::i#1 ] 151.5: zp[1]:7 [ print2::j#2 print2::j#1 ] 22.44: zp[2]:8 [ print2::msg#4 ] 11.22: zp[2]:10 [ print2::at#4 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [print_char] best 886 combination reg byte a [ print_char::ch#0 ] reg byte x [ print_char::idx#0 ] zp[2]:8 [ print_char::at#0 ] 
-Uplifting [print2] best 766 combination zp[1]:6 [ print2::i#2 print2::i#1 ] reg byte x [ print2::j#2 print2::j#1 ] zp[2]:2 [ print2::msg#4 ] zp[2]:4 [ print2::at#4 ] 
+Uplifting [print_char] best 886 combination reg byte a [ print_char::ch#0 ] reg byte x [ print_char::idx#0 ] zp[2]:4 [ print_char::at#0 ] 
+Uplifting [print2] best 766 combination zp[1]:6 [ print2::i#2 print2::i#1 ] reg byte x [ print2::j#2 print2::j#1 ] zp[2]:8 [ print2::msg#4 ] zp[2]:10 [ print2::at#4 ] 
 Uplifting [main] best 766 combination 
 Uplifting [] best 766 combination 
 Attempting to uplift remaining variables inzp[1]:6 [ print2::i#2 print2::i#1 ]
 Uplifting [print2] best 766 combination zp[1]:6 [ print2::i#2 print2::i#1 ] 
-Coalescing zero page register [ zp[2]:4 [ print2::at#4 ] ] with [ zp[2]:8 [ print_char::at#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:10 [ print2::at#4 ] ] with [ zp[2]:4 [ print_char::at#0 ] ] - score: 1
+Allocated (was zp[2]:10) zp[2]:2 [ print2::at#4 print_char::at#0 ]
+Allocated (was zp[1]:6) zp[1]:4 [ print2::i#2 print2::i#1 ]
+Allocated (was zp[2]:8) zp[2]:5 [ print2::msg#4 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -340,7 +343,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    // [1] call print2 
+    // [1] call print2
     // [5] phi from main to print2 [phi:main->print2]
   print2_from_main:
     // [5] phi print2::at#4 = screen [phi:main->print2#0] -- pbuz1=pbuc1 
@@ -359,7 +362,7 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [3] call print2 
+    // [3] call print2
     // [5] phi from main::@1 to print2 [phi:main::@1->print2]
   print2_from___b1:
     // [5] phi print2::at#4 = screen+$50 [phi:main::@1->print2#0] -- pbuz1=pbuc1 
@@ -386,11 +389,11 @@ main: {
 }
 .segment Code
   // print2
-// print2(byte* zp(4) at, byte* zp(2) msg)
+// void print2(__zp(2) char *at, __zp(5) char *msg)
 print2: {
-    .label i = 6
-    .label msg = 2
-    .label at = 4
+    .label i = 4
+    .label msg = 5
+    .label at = 2
     // [6] phi from print2 to print2::@1 [phi:print2->print2::@1]
   __b1_from_print2:
     // [6] phi print2::j#2 = 0 [phi:print2->print2::@1#0] -- vbuxx=vbuc1 
@@ -418,7 +421,7 @@ print2: {
     // [11] print_char::ch#0 = print2::msg#4[print2::i#2] -- vbuaa=pbuz1_derefidx_vbuz2 
     ldy.z i
     lda (msg),y
-    // [12] call print_char 
+    // [12] call print_char
     jsr print_char
     jmp __b3
     // print2::@3
@@ -435,9 +438,9 @@ print2: {
     jmp __b1
 }
   // print_char
-// print_char(byte* zp(4) at, byte register(X) idx, byte register(A) ch)
+// void print_char(__zp(2) char *at, __register(X) char idx, __register(A) char ch)
 print_char: {
-    .label at = 4
+    .label at = 2
     // [15] print_char::at#0[print_char::idx#0] = print_char::ch#0 -- pbuz1_derefidx_vbuxx=vbuaa 
     stx.z $ff
     ldy.z $ff
@@ -474,31 +477,31 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 void main()
-constant byte* main::msg[6]  = "hello"
-constant byte* main::msg1[6]  = "world"
-void print2(byte* print2::at , byte* print2::msg)
-byte* print2::at
-byte* print2::at#4 at zp[2]:4 11.222222222222221
-byte print2::i
-byte print2::i#1 i zp[1]:6 202.0
-byte print2::i#2 i zp[1]:6 57.714285714285715
-byte print2::j
-byte print2::j#1 reg byte x 101.0
-byte print2::j#2 reg byte x 50.5
-byte* print2::msg
-byte* print2::msg#4 msg zp[2]:2 22.444444444444443
-void print_char(byte* print_char::at , byte print_char::idx , byte print_char::ch)
-byte* print_char::at
-byte* print_char::at#0 at zp[2]:4 367.33333333333337
-byte print_char::ch
-byte print_char::ch#0 reg byte a 1102.0
-byte print_char::idx
-byte print_char::idx#0 reg byte x 551.0
-constant byte* screen = (byte*) 1024
+__constant char main::msg[6] = "hello"
+__constant char main::msg1[6] = "world"
+void print2(char *at , char *msg)
+char *print2::at
+char *print2::at#4 // at zp[2]:2 11.222222222222221
+char print2::i
+char print2::i#1 // i zp[1]:4 202.0
+char print2::i#2 // i zp[1]:4 57.714285714285715
+char print2::j
+char print2::j#1 // reg byte x 101.0
+char print2::j#2 // reg byte x 50.5
+char *print2::msg
+char *print2::msg#4 // msg zp[2]:5 22.444444444444443
+void print_char(char *at , char idx , char ch)
+char *print_char::at
+char *print_char::at#0 // at zp[2]:2 367.33333333333337
+char print_char::ch
+char print_char::ch#0 // reg byte a 1102.0
+char print_char::idx
+char print_char::idx#0 // reg byte x 551.0
+__constant char *screen = (char *) 1024
 
-zp[2]:2 [ print2::msg#4 ]
-zp[2]:4 [ print2::at#4 print_char::at#0 ]
-zp[1]:6 [ print2::i#2 print2::i#1 ]
+zp[2]:5 [ print2::msg#4 ]
+zp[2]:2 [ print2::at#4 print_char::at#0 ]
+zp[1]:4 [ print2::i#2 print2::i#1 ]
 reg byte x [ print2::j#2 print2::j#1 ]
 reg byte x [ print_char::idx#0 ]
 reg byte a [ print_char::ch#0 ]
@@ -524,7 +527,7 @@ Score: 547
   // main
 main: {
     // print2(screen, "hello")
-    // [1] call print2 
+    // [1] call print2
     // [5] phi from main to print2 [phi:main->print2]
     // [5] phi print2::at#4 = screen [phi:main->print2#0] -- pbuz1=pbuc1 
     lda #<screen
@@ -540,7 +543,7 @@ main: {
     // [2] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
     // print2(screen+80, "world")
-    // [3] call print2 
+    // [3] call print2
     // [5] phi from main::@1 to print2 [phi:main::@1->print2]
     // [5] phi print2::at#4 = screen+$50 [phi:main::@1->print2#0] -- pbuz1=pbuc1 
     lda #<screen+$50
@@ -565,11 +568,11 @@ main: {
 }
 .segment Code
   // print2
-// print2(byte* zp(4) at, byte* zp(2) msg)
+// void print2(__zp(2) char *at, __zp(5) char *msg)
 print2: {
-    .label i = 6
-    .label msg = 2
-    .label at = 4
+    .label i = 4
+    .label msg = 5
+    .label at = 2
     // [6] phi from print2 to print2::@1 [phi:print2->print2::@1]
     // [6] phi print2::j#2 = 0 [phi:print2->print2::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -596,7 +599,7 @@ print2: {
     // [11] print_char::ch#0 = print2::msg#4[print2::i#2] -- vbuaa=pbuz1_derefidx_vbuz2 
     ldy.z i
     lda (msg),y
-    // [12] call print_char 
+    // [12] call print_char
     jsr print_char
     // print2::@3
     // j += 2
@@ -612,9 +615,9 @@ print2: {
     jmp __b1
 }
   // print_char
-// print_char(byte* zp(4) at, byte register(X) idx, byte register(A) ch)
+// void print_char(__zp(2) char *at, __register(X) char idx, __register(A) char ch)
 print_char: {
-    .label at = 4
+    .label at = 2
     // at[idx] = ch
     // [15] print_char::at#0[print_char::idx#0] = print_char::ch#0 -- pbuz1_derefidx_vbuxx=vbuaa 
     stx.z $ff

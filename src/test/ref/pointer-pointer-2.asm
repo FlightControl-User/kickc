@@ -7,11 +7,11 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .label textid = 2
+  .label textid = 4
 .segment Code
 main: {
     .label text = 5
-    .label screen = 3
+    .label screen = 2
     // byte* text
     lda #<0
     sta.z text
@@ -55,6 +55,7 @@ main: {
     jmp __b2
 }
 // Choose the next text to show - by updating the text pointer pointed to by the passed pointer to a pointer
+// void nexttext(char **textp)
 nexttext: {
     .label textp = main.text
     // textid++&1

@@ -10,8 +10,8 @@ char* const memHi = (char*)0xff;
 
 // Prepare MEM pointers for operations using MEM
 inline void prepareMEM(unsigned int mem) {
-    *memLo = <mem;
-    *memHi = >mem;
+    *memLo = BYTE0(mem);
+    *memHi = BYTE1(mem);
 }
 
 // FAC = unsigned int
@@ -36,7 +36,7 @@ unsigned int getFAC() {
         sty memLo
         sta memHi
     }
-    unsigned int w = { *memHi, *memLo };
+    unsigned int w = MAKEWORD( *memHi, *memLo );
     return w;
 }
 

@@ -45,10 +45,9 @@ public class Procedure extends Scope {
    /** The names of all legal intrinsic procedures. */
    final public static List<String> INTRINSIC_PROCEDURES = Arrays.asList(
          Pass1PrintfIntrinsicRewrite.INTRINSIC_PRINTF_NAME,
-         Pass1ByteXIntrinsicRewrite.INTRINSIC_BYTE0_NAME,
-         Pass1ByteXIntrinsicRewrite.INTRINSIC_BYTE1_NAME,
-         Pass1ByteXIntrinsicRewrite.INTRINSIC_BYTE2_NAME,
-         Pass1ByteXIntrinsicRewrite.INTRINSIC_BYTE3_NAME
+         Pass1PrintfIntrinsicRewrite.INTRINSIC_SNPRINTF_NAME,
+         Pass1PrintfIntrinsicRewrite.INTRINSIC_SPRINTF_NAME,
+         Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4
    );
 
    /** The method for passing parameters and return value to the procedure. */
@@ -57,8 +56,10 @@ public class Procedure extends Scope {
       PHI_CALL("__phicall"),
       /** Parameters and return value over the stack. */
       STACK_CALL("__stackcall"),
-      /** Parameters and return value handled through variables. */
-      VAR_CALL("__varcall");
+      /** Parameters and return value handled through shared variables. */
+      VAR_CALL("__varcall"),
+      /** Intrinsic calling. Will be converted to intrinsic ASM late in the compile. */
+      INTRINSIC_CALL("__intrinsiccall");
 
       private final String name;
 
@@ -176,16 +177,16 @@ public class Procedure extends Scope {
       return super.getFullName();
    }
 
-   public String toString(Program program, boolean onlyVars) {
+   public String toStringVars(Program program, boolean onlyVars) {
       StringBuilder res = new StringBuilder();
       res.append(toString(program));
       res.append("\n");
-      res.append(super.toString(program, onlyVars));
+      res.append(super.toStringVars(program, onlyVars));
       return res.toString();
    }
 
    @Override
-   public SymbolType getType() {
+   public SymbolTypeProcedure getType() {
       return procedureType;
    }
 
@@ -225,6 +226,7 @@ public class Procedure extends Scope {
 
    /**
     * Get references to all constructors needed for this procedure
+    *
     * @return The references
     */
    public List<ProcedureRef> getConstructorRefs() {
@@ -241,11 +243,14 @@ public class Procedure extends Scope {
 
    @Override
    public String toString() {
-      return toString(null);
+      return toString(null, false);
    }
 
-   @Override
    public String toString(Program program) {
+      return toString(program, false);
+   }
+
+   public String toString(Program program, boolean onlyTypes) {
       StringBuilder res = new StringBuilder();
       if(declaredInline) {
          res.append("inline ");
@@ -259,19 +264,23 @@ public class Procedure extends Scope {
       if(interruptType != null) {
          res.append("__interrupt(").append(interruptType).append(") ");
       }
-      res.append(getReturnType().getTypeName()).append(" ").append(getFullName()).append("(");
-      boolean first = true;
-      if(parameterNames != null) {
-         for(Variable parameter : getParameters()) {
-            if(!first) res.append(" , ");
-            first = false;
-            res.append(parameter.typeString()+" "+parameter.toString(program));
+      if(onlyTypes) {
+         res.append(getType().toCDecl());
+      } else {
+         res.append(getReturnType().toCDecl()).append(" ").append(getFullName()).append("(");
+         boolean first = true;
+         if(parameterNames != null) {
+            for(Variable parameter : getParameters()) {
+               if(!first) res.append(" , ");
+               first = false;
+               res.append(parameter.toCDecl());
+            }
          }
+         if(isVariableLengthParameterList()) {
+            res.append(", ...");
+         }
+         res.append(")");
       }
-      if(isVariableLengthParameterList()) {
-         res.append(", ...");
-      }
-      res.append(")");
       return res.toString();
    }
 

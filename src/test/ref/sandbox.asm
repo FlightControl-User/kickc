@@ -1,6 +1,8 @@
-// Simple binary division implementation
-// Follows the C99 standard by truncating toward zero on negative results.
-// See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
+/// @file
+/// Simple binary division implementation
+///
+/// Follows the C99 standard by truncating toward zero on negative results.
+/// See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
   // Commodore 64 PRG executable file
 .file [name="sandbox.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -17,22 +19,22 @@
   .label VICBANK = $d018
 .segment Code
 main: {
-    .label __3 = 6
-    .label __10 = 6
-    .label __14 = 6
-    .label __15 = $11
-    .label __16 = 6
-    .label __17 = $f
-    .label v = 4
+    .label __3 = $17
+    .label __10 = $17
+    .label __14 = $17
+    .label __15 = 4
+    .label __16 = $17
+    .label __17 = 2
+    .label v = $a
     // test performance of 'div16u(10)'
     // test performance of 'div10'
-    .label u = 2
+    .label u = $15
     // *VICBANK = 23
     lda #$17
     sta VICBANK
     // *zp1 = 0
     lda #0
-    sta zp1
+    sta.z zp1
     sta.z v
     sta.z v+1
     lda #<$6e85
@@ -41,19 +43,19 @@ main: {
     sta.z u+1
   __b1:
     // for (*zp1 = 0; *zp1 < 10; ++*zp1)
-    lda zp1
+    lda.z zp1
     cmp #$a
     bcc __b2
     // *zp1 = 0
     lda #0
-    sta zp1
+    sta.z zp1
     lda #<$6e85
     sta.z u
     lda #>$6e85
     sta.z u+1
   __b7:
     // for (*zp1 = 0; *zp1 < 10; ++*zp1)
-    lda zp1
+    lda.z zp1
     cmp #$a
     bcc __b8
     // }
@@ -61,18 +63,18 @@ main: {
   __b8:
     // *TIMEHI = 0
     lda #0
-    sta TIMEHI
+    sta.z TIMEHI
     // *TIMELO = 0
-    sta TIMELO
+    sta.z TIMELO
     // *zp2 = 0
-    sta zp2
+    sta.z zp2
   __b9:
     // for (*zp2 = 0; *zp2 < 200; ++*zp2)
-    lda zp2
+    lda.z zp2
     cmp #$c8
     bcc __b10
     // (word)*TIMEHI << 8
-    lda TIMEHI
+    lda.z TIMEHI
     sta.z __16
     lda #0
     sta.z __16+1
@@ -81,13 +83,13 @@ main: {
     lda #0
     sta.z __10
     // ((word)*TIMEHI << 8) + (word)*TIMELO
-    lda TIMELO
+    lda.z TIMELO
     sta.z __17
     lda #0
     sta.z __17+1
     // myprintf(strTemp, "200 DIV10 : %5d,%4d IN %04d FRAMESm", u, v, ((word)*TIMEHI << 8) + (word)*TIMELO)
-    lda.z myprintf.w3
     clc
+    lda.z myprintf.w3
     adc.z __17
     sta.z myprintf.w3
     lda.z myprintf.w3+1
@@ -109,30 +111,30 @@ main: {
     sbc #>$4d2
     sta.z u+1
     // for (*zp1 = 0; *zp1 < 10; ++*zp1)
-    inc zp1
+    inc.z zp1
     jmp __b7
   __b10:
     // div10(u)
     jsr div10
     // v = div10(u)
     // for (*zp2 = 0; *zp2 < 200; ++*zp2)
-    inc zp2
+    inc.z zp2
     jmp __b9
   __b2:
     // *TIMEHI = 0
     lda #0
-    sta TIMEHI
+    sta.z TIMEHI
     // *TIMELO = 0
-    sta TIMELO
+    sta.z TIMELO
     // *zp2 = 0
-    sta zp2
+    sta.z zp2
   __b4:
     // for (*zp2 = 0; *zp2 < 200; ++*zp2)
-    lda zp2
+    lda.z zp2
     cmp #$c8
     bcc __b5
     // (word)*TIMEHI << 8
-    lda TIMEHI
+    lda.z TIMEHI
     sta.z __14
     lda #0
     sta.z __14+1
@@ -141,13 +143,13 @@ main: {
     lda #0
     sta.z __3
     // ((word)*TIMEHI << 8) + (word)*TIMELO
-    lda TIMELO
+    lda.z TIMELO
     sta.z __15
     lda #0
     sta.z __15+1
     // myprintf(strTemp, "200 DIV16U: %5d,%4d IN %04d FRAMESm", u, v, ((word)*TIMEHI << 8) + (word)*TIMELO)
-    lda.z myprintf.w3
     clc
+    lda.z myprintf.w3
     adc.z __15
     sta.z myprintf.w3
     lda.z myprintf.w3+1
@@ -171,14 +173,14 @@ main: {
     sbc #>$4d2
     sta.z u+1
     // for (*zp1 = 0; *zp1 < 10; ++*zp1)
-    inc zp1
+    inc.z zp1
     jmp __b1
   __b5:
     // div16u(u, 10)
     jsr div16u
     // v = div16u(u, 10)
     // for (*zp2 = 0; *zp2 < 200; ++*zp2)
-    inc zp2
+    inc.z zp2
     jmp __b4
   .segment Data
     str: .text "200 DIV16U: %5d,%4d IN %04d FRAMESm"
@@ -187,21 +189,21 @@ main: {
     .byte 0
 }
 .segment Code
-// myprintf(byte* zp($15) str, word zp(2) w1, word zp(4) w2, word zp(6) w3)
+// char myprintf(char *dst, __zp(8) char *str, __zp($15) unsigned int w1, __zp($a) unsigned int w2, __zp($17) unsigned int w3)
 myprintf: {
-    .label str = $15
-    .label bDigits = $d
+    .label str = 8
+    .label bDigits = $f
     .label bLen = $e
     // formats
-    .label b = $c
-    .label bArg = 9
-    .label w1 = 2
-    .label w2 = 4
-    .label w3 = 6
-    .label w = $17
-    .label bFormat = 8
-    .label bTrailing = $a
-    .label bLeadZero = $b
+    .label b = $10
+    .label bArg = $11
+    .label w1 = $15
+    .label w2 = $a
+    .label w3 = $17
+    .label w = $c
+    .label bFormat = $12
+    .label bTrailing = $14
+    .label bLeadZero = $13
     lda #0
     sta.z bLeadZero
     sta.z bDigits
@@ -511,18 +513,18 @@ Print: {
     // }
     rts
 }
-// div10(word zp($13) val)
+// __zp($a) unsigned int div10(__zp(6) unsigned int val)
 div10: {
-    .label __0 = $13
-    .label __2 = $15
-    .label __3 = $17
-    .label __4 = 4
-    .label val = $13
-    .label val_1 = $15
-    .label val_2 = $17
-    .label val_3 = 4
-    .label return = 4
-    .label val_4 = 2
+    .label __0 = 6
+    .label __2 = 8
+    .label __3 = $c
+    .label __4 = $a
+    .label val = 6
+    .label val_1 = 8
+    .label val_2 = $c
+    .label val_3 = $a
+    .label return = $a
+    .label val_4 = $15
     // val >> 1
     lda.z val_4+1
     lsr
@@ -543,8 +545,8 @@ div10: {
     rol
     sta.z __2+1
     // val += val << 1
-    lda.z val_1
     clc
+    lda.z val_1
     adc.z val
     sta.z val_1
     lda.z val_1+1
@@ -563,8 +565,8 @@ div10: {
     lsr.z __3+1
     ror.z __3
     // val += val >> 4
-    lda.z val_2
     clc
+    lda.z val_2
     adc.z val_1
     sta.z val_2
     lda.z val_2+1
@@ -575,8 +577,8 @@ div10: {
     lda #0
     sta.z __4+1
     // val += val >> 8
-    lda.z val_3
     clc
+    lda.z val_3
     adc.z val_2
     sta.z val_3
     lda.z val_3+1
@@ -598,11 +600,11 @@ div10: {
 // Returns the quotient dividend/divisor.
 // The remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// div16u(word zp(2) dividend)
+// __zp($a) unsigned int div16u(__zp($15) unsigned int dividend, unsigned int divisor)
 div16u: {
     .label divisor = $a
-    .label return = 4
-    .label dividend = 2
+    .label return = $a
+    .label dividend = $15
     // divr16u(dividend, divisor, 0)
     lda.z dividend
     sta.z divr16u.dividend
@@ -613,10 +615,10 @@ div16u: {
     // }
     rts
 }
-// utoa(word zp($f) value, byte* zp($11) dst)
+// void utoa(__zp(2) unsigned int value, __zp(4) char *dst)
 utoa: {
-    .label value = $f
-    .label dst = $11
+    .label value = 2
+    .label dst = 4
     // if (bStarted == 1 || value >= 10000)
     lda.z value+1
     cmp #>$2710
@@ -757,12 +759,12 @@ utoa: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp($17) dividend, word zp($15) rem)
+// __zp($a) unsigned int divr16u(__zp($c) unsigned int dividend, unsigned int divisor, __zp(8) unsigned int rem)
 divr16u: {
-    .label rem = $15
-    .label dividend = $17
-    .label quotient = 4
-    .label return = 4
+    .label rem = 8
+    .label dividend = $c
+    .label quotient = $a
+    .label return = $a
     ldx #0
     txa
     sta.z quotient
@@ -773,11 +775,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -822,12 +824,12 @@ divr16u: {
     rts
 }
 // simple 'utoa' without using multiply or divide
-// append(byte* zp($11) dst, word zp($f) value, word zp($13) sub)
+// __zp(2) unsigned int append(__zp(4) char *dst, __zp(2) unsigned int value, __zp(6) unsigned int sub)
 append: {
-    .label value = $f
-    .label return = $f
-    .label dst = $11
-    .label sub = $13
+    .label value = 2
+    .label return = 2
+    .label dst = 4
+    .label sub = 6
     // *dst = '0'
     lda #'0'
     ldy #0
