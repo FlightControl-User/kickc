@@ -33,29 +33,29 @@
 #define CONIO_BACKCOLOR_DEFAULT BLUE; // The default back color
 
 struct CX16_CONIO {
-    byte conio_screen_layer;
+    unsigned char conio_screen_layer;
     unsigned int conio_screen_text; // Base pointer to the tile map base of the conio screen.
     char conio_screen_bank; // Default screen of the CX16 emulator uses memory bank 0 for text.
 
-    byte conio_screen_width; // Variable holding the screen width;
-    byte conio_screen_height; // Variable holding the screen height;
-    word conio_map_width; // Variable holding the map width;
-    word conio_map_height; // Variable holding the map height;
-    byte conio_rowshift;
-    word conio_rowskip;
-    unsigned byte conio_display_cursor; // Is a cursor whown when waiting for input (0: no, other: yes)
+    unsigned char conio_screen_width; // Variable holding the screen width;
+    unsigned char conio_screen_height; // Variable holding the screen height;
+    unsigned int conio_map_width; // Variable holding the map width;
+    unsigned int conio_map_height; // Variable holding the map height;
+    unsigned char conio_rowshift;
+    unsigned int conio_rowskip;
+    unsigned char conio_display_cursor; // Is a cursor whown when waiting for input (0: no, other: yes)
 
 };
 
 // The current cursor x-position
-__mem unsigned byte conio_cursor_x[2] = {0,0};
+__mem unsigned char conio_cursor_x[2] = {0,0};
 // The current cursor y-position
-__mem unsigned byte conio_cursor_y[2] = {0,0};
+__mem unsigned char conio_cursor_y[2] = {0,0};
 // The current text cursor line start
-__mem unsigned word conio_line_text[2] = {0x0000,0x0000};
+__mem unsigned int conio_line_text[2] = {0x0000,0x0000};
 // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
 // If disabled the cursor just moves back to (0,0) instead
-__mem unsigned byte conio_scroll_enable[2] = {1,1};
+__mem unsigned char conio_scroll_enable[2] = {1,1};
 
 
 __mem volatile struct CX16_CONIO cx16_conio;
@@ -71,7 +71,7 @@ void conio_x16_init() {
     // Position cursor at current line
     char * const BASIC_CURSOR_LINE = (char*)0xD6;
     char line = *BASIC_CURSOR_LINE;
-    vera_layer_mode_text(1,(dword)0x00000,(dword)0x0F800,128,64,8,8,16);
+    vera_layer_mode_text(1,(unsigned long)0x00000,(unsigned long)0x0F800,128,64,8,8,16);
     screensize(&cx16_conio.conio_screen_width, &cx16_conio.conio_screen_height);
     screenlayer(1);
     vera_layer_set_textcolor(1, WHITE);
@@ -131,8 +131,8 @@ unsigned char kbhit(void) {
 void clrscr(void) {
     unsigned int line_text = cx16_conio.conio_screen_text;
     char color = ( vera_layer_get_backcolor(cx16_conio.conio_screen_layer) << 4 ) | vera_layer_get_textcolor(cx16_conio.conio_screen_layer);
-    word conio_map_height = cx16_conio.conio_map_height;
-    word conio_map_width = cx16_conio.conio_map_width;
+    unsigned int conio_map_height = cx16_conio.conio_map_height;
+    unsigned int conio_map_width = cx16_conio.conio_map_width;
     for( char l=0;l<conio_map_height; l++ ) {
         unsigned int ch = line_text;
         // Select DATA0
@@ -153,7 +153,7 @@ void clrscr(void) {
 }
 
 // Set the cursor to the specified position
-void gotoxy(unsigned byte x, unsigned byte y) {
+void gotoxy(unsigned char x, unsigned char y) {
     if(y>cx16_conio.conio_screen_height) y = 0;
     if(x>=cx16_conio.conio_screen_width) x = 0;
     conio_cursor_x[cx16_conio.conio_screen_layer] = x;
@@ -163,7 +163,7 @@ void gotoxy(unsigned byte x, unsigned byte y) {
 }
 
 // Return the current screen size.
-void screensize(unsigned byte* x, unsigned byte* y) {
+void screensize(unsigned char* x, unsigned char* y) {
     // VERA returns in VERA_DC_HSCALE the value of 128 when 80 columns is used in text mode,
     // and the value of 64 when 40 columns is used in text mode.
     // Basically, 40 columns mode in the VERA is a double scan mode.
@@ -177,22 +177,22 @@ void screensize(unsigned byte* x, unsigned byte* y) {
 }
 
 // Return the current screen size X width.
-unsigned byte screensizex() {
+unsigned char screensizex() {
     return cx16_conio.conio_screen_width;
 }
 
 // Return the current screen size Y height.
-unsigned byte screensizey() {
+unsigned char screensizey() {
     return cx16_conio.conio_screen_height;
 }
 
 // Return the X position of the cursor
-unsigned byte wherex(void) {
+unsigned char wherex(void) {
     return conio_cursor_x[cx16_conio.conio_screen_layer];
 }
 
 // Return the Y position of the cursor
-unsigned byte wherey(void) {
+unsigned char wherey(void) {
     return conio_cursor_y[cx16_conio.conio_screen_layer];
 }
 
@@ -201,7 +201,7 @@ unsigned byte wherey(void) {
 void cputc(char c) {
     char color = vera_layer_get_color(cx16_conio.conio_screen_layer);
     unsigned int conio_screen_text = cx16_conio.conio_screen_text;
-    word conio_map_width = cx16_conio.conio_map_width;
+    unsigned int conio_map_width = cx16_conio.conio_map_width;
     unsigned int conio_addr = conio_screen_text + conio_line_text[cx16_conio.conio_screen_layer];
 
     conio_addr += conio_cursor_x[cx16_conio.conio_screen_layer] << 1;
@@ -218,7 +218,7 @@ void cputc(char c) {
         *VERA_DATA0 = color;
 
         conio_cursor_x[cx16_conio.conio_screen_layer]++;
-        byte scroll_enable = conio_scroll_enable[cx16_conio.conio_screen_layer];
+        unsigned char scroll_enable = conio_scroll_enable[cx16_conio.conio_screen_layer];
         if(scroll_enable) {
             if(conio_cursor_x[cx16_conio.conio_screen_layer] == cx16_conio.conio_screen_width)
                 cputln();
@@ -232,7 +232,7 @@ void cputc(char c) {
 // Print a newline
 void cputln() {
     // TODO: This needs to be optimized! other variations don't compile because of sections not available!
-    word temp = conio_line_text[cx16_conio.conio_screen_layer];
+    unsigned int temp = conio_line_text[cx16_conio.conio_screen_layer];
     temp += cx16_conio.conio_rowskip;
     conio_line_text[cx16_conio.conio_screen_layer] = temp;
     conio_cursor_x[cx16_conio.conio_screen_layer] = 0;
@@ -244,9 +244,9 @@ void clearline() {
     // Select DATA0
     *VERA_CTRL &= ~VERA_ADDRSEL;
     // Set address
-    word conio_screen_text =  (word)cx16_conio.conio_screen_text;
-    word conio_line = conio_line_text[cx16_conio.conio_screen_layer];
-    byte* addr = (byte*)( conio_screen_text + conio_line );
+    unsigned int conio_screen_text =  (unsigned int)cx16_conio.conio_screen_text;
+    unsigned int conio_line = conio_line_text[cx16_conio.conio_screen_layer];
+    unsigned char* addr = (unsigned char*)( conio_screen_text + conio_line );
     *VERA_ADDRX_L = BYTE0(addr);
     *VERA_ADDRX_M = BYTE1(addr);
     *VERA_ADDRX_H = VERA_INC_1; // TODO need to check this!
@@ -260,11 +260,11 @@ void clearline() {
 }
 
 // Insert a new line, and scroll the lower part of the screen down.
-void insertdown(byte rows) {
-    unsigned byte cy = cx16_conio.conio_screen_height - conio_cursor_y[cx16_conio.conio_screen_layer];
+void insertdown(unsigned char rows) {
+    unsigned char cy = cx16_conio.conio_screen_height - conio_cursor_y[cx16_conio.conio_screen_layer];
     cy -= 1;
-    unsigned byte width = cx16_conio.conio_screen_width * 2;
-    for(unsigned byte i=cy; i>0; i--) {
+    unsigned char width = cx16_conio.conio_screen_width * 2;
+    for(unsigned char i=cy; i>0; i--) {
         unsigned int line = (conio_cursor_y[cx16_conio.conio_screen_layer] + i - 1) << cx16_conio.conio_rowshift;
         unsigned int start = cx16_conio.conio_screen_text + line;
         cx16_cpy_vram_from_vram_inc(0, start+cx16_conio.conio_rowskip, VERA_INC_1, 0, start, VERA_INC_1, width);
@@ -274,9 +274,9 @@ void insertdown(byte rows) {
 
 // Insert a new line, and scroll the upper part of the screen up.
 void insertup() {
-    unsigned byte cy = conio_cursor_y[cx16_conio.conio_screen_layer];
-    unsigned byte width = cx16_conio.conio_screen_width * 2;
-    for(unsigned byte i=1; i<=cy; i++) {
+    unsigned char cy = conio_cursor_y[cx16_conio.conio_screen_layer];
+    unsigned char width = cx16_conio.conio_screen_width * 2;
+    for(unsigned char i=1; i<=cy; i++) {
         unsigned int line = (i-1) << cx16_conio.conio_rowshift;
         unsigned int start = cx16_conio.conio_screen_text + line;
         cx16_cpy_vram_from_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
@@ -309,14 +309,14 @@ void cputs(const char* s) {
 
 // Move cursor and output one character
 // Same as "gotoxy (x, y); cputc (c);"
-void cputcxy(unsigned byte x, unsigned byte y, char c) {
+void cputcxy(unsigned char x, unsigned char y, char c) {
     gotoxy(x, y);
     cputc(c);
 }
 
 // Move cursor and output a NUL-terminated string
 // Same as "gotoxy (x, y); puts (s);"
-void cputsxy(unsigned byte x, unsigned byte y, const char* s) {
+void cputsxy(unsigned char x, unsigned char y, const char* s) {
     gotoxy(x, y);
     cputs(s);
 }
@@ -324,7 +324,7 @@ void cputsxy(unsigned byte x, unsigned byte y, const char* s) {
 // If onoff is 1, a cursor is displayed when waiting for keyboard input.
 // If onoff is 0, the cursor is hidden when waiting for keyboard input.
 // The function returns the old cursor setting.
-unsigned byte cursor(unsigned byte onoff) {
+unsigned char cursor(unsigned char onoff) {
     char old = cx16_conio.conio_display_cursor;
     cx16_conio.conio_display_cursor = onoff;
     return old;
@@ -333,7 +333,7 @@ unsigned byte cursor(unsigned byte onoff) {
 // If onoff is 1, scrolling is enabled when outputting past the end of the screen
 // If onoff is 0, scrolling is disabled and the cursor instead moves to (0,0)
 // The function returns the old scroll setting.
-unsigned byte scroll(unsigned byte onoff) {
+unsigned char scroll(unsigned char onoff) {
     char old = conio_scroll_enable[cx16_conio.conio_screen_layer];
     conio_scroll_enable[cx16_conio.conio_screen_layer] = onoff;
     return old;
@@ -345,7 +345,7 @@ unsigned byte scroll(unsigned byte onoff) {
 
 // Set the layer with which the conio will interact.
 // - layer: value of 0 or 1.
-void screenlayer(unsigned byte layer) {
+void screenlayer(unsigned char layer) {
     cx16_conio.conio_screen_layer = layer;
     cx16_conio.conio_screen_bank = vera_layer_get_mapbase_bank(layer);
     cx16_conio.conio_screen_text = vera_layer_get_mapbase_offset(layer);

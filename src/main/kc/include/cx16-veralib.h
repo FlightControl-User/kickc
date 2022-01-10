@@ -68,15 +68,15 @@ typedef char vera_textcolor; ///< Expresses the foreground and background color 
 typedef char vera_scroll; ///< Expresses a scroll position of a layer.
 typedef unsigned char vera_sprite_id; ///< Expresses a sprite identifier.
 typedef unsigned int vera_sprite_offset; ///< Expresses a sprite offset in vera memory.
-typedef unsigned int vera_sprite_image_offset; ///< Expresses a sprite image offset in vera memory, aligned to 32 bytes.
+typedef unsigned int vera_sprite_image_offset; ///< Expresses a sprite image offset in vera memory, aligned to 32 chars.
 typedef signed int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
 typedef char vera_palette_offset; ///< Expresses a palette offset, which is a number between 0 and 15.
 typedef char vera_collision_mask; ///< Expresses the collision mask, with the lower 4 bits indicating the selection of the 4 groups to perform the collision detection.
 
-dword vera_ptr_to_address(byte bank, char* ptr);
+unsigned long vera_ptr_to_address(char bank, char* ptr);
 
-inline void vera_vram_data0_address(dword bankaddr, enum vera_inc_dec inc_dec);
-inline void vera_vram_data1_address(dword bankaddr, enum vera_inc_dec inc_dec);
+inline void vera_vram_data0_address(unsigned long bankaddr, enum vera_inc_dec inc_dec);
+inline void vera_vram_data1_address(unsigned long bankaddr, enum vera_inc_dec inc_dec);
 inline void vera_vram_data0_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
 inline void vera_vram_data1_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
 
@@ -111,38 +111,38 @@ inline void vera_layer_set_height_32(vera_layer layer);
 inline void vera_layer_set_height_64(vera_layer layer);
 inline void vera_layer_set_height_128(vera_layer layer);
 inline void vera_layer_set_height_256(vera_layer layer);
-inline word vera_layer_get_width(vera_layer layer);
-inline word vera_layer_get_height(vera_layer layer);
+inline unsigned int vera_layer_get_width(vera_layer layer);
+inline unsigned int vera_layer_get_height(vera_layer layer);
 inline void vera_layer_set_color_depth_1BPP(vera_layer layer);
 inline void vera_layer_set_color_depth_2BPP(vera_layer layer);
 inline void vera_layer_set_color_depth_4BPP(vera_layer layer);
 inline void vera_layer_set_color_depth_8BPP(vera_layer layer);
-inline byte vera_layer_get_color_depth(vera_layer layer);
+inline char vera_layer_get_color_depth(vera_layer layer);
 inline void vera_layer_show(vera_layer layer);
 inline void vera_layer_hide(vera_layer layer);
-inline byte vera_layer_is_visible(vera_layer layer);
-void vera_layer_set_mapbase(vera_layer layer, byte mapbase);
-void vera_layer_set_mapbase_address(vera_layer layer, dword mapbase_address);
-byte vera_layer_get_mapbase(vera_layer layer);
-dword vera_layer_get_mapbase_address(vera_layer layer);
-byte vera_layer_get_mapbase_bank(vera_layer layer);
-word vera_layer_get_mapbase_offset(vera_layer layer);
-void vera_layer_set_tilebase(vera_layer layer, byte tilebase);
-void vera_layer_set_tilebase_address(vera_layer layer, dword tilebase_address);
-byte vera_layer_get_tilebase(vera_layer layer);
-dword vera_layer_get_tilebase_address(vera_layer layer);
-byte vera_layer_set_textcolor(vera_layer layer, byte color);
-byte vera_layer_get_textcolor(vera_layer layer);
-byte vera_layer_set_backcolor(vera_layer layer, byte color);
-byte vera_layer_get_backcolor(vera_layer layer);
-byte vera_layer_get_color(vera_layer layer);
-inline void vera_layer_set_horizontal_scroll(vera_layer layer, word scroll);
-inline void vera_layer_set_vertical_scroll(vera_layer layer, word scroll);
+inline char vera_layer_is_visible(vera_layer layer);
+void vera_layer_set_mapbase(vera_layer layer, char mapbase);
+void vera_layer_set_mapbase_address(vera_layer layer, unsigned long mapbase_address);
+char vera_layer_get_mapbase(vera_layer layer);
+unsigned long vera_layer_get_mapbase_address(vera_layer layer);
+char vera_layer_get_mapbase_bank(vera_layer layer);
+unsigned int vera_layer_get_mapbase_offset(vera_layer layer);
+void vera_layer_set_tilebase(vera_layer layer, char tilebase);
+void vera_layer_set_tilebase_address(vera_layer layer, unsigned long tilebase_address);
+char vera_layer_get_tilebase(vera_layer layer);
+unsigned long vera_layer_get_tilebase_address(vera_layer layer);
+char vera_layer_set_textcolor(vera_layer layer, char color);
+char vera_layer_get_textcolor(vera_layer layer);
+char vera_layer_set_backcolor(vera_layer layer, char color);
+char vera_layer_get_backcolor(vera_layer layer);
+char vera_layer_get_color(vera_layer layer);
+inline void vera_layer_set_horizontal_scroll(vera_layer layer, unsigned int scroll);
+inline void vera_layer_set_vertical_scroll(vera_layer layer, unsigned int scroll);
 inline unsigned char vera_layer_get_rowshift(vera_layer layer);
 inline unsigned int vera_layer_get_rowskip(vera_layer layer);
-void vera_layer_mode_tile(vera_layer layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, byte color_depth );
-void vera_layer_mode_text(vera_layer layer, dword mapbase_address, dword tilebase_address, word mapwidth, word mapheight, byte tilewidth, byte tileheight, word color_mode );
-void vera_layer_mode_bitmap(vera_layer layer, dword bitmap_address, word mapwidth, word color_depth );
+void vera_layer_mode_tile(vera_layer layer, unsigned long mapbase_address, unsigned long tilebase_address, unsigned int mapwidth, unsigned int mapheight, char tilewidth, char tileheight, char color_depth );
+void vera_layer_mode_text(vera_layer layer, unsigned long mapbase_address, unsigned long tilebase_address, unsigned int mapwidth, unsigned int mapheight, char tilewidth, char tileheight, unsigned int color_mode );
+void vera_layer_mode_bitmap(vera_layer layer, unsigned long bitmap_address, unsigned int mapwidth, unsigned int color_depth );
 
 // --- SPRITES ---
 
@@ -151,18 +151,18 @@ inline vera_sprite_id vera_sprite_get_id(vera_sprite_offset sprite_offset);
 inline vera_sprite_image_offset vera_sprite_get_image_offset(vera_bank bank, vera_offset offset);
 inline void vera_sprite_set_image_offset(vera_sprite_offset sprite_offset, vera_sprite_image_offset sprite_image_offset);
 
-inline void vera_sprite_address(vera_sprite_offset sprite_offset, dword address);
+inline void vera_sprite_address(vera_sprite_offset sprite_offset, unsigned long address);
 inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank bank, vera_offset offfset);
 inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y);
 inline void vera_sprite_4bpp(vera_sprite_offset sprite_offset);
 inline void vera_sprite_8bpp(vera_sprite_offset sprite_offset);
-inline void vera_sprite_bpp(vera_sprite_offset sprite_offset, byte bpp);
+inline void vera_sprite_bpp(vera_sprite_offset sprite_offset, char bpp);
 inline void vera_sprite_hflip_on(vera_sprite_offset sprite_offset);
 inline void vera_sprite_hflip_off(vera_sprite_offset sprite_offset);
-void vera_sprite_hflip(vera_sprite_offset sprite_offset, byte hflip);
+void vera_sprite_hflip(vera_sprite_offset sprite_offset, char hflip);
 inline void vera_sprite_vflip_on(vera_sprite_offset sprite_offset);
 inline void vera_sprite_vflip_off(vera_sprite_offset sprite_offset);
-void vera_sprite_vflip(vera_sprite_offset sprite_offset, byte vflip);
+void vera_sprite_vflip(vera_sprite_offset sprite_offset, char vflip);
 inline void vera_sprite_disable(vera_sprite_offset sprite_offset);
 inline void vera_sprite_zdepth_between_background_and_layer0(vera_sprite_offset sprite_offset);
 inline void vera_sprite_zdepth_between_layer0_and_layer1(vera_sprite_offset sprite_offset);
@@ -172,12 +172,12 @@ inline void vera_sprite_width_8(vera_sprite_offset sprite_offset);
 inline void vera_sprite_width_16(vera_sprite_offset sprite_offset);
 inline void vera_sprite_width_32(vera_sprite_offset sprite_offset);
 inline void vera_sprite_width_64(vera_sprite_offset sprite_offset);
-void vera_sprite_width(vera_sprite_offset sprite_offset, byte width);
+void vera_sprite_width(vera_sprite_offset sprite_offset, char width);
 inline void vera_sprite_height_8(vera_sprite_offset sprite_offset);
 inline void vera_sprite_height_16(vera_sprite_offset sprite_offset);
 inline void vera_sprite_height_32(vera_sprite_offset sprite_offset);
 inline void vera_sprite_height_64(vera_sprite_offset sprite_offset);
-void vera_sprite_height(vera_sprite_offset sprite_offset, byte height);
+void vera_sprite_height(vera_sprite_offset sprite_offset, char height);
 inline void vera_sprite_attributes_set(vera_sprite_offset sprite_offset, struct VERA_SPRITE sprite_attr);
 inline void vera_sprite_attributes_get(vera_sprite_offset sprite_offset, struct VERA_SPRITE *sprite_attr);
 inline void vera_sprite_palette_offset(vera_sprite_offset sprite_offset, vera_palette_offset palette_offset);
@@ -190,4 +190,4 @@ inline void vera_sprites_collision_off();
 inline bool vera_sprite_is_collision();
 inline void vera_sprite_collision_clear();
 
-void vera_cpy_vram_vram(dword vsrc, dword vdest, dword num );
+void vera_cpy_vram_vram(unsigned long vsrc, unsigned long vdest, unsigned long num );
