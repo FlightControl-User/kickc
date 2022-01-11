@@ -1,10 +1,10 @@
-*/*.mon
-*/*.vs
-*/*.brk
-*/*.prg
-*/*.sym
-*/*.klog
-*/*.dbg
+*.mon
+*.vs
+*.brk
+*.prg
+*.sym
+*.klog
+*.dbg
 */.tmpdirs
 */bin/
 /target/

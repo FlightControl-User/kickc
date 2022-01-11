@@ -97,7 +97,7 @@ void bitmap_clear() {
     hdelta = hdelta >> 1;
     word count = (word)mul16u(hdelta,vdelta);
     cx16_bank vbank = BYTE2(__bitmap_address);
-    cx16_vram_offset vdest = (void*)WORD0(__bitmap_address);
+    cx16_vram_offset vdest = WORD0(__bitmap_address);
     cx16_set_vram(vbank, vdest, 0, count); // TODO: check this out if it still works properly.
 }
 
