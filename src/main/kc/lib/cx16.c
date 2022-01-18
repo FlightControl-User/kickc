@@ -102,6 +102,8 @@ unsigned int cx16_bram_load(char channel, char device, char secondary, char* fil
     ch = cbm_k_chrin();
     status = cbm_k_readst();
 
+    size++;
+
     byte* ptr = sptr;
     // gotoxy(0,10);
     // printf("load: ptr = %p, bank = %x", ptr, bank);
@@ -278,6 +280,68 @@ void cx16_cpy_vram_from_bram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram
     }
 
     cx16_bram_bank_set(bank);
+}
+
+/**
+ * @brief Copy a block of memory in VRAM from a source to a target destination.
+ * This function is designed to copy maximum 255 bytes of memory in one step.
+ * If more than 255 bytes need to be copied, use the cx16_cpy16_vram_from_vram function.
+ * 
+ * @see cx16_cpy16_vram_from_vram
+ * 
+ * @param dbank_vram Bank of the destination location in vram.
+ * @param doffset_vram Offset of the destination location in vram.
+ * @param sbank_vram Bank of the source location in vram.
+ * @param soffset_vram Offset of the source location in vram.
+ * @param num16 Specified the amount of bytes to be copied.
+ */
+void cx16_cpy8_vram_from_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned char num8) {
+
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(soffset_vram);
+    *VERA_ADDRX_M = BYTE1(soffset_vram);
+    *VERA_ADDRX_H = sbank_vram | VERA_INC_1;
+
+    *VERA_CTRL |= VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
+
+    // the size is only a byte, this is the fastest loop!
+    while(num8--) {
+        *VERA_DATA1 = *VERA_DATA0;
+    }
+}
+
+/**
+ * @brief Copy a block of memory in VRAM from a source to a target destination.
+ * This function is designed to copy more than 255 bytes of memory in one step.
+ * If less than 255 bytes need to be copied, use the cx16_cpy8_vram_from_vram function.
+ * 
+ * @see cx16_cpy8_vram_from_vram
+ * 
+ * @param dbank_vram Bank of the destination location in vram.
+ * @param doffset_vram Offset of the destination location in vram.
+ * @param sbank_vram Bank of the source location in vram.
+ * @param soffset_vram Offset of the source location in vram.
+ * @param num16 Specified the amount of bytes to be copied.
+ */
+void cx16_cpy16_vram_from_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned int num16) {
+
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(soffset_vram);
+    *VERA_ADDRX_M = BYTE1(soffset_vram);
+    *VERA_ADDRX_H = sbank_vram | VERA_INC_1;
+
+    *VERA_CTRL |= VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
+
+    // the size is a word.
+    while(num16--) {
+        *VERA_DATA1 = *VERA_DATA0;
+    }
 }
 
 

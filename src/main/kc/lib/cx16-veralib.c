@@ -1477,52 +1477,5 @@ void vera_tile_area(vera_layer layer, unsigned int tileindex, char x, char y, ch
 
 /// @section vera_copy
 
-// Copy block of memory (from VRAM to VRAM)
-// Copies the values from the location pointed by src to the location pointed by dest.
-// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - vdest: pointer to the location to copy to. Note that the address is a dword value!
-// - vsrc: pointer to the location to copy from. Note that the address is a dword value!
-// - num: The number of bytes to copy
-void vera_cpy_vram_vram(unsigned long vsrc, unsigned long vdest, unsigned long num ) {
-
-    // Select DATA0
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = BYTE0(vsrc);
-    *VERA_ADDRX_M = BYTE1(vsrc);
-    *VERA_ADDRX_H = BYTE2(vsrc);
-    *VERA_ADDRX_H |= VERA_INC_1;
-
-    // Select DATA1
-    *VERA_CTRL |= VERA_ADDRSEL;
-    // Set address
-    *VERA_ADDRX_L = BYTE0(vdest);
-    *VERA_ADDRX_M = BYTE1(vdest);
-    *VERA_ADDRX_H = BYTE2(vdest);
-    *VERA_ADDRX_H |= VERA_INC_1;
-
-    // Transfer the data efficiently, we make different loops for byte, word and dword size!
-    if( WORD1(num) == 0x0000 ) {
-        if( BYTE1(num) == 0x00 ) {
-            // the size is only a byte, this is the fastest loop!
-            char c = BYTE0(num);
-            for(char i=0; i<c; i++) {
-                *VERA_DATA1 = *VERA_DATA0;
-            }
-        } else {
-            // the size is a word.
-            unsigned int c = WORD0(num);
-            for(unsigned int i=0; i<c; i++) {
-                *VERA_DATA1 = *VERA_DATA0;
-            }
-        }
-    } else {
-        // the size is a unsigned long.
-        unsigned long c = num;
-        for(unsigned long i=0; i<c; i++) {
-            *VERA_DATA1 = *VERA_DATA0;
-        }
-    }
-}
 
 

@@ -189,5 +189,3 @@ inline void vera_sprites_collision_on();
 inline void vera_sprites_collision_off();
 inline bool vera_sprite_is_collision();
 inline void vera_sprite_collision_clear();
-
-void vera_cpy_vram_vram(unsigned long vsrc, unsigned long vdest, unsigned long num );

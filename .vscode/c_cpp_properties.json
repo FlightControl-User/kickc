@@ -10,9 +10,9 @@
                 "_DEBUG",
                 "UNICODE",
                 "_UNICODE",
-                "byte = unsigned char",
-                "word = unsigned int",
-                "dword = unsigned long",
+                "byte=unsigned char",
+                "word=unsigned int",
+                "dword=unsigned long",
                 "__mem=",
                 "__ssa=",
                 "__ma="
