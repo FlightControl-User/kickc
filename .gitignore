@@ -14,4 +14,4 @@
 .tmpdirs
 **/.vscode/*.log
 /.idea/*
-/.vscode/*
+**/.vscode/*
