@@ -1,4 +1,0 @@
-<map id="cx16_cpy_ram_from_vram" name="cx16_cpy_ram_from_vram">
-<area shape="rect" id="node1" title="Copy block of memory from vram to ram. &#160;&#160;Copies num bytes from the source vram bank/offset to the ram..." alt="" coords="224,5,397,32"/>
-<area shape="rect" id="node2" href="$cx16-veralib_8h.html#a33c928e0ad87485a5cfaa8f75e6c2b4f" title="Get all the sprite attributes in one go, returning the VERA_SPRITE structure." alt="" coords="5,5,176,32"/>
-</map>

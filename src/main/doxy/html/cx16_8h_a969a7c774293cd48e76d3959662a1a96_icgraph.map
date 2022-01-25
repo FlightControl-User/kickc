@@ -1,4 +1,0 @@
-<map id="cx16_bram_unpack_bank" name="cx16_bram_unpack_bank">
-<area shape="rect" id="node1" title="Return from a packed banked ram pointer the embedded bank in an 8&#45;bit byte." alt="" coords="171,5,341,32"/>
-<area shape="rect" id="node2" href="$cx16-heap_8h.html#a0a48f10030633b8fe84b4692d145f9c0" title=" " alt="" coords="5,5,123,32"/>
-</map>

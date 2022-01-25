@@ -1,5 +1,0 @@
-<map id="cx16_vram_unpack_bank" name="cx16_vram_unpack_bank">
-<area shape="rect" id="node1" title="Return from a packed vera ram address the embedded bank in an 8&#45;bit byte." alt="" coords="225,35,393,61"/>
-<area shape="rect" id="node2" href="$cx16-heap_8h.html#a0a48f10030633b8fe84b4692d145f9c0" title=" " alt="" coords="33,5,150,32"/>
-<area shape="rect" id="node3" href="$cx16-heap_8h.html#a6cdfac7a61ee36d9c31b9e7ec94e79a4" title=" " alt="" coords="5,57,177,98"/>
-</map>

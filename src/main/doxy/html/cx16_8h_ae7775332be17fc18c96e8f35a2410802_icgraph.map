@@ -1,7 +1,0 @@
-<map id="cx16_vram_unpack_offset" name="cx16_vram_unpack_offset">
-<area shape="rect" id="node1" title="Return from a packed vera ram address the 16 bit offset, but is now aligned to 2 bytes in vera ram!..." alt="" coords="493,35,664,61"/>
-<area shape="rect" id="node2" href="$cx16-heap_8h.html#a90b8f590de0a80cc643fad5f17e6a719" title=" " alt="" coords="307,5,411,32"/>
-<area shape="rect" id="node5" href="$cx16-heap_8h.html#a6cdfac7a61ee36d9c31b9e7ec94e79a4" title=" " alt="" coords="273,57,445,98"/>
-<area shape="rect" id="node3" href="$cx16-heap_8c.html#ac8e3252f8b491614827dbc32d8ef28a9" title=" " alt="" coords="143,5,225,32"/>
-<area shape="rect" id="node4" href="$cx16-heap_8c.html#ae1376b12ccb574411dc0bde4bed91b9d" title=" " alt="" coords="5,5,95,32"/>
-</map>

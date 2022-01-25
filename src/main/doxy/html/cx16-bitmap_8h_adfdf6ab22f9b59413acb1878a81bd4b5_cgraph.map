@@ -1,6 +1,0 @@
-<map id="bitmap_init" name="bitmap_init">
-<area shape="rect" id="node1" title=" " alt="" coords="5,56,91,83"/>
-<area shape="rect" id="node2" href="$cx16-veralib_8h.html#ad42283049b62ff24d7d3a48b98061846" title="Return the current horizonal scale of the vera display." alt="" coords="139,5,301,32"/>
-<area shape="rect" id="node3" href="$cx16-veralib_8h.html#ae5ad826a98f5a8a9a3abb8210dac5700" title="Return the current vertical scale of the vera display." alt="" coords="139,56,301,83"/>
-<area shape="rect" id="node4" href="$cx16-veralib_8h.html#a4de003cf0e77910244a27b28ed3ef7ad" title="Get the color depth of the layer." alt="" coords="150,107,290,149"/>
-</map>
