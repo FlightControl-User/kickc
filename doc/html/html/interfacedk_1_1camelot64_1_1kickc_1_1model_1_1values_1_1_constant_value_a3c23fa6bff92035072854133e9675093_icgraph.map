@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.model.values.ConstantValue.getType" name="dk.camelot64.kickc.model.values.ConstantValue.getType">
-<area shape="rect" id="node1" title=" " alt="" coords="304,169,523,211"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_instance_spec_builder.html#a4e19cd151ecaf75616d86618b2abeb97" title=" " alt="" coords="5,5,256,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_size_of.html#a2199933d905dfcf932c59fffd4addd24" title=" " alt="" coords="13,71,249,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator_type_id.html#ad34d83f5fe4be7a13504d17e095bd8ab" title=" " alt="" coords="13,136,249,177"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_binary.html#a5678fed530c435f27ed22d3e22e2b765" title=" " alt="" coords="21,201,240,243"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_unary.html#a70d0cc03ef676b85c9c01fc18dce33db" title=" " alt="" coords="21,267,240,308"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_size_of_simplification.html#a314a2de99b7bb78eec57cccfe61fa48a" title=" " alt="" coords="20,333,241,389"/>
-</map>

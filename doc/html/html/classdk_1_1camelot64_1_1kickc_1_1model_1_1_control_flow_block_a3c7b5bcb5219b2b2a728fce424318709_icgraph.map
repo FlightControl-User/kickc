@@ -1,7 +1,0 @@
-<map id="dk.camelot64.kickc.model.ControlFlowBlock.getProcedure" name="dk.camelot64.kickc.model.ControlFlowBlock.getProcedure">
-<area shape="rect" id="node1" title=" " alt="" coords="580,43,784,84"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_call_phi_parameters.html#a0336351816a40e9c653cb7a0a1820da8" title=" " alt="" coords="305,5,522,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#a6c05530b59bbd982150b373e9b911056" title=" " alt="" coords="295,71,532,127"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#ac5b0017df1c6bdf43becce44fad3c152" title=" " alt="" coords="5,45,247,87"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_start.html#a164fa8250021bbb45342515e4eb37fb8" title=" " alt="" coords="21,111,231,152"/>
-</map>

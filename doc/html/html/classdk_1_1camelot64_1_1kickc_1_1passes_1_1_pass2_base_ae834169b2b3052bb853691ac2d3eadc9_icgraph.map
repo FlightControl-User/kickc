@@ -1,8 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2Base.getGraph" name="dk.camelot64.kickc.passes.Pass2Base.getGraph">
-<area shape="rect" id="node1" title=" " alt="" coords="296,173,481,214"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_live_range_equivalence_classes_finalize.html#a0381eda246f23b3e622f7ae41b9164c8" title=" " alt="" coords="9,5,244,61"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_loop_depth_analysis.html#a8fb566c570c594b9730fde0c492e2d81" title=" " alt="" coords="15,85,238,141"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_potential_alu_analysis.html#a9c4e546bf415b4231dbb29b87fdacb21" title=" " alt="" coords="23,165,230,221"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_potential_register_analysis.html#a81e6171a596722da2cce8476effbf3e3" title=" " alt="" coords="9,245,244,301"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_add_nop_before_call_ons.html#abec32bcfd1e33699d5a52bff18e82aa6" title=" " alt="" coords="5,326,248,367"/>
-</map>

@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.model.types.SymbolTypeConversion.assignmentTypeMatch" name="dk.camelot64.kickc.model.types.SymbolTypeConversion.assignmentTypeMatch">
-<area shape="rect" id="node1" title=" " alt="" coords="632,140,924,181"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_initializers.html#abc2b60ab1684bce5d2cbb726678fe0e1" title=" " alt="" coords="357,41,536,83"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_procedure_call_parameters.html#a514ac960b6ff2ac6ad514d233e60dbfa" title=" " alt="" coords="309,107,584,148"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_identification.html#a59e53712169c2f56f3b573b3b6d1cbd9" title=" " alt="" coords="341,172,553,213"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_type_conversion_assignment.html#a78603376a11bbae830779c1f1815491d" title=" " alt="" coords="310,237,583,279"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_unwind_struct_prepare.html#af865463a1108dd1a9da85c74cce1ba25" title=" " alt="" coords="28,5,239,47"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass0_generate_statement_sequence.html#a561eaa7ecbe3273b4da8f7ecab4d4600" title=" " alt="" coords="5,71,261,127"/>
-</map>

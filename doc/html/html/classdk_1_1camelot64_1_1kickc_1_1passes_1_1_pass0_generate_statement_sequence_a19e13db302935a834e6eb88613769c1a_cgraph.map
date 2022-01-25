@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass0GenerateStatementSequence.visitExprId" name="dk.camelot64.kickc.passes.Pass0GenerateStatementSequence.visitExprId">
-<area shape="rect" id="node1" title=" " alt="" coords="5,121,261,177"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_scope.html#ac8f2929caf7847648b9676e02f4f228e" title=" " alt="" coords="309,29,540,71"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#a15f957bba67ea6b069742b0c0d7067ae" title=" " alt="" coords="309,95,540,136"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a48b2f9a3dc520040425f91aef0642a1f" title=" " alt="" coords="309,160,540,201"/>
-<area shape="rect" id="node7" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_value.html#a9a950ee85773844b8a624680d420fa31" title=" " alt="" coords="315,225,534,267"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_procedure.html#a2811ee772648dc6aebc0ae10eb18fbaf" title=" " alt="" coords="588,95,819,136"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a657d23e6f32a89c7d00c4f6bc6f0b7b6" title=" " alt="" coords="588,160,819,201"/>
-</map>

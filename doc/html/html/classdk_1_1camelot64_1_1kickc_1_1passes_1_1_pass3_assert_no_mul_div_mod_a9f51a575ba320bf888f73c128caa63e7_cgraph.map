@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass3AssertNoMulDivMod.check" name="dk.camelot64.kickc.passes.Pass3AssertNoMulDivMod.check">
-<area shape="rect" id="node1" title=" " alt="" coords="5,104,220,145"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator.html#a0350b2f4534205194e2b4fc857ab774c" title=" " alt="" coords="273,5,509,47"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_ssa_assertion.html#addfae1e1055fb03e60d18b961e9d72d4" title=" " alt="" coords="294,71,489,112"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_assignment.html#a9a6dad3c6a4b39adc06c3ccc8755fa68" title=" " alt="" coords="268,136,515,177"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_ssa_assertion.html#ae957b0b3c4d879f952aefc66c7f1c9a2" title=" " alt="" coords="287,201,495,243"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1operators_1_1_operator.html#a606953775081aa08d27192352b2a44ca" title=" " alt="" coords="563,5,799,47"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a54abe588f6a3600aa8c8e2d6a7b3dea8" title=" " alt="" coords="591,71,770,112"/>
-</map>

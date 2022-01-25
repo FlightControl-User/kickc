@@ -1,6 +1,0 @@
-<map id="dk.camelot64.kickc.passes.PassNSimplifyExpressionWithZero.isZero" name="dk.camelot64.kickc.passes.PassNSimplifyExpressionWithZero.isZero">
-<area shape="rect" id="node1" title=" " alt="" coords="5,71,268,112"/>
-<area shape="rect" id="node2" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_constant_literal.html#a1d1e68063701f9f9847815b92842bb9d" title=" " alt="" coords="316,5,535,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_base.html#a73570a6b005b5ca5898f98600c2ae1de" title=" " alt="" coords="333,71,518,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#ab1d98c93567aade18808e073a4ff3ff2" title=" " alt="" coords="336,136,515,177"/>
-</map>

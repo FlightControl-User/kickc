@@ -1,6 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2Base.getSymbols" name="dk.camelot64.kickc.passes.Pass2Base.getSymbols">
-<area shape="rect" id="node1" title=" " alt="" coords="308,86,493,127"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_live_range_equivalence_classes_finalize.html#a0381eda246f23b3e622f7ae41b9164c8" title=" " alt="" coords="15,5,250,61"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_zeropage_allocation.html#a396110986529939dc3e3c84b25badbc1" title=" " alt="" coords="9,86,256,127"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_registers_finalize.html#a784a23c7087a84f14444ec1f80dffbdc" title=" " alt="" coords="5,152,260,208"/>
-</map>

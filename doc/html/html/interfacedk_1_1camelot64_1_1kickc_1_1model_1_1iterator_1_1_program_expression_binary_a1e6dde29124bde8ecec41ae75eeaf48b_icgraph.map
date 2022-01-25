@@ -1,8 +1,0 @@
-<map id="dk.camelot64.kickc.model.iterator.ProgramExpressionBinary.getRight" name="dk.camelot64.kickc.model.iterator.ProgramExpressionBinary.getRight">
-<area shape="rect" id="node1" title=" " alt="" coords="327,136,552,177"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_modulo_to_and_rewriting.html#a5dc1f1338771259936b35fe8dc637f09" title=" " alt="" coords="32,5,252,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_number_type_conversions.html#abc5ce7fda86ca963f15f17891b8babd4" title=" " alt="" coords="14,71,270,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_add_type_conversion_assignment.html#a78603376a11bbae830779c1f1815491d" title=" " alt="" coords="5,136,279,177"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_de_inline_cast_values.html#ad1d8ed0f3e9b4907fc86ae0732f85d3d" title=" " alt="" coords="41,201,243,243"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_simplify_expression_with_zero.html#a6943c888479056d8b5e388e08d18d021" title=" " alt="" coords="15,267,269,308"/>
-</map>

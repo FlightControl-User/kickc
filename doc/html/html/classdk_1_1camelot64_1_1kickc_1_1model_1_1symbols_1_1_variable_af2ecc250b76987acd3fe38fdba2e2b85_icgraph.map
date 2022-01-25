@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.model.symbols.Variable.setType" name="dk.camelot64.kickc.model.symbols.Variable.setType">
-<area shape="rect" id="node1" title=" " alt="" coords="349,213,580,254"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp3a2a80bed1fd65792c0c243c86eea1fa.html#ac72a12798ca8c69bd0d8e2461cdf8f8a" title=" " alt="" coords="8,5,299,61"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp5e14e645ef5c06dd71be3e2e416c1d6e.html#a383f88e1a35f5d92ef39a3246b8988a9" title=" " alt="" coords="8,85,299,141"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp59003e4612455934030572d4b72230c2.html#a18fadc38bc20550da43ea4b02c2859e9" title=" " alt="" coords="5,165,301,221"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1iterator_1_1_program_expression_binary_1_1_program_exp5e14e645ef5c06dd71be3e2e416c1d6e.html#a2b0aa14727ba63bb98124242f1d6e86b" title=" " alt="" coords="8,245,299,301"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_lifting.html#a5beea4eba68ce398fbe0b71e5a8ed1db" title=" " alt="" coords="61,326,246,367"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_nop_cast_inlining.html#ae3fb2563a22b803ad794f059122566a6" title=" " alt="" coords="61,391,246,433"/>
-</map>

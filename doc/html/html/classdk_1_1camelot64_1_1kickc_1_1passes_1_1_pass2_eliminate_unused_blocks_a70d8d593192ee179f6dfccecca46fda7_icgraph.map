@@ -1,6 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2EliminateUnusedBlocks.removeProcedure" name="dk.camelot64.kickc.passes.Pass2EliminateUnusedBlocks.removeProcedure">
-<area shape="rect" id="node1" title=" " alt="" coords="295,63,537,119"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_eliminate_unused_blocks.html#ae21c54ff83ef2b688cf3a8fe347c6efc" title=" " alt="" coords="13,5,239,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#ac5b0017df1c6bdf43becce44fad3c152" title=" " alt="" coords="5,71,247,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_start.html#a164fa8250021bbb45342515e4eb37fb8" title=" " alt="" coords="21,136,231,177"/>
-</map>

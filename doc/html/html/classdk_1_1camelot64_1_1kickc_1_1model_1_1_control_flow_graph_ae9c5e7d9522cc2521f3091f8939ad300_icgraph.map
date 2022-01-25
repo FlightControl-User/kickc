@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.model.ControlFlowGraph.remove" name="dk.camelot64.kickc.model.ControlFlowGraph.remove">
-<area shape="rect" id="node1" title=" " alt="" coords="635,71,813,112"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_eliminate_unused_blocks.html#a70d8d593192ee179f6dfccecca46fda7" title=" " alt="" coords="328,63,571,119"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_eliminate_unused_blocks.html#ae21c54ff83ef2b688cf3a8fe347c6efc" title=" " alt="" coords="21,5,248,47"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_eliminate_uncalled_procedures.html#ad99b5c262db5ec4650b8d274d27cb47f" title=" " alt="" coords="312,169,587,225"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_procedure.html#ac5b0017df1c6bdf43becce44fad3c152" title=" " alt="" coords="14,71,255,112"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass_n_eliminate_empty_start.html#a164fa8250021bbb45342515e4eb37fb8" title=" " alt="" coords="29,136,240,177"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_eliminate_uncalled_procedures.html#a77e2d8dc877b240fea73bbd99eccd82c" title=" " alt="" coords="5,201,264,243"/>
-</map>

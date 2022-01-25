@@ -1,5 +1,0 @@
-<map id="dk.camelot64.kickc.model.ControlFlowBlockSuccessorClosure.getSuccessorClosureReferencedVars" name="dk.camelot64.kickc.model.ControlFlowBlockSuccessorClosure.getSuccessorClosureReferencedVars">
-<area shape="rect" id="node1" title=" " alt="" coords="5,5,256,61"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_reference_infos.html#ab3268f84e2569618fd847d931f84c82b" title=" " alt="" coords="304,13,572,54"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1calcs_1_1_pass_n_calc_variable_reference_infos.html#a618ebec4da7c7f5e9b81949d8788201f" title=" " alt="" coords="620,5,861,61"/>
-</map>

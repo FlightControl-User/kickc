@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass5AddMainRts.optimize" name="dk.camelot64.kickc.passes.Pass5AddMainRts.optimize">
-<area shape="rect" id="node1" title=" " alt="" coords="5,136,191,177"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass5_asm_optimization.html#af56421a6d31bb9a33ed41df3a2ccac62" title=" " alt="" coords="239,5,496,47"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_instruction.html#a061f450a2be947865820ab89ee36a2b6" title=" " alt="" coords="270,71,465,112"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_symbol_ref.html#af7b683ef51ce1f507dbe42045e519126" title=" " alt="" coords="258,136,477,177"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_opcode.html#a90a2452df2762c3775d983cd0343727e" title=" " alt="" coords="272,201,463,243"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_instruction.html#a271c4703e4f19a2b1abeb58ce73c6d2e" title=" " alt="" coords="270,267,465,308"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#ad695e592cb02a0f17c154544337899e4" title=" " alt="" coords="544,5,723,47"/>
-</map>

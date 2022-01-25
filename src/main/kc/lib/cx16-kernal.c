@@ -464,12 +464,12 @@ char cbm_k_load(char* address, char verify) {
 char getin() {
     char ch;
     unsigned char bnk;
-    bnk = cx16_bram_bank_set(0);
+    bnk = bank_set_bram(0);
     asm {
         jsr $ffe4
         sta ch
     }
-    cx16_bram_bank_set(bnk);
+    bank_set_bram(bnk);
     return ch;
 }
 

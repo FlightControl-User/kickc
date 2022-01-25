@@ -1,9 +1,0 @@
-<map id="dk.camelot64.cpufamily6502.CpuClobber.isRegisterX" name="dk.camelot64.cpufamily6502.CpuClobber.isRegisterX">
-<area shape="rect" id="node1" title=" " alt="" coords="1212,43,1403,84"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1fragment_1_1_asm_fragment_clobber.html#a8778f32687bc6311735cee40618d4308" title=" " alt="" coords="885,5,1164,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a2b6b5ae404727ffe63f7c2414d9f4f97" title=" " alt="" coords="901,71,1148,127"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a7f63b0b3fa1af6a75858af7119a6256e" title=" " alt="" coords="588,71,837,127"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_assert_no_cpu_clobber.html#a2c6c7a06a2876c5e98f177781ed46427" title=" " alt="" coords="296,41,515,83"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a872f91ef3004ecf8123d7f0a49de904f" title=" " alt="" coords="271,107,540,163"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_static.html#a25b0feb56765ec451542439fb02f1e5c" title=" " alt="" coords="5,71,223,127"/>
-</map>

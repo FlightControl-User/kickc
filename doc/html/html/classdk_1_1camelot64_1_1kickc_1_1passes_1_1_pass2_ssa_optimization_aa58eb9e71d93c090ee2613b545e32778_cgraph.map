@@ -1,6 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2SsaOptimization.removeAssignments" name="dk.camelot64.kickc.passes.Pass2SsaOptimization.removeAssignments">
-<area shape="rect" id="node1" title=" " alt="" coords="5,71,281,112"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a9f066f0f172ea4765e454538c0ed7981" title=" " alt="" coords="351,5,554,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_assignment.html#ae1f94f2663bd5340604df996fe9698bf" title=" " alt="" coords="329,71,576,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_phi_block.html#a2fcf283bd4bb2dbdd0eabd3cb033fa3f" title=" " alt="" coords="329,136,576,177"/>
-</map>

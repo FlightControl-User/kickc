@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.passes.PassNEliminateEmptyProcedure.removeAllCalls" name="dk.camelot64.kickc.passes.PassNEliminateEmptyProcedure.removeAllCalls">
-<area shape="rect" id="node1" title=" " alt="" coords="5,121,263,177"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1_compile_log.html#a2af943cd0049860a90ac788084ea469d" title=" " alt="" coords="341,5,527,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_symbol_ref.html#adab9f8d95958b7d3a4b317b54ffc8c13" title=" " alt="" coords="325,95,543,136"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_procedure_ref.html#ad1c0a83d4bfff15106dcb8a1d268848e" title=" " alt="" coords="325,160,543,201"/>
-<area shape="rect" id="node7" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement.html#a9c82fa6864b8ef453ba2b33ed96440ea" title=" " alt="" coords="311,225,557,267"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_symbol_ref.html#ad597b98d429ac3bfec05a66e30650137" title=" " alt="" coords="605,95,824,136"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_symbol_ref.html#af7b683ef51ce1f507dbe42045e519126" title=" " alt="" coords="605,160,824,201"/>
-</map>

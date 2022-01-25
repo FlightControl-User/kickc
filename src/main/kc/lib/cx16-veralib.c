@@ -1376,7 +1376,7 @@ inline void vera_sprite_collision_mask(vera_sprite_offset sprite_offset, vera_co
  * @param sprite_attr The sprite attributes contained in a VERA_SPRITE structure.
  */
 inline void vera_sprite_attributes_set(vera_sprite_offset sprite_offset, struct VERA_SPRITE sprite_attr) {
-    cx16_cpy_vram_from_ram(1, (unsigned int)sprite_offset, (unsigned char*)&sprite_attr, sizeof(sprite_attr));
+    memcpy_vram_ram(1, (unsigned int)sprite_offset, (unsigned char*)&sprite_attr, sizeof(sprite_attr));
 }
 
 
@@ -1387,7 +1387,7 @@ inline void vera_sprite_attributes_set(vera_sprite_offset sprite_offset, struct 
  * @param sprite_attr A pointer to a VERA_SPRITE structure containing the sprite attributes to be returned.
  */
 inline void vera_sprite_attributes_get(vera_sprite_offset sprite_offset, struct VERA_SPRITE *sprite_attr) {
-    cx16_cpy_ram_from_vram(sprite_attr, 1, sprite_offset, sizeof(struct VERA_SPRITE));
+    memcpy_ram_vram(sprite_attr, 1, sprite_offset, sizeof(struct VERA_SPRITE));
 }
 
 

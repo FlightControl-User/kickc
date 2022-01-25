@@ -1,7 +1,0 @@
-<map id="dk.camelot64.kickc.model.VariableRegisterWeights.getTotalWeights" name="dk.camelot64.kickc.model.VariableRegisterWeights.getTotalWeights">
-<area shape="rect" id="node1" title=" " alt="" coords="5,45,220,101"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_register_uplift_scope.html#ac2404440d199833df54b09f87eb19153" title=" " alt="" coords="268,5,495,61"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_register_weights.html#a5510b3a8729ed41938fba664caded8c2" title=" " alt="" coords="274,85,489,141"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_live_range_equivalence_class.html#ac31f6cf6ef3ac5f830fa7ec46a246cd3" title=" " alt="" coords="543,59,801,101"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_variable_register_weights.html#acd3ebc2c3a9ef2d337769e345193133c" title=" " alt="" coords="558,125,786,166"/>
-</map>

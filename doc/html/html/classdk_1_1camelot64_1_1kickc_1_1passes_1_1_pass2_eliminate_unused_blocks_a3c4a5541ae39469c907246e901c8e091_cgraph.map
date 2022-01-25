@@ -1,8 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2EliminateUnusedBlocks.removePhiRValues" name="dk.camelot64.kickc.passes.Pass2EliminateUnusedBlocks.removePhiRValues">
-<area shape="rect" id="node1" title=" " alt="" coords="5,129,248,185"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1_compile_log.html#a2af943cd0049860a90ac788084ea469d" title=" " alt="" coords="326,5,513,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#aa40f2ebc46fdecb38fb1adb6d4453d69" title=" " alt="" coords="330,71,509,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#ab59bc95aa40a0a9d990531d9db75d682" title=" " alt="" coords="321,136,518,177"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_phi_block.html#a2fcf283bd4bb2dbdd0eabd3cb033fa3f" title=" " alt="" coords="296,201,543,243"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_block.html#a8f2e8cc4cda30faaba3756565835a388" title=" " alt="" coords="319,267,519,308"/>
-</map>

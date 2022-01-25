@@ -1,6 +1,0 @@
-<map id="dk.camelot64.kickc.model.Program.getControlFlowBlockSuccessorClosure" name="dk.camelot64.kickc.model.Program.getControlFlowBlockSuccessorClosure">
-<area shape="rect" id="node1" title=" " alt="" coords="5,45,261,101"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1calcs_1_1_pass_n_calc_block_successor_closure.html#a0c8f20d4b16d01eba7078b1e54714567" title=" " alt="" coords="309,53,592,94"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1calcs_1_1_pass_n_calc_base.html#a15ef215708b290fc16ce6895bdcbe375" title=" " alt="" coords="640,5,932,61"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1calcs_1_1_pass_n_calc_base.html#a69e0e052a039d9cf53b62668e90af85c" title=" " alt="" coords="640,85,932,141"/>
-</map>

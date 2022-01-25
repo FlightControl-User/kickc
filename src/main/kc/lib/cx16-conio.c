@@ -267,7 +267,7 @@ void insertdown(unsigned char rows) {
     for(unsigned char i=cy; i>0; i--) {
         unsigned int line = (conio_cursor_y[cx16_conio.conio_screen_layer] + i - 1) << cx16_conio.conio_rowshift;
         unsigned int start = cx16_conio.conio_screen_text + line;
-        cx16_cpy_vram_from_vram_inc(0, start+cx16_conio.conio_rowskip, VERA_INC_1, 0, start, VERA_INC_1, width);
+        memcpy_vram_vram_inc(0, start+cx16_conio.conio_rowskip, VERA_INC_1, 0, start, VERA_INC_1, width);
     }
     clearline();
 }
@@ -279,7 +279,7 @@ void insertup() {
     for(unsigned char i=1; i<=cy; i++) {
         unsigned int line = (i-1) << cx16_conio.conio_rowshift;
         unsigned int start = cx16_conio.conio_screen_text + line;
-        cx16_cpy_vram_from_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
+        memcpy_vram_vram_inc(0, start, VERA_INC_1, 0, start+cx16_conio.conio_rowskip, VERA_INC_1, width);
     }
     clearline();
 }

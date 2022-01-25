@@ -53,9 +53,9 @@ struct VERA_SPRITE SPRITE_ATTR = { WORD0(SPRITE_PIXELS_VRAM/32)|VERA_SPRITE_8BPP
 
 void main() {
     // Copy sprite data to VRAM
-    cx16_cpy_vram_from_ram(BYTE2(SPRITE_PIXELS_VRAM), (char*)WORD0(SPRITE_PIXELS_VRAM), SPRITE_PIXELS, 64*64);
+    memcpy_vram_ram(BYTE2(SPRITE_PIXELS_VRAM), (char*)WORD0(SPRITE_PIXELS_VRAM), SPRITE_PIXELS, 64*64);
     // Copy sprite palette to VRAM
-    cx16_cpy_vram_from_ram(BYTE2(VERA_PALETTE), (char*)WORD0(VERA_PALETTE), SPRITE_PIXELS+64*64, 0x200);
+    memcpy_vram_ram(BYTE2(VERA_PALETTE), (char*)WORD0(VERA_PALETTE), SPRITE_PIXELS+64*64, 0x200);
     // Copy 8* sprite attributes to VRAM    
     char* vram_sprite_attr = (char*)WORD0(VERA_SPRITE_ATTR);
     for(char s=0;s<NUM_SPRITES;s++) {

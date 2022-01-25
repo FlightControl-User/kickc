@@ -14,7 +14,7 @@ void main() {
     }
     // Copy message (and colors) to screen using cx16_cpy_vram_from_ram
     char MSG2[] = "h e l l o   w o r l d ! "; // Space is 0x20, red background black foreground
-    cx16_cpy_vram_from_ram(0, DEFAULT_SCREEN+0x100, MSG2, sizeof(MSG2));
+    memcpy_vram_ram(0, DEFAULT_SCREEN+0x100, MSG2, sizeof(MSG2));
 
 }
 

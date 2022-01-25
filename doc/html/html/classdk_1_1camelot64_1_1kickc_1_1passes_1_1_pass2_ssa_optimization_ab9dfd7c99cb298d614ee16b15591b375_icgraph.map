@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2SsaOptimization.replaceVariables" name="dk.camelot64.kickc.passes.Pass2SsaOptimization.replaceVariables">
-<area shape="rect" id="node1" title=" " alt="" coords="272,169,527,211"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_alias_elimination.html#a71c112173ae753af2db267ca0a2b5b50" title=" " alt="" coords="22,5,207,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_identification.html#a59e53712169c2f56f3b573b3b6d1cbd9" title=" " alt="" coords="9,71,221,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_constant_inlining.html#abd10b44e4eb0e40ece59bc0b27657a52" title=" " alt="" coords="22,136,207,177"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_identical_phi_elimination.html#a4cb5b8699c085f0820995d006253f84d" title=" " alt="" coords="5,201,224,243"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_nop_cast_inlining.html#ae3fb2563a22b803ad794f059122566a6" title=" " alt="" coords="22,267,207,308"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_mem_coalesce.html#a82822e8b5676187fc617185660b73ba9" title=" " alt="" coords="19,332,210,373"/>
-</map>

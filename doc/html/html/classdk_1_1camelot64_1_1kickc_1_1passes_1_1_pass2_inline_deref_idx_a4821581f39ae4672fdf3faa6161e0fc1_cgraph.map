@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2InlineDerefIdx.attemptInlineDeref" name="dk.camelot64.kickc.passes.Pass2InlineDerefIdx.attemptInlineDeref">
-<area shape="rect" id="node1" title=" " alt="" coords="5,136,249,177"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1utils_1_1_var_assignments.html#aa7a11d012330be5cfad9ec4bee6026f0" title=" " alt="" coords="306,37,519,79"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_cast_value.html#a792a649bea276556b6329aba7bd14933" title=" " alt="" coords="303,103,522,144"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1values_1_1_cast_value.html#a9e0c609f0b67518e9299253f304b60b5" title=" " alt="" coords="303,168,522,209"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#ab10049a3ff68f2a7413d9832b8d82ea9" title=" " alt="" coords="297,233,528,275"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1symbols_1_1_variable.html#a85310cb78da2e6e5b25f7d5fcb11d78a" title=" " alt="" coords="584,5,815,47"/>
-<area shape="rect" id="node4" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_l_value.html#acf73aeaabd8f2fe0c6580f005a1d1665" title=" " alt="" coords="576,71,823,112"/>
-</map>

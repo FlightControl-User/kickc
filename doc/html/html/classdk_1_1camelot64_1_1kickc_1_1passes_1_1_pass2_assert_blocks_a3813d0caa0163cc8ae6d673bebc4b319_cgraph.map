@@ -1,7 +1,0 @@
-<map id="dk.camelot64.kickc.passes.Pass2AssertBlocks.check" name="dk.camelot64.kickc.passes.Pass2AssertBlocks.check">
-<area shape="rect" id="node1" title=" " alt="" coords="5,71,191,112"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a9f066f0f172ea4765e454538c0ed7981" title=" " alt="" coords="239,5,441,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_control_flow_graph.html#a9b2cbb1ea6e3e4746cb37e1fe14126aa" title=" " alt="" coords="250,71,430,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_ssa_assertion.html#addfae1e1055fb03e60d18b961e9d72d4" title=" " alt="" coords="243,136,437,177"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_program.html#a54abe588f6a3600aa8c8e2d6a7b3dea8" title=" " alt="" coords="489,136,668,177"/>
-</map>

@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.asm.AsmInstruction.setOperandJumpTarget" name="dk.camelot64.kickc.asm.AsmInstruction.setOperandJumpTarget">
-<area shape="rect" id="node1" title=" " alt="" coords="5,71,225,112"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_opcode.html#ac96444ae4d3b7e814e7beed6e90268d4" title=" " alt="" coords="273,5,483,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1asm_1_1_asm_instruction.html#a577c5c05511898e3d73d32b531533d70" title=" " alt="" coords="281,71,475,112"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_opcode.html#adce88f6efda0cb47665ac1bf7561fb02" title=" " alt="" coords="283,136,473,177"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_opcode.html#a9e780532f4d390a535e70b093fc056f4" title=" " alt="" coords="531,71,721,112"/>
-<area shape="rect" id="node5" href="$enumdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_addressing_mode.html#acb926e14503386a11649ceb735d5c690" title=" " alt="" coords="769,71,960,112"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1cpufamily6502_1_1_cpu_clobber.html#a06930971a62cc9eb6126424a2ea3d17c" title=" " alt="" coords="531,136,721,177"/>
-</map>

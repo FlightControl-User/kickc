@@ -1,7 +1,0 @@
-<map id="dk.camelot64.kickc.passes.utils.VarAssignments.get" name="dk.camelot64.kickc.passes.utils.VarAssignments.get">
-<area shape="rect" id="node1" title=" " alt="" coords="307,104,520,145"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_inline_deref_idx.html#a4821581f39ae4672fdf3faa6161e0fc1" title=" " alt="" coords="10,5,254,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_assert_no_l_value_intermediate.html#a78f49686ef884240cb674e73a15696e3" title=" " alt="" coords="5,71,259,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_early_constant_identification.html#ae81fe2cd0fc7e572ce2c4700f3816e8e" title=" " alt="" coords="11,136,253,177"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass1_fix_l_values_lo_hi.html#a40c2006e6d207756b96048d8157dfbaf" title=" " alt="" coords="39,201,225,243"/>
-</map>

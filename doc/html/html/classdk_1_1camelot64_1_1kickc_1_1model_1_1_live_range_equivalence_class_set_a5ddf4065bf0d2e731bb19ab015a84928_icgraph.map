@@ -1,8 +1,0 @@
-<map id="dk.camelot64.kickc.model.LiveRangeEquivalenceClassSet.storeRegisterAllocation" name="dk.camelot64.kickc.model.LiveRangeEquivalenceClassSet.storeRegisterAllocation">
-<area shape="rect" id="node1" title=" " alt="" coords="915,43,1151,99"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_registers_finalize.html#a5cc599781beb299a84938029b715054b" title=" " alt="" coords="631,15,839,57"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce.html#add4f9aadff185393144c5028016bfb96" title=" " alt="" coords="604,82,867,123"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_combinations.html#a872f91ef3004ecf8123d7f0a49de904f" title=" " alt="" coords="279,5,548,61"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_register_uplift_static.html#a25b0feb56765ec451542439fb02f1e5c" title=" " alt="" coords="5,5,223,61"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass4_memory_coalesce_assignment.html#ad1fb9eed048236fd7070e3f2c836e5c1" title=" " alt="" coords="271,86,556,127"/>
-</map>

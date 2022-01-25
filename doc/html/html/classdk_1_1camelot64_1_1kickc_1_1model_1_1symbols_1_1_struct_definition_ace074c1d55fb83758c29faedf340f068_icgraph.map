@@ -1,9 +1,0 @@
-<map id="dk.camelot64.kickc.model.symbols.StructDefinition.getMember" name="dk.camelot64.kickc.model.symbols.StructDefinition.getMember">
-<area shape="rect" id="node1" title=" " alt="" coords="651,163,881,204"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_constant.html#a60cafb73cf0fd856527f8db411648c93" title=" " alt="" coords="327,5,603,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_pointer_dereference_indexed.html#a21189d0bf6759373ce179751885bf3c5" title=" " alt="" coords="5,61,279,117"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_pointer_dereference_simple.html#a74bc589fb8c59299b48a230f0c22ac79" title=" " alt="" coords="8,145,276,201"/>
-<area shape="rect" id="node5" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_variable.html#abe18e1eaa1a57af39462e4624b0dd970" title=" " alt="" coords="7,232,277,273"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1unwinding_1_1_value_source_zero.html#ab249f6f94e09d378719d4fa2974f039c" title=" " alt="" coords="340,304,589,345"/>
-<area shape="rect" id="node7" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1utils_1_1_size_of_constants.html#a7f7994c505b7e7d8d7cfcede4c795a31" title=" " alt="" coords="335,122,594,178"/>
-</map>

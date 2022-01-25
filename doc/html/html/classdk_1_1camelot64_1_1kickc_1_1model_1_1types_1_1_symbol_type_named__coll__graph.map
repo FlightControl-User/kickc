@@ -1,8 +1,0 @@
-<map id="dk.camelot64.kickc.model.types.SymbolTypeNamed" name="dk.camelot64.kickc.model.types.SymbolTypeNamed">
-<area shape="rect" id="node1" title=" " alt="" coords="5,21,220,62"/>
-<area shape="rect" id="node2" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type.html" title=" " alt="" coords="349,82,564,124"/>
-<area shape="rect" id="node5" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer.html" title=" " alt="" coords="613,82,828,124"/>
-<area shape="rect" id="node3" title=" " alt="" coords="68,134,157,160"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer_auto.html" title=" " alt="" coords="877,49,1092,90"/>
-<area shape="rect" id="node6" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1types_1_1_symbol_type_integer_fixed.html" title=" " alt="" coords="877,148,1092,189"/>
-</map>

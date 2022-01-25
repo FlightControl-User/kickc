@@ -1,6 +1,0 @@
-<map id="dk.camelot64.kickc.model.ControlFlowBlock.getPhiBlock" name="dk.camelot64.kickc.model.ControlFlowBlock.getPhiBlock">
-<area shape="rect" id="node1" title=" " alt="" coords="296,71,493,112"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass3_phi_lifting.html#a5beea4eba68ce398fbe0b71e5a8ed1db" title=" " alt="" coords="34,5,219,47"/>
-<area shape="rect" id="node3" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1_phi_transitions.html#a953dcab6d5f523c2117a232574fe29d9" title=" " alt="" coords="31,71,222,112"/>
-<area shape="rect" id="node4" href="$classdk_1_1camelot64_1_1kickc_1_1passes_1_1_pass2_eliminate_unused_blocks.html#a3c4a5541ae39469c907246e901c8e091" title=" " alt="" coords="5,137,248,193"/>
-</map>

@@ -1,7 +1,0 @@
-<map id="dk.camelot64.kickc.model.statements.StatementCallPointer" name="dk.camelot64.kickc.model.statements.StatementCallPointer">
-<area shape="rect" id="node1" title=" " alt="" coords="732,39,979,80"/>
-<area shape="rect" id="node2" href="$classdk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_base.html" title=" " alt="" coords="437,5,684,47"/>
-<area shape="rect" id="node3" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement.html" title=" " alt="" coords="143,39,389,80"/>
-<area shape="rect" id="node5" href="$interfacedk_1_1camelot64_1_1kickc_1_1model_1_1statements_1_1_statement_l_value.html" title=" " alt="" coords="437,71,684,112"/>
-<area shape="rect" id="node4" title=" " alt="" coords="5,46,95,73"/>
-</map>
