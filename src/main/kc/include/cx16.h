@@ -5,10 +5,10 @@
  * Commander X16 Functions.
  * https://www.commanderx16.com/forum/index.php?/about-faq/
  * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
- * @version 0.1
- * @date 2021-06-13
+ * @version 0.2
+ * @date 2022-01-29
  *
- * @copyright Copyright (c) 2021
+ * @copyright Copyright (c) 2022
  *
  */
 
@@ -16,7 +16,7 @@
 #error "Target platform must be cx16"
 #endif
 #include <mos6522.h>
-
+#include <cx16-vera.h>
 
 #pragma zp_reserve(0x00..0x01, 0x80..0xA8, 0xFE, 0xFF)
 
@@ -72,43 +72,32 @@ char * const DEFAULT_SCREEN = (char*)0x0000;
 /// VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = (char*)0;
 
-typedef unsigned char    cx16_bank;             ///< A bank representation for banked ram or banked vera ram.
-typedef void*            cx16_ram_ptr;          ///< Expresses a pointer to a location in main ram of the CX16..
-typedef unsigned char*   cx16_bram_ptr;         ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
-typedef unsigned int     cx16_vram_offset;      ///< Expresses an offset location in vera ram, excluding any bank information!
+typedef unsigned char    bram_bank_t;             ///< Represents a bank in banked ram.
+typedef unsigned char    brom_bank_t;             ///< Represents a bank in banked rom.
+typedef unsigned char    vram_bank_t;             ///< Represents a bank in vera ram.
+typedef void*            ram_ptr_t;               ///< Expresses a pointer to a location in main ram of the CX16..
+typedef unsigned char*   bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
+typedef unsigned int     vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
 
-inline cx16_bank         bank_set_bram(cx16_bank bank);
-inline cx16_bank         bank_get_bram();
-inline cx16_bram_ptr     bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc);
-inline cx16_bank         bank_set_brom(unsigned char bank);
-inline cx16_bank         bank_get_brom();
+inline bram_bank_t         bank_set_bram(bram_bank_t bank);
+inline bram_bank_t         bank_get_bram();
+inline bram_ptr_t          bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
+inline brom_bank_t         bank_set_brom(unsigned char bank);
+inline brom_bank_t         bank_get_brom();
 
-#include <cx16-vera.h>
-#include <cx16-veralib.h>
 
-unsigned int load_bram(char channel, char device, char secondary, char* filename, cx16_bank bank, cx16_bram_ptr sptr);
+unsigned int load_bram(char channel, char device, char secondary, char* filename, bram_bank_t bank, bram_ptr_t sptr);
 
-/// Put a single byte into VRAM.
-/// Uses VERA DATA0
-/// @param vbank Which 64K VRAM bank to put data into (0/1)
-/// @param vaddr The address in VRAM
-/// @param data The data to put into VRAM
-void vpoke(char vbank, char* vaddr, char data);
+void vpoke(vram_bank_t vbank, char* vaddr, char data);
+char vpeek(vram_bank_t vbank, char* vaddr);
 
-/// Read a single byte from VRAM.
-/// Uses VERA DATA0
-/// @param bank Which 64K VRAM bank to put data into (0/1)
-/// @param addr The address in VRAM
-/// @param returns The data to put into VRAM
-char vpeek(char vbank, char* vaddr);
-
-void memcpy_vram_ram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_ram_ptr sptr_ram, unsigned int num);
-void memcpy_ram_vram(cx16_ram_ptr dptr, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned int num);
-void memcpy_vram_bram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_bram, cx16_bram_ptr sptr_bram, unsigned int num);
-void memcpy8_vram_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned char num8);
-void memcpy_vram_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned int num16);
-void memcpy_vram_vram_inc(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, unsigned char dinc, cx16_bank sbank_vram, cx16_vram_offset soffset_vram, unsigned char sinc, unsigned int num );
-void memset_vram(cx16_bank dbank_vram, cx16_vram_offset doffset_vram, word data, word num);
+void memcpy_vram_ram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, ram_ptr_t sptr_ram, unsigned int num);
+void memcpy_ram_vram(ram_ptr_t dptr, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num);
+void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num);
+void memcpy8_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char num8);
+void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num16);
+void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char dinc, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char sinc, unsigned int num );
+void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, word num);
 
 
 

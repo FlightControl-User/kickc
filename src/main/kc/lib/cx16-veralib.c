@@ -74,7 +74,7 @@ char vera_address_to_bank( unsigned long address ) {
  * @param offset The 16 bit offset of the vera to set.
  * @param inc_dec The vera increment/decrement enum.
  */
-inline void vera_vram_data0_bank_offset(cx16_bank bank, cx16_vram_offset offset, enum vera_inc_dec inc_dec) {
+inline void vera_vram_data0_bank_offset(vram_bank_t bank, vram_offset_t offset, enum vera_inc_dec inc_dec) {
     *VERA_CTRL &= ~VERA_ADDRSEL;     // Select DATA0
     *VERA_ADDRX_L = BYTE0(offset);
     *VERA_ADDRX_M = BYTE1(offset);
@@ -88,7 +88,7 @@ inline void vera_vram_data0_bank_offset(cx16_bank bank, cx16_vram_offset offset,
  * @param offset The 16 bit offset of the vera to set.
  * @param inc_dec The vera increment/decrement enum.
  */
-inline void vera_vram_data1_bank_offset(cx16_bank bank, cx16_vram_offset offset, enum vera_inc_dec inc_dec) {
+inline void vera_vram_data1_bank_offset(vram_bank_t bank, vram_offset_t offset, enum vera_inc_dec inc_dec) {
     *VERA_CTRL |= VERA_ADDRSEL;     // Select DATA1
     *VERA_ADDRX_L = BYTE0(offset);
     *VERA_ADDRX_M = BYTE1(offset);
