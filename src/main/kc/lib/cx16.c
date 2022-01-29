@@ -14,7 +14,6 @@
  */
 
 #include <cx16.h>
-#include <cx16-veralib.h>
 #include <kernal.h>
 
 /**
@@ -27,7 +26,7 @@
  * @param bank Switch to this bank.
  * @return unsigned char The old bank.
  */
-inline unsigned char  bank_set_bram(unsigned char bank) {
+inline unsigned char  bank_set_bram(bram_bank_t bank) {
     char current_bank = VIA1->PORT_A;
     VIA1->PORT_A = bank;
     return current_bank;
