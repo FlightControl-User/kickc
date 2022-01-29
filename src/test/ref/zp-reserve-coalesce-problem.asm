@@ -21,10 +21,10 @@ main: {
 benchmarkCountdownFor: {
     .label a = $41
     .label b = $4b
-    // a
+    // __address(0x41) signed char a
     lda #0
     sta.z a
-    // b
+    // __address(0x4b) signed char b
     sta.z b
     // a = 1
     lda #1
@@ -54,12 +54,12 @@ benchmarkCountdownFor: {
     jmp __b3
 }
 benchmarkLandscape: {
-    .label __5 = $86
-    .label screenAddress = $83
-    .label z = $80
-    .label stop = $85
-    .label x = $81
-    .label c = $82
+    .label __5 = $82
+    .label screenAddress = $80
+    .label z = $86
+    .label stop = $84
+    .label x = $85
+    .label c = $83
     lda #0
     sta.z z
   __b1:
@@ -87,9 +87,9 @@ benchmarkLandscape: {
     // }
     rts
   __b4:
-    // screenAddress = lms + x
-    lda.z x
+    // char *screenAddress = lms + x
     clc
+    lda.z x
     adc #<lms
     sta.z screenAddress
     lda.z x
@@ -111,7 +111,7 @@ benchmarkLandscape: {
     dec.z x
     jmp __b3
   __b7:
-    // stop = colHeight[uc]
+    // char stop = colHeight[uc]
     ldy.z c
     lda colHeight,y
     sta.z stop

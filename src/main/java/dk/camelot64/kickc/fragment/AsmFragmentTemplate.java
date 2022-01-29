@@ -8,6 +8,7 @@ import dk.camelot64.kickc.model.TargetCpu;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.Label;
 import dk.camelot64.kickc.model.symbols.ProgramScope;
+import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.values.ConstantInteger;
@@ -17,6 +18,7 @@ import dk.camelot64.kickc.parser.AsmParser;
 import dk.camelot64.kickc.parser.KickCParser;
 
 import java.util.LinkedHashMap;
+import java.util.Objects;
 
 /**
  * An ASM fragment template usable for generating KickAssembler code for different bindings.
@@ -24,43 +26,24 @@ import java.util.LinkedHashMap;
  */
 public class AsmFragmentTemplate {
 
-   /** true if the fragment was loaded from disk. */
-   private boolean file;
-   /** true if the fragment was loaded from the disk cache. */
-   private boolean cache;
    /** The fragment template signature name. */
    private final String signature;
-   /** The fragment template body */
-   private String body;
-   /** The synthesis that created the fragment. null if the fragment template was loaded. */
-   private AsmFragmentTemplateSynthesisRule synthesis;
-   /** The sub fragment template that the synthesis modified to create this. null if the fragment template was loaded. */
-   private AsmFragmentTemplate subFragment;
    /** The target CPU. */
    private final TargetCpu targetCpu;
-   /** The parsed ASM lines. Initially null. Will be non-null, is the template is ever used to generate ASM code. */
+   /** The fragment template body */
+   private String body;
+
+   /** The parsed ASM lines. Initially null. Non-null after the template is used to generate ASM code. */
    private KickCParser.AsmLinesContext bodyAsm;
-   /** The ASM clobber of the fragment. */
+   /** The ASM clobber of the fragment. Initially null. Non-null after the template is used to generate ASM code.*/
    private AsmFragmentClobber clobber;
-   /** The cycles consumed by the ASM of the fragment. */
+   /** The cycles consumed by the ASM of the fragment. Initially null. Non-null after the template is used to generate ASM code.*/
    private Double cycles;
 
-   AsmFragmentTemplate(String signature, String body, TargetCpu targetCpu, boolean cache) {
-      this.signature = signature;
+   public AsmFragmentTemplate(String signature, String body, TargetCpu targetCpu) {
+      this.signature = signature.intern();
       this.body = body;
       this.targetCpu = targetCpu;
-      this.file = true;
-      this.cache = cache;
-   }
-
-   AsmFragmentTemplate(String signature, String body, AsmFragmentTemplateSynthesisRule synthesis, AsmFragmentTemplate subFragment) {
-      this.signature = signature;
-      this.body = body;
-      this.synthesis = synthesis;
-      this.subFragment = subFragment;
-      this.targetCpu = subFragment.targetCpu;
-      this.file = false;
-      this.cache = false;
    }
 
    /**
@@ -75,6 +58,34 @@ public class AsmFragmentTemplate {
    }
 
    /**
+    * Create a load/store variable
+    *
+    * @param name The name
+    * @param type The type
+    * @param scope The scope
+    * @param memoryArea The memory area (zeropage/main memory)
+    * @param dataSegment The data segment (in main memory)
+    * @return The new PHI-master variable
+    */
+   public static Variable createLoadStore(String name, SymbolType type, Scope scope, Variable.MemoryArea memoryArea, String dataSegment) {
+      return new Variable(name, Variable.Kind.LOAD_STORE, type, scope, memoryArea, dataSegment, null);
+   }
+
+   /**
+    * Create a PHI master variable
+    *
+    * @param name The name
+    * @param type The type
+    * @param scope The scope
+    * @param memoryArea The memory area (zeropage/main memory)
+    * @param dataSegment The data segment (in main memory)
+    * @return The new PHI-master variable
+    */
+   public static Variable createPhiMaster(String name, SymbolType type, Scope scope, Variable.MemoryArea memoryArea, String dataSegment) {
+      return new Variable(name, Variable.Kind.PHI_MASTER, type, scope, memoryArea, dataSegment, null);
+   }
+
+   /**
     * Initialize the fields that require parsing the ASM (bodyAsm, clobber, cycles).
     */
    private void initAsm() {
@@ -84,7 +95,7 @@ public class AsmFragmentTemplate {
       ProgramScope scope = new ProgramScope();
       LinkedHashMap<String, Value> bindings = new LinkedHashMap<>();
       {
-         Variable master = Variable.createPhiMaster("z", SymbolType.BYTE, scope, Variable.MemoryArea.ZEROPAGE_MEMORY, null);
+         Variable master = createPhiMaster("z", SymbolType.BYTE, scope, Variable.MemoryArea.ZEROPAGE_MEMORY, null);
          Variable v1 = Variable.createPhiVersion(master, 1); v1.setName("z1");
          Variable v2 = Variable.createPhiVersion(master, 2); v2.setName("z2");
          Variable v3 = Variable.createPhiVersion(master, 3); v3.setName("z3");
@@ -105,18 +116,18 @@ public class AsmFragmentTemplate {
          if(signature.contains("z6")) bindings.put("z6", v6);
       }
       {
-         Variable v1 = Variable.createLoadStore("m1", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
-         Variable v2 = Variable.createLoadStore("m2", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
-         Variable v3 = Variable.createLoadStore("m3", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
-         Variable v4 = Variable.createLoadStore("m4", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
-         Variable v5 = Variable.createLoadStore("m5", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
-         Variable v6 = Variable.createLoadStore("m6", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
-         v1.setAllocation(new Registers.RegisterMainMem(v1.getVariableRef(), 1, null));
-         v2.setAllocation(new Registers.RegisterMainMem(v2.getVariableRef(), 1, null));
-         v3.setAllocation(new Registers.RegisterMainMem(v3.getVariableRef(), 1, null));
-         v4.setAllocation(new Registers.RegisterMainMem(v4.getVariableRef(), 1, null));
-         v5.setAllocation(new Registers.RegisterMainMem(v5.getVariableRef(), 1, null));
-         v6.setAllocation(new Registers.RegisterMainMem(v6.getVariableRef(), 1, null));
+         Variable v1 = createLoadStore("m1", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
+         Variable v2 = createLoadStore("m2", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
+         Variable v3 = createLoadStore("m3", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
+         Variable v4 = createLoadStore("m4", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
+         Variable v5 = createLoadStore("m5", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
+         Variable v6 = createLoadStore("m6", SymbolType.BYTE, scope, Variable.MemoryArea.MAIN_MEMORY, null);
+         v1.setAllocation(new Registers.RegisterMainMem(v1.getVariableRef(), 1, null, false));
+         v2.setAllocation(new Registers.RegisterMainMem(v2.getVariableRef(), 1, null, false));
+         v3.setAllocation(new Registers.RegisterMainMem(v3.getVariableRef(), 1, null, false));
+         v4.setAllocation(new Registers.RegisterMainMem(v4.getVariableRef(), 1, null, false));
+         v5.setAllocation(new Registers.RegisterMainMem(v5.getVariableRef(), 1, null, false));
+         v6.setAllocation(new Registers.RegisterMainMem(v6.getVariableRef(), 1, null, false));
          if(signature.contains("m1")) bindings.put("m1", v1);
          if(signature.contains("m2")) bindings.put("m2", v2);
          if(signature.contains("m3")) bindings.put("m3", v3);
@@ -131,6 +142,7 @@ public class AsmFragmentTemplate {
       if(signature.contains("c5")) bindings.put("c5", new ConstantInteger(350L));
       if(signature.contains("c6")) bindings.put("c6", new ConstantInteger(360L));
       if(signature.contains("la1")) bindings.put("la1", new Label("@1", scope, true));
+      if(signature.startsWith("call_")) bindings.put("la1", new Label("@1", scope, true));
       AsmFragmentInstance fragmentInstance =
             new AsmFragmentInstance(new Program(), signature, ScopeRef.ROOT, this, bindings);
       AsmProgram asm = new AsmProgram(targetCpu);
@@ -138,10 +150,11 @@ public class AsmFragmentTemplate {
       fragmentInstance.generate(asm);
       CpuClobber cpuClobber = asm.getClobber();
       this.clobber = new AsmFragmentClobber(cpuClobber);
+      asm.addStash();
       this.cycles = asm.getCycles();
    }
 
-   String getSignature() {
+   public String getSignature() {
       return signature;
    }
 
@@ -174,43 +187,16 @@ public class AsmFragmentTemplate {
       return cycles;
    }
 
-   public boolean isFile() {
-      return file;
-   }
-
-   public boolean isCache() {
-      return cache;
-   }
-
-   AsmFragmentTemplateSynthesisRule getSynthesis() {
-      return synthesis;
-   }
-
-   AsmFragmentTemplate getSubFragment() {
-      return subFragment;
-   }
-
-   public String getName() {
-      StringBuilder name = new StringBuilder();
-      name.append(signature);
-      if(synthesis != null) {
-         name.append(" < ");
-         name.append(subFragment.getName());
-      }
-      return name.toString();
-   }
-
    @Override
    public boolean equals(Object o) {
-      if(this == o) return true;
-      if(o == null || getClass() != o.getClass()) return false;
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
       AsmFragmentTemplate that = (AsmFragmentTemplate) o;
-      return getName().equals(that.getName());
+      return Objects.equals(signature, that.signature) && targetCpu == that.targetCpu && Objects.equals(body, that.body);
    }
 
    @Override
    public int hashCode() {
-      return getName().hashCode();
+      return Objects.hash(signature, targetCpu, body);
    }
-
 }

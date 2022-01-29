@@ -9,12 +9,11 @@ import org.antlr.v4.runtime.misc.Interval;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
-import java.io.Serializable;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
 /** Contains information about the source of a program statement */
-public class StatementSource implements Serializable {
+public class StatementSource {
 
    /** The file name of the file containing the source. */
    private String fileName;
@@ -144,23 +143,15 @@ public class StatementSource implements Serializable {
    }
 
    public static StatementSource procedureDecl(KickCParser.DeclFunctionContext ctx) {
-      ParseTree nodeStart = ctx;
-      ParseTree nodeStop = ctx.getChild(ctx.getChildCount() - 2);
-      return new StatementSource(nodeStart, nodeStop);
+      return new StatementSource(ctx.getChild(0), ctx.getChild(1));
    }
 
    public static StatementSource procedureBegin(KickCParser.DeclFunctionContext ctx) {
-      final KickCParser.DeclFunctionBodyContext bodyCtx = ctx.declFunctionBody();
-      ParseTree nodeStart = bodyCtx;
-      ParseTree nodeStop = bodyCtx.getChild(bodyCtx.getChildCount() - 4);
-      return new StatementSource(nodeStart, nodeStop);
+      return new StatementSource(ctx.getChild(0), ctx.getChild(2));
    }
 
    public static StatementSource procedureEnd(KickCParser.DeclFunctionContext ctx) {
-      final KickCParser.DeclFunctionBodyContext bodyCtx = ctx.declFunctionBody();
-      ParseTree nodeStart = bodyCtx.getChild(bodyCtx.getChildCount() - 1);
-      ParseTree nodeStop = bodyCtx;
-      return new StatementSource(nodeStart, nodeStop);
+      return new StatementSource(ctx.getChild(4), ctx.getChild(4));
    }
 
    public static StatementSource asm(KickCParser.StmtAsmContext ctx) {

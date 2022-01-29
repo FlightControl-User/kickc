@@ -1,10 +1,10 @@
 // Counting cycles using a CIA timer
 
 #include <c64.h>
-#include <time.h>
-#include <print.h>
+#include <c64-time.h>
+#include <c64-print.h>
 
-byte* const SCREEN = 0x0400;
+byte* const SCREEN = (byte*)0x0400;
 
 void main() {
 

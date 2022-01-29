@@ -1,5 +1,5 @@
-const nomodify byte* SCREEN = (byte*) 1024
-byte* fileCur
-byte* fileTop
+__constant char * const SCREEN = (char *) 1024
+char *fileCur
+char *fileTop
 void main()
 

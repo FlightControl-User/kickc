@@ -8,13 +8,13 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_line_cursor = $b
-  .label print_char_cursor = 9
+  .label print_line_cursor = 4
+  .label print_char_cursor = 2
 .segment Code
 main: {
-    .label a = 2
-    .label b = 4
-    .label i = 6
+    .label a = 8
+    .label b = $a
+    .label i = $c
     lda #0
     sta.z i
     lda #<print_screen
@@ -35,16 +35,16 @@ main: {
     sta.z a+1
   __b1:
     // a += -7
-    clc
     lda.z a
+    clc
     adc #<-7
     sta.z a
     lda.z a+1
     adc #>-7
     sta.z a+1
     // b += 321
-    clc
     lda.z b
+    clc
     adc #<$141
     sta.z b
     lda.z b+1
@@ -82,9 +82,9 @@ main: {
     jmp __b1
 }
 // Print a signed int as HEX
-// print_sint(signed word zp(7) w)
+// void print_sint(__zp(6) int w)
 print_sint: {
-    .label w = 7
+    .label w = 6
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -101,8 +101,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -111,7 +111,7 @@ print_sint: {
     jmp __b2
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -125,13 +125,13 @@ print_char: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(7) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = 7
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -161,7 +161,7 @@ print_ln: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

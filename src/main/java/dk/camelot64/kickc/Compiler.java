@@ -1,7 +1,7 @@
 package dk.camelot64.kickc;
 
 import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.fragment.AsmFragmentTemplateMasterSynthesizer;
+import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.ProcedureCompilation;
 import dk.camelot64.kickc.model.Program;
@@ -36,6 +36,9 @@ public class Compiler {
    /** Disable the entire register uplift. This will create significantly less optimized ASM since registers are not utilized. */
    private boolean disableUplift = false;
 
+   /** Disable the long branch fix pass. */
+   private boolean disableLongBranchFix = false;
+
    /**
     * Enable loop head constant optimization. It identified whenever a while()/for() has a constant condition on the first iteration and rewrites it.
     * Currently the optimization is flaky and results in NPE's and wrong values in some programs.
@@ -57,6 +60,10 @@ public class Compiler {
       this.disableUplift = disableUplift;
    }
 
+   public void setDisableLongBranchFix(boolean disableLongBranchFix) {
+      this.disableLongBranchFix = disableLongBranchFix;
+   }
+
    public void setWarnFragmentMissing(boolean warnFragmentMissing) {
       program.setWarnFragmentMissing(warnFragmentMissing);
    }
@@ -73,7 +80,7 @@ public class Compiler {
       this.upliftCombinations = upliftCombinations;
    }
 
-   void enableZeroPageCoalesce() {
+   public void enableZeroPageCoalesce() {
       this.enableZeroPageCoalasce = true;
    }
 
@@ -156,65 +163,42 @@ public class Compiler {
       if(cFiles.size() == 0)
          throw new CompileError("Error! You must supply at least one file to compile!");
 
-      final Path primaryCFile = cFiles.get(0);
-      String primaryCFileBaseName = removeFileNameExtension(primaryCFile.toString());
-      program.setPrimaryFileName(primaryCFileBaseName);
+      Path currentPath = new File(".").toPath();
+      CParser cParser = initializeParser(defines, cFiles, currentPath);
 
-      try {
-         Path currentPath = new File(".").toPath();
-         CParser cParser = initializeParser(defines, cFiles, currentPath);
+      // Parse the files
+      KickCParser.FileContext cFileContext = cParser.getParser().file();
 
-         // Parse the files
-         KickCParser.FileContext cFileContext = cParser.getParser().file();
-
-         if(callingConvention == null) {
-            callingConvention = Procedure.CallingConvention.PHI_CALL;
-         }
-
-         // Find encoding
-         StringEncoding encoding = program.getTargetPlatform().getEncoding();
-         if(encoding==null)
-            encoding = StringEncoding.SCREENCODE_MIXED;
-
-         // Find default interrupt type
-         String interruptType = program.getTargetPlatform().getInterruptType();
-
-         Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
-         pass0GenerateStatementSequence.generate();
-
-         pass1GenerateSSA();
-         pass2Optimize();
-         pass2UnrollLoops();
-         pass2InlineConstants();
-         pass2FinalizeAllNumbers();
-
-         //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
-         //getLog().append(program.getGraph().toString(program));
-
-         //getLog().append("SYMBOL TABLE PASS 2");
-         //getLog().append(program.getScope().toString(program, null));
-
-         pass3Analysis();
-         pass4RegisterAllocation();
-         pass5GenerateAndOptimizeAsm();
-      } catch(Exception e) {
-         throw e;
+      if(callingConvention == null) {
+         callingConvention = Procedure.CallingConvention.PHI_CALL;
       }
-   }
 
-   /**
-    * Remove extension from a file name if it is present.
-    *
-    * @param fileName The file name
-    * @return file name without extension
-    */
-   public static String removeFileNameExtension(String fileName) {
-      final int lastDotIdx = fileName.lastIndexOf('.');
-      final int lastSlashIdx = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
-      if(lastDotIdx > 0 && lastDotIdx > (lastSlashIdx + 1)) {
-         fileName = fileName.substring(0, lastDotIdx);
-      }
-      return fileName;
+      // Find encoding
+      StringEncoding encoding = program.getTargetPlatform().getEncoding();
+      if(encoding==null)
+         encoding = StringEncoding.SCREENCODE_MIXED;
+
+      // Find default interrupt type
+      String interruptType = program.getTargetPlatform().getInterruptType();
+
+      Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
+      pass0GenerateStatementSequence.generate();
+
+      pass1GenerateSSA();
+      pass2Optimize();
+      pass2UnrollLoops();
+      pass2InlineConstants();
+      pass2FinalizeAllNumbers();
+
+      //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
+      //getLog().append(program.getGraph().toString(program));
+
+      //getLog().append("SYMBOL TABLE PASS 2");
+      //getLog().append(program.getScope().toString(program, null));
+
+      pass3Analysis();
+      pass4RegisterAllocation();
+      pass5GenerateAndOptimizeAsm();
    }
 
    private void pass1GenerateSSA() {
@@ -225,18 +209,21 @@ public class Compiler {
             getLog().append(procedureCompilation.getStatementSequence().toString(program));
          }
       }
+      new Pass1AssertJumpLabels(program).execute();
       new Pass1GenerateControlFlowGraph(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("FIRST CONTROL FLOW GRAPH");
          getLog().append(program.getGraph().toString(program));
       }
       new Pass1ResolveForwardReferences(program).execute();
+      new Pass1ByteXIntrinsicRewrite(program).execute();
       new Pass1AssertProcedureDefined(program).execute();
       new Pass1AssertVariableDefined(program).execute();
       new PassNAssertStructMembers(program).execute();
       new Pass1UnwindBlockScopes(program).execute();
       new Pass1Procedures(program).execute();
       new PassNTypeInference(program).execute();
+      new PassNFixIntermediateMemoryArea(program).execute();
       new PassNTypeIdSimplification(program).execute();
       new Pass1StructTypeSizeFix(program).execute();
       new Pass1PrintfIntrinsicRewrite(program).execute();
@@ -247,14 +234,14 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("SYMBOLS");
-         getLog().append(program.getScope().toString(program, false));
+         getLog().append(program.getScope().toStringVars(program, false));
       }
 
-      new Pass1AddressOfHandling(program).execute();
-      new Pass1AsmUsesHandling(program).execute();
       new Pass1FixLValuesLoHi(program).execute();
       new Pass1AssertNoLValueIntermediate(program).execute();
       new PassNAddTypeConversionAssignment(program, true).execute();
+      new Pass1AddressOfHandling(program).execute();
+      new Pass1AsmUsesHandling(program).execute();
       new Pass1AssertProcedureCallParameters(program).execute();
       new Pass1ModifiedVarsAnalysis(program).execute();
       new Pass1CallStackVarPrepare(program).execute();
@@ -333,11 +320,16 @@ public class Compiler {
       new Pass1CallPhiReturn(program).execute();
       new PassNUnwindLValueLists(program).execute();
 
+      new PassNStructUnwoundPlaceholderRemoval(program).execute();
+
+      new PassNAddTypeConversionAssignment(program, true).execute();
+
+
       getLog().append("\nCONTROL FLOW GRAPH SSA");
       getLog().append(program.getGraph().toString(program));
 
       getLog().append("SYMBOL TABLE SSA");
-      getLog().append(program.getScope().toString(program, false));
+      getLog().append(program.getScope().toStringVars(program, false));
 
       program.endPass1();
 
@@ -345,7 +337,7 @@ public class Compiler {
 
    private void pass2AssertSSA() {
       List<Pass2SsaAssertion> assertions = new ArrayList<>();
-      //assertions.add(new Pass2AssertNoLValueObjectEquality(program));
+      assertions.add(new Pass2AssertNoValueLists(program));
       assertions.add(new PassNAssertTypeDeref(program));
       assertions.add(new PassNAssertTypeMatch(program));
       assertions.add(new Pass2AssertSymbols(program));
@@ -365,7 +357,6 @@ public class Compiler {
 
    private List<PassStep> getPass2Optimizations() {
       List<PassStep> optimizations = new ArrayList<>();
-      optimizations.add(new Pass2FixInlineConstructors(program));
       optimizations.add(new PassNAddNumberTypeConversions(program));
       optimizations.add(new Pass2InlineCast(program));
       optimizations.add(new PassNCastSimplification(program));
@@ -396,10 +387,10 @@ public class Compiler {
       optimizations.add(new Pass2ConditionalJumpSimplification(program));
       optimizations.add(new Pass2ConditionalAndOrRewriting(program));
       optimizations.add(new PassNAddBooleanCasts(program, false));
-      optimizations.add(new PassNStructUnwoundPlaceholderRemoval(program));
       optimizations.add(new PassNArrayElementAddressOfRewriting(program));
       optimizations.add(new Pass2ConditionalJumpSequenceImprovement(program));
       optimizations.add(new Pass2ConstantRValueConsolidation(program));
+      optimizations.add(new Pass2ConstantIntrinsics(program));
       optimizations.add(new Pass2ConstantIdentification(program));
       optimizations.add(new Pass2ConstantValues(program));
       optimizations.add(new Pass2ConstantCallPointerIdentification(program));
@@ -412,8 +403,8 @@ public class Compiler {
       optimizations.add(new PassNSimplifyConstantZero(program));
       optimizations.add(new PassNSimplifyExpressionWithZero(program));
       optimizations.add(new PassNEliminateUnusedConstructors(program));
-      optimizations.add(new PassNEliminateUnusedVars(program, true));
-      optimizations.add(new Pass2EliminateUnusedBlocks(program));
+      optimizations.add(new Pass2EliminateUnusedBlocks(program));       // Notice sequence is important
+      optimizations.add(new PassNEliminateUnusedVars(program, true));   // Notice sequence is important
       optimizations.add(new PassNEliminateEmptyProcedure(program));
       optimizations.add(new PassNEliminateEmptyStart(program));
       if(enableLoopHeadConstant) {
@@ -568,10 +559,12 @@ public class Compiler {
 
    private void pass3Analysis() {
 
+      new Pass1UnwindStructValues(program).execute();
+      new PassNStructUnwoundPlaceholderRemoval(program).execute();
+
       if(getLog().isVerboseSizeInfo()) {
          getLog().append(program.getSizeInfo());
       }
-
       new Pass3AssertNoTypeId(program).check();
       new Pass3AssertRValues(program).check();
       new Pass3AssertNoNumbers(program).check();
@@ -672,10 +665,10 @@ public class Compiler {
 
       getLog().append("\nVARIABLE REGISTER WEIGHTS");
       program.getVariableRegisterWeights();
-      getLog().append(program.getScope().toString(program, true));
+      getLog().append(program.getScope().toStringVars(program, true));
 
       new Pass4LiveRangeEquivalenceClassesFinalize(program).allocate();
-      new Pass4RegistersFinalize(program).allocate(true);
+      new Pass4RegistersFinalize(program).allocate(true, false);
 
       // Initial Code generation
       new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
@@ -690,7 +683,6 @@ public class Compiler {
          // Find potential registers for each live range equivalence class - based on clobbering of fragments
          getLog().append("REGISTER UPLIFT POTENTIAL REGISTERS");
          new Pass4RegisterUpliftPotentialInitialize(program).initPotentialRegisters();
-         new Pass4RegisterUpliftPotentialAluAnalysis(program).findPotentialAlu();
          boolean change;
          do {
             change = new Pass4RegisterUpliftPotentialRegisterAnalysis(program).findPotentialRegisters();
@@ -727,7 +719,7 @@ public class Compiler {
          // Register coalesce using exhaustive search (saving even more ZP - but slow)
          new Pass4MemoryCoalesceExhaustive(program).coalesce();
       }
-      new Pass4RegistersFinalize(program).allocate(true);
+      new Pass4RegistersFinalize(program).allocate(true, true);
       new Pass4AssertZeropageAllocation(program).check();
 
       // Final ASM code generation before optimization
@@ -774,10 +766,14 @@ public class Compiler {
       }
 
       new Pass5ReindexAsmLines(program).optimize();
-      new Pass5FixLongBranches(program).optimize();
+      if(disableLongBranchFix) {
+         getLog().append("LONG BRANCH FIX DISABLED.");
+      } else {
+         new Pass5FixLongBranches(program).optimize();
+      }
 
       getLog().append("\nFINAL SYMBOL TABLE");
-      getLog().append(program.getScope().toString(program, false));
+      getLog().append(program.getScope().toStringVars(program, false));
 
       getLog().append("\nFINAL ASSEMBLER");
       getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");

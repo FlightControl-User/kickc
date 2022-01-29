@@ -2,10 +2,10 @@
 // Reported by Janne Johansson
 
 #include <c64.h>
-#include <bitmap-draw.h>
+#include <c64-bitmap.h>
 
-byte* const SCREEN = $400;
-byte* const BITMAP = $2000;
+byte* const SCREEN = (byte*)$400;
+byte* const BITMAP = (byte*)$2000;
 
 byte next=0;
 
@@ -14,11 +14,11 @@ void main() {
     *BG_COLOR = 0;
     *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3;
     *VICII_MEMORY =  (byte)((((word)SCREEN&$3fff)/$40)|(((word)BITMAP&$3fff)/$400));
-    bitmap_init(BITMAP);
-    bitmap_clear();
+    bitmap_init(BITMAP, SCREEN);
+    bitmap_clear(BLACK, WHITE);
     init_screen();
     do {
-      bitmap_line(0,next,0,100);
+      bitmap_line(0,0,next,100);
       next++;
     } while (true);
 }

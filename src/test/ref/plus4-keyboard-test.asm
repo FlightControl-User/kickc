@@ -1,6 +1,9 @@
 // Test reading keyboard port on the TED of the Plus/4
-// C standard library string.h
-// Functions to manipulate C strings and arrays.
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
   // Commodore 16 / Plus/4 executable PRG file
 .file [name="plus4-keyboard-test.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -17,8 +20,8 @@
   .label DEFAULT_SCREEN = $c00
 .segment Code
 main: {
-    .label row = 3
-    .label y = 2
+    .label row = 5
+    .label y = 4
     // asm
     sei
     // memset(DEFAULT_SCREEN, ' ', 0x0400)
@@ -54,7 +57,7 @@ main: {
     // *KEYBOARD_INPUT = 0
     lda #0
     sta KEYBOARD_INPUT
-    // key_bit = *KEYBOARD_INPUT^0xff
+    // char key_bit = *KEYBOARD_INPUT^0xff
     lda #$ff
     eor KEYBOARD_INPUT
     tax
@@ -94,12 +97,13 @@ main: {
     jmp __b3
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $400
     .label str = DEFAULT_SCREEN
     .label end = str+num
-    .label dst = 5
+    .label dst = 2
     lda #<str
     sta.z dst
     lda #>str

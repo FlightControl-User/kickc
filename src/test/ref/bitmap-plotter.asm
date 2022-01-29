@@ -48,7 +48,7 @@ main: {
     jmp __b1
 }
 init_screen: {
-    .label b = 6
+    .label b = 2
     .label c = 4
     lda #<BITMAP
     sta.z b
@@ -100,8 +100,8 @@ init_screen: {
     jmp __b1
 }
 init_plot_tables: {
-    .label __9 = 2
-    .label yoffs = 6
+    .label __9 = 7
+    .label yoffs = 2
     ldy #$80
     ldx #0
   __b1:
@@ -110,7 +110,7 @@ init_plot_tables: {
     and #$f8
     // plot_xlo[x] = x&$f8
     sta plot_xlo,x
-    // plot_xhi[x] = >BITMAP
+    // plot_xhi[x] = BYTE1(BITMAP)
     lda #>BITMAP
     sta plot_xhi,x
     // plot_bit[x] = bits
@@ -137,23 +137,23 @@ init_plot_tables: {
     // y&$7
     lda #7
     sax.z __9
-    // <yoffs
+    // BYTE0(yoffs)
     lda.z yoffs
-    // y&$7 | <yoffs
+    // y&$7 | BYTE0(yoffs)
     ora.z __9
-    // plot_ylo[y] = y&$7 | <yoffs
+    // plot_ylo[y] = y&$7 | BYTE0(yoffs)
     sta plot_ylo,x
-    // >yoffs
+    // BYTE1(yoffs)
     lda.z yoffs+1
-    // plot_yhi[y] = >yoffs
+    // plot_yhi[y] = BYTE1(yoffs)
     sta plot_yhi,x
     // if((y&$7)==7)
     lda #7
     cmp.z __9
     bne __b4
     // yoffs = yoffs + 40*8
-    clc
     lda.z yoffs
+    clc
     adc #<$28*8
     sta.z yoffs
     lda.z yoffs+1
@@ -186,34 +186,34 @@ plots: {
     inx
     jmp __b1
 }
-// plot(byte zp(2) x, byte zp(3) y)
+// void plot(__zp(7) char x, __zp(6) char y)
 plot: {
-    .label x = 2
-    .label y = 3
+    .label x = 7
+    .label y = 6
     .label plotter_x = 4
-    .label plotter_y = 6
+    .label plotter_y = 2
     .label plotter = 4
-    // >plotter_x = plot_xhi[x]
+    // BYTE1(plotter_x) = plot_xhi[x]
     ldy.z x
     lda plot_xhi,y
     sta.z plotter_x+1
     lda #<0
     sta.z plotter_x
-    // <plotter_x = plot_xlo[x]
+    // BYTE0(plotter_x) = plot_xlo[x]
     lda plot_xlo,y
     sta.z plotter_x
-    // >plotter_y = plot_yhi[y]
+    // BYTE1(plotter_y) = plot_yhi[y]
     ldy.z y
     lda plot_yhi,y
     sta.z plotter_y+1
     lda #<0
     sta.z plotter_y
-    // <plotter_y = plot_ylo[y]
+    // BYTE0(plotter_y) = plot_ylo[y]
     lda plot_ylo,y
     sta.z plotter_y
-    // plotter = plotter_x+plotter_y
-    lda.z plotter
+    // byte* plotter = plotter_x+plotter_y
     clc
+    lda.z plotter
     adc.z plotter_y
     sta.z plotter
     lda.z plotter+1

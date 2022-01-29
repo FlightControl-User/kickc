@@ -22,7 +22,7 @@ main::@return: scope:[main]  from main::@1
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -31,26 +31,26 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* DEFAULT_COLORRAM = (byte*)$9600
-const nomodify byte* DEFAULT_SCREEN = (byte*)$1e00
-const byte* MESSAGE[]  = "hello world!"
-const nomodify byte RED = 2
+__constant char * const DEFAULT_COLORRAM = (char *)$9600
+__constant char * const DEFAULT_SCREEN = (char *)$1e00
+__constant char MESSAGE[] = "hello world!"
+__constant const char RED = 2
 void __start()
 void main()
-bool~ main::$0
-byte main::i
-byte main::i#0
-byte main::i#1
-byte main::i#2
-byte main::i#3
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 != MESSAGE[main::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 38400
-Simplifying constant pointer cast (byte*) 7680
+Simplifying constant pointer cast (char *) 38400
+Simplifying constant pointer cast (char *) 7680
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias main::i#2 = main::i#3 
 Successful SSA optimization Pass2AliasElimination
@@ -96,9 +96,9 @@ main::@2: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte main::i
-byte main::i#1 22.0
-byte main::i#2 16.5
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 16.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -129,14 +129,18 @@ Uplifting [] best 391 combination
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
 // Trivial VIC 20 program
-// Commodore VIC 20 registers and memory layout
-// http://sleepingelephant.com/denial/wiki/index.php?title=Memory_Map
-// http://www.zimmers.net/anonftp/pub/cbm/vic20/manuals/VIC-20_Programmers_Reference_Guide_1st_Edition_6th_Printing.pdf
-// MOS 6560/6561 VIDEO INTERFACE CHIP
-// Used in VIC 20
-// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
+/// @file
+/// Commodore VIC 20 registers and memory layout
+///
+/// http://sleepingelephant.com/denial/wiki/index.php?title=Memory_Map
+/// http://www.zimmers.net/anonftp/pub/cbm/vic20/manuals/VIC-20_Programmers_Reference_Guide_1st_Edition_6th_Printing.pdf
+/// @file
+/// MOS 6560/6561 VIDEO INTERFACE CHIP
+///
+/// Used in VIC 20
+/// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
   // Upstart
-  // Commodore VIC 20 executable PRG file
+  // Commodore VIC 20 unexpanded executable PRG file
 .file [name="vic20-simple.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$1001]
@@ -146,9 +150,9 @@ ASSEMBLER BEFORE OPTIMIZATION
 :BasicUpstart(main)
   // Global Constants & labels
   .const RED = 2
-  // Default address of screen color matrix
+  /// Default address of screen color matrix
   .label DEFAULT_COLORRAM = $9600
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $1e00
 .segment Code
   // main
@@ -199,14 +203,14 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* DEFAULT_COLORRAM = (byte*) 38400
-const nomodify byte* DEFAULT_SCREEN = (byte*) 7680
-const byte* MESSAGE[]  = "hello world!"
-const nomodify byte RED = 2
+__constant char * const DEFAULT_COLORRAM = (char *) 38400
+__constant char * const DEFAULT_SCREEN = (char *) 7680
+__constant char MESSAGE[] = "hello world!"
+__constant const char RED = 2
 void main()
-byte main::i
-byte main::i#1 reg byte x 22.0
-byte main::i#2 reg byte x 16.5
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
 
 reg byte x [ main::i#2 main::i#1 ]
 
@@ -216,14 +220,18 @@ Score: 331
 
   // File Comments
 // Trivial VIC 20 program
-// Commodore VIC 20 registers and memory layout
-// http://sleepingelephant.com/denial/wiki/index.php?title=Memory_Map
-// http://www.zimmers.net/anonftp/pub/cbm/vic20/manuals/VIC-20_Programmers_Reference_Guide_1st_Edition_6th_Printing.pdf
-// MOS 6560/6561 VIDEO INTERFACE CHIP
-// Used in VIC 20
-// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
+/// @file
+/// Commodore VIC 20 registers and memory layout
+///
+/// http://sleepingelephant.com/denial/wiki/index.php?title=Memory_Map
+/// http://www.zimmers.net/anonftp/pub/cbm/vic20/manuals/VIC-20_Programmers_Reference_Guide_1st_Edition_6th_Printing.pdf
+/// @file
+/// MOS 6560/6561 VIDEO INTERFACE CHIP
+///
+/// Used in VIC 20
+/// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
   // Upstart
-  // Commodore VIC 20 executable PRG file
+  // Commodore VIC 20 unexpanded executable PRG file
 .file [name="vic20-simple.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$1001]
@@ -233,9 +241,9 @@ Score: 331
 :BasicUpstart(main)
   // Global Constants & labels
   .const RED = 2
-  // Default address of screen color matrix
+  /// Default address of screen color matrix
   .label DEFAULT_COLORRAM = $9600
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $1e00
 .segment Code
   // main

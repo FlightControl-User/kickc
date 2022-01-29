@@ -12,7 +12,7 @@ struct node* root;
 
 void init(void) {
     free_ = 0;
-    root = 0;
+    root = (void*)0;
 }
 
 struct node* alloc() {
@@ -43,12 +43,10 @@ unsigned int sum(void) {
 }
 
 void main(void) {
-    unsigned int i;
-    unsigned char c;
     start();
-    for(c : 0..4) {
+    for(unsigned char c : 0..4) {
         init();
-        for(i : 0..2999) {
+        for(unsigned int i : 0..2999) {
             prepend(i);
         }
         print_char((byte)sum());

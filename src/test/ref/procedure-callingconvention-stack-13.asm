@@ -11,11 +11,10 @@
   .const STACK_BASE = $103
   .label SCREEN = $400
 .segment Code
-// pow2(byte register(A) n)
+// __register(A) char pow2(__register(A) char n)
 pow2: {
     .const OFFSET_STACK_N = 0
-    .const OFFSET_STACK_RETURN = 0
-    // }
+    .const OFFSET_STACK_RETURN_0 = 0
     tsx
     lda STACK_BASE+OFFSET_STACK_N,x
     // if (n == 0)
@@ -24,10 +23,9 @@ pow2: {
     // n-1
     sec
     sbc #1
-    // pow2(n-1)
+    // char c = pow2(n-1)
     pha
     jsr pow2
-    // c = pow2(n-1)
     pla
     // return c+c;
     asl
@@ -37,7 +35,7 @@ pow2: {
   __breturn:
     // }
     tsx
-    sta STACK_BASE+OFFSET_STACK_RETURN,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_0,x
     rts
 }
 main: {

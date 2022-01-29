@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="romsum-kc.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,14 +12,14 @@
 :BasicUpstart(__start)
   .label rom = $e000
   .label print_screen = $400
-  .label last_time = 9
-  .label print_char_cursor = 7
-  .label print_line_cursor = 2
-  .label Ticks = $b
-  .label Ticks_1 = $d
+  .label last_time = $f
+  .label print_char_cursor = 6
+  .label print_line_cursor = $b
+  .label Ticks = $d
+  .label Ticks_1 = 2
 .segment Code
 __start: {
-    // last_time
+    // unsigned int last_time
     lda #<0
     sta.z last_time
     sta.z last_time+1
@@ -25,7 +27,7 @@ __start: {
     rts
 }
 main: {
-    .label i = $b
+    .label i = $d
     // start()
     jsr start
     lda #<print_screen
@@ -108,9 +110,9 @@ end: {
     rts
 }
 sum: {
-    .label s = $d
-    .label p = 5
-    .label return = $d
+    .label s = 2
+    .label p = 8
+    .label return = 2
     lda #<rom
     sta.z p
     lda #>rom
@@ -144,8 +146,8 @@ sum: {
     cpy #0
     bne __b2
     // p += 0x100
-    clc
     lda.z p
+    clc
     adc #<$100
     sta.z p
     lda.z p+1
@@ -156,9 +158,9 @@ sum: {
     jmp __b1
 }
 // Print a unsigned int as DECIMAL
-// print_uint_decimal(word zp($d) w)
+// void print_uint_decimal(__zp(2) unsigned int w)
 print_uint_decimal: {
-    .label w = $d
+    .label w = 2
     // utoa(w, decimal_digits, DECIMAL)
     jsr utoa
     // print_str(decimal_digits)
@@ -190,13 +192,13 @@ print_ln: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($d) w)
+// void print_uint(__zp(2) unsigned int w)
 print_uint: {
-    .label w = $d
-    // print_uchar(>w)
+    .label w = 2
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -207,13 +209,13 @@ print_uint: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// utoa(word zp($d) value, byte* zp(5) buffer)
+// void utoa(__zp(2) unsigned int value, __zp(8) char *buffer, char radix)
 utoa: {
     .const max_digits = 5
-    .label digit_value = $f
-    .label buffer = 5
-    .label digit = 4
-    .label value = $d
+    .label value = 2
+    .label digit_value = 4
+    .label buffer = 8
+    .label digit = $a
     lda #<decimal_digits
     sta.z buffer
     lda #>decimal_digits
@@ -227,9 +229,8 @@ utoa: {
     cmp #max_digits-1
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (buffer),y
     // *buffer++ = DIGITS[(char)value];
@@ -244,7 +245,7 @@ utoa: {
     // }
     rts
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     lda.z digit
     asl
     tay
@@ -280,9 +281,9 @@ utoa: {
     jmp __b4
 }
 // Print a zero-terminated string
-// print_str(byte* zp($f) str)
+// void print_str(__zp(4) char *str)
 print_str: {
-    .label str = $f
+    .label str = 4
     lda #<decimal_digits
     sta.z str
     lda #>decimal_digits
@@ -308,7 +309,7 @@ print_str: {
     jmp __b1
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -338,12 +339,12 @@ print_uchar: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// utoa_append(byte* zp(5) buffer, word zp($d) value, word zp($f) sub)
+// __zp(2) unsigned int utoa_append(__zp(8) char *buffer, __zp(2) unsigned int value, __zp(4) unsigned int sub)
 utoa_append: {
-    .label buffer = 5
-    .label value = $d
-    .label sub = $f
-    .label return = $d
+    .label buffer = 8
+    .label value = 2
+    .label sub = 4
+    .label return = 2
     ldx #0
   __b1:
     // while (value >= sub)
@@ -375,7 +376,7 @@ utoa_append: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

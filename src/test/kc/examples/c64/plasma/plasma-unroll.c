@@ -7,10 +7,10 @@
 // Original source https://github.com/cc65/cc65/blob/master/samples/plasma.c
 
 #include <c64.h>
-#include <print.h>
+#include <c64-print.h>
 
-unsigned char* const SCREEN1 = $2800;
-unsigned char* const CHARSET = $2000;
+unsigned char* const SCREEN1 = (char*)$2800;
+unsigned char* const CHARSET = (char*)$2000;
 
 const unsigned char __align(0x100) SINTABLE[0x100] = kickasm {{
     .for(var i=0;i<$100;i++)
@@ -82,7 +82,7 @@ void makecharset(unsigned char* charset) {
     sid_rnd_init();
     print_cls();
     for (unsigned int c = 0; c < 0x100; ++c) {
-        unsigned char s = SINTABLE[<c];
+        unsigned char s = SINTABLE[BYTE0(c)];
         for ( unsigned char i = 0; i < 8; ++i){
             unsigned char b = 0;
             for (unsigned char ii = 0; ii < 8; ++ii) {

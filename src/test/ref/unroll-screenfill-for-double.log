@@ -31,7 +31,7 @@ main::@return: scope:[main]  from main::@3
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -42,31 +42,31 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-number~ main::$0
-byte*~ main::$1
-bool~ main::$2
-bool~ main::$3
-const byte* main::SCREEN = (byte*)$400
-byte main::line
-byte main::line#0
-byte main::line#1
-byte main::line#2
-byte main::x
-byte main::x#0
-byte main::x#1
-byte main::x#2
-byte main::x#3
-byte main::x#4
+number main::$0
+char *main::$1
+bool main::$2
+bool main::$3
+__constant char *main::SCREEN = (char *)$400
+char main::line
+char main::line#0
+char main::line#1
+char main::line#2
+char main::x
+char main::x#0
+char main::x#1
+char main::x#2
+char main::x#3
+char main::x#4
 
 Adding number conversion cast (unumber) $28 in main::$0 = main::line#2 * $28
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::line#2 * (unumber)$28
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast $28
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $28
+Finalized unsigned number type (char) $28
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to byte in main::$0 = main::line#2 * $28
+Inferred type updated to char in main::$0 = main::line#2 * $28
 Alias main::x#2 = main::x#3 
 Successful SSA optimization Pass2AliasElimination
 Identical Phi Values main::x#2 main::x#4
@@ -92,8 +92,8 @@ Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast $b
 Simplifying constant integer cast $b
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $b
-Finalized unsigned number type (byte) $b
+Finalized unsigned number type (char) $b
+Finalized unsigned number type (char) $b
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Unrolling loop Loop head: main::@2 tails: main::@2 blocks: main::@2 
 Successful SSA optimization Pass2LoopUnroll
@@ -294,14 +294,14 @@ Successful SSA optimization Pass2ConstantIdentification
 Removing PHI-reference to removed block (main::@2_10) in block main::@2_11
 if() condition always true - replacing block destination [16] if(main::line#22==$b) goto main::@3
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant main::line#22
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable main::line#23 from unused block main::@2_11
 Eliminating variable main::$24 from unused block main::@2_11
 Eliminating variable main::$25 from unused block main::@2_11
 Eliminating variable main::line#24 from unused block main::@2_11
 Removing unused block main::@2_11
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant main::line#22
+Successful SSA optimization PassNEliminateUnusedVars
 Constant right-side identified [11] main::$23 = main::SCREEN + main::$22
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::$23 = main::SCREEN+main::$22
@@ -429,8 +429,6 @@ Successful SSA optimization Pass2ConstantIdentification
 Removing PHI-reference to removed block (main::@3_10) in block main::@1_11
 if() condition always false - eliminating [123] if(main::x#24!=$b) goto main::@1_11
 Successful SSA optimization Pass2ConstantIfs
-Eliminating unused constant main::x#24
-Successful SSA optimization PassNEliminateUnusedVars
 Eliminating variable main::x#25 from unused block main::@1_11
 Eliminating variable main::x#26 from unused block main::@3_11
 Removing unused block main::@1_11
@@ -447,6 +445,8 @@ Removing unused block main::@2_130
 Removing unused block main::@2_131
 Removing unused block main::@3_11
 Successful SSA optimization Pass2EliminateUnusedBlocks
+Eliminating unused constant main::x#24
+Successful SSA optimization PassNEliminateUnusedVars
 Inlining constant with different constant siblings main::x#0
 Inlining constant with different constant siblings main::line#0
 Inlining constant with different constant siblings main::line#1
@@ -1302,8 +1302,8 @@ main::@return: scope:[main]  from main::@2_120
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte main::line
-byte main::x
+char main::line
+char main::x
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -2549,9 +2549,9 @@ Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
 void main()
-const byte* main::SCREEN = (byte*) 1024
-byte main::line
-byte main::x
+__constant char *main::SCREEN = (char *) 1024
+char main::line
+char main::x
 
 
 

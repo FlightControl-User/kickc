@@ -8,7 +8,7 @@
 .segment Basic
 :BasicUpstart(main)
   .label cur_line = 2
-  .label cur_line_1 = 6
+  .label cur_line_1 = 4
 .segment Code
 main: {
     .const line1_xpos = 2
@@ -20,14 +20,14 @@ main: {
     .const line2_ysize = $f
     .const line2_ch = '.'
     .label sc = 2
-    .label line1_pos = 6
-    .label line2_pos = 4
+    .label line1_pos = 4
+    .label line2_pos = 6
     lda #<$400
     sta.z sc
     lda #>$400
     sta.z sc+1
   __b1:
-    // for(byte* sc = $400;sc<$400+1000;sc++)
+    // for(byte* sc = (byte*)$400;sc<$400+1000;sc++)
     lda.z sc+1
     cmp #>$400+$3e8
     bcc __b2
@@ -65,7 +65,7 @@ main: {
     // }
     rts
   line2___b2:
-    // plot(>pos, ch)
+    // plot(BYTE1(pos), ch)
     ldy.z line2_pos+1
     // *(cur_line+xpos) = ch
     lda #line2_ch
@@ -90,7 +90,7 @@ main: {
     inx
     jmp line2___b1
   line1___b2:
-    // plot(>pos, ch)
+    // plot(BYTE1(pos), ch)
     lda.z line1_pos+1
     // *(cur_line+xpos) = ch
     tay
@@ -120,7 +120,7 @@ main: {
     lda #' '
     ldy #0
     sta (sc),y
-    // for(byte* sc = $400;sc<$400+1000;sc++)
+    // for(byte* sc = (byte*)$400;sc<$400+1000;sc++)
     inc.z sc
     bne !+
     inc.z sc+1

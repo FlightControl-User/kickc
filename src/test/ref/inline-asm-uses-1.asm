@@ -13,21 +13,20 @@
 .segment Code
 main: {
     .label SCREEN = $1009
-    // fgetc(7)
+    // char x = fgetc(7)
     lda #7
     sta.z fgetc.channel
     jsr fgetc
-    // x = fgetc(7)
     // *SCREEN = x
     sta SCREEN
     // }
     rts
 }
-// fgetc(byte zp(2) channel)
+// __register(A) char fgetc(__zp(3) volatile char channel)
 fgetc: {
-    .label channel = 2
-    .label ret = 3
-    // ret
+    .label channel = 3
+    .label ret = 2
+    // char ret
     lda #0
     sta.z ret
     // asm

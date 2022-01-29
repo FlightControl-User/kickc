@@ -4,12 +4,21 @@ package dk.camelot64.kickc.model.types;
 public class SymbolTypeProgram implements SymbolType {
 
    public SymbolTypeProgram() {
-
    }
 
    @Override
-   public String getTypeName() {
-      return "PROGRAM";
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return this;
+   }
+
+   @Override
+   public boolean isVolatile() {
+      return false;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return false;
    }
 
    @Override
@@ -29,7 +38,11 @@ public class SymbolTypeProgram implements SymbolType {
 
    @Override
    public String toString() {
-      return getTypeName();
+      return "program";
    }
 
+   @Override
+   public String getConstantFriendlyName() {
+      return "PROGRAM";
+   }
 }

@@ -1,6 +1,6 @@
 void main()
-byte main::a
-const byte main::a#1 a = $c
-byte main::b
-const byte* main::screen = (byte*) 1024
+char main::a
+__constant char main::a#1 = $c // a
+char main::b
+__constant char *main::screen = (char *) 1024
 

@@ -8,32 +8,33 @@
 .segment Basic
 :BasicUpstart(__start)
   .const LIGHT_BLUE = $e
-  // Color Ram
+  .const STACK_BASE = $103
+  /// Color Ram
   .label COLORRAM = $d800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
   // The number of bytes on the screen
   // The current cursor x-position
-  .label conio_cursor_x = 8
+  .label conio_cursor_x = $d
   // The current cursor y-position
-  .label conio_cursor_y = 9
+  .label conio_cursor_y = 8
   // The current text cursor line start
-  .label conio_line_text = $a
+  .label conio_line_text = 9
   // The current color cursor line start
-  .label conio_line_color = $c
+  .label conio_line_color = $b
 .segment Code
 __start: {
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
+    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
     lda #<COLORRAM
     sta.z conio_line_color
     lda #>COLORRAM
@@ -46,10 +47,10 @@ __start: {
 world: {
     // printf("world!")
     lda #<s
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // }
     rts
   .segment Data
@@ -60,10 +61,10 @@ world: {
 hello: {
     // printf("hello ")
     lda #<s
-    sta.z cputs.s
+    sta.z printf_str.s
     lda #>s
-    sta.z cputs.s+1
-    jsr cputs
+    sta.z printf_str.s+1
+    jsr printf_str
     // }
     rts
   .segment Data
@@ -75,8 +76,8 @@ hello: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // line = *BASIC_CURSOR_LINE
-    ldx BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
+    ldx.z BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
     cpx #$19
     bcc __b1
@@ -87,133 +88,13 @@ conio_c64_init: {
     // }
     rts
 }
-main: {
-    // f1(&hello)
-    lda #<hello
-    sta.z f1.fn
-    lda #>hello
-    sta.z f1.fn+1
-    jsr f1
-    // f1(&world)
-    lda #<world
-    sta.z f1.fn
-    lda #>world
-    sta.z f1.fn+1
-    jsr f1
-    // }
-    rts
-}
-// Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(2) s)
-cputs: {
-    .label s = 2
-  __b1:
-    // while(c=*s++)
-    ldy #0
-    lda (s),y
-    inc.z s
-    bne !+
-    inc.z s+1
-  !:
-    cmp #0
-    bne __b2
-    // }
-    rts
-  __b2:
-    // cputc(c)
-    jsr cputc
-    jmp __b1
-}
-// Set the cursor to the specified position
-// gotoxy(byte register(X) y)
-gotoxy: {
-    .const x = 0
-    .label __5 = $12
-    .label __6 = $e
-    .label __7 = $e
-    .label line_offset = $e
-    .label __8 = $10
-    .label __9 = $e
-    // if(y>CONIO_HEIGHT)
-    cpx #$19+1
-    bcc __b2
-    ldx #0
-  __b2:
-    // conio_cursor_x = x
-    lda #x
-    sta.z conio_cursor_x
-    // conio_cursor_y = y
-    stx.z conio_cursor_y
-    // (unsigned int)y*CONIO_WIDTH
-    txa
-    sta.z __7
-    lda #0
-    sta.z __7+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
-    lda.z __7
-    asl
-    sta.z __8
-    lda.z __7+1
-    rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
-    lda.z __9
-    clc
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
-    asl.z line_offset
-    rol.z line_offset+1
-    asl.z line_offset
-    rol.z line_offset+1
-    asl.z line_offset
-    rol.z line_offset+1
-    // CONIO_SCREEN_TEXT + line_offset
-    clc
-    lda.z line_offset
-    adc #<DEFAULT_SCREEN
-    sta.z __5
-    lda.z line_offset+1
-    adc #>DEFAULT_SCREEN
-    sta.z __5+1
-    // conio_line_text = CONIO_SCREEN_TEXT + line_offset
-    lda.z __5
-    sta.z conio_line_text
-    lda.z __5+1
-    sta.z conio_line_text+1
-    // CONIO_SCREEN_COLORS + line_offset
-    clc
-    lda.z __6
-    adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
-    adc #>COLORRAM
-    sta.z __6+1
-    // conio_line_color = CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
-    sta.z conio_line_color
-    lda.z __6+1
-    sta.z conio_line_color+1
-    // }
-    rts
-}
-// f1(void()* zp(4) fn)
-f1: {
-    .label fn = 4
-    // (*fn)()
-    jsr bi_fn
-    // }
-    rts
-  bi_fn:
-    jmp (fn)
-}
 // Output one character at the current cursor position
 // Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte register(A) c)
+// void cputc(__register(A) char c)
 cputc: {
+    .const OFFSET_STACK_C = 0
+    tsx
+    lda STACK_BASE+OFFSET_STACK_C,x
     // if(c=='\n')
     cmp #'\n'
     beq __b1
@@ -236,6 +117,120 @@ cputc: {
   __b1:
     // cputln()
     jsr cputln
+    rts
+}
+main: {
+    // f1(&hello)
+    lda #<hello
+    sta.z f1.fn
+    lda #>hello
+    sta.z f1.fn+1
+    jsr f1
+    // f1(&world)
+    lda #<world
+    sta.z f1.fn
+    lda #>world
+    sta.z f1.fn+1
+    jsr f1
+    // }
+    rts
+}
+/// Print a NUL-terminated string
+// void printf_str(void (*putc)(char), __zp($10) const char *s)
+printf_str: {
+    .label s = $10
+  __b1:
+    // while(c=*s++)
+    ldy #0
+    lda (s),y
+    inc.z s
+    bne !+
+    inc.z s+1
+  !:
+    cmp #0
+    bne __b2
+    // }
+    rts
+  __b2:
+    // putc(c)
+    pha
+    jsr cputc
+    pla
+    jmp __b1
+}
+// Set the cursor to the specified position
+// void gotoxy(char x, __register(X) char y)
+gotoxy: {
+    .const x = 0
+    .label __5 = $14
+    .label __6 = $e
+    .label __7 = $e
+    .label line_offset = $e
+    .label __8 = $12
+    .label __9 = $e
+    // if(y>CONIO_HEIGHT)
+    cpx #$19+1
+    bcc __b2
+    ldx #0
+  __b2:
+    // conio_cursor_x = x
+    lda #x
+    sta.z conio_cursor_x
+    // conio_cursor_y = y
+    stx.z conio_cursor_y
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
+    txa
+    sta.z __7
+    lda #0
+    sta.z __7+1
+    lda.z __7
+    asl
+    sta.z __8
+    lda.z __7+1
+    rol
+    sta.z __8+1
+    asl.z __8
+    rol.z __8+1
+    clc
+    lda.z __9
+    adc.z __8
+    sta.z __9
+    lda.z __9+1
+    adc.z __8+1
+    sta.z __9+1
+    asl.z line_offset
+    rol.z line_offset+1
+    asl.z line_offset
+    rol.z line_offset+1
+    asl.z line_offset
+    rol.z line_offset+1
+    // CONIO_SCREEN_TEXT + line_offset
+    lda.z line_offset
+    clc
+    adc #<DEFAULT_SCREEN
+    sta.z __5
+    lda.z line_offset+1
+    adc #>DEFAULT_SCREEN
+    sta.z __5+1
+    // conio_line_text = CONIO_SCREEN_TEXT + line_offset
+    lda.z __5
+    sta.z conio_line_text
+    lda.z __5+1
+    sta.z conio_line_text+1
+    // CONIO_SCREEN_COLORS + line_offset
+    lda.z __6
+    clc
+    adc #<COLORRAM
+    sta.z __6
+    lda.z __6+1
+    adc #>COLORRAM
+    sta.z __6+1
+    // conio_line_color = CONIO_SCREEN_COLORS + line_offset
+    lda.z __6
+    sta.z conio_line_color
+    lda.z __6+1
+    sta.z conio_line_color+1
+    // }
     rts
 }
 // Print a newline
@@ -265,6 +260,16 @@ cputln: {
     jsr cscroll
     // }
     rts
+}
+// void f1(__zp($16) void (*fn)())
+f1: {
+    .label fn = $16
+    // (*fn)()
+    jsr icall2
+    // }
+    rts
+  icall2:
+    jmp (fn)
 }
 // Scroll the entire screen if the cursor is beyond the last line
 cscroll: {
@@ -330,16 +335,16 @@ cscroll: {
 }
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp($16) destination, void* zp(6) source)
+// void * memcpy(__zp(4) void *destination, __zp(2) void *source, unsigned int num)
 memcpy: {
-    .label src_end = $14
-    .label dst = $16
-    .label src = 6
-    .label source = 6
-    .label destination = $16
-    // src_end = (char*)source+num
-    clc
+    .label src_end = 6
+    .label dst = 4
+    .label src = 2
+    .label source = 2
+    .label destination = 4
+    // char* src_end = (char*)source+num
     lda.z source
+    clc
     adc #<$19*$28-$28
     sta.z src_end
     lda.z source+1
@@ -372,12 +377,12 @@ memcpy: {
     jmp __b1
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp(6) str, byte register(X) c)
+// void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
-    .label end = $16
-    .label dst = 6
-    .label str = 6
-    // end = (char*)str + num
+    .label end = 4
+    .label dst = 2
+    .label str = 2
+    // char* end = (char*)str + num
     lda #$28
     clc
     adc.z str

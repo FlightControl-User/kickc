@@ -9,21 +9,21 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
 .segment Code
 main: {
-    .label __1 = 3
-    .label __3 = 4
+    .label __1 = 5
+    .label __3 = 3
     .label i = 2
     // fibs[0] = 0
-    lda #0
-    sta fibs+1
+    lda #<0
     sta fibs
+    sta fibs+1
     // fibs[1] = 1
-    sta fibs+1*SIZEOF_WORD+1
     lda #<1
-    sta fibs+1*SIZEOF_WORD
-    lda #0
+    sta fibs+1*SIZEOF_UNSIGNED_INT
+    lda #>1
+    sta fibs+1*SIZEOF_UNSIGNED_INT+1
     sta.z i
   __b1:
     // for(char i=0;i<NUM_FIBS-2;i++)

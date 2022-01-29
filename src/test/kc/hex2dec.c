@@ -1,8 +1,8 @@
 // Testing hex to decimal conversion
 
-unsigned char * const control = 0xd011;
-unsigned char * const raster = 0xd012;
-unsigned char * const BORDER_COLOR = 0xd020;
+unsigned char * const control = (char*)0xd011;
+unsigned char * const raster = (char*)0xd012;
+unsigned char * const BORDER_COLOR = (char*)0xd020;
 
 void main() {
     asm { sei }
@@ -11,7 +11,7 @@ void main() {
         do {
             unsigned char rst = (*control&0x80)|(*raster>>1);
         } while (rst!=0x30);
-        unsigned char *screen = 0x0400;
+        unsigned char *screen = (char*)0x0400;
         *BORDER_COLOR = 1;
         unsigned char time_start = *raster;
         utoa16w(00000, screen); (*BORDER_COLOR)++; screen += 40;
@@ -31,7 +31,7 @@ void main() {
 }
 
 void cls() {
-    unsigned char *screen = 0x0400;
+    unsigned char *screen = (char*)0x0400;
     for( unsigned char *sc: screen..screen+999) *sc=' ';
 }
 
@@ -68,10 +68,10 @@ void utoa10w(unsigned int value, unsigned char* dst) {
 // Hexadecimal utoa() for an unsigned int (16bits)
 void utoa16w(unsigned int value, unsigned char* dst) {
     unsigned char started = 0;
-    started = utoa16n((>value)>>4, &dst, started);
-    started = utoa16n((>value)&0x0f, &dst, started);
-    started = utoa16n((<value)>>4, &dst, started);
-    utoa16n((<value)&0x0f, &dst, 1);
+    started = utoa16n(BYTE1(value)>>4, &dst, started);
+    started = utoa16n(BYTE1(value)&0x0f, &dst, started);
+    started = utoa16n(BYTE0(value)>>4, &dst, started);
+    utoa16n(BYTE0(value)&0x0f, &dst, 1);
     *dst = 0;
 }
 

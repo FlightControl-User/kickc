@@ -1,6 +1,6 @@
 Eliminating unused variable with no statement main::$0
 Unwinding list assignment { main::$0_x, main::$0_y } = { point::return_x, point::return_y }
-Unwinding list assignment { point::return_x#0, point::return_y#0 } = { point::return_x#2, point::return_y#2 }
+Unwinding list assignment { point::return_x#0, point::return_y#0 } = { point::return_x#3, point::return_y#3 }
 
 CONTROL FLOW GRAPH SSA
 
@@ -8,15 +8,15 @@ void main()
 main: scope:[main]  from __start
   main::q_x#0 = 0
   main::q_y#0 = 0
-  call point 
-  point::return_x#0 = point::return_x#2
-  point::return_y#0 = point::return_y#2
+  call point
+  point::return_x#0 = point::return_x#3
+  point::return_y#0 = point::return_y#3
   to:main::@1
 main::@1: scope:[main]  from main
-  point::return_y#3 = phi( main/point::return_y#0 )
-  point::return_x#3 = phi( main/point::return_x#0 )
-  main::$0_x = point::return_x#3
-  main::$0_y = point::return_y#3
+  point::return_y#2 = phi( main/point::return_y#0 )
+  point::return_x#2 = phi( main/point::return_x#0 )
+  main::$0_x = point::return_x#2
+  main::$0_y = point::return_y#2
   main::q_x#1 = main::$0_x
   main::q_y#1 = main::$0_y
   main::SCREEN[0] = main::q_x#1
@@ -33,17 +33,15 @@ point: scope:[point]  from main
   point::return#0 = struct-unwound {point::return_x#1, point::return_y#1}
   to:point::@return
 point::@return: scope:[point]  from point
-  point::return_y#4 = phi( point/point::return_y#1 )
-  point::return_x#4 = phi( point/point::return_x#1 )
-  point::return_x#2 = point::return_x#4
-  point::return_y#2 = point::return_y#4
-  point::return#1 = struct-unwound {point::return_x#2, point::return_y#2}
+  point::return_y#3 = phi( point/point::return_y#1 )
+  point::return_x#3 = phi( point/point::return_x#1 )
+  point::return#1 = struct-unwound {}
   return 
   to:@return
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -54,50 +52,48 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-byte~ main::$0_x
-byte~ main::$0_y
-const nomodify byte* main::SCREEN = (byte*)$400
-byte main::q_x
-byte main::q_x#0
-byte main::q_x#1
-byte main::q_y
-byte main::q_y#0
-byte main::q_y#1
+char main::$0_x
+char main::$0_y
+__constant char * const main::SCREEN = (char *)$400
+char main::q_x
+char main::q_x#0
+char main::q_x#1
+char main::q_y
+char main::q_y#0
+char main::q_y#1
 struct Point point()
-const byte point::p_x = 2
-const byte point::p_y = 3
+__constant char point::p_x = 2
+__constant char point::p_y = 3
 struct Point point::return
 struct Point point::return#0
 struct Point point::return#1
-byte point::return_x
-byte point::return_x#0
-byte point::return_x#1
-byte point::return_x#2
-byte point::return_x#3
-byte point::return_x#4
-byte point::return_y
-byte point::return_y#0
-byte point::return_y#1
-byte point::return_y#2
-byte point::return_y#3
-byte point::return_y#4
+char point::return_x
+char point::return_x#0
+char point::return_x#1
+char point::return_x#2
+char point::return_x#3
+char point::return_y
+char point::return_y#0
+char point::return_y#1
+char point::return_y#2
+char point::return_y#3
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::q_x#1
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::q_y#1
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Alias point::return_x#0 = point::return_x#3 
-Alias point::return_y#0 = point::return_y#3 
+Alias point::return_x#0 = point::return_x#2 
+Alias point::return_y#0 = point::return_y#2 
 Alias main::q_x#1 = main::$0_x 
 Alias main::q_y#1 = main::$0_y 
-Alias point::return_x#1 = point::return_x#4 point::return_x#2 
-Alias point::return_y#1 = point::return_y#4 point::return_y#2 
+Alias point::return_x#1 = point::return_x#3 
+Alias point::return_y#1 = point::return_y#3 
 Successful SSA optimization Pass2AliasElimination
 Constant main::q_x#0 = 0
 Constant main::q_y#0 = 0
@@ -113,7 +109,7 @@ Successful SSA optimization Pass2ConstantIdentification
 Simplifying expression containing zero main::SCREEN in [7] main::SCREEN[0] = main::q_x#1
 Successful SSA optimization PassNSimplifyExpressionWithZero
 Eliminating unused variable point::return#0 and assignment [4] point::return#0 = struct-unwound {point::return_x#1, point::return_y#1}
-Eliminating unused variable point::return#1 and assignment [5] point::return#1 = struct-unwound {point::return_x#1, point::return_y#1}
+Eliminating unused variable point::return#1 and assignment [5] point::return#1 = struct-unwound {}
 Eliminating unused constant main::q_x#0
 Eliminating unused constant main::q_y#0
 Successful SSA optimization PassNEliminateUnusedVars
@@ -146,7 +142,7 @@ FINAL CONTROL FLOW GRAPH
 void main()
 main: scope:[main]  from
   [0] phi()
-  [1] call point 
+  [1] call point
   to:main::@1
 main::@1: scope:[main]  from main
   [2] *main::SCREEN = point::p_x
@@ -167,12 +163,12 @@ point::@return: scope:[point]  from point
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte main::q_x
-byte main::q_y
+char main::q_x
+char main::q_y
 struct Point point()
 struct Point point::return
-byte point::return_x
-byte point::return_y
+char point::return_x
+char point::return_y
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -208,7 +204,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    // [1] call point 
+    // [1] call point
     // [5] phi from main to point [phi:main->point]
   point_from_main:
     jsr point
@@ -252,15 +248,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 void main()
-const nomodify byte* main::SCREEN = (byte*) 1024
-byte main::q_x
-byte main::q_y
+__constant char * const main::SCREEN = (char *) 1024
+char main::q_x
+char main::q_y
 struct Point point()
-const byte point::p_x = 2
-const byte point::p_y = 3
+__constant char point::p_x = 2
+__constant char point::p_y = 3
 struct Point point::return
-byte point::return_x
-byte point::return_y
+char point::return_x
+char point::return_y
 
 
 
@@ -284,7 +280,7 @@ Score: 30
 main: {
     .label SCREEN = $400
     // point()
-    // [1] call point 
+    // [1] call point
     // [5] phi from main to point [phi:main->point]
     jsr point
     // main::@1

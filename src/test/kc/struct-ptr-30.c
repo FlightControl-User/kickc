@@ -13,12 +13,12 @@ void main() {
     }
 }
 
-char* const SCREEN = 0x0400;
+char* const SCREEN = (char*)0x0400;
 char idx = 0;
 
 void print(struct Point p) {
     SCREEN[idx++] = p.x;
-    SCREEN[idx++] = <p.y;
-    SCREEN[idx++] = >p.y;
+    SCREEN[idx++] = BYTE0(p.y);
+    SCREEN[idx++] = BYTE1(p.y);
     SCREEN[idx++] = ' ';
 }

@@ -77,15 +77,21 @@ public class Pass2NopCastInlining extends Pass2SsaOptimization {
                               delete.add((SymbolRef) castValue.getValue());
                               // Change the type of the assignment variable
                               Variable castVar = getScope().getVariable((VariableRef) castValue.getValue());
-                              assignmentVar.setType(castVar.getType());
+                              // Copy type qualifiers from the variable being assigned
+                              SymbolType qualifiedType = castVar.getType().getQualified(assignmentVar.getType().isVolatile(), assignmentVar.getType().isNomodify());
+                              assignmentVar.setType(qualifiedType);
                               // Remove the assignment
                               stmtIt.remove();
                            }
                         }
                      } else if(mode == null || mode == Mode.EXPR) {
                         boolean modifyExpr = false;
-                        if(castValue.getValue() instanceof VariableRef) {
-                           VariableRef castVarRef = (VariableRef) castValue.getValue();
+                        RValue castVal = castValue.getValue();
+                        while(castVal instanceof CastValue) {
+                           castVal = ((CastValue) castVal).getValue();
+                        }
+                        if(castVal instanceof VariableRef) {
+                           VariableRef castVarRef = (VariableRef) castVal;
                            VariableRef lValueRef = (VariableRef) assignment.getlValue();
                            if(castVarRef.getScopeNames().equals(lValueRef.getScopeNames())) {
                               // Same scope - optimize away

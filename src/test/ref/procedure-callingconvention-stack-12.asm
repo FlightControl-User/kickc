@@ -13,19 +13,18 @@
   .label idx = 4
 .segment Code
 __start: {
-    // idx = 0
+    // char idx = 0
     lda #0
     sta.z idx
     jsr main
     rts
 }
-// print(byte* zp(2) str, byte zp(5) spacing)
+// void print(__zp(2) char *str, __zp(5) char spacing)
 print: {
     .const OFFSET_STACK_STR = 1
     .const OFFSET_STACK_SPACING = 0
     .label str = 2
     .label spacing = 5
-    // }
     tsx
     lda STACK_BASE+OFFSET_STACK_STR,x
     sta.z str

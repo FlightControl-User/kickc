@@ -1,0 +1,23 @@
+void main()
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+__constant char * const main::SCREEN = (char *) 1024
+char sum(char q , char w)
+char sum::$0 // reg byte a 22.0
+char sum::q
+char sum::q#2 // reg byte x 11.0
+char sum::return
+char sum::return#0 // reg byte a 3.75
+char sum::return#2 // reg byte a 4.0
+char sum::return#3 // reg byte a 4.0
+char sum::w
+char sum::w#2 // reg byte a 11.0
+
+reg byte x [ sum::q#2 ]
+reg byte a [ sum::w#2 ]
+reg byte a [ sum::return#2 ]
+reg byte a [ main::$0 ]
+reg byte a [ sum::return#3 ]
+reg byte a [ main::$1 ]
+reg byte a [ sum::$0 ]
+reg byte a [ sum::return#0 ]

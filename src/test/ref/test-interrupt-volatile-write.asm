@@ -13,7 +13,7 @@
   .label col = 2
 .segment Code
 __start: {
-    // col = 0
+    // volatile byte col = 0
     lda #0
     sta.z col
     jsr main
@@ -27,7 +27,6 @@ irq: {
     sta BG_COLOR
     // if(col!=0)
     lda.z col
-    cmp #0
     bne __b1
     // col += 2
     clc

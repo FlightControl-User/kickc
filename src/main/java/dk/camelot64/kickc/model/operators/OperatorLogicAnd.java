@@ -1,6 +1,5 @@
 package dk.camelot64.kickc.model.operators;
 
-import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.values.ConstantBool;
 import dk.camelot64.kickc.model.values.ConstantLiteral;
@@ -14,10 +13,7 @@ public class OperatorLogicAnd extends OperatorBinary {
 
    @Override
    public ConstantLiteral calculateLiteral(ConstantLiteral left, ConstantLiteral right) {
-      if(left instanceof ConstantBool && right instanceof ConstantBool) {
-         return new ConstantBool(((ConstantBool) left).getBool() && ((ConstantBool) right).getBool());
-      }
-      throw new CompileError("Calculation not implemented " + left + " " + getOperator() + " " + right);
+      return new ConstantBool(getBool(left) && getBool(right));
    }
 
    @Override

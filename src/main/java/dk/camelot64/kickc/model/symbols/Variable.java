@@ -1,9 +1,7 @@
 package dk.camelot64.kickc.model.symbols;
 
-import dk.camelot64.kickc.model.Comment;
+import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
-import dk.camelot64.kickc.model.Program;
-import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.types.SymbolTypeStruct;
@@ -59,20 +57,8 @@ public class Variable implements Symbol {
    /** The type of the variable. VAR means the type is unknown, and has not been inferred yet. [ALL] */
    private SymbolType type;
 
-   /** Specifies that the variable is not allowed to be modified (const keyword) */
-   private boolean noModify;
-
    /** Specifies that the variable is a local permanent variable (local variable static keyword) */
    private boolean permanent;
-
-   /** Specifies that the variable must always live in memory to be available for any multi-threaded accees (eg. in interrupts). (volatile keyword) [Only Variables] */
-   private boolean isVolatile;
-
-   /** Specifies that the variable points to a volatile. (volatile* keyword) */
-   private boolean isToVolatile;
-
-   /** Specifies that the variable points to a a nomodify. (const* keyword) */
-   private boolean isToNoModify;
 
    /** Specifies that the variable must always be added to the output ASM even if it is never used anywhere. (export keyword) */
    private boolean export;
@@ -103,9 +89,6 @@ public class Variable implements Symbol {
    /** Comments preceding the procedure in the source code. [ALL] */
    private List<Comment> comments;
 
-   /** Non-null if the variable is an array. [Only constants that are arrays] */
-   private ArraySpec arraySpec;
-
    /** The initial compiletime-value of the variable. Null if no initial value present. [Constants, Arrays, global/local-static loadstore-variables ] */
    private ConstantValue initValue;
 
@@ -116,7 +99,10 @@ public class Variable implements Symbol {
    private Registers.Register allocation;
 
    /** If the variable is only declared and not defined (using the "extern" keyword). */
-   private boolean isDeclarationOnly;
+   private boolean declarationOnly;
+
+   /** If the variable is a struct that is/should be unwound to variables for each member. */
+   private boolean structUnwind;
 
    /**
     * Create a variable (or constant)
@@ -127,62 +113,20 @@ public class Variable implements Symbol {
     * @param scope The scope
     * @param memoryArea The memory area (zeropage/main memory)
     * @param dataSegment The data segment (in main memory)
-    * @param arraySpec The array specification of the variable (if it is an array)
     * @param initValue The constant value of the variable (if it is constant)
     */
-   public Variable(String name, Kind kind, SymbolType type, Scope scope, MemoryArea memoryArea, String dataSegment, ArraySpec arraySpec, ConstantValue initValue) {
+   public Variable(String name, Kind kind, SymbolType type, Scope scope, MemoryArea memoryArea, String dataSegment, ConstantValue initValue) {
       this.name = name;
       this.kind = kind;
       if(Kind.PHI_MASTER.equals(kind))
          this.nextPhiVersionNumber = 0;
       this.type = type;
       this.scope = scope;
-      this.arraySpec = arraySpec;
       this.dataSegment = dataSegment;
       this.memoryArea = memoryArea;
       this.initValue = initValue;
       this.comments = new ArrayList<>();
       setFullName();
-   }
-
-   /**
-    * Create an intermediate variable. The type will initially be set to {@link SymbolType#VAR}.
-    *
-    * @param name The name
-    * @param scope The scope
-    * @param dataSegment The data segment (in main memory)
-    * @return The new intermediate variable
-    */
-   public static Variable createIntermediate(String name, Scope scope, String dataSegment) {
-      return new Variable(name, Kind.INTERMEDIATE, SymbolType.VAR, scope, MemoryArea.ZEROPAGE_MEMORY, dataSegment, null, null);
-   }
-
-   /**
-    * Create a load/store variable
-    *
-    * @param name The name
-    * @param type The type
-    * @param scope The scope
-    * @param memoryArea The memory area (zeropage/main memory)
-    * @param dataSegment The data segment (in main memory)
-    * @return The new PHI-master variable
-    */
-   public static Variable createLoadStore(String name, SymbolType type, Scope scope, Variable.MemoryArea memoryArea, String dataSegment) {
-      return new Variable(name, Kind.LOAD_STORE, type, scope, memoryArea, dataSegment, null, null);
-   }
-
-   /**
-    * Create a PHI master variable
-    *
-    * @param name The name
-    * @param type The type
-    * @param scope The scope
-    * @param memoryArea The memory area (zeropage/main memory)
-    * @param dataSegment The data segment (in main memory)
-    * @return The new PHI-master variable
-    */
-   public static Variable createPhiMaster(String name, SymbolType type, Scope scope, Variable.MemoryArea memoryArea, String dataSegment) {
-      return new Variable(name, Kind.PHI_MASTER, type, scope, memoryArea, dataSegment, null, null);
    }
 
    /**
@@ -194,18 +138,15 @@ public class Variable implements Symbol {
    public static Variable createPhiVersion(Variable phiMaster, int versionNum) {
       if(!phiMaster.isKindPhiMaster())
          throw new InternalError("Cannot version non-PHI variable " + phiMaster.toString());
-      Variable version = new Variable(phiMaster.getName() + "#" + versionNum, Kind.PHI_VERSION, phiMaster.getType(), phiMaster.getScope(), phiMaster.getMemoryArea(), phiMaster.getDataSegment(), phiMaster.getArraySpec(), null);
+      Variable version = new Variable(phiMaster.getName() + "#" + versionNum, Kind.PHI_VERSION, phiMaster.getType(), phiMaster.getScope(), phiMaster.getMemoryArea(), phiMaster.getDataSegment(), null);
       version.setMemoryAlignment(phiMaster.getMemoryAlignment());
       version.setMemoryAddress(phiMaster.getMemoryAddress());
       version.setOptimize(phiMaster.isOptimize());
-      version.setNoModify(phiMaster.isNoModify());
       version.setRegister(phiMaster.getRegister());
-      version.setVolatile(phiMaster.isVolatile());
-      version.setToNoModify(phiMaster.isToNoModify());
-      version.setToVolatile(phiMaster.isToVolatile());
       version.setPermanent(phiMaster.isPermanent());
       version.setExport(phiMaster.isExport());
       version.setComments(phiMaster.getComments());
+      version.setStructUnwind(phiMaster.isStructUnwind());
       return version;
    }
 
@@ -226,12 +167,11 @@ public class Variable implements Symbol {
     * @param name The name
     * @param type The type
     * @param scope The scope
-    * @param arraySpec The array specification (if an array)
     * @param constantValue The constant value
     * @param dataSegment The data segment (in main memory)
     */
-   public static Variable createConstant(String name, SymbolType type, Scope scope, ArraySpec arraySpec, ConstantValue constantValue, String dataSegment) {
-      return new Variable(name, Kind.CONSTANT, type, scope, MemoryArea.MAIN_MEMORY, dataSegment, arraySpec, constantValue);
+   public static Variable createConstant(String name, SymbolType type, Scope scope, ConstantValue constantValue, String dataSegment) {
+      return new Variable(name, Kind.CONSTANT, type, scope, MemoryArea.MAIN_MEMORY, dataSegment, constantValue);
    }
 
    /**
@@ -241,18 +181,15 @@ public class Variable implements Symbol {
     * @param constantValue The constant value
     */
    public static Variable createConstant(Variable variable, ConstantValue constantValue) {
-      Variable constVar = new Variable(variable.getName(), Kind.CONSTANT, variable.getType(), variable.getScope(), MemoryArea.MAIN_MEMORY, variable.getDataSegment(), variable.getArraySpec(), constantValue);
+      Variable constVar = new Variable(variable.getName(), Kind.CONSTANT, variable.getType(), variable.getScope(), MemoryArea.MAIN_MEMORY, variable.getDataSegment(), constantValue);
       constVar.setMemoryAlignment(variable.getMemoryAlignment());
       constVar.setMemoryAddress(variable.getMemoryAddress());
       constVar.setOptimize(variable.isOptimize());
-      constVar.setNoModify(variable.isNoModify());
       constVar.setRegister(variable.getRegister());
-      constVar.setVolatile(variable.isVolatile());
-      constVar.setToNoModify(variable.isToNoModify());
-      constVar.setToVolatile(variable.isToVolatile());
       constVar.setPermanent(variable.isPermanent());
       constVar.setExport(variable.isExport());
       constVar.setComments(variable.getComments());
+      constVar.setStructUnwind(variable.isStructUnwind());
       return constVar;
    }
 
@@ -264,18 +201,15 @@ public class Variable implements Symbol {
     * @param original The original variable
     */
    public static Variable createCopy(String name, Scope scope, Variable original) {
-      Variable copy = new Variable(name, original.getKind(), original.getType(), scope, original.getMemoryArea(), original.getDataSegment(), original.getArraySpec(), original.getInitValue());
+      Variable copy = new Variable(name, original.getKind(), original.getType(), scope, original.getMemoryArea(), original.getDataSegment(), original.getInitValue());
       copy.setMemoryAlignment(original.getMemoryAlignment());
       copy.setMemoryAddress(original.getMemoryAddress());
       copy.setOptimize(original.isOptimize());
-      copy.setNoModify(original.isNoModify());
       copy.setPermanent(original.isPermanent());
-      copy.setVolatile(original.isVolatile());
-      copy.setToNoModify(original.isToNoModify());
-      copy.setToVolatile(original.isToVolatile());
       copy.setExport(original.isExport());
       copy.setRegister(original.getRegister());
       copy.setComments(original.getComments());
+      copy.setStructUnwind(original.isStructUnwind());
       return copy;
    }
 
@@ -293,20 +227,21 @@ public class Variable implements Symbol {
       Variable memberVariable;
       if(isParameter && memberDefinition.isArray()) {
          // Array struct members are converted to pointers when unwound (use same kind as the struct variable)
-         memberVariable = new Variable(name, structVar.getKind(), memberDefinition.getType(), structVar.getScope(), memoryArea, structVar.getDataSegment(), null, null);
+         SymbolTypePointer arrayType = (SymbolTypePointer) memberDefinition.getType();
+         SymbolType typeQualified = new SymbolTypePointer(arrayType.getElementType()).getQualified(structVar.isVolatile(), structVar.isNoModify());
+         memberVariable = new Variable(name, structVar.getKind(), typeQualified, structVar.getScope(), memoryArea, structVar.getDataSegment(), null);
       } else if(memberDefinition.isKindConstant()) {
          // Constant members are unwound as constants
-         memberVariable = new Variable(name, Kind.CONSTANT, memberDefinition.getType(), structVar.getScope(), memoryArea, structVar.getDataSegment(), memberDefinition.getArraySpec(), memberDefinition.getInitValue());
+         SymbolType typeQualified = memberDefinition.getType().getQualified(structVar.isVolatile(), structVar.isNoModify());
+         memberVariable = new Variable(name, Kind.CONSTANT, typeQualified, structVar.getScope(), memoryArea, structVar.getDataSegment(), memberDefinition.getInitValue());
       } else {
          // For others the kind is preserved from the member definition
-         memberVariable = new Variable(name, structVar.getKind(), memberDefinition.getType(), structVar.getScope(), memoryArea, structVar.getDataSegment(), memberDefinition.getArraySpec(), memberDefinition.getInitValue());
+         SymbolType typeQualified = memberDefinition.getType().getQualified(structVar.isVolatile(), structVar.isNoModify());
+         memberVariable = new Variable(name, structVar.getKind(),typeQualified, structVar.getScope(), memoryArea, structVar.getDataSegment(), memberDefinition.getInitValue());
       }
-      memberVariable.setVolatile(structVar.isVolatile());
-      memberVariable.setNoModify(structVar.isNoModify());
-      memberVariable.setToNoModify(structVar.isToNoModify());
-      memberVariable.setToVolatile(structVar.isToVolatile());
       memberVariable.setExport(structVar.isExport());
       memberVariable.setPermanent(structVar.isPermanent());
+      memberVariable.setStructUnwind(memberDefinition.isStructUnwind());
       return memberVariable;
    }
 
@@ -323,7 +258,7 @@ public class Variable implements Symbol {
       return getScope().getLocalVariable(versionOfName);
    }
 
-   private Kind getKind() {
+   public Kind getKind() {
       return kind;
    }
 
@@ -390,7 +325,7 @@ public class Variable implements Symbol {
     * @return True if the variable is an array.
     */
    public boolean isArray() {
-      return arraySpec != null;
+      return (getType() instanceof SymbolTypePointer) && (((SymbolTypePointer) getType()).getArraySpec() != null);
    }
 
    /**
@@ -399,18 +334,17 @@ public class Variable implements Symbol {
     * @return The size of the array if declared. Null if not an array or an array without a declared size.
     */
    public ConstantValue getArraySize() {
-      if(arraySpec != null)
-         return arraySpec.getArraySize();
+      if(isArray())
+         return ((SymbolTypePointer) getType()).getArraySpec().getArraySize();
       else
          return null;
    }
 
    public ArraySpec getArraySpec() {
-      return arraySpec;
-   }
-
-   public void setArraySpec(ArraySpec arraySpec) {
-      this.arraySpec = arraySpec;
+      if(isArray())
+         return ((SymbolTypePointer) getType()).getArraySpec();
+      else
+         return null;
    }
 
    public boolean isStruct() {
@@ -495,35 +429,19 @@ public class Variable implements Symbol {
    }
 
    public boolean isNoModify() {
-      return noModify;
-   }
-
-   public void setNoModify(boolean noModify) {
-      this.noModify = noModify;
+      return type.isNomodify();
    }
 
    public boolean isVolatile() {
-      return isVolatile;
-   }
-
-   public void setVolatile(boolean aVolatile) {
-      this.isVolatile = aVolatile;
+      return type.isVolatile();
    }
 
    public boolean isToNoModify() {
-      return isToNoModify;
-   }
-
-   public void setToNoModify(boolean toNoModify) {
-      isToNoModify = toNoModify;
+      return type instanceof SymbolTypePointer && ((SymbolTypePointer) type).getElementType().isNomodify();
    }
 
    public boolean isToVolatile() {
-      return isToVolatile;
-   }
-
-   public void setToVolatile(boolean toVolatile) {
-      isToVolatile = toVolatile;
+      return type instanceof SymbolTypePointer && ((SymbolTypePointer) type).getElementType().isVolatile();
    }
 
    public boolean isPermanent() {
@@ -566,10 +484,6 @@ public class Variable implements Symbol {
       this.memoryArea = memoryArea;
    }
 
-   public boolean isMemoryAreaZp() {
-      return MemoryArea.ZEROPAGE_MEMORY.equals(getMemoryArea());
-   }
-
    public boolean isMemoryAreaMain() {
       return MemoryArea.MAIN_MEMORY.equals(getMemoryArea());
    }
@@ -590,16 +504,19 @@ public class Variable implements Symbol {
       this.memoryAddress = memoryAddress;
    }
 
+   public void setStructUnwind(boolean structUnwind) {
+      this.structUnwind = structUnwind;
+   }
+
+
+
    /**
     * Is the variable a struct that should be unwound to member variables
     *
     * @return true if an unwinding struct
     */
    public boolean isStructUnwind() {
-      if(getType() instanceof SymbolTypeStruct)
-         return isKindPhiMaster() || isKindIntermediate() || isKindPhiVersion();
-      else
-         return false;
+         return structUnwind;
    }
 
    /**
@@ -608,15 +525,18 @@ public class Variable implements Symbol {
     * @return true if an classic struct
     */
    public boolean isStructClassic() {
-      return getType() instanceof SymbolTypeStruct && isKindLoadStore();
+      if(getType() instanceof SymbolTypeStruct) {
+         return !structUnwind;
+      }
+      return false;
    }
 
    public boolean isDeclarationOnly() {
-      return isDeclarationOnly;
+      return declarationOnly;
    }
 
    public void setDeclarationOnly(boolean declarationOnly) {
-      isDeclarationOnly = declarationOnly;
+      this.declarationOnly = declarationOnly;
    }
 
    public List<Comment> getComments() {
@@ -637,23 +557,10 @@ public class Variable implements Symbol {
       return toString();
    }
 
-   /**
-    * Get a string describing the type of the variable
-    *
-    * @return The type as a string
-    */
-   public String typeString() {
-      final StringBuilder print = new StringBuilder();
-      print
-            .append(isKindConstant() ? "const " : "")
-            .append(isNoModify() ? "nomodify " : "")
-            .append(isVolatile() ? "volatile " : "")
-            .append(isToNoModify() ? "to_nomodify " : "")
-            .append(isToVolatile() ? "to_volatile " : "")
-            .append(getType().getTypeName())
-            .append(isKindIntermediate() ? "~" : "")
-            ;
-      return print.toString();
+   public String toCDecl() {
+      StringBuilder cdecl = new StringBuilder();
+      cdecl.append(getType().toCDecl(getLocalName()));
+      return cdecl.toString();
    }
 
    @Override

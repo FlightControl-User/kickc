@@ -33,21 +33,21 @@
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
   .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
   .label print_screen = $400
-  .label print_char_cursor = $a
-  .label print_line_cursor = $10
+  .label print_char_cursor = 2
+  .label print_line_cursor = $a
   .label print_line_cursor_1 = 4
 .segment Code
 // Initialize 2 file entries and print them
 main: {
     .const fileEntry1_idx = 1
     .const fileEntry2_idx = 2
-    .label fileEntry1___0 = 2
-    .label fileEntry2___0 = 2
-    .label entry1 = 6
-    .label entry2 = 2
+    .label fileEntry1___0 = 6
+    .label fileEntry2___0 = 6
+    .label entry1 = $10
+    .label entry2 = 6
     // keyboard_init()
     jsr keyboard_init
     // mul8u(idx, SIZEOF_ENTRY)
@@ -55,8 +55,8 @@ main: {
     jsr mul8u
     // mul8u(idx, SIZEOF_ENTRY)
     // files+mul8u(idx, SIZEOF_ENTRY)
-    clc
     lda.z fileEntry1___0
+    clc
     adc #<files
     sta.z entry1
     lda.z fileEntry1___0+1
@@ -67,8 +67,8 @@ main: {
     jsr mul8u
     // mul8u(idx, SIZEOF_ENTRY)
     // files+mul8u(idx, SIZEOF_ENTRY)
-    clc
     lda.z entry2
+    clc
     adc #<files
     sta.z entry2
     lda.z entry2+1
@@ -233,11 +233,11 @@ keyboard_init: {
     rts
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a)
+// __zp(6) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
     .label mb = 4
-    .label res = 2
-    .label return = 2
+    .label res = 6
+    .label return = 6
     lda #<SIZEOF_ENTRY
     sta.z mb
     lda #>SIZEOF_ENTRY
@@ -259,8 +259,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -278,13 +278,13 @@ mul8u: {
 }
 // Set all values in the passed struct
 // Sets the values to n, n+1, n... to help test that everything works as intended
-// initEntry(byte* zp(4) entry, byte register(X) n)
+// void initEntry(__zp(4) char *entry, __register(X) char n)
 initEntry: {
     .label __1 = 8
-    .label __3 = $10
-    .label __5 = $a
-    .label __7 = $c
-    .label __17 = $e
+    .label __3 = $a
+    .label __5 = 2
+    .label __7 = $e
+    .label __17 = $c
     .label entry = 4
     // 0x1111+n
     txa
@@ -294,7 +294,7 @@ initEntry: {
     lda #>$1111
     adc #0
     sta.z __1+1
-    // *entryBufDisk(entry) = 0x1111+n
+    // *entryBufDisk(entry) = (byte*)(0x1111+n)
     ldy #0
     lda.z __1
     sta (entry),y
@@ -309,7 +309,7 @@ initEntry: {
     lda #>$2222
     adc #0
     sta.z __3+1
-    // *entryBufEdit(entry) = 0x2222+n
+    // *entryBufEdit(entry) = (byte*)(0x2222+n)
     ldy #2
     lda.z __3
     sta (entry),y
@@ -339,7 +339,7 @@ initEntry: {
     lda #>$4444
     adc #0
     sta.z __7+1
-    // *entryTsOrder(entry) = 0x4444+n
+    // *entryTsOrder(entry) = (word*)(0x4444+n)
     ldy #6
     lda.z __7
     sta (entry),y
@@ -428,7 +428,7 @@ print_cls: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp(4) str)
+// void print_str(__zp(4) char *str)
 print_str: {
     .label str = 4
   __b1:
@@ -480,9 +480,9 @@ print_ln: {
     jmp __b1
 }
 // Print the contents of a file entry
-// printEntry(byte* zp(6) entry)
+// void printEntry(__zp($10) char *entry)
 printEntry: {
-    .label entry = 6
+    .label entry = $10
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
@@ -806,6 +806,7 @@ printEntry: {
 // The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
 // All keys exist as as KEY_XXX constants.
 // Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
+// __register(A) char keyboard_key_pressed(char key)
 keyboard_key_pressed: {
     .const colidx = KEY_SPACE&7
     .label rowidx = KEY_SPACE>>3
@@ -817,12 +818,13 @@ keyboard_key_pressed: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $a
+    .label dst = 2
     lda #<str
     sta.z dst
     lda #>str
@@ -850,7 +852,7 @@ memset: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -864,20 +866,20 @@ print_char: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(8) w)
+// void print_uint(__zp(8) unsigned int w)
 print_uint: {
     .label w = 8
-    // print_uchar(>w)
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -904,11 +906,12 @@ print_uchar: {
 // Returns the keys pressed on the row as bits according to the C64 key matrix.
 // Notice: If the C64 normal interrupt is still running it will occasionally interrupt right between the read & write
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
+// __register(A) char keyboard_matrix_read(char rowid)
 keyboard_matrix_read: {
     // CIA1->PORT_A = keyboard_matrix_row_bitmask[rowid]
     lda keyboard_matrix_row_bitmask+keyboard_key_pressed.rowidx
     sta CIA1
-    // ~CIA1->PORT_B
+    // char row_pressed_bits = ~CIA1->PORT_B
     lda CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B
     eor #$ff
     // }

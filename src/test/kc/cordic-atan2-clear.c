@@ -4,8 +4,8 @@
 #include <atan2.h>
 #include <c64.h>
 
-byte* const CHARSET = 0x2000;
-byte* const SCREEN = 0x2800;
+byte* const CHARSET = (byte*)0x2000;
+byte* const SCREEN = (byte*)0x2800;
 
 void main() {
     init_font_hex(CHARSET);
@@ -29,10 +29,10 @@ void init_angle_screen(byte* screen) {
     byte *screen_bottomline = screen+40*12;
     for(byte y: 0..12) {
         for( byte x=0,xb=39; x<=19; x++, xb--) {
-            signed word xw = (signed word)(word){ 39-x*2, 0 };
-            signed word yw = (signed word)(word){ y*2, 0 };
+            signed word xw = (signed word)MAKEWORD( 39-x*2, 0 );
+            signed word yw = (signed word)MAKEWORD( y*2, 0 );
             word angle_w = atan2_16(xw, yw);
-            byte ang_w = >(angle_w+0x0080);
+            byte ang_w = BYTE1(angle_w+0x0080);
             screen_topline[x] = 0x80+ang_w;
             screen_bottomline[x] = 0x80-ang_w;
             screen_topline[xb] = -ang_w;

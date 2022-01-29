@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="linkedlist-kc.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,16 +12,16 @@
 :BasicUpstart(__start)
   .const OFFSET_STRUCT_NODE_VALUE = 2
   .label print_screen = $400
-  .label last_time = $a
-  .label print_line_cursor = 8
-  .label Ticks = $c
-  .label Ticks_1 = $e
-  .label print_char_cursor = 6
-  .label free_ = 4
+  .label last_time = $e
+  .label print_line_cursor = $a
+  .label Ticks = 4
+  .label Ticks_1 = $c
+  .label print_char_cursor = 8
+  .label free_ = 6
   .label root = 2
 .segment Code
 __start: {
-    // last_time
+    // unsigned int last_time
     lda #<0
     sta.z last_time
     sta.z last_time+1
@@ -27,8 +29,8 @@ __start: {
     rts
 }
 main: {
-    .label __5 = 4
-    .label i = 8
+    .label __5 = 6
+    .label i = $a
     // start()
     jsr start
     ldx #0
@@ -47,7 +49,7 @@ main: {
   __b2:
     // prepend(i)
     jsr prepend
-    // for(i : 0..2999)
+    // for(unsigned int i : 0..2999)
     inc.z i
     bne !+
     inc.z i+1
@@ -63,7 +65,7 @@ main: {
     // print_char((byte)sum())
     lda.z __5
     jsr print_char
-    // for(c : 0..4)
+    // for(unsigned char c : 0..4)
     inx
     cpx #5
     bne __b1
@@ -81,10 +83,10 @@ start: {
     // }
     rts
 }
-// prepend(word zp(8) x)
+// void prepend(__zp($a) unsigned int x)
 prepend: {
-    .label new = $c
-    .label x = 8
+    .label new = 4
+    .label x = $a
     // alloc()
     jsr alloc
     // new = alloc()
@@ -112,8 +114,8 @@ prepend: {
 }
 sum: {
     .label current = 2
-    .label s = 4
-    .label return = 4
+    .label s = 6
+    .label return = 6
     // current = root
     lda #<0
     sta.z s
@@ -151,7 +153,7 @@ sum: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -193,8 +195,8 @@ end: {
     rts
 }
 alloc: {
-    .label __1 = $c
-    .label return = $c
+    .label __1 = 4
+    .label return = 4
     // heap + free_
     lda.z free_
     asl
@@ -204,8 +206,8 @@ alloc: {
     sta.z __1+1
     asl.z __1
     rol.z __1+1
-    clc
     lda.z return
+    clc
     adc #<heap
     sta.z return
     lda.z return+1
@@ -220,13 +222,13 @@ alloc: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($e) w)
+// void print_uint(__zp($c) unsigned int w)
 print_uint: {
-    .label w = $e
-    // print_uchar(>w)
+    .label w = $c
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -260,7 +262,7 @@ print_ln: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

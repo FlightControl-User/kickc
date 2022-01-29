@@ -1,4 +1,8 @@
 // Test the fast multiplication library
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="test-multiply-16bit.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -9,8 +13,8 @@
 :BasicUpstart(main)
   .label BG_COLOR = $d021
   .label print_screen = $400
-  .label print_char_cursor = $16
-  .label print_line_cursor = $10
+  .label print_char_cursor = $12
+  .label print_line_cursor = $1a
 .segment Code
 main: {
     // *BG_COLOR = 5
@@ -37,17 +41,17 @@ print_cls: {
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x/4)
 mulf_init: {
     // x/2
-    .label c = 2
+    .label c = $1d
     // Counter used for determining x%2==0
-    .label sqr1_hi = $1a
+    .label sqr1_hi = $14
     // Fill mulf_sqr1 = f(x) = int(x*x/4): If f(x) = x*x/4 then f(x+1) = f(x) + x/2 + 1/4
-    .label sqr = $1c
-    .label sqr1_lo = $18
+    .label sqr = $a
+    .label sqr1_lo = $10
     // Decrease or increase x_255 - initially we decrease
-    .label sqr2_hi = 6
-    .label sqr2_lo = 4
+    .label sqr2_hi = $16
+    .label sqr2_lo = $18
     //Start with g(0)=f(255)
-    .label dir = 3
+    .label dir = $1c
     ldx #0
     lda #<mulf_sqr1_hi+1
     sta.z sqr1_hi
@@ -144,16 +148,16 @@ mulf_init: {
     inc.z sqr+1
   !:
   __b3:
-    // <sqr
+    // BYTE0(sqr)
     lda.z sqr
-    // *sqr1_lo = <sqr
+    // *sqr1_lo = BYTE0(sqr)
     ldy #0
     sta (sqr1_lo),y
-    // >sqr
+    // BYTE1(sqr)
     lda.z sqr+1
-    // *sqr1_hi++ = >sqr
+    // *sqr1_hi++ = BYTE1(sqr)
     sta (sqr1_hi),y
-    // *sqr1_hi++ = >sqr;
+    // *sqr1_hi++ = BYTE1(sqr);
     inc.z sqr1_hi
     bne !+
     inc.z sqr1_hi+1
@@ -175,12 +179,12 @@ mulf_init: {
 }
 // Perform many possible word multiplications (slow and fast) and compare the results
 mul16u_compare: {
-    .label a = $18
-    .label b = $1a
-    .label ms = 8
-    .label mn = $c
-    .label mf = $12
-    .label i = 2
+    .label a = $10
+    .label b = $14
+    .label ms = $c
+    .label mn = 2
+    .label mf = 6
+    .label i = $1d
     lda #0
     sta.z i
     sta.z b
@@ -201,36 +205,33 @@ mul16u_compare: {
     ldy #0
   __b2:
     // a=a+3371
-    clc
     lda.z a
+    clc
     adc #<$d2b
     sta.z a
     lda.z a+1
     adc #>$d2b
     sta.z a+1
     // b=b+4093
-    clc
     lda.z b
+    clc
     adc #<$ffd
     sta.z b
     lda.z b+1
     adc #>$ffd
     sta.z b+1
-    // muls16u(a, b)
+    // dword ms = muls16u(a, b)
     jsr muls16u
-    // ms = muls16u(a, b)
-    // mul16u(a,b)
+    // dword mn = mul16u(a,b)
     lda.z a
     sta.z mul16u.a
     lda.z a+1
     sta.z mul16u.a+1
     jsr mul16u
-    // mul16u(a,b)
-    // mn = mul16u(a,b)
-    // mulf16u(a,b)
+    // dword mn = mul16u(a,b)
+    // dword mf = mulf16u(a,b)
     jsr mulf16u
-    // mulf16u(a,b)
-    // mf = mulf16u(a,b)
+    // dword mf = mulf16u(a,b)
     // if(ms!=mf)
     lda.z ms
     cmp.z mf
@@ -314,12 +315,12 @@ mul16u_compare: {
 .segment Code
 // Perform many possible word multiplications (slow and fast) and compare the results
 mul16s_compare: {
-    .label a = 4
-    .label b = 6
-    .label ms = 8
-    .label mn = $c
-    .label mf = $12
-    .label i = 3
+    .label a = $18
+    .label b = $16
+    .label ms = $c
+    .label mn = 2
+    .label mf = 6
+    .label i = $1c
     lda.z print_line_cursor
     sta.z print_char_cursor
     lda.z print_line_cursor+1
@@ -359,15 +360,12 @@ mul16s_compare: {
     lda.z b+1
     adc #>$ffd
     sta.z b+1
-    // muls16s(a, b)
+    // signed dword ms = muls16s(a, b)
     jsr muls16s
-    // ms = muls16s(a, b)
-    // mul16s(a,b)
+    // signed dword mn = mul16s(a,b)
     jsr mul16s
-    // mn = mul16s(a,b)
-    // mulf16s(a,b)
+    // signed dword mf = mulf16s(a,b)
     jsr mulf16s
-    // mf = mulf16s(a,b)
     // if(ms!=mf)
     lda.z ms
     cmp.z mf
@@ -446,12 +444,13 @@ mul16s_compare: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $1c
+    .label dst = $a
     lda #<str
     sta.z dst
     lda #>str
@@ -479,9 +478,9 @@ memset: {
     jmp __b1
 }
 // Print a zero-terminated string
-// print_str(byte* zp($1c) str)
+// void print_str(__zp($a) char *str)
 print_str: {
-    .label str = $1c
+    .label str = $a
   __b1:
     // while(*str)
     ldy #0
@@ -504,13 +503,13 @@ print_str: {
 }
 // Slow multiplication of unsigned words
 // Calculate an unsigned multiplication by repeated addition
-// muls16u(word zp($18) a, word zp($1a) b)
+// __zp($c) unsigned long muls16u(__zp($10) unsigned int a, __zp($14) unsigned int b)
 muls16u: {
-    .label return = 8
-    .label m = 8
-    .label i = $1c
-    .label a = $18
-    .label b = $1a
+    .label return = $c
+    .label m = $c
+    .label i = $a
+    .label a = $10
+    .label b = $14
     // if(a!=0)
     lda.z a
     ora.z a+1
@@ -567,14 +566,14 @@ muls16u: {
     jmp __b2
 }
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
-// mul16u(word zp($1c) a, word zp($1a) b)
+// __zp(2) unsigned long mul16u(__zp($a) unsigned int a, __zp($14) unsigned int b)
 mul16u: {
-    .label mb = $12
-    .label a = $1c
-    .label res = $c
-    .label b = $1a
-    .label return = $c
-    // mb = b
+    .label mb = 6
+    .label a = $a
+    .label res = 2
+    .label b = $14
+    .label return = 2
+    // unsigned long mb = b
     lda.z b
     sta.z mb
     lda.z b+1
@@ -603,8 +602,8 @@ mul16u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -629,24 +628,24 @@ mul16u: {
 }
 // Fast multiply two unsigned ints to a double unsigned int result
 // Done in assembler to utilize fast addition A+X
-// mulf16u(word zp($18) a, word zp($1a) b)
+// __zp(6) unsigned long mulf16u(__zp($10) unsigned int a, __zp($14) unsigned int b)
 mulf16u: {
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
-    .label return = $12
-    .label a = $18
-    .label b = $1a
+    .label return = 6
+    .label a = $10
+    .label b = $14
     // *memA = a
     lda.z a
-    sta memA
+    sta.z memA
     lda.z a+1
-    sta memA+1
+    sta.z memA+1
     // *memB = b
     lda.z b
-    sta memB
+    sta.z memB
     lda.z b+1
-    sta memB+1
+    sta.z memB+1
     // asm
     lda memA
     sta sm1a+1
@@ -741,24 +740,24 @@ mulf16u: {
     inc memR+3
   !:
     // return *memR;
-    lda memR
+    lda.z memR
     sta.z return
-    lda memR+1
+    lda.z memR+1
     sta.z return+1
-    lda memR+2
+    lda.z memR+2
     sta.z return+2
-    lda memR+3
+    lda.z memR+3
     sta.z return+3
     // }
     rts
 }
-// mul16u_error(word zp($18) a, word zp($1a) b, dword zp(8) ms, dword zp($c) mn, dword zp($12) mf)
+// void mul16u_error(__zp($10) unsigned int a, __zp($14) unsigned int b, __zp($c) unsigned long ms, __zp(2) unsigned long mn, __zp(6) unsigned long mf)
 mul16u_error: {
-    .label a = $18
-    .label b = $1a
-    .label ms = 8
-    .label mn = $c
-    .label mf = $12
+    .label a = $10
+    .label b = $14
+    .label ms = $c
+    .label mn = 2
+    .label mf = 6
     // print_str("multiply mismatch ")
     lda #<str
     sta.z print_str.str
@@ -857,14 +856,14 @@ print_ln: {
 }
 // Slow multiplication of signed words
 // Perform a signed multiplication by repeated addition/subtraction
-// muls16s(signed word zp(4) a, signed word zp(6) b)
+// __zp($c) long muls16s(__zp($18) int a, __zp($16) int b)
 muls16s: {
-    .label m = 8
-    .label j = $1c
-    .label return = 8
-    .label i = $18
-    .label a = 4
-    .label b = 6
+    .label m = $c
+    .label j = $a
+    .label return = $c
+    .label i = $10
+    .label a = $18
+    .label b = $16
     // if(a<0)
     lda.z a+1
     bmi __b8
@@ -905,24 +904,23 @@ muls16s: {
     rts
   __b4:
     // m = m + b
+    lda.z b
+    clc
+    adc.z m
+    sta.z m
+    lda.z b+1
+    adc.z m+1
+    sta.z m+1
     lda.z b+1
     ora #$7f
     bmi !+
     lda #0
   !:
     sta.z $ff
-    lda.z m
-    clc
-    adc.z b
-    sta.z m
-    lda.z m+1
-    adc.z b+1
-    sta.z m+1
-    lda.z m+2
-    adc.z $ff
+    adc.z m+2
     sta.z m+2
-    lda.z m+3
-    adc.z $ff
+    lda.z $ff
+    adc.z m+3
     sta.z m+3
     // for(signed word j = 0; j!=a; j++)
     inc.z j
@@ -981,17 +979,17 @@ muls16s: {
 }
 // Multiply of two signed ints to a signed long
 // Fixes offsets introduced by using unsigned multiplication
-// mul16s(signed word zp(4) a, signed word zp(6) b)
+// __zp(2) long mul16s(__zp($18) int a, __zp($16) int b)
 mul16s: {
-    .label __6 = $18
-    .label __9 = $1a
-    .label __11 = $18
-    .label __12 = $1a
-    .label m = $c
-    .label return = $c
-    .label a = 4
-    .label b = 6
-    // mul16u((unsigned int)a, (unsigned int) b)
+    .label __6 = $10
+    .label __9 = $14
+    .label __11 = $10
+    .label __12 = $14
+    .label m = 2
+    .label return = 2
+    .label a = $18
+    .label b = $16
+    // unsigned long m = mul16u((unsigned int)a, (unsigned int) b)
     lda.z a
     sta.z mul16u.a
     lda.z a+1
@@ -1001,17 +999,16 @@ mul16s: {
     lda.z b+1
     sta.z mul16u.b+1
     jsr mul16u
-    // mul16u((unsigned int)a, (unsigned int) b)
-    // m = mul16u((unsigned int)a, (unsigned int) b)
+    // unsigned long m = mul16u((unsigned int)a, (unsigned int) b)
     // if(a<0)
     lda.z a+1
     bpl __b1
-    // >m
+    // WORD1(m)
     lda.z m+2
     sta.z __6
     lda.z m+3
     sta.z __6+1
-    // >m = (>m)-(unsigned int)b
+    // WORD1(m) = WORD1(m)-(unsigned int)b
     lda.z __11
     sec
     sbc.z b
@@ -1027,12 +1024,12 @@ mul16s: {
     // if(b<0)
     lda.z b+1
     bpl __b2
-    // >m
+    // WORD1(m)
     lda.z m+2
     sta.z __9
     lda.z m+3
     sta.z __9+1
-    // >m = (>m)-(unsigned int)a
+    // WORD1(m) = WORD1(m)-(unsigned int)a
     lda.z __12
     sec
     sbc.z a
@@ -1051,17 +1048,17 @@ mul16s: {
 }
 // Fast multiply two signed ints to a signed double unsigned int result
 // Fixes offsets introduced by using unsigned multiplication
-// mulf16s(signed word zp(4) a, signed word zp(6) b)
+// __zp(6) long mulf16s(__zp($18) int a, __zp($16) int b)
 mulf16s: {
-    .label __6 = $1a
-    .label __9 = $1c
-    .label __11 = $1a
-    .label __12 = $1c
-    .label m = $12
-    .label return = $12
-    .label a = 4
-    .label b = 6
-    // mulf16u((unsigned int)a, (unsigned int)b)
+    .label __6 = $14
+    .label __9 = $a
+    .label __11 = $14
+    .label __12 = $a
+    .label m = 6
+    .label return = 6
+    .label a = $18
+    .label b = $16
+    // unsigned long m = mulf16u((unsigned int)a, (unsigned int)b)
     lda.z a
     sta.z mulf16u.a
     lda.z a+1
@@ -1071,17 +1068,16 @@ mulf16s: {
     lda.z b+1
     sta.z mulf16u.b+1
     jsr mulf16u
-    // mulf16u((unsigned int)a, (unsigned int)b)
-    // m = mulf16u((unsigned int)a, (unsigned int)b)
+    // unsigned long m = mulf16u((unsigned int)a, (unsigned int)b)
     // if(a<0)
     lda.z a+1
     bpl __b1
-    // >m
+    // WORD1(m)
     lda.z m+2
     sta.z __6
     lda.z m+3
     sta.z __6+1
-    // >m = (>m)-(unsigned int)b
+    // WORD1(m) = WORD1(m)-(unsigned int)b
     lda.z __11
     sec
     sbc.z b
@@ -1097,12 +1093,12 @@ mulf16s: {
     // if(b<0)
     lda.z b+1
     bpl __b2
-    // >m
+    // WORD1(m)
     lda.z m+2
     sta.z __9
     lda.z m+3
     sta.z __9+1
-    // >m = (>m)-(unsigned int)a
+    // WORD1(m) = WORD1(m)-(unsigned int)a
     lda.z __12
     sec
     sbc.z a
@@ -1119,13 +1115,13 @@ mulf16s: {
     // }
     rts
 }
-// mul16s_error(signed word zp(4) a, signed word zp(6) b, signed dword zp(8) ms, signed dword zp($c) mn, signed dword zp($12) mf)
+// void mul16s_error(__zp($18) int a, __zp($16) int b, __zp($c) long ms, __zp(2) long mn, __zp(6) long mf)
 mul16s_error: {
-    .label a = 4
-    .label b = 6
-    .label ms = 8
-    .label mn = $c
-    .label mf = $12
+    .label a = $18
+    .label b = $16
+    .label ms = $c
+    .label mn = 2
+    .label mf = 6
     // print_str("signed word multiply mismatch ")
     lda #<str
     sta.z print_str.str
@@ -1200,7 +1196,7 @@ mul16s_error: {
 }
 .segment Code
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -1214,29 +1210,29 @@ print_char: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($18) w)
+// void print_uint(__zp($10) unsigned int w)
 print_uint: {
-    .label w = $18
-    // print_uchar(>w)
+    .label w = $10
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a unsigned long as HEX
-// print_ulong(dword zp(8) dw)
+// void print_ulong(__zp($c) unsigned long dw)
 print_ulong: {
-    .label dw = 8
-    // print_uint(>dw)
+    .label dw = $c
+    // print_uint(WORD1(dw))
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
     jsr print_uint
-    // print_uint(<dw)
+    // print_uint(WORD0(dw))
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
@@ -1246,9 +1242,9 @@ print_ulong: {
     rts
 }
 // Print a signed int as HEX
-// print_sint(signed word zp($18) w)
+// void print_sint(__zp($10) int w)
 print_sint: {
-    .label w = $18
+    .label w = $10
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -1265,8 +1261,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -1275,9 +1271,9 @@ print_sint: {
     jmp __b2
 }
 // Print a signed long as HEX
-// print_slong(signed dword zp(8) dw)
+// void print_slong(__zp($c) long dw)
 print_slong: {
-    .label dw = 8
+    .label dw = $c
     // if(dw<0)
     lda.z dw+3
     bmi __b1
@@ -1314,7 +1310,7 @@ print_slong: {
     jmp __b2
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

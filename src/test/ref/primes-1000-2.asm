@@ -9,32 +9,32 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
   .label print_screen = $400
-  .label print_char_cursor = $f
+  .label print_char_cursor = $b
   // The number currently being tested for whether it is a prime
-  .label potential = 5
+  .label potential = $10
   // The last index to test. It is the smallest index where PRIMES[test_last] > sqr(potential)
-  .label test_last = 2
+  .label test_last = $12
   // The index into PRIMES[] used for prime testing. It runs from 2 to test_last for each number tested.
-  .label test_idx = $c
+  .label test_idx = $d
   // The index of the last prime we put into the PRIME[] table
-  .label prime_idx = 3
+  .label prime_idx = $13
 .segment Code
 main: {
-    .label __0 = 7
-    .label __14 = $11
-    .label __15 = $11
+    .label __0 = $e
+    .label __14 = 2
+    .label __15 = 2
     // PRIMES[1] = 2
-    lda #0
-    sta PRIMES+1*SIZEOF_WORD+1
     lda #<2
-    sta PRIMES+1*SIZEOF_WORD
+    sta PRIMES+1*SIZEOF_UNSIGNED_INT
+    lda #>2
+    sta PRIMES+1*SIZEOF_UNSIGNED_INT+1
     // PRIMES[2] = 3
-    lda #0
-    sta PRIMES+2*SIZEOF_WORD+1
     lda #<3
-    sta PRIMES+2*SIZEOF_WORD
+    sta PRIMES+2*SIZEOF_UNSIGNED_INT
+    lda #>3
+    sta PRIMES+2*SIZEOF_UNSIGNED_INT+1
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
@@ -50,7 +50,7 @@ main: {
     lda #2
     sta.z test_last
   __b1:
-    // p = (char)PRIMES[test_last]
+    // char p = (char)PRIMES[test_last]
     lda.z test_last
     asl
     tay
@@ -120,8 +120,8 @@ main: {
     lda.z prime_idx+1
     rol
     sta.z __14+1
-    clc
     lda.z __15
+    clc
     adc #<PRIMES
     sta.z __15
     lda.z __15+1
@@ -155,12 +155,12 @@ main: {
     rts
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a, byte register(A) b)
+// __zp($e) unsigned int mul8u(__register(X) char a, __register(A) char b)
 mul8u: {
-    .label mb = $11
-    .label res = 7
-    .label return = 7
-    // mb = b
+    .label mb = 2
+    .label res = $e
+    .label return = $e
+    // unsigned int mb = b
     sta.z mb
     lda #0
     sta.z mb+1
@@ -180,8 +180,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -199,16 +199,16 @@ mul8u: {
 }
 // Divide unsigned 16-bit unsigned long dividend with a 8-bit unsigned char divisor
 // The 8-bit unsigned char remainder can be found in rem8u after the division
-// div16u8u(word zp(5) dividend, byte zp(9) divisor)
+// unsigned int div16u8u(__zp($10) unsigned int dividend, __zp(8) char divisor)
 div16u8u: {
-    .label dividend = 5
-    .label divisor = 9
-    // divr8u(>dividend, divisor, 0)
+    .label dividend = $10
+    .label divisor = 8
+    // unsigned char quotient_hi = divr8u(BYTE1(dividend), divisor, 0)
     lda.z dividend+1
     sta.z divr8u.dividend
     ldy #0
     jsr divr8u
-    // divr8u(<dividend, divisor, rem8u)
+    // unsigned char quotient_lo = divr8u(BYTE0(dividend), divisor, rem8u)
     lda.z dividend
     sta.z divr8u.dividend
     jsr divr8u
@@ -216,9 +216,9 @@ div16u8u: {
     rts
 }
 // Print a unsigned int as DECIMAL
-// print_uint_decimal(word zp(5) w)
+// void print_uint_decimal(__zp($10) unsigned int w)
 print_uint_decimal: {
-    .label w = 5
+    .label w = $10
     // utoa(w, decimal_digits, DECIMAL)
     lda.z w
     sta.z utoa.value
@@ -231,7 +231,7 @@ print_uint_decimal: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -248,12 +248,12 @@ print_char: {
 // Returns dividend/divisor.
 // The final remainder will be set into the global variable rem8u
 // Implemented using simple binary division
-// divr8u(byte zp($a) dividend, byte zp(9) divisor, byte register(Y) rem)
+// __zp(6) char divr8u(__zp(7) char dividend, __zp(8) char divisor, __register(Y) char rem)
 divr8u: {
-    .label dividend = $a
-    .label quotient = $b
-    .label return = $b
-    .label divisor = 9
+    .label dividend = 7
+    .label quotient = 6
+    .label return = 6
+    .label divisor = 8
     ldx #0
     txa
     sta.z quotient
@@ -301,13 +301,13 @@ divr8u: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// utoa(word zp($11) value, byte* zp($d) buffer)
+// void utoa(__zp(2) unsigned int value, __zp(9) char *buffer, char radix)
 utoa: {
     .const max_digits = 5
-    .label digit_value = $13
-    .label buffer = $d
-    .label digit = $c
-    .label value = $11
+    .label value = 2
+    .label digit_value = 4
+    .label buffer = 9
+    .label digit = $d
     lda #<decimal_digits
     sta.z buffer
     lda #>decimal_digits
@@ -321,9 +321,8 @@ utoa: {
     cmp #max_digits-1
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (buffer),y
     // *buffer++ = DIGITS[(char)value];
@@ -338,7 +337,7 @@ utoa: {
     // }
     rts
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     lda.z digit
     asl
     tay
@@ -374,9 +373,9 @@ utoa: {
     jmp __b4
 }
 // Print a zero-terminated string
-// print_str(byte* zp($d) str)
+// void print_str(__zp(9) char *str)
 print_str: {
-    .label str = $d
+    .label str = 9
     lda #<decimal_digits
     sta.z str
     lda #>decimal_digits
@@ -409,12 +408,12 @@ print_str: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// utoa_append(byte* zp($d) buffer, word zp($11) value, word zp($13) sub)
+// __zp(2) unsigned int utoa_append(__zp(9) char *buffer, __zp(2) unsigned int value, __zp(4) unsigned int sub)
 utoa_append: {
-    .label buffer = $d
-    .label value = $11
-    .label sub = $13
-    .label return = $11
+    .label buffer = 9
+    .label value = 2
+    .label sub = 4
+    .label return = 2
     ldx #0
   __b1:
     // while (value >= sub)

@@ -2,29 +2,45 @@ package dk.camelot64.kickc.model.types;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Objects;
 
 /** Integer type with a fixed size (byte, signed byte, word, ...). */
 public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
 
-   private final String typeName;
+   /** The basename of the the type (without any qualifiers). */
+   private final String typeBaseName;
+   /** The basename of the the C type (without any qualifiers). */
+   private final String cTypeBaseName;
+
    private final long minValue;
    private final long maxValue;
    private final boolean signed;
    private final int bits;
 
-   SymbolTypeIntegerFixed(String typeName, long minValue, long maxValue, boolean signed, int bits) {
-      this.typeName = typeName;
+   private final boolean isVolatile;
+   private final boolean isNomodify;
+
+   SymbolTypeIntegerFixed(String typeBaseName, String cTypeBaseName, long minValue, long maxValue, boolean signed, int bits, boolean isVolatile, boolean isNomodify) {
+      this.typeBaseName = typeBaseName;
+      this.cTypeBaseName = cTypeBaseName;
       this.minValue = minValue;
       this.maxValue = maxValue;
       this.signed = signed;
       this.bits = bits;
+      this.isVolatile = isVolatile;
+      this.isNomodify = isNomodify;
+   }
+
+   @Override
+   public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
+      return new SymbolTypeIntegerFixed(this.typeBaseName, this.cTypeBaseName, this.minValue, this.maxValue, this.signed, this.bits, isVolatile, isNomodify);
    }
 
    /**
-    * Get all fixed size integer types.
+    * Get all (unqualified) fixed size integer types.
     *
-    * @return All fixed size integer types
+    * @return All (unqualified) fixed size integer types
     */
    public static Collection<SymbolTypeIntegerFixed> getIntegerFixedTypes() {
       ArrayList<SymbolTypeIntegerFixed> types = new ArrayList<>();
@@ -62,20 +78,33 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
       return null;
    }
 
+   @Override
+   public boolean isVolatile() {
+      return isVolatile;
+   }
+
+   @Override
+   public boolean isNomodify() {
+      return isNomodify;
+   }
+
+   @Override
+   public String getTypeName() {
+      return typeBaseName;
+   }
 
    /**
     * Determines if a value can be represented by the type without loss of information
     *
-    * @param value The value to examine
+    * @param number The value to examine
     * @return true if the type contains the value
     */
    public boolean contains(Long number) {
       return number >= getMinValue() && number <= getMaxValue();
    }
 
-   @Override
-   public String getTypeName() {
-      return typeName;
+   public String getCTypeBaseName() {
+      return cTypeBaseName;
    }
 
    public long getMinValue() {
@@ -101,7 +130,26 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
 
    @Override
    public String toString() {
-      return getTypeName();
+      return toCDecl();
+   }
+
+   @Override
+   public String toCDecl(String parentCDecl) {
+      StringBuilder cdecl = new StringBuilder();
+      if(isVolatile())
+         cdecl.append("volatile ");
+      if(isNomodify())
+         cdecl.append("const ");
+      cdecl.append(this.getCTypeBaseName());
+      if(parentCDecl.length()>0)
+         cdecl.append(" ");
+      cdecl.append(parentCDecl);
+      return cdecl.toString();
+   }
+
+   @Override
+   public String getConstantFriendlyName() {
+      return cTypeBaseName.toUpperCase(Locale.ENGLISH).replace(" ", "_");
    }
 
    @Override
@@ -109,11 +157,11 @@ public class SymbolTypeIntegerFixed implements SymbolTypeInteger {
       if(this == o) return true;
       if(o == null || getClass() != o.getClass()) return false;
       SymbolTypeIntegerFixed that = (SymbolTypeIntegerFixed) o;
-      return Objects.equals(typeName, that.typeName);
+      return Objects.equals(typeBaseName, that.typeBaseName);
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(typeName);
+      return Objects.hash(typeBaseName);
    }
 }

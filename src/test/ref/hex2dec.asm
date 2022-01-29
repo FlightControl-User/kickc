@@ -12,7 +12,7 @@
   .label BORDER_COLOR = $d020
 .segment Code
 main: {
-    .label __1 = 6
+    .label __1 = 4
     .label time_start = 7
     // asm
     sei
@@ -26,7 +26,7 @@ main: {
     // *raster>>1
     lda raster
     lsr
-    // rst = (*control&0x80)|(*raster>>1)
+    // unsigned char rst = (*control&0x80)|(*raster>>1)
     ora.z __1
     // while (rst!=0x30)
     cmp #$30
@@ -34,7 +34,7 @@ main: {
     // *BORDER_COLOR = 1
     lda #1
     sta BORDER_COLOR
-    // time_start = *raster
+    // unsigned char time_start = *raster
     lda raster
     sta.z time_start
     // utoa16w(00000, screen)
@@ -94,12 +94,12 @@ main: {
     lda #>$e608
     sta.z utoa16w.value+1
     jsr utoa16w
-    // time_end = *raster
+    // unsigned char time_end = *raster
     ldx raster
     // *BORDER_COLOR = 0
     lda #0
     sta BORDER_COLOR
-    // time = time_end - time_start
+    // unsigned char time = time_end - time_start
     txa
     sec
     sbc.z time_start
@@ -129,7 +129,7 @@ main: {
 .segment Code
 cls: {
     .label screen = $400
-    .label sc = 2
+    .label sc = 5
     lda #<screen
     sta.z sc
     lda #>screen
@@ -154,39 +154,39 @@ cls: {
     rts
 }
 // Hexadecimal utoa() for an unsigned int (16bits)
-// utoa16w(word zp(2) value, byte* zp(8) dst)
+// void utoa16w(__zp(5) unsigned int value, __zp(8) char * volatile dst)
 utoa16w: {
     .label dst = 8
-    .label value = 2
-    // >value
+    .label value = 5
+    // BYTE1(value)
     lda.z value+1
-    // utoa16n((>value)>>4, &dst, started)
+    // utoa16n(BYTE1(value)>>4, &dst, started)
     lsr
     lsr
     lsr
     lsr
     ldx #0
     jsr utoa16n
-    // utoa16n((>value)>>4, &dst, started)
-    // started = utoa16n((>value)>>4, &dst, started)
-    // >value
+    // utoa16n(BYTE1(value)>>4, &dst, started)
+    // started = utoa16n(BYTE1(value)>>4, &dst, started)
+    // BYTE1(value)
     lda.z value+1
-    // utoa16n((>value)&0x0f, &dst, started)
+    // utoa16n(BYTE1(value)&0x0f, &dst, started)
     and #$f
     jsr utoa16n
-    // utoa16n((>value)&0x0f, &dst, started)
-    // started = utoa16n((>value)&0x0f, &dst, started)
-    // <value
+    // utoa16n(BYTE1(value)&0x0f, &dst, started)
+    // started = utoa16n(BYTE1(value)&0x0f, &dst, started)
+    // BYTE0(value)
     lda.z value
-    // utoa16n((<value)>>4, &dst, started)
+    // utoa16n(BYTE0(value)>>4, &dst, started)
     lsr
     lsr
     lsr
     lsr
     jsr utoa16n
-    // <value
+    // BYTE0(value)
     lda.z value
-    // utoa16n((<value)&0x0f, &dst, 1)
+    // utoa16n(BYTE0(value)&0x0f, &dst, 1)
     and #$f
     ldx #1
     jsr utoa16n
@@ -198,11 +198,11 @@ utoa16w: {
     rts
 }
 // Decimal utoa() without using multiply or divide
-// utoa10w(word zp(2) value, byte* zp(4) dst)
+// void utoa10w(__zp(5) unsigned int value, __zp(2) char *dst)
 utoa10w: {
-    .label value = 2
-    .label digit = 6
-    .label dst = 4
+    .label value = 5
+    .label digit = 4
+    .label dst = 2
     .label bStarted = 7
     lda #<$400+$28+$28+$28+$28+$50
     sta.z dst
@@ -234,7 +234,6 @@ utoa10w: {
     beq __b6
     // if(bStarted!=0)
     lda.z bStarted
-    cmp #0
     beq __b7
     // *dst++ = DIGITS[digit]
     ldy.z digit
@@ -255,9 +254,8 @@ utoa10w: {
     cpx #8
     bne __b1
     // *dst++ = DIGITS[(unsigned char) value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (dst),y
     // *dst++ = DIGITS[(unsigned char) value];
@@ -278,8 +276,8 @@ utoa10w: {
     adc.z digit
     sta.z digit
     // value -= UTOA10_SUB[i]
-    sec
     lda.z value
+    sec
     sbc UTOA10_SUB,y
     sta.z value
     lda.z value+1
@@ -290,7 +288,7 @@ utoa10w: {
     jmp __b1
 }
 // Hexadecimal utoa() for a single nybble
-// utoa16n(byte register(A) nybble, byte register(X) started)
+// __register(X) char utoa16n(__register(A) char nybble, unsigned int **dst, __register(X) char started)
 utoa16n: {
     // if(nybble!=0)
     cmp #0

@@ -8,7 +8,7 @@
 #include "byteboozer.h"
 
 // Address to decrunch the sprite to
-char * const SPRITE = 0x2000;
+char * const SPRITE = (char *)0x2000;
 
 // The sprite pointers
 char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS;
@@ -25,7 +25,7 @@ void main() {
 }
 
 // Array with crunched data created using inline kickasm
-export char CRUNCHED_SPRITE[] = kickasm(uses SPRITE, resource "sprite.png") {{
+__export char CRUNCHED_SPRITE[] = kickasm(uses SPRITE, resource "sprite.png") {{
     .modify B2() {
 	    .pc = SPRITE
         .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))

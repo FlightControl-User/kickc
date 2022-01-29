@@ -24,7 +24,7 @@ main: {
     jmp __b1
 }
 initscreen: {
-    .label screen = 3
+    .label screen = 8
     lda #<SCREEN
     sta.z screen
     lda #>SCREEN
@@ -54,9 +54,9 @@ initscreen: {
     jmp __b1
 }
 render: {
-    .label x = 5
-    .label colline = 3
-    .label y = 2
+    .label x = 7
+    .label colline = 8
+    .label y = 6
     lda #<COLORS
     sta.z colline
     lda #>COLORS
@@ -67,11 +67,10 @@ render: {
     lda #0
     sta.z x
   __b2:
-    // findcol(x, y)
+    // byte col = findcol(x, y)
     jsr findcol
-    // findcol(x, y)
+    // byte col = findcol(x, y)
     txa
-    // col = findcol(x, y)
     // colline[x] = col
     ldy.z x
     sta (colline),y
@@ -163,31 +162,31 @@ animate: {
     lda #$19
     sta YPOS+3
     // XPOS[3]+7
-    lda #7
-    clc
-    adc XPOS+3
+    lax XPOS+3
+    axs #-[7]
     // XPOS[3] = XPOS[3]+7
-    sta XPOS+3
+    stx XPOS+3
     // if(XPOS[3]>=40)
+    txa
     cmp #$28
     bcc __breturn
     // XPOS[3]-40
-    sec
-    sbc #$28
+    lax XPOS+3
+    axs #$28
     // XPOS[3] = XPOS[3]-40
-    sta XPOS+3
+    stx XPOS+3
   __breturn:
     // }
     rts
 }
-// findcol(byte zp(5) x, byte zp(2) y)
+// __register(X) char findcol(__zp(7) char x, __zp(6) char y)
 findcol: {
-    .label x = 5
-    .label y = 2
-    .label xp = 8
-    .label yp = 9
-    .label i = 6
-    .label mindiff = 7
+    .label x = 7
+    .label y = 6
+    .label xp = 4
+    .label yp = 5
+    .label i = 3
+    .label mindiff = 2
     lda #$ff
     sta.z mindiff
     ldx #0
@@ -201,11 +200,11 @@ findcol: {
     // }
     rts
   __b2:
-    // xp = XPOS[i]
+    // byte xp = XPOS[i]
     ldy.z i
     lda XPOS,y
     sta.z xp
-    // yp = YPOS[i]
+    // byte yp = YPOS[i]
     lda YPOS,y
     sta.z yp
     // if(x==xp)

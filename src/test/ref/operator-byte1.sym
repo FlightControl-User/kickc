@@ -1,0 +1,24 @@
+void main()
+char main::$2 // reg byte a 4.0
+char main::$3 // reg byte a 4.0
+char main::$4 // reg byte a 4.0
+char main::$5 // reg byte a 4.0
+char main::$6 // reg byte a 4.0
+__constant char * const main::SCREEN = (char *) 1024
+__loadstore volatile long main::ds // zp[4]:10 0.3333333333333333
+__loadstore volatile unsigned long main::du // zp[4]:6 0.36363636363636365
+char main::i
+__loadstore char * volatile main::ptr // zp[2]:14 0.3076923076923077
+__loadstore volatile int main::ws // zp[2]:4 0.4
+__loadstore volatile unsigned int main::wu // zp[2]:2 0.4444444444444444
+
+zp[2]:2 [ main::wu ]
+zp[2]:4 [ main::ws ]
+zp[4]:6 [ main::du ]
+zp[4]:10 [ main::ds ]
+zp[2]:14 [ main::ptr ]
+reg byte a [ main::$2 ]
+reg byte a [ main::$3 ]
+reg byte a [ main::$4 ]
+reg byte a [ main::$5 ]
+reg byte a [ main::$6 ]

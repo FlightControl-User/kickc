@@ -2,9 +2,12 @@
 // Based on: 
 // - C= Hacking Magazine Issue 8. http://www.ffd2.com/fridge/chacking/c=hacking8.txt
 // - Codebase64 Article http://codebase64.org/doku.php?id=base:3d_rotation  
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="perspective.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -15,27 +18,27 @@
 :BasicUpstart(__start)
   .label print_screen = $400
   // The rotated point - updated by calling rotate()
-  .label xr = 8
-  .label yr = 9
-  .label zr = $a
+  .label xr = $a
+  .label yr = $b
+  .label zr = 8
   // Pointers used to multiply perspective (d/z0-z) onto x- & y-coordinates. Points into mulf_sqr1 / mulf_sqr2.  
-  .label psp1 = $b
-  .label psp2 = $d
-  .label print_char_cursor = 6
+  .label psp1 = $e
+  .label psp2 = $c
+  .label print_char_cursor = 2
   .label print_line_cursor = 4
 .segment Code
 __start: {
-    // xr
+    // signed char xr
     lda #0
     sta.z xr
-    // yr
+    // signed char yr
     sta.z yr
-    // zr
+    // signed char zr
     sta.z zr
-    // psp1
+    // unsigned int psp1
     sta.z psp1
     sta.z psp1+1
-    // psp2
+    // unsigned int psp2
     sta.z psp2
     sta.z psp2+1
     jsr main
@@ -65,9 +68,9 @@ main: {
 }
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x) and g(x) = f(1-x) 
 mulf_init: {
-    .label val = $f
+    .label val = 9
     .label sqr = 4
-    .label add = 2
+    .label add = 6
     lda #<1
     sta.z add
     lda #>1
@@ -76,7 +79,7 @@ mulf_init: {
     sta.z sqr
     sta.z sqr+1
   __b1:
-    // val = >sqr
+    // char val = BYTE1(sqr)
     lda.z sqr+1
     sta.z val
     // mulf_sqr1[i] = val
@@ -108,16 +111,16 @@ mulf_init: {
     // (mulf_sqr2+$100)[1-i] = val
     sta mulf_sqr2+$100,x
     // sqr += add
-    lda.z sqr
     clc
+    lda.z sqr
     adc.z add
     sta.z sqr
     lda.z sqr+1
     adc.z add+1
     sta.z sqr+1
     // add +=2
-    clc
     lda.z add
+    clc
     adc #<2
     sta.z add
     lda.z add+1
@@ -137,6 +140,7 @@ print_cls: {
     // }
     rts
 }
+// void do_perspective(signed char x, signed char y, signed char z)
 do_perspective: {
     .label x = $39
     .label y = -$47
@@ -214,6 +218,7 @@ do_perspective: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
@@ -247,9 +252,9 @@ memset: {
     jmp __b1
 }
 // Print a zero-terminated string
-// print_str(byte* zp(2) str)
+// void print_str(__zp(6) char *str)
 print_str: {
-    .label str = 2
+    .label str = 6
   __b1:
     // while(*str)
     ldy #0
@@ -271,7 +276,7 @@ print_str: {
     jmp __b1
 }
 // Print a signed char as HEX
-// print_schar(signed byte register(X) b)
+// void print_schar(__register(X) signed char b)
 print_schar: {
     // if(b<0)
     cpx #0
@@ -298,6 +303,7 @@ print_schar: {
 }
 // Apply perspective to a 3d-point. Result is returned in (*xr,*yr) 
 // Implemented in assembler to utilize seriously fast multiplication 
+// void perspective(signed char x, signed char y, signed char z)
 perspective: {
     // xr = x
     lda #do_perspective.x
@@ -331,7 +337,7 @@ perspective: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -381,7 +387,7 @@ print_ln: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

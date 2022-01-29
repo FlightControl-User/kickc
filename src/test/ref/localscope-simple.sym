@@ -1,5 +1,5 @@
-const nomodify byte* BG_COLOR = (byte*) 53281
+__constant char * const BG_COLOR = (char *) 53281
 void main()
-const byte main::i = 0
-const byte main::i1 = 1
+__constant char main::i = 0
+__constant char main::i1 = 1
 

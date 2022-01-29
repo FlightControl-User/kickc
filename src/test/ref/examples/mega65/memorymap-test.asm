@@ -1,9 +1,12 @@
 // Test the MAP instruction for remapping memory
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
 // See Appendix G in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf for a description of the CPU memory remapper of the MEGA65.
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
 .file [name="memorymap-test.prg", type="prg", segments="Program"]
@@ -16,11 +19,11 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
+  /// Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
   .const MEMORYBLOCK_4000 = 4
-  // Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
+  /// Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
   .const MEMORYBLOCK_8000 = $10
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
 .segment Code
 main: {
@@ -32,22 +35,22 @@ main: {
     jsr memoryRemapBlock
     // BLOCK_4000[0] = '-'
     // Put '-', '*' into $10000
-    lda #'-'
-    sta BLOCK_4000
+    ldz #'-'
+    stz BLOCK_4000
     // BLOCK_4000[1] = '*'
-    lda #'*'
-    sta BLOCK_4000+1
+    ldz #'*'
+    stz BLOCK_4000+1
     // memoryRemapBlock(0x80, 0x100)
   // Remap [$8000-$9fff] to point to [$10000-$11fff]
     ldx #$80
     jsr memoryRemapBlock
     // BLOCK_8000[2] = '-'
     // Put '-', '*' into $10002
-    lda #'-'
-    sta BLOCK_8000+2
+    ldz #'-'
+    stz BLOCK_8000+2
     // BLOCK_8000[3] = '*'
-    lda #'*'
-    sta BLOCK_8000+3
+    ldz #'*'
+    stz BLOCK_8000+3
     // memoryRemap(MEMORYBLOCK_4000|MEMORYBLOCK_8000, 0x0c0, 0x080)
   // Remap [$4000-$5fff] and [$8000-$9fff] to both point to [$10000-$11fff] (notice usage of page offsets)
     lda #<$80
@@ -75,7 +78,7 @@ main: {
     bcc __b2
     // memoryRemap256M(MEMORYBLOCK_4000, 0xff800-0x00040, 0)
   // Remap [$4000-$5fff] to point to [$ff80000-$ff81fff] COLORRAM! (notice usage of page offsets)
-    ldz #MEMORYBLOCK_4000
+    ldx #MEMORYBLOCK_4000
     lda #<$ff800-$40
     sta.z memoryRemap256M.lowerPageOffset
     lda #>$ff800-$40
@@ -93,8 +96,8 @@ main: {
     bcc __b5
     // memoryRemap256M(0, 0, 0)
   // Remap [$4000-$5fff] back to normal memory!
-    ldz #0
-    lda #0
+    ldx #0
+    txa
     sta.z memoryRemap256M.lowerPageOffset
     sta.z memoryRemap256M.lowerPageOffset+1
     sta.z memoryRemap256M.lowerPageOffset+2
@@ -125,10 +128,11 @@ main: {
 // blockPage: Page address of the 8K memory block to remap (ie. the block that is remapped is $100 * the passed page address.)
 // memoryPage: Page address of the memory that the block should point to in the 1MB memory space of the MEGA65.
 // Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
-// memoryRemapBlock(byte register(X) blockPage)
+// void memoryRemapBlock(__register(X) char blockPage, unsigned int memoryPage)
 memoryRemapBlock: {
-    .label pageOffset = $11
-    // pageOffset = memoryPage-blockPage
+    .label pageOffset = 3
+    // unsigned int pageOffset = memoryPage-blockPage
+    // Find the page offset (the number of pages to offset the block)
     stx.z $ff
     lda #<$100
     sec
@@ -137,14 +141,15 @@ memoryRemapBlock: {
     lda #>$100
     sbc #0
     sta.z pageOffset+1
-    // block = blockPage / $20
+    // char block = blockPage / $20
+    // Which block is being remapped? (0-7)
     txa
     lsr
     lsr
     lsr
     lsr
     lsr
-    // blockBits = 1<<block
+    // char blockBits = 1<<block
     tay
     lda #1
     cpy #0
@@ -188,20 +193,19 @@ memoryRemapBlock: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap(byte register(Z) remapBlocks, word zp($11) lowerPageOffset, word zp($15) upperPageOffset)
+// void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 6
-    .label xVal = 7
-    .label __1 = $14
-    .label yVal = 8
-    .label zVal = $a
-    .label __6 = 9
-    .label lowerPageOffset = $11
-    .label upperPageOffset = $15
-    // <lowerPageOffset
-    lda.z lowerPageOffset
-    // aVal = <lowerPageOffset
+    .label aVal = $10
+    .label xVal = $a
+    .label __1 = 5
+    .label yVal = 9
+    .label zVal = 2
+    .label __6 = 6
+    .label lowerPageOffset = 3
+    .label upperPageOffset = 7
+    // char aVal = BYTE0(lowerPageOffset)
     // lower blocks offset page low
+    lda.z lowerPageOffset
     sta.z aVal
     // remapBlocks << 4
     tza
@@ -210,32 +214,29 @@ memoryRemap: {
     asl
     asl
     sta.z __1
-    // >lowerPageOffset
+    // BYTE1(lowerPageOffset)
     lda.z lowerPageOffset+1
-    // >lowerPageOffset & 0xf
+    // BYTE1(lowerPageOffset) & 0xf
     and #$f
-    // (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
-    ora.z __1
-    // xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __1
     sta.z xVal
-    // <upperPageOffset
-    lda.z upperPageOffset
-    // yVal = <upperPageOffset
+    // char yVal = BYTE0(upperPageOffset)
     // upper blocks offset page
+    lda.z upperPageOffset
     sta.z yVal
     // remapBlocks & 0xf0
     tza
     and #$f0
     sta.z __6
-    // >upperPageOffset
+    // BYTE1(upperPageOffset)
     lda.z upperPageOffset+1
-    // >upperPageOffset & 0xf
+    // BYTE1(upperPageOffset) & 0xf
     and #$f
-    // (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
-    ora.z __6
-    // zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
     // upper blocks to map + upper blocks offset page high nibble
+    ora.z __6
     sta.z zVal
     // asm
     lda aVal
@@ -272,19 +273,17 @@ memoryRemap: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap256M(byte register(Z) remapBlocks, dword zp(2) lowerPageOffset)
+// void memoryRemap256M(__register(X) char remapBlocks, __zp($11) unsigned long lowerPageOffset, unsigned long upperPageOffset)
 memoryRemap256M: {
-    .label lMb = $f
+    .label lMb = $19
     .label __0 = $b
-    .label uMb = $10
-    .label aVal = $13
-    .label __4 = $11
-    .label xVal = $17
-    .label __6 = $14
-    .label __7 = $15
-    .label yVal = $18
-    .label zVal = $19
-    .label lowerPageOffset = 2
+    .label uMb = $18
+    .label aVal = $17
+    .label xVal = $16
+    .label __5 = 5
+    .label yVal = $15
+    .label zVal = $f
+    .label lowerPageOffset = $11
     // lowerPageOffset>>4
     lda.z lowerPageOffset+3
     lsr
@@ -310,61 +309,47 @@ memoryRemap256M: {
     ror.z __0+2
     ror.z __0+1
     ror.z __0
-    // >((unsigned int)(lowerPageOffset>>4))
-    lda.z __0+1
-    // lMb = >((unsigned int)(lowerPageOffset>>4))
+    // char lMb = BYTE1((unsigned int)(lowerPageOffset>>4))
     // lower blocks offset megabytes
+    lda.z __0+1
     sta.z lMb
-    // uMb = >((unsigned int)(upperPageOffset>>4))
+    // char uMb = BYTE1((unsigned int)(upperPageOffset>>4))
     // upper blocks offset megabytes
-    lda #0
-    sta.z uMb
-    // <lowerPageOffset
-    lda.z lowerPageOffset
-    sta.z __4
-    lda.z lowerPageOffset+1
-    sta.z __4+1
-    // < <lowerPageOffset
-    lda.z __4
-    // aVal = < <lowerPageOffset
+    ldz #0
+    stz.z uMb
+    // char aVal = BYTE0(lowerPageOffset)
     // lower blocks offset page low
+    lda.z lowerPageOffset
     sta.z aVal
     // remapBlocks << 4
-    tza
+    txa
     asl
     asl
     asl
     asl
-    sta.z __6
-    // <lowerPageOffset
-    lda.z lowerPageOffset
-    sta.z __7
+    sta.z __5
+    // BYTE1(lowerPageOffset)
     lda.z lowerPageOffset+1
-    sta.z __7+1
-    // > <lowerPageOffset
-    // > <lowerPageOffset & 0xf
+    // BYTE1(lowerPageOffset) & 0xf
     and #$f
-    // (remapBlocks << 4)   | (> <lowerPageOffset & 0xf)
-    ora.z __6
-    // xVal = (remapBlocks << 4)   | (> <lowerPageOffset & 0xf)
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __5
     sta.z xVal
-    // yVal = < <upperPageOffset
+    // char yVal = BYTE0(upperPageOffset)
     // upper blocks offset page
-    lda #0
-    sta.z yVal
+    stz.z yVal
     // remapBlocks & 0xf0
-    tza
+    txa
     and #$f0
-    // (remapBlocks & 0xf0) | (> <upperPageOffset & 0xf)
-    // zVal = (remapBlocks & 0xf0) | (> <upperPageOffset & 0xf)
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
     // upper blocks to map + upper blocks offset page high nibble
     sta.z zVal
     // asm
     lda lMb
     ldx #$f
     ldy uMb
-    ldz #0
+    ldz #$f
     map
     lda aVal
     ldx xVal

@@ -1,4 +1,4 @@
 void main()
-const signed byte main::sb = $ff
-const nomodify signed byte* main::sb_screen = (signed byte*) 1024
+__constant signed char main::sb = $ff
+__constant signed char * const main::sb_screen = (signed char *) 1024
 

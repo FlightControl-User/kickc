@@ -10,6 +10,7 @@
 main: {
     // constant byte array
     .const b = 4
+    // constant byte
     .const w = b*$100
     .const w2 = 1*$100+1+w
     // Test the result
@@ -18,7 +19,7 @@ main: {
     // constant inline words inside expression
     .label sc = w2
     // *sc = bs[1]
-    // implicit cast to (byte*)
+    // cast to (byte*)
     lda bs+1
     sta sc
     // if(*pos=='m')

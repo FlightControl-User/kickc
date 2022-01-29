@@ -1,8 +1,8 @@
 Converting parameter in __varcall procedure to load/store plus::a
 Converting parameter in __varcall procedure to load/store plus::b
 Converting return in __varcall procedure to load/store plus::return
-Calling convention __varcall adding prepare/execute/finalize for main::$0 = call plus main::a 1 
-Calling convention __varcall adding prepare/execute/finalize for main::$1 = call plus main::a main::a 
+Calling convention __varcall adding prepare/execute/finalize for main::$0 = call plus(main::a, 1)
+Calling convention __varcall adding prepare/execute/finalize for main::$1 = call plus(main::a, main::a)
 Calling convention VAR_CALL adding return value assignment main::$0 = plus::return
 Calling convention VAR_CALL adding return value assignment main::$1 = plus::return
 
@@ -29,7 +29,7 @@ main::@return: scope:[main]  from main
   return 
   to:@return
 
-__varcall byte plus(byte plus::a , byte plus::b)
+__varcall char plus(char a , char b)
 plus: scope:[plus]  from
   plus::$0 = plus::a + plus::b
   plus::return = plus::$0
@@ -40,7 +40,7 @@ plus::@return: scope:[plus]  from plus
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -49,29 +49,29 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* BGCOL = (byte*)$d021
+__constant char * const BGCOL = (char *)$d021
 void __start()
 void main()
-byte~ main::$0
-byte~ main::$1
-byte main::a
-byte main::a#0
-byte main::a#1
-byte main::a#2
-__varcall byte plus(byte plus::a , byte plus::b)
-byte~ plus::$0
-byte plus::a loadstore
-byte plus::b loadstore
-byte plus::return loadstore
+char main::$0
+char main::$1
+char main::a
+char main::a#0
+char main::a#1
+char main::a#2
+__varcall char plus(char a , char b)
+char plus::$0
+__loadstore char plus::a
+__loadstore char plus::b
+__loadstore char plus::return
 
 Adding number conversion cast (unumber) 1 in plus::b = 1
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast plus::b = (unumber)1
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 53281
+Simplifying constant pointer cast (char *) 53281
 Simplifying constant integer cast 1
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 1
+Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias candidate removed (volatile)plus::return = plus::$0 
 Alias main::a#1 = main::$0 
@@ -100,7 +100,7 @@ Coalesced down to 0 phi equivalence classes
 
 FINAL CONTROL FLOW GRAPH
 
-__varcall byte plus(byte plus::a , byte plus::b)
+__varcall char plus(char a , char b)
 plus: scope:[plus]  from
   [0] plus::$0 = plus::a + plus::b
   [1] plus::return = plus::$0
@@ -130,14 +130,14 @@ main::@return: scope:[main]  from main
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte main::a
-byte main::a#1 2.6666666666666665
-byte main::a#2 4.0
-__varcall byte plus(byte plus::a , byte plus::b)
-byte~ plus::$0 22.0
-byte plus::a loadstore 3.75
-byte plus::b loadstore 7.5
-byte plus::return loadstore 3.75
+char main::a
+char main::a#1 // 2.6666666666666665
+char main::a#2 // 4.0
+__varcall char plus(char a , char b)
+char plus::$0 // 22.0
+__loadstore char plus::a // 3.75
+__loadstore char plus::b // 7.5
+__loadstore char plus::return // 3.75
 
 Initial phi equivalence classes
 Added variable plus::$0 to live range equivalence class [ plus::$0 ]
@@ -154,40 +154,40 @@ Complete equivalence classes
 [ main::a#1 ]
 [ main::a#2 ]
 Allocated zp[1]:2 [ plus::$0 ]
-Allocated zp[1]:3 [ plus::return ]
-Allocated zp[1]:4 [ plus::a ]
-Allocated zp[1]:5 [ plus::b ]
-Allocated zp[1]:6 [ main::a#1 ]
-Allocated zp[1]:7 [ main::a#2 ]
+Allocated zp[1]:3 [ plus::b ]
+Allocated zp[1]:4 [ main::a#2 ]
+Allocated zp[1]:5 [ plus::return ]
+Allocated zp[1]:6 [ plus::a ]
+Allocated zp[1]:7 [ main::a#1 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] plus::$0 = plus::a + plus::b [ plus::$0 ] ( plus:6 [ plus::$0 ] { { main::a#1 = plus::a plus::b } }  plus:11 [ plus::$0 ] { { main::a#1 = plus::a plus::b } }  ) always clobbers reg byte a 
 Statement [3] *BGCOL = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [4] plus::a = 1 [ plus::a ] (  [ plus::a ] { }  ) always clobbers reg byte a 
 Statement [5] plus::b = 1 [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
 Potential registers zp[1]:2 [ plus::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ plus::return ] : zp[1]:3 , 
-Potential registers zp[1]:4 [ plus::a ] : zp[1]:4 , 
-Potential registers zp[1]:5 [ plus::b ] : zp[1]:5 , 
-Potential registers zp[1]:6 [ main::a#1 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::a#2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:5 [ plus::return ] : zp[1]:5 , 
+Potential registers zp[1]:6 [ plus::a ] : zp[1]:6 , 
+Potential registers zp[1]:3 [ plus::b ] : zp[1]:3 , 
+Potential registers zp[1]:7 [ main::a#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:4 [ main::a#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plus] 22: zp[1]:2 [ plus::$0 ] 7.5: zp[1]:5 [ plus::b ] 3.75: zp[1]:3 [ plus::return ] 3.75: zp[1]:4 [ plus::a ] 
-Uplift Scope [main] 4: zp[1]:7 [ main::a#2 ] 2.67: zp[1]:6 [ main::a#1 ] 
+Uplift Scope [plus] 22: zp[1]:2 [ plus::$0 ] 7.5: zp[1]:3 [ plus::b ] 3.75: zp[1]:5 [ plus::return ] 3.75: zp[1]:6 [ plus::a ] 
+Uplift Scope [main] 4: zp[1]:4 [ main::a#2 ] 2.67: zp[1]:7 [ main::a#1 ] 
 Uplift Scope [] 
 
-Uplifting [plus] best 95 combination reg byte a [ plus::$0 ] zp[1]:5 [ plus::b ] zp[1]:3 [ plus::return ] zp[1]:4 [ plus::a ] 
+Uplifting [plus] best 95 combination reg byte a [ plus::$0 ] zp[1]:3 [ plus::b ] zp[1]:5 [ plus::return ] zp[1]:6 [ plus::a ] 
 Uplifting [main] best 77 combination reg byte a [ main::a#2 ] reg byte a [ main::a#1 ] 
 Uplifting [] best 77 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ plus::b ]
-Uplifting [plus] best 77 combination zp[1]:5 [ plus::b ] 
-Attempting to uplift remaining variables inzp[1]:3 [ plus::return ]
-Uplifting [plus] best 77 combination zp[1]:3 [ plus::return ] 
-Attempting to uplift remaining variables inzp[1]:4 [ plus::a ]
-Uplifting [plus] best 77 combination zp[1]:4 [ plus::a ] 
-Allocated (was zp[1]:3) zp[1]:2 [ plus::return ]
-Allocated (was zp[1]:4) zp[1]:3 [ plus::a ]
-Allocated (was zp[1]:5) zp[1]:4 [ plus::b ]
+Attempting to uplift remaining variables inzp[1]:3 [ plus::b ]
+Uplifting [plus] best 77 combination zp[1]:3 [ plus::b ] 
+Attempting to uplift remaining variables inzp[1]:5 [ plus::return ]
+Uplifting [plus] best 77 combination zp[1]:5 [ plus::return ] 
+Attempting to uplift remaining variables inzp[1]:6 [ plus::a ]
+Uplifting [plus] best 77 combination zp[1]:6 [ plus::a ] 
+Allocated (was zp[1]:3) zp[1]:2 [ plus::b ]
+Allocated (was zp[1]:5) zp[1]:3 [ plus::return ]
+Allocated (was zp[1]:6) zp[1]:4 [ plus::a ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -206,11 +206,11 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label BGCOL = $d021
 .segment Code
   // plus
-// plus(byte zp(3) a, byte zp(4) b)
+// __zp(3) char plus(__zp(4) char a, __zp(2) char b)
 plus: {
-    .label return = 2
-    .label a = 3
-    .label b = 4
+    .label a = 4
+    .label b = 2
+    .label return = 3
     // [0] plus::$0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
     lda.z a
     clc
@@ -234,7 +234,7 @@ main: {
     // [5] plus::b = 1 -- vbuz1=vbuc1 
     lda #1
     sta.z plus.b
-    // [6] callexecute plus  -- jsr 
+    // [6] callexecute plus  -- call_vprc1 
     jsr plus
     // [7] main::a#1 = plus::return -- vbuaa=vbuz1 
     lda.z plus.return
@@ -244,7 +244,7 @@ main: {
     sta.z plus.a
     // [10] plus::b = main::a#1 -- vbuz1=vbuaa 
     sta.z plus.b
-    // [11] callexecute plus  -- jsr 
+    // [11] callexecute plus  -- call_vprc1 
     jsr plus
     // [12] main::a#2 = plus::return -- vbuaa=vbuz1 
     lda.z plus.return
@@ -270,21 +270,21 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* BGCOL = (byte*) 53281
+__constant char * const BGCOL = (char *) 53281
 void main()
-byte main::a
-byte main::a#1 reg byte a 2.6666666666666665
-byte main::a#2 reg byte a 4.0
-__varcall byte plus(byte plus::a , byte plus::b)
-byte~ plus::$0 reg byte a 22.0
-byte plus::a loadstore zp[1]:3 3.75
-byte plus::b loadstore zp[1]:4 7.5
-byte plus::return loadstore zp[1]:2 3.75
+char main::a
+char main::a#1 // reg byte a 2.6666666666666665
+char main::a#2 // reg byte a 4.0
+__varcall char plus(char a , char b)
+char plus::$0 // reg byte a 22.0
+__loadstore char plus::a // zp[1]:4 3.75
+__loadstore char plus::b // zp[1]:2 7.5
+__loadstore char plus::return // zp[1]:3 3.75
 
 reg byte a [ plus::$0 ]
-zp[1]:2 [ plus::return ]
-zp[1]:3 [ plus::a ]
-zp[1]:4 [ plus::b ]
+zp[1]:3 [ plus::return ]
+zp[1]:4 [ plus::a ]
+zp[1]:2 [ plus::b ]
 reg byte a [ main::a#1 ]
 reg byte a [ main::a#2 ]
 
@@ -308,11 +308,11 @@ Score: 67
   .label BGCOL = $d021
 .segment Code
   // plus
-// plus(byte zp(3) a, byte zp(4) b)
+// __zp(3) char plus(__zp(4) char a, __zp(2) char b)
 plus: {
-    .label return = 2
-    .label a = 3
-    .label b = 4
+    .label a = 4
+    .label b = 2
+    .label return = 3
     // a+b
     // [0] plus::$0 = plus::a + plus::b -- vbuaa=vbuz1_plus_vbuz2 
     lda.z a
@@ -337,7 +337,7 @@ main: {
     sta.z plus.a
     // [5] plus::b = 1 -- vbuz1=vbuc1 
     sta.z plus.b
-    // [6] callexecute plus  -- jsr 
+    // [6] callexecute plus  -- call_vprc1 
     jsr plus
     // a = plus(a, 1)
     // [7] main::a#1 = plus::return -- vbuaa=vbuz1 
@@ -350,7 +350,7 @@ main: {
     sta.z plus.a
     // [10] plus::b = main::a#1 -- vbuz1=vbuaa 
     sta.z plus.b
-    // [11] callexecute plus  -- jsr 
+    // [11] callexecute plus  -- call_vprc1 
     jsr plus
     // a = plus(a, a)
     // [12] main::a#2 = plus::return -- vbuaa=vbuz1 

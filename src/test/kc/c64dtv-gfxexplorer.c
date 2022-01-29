@@ -1,8 +1,8 @@
 // Interactive Explorer for C64DTV Screen Modes
 #include <c64dtv.h>
-#include <print.h>
-#include <keyboard.h>
-#include <bitmap-draw.h>
+#include <c64-print.h>
+#include <c64-keyboard.h>
+#include <c64-bitmap.h>
 
 void main() {
     asm { sei }  // Disable normal interrupt (prevent keyboard reading glitches and allows to hide basic/kernal)
@@ -22,15 +22,15 @@ void main() {
 }
 
 // VIC Screens
-byte* const VICII_SCREEN0 = $4000;
-byte* const VICII_SCREEN1 = $4400;
-byte* const VICII_SCREEN2 = $4800;
-byte* const VICII_SCREEN3 = $4c00;
-byte* const VICII_SCREEN4 = $5000;
+byte* const VICII_SCREEN0 = (byte*)$4000;
+byte* const VICII_SCREEN1 = (byte*)$4400;
+byte* const VICII_SCREEN2 = (byte*)$4800;
+byte* const VICII_SCREEN3 = (byte*)$4c00;
+byte* const VICII_SCREEN4 = (byte*)$5000;
 // VIC Charset from ROM
-byte* const VICII_CHARSET_ROM = $5800;
+byte* const VICII_CHARSET_ROM = (byte*)$5800;
 // VIC Bitmap
-byte* const VICII_BITMAP = $6000;
+byte* const VICII_BITMAP = (byte*)$6000;
 
 // 8BPP Chunky Bitmap (contains 8bpp pixels)
 const dword PLANE_8BPP_CHUNKY = $20000;
@@ -110,9 +110,9 @@ byte* get_VICII_charset(byte idx) {
 }
 
 // Screen containing the FORM
-byte* const FORM_SCREEN = $0400;
+byte* const FORM_SCREEN = (byte*)$0400;
 // Charset used for the FORM
-byte* const FORM_CHARSET = $1800; // Charset ROM
+byte* const FORM_CHARSET = (byte*)$1800; // Charset ROM
 
 byte FORM_TEXT[] =
      " C64 DTV Graphics Mode Explorer         @"
@@ -324,7 +324,7 @@ void gfx_mode() {
     if(*form_ctrl_bmm!=0) {
         VICII_control = VICII_control | VICII_BMM;
     }
-    *VICII_CONTROL = VICII_control;
+    *VICII_CONTROL1 = VICII_control;
     byte VICII_control2 = VICII_CSEL;
     if(*form_ctrl_mcm!=0) {
         VICII_control2 = VICII_control2 | VICII_MCM;
@@ -334,9 +334,9 @@ void gfx_mode() {
     // Linear Graphics Plane A Counter
     byte plane_a_offs = *form_a_start_hi*$10|*form_a_start_lo;
     dword plane_a = get_plane(*form_a_pattern) + plane_a_offs;
-    *DTV_PLANEA_START_LO = < < plane_a;
-    *DTV_PLANEA_START_MI = > < plane_a;
-    *DTV_PLANEA_START_HI = < > plane_a;
+    *DTV_PLANEA_START_LO = BYTE0(plane_a);
+    *DTV_PLANEA_START_MI = BYTE1(plane_a);
+    *DTV_PLANEA_START_HI = BYTE2(plane_a);
     *DTV_PLANEA_STEP = *form_a_step_hi*$10|*form_a_step_lo;
     *DTV_PLANEA_MODULO_LO = *form_a_mod_hi*$10|*form_a_mod_lo;
     *DTV_PLANEA_MODULO_HI = 0;
@@ -344,9 +344,9 @@ void gfx_mode() {
     // Linear Graphics Plane B Counter
     byte plane_b_offs = *form_b_start_hi*$10|*form_b_start_lo;
     dword plane_b = get_plane(*form_b_pattern) + plane_b_offs;
-    *DTV_PLANEB_START_LO = < < plane_b;
-    *DTV_PLANEB_START_MI = > < plane_b;
-    *DTV_PLANEB_START_HI = < > plane_b;
+    *DTV_PLANEB_START_LO = BYTE0(plane_b);
+    *DTV_PLANEB_START_MI = BYTE1(plane_b);
+    *DTV_PLANEB_START_HI = BYTE2(plane_b);
     *DTV_PLANEB_STEP = *form_b_step_hi*$10|*form_b_step_lo;
     *DTV_PLANEB_MODULO_LO = *form_b_mod_hi*$10|*form_b_mod_lo;
     *DTV_PLANEB_MODULO_HI = 0;
@@ -355,7 +355,7 @@ void gfx_mode() {
     CIA2->PORT_A_DDR = %00000011; // Set VIC Bank bits to output - all others to input
     CIA2->PORT_A = %00000011 ^ (byte)((word)VICII_SCREEN0/$4000); // Set VIC Bank
     // VIC memory
-    *VICII_MEMORY = (byte)(((word)get_VICII_screen(*form_VICII_screen)&$3fff)/$40)  |   ((>((word)get_VICII_charset(*form_VICII_gfx)&$3fff))/4);
+    *VICII_MEMORY = (byte)(((word)get_VICII_screen(*form_VICII_screen)&$3fff)/$40)  |   ((BYTE1((word)get_VICII_charset(*form_VICII_gfx)&$3fff))/4);
 
     // VIC Colors
     byte* VICII_colors = get_VICII_screen(*form_VICII_cols);
@@ -485,13 +485,13 @@ void gfx_init_screen4() {
 // Initialize VIC bitmap
 void gfx_init_VICII_bitmap() {
     // Draw some lines on the bitmap
-    bitmap_init(VICII_BITMAP);
-    bitmap_clear();
+    bitmap_init(VICII_BITMAP, VICII_SCREEN0);
+    bitmap_clear(BLACK, WHITE);
     byte lines_x[] = { $00, $ff, $ff, $00, $00, $80, $ff, $80, $00, $80 };
     byte lines_y[] = { $00, $00, $c7, $c7, $00, $00, $64, $c7, $64, $00 };
     byte lines_cnt = 9;
     for(byte l=0; l<lines_cnt;l++) {
-        bitmap_line(lines_x[l], lines_x[l+1], lines_y[l], lines_y[l+1]);
+        bitmap_line(lines_x[l], lines_y[l], lines_x[l+1], lines_y[l+1]);
     }
 }
 
@@ -500,13 +500,13 @@ void gfx_init_plane_8bppchunky() {
     // 320x200 8bpp pixels for Plane
     byte gfxbCpuBank = (byte)(PLANE_8BPP_CHUNKY/$4000);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxb = $4000;
+    byte* gfxb = (char*)$4000;
     for(byte y : 0..199) {
         for (word x : 0..319) {
             // If we have crossed to $8000 increase the CPU BANK segment and reset to $4000
             if(gfxb==$8000) {
                 dtvSetCpuBankSegment1(gfxbCpuBank++);
-                gfxb = $4000;
+                gfxb = (byte*)$4000;
             }
             byte c = (byte)(x+y);
             *gfxb++ = c;
@@ -520,7 +520,7 @@ void gfx_init_plane_8bppchunky() {
 void gfx_init_plane_horisontal() {
     byte gfxbCpuBank = (byte)(PLANE_HORISONTAL/$4000);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxa = $4000 + (PLANE_HORISONTAL & $3fff);
+    byte* gfxa = (char*)$4000 + (PLANE_HORISONTAL & $3fff);
     for(byte ay : 0..199) {
         for (byte ax : 0..39) {
             if((ay&4)==0) {
@@ -538,7 +538,7 @@ void gfx_init_plane_horisontal() {
 void gfx_init_plane_horisontal2() {
     byte gfxbCpuBank = (byte)(PLANE_HORISONTAL2/$4000);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxa = $4000 + (PLANE_HORISONTAL2 & $3fff);
+    byte* gfxa = (char*)$4000 + (PLANE_HORISONTAL2 & $3fff);
     byte row_bitmask[] = { %00000000, %01010101, %10101010, %11111111 };
     for(byte ay : 0..199) {
         for (byte ax : 0..39) {
@@ -554,7 +554,7 @@ void gfx_init_plane_horisontal2() {
 void gfx_init_plane_vertical() {
     byte gfxbCpuBank = (byte)(PLANE_VERTICAL/$4000);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxb = $4000 + (PLANE_VERTICAL & $3fff);
+    byte* gfxb = (char*)$4000 + (PLANE_VERTICAL & $3fff);
     for(byte by : 0..199) {
         for ( byte bx : 0..39) {
             *gfxb++ = %00001111;
@@ -569,7 +569,7 @@ void gfx_init_plane_charset8() {
     // 8bpp cells for Plane B (charset) - ROM charset with 256 colors
     byte gfxbCpuBank = (byte)(PLANE_CHARSET8/$4000);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxa = $4000 + (PLANE_CHARSET8 & $3fff);
+    byte* gfxa = (char*)$4000 + (PLANE_CHARSET8 & $3fff);
     byte* chargen = CHARGEN;
     *PROCPORT = PROCPORT_RAM_CHARROM;
     byte col = 0;
@@ -609,9 +609,9 @@ void gfx_init_plane_full() {
 
 // Initialize 320*200 1bpp pixel ($2000) plane with identical bytes
 void gfx_init_plane_fill(dword plane_addr, byte fill) {
-    byte gfxbCpuBank = < >(plane_addr*4);
+    byte gfxbCpuBank = BYTE2(plane_addr*4);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxb = $4000 + (<plane_addr & $3fff);
+    byte* gfxb = (byte*)$4000 + (WORD0(plane_addr) & $3fff);
     for(byte by : 0..199) {
         for ( byte bx : 0..39) {
                 *gfxb++ = fill;
@@ -641,8 +641,8 @@ void form_mode() {
     // DTV Graphics Bank
     *DTV_GRAPHICS_VIC_BANK = (byte)((dword)FORM_CHARSET/$10000);
     // DTV Color Bank
-    *DTV_COLOR_BANK_LO = <((word)(DTV_COLOR_BANK_DEFAULT/$400));
-    *DTV_COLOR_BANK_HI = >((word)(DTV_COLOR_BANK_DEFAULT/$400));
+    *DTV_COLOR_BANK_LO = BYTE0((word)(DTV_COLOR_BANK_DEFAULT/$400));
+    *DTV_COLOR_BANK_HI = BYTE1((word)(DTV_COLOR_BANK_DEFAULT/$400));
     // VIC Graphics Bank
     CIA2->PORT_A_DDR = %00000011; // Set VIC Bank bits to output - all others to input
     CIA2->PORT_A = %00000011 ^ (byte)((word)FORM_CHARSET/$4000); // Set VIC Bank
@@ -654,8 +654,8 @@ void form_mode() {
     // VIC Memory Pointers
     VICII->MEMORY =  (byte)((((word)FORM_SCREEN&$3fff)/$40)|(((word)FORM_CHARSET&$3fff)/$400));
     // DTV Plane A to FORM_SCREEN also
-    *DTV_PLANEA_START_LO = < FORM_SCREEN;
-    *DTV_PLANEA_START_MI = > FORM_SCREEN;
+    *DTV_PLANEA_START_LO = BYTE0(FORM_SCREEN);
+    *DTV_PLANEA_START_MI = BYTE1(FORM_SCREEN);
     *DTV_PLANEA_START_HI = 0;
     // DTV Palette - default
     for(byte i : 0..$f) {
@@ -702,8 +702,8 @@ void form_set_screen(byte* screen) {
     // Calculate the field line table
     byte* line = screen;
     for(byte y: 0..24) {
-        form_line_lo[y] = <line;
-        form_line_hi[y] = >line;
+        form_line_lo[y] = BYTE0(line);
+        form_line_hi[y] = BYTE1(line);
         line = line + 40;
     }
 }
@@ -712,7 +712,7 @@ void form_set_screen(byte* screen) {
 // field_idx is the index of the field to get the screen address for
 byte* form_field_ptr(byte field_idx) {
     byte y = form_fields_y[field_idx];
-    byte* line = (byte*) { form_line_hi[y], form_line_lo[y] };
+    byte* line = (byte*) MAKEWORD( form_line_hi[y], form_line_lo[y] );
     byte x = form_fields_x[field_idx];
     byte* field = line+x;
     return field;

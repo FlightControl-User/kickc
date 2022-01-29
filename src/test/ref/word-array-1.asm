@@ -16,7 +16,7 @@ main: {
     sta.z idx
     tax
   __b1:
-    // w = words[i]
+    // word w = words[i]
     txa
     asl
     tay
@@ -24,17 +24,17 @@ main: {
     sta.z w
     lda words+1,y
     sta.z w+1
-    // >w
-    // SCREEN[idx++] = >w
+    // BYTE1(w)
+    // SCREEN[idx++] = BYTE1(w)
     ldy.z idx
     sta SCREEN,y
-    // SCREEN[idx++] = >w;
+    // SCREEN[idx++] = BYTE1(w);
     iny
-    // <w
+    // BYTE0(w)
     lda.z w
-    // SCREEN[idx++] = <w
+    // SCREEN[idx++] = BYTE0(w)
     sta SCREEN,y
-    // SCREEN[idx++] = <w;
+    // SCREEN[idx++] = BYTE0(w);
     iny
     tya
     // idx++;

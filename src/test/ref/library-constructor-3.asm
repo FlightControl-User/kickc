@@ -8,14 +8,14 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  .label sym = 2
-  .label SCREEN = 3
+  .label sym = 4
+  .label SCREEN = 2
 .segment Code
 __start: {
-    // sym
+    // volatile char sym
     lda #0
     sta.z sym
-    // SCREEN
+    // char * volatile SCREEN
     sta.z SCREEN
     sta.z SCREEN+1
     // #pragma constructor_for(init_1, print)
@@ -26,7 +26,7 @@ __start: {
     rts
 }
 init_2: {
-    // SCREEN = 0x0400
+    // SCREEN = (char*)0x0400
     lda #<$400
     sta.z SCREEN
     lda #>$400

@@ -12,7 +12,7 @@
   .label idx = 3
 .segment Code
 __start: {
-    // idx
+    // volatile char __address(0x03) idx
     lda #0
     sta.z idx
     jsr main
@@ -34,7 +34,7 @@ main: {
     // }
     rts
 }
-// print(byte zp(2) ch)
+// void print(__zp(2) volatile char ch)
 print: {
     .label ch = 2
     // asm

@@ -1,5 +1,5 @@
 Resolved forward reference irq to __interrupt(hardware_clobber) void irq()
-Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 
 CONTROL FLOW GRAPH SSA
 
@@ -8,8 +8,8 @@ main: scope:[main]  from __start
   asm { sei  }
   *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   *PROCPORT = PROCPORT_RAM_IO
-  *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
-  *VICII_CONTROL = *VICII_CONTROL | $80
+  *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   *RASTER = 0
   *IRQ_ENABLE = IRQ_RASTER
   *HARDWARE_IRQ = &irq
@@ -27,7 +27,7 @@ main::@return: scope:[main]  from main::@1
 
 __interrupt(hardware_clobber) void irq()
 irq: scope:[irq]  from
-  call do_irq 
+  call do_irq
   to:irq::@1
 irq::@1: scope:[irq]  from irq
   to:irq::@return
@@ -47,7 +47,7 @@ do_irq::@return: scope:[do_irq]  from do_irq
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -56,48 +56,48 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* BG_COLOR = (byte*)$d021
-const nomodify byte BLACK = 0
-const nomodify byte* BORDER_COLOR = (byte*)$d020
-const nomodify struct MOS6526_CIA* CIA1 = (struct MOS6526_CIA*)$dc00
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify void()** HARDWARE_IRQ = (void()**)$fffe
-const nomodify byte* IRQ_ENABLE = (byte*)$d01a
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*)$d019
-const byte OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-const nomodify byte* PROCPORT = (byte*)1
-const nomodify byte* PROCPORT_DDR = (byte*)0
-const nomodify byte PROCPORT_DDR_MEMORY_MASK = 7
-const nomodify byte PROCPORT_RAM_IO = 5
-const nomodify byte* RASTER = (byte*)$d012
-const nomodify byte* VICII_CONTROL = (byte*)$d011
-const nomodify byte WHITE = 1
+__constant char * const BG_COLOR = (char *)$d021
+__constant const char BLACK = 0
+__constant char * const BORDER_COLOR = (char *)$d020
+__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
+__constant char * const IRQ_ENABLE = (char *)$d01a
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *)$d019
+__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+__constant char * const PROCPORT = (char *)1
+__constant char * const PROCPORT_DDR = (char *)0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant char * const RASTER = (char *)$d012
+__constant char * const VICII_CONTROL1 = (char *)$d011
+__constant const char WHITE = 1
 void __start()
 void do_irq()
 __interrupt(hardware_clobber) void irq()
 void main()
 
-Adding number conversion cast (unumber) $80 in *VICII_CONTROL = *VICII_CONTROL | $80
+Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast *RASTER = (unumber)0
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 53266
-Simplifying constant pointer cast (byte*) 53280
-Simplifying constant pointer cast (byte*) 53281
-Simplifying constant pointer cast (byte*) 53265
-Simplifying constant pointer cast (byte*) 53273
-Simplifying constant pointer cast (byte*) 53274
-Simplifying constant pointer cast (byte*) 0
-Simplifying constant pointer cast (byte*) 1
-Simplifying constant pointer cast (struct MOS6526_CIA*) 56320
-Simplifying constant pointer cast (void()**) 65534
+Simplifying constant pointer cast (char *) 53266
+Simplifying constant pointer cast (char *) 53280
+Simplifying constant pointer cast (char *) 53281
+Simplifying constant pointer cast (char *) 53265
+Simplifying constant pointer cast (char *) 53273
+Simplifying constant pointer cast (char *) 53274
+Simplifying constant pointer cast (char *) 0
+Simplifying constant pointer cast (char *) 1
+Simplifying constant pointer cast (struct MOS6526_CIA *) 56320
+Simplifying constant pointer cast (void (**)()) 65534
 Simplifying constant integer cast $80
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $80
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) $80
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 if() condition always true - replacing block destination [9] if(true) goto main::@2
 Successful SSA optimization Pass2ConstantIfs
@@ -126,7 +126,7 @@ FINAL CONTROL FLOW GRAPH
 __interrupt(hardware_clobber) void irq()
 irq: scope:[irq]  from
   [0] phi()
-  [1] call do_irq 
+  [1] call do_irq
   to:irq::@return
 irq::@return: scope:[irq]  from irq
   [2] return 
@@ -137,8 +137,8 @@ main: scope:[main]  from
   asm { sei  }
   [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
   [5] *PROCPORT = PROCPORT_RAM_IO
-  [6] *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
-  [7] *VICII_CONTROL = *VICII_CONTROL | $80
+  [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR
+  [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   [8] *RASTER = 0
   [9] *IRQ_ENABLE = IRQ_RASTER
   [10] *HARDWARE_IRQ = &irq
@@ -170,8 +170,8 @@ REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] return  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *PROCPORT = PROCPORT_RAM_IO [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [7] *VICII_CONTROL = *VICII_CONTROL | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *RASTER = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *IRQ_ENABLE = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] *HARDWARE_IRQ = &irq [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -188,21 +188,24 @@ Uplift Scope [irq]
 Uplift Scope [do_irq] 
 Uplift Scope [] 
 
-Uplifting [MOS6526_CIA] best 425 combination 
-Uplifting [MOS6569_VICII] best 425 combination 
-Uplifting [MOS6581_SID] best 425 combination 
-Uplifting [main] best 425 combination 
-Uplifting [irq] best 425 combination 
-Uplifting [do_irq] best 425 combination 
-Uplifting [] best 425 combination 
+Uplifting [MOS6526_CIA] best 423 combination 
+Uplifting [MOS6569_VICII] best 423 combination 
+Uplifting [MOS6581_SID] best 423 combination 
+Uplifting [main] best 423 combination 
+Uplifting [irq] best 423 combination 
+Uplifting [do_irq] best 423 combination 
+Uplifting [] best 423 combination 
 Interrupt procedure irq clobbers AnzPS
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
 // A minimal working raster hardware IRQ with clobber-based register savings
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-hardware-clobber-jsr.prg", type="prg", segments="Program"]
@@ -213,33 +216,54 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Basic
 :BasicUpstart(main)
   // Global Constants & labels
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const WHITE = 1
   .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
-  .label VICII_CONTROL = $d011
-  // VIC II IRQ Status Register
+  /// $D011 Control Register #1
+  /// - Bit#0-#2: YSCROLL Screen Soft Scroll Vertical
+  /// - Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
+  /// - Bit#4: DEN Switch VIC-II output on/off
+  /// - Bit#5: BMM Turn Bitmap Mode on/off
+  /// - Bit#6: ECM Turn Extended Color Mode on/off
+  /// - Bit#7: RST8 9th Bit for $D012 Rasterline counter
+  /// Initial Value: %10011011
+  .label VICII_CONTROL1 = $d011
+  /// VIC II IRQ Status Register
   .label IRQ_STATUS = $d019
-  // VIC II IRQ Enable Register
+  /// VIC II IRQ Enable Register
   .label IRQ_ENABLE = $d01a
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
 .segment Code
   // irq
@@ -247,7 +271,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 irq: {
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     sta rega+1
-    // [1] call do_irq 
+    // [1] call do_irq
     jsr do_irq
     jmp __breturn
     // irq::@return
@@ -265,19 +289,19 @@ main: {
     // [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
     // Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // [5] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
-    // [6] *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    sta.z PROCPORT
+    // [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
-    // [7] *VICII_CONTROL = *VICII_CONTROL | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
+    // [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     // [8] *RASTER = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta RASTER
@@ -331,23 +355,23 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* BG_COLOR = (byte*) 53281
-const nomodify byte BLACK = 0
-const nomodify byte* BORDER_COLOR = (byte*) 53280
-const nomodify struct MOS6526_CIA* CIA1 = (struct MOS6526_CIA*) 56320
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify void()** HARDWARE_IRQ = (void()**) 65534
-const nomodify byte* IRQ_ENABLE = (byte*) 53274
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*) 53273
-const byte OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-const nomodify byte* PROCPORT = (byte*) 1
-const nomodify byte* PROCPORT_DDR = (byte*) 0
-const nomodify byte PROCPORT_DDR_MEMORY_MASK = 7
-const nomodify byte PROCPORT_RAM_IO = 5
-const nomodify byte* RASTER = (byte*) 53266
-const nomodify byte* VICII_CONTROL = (byte*) 53265
-const nomodify byte WHITE = 1
+__constant char * const BG_COLOR = (char *) 53281
+__constant const char BLACK = 0
+__constant char * const BORDER_COLOR = (char *) 53280
+__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
+__constant char * const IRQ_ENABLE = (char *) 53274
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *) 53273
+__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+__constant char * const PROCPORT = (char *) 1
+__constant char * const PROCPORT_DDR = (char *) 0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant char * const RASTER = (char *) 53266
+__constant char * const VICII_CONTROL1 = (char *) 53265
+__constant const char WHITE = 1
 void do_irq()
 __interrupt(hardware_clobber) void irq()
 void main()
@@ -355,13 +379,16 @@ void main()
 
 
 FINAL ASSEMBLER
-Score: 296
+Score: 294
 
   // File Comments
 // A minimal working raster hardware IRQ with clobber-based register savings
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-hardware-clobber-jsr.prg", type="prg", segments="Program"]
@@ -372,33 +399,54 @@ Score: 296
 .segment Basic
 :BasicUpstart(main)
   // Global Constants & labels
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const WHITE = 1
   .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
-  .label VICII_CONTROL = $d011
-  // VIC II IRQ Status Register
+  /// $D011 Control Register #1
+  /// - Bit#0-#2: YSCROLL Screen Soft Scroll Vertical
+  /// - Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
+  /// - Bit#4: DEN Switch VIC-II output on/off
+  /// - Bit#5: BMM Turn Bitmap Mode on/off
+  /// - Bit#6: ECM Turn Extended Color Mode on/off
+  /// - Bit#7: RST8 9th Bit for $D012 Rasterline counter
+  /// Initial Value: %10011011
+  .label VICII_CONTROL1 = $d011
+  /// VIC II IRQ Status Register
   .label IRQ_STATUS = $d019
-  // VIC II IRQ Enable Register
+  /// VIC II IRQ Enable Register
   .label IRQ_ENABLE = $d01a
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
 .segment Code
   // irq
@@ -407,7 +455,7 @@ irq: {
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     sta rega+1
     // do_irq()
-    // [1] call do_irq 
+    // [1] call do_irq
     jsr do_irq
     // irq::@return
     // }
@@ -426,22 +474,22 @@ main: {
     // [4] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
     // Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     // [5] *PROCPORT = PROCPORT_RAM_IO -- _deref_pbuc1=vbuc2 
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
-    // [6] *((byte*)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+    // [6] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
     sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
-    // *VICII_CONTROL |=$80
-    // [7] *VICII_CONTROL = *VICII_CONTROL | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
+    // *VICII_CONTROL1 |=$80
+    // [7] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     // *RASTER = $00
     // [8] *RASTER = 0 -- _deref_pbuc1=vbuc2 
     lda #0

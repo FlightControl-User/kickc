@@ -20,7 +20,7 @@ main: {
     pla
     pla
     // *ptr = call1(1,2)
-    sta ptr
+    sta.z ptr
     // call1(3,4)
     lda #3
     pha
@@ -30,50 +30,48 @@ main: {
     pla
     pla
     // *ptr = call1(3,4)
-    sta ptr
+    sta.z ptr
     // call2(1,2)
-    lda #1
-    sta.z call2.param1
     lda #2
-    sta.z call2.param2
+    ldx #1
     jsr call2
+    // call2(1,2)
     lda.z call2.return
     // *ptr = call2(1,2)
-    sta ptr
+    sta.z ptr
     // call2(3,4)
-    lda #3
-    sta.z call2.param1
     lda #4
-    sta.z call2.param2
+    ldx #3
     jsr call2
+    // call2(3,4)
     lda.z call2.return
     // *ptr = call2(3,4)
-    sta ptr
+    sta.z ptr
     // call3(1,2)
     lda #2
     ldx #1
     jsr call3
     // call3(1,2)
     // *ptr = call3(1,2)
-    sta ptr
+    sta.z ptr
     // call3(3,4)
     lda #4
     ldx #3
     jsr call3
     // call3(3,4)
     // *ptr = call3(3,4)
-    sta ptr
+    sta.z ptr
     // }
     rts
 }
 .segment RomCode
 // A stack based ROM function that will transfer all parameters and return values through the stack.
-// call1(byte zp(4) param1, byte register(A) param2)
+// __register(A) char call1(__zp(2) char param1, __register(A) char param2)
 call1: {
     .const OFFSET_STACK_PARAM1 = 1
     .const OFFSET_STACK_PARAM2 = 0
-    .const OFFSET_STACK_RETURN = 1
-    .label param1 = 4
+    .const OFFSET_STACK_RETURN_1 = 1
+    .label param1 = 2
     tsx
     lda STACK_BASE+OFFSET_STACK_PARAM1,x
     sta.z param1
@@ -84,26 +82,24 @@ call1: {
     adc.z param1
     // }
     tsx
-    sta STACK_BASE+OFFSET_STACK_RETURN,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_1,x
     rts
 }
 // A memory based ROM function that will transfer all parameters and return values through zeropage.
-// call2(byte zp(4) param1, byte zp(2) param2)
+// __zp(2) char call2(__register(X) char param1, __register(A) char param2)
 call2: {
-    .label return = 3
-    .label param1 = 4
-    .label param2 = 2
+    .label return = 2
     // param1+param2
-    lda.z param1
+    stx.z $ff
     clc
-    adc.z param2
+    adc.z $ff
     // return param1+param2;
     sta.z return
     // }
     rts
 }
 // A "normal" optimized ROM function that will transfer parameters and return value through registers or zeropage.
-// call3(byte register(X) param1, byte register(A) param2)
+// __register(A) char call3(__register(X) char param1, __register(A) char param2)
 call3: {
     // param1+param2
     stx.z $ff

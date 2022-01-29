@@ -6,11 +6,11 @@
 int ball_y[8] = {  50, 100, -200, 12, -100, 75, 0, -121 } ;
 
 void main() {
-    char* const screen = 0x0400;
+    char* const screen = (char*)0x0400;
     char hit_check=scan_for_lowest();
     screen[0] = hit_check;
-    screen[2] = <ball_y[hit_check];
-    screen[3] = >ball_y[hit_check];
+    screen[2] = BYTE0(ball_y[hit_check]);
+    screen[3] = BYTE1(ball_y[hit_check]);
 }
 
 byte scan_for_lowest() {

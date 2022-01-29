@@ -6,7 +6,7 @@ void main()
 main: scope:[main]  from __start
   asm { sei  }
   *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
-  *VICII_CONTROL = *VICII_CONTROL | $80
+  *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   *RASTER = 0
   *IRQ_ENABLE = IRQ_RASTER
   *KERNEL_IRQ = &irq
@@ -28,7 +28,7 @@ irq::@return: scope:[irq]  from irq
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -37,38 +37,38 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* BG_COLOR = (byte*)$d020
-const nomodify byte BLACK = 0
-const nomodify byte* CIA1_INTERRUPT = (byte*)$dc0d
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify byte* IRQ_ENABLE = (byte*)$d01a
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*)$d019
-const nomodify void()** KERNEL_IRQ = (void()**)$314
-const nomodify byte* RASTER = (byte*)$d012
-const nomodify byte* VICII_CONTROL = (byte*)$d011
-const nomodify byte WHITE = 1
+__constant char * const BG_COLOR = (char *)$d020
+__constant const char BLACK = 0
+__constant char * const CIA1_INTERRUPT = (char *)$dc0d
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const IRQ_ENABLE = (char *)$d01a
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *)$d019
+__constant void (** const KERNEL_IRQ)() = (void (**)())$314
+__constant char * const RASTER = (char *)$d012
+__constant char * const VICII_CONTROL1 = (char *)$d011
+__constant const char WHITE = 1
 void __start()
 __interrupt(rom_sys_c64) void irq()
 void main()
 
-Adding number conversion cast (unumber) $80 in *VICII_CONTROL = *VICII_CONTROL | $80
+Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast *RASTER = (unumber)0
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (void()**) 788
-Simplifying constant pointer cast (byte*) 53266
-Simplifying constant pointer cast (byte*) 53265
-Simplifying constant pointer cast (byte*) 53273
-Simplifying constant pointer cast (byte*) 53274
-Simplifying constant pointer cast (byte*) 53280
-Simplifying constant pointer cast (byte*) 56333
+Simplifying constant pointer cast (void (**)()) 788
+Simplifying constant pointer cast (char *) 53266
+Simplifying constant pointer cast (char *) 53265
+Simplifying constant pointer cast (char *) 53273
+Simplifying constant pointer cast (char *) 53274
+Simplifying constant pointer cast (char *) 53280
+Simplifying constant pointer cast (char *) 56333
 Simplifying constant integer cast $80
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $80
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) $80
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -96,7 +96,7 @@ void main()
 main: scope:[main]  from
   asm { sei  }
   [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR
-  [6] *VICII_CONTROL = *VICII_CONTROL | $80
+  [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80
   [7] *RASTER = 0
   [8] *IRQ_ENABLE = IRQ_RASTER
   [9] *KERNEL_IRQ = &irq
@@ -118,7 +118,7 @@ Statement [0] *BG_COLOR = WHITE [ ] (  [ ] { }  ) always clobbers reg byte a
 Statement [1] *BG_COLOR = BLACK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *IRQ_STATUS = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *VICII_CONTROL = *VICII_CONTROL | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] *RASTER = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *IRQ_ENABLE = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *KERNEL_IRQ = &irq [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -151,7 +151,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   .const CIA_INTERRUPT_CLEAR = $7f
   .label KERNEL_IRQ = $314
   .label RASTER = $d012
-  .label VICII_CONTROL = $d011
+  .label VICII_CONTROL1 = $d011
   .label IRQ_STATUS = $d019
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
@@ -186,11 +186,11 @@ main: {
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
     sta CIA1_INTERRUPT
-    // [6] *VICII_CONTROL = *VICII_CONTROL | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
+    // [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     // [7] *RASTER = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta RASTER
@@ -223,17 +223,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* BG_COLOR = (byte*) 53280
-const nomodify byte BLACK = 0
-const nomodify byte* CIA1_INTERRUPT = (byte*) 56333
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify byte* IRQ_ENABLE = (byte*) 53274
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*) 53273
-const nomodify void()** KERNEL_IRQ = (void()**) 788
-const nomodify byte* RASTER = (byte*) 53266
-const nomodify byte* VICII_CONTROL = (byte*) 53265
-const nomodify byte WHITE = 1
+__constant char * const BG_COLOR = (char *) 53280
+__constant const char BLACK = 0
+__constant char * const CIA1_INTERRUPT = (char *) 56333
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const IRQ_ENABLE = (char *) 53274
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *) 53273
+__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
+__constant char * const RASTER = (char *) 53266
+__constant char * const VICII_CONTROL1 = (char *) 53265
+__constant const char WHITE = 1
 __interrupt(rom_sys_c64) void irq()
 void main()
 
@@ -260,7 +260,7 @@ Score: 98
   .const CIA_INTERRUPT_CLEAR = $7f
   .label KERNEL_IRQ = $314
   .label RASTER = $d012
-  .label VICII_CONTROL = $d011
+  .label VICII_CONTROL1 = $d011
   .label IRQ_STATUS = $d019
   .label IRQ_ENABLE = $d01a
   .label BG_COLOR = $d020
@@ -299,12 +299,12 @@ main: {
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
     sta CIA1_INTERRUPT
-    // *VICII_CONTROL |=$80
-    // [6] *VICII_CONTROL = *VICII_CONTROL | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
+    // *VICII_CONTROL1 |=$80
+    // [6] *VICII_CONTROL1 = *VICII_CONTROL1 | $80 -- _deref_pbuc1=_deref_pbuc1_bor_vbuc2 
     // Set raster line to $100
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     // *RASTER = $00
     // [7] *RASTER = 0 -- _deref_pbuc1=vbuc2 
     lda #0

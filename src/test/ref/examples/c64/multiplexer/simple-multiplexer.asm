@@ -1,7 +1,10 @@
 // A simple usage of the flexible sprite multiplexer routine
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="simple-multiplexer.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,10 +13,17 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
+  /// $D011 Control Register #1 Bit#7: RST8 9th Bit for $D012 Rasterline counter
   .const VICII_RST8 = $80
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const GREEN = 5
   // The number of sprites in the multiplexer
@@ -21,41 +31,47 @@
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   // Location of screen & sprites
   .label SCREEN = $400
   // The address of the sprite pointers on the current screen (screen+0x3f8).
-  .label PLEX_SCREEN_PTR = 6
+  .label PLEX_SCREEN_PTR = $c
   // The index in the PLEX tables of the next sprite to show
-  .label plex_show_idx = 8
+  .label plex_show_idx = 7
   // The index the next sprite to use for showing (sprites are used round-robin)
-  .label plex_sprite_idx = 9
+  .label plex_sprite_idx = 8
   // The MSB bit of the next sprite to use for showing
-  .label plex_sprite_msb = $a
+  .label plex_sprite_msb = 6
   // The index of the sprite that is free next. Since sprites are used round-robin this moves forward each time a sprite is shown.
-  .label plex_free_next = $b
+  .label plex_free_next = 9
 .segment Code
 __start: {
-    // PLEX_SCREEN_PTR = 0x400+0x3f8
+    // char* volatile PLEX_SCREEN_PTR = (char*)0x400+0x3f8
     lda #<$400+$3f8
     sta.z PLEX_SCREEN_PTR
     lda #>$400+$3f8
     sta.z PLEX_SCREEN_PTR+1
-    // plex_show_idx=0
+    // volatile char plex_show_idx=0
     lda #0
     sta.z plex_show_idx
-    // plex_sprite_idx=0
+    // volatile char plex_sprite_idx=0
     sta.z plex_sprite_idx
-    // plex_sprite_msb=1
+    // volatile char plex_sprite_msb=1
     lda #1
     sta.z plex_sprite_msb
-    // plex_free_next = 0
+    // volatile char plex_free_next = 0
     lda #0
     sta.z plex_free_next
     jsr main
@@ -74,7 +90,7 @@ main: {
 // Initialize the program
 init: {
     // Set the x-positions & pointers
-    .label xp = 2
+    .label xp = $a
     // *D011 = VICII_DEN | VICII_RSEL | 3
     lda #VICII_DEN|VICII_RSEL|3
     sta D011
@@ -129,8 +145,7 @@ init: {
 // The raster loop
 loop: {
     // The current index into the y-sine
-    .label sin_idx = 4
-    .label plexFreeNextYpos1_return = $c
+    .label sin_idx = $e
     .label ss = 5
     lda #0
     sta.z sin_idx
@@ -180,12 +195,12 @@ loop: {
     // return PLEX_FREE_YPOS[plex_free_next];
     ldy.z plex_free_next
     lda PLEX_FREE_YPOS,y
-    sta.z plexFreeNextYpos1_return
   __b8:
     // while(VICII->RASTER<rasterY)
-    lda VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
-    cmp.z plexFreeNextYpos1_return
-    bcc __b8
+    cmp VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER
+    beq !+
+    bcs __b8
+  !:
     // (VICII->BORDER_COLOR)++;
     inc VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // plexShowSprite()
@@ -201,6 +216,7 @@ loop: {
     jmp __b2
 }
 // Initialize the multiplexer data structures
+// void plexInit(char *screen)
 plexInit: {
     // PLEX_SCREEN_PTR = screen+0x3f8
     lda #<SCREEN+$3f8
@@ -229,17 +245,17 @@ plexInit: {
 //     elements before the marker are shifted right one at a time until encountering one smaller than the current one.
 //      It is then inserted at the spot. Now the marker can move forward.
 plexSort: {
-    .label nxt_idx = $e
-    .label nxt_y = $d
-    .label m = $c
+    .label nxt_idx = 4
+    .label nxt_y = 3
+    .label m = 2
     lda #0
     sta.z m
   __b1:
-    // nxt_idx = PLEX_SORTED_IDX[m+1]
+    // char nxt_idx = PLEX_SORTED_IDX[m+1]
     ldy.z m
     lda PLEX_SORTED_IDX+1,y
     sta.z nxt_idx
-    // nxt_y = PLEX_YPOS[nxt_idx]
+    // char nxt_y = PLEX_YPOS[nxt_idx]
     tay
     lda PLEX_YPOS,y
     sta.z nxt_y
@@ -299,12 +315,12 @@ plexSort: {
 // Show the next sprite.
 // plexSort() prepares showing the sprites
 plexShowSprite: {
-    .label plex_sprite_idx2 = $e
-    // plex_sprite_idx2 = plex_sprite_idx*2
+    .label plex_sprite_idx2 = 2
+    // char plex_sprite_idx2 = plex_sprite_idx*2
     lda.z plex_sprite_idx
     asl
     sta.z plex_sprite_idx2
-    // ypos = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]]
+    // char ypos = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]]
     ldx.z plex_show_idx
     ldy PLEX_SORTED_IDX,x
     lda PLEX_YPOS,y
@@ -331,19 +347,18 @@ plexShowSprite: {
     lda PLEX_PTR,y
     ldy.z plex_sprite_idx
     sta (PLEX_SCREEN_PTR),y
-    // xpos_idx = PLEX_SORTED_IDX[plex_show_idx]
+    // char xpos_idx = PLEX_SORTED_IDX[plex_show_idx]
     ldy.z plex_show_idx
     lda PLEX_SORTED_IDX,y
-    // <PLEX_XPOS[xpos_idx]
+    // SPRITES_XPOS[plex_sprite_idx2] = (char)PLEX_XPOS[xpos_idx]
     asl
     tax
-    lda PLEX_XPOS,x
-    // SPRITES_XPOS[plex_sprite_idx2] = <PLEX_XPOS[xpos_idx]
     ldy.z plex_sprite_idx2
+    lda PLEX_XPOS,x
     sta SPRITES_XPOS,y
-    // >PLEX_XPOS[xpos_idx]
+    // BYTE1(PLEX_XPOS[xpos_idx])
     lda PLEX_XPOS+1,x
-    // if(>PLEX_XPOS[xpos_idx]!=0)
+    // if(BYTE1(PLEX_XPOS[xpos_idx])!=0)
     cmp #0
     bne __b1
     // 0xff^plex_sprite_msb
@@ -367,7 +382,6 @@ plexShowSprite: {
     asl.z plex_sprite_msb
     // if(plex_sprite_msb==0)
     lda.z plex_sprite_msb
-    cmp #0
     bne __breturn
     // plex_sprite_msb = 1
     lda #1

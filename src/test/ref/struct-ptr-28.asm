@@ -16,7 +16,7 @@
 main: {
     .label jesper = 8
     .label henriette = $19
-    // jesper = { 4, "jesper" }
+    // struct Person jesper = { 4, "jesper" }
     ldy #SIZEOF_STRUCT_PERSON
   !:
     lda __0-1,y
@@ -30,7 +30,7 @@ main: {
     lda #>jesper
     sta.z print_person.person+1
     jsr print_person
-    // henriette = { 7, "henriette" }
+    // struct Person henriette = { 7, "henriette" }
     ldy #SIZEOF_STRUCT_PERSON
   !:
     lda __1-1,y
@@ -46,11 +46,11 @@ main: {
     // }
     rts
 }
-// print_person(struct Person* zp(2) person)
+// void print_person(__zp(6) struct Person *person)
 print_person: {
-    .label __1 = 4
-    .label __2 = 6
-    .label person = 2
+    .label __1 = 2
+    .label __2 = 4
+    .label person = 6
     // SCREEN[idx++] = DIGIT[person->id]
     ldy #0
     lda (person),y

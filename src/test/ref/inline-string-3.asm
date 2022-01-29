@@ -14,17 +14,16 @@ main: {
     .label PTR = $9ffe
     .label SCREEN = $400
     .label ptr = 2
-    // *PTR = <STRING
+    // *PTR = BYTE0(STRING)
     lda #<STRING
     sta PTR
-    // *(PTR+1)= >STRING
+    // *(PTR+1)= BYTE1(STRING)
     lda #>STRING
     sta PTR+1
-    // ptr = (byte*) { *(PTR+1), *PTR }
+    // MAKEWORD( *(PTR+1), *PTR )
+    sta.z ptr+1
     lda PTR
     sta.z ptr
-    lda PTR+1
-    sta.z ptr+1
     // *SCREEN = *ptr
     ldy #0
     lda (ptr),y

@@ -1,9 +1,10 @@
 // Calculate the angle to the center of the screen - and show it using font-hex
 // 4.65 million cycles
-// C standard library stdlib.h
-// Implementation of functions found int C stdlib.h / stdlib.c
-// C standard library string.h
-// Functions to manipulate C strings and arrays.
+/// @file
+/// C standard library stdlib.h
+///
+/// Implementation of functions found int C stdlib.h / stdlib.c
+/// NULL pointer
   // Commodore 64 PRG executable file
 .file [name="screen-center-angle.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -12,21 +13,23 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Timer Control - Start/stop timer (0:stop, 1: start)
+  /// Timer Control - Start/stop timer (0:stop, 1: start)
   .const CIA_TIMER_CONTROL_START = 1
-  // Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
+  /// Timer B Control - Timer counts (00:system cycles, 01: CNT pulses, 10: timer A underflow, 11: time A underflow while CNT is high)
   .const CIA_TIMER_CONTROL_B_COUNT_UNDERFLOW_A = $40
   // The number of iterations performed during 16-bit CORDIC atan2 calculation
   .const CORDIC_ITERATIONS_16 = $f
-  // Clock cycles used to start & read the cycle clock by calling clock_start() and clock() once. Can be subtracted when calculating the number of cycles used by a routine.
-  // To make precise cycle measurements interrupts and the display must be disabled so neither steals any cycles from the code.
+  /// Clock cycles used to start & read the cycle clock by calling clock_start() and clock() once. Can be subtracted when calculating the number of cycles used by a routine.
+  /// To make precise cycle measurements interrupts and the display must be disabled so neither steals any cycles from the code.
   .const CLOCKS_PER_INIT = $12
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
   .const OFFSET_STRUCT_MOS6526_CIA_TIMER_B_CONTROL = $f
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // CIA#2 timer A&B as one single 32-bit value
+  /// CIA#2 timer A&B as one single 32-bit value
   .label CIA2_TIMER_AB = $dd04
   .label CHARSET = $2000
   .label SCREEN = $2800
@@ -36,8 +39,8 @@ main: {
     .const toD0182_return = (>(BASE_SCREEN&$3fff)*4)|(>BASE_CHARSET)/4&$f
     .label BASE_SCREEN = $400
     .label BASE_CHARSET = $1000
-    .label __4 = $13
-    .label cyclecount = $13
+    .label __4 = $18
+    .label cyclecount = $18
     // init_font_hex(CHARSET)
     jsr init_font_hex
     // *D018 = toD018(SCREEN, CHARSET)
@@ -49,7 +52,7 @@ main: {
     jsr init_angle_screen
     // clock()
     jsr clock
-    // cyclecount = clock()-CLOCKS_PER_INIT
+    // clock_t cyclecount = clock()-CLOCKS_PER_INIT
     lda.z cyclecount
     sec
     sbc #<CLOCKS_PER_INIT
@@ -72,15 +75,15 @@ main: {
     rts
 }
 // Make charset from proto chars
-// init_font_hex(byte* zp(5) charset)
+// void init_font_hex(__zp($f) char *charset)
 init_font_hex: {
-    .label __0 = $1b
-    .label idx = 8
-    .label proto_lo = 9
-    .label charset = 5
-    .label c1 = 7
-    .label proto_hi = 3
-    .label c = 2
+    .label __0 = $d
+    .label idx = $c
+    .label proto_lo = 8
+    .label charset = $f
+    .label c1 = $e
+    .label proto_hi = $15
+    .label c = $17
     lda #0
     sta.z c
     lda #<FONT_HEX_PROTO
@@ -207,17 +210,18 @@ clock_start: {
 }
 // Populates 1000 bytes (a screen) with values representing the angle to the center.
 // Utilizes symmetry around the  center
+// void init_angle_screen(char *screen)
 init_angle_screen: {
-    .label __7 = $f
-    .label xw = $17
-    .label yw = $19
-    .label angle_w = $f
-    .label ang_w = $1b
-    .label x = 7
-    .label xb = 8
-    .label screen_topline = 3
-    .label screen_bottomline = 5
-    .label y = 2
+    .label __9 = 6
+    .label xw = $13
+    .label yw = $11
+    .label angle_w = 6
+    .label ang_w = $d
+    .label x = $e
+    .label xb = $c
+    .label screen_topline = $15
+    .label screen_bottomline = $f
+    .label y = $17
     lda #<SCREEN+$28*$c
     sta.z screen_bottomline
     lda #>SCREEN+$28*$c
@@ -269,29 +273,28 @@ init_angle_screen: {
     eor #$ff
     sec
     adc #$27
-    // xw = (signed word)(word){ 39-x*2, 0 }
+    // MAKEWORD( 39-x*2, 0 )
     ldy #0
     sta.z xw+1
     sty.z xw
     // y*2
     lda.z y
     asl
-    // yw = (signed word)(word){ y*2, 0 }
+    // MAKEWORD( y*2, 0 )
     sta.z yw+1
     sty.z yw
-    // atan2_16(xw, yw)
+    // word angle_w = atan2_16(xw, yw)
     jsr atan2_16
-    // angle_w = atan2_16(xw, yw)
     // angle_w+0x0080
     lda #$80
     clc
-    adc.z __7
-    sta.z __7
+    adc.z __9
+    sta.z __9
     bcc !+
-    inc.z __7+1
+    inc.z __9+1
   !:
-    // ang_w = >(angle_w+0x0080)
-    lda.z __7+1
+    // byte ang_w = BYTE1(angle_w+0x0080)
+    lda.z __9+1
     sta.z ang_w
     // screen_bottomline[xb] = ang_w
     ldy.z xb
@@ -323,8 +326,12 @@ init_angle_screen: {
 // Returns the processor clock time used since the beginning of an implementation defined era (normally the beginning of the program).
 // This uses CIA #2 Timer A+B on the C64, and must be initialized using clock_start()
 clock: {
-    .label return = $13
-    // 0xffffffff - *CIA2_TIMER_AB
+    .label return = $18
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_STOP | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Stop the timer
+    lda #0
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
+    // clock_t ticks = 0xffffffff - *CIA2_TIMER_AB
     lda #<$ffffffff
     sec
     sbc CIA2_TIMER_AB
@@ -338,14 +345,18 @@ clock: {
     lda #>$ffffffff>>$10
     sbc CIA2_TIMER_AB+3
     sta.z return+3
+    // CIA2->TIMER_A_CONTROL = CIA_TIMER_CONTROL_START | CIA_TIMER_CONTROL_CONTINUOUS | CIA_TIMER_CONTROL_A_COUNT_CYCLES
+    // Start the timer
+    lda #CIA_TIMER_CONTROL_START
+    sta CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL
     // }
     rts
 }
 // Print a unsigned long as HEX at a specific position
-// print_ulong_at(dword zp($13) dw)
+// void print_ulong_at(__zp($18) unsigned long dw, char *at)
 print_ulong_at: {
-    .label dw = $13
-    // print_uint_at(>dw, at)
+    .label dw = $18
+    // print_uint_at(WORD1(dw), at)
     lda.z dw+2
     sta.z print_uint_at.w
     lda.z dw+3
@@ -355,7 +366,7 @@ print_ulong_at: {
     lda #>main.BASE_SCREEN
     sta.z print_uint_at.at+1
     jsr print_uint_at
-    // print_uint_at(<dw, at+4)
+    // print_uint_at(WORD0(dw), at+4)
     lda.z dw
     sta.z print_uint_at.w
     lda.z dw+1
@@ -371,18 +382,18 @@ print_ulong_at: {
 // Find the atan2(x, y) - which is the angle of the line from (0,0) to (x,y)
 // Finding the angle requires a binary search using CORDIC_ITERATIONS_16
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
-// atan2_16(signed word zp($17) x, signed word zp($19) y)
+// __zp(6) unsigned int atan2_16(__zp($13) int x, __zp($11) int y)
 atan2_16: {
-    .label __2 = 9
-    .label __7 = $d
-    .label yi = 9
-    .label xi = $d
-    .label angle = $f
-    .label xd = $b
-    .label yd = $11
-    .label return = $f
-    .label x = $17
-    .label y = $19
+    .label __2 = 8
+    .label __7 = $a
+    .label yi = 8
+    .label xi = $a
+    .label angle = 6
+    .label xd = 4
+    .label yd = 2
+    .label return = 6
+    .label x = $13
+    .label y = $11
     // (y>=0)?y:-y
     lda.z y+1
     bmi !__b1+
@@ -426,8 +437,8 @@ atan2_16: {
     lda.z x+1
     bpl __b7
     // angle = 0x8000-angle
-    sec
     lda #<$8000
+    sec
     sbc.z angle
     sta.z angle
     lda #>$8000
@@ -489,8 +500,8 @@ atan2_16: {
     sbc.z yd+1
     sta.z xi+1
     // yi += xd
-    lda.z yi
     clc
+    lda.z yi
     adc.z xd
     sta.z yi
     lda.z yi+1
@@ -500,8 +511,8 @@ atan2_16: {
     txa
     asl
     tay
-    sec
     lda.z angle
+    sec
     sbc CORDIC_ATAN2_ANGLES_16,y
     sta.z angle
     lda.z angle+1
@@ -517,8 +528,8 @@ atan2_16: {
     jmp __b10
   __b18:
     // xi += yd
-    lda.z xi
     clc
+    lda.z xi
     adc.z yd
     sta.z xi
     lda.z xi+1
@@ -583,15 +594,15 @@ atan2_16: {
     jmp __b3
 }
 // Print a unsigned int as HEX at a specific position
-// print_uint_at(word zp($d) w, byte* zp($f) at)
+// void print_uint_at(__zp($a) unsigned int w, __zp(6) char *at)
 print_uint_at: {
-    .label w = $d
-    .label at = $f
-    // print_uchar_at(>w, at)
+    .label w = $a
+    .label at = 6
+    // print_uchar_at(BYTE1(w), at)
     lda.z w+1
     sta.z print_uchar_at.b
     jsr print_uchar_at
-    // print_uchar_at(<w, at+2)
+    // print_uchar_at(BYTE0(w), at+2)
     lda.z w
     sta.z print_uchar_at.b
     lda #2
@@ -606,10 +617,10 @@ print_uint_at: {
     rts
 }
 // Print a char as HEX at a specific position
-// print_uchar_at(byte zp($1b) b, byte* zp($f) at)
+// void print_uchar_at(__zp($d) char b, __zp(6) char *at)
 print_uchar_at: {
-    .label b = $1b
-    .label at = $f
+    .label b = $d
+    .label at = 6
     // b>>4
     lda.z b
     lsr
@@ -643,9 +654,9 @@ print_uchar_at: {
     rts
 }
 // Print a single char
-// print_char_at(byte register(X) ch, byte* zp($11) at)
+// void print_char_at(__register(X) char ch, __zp(2) char *at)
 print_char_at: {
-    .label at = $11
+    .label at = 2
     // *(at) = ch
     txa
     ldy #0

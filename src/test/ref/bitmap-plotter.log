@@ -1,4 +1,5 @@
-Inlined call call __init 
+Inlined call call __init
+Eliminating unused variable with no statement plot::$4
 
 CONTROL FLOW GRAPH SSA
 
@@ -10,14 +11,14 @@ main: scope:[main]  from __start::@1
   main::$1 = main::$0 | RSEL
   main::$2 = main::$1 | 3
   *D011 = main::$2
-  main::$11 = (word)SCREEN
+  main::$11 = (unsigned int)SCREEN
   main::$3 = main::$11 / $40
-  main::$4 = main::$3 | (word)BITMAP/$400
-  *D018 = (byte)main::$4
-  call init_screen 
+  main::$4 = main::$3 | (unsigned int)BITMAP/$400
+  *D018 = (char)main::$4
+  call init_screen
   to:main::@3
 main::@3: scope:[main]  from main
-  call init_plot_tables 
+  call init_plot_tables
   to:main::@4
 main::@4: scope:[main]  from main::@3
   to:main::@1
@@ -27,7 +28,7 @@ main::@1: scope:[main]  from main::@1 main::@4 main::@5
   to:main::@2
 main::@2: scope:[main]  from main::@1
   *BG_COLOR = ++ *BG_COLOR
-  call plots 
+  call plots
   to:main::@5
 main::@5: scope:[main]  from main::@2
   *BG_COLOR = -- *BG_COLOR
@@ -50,7 +51,7 @@ plots::@2: scope:[plots]  from plots::@1
   plots::i#3 = phi( plots::@1/plots::i#2 )
   plot::x#0 = plots_x[plots::i#3]
   plot::y#0 = plots_y[plots::i#3]
-  call plot 
+  call plot
   to:plots::@3
 plots::@3: scope:[plots]  from plots::@2
   plots::i#4 = phi( plots::@2/plots::i#3 )
@@ -60,22 +61,21 @@ plots::@return: scope:[plots]  from plots::@1
   return 
   to:@return
 
-void plot(byte plot::x , byte plot::y)
+void plot(char x , char y)
 plot: scope:[plot]  from plots::@2
   plot::y#1 = phi( plots::@2/plot::y#0 )
   plot::x#1 = phi( plots::@2/plot::x#0 )
-  plot::plotter_x#0 = (byte*)0
+  plot::plotter_x#0 = (char *)0
   plot::plotter_y#0 = 0
   plot::$6 = plot_xhi[plot::x#1]
-  plot::plotter_x#1 = plot::plotter_x#0 hi= plot::$6
+  plot::plotter_x#1 = plot::plotter_x#0 byte1= plot::$6
   plot::$7 = plot_xlo[plot::x#1]
-  plot::plotter_x#2 = plot::plotter_x#1 lo= plot::$7
+  plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7
   plot::$8 = plot_yhi[plot::y#1]
-  plot::plotter_y#1 = plot::plotter_y#0 hi= plot::$8
+  plot::plotter_y#1 = plot::plotter_y#0 byte1= plot::$8
   plot::$9 = plot_ylo[plot::y#1]
-  plot::plotter_y#2 = plot::plotter_y#1 lo= plot::$9
-  plot::$4 = plot::plotter_x#2 + plot::plotter_y#2
-  plot::plotter#0 = plot::$4
+  plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9
+  plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2
   plot::$5 = *plot::plotter#0 | plot_bit[plot::x#1]
   *plot::plotter#0 = plot::$5
   to:plot::@return
@@ -93,7 +93,7 @@ init_plot_tables::@1: scope:[init_plot_tables]  from init_plot_tables init_plot_
   init_plot_tables::x#2 = phi( init_plot_tables/init_plot_tables::x#0, init_plot_tables::@2/init_plot_tables::x#1 )
   init_plot_tables::$0 = init_plot_tables::x#2 & $f8
   plot_xlo[init_plot_tables::x#2] = init_plot_tables::$0
-  plot_xhi[init_plot_tables::x#2] = >BITMAP
+  plot_xhi[init_plot_tables::x#2] = byte1 BITMAP
   plot_bit[init_plot_tables::x#2] = init_plot_tables::bits#3
   init_plot_tables::$1 = init_plot_tables::bits#3 / 2
   init_plot_tables::bits#1 = init_plot_tables::$1
@@ -113,17 +113,17 @@ init_plot_tables::@3: scope:[init_plot_tables]  from init_plot_tables::@1
   init_plot_tables::bits#2 = $80
   to:init_plot_tables::@2
 init_plot_tables::@4: scope:[init_plot_tables]  from init_plot_tables::@2
-  init_plot_tables::yoffs#0 = (byte*)0
+  init_plot_tables::yoffs#0 = (char *)0
   init_plot_tables::y#0 = 0
   to:init_plot_tables::@5
 init_plot_tables::@5: scope:[init_plot_tables]  from init_plot_tables::@4 init_plot_tables::@6
   init_plot_tables::yoffs#2 = phi( init_plot_tables::@4/init_plot_tables::yoffs#0, init_plot_tables::@6/init_plot_tables::yoffs#4 )
   init_plot_tables::y#2 = phi( init_plot_tables::@4/init_plot_tables::y#0, init_plot_tables::@6/init_plot_tables::y#1 )
   init_plot_tables::$5 = init_plot_tables::y#2 & 7
-  init_plot_tables::$6 = < init_plot_tables::yoffs#2
+  init_plot_tables::$6 = byte0  init_plot_tables::yoffs#2
   init_plot_tables::$7 = init_plot_tables::$5 | init_plot_tables::$6
   plot_ylo[init_plot_tables::y#2] = init_plot_tables::$7
-  init_plot_tables::$8 = > init_plot_tables::yoffs#2
+  init_plot_tables::$8 = byte1  init_plot_tables::yoffs#2
   plot_yhi[init_plot_tables::y#2] = init_plot_tables::$8
   init_plot_tables::$9 = init_plot_tables::y#2 & 7
   init_plot_tables::$10 = init_plot_tables::$9 == 7
@@ -185,7 +185,7 @@ __start: scope:[__start]  from
 __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  call main 
+  call main
   to:__start::@2
 __start::@2: scope:[__start]  from __start::@1
   to:__start::@return
@@ -194,117 +194,116 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const byte* BG_COLOR = (byte*)$d020
-const nomodify byte* BITMAP = (byte*)$2000
-const byte BMM = $20
-const byte* D011 = (byte*)$d011
-const byte* D018 = (byte*)$d018
-const byte DEN = $10
-const byte* FGCOL = (byte*)$d021
-const byte* RASTER = (byte*)$d012
-const byte RSEL = 8
-const byte* SCREEN = (byte*)$400
+__constant char *BG_COLOR = (char *)$d020
+__constant char * const BITMAP = (char *)$2000
+__constant char BMM = $20
+__constant char *D011 = (char *)$d011
+__constant char *D018 = (char *)$d018
+__constant char DEN = $10
+__constant char *FGCOL = (char *)$d021
+__constant char *RASTER = (char *)$d012
+__constant char RSEL = 8
+__constant char *SCREEN = (char *)$400
 void __start()
 void init_plot_tables()
-number~ init_plot_tables::$0
-number~ init_plot_tables::$1
-bool~ init_plot_tables::$10
-bool~ init_plot_tables::$11
-byte*~ init_plot_tables::$12
-bool~ init_plot_tables::$13
-bool~ init_plot_tables::$2
-bool~ init_plot_tables::$3
-bool~ init_plot_tables::$4
-number~ init_plot_tables::$5
-byte~ init_plot_tables::$6
-number~ init_plot_tables::$7
-byte~ init_plot_tables::$8
-number~ init_plot_tables::$9
-byte init_plot_tables::bits
-byte init_plot_tables::bits#0
-byte init_plot_tables::bits#1
-byte init_plot_tables::bits#2
-byte init_plot_tables::bits#3
-byte init_plot_tables::bits#4
-byte init_plot_tables::x
-byte init_plot_tables::x#0
-byte init_plot_tables::x#1
-byte init_plot_tables::x#2
-byte init_plot_tables::x#3
-byte init_plot_tables::x#4
-byte init_plot_tables::y
-byte init_plot_tables::y#0
-byte init_plot_tables::y#1
-byte init_plot_tables::y#2
-byte init_plot_tables::y#3
-byte init_plot_tables::y#4
-byte* init_plot_tables::yoffs
-byte* init_plot_tables::yoffs#0
-byte* init_plot_tables::yoffs#1
-byte* init_plot_tables::yoffs#2
-byte* init_plot_tables::yoffs#3
-byte* init_plot_tables::yoffs#4
+number init_plot_tables::$0
+number init_plot_tables::$1
+bool init_plot_tables::$10
+bool init_plot_tables::$11
+char *init_plot_tables::$12
+bool init_plot_tables::$13
+bool init_plot_tables::$2
+bool init_plot_tables::$3
+bool init_plot_tables::$4
+number init_plot_tables::$5
+char init_plot_tables::$6
+number init_plot_tables::$7
+char init_plot_tables::$8
+number init_plot_tables::$9
+char init_plot_tables::bits
+char init_plot_tables::bits#0
+char init_plot_tables::bits#1
+char init_plot_tables::bits#2
+char init_plot_tables::bits#3
+char init_plot_tables::bits#4
+char init_plot_tables::x
+char init_plot_tables::x#0
+char init_plot_tables::x#1
+char init_plot_tables::x#2
+char init_plot_tables::x#3
+char init_plot_tables::x#4
+char init_plot_tables::y
+char init_plot_tables::y#0
+char init_plot_tables::y#1
+char init_plot_tables::y#2
+char init_plot_tables::y#3
+char init_plot_tables::y#4
+char *init_plot_tables::yoffs
+char *init_plot_tables::yoffs#0
+char *init_plot_tables::yoffs#1
+char *init_plot_tables::yoffs#2
+char *init_plot_tables::yoffs#3
+char *init_plot_tables::yoffs#4
 void init_screen()
-bool~ init_screen::$0
-byte*~ init_screen::$1
-bool~ init_screen::$2
-byte* init_screen::b
-byte* init_screen::b#0
-byte* init_screen::b#1
-byte* init_screen::b#2
-byte* init_screen::b#3
-byte* init_screen::c
-byte* init_screen::c#0
-byte* init_screen::c#1
-byte* init_screen::c#2
-byte* init_screen::c#3
+bool init_screen::$0
+char *init_screen::$1
+bool init_screen::$2
+char *init_screen::b
+char *init_screen::b#0
+char *init_screen::b#1
+char *init_screen::b#2
+char *init_screen::b#3
+char *init_screen::c
+char *init_screen::c#0
+char *init_screen::c#1
+char *init_screen::c#2
+char *init_screen::c#3
 void main()
-byte~ main::$0
-byte~ main::$1
-word~ main::$11
-number~ main::$2
-number~ main::$3
-number~ main::$4
-bool~ main::$7
-void plot(byte plot::x , byte plot::y)
-byte*~ plot::$4
-byte~ plot::$5
-byte~ plot::$6
-byte~ plot::$7
-byte~ plot::$8
-byte~ plot::$9
-byte* plot::plotter
-byte* plot::plotter#0
-byte* plot::plotter_x
-byte* plot::plotter_x#0
-byte* plot::plotter_x#1
-byte* plot::plotter_x#2
-word plot::plotter_y
-word plot::plotter_y#0
-word plot::plotter_y#1
-word plot::plotter_y#2
-byte plot::x
-byte plot::x#0
-byte plot::x#1
-byte plot::y
-byte plot::y#0
-byte plot::y#1
-const to_nomodify byte* plot_bit[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_xhi[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_xlo[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_yhi[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_ylo[$100]  = { fill( $100, 0) }
+char main::$0
+char main::$1
+unsigned int main::$11
+number main::$2
+number main::$3
+number main::$4
+bool main::$7
+void plot(char x , char y)
+char plot::$5
+char plot::$6
+char plot::$7
+char plot::$8
+char plot::$9
+char *plot::plotter
+char *plot::plotter#0
+char *plot::plotter_x
+char *plot::plotter_x#0
+char *plot::plotter_x#1
+char *plot::plotter_x#2
+unsigned int plot::plotter_y
+unsigned int plot::plotter_y#0
+unsigned int plot::plotter_y#1
+unsigned int plot::plotter_y#2
+char plot::x
+char plot::x#0
+char plot::x#1
+char plot::y
+char plot::y#0
+char plot::y#1
+__constant const char plot_bit[$100] = { fill( $100, 0) }
+__constant const char plot_xhi[$100] = { fill( $100, 0) }
+__constant const char plot_xlo[$100] = { fill( $100, 0) }
+__constant const char plot_yhi[$100] = { fill( $100, 0) }
+__constant const char plot_ylo[$100] = { fill( $100, 0) }
 void plots()
-bool~ plots::$0
-byte plots::i
-byte plots::i#0
-byte plots::i#1
-byte plots::i#2
-byte plots::i#3
-byte plots::i#4
-const byte plots_cnt = 8
-const byte* plots_x[]  = { $3c, $50, $6e, $50, $3c, $28, $a, $28 }
-const byte* plots_y[]  = { $a, $28, $3c, $50, $6e, $50, $3c, $28 }
+bool plots::$0
+char plots::i
+char plots::i#0
+char plots::i#1
+char plots::i#2
+char plots::i#3
+char plots::i#4
+__constant char plots_cnt = 8
+__constant char plots_x[] = { $3c, $50, $6e, $50, $3c, $28, $a, $28 }
+__constant char plots_y[] = { $a, $28, $3c, $50, $6e, $50, $3c, $28 }
 
 Adding number conversion cast (unumber) 0 in *BG_COLOR = 0
 Adding number conversion cast (unumber) 0 in *FGCOL = 0
@@ -312,9 +311,9 @@ Adding number conversion cast (unumber) 3 in main::$2 = main::$1 | 3
 Adding number conversion cast (unumber) main::$2 in main::$2 = main::$1 | (unumber)3
 Adding number conversion cast (unumber) $40 in main::$3 = main::$11 / $40
 Adding number conversion cast (unumber) main::$3 in main::$3 = main::$11 / (unumber)$40
-Adding number conversion cast (unumber) (word)BITMAP/$400 in main::$4 = main::$3 | (word)BITMAP/$400
-Adding number conversion cast (unumber) main::$4 in main::$4 = main::$3 | (unumber)(word)BITMAP/$400
-Adding number conversion cast (unumber) $400 in main::$4 = main::$3 | (unumber)(word)BITMAP/$400
+Adding number conversion cast (unumber) (unsigned int)BITMAP/$400 in main::$4 = main::$3 | (unsigned int)BITMAP/$400
+Adding number conversion cast (unumber) main::$4 in main::$4 = main::$3 | (unumber)(unsigned int)BITMAP/$400
+Adding number conversion cast (unumber) $400 in main::$4 = main::$3 | (unumber)(unsigned int)BITMAP/$400
 Adding number conversion cast (unumber) $ff in main::$7 = *RASTER != $ff
 Adding number conversion cast (unumber) $f8 in init_plot_tables::$0 = init_plot_tables::x#2 & $f8
 Adding number conversion cast (unumber) init_plot_tables::$0 in init_plot_tables::$0 = init_plot_tables::x#2 & (unumber)$f8
@@ -340,26 +339,26 @@ Inlining cast init_plot_tables::bits#2 = (unumber)$80
 Inlining cast *init_screen::b#3 = (unumber)0
 Inlining cast *init_screen::c#3 = (unumber)$14
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 8192
-Simplifying constant pointer cast (byte*) 53265
-Simplifying constant pointer cast (byte*) 53266
-Simplifying constant pointer cast (byte*) 53272
-Simplifying constant pointer cast (byte*) 53280
-Simplifying constant pointer cast (byte*) 53281
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 8192
+Simplifying constant pointer cast (char *) 53265
+Simplifying constant pointer cast (char *) 53266
+Simplifying constant pointer cast (char *) 53272
+Simplifying constant pointer cast (char *) 53280
+Simplifying constant pointer cast (char *) 53281
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Simplifying constant integer cast 3
 Simplifying constant integer cast $40
-Simplifying constant integer cast (word)BITMAP/(unumber)$400
+Simplifying constant integer cast (unsigned int)BITMAP/(unumber)$400
 Simplifying constant integer cast $400
 Simplifying constant integer cast $ff
-Simplifying constant pointer cast (byte*) 0
+Simplifying constant pointer cast (char *) 0
 Simplifying constant integer cast $f8
 Simplifying constant integer cast 2
 Simplifying constant integer cast 0
 Simplifying constant integer cast $80
-Simplifying constant pointer cast (byte*) 0
+Simplifying constant pointer cast (char *) 0
 Simplifying constant integer cast 7
 Simplifying constant integer cast 7
 Simplifying constant integer cast 7
@@ -368,37 +367,36 @@ Simplifying constant integer cast 0
 Simplifying constant integer cast $400
 Simplifying constant integer cast $14
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 3
-Finalized unsigned number type (byte) $40
-Finalized unsigned number type (word) $400
-Finalized unsigned number type (byte) $ff
-Finalized unsigned number type (byte) $f8
-Finalized unsigned number type (byte) 2
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) $80
-Finalized unsigned number type (byte) 7
-Finalized unsigned number type (byte) 7
-Finalized unsigned number type (byte) 7
-Finalized unsigned number type (word) $2000
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (word) $400
-Finalized unsigned number type (byte) $14
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 3
+Finalized unsigned number type (char) $40
+Finalized unsigned number type (unsigned int) $400
+Finalized unsigned number type (char) $ff
+Finalized unsigned number type (char) $f8
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $80
+Finalized unsigned number type (char) 7
+Finalized unsigned number type (char) 7
+Finalized unsigned number type (char) 7
+Finalized unsigned number type (unsigned int) $2000
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (unsigned int) $400
+Finalized unsigned number type (char) $14
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to byte in main::$2 = main::$1 | 3
-Inferred type updated to word in main::$3 = main::$11 / $40
-Inferred type updated to word in main::$4 = main::$3 | (word)BITMAP/$400
-Inferred type updated to byte in init_plot_tables::$0 = init_plot_tables::x#2 & $f8
-Inferred type updated to byte in init_plot_tables::$1 = init_plot_tables::bits#3 / 2
-Inferred type updated to byte in init_plot_tables::$5 = init_plot_tables::y#2 & 7
-Inferred type updated to byte in init_plot_tables::$7 = init_plot_tables::$5 | init_plot_tables::$6
-Inferred type updated to byte in init_plot_tables::$9 = init_plot_tables::y#2 & 7
-Inversing boolean not [56] init_plot_tables::$3 = init_plot_tables::bits#1 != 0 from [55] init_plot_tables::$2 = init_plot_tables::bits#1 == 0
-Inversing boolean not [75] init_plot_tables::$11 = init_plot_tables::$9 != 7 from [74] init_plot_tables::$10 = init_plot_tables::$9 == 7
+Inferred type updated to char in main::$2 = main::$1 | 3
+Inferred type updated to unsigned int in main::$3 = main::$11 / $40
+Inferred type updated to unsigned int in main::$4 = main::$3 | (unsigned int)BITMAP/$400
+Inferred type updated to char in init_plot_tables::$0 = init_plot_tables::x#2 & $f8
+Inferred type updated to char in init_plot_tables::$1 = init_plot_tables::bits#3 / 2
+Inferred type updated to char in init_plot_tables::$5 = init_plot_tables::y#2 & 7
+Inferred type updated to char in init_plot_tables::$7 = init_plot_tables::$5 | init_plot_tables::$6
+Inferred type updated to char in init_plot_tables::$9 = init_plot_tables::y#2 & 7
+Inversing boolean not [55] init_plot_tables::$3 = init_plot_tables::bits#1 != 0 from [54] init_plot_tables::$2 = init_plot_tables::bits#1 == 0
+Inversing boolean not [74] init_plot_tables::$11 = init_plot_tables::$9 != 7 from [73] init_plot_tables::$10 = init_plot_tables::$9 == 7
 Successful SSA optimization Pass2UnaryNotSimplification
 Alias plots::i#2 = plots::i#3 plots::i#4 
-Alias plot::plotter#0 = plot::$4 
 Alias init_plot_tables::bits#1 = init_plot_tables::$1 
 Alias init_plot_tables::x#2 = init_plot_tables::x#4 
 Alias init_plot_tables::yoffs#2 = init_plot_tables::yoffs#3 
@@ -413,7 +411,7 @@ Successful SSA optimization Pass2AliasElimination
 Identical Phi Values plot::x#1 plot::x#0
 Identical Phi Values plot::y#1 plot::y#0
 Successful SSA optimization Pass2IdenticalPhiElimination
-Identified duplicate assignment right side [73] init_plot_tables::$9 = init_plot_tables::y#2 & 7
+Identified duplicate assignment right side [72] init_plot_tables::$9 = init_plot_tables::y#2 & 7
 Successful SSA optimization Pass2DuplicateRValueIdentification
 Simple Condition main::$7 [13] if(*RASTER!=$ff) goto main::@1
 Simple Condition plots::$0 [22] if(plots::i#2<plots_cnt) goto plots::@2
@@ -425,18 +423,18 @@ Simple Condition init_screen::$0 [79] if(init_screen::b#2!=BITMAP+$2000) goto in
 Simple Condition init_screen::$2 [86] if(init_screen::c#2!=init_screen::$1) goto init_screen::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Constant right-side identified [2] main::$0 = BMM | DEN
-Constant right-side identified [6] main::$11 = (word)SCREEN
+Constant right-side identified [6] main::$11 = (unsigned int)SCREEN
 Constant right-side identified [84] init_screen::$1 = SCREEN + $400
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::$0 = BMM|DEN
-Constant main::$11 = (word)SCREEN
+Constant main::$11 = (unsigned int)SCREEN
 Constant plots::i#0 = 0
-Constant plot::plotter_x#0 = (byte*) 0
+Constant plot::plotter_x#0 = (char *) 0
 Constant plot::plotter_y#0 = 0
 Constant init_plot_tables::bits#0 = $80
 Constant init_plot_tables::x#0 = 0
 Constant init_plot_tables::bits#2 = $80
-Constant init_plot_tables::yoffs#0 = (byte*) 0
+Constant init_plot_tables::yoffs#0 = (char *) 0
 Constant init_plot_tables::y#0 = 0
 Constant init_screen::b#0 = BITMAP
 Constant init_screen::c#0 = SCREEN
@@ -463,8 +461,8 @@ Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Alias init_plot_tables::$9 = init_plot_tables::$5 
 Successful SSA optimization Pass2AliasElimination
@@ -475,12 +473,12 @@ Constant main::$1 = main::$0|RSEL
 Constant main::$3 = main::$11/$40
 Successful SSA optimization Pass2ConstantIdentification
 Constant right-side identified [2] main::$2 = main::$1 | 3
-Constant right-side identified [4] main::$4 = main::$3 | (word)BITMAP/$400
+Constant right-side identified [4] main::$4 = main::$3 | (unsigned int)BITMAP/$400
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::$2 = main::$1|3
-Constant main::$4 = main::$3|(word)BITMAP/$400
+Constant main::$4 = main::$3|(unsigned int)BITMAP/$400
 Successful SSA optimization Pass2ConstantIdentification
-Constant value identified (byte)main::$4 in [5] *D018 = (byte)main::$4
+Constant value identified (char)main::$4 in [5] *D018 = (char)main::$4
 Successful SSA optimization Pass2ConstantValues
 Rewriting division to use shift [34] init_plot_tables::bits#1 = init_plot_tables::bits#3 / 2
 Successful SSA optimization Pass2MultiplyToShiftRewriting
@@ -498,32 +496,32 @@ Constant inlined plots::i#0 = 0
 Constant inlined init_plot_tables::bits#2 = $80
 Constant inlined init_plot_tables::bits#0 = $80
 Constant inlined plot::plotter_y#0 = 0
-Constant inlined main::$11 = (word)SCREEN
-Constant inlined plot::plotter_x#0 = (byte*) 0
+Constant inlined main::$11 = (unsigned int)SCREEN
+Constant inlined plot::plotter_x#0 = (char *) 0
 Constant inlined init_screen::$1 = SCREEN+$400
 Constant inlined main::$1 = BMM|DEN|RSEL
 Constant inlined main::$2 = BMM|DEN|RSEL|3
 Constant inlined main::$0 = BMM|DEN
 Constant inlined init_plot_tables::y#0 = 0
-Constant inlined init_plot_tables::yoffs#0 = (byte*) 0
-Constant inlined main::$3 = (word)SCREEN/$40
-Constant inlined main::$4 = (word)SCREEN/$40|(word)BITMAP/$400
+Constant inlined init_plot_tables::yoffs#0 = (char *) 0
+Constant inlined main::$3 = (unsigned int)SCREEN/$40
+Constant inlined main::$4 = (unsigned int)SCREEN/$40|(unsigned int)BITMAP/$400
 Constant inlined init_plot_tables::x#0 = 0
 Constant inlined init_screen::c#0 = SCREEN
 Constant inlined init_screen::b#0 = BITMAP
 Successful SSA optimization Pass2ConstantInlining
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (byte) $28
-Finalized unsigned number type (byte) 8
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (char) $28
+Finalized unsigned number type (char) 8
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting init_plot_tables::@8(between init_plot_tables::@2 and init_plot_tables::@1)
 Added new block during phi lifting init_plot_tables::@9(between init_plot_tables::@1 and init_plot_tables::@2)
@@ -580,19 +578,19 @@ main: scope:[main]  from
   [0] *BG_COLOR = 0
   [1] *FGCOL = 0
   [2] *D011 = BMM|DEN|RSEL|3
-  [3] *D018 = (byte)(word)SCREEN/$40|(word)BITMAP/$400
-  [4] call init_screen 
+  [3] *D018 = (char)(unsigned int)SCREEN/$40|(unsigned int)BITMAP/$400
+  [4] call init_screen
   to:main::@3
 main::@3: scope:[main]  from main
   [5] phi()
-  [6] call init_plot_tables 
+  [6] call init_plot_tables
   to:main::@1
 main::@1: scope:[main]  from main::@1 main::@3 main::@4
   [7] if(*RASTER!=$ff) goto main::@1
   to:main::@2
 main::@2: scope:[main]  from main::@1
   [8] *BG_COLOR = ++ *BG_COLOR
-  [9] call plots 
+  [9] call plots
   to:main::@4
 main::@4: scope:[main]  from main::@2
   [10] *BG_COLOR = -- *BG_COLOR
@@ -631,7 +629,7 @@ init_plot_tables::@1: scope:[init_plot_tables]  from init_plot_tables init_plot_
   [22] init_plot_tables::x#2 = phi( init_plot_tables/0, init_plot_tables::@2/init_plot_tables::x#1 )
   [23] init_plot_tables::$0 = init_plot_tables::x#2 & $f8
   [24] plot_xlo[init_plot_tables::x#2] = init_plot_tables::$0
-  [25] plot_xhi[init_plot_tables::x#2] = >BITMAP
+  [25] plot_xhi[init_plot_tables::x#2] = byte1 BITMAP
   [26] plot_bit[init_plot_tables::x#2] = init_plot_tables::bits#3
   [27] init_plot_tables::bits#1 = init_plot_tables::bits#3 >> 1
   [28] if(init_plot_tables::bits#1!=0) goto init_plot_tables::@6
@@ -645,18 +643,18 @@ init_plot_tables::@2: scope:[init_plot_tables]  from init_plot_tables::@1 init_p
   [32] if(init_plot_tables::x#1!=0) goto init_plot_tables::@1
   to:init_plot_tables::@3
 init_plot_tables::@3: scope:[init_plot_tables]  from init_plot_tables::@2 init_plot_tables::@4
-  [33] init_plot_tables::yoffs#2 = phi( init_plot_tables::@2/(byte*) 0, init_plot_tables::@4/init_plot_tables::yoffs#4 )
+  [33] init_plot_tables::yoffs#2 = phi( init_plot_tables::@2/(char *) 0, init_plot_tables::@4/init_plot_tables::yoffs#4 )
   [33] init_plot_tables::y#2 = phi( init_plot_tables::@2/0, init_plot_tables::@4/init_plot_tables::y#1 )
   [34] init_plot_tables::$9 = init_plot_tables::y#2 & 7
-  [35] init_plot_tables::$6 = < init_plot_tables::yoffs#2
+  [35] init_plot_tables::$6 = byte0  init_plot_tables::yoffs#2
   [36] init_plot_tables::$7 = init_plot_tables::$9 | init_plot_tables::$6
   [37] plot_ylo[init_plot_tables::y#2] = init_plot_tables::$7
-  [38] init_plot_tables::$8 = > init_plot_tables::yoffs#2
+  [38] init_plot_tables::$8 = byte1  init_plot_tables::yoffs#2
   [39] plot_yhi[init_plot_tables::y#2] = init_plot_tables::$8
   [40] if(init_plot_tables::$9!=7) goto init_plot_tables::@4
   to:init_plot_tables::@5
 init_plot_tables::@5: scope:[init_plot_tables]  from init_plot_tables::@3
-  [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (word)$28*8
+  [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (unsigned int)$28*8
   to:init_plot_tables::@4
 init_plot_tables::@4: scope:[init_plot_tables]  from init_plot_tables::@3 init_plot_tables::@5
   [42] init_plot_tables::yoffs#4 = phi( init_plot_tables::@3/init_plot_tables::yoffs#2, init_plot_tables::@5/init_plot_tables::yoffs#1 )
@@ -681,22 +679,22 @@ plots::@return: scope:[plots]  from plots::@1
 plots::@2: scope:[plots]  from plots::@1
   [50] plot::x#0 = plots_x[plots::i#2]
   [51] plot::y#0 = plots_y[plots::i#2]
-  [52] call plot 
+  [52] call plot
   to:plots::@3
 plots::@3: scope:[plots]  from plots::@2
   [53] plots::i#1 = ++ plots::i#2
   to:plots::@1
 
-void plot(byte plot::x , byte plot::y)
+void plot(char x , char y)
 plot: scope:[plot]  from plots::@2
   [54] plot::$6 = plot_xhi[plot::x#0]
-  [55] plot::plotter_x#1 = (byte*) 0 hi= plot::$6
+  [55] plot::plotter_x#1 = (char *) 0 byte1= plot::$6
   [56] plot::$7 = plot_xlo[plot::x#0]
-  [57] plot::plotter_x#2 = plot::plotter_x#1 lo= plot::$7
+  [57] plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7
   [58] plot::$8 = plot_yhi[plot::y#0]
-  [59] plot::plotter_y#1 = 0 hi= plot::$8
+  [59] plot::plotter_y#1 = 0 byte1= plot::$8
   [60] plot::$9 = plot_ylo[plot::y#0]
-  [61] plot::plotter_y#2 = plot::plotter_y#1 lo= plot::$9
+  [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9
   [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2
   [63] plot::$5 = *plot::plotter#0 | plot_bit[plot::x#0]
   [64] *plot::plotter#0 = plot::$5
@@ -708,55 +706,55 @@ plot::@return: scope:[plot]  from plot
 
 VARIABLE REGISTER WEIGHTS
 void init_plot_tables()
-byte~ init_plot_tables::$0 202.0
-byte~ init_plot_tables::$6 202.0
-byte~ init_plot_tables::$7 202.0
-byte~ init_plot_tables::$8 202.0
-byte~ init_plot_tables::$9 50.5
-byte init_plot_tables::bits
-byte init_plot_tables::bits#1 101.0
-byte init_plot_tables::bits#3 60.599999999999994
-byte init_plot_tables::bits#4 67.33333333333333
-byte init_plot_tables::x
-byte init_plot_tables::x#1 151.5
-byte init_plot_tables::x#2 67.33333333333333
-byte init_plot_tables::y
-byte init_plot_tables::y#1 151.5
-byte init_plot_tables::y#2 50.5
-byte* init_plot_tables::yoffs
-byte* init_plot_tables::yoffs#1 202.0
-byte* init_plot_tables::yoffs#2 63.125
-byte* init_plot_tables::yoffs#4 101.0
+char init_plot_tables::$0 // 202.0
+char init_plot_tables::$6 // 202.0
+char init_plot_tables::$7 // 202.0
+char init_plot_tables::$8 // 202.0
+char init_plot_tables::$9 // 50.5
+char init_plot_tables::bits
+char init_plot_tables::bits#1 // 101.0
+char init_plot_tables::bits#3 // 60.599999999999994
+char init_plot_tables::bits#4 // 67.33333333333333
+char init_plot_tables::x
+char init_plot_tables::x#1 // 151.5
+char init_plot_tables::x#2 // 67.33333333333333
+char init_plot_tables::y
+char init_plot_tables::y#1 // 151.5
+char init_plot_tables::y#2 // 50.5
+char *init_plot_tables::yoffs
+char *init_plot_tables::yoffs#1 // 202.0
+char *init_plot_tables::yoffs#2 // 63.125
+char *init_plot_tables::yoffs#4 // 101.0
 void init_screen()
-byte* init_screen::b
-byte* init_screen::b#1 202.0
-byte* init_screen::b#2 134.66666666666666
-byte* init_screen::c
-byte* init_screen::c#1 202.0
-byte* init_screen::c#2 134.66666666666666
+char *init_screen::b
+char *init_screen::b#1 // 202.0
+char *init_screen::b#2 // 134.66666666666666
+char *init_screen::c
+char *init_screen::c#1 // 202.0
+char *init_screen::c#2 // 134.66666666666666
 void main()
-void plot(byte plot::x , byte plot::y)
-byte~ plot::$5 200002.0
-byte~ plot::$6 200002.0
-byte~ plot::$7 200002.0
-byte~ plot::$8 200002.0
-byte~ plot::$9 200002.0
-byte* plot::plotter
-byte* plot::plotter#0 150001.5
-byte* plot::plotter_x
-byte* plot::plotter_x#1 100001.0
-byte* plot::plotter_x#2 40000.4
-word plot::plotter_y
-word plot::plotter_y#1 100001.0
-word plot::plotter_y#2 200002.0
-byte plot::x
-byte plot::x#0 28182.181818181816
-byte plot::y
-byte plot::y#0 30000.428571428572
+void plot(char x , char y)
+char plot::$5 // 200002.0
+char plot::$6 // 200002.0
+char plot::$7 // 200002.0
+char plot::$8 // 200002.0
+char plot::$9 // 200002.0
+char *plot::plotter
+char *plot::plotter#0 // 150001.5
+char *plot::plotter_x
+char *plot::plotter_x#1 // 100001.0
+char *plot::plotter_x#2 // 40000.4
+unsigned int plot::plotter_y
+unsigned int plot::plotter_y#1 // 100001.0
+unsigned int plot::plotter_y#2 // 200002.0
+char plot::x
+char plot::x#0 // 28182.181818181816
+char plot::y
+char plot::y#0 // 30000.428571428572
 void plots()
-byte plots::i
-byte plots::i#1 20002.0
-byte plots::i#2 10001.0
+char plots::i
+char plots::i#1 // 20002.0
+char plots::i#2 // 10001.0
 
 Initial phi equivalence classes
 [ init_screen::b#2 init_screen::b#1 ]
@@ -808,141 +806,140 @@ Complete equivalence classes
 [ plot::plotter_y#2 ]
 [ plot::plotter#0 ]
 [ plot::$5 ]
-Allocated zp[2]:2 [ init_screen::b#2 init_screen::b#1 ]
-Allocated zp[2]:4 [ init_screen::c#2 init_screen::c#1 ]
-Allocated zp[1]:6 [ init_plot_tables::x#2 init_plot_tables::x#1 ]
-Allocated zp[1]:7 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
-Allocated zp[1]:8 [ init_plot_tables::y#2 init_plot_tables::y#1 ]
-Allocated zp[2]:9 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ]
-Allocated zp[1]:11 [ plots::i#2 plots::i#1 ]
-Allocated zp[1]:12 [ init_plot_tables::$0 ]
-Allocated zp[1]:13 [ init_plot_tables::$9 ]
-Allocated zp[1]:14 [ init_plot_tables::$6 ]
-Allocated zp[1]:15 [ init_plot_tables::$7 ]
-Allocated zp[1]:16 [ init_plot_tables::$8 ]
-Allocated zp[1]:17 [ plot::x#0 ]
+Allocated zp[1]:2 [ plot::$6 ]
+Allocated zp[1]:3 [ plot::$7 ]
+Allocated zp[1]:4 [ plot::$8 ]
+Allocated zp[1]:5 [ plot::$9 ]
+Allocated zp[2]:6 [ plot::plotter_y#2 ]
+Allocated zp[1]:8 [ plot::$5 ]
+Allocated zp[2]:9 [ plot::plotter#0 ]
+Allocated zp[2]:11 [ plot::plotter_x#1 ]
+Allocated zp[2]:13 [ plot::plotter_y#1 ]
+Allocated zp[2]:15 [ plot::plotter_x#2 ]
+Allocated zp[1]:17 [ plots::i#2 plots::i#1 ]
 Allocated zp[1]:18 [ plot::y#0 ]
-Allocated zp[1]:19 [ plot::$6 ]
-Allocated zp[2]:20 [ plot::plotter_x#1 ]
-Allocated zp[1]:22 [ plot::$7 ]
-Allocated zp[2]:23 [ plot::plotter_x#2 ]
-Allocated zp[1]:25 [ plot::$8 ]
-Allocated zp[2]:26 [ plot::plotter_y#1 ]
-Allocated zp[1]:28 [ plot::$9 ]
-Allocated zp[2]:29 [ plot::plotter_y#2 ]
-Allocated zp[2]:31 [ plot::plotter#0 ]
-Allocated zp[1]:33 [ plot::$5 ]
+Allocated zp[1]:19 [ plot::x#0 ]
+Allocated zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ]
+Allocated zp[2]:22 [ init_screen::b#2 init_screen::b#1 ]
+Allocated zp[2]:24 [ init_screen::c#2 init_screen::c#1 ]
+Allocated zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
+Allocated zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ]
+Allocated zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ]
+Allocated zp[1]:29 [ init_plot_tables::$0 ]
+Allocated zp[1]:30 [ init_plot_tables::$6 ]
+Allocated zp[1]:31 [ init_plot_tables::$7 ]
+Allocated zp[1]:32 [ init_plot_tables::$8 ]
+Allocated zp[1]:33 [ init_plot_tables::$9 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Equivalence Class zp[1]:14 [ init_plot_tables::$6 ] has ALU potential.
 Statement [0] *BG_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *FGCOL = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *D011 = BMM|DEN|RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] *D018 = (byte)(word)SCREEN/$40|(word)BITMAP/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [3] *D018 = (char)(unsigned int)SCREEN/$40|(unsigned int)BITMAP/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] if(*RASTER!=$ff) goto main::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [13] if(init_screen::b#2!=BITMAP+$2000) goto init_screen::@2 [ init_screen::b#2 ] ( init_screen:4 [ init_screen::b#2 ] { }  ) always clobbers reg byte a 
 Statement [15] if(init_screen::c#2!=SCREEN+$400) goto init_screen::@4 [ init_screen::c#2 ] ( init_screen:4 [ init_screen::c#2 ] { }  ) always clobbers reg byte a 
 Statement [17] *init_screen::c#2 = $14 [ init_screen::c#2 ] ( init_screen:4 [ init_screen::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [19] *init_screen::b#2 = 0 [ init_screen::b#2 ] ( init_screen:4 [ init_screen::b#2 ] { }  ) always clobbers reg byte a reg byte y 
-Statement [25] plot_xhi[init_plot_tables::x#2] = >BITMAP [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ init_plot_tables::x#2 init_plot_tables::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
+Statement [25] plot_xhi[init_plot_tables::x#2] = byte1 BITMAP [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
 Statement [26] plot_bit[init_plot_tables::x#2] = init_plot_tables::bits#3 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
-Statement [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (word)$28*8 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] ( init_plot_tables:6 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ init_plot_tables::y#2 init_plot_tables::y#1 ]
-Statement [57] plot::plotter_x#2 = plot::plotter_x#1 lo= plot::$7 [ plot::x#0 plot::y#0 plot::plotter_x#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::y#0 plot::plotter_x#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ plots::i#2 plots::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ plot::x#0 ]
+Statement [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (unsigned int)$28*8 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] ( init_plot_tables:6 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] { }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ]
+Statement [57] plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7 [ plot::x#0 plot::y#0 plot::plotter_x#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::y#0 plot::plotter_x#2 ] { }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:17 [ plots::i#2 plots::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:19 [ plot::x#0 ]
 Removing always clobbered register reg byte a as potential for zp[1]:18 [ plot::y#0 ]
-Statement [61] plot::plotter_y#2 = plot::plotter_y#1 lo= plot::$9 [ plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] { }  ) always clobbers reg byte a 
+Statement [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9 [ plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] { }  ) always clobbers reg byte a 
 Statement [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2 [ plot::x#0 plot::plotter#0 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter#0 ] { }  ) always clobbers reg byte a 
 Statement [63] plot::$5 = *plot::plotter#0 | plot_bit[plot::x#0] [ plot::plotter#0 plot::$5 ] ( plots:9::plot:52 [ plots::i#2 plot::plotter#0 plot::$5 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:11 [ plots::i#2 plots::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:17 [ plots::i#2 plots::i#1 ]
 Statement [64] *plot::plotter#0 = plot::$5 [ ] ( plots:9::plot:52 [ plots::i#2 ] { }  ) always clobbers reg byte y 
 Statement [0] *BG_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *FGCOL = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *D011 = BMM|DEN|RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] *D018 = (byte)(word)SCREEN/$40|(word)BITMAP/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [3] *D018 = (char)(unsigned int)SCREEN/$40|(unsigned int)BITMAP/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] if(*RASTER!=$ff) goto main::@1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [13] if(init_screen::b#2!=BITMAP+$2000) goto init_screen::@2 [ init_screen::b#2 ] ( init_screen:4 [ init_screen::b#2 ] { }  ) always clobbers reg byte a 
 Statement [15] if(init_screen::c#2!=SCREEN+$400) goto init_screen::@4 [ init_screen::c#2 ] ( init_screen:4 [ init_screen::c#2 ] { }  ) always clobbers reg byte a 
 Statement [17] *init_screen::c#2 = $14 [ init_screen::c#2 ] ( init_screen:4 [ init_screen::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [19] *init_screen::b#2 = 0 [ init_screen::b#2 ] ( init_screen:4 [ init_screen::b#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [23] init_plot_tables::$0 = init_plot_tables::x#2 & $f8 [ init_plot_tables::x#2 init_plot_tables::bits#3 init_plot_tables::$0 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 init_plot_tables::$0 ] { }  ) always clobbers reg byte a 
-Statement [25] plot_xhi[init_plot_tables::x#2] = >BITMAP [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
+Statement [25] plot_xhi[init_plot_tables::x#2] = byte1 BITMAP [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
 Statement [26] plot_bit[init_plot_tables::x#2] = init_plot_tables::bits#3 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
 Statement [34] init_plot_tables::$9 = init_plot_tables::y#2 & 7 [ init_plot_tables::y#2 init_plot_tables::yoffs#2 init_plot_tables::$9 ] ( init_plot_tables:6 [ init_plot_tables::y#2 init_plot_tables::yoffs#2 init_plot_tables::$9 ] { }  ) always clobbers reg byte a 
-Statement [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (word)$28*8 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] ( init_plot_tables:6 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] { }  ) always clobbers reg byte a 
-Statement [57] plot::plotter_x#2 = plot::plotter_x#1 lo= plot::$7 [ plot::x#0 plot::y#0 plot::plotter_x#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::y#0 plot::plotter_x#2 ] { }  ) always clobbers reg byte a 
-Statement [61] plot::plotter_y#2 = plot::plotter_y#1 lo= plot::$9 [ plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] { }  ) always clobbers reg byte a 
+Statement [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (unsigned int)$28*8 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] ( init_plot_tables:6 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] { }  ) always clobbers reg byte a 
+Statement [57] plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7 [ plot::x#0 plot::y#0 plot::plotter_x#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::y#0 plot::plotter_x#2 ] { }  ) always clobbers reg byte a 
+Statement [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9 [ plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] { }  ) always clobbers reg byte a 
 Statement [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2 [ plot::x#0 plot::plotter#0 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter#0 ] { }  ) always clobbers reg byte a 
 Statement [63] plot::$5 = *plot::plotter#0 | plot_bit[plot::x#0] [ plot::plotter#0 plot::$5 ] ( plots:9::plot:52 [ plots::i#2 plot::plotter#0 plot::$5 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [64] *plot::plotter#0 = plot::$5 [ ] ( plots:9::plot:52 [ plots::i#2 ] { }  ) always clobbers reg byte y 
-Potential registers zp[2]:2 [ init_screen::b#2 init_screen::b#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ init_screen::c#2 init_screen::c#1 ] : zp[2]:4 , 
-Potential registers zp[1]:6 [ init_plot_tables::x#2 init_plot_tables::x#1 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ init_plot_tables::y#2 init_plot_tables::y#1 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[2]:9 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] : zp[2]:9 , 
-Potential registers zp[1]:11 [ plots::i#2 plots::i#1 ] : zp[1]:11 , reg byte x , 
-Potential registers zp[1]:12 [ init_plot_tables::$0 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ init_plot_tables::$9 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ init_plot_tables::$6 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , reg byte alu , 
-Potential registers zp[1]:15 [ init_plot_tables::$7 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ init_plot_tables::$8 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ plot::x#0 ] : zp[1]:17 , reg byte x , reg byte y , 
+Potential registers zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] : zp[2]:22 , 
+Potential registers zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] : zp[2]:24 , 
+Potential registers zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ] : zp[1]:27 , reg byte x , reg byte y , 
+Potential registers zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] : zp[1]:26 , reg byte x , reg byte y , 
+Potential registers zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ] : zp[1]:28 , reg byte x , reg byte y , 
+Potential registers zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] : zp[2]:20 , 
+Potential registers zp[1]:17 [ plots::i#2 plots::i#1 ] : zp[1]:17 , reg byte x , 
+Potential registers zp[1]:29 [ init_plot_tables::$0 ] : zp[1]:29 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:33 [ init_plot_tables::$9 ] : zp[1]:33 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:30 [ init_plot_tables::$6 ] : zp[1]:30 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:31 [ init_plot_tables::$7 ] : zp[1]:31 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:32 [ init_plot_tables::$8 ] : zp[1]:32 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:19 [ plot::x#0 ] : zp[1]:19 , reg byte x , reg byte y , 
 Potential registers zp[1]:18 [ plot::y#0 ] : zp[1]:18 , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ plot::$6 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:20 [ plot::plotter_x#1 ] : zp[2]:20 , 
-Potential registers zp[1]:22 [ plot::$7 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:23 [ plot::plotter_x#2 ] : zp[2]:23 , 
-Potential registers zp[1]:25 [ plot::$8 ] : zp[1]:25 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:26 [ plot::plotter_y#1 ] : zp[2]:26 , 
-Potential registers zp[1]:28 [ plot::$9 ] : zp[1]:28 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:29 [ plot::plotter_y#2 ] : zp[2]:29 , 
-Potential registers zp[2]:31 [ plot::plotter#0 ] : zp[2]:31 , 
-Potential registers zp[1]:33 [ plot::$5 ] : zp[1]:33 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:2 [ plot::$6 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:11 [ plot::plotter_x#1 ] : zp[2]:11 , 
+Potential registers zp[1]:3 [ plot::$7 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:15 [ plot::plotter_x#2 ] : zp[2]:15 , 
+Potential registers zp[1]:4 [ plot::$8 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:13 [ plot::plotter_y#1 ] : zp[2]:13 , 
+Potential registers zp[1]:5 [ plot::$9 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:6 [ plot::plotter_y#2 ] : zp[2]:6 , 
+Potential registers zp[2]:9 [ plot::plotter#0 ] : zp[2]:9 , 
+Potential registers zp[1]:8 [ plot::$5 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 200,002: zp[1]:19 [ plot::$6 ] 200,002: zp[1]:22 [ plot::$7 ] 200,002: zp[1]:25 [ plot::$8 ] 200,002: zp[1]:28 [ plot::$9 ] 200,002: zp[2]:29 [ plot::plotter_y#2 ] 200,002: zp[1]:33 [ plot::$5 ] 150,001.5: zp[2]:31 [ plot::plotter#0 ] 100,001: zp[2]:20 [ plot::plotter_x#1 ] 100,001: zp[2]:26 [ plot::plotter_y#1 ] 40,000.4: zp[2]:23 [ plot::plotter_x#2 ] 30,000.43: zp[1]:18 [ plot::y#0 ] 28,182.18: zp[1]:17 [ plot::x#0 ] 
-Uplift Scope [plots] 30,003: zp[1]:11 [ plots::i#2 plots::i#1 ] 
-Uplift Scope [init_plot_tables] 366.12: zp[2]:9 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] 228.93: zp[1]:7 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] 218.83: zp[1]:6 [ init_plot_tables::x#2 init_plot_tables::x#1 ] 202: zp[1]:8 [ init_plot_tables::y#2 init_plot_tables::y#1 ] 202: zp[1]:12 [ init_plot_tables::$0 ] 202: zp[1]:14 [ init_plot_tables::$6 ] 202: zp[1]:15 [ init_plot_tables::$7 ] 202: zp[1]:16 [ init_plot_tables::$8 ] 50.5: zp[1]:13 [ init_plot_tables::$9 ] 
-Uplift Scope [init_screen] 336.67: zp[2]:2 [ init_screen::b#2 init_screen::b#1 ] 336.67: zp[2]:4 [ init_screen::c#2 init_screen::c#1 ] 
+Uplift Scope [plot] 200,002: zp[1]:2 [ plot::$6 ] 200,002: zp[1]:3 [ plot::$7 ] 200,002: zp[1]:4 [ plot::$8 ] 200,002: zp[1]:5 [ plot::$9 ] 200,002: zp[2]:6 [ plot::plotter_y#2 ] 200,002: zp[1]:8 [ plot::$5 ] 150,001.5: zp[2]:9 [ plot::plotter#0 ] 100,001: zp[2]:11 [ plot::plotter_x#1 ] 100,001: zp[2]:13 [ plot::plotter_y#1 ] 40,000.4: zp[2]:15 [ plot::plotter_x#2 ] 30,000.43: zp[1]:18 [ plot::y#0 ] 28,182.18: zp[1]:19 [ plot::x#0 ] 
+Uplift Scope [plots] 30,003: zp[1]:17 [ plots::i#2 plots::i#1 ] 
+Uplift Scope [init_plot_tables] 366.12: zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] 228.93: zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] 218.83: zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ] 202: zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ] 202: zp[1]:29 [ init_plot_tables::$0 ] 202: zp[1]:30 [ init_plot_tables::$6 ] 202: zp[1]:31 [ init_plot_tables::$7 ] 202: zp[1]:32 [ init_plot_tables::$8 ] 50.5: zp[1]:33 [ init_plot_tables::$9 ] 
+Uplift Scope [init_screen] 336.67: zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] 336.67: zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [plot] best 10379 combination reg byte a [ plot::$6 ] reg byte a [ plot::$7 ] reg byte a [ plot::$8 ] reg byte a [ plot::$9 ] zp[2]:29 [ plot::plotter_y#2 ] zp[1]:33 [ plot::$5 ] zp[2]:31 [ plot::plotter#0 ] zp[2]:20 [ plot::plotter_x#1 ] zp[2]:26 [ plot::plotter_y#1 ] zp[2]:23 [ plot::plotter_x#2 ] zp[1]:18 [ plot::y#0 ] zp[1]:17 [ plot::x#0 ] 
+Uplifting [plot] best 10319 combination reg byte a [ plot::$6 ] reg byte a [ plot::$7 ] reg byte a [ plot::$8 ] reg byte a [ plot::$9 ] zp[2]:6 [ plot::plotter_y#2 ] zp[1]:8 [ plot::$5 ] zp[2]:9 [ plot::plotter#0 ] zp[2]:11 [ plot::plotter_x#1 ] zp[2]:13 [ plot::plotter_y#1 ] zp[2]:15 [ plot::plotter_x#2 ] zp[1]:18 [ plot::y#0 ] zp[1]:19 [ plot::x#0 ] 
 Limited combination testing to 100 combinations of 9216 possible.
-Uplifting [plots] best 8879 combination reg byte x [ plots::i#2 plots::i#1 ] 
-Uplifting [init_plot_tables] best 8359 combination zp[2]:9 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] reg byte y [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] reg byte x [ init_plot_tables::x#2 init_plot_tables::x#1 ] reg byte x [ init_plot_tables::y#2 init_plot_tables::y#1 ] reg byte a [ init_plot_tables::$0 ] zp[1]:14 [ init_plot_tables::$6 ] zp[1]:15 [ init_plot_tables::$7 ] zp[1]:16 [ init_plot_tables::$8 ] zp[1]:13 [ init_plot_tables::$9 ] 
-Limited combination testing to 100 combinations of 34560 possible.
-Uplifting [init_screen] best 8359 combination zp[2]:2 [ init_screen::b#2 init_screen::b#1 ] zp[2]:4 [ init_screen::c#2 init_screen::c#1 ] 
+Uplifting [plots] best 8819 combination reg byte x [ plots::i#2 plots::i#1 ] 
+Uplifting [init_plot_tables] best 8359 combination zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] reg byte y [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] reg byte x [ init_plot_tables::x#2 init_plot_tables::x#1 ] reg byte x [ init_plot_tables::y#2 init_plot_tables::y#1 ] reg byte a [ init_plot_tables::$0 ] zp[1]:30 [ init_plot_tables::$6 ] zp[1]:31 [ init_plot_tables::$7 ] zp[1]:32 [ init_plot_tables::$8 ] zp[1]:33 [ init_plot_tables::$9 ] 
+Limited combination testing to 100 combinations of 27648 possible.
+Uplifting [init_screen] best 8359 combination zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] 
 Uplifting [main] best 8359 combination 
 Uplifting [] best 8359 combination 
-Attempting to uplift remaining variables inzp[1]:33 [ plot::$5 ]
+Attempting to uplift remaining variables inzp[1]:8 [ plot::$5 ]
 Uplifting [plot] best 8353 combination reg byte a [ plot::$5 ] 
 Attempting to uplift remaining variables inzp[1]:18 [ plot::y#0 ]
 Uplifting [plot] best 8353 combination zp[1]:18 [ plot::y#0 ] 
-Attempting to uplift remaining variables inzp[1]:17 [ plot::x#0 ]
-Uplifting [plot] best 8353 combination zp[1]:17 [ plot::x#0 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ init_plot_tables::$6 ]
+Attempting to uplift remaining variables inzp[1]:19 [ plot::x#0 ]
+Uplifting [plot] best 8353 combination zp[1]:19 [ plot::x#0 ] 
+Attempting to uplift remaining variables inzp[1]:30 [ init_plot_tables::$6 ]
 Uplifting [init_plot_tables] best 8293 combination reg byte a [ init_plot_tables::$6 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ init_plot_tables::$7 ]
+Attempting to uplift remaining variables inzp[1]:31 [ init_plot_tables::$7 ]
 Uplifting [init_plot_tables] best 8233 combination reg byte a [ init_plot_tables::$7 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ init_plot_tables::$8 ]
+Attempting to uplift remaining variables inzp[1]:32 [ init_plot_tables::$8 ]
 Uplifting [init_plot_tables] best 8173 combination reg byte a [ init_plot_tables::$8 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ init_plot_tables::$9 ]
-Uplifting [init_plot_tables] best 8173 combination zp[1]:13 [ init_plot_tables::$9 ] 
-Coalescing zero page register [ zp[2]:20 [ plot::plotter_x#1 ] ] with [ zp[2]:23 [ plot::plotter_x#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:26 [ plot::plotter_y#1 ] ] with [ zp[2]:29 [ plot::plotter_y#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:20 [ plot::plotter_x#1 plot::plotter_x#2 ] ] with [ zp[2]:31 [ plot::plotter#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:9 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] ] with [ zp[2]:2 [ init_screen::b#2 init_screen::b#1 ] ]
-Coalescing zero page register [ zp[1]:17 [ plot::x#0 ] ] with [ zp[1]:13 [ init_plot_tables::$9 ] ]
-Coalescing zero page register [ zp[2]:20 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 ] ] with [ zp[2]:4 [ init_screen::c#2 init_screen::c#1 ] ]
-Coalescing zero page register [ zp[2]:26 [ plot::plotter_y#1 plot::plotter_y#2 ] ] with [ zp[2]:9 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ] ]
-Allocated (was zp[1]:17) zp[1]:2 [ plot::x#0 init_plot_tables::$9 ]
-Allocated (was zp[1]:18) zp[1]:3 [ plot::y#0 ]
-Allocated (was zp[2]:20) zp[2]:4 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ]
-Allocated (was zp[2]:26) zp[2]:6 [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
+Attempting to uplift remaining variables inzp[1]:33 [ init_plot_tables::$9 ]
+Uplifting [init_plot_tables] best 8173 combination zp[1]:33 [ init_plot_tables::$9 ] 
+Coalescing zero page register [ zp[2]:11 [ plot::plotter_x#1 ] ] with [ zp[2]:15 [ plot::plotter_x#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:13 [ plot::plotter_y#1 ] ] with [ zp[2]:6 [ plot::plotter_y#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:11 [ plot::plotter_x#1 plot::plotter_x#2 ] ] with [ zp[2]:9 [ plot::plotter#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] ] with [ zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] ]
+Coalescing zero page register [ zp[1]:19 [ plot::x#0 ] ] with [ zp[1]:33 [ init_plot_tables::$9 ] ]
+Coalescing zero page register [ zp[2]:11 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 ] ] with [ zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] ]
+Coalescing zero page register [ zp[2]:13 [ plot::plotter_y#1 plot::plotter_y#2 ] ] with [ zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ] ]
+Allocated (was zp[2]:13) zp[2]:2 [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
+Allocated (was zp[2]:11) zp[2]:4 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ]
+Allocated (was zp[1]:18) zp[1]:6 [ plot::y#0 ]
+Allocated (was zp[1]:19) zp[1]:7 [ plot::x#0 init_plot_tables::$9 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -979,10 +976,10 @@ main: {
     // [2] *D011 = BMM|DEN|RSEL|3 -- _deref_pbuc1=vbuc2 
     lda #BMM|DEN|RSEL|3
     sta D011
-    // [3] *D018 = (byte)(word)SCREEN/$40|(word)BITMAP/$400 -- _deref_pbuc1=vbuc2 
+    // [3] *D018 = (char)(unsigned int)SCREEN/$40|(unsigned int)BITMAP/$400 -- _deref_pbuc1=vbuc2 
     lda #SCREEN/$40|BITMAP/$400
     sta D018
-    // [4] call init_screen 
+    // [4] call init_screen
     // [11] phi from main to init_screen [phi:main->init_screen]
   init_screen_from_main:
     jsr init_screen
@@ -991,7 +988,7 @@ main: {
     jmp __b3
     // main::@3
   __b3:
-    // [6] call init_plot_tables 
+    // [6] call init_plot_tables
     // [21] phi from main::@3 to init_plot_tables [phi:main::@3->init_plot_tables]
   init_plot_tables_from___b3:
     jsr init_plot_tables
@@ -1007,7 +1004,7 @@ main: {
   __b2:
     // [8] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
-    // [9] call plots 
+    // [9] call plots
     // [46] phi from main::@2 to plots [phi:main::@2->plots]
   plots_from___b2:
     jsr plots
@@ -1020,7 +1017,7 @@ main: {
 }
   // init_screen
 init_screen: {
-    .label b = 6
+    .label b = 2
     .label c = 4
     // [12] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
   __b1_from_init_screen:
@@ -1094,8 +1091,8 @@ init_screen: {
 }
   // init_plot_tables
 init_plot_tables: {
-    .label __9 = 2
-    .label yoffs = 6
+    .label __9 = 7
+    .label yoffs = 2
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
   __b1_from_init_plot_tables:
     // [22] phi init_plot_tables::bits#3 = $80 [phi:init_plot_tables->init_plot_tables::@1#0] -- vbuyy=vbuc1 
@@ -1115,7 +1112,7 @@ init_plot_tables: {
     and #$f8
     // [24] plot_xlo[init_plot_tables::x#2] = init_plot_tables::$0 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_xlo,x
-    // [25] plot_xhi[init_plot_tables::x#2] = >BITMAP -- pbuc1_derefidx_vbuxx=vbuc2 
+    // [25] plot_xhi[init_plot_tables::x#2] = byte1 BITMAP -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #>BITMAP
     sta plot_xhi,x
     // [26] plot_bit[init_plot_tables::x#2] = init_plot_tables::bits#3 -- pbuc1_derefidx_vbuxx=vbuyy 
@@ -1151,7 +1148,7 @@ init_plot_tables: {
     bne __b1_from___b2
     // [33] phi from init_plot_tables::@2 to init_plot_tables::@3 [phi:init_plot_tables::@2->init_plot_tables::@3]
   __b3_from___b2:
-    // [33] phi init_plot_tables::yoffs#2 = (byte*) 0 [phi:init_plot_tables::@2->init_plot_tables::@3#0] -- pbuz1=pbuc1 
+    // [33] phi init_plot_tables::yoffs#2 = (char *) 0 [phi:init_plot_tables::@2->init_plot_tables::@3#0] -- pbuz1=pbuc1 
     lda #<0
     sta.z yoffs
     lda #>0
@@ -1169,13 +1166,13 @@ init_plot_tables: {
     // [34] init_plot_tables::$9 = init_plot_tables::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
     sax.z __9
-    // [35] init_plot_tables::$6 = < init_plot_tables::yoffs#2 -- vbuaa=_lo_pbuz1 
+    // [35] init_plot_tables::$6 = byte0  init_plot_tables::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // [36] init_plot_tables::$7 = init_plot_tables::$9 | init_plot_tables::$6 -- vbuaa=vbuz1_bor_vbuaa 
     ora.z __9
     // [37] plot_ylo[init_plot_tables::y#2] = init_plot_tables::$7 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_ylo,x
-    // [38] init_plot_tables::$8 = > init_plot_tables::yoffs#2 -- vbuaa=_hi_pbuz1 
+    // [38] init_plot_tables::$8 = byte1  init_plot_tables::yoffs#2 -- vbuaa=_byte1_pbuz1 
     lda.z yoffs+1
     // [39] plot_yhi[init_plot_tables::y#2] = init_plot_tables::$8 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_yhi,x
@@ -1186,9 +1183,9 @@ init_plot_tables: {
     jmp __b5
     // init_plot_tables::@5
   __b5:
-    // [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (word)$28*8 -- pbuz1=pbuz1_plus_vwuc1 
-    clc
+    // [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (unsigned int)$28*8 -- pbuz1=pbuz1_plus_vwuc1 
     lda.z yoffs
+    clc
     adc #<$28*8
     sta.z yoffs
     lda.z yoffs+1
@@ -1237,7 +1234,7 @@ plots: {
     // [51] plot::y#0 = plots_y[plots::i#2] -- vbuz1=pbuc1_derefidx_vbuxx 
     lda plots_y,x
     sta.z plot.y
-    // [52] call plot 
+    // [52] call plot
     jsr plot
     jmp __b3
     // plots::@3
@@ -1250,40 +1247,40 @@ plots: {
     jmp __b1
 }
   // plot
-// plot(byte zp(2) x, byte zp(3) y)
+// void plot(__zp(7) char x, __zp(6) char y)
 plot: {
-    .label x = 2
-    .label y = 3
+    .label x = 7
+    .label y = 6
     .label plotter_x = 4
-    .label plotter_y = 6
+    .label plotter_y = 2
     .label plotter = 4
     // [54] plot::$6 = plot_xhi[plot::x#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z x
     lda plot_xhi,y
-    // [55] plot::plotter_x#1 = (byte*) 0 hi= plot::$6 -- pbuz1=pbuc1_sethi_vbuaa 
+    // [55] plot::plotter_x#1 = (char *) 0 byte1= plot::$6 -- pbuz1=pbuc1_setbyte1_vbuaa 
     sta.z plotter_x+1
     lda #<0
     sta.z plotter_x
     // [56] plot::$7 = plot_xlo[plot::x#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z x
     lda plot_xlo,y
-    // [57] plot::plotter_x#2 = plot::plotter_x#1 lo= plot::$7 -- pbuz1=pbuz1_setlo_vbuaa 
+    // [57] plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7 -- pbuz1=pbuz1_setbyte0_vbuaa 
     sta.z plotter_x
     // [58] plot::$8 = plot_yhi[plot::y#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z y
     lda plot_yhi,y
-    // [59] plot::plotter_y#1 = 0 hi= plot::$8 -- vwuz1=vwuc1_sethi_vbuaa 
+    // [59] plot::plotter_y#1 = 0 byte1= plot::$8 -- vwuz1=vwuc1_setbyte1_vbuaa 
     sta.z plotter_y+1
     lda #<0
     sta.z plotter_y
     // [60] plot::$9 = plot_ylo[plot::y#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z y
     lda plot_ylo,y
-    // [61] plot::plotter_y#2 = plot::plotter_y#1 lo= plot::$9 -- vwuz1=vwuz1_setlo_vbuaa 
+    // [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9 -- vwuz1=vwuz1_setbyte0_vbuaa 
     sta.z plotter_y
     // [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2 -- pbuz1=pbuz1_plus_vwuz2 
-    lda.z plotter
     clc
+    lda.z plotter
     adc.z plotter_y
     sta.z plotter
     lda.z plotter+1
@@ -1381,74 +1378,74 @@ Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-const byte* BG_COLOR = (byte*) 53280
-const nomodify byte* BITMAP = (byte*) 8192
-const byte BMM = $20
-const byte* D011 = (byte*) 53265
-const byte* D018 = (byte*) 53272
-const byte DEN = $10
-const byte* FGCOL = (byte*) 53281
-const byte* RASTER = (byte*) 53266
-const byte RSEL = 8
-const byte* SCREEN = (byte*) 1024
+__constant char *BG_COLOR = (char *) 53280
+__constant char * const BITMAP = (char *) 8192
+__constant char BMM = $20
+__constant char *D011 = (char *) 53265
+__constant char *D018 = (char *) 53272
+__constant char DEN = $10
+__constant char *FGCOL = (char *) 53281
+__constant char *RASTER = (char *) 53266
+__constant char RSEL = 8
+__constant char *SCREEN = (char *) 1024
 void init_plot_tables()
-byte~ init_plot_tables::$0 reg byte a 202.0
-byte~ init_plot_tables::$6 reg byte a 202.0
-byte~ init_plot_tables::$7 reg byte a 202.0
-byte~ init_plot_tables::$8 reg byte a 202.0
-byte~ init_plot_tables::$9 zp[1]:2 50.5
-byte init_plot_tables::bits
-byte init_plot_tables::bits#1 reg byte y 101.0
-byte init_plot_tables::bits#3 reg byte y 60.599999999999994
-byte init_plot_tables::bits#4 reg byte y 67.33333333333333
-byte init_plot_tables::x
-byte init_plot_tables::x#1 reg byte x 151.5
-byte init_plot_tables::x#2 reg byte x 67.33333333333333
-byte init_plot_tables::y
-byte init_plot_tables::y#1 reg byte x 151.5
-byte init_plot_tables::y#2 reg byte x 50.5
-byte* init_plot_tables::yoffs
-byte* init_plot_tables::yoffs#1 yoffs zp[2]:6 202.0
-byte* init_plot_tables::yoffs#2 yoffs zp[2]:6 63.125
-byte* init_plot_tables::yoffs#4 yoffs zp[2]:6 101.0
+char init_plot_tables::$0 // reg byte a 202.0
+char init_plot_tables::$6 // reg byte a 202.0
+char init_plot_tables::$7 // reg byte a 202.0
+char init_plot_tables::$8 // reg byte a 202.0
+char init_plot_tables::$9 // zp[1]:7 50.5
+char init_plot_tables::bits
+char init_plot_tables::bits#1 // reg byte y 101.0
+char init_plot_tables::bits#3 // reg byte y 60.599999999999994
+char init_plot_tables::bits#4 // reg byte y 67.33333333333333
+char init_plot_tables::x
+char init_plot_tables::x#1 // reg byte x 151.5
+char init_plot_tables::x#2 // reg byte x 67.33333333333333
+char init_plot_tables::y
+char init_plot_tables::y#1 // reg byte x 151.5
+char init_plot_tables::y#2 // reg byte x 50.5
+char *init_plot_tables::yoffs
+char *init_plot_tables::yoffs#1 // yoffs zp[2]:2 202.0
+char *init_plot_tables::yoffs#2 // yoffs zp[2]:2 63.125
+char *init_plot_tables::yoffs#4 // yoffs zp[2]:2 101.0
 void init_screen()
-byte* init_screen::b
-byte* init_screen::b#1 b zp[2]:6 202.0
-byte* init_screen::b#2 b zp[2]:6 134.66666666666666
-byte* init_screen::c
-byte* init_screen::c#1 c zp[2]:4 202.0
-byte* init_screen::c#2 c zp[2]:4 134.66666666666666
+char *init_screen::b
+char *init_screen::b#1 // b zp[2]:2 202.0
+char *init_screen::b#2 // b zp[2]:2 134.66666666666666
+char *init_screen::c
+char *init_screen::c#1 // c zp[2]:4 202.0
+char *init_screen::c#2 // c zp[2]:4 134.66666666666666
 void main()
-void plot(byte plot::x , byte plot::y)
-byte~ plot::$5 reg byte a 200002.0
-byte~ plot::$6 reg byte a 200002.0
-byte~ plot::$7 reg byte a 200002.0
-byte~ plot::$8 reg byte a 200002.0
-byte~ plot::$9 reg byte a 200002.0
-byte* plot::plotter
-byte* plot::plotter#0 plotter zp[2]:4 150001.5
-byte* plot::plotter_x
-byte* plot::plotter_x#1 plotter_x zp[2]:4 100001.0
-byte* plot::plotter_x#2 plotter_x zp[2]:4 40000.4
-word plot::plotter_y
-word plot::plotter_y#1 plotter_y zp[2]:6 100001.0
-word plot::plotter_y#2 plotter_y zp[2]:6 200002.0
-byte plot::x
-byte plot::x#0 x zp[1]:2 28182.181818181816
-byte plot::y
-byte plot::y#0 y zp[1]:3 30000.428571428572
-const to_nomodify byte* plot_bit[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_xhi[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_xlo[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_yhi[$100]  = { fill( $100, 0) }
-const to_nomodify byte* plot_ylo[$100]  = { fill( $100, 0) }
+void plot(char x , char y)
+char plot::$5 // reg byte a 200002.0
+char plot::$6 // reg byte a 200002.0
+char plot::$7 // reg byte a 200002.0
+char plot::$8 // reg byte a 200002.0
+char plot::$9 // reg byte a 200002.0
+char *plot::plotter
+char *plot::plotter#0 // plotter zp[2]:4 150001.5
+char *plot::plotter_x
+char *plot::plotter_x#1 // plotter_x zp[2]:4 100001.0
+char *plot::plotter_x#2 // plotter_x zp[2]:4 40000.4
+unsigned int plot::plotter_y
+unsigned int plot::plotter_y#1 // plotter_y zp[2]:2 100001.0
+unsigned int plot::plotter_y#2 // plotter_y zp[2]:2 200002.0
+char plot::x
+char plot::x#0 // x zp[1]:7 28182.181818181816
+char plot::y
+char plot::y#0 // y zp[1]:6 30000.428571428572
+__constant const char plot_bit[$100] = { fill( $100, 0) }
+__constant const char plot_xhi[$100] = { fill( $100, 0) }
+__constant const char plot_xlo[$100] = { fill( $100, 0) }
+__constant const char plot_yhi[$100] = { fill( $100, 0) }
+__constant const char plot_ylo[$100] = { fill( $100, 0) }
 void plots()
-byte plots::i
-byte plots::i#1 reg byte x 20002.0
-byte plots::i#2 reg byte x 10001.0
-const byte plots_cnt = 8
-const byte* plots_x[]  = { $3c, $50, $6e, $50, $3c, $28, $a, $28 }
-const byte* plots_y[]  = { $a, $28, $3c, $50, $6e, $50, $3c, $28 }
+char plots::i
+char plots::i#1 // reg byte x 20002.0
+char plots::i#2 // reg byte x 10001.0
+__constant char plots_cnt = 8
+__constant char plots_x[] = { $3c, $50, $6e, $50, $3c, $28, $a, $28 }
+__constant char plots_y[] = { $a, $28, $3c, $50, $6e, $50, $3c, $28 }
 
 reg byte x [ init_plot_tables::x#2 init_plot_tables::x#1 ]
 reg byte y [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
@@ -1458,13 +1455,13 @@ reg byte a [ init_plot_tables::$0 ]
 reg byte a [ init_plot_tables::$6 ]
 reg byte a [ init_plot_tables::$7 ]
 reg byte a [ init_plot_tables::$8 ]
-zp[1]:2 [ plot::x#0 init_plot_tables::$9 ]
-zp[1]:3 [ plot::y#0 ]
+zp[1]:7 [ plot::x#0 init_plot_tables::$9 ]
+zp[1]:6 [ plot::y#0 ]
 reg byte a [ plot::$6 ]
 zp[2]:4 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ]
 reg byte a [ plot::$7 ]
 reg byte a [ plot::$8 ]
-zp[2]:6 [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
+zp[2]:2 [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
 reg byte a [ plot::$9 ]
 reg byte a [ plot::$5 ]
 
@@ -1509,17 +1506,17 @@ main: {
     lda #BMM|DEN|RSEL|3
     sta D011
     // *D018 = (byte)(((word)SCREEN/$40)|((word)BITMAP/$400))
-    // [3] *D018 = (byte)(word)SCREEN/$40|(word)BITMAP/$400 -- _deref_pbuc1=vbuc2 
+    // [3] *D018 = (char)(unsigned int)SCREEN/$40|(unsigned int)BITMAP/$400 -- _deref_pbuc1=vbuc2 
     lda #SCREEN/$40|BITMAP/$400
     sta D018
     // init_screen()
-    // [4] call init_screen 
+    // [4] call init_screen
     // [11] phi from main to init_screen [phi:main->init_screen]
     jsr init_screen
     // [5] phi from main to main::@3 [phi:main->main::@3]
     // main::@3
     // init_plot_tables()
-    // [6] call init_plot_tables 
+    // [6] call init_plot_tables
     // [21] phi from main::@3 to init_plot_tables [phi:main::@3->init_plot_tables]
     jsr init_plot_tables
     // main::@1
@@ -1534,7 +1531,7 @@ main: {
     // [8] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     // plots()
-    // [9] call plots 
+    // [9] call plots
     // [46] phi from main::@2 to plots [phi:main::@2->plots]
     jsr plots
     // main::@4
@@ -1545,7 +1542,7 @@ main: {
 }
   // init_screen
 init_screen: {
-    .label b = 6
+    .label b = 2
     .label c = 4
     // [12] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
     // [12] phi init_screen::b#2 = BITMAP [phi:init_screen->init_screen::@1#0] -- pbuz1=pbuc1 
@@ -1618,8 +1615,8 @@ init_screen: {
 }
   // init_plot_tables
 init_plot_tables: {
-    .label __9 = 2
-    .label yoffs = 6
+    .label __9 = 7
+    .label yoffs = 2
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
     // [22] phi init_plot_tables::bits#3 = $80 [phi:init_plot_tables->init_plot_tables::@1#0] -- vbuyy=vbuc1 
     ldy #$80
@@ -1637,8 +1634,8 @@ init_plot_tables: {
     // plot_xlo[x] = x&$f8
     // [24] plot_xlo[init_plot_tables::x#2] = init_plot_tables::$0 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_xlo,x
-    // plot_xhi[x] = >BITMAP
-    // [25] plot_xhi[init_plot_tables::x#2] = >BITMAP -- pbuc1_derefidx_vbuxx=vbuc2 
+    // plot_xhi[x] = BYTE1(BITMAP)
+    // [25] plot_xhi[init_plot_tables::x#2] = byte1 BITMAP -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #>BITMAP
     sta plot_xhi,x
     // plot_bit[x] = bits
@@ -1670,7 +1667,7 @@ init_plot_tables: {
     cpx #0
     bne __b1
     // [33] phi from init_plot_tables::@2 to init_plot_tables::@3 [phi:init_plot_tables::@2->init_plot_tables::@3]
-    // [33] phi init_plot_tables::yoffs#2 = (byte*) 0 [phi:init_plot_tables::@2->init_plot_tables::@3#0] -- pbuz1=pbuc1 
+    // [33] phi init_plot_tables::yoffs#2 = (char *) 0 [phi:init_plot_tables::@2->init_plot_tables::@3#0] -- pbuz1=pbuc1 
     lda #<0
     sta.z yoffs
     sta.z yoffs+1
@@ -1685,19 +1682,19 @@ init_plot_tables: {
     // [34] init_plot_tables::$9 = init_plot_tables::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
     sax.z __9
-    // <yoffs
-    // [35] init_plot_tables::$6 = < init_plot_tables::yoffs#2 -- vbuaa=_lo_pbuz1 
+    // BYTE0(yoffs)
+    // [35] init_plot_tables::$6 = byte0  init_plot_tables::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
-    // y&$7 | <yoffs
+    // y&$7 | BYTE0(yoffs)
     // [36] init_plot_tables::$7 = init_plot_tables::$9 | init_plot_tables::$6 -- vbuaa=vbuz1_bor_vbuaa 
     ora.z __9
-    // plot_ylo[y] = y&$7 | <yoffs
+    // plot_ylo[y] = y&$7 | BYTE0(yoffs)
     // [37] plot_ylo[init_plot_tables::y#2] = init_plot_tables::$7 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_ylo,x
-    // >yoffs
-    // [38] init_plot_tables::$8 = > init_plot_tables::yoffs#2 -- vbuaa=_hi_pbuz1 
+    // BYTE1(yoffs)
+    // [38] init_plot_tables::$8 = byte1  init_plot_tables::yoffs#2 -- vbuaa=_byte1_pbuz1 
     lda.z yoffs+1
-    // plot_yhi[y] = >yoffs
+    // plot_yhi[y] = BYTE1(yoffs)
     // [39] plot_yhi[init_plot_tables::y#2] = init_plot_tables::$8 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_yhi,x
     // if((y&$7)==7)
@@ -1707,9 +1704,9 @@ init_plot_tables: {
     bne __b4
     // init_plot_tables::@5
     // yoffs = yoffs + 40*8
-    // [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (word)$28*8 -- pbuz1=pbuz1_plus_vwuc1 
-    clc
+    // [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (unsigned int)$28*8 -- pbuz1=pbuz1_plus_vwuc1 
     lda.z yoffs
+    clc
     adc #<$28*8
     sta.z yoffs
     lda.z yoffs+1
@@ -1754,7 +1751,7 @@ plots: {
     // [51] plot::y#0 = plots_y[plots::i#2] -- vbuz1=pbuc1_derefidx_vbuxx 
     lda plots_y,x
     sta.z plot.y
-    // [52] call plot 
+    // [52] call plot
     jsr plot
     // plots::@3
     // for(byte i=0; i<plots_cnt;i++)
@@ -1765,43 +1762,43 @@ plots: {
     jmp __b1
 }
   // plot
-// plot(byte zp(2) x, byte zp(3) y)
+// void plot(__zp(7) char x, __zp(6) char y)
 plot: {
-    .label x = 2
-    .label y = 3
+    .label x = 7
+    .label y = 6
     .label plotter_x = 4
-    .label plotter_y = 6
+    .label plotter_y = 2
     .label plotter = 4
-    // >plotter_x = plot_xhi[x]
+    // BYTE1(plotter_x) = plot_xhi[x]
     // [54] plot::$6 = plot_xhi[plot::x#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z x
     lda plot_xhi,y
-    // [55] plot::plotter_x#1 = (byte*) 0 hi= plot::$6 -- pbuz1=pbuc1_sethi_vbuaa 
+    // [55] plot::plotter_x#1 = (char *) 0 byte1= plot::$6 -- pbuz1=pbuc1_setbyte1_vbuaa 
     sta.z plotter_x+1
     lda #<0
     sta.z plotter_x
-    // <plotter_x = plot_xlo[x]
+    // BYTE0(plotter_x) = plot_xlo[x]
     // [56] plot::$7 = plot_xlo[plot::x#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     lda plot_xlo,y
-    // [57] plot::plotter_x#2 = plot::plotter_x#1 lo= plot::$7 -- pbuz1=pbuz1_setlo_vbuaa 
+    // [57] plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7 -- pbuz1=pbuz1_setbyte0_vbuaa 
     sta.z plotter_x
-    // >plotter_y = plot_yhi[y]
+    // BYTE1(plotter_y) = plot_yhi[y]
     // [58] plot::$8 = plot_yhi[plot::y#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     ldy.z y
     lda plot_yhi,y
-    // [59] plot::plotter_y#1 = 0 hi= plot::$8 -- vwuz1=vwuc1_sethi_vbuaa 
+    // [59] plot::plotter_y#1 = 0 byte1= plot::$8 -- vwuz1=vwuc1_setbyte1_vbuaa 
     sta.z plotter_y+1
     lda #<0
     sta.z plotter_y
-    // <plotter_y = plot_ylo[y]
+    // BYTE0(plotter_y) = plot_ylo[y]
     // [60] plot::$9 = plot_ylo[plot::y#0] -- vbuaa=pbuc1_derefidx_vbuz1 
     lda plot_ylo,y
-    // [61] plot::plotter_y#2 = plot::plotter_y#1 lo= plot::$9 -- vwuz1=vwuz1_setlo_vbuaa 
+    // [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9 -- vwuz1=vwuz1_setbyte0_vbuaa 
     sta.z plotter_y
-    // plotter = plotter_x+plotter_y
+    // byte* plotter = plotter_x+plotter_y
     // [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2 -- pbuz1=pbuz1_plus_vwuz2 
-    lda.z plotter
     clc
+    lda.z plotter
     adc.z plotter_y
     sta.z plotter
     lda.z plotter+1

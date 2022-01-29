@@ -14,18 +14,18 @@
 #include "multiplex-bucket.h"
 
 // Memory layout of the graphics bank
-char * const LOGO_DATA          = 0x5400; 
-char * const PART2_BITMAP       = 0xc000; // -0xdfff
-char * const PART2_SCREEN       = 0xe000; // -0xe400
-char * const PART2_SPRITES      = 0xe400; // -0xf400
+char * const LOGO_DATA          = (char*)0x5400;
+char * const PART2_BITMAP       = (char*)0xc000; // -0xdfff
+char * const PART2_SCREEN       = (char*)0xe000; // -0xe400
+char * const PART2_SPRITES      = (char*)0xe400; // -0xf400
 // Location PLEX ID updaters are placed when running
-char * const PLEX_ID_UPDATERS   = 0x3c00;
+char * const PLEX_ID_UPDATERS   = (char*)0x3c00;
 // Location where the crunched PLEX ID updaters are placed to be decrunched
-char * const PLEX_ID_UPDATERS_CRUNCHED2 = 0x7c00; // -0xFF72
+char * const PLEX_ID_UPDATERS_CRUNCHED2 = (char*)0x7c00; // -0xFF72
 // Size of the crunched PLEX ID updaters 
 const unsigned int PLEX_ID_UPDATERS_CRUNCHED_SIZE = 0x0b72;
 // Location where the crunched LOGO DATA is placed  to be decrunched
-char * const LOGO_DATA_CRUNCHED2 = 0x8800; // -0xAA2D
+char * const LOGO_DATA_CRUNCHED2 = (char*)0x8800; // -0xAA2D
 // Size of the crunched PLEX ID updaters 
 const unsigned int LOGO_DATA_CRUNCHED_SIZE = 0x222d;
 
@@ -301,7 +301,7 @@ void part2_run() {
     // Acknowledge any VIC IRQ
     *IRQ_STATUS = 0x0f;
     // Set raster line to first bucket
-    *VICII_CONTROL &=0x7f;
+    *VICII_CONTROL1 &=0x7f;
     *RASTER = BUCKET_YPOS[0];
     // Enable Raster Interrupt
     *IRQ_ENABLE = IRQ_RASTER;
@@ -595,7 +595,7 @@ void vsp_update_screen(__ma char x_offset) {
     *PROCPORT = PROCPORT_RAM_ALL;
     // Update bitmap (using 3 routines to handle all bitmap columns)
     unsigned int x_offset8 = (unsigned int)x_offset*8;
-    if(>x_offset8 == 0) {
+    if(BYTE1(x_offset8) == 0) {
         kickasm(uses x_offset, uses x_offset8, uses PART2_BITMAP, uses LOGO_DATA_BITMAP, clobbers "AXY") {{
             ldx x_offset
             ldy x_offset8
@@ -605,7 +605,7 @@ void vsp_update_screen(__ma char x_offset) {
                     sta PART2_BITMAP+row*40*8+pix,y
                 }
         }}
-    } else if(>x_offset8 == 1) {
+    } else if(BYTE1(x_offset8) == 1) {
         kickasm(uses x_offset, uses x_offset8, uses PART2_BITMAP, uses LOGO_DATA_BITMAP, clobbers "AXY") {{
             ldx x_offset
             ldy x_offset8

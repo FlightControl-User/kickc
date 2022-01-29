@@ -7,11 +7,11 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .label nxt = 3
+  .label nxt = 2
 .segment Code
 main: {
     .label SCREEN = $400
-    .label i = 2
+    .label i = 4
     lda #0
     sta.z i
     lda #<TEXT
@@ -28,14 +28,13 @@ main: {
     // for( byte i: 0..255)
     inc.z i
     lda.z i
-    cmp #0
     bne __b1
     // }
     rts
 }
 // Find the next char of the text
 next_char: {
-    // c = *nxt
+    // byte c = *nxt
     ldy #0
     lda (nxt),y
     tax

@@ -1,6 +1,9 @@
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="bitmap-bresenham.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -9,15 +12,30 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
+  .const WHITE = 1
+  .const LINES = 8
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-  .const lines_cnt = 8
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
   .label BITMAP = $2000
@@ -34,9 +52,9 @@ main: {
     // *VICII_MEMORY =  (char)((((unsigned int)SCREEN&$3fff)/$40)|(((unsigned int)BITMAP&$3fff)/$400))
     lda #(SCREEN&$3fff)/$40|(BITMAP&$3fff)/$400
     sta VICII_MEMORY
-    // bitmap_init(BITMAP)
+    // bitmap_init(BITMAP, SCREEN)
     jsr bitmap_init
-    // bitmap_clear()
+    // bitmap_clear(BLACK, WHITE)
     jsr bitmap_clear
     // init_screen()
     jsr init_screen
@@ -45,62 +63,53 @@ main: {
     jsr lines
     jmp __b1
 }
-// Initialize the bitmap plotter tables for a specific bitmap
+// Initialize bitmap plotting tables
+// void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __10 = 9
-    .label yoffs = $b
-    ldy #$80
+    .label __7 = $1a
+    .label yoffs = $a
     ldx #0
+    lda #$80
   __b1:
-    // x&$f8
-    txa
-    and #$f8
-    // bitmap_plot_xlo[x] = x&$f8
-    sta bitmap_plot_xlo,x
-    // bitmap_plot_xhi[x] = >bitmap
-    lda #>BITMAP
-    sta bitmap_plot_xhi,x
     // bitmap_plot_bit[x] = bits
-    tya
     sta bitmap_plot_bit,x
-    // bits = bits>>1
-    tya
+    // bits >>= 1
     lsr
-    tay
     // if(bits==0)
-    cpy #0
+    cmp #0
     bne __b2
-    ldy #$80
+    lda #$80
   __b2:
     // for(char x : 0..255)
     inx
     cpx #0
     bne __b1
-    lda #<0
+    lda #<BITMAP
     sta.z yoffs
+    lda #>BITMAP
     sta.z yoffs+1
-    tax
+    ldx #0
   __b3:
     // y&$7
     lda #7
-    sax.z __10
-    // <yoffs
+    sax.z __7
+    // BYTE0(yoffs)
     lda.z yoffs
-    // y&$7 | <yoffs
-    ora.z __10
-    // bitmap_plot_ylo[y] = y&$7 | <yoffs
+    // y&$7 | BYTE0(yoffs)
+    ora.z __7
+    // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
     sta bitmap_plot_ylo,x
-    // >yoffs
+    // BYTE1(yoffs)
     lda.z yoffs+1
-    // bitmap_plot_yhi[y] = >yoffs
+    // bitmap_plot_yhi[y] = BYTE1(yoffs)
     sta bitmap_plot_yhi,x
     // if((y&$7)==7)
     lda #7
-    cmp.z __10
+    cmp.z __7
     bne __b4
     // yoffs = yoffs + 40*8
-    clc
     lda.z yoffs
+    clc
     adc #<$28*8
     sta.z yoffs
     lda.z yoffs+1
@@ -115,42 +124,38 @@ bitmap_init: {
     rts
 }
 // Clear all graphics on the bitmap
+// bgcol - the background color to fill the screen with
+// fgcol - the foreground color to fill the screen with
+// void bitmap_clear(char bgcol, char fgcol)
 bitmap_clear: {
-    .label bitmap = $b
-    .label y = 2
-    // bitmap = (char*) { bitmap_plot_xhi[0], bitmap_plot_xlo[0] }
-    lda bitmap_plot_xlo
-    sta.z bitmap
-    lda bitmap_plot_xhi
-    sta.z bitmap+1
-    lda #0
-    sta.z y
-  __b1:
+    .const col = WHITE*$10
+    // memset(bitmap_screen, col, 1000uw)
+    ldx #col
+    lda #<SCREEN
+    sta.z memset.str
+    lda #>SCREEN
+    sta.z memset.str+1
+    lda #<$3e8
+    sta.z memset.num
+    lda #>$3e8
+    sta.z memset.num+1
+    jsr memset
+    // memset(bitmap_gfx, 0, 8000uw)
     ldx #0
-  __b2:
-    // *bitmap++ = 0
-    lda #0
-    tay
-    sta (bitmap),y
-    // *bitmap++ = 0;
-    inc.z bitmap
-    bne !+
-    inc.z bitmap+1
-  !:
-    // for( char x: 0..199 )
-    inx
-    cpx #$c8
-    bne __b2
-    // for( char y: 0..39 )
-    inc.z y
-    lda #$28
-    cmp.z y
-    bne __b1
+    lda #<BITMAP
+    sta.z memset.str
+    lda #>BITMAP
+    sta.z memset.str+1
+    lda #<$1f40
+    sta.z memset.num
+    lda #>$1f40
+    sta.z memset.num+1
+    jsr memset
     // }
     rts
 }
 init_screen: {
-    .label c = $b
+    .label c = $a
     lda #<SCREEN
     sta.z c
     lda #>SCREEN
@@ -178,365 +183,388 @@ init_screen: {
     jmp __b1
 }
 lines: {
-    .label l = 2
+    .label l = $1a
     lda #0
     sta.z l
   __b1:
-    // for(char l=0; l<lines_cnt;l++)
+    // for(char l=0; l<LINES;l++)
     lda.z l
-    cmp #lines_cnt
+    cmp #LINES
     bcc __b2
     // }
     rts
   __b2:
-    // bitmap_line(lines_x[l], lines_x[l+1], lines_y[l], lines_y[l+1])
+    // bitmap_line(lines_x[l], lines_y[l], lines_x[l+1], lines_y[l+1])
     ldy.z l
     lda lines_x,y
-    sta.z bitmap_line.x0
-    lda lines_x+1,y
     sta.z bitmap_line.x1
+    lda #0
+    sta.z bitmap_line.x1+1
     lda lines_y,y
-    sta.z bitmap_line.y0
-    ldx.z l
-    ldy lines_y+1,x
+    sta.z bitmap_line.y1
+    lda #0
+    sta.z bitmap_line.y1+1
+    lda lines_x+1,y
+    sta.z bitmap_line.x2
+    lda #0
+    sta.z bitmap_line.x2+1
+    lda lines_y+1,y
+    sta.z bitmap_line.y2
+    lda #0
+    sta.z bitmap_line.y2+1
     jsr bitmap_line
-    // for(char l=0; l<lines_cnt;l++)
+    // for(char l=0; l<LINES;l++)
     inc.z l
     jmp __b1
 }
-// Draw a line on the bitmap
-// bitmap_line(byte zp(5) x0, byte zp(7) x1, byte zp(4) y0, byte register(Y) y1)
+// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(__zp(6) void *str, __register(X) char c, __zp($a) unsigned int num)
+memset: {
+    .label end = $a
+    .label dst = 6
+    .label num = $a
+    .label str = 6
+    // if(num>0)
+    lda.z num
+    bne !+
+    lda.z num+1
+    beq __breturn
+  !:
+    // char* end = (char*)str + num
+    clc
+    lda.z end
+    adc.z str
+    sta.z end
+    lda.z end+1
+    adc.z str+1
+    sta.z end+1
+  __b2:
+    // for(char* dst = str; dst!=end; dst++)
+    lda.z dst+1
+    cmp.z end+1
+    bne __b3
+    lda.z dst
+    cmp.z end
+    bne __b3
+  __breturn:
+    // }
+    rts
+  __b3:
+    // *dst = c
+    txa
+    ldy #0
+    sta (dst),y
+    // for(char* dst = str; dst!=end; dst++)
+    inc.z dst
+    bne !+
+    inc.z dst+1
+  !:
+    jmp __b2
+}
+// Draw a line on the bitmap using bresenhams algorithm
+// void bitmap_line(__zp(6) unsigned int x1, __zp(8) unsigned int y1, __zp($18) unsigned int x2, __zp($16) unsigned int y2)
 bitmap_line: {
-    .label xd = 9
-    .label yd = 6
-    .label yd_1 = 3
-    .label x0 = 5
-    .label x1 = 7
-    .label y0 = 4
-    // if(x0<x1)
-    lda.z x0
-    cmp.z x1
-    bcc __b1
-    // xd = x0-x1
+    .label dx = $12
+    .label dy = $e
+    .label sx = $14
+    .label sy = $10
+    .label e1 = $c
+    .label e = $a
+    .label y = 8
+    .label x = 6
+    .label x1 = 6
+    .label y1 = 8
+    .label x2 = $18
+    .label y2 = $16
+    // unsigned int dx = abs_u16(x2-x1)
+    lda.z x2
     sec
     sbc.z x1
-    sta.z xd
-    // if(y0<y1)
-    cpy.z y0
-    beq !+
-    bcs __b7
-  !:
-    // yd = y0-y1
-    tya
-    eor #$ff
+    sta.z abs_u16.w
+    lda.z x2+1
+    sbc.z x1+1
+    sta.z abs_u16.w+1
+    jsr abs_u16
+    // unsigned int dx = abs_u16(x2-x1)
+    lda.z abs_u16.return
+    sta.z dx
+    lda.z abs_u16.return+1
+    sta.z dx+1
+    // unsigned int dy = abs_u16(y2-y1)
+    lda.z y2
     sec
-    adc.z y0
-    sta.z yd_1
-    // if(yd<xd)
-    cmp.z xd
-    bcc __b8
-    // bitmap_line_ydxi(y1, x1, y0, yd, xd)
-    sty.z bitmap_line_ydxi.y
-    ldx.z x1
-    jsr bitmap_line_ydxi
-    // }
-    rts
-  __b8:
-    // bitmap_line_xdyi(x1, y1, x0, xd, yd)
-    ldx.z x1
-    sty.z bitmap_line_xdyi.y
-    jsr bitmap_line_xdyi
-    rts
+    sbc.z y1
+    sta.z abs_u16.w
+    lda.z y2+1
+    sbc.z y1+1
+    sta.z abs_u16.w+1
+    jsr abs_u16
+    // unsigned int dy = abs_u16(y2-y1)
+    // if(dx==0 && dy==0)
+    lda.z dx
+    ora.z dx+1
+    bne __b1
+    lda.z dy
+    ora.z dy+1
+    bne !__b4+
+    jmp __b4
+  !__b4:
+  __b1:
+    // unsigned int sx = sgn_u16(x2-x1)
+    lda.z x2
+    sec
+    sbc.z x1
+    sta.z sgn_u16.w
+    lda.z x2+1
+    sbc.z x1+1
+    sta.z sgn_u16.w+1
+    jsr sgn_u16
+    // unsigned int sx = sgn_u16(x2-x1)
+    lda.z sgn_u16.return
+    sta.z sx
+    lda.z sgn_u16.return+1
+    sta.z sx+1
+    // unsigned int sy = sgn_u16(y2-y1)
+    lda.z y2
+    sec
+    sbc.z y1
+    sta.z sgn_u16.w
+    lda.z y2+1
+    sbc.z y1+1
+    sta.z sgn_u16.w+1
+    jsr sgn_u16
+    // unsigned int sy = sgn_u16(y2-y1)
+    // if(dx > dy)
+    lda.z dy+1
+    cmp.z dx+1
+    bcc __b2
+    bne !+
+    lda.z dy
+    cmp.z dx
+    bcc __b2
+  !:
+    // unsigned int e = dx/2
+    // Y is the driver
+    lda.z dx+1
+    lsr
+    sta.z e+1
+    lda.z dx
+    ror
+    sta.z e
+  __b6:
+    // bitmap_plot(x,(char)y)
+    ldx.z y
+    jsr bitmap_plot
+    // y += sy
+    clc
+    lda.z y
+    adc.z sy
+    sta.z y
+    lda.z y+1
+    adc.z sy+1
+    sta.z y+1
+    // e += dx
+    clc
+    lda.z e
+    adc.z dx
+    sta.z e
+    lda.z e+1
+    adc.z dx+1
+    sta.z e+1
+    // if(dy<e)
+    cmp.z dy+1
+    bne !+
+    lda.z e
+    cmp.z dy
+    beq __b7
+  !:
+    bcc __b7
+    // x += sx
+    clc
+    lda.z x
+    adc.z sx
+    sta.z x
+    lda.z x+1
+    adc.z sx+1
+    sta.z x+1
+    // e -= dy
+    lda.z e
+    sec
+    sbc.z dy
+    sta.z e
+    lda.z e+1
+    sbc.z dy+1
+    sta.z e+1
   __b7:
-    // yd = y1-y0
-    tya
-    sec
-    sbc.z y0
-    sta.z yd
-    // if(yd<xd)
-    cmp.z xd
-    bcc __b9
-    // bitmap_line_ydxd(y0, x0, y1, yd, xd)
-    lda.z y0
-    sta.z bitmap_line_ydxd.y
-    ldx.z x0
-    sty.z bitmap_line_ydxd.y1
-    jsr bitmap_line_ydxd
+    // while (y != y2)
+    lda.z y+1
+    cmp.z y2+1
+    bne __b6
+    lda.z y
+    cmp.z y2
+    bne __b6
+  __b3:
+    // bitmap_plot(x,(char)y)
+    ldx.z y
+    jsr bitmap_plot
+    // }
     rts
+  __b2:
+    // unsigned int e = dy/2
+    // X is the driver
+    lda.z dy+1
+    lsr
+    sta.z e1+1
+    lda.z dy
+    ror
+    sta.z e1
   __b9:
-    // bitmap_line_xdyd(x1, y1, x0, xd, yd)
-    ldx.z x1
-    sty.z bitmap_line_xdyd.y
-    lda.z x0
-    sta.z bitmap_line_xdyd.x1
-    jsr bitmap_line_xdyd
-    rts
-  __b1:
-    // xd = x1-x0
-    lda.z x1
-    sec
-    sbc.z x0
-    sta.z xd
-    // if(y0<y1)
-    cpy.z y0
-    beq !+
-    bcs __b11
+    // bitmap_plot(x,(char)y)
+    ldx.z y
+    jsr bitmap_plot
+    // x += sx
+    clc
+    lda.z x
+    adc.z sx
+    sta.z x
+    lda.z x+1
+    adc.z sx+1
+    sta.z x+1
+    // e += dy
+    clc
+    lda.z e1
+    adc.z dy
+    sta.z e1
+    lda.z e1+1
+    adc.z dy+1
+    sta.z e1+1
+    // if(dx < e)
+    cmp.z dx+1
+    bne !+
+    lda.z e1
+    cmp.z dx
+    beq __b10
   !:
-    // yd = y0-y1
-    tya
-    eor #$ff
+    bcc __b10
+    // y += sy
+    clc
+    lda.z y
+    adc.z sy
+    sta.z y
+    lda.z y+1
+    adc.z sy+1
+    sta.z y+1
+    // e -= dx
+    lda.z e1
     sec
-    adc.z y0
-    sta.z yd
-    // if(yd<xd)
-    cmp.z xd
-    bcc __b12
-    // bitmap_line_ydxd(y1, x1, y0, yd, xd)
-    sty.z bitmap_line_ydxd.y
-    ldx.z x1
-    jsr bitmap_line_ydxd
-    rts
-  __b12:
-    // bitmap_line_xdyd(x0, y0, x1, xd, yd)
-    ldx.z x0
-    jsr bitmap_line_xdyd
-    rts
-  __b11:
-    // yd = y1-y0
-    tya
-    sec
-    sbc.z y0
-    sta.z yd_1
-    // if(yd<xd)
-    cmp.z xd
-    bcc __b13
-    // bitmap_line_ydxi(y0, x0, y1, yd, xd)
-    lda.z y0
-    sta.z bitmap_line_ydxi.y
-    ldx.z x0
-    sty.z bitmap_line_ydxi.y1
-    jsr bitmap_line_ydxi
-    rts
-  __b13:
-    // bitmap_line_xdyi(x0, y0, x1, xd, yd)
-    ldx.z x0
-    lda.z x1
-    sta.z bitmap_line_xdyi.x1
-    jsr bitmap_line_xdyi
+    sbc.z dx
+    sta.z e1
+    lda.z e1+1
+    sbc.z dx+1
+    sta.z e1+1
+  __b10:
+    // while (x != x2)
+    lda.z x+1
+    cmp.z x2+1
+    bne __b9
+    lda.z x
+    cmp.z x2
+    bne __b9
+    jmp __b3
+  __b4:
+    // bitmap_plot(x,(char)y)
+    ldx.z y1
+    jsr bitmap_plot
     rts
 }
-// bitmap_line_ydxi(byte zp(6) y, byte register(X) x, byte zp(4) y1, byte zp(3) yd, byte zp(9) xd)
-bitmap_line_ydxi: {
-    .label y = 6
-    .label y1 = 4
-    .label yd = 3
-    .label xd = 9
-    .label e = 5
-    // e = xd>>1
-    lda.z xd
-    lsr
-    sta.z e
-  __b1:
-    // bitmap_plot(x,y)
-    ldy.z y
-    jsr bitmap_plot
-    // y++;
-    inc.z y
-    // e = e+xd
-    lda.z e
-    clc
-    adc.z xd
-    sta.z e
-    // if(yd<e)
-    lda.z yd
-    cmp.z e
-    bcs __b2
-    // x++;
-    inx
-    // e = e - yd
-    lda.z e
-    sec
-    sbc.z yd
-    sta.z e
-  __b2:
-    // y1+1
-    ldy.z y1
-    iny
-    // while (y!=(y1+1))
-    cpy.z y
+// Get the absolute value of a 16-bit unsigned number treated as a signed number.
+// __zp($e) unsigned int abs_u16(__zp($e) unsigned int w)
+abs_u16: {
+    .label w = $e
+    .label return = $e
+    // BYTE1(w)
+    lda.z w+1
+    // BYTE1(w)&0x80
+    and #$80
+    // if(BYTE1(w)&0x80)
+    cmp #0
     bne __b1
+    rts
+  __b1:
+    // return -w;
+    sec
+    lda #0
+    sbc.z return
+    sta.z return
+    lda #0
+    sbc.z return+1
+    sta.z return+1
     // }
     rts
 }
-// bitmap_line_xdyi(byte register(X) x, byte zp(4) y, byte zp(5) x1, byte zp(9) xd, byte zp(3) yd)
-bitmap_line_xdyi: {
-    .label __6 = $a
-    .label y = 4
-    .label x1 = 5
-    .label xd = 9
-    .label yd = 3
-    .label e = 6
-    // e = yd>>1
-    lda.z yd
-    lsr
-    sta.z e
-  __b1:
-    // bitmap_plot(x,y)
-    ldy.z y
-    jsr bitmap_plot
-    // x++;
-    inx
-    // e = e+yd
-    lda.z e
-    clc
-    adc.z yd
-    sta.z e
-    // if(xd<e)
-    lda.z xd
-    cmp.z e
-    bcs __b2
-    // y++;
-    inc.z y
-    // e = e - xd
-    lda.z e
-    sec
-    sbc.z xd
-    sta.z e
-  __b2:
-    // x1+1
-    ldy.z x1
-    iny
-    sty.z __6
-    // while (x!=(x1+1))
-    cpx.z __6
+// Get the sign of a 16-bit unsigned number treated as a signed number.
+// Returns unsigned -1 if the number is
+// __zp($10) unsigned int sgn_u16(__zp(2) unsigned int w)
+sgn_u16: {
+    .label w = 2
+    .label return = $10
+    // BYTE1(w)
+    lda.z w+1
+    // BYTE1(w)&0x80
+    and #$80
+    // if(BYTE1(w)&0x80)
+    cmp #0
     bne __b1
+    lda #<1
+    sta.z return
+    lda #>1
+    sta.z return+1
+    rts
+  __b1:
+    lda #<-1
+    sta.z return
+    sta.z return+1
     // }
     rts
 }
-// bitmap_line_ydxd(byte zp(8) y, byte register(X) x, byte zp(4) y1, byte zp(6) yd, byte zp(9) xd)
-bitmap_line_ydxd: {
-    .label y = 8
-    .label y1 = 4
-    .label yd = 6
-    .label xd = 9
-    .label e = 7
-    // e = xd>>1
-    lda.z xd
-    lsr
-    sta.z e
-  __b1:
-    // bitmap_plot(x,y)
-    ldy.z y
-    jsr bitmap_plot
-    // y = y++;
-    inc.z y
-    // e = e+xd
-    lda.z e
-    clc
-    adc.z xd
-    sta.z e
-    // if(yd<e)
-    lda.z yd
-    cmp.z e
-    bcs __b2
-    // x--;
-    dex
-    // e = e - yd
-    lda.z e
-    sec
-    sbc.z yd
-    sta.z e
-  __b2:
-    // y1+1
-    ldy.z y1
-    iny
-    // while (y!=(y1+1))
-    cpy.z y
-    bne __b1
-    // }
-    rts
-}
-// bitmap_line_xdyd(byte register(X) x, byte zp(4) y, byte zp(7) x1, byte zp(9) xd, byte zp(6) yd)
-bitmap_line_xdyd: {
-    .label __6 = $a
-    .label y = 4
-    .label x1 = 7
-    .label xd = 9
-    .label yd = 6
-    .label e = 8
-    // e = yd>>1
-    lda.z yd
-    lsr
-    sta.z e
-  __b1:
-    // bitmap_plot(x,y)
-    ldy.z y
-    jsr bitmap_plot
-    // x++;
-    inx
-    // e = e+yd
-    lda.z e
-    clc
-    adc.z yd
-    sta.z e
-    // if(xd<e)
-    lda.z xd
-    cmp.z e
-    bcs __b2
-    // y--;
-    dec.z y
-    // e = e - xd
-    lda.z e
-    sec
-    sbc.z xd
-    sta.z e
-  __b2:
-    // x1+1
-    ldy.z x1
-    iny
-    sty.z __6
-    // while (x!=(x1+1))
-    cpx.z __6
-    bne __b1
-    // }
-    rts
-}
-// bitmap_plot(byte register(X) x, byte register(Y) y)
+// Plot a single dot in the bitmap
+// void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label plotter_x = $b
-    .label plotter_y = $d
-    .label plotter = $b
-    // plotter_x = { bitmap_plot_xhi[x], bitmap_plot_xlo[x] }
-    lda bitmap_plot_xhi,x
-    sta.z plotter_x+1
-    lda bitmap_plot_xlo,x
-    sta.z plotter_x
-    // plotter_y = { bitmap_plot_yhi[y], bitmap_plot_ylo[y] }
-    lda bitmap_plot_yhi,y
-    sta.z plotter_y+1
-    lda bitmap_plot_ylo,y
-    sta.z plotter_y
-    // plotter_x+plotter_y
-    lda.z plotter
+    .label __1 = 4
+    .label plotter = 2
+    .label x = 6
+    // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
+    lda bitmap_plot_yhi,x
+    sta.z plotter+1
+    lda bitmap_plot_ylo,x
+    sta.z plotter
+    // x & $fff8
+    lda.z x
+    and #<$fff8
+    sta.z __1
+    lda.z x+1
+    and #>$fff8
+    sta.z __1+1
+    // plotter += ( x & $fff8 )
     clc
-    adc.z plotter_y
+    lda.z plotter
+    adc.z __1
     sta.z plotter
     lda.z plotter+1
-    adc.z plotter_y+1
+    adc.z __1+1
     sta.z plotter+1
-    // *plotter | bitmap_plot_bit[x]
+    // BYTE0(x)
+    ldx.z x
+    // *plotter |= bitmap_plot_bit[BYTE0(x)]
     lda bitmap_plot_bit,x
     ldy #0
     ora (plotter),y
-    // *plotter = *plotter | bitmap_plot_bit[x]
     sta (plotter),y
     // }
     rts
 }
 .segment Data
-  // Tables for the plotter - initialized by calling bitmap_draw_init();
-  bitmap_plot_xlo: .fill $100, 0
-  bitmap_plot_xhi: .fill $100, 0
+  // Tables for the plotter - initialized by calling bitmap_init();
   bitmap_plot_ylo: .fill $100, 0
   bitmap_plot_yhi: .fill $100, 0
   bitmap_plot_bit: .fill $100, 0

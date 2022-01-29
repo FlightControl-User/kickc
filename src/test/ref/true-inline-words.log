@@ -1,18 +1,17 @@
+Eliminating unused variable with no statement main::$0
+Eliminating unused variable with no statement main::$2
 
 CONTROL FLOW GRAPH SSA
 
 void main()
 main: scope:[main]  from __start
-  main::w#0 = (word){ main::b, 0 }
-  main::$3 = (word){ 1, 1 }
-  main::$0 = main::$3 + main::w#0
-  main::$4 = (word){ 0, 0 }
-  main::$1 = main::$0 + main::$4
-  main::w2#0 = main::$1
-  main::sc#0 = ((byte*)) main::w2#0
+  main::w#0 = main::b w= 0
+  main::$1 = 1w=1 + main::w#0
+  main::w2#0 = main::$1 + 0w=0
+  main::sc#0 = (char *)main::w2#0
   *main::sc#0 = main::bs[1]
-  main::$2 = *main::pos == 'm'
-  if(main::$2) goto main::@1
+  main::$3 = *main::pos == 'm'
+  if(main::$3) goto main::@1
   to:main::@2
 main::@1: scope:[main]  from main
   *main::BG_COLOR = 5
@@ -26,7 +25,7 @@ main::@return: scope:[main]  from main::@1 main::@2
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -37,64 +36,47 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-word~ main::$0
-word~ main::$1
-bool~ main::$2
-word~ main::$3
-word~ main::$4
-const byte* main::BG_COLOR = (byte*)$d021
-const byte main::b = 4
-const byte* main::bs[]  = { 'c', 'm' }
-const byte* main::pos = (byte*)$501
-byte* main::sc
-byte* main::sc#0
-word main::w
-word main::w#0
-word main::w2
-word main::w2#0
+unsigned int main::$1
+bool main::$3
+__constant char *main::BG_COLOR = (char *)$d021
+__constant char main::b = 4
+__constant char main::bs[] = { 'c', 'm' }
+__constant char *main::pos = (char *)$501
+char *main::sc
+char *main::sc#0
+unsigned int main::w
+unsigned int main::w#0
+unsigned int main::w2
+unsigned int main::w2#0
 
-Fixing inline constructor with main::$5 = (byte)main::b w= (byte)0
-Fixing inline constructor with main::$6 = (byte)1 w= (byte)1
-Fixing inline constructor with main::$7 = (byte)0 w= (byte)0
-Successful SSA optimization Pass2FixInlineConstructors
+Adding number conversion cast (unumber) 0 in main::w#0 = main::b w= 0
 Adding number conversion cast (unumber) 1 in *main::sc#0 = main::bs[1]
 Adding number conversion cast (unumber) 5 in *main::BG_COLOR = 5
 Adding number conversion cast (unumber) 2 in *main::BG_COLOR = 2
 Successful SSA optimization PassNAddNumberTypeConversions
-Inlining cast main::sc#0 = (byte*)main::w2#0
 Inlining cast *main::BG_COLOR = (unumber)5
 Inlining cast *main::BG_COLOR = (unumber)2
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 1281
-Simplifying constant pointer cast (byte*) 53281
-Simplifying constant integer cast main::b
-Simplifying constant integer cast 0
-Simplifying constant integer cast 1
-Simplifying constant integer cast 1
-Simplifying constant integer cast 0
+Simplifying constant pointer cast (char *) 1281
+Simplifying constant pointer cast (char *) 53281
 Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Simplifying constant integer cast 5
 Simplifying constant integer cast 2
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) 5
-Finalized unsigned number type (byte) 2
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 5
+Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Alias main::w#0 = main::$5 
-Alias main::$3 = main::$6 
-Alias main::$4 = main::$7 
-Alias main::w2#0 = main::$1 
-Successful SSA optimization Pass2AliasElimination
-Simple Condition main::$2 [8] if(*main::pos=='m') goto main::@1
+Simple Condition main::$3 [6] if(*main::pos=='m') goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Constant right-side identified [0] main::w#0 = main::b w= 0
-Constant right-side identified [1] main::$3 = 1 w= 1
-Constant right-side identified [3] main::$4 = 0 w= 0
 Successful SSA optimization Pass2ConstantRValueConsolidation
-Simplifying constant evaluating to zero 0*$100+0 in [3] main::$4 = 0*$100+0
+Simplifying constant evaluating to zero 0w=0 in [2] main::w2#0 = main::$1 + 0w=0
 Successful SSA optimization PassNSimplifyConstantZero
 Simplifying expression containing zero main::b*$100 in [0] main::w#0 = main::b*$100+0
+Simplifying expression containing zero main::$1 in [2] main::w2#0 = main::$1 + 0
 Successful SSA optimization PassNSimplifyExpressionWithZero
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -103,46 +85,29 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding number conversion cast (unumber) main::b*$100 in [0] main::w#0 = main::b*$100
 Adding number conversion cast (unumber) $100 in [0] main::w#0 = ((unumber)) main::b*$100
-Adding number conversion cast (unumber) 1*$100+1 in [1] main::$3 = 1*$100+1
-Adding number conversion cast (unumber) 1*$100 in [1] main::$3 = ((unumber)) 1*$100+1
-Adding number conversion cast (unumber) $100 in [1] main::$3 = ((unumber)) (unumber)1*$100+1
-Adding number conversion cast (unumber) 0 in [3] main::$4 = 0
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast [0] main::w#0 = (unumber)main::b*(unumber)$100
-Inlining cast [1] main::$3 = (unumber)(unumber)1*(unumber)$100+1
-Inlining cast [3] main::$4 = (unumber)0
 Successful SSA optimization Pass2InlineCast
 Simplifying constant integer cast main::b*(unumber)$100
 Simplifying constant integer cast $100
-Simplifying constant integer cast (unumber)1*(unumber)$100+1
-Simplifying constant integer cast 1*(unumber)$100
-Simplifying constant integer cast $100
-Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (unsigned int) $100
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Constant main::w#0 = main::b*$100
-Constant main::$3 = 1*$100+1
-Constant main::$4 = 0
-Successful SSA optimization Pass2ConstantIdentification
-Simplifying expression containing zero main::$0 in [4] main::w2#0 = main::$0 + main::$4
-Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant main::$4
-Successful SSA optimization PassNEliminateUnusedVars
-Alias main::w2#0 = main::$0 
+Alias main::w2#0 = main::$1 
 Successful SSA optimization Pass2AliasElimination
-Constant right-side identified [0] main::w2#0 = main::$3 + main::w#0
+Constant main::w#0 = main::b*$100
+Successful SSA optimization Pass2ConstantIdentification
+Constant right-side identified [0] main::w2#0 = 1w=1 + main::w#0
 Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant main::w2#0 = main::$3+main::w#0
+Constant main::w2#0 = 1w=1+main::w#0
 Successful SSA optimization Pass2ConstantIdentification
-Constant main::sc#0 = (byte*)main::w2#0
+Constant main::sc#0 = (char *)main::w2#0
 Successful SSA optimization Pass2ConstantIdentification
-Constant inlined main::$3 = 1*$100+1
-Successful SSA optimization Pass2ConstantInlining
 Consolidated array index constant in *(main::bs+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 1
+Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
 
 Created 0 initial phi equivalence classes
@@ -168,9 +133,9 @@ main::@1: scope:[main]  from main
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte* main::sc
-word main::w
-word main::w2
+char *main::sc
+unsigned int main::w
+unsigned int main::w2
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -204,6 +169,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 main: {
     // constant byte array
     .const b = 4
+    // constant byte
     .const w = b*$100
     .const w2 = 1*$100+1+w
     // Test the result
@@ -212,7 +178,7 @@ main: {
     // constant inline words inside expression
     .label sc = w2
     // [0] *main::sc#0 = *(main::bs+1) -- _deref_pbuc1=_deref_pbuc2 
-    // implicit cast to (byte*)
+    // cast to (byte*)
     lda bs+1
     sta sc
     // [1] if(*main::pos=='m') goto main::@1 -- _deref_pbuc1_eq_vbuc2_then_la1 
@@ -254,16 +220,16 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 void main()
-const byte* main::BG_COLOR = (byte*) 53281
-const byte main::b = 4
-const byte* main::bs[]  = { 'c', 'm' }
-const byte* main::pos = (byte*) 1281
-byte* main::sc
-const byte* main::sc#0 sc = (byte*)main::w2#0
-word main::w
-const word main::w#0 w = main::b*$100
-word main::w2
-const word main::w2#0 w2 = 1*$100+1+main::w#0
+__constant char *main::BG_COLOR = (char *) 53281
+__constant char main::b = 4
+__constant char main::bs[] = { 'c', 'm' }
+__constant char *main::pos = (char *) 1281
+char *main::sc
+__constant char *main::sc#0 = (char *)main::w2#0 // sc
+unsigned int main::w
+__constant unsigned int main::w#0 = main::b*$100 // w
+unsigned int main::w2
+__constant unsigned int main::w2#0 = 1w=1+main::w#0 // w2
 
 
 
@@ -286,6 +252,7 @@ Score: 40
 main: {
     // constant byte array
     .const b = 4
+    // constant byte
     .const w = b*$100
     .const w2 = 1*$100+1+w
     // Test the result
@@ -295,7 +262,7 @@ main: {
     .label sc = w2
     // *sc = bs[1]
     // [0] *main::sc#0 = *(main::bs+1) -- _deref_pbuc1=_deref_pbuc2 
-    // implicit cast to (byte*)
+    // cast to (byte*)
     lda bs+1
     sta sc
     // if(*pos=='m')

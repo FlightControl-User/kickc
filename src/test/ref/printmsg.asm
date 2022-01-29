@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="printmsg.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -9,7 +11,7 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_char_cursor = 4
+  .label print_char_cursor = 2
   .label print_line_cursor = 6
 .segment Code
 main: {
@@ -57,9 +59,9 @@ main: {
     rts
 }
 // Print a zero-terminated string
-// print_str(byte* zp(2) str)
+// void print_str(__zp(4) char *str)
 print_str: {
-    .label str = 2
+    .label str = 4
   __b1:
     // while(*str)
     ldy #0
@@ -104,7 +106,7 @@ print_ln: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

@@ -14,7 +14,7 @@ main: {
     .label SCREEN = $400
     .label q = p
     .label p = 2
-    // p = { 2, 3 }
+    // volatile struct Point p = { 2, 3 }
     ldy #SIZEOF_STRUCT_POINT
   !:
     lda __0-1,y
@@ -27,18 +27,19 @@ main: {
     lda.z q
     sta SCREEN
     // SCREEN[1] = q->y
-    lda q+OFFSET_STRUCT_POINT_Y
+    lda.z q+OFFSET_STRUCT_POINT_Y
     sta SCREEN+1
     // }
     rts
 }
+// void set(struct Point *ptr)
 set: {
     // ptr->x = 4
     lda #4
     sta.z main.q
     // ptr->y = 5
     lda #5
-    sta main.q+OFFSET_STRUCT_POINT_Y
+    sta.z main.q+OFFSET_STRUCT_POINT_Y
     // }
     rts
 }

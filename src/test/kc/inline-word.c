@@ -1,10 +1,10 @@
-byte* const SCREEN = $400;
+byte* const SCREEN = (char*)$400;
 
 void main() {
-   byte his[] = { >SCREEN, >SCREEN+$100, >SCREEN+$200 }; // constant array
+   byte his[] = { BYTE1(SCREEN), BYTE1(SCREEN+$100), BYTE1(SCREEN+$200) }; // constant array
    for( byte h: 0..2) {
       for (byte l: 4..7) {
-         word w = { his[h], l }; // inline word
+         word w = MAKEWORD( his[h], l ); // inline word
          byte* sc = (byte*)w;
          *sc = '*';
       }

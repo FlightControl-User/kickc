@@ -1,3 +1,4 @@
+Eliminating unused variable with no statement main::$0
 
 CONTROL FLOW GRAPH SSA
 
@@ -7,9 +8,8 @@ main: scope:[main]  from __start
   to:main::@1
 main::@1: scope:[main]  from main main::@1
   main::i#2 = phi( main/main::i#0, main::@1/main::i#1 )
-  main::$0 = main::a + main::i#2
-  main::b#0 = main::$0
-  main::c#0 = (byte)main::b#0
+  main::b#0 = main::a + main::i#2
+  main::c#0 = (char)main::b#0
   main::SCREEN[main::i#2] = main::c#0
   main::i#1 = main::i#2 + rangenext(0,$64)
   main::$1 = main::i#1 != rangelast(0,$64)
@@ -21,7 +21,7 @@ main::@return: scope:[main]  from main::@1
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -32,23 +32,20 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-dword~ main::$0
-bool~ main::$1
-const nomodify byte* main::SCREEN = (byte*)$400
-const dword main::a = $ee6b2800
-dword main::b
-dword main::b#0
-byte main::c
-byte main::c#0
-byte main::i
-byte main::i#0
-byte main::i#1
-byte main::i#2
+bool main::$1
+__constant char * const main::SCREEN = (char *)$400
+__constant unsigned long main::a = $ee6b2800
+unsigned long main::b
+unsigned long main::b#0
+char main::c
+char main::c#0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
 
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
-Alias main::b#0 = main::$0 
-Successful SSA optimization Pass2AliasElimination
 Simple Condition main::$1 [7] if(main::i#1!=rangelast(0,$64)) goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Constant main::i#0 = 0
@@ -64,7 +61,7 @@ Adding number conversion cast (unumber) $65 in [5] if(main::i#1!=$65) goto main:
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast $65
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) $65
+Finalized unsigned number type (char) $65
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inlining constant with var siblings main::i#0
 Constant inlined main::i#0 = 0
@@ -88,7 +85,7 @@ main: scope:[main]  from
 main::@1: scope:[main]  from main main::@1
   [1] main::i#2 = phi( main/0, main::@1/main::i#1 )
   [2] main::b#0 = main::a + main::i#2
-  [3] main::c#0 = (byte)main::b#0
+  [3] main::c#0 = (char)main::b#0
   [4] main::SCREEN[main::i#2] = main::c#0
   [5] main::i#1 = ++ main::i#2
   [6] if(main::i#1!=$65) goto main::@1
@@ -100,13 +97,13 @@ main::@return: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 void main()
-dword main::b
-dword main::b#0 11.0
-byte main::c
-byte main::c#0 22.0
-byte main::i
-byte main::i#1 16.5
-byte main::i#2 11.0
+unsigned long main::b
+unsigned long main::b#0 // 11.0
+char main::c
+char main::c#0 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -117,25 +114,25 @@ Complete equivalence classes
 [ main::b#0 ]
 [ main::c#0 ]
 Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[4]:3 [ main::b#0 ]
-Allocated zp[1]:7 [ main::c#0 ]
+Allocated zp[1]:3 [ main::c#0 ]
+Allocated zp[4]:4 [ main::b#0 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::b#0 = main::a + main::i#2 [ main::i#2 main::b#0 ] (  [ main::i#2 main::b#0 ] { }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Statement [3] main::c#0 = (byte)main::b#0 [ main::i#2 main::c#0 ] (  [ main::i#2 main::c#0 ] { }  ) always clobbers reg byte a 
+Statement [3] main::c#0 = (char)main::b#0 [ main::i#2 main::c#0 ] (  [ main::i#2 main::c#0 ] { }  ) always clobbers reg byte a 
 Statement [2] main::b#0 = main::a + main::i#2 [ main::i#2 main::b#0 ] (  [ main::i#2 main::b#0 ] { }  ) always clobbers reg byte a 
-Statement [3] main::c#0 = (byte)main::b#0 [ main::i#2 main::c#0 ] (  [ main::i#2 main::c#0 ] { }  ) always clobbers reg byte a 
+Statement [3] main::c#0 = (char)main::b#0 [ main::i#2 main::c#0 ] (  [ main::i#2 main::c#0 ] { }  ) always clobbers reg byte a 
 Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[4]:3 [ main::b#0 ] : zp[4]:3 , 
-Potential registers zp[1]:7 [ main::c#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[4]:4 [ main::b#0 ] : zp[4]:4 , 
+Potential registers zp[1]:3 [ main::c#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:7 [ main::c#0 ] 11: zp[4]:3 [ main::b#0 ] 
+Uplift Scope [main] 27.5: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::c#0 ] 11: zp[4]:4 [ main::b#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 561 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::c#0 ] zp[4]:3 [ main::b#0 ] 
+Uplifting [main] best 561 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::c#0 ] zp[4]:4 [ main::b#0 ] 
 Uplifting [] best 561 combination 
-Allocated (was zp[4]:3) zp[4]:2 [ main::b#0 ]
+Allocated (was zp[4]:4) zp[4]:2 [ main::b#0 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -180,7 +177,7 @@ main: {
     lda #>a>>$10
     adc #0
     sta.z b+3
-    // [3] main::c#0 = (byte)main::b#0 -- vbuaa=_byte_vduz1 
+    // [3] main::c#0 = (char)main::b#0 -- vbuaa=_byte_vduz1 
     lda.z b
     // [4] main::SCREEN[main::i#2] = main::c#0 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta SCREEN,x
@@ -212,15 +209,15 @@ Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
 void main()
-const nomodify byte* main::SCREEN = (byte*) 1024
-const dword main::a = $ee6b2800
-dword main::b
-dword main::b#0 b zp[4]:2 11.0
-byte main::c
-byte main::c#0 reg byte a 22.0
-byte main::i
-byte main::i#1 reg byte x 16.5
-byte main::i#2 reg byte x 11.0
+__constant char * const main::SCREEN = (char *) 1024
+__constant unsigned long main::a = $ee6b2800
+unsigned long main::b
+unsigned long main::b#0 // b zp[4]:2 11.0
+char main::c
+char main::c#0 // reg byte a 22.0
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 11.0
 
 reg byte x [ main::i#2 main::i#1 ]
 zp[4]:2 [ main::b#0 ]
@@ -254,7 +251,7 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#0] -- register_copy 
     // main::@1
   __b1:
-    // b = a + i
+    // dword b = a + i
     // [2] main::b#0 = main::a + main::i#2 -- vduz1=vduc1_plus_vbuxx 
     txa
     clc
@@ -269,8 +266,8 @@ main: {
     lda #>a>>$10
     adc #0
     sta.z b+3
-    // c = (byte) b
-    // [3] main::c#0 = (byte)main::b#0 -- vbuaa=_byte_vduz1 
+    // byte c = (byte) b
+    // [3] main::c#0 = (char)main::b#0 -- vbuaa=_byte_vduz1 
     lda.z b
     // SCREEN[i] = c
     // [4] main::SCREEN[main::i#2] = main::c#0 -- pbuc1_derefidx_vbuxx=vbuaa 

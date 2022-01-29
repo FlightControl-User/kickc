@@ -1,7 +1,10 @@
 /* Textbox routine with word wrap for KickC by Scan/Desire */
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="textbox.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -13,8 +16,8 @@
   .label screen = $400
 .segment Code
 main: {
-    .label wait = 3
-    .label x = 2
+    .label wait = $23
+    .label x = $21
     lda #0
     sta.z x
   __b1:
@@ -110,37 +113,36 @@ main: {
   !:
     jmp __b4
 }
-// textbox(byte zp(2) x1, byte zp(5) y1, byte zp(6) x2, byte zp(7) y2, byte* zp(8) text)
+// void textbox(__zp($21) char x1, __zp($12) char y1, __zp($15) char x2, __zp($22) char y2, __zp($1b) char *text)
 textbox: {
-    .label __8 = $10
-    .label __17 = $12
-    .label __31 = $c
-    .label x1 = 2
-    .label y1 = 5
-    .label x2 = 6
-    .label y2 = 7
-    .label y = 5
-    .label x = $b
-    .label z = $c
-    .label i = $a
-    .label text = 8
-    .label __32 = $10
-    .label __33 = $e
-    .label __34 = $c
+    .label __8 = $13
+    .label __17 = $c
+    .label __31 = $10
+    .label x1 = $21
+    .label y1 = $12
+    .label x2 = $15
+    .label y2 = $22
+    .label y = $12
+    .label x = $f
+    .label z = $10
+    .label i = $1a
+    .label text = $1b
+    .label __32 = $13
+    .label __33 = $25
+    .label __34 = $10
     // draw_window(x1, y1, x2, y2)
     jsr draw_window
-    // y = y1+1
+    // byte y = y1+1
     inc.z y
-    // x = x1+1
+    // byte x = x1+1
     ldy.z x1
     iny
     sty.z x
-    // (word)y*40
+    // word z = (word)y*40
     lda.z y
     sta.z __31
     lda #0
     sta.z __31+1
-    // z = (word)y*40
     lda.z __31
     asl
     sta.z __33
@@ -149,8 +151,8 @@ textbox: {
     sta.z __33+1
     asl.z __33
     rol.z __33+1
-    lda.z __34
     clc
+    lda.z __34
     adc.z __33
     sta.z __34
     lda.z __34+1
@@ -181,8 +183,8 @@ textbox: {
     adc.z z+1
     sta.z __8+1
     // screen[z+x] = text[i]
-    clc
     lda.z __32
+    clc
     adc #<screen
     sta.z __32
     lda.z __32+1
@@ -197,7 +199,7 @@ textbox: {
     lda (text),y
     cmp #$20
     bne __b2
-    // ls = i+1
+    // byte ls = i+1
     iny
     ldx #0
   __b3:
@@ -305,36 +307,36 @@ textbox: {
     inx
     jmp __b3
 }
-// draw_window(byte zp(2) x1, byte zp(5) y1, byte zp(6) x2, byte zp(7) y2)
+// void draw_window(__zp($21) char x1, __zp($12) char y1, __zp($15) char x2, __zp($22) char y2)
 draw_window: {
-    .label __2 = $17
-    .label __3 = $13
-    .label __4 = $19
-    .label __5 = $15
-    .label __14 = $23
-    .label __15 = $25
-    .label __19 = $21
-    .label __20 = $1f
-    .label __26 = $1d
-    .label x1 = 2
-    .label y1 = 5
-    .label x2 = 6
-    .label y2 = 7
-    .label z = $13
-    .label q = $15
-    .label z_1 = $1f
-    .label y3 = $12
-    .label z_2 = $1b
-    .label __27 = $23
-    .label __28 = $25
-    .label __29 = $17
-    .label __30 = $13
-    .label __31 = $21
-    .label __32 = $1f
-    .label __33 = $19
-    .label __34 = $15
-    .label __35 = $1d
-    // z = y1*40
+    .label __2 = $1d
+    .label __3 = $16
+    .label __4 = $1f
+    .label __5 = $18
+    .label __14 = 8
+    .label __15 = $a
+    .label __19 = 6
+    .label __20 = 4
+    .label __26 = 2
+    .label x1 = $21
+    .label y1 = $12
+    .label x2 = $15
+    .label y2 = $22
+    .label z = $16
+    .label q = $18
+    .label z_1 = 4
+    .label y3 = $c
+    .label z_2 = $d
+    .label __27 = 8
+    .label __28 = $a
+    .label __29 = $1d
+    .label __30 = $16
+    .label __31 = 6
+    .label __32 = 4
+    .label __33 = $1f
+    .label __34 = $18
+    .label __35 = 2
+    // word z = y1*40
     lda.z y1
     asl
     asl
@@ -349,7 +351,7 @@ draw_window: {
     rol.z z+1
     asl.z z
     rol.z z+1
-    // q = y2*40
+    // word q = y2*40
     lda.z y2
     asl
     asl
@@ -364,7 +366,7 @@ draw_window: {
     rol.z q+1
     asl.z q
     rol.z q+1
-    // x = x1+1
+    // byte x = x1+1
     ldx.z x1
     inx
   __b1:
@@ -383,8 +385,8 @@ draw_window: {
     adc.z z+1
     sta.z __2+1
     // screen[z+x1] = $55
-    clc
     lda.z __29
+    clc
     adc #<screen
     sta.z __29
     lda.z __29+1
@@ -403,8 +405,8 @@ draw_window: {
     inc.z __3+1
   !:
     // screen[z+x2] = $49
-    clc
     lda.z __30
+    clc
     adc #<screen
     sta.z __30
     lda.z __30+1
@@ -413,7 +415,7 @@ draw_window: {
     lda #$49
     ldy #0
     sta (__30),y
-    // y = y1+1
+    // byte y = y1+1
     ldx.z y1
     inx
   __b3:
@@ -432,8 +434,8 @@ draw_window: {
     adc.z q+1
     sta.z __4+1
     // screen[q+x1] = $4a
-    clc
     lda.z __33
+    clc
     adc #<screen
     sta.z __33
     lda.z __33+1
@@ -452,8 +454,8 @@ draw_window: {
     inc.z __5+1
   !:
     // screen[q+x2] = $4b
-    clc
     lda.z __34
+    clc
     adc #<screen
     sta.z __34
     lda.z __34+1
@@ -480,7 +482,7 @@ draw_window: {
     // }
     rts
   __b7:
-    // y = y1+1
+    // byte y = y1+1
     ldy.z y1
     iny
     sty.z y3
@@ -507,7 +509,7 @@ draw_window: {
     rol.z z_2+1
     asl.z z_2
     rol.z z_2+1
-    // x = x1+1
+    // byte x = x1+1
     ldx.z x1
     inx
   __b10:
@@ -527,8 +529,8 @@ draw_window: {
     adc.z z_2+1
     sta.z __26+1
     // screen[z+x] = $20
-    clc
     lda.z __35
+    clc
     adc #<screen
     sta.z __35
     lda.z __35+1
@@ -566,8 +568,8 @@ draw_window: {
     adc.z z_1+1
     sta.z __19+1
     // screen[z+x1] = $42
-    clc
     lda.z __31
+    clc
     adc #<screen
     sta.z __31
     lda.z __31+1
@@ -585,8 +587,8 @@ draw_window: {
     inc.z __20+1
   !:
     // screen[z+x2] = $42
-    clc
     lda.z __32
+    clc
     adc #<screen
     sta.z __32
     lda.z __32+1
@@ -608,8 +610,8 @@ draw_window: {
     adc.z z+1
     sta.z __14+1
     // screen[z+x] = $43
-    clc
     lda.z __27
+    clc
     adc #<screen
     sta.z __27
     lda.z __27+1
@@ -627,8 +629,8 @@ draw_window: {
     adc.z q+1
     sta.z __15+1
     // screen[q+x] = $43
-    clc
     lda.z __28
+    clc
     adc #<screen
     sta.z __28
     lda.z __28+1

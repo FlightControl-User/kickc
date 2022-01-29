@@ -12,7 +12,7 @@
   .label idx = 3
 .segment Code
 __start: {
-    // idx
+    // volatile char __address(0x03) idx
     lda #0
     sta.z idx
     jsr main
@@ -21,18 +21,22 @@ __start: {
 main: {
     // print('c')
     lda #'c'
+    sta.z print.ch
     jsr print
     // print('m')
     lda #'m'
+    sta.z print.ch
     jsr print
     // print('l')
     lda #'l'
+    sta.z print.ch
     jsr print
     // }
     rts
 }
-// print(byte register(A) ch)
+// void print(__zp(2) volatile char ch)
 print: {
+    .label ch = 2
     // kickasm
     // Force usage of ch
     

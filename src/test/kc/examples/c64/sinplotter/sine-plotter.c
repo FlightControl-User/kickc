@@ -3,10 +3,10 @@
 #include <c64.h>
 #include <sine.h>
 #include <string.h>
-#include <bitmap2.h>
+#include <c64-bitmap.h>
 
-char* SCREEN = $400;
-char* BITMAP = $2000;
+char* SCREEN = (char*)$400;
+char* BITMAP = (char*)$2000;
 
 const unsigned int SIN_SIZE = 512;
 

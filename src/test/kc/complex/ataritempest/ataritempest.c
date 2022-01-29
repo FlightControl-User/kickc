@@ -6,7 +6,7 @@
 #pragma extension("bin")
 #pragma cpu(ROM6502X)
 
-char* const BG_COLOR = 0xc01a;
+char* const BG_COLOR = (char*)0xc01a;
 
 #pragma data_seg(RomData)
 char MESSAGE[] = "hello world";
@@ -27,4 +27,5 @@ void main() {
 }
 
 #pragma data_seg(Vectors)
-export void()* const VECTORS[] = { &nmiHandler, &entryPoint };
+
+__export void (*VECTORS[])() = { &nmiHandler, &entryPoint };

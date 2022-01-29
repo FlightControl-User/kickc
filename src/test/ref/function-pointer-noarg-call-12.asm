@@ -22,25 +22,25 @@ main: {
     sta addrtable+1*SIZEOF_POINTER
     lda #>myFunc2
     sta addrtable+1*SIZEOF_POINTER+1
-    // fn = addrtable[0]
+    // void(*fn)() = addrtable[0]
     lda addrtable
     sta.z fn
     lda addrtable+1
     sta.z fn+1
     // (*fn)()
-    jsr bi_fn
+    jsr icall1
     // fn = addrtable[1]
     lda addrtable+1*SIZEOF_POINTER
     sta.z fn_1
     lda addrtable+1*SIZEOF_POINTER+1
     sta.z fn_1+1
     // (*fn)()
-    jsr bi_fn_1
+    jsr icall2
     // }
     rts
-  bi_fn:
+  icall1:
     jmp (fn)
-  bi_fn_1:
+  icall2:
     jmp (fn_1)
 }
 myFunc2: {

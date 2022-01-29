@@ -1,8 +1,8 @@
-Inlined call call __init 
+Inlined call call __init
 
 CONTROL FLOW GRAPH SSA
 
-dword ifunc(dword ifunc::a)
+unsigned long ifunc(unsigned long a)
 ifunc: scope:[ifunc]  from main
   ifunc::a#2 = phi( main/ifunc::a#0 )
   ifunc::x#0 = 1
@@ -40,13 +40,13 @@ ifunc::@return: scope:[ifunc]  from ifunc::@3
 void main()
 main: scope:[main]  from __start::@1
   ifunc::a#0 = 8
-  call ifunc 
+  call ifunc
   ifunc::return#2 = ifunc::return#1
   to:main::@1
 main::@1: scope:[main]  from main
   ifunc::return#4 = phi( main/ifunc::return#2 )
   main::$0 = ifunc::return#4
-  main::$1 = 0 * SIZEOF_DWORD
+  main::$1 = 0 * SIZEOF_UNSIGNED_LONG
   SCREEN[main::$1] = main::$0
   to:main::@return
 main::@return: scope:[main]  from main::@1
@@ -59,7 +59,7 @@ __start: scope:[__start]  from
 __start::__init1: scope:[__start]  from __start
   to:__start::@1
 __start::@1: scope:[__start]  from __start::__init1
-  call main 
+  call main
   to:__start::@2
 __start::@2: scope:[__start]  from __start::@1
   to:__start::@return
@@ -68,60 +68,60 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-const dword* SCREEN = (dword*)$400
-const byte SIZEOF_DWORD = 4
+__constant unsigned long *SCREEN = (char *)$400
+__constant char SIZEOF_UNSIGNED_LONG = 4
 void __start()
-dword ifunc(dword ifunc::a)
-bool~ ifunc::$0
-dword ifunc::a
-dword ifunc::a#0
-dword ifunc::a#1
-dword ifunc::a#2
-dword ifunc::a#3
-dword ifunc::delta
-dword ifunc::delta#0
-dword ifunc::delta#1
-dword ifunc::delta#2
-dword ifunc::delta#3
-dword ifunc::return
-dword ifunc::return#0
-dword ifunc::return#1
-dword ifunc::return#2
-dword ifunc::return#3
-dword ifunc::return#4
-dword ifunc::x
-dword ifunc::x#0
-dword ifunc::x#1
-dword ifunc::x#2
-dword ifunc::x#3
-dword ifunc::x#4
-dword ifunc::x#5
-dword ifunc::xsqr
-dword ifunc::xsqr#0
-dword ifunc::xsqr#1
-dword ifunc::xsqr#2
-dword ifunc::xsqr#3
+unsigned long ifunc(unsigned long a)
+bool ifunc::$0
+unsigned long ifunc::a
+unsigned long ifunc::a#0
+unsigned long ifunc::a#1
+unsigned long ifunc::a#2
+unsigned long ifunc::a#3
+unsigned long ifunc::delta
+unsigned long ifunc::delta#0
+unsigned long ifunc::delta#1
+unsigned long ifunc::delta#2
+unsigned long ifunc::delta#3
+unsigned long ifunc::return
+unsigned long ifunc::return#0
+unsigned long ifunc::return#1
+unsigned long ifunc::return#2
+unsigned long ifunc::return#3
+unsigned long ifunc::return#4
+unsigned long ifunc::x
+unsigned long ifunc::x#0
+unsigned long ifunc::x#1
+unsigned long ifunc::x#2
+unsigned long ifunc::x#3
+unsigned long ifunc::x#4
+unsigned long ifunc::x#5
+unsigned long ifunc::xsqr
+unsigned long ifunc::xsqr#0
+unsigned long ifunc::xsqr#1
+unsigned long ifunc::xsqr#2
+unsigned long ifunc::xsqr#3
 void main()
-dword~ main::$0
-number~ main::$1
+unsigned long main::$0
+number main::$1
 
 Adding number conversion cast (unumber) 2 in ifunc::delta#1 = ifunc::delta#2 + 2
 Adding number conversion cast (unumber) 8 in ifunc::a#0 = 8
-Adding number conversion cast (unumber) 0 in main::$1 = 0 * SIZEOF_DWORD
-Adding number conversion cast (unumber) main::$1 in main::$1 = (unumber)0 * SIZEOF_DWORD
+Adding number conversion cast (unumber) 0 in main::$1 = 0 * SIZEOF_UNSIGNED_LONG
+Adding number conversion cast (unumber) main::$1 in main::$1 = (unumber)0 * SIZEOF_UNSIGNED_LONG
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast ifunc::a#0 = (unumber)8
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (dword*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 2
 Simplifying constant integer cast 8
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 2
-Finalized unsigned number type (byte) 8
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to byte in main::$1 = 0 * SIZEOF_DWORD
+Inferred type updated to char in main::$1 = 0 * SIZEOF_UNSIGNED_LONG
 Alias ifunc::x#3 = ifunc::x#5 ifunc::x#4 
 Alias ifunc::xsqr#2 = ifunc::xsqr#3 
 Alias ifunc::delta#2 = ifunc::delta#3 
@@ -134,21 +134,21 @@ Identical Phi Values ifunc::a#1 ifunc::a#2
 Successful SSA optimization Pass2IdenticalPhiElimination
 Simple Condition ifunc::$0 [6] if(ifunc::xsqr#2<=ifunc::a#0) goto ifunc::@2
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [16] main::$1 = 0 * SIZEOF_DWORD
+Constant right-side identified [16] main::$1 = 0 * SIZEOF_UNSIGNED_LONG
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant ifunc::x#0 = 1
 Constant ifunc::xsqr#0 = 1
 Constant ifunc::delta#0 = 3
 Constant ifunc::a#0 = 8
-Constant main::$1 = 0*SIZEOF_DWORD
+Constant main::$1 = 0*SIZEOF_UNSIGNED_LONG
 Successful SSA optimization Pass2ConstantIdentification
 Rewriting conditional comparison [6] if(ifunc::xsqr#2<=ifunc::a#0) goto ifunc::@2
-Simplifying constant evaluating to zero 0*SIZEOF_DWORD in 
+Simplifying constant evaluating to zero 0*SIZEOF_UNSIGNED_LONG in 
 Successful SSA optimization PassNSimplifyConstantZero
 Simplifying expression containing zero SCREEN in [17] SCREEN[main::$1] = main::$0
 Successful SSA optimization PassNSimplifyExpressionWithZero
 Eliminating unused constant main::$1
-Eliminating unused constant SIZEOF_DWORD
+Eliminating unused constant SIZEOF_UNSIGNED_LONG
 Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -163,7 +163,7 @@ Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast ifunc::a#0+(unumber)1
 Simplifying constant integer cast 1
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 1
+Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Inlining constant with var siblings ifunc::x#0
 Inlining constant with var siblings ifunc::xsqr#0
@@ -190,7 +190,7 @@ FINAL CONTROL FLOW GRAPH
 void main()
 main: scope:[main]  from
   [0] phi()
-  [1] call ifunc 
+  [1] call ifunc
   [2] ifunc::return#2 = ifunc::return#0
   to:main::@1
 main::@1: scope:[main]  from main
@@ -201,7 +201,7 @@ main::@return: scope:[main]  from main::@1
   [5] return 
   to:@return
 
-dword ifunc(dword ifunc::a)
+unsigned long ifunc(unsigned long a)
 ifunc: scope:[ifunc]  from main
   [6] phi()
   to:ifunc::@1
@@ -225,22 +225,22 @@ ifunc::@2: scope:[ifunc]  from ifunc::@1
 
 
 VARIABLE REGISTER WEIGHTS
-dword ifunc(dword ifunc::a)
-dword ifunc::a
-dword ifunc::delta
-dword ifunc::delta#1 202.0
-dword ifunc::delta#2 75.75
-dword ifunc::return
-dword ifunc::return#0 4.333333333333333
-dword ifunc::return#2 4.0
-dword ifunc::x
-dword ifunc::x#1 67.33333333333333
-dword ifunc::x#3 106.5
-dword ifunc::xsqr
-dword ifunc::xsqr#1 101.0
-dword ifunc::xsqr#2 101.0
+unsigned long ifunc(unsigned long a)
+unsigned long ifunc::a
+unsigned long ifunc::delta
+unsigned long ifunc::delta#1 // 202.0
+unsigned long ifunc::delta#2 // 75.75
+unsigned long ifunc::return
+unsigned long ifunc::return#0 // 4.333333333333333
+unsigned long ifunc::return#2 // 4.0
+unsigned long ifunc::x
+unsigned long ifunc::x#1 // 67.33333333333333
+unsigned long ifunc::x#3 // 106.5
+unsigned long ifunc::xsqr
+unsigned long ifunc::xsqr#1 // 101.0
+unsigned long ifunc::xsqr#2 // 101.0
 void main()
-dword~ main::$0 4.0
+unsigned long main::$0 // 4.0
 
 Initial phi equivalence classes
 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
@@ -256,12 +256,12 @@ Complete equivalence classes
 [ ifunc::return#2 ]
 [ main::$0 ]
 [ ifunc::return#0 ]
-Allocated zp[4]:2 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
-Allocated zp[4]:6 [ ifunc::x#3 ifunc::x#1 ]
-Allocated zp[4]:10 [ ifunc::delta#2 ifunc::delta#1 ]
-Allocated zp[4]:14 [ ifunc::return#2 ]
-Allocated zp[4]:18 [ main::$0 ]
-Allocated zp[4]:22 [ ifunc::return#0 ]
+Allocated zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ]
+Allocated zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
+Allocated zp[4]:10 [ ifunc::x#3 ifunc::x#1 ]
+Allocated zp[4]:14 [ ifunc::return#0 ]
+Allocated zp[4]:18 [ ifunc::return#2 ]
+Allocated zp[4]:22 [ main::$0 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] ifunc::return#2 = ifunc::return#0 [ ifunc::return#2 ] (  [ ifunc::return#2 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
 Statement [3] main::$0 = ifunc::return#2 [ main::$0 ] (  [ main::$0 ] { }  ) always clobbers reg byte a 
@@ -270,24 +270,24 @@ Statement [8] if(ifunc::xsqr#2<ifunc::a#0+1) goto ifunc::@2 [ ifunc::xsqr#2 ifun
 Statement [9] ifunc::return#0 = -- ifunc::x#3 [ ifunc::return#0 ] ( ifunc:1 [ ifunc::return#0 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
 Statement [12] ifunc::xsqr#1 = ifunc::xsqr#2 + ifunc::delta#2 [ ifunc::delta#2 ifunc::xsqr#1 ifunc::x#1 ] ( ifunc:1 [ ifunc::delta#2 ifunc::xsqr#1 ifunc::x#1 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
 Statement [13] ifunc::delta#1 = ifunc::delta#2 + 2 [ ifunc::xsqr#1 ifunc::x#1 ifunc::delta#1 ] ( ifunc:1 [ ifunc::xsqr#1 ifunc::x#1 ifunc::delta#1 ] { { ifunc::return#0 = ifunc::return#2 } }  ) always clobbers reg byte a 
-Potential registers zp[4]:2 [ ifunc::xsqr#2 ifunc::xsqr#1 ] : zp[4]:2 , 
-Potential registers zp[4]:6 [ ifunc::x#3 ifunc::x#1 ] : zp[4]:6 , 
-Potential registers zp[4]:10 [ ifunc::delta#2 ifunc::delta#1 ] : zp[4]:10 , 
-Potential registers zp[4]:14 [ ifunc::return#2 ] : zp[4]:14 , 
-Potential registers zp[4]:18 [ main::$0 ] : zp[4]:18 , 
-Potential registers zp[4]:22 [ ifunc::return#0 ] : zp[4]:22 , 
+Potential registers zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ] : zp[4]:6 , 
+Potential registers zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] : zp[4]:10 , 
+Potential registers zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ] : zp[4]:2 , 
+Potential registers zp[4]:18 [ ifunc::return#2 ] : zp[4]:18 , 
+Potential registers zp[4]:22 [ main::$0 ] : zp[4]:22 , 
+Potential registers zp[4]:14 [ ifunc::return#0 ] : zp[4]:14 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [ifunc] 277.75: zp[4]:10 [ ifunc::delta#2 ifunc::delta#1 ] 202: zp[4]:2 [ ifunc::xsqr#2 ifunc::xsqr#1 ] 173.83: zp[4]:6 [ ifunc::x#3 ifunc::x#1 ] 4.33: zp[4]:22 [ ifunc::return#0 ] 4: zp[4]:14 [ ifunc::return#2 ] 
-Uplift Scope [main] 4: zp[4]:18 [ main::$0 ] 
+Uplift Scope [ifunc] 277.75: zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ] 202: zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ] 173.83: zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] 4.33: zp[4]:14 [ ifunc::return#0 ] 4: zp[4]:18 [ ifunc::return#2 ] 
+Uplift Scope [main] 4: zp[4]:22 [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [ifunc] best 2182 combination zp[4]:10 [ ifunc::delta#2 ifunc::delta#1 ] zp[4]:2 [ ifunc::xsqr#2 ifunc::xsqr#1 ] zp[4]:6 [ ifunc::x#3 ifunc::x#1 ] zp[4]:22 [ ifunc::return#0 ] zp[4]:14 [ ifunc::return#2 ] 
-Uplifting [main] best 2182 combination zp[4]:18 [ main::$0 ] 
+Uplifting [ifunc] best 2182 combination zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ] zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ] zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] zp[4]:14 [ ifunc::return#0 ] zp[4]:18 [ ifunc::return#2 ] 
+Uplifting [main] best 2182 combination zp[4]:22 [ main::$0 ] 
 Uplifting [] best 2182 combination 
-Coalescing zero page register [ zp[4]:6 [ ifunc::x#3 ifunc::x#1 ] ] with [ zp[4]:22 [ ifunc::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:14 [ ifunc::return#2 ] ] with [ zp[4]:18 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:6 [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ] ] with [ zp[4]:14 [ ifunc::return#2 main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:10 [ ifunc::x#3 ifunc::x#1 ] ] with [ zp[4]:14 [ ifunc::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:18 [ ifunc::return#2 ] ] with [ zp[4]:22 [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:10 [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ] ] with [ zp[4]:18 [ ifunc::return#2 main::$0 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -305,8 +305,8 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __0 = 6
-    // [1] call ifunc 
+    .label __0 = $a
+    // [1] call ifunc
     // [6] phi from main to ifunc [phi:main->ifunc]
   ifunc_from_main:
     jsr ifunc
@@ -331,12 +331,13 @@ main: {
     rts
 }
   // ifunc
+// __zp($a) unsigned long ifunc(unsigned long a)
 ifunc: {
     .const a = 8
-    .label x = 6
-    .label xsqr = 2
-    .label delta = $a
-    .label return = 6
+    .label x = $a
+    .label xsqr = 6
+    .label delta = 2
+    .label return = $a
     // [7] phi from ifunc to ifunc::@1 [phi:ifunc->ifunc::@1]
   __b1_from_ifunc:
     // [7] phi ifunc::delta#2 = 3 [phi:ifunc->ifunc::@1#0] -- vduz1=vduc1 
@@ -420,8 +421,8 @@ ifunc: {
     inc.z x+3
   !:
     // [12] ifunc::xsqr#1 = ifunc::xsqr#2 + ifunc::delta#2 -- vduz1=vduz1_plus_vduz2 
-    lda.z xsqr
     clc
+    lda.z xsqr
     adc.z delta
     sta.z xsqr
     lda.z xsqr+1
@@ -471,28 +472,28 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const dword* SCREEN = (dword*) 1024
-dword ifunc(dword ifunc::a)
-dword ifunc::a
-const dword ifunc::a#0 a = 8
-dword ifunc::delta
-dword ifunc::delta#1 delta zp[4]:10 202.0
-dword ifunc::delta#2 delta zp[4]:10 75.75
-dword ifunc::return
-dword ifunc::return#0 return zp[4]:6 4.333333333333333
-dword ifunc::return#2 return zp[4]:6 4.0
-dword ifunc::x
-dword ifunc::x#1 x zp[4]:6 67.33333333333333
-dword ifunc::x#3 x zp[4]:6 106.5
-dword ifunc::xsqr
-dword ifunc::xsqr#1 xsqr zp[4]:2 101.0
-dword ifunc::xsqr#2 xsqr zp[4]:2 101.0
+__constant unsigned long *SCREEN = (char *) 1024
+unsigned long ifunc(unsigned long a)
+unsigned long ifunc::a
+__constant unsigned long ifunc::a#0 = 8 // a
+unsigned long ifunc::delta
+unsigned long ifunc::delta#1 // delta zp[4]:2 202.0
+unsigned long ifunc::delta#2 // delta zp[4]:2 75.75
+unsigned long ifunc::return
+unsigned long ifunc::return#0 // return zp[4]:10 4.333333333333333
+unsigned long ifunc::return#2 // return zp[4]:10 4.0
+unsigned long ifunc::x
+unsigned long ifunc::x#1 // x zp[4]:10 67.33333333333333
+unsigned long ifunc::x#3 // x zp[4]:10 106.5
+unsigned long ifunc::xsqr
+unsigned long ifunc::xsqr#1 // xsqr zp[4]:6 101.0
+unsigned long ifunc::xsqr#2 // xsqr zp[4]:6 101.0
 void main()
-dword~ main::$0 zp[4]:6 4.0
+unsigned long main::$0 // zp[4]:10 4.0
 
-zp[4]:2 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
-zp[4]:6 [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ifunc::return#2 main::$0 ]
-zp[4]:10 [ ifunc::delta#2 ifunc::delta#1 ]
+zp[4]:6 [ ifunc::xsqr#2 ifunc::xsqr#1 ]
+zp[4]:10 [ ifunc::x#3 ifunc::x#1 ifunc::return#0 ifunc::return#2 main::$0 ]
+zp[4]:2 [ ifunc::delta#2 ifunc::delta#1 ]
 
 
 FINAL ASSEMBLER
@@ -513,9 +514,9 @@ Score: 2065
 .segment Code
   // main
 main: {
-    .label __0 = 6
+    .label __0 = $a
     // ifunc(8)
-    // [1] call ifunc 
+    // [1] call ifunc
     // [6] phi from main to ifunc [phi:main->ifunc]
     jsr ifunc
     // ifunc(8)
@@ -538,12 +539,13 @@ main: {
     rts
 }
   // ifunc
+// __zp($a) unsigned long ifunc(unsigned long a)
 ifunc: {
     .const a = 8
-    .label x = 6
-    .label xsqr = 2
-    .label delta = $a
-    .label return = 6
+    .label x = $a
+    .label xsqr = 6
+    .label delta = 2
+    .label return = $a
     // [7] phi from ifunc to ifunc::@1 [phi:ifunc->ifunc::@1]
     // [7] phi ifunc::delta#2 = 3 [phi:ifunc->ifunc::@1#0] -- vduz1=vduc1 
     lda #<3
@@ -626,8 +628,8 @@ ifunc: {
   !:
     // xsqr += delta
     // [12] ifunc::xsqr#1 = ifunc::xsqr#2 + ifunc::delta#2 -- vduz1=vduz1_plus_vduz2 
-    lda.z xsqr
     clc
+    lda.z xsqr
     adc.z delta
     sta.z xsqr
     lda.z xsqr+1

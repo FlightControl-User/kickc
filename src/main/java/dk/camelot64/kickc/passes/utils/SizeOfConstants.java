@@ -26,7 +26,8 @@ public class SizeOfConstants {
       if(typeSizeConstant == null) {
          // Constant not found - create it
          long typeSize = type.getSizeBytes();
-         typeSizeConstant = Variable.createConstant(typeConstName, SymbolType.BYTE, programScope, null, new ConstantInteger(typeSize&0xff, SymbolType.BYTE), Scope.SEGMENT_DATA_DEFAULT);
+         SymbolType constType = typeSize < 0x100 ? SymbolType.BYTE : SymbolType.WORD;
+         typeSizeConstant = Variable.createConstant(typeConstName, constType, programScope, new ConstantInteger(typeSize, constType), Scope.SEGMENT_DATA_DEFAULT);
          programScope.add(typeSizeConstant);
       }
       return typeSizeConstant.getConstantRef();
@@ -35,6 +36,7 @@ public class SizeOfConstants {
    /**
     * Fix the size value of the constant variable if needed.
     * Sizes for structs and other complex types is not known until late in Pass1, so they may need fixing.
+    *
     * @param programScope The program scope (used for finding/adding the constant).
     * @param type The type to get the variable for
     */
@@ -44,7 +46,9 @@ public class SizeOfConstants {
       if(typeSizeConstant != null) {
          // Constant found - update it
          long typeSize = type.getSizeBytes();
-         typeSizeConstant.setInitValue(new ConstantInteger(typeSize&0xff, SymbolType.BYTE));
+         SymbolType constType = typeSize < 0x100 ? SymbolType.BYTE : SymbolType.WORD;
+         typeSizeConstant.setType(constType);
+         typeSizeConstant.setInitValue(new ConstantInteger(typeSize, constType));
       }
    }
 
@@ -56,10 +60,10 @@ public class SizeOfConstants {
     */
    public static String getSizeofConstantName(SymbolType type) {
       if(type instanceof SymbolTypePointer) {
+         // All pointers are the same size
          return "SIZEOF_POINTER";
-      } else {
-         return "SIZEOF_" + type.getTypeName().toUpperCase(Locale.ENGLISH).replace(" ", "_");
-      }
+      } else
+         return "SIZEOF_"+type.getConstantFriendlyName();
    }
 
    /**
@@ -77,7 +81,8 @@ public class SizeOfConstants {
          // Constant not found - create it
          Variable memberDef = structDefinition.getMember(memberName);
          long memberByteOffset = structDefinition.getMemberByteOffset(memberDef, programScope);
-         memberOffsetConstant = Variable.createConstant(typeConstName, SymbolType.BYTE, programScope, null, new ConstantInteger(memberByteOffset & 0xff, SymbolType.BYTE), Scope.SEGMENT_DATA_DEFAULT);
+         SymbolType constType = memberByteOffset < 0x100 ? SymbolType.BYTE : SymbolType.WORD;
+         memberOffsetConstant = Variable.createConstant(typeConstName, constType, programScope, new ConstantInteger(memberByteOffset, constType), Scope.SEGMENT_DATA_DEFAULT);
          programScope.add(memberOffsetConstant);
       }
       return memberOffsetConstant.getConstantRef();
@@ -91,6 +96,6 @@ public class SizeOfConstants {
     * @return The name of the constant
     */
    private static String getStructMemberOffsetConstantName(StructDefinition structDefinition, String memberName) {
-      return "OFFSET_" + structDefinition.getType().getTypeName().toUpperCase(Locale.ENGLISH).replace(" ", "_") + "_" + memberName.toUpperCase();
+      return "OFFSET_" + structDefinition.getType().getConstantFriendlyName()+ "_" + memberName.toUpperCase(Locale.ENGLISH);
    }
 }

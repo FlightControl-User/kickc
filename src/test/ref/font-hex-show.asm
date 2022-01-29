@@ -1,7 +1,10 @@
 // Shows a font where each char contains the number of the char (00-ff)
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="font-hex-show.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,6 +13,8 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
   .label SCREEN = $400
   .label CHARSET = $2000
@@ -35,15 +40,15 @@ main: {
     rts
 }
 // Make charset from proto chars
-// init_font_hex(byte* zp(5) charset)
+// void init_font_hex(__zp(5) char *charset)
 init_font_hex: {
-    .label __0 = $b
-    .label idx = $a
+    .label __0 = 3
+    .label idx = 2
     .label proto_lo = 7
     .label charset = 5
-    .label c1 = 9
-    .label proto_hi = 2
-    .label c = 4
+    .label c1 = 4
+    .label proto_hi = 9
+    .label c = $b
     lda #0
     sta.z c
     lda #<FONT_HEX_PROTO

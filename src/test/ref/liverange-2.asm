@@ -19,7 +19,7 @@ main: {
   __b2:
     ldy #0
   __b3:
-    // ca = c+a
+    // char ca = c+a
     tya
     clc
     adc.z a
@@ -41,7 +41,7 @@ main: {
     // }
     rts
 }
-// print(byte register(X) b, byte register(A) ca)
+// void print(__register(X) char b, __register(A) char ca)
 print: {
     // SCREEN[b] = ca
     sta SCREEN,x

@@ -1,5 +1,5 @@
-const nomodify signed byte* SCREEN = (signed byte*) 1024
+__constant signed char * const SCREEN = (signed char *) 1024
 void main()
-void printneg(signed byte printneg::c)
-signed byte printneg::c
+void printneg(signed char c)
+signed char printneg::c
 

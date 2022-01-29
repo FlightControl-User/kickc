@@ -7,14 +7,16 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
+  /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
   .const PROCPORT_RAM_CHARROM = 1
-  // BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
+  /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
   .const PROCPORT_BASIC_KERNEL_IO = 7
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The address of the CHARGEN character set
+  /// The address of the CHARGEN character set
   .label CHARGEN = $d000
   .label CHARSET = $2000
   .label SCREEN = $400
@@ -43,7 +45,7 @@ main: {
     sei
     // *PROCPORT = PROCPORT_RAM_CHARROM
     lda #PROCPORT_RAM_CHARROM
-    sta PROCPORT
+    sta.z PROCPORT
     // memcpy(CHARSET, CHARGEN, 0x0800)
     lda #<$800
     sta.z memcpy.num
@@ -60,7 +62,7 @@ main: {
     jsr memcpy
     // *PROCPORT = PROCPORT_BASIC_KERNEL_IO
     lda #PROCPORT_BASIC_KERNEL_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
     // }
@@ -68,7 +70,7 @@ main: {
 }
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp(4) destination, void* zp(2) source, word zp(6) num)
+// void * memcpy(__zp(4) void *destination, __zp(2) void *source, __zp(6) unsigned int num)
 memcpy: {
     .label src_end = 6
     .label dst = 4
@@ -76,9 +78,9 @@ memcpy: {
     .label source = 2
     .label destination = 4
     .label num = 6
-    // src_end = (char*)source+num
-    lda.z src_end
+    // char* src_end = (char*)source+num
     clc
+    lda.z src_end
     adc.z source
     sta.z src_end
     lda.z src_end+1

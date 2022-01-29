@@ -1,3 +1,4 @@
+Updating intermediate variable memory area to MAIN_MEMORY main::$0
 
 CONTROL FLOW GRAPH SSA
 
@@ -17,7 +18,7 @@ main::@return: scope:[main]  from main::@1
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -26,18 +27,18 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* SCREEN = (byte*)$400
+__constant char * const SCREEN = (char *)$400
 void __start()
 void main()
-bool~ main::$0
-byte main::i loadstore
+bool main::$0
+__loadstore char main::i
 
 Adding number conversion cast (unumber) 4 in main::$0 = main::i < 4
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 4
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 4
+Finalized unsigned number type (char) 4
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Condition not simple main::$0 [4] if(main::$0) goto main::@1
 Introduced intermediate condition variable main::$1 = main::i
@@ -72,8 +73,8 @@ main::@return: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte~ main::$1 11.0
-byte main::i loadstore 9.200000000000001
+char main::$1 // 11.0
+__loadstore char main::i // 9.200000000000001
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -81,16 +82,16 @@ Added variable main::$1 to live range equivalence class [ main::$1 ]
 Complete equivalence classes
 [ main::i ]
 [ main::$1 ]
+Allocated mem[1] [ main::$1 ]
 Allocated mem[1] [ main::i ]
-Allocated zp[1]:2 [ main::$1 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 0 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [1] SCREEN[main::i] = '*' [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a reg byte y 
 Potential registers mem[1] [ main::i ] : mem[1] , 
-Potential registers zp[1]:2 [ main::$1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers mem[1] [ main::$1 ] : mem[1] , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 11: zp[1]:2 [ main::$1 ] 9.2: mem[1] [ main::i ] 
+Uplift Scope [main] 11: mem[1] [ main::$1 ] 9.2: mem[1] [ main::i ] 
 Uplift Scope [] 
 
 Uplifting [main] best 300 combination reg byte a [ main::$1 ] mem[1] [ main::i ] 
@@ -152,10 +153,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* SCREEN = (byte*) 1024
+__constant char * const SCREEN = (char *) 1024
 void main()
-byte~ main::$1 reg byte a 11.0
-byte main::i loadstore mem[1] 9.200000000000001
+char main::$1 // reg byte a 11.0
+__loadstore char main::i // mem[1] 9.200000000000001
 
 mem[1] [ main::i ]
 reg byte a [ main::$1 ]
@@ -181,7 +182,7 @@ Score: 247
 .segment Code
   // main
 main: {
-    // i=0
+    // char i=0
     // [0] main::i = 0 -- vbum1=vbuc1 
     lda #0
     sta i

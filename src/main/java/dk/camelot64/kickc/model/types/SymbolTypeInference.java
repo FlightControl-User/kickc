@@ -1,7 +1,5 @@
 package dk.camelot64.kickc.model.types;
 
-import dk.camelot64.kickc.model.CompileError;
-import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.operators.OperatorBinary;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.statements.StatementAssignment;
@@ -18,11 +16,11 @@ public class SymbolTypeInference {
       if(rValue instanceof SymbolVariableRef) {
          Variable variable = symbols.getVar((SymbolVariableRef) rValue);
          if(variable==null)
-            throw new CompileError("Unknown variable "+rValue.toString());
-         type = variable.getType();
+            return null; // throw new CompileError("Unknown variable "+rValue.toString());
+         type = variable.getType().getQualified(false, variable.getType().isNomodify());
       } else if(rValue instanceof Symbol) {
          Symbol rSymbol = (Symbol) rValue;
-         type = rSymbol.getType();
+         type = rSymbol.getType().getQualified(false, rSymbol.getType().isNomodify());
       } else if(rValue instanceof LvalueIntermediate) {
          return inferType(symbols, ((LvalueIntermediate) rValue).getVariable());
       } else if(rValue instanceof ConstantInteger) {
@@ -36,14 +34,16 @@ public class SymbolTypeInference {
       } else if(rValue instanceof ConstantUnary) {
          ConstantUnary constUnary = (ConstantUnary) rValue;
          SymbolType valueType = inferType(symbols, constUnary.getOperand());
-         return constUnary.getOperator().inferType(valueType);
+         final SymbolType unaryType = constUnary.getOperator().inferType(valueType);
+         return unaryType.getQualified(false, true);
       } else if(rValue instanceof ConstantBinary) {
          ConstantBinary constBin = (ConstantBinary) rValue;
          SymbolType leftType = inferType(symbols, constBin.getLeft());
          SymbolType rightType = inferType(symbols, constBin.getRight());
-         return constBin.getOperator().inferType(leftType, rightType);
+         final SymbolType binaryType = constBin.getOperator().inferType(leftType, rightType);
+         return binaryType.getQualified(false, true);
       } else if(rValue instanceof ValueList) {
-         return SymbolType.VAR;          
+         return SymbolType.VAR;
       } else if(rValue instanceof PointerDereference) {
          SymbolType pointerType = inferType(symbols, ((PointerDereference) rValue).getPointer());
          if(pointerType instanceof SymbolTypePointer) {
@@ -95,9 +95,9 @@ public class SymbolTypeInference {
             SymbolType rightType = inferType(symbols, rValue2);
             rValueType = ((OperatorBinary) assignment.getOperator()).inferType(leftType, rightType);
          } else {
-            throw new InternalError("Cannot infer type of " + assignment.toString());
+            return null; // throw new InternalError("Cannot infer type of " + assignment.toString());
          }
-         return rValueType;
+         return rValueType.getQualified(false, false);
       } else if(rValue instanceof StructMemberRef) {
          StructMemberRef structMemberRef = (StructMemberRef) rValue;
          SymbolType structType = inferType(symbols, structMemberRef.getStruct());
@@ -105,9 +105,13 @@ public class SymbolTypeInference {
             String typeName = ((SymbolTypeStruct) structType).getStructTypeName();
             StructDefinition structDefinition = symbols.getLocalStructDefinition(typeName);
             Variable structMember = structDefinition.getLocalVar(structMemberRef.getMemberName());
+            if(structMember == null)
+               return null; // throw new InternalError("Unknown struct member " + structMemberRef.getMemberName() + " in struct " + structType.getTypeName());
             return structMember.getType();
+         } else if(SymbolType.VAR.equals(structType)) {
+            return SymbolType.VAR;
          } else {
-            throw new CompileError("Dot applied to non-struct "+ structMemberRef.getStruct().toString());
+            return null; // throw new CompileError("Dot applied to non-struct "+ structMemberRef.getStruct().toString());
          }
       } else if(rValue instanceof StructZero) {
          return ((StructZero)rValue).getTypeStruct();
@@ -129,7 +133,7 @@ public class SymbolTypeInference {
          return ((StackPushValue) rValue).getType();
       }
       if(type == null) {
-         throw new InternalError("Cannot infer type for " + rValue.toString());
+         return null; // throw new InternalError("Cannot infer type for " + rValue.toString());
       }
       return type;
    }

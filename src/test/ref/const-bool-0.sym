@@ -1,4 +1,4 @@
 void main()
-byte main::bError
-const nomodify byte* main::screen = (byte*) 1024
+char main::bError
+__constant char * const main::screen = (char *) 1024
 

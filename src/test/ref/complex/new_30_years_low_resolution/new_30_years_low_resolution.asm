@@ -18,21 +18,29 @@
 .segmentdef InitDemo [startAfter="InitPart1"]
 .segment Basic
 :BasicUpstart(__start)
-  // Value that disables all CIA interrupts when stored to the CIA Interrupt registers
+  /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
   .const CIA_INTERRUPT_CLEAR = $7f
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D016 Control register #2 Bit#4: MCM Turn Multicolor Mode on/off
   .const VICII_MCM = $10
-  // Bits for the VICII IRQ Status/Enable Registers
+  /// VICII IRQ Status/Enable Raster
+  // @see #IRQ_ENABLE #IRQ_STATUS
+  ///  0 | RST| Reaching a certain raster line. The line is specified by writing
+  ///    |    | to register 0xd012 and bit 7 of $d011 and internally stored by
+  ///    |    | the VIC for the raster compare. The test for reaching the
+  ///    |    | interrupt raster line is done in cycle 0 of every line (for line
+  ///    |    | 0, in cycle 1).
   .const IRQ_RASTER = 1
-  // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
+  /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
   .const PROCPORT_DDR_MEMORY_MASK = 7
-  // RAM in all three areas 0xA000, 0xD000, 0xE000
+  /// RAM in all three areas 0xA000, 0xD000, 0xE000
   .const PROCPORT_RAM_ALL = 0
-  // RAM in 0xA000, 0xE000 I/O in 0xD000
+  /// RAM in 0xA000, 0xE000 I/O in 0xD000
   .const PROCPORT_RAM_IO = 5
-  // RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
+  /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
   .const PROCPORT_RAM_CHARROM = 1
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const WHITE = 1
   .const RED = 2
@@ -73,50 +81,85 @@
   .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
   .const OFFSET_STRUCT_MOS6569_VICII_MEMORY = $18
   .const OFFSET_STRUCT_BUCKETSPRITE_PLEX_ID = 1
-  .const SIZEOF_BYTE = 1
+  .const SIZEOF_CHAR = 1
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
+  /// Sprite enable register
   .label SPRITES_ENABLE = $d015
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
-  .label VICII_CONTROL = $d011
+  /// $D011 Control Register #1
+  /// - Bit#0-#2: YSCROLL Screen Soft Scroll Vertical
+  /// - Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
+  /// - Bit#4: DEN Switch VIC-II output on/off
+  /// - Bit#5: BMM Turn Bitmap Mode on/off
+  /// - Bit#6: ECM Turn Extended Color Mode on/off
+  /// - Bit#7: RST8 9th Bit for $D012 Rasterline counter
+  /// Initial Value: %10011011
+  .label VICII_CONTROL1 = $d011
+  /// $D016 Control register 2
+  /// -  Bit#0-#2: XSCROLL Screen Soft Scroll Horizontal
+  /// -  Bit#3: CSEL Switch betweem 40 or 38 visible columns
+  ///           CSEL|   Display window width   | First X coo. | Last X coo.
+  ///           ----+--------------------------+--------------+------------
+  ///             0 | 38 characters/304 pixels |   31 ($1f)   |  334 ($14e)
+  ///             1 | 40 characters/320 pixels |   24 ($18)   |  343 ($157)
+  /// -  Bit#4: MCM Turn Multicolor Mode on/off
+  /// -  Bit#5-#7: not used
+  /// Initial Value: %00001000
   .label VICII_CONTROL2 = $d016
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
-  // VIC II IRQ Status Register
+  /// VIC II IRQ Status Register
   .label IRQ_STATUS = $d019
-  // VIC II IRQ Enable Register
+  /// VIC II IRQ Enable Register
   .label IRQ_ENABLE = $d01a
-  // Processor port data direction register
+  /// Processor port data direction register
   .label PROCPORT_DDR = 0
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The address of the CHARGEN character set
+  /// The address of the CHARGEN character set
   .label CHARGEN = $d000
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
-  // The CIA#1: keyboard matrix, joystick #1/#2
+  /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
-  // CIA#1 Interrupt for reading in ASM
+  /// CIA#1 Interrupt for reading in ASM
   .label CIA1_INTERRUPT = $dc0d
-  // The vector used when the HARDWARE serves IRQ interrupts
+  /// The vector used when the HARDWARE serves IRQ interrupts
   .label HARDWARE_IRQ = $fffe
   .label P1_COLORS = $a800
-  // A800-AFFF 
+  // A800-AFFF
   .label P1_PIXELS = $c000
   // C000-DFFF
   .label P1_SCREEN = $e000
-  // E000-E3FF 
+  // E000-E3FF
   .label P1_SPRITES = $fc00
-  // E000-E3FF 
+  // E000-E3FF
   .label PIXELS_EMPTY = $e800
   // E800-EFFF
   // A copy of the load screen and colors
@@ -157,166 +200,166 @@
   // Pointer to the music play routine
   .label musicPlay = DEMO_MUSIC+3
   // Signals the main() loop to do work when all rasters are complete
-  .label p1_work_ready = 9
+  .label p1_work_ready = $19
   // Top of the flipper
-  .label irq_flipper_top_line = $a
+  .label irq_flipper_top_line = $1e
   // Bottom of the flipper
-  .label irq_flipper_bottom_line = $c
+  .label irq_flipper_bottom_line = $46
   // 1 if flipper is done
-  .label flipper_done = $e
+  .label flipper_done = $49
   // Middle of the flipper
-  .label irq_flipper_idx = $f
+  .label irq_flipper_idx = $4b
   // The current char line where the flipper switches from bitmap to text
-  .label flipper_charline = $11
+  .label flipper_charline = $1d
   // The number of chars to scroll the screen by VSP. 
   // Legal values are 0-40.
   //  0 shows the normal screen (no scrolling)
   // 20 shows char #20 in the top left corner of the screen, effectively scrolling the screen left 20 chars.
-  .label vsp_scroll = $12
+  .label vsp_scroll = $3b
   // The next "real" sprite being used by the multiplexer
-  .label plex_real_sprite_idx = $13
+  .label plex_real_sprite_idx = $3a
   // Signals the main() loop to do work when all rasters are complete
-  .label p2_work_ready = $14
+  .label p2_work_ready = $1a
   // 1 if the logo is being revealed
-  .label p2_logo_revealing = $15
+  .label p2_logo_revealing = $25
   // 1 if the logo is completely revealed
-  .label p2_logo_reveal_done = $16
+  .label p2_logo_reveal_done = $24
   // 1 if the logo is being showed
-  .label p2_logo_swinging = $17
+  .label p2_logo_swinging = $26
   // 1 if the scroll is moving
-  .label p2_plex_scroller_moving = $18
+  .label p2_plex_scroller_moving = $28
   // Number of columns shown of the logo
-  .label p2_logo_reveal_idx = $19
+  .label p2_logo_reveal_idx = $1c
   // X-movement index
-  .label x_movement_idx = $1a
+  .label x_movement_idx = $4a
   // The next char to use from the scroll text
-  .label scroll_text_next = $1b
+  .label scroll_text_next = $36
   // The current frame ID (0-7)
-  .label plex_frame_id = $1d
+  .label plex_frame_id = $35
   // Pointer to the buckets of the current frame
-  .label plex_frame = $1e
+  .label plex_frame = $30
   // Offset added to plex_id to ensure the sprite cycling works (decreased 1 every time a cycle is complete)
-  .label plex_id_offset = $20
+  .label plex_id_offset = $34
   // Pointer to the current bucket of the current frame
-  .label plex_bucket = $21
+  .label plex_bucket = $40
   // Index of the current bucket in the current frame (0..BUCKET_COUNT-1)
-  .label plex_bucket_id = $23
+  .label plex_bucket_id = $45
   // The fine scroll (0-7)
-  .label vsp_fine_scroll = $24
+  .label vsp_fine_scroll = $42
   // The coarse scroll (0-40)
-  .label vsp_coarse_scroll = $25
+  .label vsp_coarse_scroll = $4e
   // Index into the VSP sinus value
-  .label vsp_sin_idx = $26
+  .label vsp_sin_idx = $4f
   // Index into the sprite color sequence
-  .label sprite_color_idx = $27
+  .label sprite_color_idx = $4d
   // Counts total demo frames
-  .label demo_frame_count = $28
+  .label demo_frame_count = $22
   // Is the sparkler active
-  .label sparkler_active = $2a
+  .label sparkler_active = $20
   // The sparkler sprite idx
-  .label sparkler_idx = $2b
+  .label sparkler_idx = $f
 .segment Code
 __start: {
-    // p1_work_ready = 0
+    // volatile char p1_work_ready = 0
     lda #0
     sta.z p1_work_ready
-    // irq_flipper_top_line = 0x00
+    // volatile unsigned int irq_flipper_top_line = 0x00
     sta.z irq_flipper_top_line
     sta.z irq_flipper_top_line+1
-    // irq_flipper_bottom_line = 0x08
+    // volatile unsigned int irq_flipper_bottom_line = 0x08
     lda #<8
     sta.z irq_flipper_bottom_line
     lda #>8
     sta.z irq_flipper_bottom_line+1
-    // flipper_done = 0
+    // volatile char flipper_done = 0
     sta.z flipper_done
-    // irq_flipper_idx = 0x00
+    // volatile unsigned int irq_flipper_idx = 0x00
     sta.z irq_flipper_idx
     sta.z irq_flipper_idx+1
-    // flipper_charline = 0
+    // volatile char flipper_charline = 0
     sta.z flipper_charline
-    // vsp_scroll = 0
+    // volatile __zp char vsp_scroll = 0
     sta.z vsp_scroll
-    // plex_real_sprite_idx = 0
+    // volatile char plex_real_sprite_idx = 0
     sta.z plex_real_sprite_idx
-    // p2_work_ready
+    // volatile char p2_work_ready
     sta.z p2_work_ready
-    // p2_logo_revealing = 0
+    // volatile char p2_logo_revealing = 0
     sta.z p2_logo_revealing
-    // p2_logo_reveal_done = 0
+    // volatile char p2_logo_reveal_done = 0
     sta.z p2_logo_reveal_done
-    // p2_logo_swinging = 0
+    // volatile char p2_logo_swinging = 0
     sta.z p2_logo_swinging
-    // p2_plex_scroller_moving = 0
+    // volatile char p2_plex_scroller_moving = 0
     sta.z p2_plex_scroller_moving
-    // p2_logo_reveal_idx = 0
+    // volatile char p2_logo_reveal_idx = 0
     sta.z p2_logo_reveal_idx
-    // x_movement_idx = 0
+    // volatile char x_movement_idx = 0
     sta.z x_movement_idx
-    // scroll_text_next = SCROLL_TEXT
+    // char* volatile scroll_text_next = SCROLL_TEXT
     lda #<SCROLL_TEXT
     sta.z scroll_text_next
     lda #>SCROLL_TEXT
     sta.z scroll_text_next+1
-    // plex_frame_id = 0
+    // volatile char plex_frame_id = 0
     lda #0
     sta.z plex_frame_id
-    // plex_frame = BUCKET_SPRITES
+    // struct BucketSprite* volatile plex_frame = BUCKET_SPRITES
     lda #<BUCKET_SPRITES
     sta.z plex_frame
     lda #>BUCKET_SPRITES
     sta.z plex_frame+1
-    // plex_id_offset = 0
+    // volatile char plex_id_offset = 0
     lda #0
     sta.z plex_id_offset
-    // plex_bucket = BUCKET_SPRITES
+    // struct BucketSprite* volatile plex_bucket = BUCKET_SPRITES
     lda #<BUCKET_SPRITES
     sta.z plex_bucket
     lda #>BUCKET_SPRITES
     sta.z plex_bucket+1
-    // plex_bucket_id = 0
+    // volatile char plex_bucket_id = 0
     lda #0
     sta.z plex_bucket_id
-    // vsp_fine_scroll
+    // volatile char vsp_fine_scroll
     sta.z vsp_fine_scroll
-    // vsp_coarse_scroll
+    // volatile char vsp_coarse_scroll
     sta.z vsp_coarse_scroll
-    // vsp_sin_idx = 0x40
+    // volatile char vsp_sin_idx = 0x40
     lda #$40
     sta.z vsp_sin_idx
-    // sprite_color_idx = 0
+    // volatile char sprite_color_idx = 0
     lda #0
     sta.z sprite_color_idx
-    // demo_frame_count = 0
+    // volatile unsigned int demo_frame_count = 0
     sta.z demo_frame_count
     sta.z demo_frame_count+1
-    // sparkler_active = 0
+    // volatile char sparkler_active = 0
     sta.z sparkler_active
-    // sparkler_idx = 0
+    // volatile char sparkler_idx = 0
     sta.z sparkler_idx
     jsr main
     rts
 }
 // IRQ running during between parts
 irq_demo: {
-    .label port_value = $2c
+    .label port_value = $48
     sta rega+1
     stx regx+1
     sty regy+1
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Remember processor port value
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
-    // port_value = *PROCPORT
-    lda PROCPORT
+    sta.z PROCPORT_DDR
+    // char port_value = *PROCPORT
+    lda.z PROCPORT
     sta.z port_value
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Enable IO
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // demo_work()
     // Perform any demo work
     jsr demo_work
@@ -327,10 +370,10 @@ irq_demo: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Restore processor port value
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = port_value
     lda.z port_value
-    sta PROCPORT
+    sta.z PROCPORT
     // }
   rega:
     lda #0
@@ -345,13 +388,13 @@ irq_demo: {
 irq_swing_plex: {
     // Move to the next frame of the plexer
     .const YMOVE = 3
-    .label __7 = $2d
-    .label __26 = $2d
-    .label __27 = $2d
-    .label scroll = $2d
-    .label new_coarse_scroll = $2f
-    .label x_offset = $30
-    .label __31 = $2d
+    .label __7 = $2c
+    .label __26 = $2c
+    .label __27 = $2c
+    .label scroll = $2c
+    .label new_coarse_scroll = $27
+    .label x_offset = $43
+    .label __31 = $2c
     sta rega+1
     stx regx+1
     sty regy+1
@@ -396,8 +439,8 @@ irq_swing_plex: {
     axs #-[YMOVE]
     stx.z plex_frame_id
     // plex_frame += (unsigned int)YMOVE*BUCKET_COUNT*BUCKET_SIZE
-    clc
     lda.z plex_frame
+    clc
     adc #<YMOVE*9*8*SIZEOF_STRUCT_BUCKETSPRITE
     sta.z plex_frame
     lda.z plex_frame+1
@@ -430,17 +473,16 @@ irq_swing_plex: {
     jsr update_frame_plex_id_offset
     // if(p2_logo_swinging)
     lda.z p2_logo_swinging
-    cmp #0
     beq __b6
-    // scroll = VSP_SINTABLE[(unsigned int)(vsp_sin_idx++)]
+    // unsigned int scroll = VSP_SINTABLE[(unsigned int)(vsp_sin_idx++)]
     lda.z vsp_sin_idx
     sta.z __27
     lda #0
     sta.z __27+1
     asl.z __26
     rol.z __26+1
-    clc
     lda.z __31
+    clc
     adc #<VSP_SINTABLE
     sta.z __31
     lda.z __31+1
@@ -467,10 +509,11 @@ irq_swing_plex: {
     ror.z __7
     lsr.z __7+1
     ror.z __7
-    // new_coarse_scroll = (char)(scroll/8)
+    // char new_coarse_scroll = (char)(scroll/8)
     lda.z __7
     sta.z new_coarse_scroll
-    // coarse_scroll_diff = vsp_coarse_scroll - new_coarse_scroll
+    // char coarse_scroll_diff = vsp_coarse_scroll - new_coarse_scroll
+    // Update the VSP value with a sinus
     lda.z vsp_coarse_scroll
     sec
     sbc.z new_coarse_scroll
@@ -481,7 +524,8 @@ irq_swing_plex: {
     // if(coarse_scroll_diff==0xff)
     cmp #$ff
     bne __b8
-    // x_offset = 0x27-vsp_coarse_scroll
+    // char x_offset = 0x27-vsp_coarse_scroll
+    // Moving right - put a new column at the left border
     lda #$27
     sec
     sbc.z vsp_coarse_scroll
@@ -510,13 +554,12 @@ irq_swing_plex: {
   __b6:
     // if(p2_plex_scroller_moving)
     lda.z p2_plex_scroller_moving
-    cmp #0
     beq __b9
     // plex_scroller_move()
     jsr plex_scroller_move
     // if(++sprite_color_idx == sizeof(SPRITE_COLOR_SEQUENCE))
     inc.z sprite_color_idx
-    lda #$30*SIZEOF_BYTE
+    lda #$30*SIZEOF_CHAR
     cmp.z sprite_color_idx
     bne __b3
     // sprite_color_idx = 0
@@ -555,7 +598,8 @@ irq_swing_plex: {
     inx
     jmp __b10
   __b7:
-    // x_offset = 0x50-vsp_coarse_scroll
+    // char x_offset = 0x50-vsp_coarse_scroll
+    // Moving left - put a new column at the right border
     lda #$50
     sec
     sbc.z vsp_coarse_scroll
@@ -629,8 +673,8 @@ irq_swing_vsp: {
         ldx #$18
         lda #$1b  // TODO: To control Y-scrolling this must be flexible!
         // The STX $d011 must be line $30 cycle $10 for vsp_scroll==0
-        stx VICII_CONTROL // Enable the display - starts DMA
-        sta VICII_CONTROL
+        stx VICII_CONTROL1 // Enable the display - starts DMA
+        sta VICII_CONTROL1
     
     // VICII->CONTROL1 |= VICII_BMM
     // Set BMM
@@ -727,11 +771,11 @@ irq_swing_top: {
 // Flips from start screen to bitmap (starts the start-up screen)
 irq_flipper_bottom: {
     .const toD0181_return = (>(LOAD_SCREEN&$3fff)*4)|(>LOAD_CHARSET)/4&$f
-    .label __7 = $35
-    .label __9 = $37
-    .label __12 = $33
-    .label irq_flipper_line = $33
-    .label __14 = $33
+    .label __7 = $3c
+    .label __9 = $3e
+    .label __12 = $32
+    .label irq_flipper_line = $32
+    .label __14 = $32
     sta rega+1
     stx regx+1
     sty regy+1
@@ -759,11 +803,11 @@ irq_flipper_bottom: {
     nop
     nop
     nop
-    // <irq_flipper_bottom_line
+    // BYTE0(irq_flipper_bottom_line)
     lda.z irq_flipper_bottom_line
-    // (<irq_flipper_bottom_line)&7
+    // BYTE0(irq_flipper_bottom_line)&7
     and #7
-    // raster_fine((<irq_flipper_bottom_line)&7)
+    // raster_fine(BYTE0(irq_flipper_bottom_line)&7)
     sta.z raster_fine.line_offset
     jsr raster_fine
     // asm
@@ -784,17 +828,16 @@ irq_flipper_bottom: {
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_MEMORY
     // if(!flipper_done)
     lda.z flipper_done
-    cmp #0
     bne __b1
-    // irq_flipper_line = FLIPPER_EASING[irq_flipper_idx++]
+    // unsigned int irq_flipper_line = FLIPPER_EASING[irq_flipper_idx++]
     lda.z irq_flipper_idx
     asl
     sta.z __12
     lda.z irq_flipper_idx+1
     rol
     sta.z __12+1
-    clc
     lda.z __14
+    clc
     adc #<FLIPPER_EASING
     sta.z __14
     lda.z __14+1
@@ -869,11 +912,11 @@ irq_flipper_bottom: {
     lda #1
     sta.z flipper_done
   __b1:
-    // *VICII_CONTROL |=0x80
+    // *VICII_CONTROL1 |=0x80
     // Set up the IRQ again
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     // *RASTER = IRQ_PART1_TOP_LINE
     lda #IRQ_PART1_TOP_LINE
     sta RASTER
@@ -938,11 +981,11 @@ irq_flipper_top: {
     nop
     nop
     nop
-    // <irq_flipper_top_line
+    // BYTE0(irq_flipper_top_line)
     lda.z irq_flipper_top_line
-    // (<irq_flipper_top_line)&7
+    // BYTE0(irq_flipper_top_line)&7
     and #7
-    // raster_fine((<irq_flipper_top_line)&7)
+    // raster_fine(BYTE0(irq_flipper_top_line)&7)
     sta.z raster_fine.line_offset
     jsr raster_fine
     // asm
@@ -951,26 +994,26 @@ irq_flipper_top: {
     ldy #$1b
     sta VICII_MEMORY
     stx BORDER_COLOR
-    sty VICII_CONTROL
+    sty VICII_CONTROL1
     stx BG_COLOR
     lda #$c8
     sta VICII_CONTROL2
-    // >irq_flipper_bottom_line
+    // BYTE1(irq_flipper_bottom_line)
     lda.z irq_flipper_bottom_line+1
-    // if(>irq_flipper_bottom_line)
+    // if(BYTE1(irq_flipper_bottom_line))
     // Set up the flipper IRQ
     cmp #0
     bne __b1
-    // *VICII_CONTROL &= 0x7f
+    // *VICII_CONTROL1 &= 0x7f
     lda #$7f
-    and VICII_CONTROL
-    sta VICII_CONTROL
+    and VICII_CONTROL1
+    sta VICII_CONTROL1
   __b2:
-    // <irq_flipper_bottom_line
+    // BYTE0(irq_flipper_bottom_line)
     lda.z irq_flipper_bottom_line
-    // (<irq_flipper_bottom_line)&0xf8
+    // BYTE0(irq_flipper_bottom_line)&0xf8
     and #$f8
-    // *RASTER = (<irq_flipper_bottom_line)&0xf8
+    // *RASTER = BYTE0(irq_flipper_bottom_line)&0xf8
     sta RASTER
     // *HARDWARE_IRQ = &irq_flipper_bottom
     lda #<irq_flipper_bottom
@@ -990,10 +1033,10 @@ irq_flipper_top: {
     ldy #0
     rti
   __b1:
-    // *VICII_CONTROL |= 0x80
+    // *VICII_CONTROL1 |= 0x80
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     jmp __b2
 }
 // IRQ running during set-up
@@ -1025,22 +1068,22 @@ irq_part1_top: {
     // Show screen
     lda #toD0181_return
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_MEMORY
-    // >irq_flipper_top_line
+    // BYTE1(irq_flipper_top_line)
     lda.z irq_flipper_top_line+1
-    // if(>irq_flipper_top_line)
+    // if(BYTE1(irq_flipper_top_line))
     // Set up the flipper IRQ
     cmp #0
     bne __b1
-    // *VICII_CONTROL &= 0x7f
+    // *VICII_CONTROL1 &= 0x7f
     lda #$7f
-    and VICII_CONTROL
-    sta VICII_CONTROL
+    and VICII_CONTROL1
+    sta VICII_CONTROL1
   __b2:
-    // <irq_flipper_top_line
+    // BYTE0(irq_flipper_top_line)
     lda.z irq_flipper_top_line
-    // (<irq_flipper_top_line)&0xf8
+    // BYTE0(irq_flipper_top_line)&0xf8
     and #$f8
-    // *RASTER = (<irq_flipper_top_line)&0xf8
+    // *RASTER = BYTE0(irq_flipper_top_line)&0xf8
     sta RASTER
     // *HARDWARE_IRQ = &irq_flipper_top
     lda #<irq_flipper_top
@@ -1060,10 +1103,10 @@ irq_part1_top: {
     lda #0
     rti
   __b1:
-    // *VICII_CONTROL |= 0x80
+    // *VICII_CONTROL1 |= 0x80
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     jmp __b2
 }
 .segment Code
@@ -1090,13 +1133,13 @@ main: {
     // Initialize Part 1 (Revealing "Happy New Year" logo)
     jsr part1_init
   // Start part 1 at 0:04,5
-  __b1:
+  __b2:
     // while(demo_frame_count<5*50)
     lda.z demo_frame_count+1
     bne !+
     lda.z demo_frame_count
     cmp #5*$32
-    bcc __b1
+    bcc __b2
   !:
     // part1_run()
   // Run Part 1 (Revealing "Happy New Year" logo)
@@ -1105,15 +1148,15 @@ main: {
     // Initialize part 2
     jsr part2_init
   // Wait for the right place to start part 2
-  __b3:
+  __b4:
     // while(demo_frame_count<16*50)
     lda.z demo_frame_count+1
     cmp #>$10*$32
-    bcc __b3
+    bcc __b4
     bne !+
     lda.z demo_frame_count
     cmp #<$10*$32
-    bcc __b3
+    bcc __b4
   !:
     // sparkler_active = 0
     // Disable sparkler
@@ -1122,8 +1165,8 @@ main: {
     // part2_run()
   // Run part 2
     jsr part2_run
-  __b5:
-    jmp __b5
+  __b6:
+    jmp __b6
 }
 // Work to be performed every frame while the demo runs
 // Assumes that I/O is enabled
@@ -1138,7 +1181,6 @@ demo_work: {
     jsr musicPlay
     // if(sparkler_active)
     lda.z sparkler_active
-    cmp #0
     beq __breturn
     // sparkler_anim()
     jsr sparkler_anim
@@ -1149,11 +1191,11 @@ demo_work: {
 .segment CodePart2
 // Show the sprites in a specific bucket
 // - bucket: The bucket to show
-// plexBucketShow(struct BucketSprite* zp(2) bucket)
+// void plexBucketShow(__zp($38) struct BucketSprite *bucket)
 plexBucketShow: {
-    .label i = $3b
-    .label bucket = 2
-    // real_idx = plex_real_sprite_idx*2
+    .label i = $2b
+    .label bucket = $38
+    // char real_idx = plex_real_sprite_idx*2
     lda.z plex_real_sprite_idx
     asl
     tax
@@ -1178,7 +1220,7 @@ plexBucketShow: {
     // SPRITES_YPOS[real_idx] = bucket_ptr[i++];
     iny
     sty.z i
-    // plex_id = bucket_ptr[i]
+    // char plex_id = bucket_ptr[i]
     lda (bucket),y
     tay
     // SPRITES_XPOS[real_idx] = PLEX_XPOS[plex_id]
@@ -1228,11 +1270,11 @@ plexBucketShow: {
 }
 .segment CodePart2
 // Update the plex_id's of a multiplexer frame to reflect a specific plex_id_offset
-// update_frame_plex_id_offset(byte register(A) plex_frame_id)
+// void update_frame_plex_id_offset(__register(A) char plex_frame_id)
 update_frame_plex_id_offset: {
     .label jmp_table = PLEX_ID_UPDATERS
-    .label jmp_address = $3c
-    // jmp_address = jmp_table[plex_frame_id]
+    .label jmp_address = $2e
+    // unsigned int jmp_address = jmp_table[plex_frame_id]
     asl
     tay
     lda jmp_table,y
@@ -1251,12 +1293,11 @@ update_frame_plex_id_offset: {
 }
 // Update screen, colors and bitmap with a single column of new data
 // - x_offset is the offset of the column to update (0-79)
-// vsp_update_screen(byte zp($31) x_offset)
+// void vsp_update_screen(__zp($1b) volatile char x_offset)
 vsp_update_screen: {
-    .label x_offset = $31
-    .label x_offset8 = $40
-    .label __0 = $3e
-    .label __5 = $3e
+    .label x_offset = $1b
+    .label x_offset8 = $10
+    .label __5 = 9
     // kickasm
     // Update screen and colors
     ldx x_offset
@@ -1270,35 +1311,35 @@ vsp_update_screen: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Disable I/O (BITMAP is below I/O)
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_ALL
     lda #PROCPORT_RAM_ALL
-    sta PROCPORT
-    // (unsigned int)x_offset*8
+    sta.z PROCPORT
+    // unsigned int x_offset8 = (unsigned int)x_offset*8
     lda.z x_offset
     sta.z __5
     lda #0
     sta.z __5+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    // x_offset8 = (unsigned int)x_offset*8
     // Update bitmap (using 3 routines to handle all bitmap columns)
-    lda.z __0
+    lda.z __5
+    asl
     sta.z x_offset8
-    lda.z __0+1
+    lda.z __5+1
+    rol
     sta.z x_offset8+1
-    // >x_offset8
-    // if(>x_offset8 == 0)
+    asl.z x_offset8
+    rol.z x_offset8+1
+    asl.z x_offset8
+    rol.z x_offset8+1
+    // BYTE1(x_offset8)
+    lda.z x_offset8+1
+    // if(BYTE1(x_offset8) == 0)
     cmp #0
     bne !__b1+
     jmp __b1
   !__b1:
-    // >x_offset8
-    // if(>x_offset8 == 1)
+    // BYTE1(x_offset8)
+    // if(BYTE1(x_offset8) == 1)
     cmp #1
     bne !__b2+
     jmp __b2
@@ -1316,10 +1357,10 @@ vsp_update_screen: {
   __b3:
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // }
     rts
   __b2:
@@ -1347,8 +1388,8 @@ vsp_update_screen: {
 // Scroll the plex sprites to the left.
 plex_scroller_move: {
     .const toSpritePtr1_return = $ff&PART2_SPRITES/$40
-    .label s = $2f
-    // x_idx = x_movement_idx
+    .label s = $27
+    // char x_idx = x_movement_idx
     ldx.z x_movement_idx
     lda #0
     sta.z s
@@ -1383,7 +1424,7 @@ plex_scroller_move: {
     lda #>SCROLL_TEXT
     sta.z scroll_text_next+1
   __b5:
-    // letter = *scroll_text_next++
+    // char letter = *scroll_text_next++
     // Read next char from the scroll text
     ldy #0
     lda (scroll_text_next),y
@@ -1423,9 +1464,9 @@ plexFrameStart: {
 // Waits until at the exact start of raster line 
 // Excepts to start at a line divisible by 8 (0x00, 0x08, x010, ...). 
 // Waits line_offset (0-7) additional lines.
-// raster_fine(byte zp($32) line_offset)
+// void raster_fine(__zp($44) volatile char line_offset)
 raster_fine: {
-    .label line_offset = $32
+    .label line_offset = $44
     // kickasm
     jmp aligned
         .align $100
@@ -1474,10 +1515,10 @@ demo_init: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
@@ -1494,9 +1535,9 @@ demo_init: {
 }
 // Decrunch crunched data using ByteBoozer
 // - crunched: Pointer to the start of the crunched data
-// byteboozer_decrunch(byte* zp($39) crunched)
+// void byteboozer_decrunch(__zp($29) char * volatile crunched)
 byteboozer_decrunch: {
-    .label crunched = $39
+    .label crunched = $29
     // asm
     ldy crunched
     ldx crunched+1
@@ -1510,11 +1551,11 @@ byteboozer_decrunch: {
 demo_start: {
     // demo_init()
     jsr demo_init
-    // *VICII_CONTROL &= 0x7f
+    // *VICII_CONTROL1 &= 0x7f
     // Set raster line to 0x00
     lda #$7f
-    and VICII_CONTROL
-    sta VICII_CONTROL
+    and VICII_CONTROL1
+    sta VICII_CONTROL1
     // *RASTER = 0
     lda #0
     sta RASTER
@@ -1538,10 +1579,10 @@ part1_init: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Disable IO
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_ALL
     lda #PROCPORT_RAM_ALL
-    sta PROCPORT
+    sta.z PROCPORT
     // byteboozer_decrunch(P1_PIXELS_CRUNCHED)
     lda #<P1_PIXELS_CRUNCHED
     sta.z byteboozer_decrunch.crunched
@@ -1552,10 +1593,10 @@ part1_init: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Enable IO, Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // byteboozer_decrunch(P1_SCREEN_CRUNCHED)
     lda #<P1_SCREEN_CRUNCHED
     sta.z byteboozer_decrunch.crunched
@@ -1602,10 +1643,10 @@ part1_init: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Enable CHARGEN, Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_CHARROM
     lda #PROCPORT_RAM_CHARROM
-    sta PROCPORT
+    sta.z PROCPORT
     // memcpy(LOAD_CHARSET, CHARGEN, 0x800)
     lda #<$800
     sta.z memcpy.num
@@ -1623,10 +1664,10 @@ part1_init: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Enable IO, Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // memcpy(LOAD_SCREEN, DEFAULT_SCREEN, 0x0400)
   // Copy loading screen 
     lda #<$400
@@ -1667,10 +1708,10 @@ part1_run: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Disable kernal & basic
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR
     // Disable CIA 1 Timer IRQ
     lda #CIA_INTERRUPT_CLEAR
@@ -1682,11 +1723,11 @@ part1_run: {
     // Acknowledge any VIC IRQ
     lda #$f
     sta IRQ_STATUS
-    // *VICII_CONTROL |= 0x80
+    // *VICII_CONTROL1 |= 0x80
     // Set raster line to 0x136
     lda #$80
-    ora VICII_CONTROL
-    sta VICII_CONTROL
+    ora VICII_CONTROL1
+    sta VICII_CONTROL1
     // *RASTER = IRQ_PART1_TOP_LINE
     lda #IRQ_PART1_TOP_LINE
     sta RASTER
@@ -1739,8 +1780,8 @@ part1_run: {
 part2_init: {
     .const toSpritePtr1_return = $ff&PART2_SPRITES/$40
     // Prepare 8 frames of y-positions into BUCKET_SPRITES
-    .label frame = $46
-    .label frame_idx = 4
+    .label frame = $17
+    .label frame_idx = $21
     // byteboozer_decrunch(SPRITES_CRUNCHED)
     lda #<SPRITES_CRUNCHED
     sta.z byteboozer_decrunch.crunched
@@ -1795,10 +1836,10 @@ part2_init: {
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     // Empty the hidden part of the bitmap   
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_ALL
     lda #PROCPORT_RAM_ALL
-    sta PROCPORT
+    sta.z PROCPORT
     // memset(PART2_BITMAP+8000, 0, 192)
     ldx #0
     lda #<PART2_BITMAP+$1f40
@@ -1812,10 +1853,10 @@ part2_init: {
     jsr memset
     // *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK
     lda #PROCPORT_DDR_MEMORY_MASK
-    sta PROCPORT_DDR
+    sta.z PROCPORT_DDR
     // *PROCPORT = PROCPORT_RAM_IO
     lda #PROCPORT_RAM_IO
-    sta PROCPORT
+    sta.z PROCPORT
     // memset(COLS, BLACK, 1024)
   // Empty screen & cols
     ldx #BLACK
@@ -2004,11 +2045,11 @@ part2_run: {
     // Acknowledge any VIC IRQ
     lda #$f
     sta IRQ_STATUS
-    // *VICII_CONTROL &=0x7f
+    // *VICII_CONTROL1 &=0x7f
     // Set raster line to first bucket
     lda #$7f
-    and VICII_CONTROL
-    sta VICII_CONTROL
+    and VICII_CONTROL1
+    sta VICII_CONTROL1
     // *RASTER = BUCKET_YPOS[0]
     lda BUCKET_YPOS
     sta RASTER
@@ -2070,19 +2111,19 @@ sparkler_anim: {
 .segment CodePart1
 // Initialize the BADLINES
 init_rasters: {
-    .label i = $46
-    .label __3 = $4c
+    .label i = $17
+    .label __3 = 4
     lda #<0
     sta.z i
     sta.z i+1
   __b1:
     // for(unsigned int i=0;i<sizeof(RASTER_BADLINES);i++)
     lda.z i+1
-    cmp #>$130*SIZEOF_BYTE
+    cmp #>$130*SIZEOF_CHAR
     bcc __b2
     bne !+
     lda.z i
-    cmp #<$130*SIZEOF_BYTE
+    cmp #<$130*SIZEOF_CHAR
     bcc __b2
   !:
     ldx #$32
@@ -2102,8 +2143,8 @@ init_rasters: {
     jmp __b3
   __b2:
     // RASTER_BADLINES[i] = 0
-    clc
     lda.z i
+    clc
     adc #<RASTER_BADLINES
     sta.z __3
     lda.z i+1
@@ -2121,21 +2162,21 @@ init_rasters: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp($48) str, byte register(X) c, word zp($4c) num)
+// void * memset(__zp($12) void *str, __register(X) char c, __zp(4) unsigned int num)
 memset: {
-    .label end = $4c
-    .label dst = $48
-    .label num = $4c
-    .label str = $48
+    .label end = 4
+    .label dst = $12
+    .label num = 4
+    .label str = $12
     // if(num>0)
     lda.z num
     bne !+
     lda.z num+1
     beq __breturn
   !:
-    // end = (char*)str + num
-    lda.z end
+    // char* end = (char*)str + num
     clc
+    lda.z end
     adc.z str
     sta.z end
     lda.z end+1
@@ -2166,17 +2207,17 @@ memset: {
 }
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp($48) destination, void* zp($4c) source, word zp($4a) num)
+// void * memcpy(__zp($12) void *destination, __zp(4) void *source, __zp(2) unsigned int num)
 memcpy: {
-    .label src_end = $4a
-    .label dst = $48
-    .label src = $4c
-    .label source = $4c
-    .label destination = $48
-    .label num = $4a
-    // src_end = (char*)source+num
-    lda.z src_end
+    .label src_end = 2
+    .label dst = $12
+    .label src = 4
+    .label source = 4
+    .label destination = $12
+    .label num = 2
+    // char* src_end = (char*)source+num
     clc
+    lda.z src_end
     adc.z source
     sta.z src_end
     lda.z src_end+1
@@ -2211,14 +2252,13 @@ memcpy: {
 .segment CodePart1
 // Handle some stuff in the main() routine
 part1_loop: {
-    .label __11 = $46
+    .label __11 = $17
     // p1_work_ready = 0
     lda #0
     sta.z p1_work_ready
   __b1:
     // while(p1_work_ready==0)
     lda.z p1_work_ready
-    cmp #0
     beq __b1
     // flipper_fix_colors()
     // Fix colors
@@ -2230,7 +2270,6 @@ part1_loop: {
     sta.z __11+1
     // if(!sparkler_active && demo_frame_count>9*50-3)
     lda.z sparkler_active
-    cmp #0
     bne __b4
     lda.z __11+1
     cmp #>9*$32-3
@@ -2291,21 +2330,21 @@ plexPrepareInit: {
 }
 // Performs run-time bucket sort of the sprites in the PLEX_ arrays into struct BucketSprite[]
 // Starts by performing a true sorting of the sprites based on Y-position (unsing insertion sort)
-// plexPrepareFrame(struct BucketSprite* zp($4c) frame)
+// void plexPrepareFrame(__zp(4) struct BucketSprite *frame)
 plexPrepareFrame: {
-    .label nxt_idx = $44
-    .label nxt_y = $45
-    .label m = 5
-    .label bucket_ypos = 8
-    .label plex_id = $42
-    .label ypos = $43
-    .label bucket = $4a
-    .label sprite = $4c
-    .label i1 = 6
+    .label nxt_idx = $14
+    .label nxt_y = $d
+    .label m = 6
+    .label bucket_ypos = 7
+    .label plex_id = $15
+    .label ypos = $16
+    .label bucket = 2
+    .label sprite = 4
+    .label i1 = 8
     // The current bucket idx
-    .label bucket_id = 7
-    .label sprite_1 = $4a
-    .label frame = $4c
+    .label bucket_id = $e
+    .label sprite_1 = 2
+    .label frame = 4
     lda #0
     sta.z m
   // Sort the sprite indices in PLEX_SORTED_IDX based on the Y-position (using insertion sort)
@@ -2331,7 +2370,7 @@ plexPrepareFrame: {
     bcs !__b8+
     jmp __b8
   !__b8:
-    // bucket_ypos = BUCKET_YPOS[bucket_id]
+    // char bucket_ypos = BUCKET_YPOS[bucket_id]
     // The current bucket start y-position
     lda BUCKET_YPOS
     sta.z bucket_ypos
@@ -2373,11 +2412,11 @@ plexPrepareFrame: {
     // }
     rts
   __b11:
-    // plex_id = PLEX_SORTED_IDX[i]
+    // char plex_id = PLEX_SORTED_IDX[i]
     ldy.z i1
     lda PLEX_SORTED_IDX,y
     sta.z plex_id
-    // ypos = PLEX_YPOS[plex_id]
+    // unsigned char ypos = PLEX_YPOS[plex_id]
     tay
     lda PLEX_YPOS,y
     sta.z ypos
@@ -2463,11 +2502,11 @@ plexPrepareFrame: {
     inx
     jmp __b7
   __b2:
-    // nxt_idx = PLEX_SORTED_IDX[m+1]
+    // char nxt_idx = PLEX_SORTED_IDX[m+1]
     ldy.z m
     lda PLEX_SORTED_IDX+1,y
     sta.z nxt_idx
-    // nxt_y = PLEX_YPOS[nxt_idx]
+    // char nxt_y = PLEX_YPOS[nxt_idx]
     tay
     lda PLEX_YPOS,y
     sta.z nxt_y
@@ -2506,25 +2545,22 @@ plexPrepareFrame: {
 .segment CodePart2
 // Part 2 main loop
 part2_loop: {
-    .label __23 = $46
-    .label __24 = $48
+    .label __23 = $17
+    .label __24 = $12
     // p2_work_ready = 0
     lda #0
     sta.z p2_work_ready
   __b1:
     // while(p2_work_ready==0)
     lda.z p2_work_ready
-    cmp #0
     beq __b1
     // demo_work()
     // Play music
     jsr demo_work
     // if(p2_logo_revealing && !p2_logo_reveal_done)
     lda.z p2_logo_revealing
-    cmp #0
     beq __b4
     lda.z p2_logo_reveal_done
-    cmp #0
     beq __b3
     jmp __b4
   __b3:
@@ -2538,7 +2574,6 @@ part2_loop: {
     sta.z __23+1
     // if(!p2_logo_revealing && demo_frame_count>18*50+25)
     lda.z p2_logo_revealing
-    cmp #0
     bne __b5
     lda.z __23+1
     cmp #>$12*$32+$19
@@ -2554,10 +2589,8 @@ part2_loop: {
   __b5:
     // if(!p2_logo_swinging && p2_logo_reveal_done)
     lda.z p2_logo_swinging
-    cmp #0
     bne __b6
     lda.z p2_logo_reveal_done
-    cmp #0
     beq __b6
     // p2_logo_swinging = 1
     lda #1
@@ -2570,7 +2603,6 @@ part2_loop: {
     sta.z __24+1
     // if(!p2_plex_scroller_moving && demo_frame_count>26*50)
     lda.z p2_plex_scroller_moving
-    cmp #0
     bne __b7
     lda.z __24+1
     cmp #>$1a*$32
@@ -2594,14 +2626,14 @@ part2_loop: {
 // Fixes the colors for the flipper
 // Updates with bitmap colors when the bitmap is being shown
 flipper_fix_colors: {
-    .label __4 = $48
-    .label __5 = $48
-    .label __12 = $4a
-    .label offset = $4a
-    .label colors = $4e
-    .label happy_cols = $4a
-    .label __13 = $4c
-    .label __14 = $4a
+    .label __4 = $12
+    .label __5 = $12
+    .label __12 = 2
+    .label offset = 2
+    .label colors = $b
+    .label happy_cols = 2
+    .label __13 = 4
+    .label __14 = 2
     // if(irq_flipper_top_line>0x2e && irq_flipper_top_line<0xf6)
     lda.z irq_flipper_top_line+1
     bne !+
@@ -2634,17 +2666,16 @@ flipper_fix_colors: {
     ror.z __5
     lsr.z __5+1
     ror.z __5
-    // charline = (char)((irq_flipper_top_line-0x2e)/8)
+    // char charline = (char)((irq_flipper_top_line-0x2e)/8)
     lda.z __5
     // if(charline>=flipper_charline)
     cmp.z flipper_charline
     bcc __breturn
-    // (unsigned int)flipper_charline*40
+    // unsigned int offset = (unsigned int)flipper_charline*40
     lda.z flipper_charline
     sta.z __12
     lda #0
     sta.z __12+1
-    // offset = (unsigned int)flipper_charline*40
     lda.z __12
     asl
     sta.z __13
@@ -2653,8 +2684,8 @@ flipper_fix_colors: {
     sta.z __13+1
     asl.z __13
     rol.z __13+1
-    lda.z __14
     clc
+    lda.z __14
     adc.z __13
     sta.z __14
     lda.z __14+1
@@ -2666,17 +2697,18 @@ flipper_fix_colors: {
     rol.z offset+1
     asl.z offset
     rol.z offset+1
-    // colors = COLS+offset
-    clc
+    // char* colors = COLS+offset
+    // We have to update some colors
     lda.z offset
+    clc
     adc #<COLS
     sta.z colors
     lda.z offset+1
     adc #>COLS
     sta.z colors+1
-    // happy_cols = P1_COLORS+offset
-    clc
+    // char* happy_cols = P1_COLORS+offset
     lda.z happy_cols
+    clc
     adc #<P1_COLORS
     sta.z happy_cols
     lda.z happy_cols+1

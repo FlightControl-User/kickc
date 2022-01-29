@@ -1,5 +1,5 @@
 void main()
-const nomodify byte* main::D018 = (byte*) 53272
-const byte main::d018val = >main::screen&$3fff
-const nomodify byte* main::screen = (byte*) 1024
+__constant char * const main::D018 = (char *) 53272
+__constant char main::d018val = byte1 main::screen&$3fff
+__constant char * const main::screen = (char *) 1024
 

@@ -10,72 +10,77 @@
 .segment Basic
 :BasicUpstart(__start)
   .const LIGHT_BLUE = $e
-  // The horizontal line character
+  /// The horizontal line character
   .const CH_HLINE = $40
-  // The vertical line character
+  /// The vertical line character
   .const CH_VLINE = $5d
-  // The upper left corner character
+  /// The upper left corner character
   .const CH_ULCORNER = $70
-  // The upper right corner character
+  /// The upper right corner character
   .const CH_URCORNER = $6e
-  // The lower left corner character
+  /// The lower left corner character
   .const CH_LLCORNER = $6d
-  // The lower right corner character
+  /// The lower right corner character
   .const CH_LRCORNER = $7d
-  // The left T character
+  /// The left T character
   .const CH_LTEE = $6b
-  // The right T character
+  /// The right T character
   .const CH_RTEE = $73
   .const COLOR_GRAY3 = $f
   .const COLOR_BLACK = 0
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
-  // Color Ram
+  /// Color Ram
   .label COLORRAM = $d800
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $400
   // The number of bytes on the screen
   // The current cursor x-position
-  .label conio_cursor_x = $d
+  .label conio_cursor_x = $13
   // The current cursor y-position
-  .label conio_cursor_y = $e
+  .label conio_cursor_y = $10
   // The current text cursor line start
-  .label conio_line_text = $f
+  .label conio_line_text = $11
   // The current color cursor line start
-  .label conio_line_color = $11
+  .label conio_line_color = $e
   // The current text color
-  .label conio_textcolor = $13
+  .label conio_textcolor = $15
   // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
   // If disabled the cursor just moves back to (0,0) instead
   .label conio_scroll_enable = $14
-  .label XSize = $15
-  .label YSize = $16
+  .label XSize = $20
+  .label YSize = $21
 .segment Code
 __start: {
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     lda #<DEFAULT_SCREEN
     sta.z conio_line_text
     lda #>DEFAULT_SCREEN
     sta.z conio_line_text+1
-    // conio_line_color = CONIO_SCREEN_COLORS
+    // __ma char *conio_line_color = CONIO_SCREEN_COLORS
     lda #<COLORRAM
     sta.z conio_line_color
     lda #>COLORRAM
     sta.z conio_line_color+1
-    // conio_textcolor = CONIO_TEXTCOLOR_DEFAULT
+    // __ma char conio_textcolor = CONIO_TEXTCOLOR_DEFAULT
     lda #LIGHT_BLUE
     sta.z conio_textcolor
-    // conio_scroll_enable = 1
+    // __ma char conio_scroll_enable = 1
     lda #1
     sta.z conio_scroll_enable
-    // XSize
+    // XSize, YSize
     lda #0
     sta.z XSize
-    // YSize
+    // static unsigned char XSize, YSize
     sta.z YSize
     // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
     jsr conio_c64_init
@@ -86,8 +91,8 @@ __start: {
 conio_c64_init: {
     // Position cursor at current line
     .label BASIC_CURSOR_LINE = $d6
-    // line = *BASIC_CURSOR_LINE
-    lda BASIC_CURSOR_LINE
+    // char line = *BASIC_CURSOR_LINE
+    lda.z BASIC_CURSOR_LINE
     // if(line>=CONIO_HEIGHT)
     cmp #$19
     bcc __b1
@@ -119,14 +124,14 @@ main: {
     rts
 }
 // Set the cursor to the specified position
-// gotoxy(byte register(X) x, byte register(A) y)
+// void gotoxy(__register(X) char x, __register(A) char y)
 gotoxy: {
-    .label __5 = $1b
-    .label __6 = $17
-    .label __7 = $17
-    .label line_offset = $17
-    .label __8 = $19
-    .label __9 = $17
+    .label __5 = $c
+    .label __6 = 8
+    .label __7 = 8
+    .label line_offset = 8
+    .label __8 = $a
+    .label __9 = 8
     // if(y>CONIO_HEIGHT)
     cmp #$19+1
     bcc __b1
@@ -141,11 +146,10 @@ gotoxy: {
     stx.z conio_cursor_x
     // conio_cursor_y = y
     sta.z conio_cursor_y
-    // (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     sta.z __7
     lda #0
     sta.z __7+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
     lda.z __7
     asl
     sta.z __8
@@ -154,8 +158,8 @@ gotoxy: {
     sta.z __8+1
     asl.z __8
     rol.z __8+1
-    lda.z __9
     clc
+    lda.z __9
     adc.z __8
     sta.z __9
     lda.z __9+1
@@ -168,8 +172,8 @@ gotoxy: {
     asl.z line_offset
     rol.z line_offset+1
     // CONIO_SCREEN_TEXT + line_offset
-    clc
     lda.z line_offset
+    clc
     adc #<DEFAULT_SCREEN
     sta.z __5
     lda.z line_offset+1
@@ -181,8 +185,8 @@ gotoxy: {
     lda.z __5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    clc
     lda.z __6
+    clc
     adc #<COLORRAM
     sta.z __6
     lda.z __6+1
@@ -197,6 +201,7 @@ gotoxy: {
     rts
 }
 // Return the current screen size.
+// void screensize(char *x, char *y)
 screensize: {
     .label x = XSize
     .label y = YSize
@@ -210,9 +215,9 @@ screensize: {
     rts
 }
 MakeNiceScreen: {
-    .label __22 = 5
-    .label T = 3
-    .label I = 2
+    .label __22 = $18
+    .label T = $1e
+    .label I = $1d
     // scroll(0)
     // disable scrolling
     jsr scroll
@@ -391,8 +396,8 @@ kbhit: {
 }
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 clrscr: {
-    .label line_text = 9
-    .label line_cols = 5
+    .label line_text = $16
+    .label line_cols = $18
     lda #<COLORRAM
     sta.z line_cols
     lda #>COLORRAM
@@ -462,6 +467,7 @@ clrscr: {
 // If onoff is 1, scrolling is enabled when outputting past the end of the screen
 // If onoff is 0, scrolling is disabled and the cursor instead moves to (0,0)
 // The function returns the old scroll setting.
+// char scroll(char onoff)
 scroll: {
     .const onoff = 0
     // conio_scroll_enable = onoff
@@ -471,6 +477,7 @@ scroll: {
     rts
 }
 // Set the color for text output. The old color setting is returned.
+// char textcolor(char color)
 textcolor: {
     // conio_textcolor = color
     lda #COLOR_GRAY3
@@ -479,6 +486,7 @@ textcolor: {
     rts
 }
 // Set the color for the border. The old color setting is returned.
+// char bordercolor(char color)
 bordercolor: {
     // The border color register address
     .label CONIO_BORDERCOLOR = $d020
@@ -489,6 +497,7 @@ bordercolor: {
     rts
 }
 // Set the color for the background. The old color setting is returned.
+// char bgcolor(char color)
 bgcolor: {
     // The background color register address
     .label CONIO_BGCOLOR = $d021
@@ -500,7 +509,7 @@ bgcolor: {
 }
 // Move cursor and output one character
 // Same as "gotoxy (x, y); cputc (c);"
-// cputcxy(byte register(A) y, byte register(Y) c)
+// void cputcxy(char x, __register(A) char y, __register(Y) char c)
 cputcxy: {
     // gotoxy(x, y)
     ldx #0
@@ -512,10 +521,10 @@ cputcxy: {
     rts
 }
 // Output a horizontal line with the given length starting at the current cursor position.
-// chline(byte zp(7) length)
+// void chline(__zp($1b) char length)
 chline: {
-    .label i = 8
-    .label length = 7
+    .label i = $1a
+    .label length = $1b
     lda #0
     sta.z i
   __b1:
@@ -535,7 +544,7 @@ chline: {
 }
 // Output one character at the current cursor position
 // Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte register(A) c)
+// void cputc(__register(A) char c)
 cputc: {
     // if(c=='\n')
     cmp #'\n'
@@ -563,7 +572,7 @@ cputc: {
 }
 // Move cursor and output a vertical line with the given length
 // Same as "gotoxy (x, y); cvline (length);"
-// cvlinexy(byte register(X) x)
+// void cvlinexy(__register(X) char x, char y, char length)
 cvlinexy: {
     // gotoxy(x,y)
     lda #1
@@ -573,7 +582,7 @@ cvlinexy: {
     // }
     rts
 }
-// MakeTeeLine(byte register(A) Y)
+// void MakeTeeLine(__register(A) char Y)
 MakeTeeLine: {
     // cputcxy (0, Y, CH_LTEE)
     ldy #CH_LTEE
@@ -591,11 +600,11 @@ MakeTeeLine: {
     rts
 }
 // Computes the length of the string str up to but not including the terminating null character.
-// strlen(byte* zp(9) str)
+// __zp($18) unsigned int strlen(__zp($16) char *str)
 strlen: {
-    .label len = 5
-    .label str = 9
-    .label return = 5
+    .label len = $18
+    .label str = $16
+    .label return = $18
     lda #<0
     sta.z len
     sta.z len+1
@@ -622,9 +631,9 @@ strlen: {
 }
 // Move cursor and output a NUL-terminated string
 // Same as "gotoxy (x, y); puts (s);"
-// cputsxy(byte register(X) x, byte register(A) y, byte* zp(9) s)
+// void cputsxy(__register(X) char x, __register(A) char y, __zp($16) const char *s)
 cputsxy: {
-    .label s = 9
+    .label s = $16
     // gotoxy(x, y)
     jsr gotoxy
     // cputs(s)
@@ -661,15 +670,16 @@ cputln: {
     rts
 }
 // Output a vertical line with the given length at the current cursor position.
+// void cvline(char length)
 cvline: {
     .const length = $17
-    .label x = $1d
-    .label y = 8
-    .label i = 7
-    // x = conio_cursor_x
+    .label x = $1c
+    .label y = $1a
+    .label i = $1b
+    // char x = conio_cursor_x
     lda.z conio_cursor_x
     sta.z x
-    // y = conio_cursor_y
+    // char y = conio_cursor_y
     lda.z conio_cursor_y
     sta.z y
     lda #0
@@ -696,9 +706,9 @@ cvline: {
     jmp __b1
 }
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp(9) s)
+// void cputs(__zp($16) const char *s)
 cputs: {
-    .label s = 9
+    .label s = $16
   __b1:
     // while(c=*s++)
     ldy #0
@@ -724,7 +734,6 @@ cscroll: {
     bne __breturn
     // if(conio_scroll_enable)
     lda.z conio_scroll_enable
-    cmp #0
     bne __b3
     // gotoxy(0,0)
     ldx #0
@@ -790,16 +799,16 @@ cscroll: {
 }
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-// memcpy(void* zp($20) destination, void* zp($b) source)
+// void * memcpy(__zp(4) void *destination, __zp(2) void *source, unsigned int num)
 memcpy: {
-    .label src_end = $1e
-    .label dst = $20
-    .label src = $b
-    .label source = $b
-    .label destination = $20
-    // src_end = (char*)source+num
-    clc
+    .label src_end = 6
+    .label dst = 4
+    .label src = 2
+    .label source = 2
+    .label destination = 4
+    // char* src_end = (char*)source+num
     lda.z source
+    clc
     adc #<$19*$28-$28
     sta.z src_end
     lda.z source+1
@@ -832,12 +841,12 @@ memcpy: {
     jmp __b1
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp($b) str, byte register(X) c)
+// void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
-    .label end = $20
-    .label dst = $b
-    .label str = $b
-    // end = (char*)str + num
+    .label end = 4
+    .label dst = 2
+    .label str = 2
+    // char* end = (char*)str + num
     lda #$28
     clc
     adc.z str

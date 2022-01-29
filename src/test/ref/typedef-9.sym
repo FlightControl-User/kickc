@@ -1,0 +1,9 @@
+__constant char A = 0
+__constant char I = 0
+__constant char J = 1
+__constant char * const SCREEN = (char *) 1024
+void main()
+__constant char y::I = 0
+__constant char y::J = 1
+__constant char y::K = 2
+

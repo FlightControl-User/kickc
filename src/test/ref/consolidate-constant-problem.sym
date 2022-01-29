@@ -1,4 +1,4 @@
 void main()
-byte main::j
-const nomodify byte* screen = (byte*) 1024
+char main::j
+__constant char * const screen = (char *) 1024
 

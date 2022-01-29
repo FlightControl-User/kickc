@@ -101,3 +101,26 @@ void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, 
 
 
 
+/// Set block of memory in VRAM to a value .
+/// Sets num bytes to a value to the memory block pointed to by destination in VRAM.
+/// @param vbank Which 64K VRAM bank to put data into (0/1)
+/// @param vdest The destination address in VRAM
+/// @param data The value to set the vram with.
+/// @param num The number of bytes to set
+void memset_vram(char vbank, void* vdest, char data, unsigned long num );
+
+/// Set block of memory in VRAM to a word value .
+/// Sets num words  to a value to the memory block pointed to by destination in VRAM.
+/// @param vbank Which 64K VRAM bank to put data into (0/1)
+/// @param vdest The destination address in VRAM
+/// @param data The value to set the vram with.
+/// @param num The number of bytes to set
+void memset_vram_word(char vbank, void* vdest, unsigned int data, unsigned long num );
+
+/// Load a file into one of the 256 8KB RAM banks.
+/// @param device The device to load from
+/// @param filename The file name
+/// @param address: The absolute address in banked memory to load the file too
+/// @return 0xff: Success, other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+/// Note: This function only works if the entire file fits within the selected bank. The function cannot load to multiple banks.
+char load_to_bank( char device, char* filename, unsigned long address);

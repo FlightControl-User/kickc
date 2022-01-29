@@ -1,6 +1,9 @@
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="signed-words.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -11,24 +14,32 @@
 :BasicUpstart(main)
   .const WHITE = 1
   .const g = -5
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
+  /// Sprite enable register
   .label SPRITES_ENABLE = $d015
+  /// Sprite expand Y register
   .label SPRITES_EXPAND_Y = $d017
+  /// Sprite expand X register
   .label SPRITES_EXPAND_X = $d01d
+  /// $D012 RASTER Raster counter
   .label RASTER = $d012
   .label SCREEN = $400
   .label SPRITES_PTR = SCREEN+$3f8
   .label SPRITE = $2000
   // Reset y velocity
-  .label yvel_init = 2
-  .label yvel = 2
-  .label yvel_1 = 6
+  .label yvel_init = 6
+  .label yvel = 6
+  .label yvel_1 = 2
   // Reset position
-  .label xpos = 8
-  .label ypos = $a
+  .label xpos = $c
+  .label ypos = $e
   .label xvel = 4
 .segment Code
 main: {
@@ -118,16 +129,16 @@ init: {
     jmp __b1
 }
 anim: {
-    .label __5 = $c
-    .label __7 = $e
-    .label sprite_x = $c
-    .label sprite_y = $e
+    .label __5 = $a
+    .label __7 = 8
+    .label sprite_x = $a
+    .label sprite_y = 8
     // if(ypos<0)
     lda.z ypos+1
     bpl __b1
     // xvel = -xvel
-    sec
     lda #0
+    sec
     sbc.z xvel
     sta.z xvel
     lda #0
@@ -174,16 +185,16 @@ anim: {
     adc #>g
     sta.z yvel_1+1
     // xpos + xvel
-    lda.z xpos
     clc
+    lda.z xpos
     adc.z xvel
     sta.z xpos
     lda.z xpos+1
     adc.z xvel+1
     sta.z xpos+1
     // ypos + yvel
-    lda.z ypos
     clc
+    lda.z ypos
     adc.z yvel_1
     sta.z ypos
     lda.z ypos+1
@@ -201,7 +212,7 @@ anim: {
     rol
     rol.z __5
     rol.z __5+1
-    // sprite_x = xpos>>7 + 160
+    // signed word sprite_x = xpos>>7 + 160
     clc
     lda.z sprite_x
     adc #<$a0
@@ -229,7 +240,7 @@ anim: {
     rol.z $ff
     rol.z __7
     rol.z __7+1
-    // sprite_y = 230 - ypos>>5
+    // signed word sprite_y = 230 - ypos>>5
     lda #<$e6
     sec
     sbc.z sprite_y
@@ -243,9 +254,9 @@ anim: {
     // SPRITES_YPOS[0] = (byte)sprite_y
     lda.z sprite_y
     sta SPRITES_YPOS
-    // >sprite_x
+    // BYTE1(sprite_x)
     lda.z sprite_x+1
-    // *SPRITES_XMSB = >sprite_x
+    // *SPRITES_XMSB = BYTE1(sprite_x)
     sta SPRITES_XMSB
     // }
     rts

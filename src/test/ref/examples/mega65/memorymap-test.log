@@ -5,55 +5,61 @@ Setting inferred volatile on symbol affected by address-of: memoryRemap::aVal in
 Setting inferred volatile on symbol affected by address-of: memoryRemap::xVal in asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Setting inferred volatile on symbol affected by address-of: memoryRemap::yVal in asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
 Setting inferred volatile on symbol affected by address-of: memoryRemap::zVal in asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::lMb in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::uMb in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::aVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::xVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::yVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Setting inferred volatile on symbol affected by address-of: memoryRemap256M::zVal in asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
-Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::lMb in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::uMb in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::aVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::xVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::yVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Setting inferred volatile on symbol affected by address-of: memoryRemap256M::zVal in asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
+Eliminating unused variable with no statement memoryRemap::$0
+Eliminating unused variable with no statement memoryRemap::$4
+Eliminating unused variable with no statement memoryRemap::$5
+Eliminating unused variable with no statement memoryRemap::$9
+Eliminating unused variable with no statement memoryRemapBlock::$0
+Eliminating unused variable with no statement memoryRemapBlock::$1
+Eliminating unused variable with no statement memoryRemapBlock::$2
+Eliminating unused variable with no statement memoryRemap256M::$1
+Eliminating unused variable with no statement memoryRemap256M::$3
+Eliminating unused variable with no statement memoryRemap256M::$4
+Eliminating unused variable with no statement memoryRemap256M::$8
+Eliminating unused variable with no statement memoryRemap256M::$9
+Eliminating unused variable with no statement memoryRemap256M::$13
 
 CONTROL FLOW GRAPH SSA
 
-void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
+void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 memoryRemap: scope:[memoryRemap]  from main::@8 memoryRemapBlock
   memoryRemap::upperPageOffset#2 = phi( main::@8/memoryRemap::upperPageOffset#1, memoryRemapBlock/memoryRemap::upperPageOffset#0 )
   memoryRemap::remapBlocks#2 = phi( main::@8/memoryRemap::remapBlocks#1, memoryRemapBlock/memoryRemap::remapBlocks#0 )
   memoryRemap::lowerPageOffset#2 = phi( main::@8/memoryRemap::lowerPageOffset#1, memoryRemapBlock/memoryRemap::lowerPageOffset#0 )
-  memoryRemap::$0 = < memoryRemap::lowerPageOffset#2
-  memoryRemap::aVal = memoryRemap::$0
+  memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2
   memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4
-  memoryRemap::$2 = > memoryRemap::lowerPageOffset#2
+  memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2
   memoryRemap::$3 = memoryRemap::$2 & $f
-  memoryRemap::$4 = memoryRemap::$1 | memoryRemap::$3
-  memoryRemap::xVal = memoryRemap::$4
-  memoryRemap::$5 = < memoryRemap::upperPageOffset#2
-  memoryRemap::yVal = memoryRemap::$5
+  memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3
+  memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2
   memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0
-  memoryRemap::$7 = > memoryRemap::upperPageOffset#2
+  memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2
   memoryRemap::$8 = memoryRemap::$7 & $f
-  memoryRemap::$9 = memoryRemap::$6 | memoryRemap::$8
-  memoryRemap::zVal = memoryRemap::$9
+  memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8
   asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
   to:memoryRemap::@return
 memoryRemap::@return: scope:[memoryRemap]  from memoryRemap
   return 
   to:@return
 
-void memoryRemapBlock(byte memoryRemapBlock::blockPage , word memoryRemapBlock::memoryPage)
+void memoryRemapBlock(char blockPage , unsigned int memoryPage)
 memoryRemapBlock: scope:[memoryRemapBlock]  from main main::@7
   memoryRemapBlock::blockPage#2 = phi( main/memoryRemapBlock::blockPage#0, main::@7/memoryRemapBlock::blockPage#1 )
   memoryRemapBlock::memoryPage#2 = phi( main/memoryRemapBlock::memoryPage#0, main::@7/memoryRemapBlock::memoryPage#1 )
-  memoryRemapBlock::$0 = memoryRemapBlock::memoryPage#2 - memoryRemapBlock::blockPage#2
-  memoryRemapBlock::pageOffset#0 = memoryRemapBlock::$0
-  memoryRemapBlock::$1 = memoryRemapBlock::blockPage#2 / $20
-  memoryRemapBlock::block#0 = memoryRemapBlock::$1
-  memoryRemapBlock::$2 = 1 << memoryRemapBlock::block#0
-  memoryRemapBlock::blockBits#0 = memoryRemapBlock::$2
+  memoryRemapBlock::pageOffset#0 = memoryRemapBlock::memoryPage#2 - memoryRemapBlock::blockPage#2
+  memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 / $20
+  memoryRemapBlock::blockBits#0 = 1 << memoryRemapBlock::block#0
   memoryRemap::remapBlocks#0 = memoryRemapBlock::blockBits#0
   memoryRemap::lowerPageOffset#0 = memoryRemapBlock::pageOffset#0
   memoryRemap::upperPageOffset#0 = memoryRemapBlock::pageOffset#0
-  call memoryRemap 
+  call memoryRemap
   to:memoryRemapBlock::@1
 memoryRemapBlock::@1: scope:[memoryRemapBlock]  from memoryRemapBlock
   to:memoryRemapBlock::@return
@@ -61,36 +67,26 @@ memoryRemapBlock::@return: scope:[memoryRemapBlock]  from memoryRemapBlock::@1
   return 
   to:@return
 
-void memoryRemap256M(byte memoryRemap256M::remapBlocks , dword memoryRemap256M::lowerPageOffset , dword memoryRemap256M::upperPageOffset)
+void memoryRemap256M(char remapBlocks , unsigned long lowerPageOffset , unsigned long upperPageOffset)
 memoryRemap256M: scope:[memoryRemap256M]  from main::@3 main::@6
   memoryRemap256M::remapBlocks#2 = phi( main::@3/memoryRemap256M::remapBlocks#0, main::@6/memoryRemap256M::remapBlocks#1 )
   memoryRemap256M::upperPageOffset#2 = phi( main::@3/memoryRemap256M::upperPageOffset#0, main::@6/memoryRemap256M::upperPageOffset#1 )
   memoryRemap256M::lowerPageOffset#2 = phi( main::@3/memoryRemap256M::lowerPageOffset#0, main::@6/memoryRemap256M::lowerPageOffset#1 )
   memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4
-  memoryRemap256M::$1 = > (word)memoryRemap256M::$0
-  memoryRemap256M::lMb = memoryRemap256M::$1
+  memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0
   memoryRemap256M::$2 = memoryRemap256M::upperPageOffset#2 >> 4
-  memoryRemap256M::$3 = > (word)memoryRemap256M::$2
-  memoryRemap256M::uMb = memoryRemap256M::$3
-  memoryRemap256M::$4 = < memoryRemap256M::lowerPageOffset#2
-  memoryRemap256M::$5 = < memoryRemap256M::$4
-  memoryRemap256M::aVal = memoryRemap256M::$5
-  memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4
-  memoryRemap256M::$7 = < memoryRemap256M::lowerPageOffset#2
-  memoryRemap256M::$8 = > memoryRemap256M::$7
-  memoryRemap256M::$9 = memoryRemap256M::$8 & $f
-  memoryRemap256M::$10 = memoryRemap256M::$6 | memoryRemap256M::$9
-  memoryRemap256M::xVal = memoryRemap256M::$10
-  memoryRemap256M::$11 = < memoryRemap256M::upperPageOffset#2
-  memoryRemap256M::$12 = < memoryRemap256M::$11
-  memoryRemap256M::yVal = memoryRemap256M::$12
-  memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0
-  memoryRemap256M::$14 = < memoryRemap256M::upperPageOffset#2
-  memoryRemap256M::$15 = > memoryRemap256M::$14
-  memoryRemap256M::$16 = memoryRemap256M::$15 & $f
-  memoryRemap256M::$17 = memoryRemap256M::$13 | memoryRemap256M::$16
-  memoryRemap256M::zVal = memoryRemap256M::$17
-  asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+  memoryRemap256M::uMb = byte1  (unsigned int)memoryRemap256M::$2
+  memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2
+  memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4
+  memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2
+  memoryRemap256M::$7 = memoryRemap256M::$6 & $f
+  memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7
+  memoryRemap256M::yVal = byte0  memoryRemap256M::upperPageOffset#2
+  memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0
+  memoryRemap256M::$11 = byte1  memoryRemap256M::upperPageOffset#2
+  memoryRemap256M::$12 = memoryRemap256M::$11 & $f
+  memoryRemap256M::zVal = memoryRemap256M::$10 | memoryRemap256M::$12
+  asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
   to:memoryRemap256M::@return
 memoryRemap256M::@return: scope:[memoryRemap256M]  from memoryRemap256M
   return 
@@ -100,14 +96,14 @@ void main()
 main: scope:[main]  from __start
   memoryRemapBlock::blockPage#0 = $40
   memoryRemapBlock::memoryPage#0 = $100
-  call memoryRemapBlock 
+  call memoryRemapBlock
   to:main::@7
 main::@7: scope:[main]  from main
   main::BLOCK_4000[0] = '-'
   main::BLOCK_4000[1] = '*'
   memoryRemapBlock::blockPage#1 = $80
   memoryRemapBlock::memoryPage#1 = $100
-  call memoryRemapBlock 
+  call memoryRemapBlock
   to:main::@8
 main::@8: scope:[main]  from main::@7
   main::BLOCK_8000[2] = '-'
@@ -115,7 +111,7 @@ main::@8: scope:[main]  from main::@7
   memoryRemap::remapBlocks#1 = MEMORYBLOCK_4000|MEMORYBLOCK_8000
   memoryRemap::lowerPageOffset#1 = $c0
   memoryRemap::upperPageOffset#1 = $80
-  call memoryRemap 
+  call memoryRemap
   to:main::@9
 main::@9: scope:[main]  from main::@8
   main::BLOCK_8000[4] = main::BLOCK_4000[2]
@@ -136,7 +132,7 @@ main::@3: scope:[main]  from main::@1
   memoryRemap256M::remapBlocks#0 = MEMORYBLOCK_4000
   memoryRemap256M::lowerPageOffset#0 = $ff800-$40
   memoryRemap256M::upperPageOffset#0 = 0
-  call memoryRemap256M 
+  call memoryRemap256M
   to:main::@10
 main::@10: scope:[main]  from main::@3
   main::i1#0 = 0
@@ -156,7 +152,7 @@ main::@6: scope:[main]  from main::@4
   memoryRemap256M::remapBlocks#1 = 0
   memoryRemap256M::lowerPageOffset#1 = 0
   memoryRemap256M::upperPageOffset#1 = 0
-  call memoryRemap256M 
+  call memoryRemap256M
   to:main::@11
 main::@11: scope:[main]  from main::@6
   to:main::@return
@@ -166,7 +162,7 @@ main::@return: scope:[main]  from main::@11
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -175,133 +171,110 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* DEFAULT_SCREEN = (byte*)$800
-const nomodify byte MEMORYBLOCK_4000 = 4
-const nomodify byte MEMORYBLOCK_8000 = $10
+__constant char * const DEFAULT_SCREEN = (char *)$800
+__constant const char MEMORYBLOCK_4000 = 4
+__constant const char MEMORYBLOCK_8000 = $10
 void __start()
 void main()
-bool~ main::$5
-bool~ main::$6
-number~ main::$7
-const byte* main::BLOCK_4000 = (byte*)$4000
-const byte* main::BLOCK_8000 = (byte*)$8000
-byte main::i
-byte main::i#0
-byte main::i#1
-byte main::i#2
-byte main::i#3
-byte main::i1
-byte main::i1#0
-byte main::i1#1
-byte main::i1#2
-byte main::i1#3
-void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
-byte~ memoryRemap::$0
-byte~ memoryRemap::$1
-byte~ memoryRemap::$2
-number~ memoryRemap::$3
-number~ memoryRemap::$4
-byte~ memoryRemap::$5
-number~ memoryRemap::$6
-byte~ memoryRemap::$7
-number~ memoryRemap::$8
-number~ memoryRemap::$9
-volatile byte memoryRemap::aVal loadstore
-word memoryRemap::lowerPageOffset
-word memoryRemap::lowerPageOffset#0
-word memoryRemap::lowerPageOffset#1
-word memoryRemap::lowerPageOffset#2
-byte memoryRemap::remapBlocks
-byte memoryRemap::remapBlocks#0
-byte memoryRemap::remapBlocks#1
-byte memoryRemap::remapBlocks#2
-word memoryRemap::upperPageOffset
-word memoryRemap::upperPageOffset#0
-word memoryRemap::upperPageOffset#1
-word memoryRemap::upperPageOffset#2
-volatile byte memoryRemap::xVal loadstore
-volatile byte memoryRemap::yVal loadstore
-volatile byte memoryRemap::zVal loadstore
-void memoryRemap256M(byte memoryRemap256M::remapBlocks , dword memoryRemap256M::lowerPageOffset , dword memoryRemap256M::upperPageOffset)
-dword~ memoryRemap256M::$0
-byte~ memoryRemap256M::$1
-number~ memoryRemap256M::$10
-word~ memoryRemap256M::$11
-byte~ memoryRemap256M::$12
-number~ memoryRemap256M::$13
-word~ memoryRemap256M::$14
-byte~ memoryRemap256M::$15
-number~ memoryRemap256M::$16
-number~ memoryRemap256M::$17
-dword~ memoryRemap256M::$2
-byte~ memoryRemap256M::$3
-word~ memoryRemap256M::$4
-byte~ memoryRemap256M::$5
-byte~ memoryRemap256M::$6
-word~ memoryRemap256M::$7
-byte~ memoryRemap256M::$8
-number~ memoryRemap256M::$9
-volatile byte memoryRemap256M::aVal loadstore
-volatile byte memoryRemap256M::lMb loadstore
-dword memoryRemap256M::lowerPageOffset
-dword memoryRemap256M::lowerPageOffset#0
-dword memoryRemap256M::lowerPageOffset#1
-dword memoryRemap256M::lowerPageOffset#2
-byte memoryRemap256M::remapBlocks
-byte memoryRemap256M::remapBlocks#0
-byte memoryRemap256M::remapBlocks#1
-byte memoryRemap256M::remapBlocks#2
-volatile byte memoryRemap256M::uMb loadstore
-dword memoryRemap256M::upperPageOffset
-dword memoryRemap256M::upperPageOffset#0
-dword memoryRemap256M::upperPageOffset#1
-dword memoryRemap256M::upperPageOffset#2
-volatile byte memoryRemap256M::xVal loadstore
-volatile byte memoryRemap256M::yVal loadstore
-volatile byte memoryRemap256M::zVal loadstore
-void memoryRemapBlock(byte memoryRemapBlock::blockPage , word memoryRemapBlock::memoryPage)
-word~ memoryRemapBlock::$0
-number~ memoryRemapBlock::$1
-number~ memoryRemapBlock::$2
-byte memoryRemapBlock::block
-byte memoryRemapBlock::block#0
-byte memoryRemapBlock::blockBits
-byte memoryRemapBlock::blockBits#0
-byte memoryRemapBlock::blockPage
-byte memoryRemapBlock::blockPage#0
-byte memoryRemapBlock::blockPage#1
-byte memoryRemapBlock::blockPage#2
-word memoryRemapBlock::memoryPage
-word memoryRemapBlock::memoryPage#0
-word memoryRemapBlock::memoryPage#1
-word memoryRemapBlock::memoryPage#2
-word memoryRemapBlock::pageOffset
-word memoryRemapBlock::pageOffset#0
+bool main::$5
+bool main::$6
+number main::$7
+__constant char *main::BLOCK_4000 = (char *)$4000
+__constant char *main::BLOCK_8000 = (char *)$8000
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i1
+char main::i1#0
+char main::i1#1
+char main::i1#2
+char main::i1#3
+void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
+char memoryRemap::$1
+char memoryRemap::$2
+number memoryRemap::$3
+number memoryRemap::$6
+char memoryRemap::$7
+number memoryRemap::$8
+__loadstore volatile char memoryRemap::aVal
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#0
+unsigned int memoryRemap::lowerPageOffset#1
+unsigned int memoryRemap::lowerPageOffset#2
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#0
+char memoryRemap::remapBlocks#1
+char memoryRemap::remapBlocks#2
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#0
+unsigned int memoryRemap::upperPageOffset#1
+unsigned int memoryRemap::upperPageOffset#2
+__loadstore volatile char memoryRemap::xVal
+__loadstore volatile char memoryRemap::yVal
+__loadstore volatile char memoryRemap::zVal
+void memoryRemap256M(char remapBlocks , unsigned long lowerPageOffset , unsigned long upperPageOffset)
+unsigned long memoryRemap256M::$0
+number memoryRemap256M::$10
+char memoryRemap256M::$11
+number memoryRemap256M::$12
+unsigned long memoryRemap256M::$2
+char memoryRemap256M::$5
+char memoryRemap256M::$6
+number memoryRemap256M::$7
+__loadstore volatile char memoryRemap256M::aVal
+__loadstore volatile char memoryRemap256M::lMb
+unsigned long memoryRemap256M::lowerPageOffset
+unsigned long memoryRemap256M::lowerPageOffset#0
+unsigned long memoryRemap256M::lowerPageOffset#1
+unsigned long memoryRemap256M::lowerPageOffset#2
+char memoryRemap256M::remapBlocks
+char memoryRemap256M::remapBlocks#0
+char memoryRemap256M::remapBlocks#1
+char memoryRemap256M::remapBlocks#2
+__loadstore volatile char memoryRemap256M::uMb
+unsigned long memoryRemap256M::upperPageOffset
+unsigned long memoryRemap256M::upperPageOffset#0
+unsigned long memoryRemap256M::upperPageOffset#1
+unsigned long memoryRemap256M::upperPageOffset#2
+__loadstore volatile char memoryRemap256M::xVal
+__loadstore volatile char memoryRemap256M::yVal
+__loadstore volatile char memoryRemap256M::zVal
+void memoryRemapBlock(char blockPage , unsigned int memoryPage)
+char memoryRemapBlock::block
+char memoryRemapBlock::block#0
+char memoryRemapBlock::blockBits
+char memoryRemapBlock::blockBits#0
+char memoryRemapBlock::blockPage
+char memoryRemapBlock::blockPage#0
+char memoryRemapBlock::blockPage#1
+char memoryRemapBlock::blockPage#2
+unsigned int memoryRemapBlock::memoryPage
+unsigned int memoryRemapBlock::memoryPage#0
+unsigned int memoryRemapBlock::memoryPage#1
+unsigned int memoryRemapBlock::memoryPage#2
+unsigned int memoryRemapBlock::pageOffset
+unsigned int memoryRemapBlock::pageOffset#0
 
 Adding number conversion cast (unumber) 4 in memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4
 Adding number conversion cast (unumber) $f in memoryRemap::$3 = memoryRemap::$2 & $f
 Adding number conversion cast (unumber) memoryRemap::$3 in memoryRemap::$3 = memoryRemap::$2 & (unumber)$f
-Adding number conversion cast (unumber) memoryRemap::$4 in memoryRemap::$4 = memoryRemap::$1 | memoryRemap::$3
 Adding number conversion cast (unumber) $f0 in memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0
 Adding number conversion cast (unumber) memoryRemap::$6 in memoryRemap::$6 = memoryRemap::remapBlocks#2 & (unumber)$f0
 Adding number conversion cast (unumber) $f in memoryRemap::$8 = memoryRemap::$7 & $f
 Adding number conversion cast (unumber) memoryRemap::$8 in memoryRemap::$8 = memoryRemap::$7 & (unumber)$f
-Adding number conversion cast (unumber) memoryRemap::$9 in memoryRemap::$9 = memoryRemap::$6 | memoryRemap::$8
-Adding number conversion cast (unumber) $20 in memoryRemapBlock::$1 = memoryRemapBlock::blockPage#2 / $20
-Adding number conversion cast (unumber) memoryRemapBlock::$1 in memoryRemapBlock::$1 = memoryRemapBlock::blockPage#2 / (unumber)$20
-Adding number conversion cast (unumber) 1 in memoryRemapBlock::$2 = 1 << memoryRemapBlock::block#0
-Adding number conversion cast (unumber) memoryRemapBlock::$2 in memoryRemapBlock::$2 = (unumber)1 << memoryRemapBlock::block#0
+Adding number conversion cast (unumber) $20 in memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 / $20
+Adding number conversion cast (unumber) 1 in memoryRemapBlock::blockBits#0 = 1 << memoryRemapBlock::block#0
 Adding number conversion cast (unumber) 4 in memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4
 Adding number conversion cast (unumber) 4 in memoryRemap256M::$2 = memoryRemap256M::upperPageOffset#2 >> 4
-Adding number conversion cast (unumber) 4 in memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4
-Adding number conversion cast (unumber) $f in memoryRemap256M::$9 = memoryRemap256M::$8 & $f
-Adding number conversion cast (unumber) memoryRemap256M::$9 in memoryRemap256M::$9 = memoryRemap256M::$8 & (unumber)$f
-Adding number conversion cast (unumber) memoryRemap256M::$10 in memoryRemap256M::$10 = memoryRemap256M::$6 | memoryRemap256M::$9
-Adding number conversion cast (unumber) $f0 in memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0
-Adding number conversion cast (unumber) memoryRemap256M::$13 in memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & (unumber)$f0
-Adding number conversion cast (unumber) $f in memoryRemap256M::$16 = memoryRemap256M::$15 & $f
-Adding number conversion cast (unumber) memoryRemap256M::$16 in memoryRemap256M::$16 = memoryRemap256M::$15 & (unumber)$f
-Adding number conversion cast (unumber) memoryRemap256M::$17 in memoryRemap256M::$17 = memoryRemap256M::$13 | memoryRemap256M::$16
+Adding number conversion cast (unumber) 4 in memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4
+Adding number conversion cast (unumber) $f in memoryRemap256M::$7 = memoryRemap256M::$6 & $f
+Adding number conversion cast (unumber) memoryRemap256M::$7 in memoryRemap256M::$7 = memoryRemap256M::$6 & (unumber)$f
+Adding number conversion cast (unumber) $f0 in memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0
+Adding number conversion cast (unumber) memoryRemap256M::$10 in memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & (unumber)$f0
+Adding number conversion cast (unumber) $f in memoryRemap256M::$12 = memoryRemap256M::$11 & $f
+Adding number conversion cast (unumber) memoryRemap256M::$12 in memoryRemap256M::$12 = memoryRemap256M::$11 & (unumber)$f
 Adding number conversion cast (unumber) $40 in memoryRemapBlock::blockPage#0 = $40
 Adding number conversion cast (unumber) $100 in memoryRemapBlock::memoryPage#0 = $100
 Adding number conversion cast (unumber) 0 in main::BLOCK_4000[0] = '-'
@@ -340,9 +313,9 @@ Inlining cast memoryRemap256M::remapBlocks#1 = (unumber)0
 Inlining cast memoryRemap256M::lowerPageOffset#1 = (unumber)0
 Inlining cast memoryRemap256M::upperPageOffset#1 = (unumber)0
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 2048
-Simplifying constant pointer cast (byte*) 16384
-Simplifying constant pointer cast (byte*) 32768
+Simplifying constant pointer cast (char *) 2048
+Simplifying constant pointer cast (char *) 16384
+Simplifying constant pointer cast (char *) 32768
 Simplifying constant integer cast 4
 Simplifying constant integer cast $f
 Simplifying constant integer cast $f0
@@ -379,85 +352,56 @@ Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 4
-Finalized unsigned number type (byte) $f
-Finalized unsigned number type (byte) $f0
-Finalized unsigned number type (byte) $f
-Finalized unsigned number type (byte) $20
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) 4
-Finalized unsigned number type (byte) 4
-Finalized unsigned number type (byte) 4
-Finalized unsigned number type (byte) $f
-Finalized unsigned number type (byte) $f0
-Finalized unsigned number type (byte) $f
-Finalized unsigned number type (byte) $40
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) $80
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (byte) 2
-Finalized unsigned number type (byte) 3
-Finalized unsigned number type (byte) $c0
-Finalized unsigned number type (byte) $80
-Finalized unsigned number type (byte) 2
-Finalized unsigned number type (byte) 4
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) 5
-Finalized unsigned number type (byte) 6
-Finalized unsigned number type (byte) $50
-Finalized unsigned number type (byte) 6
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) $10
-Finalized unsigned number type (byte) $40
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) $f
+Finalized unsigned number type (char) $f0
+Finalized unsigned number type (char) $f
+Finalized unsigned number type (char) $20
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) $f
+Finalized unsigned number type (char) $f0
+Finalized unsigned number type (char) $f
+Finalized unsigned number type (char) $40
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) $80
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 3
+Finalized unsigned number type (char) $c0
+Finalized unsigned number type (char) $80
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 4
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 5
+Finalized unsigned number type (char) 6
+Finalized unsigned number type (char) $50
+Finalized unsigned number type (char) 6
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $10
+Finalized unsigned number type (char) $40
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to byte in memoryRemap::$3 = memoryRemap::$2 & $f
-Inferred type updated to byte in memoryRemap::$4 = memoryRemap::$1 | memoryRemap::$3
-Inferred type updated to byte in memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0
-Inferred type updated to byte in memoryRemap::$8 = memoryRemap::$7 & $f
-Inferred type updated to byte in memoryRemap::$9 = memoryRemap::$6 | memoryRemap::$8
-Inferred type updated to byte in memoryRemapBlock::$1 = memoryRemapBlock::blockPage#2 / $20
-Inferred type updated to byte in memoryRemapBlock::$2 = 1 << memoryRemapBlock::block#0
-Inferred type updated to byte in memoryRemap256M::$9 = memoryRemap256M::$8 & $f
-Inferred type updated to byte in memoryRemap256M::$10 = memoryRemap256M::$6 | memoryRemap256M::$9
-Inferred type updated to byte in memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0
-Inferred type updated to byte in memoryRemap256M::$16 = memoryRemap256M::$15 & $f
-Inferred type updated to byte in memoryRemap256M::$17 = memoryRemap256M::$13 | memoryRemap256M::$16
-Inferred type updated to byte in main::$7 = $40 + main::i1#3
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::uMb = memoryRemap256M::$3 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::yVal = memoryRemap256M::$12 
-Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$17 
-Alias memoryRemapBlock::pageOffset#0 = memoryRemapBlock::$0 
-Alias memoryRemapBlock::block#0 = memoryRemapBlock::$1 
-Alias memoryRemapBlock::blockBits#0 = memoryRemapBlock::$2 
+Inferred type updated to char in memoryRemap::$3 = memoryRemap::$2 & $f
+Inferred type updated to char in memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0
+Inferred type updated to char in memoryRemap::$8 = memoryRemap::$7 & $f
+Inferred type updated to char in memoryRemap256M::$7 = memoryRemap256M::$6 & $f
+Inferred type updated to char in memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0
+Inferred type updated to char in memoryRemap256M::$12 = memoryRemap256M::$11 & $f
+Inferred type updated to char in main::$7 = $40 + main::i1#3
 Alias main::i#2 = main::i#3 
 Alias main::i1#2 = main::i1#3 
 Successful SSA optimization Pass2AliasElimination
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::uMb = memoryRemap256M::$3 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::yVal = memoryRemap256M::$12 
-Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$17 
-Simple Condition main::$5 [72] if(main::i#2<6) goto main::@2
-Simple Condition main::$6 [82] if(main::i1#2<$10) goto main::@5
+Simple Condition main::$5 [58] if(main::i#2<6) goto main::@2
+Simple Condition main::$6 [68] if(main::i1#2<$10) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Constant right-side identified [76] memoryRemap256M::lowerPageOffset#0 = (unumber)$ff800-$40
+Constant right-side identified [62] memoryRemap256M::lowerPageOffset#0 = (unumber)$ff800-$40
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant memoryRemapBlock::blockPage#0 = $40
 Constant memoryRemapBlock::memoryPage#0 = $100
@@ -475,24 +419,14 @@ Constant memoryRemap256M::remapBlocks#1 = 0
 Constant memoryRemap256M::lowerPageOffset#1 = 0
 Constant memoryRemap256M::upperPageOffset#1 = 0
 Successful SSA optimization Pass2ConstantIdentification
-Simplifying expression containing zero main::BLOCK_4000 in [56] main::BLOCK_4000[0] = '-'
+Simplifying expression containing zero main::BLOCK_4000 in [42] main::BLOCK_4000[0] = '-'
 Successful SSA optimization PassNSimplifyExpressionWithZero
 Removing unused procedure __start
 Removing unused procedure block __start
 Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::uMb = memoryRemap256M::$3 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::yVal = memoryRemap256M::$12 
-Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$17 
-Rewriting division to use shift [19] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 / $20
+Rewriting division to use shift [15] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 / $20
 Successful SSA optimization Pass2MultiplyToShiftRewriting
 Inlining constant with var siblings memoryRemap::remapBlocks#1
 Inlining constant with var siblings memoryRemap::lowerPageOffset#1
@@ -520,7 +454,7 @@ Constant inlined memoryRemap256M::upperPageOffset#0 = 0
 Constant inlined memoryRemap::lowerPageOffset#1 = $c0
 Constant inlined main::i#0 = 0
 Constant inlined main::i1#0 = 0
-Constant inlined memoryRemap256M::lowerPageOffset#0 = (dword)$ff800-$40
+Constant inlined memoryRemap256M::lowerPageOffset#0 = (unsigned long)$ff800-$40
 Constant inlined memoryRemap256M::lowerPageOffset#1 = 0
 Constant inlined memoryRemap256M::remapBlocks#1 = 0
 Constant inlined memoryRemap256M::remapBlocks#0 = MEMORYBLOCK_4000
@@ -533,114 +467,49 @@ Consolidated array index constant in *(main::BLOCK_8000+4)
 Consolidated array index constant in *(main::BLOCK_8000+1)
 Consolidated array index constant in *(main::BLOCK_4000+5)
 Successful SSA optimization Pass2ConstantAdditionElimination
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::uMb = memoryRemap256M::$3 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::yVal = memoryRemap256M::$12 
-Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$17 
 Identical Phi Values memoryRemapBlock::memoryPage#2 $100
 Identical Phi Values memoryRemap256M::upperPageOffset#2 0
 Successful SSA optimization Pass2IdenticalPhiElimination
-Constant right-side identified [30] memoryRemap256M::$2 = 0 >> 4
-Constant right-side identified [42] memoryRemap256M::$11 = < 0
-Constant right-side identified [46] memoryRemap256M::$14 = < 0
+Constant right-side identified [25] memoryRemap256M::$2 = 0 >> 4
+Constant right-side identified [32] memoryRemap256M::yVal = byte0  0
+Constant right-side identified [34] memoryRemap256M::$11 = byte1  0
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant memoryRemap256M::$2 = 0>>4
-Constant memoryRemap256M::$11 = <0
-Constant memoryRemap256M::$14 = <0
+Constant memoryRemap256M::$11 = byte1 0
 Successful SSA optimization Pass2ConstantIdentification
-Constant value identified (word)memoryRemap256M::$2 in [31] memoryRemap256M::$3 = > (word)memoryRemap256M::$2
+Constant value identified (unsigned int)memoryRemap256M::$2 in [26] memoryRemap256M::uMb = byte1  (unsigned int)memoryRemap256M::$2
 Successful SSA optimization Pass2ConstantValues
 Simplifying constant evaluating to zero 0>>4 in 
-Simplifying constant evaluating to zero <0 in 
-Simplifying constant evaluating to zero <0 in 
-Simplifying constant evaluating to zero (word)memoryRemap256M::$2 in [31] memoryRemap256M::$3 = > (word)memoryRemap256M::$2
+Simplifying constant evaluating to zero byte1 0 in 
+Simplifying constant evaluating to zero (unsigned int)memoryRemap256M::$2 in [26] memoryRemap256M::uMb = byte1  (unsigned int)memoryRemap256M::$2
+Simplifying constant evaluating to zero byte0 0 in [32] memoryRemap256M::yVal = byte0 0
 Successful SSA optimization PassNSimplifyConstantZero
 Eliminating unused constant memoryRemap256M::$2
 Successful SSA optimization PassNEliminateUnusedVars
 Constant inlined memoryRemap256M::$11 = 0
-Constant inlined memoryRemap256M::$14 = 0
 Successful SSA optimization Pass2ConstantInlining
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::uMb = memoryRemap256M::$3 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::yVal = memoryRemap256M::$12 
-Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$17 
-Constant right-side identified [30] memoryRemap256M::$3 = > 0
-Constant right-side identified [41] memoryRemap256M::$12 = < 0
-Constant right-side identified [44] memoryRemap256M::$15 = > 0
+Constant right-side identified [25] memoryRemap256M::uMb = byte1  0
+Constant right-side identified [33] memoryRemap256M::$12 = 0 & $f
 Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant memoryRemap256M::$3 = >0
-Constant memoryRemap256M::$12 = <0
-Constant memoryRemap256M::$15 = >0
-Successful SSA optimization Pass2ConstantIdentification
-Simplifying constant evaluating to zero >0 in 
-Simplifying constant evaluating to zero <0 in 
-Simplifying constant evaluating to zero >0 in 
-Successful SSA optimization PassNSimplifyConstantZero
-Constant inlined memoryRemap256M::$15 = 0
-Constant inlined memoryRemap256M::$12 = 0
-Constant inlined memoryRemap256M::$3 = 0
-Successful SSA optimization Pass2ConstantInlining
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$17 
-Constant right-side identified [42] memoryRemap256M::$16 = 0 & $f
-Successful SSA optimization Pass2ConstantRValueConsolidation
-Constant memoryRemap256M::$16 = 0&$f
+Constant memoryRemap256M::$12 = 0&$f
 Successful SSA optimization Pass2ConstantIdentification
 Simplifying constant evaluating to zero 0&$f in 
+Simplifying constant evaluating to zero byte1 0 in [25] memoryRemap256M::uMb = byte1 0
 Successful SSA optimization PassNSimplifyConstantZero
-Simplifying expression containing zero memoryRemap256M::$13 in [43] memoryRemap256M::$17 = memoryRemap256M::$13 | memoryRemap256M::$16
+Simplifying expression containing zero memoryRemap256M::$10 in [34] memoryRemap256M::zVal = memoryRemap256M::$10 | memoryRemap256M::$12
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant memoryRemap256M::$16
+Eliminating unused constant memoryRemap256M::$12
 Successful SSA optimization PassNEliminateUnusedVars
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::$17 = memoryRemap256M::$13 memoryRemap256M::zVal 
-Finalized unsigned number type (byte) 8
-Finalized unsigned number type (byte) 8
-Finalized unsigned number type (dword) $ff800
-Finalized unsigned number type (byte) $40
+Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$10 
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (unsigned long) $ff800
+Finalized unsigned number type (char) $40
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying constant integer cast $ff800-$40
 Successful SSA optimization PassNCastSimplification
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::$17 = memoryRemap256M::$13 memoryRemap256M::zVal 
-Alias candidate removed (volatile)memoryRemap::aVal = memoryRemap::$0 
-Alias candidate removed (volatile)memoryRemap::xVal = memoryRemap::$4 
-Alias candidate removed (volatile)memoryRemap::yVal = memoryRemap::$5 
-Alias candidate removed (volatile)memoryRemap::zVal = memoryRemap::$9 
-Alias candidate removed (volatile)memoryRemap256M::lMb = memoryRemap256M::$1 
-Alias candidate removed (volatile)memoryRemap256M::aVal = memoryRemap256M::$5 
-Alias candidate removed (volatile)memoryRemap256M::xVal = memoryRemap256M::$10 
-Alias candidate removed (volatile)memoryRemap256M::$17 = memoryRemap256M::$13 memoryRemap256M::zVal 
+Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$10 
+Alias candidate removed (volatile)memoryRemap256M::zVal = memoryRemap256M::$10 
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@10
@@ -670,17 +539,17 @@ FINAL CONTROL FLOW GRAPH
 void main()
 main: scope:[main]  from
   [0] phi()
-  [1] call memoryRemapBlock 
+  [1] call memoryRemapBlock
   to:main::@7
 main::@7: scope:[main]  from main
   [2] *main::BLOCK_4000 = '-'
   [3] *(main::BLOCK_4000+1) = '*'
-  [4] call memoryRemapBlock 
+  [4] call memoryRemapBlock
   to:main::@8
 main::@8: scope:[main]  from main::@7
   [5] *(main::BLOCK_8000+2) = '-'
   [6] *(main::BLOCK_8000+3) = '*'
-  [7] call memoryRemap 
+  [7] call memoryRemap
   to:main::@9
 main::@9: scope:[main]  from main::@8
   [8] *(main::BLOCK_8000+4) = *(main::BLOCK_4000+2)
@@ -692,7 +561,7 @@ main::@1: scope:[main]  from main::@2 main::@9
   to:main::@3
 main::@3: scope:[main]  from main::@1
   [12] phi()
-  [13] call memoryRemap256M 
+  [13] call memoryRemap256M
   to:main::@4
 main::@4: scope:[main]  from main::@3 main::@5
   [14] main::i1#2 = phi( main::@3/0, main::@5/main::i1#1 )
@@ -700,7 +569,7 @@ main::@4: scope:[main]  from main::@3 main::@5
   to:main::@6
 main::@6: scope:[main]  from main::@4
   [16] phi()
-  [17] call memoryRemap256M 
+  [17] call memoryRemap256M
   to:main::@return
 main::@return: scope:[main]  from main::@6
   [18] return 
@@ -715,7 +584,7 @@ main::@2: scope:[main]  from main::@1
   [23] main::i#1 = ++ main::i#2
   to:main::@1
 
-void memoryRemapBlock(byte memoryRemapBlock::blockPage , word memoryRemapBlock::memoryPage)
+void memoryRemapBlock(char blockPage , unsigned int memoryPage)
 memoryRemapBlock: scope:[memoryRemapBlock]  from main main::@7
   [24] memoryRemapBlock::blockPage#2 = phi( main/$40, main::@7/$80 )
   [25] memoryRemapBlock::pageOffset#0 = $100 - memoryRemapBlock::blockPage#2
@@ -724,131 +593,111 @@ memoryRemapBlock: scope:[memoryRemapBlock]  from main main::@7
   [28] memoryRemap::remapBlocks#0 = memoryRemapBlock::blockBits#0
   [29] memoryRemap::lowerPageOffset#0 = memoryRemapBlock::pageOffset#0
   [30] memoryRemap::upperPageOffset#0 = memoryRemapBlock::pageOffset#0
-  [31] call memoryRemap 
+  [31] call memoryRemap
   to:memoryRemapBlock::@return
 memoryRemapBlock::@return: scope:[memoryRemapBlock]  from memoryRemapBlock
   [32] return 
   to:@return
 
-void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
+void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
 memoryRemap: scope:[memoryRemap]  from main::@8 memoryRemapBlock
   [33] memoryRemap::upperPageOffset#2 = phi( main::@8/$80, memoryRemapBlock/memoryRemap::upperPageOffset#0 )
   [33] memoryRemap::remapBlocks#2 = phi( main::@8/MEMORYBLOCK_4000|MEMORYBLOCK_8000, memoryRemapBlock/memoryRemap::remapBlocks#0 )
   [33] memoryRemap::lowerPageOffset#2 = phi( main::@8/$c0, memoryRemapBlock/memoryRemap::lowerPageOffset#0 )
-  [34] memoryRemap::$0 = < memoryRemap::lowerPageOffset#2
-  [35] memoryRemap::aVal = memoryRemap::$0
-  [36] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4
-  [37] memoryRemap::$2 = > memoryRemap::lowerPageOffset#2
-  [38] memoryRemap::$3 = memoryRemap::$2 & $f
-  [39] memoryRemap::$4 = memoryRemap::$1 | memoryRemap::$3
-  [40] memoryRemap::xVal = memoryRemap::$4
-  [41] memoryRemap::$5 = < memoryRemap::upperPageOffset#2
-  [42] memoryRemap::yVal = memoryRemap::$5
-  [43] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0
-  [44] memoryRemap::$7 = > memoryRemap::upperPageOffset#2
-  [45] memoryRemap::$8 = memoryRemap::$7 & $f
-  [46] memoryRemap::$9 = memoryRemap::$6 | memoryRemap::$8
-  [47] memoryRemap::zVal = memoryRemap::$9
+  [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2
+  [35] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4
+  [36] memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2
+  [37] memoryRemap::$3 = memoryRemap::$2 & $f
+  [38] memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3
+  [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2
+  [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0
+  [41] memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2
+  [42] memoryRemap::$8 = memoryRemap::$7 & $f
+  [43] memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8
   asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
   to:memoryRemap::@return
 memoryRemap::@return: scope:[memoryRemap]  from memoryRemap
-  [49] return 
+  [45] return 
   to:@return
 
-void memoryRemap256M(byte memoryRemap256M::remapBlocks , dword memoryRemap256M::lowerPageOffset , dword memoryRemap256M::upperPageOffset)
+void memoryRemap256M(char remapBlocks , unsigned long lowerPageOffset , unsigned long upperPageOffset)
 memoryRemap256M: scope:[memoryRemap256M]  from main::@3 main::@6
-  [50] memoryRemap256M::remapBlocks#2 = phi( main::@3/MEMORYBLOCK_4000, main::@6/0 )
-  [50] memoryRemap256M::lowerPageOffset#2 = phi( main::@3/$ff800-$40, main::@6/0 )
-  [51] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4
-  [52] memoryRemap256M::$1 = > (word)memoryRemap256M::$0
-  [53] memoryRemap256M::lMb = memoryRemap256M::$1
-  [54] memoryRemap256M::uMb = 0
-  [55] memoryRemap256M::$4 = < memoryRemap256M::lowerPageOffset#2
-  [56] memoryRemap256M::$5 = < memoryRemap256M::$4
-  [57] memoryRemap256M::aVal = memoryRemap256M::$5
-  [58] memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4
-  [59] memoryRemap256M::$7 = < memoryRemap256M::lowerPageOffset#2
-  [60] memoryRemap256M::$8 = > memoryRemap256M::$7
-  [61] memoryRemap256M::$9 = memoryRemap256M::$8 & $f
-  [62] memoryRemap256M::$10 = memoryRemap256M::$6 | memoryRemap256M::$9
-  [63] memoryRemap256M::xVal = memoryRemap256M::$10
-  [64] memoryRemap256M::yVal = 0
-  [65] memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0
-  [66] memoryRemap256M::$17 = memoryRemap256M::$13
-  [67] memoryRemap256M::zVal = memoryRemap256M::$17
-  asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+  [46] memoryRemap256M::remapBlocks#2 = phi( main::@3/MEMORYBLOCK_4000, main::@6/0 )
+  [46] memoryRemap256M::lowerPageOffset#2 = phi( main::@3/$ff800-$40, main::@6/0 )
+  [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4
+  [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0
+  [49] memoryRemap256M::uMb = 0
+  [50] memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2
+  [51] memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4
+  [52] memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2
+  [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f
+  [54] memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7
+  [55] memoryRemap256M::yVal = 0
+  [56] memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0
+  [57] memoryRemap256M::zVal = memoryRemap256M::$10
+  asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
   to:memoryRemap256M::@return
 memoryRemap256M::@return: scope:[memoryRemap256M]  from memoryRemap256M
-  [69] return 
+  [59] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte~ main::$7 22.0
-byte main::i
-byte main::i#1 22.0
-byte main::i#2 18.333333333333332
-byte main::i1
-byte main::i1#1 22.0
-byte main::i1#2 13.75
-void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
-byte~ memoryRemap::$0 202.0
-byte~ memoryRemap::$1 67.33333333333333
-byte~ memoryRemap::$2 202.0
-byte~ memoryRemap::$3 202.0
-byte~ memoryRemap::$4 202.0
-byte~ memoryRemap::$5 202.0
-byte~ memoryRemap::$6 67.33333333333333
-byte~ memoryRemap::$7 202.0
-byte~ memoryRemap::$8 202.0
-byte~ memoryRemap::$9 202.0
-volatile byte memoryRemap::aVal loadstore 7.769230769230769
-word memoryRemap::lowerPageOffset
-word memoryRemap::lowerPageOffset#0 11.0
-word memoryRemap::lowerPageOffset#2 53.25
-byte memoryRemap::remapBlocks
-byte memoryRemap::remapBlocks#0 7.333333333333333
-byte memoryRemap::remapBlocks#2 21.299999999999997
-word memoryRemap::upperPageOffset
-word memoryRemap::upperPageOffset#0 22.0
-word memoryRemap::upperPageOffset#2 19.363636363636363
-volatile byte memoryRemap::xVal loadstore 12.625
-volatile byte memoryRemap::yVal loadstore 16.833333333333332
-volatile byte memoryRemap::zVal loadstore 101.0
-void memoryRemap256M(byte memoryRemap256M::remapBlocks , dword memoryRemap256M::lowerPageOffset , dword memoryRemap256M::upperPageOffset)
-dword~ memoryRemap256M::$0 11.0
-byte~ memoryRemap256M::$1 22.0
-byte~ memoryRemap256M::$10 22.0
-byte~ memoryRemap256M::$13 22.0
-byte~ memoryRemap256M::$17 22.0
-word~ memoryRemap256M::$4 22.0
-byte~ memoryRemap256M::$5 22.0
-byte~ memoryRemap256M::$6 5.5
-word~ memoryRemap256M::$7 22.0
-byte~ memoryRemap256M::$8 22.0
-byte~ memoryRemap256M::$9 22.0
-volatile byte memoryRemap256M::aVal loadstore 1.0
-volatile byte memoryRemap256M::lMb loadstore 0.7333333333333333
-dword memoryRemap256M::lowerPageOffset
-dword memoryRemap256M::lowerPageOffset#2 3.666666666666667
-byte memoryRemap256M::remapBlocks
-byte memoryRemap256M::remapBlocks#2 1.4666666666666666
-volatile byte memoryRemap256M::uMb loadstore 0.7857142857142857
-dword memoryRemap256M::upperPageOffset
-volatile byte memoryRemap256M::xVal loadstore 2.2
-volatile byte memoryRemap256M::yVal loadstore 2.75
-volatile byte memoryRemap256M::zVal loadstore 11.0
-void memoryRemapBlock(byte memoryRemapBlock::blockPage , word memoryRemapBlock::memoryPage)
-byte memoryRemapBlock::block
-byte memoryRemapBlock::block#0 22.0
-byte memoryRemapBlock::blockBits
-byte memoryRemapBlock::blockBits#0 22.0
-byte memoryRemapBlock::blockPage
-byte memoryRemapBlock::blockPage#2 11.0
-word memoryRemapBlock::memoryPage
-word memoryRemapBlock::pageOffset
-word memoryRemapBlock::pageOffset#0 6.6000000000000005
+char main::$7 // 22.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 18.333333333333332
+char main::i1
+char main::i1#1 // 22.0
+char main::i1#2 // 13.75
+void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
+char memoryRemap::$1 // 67.33333333333333
+char memoryRemap::$2 // 202.0
+char memoryRemap::$3 // 202.0
+char memoryRemap::$6 // 67.33333333333333
+char memoryRemap::$7 // 202.0
+char memoryRemap::$8 // 202.0
+__loadstore volatile char memoryRemap::aVal // 10.1
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#0 // 11.0
+unsigned int memoryRemap::lowerPageOffset#2 // 71.0
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#0 // 7.333333333333333
+char memoryRemap::remapBlocks#2 // 30.42857142857143
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#0 // 22.0
+unsigned int memoryRemap::upperPageOffset#2 // 26.625
+__loadstore volatile char memoryRemap::xVal // 16.833333333333332
+__loadstore volatile char memoryRemap::yVal // 20.2
+__loadstore volatile char memoryRemap::zVal // 101.0
+void memoryRemap256M(char remapBlocks , unsigned long lowerPageOffset , unsigned long upperPageOffset)
+unsigned long memoryRemap256M::$0 // 11.0
+char memoryRemap256M::$10 // 22.0
+char memoryRemap256M::$5 // 7.333333333333333
+char memoryRemap256M::$6 // 22.0
+char memoryRemap256M::$7 // 22.0
+__loadstore volatile char memoryRemap256M::aVal // 1.375
+__loadstore volatile char memoryRemap256M::lMb // 1.1
+unsigned long memoryRemap256M::lowerPageOffset
+unsigned long memoryRemap256M::lowerPageOffset#2 // 5.5
+char memoryRemap256M::remapBlocks
+char memoryRemap256M::remapBlocks#2 // 2.2
+__loadstore volatile char memoryRemap256M::uMb // 1.2222222222222223
+unsigned long memoryRemap256M::upperPageOffset
+__loadstore volatile char memoryRemap256M::xVal // 2.75
+__loadstore volatile char memoryRemap256M::yVal // 3.6666666666666665
+__loadstore volatile char memoryRemap256M::zVal // 11.0
+void memoryRemapBlock(char blockPage , unsigned int memoryPage)
+char memoryRemapBlock::block
+char memoryRemapBlock::block#0 // 22.0
+char memoryRemapBlock::blockBits
+char memoryRemapBlock::blockBits#0 // 22.0
+char memoryRemapBlock::blockPage
+char memoryRemapBlock::blockPage#2 // 11.0
+unsigned int memoryRemapBlock::memoryPage
+unsigned int memoryRemapBlock::pageOffset
+unsigned int memoryRemapBlock::pageOffset#0 // 6.6000000000000005
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -863,36 +712,26 @@ Added variable main::$7 to live range equivalence class [ main::$7 ]
 Added variable memoryRemapBlock::pageOffset#0 to live range equivalence class [ memoryRemapBlock::pageOffset#0 ]
 Added variable memoryRemapBlock::block#0 to live range equivalence class [ memoryRemapBlock::block#0 ]
 Added variable memoryRemapBlock::blockBits#0 to live range equivalence class [ memoryRemapBlock::blockBits#0 ]
-Added variable memoryRemap::$0 to live range equivalence class [ memoryRemap::$0 ]
 Added variable memoryRemap::aVal to live range equivalence class [ memoryRemap::aVal ]
 Added variable memoryRemap::$1 to live range equivalence class [ memoryRemap::$1 ]
 Added variable memoryRemap::$2 to live range equivalence class [ memoryRemap::$2 ]
 Added variable memoryRemap::$3 to live range equivalence class [ memoryRemap::$3 ]
-Added variable memoryRemap::$4 to live range equivalence class [ memoryRemap::$4 ]
 Added variable memoryRemap::xVal to live range equivalence class [ memoryRemap::xVal ]
-Added variable memoryRemap::$5 to live range equivalence class [ memoryRemap::$5 ]
 Added variable memoryRemap::yVal to live range equivalence class [ memoryRemap::yVal ]
 Added variable memoryRemap::$6 to live range equivalence class [ memoryRemap::$6 ]
 Added variable memoryRemap::$7 to live range equivalence class [ memoryRemap::$7 ]
 Added variable memoryRemap::$8 to live range equivalence class [ memoryRemap::$8 ]
-Added variable memoryRemap::$9 to live range equivalence class [ memoryRemap::$9 ]
 Added variable memoryRemap::zVal to live range equivalence class [ memoryRemap::zVal ]
 Added variable memoryRemap256M::$0 to live range equivalence class [ memoryRemap256M::$0 ]
-Added variable memoryRemap256M::$1 to live range equivalence class [ memoryRemap256M::$1 ]
 Added variable memoryRemap256M::lMb to live range equivalence class [ memoryRemap256M::lMb ]
 Added variable memoryRemap256M::uMb to live range equivalence class [ memoryRemap256M::uMb ]
-Added variable memoryRemap256M::$4 to live range equivalence class [ memoryRemap256M::$4 ]
-Added variable memoryRemap256M::$5 to live range equivalence class [ memoryRemap256M::$5 ]
 Added variable memoryRemap256M::aVal to live range equivalence class [ memoryRemap256M::aVal ]
+Added variable memoryRemap256M::$5 to live range equivalence class [ memoryRemap256M::$5 ]
 Added variable memoryRemap256M::$6 to live range equivalence class [ memoryRemap256M::$6 ]
 Added variable memoryRemap256M::$7 to live range equivalence class [ memoryRemap256M::$7 ]
-Added variable memoryRemap256M::$8 to live range equivalence class [ memoryRemap256M::$8 ]
-Added variable memoryRemap256M::$9 to live range equivalence class [ memoryRemap256M::$9 ]
-Added variable memoryRemap256M::$10 to live range equivalence class [ memoryRemap256M::$10 ]
 Added variable memoryRemap256M::xVal to live range equivalence class [ memoryRemap256M::xVal ]
 Added variable memoryRemap256M::yVal to live range equivalence class [ memoryRemap256M::yVal ]
-Added variable memoryRemap256M::$13 to live range equivalence class [ memoryRemap256M::$13 ]
-Added variable memoryRemap256M::$17 to live range equivalence class [ memoryRemap256M::$17 ]
+Added variable memoryRemap256M::$10 to live range equivalence class [ memoryRemap256M::$10 ]
 Added variable memoryRemap256M::zVal to live range equivalence class [ memoryRemap256M::zVal ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
@@ -907,120 +746,103 @@ Complete equivalence classes
 [ memoryRemapBlock::pageOffset#0 ]
 [ memoryRemapBlock::block#0 ]
 [ memoryRemapBlock::blockBits#0 ]
-[ memoryRemap::$0 ]
 [ memoryRemap::aVal ]
 [ memoryRemap::$1 ]
 [ memoryRemap::$2 ]
 [ memoryRemap::$3 ]
-[ memoryRemap::$4 ]
 [ memoryRemap::xVal ]
-[ memoryRemap::$5 ]
 [ memoryRemap::yVal ]
 [ memoryRemap::$6 ]
 [ memoryRemap::$7 ]
 [ memoryRemap::$8 ]
-[ memoryRemap::$9 ]
 [ memoryRemap::zVal ]
 [ memoryRemap256M::$0 ]
-[ memoryRemap256M::$1 ]
 [ memoryRemap256M::lMb ]
 [ memoryRemap256M::uMb ]
-[ memoryRemap256M::$4 ]
-[ memoryRemap256M::$5 ]
 [ memoryRemap256M::aVal ]
+[ memoryRemap256M::$5 ]
 [ memoryRemap256M::$6 ]
 [ memoryRemap256M::$7 ]
-[ memoryRemap256M::$8 ]
-[ memoryRemap256M::$9 ]
-[ memoryRemap256M::$10 ]
 [ memoryRemap256M::xVal ]
 [ memoryRemap256M::yVal ]
-[ memoryRemap256M::$13 ]
-[ memoryRemap256M::$17 ]
+[ memoryRemap256M::$10 ]
 [ memoryRemap256M::zVal ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::i1#2 main::i1#1 ]
-Allocated zp[1]:4 [ memoryRemapBlock::blockPage#2 ]
-Allocated zp[2]:5 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ]
-Allocated zp[1]:7 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
-Allocated zp[2]:8 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ]
-Allocated zp[4]:10 [ memoryRemap256M::lowerPageOffset#2 ]
-Allocated zp[1]:14 [ memoryRemap256M::remapBlocks#2 ]
-Allocated zp[1]:15 [ main::$7 ]
-Allocated zp[2]:16 [ memoryRemapBlock::pageOffset#0 ]
-Allocated zp[1]:18 [ memoryRemapBlock::block#0 ]
-Allocated zp[1]:19 [ memoryRemapBlock::blockBits#0 ]
-Allocated zp[1]:20 [ memoryRemap::$0 ]
-Allocated zp[1]:21 [ memoryRemap::aVal ]
-Allocated zp[1]:22 [ memoryRemap::$1 ]
-Allocated zp[1]:23 [ memoryRemap::$2 ]
-Allocated zp[1]:24 [ memoryRemap::$3 ]
-Allocated zp[1]:25 [ memoryRemap::$4 ]
-Allocated zp[1]:26 [ memoryRemap::xVal ]
-Allocated zp[1]:27 [ memoryRemap::$5 ]
-Allocated zp[1]:28 [ memoryRemap::yVal ]
-Allocated zp[1]:29 [ memoryRemap::$6 ]
-Allocated zp[1]:30 [ memoryRemap::$7 ]
-Allocated zp[1]:31 [ memoryRemap::$8 ]
-Allocated zp[1]:32 [ memoryRemap::$9 ]
-Allocated zp[1]:33 [ memoryRemap::zVal ]
-Allocated zp[4]:34 [ memoryRemap256M::$0 ]
-Allocated zp[1]:38 [ memoryRemap256M::$1 ]
-Allocated zp[1]:39 [ memoryRemap256M::lMb ]
-Allocated zp[1]:40 [ memoryRemap256M::uMb ]
-Allocated zp[2]:41 [ memoryRemap256M::$4 ]
-Allocated zp[1]:43 [ memoryRemap256M::$5 ]
-Allocated zp[1]:44 [ memoryRemap256M::aVal ]
-Allocated zp[1]:45 [ memoryRemap256M::$6 ]
-Allocated zp[2]:46 [ memoryRemap256M::$7 ]
-Allocated zp[1]:48 [ memoryRemap256M::$8 ]
-Allocated zp[1]:49 [ memoryRemap256M::$9 ]
-Allocated zp[1]:50 [ memoryRemap256M::$10 ]
-Allocated zp[1]:51 [ memoryRemap256M::xVal ]
-Allocated zp[1]:52 [ memoryRemap256M::yVal ]
-Allocated zp[1]:53 [ memoryRemap256M::$13 ]
-Allocated zp[1]:54 [ memoryRemap256M::$17 ]
-Allocated zp[1]:55 [ memoryRemap256M::zVal ]
+Allocated zp[1]:2 [ memoryRemap::$2 ]
+Allocated zp[1]:3 [ memoryRemap::$3 ]
+Allocated zp[1]:4 [ memoryRemap::$7 ]
+Allocated zp[1]:5 [ memoryRemap::$8 ]
+Allocated zp[1]:6 [ memoryRemap::zVal ]
+Allocated zp[2]:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ]
+Allocated zp[1]:9 [ memoryRemap::$1 ]
+Allocated zp[1]:10 [ memoryRemap::$6 ]
+Allocated zp[2]:11 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ]
+Allocated zp[1]:13 [ main::i#2 main::i#1 ]
+Allocated zp[1]:14 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
+Allocated zp[1]:15 [ main::i1#2 main::i1#1 ]
+Allocated zp[1]:16 [ main::$7 ]
+Allocated zp[1]:17 [ memoryRemapBlock::block#0 ]
+Allocated zp[1]:18 [ memoryRemapBlock::blockBits#0 ]
+Allocated zp[1]:19 [ memoryRemap256M::$6 ]
+Allocated zp[1]:20 [ memoryRemap256M::$7 ]
+Allocated zp[1]:21 [ memoryRemap256M::$10 ]
+Allocated zp[1]:22 [ memoryRemap::yVal ]
+Allocated zp[1]:23 [ memoryRemap::xVal ]
+Allocated zp[1]:24 [ memoryRemapBlock::blockPage#2 ]
+Allocated zp[4]:25 [ memoryRemap256M::$0 ]
+Allocated zp[1]:29 [ memoryRemap256M::zVal ]
+Allocated zp[1]:30 [ memoryRemap::aVal ]
+Allocated zp[1]:31 [ memoryRemap256M::$5 ]
+Allocated zp[2]:32 [ memoryRemapBlock::pageOffset#0 ]
+Allocated zp[4]:34 [ memoryRemap256M::lowerPageOffset#2 ]
+Allocated zp[1]:38 [ memoryRemap256M::yVal ]
+Allocated zp[1]:39 [ memoryRemap256M::xVal ]
+Allocated zp[1]:40 [ memoryRemap256M::remapBlocks#2 ]
+Allocated zp[1]:41 [ memoryRemap256M::aVal ]
+Allocated zp[1]:42 [ memoryRemap256M::uMb ]
+Allocated zp[1]:43 [ memoryRemap256M::lMb ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [2] *main::BLOCK_4000 = '-' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] *(main::BLOCK_4000+1) = '*' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [5] *(main::BLOCK_8000+2) = '-' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *(main::BLOCK_8000+3) = '*' [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [2] *main::BLOCK_4000 = '-' [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [3] *(main::BLOCK_4000+1) = '*' [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [5] *(main::BLOCK_8000+2) = '-' [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [6] *(main::BLOCK_8000+3) = '*' [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [8] *(main::BLOCK_8000+4) = *(main::BLOCK_4000+2) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *(main::BLOCK_4000+5) = *(main::BLOCK_8000+1) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [19] main::$7 = $40 + main::i1#2 [ main::i1#2 main::$7 ] (  [ main::i1#2 main::$7 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i1#2 main::i1#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:15 [ main::i1#2 main::i1#1 ]
 Statement [22] (DEFAULT_SCREEN+$50-6)[main::i#2] = main::BLOCK_4000[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:13 [ main::i#2 main::i#1 ]
 Statement [25] memoryRemapBlock::pageOffset#0 = $100 - memoryRemapBlock::blockPage#2 [ memoryRemapBlock::blockPage#2 memoryRemapBlock::pageOffset#0 ] ( memoryRemapBlock:1 [ memoryRemapBlock::blockPage#2 memoryRemapBlock::pageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemapBlock::blockPage#2 memoryRemapBlock::pageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ memoryRemapBlock::blockPage#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:24 [ memoryRemapBlock::blockPage#2 ]
 Statement [26] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 >> 5 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::block#0 ] ( memoryRemapBlock:1 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::block#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::block#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
 Statement [27] memoryRemapBlock::blockBits#0 = 1 << memoryRemapBlock::block#0 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::blockBits#0 ] ( memoryRemapBlock:1 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::blockBits#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::blockBits#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
 Statement [29] memoryRemap::lowerPageOffset#0 = memoryRemapBlock::pageOffset#0 [ memoryRemapBlock::pageOffset#0 memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 ] ( memoryRemapBlock:1 [ memoryRemapBlock::pageOffset#0 memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemapBlock::pageOffset#0 memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:14 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
 Statement [30] memoryRemap::upperPageOffset#0 = memoryRemapBlock::pageOffset#0 [ memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 memoryRemap::upperPageOffset#0 ] ( memoryRemapBlock:1 [ memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 memoryRemap::upperPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 memoryRemap::upperPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [36] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] ( memoryRemap:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [38] memoryRemap::$3 = memoryRemap::$2 & $f [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] ( memoryRemap:7 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ memoryRemap::$1 ]
-Statement [43] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] ( memoryRemap:7 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [45] memoryRemap::$8 = memoryRemap::$7 & $f [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] ( memoryRemap:7 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:29 [ memoryRemap::$6 ]
+Statement [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] ( memoryRemap:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [35] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] ( memoryRemap:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [37] memoryRemap::$3 = memoryRemap::$2 & $f [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] ( memoryRemap:7 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:9 [ memoryRemap::$1 ]
+Statement [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] ( memoryRemap:7 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] ( memoryRemap:7 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [42] memoryRemap::$8 = memoryRemap::$7 & $f [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] ( memoryRemap:7 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:10 [ memoryRemap::$6 ]
 Statement asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
-Statement [51] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:14 [ memoryRemap256M::remapBlocks#2 ]
-Statement [54] memoryRemap256M::uMb = 0 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  ) always clobbers reg byte a 
-Statement [55] memoryRemap256M::$4 = < memoryRemap256M::lowerPageOffset#2 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::$4 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::$4 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::$4 ] { }  ) always clobbers reg byte a 
-Statement [58] memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 ] { }  ) always clobbers reg byte a 
-Statement [59] memoryRemap256M::$7 = < memoryRemap256M::lowerPageOffset#2 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$7 ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$7 ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$7 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:45 [ memoryRemap256M::$6 ]
-Statement [61] memoryRemap256M::$9 = memoryRemap256M::$8 & $f [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$9 ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$9 ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$9 ] { }  ) always clobbers reg byte a 
-Statement [64] memoryRemap256M::yVal = 0 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  ) always clobbers reg byte a 
-Statement [65] memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$13 ] ( memoryRemap256M:13 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$13 ] { }  memoryRemap256M:17 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$13 ] { }  ) always clobbers reg byte a 
-Statement asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
-Statement [2] *main::BLOCK_4000 = '-' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [3] *(main::BLOCK_4000+1) = '*' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [5] *(main::BLOCK_8000+2) = '-' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *(main::BLOCK_8000+3) = '*' [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:40 [ memoryRemap256M::remapBlocks#2 ]
+Statement [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb ] { }  ) always clobbers reg byte a 
+Statement [49] memoryRemap256M::uMb = 0 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  ) always clobbers reg byte z 
+Removing always clobbered register reg byte z as potential for zp[1]:40 [ memoryRemap256M::remapBlocks#2 ]
+Statement [50] memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal ] { }  ) always clobbers reg byte a 
+Statement [51] memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 ] { }  ) always clobbers reg byte a 
+Statement [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 memoryRemap256M::$7 ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 memoryRemap256M::$7 ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 memoryRemap256M::$7 ] { }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:31 [ memoryRemap256M::$5 ]
+Statement [55] memoryRemap256M::yVal = 0 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  ) always clobbers reg byte z 
+Statement [56] memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$10 ] ( memoryRemap256M:13 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$10 ] { }  memoryRemap256M:17 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$10 ] { }  ) always clobbers reg byte a 
+Statement asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
+Statement [2] *main::BLOCK_4000 = '-' [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [3] *(main::BLOCK_4000+1) = '*' [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [5] *(main::BLOCK_8000+2) = '-' [ ] (  [ ] { }  ) always clobbers reg byte z 
+Statement [6] *(main::BLOCK_8000+3) = '*' [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [8] *(main::BLOCK_8000+4) = *(main::BLOCK_4000+2) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *(main::BLOCK_4000+5) = *(main::BLOCK_8000+1) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [19] main::$7 = $40 + main::i1#2 [ main::i1#2 main::$7 ] (  [ main::i1#2 main::$7 ] { }  ) always clobbers reg byte a 
@@ -1030,69 +852,61 @@ Statement [26] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 >> 5 [ 
 Statement [27] memoryRemapBlock::blockBits#0 = 1 << memoryRemapBlock::block#0 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::blockBits#0 ] ( memoryRemapBlock:1 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::blockBits#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemapBlock::pageOffset#0 memoryRemapBlock::blockBits#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
 Statement [29] memoryRemap::lowerPageOffset#0 = memoryRemapBlock::pageOffset#0 [ memoryRemapBlock::pageOffset#0 memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 ] ( memoryRemapBlock:1 [ memoryRemapBlock::pageOffset#0 memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemapBlock::pageOffset#0 memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
 Statement [30] memoryRemap::upperPageOffset#0 = memoryRemapBlock::pageOffset#0 [ memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 memoryRemap::upperPageOffset#0 ] ( memoryRemapBlock:1 [ memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 memoryRemap::upperPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4 [ memoryRemap::remapBlocks#0 memoryRemap::lowerPageOffset#0 memoryRemap::upperPageOffset#0 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [36] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] ( memoryRemap:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [38] memoryRemap::$3 = memoryRemap::$2 & $f [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] ( memoryRemap:7 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [43] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] ( memoryRemap:7 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
-Statement [45] memoryRemap::$8 = memoryRemap::$7 & $f [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] ( memoryRemap:7 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] ( memoryRemap:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [35] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] ( memoryRemap:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::lowerPageOffset#2 memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [37] memoryRemap::$3 = memoryRemap::$2 & $f [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] ( memoryRemap:7 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] ( memoryRemap:7 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::remapBlocks#2 memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] ( memoryRemap:7 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::upperPageOffset#2 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
+Statement [42] memoryRemap::$8 = memoryRemap::$7 & $f [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] ( memoryRemap:7 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemapBlock:1::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  memoryRemapBlock:4::memoryRemap:31 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { { memoryRemap::remapBlocks#0 = memoryRemap::remapBlocks#2 memoryRemapBlock::blockBits#0 } { memoryRemap::upperPageOffset#0 = memoryRemap::upperPageOffset#2 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 } }  ) always clobbers reg byte a 
 Statement asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
-Statement [51] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  ) always clobbers reg byte a 
-Statement [54] memoryRemap256M::uMb = 0 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  ) always clobbers reg byte a 
-Statement [55] memoryRemap256M::$4 = < memoryRemap256M::lowerPageOffset#2 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::$4 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::$4 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::$4 ] { }  ) always clobbers reg byte a 
-Statement [58] memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 ] { }  ) always clobbers reg byte a 
-Statement [59] memoryRemap256M::$7 = < memoryRemap256M::lowerPageOffset#2 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$7 ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$7 ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$7 ] { }  ) always clobbers reg byte a 
-Statement [61] memoryRemap256M::$9 = memoryRemap256M::$8 & $f [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$9 ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$9 ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$6 memoryRemap256M::$9 ] { }  ) always clobbers reg byte a 
-Statement [64] memoryRemap256M::yVal = 0 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  ) always clobbers reg byte a 
-Statement [65] memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$13 ] ( memoryRemap256M:13 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$13 ] { }  memoryRemap256M:17 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$13 ] { }  ) always clobbers reg byte a 
-Statement asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:3 [ main::i1#2 main::i1#1 ] : zp[1]:3 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:4 [ memoryRemapBlock::blockPage#2 ] : zp[1]:4 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:5 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] : zp[2]:5 , 
-Potential registers zp[1]:7 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] : zp[1]:7 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:8 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] : zp[2]:8 , 
-Potential registers zp[4]:10 [ memoryRemap256M::lowerPageOffset#2 ] : zp[4]:10 , 
-Potential registers zp[1]:14 [ memoryRemap256M::remapBlocks#2 ] : zp[1]:14 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:15 [ main::$7 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:16 [ memoryRemapBlock::pageOffset#0 ] : zp[2]:16 , 
-Potential registers zp[1]:18 [ memoryRemapBlock::block#0 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:19 [ memoryRemapBlock::blockBits#0 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:20 [ memoryRemap::$0 ] : zp[1]:20 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:21 [ memoryRemap::aVal ] : zp[1]:21 , 
-Potential registers zp[1]:22 [ memoryRemap::$1 ] : zp[1]:22 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:23 [ memoryRemap::$2 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:24 [ memoryRemap::$3 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:25 [ memoryRemap::$4 ] : zp[1]:25 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:26 [ memoryRemap::xVal ] : zp[1]:26 , 
-Potential registers zp[1]:27 [ memoryRemap::$5 ] : zp[1]:27 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:28 [ memoryRemap::yVal ] : zp[1]:28 , 
-Potential registers zp[1]:29 [ memoryRemap::$6 ] : zp[1]:29 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:30 [ memoryRemap::$7 ] : zp[1]:30 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:31 [ memoryRemap::$8 ] : zp[1]:31 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:32 [ memoryRemap::$9 ] : zp[1]:32 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:33 [ memoryRemap::zVal ] : zp[1]:33 , 
-Potential registers zp[4]:34 [ memoryRemap256M::$0 ] : zp[4]:34 , 
-Potential registers zp[1]:38 [ memoryRemap256M::$1 ] : zp[1]:38 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:39 [ memoryRemap256M::lMb ] : zp[1]:39 , 
-Potential registers zp[1]:40 [ memoryRemap256M::uMb ] : zp[1]:40 , 
-Potential registers zp[2]:41 [ memoryRemap256M::$4 ] : zp[2]:41 , 
-Potential registers zp[1]:43 [ memoryRemap256M::$5 ] : zp[1]:43 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:44 [ memoryRemap256M::aVal ] : zp[1]:44 , 
-Potential registers zp[1]:45 [ memoryRemap256M::$6 ] : zp[1]:45 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:46 [ memoryRemap256M::$7 ] : zp[2]:46 , 
-Potential registers zp[1]:48 [ memoryRemap256M::$8 ] : zp[1]:48 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:49 [ memoryRemap256M::$9 ] : zp[1]:49 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:50 [ memoryRemap256M::$10 ] : zp[1]:50 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:51 [ memoryRemap256M::xVal ] : zp[1]:51 , 
-Potential registers zp[1]:52 [ memoryRemap256M::yVal ] : zp[1]:52 , 
-Potential registers zp[1]:53 [ memoryRemap256M::$13 ] : zp[1]:53 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:54 [ memoryRemap256M::$17 ] : zp[1]:54 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:55 [ memoryRemap256M::zVal ] : zp[1]:55 , 
+Statement [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::$0 ] { }  ) always clobbers reg byte a 
+Statement [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb ] { }  ) always clobbers reg byte a 
+Statement [49] memoryRemap256M::uMb = 0 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb ] { }  ) always clobbers reg byte z 
+Statement [50] memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal ] { }  ) always clobbers reg byte a 
+Statement [51] memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 ] ( memoryRemap256M:13 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 ] { }  memoryRemap256M:17 [ memoryRemap256M::lowerPageOffset#2 memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 ] { }  ) always clobbers reg byte a 
+Statement [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 memoryRemap256M::$7 ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 memoryRemap256M::$7 ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::$5 memoryRemap256M::$7 ] { }  ) always clobbers reg byte a 
+Statement [55] memoryRemap256M::yVal = 0 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] ( memoryRemap256M:13 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  memoryRemap256M:17 [ memoryRemap256M::remapBlocks#2 memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal ] { }  ) always clobbers reg byte z 
+Statement [56] memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$10 ] ( memoryRemap256M:13 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$10 ] { }  memoryRemap256M:17 [ memoryRemap256M::lMb memoryRemap256M::uMb memoryRemap256M::aVal memoryRemap256M::xVal memoryRemap256M::yVal memoryRemap256M::$10 ] { }  ) always clobbers reg byte a 
+Statement asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
+Potential registers zp[1]:13 [ main::i#2 main::i#1 ] : zp[1]:13 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:15 [ main::i1#2 main::i1#1 ] : zp[1]:15 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:24 [ memoryRemapBlock::blockPage#2 ] : zp[1]:24 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] : zp[2]:7 , 
+Potential registers zp[1]:14 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] : zp[1]:14 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:11 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] : zp[2]:11 , 
+Potential registers zp[4]:34 [ memoryRemap256M::lowerPageOffset#2 ] : zp[4]:34 , 
+Potential registers zp[1]:40 [ memoryRemap256M::remapBlocks#2 ] : zp[1]:40 , reg byte x , reg byte y , 
+Potential registers zp[1]:16 [ main::$7 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:32 [ memoryRemapBlock::pageOffset#0 ] : zp[2]:32 , 
+Potential registers zp[1]:17 [ memoryRemapBlock::block#0 ] : zp[1]:17 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:18 [ memoryRemapBlock::blockBits#0 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:30 [ memoryRemap::aVal ] : zp[1]:30 , 
+Potential registers zp[1]:9 [ memoryRemap::$1 ] : zp[1]:9 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:2 [ memoryRemap::$2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:3 [ memoryRemap::$3 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:23 [ memoryRemap::xVal ] : zp[1]:23 , 
+Potential registers zp[1]:22 [ memoryRemap::yVal ] : zp[1]:22 , 
+Potential registers zp[1]:10 [ memoryRemap::$6 ] : zp[1]:10 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:4 [ memoryRemap::$7 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:5 [ memoryRemap::$8 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:6 [ memoryRemap::zVal ] : zp[1]:6 , 
+Potential registers zp[4]:25 [ memoryRemap256M::$0 ] : zp[4]:25 , 
+Potential registers zp[1]:43 [ memoryRemap256M::lMb ] : zp[1]:43 , 
+Potential registers zp[1]:42 [ memoryRemap256M::uMb ] : zp[1]:42 , 
+Potential registers zp[1]:41 [ memoryRemap256M::aVal ] : zp[1]:41 , 
+Potential registers zp[1]:31 [ memoryRemap256M::$5 ] : zp[1]:31 , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:19 [ memoryRemap256M::$6 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:20 [ memoryRemap256M::$7 ] : zp[1]:20 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:39 [ memoryRemap256M::xVal ] : zp[1]:39 , 
+Potential registers zp[1]:38 [ memoryRemap256M::yVal ] : zp[1]:38 , 
+Potential registers zp[1]:21 [ memoryRemap256M::$10 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:29 [ memoryRemap256M::zVal ] : zp[1]:29 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memoryRemap] 202: zp[1]:20 [ memoryRemap::$0 ] 202: zp[1]:23 [ memoryRemap::$2 ] 202: zp[1]:24 [ memoryRemap::$3 ] 202: zp[1]:25 [ memoryRemap::$4 ] 202: zp[1]:27 [ memoryRemap::$5 ] 202: zp[1]:30 [ memoryRemap::$7 ] 202: zp[1]:31 [ memoryRemap::$8 ] 202: zp[1]:32 [ memoryRemap::$9 ] 101: zp[1]:33 [ memoryRemap::zVal ] 67.33: zp[1]:22 [ memoryRemap::$1 ] 67.33: zp[1]:29 [ memoryRemap::$6 ] 64.25: zp[2]:5 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] 41.36: zp[2]:8 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] 28.63: zp[1]:7 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] 16.83: zp[1]:28 [ memoryRemap::yVal ] 12.62: zp[1]:26 [ memoryRemap::xVal ] 7.77: zp[1]:21 [ memoryRemap::aVal ] 
-Uplift Scope [memoryRemap256M] 22: zp[1]:38 [ memoryRemap256M::$1 ] 22: zp[2]:41 [ memoryRemap256M::$4 ] 22: zp[1]:43 [ memoryRemap256M::$5 ] 22: zp[2]:46 [ memoryRemap256M::$7 ] 22: zp[1]:48 [ memoryRemap256M::$8 ] 22: zp[1]:49 [ memoryRemap256M::$9 ] 22: zp[1]:50 [ memoryRemap256M::$10 ] 22: zp[1]:53 [ memoryRemap256M::$13 ] 22: zp[1]:54 [ memoryRemap256M::$17 ] 11: zp[4]:34 [ memoryRemap256M::$0 ] 11: zp[1]:55 [ memoryRemap256M::zVal ] 5.5: zp[1]:45 [ memoryRemap256M::$6 ] 3.67: zp[4]:10 [ memoryRemap256M::lowerPageOffset#2 ] 2.75: zp[1]:52 [ memoryRemap256M::yVal ] 2.2: zp[1]:51 [ memoryRemap256M::xVal ] 1.47: zp[1]:14 [ memoryRemap256M::remapBlocks#2 ] 1: zp[1]:44 [ memoryRemap256M::aVal ] 0.79: zp[1]:40 [ memoryRemap256M::uMb ] 0.73: zp[1]:39 [ memoryRemap256M::lMb ] 
-Uplift Scope [main] 40.33: zp[1]:2 [ main::i#2 main::i#1 ] 35.75: zp[1]:3 [ main::i1#2 main::i1#1 ] 22: zp[1]:15 [ main::$7 ] 
-Uplift Scope [memoryRemapBlock] 22: zp[1]:18 [ memoryRemapBlock::block#0 ] 22: zp[1]:19 [ memoryRemapBlock::blockBits#0 ] 11: zp[1]:4 [ memoryRemapBlock::blockPage#2 ] 6.6: zp[2]:16 [ memoryRemapBlock::pageOffset#0 ] 
+Uplift Scope [memoryRemap] 202: zp[1]:2 [ memoryRemap::$2 ] 202: zp[1]:3 [ memoryRemap::$3 ] 202: zp[1]:4 [ memoryRemap::$7 ] 202: zp[1]:5 [ memoryRemap::$8 ] 101: zp[1]:6 [ memoryRemap::zVal ] 82: zp[2]:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] 67.33: zp[1]:9 [ memoryRemap::$1 ] 67.33: zp[1]:10 [ memoryRemap::$6 ] 48.62: zp[2]:11 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] 37.76: zp[1]:14 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] 20.2: zp[1]:22 [ memoryRemap::yVal ] 16.83: zp[1]:23 [ memoryRemap::xVal ] 10.1: zp[1]:30 [ memoryRemap::aVal ] 
+Uplift Scope [memoryRemap256M] 22: zp[1]:19 [ memoryRemap256M::$6 ] 22: zp[1]:20 [ memoryRemap256M::$7 ] 22: zp[1]:21 [ memoryRemap256M::$10 ] 11: zp[4]:25 [ memoryRemap256M::$0 ] 11: zp[1]:29 [ memoryRemap256M::zVal ] 7.33: zp[1]:31 [ memoryRemap256M::$5 ] 5.5: zp[4]:34 [ memoryRemap256M::lowerPageOffset#2 ] 3.67: zp[1]:38 [ memoryRemap256M::yVal ] 2.75: zp[1]:39 [ memoryRemap256M::xVal ] 2.2: zp[1]:40 [ memoryRemap256M::remapBlocks#2 ] 1.38: zp[1]:41 [ memoryRemap256M::aVal ] 1.22: zp[1]:42 [ memoryRemap256M::uMb ] 1.1: zp[1]:43 [ memoryRemap256M::lMb ] 
+Uplift Scope [main] 40.33: zp[1]:13 [ main::i#2 main::i#1 ] 35.75: zp[1]:15 [ main::i1#2 main::i1#1 ] 22: zp[1]:16 [ main::$7 ] 
+Uplift Scope [memoryRemapBlock] 22: zp[1]:17 [ memoryRemapBlock::block#0 ] 22: zp[1]:18 [ memoryRemapBlock::blockBits#0 ] 11: zp[1]:24 [ memoryRemapBlock::blockPage#2 ] 6.6: zp[2]:32 [ memoryRemapBlock::pageOffset#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -1103,98 +917,83 @@ Uplift Scope [DMA_LIST_F018A]
 Uplift Scope [DMA_LIST_F018B] 
 Uplift Scope [] 
 
-Uplifting [memoryRemap] best 1446 combination reg byte a [ memoryRemap::$0 ] reg byte a [ memoryRemap::$2 ] reg byte a [ memoryRemap::$3 ] zp[1]:25 [ memoryRemap::$4 ] zp[1]:27 [ memoryRemap::$5 ] zp[1]:30 [ memoryRemap::$7 ] zp[1]:31 [ memoryRemap::$8 ] zp[1]:32 [ memoryRemap::$9 ] zp[1]:33 [ memoryRemap::zVal ] zp[1]:22 [ memoryRemap::$1 ] zp[1]:29 [ memoryRemap::$6 ] zp[2]:5 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] zp[2]:8 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] zp[1]:7 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] zp[1]:28 [ memoryRemap::yVal ] zp[1]:26 [ memoryRemap::xVal ] zp[1]:21 [ memoryRemap::aVal ] 
-Limited combination testing to 100 combinations of 25000000 possible.
-Uplifting [memoryRemap256M] best 1428 combination reg byte a [ memoryRemap256M::$1 ] zp[2]:41 [ memoryRemap256M::$4 ] reg byte a [ memoryRemap256M::$5 ] zp[2]:46 [ memoryRemap256M::$7 ] reg byte a [ memoryRemap256M::$8 ] zp[1]:49 [ memoryRemap256M::$9 ] zp[1]:50 [ memoryRemap256M::$10 ] zp[1]:53 [ memoryRemap256M::$13 ] zp[1]:54 [ memoryRemap256M::$17 ] zp[4]:34 [ memoryRemap256M::$0 ] zp[1]:55 [ memoryRemap256M::zVal ] zp[1]:45 [ memoryRemap256M::$6 ] zp[4]:10 [ memoryRemap256M::lowerPageOffset#2 ] zp[1]:52 [ memoryRemap256M::yVal ] zp[1]:51 [ memoryRemap256M::xVal ] zp[1]:14 [ memoryRemap256M::remapBlocks#2 ] zp[1]:44 [ memoryRemap256M::aVal ] zp[1]:40 [ memoryRemap256M::uMb ] zp[1]:39 [ memoryRemap256M::lMb ] 
-Limited combination testing to 100 combinations of 1250000 possible.
-Uplifting [main] best 1118 combination reg byte x [ main::i#2 main::i#1 ] reg byte x [ main::i1#2 main::i1#1 ] reg byte a [ main::$7 ] 
-Uplifting [memoryRemapBlock] best 1104 combination reg byte a [ memoryRemapBlock::block#0 ] reg byte a [ memoryRemapBlock::blockBits#0 ] reg byte x [ memoryRemapBlock::blockPage#2 ] zp[2]:16 [ memoryRemapBlock::pageOffset#0 ] 
-Uplifting [MOS6526_CIA] best 1104 combination 
-Uplifting [MOS6569_VICII] best 1104 combination 
-Uplifting [MOS6581_SID] best 1104 combination 
-Uplifting [MOS4569_VICIII] best 1104 combination 
-Uplifting [MEGA65_VICIV] best 1104 combination 
-Uplifting [F018_DMAGIC] best 1104 combination 
-Uplifting [DMA_LIST_F018A] best 1104 combination 
-Uplifting [DMA_LIST_F018B] best 1104 combination 
-Uplifting [] best 1104 combination 
-Attempting to uplift remaining variables inzp[1]:25 [ memoryRemap::$4 ]
-Uplifting [memoryRemap] best 1098 combination reg byte a [ memoryRemap::$4 ] 
-Attempting to uplift remaining variables inzp[1]:27 [ memoryRemap::$5 ]
-Uplifting [memoryRemap] best 1092 combination reg byte a [ memoryRemap::$5 ] 
-Attempting to uplift remaining variables inzp[1]:30 [ memoryRemap::$7 ]
-Uplifting [memoryRemap] best 1086 combination reg byte a [ memoryRemap::$7 ] 
-Attempting to uplift remaining variables inzp[1]:31 [ memoryRemap::$8 ]
-Uplifting [memoryRemap] best 1080 combination reg byte a [ memoryRemap::$8 ] 
-Attempting to uplift remaining variables inzp[1]:32 [ memoryRemap::$9 ]
-Uplifting [memoryRemap] best 1074 combination reg byte a [ memoryRemap::$9 ] 
-Attempting to uplift remaining variables inzp[1]:33 [ memoryRemap::zVal ]
-Uplifting [memoryRemap] best 1074 combination zp[1]:33 [ memoryRemap::zVal ] 
-Attempting to uplift remaining variables inzp[1]:22 [ memoryRemap::$1 ]
-Uplifting [memoryRemap] best 1074 combination zp[1]:22 [ memoryRemap::$1 ] 
-Attempting to uplift remaining variables inzp[1]:29 [ memoryRemap::$6 ]
-Uplifting [memoryRemap] best 1074 combination zp[1]:29 [ memoryRemap::$6 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
-Uplifting [memoryRemap] best 1065 combination reg byte z [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] 
-Attempting to uplift remaining variables inzp[1]:49 [ memoryRemap256M::$9 ]
-Uplifting [memoryRemap256M] best 1059 combination reg byte a [ memoryRemap256M::$9 ] 
-Attempting to uplift remaining variables inzp[1]:50 [ memoryRemap256M::$10 ]
-Uplifting [memoryRemap256M] best 1053 combination reg byte a [ memoryRemap256M::$10 ] 
-Attempting to uplift remaining variables inzp[1]:53 [ memoryRemap256M::$13 ]
-Uplifting [memoryRemap256M] best 1047 combination reg byte a [ memoryRemap256M::$13 ] 
-Attempting to uplift remaining variables inzp[1]:54 [ memoryRemap256M::$17 ]
-Uplifting [memoryRemap256M] best 1041 combination reg byte a [ memoryRemap256M::$17 ] 
-Attempting to uplift remaining variables inzp[1]:28 [ memoryRemap::yVal ]
-Uplifting [memoryRemap] best 1041 combination zp[1]:28 [ memoryRemap::yVal ] 
-Attempting to uplift remaining variables inzp[1]:26 [ memoryRemap::xVal ]
-Uplifting [memoryRemap] best 1041 combination zp[1]:26 [ memoryRemap::xVal ] 
-Attempting to uplift remaining variables inzp[1]:55 [ memoryRemap256M::zVal ]
-Uplifting [memoryRemap256M] best 1041 combination zp[1]:55 [ memoryRemap256M::zVal ] 
-Attempting to uplift remaining variables inzp[1]:21 [ memoryRemap::aVal ]
-Uplifting [memoryRemap] best 1041 combination zp[1]:21 [ memoryRemap::aVal ] 
-Attempting to uplift remaining variables inzp[1]:45 [ memoryRemap256M::$6 ]
-Uplifting [memoryRemap256M] best 1041 combination zp[1]:45 [ memoryRemap256M::$6 ] 
-Attempting to uplift remaining variables inzp[1]:52 [ memoryRemap256M::yVal ]
-Uplifting [memoryRemap256M] best 1041 combination zp[1]:52 [ memoryRemap256M::yVal ] 
-Attempting to uplift remaining variables inzp[1]:51 [ memoryRemap256M::xVal ]
-Uplifting [memoryRemap256M] best 1041 combination zp[1]:51 [ memoryRemap256M::xVal ] 
-Attempting to uplift remaining variables inzp[1]:14 [ memoryRemap256M::remapBlocks#2 ]
-Uplifting [memoryRemap256M] best 1031 combination reg byte z [ memoryRemap256M::remapBlocks#2 ] 
-Attempting to uplift remaining variables inzp[1]:44 [ memoryRemap256M::aVal ]
-Uplifting [memoryRemap256M] best 1031 combination zp[1]:44 [ memoryRemap256M::aVal ] 
-Attempting to uplift remaining variables inzp[1]:40 [ memoryRemap256M::uMb ]
-Uplifting [memoryRemap256M] best 1031 combination zp[1]:40 [ memoryRemap256M::uMb ] 
-Attempting to uplift remaining variables inzp[1]:39 [ memoryRemap256M::lMb ]
-Uplifting [memoryRemap256M] best 1031 combination zp[1]:39 [ memoryRemap256M::lMb ] 
-Coalescing zero page register [ zp[2]:5 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] ] with [ zp[2]:16 [ memoryRemapBlock::pageOffset#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:41 [ memoryRemap256M::$4 ] ] with [ zp[2]:5 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 ] ]
-Coalescing zero page register [ zp[1]:45 [ memoryRemap256M::$6 ] ] with [ zp[1]:22 [ memoryRemap::$1 ] ]
-Coalescing zero page register [ zp[2]:46 [ memoryRemap256M::$7 ] ] with [ zp[2]:8 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] ]
-Allocated (was zp[4]:10) zp[4]:2 [ memoryRemap256M::lowerPageOffset#2 ]
-Allocated (was zp[1]:21) zp[1]:6 [ memoryRemap::aVal ]
-Allocated (was zp[1]:26) zp[1]:7 [ memoryRemap::xVal ]
-Allocated (was zp[1]:28) zp[1]:8 [ memoryRemap::yVal ]
-Allocated (was zp[1]:29) zp[1]:9 [ memoryRemap::$6 ]
-Allocated (was zp[1]:33) zp[1]:10 [ memoryRemap::zVal ]
-Allocated (was zp[4]:34) zp[4]:11 [ memoryRemap256M::$0 ]
-Allocated (was zp[1]:39) zp[1]:15 [ memoryRemap256M::lMb ]
-Allocated (was zp[1]:40) zp[1]:16 [ memoryRemap256M::uMb ]
-Allocated (was zp[2]:41) zp[2]:17 [ memoryRemap256M::$4 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 ]
-Allocated (was zp[1]:44) zp[1]:19 [ memoryRemap256M::aVal ]
-Allocated (was zp[1]:45) zp[1]:20 [ memoryRemap256M::$6 memoryRemap::$1 ]
-Allocated (was zp[2]:46) zp[2]:21 [ memoryRemap256M::$7 memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ]
-Allocated (was zp[1]:51) zp[1]:23 [ memoryRemap256M::xVal ]
-Allocated (was zp[1]:52) zp[1]:24 [ memoryRemap256M::yVal ]
-Allocated (was zp[1]:55) zp[1]:25 [ memoryRemap256M::zVal ]
+Uplifting [memoryRemap] best 1374 combination reg byte a [ memoryRemap::$2 ] reg byte a [ memoryRemap::$3 ] reg byte a [ memoryRemap::$7 ] zp[1]:5 [ memoryRemap::$8 ] zp[1]:6 [ memoryRemap::zVal ] zp[2]:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] zp[1]:9 [ memoryRemap::$1 ] zp[1]:10 [ memoryRemap::$6 ] zp[2]:11 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ] zp[1]:14 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] zp[1]:22 [ memoryRemap::yVal ] zp[1]:23 [ memoryRemap::xVal ] zp[1]:30 [ memoryRemap::aVal ] 
+Limited combination testing to 100 combinations of 40000 possible.
+Uplifting [memoryRemap256M] best 1356 combination reg byte a [ memoryRemap256M::$6 ] reg byte a [ memoryRemap256M::$7 ] reg byte a [ memoryRemap256M::$10 ] zp[4]:25 [ memoryRemap256M::$0 ] zp[1]:29 [ memoryRemap256M::zVal ] zp[1]:31 [ memoryRemap256M::$5 ] zp[4]:34 [ memoryRemap256M::lowerPageOffset#2 ] zp[1]:38 [ memoryRemap256M::yVal ] zp[1]:39 [ memoryRemap256M::xVal ] zp[1]:40 [ memoryRemap256M::remapBlocks#2 ] zp[1]:41 [ memoryRemap256M::aVal ] zp[1]:42 [ memoryRemap256M::uMb ] zp[1]:43 [ memoryRemap256M::lMb ] 
+Limited combination testing to 100 combinations of 1500 possible.
+Uplifting [main] best 1046 combination reg byte x [ main::i#2 main::i#1 ] reg byte x [ main::i1#2 main::i1#1 ] reg byte a [ main::$7 ] 
+Uplifting [memoryRemapBlock] best 1032 combination reg byte a [ memoryRemapBlock::block#0 ] reg byte a [ memoryRemapBlock::blockBits#0 ] reg byte x [ memoryRemapBlock::blockPage#2 ] zp[2]:32 [ memoryRemapBlock::pageOffset#0 ] 
+Uplifting [MOS6526_CIA] best 1032 combination 
+Uplifting [MOS6569_VICII] best 1032 combination 
+Uplifting [MOS6581_SID] best 1032 combination 
+Uplifting [MOS4569_VICIII] best 1032 combination 
+Uplifting [MEGA65_VICIV] best 1032 combination 
+Uplifting [F018_DMAGIC] best 1032 combination 
+Uplifting [DMA_LIST_F018A] best 1032 combination 
+Uplifting [DMA_LIST_F018B] best 1032 combination 
+Uplifting [] best 1032 combination 
+Attempting to uplift remaining variables inzp[1]:5 [ memoryRemap::$8 ]
+Uplifting [memoryRemap] best 1026 combination reg byte a [ memoryRemap::$8 ] 
+Attempting to uplift remaining variables inzp[1]:6 [ memoryRemap::zVal ]
+Uplifting [memoryRemap] best 1026 combination zp[1]:6 [ memoryRemap::zVal ] 
+Attempting to uplift remaining variables inzp[1]:9 [ memoryRemap::$1 ]
+Uplifting [memoryRemap] best 1026 combination zp[1]:9 [ memoryRemap::$1 ] 
+Attempting to uplift remaining variables inzp[1]:10 [ memoryRemap::$6 ]
+Uplifting [memoryRemap] best 1026 combination zp[1]:10 [ memoryRemap::$6 ] 
+Attempting to uplift remaining variables inzp[1]:14 [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
+Uplifting [memoryRemap] best 1017 combination reg byte z [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ] 
+Attempting to uplift remaining variables inzp[1]:22 [ memoryRemap::yVal ]
+Uplifting [memoryRemap] best 1017 combination zp[1]:22 [ memoryRemap::yVal ] 
+Attempting to uplift remaining variables inzp[1]:23 [ memoryRemap::xVal ]
+Uplifting [memoryRemap] best 1017 combination zp[1]:23 [ memoryRemap::xVal ] 
+Attempting to uplift remaining variables inzp[1]:29 [ memoryRemap256M::zVal ]
+Uplifting [memoryRemap256M] best 1017 combination zp[1]:29 [ memoryRemap256M::zVal ] 
+Attempting to uplift remaining variables inzp[1]:30 [ memoryRemap::aVal ]
+Uplifting [memoryRemap] best 1017 combination zp[1]:30 [ memoryRemap::aVal ] 
+Attempting to uplift remaining variables inzp[1]:31 [ memoryRemap256M::$5 ]
+Uplifting [memoryRemap256M] best 1017 combination zp[1]:31 [ memoryRemap256M::$5 ] 
+Attempting to uplift remaining variables inzp[1]:38 [ memoryRemap256M::yVal ]
+Uplifting [memoryRemap256M] best 1017 combination zp[1]:38 [ memoryRemap256M::yVal ] 
+Attempting to uplift remaining variables inzp[1]:39 [ memoryRemap256M::xVal ]
+Uplifting [memoryRemap256M] best 1017 combination zp[1]:39 [ memoryRemap256M::xVal ] 
+Attempting to uplift remaining variables inzp[1]:40 [ memoryRemap256M::remapBlocks#2 ]
+Uplifting [memoryRemap256M] best 1009 combination reg byte x [ memoryRemap256M::remapBlocks#2 ] 
+Attempting to uplift remaining variables inzp[1]:41 [ memoryRemap256M::aVal ]
+Uplifting [memoryRemap256M] best 1009 combination zp[1]:41 [ memoryRemap256M::aVal ] 
+Attempting to uplift remaining variables inzp[1]:42 [ memoryRemap256M::uMb ]
+Uplifting [memoryRemap256M] best 1009 combination zp[1]:42 [ memoryRemap256M::uMb ] 
+Attempting to uplift remaining variables inzp[1]:43 [ memoryRemap256M::lMb ]
+Uplifting [memoryRemap256M] best 1009 combination zp[1]:43 [ memoryRemap256M::lMb ] 
+Coalescing zero page register [ zp[2]:7 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 ] ] with [ zp[2]:32 [ memoryRemapBlock::pageOffset#0 ] ] - score: 1
+Coalescing zero page register [ zp[1]:31 [ memoryRemap256M::$5 ] ] with [ zp[1]:9 [ memoryRemap::$1 ] ]
+Allocated (was zp[1]:6) zp[1]:2 [ memoryRemap::zVal ]
+Allocated (was zp[2]:7) zp[2]:3 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 ]
+Allocated (was zp[1]:31) zp[1]:5 [ memoryRemap256M::$5 memoryRemap::$1 ]
+Allocated (was zp[1]:10) zp[1]:6 [ memoryRemap::$6 ]
+Allocated (was zp[2]:11) zp[2]:7 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ]
+Allocated (was zp[1]:22) zp[1]:9 [ memoryRemap::yVal ]
+Allocated (was zp[1]:23) zp[1]:10 [ memoryRemap::xVal ]
+Allocated (was zp[4]:25) zp[4]:11 [ memoryRemap256M::$0 ]
+Allocated (was zp[1]:29) zp[1]:15 [ memoryRemap256M::zVal ]
+Allocated (was zp[1]:30) zp[1]:16 [ memoryRemap::aVal ]
+Allocated (was zp[4]:34) zp[4]:17 [ memoryRemap256M::lowerPageOffset#2 ]
+Allocated (was zp[1]:38) zp[1]:21 [ memoryRemap256M::yVal ]
+Allocated (was zp[1]:39) zp[1]:22 [ memoryRemap256M::xVal ]
+Allocated (was zp[1]:41) zp[1]:23 [ memoryRemap256M::aVal ]
+Allocated (was zp[1]:42) zp[1]:24 [ memoryRemap256M::uMb ]
+Allocated (was zp[1]:43) zp[1]:25 [ memoryRemap256M::lMb ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
 // Test the MAP instruction for remapping memory
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
 // See Appendix G in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf for a description of the CPU memory remapper of the MEGA65.
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -1209,18 +1008,18 @@ ASSEMBLER BEFORE OPTIMIZATION
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
   // Global Constants & labels
-  // Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
+  /// Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
   .const MEMORYBLOCK_4000 = 4
-  // Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
+  /// Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
   .const MEMORYBLOCK_8000 = $10
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
 .segment Code
   // main
 main: {
     .label BLOCK_4000 = $4000
     .label BLOCK_8000 = $8000
-    // [1] call memoryRemapBlock 
+    // [1] call memoryRemapBlock
   // Remap [$4000-$5fff] to point to [$10000-$11fff]
     // [24] phi from main to memoryRemapBlock [phi:main->memoryRemapBlock]
   memoryRemapBlock_from_main:
@@ -1232,12 +1031,12 @@ main: {
   __b7:
     // [2] *main::BLOCK_4000 = '-' -- _deref_pbuc1=vbuc2 
     // Put '-', '*' into $10000
-    lda #'-'
-    sta BLOCK_4000
+    ldz #'-'
+    stz BLOCK_4000
     // [3] *(main::BLOCK_4000+1) = '*' -- _deref_pbuc1=vbuc2 
-    lda #'*'
-    sta BLOCK_4000+1
-    // [4] call memoryRemapBlock 
+    ldz #'*'
+    stz BLOCK_4000+1
+    // [4] call memoryRemapBlock
   // Remap [$8000-$9fff] to point to [$10000-$11fff]
     // [24] phi from main::@7 to memoryRemapBlock [phi:main::@7->memoryRemapBlock]
   memoryRemapBlock_from___b7:
@@ -1249,12 +1048,12 @@ main: {
   __b8:
     // [5] *(main::BLOCK_8000+2) = '-' -- _deref_pbuc1=vbuc2 
     // Put '-', '*' into $10002
-    lda #'-'
-    sta BLOCK_8000+2
+    ldz #'-'
+    stz BLOCK_8000+2
     // [6] *(main::BLOCK_8000+3) = '*' -- _deref_pbuc1=vbuc2 
-    lda #'*'
-    sta BLOCK_8000+3
-    // [7] call memoryRemap 
+    ldz #'*'
+    stz BLOCK_8000+3
+    // [7] call memoryRemap
   // Remap [$4000-$5fff] and [$8000-$9fff] to both point to [$10000-$11fff] (notice usage of page offsets)
     // [33] phi from main::@8 to memoryRemap [phi:main::@8->memoryRemap]
   memoryRemap_from___b8:
@@ -1297,13 +1096,13 @@ main: {
     jmp __b3
     // main::@3
   __b3:
-    // [13] call memoryRemap256M 
+    // [13] call memoryRemap256M
   // Remap [$4000-$5fff] to point to [$ff80000-$ff81fff] COLORRAM! (notice usage of page offsets)
-    // [50] phi from main::@3 to memoryRemap256M [phi:main::@3->memoryRemap256M]
+    // [46] phi from main::@3 to memoryRemap256M [phi:main::@3->memoryRemap256M]
   memoryRemap256M_from___b3:
-    // [50] phi memoryRemap256M::remapBlocks#2 = MEMORYBLOCK_4000 [phi:main::@3->memoryRemap256M#0] -- vbuzz=vbuc1 
-    ldz #MEMORYBLOCK_4000
-    // [50] phi memoryRemap256M::lowerPageOffset#2 = $ff800-$40 [phi:main::@3->memoryRemap256M#1] -- vduz1=vduc1 
+    // [46] phi memoryRemap256M::remapBlocks#2 = MEMORYBLOCK_4000 [phi:main::@3->memoryRemap256M#0] -- vbuxx=vbuc1 
+    ldx #MEMORYBLOCK_4000
+    // [46] phi memoryRemap256M::lowerPageOffset#2 = $ff800-$40 [phi:main::@3->memoryRemap256M#1] -- vduz1=vduc1 
     lda #<$ff800-$40
     sta.z memoryRemap256M.lowerPageOffset
     lda #>$ff800-$40
@@ -1329,13 +1128,13 @@ main: {
     jmp __b6
     // main::@6
   __b6:
-    // [17] call memoryRemap256M 
+    // [17] call memoryRemap256M
   // Remap [$4000-$5fff] back to normal memory!
-    // [50] phi from main::@6 to memoryRemap256M [phi:main::@6->memoryRemap256M]
+    // [46] phi from main::@6 to memoryRemap256M [phi:main::@6->memoryRemap256M]
   memoryRemap256M_from___b6:
-    // [50] phi memoryRemap256M::remapBlocks#2 = 0 [phi:main::@6->memoryRemap256M#0] -- vbuzz=vbuc1 
-    ldz #0
-    // [50] phi memoryRemap256M::lowerPageOffset#2 = 0 [phi:main::@6->memoryRemap256M#1] -- vduz1=vbuc1 
+    // [46] phi memoryRemap256M::remapBlocks#2 = 0 [phi:main::@6->memoryRemap256M#0] -- vbuxx=vbuc1 
+    ldx #0
+    // [46] phi memoryRemap256M::lowerPageOffset#2 = 0 [phi:main::@6->memoryRemap256M#1] -- vduz1=vbuc1 
     lda #0
     sta.z memoryRemap256M.lowerPageOffset
     lda #0
@@ -1380,10 +1179,11 @@ main: {
 // blockPage: Page address of the 8K memory block to remap (ie. the block that is remapped is $100 * the passed page address.)
 // memoryPage: Page address of the memory that the block should point to in the 1MB memory space of the MEGA65.
 // Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
-// memoryRemapBlock(byte register(X) blockPage)
+// void memoryRemapBlock(__register(X) char blockPage, unsigned int memoryPage)
 memoryRemapBlock: {
-    .label pageOffset = $11
+    .label pageOffset = 3
     // [25] memoryRemapBlock::pageOffset#0 = $100 - memoryRemapBlock::blockPage#2 -- vwuz1=vwuc1_minus_vbuxx 
+    // Find the page offset (the number of pages to offset the block)
     stx.z $ff
     lda #<$100
     sec
@@ -1393,6 +1193,7 @@ memoryRemapBlock: {
     sbc #0
     sta.z pageOffset+1
     // [26] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 >> 5 -- vbuaa=vbuxx_ror_5 
+    // Which block is being remapped? (0-7)
     txa
     lsr
     lsr
@@ -1417,7 +1218,7 @@ memoryRemapBlock: {
     sta.z memoryRemap.upperPageOffset
     lda.z pageOffset+1
     sta.z memoryRemap.upperPageOffset+1
-    // [31] call memoryRemap 
+    // [31] call memoryRemap
     // [33] phi from memoryRemapBlock to memoryRemap [phi:memoryRemapBlock->memoryRemap]
   memoryRemap_from_memoryRemapBlock:
     // [33] phi memoryRemap::upperPageOffset#2 = memoryRemap::upperPageOffset#0 [phi:memoryRemapBlock->memoryRemap#0] -- register_copy 
@@ -1455,54 +1256,50 @@ memoryRemapBlock: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap(byte register(Z) remapBlocks, word zp($11) lowerPageOffset, word zp($15) upperPageOffset)
+// void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 6
-    .label xVal = 7
-    .label __1 = $14
-    .label yVal = 8
-    .label zVal = $a
-    .label __6 = 9
-    .label lowerPageOffset = $11
-    .label upperPageOffset = $15
-    // [34] memoryRemap::$0 = < memoryRemap::lowerPageOffset#2 -- vbuaa=_lo_vwuz1 
-    lda.z lowerPageOffset
-    // [35] memoryRemap::aVal = memoryRemap::$0 -- vbuz1=vbuaa 
+    .label aVal = $10
+    .label xVal = $a
+    .label __1 = 5
+    .label yVal = 9
+    .label zVal = 2
+    .label __6 = 6
+    .label lowerPageOffset = 3
+    .label upperPageOffset = 7
+    // [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 -- vbuz1=_byte0_vwuz2 
     // lower blocks offset page low
+    lda.z lowerPageOffset
     sta.z aVal
-    // [36] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
+    // [35] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
     tza
     asl
     asl
     asl
     asl
     sta.z __1
-    // [37] memoryRemap::$2 = > memoryRemap::lowerPageOffset#2 -- vbuaa=_hi_vwuz1 
+    // [36] memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z lowerPageOffset+1
-    // [38] memoryRemap::$3 = memoryRemap::$2 & $f -- vbuaa=vbuaa_band_vbuc1 
+    // [37] memoryRemap::$3 = memoryRemap::$2 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
-    // [39] memoryRemap::$4 = memoryRemap::$1 | memoryRemap::$3 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
-    // [40] memoryRemap::xVal = memoryRemap::$4 -- vbuz1=vbuaa 
+    // [38] memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __1
     sta.z xVal
-    // [41] memoryRemap::$5 = < memoryRemap::upperPageOffset#2 -- vbuaa=_lo_vwuz1 
-    lda.z upperPageOffset
-    // [42] memoryRemap::yVal = memoryRemap::$5 -- vbuz1=vbuaa 
+    // [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 -- vbuz1=_byte0_vwuz2 
     // upper blocks offset page
+    lda.z upperPageOffset
     sta.z yVal
-    // [43] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
+    // [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
     tza
     and #$f0
     sta.z __6
-    // [44] memoryRemap::$7 = > memoryRemap::upperPageOffset#2 -- vbuaa=_hi_vwuz1 
+    // [41] memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z upperPageOffset+1
-    // [45] memoryRemap::$8 = memoryRemap::$7 & $f -- vbuaa=vbuaa_band_vbuc1 
+    // [42] memoryRemap::$8 = memoryRemap::$7 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
-    // [46] memoryRemap::$9 = memoryRemap::$6 | memoryRemap::$8 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __6
-    // [47] memoryRemap::zVal = memoryRemap::$9 -- vbuz1=vbuaa 
+    // [43] memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8 -- vbuz1=vbuz2_bor_vbuaa 
     // upper blocks to map + upper blocks offset page high nibble
+    ora.z __6
     sta.z zVal
     // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
     lda aVal
@@ -1514,7 +1311,7 @@ memoryRemap: {
     jmp __breturn
     // memoryRemap::@return
   __breturn:
-    // [49] return 
+    // [45] return 
     rts
 }
   // memoryRemap256M
@@ -1543,20 +1340,18 @@ memoryRemap: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap256M(byte register(Z) remapBlocks, dword zp(2) lowerPageOffset)
+// void memoryRemap256M(__register(X) char remapBlocks, __zp($11) unsigned long lowerPageOffset, unsigned long upperPageOffset)
 memoryRemap256M: {
-    .label lMb = $f
+    .label lMb = $19
     .label __0 = $b
-    .label uMb = $10
-    .label aVal = $13
-    .label __4 = $11
-    .label xVal = $17
-    .label __6 = $14
-    .label __7 = $15
-    .label yVal = $18
-    .label zVal = $19
-    .label lowerPageOffset = 2
-    // [51] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
+    .label uMb = $18
+    .label aVal = $17
+    .label xVal = $16
+    .label __5 = 5
+    .label yVal = $15
+    .label zVal = $f
+    .label lowerPageOffset = $11
+    // [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
     lda.z lowerPageOffset+3
     lsr
     sta.z __0+3
@@ -1581,62 +1376,48 @@ memoryRemap256M: {
     ror.z __0+2
     ror.z __0+1
     ror.z __0
-    // [52] memoryRemap256M::$1 = > (word)memoryRemap256M::$0 -- vbuaa=_hi__word_vduz1 
-    lda.z __0+1
-    // [53] memoryRemap256M::lMb = memoryRemap256M::$1 -- vbuz1=vbuaa 
+    // [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 -- vbuz1=_byte1__word_vduz2 
     // lower blocks offset megabytes
+    lda.z __0+1
     sta.z lMb
-    // [54] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
+    // [49] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
     // upper blocks offset megabytes
-    lda #0
-    sta.z uMb
-    // [55] memoryRemap256M::$4 = < memoryRemap256M::lowerPageOffset#2 -- vwuz1=_lo_vduz2 
-    lda.z lowerPageOffset
-    sta.z __4
-    lda.z lowerPageOffset+1
-    sta.z __4+1
-    // [56] memoryRemap256M::$5 = < memoryRemap256M::$4 -- vbuaa=_lo_vwuz1 
-    lda.z __4
-    // [57] memoryRemap256M::aVal = memoryRemap256M::$5 -- vbuz1=vbuaa 
+    ldz #0
+    stz.z uMb
+    // [50] memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2 -- vbuz1=_byte0_vduz2 
     // lower blocks offset page low
-    sta.z aVal
-    // [58] memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
-    tza
-    asl
-    asl
-    asl
-    asl
-    sta.z __6
-    // [59] memoryRemap256M::$7 = < memoryRemap256M::lowerPageOffset#2 -- vwuz1=_lo_vduz2 
     lda.z lowerPageOffset
-    sta.z __7
+    sta.z aVal
+    // [51] memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4 -- vbuz1=vbuxx_rol_4 
+    txa
+    asl
+    asl
+    asl
+    asl
+    sta.z __5
+    // [52] memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2 -- vbuaa=_byte1_vduz1 
     lda.z lowerPageOffset+1
-    sta.z __7+1
-    // [60] memoryRemap256M::$8 = > memoryRemap256M::$7 -- vbuaa=_hi_vwuz1 
-    lda.z __7+1
-    // [61] memoryRemap256M::$9 = memoryRemap256M::$8 & $f -- vbuaa=vbuaa_band_vbuc1 
+    // [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
-    // [62] memoryRemap256M::$10 = memoryRemap256M::$6 | memoryRemap256M::$9 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __6
-    // [63] memoryRemap256M::xVal = memoryRemap256M::$10 -- vbuz1=vbuaa 
+    // [54] memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __5
     sta.z xVal
-    // [64] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 
+    // [55] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 
     // upper blocks offset page
-    lda #0
-    sta.z yVal
-    // [65] memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0 -- vbuaa=vbuzz_band_vbuc1 
-    tza
+    ldz #0
+    stz.z yVal
+    // [56] memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0 -- vbuaa=vbuxx_band_vbuc1 
+    txa
     and #$f0
-    // [66] memoryRemap256M::$17 = memoryRemap256M::$13
-    // [67] memoryRemap256M::zVal = memoryRemap256M::$17 -- vbuz1=vbuaa 
+    // [57] memoryRemap256M::zVal = memoryRemap256M::$10 -- vbuz1=vbuaa 
     // upper blocks to map + upper blocks offset page high nibble
     sta.z zVal
-    // asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+    // asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
     lda lMb
     ldx #$f
     ldy uMb
-    ldz #0
+    ldz #$f
     map
     lda aVal
     ldx xVal
@@ -1647,7 +1428,7 @@ memoryRemap256M: {
     jmp __breturn
     // memoryRemap256M::@return
   __breturn:
-    // [69] return 
+    // [59] return 
     rts
 }
   // File Data
@@ -1665,8 +1446,9 @@ Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Replacing instruction lda #0 with TXA
 Removing instruction lda #0
-Removing instruction lda.z __7+1
+Removing instruction ldz #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Removing instruction __b3_from___b1:
 Removing instruction __b6_from___b4:
@@ -1693,128 +1475,113 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte* DEFAULT_SCREEN = (byte*) 2048
-const nomodify byte MEMORYBLOCK_4000 = 4
-const nomodify byte MEMORYBLOCK_8000 = $10
+__constant char * const DEFAULT_SCREEN = (char *) 2048
+__constant const char MEMORYBLOCK_4000 = 4
+__constant const char MEMORYBLOCK_8000 = $10
 void main()
-byte~ main::$7 reg byte a 22.0
-const byte* main::BLOCK_4000 = (byte*) 16384
-const byte* main::BLOCK_8000 = (byte*) 32768
-byte main::i
-byte main::i#1 reg byte x 22.0
-byte main::i#2 reg byte x 18.333333333333332
-byte main::i1
-byte main::i1#1 reg byte x 22.0
-byte main::i1#2 reg byte x 13.75
-void memoryRemap(byte memoryRemap::remapBlocks , word memoryRemap::lowerPageOffset , word memoryRemap::upperPageOffset)
-byte~ memoryRemap::$0 reg byte a 202.0
-byte~ memoryRemap::$1 zp[1]:20 67.33333333333333
-byte~ memoryRemap::$2 reg byte a 202.0
-byte~ memoryRemap::$3 reg byte a 202.0
-byte~ memoryRemap::$4 reg byte a 202.0
-byte~ memoryRemap::$5 reg byte a 202.0
-byte~ memoryRemap::$6 zp[1]:9 67.33333333333333
-byte~ memoryRemap::$7 reg byte a 202.0
-byte~ memoryRemap::$8 reg byte a 202.0
-byte~ memoryRemap::$9 reg byte a 202.0
-volatile byte memoryRemap::aVal loadstore zp[1]:6 7.769230769230769
-word memoryRemap::lowerPageOffset
-word memoryRemap::lowerPageOffset#0 lowerPageOffset zp[2]:17 11.0
-word memoryRemap::lowerPageOffset#2 lowerPageOffset zp[2]:17 53.25
-byte memoryRemap::remapBlocks
-byte memoryRemap::remapBlocks#0 reg byte z 7.333333333333333
-byte memoryRemap::remapBlocks#2 reg byte z 21.299999999999997
-word memoryRemap::upperPageOffset
-word memoryRemap::upperPageOffset#0 upperPageOffset zp[2]:21 22.0
-word memoryRemap::upperPageOffset#2 upperPageOffset zp[2]:21 19.363636363636363
-volatile byte memoryRemap::xVal loadstore zp[1]:7 12.625
-volatile byte memoryRemap::yVal loadstore zp[1]:8 16.833333333333332
-volatile byte memoryRemap::zVal loadstore zp[1]:10 101.0
-void memoryRemap256M(byte memoryRemap256M::remapBlocks , dword memoryRemap256M::lowerPageOffset , dword memoryRemap256M::upperPageOffset)
-dword~ memoryRemap256M::$0 zp[4]:11 11.0
-byte~ memoryRemap256M::$1 reg byte a 22.0
-byte~ memoryRemap256M::$10 reg byte a 22.0
-byte~ memoryRemap256M::$13 reg byte a 22.0
-byte~ memoryRemap256M::$17 reg byte a 22.0
-word~ memoryRemap256M::$4 zp[2]:17 22.0
-byte~ memoryRemap256M::$5 reg byte a 22.0
-byte~ memoryRemap256M::$6 zp[1]:20 5.5
-word~ memoryRemap256M::$7 zp[2]:21 22.0
-byte~ memoryRemap256M::$8 reg byte a 22.0
-byte~ memoryRemap256M::$9 reg byte a 22.0
-volatile byte memoryRemap256M::aVal loadstore zp[1]:19 1.0
-volatile byte memoryRemap256M::lMb loadstore zp[1]:15 0.7333333333333333
-dword memoryRemap256M::lowerPageOffset
-dword memoryRemap256M::lowerPageOffset#2 lowerPageOffset zp[4]:2 3.666666666666667
-byte memoryRemap256M::remapBlocks
-byte memoryRemap256M::remapBlocks#2 reg byte z 1.4666666666666666
-volatile byte memoryRemap256M::uMb loadstore zp[1]:16 0.7857142857142857
-dword memoryRemap256M::upperPageOffset
-volatile byte memoryRemap256M::xVal loadstore zp[1]:23 2.2
-volatile byte memoryRemap256M::yVal loadstore zp[1]:24 2.75
-volatile byte memoryRemap256M::zVal loadstore zp[1]:25 11.0
-void memoryRemapBlock(byte memoryRemapBlock::blockPage , word memoryRemapBlock::memoryPage)
-byte memoryRemapBlock::block
-byte memoryRemapBlock::block#0 reg byte a 22.0
-byte memoryRemapBlock::blockBits
-byte memoryRemapBlock::blockBits#0 reg byte a 22.0
-byte memoryRemapBlock::blockPage
-byte memoryRemapBlock::blockPage#2 reg byte x 11.0
-word memoryRemapBlock::memoryPage
-word memoryRemapBlock::pageOffset
-word memoryRemapBlock::pageOffset#0 pageOffset zp[2]:17 6.6000000000000005
+char main::$7 // reg byte a 22.0
+__constant char *main::BLOCK_4000 = (char *) 16384
+__constant char *main::BLOCK_8000 = (char *) 32768
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
+char main::i1
+char main::i1#1 // reg byte x 22.0
+char main::i1#2 // reg byte x 13.75
+void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
+char memoryRemap::$1 // zp[1]:5 67.33333333333333
+char memoryRemap::$2 // reg byte a 202.0
+char memoryRemap::$3 // reg byte a 202.0
+char memoryRemap::$6 // zp[1]:6 67.33333333333333
+char memoryRemap::$7 // reg byte a 202.0
+char memoryRemap::$8 // reg byte a 202.0
+__loadstore volatile char memoryRemap::aVal // zp[1]:16 10.1
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#0 // lowerPageOffset zp[2]:3 11.0
+unsigned int memoryRemap::lowerPageOffset#2 // lowerPageOffset zp[2]:3 71.0
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#0 // reg byte z 7.333333333333333
+char memoryRemap::remapBlocks#2 // reg byte z 30.42857142857143
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#0 // upperPageOffset zp[2]:7 22.0
+unsigned int memoryRemap::upperPageOffset#2 // upperPageOffset zp[2]:7 26.625
+__loadstore volatile char memoryRemap::xVal // zp[1]:10 16.833333333333332
+__loadstore volatile char memoryRemap::yVal // zp[1]:9 20.2
+__loadstore volatile char memoryRemap::zVal // zp[1]:2 101.0
+void memoryRemap256M(char remapBlocks , unsigned long lowerPageOffset , unsigned long upperPageOffset)
+unsigned long memoryRemap256M::$0 // zp[4]:11 11.0
+char memoryRemap256M::$10 // reg byte a 22.0
+char memoryRemap256M::$5 // zp[1]:5 7.333333333333333
+char memoryRemap256M::$6 // reg byte a 22.0
+char memoryRemap256M::$7 // reg byte a 22.0
+__loadstore volatile char memoryRemap256M::aVal // zp[1]:23 1.375
+__loadstore volatile char memoryRemap256M::lMb // zp[1]:25 1.1
+unsigned long memoryRemap256M::lowerPageOffset
+unsigned long memoryRemap256M::lowerPageOffset#2 // lowerPageOffset zp[4]:17 5.5
+char memoryRemap256M::remapBlocks
+char memoryRemap256M::remapBlocks#2 // reg byte x 2.2
+__loadstore volatile char memoryRemap256M::uMb // zp[1]:24 1.2222222222222223
+unsigned long memoryRemap256M::upperPageOffset
+__loadstore volatile char memoryRemap256M::xVal // zp[1]:22 2.75
+__loadstore volatile char memoryRemap256M::yVal // zp[1]:21 3.6666666666666665
+__loadstore volatile char memoryRemap256M::zVal // zp[1]:15 11.0
+void memoryRemapBlock(char blockPage , unsigned int memoryPage)
+char memoryRemapBlock::block
+char memoryRemapBlock::block#0 // reg byte a 22.0
+char memoryRemapBlock::blockBits
+char memoryRemapBlock::blockBits#0 // reg byte a 22.0
+char memoryRemapBlock::blockPage
+char memoryRemapBlock::blockPage#2 // reg byte x 11.0
+unsigned int memoryRemapBlock::memoryPage
+unsigned int memoryRemapBlock::pageOffset
+unsigned int memoryRemapBlock::pageOffset#0 // pageOffset zp[2]:3 6.6000000000000005
 
 reg byte x [ main::i#2 main::i#1 ]
 reg byte x [ main::i1#2 main::i1#1 ]
 reg byte x [ memoryRemapBlock::blockPage#2 ]
+zp[2]:3 [ memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 ]
 reg byte z [ memoryRemap::remapBlocks#2 memoryRemap::remapBlocks#0 ]
-zp[4]:2 [ memoryRemap256M::lowerPageOffset#2 ]
-reg byte z [ memoryRemap256M::remapBlocks#2 ]
+zp[2]:7 [ memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ]
+zp[4]:17 [ memoryRemap256M::lowerPageOffset#2 ]
+reg byte x [ memoryRemap256M::remapBlocks#2 ]
 reg byte a [ main::$7 ]
 reg byte a [ memoryRemapBlock::block#0 ]
 reg byte a [ memoryRemapBlock::blockBits#0 ]
-reg byte a [ memoryRemap::$0 ]
-zp[1]:6 [ memoryRemap::aVal ]
+zp[1]:16 [ memoryRemap::aVal ]
 reg byte a [ memoryRemap::$2 ]
 reg byte a [ memoryRemap::$3 ]
-reg byte a [ memoryRemap::$4 ]
-zp[1]:7 [ memoryRemap::xVal ]
-reg byte a [ memoryRemap::$5 ]
-zp[1]:8 [ memoryRemap::yVal ]
-zp[1]:9 [ memoryRemap::$6 ]
+zp[1]:10 [ memoryRemap::xVal ]
+zp[1]:9 [ memoryRemap::yVal ]
+zp[1]:6 [ memoryRemap::$6 ]
 reg byte a [ memoryRemap::$7 ]
 reg byte a [ memoryRemap::$8 ]
-reg byte a [ memoryRemap::$9 ]
-zp[1]:10 [ memoryRemap::zVal ]
+zp[1]:2 [ memoryRemap::zVal ]
 zp[4]:11 [ memoryRemap256M::$0 ]
-reg byte a [ memoryRemap256M::$1 ]
-zp[1]:15 [ memoryRemap256M::lMb ]
-zp[1]:16 [ memoryRemap256M::uMb ]
-zp[2]:17 [ memoryRemap256M::$4 memoryRemap::lowerPageOffset#2 memoryRemap::lowerPageOffset#0 memoryRemapBlock::pageOffset#0 ]
-reg byte a [ memoryRemap256M::$5 ]
-zp[1]:19 [ memoryRemap256M::aVal ]
-zp[1]:20 [ memoryRemap256M::$6 memoryRemap::$1 ]
-zp[2]:21 [ memoryRemap256M::$7 memoryRemap::upperPageOffset#2 memoryRemap::upperPageOffset#0 ]
-reg byte a [ memoryRemap256M::$8 ]
-reg byte a [ memoryRemap256M::$9 ]
+zp[1]:25 [ memoryRemap256M::lMb ]
+zp[1]:24 [ memoryRemap256M::uMb ]
+zp[1]:23 [ memoryRemap256M::aVal ]
+zp[1]:5 [ memoryRemap256M::$5 memoryRemap::$1 ]
+reg byte a [ memoryRemap256M::$6 ]
+reg byte a [ memoryRemap256M::$7 ]
+zp[1]:22 [ memoryRemap256M::xVal ]
+zp[1]:21 [ memoryRemap256M::yVal ]
 reg byte a [ memoryRemap256M::$10 ]
-zp[1]:23 [ memoryRemap256M::xVal ]
-zp[1]:24 [ memoryRemap256M::yVal ]
-reg byte a [ memoryRemap256M::$13 ]
-reg byte a [ memoryRemap256M::$17 ]
-zp[1]:25 [ memoryRemap256M::zVal ]
+zp[1]:15 [ memoryRemap256M::zVal ]
 
 
 FINAL ASSEMBLER
-Score: 927
+Score: 906
 
   // File Comments
 // Test the MAP instruction for remapping memory
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
 // See Appendix G in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf for a description of the CPU memory remapper of the MEGA65.
-// MEGA65 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -1829,11 +1596,11 @@ Score: 927
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
   // Global Constants & labels
-  // Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
+  /// Bit representing 8K block #2 of the 64K addressable memory ($4000-$5fff)
   .const MEMORYBLOCK_4000 = 4
-  // Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
+  /// Bit representing 8K block #4 of the 64K addressable memory ($8000-$9fff)
   .const MEMORYBLOCK_8000 = $10
-  // Default address of screen character matrix
+  /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
 .segment Code
   // main
@@ -1841,7 +1608,7 @@ main: {
     .label BLOCK_4000 = $4000
     .label BLOCK_8000 = $8000
     // memoryRemapBlock(0x40, 0x100)
-    // [1] call memoryRemapBlock 
+    // [1] call memoryRemapBlock
   // Remap [$4000-$5fff] to point to [$10000-$11fff]
     // [24] phi from main to memoryRemapBlock [phi:main->memoryRemapBlock]
     // [24] phi memoryRemapBlock::blockPage#2 = $40 [phi:main->memoryRemapBlock#0] -- vbuxx=vbuc1 
@@ -1851,14 +1618,14 @@ main: {
     // BLOCK_4000[0] = '-'
     // [2] *main::BLOCK_4000 = '-' -- _deref_pbuc1=vbuc2 
     // Put '-', '*' into $10000
-    lda #'-'
-    sta BLOCK_4000
+    ldz #'-'
+    stz BLOCK_4000
     // BLOCK_4000[1] = '*'
     // [3] *(main::BLOCK_4000+1) = '*' -- _deref_pbuc1=vbuc2 
-    lda #'*'
-    sta BLOCK_4000+1
+    ldz #'*'
+    stz BLOCK_4000+1
     // memoryRemapBlock(0x80, 0x100)
-    // [4] call memoryRemapBlock 
+    // [4] call memoryRemapBlock
   // Remap [$8000-$9fff] to point to [$10000-$11fff]
     // [24] phi from main::@7 to memoryRemapBlock [phi:main::@7->memoryRemapBlock]
     // [24] phi memoryRemapBlock::blockPage#2 = $80 [phi:main::@7->memoryRemapBlock#0] -- vbuxx=vbuc1 
@@ -1868,14 +1635,14 @@ main: {
     // BLOCK_8000[2] = '-'
     // [5] *(main::BLOCK_8000+2) = '-' -- _deref_pbuc1=vbuc2 
     // Put '-', '*' into $10002
-    lda #'-'
-    sta BLOCK_8000+2
+    ldz #'-'
+    stz BLOCK_8000+2
     // BLOCK_8000[3] = '*'
     // [6] *(main::BLOCK_8000+3) = '*' -- _deref_pbuc1=vbuc2 
-    lda #'*'
-    sta BLOCK_8000+3
+    ldz #'*'
+    stz BLOCK_8000+3
     // memoryRemap(MEMORYBLOCK_4000|MEMORYBLOCK_8000, 0x0c0, 0x080)
-    // [7] call memoryRemap 
+    // [7] call memoryRemap
   // Remap [$4000-$5fff] and [$8000-$9fff] to both point to [$10000-$11fff] (notice usage of page offsets)
     // [33] phi from main::@8 to memoryRemap [phi:main::@8->memoryRemap]
     // [33] phi memoryRemap::upperPageOffset#2 = $80 [phi:main::@8->memoryRemap#0] -- vwuz1=vbuc1 
@@ -1914,12 +1681,12 @@ main: {
     // [12] phi from main::@1 to main::@3 [phi:main::@1->main::@3]
     // main::@3
     // memoryRemap256M(MEMORYBLOCK_4000, 0xff800-0x00040, 0)
-    // [13] call memoryRemap256M 
+    // [13] call memoryRemap256M
   // Remap [$4000-$5fff] to point to [$ff80000-$ff81fff] COLORRAM! (notice usage of page offsets)
-    // [50] phi from main::@3 to memoryRemap256M [phi:main::@3->memoryRemap256M]
-    // [50] phi memoryRemap256M::remapBlocks#2 = MEMORYBLOCK_4000 [phi:main::@3->memoryRemap256M#0] -- vbuzz=vbuc1 
-    ldz #MEMORYBLOCK_4000
-    // [50] phi memoryRemap256M::lowerPageOffset#2 = $ff800-$40 [phi:main::@3->memoryRemap256M#1] -- vduz1=vduc1 
+    // [46] phi from main::@3 to memoryRemap256M [phi:main::@3->memoryRemap256M]
+    // [46] phi memoryRemap256M::remapBlocks#2 = MEMORYBLOCK_4000 [phi:main::@3->memoryRemap256M#0] -- vbuxx=vbuc1 
+    ldx #MEMORYBLOCK_4000
+    // [46] phi memoryRemap256M::lowerPageOffset#2 = $ff800-$40 [phi:main::@3->memoryRemap256M#1] -- vduz1=vduc1 
     lda #<$ff800-$40
     sta.z memoryRemap256M.lowerPageOffset
     lda #>$ff800-$40
@@ -1942,13 +1709,13 @@ main: {
     // [16] phi from main::@4 to main::@6 [phi:main::@4->main::@6]
     // main::@6
     // memoryRemap256M(0, 0, 0)
-    // [17] call memoryRemap256M 
+    // [17] call memoryRemap256M
   // Remap [$4000-$5fff] back to normal memory!
-    // [50] phi from main::@6 to memoryRemap256M [phi:main::@6->memoryRemap256M]
-    // [50] phi memoryRemap256M::remapBlocks#2 = 0 [phi:main::@6->memoryRemap256M#0] -- vbuzz=vbuc1 
-    ldz #0
-    // [50] phi memoryRemap256M::lowerPageOffset#2 = 0 [phi:main::@6->memoryRemap256M#1] -- vduz1=vbuc1 
-    lda #0
+    // [46] phi from main::@6 to memoryRemap256M [phi:main::@6->memoryRemap256M]
+    // [46] phi memoryRemap256M::remapBlocks#2 = 0 [phi:main::@6->memoryRemap256M#0] -- vbuxx=vbuc1 
+    ldx #0
+    // [46] phi memoryRemap256M::lowerPageOffset#2 = 0 [phi:main::@6->memoryRemap256M#1] -- vduz1=vbuc1 
+    txa
     sta.z memoryRemap256M.lowerPageOffset
     sta.z memoryRemap256M.lowerPageOffset+1
     sta.z memoryRemap256M.lowerPageOffset+2
@@ -1993,11 +1760,12 @@ main: {
 // blockPage: Page address of the 8K memory block to remap (ie. the block that is remapped is $100 * the passed page address.)
 // memoryPage: Page address of the memory that the block should point to in the 1MB memory space of the MEGA65.
 // Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
-// memoryRemapBlock(byte register(X) blockPage)
+// void memoryRemapBlock(__register(X) char blockPage, unsigned int memoryPage)
 memoryRemapBlock: {
-    .label pageOffset = $11
-    // pageOffset = memoryPage-blockPage
+    .label pageOffset = 3
+    // unsigned int pageOffset = memoryPage-blockPage
     // [25] memoryRemapBlock::pageOffset#0 = $100 - memoryRemapBlock::blockPage#2 -- vwuz1=vwuc1_minus_vbuxx 
+    // Find the page offset (the number of pages to offset the block)
     stx.z $ff
     lda #<$100
     sec
@@ -2006,15 +1774,16 @@ memoryRemapBlock: {
     lda #>$100
     sbc #0
     sta.z pageOffset+1
-    // block = blockPage / $20
+    // char block = blockPage / $20
     // [26] memoryRemapBlock::block#0 = memoryRemapBlock::blockPage#2 >> 5 -- vbuaa=vbuxx_ror_5 
+    // Which block is being remapped? (0-7)
     txa
     lsr
     lsr
     lsr
     lsr
     lsr
-    // blockBits = 1<<block
+    // char blockBits = 1<<block
     // [27] memoryRemapBlock::blockBits#0 = 1 << memoryRemapBlock::block#0 -- vbuaa=vbuc1_rol_vbuaa 
     tay
     lda #1
@@ -2034,7 +1803,7 @@ memoryRemapBlock: {
     sta.z memoryRemap.upperPageOffset
     lda.z pageOffset+1
     sta.z memoryRemap.upperPageOffset+1
-    // [31] call memoryRemap 
+    // [31] call memoryRemap
     // [33] phi from memoryRemapBlock to memoryRemap [phi:memoryRemapBlock->memoryRemap]
     // [33] phi memoryRemap::upperPageOffset#2 = memoryRemap::upperPageOffset#0 [phi:memoryRemapBlock->memoryRemap#0] -- register_copy 
     // [33] phi memoryRemap::remapBlocks#2 = memoryRemap::remapBlocks#0 [phi:memoryRemapBlock->memoryRemap#1] -- register_copy 
@@ -2070,68 +1839,60 @@ memoryRemapBlock: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap(byte register(Z) remapBlocks, word zp($11) lowerPageOffset, word zp($15) upperPageOffset)
+// void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 6
-    .label xVal = 7
-    .label __1 = $14
-    .label yVal = 8
-    .label zVal = $a
-    .label __6 = 9
-    .label lowerPageOffset = $11
-    .label upperPageOffset = $15
-    // <lowerPageOffset
-    // [34] memoryRemap::$0 = < memoryRemap::lowerPageOffset#2 -- vbuaa=_lo_vwuz1 
-    lda.z lowerPageOffset
-    // aVal = <lowerPageOffset
-    // [35] memoryRemap::aVal = memoryRemap::$0 -- vbuz1=vbuaa 
+    .label aVal = $10
+    .label xVal = $a
+    .label __1 = 5
+    .label yVal = 9
+    .label zVal = 2
+    .label __6 = 6
+    .label lowerPageOffset = 3
+    .label upperPageOffset = 7
+    // char aVal = BYTE0(lowerPageOffset)
+    // [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 -- vbuz1=_byte0_vwuz2 
     // lower blocks offset page low
+    lda.z lowerPageOffset
     sta.z aVal
     // remapBlocks << 4
-    // [36] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
+    // [35] memoryRemap::$1 = memoryRemap::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
     tza
     asl
     asl
     asl
     asl
     sta.z __1
-    // >lowerPageOffset
-    // [37] memoryRemap::$2 = > memoryRemap::lowerPageOffset#2 -- vbuaa=_hi_vwuz1 
+    // BYTE1(lowerPageOffset)
+    // [36] memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z lowerPageOffset+1
-    // >lowerPageOffset & 0xf
-    // [38] memoryRemap::$3 = memoryRemap::$2 & $f -- vbuaa=vbuaa_band_vbuc1 
+    // BYTE1(lowerPageOffset) & 0xf
+    // [37] memoryRemap::$3 = memoryRemap::$2 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
-    // (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
-    // [39] memoryRemap::$4 = memoryRemap::$1 | memoryRemap::$3 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
-    // xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
-    // [40] memoryRemap::xVal = memoryRemap::$4 -- vbuz1=vbuaa 
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
+    // [38] memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __1
     sta.z xVal
-    // <upperPageOffset
-    // [41] memoryRemap::$5 = < memoryRemap::upperPageOffset#2 -- vbuaa=_lo_vwuz1 
-    lda.z upperPageOffset
-    // yVal = <upperPageOffset
-    // [42] memoryRemap::yVal = memoryRemap::$5 -- vbuz1=vbuaa 
+    // char yVal = BYTE0(upperPageOffset)
+    // [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 -- vbuz1=_byte0_vwuz2 
     // upper blocks offset page
+    lda.z upperPageOffset
     sta.z yVal
     // remapBlocks & 0xf0
-    // [43] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
+    // [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
     tza
     and #$f0
     sta.z __6
-    // >upperPageOffset
-    // [44] memoryRemap::$7 = > memoryRemap::upperPageOffset#2 -- vbuaa=_hi_vwuz1 
+    // BYTE1(upperPageOffset)
+    // [41] memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z upperPageOffset+1
-    // >upperPageOffset & 0xf
-    // [45] memoryRemap::$8 = memoryRemap::$7 & $f -- vbuaa=vbuaa_band_vbuc1 
+    // BYTE1(upperPageOffset) & 0xf
+    // [42] memoryRemap::$8 = memoryRemap::$7 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
-    // (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
-    // [46] memoryRemap::$9 = memoryRemap::$6 | memoryRemap::$8 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __6
-    // zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
-    // [47] memoryRemap::zVal = memoryRemap::$9 -- vbuz1=vbuaa 
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
+    // [43] memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8 -- vbuz1=vbuz2_bor_vbuaa 
     // upper blocks to map + upper blocks offset page high nibble
+    ora.z __6
     sta.z zVal
     // asm
     // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
@@ -2143,7 +1904,7 @@ memoryRemap: {
     eom
     // memoryRemap::@return
     // }
-    // [49] return 
+    // [45] return 
     rts
 }
   // memoryRemap256M
@@ -2172,21 +1933,19 @@ memoryRemap: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
-// memoryRemap256M(byte register(Z) remapBlocks, dword zp(2) lowerPageOffset)
+// void memoryRemap256M(__register(X) char remapBlocks, __zp($11) unsigned long lowerPageOffset, unsigned long upperPageOffset)
 memoryRemap256M: {
-    .label lMb = $f
+    .label lMb = $19
     .label __0 = $b
-    .label uMb = $10
-    .label aVal = $13
-    .label __4 = $11
-    .label xVal = $17
-    .label __6 = $14
-    .label __7 = $15
-    .label yVal = $18
-    .label zVal = $19
-    .label lowerPageOffset = 2
+    .label uMb = $18
+    .label aVal = $17
+    .label xVal = $16
+    .label __5 = 5
+    .label yVal = $15
+    .label zVal = $f
+    .label lowerPageOffset = $11
     // lowerPageOffset>>4
-    // [51] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
+    // [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
     lda.z lowerPageOffset+3
     lsr
     sta.z __0+3
@@ -2211,78 +1970,58 @@ memoryRemap256M: {
     ror.z __0+2
     ror.z __0+1
     ror.z __0
-    // >((unsigned int)(lowerPageOffset>>4))
-    // [52] memoryRemap256M::$1 = > (word)memoryRemap256M::$0 -- vbuaa=_hi__word_vduz1 
-    lda.z __0+1
-    // lMb = >((unsigned int)(lowerPageOffset>>4))
-    // [53] memoryRemap256M::lMb = memoryRemap256M::$1 -- vbuz1=vbuaa 
+    // char lMb = BYTE1((unsigned int)(lowerPageOffset>>4))
+    // [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 -- vbuz1=_byte1__word_vduz2 
     // lower blocks offset megabytes
+    lda.z __0+1
     sta.z lMb
-    // uMb = >((unsigned int)(upperPageOffset>>4))
-    // [54] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
+    // char uMb = BYTE1((unsigned int)(upperPageOffset>>4))
+    // [49] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
     // upper blocks offset megabytes
-    lda #0
-    sta.z uMb
-    // <lowerPageOffset
-    // [55] memoryRemap256M::$4 = < memoryRemap256M::lowerPageOffset#2 -- vwuz1=_lo_vduz2 
-    lda.z lowerPageOffset
-    sta.z __4
-    lda.z lowerPageOffset+1
-    sta.z __4+1
-    // < <lowerPageOffset
-    // [56] memoryRemap256M::$5 = < memoryRemap256M::$4 -- vbuaa=_lo_vwuz1 
-    lda.z __4
-    // aVal = < <lowerPageOffset
-    // [57] memoryRemap256M::aVal = memoryRemap256M::$5 -- vbuz1=vbuaa 
+    ldz #0
+    stz.z uMb
+    // char aVal = BYTE0(lowerPageOffset)
+    // [50] memoryRemap256M::aVal = byte0  memoryRemap256M::lowerPageOffset#2 -- vbuz1=_byte0_vduz2 
     // lower blocks offset page low
+    lda.z lowerPageOffset
     sta.z aVal
     // remapBlocks << 4
-    // [58] memoryRemap256M::$6 = memoryRemap256M::remapBlocks#2 << 4 -- vbuz1=vbuzz_rol_4 
-    tza
+    // [51] memoryRemap256M::$5 = memoryRemap256M::remapBlocks#2 << 4 -- vbuz1=vbuxx_rol_4 
+    txa
     asl
     asl
     asl
     asl
-    sta.z __6
-    // <lowerPageOffset
-    // [59] memoryRemap256M::$7 = < memoryRemap256M::lowerPageOffset#2 -- vwuz1=_lo_vduz2 
-    lda.z lowerPageOffset
-    sta.z __7
+    sta.z __5
+    // BYTE1(lowerPageOffset)
+    // [52] memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2 -- vbuaa=_byte1_vduz1 
     lda.z lowerPageOffset+1
-    sta.z __7+1
-    // > <lowerPageOffset
-    // [60] memoryRemap256M::$8 = > memoryRemap256M::$7 -- vbuaa=_hi_vwuz1 
-    // > <lowerPageOffset & 0xf
-    // [61] memoryRemap256M::$9 = memoryRemap256M::$8 & $f -- vbuaa=vbuaa_band_vbuc1 
+    // BYTE1(lowerPageOffset) & 0xf
+    // [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
-    // (remapBlocks << 4)   | (> <lowerPageOffset & 0xf)
-    // [62] memoryRemap256M::$10 = memoryRemap256M::$6 | memoryRemap256M::$9 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __6
-    // xVal = (remapBlocks << 4)   | (> <lowerPageOffset & 0xf)
-    // [63] memoryRemap256M::xVal = memoryRemap256M::$10 -- vbuz1=vbuaa 
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
+    // [54] memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
+    ora.z __5
     sta.z xVal
-    // yVal = < <upperPageOffset
-    // [64] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 
+    // char yVal = BYTE0(upperPageOffset)
+    // [55] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 
     // upper blocks offset page
-    lda #0
-    sta.z yVal
+    stz.z yVal
     // remapBlocks & 0xf0
-    // [65] memoryRemap256M::$13 = memoryRemap256M::remapBlocks#2 & $f0 -- vbuaa=vbuzz_band_vbuc1 
-    tza
+    // [56] memoryRemap256M::$10 = memoryRemap256M::remapBlocks#2 & $f0 -- vbuaa=vbuxx_band_vbuc1 
+    txa
     and #$f0
-    // (remapBlocks & 0xf0) | (> <upperPageOffset & 0xf)
-    // [66] memoryRemap256M::$17 = memoryRemap256M::$13
-    // zVal = (remapBlocks & 0xf0) | (> <upperPageOffset & 0xf)
-    // [67] memoryRemap256M::zVal = memoryRemap256M::$17 -- vbuz1=vbuaa 
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
+    // [57] memoryRemap256M::zVal = memoryRemap256M::$10 -- vbuz1=vbuaa 
     // upper blocks to map + upper blocks offset page high nibble
     sta.z zVal
     // asm
-    // asm { ldalMb ldx#$0f ldyuMb ldz#$00 map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+    // asm { ldalMb ldx#$0f ldyuMb ldz#$0f map ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
     lda lMb
     ldx #$f
     ldy uMb
-    ldz #0
+    ldz #$f
     map
     lda aVal
     ldx xVal
@@ -2292,7 +2031,7 @@ memoryRemap256M: {
     eom
     // memoryRemap256M::@return
     // }
-    // [69] return 
+    // [59] return 
     rts
 }
   // File Data

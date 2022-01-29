@@ -1,13 +1,17 @@
 // NES conio printing
-// Nintendo Entertainment System (NES
-// https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_(Model_NES-101)
-// https://github.com/gregkrsak/first_nes
-// Ricoh 2C02 - NES Picture Processing Unit (PPU)
-// Ricoh RP2C02 (NTSC version) / RP2C07 (PAL version),
-// https://en.wikipedia.org/wiki/Picture_Processing_Unit
-// https://wiki.nesdev.com/w/index.php/PPU_registers
-// http://nesdev.com/2C02%20technical%20reference.TXT
-// Based on: https://github.com/gregkrsak/first_nes written by Greg M. Krsak, 2018. 
+/// @file
+/// Nintendo Entertainment System (NES
+///
+/// https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_(Model_NES-101)
+/// https://github.com/gregkrsak/first_nes
+/// @file
+/// Ricoh 2C02 - NES Picture Processing Unit (PPU)
+///
+/// Ricoh RP2C02 (NTSC version) / RP2C07 (PAL version),
+/// https://en.wikipedia.org/wiki/Picture_Processing_Unit
+/// https://wiki.nesdev.com/w/index.php/PPU_registers
+/// http://nesdev.com/2C02%20technical%20reference.TXT
+/// Based on: https://github.com/gregkrsak/first_nes written by Greg M. Krsak, 2018.
 .cpu _6502
   // Nintendo Entertainment System (NES) ROM (Mapper 0 NROM, Vertical Mirroring)
 // https://sadistech.com/nesromtool/romdoc.html
@@ -36,13 +40,13 @@
 .byte   $01           // 1x 8KB VROM (CHR)
 .byte   %00000001     // Mapper nibble 0000 == No mapping (a simple 16KB PRG + 8KB CHR game)
                       // Mirroring nibble 0001 == Vertical mirroring only
-  // Standard Controller Right Button
+  /// Standard Controller Right Button
   .const JOY_RIGHT = 1
-  // Standard Controller Left Button
+  /// Standard Controller Left Button
   .const JOY_LEFT = 2
-  // Standard Controller Down Button
+  /// Standard Controller Down Button
   .const JOY_DOWN = 4
-  // Standard Controller Up Button
+  /// Standard Controller Up Button
   .const JOY_UP = 8
   .const OFFSET_STRUCT_RICOH_2A03_DMC_FREQ = $10
   .const OFFSET_STRUCT_RICOH_2C02_PPUMASK = 1
@@ -51,62 +55,62 @@
   .const OFFSET_STRUCT_RICOH_2C02_PPUADDR = 6
   .const OFFSET_STRUCT_RICOH_2C02_PPUDATA = 7
   .const OFFSET_STRUCT_RICOH_2C02_PPUSCROLL = 5
-  .const SIZEOF_BYTE = 1
-  // $2000-$23bf	$03c0	Name table 0
+  .const SIZEOF_CHAR = 1
+  /// $2000-$23bf	$03c0	Name table 0
   .label PPU_NAME_TABLE_0 = $2000
-  // $23c0-$23ff	$0040	Attribute table 0
+  /// $23c0-$23ff	$0040	Attribute table 0
   .label PPU_ATTRIBUTE_TABLE_0 = $23c0
-  // $27c0-$27ff	$0040	Attribute table 1
+  /// $27c0-$27ff	$0040	Attribute table 1
   .label PPU_ATTRIBUTE_TABLE_1 = $27c0
-  // $3000-$3eff	$0f00	Mirrors of $2000-$2eff
-  // $3f00-$3f1f	$0020	Palette RAM indexes
+  /// $3000-$3eff	$0f00	Mirrors of $2000-$2eff
+  /// $3f00-$3f1f	$0020	Palette RAM indexes
   .label PPU_PALETTE = $3f00
-  // PPU Status Register for reading in ASM
+  /// PPU Status Register for reading in ASM
   .label PPU_PPUSTATUS = $2002
-  // PPU Data Register for reading in ASM
+  /// PPU Data Register for reading in ASM
   .label PPU_PPUDATA = $2007
-  // APU Frame Counter
-  // generates low-frequency clocks for the channels and an optional 60 Hz interrupt.
-  // https://wiki.nesdev.com/w/index.php/APU_Frame_Counter
-  // ------+-----+---------------------------------------------------------------
-  //  $4017 |	 W  | FR_COUNTER Frame Counter	Set mode and interrupt
-  //  ------+-----+---------------------------------------------------------------
-  //        |   7	| Sequencer mode: 0 selects 4-step sequence, 1 selects 5-step sequence
-  //        |   6	| Interrupt inhibit flag. If set, the frame interrupt flag is cleared, otherwise it is unaffected.
-  //  ------+-----+---------------------------------------------------------------
-  // Side effects	After 3 or 4 CPU clock cycles*, the timer is reset.
-  // If the mode flag is set, then both "quarter frame" and "half frame" signals are also generated.
+  /// APU Frame Counter
+  /// generates low-frequency clocks for the channels and an optional 60 Hz interrupt.
+  /// https://wiki.nesdev.com/w/index.php/APU_Frame_Counter
+  /// ------+-----+---------------------------------------------------------------
+  ///  $4017 |	 W  | FR_COUNTER Frame Counter	Set mode and interrupt
+  ///  ------+-----+---------------------------------------------------------------
+  ///        |   7	| Sequencer mode: 0 selects 4-step sequence, 1 selects 5-step sequence
+  ///        |   6	| Interrupt inhibit flag. If set, the frame interrupt flag is cleared, otherwise it is unaffected.
+  ///  ------+-----+---------------------------------------------------------------
+  /// Side effects	After 3 or 4 CPU clock cycles*, the timer is reset.
+  /// If the mode flag is set, then both "quarter frame" and "half frame" signals are also generated.
   .label FR_COUNTER = $4017
-  // Pointer to the start of RAM memory
+  /// Pointer to the start of RAM memory
   .label MEMORY = 0
-  // NES Picture Processing Unit (PPU)
+  /// NES Picture Processing Unit (PPU)
   .label PPU = $2000
-  // NES CPU and audion processing unit (APU)
+  /// NES CPU and audion processing unit (APU)
   .label APU = $4000
   // The current cursor x-position
-  .label conio_cursor_x = $f
+  .label conio_cursor_x = $12
   // The current cursor y-position
-  .label conio_cursor_y = $10
+  .label conio_cursor_y = $f
   // The current text cursor line start
-  .label conio_line_text = $11
-  .label x_scroll = $13
-  .label y_scroll = $14
+  .label conio_line_text = $10
+  .label x_scroll = $1c
+  .label y_scroll = $1b
 .segment Code
 __start: {
-    // conio_cursor_x = 0
+    // __ma char conio_cursor_x = 0
     lda #0
     sta.z conio_cursor_x
-    // conio_cursor_y = 0
+    // __ma char conio_cursor_y = 0
     sta.z conio_cursor_y
-    // conio_line_text = CONIO_SCREEN_TEXT
+    // __ma char *conio_line_text = CONIO_SCREEN_TEXT
     lda #<PPU_NAME_TABLE_0
     sta.z conio_line_text
     lda #>PPU_NAME_TABLE_0
     sta.z conio_line_text+1
-    // x_scroll
+    // volatile char x_scroll
     lda #0
     sta.z x_scroll
-    // y_scroll
+    // volatile char y_scroll
     sta.z y_scroll
     jsr main
     rts
@@ -118,9 +122,9 @@ vblank: {
     pha
     tya
     pha
-    // readJoy1()
+    // char joy = readJoy1()
+    // Read controller 1
     jsr readJoy1
-    // joy = readJoy1()
     tax
     // joy&JOY_DOWN
     txa
@@ -191,9 +195,9 @@ main: {
     .const screensizey2_return = $1e
     .const screensizex2_return = $20
     .const screensizey3_return = $1e
-    .label x = 2
-    .label y = 3
-    .label i = 4
+    .label x = $18
+    .label y = $19
+    .label i = $17
     // asm
     cld
     ldx #$ff
@@ -221,7 +225,7 @@ main: {
   initNES1___b1:
     // (MEMORY+0x000)[i] = 0
     lda #0
-    sta MEMORY,x
+    sta.z MEMORY,x
     // (MEMORY+0x100)[i] = 0
     sta MEMORY+$100,x
     // (MEMORY+0x200)[i] = 0
@@ -251,9 +255,9 @@ main: {
     lda PPU_PPUSTATUS
     // ppuDataTransfer(PPU_PALETTE, PALETTE, sizeof(PALETTE))
   // Transfer the palette
-    lda #<$20*SIZEOF_BYTE
+    lda #<$20*SIZEOF_CHAR
     sta.z ppuDataTransfer.size
-    lda #>$20*SIZEOF_BYTE
+    lda #>$20*SIZEOF_CHAR
     sta.z ppuDataTransfer.size+1
     lda #<PALETTE
     sta.z ppuDataTransfer.cpuData
@@ -379,7 +383,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = $15
+    .label __1 = $1a
     // APU->JOY1 = 1
     // Latch the controller buttons
     lda #1
@@ -411,21 +415,21 @@ readJoy1: {
 // - ppuData : Pointer in the PPU memory
 // - cpuData : Pointer to the CPU memory (RAM of ROM)
 // - size : The number of bytes to transfer
-// ppuDataTransfer(void* zp($b) ppuData, void* zp($d) cpuData, word zp($1b) size)
+// void ppuDataTransfer(__zp(2) void * const ppuData, __zp(4) void * const cpuData, __zp(8) unsigned int size)
 ppuDataTransfer: {
-    .label ppuDataPrepare1_ppuData = $b
-    .label cpuSrc = $d
-    .label i = 7
-    .label ppuData = $b
-    .label cpuData = $d
-    .label size = $1b
-    // >ppuData
+    .label ppuDataPrepare1_ppuData = 2
+    .label cpuSrc = 4
+    .label i = 6
+    .label ppuData = 2
+    .label cpuData = 4
+    .label size = 8
+    // BYTE1(ppuData)
     lda.z ppuDataPrepare1_ppuData+1
-    // PPU->PPUADDR = >ppuData
+    // PPU->PPUADDR = BYTE1(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
-    // <ppuData
+    // BYTE0(ppuData)
     lda.z ppuDataPrepare1_ppuData
-    // PPU->PPUADDR = <ppuData
+    // PPU->PPUADDR = BYTE0(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
     lda #<0
     sta.z i
@@ -463,18 +467,18 @@ ppuDataTransfer: {
 // Fill a number of bytes in the PPU memory
 // - ppuData : Pointer in the PPU memory
 // - size : The number of bytes to transfer
-// ppuDataFill(byte register(X) val, word zp($d) size)
+// void ppuDataFill(void * const ppuData, __register(X) char val, __zp(4) unsigned int size)
 ppuDataFill: {
-    .label ppuDataPrepare1_ppuData = $b
-    .label i = $1b
-    .label size = $d
-    // >ppuData
+    .label ppuDataPrepare1_ppuData = 2
+    .label i = 8
+    .label size = 4
+    // BYTE1(ppuData)
     lda.z ppuDataPrepare1_ppuData+1
-    // PPU->PPUADDR = >ppuData
+    // PPU->PPUADDR = BYTE1(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
-    // <ppuData
+    // BYTE0(ppuData)
     lda.z ppuDataPrepare1_ppuData
-    // PPU->PPUADDR = <ppuData
+    // PPU->PPUADDR = BYTE0(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
     lda #<0
     sta.z i
@@ -533,13 +537,13 @@ clrscr: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// uctoa(byte register(X) value, byte* zp(7) buffer)
+// void uctoa(__register(X) char value, __zp(6) char *buffer, char radix)
 uctoa: {
     .const max_digits = 2
-    .label digit_value = $16
-    .label buffer = 7
-    .label digit = 5
-    .label started = 6
+    .label digit_value = $e
+    .label buffer = 6
+    .label digit = $15
+    .label started = $16
     lda #<num_buffer
     sta.z buffer
     lda #>num_buffer
@@ -568,13 +572,12 @@ uctoa: {
     // }
     rts
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned char digit_value = digit_values[digit]
     ldy.z digit
     lda RADIX_HEXADECIMAL_VALUES_CHAR,y
     sta.z digit_value
     // if (started || value >= digit_value)
     lda.z started
-    cmp #0
     bne __b5
     cpx.z digit_value
     bcs __b5
@@ -598,7 +601,7 @@ uctoa: {
 }
 // Move cursor and output a NUL-terminated string
 // Same as "gotoxy (x, y); puts (s);"
-// cputsxy(byte register(X) x, byte register(A) y)
+// void cputsxy(__register(X) char x, __register(A) char y, const char *s)
 cputsxy: {
     // gotoxy(x, y)
     jsr gotoxy
@@ -609,7 +612,7 @@ cputsxy: {
 }
 // Move cursor and output one character
 // Same as "gotoxy (x, y); cputc (c);"
-// cputcxy(byte register(X) x, byte register(A) y, byte register(Y) c)
+// void cputcxy(__register(X) char x, __register(A) char y, __register(Y) char c)
 cputcxy: {
     // gotoxy(x, y)
     jsr gotoxy
@@ -628,10 +631,10 @@ cputcxy: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// uctoa_append(byte* zp(7) buffer, byte register(X) value, byte zp($16) sub)
+// __register(X) char uctoa_append(__zp(6) char *buffer, __register(X) char value, __zp($e) char sub)
 uctoa_append: {
-    .label buffer = 7
-    .label sub = $16
+    .label buffer = 6
+    .label sub = $e
     ldy #0
   __b1:
     // while (value >= sub)
@@ -654,11 +657,11 @@ uctoa_append: {
     jmp __b1
 }
 // Set the cursor to the specified position
-// gotoxy(byte register(X) x, byte register(A) y)
+// void gotoxy(__register(X) char x, __register(A) char y)
 gotoxy: {
-    .label __5 = $17
-    .label __6 = $17
-    .label line_offset = $17
+    .label __5 = $13
+    .label __6 = $13
+    .label line_offset = $13
     // if(y>CONIO_HEIGHT)
     cmp #$1e+1
     bcc __b1
@@ -673,11 +676,10 @@ gotoxy: {
     stx.z conio_cursor_x
     // conio_cursor_y = y
     sta.z conio_cursor_y
-    // (unsigned int)y*CONIO_WIDTH
+    // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     sta.z __6
     lda #0
     sta.z __6+1
-    // line_offset = (unsigned int)y*CONIO_WIDTH
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
@@ -689,8 +691,8 @@ gotoxy: {
     asl.z line_offset
     rol.z line_offset+1
     // CONIO_SCREEN_TEXT + line_offset
-    clc
     lda.z __5
+    clc
     adc #<PPU_NAME_TABLE_0
     sta.z __5
     lda.z __5+1
@@ -705,9 +707,9 @@ gotoxy: {
     rts
 }
 // Output a NUL-terminated string at the current cursor position
-// cputs(byte* zp($17) s)
+// void cputs(__zp($13) const char *s)
 cputs: {
-    .label s = $17
+    .label s = $13
     lda #<num_buffer
     sta.z s
     lda #>num_buffer
@@ -732,7 +734,7 @@ cputs: {
 }
 // Output one character at the current cursor position
 // Moves the cursor forward. Scrolls the entire screen if needed
-// cputc(byte register(X) c)
+// void cputc(__register(X) char c)
 cputc: {
     // if(c=='\n')
     cpx #'\n'
@@ -766,16 +768,16 @@ cputc: {
 // Set one byte in PPU memory
 // - ppuData : Pointer in the PPU memory
 // - val : The value to set
-// ppuDataSet(byte* zp($19) ppuData, byte register(A) val)
+// void ppuDataSet(__zp($a) char * const ppuData, __register(A) char val)
 ppuDataSet: {
-    .label ppuData = $19
-    // >ppuData
+    .label ppuData = $a
+    // BYTE1(ppuData)
     ldx.z ppuData+1
-    // PPU->PPUADDR = >ppuData
+    // PPU->PPUADDR = BYTE1(ppuData)
     stx PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
-    // <ppuData
+    // BYTE0(ppuData)
     ldx.z ppuData
-    // PPU->PPUADDR = <ppuData
+    // PPU->PPUADDR = BYTE0(ppuData)
     stx PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
     // PPU->PPUDATA = val
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUDATA
@@ -805,8 +807,8 @@ cputln: {
 // Scroll the entire screen if the cursor is beyond the last line
 cscroll: {
     // Scroll lines up
-    .label line1 = 9
-    .label line2 = $19
+    .label line1 = $c
+    .label line2 = $a
     // if(conio_cursor_y==CONIO_HEIGHT)
     lda #$1e
     cmp.z conio_cursor_y
@@ -894,21 +896,21 @@ cscroll: {
 // - cpuData : Pointer to the CPU memory (RAM of ROM)
 // - ppuData : Pointer in the PPU memory
 // - size : The number of bytes to transfer
-// ppuDataFetch(void* zp($1b) ppuData)
+// void ppuDataFetch(void * const cpuData, __zp(8) void * const ppuData, unsigned int size)
 ppuDataFetch: {
     .const size = $20
     .label cpuData = conio_cscroll_buffer
     // Fetch from PPU to CPU
-    .label cpuDst = $d
-    .label i = $b
-    .label ppuData = $1b
-    // >ppuData
+    .label cpuDst = 4
+    .label i = 2
+    .label ppuData = 8
+    // BYTE1(ppuData)
     lda.z ppuData+1
-    // PPU->PPUADDR = >ppuData
+    // PPU->PPUADDR = BYTE1(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
-    // <ppuData
+    // BYTE0(ppuData)
     lda.z ppuData
-    // PPU->PPUADDR = <ppuData
+    // PPU->PPUADDR = BYTE0(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
     // asm
     // Perform a dummy-read to discard the current value in the data read buffer and update it with the first byte from the PPU address

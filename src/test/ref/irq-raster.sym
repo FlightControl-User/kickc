@@ -1,14 +1,14 @@
-const nomodify byte* BG_COLOR = (byte*) 53280
-const nomodify byte BLACK = 0
-const nomodify byte* CIA1_INTERRUPT = (byte*) 56333
-const nomodify byte CIA_INTERRUPT_CLEAR = $7f
-const nomodify byte* IRQ_ENABLE = (byte*) 53274
-const nomodify byte IRQ_RASTER = 1
-const nomodify byte* IRQ_STATUS = (byte*) 53273
-const nomodify void()** KERNEL_IRQ = (void()**) 788
-const nomodify byte* RASTER = (byte*) 53266
-const nomodify byte* VICII_CONTROL = (byte*) 53265
-const nomodify byte WHITE = 1
+__constant char * const BG_COLOR = (char *) 53280
+__constant const char BLACK = 0
+__constant char * const CIA1_INTERRUPT = (char *) 56333
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const IRQ_ENABLE = (char *) 53274
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *) 53273
+__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
+__constant char * const RASTER = (char *) 53266
+__constant char * const VICII_CONTROL1 = (char *) 53265
+__constant const char WHITE = 1
 __interrupt(rom_min_c64) void irq()
 void main()
 

@@ -16,24 +16,27 @@
 :BasicUpstart(main)
 .segment Code
   .const KRILL_OK = 0
-  // The offset of the sprite pointers from the screen start address
+  /// The offset of the sprite pointers from the screen start address
   .const OFFSET_SPRITE_PTRS = $3f8
   .const GREEN = 5
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
   .label SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
 .segment Code
 main: {
     .const toSpritePtr1_return = $ff&SPRITE/$40
-    // krill_install()
+    // char status = krill_install()
+    // Install the Krill drive code
     jsr krill_install
-    // status = krill_install()
     // if(status!=KRILL_OK)
     cmp #KRILL_OK
     beq __b1
@@ -98,14 +101,15 @@ krill_install: {
 // zero-length filename
 // - filename - The name of the file to load (zero-terminated in petscii encoding)
 // Returns the status of the load
+// __register(A) char krill_loadraw(char *filename)
 krill_loadraw: {
     .label status = $ff
     .label fname = $fe
     // *fname = filename
     lda #<main.filename
-    sta fname
+    sta.z fname
     lda #>main.filename
-    sta fname+1
+    sta.z fname+1
     // asm
     ldx fname
     tay

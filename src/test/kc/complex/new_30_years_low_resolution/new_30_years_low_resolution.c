@@ -18,11 +18,13 @@
 #pragma code_seg(Code)
 #pragma data_seg(Data)
 
-char* const DEMO_MUSIC = 0xAC00;
+char* const DEMO_MUSIC = (char*)0xAC00;
+// Pointer to procedure
+typedef void (*PROC_PTR)(void);
 // Pointer to the music init routine
-void()* const musicInit = (void()*) DEMO_MUSIC;
+PROC_PTR const musicInit = (PROC_PTR) DEMO_MUSIC;
 // Pointer to the music play routine
-void()* const musicPlay = (void()*) DEMO_MUSIC+3;
+PROC_PTR const musicPlay = (PROC_PTR) DEMO_MUSIC+3;
 
 #pragma data_seg(InitDemo)
 
@@ -89,7 +91,7 @@ void demo_init() {
 void demo_start() {
     demo_init();
     // Set raster line to 0x00
-    *VICII_CONTROL &= 0x7f;
+    *VICII_CONTROL1 &= 0x7f;
     *RASTER = 0;
     // Set the IRQ routine
     *HARDWARE_IRQ = &irq_demo;

@@ -7,7 +7,7 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
 .segment Code
 main: {
     .label SCREEN = $400
@@ -22,32 +22,32 @@ main: {
     lda #>words
     sta.z wp+1
   __b1:
-    // w = *(wp++)
+    // word w = *(wp++)
     ldy #0
     lda (wp),y
     sta.z w
     iny
     lda (wp),y
     sta.z w+1
-    lda #SIZEOF_WORD
+    lda #SIZEOF_UNSIGNED_INT
     clc
     adc.z wp
     sta.z wp
     bcc !+
     inc.z wp+1
   !:
-    // <w
+    // BYTE0(w)
     lda.z w
-    // SCREEN[idx++] = <w
+    // SCREEN[idx++] = BYTE0(w)
     ldy.z idx
     sta SCREEN,y
-    // SCREEN[idx++] = <w;
+    // SCREEN[idx++] = BYTE0(w);
     iny
-    // >w
+    // BYTE1(w)
     lda.z w+1
-    // SCREEN[idx++] = >w
+    // SCREEN[idx++] = BYTE1(w)
     sta SCREEN,y
-    // SCREEN[idx++] = >w;
+    // SCREEN[idx++] = BYTE1(w);
     iny
     tya
     // idx++;

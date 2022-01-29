@@ -10,15 +10,14 @@
   .const STACK_BASE = $103
   .label SCREEN = $400
 .segment Code
-// plus(word zp(4) a, word zp(2) b)
+// __zp(2) unsigned int plus(__zp(2) unsigned int a, __zp(4) unsigned int b)
 plus: {
     .const OFFSET_STACK_A = 2
     .const OFFSET_STACK_B = 0
-    .const OFFSET_STACK_RETURN = 2
-    .label a = 4
-    .label b = 2
-    .label return = 4
-    // }
+    .const OFFSET_STACK_RETURN_2 = 2
+    .label a = 2
+    .label b = 4
+    .label return = 2
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a
@@ -30,8 +29,8 @@ plus: {
     lda STACK_BASE+OFFSET_STACK_B+1,x
     sta.z b+1
     // return a+b;
-    lda.z return
     clc
+    lda.z return
     adc.z b
     sta.z return
     lda.z return+1
@@ -40,13 +39,13 @@ plus: {
     // }
     tsx
     lda.z return
-    sta STACK_BASE+OFFSET_STACK_RETURN,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_2,x
     lda.z return+1
-    sta STACK_BASE+OFFSET_STACK_RETURN+1,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_2+1,x
     rts
 }
 main: {
-    .label __0 = 4
+    .label __0 = 2
     // plus(0x1234, 0x2345)
     lda #>$1234
     pha

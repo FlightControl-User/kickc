@@ -1,12 +1,12 @@
-const nomodify byte* SCREEN = (byte*) 1024
-const byte SIZEOF_BOOL = 1
-const byte SIZEOF_BYTE = 1
-const byte SIZEOF_DWORD = 4
-const byte SIZEOF_POINTER = 2
-const byte SIZEOF_SIGNED_BYTE = 1
-const byte SIZEOF_SIGNED_DWORD = 4
-const byte SIZEOF_SIGNED_WORD = 2
-const byte SIZEOF_WORD = 2
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_BOOL = 1
+__constant char SIZEOF_CHAR = 1
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_LONG = 4
+__constant char SIZEOF_POINTER = 2
+__constant char SIZEOF_SIGNED_CHAR = 1
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char SIZEOF_UNSIGNED_LONG = 4
 void main()
-byte main::idx
+char main::idx
 

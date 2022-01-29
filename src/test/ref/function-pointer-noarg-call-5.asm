@@ -9,17 +9,17 @@
 :BasicUpstart(main)
 .segment Code
 main: {
-    .label i = 2
-    .label f = 3
+    .label i = 4
+    .label f = 2
     lda #0
     sta.z i
   __b2:
-    // f = fns[++i&1]
+    // void (*f)() = fns[++i&1]
     inc.z i
     // ++i&1
     lda #1
     and.z i
-    // f = fns[++i&1]
+    // void (*f)() = fns[++i&1]
     asl
     tay
     lda fns,y
@@ -27,9 +27,9 @@ main: {
     lda fns+1,y
     sta.z f+1
     // (*f)()
-    jsr bi_f
+    jsr icall1
     jmp __b2
-  bi_f:
+  icall1:
     jmp (f)
 }
 fn2: {
@@ -47,4 +47,5 @@ fn1: {
     rts
 }
 .segment Data
+  // declare fns as array 2 of pointer to function (void) returning void
   fns: .word fn1, fn2

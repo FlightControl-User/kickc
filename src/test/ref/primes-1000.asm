@@ -9,38 +9,38 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_SIGNED_WORD = 2
+  .const SIZEOF_INT = 2
   .label print_screen = $400
   // Remainder after unsigned 16-bit division
-  .label rem16u = $19
+  .label rem16u = 4
   // Remainder after signed 16 bit division
-  .label rem16s = $19
-  .label testnum = 6
-  .label lasttest = 2
-  .label primeptr = $15
-  .label lastprime = 4
-  .label print_char_cursor = $c
+  .label rem16s = 4
+  .label testnum = $19
+  .label lasttest = $1b
+  .label primeptr = 2
+  .label lastprime = $1d
+  .label print_char_cursor = $e
 .segment Code
 main: {
-    .label __0 = 8
-    .label __12 = $15
-    .label __13 = $12
-    .label __14 = $19
-    .label __15 = $17
-    .label p = $15
-    .label __16 = $15
-    .label __17 = $12
-    .label __18 = $19
+    .label __0 = $10
+    .label __12 = 2
+    .label __13 = $c
+    .label __14 = 4
+    .label __15 = $a
+    .label p = 2
+    .label __16 = 2
+    .label __17 = $c
+    .label __18 = 4
     // primenum[1] = 2
     lda #<2
-    sta primenum+1*SIZEOF_SIGNED_WORD
+    sta primenum+1*SIZEOF_INT
     lda #>2
-    sta primenum+1*SIZEOF_SIGNED_WORD+1
+    sta primenum+1*SIZEOF_INT+1
     // primenum[2] = 3
     lda #<3
-    sta primenum+2*SIZEOF_SIGNED_WORD
+    sta primenum+2*SIZEOF_INT
     lda #>3
-    sta primenum+2*SIZEOF_SIGNED_WORD+1
+    sta primenum+2*SIZEOF_INT+1
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
@@ -58,19 +58,19 @@ main: {
     lda #>2
     sta.z lasttest+1
   __b1:
-    // p = primenum[lasttest]
+    // int p = primenum[lasttest]
     lda.z lasttest
     asl
     sta.z __12
     lda.z lasttest+1
     rol
     sta.z __12+1
+    lda #<primenum
     clc
-    lda.z __16
-    adc #<primenum
+    adc.z __16
     sta.z __16
-    lda.z __16+1
-    adc #>primenum
+    lda #>primenum
+    adc.z __16+1
     sta.z __16+1
     ldy #0
     lda (p),y
@@ -103,8 +103,8 @@ main: {
   !:
   __b2:
     // testnum +=2
-    clc
     lda.z testnum
+    clc
     adc #<2
     sta.z testnum
     lda.z testnum+1
@@ -122,12 +122,12 @@ main: {
     lda.z primeptr+1
     rol
     sta.z __13+1
+    lda #<primenum
     clc
-    lda.z __17
-    adc #<primenum
+    adc.z __17
     sta.z __17
-    lda.z __17+1
-    adc #>primenum
+    lda #>primenum
+    adc.z __17+1
     sta.z __17+1
     ldy #0
     lda (div16s.divisor),y
@@ -148,8 +148,8 @@ main: {
     ora.z rem16s
     bne __b4
     // testnum +=2
-    clc
     lda.z testnum
+    clc
     adc #<2
     sta.z testnum
     lda.z testnum+1
@@ -181,12 +181,12 @@ main: {
     lda.z lastprime+1
     rol
     sta.z __14+1
+    lda #<primenum
     clc
-    lda.z __18
-    adc #<primenum
+    adc.z __18
     sta.z __18
-    lda.z __18+1
-    adc #>primenum
+    lda #>primenum
+    adc.z __18+1
     sta.z __18+1
     ldy #0
     lda.z testnum
@@ -219,17 +219,17 @@ main: {
 }
 // Multiply of two signed ints to a signed long
 // Fixes offsets introduced by using unsigned multiplication
-// mul16s(signed word zp($15) a, signed word zp($15) b)
+// __zp($10) long mul16s(__zp(2) int a, __zp(2) int b)
 mul16s: {
-    .label __6 = $1b
-    .label __9 = $1d
-    .label __11 = $1b
-    .label __12 = $1d
-    .label m = 8
-    .label return = 8
-    .label a = $15
-    .label b = $15
-    // mul16u((unsigned int)a, (unsigned int) b)
+    .label __6 = 6
+    .label __9 = 8
+    .label __11 = 6
+    .label __12 = 8
+    .label m = $10
+    .label return = $10
+    .label a = 2
+    .label b = 2
+    // unsigned long m = mul16u((unsigned int)a, (unsigned int) b)
     lda.z a
     sta.z mul16u.a
     lda.z a+1
@@ -239,16 +239,15 @@ mul16s: {
     lda.z b+1
     sta.z mul16u.b+1
     jsr mul16u
-    // m = mul16u((unsigned int)a, (unsigned int) b)
     // if(a<0)
     lda.z a+1
     bpl __b1
-    // >m
+    // WORD1(m)
     lda.z m+2
     sta.z __6
     lda.z m+3
     sta.z __6+1
-    // >m = (>m)-(unsigned int)b
+    // WORD1(m) = WORD1(m)-(unsigned int)b
     lda.z __11
     sec
     sbc.z b
@@ -264,12 +263,12 @@ mul16s: {
     // if(b<0)
     lda.z b+1
     bpl __b2
-    // >m
+    // WORD1(m)
     lda.z m+2
     sta.z __9
     lda.z m+3
     sta.z __9+1
-    // >m = (>m)-(unsigned int)a
+    // WORD1(m) = WORD1(m)-(unsigned int)a
     lda.z __12
     sec
     sbc.z a
@@ -292,10 +291,10 @@ mul16s: {
 // Implemented using simple binary division
 // Follows the C99 standard by truncating toward zero on negative results.
 // See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
-// div16s(signed word zp(6) dividend, signed word zp($12) divisor)
+// int div16s(__zp($19) int dividend, __zp($c) int divisor)
 div16s: {
-    .label dividend = 6
-    .label divisor = $12
+    .label dividend = $19
+    .label divisor = $c
     // divr16s(dividend, divisor, 0)
     lda.z dividend
     sta.z divr16s.dividend
@@ -306,9 +305,9 @@ div16s: {
     rts
 }
 // Print a signed int as DECIMAL
-// print_sint_decimal(signed word zp($15) w)
+// void print_sint_decimal(__zp(2) int w)
 print_sint_decimal: {
-    .label w = $15
+    .label w = 2
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -327,8 +326,8 @@ print_sint_decimal: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -337,7 +336,7 @@ print_sint_decimal: {
     jmp __b2
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -351,14 +350,14 @@ print_char: {
     rts
 }
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
-// mul16u(word zp($17) a, word zp($1b) b)
+// __zp($10) unsigned long mul16u(__zp($a) unsigned int a, __zp(6) unsigned int b)
 mul16u: {
-    .label mb = $e
-    .label a = $17
-    .label res = 8
-    .label b = $1b
-    .label return = 8
-    // mb = b
+    .label mb = $14
+    .label a = $a
+    .label res = $10
+    .label b = 6
+    .label return = $10
+    // unsigned long mb = b
     lda.z b
     sta.z mb
     lda.z b+1
@@ -387,8 +386,8 @@ mul16u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1
@@ -416,12 +415,12 @@ mul16u: {
 // Implemented using simple binary division
 // Follows the C99 standard by truncating toward zero on negative results.
 // See http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf section 6.5.5
-// divr16s(signed word zp($17) dividend, signed word zp($12) divisor)
+// int divr16s(__zp($a) int dividend, __zp($c) int divisor, int rem)
 divr16s: {
-    .label dividendu = $17
-    .label divisoru = $12
-    .label dividend = $17
-    .label divisor = $12
+    .label dividendu = $a
+    .label divisoru = $c
+    .label dividend = $a
+    .label divisor = $c
     // if(dividend<0 || rem<0)
     lda.z dividend+1
     bmi __b1
@@ -431,14 +430,14 @@ divr16s: {
     lda.z divisor+1
     bmi __b3
   __b4:
-    // divr16u(dividendu, divisoru, remu)
+    // unsigned int resultu = divr16u(dividendu, divisoru, remu)
     jsr divr16u
     // if(neg==0)
     cpy #0
     beq __breturn
     // rem16s = -(signed int)rem16u
-    sec
     lda #0
+    sec
     sbc.z rem16s
     sta.z rem16s
     lda #0
@@ -449,8 +448,8 @@ divr16s: {
     rts
   __b3:
     // -divisor
-    sec
     lda #0
+    sec
     sbc.z divisoru
     sta.z divisoru
     lda #0
@@ -463,8 +462,8 @@ divr16s: {
     jmp __b4
   __b1:
     // -dividend
-    sec
     lda #0
+    sec
     sbc.z dividendu
     sta.z dividendu
     lda #0
@@ -478,13 +477,13 @@ divr16s: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// utoa(word zp($15) value, byte* zp($19) buffer)
+// void utoa(__zp(2) unsigned int value, __zp(4) char *buffer, char radix)
 utoa: {
     .const max_digits = 5
-    .label digit_value = $1d
-    .label buffer = $19
-    .label digit = $14
-    .label value = $15
+    .label value = 2
+    .label digit_value = 8
+    .label buffer = 4
+    .label digit = $18
     lda #<decimal_digits
     sta.z buffer
     lda #>decimal_digits
@@ -498,9 +497,8 @@ utoa: {
     cmp #max_digits-1
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
-    lda.z value
-    tay
-    lda DIGITS,y
+    ldx.z value
+    lda DIGITS,x
     ldy #0
     sta (buffer),y
     // *buffer++ = DIGITS[(char)value];
@@ -515,7 +513,7 @@ utoa: {
     // }
     rts
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned int digit_value = digit_values[digit]
     lda.z digit
     asl
     tay
@@ -551,9 +549,9 @@ utoa: {
     jmp __b4
 }
 // Print a zero-terminated string
-// print_str(byte* zp($1b) str)
+// void print_str(__zp(6) char *str)
 print_str: {
-    .label str = $1b
+    .label str = 6
     lda #<decimal_digits
     sta.z str
     lda #>decimal_digits
@@ -582,13 +580,13 @@ print_str: {
 // Returns the quotient dividend/divisor.
 // The final remainder will be set into the global variable rem16u
 // Implemented using simple binary division
-// divr16u(word zp($17) dividend, word zp($12) divisor, word zp($19) rem)
+// __zp(6) unsigned int divr16u(__zp($a) unsigned int dividend, __zp($c) unsigned int divisor, __zp(4) unsigned int rem)
 divr16u: {
-    .label rem = $19
-    .label dividend = $17
-    .label quotient = $1b
-    .label return = $1b
-    .label divisor = $12
+    .label rem = 4
+    .label dividend = $a
+    .label quotient = 6
+    .label return = 6
+    .label divisor = $c
     ldx #0
     txa
     sta.z quotient
@@ -599,11 +597,11 @@ divr16u: {
     // rem = rem << 1
     asl.z rem
     rol.z rem+1
-    // >dividend
+    // BYTE1(dividend)
     lda.z dividend+1
-    // >dividend & $80
+    // BYTE1(dividend) & $80
     and #$80
-    // if( (>dividend & $80) != 0 )
+    // if( (BYTE1(dividend) & $80) != 0 )
     cmp #0
     beq __b2
     // rem = rem | 1
@@ -656,12 +654,12 @@ divr16u: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// utoa_append(byte* zp($19) buffer, word zp($15) value, word zp($1d) sub)
+// __zp(2) unsigned int utoa_append(__zp(4) char *buffer, __zp(2) unsigned int value, __zp(8) unsigned int sub)
 utoa_append: {
-    .label buffer = $19
-    .label value = $15
-    .label sub = $1d
-    .label return = $15
+    .label buffer = 4
+    .label value = 2
+    .label sub = 8
+    .label return = 2
     ldx #0
   __b1:
     // while (value >= sub)

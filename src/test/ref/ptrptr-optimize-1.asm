@@ -11,7 +11,7 @@
 main: {
     .label pscreen = screen
     .label screen = 2
-    // screen = 0x400
+    // byte* screen = (char*)0x400
     lda #<$400
     sta.z screen
     lda #>$400
@@ -25,7 +25,7 @@ main: {
     // }
     rts
 }
-// sub(byte register(A) ch)
+// void sub(__register(A) char ch, char **dst)
 sub: {
     // *(*dst)++ = ch
     ldy.z main.pscreen

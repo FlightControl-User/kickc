@@ -5,9 +5,11 @@
 */*.sym
 */.tmpdirs
 */bin/
+/target/
 */workspace.xml
-./target/
-target/
 **/.DS_Store
 .project
 .tmpdirs
+**/.vscode/*.log
+/.idea/*
+kickc.iml

@@ -19,18 +19,19 @@ main: {
     a: .byte $80, $4f, 2, $d
 }
 .segment Code
+// void foo(char *x1, char *x2)
 foo: {
-    .label v1 = $80
-    .label v2 = $82
+    .label v1 = $82
+    .label v2 = $80
     .label a2 = $84
-    // v1
+    // volatile uint8_t * v1
     lda #<0
     sta.z v1
     sta.z v1+1
-    // v2
+    // uint8_t * v2
     sta.z v2
     sta.z v2+1
-    // a2 = 2
+    // uint8_t a2 = 2
     lda #2
     sta.z a2
     // v1 = x1

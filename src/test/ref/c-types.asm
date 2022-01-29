@@ -9,7 +9,7 @@
 :BasicUpstart(main)
   .label print_screen = $400
   .label print_char_cursor = 2
-  .label print_line_cursor = 4
+  .label print_line_cursor = 6
 .segment Code
 main: {
     // print_cls()
@@ -227,12 +227,13 @@ testLong: {
 }
 .segment Code
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 6
+    .label dst = 4
     lda #<str
     sta.z dst
     lda #>str
@@ -260,9 +261,9 @@ memset: {
     jmp __b1
 }
 // Print a zero-terminated string
-// print_str(byte* zp(6) str)
+// void print_str(__zp(4) char *str)
 print_str: {
-    .label str = 6
+    .label str = 4
   __b1:
     // while(*str)
     ldy #0
@@ -284,7 +285,7 @@ print_str: {
     jmp __b1
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -307,7 +308,7 @@ print_uchar: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -321,6 +322,7 @@ print_char: {
     rts
 }
 // Print a signed char as HEX
+// void print_schar(signed char b)
 print_schar: {
     .const b = -testChar.s
     // print_char('-')
@@ -356,22 +358,22 @@ print_ln: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(6) w)
+// void print_uint(__zp(4) unsigned int w)
 print_uint: {
-    .label w = 6
-    // print_uchar(>w)
+    .label w = 4
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a signed int as HEX
-// print_sint(signed word zp(6) w)
+// void print_sint(__zp(4) int w)
 print_sint: {
-    .label w = 6
+    .label w = 4
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -388,8 +390,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -398,16 +400,16 @@ print_sint: {
     jmp __b2
 }
 // Print a unsigned long as HEX
-// print_ulong(dword zp(8) dw)
+// void print_ulong(__zp(8) unsigned long dw)
 print_ulong: {
     .label dw = 8
-    // print_uint(>dw)
+    // print_uint(WORD1(dw))
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
     jsr print_uint
-    // print_uint(<dw)
+    // print_uint(WORD0(dw))
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
@@ -417,7 +419,7 @@ print_ulong: {
     rts
 }
 // Print a signed long as HEX
-// print_slong(signed dword zp(8) dw)
+// void print_slong(__zp(8) long dw)
 print_slong: {
     .label dw = 8
     // if(dw<0)

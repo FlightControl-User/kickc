@@ -13,18 +13,18 @@
   .label CHARSET4 = $2800
 .segment Code
 main: {
-    .label __1 = 8
-    .label __11 = 9
-    .label __21 = $a
-    .label __30 = $b
-    .label chargen1 = 6
-    .label charset4 = 4
+    .label __1 = 7
+    .label __11 = 8
+    .label __21 = 9
+    .label __30 = 4
+    .label chargen1 = $a
+    .label charset4 = 5
     .label chargen = 2
     // asm
     sei
     // *PROCPORT = $32
     lda #$32
-    sta PROCPORT
+    sta.z PROCPORT
     lda #<CHARSET4
     sta.z charset4
     lda #>CHARSET4
@@ -34,7 +34,7 @@ main: {
     lda #>CHARGEN
     sta.z chargen+1
   __b1:
-    // chargen1 = chargen+1
+    // byte* chargen1 = chargen+1
     clc
     lda.z chargen
     adc #1
@@ -60,7 +60,7 @@ main: {
     // ((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2/4
     lsr
     lsr
-    // bits = bits_count[((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2/4]
+    // byte bits = bits_count[((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2/4]
     tay
     lda bits_count,y
     // if(bits>=2)
@@ -185,7 +185,7 @@ main: {
   !:
     // *PROCPORT = $37
     lda #$37
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
     ldx #0

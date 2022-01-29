@@ -5,7 +5,7 @@
 #include <string.h>
 #include <sqr.h>
 #include <atan2.h>
-#include <print.h>
+#include <c64-print.h>
 
 const char __align(0x100) SINTABLE[0x200] = kickasm {{
     .for(var i=0;i<$200;i++)
@@ -17,11 +17,11 @@ byte* SCREEN_DIST = malloc(1000);
 // Screen containing angle to center
 byte* SCREEN_ANGLE = malloc(1000);
 // Plasma charset
-char* const CHARSET = 0x2000;
+char* const CHARSET = (char*)0x2000;
 // Plasma screen 1
-char* const SCREEN1 = 0x2800;
+char* const SCREEN1 = (char*)0x2800;
 // Plasma screen 2
-char* const SCREEN2 = 0x2c00;
+char* const SCREEN2 = (char*)0x2c00;
 
 void main() {
     init_dist_screen(SCREEN_DIST);
@@ -67,10 +67,10 @@ void init_angle_screen(byte* screen) {
     byte *screen_bottomline = screen+40*12;
     for(byte y: 0..12) {
         for( byte x=0,xb=39; x<=19; x++, xb--) {
-            signed word xw = (signed word)(word){ 39-x*2, 0 };
-            signed word yw = (signed word)(word){ y*2, 0 };
+            signed word xw = (signed word)MAKEWORD( 39-x*2, 0 );
+            signed word yw = (signed word)MAKEWORD( y*2, 0 );
             word angle_w = atan2_16(xw, yw);
-            byte ang_w = >(angle_w+0x0080);
+            byte ang_w = BYTE1(angle_w+0x0080);
             screen_bottomline[xb] = ang_w;
             screen_topline[xb] = -ang_w;
             screen_topline[x] = 0x80+ang_w;
@@ -114,7 +114,7 @@ void make_plasma_charset(char* charset) {
     sid_rnd_init();
     print_cls();
     for (unsigned int c = 0; c < 0x100; ++c) {
-        char s = SINTABLE[<c];
+        char s = SINTABLE[BYTE0(c)];
         for ( char i = 0; i < 8; ++i){
             char b = 0;
             for (char ii = 0; ii < 8; ++ii) {

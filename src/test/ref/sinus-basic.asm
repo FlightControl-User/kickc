@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="sinus-basic.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -12,12 +14,12 @@
   .label memLo = $fe
   .label memHi = $ff
   .label print_screen = $400
-  .label print_line_cursor = 3
-  .label print_char_cursor = 5
+  .label print_line_cursor = 2
+  .label print_char_cursor = 4
 .segment Code
 main: {
     .label f_2pi = $e2e5
-    .label i = 2
+    .label i = 8
     // setFAC(1275)
     lda #<$4fb
     sta.z setFAC.prepareMEM1_mem
@@ -105,18 +107,18 @@ main: {
 .segment Code
 // FAC = unsigned int
 // Set the FAC (floating point accumulator) to the integer value of a 16bit unsigned int
-// setFAC(word zp(7) w)
+// void setFAC(__zp(6) unsigned int w)
 setFAC: {
-    .label prepareMEM1_mem = 7
-    .label w = 7
-    // <mem
+    .label prepareMEM1_mem = 6
+    .label w = 6
+    // BYTE0(mem)
     lda.z prepareMEM1_mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z prepareMEM1_mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     // Load unsigned int register Y,A into FAC (floating point accumulator)
     ldy memLo
@@ -135,17 +137,17 @@ divFACby10: {
 // MEM = FAC
 // Stores the value of the FAC to memory
 // Stores 5 chars (means it is necessary to allocate 5 chars to avoid clobbering other data using eg. char[] mem = {0, 0, 0, 0, 0};)
-// setMEMtoFAC(byte* zp(7) mem)
+// void setMEMtoFAC(__zp(6) char *mem)
 setMEMtoFAC: {
-    .label mem = 7
-    // <mem
+    .label mem = 6
+    // BYTE0(mem)
     lda.z mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     ldx memLo
     tay
@@ -156,17 +158,17 @@ setMEMtoFAC: {
 // FAC = MEM*FAC
 // Set FAC to MEM (float saved in memory) multiplied by FAC (float accumulator)
 // Reads 5 chars from memory
-// mulFACbyMEM(byte* zp(7) mem)
+// void mulFACbyMEM(__zp(6) char *mem)
 mulFACbyMEM: {
-    .label mem = 7
-    // <mem
+    .label mem = 6
+    // BYTE0(mem)
     lda.z mem
-    // *memLo = <mem
-    sta memLo
-    // >mem
+    // *memLo = BYTE0(mem)
+    sta.z memLo
+    // BYTE1(mem)
     lda.z mem+1
-    // *memHi = >mem
-    sta memHi
+    // *memHi = BYTE1(mem)
+    sta.z memHi
     // asm
     lda memLo
     ldy memHi
@@ -177,14 +179,15 @@ mulFACbyMEM: {
 // FAC = MEM/FAC
 // Set FAC to MEM (float saved in memory) divided by FAC (float accumulator)
 // Reads 5 chars from memory
+// void divMEMbyFAC(char *mem)
 divMEMbyFAC: {
     .const prepareMEM1_mem = main.f_i
-    // *memLo = <mem
+    // *memLo = BYTE0(mem)
     lda #<prepareMEM1_mem
-    sta memLo
-    // *memHi = >mem
+    sta.z memLo
+    // *memHi = BYTE1(mem)
     lda #>prepareMEM1_mem
-    sta memHi
+    sta.z memHi
     // asm
     lda memLo
     ldy memHi
@@ -204,14 +207,15 @@ sinFAC: {
 // FAC = MEM+FAC
 // Set FAC to MEM (float saved in memory) plus FAC (float accumulator)
 // Reads 5 chars from memory
+// void addMEMtoFAC(char *mem)
 addMEMtoFAC: {
     .const prepareMEM1_mem = main.f_127
-    // *memLo = <mem
+    // *memLo = BYTE0(mem)
     lda #<prepareMEM1_mem
-    sta memLo
-    // *memHi = >mem
+    sta.z memLo
+    // *memHi = BYTE1(mem)
     lda #>prepareMEM1_mem
-    sta memHi
+    sta.z memHi
     // asm
     lda memLo
     ldy memHi
@@ -223,28 +227,27 @@ addMEMtoFAC: {
 // Get the value of the FAC (floating point accumulator) as an integer 16bit unsigned int
 // Destroys the value in the FAC in the process
 getFAC: {
-    .label return = 7
+    .label return = 6
     // asm
     // Load FAC (floating point accumulator) integer part into unsigned int register Y,A
     jsr $b1aa
     sty memLo
     sta memHi
-    // w = { *memHi, *memLo }
+    // unsigned int w = MAKEWORD( *memHi, *memLo )
+    sta.z return+1
     tya
     sta.z return
-    lda memHi
-    sta.z return+1
     // }
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(7) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = 7
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -274,7 +277,7 @@ print_ln: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -297,7 +300,7 @@ print_uchar: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

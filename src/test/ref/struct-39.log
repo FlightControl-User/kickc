@@ -1,3 +1,4 @@
+Removing C-classic struct-unwound assignment main::to = struct-unwound {*(&main::to)}
 
 CONTROL FLOW GRAPH SSA
 
@@ -10,13 +11,12 @@ main::@1: scope:[main]  from main main::@1
   main::j#3 = phi( main/main::j#0, main::@1/main::j#2 )
   main::i#2 = phi( main/main::i#0, main::@1/main::i#1 )
   main::$1 = main::i#2 * SIZEOF_STRUCT_SEGMENT
-  *(&main::to) = memcpy(((struct Vector*)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR)
-  main::to = struct-unwound {*(&main::to)}
-  main::$2 = main::j#3 * SIZEOF_SIGNED_WORD
-  SCREEN[main::$2] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_X)
+  *(&main::to) = memcpy(((struct Vector *)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR)
+  main::$2 = main::j#3 * SIZEOF_INT
+  SCREEN[main::$2] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_X)
   main::j#1 = ++ main::j#3
-  main::$3 = main::j#1 * SIZEOF_SIGNED_WORD
-  SCREEN[main::$3] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_Y)
+  main::$3 = main::j#1 * SIZEOF_INT
+  SCREEN[main::$3] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_Y)
   main::j#2 = ++ main::j#1
   main::i#1 = main::i#2 + rangenext(0,2)
   main::$0 = main::i#1 != rangelast(0,2)
@@ -28,7 +28,7 @@ main::@return: scope:[main]  from main::@1
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -37,44 +37,43 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const byte MOVE_TO = 0
-const byte OFFSET_STRUCT_SEGMENT_TO = 1
-const byte OFFSET_STRUCT_VECTOR_X = 0
-const byte OFFSET_STRUCT_VECTOR_Y = 2
-const nomodify signed word* SCREEN = (signed word*)$400
-const byte SIZEOF_SIGNED_WORD = 2
-const byte SIZEOF_STRUCT_SEGMENT = 9
-const byte SIZEOF_STRUCT_VECTOR = 4
-const byte SPLINE_TO = 1
+__constant char MOVE_TO = 0
+__constant char OFFSET_STRUCT_SEGMENT_TO = 1
+__constant char OFFSET_STRUCT_VECTOR_X = 0
+__constant char OFFSET_STRUCT_VECTOR_Y = 2
+__constant int * const SCREEN = (int *)$400
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_STRUCT_SEGMENT = 9
+__constant char SIZEOF_STRUCT_VECTOR = 4
+__constant char SPLINE_TO = 1
 void __start()
-const struct Segment* letter_c[]  = { { type: MOVE_TO, to: { x: (signed word)'a', y: (signed word)'b' }, via: { x: 0, y: 0 } }, { type: SPLINE_TO, to: { x: (signed word)'c', y: (signed word)'d' }, via: { x: $67, y: $a9 } }, { type: SPLINE_TO, to: { x: (signed word)'e', y: (signed word)'f' }, via: { x: $4b, y: $c3 } } }
+__constant struct Segment letter_c[] = { { type: MOVE_TO, to: { x: (int)'a', y: (int)'b' }, via: { x: 0, y: 0 } }, { type: SPLINE_TO, to: { x: (int)'c', y: (int)'d' }, via: { x: $67, y: $a9 } }, { type: SPLINE_TO, to: { x: (int)'e', y: (int)'f' }, via: { x: $4b, y: $c3 } } }
 void main()
-bool~ main::$0
-byte~ main::$1
-byte~ main::$2
-byte~ main::$3
-byte main::i
-byte main::i#0
-byte main::i#1
-byte main::i#2
-byte main::j
-byte main::j#0
-byte main::j#1
-byte main::j#2
-byte main::j#3
-struct Vector main::to loadstore
+bool main::$0
+char main::$1
+char main::$2
+char main::$3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::j#3
+__loadstore struct Vector main::to
 
-Simplifying constant pointer cast (signed word*) 1024
+Simplifying constant pointer cast (int *) 1024
 Successful SSA optimization PassNCastSimplification
-Simple Condition main::$0 [14] if(main::i#1!=rangelast(0,2)) goto main::@1
+Simple Condition main::$0 [13] if(main::i#1!=rangelast(0,2)) goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Removing C-classic struct-unwound assignment [5] main::to = struct-unwound {*(&main::to)}
 Constant main::j#0 = 0
 Constant main::i#0 = 0
 Successful SSA optimization Pass2ConstantIdentification
-Resolved ranged next value [12] main::i#1 = ++ main::i#2 to ++
-Resolved ranged comparison value [14] if(main::i#1!=rangelast(0,2)) goto main::@1 to 3
-Simplifying expression containing zero (signed word*)&main::to in [7] SCREEN[main::$2] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_X)
+Resolved ranged next value [11] main::i#1 = ++ main::i#2 to ++
+Resolved ranged comparison value [13] if(main::i#1!=rangelast(0,2)) goto main::@1 to 3
+Simplifying expression containing zero (int *)&main::to in [6] SCREEN[main::$2] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_X)
 Successful SSA optimization PassNSimplifyExpressionWithZero
 Eliminating unused constant OFFSET_STRUCT_VECTOR_X
 Successful SSA optimization PassNEliminateUnusedVars
@@ -87,11 +86,11 @@ Adding number conversion cast (unumber) 3 in [10] if(main::i#1!=3) goto main::@1
 Successful SSA optimization PassNAddNumberTypeConversions
 Simplifying constant integer cast 3
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 3
+Finalized unsigned number type (char) 3
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Rewriting multiplication to use shift and addition[1] main::$1 = main::i#2 * SIZEOF_STRUCT_SEGMENT
-Rewriting multiplication to use shift [3] main::$2 = main::j#3 * SIZEOF_SIGNED_WORD
-Rewriting multiplication to use shift [6] main::$3 = main::j#1 * SIZEOF_SIGNED_WORD
+Rewriting multiplication to use shift [3] main::$2 = main::j#3 * SIZEOF_INT
+Rewriting multiplication to use shift [6] main::$3 = main::j#1 * SIZEOF_INT
 Successful SSA optimization Pass2MultiplyToShiftRewriting
 Inlining constant with var siblings main::j#0
 Inlining constant with var siblings main::i#0
@@ -101,7 +100,7 @@ Successful SSA optimization Pass2ConstantInlining
 Alias main::$1 = main::$5 
 Successful SSA optimization Pass2AliasElimination
 Eliminating unused constant SIZEOF_STRUCT_SEGMENT
-Eliminating unused constant SIZEOF_SIGNED_WORD
+Eliminating unused constant SIZEOF_INT
 Successful SSA optimization PassNEliminateUnusedVars
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
@@ -125,12 +124,12 @@ main::@1: scope:[main]  from main main::@1
   [1] main::i#2 = phi( main/0, main::@1/main::i#1 )
   [2] main::$4 = main::i#2 << 3
   [3] main::$1 = main::$4 + main::i#2
-  [4] *(&main::to) = memcpy(((struct Vector*)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR)
+  [4] *(&main::to) = memcpy(((struct Vector *)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR)
   [5] main::$2 = main::j#3 << 1
-  [6] SCREEN[main::$2] = *((signed word*)&main::to)
+  [6] SCREEN[main::$2] = *((int *)&main::to)
   [7] main::j#1 = ++ main::j#3
   [8] main::$3 = main::j#1 << 1
-  [9] SCREEN[main::$3] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_Y)
+  [9] SCREEN[main::$3] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_Y)
   [10] main::j#2 = ++ main::j#1
   [11] main::i#1 = ++ main::i#2
   [12] if(main::i#1!=3) goto main::@1
@@ -142,18 +141,18 @@ main::@return: scope:[main]  from main::@1
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte~ main::$1 11.0
-byte~ main::$2 22.0
-byte~ main::$3 22.0
-byte~ main::$4 22.0
-byte main::i
-byte main::i#1 16.5
-byte main::i#2 4.4
-byte main::j
-byte main::j#1 11.0
-byte main::j#2 7.333333333333333
-byte main::j#3 5.5
-struct Vector main::to loadstore
+char main::$1 // 11.0
+char main::$2 // 22.0
+char main::$3 // 22.0
+char main::$4 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 4.4
+char main::j
+char main::j#1 // 11.0
+char main::j#2 // 7.333333333333333
+char main::j#3 // 5.5
+__loadstore struct Vector main::to
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -173,66 +172,68 @@ Complete equivalence classes
 [ main::j#1 ]
 [ main::$3 ]
 [ main::to ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::j#3 main::j#2 ]
-Allocated zp[1]:4 [ main::$4 ]
-Allocated zp[1]:5 [ main::$1 ]
-Allocated zp[1]:6 [ main::$2 ]
-Allocated zp[1]:7 [ main::j#1 ]
-Allocated zp[1]:8 [ main::$3 ]
+Allocated zp[1]:2 [ main::$4 ]
+Allocated zp[1]:3 [ main::$2 ]
+Allocated zp[1]:4 [ main::$3 ]
+Allocated zp[1]:5 [ main::i#2 main::i#1 ]
+Allocated zp[1]:6 [ main::j#3 main::j#2 ]
+Allocated zp[1]:7 [ main::$1 ]
+Allocated zp[1]:8 [ main::j#1 ]
 Allocated zp[4]:9 [ main::to ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$4 = main::i#2 << 3 [ main::i#2 main::j#3 main::$4 main::to ] (  [ main::i#2 main::j#3 main::$4 main::to ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::j#3 main::j#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::j#3 main::j#2 ]
 Statement [3] main::$1 = main::$4 + main::i#2 [ main::i#2 main::j#3 main::$1 main::to ] (  [ main::i#2 main::j#3 main::$1 main::to ] { }  ) always clobbers reg byte a 
-Statement [4] *(&main::to) = memcpy(((struct Vector*)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:3 [ main::j#3 main::j#2 ]
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::j#3 main::j#2 ]
+Statement [4] *(&main::to) = memcpy(((struct Vector *)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Removing always clobbered register reg byte x as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:6 [ main::j#3 main::j#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:6 [ main::j#3 main::j#2 ]
 Statement [5] main::$2 = main::j#3 << 1 [ main::i#2 main::j#3 main::to main::$2 ] (  [ main::i#2 main::j#3 main::to main::$2 ] { }  ) always clobbers reg byte a 
-Statement [6] SCREEN[main::$2] = *((signed word*)&main::to) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a 
+Statement [6] SCREEN[main::$2] = *((int *)&main::to) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a 
 Statement [8] main::$3 = main::j#1 << 1 [ main::i#2 main::to main::j#1 main::$3 ] (  [ main::i#2 main::to main::j#1 main::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::j#1 ]
-Statement [9] SCREEN[main::$3] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_Y) [ main::i#2 main::to main::j#1 ] (  [ main::i#2 main::to main::j#1 ] { }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::j#1 ]
+Statement [9] SCREEN[main::$3] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_Y) [ main::i#2 main::to main::j#1 ] (  [ main::i#2 main::to main::j#1 ] { }  ) always clobbers reg byte a 
 Statement [12] if(main::i#1!=3) goto main::@1 [ main::i#1 main::j#2 main::to ] (  [ main::i#1 main::j#2 main::to ] { }  ) always clobbers reg byte a 
 Statement [2] main::$4 = main::i#2 << 3 [ main::i#2 main::j#3 main::$4 main::to ] (  [ main::i#2 main::j#3 main::$4 main::to ] { }  ) always clobbers reg byte a 
 Statement [3] main::$1 = main::$4 + main::i#2 [ main::i#2 main::j#3 main::$1 main::to ] (  [ main::i#2 main::j#3 main::$1 main::to ] { }  ) always clobbers reg byte a 
-Statement [4] *(&main::to) = memcpy(((struct Vector*)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [4] *(&main::to) = memcpy(((struct Vector *)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [5] main::$2 = main::j#3 << 1 [ main::i#2 main::j#3 main::to main::$2 ] (  [ main::i#2 main::j#3 main::to main::$2 ] { }  ) always clobbers reg byte a 
-Statement [6] SCREEN[main::$2] = *((signed word*)&main::to) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a 
+Statement [6] SCREEN[main::$2] = *((int *)&main::to) [ main::i#2 main::j#3 main::to ] (  [ main::i#2 main::j#3 main::to ] { }  ) always clobbers reg byte a 
 Statement [8] main::$3 = main::j#1 << 1 [ main::i#2 main::to main::j#1 main::$3 ] (  [ main::i#2 main::to main::j#1 main::$3 ] { }  ) always clobbers reg byte a 
-Statement [9] SCREEN[main::$3] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_Y) [ main::i#2 main::to main::j#1 ] (  [ main::i#2 main::to main::j#1 ] { }  ) always clobbers reg byte a 
+Statement [9] SCREEN[main::$3] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_Y) [ main::i#2 main::to main::j#1 ] (  [ main::i#2 main::to main::j#1 ] { }  ) always clobbers reg byte a 
 Statement [12] if(main::i#1!=3) goto main::@1 [ main::i#1 main::j#2 main::to ] (  [ main::i#1 main::j#2 main::to ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ main::j#3 main::j#2 ] : zp[1]:3 , 
-Potential registers zp[1]:4 [ main::$4 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::j#1 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$3 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:5 [ main::i#2 main::i#1 ] : zp[1]:5 , 
+Potential registers zp[1]:6 [ main::j#3 main::j#2 ] : zp[1]:6 , 
+Potential registers zp[1]:2 [ main::$4 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:7 [ main::$1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:3 [ main::$2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:8 [ main::j#1 ] : zp[1]:8 , reg byte x , reg byte y , 
+Potential registers zp[1]:4 [ main::$3 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[4]:9 [ main::to ] : zp[4]:9 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:4 [ main::$4 ] 22: zp[1]:6 [ main::$2 ] 22: zp[1]:8 [ main::$3 ] 20.9: zp[1]:2 [ main::i#2 main::i#1 ] 12.83: zp[1]:3 [ main::j#3 main::j#2 ] 11: zp[1]:5 [ main::$1 ] 11: zp[1]:7 [ main::j#1 ] 0: zp[4]:9 [ main::to ] 
+Uplift Scope [main] 22: zp[1]:2 [ main::$4 ] 22: zp[1]:3 [ main::$2 ] 22: zp[1]:4 [ main::$3 ] 20.9: zp[1]:5 [ main::i#2 main::i#1 ] 12.83: zp[1]:6 [ main::j#3 main::j#2 ] 11: zp[1]:7 [ main::$1 ] 11: zp[1]:8 [ main::j#1 ] 0: zp[4]:9 [ main::to ] 
 Uplift Scope [Vector] 
 Uplift Scope [Segment] 
 Uplift Scope [Segment::SegmentType] 
 Uplift Scope [] 
 
-Uplifting [main] best 1321 combination reg byte a [ main::$4 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] zp[1]:2 [ main::i#2 main::i#1 ] zp[1]:3 [ main::j#3 main::j#2 ] reg byte a [ main::$1 ] zp[1]:7 [ main::j#1 ] zp[4]:9 [ main::to ] 
+Uplifting [main] best 1301 combination reg byte a [ main::$4 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] zp[1]:5 [ main::i#2 main::i#1 ] zp[1]:6 [ main::j#3 main::j#2 ] reg byte a [ main::$1 ] zp[1]:8 [ main::j#1 ] zp[4]:9 [ main::to ] 
 Limited combination testing to 100 combinations of 768 possible.
-Uplifting [Vector] best 1321 combination 
-Uplifting [Segment] best 1321 combination 
-Uplifting [Segment::SegmentType] best 1321 combination 
-Uplifting [] best 1321 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i#2 main::i#1 ]
-Uplifting [main] best 1321 combination zp[1]:2 [ main::i#2 main::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:3 [ main::j#3 main::j#2 ]
-Uplifting [main] best 1321 combination zp[1]:3 [ main::j#3 main::j#2 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ main::j#1 ]
-Uplifting [main] best 1251 combination reg byte x [ main::j#1 ] 
+Uplifting [Vector] best 1301 combination 
+Uplifting [Segment] best 1301 combination 
+Uplifting [Segment::SegmentType] best 1301 combination 
+Uplifting [] best 1301 combination 
+Attempting to uplift remaining variables inzp[1]:5 [ main::i#2 main::i#1 ]
+Uplifting [main] best 1301 combination zp[1]:5 [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:6 [ main::j#3 main::j#2 ]
+Uplifting [main] best 1301 combination zp[1]:6 [ main::j#3 main::j#2 ] 
+Attempting to uplift remaining variables inzp[1]:8 [ main::j#1 ]
+Uplifting [main] best 1231 combination reg byte x [ main::j#1 ] 
+Allocated (was zp[1]:5) zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated (was zp[1]:6) zp[1]:3 [ main::j#3 main::j#2 ]
 Allocated (was zp[4]:9) zp[4]:4 [ main::to ]
 
 ASSEMBLER BEFORE OPTIMIZATION
@@ -284,7 +285,7 @@ main: {
     // [3] main::$1 = main::$4 + main::i#2 -- vbuaa=vbuaa_plus_vbuz1 
     clc
     adc.z i
-    // [4] *(&main::to) = memcpy(((struct Vector*)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=pssc2_derefidx_vbuaa_memcpy_vbuc3 
+    // [4] *(&main::to) = memcpy(((struct Vector *)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=pssc2_derefidx_vbuaa_memcpy_vbuc3 
     tax
     ldy #0
   !:
@@ -297,7 +298,7 @@ main: {
     // [5] main::$2 = main::j#3 << 1 -- vbuaa=vbuz1_rol_1 
     lda.z j
     asl
-    // [6] SCREEN[main::$2] = *((signed word*)&main::to) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
+    // [6] SCREEN[main::$2] = *((int *)&main::to) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
     tay
     lda.z to
     sta SCREEN,y
@@ -309,11 +310,11 @@ main: {
     // [8] main::$3 = main::j#1 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
-    // [9] SCREEN[main::$3] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_Y) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
+    // [9] SCREEN[main::$3] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_Y) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
     tay
-    lda to+OFFSET_STRUCT_VECTOR_Y
+    lda.z to+OFFSET_STRUCT_VECTOR_Y
     sta SCREEN,y
-    lda to+OFFSET_STRUCT_VECTOR_Y+1
+    lda.z to+OFFSET_STRUCT_VECTOR_Y+1
     sta SCREEN+1,y
     // [10] main::j#2 = ++ main::j#1 -- vbuz1=_inc_vbuxx 
     inx
@@ -356,26 +357,26 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-const byte MOVE_TO = 0
-const byte OFFSET_STRUCT_SEGMENT_TO = 1
-const byte OFFSET_STRUCT_VECTOR_Y = 2
-const nomodify signed word* SCREEN = (signed word*) 1024
-const byte SIZEOF_STRUCT_VECTOR = 4
-const byte SPLINE_TO = 1
-const struct Segment* letter_c[]  = { { type: MOVE_TO, to: { x: (signed word)'a', y: (signed word)'b' }, via: { x: 0, y: 0 } }, { type: SPLINE_TO, to: { x: (signed word)'c', y: (signed word)'d' }, via: { x: $67, y: $a9 } }, { type: SPLINE_TO, to: { x: (signed word)'e', y: (signed word)'f' }, via: { x: $4b, y: $c3 } } }
+__constant char MOVE_TO = 0
+__constant char OFFSET_STRUCT_SEGMENT_TO = 1
+__constant char OFFSET_STRUCT_VECTOR_Y = 2
+__constant int * const SCREEN = (int *) 1024
+__constant char SIZEOF_STRUCT_VECTOR = 4
+__constant char SPLINE_TO = 1
+__constant struct Segment letter_c[] = { { type: MOVE_TO, to: { x: (int)'a', y: (int)'b' }, via: { x: 0, y: 0 } }, { type: SPLINE_TO, to: { x: (int)'c', y: (int)'d' }, via: { x: $67, y: $a9 } }, { type: SPLINE_TO, to: { x: (int)'e', y: (int)'f' }, via: { x: $4b, y: $c3 } } }
 void main()
-byte~ main::$1 reg byte a 11.0
-byte~ main::$2 reg byte a 22.0
-byte~ main::$3 reg byte a 22.0
-byte~ main::$4 reg byte a 22.0
-byte main::i
-byte main::i#1 i zp[1]:2 16.5
-byte main::i#2 i zp[1]:2 4.4
-byte main::j
-byte main::j#1 reg byte x 11.0
-byte main::j#2 j zp[1]:3 7.333333333333333
-byte main::j#3 j zp[1]:3 5.5
-struct Vector main::to loadstore zp[4]:4
+char main::$1 // reg byte a 11.0
+char main::$2 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+char main::$4 // reg byte a 22.0
+char main::i
+char main::i#1 // i zp[1]:2 16.5
+char main::i#2 // i zp[1]:2 4.4
+char main::j
+char main::j#1 // reg byte x 11.0
+char main::j#2 // j zp[1]:3 7.333333333333333
+char main::j#3 // j zp[1]:3 5.5
+__loadstore struct Vector main::to // zp[4]:4
 
 zp[1]:2 [ main::i#2 main::i#1 ]
 zp[1]:3 [ main::j#3 main::j#2 ]
@@ -388,7 +389,7 @@ zp[4]:4 [ main::to ]
 
 
 FINAL ASSEMBLER
-Score: 1141
+Score: 1121
 
   // File Comments
 // Complex C-struct - copying a sub-struct with 2-byte members from C-standard layout to C-standard layout (expecting a memcpy)
@@ -425,7 +426,7 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@1->main::@1#1] -- register_copy 
     // main::@1
   __b1:
-    // to = letter_c[i].to
+    // __ma struct Vector to = letter_c[i].to
     // [2] main::$4 = main::i#2 << 3 -- vbuaa=vbuz1_rol_3 
     lda.z i
     asl
@@ -434,7 +435,7 @@ main: {
     // [3] main::$1 = main::$4 + main::i#2 -- vbuaa=vbuaa_plus_vbuz1 
     clc
     adc.z i
-    // [4] *(&main::to) = memcpy(((struct Vector*)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=pssc2_derefidx_vbuaa_memcpy_vbuc3 
+    // [4] *(&main::to) = memcpy(((struct Vector *)letter_c+OFFSET_STRUCT_SEGMENT_TO)[main::$1], struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=pssc2_derefidx_vbuaa_memcpy_vbuc3 
     tax
     ldy #0
   !:
@@ -448,7 +449,7 @@ main: {
     // [5] main::$2 = main::j#3 << 1 -- vbuaa=vbuz1_rol_1 
     lda.z j
     asl
-    // [6] SCREEN[main::$2] = *((signed word*)&main::to) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
+    // [6] SCREEN[main::$2] = *((int *)&main::to) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
     tay
     lda.z to
     sta SCREEN,y
@@ -462,11 +463,11 @@ main: {
     // [8] main::$3 = main::j#1 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
-    // [9] SCREEN[main::$3] = *((signed word*)&main::to+OFFSET_STRUCT_VECTOR_Y) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
+    // [9] SCREEN[main::$3] = *((int *)&main::to+OFFSET_STRUCT_VECTOR_Y) -- pwsc1_derefidx_vbuaa=_deref_pwsc2 
     tay
-    lda to+OFFSET_STRUCT_VECTOR_Y
+    lda.z to+OFFSET_STRUCT_VECTOR_Y
     sta SCREEN,y
-    lda to+OFFSET_STRUCT_VECTOR_Y+1
+    lda.z to+OFFSET_STRUCT_VECTOR_Y+1
     sta SCREEN+1,y
     // SCREEN[j++] = to.y;
     // [10] main::j#2 = ++ main::j#1 -- vbuz1=_inc_vbuxx 

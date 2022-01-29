@@ -4,10 +4,10 @@ CONTROL FLOW GRAPH SSA
 
 void main()
 main: scope:[main]  from __start
-  main::p = 2*$100+3
-  main::$0 = < *main::q
+  main::p = 2w=3
+  main::$0 = byte0  *main::q
   main::SCREEN[0] = main::$0
-  main::$1 = > *main::q
+  main::$1 = byte1  *main::q
   main::SCREEN[1] = main::$1
   to:main::@return
 main::@return: scope:[main]  from main
@@ -16,7 +16,7 @@ main::@return: scope:[main]  from main
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -27,21 +27,21 @@ __start::@return: scope:[__start]  from __start::@1
 SYMBOL TABLE SSA
 void __start()
 void main()
-byte~ main::$0
-byte~ main::$1
-const nomodify byte* main::SCREEN = (byte*)$400
-volatile word main::p loadstore
-const word* main::q = &main::p
+char main::$0
+char main::$1
+__constant char * const main::SCREEN = (char *)$400
+__loadstore volatile unsigned int main::p
+__constant unsigned int *main::q = &main::p
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::$0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::$1
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying expression containing zero main::SCREEN in [2] main::SCREEN[0] = main::$0
 Successful SSA optimization PassNSimplifyExpressionWithZero
@@ -52,6 +52,9 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(main::SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 3
+Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
 
 Created 0 initial phi equivalence classes
@@ -61,10 +64,10 @@ FINAL CONTROL FLOW GRAPH
 
 void main()
 main: scope:[main]  from
-  [0] main::p = 2*$100+3
-  [1] main::$0 = < *main::q
+  [0] main::p = 2w=3
+  [1] main::$0 = byte0  *main::q
   [2] *main::SCREEN = main::$0
-  [3] main::$1 = > *main::q
+  [3] main::$1 = byte1  *main::q
   [4] *(main::SCREEN+1) = main::$1
   to:main::@return
 main::@return: scope:[main]  from main
@@ -74,9 +77,9 @@ main::@return: scope:[main]  from main
 
 VARIABLE REGISTER WEIGHTS
 void main()
-byte~ main::$0 4.0
-byte~ main::$1 4.0
-volatile word main::p loadstore 20.0
+char main::$0 // 4.0
+char main::$1 // 4.0
+__loadstore volatile unsigned int main::p // 20.0
 
 Initial phi equivalence classes
 Added variable main::p to live range equivalence class [ main::p ]
@@ -90,7 +93,7 @@ Allocated zp[2]:2 [ main::p ]
 Allocated zp[1]:4 [ main::$0 ]
 Allocated zp[1]:5 [ main::$1 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] main::p = 2*$100+3 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [0] main::p = 2w=3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Potential registers zp[2]:2 [ main::p ] : zp[2]:2 , 
 Potential registers zp[1]:4 [ main::$0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
 Potential registers zp[1]:5 [ main::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
@@ -121,16 +124,16 @@ main: {
     .label SCREEN = $400
     .label q = p
     .label p = 2
-    // [0] main::p = 2*$100+3 -- vwuz1=vwuc1 
+    // [0] main::p = 2w=3 -- vwuz1=vwuc1 
     lda #<2*$100+3
     sta.z p
     lda #>2*$100+3
     sta.z p+1
-    // [1] main::$0 = < *main::q -- vbuaa=_lo__deref_pwuc1 
+    // [1] main::$0 = byte0  *main::q -- vbuaa=_byte0__deref_pwuc1 
     lda.z q
     // [2] *main::SCREEN = main::$0 -- _deref_pbuc1=vbuaa 
     sta SCREEN
-    // [3] main::$1 = > *main::q -- vbuaa=_hi__deref_pwuc1 
+    // [3] main::$1 = byte1  *main::q -- vbuaa=_byte1__deref_pwuc1 
     lda.z q+1
     // [4] *(main::SCREEN+1) = main::$1 -- _deref_pbuc1=vbuaa 
     sta SCREEN+1
@@ -150,11 +153,11 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
 void main()
-byte~ main::$0 reg byte a 4.0
-byte~ main::$1 reg byte a 4.0
-const nomodify byte* main::SCREEN = (byte*) 1024
-volatile word main::p loadstore zp[2]:2 20.0
-const word* main::q = &main::p
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+__constant char * const main::SCREEN = (char *) 1024
+__loadstore volatile unsigned int main::p // zp[2]:2 20.0
+__constant unsigned int *main::q = &main::p
 
 zp[2]:2 [ main::p ]
 reg byte a [ main::$0 ]
@@ -182,22 +185,22 @@ main: {
     .label SCREEN = $400
     .label q = p
     .label p = 2
-    // p = { 2, 3 }
-    // [0] main::p = 2*$100+3 -- vwuz1=vwuc1 
+    // word p = MAKEWORD( 2, 3 )
+    // [0] main::p = 2w=3 -- vwuz1=vwuc1 
     lda #<2*$100+3
     sta.z p
     lda #>2*$100+3
     sta.z p+1
-    // <*q
-    // [1] main::$0 = < *main::q -- vbuaa=_lo__deref_pwuc1 
+    // BYTE0(*q)
+    // [1] main::$0 = byte0  *main::q -- vbuaa=_byte0__deref_pwuc1 
     lda.z q
-    // SCREEN[0] = <*q
+    // SCREEN[0] = BYTE0(*q)
     // [2] *main::SCREEN = main::$0 -- _deref_pbuc1=vbuaa 
     sta SCREEN
-    // >*q
-    // [3] main::$1 = > *main::q -- vbuaa=_hi__deref_pwuc1 
+    // BYTE1(*q)
+    // [3] main::$1 = byte1  *main::q -- vbuaa=_byte1__deref_pwuc1 
     lda.z q+1
-    // SCREEN[1] = >*q
+    // SCREEN[1] = BYTE1(*q)
     // [4] *(main::SCREEN+1) = main::$1 -- _deref_pbuc1=vbuaa 
     sta SCREEN+1
     // main::@return

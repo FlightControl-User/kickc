@@ -1,4 +1,3 @@
 void main()
-byte* main::screen
-const byte* main::screen#0 screen = (byte*)4*$100+$28
+__constant char *main::screen = (char *)4w=0+0w=$28
 

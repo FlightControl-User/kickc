@@ -8,13 +8,13 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_line_cursor = 7
-  .label print_char_cursor = 5
+  .label print_line_cursor = 4
+  .label print_char_cursor = 2
 .segment Code
 main: {
     .label w2 = $b
-    .label w1 = 2
-    .label i = 4
+    .label w1 = 8
+    .label i = $a
     // print_cls()
     jsr print_cls
     lda #0
@@ -32,7 +32,7 @@ main: {
     lda #>$4d2
     sta.z w1+1
   __b1:
-    // w2 = w1 - 91
+    // signed word w2 = w1 - 91
     lda.z w1
     sec
     sbc #$5b
@@ -87,9 +87,9 @@ print_cls: {
     rts
 }
 // Print a signed int as HEX
-// print_sint(signed word zp(9) w)
+// void print_sint(__zp(6) int w)
 print_sint: {
-    .label w = 9
+    .label w = 6
     // if(w<0)
     lda.z w+1
     bmi __b1
@@ -106,8 +106,8 @@ print_sint: {
     lda #'-'
     jsr print_char
     // w = -w
-    sec
     lda #0
+    sec
     sbc.z w
     sta.z w
     lda #0
@@ -116,7 +116,7 @@ print_sint: {
     jmp __b2
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -153,12 +153,13 @@ print_ln: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 9
+    .label dst = 6
     lda #<str
     sta.z dst
     lda #>str
@@ -186,20 +187,20 @@ memset: {
     jmp __b1
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(9) w)
+// void print_uint(__zp(6) unsigned int w)
 print_uint: {
-    .label w = 9
-    // print_uchar(>w)
+    .label w = 6
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

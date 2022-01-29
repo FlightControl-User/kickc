@@ -16,7 +16,7 @@ main: {
     .const p2_x = 3
     .const p2_y = 4
     .label p1 = 3
-    // p1 = { 1, 2 }
+    // __ma struct Point p1 = { 1, 2 }
     ldy #SIZEOF_STRUCT_POINT
   !:
     lda __0-1,y
@@ -25,17 +25,13 @@ main: {
     bne !-
     // print1(p1, 0)
     ldy.z p1
-    ldx p1+OFFSET_STRUCT_POINT_Y
+    ldx.z p1+OFFSET_STRUCT_POINT_Y
   // Pass classic struct to function taking unwound struct
     lda #0
     jsr print1
     // print2(p1, 2)
-    ldy #SIZEOF_STRUCT_POINT
-  !:
-    lda p1-1,y
-    sta print2.p-1,y
-    dey
-    bne !-
+    ldy.z p1
+    ldx.z p1+OFFSET_STRUCT_POINT_Y
   // Pass classic struct to function taking classic struct
     lda #2
     jsr print2
@@ -46,18 +42,16 @@ main: {
     lda #4
     jsr print1
     // print2(p2, 6)
-    lda #p2_x
-    sta.z print2.p
-    lda #p2_y
-    sta print2.p+OFFSET_STRUCT_POINT_Y
   // Pass unwound struct to function taking classic struct
+    ldx #p2_y
+    ldy #p2_x
     lda #6
     jsr print2
     // }
     rts
 }
 // Function taking unwound struct as parameter
-// print1(byte register(Y) p_x, byte register(X) p_y, byte register(A) idx)
+// void print1(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print1: {
     .label __0 = 2
     // SCREEN[idx] = p
@@ -72,20 +66,17 @@ print1: {
     rts
 }
 // Function taking classic struct as parameter
-// print2(struct Point zp(5) p, byte register(A) idx)
+// void print2(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print2: {
-    .label p = 5
+    .label __0 = 2
     // SCREEN[idx] = p
     asl
-    tay
-    ldx #0
-  !:
-    lda.z p,x
+    sta.z __0
+    tya
+    ldy.z __0
     sta SCREEN,y
-    iny
-    inx
-    cpx #SIZEOF_STRUCT_POINT
-    bne !-
+    txa
+    sta SCREEN+OFFSET_STRUCT_POINT_Y,y
     // }
     rts
 }

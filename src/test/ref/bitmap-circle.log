@@ -1,4 +1,6 @@
-Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
+Eliminating unused variable with no statement circle::$1
+Eliminating unused variable with no statement fill::$0
 
 CONTROL FLOW GRAPH SSA
 
@@ -7,22 +9,22 @@ main: scope:[main]  from __start
   fill::start#0 = BITMAP
   fill::size#0 = $28*$19*8
   fill::val#0 = 0
-  call fill 
+  call fill
   to:main::@2
 main::@2: scope:[main]  from main
   fill::start#1 = SCREEN
   fill::size#1 = $28*$19
   fill::val#1 = $16
-  call fill 
+  call fill
   to:main::@3
 main::@3: scope:[main]  from main::@2
   *BORDER_COLOR = BLUE
   *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3
-  *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400
+  *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400
   circle::xc#0 = $64
   circle::yc#0 = $64
   circle::r#0 = $32
-  call circle 
+  call circle
   to:main::@4
 main::@4: scope:[main]  from main::@3
   to:main::@1
@@ -33,15 +35,14 @@ main::@return: scope:[main]  from main::@1
   return 
   to:@return
 
-void circle(signed word circle::xc , signed word circle::yc , signed word circle::r)
+void circle(int xc , int yc , int r)
 circle: scope:[circle]  from main::@3
   circle::yc#13 = phi( main::@3/circle::yc#0 )
   circle::xc#13 = phi( main::@3/circle::xc#0 )
   circle::r#1 = phi( main::@3/circle::r#0 )
   circle::y#0 = circle::r#1
   circle::$0 = circle::r#1 << 1
-  circle::$1 = 3 - circle::$0
-  circle::p#0 = circle::$1
+  circle::p#0 = 3 - circle::$0
   circle::x1#0 = 0
   to:circle::@1
 circle::@1: scope:[circle]  from circle circle::@13
@@ -97,7 +98,7 @@ circle::@4: scope:[circle]  from circle::@3 circle::@5
   circle::$13 = circle::yc#1 - circle::y#4
   plot::x#0 = circle::$12
   plot::y#0 = circle::$13
-  call plot 
+  call plot
   to:circle::@6
 circle::@6: scope:[circle]  from circle::@4
   circle::p#14 = phi( circle::@4/circle::p#15 )
@@ -109,7 +110,7 @@ circle::@6: scope:[circle]  from circle::@4
   circle::$16 = circle::yc#2 - circle::y#5
   plot::x#1 = circle::$15
   plot::y#1 = circle::$16
-  call plot 
+  call plot
   to:circle::@7
 circle::@7: scope:[circle]  from circle::@6
   circle::p#13 = phi( circle::@6/circle::p#14 )
@@ -121,7 +122,7 @@ circle::@7: scope:[circle]  from circle::@6
   circle::$19 = circle::yc#3 + circle::y#6
   plot::x#2 = circle::$18
   plot::y#2 = circle::$19
-  call plot 
+  call plot
   to:circle::@8
 circle::@8: scope:[circle]  from circle::@7
   circle::p#12 = phi( circle::@7/circle::p#13 )
@@ -133,7 +134,7 @@ circle::@8: scope:[circle]  from circle::@7
   circle::$22 = circle::yc#4 + circle::y#7
   plot::x#3 = circle::$21
   plot::y#3 = circle::$22
-  call plot 
+  call plot
   to:circle::@9
 circle::@9: scope:[circle]  from circle::@8
   circle::p#11 = phi( circle::@8/circle::p#12 )
@@ -145,7 +146,7 @@ circle::@9: scope:[circle]  from circle::@8
   circle::$25 = circle::yc#5 - circle::x1#9
   plot::x#4 = circle::$24
   plot::y#4 = circle::$25
-  call plot 
+  call plot
   to:circle::@10
 circle::@10: scope:[circle]  from circle::@9
   circle::p#10 = phi( circle::@9/circle::p#11 )
@@ -157,7 +158,7 @@ circle::@10: scope:[circle]  from circle::@9
   circle::$28 = circle::yc#6 - circle::x1#10
   plot::x#5 = circle::$27
   plot::y#5 = circle::$28
-  call plot 
+  call plot
   to:circle::@11
 circle::@11: scope:[circle]  from circle::@10
   circle::p#9 = phi( circle::@10/circle::p#10 )
@@ -169,7 +170,7 @@ circle::@11: scope:[circle]  from circle::@10
   circle::$31 = circle::yc#7 + circle::x1#11
   plot::x#6 = circle::$30
   plot::y#6 = circle::$31
-  call plot 
+  call plot
   to:circle::@12
 circle::@12: scope:[circle]  from circle::@11
   circle::p#8 = phi( circle::@11/circle::p#9 )
@@ -181,7 +182,7 @@ circle::@12: scope:[circle]  from circle::@11
   circle::$34 = circle::yc#8 + circle::x1#12
   plot::x#7 = circle::$33
   plot::y#7 = circle::$34
-  call plot 
+  call plot
   to:circle::@13
 circle::@13: scope:[circle]  from circle::@12
   circle::yc#14 = phi( circle::@12/circle::yc#8 )
@@ -195,34 +196,33 @@ circle::@return: scope:[circle]  from circle::@1
   return 
   to:@return
 
-void plot(signed word plot::x , signed word plot::y)
+void plot(int x , int y)
 plot: scope:[plot]  from circle::@10 circle::@11 circle::@12 circle::@4 circle::@6 circle::@7 circle::@8 circle::@9
   plot::y#8 = phi( circle::@10/plot::y#5, circle::@11/plot::y#6, circle::@12/plot::y#7, circle::@4/plot::y#0, circle::@6/plot::y#1, circle::@7/plot::y#2, circle::@8/plot::y#3, circle::@9/plot::y#4 )
   plot::x#8 = phi( circle::@10/plot::x#5, circle::@11/plot::x#6, circle::@12/plot::x#7, circle::@4/plot::x#0, circle::@6/plot::x#1, circle::@7/plot::x#2, circle::@8/plot::x#3, circle::@9/plot::x#4 )
   plot::location#0 = BITMAP
   plot::$0 = plot::x#8 & $fff8
   plot::location#1 = plot::location#0 + plot::$0
-  plot::$1 = < plot::y#8
-  plot::$2 = plot::$1 & 7
-  plot::location#2 = plot::location#1 + plot::$2
-  plot::$3 = plot::y#8 >> 3
-  plot::$4 = plot::$3 * $140
-  plot::location#3 = plot::location#2 + plot::$4
-  plot::$5 = plot::x#8 & 7
-  plot::$6 = *plot::location#3 | bitmask[plot::$5]
-  *plot::location#3 = plot::$6
+  plot::$6 = (char)plot::y#8
+  plot::$1 = plot::$6 & 7
+  plot::location#2 = plot::location#1 + plot::$1
+  plot::$2 = plot::y#8 >> 3
+  plot::$3 = plot::$2 * $140
+  plot::location#3 = plot::location#2 + plot::$3
+  plot::$4 = plot::x#8 & 7
+  plot::$5 = *plot::location#3 | bitmask[plot::$4]
+  *plot::location#3 = plot::$5
   to:plot::@return
 plot::@return: scope:[plot]  from plot
   return 
   to:@return
 
-void fill(byte* fill::start , signed word fill::size , byte fill::val)
+void fill(char *start , int size , char val)
 fill: scope:[fill]  from main main::@2
   fill::val#4 = phi( main/fill::val#0, main::@2/fill::val#1 )
   fill::size#2 = phi( main/fill::size#0, main::@2/fill::size#1 )
   fill::start#2 = phi( main/fill::start#0, main::@2/fill::start#1 )
-  fill::$0 = fill::start#2 + fill::size#2
-  fill::end#0 = fill::$0
+  fill::end#0 = fill::start#2 + fill::size#2
   fill::addr#0 = fill::start#2
   to:fill::@1
 fill::@1: scope:[fill]  from fill fill::@2
@@ -245,7 +245,7 @@ fill::@return: scope:[fill]  from fill::@1
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -254,190 +254,188 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte* BITMAP = (byte*)$2000
-const nomodify byte BLUE = 6
-const nomodify byte* BORDER_COLOR = (byte*)$d020
-const nomodify byte* D011 = (byte*)$d011
-const nomodify byte* SCREEN = (byte*)$400
-const nomodify byte VICII_BMM = $20
-const nomodify byte VICII_DEN = $10
-const nomodify byte* VICII_MEMORY = (byte*)$d018
-const nomodify byte VICII_RSEL = 8
+__constant char * const BITMAP = (char *)$2000
+__constant const char BLUE = 6
+__constant char * const BORDER_COLOR = (char *)$d020
+__constant char * const D011 = (char *)$d011
+__constant char * const SCREEN = (char *)$400
+__constant const char VICII_BMM = $20
+__constant const char VICII_DEN = $10
+__constant char * const VICII_MEMORY = (char *)$d018
+__constant const char VICII_RSEL = 8
 void __start()
-const byte* bitmask[]  = { $80, $40, $20, $10, 8, 4, 2, 1 }
-void circle(signed word circle::xc , signed word circle::yc , signed word circle::r)
-signed word~ circle::$0
-number~ circle::$1
-signed word~ circle::$10
-number~ circle::$11
-signed word~ circle::$12
-signed word~ circle::$13
-signed word~ circle::$15
-signed word~ circle::$16
-signed word~ circle::$18
-signed word~ circle::$19
-bool~ circle::$2
-signed word~ circle::$21
-signed word~ circle::$22
-signed word~ circle::$24
-signed word~ circle::$25
-signed word~ circle::$27
-signed word~ circle::$28
-bool~ circle::$3
-signed word~ circle::$30
-signed word~ circle::$31
-signed word~ circle::$33
-signed word~ circle::$34
-number~ circle::$4
-signed word~ circle::$5
-signed word~ circle::$6
-signed word~ circle::$7
-number~ circle::$8
-signed word~ circle::$9
-signed word circle::p
-signed word circle::p#0
-signed word circle::p#1
-signed word circle::p#10
-signed word circle::p#11
-signed word circle::p#12
-signed word circle::p#13
-signed word circle::p#14
-signed word circle::p#15
-signed word circle::p#2
-signed word circle::p#3
-signed word circle::p#4
-signed word circle::p#5
-signed word circle::p#6
-signed word circle::p#7
-signed word circle::p#8
-signed word circle::p#9
-signed word circle::r
-signed word circle::r#0
-signed word circle::r#1
-signed word circle::x1
-signed word circle::x1#0
-signed word circle::x1#1
-signed word circle::x1#10
-signed word circle::x1#11
-signed word circle::x1#12
-signed word circle::x1#13
-signed word circle::x1#14
-signed word circle::x1#2
-signed word circle::x1#3
-signed word circle::x1#4
-signed word circle::x1#5
-signed word circle::x1#6
-signed word circle::x1#7
-signed word circle::x1#8
-signed word circle::x1#9
-signed word circle::xc
-signed word circle::xc#0
-signed word circle::xc#1
-signed word circle::xc#10
-signed word circle::xc#11
-signed word circle::xc#12
-signed word circle::xc#13
-signed word circle::xc#14
-signed word circle::xc#2
-signed word circle::xc#3
-signed word circle::xc#4
-signed word circle::xc#5
-signed word circle::xc#6
-signed word circle::xc#7
-signed word circle::xc#8
-signed word circle::xc#9
-signed word circle::y
-signed word circle::y#0
-signed word circle::y#1
-signed word circle::y#10
-signed word circle::y#11
-signed word circle::y#12
-signed word circle::y#13
-signed word circle::y#14
-signed word circle::y#2
-signed word circle::y#3
-signed word circle::y#4
-signed word circle::y#5
-signed word circle::y#6
-signed word circle::y#7
-signed word circle::y#8
-signed word circle::y#9
-signed word circle::yc
-signed word circle::yc#0
-signed word circle::yc#1
-signed word circle::yc#10
-signed word circle::yc#11
-signed word circle::yc#12
-signed word circle::yc#13
-signed word circle::yc#14
-signed word circle::yc#2
-signed word circle::yc#3
-signed word circle::yc#4
-signed word circle::yc#5
-signed word circle::yc#6
-signed word circle::yc#7
-signed word circle::yc#8
-signed word circle::yc#9
-void fill(byte* fill::start , signed word fill::size , byte fill::val)
-byte*~ fill::$0
-bool~ fill::$1
-byte* fill::addr
-byte* fill::addr#0
-byte* fill::addr#1
-byte* fill::addr#2
-byte* fill::addr#3
-byte* fill::end
-byte* fill::end#0
-byte* fill::end#1
-byte* fill::end#2
-signed word fill::size
-signed word fill::size#0
-signed word fill::size#1
-signed word fill::size#2
-byte* fill::start
-byte* fill::start#0
-byte* fill::start#1
-byte* fill::start#2
-byte fill::val
-byte fill::val#0
-byte fill::val#1
-byte fill::val#2
-byte fill::val#3
-byte fill::val#4
+__constant char bitmask[] = { $80, $40, $20, $10, 8, 4, 2, 1 }
+void circle(int xc , int yc , int r)
+int circle::$0
+int circle::$10
+number circle::$11
+int circle::$12
+int circle::$13
+int circle::$15
+int circle::$16
+int circle::$18
+int circle::$19
+bool circle::$2
+int circle::$21
+int circle::$22
+int circle::$24
+int circle::$25
+int circle::$27
+int circle::$28
+bool circle::$3
+int circle::$30
+int circle::$31
+int circle::$33
+int circle::$34
+number circle::$4
+int circle::$5
+int circle::$6
+int circle::$7
+number circle::$8
+int circle::$9
+int circle::p
+int circle::p#0
+int circle::p#1
+int circle::p#10
+int circle::p#11
+int circle::p#12
+int circle::p#13
+int circle::p#14
+int circle::p#15
+int circle::p#2
+int circle::p#3
+int circle::p#4
+int circle::p#5
+int circle::p#6
+int circle::p#7
+int circle::p#8
+int circle::p#9
+int circle::r
+int circle::r#0
+int circle::r#1
+int circle::x1
+int circle::x1#0
+int circle::x1#1
+int circle::x1#10
+int circle::x1#11
+int circle::x1#12
+int circle::x1#13
+int circle::x1#14
+int circle::x1#2
+int circle::x1#3
+int circle::x1#4
+int circle::x1#5
+int circle::x1#6
+int circle::x1#7
+int circle::x1#8
+int circle::x1#9
+int circle::xc
+int circle::xc#0
+int circle::xc#1
+int circle::xc#10
+int circle::xc#11
+int circle::xc#12
+int circle::xc#13
+int circle::xc#14
+int circle::xc#2
+int circle::xc#3
+int circle::xc#4
+int circle::xc#5
+int circle::xc#6
+int circle::xc#7
+int circle::xc#8
+int circle::xc#9
+int circle::y
+int circle::y#0
+int circle::y#1
+int circle::y#10
+int circle::y#11
+int circle::y#12
+int circle::y#13
+int circle::y#14
+int circle::y#2
+int circle::y#3
+int circle::y#4
+int circle::y#5
+int circle::y#6
+int circle::y#7
+int circle::y#8
+int circle::y#9
+int circle::yc
+int circle::yc#0
+int circle::yc#1
+int circle::yc#10
+int circle::yc#11
+int circle::yc#12
+int circle::yc#13
+int circle::yc#14
+int circle::yc#2
+int circle::yc#3
+int circle::yc#4
+int circle::yc#5
+int circle::yc#6
+int circle::yc#7
+int circle::yc#8
+int circle::yc#9
+void fill(char *start , int size , char val)
+bool fill::$1
+char *fill::addr
+char *fill::addr#0
+char *fill::addr#1
+char *fill::addr#2
+char *fill::addr#3
+char *fill::end
+char *fill::end#0
+char *fill::end#1
+char *fill::end#2
+int fill::size
+int fill::size#0
+int fill::size#1
+int fill::size#2
+char *fill::start
+char *fill::start#0
+char *fill::start#1
+char *fill::start#2
+char fill::val
+char fill::val#0
+char fill::val#1
+char fill::val#2
+char fill::val#3
+char fill::val#4
 void main()
-void plot(signed word plot::x , signed word plot::y)
-number~ plot::$0
-byte~ plot::$1
-number~ plot::$2
-signed word~ plot::$3
-number~ plot::$4
-number~ plot::$5
-byte~ plot::$6
-byte* plot::location
-byte* plot::location#0
-byte* plot::location#1
-byte* plot::location#2
-byte* plot::location#3
-signed word plot::x
-signed word plot::x#0
-signed word plot::x#1
-signed word plot::x#2
-signed word plot::x#3
-signed word plot::x#4
-signed word plot::x#5
-signed word plot::x#6
-signed word plot::x#7
-signed word plot::x#8
-signed word plot::y
-signed word plot::y#0
-signed word plot::y#1
-signed word plot::y#2
-signed word plot::y#3
-signed word plot::y#4
-signed word plot::y#5
-signed word plot::y#6
-signed word plot::y#7
-signed word plot::y#8
+void plot(int x , int y)
+number plot::$0
+number plot::$1
+int plot::$2
+number plot::$3
+number plot::$4
+char plot::$5
+char plot::$6
+char *plot::location
+char *plot::location#0
+char *plot::location#1
+char *plot::location#2
+char *plot::location#3
+int plot::x
+int plot::x#0
+int plot::x#1
+int plot::x#2
+int plot::x#3
+int plot::x#4
+int plot::x#5
+int plot::x#6
+int plot::x#7
+int plot::x#8
+int plot::y
+int plot::y#0
+int plot::y#1
+int plot::y#2
+int plot::y#3
+int plot::y#4
+int plot::y#5
+int plot::y#6
+int plot::y#7
+int plot::y#8
 
 Adding number conversion cast (snumber) $28*$19*8 in fill::size#0 = $28*$19*8
 Adding number conversion cast (unumber) 0 in fill::val#0 = 0
@@ -445,14 +443,13 @@ Adding number conversion cast (snumber) $28*$19 in fill::size#1 = $28*$19
 Adding number conversion cast (unumber) $16 in fill::val#1 = $16
 Adding number conversion cast (unumber) VICII_BMM|VICII_DEN|VICII_RSEL|3 in *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3
 Adding number conversion cast (unumber) 3 in *D011 = ((unumber)) VICII_BMM|VICII_DEN|VICII_RSEL|3
-Adding number conversion cast (unumber) $3fff in *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400
-Adding number conversion cast (unumber) $3fff in *VICII_MEMORY = (byte)(word)SCREEN&(unumber)$3fff/$40|(word)BITMAP&$3fff/$400
+Adding number conversion cast (unumber) $3fff in *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400
+Adding number conversion cast (unumber) $3fff in *VICII_MEMORY = (char)(unsigned int)SCREEN&(unumber)$3fff/$40|(unsigned int)BITMAP&$3fff/$400
 Adding number conversion cast (snumber) $64 in circle::xc#0 = $64
 Adding number conversion cast (snumber) $64 in circle::yc#0 = $64
 Adding number conversion cast (snumber) $32 in circle::r#0 = $32
 Adding number conversion cast (snumber) 1 in circle::$0 = circle::r#1 << 1
-Adding number conversion cast (snumber) 3 in circle::$1 = 3 - circle::$0
-Adding number conversion cast (snumber) circle::$1 in circle::$1 = (snumber)3 - circle::$0
+Adding number conversion cast (snumber) 3 in circle::p#0 = 3 - circle::$0
 Adding number conversion cast (snumber) 0 in circle::$3 = circle::p#3 < 0
 Adding number conversion cast (snumber) 2 in circle::$9 = circle::x1#3 << 2
 Adding number conversion cast (snumber) 6 in circle::$11 = circle::$10 + 6
@@ -464,16 +461,16 @@ Adding number conversion cast (snumber) $a in circle::$8 = circle::$7 + $a
 Adding number conversion cast (snumber) circle::$8 in circle::$8 = circle::$7 + (snumber)$a
 Adding number conversion cast (snumber) $fff8 in plot::$0 = plot::x#8 & $fff8
 Adding number conversion cast (snumber) plot::$0 in plot::$0 = plot::x#8 & (snumber)$fff8
-Adding number conversion cast (unumber) 7 in plot::$2 = plot::$1 & 7
-Adding number conversion cast (unumber) plot::$2 in plot::$2 = plot::$1 & (unumber)7
-Adding number conversion cast (snumber) 3 in plot::$3 = plot::y#8 >> 3
-Adding number conversion cast (snumber) $140 in plot::$4 = plot::$3 * $140
-Adding number conversion cast (snumber) plot::$4 in plot::$4 = plot::$3 * (snumber)$140
-Adding number conversion cast (snumber) 7 in plot::$5 = plot::x#8 & 7
-Adding number conversion cast (snumber) plot::$5 in plot::$5 = plot::x#8 & (snumber)7
+Adding number conversion cast (unumber) 7 in plot::$1 = plot::$6 & 7
+Adding number conversion cast (unumber) plot::$1 in plot::$1 = plot::$6 & (unumber)7
+Adding number conversion cast (snumber) 3 in plot::$2 = plot::y#8 >> 3
+Adding number conversion cast (snumber) $140 in plot::$3 = plot::$2 * $140
+Adding number conversion cast (snumber) plot::$3 in plot::$3 = plot::$2 * (snumber)$140
+Adding number conversion cast (snumber) 7 in plot::$4 = plot::x#8 & 7
+Adding number conversion cast (snumber) plot::$4 in plot::$4 = plot::x#8 & (snumber)7
 Successful SSA optimization PassNAddNumberTypeConversions
-Adding number conversion cast (unumber) $40 in *VICII_MEMORY = (byte)(word)SCREEN&(unumber)$3fff/$40|(word)BITMAP&(unumber)$3fff/$400
-Adding number conversion cast (unumber) $400 in *VICII_MEMORY = (byte)(word)SCREEN&(unumber)$3fff/(unumber)$40|(word)BITMAP&(unumber)$3fff/$400
+Adding number conversion cast (unumber) $40 in *VICII_MEMORY = (char)(unsigned int)SCREEN&(unumber)$3fff/$40|(unsigned int)BITMAP&(unumber)$3fff/$400
+Adding number conversion cast (unumber) $400 in *VICII_MEMORY = (char)(unsigned int)SCREEN&(unumber)$3fff/(unumber)$40|(unsigned int)BITMAP&(unumber)$3fff/$400
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast fill::size#0 = (snumber)$28*$19*8
 Inlining cast fill::val#0 = (unumber)0
@@ -484,11 +481,11 @@ Inlining cast circle::xc#0 = (snumber)$64
 Inlining cast circle::yc#0 = (snumber)$64
 Inlining cast circle::r#0 = (snumber)$32
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 53280
-Simplifying constant pointer cast (byte*) 53265
-Simplifying constant pointer cast (byte*) 53272
-Simplifying constant pointer cast (byte*) 1024
-Simplifying constant pointer cast (byte*) 8192
+Simplifying constant pointer cast (char *) 53280
+Simplifying constant pointer cast (char *) 53265
+Simplifying constant pointer cast (char *) 53272
+Simplifying constant pointer cast (char *) 1024
+Simplifying constant pointer cast (char *) 8192
 Simplifying constant integer cast 0
 Simplifying constant integer cast $16
 Simplifying constant integer cast VICII_BMM|VICII_DEN|VICII_RSEL|(unumber)3
@@ -514,40 +511,38 @@ Simplifying constant integer cast 3
 Simplifying constant integer cast $140
 Simplifying constant integer cast 7
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) $16
-Finalized unsigned number type (byte) 3
-Finalized unsigned number type (word) $3fff
-Finalized unsigned number type (byte) $40
-Finalized unsigned number type (word) $3fff
-Finalized unsigned number type (word) $400
-Finalized signed number type (signed byte) $64
-Finalized signed number type (signed byte) $64
-Finalized signed number type (signed byte) $32
-Finalized signed number type (signed byte) 1
-Finalized signed number type (signed byte) 3
-Finalized signed number type (signed byte) 0
-Finalized signed number type (signed byte) 2
-Finalized signed number type (signed byte) 6
-Finalized signed number type (signed byte) 1
-Finalized signed number type (signed byte) 2
-Finalized signed number type (signed byte) $a
-Finalized signed number type (signed dword) $fff8
-Finalized unsigned number type (byte) 7
-Finalized signed number type (signed byte) 3
-Finalized signed number type (signed word) $140
-Finalized signed number type (signed byte) 7
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $16
+Finalized unsigned number type (char) 3
+Finalized unsigned number type (unsigned int) $3fff
+Finalized unsigned number type (char) $40
+Finalized unsigned number type (unsigned int) $3fff
+Finalized unsigned number type (unsigned int) $400
+Finalized signed number type (signed char) $64
+Finalized signed number type (signed char) $64
+Finalized signed number type (signed char) $32
+Finalized signed number type (signed char) 1
+Finalized signed number type (signed char) 3
+Finalized signed number type (signed char) 0
+Finalized signed number type (signed char) 2
+Finalized signed number type (signed char) 6
+Finalized signed number type (signed char) 1
+Finalized signed number type (signed char) 2
+Finalized signed number type (signed char) $a
+Finalized signed number type (long) $fff8
+Finalized unsigned number type (char) 7
+Finalized signed number type (signed char) 3
+Finalized signed number type (int) $140
+Finalized signed number type (signed char) 7
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to signed word in circle::$1 = 3 - circle::$0
-Inferred type updated to signed word in circle::$11 = circle::$10 + 6
-Inferred type updated to signed word in circle::$4 = circle::y#3 - 1
-Inferred type updated to signed word in circle::$8 = circle::$7 + $a
-Inferred type updated to signed word in plot::$0 = plot::x#8 & $fff8
-Inferred type updated to byte in plot::$2 = plot::$1 & 7
-Inferred type updated to signed word in plot::$4 = plot::$3 * $140
-Inferred type updated to signed byte in plot::$5 = plot::x#8 & 7
+Inferred type updated to int in circle::$11 = circle::$10 + 6
+Inferred type updated to int in circle::$4 = circle::y#3 - 1
+Inferred type updated to int in circle::$8 = circle::$7 + $a
+Inferred type updated to int in plot::$0 = plot::x#8 & $fff8
+Inferred type updated to char in plot::$1 = plot::$6 & 7
+Inferred type updated to int in plot::$3 = plot::$2 * $140
+Inferred type updated to signed char in plot::$4 = plot::x#8 & 7
 Alias circle::y#0 = circle::r#1 
-Alias circle::p#0 = circle::$1 
 Alias circle::p#3 = circle::p#6 circle::p#4 circle::p#5 
 Alias circle::x1#14 = circle::x1#2 circle::x1#3 circle::x1#4 
 Alias circle::y#13 = circle::y#2 circle::y#14 circle::y#3 
@@ -577,7 +572,6 @@ Alias plot::x#6 = circle::$30
 Alias plot::y#6 = circle::$31 
 Alias plot::x#7 = circle::$33 
 Alias plot::y#7 = circle::$34 
-Alias fill::end#0 = fill::$0 
 Alias fill::addr#0 = fill::start#2 
 Alias fill::val#2 = fill::val#3 
 Alias fill::addr#2 = fill::addr#3 
@@ -631,7 +625,7 @@ Constant right-side identified [6] circle::p#0 = 3 - circle::$0
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant circle::p#0 = 3-circle::$0
 Successful SSA optimization Pass2ConstantIdentification
-Rewriting multiplication to use shift and addition[51] plot::$4 = plot::$3 * $140
+Rewriting multiplication to use shift and addition[51] plot::$3 = plot::$2 * $140
 Inlining constant with var siblings circle::x1#0
 Inlining constant with var siblings circle::p#0
 Inlining constant with var siblings plot::location#0
@@ -646,17 +640,17 @@ Constant inlined fill::start#1 = SCREEN
 Constant inlined fill::start#0 = BITMAP
 Constant inlined circle::x1#0 = 0
 Constant inlined fill::val#1 = $16
-Constant inlined fill::size#1 = (signed word)$28*$19
-Constant inlined fill::size#0 = (signed word)$28*$19*8
+Constant inlined fill::size#1 = (int)$28*$19
+Constant inlined fill::size#0 = (int)$28*$19*8
 Constant inlined circle::p#0 = 3-circle::r#0<<1
 Successful SSA optimization Pass2ConstantInlining
-Alias plot::$4 = plot::$9 
+Alias plot::$3 = plot::$9 
 Successful SSA optimization Pass2AliasElimination
-Finalized unsigned number type (byte) $28
-Finalized unsigned number type (byte) $19
-Finalized unsigned number type (byte) 8
-Finalized unsigned number type (byte) $28
-Finalized unsigned number type (byte) $19
+Finalized unsigned number type (char) $28
+Finalized unsigned number type (char) $19
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (char) $28
+Finalized unsigned number type (char) $19
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
@@ -705,26 +699,26 @@ FINAL CONTROL FLOW GRAPH
 void main()
 main: scope:[main]  from
   [0] phi()
-  [1] call fill 
+  [1] call fill
   to:main::@2
 main::@2: scope:[main]  from main
   [2] phi()
-  [3] call fill 
+  [3] call fill
   to:main::@3
 main::@3: scope:[main]  from main::@2
   [4] *BORDER_COLOR = BLUE
   [5] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3
-  [6] *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400
-  [7] call circle 
+  [6] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400
+  [7] call circle
   to:main::@1
 main::@1: scope:[main]  from main::@1 main::@3
   [8] phi()
   to:main::@1
 
-void fill(byte* fill::start , signed word fill::size , byte fill::val)
+void fill(char *start , int size , char val)
 fill: scope:[fill]  from main main::@2
   [9] fill::val#4 = phi( main/0, main::@2/$16 )
-  [9] fill::size#2 = phi( main/(signed word)$28*$19*8, main::@2/(signed word)$28*$19 )
+  [9] fill::size#2 = phi( main/(int)$28*$19*8, main::@2/(int)$28*$19 )
   [9] fill::addr#0 = phi( main/BITMAP, main::@2/SCREEN )
   [10] fill::end#0 = fill::addr#0 + fill::size#2
   to:fill::@1
@@ -740,7 +734,7 @@ fill::@2: scope:[fill]  from fill::@1
   [15] fill::addr#1 = ++ fill::addr#2
   to:fill::@1
 
-void circle(signed word circle::xc , signed word circle::yc , signed word circle::r)
+void circle(int xc , int yc , int r)
 circle: scope:[circle]  from main::@3
   [16] phi()
   to:circle::@1
@@ -768,42 +762,42 @@ circle::@4: scope:[circle]  from circle::@3 circle::@5
   [26] circle::y#10 = phi( circle::@3/circle::y#13, circle::@5/circle::y#1 )
   [27] plot::x#0 = circle::xc#0 + circle::x1#10
   [28] plot::y#0 = circle::yc#0 - circle::y#10
-  [29] call plot 
+  [29] call plot
   to:circle::@6
 circle::@6: scope:[circle]  from circle::@4
   [30] plot::x#1 = circle::xc#0 - circle::x1#10
   [31] plot::y#1 = circle::yc#0 - circle::y#10
-  [32] call plot 
+  [32] call plot
   to:circle::@7
 circle::@7: scope:[circle]  from circle::@6
   [33] plot::x#2 = circle::xc#0 + circle::x1#10
   [34] plot::y#2 = circle::yc#0 + circle::y#10
-  [35] call plot 
+  [35] call plot
   to:circle::@8
 circle::@8: scope:[circle]  from circle::@7
   [36] plot::x#3 = circle::xc#0 - circle::x1#10
   [37] plot::y#3 = circle::yc#0 + circle::y#10
-  [38] call plot 
+  [38] call plot
   to:circle::@9
 circle::@9: scope:[circle]  from circle::@8
   [39] plot::x#4 = circle::xc#0 + circle::y#10
   [40] plot::y#4 = circle::yc#0 - circle::x1#10
-  [41] call plot 
+  [41] call plot
   to:circle::@10
 circle::@10: scope:[circle]  from circle::@9
   [42] plot::x#5 = circle::xc#0 - circle::y#10
   [43] plot::y#5 = circle::yc#0 - circle::x1#10
-  [44] call plot 
+  [44] call plot
   to:circle::@11
 circle::@11: scope:[circle]  from circle::@10
   [45] plot::x#6 = circle::xc#0 + circle::y#10
   [46] plot::y#6 = circle::yc#0 + circle::x1#10
-  [47] call plot 
+  [47] call plot
   to:circle::@12
 circle::@12: scope:[circle]  from circle::@11
   [48] plot::x#7 = circle::xc#0 - circle::y#10
   [49] plot::y#7 = circle::yc#0 + circle::x1#10
-  [50] call plot 
+  [50] call plot
   to:circle::@13
 circle::@13: scope:[circle]  from circle::@12
   [51] circle::x1#1 = ++ circle::x1#10
@@ -814,23 +808,23 @@ circle::@3: scope:[circle]  from circle::@2
   [54] circle::p#1 = circle::$10 + 6
   to:circle::@4
 
-void plot(signed word plot::x , signed word plot::y)
+void plot(int x , int y)
 plot: scope:[plot]  from circle::@10 circle::@11 circle::@12 circle::@4 circle::@6 circle::@7 circle::@8 circle::@9
   [55] plot::y#8 = phi( circle::@10/plot::y#5, circle::@11/plot::y#6, circle::@12/plot::y#7, circle::@4/plot::y#0, circle::@6/plot::y#1, circle::@7/plot::y#2, circle::@8/plot::y#3, circle::@9/plot::y#4 )
   [55] plot::x#8 = phi( circle::@10/plot::x#5, circle::@11/plot::x#6, circle::@12/plot::x#7, circle::@4/plot::x#0, circle::@6/plot::x#1, circle::@7/plot::x#2, circle::@8/plot::x#3, circle::@9/plot::x#4 )
   [56] plot::$0 = plot::x#8 & $fff8
   [57] plot::location#1 = BITMAP + plot::$0
-  [58] plot::$1 = < plot::y#8
-  [59] plot::$2 = plot::$1 & 7
-  [60] plot::location#2 = plot::location#1 + plot::$2
-  [61] plot::$3 = plot::y#8 >> 3
-  [62] plot::$7 = plot::$3 << 2
-  [63] plot::$8 = plot::$7 + plot::$3
-  [64] plot::$4 = plot::$8 << 6
-  [65] plot::location#3 = plot::location#2 + plot::$4
-  [66] plot::$5 = plot::x#8 & 7
-  [67] plot::$6 = *plot::location#3 | bitmask[plot::$5]
-  [68] *plot::location#3 = plot::$6
+  [58] plot::$6 = (char)plot::y#8
+  [59] plot::$1 = plot::$6 & 7
+  [60] plot::location#2 = plot::location#1 + plot::$1
+  [61] plot::$2 = plot::y#8 >> 3
+  [62] plot::$7 = plot::$2 << 2
+  [63] plot::$8 = plot::$7 + plot::$2
+  [64] plot::$3 = plot::$8 << 6
+  [65] plot::location#3 = plot::location#2 + plot::$3
+  [66] plot::$4 = plot::x#8 & 7
+  [67] plot::$5 = *plot::location#3 | bitmask[plot::$4]
+  [68] *plot::location#3 = plot::$5
   to:plot::@return
 plot::@return: scope:[plot]  from plot
   [69] return 
@@ -838,74 +832,74 @@ plot::@return: scope:[plot]  from plot
 
 
 VARIABLE REGISTER WEIGHTS
-void circle(signed word circle::xc , signed word circle::yc , signed word circle::r)
-signed word~ circle::$10 202.0
-signed word~ circle::$5 202.0
-signed word~ circle::$6 202.0
-signed word~ circle::$7 202.0
-signed word~ circle::$9 202.0
-signed word circle::p
-signed word circle::p#1 202.0
-signed word circle::p#10 11.653846153846153
-signed word circle::p#2 202.0
-signed word circle::p#3 57.714285714285715
-signed word circle::r
-signed word circle::x1
-signed word circle::x1#1 202.0
-signed word circle::x1#10 36.47222222222223
-signed word circle::xc
-signed word circle::y
-signed word circle::y#1 60.599999999999994
-signed word circle::y#10 42.73076923076923
-signed word circle::y#13 67.33333333333333
-signed word circle::yc
-void fill(byte* fill::start , signed word fill::size , byte fill::val)
-byte* fill::addr
-byte* fill::addr#0 11.0
-byte* fill::addr#1 202.0
-byte* fill::addr#2 138.33333333333331
-byte* fill::end
-byte* fill::end#0 22.4
-signed word fill::size
-signed word fill::size#2 11.0
-byte* fill::start
-byte fill::val
-byte fill::val#4 16.833333333333332
+void circle(int xc , int yc , int r)
+int circle::$10 // 202.0
+int circle::$5 // 202.0
+int circle::$6 // 202.0
+int circle::$7 // 202.0
+int circle::$9 // 202.0
+int circle::p
+int circle::p#1 // 202.0
+int circle::p#10 // 11.653846153846153
+int circle::p#2 // 202.0
+int circle::p#3 // 57.714285714285715
+int circle::r
+int circle::x1
+int circle::x1#1 // 202.0
+int circle::x1#10 // 36.47222222222223
+int circle::xc
+int circle::y
+int circle::y#1 // 60.599999999999994
+int circle::y#10 // 42.73076923076923
+int circle::y#13 // 67.33333333333333
+int circle::yc
+void fill(char *start , int size , char val)
+char *fill::addr
+char *fill::addr#0 // 11.0
+char *fill::addr#1 // 202.0
+char *fill::addr#2 // 138.33333333333331
+char *fill::end
+char *fill::end#0 // 22.4
+int fill::size
+int fill::size#2 // 11.0
+char *fill::start
+char fill::val
+char fill::val#4 // 16.833333333333332
 void main()
-void plot(signed word plot::x , signed word plot::y)
-signed word~ plot::$0 2002.0
-byte~ plot::$1 2002.0
-byte~ plot::$2 2002.0
-signed word~ plot::$3 1501.5
-signed word~ plot::$4 2002.0
-signed byte~ plot::$5 2002.0
-byte~ plot::$6 2002.0
-signed word~ plot::$7 2002.0
-signed word~ plot::$8 2002.0
-byte* plot::location
-byte* plot::location#1 667.3333333333334
-byte* plot::location#2 400.4
-byte* plot::location#3 1001.0
-signed word plot::x
-signed word plot::x#0 101.0
-signed word plot::x#1 101.0
-signed word plot::x#2 101.0
-signed word plot::x#3 101.0
-signed word plot::x#4 101.0
-signed word plot::x#5 101.0
-signed word plot::x#6 101.0
-signed word plot::x#7 101.0
-signed word plot::x#8 255.45454545454544
-signed word plot::y
-signed word plot::y#0 202.0
-signed word plot::y#1 202.0
-signed word plot::y#2 202.0
-signed word plot::y#3 202.0
-signed word plot::y#4 202.0
-signed word plot::y#5 202.0
-signed word plot::y#6 202.0
-signed word plot::y#7 202.0
-signed word plot::y#8 468.33333333333337
+void plot(int x , int y)
+int plot::$0 // 2002.0
+char plot::$1 // 2002.0
+int plot::$2 // 1501.5
+int plot::$3 // 2002.0
+signed char plot::$4 // 2002.0
+char plot::$5 // 2002.0
+char plot::$6 // 2002.0
+int plot::$7 // 2002.0
+int plot::$8 // 2002.0
+char *plot::location
+char *plot::location#1 // 667.3333333333334
+char *plot::location#2 // 400.4
+char *plot::location#3 // 1001.0
+int plot::x
+int plot::x#0 // 101.0
+int plot::x#1 // 101.0
+int plot::x#2 // 101.0
+int plot::x#3 // 101.0
+int plot::x#4 // 101.0
+int plot::x#5 // 101.0
+int plot::x#6 // 101.0
+int plot::x#7 // 101.0
+int plot::x#8 // 255.45454545454544
+int plot::y
+int plot::y#0 // 202.0
+int plot::y#1 // 202.0
+int plot::y#2 // 202.0
+int plot::y#3 // 202.0
+int plot::y#4 // 202.0
+int plot::y#5 // 202.0
+int plot::y#6 // 202.0
+int plot::y#7 // 202.0
+int plot::y#8 // 301.5
 
 Initial phi equivalence classes
 [ fill::size#2 ]
@@ -924,16 +918,16 @@ Added variable circle::$9 to live range equivalence class [ circle::$9 ]
 Added variable circle::$10 to live range equivalence class [ circle::$10 ]
 Added variable plot::$0 to live range equivalence class [ plot::$0 ]
 Added variable plot::location#1 to live range equivalence class [ plot::location#1 ]
+Added variable plot::$6 to live range equivalence class [ plot::$6 ]
 Added variable plot::$1 to live range equivalence class [ plot::$1 ]
-Added variable plot::$2 to live range equivalence class [ plot::$2 ]
 Added variable plot::location#2 to live range equivalence class [ plot::location#2 ]
-Added variable plot::$3 to live range equivalence class [ plot::$3 ]
+Added variable plot::$2 to live range equivalence class [ plot::$2 ]
 Added variable plot::$7 to live range equivalence class [ plot::$7 ]
 Added variable plot::$8 to live range equivalence class [ plot::$8 ]
-Added variable plot::$4 to live range equivalence class [ plot::$4 ]
+Added variable plot::$3 to live range equivalence class [ plot::$3 ]
 Added variable plot::location#3 to live range equivalence class [ plot::location#3 ]
+Added variable plot::$4 to live range equivalence class [ plot::$4 ]
 Added variable plot::$5 to live range equivalence class [ plot::$5 ]
-Added variable plot::$6 to live range equivalence class [ plot::$6 ]
 Complete equivalence classes
 [ fill::size#2 ]
 [ fill::val#4 ]
@@ -951,51 +945,51 @@ Complete equivalence classes
 [ circle::$10 ]
 [ plot::$0 ]
 [ plot::location#1 ]
+[ plot::$6 ]
 [ plot::$1 ]
-[ plot::$2 ]
 [ plot::location#2 ]
-[ plot::$3 ]
+[ plot::$2 ]
 [ plot::$7 ]
 [ plot::$8 ]
-[ plot::$4 ]
+[ plot::$3 ]
 [ plot::location#3 ]
+[ plot::$4 ]
 [ plot::$5 ]
-[ plot::$6 ]
-Allocated zp[2]:2 [ fill::size#2 ]
-Allocated zp[1]:4 [ fill::val#4 ]
-Allocated zp[2]:5 [ fill::addr#2 fill::addr#0 fill::addr#1 ]
-Allocated zp[2]:7 [ circle::x1#10 circle::x1#1 ]
-Allocated zp[2]:9 [ circle::y#13 circle::y#10 circle::y#1 ]
-Allocated zp[2]:11 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ]
-Allocated zp[2]:13 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-Allocated zp[2]:15 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ]
-Allocated zp[2]:17 [ fill::end#0 ]
-Allocated zp[2]:19 [ circle::$5 ]
-Allocated zp[2]:21 [ circle::$6 ]
-Allocated zp[2]:23 [ circle::$7 ]
-Allocated zp[2]:25 [ circle::$9 ]
-Allocated zp[2]:27 [ circle::$10 ]
-Allocated zp[2]:29 [ plot::$0 ]
-Allocated zp[2]:31 [ plot::location#1 ]
-Allocated zp[1]:33 [ plot::$1 ]
-Allocated zp[1]:34 [ plot::$2 ]
-Allocated zp[2]:35 [ plot::location#2 ]
-Allocated zp[2]:37 [ plot::$3 ]
-Allocated zp[2]:39 [ plot::$7 ]
-Allocated zp[2]:41 [ plot::$8 ]
-Allocated zp[2]:43 [ plot::$4 ]
-Allocated zp[2]:45 [ plot::location#3 ]
-Allocated zp[1]:47 [ plot::$5 ]
-Allocated zp[1]:48 [ plot::$6 ]
+Allocated zp[2]:2 [ plot::$0 ]
+Allocated zp[1]:4 [ plot::$6 ]
+Allocated zp[1]:5 [ plot::$1 ]
+Allocated zp[2]:6 [ plot::$7 ]
+Allocated zp[2]:8 [ plot::$8 ]
+Allocated zp[2]:10 [ plot::$3 ]
+Allocated zp[1]:12 [ plot::$4 ]
+Allocated zp[1]:13 [ plot::$5 ]
+Allocated zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ]
+Allocated zp[2]:16 [ plot::$2 ]
+Allocated zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
+Allocated zp[2]:20 [ plot::location#3 ]
+Allocated zp[2]:22 [ plot::location#1 ]
+Allocated zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ]
+Allocated zp[2]:26 [ plot::location#2 ]
+Allocated zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ]
+Allocated zp[2]:30 [ circle::x1#10 circle::x1#1 ]
+Allocated zp[2]:32 [ circle::$5 ]
+Allocated zp[2]:34 [ circle::$6 ]
+Allocated zp[2]:36 [ circle::$7 ]
+Allocated zp[2]:38 [ circle::$9 ]
+Allocated zp[2]:40 [ circle::$10 ]
+Allocated zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ]
+Allocated zp[2]:44 [ fill::end#0 ]
+Allocated zp[1]:46 [ fill::val#4 ]
+Allocated zp[2]:47 [ fill::size#2 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] *BORDER_COLOR = BLUE [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] fill::end#0 = fill::addr#0 + fill::size#2 [ fill::addr#0 fill::val#4 fill::end#0 ] ( fill:1 [ fill::addr#0 fill::val#4 fill::end#0 ] { }  fill:3 [ fill::addr#0 fill::val#4 fill::end#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ fill::val#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:46 [ fill::val#4 ]
 Statement [12] if(fill::addr#2!=fill::end#0) goto fill::@2 [ fill::val#4 fill::end#0 fill::addr#2 ] ( fill:1 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  fill:3 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  ) always clobbers reg byte a 
 Statement [14] *fill::addr#2 = fill::val#4 [ fill::val#4 fill::end#0 fill::addr#2 ] ( fill:1 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  fill:3 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ fill::val#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:46 [ fill::val#4 ]
 Statement [18] if(circle::x1#10<=circle::y#13) goto circle::@2 [ circle::x1#10 circle::y#13 circle::p#3 ] ( circle:7 [ circle::x1#10 circle::y#13 circle::p#3 ] { }  ) always clobbers reg byte a 
 Statement [20] if(circle::p#3<0) goto circle::@3 [ circle::x1#10 circle::y#13 circle::p#3 ] ( circle:7 [ circle::x1#10 circle::y#13 circle::p#3 ] { }  ) always clobbers reg byte a 
 Statement [21] circle::y#1 = circle::y#13 - 1 [ circle::x1#10 circle::p#3 circle::y#1 ] ( circle:7 [ circle::x1#10 circle::p#3 circle::y#1 ] { }  ) always clobbers reg byte a 
@@ -1024,18 +1018,19 @@ Statement [53] circle::$10 = circle::p#3 + circle::$9 [ circle::x1#10 circle::y#
 Statement [54] circle::p#1 = circle::$10 + 6 [ circle::x1#10 circle::y#13 circle::p#1 ] ( circle:7 [ circle::x1#10 circle::y#13 circle::p#1 ] { }  ) always clobbers reg byte a 
 Statement [56] plot::$0 = plot::x#8 & $fff8 [ plot::x#8 plot::y#8 plot::$0 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
 Statement [57] plot::location#1 = BITMAP + plot::$0 [ plot::x#8 plot::y#8 plot::location#1 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [60] plot::location#2 = plot::location#1 + plot::$2 [ plot::x#8 plot::y#8 plot::location#2 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [61] plot::$3 = plot::y#8 >> 3 [ plot::x#8 plot::location#2 plot::$3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [62] plot::$7 = plot::$3 << 2 [ plot::x#8 plot::location#2 plot::$3 plot::$7 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [63] plot::$8 = plot::$7 + plot::$3 [ plot::x#8 plot::location#2 plot::$8 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [64] plot::$4 = plot::$8 << 6 [ plot::x#8 plot::location#2 plot::$4 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [65] plot::location#3 = plot::location#2 + plot::$4 [ plot::x#8 plot::location#3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [66] plot::$5 = plot::x#8 & 7 [ plot::location#3 plot::$5 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [67] plot::$6 = *plot::location#3 | bitmask[plot::$5] [ plot::location#3 plot::$6 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a reg byte y 
-Statement [68] *plot::location#3 = plot::$6 [ ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte y 
+Statement [58] plot::$6 = (char)plot::y#8 [ plot::x#8 plot::y#8 plot::location#1 plot::$6 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [60] plot::location#2 = plot::location#1 + plot::$1 [ plot::x#8 plot::y#8 plot::location#2 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [61] plot::$2 = plot::y#8 >> 3 [ plot::x#8 plot::location#2 plot::$2 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [62] plot::$7 = plot::$2 << 2 [ plot::x#8 plot::location#2 plot::$2 plot::$7 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [63] plot::$8 = plot::$7 + plot::$2 [ plot::x#8 plot::location#2 plot::$8 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [64] plot::$3 = plot::$8 << 6 [ plot::x#8 plot::location#2 plot::$3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [65] plot::location#3 = plot::location#2 + plot::$3 [ plot::x#8 plot::location#3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [66] plot::$4 = plot::x#8 & 7 [ plot::location#3 plot::$4 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [67] plot::$5 = *plot::location#3 | bitmask[plot::$4] [ plot::location#3 plot::$5 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a reg byte y 
+Statement [68] *plot::location#3 = plot::$5 [ ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte y 
 Statement [4] *BORDER_COLOR = BLUE [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [6] *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [6] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] fill::end#0 = fill::addr#0 + fill::size#2 [ fill::addr#0 fill::val#4 fill::end#0 ] ( fill:1 [ fill::addr#0 fill::val#4 fill::end#0 ] { }  fill:3 [ fill::addr#0 fill::val#4 fill::end#0 ] { }  ) always clobbers reg byte a 
 Statement [12] if(fill::addr#2!=fill::end#0) goto fill::@2 [ fill::val#4 fill::end#0 fill::addr#2 ] ( fill:1 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  fill:3 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  ) always clobbers reg byte a 
 Statement [14] *fill::addr#2 = fill::val#4 [ fill::val#4 fill::end#0 fill::addr#2 ] ( fill:1 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  fill:3 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -1067,82 +1062,83 @@ Statement [53] circle::$10 = circle::p#3 + circle::$9 [ circle::x1#10 circle::y#
 Statement [54] circle::p#1 = circle::$10 + 6 [ circle::x1#10 circle::y#13 circle::p#1 ] ( circle:7 [ circle::x1#10 circle::y#13 circle::p#1 ] { }  ) always clobbers reg byte a 
 Statement [56] plot::$0 = plot::x#8 & $fff8 [ plot::x#8 plot::y#8 plot::$0 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::$0 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
 Statement [57] plot::location#1 = BITMAP + plot::$0 [ plot::x#8 plot::y#8 plot::location#1 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [60] plot::location#2 = plot::location#1 + plot::$2 [ plot::x#8 plot::y#8 plot::location#2 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [61] plot::$3 = plot::y#8 >> 3 [ plot::x#8 plot::location#2 plot::$3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [62] plot::$7 = plot::$3 << 2 [ plot::x#8 plot::location#2 plot::$3 plot::$7 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 plot::$7 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [63] plot::$8 = plot::$7 + plot::$3 [ plot::x#8 plot::location#2 plot::$8 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [64] plot::$4 = plot::$8 << 6 [ plot::x#8 plot::location#2 plot::$4 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$4 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [65] plot::location#3 = plot::location#2 + plot::$4 [ plot::x#8 plot::location#3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [66] plot::$5 = plot::x#8 & 7 [ plot::location#3 plot::$5 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
-Statement [67] plot::$6 = *plot::location#3 | bitmask[plot::$5] [ plot::location#3 plot::$6 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$6 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a reg byte y 
-Statement [68] *plot::location#3 = plot::$6 [ ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:2 [ fill::size#2 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ fill::val#4 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:5 [ fill::addr#2 fill::addr#0 fill::addr#1 ] : zp[2]:5 , 
-Potential registers zp[2]:7 [ circle::x1#10 circle::x1#1 ] : zp[2]:7 , 
-Potential registers zp[2]:9 [ circle::y#13 circle::y#10 circle::y#1 ] : zp[2]:9 , 
-Potential registers zp[2]:11 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] : zp[2]:11 , 
-Potential registers zp[2]:13 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] : zp[2]:13 , 
-Potential registers zp[2]:15 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] : zp[2]:15 , 
-Potential registers zp[2]:17 [ fill::end#0 ] : zp[2]:17 , 
-Potential registers zp[2]:19 [ circle::$5 ] : zp[2]:19 , 
-Potential registers zp[2]:21 [ circle::$6 ] : zp[2]:21 , 
-Potential registers zp[2]:23 [ circle::$7 ] : zp[2]:23 , 
-Potential registers zp[2]:25 [ circle::$9 ] : zp[2]:25 , 
-Potential registers zp[2]:27 [ circle::$10 ] : zp[2]:27 , 
-Potential registers zp[2]:29 [ plot::$0 ] : zp[2]:29 , 
-Potential registers zp[2]:31 [ plot::location#1 ] : zp[2]:31 , 
-Potential registers zp[1]:33 [ plot::$1 ] : zp[1]:33 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:34 [ plot::$2 ] : zp[1]:34 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:35 [ plot::location#2 ] : zp[2]:35 , 
-Potential registers zp[2]:37 [ plot::$3 ] : zp[2]:37 , 
-Potential registers zp[2]:39 [ plot::$7 ] : zp[2]:39 , 
-Potential registers zp[2]:41 [ plot::$8 ] : zp[2]:41 , 
-Potential registers zp[2]:43 [ plot::$4 ] : zp[2]:43 , 
-Potential registers zp[2]:45 [ plot::location#3 ] : zp[2]:45 , 
-Potential registers zp[1]:47 [ plot::$5 ] : zp[1]:47 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:48 [ plot::$6 ] : zp[1]:48 , reg byte a , reg byte x , reg byte y , 
+Statement [58] plot::$6 = (char)plot::y#8 [ plot::x#8 plot::y#8 plot::location#1 plot::$6 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#1 plot::$6 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [60] plot::location#2 = plot::location#1 + plot::$1 [ plot::x#8 plot::y#8 plot::location#2 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::y#8 plot::location#2 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [61] plot::$2 = plot::y#8 >> 3 [ plot::x#8 plot::location#2 plot::$2 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [62] plot::$7 = plot::$2 << 2 [ plot::x#8 plot::location#2 plot::$2 plot::$7 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$2 plot::$7 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [63] plot::$8 = plot::$7 + plot::$2 [ plot::x#8 plot::location#2 plot::$8 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$8 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [64] plot::$3 = plot::$8 << 6 [ plot::x#8 plot::location#2 plot::$3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#2 plot::$3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [65] plot::location#3 = plot::location#2 + plot::$3 [ plot::x#8 plot::location#3 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::x#8 plot::location#3 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [66] plot::$4 = plot::x#8 & 7 [ plot::location#3 plot::$4 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
+Statement [67] plot::$5 = *plot::location#3 | bitmask[plot::$4] [ plot::location#3 plot::$5 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a reg byte y 
+Statement [68] *plot::location#3 = plot::$5 [ ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte y 
+Potential registers zp[2]:47 [ fill::size#2 ] : zp[2]:47 , 
+Potential registers zp[1]:46 [ fill::val#4 ] : zp[1]:46 , reg byte x , 
+Potential registers zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] : zp[2]:28 , 
+Potential registers zp[2]:30 [ circle::x1#10 circle::x1#1 ] : zp[2]:30 , 
+Potential registers zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] : zp[2]:42 , 
+Potential registers zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] : zp[2]:24 , 
+Potential registers zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] : zp[2]:18 , 
+Potential registers zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] : zp[2]:14 , 
+Potential registers zp[2]:44 [ fill::end#0 ] : zp[2]:44 , 
+Potential registers zp[2]:32 [ circle::$5 ] : zp[2]:32 , 
+Potential registers zp[2]:34 [ circle::$6 ] : zp[2]:34 , 
+Potential registers zp[2]:36 [ circle::$7 ] : zp[2]:36 , 
+Potential registers zp[2]:38 [ circle::$9 ] : zp[2]:38 , 
+Potential registers zp[2]:40 [ circle::$10 ] : zp[2]:40 , 
+Potential registers zp[2]:2 [ plot::$0 ] : zp[2]:2 , 
+Potential registers zp[2]:22 [ plot::location#1 ] : zp[2]:22 , 
+Potential registers zp[1]:4 [ plot::$6 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:5 [ plot::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:26 [ plot::location#2 ] : zp[2]:26 , 
+Potential registers zp[2]:16 [ plot::$2 ] : zp[2]:16 , 
+Potential registers zp[2]:6 [ plot::$7 ] : zp[2]:6 , 
+Potential registers zp[2]:8 [ plot::$8 ] : zp[2]:8 , 
+Potential registers zp[2]:10 [ plot::$3 ] : zp[2]:10 , 
+Potential registers zp[2]:20 [ plot::location#3 ] : zp[2]:20 , 
+Potential registers zp[1]:12 [ plot::$4 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:13 [ plot::$5 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 2,084.33: zp[2]:15 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] 2,002: zp[2]:29 [ plot::$0 ] 2,002: zp[1]:33 [ plot::$1 ] 2,002: zp[1]:34 [ plot::$2 ] 2,002: zp[2]:39 [ plot::$7 ] 2,002: zp[2]:41 [ plot::$8 ] 2,002: zp[2]:43 [ plot::$4 ] 2,002: zp[1]:47 [ plot::$5 ] 2,002: zp[1]:48 [ plot::$6 ] 1,501.5: zp[2]:37 [ plot::$3 ] 1,063.45: zp[2]:13 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] 1,001: zp[2]:45 [ plot::location#3 ] 667.33: zp[2]:31 [ plot::location#1 ] 400.4: zp[2]:35 [ plot::location#2 ] 
-Uplift Scope [circle] 473.37: zp[2]:11 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] 238.47: zp[2]:7 [ circle::x1#10 circle::x1#1 ] 202: zp[2]:19 [ circle::$5 ] 202: zp[2]:21 [ circle::$6 ] 202: zp[2]:23 [ circle::$7 ] 202: zp[2]:25 [ circle::$9 ] 202: zp[2]:27 [ circle::$10 ] 170.66: zp[2]:9 [ circle::y#13 circle::y#10 circle::y#1 ] 
-Uplift Scope [fill] 351.33: zp[2]:5 [ fill::addr#2 fill::addr#0 fill::addr#1 ] 22.4: zp[2]:17 [ fill::end#0 ] 16.83: zp[1]:4 [ fill::val#4 ] 11: zp[2]:2 [ fill::size#2 ] 
+Uplift Scope [plot] 2,002: zp[2]:2 [ plot::$0 ] 2,002: zp[1]:4 [ plot::$6 ] 2,002: zp[1]:5 [ plot::$1 ] 2,002: zp[2]:6 [ plot::$7 ] 2,002: zp[2]:8 [ plot::$8 ] 2,002: zp[2]:10 [ plot::$3 ] 2,002: zp[1]:12 [ plot::$4 ] 2,002: zp[1]:13 [ plot::$5 ] 1,917.5: zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] 1,501.5: zp[2]:16 [ plot::$2 ] 1,063.45: zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] 1,001: zp[2]:20 [ plot::location#3 ] 667.33: zp[2]:22 [ plot::location#1 ] 400.4: zp[2]:26 [ plot::location#2 ] 
+Uplift Scope [circle] 473.37: zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] 238.47: zp[2]:30 [ circle::x1#10 circle::x1#1 ] 202: zp[2]:32 [ circle::$5 ] 202: zp[2]:34 [ circle::$6 ] 202: zp[2]:36 [ circle::$7 ] 202: zp[2]:38 [ circle::$9 ] 202: zp[2]:40 [ circle::$10 ] 170.66: zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] 
+Uplift Scope [fill] 351.33: zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] 22.4: zp[2]:44 [ fill::end#0 ] 16.83: zp[1]:46 [ fill::val#4 ] 11: zp[2]:47 [ fill::size#2 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [plot] best 6407 combination zp[2]:15 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] zp[2]:29 [ plot::$0 ] reg byte a [ plot::$1 ] reg byte a [ plot::$2 ] zp[2]:39 [ plot::$7 ] zp[2]:41 [ plot::$8 ] zp[2]:43 [ plot::$4 ] reg byte a [ plot::$5 ] reg byte a [ plot::$6 ] zp[2]:37 [ plot::$3 ] zp[2]:13 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] zp[2]:45 [ plot::location#3 ] zp[2]:31 [ plot::location#1 ] zp[2]:35 [ plot::location#2 ] 
+Uplifting [plot] best 6407 combination zp[2]:2 [ plot::$0 ] reg byte a [ plot::$6 ] reg byte a [ plot::$1 ] zp[2]:6 [ plot::$7 ] zp[2]:8 [ plot::$8 ] zp[2]:10 [ plot::$3 ] reg byte a [ plot::$4 ] reg byte a [ plot::$5 ] zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] zp[2]:16 [ plot::$2 ] zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] zp[2]:20 [ plot::location#3 ] zp[2]:22 [ plot::location#1 ] zp[2]:26 [ plot::location#2 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [circle] best 6407 combination zp[2]:11 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] zp[2]:7 [ circle::x1#10 circle::x1#1 ] zp[2]:19 [ circle::$5 ] zp[2]:21 [ circle::$6 ] zp[2]:23 [ circle::$7 ] zp[2]:25 [ circle::$9 ] zp[2]:27 [ circle::$10 ] zp[2]:9 [ circle::y#13 circle::y#10 circle::y#1 ] 
-Uplifting [fill] best 6391 combination zp[2]:5 [ fill::addr#2 fill::addr#0 fill::addr#1 ] zp[2]:17 [ fill::end#0 ] reg byte x [ fill::val#4 ] zp[2]:2 [ fill::size#2 ] 
+Uplifting [circle] best 6407 combination zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] zp[2]:30 [ circle::x1#10 circle::x1#1 ] zp[2]:32 [ circle::$5 ] zp[2]:34 [ circle::$6 ] zp[2]:36 [ circle::$7 ] zp[2]:38 [ circle::$9 ] zp[2]:40 [ circle::$10 ] zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] 
+Uplifting [fill] best 6391 combination zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] zp[2]:44 [ fill::end#0 ] reg byte x [ fill::val#4 ] zp[2]:47 [ fill::size#2 ] 
 Uplifting [MOS6526_CIA] best 6391 combination 
 Uplifting [MOS6569_VICII] best 6391 combination 
 Uplifting [MOS6581_SID] best 6391 combination 
 Uplifting [main] best 6391 combination 
 Uplifting [] best 6391 combination 
-Coalescing zero page register [ zp[2]:11 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] ] with [ zp[2]:23 [ circle::$7 ] ] - score: 2
-Coalescing zero page register [ zp[2]:11 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 ] ] with [ zp[2]:27 [ circle::$10 ] ] - score: 2
-Coalescing zero page register [ zp[2]:2 [ fill::size#2 ] ] with [ zp[2]:17 [ fill::end#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:15 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] ] with [ zp[2]:37 [ plot::$3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:19 [ circle::$5 ] ] with [ zp[2]:21 [ circle::$6 ] ] - score: 1
-Coalescing zero page register [ zp[2]:29 [ plot::$0 ] ] with [ zp[2]:31 [ plot::location#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:35 [ plot::location#2 ] ] with [ zp[2]:45 [ plot::location#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:39 [ plot::$7 ] ] with [ zp[2]:41 [ plot::$8 ] ] - score: 1
-Coalescing zero page register [ zp[2]:29 [ plot::$0 plot::location#1 ] ] with [ zp[2]:35 [ plot::location#2 plot::location#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:39 [ plot::$7 plot::$8 ] ] with [ zp[2]:43 [ plot::$4 ] ] - score: 1
-Coalescing zero page register [ zp[2]:7 [ circle::x1#10 circle::x1#1 ] ] with [ zp[2]:2 [ fill::size#2 fill::end#0 ] ]
-Coalescing zero page register [ zp[2]:9 [ circle::y#13 circle::y#10 circle::y#1 ] ] with [ zp[2]:5 [ fill::addr#2 fill::addr#0 fill::addr#1 ] ]
-Coalescing zero page register [ zp[2]:19 [ circle::$5 circle::$6 ] ] with [ zp[2]:13 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] ]
-Coalescing zero page register [ zp[2]:25 [ circle::$9 ] ] with [ zp[2]:15 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$3 ] ]
-Allocated (was zp[2]:7) zp[2]:2 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
-Allocated (was zp[2]:9) zp[2]:4 [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
-Allocated (was zp[2]:11) zp[2]:6 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
-Allocated (was zp[2]:19) zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-Allocated (was zp[2]:25) zp[2]:10 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$3 ]
-Allocated (was zp[2]:29) zp[2]:12 [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
-Allocated (was zp[2]:39) zp[2]:14 [ plot::$7 plot::$8 plot::$4 ]
+Coalescing zero page register [ zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] ] with [ zp[2]:36 [ circle::$7 ] ] - score: 2
+Coalescing zero page register [ zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 ] ] with [ zp[2]:40 [ circle::$10 ] ] - score: 2
+Coalescing zero page register [ zp[2]:47 [ fill::size#2 ] ] with [ zp[2]:44 [ fill::end#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] ] with [ zp[2]:16 [ plot::$2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:32 [ circle::$5 ] ] with [ zp[2]:34 [ circle::$6 ] ] - score: 1
+Coalescing zero page register [ zp[2]:2 [ plot::$0 ] ] with [ zp[2]:22 [ plot::location#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:26 [ plot::location#2 ] ] with [ zp[2]:20 [ plot::location#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:6 [ plot::$7 ] ] with [ zp[2]:8 [ plot::$8 ] ] - score: 1
+Coalescing zero page register [ zp[2]:2 [ plot::$0 plot::location#1 ] ] with [ zp[2]:26 [ plot::location#2 plot::location#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:6 [ plot::$7 plot::$8 ] ] with [ zp[2]:10 [ plot::$3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:30 [ circle::x1#10 circle::x1#1 ] ] with [ zp[2]:47 [ fill::size#2 fill::end#0 ] ]
+Coalescing zero page register [ zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] ] with [ zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] ]
+Coalescing zero page register [ zp[2]:32 [ circle::$5 circle::$6 ] ] with [ zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] ]
+Coalescing zero page register [ zp[2]:38 [ circle::$9 ] ] with [ zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ] ]
+Allocated (was zp[2]:6) zp[2]:2 [ plot::$7 plot::$8 plot::$3 ]
+Allocated (was zp[2]:2) zp[2]:4 [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
+Allocated (was zp[2]:38) zp[2]:6 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ]
+Allocated (was zp[2]:32) zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
+Allocated (was zp[2]:24) zp[2]:10 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
+Allocated (was zp[2]:42) zp[2]:12 [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
+Allocated (was zp[2]:30) zp[2]:14 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -1159,24 +1155,39 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Basic
 :BasicUpstart(main)
   // Global Constants & labels
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
   .const BLUE = 6
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
 .segment Code
   // main
 main: {
-    // [1] call fill 
+    // [1] call fill
     // [9] phi from main to fill [phi:main->fill]
   fill_from_main:
     // [9] phi fill::val#4 = 0 [phi:main->fill#0] -- vbuxx=vbuc1 
     ldx #0
-    // [9] phi fill::size#2 = (signed word)$28*$19*8 [phi:main->fill#1] -- vwsz1=vwsc1 
+    // [9] phi fill::size#2 = (int)$28*$19*8 [phi:main->fill#1] -- vwsz1=vwsc1 
     lda #<$28*$19*8
     sta.z fill.size
     lda #>$28*$19*8
@@ -1192,12 +1203,12 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [3] call fill 
+    // [3] call fill
     // [9] phi from main::@2 to fill [phi:main::@2->fill]
   fill_from___b2:
     // [9] phi fill::val#4 = $16 [phi:main::@2->fill#0] -- vbuxx=vbuc1 
     ldx #$16
-    // [9] phi fill::size#2 = (signed word)$28*$19 [phi:main::@2->fill#1] -- vwsz1=vwsc1 
+    // [9] phi fill::size#2 = (int)$28*$19 [phi:main::@2->fill#1] -- vwsz1=vwsc1 
     lda #<$28*$19
     sta.z fill.size
     lda #>$28*$19
@@ -1217,10 +1228,10 @@ main: {
     // [5] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3 -- _deref_pbuc1=vbuc2 
     lda #VICII_BMM|VICII_DEN|VICII_RSEL|3
     sta D011
-    // [6] *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400 -- _deref_pbuc1=vbuc2 
+    // [6] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400 -- _deref_pbuc1=vbuc2 
     lda #(SCREEN&$3fff)/$40|(BITMAP&$3fff)/$400
     sta VICII_MEMORY
-    // [7] call circle 
+    // [7] call circle
     // [16] phi from main::@3 to circle [phi:main::@3->circle]
   circle_from___b3:
     jsr circle
@@ -1234,14 +1245,14 @@ main: {
 }
   // fill
 // Fill some memory with a value
-// fill(signed word zp(2) size, byte register(X) val)
+// void fill(char *start, __zp($e) int size, __register(X) char val)
 fill: {
-    .label end = 2
-    .label addr = 4
-    .label size = 2
+    .label end = $e
+    .label addr = $c
+    .label size = $e
     // [10] fill::end#0 = fill::addr#0 + fill::size#2 -- pbuz1=pbuz2_plus_vwsz1 
-    lda.z end
     clc
+    lda.z end
     adc.z addr
     sta.z end
     lda.z end+1
@@ -1280,18 +1291,19 @@ fill: {
     jmp __b1_from___b2
 }
   // circle
+// void circle(int xc, int yc, int r)
 circle: {
     .const xc = $64
     .const yc = $64
     .const r = $32
     .label __5 = 8
     .label __6 = 8
-    .label __7 = 6
-    .label __9 = $a
-    .label __10 = 6
-    .label p = 6
-    .label y = 4
-    .label x1 = 2
+    .label __7 = $a
+    .label __9 = 6
+    .label __10 = $a
+    .label p = $a
+    .label y = $c
+    .label x1 = $e
     // [17] phi from circle to circle::@1 [phi:circle->circle::@1]
   __b1_from_circle:
     // [17] phi circle::p#3 = 3-circle::r#0<<1 [phi:circle->circle::@1#0] -- vwsz1=vwsc1 
@@ -1356,16 +1368,16 @@ circle: {
     asl.z __6
     rol.z __6+1
     // [24] circle::$7 = circle::p#3 + circle::$6 -- vwsz1=vwsz1_plus_vwsz2 
-    lda.z __7
     clc
+    lda.z __7
     adc.z __6
     sta.z __7
     lda.z __7+1
     adc.z __6+1
     sta.z __7+1
     // [25] circle::p#2 = circle::$7 + $a -- vwsz1=vwsz1_plus_vbsc1 
-    clc
     lda.z p
+    clc
     adc #<$a
     sta.z p
     lda.z p+1
@@ -1395,7 +1407,7 @@ circle: {
     lda #>yc
     sbc.z y+1
     sta.z plot.y+1
-    // [29] call plot 
+    // [29] call plot
     // [55] phi from circle::@4 to plot [phi:circle::@4->plot]
   plot_from___b4:
     // [55] phi plot::y#8 = plot::y#0 [phi:circle::@4->plot#0] -- register_copy 
@@ -1420,7 +1432,7 @@ circle: {
     lda #>yc
     sbc.z y+1
     sta.z plot.y+1
-    // [32] call plot 
+    // [32] call plot
     // [55] phi from circle::@6 to plot [phi:circle::@6->plot]
   plot_from___b6:
     // [55] phi plot::y#8 = plot::y#1 [phi:circle::@6->plot#0] -- register_copy 
@@ -1445,7 +1457,7 @@ circle: {
     lda.z y+1
     adc #>yc
     sta.z plot.y+1
-    // [35] call plot 
+    // [35] call plot
     // [55] phi from circle::@7 to plot [phi:circle::@7->plot]
   plot_from___b7:
     // [55] phi plot::y#8 = plot::y#2 [phi:circle::@7->plot#0] -- register_copy 
@@ -1470,7 +1482,7 @@ circle: {
     lda.z y+1
     adc #>yc
     sta.z plot.y+1
-    // [38] call plot 
+    // [38] call plot
     // [55] phi from circle::@8 to plot [phi:circle::@8->plot]
   plot_from___b8:
     // [55] phi plot::y#8 = plot::y#3 [phi:circle::@8->plot#0] -- register_copy 
@@ -1495,7 +1507,7 @@ circle: {
     lda #>yc
     sbc.z x1+1
     sta.z plot.y+1
-    // [41] call plot 
+    // [41] call plot
     // [55] phi from circle::@9 to plot [phi:circle::@9->plot]
   plot_from___b9:
     // [55] phi plot::y#8 = plot::y#4 [phi:circle::@9->plot#0] -- register_copy 
@@ -1520,7 +1532,7 @@ circle: {
     lda #>yc
     sbc.z x1+1
     sta.z plot.y+1
-    // [44] call plot 
+    // [44] call plot
     // [55] phi from circle::@10 to plot [phi:circle::@10->plot]
   plot_from___b10:
     // [55] phi plot::y#8 = plot::y#5 [phi:circle::@10->plot#0] -- register_copy 
@@ -1545,7 +1557,7 @@ circle: {
     lda.z x1+1
     adc #>yc
     sta.z plot.y+1
-    // [47] call plot 
+    // [47] call plot
     // [55] phi from circle::@11 to plot [phi:circle::@11->plot]
   plot_from___b11:
     // [55] phi plot::y#8 = plot::y#6 [phi:circle::@11->plot#0] -- register_copy 
@@ -1570,7 +1582,7 @@ circle: {
     lda.z x1+1
     adc #>yc
     sta.z plot.y+1
-    // [50] call plot 
+    // [50] call plot
     // [55] phi from circle::@12 to plot [phi:circle::@12->plot]
   plot_from___b12:
     // [55] phi plot::y#8 = plot::y#7 [phi:circle::@12->plot#0] -- register_copy 
@@ -1602,16 +1614,16 @@ circle: {
     asl.z __9
     rol.z __9+1
     // [53] circle::$10 = circle::p#3 + circle::$9 -- vwsz1=vwsz1_plus_vwsz2 
-    lda.z __10
     clc
+    lda.z __10
     adc.z __9
     sta.z __10
     lda.z __10+1
     adc.z __9+1
     sta.z __10+1
     // [54] circle::p#1 = circle::$10 + 6 -- vwsz1=vwsz1_plus_vbsc1 
-    clc
     lda.z p
+    clc
     adc #<6
     sta.z p
     lda.z p+1
@@ -1620,16 +1632,16 @@ circle: {
     jmp __b4_from___b3
 }
   // plot
-// plot(signed word zp(8) x, signed word zp($a) y)
+// void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __0 = $c
-    .label __3 = $a
-    .label __4 = $e
+    .label __0 = 4
+    .label __2 = 6
+    .label __3 = 2
     .label x = 8
-    .label y = $a
-    .label location = $c
-    .label __7 = $e
-    .label __8 = $e
+    .label y = 6
+    .label location = 4
+    .label __7 = 2
+    .label __8 = 2
     // [56] plot::$0 = plot::x#8 & $fff8 -- vwsz1=vwsz2_band_vdsc1 
     lda.z x
     and #<$fff8
@@ -1638,84 +1650,84 @@ plot: {
     and #>$fff8
     sta.z __0+1
     // [57] plot::location#1 = BITMAP + plot::$0 -- pbuz1=pbuc1_plus_vwsz1 
+    lda #<BITMAP
     clc
-    lda.z location
-    adc #<BITMAP
+    adc.z location
     sta.z location
-    lda.z location+1
-    adc #>BITMAP
+    lda #>BITMAP
+    adc.z location+1
     sta.z location+1
-    // [58] plot::$1 = < plot::y#8 -- vbuaa=_lo_vwsz1 
+    // [58] plot::$6 = (char)plot::y#8 -- vbuaa=_byte_vwsz1 
     lda.z y
-    // [59] plot::$2 = plot::$1 & 7 -- vbuaa=vbuaa_band_vbuc1 
+    // [59] plot::$1 = plot::$6 & 7 -- vbuaa=vbuaa_band_vbuc1 
     and #7
-    // [60] plot::location#2 = plot::location#1 + plot::$2 -- pbuz1=pbuz1_plus_vbuaa 
+    // [60] plot::location#2 = plot::location#1 + plot::$1 -- pbuz1=pbuz1_plus_vbuaa 
     clc
     adc.z location
     sta.z location
     bcc !+
     inc.z location+1
   !:
-    // [61] plot::$3 = plot::y#8 >> 3 -- vwsz1=vwsz1_ror_3 
-    lda.z __3+1
+    // [61] plot::$2 = plot::y#8 >> 3 -- vwsz1=vwsz1_ror_3 
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    lda.z __3+1
+    ror.z __2+1
+    ror.z __2
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    lda.z __3+1
+    ror.z __2+1
+    ror.z __2
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    // [62] plot::$7 = plot::$3 << 2 -- vwsz1=vwsz2_rol_2 
-    lda.z __3
+    ror.z __2+1
+    ror.z __2
+    // [62] plot::$7 = plot::$2 << 2 -- vwsz1=vwsz2_rol_2 
+    lda.z __2
     asl
     sta.z __7
-    lda.z __3+1
+    lda.z __2+1
     rol
     sta.z __7+1
     asl.z __7
     rol.z __7+1
-    // [63] plot::$8 = plot::$7 + plot::$3 -- vwsz1=vwsz1_plus_vwsz2 
-    lda.z __8
+    // [63] plot::$8 = plot::$7 + plot::$2 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    adc.z __3
+    lda.z __8
+    adc.z __2
     sta.z __8
     lda.z __8+1
-    adc.z __3+1
+    adc.z __2+1
     sta.z __8+1
-    // [64] plot::$4 = plot::$8 << 6 -- vwsz1=vwsz1_rol_6 
-    lda.z __4+1
+    // [64] plot::$3 = plot::$8 << 6 -- vwsz1=vwsz1_rol_6 
+    lda.z __3+1
     sta.z $ff
-    lda.z __4
-    sta.z __4+1
+    lda.z __3
+    sta.z __3+1
     lda #0
-    sta.z __4
+    sta.z __3
     lsr.z $ff
-    ror.z __4+1
-    ror.z __4
+    ror.z __3+1
+    ror.z __3
     lsr.z $ff
-    ror.z __4+1
-    ror.z __4
-    // [65] plot::location#3 = plot::location#2 + plot::$4 -- pbuz1=pbuz1_plus_vwsz2 
-    lda.z location
+    ror.z __3+1
+    ror.z __3
+    // [65] plot::location#3 = plot::location#2 + plot::$3 -- pbuz1=pbuz1_plus_vwsz2 
     clc
-    adc.z __4
+    lda.z location
+    adc.z __3
     sta.z location
     lda.z location+1
-    adc.z __4+1
+    adc.z __3+1
     sta.z location+1
-    // [66] plot::$5 = plot::x#8 & 7 -- vbsaa=vwsz1_band_vbsc1 
+    // [66] plot::$4 = plot::x#8 & 7 -- vbsaa=vwsz1_band_vbsc1 
     lda #7
     and.z x
-    // [67] plot::$6 = *plot::location#3 | bitmask[plot::$5] -- vbuaa=_deref_pbuz1_bor_pbuc1_derefidx_vbsaa 
+    // [67] plot::$5 = *plot::location#3 | bitmask[plot::$4] -- vbuaa=_deref_pbuz1_bor_pbuc1_derefidx_vbsaa 
     tay
     lda bitmask,y
     ldy #0
     ora (location),y
-    // [68] *plot::location#3 = plot::$6 -- _deref_pbuz1=vbuaa 
+    // [68] *plot::location#3 = plot::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (location),y
     jmp __breturn
@@ -1790,103 +1802,103 @@ Removing instruction __b13:
 Removing instruction __b1_from___b13:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
-Fixing long branch [118] bmi __b3 to bpl
+Fixing long branch [134] bmi __b3 to bpl
 
 FINAL SYMBOL TABLE
-const nomodify byte* BITMAP = (byte*) 8192
-const nomodify byte BLUE = 6
-const nomodify byte* BORDER_COLOR = (byte*) 53280
-const nomodify byte* D011 = (byte*) 53265
-const nomodify byte* SCREEN = (byte*) 1024
-const nomodify byte VICII_BMM = $20
-const nomodify byte VICII_DEN = $10
-const nomodify byte* VICII_MEMORY = (byte*) 53272
-const nomodify byte VICII_RSEL = 8
-const byte* bitmask[]  = { $80, $40, $20, $10, 8, 4, 2, 1 }
-void circle(signed word circle::xc , signed word circle::yc , signed word circle::r)
-signed word~ circle::$10 zp[2]:6 202.0
-signed word~ circle::$5 zp[2]:8 202.0
-signed word~ circle::$6 zp[2]:8 202.0
-signed word~ circle::$7 zp[2]:6 202.0
-signed word~ circle::$9 zp[2]:10 202.0
-signed word circle::p
-signed word circle::p#1 p zp[2]:6 202.0
-signed word circle::p#10 p zp[2]:6 11.653846153846153
-signed word circle::p#2 p zp[2]:6 202.0
-signed word circle::p#3 p zp[2]:6 57.714285714285715
-signed word circle::r
-const signed word circle::r#0 r = $32
-signed word circle::x1
-signed word circle::x1#1 x1 zp[2]:2 202.0
-signed word circle::x1#10 x1 zp[2]:2 36.47222222222223
-signed word circle::xc
-const signed word circle::xc#0 xc = $64
-signed word circle::y
-signed word circle::y#1 y zp[2]:4 60.599999999999994
-signed word circle::y#10 y zp[2]:4 42.73076923076923
-signed word circle::y#13 y zp[2]:4 67.33333333333333
-signed word circle::yc
-const signed word circle::yc#0 yc = $64
-void fill(byte* fill::start , signed word fill::size , byte fill::val)
-byte* fill::addr
-byte* fill::addr#0 addr zp[2]:4 11.0
-byte* fill::addr#1 addr zp[2]:4 202.0
-byte* fill::addr#2 addr zp[2]:4 138.33333333333331
-byte* fill::end
-byte* fill::end#0 end zp[2]:2 22.4
-signed word fill::size
-signed word fill::size#2 size zp[2]:2 11.0
-byte* fill::start
-byte fill::val
-byte fill::val#4 reg byte x 16.833333333333332
+__constant char * const BITMAP = (char *) 8192
+__constant const char BLUE = 6
+__constant char * const BORDER_COLOR = (char *) 53280
+__constant char * const D011 = (char *) 53265
+__constant char * const SCREEN = (char *) 1024
+__constant const char VICII_BMM = $20
+__constant const char VICII_DEN = $10
+__constant char * const VICII_MEMORY = (char *) 53272
+__constant const char VICII_RSEL = 8
+__constant char bitmask[] = { $80, $40, $20, $10, 8, 4, 2, 1 }
+void circle(int xc , int yc , int r)
+int circle::$10 // zp[2]:10 202.0
+int circle::$5 // zp[2]:8 202.0
+int circle::$6 // zp[2]:8 202.0
+int circle::$7 // zp[2]:10 202.0
+int circle::$9 // zp[2]:6 202.0
+int circle::p
+int circle::p#1 // p zp[2]:10 202.0
+int circle::p#10 // p zp[2]:10 11.653846153846153
+int circle::p#2 // p zp[2]:10 202.0
+int circle::p#3 // p zp[2]:10 57.714285714285715
+int circle::r
+__constant int circle::r#0 = $32 // r
+int circle::x1
+int circle::x1#1 // x1 zp[2]:14 202.0
+int circle::x1#10 // x1 zp[2]:14 36.47222222222223
+int circle::xc
+__constant int circle::xc#0 = $64 // xc
+int circle::y
+int circle::y#1 // y zp[2]:12 60.599999999999994
+int circle::y#10 // y zp[2]:12 42.73076923076923
+int circle::y#13 // y zp[2]:12 67.33333333333333
+int circle::yc
+__constant int circle::yc#0 = $64 // yc
+void fill(char *start , int size , char val)
+char *fill::addr
+char *fill::addr#0 // addr zp[2]:12 11.0
+char *fill::addr#1 // addr zp[2]:12 202.0
+char *fill::addr#2 // addr zp[2]:12 138.33333333333331
+char *fill::end
+char *fill::end#0 // end zp[2]:14 22.4
+int fill::size
+int fill::size#2 // size zp[2]:14 11.0
+char *fill::start
+char fill::val
+char fill::val#4 // reg byte x 16.833333333333332
 void main()
-void plot(signed word plot::x , signed word plot::y)
-signed word~ plot::$0 zp[2]:12 2002.0
-byte~ plot::$1 reg byte a 2002.0
-byte~ plot::$2 reg byte a 2002.0
-signed word~ plot::$3 zp[2]:10 1501.5
-signed word~ plot::$4 zp[2]:14 2002.0
-signed byte~ plot::$5 reg byte a 2002.0
-byte~ plot::$6 reg byte a 2002.0
-signed word~ plot::$7 zp[2]:14 2002.0
-signed word~ plot::$8 zp[2]:14 2002.0
-byte* plot::location
-byte* plot::location#1 location zp[2]:12 667.3333333333334
-byte* plot::location#2 location zp[2]:12 400.4
-byte* plot::location#3 location zp[2]:12 1001.0
-signed word plot::x
-signed word plot::x#0 x zp[2]:8 101.0
-signed word plot::x#1 x zp[2]:8 101.0
-signed word plot::x#2 x zp[2]:8 101.0
-signed word plot::x#3 x zp[2]:8 101.0
-signed word plot::x#4 x zp[2]:8 101.0
-signed word plot::x#5 x zp[2]:8 101.0
-signed word plot::x#6 x zp[2]:8 101.0
-signed word plot::x#7 x zp[2]:8 101.0
-signed word plot::x#8 x zp[2]:8 255.45454545454544
-signed word plot::y
-signed word plot::y#0 y zp[2]:10 202.0
-signed word plot::y#1 y zp[2]:10 202.0
-signed word plot::y#2 y zp[2]:10 202.0
-signed word plot::y#3 y zp[2]:10 202.0
-signed word plot::y#4 y zp[2]:10 202.0
-signed word plot::y#5 y zp[2]:10 202.0
-signed word plot::y#6 y zp[2]:10 202.0
-signed word plot::y#7 y zp[2]:10 202.0
-signed word plot::y#8 y zp[2]:10 468.33333333333337
+void plot(int x , int y)
+int plot::$0 // zp[2]:4 2002.0
+char plot::$1 // reg byte a 2002.0
+int plot::$2 // zp[2]:6 1501.5
+int plot::$3 // zp[2]:2 2002.0
+signed char plot::$4 // reg byte a 2002.0
+char plot::$5 // reg byte a 2002.0
+char plot::$6 // reg byte a 2002.0
+int plot::$7 // zp[2]:2 2002.0
+int plot::$8 // zp[2]:2 2002.0
+char *plot::location
+char *plot::location#1 // location zp[2]:4 667.3333333333334
+char *plot::location#2 // location zp[2]:4 400.4
+char *plot::location#3 // location zp[2]:4 1001.0
+int plot::x
+int plot::x#0 // x zp[2]:8 101.0
+int plot::x#1 // x zp[2]:8 101.0
+int plot::x#2 // x zp[2]:8 101.0
+int plot::x#3 // x zp[2]:8 101.0
+int plot::x#4 // x zp[2]:8 101.0
+int plot::x#5 // x zp[2]:8 101.0
+int plot::x#6 // x zp[2]:8 101.0
+int plot::x#7 // x zp[2]:8 101.0
+int plot::x#8 // x zp[2]:8 255.45454545454544
+int plot::y
+int plot::y#0 // y zp[2]:6 202.0
+int plot::y#1 // y zp[2]:6 202.0
+int plot::y#2 // y zp[2]:6 202.0
+int plot::y#3 // y zp[2]:6 202.0
+int plot::y#4 // y zp[2]:6 202.0
+int plot::y#5 // y zp[2]:6 202.0
+int plot::y#6 // y zp[2]:6 202.0
+int plot::y#7 // y zp[2]:6 202.0
+int plot::y#8 // y zp[2]:6 301.5
 
 reg byte x [ fill::val#4 ]
-zp[2]:2 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
-zp[2]:4 [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
-zp[2]:6 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
+zp[2]:14 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
+zp[2]:12 [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
+zp[2]:10 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
 zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-zp[2]:10 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$3 ]
-zp[2]:12 [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
-reg byte a [ plot::$1 ]
-reg byte a [ plot::$2 ]
-zp[2]:14 [ plot::$7 plot::$8 plot::$4 ]
-reg byte a [ plot::$5 ]
+zp[2]:6 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ]
+zp[2]:4 [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
 reg byte a [ plot::$6 ]
+reg byte a [ plot::$1 ]
+zp[2]:2 [ plot::$7 plot::$8 plot::$3 ]
+reg byte a [ plot::$4 ]
+reg byte a [ plot::$5 ]
 
 
 FINAL ASSEMBLER
@@ -1906,12 +1918,27 @@ Score: 6073
 .segment Basic
 :BasicUpstart(main)
   // Global Constants & labels
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
   .const BLUE = 6
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
@@ -1919,11 +1946,11 @@ Score: 6073
   // main
 main: {
     // fill(BITMAP,40*25*8,0)
-    // [1] call fill 
+    // [1] call fill
     // [9] phi from main to fill [phi:main->fill]
     // [9] phi fill::val#4 = 0 [phi:main->fill#0] -- vbuxx=vbuc1 
     ldx #0
-    // [9] phi fill::size#2 = (signed word)$28*$19*8 [phi:main->fill#1] -- vwsz1=vwsc1 
+    // [9] phi fill::size#2 = (int)$28*$19*8 [phi:main->fill#1] -- vwsz1=vwsc1 
     lda #<$28*$19*8
     sta.z fill.size
     lda #>$28*$19*8
@@ -1937,11 +1964,11 @@ main: {
     // [2] phi from main to main::@2 [phi:main->main::@2]
     // main::@2
     // fill(SCREEN,40*25,$16)
-    // [3] call fill 
+    // [3] call fill
     // [9] phi from main::@2 to fill [phi:main::@2->fill]
     // [9] phi fill::val#4 = $16 [phi:main::@2->fill#0] -- vbuxx=vbuc1 
     ldx #$16
-    // [9] phi fill::size#2 = (signed word)$28*$19 [phi:main::@2->fill#1] -- vwsz1=vwsc1 
+    // [9] phi fill::size#2 = (int)$28*$19 [phi:main::@2->fill#1] -- vwsz1=vwsc1 
     lda #<$28*$19
     sta.z fill.size
     lda #>$28*$19
@@ -1962,11 +1989,11 @@ main: {
     lda #VICII_BMM|VICII_DEN|VICII_RSEL|3
     sta D011
     // *VICII_MEMORY =  (byte)((((word)SCREEN&$3fff)/$40)|(((word)BITMAP&$3fff)/$400))
-    // [6] *VICII_MEMORY = (byte)(word)SCREEN&$3fff/$40|(word)BITMAP&$3fff/$400 -- _deref_pbuc1=vbuc2 
+    // [6] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400 -- _deref_pbuc1=vbuc2 
     lda #(SCREEN&$3fff)/$40|(BITMAP&$3fff)/$400
     sta VICII_MEMORY
     // circle(100,100,50)
-    // [7] call circle 
+    // [7] call circle
     // [16] phi from main::@3 to circle [phi:main::@3->circle]
     jsr circle
     // [8] phi from main::@1 main::@3 to main::@1 [phi:main::@1/main::@3->main::@1]
@@ -1976,15 +2003,15 @@ main: {
 }
   // fill
 // Fill some memory with a value
-// fill(signed word zp(2) size, byte register(X) val)
+// void fill(char *start, __zp($e) int size, __register(X) char val)
 fill: {
-    .label end = 2
-    .label addr = 4
-    .label size = 2
-    // end = start + size
+    .label end = $e
+    .label addr = $c
+    .label size = $e
+    // byte* end = start + size
     // [10] fill::end#0 = fill::addr#0 + fill::size#2 -- pbuz1=pbuz2_plus_vwsz1 
-    lda.z end
     clc
+    lda.z end
     adc.z addr
     sta.z end
     lda.z end+1
@@ -2022,18 +2049,19 @@ fill: {
     jmp __b1
 }
   // circle
+// void circle(int xc, int yc, int r)
 circle: {
     .const xc = $64
     .const yc = $64
     .const r = $32
     .label __5 = 8
     .label __6 = 8
-    .label __7 = 6
-    .label __9 = $a
-    .label __10 = 6
-    .label p = 6
-    .label y = 4
-    .label x1 = 2
+    .label __7 = $a
+    .label __9 = 6
+    .label __10 = $a
+    .label p = $a
+    .label y = $c
+    .label x1 = $e
     // [17] phi from circle to circle::@1 [phi:circle->circle::@1]
     // [17] phi circle::p#3 = 3-circle::r#0<<1 [phi:circle->circle::@1#0] -- vwsz1=vwsc1 
     lda #<3-(r<<1)
@@ -2100,8 +2128,8 @@ circle: {
     rol.z __6+1
     // p + ((x-y) << 2)
     // [24] circle::$7 = circle::p#3 + circle::$6 -- vwsz1=vwsz1_plus_vwsz2 
-    lda.z __7
     clc
+    lda.z __7
     adc.z __6
     sta.z __7
     lda.z __7+1
@@ -2109,8 +2137,8 @@ circle: {
     sta.z __7+1
     // p = p + ((x-y) << 2) + 10
     // [25] circle::p#2 = circle::$7 + $a -- vwsz1=vwsz1_plus_vbsc1 
-    clc
     lda.z p
+    clc
     adc #<$a
     sta.z p
     lda.z p+1
@@ -2138,7 +2166,7 @@ circle: {
     lda #>yc
     sbc.z y+1
     sta.z plot.y+1
-    // [29] call plot 
+    // [29] call plot
     // [55] phi from circle::@4 to plot [phi:circle::@4->plot]
     // [55] phi plot::y#8 = plot::y#0 [phi:circle::@4->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#0 [phi:circle::@4->plot#1] -- register_copy 
@@ -2161,7 +2189,7 @@ circle: {
     lda #>yc
     sbc.z y+1
     sta.z plot.y+1
-    // [32] call plot 
+    // [32] call plot
     // [55] phi from circle::@6 to plot [phi:circle::@6->plot]
     // [55] phi plot::y#8 = plot::y#1 [phi:circle::@6->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#1 [phi:circle::@6->plot#1] -- register_copy 
@@ -2184,7 +2212,7 @@ circle: {
     lda.z y+1
     adc #>yc
     sta.z plot.y+1
-    // [35] call plot 
+    // [35] call plot
     // [55] phi from circle::@7 to plot [phi:circle::@7->plot]
     // [55] phi plot::y#8 = plot::y#2 [phi:circle::@7->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#2 [phi:circle::@7->plot#1] -- register_copy 
@@ -2207,7 +2235,7 @@ circle: {
     lda.z y+1
     adc #>yc
     sta.z plot.y+1
-    // [38] call plot 
+    // [38] call plot
     // [55] phi from circle::@8 to plot [phi:circle::@8->plot]
     // [55] phi plot::y#8 = plot::y#3 [phi:circle::@8->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#3 [phi:circle::@8->plot#1] -- register_copy 
@@ -2230,7 +2258,7 @@ circle: {
     lda #>yc
     sbc.z x1+1
     sta.z plot.y+1
-    // [41] call plot 
+    // [41] call plot
     // [55] phi from circle::@9 to plot [phi:circle::@9->plot]
     // [55] phi plot::y#8 = plot::y#4 [phi:circle::@9->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#4 [phi:circle::@9->plot#1] -- register_copy 
@@ -2253,7 +2281,7 @@ circle: {
     lda #>yc
     sbc.z x1+1
     sta.z plot.y+1
-    // [44] call plot 
+    // [44] call plot
     // [55] phi from circle::@10 to plot [phi:circle::@10->plot]
     // [55] phi plot::y#8 = plot::y#5 [phi:circle::@10->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#5 [phi:circle::@10->plot#1] -- register_copy 
@@ -2276,7 +2304,7 @@ circle: {
     lda.z x1+1
     adc #>yc
     sta.z plot.y+1
-    // [47] call plot 
+    // [47] call plot
     // [55] phi from circle::@11 to plot [phi:circle::@11->plot]
     // [55] phi plot::y#8 = plot::y#6 [phi:circle::@11->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#6 [phi:circle::@11->plot#1] -- register_copy 
@@ -2299,7 +2327,7 @@ circle: {
     lda.z x1+1
     adc #>yc
     sta.z plot.y+1
-    // [50] call plot 
+    // [50] call plot
     // [55] phi from circle::@12 to plot [phi:circle::@12->plot]
     // [55] phi plot::y#8 = plot::y#7 [phi:circle::@12->plot#0] -- register_copy 
     // [55] phi plot::x#8 = plot::x#7 [phi:circle::@12->plot#1] -- register_copy 
@@ -2330,8 +2358,8 @@ circle: {
     rol.z __9+1
     // p + (x << 2)
     // [53] circle::$10 = circle::p#3 + circle::$9 -- vwsz1=vwsz1_plus_vwsz2 
-    lda.z __10
     clc
+    lda.z __10
     adc.z __9
     sta.z __10
     lda.z __10+1
@@ -2339,8 +2367,8 @@ circle: {
     sta.z __10+1
     // p = p + (x << 2) + 6
     // [54] circle::p#1 = circle::$10 + 6 -- vwsz1=vwsz1_plus_vbsc1 
-    clc
     lda.z p
+    clc
     adc #<6
     sta.z p
     lda.z p+1
@@ -2349,16 +2377,16 @@ circle: {
     jmp __b4
 }
   // plot
-// plot(signed word zp(8) x, signed word zp($a) y)
+// void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __0 = $c
-    .label __3 = $a
-    .label __4 = $e
+    .label __0 = 4
+    .label __2 = 6
+    .label __3 = 2
     .label x = 8
-    .label y = $a
-    .label location = $c
-    .label __7 = $e
-    .label __8 = $e
+    .label y = 6
+    .label location = 4
+    .label __7 = 2
+    .label __8 = 2
     // x & $fff8
     // [56] plot::$0 = plot::x#8 & $fff8 -- vwsz1=vwsz2_band_vdsc1 
     lda.z x
@@ -2369,21 +2397,20 @@ plot: {
     sta.z __0+1
     // location += x & $fff8
     // [57] plot::location#1 = BITMAP + plot::$0 -- pbuz1=pbuc1_plus_vwsz1 
+    lda #<BITMAP
     clc
-    lda.z location
-    adc #<BITMAP
+    adc.z location
     sta.z location
-    lda.z location+1
-    adc #>BITMAP
+    lda #>BITMAP
+    adc.z location+1
     sta.z location+1
-    // <y
-    // [58] plot::$1 = < plot::y#8 -- vbuaa=_lo_vwsz1 
+    // (char)y & 7
+    // [58] plot::$6 = (char)plot::y#8 -- vbuaa=_byte_vwsz1 
     lda.z y
-    // <y & 7
-    // [59] plot::$2 = plot::$1 & 7 -- vbuaa=vbuaa_band_vbuc1 
+    // [59] plot::$1 = plot::$6 & 7 -- vbuaa=vbuaa_band_vbuc1 
     and #7
-    // location += <y & 7
-    // [60] plot::location#2 = plot::location#1 + plot::$2 -- pbuz1=pbuz1_plus_vbuaa 
+    // location += (char)y & 7
+    // [60] plot::location#2 = plot::location#1 + plot::$1 -- pbuz1=pbuz1_plus_vbuaa 
     clc
     adc.z location
     sta.z location
@@ -2391,71 +2418,71 @@ plot: {
     inc.z location+1
   !:
     // y >> 3
-    // [61] plot::$3 = plot::y#8 >> 3 -- vwsz1=vwsz1_ror_3 
-    lda.z __3+1
+    // [61] plot::$2 = plot::y#8 >> 3 -- vwsz1=vwsz1_ror_3 
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    lda.z __3+1
+    ror.z __2+1
+    ror.z __2
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
-    lda.z __3+1
+    ror.z __2+1
+    ror.z __2
+    lda.z __2+1
     cmp #$80
-    ror.z __3+1
-    ror.z __3
+    ror.z __2+1
+    ror.z __2
     // (y >> 3) * 320
-    // [62] plot::$7 = plot::$3 << 2 -- vwsz1=vwsz2_rol_2 
-    lda.z __3
+    // [62] plot::$7 = plot::$2 << 2 -- vwsz1=vwsz2_rol_2 
+    lda.z __2
     asl
     sta.z __7
-    lda.z __3+1
+    lda.z __2+1
     rol
     sta.z __7+1
     asl.z __7
     rol.z __7+1
-    // [63] plot::$8 = plot::$7 + plot::$3 -- vwsz1=vwsz1_plus_vwsz2 
-    lda.z __8
+    // [63] plot::$8 = plot::$7 + plot::$2 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    adc.z __3
+    lda.z __8
+    adc.z __2
     sta.z __8
     lda.z __8+1
-    adc.z __3+1
+    adc.z __2+1
     sta.z __8+1
-    // [64] plot::$4 = plot::$8 << 6 -- vwsz1=vwsz1_rol_6 
-    lda.z __4+1
+    // [64] plot::$3 = plot::$8 << 6 -- vwsz1=vwsz1_rol_6 
+    lda.z __3+1
     sta.z $ff
-    lda.z __4
-    sta.z __4+1
+    lda.z __3
+    sta.z __3+1
     lda #0
-    sta.z __4
+    sta.z __3
     lsr.z $ff
-    ror.z __4+1
-    ror.z __4
+    ror.z __3+1
+    ror.z __3
     lsr.z $ff
-    ror.z __4+1
-    ror.z __4
+    ror.z __3+1
+    ror.z __3
     // location += ((y >> 3) * 320)
-    // [65] plot::location#3 = plot::location#2 + plot::$4 -- pbuz1=pbuz1_plus_vwsz2 
-    lda.z location
+    // [65] plot::location#3 = plot::location#2 + plot::$3 -- pbuz1=pbuz1_plus_vwsz2 
     clc
-    adc.z __4
+    lda.z location
+    adc.z __3
     sta.z location
     lda.z location+1
-    adc.z __4+1
+    adc.z __3+1
     sta.z location+1
     // x & 7
-    // [66] plot::$5 = plot::x#8 & 7 -- vbsaa=vwsz1_band_vbsc1 
+    // [66] plot::$4 = plot::x#8 & 7 -- vbsaa=vwsz1_band_vbsc1 
     lda #7
     and.z x
     // (*location) | bitmask[x & 7]
-    // [67] plot::$6 = *plot::location#3 | bitmask[plot::$5] -- vbuaa=_deref_pbuz1_bor_pbuc1_derefidx_vbsaa 
+    // [67] plot::$5 = *plot::location#3 | bitmask[plot::$4] -- vbuaa=_deref_pbuz1_bor_pbuc1_derefidx_vbsaa 
     tay
     lda bitmask,y
     ldy #0
     ora (location),y
     // (*location) = (*location) | bitmask[x & 7]
-    // [68] *plot::location#3 = plot::$6 -- _deref_pbuz1=vbuaa 
+    // [68] *plot::location#3 = plot::$5 -- _deref_pbuz1=vbuaa 
     sta (location),y
     // plot::@return
     // }

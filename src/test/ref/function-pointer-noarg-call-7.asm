@@ -8,10 +8,10 @@
 .segment Basic
 :BasicUpstart(__start)
   .label SCREEN = $400
-  .label idx = 3
+  .label idx = 2
 .segment Code
 __start: {
-    // idx = 0
+    // volatile byte idx = 0
     lda #0
     sta.z idx
     jsr main
@@ -40,8 +40,9 @@ main: {
     // }
     rts
 }
+// void do10(void (*fn)())
 do10: {
-    .label i = 2
+    .label i = 3
     lda #0
     sta.z i
   __b1:

@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="multiply-16bit-const.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -9,20 +11,20 @@
 .segment Basic
 :BasicUpstart(main)
   .label print_screen = $400
-  .label print_char_cursor = $11
-  .label print_line_cursor = 8
-  .label print_char_cursor_1 = 8
-  .label print_line_cursor_1 = 6
+  .label print_char_cursor = $c
+  .label print_line_cursor = $11
+  .label print_char_cursor_1 = $11
+  .label print_line_cursor_1 = $f
 .segment Code
 main: {
-    .label i = 2
-    .label __5 = $b
-    .label __6 = $b
-    .label __7 = $b
-    .label __8 = $b
-    .label __9 = $b
-    .label __10 = $b
-    .label __11 = $b
+    .label i = $13
+    .label __5 = 2
+    .label __6 = 2
+    .label __7 = 2
+    .label __8 = 2
+    .label __9 = 2
+    .label __10 = 2
+    .label __11 = 2
     // print_cls()
     jsr print_cls
     lda #<print_screen
@@ -86,8 +88,8 @@ main: {
     rol.z __5+1
     rol.z __5+2
     rol.z __5+3
-    lda.z __6
     clc
+    lda.z __6
     adc.z i
     sta.z __6
     lda.z __6+1
@@ -107,8 +109,8 @@ main: {
     rol.z __7+1
     rol.z __7+2
     rol.z __7+3
-    lda.z __8
     clc
+    lda.z __8
     adc.z i
     sta.z __8
     lda.z __8+1
@@ -128,8 +130,8 @@ main: {
     rol.z __9+1
     rol.z __9+2
     rol.z __9+3
-    lda.z __10
     clc
+    lda.z __10
     adc.z i
     sta.z __10
     lda.z __10+1
@@ -145,8 +147,8 @@ main: {
     rol.z __11+1
     rol.z __11+2
     rol.z __11+3
-    lda.z print_ulong_decimal.w
     clc
+    lda.z print_ulong_decimal.w
     adc.z i
     sta.z print_ulong_decimal.w
     lda.z print_ulong_decimal.w+1
@@ -162,8 +164,8 @@ main: {
     // print_ln()
     jsr print_ln
     // i+=333
-    lda.z i
     clc
+    lda.z i
     adc #<$14d
     sta.z i
     lda.z i+1
@@ -189,9 +191,9 @@ print_cls: {
     rts
 }
 // Print a unsigned long as DECIMAL
-// print_ulong_decimal(dword zp($b) w)
+// void print_ulong_decimal(__zp(2) unsigned long w)
 print_ulong_decimal: {
-    .label w = $b
+    .label w = 2
     // ultoa(w, decimal_digits_long, DECIMAL)
     jsr ultoa
     // print_str(decimal_digits_long)
@@ -228,12 +230,13 @@ print_ln: {
     jmp __b1
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = 8
+    .label dst = $11
     lda #<str
     sta.z dst
     lda #>str
@@ -265,13 +268,13 @@ memset: {
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-// ultoa(dword zp($b) value, byte* zp($f) buffer)
+// void ultoa(__zp(2) unsigned long value, __zp($a) char *buffer, char radix)
 ultoa: {
     .const max_digits = $a
-    .label digit_value = $13
-    .label buffer = $f
-    .label digit = $a
-    .label value = $b
+    .label value = 2
+    .label digit_value = 6
+    .label buffer = $a
+    .label digit = $e
     lda #<decimal_digits_long
     sta.z buffer
     lda #>decimal_digits_long
@@ -302,7 +305,7 @@ ultoa: {
     // }
     rts
   __b2:
-    // digit_value = digit_values[digit]
+    // unsigned long digit_value = digit_values[digit]
     lda.z digit
     asl
     asl
@@ -352,9 +355,9 @@ ultoa: {
     jmp __b4
 }
 // Print a zero-terminated string
-// print_str(byte* zp($f) str)
+// void print_str(__zp($a) char *str)
 print_str: {
-    .label str = $f
+    .label str = $a
     lda.z print_char_cursor_1
     sta.z print_char_cursor
     lda.z print_char_cursor_1+1
@@ -391,12 +394,12 @@ print_str: {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-// ultoa_append(byte* zp($f) buffer, dword zp($b) value, dword zp($13) sub)
+// __zp(2) unsigned long ultoa_append(__zp($a) char *buffer, __zp(2) unsigned long value, __zp(6) unsigned long sub)
 ultoa_append: {
-    .label buffer = $f
-    .label value = $b
-    .label sub = $13
-    .label return = $b
+    .label buffer = $a
+    .label value = 2
+    .label sub = 6
+    .label return = 2
     ldx #0
   __b1:
     // while (value >= sub)
@@ -442,7 +445,7 @@ ultoa_append: {
     jmp __b1
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

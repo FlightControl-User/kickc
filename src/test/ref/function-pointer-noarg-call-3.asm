@@ -23,8 +23,8 @@ fn1: {
     rts
 }
 main: {
-    .label __1 = 3
-    .label i = 2
+    .label __0 = 2
+    .label i = 4
     lda #0
     sta.z i
   __b2:
@@ -34,14 +34,15 @@ main: {
     lda.z i
     jsr getfn
     // (*getfn(++i))()
-    jsr bi___1
+    jsr icall1
     jmp __b2
-  bi___1:
-    jmp (__1)
+  icall1:
+    jmp (__0)
 }
-// getfn(byte register(A) b)
+// declare getfn as function (char b) returning pointer to function (void) returning void
+// __zp(2) void (*)() getfn(__register(A) char b)
 getfn: {
-    .label return = 3
+    .label return = 2
     // b&1
     and #1
     // if((b&1)==0)

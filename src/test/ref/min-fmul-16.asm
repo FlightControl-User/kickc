@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="min-fmul-16.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -11,12 +13,12 @@
   .label RASTER = $d012
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
-  .label print_char_cursor = $c
+  .label print_char_cursor = 2
 .segment Code
 main: {
     .label a = $4d2
     .label b = $929
-    .label r = $e
+    .label r = $a
     // mulf_init()
     jsr mulf_init
     // asm
@@ -32,9 +34,8 @@ main: {
     bne __b2
     // (*BORDER_COLOR)++;
     inc BORDER_COLOR
-    // mulf16u(a, b)
+    // dword r = mulf16u(a, b)
     jsr mulf16u
-    // r = mulf16u(a, b)
     // (*BORDER_COLOR)--;
     dec BORDER_COLOR
     // print_ulong(r)
@@ -48,17 +49,17 @@ main: {
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x/4)
 mulf_init: {
     // x/2
-    .label c = 2
+    .label c = $f
     // Counter used for determining x%2==0
-    .label sqr1_hi = $c
+    .label sqr1_hi = 2
     // Fill mulf_sqr1 = f(x) = int(x*x/4): If f(x) = x*x/4 then f(x+1) = f(x) + x/2 + 1/4
-    .label sqr = 8
-    .label sqr1_lo = $a
+    .label sqr = 6
+    .label sqr1_lo = 4
     // Decrease or increase x_255 - initially we decrease
-    .label sqr2_hi = 5
-    .label sqr2_lo = 3
+    .label sqr2_hi = $10
+    .label sqr2_lo = 8
     //Start with g(0)=f(255)
-    .label dir = 7
+    .label dir = $e
     ldx #0
     lda #<mulf_sqr1_hi+1
     sta.z sqr1_hi
@@ -155,16 +156,16 @@ mulf_init: {
     inc.z sqr+1
   !:
   __b3:
-    // <sqr
+    // BYTE0(sqr)
     lda.z sqr
-    // *sqr1_lo = <sqr
+    // *sqr1_lo = BYTE0(sqr)
     ldy #0
     sta (sqr1_lo),y
-    // >sqr
+    // BYTE1(sqr)
     lda.z sqr+1
-    // *sqr1_hi++ = >sqr
+    // *sqr1_hi++ = BYTE1(sqr)
     sta (sqr1_hi),y
-    // *sqr1_hi++ = >sqr;
+    // *sqr1_hi++ = BYTE1(sqr);
     inc.z sqr1_hi
     bne !+
     inc.z sqr1_hi+1
@@ -186,21 +187,22 @@ mulf_init: {
 }
 // Fast multiply two unsigned words to a double word result
 // Done in assembler to utilize fast addition A+X
+// __zp($a) unsigned long mulf16u(unsigned int a, unsigned int b)
 mulf16u: {
     .label memA = $f8
     .label memB = $fa
     .label memR = $fc
-    .label return = $e
+    .label return = $a
     // *memA = a
     lda #<main.a
-    sta memA
+    sta.z memA
     lda #>main.a
-    sta memA+1
+    sta.z memA+1
     // *memB = b
     lda #<main.b
-    sta memB
+    sta.z memB
     lda #>main.b
-    sta memB+1
+    sta.z memB+1
     // asm
     lda memA
     sta sm1a+1
@@ -295,28 +297,28 @@ mulf16u: {
     inc memR+3
   !:
     // return *memR;
-    lda memR
+    lda.z memR
     sta.z return
-    lda memR+1
+    lda.z memR+1
     sta.z return+1
-    lda memR+2
+    lda.z memR+2
     sta.z return+2
-    lda memR+3
+    lda.z memR+3
     sta.z return+3
     // }
     rts
 }
 // Print a unsigned long as HEX
-// print_ulong(dword zp($e) dw)
+// void print_ulong(__zp($a) unsigned long dw)
 print_ulong: {
-    .label dw = $e
-    // print_uint(>dw)
+    .label dw = $a
+    // print_uint(WORD1(dw))
     lda.z dw+2
     sta.z print_uint.w
     lda.z dw+3
     sta.z print_uint.w+1
     jsr print_uint
-    // print_uint(<dw)
+    // print_uint(WORD0(dw))
     lda.z dw
     sta.z print_uint.w
     lda.z dw+1
@@ -326,20 +328,20 @@ print_ulong: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($a) w)
+// void print_uint(__zp(4) unsigned int w)
 print_uint: {
-    .label w = $a
-    // print_uchar(>w)
+    .label w = 4
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -362,7 +364,7 @@ print_uchar: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

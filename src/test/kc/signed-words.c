@@ -1,8 +1,8 @@
 #include <c64.h>
 
-byte* const SCREEN = $0400;
+byte* const SCREEN = (byte*)$400;
 byte* const SPRITES_PTR = SCREEN+$3f8;
-byte* const SPRITE = $2000;
+byte* const SPRITE = (byte*)$2000;
 
 void main() {
     init();
@@ -67,6 +67,6 @@ void anim() {
 
    SPRITES_XPOS[0] = (byte)sprite_x;
    SPRITES_YPOS[0] = (byte)sprite_y;
-   *SPRITES_XMSB = >sprite_x;
+   *SPRITES_XMSB = BYTE1(sprite_x);
 
 }

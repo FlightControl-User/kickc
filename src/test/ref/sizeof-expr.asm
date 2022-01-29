@@ -7,33 +7,33 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_BYTE = 1
-  .const SIZEOF_NUMBER = $ff
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_CHAR = 1
+  .const SIZEOF_NUMBER = -1
+  .const SIZEOF_UNSIGNED_INT = 2
   .const SIZEOF_POINTER = 2
   .label SCREEN = $400
 .segment Code
 main: {
-    // SCREEN[idx++] = '0'+sizeof(0)
+    // SCREEN[idx++] = '0'+(char)sizeof(0)
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN
-    // SCREEN[idx++] = '0'+sizeof(idx)
-    lda #'0'+SIZEOF_BYTE
+    // SCREEN[idx++] = '0'+(char)sizeof(idx)
+    lda #'0'+SIZEOF_CHAR
     sta SCREEN+1
-    // SCREEN[idx++] = '0'+sizeof(b)
+    // SCREEN[idx++] = '0'+(char)sizeof(b)
     sta SCREEN+2
-    // SCREEN[idx++] = '0'+sizeof(b*2)
+    // SCREEN[idx++] = '0'+(char)sizeof(b*2)
     lda #'0'+SIZEOF_NUMBER
     sta SCREEN+3
-    // SCREEN[idx++] = '0'+sizeof($43ff)
+    // SCREEN[idx++] = '0'+(char)sizeof($43ff)
     sta SCREEN+5
-    // SCREEN[idx++] = '0'+sizeof(w)
-    lda #'0'+SIZEOF_WORD
+    // SCREEN[idx++] = '0'+(char)sizeof(w)
+    lda #'0'+SIZEOF_UNSIGNED_INT
     sta SCREEN+6
-    // SCREEN[idx++] = '0'+sizeof(bp)
+    // SCREEN[idx++] = '0'+(char)sizeof(bp)
     lda #'0'+SIZEOF_POINTER
     sta SCREEN+8
-    // SCREEN[idx++] = '0'+sizeof(wp)
+    // SCREEN[idx++] = '0'+(char)sizeof(wp)
     sta SCREEN+9
     // }
     rts

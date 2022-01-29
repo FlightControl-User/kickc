@@ -13,9 +13,9 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // SID Channel Control Register Noise Waveform
+  /// SID Channel Control Register Noise Waveform
   .const SID_CONTROL_NOISE = $80
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const BLUE = 6
   .const OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
@@ -23,26 +23,28 @@
   .const OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
-  // The SID MOS 6581/8580
+  /// The SID MOS 6581/8580
   .label SID = $d400
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // Color Ram
+  /// Color Ram
   .label COLS = $d800
   .label SCREEN1 = $2800
   .label CHARSET = $2000
   .label print_screen = $400
-  .label print_char_cursor = 5
+  .label print_char_cursor = $e
   // Plasma state variables
-  .label c1A = 7
-  .label c1B = $e
-  .label c2A = $11
-  .label c2B = 2
+  .label c1A = $c
+  .label c1B = $d
+  .label c2A = 5
+  .label c2B = $12
 .segment Code
 main: {
     .const toD0181_return = (>(SCREEN1&$3fff)*4)|(>CHARSET)/4&$f
-    .label col = 5
+    .label col = $e
     // asm
     sei
     // VICII->BORDER_COLOR = BLUE
@@ -87,14 +89,15 @@ main: {
     jmp __b4
 }
 // Make a plasma-friendly charset where the chars are randomly filled
+// void makecharset(char *charset)
 makecharset: {
-    .label __7 = $11
-    .label __10 = $f
-    .label __11 = $f
-    .label s = $e
-    .label i = 7
-    .label c = 3
-    .label __16 = $f
+    .label __7 = 5
+    .label __10 = 2
+    .label __11 = 2
+    .label s = $d
+    .label i = $c
+    .label c = $10
+    .label __16 = 2
     // SID->CH3_FREQ = 0xffff
     lda #<$ffff
     sta SID+OFFSET_STRUCT_MOS6581_SID_CH3_FREQ
@@ -125,9 +128,9 @@ makecharset: {
     // }
     rts
   __b2:
-    // <c
+    // BYTE0(c)
     ldx.z c
-    // s = SINTABLE[<c]
+    // unsigned char s = SINTABLE[BYTE0(c)]
     lda SINTABLE,x
     sta.z s
     lda #0
@@ -179,8 +182,8 @@ makecharset: {
     inc.z __11+1
   !:
     // charset[(c*8) + i] = b
-    clc
     lda.z __16
+    clc
     adc #<CHARSET
     sta.z __16
     lda.z __16+1
@@ -215,18 +218,19 @@ makecharset: {
 }
 .segment Code
 // Render plasma to the passed screen
+// void doplasma(char *screen)
 doplasma: {
-    .label c1a = 9
-    .label c1b = $a
-    .label yval = $12
-    .label i = 8
-    .label c2a = $c
-    .label c2b = $d
-    .label i1 = $b
-    // c1a = c1A
+    .label c1a = $a
+    .label c1b = 9
+    .label yprev = $b
+    .label i = 7
+    .label c2a = 8
+    .label c2b = 6
+    .label i1 = 4
+    // unsigned char c1a = c1A
     lda.z c1A
     sta.z c1a
-    // c1b = c1B
+    // unsigned char c1b = c1B
     lda.z c1B
     sta.z c1b
     ldx #0
@@ -248,10 +252,10 @@ doplasma: {
     lax.z c1B
     axs #5
     stx.z c1B
-    // c2a = c2A
+    // unsigned char c2a = c2A
     lda.z c2A
     sta.z c2a
-    // c2b = c2B
+    // unsigned char c2b = c2B
     lda.z c2B
     sta.z c2b
     lda #0
@@ -280,7 +284,7 @@ doplasma: {
     // }
     rts
   __b8:
-    // val =  xbuf[i]
+    // unsigned char val =  xbuf[i]
     // Find the first value on the row
     lda xbuf,x
     // val += ybuf[ii]
@@ -433,18 +437,18 @@ doplasma: {
     inc.z i1
     jmp __b4
   __b2:
-    // SINTABLE[c1a] + SINTABLE[c1b]
+    // unsigned char yval = (SINTABLE[c1a] + SINTABLE[c1b])
     ldy.z c1a
     lda SINTABLE,y
     ldy.z c1b
     clc
     adc SINTABLE,y
-    sta.z yval
+    sta.z yprev
     // yval - yprev
     txa
     eor #$ff
     sec
-    adc.z yval
+    adc.z yprev
     // ybuf[i] = yval - yprev
     ldy.z i
     sta ybuf,y
@@ -458,7 +462,7 @@ doplasma: {
     stx.z c1b
     // for (unsigned char i = 0; i < 25; ++i)
     inc.z i
-    ldx.z yval
+    ldx.z yprev
     jmp __b1
   .segment Data
     xbuf: .fill $28, 0
@@ -473,6 +477,7 @@ print_cls: {
     rts
 }
 // Print a single char
+// void print_char(char ch)
 print_char: {
     .const ch = '.'
     // *(print_char_cursor++) = ch
@@ -488,12 +493,13 @@ print_char: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
-    .label dst = $f
+    .label dst = 2
     lda #<str
     sta.z dst
     lda #>str

@@ -1,8 +1,6 @@
 package dk.camelot64.kickc.passes;
 
-import dk.camelot64.kickc.model.CompileError;
-import dk.camelot64.kickc.model.ControlFlowBlock;
-import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.*;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.ProgramScope;
@@ -90,6 +88,9 @@ public class PassNTypeInference extends Pass2SsaOptimization {
          Variable symbol = programScope.getVariable((VariableRef) lValue);
          if(SymbolType.VAR.equals(symbol.getType()) || SymbolType.NUMBER.equals(symbol.getType())|| SymbolType.UNUMBER.equals(symbol.getType())|| SymbolType.SNUMBER.equals(symbol.getType())) {
             SymbolType procedureType = SymbolTypeInference.inferType(programScope, call.getProcedure());
+            if(procedureType instanceof SymbolTypePointer)
+               // Handle call to pointer to function
+               procedureType = ((SymbolTypePointer) procedureType).getElementType();
             if(procedureType instanceof SymbolTypeProcedure) {
                SymbolType returnType = ((SymbolTypeProcedure) procedureType).getReturnType();
                setInferedType(program, call, symbol, returnType);
@@ -114,7 +115,7 @@ public class PassNTypeInference extends Pass2SsaOptimization {
                } else if(valueType instanceof SymbolTypeInteger && type instanceof SymbolTypeInteger) {
                   type = SymbolTypeConversion.convertedMathType((SymbolTypeInteger) valueType, (SymbolTypeInteger) type);
                } else {
-                  throw new CompileError("Phi value has type mismatch " + rValue.toString() + " not matching type " + type.getTypeName());
+                  throw new CompileError("Phi value has type mismatch " + rValue.toString() + " not matching type " + type.toCDecl());
                }
          }
          if(!SymbolType.VAR.equals(symbol.getType()) && !type.equals(symbol.getType())) {
@@ -141,6 +142,11 @@ public class PassNTypeInference extends Pass2SsaOptimization {
          program.getLog().append("Inferred type updated to " + type + " in " + statement.toString(program, false));
       }
       symbol.setType(type);
+      // Update struct unwind/classic
+      if(type instanceof SymbolTypeStruct) {
+         final VariableBuilderConfig variableBuilderConfig = program.getTargetPlatform().getVariableBuilderConfig();
+         symbol.setStructUnwind(VariableBuilder.isStructUnwind(type, symbol.getKind(), variableBuilderConfig));
+      }
    }
 
 

@@ -1,7 +1,10 @@
 // An 8x8 char letter scroller
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="scrollbig.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -13,17 +16,17 @@
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
   .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-  // Processor Port Register controlling RAM/ROM configuration and the datasette
+  /// Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
-  // The address of the CHARGEN character set
+  /// The address of the CHARGEN character set
   .label CHARGEN = $d000
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
-  .label current_bit = 2
+  .label current_bit = 8
   // Scroll the next bit from the current char onto the screen - trigger next char if needed
-  .label current_chargen = 3
-  .label nxt = 7
+  .label current_chargen = 6
+  .label nxt = 4
 .segment Code
 main: {
     // fillscreen(SCREEN, $20)
@@ -59,9 +62,10 @@ main: {
     jmp __b1
 }
 // Fill the screen with one char
+// void fillscreen(char *screen, char fill)
 fillscreen: {
     .const fill = $20
-    .label cursor = 3
+    .label cursor = 6
     lda #<SCREEN
     sta.z cursor
     lda #>SCREEN
@@ -105,19 +109,17 @@ scroll_soft: {
     rts
 }
 scroll_bit: {
-    .label __7 = 3
-    .label c = 3
-    .label sc = 5
+    .label __7 = 6
+    .label c = 6
+    .label sc = 2
     // current_bit = current_bit/2
     lsr.z current_bit
     // if(current_bit==0)
     lda.z current_bit
-    cmp #0
     bne __b1
-    // next_char()
+    // unsigned int c = next_char()
     jsr next_char
     txa
-    // c = next_char()
     sta.z c
     lda #0
     sta.z c+1
@@ -129,8 +131,8 @@ scroll_bit: {
     asl.z __7
     rol.z __7+1
     // current_chargen = CHARGEN+c*8
-    clc
     lda.z current_chargen
+    clc
     adc #<CHARGEN
     sta.z current_chargen
     lda.z current_chargen+1
@@ -145,14 +147,14 @@ scroll_bit: {
     sei
     // *PROCPORT = $32
     lda #$32
-    sta PROCPORT
+    sta.z PROCPORT
     lda #<SCREEN+$28+$27
     sta.z sc
     lda #>SCREEN+$28+$27
     sta.z sc+1
     ldx #0
   __b3:
-    // bits = current_chargen[r]
+    // char bits = current_chargen[r]
     txa
     tay
     lda (current_chargen),y
@@ -183,7 +185,7 @@ scroll_bit: {
     bne __b3
     // *PROCPORT = $37
     lda #$37
-    sta PROCPORT
+    sta.z PROCPORT
     // asm
     cli
     // }
@@ -191,7 +193,7 @@ scroll_bit: {
 }
 // Find the next char of the scroll text
 next_char: {
-    // c = *nxt
+    // char c = *nxt
     ldy #0
     lda (nxt),y
     tax

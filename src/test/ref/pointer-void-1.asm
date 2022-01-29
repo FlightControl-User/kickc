@@ -13,10 +13,10 @@ main: {
     .label vb = b
     .label vw = w
     .label vd = d
-    .label d = 4
-    .label w = 8
-    .label b = $a
-    // d = 0x12345678
+    .label d = 2
+    .label w = 6
+    .label b = 8
+    // dword d = 0x12345678
     lda #<$12345678
     sta.z d
     lda #>$12345678
@@ -25,12 +25,12 @@ main: {
     sta.z d+2
     lda #>$12345678>>$10
     sta.z d+3
-    // w = 0x1234
+    // word w = 0x1234
     lda #<$1234
     sta.z w
     lda #>$1234
     sta.z w+1
-    // b = 0x12
+    // byte b = 0x12
     lda #$12
     sta.z b
     // print(vb)
@@ -55,9 +55,9 @@ main: {
     // }
     rts
 }
-// print(void* zp(2) ptr)
+// void print(__zp(9) void *ptr)
 print: {
-    .label ptr = 2
+    .label ptr = 9
     // SCREEN[idx++] = *((byte*)ptr)
     ldy #0
     lda (ptr),y

@@ -1,13 +1,17 @@
 // NES DXYCP using sprites
-// Nintendo Entertainment System (NES
-// https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_(Model_NES-101)
-// https://github.com/gregkrsak/first_nes
-// Ricoh 2C02 - NES Picture Processing Unit (PPU)
-// Ricoh RP2C02 (NTSC version) / RP2C07 (PAL version),
-// https://en.wikipedia.org/wiki/Picture_Processing_Unit
-// https://wiki.nesdev.com/w/index.php/PPU_registers
-// http://nesdev.com/2C02%20technical%20reference.TXT
-// Based on: https://github.com/gregkrsak/first_nes written by Greg M. Krsak, 2018. 
+/// @file
+/// Nintendo Entertainment System (NES
+///
+/// https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_(Model_NES-101)
+/// https://github.com/gregkrsak/first_nes
+/// @file
+/// Ricoh 2C02 - NES Picture Processing Unit (PPU)
+///
+/// Ricoh RP2C02 (NTSC version) / RP2C07 (PAL version),
+/// https://en.wikipedia.org/wiki/Picture_Processing_Unit
+/// https://wiki.nesdev.com/w/index.php/PPU_registers
+/// http://nesdev.com/2C02%20technical%20reference.TXT
+/// Based on: https://github.com/gregkrsak/first_nes written by Greg M. Krsak, 2018.
 .cpu _6502
   // Nintendo Entertainment System (NES) ROM (Mapper 0 NROM, Vertical Mirroring)
 // https://sadistech.com/nesromtool/romdoc.html
@@ -39,58 +43,58 @@
   .const OFFSET_STRUCT_SPRITEDATA_TILE = 1
   .const OFFSET_STRUCT_SPRITEDATA_ATTRIBUTES = 2
   .const OFFSET_STRUCT_SPRITEDATA_X = 3
+  .const OFFSET_STRUCT_RICOH_2C02_OAMADDR = 3
+  .const OFFSET_STRUCT_RICOH_2A03_OAMDMA = $14
   .const OFFSET_STRUCT_RICOH_2A03_DMC_FREQ = $10
   .const OFFSET_STRUCT_RICOH_2C02_PPUMASK = 1
   .const OFFSET_STRUCT_RICOH_2C02_PPUSTATUS = 2
-  .const OFFSET_STRUCT_RICOH_2C02_OAMADDR = 3
-  .const OFFSET_STRUCT_RICOH_2A03_OAMDMA = $14
   .const OFFSET_STRUCT_RICOH_2A03_JOY1 = $16
   .const OFFSET_STRUCT_RICOH_2C02_PPUADDR = 6
   .const OFFSET_STRUCT_RICOH_2C02_PPUDATA = 7
   .const OFFSET_STRUCT_RICOH_2C02_PPUSCROLL = 5
-  .const SIZEOF_BYTE = 1
-  // $2000-$23bf	$03c0	Name table 0
+  .const SIZEOF_CHAR = 1
+  /// $2000-$23bf	$03c0	Name table 0
   .label PPU_NAME_TABLE_0 = $2000
-  // $23c0-$23ff	$0040	Attribute table 0
+  /// $23c0-$23ff	$0040	Attribute table 0
   .label PPU_ATTRIBUTE_TABLE_0 = $23c0
-  // $3000-$3eff	$0f00	Mirrors of $2000-$2eff
-  // $3f00-$3f1f	$0020	Palette RAM indexes
+  /// $3000-$3eff	$0f00	Mirrors of $2000-$2eff
+  /// $3f00-$3f1f	$0020	Palette RAM indexes
   .label PPU_PALETTE = $3f00
-  // PPU Status Register for reading in ASM
+  /// PPU Status Register for reading in ASM
   .label PPU_PPUSTATUS = $2002
-  // APU Frame Counter
-  // generates low-frequency clocks for the channels and an optional 60 Hz interrupt.
-  // https://wiki.nesdev.com/w/index.php/APU_Frame_Counter
-  // ------+-----+---------------------------------------------------------------
-  //  $4017 |	 W  | FR_COUNTER Frame Counter	Set mode and interrupt
-  //  ------+-----+---------------------------------------------------------------
-  //        |   7	| Sequencer mode: 0 selects 4-step sequence, 1 selects 5-step sequence
-  //        |   6	| Interrupt inhibit flag. If set, the frame interrupt flag is cleared, otherwise it is unaffected.
-  //  ------+-----+---------------------------------------------------------------
-  // Side effects	After 3 or 4 CPU clock cycles*, the timer is reset.
-  // If the mode flag is set, then both "quarter frame" and "half frame" signals are also generated.
+  /// APU Frame Counter
+  /// generates low-frequency clocks for the channels and an optional 60 Hz interrupt.
+  /// https://wiki.nesdev.com/w/index.php/APU_Frame_Counter
+  /// ------+-----+---------------------------------------------------------------
+  ///  $4017 |	 W  | FR_COUNTER Frame Counter	Set mode and interrupt
+  ///  ------+-----+---------------------------------------------------------------
+  ///        |   7	| Sequencer mode: 0 selects 4-step sequence, 1 selects 5-step sequence
+  ///        |   6	| Interrupt inhibit flag. If set, the frame interrupt flag is cleared, otherwise it is unaffected.
+  ///  ------+-----+---------------------------------------------------------------
+  /// Side effects	After 3 or 4 CPU clock cycles*, the timer is reset.
+  /// If the mode flag is set, then both "quarter frame" and "half frame" signals are also generated.
   .label FR_COUNTER = $4017
-  // Pointer to the start of RAM memory
+  /// Pointer to the start of RAM memory
   .label MEMORY = 0
-  // NES Picture Processing Unit (PPU)
+  /// NES Picture Processing Unit (PPU)
   .label PPU = $2000
-  // NES CPU and audion processing unit (APU)
+  /// NES CPU and audion processing unit (APU)
   .label APU = $4000
   // Index into the Y sine
-  .label y_sin_idx = $c
+  .label y_sin_idx = $e
   // Index into the X sine
-  .label x_sin_idx = $d
+  .label x_sin_idx = $f
   // Index into the small X sine
-  .label x_sin_idx_2 = $e
+  .label x_sin_idx_2 = $10
 .segment Code
 __start: {
-    // y_sin_idx = 0
+    // volatile char y_sin_idx = 0
     lda #0
     sta.z y_sin_idx
-    // x_sin_idx = 73
+    // volatile char x_sin_idx = 73
     lda #$49
     sta.z x_sin_idx
-    // x_sin_idx_2 = 82
+    // volatile char x_sin_idx_2 = 82
     lda #$52
     sta.z x_sin_idx_2
     jsr main
@@ -98,15 +102,15 @@ __start: {
 }
 // NMI Called when the PPU refreshes the screen (also known as the V-Blank period)
 vblank: {
-    .label __17 = 4
-    .label __19 = 4
-    .label __23 = 5
-    .label __25 = 5
-    .label __28 = $f
-    .label y_idx = 3
-    .label x_idx = 4
-    .label x_idx_2 = 5
-    .label s = 2
+    .label __17 = $a
+    .label __19 = $a
+    .label __23 = 9
+    .label __25 = 9
+    .label __28 = $d
+    .label y_idx = $c
+    .label x_idx = $a
+    .label x_idx_2 = 9
+    .label s = $b
     pha
     txa
     pha
@@ -119,12 +123,12 @@ vblank: {
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUSCROLL
     // PPU->OAMADDR = 0
     sta PPU+OFFSET_STRUCT_RICOH_2C02_OAMADDR
-    // APU->OAMDMA = >spriteBuffer
+    // APU->OAMDMA = BYTE1(spriteBuffer)
     lda #>SPRITE_BUFFER
     sta APU+OFFSET_STRUCT_RICOH_2A03_OAMDMA
-    // readJoy1()
+    // char joy = readJoy1()
+    // Read controller 1
     jsr readJoy1
-    // joy = readJoy1()
     // if(joy)
     cmp #0
     beq __b1
@@ -137,7 +141,7 @@ vblank: {
     pla
     rti
   __b1:
-    // y_idx = y_sin_idx++
+    // char y_idx = y_sin_idx++
     // Update sprite positions
     lda.z y_sin_idx
     sta.z y_idx
@@ -154,7 +158,7 @@ vblank: {
   __b3:
     // x_sin_idx = (x_sin_idx==238) ? 0 : x_sin_idx+1
     stx.z x_sin_idx
-    // x_idx = x_sin_idx
+    // char x_idx = x_sin_idx
     txa
     sta.z x_idx
     // (x_sin_idx_2==88) ? 0 : x_sin_idx_2+1
@@ -169,7 +173,7 @@ vblank: {
   __b5:
     // x_sin_idx_2 = (x_sin_idx_2==88) ? 0 : x_sin_idx_2+1
     stx.z x_sin_idx_2
-    // x_idx_2 = x_sin_idx_2
+    // char x_idx_2 = x_sin_idx_2
     txa
     sta.z x_idx_2
     lda #0
@@ -264,7 +268,7 @@ main: {
   initNES1___b1:
     // (MEMORY+0x000)[i] = 0
     lda #0
-    sta MEMORY,x
+    sta.z MEMORY,x
     // (MEMORY+0x100)[i] = 0
     sta MEMORY+$100,x
     // (MEMORY+0x200)[i] = 0
@@ -362,7 +366,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = $10
+    .label __1 = 8
     // APU->JOY1 = 1
     // Latch the controller buttons
     lda #1
@@ -394,17 +398,18 @@ readJoy1: {
 // - ppuData : Pointer in the PPU memory
 // - cpuData : Pointer to the CPU memory (RAM of ROM)
 // - size : The number of bytes to transfer
+// void ppuDataTransfer(void * const ppuData, void * const cpuData, unsigned int size)
 ppuDataTransfer: {
-    .const size = $20*SIZEOF_BYTE
+    .const size = $20*SIZEOF_CHAR
     .label ppuData = PPU_PALETTE
     .label cpuData = PALETTE
     // Transfer to PPU
-    .label cpuSrc = 8
-    .label i = 6
-    // PPU->PPUADDR = >ppuData
+    .label cpuSrc = 6
+    .label i = 4
+    // PPU->PPUADDR = BYTE1(ppuData)
     lda #>ppuData
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
-    // PPU->PPUADDR = <ppuData
+    // PPU->PPUADDR = BYTE0(ppuData)
     lda #0
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
     lda #<cpuData
@@ -447,18 +452,18 @@ ppuDataTransfer: {
 // Fill a number of bytes in the PPU memory
 // - ppuData : Pointer in the PPU memory
 // - size : The number of bytes to transfer
-// ppuDataFill(byte register(X) val, word zp(8) size)
+// void ppuDataFill(void * const ppuData, __register(X) char val, __zp(6) unsigned int size)
 ppuDataFill: {
-    .label ppuDataPrepare1_ppuData = 6
-    .label i = $a
-    .label size = 8
-    // >ppuData
+    .label ppuDataPrepare1_ppuData = 4
+    .label i = 2
+    .label size = 6
+    // BYTE1(ppuData)
     lda.z ppuDataPrepare1_ppuData+1
-    // PPU->PPUADDR = >ppuData
+    // PPU->PPUADDR = BYTE1(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
-    // <ppuData
+    // BYTE0(ppuData)
     lda.z ppuDataPrepare1_ppuData
-    // PPU->PPUADDR = <ppuData
+    // PPU->PPUADDR = BYTE0(ppuData)
     sta PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR
     lda #<0
     sta.z i

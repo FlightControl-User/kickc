@@ -1,5 +1,5 @@
-const nomodify byte* SCREEN = (byte*) 1024
+__constant char * const SCREEN = (char *) 1024
 void main()
-const byte main::ubc1 = $c+$d+$e
-const byte main::ubc2 = $fa
+__constant char main::ubc1 = $c+$d+$e
+__constant char main::ubc2 = $fa
 

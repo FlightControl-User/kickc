@@ -1,4 +1,4 @@
 void main()
-const word* main::screen = (word*) 1024
-const word main::w = 1*$100+2
+__constant unsigned int *main::screen = (char *) 1024
+__constant unsigned int main::w = 1w=2
 

@@ -4,9 +4,9 @@
 
 #include <c64.h>
 
-byte* const SCREEN = $400;
-byte* const BITMAP = $2000;
-byte* const COLORS = $d800;
+byte* const SCREEN = (byte*)$400;
+byte* const BITMAP = (byte*)$2000;
+byte* const COLORS = (byte*)$d800;
 
 byte bitmask[] = { 128, 64, 32, 16, 8, 4, 2, 1 };
 
@@ -50,7 +50,7 @@ void circle(int xc, int yc, int r) {
 void plot(int x, int y) {
     byte* location = BITMAP;
     location += x & $fff8;
-    location += <y & 7;
+    location += (char)y & 7;
     location += ((y >> 3) * 320);
     (*location) = (*location) | bitmask[x & 7];
 }

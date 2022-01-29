@@ -2,8 +2,8 @@
 #include <c64.h>
 #include <division.h>
 
-byte* BITMAP = $a000;
-byte* SCREEN = $8800;
+byte* BITMAP = (byte*)$a000;
+byte* SCREEN = (byte*)$8800;
 
 // The number of points
 const byte SIZE = 4;
@@ -66,7 +66,7 @@ void point_init(byte point_idx) {
             x_add[point_idx] = $10;
         }
         signed word x_stepf = divr16s(0, x_diff, y_diff);
-        y_add[point_idx] = (signed byte)((>x_stepf)/$10);
+        y_add[point_idx] = (signed byte)(BYTE1(x_stepf)/$10);
     } else {
         // X is driver - abs(x/y) is < 1
     }
@@ -109,8 +109,8 @@ void bitmap_init(byte* bitmap) {
     }
     byte* yoffs = bitmap;
     for(byte y : 0..255) {
-        bitmap_plot_ylo[y] = y&$7 | <yoffs;
-        bitmap_plot_yhi[y] = >yoffs;
+        bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs);
+        bitmap_plot_yhi[y] = BYTE1(yoffs);
         if((y&$7)==7) {
             yoffs = yoffs + 40*8;
         }
@@ -119,7 +119,7 @@ void bitmap_init(byte* bitmap) {
 
 // Clear all graphics on the bitmap
 void bitmap_clear() {
-    byte* bitmap = (byte*) { bitmap_plot_yhi[0], bitmap_plot_ylo[0] };
+    byte* bitmap = (byte*) MAKEWORD( bitmap_plot_yhi[0], bitmap_plot_ylo[0] );
     for( byte y: 0..39 ) {
         for( byte x: 0..199 ) {
             *bitmap++ = 0;
@@ -129,7 +129,7 @@ void bitmap_clear() {
 
 // Plot a single dot in the bitmap
 void bitmap_plot(word x, byte y) {
-    byte* plotter = (byte*) { bitmap_plot_yhi[y], bitmap_plot_ylo[y] };
+    byte* plotter = (byte*) MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] );
     plotter += ( x & $fff8 );
-    *plotter |= bitmap_plot_bit[<x];
+    *plotter |= bitmap_plot_bit[BYTE0(x)];
 }

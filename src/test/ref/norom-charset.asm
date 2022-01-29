@@ -12,8 +12,8 @@
   .label CHARSET = $3000
 .segment Code
 main: {
-    .label charset = 3
-    .label c = 2
+    .label charset = 5
+    .label c = 7
     lda #<CHARSET+8
     sta.z charset
     lda #>CHARSET+8
@@ -54,22 +54,22 @@ main: {
 }
 // Generate one 5x3 character from a 16-bit char spec
 // The 5x3 char is stored as 5x 3-bit rows followed by a zero. %aaabbbcc cdddeee0
-// gen_char3(byte* zp(3) dst, word zp(6) spec)
+// void gen_char3(__zp(5) char *dst, __zp(2) unsigned int spec)
 gen_char3: {
-    .label dst = 3
-    .label spec = 6
-    .label r = 5
+    .label dst = 5
+    .label spec = 2
+    .label r = 4
     lda #0
     sta.z r
   __b1:
     ldx #0
     ldy #0
   __b2:
-    // >spec
+    // BYTE1(spec)
     lda.z spec+1
-    // >spec&$80
+    // BYTE1(spec)&$80
     and #$80
-    // if((>spec&$80)!=0)
+    // if((BYTE1(spec)&$80)!=0)
     cmp #0
     beq __b3
     // b = b|1

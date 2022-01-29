@@ -11,12 +11,12 @@
 main: {
     .label SCREEN = $400
     .label ppb = pb
-    .label b = 2
-    .label pb = 3
-    // b = 'a'
+    .label b = 4
+    .label pb = 2
+    // byte b = 'a'
     lda #'a'
     sta.z b
-    // pb = &b
+    // byte* pb = &b
     lda #<b
     sta.z pb
     lda #>b

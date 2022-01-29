@@ -5,7 +5,7 @@
 // Press "C" to enter pressed state (increaded BG_COLOR) - and "SPACE" to leave presssed state again.
 // Holding SPACE will sometimes trigger the pressed state when normal interrupts are enabled (green border)
 // but never when they are disabled (red border)
-#include <keyboard.h>
+#include <c64-keyboard.h>
 #include <c64.h>
 
 void main() {
@@ -15,7 +15,7 @@ void main() {
     }
 }
 
-byte* SCREEN = $400;
+byte* SCREEN = (char*)$400;
 
 void menu() {
     // Wait for key press

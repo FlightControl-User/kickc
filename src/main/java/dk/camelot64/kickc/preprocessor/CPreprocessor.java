@@ -38,7 +38,7 @@ public class CPreprocessor implements TokenSource {
    static class Macro {
       /** The name of the define. */
       final String name;
-      /** The parameters. Empty if there are no parameters. */
+      /** The parameters. Null if there are no parameters. */
       final List<String> parameters;
       /** The body. */
       final List<Token> body;
@@ -47,6 +47,28 @@ public class CPreprocessor implements TokenSource {
          this.name = name;
          this.parameters = parameters;
          this.body = body;
+      }
+
+      /** Does the macro have any parameters */
+      boolean hasParameters() {
+         return parameters != null;
+      }
+
+      /** Does the macro have a specific parameter */
+      boolean hasParameter(String param) {
+         return parameters != null && parameters.contains(param);
+      }
+
+      /**
+       * Get the index of a specific parameter in the parameter list
+       *
+       * @param param The parameter name to look for
+       * @return The index of the parameter in the list. -1 if the passed name is not a parameter.
+       */
+      private int getParameterIndex(String param) {
+         if(parameters == null)
+            return -1;
+         return parameters.indexOf(param);
       }
    }
 
@@ -190,7 +212,7 @@ public class CPreprocessor implements TokenSource {
          Token nl = nextToken(cTokenSource, KickCLexer.WS);
          if(nl.getChannel() != CParser.CHANNEL_WHITESPACE || !nl.getText().contains("\n"))
             throw new CompileError("Unexpected token. Was expecting newline after #pragma");
-         cParser.loadTargetPlatform(targetName, cParser.getCurrentSourceFolderPath());
+         cParser.updateTargetPlatform(targetName, cParser.getCurrentSourceFolderPath());
          return true;
       }
 
@@ -206,17 +228,17 @@ public class CPreprocessor implements TokenSource {
       // #pragma NAME XXX YYY \n  =>   #pragma NAME (  XXX , YYY ) \n
       if(pragmaBodyStart.getType() != KickCLexer.PAR_BEGIN) {
          ArrayList<Token> parenthesizedBody = new ArrayList<>();
-         parenthesizedBody.add(new CommonToken(KickCLexer.PAR_BEGIN, "(" ));
+         parenthesizedBody.add(new CommonToken(KickCLexer.PAR_BEGIN, "("));
          // Parenthesize the parameter list
          boolean first = true;
          for(Token token : pragmaBody) {
             if(token.getChannel() != CParser.CHANNEL_WHITESPACE && !first) {
-               parenthesizedBody.add(new CommonToken(KickCLexer.COMMA, "," ));
+               parenthesizedBody.add(new CommonToken(KickCLexer.COMMA, ","));
             }
             parenthesizedBody.add(token);
             first = false;
          }
-         parenthesizedBody.add(new CommonToken(KickCLexer.PAR_END, ")" ));
+         parenthesizedBody.add(new CommonToken(KickCLexer.PAR_END, ")"));
          pragmaBody = parenthesizedBody;
       }
       pragmaTokens.addAll(pragmaBody);
@@ -275,8 +297,9 @@ public class CPreprocessor implements TokenSource {
       skipWhitespace(cTokenSource);
       String macroName = nextToken(cTokenSource, KickCLexer.NAME).getText();
       // Examine whether the macro has parameters
-      List<String> macroParameters = new ArrayList<>();
+      List<String> macroParameters = null;
       if(cTokenSource.peekToken().getType() == KickCLexer.PAR_BEGIN) {
+         macroParameters = new ArrayList<>();
          // Read past the '('
          cTokenSource.nextToken();
          // Macro has parameters - find parameter name list
@@ -326,18 +349,24 @@ public class CPreprocessor implements TokenSource {
       }
       if(macro != null) {
          // Handle parameters
-         List<List<Token>> paramValues = new ArrayList<>();
-         if(!macro.parameters.isEmpty()) {
+         List<LinkedList<Token>> paramValues = new ArrayList<>();
+         if(macro.hasParameters()) {
             // Parse parameter value list
             {
                // Skip '('
                skipWhitespace(cTokenSource);
-               nextToken(cTokenSource, KickCLexer.PAR_BEGIN);
+               final Token nextToken = cTokenSource.peekToken();
+               if(nextToken.getType() != KickCLexer.PAR_BEGIN) {
+                  // The macro has parameters - but the expansion has no parameters - add the name directly to the output
+                  return false;
+               } else {
+                  // Gobble the parenthesis
+                  cTokenSource.nextToken();
+               }
                // Read parameter values
-               List<Token> paramValue = new ArrayList<>();
+               LinkedList<Token> paramValue = new LinkedList<>();
                int nesting = 1;
                while(true) {
-                  skipWhitespace(cTokenSource);
                   final Token paramToken = cTokenSource.nextToken();
                   if(paramToken.getType() == KickCLexer.PAR_END && nesting == 1) {
                      // We reached the end of the parameters - add the current param unless it is an empty parameter alone in the list
@@ -347,7 +376,7 @@ public class CPreprocessor implements TokenSource {
                   } else if(paramToken.getType() == KickCLexer.COMMA && nesting == 1) {
                      // We have reached the next parameter value
                      paramValues.add(paramValue);
-                     paramValue = new ArrayList<>();
+                     paramValue = new LinkedList<>();
                   } else {
                      // We are reading a parameter value - handle nesting and store it
                      if(paramToken.getType() == KickCLexer.PAR_BEGIN)
@@ -363,9 +392,9 @@ public class CPreprocessor implements TokenSource {
                throw new CompileError("Error! Wrong number of macro parameters. Expected " + macro.parameters.size() + " was " + paramValues.size(), macroNameToken);
             }
             // Expand parameter values
-            List<List<Token>> expandedParamValues = new ArrayList<>();
+            List<LinkedList<Token>> expandedParamValues = new ArrayList<>();
             for(List<Token> paramTokens : paramValues) {
-               List<Token> expandedParamValue = new ArrayList<>();
+               LinkedList<Token> expandedParamValue = new LinkedList<>();
                CPreprocessor subPreprocessor = new CPreprocessor(cParser, new ListTokenSource(paramTokens), new HashMap<>(defines));
                while(true) {
                   final Token expandedToken = subPreprocessor.nextToken();
@@ -374,6 +403,11 @@ public class CPreprocessor implements TokenSource {
                   else
                      expandedParamValue.add(expandedToken);
                }
+               // Remove leading and trailing whitespace in each paramValue
+               if(expandedParamValue.peekFirst().getType() == KickCLexer.WS)
+                  expandedParamValue.pollFirst();
+               if(expandedParamValue.peekLast().getType() == KickCLexer.WS)
+                  expandedParamValue.pollLast();
                expandedParamValues.add(expandedParamValue);
                paramValues = expandedParamValues;
             }
@@ -383,15 +417,30 @@ public class CPreprocessor implements TokenSource {
          List<Token> expandedBody = new ArrayList<>();
          final List<Token> macroBody = macro.body;
          for(Token macroBodyToken : macroBody) {
-            if(macroBodyToken.getType() == KickCLexer.NAME && macro.parameters.contains(macroBodyToken.getText())) {
+            if(macroBodyToken.getType() == KickCLexer.NAME && macro.hasParameter(macroBodyToken.getText())) {
                // body token is a parameter name - replace with expanded parameter value
-               final int paramIndex = macro.parameters.indexOf(macroBodyToken.getText());
+               final int paramIndex = macro.getParameterIndex(macroBodyToken.getText());
                final List<Token> expandedParamValue = paramValues.get(paramIndex);
                for(Token expandedParamValueToken : expandedParamValue) {
                   addTokenToExpandedBody(expandedParamValueToken, macroNameToken, expandedBody);
                }
+            } else if(macroBodyToken.getType() == KickCLexer.TOKEN_STRINGIZE) {
+               final String paramName = macroBodyToken.getText().substring(1);
+               if(!macro.hasParameter(paramName))
+                  throw new CompileError("Expected macro parameter name after '#'", macroBodyToken);
+               // body token is a parameter name - replace with stringized expanded parameter value
+               final int paramIndex = macro.getParameterIndex(paramName);
+               final List<Token> expandedParamValue = paramValues.get(paramIndex);
+               StringBuilder stringized = new StringBuilder();
+               for(Token expandedParamValueToken : expandedParamValue) {
+                  stringized.append(expandedParamValueToken.getText());
+               }
+               CommonToken stringToken = new CommonToken(KickCLexer.STRING);
+               stringToken.setText("\"" + stringized.toString() + "\"");
+               stringToken.setChannel(macroBodyToken.getChannel());
+               addTokenToExpandedBody(stringToken, macroNameToken, expandedBody);
             } else {
-               // body token is a normal token 
+               // body token is a normal token
                addTokenToExpandedBody(macroBodyToken, macroNameToken, expandedBody);
             }
          }

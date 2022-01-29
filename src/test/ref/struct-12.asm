@@ -9,12 +9,12 @@
 .segment Basic
 :BasicUpstart(main)
   .label SCREEN = $400
-  .label idx = 2
+  .label idx = 4
 .segment Code
 main: {
     .const jesper_id = 4
     .const henriette_id = 7
-    // jesper = { 4, "jesper" }
+    // struct Person jesper = { 4, "jesper" }
     ldy #$40
   !:
     lda __0-1,y
@@ -30,7 +30,7 @@ main: {
     sta.z idx
     ldx #jesper_id
     jsr print_person
-    // henriette = { 7, "henriette" }
+    // struct Person henriette = { 7, "henriette" }
     ldy #$40
   !:
     lda __1-1,y
@@ -51,9 +51,9 @@ main: {
     henriette_name: .fill $40, 0
 }
 .segment Code
-// print_person(byte register(X) person_id, byte* zp(3) person_name)
+// void print_person(__register(X) char person_id, __zp(2) char *person_name)
 print_person: {
-    .label person_name = 3
+    .label person_name = 2
     // SCREEN[idx++] = DIGIT[person.id]
     lda DIGIT,x
     ldy.z idx

@@ -1,3 +1,5 @@
+Calling convention STACK_CALL adding prepare/execute/finalize for call *main::fn 
+Calling convention STACK_CALL adding prepare/execute/finalize for call *main::fn 
 
 CONTROL FLOW GRAPH SSA
 
@@ -25,18 +27,20 @@ main: scope:[main]  from __start
   addrtable[main::$3] = &myFunc2
   main::$4 = 0 * SIZEOF_POINTER
   main::fn#0 = addrtable[main::$4]
-  call *main::fn#0 
+  callexecute *main::fn#0 
+  to:main::@1
+main::@1: scope:[main]  from main
   main::$5 = 1 * SIZEOF_POINTER
   main::fn#1 = addrtable[main::$5]
-  call *main::fn#1 
+  callexecute *main::fn#1 
   to:main::@return
-main::@return: scope:[main]  from main
+main::@return: scope:[main]  from main::@1
   return 
   to:@return
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -45,21 +49,21 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const byte SIZEOF_POINTER = 2
+__constant char SIZEOF_POINTER = 2
 void __start()
-const void()** addrtable[$100]  = { fill( $100, 0) }
+__constant void (*addrtable[$100])() = { fill( $100, 0) }
 void main()
-number~ main::$2
-number~ main::$3
-number~ main::$4
-number~ main::$5
-void()* main::fn
-void()* main::fn#0
-void()* main::fn#1
+number main::$2
+number main::$3
+number main::$4
+number main::$5
+void (*main::fn)()
+void (*main::fn#0)()
+void (*main::fn#1)()
 void myFunc()
-const nomodify byte* myFunc::BORDER_COLOR = (byte*)$d020
+__constant char * const myFunc::BORDER_COLOR = (char *)$d020
 void myFunc2()
-const nomodify byte* myFunc2::BG_COLOR = (byte*)$d021
+__constant char * const myFunc2::BG_COLOR = (char *)$d021
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_POINTER
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)0 * SIZEOF_POINTER
@@ -70,22 +74,22 @@ Adding number conversion cast (unumber) main::$4 in main::$4 = (unumber)0 * SIZE
 Adding number conversion cast (unumber) 1 in main::$5 = 1 * SIZEOF_POINTER
 Adding number conversion cast (unumber) main::$5 in main::$5 = (unumber)1 * SIZEOF_POINTER
 Successful SSA optimization PassNAddNumberTypeConversions
-Simplifying constant pointer cast (byte*) 53280
-Simplifying constant pointer cast (byte*) 53281
+Simplifying constant pointer cast (char *) 53280
+Simplifying constant pointer cast (char *) 53281
 Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Simplifying constant integer cast 0
 Simplifying constant integer cast 1
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to byte in main::$2 = 0 * SIZEOF_POINTER
-Inferred type updated to byte in main::$3 = 1 * SIZEOF_POINTER
-Inferred type updated to byte in main::$4 = 0 * SIZEOF_POINTER
-Inferred type updated to byte in main::$5 = 1 * SIZEOF_POINTER
+Inferred type updated to char in main::$2 = 0 * SIZEOF_POINTER
+Inferred type updated to char in main::$3 = 1 * SIZEOF_POINTER
+Inferred type updated to char in main::$4 = 0 * SIZEOF_POINTER
+Inferred type updated to char in main::$5 = 1 * SIZEOF_POINTER
 Constant right-side identified [4] main::$2 = 0 * SIZEOF_POINTER
 Constant right-side identified [6] main::$3 = 1 * SIZEOF_POINTER
 Constant right-side identified [8] main::$4 = 0 * SIZEOF_POINTER
@@ -116,10 +120,11 @@ Successful SSA optimization Pass2ConstantInlining
 Consolidated array index constant in *(addrtable+1*SIZEOF_POINTER)
 Consolidated array index constant in *(addrtable+1*SIZEOF_POINTER)
 Successful SSA optimization Pass2ConstantAdditionElimination
-Finalized unsigned number type (word) $100
-Finalized unsigned number type (word) $100
+Finalized unsigned number type (unsigned int) $100
+Finalized unsigned number type (unsigned int) $100
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to null:3 null:5 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -131,11 +136,13 @@ main: scope:[main]  from
   [0] *addrtable = &myFunc
   [1] *(addrtable+1*SIZEOF_POINTER) = &myFunc2
   [2] main::fn#0 = *addrtable
-  [3] call *main::fn#0 
+  [3] callexecute *main::fn#0 
+  to:main::@1
+main::@1: scope:[main]  from main
   [4] main::fn#1 = *(addrtable+1*SIZEOF_POINTER)
-  [5] call *main::fn#1 
+  [5] callexecute *main::fn#1 
   to:main::@return
-main::@return: scope:[main]  from main
+main::@return: scope:[main]  from main::@1
   [6] return 
   to:@return
 
@@ -158,9 +165,9 @@ myFunc::@return: scope:[myFunc]  from myFunc
 
 VARIABLE REGISTER WEIGHTS
 void main()
-void()* main::fn
-void()* main::fn#0 2.0
-void()* main::fn#1 2.0
+void (*main::fn)()
+void (*main::fn#0)() // 20.0
+void (*main::fn#1)() // 20.0
 void myFunc()
 void myFunc2()
 
@@ -175,23 +182,23 @@ Allocated zp[2]:4 [ main::fn#1 ]
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *addrtable = &myFunc [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(addrtable+1*SIZEOF_POINTER) = &myFunc2 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Statement [2] main::fn#0 = *addrtable [ main::fn#0 ] (  [ main::fn#0 ] { }  ) always clobbers reg byte a 
-Statement [3] call *main::fn#0  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [4] main::fn#1 = *(addrtable+1*SIZEOF_POINTER) [ main::fn#1 ] (  [ main::fn#1 ] { }  ) always clobbers reg byte a 
-Statement [5] call *main::fn#1  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] main::fn#0 = *addrtable [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [3] callexecute *main::fn#0  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [4] main::fn#1 = *(addrtable+1*SIZEOF_POINTER) [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] callexecute *main::fn#1  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Potential registers zp[2]:2 [ main::fn#0 ] : zp[2]:2 , 
 Potential registers zp[2]:4 [ main::fn#1 ] : zp[2]:4 , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 2: zp[2]:2 [ main::fn#0 ] 2: zp[2]:4 [ main::fn#1 ] 
+Uplift Scope [main] 20: zp[2]:2 [ main::fn#0 ] 20: zp[2]:4 [ main::fn#1 ] 
 Uplift Scope [myFunc] 
 Uplift Scope [myFunc2] 
 Uplift Scope [] 
 
-Uplifting [main] best 113 combination zp[2]:2 [ main::fn#0 ] zp[2]:4 [ main::fn#1 ] 
-Uplifting [myFunc] best 113 combination 
-Uplifting [myFunc2] best 113 combination 
-Uplifting [] best 113 combination 
+Uplifting [main] best 206 combination zp[2]:2 [ main::fn#0 ] zp[2]:4 [ main::fn#1 ] 
+Uplifting [myFunc] best 206 combination 
+Uplifting [myFunc2] best 206 combination 
+Uplifting [] best 206 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -227,23 +234,27 @@ main: {
     sta.z fn
     lda addrtable+1
     sta.z fn+1
-    // [3] call *main::fn#0 
-    jsr bi_fn
+    // [3] callexecute *main::fn#0  -- call__deref_pprz1 
+    jsr icall1
+    jmp __b1
+    // main::@1
+  __b1:
     // [4] main::fn#1 = *(addrtable+1*SIZEOF_POINTER) -- pprz1=_deref_qprc1 
     lda addrtable+1*SIZEOF_POINTER
     sta.z fn_1
     lda addrtable+1*SIZEOF_POINTER+1
     sta.z fn_1+1
-    // [5] call *main::fn#1 
-    jsr bi_fn_1
+    // [5] callexecute *main::fn#1  -- call__deref_pprz1 
+    jsr icall2
     jmp __breturn
     // main::@return
   __breturn:
     // [6] return 
     rts
-  bi_fn:
+    // Outside Flow
+  icall1:
     jmp (fn)
-  bi_fn_1:
+  icall2:
     jmp (fn_1)
 }
   // myFunc2
@@ -273,33 +284,35 @@ myFunc: {
   addrtable: .fill 2*$100, 0
 
 ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __b1:
 Removing instruction __breturn:
 Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const byte SIZEOF_POINTER = 2
-const void()** addrtable[$100]  = { fill( $100, 0) }
+__constant char SIZEOF_POINTER = 2
+__constant void (*addrtable[$100])() = { fill( $100, 0) }
 void main()
-void()* main::fn
-void()* main::fn#0 fn zp[2]:2 2.0
-void()* main::fn#1 fn_1 zp[2]:4 2.0
+void (*main::fn)()
+void (*main::fn#0)() // fn zp[2]:2 20.0
+void (*main::fn#1)() // fn_1 zp[2]:4 20.0
 void myFunc()
-const nomodify byte* myFunc::BORDER_COLOR = (byte*) 53280
+__constant char * const myFunc::BORDER_COLOR = (char *) 53280
 void myFunc2()
-const nomodify byte* myFunc2::BG_COLOR = (byte*) 53281
+__constant char * const myFunc2::BG_COLOR = (char *) 53281
 
 zp[2]:2 [ main::fn#0 ]
 zp[2]:4 [ main::fn#1 ]
 
 
 FINAL ASSEMBLER
-Score: 104
+Score: 194
 
   // File Comments
 // Tests calling through pointers to non-args no-return functions
@@ -331,15 +344,16 @@ main: {
     sta addrtable+1*SIZEOF_POINTER
     lda #>myFunc2
     sta addrtable+1*SIZEOF_POINTER+1
-    // fn = addrtable[0]
+    // void(*fn)() = addrtable[0]
     // [2] main::fn#0 = *addrtable -- pprz1=_deref_qprc1 
     lda addrtable
     sta.z fn
     lda addrtable+1
     sta.z fn+1
     // (*fn)()
-    // [3] call *main::fn#0 
-    jsr bi_fn
+    // [3] callexecute *main::fn#0  -- call__deref_pprz1 
+    jsr icall1
+    // main::@1
     // fn = addrtable[1]
     // [4] main::fn#1 = *(addrtable+1*SIZEOF_POINTER) -- pprz1=_deref_qprc1 
     lda addrtable+1*SIZEOF_POINTER
@@ -347,15 +361,16 @@ main: {
     lda addrtable+1*SIZEOF_POINTER+1
     sta.z fn_1+1
     // (*fn)()
-    // [5] call *main::fn#1 
-    jsr bi_fn_1
+    // [5] callexecute *main::fn#1  -- call__deref_pprz1 
+    jsr icall2
     // main::@return
     // }
     // [6] return 
     rts
-  bi_fn:
+    // Outside Flow
+  icall1:
     jmp (fn)
-  bi_fn_1:
+  icall2:
     jmp (fn_1)
 }
   // myFunc2

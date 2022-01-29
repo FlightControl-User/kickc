@@ -1,4 +1,4 @@
 void main()
-const nomodify byte matrixSize = 8
-const nomodify byte matrixSizeMask = $ff-matrixSize-1
+__constant const char matrixSize = 8
+__constant const char matrixSizeMask = $ff-matrixSize-1
 

@@ -9,14 +9,14 @@
 :BasicUpstart(__start)
   .label SCREEN = $400
   .label msg = 3
-  .label idx = 5
+  .label idx = 2
 .segment Code
 __start: {
-    // msg
+    // byte* volatile msg
     lda #<0
     sta.z msg
     sta.z msg+1
-    // idx = 0
+    // byte volatile idx = 0
     sta.z idx
     jsr main
     rts
@@ -56,8 +56,9 @@ main: {
     // }
     rts
 }
+// void do10(void (*fn)())
 do10: {
-    .label i = 2
+    .label i = 5
     lda #0
     sta.z i
   __b1:

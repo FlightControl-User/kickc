@@ -12,7 +12,7 @@
 .segment Code
 main: {
     .label s = 2
-    // s
+    // myStruct s
     ldy #SIZEOF_STRUCT_MYSTRUCT
     lda #0
   !:
@@ -24,16 +24,17 @@ main: {
     // }
     rts
 }
+// void update(struct myStruct *s, unsigned int size)
 update: {
     .const size = $3e8
     .label s = main.s
     // s->a += size
-    lda #<size
+    lda.z s
     clc
-    adc.z s
+    adc #<size
     sta.z s
-    lda #>size
-    adc.z s+1
+    lda.z s+1
+    adc #>size
     sta.z s+1
     // }
     rts

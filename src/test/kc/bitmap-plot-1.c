@@ -3,10 +3,10 @@
 #include <c64.h>
 #include <sine.h>
 #include <multiply.h>
-#include <bitmap2.h>
+#include <c64-bitmap.h>
 
-byte* BITMAP = 0x2000;
-byte* SCREEN = 0x0400;
+byte* BITMAP = (byte*)0x2000;
+byte* SCREEN = (byte*)0x0400;
 
 byte plots_per_frame[0x100];
 
@@ -24,10 +24,10 @@ void main() {
     while(true) {
         signed word cos_x = SINE[idx_x];
         signed dword xpos = mul16s(160, cos_x);
-        word x = (word)(160 + >(xpos<<4));
+        word x = (word)(160 + WORD1(xpos<<4));
         signed word sin_y = SINE[idx_y];
         signed dword ypos = mul16s(100, sin_y);
-        word y = (word)(100 + >(ypos<<4));
+        word y = (word)(100 + WORD1(ypos<<4));
         bitmap_plot(x, (byte)y);
         if(++idx_x==512) idx_x = 0;
         if(++idx_y==512) idx_y = 0;
@@ -47,7 +47,7 @@ void init_irq() {
     // Disable CIA 1 Timer IRQ
     CIA1->INTERRUPT = CIA_INTERRUPT_CLEAR;
     // Set raster line to $100
-    *VICII_CONTROL |=$80;
+    *VICII_CONTROL1 |=$80;
     *RASTER = $00;
     // Enable Raster Interrupt
     *IRQ_ENABLE = IRQ_RASTER;

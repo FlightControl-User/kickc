@@ -1,6 +1,7 @@
 // Illustrates problem where volatiles reuse the same ZP addresses for multiple overlapping volatiles
-void()** const  KERNEL_IRQ = $0314;
-byte* const SCREEN=$400;
+typedef void (*IRQ_TYPE)(void);
+IRQ_TYPE* const KERNEL_IRQ = (IRQ_TYPE*)0x0314;
+byte* const SCREEN = (byte*)$400;
 volatile byte col1 = 0;
 volatile byte col2 = 8;
 

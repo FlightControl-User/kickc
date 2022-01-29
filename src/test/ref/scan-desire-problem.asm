@@ -1,7 +1,10 @@
 // Illustrates a problem with a missing fragment - pbuc1_derefidx_vwuz1=vbuz2
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="scan-desire-problem.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,24 +13,37 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // The colors of the C64
+  /// The colors of the C64
   .const BLACK = 0
   .const WHITE = 1
   .const RED = 2
   .const GREEN = 5
   .const BLUE = 6
   .const YELLOW = 7
+  /// Sprite X position MSB register
   .label SPRITES_XMSB = $d010
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
+  /// Sprite enable register
   .label SPRITES_ENABLE = $d015
+  /// Sprite expand Y register
   .label SPRITES_EXPAND_Y = $d017
+  /// Sprite multicolor enable register
   .label SPRITES_MC = $d01c
+  /// Sprite expand X register
   .label SPRITES_EXPAND_X = $d01d
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D021 Background Color 0
   .label BG_COLOR = $d021
+  /// $D022 Background Color 1
   .label BG_COLOR1 = $d022
+  /// $D023 Background Color 2
   .label BG_COLOR2 = $d023
+  /// $D024 Background Color 3
   .label BG_COLOR3 = $d024
+  /// $D018 VIC-II base addresses
+  // @see #VICII_MEMORY
   .label D018 = $d018
   .label screen = $400
   .label charset = $2000
@@ -36,8 +52,8 @@
   .label level_address = $3000
 .segment Code
 main: {
-    .label y = 3
-    .label x = 2
+    .label y = $14
+    .label x = $15
     // init()
     jsr init
     lda #0
@@ -61,11 +77,11 @@ main: {
     inc.z x
     jmp __b1
   __b3:
-    // z = x+y
+    // byte z = x+y
     lda.z x
     clc
     adc.z y
-    // tile = level_address[z]
+    // byte tile = level_address[z]
     tax
     ldy level_address,x
     // draw_block(tile,x,y,YELLOW)
@@ -116,29 +132,29 @@ init: {
     // }
     rts
 }
-// draw_block(byte register(Y) tileno, byte register(X) x, byte zp(3) y)
+// void draw_block(__register(Y) char tileno, __register(X) char x, __zp($14) char y, char color)
 draw_block: {
-    .label __6 = $a
-    .label __8 = $e
-    .label __10 = $14
-    .label y = 3
-    .label x1 = $14
-    .label z = 4
-    .label z_1 = $14
-    .label __11 = 6
-    .label __12 = 8
-    .label __13 = $c
-    .label __14 = $a
+    .label __6 = 8
+    .label __8 = $a
+    .label __10 = 6
+    .label y = $14
+    .label x1 = 6
+    .label z = 2
+    .label z_1 = 6
+    .label __11 = 4
+    .label __12 = $c
+    .label __13 = $e
+    .label __14 = 8
     .label __15 = $10
-    .label __16 = $e
+    .label __16 = $a
     .label __17 = $12
-    .label __18 = $14
+    .label __18 = 6
     // tileno = tileno << 2
     tya
     asl
     asl
     tay
-    // x1 = x << 1
+    // word x1 = x << 1
     txa
     asl
     sta.z x1
@@ -148,24 +164,23 @@ draw_block: {
     // y = y << 1
     lda.z y
     asl
-    // mul8u(y,40)
+    // word z = mul8u(y,40)
     tax
     jsr mul8u
-    // mul8u(y,40)
-    // z = mul8u(y,40)
+    // word z = mul8u(y,40)
     // z = z + x1
-    lda.z z_1
     clc
+    lda.z z_1
     adc.z z
     sta.z z_1
     lda.z z_1+1
     adc.z z+1
     sta.z z_1+1
-    // drawtile = tileset[tileno]
+    // byte drawtile = tileset[tileno]
     ldx tileset,y
     // screen[z] = drawtile
-    clc
     lda.z z_1
+    clc
     adc #<screen
     sta.z __11
     lda.z z_1+1
@@ -175,8 +190,8 @@ draw_block: {
     ldy #0
     sta (__11),y
     // colors[z] = YELLOW
-    clc
     lda.z z_1
+    clc
     adc #<colors
     sta.z __12
     lda.z z_1+1
@@ -193,8 +208,8 @@ draw_block: {
     adc #0
     sta.z __6+1
     // screen[z+1] = 1
-    clc
     lda.z __6
+    clc
     adc #<screen
     sta.z __13
     lda.z __6+1
@@ -203,8 +218,8 @@ draw_block: {
     lda #1
     sta (__13),y
     // colors[z+1] = YELLOW
-    clc
     lda.z __14
+    clc
     adc #<colors
     sta.z __14
     lda.z __14+1
@@ -221,8 +236,8 @@ draw_block: {
     adc.z z_1+1
     sta.z __8+1
     // screen[z+40] = 2
-    clc
     lda.z __8
+    clc
     adc #<screen
     sta.z __15
     lda.z __8+1
@@ -231,8 +246,8 @@ draw_block: {
     lda #2
     sta (__15),y
     // colors[z+40] = YELLOW
-    clc
     lda.z __16
+    clc
     adc #<colors
     sta.z __16
     lda.z __16+1
@@ -249,8 +264,8 @@ draw_block: {
     inc.z __10+1
   !:
     // screen[z+41] = 3
-    clc
     lda.z __10
+    clc
     adc #<screen
     sta.z __17
     lda.z __10+1
@@ -260,8 +275,8 @@ draw_block: {
     ldy #0
     sta (__17),y
     // colors[z+41] = YELLOW
-    clc
     lda.z __18
+    clc
     adc #<colors
     sta.z __18
     lda.z __18+1
@@ -294,14 +309,14 @@ init_sprites: {
     rts
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-// memset(void* zp(4) str, byte register(X) c)
+// void * memset(__zp(2) void *str, __register(X) char c, unsigned int num)
 memset: {
-    .label end = $14
-    .label dst = 4
-    .label str = 4
-    // end = (char*)str + num
-    clc
+    .label end = 6
+    .label dst = 2
+    .label str = 2
+    // char* end = (char*)str + num
     lda.z str
+    clc
     adc #<$3e8
     sta.z end
     lda.z str+1
@@ -330,12 +345,12 @@ memset: {
     jmp __b2
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a)
+// __zp(2) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
     .const b = $28
-    .label mb = 6
-    .label res = 4
-    .label return = 4
+    .label mb = 4
+    .label res = 2
+    .label return = 2
     lda #<b
     sta.z mb
     lda #>b
@@ -357,8 +372,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1

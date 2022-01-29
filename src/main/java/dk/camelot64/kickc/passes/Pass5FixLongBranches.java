@@ -10,7 +10,6 @@ import kickass.KickAssembler65CE02;
 import kickass.nonasm.c64.CharToPetsciiConverter;
 
 import java.io.*;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.regex.Matcher;
@@ -55,11 +54,11 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       new Pass5ReindexAsmLines(getProgram()).optimize();
       Path tmpDir = TmpDirManager.MANAGER.newTmpDir();
       // Generate the ASM file
-      String outputFileName = getProgram().getPrimaryFileName();
       try {
          //getLog().append("ASM");
          //getLog().append(getProgram().getAsm().toString(false, true));
-         writeOutputFile(tmpDir, outputFileName, ".asm", getProgram().getAsm().toString(new AsmProgram.AsmPrintState(false), null));
+         final Path asmFilePath = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension());
+         writeOutputFile(asmFilePath, getProgram().getAsm().toString(new AsmProgram.AsmPrintState(false), null));
          // Copy Resource Files
          for(Path asmResourceFile : getProgram().getAsmResourceFiles()) {
             File binFile = getTmpFile(tmpDir, asmResourceFile.getFileName().toString());
@@ -70,8 +69,8 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       }
 
       // Compile using KickAssembler - catch the output in a String
-      File asmFile = getTmpFile(tmpDir, outputFileName, ".asm");
-      File binaryFile = getTmpFile(tmpDir, outputFileName, "."+getProgram().getTargetPlatform().getOutFileExtension());
+      File asmFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension()).toFile();
+      File binaryFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getBinaryExtension()).toFile();
       ByteArrayOutputStream kickAssOut = new ByteArrayOutputStream();
       System.setOut(new PrintStream(kickAssOut));
       int asmRes = -1;
@@ -81,13 +80,16 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       } catch(Throwable e) {
          if(e instanceof AssertionError && e.getMessage().contains("Invalid number of bytes in memblock!")) {
             throw new CompileError("Error! KickAssembler failed due to assertion. Please run java without -ea / -enableassertions.", e);
-         }  else {
+         } else {
             throw new CompileError("Error! KickAssembler failed, while trying to fix long branch. " + e);
          }
-      }  finally {
+      } finally {
          System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out)));
       }
       String output = kickAssOut.toString();
+
+      if(getLog().isVerboseFixLongBranch())
+         getLog().append("Pass5FixLongBranches: ASM process result " + asmRes);
 
       // Look for a long branch distance error
       if(asmRes != 0) {
@@ -97,14 +99,16 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
             if(outputLine.contains("Error: relative address is illegal (jump distance is too far).")) {
                // Found a long branch!
                String contextLine = outputLines[i + 1];
+               if(getLog().isVerboseFixLongBranch())
+                  getLog().append("Pass5FixLongBranches: Found long branch " + contextLine);
                Pattern contextPattern = Pattern.compile("at line ([0-9]*),.*");
                Matcher matcher = contextPattern.matcher(contextLine);
-               //getLog().append("Found long branch "+contextLine);
                if(matcher.matches()) {
                   String contextLineIdxStr = matcher.group(1);
                   int contextLineIdx = Integer.parseInt(contextLineIdxStr);
                   // Found line number
-                  //getLog().append("Found long branch line number "+contextLineIdx);
+                  if(getLog().isVerboseFixLongBranch())
+                     getLog().append("Pass5FixLongBranches: Found long branch line number " + contextLineIdx);
                   if(fixLongBranch(contextLineIdx - 1)) {
                      return true;
                   }
@@ -112,6 +116,8 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
                throw new CompileError("Error! Failed to fix long branch at " + contextLine);
             }
          }
+         // KickAssembler returned error, but no long branch was found. Fail with the output from KickAss
+         throw new CompileError("Error! Failed to compile using KickAss\n" + output);
       }
       return false;
    }
@@ -139,7 +145,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
                String branchDest = asmInstruction.getOperandJumpTarget();
                asmInstruction.setCpuOpcode(inverseCpuOpcode);
                String newLabel = AsmFormat.asmFix("!" + branchDest);
-               asmInstruction.setOperandJumpTarget(newLabel+"+");
+               asmInstruction.setOperandJumpTarget(newLabel + "+");
                CpuOpcode jmpOpcode = getAsmProgram().getTargetCpu().getCpu65xx().getOpcode("jmp", CpuAddressingMode.ABS, false);
                AsmInstruction jmpInstruction = new AsmInstruction(jmpOpcode, branchDest, null);
                asmChunk.addLineAfter(asmInstruction, jmpInstruction);
@@ -174,9 +180,9 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       }
    }
 
-   private File writeOutputFile(Path tmpDir, String fileName, String extension, String outputString) throws IOException {
+   private File writeOutputFile(Path outputFile, String outputString) throws IOException {
       // Write output file
-      File file = getTmpFile(tmpDir, fileName, extension);
+      File file = outputFile.toFile();
       FileOutputStream outputStream = new FileOutputStream(file);
       OutputStreamWriter writer = new OutputStreamWriter(outputStream);
       writer.write(outputString);
@@ -186,13 +192,8 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       return file;
    }
 
-   private static File getTmpFile(Path tmpDir, String fileName, String extension) {
-      Path kcPath = FileSystems.getDefault().getPath(fileName);
-      return new File(tmpDir.toFile(), kcPath.getFileName().toString() + extension);
-   }
-
    private static File getTmpFile(Path tmpDir, String fileName) {
-      return new File(tmpDir.toFile(), fileName );
+      return new File(tmpDir.toFile(), fileName);
    }
 
 }

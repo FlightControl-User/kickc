@@ -9,28 +9,28 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
 .segment Code
 main: {
     .label __1 = 4
-    .label __2 = 6
-    .label __3 = 6
+    .label __2 = 2
+    .label __3 = 2
     .label __6 = 8
-    .label __7 = 6
+    .label __7 = 2
     .label __8 = 4
-    .label i = 2
+    .label i = 6
     .label __9 = 8
-    .label __10 = 6
+    .label __10 = 2
     .label __11 = 4
     // fibs[0] = 0
-    lda #0
-    sta fibs+1
-    sta fibs
-    // fibs[1] = 1
-    sta fibs+1*SIZEOF_WORD+1
-    lda #<1
-    sta fibs+1*SIZEOF_WORD
     lda #<0
+    sta fibs
+    sta fibs+1
+    // fibs[1] = 1
+    lda #<1
+    sta fibs+1*SIZEOF_UNSIGNED_INT
+    lda #>1
+    sta fibs+1*SIZEOF_UNSIGNED_INT+1
     sta.z i
     sta.z i+1
   __b1:
@@ -69,15 +69,15 @@ main: {
     sta.z __6+1
     asl.z __7
     rol.z __7+1
-    clc
     lda.z __9
+    clc
     adc #<fibs
     sta.z __9
     lda.z __9+1
     adc #>fibs
     sta.z __9+1
-    clc
     lda.z __10
+    clc
     adc #<fibs
     sta.z __10
     lda.z __10+1
@@ -97,8 +97,8 @@ main: {
     // fibs[i+2] = fibs[i]+fibs[i+1]
     asl.z __8
     rol.z __8+1
-    clc
     lda.z __11
+    clc
     adc #<fibs
     sta.z __11
     lda.z __11+1

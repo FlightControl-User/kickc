@@ -1,5 +1,8 @@
-// C standard library string.h
-// Functions to manipulate C strings and arrays.
+/// @file
+/// C standard library string.h
+///
+/// Functions to manipulate C strings and arrays.
+/// NULL pointer
   // Commodore 64 PRG executable file
 .file [name="sieve-min.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -15,15 +18,15 @@
   /* Sqrt of COUNT */
   .label sieve = $1000
   .label print_screen = $400
-  .label print_char_cursor = $a
+  .label print_char_cursor = 2
 .segment Code
 main: {
-    .label i = $a
-    .label sieve_i = 2
+    .label i = 2
+    .label sieve_i = $c
     .label j = 6
     .label s = 8
-    .label i_1 = 4
-    .label __16 = $c
+    .label i_1 = $a
+    .label __16 = 4
     // memset(sieve, 0, COUNT)
   // Fill sieve with zeros
     jsr memset
@@ -67,8 +70,8 @@ main: {
     jmp __b11
   __b8:
     // if (!sieve[i])
-    clc
     lda.z i_1
+    clc
     adc #<sieve
     sta.z __16
     lda.z i_1+1
@@ -96,16 +99,17 @@ main: {
     lda (sieve_i),y
     cmp #0
     bne __b3
-    // j = i*2
+    // unsigned int j = i*2
+    /* Prime number - mark all multiples */
     lda.z i
     asl
     sta.z j
     lda.z i+1
     rol
     sta.z j+1
-    // s = &sieve[j]
-    clc
+    // unsigned char* s = &sieve[j]
     lda.z j
+    clc
     adc #<sieve
     sta.z s
     lda.z j+1
@@ -139,16 +143,16 @@ main: {
     ldy #0
     sta (s),y
     // s += i
-    lda.z s
     clc
+    lda.z s
     adc.z i
     sta.z s
     lda.z s+1
     adc.z i+1
     sta.z s+1
     // j += i
-    lda.z j
     clc
+    lda.z j
     adc.z i
     sta.z j
     lda.z j+1
@@ -157,11 +161,12 @@ main: {
     jmp __b4
 }
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+// void * memset(void *str, char c, unsigned int num)
 memset: {
     .const c = 0
     .label str = sieve
     .label end = str+COUNT
-    .label dst = $c
+    .label dst = 4
     lda #<str
     sta.z dst
     lda #>str
@@ -189,20 +194,20 @@ memset: {
     jmp __b1
 }
 // Print a unsigned int as HEX
-// print_uint(word zp(4) w)
+// void print_uint(__zp($a) unsigned int w)
 print_uint: {
-    .label w = 4
-    // print_uchar(>w)
+    .label w = $a
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0
@@ -216,7 +221,7 @@ print_char: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa

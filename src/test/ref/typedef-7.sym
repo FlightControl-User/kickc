@@ -1,5 +1,5 @@
-const nomodify byte* SCREEN = (byte*) 1024
-const nomodify to_nomodify byte* cp = (byte*) 40963
+__constant char * const SCREEN = (char *) 1024
+__constant const char * const cp = (const char *) 40963
 void main()
-const nomodify to_volatile byte* vp = (byte*) 40964
+__constant volatile char * const vp = (volatile char *) 40964
 

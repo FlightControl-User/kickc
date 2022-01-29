@@ -10,7 +10,7 @@
   .label ptr = 2
 .segment Code
 __start: {
-    // ptr = 0x1000
+    // char* ptr = (char*)0x1000
     lda #<$1000
     sta.z ptr
     lda #>$1000
@@ -19,7 +19,7 @@ __start: {
     rts
 }
 main: {
-    // SCREEN[0] = <w
+    // SCREEN[0] = BYTE0(w)
     lda #<ptr+$32
     sta SCREEN
     // }

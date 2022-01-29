@@ -1,6 +1,9 @@
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="scroll.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -12,13 +15,13 @@
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
   .const OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   .label SCREEN = $400
 .segment Code
 main: {
     .label line = SCREEN+$28
-    .label nxt = 2
+    .label nxt = 4
     // fillscreen(SCREEN, $20)
     jsr fillscreen
     lda #<TEXT
@@ -49,7 +52,7 @@ main: {
     // for(char i=0;i!=39;i++)
     cpx #$27
     bne __b6
-    // c = *nxt
+    // char c = *nxt
     // Render next char
     ldy #0
     lda (nxt),y
@@ -86,9 +89,10 @@ main: {
     inx
     jmp __b5
 }
+// void fillscreen(char *screen, char fill)
 fillscreen: {
     .const fill = $20
-    .label cursor = 4
+    .label cursor = 2
     lda #<SCREEN
     sta.z cursor
     lda #>SCREEN

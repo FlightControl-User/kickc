@@ -23,14 +23,14 @@ public class VariableBuilder {
    /** The scope of the variable. */
    private Scope scope;
 
+   /** The variable is an intermediate variable. */
+   private boolean isIntermediate;
+
    /** The variable is a function parameter declaration. */
    private boolean isParameter;
 
    /** The type of the variable. */
    private SymbolType type;
-
-   /** Non-null if the variable is an array. */
-   private ArraySpec arraySpec;
 
    /** The directives of the variable declaration. */
    private List<Directive> directives;
@@ -41,15 +41,29 @@ public class VariableBuilder {
    /** Configuration of how to setup optimization/memory area for variables. */
    private VariableBuilderConfig config;
 
-   public VariableBuilder(String varName, Scope scope, boolean isParameter, SymbolType type, ArraySpec arraySpec, List<Directive> directives, String dataSegment, VariableBuilderConfig config) {
+   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, VariableBuilderConfig config) {
       this.varName = varName;
       this.scope = scope;
+      this.isIntermediate = isIntermediate;
       this.isParameter = isParameter;
       this.type = type;
-      this.arraySpec = arraySpec;
       this.directives = directives;
       this.dataSegment = dataSegment;
       this.config = config;
+   }
+
+   /**
+    * Create a variable builder for an intermediate variable
+    *
+    *
+    * @param scope The scope to create the intermediate variable in
+    * @param type The variable type
+    * @param program The global program
+    * @return The new intermediate variable
+    */
+   public static Variable createIntermediate(Scope scope, SymbolType type, Program program) {
+      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), program.getTargetPlatform().getVariableBuilderConfig());
+      return builder.build();
    }
 
    /**
@@ -58,13 +72,10 @@ public class VariableBuilder {
     * @return The variable
     */
    public Variable build() {
-      Variable variable = new Variable(varName, getKind(), type, scope, getMemoryArea(), dataSegment, arraySpec, null);
-      variable.setNoModify(this.isNoModify());
-      variable.setVolatile(this.isVolatile());
+
+      Variable variable = new Variable(this.varName, getKind(), this.type, scope, getMemoryArea(), this.dataSegment, null);
       variable.setExport(this.isExport());
       variable.setPermanent(this.isPermanent());
-      variable.setToNoModify(this.isToNoModify());
-      variable.setToVolatile(this.isToVolatile());
       variable.setOptimize(this.isOptimize());
       variable.setRegister(this.getRegister());
       if(variable.getRegister() instanceof Registers.RegisterMainMem) {
@@ -74,9 +85,10 @@ public class VariableBuilder {
       variable.setMemoryAlignment(this.getAlignment());
       variable.setMemoryAddress(this.getAddress());
       variable.setDeclarationOnly(this.isDeclarationOnly());
+      variable.setStructUnwind(this.getStructUnwind());
 
       // Check if the symbol has already been declared
-      Symbol declaredSymbol = scope.getLocalSymbol(varName);
+      Symbol declaredSymbol = this.scope.getLocalSymbol(this.varName);
       if(declaredSymbol != null && !declaredSymbol.getFullName().equals(variable.getFullName()))
          // We found another symbol!
          declaredSymbol = null;
@@ -92,16 +104,36 @@ public class VariableBuilder {
 
          // Update the variable with the definition
          if(!variable.isDeclarationOnly()) {
-            scope.remove(declaredSymbol);
-            scope.add(variable);
+            this.scope.remove(declaredSymbol);
+            this.scope.add(variable);
          }
       } else {
          // Not already declared - add it
-         scope.add(variable);
+         this.scope.add(variable);
       }
 
       return variable;
    }
+
+   private boolean getStructUnwind() {
+      return isStructUnwind(this.type, getKind(), config);
+   }
+
+   public static boolean isStructUnwind(SymbolType type, Variable.Kind kind, VariableBuilderConfig config) {
+      if(config.isStructModelClassic())
+         return false;
+      if(type instanceof SymbolTypeStruct) {
+         final SymbolTypeStruct typeStruct = (SymbolTypeStruct) type;
+         if(typeStruct.isUnion())
+            return false;
+         if(Variable.Kind.LOAD_STORE.equals(kind))
+            return false;
+         // Unwind non-union, SSA and intermediate struct variables
+         return true;
+      }
+      return false;
+   }
+
 
    /**
     * Is the type is a simple integer type.
@@ -110,6 +142,15 @@ public class VariableBuilder {
     */
    public boolean isTypeInteger() {
       return SymbolType.isInteger(type) || SymbolType.BOOLEAN.equals(type);
+   }
+
+   /**
+    * Is the type is a struct type.
+    *
+    * @return True if the type is a struct type.
+    */
+   public boolean isTypeStruct() {
+      return type instanceof SymbolTypeStruct;
    }
 
    /**
@@ -122,12 +163,12 @@ public class VariableBuilder {
    }
 
    /**
-    * Is the type is a struct type.
+    * Is the type is a var (currently unknown).
     *
-    * @return True if the type is a struct type.
+    * @return True if the type is currently unknown
     */
-   public boolean isTypeStruct() {
-      return type instanceof SymbolTypeStruct;
+   public boolean isTypeVar() {
+      return SymbolType.VAR.equals(type) || SymbolType.VOID.equals(type);
    }
 
    /**
@@ -164,6 +205,19 @@ public class VariableBuilder {
    }
 
    /**
+    * Is the variable a (local) intermediate variable in a function
+    *
+    * @return true if the variable is an intermediate variable in a function scope
+    */
+   public boolean isScopeIntermediate() {
+      if(isIntermediate) {
+         if(isScopeGlobal()) throw new RuntimeException("Globa intermediate not supported");
+         return true;
+      } else
+         return false;
+   }
+
+   /**
     * Is the variable a member of a struct definition
     *
     * @return true if the variable is a struct definition member
@@ -173,12 +227,21 @@ public class VariableBuilder {
    }
 
    /**
-    * Is the  variable an array declaration
+    * Is the variable an intermediate variable
+    *
+    * @return true if the variable is intermediate
+    */
+   public boolean isIntermediate() {
+      return isIntermediate;
+   }
+
+   /**
+    * Is the variable an array declaration
     *
     * @return true if the variable is an array declaration
     */
    public boolean isArray() {
-      return arraySpec != null;
+      return isTypePointer() && ((SymbolTypePointer) type).getArraySpec() != null;
    }
 
    /**
@@ -187,13 +250,13 @@ public class VariableBuilder {
     * @return true if the variable is a compile-time constant
     */
    public boolean isConstant() {
-      if(isScopeGlobal() && hasDirective(Directive.Const.class) && !hasDirective(Directive.Volatile.class))
+      if(isScopeGlobal() && isNoModify() && !isVolatile())
          // Global const
          return true;
-      else if(isScopeLocal() && hasDirective(Directive.Const.class) && hasDirective(Directive.Static.class) && !hasDirective(Directive.Volatile.class))
+      else if(isScopeLocal() && isNoModify() && hasDirective(Directive.Static.class) && !isVolatile())
          // Global static const
          return true;
-      else if(isScopeLocal() && hasDirective(Directive.Const.class) && !hasDirective(Directive.Volatile.class))
+      else if(isScopeLocal() && isNoModify() && !isVolatile())
          // Local const
          // TODO: Only allow local const variables with an init-value that is instanceof ConstantValue
          return true;
@@ -216,27 +279,17 @@ public class VariableBuilder {
 
    /** Declared as volatile (volatile keyword) */
    public boolean isVolatile() {
-      return hasDirective(Directive.Volatile.class);
+      return type.isVolatile();
    }
 
    /** Declared as no-modify (const keyword) */
    public boolean isNoModify() {
-      return hasDirective(Directive.Const.class);
+      return type.isNomodify();
    }
 
    /** Declared as optimize (register keyword) */
    public boolean isOptimize() {
       return hasDirective(Directive.Register.class) || hasDirective(Directive.NamedRegister.class);
-   }
-
-   /** Declared as pointer to volatile (volatile* keyword) */
-   public boolean isToVolatile() {
-      return hasDirective(Directive.ToVolatile.class);
-   }
-
-   /** Declared as pointer to no-modify (const* keyword) */
-   public boolean isToNoModify() {
-      return hasDirective(Directive.ToConst.class);
    }
 
    /**
@@ -280,9 +333,13 @@ public class VariableBuilder {
       else if(isVolatile())
          // volatile variables must be load/store
          return false;
+      else if(isTypeStruct() && config.isStructModelClassic())
+         return false;
+      else if(isTypeStruct() && ((SymbolTypeStruct)type).isUnion())
+         return false;
       else {
-         VariableBuilderConfig.Scope scope = VariableBuilderConfig.getScope(isScopeGlobal(), isScopeLocal(), isScopeParameter(), isScopeMember());
-         VariableBuilderConfig.Type type = VariableBuilderConfig.getType(isTypeInteger(), isArray(), isTypePointer(), isTypeStruct());
+         VariableBuilderConfig.Scope scope = VariableBuilderConfig.getScope(isScopeGlobal(), isScopeLocal(), isScopeIntermediate(), isScopeParameter(), isScopeMember());
+         VariableBuilderConfig.Type type = VariableBuilderConfig.getType(isTypeInteger(), isArray(), isTypePointer(), isTypeStruct(), isTypeVar());
          VariableBuilderConfig.Setting setting = config.getSetting(scope, type);
          if(setting != null && VariableBuilderConfig.Optimization.MA.equals(setting.optimization))
             return false;
@@ -297,7 +354,9 @@ public class VariableBuilder {
     * @return The variable kind
     */
    public Variable.Kind getKind() {
-      if(isConstant())
+      if(isIntermediate()) {
+         return Variable.Kind.INTERMEDIATE;
+      } else if(isConstant())
          return Variable.Kind.CONSTANT;
       else if(isSingleStaticAssignment())
          return Variable.Kind.PHI_MASTER;
@@ -327,8 +386,8 @@ public class VariableBuilder {
       else if(!isConstant() && isOptimize())
          return Variable.MemoryArea.ZEROPAGE_MEMORY;
       else {
-         VariableBuilderConfig.Scope scope = VariableBuilderConfig.getScope(isScopeGlobal(), isScopeLocal(), isScopeParameter(), isScopeMember());
-         VariableBuilderConfig.Type type = VariableBuilderConfig.getType(isTypeInteger(), isArray(), isTypePointer(), isTypeStruct());
+         VariableBuilderConfig.Scope scope = VariableBuilderConfig.getScope(isScopeGlobal(), isScopeLocal(), isScopeIntermediate(), isScopeParameter(), isScopeMember());
+         VariableBuilderConfig.Type type = VariableBuilderConfig.getType(isTypeInteger(), isArray(), isTypePointer(), isTypeStruct(), isTypeVar());
          VariableBuilderConfig.Setting setting = config.getSetting(scope, type);
          if(setting != null && VariableBuilderConfig.MemoryArea.MEM.equals(setting.memoryArea))
             return Variable.MemoryArea.MAIN_MEMORY;
@@ -388,7 +447,7 @@ public class VariableBuilder {
             return new Registers.RegisterZpMem(addressDirective.addressLiteral.intValue(), -1, true);
          } else {
             // TODO: Fix VariableRef for the hard-coded register
-            return new Registers.RegisterMainMem(null, -1, addressDirective.addressLiteral);
+            return new Registers.RegisterMainMem(null, -1, addressDirective.addressLiteral, true);
          }
       }
 

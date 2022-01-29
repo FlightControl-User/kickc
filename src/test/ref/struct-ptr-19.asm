@@ -15,7 +15,7 @@
 main: {
     .label ptr = point
     .label point = 3
-    // point = { 1, 2 }
+    // struct Point point = { 1, 2 }
     ldy #SIZEOF_STRUCT_POINT
   !:
     lda __0-1,y
@@ -24,18 +24,18 @@ main: {
     bne !-
     // print(point)
     ldy.z point
-    ldx point+OFFSET_STRUCT_POINT_Y
+    ldx.z point+OFFSET_STRUCT_POINT_Y
     lda #0
     sta.z idx
     jsr print
     // print(*ptr)
     ldy.z ptr
-    ldx ptr+OFFSET_STRUCT_POINT_Y
+    ldx.z ptr+OFFSET_STRUCT_POINT_Y
     jsr print
     // }
     rts
 }
-// print(byte register(Y) p_x, byte register(X) p_y)
+// void print(__register(Y) char p_x, __register(X) char p_y)
 print: {
     // SCREEN[idx++] = p.x
     tya

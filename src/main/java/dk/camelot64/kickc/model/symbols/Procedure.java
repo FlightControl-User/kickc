@@ -2,18 +2,23 @@ package dk.camelot64.kickc.model.symbols;
 
 import dk.camelot64.kickc.model.Comment;
 import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeProcedure;
 import dk.camelot64.kickc.model.values.ProcedureRef;
+import dk.camelot64.kickc.passes.Pass1ByteXIntrinsicRewrite;
 import dk.camelot64.kickc.passes.Pass1PrintfIntrinsicRewrite;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
 /** Symbol describing a procedure/function */
 public class Procedure extends Scope {
 
    /** The return type. {@link SymbolType#VOID} if the procedure does not return a value. */
-   private final SymbolType returnType;
+   private final SymbolTypeProcedure procedureType;
    /** The names of the parameters of the procedure. */
    private List<String> parameterNames;
    /** True if the parameter list ends with a variable length parameter list "..." */
@@ -34,9 +39,16 @@ public class Procedure extends Scope {
    private final List<ProcedureRef> constructorRefs;
    /** Is this procedure declared as a constructor procedure. */
    private boolean isConstructor;
+   /** The source of the procedure definition. */
+   private StatementSource definitionSource;
 
    /** The names of all legal intrinsic procedures. */
-   final public static List<String> INTRINSIC_PROCEDURES = Collections.singletonList(Pass1PrintfIntrinsicRewrite.INTRINSIC_PRINTF_NAME);
+   final public static List<String> INTRINSIC_PROCEDURES = Arrays.asList(
+         Pass1PrintfIntrinsicRewrite.INTRINSIC_PRINTF_NAME,
+         Pass1PrintfIntrinsicRewrite.INTRINSIC_SNPRINTF_NAME,
+         Pass1PrintfIntrinsicRewrite.INTRINSIC_SPRINTF_NAME,
+         Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4
+   );
 
    /** The method for passing parameters and return value to the procedure. */
    public enum CallingConvention {
@@ -44,8 +56,10 @@ public class Procedure extends Scope {
       PHI_CALL("__phicall"),
       /** Parameters and return value over the stack. */
       STACK_CALL("__stackcall"),
-      /** Parameters and return value handled through variables. */
-      VAR_CALL("__varcall");
+      /** Parameters and return value handled through shared variables. */
+      VAR_CALL("__varcall"),
+      /** Intrinsic calling. Will be converted to intrinsic ASM late in the compile. */
+      INTRINSIC_CALL("__intrinsiccall");
 
       private final String name;
 
@@ -71,9 +85,9 @@ public class Procedure extends Scope {
    /** The calling convention used for this procedure. */
    private CallingConvention callingConvention;
 
-   public Procedure(String name, SymbolType returnType, Scope parentScope, String codeSegment, String dataSegment, CallingConvention callingConvention) {
+   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String codeSegment, String dataSegment, CallingConvention callingConvention) {
       super(name, parentScope, dataSegment);
-      this.returnType = returnType;
+      this.procedureType = procedureType;
       this.declaredInline = false;
       this.interruptType = null;
       this.comments = new ArrayList<>();
@@ -81,6 +95,14 @@ public class Procedure extends Scope {
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
+   }
+
+   public StatementSource getDefinitionSource() {
+      return definitionSource;
+   }
+
+   public void setDefinitionSource(StatementSource definitionSource) {
+      this.definitionSource = definitionSource;
    }
 
    public CallingConvention getCallingConvention() {
@@ -120,7 +142,7 @@ public class Procedure extends Scope {
    }
 
    public SymbolType getReturnType() {
-      return returnType;
+      return procedureType.getReturnType();
    }
 
    public List<Variable> getParameters() {
@@ -155,17 +177,17 @@ public class Procedure extends Scope {
       return super.getFullName();
    }
 
-   public String toString(Program program, boolean onlyVars) {
+   public String toStringVars(Program program, boolean onlyVars) {
       StringBuilder res = new StringBuilder();
       res.append(toString(program));
       res.append("\n");
-      res.append(super.toString(program, onlyVars));
+      res.append(super.toStringVars(program, onlyVars));
       return res.toString();
    }
 
    @Override
-   public SymbolType getType() {
-      return new SymbolTypeProcedure(returnType);
+   public SymbolTypeProcedure getType() {
+      return procedureType;
    }
 
    public boolean isDeclaredInline() {
@@ -204,6 +226,7 @@ public class Procedure extends Scope {
 
    /**
     * Get references to all constructors needed for this procedure
+    *
     * @return The references
     */
    public List<ProcedureRef> getConstructorRefs() {
@@ -220,11 +243,14 @@ public class Procedure extends Scope {
 
    @Override
    public String toString() {
-      return toString(null);
+      return toString(null, false);
    }
 
-   @Override
    public String toString(Program program) {
+      return toString(program, false);
+   }
+
+   public String toString(Program program, boolean onlyTypes) {
       StringBuilder res = new StringBuilder();
       if(declaredInline) {
          res.append("inline ");
@@ -238,19 +264,23 @@ public class Procedure extends Scope {
       if(interruptType != null) {
          res.append("__interrupt(").append(interruptType).append(") ");
       }
-      res.append(returnType.getTypeName()).append(" ").append(getFullName()).append("(");
-      boolean first = true;
-      if(parameterNames != null) {
-         for(Variable parameter : getParameters()) {
-            if(!first) res.append(" , ");
-            first = false;
-            res.append(parameter.typeString()+" "+parameter.toString(program));
+      if(onlyTypes) {
+         res.append(getType().toCDecl());
+      } else {
+         res.append(getReturnType().toCDecl()).append(" ").append(getFullName()).append("(");
+         boolean first = true;
+         if(parameterNames != null) {
+            for(Variable parameter : getParameters()) {
+               if(!first) res.append(" , ");
+               first = false;
+               res.append(parameter.toCDecl());
+            }
          }
+         if(isVariableLengthParameterList()) {
+            res.append(", ...");
+         }
+         res.append(")");
       }
-      if(isVariableLengthParameterList()) {
-         res.append(", ...");
-      }
-      res.append(")");
       return res.toString();
    }
 
@@ -264,18 +294,22 @@ public class Procedure extends Scope {
       if(o == null || getClass() != o.getClass()) return false;
       if(!super.equals(o)) return false;
       Procedure procedure = (Procedure) o;
-      return declaredInline == procedure.declaredInline &&
-            Objects.equals(returnType, procedure.returnType) &&
+      return variableLengthParameterList == procedure.variableLengthParameterList &&
+            declaredInline == procedure.declaredInline &&
+            declaredIntrinsic == procedure.declaredIntrinsic &&
+            isConstructor == procedure.isConstructor &&
+            Objects.equals(procedureType, procedure.procedureType) &&
             Objects.equals(parameterNames, procedure.parameterNames) &&
             Objects.equals(interruptType, procedure.interruptType) &&
             Objects.equals(comments, procedure.comments) &&
             Objects.equals(reservedZps, procedure.reservedZps) &&
             Objects.equals(codeSegment, procedure.codeSegment) &&
+            Objects.equals(constructorRefs, procedure.constructorRefs) &&
             callingConvention == procedure.callingConvention;
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(super.hashCode(), returnType, parameterNames, declaredInline, interruptType, comments, reservedZps, codeSegment, callingConvention);
+      return Objects.hash(super.hashCode(), procedureType, parameterNames, variableLengthParameterList, declaredInline, declaredIntrinsic, interruptType, comments, reservedZps, codeSegment, constructorRefs, isConstructor, callingConvention);
    }
 }

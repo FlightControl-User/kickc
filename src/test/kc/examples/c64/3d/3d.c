@@ -3,7 +3,7 @@
 // - C= Hacking Magazine Issue 8. http://www.ffd2.com/fridge/chacking/c=hacking8.txt
 // - Codebase64 Article http://codebase64.org/doku.php?id=base:3d_rotation  
 #include <c64.h>
-#include <print.h>
+#include <c64-print.h>
 
 // The rotated point - updated by calling rotate_matrix()
 signed char xr;
@@ -19,7 +19,7 @@ signed char yp;
 unsigned int psp1;
 unsigned int psp2;
 
-char* SCREEN = $400;
+char* SCREEN = (char*)$400;
 
 void main() {
 	asm { sei }
@@ -102,7 +102,7 @@ void debug_print_init() {
 
     char* at_line = SCREEN+16*40;
  	char c = 4;
- 	char* COLS = $d800;
+ 	char* COLS = (char*)$d800;
  	char* at_cols = COLS+16*40;
     for( char i: 0..7) {
     	print_schar_at(xs[i], at_line+40*0+c);
@@ -156,7 +156,7 @@ void debug_print() {
 
 // Initialize sprites
 void sprites_init() {
-	char* SCREEN = $400;
+	char* SCREEN = (char*)$400;
     VICII->SPRITES_ENABLE = %11111111;
     char* sprites_ptr = SCREEN+$3f8;
     for(char i: 0..7) {
@@ -242,7 +242,7 @@ void calculate_matrix_16(signed char sx, signed char sy, signed char sz) {
 // Returns the rounded high char of the passed signed int.
 // Examines the lower char to determine whether to round up or down
 signed char round_hi(signed int val) {
-	return (signed char)>(val+$80);
+	return (signed char)BYTE1(val+$80);
 }
 
 

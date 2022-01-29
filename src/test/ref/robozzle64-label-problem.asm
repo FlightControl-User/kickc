@@ -1,4 +1,5 @@
-// Simple binary multiplication implementation
+/// @file
+/// Simple binary multiplication implementation
   // Commodore 64 PRG executable file
 .file [name="robozzle64-label-problem.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,13 +8,13 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
 .segment Code
 main: {
-    .label z1 = 5
-    .label screen = 3
-    .label z2 = 5
-    .label y = 2
+    .label z1 = 2
+    .label screen = 7
+    .label z2 = 2
+    .label y = 6
     lda #<$400
     sta.z screen
     lda #>$400
@@ -21,11 +22,10 @@ main: {
     lda #0
     sta.z y
   __b1:
-    // mul8u(y,40)
+    // word z1 = mul8u(y,40)
     ldx.z y
     jsr mul8u
-    // mul8u(y,40)
-    // z1 = mul8u(y,40)
+    // word z1 = mul8u(y,40)
     // *screen++ = z1
     ldy #0
     lda.z z1
@@ -33,20 +33,19 @@ main: {
     iny
     lda.z z1+1
     sta (screen),y
-    // mul8u(y,40)
+    // word z2 = mul8u(y,40)
     ldx.z y
     jsr mul8u
-    // mul8u(y,40)
-    // z2 = mul8u(y,40)
+    // word z2 = mul8u(y,40)
     // *screen++ = z2
-    ldy #SIZEOF_WORD
+    ldy #SIZEOF_UNSIGNED_INT
     lda.z z2
     sta (screen),y
     iny
     lda.z z2+1
     sta (screen),y
     // *screen++ = z2;
-    lda #SIZEOF_WORD+SIZEOF_WORD
+    lda #SIZEOF_UNSIGNED_INT+SIZEOF_UNSIGNED_INT
     clc
     adc.z screen
     sta.z screen
@@ -62,11 +61,11 @@ main: {
     rts
 }
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
-// mul8u(byte register(X) a)
+// __zp(2) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
-    .label mb = 7
-    .label res = 5
-    .label return = 5
+    .label mb = 4
+    .label res = 2
+    .label return = 2
     lda #<$28
     sta.z mb
     lda #>$28
@@ -88,8 +87,8 @@ mul8u: {
     cmp #0
     beq __b3
     // res = res + mb
-    lda.z res
     clc
+    lda.z res
     adc.z mb
     sta.z res
     lda.z res+1

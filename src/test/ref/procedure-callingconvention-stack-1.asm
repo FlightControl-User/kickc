@@ -10,13 +10,12 @@
   .const STACK_BASE = $103
   .label SCREEN = $400
 .segment Code
-// plus(byte zp(2) a, byte register(A) b)
+// __register(A) char plus(__zp(2) char a, __register(A) char b)
 plus: {
     .const OFFSET_STACK_A = 1
     .const OFFSET_STACK_B = 0
-    .const OFFSET_STACK_RETURN = 1
+    .const OFFSET_STACK_RETURN_1 = 1
     .label a = 2
-    // }
     tsx
     lda STACK_BASE+OFFSET_STACK_A,x
     sta.z a
@@ -27,7 +26,7 @@ plus: {
     adc.z a
     // }
     tsx
-    sta STACK_BASE+OFFSET_STACK_RETURN,x
+    sta STACK_BASE+OFFSET_STACK_RETURN_1,x
     rts
 }
 main: {

@@ -13,16 +13,16 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // DMA command fill
+  /// DMA command fill
   .const DMA_COMMAND_FILL = 3
-  // $00 = End of options
+  /// $00 = End of options
   .const DMA_OPTION_END = 0
-  // $0B = Use F018B list format
+  /// $0B = Use F018B list format
   .const DMA_OPTION_FORMAT_F018B = $a
-  // $81 $xx = Set MB of destination address
+  /// $81 $xx = Set MB of destination address
   .const DMA_OPTION_DEST_MB = $81
   .const WHITE = 1
-  .const SIZEOF_WORD = 2
+  .const SIZEOF_UNSIGNED_INT = 2
   .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
   .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
   .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
@@ -32,15 +32,15 @@
   .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
   .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
   .const OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
+  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .const OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
   .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
   .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_HI = $5d
   .const OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_LO = $48
   .const OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_HI = $49
   .const OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_LO = $4a
   .const OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_HI = $4b
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
   .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
   .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
   .const OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO = $4c
@@ -55,11 +55,11 @@
   .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
   .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
   .const OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
-  // The VIC IV
+  /// The VIC IV
   .label VICIV = $d000
-  // DMAgic F018 Controller
+  /// DMAgic F018 Controller
   .label DMA = $d700
   // The screen address (45*25*2=0x08ca bytes)
   .label SCREEN = $5000
@@ -67,9 +67,9 @@
   .label CHARSET = $6000
 .segment Code
 main: {
-    .label c = 8
+    .label c = 2
     // Fill extended screen to achieve column-wise linear addressing
-    .label erow = 2
+    .label erow = 8
     //  Copy the LOGO to the CHARSET
     .label logo_dest = 6
     .label logo_src = 4
@@ -78,22 +78,6 @@ main: {
     // memoryRemap(0,0,0)
     // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
     jsr memoryRemap
-    // VICIV->SIDBDRWD_LO = 0
-    // Set sideborder width=0, disable raster delay and hot registers
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
-    // VICIV->SIDBDRWD_HI = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_HI
-    // VICIV->TBDRPOS_LO = 0
-    // Disable top/bottom borders
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_LO
-    // VICIV->TBDRPOS_HI = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_HI
-    // VICIV->BBDRPOS_LO = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_LO
-    // VICIV->BBDRPOS_HI = 2
-    lda #2
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_HI
     // VICIV->CONTROLB |= 0x40
     // Enable 48MHz fast mode
     lda #$40
@@ -105,11 +89,27 @@ main: {
     sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CONTROLC
     // VICIV->KEY = 0x47
     // Enable the VIC 4
-    lda #$47
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_KEY
+    ldz #$47
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_KEY
     // VICIV->KEY = 0x53
-    lda #$53
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_KEY
+    ldz #$53
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_KEY
+    // VICIV->SIDBDRWD_LO = 0
+    // Set sideborder width=0, disable raster delay and hot registers
+    ldz #0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO
+    // VICIV->SIDBDRWD_HI = 0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_HI
+    // VICIV->TBDRPOS_LO = 0
+    // Disable top/bottom borders
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_LO
+    // VICIV->TBDRPOS_HI = 0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_TBDRPOS_HI
+    // VICIV->BBDRPOS_LO = 0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_LO
+    // VICIV->BBDRPOS_HI = 2
+    ldz #2
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_BBDRPOS_HI
     // VICIV->CONTROLC |= 1
     // Enable Super Extended Attribute Mode
     lda #1
@@ -121,56 +121,55 @@ main: {
     and VICIV+OFFSET_STRUCT_MEGA65_VICIV_CONTROLB
     sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CONTROLB
     // VICIV->CHARSTEP_LO = 90
-    lda #$5a
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO
+    ldz #$5a
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO
     // VICIV->CHARSTEP_HI = 0
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI
+    ldz #0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI
     // VICIV->TEXTXPOS_LO = 40
     // Start text in the left border
-    lda #$28
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
+    ldz #$28
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_LO
     // VICIV->TEXTXPOS_HI = 0
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_HI
+    ldz #0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_TEXTXPOS_HI
     // VICIV->CHRCOUNT = 45
     // Set number of characters to display per row
-    lda #$2d
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT
-    // VICIV->SCRNPTR_LOLO = <SCREEN
+    ldz #$2d
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT
+    // VICIV->SCRNPTR_LOLO = BYTE0(SCREEN)
     // Set exact screen address
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO
-    // VICIV->SCRNPTR_LOHI = >SCREEN
-    lda #>SCREEN
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI
+    ldz #0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO
+    // VICIV->SCRNPTR_LOHI = BYTE1(SCREEN)
+    ldz #>SCREEN
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI
     // VICIV->SCRNPTR_HILO = 0
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO
+    ldz #0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO
     // VICIV->SCRNPTR_HIHI = 0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HIHI
-    // VICIV->CHARPTR_LOLO = <CHARSET
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HIHI
+    // VICIV->CHARPTR_LOLO = BYTE0(CHARSET)
     // Set exact charset address
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO
-    // VICIV->CHARPTR_LOHI = >CHARSET
-    lda #>CHARSET
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO
+    // VICIV->CHARPTR_LOHI = BYTE1(CHARSET)
+    ldz #>CHARSET
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI
     // VICIV->CHARPTR_HILO = 0
-    lda #0
-    sta VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO
+    ldz #0
+    stz VICIV+OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO
     // memset_dma(SCREEN, 0, 45*25*2)
   // Fill the screen with 0
     lda #<SCREEN
     sta.z memset_dma.dest
     lda #>SCREEN
     sta.z memset_dma.dest+1
-    ldz #0
     lda #<$2d*$19*2
     sta.z memset_dma.num
     lda #>$2d*$19*2
     sta.z memset_dma.num+1
     jsr memset_dma
-    // memset_dma256(0xff,0x08,0x0000, WHITE, 45*25*2)
+    // memset_dma256(0xff,0x08,(void*)0x0000, WHITE, 45*25*2)
     // Fill the colours with WHITE - directly into $ff80000
     jsr memset_dma256
     // memset_dma(CHARSET, 0x55, 45*32*8)
@@ -219,8 +218,8 @@ main: {
     cpy #$19*8
     bcc __b8
     // logo_dest += 32*8
-    clc
     lda.z logo_dest
+    clc
     adc #<$20*8
     sta.z logo_dest
     lda.z logo_dest+1
@@ -245,18 +244,18 @@ main: {
     iny
     jmp __b7
   __b2:
-    // c = r
+    // unsigned int c = r
     txa
     sta.z c
     lda #0
     sta.z c+1
-    ldz #0
+    taz
   __b3:
     // for(char i=0; i<45; i++)
     cpz #$2d
     bcc __b4
     // erow += 45
-    lda #$2d*SIZEOF_WORD
+    lda #$2d*SIZEOF_UNSIGNED_INT
     clc
     adc.z erow
     sta.z erow
@@ -312,29 +311,29 @@ main: {
 // - If block 5 ($a000-$bfff) is remapped it will point to upperPageOffset*$100 + $a000.
 // - If block 6 ($c000-$dfff) is remapped it will point to upperPageOffset*$100 + $c000.
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
+// void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = $e
-    .label xVal = $f
-    .label yVal = $10
-    .label zVal = $11
-    // aVal = <lowerPageOffset
+    .label aVal = $f
+    .label xVal = $e
+    .label yVal = $d
+    .label zVal = $a
+    // char aVal = BYTE0(lowerPageOffset)
     // lower blocks offset page low
-    lda #0
-    sta.z aVal
-    // xVal = (remapBlocks << 4)   | (>lowerPageOffset & 0xf)
+    ldz #0
+    stz.z aVal
+    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // lower blocks to map + lower blocks offset high nibble
-    sta.z xVal
-    // yVal = <upperPageOffset
+    stz.z xVal
+    // char yVal = BYTE0(upperPageOffset)
     // upper blocks offset page
-    sta.z yVal
-    // zVal = (remapBlocks & 0xf0) | (>upperPageOffset & 0xf)
+    stz.z yVal
+    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
     // upper blocks to map + upper blocks offset page high nibble
-    sta.z zVal
+    stz.z zVal
     // asm
     lda aVal
     ldx xVal
     ldy yVal
-    ldz zVal
     map
     eom
     // }
@@ -345,11 +344,11 @@ memoryRemap: {
 // - dest The destination address (within the MB and bank)
 // - fill The char to fill with
 // - num The number of bytes to copy
-// memset_dma(void* zp($c) dest, byte register(Z) fill, word zp($a) num)
+// void memset_dma(__zp($10) void *dest, __register(Z) char fill, __zp($b) unsigned int num)
 memset_dma: {
-    .label num = $a
-    .label dest = $c
-    // dmaMode = DMA->EN018B
+    .label num = $b
+    .label dest = $10
+    // char dmaMode = DMA->EN018B
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // memset_dma_command.count = num
@@ -370,21 +369,21 @@ memset_dma: {
     sta memset_dma_command+OFFSET_STRUCT_DMA_LIST_F018B_DEST+1
     // DMA->EN018B = 1
     // Set F018B mode
-    lda #1
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+    ldz #1
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // DMA->ADDRMB = 0
     // Set address of DMA list
-    lda #0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
+    ldz #0
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
     // DMA->ADDRBANK = 0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
-    // DMA-> ADDRMSB = >&memset_dma_command
-    lda #>memset_dma_command
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
-    // DMA-> ADDRLSBTRIG = <&memset_dma_command
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
+    // DMA-> ADDRMSB = BYTE1(&memset_dma_command)
+    ldz #>memset_dma_command
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
+    // DMA-> ADDRLSBTRIG = BYTE0(&memset_dma_command)
     // Trigger the DMA (without option lists)
-    lda #<memset_dma_command
-    sta DMA
+    ldz #<memset_dma_command
+    stz DMA
     // DMA->EN018B = dmaMode
     // Re-enable F018A mode
     stx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
@@ -397,27 +396,28 @@ memset_dma: {
 // - dest_bank The 64KB bank for the destination (0-15)
 // - dest The destination address (within the MB and bank)
 // - num The number of bytes to copy
+// void memset_dma256(char dest_mb, char dest_bank, void *dest, char fill, unsigned int num)
 memset_dma256: {
     .const dest_mb = $ff
     .const dest_bank = 8
     .const num = $2d*$19*2
     .label dest = 0
     .label f018b = memset_dma_command256+4
-    // dmaMode = DMA->EN018B
+    // char dmaMode = DMA->EN018B
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // memset_dma_command256[1] = dest_mb
     // Set up command
-    lda #dest_mb
-    sta memset_dma_command256+1
+    ldz #dest_mb
+    stz memset_dma_command256+1
     // f018b->count = num
     lda #<num
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT
     lda #>num
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT+1
     // f018b->dest_bank = dest_bank
-    lda #dest_bank
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
+    ldz #dest_bank
+    stz f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
     // f018b->dest = dest
     lda #<dest
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST
@@ -431,21 +431,21 @@ memset_dma256: {
     sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC+1
     // DMA->EN018B = 1
     // Set F018B mode
-    lda #1
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+    ldz #1
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
     // DMA->ADDRMB = 0
     // Set address of DMA list
-    lda #0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
+    ldz #0
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
     // DMA->ADDRBANK = 0
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
-    // DMA-> ADDRMSB = >memset_dma_command256
-    lda #>memset_dma_command256
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
-    // DMA-> ETRIG = <memset_dma_command256
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
+    // DMA-> ADDRMSB = BYTE1(memset_dma_command256)
+    ldz #>memset_dma_command256
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
+    // DMA-> ETRIG = BYTE0(memset_dma_command256)
     // Trigger the DMA (with option lists)
-    lda #<memset_dma_command256
-    sta DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG
+    ldz #<memset_dma_command256
+    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG
     // DMA->EN018B = dmaMode
     // Re-enable F018A mode
     stx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B

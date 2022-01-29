@@ -1,5 +1,7 @@
-// Print a number of zero-terminated strings, each followed by a newline.
-// The sequence of lines is terminated by another zero.
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
   // Commodore 64 PRG executable file
 .file [name="plasma-kc.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -10,23 +12,28 @@
 :BasicUpstart(__start)
   .const PAGE1 = SCREEN1>>6&$f0|CHARSET>>$a&$e
   .const PAGE2 = SCREEN2>>6&$f0|CHARSET>>$a&$e
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
-  // The CIA#2: Serial bus, RS-232, VIC memory bank
+  /// The CIA#2: Serial bus, RS-232, VIC memory bank
   .label CIA2 = $dd00
   .label SCREEN1 = $e000
   .label SCREEN2 = $e400
   .label CHARSET = $e800
   .label print_screen = $400
-  .label last_time = $a
+  .label last_time = $16
+  .label print_line_cursor = $14
   // The random state variable
   .label rand_state = 2
-  .label print_line_cursor = $f
-  .label Ticks = $14
-  .label Ticks_1 = $16
-  .label print_char_cursor = $11
+  .label Ticks = 6
+  .label Ticks_1 = 4
+  .label print_char_cursor = $a
 .segment Code
 __start: {
-    // last_time
+    // unsigned int last_time
     lda #<0
     sta.z last_time
     sta.z last_time+1
@@ -34,8 +41,8 @@ __start: {
     rts
 }
 main: {
-    .label block = $c
-    .label v = $d
+    .label block = $18
+    .label v = $19
     .label count = 2
     // makechar()
     jsr makechar
@@ -103,14 +110,14 @@ main: {
     jmp __b1
 }
 makechar: {
-    .label __3 = $11
-    .label __4 = $13
-    .label __7 = $f
-    .label __8 = $f
-    .label s = $e
-    .label c = 8
-    .label i = 4
-    .label __10 = $f
+    .label __3 = $a
+    .label __4 = $c
+    .label __7 = $14
+    .label __8 = $14
+    .label s = $12
+    .label c = $d
+    .label i = $f
+    .label __10 = $14
     lda #<1
     sta.z rand_state
     lda #>1
@@ -131,9 +138,8 @@ makechar: {
     rts
   __b2:
     // s = sinetable[(char)c]
-    lda.z c
-    tay
-    lda sinetable,y
+    ldx.z c
+    lda sinetable,x
     sta.z s
     lda #0
     sta.z i
@@ -175,8 +181,8 @@ makechar: {
     inc.z __8+1
   !:
     // ((char*)CHARSET) [(c<<3) + i] = b
-    clc
     lda.z __10
+    clc
     adc #<CHARSET
     sta.z __10
     lda.z __10+1
@@ -245,17 +251,17 @@ end: {
     // }
     rts
 }
-// doplasma(byte* zp(8) scrn)
+// void doplasma(__zp($d) char *scrn)
 doplasma: {
     .const c2A = 0
     .const c2B = 0
-    .label c1a = $e
-    .label c1b = $13
-    .label ii = 4
-    .label c2a = 6
-    .label c2b = 7
-    .label i = 5
-    .label scrn = 8
+    .label c1a = $12
+    .label c1b = $c
+    .label ii = $f
+    .label c2a = $13
+    .label c2b = $11
+    .label i = $10
+    .label scrn = $d
     lda #0
     sta.z c1b
     sta.z c1a
@@ -358,10 +364,10 @@ doplasma: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = $14
-    .label __1 = $16
-    .label __2 = $18
-    .label return = $11
+    .label __0 = 6
+    .label __1 = 4
+    .label __2 = 8
+    .label return = $a
     // rand_state << 7
     lda.z rand_state+1
     lsr
@@ -411,17 +417,17 @@ rand: {
     rts
 }
 // Print a unsigned int as HEX
-// print_uint(word zp($16) w)
+// void print_uint(__zp(4) unsigned int w)
 print_uint: {
-    .label w = $16
-    // print_uchar(>w)
+    .label w = 4
+    // print_uchar(BYTE1(w))
     ldx.z w+1
     lda #<print_screen
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
     jsr print_uchar
-    // print_uchar(<w)
+    // print_uchar(BYTE0(w))
     ldx.z w
     jsr print_uchar
     // }
@@ -455,7 +461,7 @@ print_ln: {
     rts
 }
 // Print a char as HEX
-// print_uchar(byte register(X) b)
+// void print_uchar(__register(X) char b)
 print_uchar: {
     // b>>4
     txa
@@ -478,7 +484,7 @@ print_uchar: {
     rts
 }
 // Print a single char
-// print_char(byte register(A) ch)
+// void print_char(__register(A) char ch)
 print_char: {
     // *(print_char_cursor++) = ch
     ldy #0

@@ -7,10 +7,10 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  .label h1 = 2
+  .label h1 = 6
 .segment Code
 __start: {
-    // h1
+    // unsigned char *volatile h1
     lda #<0
     sta.z h1
     sta.z h1+1
@@ -18,7 +18,7 @@ __start: {
     rts
 }
 main: {
-    // test(h1, 0xD800, 0xC000)
+    // test(h1, (char*)0xD800, (char*)0xC000)
     lda.z h1
     sta.z test.videoMem
     lda.z h1+1
@@ -28,29 +28,29 @@ main: {
     rts
 }
 // This must be volatile because is used in an interrupt routine...
-// test(byte* zp(4) videoMem)
+// void test(__zp(2) char *videoMem, char *colorMem, char *other)
 test: {
     .label colorMem = $d800
     .label other = $c000
-    .label dst = 6
-    .label __1 = 4
-    .label diff = 4
-    .label videoMem = 4
-    // dst
+    .label dst = 4
+    .label __1 = 2
+    .label diff = 2
+    .label videoMem = 2
+    // __ma unsigned char *dst
     lda #<0
     sta.z dst
     sta.z dst+1
     // colorMem - videoMem
-    sec
     lda #<colorMem
+    sec
     sbc.z diff
     sta.z diff
     lda #>colorMem
     sbc.z diff+1
     sta.z diff+1
     // other + ((unsigned int)diff)
-    clc
     lda.z __1
+    clc
     adc #<other
     sta.z __1
     lda.z __1+1

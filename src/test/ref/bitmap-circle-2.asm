@@ -1,6 +1,9 @@
-// Commodore 64 Registers and Constants
-// The MOS 6526 Complex Interface Adapter (CIA)
-// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Commodore 64 PRG executable file
 .file [name="bitmap-circle-2.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -9,18 +12,33 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+  /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
   .const VICII_BMM = $20
+  /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .const VICII_DEN = $10
+  /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
+  ///          RSEL|  Display window height   | First line  | Last line
+  ///          ----+--------------------------+-------------+----------
+  ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
+  ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
   .const VICII_RSEL = 8
   .const BLUE = 6
+  /// $D020 Border Color
   .label BORDER_COLOR = $d020
+  /// $D011 Control Register #1
+  /// @see #VICII_CONTROL1
   .label D011 = $d011
+  /// $D018 VIC-II base addresses
+  /// - Bit#0: not used
+  /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
+  /// - Bit#4-#7: VM Address Bits 10-13 of the Screen RAM (*1024)
+  /// Initial Value: %00010100
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
 .segment Code
 main: {
-    .label i = 2
+    .label i = $10
     // fill(BITMAP,40*25*8,0)
     ldx #0
     lda #<$28*$19*8
@@ -76,8 +94,8 @@ main: {
     sta.z circle.r+1
     jsr circle
     // i += 5
-    clc
     lda.z i
+    clc
     adc #<5
     sta.z i
     lda.z i+1
@@ -86,14 +104,14 @@ main: {
     jmp __b1
 }
 // Fill some memory with a value
-// fill(signed word zp(4) size, byte register(X) val)
+// void fill(char *start, __zp($c) int size, __register(X) char val)
 fill: {
-    .label end = 4
-    .label addr = 6
-    .label size = 4
-    // end = start + size
-    lda.z end
+    .label end = $c
+    .label addr = $e
+    .label size = $c
+    // byte* end = start + size
     clc
+    lda.z end
     adc.z addr
     sta.z end
     lda.z end+1
@@ -121,20 +139,20 @@ fill: {
   !:
     jmp __b1
 }
-// circle(signed word zp(6) r)
+// void circle(int xc, int yc, __zp($e) int r)
 circle: {
     .const xc = $a0
     .const yc = $64
-    .label __0 = 8
-    .label __5 = $a
-    .label __6 = $a
-    .label __7 = 8
-    .label __9 = $c
-    .label __10 = 8
-    .label r = 6
-    .label p = 8
-    .label y = 6
-    .label x1 = 4
+    .label __0 = $a
+    .label __5 = 8
+    .label __6 = 8
+    .label __7 = $a
+    .label __9 = 6
+    .label __10 = $a
+    .label r = $e
+    .label p = $a
+    .label y = $e
+    .label x1 = $c
     // r << 1
     lda.z r
     asl
@@ -142,9 +160,9 @@ circle: {
     lda.z r+1
     rol
     sta.z __0+1
-    // p = 3-(r << 1)
-    sec
+    // int p = 3-(r << 1)
     lda #<3
+    sec
     sbc.z p
     sta.z p
     lda #>3
@@ -193,16 +211,16 @@ circle: {
     asl.z __6
     rol.z __6+1
     // p + ((x-y) << 2)
-    lda.z __7
     clc
+    lda.z __7
     adc.z __6
     sta.z __7
     lda.z __7+1
     adc.z __6+1
     sta.z __7+1
     // p = p + ((x-y) << 2) + 10
-    clc
     lda.z p
+    clc
     adc #<$a
     sta.z p
     lda.z p+1
@@ -354,16 +372,16 @@ circle: {
     asl.z __9
     rol.z __9+1
     // p + (x << 2)
-    lda.z __10
     clc
+    lda.z __10
     adc.z __9
     sta.z __10
     lda.z __10+1
     adc.z __9+1
     sta.z __10+1
     // p = p + (x << 2) + 6
-    clc
     lda.z p
+    clc
     adc #<6
     sta.z p
     lda.z p+1
@@ -371,16 +389,16 @@ circle: {
     sta.z p+1
     jmp __b4
 }
-// plot(signed word zp($a) x, signed word zp($c) y)
+// void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __8 = $e
-    .label __11 = $c
-    .label __12 = $10
-    .label x = $a
-    .label y = $c
-    .label location = $e
-    .label __15 = $10
-    .label __16 = $10
+    .label __8 = 4
+    .label __11 = 6
+    .label __12 = 2
+    .label x = 8
+    .label y = 6
+    .label location = 4
+    .label __15 = 2
+    .label __16 = 2
     // if (x < 0 || x > 319 || y < 0 || y > 199)
     lda.z x+1
     bpl !__breturn+
@@ -418,18 +436,18 @@ plot: {
     and #>$fff8
     sta.z __8+1
     // location += x & $fff8
+    lda #<BITMAP
     clc
-    lda.z location
-    adc #<BITMAP
+    adc.z location
     sta.z location
-    lda.z location+1
-    adc #>BITMAP
+    lda #>BITMAP
+    adc.z location+1
     sta.z location+1
-    // <y
+    // BYTE0(y)
     lda.z y
-    // <y & 7
+    // BYTE0(y) & 7
     and #7
-    // location += <y & 7
+    // location += BYTE0(y) & 7
     clc
     adc.z location
     sta.z location
@@ -458,8 +476,8 @@ plot: {
     sta.z __15+1
     asl.z __15
     rol.z __15+1
-    lda.z __16
     clc
+    lda.z __16
     adc.z __11
     sta.z __16
     lda.z __16+1
@@ -478,8 +496,8 @@ plot: {
     ror.z __12+1
     ror.z __12
     // location += ((y >> 3) * 320)
-    lda.z location
     clc
+    lda.z location
     adc.z __12
     sta.z location
     lda.z location+1

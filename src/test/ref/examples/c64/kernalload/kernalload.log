@@ -6,12 +6,13 @@ Setting inferred volatile on symbol affected by address-of: setlfs::device in as
 Setting inferred volatile on symbol affected by address-of: load::address in asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff error: stastatus  }
 Setting inferred volatile on symbol affected by address-of: load::verify in asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff error: stastatus  }
 Setting inferred volatile on symbol affected by address-of: load::status in asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff error: stastatus  }
-Inlined call vicSelectGfxBank::$0 = call toDd00 vicSelectGfxBank::gfx 
-Inlined call main::$3 = call toSpritePtr LOAD_SPRITE 
+Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
+Inlined call main::$3 = call toSpritePtr(LOAD_SPRITE)
+Eliminating unused variable with no statement main::$0
 
 CONTROL FLOW GRAPH SSA
 
-word strlen(byte* strlen::str)
+unsigned int strlen(char *str)
 strlen: scope:[strlen]  from setnam
   strlen::str#4 = phi( setnam/strlen::str#1 )
   strlen::len#0 = 0
@@ -43,26 +44,25 @@ main: scope:[main]  from __start
   loadFileToMemory::device#0 = 8
   loadFileToMemory::filename#0 = main::filename
   loadFileToMemory::address#0 = LOAD_SPRITE
-  call loadFileToMemory 
+  call loadFileToMemory
   loadFileToMemory::return#0 = loadFileToMemory::return#2
   to:main::@4
 main::@4: scope:[main]  from main
   loadFileToMemory::return#3 = phi( main/loadFileToMemory::return#0 )
-  main::$0 = loadFileToMemory::return#3
-  main::status#0 = main::$0
+  main::status#0 = loadFileToMemory::return#3
   main::$1 = main::status#0 != $ff
   main::$2 = ! main::$1
   if(main::$2) goto main::@1
   to:main::@2
 main::@1: scope:[main]  from main::@4 main::@5
-  *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
+  *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
   main::toSpritePtr1_sprite#0 = LOAD_SPRITE
   to:main::toSpritePtr1
 main::toSpritePtr1: scope:[main]  from main::@1
   main::toSpritePtr1_sprite#1 = phi( main::@1/main::toSpritePtr1_sprite#0 )
-  main::toSpritePtr1_$1 = (word)main::toSpritePtr1_sprite#1
+  main::toSpritePtr1_$1 = (unsigned int)main::toSpritePtr1_sprite#1
   main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / $40
-  main::toSpritePtr1_return#0 = (byte)main::toSpritePtr1_$0
+  main::toSpritePtr1_return#0 = (char)main::toSpritePtr1_$0
   to:main::toSpritePtr1_@return
 main::toSpritePtr1_@return: scope:[main]  from main::toSpritePtr1
   main::toSpritePtr1_return#2 = phi( main::toSpritePtr1/main::toSpritePtr1_return#0 )
@@ -78,9 +78,9 @@ main::@3: scope:[main]  from main::toSpritePtr1_@return
   to:main::@return
 main::@2: scope:[main]  from main::@4
   main::status#1 = phi( main::@4/main::status#0 )
-  *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
+  *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
   error::err = main::status#1
-  call error 
+  call error
   to:main::@5
 main::@5: scope:[main]  from main::@2
   to:main::@1
@@ -88,25 +88,25 @@ main::@return: scope:[main]  from main::@3
   return 
   to:@return
 
-byte loadFileToMemory(byte loadFileToMemory::device , byte* loadFileToMemory::filename , byte* loadFileToMemory::address)
+char loadFileToMemory(char device , char *filename , char *address)
 loadFileToMemory: scope:[loadFileToMemory]  from main
   loadFileToMemory::address#3 = phi( main/loadFileToMemory::address#0 )
   loadFileToMemory::device#2 = phi( main/loadFileToMemory::device#0 )
   loadFileToMemory::filename#1 = phi( main/loadFileToMemory::filename#0 )
   setnam::filename = loadFileToMemory::filename#1
-  call setnam 
+  call setnam
   to:loadFileToMemory::@1
 loadFileToMemory::@1: scope:[loadFileToMemory]  from loadFileToMemory
   loadFileToMemory::address#2 = phi( loadFileToMemory/loadFileToMemory::address#3 )
   loadFileToMemory::device#1 = phi( loadFileToMemory/loadFileToMemory::device#2 )
   setlfs::device = loadFileToMemory::device#1
-  call setlfs 
+  call setlfs
   to:loadFileToMemory::@2
 loadFileToMemory::@2: scope:[loadFileToMemory]  from loadFileToMemory::@1
   loadFileToMemory::address#1 = phi( loadFileToMemory::@1/loadFileToMemory::address#2 )
   load::address = loadFileToMemory::address#1
   load::verify = 0
-  call load 
+  call load
   load::return#0 = load::return#2
   to:loadFileToMemory::@3
 loadFileToMemory::@3: scope:[loadFileToMemory]  from loadFileToMemory::@2
@@ -120,7 +120,7 @@ loadFileToMemory::@return: scope:[loadFileToMemory]  from loadFileToMemory::@3
   return 
   to:@return
 
-void error(volatile byte error::err)
+void error(volatile char err)
 error: scope:[error]  from main::@2
   asm { ldxerr jsr$a437  }
   to:error::@return
@@ -128,23 +128,23 @@ error::@return: scope:[error]  from error
   return 
   to:@return
 
-void setnam(volatile byte* setnam::filename)
+void setnam(char * volatile filename)
 setnam: scope:[setnam]  from loadFileToMemory
   strlen::str#1 = setnam::filename
-  call strlen 
+  call strlen
   strlen::return#2 = strlen::return#1
   to:setnam::@1
 setnam::@1: scope:[setnam]  from setnam
   strlen::return#4 = phi( setnam/strlen::return#2 )
   setnam::$0 = strlen::return#4
-  setnam::filename_len = (byte)setnam::$0
+  setnam::filename_len = (char)setnam::$0
   asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }
   to:setnam::@return
 setnam::@return: scope:[setnam]  from setnam::@1
   return 
   to:@return
 
-void setlfs(volatile byte setlfs::device)
+void setlfs(volatile char device)
 setlfs: scope:[setlfs]  from loadFileToMemory::@1
   asm { ldxdevice lda#1 ldy#0 jsr$ffba  }
   to:setlfs::@return
@@ -152,7 +152,7 @@ setlfs::@return: scope:[setlfs]  from setlfs
   return 
   to:@return
 
-byte load(volatile byte* load::address , volatile byte load::verify)
+char load(char * volatile address , volatile char verify)
 load: scope:[load]  from loadFileToMemory::@2
   load::status = 0
   asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff error: stastatus  }
@@ -166,7 +166,7 @@ load::@return: scope:[load]  from load
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -175,105 +175,104 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-const nomodify byte GREEN = 5
-const nomodify byte* LOAD_SPRITE = (byte*)$3000
-const nomodify word OFFSET_SPRITE_PTRS = $3f8
-const byte OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-const byte OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-const nomodify byte* SCREEN = (byte*)$400
-const byte* SPRITE[]  = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
+__constant const char GREEN = 5
+__constant char * const LOAD_SPRITE = (char *)$3000
+__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+__constant char * const SCREEN = (char *)$400
+__constant char SPRITE[] = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
     .for (var y=0; y<21; y++)
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
  }}
-const nomodify byte* SPRITES_COLOR = (byte*)$d027
-const nomodify byte* SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
-const nomodify byte* SPRITES_XPOS = (byte*)$d000
-const nomodify byte* SPRITES_YPOS = (byte*)$d001
-const nomodify struct MOS6569_VICII* VICII = (struct MOS6569_VICII*)$d000
+__constant char * const SPRITES_COLOR = (char *)$d027
+__constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
+__constant char * const SPRITES_XPOS = (char *)$d000
+__constant char * const SPRITES_YPOS = (char *)$d001
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
 void __start()
-void error(volatile byte error::err)
-volatile byte error::err loadstore
-byte load(volatile byte* load::address , volatile byte load::verify)
-volatile byte* load::address loadstore
-byte load::return
-byte load::return#0
-byte load::return#1
-byte load::return#2
-byte load::return#3
-byte load::return#4
-volatile byte load::status loadstore
-volatile byte load::verify loadstore
-byte loadFileToMemory(byte loadFileToMemory::device , byte* loadFileToMemory::filename , byte* loadFileToMemory::address)
-byte~ loadFileToMemory::$2
-byte* loadFileToMemory::address
-byte* loadFileToMemory::address#0
-byte* loadFileToMemory::address#1
-byte* loadFileToMemory::address#2
-byte* loadFileToMemory::address#3
-byte loadFileToMemory::device
-byte loadFileToMemory::device#0
-byte loadFileToMemory::device#1
-byte loadFileToMemory::device#2
-byte* loadFileToMemory::filename
-byte* loadFileToMemory::filename#0
-byte* loadFileToMemory::filename#1
-byte loadFileToMemory::return
-byte loadFileToMemory::return#0
-byte loadFileToMemory::return#1
-byte loadFileToMemory::return#2
-byte loadFileToMemory::return#3
-byte loadFileToMemory::return#4
+void error(volatile char err)
+__loadstore volatile char error::err
+char load(char * volatile address , volatile char verify)
+__loadstore char * volatile load::address
+char load::return
+char load::return#0
+char load::return#1
+char load::return#2
+char load::return#3
+char load::return#4
+__loadstore volatile char load::status
+__loadstore volatile char load::verify
+char loadFileToMemory(char device , char *filename , char *address)
+char loadFileToMemory::$2
+char *loadFileToMemory::address
+char *loadFileToMemory::address#0
+char *loadFileToMemory::address#1
+char *loadFileToMemory::address#2
+char *loadFileToMemory::address#3
+char loadFileToMemory::device
+char loadFileToMemory::device#0
+char loadFileToMemory::device#1
+char loadFileToMemory::device#2
+char *loadFileToMemory::filename
+char *loadFileToMemory::filename#0
+char *loadFileToMemory::filename#1
+char loadFileToMemory::return
+char loadFileToMemory::return#0
+char loadFileToMemory::return#1
+char loadFileToMemory::return#2
+char loadFileToMemory::return#3
+char loadFileToMemory::return#4
 void main()
-byte~ main::$0
-bool~ main::$1
-bool~ main::$2
-byte~ main::$3
-const byte* main::filename[7]  = "SPRITE"
-byte main::status
-byte main::status#0
-byte main::status#1
-number~ main::toSpritePtr1_$0
-word~ main::toSpritePtr1_$1
-byte main::toSpritePtr1_return
-byte main::toSpritePtr1_return#0
-byte main::toSpritePtr1_return#1
-byte main::toSpritePtr1_return#2
-byte main::toSpritePtr1_return#3
-byte* main::toSpritePtr1_sprite
-byte* main::toSpritePtr1_sprite#0
-byte* main::toSpritePtr1_sprite#1
-void setlfs(volatile byte setlfs::device)
-volatile byte setlfs::device loadstore
-void setnam(volatile byte* setnam::filename)
-word~ setnam::$0
-volatile byte* setnam::filename loadstore
-volatile byte setnam::filename_len loadstore
-word strlen(byte* strlen::str)
-bool~ strlen::$0
-word strlen::len
-word strlen::len#0
-word strlen::len#1
-word strlen::len#2
-word strlen::len#3
-word strlen::len#4
-word strlen::return
-word strlen::return#0
-word strlen::return#1
-word strlen::return#2
-word strlen::return#3
-word strlen::return#4
-byte* strlen::str
-byte* strlen::str#0
-byte* strlen::str#1
-byte* strlen::str#2
-byte* strlen::str#3
-byte* strlen::str#4
+bool main::$1
+bool main::$2
+char main::$3
+__constant char main::filename[7] = "SPRITE"
+char main::status
+char main::status#0
+char main::status#1
+number main::toSpritePtr1_$0
+unsigned int main::toSpritePtr1_$1
+char main::toSpritePtr1_return
+char main::toSpritePtr1_return#0
+char main::toSpritePtr1_return#1
+char main::toSpritePtr1_return#2
+char main::toSpritePtr1_return#3
+char *main::toSpritePtr1_sprite
+char *main::toSpritePtr1_sprite#0
+char *main::toSpritePtr1_sprite#1
+void setlfs(volatile char device)
+__loadstore volatile char setlfs::device
+void setnam(char * volatile filename)
+unsigned int setnam::$0
+__loadstore char * volatile setnam::filename
+__loadstore volatile char setnam::filename_len
+unsigned int strlen(char *str)
+bool strlen::$0
+unsigned int strlen::len
+unsigned int strlen::len#0
+unsigned int strlen::len#1
+unsigned int strlen::len#2
+unsigned int strlen::len#3
+unsigned int strlen::len#4
+unsigned int strlen::return
+unsigned int strlen::return#0
+unsigned int strlen::return#1
+unsigned int strlen::return#2
+unsigned int strlen::return#3
+unsigned int strlen::return#4
+char *strlen::str
+char *strlen::str#0
+char *strlen::str#1
+char *strlen::str#2
+char *strlen::str#3
+char *strlen::str#4
 
 Adding number conversion cast (unumber) 0 in strlen::$0 = 0 != *strlen::str#2
 Adding number conversion cast (unumber) 8 in loadFileToMemory::device#0 = 8
 Adding number conversion cast (unumber) $ff in main::$1 = main::status#0 != $ff
-Adding number conversion cast (unumber) 1 in *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
+Adding number conversion cast (unumber) 1 in *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
 Adding number conversion cast (unumber) $40 in main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / $40
 Adding number conversion cast (unumber) main::toSpritePtr1_$0 in main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / (unumber)$40
 Adding number conversion cast (unumber) 0 in SPRITES_PTR[0] = main::$3
@@ -282,22 +281,22 @@ Adding number conversion cast (unumber) $15 in SPRITES_XPOS[0] = $15
 Adding number conversion cast (unumber) 0 in SPRITES_XPOS[0] = ((unumber)) $15
 Adding number conversion cast (unumber) $33 in SPRITES_YPOS[0] = $33
 Adding number conversion cast (unumber) 0 in SPRITES_YPOS[0] = ((unumber)) $33
-Adding number conversion cast (unumber) 2 in *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
+Adding number conversion cast (unumber) 2 in *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
 Adding number conversion cast (unumber) 0 in load::verify = 0
 Successful SSA optimization PassNAddNumberTypeConversions
 Inlining cast loadFileToMemory::device#0 = (unumber)8
-Inlining cast *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = (unumber)1
+Inlining cast *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = (unumber)1
 Inlining cast SPRITES_XPOS[(unumber)0] = (unumber)$15
 Inlining cast SPRITES_YPOS[(unumber)0] = (unumber)$33
-Inlining cast *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = (unumber)2
+Inlining cast *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = (unumber)2
 Inlining cast load::verify = (unumber)0
 Successful SSA optimization Pass2InlineCast
-Simplifying constant pointer cast (byte*) 53248
-Simplifying constant pointer cast (byte*) 53249
-Simplifying constant pointer cast (byte*) 53287
-Simplifying constant pointer cast (struct MOS6569_VICII*) 53248
-Simplifying constant pointer cast (byte*) 12288
-Simplifying constant pointer cast (byte*) 1024
+Simplifying constant pointer cast (char *) 53248
+Simplifying constant pointer cast (char *) 53249
+Simplifying constant pointer cast (char *) 53287
+Simplifying constant pointer cast (struct MOS6569_VICII *) 53248
+Simplifying constant pointer cast (char *) 12288
+Simplifying constant pointer cast (char *) 1024
 Simplifying constant integer cast 0
 Simplifying constant integer cast 8
 Simplifying constant integer cast $ff
@@ -312,30 +311,30 @@ Simplifying constant integer cast 0
 Simplifying constant integer cast 2
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 8
-Finalized unsigned number type (byte) $ff
-Finalized unsigned number type (byte) 1
-Finalized unsigned number type (byte) $40
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) $15
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) $33
-Finalized unsigned number type (byte) 0
-Finalized unsigned number type (byte) 2
-Finalized unsigned number type (byte) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 8
+Finalized unsigned number type (char) $ff
+Finalized unsigned number type (char) 1
+Finalized unsigned number type (char) $40
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $15
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) $33
+Finalized unsigned number type (char) 0
+Finalized unsigned number type (char) 2
+Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
-Inferred type updated to word in main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / $40
-Inversing boolean not [22] main::$2 = main::status#0 == $ff from [21] main::$1 = main::status#0 != $ff
+Inferred type updated to unsigned int in main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / $40
+Inversing boolean not [21] main::$2 = main::status#0 == $ff from [20] main::$1 = main::status#0 != $ff
 Successful SSA optimization Pass2UnaryNotSimplification
 Alias candidate removed (volatile)load::return#1 = load::status load::return#4 load::return#2 
 Alias strlen::len#2 = strlen::len#4 strlen::len#3 strlen::return#0 strlen::return#3 strlen::return#1 
 Alias strlen::str#2 = strlen::str#3 
 Alias loadFileToMemory::return#0 = loadFileToMemory::return#3 
-Alias main::status#0 = main::$0 main::status#1 
 Alias main::toSpritePtr1_sprite#0 = main::toSpritePtr1_sprite#1 
 Alias main::toSpritePtr1_return#0 = main::toSpritePtr1_return#2 main::toSpritePtr1_return#1 main::toSpritePtr1_return#3 main::$3 
+Alias main::status#0 = main::status#1 
 Alias loadFileToMemory::device#1 = loadFileToMemory::device#2 
 Alias loadFileToMemory::address#1 = loadFileToMemory::address#2 loadFileToMemory::address#3 
 Alias load::return#0 = load::return#3 
@@ -358,7 +357,7 @@ Constant loadFileToMemory::filename#0 = main::filename
 Constant loadFileToMemory::address#0 = LOAD_SPRITE
 Constant main::toSpritePtr1_sprite#0 = LOAD_SPRITE
 Successful SSA optimization Pass2ConstantIdentification
-Constant main::toSpritePtr1_$1 = (word)main::toSpritePtr1_sprite#0
+Constant main::toSpritePtr1_$1 = (unsigned int)main::toSpritePtr1_sprite#0
 Successful SSA optimization Pass2ConstantIdentification
 Simplifying expression containing zero SPRITES_PTR in [21] SPRITES_PTR[0] = main::toSpritePtr1_return#0
 Simplifying expression containing zero SPRITES_COLOR in [22] SPRITES_COLOR[0] = GREEN
@@ -375,15 +374,15 @@ Constant right-side identified [10] main::toSpritePtr1_$0 = main::toSpritePtr1_$
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant main::toSpritePtr1_$0 = main::toSpritePtr1_$1/$40
 Successful SSA optimization Pass2ConstantIdentification
-Constant main::toSpritePtr1_return#0 = (byte)main::toSpritePtr1_$0
+Constant main::toSpritePtr1_return#0 = (char)main::toSpritePtr1_$0
 Successful SSA optimization Pass2ConstantIdentification
 Alias candidate removed (volatile)load::return#1 = load::status load::return#2 
 Inlining constant with var siblings strlen::len#0
 Constant inlined main::toSpritePtr1_sprite#0 = LOAD_SPRITE
 Constant inlined loadFileToMemory::address#0 = LOAD_SPRITE
-Constant inlined main::toSpritePtr1_$1 = (word)LOAD_SPRITE
+Constant inlined main::toSpritePtr1_$1 = (unsigned int)LOAD_SPRITE
 Constant inlined strlen::len#0 = 0
-Constant inlined main::toSpritePtr1_$0 = (word)LOAD_SPRITE/$40
+Constant inlined main::toSpritePtr1_$0 = (unsigned int)LOAD_SPRITE/$40
 Constant inlined loadFileToMemory::filename#0 = main::filename
 Successful SSA optimization Pass2ConstantInlining
 Alias candidate removed (volatile)load::return#1 = load::status load::return#2 
@@ -416,7 +415,7 @@ FINAL CONTROL FLOW GRAPH
 void main()
 main: scope:[main]  from
   [0] phi()
-  [1] call loadFileToMemory 
+  [1] call loadFileToMemory
   [2] loadFileToMemory::return#0 = loadFileToMemory::return#1
   to:main::@4
 main::@4: scope:[main]  from main
@@ -424,12 +423,12 @@ main::@4: scope:[main]  from main
   [4] if(main::status#0==$ff) goto main::@1
   to:main::@2
 main::@2: scope:[main]  from main::@4
-  [5] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
+  [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
   [6] error::err = main::status#0
-  [7] call error 
+  [7] call error
   to:main::@1
 main::@1: scope:[main]  from main::@2 main::@4
-  [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
+  [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
   to:main::toSpritePtr1
 main::toSpritePtr1: scope:[main]  from main::@1
   [9] phi()
@@ -444,19 +443,19 @@ main::@return: scope:[main]  from main::@3
   [14] return 
   to:@return
 
-byte loadFileToMemory(byte loadFileToMemory::device , byte* loadFileToMemory::filename , byte* loadFileToMemory::address)
+char loadFileToMemory(char device , char *filename , char *address)
 loadFileToMemory: scope:[loadFileToMemory]  from main
   [15] setnam::filename = main::filename
-  [16] call setnam 
+  [16] call setnam
   to:loadFileToMemory::@1
 loadFileToMemory::@1: scope:[loadFileToMemory]  from loadFileToMemory
   [17] setlfs::device = loadFileToMemory::device#0
-  [18] call setlfs 
+  [18] call setlfs
   to:loadFileToMemory::@2
 loadFileToMemory::@2: scope:[loadFileToMemory]  from loadFileToMemory::@1
   [19] load::address = LOAD_SPRITE
   [20] load::verify = 0
-  [21] call load 
+  [21] call load
   [22] load::return#0 = load::return#2
   to:loadFileToMemory::@3
 loadFileToMemory::@3: scope:[loadFileToMemory]  from loadFileToMemory::@2
@@ -466,7 +465,7 @@ loadFileToMemory::@return: scope:[loadFileToMemory]  from loadFileToMemory::@3
   [24] return 
   to:@return
 
-void error(volatile byte error::err)
+void error(volatile char err)
 error: scope:[error]  from main::@2
   asm { ldxerr jsr$a437  }
   to:error::@return
@@ -474,22 +473,22 @@ error::@return: scope:[error]  from error
   [26] return 
   to:@return
 
-void setnam(volatile byte* setnam::filename)
+void setnam(char * volatile filename)
 setnam: scope:[setnam]  from loadFileToMemory
   [27] strlen::str#1 = setnam::filename
-  [28] call strlen 
+  [28] call strlen
   [29] strlen::return#2 = strlen::len#2
   to:setnam::@1
 setnam::@1: scope:[setnam]  from setnam
   [30] setnam::$0 = strlen::return#2
-  [31] setnam::filename_len = (byte)setnam::$0
+  [31] setnam::filename_len = (char)setnam::$0
   asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }
   to:setnam::@return
 setnam::@return: scope:[setnam]  from setnam::@1
   [33] return 
   to:@return
 
-void setlfs(volatile byte setlfs::device)
+void setlfs(volatile char device)
 setlfs: scope:[setlfs]  from loadFileToMemory::@1
   asm { ldxdevice lda#1 ldy#0 jsr$ffba  }
   to:setlfs::@return
@@ -497,7 +496,7 @@ setlfs::@return: scope:[setlfs]  from setlfs
   [35] return 
   to:@return
 
-byte load(volatile byte* load::address , volatile byte load::verify)
+char load(char * volatile address , volatile char verify)
 load: scope:[load]  from loadFileToMemory::@2
   [36] load::status = 0
   asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff error: stastatus  }
@@ -508,7 +507,7 @@ load::@return: scope:[load]  from load
   [40] return 
   to:@return
 
-word strlen(byte* strlen::str)
+unsigned int strlen(char *str)
 strlen: scope:[strlen]  from setnam
   [41] phi()
   to:strlen::@1
@@ -527,44 +526,44 @@ strlen::@2: scope:[strlen]  from strlen::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void error(volatile byte error::err)
-volatile byte error::err loadstore 2.0
-byte load(volatile byte* load::address , volatile byte load::verify)
-volatile byte* load::address loadstore 3.6666666666666665
-byte load::return
-byte load::return#0 22.0
-byte load::return#1 202.0
-byte load::return#2 37.33333333333333
-volatile byte load::status loadstore 101.0
-volatile byte load::verify loadstore 5.5
-byte loadFileToMemory(byte loadFileToMemory::device , byte* loadFileToMemory::filename , byte* loadFileToMemory::address)
-byte* loadFileToMemory::address
-byte loadFileToMemory::device
-byte* loadFileToMemory::filename
-byte loadFileToMemory::return
-byte loadFileToMemory::return#0 4.0
-byte loadFileToMemory::return#1 4.333333333333333
+void error(volatile char err)
+__loadstore volatile char error::err // 2.0
+char load(char * volatile address , volatile char verify)
+__loadstore char * volatile load::address // 3.6666666666666665
+char load::return
+char load::return#0 // 22.0
+char load::return#1 // 202.0
+char load::return#2 // 37.33333333333333
+__loadstore volatile char load::status // 101.0
+__loadstore volatile char load::verify // 5.5
+char loadFileToMemory(char device , char *filename , char *address)
+char *loadFileToMemory::address
+char loadFileToMemory::device
+char *loadFileToMemory::filename
+char loadFileToMemory::return
+char loadFileToMemory::return#0 // 4.0
+char loadFileToMemory::return#1 // 4.333333333333333
 void main()
-byte main::status
-byte main::status#0 2.0
-byte main::toSpritePtr1_return
-byte* main::toSpritePtr1_sprite
-void setlfs(volatile byte setlfs::device)
-volatile byte setlfs::device loadstore 11.0
-void setnam(volatile byte* setnam::filename)
-word~ setnam::$0 101.0
-volatile byte* setnam::filename loadstore 18.666666666666664
-volatile byte setnam::filename_len loadstore 101.0
-word strlen(byte* strlen::str)
-word strlen::len
-word strlen::len#1 10001.0
-word strlen::len#2 5025.75
-word strlen::return
-word strlen::return#2 202.0
-byte* strlen::str
-byte* strlen::str#0 20002.0
-byte* strlen::str#1 551.0
-byte* strlen::str#2 10334.666666666666
+char main::status
+char main::status#0 // 2.0
+char main::toSpritePtr1_return
+char *main::toSpritePtr1_sprite
+void setlfs(volatile char device)
+__loadstore volatile char setlfs::device // 11.0
+void setnam(char * volatile filename)
+unsigned int setnam::$0 // 101.0
+__loadstore char * volatile setnam::filename // 18.666666666666664
+__loadstore volatile char setnam::filename_len // 101.0
+unsigned int strlen(char *str)
+unsigned int strlen::len
+unsigned int strlen::len#1 // 10001.0
+unsigned int strlen::len#2 // 5025.75
+unsigned int strlen::return
+unsigned int strlen::return#2 // 202.0
+char *strlen::str
+char *strlen::str#0 // 20002.0
+char *strlen::str#1 // 551.0
+char *strlen::str#2 // 10334.666666666666
 
 Initial phi equivalence classes
 [ strlen::str#2 strlen::str#1 strlen::str#0 ]
@@ -604,25 +603,25 @@ Complete equivalence classes
 [ load::return#2 ]
 Allocated zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ]
 Allocated zp[2]:4 [ strlen::len#2 strlen::len#1 ]
-Allocated zp[1]:6 [ loadFileToMemory::return#0 ]
-Allocated zp[1]:7 [ main::status#0 ]
-Allocated zp[1]:8 [ error::err ]
-Allocated zp[2]:9 [ setnam::filename ]
-Allocated zp[1]:11 [ setlfs::device ]
-Allocated zp[2]:12 [ load::address ]
-Allocated zp[1]:14 [ load::verify ]
-Allocated zp[1]:15 [ load::return#0 ]
-Allocated zp[1]:16 [ loadFileToMemory::return#1 ]
-Allocated zp[2]:17 [ strlen::return#2 ]
-Allocated zp[2]:19 [ setnam::$0 ]
-Allocated zp[1]:21 [ setnam::filename_len ]
-Allocated zp[1]:22 [ load::status ]
-Allocated zp[1]:23 [ load::return#1 ]
-Allocated zp[1]:24 [ load::return#2 ]
+Allocated zp[2]:6 [ strlen::return#2 ]
+Allocated zp[1]:8 [ load::return#1 ]
+Allocated zp[2]:9 [ setnam::$0 ]
+Allocated zp[1]:11 [ setnam::filename_len ]
+Allocated zp[1]:12 [ load::status ]
+Allocated zp[1]:13 [ load::return#2 ]
+Allocated zp[1]:14 [ load::return#0 ]
+Allocated zp[2]:15 [ setnam::filename ]
+Allocated zp[1]:17 [ setlfs::device ]
+Allocated zp[1]:18 [ load::verify ]
+Allocated zp[1]:19 [ loadFileToMemory::return#1 ]
+Allocated zp[1]:20 [ loadFileToMemory::return#0 ]
+Allocated zp[2]:21 [ load::address ]
+Allocated zp[1]:23 [ main::status#0 ]
+Allocated zp[1]:24 [ error::err ]
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [5] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 [ main::status#0 ] (  [ main::status#0 ] { { main::status#0 = error::err } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::status#0 ]
-Statement [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 [ main::status#0 ] (  [ main::status#0 ] { { main::status#0 = error::err } }  ) always clobbers reg byte a 
+Removing always clobbered register reg byte a as potential for zp[1]:23 [ main::status#0 ]
+Statement [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] *SPRITES_PTR = main::toSpritePtr1_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [11] *SPRITES_COLOR = GREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [12] *SPRITES_XPOS = $15 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -635,14 +634,14 @@ Statement asm { ldxerr jsr$a437  } always clobbers reg byte a reg byte x reg byt
 Statement [27] strlen::str#1 = setnam::filename [ setnam::filename strlen::str#1 ] ( loadFileToMemory:1::setnam:16 [ setnam::filename strlen::str#1 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { strlen::str#1 = setnam::filename } { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a 
 Statement [29] strlen::return#2 = strlen::len#2 [ setnam::filename strlen::return#2 ] ( loadFileToMemory:1::setnam:16 [ setnam::filename strlen::return#2 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { strlen::str#1 = setnam::filename } { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a 
 Statement [30] setnam::$0 = strlen::return#2 [ setnam::filename setnam::$0 ] ( loadFileToMemory:1::setnam:16 [ setnam::filename setnam::$0 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } }  ) always clobbers reg byte a 
-Statement [31] setnam::filename_len = (byte)setnam::$0 [ setnam::filename setnam::filename_len ] ( loadFileToMemory:1::setnam:16 [ setnam::filename setnam::filename_len ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } }  ) always clobbers reg byte a 
+Statement [31] setnam::filename_len = (char)setnam::$0 [ setnam::filename setnam::filename_len ] ( loadFileToMemory:1::setnam:16 [ setnam::filename setnam::filename_len ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } }  ) always clobbers reg byte a 
 Statement asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldxdevice lda#1 ldy#0 jsr$ffba  } always clobbers reg byte a reg byte x reg byte y 
 Statement [36] load::status = 0 [ load::address load::verify load::status ] ( loadFileToMemory:1::load:21 [ load::address load::verify load::status ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { load::return#0 = load::return#2 } }  ) always clobbers reg byte a 
 Statement asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff error: stastatus  } always clobbers reg byte a reg byte x reg byte y 
 Statement [43] if(0!=*strlen::str#2) goto strlen::@2 [ strlen::len#2 strlen::str#2 ] ( loadFileToMemory:1::setnam:16::strlen:28 [ setnam::filename strlen::len#2 strlen::str#2 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { strlen::str#1 = setnam::filename } { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a reg byte y 
-Statement [5] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 [ main::status#0 ] (  [ main::status#0 ] { { main::status#0 = error::err } }  ) always clobbers reg byte a 
-Statement [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 [ main::status#0 ] (  [ main::status#0 ] { { main::status#0 = error::err } }  ) always clobbers reg byte a 
+Statement [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] *SPRITES_PTR = main::toSpritePtr1_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [11] *SPRITES_COLOR = GREEN [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [12] *SPRITES_XPOS = $15 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -655,7 +654,7 @@ Statement asm { ldxerr jsr$a437  } always clobbers reg byte a reg byte x reg byt
 Statement [27] strlen::str#1 = setnam::filename [ setnam::filename strlen::str#1 ] ( loadFileToMemory:1::setnam:16 [ setnam::filename strlen::str#1 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { strlen::str#1 = setnam::filename } { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a 
 Statement [29] strlen::return#2 = strlen::len#2 [ setnam::filename strlen::return#2 ] ( loadFileToMemory:1::setnam:16 [ setnam::filename strlen::return#2 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { strlen::str#1 = setnam::filename } { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a 
 Statement [30] setnam::$0 = strlen::return#2 [ setnam::filename setnam::$0 ] ( loadFileToMemory:1::setnam:16 [ setnam::filename setnam::$0 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } }  ) always clobbers reg byte a 
-Statement [31] setnam::filename_len = (byte)setnam::$0 [ setnam::filename setnam::filename_len ] ( loadFileToMemory:1::setnam:16 [ setnam::filename setnam::filename_len ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } }  ) always clobbers reg byte a 
+Statement [31] setnam::filename_len = (char)setnam::$0 [ setnam::filename setnam::filename_len ] ( loadFileToMemory:1::setnam:16 [ setnam::filename setnam::filename_len ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } }  ) always clobbers reg byte a 
 Statement asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldxdevice lda#1 ldy#0 jsr$ffba  } always clobbers reg byte a reg byte x reg byte y 
 Statement [36] load::status = 0 [ load::address load::verify load::status ] ( loadFileToMemory:1::load:21 [ load::address load::verify load::status ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { load::return#0 = load::return#2 } }  ) always clobbers reg byte a 
@@ -663,65 +662,65 @@ Statement asm { ldxaddress ldyaddress+1 ldaverify jsr$ffd5 bcserror lda#$ff erro
 Statement [43] if(0!=*strlen::str#2) goto strlen::@2 [ strlen::len#2 strlen::str#2 ] ( loadFileToMemory:1::setnam:16::strlen:28 [ setnam::filename strlen::len#2 strlen::str#2 ] { { loadFileToMemory::return#0 = loadFileToMemory::return#1 } { strlen::str#1 = setnam::filename } { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a reg byte y 
 Potential registers zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ] : zp[2]:2 , 
 Potential registers zp[2]:4 [ strlen::len#2 strlen::len#1 ] : zp[2]:4 , 
-Potential registers zp[1]:6 [ loadFileToMemory::return#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::status#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ error::err ] : zp[1]:8 , 
-Potential registers zp[2]:9 [ setnam::filename ] : zp[2]:9 , 
-Potential registers zp[1]:11 [ setlfs::device ] : zp[1]:11 , 
-Potential registers zp[2]:12 [ load::address ] : zp[2]:12 , 
-Potential registers zp[1]:14 [ load::verify ] : zp[1]:14 , 
-Potential registers zp[1]:15 [ load::return#0 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ loadFileToMemory::return#1 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:17 [ strlen::return#2 ] : zp[2]:17 , 
-Potential registers zp[2]:19 [ setnam::$0 ] : zp[2]:19 , 
-Potential registers zp[1]:21 [ setnam::filename_len ] : zp[1]:21 , 
-Potential registers zp[1]:22 [ load::status ] : zp[1]:22 , 
-Potential registers zp[1]:23 [ load::return#1 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:24 [ load::return#2 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:20 [ loadFileToMemory::return#0 ] : zp[1]:20 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:23 [ main::status#0 ] : zp[1]:23 , reg byte x , reg byte y , 
+Potential registers zp[1]:24 [ error::err ] : zp[1]:24 , 
+Potential registers zp[2]:15 [ setnam::filename ] : zp[2]:15 , 
+Potential registers zp[1]:17 [ setlfs::device ] : zp[1]:17 , 
+Potential registers zp[2]:21 [ load::address ] : zp[2]:21 , 
+Potential registers zp[1]:18 [ load::verify ] : zp[1]:18 , 
+Potential registers zp[1]:14 [ load::return#0 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:19 [ loadFileToMemory::return#1 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:6 [ strlen::return#2 ] : zp[2]:6 , 
+Potential registers zp[2]:9 [ setnam::$0 ] : zp[2]:9 , 
+Potential registers zp[1]:11 [ setnam::filename_len ] : zp[1]:11 , 
+Potential registers zp[1]:12 [ load::status ] : zp[1]:12 , 
+Potential registers zp[1]:8 [ load::return#1 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:13 [ load::return#2 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [strlen] 30,887.67: zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ] 15,026.75: zp[2]:4 [ strlen::len#2 strlen::len#1 ] 202: zp[2]:17 [ strlen::return#2 ] 
-Uplift Scope [load] 202: zp[1]:23 [ load::return#1 ] 101: zp[1]:22 [ load::status ] 37.33: zp[1]:24 [ load::return#2 ] 22: zp[1]:15 [ load::return#0 ] 5.5: zp[1]:14 [ load::verify ] 3.67: zp[2]:12 [ load::address ] 
-Uplift Scope [setnam] 101: zp[2]:19 [ setnam::$0 ] 101: zp[1]:21 [ setnam::filename_len ] 18.67: zp[2]:9 [ setnam::filename ] 
-Uplift Scope [setlfs] 11: zp[1]:11 [ setlfs::device ] 
-Uplift Scope [loadFileToMemory] 4.33: zp[1]:16 [ loadFileToMemory::return#1 ] 4: zp[1]:6 [ loadFileToMemory::return#0 ] 
-Uplift Scope [main] 2: zp[1]:7 [ main::status#0 ] 
-Uplift Scope [error] 2: zp[1]:8 [ error::err ] 
+Uplift Scope [strlen] 30,887.67: zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ] 15,026.75: zp[2]:4 [ strlen::len#2 strlen::len#1 ] 202: zp[2]:6 [ strlen::return#2 ] 
+Uplift Scope [load] 202: zp[1]:8 [ load::return#1 ] 101: zp[1]:12 [ load::status ] 37.33: zp[1]:13 [ load::return#2 ] 22: zp[1]:14 [ load::return#0 ] 5.5: zp[1]:18 [ load::verify ] 3.67: zp[2]:21 [ load::address ] 
+Uplift Scope [setnam] 101: zp[2]:9 [ setnam::$0 ] 101: zp[1]:11 [ setnam::filename_len ] 18.67: zp[2]:15 [ setnam::filename ] 
+Uplift Scope [setlfs] 11: zp[1]:17 [ setlfs::device ] 
+Uplift Scope [loadFileToMemory] 4.33: zp[1]:19 [ loadFileToMemory::return#1 ] 4: zp[1]:20 [ loadFileToMemory::return#0 ] 
+Uplift Scope [main] 2: zp[1]:23 [ main::status#0 ] 
+Uplift Scope [error] 2: zp[1]:24 [ error::err ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
-Uplifting [strlen] best 940 combination zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ] zp[2]:4 [ strlen::len#2 strlen::len#1 ] zp[2]:17 [ strlen::return#2 ] 
-Uplifting [load] best 922 combination reg byte a [ load::return#1 ] zp[1]:22 [ load::status ] reg byte a [ load::return#2 ] reg byte a [ load::return#0 ] zp[1]:14 [ load::verify ] zp[2]:12 [ load::address ] 
-Uplifting [setnam] best 922 combination zp[2]:19 [ setnam::$0 ] zp[1]:21 [ setnam::filename_len ] zp[2]:9 [ setnam::filename ] 
-Uplifting [setlfs] best 922 combination zp[1]:11 [ setlfs::device ] 
+Uplifting [strlen] best 940 combination zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ] zp[2]:4 [ strlen::len#2 strlen::len#1 ] zp[2]:6 [ strlen::return#2 ] 
+Uplifting [load] best 922 combination reg byte a [ load::return#1 ] zp[1]:12 [ load::status ] reg byte a [ load::return#2 ] reg byte a [ load::return#0 ] zp[1]:18 [ load::verify ] zp[2]:21 [ load::address ] 
+Uplifting [setnam] best 922 combination zp[2]:9 [ setnam::$0 ] zp[1]:11 [ setnam::filename_len ] zp[2]:15 [ setnam::filename ] 
+Uplifting [setlfs] best 922 combination zp[1]:17 [ setlfs::device ] 
 Uplifting [loadFileToMemory] best 910 combination reg byte a [ loadFileToMemory::return#1 ] reg byte a [ loadFileToMemory::return#0 ] 
 Uplifting [main] best 903 combination reg byte x [ main::status#0 ] 
-Uplifting [error] best 903 combination zp[1]:8 [ error::err ] 
+Uplifting [error] best 903 combination zp[1]:24 [ error::err ] 
 Uplifting [MOS6526_CIA] best 903 combination 
 Uplifting [MOS6569_VICII] best 903 combination 
 Uplifting [MOS6581_SID] best 903 combination 
 Uplifting [] best 903 combination 
-Attempting to uplift remaining variables inzp[1]:21 [ setnam::filename_len ]
-Uplifting [setnam] best 903 combination zp[1]:21 [ setnam::filename_len ] 
-Attempting to uplift remaining variables inzp[1]:22 [ load::status ]
-Uplifting [load] best 903 combination zp[1]:22 [ load::status ] 
-Attempting to uplift remaining variables inzp[1]:11 [ setlfs::device ]
-Uplifting [setlfs] best 903 combination zp[1]:11 [ setlfs::device ] 
-Attempting to uplift remaining variables inzp[1]:14 [ load::verify ]
-Uplifting [load] best 903 combination zp[1]:14 [ load::verify ] 
-Attempting to uplift remaining variables inzp[1]:8 [ error::err ]
-Uplifting [error] best 903 combination zp[1]:8 [ error::err ] 
-Coalescing zero page register [ zp[2]:4 [ strlen::len#2 strlen::len#1 ] ] with [ zp[2]:17 [ strlen::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 ] ] with [ zp[2]:19 [ setnam::$0 ] ] - score: 1
-Allocated (was zp[1]:8) zp[1]:6 [ error::err ]
-Allocated (was zp[2]:9) zp[2]:7 [ setnam::filename ]
-Allocated (was zp[1]:11) zp[1]:9 [ setlfs::device ]
-Allocated (was zp[2]:12) zp[2]:10 [ load::address ]
-Allocated (was zp[1]:14) zp[1]:12 [ load::verify ]
-Allocated (was zp[1]:21) zp[1]:13 [ setnam::filename_len ]
-Allocated (was zp[1]:22) zp[1]:14 [ load::status ]
+Attempting to uplift remaining variables inzp[1]:11 [ setnam::filename_len ]
+Uplifting [setnam] best 903 combination zp[1]:11 [ setnam::filename_len ] 
+Attempting to uplift remaining variables inzp[1]:12 [ load::status ]
+Uplifting [load] best 903 combination zp[1]:12 [ load::status ] 
+Attempting to uplift remaining variables inzp[1]:17 [ setlfs::device ]
+Uplifting [setlfs] best 903 combination zp[1]:17 [ setlfs::device ] 
+Attempting to uplift remaining variables inzp[1]:18 [ load::verify ]
+Uplifting [load] best 903 combination zp[1]:18 [ load::verify ] 
+Attempting to uplift remaining variables inzp[1]:24 [ error::err ]
+Uplifting [error] best 903 combination zp[1]:24 [ error::err ] 
+Coalescing zero page register [ zp[2]:4 [ strlen::len#2 strlen::len#1 ] ] with [ zp[2]:6 [ strlen::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 ] ] with [ zp[2]:9 [ setnam::$0 ] ] - score: 1
+Allocated (was zp[1]:11) zp[1]:6 [ setnam::filename_len ]
+Allocated (was zp[1]:12) zp[1]:7 [ load::status ]
+Allocated (was zp[2]:15) zp[2]:8 [ setnam::filename ]
+Allocated (was zp[1]:17) zp[1]:10 [ setlfs::device ]
+Allocated (was zp[1]:18) zp[1]:11 [ load::verify ]
+Allocated (was zp[2]:21) zp[2]:12 [ load::address ]
+Allocated (was zp[1]:24) zp[1]:14 [ error::err ]
 
 ASSEMBLER BEFORE OPTIMIZATION
   // File Comments
@@ -743,15 +742,18 @@ ASSEMBLER BEFORE OPTIMIZATION
 :BasicUpstart(main)
 .segment Code
   // Global Constants & labels
-  // The offset of the sprite pointers from the screen start address
+  /// The offset of the sprite pointers from the screen start address
   .const OFFSET_SPRITE_PTRS = $3f8
   .const GREEN = 5
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   // Address to load to
   .label LOAD_SPRITE = $3000
@@ -761,7 +763,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .const toSpritePtr1_return = LOAD_SPRITE/$40
-    // [1] call loadFileToMemory 
+    // [1] call loadFileToMemory
+    // Load sprite file into memory
     jsr loadFileToMemory
     // [2] loadFileToMemory::return#0 = loadFileToMemory::return#1
     jmp __b4
@@ -775,17 +778,17 @@ main: {
     jmp __b2
     // main::@2
   __b2:
-    // [5] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 -- _deref_pbuc1=vbuc2 
+    // [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // [6] error::err = main::status#0 -- vbuz1=vbuxx 
     stx.z error.err
-    // [7] call error 
+    // [7] call error
     jsr error
     jmp __b1
     // main::@1
   __b1:
-    // [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 -- _deref_pbuc1=vbuc2 
+    // [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 -- _deref_pbuc1=vbuc2 
     // Show the loaded sprite on screen
     lda #1
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE
@@ -824,6 +827,7 @@ main: {
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+// __register(A) char loadFileToMemory(char device, char *filename, char *address)
 loadFileToMemory: {
     .const device = 8
     // [15] setnam::filename = main::filename -- pbuz1=pbuc1 
@@ -831,7 +835,7 @@ loadFileToMemory: {
     sta.z setnam.filename
     lda #>main.filename
     sta.z setnam.filename+1
-    // [16] call setnam 
+    // [16] call setnam
     jsr setnam
     jmp __b1
     // loadFileToMemory::@1
@@ -839,7 +843,7 @@ loadFileToMemory: {
     // [17] setlfs::device = loadFileToMemory::device#0 -- vbuz1=vbuc1 
     lda #device
     sta.z setlfs.device
-    // [18] call setlfs 
+    // [18] call setlfs
     jsr setlfs
     jmp __b2
     // loadFileToMemory::@2
@@ -852,7 +856,7 @@ loadFileToMemory: {
     // [20] load::verify = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z load.verify
-    // [21] call load 
+    // [21] call load
     jsr load
     // [22] load::return#0 = load::return#2
     jmp __b3
@@ -868,9 +872,9 @@ loadFileToMemory: {
   // error
 // Basic ERROR function
 // ERROR. Show error.
-// error(byte zp(6) err)
+// void error(__zp($e) volatile char err)
 error: {
-    .label err = 6
+    .label err = $e
     // asm { ldxerr jsr$a437  }
     ldx err
     jsr $a437
@@ -883,17 +887,17 @@ error: {
   // setnam
 // Kernal SETNAM function
 // SETNAM. Set file name parameters.
-// setnam(byte* zp(7) filename)
+// void setnam(__zp(8) char * volatile filename)
 setnam: {
-    .label filename = 7
-    .label filename_len = $d
+    .label filename = 8
+    .label filename_len = 6
     .label __0 = 4
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
     lda.z filename
     sta.z strlen.str
     lda.z filename+1
     sta.z strlen.str+1
-    // [28] call strlen 
+    // [28] call strlen
     // [41] phi from setnam to strlen [phi:setnam->strlen]
   strlen_from_setnam:
     jsr strlen
@@ -902,7 +906,7 @@ setnam: {
     // setnam::@1
   __b1:
     // [30] setnam::$0 = strlen::return#2
-    // [31] setnam::filename_len = (byte)setnam::$0 -- vbuz1=_byte_vwuz2 
+    // [31] setnam::filename_len = (char)setnam::$0 -- vbuz1=_byte_vwuz2 
     lda.z __0
     sta.z filename_len
     // asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }
@@ -918,9 +922,9 @@ setnam: {
 }
   // setlfs
 // SETLFS. Set file parameters.
-// setlfs(byte zp(9) device)
+// void setlfs(__zp($a) volatile char device)
 setlfs: {
-    .label device = 9
+    .label device = $a
     // asm { ldxdevice lda#1 ldy#0 jsr$ffba  }
     ldx device
     lda #1
@@ -937,11 +941,11 @@ setlfs: {
 // - verify: 0 = Load, 1-255 = Verify
 //
 // Returns a status, 0xff: Success other: Kernal Error Code
-// load(byte* zp($a) address, byte zp($c) verify)
+// __register(A) char load(__zp($c) char * volatile address, __zp($b) volatile char verify)
 load: {
-    .label address = $a
-    .label verify = $c
-    .label status = $e
+    .label address = $c
+    .label verify = $b
+    .label status = 7
     // [36] load::status = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z status
@@ -965,7 +969,7 @@ load: {
 }
   // strlen
 // Computes the length of the string str up to but not including the terminating null character.
-// strlen(byte* zp(2) str)
+// __zp(4) unsigned int strlen(__zp(2) char *str)
 strlen: {
     .label len = 4
     .label str = 2
@@ -1064,77 +1068,77 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-const nomodify byte GREEN = 5
-const nomodify byte* LOAD_SPRITE = (byte*) 12288
-const nomodify word OFFSET_SPRITE_PTRS = $3f8
-const byte OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-const byte OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-const nomodify byte* SCREEN = (byte*) 1024
-const byte* SPRITE[]  = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
+__constant const char GREEN = 5
+__constant char * const LOAD_SPRITE = (char *) 12288
+__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+__constant char * const SCREEN = (char *) 1024
+__constant char SPRITE[] = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
     .for (var y=0; y<21; y++)
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
  }}
-const nomodify byte* SPRITES_COLOR = (byte*) 53287
-const nomodify byte* SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
-const nomodify byte* SPRITES_XPOS = (byte*) 53248
-const nomodify byte* SPRITES_YPOS = (byte*) 53249
-const nomodify struct MOS6569_VICII* VICII = (struct MOS6569_VICII*) 53248
-void error(volatile byte error::err)
-volatile byte error::err loadstore zp[1]:6 2.0
-byte load(volatile byte* load::address , volatile byte load::verify)
-volatile byte* load::address loadstore zp[2]:10 3.6666666666666665
-byte load::return
-byte load::return#0 reg byte a 22.0
-byte load::return#1 reg byte a 202.0
-byte load::return#2 reg byte a 37.33333333333333
-volatile byte load::status loadstore zp[1]:14 101.0
-volatile byte load::verify loadstore zp[1]:12 5.5
-byte loadFileToMemory(byte loadFileToMemory::device , byte* loadFileToMemory::filename , byte* loadFileToMemory::address)
-byte* loadFileToMemory::address
-byte loadFileToMemory::device
-const byte loadFileToMemory::device#0 device = 8
-byte* loadFileToMemory::filename
-byte loadFileToMemory::return
-byte loadFileToMemory::return#0 reg byte a 4.0
-byte loadFileToMemory::return#1 reg byte a 4.333333333333333
+__constant char * const SPRITES_COLOR = (char *) 53287
+__constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
+__constant char * const SPRITES_XPOS = (char *) 53248
+__constant char * const SPRITES_YPOS = (char *) 53249
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+void error(volatile char err)
+__loadstore volatile char error::err // zp[1]:14 2.0
+char load(char * volatile address , volatile char verify)
+__loadstore char * volatile load::address // zp[2]:12 3.6666666666666665
+char load::return
+char load::return#0 // reg byte a 22.0
+char load::return#1 // reg byte a 202.0
+char load::return#2 // reg byte a 37.33333333333333
+__loadstore volatile char load::status // zp[1]:7 101.0
+__loadstore volatile char load::verify // zp[1]:11 5.5
+char loadFileToMemory(char device , char *filename , char *address)
+char *loadFileToMemory::address
+char loadFileToMemory::device
+__constant char loadFileToMemory::device#0 = 8 // device
+char *loadFileToMemory::filename
+char loadFileToMemory::return
+char loadFileToMemory::return#0 // reg byte a 4.0
+char loadFileToMemory::return#1 // reg byte a 4.333333333333333
 void main()
-const byte* main::filename[7]  = "SPRITE"
-byte main::status
-byte main::status#0 reg byte x 2.0
-byte main::toSpritePtr1_return
-const byte main::toSpritePtr1_return#0 toSpritePtr1_return = (byte)(word)LOAD_SPRITE/$40
-byte* main::toSpritePtr1_sprite
-void setlfs(volatile byte setlfs::device)
-volatile byte setlfs::device loadstore zp[1]:9 11.0
-void setnam(volatile byte* setnam::filename)
-word~ setnam::$0 zp[2]:4 101.0
-volatile byte* setnam::filename loadstore zp[2]:7 18.666666666666664
-volatile byte setnam::filename_len loadstore zp[1]:13 101.0
-word strlen(byte* strlen::str)
-word strlen::len
-word strlen::len#1 len zp[2]:4 10001.0
-word strlen::len#2 len zp[2]:4 5025.75
-word strlen::return
-word strlen::return#2 return zp[2]:4 202.0
-byte* strlen::str
-byte* strlen::str#0 str zp[2]:2 20002.0
-byte* strlen::str#1 str zp[2]:2 551.0
-byte* strlen::str#2 str zp[2]:2 10334.666666666666
+__constant char main::filename[7] = "SPRITE"
+char main::status
+char main::status#0 // reg byte x 2.0
+char main::toSpritePtr1_return
+__constant char main::toSpritePtr1_return#0 = (char)(unsigned int)LOAD_SPRITE/$40 // toSpritePtr1_return
+char *main::toSpritePtr1_sprite
+void setlfs(volatile char device)
+__loadstore volatile char setlfs::device // zp[1]:10 11.0
+void setnam(char * volatile filename)
+unsigned int setnam::$0 // zp[2]:4 101.0
+__loadstore char * volatile setnam::filename // zp[2]:8 18.666666666666664
+__loadstore volatile char setnam::filename_len // zp[1]:6 101.0
+unsigned int strlen(char *str)
+unsigned int strlen::len
+unsigned int strlen::len#1 // len zp[2]:4 10001.0
+unsigned int strlen::len#2 // len zp[2]:4 5025.75
+unsigned int strlen::return
+unsigned int strlen::return#2 // return zp[2]:4 202.0
+char *strlen::str
+char *strlen::str#0 // str zp[2]:2 20002.0
+char *strlen::str#1 // str zp[2]:2 551.0
+char *strlen::str#2 // str zp[2]:2 10334.666666666666
 
 zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ]
 zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 setnam::$0 ]
 reg byte a [ loadFileToMemory::return#0 ]
 reg byte x [ main::status#0 ]
-zp[1]:6 [ error::err ]
-zp[2]:7 [ setnam::filename ]
-zp[1]:9 [ setlfs::device ]
-zp[2]:10 [ load::address ]
-zp[1]:12 [ load::verify ]
+zp[1]:14 [ error::err ]
+zp[2]:8 [ setnam::filename ]
+zp[1]:10 [ setlfs::device ]
+zp[2]:12 [ load::address ]
+zp[1]:11 [ load::verify ]
 reg byte a [ load::return#0 ]
 reg byte a [ loadFileToMemory::return#1 ]
-zp[1]:13 [ setnam::filename_len ]
-zp[1]:14 [ load::status ]
+zp[1]:6 [ setnam::filename_len ]
+zp[1]:7 [ load::status ]
 reg byte a [ load::return#1 ]
 reg byte a [ load::return#2 ]
 
@@ -1161,15 +1165,18 @@ Score: 720
 :BasicUpstart(main)
 .segment Code
   // Global Constants & labels
-  // The offset of the sprite pointers from the screen start address
+  /// The offset of the sprite pointers from the screen start address
   .const OFFSET_SPRITE_PTRS = $3f8
   .const GREEN = 5
   .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
+  /// Sprite Y position register for sprite #0
   .label SPRITES_YPOS = $d001
+  /// Sprite colors register for sprite #0
   .label SPRITES_COLOR = $d027
-  // The VIC-II MOS 6567/6569
+  /// The VIC-II MOS 6567/6569
   .label VICII = $d000
   // Address to load to
   .label LOAD_SPRITE = $3000
@@ -1179,12 +1186,12 @@ Score: 720
   // main
 main: {
     .const toSpritePtr1_return = LOAD_SPRITE/$40
-    // loadFileToMemory(8, "SPRITE", LOAD_SPRITE)
-    // [1] call loadFileToMemory 
+    // char status = loadFileToMemory(8, "SPRITE", LOAD_SPRITE)
+    // [1] call loadFileToMemory
+    // Load sprite file into memory
     jsr loadFileToMemory
     // [2] loadFileToMemory::return#0 = loadFileToMemory::return#1
     // main::@4
-    // status = loadFileToMemory(8, "SPRITE", LOAD_SPRITE)
     // [3] main::status#0 = loadFileToMemory::return#0 -- vbuxx=vbuaa 
     tax
     // if(status!=0xff)
@@ -1193,18 +1200,18 @@ main: {
     beq __b1
     // main::@2
     // VICII->BORDER_COLOR = 0x02
-    // [5] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 -- _deref_pbuc1=vbuc2 
+    // [5] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2 -- _deref_pbuc1=vbuc2 
     lda #2
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR
     // error(status)
     // [6] error::err = main::status#0 -- vbuz1=vbuxx 
     stx.z error.err
-    // [7] call error 
+    // [7] call error
     jsr error
     // main::@1
   __b1:
     // VICII->SPRITES_ENABLE = %00000001
-    // [8] *((byte*)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 -- _deref_pbuc1=vbuc2 
+    // [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 -- _deref_pbuc1=vbuc2 
     // Show the loaded sprite on screen
     lda #1
     sta VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE
@@ -1241,6 +1248,7 @@ main: {
 // Returns a status:
 // - 0xff: Success
 // - other: Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+// __register(A) char loadFileToMemory(char device, char *filename, char *address)
 loadFileToMemory: {
     .const device = 8
     // setnam(filename)
@@ -1249,14 +1257,14 @@ loadFileToMemory: {
     sta.z setnam.filename
     lda #>main.filename
     sta.z setnam.filename+1
-    // [16] call setnam 
+    // [16] call setnam
     jsr setnam
     // loadFileToMemory::@1
     // setlfs(device)
     // [17] setlfs::device = loadFileToMemory::device#0 -- vbuz1=vbuc1 
     lda #device
     sta.z setlfs.device
-    // [18] call setlfs 
+    // [18] call setlfs
     jsr setlfs
     // loadFileToMemory::@2
     // load(address, 0)
@@ -1268,7 +1276,7 @@ loadFileToMemory: {
     // [20] load::verify = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z load.verify
-    // [21] call load 
+    // [21] call load
     jsr load
     // [22] load::return#0 = load::return#2
     // loadFileToMemory::@3
@@ -1281,9 +1289,9 @@ loadFileToMemory: {
   // error
 // Basic ERROR function
 // ERROR. Show error.
-// error(byte zp(6) err)
+// void error(__zp($e) volatile char err)
 error: {
-    .label err = 6
+    .label err = $e
     // asm
     // asm { ldxerr jsr$a437  }
     ldx err
@@ -1296,10 +1304,10 @@ error: {
   // setnam
 // Kernal SETNAM function
 // SETNAM. Set file name parameters.
-// setnam(byte* zp(7) filename)
+// void setnam(__zp(8) char * volatile filename)
 setnam: {
-    .label filename = 7
-    .label filename_len = $d
+    .label filename = 8
+    .label filename_len = 6
     .label __0 = 4
     // strlen(filename)
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
@@ -1307,15 +1315,15 @@ setnam: {
     sta.z strlen.str
     lda.z filename+1
     sta.z strlen.str+1
-    // [28] call strlen 
+    // [28] call strlen
     // [41] phi from setnam to strlen [phi:setnam->strlen]
     jsr strlen
     // strlen(filename)
     // [29] strlen::return#2 = strlen::len#2
     // setnam::@1
     // [30] setnam::$0 = strlen::return#2
-    // filename_len = (char)strlen(filename)
-    // [31] setnam::filename_len = (byte)setnam::$0 -- vbuz1=_byte_vwuz2 
+    // char filename_len = (char)strlen(filename)
+    // [31] setnam::filename_len = (char)setnam::$0 -- vbuz1=_byte_vwuz2 
     lda.z __0
     sta.z filename_len
     // asm
@@ -1330,9 +1338,9 @@ setnam: {
 }
   // setlfs
 // SETLFS. Set file parameters.
-// setlfs(byte zp(9) device)
+// void setlfs(__zp($a) volatile char device)
 setlfs: {
-    .label device = 9
+    .label device = $a
     // asm
     // asm { ldxdevice lda#1 ldy#0 jsr$ffba  }
     ldx device
@@ -1349,12 +1357,12 @@ setlfs: {
 // - verify: 0 = Load, 1-255 = Verify
 //
 // Returns a status, 0xff: Success other: Kernal Error Code
-// load(byte* zp($a) address, byte zp($c) verify)
+// __register(A) char load(__zp($c) char * volatile address, __zp($b) volatile char verify)
 load: {
-    .label address = $a
-    .label verify = $c
-    .label status = $e
-    // status
+    .label address = $c
+    .label verify = $b
+    .label status = 7
+    // char status
     // [36] load::status = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z status
@@ -1378,7 +1386,7 @@ load: {
 }
   // strlen
 // Computes the length of the string str up to but not including the terminating null character.
-// strlen(byte* zp(2) str)
+// __zp(4) unsigned int strlen(__zp(2) char *str)
 strlen: {
     .label len = 4
     .label str = 2

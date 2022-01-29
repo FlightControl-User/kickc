@@ -2,9 +2,9 @@
 #include <c64dtv.h>
 
 // Plane with the screen
-byte* const SCREEN = $7c00;
+byte* const SCREEN = (byte*)$7c00;
 // Plane with all pixels
-byte* const CHARSET8 = $8000;
+byte* const CHARSET8 = (byte*)$8000;
 
 void main() {
     asm { sei }  // Disable normal interrupt (prevent keyboard reading glitches and allows to hide basic/kernal)
@@ -16,18 +16,18 @@ void main() {
     *DTV_FEATURE = DTV_FEATURE_ENABLE;
     // 8BPP Pixel Cell Mode
     *DTV_CONTROL = DTV_HIGHCOLOR | DTV_LINEAR | DTV_CHUNKY | DTV_BADLINE_OFF;
-    *VICII_CONTROL = VICII_DEN | VICII_ECM | VICII_RSEL | 3;
+    *VICII_CONTROL1 = VICII_DEN | VICII_ECM | VICII_RSEL | 3;
     *VICII_CONTROL2 = VICII_MCM | VICII_CSEL;
     // Plane A: SCREEN
-    *DTV_PLANEA_START_LO = < SCREEN;
-    *DTV_PLANEA_START_MI = > SCREEN;
+    *DTV_PLANEA_START_LO = BYTE0(SCREEN);
+    *DTV_PLANEA_START_MI = BYTE1(SCREEN);
     *DTV_PLANEA_START_HI = 0;
     *DTV_PLANEA_STEP = 1;
     *DTV_PLANEA_MODULO_LO = 0;
     *DTV_PLANEA_MODULO_HI = 0;
     // Plane B: CHARSET8
-    *DTV_PLANEB_START_LO = < CHARSET8;
-    *DTV_PLANEB_START_MI = > CHARSET8;
+    *DTV_PLANEB_START_LO = BYTE0(CHARSET8);
+    *DTV_PLANEB_START_MI = BYTE1(CHARSET8);
     *DTV_PLANEB_START_HI = 0;
     *DTV_PLANEB_STEP = 0;
     *DTV_PLANEB_MODULO_LO = 0;
@@ -36,7 +36,7 @@ void main() {
     CIA2->PORT_A_DDR = %00000011; // Set VIC Bank bits to output - all others to input
     CIA2->PORT_A = %00000011 ^ (byte)((word)SCREEN/$4000); // Set VIC Bank
     // VIC memory
-    *VICII_MEMORY = (byte)((((word)SCREEN)&$3fff)/$40)  |   ((>(((word)SCREEN)&$3fff))/4);
+    *VICII_MEMORY = (byte)((((word)SCREEN)&$3fff)/$40)  |   ((BYTE1(((word)SCREEN)&$3fff))/4);
 
     // DTV Palette - Grey Tones
     for(byte j : 0..$f) {
@@ -59,14 +59,14 @@ void main() {
             bne stabilize
         }
 
-        *VICII_CONTROL = VICII_DEN | VICII_ECM | VICII_RSEL | 3;
+        *VICII_CONTROL1 = VICII_DEN | VICII_ECM | VICII_RSEL | 3;
         *BORDER_COLOR = 0;
         byte rst = $42;
         while(*RASTER!=rst) {}
         asm { nop nop nop nop nop nop nop nop nop nop nop nop nop nop nop nop nop nop }
         do {
             rst = *RASTER;
-            *VICII_CONTROL = VICII_DEN | VICII_ECM | VICII_RSEL | (rst&7);
+            *VICII_CONTROL1 = VICII_DEN | VICII_ECM | VICII_RSEL | (rst&7);
             *BORDER_COLOR = rst*$10;
             asm { nop nop nop nop nop nop nop nop nop nop nop nop nop nop nop }
         } while (rst!=$f2);
@@ -95,7 +95,7 @@ void gfx_init_plane_charset8() {
     // 8bpp cells for Plane B (charset) - ROM charset with 256 colors
     byte gfxbCpuBank = (byte)(CHARSET8/$4000);
     dtvSetCpuBankSegment1(gfxbCpuBank++);
-    byte* gfxa = $4000 + (((word)CHARSET8)& $3fff);
+    byte* gfxa = (char*)$4000 + (((word)CHARSET8)& $3fff);
     byte* chargen = CHARGEN+1;
     *PROCPORT = PROCPORT_RAM_CHARROM;
     byte col = 0;

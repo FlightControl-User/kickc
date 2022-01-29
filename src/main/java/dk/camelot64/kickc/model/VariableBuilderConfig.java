@@ -9,7 +9,7 @@ import java.util.*;
  * Holds settings specified using <code>#pragma var_model(...)</code>
  * The parameters to the pragma has the form <i>scope</i>_<i>type</i>_<i>optimization</i>_<i>memoryarea</i>.
  * <ul>
- *    <li><i>scope</i> is one of <i>global</i>, <i>local</i> or <i>parameter</i></li>
+ *    <li><i>scope</i> is one of <i>global</i>, <i>local</i>, <i>intermediate</i>, <i>parameter</i> or <i>member</i></li>
  *    <li><i>type</i> is one of <i>struct</i>, <i>array</i>, <i>integer</i>, <i>pointer</i></li>
  *    <li><i>optimization</i> is one of <i>ma</i> (meaning multiple-assignment or load/store), <i>ssa</i> (meaning single-static-assignment)</li>
  *    <li><i>memoryarea</i> is one of <i>zp</i> (meaning zeropage), <i>mem</i> (meaning main memory)</li>
@@ -43,7 +43,6 @@ public class VariableBuilderConfig {
     * Create variable builder configuration from a number of settings.
     * @param settings The settings.
     * @param statementSource The statement source (used for error messages)
-    * @param program The program log (used for error messages)
     * @return A variable builder configuration
     */
    public static VariableBuilderConfig fromSettings(List<String> settings, StatementSource statementSource) {
@@ -69,10 +68,9 @@ public class VariableBuilderConfig {
    public static final String SETTING_FULL = "full";
 
    /**
-    * Apply any default pre configuration of the variable builder configuration.
+    * Apply any default pre-configuration of the variable builder configuration.
     * Done as the first step when initializing a variable builder configuration
     * @param config The variable builder configuration
-    * @param log The compile log
     */
    public static void defaultPreConfig(VariableBuilderConfig config) {
       config.addSetting("ssa_zp", StatementSource.NONE);
@@ -82,7 +80,6 @@ public class VariableBuilderConfig {
     * Apply any default post configuration of the variable builder configuration.
     * Done as the last step when initializing a variable builder configuration
     * @param config The variable builder configuration
-    * @param log The compile log
     */
    public static void defaultPostConfig(VariableBuilderConfig config) {
       // Arrays are always load/store variables in main memory
@@ -93,16 +90,18 @@ public class VariableBuilderConfig {
       config.addSetting("parameter_ssa", StatementSource.NONE);
       // Pointers are always on zeropage
       config.addSetting("pointer_zp", StatementSource.NONE);
+      // Pointers are always on zeropage
+      config.addSetting("intermediate_var_zp", StatementSource.NONE);
    }
 
    /** The different scopes. */
    public enum Scope {
-      LOCAL, GLOBAL, PARAMETER, MEMBER
+      INTERMEDIATE, LOCAL, GLOBAL, PARAMETER, MEMBER
    }
 
    /** The different types. */
    public enum Type {
-      INTEGER, POINTER, STRUCT, ARRAY
+      INTEGER, POINTER, STRUCT, ARRAY, VAR
    }
 
    /** The optimizations. */
@@ -163,7 +162,10 @@ public class VariableBuilderConfig {
    /**
     * The settings
     */
-   private Map<ScopeType, Setting> settings;
+   private final Map<ScopeType, Setting> settings;
+
+   /** Should structs use a classic pointer-friendly model. Defaults to false, but can be changed using #pragma struct_model */
+   private boolean structModelClassic = false;
 
    public VariableBuilderConfig() {
       this.settings = new HashMap<>();
@@ -195,20 +197,25 @@ public class VariableBuilderConfig {
     */
    private List<Scope> getScopes(List<String> paramElements) {
       final String paramElement = paramElements.get(0);
-      if(paramElement.equals("global")) {
-         paramElements.remove(0);
-         return Arrays.asList(Scope.GLOBAL);
-      } else if(paramElement.equals("local")) {
-         paramElements.remove(0);
-         return Arrays.asList(Scope.LOCAL);
-      } else if(paramElement.equals("member")) {
-         paramElements.remove(0);
-         return Arrays.asList(Scope.MEMBER);
-      } else if(paramElement.equals("parameter")) {
-         paramElements.remove(0);
-         return Arrays.asList(Scope.PARAMETER);
-      } else
-         return Arrays.asList(Scope.values());
+      switch (paramElement) {
+         case "global":
+            paramElements.remove(0);
+            return Collections.singletonList(Scope.GLOBAL);
+         case "local":
+            paramElements.remove(0);
+            return Collections.singletonList(Scope.LOCAL);
+         case "member":
+            paramElements.remove(0);
+            return Collections.singletonList(Scope.MEMBER);
+         case "parameter":
+            paramElements.remove(0);
+            return Collections.singletonList(Scope.PARAMETER);
+         case "intermediate":
+            paramElements.remove(0);
+            return Collections.singletonList(Scope.INTERMEDIATE);
+         default:
+            return Arrays.asList(Scope.values());
+      }
    }
 
    /**
@@ -220,20 +227,25 @@ public class VariableBuilderConfig {
     */
    private List<Type> getTypes(List<String> paramElements) {
       final String paramElement = paramElements.get(0);
-      if(paramElement.equals("integer")) {
-         paramElements.remove(0);
-         return Arrays.asList(Type.INTEGER);
-      } else if(paramElement.equals("pointer")) {
-         paramElements.remove(0);
-         return Arrays.asList(Type.POINTER);
-      } else if(paramElement.equals("array")) {
-         paramElements.remove(0);
-         return Arrays.asList(Type.ARRAY);
-      } else if(paramElement.equals("struct")) {
-         paramElements.remove(0);
-         return Arrays.asList(Type.STRUCT);
-      } else
-         return Arrays.asList(Type.values());
+      switch (paramElement) {
+         case "integer":
+            paramElements.remove(0);
+            return Collections.singletonList(Type.INTEGER);
+         case "pointer":
+            paramElements.remove(0);
+            return Collections.singletonList(Type.POINTER);
+         case "array":
+            paramElements.remove(0);
+            return Collections.singletonList(Type.ARRAY);
+         case "struct":
+            paramElements.remove(0);
+            return Collections.singletonList(Type.STRUCT);
+         case "var":
+            paramElements.remove(0);
+            return Collections.singletonList(Type.VAR);
+         default:
+            return Arrays.asList(Type.values());
+      }
    }
 
    /**
@@ -258,7 +270,7 @@ public class VariableBuilderConfig {
    }
 
    /**
-    * Parses the first parameter element as a optimization.
+    * Parses the first parameter element as an optimization.
     * The optimization element is removed from the list.
     *
     * @param paramElements The parameter elements (may be modified)
@@ -289,9 +301,11 @@ public class VariableBuilderConfig {
       return settings.get(new ScopeType(scope, type));
    }
 
-   public static Scope getScope(boolean isScopeGlobal, boolean isScopeLocal, boolean isScopeParameter, boolean isScopeMember) {
+   public static Scope getScope(boolean isScopeGlobal, boolean isScopeLocal, boolean isScopeIntermediate, boolean isScopeParameter, boolean isScopeMember) {
       if(isScopeGlobal)
          return Scope.GLOBAL;
+      if(isScopeIntermediate)
+         return Scope.INTERMEDIATE;
       if(isScopeLocal)
          return Scope.LOCAL;
       if(isScopeParameter)
@@ -301,7 +315,7 @@ public class VariableBuilderConfig {
       throw new InternalError("Unknown scope!");
    }
 
-   public static Type getType(boolean isTypeInteger, boolean isTypeArray, boolean isTypePointer, boolean isTypeStruct) {
+   public static Type getType(boolean isTypeInteger, boolean isTypeArray, boolean isTypePointer, boolean isTypeStruct, boolean isTypeVar) {
       if(isTypeInteger)
          return Type.INTEGER;
       if(isTypeArray)
@@ -310,8 +324,16 @@ public class VariableBuilderConfig {
          return Type.POINTER;
       if(isTypeStruct)
          return Type.STRUCT;
+      if(isTypeVar)
+         return Type.VAR;
       throw new InternalError("Unknown type!");
    }
 
+   public boolean isStructModelClassic() {
+      return structModelClassic;
+   }
 
+   public void setStructModelClassic(boolean structModelClassic) {
+      this.structModelClassic = structModelClassic;
+   }
 }
