@@ -1,78 +1,103 @@
-// Commander X16
-// https://www.commanderx16.com/forum/index.php?/about-faq/
-// https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
+/**
+ * @file cx16.h
+ * @author Jesper Gravgaard / Sven Van de Velde
+ * @brief Contains functions to control the features of the Commander X16.
+ * Commander X16 Functions.
+ * https://www.commanderx16.com/forum/index.php?/about-faq/
+ * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
+ * @version 0.2
+ * @date 2022-01-29
+ *
+ * @copyright Copyright (c) 2022
+ *
+ */
+
 #ifndef __CX16__
 #error "Target platform must be cx16"
 #endif
-#include <cx16-vera.h>
 #include <mos6522.h>
+#include <cx16-vera.h>
 
-// The VIA#1: ROM/RAM Bank Control
-// Port A Bits 0-7 RAM bank
-// Port B Bits 0-2 ROM bank
-// Port B Bits 3-7 [TBD]
-struct MOS6522_VIA * const VIA1 = 0x9f60;
-// The VIA#2: Keyboard/Joy/Mouse
-// Port A Bit  0   KBD PS/2 DAT
-// Port A Bit  1   KBD PS/2 CLK
-// Port A Bit  2   [TBD]
-// Port A Bit  3   JOY1/2 LATCH
-// Port A Bit  4   JOY1 DATA
-// Port A Bit  5   JOY1/2 CLK
-// Port A Bit  6   JOY2 DATA
-// Port A Bit  7   [TBD]
-// Port B Bit  0   MOUSE PS/2 DAT
-// Port B Bit  1   MOUSE PS/2 CLK
-// Port B Bits 2-7 [TBD]
-// NOTE: The pin assignment of the NES/SNES controller is likely to change.
-struct MOS6522_VIA * const VIA2 = 0x9f70;
+#pragma zp_reserve(0x00..0x01, 0x80..0xA8, 0xFE, 0xFF)
 
-// Interrupt Vectors
-// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
+/**
+ * @brief The VIA#1: ROM/RAM Bank Control
+ * Port A Bits 0-7 RAM bank
+ * Port B Bits 0-2 ROM bank
+ * Port B Bits 3-7 [TBD] *  *  *  *  *
+ */
+struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
 
-// $FFFE	(ROM) Universal interrupt vector - The vector used when the HARDWARE serves IRQ interrupts
-void()** const HARDWARE_IRQ = 0xfffe;
-// $0314	(RAM) IRQ vector - The vector used when the KERNAL serves IRQ interrupts
-void()** const KERNEL_IRQ = 0x0314;
-// $0316	(RAM) BRK vector - The vector used when the KERNAL serves IRQ caused by a BRK
-void()** const KERNEL_BRK = 0x0316;
+/**
+ * @brief The VIA#2: Peripherals control
+ * Port A Bit  0   KBD PS/2 DAT
+ * Port A Bit  1   KBD PS/2 CLK
+ * Port A Bit  2   [TBD]
+ * Port A Bit  3   JOY1/2 LATCH
+ * Port A Bit  4   JOY1 DATA
+ * Port A Bit  5   JOY1/2 CLK
+ * Port A Bit  6   JOY2 DATA
+ * Port A Bit  7   [TBD]
+ * Port B Bit  0   MOUSE PS/2 DAT
+ * Port B Bit  1   MOUSE PS/2 CLK
+ * Port B Bits 2-7 [TBD]
+ * kNOTE: The pin assignment of the NES/SNES controller is likely to change.
+ */
+struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
-// VRAM Address of the default screen
-char * const DEFAULT_SCREEN = 0x0000;
-// VRAM Bank (0/1) of the default screen
-char * const DEFAULT_SCREEN_VBANK = 0;
+/// Interrupt Vectors
+/// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
 
-// Put a single byte into VRAM.
-// Uses VERA DATA0
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vaddr: The address in VRAM
-// - data: The data to put into VRAM
-void vpoke(char vbank, char* vaddr, char data);
+/**
+ * @brief Pointer to interrupt function
+ *
+ */
+typedef void (*IRQ_TYPE)(void);
 
-// Read a single byte from VRAM.
-// Uses VERA DATA0
-// - bank: Which 64K VRAM bank to put data into (0/1)
-// - addr: The address in VRAM
-// - returns: The data to put into VRAM
-char vpeek(char vbank, char* vaddr);
+// The vector used when the KERNAL serves IRQ interrupts
 
-// Copy block of memory (from RAM to VRAM)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination in VRAM.
-// - vbank: Which 64K VRAM bank to put data into (0/1)
-// - vdest: The destination address in VRAM
-// - src: The source address in RAM
-// - num: The number of bytes to copy
-void memcpy_to_vram(char vbank, void* vdest, void* src, unsigned int num );
+/// $FFFE	(ROM) Universal interrupt vector - The vector used when the HARDWARE serves IRQ interrupts
+IRQ_TYPE* const HARDWARE_IRQ = (IRQ_TYPE*)0xfffe;
+/// $0314	(RAM) IRQ vector - The vector used when the KERNAL serves IRQ interrupts
+IRQ_TYPE* const KERNEL_IRQ = (IRQ_TYPE*)0x0314;
+/// $0316	(RAM) BRK vector - The vector used when the KERNAL serves IRQ caused by a BRK
+IRQ_TYPE* const KERNEL_BRK = (IRQ_TYPE*)0x0316;
 
-// Copy block of memory (from VRAM to VRAM)
-// Copies the values from the location pointed by src to the location pointed by dest.
-// The method uses the VERA access ports 0 and 1 to copy data from and to in VRAM.
-// - src_bank:  64K VRAM bank number to copy from (0/1).
-// - src: pointer to the location to copy from. Note that the address is a 16 bit value!
-// - src_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - dest_bank:  64K VRAM bank number to copy to (0/1).
-// - dest: pointer to the location to copy to. Note that the address is a 16 bit value!
-// - dest_increment: the increment indicator, VERA needs this because addressing increment is automated by VERA at each access.
-// - num: The number of bytes to copy
-void memcpy_in_vram(char dest_bank, void *dest, char dest_increment, char src_bank, void *src, char src_increment, unsigned int num );
+
+byte const CX16_ROM_KERNAL = 0;
+byte const CX16_ROM_BASIC = 4;
+
+/// VRAM Address of the default screen
+char * const DEFAULT_SCREEN = (char*)0x0000;
+/// VRAM Bank (0/1) of the default screen
+char * const DEFAULT_SCREEN_VBANK = (char*)0;
+
+typedef unsigned char    bram_bank_t;             ///< Represents a bank in banked ram.
+typedef unsigned char    brom_bank_t;             ///< Represents a bank in banked rom.
+typedef unsigned char    vram_bank_t;             ///< Represents a bank in vera ram.
+typedef void*            ram_ptr_t;               ///< Expresses a pointer to a location in main ram of the CX16..
+typedef unsigned char*   bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
+typedef unsigned int     vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
+
+inline bram_bank_t         bank_set_bram(bram_bank_t bank);
+inline bram_bank_t         bank_get_bram();
+inline bram_ptr_t          bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
+inline brom_bank_t         bank_set_brom(unsigned char bank);
+inline brom_bank_t         bank_get_brom();
+
+
+unsigned int load_bram(char channel, char device, char secondary, char* filename, bram_bank_t bank, bram_ptr_t sptr);
+
+void vpoke(vram_bank_t vbank, char* vaddr, char data);
+char vpeek(vram_bank_t vbank, char* vaddr);
+
+void memcpy_vram_ram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, ram_ptr_t sptr_ram, unsigned int num);
+void memcpy_ram_vram(ram_ptr_t dptr, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num);
+void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num);
+void memcpy8_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char num8);
+void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num16);
+void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char dinc, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char sinc, unsigned int num );
+void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, word num);
+
+
 
