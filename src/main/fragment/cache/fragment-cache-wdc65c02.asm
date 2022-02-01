@@ -416,32 +416,26 @@ sta {z1}+1
 ldy #{c1}
 lda ({z2}),y
 sta {m1}
-//FRAGMENT pwsz1_derefidx_vbuc1=pwsz1_derefidx_vbuc1_plus_vbsm2
-ldy #{c1}
-lda {m2}
+//FRAGMENT vwsm1=vwsm2_plus_vbsm3
+lda {m3}
 sta $ff
 clc
-adc ({z1}),y
-sta ({z1}),y
-iny
+adc {m2}
+sta {m1}
 lda $ff
 ora #$7f
 bmi !+
 lda #0
 !:
-adc ({z1}),y
-sta ({z1}),y
-//FRAGMENT pwsz1_derefidx_vbuc1_gt_vbsc2_then_la1
-ldy #{c1}
-lda {z1}
-sta $fe
-lda {z1}+1
-sta $ff
-lda #<{c2}
-cmp ($fe),y
-iny
-lda #>{c2}
-sbc ($fe),y
+adc {m2}+1
+sta {m1}+1
+//FRAGMENT vwsm1_gt_vbsc1_then_la1
+NO_SYNTHESIS
+//FRAGMENT vwsm1_gt_vwsc1_then_la1
+lda #<{c1}
+cmp {m1}
+lda #>{c1}
+sbc {m1}+1
 bvc !+
 eor #$80
 !:
@@ -460,6 +454,11 @@ sta {z1}
 iny
 lda ({z2}),y
 sta {z1}+1
+//FRAGMENT vwsm1=vwsm2
+lda {m2}
+sta {m1}
+lda {m2}+1
+sta {m1}+1
 //FRAGMENT vwum1=_deref_pwuz2
 ldy #0
 lda ({z2}),y
@@ -1161,17 +1160,6 @@ sta ({z1}),y
 iny
 lda #>{c2}
 sta ({z1}),y
-//FRAGMENT vwsm1_gt_vbsc1_then_la1
-NO_SYNTHESIS
-//FRAGMENT vwsm1_gt_vwsc1_then_la1
-lda #<{c1}
-cmp {m1}
-lda #>{c1}
-sbc {m1}+1
-bvc !+
-eor #$80
-!:
-bmi {la1}
 //FRAGMENT vwsm1_lt_vwsc1_then_la1
 lda {m1}
 cmp #<{c1}
@@ -1181,11 +1169,6 @@ bvc !+
 eor #$80
 !:
 bmi {la1}
-//FRAGMENT vwsm1=vwsm2
-lda {m2}
-sta {m1}
-lda {m2}+1
-sta {m1}+1
 //FRAGMENT vwum1=vwum2_plus_vbuc1
 lda #{c1}
 clc
@@ -1767,6 +1750,15 @@ sta {m1}
 bcc !+
 inc {m1}+1
 !:
+//FRAGMENT pssz1=qssz1_derefidx_vbuc1
+ldy #{c1}
+lda ({z1}),y
+pha
+iny
+lda ({z1}),y
+sta {z1}+1
+pla
+sta {z1}
 //FRAGMENT pwuz1=pwuz1_plus_vbuc1
 lda #{c1}
 clc
@@ -1837,6 +1829,19 @@ sta {z1}
 bcc !+
 inc {z1}+1
 !:
+//FRAGMENT vwsm1=vwsm1_plus_vbsm2
+lda {m2}
+sta $ff
+clc
+adc {m1}
+sta {m1}
+lda $ff
+ora #$7f
+bmi !+
+lda #0
+!:
+adc {m1}+1
+sta {m1}+1
 //FRAGMENT vwum1=vwum1_rol_3
 asl {m1}
 rol {m1}+1
@@ -1999,38 +2004,3 @@ asl {m1}
 rol {m1}+1
 asl {m1}
 rol {m1}+1
-//FRAGMENT vwsm1=vwsm2_plus_vbsm3
-lda {m3}
-sta $ff
-clc
-adc {m2}
-sta {m1}
-lda $ff
-ora #$7f
-bmi !+
-lda #0
-!:
-adc {m2}+1
-sta {m1}+1
-//FRAGMENT pssz1=qssz1_derefidx_vbuc1
-ldy #{c1}
-lda ({z1}),y
-pha
-iny
-lda ({z1}),y
-sta {z1}+1
-pla
-sta {z1}
-//FRAGMENT vwsm1=vwsm1_plus_vbsm2
-lda {m2}
-sta $ff
-clc
-adc {m1}
-sta {m1}
-lda $ff
-ora #$7f
-bmi !+
-lda #0
-!:
-adc {m1}+1
-sta {m1}+1

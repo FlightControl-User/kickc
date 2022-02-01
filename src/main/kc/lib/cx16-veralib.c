@@ -716,7 +716,7 @@ inline vera_map_offset vera_layer0_get_mapbase_offset() {
  *
  * @return vera_offset Offset in vera vram of the specified bank.
  */
-inline vera_offset vera_layer1_get_mapbase_offset() {
+inline vera_map_offset vera_layer1_get_mapbase_offset() {
     return vera_mapbase_offset[1];
 }
 
