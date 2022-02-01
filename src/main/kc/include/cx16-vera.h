@@ -275,6 +275,7 @@ struct VERA_SPRITE {
 // xBPP sprite modes
 unsigned int const VERA_SPRITE_4BPP = 0x0000;
 unsigned int const VERA_SPRITE_8BPP = 0x8000;
+unsigned int const VERA_SPRITE_MASKBPP = 0x8000;
 
 // Sprite flip
 char const VERA_SPRITE_HFLIP = 0x01; // Horizontal flip of sprite

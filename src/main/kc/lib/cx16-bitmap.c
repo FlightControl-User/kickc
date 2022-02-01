@@ -33,7 +33,11 @@ const signed byte bitshifts[5] = {7, 6, 4, 0};
 void bitmap_init(byte layer, dword address) {
     __bitmap_address = address;
     __bitmap_layer = layer;
-    __bitmap_color_depth = vera_layer_get_color_depth(__bitmap_layer);
+    if(layer) {
+        __bitmap_color_depth = vera_layer1_get_color_depth();
+    } else {
+        __bitmap_color_depth = vera_layer0_get_color_depth();
+    }
     __bitmap_hscale = vera_display_get_hscale(); // Returns 1 when 640 and 2 when 320.
     __bitmap_vscale = vera_display_get_vscale(); // Returns 1 when 480 and 2 when 240.
 
