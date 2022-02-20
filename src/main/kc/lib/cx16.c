@@ -27,8 +27,13 @@
  * @return unsigned char The old bank.
  */
 inline unsigned char  bank_set_bram(bram_bank_t bank) {
+    #ifdef X16_R38
     char current_bank = VIA1->PORT_A;
     VIA1->PORT_A = bank;
+    #else
+    char current_bank = BRAM;
+    BRAM = bank;
+    #endif
     return current_bank;
 }
 
@@ -42,8 +47,74 @@ inline unsigned char  bank_set_bram(bram_bank_t bank) {
  * @return unsigned char The current active bank.
  */
 inline unsigned char  bank_get_bram() {
+    #ifdef X16_R38
     return VIA1->PORT_A;
+    #else
+    return BRAM;
+    #endif
+} 
+
+/**
+ * @brief Set the active banked rom on the X16.
+ * 
+ * There are several banked roms available between 0xC000 and 0xFFFF.
+ * 
+ * Bank	Name	Description
+ * 0	KERNAL	character sets (uploaded into VRAM), MONITOR, KERNAL
+ * 1	KEYBD	Keyboard layout tables
+ * 2	CBDOS	The computer-based CBM-DOS for FAT32 SD cards
+ * 3	GEOS	GEOS KERNAL
+ * 4	BASIC	BASIC interpreter
+ * 5	MONITOR	Machine Language Monitor
+ * 
+ * Detailed documentation in the CX16 programmers reference:
+ * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
+ * 
+ * Note: This method will change when R39 is released, 
+ * as the bank is modified using zero page 0x01, instead of the VIA.
+ * 
+ * @param bank Switch to this bank.
+ * @return unsigned char The old bank.
+ */
+inline brom_bank_t bank_set_brom(brom_bank_t bank) {
+    #ifdef X16_R38
+    char current_bank = VIA1->PORT_B;
+    VIA1->PORT_B = bank;
+    #else
+    char current_bank = BROM;
+    BROM = bank;
+    #endif
+    return current_bank;
 }
+
+/**
+ * @brief Get the active banked rom on the X16.
+ * There are several banked roms available between 0xC000 and 0xFFFF.
+ * 
+ * Bank	Name	Description
+ * 0	KERNAL	character sets (uploaded into VRAM), MONITOR, KERNAL
+ * 1	KEYBD	Keyboard layout tables
+ * 2	CBDOS	The computer-based CBM-DOS for FAT32 SD cards
+ * 3	GEOS	GEOS KERNAL
+ * 4	BASIC	BASIC interpreter
+ * 5	MONITOR	Machine Language Monitor
+ * 
+ * Detailed documentation in the CX16 programmers reference:
+ * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
+ * 
+ * Note: This method will change when R39 is released, 
+ * as the bank is modified using zero page 0x01, instead of the VIA.
+ * 
+ * @return unsigned char The current active bank.
+ */
+char bank_get_brom() {
+    #ifdef X16_R38
+    return VIA1->PORT_B;
+    #else
+    return BROM;
+    #endif
+}
+
 
 // Increase a cx16 banked pointer, so that the bank setting evolves with the increment.
 /**
@@ -71,58 +142,6 @@ inline bram_ptr_t bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
 
     return (bram_ptr_t)rptr;
 
-}
-
-/**
- * @brief Set the active banked rom on the X16.
- * 
- * There are several banked roms available between 0xC000 and 0xFFFF.
- * 
- * Bank	Name	Description
- * 0	KERNAL	character sets (uploaded into VRAM), MONITOR, KERNAL
- * 1	KEYBD	Keyboard layout tables
- * 2	CBDOS	The computer-based CBM-DOS for FAT32 SD cards
- * 3	GEOS	GEOS KERNAL
- * 4	BASIC	BASIC interpreter
- * 5	MONITOR	Machine Language Monitor
- * 
- * Detailed documentation in the CX16 programmers reference:
- * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
- * 
- * Note: This method will change when R39 is released, 
- * as the bank is modified using zero page 0x01, instead of the VIA.
- * 
- * @param bank Switch to this bank.
- * @return unsigned char The old bank.
- */
-char bank_set_brom(char bank) {
-    char current_bank = VIA1->PORT_B;
-    VIA1->PORT_B = bank;
-    return current_bank;
-}
-
-/**
- * @brief Get the active banked rom on the X16.
- * There are several banked roms available between 0xC000 and 0xFFFF.
- * 
- * Bank	Name	Description
- * 0	KERNAL	character sets (uploaded into VRAM), MONITOR, KERNAL
- * 1	KEYBD	Keyboard layout tables
- * 2	CBDOS	The computer-based CBM-DOS for FAT32 SD cards
- * 3	GEOS	GEOS KERNAL
- * 4	BASIC	BASIC interpreter
- * 5	MONITOR	Machine Language Monitor
- * 
- * Detailed documentation in the CX16 programmers reference:
- * https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md
- * 
- * Note: This method will change when R39 is released, 
- * as the bank is modified using zero page 0x01, instead of the VIA.
- * 
- * @return unsigned char The current active bank.
- */
-char bank_get_brom() {
-    return VIA1->PORT_B;
 }
 
 

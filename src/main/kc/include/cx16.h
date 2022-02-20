@@ -45,6 +45,9 @@ struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
+__address(0) char BRAM;
+__address(1) char BROM;
+
 /// Interrupt Vectors
 /// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
 
@@ -82,7 +85,7 @@ typedef unsigned int     vram_offset_t;           ///< Expresses an offset locat
 inline bram_bank_t         bank_set_bram(bram_bank_t bank);
 inline bram_bank_t         bank_get_bram();
 inline bram_ptr_t          bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
-inline brom_bank_t         bank_set_brom(unsigned char bank);
+inline brom_bank_t         bank_set_brom(brom_bank_t bank);
 inline brom_bank_t         bank_get_brom();
 
 
