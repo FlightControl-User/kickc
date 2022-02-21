@@ -240,7 +240,7 @@ inline void vera_sprite_height_32(vera_sprite_offset sprite_offset);
 inline void vera_sprite_height_64(vera_sprite_offset sprite_offset);
 void vera_sprite_height(vera_sprite_offset sprite_offset, char height);
 inline void vera_sprite_palette_offset(vera_sprite_offset sprite_offset, vera_palette_offset palette_offset);
-inline void vera_sprite_collision_mask(vera_sprite_offset sprite_offset, vera_collision_mask mask);
+inline void vera_sprite_set_collision_mask(vera_sprite_offset sprite_offset, vera_collision_mask mask);
 inline void vera_sprites_show();
 inline void vera_sprites_hide();
 
@@ -248,6 +248,8 @@ inline void vera_sprites_collision_on();
 inline void vera_sprites_collision_off();
 inline char vera_sprite_is_collision();
 inline void vera_sprite_collision_clear();
+inline unsigned char vera_sprite_get_collision();
+
 
 inline void vera_sprite_buffer_read(vera_sprite_buffer_t sprite_buffer);
 inline void vera_sprite_buffer_write(vera_sprite_buffer_t sprite_buffer);

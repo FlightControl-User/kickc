@@ -1414,18 +1414,20 @@ inline void vera_sprite_height(vera_sprite_offset sprite_offset, char height) {
  */
 inline void vera_sprite_palette_offset(vera_sprite_offset sprite_offset, vera_palette_offset palette_offset) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+7, vera_inc_0);
-    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_PALETTE_OFFSET_MASK | palette_offset;
+    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_PALETTE_OFFSET_MASK; 
+    *VERA_DATA0 |= palette_offset;
 }
 
 /**
  * @brief Set the collision mask for a sprite.
  *
  * @param sprite_offset The sprite offset in vera ram.
- * @param mask The collision mask, a byte containing 4 bits in the lower tetrade indicating the groups for which collision detection will be performed.
+ * @param mask The collision mask, a byte containing 4 bits in the higher tetrade indicating the groups for which collision detection will be performed.
  */
-inline void vera_sprite_collision_mask(vera_sprite_offset sprite_offset, vera_collision_mask mask) {
+inline void vera_sprite_set_collision_mask(vera_sprite_offset sprite_offset, vera_collision_mask mask) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+6, vera_inc_0);
-    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_COLLISION_MASK | mask << 4;
+    *VERA_DATA0 = *VERA_DATA0 & ~VERA_SPRITE_COLLISION_MASK;
+    *VERA_DATA0 |= mask;
 }
 
 
@@ -1497,6 +1499,16 @@ inline void vera_sprites_collision_off() {
  */
 inline char vera_sprite_is_collision() {
     return(char)(*VERA_ISR & VERA_SPRITES_COLLISIONS);
+}
+
+
+/**
+ * @brief Returns the groups in collision.
+ *
+ * @return Groups in collision, which are the upper 4 bits of ISR.
+ */
+inline unsigned char vera_sprite_get_collision() {
+    return(unsigned char)(*VERA_ISR & 0b11110000);
 }
 
 
