@@ -182,7 +182,8 @@ char cbm_k_load(char* address, char verify) {
 char getin() {
     char ch;
     bram_bank_t bnk;
-    bnk = bank_set_bram(0);
+    bnk = bank_get_bram();
+    bank_set_bram(0);
     asm {
         jsr $ffe4
         sta ch

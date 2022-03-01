@@ -18,7 +18,7 @@
 #include <mos6522.h>
 #include <cx16-vera.h>
 
-#pragma zp_reserve(0x00..0x01, 0x80..0xA8, 0xFE, 0xFF)
+#pragma zp_reserve(0x00..0x01, 0x80..0xA8, 0xFC, 0xFF)
 
 /**
  * @brief The VIA#1: ROM/RAM Bank Control
@@ -82,11 +82,11 @@ typedef void*            ram_ptr_t;               ///< Expresses a pointer to a 
 typedef unsigned char*   bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
 typedef unsigned int     vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
 
-inline bram_bank_t         bank_set_bram(bram_bank_t bank);
-inline bram_bank_t         bank_get_bram();
-inline bram_ptr_t          bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
-inline brom_bank_t         bank_set_brom(brom_bank_t bank);
-inline brom_bank_t         bank_get_brom();
+inline void             bank_set_bram(bram_bank_t bank);
+inline bram_bank_t      bank_get_bram();
+inline bram_ptr_t       bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
+inline void             bank_set_brom(brom_bank_t bank);
+inline brom_bank_t      bank_get_brom();
 
 
 unsigned int load_bram(char channel, char device, char secondary, char* filename, bram_bank_t bank, bram_ptr_t sptr);

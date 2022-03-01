@@ -24,17 +24,13 @@
  * as the bank is modified using zero page 0x00, instead of the VIA.
  * 
  * @param bank Switch to this bank.
- * @return unsigned char The old bank.
  */
-inline unsigned char  bank_set_bram(bram_bank_t bank) {
+inline void bank_set_bram(bram_bank_t bank) {
     #ifdef X16_R38
-    char current_bank = VIA1->PORT_A;
     VIA1->PORT_A = bank;
     #else
-    char current_bank = BRAM;
     BRAM = bank;
     #endif
-    return current_bank;
 }
 
 /**
@@ -74,17 +70,13 @@ inline unsigned char  bank_get_bram() {
  * as the bank is modified using zero page 0x01, instead of the VIA.
  * 
  * @param bank Switch to this bank.
- * @return unsigned char The old bank.
  */
-inline brom_bank_t bank_set_brom(brom_bank_t bank) {
+inline void bank_set_brom(brom_bank_t bank) {
     #ifdef X16_R38
-    char current_bank = VIA1->PORT_B;
     VIA1->PORT_B = bank;
     #else
-    char current_bank = BROM;
     BROM = bank;
     #endif
-    return current_bank;
 }
 
 /**
@@ -163,7 +155,8 @@ unsigned int load_bram(char channel, char device, char secondary, char* filename
     char ch = 0;
     unsigned int size = 0;
 
-    byte bank_old = bank_set_bram(bank);
+    byte bank_old = bank_get_bram();
+    bank_set_bram(bank);
 
     cbm_k_setnam(filename);
     cbm_k_setlfs(channel, device, secondary);
@@ -327,7 +320,8 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
 
     vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
 
-    byte bank = bank_set_bram(sbank_bram);
+    byte bank = bank_get_bram();
+    bank_set_bram(sbank_bram);
 
     byte* ptr = (byte*)sptr_bram;
     for(unsigned int i=0; i<num; i++) {
