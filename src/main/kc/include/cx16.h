@@ -18,7 +18,7 @@
 #include <mos6522.h>
 #include <cx16-vera.h>
 
-#pragma zp_reserve(0x00..0x01, 0x80..0xA8, 0xFC, 0xFF)
+#pragma zp_reserve(0x00..0x01, 0x80..0xA8)
 
 /**
  * @brief The VIA#1: ROM/RAM Bank Control
@@ -89,7 +89,10 @@ inline void             bank_set_brom(brom_bank_t bank);
 inline brom_bank_t      bank_get_brom();
 
 
-unsigned int load_bram(char channel, char device, char secondary, char* filename, bram_bank_t bank, bram_ptr_t sptr);
+unsigned int open_file(char channel, char device, char secondary, char*filename);
+unsigned int load_file_bram(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, unsigned int size);
+unsigned int close_file(char channel, char device, char secondary);
+unsigned int load_file(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr);
 
 void vpoke(vram_bank_t vbank, char* vaddr, char data);
 char vpeek(vram_bank_t vbank, char* vaddr);

@@ -14,6 +14,22 @@ const unsigned int CBM_CLRCHN = 0xFFCC; ///< Close all logical files.
 const unsigned int CBM_LOAD   = 0xFFD5; ///< Load a logical file.
 const unsigned int CBM_PLOT   = 0xFFF0; ///< Set or get current cursor location.
 
+void cbm_k_setlfs(char channel, char device, char command);
+void cbm_k_setnam(char* filename);
+char cbm_k_open();
+char cbm_k_close(char channel);
+char cbm_k_chkin(char channel);
+char cbm_k_chrin();
+char cbm_k_readst();
+char cbm_k_load(char* address, char verify);
+char getin();
+void cbm_k_getcurx();
+void cbm_k_getcury();
+
+
+
+
+
 
 
 #if defined(__CX16__)

@@ -73,7 +73,7 @@ typedef char vera_scroll; ///< Expresses a scroll position of a layer.
 typedef unsigned char vera_sprite_id; ///< Expresses a sprite identifier.
 typedef unsigned int vera_sprite_offset; ///< Expresses a sprite offset in vera memory.
 typedef unsigned int vera_sprite_image_offset; ///< Expresses a sprite image offset in vera memory, aligned to 32 chars.
-typedef signed int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
+typedef unsigned int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
 typedef char vera_palette_offset; ///< Expresses a palette offset, which is a number between 0 and 15.
 typedef char vera_collision_mask; ///< Expresses the collision mask, with the lower 4 bits indicating the selection of the 4 groups to perform the collision detection.
 
@@ -83,6 +83,8 @@ inline void vera_vram_data0_bank_offset(vera_bank bank, vera_offset offset, enum
 inline void vera_vram_data1_bank_offset(vera_bank bank, vera_offset offset, enum vera_inc_dec inc_dec);
 
 /// --- VERA active display management ---
+
+// #define vera_vram_data0_bank_offset(bank, offset, inc_dec) *VERA_CTRL &= ~VERA_ADDRSEL; *VERA_ADDRX_L = BYTE0(offset); *VERA_ADDRX_M = BYTE1(offset); *VERA_ADDRX_H = bank | inc_dec;
 
 
 
@@ -211,7 +213,8 @@ inline void vera_sprite_set_image_offset(vera_sprite_offset sprite_offset, vera_
 
 inline void vera_sprite_address(vera_sprite_offset sprite_offset, unsigned long address);
 inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank bank, vera_offset offfset);
-inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y);
+inline void vera_sprite_set_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y);
+inline void vera_sprite_set_xy_and_image_offset(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y, vera_sprite_image_offset sprite_image_offset);
 inline void vera_sprite_4bpp(vera_sprite_offset sprite_offset);
 inline void vera_sprite_8bpp(vera_sprite_offset sprite_offset);
 inline void vera_sprite_bpp(vera_sprite_offset sprite_offset, char bpp);

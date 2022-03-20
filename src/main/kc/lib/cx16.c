@@ -15,6 +15,8 @@
 
 #include <cx16.h>
 #include <kernal.h>
+#include <stdlib.h>
+#include <cx16-veralib.h>
 
 /**
  * @brief Set the active bank of banked ram on the X16.
@@ -144,61 +146,166 @@ inline bram_ptr_t bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
  * @param device Input device.
  * @param secondary Secondary channel.
  * @param filename Name of the file to be loaded.
+ * @return 
+ *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+ *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
+ */
+unsigned int open_file(char channel, char device, char secondary, char* filename)
+{
+    byte status = 0;
+
+    #ifdef debug_file
+        printf("open file, c=%u, d=%u, s=%u, f=%s", channel, device, secondary, filename);
+    #endif
+
+    cbm_k_setnam(filename);
+    cbm_k_setlfs(channel, device, secondary);
+
+    status = cbm_k_open();
+    #ifdef debug_file
+        printf(", open status=%u", status);
+    #endif
+    if(status!=0xFF) return 0;
+
+    status = cbm_k_chkin(channel);
+    #ifdef debug_file
+        printf(", chkin status=%u\n", status);
+    #endif
+
+    #ifdef debug_file
+        cbm_k_chkin(0);
+        while(!getin());
+    #endif
+
+    return status;
+}
+
+/**
+ * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
+ *
+ * @param channel Input channel.
+ * @param device Input device.
+ * @param secondary Secondary channel.
+ * @param filename Name of the file to be loaded.
  * @param bank The bank in banked ram to where the data of the file needs to be loaded.
  * @param sptr The pointer between 0xA000 and 0xBFFF in banked ram.
  * @return bram_ptr_t
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned int load_bram(char channel, char device, char secondary, char* filename, bram_bank_t bank, bram_ptr_t sptr) {
+unsigned int load_file_bram(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
+{
+    #ifdef debug_file
+        printf("load file, c=%u, d=%u, s=%u, b=%x, p=%p, si=%u", channel, device, secondary, dbank, dptr, size);
+    #endif
+
     byte status = 0;
     char ch = 0;
-    unsigned int size = 0;
+    unsigned int read = 0;
 
     byte bank_old = bank_get_bram();
-    bank_set_bram(bank);
+    bank_set_bram(dbank);
 
-    cbm_k_setnam(filename);
-    cbm_k_setlfs(channel, device, secondary);
-
-    status = cbm_k_open();
-    if(status!=0xFF) return 0;
 
     status = cbm_k_chkin(channel);
     if(status!=0xFF) return 0;
 
-    ch = cbm_k_chrin();
-    status = cbm_k_readst();
+    byte* ptr = dptr;
 
-    size++;
-
-    byte* ptr = sptr;
     // gotoxy(0,10);
     // printf("load: ptr = %p, bank = %x", ptr, bank);
-    while (!status) {
+    while ((size && read < size) || !size) {
+
+        ch = cbm_k_chrin();
+
+        // OK, character read and not end of input
+        read++;
+
+        // check if pointer is between bram boundaries
         if(ptr == 0xC000) {
-            bank++;
+            dbank++;
             // printf(", %x", (word)bank);
-            bank_set_bram(bank); // select the bank
+            bank_set_bram(dbank); // select the bank
             ptr = (byte*)0xA000;
         }
+
+        // put the read character into the pointer location
         *ptr = ch;
-        // gotoxy(0,10);
-        // printf("load: ptr = %p, bank = %x", ptr, bank);
+
+        // increase the pointer
         ptr++;
-        size++;
-        ch = cbm_k_chrin();
+
         status = cbm_k_readst();
+        if(status) break;
     }
-    status = cbm_k_close(channel);
-    cbm_k_clrchn();
-    // printf("\n");
+
+    #ifdef debug_file
+        printf(", r=%u, status=%u\n", read, status);
+    #endif
 
     bank_set_bram(bank_old);
-    if(status==0xFF)
-        return size;
-    else
-        return 0;
+
+    #ifdef debug_file
+        cbm_k_chkin(0);
+        while(!getin());
+    #endif
+
+    return read;
+}
+
+/**
+ * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
+ *
+ * @param channel Input channel.
+ * @param device Input device.
+ * @param secondary Secondary channel.
+ * @return 
+ *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+ *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
+ */
+unsigned int close_file(char channel, char device, char secondary) 
+{
+    byte status = 0;
+
+    #ifdef debug_file
+        printf("close file, c=%u, d=%u, s=%u", channel, device, secondary);
+    #endif
+
+    status = cbm_k_close(channel);
+    cbm_k_clrchn();
+
+    #ifdef debug_file
+        printf(", status=%u\n", status);
+    #endif
+
+    #ifdef debug_file
+        cbm_k_chkin(0);
+        while(!getin());
+    #endif
+
+    return status;
+}
+
+/**
+ * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
+ *
+ * @param channel Input channel.
+ * @param device Input device.
+ * @param secondary Secondary channel.
+ * @param filename Name of the file to be loaded.
+ * @param bank The bank in banked ram to where the data of the file needs to be loaded.
+ * @param sptr The pointer between 0xA000 and 0xBFFF in banked ram.
+ * @return bram_ptr_t
+ *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+ *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
+ */
+unsigned int load_file(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr) 
+{
+
+    unsigned int status = open_file(channel, device, secondary, filename);
+    unsigned int read = load_file_bram(channel, device, secondary, dbank, dptr, 0);
+    status = close_file(channel, device, secondary);
+    return read;
 }
 
 /**

@@ -594,19 +594,27 @@ public class Pass4CodeGeneration {
                                 String alignment = AsmFormat.getAsmNumber(declaredAlignment);
                                 asm.addDataAlignment(alignment);
                             }
-                            if (variable.getInitValue() != null) {
-                                // Variable has a constant init Value
-                                ConstantValue constantValue = variable.getInitValue();
-                                AsmDataChunk asmDataChunk = new AsmDataChunk();
-                                addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
-                            } else {
-                                // Zero-fill variable
-                                AsmDataChunk asmDataChunk = new AsmDataChunk();
-                                ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
-                                addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                            try {
+                                if (variable.getInitValue() != null) {
+                                    // Variable has a constant init Value
+                                    ConstantValue constantValue = variable.getInitValue();
+                                    AsmDataChunk asmDataChunk = new AsmDataChunk();
+                                    addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
+                                    asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                } else {
+                                    // Zero-fill variable
+                                    AsmDataChunk asmDataChunk = new AsmDataChunk();
+                                    ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
+                                    addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
+                                    asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                }
                             }
+                            catch (Exception e) {
+                                System.out.println(e);
+                                throw new InternalError("variable=" + variable + ", constant=" + variable.getInitValue() +
+                                                        ", type=" + variable.getType() + ", array=" + variable.getArraySpec());
+                            }
+
                         }
                         added.add(variable.getAsmName());
                     }

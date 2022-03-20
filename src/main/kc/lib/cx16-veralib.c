@@ -1160,8 +1160,28 @@ inline void vera_sprite_bank_offset(vera_sprite_offset sprite_offset, vera_bank 
  * @param x The x coordinate.
  * @param y The y coordinate.
  */
-inline void vera_sprite_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y) {
+inline void vera_sprite_set_xy(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y) {
     vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+2, vera_inc_1);
+    *VERA_DATA0 = BYTE0(x);
+    *VERA_DATA0 = BYTE1(x);
+    *VERA_DATA0 = BYTE0(y);
+    *VERA_DATA0 = BYTE1(y);
+}
+
+/**
+ * @brief Set a sprite position on the display and animate the sprite shape.
+ * Note that the x and y coordinates are expressed in 2s complement, so a negative position will hide a sprite on the top or left border!
+ *
+ * @param sprite_offset The sprite offset in vera ram.
+ * @param x The x coordinate.
+ * @param y The y coordinate.
+ */
+inline void vera_sprite_set_xy_and_image_offset(vera_sprite_offset sprite_offset, vera_sprite_coordinate x, vera_sprite_coordinate y, vera_sprite_image_offset sprite_image_offset) 
+{
+    vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset, vera_inc_1);
+    *VERA_DATA0 = BYTE0(sprite_image_offset);
+    *VERA_DATA0 = BYTE1(sprite_image_offset);
+    // vera_vram_data0_bank_offset(BYTE2(VERA_SPRITE_ATTR), sprite_offset+2, vera_inc_1);
     *VERA_DATA0 = BYTE0(x);
     *VERA_DATA0 = BYTE1(x);
     *VERA_DATA0 = BYTE0(y);

@@ -3,6 +3,7 @@ package dk.camelot64.kickc.passes;
 import dk.camelot64.kickc.model.Comment;
 import dk.camelot64.kickc.model.CompileError;
 import dk.camelot64.kickc.model.ControlFlowBlock;
+import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.iterator.ProgramValue;
 import dk.camelot64.kickc.model.iterator.ProgramValueHandler;
@@ -279,14 +280,18 @@ public class Pass1ProcedureInline extends Pass1Base {
     * @param serial The serial number (counted up for each inlined call to the same function within the called calling scope).
     */
    private void inlineParameterAssignments(ListIterator<Statement> statementsIt, StatementCall call, Procedure procedure, Scope callScope, int serial) {
-      List<Variable> parameterDecls = procedure.getParameters();
-      List<RValue> parameterValues = call.getParameters();
-      for(int i = 0; i < parameterDecls.size(); i++) {
-         Variable parameterDecl = parameterDecls.get(i);
-         String inlineParameterVarName = getInlineSymbolName(procedure, parameterDecl, serial);
-         Variable inlineParameterVar = callScope.getLocalVariable(inlineParameterVarName);
-         RValue parameterValue = parameterValues.get(i);
-         statementsIt.add(new StatementAssignment((VariableRef)inlineParameterVar.getRef(), parameterValue, true, call.getSource(), Comment.NO_COMMENTS));
+      try {
+         List<Variable> parameterDecls = procedure.getParameters();
+         List<RValue> parameterValues = call.getParameters();
+         for (int i = 0; i < parameterDecls.size(); i++) {
+            Variable parameterDecl = parameterDecls.get(i);
+            String inlineParameterVarName = getInlineSymbolName(procedure, parameterDecl, serial);
+            Variable inlineParameterVar = callScope.getLocalVariable(inlineParameterVarName);
+            RValue parameterValue = parameterValues.get(i);
+            statementsIt.add(new StatementAssignment((VariableRef) inlineParameterVar.getRef(), parameterValue, true, call.getSource(), Comment.NO_COMMENTS));
+         }
+      } catch(IndexOutOfBoundsException e) {
+         throw new InternalError("procedure=" + procedure.getFullName() );
       }
    }
 

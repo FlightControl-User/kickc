@@ -24,7 +24,8 @@
  * @param device the device number.
  * @param command the command.
  */
-void cbm_k_setlfs(char channel, char device, char command) {
+void cbm_k_setlfs(char channel, char device, char command) 
+{
     asm {
         ldx device
         lda channel
@@ -38,7 +39,8 @@ void cbm_k_setlfs(char channel, char device, char command) {
  * 
  * @param filename The name of the file.
  */
-void cbm_k_setnam(char* filename) {
+void cbm_k_setnam(char* filename) 
+{
     char filename_len = (char)strlen(filename);
     asm {
         lda filename_len
@@ -53,7 +55,8 @@ void cbm_k_setnam(char* filename) {
  * 
  * @return char The status.
  */
-char cbm_k_open() {
+char cbm_k_open() 
+{
     char status;
     asm {
         //.byte $db
@@ -72,7 +75,8 @@ char cbm_k_open() {
  * @param channel The channel to close.
  * @return char Status.
  */
-char cbm_k_close(char channel) {
+char cbm_k_close(char channel) 
+{
     char status;
     asm {
         //.byte $db
@@ -93,7 +97,8 @@ char cbm_k_close(char channel) {
  * @param channel 
  * @return char 
  */
-char cbm_k_chkin(char channel) {
+char cbm_k_chkin(char channel)
+{
     char status;
     asm {
         ldx channel
@@ -122,7 +127,8 @@ void cbm_k_clrchn() {
  * 
  * @return char 
  */
-char cbm_k_chrin() {
+char cbm_k_chrin() 
+{
     char value;
     asm {
         //.byte $db
@@ -137,7 +143,8 @@ char cbm_k_chrin() {
  * 
  * @return char Status.
  */
-char cbm_k_readst() {
+char cbm_k_readst() 
+{
     char status;
     asm {
         //.byte $db
@@ -155,7 +162,8 @@ char cbm_k_readst() {
  * @param verify 
  * @return char Status
  */
-char cbm_k_load(char* address, char verify) {
+char cbm_k_load(char* address, char verify) 
+{
     char status;
     asm {
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
@@ -179,7 +187,8 @@ char cbm_k_load(char* address, char verify) {
  * 
  * @return char The character read.
  */
-char getin() {
+char getin() 
+{
     char ch;
     bram_bank_t bnk;
     bnk = bank_get_bram();
@@ -196,7 +205,8 @@ char getin() {
  * @brief Get currenct cursor position.
  * 
  */
-void cbm_k_getcurx() {
+void cbm_k_getcurx() 
+{
     asm {
         sec
         jsr CBM_PLOT
@@ -208,7 +218,8 @@ void cbm_k_getcurx() {
  * @brief Set current cursor position.
  * 
  */
-void cbm_k_getcury() {
+void cbm_k_getcury()
+{
     asm {
         sec
         jsr CBM_PLOT

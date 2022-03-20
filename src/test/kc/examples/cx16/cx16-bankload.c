@@ -92,7 +92,7 @@ void main() {
 
     vera_sprite_address(0, VRAM_SPRITE);
     vera_sprite_4bpp(0);
-    vera_sprite_xy(0,100,100);
+    vera_sprite_set_xy(0,100,100);
     vera_sprite_HFlip_off(0);
     vera_sprite_VFlip_on(0);
     vera_sprite_width_64(0);
