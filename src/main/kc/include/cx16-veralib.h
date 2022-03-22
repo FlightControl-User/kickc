@@ -73,7 +73,7 @@ typedef char vera_scroll; ///< Expresses a scroll position of a layer.
 typedef unsigned char vera_sprite_id; ///< Expresses a sprite identifier.
 typedef unsigned int vera_sprite_offset; ///< Expresses a sprite offset in vera memory.
 typedef unsigned int vera_sprite_image_offset; ///< Expresses a sprite image offset in vera memory, aligned to 32 chars.
-typedef unsigned int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
+typedef signed int vera_sprite_coordinate; ///< Expresses a sprite coordinate or position on the display.
 typedef char vera_palette_offset; ///< Expresses a palette offset, which is a number between 0 and 15.
 typedef char vera_collision_mask; ///< Expresses the collision mask, with the lower 4 bits indicating the selection of the 4 groups to perform the collision detection.
 

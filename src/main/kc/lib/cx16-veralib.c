@@ -1117,7 +1117,7 @@ inline vera_sprite_offset vera_sprite_get_offset(vera_sprite_id sprite_id) {
 
 /// The sprite structure is 8 bytes line, so we multiply by 8 to get the offset of the sprite control.
 inline vera_sprite_id vera_sprite_get_id(vera_sprite_offset sprite_offset) {
-    return BYTE0(sprite_offset - (WORD0(VERA_SPRITE_ATTR))) >> 3;
+    return BYTE0((sprite_offset - WORD0(VERA_SPRITE_ATTR)) >> 3);
 }
 
 /// Obtain the offset of the image, aligned with the sprite control data structure.
