@@ -163,6 +163,8 @@ char const VERA_LAYER_HEIGHT_256 = 0xC0;
 char const VERA_LAYER_HEIGHT_MASK = 0xC0;
 unsigned int const VERA_LAYER_HEIGHT[4] = {32, 64, 128, 256};
 
+const unsigned int VERA_LAYER_SKIP[4] = {64, 128, 256, 512};
+
 /// Bit 0-1: Color Depth (0: 1 bpp, 1: 2 bpp, 2: 4 bpp, 3: 8 bpp)
 char const VERA_LAYER_COLOR_DEPTH_1BPP = 0x00;
 char const VERA_LAYER_COLOR_DEPTH_2BPP = 0x01;

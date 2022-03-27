@@ -202,27 +202,46 @@ char getin()
 }
 
 /**
- * @brief Get currenct cursor position.
- * 
+ * @brief Get current x and y cursor position.
+ * @return An unsigned int where the hi byte is the x coordinate and the low byte is the y coordinate of the screen position.
  */
-void cbm_k_getcurx() 
+unsigned int cbm_k_plot_get() 
 {
-    asm {
+    unsigned char x;
+    unsigned char y;
+    kickasm(uses x, uses y, uses CBM_PLOT) {{
         sec
         jsr CBM_PLOT
-
-    }
+        stx y
+        sty x
+    }}
+    return MAKEWORD(x,y);
 }
 
 /**
- * @brief Set current cursor position.
+ * @brief Set current cursor position using x and y coordinates.
  * 
  */
-void cbm_k_getcury()
+void cbm_k_plot_set(unsigned char x, unsigned char y)
+{
+    kickasm(uses x, uses y, uses CBM_PLOT) {{
+        ldx y
+        ldy x
+        clc
+        jsr CBM_PLOT
+    }}
+}
+
+
+/**
+ * @brief Output a character to the defined channel.
+ * 
+ */
+void cbm_k_chrout(char c) 
 {
     asm {
-        sec
-        jsr CBM_PLOT
-
+        lda c
+        jsr CBM_CHROUT
     }
 }
+

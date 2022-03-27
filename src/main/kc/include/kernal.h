@@ -13,6 +13,7 @@ const unsigned int CBM_CLOSE  = 0xFFC3; ///< Close a logical file.
 const unsigned int CBM_CLRCHN = 0xFFCC; ///< Close all logical files.
 const unsigned int CBM_LOAD   = 0xFFD5; ///< Load a logical file.
 const unsigned int CBM_PLOT   = 0xFFF0; ///< Set or get current cursor location.
+const unsigned int CBM_CHROUT = 0xFFD2; ///< Output a character.
 
 void cbm_k_setlfs(char channel, char device, char command);
 void cbm_k_setnam(char* filename);
@@ -23,8 +24,9 @@ char cbm_k_chrin();
 char cbm_k_readst();
 char cbm_k_load(char* address, char verify);
 char getin();
-void cbm_k_getcurx();
-void cbm_k_getcury();
+unsigned int cbm_k_plot_get();
+void cbm_k_plot_set(unsigned char x, unsigned char y);
+void cbm_k_chrout(char c);
 
 
 

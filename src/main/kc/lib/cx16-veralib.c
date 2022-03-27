@@ -15,18 +15,6 @@
 #include <cx16.h>
 #include <cx16-veralib.h>
 
-unsigned int vera_mapbase_offset[2];
-__mem volatile char  vera_mapbase_bank[2] = {0,0};
-
-__mem volatile unsigned int  vera_tilebase_offset[2] = {0,0};
-__mem volatile char  vera_tilebase_bank[2] = {0,0};
-
-__mem volatile char vera_layer_rowshift[2] = {0,0};
-__mem volatile unsigned int vera_layer_rowskip[2] = {0,0};
-
-unsigned int skip[4] = {64,128,256,512};
-
-
 
 
 // --- VERA function encapsulation ---
@@ -456,19 +444,14 @@ inline void vera_layer0_set_width(char mapwidth) {
     *VERA_L0_CONFIG &= ~VERA_LAYER_WIDTH_MASK;
     *VERA_L0_CONFIG |= mapwidth;
     char index = (mapwidth>>4);
-    vera_layer_rowshift[0] = (char)6+index;
-    vera_layer_rowskip[0] = skip[index];
 }
 
 /**
  * @brief Set the map width of layer 1.
  */
 inline void vera_layer1_set_width(char mapwidth) {
-    char index = (mapwidth>>4);
     *VERA_L1_CONFIG &= ~VERA_LAYER_WIDTH_MASK;
     *VERA_L1_CONFIG |= mapwidth;
-    vera_layer_rowshift[1] = 6+index;
-    vera_layer_rowskip[1] = skip[index];
 }
 
 /**
@@ -687,7 +670,7 @@ inline void vera_layer1_set_mapbase(vera_bank mapbase_bank, vera_offset mapbase_
  * @return vera_bank Bank in vera vram.
  */
 inline vera_bank vera_layer0_get_mapbase_bank() {
-    return vera_mapbase_bank[0];
+    return (*VERA_L0_MAPBASE)>>7;
 }
 
 
@@ -697,7 +680,7 @@ inline vera_bank vera_layer0_get_mapbase_bank() {
  * @return vera_bank Bank in vera vram.
  */
 inline vera_bank vera_layer1_get_mapbase_bank() {
-    return vera_mapbase_bank[1];
+    return (*VERA_L1_MAPBASE)>>7;
 }
 
 
@@ -707,7 +690,7 @@ inline vera_bank vera_layer1_get_mapbase_bank() {
  * @return vera_offset Offset in vera vram of the specified bank.
  */
 inline vera_map_offset vera_layer0_get_mapbase_offset() {
-    return vera_mapbase_offset[0];
+    return MAKEWORD((*VERA_L0_MAPBASE)<<1,0);
 }
 
 
@@ -717,7 +700,7 @@ inline vera_map_offset vera_layer0_get_mapbase_offset() {
  * @return vera_offset Offset in vera vram of the specified bank.
  */
 inline vera_map_offset vera_layer1_get_mapbase_offset() {
-    return vera_mapbase_offset[1];
+    return MAKEWORD((*VERA_L1_MAPBASE)<<1,0);
 }
 
 
@@ -858,141 +841,40 @@ inline void vera_layer1_set_vertical_scroll(unsigned int scroll) {
 // - layer: Value of 0 or 1.
 // - return: Rowshift value to calculate fast from a y value to line offset in tile mode.
 inline unsigned char vera_layer0_get_rowshift() {
-    return vera_layer_rowshift[0];
+    // *VERA_L1_CONFIG &= ~VERA_LAYER_WIDTH_MASK;
+    // *VERA_L1_CONFIG |= mapwidth;
+    // char index = (mapwidth>>4);
+    // vera_layer_rowshift[1] = 6+index;
+    // vera_layer_rowskip[1] = skip[index];
+    return (((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
 }
 
 // Get the bit shift value required to skip a whole line fast.
+// Lowest is 32 characters * 2 = shift minimally with 6. Then add the value of with map
 // - layer: Value of 0 or 1.
 // - return: Rowshift value to calculate fast from a y value to line offset in tile mode.
 inline unsigned char vera_layer1_get_rowshift() {
-    return vera_layer_rowshift[1];
+    return (((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
+    // return vera_layer_rowshift[1];
 }
 
 // Get the value required to skip a whole line fast.
 // - layer: Value of 0 or 1.
 // - return: Skip value to calculate fast from a y value to line offset in tile mode.
 inline unsigned int vera_layer0_get_rowskip() {
-    return vera_layer_rowskip[0];
+    return VERA_LAYER_SKIP[((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
+    // return vera_layer_rowskip[0];
 }
 
 // Get the value required to skip a whole line fast.
 // - layer: Value of 0 or 1.
 // - return: Skip value to calculate fast from a y value to line offset in tile mode.
 inline unsigned int vera_layer1_get_rowskip() {
-    return vera_layer_rowskip[1];
+    return VERA_LAYER_SKIP[((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
 }
 
 
 
-// Set a vera layer in tile mode and configure the:
-// - layer: Value of 0 or 1.
-// - mapbase_address: A dword typed address (4 bytes), that specifies the full address of the map base.
-//   The function does the translation from the dword that contains the 17 bit address,
-//   to the respective mapbase vera register.
-//   Note that the register only specifies bits 16:9 of the address,
-//   so the resulting address in the VERA VRAM is always aligned to a multiple of 512 bytes.
-// - tilebase_address: A dword typed address (4 bytes), that specifies the base address of the tile map.
-//   The function does the translation from the dword that contains the 17 bit address,
-//   to the respective tilebase vera register.
-//   Note that the resulting vera register holds only specifies bits 16:11 of the address,
-//   so the resulting address in the VERA VRAM is always aligned to a multiple of 2048 bytes!
-// - mapwidth: The width of the map in number of tiles.
-// - mapheight: The height of the map in number of tiles.
-// - tilewidth: The width of a tile, which can be 8 or 16 pixels.
-// - tileheight: The height of a tile, which can be 8 or 16 pixels.
-// - color_depth: The color depth in bits per pixel (BPP), which can be 1, 2, 4 or 8.
-// void vera_layer_mode_tile(vera_layer layer, unsigned long mapbase_address, unsigned long tilebase_address, unsigned int mapwidth, unsigned int mapheight, char tilewidth, char tileheight, char color_depth ) {
-//     // config
-
-//     char config = 0x00;
-//     switch(color_depth) {
-//         case 1:
-//             config |= VERA_LAYER_COLOR_DEPTH_1BPP;
-//             break;
-//         case 2:
-//             config |= VERA_LAYER_COLOR_DEPTH_2BPP;
-//             break;
-//         case 4:
-//             config |= VERA_LAYER_COLOR_DEPTH_4BPP;
-//             break;
-//         case 8:
-//             config |= VERA_LAYER_COLOR_DEPTH_8BPP;
-//             break;
-//     }
-
-//     switch(mapwidth) {
-//         case 32:
-//             config |= VERA_LAYER_WIDTH_32;
-//             vera_layer_rowshift[layer] = 6;
-//             vera_layer_rowskip[layer] = 64;
-//             break;
-//         case 64:
-//             config |= VERA_LAYER_WIDTH_64;
-//             vera_layer_rowshift[layer] = 7;
-//             vera_layer_rowskip[layer] = 128;
-//             break;
-//         case 128:
-//             config |= VERA_LAYER_WIDTH_128;
-//             vera_layer_rowshift[layer] = 8;
-//             vera_layer_rowskip[layer] = 256;
-//             break;
-//         case 256:
-//             config |= VERA_LAYER_WIDTH_256;
-//             vera_layer_rowshift[layer] = 9;
-//             vera_layer_rowskip[layer] = 512;
-//             break;
-//     }
-//     switch(mapheight) {
-//         case 32:
-//             config |= VERA_LAYER_HEIGHT_32;
-//             break;
-//         case 64:
-//             config |= VERA_LAYER_HEIGHT_64;
-//             break;
-//         case 128:
-//             config |= VERA_LAYER_HEIGHT_128;
-//             break;
-//         case 256:
-//             config |= VERA_LAYER_HEIGHT_256;
-//             break;
-//     }
-//     vera_layer_set_config(layer, config);
-
-//     // mapbase
-//     vera_mapbase_offset[layer] = WORD0(mapbase_address);
-//     vera_mapbase_bank[layer] = BYTE2(mapbase_address);
-//     vera_mapbase_address[layer] = mapbase_address;
-
-//     mapbase_address = mapbase_address >> 1;
-//     char mapbase = BYTE1(mapbase_address);
-//     vera_layer_set_mapbase(layer,mapbase);
-
-//     // tilebase
-//     vera_tilebase_offset[layer] = WORD0(tilebase_address);
-//     vera_tilebase_bank[layer] = BYTE2(tilebase_address);
-//     vera_tilebase_address[layer] = tilebase_address;
-
-//     tilebase_address = tilebase_address >> 1;
-//     char tilebase = BYTE1(tilebase_address);
-//     tilebase &= VERA_LAYER_TILEBASE_MASK;
-//     switch(tilewidth) {
-//         case 8:
-//             tilebase |= VERA_TILEBASE_WIDTH_8;
-//             break;
-//         case 16:
-//             tilebase |= VERA_TILEBASE_WIDTH_16;
-//             break;
-//     }
-//     switch(tileheight) {
-//         case 8:
-//             tilebase |= VERA_TILEBASE_HEIGHT_8;
-//             break;
-//         case 16:
-//             tilebase |= VERA_TILEBASE_HEIGHT_16;
-//             break;
-//     }
-//     vera_layer_set_tilebase(layer,tilebase);
-// }
 
 void vera_layer0_mode_tile(char mapbase_bank, unsigned int mapbase_offset, char tilebase_bank, unsigned int tilebase_offset, char mapwidth, char mapheight, char tilewidth, char tileheight, char bpp ) {
 
@@ -1001,13 +883,9 @@ void vera_layer0_mode_tile(char mapbase_bank, unsigned int mapbase_offset, char 
     vera_layer0_set_height(mapheight);
 
     // mapbase
-    vera_mapbase_offset[0] = mapbase_offset;
-    vera_mapbase_bank[0] = mapbase_bank;
     vera_layer0_set_mapbase(mapbase_bank, mapbase_offset);
 
     // tilebase
-    vera_tilebase_offset[0] = tilebase_offset;
-    vera_tilebase_bank[0] = tilebase_bank;
     vera_layer0_set_tilebase(tilebase_bank, tilebase_offset);
 
     vera_layer0_set_tile_width(tilewidth);
@@ -1021,13 +899,9 @@ void vera_layer1_mode_tile(char mapbase_bank, unsigned int mapbase_offset, char 
     vera_layer1_set_height(mapheight);
 
     // mapbase
-    vera_mapbase_offset[1] = mapbase_offset;
-    vera_mapbase_bank[1] = mapbase_bank;
     vera_layer1_set_mapbase(mapbase_bank, mapbase_offset);
 
     // tilebase
-    vera_tilebase_offset[1] = tilebase_offset;
-    vera_tilebase_bank[1] = tilebase_bank;
     vera_layer1_set_tilebase(tilebase_bank, tilebase_offset);
 
     vera_layer1_set_tile_width(tilewidth);
@@ -1076,9 +950,6 @@ void vera_layer0_mode_bitmap(char tilebase_bank, unsigned int tilebase_offset, c
     *VERA_L0_CONFIG = *VERA_L0_CONFIG | VERA_LAYER_CONFIG_MODE_BITMAP;
 
     // tilebase
-    vera_tilebase_offset[0] = tilebase_offset;
-    vera_tilebase_bank[0] = tilebase_bank;
-
     vera_layer0_set_tile_width(tilewidth);
     vera_layer0_set_tilebase(tilebase_bank, tilebase_offset);
     vera_layer0_set_color_depth(color_depth);
@@ -1094,9 +965,6 @@ void vera_layer1_mode_bitmap(char tilebase_bank, unsigned int tilebase_offset, c
     *VERA_L1_CONFIG = *VERA_L1_CONFIG | VERA_LAYER_CONFIG_MODE_BITMAP;
 
     // tilebase
-    vera_tilebase_offset[1] = tilebase_offset;
-    vera_tilebase_bank[1] = tilebase_bank;
-
     vera_layer1_set_tile_width(tilewidth);
     vera_layer1_set_tilebase(tilebase_bank, tilebase_offset);
     vera_layer1_set_color_depth(color_depth);
