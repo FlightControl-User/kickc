@@ -10451,3 +10451,10 @@ sta {z1}
 lda {z1}+1
 adc {m2}+1
 sta {z1}+1
+//FRAGMENT vwum1=vwum2_bxor_vwum3
+lda {m2}
+eor {m3}
+sta {m1}
+lda {m2}+1
+eor {m3}+1
+sta {m1}+1

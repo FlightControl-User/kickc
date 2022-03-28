@@ -199,16 +199,20 @@ void cputc(char c) {
     if(c=='\n') {
         cputln();
     } else {
-        // cbm_k_plot_set(0,0);
-        // cbm_k_chrout(c);
 
+#ifdef __DEBUG
+        cbm_k_plot_set(0,0);
+        cbm_k_chrout(c);
+#endif
+
+#ifndef __DEBUG
         *VERA_CTRL &= ~VERA_ADDRSEL;
         *VERA_ADDRX_L = BYTE0(conio_addr);
         *VERA_ADDRX_M = BYTE1(conio_addr);
         *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_1;
         *VERA_DATA0 = c;
         *VERA_DATA0 = color;
-
+#endif
         __conio.cursor_x++;
         unsigned char scroll_enable = __conio.scroll[__conio.layer];
         if(scroll_enable) {
@@ -230,8 +234,10 @@ void cputln() {
     __conio.cursor_x = 0;
     __conio.cursor_y++;
     cscroll();
-    // cbm_k_plot_set(0,0);
-    // cbm_k_chrout(13);
+#ifdef __DEBUG
+    cbm_k_plot_set(0,0);
+    cbm_k_chrout(13);
+#endif
 }
 
 void clearline() {
