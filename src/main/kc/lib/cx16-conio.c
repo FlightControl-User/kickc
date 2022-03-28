@@ -1,10 +1,7 @@
 // CX16 conio.h implementation
 
-#define __CX16__
-
-#include <conio.h>
 #include <cx16.h>
-#include <cx16-veralib.h>
+#include <conio.h>
 #include <kernal.h>
 
 // The text screen base address, which is a 16:0 bit value in VERA VRAM.

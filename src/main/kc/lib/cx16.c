@@ -433,8 +433,8 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
     byte* ptr = (byte*)sptr_bram;
     for(unsigned int i=0; i<num; i++) {
         if(ptr == 0xC000) {
-            bank++;
-            bank_set_bram(bank); // select the bank
+            sbank_bram++;
+            bank_set_bram(sbank_bram); // select the bank
             ptr = (byte*)0xA000;
         }
         *VERA_DATA0 = *ptr;
