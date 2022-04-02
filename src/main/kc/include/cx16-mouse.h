@@ -8,4 +8,6 @@ const word CX16_MOUSE_GET    = 0xFF6B; // Get the mouse state;
 __address(0x03) int cx16_mousex = 0;
 __address(0x05) int cx16_mousey = 0;
 
+void cx16_mouse_config(char visible, char scalex, char scaley);
+void cx16_mouse_scan(); 
 char cx16_mouse_get();

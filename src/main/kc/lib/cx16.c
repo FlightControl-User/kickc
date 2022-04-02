@@ -154,7 +154,7 @@ unsigned int open_file(char channel, char device, char secondary, char* filename
 {
     byte status = 0;
 
-    #ifdef debug_file
+    #ifdef __FILE
         printf("open file, c=%u, d=%u, s=%u, f=%s", channel, device, secondary, filename);
     #endif
 
@@ -162,19 +162,24 @@ unsigned int open_file(char channel, char device, char secondary, char* filename
     cbm_k_setlfs(channel, device, secondary);
 
     status = cbm_k_open();
-    #ifdef debug_file
+    status = cbm_k_readst();
+
+    #ifdef __FILE
         printf(", open status=%u", status);
     #endif
-    if(status!=0xFF) return 0;
+
+    if(status) return status;
 
     status = cbm_k_chkin(channel);
-    #ifdef debug_file
+    status = cbm_k_readst();
+
+    #ifdef __FILE
         printf(", chkin status=%u\n", status);
     #endif
 
-    #ifdef debug_file
-        cbm_k_chkin(0);
-        while(!getin());
+    #ifdef __FILE
+        // cbm_k_chkin(0);
+        // while(!getin());
     #endif
 
     return status;
@@ -195,7 +200,7 @@ unsigned int open_file(char channel, char device, char secondary, char* filename
  */
 unsigned int load_file_bram(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
 {
-    #ifdef debug_file
+    #ifdef __FILE
         printf("load file, c=%u, d=%u, s=%u, b=%x, p=%p, si=%u", channel, device, secondary, dbank, dptr, size);
     #endif
 
@@ -206,9 +211,9 @@ unsigned int load_file_bram(char channel, char device, char secondary, bram_bank
     byte bank_old = bank_get_bram();
     bank_set_bram(dbank);
 
-
     status = cbm_k_chkin(channel);
-    if(status!=0xFF) return 0;
+    status = cbm_k_readst();
+    if(status) return 0;
 
     byte* ptr = dptr;
 
@@ -239,15 +244,15 @@ unsigned int load_file_bram(char channel, char device, char secondary, bram_bank
         if(status) break;
     }
 
-    #ifdef debug_file
+    #ifdef __FILE
         printf(", r=%u, status=%u\n", read, status);
     #endif
 
     bank_set_bram(bank_old);
 
-    #ifdef debug_file
-        cbm_k_chkin(0);
-        while(!getin());
+    #ifdef __FILE
+        // cbm_k_chkin(0);
+        // while(!getin());
     #endif
 
     return read;
@@ -267,20 +272,20 @@ unsigned int close_file(char channel, char device, char secondary)
 {
     byte status = 0;
 
-    #ifdef debug_file
+    #ifdef __FILE
         printf("close file, c=%u, d=%u, s=%u", channel, device, secondary);
     #endif
 
     status = cbm_k_close(channel);
     cbm_k_clrchn();
 
-    #ifdef debug_file
+    #ifdef __FILE
         printf(", status=%u\n", status);
     #endif
 
-    #ifdef debug_file
-        cbm_k_chkin(0);
-        while(!getin());
+    #ifdef __FILE
+        // cbm_k_chkin(0);
+        // while(!getin());
     #endif
 
     return status;
@@ -305,6 +310,7 @@ unsigned int load_file(char channel, char device, char secondary, char* filename
     unsigned int status = open_file(channel, device, secondary, filename);
     unsigned int read = load_file_bram(channel, device, secondary, dbank, dptr, 0);
     status = close_file(channel, device, secondary);
+
     return read;
 }
 

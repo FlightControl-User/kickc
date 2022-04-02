@@ -61,9 +61,6 @@ char cbm_k_open()
     asm {
         //.byte $db
         jsr CBM_OPEN
-        bcs !error+
-        lda #$ff
-        !error:
         sta status
     }
     return status;
@@ -79,12 +76,9 @@ char cbm_k_close(char channel)
 {
     char status;
     asm {
-        //.byte $db
+      //   .byte $db
         lda channel
         jsr CBM_CLOSE
-        bcs !error+
-        lda #$ff
-        !error:
         sta status
     }
     return status;
@@ -103,9 +97,6 @@ char cbm_k_chkin(char channel)
     asm {
         ldx channel
         jsr CBM_CHKIN
-        bcs !error+
-        lda #$ff
-        !error:
         sta status
     }
     return status;

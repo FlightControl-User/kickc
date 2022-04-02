@@ -80,10 +80,10 @@ void conio_x16_init() {
     *VERA_L1_CONFIG |= VERA_LAYER_HEIGHT_64;
 
     // map base
-    *VERA_L1_MAPBASE = 0;
+    *VERA_L1_MAPBASE = ((1 << 7) | BYTE1((word)0xB000)>>1);
 
     *VERA_L1_TILEBASE &= ~VERA_LAYER_TILEBASE_MASK; 
-    *VERA_L1_TILEBASE |= ((0 << 7) | BYTE1((word)0xF800)>>1);
+    *VERA_L1_TILEBASE |= ((1 << 7) | BYTE1((word)0xF000)>>1);
 
     *VERA_L1_TILEBASE &= ~VERA_TILEBASE_WIDTH_MASK;
     *VERA_L1_TILEBASE |= VERA_TILEBASE_WIDTH_8;
