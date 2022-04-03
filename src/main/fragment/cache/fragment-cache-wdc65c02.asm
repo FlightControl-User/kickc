@@ -2376,3 +2376,32 @@ sta {z1}
 //FRAGMENT vbuz1_eq_0_then_la1
 lda {z1}
 beq {la1}
+//FRAGMENT vbum1=_bnot_vbum2
+lda {m2}
+eor #$ff
+sta {m1}
+//FRAGMENT vbum1=pbuz2_derefidx_vbum1
+ldy {m1}
+lda ({z2}),y
+sta {m1}
+//FRAGMENT vbum1_gt_0_then_la1
+lda {m1}
+bne {la1}
+//FRAGMENT vbum1=vbum2_ror_2
+lda {m2}
+lsr
+lsr
+sta {m1}
+//FRAGMENT vbum1=vbum1_ror_2
+lda {m1}
+lsr
+lsr
+sta {m1}
+//FRAGMENT vwum1=vbum2_plus_vbuc1
+lda #{c1}
+clc
+adc {m2}
+sta {m1}
+lda #0
+adc #0
+sta {m1}+1

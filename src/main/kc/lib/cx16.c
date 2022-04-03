@@ -162,7 +162,6 @@ unsigned int open_file(char channel, char device, char secondary, char* filename
     cbm_k_setlfs(channel, device, secondary);
 
     status = cbm_k_open();
-    status = cbm_k_readst();
 
     #ifdef __FILE
         printf(", open status=%u", status);
