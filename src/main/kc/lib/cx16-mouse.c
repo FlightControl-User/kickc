@@ -1,7 +1,9 @@
 /**
  * @file cx16-mouse.c
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
- * @brief  See documentation of the [mouse pointer](https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md#function-name-mouse_config) in the commander X16 manual:
+ * @brief  See documentation of the [mouse pointer](https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md#mouse) in the commander X16 manual:
+ * 
+ * @note Compatible ONLY with the commander X16 version R39 ROM.
  * 
  * @version 0.1
  * @date 2022-03-31
@@ -16,7 +18,7 @@
  * @brief Configures the mouse pointer.
  * 
  * 
- * @param visible Turn the mouse pointer on or off.
+ * @param visible Turn the mouse pointer on or off. Provide a value of 0xFF to set your own mouse pointer graphic (sprite 0).
  * @param scalex Specify x axis screen resolution in 8 pixel increments.
  * @param scaley Specify y axis screen resolution in 8 pixel increments.
  * 
@@ -51,8 +53,8 @@ void cx16_mouse_scan()
  * 
  * The pre-defined variables cx16_mousex and cx16_mousey contain the position of the mouse pointer.
  * 
- *     __address(0x22) int cx16_mousex = 0;
- *     __address(0x24) int cx16_mousey = 0;
+ *     volatile int cx16_mousex = 0;
+ *     volatile int cx16_mousey = 0;
  * 
  * The state of the mouse buttons is returned:
  * 
@@ -69,9 +71,17 @@ char cx16_mouse_get()
     char status;
     asm {
         // .byte $db
-        ldx #$03
+        ldx #$fc
         jsr CX16_MOUSE_GET
         sta status
+        lda $fc
+        sta cx16_mousex
+        lda $fd
+        sta cx16_mousex+1
+        lda $fe
+        sta cx16_mousey
+        lda $ff
+        sta cx16_mousey+1
     }
     return status;
 }
