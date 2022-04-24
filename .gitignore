@@ -15,5 +15,5 @@
 **/.vscode/*.log
 /.idea/*
 kickc.iml
-**/.vscode/*
+.vscode/*
 
