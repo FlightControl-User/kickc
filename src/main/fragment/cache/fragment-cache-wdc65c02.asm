@@ -3545,3 +3545,8 @@ sta {z1}
 lda {c1}
 and {z1}
 sta {z1}
+//FRAGMENT _deref_pwsc1=vwsm1
+lda {m1}
+sta {c1}
+lda {m1}+1
+sta {c1}+1
