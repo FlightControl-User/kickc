@@ -2621,7 +2621,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       RValue child = (RValue) this.visit(ctx.expr());
       PointerDereferenceSimple pointerDereferenceSimple = new PointerDereferenceSimple(child);
       addExprToConsume(pointerDereferenceSimple);
-      return pointerDereferenceSimple;
+      try {
+         return pointerDereferenceSimple;
+      } catch(NullPointerException e) {
+         throw new CompileError("null pointer error " + ctx.toString(), new StatementSource(ctx));
+      }
    }
 
    @Override
@@ -2681,13 +2685,17 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          final StructMemberRef structMemberRef = (StructMemberRef) child;
          final ConstantValue structPointer = new ConstantSymbolPointer((SymbolRef) structMemberRef.getStruct());
          final SymbolTypeStruct structType = (SymbolTypeStruct) SymbolTypeInference.inferType(program.getScope(), structMemberRef.getStruct());
-         StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
-         final Variable member = structDefinition.getMember(structMemberRef.getMemberName());
-         if(member == null) {
-            throw new CompileError("Unknown struct member " + structMemberRef.getMemberName() + " in struct " + structType.toCDecl(), source);
+         try {
+            StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
+            final Variable member = structDefinition.getMember(structMemberRef.getMemberName());
+            if(member == null) {
+               throw new InternalError("Unknown struct member " + structMemberRef.getMemberName() + " in struct " + structType.toCDecl(), source);
+            }
+            final ConstantRef memberOffset = SizeOfConstants.getStructMemberOffsetConstant(program.getScope(), structDefinition, structMemberRef.getMemberName());
+            return new ConstantCastValue(new SymbolTypePointer(member.getType()), new ConstantBinary(new ConstantCastValue(new SymbolTypePointer(SymbolType.BYTE), structPointer), Operators.PLUS, memberOffset));
+         } catch(NullPointerException e) {
+            throw new CompileError("Unknown struct definition " + ((SymbolRef) structMemberRef.getStruct()).getFullName() + " child " + child.toString(), source);
          }
-         final ConstantRef memberOffset = SizeOfConstants.getStructMemberOffsetConstant(program.getScope(), structDefinition, structMemberRef.getMemberName());
-         return new ConstantCastValue(new SymbolTypePointer(member.getType()), new ConstantBinary(new ConstantCastValue(new SymbolTypePointer(SymbolType.BYTE), structPointer), Operators.PLUS, memberOffset));
       }
       return null;
    }
