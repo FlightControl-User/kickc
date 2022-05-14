@@ -1,3 +1,6 @@
+#ifndef __CX16_VERA_H__
+#define __CX16_VERA_H__
+
 /// @file
 /// Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
 ///
@@ -308,3 +311,5 @@ char const VERA_SPRITE_HEIGHT_MASK = 0xC0;
 char const VERA_SPRITE_PALETTE_OFFSET_MASK = 0x0F;
 
 char const VERA_SPRITE_COLLISION_MASK = 0xF0;
+
+#endif
