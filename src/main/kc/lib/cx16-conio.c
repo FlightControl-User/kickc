@@ -37,8 +37,8 @@ struct CX16_CONIO {
 
     unsigned char width; // Variable holding the screen width;
     unsigned char height; // Variable holding the screen height;
-    unsigned int mapwidth; // Variable holding the map width;
-    unsigned int mapheight; // Variable holding the map height;
+    unsigned char mapwidth; // Variable holding the map width;
+    unsigned char mapheight; // Variable holding the map height;
     unsigned char rowshift;
     unsigned int rowskip;
     unsigned char cursor; // Is a cursor whown when waiting for input (0: no, other: yes)
@@ -55,7 +55,7 @@ struct CX16_CONIO {
 };
 
 
-volatile struct CX16_CONIO __conio;
+struct CX16_CONIO __conio;
 
 
 // Initializer for conio.h on X16 Commander.
@@ -109,32 +109,41 @@ void conio_x16_init() {
     __conio.cursor_y = BYTE0(cbm_k_plot_get());
 
     gotoxy(__conio.cursor_x, __conio.cursor_y);
+    __conio.scroll[0] = 1;
+    __conio.scroll[1] = 1;
 }
 
-unsigned char kbhit (void) {
+inline unsigned char kbhit(void) 
+{
     return getin();
 }
 
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
-void clrscr(void) {
+void clrscr(void) 
+{
     unsigned int line_text = __conio.mapbase_offset;
-    char color = __conio.color;
-    unsigned int mapheight = __conio.mapheight;
-    unsigned int mapwidth = __conio.mapwidth;
-    for( char l=0;l<mapheight; l++ ) {
+
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_1;
+
+    unsigned char l = __conio.mapheight;
+    do {
         unsigned int ch = line_text;
-        // Select DATA0
-        *VERA_CTRL &= ~VERA_ADDRSEL;
         // Set address
         *VERA_ADDRX_L = BYTE0(ch);
         *VERA_ADDRX_M = BYTE1(ch);
-        *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_1;
-        for( char c=0;c<mapwidth; c++ ) {
+
+        unsigned char c = __conio.mapwidth;
+        do{
             *VERA_DATA0 = ' ';
-            *VERA_DATA0 = color;
-        }
+            *VERA_DATA0 = __conio.color;
+            c--;
+        } while(c);
+
         line_text += __conio.rowskip;
-    }
+        l--;
+    } while(l);
+
     __conio.cursor_x = 0;
     __conio.cursor_y = 0;
     __conio.line = 0;
@@ -142,8 +151,8 @@ void clrscr(void) {
 
 // Set the cursor to the specified position
 void gotoxy(unsigned char x, unsigned char y) {
-    if(y>__conio.height) y = 0;
-    if(x>=__conio.width) x = 0;
+    if(y>=__conio.height) y = __conio.height;
+    if(x>=__conio.width) x = __conio.width;
     __conio.cursor_x = x;
     __conio.cursor_y = y;
     unsigned int line_offset = (unsigned int)y << __conio.rowshift;
@@ -158,9 +167,9 @@ void screensize(unsigned char* x, unsigned char* y) {
     // Same for the VERA_DC_VSCALE mode, but then the subdivision is 60 or 30 rows.
     // I still need to test the other modes, but this will suffice for now for the pure text modes.
     char hscale = (*VERA_DC_HSCALE) >> 7;
-    *x = 40 << hscale;
+    *x = (40 << hscale)-1;
     char vscale = (*VERA_DC_VSCALE) >> 7;
-    *y = 30 << vscale;
+    *y = (30 << vscale)-1;
     //printf("%u, %u\n", *x, *y);
 }
 
@@ -187,12 +196,9 @@ unsigned char wherey(void) {
 // Output one character at the current cursor position
 // Moves the cursor forward. Scrolls the entire screen if needed
 void cputc(char c) {
-    char color = __conio.color;
-    unsigned int mapbase_offset = __conio.mapbase_offset;
-    unsigned int mapwidth = __conio.mapwidth;
-    unsigned int conio_addr = mapbase_offset + __conio.line;
 
-    conio_addr += __conio.cursor_x << 1;
+    unsigned int conio_addr = (__conio.mapbase_offset + __conio.line) + ((unsigned int)__conio.cursor_x << 1);
+
     if(c=='\n') {
         cputln();
     } else {
@@ -208,26 +214,26 @@ void cputc(char c) {
         *VERA_ADDRX_M = BYTE1(conio_addr);
         *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_1;
         *VERA_DATA0 = c;
-        *VERA_DATA0 = color;
+        *VERA_DATA0 = __conio.color;
 #endif
-        __conio.cursor_x++;
-        unsigned char scroll_enable = __conio.scroll[__conio.layer];
-        if(scroll_enable) {
-            if(__conio.cursor_x == __conio.width)
+        if(__conio.scroll[__conio.layer]) {
+            if(__conio.cursor_x >= __conio.width)
                 cputln();
+            else {
+                __conio.cursor_x++;
+            }
         } else {
-            if((unsigned int)__conio.cursor_x == mapwidth)
+            if(__conio.cursor_x >= __conio.mapwidth)
                 cputln();
+            else
+                __conio.cursor_x++;
         }
     }
 }
 
 // Print a newline
 void cputln() {
-    // TODO: This needs to be optimized! other variations don't compile because of sections not available!
-    unsigned int temp = __conio.line;
-    temp += __conio.rowskip;
-    __conio.line = temp;
+    __conio.line += __conio.rowskip;
     __conio.cursor_x = 0;
     __conio.cursor_y++;
     cscroll();
@@ -253,18 +259,18 @@ void clearline() {
         *VERA_DATA0 = ' ';
         *VERA_DATA0 = color;
     }
+
     __conio.cursor_x = 0;
 }
 
 // Insert a new line, and scroll the lower part of the screen down.
 void insertdown(unsigned char rows) {
-    unsigned char cy = __conio.height - __conio.cursor_y;
-    cy -= 1;
-    unsigned char width = __conio.width * 2;
-    for(unsigned char i=cy; i>0; i--) {
-        unsigned int line = (__conio.cursor_y + i - 1) << __conio.rowshift;
-        unsigned int start = __conio.mapbase_offset + line;
-        memcpy_vram_vram_inc(0, start+__conio.rowskip, VERA_INC_1, 0, start, VERA_INC_1, width);
+    unsigned char start_y = __conio.height - __conio.cursor_y + 1;
+    unsigned char width = (__conio.width+1) * 2;
+    unsigned int vram_offset = __conio.mapbase_offset + (unsigned int)(__conio.height-1) << __conio.rowshift;
+    for(unsigned char i=start_y; i>__conio.cursor_y; i--) {
+        memcpy8_vram_vram(__conio.mapbase_bank, vram_offset+__conio.rowskip, __conio.mapbase_bank, vram_offset, width);
+        vram_offset -= __conio.rowskip;
     }
     clearline();
 }
@@ -272,24 +278,24 @@ void insertdown(unsigned char rows) {
 // Insert a new line, and scroll the upper part of the screen up.
 void insertup() {
     unsigned char cy = __conio.cursor_y;
-    unsigned char width = __conio.width * 2;
+    unsigned char width = (__conio.width+1) * 2;
+    unsigned int vram_offset = __conio.mapbase_offset;
     for(unsigned char i=1; i<=cy; i++) {
-        unsigned int line = (i-1) << __conio.rowshift;
-        unsigned int start = __conio.mapbase_offset + line;
-        memcpy_vram_vram_inc(0, start, VERA_INC_1, 0, start+__conio.rowskip, VERA_INC_1, width);
+        memcpy8_vram_vram(__conio.mapbase_bank, vram_offset, __conio.mapbase_bank, vram_offset+__conio.rowskip, width);
+        vram_offset += __conio.rowskip;
     }
     clearline();
 }
 
 // Scroll the entire screen if the cursor is beyond the last line
 void cscroll() {
-    if(__conio.cursor_y>=__conio.height) {
+    if(__conio.cursor_y>__conio.height) {
         if(__conio.scroll[__conio.layer]) {
             insertup();
-            gotoxy( 0, __conio.height-1);
+            gotoxy( 0, __conio.height);
             clearline();
         } else {
-            if(__conio.cursor_y>=__conio.height) {
+            if(__conio.cursor_y>__conio.height) {
                gotoxy(0,0);
             }
         }
@@ -343,31 +349,44 @@ unsigned char scroll(unsigned char onoff) {
 
 
 
+void screenlayer(char layer, char* VERA_MAPBASE, char *VERA_CONFIG)
+{
+    unsigned char const VERA_LAYER_DIM[4] = {31, 63, 127, 255};
+    unsigned int const VERA_LAYER_SKIP[4] = {64, 128, 256, 512};
+
+    __conio.layer = 0;
+    __conio.mapbase_bank = (*VERA_MAPBASE)>>7;
+    __conio.mapbase_offset = MAKEWORD((*VERA_MAPBASE)<<1,0);
+    __conio.mapwidth = VERA_LAYER_DIM[ (*VERA_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
+    __conio.mapheight = VERA_LAYER_DIM[ (*VERA_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
+    __conio.rowshift = (((*VERA_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
+    __conio.rowskip = VERA_LAYER_SKIP[((*VERA_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
+}
+
 // Set the layer with which the conio will interact.
 // - layer: value of 0 or 1.
 void screenlayer0() {
-    __conio.layer = 0;
-    __conio.mapbase_bank = (*VERA_L0_MAPBASE)>>7;
-    __conio.mapbase_offset = MAKEWORD((*VERA_L0_MAPBASE)<<1,0);
-    __conio.mapwidth = VERA_LAYER_WIDTH[ (*VERA_L0_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
-    __conio.mapheight = VERA_LAYER_HEIGHT[ (*VERA_L0_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
-    __conio.rowshift = (((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
-    __conio.rowskip = VERA_LAYER_SKIP[((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
+    screenlayer(0, VERA_L0_MAPBASE, VERA_L0_CONFIG);
+    // __conio.layer = 0;
+    // __conio.mapbase_bank = (*VERA_L0_MAPBASE)>>7;
+    // __conio.mapbase_offset = MAKEWORD((*VERA_L0_MAPBASE)<<1,0);
+    // __conio.mapwidth = VERA_LAYER_WIDTH[ (*VERA_L0_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
+    // __conio.mapheight = VERA_LAYER_HEIGHT[ (*VERA_L0_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
+    // __conio.rowshift = (((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
+    // __conio.rowskip = VERA_LAYER_SKIP[((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
 }
 
 
 // Set the layer with which the conio will interact.
-// - layer: value of 0 or 1.
 void screenlayer1() {
-    __conio.layer = 1;
-    __conio.mapbase_bank = (*VERA_L1_MAPBASE)>>7;
-    __conio.mapbase_offset = MAKEWORD((*VERA_L1_MAPBASE)<<1,0);
-    __conio.mapwidth = VERA_LAYER_WIDTH[ (*VERA_L1_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
-    __conio.mapheight = VERA_LAYER_HEIGHT[ (*VERA_L1_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
-    __conio.rowshift = (((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
-    __conio.rowskip = VERA_LAYER_SKIP[((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
-    __conio.cursor_x = BYTE1(cbm_k_plot_get());
-    __conio.cursor_y = BYTE0(cbm_k_plot_get());
+    screenlayer(1, VERA_L1_MAPBASE, VERA_L1_CONFIG);
+    // __conio.layer = 1;
+    // __conio.mapbase_bank = (*VERA_L1_MAPBASE)>>7;
+    // __conio.mapbase_offset = MAKEWORD((*VERA_L1_MAPBASE)<<1,0);
+    // __conio.mapwidth = VERA_LAYER_WIDTH[ (*VERA_L1_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
+    // __conio.mapheight = VERA_LAYER_HEIGHT[ (*VERA_L1_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
+    // __conio.rowshift = (((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
+    // __conio.rowskip = VERA_LAYER_SKIP[((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
 }
 
 
