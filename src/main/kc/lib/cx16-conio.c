@@ -27,8 +27,8 @@
 
 #include <string.h>
 
-#define CONIO_TEXTCOLOR_DEFAULT WHITE; // The default text color
-#define CONIO_BACKCOLOR_DEFAULT BLUE; // The default back color
+#define CONIO_TEXTCOLOR_DEFAULT WHITE // The default text color
+#define CONIO_BACKCOLOR_DEFAULT BLUE  // The default back color
 
 struct CX16_CONIO {
     unsigned char layer;
@@ -42,7 +42,8 @@ struct CX16_CONIO {
     unsigned char rowshift;
     unsigned int rowskip;
     unsigned char cursor; // Is a cursor whown when waiting for input (0: no, other: yes)
-    unsigned char color;
+    unsigned char color; // The color of the foreground and background
+    unsigned char bordercolor; // The color of the border
     // The current cursor x-position
     unsigned char cursor_x;
     // The current cursor y-position
@@ -63,10 +64,6 @@ struct CX16_CONIO __conio;
 
 // Set initial cursor position
 void conio_x16_init() {
-    // // Position cursor at current line
-    char * const BASIC_CURSOR_LINE = (char*)0xD6;
-    char line = *BASIC_CURSOR_LINE;
-
     // // color depth
     // *VERA_L1_CONFIG &= ~VERA_LAYER_COLOR_DEPTH_MASK;
     // *VERA_L1_CONFIG |= VERA_LAYER_COLOR_DEPTH_1BPP;
@@ -94,21 +91,17 @@ void conio_x16_init() {
     // *VERA_L1_CONFIG &= ~VERA_LAYER_CONFIG_256C;
     // *VERA_L1_CONFIG |= VERA_LAYER_CONFIG_16C;
 
-    screensize(&__conio.width, &__conio.height); // TODO, this should become a ROM call for the CX16.
-    
     screenlayer1();
     
-    textcolor(WHITE);
-    bgcolor(BLUE);
+    textcolor(CONIO_TEXTCOLOR_DEFAULT);
+    bgcolor(CONIO_BACKCOLOR_DEFAULT);
     
     cursor(0);
     
-    if(line>=__conio.height) line=__conio.height-1;
-
     __conio.cursor_x = BYTE1(cbm_k_plot_get());
     __conio.cursor_y = BYTE0(cbm_k_plot_get());
-
     gotoxy(__conio.cursor_x, __conio.cursor_y);
+
     __conio.scroll[0] = 1;
     __conio.scroll[1] = 1;
 }
@@ -151,12 +144,9 @@ void clrscr(void)
 
 // Set the cursor to the specified position
 void gotoxy(unsigned char x, unsigned char y) {
-    if(y>=__conio.height) y = __conio.height;
-    if(x>=__conio.width) x = __conio.width;
     __conio.cursor_x = x;
     __conio.cursor_y = y;
-    unsigned int line_offset = (unsigned int)y << __conio.rowshift;
-    __conio.line = line_offset;
+    __conio.line = (unsigned int)y << __conio.rowshift;
 }
 
 // Return the current screen size.
@@ -244,23 +234,17 @@ void cputln() {
 }
 
 void clearline() {
-    // Select DATA0
+    unsigned int addr = __conio.mapbase_offset + __conio.line;
     *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
-    unsigned int mapbase_offset =  (unsigned int)__conio.mapbase_offset;
-    unsigned int conio_line = __conio.line;
-    unsigned char* addr = (unsigned char*)( mapbase_offset + conio_line );
     *VERA_ADDRX_L = BYTE0(addr);
     *VERA_ADDRX_M = BYTE1(addr);
-    *VERA_ADDRX_H = VERA_INC_1; // TODO need to check this!
-    char color = __conio.color;
-    for( unsigned int c=0;c<__conio.width; c++ ) {
-        // Set data
+    *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_1;
+    register unsigned char c=__conio.width;
+    do {
         *VERA_DATA0 = ' ';
-        *VERA_DATA0 = color;
-    }
-
-    __conio.cursor_x = 0;
+        *VERA_DATA0 = __conio.color;
+        c--;
+    } while(c);
 }
 
 // Insert a new line, and scroll the lower part of the screen down.
@@ -361,32 +345,22 @@ void screenlayer(char layer, char* VERA_MAPBASE, char *VERA_CONFIG)
     __conio.mapheight = VERA_LAYER_DIM[ (*VERA_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
     __conio.rowshift = (((*VERA_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
     __conio.rowskip = VERA_LAYER_SKIP[((*VERA_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
+    __conio.width = (40 << ((*VERA_DC_HSCALE) >> 7))-1;
+    __conio.height = (30 << ((*VERA_DC_VSCALE) >> 7))-1;
+    __conio.line = (unsigned int)__conio.cursor_y << __conio.rowshift;
+
 }
 
 // Set the layer with which the conio will interact.
 // - layer: value of 0 or 1.
 void screenlayer0() {
     screenlayer(0, VERA_L0_MAPBASE, VERA_L0_CONFIG);
-    // __conio.layer = 0;
-    // __conio.mapbase_bank = (*VERA_L0_MAPBASE)>>7;
-    // __conio.mapbase_offset = MAKEWORD((*VERA_L0_MAPBASE)<<1,0);
-    // __conio.mapwidth = VERA_LAYER_WIDTH[ (*VERA_L0_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
-    // __conio.mapheight = VERA_LAYER_HEIGHT[ (*VERA_L0_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
-    // __conio.rowshift = (((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
-    // __conio.rowskip = VERA_LAYER_SKIP[((*VERA_L0_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
 }
 
 
 // Set the layer with which the conio will interact.
 void screenlayer1() {
     screenlayer(1, VERA_L1_MAPBASE, VERA_L1_CONFIG);
-    // __conio.layer = 1;
-    // __conio.mapbase_bank = (*VERA_L1_MAPBASE)>>7;
-    // __conio.mapbase_offset = MAKEWORD((*VERA_L1_MAPBASE)<<1,0);
-    // __conio.mapwidth = VERA_LAYER_WIDTH[ (*VERA_L1_CONFIG & VERA_LAYER_WIDTH_MASK) >> 4];
-    // __conio.mapheight = VERA_LAYER_HEIGHT[ (*VERA_L1_CONFIG & VERA_LAYER_HEIGHT_MASK) >> 6];
-    // __conio.rowshift = (((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4)+6;
-    // __conio.rowskip = VERA_LAYER_SKIP[((*VERA_L1_CONFIG)&VERA_LAYER_WIDTH_MASK)>>4];
 }
 
 
@@ -398,7 +372,7 @@ char textcolor(char color) {
     return __conio.color = __conio.color & 0xF0 | color;
 }
 
-// Set the back color for text output. The old back text color setting is returned.
+// Set the back color for text output.
 // - color: a 4 bit value ( decimal between 0 and 15).
 //   This will only work when the VERA is in 16 color mode!
 //   Note that on the VERA, the transparent color has value 0.
@@ -406,11 +380,8 @@ char bgcolor(char color) {
     return __conio.color = __conio.color & 0x0F | color << 4;
 }
 
-// Set the color for the border. The old color setting is returned.
+// Set the color for the border.
 char bordercolor(unsigned char color) {
-    // The border color register address
-    char old = *VERA_DC_BORDER;
-    *VERA_DC_BORDER = color;
-    return old;
+    return __conio.bordercolor = *VERA_DC_BORDER;
 }
 
