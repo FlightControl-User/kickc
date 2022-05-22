@@ -22,35 +22,54 @@
  * @brief Set the active bank of banked ram on the X16.
  * Banked ram is the memory location between 0xA000 and 0xBFFF.
  * 
- * Note: This method will change when R39 is released, 
- * as the bank is modified using zero page 0x00, instead of the VIA.
+ * @param bank Switch to this bank.
+ */
+inline void bank_set_bram(bram_bank_t bank)
+{
+    BRAM = bank;
+}
+
+/**
+ * @brief Set the active bank of banked ram on the X16.
+ * Banked ram is the memory location between 0xA000 and 0xBFFF.
+ * The old bank is pushed on the stack, and must be retrieved with bank_pop_bram!!!
  * 
  * @param bank Switch to this bank.
  */
-inline void bank_set_bram(bram_bank_t bank) {
-    #ifdef X16_R38
-    VIA1->PORT_A = bank;
-    #else
-    BRAM = bank;
-    #endif
+inline void bank_push_bram(bram_bank_t bank)
+{
+    asm {
+        lda $00
+        pha
+        lda bank
+        sta $00
+        
+    }
 }
 
 /**
  * @brief Get the active bank of banked ram on the X16.
  * Banked ram is the memory location between 0xA000 and 0xBFFF.
  * 
- * Note: This method will change when R39 is released, 
- * as the bank is modified using zero page 0x00, instead of the VIA.
- * 
  * @return unsigned char The current active bank.
  */
-inline unsigned char  bank_get_bram() {
-    #ifdef X16_R38
-    return VIA1->PORT_A;
-    #else
+inline unsigned char  bank_get_bram()
+{
     return BRAM;
-    #endif
 } 
+
+/**
+ * @brief Get the old bank of banked ram on the X16 from the stack.
+ * Banked ram is the memory location between 0xA000 and 0xBFFF.
+ * The old bank was set with bank_push_bram()!!!
+ */
+inline void bank_pull_bram()
+{
+    asm {
+        pla
+        sta $00
+    }
+}
 
 /**
  * @brief Set the active banked rom on the X16.

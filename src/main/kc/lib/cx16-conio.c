@@ -53,6 +53,7 @@ struct CX16_CONIO {
     // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
     // If disabled the cursor just moves back to (0,0) instead
     unsigned char scroll[2];
+    unsigned char hscroll[2];
 };
 
 
@@ -144,8 +145,8 @@ void clrscr(void)
 
 // Set the cursor to the specified position
 void gotoxy(unsigned char x, unsigned char y) {
-    __conio.cursor_x = x;
-    __conio.cursor_y = y;
+    __conio.cursor_x = (x>=__conio.cursor_x)?__conio.cursor_x:x;
+    __conio.cursor_y = (x>=__conio.cursor_y)?__conio.cursor_y:y;;
     __conio.line = (unsigned int)y << __conio.rowshift;
 }
 
@@ -206,7 +207,7 @@ void cputc(char c) {
         *VERA_DATA0 = c;
         *VERA_DATA0 = __conio.color;
 #endif
-        if(__conio.scroll[__conio.layer]) {
+        if(!__conio.hscroll[__conio.layer]) {
             if(__conio.cursor_x >= __conio.width)
                 cputln();
             else {
@@ -324,6 +325,15 @@ unsigned char cursor(unsigned char onoff) {
 unsigned char scroll(unsigned char onoff) {
     char old = __conio.scroll[__conio.layer];
     __conio.scroll[__conio.layer] = onoff;
+    return old;
+}
+
+// If onoff is 1, scrolling is enabled when outputting past the end of the screen
+// If onoff is 0, scrolling is disabled and the cursor instead moves to (0,0)
+// The function returns the old scroll setting.
+unsigned char hscroll(unsigned char onoff) {
+    char old = __conio.hscroll[__conio.layer];
+    __conio.hscroll[__conio.layer] = onoff;
     return old;
 }
 

@@ -85,6 +85,10 @@ typedef void*            ram_ptr_t;               ///< Expresses a pointer to a 
 typedef unsigned char*   bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
 typedef unsigned int     vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
 
+inline void bank_push_bram(bram_bank_t bank);
+inline void bank_pull_bram();
+
+
 inline void             bank_set_bram(bram_bank_t bank);
 inline bram_bank_t      bank_get_bram();
 inline bram_ptr_t       bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
