@@ -6979,3 +6979,84 @@ adc {z1}
 sta {z1}
 //FRAGMENT vbuz1=vbuz1_minus_1
 dec {z1}
+//FRAGMENT vbum1=vbum1_rol_4
+lda {m1}
+asl
+asl
+asl
+asl
+sta {m1}
+//FRAGMENT vbsm1=vbsm2_minus_vbsm1
+lda {m2}
+sec
+sbc {m1}
+sta {m1}
+//FRAGMENT pprz1=pprz2
+lda {z2}
+sta {z1}
+lda {z2}+1
+sta {z1}+1
+//FRAGMENT vbuz1_le_vbuc1_then_la1
+lda #{c1}
+cmp {z1}
+bcs {la1}
+//FRAGMENT vbsz1=vbsz1_minus_vbsz2
+lda {z1}
+sec
+sbc {z2}
+sta {z1}
+//FRAGMENT vwsm1=vwsm2_plus_vbum3
+lda {m3}
+clc
+adc {m2}
+sta {m1}
+lda {m2}+1
+adc #0
+sta {m1}+1
+//FRAGMENT vwsm1_gt_vwsm2_then_la1
+lda {m2}
+cmp {m1}
+lda {m2}+1
+sbc {m1}+1
+bvc !+
+eor #$80
+!:
+bmi {la1}
+//FRAGMENT vwsm1_lt_vwsm2_then_la1
+lda {m1}
+cmp {m2}
+lda {m1}+1
+sbc {m2}+1
+bvc !+
+eor #$80
+!:
+bmi {la1}
+//FRAGMENT pbuc1_derefidx_(_deref_pbuc2)=pbuc1_derefidx_(_deref_pbuc2)_plus_vbum1
+lda {m1}
+ldx {c2}
+clc
+adc {c1},x
+ldx {c2}
+sta {c1},x
+//FRAGMENT pbsc1_derefidx_vbum1=pbsc1_derefidx_vbum1_plus_pbsc2_derefidx_vbum2
+ldy {m2}
+lda {c2},y
+ldy {m1}
+clc
+adc {c1},y
+sta {c1},y
+//FRAGMENT pbsc1_derefidx_vbum1_gt_0_then_la1
+ldy {m1}
+lda {c1},y
+cmp #0
+beq !+
+bpl {la1}
+!:
+//FRAGMENT vwsm1=vwsm1_plus_vbum2
+lda {m1}
+clc
+adc {m2}
+sta {m1}
+lda {m1}+1
+adc #0
+sta {m1}+1

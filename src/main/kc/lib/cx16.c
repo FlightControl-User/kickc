@@ -36,14 +36,11 @@ inline void bank_set_bram(bram_bank_t bank)
  * 
  * @param bank Switch to this bank.
  */
-inline void bank_push_bram(bram_bank_t bank)
+inline void bank_push_bram()
 {
     asm {
         lda $00
         pha
-        lda bank
-        sta $00
-        
     }
 }
 
