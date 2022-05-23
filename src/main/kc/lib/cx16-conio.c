@@ -145,8 +145,8 @@ void clrscr(void)
 
 // Set the cursor to the specified position
 void gotoxy(unsigned char x, unsigned char y) {
-    __conio.cursor_x = (x>=__conio.cursor_x)?__conio.cursor_x:x;
-    __conio.cursor_y = (x>=__conio.cursor_y)?__conio.cursor_y:y;;
+    __conio.cursor_x = (x>=__conio.width)?__conio.width:x;
+    __conio.cursor_y = (y>=__conio.height)?__conio.height:y;
     __conio.line = (unsigned int)y << __conio.rowshift;
 }
 
