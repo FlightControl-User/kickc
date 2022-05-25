@@ -41,7 +41,7 @@ void cbm_k_setlfs(char channel, char device, char command)
  */
 void cbm_k_setnam(char* filename) 
 {
-    char filename_len = (char)strlen(filename);
+    __mem char filename_len = (char)strlen(filename);
     asm {
         lda filename_len
         ldx filename
@@ -57,7 +57,7 @@ void cbm_k_setnam(char* filename)
  */
 char cbm_k_open() 
 {
-    char status;
+    __mem char status;
     asm {
         //.byte $db
         jsr CBM_OPEN
@@ -74,7 +74,7 @@ char cbm_k_open()
  */
 char cbm_k_close(char channel) 
 {
-    char status;
+    __mem char status;
     asm {
       //   .byte $db
         lda channel
@@ -93,7 +93,7 @@ char cbm_k_close(char channel)
  */
 char cbm_k_chkin(char channel)
 {
-    char status;
+    __mem char status;
     asm {
         ldx channel
         jsr CBM_CHKIN
@@ -120,7 +120,7 @@ void cbm_k_clrchn() {
  */
 char cbm_k_chrin() 
 {
-    char value;
+    __mem char value;
     asm {
         //.byte $db
         jsr CBM_CHRIN
@@ -136,7 +136,7 @@ char cbm_k_chrin()
  */
 char cbm_k_readst() 
 {
-    char status;
+    __mem char status;
     asm {
         //.byte $db
         jsr CBM_READST
@@ -155,7 +155,7 @@ char cbm_k_readst()
  */
 char cbm_k_load(char* address, char verify) 
 {
-    char status;
+    __mem char status;
     asm {
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
@@ -180,15 +180,14 @@ char cbm_k_load(char* address, char verify)
  */
 char getin() 
 {
-    char ch;
-    bram_bank_t bnk;
-    bnk = bank_get_bram();
+    __mem char ch;
+    bank_push_bram();
     bank_set_bram(0);
     asm {
         jsr $ffe4
         sta ch
     }
-    bank_set_bram(bnk);
+    bank_pull_bram();
     return ch;
 }
 
@@ -198,8 +197,8 @@ char getin()
  */
 unsigned int cbm_k_plot_get() 
 {
-    unsigned char x;
-    unsigned char y;
+    __mem unsigned char x;
+    __mem unsigned char y;
     kickasm(uses x, uses y, uses CBM_PLOT) {{
         sec
         jsr CBM_PLOT

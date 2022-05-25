@@ -12,7 +12,11 @@
  * 
  */
 
-#include "cx16-mouse.h"
+#include <cx16-mouse.h>
+
+// The mouse work area.
+
+__mem cx16_mouse_t cx16_mouse;
 
 /**
  * @brief Configures the mouse pointer.
@@ -68,20 +72,23 @@ void cx16_mouse_scan()
  */
 char cx16_mouse_get() 
 {
-    char status;
+    __mem char status;
+    __address(0xfc) int x;
+    __address(0xfe) int y;
+
+    cx16_mouse.px = cx16_mouse.x;
+    cx16_mouse.py = cx16_mouse.y;
+
     asm {
         // .byte $db
         ldx #$fc
         jsr CX16_MOUSE_GET
         sta status
-        lda $fc
-        sta cx16_mousex
-        lda $fd
-        sta cx16_mousex+1
-        lda $fe
-        sta cx16_mousey
-        lda $ff
-        sta cx16_mousey+1
     }
+
+    cx16_mouse.x = x;
+    cx16_mouse.y = y;
+    cx16_mouse.status = status;
+    
     return status;
 }
