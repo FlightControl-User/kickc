@@ -87,7 +87,7 @@ typedef unsigned int     vram_offset_t;           ///< Expresses an offset locat
 
 inline void bank_push_bram();
 inline void bank_pull_bram();
-
+ 
  
 inline void             bank_set_bram(bram_bank_t bank);
 inline bram_bank_t      bank_get_bram();
