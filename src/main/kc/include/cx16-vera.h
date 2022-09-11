@@ -1,6 +1,6 @@
 #ifndef __CX16_VERA_H__
 #define __CX16_VERA_H__
-
+ 
 /// @file
 /// Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
 ///
