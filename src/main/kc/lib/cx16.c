@@ -19,6 +19,21 @@
 #include <cx16-veralib.h>
 
 /**
+ * @brief Push the old bank on the stack and set the active bank of banked ram on the X16.
+ * Banked ram is the memory location between 0xA000 and 0xBFFF.
+ * 
+ * @param bank Switch to this bank.
+ */
+inline void bank_push_set_bram(bram_bank_t bank)
+{
+    asm {
+        lda $00
+        pha
+    }
+    BRAM = bank;
+}
+
+/**
  * @brief Set the active bank of banked ram on the X16.
  * Banked ram is the memory location between 0xA000 and 0xBFFF.
  * 
