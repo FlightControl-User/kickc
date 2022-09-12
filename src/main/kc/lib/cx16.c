@@ -459,22 +459,81 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
  * @param sptr_bram Source bram pointer between 0xA000 and 0xBFFF.
  * @param num Amount of bytes to copy.
  */
-void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num ) {
+void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num) {
 
     vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
-
+    
     byte bank = bank_get_bram();
     bank_set_bram(sbank_bram);
 
-    byte* ptr = (byte*)sptr_bram;
-    for(unsigned int i=0; i<num; i++) {
-        if(ptr == 0xC000) {
-            sbank_bram++;
-            bank_set_bram(sbank_bram); // select the bank
-            ptr = (byte*)0xA000;
-        }
-        *VERA_DATA0 = *ptr;
-        ptr++;
+    // byte* ptr = (byte*)sptr_bram;
+    // for(unsigned int i=0; i<num; i++) {
+    //     if(ptr == 0xC000) {
+    //         sbank_bram++;
+    //         bank_set_bram(sbank_bram); // select the bank
+    //         ptr = (byte*)0xA000;
+    //     }
+    //     *VERA_DATA0 = *ptr;
+    //     ptr++;
+    // }
+
+    const bram_ptr_t pagesize = (bram_ptr_t)0x100;
+    const bram_ptr_t pagemask = (bram_ptr_t)0xFF00;
+
+    // Set the page boundary.
+    bram_ptr_t ptr = sptr_bram;
+    unsigned int len = (unsigned int)(((sptr_bram & pagemask) + pagesize) - sptr_bram);
+
+    // If y has a value, that means that the start is not at pure page boundary.
+    // We copy to the next page boundary.
+    register unsigned char x = len;
+    if(num<=len)
+        x = num;
+    if(x) {
+        register unsigned char y = 0;
+        do {
+            *VERA_DATA0 = ptr[y];
+            y++;
+            // ptr++;
+        } while(y<x);
+        ptr += x;
+        num -= x;
+    }
+
+    // Adjust the ptr and check if we are at page boundary.
+    if(BYTE1(ptr)==0xC0) {
+        ptr = (unsigned char*)0xA000;
+        bank_set_bram(++sbank_bram); // select the bank
+    }
+
+    // Copy the paged part for long lasting copies.
+    x = BYTE1(num);
+    if(x) {
+        do {
+            register unsigned char y = 0;
+            do {
+                *VERA_DATA0 = ptr[y];
+                y++;
+                // ptr++;
+            } while(y);
+            ptr += 256;
+            if(BYTE1(ptr)==0xC0){
+                ptr = (unsigned char*)0xA000;
+                bank_set_bram(++sbank_bram); // select the bank
+            }
+            x--;
+            num -= 256;
+        } while(x);
+    }
+
+    // Now copy the remainder part.
+    x = num;
+    if(x) {
+        register unsigned char y = 0;
+        do {
+            *VERA_DATA0 = ptr[y];
+            y++;
+        } while(y<x);
     }
 
     bank_set_bram(bank);
