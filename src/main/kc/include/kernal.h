@@ -15,18 +15,18 @@ const unsigned int CBM_LOAD   = 0xFFD5; ///< Load a logical file.
 const unsigned int CBM_PLOT   = 0xFFF0; ///< Set or get current cursor location.
 const unsigned int CBM_CHROUT = 0xFFD2; ///< Output a character.
 
-void cbm_k_setlfs(char channel, char device, char command);
-void cbm_k_setnam(char* filename);
-char cbm_k_open();
-char cbm_k_close(char channel);
-char cbm_k_chkin(char channel);
-char cbm_k_chrin();
-char cbm_k_readst();
-char cbm_k_load(char* address, char verify);
-char getin();
-unsigned int cbm_k_plot_get();
-void cbm_k_plot_set(unsigned char x, unsigned char y);
-void cbm_k_chrout(char c);
+/* inline */ void cbm_k_setlfs(char channel, char device, char command);
+/* inline */ void cbm_k_setnam(char* filename);
+/* inline */ unsigned char cbm_k_open();
+/* inline */ unsigned char cbm_k_close(char channel);
+/* inline */ unsigned char cbm_k_chkin(char channel);
+/* inline */ unsigned char cbm_k_chrin();
+/* inline */ unsigned char cbm_k_readst();
+/* inline */ unsigned char cbm_k_load(char* address, char verify);
+/* inline */ unsigned char getin();
+/* inline */ unsigned int cbm_k_plot_get();
+/* inline */ void cbm_k_plot_set(unsigned char x, unsigned char y);
+/* inline */ void cbm_k_chrout(char c);
 
 
 

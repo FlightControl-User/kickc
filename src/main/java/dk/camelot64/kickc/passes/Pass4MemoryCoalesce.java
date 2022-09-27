@@ -145,8 +145,8 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
          return false;
 
       // Check if both registers are of type ZP_MEM
-      if(!register1.getType().name().equals("ZP_MEM") || !register2.getType().name().equals("ZP_MEM"))
-         return false;
+//      if(!register1.getType().name().equals("ZP_MEM") || !register2.getType().name().equals("ZP_MEM"))
+//         return false;
 
       // Check the both registers have the same size
       if(register1.getBytes() != register2.getBytes())

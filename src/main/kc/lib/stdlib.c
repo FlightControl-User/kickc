@@ -286,7 +286,7 @@ inline long labs(long x) {
 }
 
 // The random state variable
-volatile unsigned int rand_state = 1;
+__mem volatile unsigned int rand_state = 1;
 
 // Returns a pseudo-random number in the range of 0 to RAND_MAX (65535)
 // Uses an xorshift pseudorandom number generator that hits all different values
