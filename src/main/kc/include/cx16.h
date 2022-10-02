@@ -1,6 +1,3 @@
-#ifndef __CX16_H__
-#define __CX16_H__
-
 /**
  * @file cx16.h
  * @author Jesper Gravgaard / Sven Van de Velde
@@ -110,6 +107,4 @@ void memcpy8_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_
 void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num16);
 void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char dinc, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char sinc, unsigned int num );
 void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, word num);
-
-#endif __CX16_H__
 

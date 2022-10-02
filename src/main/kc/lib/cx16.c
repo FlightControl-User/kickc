@@ -16,7 +16,6 @@
 #include <cx16.h>
 #include <kernal.h>
 #include <stdlib.h>
-#include <cx16-veralib.h>
 
 /**
  * @brief Push the old bank on the stack and set the active bank of banked ram on the X16.
@@ -185,7 +184,7 @@ unsigned char open_file(char channel, char device, char secondary, char* filenam
 {
     unsigned char status = 0;
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf("open file, c=%u, d=%u, s=%u, f=%s", channel, device, secondary, filename);
     #endif
 
@@ -194,7 +193,7 @@ unsigned char open_file(char channel, char device, char secondary, char* filenam
 
     status = cbm_k_open();
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf(", open status=%u", status);
     #endif
 
@@ -203,11 +202,11 @@ unsigned char open_file(char channel, char device, char secondary, char* filenam
     status = cbm_k_chkin(channel);
     status = cbm_k_readst();
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf(", chkin status=%u\n", status);
     #endif
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         // cbm_k_chkin(0);
         // while(!getin());
     #endif
@@ -230,7 +229,7 @@ unsigned char open_file(char channel, char device, char secondary, char* filenam
  */
 unsigned char load_file_bram(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
 {
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf("load file, c=%u, d=%u, s=%u, b=%x, p=%p, si=%u", channel, device, secondary, dbank, dptr, size);
     #endif
 
@@ -274,13 +273,13 @@ unsigned char load_file_bram(char channel, char device, char secondary, bram_ban
         if(status) break;
     }
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf(", r=%u, status=%u\n", read, status);
     #endif
 
     bank_set_bram(bank_old);
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         // cbm_k_chkin(0);
         // while(!getin());
     #endif
@@ -302,18 +301,18 @@ unsigned char close_file(char channel, char device, char secondary)
 {
     byte status = 0;
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf("close file, c=%u, d=%u, s=%u", channel, device, secondary);
     #endif
 
     status = cbm_k_close(channel);
     cbm_k_clrchn();
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         printf(", status=%u\n", status);
     #endif
 
-    #ifdef __FILE
+    #ifdef __DEBUG_FILE
         // cbm_k_chkin(0);
         // while(!getin());
     #endif
@@ -355,13 +354,12 @@ unsigned char load_file(char channel, char device, char secondary, char* filenam
  * @param data The data to put into VRAM.
  */
 void vpoke(vram_bank_t vbank, char* vaddr, char data) {
-    // Select DATA0
+
     *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
     *VERA_ADDRX_L = BYTE0(vaddr);
     *VERA_ADDRX_M = BYTE1(vaddr);
     *VERA_ADDRX_H = VERA_INC_0 | vbank;
-    // Set data
+
     *VERA_DATA0 = data;
 }
 
@@ -375,9 +373,8 @@ void vpoke(vram_bank_t vbank, char* vaddr, char data) {
  * @return char The data to put into VRAM.
  */
 char vpeek(vram_bank_t vbank, char* vaddr) {
-    // Select DATA0
+
     *VERA_CTRL &= ~VERA_ADDRSEL;
-    // Set address
     *VERA_ADDRX_L = BYTE0(vaddr);
     *VERA_ADDRX_M = BYTE1(vaddr);
     *VERA_ADDRX_H = VERA_INC_0 | vbank;
@@ -397,7 +394,10 @@ char vpeek(vram_bank_t vbank, char* vaddr) {
  */
 void memcpy_vram_ram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, ram_ptr_t sptr_ram, unsigned int num ) {
 
-    vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
 
     // Transfer the data
     unsigned char *end = (unsigned char*)sptr_ram+num;
@@ -417,7 +417,10 @@ void memcpy_vram_ram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, ram_ptr
  */
 void memcpy_ram_vram(ram_ptr_t dptr, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num ) {
 
-    vera_vram_data0_bank_offset(sbank_vram,soffset_vram,vera_inc_1);
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(soffset_vram);
+    *VERA_ADDRX_M = BYTE1(soffset_vram);
+    *VERA_ADDRX_H = sbank_vram | VERA_INC_1;
 
     // Get the data
     unsigned char *end = (unsigned char*)dptr+num;
@@ -440,8 +443,17 @@ void memcpy_ram_vram(ram_ptr_t dptr, vram_bank_t sbank_vram, vram_offset_t soffs
  */
 void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char dinc, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char sinc, unsigned int num ) {
 
-    vera_vram_data0_bank_offset(sbank_vram,soffset_vram,sinc);
-    vera_vram_data1_bank_offset(dbank_vram,doffset_vram,dinc);
+    // DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(soffset_vram);
+    *VERA_ADDRX_M = BYTE1(soffset_vram);
+    *VERA_ADDRX_H = sbank_vram | sinc;
+
+    // DATA1
+    *VERA_CTRL |= VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | dinc;
 
     // Transfer the data
     for(unsigned int i=0; i<num; i++) {
@@ -463,8 +475,12 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
  */
 void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num) {
 
-    vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
-    
+    // DATA0
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
+
     byte bank = bank_get_bram();
     bank_set_bram(sbank_bram);
 
@@ -615,7 +631,10 @@ void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_b
  */
 void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, word num ) {
 
-    vera_vram_data0_bank_offset(dbank_vram, doffset_vram, vera_inc_1);
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
 
     // Transfer the data
     for(word i = 0; i<num; i++) {
