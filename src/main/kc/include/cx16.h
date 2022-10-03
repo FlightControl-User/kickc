@@ -75,27 +75,27 @@ char * const DEFAULT_SCREEN = (char*)0x0000;
 /// VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = (char*)0;
 
-typedef unsigned char    bram_bank_t;             ///< Represents a bank in banked ram.
-typedef unsigned char    brom_bank_t;             ///< Represents a bank in banked rom.
-typedef unsigned char    vram_bank_t;             ///< Represents a bank in vera ram.
-typedef void*            ram_ptr_t;               ///< Expresses a pointer to a location in main ram of the CX16..
-typedef unsigned char*   bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
-typedef unsigned int     vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
+typedef unsigned char       bram_bank_t;             ///< Represents a bank in banked ram.
+typedef unsigned char       brom_bank_t;             ///< Represents a bank in banked rom.
+typedef unsigned char       vram_bank_t;             ///< Represents a bank in vera ram.
+typedef void*               ram_ptr_t;               ///< Expresses a pointer to a location in main ram of the CX16..
+typedef unsigned char*      bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
+typedef unsigned int        vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
 
-inline void             bank_push_set_bram(bram_bank_t bank);
-inline void             bank_push_bram();
-inline void             bank_set_bram(bram_bank_t bank);
-inline void             bank_pull_bram();
-inline bram_bank_t      bank_get_bram();
-inline bram_ptr_t       bank_bram_ptr_inc(bram_bank_t bank, char* sptr, unsigned int inc);
-inline void             bank_set_brom(brom_bank_t bank);
-inline brom_bank_t      bank_get_brom();
+inline void                 bank_push_set_bram(bram_bank_t bank);
+inline void                 bank_push_bram();
+inline void                 bank_set_bram(bram_bank_t bank);
+inline void                 bank_pull_bram();
+inline bram_bank_t          bank_get_bram();
+inline bram_ptr_t           bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc);
+inline void                 bank_set_brom(brom_bank_t bank);
+inline brom_bank_t          bank_get_brom();
 
 
-unsigned char open_file(char channel, char device, char secondary, char*filename);
-unsigned char load_file_bram(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, unsigned int size);
-unsigned char close_file(char channel, char device, char secondary);
-unsigned char load_file(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr);
+unsigned char file_open(char channel, char device, char secondary, char*filename);
+unsigned char file_load(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, unsigned int size);
+unsigned char file_close(char channel, char device, char secondary);
+unsigned char file_load_bram(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr);
 
 void vpoke(vram_bank_t vbank, char* vaddr, char data);
 char vpeek(vram_bank_t vbank, char* vaddr);
@@ -106,5 +106,5 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
 void memcpy8_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char num8);
 void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num16);
 void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char dinc, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char sinc, unsigned int num );
-void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, word num);
+void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char data, unsigned int num);
 

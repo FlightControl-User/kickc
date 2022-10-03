@@ -131,7 +131,7 @@ inline void bank_set_brom(brom_bank_t bank) {
  * 
  * @return unsigned char The current active bank.
  */
-char bank_get_brom() {
+brom_bank_t bank_get_brom() {
     #ifdef X16_R38
     return VIA1->PORT_B;
     #else
@@ -151,7 +151,7 @@ char bank_get_brom() {
  * @param inc The increment.
  * @return bram_ptr_t The new calculated pointer.
  */
-inline bram_ptr_t bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
+bram_ptr_t bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
 
     char banks = BYTE1(inc) >> 5; // This returns the number of banks the increment will cover. 
 
@@ -180,7 +180,7 @@ inline bram_ptr_t bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned char open_file(char channel, char device, char secondary, char* filename)
+unsigned char file_open(char channel, char device, char secondary, char* filename)
 {
     unsigned char status = 0;
 
@@ -227,7 +227,7 @@ unsigned char open_file(char channel, char device, char secondary, char* filenam
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned char load_file_bram(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
+unsigned char file_load(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
 {
     #ifdef __DEBUG_FILE
         printf("load file, c=%u, d=%u, s=%u, b=%x, p=%p, si=%u", channel, device, secondary, dbank, dptr, size);
@@ -287,6 +287,7 @@ unsigned char load_file_bram(char channel, char device, char secondary, bram_ban
     return 0;
 }
 
+
 /**
  * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
  *
@@ -297,7 +298,7 @@ unsigned char load_file_bram(char channel, char device, char secondary, bram_ban
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned char close_file(char channel, char device, char secondary) 
+unsigned char file_close(char channel, char device, char secondary) 
 {
     byte status = 0;
 
@@ -333,14 +334,14 @@ unsigned char close_file(char channel, char device, char secondary)
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned char load_file(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr) 
+unsigned char file_load_bram(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr) 
 {
 
-    unsigned char status = open_file(channel, device, secondary, filename);
+    unsigned char status = file_open(channel, device, secondary, filename);
     if(!status)
-        status = load_file_bram(channel, device, secondary, dbank, dptr, 0);
+        status = file_load(channel, device, secondary, dbank, dptr, 0);
         if(!status)
-            status = close_file(channel, device, secondary);
+            status = file_close(channel, device, secondary);
 
     return status;
 }
@@ -626,10 +627,10 @@ void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_b
  *
  * @param dbank_vram Destination vram bank between 0 and 1.
  * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
- * @param data The data to be set in word value.
+ * @param data The data to be set in char value.
  * @param num Amount of bytes to set.
  */
-void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, word num ) {
+void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char data, unsigned int num) {
 
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = BYTE0(doffset_vram);
@@ -638,7 +639,6 @@ void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, word data, 
 
     // Transfer the data
     for(word i = 0; i<num; i++) {
-        *VERA_DATA0 = BYTE0(data);
-        *VERA_DATA0 = BYTE1(data);
+        *VERA_DATA0 = data;
     }
 }
