@@ -477,13 +477,13 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
 void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num) {
 
     // DATA0
+    byte bank = bank_get_bram();
+    bank_set_bram(sbank_bram);
+
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = BYTE0(doffset_vram);
     *VERA_ADDRX_M = BYTE1(doffset_vram);
     *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
-
-    byte bank = bank_get_bram();
-    bank_set_bram(sbank_bram);
 
     // byte* ptr = (byte*)sptr_bram;
     // for(unsigned int i=0; i<num; i++) {
@@ -500,23 +500,37 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
     const bram_ptr_t pagemask = (bram_ptr_t)0xFF00;
 
     // Set the page boundary.
-    bram_ptr_t ptr = sptr_bram;
-    unsigned int len = (unsigned int)(((sptr_bram & pagemask) + pagesize) - sptr_bram);
+    bram_ptr_t ptr = (bram_ptr_t)((unsigned int)sptr_bram & (unsigned int)pagemask);
+    unsigned char pos = BYTE0(sptr_bram);
+    unsigned char len = -BYTE0(sptr_bram);
 
-    // If y has a value, that means that the start is not at pure page boundary.
-    // We copy to the next page boundary.
-    register unsigned char x = len;
-    if(num<=len)
-        x = num;
-    if(x) {
-        register unsigned char y = 0;
-        do {
-            *VERA_DATA0 = ptr[y];
-            y++;
-            // ptr++;
-        } while(y<x);
-        ptr += x;
-        num -= x;
+    if(num <= (unsigned int)len)
+        len = BYTE0(num);
+    if(len) {
+        asm {
+            ldy pos
+            ldx len
+            lda ptr
+            sta !ptr+ +1
+            lda ptr+1
+            sta !ptr+ +2
+            !ptr: lda $ffff,y
+            sta VERA_DATA0
+            iny
+            dex
+            bne !ptr-
+        }
+        // do {
+        //     // *VERA_DATA0 = ptr[y];
+        //     asm {
+        //         !ptr: lda $ffff,y
+        //         sta VERA_DATA0
+        //     }
+        //     y++;
+        //     // ptr++;
+        // } while(y<x);
+        ptr += 0x100;
+        num -= len;
     }
 
     // Adjust the ptr and check if we are at page boundary.
@@ -526,33 +540,62 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
     }
 
     // Copy the paged part for long lasting copies.
-    x = BYTE1(num);
-    if(x) {
+    if(BYTE1(num)) {
         do {
-            register unsigned char y = 0;
-            do {
-                *VERA_DATA0 = ptr[y];
-                y++;
-                // ptr++;
-            } while(y);
-            ptr += 256;
+            // register unsigned char y = 0;
+            asm {
+                ldy #0
+                lda ptr
+                sta !ptr+ +1
+                lda ptr+1
+                sta !ptr+ +2
+                !:
+                !ptr: lda $ffff,y
+                sta VERA_DATA0
+                iny
+                bne !-
+            }
+            // do {
+            //     // *VERA_DATA0 = ptr[y];
+            //     asm {
+            //         !ptr: lda $ffff,y
+            //         sta VERA_DATA0
+            //     }
+            //     y++;
+            //     // ptr++;
+            // } while(y);
+            ptr += 0x100;
             if(BYTE1(ptr)==0xC0){
                 ptr = (unsigned char*)0xA000;
                 bank_set_bram(++sbank_bram); // select the bank
             }
-            x--;
             num -= 256;
-        } while(x);
+        } while(BYTE1(num));
     }
 
     // Now copy the remainder part.
-    x = num;
-    if(x) {
-        register unsigned char y = 0;
-        do {
-            *VERA_DATA0 = ptr[y];
-            y++;
-        } while(y<x);
+    if(num) {
+        asm {
+            ldy #0
+            ldx num
+            lda ptr
+            sta !ptr+ +1
+            lda ptr+1
+            sta !ptr+ +2
+            !ptr: lda $ffff,y
+            sta VERA_DATA0
+            iny
+            dex
+            bne !ptr-
+        }
+        // do {
+        //     // *VERA_DATA0 = ptr[y];
+        //     asm {
+        //         !ptr: lda $ffff,y
+        //         sta VERA_DATA0
+        //     }
+        //     y++;
+        // } while(y<x);
     }
 
     bank_set_bram(bank);
