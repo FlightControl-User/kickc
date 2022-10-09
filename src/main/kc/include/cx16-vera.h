@@ -275,35 +275,35 @@ struct VERA_SPRITE {
 };
 
 // xBPP sprite modes
-unsigned int const VERA_SPRITE_4BPP = 0x0000;
-unsigned int const VERA_SPRITE_8BPP = 0x8000;
-unsigned int const VERA_SPRITE_MASKBPP = 0x8000;
+#define VERA_SPRITE_4BPP                                    0x00
+#define VERA_SPRITE_8BPP                                    0x80
+#define VERA_SPRITE_MASKBPP                                 0x80
 
 // Sprite flip
-char const VERA_SPRITE_HFLIP = 0x01; // Horizontal flip of sprite
-char const VERA_SPRITE_VFLIP = 0x02; // Vertical flip of sprite
-char const VERA_SPRITE_NFLIP = 0x00; // No flip of sprite
+#define VERA_SPRITE_HFLIP                                   0x01 // Horizontal flip of sprite
+#define VERA_SPRITE_VFLIP                                   0x02 // Vertical flip of sprite
+#define VERA_SPRITE_NFLIP                                   0x00 // No flip of sprite
 
 // Sprite ZDepth
-char const VERA_SPRITE_ZDEPTH_DISABLED = 0x00;
-char const VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0 = 0x04;
-char const VERA_SPRITE_ZDEPTH_BETWEEN_LAYER0_AND_LAYER1 = 0x08;
-char const VERA_SPRITE_ZDEPTH_IN_FRONT = 0x0C;
-char const VERA_SPRITE_ZDEPTH_MASK = 0x0C;
+#define VERA_SPRITE_ZDEPTH_DISABLED                         0x00
+#define VERA_SPRITE_ZDEPTH_BETWEEN_BACKGROUND_AND_LAYER0    0x04
+#define VERA_SPRITE_ZDEPTH_BETWEEN_LAYER0_AND_LAYER1        0x08
+#define VERA_SPRITE_ZDEPTH_IN_FRONT                         0x0C
+#define VERA_SPRITE_ZDEPTH_MASK                             0x0C
 
 // Sprite width
-char const VERA_SPRITE_WIDTH_8    = 0x00;
-char const VERA_SPRITE_WIDTH_16   = 0x10;
-char const VERA_SPRITE_WIDTH_32   = 0x20;
-char const VERA_SPRITE_WIDTH_64   = 0x30;
-char const VERA_SPRITE_WIDTH_MASK = 0x30;
+#define VERA_SPRITE_WIDTH_8                                 0x00
+#define VERA_SPRITE_WIDTH_16                                0x10
+#define VERA_SPRITE_WIDTH_32                                0x20
+#define VERA_SPRITE_WIDTH_64                                0x30
+#define VERA_SPRITE_WIDTH_MASK                              0x30
 
 // Sprite height
-char const VERA_SPRITE_HEIGHT_8    = 0x00;
-char const VERA_SPRITE_HEIGHT_16   = 0x40;
-char const VERA_SPRITE_HEIGHT_32   = 0x80;
-char const VERA_SPRITE_HEIGHT_64   = 0xC0;
-char const VERA_SPRITE_HEIGHT_MASK = 0xC0;
+#define VERA_SPRITE_HEIGHT_8                                0x00
+#define VERA_SPRITE_HEIGHT_16                               0x40
+#define VERA_SPRITE_HEIGHT_32                               0x80
+#define VERA_SPRITE_HEIGHT_64                               0xC0
+#define VERA_SPRITE_HEIGHT_MASK                             0xC0
 
 char const VERA_SPRITE_PALETTE_OFFSET_MASK = 0x0F;
 

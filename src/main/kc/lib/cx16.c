@@ -168,7 +168,6 @@ bram_ptr_t bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc) {
 
 }
 
-
 /**
  * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
  *
@@ -197,6 +196,10 @@ unsigned char file_open(char channel, char device, char secondary, char* filenam
         printf(", open status=%u", status);
     #endif
 
+    status = cbm_k_readst();
+    #ifdef __DEBUG_FILE
+        printf(", open status=%u", status);
+    #endif
     if(status) return status;
 
     status = cbm_k_chkin(channel);
@@ -214,8 +217,82 @@ unsigned char file_open(char channel, char device, char secondary, char* filenam
     return status;
 }
 
+// /**
+//  * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
+//  *
+//  * @param channel Input channel.
+//  * @param device Input device.
+//  * @param secondary Secondary channel.
+//  * @param filename Name of the file to be loaded.
+//  * @param bank The bank in banked ram to where the data of the file needs to be loaded.
+//  * @param sptr The pointer between 0xA000 and 0xBFFF in banked ram.
+//  * @return bram_ptr_t
+//  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+//  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
+//  */
+// unsigned char file_load_size(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
+// {
+//     #ifdef __DEBUG_FILE
+//         printf("load file, c=%u, d=%u, s=%u, b=%x, p=%p, si=%u", channel, device, secondary, dbank, dptr, size);
+//     #endif
+
+//     unsigned char status = 0;
+//     char ch = 0;
+//     unsigned int read = 0;
+
+//     byte bank_old = bank_get_bram();
+//     bank_set_bram(dbank);
+
+//     status = cbm_k_chkin(channel);
+//     status = cbm_k_readst();
+//     if(status) return 0;
+
+//     byte* ptr = dptr;
+
+//     // gotoxy(0,10);
+//     // printf("load: ptr = %p, bank = %x", ptr, bank);
+//     while ((size && read < size) || !size) {
+
+//         ch = cbm_k_chrin();
+
+//         // OK, character read and not end of input
+//         read++;
+
+//         // check if pointer is between bram boundaries
+//         if(ptr == 0xC000) {
+//             dbank++;
+//             // printf(", %x", (word)bank);
+//             bank_set_bram(dbank); // select the bank
+//             ptr = (byte*)0xA000;
+//         }
+
+//         // put the read character into the pointer location
+//         *ptr = ch;
+
+//         // increase the pointer
+//         ptr++;
+
+//         status = cbm_k_readst();
+//         if(status) break;
+//     }
+
+//     #ifdef __DEBUG_FILE
+//         printf(", r=%u, status=%u\n", read, status);
+//     #endif
+
+//     bank_set_bram(bank_old);
+
+//     #ifdef __DEBUG_FILE
+//         // cbm_k_chkin(0);
+//         // while(!getin());
+//     #endif
+
+//     return 0;
+// }
+
 /**
- * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
+ * @brief Load a file to ram or (banked ram located between address 0xA000 and 0xBFFF), incrementing the banks.
+ * This function uses the new CX16 macptr kernal API at address $FF44.
  *
  * @param channel Input channel.
  * @param device Input device.
@@ -223,70 +300,102 @@ unsigned char file_open(char channel, char device, char secondary, char* filenam
  * @param filename Name of the file to be loaded.
  * @param bank The bank in banked ram to where the data of the file needs to be loaded.
  * @param sptr The pointer between 0xA000 and 0xBFFF in banked ram.
- * @return bram_ptr_t
- *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
- *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
+ * @return char status
+ *  - not 0: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
+ *  - 0: OK!
  */
-unsigned char file_load(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
+unsigned int file_load_size(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, size_t size) 
 {
     #ifdef __DEBUG_FILE
         printf("load file, c=%u, d=%u, s=%u, b=%x, p=%p, si=%u", channel, device, secondary, dbank, dptr, size);
     #endif
 
-    unsigned char status = 0;
-    char ch = 0;
+    unsigned int status = 0;
+
     unsigned int read = 0;
+    unsigned int remaining = size;
 
     byte bank_old = bank_get_bram();
     bank_set_bram(dbank);
 
     status = cbm_k_chkin(channel);
     status = cbm_k_readst();
+    #ifdef __DEBUG_FILE
+        printf(", chkin status=%u", status);
+    #endif
     if(status) return 0;
 
-    byte* ptr = dptr;
+    char* ptr = dptr;
+    if(BYTE1(ptr) == 0xC0) ptr -= 0x2000;
 
-    // gotoxy(0,10);
-    // printf("load: ptr = %p, bank = %x", ptr, bank);
-    while ((size && read < size) || !size) {
-
-        ch = cbm_k_chrin();
-
-        // OK, character read and not end of input
-        read++;
-
-        // check if pointer is between bram boundaries
-        if(ptr == 0xC000) {
-            dbank++;
-            // printf(", %x", (word)bank);
-            bank_set_bram(dbank); // select the bank
-            ptr = (byte*)0xA000;
+    unsigned int bytes = 0;
+    do {
+        if(!size) {
+            #ifdef __DEBUG_FILE
+                printf(", reading max ptr=%p", ptr);
+            #endif
+            bytes = cbm_k_macptr(0, ptr);
+        } else {
+            if(remaining >= 128) {
+                #ifdef __DEBUG_FILE
+                    printf(", reading 128 ptr=%p", ptr);
+                #endif
+                bytes = cbm_k_macptr(128, ptr);
+            } else {
+                #ifdef __DEBUG_FILE
+                    printf(", reading remaining=%u ptr=%p", remaining, ptr);
+                #endif
+                bytes = cbm_k_macptr(remaining, ptr);
+            }
         }
 
-        // put the read character into the pointer location
-        *ptr = ch;
-
-        // increase the pointer
-        ptr++;
-
         status = cbm_k_readst();
-        if(status) break;
-    }
+        #ifdef __DEBUG_FILE
+            printf(", macptr status=%u", status);
+        #endif
+        if(status & 0xBF) {
+            printf("macptr error status=%u", status);
+            return 0;
+        }
+
+        if(bytes == 0xFFFF) {
+            printf("read error!!!");
+            cbm_k_chkin(0);
+            while(!getin());
+            cbm_k_chkin(channel);
+            return 0;
+        }
+
+        #ifdef __DEBUG_FILE
+            printf(", bytes=%u", bytes);
+        #endif
+
+        read += bytes;
+        ptr += bytes;
+        if(BYTE1(ptr) == 0xC0) ptr -= 0x2000;
+        remaining -= bytes;
+
+        #ifdef __DEBUG_FILE
+            printf(", size=%u, remaining=%u, read=%u", size, remaining, read);
+        #endif
+
+
+    } while ((status == 0) && ((size && remaining) || !size));
 
     #ifdef __DEBUG_FILE
-        printf(", r=%u, status=%u\n", read, status);
+        printf(", read bytes r=%u, status=%u\n", read, status);
     #endif
 
     bank_set_bram(bank_old);
 
+    cbm_k_chkin(0);
+
     #ifdef __DEBUG_FILE
-        // cbm_k_chkin(0);
-        // while(!getin());
+        while(!getin());
     #endif
 
-    return 0;
+    return read;
 }
-
 
 /**
  * @brief Load a file to banked ram located between address 0xA000 and 0xBFFF incrementing the banks.
@@ -298,12 +407,12 @@ unsigned char file_load(char channel, char device, char secondary, bram_bank_t d
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned char file_close(char channel, char device, char secondary) 
+unsigned char file_close(char channel) 
 {
     byte status = 0;
 
     #ifdef __DEBUG_FILE
-        printf("close file, c=%u, d=%u, s=%u", channel, device, secondary);
+        printf("close file, c=%u", channel);
     #endif
 
     status = cbm_k_close(channel);
@@ -338,10 +447,11 @@ unsigned char file_load_bram(char channel, char device, char secondary, char* fi
 {
 
     unsigned char status = file_open(channel, device, secondary, filename);
-    if(!status)
-        status = file_load(channel, device, secondary, dbank, dptr, 0);
-        if(!status)
-            status = file_close(channel, device, secondary);
+    if (!status) {
+        unsigned int read = file_load_size(channel, device, secondary, dbank, dptr, 0);
+        if (read)
+            status = file_close(channel);
+    }
 
     return status;
 }

@@ -68,6 +68,15 @@ char* strcpy( char* destination, char* source ) {
     return destination;
 }
 
+// Concatenates the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
+char* strcat( char* destination, char* source ) {
+    char* src = source;
+    char* dst = destination + strlen(source);
+    while(*src) *dst++ = *src++;
+    *dst = 0;
+    return destination;
+}
+
 /// Copies up to n characters from the string pointed to, by src to dst.
 /// In a case where the length of src is less than that of n, the remainder of dst will be padded with null bytes.
 /// @param dst − This is the pointer to the destination array where the content is to be copied.

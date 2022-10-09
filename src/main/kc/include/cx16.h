@@ -93,10 +93,9 @@ inline brom_bank_t          bank_get_brom();
 
 
 unsigned char file_open(char channel, char device, char secondary, char*filename);
-unsigned char file_load(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, unsigned int size);
-unsigned char file_close(char channel, char device, char secondary);
+unsigned int file_load_size(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, unsigned int size);
+unsigned char file_close(char channel);
 unsigned char file_load_bram(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr);
-
 void vpoke(vram_bank_t vbank, char* vaddr, char data);
 char vpeek(vram_bank_t vbank, char* vaddr);
 

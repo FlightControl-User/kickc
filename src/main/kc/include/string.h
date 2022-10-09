@@ -29,6 +29,9 @@ int memcmp(const void *str1, const void *str2, size_t n);
 /// Copies the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
 char* strcpy( char* destination, char*  source );
 
+/// Concatenates the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
+char* strcat( char* destination, char*  source );
+
 /// Copies up to n characters from the string pointed to, by src to dest.
 /// In a case where the length of src is less than that of n, the remainder of dest will be padded with null bytes.
 /// @param dst − This is the pointer to the destination array where the content is to be copied.

@@ -102,6 +102,7 @@ unsigned char cbm_k_chkin(char channel)
     return status;
 }
 
+
 /**
  * @brief Clear all I/O channels.
  * 
@@ -127,6 +128,36 @@ unsigned char cbm_k_chrin()
         sta value
     }
     return value;
+}
+
+/**
+ * @brief Read a number of bytes from the sdcard using kernal macptr call.
+ * BRAM bank needs to be set properly before the load between adressed A000 and BFFF.
+ * 
+ * @return x the size of bytes read
+ * @return y the size of bytes read
+ * @return if carry is set there is an error
+ */
+unsigned int cbm_k_macptr(unsigned char bytes, void* buffer) 
+{
+    unsigned int bytes_read;
+    asm {
+        lda bytes
+        ldx buffer
+        ldy buffer+1
+
+        // .byte $db
+        jsr CBM_MACPTR
+        bcs !+
+        stx bytes_read
+        sty bytes_read+1
+        jmp !e+ 
+        !: lda #$FF
+        sta bytes_read
+        sta bytes_read+1
+        !e:
+    }
+    return bytes_read;
 }
 
 /**
@@ -181,12 +212,13 @@ unsigned char cbm_k_load(char* address, char verify)
 unsigned char getin() 
 {
     unsigned char ch;
-    bank_push_set_bram(0);
+    unsigned char old = bank_get_bram();
+    bank_set_bram(0);
     asm {
         jsr $ffe4
         sta ch
     }
-    bank_pull_bram();
+    bank_set_bram(old);
     return ch;
 }
 
