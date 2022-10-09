@@ -4816,3 +4816,90 @@ bvc !+
 eor #$80
 !:
 bpl {la1}
+//FRAGMENT vbuz1=vbum2_plus_1
+lda {m2}
+inc
+sta {z1}
+//FRAGMENT pssm1=qssc1_derefidx_vbum2
+ldy {m2}
+lda {c1},y
+sta {m1}
+lda {c1}+1,y
+sta {m1}+1
+//FRAGMENT pvom1=qvom2_derefidx_vbum3
+ldy {m3}
+lda {m2}
+sta $fe
+lda {m2}+1
+sta $ff
+lda ($fe),y
+sta {m1}
+iny
+lda ($fe),y
+sta {m1}+1
+//FRAGMENT pbuz1=pbum2_plus_vbuc1
+lda #{c1}
+clc
+adc {m2}
+sta {z1}
+lda #0
+adc {m2}+1
+sta {z1}+1
+//FRAGMENT pbum1=pbum1_plus_vbuc1
+lda #{c1}
+clc
+adc {m1}
+sta {m1}
+bcc !+
+inc {m1}+1
+!:
+//FRAGMENT vbum1=pbum2_derefidx_vbum3
+ldy {m3}
+lda {m2}
+sta $fe
+lda {m2}+1
+sta $ff
+lda ($fe),y
+sta {m1}
+//FRAGMENT vbsm1=_deref_pbsm2
+ldy {m2}
+sty $fe
+ldy {m2}+1
+sty $ff
+ldy #0
+lda ($fe),y
+sta {m1}
+//FRAGMENT vwum1=_deref_pwum2
+lda {m2}
+sta $fe
+lda {m2}+1
+sta $ff
+ldy #0
+lda ($fe),y
+sta {m1}
+iny
+lda ($fe),y
+sta {m1}+1
+//FRAGMENT vbsm1=pbsm2_derefidx_vbuc1
+ldy #{c1}
+lda {m2}
+sta $fe
+lda {m2}+1
+sta $ff
+lda ($fe),y
+sta {m1}
+//FRAGMENT pssm1=qssz2_derefidx_vbuc1
+ldy #{c1}
+lda ({z2}),y
+sta {m1}
+iny
+lda ({z2}),y
+sta {m1}+1
+//FRAGMENT pssz1=pssm2_plus_vwum3
+lda {m2}
+clc
+adc {m3}
+sta {z1}
+lda {m2}+1
+adc {m3}+1
+sta {z1}+1

@@ -664,7 +664,7 @@ public class Compiler {
       }
 
       getLog().append("\nVARIABLE REGISTER WEIGHTS");
-      //TODO SVEN: program.getVariableRegisterWeights();
+      program.getVariableRegisterWeights();
       getLog().append(program.getScope().toStringVars(program, true));
 
       getLog().append("\nFINALIZE REGISTERS PASS 1");
@@ -673,8 +673,7 @@ public class Compiler {
       new Pass4RegistersFinalize(program).allocate(true, false);
 
       // Initial Code generation
-      // TODO SVEN:new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
-      new Pass4CodeGeneration(program, true, program.isWarnFragmentMissing()).generate();
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
       getLog().append("\nINITIAL ASM");
       getLog().append("Target platform is " + program.getTargetPlatform().getName() + " / " + program.getTargetCpu().getName().toString());
       getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
