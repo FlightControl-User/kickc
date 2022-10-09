@@ -71,7 +71,7 @@ char* strcpy( char* destination, char* source ) {
 // Concatenates the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
 char* strcat( char* destination, char* source ) {
     char* src = source;
-    char* dst = destination + strlen(source);
+    char* dst = destination + strlen(destination);
     while(*src) *dst++ = *src++;
     *dst = 0;
     return destination;

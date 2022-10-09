@@ -443,17 +443,18 @@ unsigned char file_close(char channel)
  *  - 0x0000: Something is wrong! Kernal Error Code (https://commodore.ca/manuals/pdfs/commodore_error_messages.pdf)
  *  - other: OK! The last pointer between 0xA000 and 0xBFFF is returned. Note that the last pointer is indicating the first free byte.
  */
-unsigned char file_load_bram(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr) 
+unsigned int file_load_bram(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr) 
 {
 
+    unsigned int read = 0;
     unsigned char status = file_open(channel, device, secondary, filename);
     if (!status) {
-        unsigned int read = file_load_size(channel, device, secondary, dbank, dptr, 0);
+        read = file_load_size(channel, device, secondary, dbank, dptr, 0);
         if (read)
             status = file_close(channel);
     }
 
-    return status;
+    return read;
 }
 
 /**

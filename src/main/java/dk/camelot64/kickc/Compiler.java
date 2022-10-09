@@ -664,17 +664,20 @@ public class Compiler {
       }
 
       getLog().append("\nVARIABLE REGISTER WEIGHTS");
-      program.getVariableRegisterWeights();
+      //TODO SVEN: program.getVariableRegisterWeights();
       getLog().append(program.getScope().toStringVars(program, true));
 
+      getLog().append("\nFINALIZE REGISTERS PASS 1");
       new Pass4LiveRangeEquivalenceClassesFinalize(program).allocate();
+      getLog().append("\nFINALIZE REGISTERS PASS 2");
       new Pass4RegistersFinalize(program).allocate(true, false);
 
       // Initial Code generation
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
-      //getLog().append("\nINITIAL ASM");
-      //getLog().append("Target platform is " + program.getTargetPlatform().getName() + " / " + program.getTargetCpu().getName().toUpperCase(Locale.ENGLISH));
-      //getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      // TODO SVEN:new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+      new Pass4CodeGeneration(program, true, program.isWarnFragmentMissing()).generate();
+      getLog().append("\nINITIAL ASM");
+      getLog().append("Target platform is " + program.getTargetPlatform().getName() + " / " + program.getTargetCpu().getName().toString());
+      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
       new Pass4AssertNoCpuClobber(program).check();
 
       if(disableUplift) {

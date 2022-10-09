@@ -4781,3 +4781,38 @@ sta {z1}
 //FRAGMENT vbuz1=_byte1_vwsm2
 lda {m2}+1
 sta {z1}
+//FRAGMENT vbum1=pbuz2_derefidx_vbuz3
+ldy {z3}
+lda ({z2}),y
+sta {m1}
+//FRAGMENT vbum1=vwuz2_band_vbuc1
+lda #{c1}
+and {z2}
+sta {m1}
+//FRAGMENT vbuz1=pbuc1_derefidx_(_deref_pbuc2)
+ldy {c2}
+lda {c1},y
+sta {z1}
+//FRAGMENT vbum1=_deref_pbuc1_minus__deref_pbuc2
+lda {c1}
+sec
+sbc {c2}
+sta {m1}
+//FRAGMENT vwsm1_le_vwsm2_then_la1
+lda {m2}
+cmp {m1}
+lda {m2}+1
+sbc {m1}+1
+bvc !+
+eor #$80
+!:
+bpl {la1}
+//FRAGMENT vwsm1_ge_vwsm2_then_la1
+lda {m1}
+cmp {m2}
+lda {m1}+1
+sbc {m2}+1
+bvc !+
+eor #$80
+!:
+bpl {la1}
