@@ -1,1 +1,1 @@
-jmp $E361
+jmp (isr_vsync)

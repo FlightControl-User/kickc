@@ -16,7 +16,6 @@
 #error "Target platform must be cx16"
 #endif
 #include <mos6522.h>
-#include <cx16-vera.h>
 
 #pragma zp_reserve(0x00..0x21, 0x80..0xA8)
 
@@ -66,6 +65,7 @@ IRQ_TYPE* const KERNEL_IRQ = (IRQ_TYPE*)0x0314;
 /// $0316	(RAM) BRK vector - The vector used when the KERNAL serves IRQ caused by a BRK
 IRQ_TYPE* const KERNEL_BRK = (IRQ_TYPE*)0x0316;
 
+void cx16_kernal_irq(IRQ_TYPE irq);
 
 byte const CX16_ROM_KERNAL = 0;
 byte const CX16_ROM_BASIC = 4;
@@ -81,6 +81,7 @@ typedef unsigned char       vram_bank_t;             ///< Represents a bank in v
 typedef void*               ram_ptr_t;               ///< Expresses a pointer to a location in main ram of the CX16..
 typedef unsigned char*      bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
 typedef unsigned int        vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
+
 
 inline void                 bank_push_set_bram(bram_bank_t bank);
 inline void                 bank_push_bram();

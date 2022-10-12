@@ -17,6 +17,22 @@
 #include <kernal.h>
 #include <stdlib.h>
 
+
+
+// Initializer for X16 Commander interrupt vector
+#pragma constructor_for(cx16_init, cx16_kernal_irq)
+
+__mem __export word isr_vsync = 0x0314;
+
+void cx16_init() {
+    isr_vsync = *(word*)0x0314;
+}
+
+void cx16_kernal_irq(IRQ_TYPE irq) {
+    *KERNEL_IRQ = irq;
+}
+
+
 /**
  * @brief Push the old bank on the stack and set the active bank of banked ram on the X16.
  * Banked ram is the memory location between 0xA000 and 0xBFFF.

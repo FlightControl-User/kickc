@@ -848,10 +848,11 @@ public class Pass4CodeGeneration {
                 if (assignment.getOperator() == null && assignment.getrValue1() == null && isRegisterCopy(lValue, assignment.getrValue2())) {
                     //asm.addComment(lValue.toString(program) + " = " + assignment.getrValue2().toString(program) + "  // register copy " + getRegister(lValue));
                 } else {
+//                    todo sven - catch this error decently, it sometimes throws an exception!
                     try {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.assignment(assignment, program), program);
                     } catch( RuntimeException e) {
-                        throw new CompileError("Problem with source: " + assignment.getSource().toString());
+                        throw new CompileError("Problem with source: " + e.getMessage(), statement);
                     }
                 }
             } else if (statement instanceof StatementConditionalJump) {
