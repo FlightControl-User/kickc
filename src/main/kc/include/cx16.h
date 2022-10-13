@@ -15,6 +15,8 @@
 #ifndef __CX16__
 #error "Target platform must be cx16"
 #endif
+
+#include <cx16-typedefs.h>
 #include <mos6522.h>
 
 #pragma zp_reserve(0x00..0x21, 0x80..0xA8)
@@ -50,12 +52,6 @@ __address(0x01) unsigned char BROM;
 /// Interrupt Vectors
 /// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
 
-/**
- * @brief Pointer to interrupt function
- *
- */
-typedef void (*IRQ_TYPE)(void);
-
 // The vector used when the KERNAL serves IRQ interrupts
 
 /// $FFFE	(ROM) Universal interrupt vector - The vector used when the HARDWARE serves IRQ interrupts
@@ -74,14 +70,6 @@ byte const CX16_ROM_BASIC = 4;
 char * const DEFAULT_SCREEN = (char*)0x0000;
 /// VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = (char*)0;
-
-typedef unsigned char       bram_bank_t;             ///< Represents a bank in banked ram.
-typedef unsigned char       brom_bank_t;             ///< Represents a bank in banked rom.
-typedef unsigned char       vram_bank_t;             ///< Represents a bank in vera ram.
-typedef void*               ram_ptr_t;               ///< Expresses a pointer to a location in main ram of the CX16..
-typedef unsigned char*      bram_ptr_t;              ///< Expresses a pointer location in banked ram of the CX16, excluding any bank information!
-typedef unsigned int        vram_offset_t;           ///< Expresses an offset location in vera ram, excluding any bank information!
-
 
 inline void                 bank_push_set_bram(bram_bank_t bank);
 inline void                 bank_push_bram();

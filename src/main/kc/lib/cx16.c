@@ -16,6 +16,7 @@
 #include <cx16.h>
 #include <kernal.h>
 #include <stdlib.h>
+#include <cx16-vera.h>
 
 
 
