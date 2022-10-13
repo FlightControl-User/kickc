@@ -2964,3 +2964,7 @@ ldy #{c1}
 clc
 adc ({z2}),y
 sta {m1}
+//FRAGMENT pssz1=_addr__deref_pssz2
+NO_SYNTHESIS
+//FRAGMENT pssz1=_addr__deref_pssz1
+NO_SYNTHESIS
