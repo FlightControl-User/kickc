@@ -368,15 +368,19 @@ unsigned int file_load_size(char channel, char device, char secondary, bram_bank
 
         status = cbm_k_readst();
         #ifdef __DEBUG_FILE
-            printf(", macptr status=%u", status);
+        printf(", macptr status=%u", status);
         #endif
         if(status & 0xBF) {
+            #ifdef __DEBUG_FILE
             printf("macptr error status=%u", status);
+            #endif
             return 0;
         }
 
         if(bytes == 0xFFFF) {
+            #ifdef __DEBUG_FILE
             printf("read error!!!");
+            #endif
             cbm_k_chkin(0);
             while(!getin());
             cbm_k_chkin(channel);
