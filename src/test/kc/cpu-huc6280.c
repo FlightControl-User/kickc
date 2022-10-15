@@ -20,6 +20,10 @@ void main() {
     cly
     csh
     set
+    tst #1+2,$3+4
+    tst #1+2*3,$7654/2
+    tst #1+2,$3+4,x
+    tst #1+2*3,$7654/2,x
 !:
     rts
     }
