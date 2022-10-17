@@ -48,8 +48,8 @@ struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
-__address(0x00) unsigned char BRAM;
-__address(0x01) unsigned char BROM;
+__export __address(0x00) volatile unsigned char BRAM;
+__export __address(0x01) volatile unsigned char BROM;
 
 /// Interrupt Vectors
 /// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
@@ -79,14 +79,9 @@ inline void                 bank_set_bram(bram_bank_t bank);
 inline void                 bank_pull_bram();
 inline bram_bank_t          bank_get_bram();
 inline bram_ptr_t           bank_bram_ptr_inc(char bank, char* sptr, unsigned int inc);
-inline void                 bank_set_brom(brom_bank_t bank);
+void                        bank_set_brom(brom_bank_t bank);
 inline brom_bank_t          bank_get_brom();
 
-
-unsigned char file_open(char channel, char device, char secondary, char*filename);
-unsigned int file_load_size(char channel, char device, char secondary, bram_bank_t dbank, bram_ptr_t dptr, unsigned int size);
-unsigned char file_close(char channel);
-unsigned int file_load_bram(char channel, char device, char secondary, char* filename, bram_bank_t dbank, bram_ptr_t dptr);
 void vpoke(vram_bank_t vbank, char* vaddr, char data);
 char vpeek(vram_bank_t vbank, char* vaddr);
 
