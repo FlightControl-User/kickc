@@ -48,8 +48,8 @@ struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
-__export __address(0x00) volatile unsigned char BRAM;
-__export __address(0x01) volatile unsigned char BROM;
+__export volatile __address(0x00) volatile unsigned char BRAM = 0;
+__export volatile __address(0x01) volatile unsigned char BROM = 4;
 
 /// Interrupt Vectors
 /// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling

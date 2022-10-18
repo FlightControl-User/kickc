@@ -5893,3 +5893,591 @@ bcs {la1}
 lda {m1}
 ora {m1}+1
 beq {la1}
+//FRAGMENT _deref_pbuc1=_deref_pbuc1
+lda {c1}
+sta {c1}
+//FRAGMENT vbuz1=pbuz2_derefidx_vbuc1
+ldy #{c1}
+lda ({z2}),y
+sta {z1}
+//FRAGMENT vwuz1=pwuz2_derefidx_vbum3
+ldy {m3}
+lda ({z2}),y
+sta {z1}
+iny
+lda ({z2}),y
+sta {z1}+1
+//FRAGMENT vbum1=_stackidxbyte_vbuc1
+tsx
+lda STACK_BASE+{c1},x
+sta {m1}
+//FRAGMENT vwum1=vbum2_word_vbum3
+lda {m2}
+sta {m1}+1
+lda {m3}
+sta {m1}
+//FRAGMENT pbuc1_derefidx_(_deref_pbuc2)=vbum1
+lda {m1}
+ldy {c2}
+sta {c1},y
+//FRAGMENT vwum1_le_0_then_la1
+lda {m1}
+bne !+
+lda {m1}+1
+beq {la1}
+!:
+//FRAGMENT vbum1=vbum2_ror_7
+lda {m2}
+rol
+rol
+and #$01
+sta {m1}
+//FRAGMENT _stackpushbyte_=vbum1
+lda {m1}
+pha
+//FRAGMENT vbum1=_dec_vbum2
+ldy {m2}
+dey
+sty {m1}
+//FRAGMENT vbum1_lt_vbum2_then_la1
+lda {m1}
+cmp {m2}
+bcc {la1}
+//FRAGMENT vbum1_ge_vbum2_then_la1
+lda {m1}
+cmp {m2}
+bcs {la1}
+//FRAGMENT vbsm1=_sbyte_vwum2
+lda {m2}
+sta {m1}
+//FRAGMENT vbsm1=_inc_vbsm1
+inc {m1}
+//FRAGMENT vbsm1=vbsm2_minus_vbsm3
+lda {m2}
+sec
+sbc {m3}
+sta {m1}
+//FRAGMENT vbsm1_ge_0_then_la1
+lda {m1}
+cmp #0
+bpl {la1}
+//FRAGMENT vbsm1=vbsc1
+lda #{c1}
+sta {m1}
+//FRAGMENT 0_neq_vbsm1_then_la1
+lda {m1}
+cmp #0
+bne {la1}
+//FRAGMENT vbum1=vwuc1
+lda #<{c1}
+sta {m1}
+//FRAGMENT pwuc1_derefidx_vbum1_neq_vwum2_then_la1
+ldy {m1}
+lda {m2}+1
+cmp {c1}+1,y
+bne {la1}
+lda {m2}
+cmp {c1},y
+bne {la1}
+//FRAGMENT pbuc1_derefidx_vbum1_eq_vbum1_then_la1
+ldy {m1}
+lda {c1},y
+cmp {m1}
+beq {la1}
+//FRAGMENT vbum1_neq__deref_pbuc1_then_la1
+lda {c1}
+cmp {m1}
+bne {la1}
+//FRAGMENT vbum1=_neg_vbum2
+lda {m2}
+eor #$ff
+clc
+adc #$01
+sta {m1}
+//FRAGMENT vwum1=vwum1_minus_vbum2
+sec
+lda {m1}
+sbc {m2}
+sta {m1}
+bcs !+
+dec {m1}+1
+!:
+//FRAGMENT pbuc1_derefidx_vbum1=_deref_pbuc2
+lda {c2}
+ldy {m1}
+sta {c1},y
+//FRAGMENT vbum1=vbum1_minus_vbum2
+lda {m1}
+sec
+sbc {m2}
+sta {m1}
+//FRAGMENT vbsm1=vbsc1_minus_vbsm2
+lda #{c1}
+sec
+sbc {m2}
+sta {m1}
+//FRAGMENT vbsm1=vbsm2_minus_vbsm1
+lda {m2}
+sec
+sbc {m1}
+sta {m1}
+//FRAGMENT vbsm1=vbsc1_minus_vbsm1
+lda #{c1}
+sec
+sbc {m1}
+sta {m1}
+//FRAGMENT vwsm1=vwsm2_minus__deref_pwsc1
+lda {m2}
+sec
+sbc {c1}
+sta {m1}
+lda {m2}+1
+sbc {c1}+1
+sta {m1}+1
+//FRAGMENT vwsm1=vwsm1_minus__deref_pwsc1
+lda {m1}
+sec
+sbc {c1}
+sta {m1}
+lda {m1}+1
+sbc {c1}+1
+sta {m1}+1
+//FRAGMENT pduz1_derefidx_vbuc1=vduz2
+ldy #{c1}
+lda {z2}
+sta ({z1}),y
+iny
+lda {z2}+1
+sta ({z1}),y
+iny
+lda {z2}+2
+sta ({z1}),y
+iny
+lda {z2}+3
+sta ({z1}),y
+//FRAGMENT _deref_pbuc1=_deref_pbuc1_bor_vbuz1
+lda {c1}
+ora {z1}
+sta {c1}
+//FRAGMENT vbum1=vbuz2_rol_7
+lda {z2}
+asl
+asl
+asl
+asl
+asl
+asl
+asl
+sta {m1}
+//FRAGMENT vdum1=vduz2_ror_3
+lda {z2}+3
+lsr
+sta {m1}+3
+lda {z2}+2
+ror
+sta {m1}+2
+lda {z2}+1
+ror
+sta {m1}+1
+lda {z2}
+ror
+sta {m1}
+lsr {m1}+3
+ror {m1}+2
+ror {m1}+1
+ror {m1}
+lsr {m1}+3
+ror {m1}+2
+ror {m1}+1
+ror {m1}
+//FRAGMENT vwuz1=vwuz2_plus_vwum3
+lda {z2}
+clc
+adc {m3}
+sta {z1}
+lda {z2}+1
+adc {m3}+1
+sta {z1}+1
+//FRAGMENT vwum1=vwum2_rol_vbuz3
+lda {m2}
+sta {m1}
+lda {m2}+1
+sta {m1}+1
+ldy {z3}
+beq !e+
+!:
+asl {m1}
+rol {m1}+1
+dey
+bne !-
+!e:
+//FRAGMENT vwuz1=vwum2_plus_vbum3
+lda {m3}
+clc
+adc {m2}
+sta {z1}
+lda #0
+adc {m2}+1
+sta {z1}+1
+//FRAGMENT vwuz1=vwum2_plus_vbuc1
+lda #{c1}
+clc
+adc {m2}
+sta {z1}
+lda #0
+adc {m2}+1
+sta {z1}+1
+//FRAGMENT vwuz1=vwuc1_plus_vwum2
+lda {m2}
+clc
+adc #<{c1}
+sta {z1}
+lda {m2}+1
+adc #>{c1}
+sta {z1}+1
+//FRAGMENT vwuz1=vwum2_plus_1
+clc
+lda {m2}
+adc #1
+sta {z1}
+lda {m2}+1
+adc #0
+sta {z1}+1
+//FRAGMENT vbuz1=vbum2_ror_2
+lda {m2}
+lsr
+lsr
+sta {z1}
+//FRAGMENT vwuz1=vwum2_ror_5
+lda {m2}+1
+lsr
+sta {z1}+1
+lda {m2}
+ror
+sta {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+//FRAGMENT vwuz1=vwuz2_bor_vwum3
+lda {z2}
+ora {m3}
+sta {z1}
+lda {z2}+1
+ora {m3}+1
+sta {z1}+1
+//FRAGMENT vwuz1=vwuz2_ror_5
+lda {z2}+1
+lsr
+sta {z1}+1
+lda {z2}
+ror
+sta {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+//FRAGMENT vwuz1=vwuz2_plus_vbuc1
+lda #{c1}
+clc
+adc {z2}
+sta {z1}
+lda #0
+adc {z2}+1
+sta {z1}+1
+//FRAGMENT pwuz1_derefidx_vbuc1_lt_vwuz2_then_la1
+ldy #{c1}
+iny
+lda ({z1}),y
+cmp {z2}+1
+bcc {la1}
+bne !+
+dey
+lda ({z1}),y
+cmp {z2}
+bcc {la1}
+!:
+//FRAGMENT pbuz1_derefidx_vbuc1=vbuz2
+lda {z2}
+ldy #{c1}
+sta ({z1}),y
+//FRAGMENT vbuz1_eq_0_then_la1
+lda {z1}
+beq {la1}
+//FRAGMENT vwuz1_le_vwuz2_then_la1
+lda {z1}+1
+cmp {z2}+1
+bne !+
+lda {z1}
+cmp {z2}
+beq {la1}
+!:
+bcc {la1}
+//FRAGMENT vwuz1=_deref_pwuz2
+ldy #0
+lda ({z2}),y
+sta {z1}
+iny
+lda ({z2}),y
+sta {z1}+1
+//FRAGMENT vduz1=_dword_pwuz2_derefidx_vbuc1
+ldy #{c1}
+lda ({z2}),y
+sta {z1}
+iny
+lda ({z2}),y
+sta {z1}+1
+lda #0
+sta {z1}+2
+sta {z1}+3
+//FRAGMENT vwuz1=vwuz1_plus_vwum2
+clc
+lda {z1}
+adc {m2}
+sta {z1}
+lda {z1}+1
+adc {m2}+1
+sta {z1}+1
+//FRAGMENT vwuz1=vwuz1_bor_vwum2
+lda {z1}
+ora {m2}
+sta {z1}
+lda {z1}+1
+ora {m2}+1
+sta {z1}+1
+//FRAGMENT vwuz1=_deref_pwuz1
+ldy #0
+lda ({z1}),y
+pha
+iny
+lda ({z1}),y
+sta {z1}+1
+pla
+sta {z1}
+//FRAGMENT vwum1=vwum1_rol_vbuz2
+ldy {z2}
+beq !e+
+!:
+asl {m1}
+rol {m1}+1
+dey
+bne !-
+!e:
+//FRAGMENT vwuz1=vwuz1_plus_vbuc1
+lda #{c1}
+clc
+adc {z1}
+sta {z1}
+bcc !+
+inc {z1}+1
+!:
+//FRAGMENT vwuz1=vwuz1_ror_5
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+lsr {z1}+1
+ror {z1}
+//FRAGMENT vwum1=_word_pbuc1_derefidx_vbum2
+ldy {m2}
+lda {c1},y
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vwum1=vwum2_rol_6
+lda {m2}+1
+lsr
+sta $ff
+lda {m2}
+ror
+sta {m1}+1
+lda #0
+ror
+sta {m1}
+lsr $ff
+ror {m1}+1
+ror {m1}
+//FRAGMENT vwsm1=vwsm2
+lda {m2}
+sta {m1}
+lda {m2}+1
+sta {m1}+1
+//FRAGMENT vwsm1_lt_0_then_la1
+lda {m1}+1
+bmi {la1}
+//FRAGMENT vwsm1=_neg_vwsm1
+lda #0
+sec
+sbc {m1}
+sta {m1}
+lda #0
+sbc {m1}+1
+sta {m1}+1
+//FRAGMENT vwum1=vwum1_rol_6
+lda {m1}+1
+lsr
+sta $ff
+lda {m1}
+ror
+sta {m1}+1
+lda #0
+ror
+sta {m1}
+lsr $ff
+ror {m1}+1
+ror {m1}
+//FRAGMENT vbum1=pbuz2_derefidx_vbuc1_ror_6
+ldy #{c1}
+lda ({z2}),y
+lsr
+lsr
+lsr
+lsr
+lsr
+lsr
+sta {m1}
+//FRAGMENT vbum1=_byte0_pwsc1_derefidx_vbum2
+ldy {m2}
+lda {c1},y
+sta {m1}
+//FRAGMENT vbum1=_byte1_pwsc1_derefidx_vbum2
+ldy {m2}
+lda {c1}+1,y
+sta {m1}
+//FRAGMENT vbum1=_byte1_pwsc1_derefidx_vbum1
+ldy {m1}
+lda {c1}+1,y
+sta {m1}
+//FRAGMENT vbum1_le_vbuc1_then_la1
+lda #{c1}
+cmp {m1}
+bcs {la1}
+//FRAGMENT vbsm1=vbsm1_minus_vbsm2
+lda {m1}
+sec
+sbc {m2}
+sta {m1}
+//FRAGMENT pssc1_neq_pssz1_then_la1
+lda {z1}+1
+cmp #>{c1}
+bne {la1}
+lda {z1}
+cmp #<{c1}
+bne {la1}
+//FRAGMENT pbuc1_neq_pbuz1_then_la1
+lda {z1}+1
+cmp #>{c1}
+bne {la1}
+lda {z1}
+cmp #<{c1}
+bne {la1}
+//FRAGMENT vwsz1=vwsz2
+lda {z2}
+sta {z1}
+lda {z2}+1
+sta {z1}+1
+//FRAGMENT 0_neq_vwsz1_then_la1
+lda {z1}+1
+ora {z1}
+bne {la1}
+//FRAGMENT pssz1=vbuc1
+lda #<{c1}
+sta {z1}
+lda #>{c1}
+sta {z1}+1
+//FRAGMENT 0_eq_pbuz1_derefidx_vbuc1_then_la1
+ldy #{c1}
+lda ({z1}),y
+
+cmp #0
+beq {la1}
+//FRAGMENT vbuz1=pbuz2_derefidx_vbuc1_band_vbuc2
+lda #{c2}
+ldy #{c1}
+and ({z2}),y
+sta {z1}
+//FRAGMENT pbuz1_derefidx_vbuc1_eq_0_then_la1
+ldy #{c1}
+lda ({z1}),y
+
+cmp #0
+beq {la1}
+//FRAGMENT vwsz1=vbsc1
+lda #<{c1}
+sta {z1}
+lda #>{c1}
+sta {z1}+1
+//FRAGMENT 0_eq_vwsz1_then_la1
+lda {z1}
+ora {z1}+1
+beq {la1}
+//FRAGMENT vbuz1=vbum2_rol_2
+lda {m2}
+asl
+asl
+sta {z1}
+//FRAGMENT vbuz1=vbuz2_plus_vbum3
+lda {m3}
+clc
+adc {z2}
+sta {z1}
+//FRAGMENT pssz1=pssc1_plus_vbuz2
+lda {z2}
+clc
+adc #<{c1}
+sta {z1}
+lda #>{c1}
+adc #0
+sta {z1}+1
+//FRAGMENT vbuz1=vbuz1_plus_vbum2
+lda {m2}
+clc
+adc {z1}
+sta {z1}
+//FRAGMENT vbuz1=vbuz1_rol_2
+lda {z1}
+asl
+asl
+sta {z1}
+//FRAGMENT pssc1_eq_pssz1_then_la1
+lda {z1}
+cmp #<{c1}
+bne !+
+lda {z1}+1
+cmp #>{c1}
+beq {la1}
+!:
+//FRAGMENT pssz1=pssc1_plus_vbum2
+lda {m2}
+clc
+adc #<{c1}
+sta {z1}
+lda #>{c1}
+adc #0
+sta {z1}+1
+//FRAGMENT vbum1=pbuz2_derefidx_vbuc1_band_vbuc2
+lda #{c2}
+ldy #{c1}
+and ({z2}),y
+sta {m1}
+//FRAGMENT vwsm1=vbsc1
+lda #<{c1}
+sta {m1}
+lda #>{c1}
+sta {m1}+1
+//FRAGMENT 0_neq_vwsm1_then_la1
+lda {m1}+1
+ora {m1}
+bne {la1}

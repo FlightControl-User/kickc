@@ -148,14 +148,13 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
 
         // .byte $db
         jsr CBM_MACPTR
-        bcs !+
         stx bytes_read
         sty bytes_read+1
-        jmp !e+ 
-        !: lda #$FF
+        bcc !+
+        lda #$FF
         sta bytes_read
         sta bytes_read+1
-        !e:
+        !:
     }
     return bytes_read;
 }

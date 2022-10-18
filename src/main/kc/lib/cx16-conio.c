@@ -175,6 +175,7 @@ void cputc(char c) {
         *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_1;
         *VERA_DATA0 = c;
         *VERA_DATA0 = __conio.color;
+#endif
         if(!__conio.hscroll[__conio.layer]) {
             if(__conio.cursor_x >= __conio.width)
                 cputln();
@@ -191,7 +192,6 @@ void cputc(char c) {
                 __conio.offset++;
                 __conio.offset++;
         }
-#endif
     }
 }
 
