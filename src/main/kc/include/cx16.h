@@ -21,7 +21,7 @@
 #include <cx16-typedefs.h>
 #include <mos6522.h>
 
-#pragma zp_reserve(0x00..0x21, 0x80..0xA8)
+#pragma zp_reserve(0x00..0x01, 0x80..0xA8)
 
 /**
  * @brief The VIA#1: ROM/RAM Bank Control

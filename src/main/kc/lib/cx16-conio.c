@@ -81,7 +81,6 @@ inline unsigned char kbhit(void)
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 void clrscr(void) 
 {
-#ifndef __CONIO_BSOUT
     unsigned int line_text = __conio.mapbase_offset;
 
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -108,7 +107,6 @@ void clrscr(void)
     __conio.cursor_x = 0;
     __conio.cursor_y = 0;
     __conio.offset = __conio.mapbase_offset;
-#endif
 }
 
 // Set the cursor to the specified position
