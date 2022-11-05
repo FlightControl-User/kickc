@@ -21,7 +21,7 @@
 #include <cx16-typedefs.h>
 #include <mos6522.h>
 
-#pragma zp_reserve(0x00..0x01, 0x80..0xA8)
+#pragma zp_reserve(0x00..0x21, 0x80..0xA8)
 
 /**
  * @brief The VIA#1: ROM/RAM Bank Control
@@ -48,8 +48,8 @@ struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
-__export volatile __address(0x00) volatile unsigned char BRAM = 0;
-__export volatile __address(0x01) volatile unsigned char BROM = 4;
+__export volatile __address(0x00) unsigned char BRAM = 0;
+__export volatile __address(0x01) unsigned char BROM = 4;
 
 /// Interrupt Vectors
 /// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
@@ -72,6 +72,26 @@ byte const CX16_ROM_BASIC = 4;
 char * const DEFAULT_SCREEN = (char*)0x0000;
 /// VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = (char*)0;
+
+
+/// The colors of the C64
+const char BLACK = 0x0;
+const char WHITE = 0x1;
+const char RED = 0x2;
+const char CYAN = 0x3;
+const char PURPLE = 0x4;
+const char GREEN = 0x5;
+const char BLUE = 0x6;
+const char YELLOW = 0x7;
+const char ORANGE = 0x8;
+const char BROWN = 0x9;
+const char PINK = 0xa;
+const char DARK_GREY= 0xb;
+const char GREY = 0xc;
+const char LIGHT_GREEN = 0xd;
+const char LIGHT_BLUE = 0xe;
+const char LIGHT_GREY = 0xf;
+
 
 inline void                 bank_push_set_bram(bram_bank_t bank);
 inline void                 bank_push_bram();

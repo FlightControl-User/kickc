@@ -211,13 +211,13 @@ unsigned char cbm_k_load(char* address, char verify)
 unsigned char getin() 
 {
     unsigned char ch;
-    unsigned char old = bank_get_bram();
-    bank_set_bram(0);
+    unsigned char old = bank_get_brom();
+    bank_set_brom(CX16_ROM_KERNAL);
     asm {
         jsr $ffe4
         sta ch
     }
-    bank_set_bram(old);
+    bank_set_brom(old);
     return ch;
 }
 

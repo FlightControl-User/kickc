@@ -3,24 +3,6 @@
 ///
 /// https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
 
-/// The colors of the CX16
-char const BLACK = 0x0;
-char const WHITE = 0x1;
-char const RED = 0x2;
-char const CYAN = 0x3;
-char const PURPLE = 0x4;
-char const GREEN = 0x5;
-char const BLUE = 0x6;
-char const YELLOW = 0x7;
-char const ORANGE = 0x8;
-char const BROWN = 0x9;
-char const PINK = 0xa;
-char const DARK_GREY = 0xb;
-char const GREY = 0xc;
-char const LIGHT_GREEN = 0xd;
-char const LIGHT_BLUE = 0xe;
-char const LIGHT_GREY = 0xf;
-
 // Location of default PETSCII character tiles in the VERA
 unsigned int const VERA_PETSCII_TILE = 0xF800;
 unsigned int const VERA_PETSCII_TILE_SIZE = 0x0800;
