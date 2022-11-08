@@ -146,6 +146,7 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
         ldx buffer
         ldy buffer+1
 
+        clc  // needed from R42 of the CX16 commander rom to ensure MACPTR is progressing the read address.
         // .byte $db
         jsr CBM_MACPTR
         stx bytes_read
