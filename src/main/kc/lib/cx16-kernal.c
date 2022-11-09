@@ -41,7 +41,7 @@ void cbm_k_setlfs(char channel, char device, char command)
  */
 void cbm_k_setnam(char* filename) 
 {
-    char filename_len = (char)strlen(filename);
+    __mem char filename_len = (char)strlen(filename);
     asm {
         lda filename_len
         ldx filename
@@ -57,7 +57,7 @@ void cbm_k_setnam(char* filename)
  */
 unsigned char cbm_k_open() 
 {
-    unsigned char status;
+    __mem unsigned char status;
     asm {
         //.byte $db
         jsr CBM_OPEN
@@ -74,7 +74,7 @@ unsigned char cbm_k_open()
  */
 unsigned char cbm_k_close(char channel) 
 {
-    unsigned char status;
+    __mem unsigned char status;
     asm {
       //   .byte $db
         lda channel
@@ -93,7 +93,7 @@ unsigned char cbm_k_close(char channel)
  */
 unsigned char cbm_k_chkin(char channel)
 {
-    unsigned char status;
+    __mem unsigned char status;
     asm {
         ldx channel
         jsr CBM_CHKIN
@@ -121,7 +121,7 @@ void cbm_k_clrchn() {
  */
 unsigned char cbm_k_chrin() 
 {
-    unsigned char value;
+    __mem unsigned char value;
     asm {
         //.byte $db
         jsr CBM_CHRIN
@@ -140,7 +140,7 @@ unsigned char cbm_k_chrin()
  */
 unsigned int cbm_k_macptr(unsigned char bytes, void* buffer) 
 {
-    unsigned int bytes_read;
+    __mem unsigned int bytes_read;
     asm {
         lda bytes
         ldx buffer
@@ -167,7 +167,7 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
  */
 unsigned char cbm_k_readst() 
 {
-    unsigned char status;
+    __mem unsigned char status;
     asm {
         //.byte $db
         jsr CBM_READST
@@ -186,7 +186,7 @@ unsigned char cbm_k_readst()
  */
 unsigned char cbm_k_load(char* address, char verify) 
 {
-    unsigned char status;
+    __mem unsigned char status;
     asm {
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
@@ -211,14 +211,11 @@ unsigned char cbm_k_load(char* address, char verify)
  */
 unsigned char getin() 
 {
-    unsigned char ch;
-    unsigned char old = bank_get_brom();
-    bank_set_brom(CX16_ROM_KERNAL);
+    __mem unsigned char ch;
     asm {
         jsr $ffe4
         sta ch
     }
-    bank_set_brom(old);
     return ch;
 }
 
@@ -228,8 +225,8 @@ unsigned char getin()
  */
 unsigned int cbm_k_plot_get() 
 {
-    unsigned char x;
-    unsigned char y;
+    __mem unsigned char x;
+    __mem unsigned char y;
     kickasm(uses x, uses y, uses CBM_PLOT) {{
         sec
         jsr CBM_PLOT
