@@ -113,3 +113,4 @@ void memcpy_vram_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, vram_b
 void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char dinc, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned char sinc, unsigned int num );
 void memset_vram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, unsigned char data, unsigned int num);
 
+void __far(bram_bank_t bank, bram_ptr_t address);
