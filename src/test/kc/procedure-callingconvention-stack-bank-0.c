@@ -6,8 +6,7 @@ void main(void) {
     SCREEN[0] = plus('0', 7);
 }
 
-#pragma calling(__stackcall)
-
-char __far(1) plus(char a, char b) {
+#pragma code_seg(test)
+char __bank(ram, 2) __stackcall plus(char a, char b) {
     return a+b;
 }

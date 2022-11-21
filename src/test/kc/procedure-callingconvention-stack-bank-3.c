@@ -15,23 +15,30 @@ void main(void) {
     }
 }
 
-void __far(1) pval() {
+#pragma code_seg(test)
+#pragma code_seg(test2)
+#pragma code_seg(test3)
+#pragma code_seg(Code)
+
+void __bank(ram, 20) pval() {
     printval();
 }
 
-void __far(2) ival() {
+void __bank(ram, 21) ival() {
     incval();
 }
 
-void __far(3) printval() {
+void __bank(ram, 20) printval() {
     SCREEN[0] = val;
 }
 
-void __far(4) incval() {
+void __bank(ram, 21) incval() {
     val++;
 }
 
-void __far(5) printother() {
+#pragma nobank
+
+void printother() {
     for(char i:0..5) {
         (SCREEN+40)[i]++;
     }

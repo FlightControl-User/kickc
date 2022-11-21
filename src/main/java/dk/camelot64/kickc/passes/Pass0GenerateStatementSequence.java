@@ -131,7 +131,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       Procedure initProc = program.getScope().getLocalProcedure(SymbolRef.INIT_PROC_NAME);
       if(initProc == null) {
          // Create the _init() procedure
-         initProc = new Procedure(SymbolRef.INIT_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL);
+         initProc = new Procedure(SymbolRef.INIT_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, null);
          initProc.setDeclaredInline(true);
          initProc.setParameters(new ArrayList<>());
          program.getScope().add(initProc);
@@ -188,7 +188,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       // Add the _start() procedure to the program
       {
          program.setStartProcedure(new ProcedureRef(SymbolRef.START_PROC_NAME));
-         final Procedure startProcedure = new Procedure(SymbolRef.START_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL);
+         final Procedure startProcedure = new Procedure(SymbolRef.START_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, null);
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
@@ -290,9 +290,27 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             break;
          case CParser.PRAGMA_CODE_SEG:
             this.currentCodeSegment = pragmaParamName(pragmaParamSingle(ctx));
+            this.program.getPragmaCodeSegs().put(this.currentCodeSegment, ctx);
             break;
          case CParser.PRAGMA_DATA_SEG:
             this.currentDataSegment = pragmaParamName(pragmaParamSingle(ctx));
+            break;
+         case CParser.PRAGMA_BANK:
+            try {
+               final int size = ctx.getChildCount();
+               if(size==7) {
+                  final String pragmaBankArea = pragmaParamBankArea(ctx.pragmaParam(0));
+                  final Number pragmaBank = pragmaParamNumber(ctx.pragmaParam(1));
+                  this.currentBank = new Bank(pragmaBankArea, pragmaBank.longValue());
+               } else {
+                  throw new CompileError("Expected at least 2 pragma parameters. Found '" + ctx.getText() + "'.", new StatementSource(ctx));
+               }
+            } catch(IllegalArgumentException e) {
+               throw new CompileError("Illegal parameter " + ctx.getText(), new StatementSource(ctx));
+            }
+            break;
+         case CParser.PRAGMA_NOBANK:
+            this.currentBank = null; // When the current far segment is null, any function that is far will be called as far.
             break;
          case CParser.PRAGMA_RESOURCE:
             String resourceFileName = pragmaParamString(pragmaParamSingle(ctx));
@@ -367,6 +385,25 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       return callingConvention;
    }
 
+   /**
+    * Parse the BANK AREA parameter of a #pragma
+    * If the parameter is not a BANK AREA the compiler will fail out
+    *
+    * @param paramCtx The parameter to parse
+    * @return The name
+    */
+   private String pragmaParamBankArea(KickCParser.PragmaParamContext paramCtx) {
+      if(!(paramCtx instanceof KickCParser.PragmaParamNameContext))
+         throw new CompileError("Expected a BANK AREA parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
+      final String pragmaBankArea = ((KickCParser.PragmaParamNameContext) paramCtx).NAME().getText();
+//      if(this.program.getPragmaCodeSegs().get(pragmaBankArea) != null) {
+//         return pragmaBankArea;
+//      } else {
+//         throw new CompileError("Expected a previously declared CODE_SEG parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
+//      }
+      return pragmaBankArea;
+   }
+
 
    /**
     * Parse a single NAME parameter of a #pragma
@@ -436,6 +473,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    /** The current data segment. */
    private String currentDataSegment = Scope.SEGMENT_DATA_DEFAULT;
 
+   /** The current far segment. */
+   private Bank currentBank;
+
    /** The current default interrupt type. */
    private String currentInterruptType;
 
@@ -491,7 +531,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private Procedure declareProcedure(boolean defineProcedure, ParserRuleContext ctx, StatementSource statementSource) {
 
-      Procedure procedure = new Procedure(varDecl.getVarName(), (SymbolTypeProcedure) varDecl.getEffectiveType(), program.getScope(), currentCodeSegment, currentDataSegment, currentCallingConvention);
+      Procedure procedure = new Procedure(varDecl.getVarName(), (SymbolTypeProcedure) varDecl.getEffectiveType(), program.getScope(), currentCodeSegment, currentDataSegment, currentCallingConvention, currentBank);
       addDirectives(procedure, varDecl.getDeclDirectives(), statementSource);
       // Check if the declaration matches any existing declaration!
       final Symbol existingSymbol = program.getScope().getSymbol(procedure.getRef());
@@ -1170,9 +1210,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          if(directive instanceof Directive.Inline) {
             procedure.setDeclaredInline(true);
             procedure.setCallingConvention(Procedure.CallingConvention.PHI_CALL);
-         } else if(directive instanceof Directive.Far) {
-            procedure.setDeclaredFar(true);
-            procedure.setBankFar(((Directive.Far) directive).bankFar);
+         } else if(directive instanceof Directive.Bank) {
+            Bank bank = new Bank(((Directive.Bank) directive).getBankArea(), ((Directive.Bank) directive).getBank());
+            procedure.setBankLocation(bank);
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1217,14 +1257,20 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    @Override
-   public Object visitDirectiveFar(KickCParser.DirectiveFarContext ctx) {
-      Long bankFar;
-      if(ctx.getChildCount() > 1) {
-         bankFar = Long.valueOf(ctx.getChild(2).getText());
-      } else {
-         bankFar = 0L;
+   public Object visitDirectiveBank(KickCParser.DirectiveBankContext ctx) {
+      String bankArea = "";
+      Long bank = -1L;
+      if(this.currentBank != null) {
+         bankArea = this.currentBank.getBankArea();
+         bank = this.currentBank.getBank();
       }
-      return new Directive.Far(bankFar);
+
+      if(ctx.getChildCount() >= 5) {
+         bankArea = ctx.getChild(2).getText();
+         bank = Long.valueOf(ctx.getChild(4).getText());
+      }
+
+      return new Directive.Bank(bankArea, bank);
    }
 
    @Override
@@ -2484,7 +2530,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                      new SymbolTypeProcedure(SymbolType.DWORD, Arrays.asList(new SymbolType[]{SymbolType.BYTE, SymbolType.BYTE, SymbolType.BYTE, SymbolType.BYTE})),
                      program.getScope(),
                      Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT,
-                     Procedure.CallingConvention.INTRINSIC_CALL);
+                     Procedure.CallingConvention.INTRINSIC_CALL, null);
                makeword4.setDeclaredIntrinsic(true);
                final Variable hihi = new Variable("hihi", Variable.Kind.PHI_MASTER, SymbolType.BYTE, makeword4, Variable.MemoryArea.ZEROPAGE_MEMORY, Scope.SEGMENT_DATA_DEFAULT, null);
                makeword4.add(hihi);

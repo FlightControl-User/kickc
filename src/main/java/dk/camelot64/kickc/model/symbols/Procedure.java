@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.model.symbols;
 
 import dk.camelot64.kickc.model.Comment;
+import dk.camelot64.kickc.model.Bank;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -25,10 +26,6 @@ public class Procedure extends Scope {
    private boolean variableLengthParameterList;
    /** true if the procedure is declared inline. */
    private boolean declaredInline;
-   /** true if the procedure is declared far. */
-   private boolean declaredFar;
-   /** contains the far bank. */
-   private Long bankFar;
    /** True if the procedure is declared intrinsic. */
    private boolean declaredIntrinsic;
    /** The type of interrupt that the procedure serves. Null for all procedures not serving an interrupt. */
@@ -45,6 +42,9 @@ public class Procedure extends Scope {
    private boolean isConstructor;
    /** The source of the procedure definition. */
    private StatementSource definitionSource;
+   /** The bank segment information. Collected during parsing. These are used to compare with the current currentBank to decide a near or a far call, and to keep inline calling routines.*/
+   private Bank bankLocation;
+
 
    /** The names of all legal intrinsic procedures. */
    final public static List<String> INTRINSIC_PROCEDURES = Arrays.asList(
@@ -54,10 +54,17 @@ public class Procedure extends Scope {
          Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4
    );
 
+   public Bank getBankLocation() {
+      return bankLocation;
+   }
+
+   public void setBankLocation(Bank bankLocation) {
+      this.bankLocation = bankLocation;
+   }
+
+
    /** The method for passing parameters and return value to the procedure. */
    public enum CallingConvention {
-      /** Far call in a cx16 bank using the https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md#function-name-jsrfar routine*/
-      FAR_CALL("__far"),
       /** Parameters and return value handled through PHI-transitions. */
       PHI_CALL("__phicall"),
       /** Parameters and return value over the stack. */
@@ -91,12 +98,11 @@ public class Procedure extends Scope {
    /** The calling convention used for this procedure. */
    private CallingConvention callingConvention;
 
-   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String codeSegment, String dataSegment, CallingConvention callingConvention) {
+   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String codeSegment, String dataSegment, CallingConvention callingConvention, Bank bankLocation) {
       super(name, parentScope, dataSegment);
       this.procedureType = procedureType;
       this.declaredInline = false;
-      this.declaredFar = false;
-      this.bankFar = 0L;
+      this.bankLocation = bankLocation;
       this.interruptType = null;
       this.comments = new ArrayList<>();
       this.codeSegment = codeSegment;
@@ -206,18 +212,22 @@ public class Procedure extends Scope {
       this.declaredInline = declaredInline;
    }
 
-   public boolean isDeclaredFar() {
-      return declaredFar;
+   public boolean isDeclaredBanked() {
+      return bankLocation != null;
    }
 
-   public void setDeclaredFar(boolean declaredFar) {
-      this.declaredFar = declaredFar;
+   public Long getBank() {
+      if(bankLocation != null)
+         return bankLocation.getBank();
+      else
+         return 0L;
    }
 
-   public Long getBankFar() { return this.bankFar; }
-
-   public void setBankFar(Long bankFar) {
-      this.bankFar = bankFar;
+   public String getBankArea() {
+      if(bankLocation != null)
+         return bankLocation.getBankArea();
+      else
+         return "";
    }
 
    public String getInterruptType() {
@@ -280,8 +290,8 @@ public class Procedure extends Scope {
       if(declaredIntrinsic) {
          res.append("__intrinsic ");
       }
-      if(declaredFar) {
-         res.append("__far(").append("bank").append(") ");
+      if(isDeclaredBanked()) {
+         res.append("__bank(").append("bank").append(") ");
       }
       if(!callingConvention.equals(CallingConvention.PHI_CALL)) {
          res.append(getCallingConvention().getName()).append(" ");
@@ -321,7 +331,7 @@ public class Procedure extends Scope {
       Procedure procedure = (Procedure) o;
       return variableLengthParameterList == procedure.variableLengthParameterList &&
             declaredInline == procedure.declaredInline &&
-            declaredFar == procedure.declaredFar &&
+            isDeclaredBanked() == procedure.isDeclaredBanked() &&
             declaredIntrinsic == procedure.declaredIntrinsic &&
             isConstructor == procedure.isConstructor &&
             Objects.equals(procedureType, procedure.procedureType) &&

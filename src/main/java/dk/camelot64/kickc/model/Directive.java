@@ -43,16 +43,25 @@ public class Directive {
       public Inline() { super("inline"); }
    }
 
-   /** Function declared far. */
-   static public class Far extends Directive {
+   /** Function declared banked. */
+   static public class Bank extends Directive {
 
-      public Long bankFar;
+      private String bankArea;
+      private Long bank;
 
-      public Far(Long bankFar) {
-         super("__far");
-         this.bankFar = bankFar;
+      public Bank(String bankArea, Long bank) {
+         super("bank" );
+         this.bankArea = bankArea;
+         this.bank = bank;
       }
 
+      public String getBankArea() {
+         return bankArea;
+      }
+
+      public Long getBank() {
+         return bank;
+      }
    }
 
    /** Function declared intrinsic. */

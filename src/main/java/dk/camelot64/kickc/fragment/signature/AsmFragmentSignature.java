@@ -71,30 +71,33 @@ public interface AsmFragmentSignature {
     }
 
     /**
-     * ASM fragment signature for a far jsr <code>if(A) goto B</code>.
+     * ASM fragment signature for a banked jsr <code>if(A) goto B</code>.
      */
-    class CallFar implements AsmFragmentSignature {
+    class CallBanked implements AsmFragmentSignature {
 
-        final private Long bankFar;
+        final private String bankArea;
+        final private Long bank;
         final private String targetPlatform;
 
-        public enum EntryExit {
-            Exit,
-            Entry
+        public enum PrepareExecuteFinalize {
+            Prepare,
+            Execute,
+            Finalize
         }
 
-        final private CallFar.EntryExit entryExit;
+        final private PrepareExecuteFinalize fragment;
 
 
-        public CallFar(Long bankFar, String targetPlatform, CallFar.EntryExit entryExit) {
-            this.bankFar = bankFar;
+        public CallBanked(String bankArea, Long bank, String targetPlatform, PrepareExecuteFinalize fragment) {
+            this.bankArea = bankArea;
+            this.bank = bank;
             this.targetPlatform = targetPlatform;
-            this.entryExit = entryExit;
+            this.fragment = fragment;
         }
 
         @Override
         public String getName() {
-            return "call_far" + "_" + targetPlatform + "_" + entryExit.name().toLowerCase();
+            return "call_far" + "_" + targetPlatform.toLowerCase() + "_" + bankArea.toLowerCase() + "_" + fragment.name().toLowerCase();
         }
     }
 
