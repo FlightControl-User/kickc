@@ -60,6 +60,7 @@ LOGIC_OR : '||' ;
 ASSIGN: '=' ;
 ASSIGN_COMPOUND : '+=' | '-=' | '*=' | '/=' | '%=' | '<<=' | '>>=' | '&=' | '|=' | '^=' ;
 
+
 // Keywords
 TYPEDEF: 'typedef' ;
 CONST: 'const' ;
@@ -128,8 +129,8 @@ NUMFLOAT : BINFLOAT | DECFLOAT | HEXFLOAT;
 BINFLOAT : ('%' | '0b' | '0B' ) (BINDIGIT)* '.' BINDIGIT+;
 DECFLOAT : (DECDIGIT)* '.' DECDIGIT+;
 HEXFLOAT : ('$' | '0x' | '0X' ) (HEXDIGIT)* '.' HEXDIGIT+;
-NUMINT : (DECINTEGER | HEXINTEGER | BININTEGER ) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
-BININTEGER : '0' [bB] BINDIGIT+ | '%' BINDIGIT+ ;
+NUMINT : (BININTEGER | DECINTEGER | HEXINTEGER ) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+BININTEGER : '%' (~[% \t\r\n\u00a0])? BINDIGIT+ | '0' [bB] BINDIGIT+ ;
 DECINTEGER : DECDIGIT+ ;
 HEXINTEGER : ( '$' | '0x' | '0X' ) HEXDIGIT+ ;
 fragment BINDIGIT : [0-1];

@@ -5014,6 +5014,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testModBinInteger() throws IOException {
+      compileAndCompare("modulo-bininteger.c");
+   }
+
+   @Test
    public void testModGlobal() throws IOException {
       compileAndCompare("modglobal.c");
    }
