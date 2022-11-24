@@ -234,7 +234,7 @@ expr
     | ASTERISK expr #exprPtr
     | (PLUS | MINUS | LOGIC_NOT | '&'| '~' ) expr #exprUnary
     | expr (SHIFT_LEFT | SHIFT_RIGHT ) expr #exprBinary
-    | expr (ASTERISK | DIVIDE | '%' ) expr #exprBinary
+    | expr (ASTERISK | DIVIDE | MODULO ) expr #exprBinary
     | expr ( PLUS | MINUS )  expr #exprBinary
     | expr ( '==' | '!=' | LESS_THAN | '<=' | '>=' | GREATER_THAN ) expr #exprBinary
     | expr ( '&' ) expr #exprBinary
