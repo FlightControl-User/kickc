@@ -247,7 +247,11 @@ expr
     | <assoc=right> expr ASSIGN_COMPOUND expr  #exprAssignmentCompound
     | CURLY_BEGIN expr (COMMA expr )* COMMA? CURLY_END #initList
     | NAME  #exprId
-    | NUMBER #exprNumber
+    | MODULO BINNUMBER #exprNumberBinary
+    | BIN BINNUMBER #exprNumberBinary
+    | ( BINNUMBER | DECNUMBER ) #exprNumber
+    | DOLLAR ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
+    | HEX ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
     | STRING+ #exprString
     | CHAR #exprChar
     | BOOLEAN #exprBool

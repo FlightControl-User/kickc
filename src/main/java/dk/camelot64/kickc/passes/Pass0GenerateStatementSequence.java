@@ -2543,6 +2543,24 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       }
    }
 
+   @Override
+   public RValue visitExprNumberBinary(KickCParser.ExprNumberBinaryContext ctx) {
+      try {
+         return NumberParser.parseIntegerLiteral(ctx.getText());
+      } catch(NumberFormatException e) {
+         throw new CompileError(e.getMessage(), new StatementSource(ctx));
+      }
+   }
+
+   @Override
+   public RValue visitExprNumberHex(KickCParser.ExprNumberHexContext ctx) {
+      try {
+         return NumberParser.parseIntegerLiteral(ctx.getText());
+      } catch(NumberFormatException e) {
+         throw new CompileError(e.getMessage(), new StatementSource(ctx));
+      }
+   }
+
    /** The current string encoding used if no explicit encoding is specified. */
    private StringEncoding currentEncoding;
 
