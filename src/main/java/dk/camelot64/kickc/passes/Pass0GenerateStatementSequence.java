@@ -344,7 +344,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    private static Number pragmaParamNumber(KickCParser.PragmaParamContext paramCtx) {
       if(!(paramCtx instanceof KickCParser.PragmaParamNumberContext))
          throw new CompileError("Expected a NUMBER parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
-      final Number number = NumberParser.parseLiteral(((KickCParser.PragmaParamNumberContext) paramCtx).NUMBER().getText());
+      final Number number = NumberParser.parseLiteral(((KickCParser.PragmaParamNumberContext) paramCtx).exprDigits().getText());
       if(number == null)
          throw new CompileError("Expected a NUMBER parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
       return number;
@@ -405,16 +405,15 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       List<Integer> reservedZps = new ArrayList<>();
       for(KickCParser.PragmaParamContext reserveCtx : reserveParams) {
          if(reserveCtx instanceof KickCParser.PragmaParamNumberContext) {
-            final TerminalNode number = ((KickCParser.PragmaParamNumberContext) reserveCtx).NUMBER();
+            KickCParser.PragmaParamNumberContext ctx = (KickCParser.PragmaParamNumberContext) reserveCtx;
             // Only a single reserved address
-            Number reservedZp = NumberParser.parseLiteral(number.getText());
+            Number reservedZp = NumberParser.parseLiteral(ctx.getText());
             reservedZps.add(reservedZp.intValue());
          } else if(reserveCtx instanceof KickCParser.PragmaParamRangeContext) {
-            final TerminalNode rangeStart = ((KickCParser.PragmaParamRangeContext) reserveCtx).NUMBER(0);
-            final TerminalNode rangeEnd = ((KickCParser.PragmaParamRangeContext) reserveCtx).NUMBER(1);
+            KickCParser.PragmaParamRangeContext ctxRange = (KickCParser.PragmaParamRangeContext) reserveCtx;
             // A range of reserved addresses
-            Number startZp = NumberParser.parseLiteral(rangeStart.getText());
-            Number endZp = NumberParser.parseLiteral(rangeEnd.getText());
+            Number startZp = NumberParser.parseLiteral(ctxRange.exprDigits(0).getText());
+            Number endZp = NumberParser.parseLiteral(ctxRange.exprDigits(1).getText());
             int zp = startZp.intValue();
             while(zp <= endZp.intValue()) {
                reservedZps.add(zp);
@@ -1237,7 +1236,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    @Override
    public Directive visitDirectiveAlign(KickCParser.DirectiveAlignContext ctx) {
-      Number alignment = NumberParser.parseLiteral(ctx.NUMBER().getText());
+      Number alignment = NumberParser.parseLiteral(ctx.exprDigits().getText());
       return new Directive.Align(alignment.intValue());
    }
 
@@ -2536,24 +2535,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    @Override
    public RValue visitExprNumber(KickCParser.ExprNumberContext ctx) {
-      try {
-         return NumberParser.parseIntegerLiteral(ctx.getText());
-      } catch(NumberFormatException e) {
-         throw new CompileError(e.getMessage(), new StatementSource(ctx));
-      }
-   }
-
-   @Override
-   public RValue visitExprNumberBinary(KickCParser.ExprNumberBinaryContext ctx) {
-      try {
-         return NumberParser.parseIntegerLiteral(ctx.getText());
-      } catch(NumberFormatException e) {
-         throw new CompileError(e.getMessage(), new StatementSource(ctx));
-      }
-   }
-
-   @Override
-   public RValue visitExprNumberHex(KickCParser.ExprNumberHexContext ctx) {
       try {
          return NumberParser.parseIntegerLiteral(ctx.getText());
       } catch(NumberFormatException e) {

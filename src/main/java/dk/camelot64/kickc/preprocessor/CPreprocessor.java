@@ -651,7 +651,12 @@ public class CPreprocessor implements TokenSource {
             }
             final boolean defined = defines.containsKey(macroName);
             CommonToken definedToken = new CommonToken(macroNameToken);
-            definedToken.setType(KickCLexer.NUMBER);
+            if(token.getType() == KickCLexer.DECNUMBER)
+               definedToken.setType(KickCLexer.DECNUMBER);
+            if(token.getType() == KickCLexer.HEXNUMBER)
+               definedToken.setType(KickCLexer.HEXNUMBER);
+            if(token.getType() == KickCLexer.BINNUMBER)
+               definedToken.setType(KickCLexer.BINNUMBER);
             definedToken.setText(defined ? "1" : "0");
             tokenIt.add(definedToken);
          }

@@ -123,13 +123,18 @@ ERROR: '#error' ;
 TOKEN_STRINGIZE: '#' NAME;
 TOKEN_MERGE: '#' NAME;
 
+// Names
+NAME : NAME_START NAME_CHAR* {if(cParser.isTypedef(getText())) setType(TYPEDEFNAME); };
+fragment NAME_START : [a-zA-Z_];
+fragment NAME_CHAR : [a-zA-Z0-9_];
+
+
 BIN : '0b' | '0B' ;
-HEX : '0x' | '0X' ;
+HEX : '0x' | '0X' | DOLLAR;
 // Numbers
-//NUMFLOAT : BINFLOAT | DECFLOAT | HEXFLOAT;
-BINNUMBER : (BINFLOAT | BININTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+BINNUMBER : (BIN)? (BINFLOAT | BININTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
 DECNUMBER : (DECFLOAT | DECINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
-//HEXNUMBER : (HEXFLOAT | HEXINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+HEXNUMBER : (HEX)? (HEXFLOAT | HEXINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
 fragment BINFLOAT : (BINDIGIT)* '.' BINDIGIT+;
 fragment DECFLOAT : (DECDIGIT)* '.' DECDIGIT+;
 fragment HEXFLOAT : (HEXDIGIT)* '.' HEXDIGIT+;
@@ -141,10 +146,6 @@ fragment BINDIGIT : [0-1];
 fragment DECDIGIT : [0-9];
 fragment HEXDIGIT : [0-9a-fA-F];
 
-// Names
-NAME : NAME_START NAME_CHAR* {if(cParser.isTypedef(getText())) setType(TYPEDEFNAME); };
-fragment NAME_START : [a-zA-Z_];
-fragment NAME_CHAR : [a-zA-Z0-9_];
 
 
 // Strings and chars

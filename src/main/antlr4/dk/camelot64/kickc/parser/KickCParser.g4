@@ -140,8 +140,8 @@ pragma
     ;
 
 pragmaParam
-    : DECNUMBER #pragmaParamNumber
-    | DECNUMBER RANGE DECNUMBER #pragmaParamRange
+    : exprDigits #pragmaParamNumber
+    | exprDigits RANGE exprDigits #pragmaParamRange
     | NAME #pragmaParamName
     | STRING #pragmaParamString
     | CALLINGCONVENTION #pragmaParamCallingConvention
@@ -149,7 +149,7 @@ pragmaParam
 
 directive
     : CONST #directiveConst
-    | ALIGN PAR_BEGIN DECNUMBER PAR_END #directiveAlign
+    | ALIGN PAR_BEGIN exprDigits PAR_END #directiveAlign
     | REGISTER ( PAR_BEGIN ( NAME ) PAR_END)? #directiveRegister
     | ADDRESS_ZEROPAGE #directiveMemoryAreaZp
     | ADDRESS_MAINMEM #directiveMemoryAreaMain
@@ -218,11 +218,11 @@ commaExpr
     ;
 
 exprDigits
-    : ( MODULO ) ( BINNUMBER ) #exprNumberBinary
-    | ( BIN ) ( BINNUMBER ) #exprNumberBinary
-    | ( BINNUMBER | DECNUMBER ) #exprDecimal
-    | ( DOLLAR ) ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
-    | ( HEX ) ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
+    : ( MODULO ) ( BINNUMBER )
+    | ( BINNUMBER )
+    | ( DECNUMBER )
+//    | ( DOLLAR ) ( HEXNUMBER )
+    | ( HEXNUMBER )
     ;
 
 expr
