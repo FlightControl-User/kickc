@@ -135,7 +135,7 @@ HEX : '0x' | '0X' | DOLLAR;
 // Numbers
 BINNUMBER : (BIN)? (BINFLOAT | BININTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
 DECNUMBER : (DECFLOAT | DECINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
-HEXNUMBER : (HEX)? (HEXFLOAT | HEXINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+HEXNUMBER : (HEX) (HEXFLOAT | HEXINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
 fragment BINFLOAT : (BINDIGIT)* '.' BINDIGIT+;
 fragment DECFLOAT : (DECDIGIT)* '.' DECDIGIT+;
 fragment HEXFLOAT : (HEXDIGIT)* '.' HEXDIGIT+;
