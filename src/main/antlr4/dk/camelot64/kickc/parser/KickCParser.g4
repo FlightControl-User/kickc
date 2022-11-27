@@ -140,8 +140,8 @@ pragma
     ;
 
 pragmaParam
-    : NUMBER #pragmaParamNumber
-    | NUMBER RANGE NUMBER #pragmaParamRange
+    : DECNUMBER #pragmaParamNumber
+    | DECNUMBER RANGE DECNUMBER #pragmaParamRange
     | NAME #pragmaParamName
     | STRING #pragmaParamString
     | CALLINGCONVENTION #pragmaParamCallingConvention
@@ -149,7 +149,7 @@ pragmaParam
 
 directive
     : CONST #directiveConst
-    | ALIGN PAR_BEGIN NUMBER PAR_END #directiveAlign
+    | ALIGN PAR_BEGIN DECNUMBER PAR_END #directiveAlign
     | REGISTER ( PAR_BEGIN ( NAME ) PAR_END)? #directiveRegister
     | ADDRESS_ZEROPAGE #directiveMemoryAreaZp
     | ADDRESS_MAINMEM #directiveMemoryAreaMain
@@ -217,6 +217,14 @@ commaExpr
     | commaExpr COMMA expr #commaSimple
     ;
 
+exprDigits
+    : ( MODULO ) ( BINNUMBER ) #exprNumberBinary
+    | ( BIN ) ( BINNUMBER ) #exprNumberBinary
+    | ( BINNUMBER | DECNUMBER ) #exprDecimal
+    | ( DOLLAR ) ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
+    | ( HEX ) ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
+    ;
+
 expr
     : PAR_BEGIN commaExpr PAR_END #exprPar
     | expr DOT NAME #exprDot
@@ -247,11 +255,7 @@ expr
     | <assoc=right> expr ASSIGN_COMPOUND expr  #exprAssignmentCompound
     | CURLY_BEGIN expr (COMMA expr )* COMMA? CURLY_END #initList
     | NAME  #exprId
-    | MODULO BINNUMBER #exprNumberBinary
-    | BIN BINNUMBER #exprNumberBinary
-    | ( BINNUMBER | DECNUMBER ) #exprNumber
-    | DOLLAR ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
-    | HEX ( BINNUMBER | DECNUMBER | HEXNUMBER ) #exprNumberHex
+    | exprDigits #exprNumber
     | STRING+ #exprString
     | CHAR #exprChar
     | BOOLEAN #exprBool

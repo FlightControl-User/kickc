@@ -123,28 +123,28 @@ ERROR: '#error' ;
 TOKEN_STRINGIZE: '#' NAME;
 TOKEN_MERGE: '#' NAME;
 
+BIN : '0b' | '0B' ;
+HEX : '0x' | '0X' ;
+// Numbers
+//NUMFLOAT : BINFLOAT | DECFLOAT | HEXFLOAT;
+BINNUMBER : (BINFLOAT | BININTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+DECNUMBER : (DECFLOAT | DECINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+//HEXNUMBER : (HEXFLOAT | HEXINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
+fragment BINFLOAT : (BINDIGIT)* '.' BINDIGIT+;
+fragment DECFLOAT : (DECDIGIT)* '.' DECDIGIT+;
+fragment HEXFLOAT : (HEXDIGIT)* '.' HEXDIGIT+;
+//NUMINT : (BININTEGER | DECINTEGER | HEXINTEGER );
+fragment BININTEGER : BINDIGIT+ ;
+fragment DECINTEGER : DECDIGIT+ ;
+fragment HEXINTEGER : HEXDIGIT+ ;
+fragment BINDIGIT : [0-1];
+fragment DECDIGIT : [0-9];
+fragment HEXDIGIT : [0-9a-fA-F];
+
 // Names
 NAME : NAME_START NAME_CHAR* {if(cParser.isTypedef(getText())) setType(TYPEDEFNAME); };
 fragment NAME_START : [a-zA-Z_];
 fragment NAME_CHAR : [a-zA-Z0-9_];
-
-// Numbers
-//NUMFLOAT : BINFLOAT | DECFLOAT | HEXFLOAT;
-BIN : '0' [bB] ;
-HEX : '0' [xX] ;
-BINNUMBER : (BINFLOAT | BININTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
-DECNUMBER : (DECFLOAT | DECINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
-HEXNUMBER : (DECFLOAT | DECINTEGER) ([usUS][bcwisdlBCWISDL] | [lL] | [uU] )? ;
-BINFLOAT : (BINDIGIT)* '.' BINDIGIT+;
-DECFLOAT : (DECDIGIT)* '.' DECDIGIT+;
-HEXFLOAT : (HEXDIGIT)* '.' HEXDIGIT+;
-//NUMINT : (BININTEGER | DECINTEGER | HEXINTEGER );
-BININTEGER : BINDIGIT+ ;
-DECINTEGER : DECDIGIT+ ;
-HEXINTEGER : HEXDIGIT+ ;
-fragment BINDIGIT : [0-1];
-fragment DECDIGIT : [0-9];
-fragment HEXDIGIT : [0-9a-fA-F];
 
 
 // Strings and chars
