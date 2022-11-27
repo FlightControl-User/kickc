@@ -296,7 +296,7 @@ public class TestPreprocessor {
 
       @Override
       public Object visitExprNumber(KickCParser.ExprNumberContext ctx) {
-         return out.append("num:").append(ctx.NUMBER().getText());
+         return out.append("num:").append(ctx.exprDigits().getText());
       }
 
       @Override

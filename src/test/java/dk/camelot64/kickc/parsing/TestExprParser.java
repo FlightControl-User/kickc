@@ -59,7 +59,7 @@ public class TestExprParser {
 
       @Override
       public String visitExprNumber(KickCParser.ExprNumberContext ctx) {
-         return ctx.NUMBER().getText();
+         return ctx.exprDigits().getText();
       }
 
       @Override

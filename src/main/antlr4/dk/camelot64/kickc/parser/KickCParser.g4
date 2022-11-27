@@ -141,8 +141,8 @@ pragma
     ;
 
 pragmaParam
-    : NUMBER #pragmaParamNumber
-    | NUMBER RANGE NUMBER #pragmaParamRange
+    : exprDigits #pragmaParamNumber
+    | exprDigits RANGE exprDigits #pragmaParamRange
     | NAME #pragmaParamName
     | STRING #pragmaParamString
     | CALLINGCONVENTION #pragmaParamCallingConvention
@@ -150,7 +150,7 @@ pragmaParam
 
 directive
     : CONST #directiveConst
-    | ALIGN PAR_BEGIN NUMBER PAR_END #directiveAlign
+    | ALIGN PAR_BEGIN exprDigits PAR_END #directiveAlign
     | REGISTER ( PAR_BEGIN ( NAME ) PAR_END)? #directiveRegister
     | ADDRESS_ZEROPAGE #directiveMemoryAreaZp
     | ADDRESS_MAINMEM #directiveMemoryAreaMain
@@ -219,6 +219,14 @@ commaExpr
     | commaExpr COMMA expr #commaSimple
     ;
 
+exprDigits
+    : ( MODULO ) ( BINNUMBER )
+    | ( BINNUMBER )
+    | ( DECNUMBER )
+//    | ( DOLLAR ) ( HEXNUMBER )
+    | ( HEXNUMBER )
+    ;
+
 expr
     : PAR_BEGIN commaExpr PAR_END #exprPar
     | expr DOT NAME #exprDot
@@ -249,7 +257,7 @@ expr
     | <assoc=right> expr ASSIGN_COMPOUND expr  #exprAssignmentCompound
     | CURLY_BEGIN expr (COMMA expr )* COMMA? CURLY_END #initList
     | NAME  #exprId
-    | NUMBER #exprNumber
+    | exprDigits #exprNumber
     | STRING+ #exprString
     | CHAR #exprChar
     | BOOLEAN #exprBool
