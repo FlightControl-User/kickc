@@ -66,3 +66,6 @@ unsigned char cursor(unsigned char onoff);
 /// The function returns the old scroll setting.
 unsigned char scroll(unsigned char onoff);
 
+/// Get a character from the keyboard input and return it.
+unsigned char getch();
+
