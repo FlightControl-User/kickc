@@ -1,39 +1,51 @@
 #include <cx16-kernal.h>
 #include <string.h>
 
-// Kernal SETNAM function
-// SETNAM. Set file name parameters.
-void setnam(char* filename) {
-    char filename_len = (char)strlen(filename);
+
+
+
+/**
+ * @brief Read a number of bytes from the sdcard using kernal macptr call.
+ * BRAM bank needs to be set properly before the load between adressed A000 and BFFF.
+ * 
+ * @return x the size of bytes read
+ * @return y the size of bytes read
+ * @return if carry is set there is an error
+ */
+unsigned int cbm_k_macptr(unsigned char bytes, void* buffer) 
+{
+    __mem unsigned int bytes_read;
     asm {
-        // Kernal SETNAM function
-        // SETNAM. Set file name parameters.
-        // Input: A = File name length; X/Y = Pointer to file name.
-        lda filename_len
-        ldx filename
-        ldy filename+1
-        jsr $ffbd
+        lda bytes
+        ldx buffer
+        ldy buffer+1
+
+        clc  // needed from R42 of the CX16 commander rom to ensure MACPTR is progressing the read address.
+        // .byte $db
+        jsr CBM_MACPTR
+        stx bytes_read
+        sty bytes_read+1
+        bcc !+
+        lda #$FF
+        sta bytes_read
+        sta bytes_read+1
+        !:
     }
+    return bytes_read;
 }
 
-// SETLFS. Set file parameters.
-void setlfs(char device) {
-    asm {
-        // SETLFS. Set file parameters.
-        // Input: A = Logical number; X = Device number; Y = Secondary address.
-        ldx device
-        lda #1
-        ldy #0
-        jsr $ffba
-    }
-}
 
-// LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
-// - verify: 0 = Load, 1-255 = Verify
-//
-// Returns a status, 0xff: Success other: Kernal Error Code
-char load(char* address, char verify) {
-    char status;
+
+/**
+ * @brief Load into RAM from a device.
+ * 
+ * @param address Target address in RAM.
+ * @param verify 
+ * @return char Status
+ */
+unsigned char cbm_k_load(char* address, char verify) 
+{
+    __mem unsigned char status;
     asm {
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
@@ -50,13 +62,36 @@ char load(char* address, char verify) {
     return status;
 }
 
-// GETIN. Read a byte from the input channel
-// return: next byte in buffer or 0 if buffer is empty.
-char getin() {
-    char ch;
-    asm {
-        jsr $ffe4
-        sta ch
-    }
-    return ch;
+
+/**
+ * @brief Get current x and y cursor position.
+ * @return An unsigned int where the hi byte is the x coordinate and the low byte is the y coordinate of the screen position.
+ */
+unsigned int cbm_k_plot_get() 
+{
+    __mem unsigned char x;
+    __mem unsigned char y;
+    kickasm(uses x, uses y, uses CBM_PLOT) {{
+        sec
+        jsr CBM_PLOT
+        stx y
+        sty x
+    }}
+    return MAKEWORD(x,y);
 }
+
+/**
+ * @brief Set current cursor position using x and y coordinates.
+ * 
+ */
+void cbm_k_plot_set(unsigned char x, unsigned char y)
+{
+    kickasm(uses x, uses y, uses CBM_PLOT) {{
+        ldx y
+        ldy x
+        clc
+        jsr CBM_PLOT
+    }}
+}
+
+
