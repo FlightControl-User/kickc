@@ -1,5 +1,7 @@
-// CBM kernal calls
-// Currently CX16 platforms are supported
+/**
+ * @brief CBM kernal calls and kernal registry currently modelled in kickc. 
+ * 
+ */
 
 // Common CBM Kernal Routines
 
