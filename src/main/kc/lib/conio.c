@@ -20,7 +20,7 @@
 #elif defined(__ATARIXL__)
 #include "conio-atarixl.c"
 #elif defined(__CX16__)
-#include "cx16-conio.c"
+#include "conio-cx16.c"
 #elif defined(__PET8032__)
 #include "pet-conio.c"
 #else
