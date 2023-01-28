@@ -61,3 +61,8 @@ unsigned char bordercolor(unsigned char color) {
     *CONIO_BORDERCOLOR = color;
     return old;
 }
+
+// Get a charakter from the keyboard and return it.
+unsigned char getch() {
+    return cbm_k_getin();
+}
