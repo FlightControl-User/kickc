@@ -943,6 +943,18 @@ public class Pass4CodeGeneration {
                             if (asmInstruction.getCpuOpcode().getMnemonic().equals("jsr")) {
                                 currentChunk.setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                             }
+                            Map<String, SymbolRef> referenced = statementAsm.getReferenced();
+                            for(String reference : referenced.keySet()) {
+                                String operand = asmInstruction.getOperand1();
+                                if(operand != null) {
+                                    String replace = referenced.get(reference).getLocalName();
+                                    if(operand.startsWith(replace)) {
+                                    } else {
+                                        operand = operand.replaceAll(reference, replace);
+                                        asmInstruction.setOperand1(operand);
+                                    }
+                                }
+                            }
                         }
                     }
                 }
