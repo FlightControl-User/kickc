@@ -174,3 +174,21 @@ int strncmp(const char *str1, const char *str2, size_t n) {
     }
     return (int)(signed char)(*s1-*s2);
 }
+
+/**
+ * @brief The string-error function, strerror, 
+ * is a C/C++ function which translates an error code, 
+ * usually stored in the global variable errno, 
+ * to a human-readable error message.
+ * 
+ * However, the POSIX standard is not followed in kickc. strerror accepts the errno parameter, but it is not used.
+ * Instead strerror returns the last known error.
+ * This is done for performance reasons and pragmatism, not to make error handling too memory intensive.
+ * 
+ * 
+ * @param errnum This variable is not used in the function, but kept for POSIX compatibility.
+ * @return char* the pointer to __errno_error, declared in errno.h (POSIX standard).
+ */
+char* strerror(int errnum) {
+    return __errno_error;
+}

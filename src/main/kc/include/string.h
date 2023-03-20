@@ -3,6 +3,7 @@
 ///
 /// Functions to manipulate C strings and arrays.
 #include <stddef.h>
+#include <errno.h>
 
 /// Copy block of memory (forwards)
 /// Copies the values of num chars from the location pointed to by source directly to the memory block pointed to by destination.
@@ -66,3 +67,17 @@ int strcmp(const char *str1, const char *str2);
 ///         if Return value > 0 then it indicates str2 is less than str1.
 ///         if Return value = 0 then it indicates str1 is equal to str2.
 int strncmp(const char *str1, const char *str2, size_t n);
+
+
+/**
+ * @brief The string-error function, strerror, 
+ * is a C/C++ function which translates an error code, 
+ * usually stored in the global variable errno, 
+ * to a human-readable error message.
+ * 
+ * However, the POSIX standard is not followed in kickc. strerror accepts the errno parameter, but it is not used.
+ * Instead strerror returns the last known error.
+ * This is done for performance reasons and pragmatism, not to make error handling too memory intensive.
+ * 
+ */
+char* strerror(int errnum);

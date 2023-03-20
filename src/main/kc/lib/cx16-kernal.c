@@ -26,12 +26,12 @@
  */
 void cbm_k_setlfs(char channel, char device, char command) 
 {
-    asm {
+    {asm {
         ldx device
         lda channel
         ldy command
         jsr CBM_SETLFS
-    }
+    }}
 }
 
 /**
@@ -39,15 +39,15 @@ void cbm_k_setlfs(char channel, char device, char command)
  * 
  * @param filename The name of the file.
  */
-void cbm_k_setnam(char* filename) 
+inline void cbm_k_setnam(char* filename) 
 {
-    __mem char filename_len = (char)strlen(filename);
-    asm {
+    char filename_len = (char)strlen(filename);
+    {asm {
         lda filename_len
         ldx filename
         ldy filename+1
         jsr CBM_SETNAM
-    }
+    }}
 }
 
 /**
@@ -55,15 +55,12 @@ void cbm_k_setnam(char* filename)
  * 
  * @return char The status.
  */
-unsigned char cbm_k_open() 
+inline void cbm_k_open() 
 {
-    __mem unsigned char status;
-    asm {
+    {asm {
         //.byte $db
         jsr CBM_OPEN
-        sta status
-    }
-    return status;
+    }}
 }
 
 /**
@@ -72,16 +69,14 @@ unsigned char cbm_k_open()
  * @param channel The channel to close.
  * @return char Status.
  */
-unsigned char cbm_k_close(char channel) 
+inline void cbm_k_close(char channel) 
 {
-    __mem unsigned char status;
-    asm {
+
+    {asm {
       //   .byte $db
         lda channel
         jsr CBM_CLOSE
-        sta status
-    }
-    return status;
+    }}
 }
 
 
@@ -91,14 +86,14 @@ unsigned char cbm_k_close(char channel)
  * @param channel 
  * @return char 
  */
-unsigned char cbm_k_chkin(char channel)
+inline unsigned char cbm_k_chkin(char channel)
 {
-    __mem unsigned char status;
-    asm {
+    char status;
+    {asm {
         ldx channel
         jsr CBM_CHKIN
         sta status
-    }
+    }}
     return status;
 }
 
@@ -107,10 +102,10 @@ unsigned char cbm_k_chkin(char channel)
  * @brief Clear all I/O channels.
  * 
  */
-void cbm_k_clrchn() {
-    asm {
+inline void cbm_k_clrchn() {
+    {asm {
         jsr CBM_CLRCHN
-    }
+    }}
 }
 
 
@@ -119,15 +114,14 @@ void cbm_k_clrchn() {
  * 
  * @return char 
  */
-unsigned char cbm_k_chrin() 
+inline unsigned char cbm_k_chrin() 
 {
-    __mem unsigned char value;
-    asm {
-        //.byte $db
+    char ch;
+    {asm {
         jsr CBM_CHRIN
-        sta value
-    }
-    return value;
+        sta ch
+    }}
+    return ch;
 }
 
 /**
@@ -140,8 +134,8 @@ unsigned char cbm_k_chrin()
  */
 unsigned int cbm_k_macptr(unsigned char bytes, void* buffer) 
 {
-    __mem unsigned int bytes_read;
-    asm {
+    unsigned int bytes_read;
+    {asm {
         lda bytes
         ldx buffer
         ldy buffer+1
@@ -156,7 +150,7 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
         sta bytes_read
         sta bytes_read+1
         !:
-    }
+    }}
     return bytes_read;
 }
 
@@ -165,14 +159,13 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
  * 
  * @return char Status.
  */
-unsigned char cbm_k_readst() 
+inline unsigned char cbm_k_readst() 
 {
-    __mem unsigned char status;
-    asm {
-        //.byte $db
+    char status;
+    {asm {
         jsr CBM_READST
         sta status
-    }
+    }}
     return status;
 }
 
@@ -187,7 +180,7 @@ unsigned char cbm_k_readst()
 unsigned char cbm_k_load(char* address, char verify) 
 {
     __mem unsigned char status;
-    asm {
+    {asm {
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
         // Output: Carry: 0 = No errors, 1 = Error; A = KERNAL error code (if Carry = 1); X/Y = Address of last byte loaded/verified (if Carry = 0).
@@ -200,7 +193,7 @@ unsigned char cbm_k_load(char* address, char verify)
         lda #$ff
         !error:
         sta status
-    }
+    }}
     return status;
 }
 
@@ -209,13 +202,14 @@ unsigned char cbm_k_load(char* address, char verify)
  * 
  * @return char The character read.
  */
-unsigned char getin() 
+inline unsigned char getin() 
 {
-    __mem unsigned char ch;
-    asm {
+    unsigned char ch;
+    cbm_k_clrchn();
+    {asm {
         jsr $ffe4
         sta ch
-    }
+    }}
     return ch;
 }
 
@@ -227,12 +221,12 @@ unsigned int cbm_k_plot_get()
 {
     __mem unsigned char x;
     __mem unsigned char y;
-    kickasm(uses x, uses y, uses CBM_PLOT) {{
+    {kickasm(uses x, uses y, uses CBM_PLOT) {{
         sec
         jsr CBM_PLOT
         stx y
         sty x
-    }}
+    }}}
     return MAKEWORD(x,y);
 }
 
@@ -242,12 +236,12 @@ unsigned int cbm_k_plot_get()
  */
 void cbm_k_plot_set(unsigned char x, unsigned char y)
 {
-    kickasm(uses x, uses y, uses CBM_PLOT) {{
+    {kickasm(uses x, uses y, uses CBM_PLOT) {{
         ldx y
         ldy x
         clc
         jsr CBM_PLOT
-    }}
+    }}}
 }
 
 
@@ -255,10 +249,28 @@ void cbm_k_plot_set(unsigned char x, unsigned char y)
  * @brief Output a character to the defined channel.
  * 
  */
-void cbm_k_chrout(char c) 
+inline void cbm_k_chrout(char ch) 
 {
-    asm {
-        lda c
+    {asm {
+        lda ch
         jsr CBM_CHROUT
-    }
+    }}
+}
+
+
+/**
+ * @brief Sets the [character set](https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md#function-name-screen_set_charset).
+ * 
+ * @param charset The code of the charset to copy.
+ * @param offset The offset of the character set in ram.
+ */
+void cbm_x_charset(char charset, char *offset) {
+
+    
+    {asm {
+        lda charset
+        ldx <offset
+        ldy >offset
+        jsr CX16_CHRSET
+    }}
 }

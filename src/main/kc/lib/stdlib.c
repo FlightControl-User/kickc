@@ -260,7 +260,7 @@ int atoi(const char *str) {
         i++;
     }
     // Iterate through all digits and update the result
-    for (; str[i]; ++i)
+    for (; str[i]>='0' && str[i]<='9'; ++i)
         res = res * 10 + str[i] - '0';
     // Return result with sign
     if(negative)
