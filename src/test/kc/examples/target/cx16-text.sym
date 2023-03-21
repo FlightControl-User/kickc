@@ -1,0 +1,30 @@
+.label BRAM=$0
+.label VERA_ADDRX_H=$9f22
+.label VERA_DATA0=$9f23
+.label main=$819 {
+  .label MSG=$8cf
+  .label __b1=$825
+  .label MSG2=$8dc
+  .label i=$27
+  .label vaddr=$2a
+  .label vaddr_1=$28
+  .label __b2=$832
+}
+.label BROM=$1
+.label __start=$80d {
+}
+.label VERA_ADDRX_L=$9f20
+.label memcpy_vram_ram=$872 {
+  .label s=$22
+  .label __b1=$891
+  .label end=$8f5
+  .label __b2=$89e
+}
+.label vpoke=$8ae {
+  .label __1=$25
+  .label __0=$24
+  .label data=$26
+  .label vaddr=$22
+}
+.label VERA_CTRL=$9f25
+.label VERA_ADDRX_M=$9f21

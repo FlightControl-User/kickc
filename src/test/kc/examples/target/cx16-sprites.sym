@@ -1,0 +1,54 @@
+.label VERA_ADDRX_H=$9f22
+.label SINX=$1e00
+.label SINY=$2000
+.label VERA_DATA0=$9f23
+.label sin_idx_y=$3b
+.label main=$940 {
+  .label s=$2b
+  .label __b1=$98a
+  .label vram_sprite_attr=$2c
+  .label __b2=$9b2
+}
+.label KERNEL_IRQ=$314
+.label sin_idx_x=$39
+.label __start=$80d {
+}
+.label VERA_ADDRX_L=$9f20
+.label memcpy_vram_ram=$9fd {
+  .label __1=$28
+  .label __0=$27
+  .label __2=$26
+  .label s=$22
+  .label __b1=$a29
+  .label doffset_vram=$29
+  .label num=$24
+  .label end=$24
+  .label sptr_ram=$22
+  .label __b2=$a36
+  .label dbank_vram=$26
+}
+.label VERA_CTRL=$9f25
+.label VERA_ADDRX_M=$9f21
+.label SPRITE_PIXELS=$c00
+.label VERA_DC_VIDEO=$9f29
+.label BRAM=$0
+.label VERA_ISR=$9f27
+.label VERA_IEN=$9f26
+.label BROM=$1
+.label irq_vsync=$829 {
+  .label i_y=$2e
+  .label i_x=$30
+  .label __b1=$83f
+  .label __11=$32
+  .label __12=$34
+  .label __13=$32
+  .label vram_sprite_pos=$37
+  .label __14=$34
+  .label s=$36
+  .label __b6=$885
+  .label __b8=$919
+  .label __b9=$93b
+  .label __b2=$85b
+  .label __b5=$877
+}
+.label SPRITE_ATTR=$2200

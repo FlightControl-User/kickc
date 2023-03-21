@@ -1,0 +1,188 @@
+.label textcolor=$93f {
+  .label __1=$4b
+  .label __0=$4b
+}
+.label main=$8db {
+  .label __3=$34
+  .label __b1=$8f2
+  .label s=$cc7
+  .label getin1_return=$34
+  .label test=$34
+  .label getin1_ch=$4f
+  .label getin1=$920
+  .label s1=$cd5
+  .label s2=$cde
+}
+.label clearline=$c0a {
+  .label __1=$26
+  .label __0=$24
+  .label __3=$25
+  .label __2=$27
+  .label c=$22
+  .label __b1=$c40
+  .label addr=$2d
+}
+.label conio_x16_init=$81c {
+  .label __5=$41
+  .label __4=$45
+  .label __7=$50
+  .label __6=$45
+}
+.label __start=$80d {
+}
+.label cbm_k_plot_get=$967 {
+  .label x=$ce0
+  .label y=$ce1
+  .label return=$45
+}
+.label cputln=$9d0 {
+  .label __3=$3d
+  .label __breturn=$9f8
+}
+.label cscroll=$b0e {
+  .label __breturn=$b31
+  .label __b4=$b32
+}
+.label memcpy8_vram_vram=$c72 {
+  .label sbank_vram=$24
+  .label num8=$23
+  .label __b1=$cb0
+  .label doffset_vram=$2d
+  .label dbank_vram=$25
+  .label __1=$27
+  .label __0=$26
+  .label __3=$28
+  .label __2=$24
+  .label __5=$25
+  .label __4=$29
+  .label num8_1=$22
+  .label __b2=$cba
+  .label soffset_vram=$2a
+}
+.label cputc=$852 {
+  .label __1=$22
+  .label __3=$43
+  .label __2=$42
+  .label c=$2c
+  .label __b1=$8d7
+  .label __b6=$8b1
+  .label __b7=$8a0
+  .label __b8=$8d3
+  .label __b5=$8b7
+}
+.label BROM=$1
+.label gotoxy=$984 {
+  .label __b1=$98e
+  .label __14=$30
+  .label __3=$32
+  .label __2=$32
+  .label __10=$35
+  .label __7=$30
+  .label __6=$30
+  .label __9=$37
+  .label x=$32
+  .label __8=$39
+  .label y=$35
+  .label __b2=$993
+  .label __b3=$9c8
+  .label __b5=$9a1
+}
+.label bgcolor=$950 {
+  .label __0=$4a
+  .label __2=$4a
+}
+.label printf_buffer=$d91
+.label cursor=$961 {
+}
+.label RADIX_DECIMAL_VALUES_CHAR=$d00
+.label VERA_L1_CONFIG=$9f34
+.label VERA_ADDRX_H=$9f22
+.label VERA_DATA0=$9f23
+.label DIGITS=$cf0
+.label VERA_DATA1=$9f24
+.label printf_number_buffer=$b9c {
+  .label buffer_digits=$d92
+  .label buffer_sign=$36
+  .label __b2=$ba5
+}
+.label VERA_ADDRX_L=$9f20
+.label VERA_CTRL=$9f25
+.label VERA_ADDRX_M=$9f21
+.label insertup=$bb9 {
+  .label __0=$33
+  .label __b1=$bc5
+  .label __4=$2f
+  .label __7=$2f
+  .label __6=$31
+  .label width=$33
+  .label y=$2c
+  .label __b2=$bd0
+}
+.label VERA_L1_MAPBASE=$9f35
+.label BRAM=$0
+.label VERA_DC_HSCALE=$9f2a
+.label uctoa=$b45 {
+  .label __b1=$b53
+  .label digit_value=$3a
+  .label started=$36
+  .label buffer=$3f
+  .label __b2=$b6e
+  .label value=$34
+  .label __b4=$b7f
+  .label digit=$3e
+  .label __b5=$b84
+}
+.label printf_str=$9f9 {
+  .label putc=$3f
+  .label c=$3e
+  .label s=$3b
+  .label __b1=$9f9
+  .label icall1=$a14
+  .label __b2=$a0a
+}
+.label printf_uchar=$a17 {
+  .label putc=$852
+  .label uvalue=$34
+}
+.label screenlayer=$a28 {
+  .label __b1=$ae2
+  .label mapbase=$4b
+  .label mapbase_offset=$45
+  .label VERA_LAYER_SKIP=$ce6
+  .label __1=$4b
+  .label __0=$4c
+  .label vera_dc_hscale_temp=$cee
+  .label __2=$4d
+  .label __10=$47
+  .label __5=$4a
+  .label __7=$49
+  .label __6=$4a
+  .label __9=$47
+  .label __8=$49
+  .label __b2=$aea
+  .label __19=$48
+  .label vera_dc_vscale_temp=$cef
+  .label __16=$49
+  .label __17=$44
+  .label __18=$47
+  .label __11=$47
+  .label __12=$48
+  .label __13=$48
+  .label __14=$48
+  .label VERA_LAYER_DIM=$ce2
+  .label y=$41
+  .label config=$4a
+}
+.label VERA_DC_VSCALE=$9f2b
+.label uctoa_append=$c52 {
+  .label sub=$3a
+  .label __b1=$c56
+  .label buffer=$3b
+  .label __b2=$c66
+  .label value=$34
+  .label return=$34
+  .label digit=$36
+}
+.label __conio=$d02
+.label screenlayer1=$931 {
+}
