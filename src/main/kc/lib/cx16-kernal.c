@@ -24,7 +24,7 @@
  * @param device the device number.
  * @param command the command.
  */
-void cbm_k_setlfs(char channel, char device, char command) 
+inline void cbm_k_setlfs(char channel, char device, char command) 
 {
     {asm {
         ldx device
@@ -179,7 +179,7 @@ inline unsigned char cbm_k_readst()
  */
 unsigned char cbm_k_load(char* address, char verify) 
 {
-    __mem unsigned char status;
+    unsigned char status;
     {asm {
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
@@ -202,7 +202,7 @@ unsigned char cbm_k_load(char* address, char verify)
  * 
  * @return char The character read.
  */
-inline unsigned char getin() 
+unsigned char getin() 
 {
     unsigned char ch;
     cbm_k_clrchn();
@@ -264,8 +264,7 @@ inline void cbm_k_chrout(char ch)
  * @param charset The code of the charset to copy.
  * @param offset The offset of the character set in ram.
  */
-void cbm_x_charset(char charset, char *offset) {
-
+inline void cbm_x_charset(char charset, char *offset) {
     
     {asm {
         lda charset

@@ -5830,3 +5830,27 @@ ldy {z1}
 ldy {z1}
 lda {c1},y
 sta {z1}
+//FRAGMENT vwum1=vbum2
+lda {m2}
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vwum1=vbuaa
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vwum1=vbuxx
+txa
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vwum1=vbuyy
+tya
+sta {m1}
+lda #0
+sta {m1}+1
+//FRAGMENT vbum1=vbum1_rol_2
+lda {m1}
+asl
+asl
+sta {m1}

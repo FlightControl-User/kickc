@@ -34,6 +34,10 @@ FILE *fopen(const char *path, const char *mode) {
     char pathlen = 0;
     char pathpos = sp * __STDIO_FILECOUNT;
 
+    __logical = 0;
+    __device = 0;
+    __channel = 0;
+
     char num;
 
     // Iterate while path is not \0.
@@ -80,7 +84,7 @@ FILE *fopen(const char *path, const char *mode) {
     if(!__device)
         __device = 8;
     if(!__channel)
-        __device = __stdio_filecount+2;
+        __channel = __stdio_filecount+2;
 
 #ifdef __DEBUG_FILE
     printf("open file, l=%u, d=%u, c=%u, f=%s", __logical, __device, __channel, __filename);
@@ -104,6 +108,11 @@ FILE *fopen(const char *path, const char *mode) {
     }
 
     __stdio_filecount++;
+
+#ifdef __DEBUG_FILE
+    while(!getin());
+#endif
+
 
     return (FILE *)stream;
 }
@@ -194,8 +203,6 @@ unsigned int fgets(char *ptr, unsigned int size, FILE *stream) {
 #ifdef __DEBUG_FILE
     printf(", read bytes r=%u, s=%u\n", read, __status);
 #endif
-
-    cbm_k_chkin(0);
 
 #ifdef __DEBUG_FILE
     while (!getin())
