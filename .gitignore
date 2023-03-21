@@ -11,5 +11,7 @@
 .project
 .tmpdirs
 **/.vscode/*.log
-/.idea/*
+**/.idea/*
+**/.vscode/*
 kickc.iml
+**/src/main/fragment/cache/*
