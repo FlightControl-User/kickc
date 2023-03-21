@@ -935,8 +935,10 @@ public class Pass4CodeGeneration {
                                 String replace = referenced.get(reference).getLocalName();
                                 if(operand.startsWith(replace)) {
                                 } else {
-                                    operand = operand.replaceAll(reference, replace);
-                                    asmInstruction.setOperand1(operand);
+                                    if(operand.startsWith(reference)) {
+                                        operand = operand.replaceAll(reference, replace);
+                                        asmInstruction.setOperand1(operand);
+                                    }
                                 }
                             }
                         }
