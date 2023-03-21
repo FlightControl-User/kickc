@@ -14,17 +14,16 @@
  */
 
 #include <cx16.h>
-#include <kernal.h>
-#include <string.h>
+#include <cx16-kernal.h>
 
 /**
  * @brief Sets the logical file channel.
- * 
+ *
  * @param channel the logical file number.
  * @param device the device number.
  * @param command the command.
  */
-void cbm_k_setlfs(char channel, char device, char command) 
+void cbm_k_setlfs(char channel, char device, char command)
 {
     {asm {
         ldx device
@@ -36,10 +35,10 @@ void cbm_k_setlfs(char channel, char device, char command)
 
 /**
  * @brief Sets the name of the file before opening.
- * 
+ *
  * @param filename The name of the file.
  */
-inline void cbm_k_setnam(char* filename) 
+inline void cbm_k_setnam(char* filename)
 {
     char filename_len = (char)strlen(filename);
     {asm {
@@ -52,10 +51,10 @@ inline void cbm_k_setnam(char* filename)
 
 /**
  * @brief Open a logical file.
- * 
+ *
  * @return char The status.
  */
-inline void cbm_k_open() 
+inline void cbm_k_open()
 {
     {asm {
         //.byte $db
@@ -65,11 +64,11 @@ inline void cbm_k_open()
 
 /**
  * @brief Close a logical file.
- * 
+ *
  * @param channel The channel to close.
  * @return char Status.
  */
-inline void cbm_k_close(char channel) 
+inline void cbm_k_close(char channel)
 {
 
     {asm {
@@ -82,9 +81,9 @@ inline void cbm_k_close(char channel)
 
 /**
  * @brief Open a channel for input.
- * 
- * @param channel 
- * @return char 
+ *
+ * @param channel
+ * @return char
  */
 inline unsigned char cbm_k_chkin(char channel)
 {
@@ -100,7 +99,7 @@ inline unsigned char cbm_k_chkin(char channel)
 
 /**
  * @brief Clear all I/O channels.
- * 
+ *
  */
 inline void cbm_k_clrchn() {
     {asm {
@@ -111,10 +110,10 @@ inline void cbm_k_clrchn() {
 
 /**
  * @brief Get a character from the input channel.
- * 
- * @return char 
+ *
+ * @return char
  */
-inline unsigned char cbm_k_chrin() 
+inline unsigned char cbm_k_chrin()
 {
     char ch;
     {asm {
@@ -127,12 +126,12 @@ inline unsigned char cbm_k_chrin()
 /**
  * @brief Read a number of bytes from the sdcard using kernal macptr call.
  * BRAM bank needs to be set properly before the load between adressed A000 and BFFF.
- * 
+ *
  * @return x the size of bytes read
  * @return y the size of bytes read
  * @return if carry is set there is an error
  */
-unsigned int cbm_k_macptr(unsigned char bytes, void* buffer) 
+unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
 {
     unsigned int bytes_read;
     {asm {
@@ -156,10 +155,10 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
 
 /**
  * @brief Read the status of the I/O.
- * 
+ *
  * @return char Status.
  */
-inline unsigned char cbm_k_readst() 
+inline unsigned char cbm_k_readst()
 {
     char status;
     {asm {
@@ -172,12 +171,12 @@ inline unsigned char cbm_k_readst()
 
 /**
  * @brief Load into RAM from a device.
- * 
+ *
  * @param address Target address in RAM.
- * @param verify 
+ * @param verify
  * @return char Status
  */
-unsigned char cbm_k_load(char* address, char verify) 
+unsigned char cbm_k_load(char* address, char verify)
 {
     __mem unsigned char status;
     {asm {
@@ -199,10 +198,10 @@ unsigned char cbm_k_load(char* address, char verify)
 
 /**
  * @brief Get a character from keyboard.
- * 
+ *
  * @return char The character read.
  */
-inline unsigned char getin() 
+inline unsigned char getin()
 {
     unsigned char ch;
     cbm_k_clrchn();
@@ -217,7 +216,7 @@ inline unsigned char getin()
  * @brief Get current x and y cursor position.
  * @return An unsigned int where the hi byte is the x coordinate and the low byte is the y coordinate of the screen position.
  */
-unsigned int cbm_k_plot_get() 
+unsigned int cbm_k_plot_get()
 {
     __mem unsigned char x;
     __mem unsigned char y;
@@ -232,7 +231,7 @@ unsigned int cbm_k_plot_get()
 
 /**
  * @brief Set current cursor position using x and y coordinates.
- * 
+ *
  */
 void cbm_k_plot_set(unsigned char x, unsigned char y)
 {
@@ -247,9 +246,9 @@ void cbm_k_plot_set(unsigned char x, unsigned char y)
 
 /**
  * @brief Output a character to the defined channel.
- * 
+ *
  */
-inline void cbm_k_chrout(char ch) 
+inline void cbm_k_chrout(char ch)
 {
     {asm {
         lda ch
@@ -257,20 +256,19 @@ inline void cbm_k_chrout(char ch)
     }}
 }
 
-
 /**
  * @brief Sets the [character set](https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md#function-name-screen_set_charset).
  * 
  * @param charset The code of the charset to copy.
  * @param offset The offset of the character set in ram.
  */
-void cbm_x_charset(char charset, char *offset) {
+inline void cx16_k_screen_set_charset(char charset, char *offset) {
 
     
     {asm {
         lda charset
         ldx <offset
         ldy >offset
-        jsr CX16_CHRSET
+        jsr CX16_K_SCREEN_SET_CHARSET
     }}
 }

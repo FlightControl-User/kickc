@@ -92,20 +92,6 @@ char* strcat( char* destination, char* source ) {
     return destination;
 }
 
-/// Copies up to n characters from the string pointed to, by src to dst.
-/// In a case where the length of src is less than that of n, the remainder of dst will be padded with null bytes.
-/// @param dst − This is the pointer to the destination array where the content is to be copied.
-/// @param src − This is the string to be copied.
-/// @param n − The number of characters to be copied from source.
-/// @return The destination
-char *strncpy(char *dst, const char *src, size_t n) {
-    for(size_t i = 0;i<n;i++) {
-        char c = *src;
-        if(c) src++;
-        *dst++ = c;
-    }
-    return dst;
-}
 
 // Converts a string to uppercase.
 char * strupr(char *str) {
@@ -209,34 +195,3 @@ char* strerror(int errnum) {
 }
 
 
-/// compares the string pointed to, by str1 to the string pointed to by str2.
-/// @param str1 This is the first string to be compared.
-/// @param str2 This is the second string to be compared.
-/// @return if Return value < 0 then it indicates str1 is less than str2.
-///         if Return value > 0 then it indicates str2 is less than str1.
-///         if Return value = 0 then it indicates str1 is equal to str2.
-int strcmp(const char *str1, const char *str2) {
-    char *s1 = str1, *s2 = str2;
-    while(*s1==*s2) {
-        if(*s1==0) return 0;
-        s1++; s2++;
-    }
-    return (int)(signed char)(*s1-*s2);
-}
-
-/// Compares at most the first n bytes of str1 and str2.
-/// @param str1 This is the first string to be compared.
-/// @param str2 This is the second string to be compared.
-/// @param The maximum number of characters to be compared.
-/// @return if Return value < 0 then it indicates str1 is less than str2.
-///         if Return value > 0 then it indicates str2 is less than str1.
-///         if Return value = 0 then it indicates str1 is equal to str2.
-int strncmp(const char *str1, const char *str2, size_t n) {
-    char *s1 = str1, *s2 = str2;
-    while(*s1==*s2) {
-        n--;
-        if(*s1==0 || n==0) return 0;
-        s1++; s2++;
-    }
-    return (int)(signed char)(*s1-*s2);
-}

@@ -34,11 +34,8 @@ const unsigned int CBM_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
 
 
 
-
-
-
 #if defined(__CX16__)
-#include "cx16-kernal.h"
+#include <cx16-kernal.h>
 #else
 #error "Target platform does not support kernal.h"
 #endif

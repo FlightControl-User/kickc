@@ -9,5 +9,8 @@
  *
  */
 
+const unsigned int CX16_K_SCREEN_SET_CHARSET = 0xFF62;  /// Set character set of CX16.
 
+
+void cx16_k_screen_set_charset(char charset, char *offset);
 
