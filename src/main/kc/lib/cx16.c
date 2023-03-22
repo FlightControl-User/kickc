@@ -163,7 +163,7 @@ brom_bank_t bank_get_brom()
  */
 void call__far(bram_bank_t bank_func, bram_ptr_t ptr_func)
 {
-    
+
 }
 
 // Increase a cx16 banked pointer, so that the bank setting evolves with the increment.
@@ -202,7 +202,7 @@ bram_ptr_t bank_bram_ptr_inc(char bank, char *sptr, unsigned int inc)
  * @param vaddr The address in VRAM.
  * @param data The data to put into VRAM.
  */
-void vpoke(vram_bank_t vbank, char *vaddr, char data)
+void vpoke(vram_bank_t vbank, vram_offset_t vaddr, char data)
 {
 
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -221,7 +221,7 @@ void vpoke(vram_bank_t vbank, char *vaddr, char data)
  * @param vaddr The address in VRAM.
  * @return char The data to put into VRAM.
  */
-char vpeek(vram_bank_t vbank, char *vaddr)
+char vpeek(vram_bank_t vbank, vram_offset_t vaddr)
 {
 
     *VERA_CTRL &= ~VERA_ADDRSEL;

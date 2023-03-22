@@ -13,8 +13,7 @@
 .project
 .tmpdirs
 **/.vscode/*.log
-/.idea/*
-/.vscode/*
+**/.idea/*
+**/.vscode/*
 kickc.iml
-
-src/main/fragment/cache/fragment-cache-wdc65c02.asm
+**/src/main/fragment/cache/*

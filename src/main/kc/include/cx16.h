@@ -69,7 +69,7 @@ byte const CX16_ROM_KERNAL = 0;
 byte const CX16_ROM_BASIC = 4;
 
 /// VRAM Address of the default screen
-char * const DEFAULT_SCREEN = (char*)0x0000;
+vram_offset_t DEFAULT_SCREEN = (vram_offset_t)0xB000;
 /// VRAM Bank (0/1) of the default screen
 char * const DEFAULT_SCREEN_VBANK = (char*)0;
 
@@ -102,8 +102,8 @@ inline bram_ptr_t           bank_bram_ptr_inc(char bank, char* sptr, unsigned in
 void                        bank_set_brom(brom_bank_t bank);
 inline brom_bank_t          bank_get_brom();
 
-void vpoke(vram_bank_t vbank, char* vaddr, char data);
-char vpeek(vram_bank_t vbank, char* vaddr);
+void vpoke(vram_bank_t vbank, vram_offset_t vaddr, char data);
+char vpeek(vram_bank_t vbank, vram_offset_t vaddr);
 
 void memcpy_vram_ram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, ram_ptr_t sptr_ram, unsigned int num);
 void memcpy_ram_vram(ram_ptr_t dptr, vram_bank_t sbank_vram, vram_offset_t soffset_vram, unsigned int num);

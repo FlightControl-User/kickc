@@ -92,6 +92,16 @@ char *strncpy(char *dst, const char *src, size_t n) {
     return dst;
 }
 
+// Concatenates the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
+char* strcat( char* destination, char* source ) {
+    char* src = source;
+    char* dst = destination + strlen(destination);
+    while(*src) *dst++ = *src++;
+    *dst = 0;
+    return destination;
+}
+
+
 // Converts a string to uppercase.
 char * strupr(char *str) {
     char * src = str;
@@ -192,3 +202,5 @@ int strncmp(const char *str1, const char *str2, size_t n) {
 char* strerror(int errnum) {
     return __errno_error;
 }
+
+
