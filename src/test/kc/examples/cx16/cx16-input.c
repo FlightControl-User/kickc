@@ -3,10 +3,10 @@
 #include <kernal.h>
 #include <stdio.h>
 
-// Find the value of a keypress as returned by kernal getin()
+// Find the value of a keypress as returned by conio kbhit()
 void main() {
     printf("\npress a key\n");
     char test = 0;
-    while(test==0) test=getin();
+    while(test==0) test=kbhit();
     printf("\nchar = %u\n", test);
 }

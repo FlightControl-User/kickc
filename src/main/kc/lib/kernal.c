@@ -1,42 +1,40 @@
 /**
- * @file kernal.c
- * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
- * @brief
- * Standard CBM kernal functions. 
+ * @file kernal.h
+ * @author Sven Van de Velde (sven.van.de.velde@telenet.com)
+ * @brief Most common CBM Kernal calls with it's dialects in the different CBM kernal family platforms.
  * Please refer to http://sta.c64.org/cbm64krnfunc.html for the list of standard CBM C64 kernal functions.
- * Please refer to https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md for the detailed list
- * of APIs backward compatible with the C64.
-
- * @version 0.1
- * @date 2023-03-21
+ * 
+ * @version 1.0
+ * @date 2023-03-22
  * 
  * @copyright Copyright (c) 2023
  * 
  */
 
+
 /**
- * @brief Sets the logical file channel.
+ * @brief Set the logical file channel.
  *
- * @param channel the logical file number.
+ * @param logical the logical handle number.
  * @param device the device number.
- * @param command the command.
+ * @param channel the channel number.
  */
-void cbm_k_setlfs(char channel, char device, char command)
+void cbm_k_setlfs(char logical, char device, char channel)
 {
     {asm {
+        lda logical
         ldx device
-        lda channel
-        ldy command
+        ldy channel
         jsr CBM_SETLFS
     }}
 }
 
 /**
- * @brief Sets the name of the file before opening.
+ * @brief Set the name of the file before opening.
  *
  * @param filename The name of the file.
  */
-inline void cbm_k_setnam(char* filename)
+void cbm_k_setnam(char* filename)
 {
     char filename_len = (char)strlen(filename);
     {asm {
@@ -48,11 +46,12 @@ inline void cbm_k_setnam(char* filename)
 }
 
 /**
- * @brief Open a logical file.
+ * @brief Open the current configured channel or file.
+ * Before opening, the cbm_k_setlfs() and optionally cbm_k_setnam() API must be called!
  *
  * @return char The status.
  */
-inline void cbm_k_open()
+void cbm_k_open()
 {
     {asm {
         //.byte $db
@@ -61,33 +60,34 @@ inline void cbm_k_open()
 }
 
 /**
- * @brief Close a logical file.
+ * @brief Close a logical handle.
  *
- * @param channel The channel to close.
+ * @param logical The logical handle to close.
  * @return char Status.
  */
-inline void cbm_k_close(char channel)
+void cbm_k_close(char logical)
 {
 
     {asm {
       //   .byte $db
-        lda channel
+        lda logical
         jsr CBM_CLOSE
     }}
 }
 
 
 /**
- * @brief Open a channel for input.
+ * @brief Set the current logical file as the input.
+ * The logical configuration needs first to be setup using cbm_k_setlfs().
  *
- * @param channel
+ * @param logical The logical file handle pointing to the channel. So this function does NOT receive the actual channel number, the the logical handle!
  * @return char
  */
-inline unsigned char cbm_k_chkin(char channel)
+unsigned char cbm_k_chkin(char logical)
 {
     char status;
     {asm {
-        ldx channel
+        ldx logical
         jsr CBM_CHKIN
         sta status
     }}
@@ -96,10 +96,10 @@ inline unsigned char cbm_k_chkin(char channel)
 
 
 /**
- * @brief Clear all I/O channels.
+ * @brief Reset input channels to default keyboard and screen.
  *
  */
-inline void cbm_k_clrchn() {
+void cbm_k_clrchn() {
     {asm {
         jsr CBM_CLRCHN
     }}
@@ -107,11 +107,11 @@ inline void cbm_k_clrchn() {
 
 
 /**
- * @brief Get a character from the input channel.
+ * @brief Get a character stream from the current channel.
  *
  * @return char
  */
-inline unsigned char cbm_k_chrin()
+unsigned char cbm_k_chrin()
 {
     char ch;
     {asm {
@@ -122,41 +122,27 @@ inline unsigned char cbm_k_chrin()
 }
 
 /**
- * @brief Read a number of bytes from the sdcard using kernal macptr call.
- * BRAM bank needs to be set properly before the load between adressed A000 and BFFF.
+ * @brief Output a character to the current channel.
+ * Use cbm_k_readst() to interprete the I/O result of the output action.
  *
- * @return x the size of bytes read
- * @return y the size of bytes read
- * @return if carry is set there is an error
+ * @param ch The character to be output to the current channel.
+ * 
  */
-unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
+void cbm_k_chrout(char ch)
 {
-    unsigned int bytes_read;
     {asm {
-        lda bytes
-        ldx buffer
-        ldy buffer+1
-
-        clc  // needed from R42 of the CX16 commander rom to ensure MACPTR is progressing the read address.
-        // .byte $db
-        jsr CBM_MACPTR
-        stx bytes_read
-        sty bytes_read+1
-        bcc !+
-        lda #$FF
-        sta bytes_read
-        sta bytes_read+1
-        !:
+        lda ch
+        jsr CBM_CHROUT
     }}
-    return bytes_read;
 }
+
 
 /**
  * @brief Read the status of the I/O.
  *
  * @return char Status.
  */
-inline unsigned char cbm_k_readst()
+unsigned char cbm_k_readst()
 {
     char status;
     {asm {
@@ -168,7 +154,7 @@ inline unsigned char cbm_k_readst()
 
 
 /**
- * @brief Load into RAM from a device.
+ * @brief Load a file into RAM from a device.
  *
  * @param address Target address in RAM.
  * @param verify
@@ -195,14 +181,14 @@ unsigned char cbm_k_load(char* address, char verify)
 }
 
 /**
- * @brief Get a character from keyboard.
+ * @brief Get a character from the current configured channel. If the channel is other than 0, the API will use the CHRIN routine to read the data stream.
+ * Call cbm_k_chkin() to configure the channel to be read.
  *
  * @return char The character read.
  */
-inline unsigned char getin()
+unsigned char cbm_k_getin()
 {
     unsigned char ch;
-    cbm_k_clrchn();
     {asm {
         jsr $ffe4
         sta ch
@@ -242,15 +228,4 @@ void cbm_k_plot_set(unsigned char x, unsigned char y)
 }
 
 
-/**
- * @brief Output a character to the defined channel.
- *
- */
-inline void cbm_k_chrout(char ch)
-{
-    {asm {
-        lda ch
-        jsr CBM_CHROUT
-    }}
-}
 
