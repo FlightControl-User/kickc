@@ -1,3 +1,5 @@
+/gen
+/.vscode
 */*.mon
 */*.vs
 */*.brk
@@ -10,8 +12,6 @@
 **/.DS_Store
 .project
 .tmpdirs
-**/.vscode/*.log
 **/.idea/*
-**/.vscode/*
 kickc.iml
-**/src/main/fragment/cache/*
+/src/main/fragment/cache
