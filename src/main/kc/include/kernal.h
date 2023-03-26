@@ -1,5 +1,7 @@
-// CBM kernal calls
-// Currently CX16 platforms are supported
+/**
+ * @brief CBM kernal calls and kernal registry currently modelled in kickc. 
+ * 
+ */
 
 // Common CBM Kernal Routines
 
@@ -35,7 +37,9 @@ const unsigned int CBM_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
 
 
 #if defined(__CX16__)
-#include <cx16-kernal.h>
+#include "cx16-kernal.h"
+#elif defined(__PET8032__)
+#include "pet-kernal.h"
 #else
 #error "Target platform does not support kernal.h"
 #endif
