@@ -473,7 +473,7 @@ public class Pass4CodeGeneration {
         // Ensure encoding is good
         AsmEncodingHelper.ensureEncoding(asm, variable.getInitValue());
         // Find the constant value calculation
-        asm.addLabelDecl(AsmFormat.asmFix(asmName), asmConstant);
+        asm.addLabelDecl(AsmFormat.asmFix2(asmName, variable.getScope().getLocalName()), asmConstant);
     }
 
     /**
@@ -599,14 +599,15 @@ public class Pass4CodeGeneration {
                                 ConstantValue constantValue = variable.getInitValue();
                                 AsmDataChunk asmDataChunk = new AsmDataChunk();
                                 addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
                             } else {
                                 // Zero-fill variable
                                 AsmDataChunk asmDataChunk = new AsmDataChunk();
                                 ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
                                 addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
                             }
+
                         }
                         added.add(variable.getAsmName());
                     }
