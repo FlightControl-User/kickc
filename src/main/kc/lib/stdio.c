@@ -110,7 +110,7 @@ FILE *fopen(const char *path, const char *mode) {
     __stdio_filecount++;
 
 #ifdef __DEBUG_FILE
-    while(!getin());
+    while(!kbhit());
 #endif
 
 
@@ -205,7 +205,7 @@ unsigned int fgets(char *ptr, unsigned int size, FILE *stream) {
 #endif
 
 #ifdef __DEBUG_FILE
-    while (!getin())
+    while (!kbhit())
         ;
 #endif
 
@@ -255,7 +255,7 @@ int fclose(FILE *stream) {
 
 #ifdef __DEBUG_FILE
         // cbm_k_chkin(0);
-        // while(!getin());
+        // while(!kbhit());
 #endif
 
     __logical = 0;
