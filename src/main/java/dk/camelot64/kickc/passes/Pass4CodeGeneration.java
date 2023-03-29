@@ -115,7 +115,7 @@ public class Pass4CodeGeneration {
                 currentScope = block.getScope();
                 if (block.isProcedureEntry(program)) {
                     Procedure procedure = block.getProcedure(program);
-                    currentCodeSegmentName = procedure.getCodeSegment();
+                    currentCodeSegmentName = procedure.getSegmentCode();
                 }
                 setCurrentSegment(currentCodeSegmentName, asm);
                 asm.startChunk(currentScope, null, block.getLabel().getFullName());
@@ -580,6 +580,31 @@ public class Pass4CodeGeneration {
                     if (registerMainMem.getAddress() == null) {
                         // Generate into the data segment
                         // Set segment
+                        // We check first the bank of the variable. Only local variables can be stored in the bank.
+                        // Parameters must be stored in main memory.
+                        if(!variable.getDataSegment().equals("Data")) {
+                            if(scope instanceof Procedure) {
+                                Procedure procedure = (Procedure) scope;
+                                List<Variable> parameters = procedure.getParameters();
+                                if (variable.isKindPhiVersion()) {
+                                    Variable master = variable.getPhiMaster();
+                                    if (master != null) {
+                                        if (parameters.contains(master) || master.getLocalName().equals("return")) {
+                                            variable.setDataSegment("Data");
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Intermediate variables are placed at the banked data segment, but parameters and return values are kept untouched.
+                        if (variable.isKindIntermediate()) {
+                            if (scope instanceof Procedure) {
+                                Procedure procedure = (Procedure) scope;
+                                variable.setDataSegment(procedure.getSegmentData());
+                            }
+                        }
+                        setCurrentSegment(variable.getDataSegment(), asm);
                         setCurrentSegment(variable.getDataSegment(), asm);
                         // Add any comments
                         generateComments(asm, variable.getComments());
@@ -854,6 +879,7 @@ public class Pass4CodeGeneration {
             } else if (statement instanceof StatementCall) {
                 StatementCall call = (StatementCall) statement;
                 Procedure procedure = getScope().getProcedure(call.getProcedure());
+                Procedure procedureFrom = block.getProcedure(this.program); // We obtain from where the procedure is called, to validate the bank equality.
                 if (procedure.isDeclaredIntrinsic()) {
                     if (Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4.equals(procedure.getFullName())) {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.makelong4(call, program), program);
@@ -872,11 +898,33 @@ public class Pass4CodeGeneration {
                             genBlockPhiTransition(asm, block, callSuccessor, block.getScope());
                         }
                     }
-                    asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                    // Note: I've chosen to keep this code duplication between phi and stack calling convention, for later maintenance flexibility, if any.
+                    // We check if the procedure is declared as banked, and if the calling procedure is not in the same bank as the procedure called.
+                    if(procedure.isDeclaredBanked() && procedureFrom.getBank() != procedure.getBank()) {
+                        // In this case, Generate ASM for a far call.
+                        // The call is constructed in a prepare, execute and finalize compiler .asm fragments respectively.
+                        // The bank and other preparations are set in the call_far_[platform]_[bankarea]_prepare.asm fragment.
+                        // The actual jsr statement is embedded in the far_call_[platform]_[bankarea]_execute.asm fragment.
+                        // After the jsr, finalization of the call is defined in the far_call_[platform]_[bankarea]_finalize.asm fragment.
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallPrepare(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallExecute(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallFinalize(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+                    } else {
+                        // Otherwise, Generate AM for a normal near call.
+                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                    }
                 } else if (Procedure.CallingConvention.STACK_CALL.equals(procedure.getCallingConvention())) {
-                    asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                    // Same as PHI
+                    if(procedure.isDeclaredBanked() && procedure.getBank() != procedureFrom.getBank()) {
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallPrepare(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallExecute(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallFinalize(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+                    } else {
+                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                    }
                 }
             } else if (statement instanceof StatementCallExecute) {
+                // TODO: This part seems never to be executed! Old code?
                 StatementCallExecute call = (StatementCallExecute) statement;
                 RValue procedureRVal = call.getProcedureRVal();
                 // Generate ASM for a call
@@ -884,6 +932,21 @@ public class Pass4CodeGeneration {
                 if (!(procedureRVal instanceof ProcedureRef)) {
                     asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                 }
+//                StatementCallExecute call = (StatementCallExecute) statement;
+//                Procedure procedure = getScope().getProcedure(call.getProcedure());
+//                Procedure procedureFrom = block.getProcedure(this.program); // We obtain from where the procedure is called, to validate the bank equality.
+//                RValue procedureRVal = call.getProcedureRVal();
+//                // Same as PHI
+//                if(procedure.isDeclaredBanked() && procedureFrom.getBank() != procedure.getBank()) {
+//                    AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallPrepare(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+//                    AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallExecute(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+//                    AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.bankCallFinalize(procedure.getBankArea(), procedure.getBank(), call.getProcedure().getFullName(), program), program);
+//                } else {
+//                    AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
+//                }
+//                if (!(procedureRVal instanceof ProcedureRef)) {
+//                    asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
+//                }
             } else if (statement instanceof StatementExprSideEffect) {
                 AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.exprSideEffect((StatementExprSideEffect) statement, program), program);
             } else if (statement instanceof StatementReturn) {

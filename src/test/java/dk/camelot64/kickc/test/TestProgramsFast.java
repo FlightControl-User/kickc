@@ -1496,6 +1496,71 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testProcedureCallingConventionPhiFarx() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-x.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionPhiFar0() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-0.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionPhiFar1() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-1.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionPhiFar2() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-2.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionPhiFar3() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-3.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionPhiFar4() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-4.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionPhiFar5() throws IOException {
+      compileAndCompare("procedure-callingconvention-phi-far-5.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionStackFar5() throws IOException {
+      compileAndCompare("procedure-callingconvention-stack-far-5.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionStackFar4() throws IOException {
+      compileAndCompare("procedure-callingconvention-stack-far-4.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionStackFar3() throws IOException {
+      compileAndCompare("procedure-callingconvention-stack-far-3.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionStackFar2() throws IOException {
+      compileAndCompare("procedure-callingconvention-stack-far-2.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionStackFar1() throws IOException {
+      compileAndCompare("procedure-callingconvention-stack-far-1.c");
+   }
+
+   @Test
+   public void testProcedureCallingConventionStackFar0() throws IOException {
+      compileAndCompare("procedure-callingconvention-stack-far-0.c");
+   }
+
+   @Test
    public void testProcedureCallingConventionStack13() throws IOException {
       compileAndCompare("procedure-callingconvention-stack-13.c");
    }

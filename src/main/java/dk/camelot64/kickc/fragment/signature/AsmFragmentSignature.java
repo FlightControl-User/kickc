@@ -71,6 +71,37 @@ public interface AsmFragmentSignature {
     }
 
     /**
+     * ASM fragment signature for a banked jsr <code>if(A) goto B</code>.
+     */
+    class CallBanked implements AsmFragmentSignature {
+
+        final private String bankArea;
+        final private Long bank;
+        final private String targetPlatform;
+
+        public enum PrepareExecuteFinalize {
+            Prepare,
+            Execute,
+            Finalize
+        }
+
+        final private PrepareExecuteFinalize fragment;
+
+
+        public CallBanked(String bankArea, Long bank, String targetPlatform, PrepareExecuteFinalize fragment) {
+            this.bankArea = bankArea;
+            this.bank = bank;
+            this.targetPlatform = targetPlatform;
+            this.fragment = fragment;
+        }
+
+        @Override
+        public String getName() {
+            return "call_far" + "_" + targetPlatform.toLowerCase() + "_" + bankArea.toLowerCase() + "_" + fragment.name().toLowerCase();
+        }
+    }
+
+    /**
      * ASM fragment signature for a conditional jump <code>if(A) goto B</code>.
      */
     class ConditionalJump implements AsmFragmentSignature {

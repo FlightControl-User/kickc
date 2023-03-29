@@ -16,6 +16,8 @@ public abstract class Scope implements Symbol {
    public static final String SEGMENT_CODE_DEFAULT = "Code";
    /** The default data segment. */
    public static final String SEGMENT_DATA_DEFAULT = "Data";
+   /** The default bank segment. */
+   public static final Long SEGMENT_BANK_DEFAULT = -1L;
 
    private String name;
    private HashMap<String, Symbol> symbols;
@@ -24,7 +26,7 @@ public abstract class Scope implements Symbol {
    private int blockCount = 1;
    private Scope parentScope;
    private String fullName;
-   private String segmentData;
+   protected String segmentData;
 
    public Scope(String name, Scope parentScope, String segmentData) {
       this.name = name;
@@ -41,6 +43,10 @@ public abstract class Scope implements Symbol {
 
    public String getSegmentData() {
       return segmentData;
+   }
+
+   public void setSegmentData(String segmentData) {
+      this.segmentData = segmentData;
    }
 
    public HashMap<String, Symbol> getSymbols() {

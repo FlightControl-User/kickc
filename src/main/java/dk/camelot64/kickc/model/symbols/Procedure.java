@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.model.symbols;
 
 import dk.camelot64.kickc.model.Comment;
+import dk.camelot64.kickc.model.Bank;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -33,14 +34,17 @@ public class Procedure extends Scope {
    private List<Comment> comments;
    /** Reserved zeropage addresses. */
    private List<Integer> reservedZps;
-   /** The code segment to put the procedure into. */
-   private String codeSegment;
+   /** The data and code segment to put the procedure into. */
+   private String segmentCode;
    /** The list of constructor procedures for this procedure. The constructor procedures are called during program initialization. */
    private final List<ProcedureRef> constructorRefs;
    /** Is this procedure declared as a constructor procedure. */
    private boolean isConstructor;
    /** The source of the procedure definition. */
    private StatementSource definitionSource;
+   /** The bank segment information. Collected during parsing. These are used to compare with the current currentBank to decide a near or a far call, and to keep inline calling routines.*/
+   private Bank bankLocation;
+
 
    /** The names of all legal intrinsic procedures. */
    final public static List<String> INTRINSIC_PROCEDURES = Arrays.asList(
@@ -49,6 +53,15 @@ public class Procedure extends Scope {
          Pass1PrintfIntrinsicRewrite.INTRINSIC_SPRINTF_NAME,
          Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4
    );
+
+   public Bank getBankLocation() {
+      return bankLocation;
+   }
+
+   public void setBankLocation(Bank bankLocation) {
+      this.bankLocation = bankLocation;
+   }
+
 
    /** The method for passing parameters and return value to the procedure. */
    public enum CallingConvention {
@@ -85,13 +98,15 @@ public class Procedure extends Scope {
    /** The calling convention used for this procedure. */
    private CallingConvention callingConvention;
 
-   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String codeSegment, String dataSegment, CallingConvention callingConvention) {
-      super(name, parentScope, dataSegment);
+   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String segmentCode, String segmentData, CallingConvention callingConvention, Bank bankLocation) {
+      super(name, parentScope, segmentData);
       this.procedureType = procedureType;
       this.declaredInline = false;
+      this.bankLocation = bankLocation;
       this.interruptType = null;
       this.comments = new ArrayList<>();
-      this.codeSegment = codeSegment;
+      this.segmentCode = segmentCode;
+      this.segmentData = segmentData; // The parameter dataSegment was foreseen, but never implemented.
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
@@ -113,12 +128,12 @@ public class Procedure extends Scope {
       this.callingConvention = callingConvention;
    }
 
-   public String getCodeSegment() {
-      return codeSegment;
+   public String getSegmentCode() {
+      return segmentCode;
    }
 
-   public void setCodeSegment(String codeSegment) {
-      this.codeSegment = codeSegment;
+   public void setSegmentCode(String segmentCode) {
+      this.segmentCode = segmentCode;
    }
 
    public List<String> getParameterNames() {
@@ -202,6 +217,24 @@ public class Procedure extends Scope {
       this.declaredInline = declaredInline;
    }
 
+   public boolean isDeclaredBanked() {
+      return bankLocation != null;
+   }
+
+   public Long getBank() {
+      if(bankLocation != null)
+         return bankLocation.getBank();
+      else
+         return 0L;
+   }
+
+   public String getBankArea() {
+      if(bankLocation != null)
+         return bankLocation.getBankArea();
+      else
+         return "";
+   }
+
    public String getInterruptType() {
       return interruptType;
    }
@@ -262,6 +295,9 @@ public class Procedure extends Scope {
       if(declaredIntrinsic) {
          res.append("__intrinsic ");
       }
+      if(isDeclaredBanked()) {
+         res.append("__bank(").append("bank").append(") ");
+      }
       if(!callingConvention.equals(CallingConvention.PHI_CALL)) {
          res.append(getCallingConvention().getName()).append(" ");
       }
@@ -300,6 +336,7 @@ public class Procedure extends Scope {
       Procedure procedure = (Procedure) o;
       return variableLengthParameterList == procedure.variableLengthParameterList &&
             declaredInline == procedure.declaredInline &&
+            isDeclaredBanked() == procedure.isDeclaredBanked() &&
             declaredIntrinsic == procedure.declaredIntrinsic &&
             isConstructor == procedure.isConstructor &&
             Objects.equals(procedureType, procedure.procedureType) &&
@@ -307,13 +344,13 @@ public class Procedure extends Scope {
             Objects.equals(interruptType, procedure.interruptType) &&
             Objects.equals(comments, procedure.comments) &&
             Objects.equals(reservedZps, procedure.reservedZps) &&
-            Objects.equals(codeSegment, procedure.codeSegment) &&
+            Objects.equals(segmentCode, procedure.segmentCode) &&
             Objects.equals(constructorRefs, procedure.constructorRefs) &&
             callingConvention == procedure.callingConvention;
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(super.hashCode(), procedureType, parameterNames, variableLengthParameterList, declaredInline, declaredIntrinsic, interruptType, comments, reservedZps, codeSegment, constructorRefs, isConstructor, callingConvention);
+      return Objects.hash(super.hashCode(), procedureType, parameterNames, variableLengthParameterList, declaredInline, declaredIntrinsic, interruptType, comments, reservedZps, segmentCode, constructorRefs, isConstructor, callingConvention);
    }
 }
