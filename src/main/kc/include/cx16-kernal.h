@@ -1,18 +1,16 @@
-/// @file
+/**
+ * @file cx16-kernal.h
+ * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
+ * @brief CX16 Kernal Wrapper
+ * @version 0.1
+ * @date 2022-01-29
+ *
+ * @copyright Copyright (c) 2022
+ *
+ */
+
+const unsigned int CX16_K_SCREEN_SET_CHARSET = 0xFF62;  /// Set character set of CX16.
 
 
-/// Kernal SETNAM function
-/// SETNAM. Set file name parameters.
-void setnam(char* filename);
+void cx16_k_screen_set_charset(char charset, char *offset);
 
-/// SETLFS. Set file parameters.
-void setlfs(char device);
-
-/// LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
-/// - verify: 0 = Load, 1-255 = Verify
-/// Returns a status, 0xff: Success other: Kernal Error Code
-char load(char* address, char verify);
-
-/// GETIN. Read a byte from the input channel
-/// return: next byte in buffer or 0 if buffer is empty.
-char getin();
