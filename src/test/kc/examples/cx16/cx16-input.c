@@ -1,6 +1,6 @@
 #pragma target(cx16)
 #include <cx16.h>
-#include <cx16-kernal.h>
+#include <kernal.h>
 #include <stdio.h>
 
 // Find the value of a keypress as returned by kernal getin()

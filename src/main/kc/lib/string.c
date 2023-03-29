@@ -5,6 +5,18 @@
 
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
+void* memcpy_fast( void* destination, void* source, char num ) {
+    char* src = source;
+    char* dst = destination;
+    while(num) {
+        *dst++ = *src++;
+        num--;
+    }
+    return destination;
+}
+
+// Copy block of memory (forwards)
+// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 void* memcpy( void* destination, void* source, size_t num ) {
     char* src = source;
     char* dst = destination;
@@ -37,6 +49,16 @@ void *memset(void *str, char c, size_t num) {
     return str;
 }
 
+// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
+void *memset_fast(void *str, char c, unsigned char num) {
+    if(num>0) {
+        char* end = (char*)str + num;
+        for(char* dst = str; dst!=end; dst++)
+            *dst = c;
+    }
+    return str;
+}
+
 // Copies the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
 char* strcpy( char* destination, char* source ) {
     char* src = source;
@@ -60,6 +82,16 @@ char *strncpy(char *dst, const char *src, size_t n) {
     }
     return dst;
 }
+
+// Concatenates the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
+char* strcat( char* destination, char* source ) {
+    char* src = source;
+    char* dst = destination + strlen(destination);
+    while(*src) *dst++ = *src++;
+    *dst = 0;
+    return destination;
+}
+
 
 // Converts a string to uppercase.
 char * strupr(char *str) {
@@ -143,3 +175,23 @@ int strncmp(const char *str1, const char *str2, size_t n) {
     }
     return (int)(signed char)(*s1-*s2);
 }
+
+/**
+ * @brief The string-error function, strerror, 
+ * is a C/C++ function which translates an error code, 
+ * usually stored in the global variable errno, 
+ * to a human-readable error message.
+ * 
+ * However, the POSIX standard is not followed in kickc. strerror accepts the errno parameter, but it is not used.
+ * Instead strerror returns the last known error.
+ * This is done for performance reasons and pragmatism, not to make error handling too memory intensive.
+ * 
+ * 
+ * @param errnum This variable is not used in the function, but kept for POSIX compatibility.
+ * @return char* the pointer to __errno_error, declared in errno.h (POSIX standard).
+ */
+char* strerror(int errnum) {
+    return __errno_error;
+}
+
+
