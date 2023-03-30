@@ -292,7 +292,7 @@ public class AsmFormat {
       if(!symbolScopeRef.equals(codeScopeRef)) {
          if(symbolScopeRef.getFullName().length() > 0)
             // Reference to symbol in another scope
-            return asmFix(symbolScopeRef.getFullName() + "." + asmName);
+            return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
          else {
             // Check if the local code scope has a symbol with the same name
             final Scope codeScope = program.getScope().getScope(codeScopeRef);
