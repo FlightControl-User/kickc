@@ -167,7 +167,6 @@ unsigned char cbm_k_load(char* address, char verify)
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
         // Output: Carry: 0 = No errors, 1 = Error; A = KERNAL error code (if Carry = 1); X/Y = Address of last byte loaded/verified (if Carry = 0).
-        .byte $db
         ldx address
         ldy address+1
         lda verify
