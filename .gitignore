@@ -1,5 +1,5 @@
 /gen
-/.vscode
+**/.vscode/*
 */*.mon
 */*.vs
 */*.brk
@@ -7,7 +7,7 @@
 */*.sym
 */.tmpdirs
 */bin/
-/target/
+**/target/*
 */workspace.xml
 **/.DS_Store
 .project

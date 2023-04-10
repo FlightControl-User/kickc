@@ -21,6 +21,7 @@
                 "__address(size)=",
                 "__interrupt(rom_sys_cx16)=",
                 "__export=",
+                "__stackcall=",
                 "true=1",
                 "false=0",
                 "__CX16__=1",
