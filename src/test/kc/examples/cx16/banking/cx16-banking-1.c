@@ -11,6 +11,7 @@
 
 // The linker specification of the different segments.
 #pragma link("cx16-banking-1.ld")
+#pragma var_model(mem)
 
 #include <cx16.h>
 #include <conio.h>
@@ -33,8 +34,7 @@
 // Functional code
 
 char add_a(char a) { 
-    asm{.byte $db}
-    printf("add_a(%02x:%04p), ",bank_get_bram(),(void*)&add_a);
+    printf("add_a(%02x:%04p), ",bank_get_bram(), (void*)&add_a);
     return a+1; 
 }
 
@@ -134,18 +134,35 @@ void main(void) {
     load_bank(1, "BANK1.BIN");
     load_bank(2, "BANK2.BIN");
 
-    printf("result = %u\n", add_a(1)); // Banked call to ram in bank 1 fram main memory.
-    printf("result = %u\n", add_b(1)); // Banked call to ram in bank 1 fram main memory.
-    printf("result = %u\n", add_c(1)); // Banked call to ram in bank 1 fram main memory.
-    printf("result = %u\n", add_d(1)); // Banked call to ram in bank 1 fram main memory.
-    printf("result = %u\n", add_e(1)); // Banked call to ram in bank 1 fram main memory.
-    printf("result = %u\n", add_f(1)); // Banked call to ram in bank 1 fram main memory.
-    printf("result = %u\n", mul_a(1)); // Banked call to ram in bank 2 fram main memory.
-    printf("result = %u\n", mul_b(1)); // Banked call to ram in bank 2 fram main memory.
-    printf("result = %u\n", mul_c(1)); // Banked call to ram in bank 2 fram main memory.
-    printf("result = %u\n", mul_d(1)); // Banked call to ram in bank 2 fram main memory.
-    printf("result = %u\n", mul_e(1)); // banked call to ram in bank 2 fram main memory.
-    printf("result = %u\n", mul_f(1)); // banked call to ram in bank 2 fram main memory.
-    printf("result = %u\n", add_m(1));  // Near call in main memory fram main memory.
-    printf("result = %u\n", mul_m(1));  // Near call in main memory fram main memory.
-}
+    bank_set_bram(0);
+
+    asm{.byte $db}
+    __export char result = add_a(1);
+    printf("result = %u\n", result); // Banked call to ram in bank 1 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", add_b(1)); // Banked call to ram in bank 1 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", add_c(1)); // Banked call to ram in bank 1 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", add_d(1)); // Banked call to ram in bank 1 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", add_e(1)); // Banked call to ram in bank 1 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", add_f(1)); // Banked call to ram in bank 1 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_a(1)); // Banked call to ram in bank 2 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_b(1)); // Banked call to ram in bank 2 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_c(1)); // Banked call to ram in bank 2 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_d(1)); // Banked call to ram in bank 2 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_e(1)); // banked call to ram in bank 2 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_f(1)); // banked call to ram in bank 2 fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", add_m(1));  // Near call in main memory fram main memory.
+    // asm{.byte $db}
+    // printf("result = %u\n", mul_m(1));  // Near call in main memory fram main memory.
+    }
