@@ -22,19 +22,17 @@
 // and in ram between 0xC000 and 0xFFFF.
 #pragma target(cx16)
 
-char* const SCREEN = (char*)0x0400;
-
-char __stackcall pow2(char n) {
-  if (n == 0)
-    return 1;
-  else {
-    char c = pow2(n-1);
-    return c+c;
-  }
-
+char __stackcall plus(char a, char b) {
+    if (a > 0) {
+        return a + plus(a - b, b);
+    } else {
+        return 0;
+    }
 }
 
 void main(void) {
-    *SCREEN = pow2(6);
+
+    char result = plus(4, 1);
+    printf("result = %u\n", result);
 }
 

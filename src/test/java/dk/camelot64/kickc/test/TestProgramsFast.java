@@ -1496,69 +1496,75 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFarx() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-x.c");
+   public void testBankedPhiCase1Near0() throws IOException {
+      compileAndCompare("call-banked-phi-case-1-near-0.c");
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFar0() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-0.c");
+   public void testBankedPhiCase1Near1() throws IOException {
+      compileAndCompare("call-banked-phi-case-1-near-1.c");
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFar1() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-1.c");
+   public void testBankedPhiCase2Close0() throws IOException {
+      compileAndCompare("call-banked-phi-case-2-close-0.c");
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFar2() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-2.c");
+   public void testBankedPhiCase2Close1() throws IOException {
+      compileAndCompare("call-banked-phi-case-2-close-1.c");
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFar3() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-3.c");
+   public void testBankedPhiCase3Near0() throws IOException {
+      compileAndCompare("call-banked-phi-case-3-near-0.c");
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFar4() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-4.c");
+   public void testBankedPhiCase3Near1() throws IOException {
+      compileAndCompare("call-banked-phi-case-3-near-1.c");
    }
 
    @Test
-   public void testProcedureCallingConventionPhiFar5() throws IOException {
-      compileAndCompare("procedure-callingconvention-phi-far-5.c");
+   public void testBankedPhiCase4Near0() throws IOException {
+      compileAndCompare("call-banked-phi-case-4-near-0.c");
    }
 
    @Test
-   public void testProcedureCallingConventionStackFar5() throws IOException {
-      compileAndCompare("procedure-callingconvention-stack-far-5.c");
+   public void testBankedPhiCase4Near1() throws IOException {
+      compileAndCompare("call-banked-phi-case-4-near-1.c");
    }
 
    @Test
-   public void testProcedureCallingConventionStackFar4() throws IOException {
-      compileAndCompare("procedure-callingconvention-stack-far-4.c");
+   public void testBankedPhiCase5Far0() throws IOException {
+      compileAndCompare("call-banked-phi-case-5-far-0.c");
    }
 
    @Test
-   public void testProcedureCallingConventionStackFar3() throws IOException {
-      compileAndCompare("procedure-callingconvention-stack-far-3.c");
+   public void testBankedPhiCase5Far1() throws IOException {
+      compileAndCompare("call-banked-phi-case-5-far-1.c");
    }
 
    @Test
-   public void testProcedureCallingConventionStackFar2() throws IOException {
-      compileAndCompare("procedure-callingconvention-stack-far-2.c");
+   public void testBankedPhiCase6Close0() throws IOException {
+      compileAndCompare("call-banked-phi-case-6-close-0.c");
    }
 
    @Test
-   public void testProcedureCallingConventionStackFar1() throws IOException {
-      compileAndCompare("procedure-callingconvention-stack-far-1.c");
+   public void testBankedPhiCase6Close1() throws IOException {
+      compileAndCompare("call-banked-phi-case-6-close-1.c");
    }
 
    @Test
-   public void testProcedureCallingConventionStackFar0() throws IOException {
-      compileAndCompare("procedure-callingconvention-stack-far-0.c");
+   public void testBankedStackCase2Close0() throws IOException {
+      assertError("call-banked-stack-case-2-close-0.c", "Stack Call procedure not supported in banked mode");
    }
+
+   @Test
+   public void testBankedStackCase5Far0() throws IOException {
+      assertError("call-banked-stack-case-5-far-0.c", "Stack Call procedure not supported in banked mode");
+   }
+
 
    @Test
    public void testProcedureCallingConventionStack13() throws IOException {
