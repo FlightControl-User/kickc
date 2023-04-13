@@ -3,38 +3,38 @@
  * @author Sven Van de Velde (sven.van.de.velde@telenet.com)
  * @brief Most common CBM Kernal calls with it's dialects in the different CBM kernal family platforms.
  * Please refer to http://sta.c64.org/cbm64krnfunc.html for the list of standard CBM C64 kernal functions.
- * 
+ *
  * @version 1.0
  * @date 2023-03-22
- * 
+ *
  * @copyright Copyright (c) 2023
- * 
+ *
  */
 
 
 /**
- * @brief Set the logical file channel.
+ * @brief Sets the logical file channel.
  *
- * @param logical the logical handle number.
+ * @param channel the logical file number.
  * @param device the device number.
- * @param channel the channel number.
+ * @param command the command.
  */
-void cbm_k_setlfs(char logical, char device, char channel)
+void cbm_k_setlfs(char channel, char device, char command)
 {
     {asm {
-        lda logical
         ldx device
-        ldy channel
+        lda channel
+        ldy command
         jsr CBM_SETLFS
     }}
 }
 
 /**
- * @brief Set the name of the file before opening.
+ * @brief Sets the name of the file before opening.
  *
  * @param filename The name of the file.
  */
-void cbm_k_setnam(char* filename)
+inline void cbm_k_setnam(char* filename)
 {
     char filename_len = (char)strlen(filename);
     {asm {
@@ -46,12 +46,11 @@ void cbm_k_setnam(char* filename)
 }
 
 /**
- * @brief Open the current configured channel or file.
- * Before opening, the cbm_k_setlfs() and optionally cbm_k_setnam() API must be called!
+ * @brief Open a logical file.
  *
  * @return char The status.
  */
-void cbm_k_open()
+inline void cbm_k_open()
 {
     {asm {
         //.byte $db
@@ -60,34 +59,33 @@ void cbm_k_open()
 }
 
 /**
- * @brief Close a logical handle.
+ * @brief Close a logical file.
  *
- * @param logical The logical handle to close.
+ * @param channel The channel to close.
  * @return char Status.
  */
-void cbm_k_close(char logical)
+inline void cbm_k_close(char channel)
 {
 
     {asm {
       //   .byte $db
-        lda logical
+        lda channel
         jsr CBM_CLOSE
     }}
 }
 
 
 /**
- * @brief Set the current logical file as the input.
- * The logical configuration needs first to be setup using cbm_k_setlfs().
+ * @brief Open a channel for input.
  *
- * @param logical The logical file handle pointing to the channel. So this function does NOT receive the actual channel number, the the logical handle!
+ * @param channel
  * @return char
  */
-unsigned char cbm_k_chkin(char logical)
+inline unsigned char cbm_k_chkin(char channel)
 {
     char status;
     {asm {
-        ldx logical
+        ldx channel
         jsr CBM_CHKIN
         sta status
     }}
@@ -96,10 +94,10 @@ unsigned char cbm_k_chkin(char logical)
 
 
 /**
- * @brief Reset input channels to default keyboard and screen.
+ * @brief Clear all I/O channels.
  *
  */
-void cbm_k_clrchn() {
+inline void cbm_k_clrchn() {
     {asm {
         jsr CBM_CLRCHN
     }}
@@ -107,11 +105,11 @@ void cbm_k_clrchn() {
 
 
 /**
- * @brief Get a character stream from the current channel.
+ * @brief Get a character from the input channel.
  *
  * @return char
  */
-unsigned char cbm_k_chrin()
+inline unsigned char cbm_k_chrin()
 {
     char ch;
     {asm {
@@ -122,27 +120,11 @@ unsigned char cbm_k_chrin()
 }
 
 /**
- * @brief Output a character to the current channel.
- * Use cbm_k_readst() to interprete the I/O result of the output action.
- *
- * @param ch The character to be output to the current channel.
- * 
- */
-void cbm_k_chrout(char ch)
-{
-    {asm {
-        lda ch
-        jsr CBM_CHROUT
-    }}
-}
-
-
-/**
  * @brief Read the status of the I/O.
  *
  * @return char Status.
  */
-unsigned char cbm_k_readst()
+inline unsigned char cbm_k_readst()
 {
     char status;
     {asm {
@@ -154,7 +136,7 @@ unsigned char cbm_k_readst()
 
 
 /**
- * @brief Load a file into RAM from a device.
+ * @brief Load into RAM from a device.
  *
  * @param address Target address in RAM.
  * @param verify
@@ -167,6 +149,7 @@ unsigned char cbm_k_load(char* address, char verify)
         //LOAD. Load or verify file. (Must call SETLFS and SETNAM beforehands.)
         // Input: A: 0 = Load, 1-255 = Verify; X/Y = Load address (if secondary address = 0).
         // Output: Carry: 0 = No errors, 1 = Error; A = KERNAL error code (if Carry = 1); X/Y = Address of last byte loaded/verified (if Carry = 0).
+        .byte $db
         ldx address
         ldy address+1
         lda verify
@@ -178,23 +161,6 @@ unsigned char cbm_k_load(char* address, char verify)
     }}
     return status;
 }
-
-/**
- * @brief Get a character from the current configured channel. If the channel is other than 0, the API will use the CHRIN routine to read the data stream.
- * Call cbm_k_chkin() to configure the channel to be read.
- *
- * @return char The character read.
- */
-unsigned char cbm_k_getin()
-{
-    unsigned char ch;
-    {asm {
-        jsr $ffe4
-        sta ch
-    }}
-    return ch;
-}
-
 /**
  * @brief Get current x and y cursor position.
  * @return An unsigned int where the hi byte is the x coordinate and the low byte is the y coordinate of the screen position.
@@ -227,4 +193,14 @@ void cbm_k_plot_set(unsigned char x, unsigned char y)
 }
 
 
-
+/**
+ * @brief Output a character to the defined channel.
+ *
+ */
+inline void cbm_k_chrout(char ch)
+{
+    {asm {
+        lda ch
+        jsr CBM_CHROUT
+    }}
+}

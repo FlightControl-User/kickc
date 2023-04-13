@@ -5,6 +5,7 @@ Setting inferred volatile on symbol affected by address-of: fmul8::bb in asm { l
 Setting inferred volatile on symbol affected by address-of: fmul8::cc in asm { ldaaa staA1+1 eor#$ff staA2+1 ldxbb sec A1: ldamulf_sqr1,x A2: sbcmulf_sqr2,x stacc  }
 Inlined call call __init
 Eliminating unused variable with no statement memset::$2
+Eliminating unused variable with no statement rand_state
 Eliminating unused variable with no statement main::$1
 Eliminating unused variable with no statement main::$5
 

@@ -1,14 +1,15 @@
 /**
  * @file cx16-kernal.c
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
- * @brief CBM kernal API dialect and additions to the Commander X16 platform.
- * Please refer to https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md for the detailed list
+ * @brief 
+ * Please refer to http://sta.c64.org/cbm64krnfunc.html for the list of standard CBM C64 kernal functions.
+ * Please refer to https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md for the detailed list
  * of APIs backward compatible with the C64.
+
+ * @version 0.1
+ * @date 2022-01-29
  * 
- * @version 1.0
- * @date 2023-03-22
- * 
- * @copyright Copyright (c) 2023
+ * @copyright Copyright (c) 2022
  * 
  */
 
@@ -24,7 +25,7 @@
  * @return y the size of bytes read
  * @return if carry is set there is an error
  */
-unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
+unsigned int cx16_k_macptr(unsigned char bytes, void* buffer)
 {
     unsigned int bytes_read;
     {asm {
@@ -34,7 +35,7 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
 
         clc  // needed from R42 of the CX16 commander rom to ensure MACPTR is progressing the read address.
         // .byte $db
-        jsr CBM_MACPTR
+        jsr CX16_K_MACPTR
         stx bytes_read
         sty bytes_read+1
         bcc !+
@@ -53,7 +54,7 @@ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer)
  * @param charset The code of the charset to copy.
  * @param offset The offset of the character set in ram.
  */
-void cx16_k_screen_set_charset(char charset, char *offset) {
+inline void cx16_k_screen_set_charset(char charset, char *offset) {
 
     
     {asm {

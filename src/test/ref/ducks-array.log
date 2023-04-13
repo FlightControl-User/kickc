@@ -5,8 +5,11 @@ Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Fixing struct type SIZE_OF struct printf_buffer_number to 12
 Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
+Eliminating unused variable with no statement rand_state
 Eliminating unused variable with no statement gotoxy::$4
 Eliminating unused variable with no statement printf_buffer
+Eliminating unused variable with no statement __snprintf_capacity
+Eliminating unused variable with no statement __snprintf_size
 
 CONTROL FLOW GRAPH SSA
 

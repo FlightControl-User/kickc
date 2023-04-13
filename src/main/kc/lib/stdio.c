@@ -1,7 +1,10 @@
 
 #include <conio.h>
-#include <kernal.h>
 #include <stdio.h>
+
+#if defined(__CX16__) // For the moment only supported for the CX16 ...
+
+#include <kernal.h>
 
 volatile FILE __stdio_file;
 volatile unsigned char __stdio_filecount = 0;
@@ -150,18 +153,18 @@ unsigned int fgets(char *ptr, unsigned int size, FILE *stream) {
 #ifdef __DEBUG_FILE
             printf(", reading max ptr=%p", ptr);
 #endif
-            bytes = cbm_k_macptr(0, ptr);
+            bytes = cx16_k_macptr(0, ptr);
         } else {
             if (remaining >= 128) {
 #ifdef __DEBUG_FILE
                 printf(", reading 128 ptr=%p", ptr);
 #endif
-                bytes = cbm_k_macptr(128, ptr);
+                bytes = cx16_k_macptr(128, ptr);
             } else {
 #ifdef __DEBUG_FILE
                 printf(", reading remaining=%u ptr=%p", remaining, ptr);
 #endif
-                bytes = cbm_k_macptr(remaining, ptr);
+                bytes = cx16_k_macptr(remaining, ptr);
             }
         }
 
@@ -333,3 +336,5 @@ void perror(char *prefix) {
     cputs(__errno_error);
     cputc('\n');
 }
+
+#endif
