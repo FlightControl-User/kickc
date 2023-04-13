@@ -75,8 +75,7 @@ void conio_x16_init() {
 // Returns a value if a key is pressed.
 inline unsigned char kbhit(void) 
 {
-    cbm_k_clrchn();
-    return cbm_k_getin();
+    return cbm_k_chrin();
 }
 
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.

@@ -35,7 +35,7 @@ unsigned int cx16_k_macptr(unsigned char bytes, void* buffer)
 
         clc  // needed from R42 of the CX16 commander rom to ensure MACPTR is progressing the read address.
         // .byte $db
-        jsr CX16_K_MACPTR
+        jsr CX16_MACPTR
         stx bytes_read
         sty bytes_read+1
         bcc !+
@@ -46,6 +46,7 @@ unsigned int cx16_k_macptr(unsigned char bytes, void* buffer)
     }}
     return bytes_read;
 }
+
 
 
 /**
@@ -61,6 +62,6 @@ inline void cx16_k_screen_set_charset(char charset, char *offset) {
         lda charset
         ldx <offset
         ldy >offset
-        jsr CX16_K_SCREEN_SET_CHARSET
+        jsr CX16_SCREEN_SET_CHARSET
     }}
 }
