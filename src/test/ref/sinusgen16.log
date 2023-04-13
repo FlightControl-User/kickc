@@ -12,6 +12,7 @@ Eliminating unused variable with no statement div32u16u::$1
 Eliminating unused variable with no statement div32u16u::$3
 Eliminating unused variable with no statement div32u16u::$4
 Eliminating unused variable with no statement memset::$2
+Eliminating unused variable with no statement rand_state
 
 CONTROL FLOW GRAPH SSA
 
