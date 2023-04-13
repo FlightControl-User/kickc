@@ -9,8 +9,10 @@
  *
  */
 
-const unsigned int CX16_K_SCREEN_SET_CHARSET = 0xFF62;  /// Set character set of CX16.
+const unsigned int CX16_K_SCREEN_SET_CHARSET = 0xFF62;  ///< CX16 Set character set.
+const unsigned int CX16_K_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
 
 
+unsigned int cx16_k_macptr(unsigned char bytes, void* buffer);
 void cx16_k_screen_set_charset(char charset, char *offset);
 

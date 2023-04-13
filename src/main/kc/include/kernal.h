@@ -14,7 +14,6 @@ const unsigned int CBM_CLRCHN = 0xFFCC; ///< Close all logical files.
 const unsigned int CBM_LOAD   = 0xFFD5; ///< Load a logical file.
 const unsigned int CBM_PLOT   = 0xFFF0; ///< Set or get current cursor location.
 const unsigned int CBM_CHROUT = 0xFFD2; ///< Output a character.
-const unsigned int CBM_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
 
 
 /* inline */ void cbm_k_setlfs(char channel, char device, char command);
@@ -23,10 +22,8 @@ const unsigned int CBM_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
 /* inline */ void cbm_k_close(char channel);
 /* inline */ unsigned char cbm_k_chkin(char channel);
 /* inline */ unsigned char cbm_k_chrin();
-/* inline */ unsigned int cbm_k_macptr(unsigned char bytes, void* buffer); 
 /* inline */ unsigned char cbm_k_readst();
 /* inline */ unsigned char cbm_k_load(char* address, char verify);
-/* inline */ unsigned char getin();
 /* inline */ unsigned int cbm_k_plot_get();
 /* inline */ void cbm_k_plot_set(unsigned char x, unsigned char y);
 /* inline */ void cbm_k_chrout(char c);
@@ -36,6 +33,4 @@ const unsigned int CBM_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
 
 #if defined(__CX16__)
 #include <cx16-kernal.h>
-#else
-#error "Target platform does not support kernal.h"
 #endif
