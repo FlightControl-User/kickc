@@ -566,7 +566,7 @@ public class Pass4CodeGeneration {
                 if (constantValue instanceof ConstantArray || constantValue instanceof ConstantString || constantValue instanceof ConstantStructValue) {
                     AsmDataChunk asmDataChunk = new AsmDataChunk();
                     addChunkData(asmDataChunk, constantValue, constantVar.getType(), constantVar.getArraySpec(), scopeRef);
-                    asmDataChunk.addToAsm(AsmFormat.asmFix(asmName), asm);
+                    asmDataChunk.addToAsm(AsmFormat.asmFix2(asmName, constantVar.getScope().getLocalName()), asm);
                 } else {
                     throw new InternalError("Constant Variable not handled " + constantVar.toString(program));
                 }
@@ -1060,7 +1060,7 @@ public class Pass4CodeGeneration {
                                 String replace = referenced.get(reference).getLocalName();
                                 if(operand.startsWith(replace)) {
                                 } else {
-                                    if(operand.startsWith(reference)) {
+                                    if(operand.contains(reference)) {
                                         operand = operand.replaceAll(reference, replace);
                                         asmInstruction.setOperand1(operand);
                                     }
