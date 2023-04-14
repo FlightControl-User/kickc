@@ -17,10 +17,10 @@
   .label print_line_cursor_1 = 4
 .segment Code
 main: {
-    .label __3 = 8
-    .label __6 = 2
-    .label __28 = 8
-    .label __29 = 2
+    .label main__3 = 8
+    .label main__6 = 2
+    .label main__28 = 8
+    .label main__29 = 2
     .label dw2 = $a
     .label dw = $e
     // print_cls()
@@ -60,41 +60,41 @@ main: {
   __b2:
     // WORD1(dw)
     lda.z dw+2
-    sta.z __3
+    sta.z main__3
     lda.z dw+3
-    sta.z __3+1
+    sta.z main__3+1
     // WORD1(dw2) = WORD1(dw) + $1111
-    lda.z __28
+    lda.z main__28
     clc
     adc #<$1111
-    sta.z __28
-    lda.z __28+1
+    sta.z main__28
+    lda.z main__28+1
     adc #>$1111
-    sta.z __28+1
+    sta.z main__28+1
     lda.z dw
     sta.z dw2
     lda.z dw+1
     sta.z dw2+1
-    lda.z __28
+    lda.z main__28
     sta.z dw2+2
-    lda.z __28+1
+    lda.z main__28+1
     sta.z dw2+3
     // WORD0(dw)
     lda.z dw
-    sta.z __6
+    sta.z main__6
     lda.z dw+1
-    sta.z __6+1
+    sta.z main__6+1
     // WORD0(dw2) = WORD0(dw) + $1111
-    lda.z __29
+    lda.z main__29
     clc
     adc #<$1111
-    sta.z __29
-    lda.z __29+1
+    sta.z main__29
+    lda.z main__29+1
     adc #>$1111
-    sta.z __29+1
-    lda.z __29
+    sta.z main__29+1
+    lda.z main__29
     sta.z dw2
-    lda.z __29+1
+    lda.z main__29+1
     sta.z dw2+1
     // print_ulong(dw2)
     // Test set/get low word of dword

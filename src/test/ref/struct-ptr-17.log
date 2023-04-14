@@ -333,7 +333,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1_x = 2
+    .label main__1_x = 2
     // [1] call get
     // [17] phi from main to get [phi:main->get]
   get_from_main:
@@ -373,13 +373,13 @@ main: {
     // main::@3
   __b3:
     // [10] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // [11] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [12] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #get.p_y
@@ -479,7 +479,7 @@ Score: 381
 .segment Code
   // main
 main: {
-    .label __1_x = 2
+    .label main__1_x = 2
     // get(0)
     // [1] call get
     // [17] phi from main to get [phi:main->get]
@@ -514,14 +514,14 @@ main: {
     // [9] get::return_x#1 = get::return_x#2
     // main::@3
     // [10] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // SCREEN[i] = get(i)
     // [11] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [12] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #get.p_y

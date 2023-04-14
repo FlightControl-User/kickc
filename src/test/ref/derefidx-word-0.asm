@@ -11,7 +11,7 @@
 main: {
     .label screen = $400
     .label i = 2
-    .label __1 = 4
+    .label main__1 = 4
     lda #<0
     sta.z i
     sta.z i+1
@@ -32,13 +32,13 @@ main: {
     lda.z i
     clc
     adc #<screen
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     adc #>screen
-    sta.z __1+1
+    sta.z main__1+1
     lda #'a'
     ldy #0
-    sta (__1),y
+    sta (main__1),y
     // i+=40
     lda #$28
     clc

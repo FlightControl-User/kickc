@@ -10,9 +10,9 @@
 :BasicUpstart(main)
 .segment Code
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     .label i = 4
-    .label __2 = 2
+    .label main__2 = 2
     lda #<0
     sta.z i
     sta.z i+1
@@ -30,23 +30,23 @@ main: {
     // entities[i] = 7
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
-    lda.z __2
+    sta.z main__1+1
+    lda.z main__2
     clc
     adc #<entities
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc #>entities
-    sta.z __2+1
+    sta.z main__2+1
     lda #7
     ldy #0
-    sta (__2),y
+    sta (main__2),y
     tya
     iny
-    sta (__2),y
+    sta (main__2),y
     // for(unsigned short i=0;i<NUM_ENTITIES;i++)
     inc.z i
     bne !+

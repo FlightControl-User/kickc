@@ -395,7 +395,7 @@ main: {
     .label x = 7
     .label idx = 2
     .label y = 4
-    .label __15 = 5
+    .label main__15 = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::y#2 = main::y0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -425,14 +425,14 @@ main: {
     lda.z idx
     clc
     adc #<screen
-    sta.z __15
+    sta.z main__15
     lda.z idx+1
     adc #>screen
-    sta.z __15+1
+    sta.z main__15+1
     // [3] *main::$15 = main::STAR -- _deref_pbuz1=vbuc1 
     lda #STAR
     ldy #0
-    sta (__15),y
+    sta (main__15),y
     // [4] main::x#1 = main::x#2 + 1 -- vbuz1=vbuz1_plus_1 
     inc.z x
     // [5] main::idx#1 = main::idx#3 + 1 -- vwuz1=vwuz1_plus_1 
@@ -568,7 +568,7 @@ main: {
     .label x = 7
     .label idx = 2
     .label y = 4
-    .label __15 = 5
+    .label main__15 = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::y#2 = main::y0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #y0
@@ -594,14 +594,14 @@ main: {
     lda.z idx
     clc
     adc #<screen
-    sta.z __15
+    sta.z main__15
     lda.z idx+1
     adc #>screen
-    sta.z __15+1
+    sta.z main__15+1
     // [3] *main::$15 = main::STAR -- _deref_pbuz1=vbuc1 
     lda #STAR
     ldy #0
-    sta (__15),y
+    sta (main__15),y
     // x = x + 1
     // [4] main::x#1 = main::x#2 + 1 -- vbuz1=vbuz1_plus_1 
     inc.z x

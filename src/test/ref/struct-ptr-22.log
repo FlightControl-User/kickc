@@ -1014,7 +1014,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __13 = 6
+    .label main__13 = 6
     // [0] *((char **)files) = (char *) 16384 -- _deref_qbuc1=pbuc2 
     lda #<$4000
     sta files
@@ -1030,14 +1030,14 @@ main: {
     sta ($fe),y
     // [2] main::$13 = *((char **)files) -- pbuz1=_deref_qbuc1 
     lda files
-    sta.z __13
+    sta.z main__13
     lda files+1
-    sta.z __13+1
+    sta.z main__13+1
     // [3] main::$13[4] = $cc -- pbuz1_derefidx_vbuc1=vbuc2 
     // writes address 0x0000 (wrong!)
     lda #$cc
     ldy #4
-    sta (__13),y
+    sta (main__13),y
     // [4] call print_cls
   // writes address 0x4004 (right!)
     // [18] phi from main to print_cls [phi:main->print_cls] -- call_phi_near 
@@ -1487,7 +1487,7 @@ Score: 1496
 .segment Code
   // main
 main: {
-    .label __13 = 6
+    .label main__13 = 6
     // file->bufEdit = (char*)0x4000
     // [0] *((char **)files) = (char *) 16384 -- _deref_qbuc1=pbuc2 
     lda #<$4000
@@ -1506,14 +1506,14 @@ main: {
     // ((char *)file->bufEdit)[4] = 0xCC
     // [2] main::$13 = *((char **)files) -- pbuz1=_deref_qbuc1 
     lda files
-    sta.z __13
+    sta.z main__13
     lda files+1
-    sta.z __13+1
+    sta.z main__13+1
     // [3] main::$13[4] = $cc -- pbuz1_derefidx_vbuc1=vbuc2 
     // writes address 0x0000 (wrong!)
     lda #$cc
     ldy #4
-    sta (__13),y
+    sta (main__13),y
     // print_cls()
     // [4] call print_cls
   // writes address 0x4004 (right!)

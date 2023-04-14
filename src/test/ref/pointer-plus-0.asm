@@ -10,8 +10,8 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __0 = 2
-    .label __2 = 2
+    .label main__0 = 2
+    .label main__2 = 2
     // first(msg1)
     lda #<msg1
     sta.z first.return
@@ -21,7 +21,7 @@ main: {
     // first(msg1)
     // SCREEN[0] = *(first(msg1)+0)
     ldy #0
-    lda (__0),y
+    lda (main__0),y
     sta SCREEN
     // first(msg2)
     lda #<msg2
@@ -32,7 +32,7 @@ main: {
     // first(msg2)
     // SCREEN[1] = *(first(msg2)+0)
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     sta SCREEN+1
     // }
     rts

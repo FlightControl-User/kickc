@@ -10,7 +10,7 @@
   .const SIZEOF_INT = 2
 .segment Code
 main: {
-    .label __0 = 4
+    .label main__0 = 4
     .label vram_ptr = 2
     .label pos_ptr = 6
     ldx #0
@@ -34,13 +34,13 @@ main: {
     ldy #0
     lda (pos_ptr),y
     and #<$aa55
-    sta.z __0
+    sta.z main__0
     iny
     lda (pos_ptr),y
     and #>$aa55
-    sta.z __0+1
+    sta.z main__0+1
     // BYTE0(*pos_ptr&(int)0xAA55)
-    lda.z __0
+    lda.z main__0
     // *vram_ptr++=BYTE0(*pos_ptr&(int)0xAA55)
     ldy #0
     sta (vram_ptr),y

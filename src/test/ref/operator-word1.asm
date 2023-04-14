@@ -13,8 +13,8 @@ main: {
     .label SCREEN = $400
     .label du = 6
     .label ds = $a
-    .label __4 = 2
-    .label __5 = 4
+    .label main__4 = 2
+    .label main__5 = 4
     // volatile unsigned long du = 2000000
     lda #<$1e8480
     sta.z du
@@ -54,23 +54,23 @@ main: {
     sta SCREEN+5*SIZEOF_UNSIGNED_INT+1
     // WORD1(du)
     lda.z du+2
-    sta.z __4
+    sta.z main__4
     lda.z du+3
-    sta.z __4+1
+    sta.z main__4+1
     // SCREEN[i++] = WORD1(du)
-    lda.z __4
+    lda.z main__4
     sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
     // WORD1(ds)
     lda.z ds+2
-    sta.z __5
+    sta.z main__5
     lda.z ds+3
-    sta.z __5+1
+    sta.z main__5+1
     // SCREEN[i++] = WORD1(ds)
-    lda.z __5
+    lda.z main__5
     sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
+    lda.z main__5+1
     sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
     // SCREEN[i++] = WORD1(ptr)
     lda #<0

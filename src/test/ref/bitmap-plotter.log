@@ -1091,7 +1091,7 @@ init_screen: {
 }
   // init_plot_tables
 init_plot_tables: {
-    .label __9 = 7
+    .label init_plot_tables__9 = 7
     .label yoffs = 2
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
   __b1_from_init_plot_tables:
@@ -1165,11 +1165,11 @@ init_plot_tables: {
   __b3:
     // [34] init_plot_tables::$9 = init_plot_tables::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __9
+    sax.z init_plot_tables__9
     // [35] init_plot_tables::$6 = byte0  init_plot_tables::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // [36] init_plot_tables::$7 = init_plot_tables::$9 | init_plot_tables::$6 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __9
+    ora.z init_plot_tables__9
     // [37] plot_ylo[init_plot_tables::y#2] = init_plot_tables::$7 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_ylo,x
     // [38] init_plot_tables::$8 = byte1  init_plot_tables::yoffs#2 -- vbuaa=_byte1_pbuz1 
@@ -1178,7 +1178,7 @@ init_plot_tables: {
     sta plot_yhi,x
     // [40] if(init_plot_tables::$9!=7) goto init_plot_tables::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __9
+    cmp.z init_plot_tables__9
     bne __b4_from___b3
     jmp __b5
     // init_plot_tables::@5
@@ -1615,7 +1615,7 @@ init_screen: {
 }
   // init_plot_tables
 init_plot_tables: {
-    .label __9 = 7
+    .label init_plot_tables__9 = 7
     .label yoffs = 2
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
     // [22] phi init_plot_tables::bits#3 = $80 [phi:init_plot_tables->init_plot_tables::@1#0] -- vbuyy=vbuc1 
@@ -1681,13 +1681,13 @@ init_plot_tables: {
     // y&$7
     // [34] init_plot_tables::$9 = init_plot_tables::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __9
+    sax.z init_plot_tables__9
     // BYTE0(yoffs)
     // [35] init_plot_tables::$6 = byte0  init_plot_tables::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // y&$7 | BYTE0(yoffs)
     // [36] init_plot_tables::$7 = init_plot_tables::$9 | init_plot_tables::$6 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __9
+    ora.z init_plot_tables__9
     // plot_ylo[y] = y&$7 | BYTE0(yoffs)
     // [37] plot_ylo[init_plot_tables::y#2] = init_plot_tables::$7 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta plot_ylo,x
@@ -1700,7 +1700,7 @@ init_plot_tables: {
     // if((y&$7)==7)
     // [40] if(init_plot_tables::$9!=7) goto init_plot_tables::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __9
+    cmp.z init_plot_tables__9
     bne __b4
     // init_plot_tables::@5
     // yoffs = yoffs + 40*8

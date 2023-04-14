@@ -12,8 +12,8 @@
 .segment Code
 main: {
     .label screen = $400
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // mul16u(w, w)
     lda #<$a
     sta.z mul16u.a
@@ -26,13 +26,13 @@ main: {
     jsr mul16u
     // mul16u(w, w)
     // screen[0] = mul16u(w, w)
-    lda.z __0
+    lda.z main__0
     sta screen
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1
-    lda.z __0+2
+    lda.z main__0+2
     sta screen+2
-    lda.z __0+3
+    lda.z main__0+3
     sta screen+3
     // mul16u(w, w)
     lda #<$3e8
@@ -46,13 +46,13 @@ main: {
     jsr mul16u
     // mul16u(w, w)
     // screen[1] = mul16u(w, w)
-    lda.z __1
+    lda.z main__1
     sta screen+1*SIZEOF_UNSIGNED_LONG
-    lda.z __1+1
+    lda.z main__1+1
     sta screen+1*SIZEOF_UNSIGNED_LONG+1
-    lda.z __1+2
+    lda.z main__1+2
     sta screen+1*SIZEOF_UNSIGNED_LONG+2
-    lda.z __1+3
+    lda.z main__1+3
     sta screen+1*SIZEOF_UNSIGNED_LONG+3
     // }
     rts

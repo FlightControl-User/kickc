@@ -177,8 +177,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label i = 2
-    .label __2 = 6
-    .label __3 = 4
+    .label main__2 = 6
+    .label main__3 = 4
     // [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) -- _deref_pssc1=_memset_vwuc2 
     lda #<b
     sta.z $fe
@@ -229,23 +229,23 @@ main: {
     lda.z i
     clc
     adc #<b
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     adc #>b
-    sta.z __2+1
+    sta.z main__2+1
     // [5] main::$3 = SCREEN + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __3
+    sta.z main__3
     lda.z i+1
     adc #>SCREEN
-    sta.z __3+1
+    sta.z main__3+1
     // [6] *main::$3 = *main::$2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     ldy #0
-    sta (__3),y
+    sta (main__3),y
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -309,8 +309,8 @@ Score: 955
   // main
 main: {
     .label i = 2
-    .label __2 = 6
-    .label __3 = 4
+    .label main__2 = 6
+    .label main__3 = 4
     // bug b
     // [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) -- _deref_pssc1=_memset_vwuc2 
     lda #<b
@@ -360,22 +360,22 @@ main: {
     lda.z i
     clc
     adc #<b
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     adc #>b
-    sta.z __2+1
+    sta.z main__2+1
     // [5] main::$3 = SCREEN + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __3
+    sta.z main__3
     lda.z i+1
     adc #>SCREEN
-    sta.z __3+1
+    sta.z main__3+1
     // [6] *main::$3 = *main::$2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__2),y
-    sta (__3),y
+    lda (main__2),y
+    sta (main__3),y
     // for(unsigned int i=0;i<sizeof b;i++)
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i

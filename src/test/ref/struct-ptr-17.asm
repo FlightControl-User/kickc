@@ -11,7 +11,7 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __1_x = 2
+    .label main__1_x = 2
     // get(0)
     lda #0
     jsr get
@@ -26,12 +26,12 @@ main: {
     tya
     jsr get
     // get(i)
-    sta.z __1_x
+    sta.z main__1_x
     // SCREEN[i] = get(i)
     tya
     asl
     tax
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     lda #get.p_y
     sta SCREEN+OFFSET_STRUCT_POINT_Y,x

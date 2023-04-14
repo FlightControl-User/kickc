@@ -236,8 +236,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 2
-    .label __2 = 2
+    .label main__0 = 2
+    .label main__2 = 2
     // [1] call first
     // [10] phi from main to first [phi:main->first]
   first_from_main:
@@ -254,7 +254,7 @@ main: {
     // [3] main::$0 = first::return#0
     // [4] *main::SCREEN = *main::$0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__0),y
+    lda (main__0),y
     sta SCREEN
     // [5] call first
     // [10] phi from main::@1 to first [phi:main::@1->first]
@@ -272,7 +272,7 @@ main: {
     // [7] main::$2 = first::return#1
     // [8] *(main::SCREEN+1) = *main::$2 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     sta SCREEN+1
     jmp __breturn
     // main::@return
@@ -347,8 +347,8 @@ Score: 66
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 2
-    .label __2 = 2
+    .label main__0 = 2
+    .label main__2 = 2
     // first(msg1)
     // [1] call first
     // [10] phi from main to first [phi:main->first]
@@ -365,7 +365,7 @@ main: {
     // SCREEN[0] = *(first(msg1)+0)
     // [4] *main::SCREEN = *main::$0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__0),y
+    lda (main__0),y
     sta SCREEN
     // first(msg2)
     // [5] call first
@@ -383,7 +383,7 @@ main: {
     // SCREEN[1] = *(first(msg2)+0)
     // [8] *(main::SCREEN+1) = *main::$2 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     sta SCREEN+1
     // main::@return
     // }

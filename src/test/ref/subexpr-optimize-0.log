@@ -199,7 +199,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 4
+    .label main__1 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -221,9 +221,9 @@ main: {
     // [2] main::$1 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __1
+    sta.z main__1
     // [3] *main::screen#3 = main::$1 -- _deref_pbuz1=vbuz2 
-    lda.z __1
+    lda.z main__1
     ldy #0
     sta (screen),y
     // [4] main::screen#1 = ++ main::screen#3 -- pbuz1=_inc_pbuz1 
@@ -232,7 +232,7 @@ main: {
     inc.z screen+1
   !:
     // [5] *main::screen#1 = main::$1 -- _deref_pbuz1=vbuz2 
-    lda.z __1
+    lda.z main__1
     ldy #0
     sta (screen),y
     // [6] main::screen#2 = ++ main::screen#1 -- pbuz1=_inc_pbuz1 
@@ -257,7 +257,7 @@ ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction lda.z __1
+Removing instruction lda.z main__1
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b1_from___b1 with __b1
 Removing instruction __b1_from___b1:
@@ -303,7 +303,7 @@ Score: 701
 .segment Code
   // main
 main: {
-    .label __1 = 4
+    .label main__1 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#3 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -322,7 +322,7 @@ main: {
     // [2] main::$1 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __1
+    sta.z main__1
     // *screen++ = i*2
     // [3] *main::screen#3 = main::$1 -- _deref_pbuz1=vbuz2 
     ldy #0
@@ -335,7 +335,7 @@ main: {
   !:
     // *screen++ = i*2
     // [5] *main::screen#1 = main::$1 -- _deref_pbuz1=vbuz2 
-    lda.z __1
+    lda.z main__1
     ldy #0
     sta (screen),y
     // *screen++ = i*2;

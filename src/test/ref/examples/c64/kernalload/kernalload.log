@@ -898,7 +898,7 @@ error: {
 setnam: {
     .label filename = 8
     .label filename_len = 6
-    .label __0 = 4
+    .label setnam__0 = 4
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
     lda.z filename
     sta.z strlen.str
@@ -914,7 +914,7 @@ setnam: {
   __b1:
     // [30] setnam::$0 = strlen::return#2
     // [31] setnam::filename_len = (char)setnam::$0 -- vbuz1=_byte_vwuz2 
-    lda.z __0
+    lda.z setnam__0
     sta.z filename_len
     // asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }
     lda filename_len
@@ -1315,7 +1315,7 @@ error: {
 setnam: {
     .label filename = 8
     .label filename_len = 6
-    .label __0 = 4
+    .label setnam__0 = 4
     // strlen(filename)
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
     lda.z filename
@@ -1331,7 +1331,7 @@ setnam: {
     // [30] setnam::$0 = strlen::return#2
     // char filename_len = (char)strlen(filename)
     // [31] setnam::filename_len = (char)setnam::$0 -- vbuz1=_byte_vwuz2 
-    lda.z __0
+    lda.z setnam__0
     sta.z filename_len
     // asm
     // asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }

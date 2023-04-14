@@ -29,8 +29,8 @@ main: {
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
     .label screen = 6
-    .label __5 = 2
-    .label __7 = 4
+    .label fill__5 = 2
+    .label fill__7 = 4
     ldy #0
   __b2:
     // (screen+j*40)[i] = ch
@@ -40,24 +40,24 @@ fill: {
     lda #1*$28
     clc
     adc.z screen
-    sta.z __5
+    sta.z fill__5
     lda #0
     adc.z screen+1
-    sta.z __5+1
+    sta.z fill__5+1
     // (screen+j*40)[i] = ch
     txa
-    sta (__5),y
+    sta (fill__5),y
     // screen+j*40
     lda #2*$28
     clc
     adc.z screen
-    sta.z __7
+    sta.z fill__7
     lda #0
     adc.z screen+1
-    sta.z __7+1
+    sta.z fill__7+1
     // (screen+j*40)[i] = ch
     txa
-    sta (__7),y
+    sta (fill__7),y
     // for(byte i: 0..39)
     iny
     cpy #$28

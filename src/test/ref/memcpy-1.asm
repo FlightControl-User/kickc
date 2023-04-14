@@ -92,15 +92,15 @@ main: {
     sta.z memcpy.destination
     lda #>SCREEN+$32
     sta.z memcpy.destination+1
-    lda #<__5
+    lda #<main__5
     sta.z memcpy.source
-    lda #>__5
+    lda #>main__5
     sta.z memcpy.source+1
     jsr memcpy
     // }
     rts
   .segment Data
-    __5: .text "rules"
+    main__5: .text "rules"
     .byte 0
     reigns_1: .text "reigns"
     .byte 0

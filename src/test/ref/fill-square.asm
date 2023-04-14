@@ -10,41 +10,41 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __0 = 2
-    .label __5 = 2
+    .label main__0 = 2
+    .label main__5 = 2
     .label line = 2
     .label y = 4
-    .label __6 = 5
-    .label __7 = 2
+    .label main__6 = 5
+    .label main__7 = 2
     lda #5
     sta.z y
   __b1:
     // (word)y*40
     lda.z y
-    sta.z __5
+    sta.z main__5
     lda #0
-    sta.z __5+1
-    lda.z __5
+    sta.z main__5+1
+    lda.z main__5
     asl
-    sta.z __6
-    lda.z __5+1
+    sta.z main__6
+    lda.z main__5+1
     rol
-    sta.z __6+1
-    asl.z __6
-    rol.z __6+1
+    sta.z main__6+1
+    asl.z main__6
+    rol.z main__6+1
     clc
-    lda.z __7
-    adc.z __6
-    sta.z __7
-    lda.z __7+1
-    adc.z __6+1
-    sta.z __7+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
+    lda.z main__7
+    adc.z main__6
+    sta.z main__7
+    lda.z main__7+1
+    adc.z main__6+1
+    sta.z main__7+1
+    asl.z main__0
+    rol.z main__0+1
+    asl.z main__0
+    rol.z main__0+1
+    asl.z main__0
+    rol.z main__0+1
     // byte* line = SCREEN+(word)y*40
     lda.z line
     clc

@@ -9,7 +9,7 @@
 :BasicUpstart(main)
 .segment Code
 main: {
-    .label __1 = 4
+    .label main__1 = 4
     .label u = 2
     // u = *(word *)0xA0 - u
     sec
@@ -28,14 +28,14 @@ main: {
     clc
     lda.z $d1
     adc #<$d400
-    sta.z __1
+    sta.z main__1
     lda.z $d1+1
     adc #>$d400
-    sta.z __1+1
+    sta.z main__1+1
     // *(byte **)0xF3 = *(byte **)0xD1 + 0xD400
-    lda.z __1
+    lda.z main__1
     sta.z $f3
-    lda.z __1+1
+    lda.z main__1+1
     sta.z $f3+1
     // }
     rts

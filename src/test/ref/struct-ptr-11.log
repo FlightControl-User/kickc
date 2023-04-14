@@ -263,7 +263,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 3
+    .label main__0 = 3
     .label i1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -281,7 +281,7 @@ main: {
     eor #$ff
     clc
     adc #1
-    sta.z __0
+    sta.z main__0
     // [3] main::$5 = main::i#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
@@ -294,7 +294,7 @@ main: {
     txa
     sta points,y
     // [6] ((signed char *)points+OFFSET_STRUCT_POINT_Y)[main::$3] = main::$0 -- pbsc1_derefidx_vbuyy=vbsz1 
-    lda.z __0
+    lda.z main__0
     sta points+OFFSET_STRUCT_POINT_Y,y
     // [7] ((signed char *)points+OFFSET_STRUCT_POINT_Z)[main::$3] = (signed char)main::i#2 -- pbsc1_derefidx_vbuyy=vbsxx 
     txa
@@ -415,7 +415,7 @@ Score: 1036
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 3
+    .label main__0 = 3
     .label i1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -430,7 +430,7 @@ main: {
     eor #$ff
     clc
     adc #1
-    sta.z __0
+    sta.z main__0
     // points[i] = { (signed byte)i, -(signed byte)i, (signed byte)i }
     // [3] main::$5 = main::i#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
@@ -444,7 +444,7 @@ main: {
     txa
     sta points,y
     // [6] ((signed char *)points+OFFSET_STRUCT_POINT_Y)[main::$3] = main::$0 -- pbsc1_derefidx_vbuyy=vbsz1 
-    lda.z __0
+    lda.z main__0
     sta points+OFFSET_STRUCT_POINT_Y,y
     // [7] ((signed char *)points+OFFSET_STRUCT_POINT_Z)[main::$3] = (signed char)main::i#2 -- pbsc1_derefidx_vbuyy=vbsxx 
     txa

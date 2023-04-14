@@ -2361,7 +2361,7 @@ main: {
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $18
+    .label bitmap_init__7 = $18
     .label yoffs = $14
     // [15] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   __b1_from_bitmap_init:
@@ -2424,11 +2424,11 @@ bitmap_init: {
   __b3:
     // [24] bitmap_init::$7 = bitmap_init::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // [25] bitmap_init::$4 = byte0  bitmap_init::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // [26] bitmap_init::$5 = bitmap_init::$7 | bitmap_init::$4 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __7
+    ora.z bitmap_init__7
     // [27] bitmap_plot_ylo[bitmap_init::y#2] = bitmap_init::$5 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_ylo,x
     // [28] bitmap_init::$6 = byte1  bitmap_init::yoffs#2 -- vbuaa=_byte1_pbuz1 
@@ -2437,7 +2437,7 @@ bitmap_init: {
     sta bitmap_plot_yhi,x
     // [30] if(bitmap_init::$7!=7) goto bitmap_init::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4_from___b3
     jmp __b5
     // bitmap_init::@5
@@ -3007,7 +3007,7 @@ sgn_u16: {
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // [113] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
@@ -3018,17 +3018,17 @@ bitmap_plot: {
     // [114] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 -- vwuz1=vwuz2_band_vwuc1 
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
+    sta.z bitmap_plot__1+1
     // [115] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 -- pbuz1=pbuz1_plus_vwuz2 
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // [116] bitmap_plot::$2 = byte0  bitmap_plot::x#4 -- vbuxx=_byte0_vwuz1 
     ldx.z x
@@ -3495,7 +3495,7 @@ main: {
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $18
+    .label bitmap_init__7 = $18
     .label yoffs = $14
     // [15] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
     // [15] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
@@ -3548,13 +3548,13 @@ bitmap_init: {
     // y&$7
     // [24] bitmap_init::$7 = bitmap_init::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // BYTE0(yoffs)
     // [25] bitmap_init::$4 = byte0  bitmap_init::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // y&$7 | BYTE0(yoffs)
     // [26] bitmap_init::$5 = bitmap_init::$7 | bitmap_init::$4 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __7
+    ora.z bitmap_init__7
     // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
     // [27] bitmap_plot_ylo[bitmap_init::y#2] = bitmap_init::$5 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_ylo,x
@@ -3567,7 +3567,7 @@ bitmap_init: {
     // if((y&$7)==7)
     // [30] if(bitmap_init::$7!=7) goto bitmap_init::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4
     // bitmap_init::@5
     // yoffs = yoffs + 40*8
@@ -4106,7 +4106,7 @@ sgn_u16: {
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
@@ -4119,18 +4119,18 @@ bitmap_plot: {
     // [114] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 -- vwuz1=vwuz2_band_vwuc1 
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
+    sta.z bitmap_plot__1+1
     // plotter += ( x & $fff8 )
     // [115] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 -- pbuz1=pbuz1_plus_vwuz2 
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // BYTE0(x)
     // [116] bitmap_plot::$2 = byte0  bitmap_plot::x#4 -- vbuxx=_byte0_vwuz1 

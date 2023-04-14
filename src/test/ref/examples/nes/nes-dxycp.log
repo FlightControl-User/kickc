@@ -2206,11 +2206,11 @@ __start: {
   // vblank
 // NMI Called when the PPU refreshes the screen (also known as the V-Blank period)
 vblank: {
-    .label __17 = $a
-    .label __19 = $a
-    .label __23 = 9
-    .label __25 = 9
-    .label __28 = $d
+    .label vblank__17 = $a
+    .label vblank__19 = $a
+    .label vblank__23 = 9
+    .label vblank__25 = 9
+    .label vblank__28 = $d
     .label y_idx = $c
     .label x_idx = $a
     .label x_idx_2 = 9
@@ -2346,11 +2346,11 @@ vblank: {
     lda.z s
     asl
     asl
-    sta.z __28
+    sta.z vblank__28
     // [32] ((char *)SPRITE_BUFFER)[vblank::$28] = SINTABLE_240[vblank::y_idx#2] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
     ldy.z y_idx
     lda SINTABLE_240,y
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER,y
     // [33] vblank::y_idx#1 = vblank::y_idx#2 - 4 -- vbuz1=vbuz1_minus_vbuc1 
     lax.z y_idx
@@ -2363,7 +2363,7 @@ vblank: {
     clc
     adc SINTABLE_64,y
     // [35] ((char *)SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X)[vblank::$28] = vblank::$14 -- pbuc1_derefidx_vbuz1=vbuaa 
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X,y
     // [36] if(vblank::x_idx#2<3) goto vblank::@8 -- vbuz1_lt_vbuc1_then_la1 
     lda.z x_idx
@@ -2373,9 +2373,9 @@ vblank: {
     // vblank::@9
   __b9:
     // [37] vblank::$17 = vblank::x_idx#2 - 3 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __17
+    lax.z vblank__17
     axs #3
-    stx.z __17
+    stx.z vblank__17
     // [38] phi from vblank::@8 vblank::@9 to vblank::@10 [phi:vblank::@8/vblank::@9->vblank::@10]
   __b10_from___b8:
   __b10_from___b9:
@@ -2391,9 +2391,9 @@ vblank: {
     // vblank::@12
   __b12:
     // [40] vblank::$23 = vblank::x_idx_2#2 + 3 -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __23
+    lax.z vblank__23
     axs #-[3]
-    stx.z __23
+    stx.z vblank__23
     // [41] phi from vblank::@11 vblank::@12 to vblank::@13 [phi:vblank::@11/vblank::@12->vblank::@13]
   __b13_from___b11:
   __b13_from___b12:
@@ -2413,16 +2413,16 @@ vblank: {
     // vblank::@11
   __b11:
     // [43] vblank::$25 = vblank::x_idx_2#2 - $56 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __25
+    lax.z vblank__25
     axs #$56
-    stx.z __25
+    stx.z vblank__25
     jmp __b13_from___b11
     // vblank::@8
   __b8:
     // [44] vblank::$19 = vblank::x_idx#2 + $ec -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __19
+    lax.z vblank__19
     axs #-[$ec]
-    stx.z __19
+    stx.z vblank__19
     jmp __b10_from___b8
 }
   // main
@@ -2650,7 +2650,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = 8
+    .label readJoy1__1 = 8
     // [87] *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) = 1 -- _deref_pbuc1=vbuc2 
     // Latch the controller buttons
     lda #1
@@ -2679,12 +2679,12 @@ readJoy1: {
   __b2:
     // [92] readJoy1::$1 = readJoy1::joy#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __1
+    sta.z readJoy1__1
     // [93] readJoy1::$2 = *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) & 1 -- vbuaa=_deref_pbuc1_band_vbuc2 
     lda #1
     and APU+OFFSET_STRUCT_RICOH_2A03_JOY1
     // [94] readJoy1::joy#1 = readJoy1::$1 | readJoy1::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z readJoy1__1
     // [95] readJoy1::i#1 = ++ readJoy1::i#2 -- vbuxx=_inc_vbuxx 
     inx
     // [89] phi from readJoy1::@2 to readJoy1::@1 [phi:readJoy1::@2->readJoy1::@1]
@@ -3285,11 +3285,11 @@ __start: {
   // vblank
 // NMI Called when the PPU refreshes the screen (also known as the V-Blank period)
 vblank: {
-    .label __17 = $a
-    .label __19 = $a
-    .label __23 = 9
-    .label __25 = 9
-    .label __28 = $d
+    .label vblank__17 = $a
+    .label vblank__19 = $a
+    .label vblank__23 = 9
+    .label vblank__25 = 9
+    .label vblank__28 = $d
     .label y_idx = $c
     .label x_idx = $a
     .label x_idx_2 = 9
@@ -3420,11 +3420,11 @@ vblank: {
     lda.z s
     asl
     asl
-    sta.z __28
+    sta.z vblank__28
     // [32] ((char *)SPRITE_BUFFER)[vblank::$28] = SINTABLE_240[vblank::y_idx#2] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
     ldy.z y_idx
     lda SINTABLE_240,y
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER,y
     // y_idx -= 4
     // [33] vblank::y_idx#1 = vblank::y_idx#2 - 4 -- vbuz1=vbuz1_minus_vbuc1 
@@ -3440,7 +3440,7 @@ vblank: {
     adc SINTABLE_64,y
     // SPRITE_BUFFER[s].x = SINTABLE_184[x_idx] + SINTABLE_64[x_idx_2]
     // [35] ((char *)SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X)[vblank::$28] = vblank::$14 -- pbuc1_derefidx_vbuz1=vbuaa 
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X,y
     // (x_idx<3) ? x_idx+236 : x_idx-3
     // [36] if(vblank::x_idx#2<3) goto vblank::@8 -- vbuz1_lt_vbuc1_then_la1 
@@ -3449,9 +3449,9 @@ vblank: {
     bcc __b8
     // vblank::@9
     // [37] vblank::$17 = vblank::x_idx#2 - 3 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __17
+    lax.z vblank__17
     axs #3
-    stx.z __17
+    stx.z vblank__17
     // [38] phi from vblank::@8 vblank::@9 to vblank::@10 [phi:vblank::@8/vblank::@9->vblank::@10]
     // [38] phi vblank::x_idx#1 = vblank::$19 [phi:vblank::@8/vblank::@9->vblank::@10#0] -- register_copy 
     // vblank::@10
@@ -3463,9 +3463,9 @@ vblank: {
     bcs __b11
     // vblank::@12
     // [40] vblank::$23 = vblank::x_idx_2#2 + 3 -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __23
+    lax.z vblank__23
     axs #-[3]
-    stx.z __23
+    stx.z vblank__23
     // [41] phi from vblank::@11 vblank::@12 to vblank::@13 [phi:vblank::@11/vblank::@12->vblank::@13]
     // [41] phi vblank::x_idx_2#1 = vblank::$25 [phi:vblank::@11/vblank::@12->vblank::@13#0] -- register_copy 
     // vblank::@13
@@ -3483,17 +3483,17 @@ vblank: {
   __b11:
     // (x_idx_2>=86) ? x_idx_2-86 : x_idx_2+3
     // [43] vblank::$25 = vblank::x_idx_2#2 - $56 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __25
+    lax.z vblank__25
     axs #$56
-    stx.z __25
+    stx.z vblank__25
     jmp __b13
     // vblank::@8
   __b8:
     // (x_idx<3) ? x_idx+236 : x_idx-3
     // [44] vblank::$19 = vblank::x_idx#2 + $ec -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __19
+    lax.z vblank__19
     axs #-[$ec]
-    stx.z __19
+    stx.z vblank__19
     jmp __b10
 }
   // main
@@ -3698,7 +3698,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = 8
+    .label readJoy1__1 = 8
     // APU->JOY1 = 1
     // [87] *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) = 1 -- _deref_pbuc1=vbuc2 
     // Latch the controller buttons
@@ -3727,14 +3727,14 @@ readJoy1: {
     // joy<<1
     // [92] readJoy1::$1 = readJoy1::joy#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __1
+    sta.z readJoy1__1
     // APU->JOY1&1
     // [93] readJoy1::$2 = *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) & 1 -- vbuaa=_deref_pbuc1_band_vbuc2 
     lda #1
     and APU+OFFSET_STRUCT_RICOH_2A03_JOY1
     // joy = joy<<1 | APU->JOY1&1
     // [94] readJoy1::joy#1 = readJoy1::$1 | readJoy1::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z readJoy1__1
     // for(char i=0;i<8;i++)
     // [95] readJoy1::i#1 = ++ readJoy1::i#2 -- vbuxx=_inc_vbuxx 
     inx

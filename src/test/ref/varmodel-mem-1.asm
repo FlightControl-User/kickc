@@ -18,13 +18,13 @@ main: {
     txa
     jsr sum
     // sum(i,i)
-    sta __1
+    sta main__1
     txa
     jsr sum
     // sum(i,i)
     // sum(i,i)+sum(i,i)
     clc
-    adc __1
+    adc main__1
     // *(SCREEN+i) = sum(i,i)+sum(i,i)
     // Generates an intermediate
     sta SCREEN,x
@@ -35,7 +35,7 @@ main: {
     // }
     rts
   .segment Data
-    __1: .byte 0
+    main__1: .byte 0
 }
 .segment Code
 // __register(A) char sum(__register(A) char a, __register(X) char b)

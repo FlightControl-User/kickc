@@ -313,7 +313,7 @@ main: {
     // main::@2
   __b2:
     // [6] main::$1 = sum::return#0 -- vbum1=vbuaa 
-    sta __1
+    sta main__1
     // [7] sum::a#1 = main::i#2 -- vbuaa=vbuxx 
     txa
     // [8] sum::b#1 = main::i#2
@@ -330,7 +330,7 @@ main: {
     // [11] main::$2 = sum::return#1
     // [12] main::$3 = main::$1 + main::$2 -- vbuaa=vbum1_plus_vbuaa 
     clc
-    adc __1
+    adc main__1
     // [13] main::SCREEN[main::i#2] = main::$3 -- pbuc1_derefidx_vbuxx=vbuaa 
     // Generates an intermediate
     sta SCREEN,x
@@ -345,7 +345,7 @@ main: {
     // [16] return 
     rts
   .segment Data
-    __1: .byte 0
+    main__1: .byte 0
 }
 .segment Code
   // sum
@@ -459,7 +459,7 @@ main: {
     // [5] sum::return#0 = sum::return#2
     // main::@2
     // [6] main::$1 = sum::return#0 -- vbum1=vbuaa 
-    sta __1
+    sta main__1
     // [7] sum::a#1 = main::i#2 -- vbuaa=vbuxx 
     txa
     // [8] sum::b#1 = main::i#2
@@ -475,7 +475,7 @@ main: {
     // sum(i,i)+sum(i,i)
     // [12] main::$3 = main::$1 + main::$2 -- vbuaa=vbum1_plus_vbuaa 
     clc
-    adc __1
+    adc main__1
     // *(SCREEN+i) = sum(i,i)+sum(i,i)
     // [13] main::SCREEN[main::i#2] = main::$3 -- pbuc1_derefidx_vbuxx=vbuaa 
     // Generates an intermediate
@@ -491,7 +491,7 @@ main: {
     // [16] return 
     rts
   .segment Data
-    __1: .byte 0
+    main__1: .byte 0
 }
 .segment Code
   // sum

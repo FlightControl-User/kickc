@@ -139,16 +139,16 @@ fillscreen: {
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     lda #<CHARSET
     sta.z font
     lda #>CHARSET
@@ -213,34 +213,34 @@ makecharset: {
     bcc __b9
     // ((unsigned short)c) << 3
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    sta.z makecharset__17+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // (((unsigned short)c) << 3) + i
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // (charset + (1 * 8)) [(((unsigned short)c) << 3) + i] = b
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // for (unsigned char bc = 0, i = 0; i < 8; i++)
     inc.z i
     jmp __b6
@@ -264,10 +264,10 @@ makecharset: {
     adc.z ii
     // (ii + (i & 1)) & 0x7
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // b += bittab[(ii + (i & 1)) & 0x7]
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay

@@ -26,7 +26,7 @@ main: {
     .label j = 6
     .label s = 8
     .label i_1 = $a
-    .label __16 = 4
+    .label main__16 = 4
     // memset(sieve, 0, COUNT)
   // Fill sieve with zeros
     jsr memset
@@ -73,12 +73,12 @@ main: {
     lda.z i_1
     clc
     adc #<sieve
-    sta.z __16
+    sta.z main__16
     lda.z i_1+1
     adc #>sieve
-    sta.z __16+1
+    sta.z main__16+1
     ldy #0
-    lda (__16),y
+    lda (main__16),y
     cmp #0
     bne __b9
     // print_uint(i)

@@ -21,7 +21,7 @@
 main: {
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>CHARSET)/4&$f
     .label col00 = COLS+$c*$28+$13
-    .label __5 = 6
+    .label main__5 = 6
     .label xw = $11
     .label yw = $13
     .label angle_w = 6
@@ -57,13 +57,13 @@ main: {
     // angle_w+0x0080
     lda #$80
     clc
-    adc.z __5
-    sta.z __5
+    adc.z main__5
+    sta.z main__5
     bcc !+
-    inc.z __5+1
+    inc.z main__5+1
   !:
     // byte ang_w = BYTE1(angle_w+0x0080)
-    lda.z __5+1
+    lda.z main__5+1
     // *screen++ = ang_w
     ldy #0
     sta (screen),y
@@ -90,7 +90,7 @@ main: {
 // Make charset from proto chars
 // void init_font_hex(__zp($a) char *charset)
 init_font_hex: {
-    .label __0 = $d
+    .label init_font_hex__0 = $d
     .label idx = $c
     .label proto_lo = 6
     .label charset = $a
@@ -131,14 +131,14 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // proto_lo[i]<<1
     txa
     tay
     lda (proto_lo),y
     asl
     // proto_hi[i]<<4 | proto_lo[i]<<1
-    ora.z __0
+    ora.z init_font_hex__0
     // charset[idx++] = proto_hi[i]<<4 | proto_lo[i]<<1
     ldy.z idx
     sta (charset),y
@@ -198,8 +198,8 @@ init_font_hex: {
 // Returns the angle in hex-degrees (0=0, 0x8000=PI, 0x10000=2*PI)
 // __zp(6) unsigned int atan2_16(__zp($11) int x, __zp($13) int y)
 atan2_16: {
-    .label __2 = 8
-    .label __7 = $a
+    .label atan2_16__2 = 8
+    .label atan2_16__7 = $a
     .label yi = 8
     .label xi = $a
     .label angle = 6
@@ -216,10 +216,10 @@ atan2_16: {
     sec
     lda #0
     sbc.z y
-    sta.z __2
+    sta.z atan2_16__2
     lda #0
     sbc.z y+1
-    sta.z __2+1
+    sta.z atan2_16__2+1
   __b3:
     // (x>=0)?x:-x
     lda.z x+1
@@ -229,10 +229,10 @@ atan2_16: {
     sec
     lda #0
     sbc.z x
-    sta.z __7
+    sta.z atan2_16__7
     lda #0
     sbc.z x+1
-    sta.z __7+1
+    sta.z atan2_16__7+1
   __b6:
     lda #<0
     sta.z angle

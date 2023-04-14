@@ -224,7 +224,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __0 = 4
+    .label main__0 = 4
     .label vram_ptr = 2
     .label pos_ptr = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -261,13 +261,13 @@ main: {
     ldy #0
     lda (pos_ptr),y
     and #<$aa55
-    sta.z __0
+    sta.z main__0
     iny
     lda (pos_ptr),y
     and #>$aa55
-    sta.z __0+1
+    sta.z main__0+1
     // [4] main::$1 = byte0  main::$0 -- vbuaa=_byte0_vwsz1 
-    lda.z __0
+    lda.z main__0
     // [5] *main::vram_ptr#3 = main::$1 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (vram_ptr),y
@@ -366,7 +366,7 @@ Score: 1431
 .segment Code
   // main
 main: {
-    .label __0 = 4
+    .label main__0 = 4
     .label vram_ptr = 2
     .label pos_ptr = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -401,14 +401,14 @@ main: {
     ldy #0
     lda (pos_ptr),y
     and #<$aa55
-    sta.z __0
+    sta.z main__0
     iny
     lda (pos_ptr),y
     and #>$aa55
-    sta.z __0+1
+    sta.z main__0+1
     // BYTE0(*pos_ptr&(int)0xAA55)
     // [4] main::$1 = byte0  main::$0 -- vbuaa=_byte0_vwsz1 
-    lda.z __0
+    lda.z main__0
     // *vram_ptr++=BYTE0(*pos_ptr&(int)0xAA55)
     // [5] *main::vram_ptr#3 = main::$1 -- _deref_pbuz1=vbuaa 
     ldy #0

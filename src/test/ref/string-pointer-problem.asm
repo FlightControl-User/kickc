@@ -23,8 +23,8 @@ main: {
 // void set_process_name(char *name)
 set_process_name: {
     .label j = 2
-    .label __1 = 6
-    .label __2 = 4
+    .label set_process_name__1 = 6
+    .label set_process_name__2 = 4
     lda #<0
     sta.z j
     sta.z j+1
@@ -46,20 +46,20 @@ set_process_name: {
     lda #<main.name
     clc
     adc.z j
-    sta.z __1
+    sta.z set_process_name__1
     lda #>main.name
     adc.z j+1
-    sta.z __1+1
+    sta.z set_process_name__1+1
     lda #<process_name
     clc
     adc.z j
-    sta.z __2
+    sta.z set_process_name__2
     lda #>process_name
     adc.z j+1
-    sta.z __2+1
+    sta.z set_process_name__2+1
     ldy #0
-    lda (__1),y
-    sta (__2),y
+    lda (set_process_name__1),y
+    sta (set_process_name__2),y
     // for(signed int j = 0; j < 17; j++)
     inc.z j
     bne !+

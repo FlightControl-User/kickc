@@ -505,8 +505,8 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1_x = 2
-    .label __1_y = 3
+    .label main__1_x = 2
+    .label main__1_y = 3
     // [1] call get
     // [21] phi from main to get [phi:main->get]
   get_from_main:
@@ -548,18 +548,18 @@ main: {
     // main::@3
   __b3:
     // [13] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // [14] main::$1_y = get::return_y#1 -- vbuz1=vbuxx 
-    stx.z __1_y
+    stx.z main__1_y
     // [15] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [16] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [17] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = main::$1_y -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_y
+    lda.z main__1_y
     sta SCREEN+OFFSET_STRUCT_POINT_Y,x
     // [18] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
     iny
@@ -726,8 +726,8 @@ Score: 463
 .segment Code
   // main
 main: {
-    .label __1_x = 2
-    .label __1_y = 3
+    .label main__1_x = 2
+    .label main__1_y = 3
     // get(0)
     // [1] call get
     // [21] phi from main to get [phi:main->get]
@@ -764,19 +764,19 @@ main: {
     // [12] get::return_y#1 = get::return_y#7
     // main::@3
     // [13] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // [14] main::$1_y = get::return_y#1 -- vbuz1=vbuxx 
-    stx.z __1_y
+    stx.z main__1_y
     // SCREEN[i] = get(i)
     // [15] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [16] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [17] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = main::$1_y -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_y
+    lda.z main__1_y
     sta SCREEN+OFFSET_STRUCT_POINT_Y,x
     // for ( char i: 1..2)
     // [18] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 

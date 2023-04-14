@@ -248,7 +248,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __4 = 4
+    .label main__4 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -274,11 +274,11 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // [4] main::$2 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // [5] *main::screen#3 = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
@@ -290,7 +290,7 @@ main: {
     // [7] main::$5 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // [8] *main::screen#1 = main::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
@@ -365,7 +365,7 @@ Score: 891
 .segment Code
   // main
 main: {
-    .label __4 = 4
+    .label main__4 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#3 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -389,12 +389,12 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // i*2+i+3
     // [4] main::$2 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // *screen++ = i*2+i+3
     // [5] *main::screen#3 = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -409,7 +409,7 @@ main: {
     // [7] main::$5 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // *screen++ = i*2+i+3
     // [8] *main::screen#1 = main::$5 -- _deref_pbuz1=vbuaa 
     ldy #0

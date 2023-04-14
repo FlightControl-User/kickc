@@ -12,9 +12,9 @@
 .segment Code
 main: {
     .label i = 2
-    .label __4 = 8
-    .label __5 = 4
-    .label __6 = 6
+    .label main__4 = 8
+    .label main__5 = 4
+    .label main__6 = 6
     // fibs[0] = 0
     lda #0
     sta fibs
@@ -39,32 +39,32 @@ main: {
     lda.z i
     clc
     adc #<fibs
-    sta.z __4
+    sta.z main__4
     lda.z i+1
     adc #>fibs
-    sta.z __4+1
+    sta.z main__4+1
     lda.z i
     clc
     adc #<fibs+1
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     adc #>fibs+1
-    sta.z __5+1
+    sta.z main__5+1
     ldy #0
-    lda (__4),y
+    lda (main__4),y
     clc
-    adc (__5),y
+    adc (main__5),y
     tax
     // fibs[i+2] = fibs[i]+fibs[i+1]
     lda.z i
     clc
     adc #<fibs+2
-    sta.z __6
+    sta.z main__6
     lda.z i+1
     adc #>fibs+2
-    sta.z __6+1
+    sta.z main__6+1
     txa
-    sta (__6),y
+    sta (main__6),y
     // for(unsigned short i=0;i<NUM_FIBS-2;i++)
     inc.z i
     bne !+

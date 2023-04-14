@@ -11,51 +11,51 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __0 = 4
-    .label __1 = 4
-    .label __3 = 2
-    .label __6 = 4
-    .label __7 = 2
-    .label __8 = 2
+    .label main__0 = 4
+    .label main__1 = 4
+    .label main__3 = 2
+    .label main__6 = 4
+    .label main__7 = 2
+    .label main__8 = 2
     ldx #0
   __b1:
     // ((word)i)*0x100
     txa
-    sta.z __6
+    sta.z main__6
     lda #0
-    sta.z __6+1
-    lda.z __0
-    sta.z __0+1
+    sta.z main__6+1
+    lda.z main__0
+    sta.z main__0+1
     lda #0
-    sta.z __0
+    sta.z main__0
     // ((word)i)*0x100+i
     txa
     clc
-    adc.z __1
-    sta.z __1
+    adc.z main__1
+    sta.z main__1
     bcc !+
-    inc.z __1+1
+    inc.z main__1+1
   !:
     // words[(word)i] = ((word)i)*0x100+i
     txa
-    sta.z __7
+    sta.z main__7
     lda #0
-    sta.z __7+1
-    asl.z __3
-    rol.z __3+1
-    lda.z __8
+    sta.z main__7+1
+    asl.z main__3
+    rol.z main__3+1
+    lda.z main__8
     clc
     adc #<words
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>words
-    sta.z __8+1
+    sta.z main__8+1
     ldy #0
-    lda.z __1
-    sta (__8),y
+    lda.z main__1
+    sta (main__8),y
     iny
-    lda.z __1+1
-    sta (__8),y
+    lda.z main__1+1
+    sta (main__8),y
     // for(byte i: 0..0xff)
     inx
     cpx #0

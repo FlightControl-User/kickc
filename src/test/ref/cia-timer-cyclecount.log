@@ -687,7 +687,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 9
+    .label main__1 = 9
     .label cyclecount = 9
     // [1] phi from main main::@3 to main::@1 [phi:main/main::@3->main::@1]
   __b1_from_main:
@@ -1092,7 +1092,7 @@ Score: 881
 .segment Code
   // main
 main: {
-    .label __1 = 9
+    .label main__1 = 9
     .label cyclecount = 9
     // [1] phi from main main::@3 to main::@1 [phi:main/main::@3->main::@1]
     // main::@1

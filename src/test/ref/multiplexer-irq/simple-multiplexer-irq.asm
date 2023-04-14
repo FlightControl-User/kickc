@@ -113,7 +113,7 @@ __start: {
     rts
 }
 plex_irq: {
-    .label __4 = $10
+    .label plex_irq__4 = $10
     // asm
     sei
     // *BORDER_COLOR = WHITE
@@ -129,12 +129,12 @@ plex_irq: {
     lda RASTER
     clc
     adc #2
-    sta.z __4
+    sta.z plex_irq__4
     // while (plex_show_idx < PLEX_COUNT && rasterY < *RASTER+2)
     lda.z plex_show_idx
     cmp #PLEX_COUNT
     bcs __b4
-    cpx.z __4
+    cpx.z plex_irq__4
     bcc __b3
   __b4:
     // *IRQ_STATUS = IRQ_RASTER

@@ -1099,8 +1099,8 @@ init: {
 }
   // anim
 anim: {
-    .label __5 = $a
-    .label __7 = 8
+    .label anim__5 = $a
+    .label anim__7 = 8
     .label sprite_x = $a
     .label sprite_y = 8
     // [22] if(ypos#15>=0) goto anim::@1 -- vwsz1_ge_0_then_la1 
@@ -1210,16 +1210,16 @@ anim: {
     sta.z ypos+1
     // [33] anim::$5 = xpos#11 >> 7 -- vwsz1=vwsz2_ror_7 
     lda.z xpos+1
-    sta.z __5
+    sta.z anim__5
     and #$80
     beq !+
     lda #$ff
   !:
-    sta.z __5+1
+    sta.z anim__5+1
     lda.z xpos
     rol
-    rol.z __5
-    rol.z __5+1
+    rol.z anim__5
+    rol.z anim__5+1
     // [34] anim::sprite_x#0 = anim::$5 + $a0 -- vwsz1=vwsz1_plus_vwsc1 
     clc
     lda.z sprite_x
@@ -1232,22 +1232,22 @@ anim: {
     lda.z ypos
     sta.z $ff
     lda.z ypos+1
-    sta.z __7
+    sta.z anim__7
     lda #0
     bit.z ypos+1
     bpl !+
     lda #$ff
   !:
-    sta.z __7+1
+    sta.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     // [36] anim::sprite_y#0 = $e6 - anim::$7 -- vwsz1=vwsc1_minus_vwsz1 
     lda #<$e6
     sec
@@ -1574,8 +1574,8 @@ init: {
 }
   // anim
 anim: {
-    .label __5 = $a
-    .label __7 = 8
+    .label anim__5 = $a
+    .label anim__7 = 8
     .label sprite_x = $a
     .label sprite_y = 8
     // if(ypos<0)
@@ -1677,16 +1677,16 @@ anim: {
     // xpos>>7
     // [33] anim::$5 = xpos#11 >> 7 -- vwsz1=vwsz2_ror_7 
     lda.z xpos+1
-    sta.z __5
+    sta.z anim__5
     and #$80
     beq !+
     lda #$ff
   !:
-    sta.z __5+1
+    sta.z anim__5+1
     lda.z xpos
     rol
-    rol.z __5
-    rol.z __5+1
+    rol.z anim__5
+    rol.z anim__5+1
     // signed word sprite_x = xpos>>7 + 160
     // [34] anim::sprite_x#0 = anim::$5 + $a0 -- vwsz1=vwsz1_plus_vwsc1 
     clc
@@ -1701,22 +1701,22 @@ anim: {
     lda.z ypos
     sta.z $ff
     lda.z ypos+1
-    sta.z __7
+    sta.z anim__7
     lda #0
     bit.z ypos+1
     bpl !+
     lda #$ff
   !:
-    sta.z __7+1
+    sta.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     // signed word sprite_y = 230 - ypos>>5
     // [36] anim::sprite_y#0 = $e6 - anim::$7 -- vwsz1=vwsc1_minus_vwsz1 
     lda #<$e6

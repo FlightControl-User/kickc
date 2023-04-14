@@ -21,7 +21,7 @@
   .label print_line_cursor = 6
 .segment Code
 main: {
-    .label __28 = $17
+    .label main__28 = $17
     .label i = $12
     // lin16u_gen(557, 29793, lintab1, 20)
     lda #<lintab1
@@ -180,7 +180,7 @@ main: {
     // print_uint(lintab1[i])
     lda.z i
     asl
-    sta.z __28
+    sta.z main__28
     tay
     lda lintab1,y
     sta.z print_uint.w
@@ -194,7 +194,7 @@ main: {
     sta.z print_str.str+1
     jsr print_str
     // print_uint(lintab2[i])
-    ldy.z __28
+    ldy.z main__28
     lda lintab2,y
     sta.z print_uint.w
     lda lintab2+1,y
@@ -207,7 +207,7 @@ main: {
     sta.z print_str.str+1
     jsr print_str
     // print_uint(lintab3[i])
-    ldy.z __28
+    ldy.z main__28
     lda lintab3,y
     sta.z print_uint.w
     lda lintab3+1,y
@@ -233,7 +233,7 @@ main: {
 // length - the number of points in a total sine wavelength (the size of the table)
 // void lin16u_gen(__zp($10) unsigned int min, __zp(4) unsigned int max, __zp($a) unsigned int *lintab, unsigned int length)
 lin16u_gen: {
-    .label __8 = 8
+    .label lin16u_gen__8 = 8
     .label ampl = 4
     .label stepi = $18
     .label stepf = 2
@@ -299,15 +299,15 @@ lin16u_gen: {
   __b2:
     // WORD1(val)
     lda.z val+2
-    sta.z __8
+    sta.z lin16u_gen__8
     lda.z val+3
-    sta.z __8+1
+    sta.z lin16u_gen__8+1
     // *lintab = WORD1(val)
     ldy #0
-    lda.z __8
+    lda.z lin16u_gen__8
     sta (lintab),y
     iny
-    lda.z __8+1
+    lda.z lin16u_gen__8+1
     sta (lintab),y
     // val = val + step
     clc

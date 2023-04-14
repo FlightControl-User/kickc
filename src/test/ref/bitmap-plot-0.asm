@@ -199,7 +199,7 @@ main: {
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = 8
+    .label bitmap_init__7 = 8
     .label yoffs = 4
     ldx #0
     lda #$80
@@ -225,11 +225,11 @@ bitmap_init: {
   __b3:
     // y&$7
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // BYTE0(yoffs)
     lda.z yoffs
     // y&$7 | BYTE0(yoffs)
-    ora.z __7
+    ora.z bitmap_init__7
     // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
     sta bitmap_plot_ylo,x
     // BYTE1(yoffs)
@@ -238,7 +238,7 @@ bitmap_init: {
     sta bitmap_plot_yhi,x
     // if((y&$7)==7)
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4
     // yoffs = yoffs + 40*8
     lda.z yoffs
@@ -328,7 +328,7 @@ init_irq: {
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
@@ -339,17 +339,17 @@ bitmap_plot: {
     // x & $fff8
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
+    sta.z bitmap_plot__1+1
     // plotter += ( x & $fff8 )
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // BYTE0(x)
     ldx.z x

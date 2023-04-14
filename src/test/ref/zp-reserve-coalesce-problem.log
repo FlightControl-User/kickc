@@ -731,7 +731,7 @@ benchmarkCountdownFor: {
 }
   // benchmarkLandscape
 benchmarkLandscape: {
-    .label __5 = $82
+    .label benchmarkLandscape__5 = $82
     .label screenAddress = $80
     .label z = $86
     .label stop = $84
@@ -868,7 +868,7 @@ benchmarkLandscape: {
     lda #$f
     ldy #0
     and (screenAddress),y
-    sta.z __5
+    sta.z benchmarkLandscape__5
     // [35] benchmarkLandscape::$6 = (char)benchmarkLandscape::c#2 << 4 -- vbuaa=vbuz1_rol_4 
     lda.z c
     asl
@@ -876,7 +876,7 @@ benchmarkLandscape: {
     asl
     asl
     // [36] benchmarkLandscape::$7 = benchmarkLandscape::$5 | benchmarkLandscape::$6 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __5
+    ora.z benchmarkLandscape__5
     // [37] *benchmarkLandscape::screenAddress#2 = benchmarkLandscape::$7 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screenAddress),y
@@ -1088,7 +1088,7 @@ benchmarkCountdownFor: {
 }
   // benchmarkLandscape
 benchmarkLandscape: {
-    .label __5 = $82
+    .label benchmarkLandscape__5 = $82
     .label screenAddress = $80
     .label z = $86
     .label stop = $84
@@ -1212,7 +1212,7 @@ benchmarkLandscape: {
     lda #$f
     ldy #0
     and (screenAddress),y
-    sta.z __5
+    sta.z benchmarkLandscape__5
     // uc << 4
     // [35] benchmarkLandscape::$6 = (char)benchmarkLandscape::c#2 << 4 -- vbuaa=vbuz1_rol_4 
     lda.z c
@@ -1222,7 +1222,7 @@ benchmarkLandscape: {
     asl
     // ((*screenAddress) & 0xf) | (uc << 4)
     // [36] benchmarkLandscape::$7 = benchmarkLandscape::$5 | benchmarkLandscape::$6 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __5
+    ora.z benchmarkLandscape__5
     // *screenAddress = ((*screenAddress) & 0xf) | (uc << 4)
     // [37] *benchmarkLandscape::screenAddress#2 = benchmarkLandscape::$7 -- _deref_pbuz1=vbuaa 
     sta (screenAddress),y

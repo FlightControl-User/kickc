@@ -250,7 +250,7 @@ plus: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     // [5] stackpush(unsigned int) = '0' -- _stackpushword_=vbuc1 
     lda #0
     pha
@@ -268,13 +268,13 @@ main: {
     pla
     // [9] main::$0 = stackpull(unsigned int) -- vwuz1=_stackpullword_ 
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // [10] *SCREEN = main::$0 -- _deref_pwuc1=vwuz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     jmp __breturn
     // main::@return
@@ -376,7 +376,7 @@ plus: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     // plus('0', 7)
     // [5] stackpush(unsigned int) = '0' -- _stackpushword_=vbuc1 
     lda #0
@@ -395,14 +395,14 @@ main: {
     pla
     // [9] main::$0 = stackpull(unsigned int) -- vwuz1=_stackpullword_ 
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // SCREEN[0] = plus('0', 7)
     // [10] *SCREEN = main::$0 -- _deref_pwuc1=vwuz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // main::@return
     // }

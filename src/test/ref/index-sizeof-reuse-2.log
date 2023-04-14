@@ -344,7 +344,7 @@ main: {
     // Move the entities
     .label line = 5
     .label i = 2
-    .label __11 = 3
+    .label main__11 = 3
     // asm { sei  }
     sei
     jmp __b1
@@ -426,15 +426,15 @@ main: {
     clc
     lda.z line
     adc entities,x
-    sta.z __11
+    sta.z main__11
     lda.z line+1
     adc entities+1,x
-    sta.z __11+1
+    sta.z main__11+1
     // [13] *main::$11 = '*' -- _deref_pbuz1=vbuc1 
     // Draw symbol
     lda #'*'
     ldy #0
-    sta (__11),y
+    sta (main__11),y
     // [14] main::line#1 = main::line#2 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     // Next line
     lda #$28
@@ -520,7 +520,7 @@ main: {
     // Move the entities
     .label line = 5
     .label i = 2
-    .label __11 = 3
+    .label main__11 = 3
     // asm
     // asm { sei  }
     sei
@@ -601,15 +601,15 @@ main: {
     clc
     lda.z line
     adc entities,x
-    sta.z __11
+    sta.z main__11
     lda.z line+1
     adc entities+1,x
-    sta.z __11+1
+    sta.z main__11+1
     // [13] *main::$11 = '*' -- _deref_pbuz1=vbuc1 
     // Draw symbol
     lda #'*'
     ldy #0
-    sta (__11),y
+    sta (main__11),y
     // line +=40
     // [14] main::line#1 = main::line#2 + $28 -- pbuz1=pbuz1_plus_vbuc1 
     // Next line

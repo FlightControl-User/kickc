@@ -43,33 +43,33 @@ next: {
     rts
 }
 main: {
-    .label __0 = 2
-    .label __1 = 4
+    .label main__0 = 2
+    .label main__1 = 4
     // next()
     pha
     pha
     jsr next
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // SCREEN[0] = next()
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // next()
     pha
     pha
     jsr next
     pla
-    sta.z __1
+    sta.z main__1
     pla
-    sta.z __1+1
+    sta.z main__1+1
     // SCREEN[1] = next()
-    lda.z __1
+    lda.z main__1
     sta SCREEN+1*SIZEOF_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+1*SIZEOF_INT+1
     // }
     rts

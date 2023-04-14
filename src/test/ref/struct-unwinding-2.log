@@ -452,16 +452,16 @@ main: {
 // Function taking unwound struct as parameter
 // void print1(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print1: {
-    .label __0 = 2
+    .label print1__0 = 2
     // [13] print1::$0 = print1::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print1__0
     // [14] ((char *)SCREEN)[print1::$0] = print1::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print1__0
     sta SCREEN,y
     // [15] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print1::$0] = print1::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
-    ldy.z __0
+    ldy.z print1__0
     txa
     sta SCREEN+OFFSET_STRUCT_POINT_Y,y
     jmp __breturn
@@ -474,16 +474,16 @@ print1: {
 // Function taking classic struct as parameter
 // void print2(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print2: {
-    .label __0 = 2
+    .label print2__0 = 2
     // [18] print2::$0 = print2::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print2__0
     // [19] ((char *)SCREEN)[print2::$0] = print2::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print2__0
     sta SCREEN,y
     // [20] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print2::$0] = print2::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
-    ldy.z __0
+    ldy.z print2__0
     txa
     sta SCREEN+OFFSET_STRUCT_POINT_Y,y
     jmp __breturn
@@ -504,8 +504,8 @@ Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction ldy.z __0
-Removing instruction ldy.z __0
+Removing instruction ldy.z print1__0
+Removing instruction ldy.z print2__0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Removing instruction __b2_from___b1:
 Removing instruction __b3_from___b2:
@@ -659,14 +659,14 @@ main: {
 // Function taking unwound struct as parameter
 // void print1(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print1: {
-    .label __0 = 2
+    .label print1__0 = 2
     // SCREEN[idx] = p
     // [13] print1::$0 = print1::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print1__0
     // [14] ((char *)SCREEN)[print1::$0] = print1::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print1__0
     sta SCREEN,y
     // [15] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print1::$0] = print1::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
     txa
@@ -680,14 +680,14 @@ print1: {
 // Function taking classic struct as parameter
 // void print2(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print2: {
-    .label __0 = 2
+    .label print2__0 = 2
     // SCREEN[idx] = p
     // [18] print2::$0 = print2::idx#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __0
+    sta.z print2__0
     // [19] ((char *)SCREEN)[print2::$0] = print2::p_x#2 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __0
+    ldy.z print2__0
     sta SCREEN,y
     // [20] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[print2::$0] = print2::p_y#2 -- pbuc1_derefidx_vbuz1=vbuxx 
     txa

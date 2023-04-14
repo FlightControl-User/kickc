@@ -17,7 +17,7 @@ main: {
     .label x = 7
     .label idx = 2
     .label y = 4
-    .label __15 = 5
+    .label main__15 = 5
     lda #y0
     sta.z y
     ldx #y1/2
@@ -31,13 +31,13 @@ main: {
     lda.z idx
     clc
     adc #<screen
-    sta.z __15
+    sta.z main__15
     lda.z idx+1
     adc #>screen
-    sta.z __15+1
+    sta.z main__15+1
     lda #STAR
     ldy #0
-    sta (__15),y
+    sta (main__15),y
     // x = x + 1
     inc.z x
     // idx = idx + 1

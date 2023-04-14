@@ -31,8 +31,8 @@ main: {
 }
 // void print_person(__zp(2) struct Person *person)
 print_person: {
-    .label __3 = 4
-    .label __4 = 2
+    .label print_person__3 = 4
+    .label print_person__4 = 2
     .label person = 2
     // '0'+person->id
     lda #'0'
@@ -58,25 +58,25 @@ print_person: {
     tya
     clc
     adc.z person
-    sta.z __3
+    sta.z print_person__3
     lda #0
     adc.z person+1
-    sta.z __3+1
+    sta.z print_person__3+1
     ldy #1
-    lda (__3),y
+    lda (print_person__3),y
     sta SCREEN,x
     // SCREEN[idx++] = person->initials[1];
     inx
     // SCREEN[idx++] = person->initials[2]
     lda #OFFSET_STRUCT_PERSON_INITIALS
     clc
-    adc.z __4
-    sta.z __4
+    adc.z print_person__4
+    sta.z print_person__4
     bcc !+
-    inc.z __4+1
+    inc.z print_person__4+1
   !:
     ldy #2
-    lda (__4),y
+    lda (print_person__4),y
     sta SCREEN,x
     // SCREEN[idx++] = person->initials[2];
     inx

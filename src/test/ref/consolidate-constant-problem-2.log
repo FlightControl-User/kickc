@@ -233,7 +233,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __2 = 2
+    .label main__2 = 2
     .label sc = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -259,10 +259,10 @@ main: {
     // [5] main::$2 = SCREEN + main::$1 -- pbuz1=pbuc1_plus_vbuaa 
     clc
     adc #<SCREEN
-    sta.z __2
+    sta.z main__2
     lda #>SCREEN
     adc #0
-    sta.z __2+1
+    sta.z main__2+1
     // [6] main::sc#0 = main::$2 + 2 -- pbuz1=pbuz1_plus_vbuc1 
     lda #2
     clc
@@ -357,7 +357,7 @@ Score: 2446
 .segment Code
   // main
 main: {
-    .label __2 = 2
+    .label main__2 = 2
     .label sc = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::COLS#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -383,10 +383,10 @@ main: {
     // [5] main::$2 = SCREEN + main::$1 -- pbuz1=pbuc1_plus_vbuaa 
     clc
     adc #<SCREEN
-    sta.z __2
+    sta.z main__2
     lda #>SCREEN
     adc #0
-    sta.z __2+1
+    sta.z main__2+1
     // char* sc = SCREEN + COLS*4 + 2
     // [6] main::sc#0 = main::$2 + 2 -- pbuz1=pbuz1_plus_vbuc1 
     lda #2

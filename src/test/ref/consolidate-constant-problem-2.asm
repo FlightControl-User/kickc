@@ -10,7 +10,7 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __2 = 2
+    .label main__2 = 2
     .label sc = 2
     ldx #0
   __b1:
@@ -27,10 +27,10 @@ main: {
     // SCREEN + COLS*4
     clc
     adc #<SCREEN
-    sta.z __2
+    sta.z main__2
     lda #>SCREEN
     adc #0
-    sta.z __2+1
+    sta.z main__2+1
     // char* sc = SCREEN + COLS*4 + 2
     lda #2
     clc
