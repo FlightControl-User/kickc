@@ -37,19 +37,17 @@ Setting inferred volatile on symbol affected by address-of: cbm_k_plot_set::y in
         jsr CBM_PLOT
      }}
 Setting inferred volatile on symbol affected by address-of: cbm_k_chrout::ch in asm { ldach jsrCBM_CHROUT  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::bytes in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_K_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::buffer in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_K_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::bytes_read in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_K_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::charset in asm { ldacharset ldx<offset ldy>offset jsrCX16_K_SCREEN_SET_CHARSET  }
-Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::offset in asm { ldacharset ldx<offset ldy>offset jsrCX16_K_SCREEN_SET_CHARSET  }
-Setting inferred volatile on symbol affected by address-of: getin::ch in asm { jsr$ffe4 stach  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::bytes in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::buffer in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_macptr::bytes_read in asm { ldabytes ldxbuffer ldybuffer+1 clc jsrCX16_MACPTR stxbytes_read stybytes_read+1 bcc!+ lda#$FF stabytes_read stabytes_read+1 !:  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::charset in asm { ldacharset ldx<offset ldy>offset jsrCX16_SCREEN_SET_CHARSET  }
+Setting inferred volatile on symbol affected by address-of: cx16_k_screen_set_charset::offset in asm { ldacharset ldx<offset ldy>offset jsrCX16_SCREEN_SET_CHARSET  }
 Inlined call call bank_set_bram(bank_bram_ptr_inc::bank)
 Inlined call memcpy_vram_bram::bank = call bank_get_bram
 Inlined call call bank_set_bram(memcpy_vram_bram::sbank_bram)
 Inlined call call bank_set_bram(memcpy_vram_bram::sbank_bram)
 Inlined call call bank_set_bram(memcpy_vram_bram::sbank_bram)
 Inlined call call bank_set_bram(memcpy_vram_bram::bank)
-Inlined call call cbm_k_clrchn
 Inlined call call SEI
 Inlined call call CLI
 Inlined call call __init
