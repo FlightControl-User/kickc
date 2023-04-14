@@ -12,5 +12,6 @@
 .tmpdirs
 **/.vscode/*.log
 /.idea/*
-**/.vscode/*
+/.vscode/*
+/gen/*
 kickc.iml
