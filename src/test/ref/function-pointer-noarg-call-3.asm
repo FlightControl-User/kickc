@@ -23,7 +23,7 @@ fn1: {
     rts
 }
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 4
     lda #0
     sta.z i
@@ -37,7 +37,7 @@ main: {
     jsr icall1
     jmp __b2
   icall1:
-    jmp (__0)
+    jmp (main__0)
 }
 // declare getfn as function (char b) returning pointer to function (void) returning void
 // __zp(2) void (*)() getfn(__register(A) char b)

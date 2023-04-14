@@ -22,9 +22,9 @@
   .label prime_idx = $13
 .segment Code
 main: {
-    .label __0 = $e
-    .label __14 = 2
-    .label __15 = 2
+    .label main__0 = $e
+    .label main__14 = 2
+    .label main__15 = 2
     // PRIMES[1] = 2
     lda #<2
     sta PRIMES+1*SIZEOF_UNSIGNED_INT
@@ -60,10 +60,10 @@ main: {
     jsr mul8u
     // if(potential > mul8u(p, p))
     lda.z potential+1
-    cmp.z __0+1
+    cmp.z main__0+1
     bne !+
     lda.z potential
-    cmp.z __0
+    cmp.z main__0
     beq __b2
   !:
     bcc __b2
@@ -116,23 +116,23 @@ main: {
     // PRIMES[++prime_idx] = potential
     lda.z prime_idx
     asl
-    sta.z __14
+    sta.z main__14
     lda.z prime_idx+1
     rol
-    sta.z __14+1
-    lda.z __15
+    sta.z main__14+1
+    lda.z main__15
     clc
     adc #<PRIMES
-    sta.z __15
-    lda.z __15+1
+    sta.z main__15
+    lda.z main__15+1
     adc #>PRIMES
-    sta.z __15+1
+    sta.z main__15+1
     ldy #0
     lda.z potential
-    sta (__15),y
+    sta (main__15),y
     iny
     lda.z potential+1
-    sta (__15),y
+    sta (main__15),y
     // print_uint_decimal(potential)
     jsr print_uint_decimal
     // print_char(' ')

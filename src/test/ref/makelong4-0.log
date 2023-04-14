@@ -632,7 +632,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     .label lolo = 7
     .label lohi = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -718,19 +718,19 @@ main: {
   __b7:
     // [14] main::$4 = call MAKELONG4(main::hihi#2, main::hilo#2, main::lohi#2, main::lolo#2) -- vduz1=_makelong4_(vbuz2)_(vbuz3)_(vbuyy)_(vbuxx) 
     lda.z main.lolo
-    sta.z main.__4
+    sta.z main.main__4
     lda.z main.lohi
-    sta.z main.__4+1
-    sty.z main.__4+2
-    stx.z main.__4+3
+    sta.z main.main__4+1
+    sty.z main.main__4+2
+    stx.z main.main__4+3
     // [15] *main::SCREEN = main::$4 -- _deref_pduc1=vduz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+1
-    lda.z __4+2
+    lda.z main__4+2
     sta SCREEN+2
-    lda.z __4+3
+    lda.z main__4+3
     sta SCREEN+3
     // [16] main::hihi#1 = ++ main::hihi#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -818,7 +818,7 @@ Score: 588761
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     .label lolo = 7
     .label lohi = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -895,20 +895,20 @@ main: {
     // MAKELONG4(hihi, hilo, lohi, lolo)
     // [14] main::$4 = call MAKELONG4(main::hihi#2, main::hilo#2, main::lohi#2, main::lolo#2) -- vduz1=_makelong4_(vbuz2)_(vbuz3)_(vbuyy)_(vbuxx) 
     lda.z main.lolo
-    sta.z main.__4
+    sta.z main.main__4
     lda.z main.lohi
-    sta.z main.__4+1
-    sty.z main.__4+2
-    stx.z main.__4+3
+    sta.z main.main__4+1
+    sty.z main.main__4+2
+    stx.z main.main__4+3
     // *SCREEN = MAKELONG4(hihi, hilo, lohi, lolo)
     // [15] *main::SCREEN = main::$4 -- _deref_pduc1=vduz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+1
-    lda.z __4+2
+    lda.z main__4+2
     sta SCREEN+2
-    lda.z __4+3
+    lda.z main__4+3
     sta SCREEN+3
     // for(char hihi=0;hihi<100;hihi++)
     // [16] main::hihi#1 = ++ main::hihi#2 -- vbuxx=_inc_vbuxx 

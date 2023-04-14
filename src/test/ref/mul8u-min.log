@@ -480,7 +480,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 6
     .label a = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -528,9 +528,9 @@ main: {
     asl
     tax
     // [9] main::screen[main::$3] = main::$0 -- pwuc1_derefidx_vbuxx=vwuz1 
-    lda.z __0
+    lda.z main__0
     sta screen,x
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1,x
     // [10] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -729,7 +729,7 @@ Score: 62975
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 6
     .label a = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -768,9 +768,9 @@ main: {
     asl
     tax
     // [9] main::screen[main::$3] = main::$0 -- pwuc1_derefidx_vbuxx=vwuz1 
-    lda.z __0
+    lda.z main__0
     sta screen,x
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1,x
     // screen[i++] = mul8u(a,b);
     // [10] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 

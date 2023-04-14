@@ -401,8 +401,8 @@ main: {
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
     .label screen = 6
-    .label __5 = 2
-    .label __7 = 4
+    .label fill__5 = 2
+    .label fill__7 = 4
     // [6] phi from fill to fill::@1 [phi:fill->fill::@1]
   __b1_from_fill:
     // [6] phi fill::i#4 = 0 [phi:fill->fill::@1#0] -- vbuyy=vbuc1 
@@ -427,13 +427,13 @@ fill: {
     lda #1*$28
     clc
     adc.z screen
-    sta.z __5
+    sta.z fill__5
     lda #0
     adc.z screen+1
-    sta.z __5+1
+    sta.z fill__5+1
     // [9] fill::$5[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__5),y
+    sta (fill__5),y
     jmp __b2_2
     // fill::@2_2
   __b2_2:
@@ -441,13 +441,13 @@ fill: {
     lda #2*$28
     clc
     adc.z screen
-    sta.z __7
+    sta.z fill__7
     lda #0
     adc.z screen+1
-    sta.z __7+1
+    sta.z fill__7+1
     // [11] fill::$7[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__7),y
+    sta (fill__7),y
     jmp __b3
     // fill::@3
   __b3:
@@ -565,8 +565,8 @@ main: {
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
     .label screen = 6
-    .label __5 = 2
-    .label __7 = 4
+    .label fill__5 = 2
+    .label fill__7 = 4
     // [6] phi from fill to fill::@1 [phi:fill->fill::@1]
     // [6] phi fill::i#4 = 0 [phi:fill->fill::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -585,28 +585,28 @@ fill: {
     lda #1*$28
     clc
     adc.z screen
-    sta.z __5
+    sta.z fill__5
     lda #0
     adc.z screen+1
-    sta.z __5+1
+    sta.z fill__5+1
     // (screen+j*40)[i] = ch
     // [9] fill::$5[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__5),y
+    sta (fill__5),y
     // fill::@2_2
     // screen+j*40
     // [10] fill::$7 = fill::screen#4 + 2*$28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #2*$28
     clc
     adc.z screen
-    sta.z __7
+    sta.z fill__7
     lda #0
     adc.z screen+1
-    sta.z __7+1
+    sta.z fill__7+1
     // (screen+j*40)[i] = ch
     // [11] fill::$7[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__7),y
+    sta (fill__7),y
     // fill::@3
     // for(byte i: 0..39)
     // [12] fill::i#1 = ++ fill::i#4 -- vbuyy=_inc_vbuyy 

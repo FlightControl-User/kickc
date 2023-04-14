@@ -32,15 +32,15 @@
   .label rand_state = 2
 .segment Code
 main: {
-    .label __3 = $d
-    .label __6 = $11
-    .label __8 = $d
-    .label __10 = $b
-    .label __24 = $d
+    .label main__3 = $d
+    .label main__6 = $11
+    .label main__8 = $d
+    .label main__10 = $b
+    .label main__24 = $d
     .label offset = $d
     .label y = 6
-    .label __29 = $f
-    .label __30 = $d
+    .label main__29 = $f
+    .label main__30 = $d
     // memset(DEFAULT_SCREEN, 0xa0, 1000)
     ldx #$a0
     lda #<DEFAULT_SCREEN
@@ -77,30 +77,30 @@ main: {
   __b2:
     // (unsigned int)y*40
     lda.z y
-    sta.z __24
+    sta.z main__24
     lda #0
-    sta.z __24+1
-    lda.z __24
+    sta.z main__24+1
+    lda.z main__24
     asl
-    sta.z __29
-    lda.z __24+1
+    sta.z main__29
+    lda.z main__24+1
     rol
-    sta.z __29+1
-    asl.z __29
-    rol.z __29+1
+    sta.z main__29+1
+    asl.z main__29
+    rol.z main__29+1
     clc
-    lda.z __30
-    adc.z __29
-    sta.z __30
-    lda.z __30+1
-    adc.z __29+1
-    sta.z __30+1
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
+    lda.z main__30
+    adc.z main__29
+    sta.z main__30
+    lda.z main__30+1
+    adc.z main__29+1
+    sta.z main__30+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
     // unsigned int offset = (unsigned int)y*40+x
     txa
     clc
@@ -113,26 +113,26 @@ main: {
     lda.z offset
     clc
     adc #<VISITS
-    sta.z __6
+    sta.z main__6
     lda.z offset+1
     adc #>VISITS
-    sta.z __6+1
+    sta.z main__6+1
     // char cnt = ++*(VISITS+offset)
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     clc
     adc #1
-    sta (__6),y
-    lda (__6),y
+    sta (main__6),y
+    lda (main__6),y
     tay
     // DEFAULT_COLORRAM+offset
-    lda.z __8
+    lda.z main__8
     clc
     adc #<DEFAULT_COLORRAM
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>DEFAULT_COLORRAM
-    sta.z __8+1
+    sta.z main__8+1
     // cnt&0xf
     tya
     and #$f
@@ -140,11 +140,11 @@ main: {
     tay
     lda FADE,y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // rand()
     jsr rand
     // char rnd = BYTE1(rand())
-    ldy.z __10+1
+    ldy.z main__10+1
     // rnd & 0x80
     tya
     and #$80
@@ -245,49 +245,49 @@ memset: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = 4
-    .label __1 = 7
-    .label __2 = 9
+    .label rand__0 = 4
+    .label rand__1 = 7
+    .label rand__2 = 9
     .label return = $b
     // rand_state << 7
     lda.z rand_state+1
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // rand_state ^= rand_state << 7
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // rand_state >> 9
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // rand_state ^= rand_state >> 9
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // rand_state << 8
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // rand_state ^= rand_state << 8
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // return rand_state;
     lda.z rand_state

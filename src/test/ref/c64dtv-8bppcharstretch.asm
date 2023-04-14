@@ -312,7 +312,7 @@ gfx_init: {
 }
 // Initialize VIC screen 0 ( value is %yyyyxxxx where yyyy is ypos and xxxx is xpos)
 gfx_init_screen0: {
-    .label __1 = 8
+    .label gfx_init_screen0__1 = 8
     .label ch = 6
     .label cy = 9
     lda #<SCREEN
@@ -332,12 +332,12 @@ gfx_init_screen0: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z gfx_init_screen0__1
     // cx&$f
     txa
     and #$f
     // (cy&$f)*$10|(cx&$f)
-    ora.z __1
+    ora.z gfx_init_screen0__1
     // *ch++ = (cy&$f)*$10|(cx&$f)
     ldy #0
     sta (ch),y

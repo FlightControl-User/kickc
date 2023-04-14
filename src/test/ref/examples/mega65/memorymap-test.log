@@ -1260,10 +1260,10 @@ memoryRemapBlock: {
 memoryRemap: {
     .label aVal = $10
     .label xVal = $a
-    .label __1 = 5
+    .label memoryRemap__1 = 5
     .label yVal = 9
     .label zVal = 2
-    .label __6 = 6
+    .label memoryRemap__6 = 6
     .label lowerPageOffset = 3
     .label upperPageOffset = 7
     // [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 -- vbuz1=_byte0_vwuz2 
@@ -1276,14 +1276,14 @@ memoryRemap: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z memoryRemap__1
     // [36] memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z lowerPageOffset+1
     // [37] memoryRemap::$3 = memoryRemap::$2 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
     // [38] memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
-    ora.z __1
+    ora.z memoryRemap__1
     sta.z xVal
     // [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 -- vbuz1=_byte0_vwuz2 
     // upper blocks offset page
@@ -1292,14 +1292,14 @@ memoryRemap: {
     // [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
     tza
     and #$f0
-    sta.z __6
+    sta.z memoryRemap__6
     // [41] memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z upperPageOffset+1
     // [42] memoryRemap::$8 = memoryRemap::$7 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
     // [43] memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8 -- vbuz1=vbuz2_bor_vbuaa 
     // upper blocks to map + upper blocks offset page high nibble
-    ora.z __6
+    ora.z memoryRemap__6
     sta.z zVal
     // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
     lda aVal
@@ -1343,42 +1343,42 @@ memoryRemap: {
 // void memoryRemap256M(__register(X) char remapBlocks, __zp($11) unsigned long lowerPageOffset, unsigned long upperPageOffset)
 memoryRemap256M: {
     .label lMb = $19
-    .label __0 = $b
+    .label memoryRemap256M__0 = $b
     .label uMb = $18
     .label aVal = $17
     .label xVal = $16
-    .label __5 = 5
+    .label memoryRemap256M__5 = 5
     .label yVal = $15
     .label zVal = $f
     .label lowerPageOffset = $11
     // [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
     lda.z lowerPageOffset+3
     lsr
-    sta.z __0+3
+    sta.z memoryRemap256M__0+3
     lda.z lowerPageOffset+2
     ror
-    sta.z __0+2
+    sta.z memoryRemap256M__0+2
     lda.z lowerPageOffset+1
     ror
-    sta.z __0+1
+    sta.z memoryRemap256M__0+1
     lda.z lowerPageOffset
     ror
-    sta.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
+    sta.z memoryRemap256M__0
+    lsr.z memoryRemap256M__0+3
+    ror.z memoryRemap256M__0+2
+    ror.z memoryRemap256M__0+1
+    ror.z memoryRemap256M__0
+    lsr.z memoryRemap256M__0+3
+    ror.z memoryRemap256M__0+2
+    ror.z memoryRemap256M__0+1
+    ror.z memoryRemap256M__0
+    lsr.z memoryRemap256M__0+3
+    ror.z memoryRemap256M__0+2
+    ror.z memoryRemap256M__0+1
+    ror.z memoryRemap256M__0
     // [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 -- vbuz1=_byte1__word_vduz2 
     // lower blocks offset megabytes
-    lda.z __0+1
+    lda.z memoryRemap256M__0+1
     sta.z lMb
     // [49] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
     // upper blocks offset megabytes
@@ -1394,14 +1394,14 @@ memoryRemap256M: {
     asl
     asl
     asl
-    sta.z __5
+    sta.z memoryRemap256M__5
     // [52] memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2 -- vbuaa=_byte1_vduz1 
     lda.z lowerPageOffset+1
     // [53] memoryRemap256M::$7 = memoryRemap256M::$6 & $f -- vbuaa=vbuaa_band_vbuc1 
     and #$f
     // [54] memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
-    ora.z __5
+    ora.z memoryRemap256M__5
     sta.z xVal
     // [55] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 
     // upper blocks offset page
@@ -1843,10 +1843,10 @@ memoryRemapBlock: {
 memoryRemap: {
     .label aVal = $10
     .label xVal = $a
-    .label __1 = 5
+    .label memoryRemap__1 = 5
     .label yVal = 9
     .label zVal = 2
-    .label __6 = 6
+    .label memoryRemap__6 = 6
     .label lowerPageOffset = 3
     .label upperPageOffset = 7
     // char aVal = BYTE0(lowerPageOffset)
@@ -1861,7 +1861,7 @@ memoryRemap: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z memoryRemap__1
     // BYTE1(lowerPageOffset)
     // [36] memoryRemap::$2 = byte1  memoryRemap::lowerPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z lowerPageOffset+1
@@ -1871,7 +1871,7 @@ memoryRemap: {
     // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // [38] memoryRemap::xVal = memoryRemap::$1 | memoryRemap::$3 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
-    ora.z __1
+    ora.z memoryRemap__1
     sta.z xVal
     // char yVal = BYTE0(upperPageOffset)
     // [39] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#2 -- vbuz1=_byte0_vwuz2 
@@ -1882,7 +1882,7 @@ memoryRemap: {
     // [40] memoryRemap::$6 = memoryRemap::remapBlocks#2 & $f0 -- vbuz1=vbuzz_band_vbuc1 
     tza
     and #$f0
-    sta.z __6
+    sta.z memoryRemap__6
     // BYTE1(upperPageOffset)
     // [41] memoryRemap::$7 = byte1  memoryRemap::upperPageOffset#2 -- vbuaa=_byte1_vwuz1 
     lda.z upperPageOffset+1
@@ -1892,7 +1892,7 @@ memoryRemap: {
     // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
     // [43] memoryRemap::zVal = memoryRemap::$6 | memoryRemap::$8 -- vbuz1=vbuz2_bor_vbuaa 
     // upper blocks to map + upper blocks offset page high nibble
-    ora.z __6
+    ora.z memoryRemap__6
     sta.z zVal
     // asm
     // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
@@ -1936,11 +1936,11 @@ memoryRemap: {
 // void memoryRemap256M(__register(X) char remapBlocks, __zp($11) unsigned long lowerPageOffset, unsigned long upperPageOffset)
 memoryRemap256M: {
     .label lMb = $19
-    .label __0 = $b
+    .label memoryRemap256M__0 = $b
     .label uMb = $18
     .label aVal = $17
     .label xVal = $16
-    .label __5 = 5
+    .label memoryRemap256M__5 = 5
     .label yVal = $15
     .label zVal = $f
     .label lowerPageOffset = $11
@@ -1948,32 +1948,32 @@ memoryRemap256M: {
     // [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
     lda.z lowerPageOffset+3
     lsr
-    sta.z __0+3
+    sta.z memoryRemap256M__0+3
     lda.z lowerPageOffset+2
     ror
-    sta.z __0+2
+    sta.z memoryRemap256M__0+2
     lda.z lowerPageOffset+1
     ror
-    sta.z __0+1
+    sta.z memoryRemap256M__0+1
     lda.z lowerPageOffset
     ror
-    sta.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
-    lsr.z __0+3
-    ror.z __0+2
-    ror.z __0+1
-    ror.z __0
+    sta.z memoryRemap256M__0
+    lsr.z memoryRemap256M__0+3
+    ror.z memoryRemap256M__0+2
+    ror.z memoryRemap256M__0+1
+    ror.z memoryRemap256M__0
+    lsr.z memoryRemap256M__0+3
+    ror.z memoryRemap256M__0+2
+    ror.z memoryRemap256M__0+1
+    ror.z memoryRemap256M__0
+    lsr.z memoryRemap256M__0+3
+    ror.z memoryRemap256M__0+2
+    ror.z memoryRemap256M__0+1
+    ror.z memoryRemap256M__0
     // char lMb = BYTE1((unsigned int)(lowerPageOffset>>4))
     // [48] memoryRemap256M::lMb = byte1  (unsigned int)memoryRemap256M::$0 -- vbuz1=_byte1__word_vduz2 
     // lower blocks offset megabytes
-    lda.z __0+1
+    lda.z memoryRemap256M__0+1
     sta.z lMb
     // char uMb = BYTE1((unsigned int)(upperPageOffset>>4))
     // [49] memoryRemap256M::uMb = 0 -- vbuz1=vbuc1 
@@ -1992,7 +1992,7 @@ memoryRemap256M: {
     asl
     asl
     asl
-    sta.z __5
+    sta.z memoryRemap256M__5
     // BYTE1(lowerPageOffset)
     // [52] memoryRemap256M::$6 = byte1  memoryRemap256M::lowerPageOffset#2 -- vbuaa=_byte1_vduz1 
     lda.z lowerPageOffset+1
@@ -2002,7 +2002,7 @@ memoryRemap256M: {
     // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
     // [54] memoryRemap256M::xVal = memoryRemap256M::$5 | memoryRemap256M::$7 -- vbuz1=vbuz2_bor_vbuaa 
     // lower blocks to map + lower blocks offset high nibble
-    ora.z __5
+    ora.z memoryRemap256M__5
     sta.z xVal
     // char yVal = BYTE0(upperPageOffset)
     // [55] memoryRemap256M::yVal = 0 -- vbuz1=vbuc1 

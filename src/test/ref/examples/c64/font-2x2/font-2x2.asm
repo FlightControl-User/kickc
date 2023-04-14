@@ -81,8 +81,8 @@ main: {
 // Create a 2x2-font by doubling all pixels of the 64 first chars
 // void font_2x2(char *font_original, char *font_2x2)
 font_2x2: {
-    .label __5 = 6
-    .label __7 = 6
+    .label font_2x2__5 = 6
+    .label font_2x2__7 = 6
     .label next_2x2_left = 4
     .label next_2x2_right = 2
     .label glyph_bits = 8
@@ -142,15 +142,15 @@ font_2x2: {
     ldx #1
   __b5:
     // glyph_bits_2x2<<1
-    asl.z __5
-    rol.z __5+1
+    asl.z font_2x2__5
+    rol.z font_2x2__5+1
     // glyph_bits_2x2 = glyph_bits_2x2<<1|glyph_bit
     txa
     ora.z glyph_bits_2x2
     sta.z glyph_bits_2x2
     // glyph_bits_2x2<<1
-    asl.z __7
-    rol.z __7+1
+    asl.z font_2x2__7
+    rol.z font_2x2__7+1
     // glyph_bits_2x2 = glyph_bits_2x2<<1|glyph_bit
     txa
     ora.z glyph_bits_2x2
@@ -354,48 +354,48 @@ memset: {
 // Show a 2x2 char on the screen at 2x2-position (x, y) using a font compress mapping
 // void show(__zp($e) char c, __register(X) char x, __register(A) char y, char *font_mapping)
 show: {
-    .label __0 = 6
-    .label __1 = 6
-    .label __7 = 6
+    .label show__0 = 6
+    .label show__1 = 6
+    .label show__7 = 6
     .label c = $e
     .label ptr = 6
-    .label __8 = 4
-    .label __9 = 6
+    .label show__8 = 4
+    .label show__9 = 6
     // (unsigned int)y*80
-    sta.z __7
+    sta.z show__7
     lda #0
-    sta.z __7+1
-    lda.z __7
+    sta.z show__7+1
+    lda.z show__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z show__8
+    lda.z show__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z show__8+1
+    asl.z show__8
+    rol.z show__8+1
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
+    lda.z show__9
+    adc.z show__8
+    sta.z show__9
+    lda.z show__9+1
+    adc.z show__8+1
+    sta.z show__9+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
     // SCREEN + (unsigned int)y*80
-    lda.z __1
+    lda.z show__1
     clc
     adc #<SCREEN
-    sta.z __1
-    lda.z __1+1
+    sta.z show__1
+    lda.z show__1+1
     adc #>SCREEN
-    sta.z __1+1
+    sta.z show__1+1
     // x*2
     txa
     asl

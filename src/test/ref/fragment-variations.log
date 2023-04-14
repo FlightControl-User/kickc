@@ -288,8 +288,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // [1] call mul16u
     // [10] phi from main to mul16u [phi:main->mul16u]
   mul16u_from_main:
@@ -310,13 +310,13 @@ main: {
   __b1:
     // [3] main::$0 = mul16u::return#0
     // [4] *main::screen = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta screen
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1
-    lda.z __0+2
+    lda.z main__0+2
     sta screen+2
-    lda.z __0+3
+    lda.z main__0+3
     sta screen+3
     // [5] call mul16u
     // [10] phi from main::@1 to mul16u [phi:main::@1->mul16u]
@@ -338,13 +338,13 @@ main: {
   __b2:
     // [7] main::$1 = mul16u::return#1
     // [8] *(main::screen+1*SIZEOF_UNSIGNED_LONG) = main::$1 -- _deref_pduc1=vduz1 
-    lda.z __1
+    lda.z main__1
     sta screen+1*SIZEOF_UNSIGNED_LONG
-    lda.z __1+1
+    lda.z main__1+1
     sta screen+1*SIZEOF_UNSIGNED_LONG+1
-    lda.z __1+2
+    lda.z main__1+2
     sta screen+1*SIZEOF_UNSIGNED_LONG+2
-    lda.z __1+3
+    lda.z main__1+3
     sta screen+1*SIZEOF_UNSIGNED_LONG+3
     jmp __breturn
     // main::@return
@@ -448,8 +448,8 @@ Score: 176
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // mul16u(w, w)
     // [1] call mul16u
     // [10] phi from main to mul16u [phi:main->mul16u]
@@ -470,13 +470,13 @@ main: {
     // [3] main::$0 = mul16u::return#0
     // screen[0] = mul16u(w, w)
     // [4] *main::screen = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta screen
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1
-    lda.z __0+2
+    lda.z main__0+2
     sta screen+2
-    lda.z __0+3
+    lda.z main__0+3
     sta screen+3
     // mul16u(w, w)
     // [5] call mul16u
@@ -498,13 +498,13 @@ main: {
     // [7] main::$1 = mul16u::return#1
     // screen[1] = mul16u(w, w)
     // [8] *(main::screen+1*SIZEOF_UNSIGNED_LONG) = main::$1 -- _deref_pduc1=vduz1 
-    lda.z __1
+    lda.z main__1
     sta screen+1*SIZEOF_UNSIGNED_LONG
-    lda.z __1+1
+    lda.z main__1+1
     sta screen+1*SIZEOF_UNSIGNED_LONG+1
-    lda.z __1+2
+    lda.z main__1+2
     sta screen+1*SIZEOF_UNSIGNED_LONG+2
-    lda.z __1+3
+    lda.z main__1+3
     sta screen+1*SIZEOF_UNSIGNED_LONG+3
     // main::@return
     // }

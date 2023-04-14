@@ -68,7 +68,7 @@ main: {
 // Make charset from proto chars
 // void init_font_hex(__zp(6) char *charset)
 init_font_hex: {
-    .label __0 = 5
+    .label init_font_hex__0 = 5
     .label idx = 2
     .label proto_lo = 8
     .label charset = 6
@@ -109,14 +109,14 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // proto_lo[i]<<1
     txa
     tay
     lda (proto_lo),y
     asl
     // proto_hi[i]<<4 | proto_lo[i]<<1
-    ora.z __0
+    ora.z init_font_hex__0
     // charset[idx++] = proto_hi[i]<<4 | proto_lo[i]<<1
     ldy.z idx
     sta (charset),y
@@ -176,7 +176,7 @@ init_font_hex: {
 // Returns the angle in hex-degrees (0=0, 0x80=PI, 0x100=2*PI)
 // __register(A) char atan2_8(__zp($c) signed char x, __zp($d) signed char y)
 atan2_8: {
-    .label __7 = 3
+    .label atan2_8__7 = 3
     .label xi = 3
     .label xd = 5
     .label angle = 2
@@ -209,7 +209,7 @@ atan2_8: {
     eor #$ff
     clc
     adc #1
-    sta.z __7
+    sta.z atan2_8__7
   __b6:
     lda #0
     sta.z angle

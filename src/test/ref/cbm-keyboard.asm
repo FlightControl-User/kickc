@@ -100,7 +100,7 @@ cputc: {
 // Show the currently pressed key
 main: {
     .const toD0181_return = (>(DEFAULT_SCREEN&$3fff)*4)|(>DEFAULT_FONT_MIXED)/4&$f
-    .label __6 = $14
+    .label main__6 = $14
     .label ch = $17
     .label current = $16
     // VICII->MEMORY = toD018(DEFAULT_SCREEN, DEFAULT_FONT_MIXED)
@@ -123,7 +123,7 @@ main: {
     // petscii_to_screencode(ch)
     lda.z ch
     jsr petscii_to_screencode
-    sta.z __6
+    sta.z main__6
     // printf("'%c'($%2x) ", petscii_to_screencode(ch), ch)
     lda #<cputc
     sta.z printf_str.putc
@@ -135,7 +135,7 @@ main: {
     sta.z printf_str.s+1
     jsr printf_str
     // printf("'%c'($%2x) ", petscii_to_screencode(ch), ch)
-    lda.z __6
+    lda.z main__6
     pha
     jsr cputc
     pla
@@ -177,12 +177,12 @@ main: {
 // void gotoxy(char x, __register(X) char y)
 gotoxy: {
     .const x = 0
-    .label __5 = $1c
-    .label __6 = $18
-    .label __7 = $18
+    .label gotoxy__5 = $1c
+    .label gotoxy__6 = $18
+    .label gotoxy__7 = $18
     .label line_offset = $18
-    .label __8 = $1a
-    .label __9 = $18
+    .label gotoxy__8 = $1a
+    .label gotoxy__9 = $18
     // if(y>CONIO_HEIGHT)
     cpx #$19+1
     bcc __b2
@@ -195,24 +195,24 @@ gotoxy: {
     stx.z conio_cursor_y
     // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     txa
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
-    lda.z __7
+    sta.z gotoxy__7+1
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
@@ -223,27 +223,27 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // conio_line_text = CONIO_SCREEN_TEXT + line_offset
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // conio_line_color = CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     // }
     rts
@@ -588,14 +588,14 @@ uctoa: {
 // void printf_number_buffer(void (*putc)(char), __zp(8) char buffer_sign, char *buffer_digits, char format_min_length, char format_justify_left, char format_sign_always, char format_zero_padding, char format_upper_case, char format_radix)
 printf_number_buffer: {
     .label buffer_digits = printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
-    .label __19 = $e
+    .label printf_number_buffer__19 = $e
     .label buffer_sign = 8
     // strlen(buffer.digits)
     jsr strlen
     // strlen(buffer.digits)
     // signed char len = (signed char)strlen(buffer.digits)
     // There is a minimum length - work out the padding
-    ldx.z __19
+    ldx.z printf_number_buffer__19
     // if(buffer.sign)
     lda.z buffer_sign
     beq __b8

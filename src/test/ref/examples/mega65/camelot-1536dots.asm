@@ -528,10 +528,10 @@ graphics_mode: {
     jmp __b3
 }
 init_plot: {
-    .label __4 = 8
+    .label init_plot__4 = 8
     .label i = 4
     .label gfx = 6
-    .label __5 = 8
+    .label init_plot__5 = 8
     lda #<0
     sta.z gfx
     sta.z gfx+1
@@ -553,23 +553,23 @@ init_plot: {
     // GFX_OFFSET[i] = gfx
     lda.z i
     asl
-    sta.z __4
+    sta.z init_plot__4
     lda.z i+1
     rol
-    sta.z __4+1
-    lda.z __5
+    sta.z init_plot__4+1
+    lda.z init_plot__5
     clc
     adc #<GFX_OFFSET
-    sta.z __5
-    lda.z __5+1
+    sta.z init_plot__5
+    lda.z init_plot__5+1
     adc #>GFX_OFFSET
-    sta.z __5+1
+    sta.z init_plot__5+1
     ldy #0
     lda.z gfx
-    sta (__5),y
+    sta (init_plot__5),y
     iny
     lda.z gfx+1
-    sta (__5),y
+    sta (init_plot__5),y
     // i&7
     lda #7
     and.z i
@@ -639,17 +639,17 @@ memset_dma: {
     rts
 }
 render_dots: {
-    .label __20 = 6
-    .label __21 = $e
+    .label render_dots__20 = 6
+    .label render_dots__21 = $e
     .label idx_x1 = $a
     .label idx_x2 = $c
     .label idx_y1 = 8
     .label idx_y2 = 4
     .label i = $10
-    .label __22 = 6
-    .label __23 = $e
-    .label __24 = $14
-    .label __25 = $12
+    .label render_dots__22 = 6
+    .label render_dots__23 = $e
+    .label render_dots__24 = $14
+    .label render_dots__25 = $12
     // unsigned int idx_x1 = sin_x1_idx
     // Plot some dots
     lda.z sin_x1_idx
@@ -780,60 +780,60 @@ render_dots: {
     // SINX1[idx_x1]+SINX2[idx_x2]
     lda.z idx_x1
     asl
-    sta.z __20
+    sta.z render_dots__20
     lda.z idx_x1+1
     rol
-    sta.z __20+1
+    sta.z render_dots__20+1
     lda.z idx_x2
     asl
-    sta.z __21
+    sta.z render_dots__21
     lda.z idx_x2+1
     rol
-    sta.z __21+1
+    sta.z render_dots__21+1
     // plot(SINX1[idx_x1]+SINX2[idx_x2], SINY1[idx_y1]+SINY2[idx_y2])
-    lda.z __22
+    lda.z render_dots__22
     clc
     adc #<SINX1
-    sta.z __22
-    lda.z __22+1
+    sta.z render_dots__22
+    lda.z render_dots__22+1
     adc #>SINX1
-    sta.z __22+1
-    lda.z __23
+    sta.z render_dots__22+1
+    lda.z render_dots__23
     clc
     adc #<SINX2
-    sta.z __23
-    lda.z __23+1
+    sta.z render_dots__23
+    lda.z render_dots__23+1
     adc #>SINX2
-    sta.z __23+1
+    sta.z render_dots__23+1
     ldy #0
     clc
     lda (plot.x),y
-    adc (__23),y
+    adc (render_dots__23),y
     pha
     iny
     lda (plot.x),y
-    adc (__23),y
+    adc (render_dots__23),y
     sta.z plot.x+1
     pla
     sta.z plot.x
     lda.z idx_y1
     clc
     adc #<SINY1
-    sta.z __24
+    sta.z render_dots__24
     lda.z idx_y1+1
     adc #>SINY1
-    sta.z __24+1
+    sta.z render_dots__24+1
     lda.z idx_y2
     clc
     adc #<SINY2
-    sta.z __25
+    sta.z render_dots__25
     lda.z idx_y2+1
     adc #>SINY2
-    sta.z __25+1
+    sta.z render_dots__25+1
     ldy #0
-    lda (__24),y
+    lda (render_dots__24),y
     clc
-    adc (__25),y
+    adc (render_dots__25),y
     taz
     jsr plot
     // idx_x1 -= 11
@@ -964,35 +964,35 @@ lpoke: {
 // Do a single plot on the canvas
 // void plot(__zp(6) unsigned int x, __register(Z) char y)
 plot: {
-    .label __0 = 2
-    .label __3 = 2
+    .label plot__0 = 2
+    .label plot__3 = 2
     .label x = 6
-    .label __4 = 2
+    .label plot__4 = 2
     // graphics_render + GFX_OFFSET[x]
     lda.z x
     asl
-    sta.z __3
+    sta.z plot__3
     lda.z x+1
     rol
-    sta.z __3+1
-    lda.z __4
+    sta.z plot__3+1
+    lda.z plot__4
     clc
     adc #<GFX_OFFSET
-    sta.z __4
-    lda.z __4+1
+    sta.z plot__4
+    lda.z plot__4+1
     adc #>GFX_OFFSET
-    sta.z __4+1
+    sta.z plot__4+1
     ldy #0
     clc
-    lda (__0),y
+    lda (plot__0),y
     adc.z graphics_render
     pha
     iny
-    lda (__0),y
+    lda (plot__0),y
     adc.z graphics_render+1
-    sta.z __0+1
+    sta.z plot__0+1
     pla
-    sta.z __0
+    sta.z plot__0
     // x&7
     lda #7
     and.z x
@@ -1000,9 +1000,9 @@ plot: {
     tax
     tza
     tay
-    lda (__0),y
+    lda (plot__0),y
     ora GFX_BIT,x
-    sta (__0),y
+    sta (plot__0),y
     // }
     rts
 }

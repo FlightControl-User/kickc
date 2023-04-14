@@ -14,8 +14,8 @@
   .label p2 = $e000
 .segment Code
 main: {
-    .label __1_x = 2
-    .label __1_y = 3
+    .label main__1_x = 2
+    .label main__1_y = 3
     // get(0)
     lda #0
     jsr get
@@ -29,15 +29,15 @@ main: {
     tya
     jsr get
     // get(i)
-    sta.z __1_x
-    stx.z __1_y
+    sta.z main__1_x
+    stx.z main__1_y
     // SCREEN[i] = get(i)
     tya
     asl
     tax
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
-    lda.z __1_y
+    lda.z main__1_y
     sta SCREEN+OFFSET_STRUCT_POINT_Y,x
     // for ( char i: 1..2)
     iny

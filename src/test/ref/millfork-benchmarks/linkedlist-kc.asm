@@ -29,7 +29,7 @@ __start: {
     rts
 }
 main: {
-    .label __5 = 6
+    .label main__5 = 6
     .label i = $a
     // start()
     jsr start
@@ -63,7 +63,7 @@ main: {
     // sum()
     jsr sum
     // print_char((byte)sum())
-    lda.z __5
+    lda.z main__5
     jsr print_char
     // for(unsigned char c : 0..4)
     inx
@@ -195,17 +195,17 @@ end: {
     rts
 }
 alloc: {
-    .label __1 = 4
+    .label alloc__1 = 4
     .label return = 4
     // heap + free_
     lda.z free_
     asl
-    sta.z __1
+    sta.z alloc__1
     lda.z free_+1
     rol
-    sta.z __1+1
-    asl.z __1
-    rol.z __1+1
+    sta.z alloc__1+1
+    asl.z alloc__1
+    rol.z alloc__1+1
     lda.z return
     clc
     adc #<heap

@@ -11,8 +11,8 @@
 .segment Code
 main: {
     .label i = 2
-    .label __2 = 6
-    .label __3 = 4
+    .label main__2 = 6
+    .label main__3 = 4
     // bug b
     lda #<b
     sta.z $fe
@@ -53,20 +53,20 @@ main: {
     lda.z i
     clc
     adc #<b
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     adc #>b
-    sta.z __2+1
+    sta.z main__2+1
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __3
+    sta.z main__3
     lda.z i+1
     adc #>SCREEN
-    sta.z __3+1
+    sta.z main__3+1
     ldy #0
-    lda (__2),y
-    sta (__3),y
+    lda (main__2),y
+    sta (main__3),y
     // for(unsigned int i=0;i<sizeof b;i++)
     inc.z i
     bne !+

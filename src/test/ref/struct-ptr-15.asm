@@ -13,7 +13,7 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __28 = 3
+    .label main__28 = 3
     .label x = 7
     .label ptr = 5
     .label i = 2
@@ -51,12 +51,12 @@ main: {
     tya
     clc
     adc.z ptr
-    sta.z __28
+    sta.z main__28
     lda #0
     adc.z ptr+1
-    sta.z __28+1
+    sta.z main__28+1
     ldy #OFFSET_STRUCT_POINT_Y
-    lda (__28),y
+    lda (main__28),y
     tay
     // SCREEN[idx++] = x
     lda.z x

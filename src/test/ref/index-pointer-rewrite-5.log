@@ -264,8 +264,8 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 5
-    .label __3 = 3
+    .label main__1 = 5
+    .label main__3 = 3
     .label i = 2
     // [0] *fibs = 0 -- _deref_pwuc1=vbuc2 
     lda #<0
@@ -300,7 +300,7 @@ main: {
     lda.z i
     clc
     adc #2
-    sta.z __1
+    sta.z main__1
     // [6] main::$2 = main::i#2 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z i
     inx
@@ -316,18 +316,18 @@ main: {
     clc
     lda fibs,x
     adc fibs,y
-    sta.z __3
+    sta.z main__3
     lda fibs+1,x
     adc fibs+1,y
-    sta.z __3+1
+    sta.z main__3+1
     // [10] main::$8 = main::$1 << 1 -- vbuaa=vbuz1_rol_1 
-    lda.z __1
+    lda.z main__1
     asl
     // [11] fibs[main::$8] = main::$3 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __3
+    lda.z main__3
     sta fibs,y
-    lda.z __3+1
+    lda.z main__3+1
     sta fibs+1,y
     // [12] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -397,8 +397,8 @@ Score: 983
 .segment Code
   // main
 main: {
-    .label __1 = 5
-    .label __3 = 3
+    .label main__1 = 5
+    .label main__3 = 3
     .label i = 2
     // fibs[0] = 0
     // [0] *fibs = 0 -- _deref_pwuc1=vbuc2 
@@ -432,7 +432,7 @@ main: {
     lda.z i
     clc
     adc #2
-    sta.z __1
+    sta.z main__1
     // i+1
     // [6] main::$2 = main::i#2 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z i
@@ -450,19 +450,19 @@ main: {
     clc
     lda fibs,x
     adc fibs,y
-    sta.z __3
+    sta.z main__3
     lda fibs+1,x
     adc fibs+1,y
-    sta.z __3+1
+    sta.z main__3+1
     // fibs[i+2] = fibs[i]+fibs[i+1]
     // [10] main::$8 = main::$1 << 1 -- vbuaa=vbuz1_rol_1 
-    lda.z __1
+    lda.z main__1
     asl
     // [11] fibs[main::$8] = main::$3 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __3
+    lda.z main__3
     sta fibs,y
-    lda.z __3+1
+    lda.z main__3+1
     sta fibs+1,y
     // for(char i=0;i<NUM_FIBS-2;i++)
     // [12] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 

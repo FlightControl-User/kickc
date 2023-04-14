@@ -116,7 +116,7 @@ error: {
 setnam: {
     .label filename = 8
     .label filename_len = 6
-    .label __0 = 4
+    .label setnam__0 = 4
     // strlen(filename)
     lda.z filename
     sta.z strlen.str
@@ -125,7 +125,7 @@ setnam: {
     jsr strlen
     // strlen(filename)
     // char filename_len = (char)strlen(filename)
-    lda.z __0
+    lda.z setnam__0
     sta.z filename_len
     // asm
     ldx filename

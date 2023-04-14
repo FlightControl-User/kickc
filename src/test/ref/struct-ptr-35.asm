@@ -10,11 +10,11 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __1 = 2
+    .label main__1 = 2
     .label tile = 2
     .label i = 4
-    .label __4 = 2
-    .label __5 = 6
+    .label main__4 = 2
+    .label main__5 = 6
     lda #<0
     sta.z i
     sta.z i+1
@@ -22,17 +22,17 @@ main: {
     // struct Tile *tile = TileDB[i]
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     clc
     lda #<TileDB
-    adc.z __4
-    sta.z __4
+    adc.z main__4
+    sta.z main__4
     lda #>TileDB
-    adc.z __4+1
-    sta.z __4+1
+    adc.z main__4+1
+    sta.z main__4+1
     ldy #0
     lda (tile),y
     pha
@@ -45,14 +45,14 @@ main: {
     lda #<SCREEN
     clc
     adc.z i
-    sta.z __5
+    sta.z main__5
     lda #>SCREEN
     adc.z i+1
-    sta.z __5+1
+    sta.z main__5+1
     ldy #OFFSET_STRUCT_TILE_COUNT
     lda (tile),y
     ldy #0
-    sta (__5),y
+    sta (main__5),y
     // for(int i:0..1)
     inc.z i
     bne !+

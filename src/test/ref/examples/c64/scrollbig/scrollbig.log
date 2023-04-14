@@ -1610,7 +1610,7 @@ scroll_soft: {
 }
   // scroll_bit
 scroll_bit: {
-    .label __7 = 6
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // [21] current_bit#4 = current_bit#30 >> 1 -- vbuz1=vbuz1_ror_1 
@@ -1635,12 +1635,12 @@ scroll_bit: {
     lda #0
     sta.z c+1
     // [27] scroll_bit::$7 = scroll_bit::c#0 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // [28] current_chargen#4 = CHARGEN + scroll_bit::$7 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z current_chargen
     clc
@@ -2176,7 +2176,7 @@ scroll_soft: {
 }
   // scroll_bit
 scroll_bit: {
-    .label __7 = 6
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // current_bit = current_bit/2
@@ -2200,12 +2200,12 @@ scroll_bit: {
     sta.z c+1
     // c*8
     // [27] scroll_bit::$7 = scroll_bit::c#0 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // current_chargen = CHARGEN+c*8
     // [28] current_chargen#4 = CHARGEN + scroll_bit::$7 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z current_chargen

@@ -588,7 +588,7 @@ utoa: {
 // This handles minimum length, zero-filling, and left/right justification from the format
 // void printf_number_buffer(__zp(2) void (*putc)(char), __zp($12) char buffer_sign, char *buffer_digits, __register(X) char format_min_length, __zp($11) char format_justify_left, char format_sign_always, __zp($c) char format_zero_padding, __zp($13) char format_upper_case, char format_radix)
 printf_number_buffer: {
-    .label __19 = 9
+    .label printf_number_buffer__19 = 9
     .label buffer_sign = $12
     .label padding = $10
     .label putc = 2
@@ -603,7 +603,7 @@ printf_number_buffer: {
     // strlen(buffer.digits)
     // signed char len = (signed char)strlen(buffer.digits)
     // There is a minimum length - work out the padding
-    ldy.z __19
+    ldy.z printf_number_buffer__19
     // if(buffer.sign)
     lda.z buffer_sign
     beq __b13

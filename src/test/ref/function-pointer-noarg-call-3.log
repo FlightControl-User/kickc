@@ -317,7 +317,7 @@ fn1: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 4
     // [5] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -349,7 +349,7 @@ main: {
     jmp __b1
     // Outside Flow
   icall1:
-    jmp (__0)
+    jmp (main__0)
 }
   // getfn
 // declare getfn as function (char b) returning pointer to function (void) returning void
@@ -480,7 +480,7 @@ fn1: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 4
     // [5] phi from main to main::@1 [phi:main->main::@1]
     // [5] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -508,7 +508,7 @@ main: {
     jmp __b2
     // Outside Flow
   icall1:
-    jmp (__0)
+    jmp (main__0)
 }
   // getfn
 // declare getfn as function (char b) returning pointer to function (void) returning void

@@ -1613,7 +1613,7 @@ gfx_init: {
   // gfx_init_screen0
 // Initialize VIC screen 0 ( value is %yyyyxxxx where yyyy is ypos and xxxx is xpos)
 gfx_init_screen0: {
-    .label __1 = 8
+    .label gfx_init_screen0__1 = 8
     .label ch = 6
     .label cy = 9
     // [46] phi from gfx_init_screen0 to gfx_init_screen0::@1 [phi:gfx_init_screen0->gfx_init_screen0::@1]
@@ -1655,12 +1655,12 @@ gfx_init_screen0: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z gfx_init_screen0__1
     // [50] gfx_init_screen0::$2 = gfx_init_screen0::cx#2 & $f -- vbuaa=vbuxx_band_vbuc1 
     txa
     and #$f
     // [51] gfx_init_screen0::$3 = gfx_init_screen0::$1 | gfx_init_screen0::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z gfx_init_screen0__1
     // [52] *gfx_init_screen0::ch#2 = gfx_init_screen0::$3 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (ch),y
@@ -2470,7 +2470,7 @@ gfx_init: {
   // gfx_init_screen0
 // Initialize VIC screen 0 ( value is %yyyyxxxx where yyyy is ypos and xxxx is xpos)
 gfx_init_screen0: {
-    .label __1 = 8
+    .label gfx_init_screen0__1 = 8
     .label ch = 6
     .label cy = 9
     // [46] phi from gfx_init_screen0 to gfx_init_screen0::@1 [phi:gfx_init_screen0->gfx_init_screen0::@1]
@@ -2506,14 +2506,14 @@ gfx_init_screen0: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z gfx_init_screen0__1
     // cx&$f
     // [50] gfx_init_screen0::$2 = gfx_init_screen0::cx#2 & $f -- vbuaa=vbuxx_band_vbuc1 
     txa
     and #$f
     // (cy&$f)*$10|(cx&$f)
     // [51] gfx_init_screen0::$3 = gfx_init_screen0::$1 | gfx_init_screen0::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z gfx_init_screen0__1
     // *ch++ = (cy&$f)*$10|(cx&$f)
     // [52] *gfx_init_screen0::ch#2 = gfx_init_screen0::$3 -- _deref_pbuz1=vbuaa 
     ldy #0

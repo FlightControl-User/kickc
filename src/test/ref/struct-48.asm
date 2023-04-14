@@ -15,12 +15,12 @@
 .segment Code
 main: {
     .label slotsA = ssA
-    .label __0 = 6
-    .label __4 = 2
+    .label main__0 = 6
+    .label main__4 = 2
     .label i = 4
-    .label __13 = 2
-    .label __14 = 2
-    .label __15 = 2
+    .label main__13 = 2
+    .label main__14 = 2
+    .label main__15 = 2
     // deviceslot_t s1 = {'A', 'R', "f1"}
     lda #<@__0
     sta.z $fc
@@ -150,29 +150,29 @@ main: {
     lsr
     lda.z i
     ror
-    sta.z __14+1
+    sta.z main__14+1
     lda #0
     ror
-    sta.z __14
+    sta.z main__14
     clc
-    lda.z __15
+    lda.z main__15
     adc.z i
-    sta.z __15
-    lda.z __15+1
+    sta.z main__15
+    lda.z main__15+1
     adc.z i+1
-    sta.z __15+1
-    asl.z __4
-    rol.z __4+1
-    lda.z __13
+    sta.z main__15+1
+    asl.z main__4
+    rol.z main__4+1
+    lda.z main__13
     clc
     adc #<slotsA
-    sta.z __13
-    lda.z __13+1
+    sta.z main__13
+    lda.z main__13+1
     adc #>slotsA
-    sta.z __13+1
-    lda.z __13
+    sta.z main__13+1
+    lda.z main__13
     sta.z $fc
-    lda.z __13+1
+    lda.z main__13+1
     sta.z $fd
     lda #<ds
     sta.z $fe
@@ -198,14 +198,14 @@ main: {
     lda.z i
     clc
     adc #<OUT
-    sta.z __0
+    sta.z main__0
     lda.z i+1
     adc #>OUT
-    sta.z __0+1
+    sta.z main__0+1
     // *(OUT + i) = ds.mode
     lda ds+OFFSET_STRUCT_DEVICESLOT_MODE
     ldy #0
-    sta (__0),y
+    sta (main__0),y
     // for(unsigned int i: 0..1)
     inc.z i
     bne !+

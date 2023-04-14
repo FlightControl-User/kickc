@@ -12,13 +12,13 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __2 = 2
-    .label __3 = 4
-    .label __5 = 2
+    .label main__2 = 2
+    .label main__3 = 4
+    .label main__5 = 2
     .label i = 6
     .label i1 = 8
-    .label __6 = $a
-    .label __7 = 4
+    .label main__6 = $a
+    .label main__7 = 4
     lda #<0
     sta.z i
     sta.z i+1
@@ -26,23 +26,23 @@ main: {
     // points[i] = { 2, (byte)i }
     lda.z i
     asl
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     rol
-    sta.z __2+1
-    lda.z __5
+    sta.z main__2+1
+    lda.z main__5
     clc
     adc #<points
-    sta.z __5
-    lda.z __5+1
+    sta.z main__5
+    lda.z main__5+1
     adc #>points
-    sta.z __5+1
+    sta.z main__5+1
     lda #2
     ldy #0
-    sta (__5),y
+    sta (main__5),y
     ldy #OFFSET_STRUCT_POINT_Y
     lda.z i
-    sta (__5),y
+    sta (main__5),y
     // for( word i: 0..499)
     inc.z i
     bne !+
@@ -61,28 +61,28 @@ main: {
     // SCREEN[i] = points[i]
     lda.z i1
     asl
-    sta.z __3
+    sta.z main__3
     lda.z i1+1
     rol
-    sta.z __3+1
-    lda.z __3
+    sta.z main__3+1
+    lda.z main__3
     clc
     adc #<points
-    sta.z __6
-    lda.z __3+1
+    sta.z main__6
+    lda.z main__3+1
     adc #>points
-    sta.z __6+1
-    lda.z __7
+    sta.z main__6+1
+    lda.z main__7
     clc
     adc #<SCREEN
-    sta.z __7
-    lda.z __7+1
+    sta.z main__7
+    lda.z main__7+1
     adc #>SCREEN
-    sta.z __7+1
+    sta.z main__7+1
     ldy #0
   !:
-    lda (__6),y
-    sta (__7),y
+    lda (main__6),y
+    sta (main__7),y
     iny
     cpy #SIZEOF_STRUCT_POINT
     bne !-

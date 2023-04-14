@@ -363,7 +363,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __6 = 4
+    .label main__6 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -384,9 +384,9 @@ main: {
   __b1:
     // [2] main::$6 = main::i#2 & 1 -- vbuz1=vbuxx_band_vbuc1 
     lda #1
-    sax.z __6
+    sax.z main__6
     // [3] if(0!=main::$6) goto main::@2 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b2
     jmp __b3
     // main::@3
@@ -411,7 +411,7 @@ main: {
     inc.z screen+1
   !:
     // [8] if(0!=main::$6) goto main::@5 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b5
     jmp __b6
     // main::@6
@@ -529,7 +529,7 @@ Score: 1061
 .segment Code
   // main
 main: {
-    .label __6 = 4
+    .label main__6 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#3 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -547,10 +547,10 @@ main: {
     // i&1
     // [2] main::$6 = main::i#2 & 1 -- vbuz1=vbuxx_band_vbuc1 
     lda #1
-    sax.z __6
+    sax.z main__6
     // (i&1)?i+3:i*4
     // [3] if(0!=main::$6) goto main::@2 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b2
     // main::@3
     // [4] main::$2 = main::i#2 << 2 -- vbuaa=vbuxx_rol_2 
@@ -573,7 +573,7 @@ main: {
   !:
     // (i&1)?i+3:i*4
     // [8] if(0!=main::$6) goto main::@5 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b5
     // main::@6
     // [9] main::$8 = main::i#2 << 2 -- vbuaa=vbuxx_rol_2 

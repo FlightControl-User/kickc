@@ -296,7 +296,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 4
+    .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::idx#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -325,9 +325,9 @@ main: {
     asl
     // [7] main::SCREEN[main::$2] = main::$0 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __0
+    lda.z main__0
     sta SCREEN,y
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1,y
     // [8] main::idx#1 = ++ main::idx#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -437,7 +437,7 @@ Score: 502
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 4
+    .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -462,9 +462,9 @@ main: {
     asl
     // [7] main::SCREEN[main::$2] = main::$0 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __0
+    lda.z main__0
     sta SCREEN,y
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1,y
     // for(unsigned char idx : 0..128)
     // [8] main::idx#1 = ++ main::idx#2 -- vbuxx=_inc_vbuxx 

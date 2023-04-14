@@ -1769,7 +1769,7 @@ __start: {
 }
   // plex_irq
 plex_irq: {
-    .label __4 = $10
+    .label plex_irq__4 = $10
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // asm { sei  }
     sei
@@ -1797,7 +1797,7 @@ plex_irq: {
     lda RASTER
     clc
     adc #2
-    sta.z __4
+    sta.z plex_irq__4
     // [16] if(plex_show_idx>=PLEX_COUNT) goto plex_irq::@4 -- vbuz1_ge_vbuc1_then_la1 
     lda.z plex_show_idx
     cmp #PLEX_COUNT
@@ -1806,7 +1806,7 @@ plex_irq: {
     // plex_irq::@7
   __b7:
     // [17] if(plex_irq::plexFreeNextYpos1_return#0<plex_irq::$4) goto plex_irq::@3 -- vbuxx_lt_vbuz1_then_la1 
-    cpx.z __4
+    cpx.z plex_irq__4
     bcc __b3_from___b7
     jmp __b4
     // plex_irq::@4
@@ -2764,7 +2764,7 @@ __start: {
 }
   // plex_irq
 plex_irq: {
-    .label __4 = $10
+    .label plex_irq__4 = $10
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // asm
     // asm { sei  }
@@ -2790,7 +2790,7 @@ plex_irq: {
     lda RASTER
     clc
     adc #2
-    sta.z __4
+    sta.z plex_irq__4
     // while (plex_show_idx < PLEX_COUNT && rasterY < *RASTER+2)
     // [16] if(plex_show_idx>=PLEX_COUNT) goto plex_irq::@4 -- vbuz1_ge_vbuc1_then_la1 
     lda.z plex_show_idx
@@ -2798,7 +2798,7 @@ plex_irq: {
     bcs __b4
     // plex_irq::@7
     // [17] if(plex_irq::plexFreeNextYpos1_return#0<plex_irq::$4) goto plex_irq::@3 -- vbuxx_lt_vbuz1_then_la1 
-    cpx.z __4
+    cpx.z plex_irq__4
     bcc __b3
     // plex_irq::@4
   __b4:

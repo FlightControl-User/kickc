@@ -305,7 +305,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __0 = $a
+    .label main__0 = $a
     // [1] call ifunc
     // [6] phi from main to ifunc [phi:main->ifunc]
   ifunc_from_main:
@@ -316,13 +316,13 @@ main: {
   __b1:
     // [3] main::$0 = ifunc::return#2
     // [4] *SCREEN = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
-    lda.z __0+2
+    lda.z main__0+2
     sta SCREEN+2
-    lda.z __0+3
+    lda.z main__0+3
     sta SCREEN+3
     jmp __breturn
     // main::@return
@@ -514,7 +514,7 @@ Score: 2065
 .segment Code
   // main
 main: {
-    .label __0 = $a
+    .label main__0 = $a
     // ifunc(8)
     // [1] call ifunc
     // [6] phi from main to ifunc [phi:main->ifunc]
@@ -525,13 +525,13 @@ main: {
     // [3] main::$0 = ifunc::return#2
     // SCREEN[0] = ifunc(8)
     // [4] *SCREEN = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
-    lda.z __0+2
+    lda.z main__0+2
     sta SCREEN+2
-    lda.z __0+3
+    lda.z main__0+3
     sta SCREEN+3
     // main::@return
     // }

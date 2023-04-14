@@ -10,7 +10,7 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     .label lolo = 7
     .label lohi = 6
     lda #0
@@ -54,19 +54,19 @@ main: {
   __b7:
     // MAKELONG4(hihi, hilo, lohi, lolo)
     lda.z main.lolo
-    sta.z main.__4
+    sta.z main.main__4
     lda.z main.lohi
-    sta.z main.__4+1
-    sty.z main.__4+2
-    stx.z main.__4+3
+    sta.z main.main__4+1
+    sty.z main.main__4+2
+    stx.z main.main__4+3
     // *SCREEN = MAKELONG4(hihi, hilo, lohi, lolo)
-    lda.z __4
+    lda.z main__4
     sta SCREEN
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+1
-    lda.z __4+2
+    lda.z main__4+2
     sta SCREEN+2
-    lda.z __4+3
+    lda.z main__4+3
     sta SCREEN+3
     // for(char hihi=0;hihi<100;hihi++)
     inx

@@ -10,7 +10,7 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     ldx #0
   __b1:
     // for(char i=0;i<10;i++)
@@ -38,17 +38,17 @@ main: {
     txa
     clc
     adc #<$1230
-    sta.z __1
+    sta.z main__1
     lda #>$1230
     adc #0
-    sta.z __1+1
+    sta.z main__1+1
     // datas[i].w = 0x1230+i
     txa
     asl
     tay
-    lda.z __1
+    lda.z main__1
     sta datas,y
-    lda.z __1+1
+    lda.z main__1+1
     sta datas+1,y
     // for(char i=0;i<10;i++)
     inx

@@ -647,9 +647,9 @@ main: {
     lda #>SCREEN+$32
     sta.z memcpy.destination+1
     // [18] phi memcpy::source#2 = (void *)main::$5 [phi:main::@4->memcpy#2] -- pvoz1=pvoc1 
-    lda #<__5
+    lda #<main__5
     sta.z memcpy.source
-    lda #>__5
+    lda #>main__5
     sta.z memcpy.source+1
     jsr memcpy
     jmp __breturn
@@ -658,7 +658,7 @@ main: {
     // [17] return 
     rts
   .segment Data
-    __5: .text "rules"
+    main__5: .text "rules"
     .byte 0
     reigns_1: .text "reigns"
     .byte 0
@@ -962,9 +962,9 @@ main: {
     lda #>SCREEN+$32
     sta.z memcpy.destination+1
     // [18] phi memcpy::source#2 = (void *)main::$5 [phi:main::@4->memcpy#2] -- pvoz1=pvoc1 
-    lda #<__5
+    lda #<main__5
     sta.z memcpy.source
-    lda #>__5
+    lda #>main__5
     sta.z memcpy.source+1
     jsr memcpy
     // main::@return
@@ -972,7 +972,7 @@ main: {
     // [17] return 
     rts
   .segment Data
-    __5: .text "rules"
+    main__5: .text "rules"
     .byte 0
     reigns_1: .text "reigns"
     .byte 0

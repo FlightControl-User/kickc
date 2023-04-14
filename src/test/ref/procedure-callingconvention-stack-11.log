@@ -498,8 +498,8 @@ get: {
     .const OFFSET_STACK_RETURN_0 = 0
     .label return = $a
     .label v = $e
-    .label __0 = 3
-    .label __2 = 4
+    .label get__0 = 3
+    .label get__2 = 4
     // [17] get::i#0 = stackidx(char,get::OFFSET_STACK_I) -- vbuyy=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_I,x
@@ -507,7 +507,7 @@ get: {
     // [18] get::$0 = get::i#0 >> 1 -- vbuz1=vbuyy_ror_1 
     tya
     lsr
-    sta.z __0
+    sta.z get__0
     // [19] get::$1 = get::i#0 + 1 -- vbuxx=vbuyy_plus_1 
     tya
     tax
@@ -515,16 +515,16 @@ get: {
     // [20] get::$2 = get::i#0 << 1 -- vbuz1=vbuyy_rol_1 
     tya
     asl
-    sta.z __2
+    sta.z get__2
     // [21] *((char *)(struct Point *)&get::v) = get::i#0 -- _deref_pbuc1=vbuyy 
     sty.z v
     // [22] *((char *)(struct Point *)&get::v+OFFSET_STRUCT_POINT_Y) = get::$0 -- _deref_pbuc1=vbuz1 
-    lda.z __0
+    lda.z get__0
     sta.z v+OFFSET_STRUCT_POINT_Y
     // [23] *((char *)(struct Point *)&get::v+OFFSET_STRUCT_VECTOR_P2) = get::$1 -- _deref_pbuc1=vbuxx 
     stx.z v+OFFSET_STRUCT_VECTOR_P2
     // [24] *((char *)(struct Point *)&get::v+OFFSET_STRUCT_VECTOR_P2+OFFSET_STRUCT_POINT_Y) = get::$2 -- _deref_pbuc1=vbuz1 
-    lda.z __2
+    lda.z get__2
     sta.z v+OFFSET_STRUCT_VECTOR_P2+OFFSET_STRUCT_POINT_Y
     // [25] *(&get::return) = memcpy(*(&get::v), struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_STRUCT_VECTOR
@@ -781,8 +781,8 @@ get: {
     .const OFFSET_STACK_RETURN_0 = 0
     .label return = $a
     .label v = $e
-    .label __0 = 3
-    .label __2 = 4
+    .label get__0 = 3
+    .label get__2 = 4
     // [17] get::i#0 = stackidx(char,get::OFFSET_STACK_I) -- vbuyy=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_I,x
@@ -791,7 +791,7 @@ get: {
     // [18] get::$0 = get::i#0 >> 1 -- vbuz1=vbuyy_ror_1 
     tya
     lsr
-    sta.z __0
+    sta.z get__0
     // i+1
     // [19] get::$1 = get::i#0 + 1 -- vbuxx=vbuyy_plus_1 
     tya
@@ -801,17 +801,17 @@ get: {
     // [20] get::$2 = get::i#0 << 1 -- vbuz1=vbuyy_rol_1 
     tya
     asl
-    sta.z __2
+    sta.z get__2
     // struct Vector v = { {i, i/2}, {i+1, i*2} }
     // [21] *((char *)(struct Point *)&get::v) = get::i#0 -- _deref_pbuc1=vbuyy 
     sty.z v
     // [22] *((char *)(struct Point *)&get::v+OFFSET_STRUCT_POINT_Y) = get::$0 -- _deref_pbuc1=vbuz1 
-    lda.z __0
+    lda.z get__0
     sta.z v+OFFSET_STRUCT_POINT_Y
     // [23] *((char *)(struct Point *)&get::v+OFFSET_STRUCT_VECTOR_P2) = get::$1 -- _deref_pbuc1=vbuxx 
     stx.z v+OFFSET_STRUCT_VECTOR_P2
     // [24] *((char *)(struct Point *)&get::v+OFFSET_STRUCT_VECTOR_P2+OFFSET_STRUCT_POINT_Y) = get::$2 -- _deref_pbuc1=vbuz1 
-    lda.z __2
+    lda.z get__2
     sta.z v+OFFSET_STRUCT_VECTOR_P2+OFFSET_STRUCT_POINT_Y
     // return v;
     // [25] *(&get::return) = memcpy(*(&get::v), struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 

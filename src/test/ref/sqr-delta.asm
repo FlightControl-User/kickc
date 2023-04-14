@@ -9,18 +9,18 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __0 = $a
+    .label main__0 = $a
     // ifunc(8)
     jsr ifunc
     // ifunc(8)
     // SCREEN[0] = ifunc(8)
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
-    lda.z __0+2
+    lda.z main__0+2
     sta SCREEN+2
-    lda.z __0+3
+    lda.z main__0+3
     sta SCREEN+3
     // }
     rts

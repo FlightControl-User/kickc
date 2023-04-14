@@ -729,7 +729,7 @@ main: {
 // Make charset from proto chars
 // void init_font_hex(__zp(5) char *charset)
 init_font_hex: {
-    .label __0 = 3
+    .label init_font_hex__0 = 3
     .label idx = 2
     .label proto_lo = 7
     .label charset = 5
@@ -807,14 +807,14 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // [15] init_font_hex::$1 = init_font_hex::proto_lo#4[init_font_hex::i#2] << 1 -- vbuaa=pbuz1_derefidx_vbuxx_rol_1 
     txa
     tay
     lda (proto_lo),y
     asl
     // [16] init_font_hex::$2 = init_font_hex::$0 | init_font_hex::$1 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __0
+    ora.z init_font_hex__0
     // [17] init_font_hex::charset#2[init_font_hex::idx#5] = init_font_hex::$2 -- pbuz1_derefidx_vbuz2=vbuaa 
     ldy.z idx
     sta (charset),y
@@ -1055,7 +1055,7 @@ main: {
 // Make charset from proto chars
 // void init_font_hex(__zp(5) char *charset)
 init_font_hex: {
-    .label __0 = 3
+    .label init_font_hex__0 = 3
     .label idx = 2
     .label proto_lo = 7
     .label charset = 5
@@ -1123,7 +1123,7 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // proto_lo[i]<<1
     // [15] init_font_hex::$1 = init_font_hex::proto_lo#4[init_font_hex::i#2] << 1 -- vbuaa=pbuz1_derefidx_vbuxx_rol_1 
     txa
@@ -1132,7 +1132,7 @@ init_font_hex: {
     asl
     // proto_hi[i]<<4 | proto_lo[i]<<1
     // [16] init_font_hex::$2 = init_font_hex::$0 | init_font_hex::$1 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __0
+    ora.z init_font_hex__0
     // charset[idx++] = proto_hi[i]<<4 | proto_lo[i]<<1
     // [17] init_font_hex::charset#2[init_font_hex::idx#5] = init_font_hex::$2 -- pbuz1_derefidx_vbuz2=vbuaa 
     ldy.z idx

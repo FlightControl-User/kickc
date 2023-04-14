@@ -10,7 +10,7 @@
 .segment Code
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 6
     .label a = 7
     lda #0
@@ -27,9 +27,9 @@ main: {
     lda.z i
     asl
     tax
-    lda.z __0
+    lda.z main__0
     sta screen,x
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1,x
     // screen[i++] = mul8u(a,b);
     inc.z i

@@ -13,7 +13,7 @@
   .label print_line_cursor = 6
 .segment Code
 main: {
-    .label __13 = 6
+    .label main__13 = 6
     // file->bufEdit = (char*)0x4000
     lda #<$4000
     sta files
@@ -29,13 +29,13 @@ main: {
     sta ($fe),y
     // ((char *)file->bufEdit)[4] = 0xCC
     lda files
-    sta.z __13
+    sta.z main__13
     lda files+1
-    sta.z __13+1
+    sta.z main__13+1
     // writes address 0x0000 (wrong!)
     lda #$cc
     ldy #4
-    sta (__13),y
+    sta (main__13),y
     // print_cls()
   // writes address 0x4004 (right!)
     jsr print_cls

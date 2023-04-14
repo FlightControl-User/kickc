@@ -217,9 +217,9 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label i = 2
-    .label __4 = 8
-    .label __5 = 4
-    .label __6 = 6
+    .label main__4 = 8
+    .label main__5 = 4
+    .label main__6 = 6
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta fibs
@@ -254,37 +254,37 @@ main: {
     lda.z i
     clc
     adc #<fibs
-    sta.z __4
+    sta.z main__4
     lda.z i+1
     adc #>fibs
-    sta.z __4+1
+    sta.z main__4+1
     // [6] main::$5 = fibs+1 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+1
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     adc #>fibs+1
-    sta.z __5+1
+    sta.z main__5+1
     // [7] main::$3 = *main::$4 + *main::$5 -- vbuxx=_deref_pbuz1_plus__deref_pbuz2 
     ldy #0
-    lda (__4),y
+    lda (main__4),y
     clc
     ldy #0
-    adc (__5),y
+    adc (main__5),y
     tax
     // [8] main::$6 = fibs+2 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+2
-    sta.z __6
+    sta.z main__6
     lda.z i+1
     adc #>fibs+2
-    sta.z __6+1
+    sta.z main__6+1
     // [9] *main::$6 = main::$3 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
-    sta (__6),y
+    sta (main__6),y
     // [10] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -351,9 +351,9 @@ Score: 1173
   // main
 main: {
     .label i = 2
-    .label __4 = 8
-    .label __5 = 4
-    .label __6 = 6
+    .label main__4 = 8
+    .label main__5 = 4
+    .label main__6 = 6
     // fibs[0] = 0
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -388,36 +388,36 @@ main: {
     lda.z i
     clc
     adc #<fibs
-    sta.z __4
+    sta.z main__4
     lda.z i+1
     adc #>fibs
-    sta.z __4+1
+    sta.z main__4+1
     // [6] main::$5 = fibs+1 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+1
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     adc #>fibs+1
-    sta.z __5+1
+    sta.z main__5+1
     // [7] main::$3 = *main::$4 + *main::$5 -- vbuxx=_deref_pbuz1_plus__deref_pbuz2 
     ldy #0
-    lda (__4),y
+    lda (main__4),y
     clc
-    adc (__5),y
+    adc (main__5),y
     tax
     // fibs[i+2] = fibs[i]+fibs[i+1]
     // [8] main::$6 = fibs+2 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+2
-    sta.z __6
+    sta.z main__6
     lda.z i+1
     adc #>fibs+2
-    sta.z __6+1
+    sta.z main__6+1
     // [9] *main::$6 = main::$3 -- _deref_pbuz1=vbuxx 
     txa
-    sta (__6),y
+    sta (main__6),y
     // for(unsigned short i=0;i<NUM_FIBS-2;i++)
     // [10] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i

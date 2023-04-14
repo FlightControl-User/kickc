@@ -236,7 +236,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -283,18 +283,18 @@ main: {
     txa
     clc
     adc #<$1230
-    sta.z __1
+    sta.z main__1
     lda #>$1230
     adc #0
-    sta.z __1+1
+    sta.z main__1+1
     // [10] main::$3 = main::i#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
     // [11] ((unsigned int *)datas)[main::$3] = main::$1 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __1
+    lda.z main__1
     sta datas,y
-    lda.z __1+1
+    lda.z main__1+1
     sta datas+1,y
     // [12] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -359,7 +359,7 @@ Score: 771
 .segment Code
   // main
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -405,19 +405,19 @@ main: {
     txa
     clc
     adc #<$1230
-    sta.z __1
+    sta.z main__1
     lda #>$1230
     adc #0
-    sta.z __1+1
+    sta.z main__1+1
     // datas[i].w = 0x1230+i
     // [10] main::$3 = main::i#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
     // [11] ((unsigned int *)datas)[main::$3] = main::$1 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __1
+    lda.z main__1
     sta datas,y
-    lda.z __1+1
+    lda.z main__1+1
     sta datas+1,y
     // for(char i=0;i<10;i++)
     // [12] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 

@@ -12,7 +12,7 @@
   .label BORDER_COLOR = $d020
 .segment Code
 main: {
-    .label __1 = 4
+    .label main__1 = 4
     .label time_start = 7
     // asm
     sei
@@ -22,12 +22,12 @@ main: {
     // *control&0x80
     lda #$80
     and control
-    sta.z __1
+    sta.z main__1
     // *raster>>1
     lda raster
     lsr
     // unsigned char rst = (*control&0x80)|(*raster>>1)
-    ora.z __1
+    ora.z main__1
     // while (rst!=0x30)
     cmp #$30
     bne __b1

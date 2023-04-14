@@ -233,7 +233,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __0 = 4
+    .label main__0 = 4
     // [1] call strlen
     // [6] phi from main to strlen [phi:main->strlen]
   strlen_from_main:
@@ -244,7 +244,7 @@ main: {
   __b1:
     // [3] main::$0 = strlen::return#2
     // [4] *SCREEN = (char)main::$0 -- _deref_pbuc1=_byte_vwuz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
     jmp __breturn
     // main::@return
@@ -361,7 +361,7 @@ Score: 605
 .segment Code
   // main
 main: {
-    .label __0 = 4
+    .label main__0 = 4
     // strlen(STR)
     // [1] call strlen
     // [6] phi from main to strlen [phi:main->strlen]
@@ -372,7 +372,7 @@ main: {
     // [3] main::$0 = strlen::return#2
     // SCREEN [0] = (char) strlen(STR)
     // [4] *SCREEN = (char)main::$0 -- _deref_pbuc1=_byte_vwuz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
     // main::@return
     // }

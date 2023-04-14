@@ -10,19 +10,19 @@
 .segment Code
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     ldy #0
   __b1:
     // -0x30+b
     tya
     clc
     adc #-$30
-    sta.z __0
+    sta.z main__0
     // screen[b] = -0x30+b
     tya
     asl
     tax
-    lda.z __0
+    lda.z main__0
     sta screen,x
     lda #0
     sta screen+1,x

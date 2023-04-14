@@ -987,10 +987,10 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 7
-    .label __11 = 8
-    .label __21 = 9
-    .label __30 = 4
+    .label main__1 = 7
+    .label main__11 = 8
+    .label main__21 = 9
+    .label main__30 = 4
     .label chargen1 = $a
     .label charset4 = 5
     .label chargen = 2
@@ -1031,7 +1031,7 @@ main: {
     lda #$60
     ldy #0
     and (chargen),y
-    sta.z __1
+    sta.z main__1
     // [5] main::$2 = *main::chargen1#0 & $60 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$60
     ldy #0
@@ -1040,7 +1040,7 @@ main: {
     lsr
     lsr
     // [7] main::$4 = main::$1 | main::$3 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z main__1
     // [8] main::$5 = main::$4 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
     // [9] main::$6 = main::$5 >> 2 -- vbuaa=vbuaa_ror_2 
@@ -1076,7 +1076,7 @@ main: {
     lda #$18
     ldy #0
     and (chargen),y
-    sta.z __11
+    sta.z main__11
     // [16] main::$12 = *main::chargen1#0 & $18 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$18
     ldy #0
@@ -1085,7 +1085,7 @@ main: {
     lsr
     lsr
     // [18] main::$14 = main::$11 | main::$13 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __11
+    ora.z main__11
     // [19] main::$15 = main::$14 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
     // [20] main::bits#1 = bits_count[main::$15] -- vbuaa=pbuc1_derefidx_vbuaa 
@@ -1116,7 +1116,7 @@ main: {
     and (chargen),y
     // [26] main::$21 = main::$20 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __21
+    sta.z main__21
     // [27] main::$22 = *main::chargen1#0 & 6 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #6
     ldy #0
@@ -1124,7 +1124,7 @@ main: {
     // [28] main::$23 = main::$22 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
     // [29] main::$24 = main::$21 | main::$23 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __21
+    ora.z main__21
     // [30] main::bits#2 = bits_count[main::$24] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda bits_count,y
@@ -1154,13 +1154,13 @@ main: {
     // [36] main::$30 = main::$29 << 2 -- vbuz1=vbuaa_rol_2 
     asl
     asl
-    sta.z __30
+    sta.z main__30
     // [37] main::$31 = *main::chargen1#0 & 1 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #1
     ldy #0
     and (chargen1),y
     // [38] main::$32 = main::$30 | main::$31 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __30
+    ora.z main__30
     // [39] main::bits#3 = bits_count[main::$32] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda bits_count,y
@@ -1419,10 +1419,10 @@ Score: 3106
 .segment Code
   // main
 main: {
-    .label __1 = 7
-    .label __11 = 8
-    .label __21 = 9
-    .label __30 = 4
+    .label main__1 = 7
+    .label main__11 = 8
+    .label main__21 = 9
+    .label main__30 = 4
     .label chargen1 = $a
     .label charset4 = 5
     .label chargen = 2
@@ -1463,7 +1463,7 @@ main: {
     lda #$60
     ldy #0
     and (chargen),y
-    sta.z __1
+    sta.z main__1
     // *chargen1 & %01100000
     // [5] main::$2 = *main::chargen1#0 & $60 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$60
@@ -1474,7 +1474,7 @@ main: {
     lsr
     // (*chargen & %01100000) | (*chargen1 & %01100000)/4
     // [7] main::$4 = main::$1 | main::$3 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z main__1
     // ((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2
     // [8] main::$5 = main::$4 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
@@ -1511,7 +1511,7 @@ main: {
     lda #$18
     ldy #0
     and (chargen),y
-    sta.z __11
+    sta.z main__11
     // *chargen1 & %00011000
     // [16] main::$12 = *main::chargen1#0 & $18 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$18
@@ -1522,7 +1522,7 @@ main: {
     lsr
     // (*chargen & %00011000) | (*chargen1 & %00011000)/4
     // [18] main::$14 = main::$11 | main::$13 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __11
+    ora.z main__11
     // ((*chargen & %00011000) | (*chargen1 & %00011000)/4)/2
     // [19] main::$15 = main::$14 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
@@ -1555,7 +1555,7 @@ main: {
     // (*chargen & %00000110)*2
     // [26] main::$21 = main::$20 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __21
+    sta.z main__21
     // *chargen1 & %00000110
     // [27] main::$22 = *main::chargen1#0 & 6 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #6
@@ -1565,7 +1565,7 @@ main: {
     lsr
     // (*chargen & %00000110)*2 | (*chargen1 & %00000110)/2
     // [29] main::$24 = main::$21 | main::$23 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __21
+    ora.z main__21
     // bits = bits_count[((*chargen & %00000110)*2 | (*chargen1 & %00000110)/2)]
     // [30] main::bits#2 = bits_count[main::$24] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
@@ -1596,14 +1596,14 @@ main: {
     // [36] main::$30 = main::$29 << 2 -- vbuz1=vbuaa_rol_2 
     asl
     asl
-    sta.z __30
+    sta.z main__30
     // *chargen1 & %00000001
     // [37] main::$31 = *main::chargen1#0 & 1 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #1
     and (chargen1),y
     // (*chargen & %00000001)*4 | (*chargen1 & %00000001)
     // [38] main::$32 = main::$30 | main::$31 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __30
+    ora.z main__30
     // bits = bits_count[((*chargen & %00000001)*4 | (*chargen1 & %00000001))]
     // [39] main::bits#3 = bits_count[main::$32] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay

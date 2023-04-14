@@ -2450,7 +2450,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __28 = $17
+    .label main__28 = $17
     .label i = $12
     // [1] call lin16u_gen
     // [58] phi from main to lin16u_gen [phi:main->lin16u_gen]
@@ -2786,9 +2786,9 @@ main: {
     // [44] main::$28 = main::i#10 << 1 -- vbuz1=vbuz2_rol_1 
     lda.z i
     asl
-    sta.z __28
+    sta.z main__28
     // [45] print_uint::w#3 = main::lintab1[main::$28] -- vwuz1=pwuc1_derefidx_vbuz2 
-    ldy.z __28
+    ldy.z main__28
     lda lintab1,y
     sta.z print_uint.w
     lda lintab1+1,y
@@ -2817,7 +2817,7 @@ main: {
     // main::@17
   __b17:
     // [49] print_uint::w#4 = main::lintab2[main::$28] -- vwuz1=pwuc1_derefidx_vbuz2 
-    ldy.z __28
+    ldy.z main__28
     lda lintab2,y
     sta.z print_uint.w
     lda lintab2+1,y
@@ -2846,7 +2846,7 @@ main: {
     // main::@19
   __b19:
     // [53] print_uint::w#5 = main::lintab3[main::$28] -- vwuz1=pwuc1_derefidx_vbuz2 
-    ldy.z __28
+    ldy.z main__28
     lda lintab3,y
     sta.z print_uint.w
     lda lintab3+1,y
@@ -2891,7 +2891,7 @@ main: {
 // length - the number of points in a total sine wavelength (the size of the table)
 // void lin16u_gen(__zp($10) unsigned int min, __zp(4) unsigned int max, __zp($a) unsigned int *lintab, unsigned int length)
 lin16u_gen: {
-    .label __8 = 8
+    .label lin16u_gen__8 = 8
     .label ampl = 4
     .label stepi = $18
     .label stepf = 2
@@ -2991,15 +2991,15 @@ lin16u_gen: {
   __b2:
     // [73] lin16u_gen::$8 = word1  lin16u_gen::val#2 -- vwuz1=_word1_vduz2 
     lda.z val+2
-    sta.z __8
+    sta.z lin16u_gen__8
     lda.z val+3
-    sta.z __8+1
+    sta.z lin16u_gen__8+1
     // [74] *lin16u_gen::lintab#4 = lin16u_gen::$8 -- _deref_pwuz1=vwuz2 
     ldy #0
-    lda.z __8
+    lda.z lin16u_gen__8
     sta (lintab),y
     iny
-    lda.z __8+1
+    lda.z lin16u_gen__8+1
     sta (lintab),y
     // [75] lin16u_gen::val#1 = lin16u_gen::val#2 + lin16u_gen::step#0 -- vduz1=vduz1_plus_vduz2 
     clc
@@ -3427,7 +3427,7 @@ Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction lda #>0
 Removing instruction lda #>0
-Replacing instruction ldy.z __28 with TAY
+Replacing instruction ldy.z main__28 with TAY
 Removing instruction lda #>0
 Removing instruction lda #>0
 Removing instruction lda #0
@@ -3740,7 +3740,7 @@ Score: 11659
 .segment Code
   // main
 main: {
-    .label __28 = $17
+    .label main__28 = $17
     .label i = $12
     // lin16u_gen(557, 29793, lintab1, 20)
     // [1] call lin16u_gen
@@ -4019,7 +4019,7 @@ main: {
     // [44] main::$28 = main::i#10 << 1 -- vbuz1=vbuz2_rol_1 
     lda.z i
     asl
-    sta.z __28
+    sta.z main__28
     // [45] print_uint::w#3 = main::lintab1[main::$28] -- vwuz1=pwuc1_derefidx_vbuz2 
     tay
     lda lintab1,y
@@ -4045,7 +4045,7 @@ main: {
     // main::@17
     // print_uint(lintab2[i])
     // [49] print_uint::w#4 = main::lintab2[main::$28] -- vwuz1=pwuc1_derefidx_vbuz2 
-    ldy.z __28
+    ldy.z main__28
     lda lintab2,y
     sta.z print_uint.w
     lda lintab2+1,y
@@ -4069,7 +4069,7 @@ main: {
     // main::@19
     // print_uint(lintab3[i])
     // [53] print_uint::w#5 = main::lintab3[main::$28] -- vwuz1=pwuc1_derefidx_vbuz2 
-    ldy.z __28
+    ldy.z main__28
     lda lintab3,y
     sta.z print_uint.w
     lda lintab3+1,y
@@ -4108,7 +4108,7 @@ main: {
 // length - the number of points in a total sine wavelength (the size of the table)
 // void lin16u_gen(__zp($10) unsigned int min, __zp(4) unsigned int max, __zp($a) unsigned int *lintab, unsigned int length)
 lin16u_gen: {
-    .label __8 = 8
+    .label lin16u_gen__8 = 8
     .label ampl = 4
     .label stepi = $18
     .label stepf = 2
@@ -4203,16 +4203,16 @@ lin16u_gen: {
     // WORD1(val)
     // [73] lin16u_gen::$8 = word1  lin16u_gen::val#2 -- vwuz1=_word1_vduz2 
     lda.z val+2
-    sta.z __8
+    sta.z lin16u_gen__8
     lda.z val+3
-    sta.z __8+1
+    sta.z lin16u_gen__8+1
     // *lintab = WORD1(val)
     // [74] *lin16u_gen::lintab#4 = lin16u_gen::$8 -- _deref_pwuz1=vwuz2 
     ldy #0
-    lda.z __8
+    lda.z lin16u_gen__8
     sta (lintab),y
     iny
-    lda.z __8+1
+    lda.z lin16u_gen__8+1
     sta (lintab),y
     // val = val + step
     // [75] lin16u_gen::val#1 = lin16u_gen::val#2 + lin16u_gen::step#0 -- vduz1=vduz1_plus_vduz2 

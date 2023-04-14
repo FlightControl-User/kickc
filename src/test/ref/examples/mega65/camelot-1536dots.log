@@ -3457,10 +3457,10 @@ graphics_mode: {
 }
   // init_plot
 init_plot: {
-    .label __4 = 8
+    .label init_plot__4 = 8
     .label i = 4
     .label gfx = 6
-    .label __5 = 8
+    .label init_plot__5 = 8
     // [111] phi from init_plot to init_plot::@1 [phi:init_plot->init_plot::@1]
   __b1_from_init_plot:
     // [111] phi init_plot::gfx#2 = 0 [phi:init_plot->init_plot::@1#0] -- vwuz1=vwuc1 
@@ -3495,25 +3495,25 @@ init_plot: {
     // [114] init_plot::$4 = init_plot::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __4
+    sta.z init_plot__4
     lda.z i+1
     rol
-    sta.z __4+1
+    sta.z init_plot__4+1
     // [115] init_plot::$5 = GFX_OFFSET + init_plot::$4 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __5
+    lda.z init_plot__5
     clc
     adc #<GFX_OFFSET
-    sta.z __5
-    lda.z __5+1
+    sta.z init_plot__5
+    lda.z init_plot__5+1
     adc #>GFX_OFFSET
-    sta.z __5+1
+    sta.z init_plot__5+1
     // [116] *init_plot::$5 = init_plot::gfx#2 -- _deref_pwuz1=vwuz2 
     ldy #0
     lda.z gfx
-    sta (__5),y
+    sta (init_plot__5),y
     iny
     lda.z gfx+1
-    sta (__5),y
+    sta (init_plot__5),y
     // [117] init_plot::$1 = init_plot::i#2 & 7 -- vbuaa=vwuz1_band_vbuc1 
     lda #7
     and.z i
@@ -3603,17 +3603,17 @@ memset_dma: {
 }
   // render_dots
 render_dots: {
-    .label __20 = 6
-    .label __21 = $e
+    .label render_dots__20 = 6
+    .label render_dots__21 = $e
     .label idx_x1 = $a
     .label idx_x2 = $c
     .label idx_y1 = 8
     .label idx_y2 = 4
     .label i = $10
-    .label __22 = 6
-    .label __23 = $e
-    .label __24 = $14
-    .label __25 = $12
+    .label render_dots__22 = 6
+    .label render_dots__23 = $e
+    .label render_dots__24 = $14
+    .label render_dots__25 = $12
     // [134] render_dots::idx_x1#0 = sin_x1_idx -- vwuz1=vwuz2 
     // Plot some dots
     lda.z sin_x1_idx
@@ -3778,42 +3778,42 @@ render_dots: {
     // [153] render_dots::$20 = render_dots::idx_x1#3 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z idx_x1
     asl
-    sta.z __20
+    sta.z render_dots__20
     lda.z idx_x1+1
     rol
-    sta.z __20+1
+    sta.z render_dots__20+1
     // [154] render_dots::$21 = render_dots::idx_x2#3 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z idx_x2
     asl
-    sta.z __21
+    sta.z render_dots__21
     lda.z idx_x2+1
     rol
-    sta.z __21+1
+    sta.z render_dots__21+1
     // [155] render_dots::$22 = SINX1 + render_dots::$20 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __22
+    lda.z render_dots__22
     clc
     adc #<SINX1
-    sta.z __22
-    lda.z __22+1
+    sta.z render_dots__22
+    lda.z render_dots__22+1
     adc #>SINX1
-    sta.z __22+1
+    sta.z render_dots__22+1
     // [156] render_dots::$23 = SINX2 + render_dots::$21 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __23
+    lda.z render_dots__23
     clc
     adc #<SINX2
-    sta.z __23
-    lda.z __23+1
+    sta.z render_dots__23
+    lda.z render_dots__23+1
     adc #>SINX2
-    sta.z __23+1
+    sta.z render_dots__23+1
     // [157] plot::x#0 = *render_dots::$22 + *render_dots::$23 -- vwuz1=_deref_pwuz1_plus__deref_pwuz2 
     ldy #0
     clc
     lda (plot.x),y
-    adc (__23),y
+    adc (render_dots__23),y
     pha
     iny
     lda (plot.x),y
-    adc (__23),y
+    adc (render_dots__23),y
     sta.z plot.x+1
     pla
     sta.z plot.x
@@ -3821,24 +3821,24 @@ render_dots: {
     lda.z idx_y1
     clc
     adc #<SINY1
-    sta.z __24
+    sta.z render_dots__24
     lda.z idx_y1+1
     adc #>SINY1
-    sta.z __24+1
+    sta.z render_dots__24+1
     // [159] render_dots::$25 = SINY2 + render_dots::idx_y2#11 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z idx_y2
     clc
     adc #<SINY2
-    sta.z __25
+    sta.z render_dots__25
     lda.z idx_y2+1
     adc #>SINY2
-    sta.z __25+1
+    sta.z render_dots__25+1
     // [160] plot::y#0 = *render_dots::$24 + *render_dots::$25 -- vbuzz=_deref_pbuz1_plus__deref_pbuz2 
     ldy #0
-    lda (__24),y
+    lda (render_dots__24),y
     clc
     ldy #0
-    adc (__25),y
+    adc (render_dots__25),y
     taz
     // [161] call plot
     jsr plot
@@ -4023,37 +4023,37 @@ lpoke: {
 // Do a single plot on the canvas
 // void plot(__zp(6) unsigned int x, __register(Z) char y)
 plot: {
-    .label __0 = 2
-    .label __3 = 2
+    .label plot__0 = 2
+    .label plot__3 = 2
     .label x = 6
-    .label __4 = 2
+    .label plot__4 = 2
     // [181] plot::$3 = plot::x#0 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z x
     asl
-    sta.z __3
+    sta.z plot__3
     lda.z x+1
     rol
-    sta.z __3+1
+    sta.z plot__3+1
     // [182] plot::$4 = GFX_OFFSET + plot::$3 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __4
+    lda.z plot__4
     clc
     adc #<GFX_OFFSET
-    sta.z __4
-    lda.z __4+1
+    sta.z plot__4
+    lda.z plot__4+1
     adc #>GFX_OFFSET
-    sta.z __4+1
+    sta.z plot__4+1
     // [183] plot::$0 = graphics_render + *plot::$4 -- pbuz1=pbuz2_plus__deref_pwuz1 
     ldy #0
     clc
-    lda (__0),y
+    lda (plot__0),y
     adc.z graphics_render
     pha
     iny
-    lda (__0),y
+    lda (plot__0),y
     adc.z graphics_render+1
-    sta.z __0+1
+    sta.z plot__0+1
     pla
-    sta.z __0
+    sta.z plot__0
     // [184] plot::$2 = plot::x#0 & 7 -- vbuaa=vwuz1_band_vbuc1 
     lda #7
     and.z x
@@ -4061,9 +4061,9 @@ plot: {
     tax
     tza
     tay
-    lda (__0),y
+    lda (plot__0),y
     ora GFX_BIT,x
-    sta (__0),y
+    sta (plot__0),y
     jmp __breturn
     // plot::@return
   __breturn:
@@ -5241,10 +5241,10 @@ graphics_mode: {
 }
   // init_plot
 init_plot: {
-    .label __4 = 8
+    .label init_plot__4 = 8
     .label i = 4
     .label gfx = 6
-    .label __5 = 8
+    .label init_plot__5 = 8
     // [111] phi from init_plot to init_plot::@1 [phi:init_plot->init_plot::@1]
     // [111] phi init_plot::gfx#2 = 0 [phi:init_plot->init_plot::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -5275,25 +5275,25 @@ init_plot: {
     // [114] init_plot::$4 = init_plot::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __4
+    sta.z init_plot__4
     lda.z i+1
     rol
-    sta.z __4+1
+    sta.z init_plot__4+1
     // [115] init_plot::$5 = GFX_OFFSET + init_plot::$4 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __5
+    lda.z init_plot__5
     clc
     adc #<GFX_OFFSET
-    sta.z __5
-    lda.z __5+1
+    sta.z init_plot__5
+    lda.z init_plot__5+1
     adc #>GFX_OFFSET
-    sta.z __5+1
+    sta.z init_plot__5+1
     // [116] *init_plot::$5 = init_plot::gfx#2 -- _deref_pwuz1=vwuz2 
     ldy #0
     lda.z gfx
-    sta (__5),y
+    sta (init_plot__5),y
     iny
     lda.z gfx+1
-    sta (__5),y
+    sta (init_plot__5),y
     // i&7
     // [117] init_plot::$1 = init_plot::i#2 & 7 -- vbuaa=vwuz1_band_vbuc1 
     lda #7
@@ -5388,17 +5388,17 @@ memset_dma: {
 }
   // render_dots
 render_dots: {
-    .label __20 = 6
-    .label __21 = $e
+    .label render_dots__20 = 6
+    .label render_dots__21 = $e
     .label idx_x1 = $a
     .label idx_x2 = $c
     .label idx_y1 = 8
     .label idx_y2 = 4
     .label i = $10
-    .label __22 = 6
-    .label __23 = $e
-    .label __24 = $14
-    .label __25 = $12
+    .label render_dots__22 = 6
+    .label render_dots__23 = $e
+    .label render_dots__24 = $14
+    .label render_dots__25 = $12
     // unsigned int idx_x1 = sin_x1_idx
     // [134] render_dots::idx_x1#0 = sin_x1_idx -- vwuz1=vwuz2 
     // Plot some dots
@@ -5564,43 +5564,43 @@ render_dots: {
     // [153] render_dots::$20 = render_dots::idx_x1#3 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z idx_x1
     asl
-    sta.z __20
+    sta.z render_dots__20
     lda.z idx_x1+1
     rol
-    sta.z __20+1
+    sta.z render_dots__20+1
     // [154] render_dots::$21 = render_dots::idx_x2#3 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z idx_x2
     asl
-    sta.z __21
+    sta.z render_dots__21
     lda.z idx_x2+1
     rol
-    sta.z __21+1
+    sta.z render_dots__21+1
     // plot(SINX1[idx_x1]+SINX2[idx_x2], SINY1[idx_y1]+SINY2[idx_y2])
     // [155] render_dots::$22 = SINX1 + render_dots::$20 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __22
+    lda.z render_dots__22
     clc
     adc #<SINX1
-    sta.z __22
-    lda.z __22+1
+    sta.z render_dots__22
+    lda.z render_dots__22+1
     adc #>SINX1
-    sta.z __22+1
+    sta.z render_dots__22+1
     // [156] render_dots::$23 = SINX2 + render_dots::$21 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __23
+    lda.z render_dots__23
     clc
     adc #<SINX2
-    sta.z __23
-    lda.z __23+1
+    sta.z render_dots__23
+    lda.z render_dots__23+1
     adc #>SINX2
-    sta.z __23+1
+    sta.z render_dots__23+1
     // [157] plot::x#0 = *render_dots::$22 + *render_dots::$23 -- vwuz1=_deref_pwuz1_plus__deref_pwuz2 
     ldy #0
     clc
     lda (plot.x),y
-    adc (__23),y
+    adc (render_dots__23),y
     pha
     iny
     lda (plot.x),y
-    adc (__23),y
+    adc (render_dots__23),y
     sta.z plot.x+1
     pla
     sta.z plot.x
@@ -5608,23 +5608,23 @@ render_dots: {
     lda.z idx_y1
     clc
     adc #<SINY1
-    sta.z __24
+    sta.z render_dots__24
     lda.z idx_y1+1
     adc #>SINY1
-    sta.z __24+1
+    sta.z render_dots__24+1
     // [159] render_dots::$25 = SINY2 + render_dots::idx_y2#11 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z idx_y2
     clc
     adc #<SINY2
-    sta.z __25
+    sta.z render_dots__25
     lda.z idx_y2+1
     adc #>SINY2
-    sta.z __25+1
+    sta.z render_dots__25+1
     // [160] plot::y#0 = *render_dots::$24 + *render_dots::$25 -- vbuzz=_deref_pbuz1_plus__deref_pbuz2 
     ldy #0
-    lda (__24),y
+    lda (render_dots__24),y
     clc
-    adc (__25),y
+    adc (render_dots__25),y
     taz
     // [161] call plot
     jsr plot
@@ -5797,38 +5797,38 @@ lpoke: {
 // Do a single plot on the canvas
 // void plot(__zp(6) unsigned int x, __register(Z) char y)
 plot: {
-    .label __0 = 2
-    .label __3 = 2
+    .label plot__0 = 2
+    .label plot__3 = 2
     .label x = 6
-    .label __4 = 2
+    .label plot__4 = 2
     // graphics_render + GFX_OFFSET[x]
     // [181] plot::$3 = plot::x#0 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z x
     asl
-    sta.z __3
+    sta.z plot__3
     lda.z x+1
     rol
-    sta.z __3+1
+    sta.z plot__3+1
     // [182] plot::$4 = GFX_OFFSET + plot::$3 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __4
+    lda.z plot__4
     clc
     adc #<GFX_OFFSET
-    sta.z __4
-    lda.z __4+1
+    sta.z plot__4
+    lda.z plot__4+1
     adc #>GFX_OFFSET
-    sta.z __4+1
+    sta.z plot__4+1
     // [183] plot::$0 = graphics_render + *plot::$4 -- pbuz1=pbuz2_plus__deref_pwuz1 
     ldy #0
     clc
-    lda (__0),y
+    lda (plot__0),y
     adc.z graphics_render
     pha
     iny
-    lda (__0),y
+    lda (plot__0),y
     adc.z graphics_render+1
-    sta.z __0+1
+    sta.z plot__0+1
     pla
-    sta.z __0
+    sta.z plot__0
     // x&7
     // [184] plot::$2 = plot::x#0 & 7 -- vbuaa=vwuz1_band_vbuc1 
     lda #7
@@ -5838,9 +5838,9 @@ plot: {
     tax
     tza
     tay
-    lda (__0),y
+    lda (plot__0),y
     ora GFX_BIT,x
-    sta (__0),y
+    sta (plot__0),y
     // plot::@return
     // }
     // [186] return 

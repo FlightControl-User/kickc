@@ -15,15 +15,15 @@ plus: {
     .label a = 2
     .label b = 4
     .label return = 2
-    .label __0 = 2
+    .label plus__0 = 2
     // a+b
     clc
-    lda.z __0
+    lda.z plus__0
     adc.z b
-    sta.z __0
-    lda.z __0+1
+    sta.z plus__0
+    lda.z plus__0+1
     adc.z b+1
-    sta.z __0+1
+    sta.z plus__0+1
     // return a+b;
     // }
     rts

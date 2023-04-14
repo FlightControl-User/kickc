@@ -9,12 +9,12 @@
 .segment Code
 main: {
     .label screen = $400
-    .label __4 = 2
-    .label __6 = 6
+    .label main__4 = 2
+    .label main__6 = 6
     .label line = 8
-    .label __7 = 4
-    .label __8 = 2
-    .label __9 = 6
+    .label main__7 = 4
+    .label main__8 = 2
+    .label main__9 = 6
     lda #<0
     sta.z line
     sta.z line+1
@@ -41,21 +41,21 @@ main: {
     txa
     clc
     adc.z line
-    sta.z __6
+    sta.z main__6
     lda #0
     adc.z line+1
-    sta.z __6+1
+    sta.z main__6+1
     // screen[line+c] = ' '
-    lda.z __9
+    lda.z main__9
     clc
     adc #<screen
-    sta.z __9
-    lda.z __9+1
+    sta.z main__9
+    lda.z main__9+1
     adc #>screen
-    sta.z __9+1
+    sta.z main__9+1
     lda #' '
     ldy #0
-    sta (__9),y
+    sta (main__9),y
     // for (byte c=0; c<40; ++c)
     inx
     jmp __b5
@@ -79,28 +79,28 @@ main: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z main__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z main__4+1
     // screen[line+c] = screen[line+c+40]
-    lda.z __4
+    lda.z main__4
     clc
     adc #<screen+$28
-    sta.z __7
-    lda.z __4+1
+    sta.z main__7
+    lda.z main__4+1
     adc #>screen+$28
-    sta.z __7+1
-    lda.z __8
+    sta.z main__7+1
+    lda.z main__8
     clc
     adc #<screen
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>screen
-    sta.z __8+1
+    sta.z main__8+1
     ldy #0
-    lda (__7),y
-    sta (__8),y
+    lda (main__7),y
+    sta (main__8),y
     // for (byte c=0; c<40; ++c)
     inx
     jmp __b2

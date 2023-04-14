@@ -252,7 +252,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -267,9 +267,9 @@ main: {
     // [2] main::$4 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __4
+    sta.z main__4
     // [3] ((char *)points)[main::$4] = main::i#2 -- pbuc1_derefidx_vbuz1=vbuxx 
-    ldy.z __4
+    ldy.z main__4
     txa
     sta points,y
     // [4] main::$0 = main::i#2 + 1 -- vbuyy=vbuxx_plus_1 
@@ -278,7 +278,7 @@ main: {
     iny
     // [5] ((char *)points+OFFSET_STRUCT_POINT_Y)[main::$4] = main::$0 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __4
+    ldy.z main__4
     sta points+OFFSET_STRUCT_POINT_Y,y
     // [6] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -326,7 +326,7 @@ Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Replacing instruction ldy.z __4 with TAY
+Replacing instruction ldy.z main__4 with TAY
 Replacing label __b1_from___b1 with __b1
 Replacing label __b2_from___b2 with __b2
 Removing instruction __b1_from___b1:
@@ -382,7 +382,7 @@ Score: 746
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -394,7 +394,7 @@ main: {
     // [2] main::$4 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __4
+    sta.z main__4
     // [3] ((char *)points)[main::$4] = main::i#2 -- pbuc1_derefidx_vbuz1=vbuxx 
     tay
     txa
@@ -407,7 +407,7 @@ main: {
     // points[i].y = i+1
     // [5] ((char *)points+OFFSET_STRUCT_POINT_Y)[main::$4] = main::$0 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __4
+    ldy.z main__4
     sta points+OFFSET_STRUCT_POINT_Y,y
     // for( byte i: 0..4)
     // [6] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 

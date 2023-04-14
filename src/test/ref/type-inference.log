@@ -161,7 +161,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -177,13 +177,13 @@ main: {
     tya
     clc
     adc #-$30
-    sta.z __0
+    sta.z main__0
     // [3] main::$2 = main::b#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [4] main::screen[main::$2] = main::$0 -- pwuc1_derefidx_vbuxx=vbuz1 
-    lda.z __0
+    lda.z main__0
     sta screen,x
     lda #0
     sta screen+1,x
@@ -246,7 +246,7 @@ Score: 391
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -259,14 +259,14 @@ main: {
     tya
     clc
     adc #-$30
-    sta.z __0
+    sta.z main__0
     // screen[b] = -0x30+b
     // [3] main::$2 = main::b#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [4] main::screen[main::$2] = main::$0 -- pwuc1_derefidx_vbuxx=vbuz1 
-    lda.z __0
+    lda.z main__0
     sta screen,x
     lda #0
     sta screen+1,x

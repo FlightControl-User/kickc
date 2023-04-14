@@ -54,7 +54,7 @@ benchmarkCountdownFor: {
     jmp __b3
 }
 benchmarkLandscape: {
-    .label __5 = $82
+    .label benchmarkLandscape__5 = $82
     .label screenAddress = $80
     .label z = $86
     .label stop = $84
@@ -128,7 +128,7 @@ benchmarkLandscape: {
     lda #$f
     ldy #0
     and (screenAddress),y
-    sta.z __5
+    sta.z benchmarkLandscape__5
     // uc << 4
     lda.z c
     asl
@@ -136,7 +136,7 @@ benchmarkLandscape: {
     asl
     asl
     // ((*screenAddress) & 0xf) | (uc << 4)
-    ora.z __5
+    ora.z benchmarkLandscape__5
     // *screenAddress = ((*screenAddress) & 0xf) | (uc << 4)
     sta (screenAddress),y
     // screenAddress += 40

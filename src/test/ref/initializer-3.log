@@ -247,7 +247,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 3
+    .label main__4 = 3
     .label idx = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -271,16 +271,16 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // [4] main::SCREEN[main::idx#4] = ((char *)points)[main::$4] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
-    ldy.z __4
+    ldy.z main__4
     lda points,y
     ldy.z idx
     sta SCREEN,y
     // [5] main::idx#1 = ++ main::idx#4 -- vbuz1=_inc_vbuz1 
     inc.z idx
     // [6] main::$0 = byte0  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte0_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y,y
     // [7] main::SCREEN[main::idx#1] = main::$0 -- pbuc1_derefidx_vbuz1=vbuaa 
     ldy.z idx
@@ -288,7 +288,7 @@ main: {
     // [8] main::idx#2 = ++ main::idx#1 -- vbuz1=_inc_vbuz1 
     inc.z idx
     // [9] main::$1 = byte1  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte1_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y+1,y
     // [10] main::SCREEN[main::idx#2] = main::$1 -- pbuc1_derefidx_vbuz1=vbuaa 
     ldy.z idx
@@ -320,7 +320,7 @@ Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Replacing instruction ldx #0 with TAX
-Replacing instruction ldy.z __4 with TAY
+Replacing instruction ldy.z main__4 with TAY
 Replacing label __b1_from___b1 with __b1
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
@@ -377,7 +377,7 @@ Score: 896
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 3
+    .label main__4 = 3
     .label idx = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#4 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -398,7 +398,7 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // [4] main::SCREEN[main::idx#4] = ((char *)points)[main::$4] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
     tay
     lda points,y
@@ -409,7 +409,7 @@ main: {
     inc.z idx
     // BYTE0(points[i].y)
     // [6] main::$0 = byte0  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte0_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y,y
     // SCREEN[idx++] = BYTE0(points[i].y)
     // [7] main::SCREEN[main::idx#1] = main::$0 -- pbuc1_derefidx_vbuz1=vbuaa 
@@ -420,7 +420,7 @@ main: {
     inc.z idx
     // BYTE1(points[i].y)
     // [9] main::$1 = byte1  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte1_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y+1,y
     // SCREEN[idx++] = BYTE1(points[i].y)
     // [10] main::SCREEN[main::idx#2] = main::$1 -- pbuc1_derefidx_vbuz1=vbuaa 

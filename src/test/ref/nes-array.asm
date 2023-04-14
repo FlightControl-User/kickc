@@ -14,8 +14,8 @@ main: {
     .label SCREEN = $400
     .label y1 = 4
     .label y2 = 6
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // int y1 = 0x1234
     lda #<$1234
     sta.z y1
@@ -35,9 +35,9 @@ main: {
     jsr foo
     // foo(1, &y1)
     // *SCREEN++ = foo(1, &y1)
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // foo(2, &y2)
     lda #<y2
@@ -48,9 +48,9 @@ main: {
     jsr foo
     // foo(2, &y2)
     // *SCREEN++ = foo(2, &y2)
-    lda.z __1
+    lda.z main__1
     sta SCREEN+SIZEOF_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+SIZEOF_INT+1
     // }
     rts

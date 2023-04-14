@@ -2520,9 +2520,9 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __0 = $e
-    .label __14 = 2
-    .label __15 = 2
+    .label main__0 = $e
+    .label main__14 = 2
+    .label main__15 = 2
     // [0] *(PRIMES+1*SIZEOF_UNSIGNED_INT) = 2 -- _deref_pwuc1=vbuc2 
     lda #<2
     sta PRIMES+1*SIZEOF_UNSIGNED_INT
@@ -2581,10 +2581,10 @@ main: {
     // [9] main::$0 = mul8u::return#2
     // [10] if(potential#15<=main::$0) goto main::@2 -- vwuz1_le_vwuz2_then_la1 
     lda.z potential+1
-    cmp.z __0+1
+    cmp.z main__0+1
     bne !+
     lda.z potential
-    cmp.z __0
+    cmp.z main__0
     beq __b2_from___b8
   !:
     bcc __b2_from___b8
@@ -2680,25 +2680,25 @@ main: {
     // [25] main::$14 = prime_idx#1 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z prime_idx
     asl
-    sta.z __14
+    sta.z main__14
     lda.z prime_idx+1
     rol
-    sta.z __14+1
+    sta.z main__14+1
     // [26] main::$15 = PRIMES + main::$14 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __15
+    lda.z main__15
     clc
     adc #<PRIMES
-    sta.z __15
-    lda.z __15+1
+    sta.z main__15
+    lda.z main__15+1
     adc #>PRIMES
-    sta.z __15+1
+    sta.z main__15+1
     // [27] *main::$15 = potential#11 -- _deref_pwuz1=vwuz2 
     ldy #0
     lda.z potential
-    sta (__15),y
+    sta (main__15),y
     iny
     lda.z potential+1
-    sta (__15),y
+    sta (main__15),y
     // [28] print_uint_decimal::w#0 = potential#11
     // [29] call print_uint_decimal
     jsr print_uint_decimal
@@ -3576,9 +3576,9 @@ Score: 139370
 .segment Code
   // main
 main: {
-    .label __0 = $e
-    .label __14 = 2
-    .label __15 = 2
+    .label main__0 = $e
+    .label main__14 = 2
+    .label main__15 = 2
     // PRIMES[1] = 2
     // [0] *(PRIMES+1*SIZEOF_UNSIGNED_INT) = 2 -- _deref_pwuc1=vbuc2 
     lda #<2
@@ -3636,10 +3636,10 @@ main: {
     // if(potential > mul8u(p, p))
     // [10] if(potential#15<=main::$0) goto main::@2 -- vwuz1_le_vwuz2_then_la1 
     lda.z potential+1
-    cmp.z __0+1
+    cmp.z main__0+1
     bne !+
     lda.z potential
-    cmp.z __0
+    cmp.z main__0
     beq __b2
   !:
     bcc __b2
@@ -3725,25 +3725,25 @@ main: {
     // [25] main::$14 = prime_idx#1 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z prime_idx
     asl
-    sta.z __14
+    sta.z main__14
     lda.z prime_idx+1
     rol
-    sta.z __14+1
+    sta.z main__14+1
     // [26] main::$15 = PRIMES + main::$14 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __15
+    lda.z main__15
     clc
     adc #<PRIMES
-    sta.z __15
-    lda.z __15+1
+    sta.z main__15
+    lda.z main__15+1
     adc #>PRIMES
-    sta.z __15+1
+    sta.z main__15+1
     // [27] *main::$15 = potential#11 -- _deref_pwuz1=vwuz2 
     ldy #0
     lda.z potential
-    sta (__15),y
+    sta (main__15),y
     iny
     lda.z potential+1
-    sta (__15),y
+    sta (main__15),y
     // print_uint_decimal(potential)
     // [28] print_uint_decimal::w#0 = potential#11
     // [29] call print_uint_decimal

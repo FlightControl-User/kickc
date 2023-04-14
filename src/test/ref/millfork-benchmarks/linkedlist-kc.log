@@ -1526,7 +1526,7 @@ __start: {
 }
   // main
 main: {
-    .label __5 = 6
+    .label main__5 = 6
     .label i = $a
     // [6] call start
     jsr start
@@ -1606,7 +1606,7 @@ main: {
   __b6:
     // [16] main::$5 = sum::return#2
     // [17] print_char::ch#2 = (char)main::$5 -- vbuaa=_byte_vwuz1 
-    lda.z __5
+    lda.z main__5
     // [18] call print_char
     // [40] phi from main::@6 to print_char [phi:main::@6->print_char]
   print_char_from___b6:
@@ -1803,17 +1803,17 @@ end: {
 }
   // alloc
 alloc: {
-    .label __1 = 4
+    .label alloc__1 = 4
     .label return = 4
     // [53] alloc::$1 = free_#24 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z free_
     asl
-    sta.z __1
+    sta.z alloc__1
     lda.z free_+1
     rol
-    sta.z __1+1
-    asl.z __1
-    rol.z __1+1
+    sta.z alloc__1+1
+    asl.z alloc__1
+    rol.z alloc__1+1
     // [54] alloc::return#0 = heap + alloc::$1 -- pssz1=pssc1_plus_vwuz1 
     lda.z return
     clc
@@ -2177,7 +2177,7 @@ __start: {
 }
   // main
 main: {
-    .label __5 = 6
+    .label main__5 = 6
     .label i = $a
     // start()
     // [6] call start
@@ -2241,7 +2241,7 @@ main: {
     // [16] main::$5 = sum::return#2
     // print_char((byte)sum())
     // [17] print_char::ch#2 = (char)main::$5 -- vbuaa=_byte_vwuz1 
-    lda.z __5
+    lda.z main__5
     // [18] call print_char
     // [40] phi from main::@6 to print_char [phi:main::@6->print_char]
     // [40] phi print_char_cursor#27 = print_char_cursor#48 [phi:main::@6->print_char#0] -- register_copy 
@@ -2434,18 +2434,18 @@ end: {
 }
   // alloc
 alloc: {
-    .label __1 = 4
+    .label alloc__1 = 4
     .label return = 4
     // heap + free_
     // [53] alloc::$1 = free_#24 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z free_
     asl
-    sta.z __1
+    sta.z alloc__1
     lda.z free_+1
     rol
-    sta.z __1+1
-    asl.z __1
-    rol.z __1+1
+    sta.z alloc__1+1
+    asl.z alloc__1
+    rol.z alloc__1+1
     // [54] alloc::return#0 = heap + alloc::$1 -- pssz1=pssc1_plus_vwuz1 
     lda.z return
     clc

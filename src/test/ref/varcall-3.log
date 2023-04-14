@@ -213,15 +213,15 @@ plus: {
     .label a = 2
     .label b = 4
     .label return = 2
-    .label __0 = 2
+    .label plus__0 = 2
     // [0] plus::$0 = plus::a + plus::b -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __0
+    lda.z plus__0
     adc.z b
-    sta.z __0
-    lda.z __0+1
+    sta.z plus__0
+    lda.z plus__0+1
     adc.z b+1
-    sta.z __0+1
+    sta.z plus__0+1
     // [1] plus::return = plus::$0
     jmp __breturn
     // plus::@return
@@ -330,16 +330,16 @@ plus: {
     .label a = 2
     .label b = 4
     .label return = 2
-    .label __0 = 2
+    .label plus__0 = 2
     // a+b
     // [0] plus::$0 = plus::a + plus::b -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __0
+    lda.z plus__0
     adc.z b
-    sta.z __0
-    lda.z __0+1
+    sta.z plus__0
+    lda.z plus__0+1
     adc.z b+1
-    sta.z __0+1
+    sta.z plus__0+1
     // return a+b;
     // [1] plus::return = plus::$0
     // plus::@return

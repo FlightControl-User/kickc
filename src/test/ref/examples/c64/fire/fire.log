@@ -1867,16 +1867,16 @@ fillscreen: {
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
   __b1_from_makecharset:
     // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
@@ -1971,36 +1971,36 @@ makecharset: {
   __b10:
     // [41] makecharset::$17 = (unsigned int)makecharset::c#2 -- vwuz1=_word_vbuz2 
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
+    sta.z makecharset__17+1
     // [42] makecharset::$15 = makecharset::$17 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     // [45] *makecharset::$18 = makecharset::b#2 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // [46] makecharset::i#1 = ++ makecharset::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
     // [36] phi from makecharset::@10 to makecharset::@6 [phi:makecharset::@10->makecharset::@6]
@@ -2032,10 +2032,10 @@ makecharset: {
     adc.z ii
     // [52] makecharset::$13 = makecharset::$12 & 7 -- vbuz1=vbuaa_band_vbuc1 
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] -- vbuyy=vbuyy_plus_pbuc1_derefidx_vbuz1 
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay
@@ -2692,16 +2692,16 @@ fillscreen: {
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
     // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
     lda #<CHARSET
@@ -2797,38 +2797,38 @@ makecharset: {
     // ((unsigned short)c) << 3
     // [41] makecharset::$17 = (unsigned int)makecharset::c#2 -- vwuz1=_word_vbuz2 
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
+    sta.z makecharset__17+1
     // [42] makecharset::$15 = makecharset::$17 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // (((unsigned short)c) << 3) + i
     // [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // (charset + (1 * 8)) [(((unsigned short)c) << 3) + i] = b
     // [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     // [45] *makecharset::$18 = makecharset::b#2 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // for (unsigned char bc = 0, i = 0; i < 8; i++)
     // [46] makecharset::i#1 = ++ makecharset::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -2864,11 +2864,11 @@ makecharset: {
     // (ii + (i & 1)) & 0x7
     // [52] makecharset::$13 = makecharset::$12 & 7 -- vbuz1=vbuaa_band_vbuc1 
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // b += bittab[(ii + (i & 1)) & 0x7]
     // [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] -- vbuyy=vbuyy_plus_pbuc1_derefidx_vbuz1 
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay

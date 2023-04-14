@@ -18,13 +18,13 @@ main: {
     .label du = $16
     .label ds = $1a
     .label ptr = $1e
-    .label __0 = 2
-    .label __1 = 4
-    .label __2 = 6
-    .label __3 = 8
-    .label __4 = $a
-    .label __5 = $c
-    .label __6 = $e
+    .label main__0 = 2
+    .label main__1 = 4
+    .label main__2 = 6
+    .label main__3 = 8
+    .label main__4 = $a
+    .label main__5 = $c
+    .label main__6 = $e
     // volatile unsigned char bu = 7
     lda #7
     sta.z bu
@@ -74,76 +74,76 @@ main: {
     sta SCREEN+1*SIZEOF_UNSIGNED_INT+1
     // WORD0(bu)
     lda.z bu
-    sta.z __0
+    sta.z main__0
     lda #0
-    sta.z __0+1
+    sta.z main__0+1
     // SCREEN[i++] = WORD0(bu)
-    lda.z __0
+    lda.z main__0
     sta SCREEN+2*SIZEOF_UNSIGNED_INT
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+2*SIZEOF_UNSIGNED_INT+1
     // WORD0(bs)
     lda.z bs
-    sta.z __1
+    sta.z main__1
     ora #$7f
     bmi !+
     lda #0
   !:
-    sta.z __1+1
+    sta.z main__1+1
     // SCREEN[i++] = WORD0(bs)
-    lda.z __1
+    lda.z main__1
     sta SCREEN+3*SIZEOF_UNSIGNED_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+3*SIZEOF_UNSIGNED_INT+1
     // WORD0(wu)
     lda.z wu
-    sta.z __2
+    sta.z main__2
     lda.z wu+1
-    sta.z __2+1
+    sta.z main__2+1
     // SCREEN[i++] = WORD0(wu)
-    lda.z __2
+    lda.z main__2
     sta SCREEN+4*SIZEOF_UNSIGNED_INT
-    lda.z __2+1
+    lda.z main__2+1
     sta SCREEN+4*SIZEOF_UNSIGNED_INT+1
     // WORD0(ws)
     lda.z ws
-    sta.z __3
+    sta.z main__3
     lda.z ws+1
-    sta.z __3+1
+    sta.z main__3+1
     // SCREEN[i++] = WORD0(ws)
-    lda.z __3
+    lda.z main__3
     sta SCREEN+5*SIZEOF_UNSIGNED_INT
-    lda.z __3+1
+    lda.z main__3+1
     sta SCREEN+5*SIZEOF_UNSIGNED_INT+1
     // WORD0(du)
     lda.z du
-    sta.z __4
+    sta.z main__4
     lda.z du+1
-    sta.z __4+1
+    sta.z main__4+1
     // SCREEN[i++] = WORD0(du)
-    lda.z __4
+    lda.z main__4
     sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
     // WORD0(ds)
     lda.z ds
-    sta.z __5
+    sta.z main__5
     lda.z ds+1
-    sta.z __5+1
+    sta.z main__5+1
     // SCREEN[i++] = WORD0(ds)
-    lda.z __5
+    lda.z main__5
     sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
+    lda.z main__5+1
     sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
     // WORD0(ptr)
     lda.z ptr
-    sta.z __6
+    sta.z main__6
     lda.z ptr+1
-    sta.z __6+1
+    sta.z main__6+1
     // SCREEN[i++] = WORD0(ptr)
-    lda.z __6
+    lda.z main__6
     sta SCREEN+8*SIZEOF_UNSIGNED_INT
-    lda.z __6+1
+    lda.z main__6+1
     sta SCREEN+8*SIZEOF_UNSIGNED_INT+1
     // }
     rts

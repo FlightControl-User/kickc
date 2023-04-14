@@ -12,7 +12,7 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __4 = 3
+    .label main__4 = 3
     .label idx = 2
     lda #0
     sta.z idx
@@ -24,7 +24,7 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     tay
     lda points,y
     ldy.z idx
@@ -32,7 +32,7 @@ main: {
     // SCREEN[idx++] = points[i].x;
     inc.z idx
     // BYTE0(points[i].y)
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y,y
     // SCREEN[idx++] = BYTE0(points[i].y)
     ldy.z idx
@@ -40,7 +40,7 @@ main: {
     // SCREEN[idx++] = BYTE0(points[i].y);
     inc.z idx
     // BYTE1(points[i].y)
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y+1,y
     // SCREEN[idx++] = BYTE1(points[i].y)
     ldy.z idx

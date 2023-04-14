@@ -12,10 +12,10 @@
   .const OFFSET_STRUCT_BALL_SYM = 2
 .segment Code
 main: {
-    .label __2 = 2
-    .label __8 = 2
+    .label main__2 = 2
+    .label main__8 = 2
     .label i = 4
-    .label __10 = 2
+    .label main__10 = 2
     lda #<0
     sta.z i
     sta.z i+1
@@ -33,41 +33,41 @@ main: {
     // balls[i].pos += balls[i].vel
     lda.z i
     asl
-    sta.z __10
+    sta.z main__10
     lda.z i+1
     rol
-    sta.z __10+1
+    sta.z main__10+1
     clc
-    lda.z __2
+    lda.z main__2
     adc.z i
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc.z i+1
-    sta.z __2+1
-    lda.z __8
+    sta.z main__2+1
+    lda.z main__8
     clc
     adc #<balls
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>balls
-    sta.z __8+1
+    sta.z main__8+1
     ldy #0
-    lda (__8),y
+    lda (main__8),y
     ldy #OFFSET_STRUCT_BALL_VEL
     clc
-    adc (__8),y
+    adc (main__8),y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // balls[i].vel += 10
     lda #$a
     ldy #OFFSET_STRUCT_BALL_VEL
     clc
-    adc (__8),y
-    sta (__8),y
+    adc (main__8),y
+    sta (main__8),y
     // balls[i].sym ='*'
     lda #'*'
     ldy #OFFSET_STRUCT_BALL_SYM
-    sta (__8),y
+    sta (main__8),y
     // for(unsigned short i=0;i<NUM_BALLS;i++)
     inc.z i
     bne !+

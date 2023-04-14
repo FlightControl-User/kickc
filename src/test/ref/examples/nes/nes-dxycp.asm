@@ -102,11 +102,11 @@ __start: {
 }
 // NMI Called when the PPU refreshes the screen (also known as the V-Blank period)
 vblank: {
-    .label __17 = $a
-    .label __19 = $a
-    .label __23 = 9
-    .label __25 = 9
-    .label __28 = $d
+    .label vblank__17 = $a
+    .label vblank__19 = $a
+    .label vblank__23 = 9
+    .label vblank__25 = 9
+    .label vblank__28 = $d
     .label y_idx = $c
     .label x_idx = $a
     .label x_idx_2 = 9
@@ -189,10 +189,10 @@ vblank: {
     lda.z s
     asl
     asl
-    sta.z __28
+    sta.z vblank__28
     ldy.z y_idx
     lda SINTABLE_240,y
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER,y
     // y_idx -= 4
     lax.z y_idx
@@ -205,38 +205,38 @@ vblank: {
     clc
     adc SINTABLE_64,y
     // SPRITE_BUFFER[s].x = SINTABLE_184[x_idx] + SINTABLE_64[x_idx_2]
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X,y
     // (x_idx<3) ? x_idx+236 : x_idx-3
     lda.z x_idx
     cmp #3
     bcc __b8
-    lax.z __17
+    lax.z vblank__17
     axs #3
-    stx.z __17
+    stx.z vblank__17
   __b10:
     // (x_idx_2>=86) ? x_idx_2-86 : x_idx_2+3
     lda.z x_idx_2
     cmp #$56
     bcs __b11
-    lax.z __23
+    lax.z vblank__23
     axs #-[3]
-    stx.z __23
+    stx.z vblank__23
   __b13:
     // for(char s=0;s<0x40;s++)
     inc.z s
     jmp __b6
   __b11:
     // (x_idx_2>=86) ? x_idx_2-86 : x_idx_2+3
-    lax.z __25
+    lax.z vblank__25
     axs #$56
-    stx.z __25
+    stx.z vblank__25
     jmp __b13
   __b8:
     // (x_idx<3) ? x_idx+236 : x_idx-3
-    lax.z __19
+    lax.z vblank__19
     axs #-[$ec]
-    stx.z __19
+    stx.z vblank__19
     jmp __b10
 }
 // RESET Called when the NES is reset, including when it is turned on.
@@ -366,7 +366,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = 8
+    .label readJoy1__1 = 8
     // APU->JOY1 = 1
     // Latch the controller buttons
     lda #1
@@ -384,12 +384,12 @@ readJoy1: {
   __b2:
     // joy<<1
     asl
-    sta.z __1
+    sta.z readJoy1__1
     // APU->JOY1&1
     lda #1
     and APU+OFFSET_STRUCT_RICOH_2A03_JOY1
     // joy = joy<<1 | APU->JOY1&1
-    ora.z __1
+    ora.z readJoy1__1
     // for(char i=0;i<8;i++)
     inx
     jmp __b1
