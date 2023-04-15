@@ -1026,7 +1026,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 // Displays raster bars in the border
   // Upstart
 .cpu _65c02
-  // Commodore 64 PRG executable file
+  // Commodore Commander X16 PRG executable file
 .file [name="cx16-rasterbars.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$0801]
@@ -1613,7 +1613,7 @@ Score: 5794
 // Displays raster bars in the border
   // Upstart
 .cpu _65c02
-  // Commodore 64 PRG executable file
+  // Commodore Commander X16 PRG executable file
 .file [name="cx16-rasterbars.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$0801]
