@@ -23,7 +23,6 @@ Added struct type cast to parameter value list call printf_uint(&snputc, $b, (st
 Added struct type cast to parameter value list call printf_slong(&snputc, $153158e, (struct printf_format_number){ 0, 0, 0, 0, 0, DECIMAL })
 Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
-Eliminating unused variable with no statement rand_state
 Eliminating unused variable with no statement gotoxy::$4
 Eliminating unused variable with no statement main::$0
 Eliminating unused variable with no statement main::$2

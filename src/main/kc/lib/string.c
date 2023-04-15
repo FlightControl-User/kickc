@@ -3,15 +3,25 @@
 #include <string.h>
 #include <ctype.h>
 
-// Copy block of memory (forwards)
-// Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
-void* memcpy_fast( void* destination, void* source, char num ) {
-    char* src = source;
-    char* dst = destination;
-    while(num) {
-        *dst++ = *src++;
+/**
+ * @brief Fast copy of data from a source to a destination memory address.
+ * Since the amount of bytes to be copied is a byte long, it can be executed very fast.
+ * The parameter num can have a value 0, which in case is equal to 256,
+ * which allows 256 bytes to be copied using one single byte counter!
+ * Depending on the optimization of the compiler, this implementation can
+ * result in very fast code, but it should be inlined!
+ * 
+ * @param destination The memory address as the destination.
+ * @param source The memory address as the source.
+ * @param num The amount of bytes to be copied. A value of 0 will copy 256 bytes!!!
+ * @return void* The resulting destination memory address.
+ */
+char* memcpy_fast(char* destination, char* source, unsigned char num) {
+    do {
+        *(destination+num) = *(source+num);
         num--;
-    }
+    } while(num);
+
     return destination;
 }
 
@@ -49,14 +59,26 @@ void *memset(void *str, char c, size_t num) {
     return str;
 }
 
-// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-void *memset_fast(void *str, char c, unsigned char num) {
-    if(num>0) {
-        char* end = (char*)str + num;
-        for(char* dst = str; dst!=end; dst++)
-            *dst = c;
-    }
-    return str;
+/**
+ * @brief Fast initialization of an area pointed by a destination memory address to one value c.
+ * Since the amount of bytes to be initialized is a byte long, it can be executed very fast.
+ * The parameter num can have a value 0, which in case is equal to 256,
+ * which allows 256 bytes to be copied using one single byte counter!
+ * Depending on the optimization of the compiler, this implementation can
+ * result in very fast code, but it should be inlined!
+ * 
+ * @param destination The destination memory address as the start of the memory area.
+ * @param c The byte value initializing the memory area..
+ * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
+ * @return void* The resulting destination memory address.
+ */
+char* memset_fast(char* destination, char c, unsigned char num) {
+    do {
+        *(destination+num) = c;
+        num--;
+    } while(num);
+
+    return destination;
 }
 
 // Copies the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).

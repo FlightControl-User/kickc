@@ -9,7 +9,6 @@ Eliminating unused variable with no statement bitmap_line::$11
 Eliminating unused variable with no statement bitmap_line::$15
 Eliminating unused variable with no statement bitmap_line::$20
 Eliminating unused variable with no statement memset::$2
-Eliminating unused variable with no statement rand_state
 
 CONTROL FLOW GRAPH SSA
 

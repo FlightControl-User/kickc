@@ -82,26 +82,3 @@ const char GREY = 0xc;
 const char LIGHT_GREEN = 0xd;
 const char LIGHT_BLUE = 0xe;
 const char LIGHT_GREY = 0xf;
-
-// /// Get the value to store into D018 to display a specific screen and charset/bitmap
-// /// Optimized for ASM from (char)((((unsigned int)screen&0x3fff)/0x40)|(((unsigned int)charset&0x3fff)/0x400));
-// char toD018(char*  screen, char*  gfx);
-
-// /// Get the value to store into DD00 (CIA 2 port A) to choose a specific VIC bank
-// /// Optimized for ASM from %00000011 ^ (char)((unsigned int)gfx/0x4000)
-// char toDd00(char*  gfx);
-
-// /// Get the sprite pointer for a sprite.
-// /// The sprite pointer is the index of the sprite within the graphics bank and equal to the sprite (char)(sprite_addr/64)
-// /// The sprite pointers are stored SCREEN+0x3f8+sprite_id to set the pointer of each sprite
-// char toSpritePtr(char*  sprite);
-
-// /// Select a specific VIC graphics bank by setting the CIA 2 port A (0xdd00) as needed
-// void vicSelectGfxBank(char*  gfx);
-
-// /// Initialize SID voice 3 for random number generation
-// void sid_rnd_init();
-
-// /// Get a random number from the SID voice 3,
-// /// Must be initialized with sid_rnd_init()
-// char sid_rnd();
