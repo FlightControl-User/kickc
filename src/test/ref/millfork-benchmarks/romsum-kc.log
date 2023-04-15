@@ -1,7 +1,6 @@
 Setting inferred volatile on symbol affected by address-of last_time
 Inlined call vicSelectGfxBank::$0 = call toDd00(vicSelectGfxBank::gfx)
 Inlined call call __init
-Eliminating unused variable with no statement rand_state
 
 CONTROL FLOW GRAPH SSA
 

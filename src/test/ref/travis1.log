@@ -1,5 +1,4 @@
 Inlined call call __init
-Eliminating unused variable with no statement rand_state
 
 CONTROL FLOW GRAPH SSA
 

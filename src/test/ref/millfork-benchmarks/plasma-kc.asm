@@ -24,24 +24,30 @@
   .label SCREEN2 = $e400
   .label CHARSET = $e800
   .label print_screen = $400
-  .label last_time = $16
-  .label print_line_cursor = $14
+  // The random state variable
+  .label rand_state = $e
+  .label last_time = $18
+  .label print_line_cursor = $16
   .label Ticks = 8
   .label Ticks_1 = 2
-  .label print_char_cursor = $f
+  .label print_char_cursor = $11
 .segment Code
 __start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
     // unsigned int last_time
-    lda #<0
     sta.z last_time
     sta.z last_time+1
     jsr main
     rts
 }
 main: {
-    .label block = $18
-    .label v = $19
-    .label count = $14
+    .label block = $1a
+    .label v = $1b
+    .label count = $16
     // makechar()
     jsr makechar
     // start()
@@ -110,12 +116,12 @@ main: {
 makechar: {
     .label __3 = 8
     .label __4 = $a
-    .label __7 = $f
-    .label __8 = $f
-    .label s = $12
+    .label __7 = $11
+    .label __8 = $11
+    .label s = $14
     .label c = $b
     .label i = $d
-    .label __10 = $f
+    .label __10 = $11
     lda #<0
     sta.z c
     sta.z c+1
@@ -250,12 +256,12 @@ end: {
 doplasma: {
     .const c2A = 0
     .const c2B = 0
-    .label c1a = $12
+    .label c1a = $14
     .label c1b = $a
     .label ii = $d
-    .label c2a = $13
-    .label c2b = $11
-    .label i = $e
+    .label c2a = $15
+    .label c2b = $13
+    .label i = $10
     .label scrn = $b
     lda #0
     sta.z c1b
@@ -364,49 +370,49 @@ rand: {
     .label __2 = 6
     .label return = 8
     // rand_state << 7
-    lda rand_state+1
+    lda.z rand_state+1
     lsr
-    lda rand_state
+    lda.z rand_state
     ror
     sta.z __0+1
     lda #0
     ror
     sta.z __0
     // rand_state ^= rand_state << 7
-    lda rand_state
+    lda.z rand_state
     eor.z __0
-    sta rand_state
-    lda rand_state+1
+    sta.z rand_state
+    lda.z rand_state+1
     eor.z __0+1
-    sta rand_state+1
+    sta.z rand_state+1
     // rand_state >> 9
     lsr
     sta.z __1
     lda #0
     sta.z __1+1
     // rand_state ^= rand_state >> 9
-    lda rand_state
+    lda.z rand_state
     eor.z __1
-    sta rand_state
-    lda rand_state+1
+    sta.z rand_state
+    lda.z rand_state+1
     eor.z __1+1
-    sta rand_state+1
+    sta.z rand_state+1
     // rand_state << 8
-    lda rand_state
+    lda.z rand_state
     sta.z __2+1
     lda #0
     sta.z __2
     // rand_state ^= rand_state << 8
-    lda rand_state
+    lda.z rand_state
     eor.z __2
-    sta rand_state
-    lda rand_state+1
+    sta.z rand_state
+    lda.z rand_state+1
     eor.z __2+1
-    sta rand_state+1
+    sta.z rand_state+1
     // return rand_state;
-    lda rand_state
+    lda.z rand_state
     sta.z return
-    lda rand_state+1
+    lda.z rand_state+1
     sta.z return+1
     // }
     rts
@@ -499,5 +505,3 @@ print_char: {
   xbuf: .fill $28, 0
   ybuf: .fill $19, 0
   bittab: .byte 1, 2, 4, 8, $10, $20, $40, $80
-  // The random state variable
-  rand_state: .word 1

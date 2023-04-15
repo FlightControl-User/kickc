@@ -18,7 +18,7 @@
 .segmentdef Code [start=$100d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
+:BasicUpstart(__start)
   .const OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
   .const OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
   .const OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
@@ -28,7 +28,18 @@
   .label DEFAULT_SCREEN = $c00
   /// The TED chip controlling video and sound on the Plus/4 and Commodore 16
   .label TED = $ff00
+  // The random state variable
+  .label rand_state = $11
 .segment Code
+__start: {
+    // volatile unsigned int rand_state = 1
+    lda #<1
+    sta.z rand_state
+    lda #>1
+    sta.z rand_state+1
+    jsr main
+    rts
+}
 main: {
     .label __3 = 2
     .label __6 = $f
@@ -244,49 +255,49 @@ rand: {
     .label __2 = 9
     .label return = $b
     // rand_state << 7
-    lda rand_state+1
+    lda.z rand_state+1
     lsr
-    lda rand_state
+    lda.z rand_state
     ror
     sta.z __0+1
     lda #0
     ror
     sta.z __0
     // rand_state ^= rand_state << 7
-    lda rand_state
+    lda.z rand_state
     eor.z __0
-    sta rand_state
-    lda rand_state+1
+    sta.z rand_state
+    lda.z rand_state+1
     eor.z __0+1
-    sta rand_state+1
+    sta.z rand_state+1
     // rand_state >> 9
     lsr
     sta.z __1
     lda #0
     sta.z __1+1
     // rand_state ^= rand_state >> 9
-    lda rand_state
+    lda.z rand_state
     eor.z __1
-    sta rand_state
-    lda rand_state+1
+    sta.z rand_state
+    lda.z rand_state+1
     eor.z __1+1
-    sta rand_state+1
+    sta.z rand_state+1
     // rand_state << 8
-    lda rand_state
+    lda.z rand_state
     sta.z __2+1
     lda #0
     sta.z __2
     // rand_state ^= rand_state << 8
-    lda rand_state
+    lda.z rand_state
     eor.z __2
-    sta rand_state
-    lda rand_state+1
+    sta.z rand_state
+    lda.z rand_state+1
     eor.z __2+1
-    sta rand_state+1
+    sta.z rand_state+1
     // return rand_state;
-    lda rand_state
+    lda.z rand_state
     sta.z return
-    lda rand_state+1
+    lda.z rand_state+1
     sta.z return+1
     // }
     rts
@@ -296,5 +307,3 @@ rand: {
   FADE: .byte 2, $12, $22, $32, $42, $52, $62, $72, $76, $66, $56, $46, $36, $26, $16, 6
   // The number of times each character has been visited
   VISITS: .fill $3e8, 0
-  // The random state variable
-  rand_state: .word 1

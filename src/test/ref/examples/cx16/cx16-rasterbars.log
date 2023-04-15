@@ -52,7 +52,6 @@ Inlined call call SEI
 Inlined call call CLI
 Inlined call call __init
 Eliminating unused variable with no statement memset::$2
-Eliminating unused variable with no statement rand_state
 Eliminating unused variable with no statement irq_line::$10
 
 CONTROL FLOW GRAPH SSA
