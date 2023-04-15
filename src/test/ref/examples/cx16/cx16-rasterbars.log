@@ -1127,7 +1127,7 @@ __start: {
     // __start::@1
   __b1:
     // [10] call main
-    // [53] phi from __start::@1 to main [phi:__start::@1->main]
+    // [53] phi from __start::@1 to main [phi:__start::@1->main] -- call_phi_near 
   main_from___b1:
     jsr main
     jmp __breturn
@@ -1212,7 +1212,7 @@ irq_line: {
   __b1:
     // [29] call memset
   // Animate the bars
-    // [60] phi from irq_line::@1 to memset [phi:irq_line::@1->memset]
+    // [60] phi from irq_line::@1 to memset [phi:irq_line::@1->memset] -- call_phi_near 
   memset_from___b1:
     jsr memset
     jmp __b19
@@ -1717,7 +1717,7 @@ __start: {
     // [9] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
     // [10] call main
-    // [53] phi from __start::@1 to main [phi:__start::@1->main]
+    // [53] phi from __start::@1 to main [phi:__start::@1->main] -- call_phi_near 
     jsr main
     // __start::@return
     // [11] return 
@@ -1802,7 +1802,7 @@ irq_line: {
     // memset(BARS, 0, sizeof(BARS))
     // [29] call memset
   // Animate the bars
-    // [60] phi from irq_line::@1 to memset [phi:irq_line::@1->memset]
+    // [60] phi from irq_line::@1 to memset [phi:irq_line::@1->memset] -- call_phi_near 
     jsr memset
     // irq_line::@19
     // char idx = sin_idx--

@@ -2207,7 +2207,7 @@ __start: {
     // __start::@1
   __b1:
     // [4] call main
-    // [6] phi from __start::@1 to main [phi:__start::@1->main]
+    // [6] phi from __start::@1 to main [phi:__start::@1->main] -- call_phi_near 
   main_from___b1:
     jsr main
     jmp __breturn
@@ -2222,7 +2222,7 @@ main: {
     .label v = $1b
     .label count = $16
     // [7] call makechar
-    // [26] phi from main to makechar [phi:main->makechar]
+    // [26] phi from main to makechar [phi:main->makechar] -- call_phi_near 
   makechar_from_main:
     jsr makechar
     // [8] phi from main to main::@4 [phi:main->main::@4]
@@ -2230,7 +2230,7 @@ main: {
     jmp __b4
     // main::@4
   __b4:
-    // [9] call start
+    // [9] call start -- call_phi_near 
     jsr start
     jmp __b5
     // main::@5
@@ -2270,7 +2270,7 @@ main: {
     // [17] *((char *)CIA2) = main::block#1 -- _deref_pbuc1=vbuz1 
     lda.z block
     sta CIA2
-    // [18] call end
+    // [18] call end -- call_phi_near 
     /* Reset screen colors */
     jsr end
     jmp __breturn
@@ -2287,7 +2287,7 @@ main: {
   /* Build page 1, then make it visible */
     // [62] phi from main::@2 to doplasma [phi:main::@2->doplasma]
   doplasma_from___b2:
-    // [62] phi doplasma::scrn#13 = SCREEN1 [phi:main::@2->doplasma#0] -- pbuz1=pbuc1 
+    // [62] phi doplasma::scrn#13 = SCREEN1 [phi:main::@2->doplasma#0] -- call_phi_near 
     lda #<SCREEN1
     sta.z doplasma.scrn
     lda #>SCREEN1
@@ -2303,7 +2303,7 @@ main: {
   /* Build page 2, then make it visible */
     // [62] phi from main::@6 to doplasma [phi:main::@6->doplasma]
   doplasma_from___b6:
-    // [62] phi doplasma::scrn#13 = SCREEN2 [phi:main::@6->doplasma#0] -- pbuz1=pbuc1 
+    // [62] phi doplasma::scrn#13 = SCREEN2 [phi:main::@6->doplasma#0] -- call_phi_near 
     lda #<SCREEN2
     sta.z doplasma.scrn
     lda #>SCREEN2
@@ -2328,14 +2328,14 @@ main: {
 }
   // makechar
 makechar: {
-    .label __3 = 8
-    .label __4 = $a
-    .label __7 = $11
-    .label __8 = $11
+    .label makechar__3 = 8
+    .label makechar__4 = $a
+    .label makechar__7 = $11
+    .label makechar__8 = $11
     .label s = $14
     .label c = $b
     .label i = $d
-    .label __10 = $11
+    .label makechar__10 = $11
     // [27] phi from makechar to makechar::@1 [phi:makechar->makechar::@1]
   __b1_from_makechar:
     // [27] phi makechar::c#3 = 0 [phi:makechar->makechar::@1#0] -- vwuz1=vbuc1 
@@ -2409,34 +2409,34 @@ makechar: {
     // [37] makechar::$7 = makechar::c#3 << 3 -- vwuz1=vwuz2_rol_3 
     lda.z c
     asl
-    sta.z __7
+    sta.z makechar__7
     lda.z c+1
     rol
-    sta.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    sta.z makechar__7+1
+    asl.z makechar__7
+    rol.z makechar__7+1
+    asl.z makechar__7
+    rol.z makechar__7+1
     // [38] makechar::$8 = makechar::$7 + makechar::i#3 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __8
-    sta.z __8
+    adc.z makechar__8
+    sta.z makechar__8
     bcc !+
-    inc.z __8+1
+    inc.z makechar__8+1
   !:
     // [39] makechar::$10 = CHARSET + makechar::$8 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __10
+    lda.z makechar__10
     clc
     adc #<CHARSET
-    sta.z __10
-    lda.z __10+1
+    sta.z makechar__10
+    lda.z makechar__10+1
     adc #>CHARSET
-    sta.z __10+1
+    sta.z makechar__10+1
     // [40] *makechar::$10 = makechar::b#3 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__10),y
+    sta (makechar__10),y
     // [41] makechar::i#2 = ++ makechar::i#3 -- vbuz1=_inc_vbuz1 
     inc.z i
     // [32] phi from makechar::@7 to makechar::@3 [phi:makechar::@7->makechar::@3]
@@ -2448,7 +2448,7 @@ makechar: {
     jmp __b6
     // makechar::@6
   __b6:
-    // [43] call rand
+    // [43] call rand -- call_phi_near 
     jsr rand
     // [44] rand::return#2 = rand::return#0
     jmp __b10
@@ -2457,11 +2457,11 @@ makechar: {
     // [45] makechar::$3 = rand::return#2
     // [46] makechar::$4 = makechar::$3 & $ff -- vbuz1=vwuz2_band_vbuc1 
     lda #$ff
-    and.z __3
-    sta.z __4
+    and.z makechar__3
+    sta.z makechar__4
     // [47] if(makechar::$4<=makechar::s#1) goto makechar::@8 -- vbuz1_le_vbuz2_then_la1 
     lda.z s
-    cmp.z __4
+    cmp.z makechar__4
     bcs __b8_from___b10
     jmp __b9
     // makechar::@9
@@ -2505,7 +2505,7 @@ end: {
     sta.z Ticks
     lda.z last_time+1
     sta.z Ticks+1
-    // [54] call start
+    // [54] call start -- call_phi_near 
     jsr start
     jmp __b1
     // end::@1
@@ -2524,7 +2524,7 @@ end: {
     lda.z last_time+1
     sta.z Ticks_1+1
     // [57] print_uint::w#0 = Ticks#1
-    // [58] call print_uint
+    // [58] call print_uint -- call_phi_near 
     jsr print_uint
     // [59] phi from end::@1 to end::@2 [phi:end::@1->end::@2]
   __b2_from___b1:
@@ -2532,7 +2532,7 @@ end: {
     // end::@2
   __b2:
     // [60] call print_ln
-    // [100] phi from end::@2 to print_ln [phi:end::@2->print_ln]
+    // [100] phi from end::@2 to print_ln [phi:end::@2->print_ln] -- call_phi_near 
   print_ln_from___b2:
     jsr print_ln
     jmp __breturn
@@ -2708,50 +2708,50 @@ doplasma: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = 2
-    .label __1 = 4
-    .label __2 = 6
+    .label rand__0 = 2
+    .label rand__1 = 4
+    .label rand__2 = 6
     .label return = 8
     // [87] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
     lda.z rand_state+1
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // [88] rand_state = rand_state ^ rand::$0 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // [89] rand::$1 = rand_state >> 9 -- vwuz1=vwuz2_ror_9 
     lda.z rand_state+1
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // [90] rand_state = rand_state ^ rand::$1 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // [91] rand::$2 = rand_state << 8 -- vwuz1=vwuz2_rol_8 
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // [92] rand_state = rand_state ^ rand::$2 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // [93] rand::return#0 = rand_state -- vwuz1=vwuz2 
     lda.z rand_state
@@ -2779,7 +2779,7 @@ print_uint: {
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [105] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [105] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- call_phi_near 
     jsr print_uchar
     jmp __b1
     // print_uint::@1
@@ -2790,7 +2790,7 @@ print_uint: {
     // [105] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
   print_uchar_from___b1:
     // [105] phi print_char_cursor#37 = print_char_cursor#27 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [105] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [105] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- call_phi_near 
     jsr print_uchar
     jmp __breturn
     // print_uint::@return
@@ -2856,7 +2856,7 @@ print_uchar: {
     // [113] phi from print_uchar to print_char [phi:print_uchar->print_char]
   print_char_from_print_uchar:
     // [113] phi print_char_cursor#26 = print_char_cursor#37 [phi:print_uchar->print_char#0] -- register_copy 
-    // [113] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [113] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- call_phi_near 
     jsr print_char
     jmp __b1
     // print_uchar::@1
@@ -2870,7 +2870,7 @@ print_uchar: {
     // [113] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
   print_char_from___b1:
     // [113] phi print_char_cursor#26 = print_char_cursor#27 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [113] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [113] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- call_phi_near 
     jsr print_char
     jmp __breturn
     // print_uchar::@return
@@ -3243,7 +3243,7 @@ __start: {
     // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
     // [4] call main
-    // [6] phi from __start::@1 to main [phi:__start::@1->main]
+    // [6] phi from __start::@1 to main [phi:__start::@1->main] -- call_phi_near 
     jsr main
     // __start::@return
     // [5] return 
@@ -3256,12 +3256,12 @@ main: {
     .label count = $16
     // makechar()
     // [7] call makechar
-    // [26] phi from main to makechar [phi:main->makechar]
+    // [26] phi from main to makechar [phi:main->makechar] -- call_phi_near 
     jsr makechar
     // [8] phi from main to main::@4 [phi:main->main::@4]
     // main::@4
     // start()
-    // [9] call start
+    // [9] call start -- call_phi_near 
     jsr start
     // main::@5
     // block = CIA2->PORT_A
@@ -3303,7 +3303,7 @@ main: {
     lda.z block
     sta CIA2
     // end()
-    // [18] call end
+    // [18] call end -- call_phi_near 
     /* Reset screen colors */
     jsr end
     // main::@return
@@ -3317,7 +3317,7 @@ main: {
     // [21] call doplasma
   /* Build page 1, then make it visible */
     // [62] phi from main::@2 to doplasma [phi:main::@2->doplasma]
-    // [62] phi doplasma::scrn#13 = SCREEN1 [phi:main::@2->doplasma#0] -- pbuz1=pbuc1 
+    // [62] phi doplasma::scrn#13 = SCREEN1 [phi:main::@2->doplasma#0] -- call_phi_near 
     lda #<SCREEN1
     sta.z doplasma.scrn
     lda #>SCREEN1
@@ -3332,7 +3332,7 @@ main: {
     // [23] call doplasma
   /* Build page 2, then make it visible */
     // [62] phi from main::@6 to doplasma [phi:main::@6->doplasma]
-    // [62] phi doplasma::scrn#13 = SCREEN2 [phi:main::@6->doplasma#0] -- pbuz1=pbuc1 
+    // [62] phi doplasma::scrn#13 = SCREEN2 [phi:main::@6->doplasma#0] -- call_phi_near 
     lda #<SCREEN2
     sta.z doplasma.scrn
     lda #>SCREEN2
@@ -3356,14 +3356,14 @@ main: {
 }
   // makechar
 makechar: {
-    .label __3 = 8
-    .label __4 = $a
-    .label __7 = $11
-    .label __8 = $11
+    .label makechar__3 = 8
+    .label makechar__4 = $a
+    .label makechar__7 = $11
+    .label makechar__8 = $11
     .label s = $14
     .label c = $b
     .label i = $d
-    .label __10 = $11
+    .label makechar__10 = $11
     // [27] phi from makechar to makechar::@1 [phi:makechar->makechar::@1]
     // [27] phi makechar::c#3 = 0 [phi:makechar->makechar::@1#0] -- vwuz1=vbuc1 
     lda #<0
@@ -3431,36 +3431,36 @@ makechar: {
     // [37] makechar::$7 = makechar::c#3 << 3 -- vwuz1=vwuz2_rol_3 
     lda.z c
     asl
-    sta.z __7
+    sta.z makechar__7
     lda.z c+1
     rol
-    sta.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    sta.z makechar__7+1
+    asl.z makechar__7
+    rol.z makechar__7+1
+    asl.z makechar__7
+    rol.z makechar__7+1
     // (c<<3) + i
     // [38] makechar::$8 = makechar::$7 + makechar::i#3 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __8
-    sta.z __8
+    adc.z makechar__8
+    sta.z makechar__8
     bcc !+
-    inc.z __8+1
+    inc.z makechar__8+1
   !:
     // ((char*)CHARSET) [(c<<3) + i] = b
     // [39] makechar::$10 = CHARSET + makechar::$8 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __10
+    lda.z makechar__10
     clc
     adc #<CHARSET
-    sta.z __10
-    lda.z __10+1
+    sta.z makechar__10
+    lda.z makechar__10+1
     adc #>CHARSET
-    sta.z __10+1
+    sta.z makechar__10+1
     // [40] *makechar::$10 = makechar::b#3 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__10),y
+    sta (makechar__10),y
     // for (i = 0; i < 8; ++i)
     // [41] makechar::i#2 = ++ makechar::i#3 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -3471,7 +3471,7 @@ makechar: {
     // makechar::@6
   __b6:
     // rand()
-    // [43] call rand
+    // [43] call rand -- call_phi_near 
     jsr rand
     // [44] rand::return#2 = rand::return#0
     // makechar::@10
@@ -3479,12 +3479,12 @@ makechar: {
     // rand() & 0xFF
     // [46] makechar::$4 = makechar::$3 & $ff -- vbuz1=vwuz2_band_vbuc1 
     lda #$ff
-    and.z __3
-    sta.z __4
+    and.z makechar__3
+    sta.z makechar__4
     // if ((rand() & 0xFF) > s)
     // [47] if(makechar::$4<=makechar::s#1) goto makechar::@8 -- vbuz1_le_vbuz2_then_la1 
     lda.z s
-    cmp.z __4
+    cmp.z makechar__4
     bcs __b8
     // makechar::@9
     // b |= bittab[ii]
@@ -3526,7 +3526,7 @@ end: {
     lda.z last_time+1
     sta.z Ticks+1
     // start()
-    // [54] call start
+    // [54] call start -- call_phi_near 
     jsr start
     // end::@1
     // last_time -= Ticks
@@ -3546,13 +3546,13 @@ end: {
     sta.z Ticks_1+1
     // print_uint(Ticks)
     // [57] print_uint::w#0 = Ticks#1
-    // [58] call print_uint
+    // [58] call print_uint -- call_phi_near 
     jsr print_uint
     // [59] phi from end::@1 to end::@2 [phi:end::@1->end::@2]
     // end::@2
     // print_ln()
     // [60] call print_ln
-    // [100] phi from end::@2 to print_ln [phi:end::@2->print_ln]
+    // [100] phi from end::@2 to print_ln [phi:end::@2->print_ln] -- call_phi_near 
     jsr print_ln
     // end::@return
     // }
@@ -3729,9 +3729,9 @@ doplasma: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = 2
-    .label __1 = 4
-    .label __2 = 6
+    .label rand__0 = 2
+    .label rand__1 = 4
+    .label rand__2 = 6
     .label return = 8
     // rand_state << 7
     // [87] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
@@ -3739,45 +3739,45 @@ rand: {
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // rand_state ^= rand_state << 7
     // [88] rand_state = rand_state ^ rand::$0 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // rand_state >> 9
     // [89] rand::$1 = rand_state >> 9 -- vwuz1=vwuz2_ror_9 
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // rand_state ^= rand_state >> 9
     // [90] rand_state = rand_state ^ rand::$1 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // rand_state << 8
     // [91] rand::$2 = rand_state << 8 -- vwuz1=vwuz2_rol_8 
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // rand_state ^= rand_state << 8
     // [92] rand_state = rand_state ^ rand::$2 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // return rand_state;
     // [93] rand::return#0 = rand_state -- vwuz1=vwuz2 
@@ -3805,7 +3805,7 @@ print_uint: {
     sta.z print_char_cursor
     lda #>print_screen
     sta.z print_char_cursor+1
-    // [105] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- register_copy 
+    // [105] phi print_uchar::b#2 = print_uchar::b#0 [phi:print_uint->print_uchar#1] -- call_phi_near 
     jsr print_uchar
     // print_uint::@1
     // print_uchar(BYTE0(w))
@@ -3814,7 +3814,7 @@ print_uint: {
     // [98] call print_uchar
     // [105] phi from print_uint::@1 to print_uchar [phi:print_uint::@1->print_uchar]
     // [105] phi print_char_cursor#37 = print_char_cursor#27 [phi:print_uint::@1->print_uchar#0] -- register_copy 
-    // [105] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- register_copy 
+    // [105] phi print_uchar::b#2 = print_uchar::b#1 [phi:print_uint::@1->print_uchar#1] -- call_phi_near 
     jsr print_uchar
     // print_uint::@return
     // }
@@ -3877,7 +3877,7 @@ print_uchar: {
   // Table of hexadecimal digits
     // [113] phi from print_uchar to print_char [phi:print_uchar->print_char]
     // [113] phi print_char_cursor#26 = print_char_cursor#37 [phi:print_uchar->print_char#0] -- register_copy 
-    // [113] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- register_copy 
+    // [113] phi print_char::ch#2 = print_char::ch#0 [phi:print_uchar->print_char#1] -- call_phi_near 
     jsr print_char
     // print_uchar::@1
     // b&$f
@@ -3890,7 +3890,7 @@ print_uchar: {
     // [111] call print_char
     // [113] phi from print_uchar::@1 to print_char [phi:print_uchar::@1->print_char]
     // [113] phi print_char_cursor#26 = print_char_cursor#27 [phi:print_uchar::@1->print_char#0] -- register_copy 
-    // [113] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- register_copy 
+    // [113] phi print_char::ch#2 = print_char::ch#1 [phi:print_uchar::@1->print_char#1] -- call_phi_near 
     jsr print_char
     // print_uchar::@return
     // }

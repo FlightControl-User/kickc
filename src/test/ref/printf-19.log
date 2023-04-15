@@ -5400,7 +5400,7 @@ __start: {
     // __start::@1
   __b1:
     // [3] call main
-    // [14] phi from __start::@1 to main [phi:__start::@1->main]
+    // [14] phi from __start::@1 to main [phi:__start::@1->main] -- call_phi_near 
   main_from___b1:
     jsr main
     jmp __breturn
@@ -5478,7 +5478,7 @@ snputc: {
 }
   // main
 main: {
-    // [15] call snprintf_init
+    // [15] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [16] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -5493,7 +5493,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s [phi:main::@1->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s [phi:main::@1->printf_str#1] -- call_phi_near 
     lda #<s
     sta.z printf_str.s
     lda #>s
@@ -5512,7 +5512,7 @@ main: {
     // [21] call print
     // [78] phi from main::@2 to print [phi:main::@2->print]
   print_from___b2:
-    // [78] phi screen#25 = (char *) 1024 [phi:main::@2->print#0] -- pbuz1=pbuc1 
+    // [78] phi screen#25 = (char *) 1024 [phi:main::@2->print#0] -- call_phi_near 
     lda #<$400
     sta.z screen
     lda #>$400
@@ -5523,7 +5523,7 @@ main: {
     jmp __b3
     // main::@3
   __b3:
-    // [23] call snprintf_init
+    // [23] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [24] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
   __b4_from___b3:
@@ -5538,7 +5538,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s1 [phi:main::@4->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s1 [phi:main::@4->printf_str#1] -- call_phi_near 
     lda #<s1
     sta.z printf_str.s
     lda #>s1
@@ -5550,7 +5550,7 @@ main: {
     // main::@5
   __b5:
     // [27] call printf_string
-    // [85] phi from main::@5 to printf_string [phi:main::@5->printf_string]
+    // [85] phi from main::@5 to printf_string [phi:main::@5->printf_string] -- call_phi_near 
   printf_string_from___b5:
     jsr printf_string
     jmp __b6
@@ -5571,7 +5571,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s2 [phi:main::@6->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s2 [phi:main::@6->printf_str#1] -- call_phi_near 
     lda #<s2
     sta.z printf_str.s
     lda #>s2
@@ -5590,14 +5590,14 @@ main: {
     // [35] call print
     // [78] phi from main::@7 to print [phi:main::@7->print]
   print_from___b7:
-    // [78] phi screen#25 = screen#1 [phi:main::@7->print#0] -- register_copy 
+    // [78] phi screen#25 = screen#1 [phi:main::@7->print#0] -- call_phi_near 
     jsr print
     // [36] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
   __b8_from___b7:
     jmp __b8
     // main::@8
   __b8:
-    // [37] call snprintf_init
+    // [37] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [38] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
   __b9_from___b8:
@@ -5612,7 +5612,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s1 [phi:main::@9->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s1 [phi:main::@9->printf_str#1] -- call_phi_near 
     lda #<s1
     sta.z printf_str.s
     lda #>s1
@@ -5623,7 +5623,7 @@ main: {
     jmp __b10
     // main::@10
   __b10:
-    // [41] call printf_sint
+    // [41] call printf_sint -- call_phi_near 
     jsr printf_sint
     // [42] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
   __b11_from___b10:
@@ -5638,7 +5638,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s4 [phi:main::@11->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s4 [phi:main::@11->printf_str#1] -- call_phi_near 
     lda #<s4
     sta.z printf_str.s
     lda #>s4
@@ -5650,7 +5650,7 @@ main: {
     // main::@12
   __b12:
     // [45] call printf_uint
-    // [95] phi from main::@12 to printf_uint [phi:main::@12->printf_uint]
+    // [95] phi from main::@12 to printf_uint [phi:main::@12->printf_uint] -- call_phi_near 
   printf_uint_from___b12:
     jsr printf_uint
     // [46] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
@@ -5666,7 +5666,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s5 [phi:main::@13->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s5 [phi:main::@13->printf_str#1] -- call_phi_near 
     lda #<s5
     sta.z printf_str.s
     lda #>s5
@@ -5685,14 +5685,14 @@ main: {
     // [51] call print
     // [78] phi from main::@14 to print [phi:main::@14->print]
   print_from___b14:
-    // [78] phi screen#25 = screen#1 [phi:main::@14->print#0] -- register_copy 
+    // [78] phi screen#25 = screen#1 [phi:main::@14->print#0] -- call_phi_near 
     jsr print
     // [52] phi from main::@14 to main::@15 [phi:main::@14->main::@15]
   __b15_from___b14:
     jmp __b15
     // main::@15
   __b15:
-    // [53] call snprintf_init
+    // [53] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [54] phi from main::@15 to main::@16 [phi:main::@15->main::@16]
   __b16_from___b15:
@@ -5707,7 +5707,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s6 [phi:main::@16->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s6 [phi:main::@16->printf_str#1] -- call_phi_near 
     lda #<s6
     sta.z printf_str.s
     lda #>s6
@@ -5718,7 +5718,7 @@ main: {
     jmp __b17
     // main::@17
   __b17:
-    // [57] call printf_slong
+    // [57] call printf_slong -- call_phi_near 
     jsr printf_slong
     // [58] phi from main::@17 to main::@18 [phi:main::@17->main::@18]
   __b18_from___b17:
@@ -5733,7 +5733,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s5 [phi:main::@18->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s5 [phi:main::@18->printf_str#1] -- call_phi_near 
     lda #<s5
     sta.z printf_str.s
     lda #>s5
@@ -5752,7 +5752,7 @@ main: {
     // [63] call print
     // [78] phi from main::@19 to print [phi:main::@19->print]
   print_from___b19:
-    // [78] phi screen#25 = screen#1 [phi:main::@19->print#0] -- register_copy 
+    // [78] phi screen#25 = screen#1 [phi:main::@19->print#0] -- call_phi_near 
     jsr print
     jmp __breturn
     // main::@return
@@ -5910,7 +5910,7 @@ printf_string: {
     sta.z printf_str.putc
     lda #>putc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::str [phi:printf_string::@1->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::str [phi:printf_string::@1->printf_str#1] -- call_phi_near 
     lda #<main.str
     sta.z printf_str.s
     lda #>main.str
@@ -5951,7 +5951,7 @@ printf_sint: {
     sta.z utoa.value
     lda #>uvalue
     sta.z utoa.value+1
-    // [107] phi utoa::radix#2 = DECIMAL [phi:printf_sint::@1->utoa#1] -- vbuxx=vbuc1 
+    // [107] phi utoa::radix#2 = DECIMAL [phi:printf_sint::@1->utoa#1] -- call_phi_near 
     ldx #DECIMAL
     jsr utoa
     jmp __b2
@@ -5979,7 +5979,7 @@ printf_sint: {
     // [138] phi printf_number_buffer::format_justify_left#10 = printf_sint::format_justify_left#0 [phi:printf_sint::@2->printf_number_buffer#4] -- vbuz1=vbuc1 
     lda #format_justify_left
     sta.z printf_number_buffer.format_justify_left
-    // [138] phi printf_number_buffer::format_min_length#3 = printf_sint::format_min_length#0 [phi:printf_sint::@2->printf_number_buffer#5] -- vbuxx=vbuc1 
+    // [138] phi printf_number_buffer::format_min_length#3 = printf_sint::format_min_length#0 [phi:printf_sint::@2->printf_number_buffer#5] -- call_phi_near 
     ldx #format_min_length
     jsr printf_number_buffer
     jmp __breturn
@@ -6014,7 +6014,7 @@ printf_uint: {
     sta.z utoa.value
     lda #>uvalue
     sta.z utoa.value+1
-    // [107] phi utoa::radix#2 = HEXADECIMAL [phi:printf_uint::@1->utoa#1] -- vbuxx=vbuc1 
+    // [107] phi utoa::radix#2 = HEXADECIMAL [phi:printf_uint::@1->utoa#1] -- call_phi_near 
     ldx #HEXADECIMAL
     jsr utoa
     jmp __b2
@@ -6042,7 +6042,7 @@ printf_uint: {
     // [138] phi printf_number_buffer::format_justify_left#10 = printf_uint::format_justify_left#0 [phi:printf_uint::@2->printf_number_buffer#4] -- vbuz1=vbuc1 
     lda #format_justify_left
     sta.z printf_number_buffer.format_justify_left
-    // [138] phi printf_number_buffer::format_min_length#3 = printf_uint::format_min_length#0 [phi:printf_uint::@2->printf_number_buffer#5] -- vbuxx=vbuc1 
+    // [138] phi printf_number_buffer::format_min_length#3 = printf_uint::format_min_length#0 [phi:printf_uint::@2->printf_number_buffer#5] -- call_phi_near 
     ldx #format_min_length
     jsr printf_number_buffer
     jmp __breturn
@@ -6073,7 +6073,7 @@ printf_slong: {
     // printf_slong::@1
   __b1:
     // [103] call ultoa
-    // [179] phi from printf_slong::@1 to ultoa [phi:printf_slong::@1->ultoa]
+    // [179] phi from printf_slong::@1 to ultoa [phi:printf_slong::@1->ultoa] -- call_phi_near 
   ultoa_from___b1:
     jsr ultoa
     jmp __b2
@@ -6101,7 +6101,7 @@ printf_slong: {
     // [138] phi printf_number_buffer::format_justify_left#10 = printf_slong::format_justify_left#0 [phi:printf_slong::@2->printf_number_buffer#4] -- vbuz1=vbuc1 
     lda #format_justify_left
     sta.z printf_number_buffer.format_justify_left
-    // [138] phi printf_number_buffer::format_min_length#3 = printf_slong::format_min_length#0 [phi:printf_slong::@2->printf_number_buffer#5] -- vbuxx=vbuc1 
+    // [138] phi printf_number_buffer::format_min_length#3 = printf_slong::format_min_length#0 [phi:printf_slong::@2->printf_number_buffer#5] -- call_phi_near 
     ldx #format_min_length
     jsr printf_number_buffer
     jmp __breturn
@@ -6306,7 +6306,7 @@ utoa: {
     // [132] utoa_append::value#0 = utoa::value#3
     // [133] utoa_append::sub#0 = utoa::digit_value#0
     // [134] call utoa_append
-    // [200] phi from utoa::@10 to utoa_append [phi:utoa::@10->utoa_append]
+    // [200] phi from utoa::@10 to utoa_append [phi:utoa::@10->utoa_append] -- call_phi_near 
   utoa_append_from___b10:
     jsr utoa_append
     // [135] utoa_append::return#0 = utoa_append::value#2
@@ -6332,7 +6332,7 @@ utoa: {
 // This handles minimum length, zero-filling, and left/right justification from the format
 // void printf_number_buffer(__zp(2) void (*putc)(char), __zp($14) char buffer_sign, char *buffer_digits, __register(X) char format_min_length, __zp($1a) char format_justify_left, char format_sign_always, __zp($15) char format_zero_padding, __zp($1b) char format_upper_case, char format_radix)
 printf_number_buffer: {
-    .label __19 = 8
+    .label printf_number_buffer__19 = 8
     .label buffer_sign = $14
     .label padding = $19
     .label format_zero_padding = $15
@@ -6348,7 +6348,7 @@ printf_number_buffer: {
     // printf_number_buffer::@6
   __b6:
     // [141] call strlen
-    // [207] phi from printf_number_buffer::@6 to strlen [phi:printf_number_buffer::@6->strlen]
+    // [207] phi from printf_number_buffer::@6 to strlen [phi:printf_number_buffer::@6->strlen] -- call_phi_near 
   strlen_from___b6:
     jsr strlen
     // [142] strlen::return#2 = strlen::len#2
@@ -6358,7 +6358,7 @@ printf_number_buffer: {
     // [143] printf_number_buffer::$19 = strlen::return#2
     // [144] printf_number_buffer::len#0 = (signed char)printf_number_buffer::$19 -- vbsyy=_sbyte_vwuz1 
     // There is a minimum length - work out the padding
-    ldy.z __19
+    ldy.z printf_number_buffer__19
     // [145] if(0==printf_number_buffer::buffer_sign#10) goto printf_number_buffer::@13 -- 0_eq_vbuz1_then_la1 
     lda.z buffer_sign
     beq __b13_from___b14
@@ -6432,7 +6432,7 @@ printf_number_buffer: {
     // [213] phi printf_padding::pad#7 = ' ' [phi:printf_number_buffer::@8->printf_padding#1] -- vbuz1=vbuc1 
     lda #' '
     sta.z printf_padding.pad
-    // [213] phi printf_padding::length#6 = printf_padding::length#0 [phi:printf_number_buffer::@8->printf_padding#2] -- register_copy 
+    // [213] phi printf_padding::length#6 = printf_padding::length#0 [phi:printf_number_buffer::@8->printf_padding#2] -- call_phi_near 
     jsr printf_padding
     jmp __b2
     // printf_number_buffer::@2
@@ -6477,7 +6477,7 @@ printf_number_buffer: {
     // [213] phi printf_padding::pad#7 = '0' [phi:printf_number_buffer::@10->printf_padding#1] -- vbuz1=vbuc1 
     lda #'0'
     sta.z printf_padding.pad
-    // [213] phi printf_padding::length#6 = printf_padding::length#1 [phi:printf_number_buffer::@10->printf_padding#2] -- register_copy 
+    // [213] phi printf_padding::length#6 = printf_padding::length#1 [phi:printf_number_buffer::@10->printf_padding#2] -- call_phi_near 
     jsr printf_padding
     jmp __b4
     // printf_number_buffer::@4
@@ -6491,7 +6491,7 @@ printf_number_buffer: {
     // printf_number_buffer::@11
   __b11:
     // [169] call strupr
-    // [221] phi from printf_number_buffer::@11 to strupr [phi:printf_number_buffer::@11->strupr]
+    // [221] phi from printf_number_buffer::@11 to strupr [phi:printf_number_buffer::@11->strupr] -- call_phi_near 
   strupr_from___b11:
     jsr strupr
     jmp __b5
@@ -6502,7 +6502,7 @@ printf_number_buffer: {
     // [69] phi from printf_number_buffer::@5 to printf_str [phi:printf_number_buffer::@5->printf_str]
   printf_str_from___b5:
     // [69] phi printf_str::putc#12 = printf_str::putc#0 [phi:printf_number_buffer::@5->printf_str#0] -- register_copy 
-    // [69] phi printf_str::s#12 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:printf_number_buffer::@5->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:printf_number_buffer::@5->printf_str#1] -- call_phi_near 
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z printf_str.s
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -6541,7 +6541,7 @@ printf_number_buffer: {
     // [213] phi printf_padding::pad#7 = ' ' [phi:printf_number_buffer::@12->printf_padding#1] -- vbuz1=vbuc1 
     lda #' '
     sta.z printf_padding.pad
-    // [213] phi printf_padding::length#6 = printf_padding::length#2 [phi:printf_number_buffer::@12->printf_padding#2] -- register_copy 
+    // [213] phi printf_padding::length#6 = printf_padding::length#2 [phi:printf_number_buffer::@12->printf_padding#2] -- call_phi_near 
     jsr printf_padding
     jmp __breturn
     // printf_number_buffer::@return
@@ -6679,7 +6679,7 @@ ultoa: {
     // [194] ultoa_append::value#0 = ultoa::value#2
     // [195] ultoa_append::sub#0 = ultoa::digit_value#0
     // [196] call ultoa_append
-    // [231] phi from ultoa::@5 to ultoa_append [phi:ultoa::@5->ultoa_append]
+    // [231] phi from ultoa::@5 to ultoa_append [phi:ultoa::@5->ultoa_append] -- call_phi_near 
   ultoa_append_from___b5:
     jsr ultoa_append
     // [197] ultoa_append::return#0 = ultoa_append::value#2
@@ -6890,7 +6890,7 @@ strupr: {
     // [225] toupper::ch#0 = *strupr::src#2 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (src),y
-    // [226] call toupper
+    // [226] call toupper -- call_phi_near 
     jsr toupper
     // [227] toupper::return#3 = toupper::return#2
     jmp __b3
@@ -7683,7 +7683,7 @@ __start: {
     // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
     // [3] call main
-    // [14] phi from __start::@1 to main [phi:__start::@1->main]
+    // [14] phi from __start::@1 to main [phi:__start::@1->main] -- call_phi_near 
     jsr main
     // __start::@return
     // [4] return 
@@ -7756,7 +7756,7 @@ snputc: {
   // main
 main: {
     // sprintf(BUF, "hello world! ")
-    // [15] call snprintf_init
+    // [15] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [16] phi from main to main::@1 [phi:main->main::@1]
     // main::@1
@@ -7768,7 +7768,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s [phi:main::@1->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s [phi:main::@1->printf_str#1] -- call_phi_near 
     lda #<s
     sta.z printf_str.s
     lda #>s
@@ -7786,7 +7786,7 @@ main: {
     // print(BUF)
     // [21] call print
     // [78] phi from main::@2 to print [phi:main::@2->print]
-    // [78] phi screen#25 = (char *) 1024 [phi:main::@2->print#0] -- pbuz1=pbuc1 
+    // [78] phi screen#25 = (char *) 1024 [phi:main::@2->print#0] -- call_phi_near 
     lda #<$400
     sta.z screen
     lda #>$400
@@ -7795,7 +7795,7 @@ main: {
     // [22] phi from main::@2 to main::@3 [phi:main::@2->main::@3]
     // main::@3
     // sprintf(BUF, "hello %s%c ", "world", '!')
-    // [23] call snprintf_init
+    // [23] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [24] phi from main::@3 to main::@4 [phi:main::@3->main::@4]
     // main::@4
@@ -7807,7 +7807,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s1 [phi:main::@4->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s1 [phi:main::@4->printf_str#1] -- call_phi_near 
     lda #<s1
     sta.z printf_str.s
     lda #>s1
@@ -7817,7 +7817,7 @@ main: {
     // main::@5
     // sprintf(BUF, "hello %s%c ", "world", '!')
     // [27] call printf_string
-    // [85] phi from main::@5 to printf_string [phi:main::@5->printf_string]
+    // [85] phi from main::@5 to printf_string [phi:main::@5->printf_string] -- call_phi_near 
     jsr printf_string
     // main::@6
     // sprintf(BUF, "hello %s%c ", "world", '!')
@@ -7835,7 +7835,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s2 [phi:main::@6->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s2 [phi:main::@6->printf_str#1] -- call_phi_near 
     lda #<s2
     sta.z printf_str.s
     lda #>s2
@@ -7853,12 +7853,12 @@ main: {
     // print(BUF)
     // [35] call print
     // [78] phi from main::@7 to print [phi:main::@7->print]
-    // [78] phi screen#25 = screen#1 [phi:main::@7->print#0] -- register_copy 
+    // [78] phi screen#25 = screen#1 [phi:main::@7->print#0] -- call_phi_near 
     jsr print
     // [36] phi from main::@7 to main::@8 [phi:main::@7->main::@8]
     // main::@8
     // sprintf(BUF, "hello %d+%x! ", 3,11)
-    // [37] call snprintf_init
+    // [37] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [38] phi from main::@8 to main::@9 [phi:main::@8->main::@9]
     // main::@9
@@ -7870,7 +7870,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s1 [phi:main::@9->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s1 [phi:main::@9->printf_str#1] -- call_phi_near 
     lda #<s1
     sta.z printf_str.s
     lda #>s1
@@ -7879,7 +7879,7 @@ main: {
     // [40] phi from main::@9 to main::@10 [phi:main::@9->main::@10]
     // main::@10
     // sprintf(BUF, "hello %d+%x! ", 3,11)
-    // [41] call printf_sint
+    // [41] call printf_sint -- call_phi_near 
     jsr printf_sint
     // [42] phi from main::@10 to main::@11 [phi:main::@10->main::@11]
     // main::@11
@@ -7891,7 +7891,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s4 [phi:main::@11->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s4 [phi:main::@11->printf_str#1] -- call_phi_near 
     lda #<s4
     sta.z printf_str.s
     lda #>s4
@@ -7901,7 +7901,7 @@ main: {
     // main::@12
     // sprintf(BUF, "hello %d+%x! ", 3,11)
     // [45] call printf_uint
-    // [95] phi from main::@12 to printf_uint [phi:main::@12->printf_uint]
+    // [95] phi from main::@12 to printf_uint [phi:main::@12->printf_uint] -- call_phi_near 
     jsr printf_uint
     // [46] phi from main::@12 to main::@13 [phi:main::@12->main::@13]
     // main::@13
@@ -7913,7 +7913,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s5 [phi:main::@13->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s5 [phi:main::@13->printf_str#1] -- call_phi_near 
     lda #<s5
     sta.z printf_str.s
     lda #>s5
@@ -7931,12 +7931,12 @@ main: {
     // print(BUF)
     // [51] call print
     // [78] phi from main::@14 to print [phi:main::@14->print]
-    // [78] phi screen#25 = screen#1 [phi:main::@14->print#0] -- register_copy 
+    // [78] phi screen#25 = screen#1 [phi:main::@14->print#0] -- call_phi_near 
     jsr print
     // [52] phi from main::@14 to main::@15 [phi:main::@14->main::@15]
     // main::@15
     // sprintf(BUF, "hi %ld! ", 22222222l)
-    // [53] call snprintf_init
+    // [53] call snprintf_init -- call_phi_near 
     jsr snprintf_init
     // [54] phi from main::@15 to main::@16 [phi:main::@15->main::@16]
     // main::@16
@@ -7948,7 +7948,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s6 [phi:main::@16->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s6 [phi:main::@16->printf_str#1] -- call_phi_near 
     lda #<s6
     sta.z printf_str.s
     lda #>s6
@@ -7957,7 +7957,7 @@ main: {
     // [56] phi from main::@16 to main::@17 [phi:main::@16->main::@17]
     // main::@17
     // sprintf(BUF, "hi %ld! ", 22222222l)
-    // [57] call printf_slong
+    // [57] call printf_slong -- call_phi_near 
     jsr printf_slong
     // [58] phi from main::@17 to main::@18 [phi:main::@17->main::@18]
     // main::@18
@@ -7969,7 +7969,7 @@ main: {
     sta.z printf_str.putc
     lda #>snputc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::s5 [phi:main::@18->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::s5 [phi:main::@18->printf_str#1] -- call_phi_near 
     lda #<s5
     sta.z printf_str.s
     lda #>s5
@@ -7987,7 +7987,7 @@ main: {
     // print(BUF)
     // [63] call print
     // [78] phi from main::@19 to print [phi:main::@19->print]
-    // [78] phi screen#25 = screen#1 [phi:main::@19->print#0] -- register_copy 
+    // [78] phi screen#25 = screen#1 [phi:main::@19->print#0] -- call_phi_near 
     jsr print
     // main::@return
     // }
@@ -8138,7 +8138,7 @@ printf_string: {
     sta.z printf_str.putc
     lda #>putc
     sta.z printf_str.putc+1
-    // [69] phi printf_str::s#12 = main::str [phi:printf_string::@1->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = main::str [phi:printf_string::@1->printf_str#1] -- call_phi_near 
     lda #<main.str
     sta.z printf_str.s
     lda #>main.str
@@ -8176,7 +8176,7 @@ printf_sint: {
     sta.z utoa.value
     lda #>uvalue
     sta.z utoa.value+1
-    // [107] phi utoa::radix#2 = DECIMAL [phi:printf_sint::@1->utoa#1] -- vbuxx=vbuc1 
+    // [107] phi utoa::radix#2 = DECIMAL [phi:printf_sint::@1->utoa#1] -- call_phi_near 
     ldx #DECIMAL
     jsr utoa
     // printf_sint::@2
@@ -8202,7 +8202,7 @@ printf_sint: {
     // [138] phi printf_number_buffer::format_justify_left#10 = printf_sint::format_justify_left#0 [phi:printf_sint::@2->printf_number_buffer#4] -- vbuz1=vbuc1 
     lda #format_justify_left
     sta.z printf_number_buffer.format_justify_left
-    // [138] phi printf_number_buffer::format_min_length#3 = printf_sint::format_min_length#0 [phi:printf_sint::@2->printf_number_buffer#5] -- vbuxx=vbuc1 
+    // [138] phi printf_number_buffer::format_min_length#3 = printf_sint::format_min_length#0 [phi:printf_sint::@2->printf_number_buffer#5] -- call_phi_near 
     ldx #format_min_length
     jsr printf_number_buffer
     // printf_sint::@return
@@ -8235,7 +8235,7 @@ printf_uint: {
     sta.z utoa.value
     lda #>uvalue
     sta.z utoa.value+1
-    // [107] phi utoa::radix#2 = HEXADECIMAL [phi:printf_uint::@1->utoa#1] -- vbuxx=vbuc1 
+    // [107] phi utoa::radix#2 = HEXADECIMAL [phi:printf_uint::@1->utoa#1] -- call_phi_near 
     ldx #HEXADECIMAL
     jsr utoa
     // printf_uint::@2
@@ -8261,7 +8261,7 @@ printf_uint: {
     // [138] phi printf_number_buffer::format_justify_left#10 = printf_uint::format_justify_left#0 [phi:printf_uint::@2->printf_number_buffer#4] -- vbuz1=vbuc1 
     lda #format_justify_left
     sta.z printf_number_buffer.format_justify_left
-    // [138] phi printf_number_buffer::format_min_length#3 = printf_uint::format_min_length#0 [phi:printf_uint::@2->printf_number_buffer#5] -- vbuxx=vbuc1 
+    // [138] phi printf_number_buffer::format_min_length#3 = printf_uint::format_min_length#0 [phi:printf_uint::@2->printf_number_buffer#5] -- call_phi_near 
     ldx #format_min_length
     jsr printf_number_buffer
     // printf_uint::@return
@@ -8290,7 +8290,7 @@ printf_slong: {
     // printf_slong::@1
     // ultoa(uvalue, printf_buffer.digits, format.radix)
     // [103] call ultoa
-    // [179] phi from printf_slong::@1 to ultoa [phi:printf_slong::@1->ultoa]
+    // [179] phi from printf_slong::@1 to ultoa [phi:printf_slong::@1->ultoa] -- call_phi_near 
     jsr ultoa
     // printf_slong::@2
     // printf_number_buffer(putc, printf_buffer, format)
@@ -8315,7 +8315,7 @@ printf_slong: {
     // [138] phi printf_number_buffer::format_justify_left#10 = printf_slong::format_justify_left#0 [phi:printf_slong::@2->printf_number_buffer#4] -- vbuz1=vbuc1 
     lda #format_justify_left
     sta.z printf_number_buffer.format_justify_left
-    // [138] phi printf_number_buffer::format_min_length#3 = printf_slong::format_min_length#0 [phi:printf_slong::@2->printf_number_buffer#5] -- vbuxx=vbuc1 
+    // [138] phi printf_number_buffer::format_min_length#3 = printf_slong::format_min_length#0 [phi:printf_slong::@2->printf_number_buffer#5] -- call_phi_near 
     ldx #format_min_length
     jsr printf_number_buffer
     // printf_slong::@return
@@ -8514,7 +8514,7 @@ utoa: {
     // [132] utoa_append::value#0 = utoa::value#3
     // [133] utoa_append::sub#0 = utoa::digit_value#0
     // [134] call utoa_append
-    // [200] phi from utoa::@10 to utoa_append [phi:utoa::@10->utoa_append]
+    // [200] phi from utoa::@10 to utoa_append [phi:utoa::@10->utoa_append] -- call_phi_near 
     jsr utoa_append
     // utoa_append(buffer++, value, digit_value)
     // [135] utoa_append::return#0 = utoa_append::value#2
@@ -8539,7 +8539,7 @@ utoa: {
 // This handles minimum length, zero-filling, and left/right justification from the format
 // void printf_number_buffer(__zp(2) void (*putc)(char), __zp($14) char buffer_sign, char *buffer_digits, __register(X) char format_min_length, __zp($1a) char format_justify_left, char format_sign_always, __zp($15) char format_zero_padding, __zp($1b) char format_upper_case, char format_radix)
 printf_number_buffer: {
-    .label __19 = 8
+    .label printf_number_buffer__19 = 8
     .label buffer_sign = $14
     .label padding = $19
     .label format_zero_padding = $15
@@ -8554,7 +8554,7 @@ printf_number_buffer: {
     // printf_number_buffer::@6
     // strlen(buffer.digits)
     // [141] call strlen
-    // [207] phi from printf_number_buffer::@6 to strlen [phi:printf_number_buffer::@6->strlen]
+    // [207] phi from printf_number_buffer::@6 to strlen [phi:printf_number_buffer::@6->strlen] -- call_phi_near 
     jsr strlen
     // strlen(buffer.digits)
     // [142] strlen::return#2 = strlen::len#2
@@ -8563,7 +8563,7 @@ printf_number_buffer: {
     // signed char len = (signed char)strlen(buffer.digits)
     // [144] printf_number_buffer::len#0 = (signed char)printf_number_buffer::$19 -- vbsyy=_sbyte_vwuz1 
     // There is a minimum length - work out the padding
-    ldy.z __19
+    ldy.z printf_number_buffer__19
     // if(buffer.sign)
     // [145] if(0==printf_number_buffer::buffer_sign#10) goto printf_number_buffer::@13 -- 0_eq_vbuz1_then_la1 
     lda.z buffer_sign
@@ -8625,7 +8625,7 @@ printf_number_buffer: {
     // [213] phi printf_padding::pad#7 = ' ' [phi:printf_number_buffer::@8->printf_padding#1] -- vbuz1=vbuc1 
     lda #' '
     sta.z printf_padding.pad
-    // [213] phi printf_padding::length#6 = printf_padding::length#0 [phi:printf_number_buffer::@8->printf_padding#2] -- register_copy 
+    // [213] phi printf_padding::length#6 = printf_padding::length#0 [phi:printf_number_buffer::@8->printf_padding#2] -- call_phi_near 
     jsr printf_padding
     // printf_number_buffer::@2
   __b2:
@@ -8666,7 +8666,7 @@ printf_number_buffer: {
     // [213] phi printf_padding::pad#7 = '0' [phi:printf_number_buffer::@10->printf_padding#1] -- vbuz1=vbuc1 
     lda #'0'
     sta.z printf_padding.pad
-    // [213] phi printf_padding::length#6 = printf_padding::length#1 [phi:printf_number_buffer::@10->printf_padding#2] -- register_copy 
+    // [213] phi printf_padding::length#6 = printf_padding::length#1 [phi:printf_number_buffer::@10->printf_padding#2] -- call_phi_near 
     jsr printf_padding
     // printf_number_buffer::@4
   __b4:
@@ -8678,7 +8678,7 @@ printf_number_buffer: {
     // printf_number_buffer::@11
     // strupr(buffer.digits)
     // [169] call strupr
-    // [221] phi from printf_number_buffer::@11 to strupr [phi:printf_number_buffer::@11->strupr]
+    // [221] phi from printf_number_buffer::@11 to strupr [phi:printf_number_buffer::@11->strupr] -- call_phi_near 
     jsr strupr
     // printf_number_buffer::@5
   __b5:
@@ -8687,7 +8687,7 @@ printf_number_buffer: {
     // [171] call printf_str
     // [69] phi from printf_number_buffer::@5 to printf_str [phi:printf_number_buffer::@5->printf_str]
     // [69] phi printf_str::putc#12 = printf_str::putc#0 [phi:printf_number_buffer::@5->printf_str#0] -- register_copy 
-    // [69] phi printf_str::s#12 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:printf_number_buffer::@5->printf_str#1] -- pbuz1=pbuc1 
+    // [69] phi printf_str::s#12 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:printf_number_buffer::@5->printf_str#1] -- call_phi_near 
     lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
     sta.z printf_str.s
     lda #>printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -8721,7 +8721,7 @@ printf_number_buffer: {
     // [213] phi printf_padding::pad#7 = ' ' [phi:printf_number_buffer::@12->printf_padding#1] -- vbuz1=vbuc1 
     lda #' '
     sta.z printf_padding.pad
-    // [213] phi printf_padding::length#6 = printf_padding::length#2 [phi:printf_number_buffer::@12->printf_padding#2] -- register_copy 
+    // [213] phi printf_padding::length#6 = printf_padding::length#2 [phi:printf_number_buffer::@12->printf_padding#2] -- call_phi_near 
     jsr printf_padding
     // printf_number_buffer::@return
   __breturn:
@@ -8857,7 +8857,7 @@ ultoa: {
     // [194] ultoa_append::value#0 = ultoa::value#2
     // [195] ultoa_append::sub#0 = ultoa::digit_value#0
     // [196] call ultoa_append
-    // [231] phi from ultoa::@5 to ultoa_append [phi:ultoa::@5->ultoa_append]
+    // [231] phi from ultoa::@5 to ultoa_append [phi:ultoa::@5->ultoa_append] -- call_phi_near 
     jsr ultoa_append
     // ultoa_append(buffer++, value, digit_value)
     // [197] ultoa_append::return#0 = ultoa_append::value#2
@@ -9059,7 +9059,7 @@ strupr: {
     // [225] toupper::ch#0 = *strupr::src#2 -- vbuaa=_deref_pbuz1 
     ldy #0
     lda (src),y
-    // [226] call toupper
+    // [226] call toupper -- call_phi_near 
     jsr toupper
     // [227] toupper::return#3 = toupper::return#2
     // strupr::@3

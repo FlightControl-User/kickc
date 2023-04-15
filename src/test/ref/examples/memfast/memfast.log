@@ -864,14 +864,14 @@ __start: {
     jmp __init1
     // __start::__init1
   __init1:
-    // [2] call conio_c64_init
+    // [2] call conio_c64_init -- call_phi_near 
     jsr conio_c64_init
     // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   __b1_from___init1:
     jmp __b1
     // __start::@1
   __b1:
-    // [4] call main
+    // [4] call main -- call_phi_near 
     jsr main
     jmp __breturn
     // __start::@return
@@ -906,7 +906,7 @@ conio_c64_init: {
     // conio_c64_init::@1
   __b1:
     // [10] gotoxy::y#1 = conio_c64_init::line#2
-    // [11] call gotoxy
+    // [11] call gotoxy -- call_phi_near 
     jsr gotoxy
     jmp __breturn
     // conio_c64_init::@return
@@ -924,7 +924,7 @@ main: {
     sta $d018
     // [14] call clrscr
   // Clear screen
-    // [26] phi from main to clrscr [phi:main->clrscr]
+    // [26] phi from main to clrscr [phi:main->clrscr] -- call_phi_near 
   clrscr_from_main:
     jsr clrscr
     // [15] phi from main to main::@1 [phi:main->main::@1]
@@ -941,7 +941,7 @@ main: {
     // [16] memset_fast::c#0 = main::i#2 -- vbuaa=vbuyy 
     tya
     // [17] call memset_fast
-    // [38] phi from main::@1 to memset_fast [phi:main::@1->memset_fast]
+    // [38] phi from main::@1 to memset_fast [phi:main::@1->memset_fast] -- call_phi_near 
   memset_fast_from___b1:
     jsr memset_fast
     // [18] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
@@ -951,7 +951,7 @@ main: {
   __b2:
     // [19] call memcpy_fast
   // 256 will be truncated to 0, which will copy 256 bytes!
-    // [44] phi from main::@2 to memcpy_fast [phi:main::@2->memcpy_fast]
+    // [44] phi from main::@2 to memcpy_fast [phi:main::@2->memcpy_fast] -- call_phi_near 
   memcpy_fast_from___b2:
     jsr memcpy_fast
     jmp __b3
@@ -1320,11 +1320,11 @@ __start: {
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
     // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
-    // [2] call conio_c64_init
+    // [2] call conio_c64_init -- call_phi_near 
     jsr conio_c64_init
     // [3] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [4] call main
+    // [4] call main -- call_phi_near 
     jsr main
     // __start::@return
     // [5] return 
@@ -1353,7 +1353,7 @@ conio_c64_init: {
   __b1:
     // gotoxy(0, line)
     // [10] gotoxy::y#1 = conio_c64_init::line#2
-    // [11] call gotoxy
+    // [11] call gotoxy -- call_phi_near 
     jsr gotoxy
     // conio_c64_init::@return
     // }
@@ -1372,7 +1372,7 @@ main: {
     // clrscr()
     // [14] call clrscr
   // Clear screen
-    // [26] phi from main to clrscr [phi:main->clrscr]
+    // [26] phi from main to clrscr [phi:main->clrscr] -- call_phi_near 
     jsr clrscr
     // [15] phi from main to main::@1 [phi:main->main::@1]
     // [15] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -1385,14 +1385,14 @@ main: {
     // [16] memset_fast::c#0 = main::i#2 -- vbuaa=vbuyy 
     tya
     // [17] call memset_fast
-    // [38] phi from main::@1 to memset_fast [phi:main::@1->memset_fast]
+    // [38] phi from main::@1 to memset_fast [phi:main::@1->memset_fast] -- call_phi_near 
     jsr memset_fast
     // [18] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
     // main::@2
     // memcpy_fast(bottom, screen, 256)
     // [19] call memcpy_fast
   // 256 will be truncated to 0, which will copy 256 bytes!
-    // [44] phi from main::@2 to memcpy_fast [phi:main::@2->memcpy_fast]
+    // [44] phi from main::@2 to memcpy_fast [phi:main::@2->memcpy_fast] -- call_phi_near 
     jsr memcpy_fast
     // main::@3
     // for(char i:0..255)
