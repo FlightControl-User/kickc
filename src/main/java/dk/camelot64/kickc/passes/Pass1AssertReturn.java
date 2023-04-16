@@ -62,10 +62,14 @@ public class Pass1AssertReturn extends Pass1Base {
          }
       }
       ControlFlowBlock successor = getProgram().getGraph().getBlock(block.getDefaultSuccessor());
-      if(successor == null || successor.getLabel().getLocalName().equals(SymbolRef.PROCEXIT_BLOCK_NAME)) {
-         throw new CompileError("Error! Method must end with a return statement. " + block.getScope().toString(getProgram()));
-      } else {
-         assertReturn(successor, visited);
+      Procedure procedure = successor.getProcedure(this.getProgram());
+      // External procedures have a dummy return statement, it is for a placeholder only and it is not defined properly.
+      if(!procedure.isDeclaredExtern()) {
+         if (successor == null || successor.getLabel().getLocalName().equals(SymbolRef.PROCEXIT_BLOCK_NAME)) {
+            throw new CompileError("Error! Method must end with a return statement. " + block.getScope().toString(getProgram()));
+         } else {
+            assertReturn(successor, visited);
+         }
       }
    }
 

@@ -24,6 +24,10 @@ public class Procedure extends Scope {
    private List<String> parameterNames;
    /** True if the parameter list ends with a variable length parameter list "..." */
    private boolean variableLengthParameterList;
+   /** True if the procedure is declared extern, which will declare the procedure and it's parameters,
+    * but a coding block is not defined within the compilation and must be handled at an other place.
+    */
+   private boolean declaredExtern;
    /** true if the procedure is declared inline. */
    private boolean declaredInline;
    /** True if the procedure is declared intrinsic. */
@@ -104,6 +108,7 @@ public class Procedure extends Scope {
       super(name, parentScope, segmentData);
       this.procedureType = procedureType;
       this.declaredInline = false;
+      this.declaredExtern = false;
       this.bankLocation = bankLocation;
       this.interruptType = null;
       this.comments = new ArrayList<>();
@@ -147,6 +152,13 @@ public class Procedure extends Scope {
 
    public boolean isVariableLengthParameterList() {
       return variableLengthParameterList;
+   }
+   public boolean isDeclaredExtern() {
+      return declaredExtern;
+   }
+
+   public void setDeclaredExtern(boolean declaredExtern) {
+      this.declaredExtern = declaredExtern;
    }
 
    public boolean isDeclaredIntrinsic() {
