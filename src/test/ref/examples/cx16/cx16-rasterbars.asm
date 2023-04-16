@@ -1,7 +1,7 @@
 // Example program for the Commander X16
 // Displays raster bars in the border
 .cpu _65c02
-  // Commodore 64 PRG executable file
+  // Commander X16 PRG executable file
 .file [name="cx16-rasterbars.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$0801]
@@ -9,6 +9,7 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
+
   .const VERA_DCSEL = 2
   .const VERA_LINE = 2
   .const isr_vsync = $314
