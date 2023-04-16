@@ -109,65 +109,68 @@ public class Pass4CodeGeneration {
         asm.startChunk(currentScope, null, "Global Constants & labels");
         addConstantsAndLabels(asm, currentScope);
         for (ControlFlowBlock block : getGraph().getAllBlocks()) {
-            if (!block.getScope().equals(currentScope)) {
-                // The current block is in a different scope. End the old scope.
-                generateScopeEnding(asm, currentScope);
-                currentScope = block.getScope();
-                if (block.isProcedureEntry(program)) {
-                    Procedure procedure = block.getProcedure(program);
-                    currentCodeSegmentName = procedure.getSegmentCode();
+            if ((block.isProcedureEntry(program) || block.isProcedureExit(program)) && !block.getProcedure(program).isDeclaredExtern()) {
+                if (!block.getScope().equals(currentScope)) {
+                    // The current block is in a different scope. End the old scope.
+                    generateScopeEnding(asm, currentScope);
+                    currentScope = block.getScope();
+                    if (block.isProcedureEntry(program)) {
+                        Procedure procedure = block.getProcedure(program);
+                        currentCodeSegmentName = procedure.getSegmentCode();
+                    }
+                    setCurrentSegment(currentCodeSegmentName, asm);
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
+                    // Add any procedure comments
+                    if (block.isProcedureEntry(program)) {
+                        Procedure procedure = block.getProcedure(program);
+                        generateComments(asm, procedure.getComments());
+                        // Generate parameter information
+                        generateSignatureComments(asm, procedure);
+                    }
+                    // Start the new scope
+                    asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
+                    // Add all ZP labels for the scope
+                    addConstantsAndLabels(asm, currentScope);
                 }
-                setCurrentSegment(currentCodeSegmentName, asm);
-                asm.startChunk(currentScope, null, block.getLabel().getFullName());
-                // Add any procedure comments
-                if (block.isProcedureEntry(program)) {
-                    Procedure procedure = block.getProcedure(program);
-                    generateComments(asm, procedure.getComments());
-                    // Generate parameter information
-                    generateSignatureComments(asm, procedure);
-                }
-                // Start the new scope
-                asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
-                // Add all ZP labels for the scope
-                addConstantsAndLabels(asm, currentScope);
-            }
 
-            generateComments(asm, block.getComments());
-            // Generate entry points (if needed)
-            genBlockEntryPoints(asm, block);
+                generateComments(asm, block.getComments());
+                // Generate entry points (if needed)
+                genBlockEntryPoints(asm, block);
 
-            if (block.isProcedureEntry(program)) {
-                // Generate interrupt entry if needed
-                Procedure procedure = block.getProcedure(program);
-                if (procedure != null && procedure.getInterruptType() != null) {
-                    generateInterruptEntry(asm, procedure);
-                }
-            } else {
-                // Generate label for block inside procedure
-                asm.startChunk(currentScope, null, block.getLabel().getFullName());
-                asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
-            }
-            // Generate statements
-            genStatements(asm, block);
-            // Generate exit
-            ControlFlowBlock defaultSuccessor = getGraph().getDefaultSuccessor(block);
-            if (defaultSuccessor != null) {
-                if (defaultSuccessor.hasPhiBlock()) {
-                    PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
-                    if (!transitionIsGenerated(transition)) {
-                        genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
-                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
-                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
-                    } else {
-                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName() + "_from_" + block.getLabel().getLocalName());
-                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                if (block.isProcedureEntry(program)) {
+                    // Generate interrupt entry if needed
+                    Procedure procedure = block.getProcedure(program);
+                    if (procedure != null && procedure.getInterruptType() != null) {
+                        generateInterruptEntry(asm, procedure);
                     }
                 } else {
-                    String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
-                    asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                    // Generate label for block inside procedure
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
+                    asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
+                }
+                // Generate statements
+                genStatements(asm, block);
+                // Generate exit
+                ControlFlowBlock defaultSuccessor = getGraph().getDefaultSuccessor(block);
+                if (defaultSuccessor != null) {
+                    if (defaultSuccessor.hasPhiBlock()) {
+                        PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
+                        if (!transitionIsGenerated(transition)) {
+                            genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
+                            String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
+                            asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                        } else {
+                            String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName() + "_from_" + block.getLabel().getLocalName());
+                            asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                        }
+                    } else {
+                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
+                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                    }
                 }
             }
         }
+
         generateScopeEnding(asm, currentScope);
 
         currentScope = ScopeRef.ROOT;

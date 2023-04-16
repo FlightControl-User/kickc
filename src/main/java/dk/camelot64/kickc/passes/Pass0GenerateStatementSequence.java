@@ -550,7 +550,43 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          program.createProcedureCompilation(procedure.getRef());
       }
 
-      if(defineProcedure) {
+      if(procedure.isDeclaredExtern() && !defineProcedure) {
+         // Make sure comments, directives and source are from the definition
+         addDirectives(procedure, varDecl.getDeclDirectives(), statementSource);
+         procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
+         procedure.setDefinitionSource(statementSource);
+         // enter the procedure
+         scopeStack.push(procedure);
+         // Add parameter variables...
+         boolean variableLengthParameterList = false;
+         List<Variable> parameterList = new ArrayList<>();
+         for (ParameterDecl parameter : varDecl.parameters) {
+            // Handle variable length parameter lists
+            if (SymbolType.PARAM_LIST.equals(parameter.type)) {
+               procedure.setVariableLengthParameterList(true);
+               variableLengthParameterList = true;
+               continue;
+            } else if (variableLengthParameterList)
+               throw new CompileError("Variable length parameter list is only legal as the last parameter.", statementSource);
+
+            // Handle stray void parameters (Any single void parameter was removed by the type parser)
+            if (SymbolType.VOID.equals(parameter.type))
+               throw new CompileError("Illegal void parameter.", statementSource);
+
+            // Handle parameters without a name in the declaration
+            if (parameter.name == null)
+               throw new CompileError("Illegal unnamed parameter.", statementSource);
+
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            final Variable paramVar = varBuilder.build();
+            parameterList.add(paramVar);
+         }
+         procedure.setParameters(parameterList);
+
+         scopeStack.pop();
+      }
+
+      if(defineProcedure && !procedure.isDeclaredExtern()) {
          // Make sure comments, directives and source are from the definition
          addDirectives(procedure, varDecl.getDeclDirectives(), statementSource);
          procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
@@ -1220,6 +1256,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             procedure.setReservedZps(((Directive.ReserveZp) directive).reservedZp);
          } else if(directive instanceof Directive.Intrinsic) {
             procedure.setDeclaredIntrinsic(true);
+         } else if(directive instanceof Directive.Extern) {
+            procedure.setDeclaredExtern(true);
             //} else {
             //   throw new CompileError("Unsupported function directive " + directive.getName(), source);
          }
