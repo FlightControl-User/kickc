@@ -47,7 +47,7 @@ typedef union {
 
 extern chks_t chks;
 
-extern void add_checksum(uint16_t v);
+void add_checksum(uint16_t v);
 #define checksum_init() {chks.u = 0;}
 #define checksum_result() (~chks.u)
 

@@ -108,17 +108,20 @@ public class Pass4CodeGeneration {
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");
         addConstantsAndLabels(asm, currentScope);
+        Procedure oldProcedure = null;
         for (ControlFlowBlock block : getGraph().getAllBlocks()) {
             /** Issue #820 - Reworked the code generation, avoiding code to be generated
              * for procedures which are external. These must be included through linkage.
              */
             Procedure procedure = block.getProcedure(program);
             if (!block.getScope().equals(currentScope)) {
-                if(!procedure.isDeclaredExtern()) {
+
+                if(oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
                     // The current block is in a different scope. End the old scope.
                     generateScopeEnding(asm, currentScope);
                 }
                 currentScope = block.getScope();
+                oldProcedure = procedure;
                 if ((block.isProcedureEntry(program)) && !procedure.isDeclaredExtern()) {
                     currentCodeSegmentName = procedure.getSegmentCode();
                 }
@@ -140,7 +143,7 @@ public class Pass4CodeGeneration {
                 }
             }
 
-            if (!procedure.isDeclaredExtern()) {
+            if (!block.getProcedure(program).isDeclaredExtern()) {
                 generateComments(asm, block.getComments());
                 // Generate entry points (if needed)
                 genBlockEntryPoints(asm, block);
@@ -177,7 +180,6 @@ public class Pass4CodeGeneration {
                 }
             }
         }
-
         generateScopeEnding(asm, currentScope);
 
         currentScope = ScopeRef.ROOT;
