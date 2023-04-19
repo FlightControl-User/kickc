@@ -17,6 +17,7 @@ const unsigned int CBM_OPEN   = 0xFFC0; ///< Open the file for the current logic
 const unsigned int CBM_CHKIN  = 0xFFC6; ///< Set the logical channel for input.
 const unsigned int CBM_READST = 0xFFB7; ///< Check I/O errors.
 const unsigned int CBM_CHRIN  = 0xFFCF; ///< Read a character from the current channel for input.
+const unsigned int CBM_GETIN  = 0xFFE4; ///< Scan a character from the keyboard.
 const unsigned int CBM_CLOSE  = 0xFFC3; ///< Close a logical file.
 const unsigned int CBM_CLRCHN = 0xFFCC; ///< Close all logical files.
 const unsigned int CBM_LOAD   = 0xFFD5; ///< Load a logical file.
@@ -30,6 +31,7 @@ const unsigned int CBM_CHROUT = 0xFFD2; ///< Output a character.
 /* inline */ void cbm_k_close(char channel);
 /* inline */ unsigned char cbm_k_chkin(char channel);
 /* inline */ unsigned char cbm_k_chrin();
+/* inline */ unsigned char cbm_k_getin();
 /* inline */ unsigned char cbm_k_readst();
 /* inline */ unsigned char cbm_k_load(char* address, char verify);
 /* inline */ unsigned int cbm_k_plot_get();

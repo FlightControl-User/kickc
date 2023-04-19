@@ -92,6 +92,20 @@ inline unsigned char cbm_k_chkin(char channel)
     return status;
 }
 
+/**
+ * @brief Scan a character from keyboard without pressing enter.
+ * 
+ * @return char The character read.
+ */
+unsigned char cbm_k_getin() 
+{
+    __mem unsigned char ch;
+    {asm {
+        jsr CBM_GETIN
+        sta ch
+    }}
+    return ch;
+}
 
 /**
  * @brief Clear all I/O channels.

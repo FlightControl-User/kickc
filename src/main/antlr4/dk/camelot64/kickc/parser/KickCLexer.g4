@@ -80,6 +80,7 @@ FORM_SSA: '__ssa' ;
 FORM_MA: '__ma' ;
 INTRINSIC: '__intrinsic' ;
 CALLINGCONVENTION: '__stackcall' | '__phicall' | '__varcall' | '__intrinsiccall';
+LIBRARY: '__library';
 IF: 'if' ;
 ELSE: 'else' ;
 WHILE: 'while' ;

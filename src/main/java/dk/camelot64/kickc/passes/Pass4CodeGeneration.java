@@ -927,7 +927,11 @@ public class Pass4CodeGeneration {
                     if(toIsBanked && fromBank != toBank) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     } else {
-                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        if(toProcedure.getLibrary() == null) {
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        } else {
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                        }
                     }
                 }
             } else if (statement instanceof StatementCallExecute) {
@@ -942,7 +946,11 @@ public class Pass4CodeGeneration {
                     if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     } else {
-                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
+                        if (toProcedure.getLibrary() == null) {
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
+                        } else {
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                        }
                     }
                     if (!(procedureRVal instanceof ProcedureRef)) {
                         asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);

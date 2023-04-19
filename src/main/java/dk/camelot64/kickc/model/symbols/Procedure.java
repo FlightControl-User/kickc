@@ -51,6 +51,17 @@ public class Procedure extends Scope {
     */
    private Bank bankLocation;
 
+   /** The library where the function resides */
+   private String library;
+
+   public String getLibrary() {
+      return library;
+   }
+
+   public void setLibrary(String library) {
+      this.library = library;
+   }
+
 
    /** The names of all legal intrinsic procedures. */
    final public static List<String> INTRINSIC_PROCEDURES = Arrays.asList(
@@ -199,6 +210,7 @@ public class Procedure extends Scope {
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
+      this.library = null;
    }
 
    public StatementSource getDefinitionSource() {
@@ -296,7 +308,7 @@ public class Procedure extends Scope {
       StringBuilder res = new StringBuilder();
       res.append(toString(program));
       res.append("\n");
-      res.append(super.toStringVars(program, onlyVars));
+      res.append(super.toStringVars(program, onlyVars, false));
       return res.toString();
    }
 

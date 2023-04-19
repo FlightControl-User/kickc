@@ -72,7 +72,7 @@ void *memset(void *str, char c, size_t num) {
  * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
  * @return void* The resulting destination memory address.
  */
-char* memset_fast(char* destination, char c, unsigned char num) {
+inline char* memset_fast(char* destination, char c, unsigned char num) {
     do {
         *(destination+num) = c;
         num--;

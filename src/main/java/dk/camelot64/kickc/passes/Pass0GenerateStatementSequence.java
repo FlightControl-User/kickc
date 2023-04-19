@@ -1303,6 +1303,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          } else if(directive instanceof Directive.Bank) {
             Bank bank = new Bank(((Directive.Bank) directive).getBankArea(), ((Directive.Bank) directive).getBank());
             procedure.setBankLocation(bank);
+         } else if(directive instanceof Directive.Library) {
+            procedure.setLibrary(((Directive.Library) directive).getLibrary());
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1371,6 +1373,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          interruptType = currentInterruptType;
       }
       return new Directive.Interrupt(interruptType);
+   }
+
+   public Object visitDirectiveLibrary(KickCParser.DirectiveLibraryContext ctx) {
+      String library = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
+      return new Directive.Library(library);
    }
 
    @Override
