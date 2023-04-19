@@ -21,6 +21,8 @@
 #include "conio-atarixl.c"
 #elif defined(__CX16__)
 #include "cx16-conio.c"
+#elif defined(__PET8032__)
+#include "pet-conio.c"
 #else
 #error "Target platform does not support conio.h"
 #endif

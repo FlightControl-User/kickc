@@ -1,11 +1,14 @@
 /**
  * @file cx16-kernal.h
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
- * @brief CX16 Kernal Wrapper
- * @version 0.1
- * @date 2022-01-29
+ * @brief CBM kernal API dialect and additions to the Commander X16 platform.
+ * Please refer to https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md for the detailed list
+ * of APIs backward compatible with the C64.
  *
- * @copyright Copyright (c) 2022
+ * @version 1.0
+ * @date 2023-03-22
+ *
+ * @copyright Copyright (c) 2023
  *
  */
 

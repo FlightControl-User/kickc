@@ -123,7 +123,7 @@ inline void bank_pull_bram()
  *
  * @param bank Switch to this bank.
  */
-void bank_set_brom(brom_bank_t bank)
+inline void bank_set_brom(brom_bank_t bank)
 {
     BROM = bank;
 }
