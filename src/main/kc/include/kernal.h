@@ -31,6 +31,7 @@ const unsigned int CBM_CHROUT = 0xFFD2; ///< Output a character.
 /* inline */ void cbm_k_close(char channel);
 /* inline */ unsigned char cbm_k_chkin(char channel);
 /* inline */ unsigned char cbm_k_chrin();
+/* inline */ void cbm_k_clrchn();
 /* inline */ unsigned char cbm_k_getin();
 /* inline */ unsigned char cbm_k_readst();
 /* inline */ unsigned char cbm_k_load(char* address, char verify);
