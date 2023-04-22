@@ -105,8 +105,13 @@ public class Program {
    private NaturalLoopSet loopSet;
    /** The register weight of all variables describing how much the variable would theoretically gain from being in a register. PASS 3-5 (CACHED ON-DEMAND) */
    private VariableRegisterWeights variableRegisterWeights;
-   /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
 
+   /** Defines that the program results in an .asm library of routines or capabilities
+    * to be included in other programs for asm file linkage.
+    */
+   private String asmLibrary;
+
+   /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
    public Program() {
       this.outputFileManager = new OutputFileManager();
       this.scope = new ProgramScope();
@@ -220,6 +225,14 @@ public class Program {
 
    public TargetPlatform getTargetPlatform() {
       return targetPlatform;
+   }
+
+   public String getAsmLibrary() {
+      return this.asmLibrary;
+   }
+
+   public void setAsmLibrary(String asmLibrary) {
+      this.asmLibrary = asmLibrary;
    }
 
    public void setTargetPlatform(TargetPlatform targetPlatform) {
