@@ -138,6 +138,10 @@ public class AsmProgram {
       return asmLabel;
    }
 
+   public void addNamespaceBegin(String namespace) { addLine(new AsmNamespaceBegin(namespace)); }
+
+   public void addNamespaceEnd() { addLine(new AsmNamespaceEnd()); }
+
    public void addScopeBegin(String label) {
       addLine(new AsmScopeBegin(label));
    }

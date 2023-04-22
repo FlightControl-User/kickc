@@ -87,7 +87,16 @@ public class Pass4CodeGeneration {
         // Add file level comments
         asm.startChunk(currentScope, null, "File Comments");
         generateComments(asm, program.getMainFileComments());
+
+        // Create a namespace if the output of the compile is an .asm library instead of a program.
+        if (program.getAsmLibrary() != null) {
+            asm.startChunk(currentScope, null, "Library");
+            asm.addNamespaceBegin(program.getAsmLibrary());
+        }
+
+
         asm.startChunk(currentScope, null, "Upstart");
+
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
         // Add Target CPU - if it is not the default
@@ -102,17 +111,27 @@ public class Pass4CodeGeneration {
         String entryName = program.getStartProcedure().getFullName();
         linkScriptBody = linkScriptBody.replace("%E", entryName);
         Number startAddress = program.getTargetPlatform().getStartAddress();
-        if (startAddress != null) linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
+        if (startAddress != null)
+            linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
         asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
 
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");
         addConstantsAndLabels(asm, currentScope);
+        Procedure oldProcedure = null;
         for (Graph.Block block : getGraph().getAllBlocks()) {
+            /** Issue #820 - Reworked the code generation, avoiding code to be generated
+             * for procedures which are external. These must be included through linkage.
+             */
+            Procedure procedure = block.getProcedure(program);
             if (!block.getScope().equals(currentScope)) {
                 // The current block is in a different scope. End the old scope.
-                generateScopeEnding(asm, currentScope);
+                if(oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
+                    // The current block is in a different scope. End the old scope.
+                    generateScopeEnding(asm, currentScope);
+                }
                 currentScope = block.getScope();
+                oldProcedure = procedure;
                 if (program.isProcedureEntry(block)) {
                     Procedure procedure = program.getProcedure(block);
                     currentCodeSegmentName = procedure.getSegmentCode();
@@ -174,6 +193,9 @@ public class Pass4CodeGeneration {
         asm.startChunk(currentScope, null, "File Data");
         addData(asm, ScopeRef.ROOT);
         addAbsoluteAddressData(asm, ScopeRef.ROOT);
+        if (program.getAsmLibrary() != null) {
+            asm.addNamespaceEnd();
+        }
         program.setAsm(asm);
     }
 

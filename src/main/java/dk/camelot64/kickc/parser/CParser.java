@@ -115,6 +115,18 @@ public class CParser {
      */
     public static final String PRAGMA_NOBANK = "nobank";
 
+    /** #pragma library Indicates that the source file is resulting in an .asm file that
+     * is meant to be included as part of an other compilation as a library of assembler-level routines to be
+     * included during linkage.
+     * The library takes on parameter that specifies the name of the library .asm source file.
+     * Library .asm files do not contain a main() function, and are contained in a .namespace with the
+     * same name as the #prama library( libraryname ) specifies.
+     * In this way, all generated assets as part of the library are contained within this namespace
+     * and can be called or used by other routines.
+     */
+    public static final String PRAGMA_LIBRARY = "library";
+
+
     /**
      * The Program.
      */

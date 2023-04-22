@@ -195,28 +195,32 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          startSequence.addStatement(new StatementProcedureBegin(startProcedure.getRef(), StatementSource.NONE, Comment.NO_COMMENTS));
          if(initCompilation != null)
             startSequence.addStatement(new StatementCall(null, SymbolRef.INIT_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
-         final Procedure mainProc = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
-         if(mainProc == null)
-            throw new CompileError("Required main() not defined in program.");
-         if(!SymbolType.VOID.equals(mainProc.getReturnType()) && !SymbolType.SWORD.equals(mainProc.getReturnType()))
-            throw new CompileError("return of main() must be 'void' or of type 'int'.", mainProc.getDefinitionSource());
-         if(mainProc.getParameterNames().size() == 0) {
-            startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
-         } else if(mainProc.getParameterNames().size() == 2) {
-            final List<Variable> parameters = mainProc.getParameters();
-            final Variable argc = parameters.get(0);
-            if(!SymbolType.SWORD.equals(argc.getType()))
-               throw new CompileError("first parameter of main() must be of type 'int'.", mainProc.getDefinitionSource());
-            final Variable argv = parameters.get(1);
-            if(!argv.getType().equals(new SymbolTypePointer(new SymbolTypePointer(SymbolType.BYTE))))
-               throw new CompileError("second parameter of main() must be of type 'char **'.", mainProc.getDefinitionSource());
-            final ArrayList<RValue> params = new ArrayList<>();
-            params.add(new ConstantInteger(0L, SymbolType.SWORD));
-            params.add(new ConstantPointer(0L, new SymbolTypePointer(SymbolType.BYTE)));
-            startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, params, StatementSource.NONE, Comment.NO_COMMENTS));
-         } else
-            throw new CompileError("main() has wrong number of parameters. It must have zero or 2 parameters.", mainProc.getDefinitionSource());
 
+         // Only check for a main function if the compilation is not for a library of .asm functions to be included during linkage.
+         // Libraries are activated using the #pragma library( library_name ) option.
+         if (asmLibrary == null) {
+            final Procedure mainProc = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
+            if (mainProc == null)
+               throw new CompileError("Required main() not defined in program.");
+            if (!SymbolType.VOID.equals(mainProc.getReturnType()) && !SymbolType.SWORD.equals(mainProc.getReturnType()))
+               throw new CompileError("return of main() must be 'void' or of type 'int'.", mainProc.getDefinitionSource());
+            if (mainProc.getParameterNames().size() == 0) {
+               startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
+            } else if (mainProc.getParameterNames().size() == 2) {
+               final List<Variable> parameters = mainProc.getParameters();
+               final Variable argc = parameters.get(0);
+               if (!SymbolType.SWORD.equals(argc.getType()))
+                  throw new CompileError("first parameter of main() must be of type 'int'.", mainProc.getDefinitionSource());
+               final Variable argv = parameters.get(1);
+               if (!argv.getType().equals(new SymbolTypePointer(new SymbolTypePointer(SymbolType.BYTE))))
+                  throw new CompileError("second parameter of main() must be of type 'char **'.", mainProc.getDefinitionSource());
+               final ArrayList<RValue> params = new ArrayList<>();
+               params.add(new ConstantInteger(0L, SymbolType.SWORD));
+               params.add(new ConstantPointer(0L, new SymbolTypePointer(SymbolType.BYTE)));
+               startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, params, StatementSource.NONE, Comment.NO_COMMENTS));
+            } else
+               throw new CompileError("main() has wrong number of parameters. It must have zero or 2 parameters.", mainProc.getDefinitionSource());
+         }
 
          final Label startReturnLabel = startProcedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
          startSequence.addStatement(new StatementLabel(startReturnLabel.getRef(), StatementSource.NONE, Comment.NO_COMMENTS));
@@ -316,10 +320,17 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             program.addReservedZps(reservedZps);
          }
          case CParser.PRAGMA_CONSTRUCTOR_FOR -> {
-            this.pragmaConstructorFors.add(ctx);
-            return null;
+             this.pragmaConstructorFors.add(ctx);
+             return null;
          }
-         default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
+          // Defines that the result is an asm routine or capability library instead of a program.
+         case CParser.PRAGMA_LIBRARY -> {
+             this.asmLibrary = pragmaParamName(pragmaParamSingle(ctx));
+             program.setAsmLibrary(this.asmLibrary);
+         }
+         default -> {
+             program.getLog().append("Warning! Unknown #pragma " + pragmaName);
+         }
       }
       return null;
    }
@@ -443,6 +454,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    /** The current default interrupt type. */
    private String currentInterruptType;
+
+   /** The current library, which, when specified, generates a .namespaced library of assembler functions
+    *  that can be included in other compilations during .asm linkage using kickasm.
+    */
+   private String asmLibrary;
 
    @Override
    public Object visitDeclFunction(KickCParser.DeclFunctionContext ctx) {
