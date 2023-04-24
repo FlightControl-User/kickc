@@ -1,3 +1,6 @@
+.project
+.tmpdirs
+/gen
 */*.mon
 */*.vs
 */*.brk
@@ -5,13 +8,13 @@
 */*.sym
 */.tmpdirs
 */bin/
-/target/
-*/workspace.xml
 **/.DS_Store
-.project
-.tmpdirs
-**/.vscode/*.log
+kickc.iml
 /.idea/*
 /.vscode/*
+**/.vscode/*
+**/.vscode/*.log
+**/target/*
+*/workspace.xml
 /gen/*
-kickc.iml
+/src/main/fragment/cache
