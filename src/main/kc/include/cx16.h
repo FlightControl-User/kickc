@@ -1,3 +1,4 @@
+#pragma once
 /**
  * @file cx16.h
  * @author Jesper Gravgaard / Sven Van de Velde
