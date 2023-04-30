@@ -50,7 +50,7 @@ void* memmove( void* destination, void* source, size_t num ) {
 }
 
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-void *memset(void *str, char c, size_t num) {
+void *memset(void *str, char register c, size_t num) {
     if(num>0) {
         char* end = (char*)str + num;
         for(char* dst = str; dst!=end; dst++)
@@ -72,14 +72,26 @@ void *memset(void *str, char c, size_t num) {
  * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
  * @return void* The resulting destination memory address.
  */
-inline char* memset_fast(char* destination, char c, unsigned char num) {
+inline char* memset_fast(char* destination, char register ch, unsigned char register num) {
+    char register i = num;
+    char register c = ch;
     do {
-        *(destination+num) = c;
-        num--;
-    } while(num);
+        destination[i] = c;
+        i--;
+    } while(i);
+
+    // {asm {
+    //     ldy num
+    //     ldx ch
+    //     !:
+    //     sta destination,y
+    //     dey
+    //     bne !-
+    // }}
 
     return destination;
 }
+
 
 // Copies the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
 char* strcpy( char* destination, char* source ) {
