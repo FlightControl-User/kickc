@@ -73,8 +73,8 @@ void cx16_mouse_scan()
 char cx16_mouse_get() 
 {
     __mem char status;
-    __address(0xfc) int x;
-    __address(0xfe) int y;
+    __address(0xfc) unsigned int x;
+    __address(0xfe) unsigned int y;
 
     cx16_mouse.px = cx16_mouse.x;
     cx16_mouse.py = cx16_mouse.y;

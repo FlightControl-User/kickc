@@ -16,7 +16,7 @@ void* memmove( void* destination, void* source, size_t num );
 
 /// Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 void *memset(void *str, char c, size_t num);
-char* memset_fast(char* str, char c, unsigned char num);
+char* memset_fast(char* str, char register c, unsigned char register num);
 
 /// Compares the first n bytes of memory area str1 and memory area str2.
 /// @param str1 This is the pointer to a block of memory.

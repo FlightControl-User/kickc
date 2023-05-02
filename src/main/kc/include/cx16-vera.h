@@ -1,3 +1,4 @@
+#pragma once
 /// @file
 /// Commander X16 VERA (Versatile Embedded Retro Adapter) Video and Audio Processor
 ///

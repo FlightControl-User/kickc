@@ -25,7 +25,7 @@
 // Initializer for X16 Commander interrupt vector
 #pragma constructor_for(cx16_init, cx16_kernal_irq)
 
-__mem __export word isr_vsync = 0x0314;
+volatile __mem __export word isr_vsync = 0x0314;
 
 void cx16_init()
 {
@@ -351,6 +351,17 @@ inline void memcpy_vram_bram_fast(vram_bank_t dbank_vram, vram_offset_t doffset_
     *VERA_ADDRX_M = BYTE1(doffset_vram);
     *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
 
+    // kickasm(uses num, uses sptr_bram) {{
+    //     ldy #0
+    //     ldx num
+    //     !:
+    //     lda sptr_bram,y
+    //     sta VERA_DATA0
+    //     iny
+    //     dex
+    //     bne !-
+    // }};
+
     char add = 0;
     do {
         *VERA_DATA0 = sptr_bram[add];
@@ -376,8 +387,7 @@ inline void memcpy_vram_bram_fast(vram_bank_t dbank_vram, vram_offset_t doffset_
 void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num)
 {
 
-    byte bank = bank_get_bram();
-    bank_set_bram(sbank_bram);
+    bank_push_set_bram(sbank_bram);
 
     *VERA_CTRL &= ~VERA_ADDRSEL;
     *VERA_ADDRX_L = BYTE0(doffset_vram);
@@ -387,7 +397,7 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
 
     // byte* ptr = (byte*)sptr_bram;
     // for(unsigned int i=0; i<num; i++) {
-    //     if(ptr == 0xC000) {
+    //     if(BYTE1(ptr) == 0xC0) {
     //         sbank_bram++;
     //         bank_set_bram(sbank_bram); // select the bank
     //         ptr = (byte*)0xA000;
@@ -399,16 +409,16 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
     const bram_ptr_t pagesize = (bram_ptr_t)0x100;
     const bram_ptr_t pagemask = (bram_ptr_t)0xFF00;
 
-    // Set the page boundary.
+    // Set the page base.
     bram_ptr_t ptr = (bram_ptr_t)((unsigned int)sptr_bram & (unsigned int)pagemask);
     unsigned char pos = BYTE0(sptr_bram);
     unsigned char len = -BYTE0(sptr_bram);
 
     if (num <= (unsigned int)len)
         len = BYTE0(num);
-    if (len)
-    {
-        asm {
+
+    if (len) {
+        {asm {
             ldy pos
             ldx len
             inx
@@ -421,18 +431,10 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
             iny
             dex
             bne !ptr-
-        }
-        // do {
-        //     // *VERA_DATA0 = ptr[y];
-        //     asm {
-        //         !ptr: lda $ffff,y
-        //         sta VERA_DATA0
-        //     }
-        //     y++;
-        //     // ptr++;
-        // } while(y<x);
-        ptr += 0x100;
+        }}
+
         num -= len;
+        ptr+=0x100;
     }
 
     // Adjust the ptr and check if we are at page boundary.
@@ -442,13 +444,14 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
         bank_set_bram(++sbank_bram); // select the bank
     }
 
+
     // Copy the paged part for long lasting copies.
     if (BYTE1(num))
     {
         do
         {
             // register unsigned char y = 0;
-            asm {
+            {asm {
                 ldy #0
                 lda ptr
                 sta !ptr+ +1
@@ -459,7 +462,7 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
                 sta VERA_DATA0
                 iny
                 bne !-
-            }
+            }}
             // do {
             //     // *VERA_DATA0 = ptr[y];
             //     asm {
@@ -470,19 +473,19 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
             //     // ptr++;
             // } while(y);
             ptr += 0x100;
+            num -= 0x100;
             if (BYTE1(ptr) == 0xC0)
             {
                 ptr = (unsigned char *)0xA000;
                 bank_set_bram(++sbank_bram); // select the bank
             }
-            num -= 256;
         } while (BYTE1(num));
     }
 
     // Now copy the remainder part.
     if (num)
     {
-        asm {
+        {asm {
             ldy #0
             ldx num
             inx
@@ -495,7 +498,7 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
             iny
             dex
             bne !ptr-
-        }
+        }}
         // do {
         //     // *VERA_DATA0 = ptr[y];
         //     asm {
@@ -506,27 +509,7 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
         // } while(y<x);
     }
 
-
-    // unsigned char size_low = BYTE0(num);
-    // unsigned char size_high = BYTE1(num);
-
-    // unsigned char i=0;
-    // for(char o=0; o<size_high; o++) {
-    //     i=0;
-    //     do {
-    //         *VERA_DATA0 = *(sptr_bram+i);
-    //         i--;
-    //     } while(i);
-    //     sptr_bram+=256;
-    // }
-
-    // i=size_low;
-    // do {
-    //     *VERA_DATA0 = *(sptr_bram+i);
-    //     i--;
-    // } while(i);
-
-    bank_set_bram(bank);
+    bank_pull_bram();
 }
 
 /**
