@@ -12,10 +12,20 @@
  *
  */
 
-const unsigned int CX16_SCREEN_SET_CHARSET = 0xFF62;  ///< CX16 Set character set.
-const unsigned int CX16_MACPTR = 0xFF44; ///< CX16 Faster loading from SDCARD.
+typedef struct {
+    unsigned char mode;
+    unsigned char x;
+    unsigned char y;
+} cx16_k_screen_mode_t;
+typedef unsigned char cx16_k_screen_mode_error_t;
+
+const unsigned int CX16_SCREEN_MODE             = 0xFF5F; ///< CX16 Set/Get screen mode.
+const unsigned int CX16_SCREEN_SET_CHARSET      = 0xFF62; ///< CX16 Set character set.
+const unsigned int CX16_MACPTR                  = 0xFF44; ///< CX16 Faster loading from SDCARD.
 
 
-unsigned int cx16_k_macptr(unsigned char bytes, void* buffer);
+cx16_k_screen_mode_t cx16_k_screen_get_mode();
+cx16_k_screen_mode_error_t cx16_k_screen_set_mode(unsigned char mode, unsigned char x, unsigned char y);
 void cx16_k_screen_set_charset(char charset, char *offset);
+unsigned int cx16_k_macptr(unsigned char bytes, void* buffer);
 

@@ -69,6 +69,9 @@ void cx16_mouse_scan()
  *   |2|Middle Button|
  * 
  *   If a button is pressed, the corresponding bit is set.
+ * 
+ * The mouse logic administers a previous x and y positions, 
+ * which have an update rate of every 4 enquiries.
  */
 char cx16_mouse_get() 
 {
@@ -76,8 +79,12 @@ char cx16_mouse_get()
     __address(0xfc) unsigned int x;
     __address(0xfe) unsigned int y;
 
-    cx16_mouse.px = cx16_mouse.x;
-    cx16_mouse.py = cx16_mouse.y;
+    if(!cx16_mouse.wait) {
+        cx16_mouse.px = cx16_mouse.x;
+        cx16_mouse.py = cx16_mouse.y;
+        cx16_mouse.wait = 4;
+    }
+    cx16_mouse.wait--;
 
     asm {
         // .byte $db

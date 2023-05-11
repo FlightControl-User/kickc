@@ -9,6 +9,7 @@ typedef struct {
     unsigned int px;
     unsigned int py;
     unsigned char status;
+    unsigned char wait;
 } cx16_mouse_t;
 
 extern __mem cx16_mouse_t cx16_mouse;

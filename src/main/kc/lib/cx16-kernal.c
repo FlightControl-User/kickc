@@ -47,6 +47,55 @@ unsigned int cx16_k_macptr(unsigned char bytes, void* buffer)
     return bytes_read;
 }
 
+/**
+ * @brief Gets the screen mode.
+ * 
+ * @return cx16_k_screen_mode_t A structure containing the mode, x and y results.
+ */
+cx16_k_screen_mode_t cx16_k_screen_get_mode() {
+
+    cx16_k_screen_mode_t screen_mode;
+    char mode;
+    char x;
+    char y;
+
+    {asm {
+        clc
+        jsr CX16_SCREEN_MODE
+        lda mode
+        ldx x
+        ldy y
+    }}
+
+    screen_mode.mode = mode;
+    screen_mode.x = x;
+    screen_mode.y = y;
+
+    return screen_mode;
+}
+
+/**
+ * @brief Sets the screen mode.
+ * 
+ * @return cx16_k_screen_mode_error_t Contains 1 if there is an error.
+ */
+cx16_k_screen_mode_error_t cx16_k_screen_set_mode(unsigned char mode, unsigned char x, unsigned char y) {
+
+    cx16_k_screen_mode_error_t error = 0;
+
+    {asm {
+        clc
+        lda mode
+        ldx x
+        ldy y
+        jsr CX16_SCREEN_MODE
+        rol error
+    }}
+
+    return error;
+}
+
+cx16_k_screen_mode_error_t cx16_k_screen_set_mode(unsigned char mode, unsigned char x, unsigned char y);
 
 
 /**
@@ -57,7 +106,6 @@ unsigned int cx16_k_macptr(unsigned char bytes, void* buffer)
  */
 inline void cx16_k_screen_set_charset(char charset, char *offset) {
 
-    
     {asm {
         lda charset
         ldx <offset

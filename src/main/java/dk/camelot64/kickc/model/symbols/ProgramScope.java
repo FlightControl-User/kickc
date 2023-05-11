@@ -122,15 +122,14 @@ public class ProgramScope extends Scope {
          Integer maxZP = 0;
          for(LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
             Registers.Register register = liveRangeEquivalenceClass.getRegister();
-            if(onlyZP && register != null && Registers.RegisterType.ZP_MEM.equals(register.getType())) {
-               int zp = ((Registers.RegisterZpMem) register).getZp();
-               Integer ZP = ((Registers.RegisterZpMem) liveRangeEquivalenceClass.getRegister()).getZp();
-               if (ZP > maxZP) {
+            if(onlyZP && register != null && Registers.RegisterType.ZP_MEM == register.getType()) {
+               out.append(liveRangeEquivalenceClass.toString());
+               out.append("\n");
+               Integer ZP = ((Registers.RegisterZpMem) register).getZp();
+               if (ZP > maxZP && !program.getReservedZps().contains(ZP)) {
                   maxZP = ZP;
                }
             }
-            out.append(liveRangeEquivalenceClass.toString());
-            out.append("\n");
          }
          out.append("\nMaximum zeropage register consumed: " + maxZP + String.format(" (0x%x)", maxZP));
       }
