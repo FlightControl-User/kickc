@@ -48,7 +48,7 @@ typedef struct {
     unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
 } cx16_conio_t;
 
-cx16_conio_t __conio;
+__mem cx16_conio_t __conio;
 
 
 /// Initializer for conio.h on X16 Commander.

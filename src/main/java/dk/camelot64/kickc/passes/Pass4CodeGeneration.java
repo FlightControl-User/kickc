@@ -943,7 +943,10 @@ public class Pass4CodeGeneration {
                         if(toProcedure.getLibrary() == null) {
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
                         } else {
+                            // Call the library routine and clobber all registers.
+                            // Possibly an option to be given that specific routines only clobber specific registers.
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     }
                 }
@@ -962,7 +965,10 @@ public class Pass4CodeGeneration {
                         if (toProcedure.getLibrary() == null) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
                         } else {
+                            // Call the library routine and clobber all registers.
+                            // Possibly an option to be given that specific routines only clobber specific registers.
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     }
                     if (!(procedureRVal instanceof ProcedureRef)) {

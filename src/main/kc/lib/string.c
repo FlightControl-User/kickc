@@ -73,9 +73,11 @@ void *memset(void *str, char register c, size_t num) {
  * @return void* The resulting destination memory address.
  */
 inline char* memset_fast(char* destination, char register ch, unsigned char register num) {
+    register unsigned char x = 0;
     do {
+        destination[x] = ch;
+        x++;
         num--;
-        destination[num] = ch;
     } while(num);
 
     return destination;
