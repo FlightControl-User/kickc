@@ -43,16 +43,27 @@ public class Directive {
       public Inline() { super("inline"); }
    }
 
-   /** Function declared far. */
-   static public class Far extends Directive {
+   /**
+    * Bank to place code into. Used for determining call distance.
+    */
+   static public class Bank extends Directive {
 
-      public Long bankFar;
+      private String bankArea;
+      private Long bankNumber;
 
-      public Far(Long bankFar) {
-         super("__far");
-         this.bankFar = bankFar;
+      public Bank(String bankArea, Long bankNumber) {
+         super("bank" );
+         this.bankArea = bankArea;
+         this.bankNumber = bankNumber;
       }
 
+      public String getBankArea() {
+         return bankArea;
+      }
+
+      public Long getBankNumber() {
+         return bankNumber;
+      }
    }
 
    /** Function declared intrinsic. */

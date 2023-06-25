@@ -62,7 +62,7 @@ unsigned char bitmap_vscale()
 
 
 // Initialize the bitmap plotter tables for a specific bitmap
-void bitmap_init(unsigned char layer, unsigned char bank, unsigned int offset) 
+void bitmap_init(unsigned char layer, unsigned char bank, unsigned int offset)
 {
     __bitmap.address = MAKELONG(offset, bank);
     __bitmap.layer = layer;

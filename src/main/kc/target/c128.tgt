@@ -6,7 +6,7 @@
     "cpu": "MOS6502X",
     "interrupt": "rom_min_c64",
     "zp_reserve": [ "0xfc..0xff" ],
-    "emulator": "x64sc",
+    "emulator": "x128",
     "defines": {
         "__C128__": 1
     }

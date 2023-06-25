@@ -123,7 +123,7 @@ inline void bank_pull_bram()
  *
  * @param bank Switch to this bank.
  */
-void bank_set_brom(brom_bank_t bank)
+inline void bank_set_brom(brom_bank_t bank)
 {
     BROM = bank;
 }
@@ -163,7 +163,7 @@ brom_bank_t bank_get_brom()
  */
 void call__far(bram_bank_t bank_func, bram_ptr_t ptr_func)
 {
-    
+
 }
 
 // Increase a cx16 banked pointer, so that the bank setting evolves with the increment.
@@ -202,7 +202,7 @@ bram_ptr_t bank_bram_ptr_inc(char bank, char *sptr, unsigned int inc)
  * @param vaddr The address in VRAM.
  * @param data The data to put into VRAM.
  */
-void vpoke(vram_bank_t vbank, char *vaddr, char data)
+void vpoke(vram_bank_t vbank, vram_offset_t vaddr, char data)
 {
 
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -221,7 +221,7 @@ void vpoke(vram_bank_t vbank, char *vaddr, char data)
  * @param vaddr The address in VRAM.
  * @return char The data to put into VRAM.
  */
-char vpeek(vram_bank_t vbank, char *vaddr)
+char vpeek(vram_bank_t vbank, vram_offset_t vaddr)
 {
 
     *VERA_CTRL &= ~VERA_ADDRSEL;
@@ -312,6 +312,57 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
     }
 }
 
+
+/**
+ * @brief Fast initialization of an area pointed by a destination memory address to one value c.
+ * Since the amount of bytes to be initialized is a byte long, it can be executed very fast.
+ * The parameter num can have a value 0, which in case is equal to 256,
+ * which allows 256 bytes to be copied using one single byte counter!
+ * Depending on the optimization of the compiler, this implementation can
+ * result in very fast code, but it should be inlined!
+ * 
+ * @param destination The destination memory address as the start of the memory area.
+ * @param c The byte value initializing the memory area..
+ * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
+ * @return void* The resulting destination memory address.
+
+/**
+ * @brief Fast and inline copy of memory from bram to vram.
+ * Copies num bytes (max 256) from the source bram bank/pointer to the destination vram bank/offset.
+ * Since the amount of bytes to be initialized is a byte long, it can be executed very fast.
+ * The parameter num can have a value 0, which in case is equal to 256,
+ * which allows 256 bytes to be copied using one single byte counter!
+ * Depending on the optimization of the compiler, this implementation can
+ * result in very fast code, but it should be inlined!
+ * NOTE! sptr_bram + amount of bytes to be copied must be between BRAM page boundaries!
+ *
+ * @param dbank_vram Destination vram bank between 0 and 1.
+ * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
+ * @param sbank_vram Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255).
+ * @param sptr_bram Source bram pointer between 0xA000 and 0xBFFF. 
+ * @param num Amount of bytes to copy.
+ */
+inline void memcpy_vram_bram_fast(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned char num)
+{
+    bank_push_set_bram(sbank_bram);
+
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(doffset_vram);
+    *VERA_ADDRX_M = BYTE1(doffset_vram);
+    *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
+
+    char add = 0;
+    do {
+        *VERA_DATA0 = sptr_bram[add];
+        add++;
+        num--;
+    } while(num);
+
+    bank_pull_bram();
+}
+
+
+
 /**
  * @brief Copy block of memory from bram to vram.
  * Copies num bytes from the source bram bank/pointer to the destination vram bank/offset.
@@ -325,7 +376,6 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
 void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned int num)
 {
 
-    // DATA0
     byte bank = bank_get_bram();
     bank_set_bram(sbank_bram);
 
@@ -333,6 +383,7 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
     *VERA_ADDRX_L = BYTE0(doffset_vram);
     *VERA_ADDRX_M = BYTE1(doffset_vram);
     *VERA_ADDRX_H = dbank_vram | VERA_INC_1;
+
 
     // byte* ptr = (byte*)sptr_bram;
     // for(unsigned int i=0; i<num; i++) {
@@ -454,6 +505,26 @@ void memcpy_vram_bram(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_b
         //     y++;
         // } while(y<x);
     }
+
+
+    // unsigned char size_low = BYTE0(num);
+    // unsigned char size_high = BYTE1(num);
+
+    // unsigned char i=0;
+    // for(char o=0; o<size_high; o++) {
+    //     i=0;
+    //     do {
+    //         *VERA_DATA0 = *(sptr_bram+i);
+    //         i--;
+    //     } while(i);
+    //     sptr_bram+=256;
+    // }
+
+    // i=size_low;
+    // do {
+    //     *VERA_DATA0 = *(sptr_bram+i);
+    //     i--;
+    // } while(i);
 
     bank_set_bram(bank);
 }

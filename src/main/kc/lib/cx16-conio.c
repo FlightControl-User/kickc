@@ -26,6 +26,8 @@
 #define CONIO_BACKCOLOR_DEFAULT BLUE  // The default back color
 
 typedef struct {
+    unsigned char cursor_x;             ///< current cursor x-position
+    unsigned char cursor_y;             ///< current cursor y-position
     unsigned char layer;
     unsigned int mapbase_offset; // Base pointer to the tile map base of the conio screen.
     char mapbase_bank; // Default screen of the CX16 emulator uses memory bank 0 for text.
@@ -38,14 +40,12 @@ typedef struct {
     unsigned char cursor;               ///< is a cursor whown when waiting for input (0: no, other: yes)
     unsigned char color;                ///< color of the foreground and background
     unsigned char bordercolor;          ///< color of the border
-    unsigned char cursor_x;             ///< current cursor x-position
-    unsigned char cursor_y;             ///< current cursor y-position
     /// Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
     /// If disabled the cursor just moves back to (0,0) instead
     unsigned char scroll[2];
     unsigned char hscroll[2];
     unsigned int offset;                ///< The current offset
-    unsigned int offsets[60];           ///< Calculated offsets per line according the mapbase and the row width (scale).
+    unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
 } cx16_conio_t;
 
 cx16_conio_t __conio;
@@ -75,7 +75,8 @@ void conio_x16_init() {
 // Returns a value if a key is pressed.
 inline unsigned char kbhit(void) 
 {
-    return getin();
+    cbm_k_clrchn();
+    return cbm_k_getin();
 }
 
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
@@ -198,7 +199,9 @@ void cputln() {
     __conio.cursor_x = 0;
     __conio.cursor_y++;
     __conio.offset = __conio.offsets[__conio.cursor_y];
-    cscroll();
+    if(__conio.scroll[__conio.layer]) {
+        cscroll();
+    }
 #ifdef __CONIO_BSOUT
     cbm_k_plot_set(0,0);
     cbm_k_chrout(13);
@@ -223,20 +226,24 @@ void clearline() {
 
 // Insert a new line, and scroll the lower part of the screen down.
 void insertdown(unsigned char rows) {
+    if(__conio.cursor_y>=0 && __conio.cursor_y <=__conio.height-1) {
 #ifndef __CONIO_BSOUT
+    // {asm{.byte $db}}
     unsigned char width = (__conio.width+1) * 2;
     for(unsigned char y=__conio.height - __conio.cursor_y + 1; y>__conio.cursor_y; y--) {
         memcpy8_vram_vram(__conio.mapbase_bank, __conio.offsets[y], __conio.mapbase_bank, __conio.offsets[y-1], width);
     }
     clearline();
 #endif
+    }
 }
 
 // Insert a new line, and scroll the upper part of the screen up.
 void insertup(unsigned char rows) {
 #ifndef __CONIO_BSOUT
+    // {asm{.byte $db}}
     unsigned char width = (__conio.width+1) * 2;
-    for(unsigned char y=0; y<=__conio.cursor_y; y++) {
+    for(unsigned char y=0; y<__conio.cursor_y; y++) {
         memcpy8_vram_vram(__conio.mapbase_bank, __conio.offsets[y], __conio.mapbase_bank, __conio.offsets[y+1], width);
     }
     clearline();
@@ -341,7 +348,7 @@ void screenlayer(char layer, char mapbase, char config)
     __conio.height = (30 << (char)(vera_dc_vscale_temp == 0x80))-1;
 
     unsigned int mapbase_offset = __conio.mapbase_offset;
-    for(register char y=0; y<__conio.height; y++) {
+    for(register char y=0; y<=__conio.height; y++) {
         __conio.offsets[y] = mapbase_offset;
         mapbase_offset += __conio.rowskip;
     }

@@ -16,7 +16,6 @@ import dk.camelot64.kickc.parser.KickCParserBaseVisitor;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
 import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
-import org.antlr.v4.runtime.RuleContext;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
@@ -52,7 +51,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       this.scopeStack = new Stack<>();
       this.currentCallingConvention = initialCallingConvention;
       this.currentEncoding = defaultEncoding;
-      this.pragmaConstructorFors = new ArrayList();
+      this.pragmaConstructorFors = new ArrayList<>();
       this.currentInterruptType = defaultInterruptType;
       scopeStack.push(program.getScope());
    }
@@ -131,7 +130,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       Procedure initProc = program.getScope().getLocalProcedure(SymbolRef.INIT_PROC_NAME);
       if(initProc == null) {
          // Create the _init() procedure
-         initProc = new Procedure(SymbolRef.INIT_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL);
+         initProc = new Procedure(SymbolRef.INIT_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
          initProc.setDeclaredInline(true);
          initProc.setParameters(new ArrayList<>());
          program.getScope().add(initProc);
@@ -188,7 +187,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       // Add the _start() procedure to the program
       {
          program.setStartProcedure(new ProcedureRef(SymbolRef.START_PROC_NAME));
-         final Procedure startProcedure = new Procedure(SymbolRef.START_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL);
+         final Procedure startProcedure = new Procedure(SymbolRef.START_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
@@ -241,21 +240,21 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public Object visitPragma(KickCParser.PragmaContext ctx) {
       final String pragmaName = ctx.NAME().getText();
       switch(pragmaName) {
-         case CParser.PRAGMA_TARGET:
-            throw new InternalError("Error! #pragma target() should be handled in preprocessor!");
-         case CParser.PRAGMA_CPU:
+         case CParser.PRAGMA_TARGET ->
+               throw new InternalError("Error! #pragma target() should be handled in preprocessor!");
+         case CParser.PRAGMA_CPU -> {
             final String cpuName = pragmaParamName(pragmaParamSingle(ctx));
             TargetCpu cpu = TargetCpu.getTargetCpu(cpuName, false);
             program.getTargetPlatform().setCpu(cpu);
-            break;
-         case CParser.PRAGMA_VAR_MODEL:
+         }
+         case CParser.PRAGMA_VAR_MODEL -> {
             final List<KickCParser.PragmaParamContext> pragmaParams = ctx.pragmaParam();
             List<String> settings = pragmaParams.stream().map(Pass0GenerateStatementSequence::pragmaParamName).collect(Collectors.toList());
             final VariableBuilderConfig config = VariableBuilderConfig.fromSettings(settings, new StatementSource(ctx));
             config.setStructModelClassic(program.getTargetPlatform().getVariableBuilderConfig().isStructModelClassic());
             program.getTargetPlatform().setVariableBuilderConfig(config);
-            break;
-         case CParser.PRAGMA_STRUCT_MODEL:
+         }
+         case CParser.PRAGMA_STRUCT_MODEL -> {
             final String modelName = pragmaParamName(pragmaParamSingle(ctx));
             if(modelName.equalsIgnoreCase("classic"))
                program.getTargetPlatform().getVariableBuilderConfig().setStructModelClassic(true);
@@ -263,61 +262,64 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                program.getTargetPlatform().getVariableBuilderConfig().setStructModelClassic(true);
             else
                throw new CompileError("Unknown struct model " + modelName, new StatementSource(ctx));
-            break;
-         case CParser.PRAGMA_LINKSCRIPT:
+         }
+         case CParser.PRAGMA_LINKSCRIPT -> {
             final String linkScriptName = pragmaParamString(pragmaParamSingle(ctx));
             program.getLog().append("Loading link script \"" + linkScriptName + "\"");
             Path currentPath = cParser.getSourceFolderPath(ctx);
             final File linkScriptFile = SourceLoader.loadFile(linkScriptName, currentPath, program.getTargetPlatformPaths());
             program.getTargetPlatform().setLinkScriptFile(linkScriptFile);
-            break;
-         case CParser.PRAGMA_EXTENSION:
+         }
+         case CParser.PRAGMA_EXTENSION -> {
             String extension = pragmaParamString(pragmaParamSingle(ctx));
             program.getTargetPlatform().setOutFileExtension(extension);
             program.getOutputFileManager().setBinaryExtension(extension);
-            break;
-         case CParser.PRAGMA_EMULATOR:
+         }
+         case CParser.PRAGMA_EMULATOR -> {
             String emuName = pragmaParamString(pragmaParamSingle(ctx));
             program.getTargetPlatform().setEmulatorCommand(emuName);
-            break;
-         case CParser.PRAGMA_ENCODING:
+         }
+         case CParser.PRAGMA_ENCODING -> {
             final String encodingName = pragmaParamName(pragmaParamSingle(ctx));
             try {
                this.currentEncoding = StringEncoding.fromName(encodingName.toUpperCase(Locale.ENGLISH));
             } catch(IllegalArgumentException e) {
                throw new CompileError("Unknown string encoding " + encodingName, new StatementSource(ctx));
             }
-            break;
-         case CParser.PRAGMA_CODE_SEG:
-            this.currentCodeSegment = pragmaParamName(pragmaParamSingle(ctx));
-            break;
-         case CParser.PRAGMA_DATA_SEG:
-            this.currentDataSegment = pragmaParamName(pragmaParamSingle(ctx));
-            break;
-         case CParser.PRAGMA_RESOURCE:
+         }
+         case CParser.PRAGMA_CODE_SEG -> this.currentSegmentCode = pragmaParamName(pragmaParamSingle(ctx));
+         case CParser.PRAGMA_DATA_SEG -> this.currentSegmentData = pragmaParamName(pragmaParamSingle(ctx));
+         case CParser.PRAGMA_BANK -> {
+            if(ctx.pragmaParam().size() != 2)
+               throw new CompileError("#pragma expects two parameters!", new StatementSource(ctx));
+            try {
+               final String pragmaBankArea = pragmaParamName(ctx.pragmaParam(0));
+               final Number pragmaBank = pragmaParamNumber(ctx.pragmaParam(1));
+               this.currentBank = new Bank(pragmaBankArea, pragmaBank.longValue());
+            } catch(IllegalArgumentException e) {
+               throw new CompileError("Illegal bank parameter " + ctx.getText(), new StatementSource(ctx));
+            }
+         }
+         case CParser.PRAGMA_NOBANK -> this.currentBank = Bank.COMMON; // When the current segment is null, the procedure will not be declared as far.
+         case CParser.PRAGMA_RESOURCE -> {
             String resourceFileName = pragmaParamString(pragmaParamSingle(ctx));
             addResourceFile(ctx, resourceFileName);
-            break;
-         case CParser.PRAGMA_START_ADDRESS:
+         }
+         case CParser.PRAGMA_START_ADDRESS -> {
             Number startAddress = pragmaParamNumber(pragmaParamSingle(ctx));
             program.getTargetPlatform().setStartAddress(startAddress);
-            break;
-         case CParser.PRAGMA_CALLING:
-            currentCallingConvention = pragmaParamCallingConvention(pragmaParamSingle(ctx));
-            break;
-         case CParser.PRAGMA_INTERRUPT:
-            this.currentInterruptType = pragmaParamName(pragmaParamSingle(ctx));
-            break;
-         case CParser.PRAGMA_ZP_RESERVE:
+         }
+         case CParser.PRAGMA_CALLING -> currentCallingConvention = pragmaParamCallingConvention(pragmaParamSingle(ctx));
+         case CParser.PRAGMA_INTERRUPT -> this.currentInterruptType = pragmaParamName(pragmaParamSingle(ctx));
+         case CParser.PRAGMA_ZP_RESERVE -> {
             List<Integer> reservedZps = pragmaParamRanges(ctx.pragmaParam());
             program.addReservedZps(reservedZps);
-            break;
-         case CParser.PRAGMA_CONSTRUCTOR_FOR:
+         }
+         case CParser.PRAGMA_CONSTRUCTOR_FOR -> {
             this.pragmaConstructorFors.add(ctx);
             return null;
-         default:
-            program.getLog().append("Warning! Unknown #pragma " + pragmaName);
-
+         }
+         default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
       return null;
    }
@@ -431,10 +433,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    private Procedure.CallingConvention currentCallingConvention;
 
    /** The current code segment. */
-   private String currentCodeSegment = Scope.SEGMENT_CODE_DEFAULT;
+   private String currentSegmentCode = Scope.SEGMENT_CODE_DEFAULT;
 
    /** The current data segment. */
-   private String currentDataSegment = Scope.SEGMENT_DATA_DEFAULT;
+   private String currentSegmentData = Scope.SEGMENT_DATA_DEFAULT;
+
+   /** The current far segment. If null, the sequent procedures won't be banked. */
+   private Bank currentBank = Bank.COMMON;
 
    /** The current default interrupt type. */
    private String currentInterruptType;
@@ -491,8 +496,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private Procedure declareProcedure(boolean defineProcedure, ParserRuleContext ctx, StatementSource statementSource) {
 
-      Procedure procedure = new Procedure(varDecl.getVarName(), (SymbolTypeProcedure) varDecl.getEffectiveType(), program.getScope(), currentCodeSegment, currentDataSegment, currentCallingConvention);
-      addDirectives(procedure, varDecl.getDeclDirectives(), statementSource);
+      Procedure procedure = new Procedure(varDecl.getVarName(), (SymbolTypeProcedure) varDecl.getEffectiveType(), program.getScope(), currentSegmentCode, currentSegmentData, currentCallingConvention, currentBank);
+      addDirectives(procedure, varDecl.getDeclDirectives());
       // Check if the declaration matches any existing declaration!
       final Symbol existingSymbol = program.getScope().getSymbol(procedure.getRef());
       if(existingSymbol != null) {
@@ -518,7 +523,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
       if(defineProcedure) {
          // Make sure comments, directives and source are from the definition
-         addDirectives(procedure, varDecl.getDeclDirectives(), statementSource);
+         addDirectives(procedure, varDecl.getDeclDirectives());
          procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
          procedure.setDefinitionSource(statementSource);
          // enter the procedure
@@ -543,15 +548,19 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if(parameter.name == null)
                throw new CompileError("Illegal unnamed parameter.", statementSource);
 
-            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentDataSegment, program.getTargetPlatform().getVariableBuilderConfig());
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
             final Variable paramVar = varBuilder.build();
             parameterList.add(paramVar);
          }
          procedure.setParameters(parameterList);
-         procedure.setCodeSegment(currentCodeSegment); // When a procedure is defined, the currentCodeSegment is to be set.
+         procedure.setSegmentData(currentSegmentData);
+         procedure.setSegmentCode(currentSegmentCode);
+         if(procedure.getBank().isCommon()) {
+            procedure.setBank(currentBank);
+         }
          // Add return variable
          if(!SymbolType.VOID.equals(procedure.getReturnType())) {
-            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentDataSegment, program.getTargetPlatform().getVariableBuilderConfig());
+            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
             builder.build();
          }
          // exit the procedure
@@ -753,7 +762,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    /** ASM Directive specifying clobber registers. */
    private static class AsmDirectiveClobber implements AsmDirective {
-      private CpuClobber clobber;
+      private final CpuClobber clobber;
 
       AsmDirectiveClobber(CpuClobber clobber) {
          this.clobber = clobber;
@@ -1026,7 +1035,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             final List<Directive> effectiveDirectives = varDecl.getDeclDirectives();
             final List<Comment> declComments = varDecl.getDeclComments();
             varDecl.exitVar();
-            VariableBuilder varBuilder = new VariableBuilder(varName, getCurrentScope(), false, false, effectiveType, effectiveDirectives, currentDataSegment, program.getTargetPlatform().getVariableBuilderConfig());
+            VariableBuilder varBuilder = new VariableBuilder(varName, getCurrentScope(), false, false, effectiveType, effectiveDirectives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
             Variable variable = varBuilder.build();
             if(isStructMember && (initializer != null))
                throw new CompileError("Initializer not supported inside structs " + effectiveType.toCDecl(), declSource);
@@ -1052,8 +1061,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                   // The previous assignment of an intermediate variable that can be modified instead of creating a new statement
                   StatementLValue previousAssignment = null;
 
-                  if(initValue instanceof VariableRef) {
-                     VariableRef initVarRef = (VariableRef) initValue;
+                  if(initValue instanceof VariableRef initVarRef) {
                      if(initVarRef.isIntermediate()) {
                         Statement previousStatement = getPreviousStatement();
                         if(previousStatement instanceof StatementLValue && ((StatementLValue) previousStatement).getlValue().equals(initVarRef)) {
@@ -1106,7 +1114,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          throw new CompileError("Constant value contains a pre/post-modifier.", statementSource);
       }
       if(initValue instanceof ForwardVariableRef) {
-         throw new CompileError("Variable used before being defined " + initValue.toString(), statementSource);
+         throw new CompileError("Variable used before being defined " + initValue, statementSource);
       }
       if(!(initValue instanceof ConstantValue))
          throw new CompileError("Initializer is not a constant value.", statementSource);
@@ -1136,7 +1144,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       ConstantArrayKickAsm constantArrayKickAsm = new ConstantArrayKickAsm(((SymbolTypePointer) varDecl.getEffectiveType()).getElementType(), kasm.kickAsmCode, kasm.uses, ((SymbolTypePointer) effectiveType).getArraySpec().getArraySize());
       // Add a constant variable
       Scope scope = getCurrentScope();
-      VariableBuilder varBuilder = new VariableBuilder(varName, scope, false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentDataSegment, program.getTargetPlatform().getVariableBuilderConfig());
+      VariableBuilder varBuilder = new VariableBuilder(varName, scope, false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
       Variable variable = varBuilder.build();
       // Set constant value
       variable.setInitValue(getConstInitValue(constantArrayKickAsm, null, statementSource));
@@ -1166,14 +1174,14 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     * @param procedure The procedure
     * @param directives The directives to add
     */
-   private void addDirectives(Procedure procedure, List<Directive> directives, StatementSource source) {
+   private void addDirectives(Procedure procedure, List<Directive> directives) {
       for(Directive directive : directives) {
          if(directive instanceof Directive.Inline) {
             procedure.setDeclaredInline(true);
             procedure.setCallingConvention(Procedure.CallingConvention.PHI_CALL);
-         } else if(directive instanceof Directive.Far) {
-            procedure.setDeclaredFar(true);
-            procedure.setBankFar(((Directive.Far) directive).bankFar);
+         } else if(directive instanceof Directive.Bank directiveBank) {
+            Bank bank = new Bank(directiveBank.getBankArea(), directiveBank.getBankNumber());
+            procedure.setBank(bank);
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1218,14 +1226,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    @Override
-   public Object visitDirectiveFar(KickCParser.DirectiveFarContext ctx) {
-      Long bankFar;
-      if(ctx.getChildCount() > 1) {
-         bankFar = Long.valueOf(ctx.getChild(2).getText());
-      } else {
-         bankFar = 0L;
-      }
-      return new Directive.Far(bankFar);
+   public Object visitDirectiveBank(KickCParser.DirectiveBankContext ctx) {
+      String bankArea = ctx.NAME().getText();
+      Number bankNumber = NumberParser.parseLiteral(ctx.NUMBER().getText());
+      return new Directive.Bank(bankArea, bankNumber.longValue());
    }
 
    @Override
@@ -1285,7 +1289,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          RValue initValue = (initializer == null) ? null : (RValue) visit(initializer);
          StatementSource statementSource = new StatementSource(ctx);
          ConstantValue addressAsConstantValue = getConstInitValue(initValue, initializer, statementSource);
-         ConstantLiteral literal = addressAsConstantValue.calculateLiteral(program.getScope());
+         ConstantLiteral<?> literal = addressAsConstantValue.calculateLiteral(program.getScope());
          if(literal instanceof ConstantInteger) {
             Long address = ((ConstantInteger) literal).getValue();
             return new Directive.Address(addressAsConstantValue, address);
@@ -1689,7 +1693,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       String varName = varDecl.getVarName();
       Variable lValue;
       if(varType != null) {
-         VariableBuilder varBuilder = new VariableBuilder(varName, blockScope, false, false, varType, varDecl.getDeclDirectives(), currentDataSegment, program.getTargetPlatform().getVariableBuilderConfig());
+         VariableBuilder varBuilder = new VariableBuilder(varName, blockScope, false, false, varType, varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
          lValue = varBuilder.build();
       } else {
          lValue = getCurrentScope().findVariable(varName);
@@ -1753,9 +1757,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    private void addLoopBody(KickCParser.StmtContext stmt) {
       if(stmt != null) {
-         if(stmt instanceof KickCParser.StmtBlockContext) {
+         if(stmt instanceof KickCParser.StmtBlockContext stmtBlockContext) {
             // Skip the block context and reuse the one created by the for() itself
-            KickCParser.StmtBlockContext stmtBlockContext = (KickCParser.StmtBlockContext) stmt;
             if(stmtBlockContext.stmtSeq() != null) {
                this.visit(stmtBlockContext.stmtSeq());
             }
@@ -1850,7 +1853,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    private Map<String, SymbolRef> getAsmReferencedSymbolVariables(KickCParser.StmtAsmContext
                                                                         ctx, List<String> definedLabels) {
       Map<String, SymbolRef> referenced = new LinkedHashMap<>();
-      KickCParserBaseVisitor<Void> findReferenced = new KickCParserBaseVisitor<Void>() {
+      KickCParserBaseVisitor<Void> findReferenced = new KickCParserBaseVisitor<>() {
 
          @Override
          public Void visitAsmExprBinary(KickCParser.AsmExprBinaryContext ctx) {
@@ -1895,7 +1898,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private List<String> getAsmDefinedLabels(KickCParser.StmtAsmContext ctx) {
       List<String> definedLabels = new ArrayList<>();
-      KickCParserBaseVisitor<Void> findDefinedLabels = new KickCParserBaseVisitor<Void>() {
+      KickCParserBaseVisitor<Void> findDefinedLabels = new KickCParserBaseVisitor<>() {
          @Override
          public Void visitAsmLabelName(KickCParser.AsmLabelNameContext ctx) {
             String label = ctx.ASM_NAME().getText();
@@ -1946,13 +1949,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    @Override
    public Object visitTypeSimple(KickCParser.TypeSimpleContext ctx) {
-      String typeName = "";
+      StringBuilder typeName = new StringBuilder();
       for(TerminalNode simpleTypeNode : ctx.SIMPLETYPE()) {
          if(typeName.length() > 0)
-            typeName += " ";
-         typeName += simpleTypeNode.getText();
+            typeName.append(" ");
+         typeName.append(simpleTypeNode.getText());
       }
-      final SymbolType typeSimple = SymbolType.get(typeName);
+      final SymbolType typeSimple = SymbolType.get(typeName.toString());
       if(typeSimple == null)
          throw new CompileError("Unknown type '" + typeName + "'", new StatementSource(ctx));
       varDecl.setDeclType(typeSimple);
@@ -2024,7 +2027,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          while(parentScope instanceof StructDefinition || parentScope instanceof TypeDefsScope)
             parentScope = parentScope.getScope();
          for(Variable member : enumDefinition.getAllConstants(false)) {
-            parentScope.add(Variable.createConstant(member.getLocalName(), SymbolType.BYTE, parentScope, member.getInitValue(), currentDataSegment));
+            parentScope.add(Variable.createConstant(member.getLocalName(), SymbolType.BYTE, parentScope, member.getInitValue(), currentSegmentData));
          }
          varDecl.setDeclType(SymbolType.BYTE);
          return null;
@@ -2059,7 +2062,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             }
          }
       }
-      currentEnum.add(Variable.createConstant(memberName, SymbolType.BYTE, getCurrentScope(), enumValue, currentDataSegment));
+      currentEnum.add(Variable.createConstant(memberName, SymbolType.BYTE, getCurrentScope(), enumValue, currentSegmentData));
       return null;
    }
 
@@ -2241,7 +2244,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
       String typedefName = varDecl.getVarName();
-      VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentDataSegment, program.getTargetPlatform().getVariableBuilderConfig());
+      VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
       varBuilder.build();
       scopeStack.pop();
       varDecl.exitType();
@@ -2305,12 +2308,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public Object visitExprAssignment(KickCParser.ExprAssignmentContext ctx) {
       Object val = visit(ctx.expr(0));
       if(val instanceof ConstantRef) {
-         throw new CompileError("const variable may not be modified " + val.toString(), new StatementSource(ctx));
+         throw new CompileError("const variable may not be modified " + val, new StatementSource(ctx));
       }
-      if(!(val instanceof LValue)) {
+      if(!(val instanceof LValue lValue)) {
          throw new CompileError("Illegal assignment Lvalue " + val.toString(), new StatementSource(ctx));
       }
-      LValue lValue = (LValue) val;
       if(lValue instanceof VariableRef && ((VariableRef) lValue).isIntermediate()) {
          // Encountered an intermediate variable. This must be turned into a proper LValue later. Put it into a marker to signify that
          lValue = new LvalueIntermediate((VariableRef) lValue);
@@ -2327,10 +2329,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public Object visitExprAssignmentCompound(KickCParser.ExprAssignmentCompoundContext ctx) {
       // Assignment (rValue/lValue)
       Object value = visit(ctx.expr(0));
-      if(!(value instanceof LValue)) {
+      if(!(value instanceof LValue lValue)) {
          throw new CompileError("Illegal assignment Lvalue " + value.toString(), new StatementSource(ctx));
       }
-      LValue lValue = (LValue) value;
       if(lValue instanceof VariableRef && ((VariableRef) lValue).isIntermediate()) {
          // Encountered an intermediate variable. This must be turned into a proper LValue later. Put it into a marker to signify that
          lValue = new LvalueIntermediate((VariableRef) lValue);
@@ -2492,7 +2493,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                      new SymbolTypeProcedure(SymbolType.DWORD, Arrays.asList(new SymbolType[]{SymbolType.BYTE, SymbolType.BYTE, SymbolType.BYTE, SymbolType.BYTE})),
                      program.getScope(),
                      Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT,
-                     Procedure.CallingConvention.INTRINSIC_CALL);
+                     Procedure.CallingConvention.INTRINSIC_CALL, Bank.COMMON);
                makeword4.setDeclaredIntrinsic(true);
                final Variable hihi = new Variable("hihi", Variable.Kind.PHI_MASTER, SymbolType.BYTE, makeword4, Variable.MemoryArea.ZEROPAGE_MEMORY, Scope.SEGMENT_DATA_DEFAULT, null);
                makeword4.add(hihi);
@@ -2643,11 +2644,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       RValue child = (RValue) this.visit(ctx.expr());
       PointerDereferenceSimple pointerDereferenceSimple = new PointerDereferenceSimple(child);
       addExprToConsume(pointerDereferenceSimple);
-      try {
-         return pointerDereferenceSimple;
-      } catch(NullPointerException e) {
-         throw new CompileError("null pointer error " + ctx.toString(), new StatementSource(ctx));
-      }
+      return pointerDereferenceSimple;
    }
 
    @Override
@@ -2707,17 +2704,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          final StructMemberRef structMemberRef = (StructMemberRef) child;
          final ConstantValue structPointer = new ConstantSymbolPointer((SymbolRef) structMemberRef.getStruct());
          final SymbolTypeStruct structType = (SymbolTypeStruct) SymbolTypeInference.inferType(program.getScope(), structMemberRef.getStruct());
-         try {
-            StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
-            final Variable member = structDefinition.getMember(structMemberRef.getMemberName());
-            if(member == null) {
-               throw new InternalError("Unknown struct member " + structMemberRef.getMemberName() + " in struct " + structType.toCDecl(), source);
-            }
-            final ConstantRef memberOffset = SizeOfConstants.getStructMemberOffsetConstant(program.getScope(), structDefinition, structMemberRef.getMemberName());
-            return new ConstantCastValue(new SymbolTypePointer(member.getType()), new ConstantBinary(new ConstantCastValue(new SymbolTypePointer(SymbolType.BYTE), structPointer), Operators.PLUS, memberOffset));
-         } catch(NullPointerException e) {
-            throw new CompileError("Unknown struct definition " + ((SymbolRef) structMemberRef.getStruct()).getFullName() + " child " + child.toString(), source);
+         StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
+         final Variable member = structDefinition.getMember(structMemberRef.getMemberName());
+         if(member == null) {
+            throw new CompileError("Unknown struct member " + structMemberRef.getMemberName() + " in struct " + structType.toCDecl(), source);
          }
+         final ConstantRef memberOffset = SizeOfConstants.getStructMemberOffsetConstant(program.getScope(), structDefinition, structMemberRef.getMemberName());
+         return new ConstantCastValue(new SymbolTypePointer(member.getType()), new ConstantBinary(new ConstantCastValue(new SymbolTypePointer(SymbolType.BYTE), structPointer), Operators.PLUS, memberOffset));
       }
       return null;
    }

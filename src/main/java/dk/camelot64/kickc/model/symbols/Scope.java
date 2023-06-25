@@ -30,8 +30,21 @@ public abstract class Scope implements Symbol {
       this.name = name;
       this.parentScope = parentScope;
       this.symbols = new LinkedHashMap<>();
-      this.segmentData = segmentData;
+      this.segmentData = Objects.requireNonNull(segmentData);
       setFullName();
+   }
+
+   /**
+    * Get the containing procedure.
+    * @return The procedure containing the scope. Null if the scope is not contained in a procedure.
+    */
+   public Procedure getContainingProcedure() {
+      if(this instanceof Procedure)
+         return (Procedure)  this;
+      else if(this instanceof ProgramScope)
+         return null;
+      else
+         return this.getScope().getContainingProcedure();
    }
 
    private void setFullName() {
@@ -41,6 +54,10 @@ public abstract class Scope implements Symbol {
 
    public String getSegmentData() {
       return segmentData;
+   }
+
+   public void setSegmentData(String segmentData) {
+      this.segmentData = segmentData;
    }
 
    public HashMap<String, Symbol> getSymbols() {

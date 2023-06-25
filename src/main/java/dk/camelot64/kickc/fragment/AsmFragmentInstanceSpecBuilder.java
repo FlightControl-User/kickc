@@ -4,21 +4,19 @@ import dk.camelot64.kickc.asm.AsmFormat;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentBindings;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignature;
 import dk.camelot64.kickc.fragment.signature.AsmFragmentSignatureExpr;
-import dk.camelot64.kickc.model.CompileError;
-import dk.camelot64.kickc.model.ControlFlowBlock;
-import dk.camelot64.kickc.model.ControlFlowGraph;
-import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.operators.Operator;
 import dk.camelot64.kickc.model.operators.OperatorBinary;
 import dk.camelot64.kickc.model.operators.OperatorUnary;
 import dk.camelot64.kickc.model.operators.Operators;
 import dk.camelot64.kickc.model.statements.*;
+import dk.camelot64.kickc.model.symbols.Bank;
 import dk.camelot64.kickc.model.symbols.Label;
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeInference;
 import dk.camelot64.kickc.model.values.*;
-import kickass.pass.values.StringValue;
 
 /**
  * Creates an ASM Fragment specification for a statement in the control flow graph.
@@ -43,38 +41,25 @@ final public class AsmFragmentInstanceSpecBuilder {
     }
 
     /**
-     * Create a fragment instance spec factory for a far call entry
+     * Create a fragment instance spec factory for a banked call
      *
-     * @param call          The statement call
-     * @param program       The program
+     * @param toProcedure The procedure being called
+     * @param callingDistance The calling distance of the call
+     * @param program The program
      * @return the fragment instance spec factory
      */
-    public static AsmFragmentInstanceSpec farCallEntry(StatementCall call, Program program) {
+    public static AsmFragmentInstanceSpec callBanked(Procedure toProcedure, Bank.CallingDistance callingDistance, Program program) {
+        final Bank toBank = toProcedure.getBank();
         AsmFragmentBindings bindings = new AsmFragmentBindings(program);
-        AsmFragmentSignature signature = new AsmFragmentSignature.CallFar(call.getBankFar(), program.getTargetPlatform().getName(), AsmFragmentSignature.CallFar.EntryExit.Entry);
+        AsmFragmentSignature signature = new AsmFragmentSignature.CallBanked(
+              toProcedure.getCallingConvention().getShortName(),
+              callingDistance.toString(),
+              (callingDistance.equals(Bank.CallingDistance.NEAR)?null:toBank.bankArea()));
         ScopeRef codeScope = program.getScope().getRef();
-//        ScopeRef codeScope = program.getStatementInfos().getBlock(call).getScope();
-        bindings.bind("c1", new ConstantInteger(call.getBankFar()));
-        bindings.bind("la1", new LabelRef(call.getProcedure().getFullName()));
+        bindings.bind("c1", new ConstantInteger(toBank.bankNumber()));
+        bindings.bind("la1", new LabelRef(toProcedure.getFullName()));
         return new AsmFragmentInstanceSpec(program, signature, bindings, codeScope);
     }
-
-    /**
-     * Create a fragment instance spec factory for a far call exit
-     *
-     * @param call          The statement call
-     * @param program       The program
-     * @return the fragment instance spec factory
-     */
-    public static AsmFragmentInstanceSpec farCallExit(StatementCall call, Program program) {
-        AsmFragmentBindings bindings = new AsmFragmentBindings(program);
-        AsmFragmentSignature signature = new AsmFragmentSignature.CallFar(call.getBankFar(), program.getTargetPlatform().getName(), AsmFragmentSignature.CallFar.EntryExit.Exit);
-        ScopeRef codeScope = program.getStatementInfos().getBlock(call).getScope();
-        bindings.bind("la1", new LabelRef(codeScope.getFullName()));
-        bindings.bind("la2", new ConstantInteger(call.getBankFar()));
-        return new AsmFragmentInstanceSpec(program, signature, bindings, codeScope);
-    }
-
 
     /**
      * Create a fragment instance spec factory for an interrupt routine entry
@@ -104,7 +89,7 @@ final public class AsmFragmentInstanceSpecBuilder {
         return new AsmFragmentInstanceSpec(program, signature, bindings, codeScope);
     }
 
-    public static AsmFragmentInstanceSpec conditionalJump(StatementConditionalJump conditionalJump, ControlFlowBlock block, Program program) {
+    public static AsmFragmentInstanceSpec conditionalJump(StatementConditionalJump conditionalJump, Graph.Block block, Program program) {
         AsmFragmentBindings bindings = new AsmFragmentBindings(program);
         ScopeRef codeScope = program.getStatementInfos().getBlock(conditionalJump).getScope();
         AsmFragmentSignature signature = conditionalJumpSignature(bindings, conditionalJump, block, program.getGraph());
@@ -197,8 +182,8 @@ final public class AsmFragmentInstanceSpecBuilder {
     private static AsmFragmentSignature conditionalJumpSignature(
             AsmFragmentBindings bindings,
             StatementConditionalJump conditionalJump,
-            ControlFlowBlock block,
-            ControlFlowGraph graph) {
+            Graph.Block block,
+            Graph graph) {
         AsmFragmentSignatureExpr rVal1SignatureExpr = null;
         if (conditionalJump.getrValue1() instanceof ConstantInteger && ((ConstantInteger) conditionalJump.getrValue1()).getValue() == 0) {
             rVal1SignatureExpr = new AsmFragmentSignatureExpr.Number(new ConstantInteger(0L));
@@ -224,7 +209,7 @@ final public class AsmFragmentInstanceSpecBuilder {
         }
 
         LabelRef destination = conditionalJump.getDestination();
-        ControlFlowBlock destinationBlock = graph.getBlock(destination);
+        Graph.Block destinationBlock = graph.getBlock(destination);
         String destinationLabel;
         if (destinationBlock.hasPhiBlock()) {
             destinationLabel =

@@ -31,7 +31,10 @@ public class Compiler {
    private int upliftCombinations = 100;
 
    /** Enable the zero-page coalesce pass. It takes a lot of time, but limits the zero page usage significantly. */
-   private boolean enableZeroPageCoalasce = false;
+   private boolean enableZeroPageCoalesce = false;
+
+   /** Disables coalesce completely, which reduces compile time significantly. */
+   private boolean disableCoalesce = false;
 
    /** Disable the entire register uplift. This will create significantly less optimized ASM since registers are not utilized. */
    private boolean disableUplift = false;
@@ -56,7 +59,7 @@ public class Compiler {
       return program;
    }
 
-   void setDisableUplift(boolean disableUplift) {
+   public void setDisableUplift(boolean disableUplift) {
       this.disableUplift = disableUplift;
    }
 
@@ -81,7 +84,11 @@ public class Compiler {
    }
 
    public void enableZeroPageCoalesce() {
-      this.enableZeroPageCoalasce = true;
+      this.enableZeroPageCoalesce = true;
+   }
+
+   public void disableCoalesce() {
+      this.disableCoalesce = true;
    }
 
    void enableLoopHeadConstant() {
@@ -191,7 +198,7 @@ public class Compiler {
       pass2FinalizeAllNumbers();
 
       //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
-      //getLog().append(program.getGraph().toString(program));
+      //getLog().append(program.prettyControlFlowGraph());
 
       //getLog().append("SYMBOL TABLE PASS 2");
       //getLog().append(program.getScope().toString(program, null));
@@ -213,7 +220,7 @@ public class Compiler {
       new Pass1GenerateControlFlowGraph(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("FIRST CONTROL FLOW GRAPH");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1ResolveForwardReferences(program).execute();
       new Pass1ByteXIntrinsicRewrite(program).execute();
@@ -224,6 +231,7 @@ public class Compiler {
       new Pass1Procedures(program).execute();
       new PassNTypeInference(program).execute();
       new PassNFixIntermediateMemoryArea(program).execute();
+      new Pass1FixProcedureParamSegment(program).execute();
       new PassNTypeIdSimplification(program).execute();
       new Pass1StructTypeSizeFix(program).execute();
       new Pass1PrintfIntrinsicRewrite(program).execute();
@@ -248,7 +256,7 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE SIZEOF FIX");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
 
       new Pass1PointerSizeofFix(program).execute(); // After this point in the code all pointer math is byte-based
@@ -262,7 +270,7 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH AFTER UNWIND");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
 
       new PassNDeInlineCastValues(program, true).execute();
@@ -275,7 +283,7 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE INLINING");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1ProcedureInline(program).execute();
       new Pass1ProcedureFar(program).execute(); // Implements far calls to procedures defined in a bank.
@@ -286,7 +294,7 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("INITIAL CONTROL FLOW GRAPH");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
 
       new Pass1EliminateUncalledProcedures(program).execute();
@@ -307,14 +315,14 @@ public class Compiler {
       new Pass1CallStackVarConvert(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("PROCEDURE CALLS");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1CallStack(program).execute();
       new Pass1CallVar(program).execute();
       new Pass1CallPhiParameters(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("PROCEDURE PARAMETERS");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new PassNUnwindLValueLists(program).execute();
       new Pass1GenerateSingleStaticAssignmentForm(program).execute();
@@ -327,7 +335,7 @@ public class Compiler {
 
 
       getLog().append("\nCONTROL FLOW GRAPH SSA");
-      getLog().append(program.getGraph().toString(program));
+      getLog().append(program.prettyControlFlowGraph());
 
       getLog().append("SYMBOL TABLE SSA");
       getLog().append(program.getScope().toStringVars(program, false));
@@ -458,7 +466,7 @@ public class Compiler {
 
       if(getLog().isVerboseLoopUnroll()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE UNROLLING");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
 
       boolean unrolled;
@@ -467,7 +475,7 @@ public class Compiler {
          if(unrolled) {
             if(getLog().isVerboseLoopUnroll()) {
                getLog().append("UNROLLED CONTROL FLOW GRAPH");
-               getLog().append(program.getGraph().toString(program));
+               getLog().append(program.prettyControlFlowGraph());
             }
             pass2Optimize();
             new Pass2LoopUnrollAssertComplete(program).step();
@@ -553,7 +561,7 @@ public class Compiler {
          getLog().append("Successful SSA optimization " + optimization.getClass().getSimpleName() + "");
          if(getLog().isVerboseSSAOptimize()) {
             getLog().append("CONTROL FLOW GRAPH");
-            getLog().append(program.getGraph().toString(program));
+            getLog().append(program.prettyControlFlowGraph());
          }
       }
    }
@@ -576,7 +584,7 @@ public class Compiler {
       new Pass3PhiLifting(program).perform();
       new PassNBlockSequencePlanner(program).step();
       //getLog().append("CONTROL FLOW GRAPH - PHI LIFTED");
-      //getLog().append(program.getGraph().toString(program));
+      //getLog().append(program.prettyControlFlowGraph());
       pass2AssertSSA();
       new Pass3AddNopBeforeCallOns(program).generate();
       new PassNStatementIndices(program).execute();
@@ -597,17 +605,17 @@ public class Compiler {
 
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new PassNCullEmptyBlocks(program, false).step();
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new PassNRenumberLabels(program, false).execute();
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
-         getLog().append(program.getGraph().toString(program));
+         getLog().append(program.prettyControlFlowGraph());
       }
       new PassNBlockSequencePlanner(program).step();
       new Pass3AddNopBeforeCallOns(program).generate();
@@ -625,12 +633,12 @@ public class Compiler {
 
       // program.getLiveRangeVariablesEffective();
 //      getLog().append("CONTROL FLOW GRAPH - LIVE RANGES FOUND");
-//      getLog().append(program.getGraph().toString(program));
+//      getLog().append(program.prettyControlFlowGraph());
 
       program.getLiveRangeVariablesEffective();
 
       getLog().append("\nFINAL CONTROL FLOW GRAPH");
-      getLog().append(program.getGraph().toString(program));
+      getLog().append(program.prettyControlFlowGraph());
 
    }
 
@@ -715,12 +723,15 @@ public class Compiler {
       // Register coalesce on assignment (saving bytes & cycles)
       new Pass4MemoryCoalesceAssignment(program).coalesce();
 
-      // Register coalesce on call graph (saving ZP)
-      new Pass4MemoryCoalesceCallGraph(program).coalesce();
+      // Coalesce can be completely disabled for compilation speed reasons during programming and testing.
+      if(!disableCoalesce) {
+         // Register coalesce on call graph (saving ZP)
+         new Pass4MemoryCoalesceCallGraph(program).coalesce();
 
-      if(enableZeroPageCoalasce) {
-         // Register coalesce using exhaustive search (saving even more ZP - but slow)
-         new Pass4MemoryCoalesceExhaustive(program).coalesce();
+         if (enableZeroPageCoalesce) {
+            // Register coalesce using exhaustive search (saving even more ZP - but slow)
+            new Pass4MemoryCoalesceExhaustive(program).coalesce();
+         }
       }
       new Pass4RegistersFinalize(program).allocate(true, true);
       new Pass4AssertZeropageAllocation(program).check();
