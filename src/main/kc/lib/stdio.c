@@ -155,11 +155,11 @@ unsigned int fgets(char *ptr, unsigned int size, FILE *stream) {
 #endif
             bytes = cx16_k_macptr(0, ptr);
         } else {
-            if (remaining >= 128) {
+            if (remaining >= 512) {
 #ifdef __DEBUG_FILE
                 printf(", reading 128 ptr=%p", ptr);
 #endif
-                bytes = cx16_k_macptr(128, ptr);
+                bytes = cx16_k_macptr(512, ptr);
             } else {
 #ifdef __DEBUG_FILE
                 printf(", reading remaining=%u ptr=%p", remaining, ptr);
@@ -168,7 +168,7 @@ unsigned int fgets(char *ptr, unsigned int size, FILE *stream) {
             }
         }
 
-        __status = cbm_k_readst();
+       __status = cbm_k_readst();
 #ifdef __DEBUG_FILE
         printf(", macptr s=%u", __status);
 #endif
