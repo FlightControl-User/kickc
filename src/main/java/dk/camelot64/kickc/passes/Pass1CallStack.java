@@ -136,20 +136,21 @@ public class Pass1CallStack extends Pass2SsaOptimization {
                   final StatementSource source = call.getSource();
                   List<Comment> comments = call.getComments();
                   List<SymbolType> paramTypes = call.getProcedureType().getParamTypes();
-                  for(int i=0;i<paramTypes.size();i++) {
-                     SymbolType paramType = paramTypes.get(i);
-                     final RValue parameterVal = call.getParameters().get(i);
-                     generateStackPushValues(parameterVal, paramType, source, comments, stmtIt);
-                     // Clear comments - enduring they are only output once
-                     comments = Comment.NO_COMMENTS;
-                  }
                   // Push additional bytes for padding if needed
                   long stackFrameByteSize = CallingConventionStack.getStackFrameByteSize(call.getProcedureType());
                   long parametersByteSize = CallingConventionStack.getParametersByteSize(call.getProcedureType());
                   final long stackPadBytes = stackFrameByteSize - parametersByteSize;
                   if(stackFrameByteSize > parametersByteSize) {
                      // Add padding to the stack to make room for the return value
-                        stmtIt.add(new StatementExprSideEffect( new StackPushPadding(new ConstantInteger(stackPadBytes)), source, comments));
+                     stmtIt.add(new StatementExprSideEffect( new StackPushPadding(new ConstantInteger(stackPadBytes)), source, comments));
+                  }
+                  // Now calculate the variables.
+                  for(int i=0;i<paramTypes.size();i++) {
+                     SymbolType paramType = paramTypes.get(i);
+                     final RValue parameterVal = call.getParameters().get(i);
+                     generateStackPushValues(parameterVal, paramType, source, comments, stmtIt);
+                     // Clear comments - enduring they are only output once
+                     comments = Comment.NO_COMMENTS;
                   }
                   stmtIt.next();
                   stmtIt.remove();
