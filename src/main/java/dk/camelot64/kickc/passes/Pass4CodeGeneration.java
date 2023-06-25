@@ -937,8 +937,10 @@ public class Pass4CodeGeneration {
                     Boolean toIsBanked = toProcedure.isDeclaredBanked();
                     Long fromBank = fromProcedure.getBank();
                     Long toBank = toProcedure.getBank();
-                    if(toIsBanked && fromBank != toBank) {
-                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
+                    Procedure.CallingDistance distance = new Procedure.CallingDistance(fromProcedure, toProcedure);
+
+                    if(distance.getProximity() == Procedure.CallingProximity.FAR) {
+                        throw new CompileError("Stack Call not supported in banked far calls for " + toProcedure.toString(program));
                     } else {
                         if(toProcedure.getLibrary() == null) {
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
@@ -959,15 +961,18 @@ public class Pass4CodeGeneration {
                     Procedure fromProcedure = block.getProcedure(this.program); // We obtain from where the procedure is called, to validate the bank equality.
                     RValue procedureRVal = call.getProcedureRVal();
                     // Same as PHI
-                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
+                    Procedure.CallingDistance distance = new Procedure.CallingDistance(fromProcedure, toProcedure);
+                    if (distance.getProximity() == Procedure.CallingProximity.FAR) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     } else {
                         if (toProcedure.getLibrary() == null) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
                         } else {
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(new Procedure.CallingDistance(fromProcedure, toProcedure),"stack", toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), program), program);
+
                             // Call the library routine and clobber all registers.
                             // Possibly an option to be given that specific routines only clobber specific registers.
-                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            //asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     }
