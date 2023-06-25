@@ -75,7 +75,7 @@ void conio_x16_init() {
 // Returns a value if a key is pressed.
 inline unsigned char kbhit(void) 
 {
-    cbm_k_clrchn();
+    // cbm_k_clrchn();
     return cbm_k_getin();
 }
 
@@ -94,7 +94,7 @@ void clrscr(void)
         *VERA_ADDRX_L = BYTE0(ch);
         *VERA_ADDRX_M = BYTE1(ch);
 
-        unsigned char c = __conio.mapwidth;
+        unsigned char c = __conio.mapwidth+1;
         do{
             *VERA_DATA0 = ' ';
             *VERA_DATA0 = __conio.color;
@@ -199,9 +199,7 @@ void cputln() {
     __conio.cursor_x = 0;
     __conio.cursor_y++;
     __conio.offset = __conio.offsets[__conio.cursor_y];
-    if(__conio.scroll[__conio.layer]) {
-        cscroll();
-    }
+    cscroll();
 #ifdef __CONIO_BSOUT
     cbm_k_plot_set(0,0);
     cbm_k_chrout(13);
