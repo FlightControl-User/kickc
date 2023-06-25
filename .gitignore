@@ -6,6 +6,7 @@
 */.tmpdirs
 */bin/
 **/target/*
+**/.target/*
 */workspace.xml
 **/.DS_Store
 .project
