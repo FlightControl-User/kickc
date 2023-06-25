@@ -1,9 +1,7 @@
 package dk.camelot64.kickc.passes.unwinding;
 
-import dk.camelot64.kickc.model.ControlFlowBlock;
+import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
-import dk.camelot64.kickc.model.Program;
-import dk.camelot64.kickc.model.VariableBuilder;
 import dk.camelot64.kickc.model.operators.Operators;
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementAssignment;
@@ -120,7 +118,7 @@ public class ValueSourcePointerDereferenceIndexed extends ValueSourceBase {
          }
       } else {
          if(memberArraySpec != null)
-            throw new InternalError("Not implemented!");
+            throw new CompileError("Not implemented!", currentStmt);
          Scope scope = programScope.getScope(currentBlock.getScope());
          SymbolTypePointer type = new SymbolTypePointer(memberType);
          Variable memberAddress = VariableBuilder.createIntermediate(scope, type, program);
