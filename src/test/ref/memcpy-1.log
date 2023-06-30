@@ -629,7 +629,7 @@ main: {
     sta.z memcpy.destination
     lda #>SCREEN+$a
     sta.z memcpy.destination+1
-    // [18] phi memcpy::source#2 = (void *)CAMELOT [phi:main::@3->memcpy#2] -- call_phi_near 
+    // [18] phi memcpy::source#2 = (void *)CAMELOT [phi:main::@3->memcpy#2] -- pvoz1=pvoc1 
     lda #<CAMELOT
     sta.z memcpy.source
     lda #>CAMELOT
@@ -653,10 +653,10 @@ main: {
     sta.z memcpy.destination
     lda #>SCREEN+$32
     sta.z memcpy.destination+1
-    // [18] phi memcpy::source#2 = (void *)main::$5 [phi:main::@4->memcpy#2] -- call_phi_near 
-    lda #<main__5
+    // [18] phi memcpy::source#2 = (void *)main::$5 [phi:main::@4->memcpy#2] -- pvoz1=pvoc1 
+    lda #<__5
     sta.z memcpy.source
-    lda #>main__5
+    lda #>__5
     sta.z memcpy.source+1
     jsr memcpy
     jmp __breturn
@@ -665,7 +665,7 @@ main: {
     // [17] return 
     rts
   .segment Data
-    main__5: .text "rules"
+    __5: .text "rules"
     .byte 0
     reigns_1: .text "reigns"
     .byte 0
@@ -947,7 +947,7 @@ main: {
     sta.z memcpy.destination
     lda #>SCREEN+$a
     sta.z memcpy.destination+1
-    // [18] phi memcpy::source#2 = (void *)CAMELOT [phi:main::@3->memcpy#2] -- call_phi_near 
+    // [18] phi memcpy::source#2 = (void *)CAMELOT [phi:main::@3->memcpy#2] -- pvoz1=pvoc1 
     lda #<CAMELOT
     sta.z memcpy.source
     lda #>CAMELOT
@@ -968,10 +968,10 @@ main: {
     sta.z memcpy.destination
     lda #>SCREEN+$32
     sta.z memcpy.destination+1
-    // [18] phi memcpy::source#2 = (void *)main::$5 [phi:main::@4->memcpy#2] -- call_phi_near 
-    lda #<main__5
+    // [18] phi memcpy::source#2 = (void *)main::$5 [phi:main::@4->memcpy#2] -- pvoz1=pvoc1 
+    lda #<__5
     sta.z memcpy.source
-    lda #>main__5
+    lda #>__5
     sta.z memcpy.source+1
     jsr memcpy
     // main::@return
@@ -979,7 +979,7 @@ main: {
     // [17] return 
     rts
   .segment Data
-    main__5: .text "rules"
+    __5: .text "rules"
     .byte 0
     reigns_1: .text "reigns"
     .byte 0

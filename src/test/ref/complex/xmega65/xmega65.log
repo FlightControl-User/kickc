@@ -292,7 +292,7 @@ Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Simple Condition main::$2 [20] if(*RASTER==$36) goto main::@5
-Simple Condition main::$3 [27] if(*RASTER==$42) goto main::@5
+Simple Condition main::$3 [23] if(*RASTER==$42) goto main::@5
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Inlining Noop Cast [2] memset::$4 = (char *)memset::str#3 keeping memset::str#3
 Inlining Noop Cast [4] memset::dst#0 = (char *)memset::str#3 keeping memset::str#3
@@ -576,7 +576,7 @@ main: {
   memset_from_main:
     // [17] phi memset::c#4 = ' ' [phi:main->memset#0] -- vbuxx=vbuc1 
     ldx #' '
-    // [17] phi memset::str#3 = (void *)SCREEN [phi:main->memset#1] -- call_phi_near 
+    // [17] phi memset::str#3 = (void *)SCREEN [phi:main->memset#1] -- pvoz1=pvoc1 
     lda #<SCREEN
     sta.z memset.str
     lda #>SCREEN
@@ -592,7 +592,7 @@ main: {
   memset_from___b6:
     // [17] phi memset::c#4 = WHITE [phi:main::@6->memset#0] -- vbuxx=vbuc1 
     ldx #WHITE
-    // [17] phi memset::str#3 = (void *)COLS [phi:main::@6->memset#1] -- call_phi_near 
+    // [17] phi memset::str#3 = (void *)COLS [phi:main::@6->memset#1] -- pvoz1=pvoc1 
     lda #<COLS
     sta.z memset.str
     lda #>COLS
@@ -873,7 +873,7 @@ main: {
     // [17] phi from main to memset [phi:main->memset]
     // [17] phi memset::c#4 = ' ' [phi:main->memset#0] -- vbuxx=vbuc1 
     ldx #' '
-    // [17] phi memset::str#3 = (void *)SCREEN [phi:main->memset#1] -- call_phi_near 
+    // [17] phi memset::str#3 = (void *)SCREEN [phi:main->memset#1] -- pvoz1=pvoc1 
     lda #<SCREEN
     sta.z memset.str
     lda #>SCREEN
@@ -886,7 +886,7 @@ main: {
     // [17] phi from main::@6 to memset [phi:main::@6->memset]
     // [17] phi memset::c#4 = WHITE [phi:main::@6->memset#0] -- vbuxx=vbuc1 
     ldx #WHITE
-    // [17] phi memset::str#3 = (void *)COLS [phi:main::@6->memset#1] -- call_phi_near 
+    // [17] phi memset::str#3 = (void *)COLS [phi:main::@6->memset#1] -- pvoz1=pvoc1 
     lda #<COLS
     sta.z memset.str
     lda #>COLS

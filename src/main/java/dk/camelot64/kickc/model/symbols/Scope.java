@@ -16,8 +16,6 @@ public abstract class Scope implements Symbol {
    public static final String SEGMENT_CODE_DEFAULT = "Code";
    /** The default data segment. */
    public static final String SEGMENT_DATA_DEFAULT = "Data";
-   /** The default bank segment. */
-   public static final Long SEGMENT_BANK_DEFAULT = -1L;
 
    private String name;
    private HashMap<String, Symbol> symbols;
@@ -32,8 +30,21 @@ public abstract class Scope implements Symbol {
       this.name = name;
       this.parentScope = parentScope;
       this.symbols = new LinkedHashMap<>();
-      this.segmentData = segmentData;
+      this.segmentData = Objects.requireNonNull(segmentData);
       setFullName();
+   }
+
+   /**
+    * Get the containing procedure.
+    * @return The procedure containing the scope. Null if the scope is not contained in a procedure.
+    */
+   public Procedure getContainingProcedure() {
+      if(this instanceof Procedure)
+         return (Procedure)  this;
+      else if(this instanceof ProgramScope)
+         return null;
+      else
+         return this.getScope().getContainingProcedure();
    }
 
    private void setFullName() {

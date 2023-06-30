@@ -75,7 +75,7 @@ void conio_x16_init() {
 // Returns a value if a key is pressed.
 inline unsigned char kbhit(void) 
 {
-    // cbm_k_clrchn();
+    cbm_k_clrchn();
     return cbm_k_getin();
 }
 

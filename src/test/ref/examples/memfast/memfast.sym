@@ -28,7 +28,12 @@ void main()
 __constant const char *main::bottom = (char *) 1024+(unsigned int)$28*$c
 char main::i
 char main::i#1 // reg byte y 151.5
-char main::i#2 // reg byte y 60.599999999999994
+char main::memset_fast1_c
+char main::memset_fast1_c#0 // reg byte y 150.375
+char *main::memset_fast1_destination
+char main::memset_fast1_num
+char main::memset_fast1_num#1 // reg byte x 1501.5
+char main::memset_fast1_num#2 // reg byte x 1501.5
 __constant const char *main::screen = (char *) 1024
 char * memcpy_fast(char *destination , char *source , char num)
 char *memcpy_fast::destination
@@ -37,22 +42,13 @@ char memcpy_fast::num#0 // reg byte x 150001.5
 char memcpy_fast::num#2 // reg byte x 200002.0
 char *memcpy_fast::return
 char *memcpy_fast::source
-char * memset_fast(char *destination , char c , char num)
-char memset_fast::c
-char memset_fast::c#0 // reg byte a 16683.666666666664
-char *memset_fast::destination
-char memset_fast::num
-char memset_fast::num#0 // reg byte x 150001.5
-char memset_fast::num#2 // reg byte x 150001.5
-char *memset_fast::return
 
 reg byte a [ conio_c64_init::line#2 conio_c64_init::line#0 ]
-reg byte y [ main::i#2 main::i#1 ]
+reg byte y [ main::memset_fast1_c#0 main::i#1 ]
+reg byte x [ main::memset_fast1_num#2 main::memset_fast1_num#1 ]
 reg byte x [ clrscr::l#2 clrscr::l#1 ]
 zp[2]:4 [ clrscr::line_text#5 clrscr::line_text#1 ]
 zp[2]:2 [ clrscr::line_cols#5 clrscr::line_cols#1 ]
 reg byte y [ clrscr::c#2 clrscr::c#1 ]
-reg byte x [ memset_fast::num#2 memset_fast::num#0 ]
 reg byte x [ memcpy_fast::num#2 memcpy_fast::num#0 ]
 reg byte a [ gotoxy::y#1 ]
-reg byte a [ memset_fast::c#0 ]

@@ -320,7 +320,7 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
  * which allows 256 bytes to be copied using one single byte counter!
  * Depending on the optimization of the compiler, this implementation can
  * result in very fast code, but it should be inlined!
- * 
+ *
  * @param destination The destination memory address as the start of the memory area.
  * @param c The byte value initializing the memory area..
  * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
@@ -339,7 +339,7 @@ void memcpy_vram_vram_inc(vram_bank_t dbank_vram, vram_offset_t doffset_vram, un
  * @param dbank_vram Destination vram bank between 0 and 1.
  * @param doffset_vram Destination vram offset between 0x0000 and 0xFFFF.
  * @param sbank_vram Source bram bank between 0 and 255 (Depending on banked ram availability, maxima can be 63, 127, 191 or 255).
- * @param sptr_bram Source bram pointer between 0xA000 and 0xBFFF. 
+ * @param sptr_bram Source bram pointer between 0xA000 and 0xBFFF.
  * @param num Amount of bytes to copy.
  */
 inline void memcpy_vram_bram_fast(vram_bank_t dbank_vram, vram_offset_t doffset_vram, bram_bank_t sbank_bram, bram_ptr_t sptr_bram, unsigned char num)

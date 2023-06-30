@@ -72,7 +72,7 @@ public class Pass4CodeGeneration {
         this.warnFragmentMissing = warnFragmentMissing;
     }
 
-    ControlFlowGraph getGraph() {
+    Graph getGraph() {
         return program.getGraph();
     }
 
@@ -119,11 +119,11 @@ public class Pass4CodeGeneration {
         asm.startChunk(currentScope, null, "Global Constants & labels");
         addConstantsAndLabels(asm, currentScope);
         Procedure oldProcedure = null;
-        for (ControlFlowBlock block : getGraph().getAllBlocks()) {
+        for (Graph.Block block : getGraph().getAllBlocks()) {
             /** Issue #820 - Reworked the code generation, avoiding code to be generated
              * for procedures which are external. These must be included through linkage.
              */
-            Procedure procedure = block.getProcedure(program);
+            Procedure procedure = program.getProcedure(block);
             if (!block.getScope().equals(currentScope)) {
 
                 if (oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
@@ -132,7 +132,7 @@ public class Pass4CodeGeneration {
                 }
                 currentScope = block.getScope();
                 oldProcedure = procedure;
-                if ((block.isProcedureEntry(program)) && !procedure.isDeclaredExtern()) {
+                if (program.isProcedureEntry(block)) {
                     currentCodeSegmentName = procedure.getSegmentCode();
                 }
                 if (!procedure.isDeclaredExtern()) {
@@ -140,7 +140,7 @@ public class Pass4CodeGeneration {
                     asm.startChunk(currentScope, null, block.getLabel().getFullName());
                 }
                 // Add any procedure comments
-                if ((block.isProcedureEntry(program)) && !procedure.isDeclaredExtern()) {
+                if (program.isProcedureEntry(block)) {
                     generateComments(asm, procedure.getComments());
                     // Generate parameter information
                     generateSignatureComments(asm, procedure);
@@ -153,12 +153,12 @@ public class Pass4CodeGeneration {
                 }
             }
 
-            if (!block.getProcedure(program).isDeclaredExtern()) {
+            if (!program.getProcedure(block).isDeclaredExtern()) {
                 generateComments(asm, block.getComments());
                 // Generate entry points (if needed)
                 genBlockEntryPoints(asm, block);
 
-                if (block.isProcedureEntry(program)) {
+                if (program.isProcedureEntry(block)) {
                     // Generate interrupt entry if needed
                     if (procedure != null && procedure.getInterruptType() != null) {
                         generateInterruptEntry(asm, procedure);
@@ -171,7 +171,7 @@ public class Pass4CodeGeneration {
                 // Generate statements
                 genStatements(asm, block);
                 // Generate exit
-                ControlFlowBlock defaultSuccessor = getGraph().getDefaultSuccessor(block);
+                Graph.Block defaultSuccessor = getGraph().getDefaultSuccessor(block);
                 if (defaultSuccessor != null) {
                     if (defaultSuccessor.hasPhiBlock()) {
                         PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
@@ -203,11 +203,11 @@ public class Pass4CodeGeneration {
     }
 
     // Name of the current data segment
-    private String currentCodeSegmentName = Scope.SEGMENT_CODE_DEFAULT;
+    String currentCodeSegmentName = Scope.SEGMENT_CODE_DEFAULT;
     // Name of the current code segment
-    private final String currentDataSegmentName = Scope.SEGMENT_DATA_DEFAULT;
+    final String currentDataSegmentName = Scope.SEGMENT_DATA_DEFAULT;
     // Name of the current active segment
-    private String currentSegmentName = "";
+    String currentSegmentName = "";
 
     /**
      * Set the current ASM segment - if needed
@@ -245,7 +245,6 @@ public class Pass4CodeGeneration {
 
     /**
      * Generate a comment that describes the procedure signature and parameter transfer.
-     * We have added here also the banking information.
      *
      * @param asm       The assembler program being generated
      * @param procedure The procedure
@@ -266,12 +265,8 @@ public class Pass4CodeGeneration {
         if (i > 0) {
             asm.addComment(signature.toString(), false);
         }
-        // Banking information of the procedure.
-        Bank bank = procedure.getBankLocation();
-        if(bank != null) {
-            StringBuilder signatureBank = new StringBuilder();
-            signatureBank.append(" " + bank.toString()); // This procedure is in a bank and in a banking area.
-            asm.addComment(signatureBank.toString(), false);
+        if(!procedure.getBank().isCommon()) {
+            asm.addComment(" " + procedure.getBank(), false);
         }
     }
 
@@ -366,7 +361,7 @@ public class Pass4CodeGeneration {
                                     found = true;
                                     // Found the constant
                                     LabelRef pred = phiRValue.getPredecessor();
-                                    ControlFlowBlock predBlock = program.getGraph().getBlock(pred);
+                                    Graph.Block predBlock = program.getGraph().getBlock(pred);
                                     ScopeRef predScope = predBlock.getScope();
                                     if (!predScope.equals(scopeRef)) {
                                         // Scopes in PHI RValue differs from const scope - generate label
@@ -613,31 +608,6 @@ public class Pass4CodeGeneration {
                     if (registerMainMem.getAddress() == null) {
                         // Generate into the data segment
                         // Set segment
-                        // We check first the bank of the variable. Only local variables can be stored in the bank.
-                        // Parameters must be stored in main memory.
-                        if(!variable.getDataSegment().equals(Scope.SEGMENT_DATA_DEFAULT)) {
-                            if(scope instanceof Procedure) {
-                                Procedure procedure = (Procedure) scope;
-                                List<Variable> parameters = procedure.getParameters();
-                                if (variable.isKindPhiVersion()) {
-                                    Variable master = variable.getPhiMaster();
-                                    if (master != null) {
-                                        if (parameters.contains(master) || master.getLocalName().equals("return")) {
-                                            variable.setDataSegment(Scope.SEGMENT_DATA_DEFAULT);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Intermediate variables are placed at the banked data segment, but parameters and return values are kept untouched.
-                        if (variable.isKindIntermediate()) {
-                            if (scope instanceof Procedure) {
-                                Procedure procedure = (Procedure) scope;
-                                variable.setDataSegment(procedure.getSegmentData());
-                            }
-                        }
-                        setCurrentSegment(variable.getDataSegment(), asm);
                         setCurrentSegment(variable.getDataSegment(), asm);
                         // Add any comments
                         generateComments(asm, variable.getComments());
@@ -856,7 +826,7 @@ public class Pass4CodeGeneration {
         }
     }
 
-    private void genStatements(AsmProgram asm, ControlFlowBlock block) {
+    private void genStatements(AsmProgram asm, Graph.Block block) {
         Iterator<Statement> statementsIt = block.getStatements().iterator();
         while (statementsIt.hasNext()) {
             Statement statement = statementsIt.next();
@@ -889,7 +859,7 @@ public class Pass4CodeGeneration {
      * @param block     The block containing the statement
      * @param statement The statement to generate ASM code for
      */
-    void generateStatementAsm(AsmProgram asm, ControlFlowBlock block, Statement statement, boolean genCallPhiEntry) {
+    void generateStatementAsm(AsmProgram asm, Graph.Block block, Statement statement, boolean genCallPhiEntry) {
         asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(program, verboseAliveInfo));
         generateComments(asm, statement.getComments());
         if (!(statement instanceof StatementPhiBlock)) {
@@ -913,7 +883,7 @@ public class Pass4CodeGeneration {
             } else if (statement instanceof StatementCall) {
                 StatementCall call = (StatementCall) statement;
                 Procedure toProcedure = getScope().getProcedure(call.getProcedure());
-                Procedure fromProcedure = block.getProcedure(this.program); // We obtain from where the procedure is called, to validate the bank equality.
+                Procedure fromProcedure = program.getProcedure(block); // We obtain from where the procedure is called, to validate the bank equality.
                 if (toProcedure.isDeclaredIntrinsic()) {
                     if (Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4.equals(toProcedure.getFullName())) {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.makelong4(call, program), program);
@@ -923,7 +893,7 @@ public class Pass4CodeGeneration {
                 } else if (Procedure.CallingConvention.PHI_CALL.equals(toProcedure.getCallingConvention())) {
                     // Generate PHI transition
                     if (genCallPhiEntry) {
-                        ControlFlowBlock callSuccessor = getGraph().getCallSuccessor(block);
+                        Graph.Block callSuccessor = getGraph().getCallSuccessor(block);
                         if (callSuccessor != null && callSuccessor.hasPhiBlock()) {
                             PhiTransitions.PhiTransition transition = getTransitions(callSuccessor).getTransition(block);
                             if (transitionIsGenerated(transition)) {
@@ -932,16 +902,15 @@ public class Pass4CodeGeneration {
                             genBlockPhiTransition(asm, block, callSuccessor, block.getScope());
                         }
                     }
-                    AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(new Procedure.CallingDistance(fromProcedure, toProcedure),"phi", call.getProcedure().getFullName(), program), program);
+                    final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
+                    if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
+                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                    }  else {
+                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
+                    }
                 } else if (Procedure.CallingConvention.STACK_CALL.equals(toProcedure.getCallingConvention())) {
-                    Boolean toIsBanked = toProcedure.isDeclaredBanked();
-                    Long fromBank = fromProcedure.getBank();
-                    Long toBank = toProcedure.getBank();
-                    Procedure.CallingDistance distance = new Procedure.CallingDistance(fromProcedure, toProcedure);
-
-                    if(distance.getProximity() == Procedure.CallingProximity.FAR) {
-                        throw new CompileError("Stack Call not supported in banked far calls for " + toProcedure.toString(program));
-                    } else {
+                    final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
+                    if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
                         if(toProcedure.getLibrary() == null) {
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
                         } else {
@@ -950,6 +919,8 @@ public class Pass4CodeGeneration {
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
+                    } else {
+                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     }
                 }
             } else if (statement instanceof StatementCallExecute) {
@@ -958,17 +929,18 @@ public class Pass4CodeGeneration {
                 if(procedureRef != null) {
                     ProgramScope scope = getScope();
                     Procedure toProcedure = scope.getProcedure(procedureRef);
-                    Procedure fromProcedure = block.getProcedure(this.program); // We obtain from where the procedure is called, to validate the bank equality.
+                    Procedure fromProcedure = program.getProcedure(block); // We obtain from where the procedure is called, to validate the bank equality.
                     RValue procedureRVal = call.getProcedureRVal();
                     // Same as PHI
-                    Procedure.CallingDistance distance = new Procedure.CallingDistance(fromProcedure, toProcedure);
-                    if (distance.getProximity() == Procedure.CallingProximity.FAR) {
+                    final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
+                    if (Bank.CallingDistance.FAR.equals(callingDistance)) {
+//                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     } else {
                         if (toProcedure.getLibrary() == null) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
                         } else {
-                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(new Procedure.CallingDistance(fromProcedure, toProcedure),"stack", toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), program), program);
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
 
                             // Call the library routine and clobber all registers.
                             // Possibly an option to be given that specific routines only clobber specific registers.
@@ -976,6 +948,7 @@ public class Pass4CodeGeneration {
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     }
+//                    RValue procedureRVal = call.getProcedureRVal();
                     if (!(procedureRVal instanceof ProcedureRef)) {
                         asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                     }
@@ -1139,9 +1112,9 @@ public class Pass4CodeGeneration {
      * @param asm     The ASM program to generate into
      * @param toBlock The block to generate remaining entry points for.
      */
-    private void genBlockEntryPoints(AsmProgram asm, ControlFlowBlock toBlock) {
+    private void genBlockEntryPoints(AsmProgram asm, Graph.Block toBlock) {
         PhiTransitions transitions = getTransitions(toBlock);
-        for (ControlFlowBlock fromBlock : transitions.getFromBlocks()) {
+        for (var fromBlock : transitions.getFromBlocks()) {
             PhiTransitions.PhiTransition transition = transitions.getTransition(fromBlock);
             if (!transitionIsGenerated(transition) && toBlock.getLabel().equals(fromBlock.getConditionalSuccessor())) {
                 genBlockPhiTransition(asm, fromBlock, toBlock, toBlock.getScope());
@@ -1162,19 +1135,19 @@ public class Pass4CodeGeneration {
      *                  If the transition code is inserted in the to-block, this is the scope of the to-block.
      *                  If the transition code is inserted in the from-block this is the scope of the from-block.
      */
-    private void genBlockPhiTransition(AsmProgram asm, ControlFlowBlock fromBlock, ControlFlowBlock toBlock, ScopeRef scope) {
+    private void genBlockPhiTransition(AsmProgram asm, Graph.Block fromBlock, Graph.Block toBlock, ScopeRef scope) {
         PhiTransitions transitions = getTransitions(toBlock);
         PhiTransitions.PhiTransition transition = transitions.getTransition(fromBlock);
         if (!transitionIsGenerated(transition)) {
             Statement toFirstStatement = toBlock.getStatements().get(0);
             String chunkSrc = "[" + toFirstStatement.getIndex() + "] phi from ";
-            for (ControlFlowBlock fBlock : transition.getFromBlocks()) {
+            for (var fBlock : transition.getFromBlocks()) {
                 chunkSrc += fBlock.getLabel().getFullName() + " ";
             }
             chunkSrc += "to " + toBlock.getLabel().getFullName();
             asm.startChunk(scope, toFirstStatement.getIndex(), chunkSrc);
             asm.getCurrentChunk().setSubStatementId(transition.getTransitionId());
-            for (ControlFlowBlock fBlock : transition.getFromBlocks()) {
+            for (var fBlock : transition.getFromBlocks()) {
                 asm.addLabel(AsmFormat.asmFix(toBlock.getLabel().getLocalName() + "_from_" + fBlock.getLabel().getLocalName()));
             }
             List<PhiTransitions.PhiTransition.PhiAssignment> assignments = transition.getAssignments();
@@ -1204,7 +1177,7 @@ public class Pass4CodeGeneration {
      * @param toBlock The block
      * @return The transitions into the block
      */
-    private PhiTransitions getTransitions(ControlFlowBlock toBlock) {
+    private PhiTransitions getTransitions(Graph.Block toBlock) {
         return program.getPhiTransitions().get(toBlock.getLabel());
     }
 

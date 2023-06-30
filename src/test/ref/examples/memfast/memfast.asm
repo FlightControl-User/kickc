@@ -57,9 +57,16 @@ main: {
     jsr clrscr
     ldy #0
   __b1:
-    // memset_fast(screen, i, 256)
+    ldx #<$100
+  memset_fast1___b1:
+    // *(destination+num) = c
     tya
-    jsr memset_fast
+    sta screen,x
+    // num--;
+    dex
+    // while(num)
+    cpx #0
+    bne memset_fast1___b1
     // memcpy_fast(bottom, screen, 256)
   // 256 will be truncated to 0, which will copy 256 bytes!
     jsr memcpy_fast
@@ -132,33 +139,6 @@ clrscr: {
     // for( char c=0;c<CONIO_WIDTH; c++ )
     iny
     jmp __b2
-}
-/**
- * @brief Fast initialization of an area pointed by a destination memory address to one value c.
- * Since the amount of bytes to be initialized is a byte long, it can be executed very fast.
- * The parameter num can have a value 0, which in case is equal to 256,
- * which allows 256 bytes to be copied using one single byte counter!
- * Depending on the optimization of the compiler, this implementation can
- * result in very fast code, but it should be inlined!
- * 
- * @param destination The destination memory address as the start of the memory area.
- * @param c The byte value initializing the memory area..
- * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
- * @return void* The resulting destination memory address.
- */
-// char * memset_fast(char *destination, __register(A) char c, __register(X) char num)
-memset_fast: {
-    ldx #<$100
-  __b1:
-    // *(destination+num) = c
-    sta main.screen,x
-    // num--;
-    dex
-    // while(num)
-    cpx #0
-    bne __b1
-    // }
-    rts
 }
 /**
  * @brief Fast copy of data from a source to a destination memory address.

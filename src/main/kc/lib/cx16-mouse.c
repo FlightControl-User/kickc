@@ -69,8 +69,8 @@ void cx16_mouse_scan()
  *   |2|Middle Button|
  * 
  *   If a button is pressed, the corresponding bit is set.
- * 
- * The mouse logic administers a previous x and y positions, 
+ *
+ * The mouse logic administers a previous x and y positions,
  * which have an update rate of every 4 enquiries.
  */
 char cx16_mouse_get() 

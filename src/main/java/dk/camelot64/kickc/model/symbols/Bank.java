@@ -1,9 +1,6 @@
-package dk.camelot64.kickc.model;
-
-
+package dk.camelot64.kickc.model.symbols;
 
 /**
- *
  * <p>
  * Specific target computer platforms implement a memory layout that can be banked either in ram or rom.
  * This class models the capability to calculate which function call implementations are banked and which not.
@@ -99,44 +96,78 @@ package dk.camelot64.kickc.model;
  *         <b>__bank( <i>method</i>, <i>number</i> )</b> directive to calculate the function call implementation
  *         at the function calling locations!</li>
  * </ul>
- *
+ * <p>
  * The KickC compiler contains several test cases and examples which demonstrate the usage of the banking system.
  *
+ * @param bankArea The bankable area name.
+ * @param bankNumber The bank number.
  */
-public class Bank extends Object {
-
-   private final String bankArea; // The bank method to apply.
-   private Long bank; // The bank number.
+public record Bank(String bankArea, Long bankNumber) {
 
    /**
     * Creates a new Bank which collects the necessary data to handle banking.
     * For example, on the Commander X16, RAM is banked from address 0xA000 till 0xBFFF.
     * Zeropage 0x00 configures this banked RAM, with a number from 0x00 till 0xff.
-    * So banked RAM is is a bankArea, and the bank is a configurable bank number in the bankArea.
+    * So "Banked RAM" is is a bankArea, and the bank is a configurable bank number in the bankArea.
+    *
     * @param bankArea A bank area is a memory range that is banked on a target platform.
-    * @param bank A bank is a number that defines a bank configuration in a bank area.
+    * @param bankNumber A bank is a number that defines a bank configuration in a bank area.
     */
-   public Bank(String bankArea, Long bank) {
-      this.bankArea = bankArea;
-      this.bank = bank;
+   public Bank {
    }
 
-   public String getBankArea() {
-      return bankArea;
-   }
+   /** The common/shared bank which is always visible. */
+   public static Bank COMMON = new Bank("", 0L);
 
-   public Long getBank() {
-      return bank;
-   }
-
-   public void setBank(Long bank) {
-      this.bank = bank;
+   /**
+    * Is this the common/shared bank which is always visible.
+    * @return True if this is the common bank
+    */
+   public boolean isCommon() {
+      return COMMON.equals(this);
    }
 
    @Override
    public String toString() {
-      return "banked : " +
-              "bank area='" + bankArea + '\'' +
-              ", bank=" + bank;
+      if(isCommon()) {
+         return "";
+      } else {
+         return "__bank(" + this.bankArea() + ", " + this.bankNumber() + ") ";
+      }
+   }
+
+   /** The bank distance between a caller and callee, which will determine the type of call needed. */
+   public enum CallingDistance {
+      /** Caller and callee are both in the same bank or in the common bank. No bank change is needed.  */
+      NEAR,
+      /** Caller is in the common bank or a different banking area. A direct bank change is needed. */
+      CLOSE,
+      /** Caller and callee are different banks of the same banking area. A trampoline bank change is needed. */
+      FAR;
+
+      public static CallingDistance forCall(Bank from, Bank to) {
+         if(to.isCommon()) {
+            // NEAR: call to the common bank
+            return NEAR;
+         } else if(to.equals(from)) {
+            // NEAR: call to the same bank in the same banking area
+            return NEAR;
+         } else if(from.isCommon()) {
+            // CLOSE: call from common bank to any bank
+            return CLOSE;
+         } else if(!from.bankArea().equals(to.bankArea())) {
+            // CLOSE: from one banking area to another
+            return CLOSE;
+         } else {
+            // FAR:   banked to different bank in same bank area
+            return FAR;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return name().toLowerCase();
+      }
+
    }
 }

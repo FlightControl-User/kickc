@@ -53,6 +53,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       return
             canCoalesceNotEqual(ec1, ec2) &&
                   canCoalesceCompatible(ec1, ec2, program) &&
+                  canCoalesceSegments(ec1, ec2, program) &&
                   canCoalesceVolatile(ec1, ec2, program) &&
                   canCoalesceThreads(ec1, ec2, threadHeads, program) &&
                   canCoalesceClobber(ec1, ec2, unknownFragments, program);
@@ -67,6 +68,21 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     */
    private static boolean canCoalesceNotEqual(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2) {
       return !ec1.equals(ec2);
+   }
+
+   /**
+    * Determines if two live range equivalence classes are candidates for coalescing by ensuring they are not from different data segments.
+    * @param ec1 One equivalence class
+    * @param ec2 Another equivalence class
+    * @param program The program
+    * @return True if the two equivalence classes can be coalesced into one without problems.
+    */
+   private static boolean canCoalesceSegments(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
+      final VariableRef variableRef1 = ec1.getVariables().get(0);
+      final String dataSegment1 = program.getScope().getVar(variableRef1).getDataSegment();
+      final VariableRef variableRef2 = ec2.getVariables().get(0);
+      final String dataSegment2 = program.getScope().getVar(variableRef2).getDataSegment();
+      return dataSegment1.equals(dataSegment2);
    }
 
    /**
@@ -106,10 +122,13 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       for(VariableRef varRef : equivalenceClass.getVariables()) {
          Variable variable = program.getScope().getVariable(varRef);
          ScopeRef scopeRef = variable.getScope().getRef();
-         if(scopeRef.equals(ScopeRef.ROOT)) {
-            ProcedureRef mainThreadHead = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME).getRef();
-            if(!threads.contains(mainThreadHead)) {
-               threads.add(mainThreadHead);
+         if(scopeRef.equals(ScopeRef.ROOT) ) {
+            Procedure localProcedure = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
+            if(localProcedure != null && program.getAsmLibrary() != "") {
+               ProcedureRef mainThreadHead = localProcedure.getRef();
+               if(!threads.contains(mainThreadHead)) {
+                  threads.add(mainThreadHead);
+               }
             }
          } else {
             Collection<ScopeRef> recursiveCallers = callGraph.getRecursiveCallerProcs(scopeRef);
@@ -140,7 +159,8 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       // Check the both registers are in memory
       if(!register1.isMem() || !register2.isMem())
          return false;
-      if(register1.getType() == Registers.RegisterType.MAIN_MEM)
+      // Check the both registers have the same type
+      if(!register1.getType().equals(register2.getType()))
          return false;
       // Check the both registers have the same size
       if(register1.getBytes() != register2.getBytes())

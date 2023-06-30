@@ -1,7 +1,6 @@
 package dk.camelot64.kickc.model.symbols;
 
 import dk.camelot64.kickc.model.Comment;
-import dk.camelot64.kickc.model.Bank;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -38,7 +37,7 @@ public class Procedure extends Scope {
    private List<Comment> comments;
    /** Reserved zeropage addresses. */
    private List<Integer> reservedZps;
-   /** The data and code segment to put the procedure into. When null the procedure is not assigned to the code segment. */
+   /** The code segment to put the procedure code into. When null the procedure is not assigned to the code segment. */
    private String segmentCode;
    /** The list of constructor procedures for this procedure. The constructor procedures are called during program initialization. */
    private final List<ProcedureRef> constructorRefs;
@@ -46,10 +45,6 @@ public class Procedure extends Scope {
    private boolean isConstructor;
    /** The source of the procedure definition. */
    private StatementSource definitionSource;
-   /** The bank segment information. Collected during parsing. These are used to compare with the current currentBank to decide a near or a far call, and to keep inline calling routines.
-    * When this value is null, the procedure is not allocated to a bank.
-    */
-   private Bank bankLocation;
 
    /** The library where the function resides */
    private String library;
@@ -62,6 +57,11 @@ public class Procedure extends Scope {
       this.library = library;
    }
 
+   /**
+    * The bank that the procedure code is placed in.
+    * Used to decide whether to produce near, close or far call code when generating calls.
+    */
+   private Bank bank;
 
    /** The names of all legal intrinsic procedures. */
    final public static List<String> INTRINSIC_PROCEDURES = Arrays.asList(
@@ -71,117 +71,40 @@ public class Procedure extends Scope {
          Pass1ByteXIntrinsicRewrite.INTRINSIC_MAKELONG4
    );
 
-   public Bank getBankLocation() {
-      return bankLocation;
+   public Bank getBank() {
+      return bank;
    }
 
-   public void setBankLocation(Bank bankLocation) {
-      this.bankLocation = bankLocation;
-   }
-
-   public enum CallingProximity {
-      NEAR("near"),
-      CLOSE("close"),
-      FAR("far");
-
-      public String getProximity() {
-         return proximity;
-      }
-
-      private final String proximity;
-
-      CallingProximity(String proximity) {
-         this.proximity = proximity;
-      }
-   }
-
-   /** The method for expressing the call distance to implement banking
-    *
-    * The following variations exist related to banked calls:
-    *    - #1 - unbanked to unbanked and no banking areas
-    *    - #2 - unbanked to banked to any bank area
-    *    - #3 - banked to unbanked from any bank area
-    *    - #4 - banked to same bank in same bank area
-    *    - #5 - banked to different bank in same bank area
-    *    - #6 - banked to any bank between different bank areas
-    *
-    * This brings us to the call types:
-    *    - CallingDistance.NEAR - case #1, #3, #4
-    *    - CallingDistance.CLOSE - case #2, #6
-    *    - CallingDistance.FAR - case #5
-   */
-   public static class CallingDistance {
-
-      private CallingProximity proximity;
-      private String bankArea;
-      private Long bank;
-
-      public CallingProximity getProximity() {
-         return proximity;
-      }
-
-      public String getBankArea() {
-         return bankArea;
-      }
-
-      public Long getBank() {
-         return bank;
-      }
-
-
-      public CallingDistance(Procedure from, Procedure to) {
-         if (((!from.isDeclaredBanked() && !to.isDeclaredBanked())) ||
-                 ((from.isDeclaredBanked() && !to.isDeclaredBanked())) ||
-                 ((from.isDeclaredBanked() && to.isDeclaredBanked()) &&
-                         (from.getBank() == to.getBank()) &&
-                         (from.getBankArea().contentEquals(to.getBankArea()))
-                 )
-         ) {
-            // near call - case #1, #3, #4
-            this.proximity = CallingProximity.NEAR;
-            this.bankArea = "";
-            this.bank = 0L;
-         } else {
-            if ((!from.isDeclaredBanked() && to.isDeclaredBanked()) ||
-                    ((from.isDeclaredBanked() && to.isDeclaredBanked()) && (!from.getBankArea().contentEquals(to.getBankArea())))
-            ) {
-               // close call - case #2, #6
-               this.proximity = CallingProximity.CLOSE;
-               this.bankArea = to.getBankArea();
-               this.bank = to.getBank();
-            } else {
-               // far call - case #5
-               this.proximity = CallingProximity.FAR;
-               this.bankArea = to.getBankArea();
-               this.bank = to.getBank();
-            }
-         }
-      }
-
-      public String getFragmentName() {
-         return this.proximity.getProximity() + (this.bankArea.isEmpty() ? "" : "_" + this.bankArea);
-      }
+   public void setBank(Bank bank) {
+      this.bank = Objects.requireNonNull(bank);
    }
 
    /** The method for passing parameters and return value to the procedure. */
    public enum CallingConvention {
       /** Parameters and return value handled through PHI-transitions. */
-      PHI_CALL("__phicall"),
+      PHI_CALL("__phicall", "phi"),
       /** Parameters and return value over the stack. */
-      STACK_CALL("__stackcall"),
+      STACK_CALL("__stackcall", "stack"),
       /** Parameters and return value handled through shared variables. */
-      VAR_CALL("__varcall"),
+      VAR_CALL("__varcall", "var"),
       /** Intrinsic calling. Will be converted to intrinsic ASM late in the compile. */
-      INTRINSIC_CALL("__intrinsiccall");
+      INTRINSIC_CALL("__intrinsiccall", "intrinsic");
 
       private final String name;
 
-      CallingConvention(String name) {
+      private final String shortName;
+
+      CallingConvention(String name, String shortName) {
          this.name = name;
+         this.shortName = shortName;
       }
 
       public String getName() {
          return name;
+      }
+
+      public String getShortName() {
+         return shortName;
       }
 
       /** Get a calling convention by name. */
@@ -198,15 +121,15 @@ public class Procedure extends Scope {
    /** The calling convention used for this procedure. */
    private CallingConvention callingConvention;
 
-   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String segmentCode, String segmentData, CallingConvention callingConvention, Bank bankLocation) {
+   public Procedure(String name, SymbolTypeProcedure procedureType, Scope parentScope, String segmentCode, String segmentData, CallingConvention callingConvention, Bank bank) {
       super(name, parentScope, segmentData);
       this.procedureType = procedureType;
       this.declaredInline = false;
       this.declaredExtern = false;
-      this.bankLocation = bankLocation;
+      this.bank = Objects.requireNonNull(bank);
       this.interruptType = null;
       this.comments = new ArrayList<>();
-      this.segmentCode = segmentCode;
+      this.segmentCode = Objects.requireNonNull(segmentCode);
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
@@ -325,24 +248,6 @@ public class Procedure extends Scope {
       this.declaredInline = declaredInline;
    }
 
-   public boolean isDeclaredBanked() {
-      return bankLocation != null;
-   }
-
-   public Long getBank() {
-      if(bankLocation != null)
-         return bankLocation.getBank();
-      else
-         return 0L;
-   }
-
-   public String getBankArea() {
-      if(bankLocation != null)
-         return bankLocation.getBankArea();
-      else
-         return "";
-   }
-
    public String getInterruptType() {
       return interruptType;
    }
@@ -403,9 +308,7 @@ public class Procedure extends Scope {
       if(declaredIntrinsic) {
          res.append("__intrinsic ");
       }
-      if(isDeclaredBanked()) {
-         res.append("__bank(").append(this.getBankArea()).append(", ").append(this.getBank()).append(") ");
-      }
+      res.append(bank.toString());
       if(!callingConvention.equals(CallingConvention.PHI_CALL)) {
          res.append(getCallingConvention().getName()).append(" ");
       }
@@ -444,7 +347,6 @@ public class Procedure extends Scope {
       Procedure procedure = (Procedure) o;
       return variableLengthParameterList == procedure.variableLengthParameterList &&
             declaredInline == procedure.declaredInline &&
-            Objects.equals(bankLocation, procedure.bankLocation) &&
             declaredIntrinsic == procedure.declaredIntrinsic &&
             isConstructor == procedure.isConstructor &&
             Objects.equals(procedureType, procedure.procedureType) &&
@@ -454,11 +356,12 @@ public class Procedure extends Scope {
             Objects.equals(reservedZps, procedure.reservedZps) &&
             Objects.equals(segmentCode, procedure.segmentCode) &&
             Objects.equals(constructorRefs, procedure.constructorRefs) &&
+            Objects.equals(bank, procedure.bank) &&
             callingConvention == procedure.callingConvention;
    }
 
    @Override
    public int hashCode() {
-      return Objects.hash(super.hashCode(), procedureType, parameterNames, variableLengthParameterList, declaredInline, declaredIntrinsic, interruptType, comments, reservedZps, segmentCode, constructorRefs, isConstructor, callingConvention);
+      return Objects.hash(super.hashCode(), procedureType, parameterNames, variableLengthParameterList, declaredInline, declaredIntrinsic, interruptType, comments, reservedZps, segmentCode, constructorRefs, isConstructor, bank, callingConvention);
    }
 }

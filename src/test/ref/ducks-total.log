@@ -6089,18 +6089,18 @@ Removing PHI-reference to removed block (cscroll::@2) in block gotoxy
 Removing unused block cscroll::@2
 Removing unused block cscroll::@8
 Successful SSA optimization Pass2EliminateUnusedBlocks
-Eliminating unused variable memcpy::return#2 and assignment [104] memcpy::return#2 = memcpy::destination#2
-Eliminating unused variable memcpy::return#3 and assignment [106] memcpy::return#3 = memcpy::destination#2
-Eliminating unused variable memset::return#2 and assignment [108] memset::return#2 = memset::str#3
-Eliminating unused variable memset::return#3 and assignment [111] memset::return#3 = memset::str#3
+Eliminating unused variable memcpy::return#2 and assignment [105] memcpy::return#2 = memcpy::destination#2
+Eliminating unused variable memcpy::return#3 and assignment [107] memcpy::return#3 = memcpy::destination#2
+Eliminating unused variable memset::return#2 and assignment [109] memset::return#2 = memset::str#3
+Eliminating unused variable memset::return#3 and assignment [112] memset::return#3 = memset::str#3
 Eliminating unused variable - keeping the phi block z#41
-Eliminating unused variable textcolor::return#2 and assignment [234] textcolor::return#2 = textcolor::return#0
-Eliminating unused variable textcolor::return#3 and assignment [237] textcolor::return#3 = textcolor::return#0
-Eliminating unused variable textcolor::return#4 and assignment [240] textcolor::return#4 = textcolor::return#0
-Eliminating unused variable textcolor::return#5 and assignment [471] textcolor::return#5 = textcolor::return#0
-Eliminating unused variable textcolor::return#6 and assignment [474] textcolor::return#6 = textcolor::return#0
-Eliminating unused variable textcolor::return#7 and assignment [478] textcolor::return#7 = textcolor::return#0
-Eliminating unused variable textcolor::return#8 and assignment [486] textcolor::return#8 = textcolor::return#0
+Eliminating unused variable textcolor::return#2 and assignment [236] textcolor::return#2 = textcolor::return#0
+Eliminating unused variable textcolor::return#3 and assignment [239] textcolor::return#3 = textcolor::return#0
+Eliminating unused variable textcolor::return#4 and assignment [242] textcolor::return#4 = textcolor::return#0
+Eliminating unused variable textcolor::return#5 and assignment [473] textcolor::return#5 = textcolor::return#0
+Eliminating unused variable textcolor::return#6 and assignment [476] textcolor::return#6 = textcolor::return#0
+Eliminating unused variable textcolor::return#7 and assignment [480] textcolor::return#7 = textcolor::return#0
+Eliminating unused variable textcolor::return#8 and assignment [488] textcolor::return#8 = textcolor::return#0
 Eliminating unused constant utoa::max_digits#0
 Eliminating unused constant utoa::digit_values#0
 Eliminating unused constant gotoxy::x#1
@@ -6115,7 +6115,7 @@ Eliminating unused constant time#22
 Eliminating unused constant score#10
 Eliminating unused constant conio_scroll_enable
 Successful SSA optimization PassNEliminateUnusedVars
-Eliminating unused variable textcolor::return#0 and assignment [99] textcolor::return#0 = conio_textcolor
+Eliminating unused variable textcolor::return#0 and assignment [100] textcolor::return#0 = conio_textcolor
 Eliminating unused constant z#17
 Successful SSA optimization PassNEliminateUnusedVars
 Adding number conversion cast (unumber) 0 in utoa::$12 = 0 != utoa::started#2
@@ -6168,30 +6168,30 @@ Alias candidate removed (volatile)conio_line_text = gotoxy::$5
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
 Alias candidate removed (volatile)chrout::petscii = main::$57 
 Simple Condition utoa::$12 [42] if(0!=utoa::started#2) goto utoa::@14
-Simple Condition random::$0 [161] if(m<random::k#4) goto random::@1
-Simple Condition main::$63 [340] if(duck#1>$1fe3) goto main::@25
-Simple Condition main::$103 [395] if(*((char *)y#13)!=brick) goto main::@122
-Simple Condition main::$173 [469] if(j#19!=$b) goto main::@123
-Simple Condition utoa::$6 [483] if(utoa::value#3>=utoa::digit_value#0) goto utoa::@14
-Condition not simple random::$1 [484] if(random::$1) goto random::@1
+Simple Condition utoa::$6 [56] if(utoa::value#3>=utoa::digit_value#0) goto utoa::@14
+Simple Condition random::$0 [162] if(m<random::k#4) goto random::@1
+Condition not simple random::$1 [164] if(random::$1) goto random::@1
 Introduced intermediate condition variable random::$3 = m
-Simple Condition random::$1 [484] if(random::$3>random::n#4) goto random::@1
-Simple Condition main::$73 [485] if(*((char *)main::$72)==brick) goto main::@25
-Simple Condition main::$70 [486] if(*((char *)main::$69)==brick) goto main::@25
-Simple Condition main::$67 [487] if(*((char *)main::$66)==brick) goto main::@25
-Simple Condition main::$64 [488] if(*((char *)duck#1)==brick) goto main::@25
-Simple Condition main::$115 [489] if(y#13<$1fe3) goto main::@44
-Simple Condition main::$113 [490] if(y#13>$1e16) goto main::@118
-Simple Condition main::$111 [491] if(*((char *)main::$110)!=brick) goto main::@119
-Simple Condition main::$108 [492] if(*((char *)main::$107)!=brick) goto main::@120
-Simple Condition main::$105 [493] if(*((char *)main::$104)!=brick) goto main::@121
-Simple Condition main::$174 [494] if(j#19!=$1c) goto main::@49
+Simple Condition random::$1 [164] if(random::$3>random::n#4) goto random::@1
+Simple Condition main::$63 [342] if(duck#1>$1fe3) goto main::@25
+Simple Condition main::$103 [397] if(*((char *)y#13)!=brick) goto main::@122
+Simple Condition main::$173 [471] if(j#19!=$b) goto main::@123
+Simple Condition main::$73 [475] if(*((char *)main::$72)==brick) goto main::@25
+Simple Condition main::$70 [476] if(*((char *)main::$69)==brick) goto main::@25
+Simple Condition main::$67 [477] if(*((char *)main::$66)==brick) goto main::@25
+Simple Condition main::$64 [478] if(*((char *)duck#1)==brick) goto main::@25
+Simple Condition main::$115 [479] if(y#13<$1fe3) goto main::@44
+Simple Condition main::$113 [480] if(y#13>$1e16) goto main::@118
+Simple Condition main::$111 [481] if(*((char *)main::$110)!=brick) goto main::@119
+Simple Condition main::$108 [482] if(*((char *)main::$107)!=brick) goto main::@120
+Simple Condition main::$105 [483] if(*((char *)main::$104)!=brick) goto main::@121
+Simple Condition main::$174 [484] if(j#19!=$1c) goto main::@49
 Successful SSA optimization Pass2ConditionalJumpSimplification
-Negating conditional jump and destination [395] if(*((char *)y#13)==brick) goto main::@37
-Negating conditional jump and destination [469] if(j#19==$b) goto main::@50
-Negating conditional jump and destination [489] if(y#13>=$1fe3) goto main::@37
-Negating conditional jump and destination [491] if(*((char *)main::$110)==brick) goto main::@37
-Negating conditional jump and destination [493] if(*((char *)main::$104)==brick) goto main::@37
+Negating conditional jump and destination [397] if(*((char *)y#13)==brick) goto main::@37
+Negating conditional jump and destination [471] if(j#19==$b) goto main::@50
+Negating conditional jump and destination [479] if(y#13>=$1fe3) goto main::@37
+Negating conditional jump and destination [481] if(*((char *)main::$110)==brick) goto main::@37
+Negating conditional jump and destination [483] if(*((char *)main::$104)==brick) goto main::@37
 Successful SSA optimization Pass2ConditionalJumpSequenceImprovement
 Alias candidate removed (volatile)conio_line_text = gotoxy::$5 
 Alias candidate removed (volatile)conio_line_color = gotoxy::$6 
@@ -6203,10 +6203,10 @@ Inlining Noop Cast [13] memset::$4 = (char *)memset::str#3 keeping memset::str#3
 Inlining Noop Cast [15] memset::dst#0 = (char *)memset::str#3 keeping memset::str#3
 Successful SSA optimization Pass2NopCastInlining
 Rewriting multiplication to use shift [38] utoa::$10 = utoa::digit#2 * SIZEOF_UNSIGNED_INT
-Rewriting multiplication to use shift and addition[68] gotoxy::line_offset#0 = gotoxy::$7 * $28
-Rewriting multiplication to use shift [201] read_chrono::$0 = m * $100
-Rewriting multiplication to use shift and addition[277] main::$26 = 3 * l
-Rewriting multiplication to use shift and addition[388] main::$97 = main::$96 * $a
+Rewriting multiplication to use shift and addition[69] gotoxy::line_offset#0 = gotoxy::$7 * $28
+Rewriting multiplication to use shift [203] read_chrono::$0 = m * $100
+Rewriting multiplication to use shift and addition[279] main::$26 = 3 * l
+Rewriting multiplication to use shift and addition[390] main::$97 = main::$96 * $a
 Successful SSA optimization Pass2MultiplyToShiftRewriting
 Inlining constant with var siblings memcpy::destination#0
 Inlining constant with var siblings memcpy::source#0
@@ -6424,7 +6424,7 @@ if() condition always true - replacing block destination [17] if($a==DECIMAL) go
 if() condition always false - eliminating [18] if($a==HEXADECIMAL) goto utoa::@2
 if() condition always false - eliminating [19] if($a==OCTAL) goto utoa::@3
 if() condition always false - eliminating [20] if($a==BINARY) goto utoa::@4
-if() condition always true - replacing block destination [58] if(0<$28) goto gotoxy::@2
+if() condition always true - replacing block destination [59] if(0<$28) goto gotoxy::@2
 Successful SSA optimization Pass2ConstantIfs
 Eliminating variable utoa::buffer#1 from unused block utoa::@9
 Eliminating variable utoa::buffer#2 from unused block utoa::@9
@@ -9590,14 +9590,14 @@ __start: {
     // [7] m = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z m
-    // [8] call conio_c64_init -- call_phi_near 
+    // [8] call conio_c64_init
     jsr conio_c64_init
     // [9] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
   __b1_from___init1:
     jmp __b1
     // __start::@1
   __b1:
-    // [10] call main -- call_phi_near 
+    // [10] call main
     jsr main
     jmp __breturn
     // __start::@return
@@ -9639,7 +9639,7 @@ conio_c64_init: {
     // [17] call gotoxy
     // [304] phi from conio_c64_init::@1 to gotoxy [phi:conio_c64_init::@1->gotoxy]
   gotoxy_from___b1:
-    // [304] phi gotoxy::y#4 = gotoxy::y#2 [phi:conio_c64_init::@1->gotoxy#0] -- call_phi_near 
+    // [304] phi gotoxy::y#4 = gotoxy::y#2 [phi:conio_c64_init::@1->gotoxy#0] -- register_copy 
     jsr gotoxy
     jmp __breturn
     // conio_c64_init::@return
@@ -9702,7 +9702,7 @@ main: {
     // [20] chrout::petscii = lock -- vbuz1=vbuc1 
     lda #lock
     sta.z chrout.petscii
-    // [21] call chrout -- call_phi_near 
+    // [21] call chrout
     // border and black paper
     jsr chrout
     jmp __b50
@@ -9711,7 +9711,7 @@ main: {
     // [22] chrout::petscii = lower -- vbuz1=vbuc1 
     lda #lower
     sta.z chrout.petscii
-    // [23] call chrout -- call_phi_near 
+    // [23] call chrout
     //Lock UpperCase to Lowercase key
     jsr chrout
     jmp __b51
@@ -9753,7 +9753,7 @@ main: {
     // [27] call clear_screen
     // [321] phi from main::@3 to clear_screen [phi:main::@3->clear_screen]
   clear_screen_from___b3:
-    // [321] phi clear_screen::n#5 = $20 [phi:main::@3->clear_screen#0] -- call_phi_near 
+    // [321] phi clear_screen::n#5 = $20 [phi:main::@3->clear_screen#0] -- vbuz1=vbuc1 
     lda #$20
     sta.z clear_screen.n
     jsr clear_screen
@@ -9766,7 +9766,7 @@ main: {
   // Clear Screen with spaces & black ink
     // [334] phi from main::@52 to textcolor [phi:main::@52->textcolor]
   textcolor_from___b52:
-    // [334] phi textcolor::color#7 = 7 [phi:main::@52->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 7 [phi:main::@52->textcolor#0] -- vbuz1=vbuc1 
     lda #7
     sta.z textcolor.color
     jsr textcolor
@@ -9778,7 +9778,7 @@ main: {
     // [31] call cputs
     // [337] phi from main::@53 to cputs [phi:main::@53->cputs]
   cputs_from___b53:
-    // [337] phi cputs::s#11 = intro [phi:main::@53->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = intro [phi:main::@53->cputs#0] -- pbuz1=pbuc1 
     lda #<intro
     sta.z cputs.s
     lda #>intro
@@ -9793,7 +9793,7 @@ main: {
   // Yellow ink
     // [334] phi from main::@54 to textcolor [phi:main::@54->textcolor]
   textcolor_from___b54:
-    // [334] phi textcolor::color#7 = 1 [phi:main::@54->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 1 [phi:main::@54->textcolor#0] -- vbuz1=vbuc1 
     lda #1
     sta.z textcolor.color
     jsr textcolor
@@ -9805,7 +9805,7 @@ main: {
     // [35] call cputs
     // [337] phi from main::@55 to cputs [phi:main::@55->cputs]
   cputs_from___b55:
-    // [337] phi cputs::s#11 = levels [phi:main::@55->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = levels [phi:main::@55->cputs#0] -- pbuz1=pbuc1 
     lda #<levels
     sta.z cputs.s
     lda #>levels
@@ -9820,7 +9820,7 @@ main: {
   // White
     // [334] phi from main::@56 to textcolor [phi:main::@56->textcolor]
   textcolor_from___b56:
-    // [334] phi textcolor::color#7 = 2 [phi:main::@56->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 2 [phi:main::@56->textcolor#0] -- vbuz1=vbuc1 
     lda #2
     sta.z textcolor.color
     jsr textcolor
@@ -9832,7 +9832,7 @@ main: {
     // [39] call cputs
     // [337] phi from main::@57 to cputs [phi:main::@57->cputs]
   cputs_from___b57:
-    // [337] phi cputs::s#11 = foot [phi:main::@57->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = foot [phi:main::@57->cputs#0] -- pbuz1=pbuc1 
     lda #<foot
     sta.z cputs.s
     lda #>foot
@@ -9860,7 +9860,7 @@ main: {
   // wait for 1-3-5-7-9 keys only
     // [321] phi from main::@5 to clear_screen [phi:main::@5->clear_screen]
   clear_screen_from___b5:
-    // [321] phi clear_screen::n#5 = 4 [phi:main::@5->clear_screen#0] -- call_phi_near 
+    // [321] phi clear_screen::n#5 = 4 [phi:main::@5->clear_screen#0] -- vbuz1=vbuc1 
     lda #4
     sta.z clear_screen.n
     jsr clear_screen
@@ -9873,7 +9873,7 @@ main: {
     // [46] chrout::petscii = reverse_on -- vbuz1=vbuc1 
     lda #reverse_on
     sta.z chrout.petscii
-    // [47] call chrout -- call_phi_near 
+    // [47] call chrout
     // Graphic mode
     jsr chrout
     jmp __b59
@@ -9882,7 +9882,7 @@ main: {
     // [48] chrout::petscii = red -- vbuz1=vbuc1 
     lda #red
     sta.z chrout.petscii
-    // [49] call chrout -- call_phi_near 
+    // [49] call chrout
     jsr chrout
     jmp __b60
     // main::@60
@@ -9890,7 +9890,7 @@ main: {
     // [50] chrout::petscii = down -- vbuz1=vbuc1 
     lda #down
     sta.z chrout.petscii
-    // [51] call chrout -- call_phi_near 
+    // [51] call chrout
     jsr chrout
     // [52] phi from main::@60 to main::@6 [phi:main::@60->main::@6]
   __b6_from___b60:
@@ -9914,7 +9914,7 @@ main: {
     // [54] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [55] call chrout -- call_phi_near 
+    // [55] call chrout
     // 23 rows * 22 columns (7680 to 8185). 506 positions.
     jsr chrout
     jmp __b61
@@ -9929,7 +9929,7 @@ main: {
     // [58] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [59] call chrout -- call_phi_near 
+    // [59] call chrout
     //last brick from last line (#23) to avoid scrolling
     jsr chrout
     jmp __b62
@@ -9977,7 +9977,7 @@ main: {
     // [345] phi from main::@13 to random [phi:main::@13->random]
   random_from___b13:
     // [345] phi random::n#4 = random::n#0 [phi:main::@13->random#0] -- register_copy 
-    // [345] phi random::k#4 = random::k#0 [phi:main::@13->random#1] -- call_phi_near 
+    // [345] phi random::k#4 = random::k#0 [phi:main::@13->random#1] -- register_copy 
     jsr random
     jmp __b71
     // main::@71
@@ -10020,7 +10020,7 @@ main: {
     // [71] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [72] call chrout -- call_phi_near 
+    // [72] call chrout
     // Duck #1
     jsr chrout
     jmp __b65
@@ -10029,7 +10029,7 @@ main: {
     // [73] chrout::petscii = yellow -- vbuz1=vbuc1 
     lda #yellow
     sta.z chrout.petscii
-    // [74] call chrout -- call_phi_near 
+    // [74] call chrout
     jsr chrout
     jmp __b66
     // main::@66
@@ -10037,7 +10037,7 @@ main: {
     // [75] chrout::petscii = $50 -- vbuz1=vbuc1 
     lda #$50
     sta.z chrout.petscii
-    // [76] call chrout -- call_phi_near 
+    // [76] call chrout
     jsr chrout
     jmp __b67
     // main::@67
@@ -10045,7 +10045,7 @@ main: {
     // [77] chrout::petscii = $54 -- vbuz1=vbuc1 
     lda #$54
     sta.z chrout.petscii
-    // [78] call chrout -- call_phi_near 
+    // [78] call chrout
     jsr chrout
     jmp __b68
     // main::@68
@@ -10053,7 +10053,7 @@ main: {
     // [79] chrout::petscii = $53 -- vbuz1=vbuc1 
     lda #$53
     sta.z chrout.petscii
-    // [80] call chrout -- call_phi_near 
+    // [80] call chrout
     jsr chrout
     jmp __b69
     // main::@69
@@ -10061,7 +10061,7 @@ main: {
     // [81] chrout::petscii = $3a -- vbuz1=vbuc1 
     lda #$3a
     sta.z chrout.petscii
-    // [82] call chrout -- call_phi_near 
+    // [82] call chrout
     jsr chrout
     jmp __b70
     // main::@70
@@ -10091,7 +10091,7 @@ main: {
   // Write 'TM:9', yellow
     // [351] phi from main::@19 to write_score [phi:main::@19->write_score]
   write_score_from___b19:
-    // [351] phi score#13 = 0 [phi:main::@19->write_score#0] -- call_phi_near 
+    // [351] phi score#13 = 0 [phi:main::@19->write_score#0] -- vwuz1=vbuc1 
     lda #<0
     sta.z score
     lda #>0
@@ -10103,7 +10103,7 @@ main: {
     // [88] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [89] call chrout -- call_phi_near 
+    // [89] call chrout
     // Write Score (yellow)
     jsr chrout
     jmp __b76
@@ -10112,7 +10112,7 @@ main: {
     // [90] chrout::petscii = green -- vbuz1=vbuc1 
     lda #green
     sta.z chrout.petscii
-    // [91] call chrout -- call_phi_near 
+    // [91] call chrout
     jsr chrout
     jmp __b77
     // main::@77
@@ -10165,7 +10165,7 @@ main: {
     // [96] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [97] call chrout -- call_phi_near 
+    // [97] call chrout
     jsr chrout
     jmp __b79
     // main::@79
@@ -10173,7 +10173,7 @@ main: {
     // [98] chrout::petscii = green -- vbuz1=vbuc1 
     lda #green
     sta.z chrout.petscii
-    // [99] call chrout -- call_phi_near 
+    // [99] call chrout
     jsr chrout
     jmp __b80
     // main::@80
@@ -10181,7 +10181,7 @@ main: {
     // [100] chrout::petscii = reverse_on -- vbuz1=vbuc1 
     lda #reverse_on
     sta.z chrout.petscii
-    // [101] call chrout -- call_phi_near 
+    // [101] call chrout
     jsr chrout
     jmp __b81
     // main::@81
@@ -10203,7 +10203,7 @@ main: {
     // [104] chrout::petscii = $31 -- vbuz1=vbuc1 
     lda #$31
     sta.z chrout.petscii
-    // [105] call chrout -- call_phi_near 
+    // [105] call chrout
     jsr chrout
     jmp __b82
     // main::@82
@@ -10211,7 +10211,7 @@ main: {
     // [106] chrout::petscii = $30 -- vbuz1=vbuc1 
     lda #$30
     sta.z chrout.petscii
-    // [107] call chrout -- call_phi_near 
+    // [107] call chrout
     jsr chrout
     // [108] phi from main::@103 main::@104 main::@105 main::@106 main::@23 main::@82 main::@84 to main::@24 [phi:main::@103/main::@104/main::@105/main::@106/main::@23/main::@82/main::@84->main::@24]
   __b24_from___b103:
@@ -10231,7 +10231,7 @@ main: {
     // [345] phi random::n#4 = $ff [phi:main::@24->random#0] -- vbuz1=vbuc1 
     lda #$ff
     sta.z random.n
-    // [345] phi random::k#4 = 0 [phi:main::@24->random#1] -- call_phi_near 
+    // [345] phi random::k#4 = 0 [phi:main::@24->random#1] -- vbuz1=vbuc1 
     lda #0
     sta.z random.k
     jsr random
@@ -10249,7 +10249,7 @@ main: {
     // [345] phi random::n#4 = $ff [phi:main::@83->random#0] -- vbuz1=vbuc1 
     lda #$ff
     sta.z random.n
-    // [345] phi random::k#4 = 0 [phi:main::@83->random#1] -- call_phi_near 
+    // [345] phi random::k#4 = 0 [phi:main::@83->random#1] -- vbuz1=vbuc1 
     lda #0
     sta.z random.k
     jsr random
@@ -10342,7 +10342,7 @@ main: {
     jmp __b25
     // main::@25
   __b25:
-    // [123] call chrono_restart -- call_phi_near 
+    // [123] call chrono_restart
     jsr chrono_restart
     // [124] phi from main::@25 to main::@26 [phi:main::@25->main::@26]
   __b26_from___b25:
@@ -10386,7 +10386,7 @@ main: {
     // [128] call write_score
     // [351] phi from main::@28 to write_score [phi:main::@28->write_score]
   write_score_from___b28:
-    // [351] phi score#13 = score#4 [phi:main::@28->write_score#0] -- call_phi_near 
+    // [351] phi score#13 = score#4 [phi:main::@28->write_score#0] -- register_copy 
     jsr write_score
     jmp __b86
     // main::@86
@@ -10398,7 +10398,7 @@ main: {
     // [381] phi from main::@86 to wait [phi:main::@86->wait]
   wait_from___b86:
     // [381] phi z#53 = z#100 [phi:main::@86->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = $14 [phi:main::@86->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = $14 [phi:main::@86->wait#1] -- vbuz1=vbuc1 
     lda #$14
     sta.z wait.n
     jsr wait
@@ -10487,7 +10487,7 @@ main: {
   // 10 ducks
     // [321] phi from main::@44 to clear_screen [phi:main::@44->clear_screen]
   clear_screen_from___b44:
-    // [321] phi clear_screen::n#5 = 4 [phi:main::@44->clear_screen#0] -- call_phi_near 
+    // [321] phi clear_screen::n#5 = 4 [phi:main::@44->clear_screen#0] -- vbuz1=vbuc1 
     lda #4
     sta.z clear_screen.n
     jsr clear_screen
@@ -10500,7 +10500,7 @@ main: {
     // [147] chrout::petscii = lower -- vbuz1=vbuc1 
     lda #lower
     sta.z chrout.petscii
-    // [148] call chrout -- call_phi_near 
+    // [148] call chrout
     jsr chrout
     // [149] phi from main::@91 to main::@92 [phi:main::@91->main::@92]
   __b92_from___b91:
@@ -10511,7 +10511,7 @@ main: {
   // Return to text mode, lowcase
     // [334] phi from main::@92 to textcolor [phi:main::@92->textcolor]
   textcolor_from___b92:
-    // [334] phi textcolor::color#7 = 7 [phi:main::@92->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 7 [phi:main::@92->textcolor#0] -- vbuz1=vbuc1 
     lda #7
     sta.z textcolor.color
     jsr textcolor
@@ -10523,7 +10523,7 @@ main: {
     // [152] call cputs
     // [337] phi from main::@93 to cputs [phi:main::@93->cputs]
   cputs_from___b93:
-    // [337] phi cputs::s#11 = game_over [phi:main::@93->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = game_over [phi:main::@93->cputs#0] -- pbuz1=pbuc1 
     lda #<game_over
     sta.z cputs.s
     lda #>game_over
@@ -10538,7 +10538,7 @@ main: {
   // Yellow
     // [334] phi from main::@94 to textcolor [phi:main::@94->textcolor]
   textcolor_from___b94:
-    // [334] phi textcolor::color#7 = 2 [phi:main::@94->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 2 [phi:main::@94->textcolor#0] -- vbuz1=vbuc1 
     lda #2
     sta.z textcolor.color
     jsr textcolor
@@ -10550,7 +10550,7 @@ main: {
     // [156] call cputs
     // [337] phi from main::@95 to cputs [phi:main::@95->cputs]
   cputs_from___b95:
-    // [337] phi cputs::s#11 = your_score [phi:main::@95->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = your_score [phi:main::@95->cputs#0] -- pbuz1=pbuc1 
     lda #<your_score
     sta.z cputs.s
     lda #>your_score
@@ -10564,7 +10564,7 @@ main: {
     // [158] call cputs
     // [337] phi from main::@96 to cputs [phi:main::@96->cputs]
   cputs_from___b96:
-    // [337] phi cputs::s#11 = buffer [phi:main::@96->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = buffer [phi:main::@96->cputs#0] -- pbuz1=pbuc1 
     lda #<buffer
     sta.z cputs.s
     lda #>buffer
@@ -10579,7 +10579,7 @@ main: {
   // Red
     // [334] phi from main::@97 to textcolor [phi:main::@97->textcolor]
   textcolor_from___b97:
-    // [334] phi textcolor::color#7 = 3 [phi:main::@97->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 3 [phi:main::@97->textcolor#0] -- vbuz1=vbuc1 
     lda #3
     sta.z textcolor.color
     jsr textcolor
@@ -10591,7 +10591,7 @@ main: {
     // [162] call cputs
     // [337] phi from main::@98 to cputs [phi:main::@98->cputs]
   cputs_from___b98:
-    // [337] phi cputs::s#11 = high_score [phi:main::@98->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = high_score [phi:main::@98->cputs#0] -- pbuz1=pbuc1 
     lda #<high_score
     sta.z cputs.s
     lda #>high_score
@@ -10632,7 +10632,7 @@ main: {
     // [167] call utoa
     // [390] phi from main::@46 to utoa [phi:main::@46->utoa]
   utoa_from___b46:
-    // [390] phi utoa::value#10 = utoa::value#2 [phi:main::@46->utoa#0] -- call_phi_near 
+    // [390] phi utoa::value#10 = utoa::value#2 [phi:main::@46->utoa#0] -- register_copy 
     jsr utoa
     // [168] phi from main::@46 to main::@100 [phi:main::@46->main::@100]
   __b100_from___b46:
@@ -10642,7 +10642,7 @@ main: {
     // [169] call cputs
     // [337] phi from main::@100 to cputs [phi:main::@100->cputs]
   cputs_from___b100:
-    // [337] phi cputs::s#11 = buffer [phi:main::@100->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = buffer [phi:main::@100->cputs#0] -- pbuz1=pbuc1 
     lda #<buffer
     sta.z cputs.s
     lda #>buffer
@@ -10657,7 +10657,7 @@ main: {
   // Cyan
     // [334] phi from main::@101 to textcolor [phi:main::@101->textcolor]
   textcolor_from___b101:
-    // [334] phi textcolor::color#7 = 1 [phi:main::@101->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 1 [phi:main::@101->textcolor#0] -- vbuz1=vbuc1 
     lda #1
     sta.z textcolor.color
     jsr textcolor
@@ -10669,7 +10669,7 @@ main: {
     // [173] call cputs
     // [337] phi from main::@102 to cputs [phi:main::@102->cputs]
   cputs_from___b102:
-    // [337] phi cputs::s#11 = play_again [phi:main::@102->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = play_again [phi:main::@102->cputs#0] -- pbuz1=pbuc1 
     lda #<play_again
     sta.z cputs.s
     lda #>play_again
@@ -10730,7 +10730,7 @@ main: {
     jmp __b27
     // main::@27
   __b27:
-    // [182] call read_chrono -- call_phi_near 
+    // [182] call read_chrono
     jsr read_chrono
     jmp __b85
     // main::@85
@@ -10906,7 +10906,7 @@ main: {
     // [381] phi from main::@42 to wait [phi:main::@42->wait]
   wait_from___b42:
     // [381] phi z#53 = z#100 [phi:main::@42->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = $a [phi:main::@42->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = $a [phi:main::@42->wait#1] -- vbuz1=vbuc1 
     lda #$a
     sta.z wait.n
     jsr wait
@@ -11085,7 +11085,7 @@ main: {
     // [381] phi from main::@36 to wait [phi:main::@36->wait]
   wait_from___b36:
     // [381] phi z#53 = z#48 [phi:main::@36->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = 5 [phi:main::@36->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = 5 [phi:main::@36->wait#1] -- vbuz1=vbuc1 
     lda #5
     sta.z wait.n
     jsr wait
@@ -11184,7 +11184,7 @@ main: {
     // [381] phi from main::@89 to wait [phi:main::@89->wait]
   wait_from___b89:
     // [381] phi z#53 = z#25 [phi:main::@89->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = 5 [phi:main::@89->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = 5 [phi:main::@89->wait#1] -- vbuz1=vbuc1 
     lda #5
     sta.z wait.n
     jsr wait
@@ -11307,7 +11307,7 @@ main: {
     // [269] call write_score
     // [351] phi from main::@34 to write_score [phi:main::@34->write_score]
   write_score_from___b34:
-    // [351] phi score#13 = score#6 [phi:main::@34->write_score#0] -- call_phi_near 
+    // [351] phi score#13 = score#6 [phi:main::@34->write_score#0] -- register_copy 
     jsr write_score
     // [270] phi from main::@34 to main::@88 [phi:main::@34->main::@88]
   __b88_from___b34:
@@ -11318,7 +11318,7 @@ main: {
     // [381] phi from main::@88 to wait [phi:main::@88->wait]
   wait_from___b88:
     // [381] phi z#53 = z#100 [phi:main::@88->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = $a [phi:main::@88->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = $a [phi:main::@88->wait#1] -- vbuz1=vbuc1 
     lda #$a
     sta.z wait.n
     jsr wait
@@ -11340,7 +11340,7 @@ main: {
     // [273] chrout::petscii = main::$57 -- vbuz1=vwuz2 
     lda.z main__57
     sta.z chrout.petscii
-    // [274] call chrout -- call_phi_near 
+    // [274] call chrout
     jsr chrout
     jmp __b24_from___b23
     // main::@21
@@ -11349,7 +11349,7 @@ main: {
     ldy.z j_2
     lda ducknumber,y
     sta.z chrout.petscii
-    // [276] call chrout -- call_phi_near 
+    // [276] call chrout
     jsr chrout
     jmp __b78
     // main::@78
@@ -11366,7 +11366,7 @@ main: {
     ldy.z j_1
     lda chrono,y
     sta.z chrout.petscii
-    // [279] call chrout -- call_phi_near 
+    // [279] call chrout
     jsr chrout
     jmp __b74
     // main::@74
@@ -11395,7 +11395,7 @@ main: {
     // [283] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [284] call chrout -- call_phi_near 
+    // [284] call chrout
     jsr chrout
     jmp __b73
     // main::@73
@@ -11431,7 +11431,7 @@ main: {
     // [288] chrout::petscii = right -- vbuz1=vbuc1 
     lda #right
     sta.z chrout.petscii
-    // [289] call chrout -- call_phi_near 
+    // [289] call chrout
     jsr chrout
     jmp __b72
     // main::@72
@@ -11447,7 +11447,7 @@ main: {
     // [291] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [292] call chrout -- call_phi_near 
+    // [292] call chrout
     jsr chrout
     // [293] phi from main::@7 to main::@9 [phi:main::@7->main::@9]
   __b9_from___b7:
@@ -11467,7 +11467,7 @@ main: {
     // [295] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [296] call chrout -- call_phi_near 
+    // [296] call chrout
     jsr chrout
     jmp __b64
     // main::@64
@@ -11484,7 +11484,7 @@ main: {
     // [298] chrout::petscii = right -- vbuz1=vbuc1 
     lda #right
     sta.z chrout.petscii
-    // [299] call chrout -- call_phi_near 
+    // [299] call chrout
     jsr chrout
     jmp __b63
     // main::@63
@@ -11663,7 +11663,7 @@ clear_screen: {
   // From 0-->505 (506 bytes). ClearScreen with byte 'n' with color 'm'
     // [304] phi from clear_screen::@3 to gotoxy [phi:clear_screen::@3->gotoxy]
   gotoxy_from___b3:
-    // [304] phi gotoxy::y#4 = 0 [phi:clear_screen::@3->gotoxy#0] -- call_phi_near 
+    // [304] phi gotoxy::y#4 = 0 [phi:clear_screen::@3->gotoxy#0] -- vbuz1=vbuc1 
     lda #0
     sta.z gotoxy.y
     jsr gotoxy
@@ -11673,7 +11673,7 @@ clear_screen: {
     // [326] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [327] call chrout -- call_phi_near 
+    // [327] call chrout
     jsr chrout
     jmp __breturn
     // clear_screen::@return
@@ -11763,7 +11763,7 @@ cputs: {
     // cputs::@2
   __b2:
     // [343] cputc::c#0 = cputs::c#1
-    // [344] call cputc -- call_phi_near 
+    // [344] call cputc
     jsr cputc
     jmp __b1_from___b2
 }
@@ -11852,7 +11852,7 @@ write_score: {
   // (!!) Needed. Possibly a bug
     // [390] phi from write_score::@7 to utoa [phi:write_score::@7->utoa]
   utoa_from___b7:
-    // [390] phi utoa::value#10 = utoa::value#1 [phi:write_score::@7->utoa#0] -- call_phi_near 
+    // [390] phi utoa::value#10 = utoa::value#1 [phi:write_score::@7->utoa#0] -- register_copy 
     jsr utoa
     jmp __b11
     // write_score::@11
@@ -11901,7 +11901,7 @@ write_score: {
     // [366] chrout::petscii = yellow -- vbuz1=vbuc1 
     lda #yellow
     sta.z chrout.petscii
-    // [367] call chrout -- call_phi_near 
+    // [367] call chrout
     jsr chrout
     jmp __b12
     // write_score::@12
@@ -11909,7 +11909,7 @@ write_score: {
     // [368] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [369] call chrout -- call_phi_near 
+    // [369] call chrout
     jsr chrout
     jmp __b13
     // write_score::@13
@@ -11938,7 +11938,7 @@ write_score: {
     ldy.z m
     lda points,y
     sta.z chrout.petscii
-    // [375] call chrout -- call_phi_near 
+    // [375] call chrout
     jsr chrout
     jmp __b14
     // write_score::@14
@@ -12140,7 +12140,7 @@ utoa: {
     // [405] utoa_append::value#0 = utoa::value#3
     // [406] utoa_append::sub#0 = utoa::digit_value#0
     // [407] call utoa_append
-    // [432] phi from utoa::@5 to utoa_append [phi:utoa::@5->utoa_append] -- call_phi_near 
+    // [432] phi from utoa::@5 to utoa_append [phi:utoa::@5->utoa_append]
   utoa_append_from___b5:
     jsr utoa_append
     // [408] utoa_append::return#0 = utoa_append::value#2
@@ -12183,7 +12183,7 @@ read_chrono: {
     bcc !+
     inc.z div16u8u.dividend+1
   !:
-    // [414] call div16u8u -- call_phi_near 
+    // [414] call div16u8u
     jsr div16u8u
     // [415] div16u8u::return#2 = div16u8u::return#0 -- vwuz1=vwuz2 
     lda.z div16u8u.return
@@ -12258,7 +12258,7 @@ cputc: {
     jmp __b3
     // cputc::@3
   __b3:
-    // [428] call cputln -- call_phi_near 
+    // [428] call cputln
     jsr cputln
     jmp __breturn
     // cputc::@return
@@ -12270,7 +12270,7 @@ cputc: {
     jmp __b1
     // cputc::@1
   __b1:
-    // [431] call cputln -- call_phi_near 
+    // [431] call cputln
     jsr cputln
     jmp __breturn
 }
@@ -12357,7 +12357,7 @@ div16u8u: {
     // [456] phi from div16u8u to divr8u [phi:div16u8u->divr8u]
   divr8u_from_div16u8u:
     // [456] phi divr8u::dividend#5 = divr8u::dividend#1 [phi:div16u8u->divr8u#0] -- register_copy 
-    // [456] phi divr8u::rem#10 = 0 [phi:div16u8u->divr8u#1] -- call_phi_near 
+    // [456] phi divr8u::rem#10 = 0 [phi:div16u8u->divr8u#1] -- vbuz1=vbuc1 
     lda #0
     sta.z divr8u.rem
     jsr divr8u
@@ -12376,7 +12376,7 @@ div16u8u: {
     // [456] phi from div16u8u::@1 to divr8u [phi:div16u8u::@1->divr8u]
   divr8u_from___b1:
     // [456] phi divr8u::dividend#5 = divr8u::dividend#2 [phi:div16u8u::@1->divr8u#0] -- register_copy 
-    // [456] phi divr8u::rem#10 = divr8u::rem#4 [phi:div16u8u::@1->divr8u#1] -- call_phi_near 
+    // [456] phi divr8u::rem#10 = divr8u::rem#4 [phi:div16u8u::@1->divr8u#1] -- register_copy 
     jsr divr8u
     // [446] divr8u::return#3 = divr8u::return#0
     jmp __b2
@@ -12418,7 +12418,7 @@ cputln: {
     sta.z conio_cursor_x
     // [453] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
     inc.z conio_cursor_y
-    // [454] call cscroll -- call_phi_near 
+    // [454] call cscroll
     jsr cscroll
     jmp __breturn
     // cputln::@return
@@ -12539,7 +12539,7 @@ cscroll: {
     sta.z memcpy.destination
     lda #>DEFAULT_SCREEN
     sta.z memcpy.destination+1
-    // [485] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- call_phi_near 
+    // [485] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$28
     sta.z memcpy.source
     lda #>DEFAULT_SCREEN+$28
@@ -12558,7 +12558,7 @@ cscroll: {
     sta.z memcpy.destination
     lda #>COLORRAM
     sta.z memcpy.destination+1
-    // [485] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- call_phi_near 
+    // [485] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$28
     sta.z memcpy.source
     lda #>COLORRAM+$28
@@ -12575,7 +12575,7 @@ cscroll: {
     // [495] phi memset::c#4 = ' ' [phi:cscroll::@3->memset#0] -- vbuz1=vbuc1 
     lda #' '
     sta.z memset.c
-    // [495] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- call_phi_near 
+    // [495] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$19*$28-$28
     sta.z memset.str
     lda #>DEFAULT_SCREEN+$19*$28-$28
@@ -12591,7 +12591,7 @@ cscroll: {
     // [495] phi from cscroll::@4 to memset [phi:cscroll::@4->memset]
   memset_from___b4:
     // [495] phi memset::c#4 = memset::c#1 [phi:cscroll::@4->memset#0] -- register_copy 
-    // [495] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- call_phi_near 
+    // [495] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$19*$28-$28
     sta.z memset.str
     lda #>COLORRAM+$19*$28-$28
@@ -13933,11 +13933,11 @@ __start: {
     // [7] m = 0 -- vbuz1=vbuc1 
     sta.z m
     // #pragma constructor_for(conio_c64_init, cputc, clrscr, cscroll)
-    // [8] call conio_c64_init -- call_phi_near 
+    // [8] call conio_c64_init
     jsr conio_c64_init
     // [9] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
     // __start::@1
-    // [10] call main -- call_phi_near 
+    // [10] call main
     jsr main
     // __start::@return
     // [11] return 
@@ -13971,7 +13971,7 @@ conio_c64_init: {
     // [16] gotoxy::y#2 = conio_c64_init::line#2
     // [17] call gotoxy
     // [304] phi from conio_c64_init::@1 to gotoxy [phi:conio_c64_init::@1->gotoxy]
-    // [304] phi gotoxy::y#4 = gotoxy::y#2 [phi:conio_c64_init::@1->gotoxy#0] -- call_phi_near 
+    // [304] phi gotoxy::y#4 = gotoxy::y#2 [phi:conio_c64_init::@1->gotoxy#0] -- register_copy 
     jsr gotoxy
     // conio_c64_init::@return
     // }
@@ -14035,7 +14035,7 @@ main: {
     // [20] chrout::petscii = lock -- vbuz1=vbuc1 
     lda #lock
     sta.z chrout.petscii
-    // [21] call chrout -- call_phi_near 
+    // [21] call chrout
     // border and black paper
     jsr chrout
     // main::@50
@@ -14043,7 +14043,7 @@ main: {
     // [22] chrout::petscii = lower -- vbuz1=vbuc1 
     lda #lower
     sta.z chrout.petscii
-    // [23] call chrout -- call_phi_near 
+    // [23] call chrout
     //Lock UpperCase to Lowercase key
     jsr chrout
     // main::@51
@@ -14079,7 +14079,7 @@ main: {
     // clear_screen(32,0)
     // [27] call clear_screen
     // [321] phi from main::@3 to clear_screen [phi:main::@3->clear_screen]
-    // [321] phi clear_screen::n#5 = $20 [phi:main::@3->clear_screen#0] -- call_phi_near 
+    // [321] phi clear_screen::n#5 = $20 [phi:main::@3->clear_screen#0] -- vbuz1=vbuc1 
     lda #$20
     sta.z clear_screen.n
     jsr clear_screen
@@ -14089,7 +14089,7 @@ main: {
     // [29] call textcolor
   // Clear Screen with spaces & black ink
     // [334] phi from main::@52 to textcolor [phi:main::@52->textcolor]
-    // [334] phi textcolor::color#7 = 7 [phi:main::@52->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 7 [phi:main::@52->textcolor#0] -- vbuz1=vbuc1 
     lda #7
     sta.z textcolor.color
     jsr textcolor
@@ -14098,7 +14098,7 @@ main: {
     // cputs(intro)
     // [31] call cputs
     // [337] phi from main::@53 to cputs [phi:main::@53->cputs]
-    // [337] phi cputs::s#11 = intro [phi:main::@53->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = intro [phi:main::@53->cputs#0] -- pbuz1=pbuc1 
     lda #<intro
     sta.z cputs.s
     lda #>intro
@@ -14110,7 +14110,7 @@ main: {
     // [33] call textcolor
   // Yellow ink
     // [334] phi from main::@54 to textcolor [phi:main::@54->textcolor]
-    // [334] phi textcolor::color#7 = 1 [phi:main::@54->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 1 [phi:main::@54->textcolor#0] -- vbuz1=vbuc1 
     lda #1
     sta.z textcolor.color
     jsr textcolor
@@ -14119,7 +14119,7 @@ main: {
     // cputs(levels)
     // [35] call cputs
     // [337] phi from main::@55 to cputs [phi:main::@55->cputs]
-    // [337] phi cputs::s#11 = levels [phi:main::@55->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = levels [phi:main::@55->cputs#0] -- pbuz1=pbuc1 
     lda #<levels
     sta.z cputs.s
     lda #>levels
@@ -14131,7 +14131,7 @@ main: {
     // [37] call textcolor
   // White
     // [334] phi from main::@56 to textcolor [phi:main::@56->textcolor]
-    // [334] phi textcolor::color#7 = 2 [phi:main::@56->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 2 [phi:main::@56->textcolor#0] -- vbuz1=vbuc1 
     lda #2
     sta.z textcolor.color
     jsr textcolor
@@ -14140,7 +14140,7 @@ main: {
     // cputs(foot)
     // [39] call cputs
     // [337] phi from main::@57 to cputs [phi:main::@57->cputs]
-    // [337] phi cputs::s#11 = foot [phi:main::@57->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = foot [phi:main::@57->cputs#0] -- pbuz1=pbuc1 
     lda #<foot
     sta.z cputs.s
     lda #>foot
@@ -14167,7 +14167,7 @@ main: {
     // [44] call clear_screen
   // wait for 1-3-5-7-9 keys only
     // [321] phi from main::@5 to clear_screen [phi:main::@5->clear_screen]
-    // [321] phi clear_screen::n#5 = 4 [phi:main::@5->clear_screen#0] -- call_phi_near 
+    // [321] phi clear_screen::n#5 = 4 [phi:main::@5->clear_screen#0] -- vbuz1=vbuc1 
     lda #4
     sta.z clear_screen.n
     jsr clear_screen
@@ -14180,7 +14180,7 @@ main: {
     // [46] chrout::petscii = reverse_on -- vbuz1=vbuc1 
     lda #reverse_on
     sta.z chrout.petscii
-    // [47] call chrout -- call_phi_near 
+    // [47] call chrout
     // Graphic mode
     jsr chrout
     // main::@59
@@ -14188,14 +14188,14 @@ main: {
     // [48] chrout::petscii = red -- vbuz1=vbuc1 
     lda #red
     sta.z chrout.petscii
-    // [49] call chrout -- call_phi_near 
+    // [49] call chrout
     jsr chrout
     // main::@60
     // chrout(down)
     // [50] chrout::petscii = down -- vbuz1=vbuc1 
     lda #down
     sta.z chrout.petscii
-    // [51] call chrout -- call_phi_near 
+    // [51] call chrout
     jsr chrout
     // [52] phi from main::@60 to main::@6 [phi:main::@60->main::@6]
     // [52] phi n#89 = n#109 [phi:main::@60->main::@6#0] -- register_copy 
@@ -14219,7 +14219,7 @@ main: {
     // [54] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [55] call chrout -- call_phi_near 
+    // [55] call chrout
     // 23 rows * 22 columns (7680 to 8185). 506 positions.
     jsr chrout
     // main::@61
@@ -14234,7 +14234,7 @@ main: {
     // [58] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [59] call chrout -- call_phi_near 
+    // [59] call chrout
     //last brick from last line (#23) to avoid scrolling
     jsr chrout
     // main::@62
@@ -14279,7 +14279,7 @@ main: {
   // Write differential random bricks depending on 'l' level choosen
     // [345] phi from main::@13 to random [phi:main::@13->random]
     // [345] phi random::n#4 = random::n#0 [phi:main::@13->random#0] -- register_copy 
-    // [345] phi random::k#4 = random::k#0 [phi:main::@13->random#1] -- call_phi_near 
+    // [345] phi random::k#4 = random::k#0 [phi:main::@13->random#1] -- register_copy 
     jsr random
     // main::@71
     // z+m
@@ -14324,7 +14324,7 @@ main: {
     // [71] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [72] call chrout -- call_phi_near 
+    // [72] call chrout
     // Duck #1
     jsr chrout
     // main::@65
@@ -14332,35 +14332,35 @@ main: {
     // [73] chrout::petscii = yellow -- vbuz1=vbuc1 
     lda #yellow
     sta.z chrout.petscii
-    // [74] call chrout -- call_phi_near 
+    // [74] call chrout
     jsr chrout
     // main::@66
     // chrout(80)
     // [75] chrout::petscii = $50 -- vbuz1=vbuc1 
     lda #$50
     sta.z chrout.petscii
-    // [76] call chrout -- call_phi_near 
+    // [76] call chrout
     jsr chrout
     // main::@67
     // chrout(84)
     // [77] chrout::petscii = $54 -- vbuz1=vbuc1 
     lda #$54
     sta.z chrout.petscii
-    // [78] call chrout -- call_phi_near 
+    // [78] call chrout
     jsr chrout
     // main::@68
     // chrout(83)
     // [79] chrout::petscii = $53 -- vbuz1=vbuc1 
     lda #$53
     sta.z chrout.petscii
-    // [80] call chrout -- call_phi_near 
+    // [80] call chrout
     jsr chrout
     // main::@69
     // chrout(58)
     // [81] chrout::petscii = $3a -- vbuz1=vbuc1 
     lda #$3a
     sta.z chrout.petscii
-    // [82] call chrout -- call_phi_near 
+    // [82] call chrout
     jsr chrout
     // main::@70
     // POKE
@@ -14387,7 +14387,7 @@ main: {
     // [87] call write_score
   // Write 'TM:9', yellow
     // [351] phi from main::@19 to write_score [phi:main::@19->write_score]
-    // [351] phi score#13 = 0 [phi:main::@19->write_score#0] -- call_phi_near 
+    // [351] phi score#13 = 0 [phi:main::@19->write_score#0] -- vwuz1=vbuc1 
     lda #<0
     sta.z score
     sta.z score+1
@@ -14397,7 +14397,7 @@ main: {
     // [88] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [89] call chrout -- call_phi_near 
+    // [89] call chrout
     // Write Score (yellow)
     jsr chrout
     // main::@76
@@ -14405,7 +14405,7 @@ main: {
     // [90] chrout::petscii = green -- vbuz1=vbuc1 
     lda #green
     sta.z chrout.petscii
-    // [91] call chrout -- call_phi_near 
+    // [91] call chrout
     jsr chrout
     // main::@77
     // POKE
@@ -14455,21 +14455,21 @@ main: {
     // [96] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [97] call chrout -- call_phi_near 
+    // [97] call chrout
     jsr chrout
     // main::@79
     // chrout(green)
     // [98] chrout::petscii = green -- vbuz1=vbuc1 
     lda #green
     sta.z chrout.petscii
-    // [99] call chrout -- call_phi_near 
+    // [99] call chrout
     jsr chrout
     // main::@80
     // chrout(reverse_on)
     // [100] chrout::petscii = reverse_on -- vbuz1=vbuc1 
     lda #reverse_on
     sta.z chrout.petscii
-    // [101] call chrout -- call_phi_near 
+    // [101] call chrout
     jsr chrout
     // main::@81
     // POKE
@@ -14492,14 +14492,14 @@ main: {
     // [104] chrout::petscii = $31 -- vbuz1=vbuc1 
     lda #$31
     sta.z chrout.petscii
-    // [105] call chrout -- call_phi_near 
+    // [105] call chrout
     jsr chrout
     // main::@82
     // chrout(48)
     // [106] chrout::petscii = $30 -- vbuz1=vbuc1 
     lda #$30
     sta.z chrout.petscii
-    // [107] call chrout -- call_phi_near 
+    // [107] call chrout
     jsr chrout
     // [108] phi from main::@103 main::@104 main::@105 main::@106 main::@23 main::@82 main::@84 to main::@24 [phi:main::@103/main::@104/main::@105/main::@106/main::@23/main::@82/main::@84->main::@24]
   __b11:
@@ -14511,7 +14511,7 @@ main: {
     // [345] phi random::n#4 = $ff [phi:main::@24->random#0] -- vbuz1=vbuc1 
     lda #$ff
     sta.z random.n
-    // [345] phi random::k#4 = 0 [phi:main::@24->random#1] -- call_phi_near 
+    // [345] phi random::k#4 = 0 [phi:main::@24->random#1] -- vbuz1=vbuc1 
     lda #0
     sta.z random.k
     jsr random
@@ -14528,7 +14528,7 @@ main: {
     // [345] phi random::n#4 = $ff [phi:main::@83->random#0] -- vbuz1=vbuc1 
     lda #$ff
     sta.z random.n
-    // [345] phi random::k#4 = 0 [phi:main::@83->random#1] -- call_phi_near 
+    // [345] phi random::k#4 = 0 [phi:main::@83->random#1] -- vbuz1=vbuc1 
     lda #0
     sta.z random.k
     jsr random
@@ -14609,7 +14609,7 @@ main: {
     // [122] phi from main::@103 to main::@25 [phi:main::@103->main::@25]
     // main::@25
     // chrono_restart()
-    // [123] call chrono_restart -- call_phi_near 
+    // [123] call chrono_restart
     jsr chrono_restart
     // [124] phi from main::@25 to main::@26 [phi:main::@25->main::@26]
     // [124] phi n#20 = n#52 [phi:main::@25->main::@26#0] -- register_copy 
@@ -14653,7 +14653,7 @@ main: {
     // write_score()
     // [128] call write_score
     // [351] phi from main::@28 to write_score [phi:main::@28->write_score]
-    // [351] phi score#13 = score#4 [phi:main::@28->write_score#0] -- call_phi_near 
+    // [351] phi score#13 = score#4 [phi:main::@28->write_score#0] -- register_copy 
     jsr write_score
     // main::@86
     // POKE
@@ -14664,7 +14664,7 @@ main: {
     // [130] call wait
     // [381] phi from main::@86 to wait [phi:main::@86->wait]
     // [381] phi z#53 = z#100 [phi:main::@86->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = $14 [phi:main::@86->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = $14 [phi:main::@86->wait#1] -- vbuz1=vbuc1 
     lda #$14
     sta.z wait.n
     jsr wait
@@ -14749,7 +14749,7 @@ main: {
     // [145] call clear_screen
   // 10 ducks
     // [321] phi from main::@44 to clear_screen [phi:main::@44->clear_screen]
-    // [321] phi clear_screen::n#5 = 4 [phi:main::@44->clear_screen#0] -- call_phi_near 
+    // [321] phi clear_screen::n#5 = 4 [phi:main::@44->clear_screen#0] -- vbuz1=vbuc1 
     lda #4
     sta.z clear_screen.n
     jsr clear_screen
@@ -14762,7 +14762,7 @@ main: {
     // [147] chrout::petscii = lower -- vbuz1=vbuc1 
     lda #lower
     sta.z chrout.petscii
-    // [148] call chrout -- call_phi_near 
+    // [148] call chrout
     jsr chrout
     // [149] phi from main::@91 to main::@92 [phi:main::@91->main::@92]
     // main::@92
@@ -14770,7 +14770,7 @@ main: {
     // [150] call textcolor
   // Return to text mode, lowcase
     // [334] phi from main::@92 to textcolor [phi:main::@92->textcolor]
-    // [334] phi textcolor::color#7 = 7 [phi:main::@92->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 7 [phi:main::@92->textcolor#0] -- vbuz1=vbuc1 
     lda #7
     sta.z textcolor.color
     jsr textcolor
@@ -14779,7 +14779,7 @@ main: {
     // cputs(game_over)
     // [152] call cputs
     // [337] phi from main::@93 to cputs [phi:main::@93->cputs]
-    // [337] phi cputs::s#11 = game_over [phi:main::@93->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = game_over [phi:main::@93->cputs#0] -- pbuz1=pbuc1 
     lda #<game_over
     sta.z cputs.s
     lda #>game_over
@@ -14791,7 +14791,7 @@ main: {
     // [154] call textcolor
   // Yellow
     // [334] phi from main::@94 to textcolor [phi:main::@94->textcolor]
-    // [334] phi textcolor::color#7 = 2 [phi:main::@94->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 2 [phi:main::@94->textcolor#0] -- vbuz1=vbuc1 
     lda #2
     sta.z textcolor.color
     jsr textcolor
@@ -14800,7 +14800,7 @@ main: {
     // cputs(your_score)
     // [156] call cputs
     // [337] phi from main::@95 to cputs [phi:main::@95->cputs]
-    // [337] phi cputs::s#11 = your_score [phi:main::@95->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = your_score [phi:main::@95->cputs#0] -- pbuz1=pbuc1 
     lda #<your_score
     sta.z cputs.s
     lda #>your_score
@@ -14811,7 +14811,7 @@ main: {
     // cputs(buffer)
     // [158] call cputs
     // [337] phi from main::@96 to cputs [phi:main::@96->cputs]
-    // [337] phi cputs::s#11 = buffer [phi:main::@96->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = buffer [phi:main::@96->cputs#0] -- pbuz1=pbuc1 
     lda #<buffer
     sta.z cputs.s
     lda #>buffer
@@ -14823,7 +14823,7 @@ main: {
     // [160] call textcolor
   // Red
     // [334] phi from main::@97 to textcolor [phi:main::@97->textcolor]
-    // [334] phi textcolor::color#7 = 3 [phi:main::@97->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 3 [phi:main::@97->textcolor#0] -- vbuz1=vbuc1 
     lda #3
     sta.z textcolor.color
     jsr textcolor
@@ -14832,7 +14832,7 @@ main: {
     // cputs(high_score)
     // [162] call cputs
     // [337] phi from main::@98 to cputs [phi:main::@98->cputs]
-    // [337] phi cputs::s#11 = high_score [phi:main::@98->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = high_score [phi:main::@98->cputs#0] -- pbuz1=pbuc1 
     lda #<high_score
     sta.z cputs.s
     lda #>high_score
@@ -14869,14 +14869,14 @@ main: {
     sta.z utoa.value+1
     // [167] call utoa
     // [390] phi from main::@46 to utoa [phi:main::@46->utoa]
-    // [390] phi utoa::value#10 = utoa::value#2 [phi:main::@46->utoa#0] -- call_phi_near 
+    // [390] phi utoa::value#10 = utoa::value#2 [phi:main::@46->utoa#0] -- register_copy 
     jsr utoa
     // [168] phi from main::@46 to main::@100 [phi:main::@46->main::@100]
     // main::@100
     // cputs(buffer)
     // [169] call cputs
     // [337] phi from main::@100 to cputs [phi:main::@100->cputs]
-    // [337] phi cputs::s#11 = buffer [phi:main::@100->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = buffer [phi:main::@100->cputs#0] -- pbuz1=pbuc1 
     lda #<buffer
     sta.z cputs.s
     lda #>buffer
@@ -14888,7 +14888,7 @@ main: {
     // [171] call textcolor
   // Cyan
     // [334] phi from main::@101 to textcolor [phi:main::@101->textcolor]
-    // [334] phi textcolor::color#7 = 1 [phi:main::@101->textcolor#0] -- call_phi_near 
+    // [334] phi textcolor::color#7 = 1 [phi:main::@101->textcolor#0] -- vbuz1=vbuc1 
     lda #1
     sta.z textcolor.color
     jsr textcolor
@@ -14897,7 +14897,7 @@ main: {
     // cputs(play_again)
     // [173] call cputs
     // [337] phi from main::@102 to cputs [phi:main::@102->cputs]
-    // [337] phi cputs::s#11 = play_again [phi:main::@102->cputs#0] -- call_phi_near 
+    // [337] phi cputs::s#11 = play_again [phi:main::@102->cputs#0] -- pbuz1=pbuc1 
     lda #<play_again
     sta.z cputs.s
     lda #>play_again
@@ -14953,7 +14953,7 @@ main: {
     // main::@27
   __b27:
     // read_chrono()
-    // [182] call read_chrono -- call_phi_near 
+    // [182] call read_chrono
     jsr read_chrono
     // main::@85
     // m=PEEK
@@ -15125,7 +15125,7 @@ main: {
     // [212] call wait
     // [381] phi from main::@42 to wait [phi:main::@42->wait]
     // [381] phi z#53 = z#100 [phi:main::@42->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = $a [phi:main::@42->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = $a [phi:main::@42->wait#1] -- vbuz1=vbuc1 
     lda #$a
     sta.z wait.n
     jsr wait
@@ -15282,7 +15282,7 @@ main: {
   // Clear peephole if there is not bricks contact
     // [381] phi from main::@36 to wait [phi:main::@36->wait]
     // [381] phi z#53 = z#48 [phi:main::@36->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = 5 [phi:main::@36->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = 5 [phi:main::@36->wait#1] -- vbuz1=vbuc1 
     lda #5
     sta.z wait.n
     jsr wait
@@ -15373,7 +15373,7 @@ main: {
     // [254] call wait
     // [381] phi from main::@89 to wait [phi:main::@89->wait]
     // [381] phi z#53 = z#25 [phi:main::@89->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = 5 [phi:main::@89->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = 5 [phi:main::@89->wait#1] -- vbuz1=vbuc1 
     lda #5
     sta.z wait.n
     jsr wait
@@ -15496,7 +15496,7 @@ main: {
     // write_score()
     // [269] call write_score
     // [351] phi from main::@34 to write_score [phi:main::@34->write_score]
-    // [351] phi score#13 = score#6 [phi:main::@34->write_score#0] -- call_phi_near 
+    // [351] phi score#13 = score#6 [phi:main::@34->write_score#0] -- register_copy 
     jsr write_score
     // [270] phi from main::@34 to main::@88 [phi:main::@34->main::@88]
     // main::@88
@@ -15504,7 +15504,7 @@ main: {
     // [271] call wait
     // [381] phi from main::@88 to wait [phi:main::@88->wait]
     // [381] phi z#53 = z#100 [phi:main::@88->wait#0] -- register_copy 
-    // [381] phi wait::n#6 = $a [phi:main::@88->wait#1] -- call_phi_near 
+    // [381] phi wait::n#6 = $a [phi:main::@88->wait#1] -- vbuz1=vbuc1 
     lda #$a
     sta.z wait.n
     jsr wait
@@ -15527,7 +15527,7 @@ main: {
     // [273] chrout::petscii = main::$57 -- vbuz1=vwuz2 
     lda.z main__57
     sta.z chrout.petscii
-    // [274] call chrout -- call_phi_near 
+    // [274] call chrout
     jsr chrout
     jmp __b11
     // main::@21
@@ -15537,7 +15537,7 @@ main: {
     ldy.z j_2
     lda ducknumber,y
     sta.z chrout.petscii
-    // [276] call chrout -- call_phi_near 
+    // [276] call chrout
     jsr chrout
     // main::@78
     // for (j=0; j<5; j++)
@@ -15553,7 +15553,7 @@ main: {
     ldy.z j_1
     lda chrono,y
     sta.z chrout.petscii
-    // [279] call chrout -- call_phi_near 
+    // [279] call chrout
     jsr chrout
     // main::@74
     // for (j=0; j<4; ++j)
@@ -15579,7 +15579,7 @@ main: {
     // [283] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [284] call chrout -- call_phi_near 
+    // [284] call chrout
     jsr chrout
     // main::@73
     // z+m
@@ -15620,7 +15620,7 @@ main: {
     // [288] chrout::petscii = right -- vbuz1=vbuc1 
     lda #right
     sta.z chrout.petscii
-    // [289] call chrout -- call_phi_near 
+    // [289] call chrout
     jsr chrout
     // main::@72
     // for (j=1; j<=m; ++j)
@@ -15635,7 +15635,7 @@ main: {
     // [291] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [292] call chrout -- call_phi_near 
+    // [292] call chrout
     jsr chrout
     // [293] phi from main::@7 to main::@9 [phi:main::@7->main::@9]
     // [293] phi n#101 = 2 [phi:main::@7->main::@9#0] -- vbuz1=vbuc1 
@@ -15653,7 +15653,7 @@ main: {
     // [295] chrout::petscii = brick -- vbuz1=vbuc1 
     lda #brick
     sta.z chrout.petscii
-    // [296] call chrout -- call_phi_near 
+    // [296] call chrout
     jsr chrout
     // main::@64
     // for (k=1;k<22;k++)
@@ -15669,7 +15669,7 @@ main: {
     // [298] chrout::petscii = right -- vbuz1=vbuc1 
     lda #right
     sta.z chrout.petscii
-    // [299] call chrout -- call_phi_near 
+    // [299] call chrout
     jsr chrout
     // main::@63
     // for(n=2;n<22;++n)
@@ -15841,7 +15841,7 @@ clear_screen: {
     // [325] call gotoxy
   // From 0-->505 (506 bytes). ClearScreen with byte 'n' with color 'm'
     // [304] phi from clear_screen::@3 to gotoxy [phi:clear_screen::@3->gotoxy]
-    // [304] phi gotoxy::y#4 = 0 [phi:clear_screen::@3->gotoxy#0] -- call_phi_near 
+    // [304] phi gotoxy::y#4 = 0 [phi:clear_screen::@3->gotoxy#0] -- vbuz1=vbuc1 
     lda #0
     sta.z gotoxy.y
     jsr gotoxy
@@ -15850,7 +15850,7 @@ clear_screen: {
     // [326] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [327] call chrout -- call_phi_near 
+    // [327] call chrout
     jsr chrout
     // clear_screen::@return
     // }
@@ -15937,7 +15937,7 @@ cputs: {
   __b2:
     // cputc(c)
     // [343] cputc::c#0 = cputs::c#1
-    // [344] call cputc -- call_phi_near 
+    // [344] call cputc
     jsr cputc
     jmp __b1
 }
@@ -16016,7 +16016,7 @@ write_score: {
     // [358] call utoa
   // (!!) Needed. Possibly a bug
     // [390] phi from write_score::@7 to utoa [phi:write_score::@7->utoa]
-    // [390] phi utoa::value#10 = utoa::value#1 [phi:write_score::@7->utoa#0] -- call_phi_near 
+    // [390] phi utoa::value#10 = utoa::value#1 [phi:write_score::@7->utoa#0] -- register_copy 
     jsr utoa
     // write_score::@11
     // if (score>9)
@@ -16065,14 +16065,14 @@ write_score: {
     // [366] chrout::petscii = yellow -- vbuz1=vbuc1 
     lda #yellow
     sta.z chrout.petscii
-    // [367] call chrout -- call_phi_near 
+    // [367] call chrout
     jsr chrout
     // write_score::@12
     // chrout(home)
     // [368] chrout::petscii = home -- vbuz1=vbuc1 
     lda #home
     sta.z chrout.petscii
-    // [369] call chrout -- call_phi_near 
+    // [369] call chrout
     jsr chrout
     // write_score::@13
     // POKE
@@ -16101,7 +16101,7 @@ write_score: {
     ldy.z m
     lda points,y
     sta.z chrout.petscii
-    // [375] call chrout -- call_phi_near 
+    // [375] call chrout
     jsr chrout
     // write_score::@14
     // for (m=0;m<4;m++)
@@ -16297,7 +16297,7 @@ utoa: {
     // [405] utoa_append::value#0 = utoa::value#3
     // [406] utoa_append::sub#0 = utoa::digit_value#0
     // [407] call utoa_append
-    // [432] phi from utoa::@5 to utoa_append [phi:utoa::@5->utoa_append] -- call_phi_near 
+    // [432] phi from utoa::@5 to utoa_append [phi:utoa::@5->utoa_append]
     jsr utoa_append
     // utoa_append(buffer++, value, digit_value)
     // [408] utoa_append::return#0 = utoa_append::value#2
@@ -16342,7 +16342,7 @@ read_chrono: {
     bcc !+
     inc.z div16u8u.dividend+1
   !:
-    // [414] call div16u8u -- call_phi_near 
+    // [414] call div16u8u
     jsr div16u8u
     // [415] div16u8u::return#2 = div16u8u::return#0 -- vwuz1=vwuz2 
     lda.z div16u8u.return
@@ -16415,7 +16415,7 @@ cputc: {
     // [427] phi from cputc::@2 to cputc::@3 [phi:cputc::@2->cputc::@3]
     // cputc::@3
     // cputln()
-    // [428] call cputln -- call_phi_near 
+    // [428] call cputln
     jsr cputln
     // cputc::@return
   __breturn:
@@ -16426,7 +16426,7 @@ cputc: {
     // cputc::@1
   __b1:
     // cputln()
-    // [431] call cputln -- call_phi_near 
+    // [431] call cputln
     jsr cputln
     rts
 }
@@ -16511,7 +16511,7 @@ div16u8u: {
     // [440] call divr8u
     // [456] phi from div16u8u to divr8u [phi:div16u8u->divr8u]
     // [456] phi divr8u::dividend#5 = divr8u::dividend#1 [phi:div16u8u->divr8u#0] -- register_copy 
-    // [456] phi divr8u::rem#10 = 0 [phi:div16u8u->divr8u#1] -- call_phi_near 
+    // [456] phi divr8u::rem#10 = 0 [phi:div16u8u->divr8u#1] -- vbuz1=vbuc1 
     lda #0
     sta.z divr8u.rem
     jsr divr8u
@@ -16529,7 +16529,7 @@ div16u8u: {
     // [445] call divr8u
     // [456] phi from div16u8u::@1 to divr8u [phi:div16u8u::@1->divr8u]
     // [456] phi divr8u::dividend#5 = divr8u::dividend#2 [phi:div16u8u::@1->divr8u#0] -- register_copy 
-    // [456] phi divr8u::rem#10 = divr8u::rem#4 [phi:div16u8u::@1->divr8u#1] -- call_phi_near 
+    // [456] phi divr8u::rem#10 = divr8u::rem#4 [phi:div16u8u::@1->divr8u#1] -- register_copy 
     jsr divr8u
     // unsigned char quotient_lo = divr8u(BYTE0(dividend), divisor, rem8u)
     // [446] divr8u::return#3 = divr8u::return#0
@@ -16575,7 +16575,7 @@ cputln: {
     // [453] conio_cursor_y = ++ conio_cursor_y -- vbuz1=_inc_vbuz1 
     inc.z conio_cursor_y
     // cscroll()
-    // [454] call cscroll -- call_phi_near 
+    // [454] call cscroll
     jsr cscroll
     // cputln::@return
     // }
@@ -16686,7 +16686,7 @@ cscroll: {
     sta.z memcpy.destination
     lda #>DEFAULT_SCREEN
     sta.z memcpy.destination+1
-    // [485] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- call_phi_near 
+    // [485] phi memcpy::source#2 = (void *)DEFAULT_SCREEN+$28 [phi:cscroll::@1->memcpy#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$28
     sta.z memcpy.source
     lda #>DEFAULT_SCREEN+$28
@@ -16702,7 +16702,7 @@ cscroll: {
     sta.z memcpy.destination
     lda #>COLORRAM
     sta.z memcpy.destination+1
-    // [485] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- call_phi_near 
+    // [485] phi memcpy::source#2 = (void *)COLORRAM+$28 [phi:cscroll::@2->memcpy#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$28
     sta.z memcpy.source
     lda #>COLORRAM+$28
@@ -16716,7 +16716,7 @@ cscroll: {
     // [495] phi memset::c#4 = ' ' [phi:cscroll::@3->memset#0] -- vbuz1=vbuc1 
     lda #' '
     sta.z memset.c
-    // [495] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- call_phi_near 
+    // [495] phi memset::str#3 = (void *)DEFAULT_SCREEN+(unsigned int)$19*$28-$28 [phi:cscroll::@3->memset#1] -- pvoz1=pvoc1 
     lda #<DEFAULT_SCREEN+$19*$28-$28
     sta.z memset.str
     lda #>DEFAULT_SCREEN+$19*$28-$28
@@ -16730,7 +16730,7 @@ cscroll: {
     // [480] call memset
     // [495] phi from cscroll::@4 to memset [phi:cscroll::@4->memset]
     // [495] phi memset::c#4 = memset::c#1 [phi:cscroll::@4->memset#0] -- register_copy 
-    // [495] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- call_phi_near 
+    // [495] phi memset::str#3 = (void *)COLORRAM+(unsigned int)$19*$28-$28 [phi:cscroll::@4->memset#1] -- pvoz1=pvoc1 
     lda #<COLORRAM+$19*$28-$28
     sta.z memset.str
     lda #>COLORRAM+$19*$28-$28

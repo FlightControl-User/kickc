@@ -114,14 +114,14 @@ main: {
     jmp __b1
 }
 makechar: {
-    .label makechar__3 = 8
-    .label makechar__4 = $a
-    .label makechar__7 = $11
-    .label makechar__8 = $11
+    .label __3 = 8
+    .label __4 = $a
+    .label __7 = $11
+    .label __8 = $11
     .label s = $14
     .label c = $b
     .label i = $d
-    .label makechar__10 = $11
+    .label __10 = $11
     lda #<0
     sta.z c
     sta.z c+1
@@ -165,33 +165,33 @@ makechar: {
     // c<<3
     lda.z c
     asl
-    sta.z makechar__7
+    sta.z __7
     lda.z c+1
     rol
-    sta.z makechar__7+1
-    asl.z makechar__7
-    rol.z makechar__7+1
-    asl.z makechar__7
-    rol.z makechar__7+1
+    sta.z __7+1
+    asl.z __7
+    rol.z __7+1
+    asl.z __7
+    rol.z __7+1
     // (c<<3) + i
     lda.z i
     clc
-    adc.z makechar__8
-    sta.z makechar__8
+    adc.z __8
+    sta.z __8
     bcc !+
-    inc.z makechar__8+1
+    inc.z __8+1
   !:
     // ((char*)CHARSET) [(c<<3) + i] = b
-    lda.z makechar__10
+    lda.z __10
     clc
     adc #<CHARSET
-    sta.z makechar__10
-    lda.z makechar__10+1
+    sta.z __10
+    lda.z __10+1
     adc #>CHARSET
-    sta.z makechar__10+1
+    sta.z __10+1
     tya
     ldy #0
-    sta (makechar__10),y
+    sta (__10),y
     // for (i = 0; i < 8; ++i)
     inc.z i
     jmp __b3
@@ -200,11 +200,11 @@ makechar: {
     jsr rand
     // rand() & 0xFF
     lda #$ff
-    and.z makechar__3
-    sta.z makechar__4
+    and.z __3
+    sta.z __4
     // if ((rand() & 0xFF) > s)
     lda.z s
-    cmp.z makechar__4
+    cmp.z __4
     bcs __b8
     // b |= bittab[ii]
     tya
@@ -365,49 +365,49 @@ doplasma: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label rand__0 = 2
-    .label rand__1 = 4
-    .label rand__2 = 6
+    .label __0 = 2
+    .label __1 = 4
+    .label __2 = 6
     .label return = 8
     // rand_state << 7
     lda.z rand_state+1
     lsr
     lda.z rand_state
     ror
-    sta.z rand__0+1
+    sta.z __0+1
     lda #0
     ror
-    sta.z rand__0
+    sta.z __0
     // rand_state ^= rand_state << 7
     lda.z rand_state
-    eor.z rand__0
+    eor.z __0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z rand__0+1
+    eor.z __0+1
     sta.z rand_state+1
     // rand_state >> 9
     lsr
-    sta.z rand__1
+    sta.z __1
     lda #0
-    sta.z rand__1+1
+    sta.z __1+1
     // rand_state ^= rand_state >> 9
     lda.z rand_state
-    eor.z rand__1
+    eor.z __1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z rand__1+1
+    eor.z __1+1
     sta.z rand_state+1
     // rand_state << 8
     lda.z rand_state
-    sta.z rand__2+1
+    sta.z __2+1
     lda #0
-    sta.z rand__2
+    sta.z __2
     // rand_state ^= rand_state << 8
     lda.z rand_state
-    eor.z rand__2
+    eor.z __2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z rand__2+1
+    eor.z __2+1
     sta.z rand_state+1
     // return rand_state;
     lda.z rand_state

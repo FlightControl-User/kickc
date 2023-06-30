@@ -1,16 +1,16 @@
 /**
  * @file cx16-kernal.c
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
- * @brief 
+ * @brief
  * Please refer to http://sta.c64.org/cbm64krnfunc.html for the list of standard CBM C64 kernal functions.
  * Please refer to https://github.com/commanderx16/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md for the detailed list
  * of APIs backward compatible with the C64.
 
  * @version 0.1
  * @date 2022-01-29
- * 
+ *
  * @copyright Copyright (c) 2022
- * 
+ *
  */
 
 #include <cx16.h>
@@ -49,7 +49,7 @@ unsigned int cx16_k_macptr(unsigned char bytes, void* buffer)
 
 /**
  * @brief Gets the screen mode.
- * 
+ *
  * @return cx16_k_screen_mode_t A structure containing the mode, x and y results.
  */
 cx16_k_screen_mode_t cx16_k_screen_get_mode() {
@@ -76,7 +76,7 @@ cx16_k_screen_mode_t cx16_k_screen_get_mode() {
 
 /**
  * @brief Sets the screen mode.
- * 
+ *
  * @return cx16_k_screen_mode_error_t Contains 1 if there is an error.
  */
 cx16_k_screen_mode_error_t cx16_k_screen_set_mode(unsigned char mode, unsigned char x, unsigned char y) {
@@ -100,7 +100,7 @@ cx16_k_screen_mode_error_t cx16_k_screen_set_mode(unsigned char mode, unsigned c
 
 /**
  * @brief Sets the [character set](https://github.com/commanderx16/x16-docs/blob/master/X16%20Reference%20-%2004%20-%20KERNAL.md#function-name-screen_set_charset).
- * 
+ *
  * @param charset The code of the charset to copy.
  * @param offset The offset of the character set in ram.
  */

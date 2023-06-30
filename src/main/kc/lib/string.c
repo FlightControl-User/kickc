@@ -10,7 +10,7 @@
  * which allows 256 bytes to be copied using one single byte counter!
  * Depending on the optimization of the compiler, this implementation can
  * result in very fast code, but it should be inlined!
- * 
+ *
  * @param destination The memory address as the destination.
  * @param source The memory address as the source.
  * @param num The amount of bytes to be copied. A value of 0 will copy 256 bytes!!!
@@ -66,7 +66,7 @@ void *memset(void *str, char register c, size_t num) {
  * which allows 256 bytes to be copied using one single byte counter!
  * Depending on the optimization of the compiler, this implementation can
  * result in very fast code, but it should be inlined!
- * 
+ *
  * @param destination The destination memory address as the start of the memory area.
  * @param c The byte value initializing the memory area..
  * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
@@ -202,16 +202,16 @@ int strncmp(const char *str1, const char *str2, size_t n) {
 }
 
 /**
- * @brief The string-error function, strerror, 
- * is a C/C++ function which translates an error code, 
- * usually stored in the global variable errno, 
+ * @brief The string-error function, strerror,
+ * is a C/C++ function which translates an error code,
+ * usually stored in the global variable errno,
  * to a human-readable error message.
- * 
+ *
  * However, the POSIX standard is not followed in kickc. strerror accepts the errno parameter, but it is not used.
  * Instead strerror returns the last known error.
  * This is done for performance reasons and pragmatism, not to make error handling too memory intensive.
- * 
- * 
+ *
+ *
  * @param errnum This variable is not used in the function, but kept for POSIX compatibility.
  * @return char* the pointer to __errno_error, declared in errno.h (POSIX standard).
  */
