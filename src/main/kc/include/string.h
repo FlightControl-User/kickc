@@ -44,6 +44,12 @@ char *strncpy(char *dst, const char *src, size_t n);
 /// Computes the length of the string str up to but not including the terminating null character.
 size_t strlen(char *str);
 
+/// Searches for the first occurrence of the character c (an unsigned char) in the string pointed to, by the argument str.
+/// @param str The memory to search
+/// @param c A character to search for
+/// @return A pointer to the matching byte or NULL if the character does not occur in the given memory area.
+void *strchr(const void *str, char c);
+
 /// Searches for the first occurrence of the character c (an unsigned char) in the first n bytes of the string pointed to, by the argument str.
 /// @param str The memory to search
 /// @param c A character to search for

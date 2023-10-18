@@ -42,8 +42,10 @@ typedef struct {
     unsigned char bordercolor;          ///< color of the border
     /// Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
     /// If disabled the cursor just moves back to (0,0) instead
+#ifndef __CONIO_NOSCROLL
     unsigned char scroll[2];
     unsigned char hscroll[2];
+#endif
     unsigned int offset;                ///< The current offset
     unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
 } cx16_conio_t;
@@ -68,8 +70,10 @@ void conio_x16_init() {
     __conio.cursor_y = BYTE0(cbm_k_plot_get());
     gotoxy(__conio.cursor_x, __conio.cursor_y);
 
+#ifndef __CONIO_NOSCROLL
     __conio.scroll[0] = 1;
     __conio.scroll[1] = 1;
+#endif
 }
 
 // Returns a value if a key is pressed.
@@ -114,8 +118,10 @@ void clrscr(void)
 void gotoxy(unsigned char x, unsigned char y) 
 {
 #ifndef __CONIO_BSOUT
+#ifndef __CONIO_NOSCROLL
     __conio.cursor_x = (x>=__conio.width)?__conio.width:x;
     __conio.cursor_y = (y>=__conio.height)?__conio.height:y;
+#endif
     __conio.offset = __conio.offsets[y] + __conio.cursor_x << 1;
 #endif
 }
@@ -175,6 +181,7 @@ void cputc(char c) {
         *VERA_DATA0 = c;
         *VERA_DATA0 = __conio.color;
 #endif
+#ifndef __CONIO_NOSCROLL
         if(!__conio.hscroll[__conio.layer]) {
             if(__conio.cursor_x >= __conio.width)
                 cputln();
@@ -186,12 +193,37 @@ void cputc(char c) {
         } else {
             if(__conio.cursor_x >= __conio.mapwidth)
                 cputln();
-            else
+            else {
                 __conio.cursor_x++;
                 __conio.offset++;
                 __conio.offset++;
+            }
         }
+#else
+        if(__conio.cursor_x >= __conio.mapwidth)
+            cputln();
+        else {
+            __conio.cursor_x++;
+            __conio.offset++;
+            __conio.offset++;
+        }
+#endif
     }
+}
+
+inline unsigned char cpeekc() {
+#ifndef __CONIO_BSOUT
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(__conio.offset);
+    *VERA_ADDRX_M = BYTE1(__conio.offset);
+    *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_0;
+    return *VERA_DATA0;
+#endif
+}
+
+inline unsigned char cpeekcxy(unsigned char x, unsigned char y) {
+    gotoxy(x,y);
+    return cpeekc();
 }
 
 // Print a newline
@@ -199,7 +231,9 @@ void cputln() {
     __conio.cursor_x = 0;
     __conio.cursor_y++;
     __conio.offset = __conio.offsets[__conio.cursor_y];
+#ifndef __CONIO_NOSCROLL
     cscroll();
+#endif
 #ifdef __CONIO_BSOUT
     cbm_k_plot_set(0,0);
     cbm_k_chrout(13);
@@ -251,6 +285,7 @@ void insertup(unsigned char rows) {
 // Scroll the entire screen if the cursor is beyond the last line
 void cscroll() {
 #ifndef __CONIO_BSOUT
+#ifndef __CONIO_NOSCROLL
     if(__conio.cursor_y>__conio.height) {
         if(__conio.scroll[__conio.layer]) {
             insertup(1);
@@ -262,6 +297,7 @@ void cscroll() {
             }
         }
     }
+#endif
 #endif
 }
 
@@ -307,18 +343,26 @@ unsigned char cursor(unsigned char onoff) {
 // If onoff is 0, scrolling is disabled and the cursor instead moves to (0,0)
 // The function returns the old scroll setting.
 unsigned char scroll(unsigned char onoff) {
+#ifndef __CONIO_NOSCROLL
     char old = __conio.scroll[__conio.layer];
     __conio.scroll[__conio.layer] = onoff;
     return old;
+#else
+    return 0;
+#endif
 }
 
 // If onoff is 1, scrolling is enabled when outputting past the end of the screen
 // If onoff is 0, scrolling is disabled and the cursor instead moves to (0,0)
 // The function returns the old scroll setting.
 unsigned char hscroll(unsigned char onoff) {
+#ifndef __CONIO_NOSCROLL
     char old = __conio.hscroll[__conio.layer];
     __conio.hscroll[__conio.layer] = onoff;
     return old;
+#else
+    return 0;
+#endif
 }
 
 // --- Defined in cx16.c and cx16-vera.h ---

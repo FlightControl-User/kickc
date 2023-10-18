@@ -138,6 +138,21 @@ size_t strlen(char *str) {
     return len;
 }
 
+// Searches for the first occurrence of the character c (an unsigned char) in the string pointed to, by the argument str.
+// - str: The memory to search
+// - c: A character to search for
+// Return: A pointer to the matching byte or NULL if the character does not occur in the given memory area.
+void *strchr(const void *str, char c) {
+    char * ptr = str;
+    while(*ptr) {
+        if(*ptr==c)
+            return ptr;
+        ptr++;
+    }
+    return (void*)0;
+}
+
+
 // Searches for the first occurrence of the character c (an unsigned char) in the first n bytes of the string pointed to, by the argument str.
 // - str: The memory to search
 // - c: A character to search for
