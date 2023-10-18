@@ -8,10 +8,7 @@ import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.values.*;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Compiler Pass finding and consolidating identical constant strings
@@ -66,6 +63,7 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
       boolean isCommonScope = true;
       ScopeRef commonScope = null;
       String segmentData = null;
+      Map<String, List<Variable>> segmentDataMap = new LinkedHashMap<>();
       for(Variable constantVar : constantVars) {
          ScopeRef constScope = constantVar.getScope().getRef();
          segmentData = constantVar.getDataSegment();
@@ -83,26 +81,29 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
          }
       }
 
-      if(rootConstant == null) {
-         if(isCommonScope) {
-            // If all constants are in the same scope pick the first one as root
-            rootConstant = constantVars.get(0);
-         } else {
-            // Create a new root - and roll around again
-            ProgramScope rootScope = getProgramScope();
-            String localName = getRootName(constantVars);
-            final long stringLength = constString.getStringLength();
-            final ConstantInteger arraySize = new ConstantInteger(stringLength, stringLength<256?SymbolType.BYTE : SymbolType.WORD);
-            Variable newRootConstant = Variable.createConstant(localName, new SymbolTypePointer(SymbolType.BYTE, new ArraySpec(arraySize), false, false), rootScope, constString, segmentData);
-            rootScope.add(newRootConstant);
-            rootConstant = newRootConstant;
+      for(String keySegmentData : segmentDataMap.keySet()) {
+         List<Variable> constantVarsSegmentData = segmentDataMap.get(keySegmentData);
+         if (rootConstant == null) {
+            if (isCommonScope) {
+               // If all constants are in the same scope pick the first one as root
+               rootConstant =  constantVarsSegmentData.get(0);
+            } else {
+               // Create a new root - and roll around again
+               ProgramScope rootScope = getProgramScope();
+               String localName = keySegmentData + getRootName(constantVars);
+               final long stringLength = constString.getStringLength();
+               final ConstantInteger arraySize = new ConstantInteger(stringLength, stringLength < 256 ? SymbolType.BYTE : SymbolType.WORD);
+               Variable newRootConstant = Variable.createConstant(localName, new SymbolTypePointer(SymbolType.BYTE, new ArraySpec(arraySize), false, false), rootScope, constString, segmentData);
+               rootScope.add(newRootConstant);
+               rootConstant = newRootConstant;
+            }
          }
-      }
-      // Modify all other constants to be references to the root constant
-      for(Variable constantVar : constantVars) {
-         if(!constantVar.equals(rootConstant)) {
-            constantVar.setInitValue(new ConstantRef(rootConstant));
-            modified = true;
+         // Modify all other constants to be references to the root constant
+         for (Variable constantVar : constantVars) {
+            if (!constantVar.equals(rootConstant)) {
+               constantVar.setInitValue(new ConstantRef(rootConstant));
+               modified = true;
+            }
          }
       }
       if(modified) {
