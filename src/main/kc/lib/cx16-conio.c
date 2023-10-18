@@ -16,9 +16,6 @@
  * 
  */
 
-// TODO: this shcould be removed eventually, when libraries are finished.
-#ifndef __conio_lib__
-
 #include <cx16.h>
 #include <conio.h>
 #include <cx16-conio.h>
@@ -77,7 +74,7 @@ void conio_x16_init() {
 }
 
 // Returns a value if a key is pressed.
-unsigned char kbhit(void) 
+unsigned char kbhit()
 {
     cbm_k_clrchn();
     return cbm_k_getin();
@@ -196,6 +193,21 @@ void cputc(char c) {
                 __conio.offset++;
         }
     }
+}
+
+unsigned char cpeekc() {
+#ifndef __CONIO_BSOUT
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(__conio.offset);
+    *VERA_ADDRX_M = BYTE1(__conio.offset);
+    *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_0;
+    return *VERA_DATA0;
+#endif
+}
+
+unsigned char cpeekcxy(unsigned char x, unsigned char y) {
+    gotoxy(x,y);
+    return cpeekc();
 }
 
 // Print a newline
@@ -392,4 +404,3 @@ char bordercolor(unsigned char color) {
     return __conio.bordercolor = *VERA_DC_BORDER;
 }
 
-#endif
