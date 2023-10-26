@@ -4029,6 +4029,12 @@ public class TestProgramsFast extends TestPrograms {
       compileAndCompare("uninitialized.c");
    }
 
+
+   @Test
+   public void testStringConstConsolidationRootSegments() throws IOException {
+      compileAndCompare("string-const-consolidation-root-segments.c");
+   }
+
    @Test
    public void testStringConstConsolidationNoRoot() throws IOException {
       compileAndCompare("string-const-consolidation-noroot.c");
