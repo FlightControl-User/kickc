@@ -320,17 +320,14 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             program.addReservedZps(reservedZps);
          }
          case CParser.PRAGMA_CONSTRUCTOR_FOR -> {
-             this.pragmaConstructorFors.add(ctx);
-             return null;
+            this.pragmaConstructorFors.add(ctx);
+            return null;
          }
-          // Defines that the result is an asm routine or capability library instead of a program.
-         case CParser.PRAGMA_LIBRARY -> {
-             this.asmLibrary = pragmaParamName(pragmaParamSingle(ctx));
-             program.setAsmLibrary(this.asmLibrary);
+         case CParser.PRAGMA_LIBRARY -> { // Defines that the result is an asm routine or capability library instead of a program.
+            this.asmLibrary = pragmaParamName(pragmaParamSingle(ctx));
+            program.setAsmLibrary(this.asmLibrary);
          }
-         default -> {
-             program.getLog().append("Warning! Unknown #pragma " + pragmaName);
-         }
+         default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
       return null;
    }
@@ -473,6 +470,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       // enter the procedure
       scopeStack.push(procedure);
 
+      /** Copied to solve Issue #820 - the preparation of the return block */
       Variable returnVar = procedure.getLocalVar("return");
 
       // Add the body
@@ -537,7 +535,97 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          program.createProcedureCompilation(procedure.getRef());
       }
 
-      if(defineProcedure) {
+      if(procedure.isDeclaredExtern() && !defineProcedure) {
+
+         /** This is an almost exact copy of a procedure definition.
+          * When a procedure is defined external, the required control blocks are to be allocated
+          * for the procedure parameters and return value for the sequent steps in the compiler to work.
+          * However, during assembler generation, an externally defined procedure is completely ignored from being generated.
+          * In this way, without too much impact on the compiler design, external functions could be implemented.
+          *
+          * The code is copied and reworked from (Search for #820):
+          *   - Issue #820 TAG A - the preparation of the parameters and the entry block.
+          *   - Issue #820 TAG B - the preparation of the return block.
+          *
+          */
+
+         // Make sure comments, directives and source are from the definition
+         addDirectives(procedure, varDecl.getDeclDirectives());
+         procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
+         procedure.setDefinitionSource(statementSource);
+         // enter the procedure
+         scopeStack.push(procedure);
+         // Add parameter variables...
+         boolean variableLengthParameterList = false;
+         List<Variable> parameterList = new ArrayList<>();
+         for (ParameterDecl parameter : varDecl.parameters) {
+            // Handle variable length parameter lists
+            if (SymbolType.PARAM_LIST.equals(parameter.type)) {
+               procedure.setVariableLengthParameterList(true);
+               variableLengthParameterList = true;
+               continue;
+            } else if (variableLengthParameterList)
+               throw new CompileError("Variable length parameter list is only legal as the last parameter.", statementSource);
+
+            // Handle stray void parameters (Any single void parameter was removed by the type parser)
+            if (SymbolType.VOID.equals(parameter.type))
+               throw new CompileError("Illegal void parameter.", statementSource);
+
+            // Handle parameters without a name in the declaration
+            if (parameter.name == null)
+               throw new CompileError("Illegal unnamed parameter.", statementSource);
+
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            final Variable paramVar = varBuilder.build();
+            parameterList.add(paramVar);
+         }
+         procedure.setParameters(parameterList);
+         procedure.setSegmentData(currentSegmentData); // When a procedure is defined, the currentDataSegment is to be set.
+         procedure.setSegmentCode(currentSegmentCode); // When a procedure is defined, the currentSegmentCode is to be set.
+         if(procedure.getBank() == null && currentBank != null) {
+            procedure.setBank(currentBank); // When a procedure is defined, the currentBank is to be set, or far calls won't work.
+         }
+         // Add return variable
+         if(!SymbolType.VOID.equals(procedure.getReturnType())) {
+            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            builder.build();
+         }
+
+         Variable returnVar = procedure.getLocalVar("return");
+
+         // Add the body
+         addStatement(new StatementProcedureBegin(procedure.getRef(), statementSource, Comment.NO_COMMENTS));
+
+         Label procExit = procedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
+
+//         Variable tmpVar = addIntermediateVar();
+//         RValue rValue =  tmpVar.getRef();
+//         returnVar = procedure.getLocalVariable("return");
+//
+//         addStatement(new StatementAssignment((LValue) returnVar.getRef(), rValue, false, statementSource, null));
+//         Label returnLabel = procedure.getLocalLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
+//         addStatement(new StatementJump(returnLabel.getRef(), new StatementSource(ctx), ensureUnusedComments(getCommentsSymbol(ctx))));
+
+         addStatement(new StatementLabel(procExit.getRef(), statementSource, Comment.NO_COMMENTS));
+         if(Procedure.CallingConvention.PHI_CALL.equals(procedure.getCallingConvention()) && returnVar != null && returnVar.isKindPhiMaster()) {
+            addStatement(new StatementAssignment(returnVar.getVariableRef(), returnVar.getRef(), false, statementSource, Comment.NO_COMMENTS));
+         }
+         SymbolVariableRef returnVarRef = null;
+         if(returnVar != null) {
+            returnVarRef = returnVar.getRef();
+            returnVar.setDeclarationOnly(false); // The procedure is defined as extern and this property is interited by the variable.
+
+//            program.getScope().add(tmpVar);
+            //tmpVar.setDeclarationOnly(false); // Same for the temporary return value.
+         }
+         addStatement(new StatementReturn(returnVarRef, statementSource, Comment.NO_COMMENTS));
+         addStatement(new StatementProcedureEnd(procedure.getRef(), statementSource, Comment.NO_COMMENTS));
+
+         scopeStack.pop();
+      }
+
+      /** Copied to solve Issue #820 TAG A */
+      if(defineProcedure && !procedure.isDeclaredExtern()) {
          // Make sure comments, directives and source are from the definition
          addDirectives(procedure, varDecl.getDeclDirectives());
          procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
@@ -1198,6 +1286,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          } else if(directive instanceof Directive.Bank directiveBank) {
             Bank bank = new Bank(directiveBank.getBankArea(), directiveBank.getBankNumber());
             procedure.setBank(bank);
+         } else if(directive instanceof Directive.Library) {
+            procedure.setLibrary(((Directive.Library) directive).getLibrary());
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1206,6 +1296,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             procedure.setReservedZps(((Directive.ReserveZp) directive).reservedZp);
          } else if(directive instanceof Directive.Intrinsic) {
             procedure.setDeclaredIntrinsic(true);
+         } else if(directive instanceof Directive.Extern) {
+            procedure.setDeclaredExtern(true);
             //} else {
             //   throw new CompileError("Unsupported function directive " + directive.getName(), source);
          }
@@ -1262,6 +1354,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          interruptType = currentInterruptType;
       }
       return new Directive.Interrupt(interruptType);
+   }
+
+   public Object visitDirectiveLibrary(KickCParser.DirectiveLibraryContext ctx) {
+      String library = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
+      return new Directive.Library(library);
    }
 
    @Override

@@ -292,7 +292,7 @@ public class AsmFormat {
       if(!symbolScopeRef.equals(codeScopeRef)) {
          if(symbolScopeRef.getFullName().length() > 0)
             // Reference to symbol in another scope
-            return asmFix(symbolScopeRef.getFullName() + "." + asmName);
+            return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
          else {
             // Check if the local code scope has a symbol with the same name
             final Scope codeScope = program.getScope().getScope(codeScopeRef);
@@ -305,7 +305,7 @@ public class AsmFormat {
          }
       } else {
          // Reference to local symbol
-         return asmFix(asmName);
+         return asmFix2(asmName, codeScopeRef.getLocalName());
       }
    }
 
@@ -337,5 +337,32 @@ public class AsmFormat {
       return result.toString();
    }
 
+   /**
+    * Fix characters in an ASM parameter/label name. Handles '@:$#'
+    *
+    * @param source The source string
+    * @return The fixed string
+    */
+   public static String asmFix2(String source, String prefix) {
+      StringBuilder result = new StringBuilder();
+      char[] sourceChars = source.toCharArray();
+      for(char sourceChar : sourceChars) {
+         switch(sourceChar) {
+            case '@':
+               result.append("__b");
+               break;
+            case ':':
+            case '#':
+               result.append('_');
+               break;
+            case '$':
+               result.append( prefix + "__");
+               break;
+            default:
+               result.append(sourceChar);
+         }
+      }
+      return result.toString();
+   }
 
 }

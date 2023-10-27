@@ -3,6 +3,7 @@ package dk.camelot64.kickc.model.symbols;
 import dk.camelot64.kickc.model.LiveRangeEquivalenceClass;
 import dk.camelot64.kickc.model.LiveRangeEquivalenceClassSet;
 import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeProgram;
 import dk.camelot64.kickc.model.values.*;
@@ -112,16 +113,25 @@ public class ProgramScope extends Scope {
    }
 
    @Override
-   public String toStringVars(Program program, boolean onlyVars) {
+   public String toStringVars(Program program, boolean onlyVars, boolean onlyZP) {
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = program.getLiveRangeEquivalenceClassSet();
       StringBuilder out = new StringBuilder();
-      out.append(super.toStringVars(program, onlyVars));
+      out.append(super.toStringVars(program, onlyVars, onlyZP));
       if(liveRangeEquivalenceClassSet != null) {
          out.append("\n");
+         Integer maxZP = 0;
          for(LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
-            out.append(liveRangeEquivalenceClass.toString());
-            out.append("\n");
+            Registers.Register register = liveRangeEquivalenceClass.getRegister();
+            if(onlyZP && register != null && Registers.RegisterType.ZP_MEM == register.getType()) {
+               out.append(liveRangeEquivalenceClass.toString());
+               out.append("\n");
+               Integer ZP = ((Registers.RegisterZpMem) register).getZp();
+               if (ZP > maxZP && !program.getReservedZps().contains(ZP)) {
+                  maxZP = ZP;
+               }
+            }
          }
+         out.append("\nMaximum zeropage register consumed: " + maxZP + String.format(" (0x%x)", maxZP));
       }
       return out.toString();
    }

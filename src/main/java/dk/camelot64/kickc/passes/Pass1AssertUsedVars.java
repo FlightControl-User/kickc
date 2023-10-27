@@ -70,6 +70,8 @@ public class Pass1AssertUsedVars extends Pass1Base {
       for(Statement statement : block.getStatements()) {
          // PHI block has already been examined
          if(statement instanceof StatementPhiBlock) continue;
+         // External procedures have no defined variables, not even the return statement. The blocks are dummy blocks.
+         if(this.getProgram().getProcedure(block).isDeclaredExtern()) continue;
          Collection<VariableRef> used = referenceInfos.getUsedVars(statement);
          for(VariableRef usedRef : used) {
             if(!defined.contains(usedRef)) {

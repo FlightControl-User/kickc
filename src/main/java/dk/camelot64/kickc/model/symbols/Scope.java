@@ -356,7 +356,7 @@ public abstract class Scope implements Symbol {
       return (Scope) symbol;
    }
 
-   public String toStringVars(Program program, boolean onlyVars) {
+   public String toStringVars(Program program, boolean onlyVars, boolean onlyZP) {
       VariableRegisterWeights registerWeights = program.getOrNullVariableRegisterWeights();
       StringBuilder res = new StringBuilder();
       Set<String> names = symbols.keySet();
@@ -369,10 +369,11 @@ public abstract class Scope implements Symbol {
             if(symbol instanceof StructDefinition)
                continue;
             if(!onlyVars || symbol instanceof Procedure || symbol instanceof BlockScope || symbol instanceof ProgramScope)
-               res.append(((Scope) symbol).toStringVars(program, onlyVars));
+               res.append(((Scope) symbol).toStringVars(program, onlyVars, false));
          } else if(symbol instanceof Variable) {
             Variable symVar = (Variable) symbol;
             if(!onlyVars || symVar.isVariable()) {
+               if(!(onlyZP && symVar.getRegister() instanceof Registers.RegisterZpMem && symVar.getRegister().getType() == Registers.RegisterType.ZP_MEM)) continue; // Show only ZP vars
                // Output if not instructed to only output variables - or if it is a variable
                if(symVar.isKindLoadStore()) res.append("__loadstore ");
                if(symVar.isKindConstant()) res.append("__constant ");

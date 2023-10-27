@@ -123,67 +123,70 @@ public class Pass4CodeGeneration {
             /** Issue #820 - Reworked the code generation, avoiding code to be generated
              * for procedures which are external. These must be included through linkage.
              */
-            Procedure procedure = block.getProcedure(program);
+            Procedure procedure = program.getProcedure(block);
             if (!block.getScope().equals(currentScope)) {
-                // The current block is in a different scope. End the old scope.
-                if(oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
+
+                if (oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
                     // The current block is in a different scope. End the old scope.
                     generateScopeEnding(asm, currentScope);
                 }
                 currentScope = block.getScope();
                 oldProcedure = procedure;
                 if (program.isProcedureEntry(block)) {
-                    Procedure procedure = program.getProcedure(block);
                     currentCodeSegmentName = procedure.getSegmentCode();
                 }
-                setCurrentSegment(currentCodeSegmentName, asm);
-                asm.startChunk(currentScope, null, block.getLabel().getFullName());
+                if (!procedure.isDeclaredExtern()) {
+                    setCurrentSegment(currentCodeSegmentName, asm);
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
+                }
                 // Add any procedure comments
                 if (program.isProcedureEntry(block)) {
-                    Procedure procedure = program.getProcedure(block);
                     generateComments(asm, procedure.getComments());
                     // Generate parameter information
                     generateSignatureComments(asm, procedure);
                 }
-                // Start the new scope
-                asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
-                // Add all ZP labels for the scope
-                addConstantsAndLabels(asm, currentScope);
-            }
-
-            generateComments(asm, block.getComments());
-            // Generate entry points (if needed)
-            genBlockEntryPoints(asm, block);
-
-            if (program.isProcedureEntry(block)) {
-                // Generate interrupt entry if needed
-                Procedure procedure = program.getProcedure(block);
-                if (procedure != null && procedure.getInterruptType() != null) {
-                    generateInterruptEntry(asm, procedure);
+                if (!procedure.isDeclaredExtern()) {
+                    // Start the new scope
+                    asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
+                    // Add all ZP labels for the scope
+                    addConstantsAndLabels(asm, currentScope);
                 }
-            } else {
-                // Generate label for block inside procedure
-                asm.startChunk(currentScope, null, block.getLabel().getFullName());
-                asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
             }
-            // Generate statements
-            genStatements(asm, block);
-            // Generate exit
-            Graph.Block defaultSuccessor = getGraph().getDefaultSuccessor(block);
-            if (defaultSuccessor != null) {
-                if (defaultSuccessor.hasPhiBlock()) {
-                    PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
-                    if (!transitionIsGenerated(transition)) {
-                        genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
-                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
-                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
-                    } else {
-                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName() + "_from_" + block.getLabel().getLocalName());
-                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+
+            if (!program.getProcedure(block).isDeclaredExtern()) {
+                generateComments(asm, block.getComments());
+                // Generate entry points (if needed)
+                genBlockEntryPoints(asm, block);
+
+                if (program.isProcedureEntry(block)) {
+                    // Generate interrupt entry if needed
+                    if (procedure != null && procedure.getInterruptType() != null) {
+                        generateInterruptEntry(asm, procedure);
                     }
                 } else {
-                    String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
-                    asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                    // Generate label for block inside procedure
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
+                    asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
+                }
+                // Generate statements
+                genStatements(asm, block);
+                // Generate exit
+                Graph.Block defaultSuccessor = getGraph().getDefaultSuccessor(block);
+                if (defaultSuccessor != null) {
+                    if (defaultSuccessor.hasPhiBlock()) {
+                        PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
+                        if (!transitionIsGenerated(transition)) {
+                            genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
+                            String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
+                            asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                        } else {
+                            String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName() + "_from_" + block.getLabel().getLocalName());
+                            asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                        }
+                    } else {
+                        String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
+                        asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
+                    }
                 }
             }
         }
@@ -200,11 +203,11 @@ public class Pass4CodeGeneration {
     }
 
     // Name of the current data segment
-    private String currentCodeSegmentName = Scope.SEGMENT_CODE_DEFAULT;
+    String currentCodeSegmentName = Scope.SEGMENT_CODE_DEFAULT;
     // Name of the current code segment
-    private final String currentDataSegmentName = Scope.SEGMENT_DATA_DEFAULT;
+    final String currentDataSegmentName = Scope.SEGMENT_DATA_DEFAULT;
     // Name of the current active segment
-    private String currentSegmentName = "";
+    String currentSegmentName = "";
 
     /**
      * Set the current ASM segment - if needed
@@ -498,7 +501,7 @@ public class Pass4CodeGeneration {
         // Ensure encoding is good
         AsmEncodingHelper.ensureEncoding(asm, variable.getInitValue());
         // Find the constant value calculation
-        asm.addLabelDecl(AsmFormat.asmFix(asmName), asmConstant);
+        asm.addLabelDecl(AsmFormat.asmFix2(asmName, variable.getScope().getLocalName()), asmConstant);
     }
 
     /**
@@ -583,7 +586,7 @@ public class Pass4CodeGeneration {
                 if (constantValue instanceof ConstantArray || constantValue instanceof ConstantString || constantValue instanceof ConstantStructValue) {
                     AsmDataChunk asmDataChunk = new AsmDataChunk();
                     addChunkData(asmDataChunk, constantValue, constantVar.getType(), constantVar.getArraySpec(), scopeRef);
-                    asmDataChunk.addToAsm(AsmFormat.asmFix(asmName), asm);
+                    asmDataChunk.addToAsm(AsmFormat.asmFix2(asmName, constantVar.getScope().getLocalName()), asm);
                 } else {
                     throw new InternalError("Constant Variable not handled " + constantVar.toString(program));
                 }
@@ -624,14 +627,15 @@ public class Pass4CodeGeneration {
                                 ConstantValue constantValue = variable.getInitValue();
                                 AsmDataChunk asmDataChunk = new AsmDataChunk();
                                 addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
                             } else {
                                 // Zero-fill variable
                                 AsmDataChunk asmDataChunk = new AsmDataChunk();
                                 ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
                                 addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix(variable.getAsmName()), asm);
+                                asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
                             }
+
                         }
                         added.add(variable.getAsmName());
                     }
@@ -907,7 +911,14 @@ public class Pass4CodeGeneration {
                 } else if (Procedure.CallingConvention.STACK_CALL.equals(toProcedure.getCallingConvention())) {
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        if(toProcedure.getLibrary() == null) {
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        } else {
+                            // Call the library routine and clobber all registers.
+                            // Possibly an option to be given that specific routines only clobber specific registers.
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
+                        }
                     } else {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     }
@@ -918,14 +929,26 @@ public class Pass4CodeGeneration {
                 if(procedureRef != null) {
                     ProgramScope scope = getScope();
                     Procedure toProcedure = scope.getProcedure(procedureRef);
-                    Procedure fromProcedure = program.getProcedure(block);
-                    final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
-                    if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
-                    } else {
-                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
-                    }
+                    Procedure fromProcedure = program.getProcedure(block); // We obtain from where the procedure is called, to validate the bank equality.
                     RValue procedureRVal = call.getProcedureRVal();
+                    // Same as PHI
+                    final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
+                    if (Bank.CallingDistance.FAR.equals(callingDistance)) {
+//                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
+                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
+                    } else {
+                        if (toProcedure.getLibrary() == null) {
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
+                        } else {
+                            AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
+
+                            // Call the library routine and clobber all registers.
+                            // Possibly an option to be given that specific routines only clobber specific registers.
+                            //asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
+                        }
+                    }
+//                    RValue procedureRVal = call.getProcedureRVal();
                     if (!(procedureRVal instanceof ProcedureRef)) {
                         asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                     }
@@ -969,11 +992,47 @@ public class Pass4CodeGeneration {
                         }
                     }
                 }
+                /* author: sven.van.de.velde@telenet.be - 2023-03-21
+                   The following logic ensures that inlined asm{} blocks placed in inline functions()
+                   are replacing the used C constants or variables with the inlined version
+                   of these C constants or variables.
+                   During pass1, in the functions inlineStatement() and execute() in the Pass1ProcedureInline.c,
+                   the asm fragment gets scanned for referenced constants or variables and the
+                   referenced constant names get updated with the modified inlined referenced constant names.
+                   These modified reference names are then used here in the asm generation, to scan the asm fragment,
+                   of which the source is the bare, parsed antlr source, and really directly in the cut/pasted source
+                   search for any constant or variable in operand1 and replace with the inlined reference
+                   constant or variable name using the Operand1 structure.
+                   This is the only pragmatic way I saw possible.
+                   However, this section gets called during coalescing many, many times and
+                   slows the compiler. However, such solution requires a complete redesign and cannot
+                   just be put in scope to add this fix. So I hope that this change is acceptable.
+                 */
+                for (AsmLine asmLine : currentChunk.getLines()) {
+                    if (asmLine instanceof AsmInstruction) {
+                        AsmInstruction asmInstruction = (AsmInstruction) asmLine;
+                        Map<String, SymbolRef> referenced = statementAsm.getReferenced();
+                        for(String reference : referenced.keySet()) {
+                            String operand = asmInstruction.getOperand1();
+                            if(operand != null) {
+                                String replace = referenced.get(reference).getLocalName();
+                                if(operand.startsWith(replace)) {
+                                } else {
+                                    if(operand.contains(reference)) {
+                                        operand = operand.replaceAll(reference, replace);
+                                        asmInstruction.setOperand1(operand);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             } else if (statement instanceof StatementKickAsm) {
                 StatementKickAsm statementKasm = (StatementKickAsm) statement;
                 addKickAsm(asm, statementKasm);
+                AsmChunk currentChunk = asm.getCurrentChunk();
                 if (statementKasm.getDeclaredClobber() != null) {
-                    asm.getCurrentChunk().setClobberOverwrite(statementKasm.getDeclaredClobber());
+                    currentChunk.setClobberOverwrite(statementKasm.getDeclaredClobber());
                 }
             } else if (statement instanceof StatementCallPointer) {
                 throw new InternalError("Statement not supported " + statement);

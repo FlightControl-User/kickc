@@ -122,10 +122,13 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       for(VariableRef varRef : equivalenceClass.getVariables()) {
          Variable variable = program.getScope().getVariable(varRef);
          ScopeRef scopeRef = variable.getScope().getRef();
-         if(scopeRef.equals(ScopeRef.ROOT)) {
-            ProcedureRef mainThreadHead = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME).getRef();
-            if(!threads.contains(mainThreadHead)) {
-               threads.add(mainThreadHead);
+         if(scopeRef.equals(ScopeRef.ROOT) ) {
+            Procedure localProcedure = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
+            if(localProcedure != null && program.getAsmLibrary() != "") {
+               ProcedureRef mainThreadHead = localProcedure.getRef();
+               if(!threads.contains(mainThreadHead)) {
+                  threads.add(mainThreadHead);
+               }
             }
          } else {
             Collection<ScopeRef> recursiveCallers = callGraph.getRecursiveCallerProcs(scopeRef);

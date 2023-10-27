@@ -242,7 +242,7 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("SYMBOLS");
-         getLog().append(program.getScope().toStringVars(program, false));
+         getLog().append(program.getScope().toStringVars(program, false, false));
       }
 
       new Pass1FixLValuesLoHi(program).execute();
@@ -337,7 +337,7 @@ public class Compiler {
       getLog().append(program.prettyControlFlowGraph());
 
       getLog().append("SYMBOL TABLE SSA");
-      getLog().append(program.getScope().toStringVars(program, false));
+      getLog().append(program.getScope().toStringVars(program, false, false));
 
       program.endPass1();
 
@@ -673,7 +673,7 @@ public class Compiler {
 
       getLog().append("\nVARIABLE REGISTER WEIGHTS");
       program.getVariableRegisterWeights();
-      getLog().append(program.getScope().toStringVars(program, true));
+      getLog().append(program.getScope().toStringVars(program, true, false));
 
       new Pass4LiveRangeEquivalenceClassesFinalize(program).allocate();
       new Pass4RegistersFinalize(program).allocate(true, false);
@@ -784,11 +784,14 @@ public class Compiler {
       }
 
       getLog().append("\nFINAL SYMBOL TABLE");
-      getLog().append(program.getScope().toStringVars(program, false));
+      getLog().append(program.getScope().toStringVars(program, false, false));
 
       getLog().append("\nFINAL ASSEMBLER");
       getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
       getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+
+      getLog().append("\nZERO PAGE TABLE");
+      getLog().append(program.getScope().toStringVars(program, true, true));
 
    }
 

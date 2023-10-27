@@ -176,5 +176,23 @@ public class Directive {
       }
    }
 
+   /** Indicates the location is in a library. */
+   public static class Library extends Directive {
+      public String getLibrary() {
+         return library;
+      }
+
+      public void setLibrary(String library) {
+         this.library = library;
+      }
+
+      private String library;
+
+      public Library(String library) {
+         super("__library");
+         this.library = library;
+      }
+   }
+
 
 }
