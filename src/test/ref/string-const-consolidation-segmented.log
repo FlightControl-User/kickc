@@ -1,0 +1,131 @@
+Loading link script "string-const-link.ld"
+
+CONTROL FLOW GRAPH SSA
+
+void main()
+main: scope:[main]  from __start
+  to:main::@return
+main::@return: scope:[main]  from main
+  return 
+  to:@return
+
+void __start()
+__start: scope:[__start]  from
+  call main
+  to:__start::@1
+__start::@1: scope:[__start]  from __start
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__constant char $0[6] = "hello"
+__constant char $1[6] = "world"
+void __start()
+void main()
+__constant char *test[2] = { $0, $1 }
+
+Removing unused procedure __start
+Removing unused procedure block __start
+Removing unused procedure block __start::@1
+Removing unused procedure block __start::@return
+Successful SSA optimization PassNEliminateEmptyStart
+Finalized unsigned number type (char) 2
+Successful SSA optimization PassNFinalizeNumberTypeConversions
+Adding NOP phi() at start of main
+CALL GRAPH
+
+Created 0 initial phi equivalence classes
+Coalesced down to 0 phi equivalence classes
+Adding NOP phi() at start of main
+
+FINAL CONTROL FLOW GRAPH
+
+void main()
+main: scope:[main]  from
+  [0] phi()
+  to:main::@return
+main::@return: scope:[main]  from main
+  [1] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+void main()
+
+Initial phi equivalence classes
+Complete equivalence classes
+REGISTER UPLIFT POTENTIAL REGISTERS
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [main] 
+Uplift Scope [] 
+
+Uplifting [main] best 36 combination 
+Uplifting [] best 36 combination 
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // File Comments
+// Tests that identical strings are consolidated
+  // Upstart
+  .segmentdef StringTest
+.segmentdef Data
+.segmentdef Code
+  // Global Constants & labels
+.segment Code
+  // main
+main: {
+    jmp __breturn
+    // main::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // File Data
+.segment StringTest
+  test: .word __0, __1
+  __0: .text "hello"
+  .byte 0
+  __1: .text "world"
+  .byte 0
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+
+FINAL SYMBOL TABLE
+__constant char $0[6] = "hello"
+__constant char $1[6] = "world"
+void main()
+__constant char *test[2] = { $0, $1 }
+
+
+
+FINAL ASSEMBLER
+Score: 6
+
+  // File Comments
+// Tests that identical strings are consolidated
+  // Upstart
+  .segmentdef StringTest
+.segmentdef Data
+.segmentdef Code
+  // Global Constants & labels
+.segment Code
+  // main
+main: {
+    // main::@return
+    // [1] return 
+    rts
+}
+  // File Data
+.segment StringTest
+  test: .word __0, __1
+  __0: .text "hello"
+  .byte 0
+  __1: .text "world"
+  .byte 0
+
