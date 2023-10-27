@@ -4,11 +4,12 @@ const word CX16_MOUSE_SCAN   = 0xFF71; // ISR routine to scan the mouse state.
 const word CX16_MOUSE_GET    = 0xFF6B; // Get the mouse state;
 
 typedef struct {
-    int x;
-    int y;
-    int px;
-    int py;
+    unsigned int x;
+    unsigned int y;
+    unsigned int px;
+    unsigned int py;
     unsigned char status;
+    unsigned char wait;
 } cx16_mouse_t;
 
 extern __mem cx16_mouse_t cx16_mouse;

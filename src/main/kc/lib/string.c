@@ -10,7 +10,7 @@
  * which allows 256 bytes to be copied using one single byte counter!
  * Depending on the optimization of the compiler, this implementation can
  * result in very fast code, but it should be inlined!
- * 
+ *
  * @param destination The memory address as the destination.
  * @param source The memory address as the source.
  * @param num The amount of bytes to be copied. A value of 0 will copy 256 bytes!!!
@@ -50,7 +50,7 @@ void* memmove( void* destination, void* source, size_t num ) {
 }
 
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
-void *memset(void *str, char c, size_t num) {
+void *memset(void *str, char register c, size_t num) {
     if(num>0) {
         char* end = (char*)str + num;
         for(char* dst = str; dst!=end; dst++)
@@ -66,20 +66,23 @@ void *memset(void *str, char c, size_t num) {
  * which allows 256 bytes to be copied using one single byte counter!
  * Depending on the optimization of the compiler, this implementation can
  * result in very fast code, but it should be inlined!
- * 
+ *
  * @param destination The destination memory address as the start of the memory area.
  * @param c The byte value initializing the memory area..
  * @param num The amount of bytes to be copied. A value of 0 will set an area of 256 bytes!!!
  * @return void* The resulting destination memory address.
  */
-inline char* memset_fast(char* destination, char c, unsigned char num) {
+inline char* memset_fast(char* destination, char register ch, unsigned char register num) {
+    register unsigned char x = 0;
     do {
-        *(destination+num) = c;
+        destination[x] = ch;
+        x++;
         num--;
     } while(num);
 
     return destination;
 }
+
 
 // Copies the C string pointed by source into the array pointed by destination, including the terminating null character (and stopping at that point).
 char* strcpy( char* destination, char* source ) {
@@ -134,6 +137,21 @@ size_t strlen(char *str) {
     }
     return len;
 }
+
+// Searches for the first occurrence of the character c (an unsigned char) in the string pointed to, by the argument str.
+// - str: The memory to search
+// - c: A character to search for
+// Return: A pointer to the matching byte or NULL if the character does not occur in the given memory area.
+void *strchr(const void *str, char c) {
+    char * ptr = str;
+    while(*ptr) {
+        if(*ptr==c)
+            return ptr;
+        ptr++;
+    }
+    return (void*)0;
+}
+
 
 // Searches for the first occurrence of the character c (an unsigned char) in the first n bytes of the string pointed to, by the argument str.
 // - str: The memory to search
@@ -199,16 +217,16 @@ int strncmp(const char *str1, const char *str2, size_t n) {
 }
 
 /**
- * @brief The string-error function, strerror, 
- * is a C/C++ function which translates an error code, 
- * usually stored in the global variable errno, 
+ * @brief The string-error function, strerror,
+ * is a C/C++ function which translates an error code,
+ * usually stored in the global variable errno,
  * to a human-readable error message.
- * 
+ *
  * However, the POSIX standard is not followed in kickc. strerror accepts the errno parameter, but it is not used.
  * Instead strerror returns the last known error.
  * This is done for performance reasons and pragmatism, not to make error handling too memory intensive.
- * 
- * 
+ *
+ *
  * @param errnum This variable is not used in the function, but kept for POSIX compatibility.
  * @return char* the pointer to __errno_error, declared in errno.h (POSIX standard).
  */

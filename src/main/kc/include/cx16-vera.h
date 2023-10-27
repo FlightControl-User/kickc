@@ -4,7 +4,7 @@
 /// https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
 
 // Location of default PETSCII character tiles in the VERA
-unsigned int const VERA_PETSCII_TILE = 0xF800;
+unsigned int const VERA_PETSCII_TILE = 0xF000;
 unsigned int const VERA_PETSCII_TILE_SIZE = 0x0800;
 
 /// To access the VRAM (which is 128kB in size) an indirection mechanism is used.
@@ -126,6 +126,12 @@ char* const VERA_DC_HSTOP = (char*)0x9f2a;
 char* const VERA_DC_VSTART = (char*)0x9f2b;
 /// $9F2C	DC_VSTOP (DCSEL=1)	Active Display V-Stop (8:1)
 char* const VERA_DC_VSTOP = (char*)0x9f2c;
+
+char* const VERA_DC63_VER0 = (char*)0x9f29;
+char* const VERA_DC63_VER1 = (char*)0x9f2a;
+char* const VERA_DC63_VER2 = (char*)0x9f2b;
+char* const VERA_DC63_VER3 = (char*)0x9f2c;
+
 
 /// Configuration work tables
 
