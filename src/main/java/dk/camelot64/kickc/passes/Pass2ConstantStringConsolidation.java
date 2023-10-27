@@ -34,7 +34,8 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
       boolean modified = false;
       // Build a map with all constant strings
       Map<ConstantString, List<Variable>> constantStringMap = new LinkedHashMap<>();
-      for(Variable constVar : getProgramScope().getAllConstants(true)) {
+      Collection<Variable> allConstants = getProgramScope().getAllConstants(true);
+      for(Variable constVar : allConstants) {
          ConstantValue constVal = constVar.getInitValue();
          if(constVal instanceof ConstantString) {
             ConstantString constString = (ConstantString) constVal;
@@ -62,6 +63,8 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
     */
    private boolean handleDuplicateConstantString(List<Variable> constantVars, ConstantString constString) {
       boolean modified = false;
+
+      // We first create a constantVar index per data segment, to make the loop efficient.
       Map<String, List<Variable>> segmentDataMap = new LinkedHashMap<>();
       for(Variable constantVar : constantVars) {
          String segmentData = constantVar.getDataSegment();
@@ -69,7 +72,9 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
             segmentDataMap.put(segmentData, new LinkedList<Variable>());
          }
          List<Variable> constantVarsSegmentData = segmentDataMap.get(segmentData);
-         constantVarsSegmentData.add(constantVar);
+         if(constantVar.getDataSegment().equals(segmentData)) {
+            constantVarsSegmentData.add(constantVar);
+         }
       }
       for(String segmentData : segmentDataMap.keySet()) {
          List<Variable> constantVarsSegmentData = segmentDataMap.get(segmentData);
@@ -79,45 +84,41 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
          boolean isCommonScope = true;
          ScopeRef commonScope = null;
          for(Variable constantVar : constantVarsSegmentData) {
-            if (constantVar.getDataSegment().equals(segmentData)) {
-               ScopeRef constScope = constantVar.getScope().getRef();
-               if (constScope.equals(ScopeRef.ROOT)) {
-                  rootConstant = constantVar;
-                  break;
-               }
-               if (commonScope == null) {
-                  commonScope = constScope;
-               } else {
-                  if (!commonScope.equals(constScope)) {
-                     // Found two different scopes
-                     isCommonScope = false;
-                  }
-               }
+            ScopeRef constScope = constantVar.getScope().getRef();
+            if (constScope.equals(ScopeRef.ROOT)) {
+               rootConstant = constantVar;
+               break;
             }
-
-            if (rootConstant == null) {
-               if (isCommonScope) {
-                  // If all constants are in the same scope pick the first one as root
-                  rootConstant = constantVarsSegmentData.get(0);
-               } else {
-                  // Create a new root - and roll around again
-                  ProgramScope rootScope = getProgramScope();
-                  String localName = getRootName(constantVars, segmentData);
-                  final long stringLength = constString.getStringLength();
-                  final ConstantInteger arraySize = new ConstantInteger(stringLength, stringLength < 256 ? SymbolType.BYTE : SymbolType.WORD);
-                  Variable newRootConstant = Variable.createConstant(localName, new SymbolTypePointer(SymbolType.BYTE, new ArraySpec(arraySize), false, false), rootScope, constString, segmentData);
-                  rootScope.add(newRootConstant);
-                  rootConstant = newRootConstant;
+            if (commonScope == null) {
+               commonScope = constScope;
+            } else {
+               if (!commonScope.equals(constScope)) {
+                  // Found two different scopes
+                  isCommonScope = false;
                }
             }
          }
+
+         if (rootConstant == null) {
+            if (isCommonScope) {
+               // If all constants are in the same scope pick the first one as root
+               rootConstant = constantVarsSegmentData.get(0);
+            } else {
+               // Create a new root - and roll around again
+               ProgramScope rootScope = getProgramScope();
+               String localName = getRootName(constantVars, segmentData);
+               final long stringLength = constString.getStringLength();
+               final ConstantInteger arraySize = new ConstantInteger(stringLength, stringLength < 256 ? SymbolType.BYTE : SymbolType.WORD);
+               Variable newRootConstant = Variable.createConstant(localName, new SymbolTypePointer(SymbolType.BYTE, new ArraySpec(arraySize), false, false), rootScope, constString, segmentData);
+               rootScope.add(newRootConstant);
+               rootConstant = newRootConstant;
+            }
+         }
          // Modify all other constants to be references to the root constant
-         for (Variable constantVar : constantVars) {
-            if(constantVar.getDataSegment().equals(segmentData)) {
-               if (!constantVar.equals(rootConstant)) {
-                  constantVar.setInitValue(new ConstantRef(rootConstant));
-                  modifiedSegment = true;
-               }
+         for (Variable constantVar : constantVarsSegmentData) {
+            if (!constantVar.equals(rootConstant)) {
+               constantVar.setInitValue(new ConstantRef(rootConstant));
+               modifiedSegment = true;
             }
          }
          if(modifiedSegment) {
@@ -149,7 +150,7 @@ public class Pass2ConstantStringConsolidation extends Pass2SsaOptimization {
       // Try string_nn until an unused name is found
       int i = 0;
       do {
-         String candidateName = "string_" + i + "_" + segmentData;
+         String candidateName = "string_" + i;
          if(getProgramScope().getLocalSymbol(candidateName) == null) {
             return candidateName;
          }
