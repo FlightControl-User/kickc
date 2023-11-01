@@ -287,8 +287,9 @@ public class AsmFormat {
    public static String getAsmSymbolName(Program program, Symbol symbol, ScopeRef codeScopeRef) {
       ScopeRef symbolScopeRef = symbol.getScope().getRef();
       String asmName = symbol.getLocalName();
-      if(symbol instanceof Variable && ((Variable) symbol).getAsmName() != null)
+      if(symbol instanceof Variable && ((Variable) symbol).getAsmName() != null) {
          asmName = ((Variable) symbol).getAsmName();
+      }
       if(!symbolScopeRef.equals(codeScopeRef)) {
          if(symbolScopeRef.getFullName().length() > 0)
             // Reference to symbol in another scope
@@ -301,10 +302,20 @@ public class AsmFormat {
                return "@" + asmFix(asmName);
             else
                // Implicit reference to global symbol
+               if (symbol instanceof Procedure) {
+                  String namespace = ((Procedure)symbol).getLibrary();
+                  if (namespace != null)
+                     asmName = namespace + "." + asmName;
+               }
                return asmFix(asmName);
          }
       } else {
          // Reference to local symbol
+         if (symbol instanceof Procedure) {
+            String namespace = ((Procedure)symbol).getLibrary();
+            if (namespace != null)
+               asmName = namespace + "." + asmName;
+         }
          return asmFix2(asmName, codeScopeRef.getLocalName());
       }
    }

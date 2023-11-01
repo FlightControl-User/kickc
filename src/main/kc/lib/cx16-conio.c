@@ -16,6 +16,9 @@
  * 
  */
 
+// TODO: this shcould be removed eventually, when libraries are finished.
+#ifndef __conio_lib__
+
 #include <cx16.h>
 #include <conio.h>
 #include <cx16-vera.h>
@@ -388,3 +391,4 @@ char bordercolor(unsigned char color) {
     return __conio.bordercolor = *VERA_DC_BORDER;
 }
 
+#endif

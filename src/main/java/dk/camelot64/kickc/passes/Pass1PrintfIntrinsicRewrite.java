@@ -129,7 +129,9 @@ public class Pass1PrintfIntrinsicRewrite extends Pass2SsaOptimization {
       Symbol putcSymbol = getProgramScope().getGlobalSymbol(putcName);
       if(putcSymbol==null)
          throw new CompileError("Needed printf sub-procedure not found " + putcName + "().", ((Statement) printfCall).getSource());
-      ConstantValue putcRef = new ConstantSymbolPointer(putcSymbol.getRef());
+//      ConstantValue putcRef = new ConstantSymbolPointer(putcSymbol.getRef());
+//    Sven:
+      ProcedureRef putcRef = new ProcedureRef(putcSymbol.getRef().toString());
 
       // Printf Placeholder Format String - source: https://en.wikipedia.org/wiki/Printf_format_string
       // "%"                  start
