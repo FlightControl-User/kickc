@@ -1181,6 +1181,27 @@ If you are coding a library, you can specify that a function is init-code that n
 
 If proc1, proc2, or proc3 are never used, then the init function is not called, and the KickC optimizer will delete it unless it is explicitly called elsewhere.
 
+## 2.11 Libraries
+
+KickC has now a new experimental facility that allows to **define** and **import** pre-compiled functions in the form **.asm libraries**. The compiler will arrange the functions contained within the .asm library callable using the stack calling convention from your KickC source C code. (At a later stage, it is planned to also implement zero-page calling convention, and even register calling convention where applicable, improving the calling convention used.)
+
+Such pre-compiled libraries can greatly speed up your development process when designing larger projects.
+However, as the .asm libraries are already pre-compiled, important limitations and design decisions are taken, which you need to be aware of:
+  1. **Less optimized assembler**: The .asm libraries code cannot be optimized by KickC (through SSA optimization). All the functions defined in assembler are imported "as-is", and require as a result a very generic code implementation by KickC. On the positive side, such libraries are then also usable in multiple programs, and can be important to speed up your compilations!
+  2. **Functions are called using the Stack**: Each function in the .asm library (for the moment) follow the stack calling convention. As a result, ensure that the depth of your stack and the depth of the call stack is limited to the stack size of your target CPU! Bare in mind that functions with a large amount of parameters are all passed through the stack!
+  3. **Limit Functional Dependencies**: Ensure that the functions, that are defined in the .asm library, are as much as possible "isolated" and "self contained". Building libraries with lots of dependencies result in a lot of code overhead and possibly even duplicate code!
+  4. **Zero Page Allocation**: If your .asm library contains the usage of complex data structures and/or pointers, there is a high likelyhood that your library will have to consume **zero page** within the .asm library. Because these zero page allocations are "statically" defined as part of the assembler generated code in the .asm library, it is important that your KickC C program reserves the needed zero page used by the .asm library when importing!
+  5. **No Zero Page Coalesce**: Additionally, any zero page usage in your .asm library will take dedicated space in your KickC program, and zero page coalesce cannot not take into account any of the .asm library reserved zero pages!
+  6. **Independent .asm library creation**: Your .asm libraries must be created and compiled using special "stub" C-code. This stub C code will import and declare all the functions that are to be generated into the .asm library. See below for an example.
+
+
+
+
+
+
+
+
+
 ## 2.12 Comparison with Standard C99
 
 ### 2.12.1 Not Supported/Implemented

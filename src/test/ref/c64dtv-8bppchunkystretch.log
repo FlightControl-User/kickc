@@ -162,105 +162,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant char * const CHUNKY = (char *)$8000
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
-__constant const char DTV_BADLINE_OFF = $20
-__constant const char DTV_CHUNKY = $40
-__constant const char DTV_COLORRAM_OFF = $10
-__constant char * const DTV_CONTROL = (char *)$d03c
-__constant char * const DTV_FEATURE = (char *)$d03f
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant const char DTV_HIGHCOLOR = 4
-__constant const char DTV_LINEAR = 1
-__constant char * const DTV_PALETTE = (char *)$d200
-__constant char * const DTV_PLANEB_MODULO_HI = (char *)$d048
-__constant char * const DTV_PLANEB_MODULO_LO = (char *)$d047
-__constant char * const DTV_PLANEB_START_HI = (char *)$d04b
-__constant char * const DTV_PLANEB_START_LO = (char *)$d049
-__constant char * const DTV_PLANEB_START_MI = (char *)$d04a
-__constant char * const DTV_PLANEB_STEP = (char *)$d04c
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A = 0
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-__constant char * const PROCPORT = (char *)1
-__constant char * const PROCPORT_DDR = (char *)0
-__constant const char PROCPORT_DDR_MEMORY_MASK = 7
-__constant const char PROCPORT_RAM_IO = 5
-__constant char * const RASTER = (char *)$d012
-__constant char * const VICII_CONTROL1 = (char *)$d011
-__constant char * const VICII_CONTROL2 = (char *)$d016
-__constant const char VICII_CSEL = 8
-__constant const char VICII_DEN = $10
-__constant const char VICII_ECM = $40
-__constant const char VICII_MCM = $10
-__constant char * const VICII_MEMORY = (char *)$d018
-__constant const char VICII_RSEL = 8
-void __start()
-void dtvSetCpuBankSegment1(char cpuBankIdx)
-__constant char *dtvSetCpuBankSegment1::cpuBank = (char *)$ff
-char dtvSetCpuBankSegment1::cpuBankIdx
-char dtvSetCpuBankSegment1::cpuBankIdx#0
-char dtvSetCpuBankSegment1::cpuBankIdx#1
-char dtvSetCpuBankSegment1::cpuBankIdx#2
-char dtvSetCpuBankSegment1::cpuBankIdx#3
-void gfx_init_chunky()
-bool gfx_init_chunky::$2
-bool gfx_init_chunky::$3
-unsigned int gfx_init_chunky::$5
-bool gfx_init_chunky::$6
-bool gfx_init_chunky::$7
-char gfx_init_chunky::c
-char gfx_init_chunky::c#0
-char *gfx_init_chunky::gfxb
-char *gfx_init_chunky::gfxb#0
-char *gfx_init_chunky::gfxb#1
-char *gfx_init_chunky::gfxb#2
-char *gfx_init_chunky::gfxb#3
-char *gfx_init_chunky::gfxb#4
-char *gfx_init_chunky::gfxb#5
-char *gfx_init_chunky::gfxb#6
-char gfx_init_chunky::gfxbCpuBank
-char gfx_init_chunky::gfxbCpuBank#0
-char gfx_init_chunky::gfxbCpuBank#1
-char gfx_init_chunky::gfxbCpuBank#2
-char gfx_init_chunky::gfxbCpuBank#3
-char gfx_init_chunky::gfxbCpuBank#4
-char gfx_init_chunky::gfxbCpuBank#5
-char gfx_init_chunky::gfxbCpuBank#6
-char gfx_init_chunky::gfxbCpuBank#7
-char gfx_init_chunky::gfxbCpuBank#8
-char gfx_init_chunky::gfxbCpuBank#9
-unsigned int gfx_init_chunky::x
-unsigned int gfx_init_chunky::x#0
-unsigned int gfx_init_chunky::x#1
-unsigned int gfx_init_chunky::x#2
-unsigned int gfx_init_chunky::x#3
-unsigned int gfx_init_chunky::x#4
-unsigned int gfx_init_chunky::x#5
-char gfx_init_chunky::y
-char gfx_init_chunky::y#0
-char gfx_init_chunky::y#1
-char gfx_init_chunky::y#2
-char gfx_init_chunky::y#3
-char gfx_init_chunky::y#4
-char gfx_init_chunky::y#5
-char gfx_init_chunky::y#6
-char gfx_init_chunky::y#7
-void main()
-bool main::$1
-bool main::$2
-number main::$3
-number main::$4
-number main::$5
-bool main::$6
-char main::j
-char main::j#0
-char main::j#1
-char main::j#2
-char main::rst
-char main::rst#0
-char main::rst#1
-char main::rst#2
 
 Adding number conversion cast (unumber) VICII_DEN|VICII_ECM|VICII_RSEL|3 in *VICII_CONTROL1 = VICII_DEN|VICII_ECM|VICII_RSEL|3
 Adding number conversion cast (unumber) 3 in *VICII_CONTROL1 = ((unumber)) VICII_DEN|VICII_ECM|VICII_RSEL|3
@@ -624,39 +525,6 @@ dtvSetCpuBankSegment1::@return: scope:[dtvSetCpuBankSegment1]  from dtvSetCpuBan
 
 
 VARIABLE REGISTER WEIGHTS
-void dtvSetCpuBankSegment1(char cpuBankIdx)
-char dtvSetCpuBankSegment1::cpuBankIdx
-char dtvSetCpuBankSegment1::cpuBankIdx#1 // 2002.0
-char dtvSetCpuBankSegment1::cpuBankIdx#3 // 11002.0
-void gfx_init_chunky()
-unsigned int gfx_init_chunky::$5 // 1001.0
-char gfx_init_chunky::c
-char gfx_init_chunky::c#0 // 2002.0
-char *gfx_init_chunky::gfxb
-char *gfx_init_chunky::gfxb#1 // 420.59999999999997
-char *gfx_init_chunky::gfxb#3 // 1552.0
-char *gfx_init_chunky::gfxb#4 // 750.75
-char *gfx_init_chunky::gfxb#5 // 202.0
-char gfx_init_chunky::gfxbCpuBank
-char gfx_init_chunky::gfxbCpuBank#2 // 2002.0
-char gfx_init_chunky::gfxbCpuBank#4 // 1026.25
-char gfx_init_chunky::gfxbCpuBank#7 // 202.0
-char gfx_init_chunky::gfxbCpuBank#8 // 344.8888888888889
-unsigned int gfx_init_chunky::x
-unsigned int gfx_init_chunky::x#1 // 1501.5
-unsigned int gfx_init_chunky::x#2 // 300.29999999999995
-char gfx_init_chunky::y
-char gfx_init_chunky::y#1 // 151.5
-char gfx_init_chunky::y#6 // 92.53846153846155
-void main()
-char main::$3 // 202.0
-char main::$4 // 202.0
-char main::$5 // 202.0
-char main::j
-char main::j#1 // 16.5
-char main::j#2 // 22.0
-char main::rst
-char main::rst#1 // 57.714285714285715
 
 Initial phi equivalence classes
 [ main::j#2 main::j#1 ]
@@ -1103,7 +971,7 @@ main: {
   // gfx_init_chunky
 // Initialize Plane with 8bpp chunky
 gfx_init_chunky: {
-    .label __5 = 6
+    .label gfx_init_chunky__5 = 6
     .label gfxb = 2
     .label x = 4
     .label y = 8
@@ -1194,12 +1062,12 @@ gfx_init_chunky: {
     lda.z y
     clc
     adc.z x
-    sta.z __5
+    sta.z gfx_init_chunky__5
     lda #0
     adc.z x+1
-    sta.z __5+1
+    sta.z gfx_init_chunky__5+1
     // [44] gfx_init_chunky::c#0 = (char)gfx_init_chunky::$5 -- vbuaa=_byte_vwuz1 
-    lda.z __5
+    lda.z gfx_init_chunky__5
     // [45] *gfx_init_chunky::gfxb#4 = gfx_init_chunky::c#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (gfxb),y
@@ -1326,86 +1194,9 @@ Succesful ASM optimization Pass5NextJumpElimination
 Replacing instruction ldx #0 with TAX
 
 FINAL SYMBOL TABLE
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant char * const CHUNKY = (char *) 32768
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
-__constant const char DTV_BADLINE_OFF = $20
-__constant const char DTV_CHUNKY = $40
-__constant const char DTV_COLORRAM_OFF = $10
-__constant char * const DTV_CONTROL = (char *) 53308
-__constant char * const DTV_FEATURE = (char *) 53311
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant const char DTV_HIGHCOLOR = 4
-__constant const char DTV_LINEAR = 1
-__constant char * const DTV_PALETTE = (char *) 53760
-__constant char * const DTV_PLANEB_MODULO_HI = (char *) 53320
-__constant char * const DTV_PLANEB_MODULO_LO = (char *) 53319
-__constant char * const DTV_PLANEB_START_HI = (char *) 53323
-__constant char * const DTV_PLANEB_START_LO = (char *) 53321
-__constant char * const DTV_PLANEB_START_MI = (char *) 53322
-__constant char * const DTV_PLANEB_STEP = (char *) 53324
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-__constant char * const PROCPORT = (char *) 1
-__constant char * const PROCPORT_DDR = (char *) 0
-__constant const char PROCPORT_DDR_MEMORY_MASK = 7
-__constant const char PROCPORT_RAM_IO = 5
-__constant char * const RASTER = (char *) 53266
-__constant char * const VICII_CONTROL1 = (char *) 53265
-__constant char * const VICII_CONTROL2 = (char *) 53270
-__constant const char VICII_CSEL = 8
-__constant const char VICII_DEN = $10
-__constant const char VICII_ECM = $40
-__constant const char VICII_MCM = $10
-__constant char * const VICII_MEMORY = (char *) 53272
-__constant const char VICII_RSEL = 8
-void dtvSetCpuBankSegment1(char cpuBankIdx)
-__constant char *dtvSetCpuBankSegment1::cpuBank = (char *) 255
-char dtvSetCpuBankSegment1::cpuBankIdx
-char dtvSetCpuBankSegment1::cpuBankIdx#1 // reg byte a 2002.0
-char dtvSetCpuBankSegment1::cpuBankIdx#3 // reg byte a 11002.0
-void gfx_init_chunky()
-unsigned int gfx_init_chunky::$5 // zp[2]:6 1001.0
-char gfx_init_chunky::c
-char gfx_init_chunky::c#0 // reg byte a 2002.0
-char *gfx_init_chunky::gfxb
-char *gfx_init_chunky::gfxb#1 // gfxb zp[2]:2 420.59999999999997
-char *gfx_init_chunky::gfxb#3 // gfxb zp[2]:2 1552.0
-char *gfx_init_chunky::gfxb#4 // gfxb zp[2]:2 750.75
-char *gfx_init_chunky::gfxb#5 // gfxb zp[2]:2 202.0
-char gfx_init_chunky::gfxbCpuBank
-char gfx_init_chunky::gfxbCpuBank#2 // reg byte x 2002.0
-char gfx_init_chunky::gfxbCpuBank#4 // reg byte x 1026.25
-char gfx_init_chunky::gfxbCpuBank#7 // reg byte x 202.0
-char gfx_init_chunky::gfxbCpuBank#8 // reg byte x 344.8888888888889
-unsigned int gfx_init_chunky::x
-unsigned int gfx_init_chunky::x#1 // x zp[2]:4 1501.5
-unsigned int gfx_init_chunky::x#2 // x zp[2]:4 300.29999999999995
-char gfx_init_chunky::y
-char gfx_init_chunky::y#1 // y zp[1]:8 151.5
-char gfx_init_chunky::y#6 // y zp[1]:8 92.53846153846155
-void main()
-char main::$3 // reg byte a 202.0
-char main::$4 // reg byte a 202.0
-char main::$5 // reg byte a 202.0
-char main::j
-char main::j#1 // reg byte x 16.5
-char main::j#2 // reg byte x 22.0
-char main::rst
-char main::rst#1 // reg byte x 57.714285714285715
 
-reg byte x [ main::j#2 main::j#1 ]
-zp[1]:8 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
-zp[2]:4 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ]
-reg byte x [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ]
-zp[2]:2 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ]
-reg byte a [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ]
-reg byte x [ main::rst#1 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
-zp[2]:6 [ gfx_init_chunky::$5 ]
-reg byte a [ gfx_init_chunky::c#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 19879
@@ -1737,7 +1528,7 @@ main: {
   // gfx_init_chunky
 // Initialize Plane with 8bpp chunky
 gfx_init_chunky: {
-    .label __5 = 6
+    .label gfx_init_chunky__5 = 6
     .label gfxb = 2
     .label x = 4
     .label y = 8
@@ -1814,13 +1605,13 @@ gfx_init_chunky: {
     lda.z y
     clc
     adc.z x
-    sta.z __5
+    sta.z gfx_init_chunky__5
     lda #0
     adc.z x+1
-    sta.z __5+1
+    sta.z gfx_init_chunky__5+1
     // byte c = (byte)(x+y)
     // [44] gfx_init_chunky::c#0 = (char)gfx_init_chunky::$5 -- vbuaa=_byte_vwuz1 
-    lda.z __5
+    lda.z gfx_init_chunky__5
     // *gfxb++ = c
     // [45] *gfx_init_chunky::gfxb#4 = gfx_init_chunky::c#0 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -1889,3 +1680,12 @@ dtvSetCpuBankSegment1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:8 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
+zp[2]:4 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ]
+zp[2]:2 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ]
+zp[2]:6 [ gfx_init_chunky::$5 ]
+
+Maximum zeropage register consumed: 8 (0x8)

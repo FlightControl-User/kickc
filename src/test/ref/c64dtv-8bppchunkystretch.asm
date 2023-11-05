@@ -276,7 +276,7 @@ main: {
 }
 // Initialize Plane with 8bpp chunky
 gfx_init_chunky: {
-    .label __5 = 6
+    .label gfx_init_chunky__5 = 6
     .label gfxb = 2
     .label x = 4
     .label y = 8
@@ -316,12 +316,12 @@ gfx_init_chunky: {
     lda.z y
     clc
     adc.z x
-    sta.z __5
+    sta.z gfx_init_chunky__5
     lda #0
     adc.z x+1
-    sta.z __5+1
+    sta.z gfx_init_chunky__5+1
     // byte c = (byte)(x+y)
-    lda.z __5
+    lda.z gfx_init_chunky__5
     // *gfxb++ = c
     ldy #0
     sta (gfxb),y
