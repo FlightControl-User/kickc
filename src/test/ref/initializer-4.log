@@ -30,19 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant char chars[] = { 1, 2, 3 }
-void main()
-bool main::$0
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -100,13 +87,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
-char main::idx
-char main::idx#1 // 7.333333333333333
-char main::idx#2 // 16.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -196,19 +176,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char chars[] = { 1, 2, 3 }
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte y 16.5
-char main::i#2 // reg byte y 11.0
-char main::idx
-char main::idx#1 // reg byte x 7.333333333333333
-char main::idx#2 // reg byte x 16.5
 
-reg byte y [ main::i#2 main::i#1 ]
-reg byte x [ main::idx#2 main::idx#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 226
@@ -261,3 +231,8 @@ main: {
 .segment Data
   chars: .byte 1, 2, 3
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

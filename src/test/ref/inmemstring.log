@@ -47,26 +47,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-__constant char TEXT[] = "camelot "z
-void __start()
-void main()
-bool main::$0
-bool main::$1
-char *main::$2
-bool main::$3
-char *main::cursor
-char *main::cursor#0
-char *main::cursor#1
-char *main::cursor#2
-char *main::cursor#3
-char *main::cursor#4
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
 
 Adding number conversion cast (unumber) 8 in main::$0 = main::i#1 == 8
 Adding number conversion cast (unumber) $3e8 in main::$2 = SCREEN + $3e8
@@ -158,14 +138,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::cursor
-char *main::cursor#1 // 16.5
-char *main::cursor#2 // 5.5
-char main::i
-char main::i#1 // 11.0
-char main::i#3 // 16.5
-char main::i#4 // 7.333333333333333
 
 Initial phi equivalence classes
 [ main::i#3 main::i#4 main::i#1 ]
@@ -299,20 +271,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-__constant char TEXT[] = "camelot "z
-void main()
-char *main::cursor
-char *main::cursor#1 // cursor zp[2]:2 16.5
-char *main::cursor#2 // cursor zp[2]:2 5.5
-char main::i
-char main::i#1 // reg byte x 11.0
-char main::i#3 // reg byte x 16.5
-char main::i#4 // reg byte x 7.333333333333333
 
-reg byte x [ main::i#3 main::i#4 main::i#1 ]
-zp[2]:2 [ main::cursor#2 main::cursor#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 636
@@ -390,3 +351,9 @@ main: {
 .segment Data
   TEXT: .text "camelot "
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::cursor#2 main::cursor#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

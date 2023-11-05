@@ -34,15 +34,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-__loadstore char idx
-void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -112,12 +103,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__loadstore char idx // 38.125
-void main()
-char main::i
-char main::i#1 // 151.5
-char main::i#2 // 134.66666666666666
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -246,17 +231,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void __start()
-__loadstore char idx // zp[1]:2 38.125
-void main()
-char main::i
-char main::i#1 // reg byte x 151.5
-char main::i#2 // reg byte x 134.66666666666666
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[1]:2 [ idx ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 288
@@ -325,3 +302,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ idx ]
+
+Maximum zeropage register consumed: 2 (0x2)

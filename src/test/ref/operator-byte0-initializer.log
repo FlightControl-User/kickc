@@ -28,16 +28,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char VALS[] = { byte0 $756b5b3, byte1 $756b5b3, byte2 $756b5b3, byte3 $756b5b3 }
-void __start()
-void main()
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[main::i#0] = VALS[0]
 Adding number conversion cast (unumber) 1 in main::SCREEN[main::i#1] = VALS[1]
@@ -127,8 +117,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -191,12 +179,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char VALS[] = { byte0 $756b5b3, byte1 $756b5b3, byte2 $756b5b3, byte3 $756b5b3 }
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 38
@@ -242,3 +227,8 @@ main: {
 .segment Data
   VALS: .byte <$756b5b3, >$756b5b3, <$756b5b3>>$10, >$756b5b3>>$10
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

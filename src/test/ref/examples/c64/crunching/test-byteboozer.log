@@ -56,42 +56,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char BYTEBOOZER[] = kickasm {{ .const B2_ZP_BASE = $fc
-    #import "byteboozer_decrunch.asm"
- }}
-__constant char CRUNCHED_SPRITE[] = kickasm(  uses SPRITE) {{ .modify B2() {
-	    .pc = SPRITE
-        .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
-        .for (var y=0; y<21; y++)
-            .for (var x=0;x<3; x++)
-                .byte pic.getSinglecolorByte(x,y)
-    }
- }}
-__constant char * const DEFAULT_SCREEN = (char *)$400
-__constant const char GREEN = 5
-__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
-__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-__constant char * const SPRITE = (char *)$2000
-__constant char * const SPRITES_COLOR = (char *)$d027
-__constant char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
-__constant char * const SPRITES_XPOS = (char *)$d000
-__constant char * const SPRITES_YPOS = (char *)$d001
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void byteboozer_decrunch(char * volatile crunched)
-__loadstore char * volatile byteboozer_decrunch::crunched
-void main()
-char main::$1
-number main::toSpritePtr1_$0
-unsigned int main::toSpritePtr1_$1
-char main::toSpritePtr1_return
-char main::toSpritePtr1_return#0
-char main::toSpritePtr1_return#1
-char main::toSpritePtr1_return#2
-char main::toSpritePtr1_return#3
-char *main::toSpritePtr1_sprite
-char *main::toSpritePtr1_sprite#0
-char *main::toSpritePtr1_sprite#1
 
 Adding number conversion cast (unumber) 1 in *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
 Adding number conversion cast (unumber) $40 in main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / $40
@@ -202,11 +166,6 @@ byteboozer_decrunch::@return: scope:[byteboozer_decrunch]  from byteboozer_decru
 
 
 VARIABLE REGISTER WEIGHTS
-void byteboozer_decrunch(char * volatile crunched)
-__loadstore char * volatile byteboozer_decrunch::crunched // 2.0
-void main()
-char main::toSpritePtr1_return
-char *main::toSpritePtr1_sprite
 
 Initial phi equivalence classes
 Added variable byteboozer_decrunch::crunched to live range equivalence class [ byteboozer_decrunch::crunched ]
@@ -368,36 +327,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char BYTEBOOZER[] = kickasm {{ .const B2_ZP_BASE = $fc
-    #import "byteboozer_decrunch.asm"
- }}
-__constant char CRUNCHED_SPRITE[] = kickasm(  uses SPRITE) {{ .modify B2() {
-	    .pc = SPRITE
-        .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
-        .for (var y=0; y<21; y++)
-            .for (var x=0;x<3; x++)
-                .byte pic.getSinglecolorByte(x,y)
-    }
- }}
-__constant char * const DEFAULT_SCREEN = (char *) 1024
-__constant const char GREEN = 5
-__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
-__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-__constant char * const SPRITE = (char *) 8192
-__constant char * const SPRITES_COLOR = (char *) 53287
-__constant char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
-__constant char * const SPRITES_XPOS = (char *) 53248
-__constant char * const SPRITES_YPOS = (char *) 53249
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void byteboozer_decrunch(char * volatile crunched)
-__loadstore char * volatile byteboozer_decrunch::crunched // zp[2]:2 2.0
-void main()
-char main::toSpritePtr1_return
-__constant char main::toSpritePtr1_return#0 = (char)(unsigned int)SPRITE/$40 // toSpritePtr1_return
-char *main::toSpritePtr1_sprite
 
-zp[2]:2 [ byteboozer_decrunch::crunched ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 72
@@ -512,3 +444,9 @@ CRUNCHED_SPRITE:
     }
 
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ byteboozer_decrunch::crunched ]
+
+Maximum zeropage register consumed: 2 (0x2)

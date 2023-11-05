@@ -1,12 +1,3 @@
-void main()
-void puta(char ph , char pl)
-char puta::ph
-char puta::ph#2 // reg byte x 11.0
-char puta::pl
-char puta::pl#2 // reg byte a 11.0
-char *puta::screen
-unsigned int puta::screen#0 // screen zp[2]:2 11.0
 
-reg byte x [ puta::ph#2 ]
-reg byte a [ puta::pl#2 ]
-zp[2]:2 [ puta::screen#0 ]
+
+Maximum zeropage register consumed: 0 (0x0)

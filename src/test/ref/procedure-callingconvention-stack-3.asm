@@ -48,7 +48,7 @@ plus: {
     rts
 }
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     // plus('0', 7)
     lda #0
     pha
@@ -62,13 +62,13 @@ main: {
     pla
     pla
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // SCREEN[0] = plus('0', 7)
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // }
     rts

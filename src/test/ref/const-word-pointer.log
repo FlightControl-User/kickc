@@ -30,15 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::$3
-__constant char *main::screen = (char *)$400
-__loadstore volatile unsigned int main::w
-__constant unsigned int *main::wp = &main::w
 
 Adding number conversion cast (unumber) 0 in main::screen[0] = main::$0
 Adding number conversion cast (unumber) 1 in main::screen[1] = main::$1
@@ -98,12 +89,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char main::$2 // 4.0
-char main::$3 // 4.0
-__loadstore volatile unsigned int main::w // 20.0
 
 Initial phi equivalence classes
 Added variable main::w to live range equivalence class [ main::w ]
@@ -200,21 +185,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-char main::$2 // reg byte a 4.0
-char main::$3 // reg byte a 4.0
-__constant char *main::screen = (char *) 1024
-__loadstore volatile unsigned int main::w // zp[2]:2 20.0
-__constant unsigned int *main::wp = &main::w
 
-zp[2]:2 [ main::w ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
@@ -281,3 +254,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::w ]
+
+Maximum zeropage register consumed: 2 (0x2)

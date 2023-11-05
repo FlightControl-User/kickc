@@ -47,12 +47,6 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-void my_init()
-__loadstore volatile char my_value
-void print()
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -120,11 +114,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-void my_init()
-__loadstore volatile char my_value // 22.8
-void print()
 
 Initial phi equivalence classes
 Added variable my_value to live range equivalence class [ my_value ]
@@ -248,15 +237,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void __start()
-void main()
-void my_init()
-__loadstore volatile char my_value // zp[1]:2 22.8
-void print()
 
-zp[1]:2 [ my_value ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 59
@@ -330,3 +313,9 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ my_value ]
+
+Maximum zeropage register consumed: 2 (0x2)

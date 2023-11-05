@@ -53,12 +53,12 @@ main: {
 // Function taking unwound struct as parameter
 // void print1(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print1: {
-    .label __0 = 2
+    .label print1__0 = 2
     // SCREEN[idx] = p
     asl
-    sta.z __0
+    sta.z print1__0
     tya
-    ldy.z __0
+    ldy.z print1__0
     sta SCREEN,y
     txa
     sta SCREEN+OFFSET_STRUCT_POINT_Y,y
@@ -68,12 +68,12 @@ print1: {
 // Function taking classic struct as parameter
 // void print2(__register(Y) char p_x, __register(X) char p_y, __register(A) char idx)
 print2: {
-    .label __0 = 2
+    .label print2__0 = 2
     // SCREEN[idx] = p
     asl
-    sta.z __0
+    sta.z print2__0
     tya
-    ldy.z __0
+    ldy.z print2__0
     sta SCREEN,y
     txa
     sta SCREEN+OFFSET_STRUCT_POINT_Y,y

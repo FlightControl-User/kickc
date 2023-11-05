@@ -65,38 +65,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant unsigned int * const SCREEN = (unsigned int *)$400
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-__constant unsigned int main::w = $1234
-void print(unsigned int w)
-char print::$0
-unsigned int print::w
-unsigned int print::w#0
-unsigned int print::w#1
-unsigned int print::w#2
-unsigned int print::w#3
 
 Adding number conversion cast (unumber) $1234 in print::w#0 = $1234
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -195,14 +163,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#13 // 8.666666666666666
-char idx#14 // 2.5
-void main()
-void print(unsigned int w)
-char print::$0 // 22.0
-unsigned int print::w
-unsigned int print::w#3 // 5.5
 
 Initial phi equivalence classes
 [ idx#13 idx#14 ]
@@ -342,21 +302,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int * const SCREEN = (unsigned int *) 1024
-char idx
-char idx#13 // reg byte x 8.666666666666666
-char idx#14 // reg byte x 2.5
-void main()
-__constant unsigned int main::w = $1234
-void print(unsigned int w)
-char print::$0 // reg byte a 22.0
-unsigned int print::w
-unsigned int print::w#3 // w zp[2]:2 5.5
 
-reg byte x [ idx#13 idx#14 ]
-zp[2]:2 [ print::w#3 ]
-reg byte a [ print::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 86
@@ -442,3 +390,9 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ print::w#3 ]
+
+Maximum zeropage register consumed: 2 (0x2)

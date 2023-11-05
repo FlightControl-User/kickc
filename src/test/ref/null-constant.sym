@@ -1,11 +1,3 @@
-__constant char SIZEOF_POINTER = 2
-void main()
-char **main::ptr
-char **main::ptr#1 // ptr zp[2]:2 22.0
-char **main::ptr#2 // ptr zp[2]:2 11.0
-__constant char *ptrs[] = { (char *) 1024, (char *) 1104, (char *) 1184, 0 }
-char *screen
-char *screen#0 // screen zp[2]:4 22.0
 
-zp[2]:2 [ main::ptr#2 main::ptr#1 ]
-zp[2]:4 [ screen#0 ]
+
+Maximum zeropage register consumed: 0 (0x0)

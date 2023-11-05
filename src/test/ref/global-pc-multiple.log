@@ -43,12 +43,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant char * const RASTER = (char *)$d012
-void __start()
-void incScreen()
-void main()
-bool main::$0
 
 Adding number conversion cast (unumber) $1e in main::$0 = *RASTER < $1e
 Adding number conversion cast (unumber) 0 in *BG_COLOR = 0
@@ -116,8 +110,6 @@ incScreen::@return: scope:[incScreen]  from incScreen
 
 
 VARIABLE REGISTER WEIGHTS
-void incScreen()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -205,12 +197,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant char * const RASTER = (char *) 53266
-void incScreen()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 281
@@ -269,3 +258,8 @@ incScreen: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

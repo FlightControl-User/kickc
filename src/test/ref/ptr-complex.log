@@ -55,31 +55,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$10
-char *main::$11
-char *main::$12
-char *main::$13
-char *main::$14
-bool main::$15
-char *main::$2
-char *main::$3
-char *main::$4
-char *main::$8
-char *main::$9
-__constant char *main::BG_COLOR = (char *)$d020
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::j
-char main::j#0
-char main::j#1
-char main::j#2
-char *main::sc2
-char *main::sc2#0
-__constant char *main::screen = (char *)$400
 
 Adding number conversion cast (unumber) $28 in main::$8 = main::screen + $28
 Adding number conversion cast (unumber) $51 in main::sc2#0 = main::screen + $51
@@ -216,14 +191,6 @@ main::@return: scope:[main]  from main::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
-char main::j
-char main::j#1 // 16.5
-char main::j#2 // 22.0
-char *main::sc2
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -366,21 +333,9 @@ Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char *main::BG_COLOR = (char *) 53280
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
-char main::j
-char main::j#1 // reg byte x 16.5
-char main::j#2 // reg byte x 22.0
-char *main::sc2
-__constant char *main::sc2#0 = main::screen+$51 // sc2
-__constant char *main::screen = (char *) 1024
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::j#2 main::j#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 400
@@ -469,3 +424,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

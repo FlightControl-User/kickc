@@ -1,9 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_CIRCLE = 3
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__constant const char main::NUM_CIRCLES = main::NUM_POINTS-1
-__constant const char main::NUM_POINTS = 4
-struct Point main::c_center
-char main::idx
 
+
+Maximum zeropage register consumed: 0 (0x0)

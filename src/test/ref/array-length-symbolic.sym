@@ -1,21 +1,3 @@
-__constant const char ITEM_COUNT = 3
-__constant const char ITEM_SIZE = 5
-__constant char items[ITEM_COUNT*ITEM_SIZE] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
-void main()
-char main::$0 // reg byte a 202.0
-char main::$1 // reg byte a 202.0
-char *main::cur_item
-char *main::cur_item#1 // cur_item zp[2]:2 7.333333333333333
-char *main::cur_item#4 // cur_item zp[2]:2 17.571428571428573
-char main::item
-char main::item#1 // reg byte x 16.5
-char main::item#4 // reg byte x 15.375
-char main::sub
-char main::sub#1 // reg byte y 151.5
-char main::sub#2 // reg byte y 101.0
 
-reg byte x [ main::item#4 main::item#1 ]
-zp[2]:2 [ main::cur_item#4 main::cur_item#1 ]
-reg byte y [ main::sub#2 main::sub#1 ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

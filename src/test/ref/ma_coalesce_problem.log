@@ -40,16 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant const char SINTABLE[$100] = kickasm {{ .for(var i=0;i<$100;i++)
-        .byte round(127.5+127.5*sin(2*PI*i/256))
- }}
-void __start()
-__loadstore char c1A = 0
-void main()
-bool main::$0
-__loadstore char main::c1a
-__loadstore char main::i
 
 Adding number conversion cast (unumber) $28 in main::$0 = main::i < $28
 Adding number conversion cast (unumber) 4 in main::c1a = main::c1a + 4
@@ -114,10 +104,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore char c1A = 0 // 4.125
-void main()
-__loadstore char main::c1a // 52.33333333333333
-__loadstore char main::i // 83.0
 
 Initial phi equivalence classes
 Added variable main::c1a to live range equivalence class [ main::c1a ]
@@ -232,19 +218,9 @@ Removing instruction __b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant const char SINTABLE[$100] = kickasm {{ .for(var i=0;i<$100;i++)
-        .byte round(127.5+127.5*sin(2*PI*i/256))
- }}
-__loadstore char c1A = 0 // mem[1] 4.125
-void main()
-__loadstore char main::c1a // mem[1] 52.33333333333333
-__loadstore char main::i // mem[1] 83.0
 
-mem[1] [ main::c1a ]
-mem[1] [ main::i ]
-mem[1] [ c1A ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 4770
@@ -320,3 +296,8 @@ SINTABLE:
   // Plasma state variables
   c1A: .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

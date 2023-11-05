@@ -126,90 +126,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char HEXADECIMAL = $10
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall void cputc(char x)
-__constant char cputc::OFFSET_STACK_X = 0
-char cputc::x
-char cputc::x#0
-void main()
-__constant unsigned int main::pct = $156
-__constant char main::str[$e] = "Commodore is "
-__constant char main::str1[6] = " cool"
-__constant const char printf_hextab[] = "0123456789abcdef"z
-void printf_str(void (*putc)(char) , char *str)
-bool printf_str::$0
-void (*printf_str::putc)(char)
-void (*printf_str::putc#0)(char)
-void (*printf_str::putc#1)(char)
-char *printf_str::str
-char *printf_str::str#0
-char *printf_str::str#1
-char *printf_str::str#2
-char *printf_str::str#3
-char *printf_str::str#4
-char *printf_str::str#5
-void printf_uint(void (*putc)(char) , unsigned int uvalue , char format_min_length , char format_justify_left , char format_sign_always , char format_zero_padding , char format_upper_case , char format_radix)
-char printf_uint::$0
-char printf_uint::$1
-char printf_uint::$2
-number printf_uint::$3
-char printf_uint::$4
-char printf_uint::$5
-char printf_uint::$6
-number printf_uint::$7
-struct printf_format_number printf_uint::format
-char printf_uint::format_justify_left
-char printf_uint::format_justify_left#0
-char printf_uint::format_min_length
-char printf_uint::format_min_length#0
-char printf_uint::format_radix
-char printf_uint::format_radix#0
-char printf_uint::format_sign_always
-char printf_uint::format_sign_always#0
-char printf_uint::format_upper_case
-char printf_uint::format_upper_case#0
-char printf_uint::format_zero_padding
-char printf_uint::format_zero_padding#0
-void (*printf_uint::putc)(char)
-void (*printf_uint::putc#0)(char)
-unsigned int printf_uint::uvalue
-unsigned int printf_uint::uvalue#0
-unsigned int printf_uint::uvalue#1
-char *screen
-char *screen#0
-char *screen#1
-char *screen#10
-char *screen#11
-char *screen#12
-char *screen#13
-char *screen#14
-char *screen#15
-char *screen#16
-char *screen#17
-char *screen#18
-char *screen#19
-char *screen#2
-char *screen#20
-char *screen#21
-char *screen#22
-char *screen#23
-char *screen#24
-char *screen#25
-char *screen#26
-char *screen#27
-char *screen#3
-char *screen#4
-char *screen#5
-char *screen#6
-char *screen#7
-char *screen#8
-char *screen#9
 
 Adding number conversion cast (unumber) 0 in printf_str::$0 = 0 != *printf_str::str#3
 Adding number conversion cast (unumber) 4 in printf_uint::$1 = printf_uint::$0 >> 4
@@ -415,31 +331,6 @@ printf_uint::@return: scope:[printf_uint]  from printf_uint
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void printf_str(void (*putc)(char) , char *str)
-void (*printf_str::putc)(char)
-char *printf_str::str
-char *printf_str::str#0 // 202.0
-char *printf_str::str#3 // 103.75
-char *printf_str::str#5 // 11.0
-void printf_uint(void (*putc)(char) , unsigned int uvalue , char format_min_length , char format_justify_left , char format_sign_always , char format_zero_padding , char format_upper_case , char format_radix)
-struct printf_format_number printf_uint::format
-char printf_uint::format_justify_left
-char printf_uint::format_min_length
-char printf_uint::format_radix
-char printf_uint::format_sign_always
-char printf_uint::format_upper_case
-char printf_uint::format_zero_padding
-void (*printf_uint::putc)(char)
-unsigned int printf_uint::uvalue
-char *screen
-char *screen#0 // 101.0
-char *screen#1 // 48.0
-char *screen#17 // 3.25
-char *screen#2 // 16.5
-char *screen#27 // 13.0
-char *screen#3 // 16.5
-char *screen#4 // 16.5
 
 Initial phi equivalence classes
 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
@@ -679,44 +570,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant unsigned int STACK_BASE = $103
-void main()
-__constant unsigned int main::pct = $156
-__constant char main::str[$e] = "Commodore is "
-__constant char main::str1[6] = " cool"
-__constant const char printf_hextab[] = "0123456789abcdef"z
-void printf_str(void (*putc)(char) , char *str)
-void (*printf_str::putc)(char)
-char *printf_str::str
-char *printf_str::str#0 // str zp[2]:2 202.0
-char *printf_str::str#3 // str zp[2]:2 103.75
-char *printf_str::str#5 // str zp[2]:2 11.0
-void printf_uint(void (*putc)(char) , unsigned int uvalue , char format_min_length , char format_justify_left , char format_sign_always , char format_zero_padding , char format_upper_case , char format_radix)
-struct printf_format_number printf_uint::format
-char printf_uint::format_justify_left
-char printf_uint::format_min_length
-char printf_uint::format_radix
-char printf_uint::format_sign_always
-char printf_uint::format_upper_case
-char printf_uint::format_zero_padding
-void (*printf_uint::putc)(char)
-unsigned int printf_uint::uvalue
-char *screen
-char *screen#0 // screen zp[2]:4 101.0
-char *screen#1 // screen zp[2]:4 48.0
-char *screen#17 // screen zp[2]:4 3.25
-char *screen#2 // screen zp[2]:4 16.5
-char *screen#27 // screen zp[2]:4 13.0
-char *screen#3 // screen zp[2]:4 16.5
-char *screen#4 // screen zp[2]:4 16.5
 
-zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
-zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 screen#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 697
@@ -879,3 +735,10 @@ printf_uint: {
 .segment Data
   printf_hextab: .text "0123456789abcdef"
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ printf_str::str#3 printf_str::str#5 printf_str::str#0 ]
+zp[2]:4 [ screen#1 screen#27 screen#17 screen#0 screen#2 screen#4 screen#3 ]
+
+Maximum zeropage register consumed: 4 (0x4)

@@ -1,27 +1,3 @@
-__constant char *HEAP_TOP = (char *) 40960
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant char SIZEOF_UNSIGNED_INT = 2
-unsigned int *WORDS
-__constant unsigned int *WORDS#0 = (unsigned int *)malloc::return#0 // WORDS
-void __start()
-char *heap_head
-void main()
-char main::i
-char main::i#1 // reg byte x 151.5
-char main::i#2 // reg byte x 101.0
-unsigned int *main::w
-unsigned int *main::w#1 // w zp[2]:2 67.33333333333333
-unsigned int *main::w#2 // w zp[2]:2 151.5
-void * malloc(unsigned int size)
-char *malloc::mem
-__constant char *malloc::mem#0 = HEAP_TOP-malloc::size#0 // mem
-void *malloc::return
-__constant void *malloc::return#0 = (void *)malloc::mem#0 // return
-unsigned int malloc::size
-__constant unsigned int malloc::size#0 = $200 // size
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::w#2 main::w#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -1,19 +1,3 @@
-__constant char *SCREEN = (char *) 1024
-void main()
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#4 // reg byte x 24.599999999999998
-char main::j
-char main::j#1 // reg byte a 151.5
-char main::j#2 // reg byte a 151.5
-char main::k
-char main::k#1 // reg byte y 16.5
-char main::k#4 // reg byte y 20.499999999999996
-char main::l
-char main::l#1 // l zp[1]:2 151.5
-char main::l#2 // l zp[1]:2 101.0
 
-reg byte x [ main::i#4 main::i#1 ]
-reg byte a [ main::j#2 main::j#1 ]
-reg byte y [ main::k#4 main::k#1 ]
-zp[1]:2 [ main::l#2 main::l#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

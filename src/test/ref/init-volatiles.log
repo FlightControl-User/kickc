@@ -33,10 +33,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-__loadstore volatile char x
 
 Adding number conversion cast (unumber) $32 in main::$0 = x < $32
 Adding number conversion cast (unumber) 0 in x = 0
@@ -99,9 +95,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-__loadstore volatile char x // 63.2
 
 Initial phi equivalence classes
 Added variable x to live range equivalence class [ x ]
@@ -207,12 +200,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void __start()
-void main()
-__loadstore volatile char x // zp[1]:2 63.2
 
-zp[1]:2 [ x ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 153
@@ -270,3 +260,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ x ]
+
+Maximum zeropage register consumed: 2 (0x2)

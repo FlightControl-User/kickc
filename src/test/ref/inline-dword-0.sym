@@ -1,4 +1,3 @@
-void main()
-__constant unsigned long *main::screen = (char *) 1024
-__constant unsigned long main::w = $1234dw=$5678
 
+
+Maximum zeropage register consumed: 0 (0x0)

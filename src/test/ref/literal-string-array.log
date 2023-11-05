@@ -52,38 +52,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char $0[6] = "hello"
-__constant char $1[6] = "cruel"
-__constant char $2[6] = "world"
-__constant void * const NUL = (void *)0
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_POINTER = 2
-void __start()
-void main()
-bool main::$0
-bool main::$1
-char *main::c
-char *main::c#0
-char *main::c#1
-char *main::c#2
-char *main::c#3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char **main::msg
-char **main::msg#0
-char **main::msg#1
-char **main::msg#2
-char **main::msg#3
-char **main::msg#4
-char **main::msg#5
-char **main::msg#6
-__constant char *msgs[] = { $0, $1, $2, NUL }
 
 Adding number conversion cast (unumber) 0 in main::$1 = 0 != *main::c#2
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -163,18 +131,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::c
-char *main::c#0 // 22.0
-char *main::c#1 // 202.0
-char *main::c#2 // 103.75
-char main::i
-char main::i#1 // 101.0
-char main::i#2 // 81.25
-char main::i#4 // 7.333333333333333
-char **main::msg
-char **main::msg#1 // 22.0
-char **main::msg#2 // 5.5
 
 Initial phi equivalence classes
 [ main::msg#2 main::msg#1 ]
@@ -345,30 +301,9 @@ Removing instruction __b1_from___b5:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char $0[6] = "hello"
-__constant char $1[6] = "cruel"
-__constant char $2[6] = "world"
-__constant void * const NUL = (void *) 0
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_POINTER = 2
-void main()
-char *main::c
-char *main::c#0 // c zp[2]:2 22.0
-char *main::c#1 // c zp[2]:2 202.0
-char *main::c#2 // c zp[2]:2 103.75
-char main::i
-char main::i#1 // reg byte x 101.0
-char main::i#2 // reg byte x 81.25
-char main::i#4 // reg byte x 7.333333333333333
-char **main::msg
-char **main::msg#1 // msg zp[2]:4 22.0
-char **main::msg#2 // msg zp[2]:4 5.5
-__constant char *msgs[] = { $0, $1, $2, NUL }
 
-zp[2]:4 [ main::msg#2 main::msg#1 ]
-reg byte x [ main::i#4 main::i#2 main::i#1 ]
-zp[2]:2 [ main::c#2 main::c#0 main::c#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 4961
@@ -481,3 +416,10 @@ main: {
   __2: .text "world"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::msg#2 main::msg#1 ]
+zp[2]:2 [ main::c#2 main::c#0 main::c#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

@@ -1,11 +1,3 @@
-void main()
-char main::getScreen1_id
-char *main::getScreen1_return
-char *main::getScreen1_return#0 // getScreen1_return zp[2]:2 4.0
-char *main::screen
-char *main::spritePtr1_return
-char *main::spritePtr1_return#0 // spritePtr1_return zp[2]:2 4.0
-char *main::spritePtr1_screen
-__constant char *screens[] = { (char *) 1024, (char *) 5120 }
 
-zp[2]:2 [ main::getScreen1_return#0 main::spritePtr1_return#0 ]
+
+Maximum zeropage register consumed: 0 (0x0)

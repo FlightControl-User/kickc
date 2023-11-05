@@ -169,82 +169,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void bool_and()
-number bool_and::$1
-bool bool_and::$4
-char bool_and::i
-char bool_and::i#0
-char bool_and::i#1
-char bool_and::i#2
-char bool_and::i#3
-char bool_and::i#4
-char bool_and::i#5
-bool bool_and::o1
-bool bool_and::o1#0
-bool bool_and::o2
-bool bool_and::o2#0
-bool bool_and::o3
-bool bool_and::o3#0
-__constant char * const bool_and::screen = (char *)$400
-void bool_complex()
-number bool_complex::$1
-bool bool_complex::$4
-bool bool_complex::$7
-char bool_complex::i
-char bool_complex::i#0
-char bool_complex::i#1
-char bool_complex::i#2
-char bool_complex::i#3
-char bool_complex::i#4
-char bool_complex::i#5
-bool bool_complex::o1
-bool bool_complex::o1#0
-bool bool_complex::o2
-bool bool_complex::o2#0
-bool bool_complex::o3
-bool bool_complex::o3#0
-bool bool_complex::o4
-bool bool_complex::o4#0
-bool bool_complex::o5
-bool bool_complex::o5#0
-__constant char * const bool_complex::screen = (char *)$478
-void bool_not()
-number bool_not::$1
-bool bool_not::$3
-bool bool_not::$5
-char bool_not::i
-char bool_not::i#0
-char bool_not::i#1
-char bool_not::i#2
-char bool_not::i#3
-char bool_not::i#4
-char bool_not::i#5
-bool bool_not::o1
-bool bool_not::o1#0
-bool bool_not::o2
-bool bool_not::o2#0
-bool bool_not::o3
-bool bool_not::o3#0
-__constant char * const bool_not::screen = (char *)$450
-void bool_or()
-number bool_or::$1
-bool bool_or::$4
-char bool_or::i
-char bool_or::i#0
-char bool_or::i#1
-char bool_or::i#2
-char bool_or::i#3
-char bool_or::i#4
-char bool_or::i#5
-bool bool_or::o1
-bool bool_or::o1#0
-bool bool_or::o2
-bool bool_or::o2#0
-bool bool_or::o3
-bool bool_or::o3#0
-__constant char * const bool_or::screen = (char *)$428
-void main()
 
 Adding number conversion cast (unumber) $a in bool_and::o1#0 = bool_and::i#2 < $a
 Adding number conversion cast (unumber) 1 in bool_and::$1 = bool_and::i#2 & 1
@@ -544,43 +468,6 @@ bool_complex::@4: scope:[bool_complex]  from bool_complex::@5 bool_complex::@7
 
 
 VARIABLE REGISTER WEIGHTS
-void bool_and()
-char bool_and::$1 // 101.0
-char bool_and::i
-char bool_and::i#1 // 151.5
-char bool_and::i#2 // 100.99999999999999
-bool bool_and::o1
-bool bool_and::o2
-bool bool_and::o3
-void bool_complex()
-char bool_complex::$1 // 202.0
-char bool_complex::i
-char bool_complex::i#1 // 151.5
-char bool_complex::i#2 // 60.6
-bool bool_complex::o1
-bool bool_complex::o1#0 // 60.599999999999994
-bool bool_complex::o2
-bool bool_complex::o2#0 // 75.75
-bool bool_complex::o3
-bool bool_complex::o4
-bool bool_complex::o5
-void bool_not()
-char bool_not::$1 // 101.0
-char bool_not::i
-char bool_not::i#1 // 151.5
-char bool_not::i#2 // 100.99999999999999
-bool bool_not::o1
-bool bool_not::o2
-bool bool_not::o3
-void bool_or()
-char bool_or::$1 // 101.0
-char bool_or::i
-char bool_or::i#1 // 151.5
-char bool_or::i#2 // 100.99999999999999
-bool bool_or::o1
-bool bool_or::o2
-bool bool_or::o3
-void main()
 
 Initial phi equivalence classes
 [ bool_and::i#2 bool_and::i#1 ]
@@ -1028,59 +915,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void bool_and()
-char bool_and::$1 // reg byte a 101.0
-char bool_and::i
-char bool_and::i#1 // reg byte x 151.5
-char bool_and::i#2 // reg byte x 100.99999999999999
-bool bool_and::o1
-bool bool_and::o2
-bool bool_and::o3
-__constant char * const bool_and::screen = (char *) 1024
-void bool_complex()
-char bool_complex::$1 // reg byte a 202.0
-char bool_complex::i
-char bool_complex::i#1 // reg byte y 151.5
-char bool_complex::i#2 // reg byte y 60.6
-bool bool_complex::o1
-bool bool_complex::o1#0 // reg byte x 60.599999999999994
-bool bool_complex::o2
-bool bool_complex::o2#0 // reg byte a 75.75
-bool bool_complex::o3
-bool bool_complex::o4
-bool bool_complex::o5
-__constant char * const bool_complex::screen = (char *) 1144
-void bool_not()
-char bool_not::$1 // reg byte a 101.0
-char bool_not::i
-char bool_not::i#1 // reg byte x 151.5
-char bool_not::i#2 // reg byte x 100.99999999999999
-bool bool_not::o1
-bool bool_not::o2
-bool bool_not::o3
-__constant char * const bool_not::screen = (char *) 1104
-void bool_or()
-char bool_or::$1 // reg byte a 101.0
-char bool_or::i
-char bool_or::i#1 // reg byte x 151.5
-char bool_or::i#2 // reg byte x 100.99999999999999
-bool bool_or::o1
-bool bool_or::o2
-bool bool_or::o3
-__constant char * const bool_or::screen = (char *) 1064
-void main()
 
-reg byte x [ bool_and::i#2 bool_and::i#1 ]
-reg byte x [ bool_or::i#2 bool_or::i#1 ]
-reg byte x [ bool_not::i#2 bool_not::i#1 ]
-reg byte y [ bool_complex::i#2 bool_complex::i#1 ]
-reg byte a [ bool_and::$1 ]
-reg byte a [ bool_or::$1 ]
-reg byte a [ bool_not::$1 ]
-reg byte x [ bool_complex::o1#0 ]
-reg byte a [ bool_complex::$1 ]
-reg byte a [ bool_complex::o2#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1899
@@ -1344,3 +1181,8 @@ bool_complex: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

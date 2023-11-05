@@ -56,50 +56,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_CHAR = 1
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-unsigned int main::$0
-unsigned int main::$1
-unsigned int main::$10
-char main::$11
-unsigned int main::$12
-unsigned int main::$13
-char main::$14
-unsigned int main::$15
-unsigned int main::$16
-char main::$17
-char main::$18
-char main::$19
-char main::$2
-char main::$20
-char main::$21
-char main::$22
-char main::$23
-unsigned int main::$3
-unsigned int main::$4
-char main::$5
-unsigned int main::$6
-unsigned int main::$7
-char main::$8
-unsigned int main::$9
-__constant char main::ba[3] = { fill( 3, 0) }
-__constant char main::bb[main::sz+2] = { fill( main::sz+2, 0) }
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-__constant char main::sa[] = "camelot"
-__constant char main::sb[] = { 'a', 'b', 'c', 0 }
-__constant const char main::sz = 7
-__constant unsigned int main::wa[3] = { fill( 3, 0) }
-__constant unsigned int main::wb[] = { 1, 2, 3, 4 }
 
 Adding number conversion cast (unumber) 2 in 
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -298,8 +254,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -371,14 +325,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_CHAR = 1
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-char main::idx
-__constant const char main::sz = 7
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 42
@@ -433,3 +382,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

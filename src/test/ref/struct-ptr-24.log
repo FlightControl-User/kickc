@@ -53,24 +53,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void PrintName(struct fileentry *file)
-bool PrintName::$0
-bool PrintName::$1
-struct fileentry *PrintName::file
-struct fileentry *PrintName::file#0
-struct fileentry *PrintName::file#1
-__constant char SIZEOF_STRUCT_FILEENTRY = 2
-void __start()
-__constant struct fileentry *dir = (struct fileentry *) 0
-__constant struct fileentry *filesEnd = (struct fileentry *) 0
-void main()
-bool main::$0
-struct fileentry *main::file
-struct fileentry *main::file#0
-struct fileentry *main::file#1
-struct fileentry *main::file#2
-struct fileentry *main::file#3
-struct fileentry *main::file#4
 
 Adding number conversion cast (unumber) 1 in *((char *)$c7) = 1
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -145,13 +127,6 @@ PrintName::@return: scope:[PrintName]  from PrintName PrintName::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void PrintName(struct fileentry *file)
-struct fileentry *PrintName::file
-struct fileentry *PrintName::file#0 // 112.0
-void main()
-struct fileentry *main::file
-struct fileentry *main::file#1 // 22.0
-struct fileentry *main::file#2 // 11.0
 
 Initial phi equivalence classes
 [ main::file#2 main::file#1 ]
@@ -287,19 +262,9 @@ Removing instruction __b1:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void PrintName(struct fileentry *file)
-struct fileentry *PrintName::file
-struct fileentry *PrintName::file#0 // file zp[2]:2 112.0
-__constant char SIZEOF_STRUCT_FILEENTRY = 2
-__constant struct fileentry *dir = (struct fileentry *) 0
-__constant struct fileentry *filesEnd = (struct fileentry *) 0
-void main()
-struct fileentry *main::file
-struct fileentry *main::file#1 // file zp[2]:2 22.0
-struct fileentry *main::file#2 // file zp[2]:2 11.0
 
-zp[2]:2 [ main::file#2 main::file#1 PrintName::file#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 527
@@ -386,3 +351,9 @@ PrintName: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::file#2 main::file#1 PrintName::file#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

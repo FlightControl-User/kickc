@@ -33,19 +33,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_POINTER = 2
-void __start()
-__constant char *levelRowOff[$1f] = { 1, 2, 3 }
-void main()
-unsigned int main::$0
-unsigned int main::$1
-bool main::$2
-char main::$3
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
 
 Simplifying constant pointer cast (char *) 12345
 Successful SSA optimization PassNCastSimplification
@@ -116,11 +103,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$3 // 22.0
-char main::c
-char main::c#1 // 22.0
-char main::c#2 // 11.0
 
 Initial phi equivalence classes
 [ main::c#2 main::c#1 ]
@@ -212,17 +194,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_POINTER = 2
-__constant char *levelRowOff[$1f] = { 1, 2, 3 }
-void main()
-char main::$3 // reg byte a 22.0
-char main::c
-char main::c#1 // reg byte x 22.0
-char main::c#2 // reg byte x 11.0
 
-reg byte x [ main::c#2 main::c#1 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 321
@@ -281,3 +255,8 @@ main: {
   levelRowOff: .word 1, 2, 3
   .fill 2*$1c, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

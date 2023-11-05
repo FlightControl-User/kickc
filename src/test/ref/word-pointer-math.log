@@ -38,28 +38,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-unsigned int *main::$0
-char main::$1
-char main::$2
-bool main::$3
-char main::$4
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-unsigned int main::w
-unsigned int main::w#0
-__constant unsigned int main::words[] = { $3130, $3332, $3534, $3736 }
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -132,20 +110,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 22.0
-char main::$2 // 22.0
-char main::$4 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 3.3000000000000003
-char main::idx
-char main::idx#1 // 11.0
-char main::idx#2 // 22.0
-char main::idx#3 // 7.333333333333333
-char main::idx#4 // 6.6000000000000005
-unsigned int main::w
-unsigned int main::w#0 // 8.25
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -300,32 +264,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // reg byte a 22.0
-char main::$2 // reg byte a 22.0
-char main::$4 // reg byte a 22.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 3.3000000000000003
-char main::idx
-char main::idx#1 // reg byte y 11.0
-char main::idx#2 // reg byte a 22.0
-char main::idx#3 // idx zp[1]:2 7.333333333333333
-char main::idx#4 // idx zp[1]:2 6.6000000000000005
-unsigned int main::w
-unsigned int main::w#0 // w zp[2]:3 8.25
-__constant unsigned int main::words[] = { $3130, $3332, $3534, $3736 }
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[1]:2 [ main::idx#4 main::idx#3 ]
-reg byte a [ main::$4 ]
-zp[2]:3 [ main::w#0 ]
-reg byte a [ main::$1 ]
-reg byte y [ main::idx#1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::idx#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 671
@@ -411,3 +352,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::idx#4 main::idx#3 ]
+zp[2]:3 [ main::w#0 ]
+
+Maximum zeropage register consumed: 3 (0x3)

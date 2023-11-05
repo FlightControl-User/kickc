@@ -72,35 +72,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *BG_COLOR = (char *)$d021
-__constant char *SCREEN = (char *)$400
-void __start()
-__constant char base[$100] = { fill( $100, 0) }
-void fillscreen(char c)
-char *fillscreen::$0
-bool fillscreen::$1
-char fillscreen::$2
-char fillscreen::c
-char fillscreen::c#0
-char fillscreen::c#1
-char fillscreen::c#2
-char fillscreen::c#3
-char fillscreen::i
-char fillscreen::i#0
-char fillscreen::i#1
-char fillscreen::i#2
-char fillscreen::i#3
-char *fillscreen::screen
-char *fillscreen::screen#0
-char *fillscreen::screen#1
-char *fillscreen::screen#2
-char *fillscreen::screen#3
-void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
 
 Adding number conversion cast (unumber) $3e8 in fillscreen::$0 = SCREEN + $3e8
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -217,20 +188,6 @@ fillscreen::@2: scope:[fillscreen]  from fillscreen::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void fillscreen(char c)
-char fillscreen::$2 // 20002.0
-char fillscreen::c
-char fillscreen::c#0 // 1251.5
-char fillscreen::i
-char fillscreen::i#1 // 10001.0
-char fillscreen::i#2 // 7500.75
-char *fillscreen::screen
-char *fillscreen::screen#1 // 20002.0
-char *fillscreen::screen#2 // 8000.8
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -419,30 +376,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *BG_COLOR = (char *) 53281
-__constant char *SCREEN = (char *) 1024
-__constant char base[$100] = { fill( $100, 0) }
-void fillscreen(char c)
-char fillscreen::$2 // reg byte a 20002.0
-char fillscreen::c
-char fillscreen::c#0 // c zp[1]:4 1251.5
-char fillscreen::i
-char fillscreen::i#1 // reg byte x 10001.0
-char fillscreen::i#2 // reg byte x 7500.75
-char *fillscreen::screen
-char *fillscreen::screen#1 // screen zp[2]:2 20002.0
-char *fillscreen::screen#2 // screen zp[2]:2 8000.8
-void main()
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ]
-reg byte x [ fillscreen::i#2 fillscreen::i#1 ]
-zp[1]:4 [ fillscreen::c#0 ]
-reg byte a [ fillscreen::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6777
@@ -563,3 +499,10 @@ fillscreen: {
 .segment DataHigh
   base: .fill $100, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ fillscreen::screen#2 fillscreen::screen#1 ]
+zp[1]:4 [ fillscreen::c#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)

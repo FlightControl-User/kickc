@@ -31,17 +31,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-__constant unsigned int entities[$19] = { fill( $19, 0) }
-void main()
-bool main::$0
-unsigned int main::$1
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-unsigned int main::i#3
 
 Adding number conversion cast (unumber) $19 in main::$0 = main::i#2 < $19
 Adding number conversion cast (unumber) 7 in entities[main::$1] = 7
@@ -107,12 +96,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::$1 // 22.0
-unsigned int *main::$2 // 22.0
-unsigned int main::i
-unsigned int main::i#1 // 22.0
-unsigned int main::i#2 // 8.8
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -161,9 +144,9 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     .label i = 4
-    .label __2 = 2
+    .label main__2 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -191,25 +174,25 @@ main: {
     // [4] main::$1 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     // [5] main::$2 = entities + main::$1 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __2
+    lda.z main__2
     clc
     adc #<entities
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc #>entities
-    sta.z __2+1
+    sta.z main__2+1
     // [6] *main::$2 = 7 -- _deref_pwuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__2),y
+    sta (main__2),y
     tya
     iny
-    sta (__2),y
+    sta (main__2),y
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -236,17 +219,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int entities[$19] = { fill( $19, 0) }
-void main()
-unsigned int main::$1 // zp[2]:2 22.0
-unsigned int *main::$2 // zp[2]:2 22.0
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:4 22.0
-unsigned int main::i#2 // i zp[2]:4 8.8
 
-zp[2]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::$1 main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 911
@@ -267,9 +242,9 @@ Score: 911
 .segment Code
   // main
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     .label i = 4
-    .label __2 = 2
+    .label main__2 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -295,25 +270,25 @@ main: {
     // [4] main::$1 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     rol
-    sta.z __1+1
+    sta.z main__1+1
     // [5] main::$2 = entities + main::$1 -- pwuz1=pwuc1_plus_vwuz1 
-    lda.z __2
+    lda.z main__2
     clc
     adc #<entities
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc #>entities
-    sta.z __2+1
+    sta.z main__2+1
     // [6] *main::$2 = 7 -- _deref_pwuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__2),y
+    sta (main__2),y
     tya
     iny
-    sta (__2),y
+    sta (main__2),y
     // for(unsigned short i=0;i<NUM_ENTITIES;i++)
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -328,3 +303,10 @@ main: {
 .segment Data
   entities: .fill 2*$19, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::i#2 main::i#1 ]
+zp[2]:2 [ main::$1 main::$2 ]
+
+Maximum zeropage register consumed: 4 (0x4)

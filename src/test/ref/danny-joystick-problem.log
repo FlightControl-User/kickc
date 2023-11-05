@@ -24,13 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-char main::port4Value
-char main::port4Value#0
 
 Adding number conversion cast (unumber) $7f in *((char *)CIA2+OFFSET_STRUCT_MOS6526_CIA_PORT_B) = *((char *)CIA2+OFFSET_STRUCT_MOS6526_CIA_PORT_B) & $7f
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -65,9 +58,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::port4Value
-char main::port4Value#0 // 4.0
 
 Initial phi equivalence classes
 Added variable main::port4Value#0 to live range equivalence class [ main::port4Value#0 ]
@@ -138,15 +128,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::port4Value
-char main::port4Value#0 // reg byte a 4.0
 
-reg byte a [ main::port4Value#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 26
@@ -192,3 +176,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

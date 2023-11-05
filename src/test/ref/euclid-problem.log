@@ -54,28 +54,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-bool main::$1
-char main::$2
-char main::$3
-char main::a
-char main::a#0
-char main::a#1
-char main::a#2
-char main::a#3
-char main::a#4
-char main::a#5
-char main::a#6
-char main::b
-char main::b#0
-char main::b#1
-char main::b#2
-char main::b#3
-char main::b#4
-char main::b#5
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -142,13 +120,6 @@ main::@4: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::a
-char main::a#1 // 22.0
-char main::a#2 // 19.75
-char main::b
-char main::b#1 // 22.0
-char main::b#2 // 19.25
 
 Initial phi equivalence classes
 [ main::a#2 main::a#1 ]
@@ -273,18 +244,9 @@ Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-void main()
-char main::a
-char main::a#1 // a zp[1]:2 22.0
-char main::a#2 // a zp[1]:2 19.75
-char main::b
-char main::b#1 // reg byte x 22.0
-char main::b#2 // reg byte x 19.25
 
-zp[1]:2 [ main::a#2 main::a#1 ]
-reg byte x [ main::b#2 main::b#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 463
@@ -358,3 +320,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::a#2 main::a#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

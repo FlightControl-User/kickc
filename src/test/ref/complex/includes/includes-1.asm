@@ -10,12 +10,12 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __0 = 4
+    .label main__0 = 4
     // strlen(STR)
     jsr strlen
     // strlen(STR)
     // SCREEN [0] = (char) strlen(STR)
-    lda.z __0
+    lda.z main__0
     sta SCREEN
     // }
     rts

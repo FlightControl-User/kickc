@@ -58,30 +58,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SCREEN[$100] = (char *)$400
-void __start()
-char cnt
-char cnt#0
-char cnt#1
-char cnt#10
-char cnt#11
-char cnt#12
-char cnt#13
-char cnt#14
-char cnt#15
-char cnt#16
-char cnt#17
-char cnt#18
-char cnt#2
-char cnt#3
-char cnt#4
-char cnt#5
-char cnt#6
-char cnt#7
-char cnt#8
-char cnt#9
-void inccnt()
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = cnt#0
 Adding number conversion cast (unumber) 1 in SCREEN[1] = cnt#3
@@ -163,13 +139,6 @@ inccnt::@return: scope:[inccnt]  from inccnt
 
 
 VARIABLE REGISTER WEIGHTS
-char cnt
-char cnt#1 // 4.0
-char cnt#12 // 4.0
-char cnt#13 // 13.0
-char cnt#14 // 3.4000000000000004
-void inccnt()
-void main()
 
 Initial phi equivalence classes
 [ cnt#13 cnt#1 ]
@@ -270,19 +239,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SCREEN[$100] = (char *) 1024
-char cnt
-char cnt#1 // reg byte x 4.0
-char cnt#12 // reg byte x 4.0
-char cnt#13 // reg byte x 13.0
-char cnt#14 // reg byte x 3.4000000000000004
-void inccnt()
-void main()
 
-reg byte x [ cnt#13 cnt#1 ]
-reg byte x [ cnt#12 ]
-reg byte x [ cnt#14 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 40
@@ -344,3 +303,8 @@ inccnt: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

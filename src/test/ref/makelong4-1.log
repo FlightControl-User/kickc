@@ -21,15 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void __start()
-void main()
-unsigned long main::$0
-__constant unsigned long * const main::SCREEN = (unsigned int *)$400
 
 Adding number conversion cast (unumber) 1 in main::$0 = call MAKELONG4(1, 2, 3, 4)
 Adding number conversion cast (unumber) 2 in main::$0 = call MAKELONG4((unumber)1, 2, 3, 4)
@@ -74,12 +65,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -136,15 +121,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void main()
-__constant unsigned long * const main::SCREEN = (unsigned int *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
@@ -182,3 +161,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

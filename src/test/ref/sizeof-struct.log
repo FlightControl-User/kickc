@@ -60,48 +60,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_CIRCLE = 3
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
-unsigned int main::$0
-char main::$1
-char main::$10
-unsigned int main::$11
-unsigned int main::$12
-char main::$13
-char main::$14
-char main::$15
-char main::$16
-char main::$17
-char main::$18
-char main::$19
-unsigned int main::$2
-char main::$3
-unsigned int main::$4
-char main::$5
-unsigned int main::$6
-unsigned int main::$7
-char main::$8
-unsigned int main::$9
-__constant const char main::NUM_CIRCLES = (char)main::NUM_POINTS-1
-__constant const char main::NUM_POINTS = 4
-struct Point main::c_center
-__constant struct Circle main::circles[main::NUM_CIRCLES] = { fill( main::NUM_CIRCLES, 0) }
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#10
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-char main::idx#9
-__constant struct Point main::points[main::NUM_POINTS] = { fill( main::NUM_POINTS, 0) }
 
 Adding number conversion cast (unumber) 1 in 
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -302,9 +260,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-struct Point main::c_center
-char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -391,16 +346,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_CIRCLE = 3
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__constant const char main::NUM_CIRCLES = main::NUM_POINTS-1
-__constant const char main::NUM_POINTS = 4
-struct Point main::c_center
-char main::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
@@ -466,3 +414,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

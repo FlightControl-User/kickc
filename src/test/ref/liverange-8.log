@@ -85,49 +85,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#20
-char idx#21
-char idx#22
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-bool main::$1
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-void out(char c)
-char out::c
-char out::c#0
-char out::c#1
-char out::c#2
-void out2(char c)
-char out2::c
-char out2::c#0
-char out2::c#1
-char out2::c#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -238,22 +195,6 @@ out::@return: scope:[out]  from out
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#15 // 1203.0
-char idx#16 // 211.39999999999998
-char idx#19 // 37.33333333333333
-void main()
-char main::c
-char main::c#1 // 16.5
-char main::c#2 // 11.0
-void out(char c)
-char out::c
-char out::c#0 // 202.0
-char out::c#1 // 202.0
-char out::c#2 // 601.5
-void out2(char c)
-char out2::c
-char out2::c#0 // 71.0
 
 Initial phi equivalence classes
 [ main::c#2 main::c#1 ]
@@ -402,29 +343,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char idx
-char idx#15 // reg byte x 1203.0
-char idx#16 // reg byte x 211.39999999999998
-char idx#19 // reg byte x 37.33333333333333
-void main()
-char main::c
-char main::c#1 // reg byte a 16.5
-char main::c#2 // reg byte a 11.0
-void out(char c)
-char out::c
-char out::c#0 // reg byte a 202.0
-char out::c#1 // reg byte a 202.0
-char out::c#2 // reg byte a 601.5
-void out2(char c)
-char out2::c
-char out2::c#0 // reg byte a 71.0
 
-reg byte a [ main::c#2 main::c#1 ]
-reg byte x [ idx#15 idx#19 idx#16 ]
-reg byte a [ out::c#2 out::c#0 out::c#1 ]
-reg byte a [ out2::c#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 222
@@ -512,3 +433,8 @@ out: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

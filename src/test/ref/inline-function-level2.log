@@ -168,129 +168,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-char *cur_line
-char *cur_line#0
-char *cur_line#1
-char *cur_line#10
-char *cur_line#11
-char *cur_line#12
-char *cur_line#13
-char *cur_line#14
-char *cur_line#15
-char *cur_line#16
-char *cur_line#17
-char *cur_line#18
-char *cur_line#19
-char *cur_line#2
-char *cur_line#3
-char *cur_line#4
-char *cur_line#5
-char *cur_line#6
-char *cur_line#7
-char *cur_line#8
-char *cur_line#9
-void main()
-bool main::$2
-bool main::line1_$1
-char main::line1_$2
-char main::line1_ch
-char main::line1_ch#0
-char main::line1_ch#1
-char main::line1_ch#2
-char main::line1_ch#3
-char main::line1_ch#4
-char main::line1_ch#5
-char main::line1_i
-char main::line1_i#0
-char main::line1_i#1
-char main::line1_i#2
-char main::line1_i#3
-char main::line1_i#4
-char main::line1_i#5
-unsigned int main::line1_pos
-unsigned int main::line1_pos#0
-unsigned int main::line1_pos#1
-unsigned int main::line1_pos#2
-unsigned int main::line1_pos#3
-unsigned int main::line1_pos#4
-unsigned int main::line1_pos#5
-char main::line1_xadd
-char main::line1_xadd#0
-char main::line1_xadd#1
-char main::line1_xadd#2
-char main::line1_xadd#3
-char main::line1_xadd#4
-char main::line1_xadd#5
-char main::line1_xpos
-char main::line1_xpos#0
-char main::line1_xpos#1
-char main::line1_ysize
-char main::line1_ysize#0
-char main::line1_ysize#1
-char main::line1_ysize#2
-char main::line1_ysize#3
-char main::line1_ysize#4
-char main::line1_ysize#5
-bool main::line2_$1
-char main::line2_$2
-char main::line2_ch
-char main::line2_ch#0
-char main::line2_ch#1
-char main::line2_ch#2
-char main::line2_ch#3
-char main::line2_ch#4
-char main::line2_ch#5
-char main::line2_i
-char main::line2_i#0
-char main::line2_i#1
-char main::line2_i#2
-char main::line2_i#3
-char main::line2_i#4
-char main::line2_i#5
-unsigned int main::line2_pos
-unsigned int main::line2_pos#0
-unsigned int main::line2_pos#1
-unsigned int main::line2_pos#2
-unsigned int main::line2_pos#3
-unsigned int main::line2_pos#4
-unsigned int main::line2_pos#5
-char main::line2_xadd
-char main::line2_xadd#0
-char main::line2_xadd#1
-char main::line2_xadd#2
-char main::line2_xadd#3
-char main::line2_xadd#4
-char main::line2_xadd#5
-char main::line2_xpos
-char main::line2_xpos#0
-char main::line2_xpos#1
-char main::line2_ysize
-char main::line2_ysize#0
-char main::line2_ysize#1
-char main::line2_ysize#2
-char main::line2_ysize#3
-char main::line2_ysize#4
-char main::line2_ysize#5
-char *main::plot1_$0
-char main::plot1_ch
-char main::plot1_ch#0
-char main::plot1_ch#1
-char main::plot1_xpos
-char main::plot1_xpos#0
-char main::plot1_xpos#1
-char *main::plot2_$0
-char main::plot2_ch
-char main::plot2_ch#0
-char main::plot2_ch#1
-char main::plot2_xpos
-char main::plot2_xpos#0
-char main::plot2_xpos#1
-char *main::sc
-char *main::sc#0
-char *main::sc#1
-char *main::sc#2
-char *main::sc#3
 
 Adding number conversion cast (unumber) $400+$3e8 in main::$2 = main::sc#2 < $400+$3e8
 Adding number conversion cast (unumber) 2 in main::line1_xpos#0 = 2
@@ -533,41 +410,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char *cur_line
-char *cur_line#1 // 11.0
-char *cur_line#10 // 6.6000000000000005
-char *cur_line#15 // 6.6000000000000005
-char *cur_line#3 // 11.0
-void main()
-char main::line1_ch
-char main::line1_i
-char main::line1_i#1 // 22.0
-char main::line1_i#2 // 5.5
-unsigned int main::line1_pos
-unsigned int main::line1_pos#1 // 7.333333333333333
-unsigned int main::line1_pos#2 // 8.25
-char main::line1_xadd
-char main::line1_xpos
-char main::line1_ysize
-char main::line2_ch
-char main::line2_i
-char main::line2_i#1 // 22.0
-char main::line2_i#2 // 5.5
-unsigned int main::line2_pos
-unsigned int main::line2_pos#1 // 7.333333333333333
-unsigned int main::line2_pos#2 // 8.25
-char main::line2_xadd
-char main::line2_xpos
-char main::line2_ysize
-char main::plot1_ch
-char main::plot1_xpos
-char main::plot1_xpos#0 // 22.0
-char main::plot2_ch
-char main::plot2_xpos
-char main::plot2_xpos#0 // 22.0
-char *main::sc
-char *main::sc#1 // 22.0
-char *main::sc#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::sc#2 main::sc#1 ]
@@ -867,58 +709,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char *cur_line
-char *cur_line#1 // cur_line zp[2]:2 11.0
-char *cur_line#10 // cur_line_1 zp[2]:4 6.6000000000000005
-char *cur_line#15 // cur_line zp[2]:2 6.6000000000000005
-char *cur_line#3 // cur_line_1 zp[2]:4 11.0
-void main()
-char main::line1_ch
-__constant char main::line1_ch#0 = '*' // line1_ch
-char main::line1_i
-char main::line1_i#1 // reg byte x 22.0
-char main::line1_i#2 // reg byte x 5.5
-unsigned int main::line1_pos
-unsigned int main::line1_pos#1 // line1_pos zp[2]:4 7.333333333333333
-unsigned int main::line1_pos#2 // line1_pos zp[2]:4 8.25
-char main::line1_xadd
-__constant char main::line1_xadd#0 = $40 // line1_xadd
-char main::line1_xpos
-__constant char main::line1_xpos#0 = 2 // line1_xpos
-char main::line1_ysize
-__constant char main::line1_ysize#0 = $a // line1_ysize
-char main::line2_ch
-__constant char main::line2_ch#0 = '.' // line2_ch
-char main::line2_i
-char main::line2_i#1 // reg byte x 22.0
-char main::line2_i#2 // reg byte x 5.5
-unsigned int main::line2_pos
-unsigned int main::line2_pos#1 // line2_pos zp[2]:6 7.333333333333333
-unsigned int main::line2_pos#2 // line2_pos zp[2]:6 8.25
-char main::line2_xadd
-__constant char main::line2_xadd#0 = $80 // line2_xadd
-char main::line2_xpos
-__constant char main::line2_xpos#0 = 4 // line2_xpos
-char main::line2_ysize
-__constant char main::line2_ysize#0 = $f // line2_ysize
-char main::plot1_ch
-char main::plot1_xpos
-char main::plot1_xpos#0 // reg byte a 22.0
-char main::plot2_ch
-char main::plot2_xpos
-char main::plot2_xpos#0 // reg byte y 22.0
-char *main::sc
-char *main::sc#1 // sc zp[2]:2 22.0
-char *main::sc#2 // sc zp[2]:2 14.666666666666666
 
-reg byte x [ main::line1_i#2 main::line1_i#1 ]
-zp[2]:2 [ cur_line#15 cur_line#1 main::sc#2 main::sc#1 ]
-reg byte x [ main::line2_i#2 main::line2_i#1 ]
-zp[2]:6 [ main::line2_pos#2 main::line2_pos#1 ]
-zp[2]:4 [ cur_line#10 cur_line#3 main::line1_pos#2 main::line1_pos#1 ]
-reg byte y [ main::plot2_xpos#0 ]
-reg byte a [ main::plot1_xpos#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2106
@@ -1109,3 +902,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ cur_line#15 cur_line#1 main::sc#2 main::sc#1 ]
+zp[2]:6 [ main::line2_pos#2 main::line2_pos#1 ]
+zp[2]:4 [ cur_line#10 cur_line#3 main::line1_pos#2 main::line1_pos#1 ]
+
+Maximum zeropage register consumed: 6 (0x6)

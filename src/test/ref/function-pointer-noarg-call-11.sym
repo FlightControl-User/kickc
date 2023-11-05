@@ -1,7 +1,3 @@
-void (*funcPointer)()
-void main()
-__stackcall void myFunc()
-__constant char * const myFunc::BORDER_COLOR = (char *) 53280
-__stackcall void myFunc2()
-__constant char * const myFunc2::BG_COLOR = (char *) 53281
 
+
+Maximum zeropage register consumed: 0 (0x0)

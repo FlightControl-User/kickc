@@ -1,5 +1,3 @@
-void main()
-__constant char *main::SCREEN = (char *) 1024
-char main::line
-char main::x
 
+
+Maximum zeropage register consumed: 0 (0x0)

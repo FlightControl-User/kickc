@@ -1,6 +1,3 @@
-char f()
-char f::return
-__constant char f::return#0 = 7 // return
-void main()
-__constant char * const main::SCREEN = (char *) 1024
 
+
+Maximum zeropage register consumed: 0 (0x0)

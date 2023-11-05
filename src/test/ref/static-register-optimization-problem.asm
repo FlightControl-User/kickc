@@ -13,7 +13,7 @@ main: {
     .label screen = $400
     .label lasti = 6
     .label i = 2
-    .label __1 = 4
+    .label main__1 = 4
     lda #<-1
     sta.z lasti
     sta.z lasti+1
@@ -38,13 +38,13 @@ main: {
     lda #<screen
     clc
     adc.z i
-    sta.z __1
+    sta.z main__1
     lda #>screen
     adc.z i+1
-    sta.z __1+1
+    sta.z main__1+1
     lda.z lasti
     ldy #0
-    sta (__1),y
+    sta (main__1),y
     // lasti = i
     lda.z i
     sta.z lasti

@@ -25,10 +25,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant unsigned int **p1 = (unsigned int **) 0
-__constant unsigned int **p2 = (unsigned int **) 0
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -54,7 +50,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -114,11 +109,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant unsigned int **p1 = (unsigned int **) 0
-__constant unsigned int **p2 = (unsigned int **) 0
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 45
@@ -161,3 +154,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

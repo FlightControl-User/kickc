@@ -55,37 +55,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_LONG = 4
-void __start()
-void main()
-unsigned long main::$0
-unsigned long main::$1
-number main::$2
-number main::$3
-__constant unsigned long *main::screen = (unsigned long *)$400
-unsigned int main::w
-unsigned int main::w#0
-unsigned int main::w#1
-unsigned long mul16u(unsigned int b , unsigned int a)
-unsigned long mul16u::$0
-unsigned int mul16u::a
-unsigned int mul16u::a#0
-unsigned int mul16u::a#1
-unsigned int mul16u::a#2
-unsigned int mul16u::b
-unsigned int mul16u::b#0
-unsigned int mul16u::b#1
-unsigned int mul16u::b#2
-unsigned long mul16u::mb
-unsigned long mul16u::mb#0
-unsigned long mul16u::return
-unsigned long mul16u::return#0
-unsigned long mul16u::return#1
-unsigned long mul16u::return#2
-unsigned long mul16u::return#3
-unsigned long mul16u::return#4
-unsigned long mul16u::return#5
-unsigned long mul16u::return#6
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_UNSIGNED_LONG
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)0 * SIZEOF_UNSIGNED_LONG
@@ -193,21 +162,6 @@ mul16u::@return: scope:[mul16u]  from mul16u
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned long main::$0 // 4.0
-unsigned long main::$1 // 4.0
-unsigned int main::w
-unsigned long mul16u(unsigned int b , unsigned int a)
-unsigned int mul16u::a
-unsigned int mul16u::a#2 // 5.5
-unsigned int mul16u::b
-unsigned int mul16u::b#2
-unsigned long mul16u::mb
-unsigned long mul16u::mb#0 // 22.0
-unsigned long mul16u::return
-unsigned long mul16u::return#0 // 4.0
-unsigned long mul16u::return#1 // 4.0
-unsigned long mul16u::return#2 // 3.75
 
 Initial phi equivalence classes
 [ mul16u::b#2 ]
@@ -288,8 +242,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // [1] call mul16u
     // [10] phi from main to mul16u [phi:main->mul16u]
   mul16u_from_main:
@@ -310,13 +264,13 @@ main: {
   __b1:
     // [3] main::$0 = mul16u::return#0
     // [4] *main::screen = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta screen
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1
-    lda.z __0+2
+    lda.z main__0+2
     sta screen+2
-    lda.z __0+3
+    lda.z main__0+3
     sta screen+3
     // [5] call mul16u
     // [10] phi from main::@1 to mul16u [phi:main::@1->mul16u]
@@ -338,13 +292,13 @@ main: {
   __b2:
     // [7] main::$1 = mul16u::return#1
     // [8] *(main::screen+1*SIZEOF_UNSIGNED_LONG) = main::$1 -- _deref_pduc1=vduz1 
-    lda.z __1
+    lda.z main__1
     sta screen+1*SIZEOF_UNSIGNED_LONG
-    lda.z __1+1
+    lda.z main__1+1
     sta screen+1*SIZEOF_UNSIGNED_LONG+1
-    lda.z __1+2
+    lda.z main__1+2
     sta screen+1*SIZEOF_UNSIGNED_LONG+2
-    lda.z __1+3
+    lda.z main__1+3
     sta screen+1*SIZEOF_UNSIGNED_LONG+3
     jmp __breturn
     // main::@return
@@ -404,28 +358,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_LONG = 4
-void main()
-unsigned long main::$0 // zp[4]:2 4.0
-unsigned long main::$1 // zp[4]:2 4.0
-__constant unsigned long *main::screen = (unsigned long *) 1024
-unsigned int main::w
-unsigned long mul16u(unsigned int b , unsigned int a)
-unsigned int mul16u::a
-unsigned int mul16u::a#2 // a zp[2]:6 5.5
-unsigned int mul16u::b
-unsigned int mul16u::b#2 // b zp[2]:8
-unsigned long mul16u::mb
-unsigned long mul16u::mb#0 // mb zp[4]:2 22.0
-unsigned long mul16u::return
-unsigned long mul16u::return#0 // return zp[4]:2 4.0
-unsigned long mul16u::return#1 // return zp[4]:2 4.0
-unsigned long mul16u::return#2 // return zp[4]:2 3.75
 
-zp[2]:8 [ mul16u::b#2 ]
-zp[2]:6 [ mul16u::a#2 ]
-zp[4]:2 [ mul16u::return#0 main::$0 mul16u::return#2 mul16u::return#1 main::$1 mul16u::mb#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 176
@@ -448,8 +383,8 @@ Score: 176
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // mul16u(w, w)
     // [1] call mul16u
     // [10] phi from main to mul16u [phi:main->mul16u]
@@ -470,13 +405,13 @@ main: {
     // [3] main::$0 = mul16u::return#0
     // screen[0] = mul16u(w, w)
     // [4] *main::screen = main::$0 -- _deref_pduc1=vduz1 
-    lda.z __0
+    lda.z main__0
     sta screen
-    lda.z __0+1
+    lda.z main__0+1
     sta screen+1
-    lda.z __0+2
+    lda.z main__0+2
     sta screen+2
-    lda.z __0+3
+    lda.z main__0+3
     sta screen+3
     // mul16u(w, w)
     // [5] call mul16u
@@ -498,13 +433,13 @@ main: {
     // [7] main::$1 = mul16u::return#1
     // screen[1] = mul16u(w, w)
     // [8] *(main::screen+1*SIZEOF_UNSIGNED_LONG) = main::$1 -- _deref_pduc1=vduz1 
-    lda.z __1
+    lda.z main__1
     sta screen+1*SIZEOF_UNSIGNED_LONG
-    lda.z __1+1
+    lda.z main__1+1
     sta screen+1*SIZEOF_UNSIGNED_LONG+1
-    lda.z __1+2
+    lda.z main__1+2
     sta screen+1*SIZEOF_UNSIGNED_LONG+2
-    lda.z __1+3
+    lda.z main__1+3
     sta screen+1*SIZEOF_UNSIGNED_LONG+3
     // main::@return
     // }
@@ -549,3 +484,11 @@ mul16u: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:8 [ mul16u::b#2 ]
+zp[2]:6 [ mul16u::a#2 ]
+zp[4]:2 [ mul16u::return#0 main::$0 mul16u::return#2 mul16u::return#1 main::$1 mul16u::mb#0 ]
+
+Maximum zeropage register consumed: 8 (0x8)

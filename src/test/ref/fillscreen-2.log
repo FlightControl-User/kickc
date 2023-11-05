@@ -35,15 +35,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-unsigned int main::i#3
 
 Adding number conversion cast (unumber) $3e8 in main::$0 = main::i#2 < $3e8
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -99,11 +90,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::$1 // 22.0
-unsigned int main::i
-unsigned int main::i#1 // 22.0
-unsigned int main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -145,7 +131,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label i = 2
-    .label __1 = 4
+    .label main__1 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -176,14 +162,14 @@ main: {
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     adc #>SCREEN
-    sta.z __1+1
+    sta.z main__1+1
     // [5] *main::$1 = ' ' -- _deref_pbuz1=vbuc1 
     lda #' '
     ldy #0
-    sta (__1),y
+    sta (main__1),y
     // [6] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -208,16 +194,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-void main()
-char *main::$1 // zp[2]:4 22.0
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:2 22.0
-unsigned int main::i#2 // i zp[2]:2 11.0
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:4 [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 696
@@ -239,7 +218,7 @@ Score: 696
   // main
 main: {
     .label i = 2
-    .label __1 = 4
+    .label main__1 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -268,14 +247,14 @@ main: {
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __1
+    sta.z main__1
     lda.z i+1
     adc #>SCREEN
-    sta.z __1+1
+    sta.z main__1+1
     // [5] *main::$1 = ' ' -- _deref_pbuz1=vbuc1 
     lda #' '
     ldy #0
-    sta (__1),y
+    sta (main__1),y
     // for(unsigned int i=0;i<1000; i++)
     // [6] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -288,3 +267,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::i#2 main::i#1 ]
+zp[2]:4 [ main::$1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

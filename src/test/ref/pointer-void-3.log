@@ -70,41 +70,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char *heap_head
-char *heap_head#0
-char *heap_head#1
-char *heap_head#10
-char *heap_head#11
-char *heap_head#12
-char *heap_head#13
-char *heap_head#14
-char *heap_head#15
-char *heap_head#16
-char *heap_head#2
-char *heap_head#3
-char *heap_head#4
-char *heap_head#5
-char *heap_head#6
-char *heap_head#7
-char *heap_head#8
-char *heap_head#9
-void main()
-char *main::buf1
-char *main::buf1#0
-char *main::buf1#1
-char *main::buf2
-char *main::buf2#0
-void * malloc()
-void *malloc::return
-void *malloc::return#0
-void *malloc::return#1
-void *malloc::return#2
-void *malloc::return#3
-void *malloc::return#4
-void *malloc::return#5
-void *malloc::return#6
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *main::buf1#1
 Adding number conversion cast (unumber) 1 in SCREEN[1] = *main::buf2#0
@@ -197,19 +162,6 @@ malloc::@return: scope:[malloc]  from malloc
 
 
 VARIABLE REGISTER WEIGHTS
-char *heap_head
-char *heap_head#11 // 13.0
-char *heap_head#12 // 2.1666666666666665
-void main()
-char *main::buf1
-char *main::buf1#0 // 1.0
-char *main::buf2
-char *main::buf2#0 // 1.5
-void * malloc()
-void *malloc::return
-void *malloc::return#0 // 2.0
-void *malloc::return#1 // 2.0
-void *malloc::return#2 // 3.75
 
 Initial phi equivalence classes
 [ heap_head#11 heap_head#12 ]
@@ -373,25 +325,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char *heap_head
-char *heap_head#11 // heap_head zp[2]:2 13.0
-char *heap_head#12 // heap_head zp[2]:2 2.1666666666666665
-void main()
-char *main::buf1
-char *main::buf1#0 // buf1 zp[2]:6 1.0
-char *main::buf2
-char *main::buf2#0 // buf2 zp[2]:4 1.5
-void * malloc()
-void *malloc::return
-void *malloc::return#0 // return zp[2]:6 2.0
-void *malloc::return#1 // return_1 zp[2]:4 2.0
-void *malloc::return#2 // return_1 zp[2]:4 3.75
 
-zp[2]:2 [ heap_head#11 heap_head#12 ]
-zp[2]:6 [ malloc::return#0 main::buf1#0 ]
-zp[2]:4 [ malloc::return#1 main::buf2#0 malloc::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 106
@@ -486,3 +422,11 @@ malloc: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ heap_head#11 heap_head#12 ]
+zp[2]:6 [ malloc::return#0 main::buf1#0 ]
+zp[2]:4 [ malloc::return#1 main::buf2#0 malloc::return#2 ]
+
+Maximum zeropage register consumed: 6 (0x6)

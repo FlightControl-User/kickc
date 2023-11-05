@@ -12,16 +12,16 @@
   .const SIZEOF_UNSIGNED_INT = 2
 .segment Code
 main: {
-    .label __1 = 4
-    .label __2 = 2
-    .label __3 = 2
-    .label __6 = 8
-    .label __7 = 2
-    .label __8 = 4
+    .label main__1 = 4
+    .label main__2 = 2
+    .label main__3 = 2
+    .label main__6 = 8
+    .label main__7 = 2
+    .label main__8 = 4
     .label i = 6
-    .label __9 = 8
-    .label __10 = 2
-    .label __11 = 4
+    .label main__9 = 8
+    .label main__10 = 2
+    .label main__11 = 4
     // fibs[0] = 0
     lda #<0
     sta fibs
@@ -48,68 +48,68 @@ main: {
     lda #2
     clc
     adc.z i
-    sta.z __1
+    sta.z main__1
     lda #0
     adc.z i+1
-    sta.z __1+1
+    sta.z main__1+1
     // i+1
     clc
     lda.z i
     adc #1
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     adc #0
-    sta.z __2+1
+    sta.z main__2+1
     // fibs[i]+fibs[i+1]
     lda.z i
     asl
-    sta.z __6
+    sta.z main__6
     lda.z i+1
     rol
-    sta.z __6+1
-    asl.z __7
-    rol.z __7+1
-    lda.z __9
+    sta.z main__6+1
+    asl.z main__7
+    rol.z main__7+1
+    lda.z main__9
     clc
     adc #<fibs
-    sta.z __9
-    lda.z __9+1
+    sta.z main__9
+    lda.z main__9+1
     adc #>fibs
-    sta.z __9+1
-    lda.z __10
+    sta.z main__9+1
+    lda.z main__10
     clc
     adc #<fibs
-    sta.z __10
-    lda.z __10+1
+    sta.z main__10
+    lda.z main__10+1
     adc #>fibs
-    sta.z __10+1
+    sta.z main__10+1
     ldy #0
     clc
-    lda (__3),y
-    adc (__9),y
+    lda (main__3),y
+    adc (main__9),y
     pha
     iny
-    lda (__3),y
-    adc (__9),y
-    sta.z __3+1
+    lda (main__3),y
+    adc (main__9),y
+    sta.z main__3+1
     pla
-    sta.z __3
+    sta.z main__3
     // fibs[i+2] = fibs[i]+fibs[i+1]
-    asl.z __8
-    rol.z __8+1
-    lda.z __11
+    asl.z main__8
+    rol.z main__8+1
+    lda.z main__11
     clc
     adc #<fibs
-    sta.z __11
-    lda.z __11+1
+    sta.z main__11
+    lda.z main__11+1
     adc #>fibs
-    sta.z __11+1
+    sta.z main__11+1
     ldy #0
-    lda.z __3
-    sta (__11),y
+    lda.z main__3
+    sta (main__11),y
     iny
-    lda.z __3+1
-    sta (__11),y
+    lda.z main__3+1
+    sta (main__11),y
     // for(unsigned short i=0;i<NUM_FIBS-2;i++)
     inc.z i
     bne !+

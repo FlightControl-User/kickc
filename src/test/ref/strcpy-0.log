@@ -53,27 +53,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant char *dst1 = (char *)$400
-__constant char *dst2 = (char *)$428
-void main()
-__constant char main::src[6] = "hello"
-__constant char main::src1[6] = "world"
-void str_cpy(char *dst , const char *src)
-char str_cpy::$0
-bool str_cpy::$1
-char *str_cpy::dst
-char *str_cpy::dst#0
-char *str_cpy::dst#1
-char *str_cpy::dst#2
-char *str_cpy::dst#3
-char *str_cpy::dst#4
-const char *str_cpy::src
-const char *str_cpy::src#0
-const char *str_cpy::src#1
-const char *str_cpy::src#2
-const char *str_cpy::src#3
-const char *str_cpy::src#4
 
 Adding number conversion cast (unumber) 0 in str_cpy::$1 = 0 != str_cpy::$0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -159,17 +138,6 @@ str_cpy::@return: scope:[str_cpy]  from str_cpy::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void str_cpy(char *dst , const char *src)
-char str_cpy::$0 // 67.33333333333333
-char *str_cpy::dst
-char *str_cpy::dst#0 // 67.33333333333333
-char *str_cpy::dst#3 // 138.33333333333331
-char *str_cpy::dst#4 // 11.0
-const char *str_cpy::src
-const char *str_cpy::src#0 // 101.0
-const char *str_cpy::src#3 // 78.5
-const char *str_cpy::src#4 // 11.0
 
 Initial phi equivalence classes
 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
@@ -324,26 +292,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *dst1 = (char *) 1024
-__constant char *dst2 = (char *) 1064
-void main()
-__constant char main::src[6] = "hello"
-__constant char main::src1[6] = "world"
-void str_cpy(char *dst , const char *src)
-char str_cpy::$0 // reg byte a 67.33333333333333
-char *str_cpy::dst
-char *str_cpy::dst#0 // dst zp[2]:2 67.33333333333333
-char *str_cpy::dst#3 // dst zp[2]:2 138.33333333333331
-char *str_cpy::dst#4 // dst zp[2]:2 11.0
-const char *str_cpy::src
-const char *str_cpy::src#0 // src zp[2]:4 101.0
-const char *str_cpy::src#3 // src zp[2]:4 78.5
-const char *str_cpy::src#4 // src zp[2]:4 11.0
 
-zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
-zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ]
-reg byte a [ str_cpy::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 549
@@ -443,3 +394,10 @@ str_cpy: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
+zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)

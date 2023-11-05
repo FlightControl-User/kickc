@@ -29,11 +29,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-__loadstore char main::i
-__loadstore char *main::screen
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -76,9 +71,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore char main::i // 7.000000000000001
-__loadstore char *main::screen // 5.833333333333333
 
 Initial phi equivalence classes
 Added variable main::screen to live range equivalence class [ main::screen ]
@@ -168,13 +160,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__loadstore char main::i // mem[1] 7.000000000000001
-__loadstore char *main::screen // zp[2]:2 5.833333333333333
 
-zp[2]:2 [ main::screen ]
-mem[1] [ main::i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 392
@@ -236,3 +224,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::screen ]
+
+Maximum zeropage register consumed: 2 (0x2)

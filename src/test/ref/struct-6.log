@@ -24,17 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char * const main::SCREEN = (char *)$400
-struct Point main::c_center
-char main::c_center_x
-char main::c_center_x#0
-char main::c_center_y
-char main::c_center_y#0
-__constant char main::c_radius = 5
-__constant char main::p_x = $a
-__constant char main::p_y = $a
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::c_center_x#0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::c_center_y#0
@@ -84,10 +73,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-struct Point main::c_center
-char main::c_center_x
-char main::c_center_y
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -151,16 +136,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-struct Point main::c_center
-char main::c_center_x
-char main::c_center_y
-__constant char main::c_radius = 5
-__constant char main::p_x = $a
-__constant char main::p_y = $a
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -203,3 +181,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

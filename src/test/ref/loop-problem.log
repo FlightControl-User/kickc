@@ -57,17 +57,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-void b()
-bool b::$1
-char b::i
-char b::i#0
-char b::i#1
-char b::i#2
-char b::i#3
-void d()
-void main()
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -153,12 +142,6 @@ b::@return: scope:[b]  from b::@2
 null depth in calling loop Loop head: b::@1 tails: b::@2 blocks: b::@2 b::@1  in scope d
 
 VARIABLE REGISTER WEIGHTS
-void b()
-char b::i
-char b::i#1 // 151.5
-char b::i#2 // 101.0
-void d()
-void main()
 
 Initial phi equivalence classes
 [ b::i#2 b::i#1 ]
@@ -282,16 +265,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-void b()
-char b::i
-char b::i#1 // reg byte x 151.5
-char b::i#2 // reg byte x 101.0
-void d()
-void main()
 
-reg byte x [ b::i#2 b::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 187
@@ -366,3 +342,8 @@ b: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -41,20 +41,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void puta(char ph , char pl)
-unsigned int puta::$0
-char puta::ph
-char puta::ph#0
-char puta::ph#1
-char puta::ph#2
-char puta::pl
-char puta::pl#0
-char puta::pl#1
-char puta::pl#2
-char *puta::screen
-char *puta::screen#0
 
 Adding number conversion cast (unumber) 4 in puta::ph#0 = 4
 Adding number conversion cast (unumber) 0 in puta::pl#0 = 0
@@ -137,14 +123,6 @@ puta::@return: scope:[puta]  from puta
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void puta(char ph , char pl)
-char puta::ph
-char puta::ph#2 // 11.0
-char puta::pl
-char puta::pl#2 // 11.0
-char *puta::screen
-unsigned int puta::screen#0 // 11.0
 
 Initial phi equivalence classes
 [ puta::ph#2 ]
@@ -250,19 +228,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void puta(char ph , char pl)
-char puta::ph
-char puta::ph#2 // reg byte x 11.0
-char puta::pl
-char puta::pl#2 // reg byte a 11.0
-char *puta::screen
-unsigned int puta::screen#0 // screen zp[2]:2 11.0
 
-reg byte x [ puta::ph#2 ]
-reg byte a [ puta::pl#2 ]
-zp[2]:2 [ puta::screen#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 48
@@ -325,3 +293,9 @@ puta: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ puta::screen#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

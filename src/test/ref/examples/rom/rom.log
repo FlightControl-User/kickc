@@ -116,57 +116,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall char call1(char param1 , char param2)
-char call1::$0
-__constant char call1::OFFSET_STACK_PARAM1 = 1
-__constant char call1::OFFSET_STACK_PARAM2 = 0
-__constant char call1::OFFSET_STACK_RETURN_1 = 1
-char call1::param1
-char call1::param1#0
-char call1::param2
-char call1::param2#0
-char call1::return
-char call1::return#0
-char call1::return#1
-char call2(char param1 , char param2)
-char call2::$0
-char call2::param1
-char call2::param1#0
-char call2::param1#1
-char call2::param1#2
-char call2::param2
-char call2::param2#0
-char call2::param2#1
-char call2::param2#2
-__loadstore char call2::return
-char call3(char param1 , char param2)
-char call3::$0
-char call3::param1
-char call3::param1#0
-char call3::param1#1
-char call3::param1#2
-char call3::param2
-char call3::param2#0
-char call3::param2#1
-char call3::param2#2
-char call3::return
-char call3::return#0
-char call3::return#1
-char call3::return#2
-char call3::return#3
-char call3::return#4
-char call3::return#5
-char call3::return#6
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::$3
-char main::$4
-char main::$5
-__constant char *main::ptr = (char *)$fe
 
 Adding number conversion cast (unumber) 1 in stackpush(char) = 1
 Adding number conversion cast (unumber) 2 in stackpush(char) = 2
@@ -352,36 +301,6 @@ call3::@return: scope:[call3]  from call3
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall char call1(char param1 , char param2)
-char call1::param1
-char call1::param1#0 // 11.0
-char call1::param2
-char call1::param2#0 // 22.0
-char call1::return
-char call1::return#0 // 22.0
-char call2(char param1 , char param2)
-char call2::$0 // 22.0
-char call2::param1
-char call2::param1#2 // 11.0
-char call2::param2
-char call2::param2#2 // 11.0
-__loadstore char call2::return // 3.833333333333333
-char call3(char param1 , char param2)
-char call3::param1
-char call3::param1#2 // 11.0
-char call3::param2
-char call3::param2#2 // 11.0
-char call3::return
-char call3::return#0 // 3.75
-char call3::return#2 // 4.0
-char call3::return#3 // 4.0
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char main::$2 // 4.0
-char main::$3 // 4.0
-char main::$4 // 4.0
-char main::$5 // 4.0
 
 Initial phi equivalence classes
 [ call2::param1#2 ]
@@ -716,60 +635,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int STACK_BASE = $103
-__stackcall char call1(char param1 , char param2)
-__constant char call1::OFFSET_STACK_PARAM1 = 1
-__constant char call1::OFFSET_STACK_PARAM2 = 0
-__constant char call1::OFFSET_STACK_RETURN_1 = 1
-char call1::param1
-char call1::param1#0 // param1 zp[1]:2 11.0
-char call1::param2
-char call1::param2#0 // reg byte a 22.0
-char call1::return
-char call1::return#0 // reg byte a 22.0
-char call2(char param1 , char param2)
-char call2::$0 // reg byte a 22.0
-char call2::param1
-char call2::param1#2 // reg byte x 11.0
-char call2::param2
-char call2::param2#2 // reg byte a 11.0
-__loadstore char call2::return // zp[1]:2 3.833333333333333
-char call3(char param1 , char param2)
-char call3::param1
-char call3::param1#2 // reg byte x 11.0
-char call3::param2
-char call3::param2#2 // reg byte a 11.0
-char call3::return
-char call3::return#0 // reg byte a 3.75
-char call3::return#2 // reg byte a 4.0
-char call3::return#3 // reg byte a 4.0
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-char main::$2 // reg byte a 4.0
-char main::$3 // reg byte a 4.0
-char main::$4 // reg byte a 4.0
-char main::$5 // reg byte a 4.0
-__constant char *main::ptr = (char *) 254
 
-reg byte x [ call2::param1#2 ]
-reg byte a [ call2::param2#2 ]
-reg byte x [ call3::param1#2 ]
-reg byte a [ call3::param2#2 ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ call3::return#2 ]
-reg byte a [ main::$4 ]
-reg byte a [ call3::return#3 ]
-reg byte a [ main::$5 ]
-zp[1]:2 [ call1::param1#0 call2::return ]
-reg byte a [ call1::param2#0 ]
-reg byte a [ call1::return#0 ]
-reg byte a [ call2::$0 ]
-reg byte a [ call3::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 182
@@ -952,3 +820,9 @@ call3: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ call1::param1#0 call2::return ]
+
+Maximum zeropage register consumed: 2 (0x2)

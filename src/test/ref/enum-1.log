@@ -20,14 +20,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char BROKEN = 9
-__constant char State::BROKEN = 9
-__constant char State::OFF = 0
-__constant char State::ON = 8
-void __start()
-void main()
-__constant char * const main::SCREEN = (char *)$400
-__constant char main::state = BROKEN
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -57,7 +49,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -109,14 +100,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char BROKEN = 9
-__constant char State::BROKEN = 9
-__constant char State::OFF = 0
-__constant char State::ON = 8
-void main()
-__constant char * const main::SCREEN = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 12
@@ -149,3 +135,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

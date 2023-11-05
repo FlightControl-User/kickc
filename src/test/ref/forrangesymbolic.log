@@ -27,14 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-__constant char * const main::BITMAP = (char *)$2000
-char *main::b
-char *main::b#0
-char *main::b#1
-char *main::b#2
 
 Adding number conversion cast (unumber) $1fff in main::b#0 = main::BITMAP+$1fff
 Adding number conversion cast (unumber) $5a in *main::b#2 = $5a
@@ -97,10 +89,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::b
-char *main::b#1 // 16.5
-char *main::b#2 // 16.5
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -193,14 +181,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::BITMAP = (char *) 8192
-char *main::b
-char *main::b#1 // b zp[2]:2 16.5
-char *main::b#2 // b zp[2]:2 16.5
 
-zp[2]:2 [ main::b#2 main::b#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 511
@@ -259,3 +242,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::b#2 main::b#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

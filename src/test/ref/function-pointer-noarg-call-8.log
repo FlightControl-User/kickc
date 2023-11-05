@@ -74,33 +74,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void do10(void (*fn)())
-bool do10::$1
-void (*do10::fn)()
-void (*do10::fn#0)()
-void (*do10::fn#1)()
-void (*do10::fn#2)()
-void (*do10::fn#3)()
-void (*do10::fn#4)()
-char do10::i
-char do10::i#0
-char do10::i#1
-char do10::i#2
-char do10::i#3
-void hello()
-bool hello::$0
-char hello::i
-char hello::i#0
-char hello::i#1
-char hello::i#2
-__loadstore volatile char idx
-void main()
-__constant void (*main::f)() = &hello
-__loadstore char * volatile msg
-__constant const char msg1[] = "hello "
-__constant const char msg2[] = "world "
 
 Adding number conversion cast (unumber) 0 in hello::$0 = 0 != msg[hello::i#1]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -236,19 +209,6 @@ do10::@return: scope:[do10]  from do10::@2
 null depth in calling loop Loop head: do10::@1 tails: do10::@2 blocks: do10::@2 do10::@1  in scope hello
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void do10(void (*fn)())
-void (*do10::fn)()
-char do10::i
-char do10::i#1 // 1501.5
-char do10::i#2 // 1001.0
-__stackcall void hello()
-char hello::i
-char hello::i#1 // 150001.5
-char hello::i#2 // 100001.0
-__loadstore volatile char idx // 16666.944444444445
-void main()
-__loadstore char * volatile msg // 14287.571428571428
 
 Initial phi equivalence classes
 [ hello::i#2 hello::i#1 ]
@@ -488,28 +448,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void __start()
-void do10(void (*fn)())
-void (*do10::fn)()
-char do10::i
-char do10::i#1 // i zp[1]:5 1501.5
-char do10::i#2 // i zp[1]:5 1001.0
-__stackcall void hello()
-char hello::i
-char hello::i#1 // reg byte y 150001.5
-char hello::i#2 // reg byte y 100001.0
-__loadstore volatile char idx // zp[1]:2 16666.944444444445
-void main()
-__loadstore char * volatile msg // zp[2]:3 14287.571428571428
-__constant const char msg1[] = "hello "
-__constant const char msg2[] = "world "
 
-reg byte y [ hello::i#2 hello::i#1 ]
-zp[1]:5 [ do10::i#2 do10::i#1 ]
-zp[2]:3 [ msg ]
-zp[1]:2 [ idx ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 633
@@ -641,3 +582,11 @@ do10: {
   msg2: .text "world "
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:5 [ do10::i#2 do10::i#1 ]
+zp[2]:3 [ msg ]
+zp[1]:2 [ idx ]
+
+Maximum zeropage register consumed: 5 (0x5)

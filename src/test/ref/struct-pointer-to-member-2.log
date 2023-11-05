@@ -22,13 +22,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)(char *)&COLORS+OFFSET_STRUCT_SCREEN_COLORS_BG0
-__constant char * const BORDER_COLOR = (char *)(char *)&COLORS+OFFSET_STRUCT_SCREEN_COLORS_BORDER
-__loadstore volatile struct SCREEN_COLORS COLORS = {}
-__constant char OFFSET_STRUCT_SCREEN_COLORS_BG0 = 1
-__constant char OFFSET_STRUCT_SCREEN_COLORS_BORDER = 0
-void __start()
-void main()
 
 Adding number conversion cast (unumber) 0 in *BORDER_COLOR = 0
 Adding number conversion cast (unumber) 6 in *BG_COLOR = 6
@@ -71,8 +64,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore volatile struct SCREEN_COLORS COLORS = {}
-void main()
 
 Initial phi equivalence classes
 Added variable COLORS to live range equivalence class [ COLORS ]
@@ -139,15 +130,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *)&COLORS+OFFSET_STRUCT_SCREEN_COLORS_BG0
-__constant char * const BORDER_COLOR = (char *)&COLORS
-__loadstore volatile struct SCREEN_COLORS COLORS = {} // mem[5]
-__constant char OFFSET_STRUCT_SCREEN_COLORS_BG0 = 1
-__constant char SIZEOF_STRUCT_SCREEN_COLORS = 5
-void main()
 
-mem[5] [ COLORS ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
@@ -191,3 +176,8 @@ main: {
   // Commodore 64 processor port
   COLORS: .fill SIZEOF_STRUCT_SCREEN_COLORS, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

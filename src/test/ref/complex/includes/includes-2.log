@@ -42,20 +42,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant char *STR = "camelot!"
-void __start()
-void main()
-unsigned int main::$0
-unsigned int strlen(char *str)
-unsigned int strlen::return
-unsigned int strlen::return#0
-unsigned int strlen::return#1
-unsigned int strlen::return#2
-unsigned int strlen::return#3
-unsigned int strlen::return#4
-char *strlen::str
-char *strlen::str#0
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = (char)main::$0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -127,10 +113,6 @@ strlen::@return: scope:[strlen]  from strlen
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int strlen(char *str)
-unsigned int strlen::return
-char *strlen::str
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -204,14 +186,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-unsigned int strlen(char *str)
-unsigned int strlen::return
-__constant unsigned int strlen::return#0 = 'x' // return
-char *strlen::str
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -257,3 +234,8 @@ strlen: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

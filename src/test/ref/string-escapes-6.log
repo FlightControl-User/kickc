@@ -40,20 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char MESSAGE[] = "a@bb@ccc@"
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-bool main::$1
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 != MESSAGE[main::i#3]
 Adding number conversion cast (unumber) 0 in main::$1 = 0 != MESSAGE[main::i#4]
@@ -120,12 +106,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 202.0
-char main::i#2 // 22.0
-char main::i#3 // 16.5
-char main::i#4 // 134.5
 
 Initial phi equivalence classes
 [ main::i#4 main::i#3 main::i#2 main::i#1 ]
@@ -240,17 +220,9 @@ Removing instruction __b1_from___b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char MESSAGE[] = "a@bb@ccc@"
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::i
-char main::i#1 // reg byte x 202.0
-char main::i#2 // reg byte x 22.0
-char main::i#3 // reg byte x 16.5
-char main::i#4 // reg byte x 134.5
 
-reg byte x [ main::i#4 main::i#3 main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2586
@@ -322,3 +294,8 @@ main: {
   MESSAGE: .text "a@bb@ccc@"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

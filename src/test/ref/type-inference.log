@@ -29,17 +29,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-number main::$0
-bool main::$1
-char main::$2
-char main::b
-char main::b#0
-char main::b#1
-char main::b#2
-__constant unsigned int * const main::screen = (char *)$400
 
 Adding number conversion cast (unumber) -$30 in main::$0 = -$30 + main::b#2
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)-$30 + main::b#2
@@ -104,12 +93,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 11.0
-char main::$2 // 22.0
-char main::b
-char main::b#1 // 16.5
-char main::b#2 // 11.0
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -161,7 +144,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -177,13 +160,13 @@ main: {
     tya
     clc
     adc #-$30
-    sta.z __0
+    sta.z main__0
     // [3] main::$2 = main::b#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [4] main::screen[main::$2] = main::$0 -- pwuc1_derefidx_vbuxx=vbuz1 
-    lda.z __0
+    lda.z main__0
     sta screen,x
     lda #0
     sta screen+1,x
@@ -214,18 +197,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$0 // zp[1]:2 11.0
-char main::$2 // reg byte x 22.0
-char main::b
-char main::b#1 // reg byte y 16.5
-char main::b#2 // reg byte y 11.0
-__constant unsigned int * const main::screen = (char *) 1024
 
-reg byte y [ main::b#2 main::b#1 ]
-zp[1]:2 [ main::$0 ]
-reg byte x [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 391
@@ -246,7 +220,7 @@ Score: 391
   // main
 main: {
     .label screen = $400
-    .label __0 = 2
+    .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -259,14 +233,14 @@ main: {
     tya
     clc
     adc #-$30
-    sta.z __0
+    sta.z main__0
     // screen[b] = -0x30+b
     // [3] main::$2 = main::b#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [4] main::screen[main::$2] = main::$0 -- pwuc1_derefidx_vbuxx=vbuz1 
-    lda.z __0
+    lda.z main__0
     sta screen,x
     lda #0
     sta screen+1,x
@@ -283,3 +257,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::$0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

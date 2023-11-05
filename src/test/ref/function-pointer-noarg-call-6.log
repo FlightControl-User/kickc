@@ -53,23 +53,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
-bool fn1::$0
-char *fn1::screen
-char *fn1::screen#0
-char *fn1::screen#1
-char *fn1::screen#2
-char *fn1::screen#3
-void main()
-bool main::$0
-__constant void (*main::cls)() = &fn1
-char *main::cols
-char *main::cols#0
-char *main::cols#1
-char *main::cols#2
-char *main::cols#3
-char *main::cols#4
 
 Adding number conversion cast (unumber) $400+$3e8 in fn1::$0 = fn1::screen#2 < $400+$3e8
 Adding number conversion cast (unumber) $d800+$3e8 in main::$0 = main::cols#2 < $d800+$3e8
@@ -162,14 +145,6 @@ fn1::@2: scope:[fn1]  from fn1::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall void fn1()
-char *fn1::screen
-char *fn1::screen#1 // 20002.0
-char *fn1::screen#2 // 16668.333333333332
-void main()
-char *main::cols
-char *main::cols#1 // 22.0
-char *main::cols#2 // 11.0
 
 Initial phi equivalence classes
 [ main::cols#2 main::cols#1 ]
@@ -337,18 +312,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__stackcall void fn1()
-char *fn1::screen
-char *fn1::screen#1 // screen zp[2]:2 20002.0
-char *fn1::screen#2 // screen zp[2]:2 16668.333333333332
-void main()
-char *main::cols
-char *main::cols#1 // cols zp[2]:4 22.0
-char *main::cols#2 // cols zp[2]:4 11.0
 
-zp[2]:4 [ main::cols#2 main::cols#1 ]
-zp[2]:2 [ fn1::screen#2 fn1::screen#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6727
@@ -461,3 +427,10 @@ fn1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::cols#2 main::cols#1 ]
+zp[2]:2 [ fn1::screen#2 fn1::screen#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

@@ -143,12 +143,12 @@ fill: {
 circle: {
     .const xc = $a0
     .const yc = $64
-    .label __0 = $a
-    .label __5 = 8
-    .label __6 = 8
-    .label __7 = $a
-    .label __9 = 6
-    .label __10 = $a
+    .label circle__0 = $a
+    .label circle__5 = 8
+    .label circle__6 = 8
+    .label circle__7 = $a
+    .label circle__9 = 6
+    .label circle__10 = $a
     .label r = $e
     .label p = $a
     .label y = $e
@@ -156,10 +156,10 @@ circle: {
     // r << 1
     lda.z r
     asl
-    sta.z __0
+    sta.z circle__0
     lda.z r+1
     rol
-    sta.z __0+1
+    sta.z circle__0+1
     // int p = 3-(r << 1)
     lda #<3
     sec
@@ -201,23 +201,23 @@ circle: {
     lda.z x1
     sec
     sbc.z y
-    sta.z __5
+    sta.z circle__5
     lda.z x1+1
     sbc.z y+1
-    sta.z __5+1
+    sta.z circle__5+1
     // (x-y) << 2
-    asl.z __6
-    rol.z __6+1
-    asl.z __6
-    rol.z __6+1
+    asl.z circle__6
+    rol.z circle__6+1
+    asl.z circle__6
+    rol.z circle__6+1
     // p + ((x-y) << 2)
     clc
-    lda.z __7
-    adc.z __6
-    sta.z __7
-    lda.z __7+1
-    adc.z __6+1
-    sta.z __7+1
+    lda.z circle__7
+    adc.z circle__6
+    sta.z circle__7
+    lda.z circle__7+1
+    adc.z circle__6+1
+    sta.z circle__7+1
     // p = p + ((x-y) << 2) + 10
     lda.z p
     clc
@@ -365,20 +365,20 @@ circle: {
     // x << 2
     lda.z x1
     asl
-    sta.z __9
+    sta.z circle__9
     lda.z x1+1
     rol
-    sta.z __9+1
-    asl.z __9
-    rol.z __9+1
+    sta.z circle__9+1
+    asl.z circle__9
+    rol.z circle__9+1
     // p + (x << 2)
     clc
-    lda.z __10
-    adc.z __9
-    sta.z __10
-    lda.z __10+1
-    adc.z __9+1
-    sta.z __10+1
+    lda.z circle__10
+    adc.z circle__9
+    sta.z circle__10
+    lda.z circle__10+1
+    adc.z circle__9+1
+    sta.z circle__10+1
     // p = p + (x << 2) + 6
     lda.z p
     clc
@@ -391,14 +391,14 @@ circle: {
 }
 // void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __8 = 4
-    .label __11 = 6
-    .label __12 = 2
+    .label plot__8 = 4
+    .label plot__11 = 6
+    .label plot__12 = 2
     .label x = 8
     .label y = 6
     .label location = 4
-    .label __15 = 2
-    .label __16 = 2
+    .label plot__15 = 2
+    .label plot__16 = 2
     // if (x < 0 || x > 319 || y < 0 || y > 199)
     lda.z x+1
     bpl !__breturn+
@@ -431,10 +431,10 @@ plot: {
     // x & $fff8
     lda.z x
     and #<$fff8
-    sta.z __8
+    sta.z plot__8
     lda.z x+1
     and #>$fff8
-    sta.z __8+1
+    sta.z plot__8+1
     // location += x & $fff8
     lda #<BITMAP
     clc
@@ -455,53 +455,53 @@ plot: {
     inc.z location+1
   !:
     // y >> 3
-    lda.z __11+1
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
-    lda.z __11+1
+    ror.z plot__11+1
+    ror.z plot__11
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
-    lda.z __11+1
+    ror.z plot__11+1
+    ror.z plot__11
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
+    ror.z plot__11+1
+    ror.z plot__11
     // (y >> 3) * 320
-    lda.z __11
+    lda.z plot__11
     asl
-    sta.z __15
-    lda.z __11+1
+    sta.z plot__15
+    lda.z plot__11+1
     rol
-    sta.z __15+1
-    asl.z __15
-    rol.z __15+1
+    sta.z plot__15+1
+    asl.z plot__15
+    rol.z plot__15+1
     clc
-    lda.z __16
-    adc.z __11
-    sta.z __16
-    lda.z __16+1
-    adc.z __11+1
-    sta.z __16+1
-    lda.z __12+1
+    lda.z plot__16
+    adc.z plot__11
+    sta.z plot__16
+    lda.z plot__16+1
+    adc.z plot__11+1
+    sta.z plot__16+1
+    lda.z plot__12+1
     sta.z $ff
-    lda.z __12
-    sta.z __12+1
+    lda.z plot__12
+    sta.z plot__12+1
     lda #0
-    sta.z __12
+    sta.z plot__12
     lsr.z $ff
-    ror.z __12+1
-    ror.z __12
+    ror.z plot__12+1
+    ror.z plot__12
     lsr.z $ff
-    ror.z __12+1
-    ror.z __12
+    ror.z plot__12+1
+    ror.z plot__12
     // location += ((y >> 3) * 320)
     clc
     lda.z location
-    adc.z __12
+    adc.z plot__12
     sta.z location
     lda.z location+1
-    adc.z __12+1
+    adc.z plot__12+1
     sta.z location+1
     // x & 7
     lda #7

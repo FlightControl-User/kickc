@@ -154,89 +154,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void benchmarkCountdownFor()
-bool benchmarkCountdownFor::$0
-bool benchmarkCountdownFor::$1
-__loadstore signed char benchmarkCountdownFor::a // !zp[-1]:65
-__loadstore signed char benchmarkCountdownFor::b // !zp[-1]:75
-void benchmarkLandscape()
-bool benchmarkLandscape::$0
-bool benchmarkLandscape::$1
-bool benchmarkLandscape::$3
-bool benchmarkLandscape::$4
-number benchmarkLandscape::$5
-char benchmarkLandscape::$6
-number benchmarkLandscape::$7
-bool benchmarkLandscape::$8
-signed char benchmarkLandscape::c
-signed char benchmarkLandscape::c#0
-signed char benchmarkLandscape::c#1
-signed char benchmarkLandscape::c#2
-signed char benchmarkLandscape::c#3
-signed char benchmarkLandscape::c#4
-signed char benchmarkLandscape::c#5
-signed char benchmarkLandscape::c#6
-__constant char benchmarkLandscape::colHeight[$e] = { fill( $e, 0) }
-char benchmarkLandscape::i
-char benchmarkLandscape::i#0
-char benchmarkLandscape::i#1
-char benchmarkLandscape::i#2
-char *benchmarkLandscape::screenAddress
-char *benchmarkLandscape::screenAddress#0
-char *benchmarkLandscape::screenAddress#1
-char *benchmarkLandscape::screenAddress#2
-char *benchmarkLandscape::screenAddress#3
-char *benchmarkLandscape::screenAddress#4
-char *benchmarkLandscape::screenAddress#5
-char *benchmarkLandscape::screenAddress#6
-char benchmarkLandscape::start
-char benchmarkLandscape::start#0
-char benchmarkLandscape::start#1
-char benchmarkLandscape::start#2
-char benchmarkLandscape::start#3
-char benchmarkLandscape::start#4
-char benchmarkLandscape::start#5
-char benchmarkLandscape::start#6
-char benchmarkLandscape::stop
-char benchmarkLandscape::stop#0
-char benchmarkLandscape::stop#1
-char benchmarkLandscape::stop#2
-char benchmarkLandscape::stop#3
-char benchmarkLandscape::uc
-char benchmarkLandscape::uc#0
-char benchmarkLandscape::uc#1
-char benchmarkLandscape::uc#2
-signed char benchmarkLandscape::x
-signed char benchmarkLandscape::x#0
-signed char benchmarkLandscape::x#1
-signed char benchmarkLandscape::x#2
-signed char benchmarkLandscape::x#3
-signed char benchmarkLandscape::x#4
-signed char benchmarkLandscape::x#5
-signed char benchmarkLandscape::x#6
-signed char benchmarkLandscape::x#7
-signed char benchmarkLandscape::x#8
-signed char benchmarkLandscape::x#9
-char benchmarkLandscape::z
-char benchmarkLandscape::z#0
-char benchmarkLandscape::z#1
-char benchmarkLandscape::z#10
-char benchmarkLandscape::z#11
-char benchmarkLandscape::z#12
-char benchmarkLandscape::z#13
-char benchmarkLandscape::z#2
-char benchmarkLandscape::z#3
-char benchmarkLandscape::z#4
-char benchmarkLandscape::z#5
-char benchmarkLandscape::z#6
-char benchmarkLandscape::z#7
-char benchmarkLandscape::z#8
-char benchmarkLandscape::z#9
-__constant char landscapeBase[] = kickasm {{ .fill 14, 0
-	 }}
-__constant char * const lms = (char *)$a000
-void main()
 
 Adding number conversion cast (snumber) 1 in benchmarkCountdownFor::a = 1
 Adding number conversion cast (snumber) 0 in benchmarkCountdownFor::$0 = benchmarkCountdownFor::a >= 0
@@ -491,39 +408,6 @@ benchmarkLandscape::@10: scope:[benchmarkLandscape]  from benchmarkLandscape::@9
 
 
 VARIABLE REGISTER WEIGHTS
-void benchmarkCountdownFor()
-__loadstore signed char benchmarkCountdownFor::a // !zp[-1]:65 54.16666666666666
-__loadstore signed char benchmarkCountdownFor::b // !zp[-1]:75 1038.3333333333335
-void benchmarkLandscape()
-char benchmarkLandscape::$5 // 100001.0
-char benchmarkLandscape::$6 // 200002.0
-char benchmarkLandscape::$7 // 200002.0
-signed char benchmarkLandscape::c
-signed char benchmarkLandscape::c#1 // 10001.0
-signed char benchmarkLandscape::c#2 // 2727.5454545454545
-char benchmarkLandscape::i
-char benchmarkLandscape::i#1 // 1501.5
-char benchmarkLandscape::i#2 // 2002.0
-char *benchmarkLandscape::screenAddress
-char *benchmarkLandscape::screenAddress#0 // 2002.0
-char *benchmarkLandscape::screenAddress#1 // 100001.0
-char *benchmarkLandscape::screenAddress#2 // 52500.75
-char *benchmarkLandscape::screenAddress#4 // 7001.0
-char benchmarkLandscape::start
-char benchmarkLandscape::start#1 // 200002.0
-char benchmarkLandscape::start#3 // 44286.28571428572
-char benchmarkLandscape::start#5 // 6667.333333333333
-char benchmarkLandscape::start#7 // 20002.0
-char benchmarkLandscape::stop
-char benchmarkLandscape::stop#0 // 12000.300000000001
-char benchmarkLandscape::uc
-signed char benchmarkLandscape::x
-signed char benchmarkLandscape::x#1 // 2002.0
-signed char benchmarkLandscape::x#2 // 250.25
-char benchmarkLandscape::z
-char benchmarkLandscape::z#1 // 151.5
-char benchmarkLandscape::z#8 // 9.181818181818182
-void main()
 
 Initial phi equivalence classes
 [ benchmarkLandscape::z#8 benchmarkLandscape::z#1 ]
@@ -731,7 +615,7 @@ benchmarkCountdownFor: {
 }
   // benchmarkLandscape
 benchmarkLandscape: {
-    .label __5 = $82
+    .label benchmarkLandscape__5 = $82
     .label screenAddress = $80
     .label z = $86
     .label stop = $84
@@ -868,7 +752,7 @@ benchmarkLandscape: {
     lda #$f
     ldy #0
     and (screenAddress),y
-    sta.z __5
+    sta.z benchmarkLandscape__5
     // [35] benchmarkLandscape::$6 = (char)benchmarkLandscape::c#2 << 4 -- vbuaa=vbuz1_rol_4 
     lda.z c
     asl
@@ -876,7 +760,7 @@ benchmarkLandscape: {
     asl
     asl
     // [36] benchmarkLandscape::$7 = benchmarkLandscape::$5 | benchmarkLandscape::$6 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __5
+    ora.z benchmarkLandscape__5
     // [37] *benchmarkLandscape::screenAddress#2 = benchmarkLandscape::$7 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screenAddress),y
@@ -949,57 +833,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void benchmarkCountdownFor()
-__loadstore signed char benchmarkCountdownFor::a // !zp[-1]:65 zp[1]:65 54.16666666666666
-__loadstore signed char benchmarkCountdownFor::b // !zp[-1]:75 zp[1]:75 1038.3333333333335
-void benchmarkLandscape()
-char benchmarkLandscape::$5 // zp[1]:130 100001.0
-char benchmarkLandscape::$6 // reg byte a 200002.0
-char benchmarkLandscape::$7 // reg byte a 200002.0
-signed char benchmarkLandscape::c
-signed char benchmarkLandscape::c#1 // c zp[1]:131 10001.0
-signed char benchmarkLandscape::c#2 // c zp[1]:131 2727.5454545454545
-__constant char benchmarkLandscape::colHeight[$e] = { fill( $e, 0) }
-char benchmarkLandscape::i
-char benchmarkLandscape::i#1 // reg byte x 1501.5
-char benchmarkLandscape::i#2 // reg byte x 2002.0
-char *benchmarkLandscape::screenAddress
-char *benchmarkLandscape::screenAddress#0 // screenAddress zp[2]:128 2002.0
-char *benchmarkLandscape::screenAddress#1 // screenAddress zp[2]:128 100001.0
-char *benchmarkLandscape::screenAddress#2 // screenAddress zp[2]:128 52500.75
-char *benchmarkLandscape::screenAddress#4 // screenAddress zp[2]:128 7001.0
-char benchmarkLandscape::start
-char benchmarkLandscape::start#1 // reg byte x 200002.0
-char benchmarkLandscape::start#3 // reg byte x 44286.28571428572
-char benchmarkLandscape::start#5 // reg byte x 6667.333333333333
-char benchmarkLandscape::start#7 // reg byte x 20002.0
-char benchmarkLandscape::stop
-char benchmarkLandscape::stop#0 // stop zp[1]:132 12000.300000000001
-char benchmarkLandscape::uc
-signed char benchmarkLandscape::x
-signed char benchmarkLandscape::x#1 // x zp[1]:133 2002.0
-signed char benchmarkLandscape::x#2 // x zp[1]:133 250.25
-char benchmarkLandscape::z
-char benchmarkLandscape::z#1 // z zp[1]:134 151.5
-char benchmarkLandscape::z#8 // z zp[1]:134 9.181818181818182
-__constant char landscapeBase[] = kickasm {{ .fill 14, 0
-	 }}
-__constant char * const lms = (char *) 40960
-void main()
 
-zp[1]:134 [ benchmarkLandscape::z#8 benchmarkLandscape::z#1 ]
-reg byte x [ benchmarkLandscape::i#2 benchmarkLandscape::i#1 ]
-zp[1]:133 [ benchmarkLandscape::x#2 benchmarkLandscape::x#1 ]
-zp[1]:131 [ benchmarkLandscape::c#2 benchmarkLandscape::c#1 ]
-zp[2]:128 [ benchmarkLandscape::screenAddress#4 benchmarkLandscape::screenAddress#2 benchmarkLandscape::screenAddress#0 benchmarkLandscape::screenAddress#1 ]
-reg byte x [ benchmarkLandscape::start#3 benchmarkLandscape::start#1 benchmarkLandscape::start#5 benchmarkLandscape::start#7 ]
-zp[1]:65 [ benchmarkCountdownFor::a ]
-zp[1]:75 [ benchmarkCountdownFor::b ]
-zp[1]:132 [ benchmarkLandscape::stop#0 ]
-zp[1]:130 [ benchmarkLandscape::$5 ]
-reg byte a [ benchmarkLandscape::$6 ]
-reg byte a [ benchmarkLandscape::$7 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 649273
@@ -1088,7 +924,7 @@ benchmarkCountdownFor: {
 }
   // benchmarkLandscape
 benchmarkLandscape: {
-    .label __5 = $82
+    .label benchmarkLandscape__5 = $82
     .label screenAddress = $80
     .label z = $86
     .label stop = $84
@@ -1212,7 +1048,7 @@ benchmarkLandscape: {
     lda #$f
     ldy #0
     and (screenAddress),y
-    sta.z __5
+    sta.z benchmarkLandscape__5
     // uc << 4
     // [35] benchmarkLandscape::$6 = (char)benchmarkLandscape::c#2 << 4 -- vbuaa=vbuz1_rol_4 
     lda.z c
@@ -1222,7 +1058,7 @@ benchmarkLandscape: {
     asl
     // ((*screenAddress) & 0xf) | (uc << 4)
     // [36] benchmarkLandscape::$7 = benchmarkLandscape::$5 | benchmarkLandscape::$6 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __5
+    ora.z benchmarkLandscape__5
     // *screenAddress = ((*screenAddress) & 0xf) | (uc << 4)
     // [37] *benchmarkLandscape::screenAddress#2 = benchmarkLandscape::$7 -- _deref_pbuz1=vbuaa 
     sta (screenAddress),y
@@ -1247,3 +1083,16 @@ landscapeBase:
 .fill 14, 0
 	
 
+
+ZERO PAGE TABLE
+
+zp[1]:134 [ benchmarkLandscape::z#8 benchmarkLandscape::z#1 ]
+zp[1]:133 [ benchmarkLandscape::x#2 benchmarkLandscape::x#1 ]
+zp[1]:131 [ benchmarkLandscape::c#2 benchmarkLandscape::c#1 ]
+zp[2]:128 [ benchmarkLandscape::screenAddress#4 benchmarkLandscape::screenAddress#2 benchmarkLandscape::screenAddress#0 benchmarkLandscape::screenAddress#1 ]
+zp[1]:65 [ benchmarkCountdownFor::a ]
+zp[1]:75 [ benchmarkCountdownFor::b ]
+zp[1]:132 [ benchmarkLandscape::stop#0 ]
+zp[1]:130 [ benchmarkLandscape::$5 ]
+
+Maximum zeropage register consumed: 134 (0x86)

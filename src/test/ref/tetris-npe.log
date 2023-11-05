@@ -67,44 +67,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *RASTER = (char *)$d012
-__constant char RATE = $32
-__constant char *SCREEN = (char *)$400
-void __start()
-char counter
-char counter#0
-char counter#1
-char counter#10
-char counter#11
-char counter#12
-char counter#13
-char counter#2
-char counter#3
-char counter#4
-char counter#5
-char counter#6
-char counter#7
-char counter#8
-char counter#9
-void main()
-bool main::$0
-bool main::$1
-bool main::$2
-char ypos
-char ypos#0
-char ypos#1
-char ypos#10
-char ypos#11
-char ypos#12
-char ypos#13
-char ypos#2
-char ypos#3
-char ypos#4
-char ypos#5
-char ypos#6
-char ypos#7
-char ypos#8
-char ypos#9
 
 Adding number conversion cast (unumber) $ff in main::$0 = *RASTER != $ff
 Adding number conversion cast (unumber) 0 in main::$1 = counter#0 == 0
@@ -196,13 +158,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-char counter
-char counter#0 // 151.5
-char counter#11 // 101.0
-void main()
-char ypos
-char ypos#0 // 16.5
-char ypos#1 // 56.0
 
 Initial phi equivalence classes
 [ counter#11 counter#0 ]
@@ -312,20 +267,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *RASTER = (char *) 53266
-__constant char RATE = $32
-__constant char *SCREEN = (char *) 1024
-char counter
-char counter#0 // reg byte y 151.5
-char counter#11 // reg byte y 101.0
-void main()
-char ypos
-char ypos#0 // reg byte x 16.5
-char ypos#1 // reg byte x 56.0
 
-reg byte y [ counter#11 counter#0 ]
-reg byte x [ ypos#1 ypos#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 10110
@@ -386,3 +330,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

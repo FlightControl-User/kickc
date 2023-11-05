@@ -23,15 +23,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-unsigned int main::$1
-__constant unsigned int * const main::SCREEN = (unsigned int *)$400
-__constant unsigned int *main::w1 = (unsigned int *)$1000
-__constant unsigned int *main::w2 = (unsigned int *)$1140
-unsigned int main::wd
-unsigned int main::wd#0
 
 Simplifying constant pointer cast (unsigned int *) 1024
 Simplifying constant pointer cast (unsigned int *) 4096
@@ -69,8 +60,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::wd
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -125,15 +114,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-__constant unsigned int * const main::SCREEN = (unsigned int *) 1024
-__constant unsigned int *main::w1 = (unsigned int *) 4096
-__constant unsigned int *main::w2 = (unsigned int *) 4416
-unsigned int main::wd
-__constant unsigned int main::wd#0 = main::w2-main::w1/SIZEOF_UNSIGNED_INT // wd
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
@@ -171,3 +154,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

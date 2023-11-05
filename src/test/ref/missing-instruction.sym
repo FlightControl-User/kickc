@@ -1,4 +1,3 @@
-void main()
-__loadstore volatile char main::test // zp[1]:2 2.0
 
-zp[1]:2 [ main::test ]
+
+Maximum zeropage register consumed: 0 (0x0)

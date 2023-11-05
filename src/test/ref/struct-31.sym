@@ -1,5 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-void main()
-__constant char main::point1_x = 2
-__constant char main::point1_y = 3
 
+
+Maximum zeropage register consumed: 0 (0x0)

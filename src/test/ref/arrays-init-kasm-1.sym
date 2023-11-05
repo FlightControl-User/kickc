@@ -1,5 +1,3 @@
-__constant char *SCREEN = (char *) 1024
-__constant char SINTAB[$100] = kickasm {{ .fill 256, 128 + 128*sin(i*2*PI/256)
- }}
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

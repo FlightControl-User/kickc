@@ -91,64 +91,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char TYPEID_BOOL = 7
-__constant char TYPEID_CHAR = 1
-__constant char TYPEID_INT = 4
-__constant char TYPEID_LONG = 6
-__constant char TYPEID_POINTER_BOOL = $17
-__constant char TYPEID_POINTER_CHAR = $11
-__constant char TYPEID_POINTER_INT = $14
-__constant char TYPEID_POINTER_LONG = $16
-__constant char TYPEID_POINTER_POINTER_CHAR = $21
-__constant char TYPEID_POINTER_PROCEDURE = $1f
-__constant char TYPEID_POINTER_SIGNED_CHAR = $12
-__constant char TYPEID_POINTER_UNSIGNED_INT = $13
-__constant char TYPEID_POINTER_UNSIGNED_LONG = $15
-__constant char TYPEID_SIGNED_CHAR = 2
-__constant char TYPEID_UNSIGNED_INT = 3
-__constant char TYPEID_UNSIGNED_LONG = 5
-__constant char TYPEID_VOID = 0
-void __start()
-void main()
-__constant char * const main::SCREEN = (char *)$400
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#10
-char main::idx#11
-char main::idx#12
-char main::idx#13
-char main::idx#14
-char main::idx#15
-char main::idx#16
-char main::idx#17
-char main::idx#18
-char main::idx#19
-char main::idx#2
-char main::idx#20
-char main::idx#21
-char main::idx#22
-char main::idx#23
-char main::idx#24
-char main::idx#25
-char main::idx#26
-char main::idx#27
-char main::idx#28
-char main::idx#29
-char main::idx#3
-char main::idx#30
-char main::idx#31
-char main::idx#32
-char main::idx#33
-char main::idx#34
-char main::idx#35
-char main::idx#36
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-char main::idx#9
 
 Adding number conversion cast (unumber) $28 in main::idx#18 = $28
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -513,8 +455,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -733,28 +673,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char TYPEID_BOOL = 7
-__constant char TYPEID_CHAR = 1
-__constant char TYPEID_INT = 4
-__constant char TYPEID_LONG = 6
-__constant char TYPEID_POINTER_BOOL = $17
-__constant char TYPEID_POINTER_CHAR = $11
-__constant char TYPEID_POINTER_INT = $14
-__constant char TYPEID_POINTER_LONG = $16
-__constant char TYPEID_POINTER_POINTER_CHAR = $21
-__constant char TYPEID_POINTER_PROCEDURE = $1f
-__constant char TYPEID_POINTER_SIGNED_CHAR = $12
-__constant char TYPEID_POINTER_UNSIGNED_INT = $13
-__constant char TYPEID_POINTER_UNSIGNED_LONG = $15
-__constant char TYPEID_SIGNED_CHAR = 2
-__constant char TYPEID_UNSIGNED_INT = 3
-__constant char TYPEID_UNSIGNED_LONG = 5
-__constant char TYPEID_VOID = 0
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char main::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 194
@@ -933,3 +854,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

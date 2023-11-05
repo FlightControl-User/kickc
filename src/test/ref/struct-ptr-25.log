@@ -78,51 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-__constant char *file = (char *)$1000
-char *fileCur
-char *fileCur#0
-char *fileCur#1
-char *fileCur#10
-char *fileCur#11
-char *fileCur#12
-char *fileCur#13
-char *fileCur#14
-char *fileCur#15
-char *fileCur#2
-char *fileCur#3
-char *fileCur#4
-char *fileCur#5
-char *fileCur#6
-char *fileCur#7
-char *fileCur#8
-char *fileCur#9
-char *fileTop
-char *fileTop#0
-char *fileTop#1
-char *fileTop#10
-char *fileTop#11
-char *fileTop#12
-char *fileTop#13
-char *fileTop#14
-char *fileTop#15
-char *fileTop#2
-char *fileTop#3
-char *fileTop#4
-char *fileTop#5
-char *fileTop#6
-char *fileTop#7
-char *fileTop#8
-char *fileTop#9
-__constant char *filesEnd = (char *)$1010
-void main()
-bool main::$0
-bool main::$1
-bool main::$2
-bool main::$3
-bool main::$4
-bool main::$5
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *fileCur#9
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -239,9 +194,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char *fileCur
-char *fileTop
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -294,12 +246,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char *fileCur
-char *fileTop
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 14
@@ -331,3 +280,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

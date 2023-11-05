@@ -69,46 +69,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-char main::p1_x
-char main::p1_x#0
-char main::p1_x#1
-char main::p1_x#2
-char main::p1_y
-char main::p1_y#0
-char main::p1_y#1
-char main::p1_y#2
-void print(char p_x , char p_y)
-struct Point print::p
-char print::p_x
-char print::p_x#0
-char print::p_x#1
-char print::p_x#2
-char print::p_y
-char print::p_y#0
-char print::p_y#1
-char print::p_y#2
 
 Adding number conversion cast (unumber) 1 in main::p1_x#1 = 1
 Adding number conversion cast (unumber) 4 in main::p1_y#1 = 4
@@ -220,18 +180,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#12 // 12.0
-char idx#13 // 3.25
-char idx#3 // 16.5
-void main()
-char main::p1_x
-char main::p1_y
-void print(char p_x , char p_y)
-struct Point print::p
-char print::p_x
-char print::p_x#2 // 11.0
-char print::p_y
 
 Initial phi equivalence classes
 [ print::p_x#2 ]
@@ -342,25 +290,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char idx
-char idx#12 // reg byte x 12.0
-char idx#13 // reg byte x 3.25
-char idx#3 // reg byte x 16.5
-void main()
-char main::p1_x
-char main::p1_y
-__constant char main::p1_y#1 = 4 // p1_y
-void print(char p_x , char p_y)
-struct Point print::p
-char print::p_x
-char print::p_x#2 // reg byte a 11.0
-char print::p_y
 
-reg byte a [ print::p_x#2 ]
-reg byte x [ idx#12 idx#13 ]
-reg byte x [ idx#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 46
@@ -427,3 +359,8 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

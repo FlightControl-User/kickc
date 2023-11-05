@@ -1,9 +1,3 @@
-__constant char *SCREEN = (char *) 1024
-char ch
-char line
-char line#13 // reg byte a 15.0
-char line#14 // reg byte a 2.375
-void ln()
-void main()
 
-reg byte a [ line#13 line#14 ]
+
+Maximum zeropage register consumed: 0 (0x0)

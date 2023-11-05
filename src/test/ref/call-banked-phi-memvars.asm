@@ -52,9 +52,9 @@ main: {
     tya
     asl
     tax
-    lda __1
+    lda main__1
     sta SCREEN,x
-    lda __1+1
+    lda main__1+1
     sta SCREEN+1,x
     // 10+i
     tya
@@ -85,16 +85,16 @@ main: {
     txa
     asl
     tax
-    lda __3
+    lda main__3
     sta SCREEN,x
-    lda __3+1
+    lda main__3+1
     sta SCREEN+1,x
     // for(char i=0;i<5; i++)
     iny
     jmp __b1
   .segment Data
-    .label __1 = plus.b
-    .label __3 = plus.b
+    .label main__1 = plus.b
+    .label main__3 = plus.b
 }
 .segment RAM_Bank1
 // __mem() int plus(__mem() int a, __mem() int b)

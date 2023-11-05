@@ -1,6 +1,3 @@
-__constant char $0[3] = "jg"
-__constant char * const SCREEN = (char *) 1024
-void main()
-__constant char main::point1_initials[3] = { fill( 3, 0) }
-__constant char main::point1_x = 2
 
+
+Maximum zeropage register consumed: 0 (0x0)

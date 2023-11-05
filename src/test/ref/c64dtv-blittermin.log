@@ -71,61 +71,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *DTV_BLITTER_ALU = (char *)$d33e
-__constant char * const DTV_BLITTER_CONTROL = (char *)$d33a
-__constant char * const DTV_BLITTER_CONTROL2 = (char *)$d33f
-__constant char * const DTV_BLITTER_DEST_HI = (char *)$d332
-__constant char * const DTV_BLITTER_DEST_LIN_HI = (char *)$d336
-__constant char * const DTV_BLITTER_DEST_LIN_LO = (char *)$d335
-__constant char * const DTV_BLITTER_DEST_LO = (char *)$d330
-__constant char * const DTV_BLITTER_DEST_MI = (char *)$d331
-__constant char * const DTV_BLITTER_DEST_MOD_HI = (char *)$d334
-__constant char * const DTV_BLITTER_DEST_MOD_LO = (char *)$d333
-__constant char * const DTV_BLITTER_DEST_STEP = (char *)$d337
-__constant char * const DTV_BLITTER_LEN_HI = (char *)$d339
-__constant char * const DTV_BLITTER_LEN_LO = (char *)$d338
-__constant char * const DTV_BLITTER_SRCA_HI = (char *)$d322
-__constant char * const DTV_BLITTER_SRCA_LIN_HI = (char *)$d326
-__constant char * const DTV_BLITTER_SRCA_LIN_LO = (char *)$d325
-__constant char * const DTV_BLITTER_SRCA_LO = (char *)$d320
-__constant char * const DTV_BLITTER_SRCA_MI = (char *)$d321
-__constant char * const DTV_BLITTER_SRCA_MOD_HI = (char *)$d324
-__constant char * const DTV_BLITTER_SRCA_MOD_LO = (char *)$d323
-__constant char * const DTV_BLITTER_SRCA_STEP = (char *)$d327
-__constant char * const DTV_BLITTER_SRCB_HI = (char *)$d32a
-__constant char * const DTV_BLITTER_SRCB_LIN_HI = (char *)$d32e
-__constant char * const DTV_BLITTER_SRCB_LIN_LO = (char *)$d32d
-__constant char * const DTV_BLITTER_SRCB_LO = (char *)$d328
-__constant char * const DTV_BLITTER_SRCB_MI = (char *)$d329
-__constant char * const DTV_BLITTER_SRCB_MOD_HI = (char *)$d32c
-__constant char * const DTV_BLITTER_SRCB_MOD_LO = (char *)$d32b
-__constant char * const DTV_BLITTER_SRCB_STEP = (char *)$d32f
-__constant char * const DTV_BLITTER_TRANSPARANCY = (char *)$d33b
-__constant const char DTV_BLIT_ADD = $30
-__constant const char DTV_BLIT_CLEAR_IRQ = 1
-__constant const char DTV_BLIT_DEST_CONT = 8
-__constant const char DTV_BLIT_DEST_FWD = 8
-__constant const char DTV_BLIT_FORCE_START = 1
-__constant const char DTV_BLIT_SRCA_FWD = 2
-__constant const char DTV_BLIT_SRCB_FWD = 4
-__constant const char DTV_BLIT_STATUS_BUSY = 1
-__constant const char DTV_BLIT_TRANSPARANCY_NONE = 0
-__constant char * const DTV_FEATURE = (char *)$d03f
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant char * const SCREEN = (char *)$400
-__constant const char SRCA[] = { 'c', 'a', 'm', 'e', 'l', 'o', 't', '!', ' ' }
-__constant const char SRCA_LEN = 9
-__constant const char SRCB[] = { $80 }
-void __start()
-void main()
-char main::$0
-bool main::$1
-bool main::$2
-char main::r
-char main::r#0
-char main::r#1
-char main::r#2
-char main::r#3
 
 Adding number conversion cast (unumber) 0 in *DTV_BLITTER_SRCA_HI = 0
 Adding number conversion cast (unumber) 0 in *DTV_BLITTER_SRCA_MOD_LO = 0
@@ -312,11 +257,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 202.0
-char main::r
-char main::r#1 // 16.5
-char main::r#2 // 56.0
 
 Initial phi equivalence classes
 [ main::r#2 main::r#1 ]
@@ -676,60 +616,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *DTV_BLITTER_ALU = (char *) 54078
-__constant char * const DTV_BLITTER_CONTROL = (char *) 54074
-__constant char * const DTV_BLITTER_CONTROL2 = (char *) 54079
-__constant char * const DTV_BLITTER_DEST_HI = (char *) 54066
-__constant char * const DTV_BLITTER_DEST_LIN_HI = (char *) 54070
-__constant char * const DTV_BLITTER_DEST_LIN_LO = (char *) 54069
-__constant char * const DTV_BLITTER_DEST_LO = (char *) 54064
-__constant char * const DTV_BLITTER_DEST_MI = (char *) 54065
-__constant char * const DTV_BLITTER_DEST_MOD_HI = (char *) 54068
-__constant char * const DTV_BLITTER_DEST_MOD_LO = (char *) 54067
-__constant char * const DTV_BLITTER_DEST_STEP = (char *) 54071
-__constant char * const DTV_BLITTER_LEN_HI = (char *) 54073
-__constant char * const DTV_BLITTER_LEN_LO = (char *) 54072
-__constant char * const DTV_BLITTER_SRCA_HI = (char *) 54050
-__constant char * const DTV_BLITTER_SRCA_LIN_HI = (char *) 54054
-__constant char * const DTV_BLITTER_SRCA_LIN_LO = (char *) 54053
-__constant char * const DTV_BLITTER_SRCA_LO = (char *) 54048
-__constant char * const DTV_BLITTER_SRCA_MI = (char *) 54049
-__constant char * const DTV_BLITTER_SRCA_MOD_HI = (char *) 54052
-__constant char * const DTV_BLITTER_SRCA_MOD_LO = (char *) 54051
-__constant char * const DTV_BLITTER_SRCA_STEP = (char *) 54055
-__constant char * const DTV_BLITTER_SRCB_HI = (char *) 54058
-__constant char * const DTV_BLITTER_SRCB_LIN_HI = (char *) 54062
-__constant char * const DTV_BLITTER_SRCB_LIN_LO = (char *) 54061
-__constant char * const DTV_BLITTER_SRCB_LO = (char *) 54056
-__constant char * const DTV_BLITTER_SRCB_MI = (char *) 54057
-__constant char * const DTV_BLITTER_SRCB_MOD_HI = (char *) 54060
-__constant char * const DTV_BLITTER_SRCB_MOD_LO = (char *) 54059
-__constant char * const DTV_BLITTER_SRCB_STEP = (char *) 54063
-__constant char * const DTV_BLITTER_TRANSPARANCY = (char *) 54075
-__constant const char DTV_BLIT_ADD = $30
-__constant const char DTV_BLIT_CLEAR_IRQ = 1
-__constant const char DTV_BLIT_DEST_CONT = 8
-__constant const char DTV_BLIT_DEST_FWD = 8
-__constant const char DTV_BLIT_FORCE_START = 1
-__constant const char DTV_BLIT_SRCA_FWD = 2
-__constant const char DTV_BLIT_SRCB_FWD = 4
-__constant const char DTV_BLIT_STATUS_BUSY = 1
-__constant const char DTV_BLIT_TRANSPARANCY_NONE = 0
-__constant char * const DTV_FEATURE = (char *) 53311
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant char * const SCREEN = (char *) 1024
-__constant const char SRCA[] = { 'c', 'a', 'm', 'e', 'l', 'o', 't', '!', ' ' }
-__constant const char SRCA_LEN = 9
-__constant const char SRCB[] = { $80 }
-void main()
-char main::$0 // reg byte a 202.0
-char main::r
-char main::r#1 // reg byte x 16.5
-char main::r#2 // reg byte x 56.0
 
-reg byte x [ main::r#2 main::r#1 ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1553
@@ -986,3 +875,8 @@ main: {
   SRCA: .byte 'c', 'a', 'm', 'e', 'l', 'o', 't', '!', ' '
   SRCB: .byte $80
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

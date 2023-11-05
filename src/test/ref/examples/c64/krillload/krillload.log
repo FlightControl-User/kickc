@@ -97,74 +97,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant const char GREEN = 5
-__constant char KRILL_INSTALL[] = kickasm {{ .import c64 "install-c64.prg"
- }}
-__constant char KRILL_LOADER[] = kickasm {{ .import c64 "loader-c64.prg"
- }}
-__constant char KRILL_OK = 0
-__constant char KrillStatus::KRILL_DEVICE_INCOMPATIBLE = $fb
-__constant char KrillStatus::KRILL_DEVICE_NOT_PRESENT = $fe
-__constant char KrillStatus::KRILL_FILE_NOT_FOUND = $ff
-__constant char KrillStatus::KRILL_GENERIC_KERNAL_ERROR = $fd
-__constant char KrillStatus::KRILL_OK = 0
-__constant char KrillStatus::KRILL_TOO_MANY_DEVICES = $fc
-__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-__constant char * const SCREEN = (char *)$400
-__constant char SPRITE[$40] = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
-    .for (var y=0; y<21; y++)
-        .for (var x=0;x<3; x++)
-            .byte pic.getSinglecolorByte(x,y)
- }}
-__constant char * const SPRITES_COLOR = (char *)$d027
-__constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
-__constant char * const SPRITES_XPOS = (char *)$d000
-__constant char * const SPRITES_YPOS = (char *)$d001
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-char krill_install()
-char krill_install::return
-char krill_install::return#0
-char krill_install::return#1
-char krill_install::return#2
-char krill_install::return#3
-char krill_install::return#4
-__constant char * const krill_install::status = (char *)$ff
-char krill_loadraw(char *filename)
-char *krill_loadraw::filename
-char *krill_loadraw::filename#0
-char *krill_loadraw::filename#1
-__constant char ** const krill_loadraw::fname = (char **)$fe
-char krill_loadraw::return
-char krill_loadraw::return#0
-char krill_loadraw::return#1
-char krill_loadraw::return#2
-char krill_loadraw::return#3
-char krill_loadraw::return#4
-__constant char * const krill_loadraw::status = (char *)$ff
-void main()
-bool main::$1
-bool main::$2
-char main::$3
-bool main::$4
-bool main::$5
-char main::$6
-__constant char main::filename[7] = "sprite"pm
-char main::status
-char main::status#0
-char main::status#1
-number main::toSpritePtr1_$0
-unsigned int main::toSpritePtr1_$1
-char main::toSpritePtr1_return
-char main::toSpritePtr1_return#0
-char main::toSpritePtr1_return#1
-char main::toSpritePtr1_return#2
-char main::toSpritePtr1_return#3
-char *main::toSpritePtr1_sprite
-char *main::toSpritePtr1_sprite#0
-char *main::toSpritePtr1_sprite#1
 
 Adding number conversion cast (unumber) 2 in *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = 2
 Adding number conversion cast (unumber) 1 in *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
@@ -347,21 +279,6 @@ krill_loadraw::@return: scope:[krill_loadraw]  from krill_loadraw
 
 
 VARIABLE REGISTER WEIGHTS
-char krill_install()
-char krill_install::return
-char krill_install::return#0 // 4.333333333333333
-char krill_install::return#2 // 4.0
-char krill_loadraw(char *filename)
-char *krill_loadraw::filename
-char krill_loadraw::return
-char krill_loadraw::return#0 // 4.333333333333333
-char krill_loadraw::return#2 // 4.0
-void main()
-char main::status
-char main::status#0 // 4.0
-char main::status#1 // 4.0
-char main::toSpritePtr1_return
-char *main::toSpritePtr1_sprite
 
 Initial phi equivalence classes
 Added variable krill_install::return#2 to live range equivalence class [ krill_install::return#2 ]
@@ -645,60 +562,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant const char GREEN = 5
-__constant char KRILL_INSTALL[] = kickasm {{ .import c64 "install-c64.prg"
- }}
-__constant char KRILL_LOADER[] = kickasm {{ .import c64 "loader-c64.prg"
- }}
-__constant char KRILL_OK = 0
-__constant char KrillStatus::KRILL_DEVICE_INCOMPATIBLE = $fb
-__constant char KrillStatus::KRILL_DEVICE_NOT_PRESENT = $fe
-__constant char KrillStatus::KRILL_FILE_NOT_FOUND = $ff
-__constant char KrillStatus::KRILL_GENERIC_KERNAL_ERROR = $fd
-__constant char KrillStatus::KRILL_OK = 0
-__constant char KrillStatus::KRILL_TOO_MANY_DEVICES = $fc
-__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-__constant char * const SCREEN = (char *) 1024
-__constant char SPRITE[$40] = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
-    .for (var y=0; y<21; y++)
-        .for (var x=0;x<3; x++)
-            .byte pic.getSinglecolorByte(x,y)
- }}
-__constant char * const SPRITES_COLOR = (char *) 53287
-__constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
-__constant char * const SPRITES_XPOS = (char *) 53248
-__constant char * const SPRITES_YPOS = (char *) 53249
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-char krill_install()
-char krill_install::return
-char krill_install::return#0 // reg byte a 4.333333333333333
-char krill_install::return#2 // reg byte a 4.0
-__constant char * const krill_install::status = (char *) 255
-char krill_loadraw(char *filename)
-char *krill_loadraw::filename
-__constant char ** const krill_loadraw::fname = (char **) 254
-char krill_loadraw::return
-char krill_loadraw::return#0 // reg byte a 4.333333333333333
-char krill_loadraw::return#2 // reg byte a 4.0
-__constant char * const krill_loadraw::status = (char *) 255
-void main()
-__constant char main::filename[7] = "sprite"pm
-char main::status
-char main::status#0 // reg byte a 4.0
-char main::status#1 // reg byte a 4.0
-char main::toSpritePtr1_return
-__constant char main::toSpritePtr1_return#0 = (char)(unsigned int)SPRITE/$40 // toSpritePtr1_return
-char *main::toSpritePtr1_sprite
 
-reg byte a [ krill_install::return#2 ]
-reg byte a [ main::status#0 ]
-reg byte a [ krill_loadraw::return#2 ]
-reg byte a [ main::status#1 ]
-reg byte a [ krill_install::return#0 ]
-reg byte a [ krill_loadraw::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 128
@@ -888,3 +754,8 @@ SPRITE:
             .byte pic.getSinglecolorByte(x,y)
 
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -52,24 +52,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-void debug(signed char dy)
-bool debug::$0
-bool debug::$1
-signed char debug::dy
-signed char debug::dy#0
-signed char debug::dy#1
-char debug::i
-char debug::i#0
-char debug::i#1
-void main()
-bool main::$1
-signed char main::dy
-signed char main::dy#0
-signed char main::dy#1
-signed char main::dy#2
-signed char main::dy#3
 
 Adding number conversion cast (snumber) -$78 in debug::$0 = debug::dy#1 > -$78
 Adding number conversion cast (unumber) $a in SCREEN[debug::i#1] = $a
@@ -158,14 +140,6 @@ debug::@return: scope:[debug]  from debug debug::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void debug(signed char dy)
-signed char debug::dy
-signed char debug::dy#0 // 56.0
-char debug::i
-void main()
-signed char main::dy
-signed char main::dy#1 // 16.5
-signed char main::dy#2 // 11.0
 
 Initial phi equivalence classes
 [ main::dy#2 main::dy#1 ]
@@ -285,19 +259,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-void debug(signed char dy)
-signed char debug::dy
-signed char debug::dy#0 // reg byte x 56.0
-char debug::i
-void main()
-signed char main::dy
-signed char main::dy#1 // reg byte x 16.5
-signed char main::dy#2 // reg byte x 11.0
 
-reg byte x [ main::dy#2 main::dy#1 ]
-reg byte x [ debug::dy#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 179
@@ -368,3 +332,8 @@ debug: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

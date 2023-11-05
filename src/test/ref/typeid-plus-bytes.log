@@ -242,145 +242,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant signed char * const SSCREEN = (signed char *)$400
-__constant char TYPEID_CHAR = 1
-__constant char TYPEID_SIGNED_CHAR = 2
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#20
-char idx#21
-char idx#22
-char idx#23
-char idx#24
-char idx#25
-char idx#26
-char idx#27
-char idx#28
-char idx#29
-char idx#3
-char idx#30
-char idx#31
-char idx#32
-char idx#33
-char idx#34
-char idx#35
-char idx#36
-char idx#37
-char idx#38
-char idx#39
-char idx#4
-char idx#40
-char idx#41
-char idx#42
-char idx#43
-char idx#44
-char idx#45
-char idx#46
-char idx#47
-char idx#48
-char idx#49
-char idx#5
-char idx#50
-char idx#51
-char idx#52
-char idx#53
-char idx#54
-char idx#55
-char idx#56
-char idx#57
-char idx#58
-char idx#59
-char idx#6
-char idx#60
-char idx#61
-char idx#62
-char idx#63
-char idx#64
-char idx#65
-char idx#66
-char idx#67
-char idx#68
-char idx#69
-char idx#7
-char idx#70
-char idx#71
-char idx#72
-char idx#73
-char idx#74
-char idx#75
-char idx#8
-char idx#9
-void main()
-void testSigned()
-char testSigned::$0
-char testSigned::$1
-number testSigned::$10
-char testSigned::$11
-char testSigned::$13
-char testSigned::$15
-char testSigned::$17
-char testSigned::$2
-char testSigned::$3
-number testSigned::$4
-char testSigned::$5
-number testSigned::$6
-char testSigned::$7
-number testSigned::$8
-char testSigned::$9
-__constant signed char testSigned::sbc1 = -$78
-__loadstore volatile signed char testSigned::sbv1
-void testSignedVals()
-number testSignedVals::$0
-number testSignedVals::$1
-number testSignedVals::$2
-number testSignedVals::$3
-signed char testSignedVals::$4
-signed char testSignedVals::$5
-signed char testSignedVals::$6
-__constant signed char testSignedVals::sbc1 = -$78
-__loadstore volatile signed char testSignedVals::sbv1
-void testUnsigned()
-char testUnsigned::$0
-char testUnsigned::$1
-number testUnsigned::$10
-char testUnsigned::$11
-char testUnsigned::$13
-char testUnsigned::$15
-char testUnsigned::$17
-char testUnsigned::$2
-char testUnsigned::$3
-number testUnsigned::$4
-char testUnsigned::$5
-number testUnsigned::$6
-char testUnsigned::$7
-number testUnsigned::$8
-char testUnsigned::$9
-__constant char testUnsigned::ubc1 = $fa
-__loadstore volatile char testUnsigned::ubv1
-void testUnsignedVals()
-number testUnsignedVals::$0
-number testUnsignedVals::$1
-number testUnsignedVals::$2
-number testUnsignedVals::$3
-char testUnsignedVals::$4
-char testUnsignedVals::$5
-char testUnsignedVals::$6
-__constant char testUnsignedVals::ubc1 = $fa
-__loadstore volatile char testUnsignedVals::ubv1
 
 Adding number conversion cast (unumber) 0 in idx#0 = 0
 Adding number conversion cast (unumber) $28 in idx#2 = $28
@@ -1050,24 +911,6 @@ testSignedVals::@return: scope:[testSignedVals]  from testSignedVals
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-void main()
-void testSigned()
-void testSignedVals()
-signed char testSignedVals::$2 // 22.0
-signed char testSignedVals::$3 // 22.0
-signed char testSignedVals::$4 // 22.0
-signed char testSignedVals::$5 // 22.0
-signed char testSignedVals::$6 // 22.0
-__loadstore volatile signed char testSignedVals::sbv1 // 5.866666666666666
-void testUnsigned()
-void testUnsignedVals()
-char testUnsignedVals::$2 // 22.0
-char testUnsignedVals::$3 // 22.0
-char testUnsignedVals::$4 // 22.0
-char testUnsignedVals::$5 // 22.0
-char testUnsignedVals::$6 // 22.0
-__loadstore volatile char testUnsignedVals::ubv1 // 5.866666666666666
 
 Initial phi equivalence classes
 Added variable testUnsignedVals::ubv1 to live range equivalence class [ testUnsignedVals::ubv1 ]
@@ -1485,44 +1328,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant signed char * const SSCREEN = (signed char *) 1024
-__constant char TYPEID_CHAR = 1
-__constant char TYPEID_SIGNED_CHAR = 2
-char idx
-void main()
-void testSigned()
-void testSignedVals()
-signed char testSignedVals::$2 // reg byte x 22.0
-signed char testSignedVals::$3 // reg byte x 22.0
-signed char testSignedVals::$4 // reg byte a 22.0
-signed char testSignedVals::$5 // reg byte a 22.0
-signed char testSignedVals::$6 // reg byte a 22.0
-__constant signed char testSignedVals::sbc1 = -$78
-__loadstore volatile signed char testSignedVals::sbv1 // zp[1]:3 5.866666666666666
-void testUnsigned()
-void testUnsignedVals()
-char testUnsignedVals::$2 // reg byte x 22.0
-char testUnsignedVals::$3 // reg byte x 22.0
-char testUnsignedVals::$4 // reg byte a 22.0
-char testUnsignedVals::$5 // reg byte a 22.0
-char testUnsignedVals::$6 // reg byte a 22.0
-__constant char testUnsignedVals::ubc1 = $fa
-__loadstore volatile char testUnsignedVals::ubv1 // zp[1]:2 5.866666666666666
 
-zp[1]:2 [ testUnsignedVals::ubv1 ]
-reg byte x [ testUnsignedVals::$2 ]
-reg byte x [ testUnsignedVals::$3 ]
-reg byte a [ testUnsignedVals::$4 ]
-reg byte a [ testUnsignedVals::$5 ]
-reg byte a [ testUnsignedVals::$6 ]
-zp[1]:3 [ testSignedVals::sbv1 ]
-reg byte x [ testSignedVals::$2 ]
-reg byte x [ testSignedVals::$3 ]
-reg byte a [ testSignedVals::$4 ]
-reg byte a [ testSignedVals::$5 ]
-reg byte a [ testSignedVals::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 336
@@ -1805,3 +1613,10 @@ testSignedVals: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ testUnsignedVals::ubv1 ]
+zp[1]:3 [ testSignedVals::sbv1 ]
+
+Maximum zeropage register consumed: 3 (0x3)

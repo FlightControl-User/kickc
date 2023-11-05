@@ -23,7 +23,7 @@
   .label SCREEN = $400
 .segment Code
 main: {
-    .label __1 = 9
+    .label main__1 = 9
     .label cyclecount = 9
   __b1:
     // clock_start()

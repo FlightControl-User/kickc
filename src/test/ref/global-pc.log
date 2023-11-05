@@ -27,12 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant char * const RASTER = (char *)$d012
-void __start()
-void main()
-char main::col
-char main::col#0
 
 Simplifying constant pointer cast (char *) 53281
 Simplifying constant pointer cast (char *) 53266
@@ -67,9 +61,6 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::col
-char main::col#0 // 22.0
 
 Initial phi equivalence classes
 Added variable main::col#0 to live range equivalence class [ main::col#0 ]
@@ -122,14 +113,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant char * const RASTER = (char *) 53266
-void main()
-char main::col
-char main::col#0 // reg byte a 22.0
 
-reg byte a [ main::col#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 112
@@ -166,3 +152,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

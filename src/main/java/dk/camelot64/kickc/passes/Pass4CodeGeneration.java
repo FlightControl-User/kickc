@@ -199,6 +199,13 @@ public class Pass4CodeGeneration {
         if (program.getAsmLibrary() != null) {
             asm.addNamespaceEnd();
         }
+
+        // Now we import each asm library imported through the #pragma import() statement.
+        for(String asmLibraryName : program.getAsmImports().keySet()) {
+            asm.addComment("Asm library " + asmLibraryName + ":", false);
+            asm.addLine( new AsmInlineKickAsm( "#define __asm_import__", null, null, null));
+            asm.addLine( new AsmInlineKickAsm("#import \"" + asmLibraryName + ".asm\"", null, null, null));
+        }
         program.setAsm(asm);
     }
 

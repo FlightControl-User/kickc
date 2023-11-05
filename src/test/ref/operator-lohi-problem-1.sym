@@ -1,4 +1,3 @@
-__constant const unsigned long DVAL = $20000
-__constant char * const SCREEN = (char *) 1024
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -92,61 +92,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-char *SCREEN2
-char *SCREEN2#0
-char *SCREEN2#1
-char *SCREEN2#2
-char *SCREEN2#3
-char *SCREEN2#4
-char *SCREEN2#5
-char *SCREEN2#6
-char *SCREEN3
-char *SCREEN3#0
-char *SCREEN3#1
-char *SCREEN3#2
-char *SCREEN3#3
-char *SCREEN3#4
-char *SCREEN3#5
-char *SCREEN3#6
-char *SCREEN3#7
-char *SCREEN3#8
-char *SCREEN3#9
-char *SCREEN4
-char *SCREEN4#0
-char *SCREEN4#1
-char *SCREEN4#2
-char *SCREEN4#3
-char *SCREEN4#4
-char *SCREEN4#5
-char *SCREEN4#6
-char *SCREEN4#7
-char *SCREEN4#8
-char *SCREEN4#9
-void __start()
-void main()
-bool main::$3
-char main::b
-char main::b#0
-char main::b#1
-char main::b#2
-char main::b2
-char main::b2#0
-signed char main::sb
-signed char main::sb#0
-void w()
-unsigned int w::$0
-bool w::$2
-char w::b
-char w::b#0
-char w::b2
-char w::b2#0
-char w::i
-char w::i#0
-char w::i#1
-char w::i#2
-__constant unsigned int w::w1 = $514
-__constant unsigned int w::w2 = $4e2
 
 Adding number conversion cast (unumber) $c8 in main::b2#0 = $c8 - main::b#2
 Adding number conversion cast (unumber) $578-$546 in w::b2#0 = $578-$546 + w::i#2
@@ -292,24 +237,6 @@ w::@return: scope:[w]  from w::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char *SCREEN2
-char *SCREEN3
-char *SCREEN4
-void main()
-char main::b
-char main::b#1 // 16.5
-char main::b#2 // 11.0
-char main::b2
-char main::b2#0 // 22.0
-signed char main::sb
-signed char main::sb#0 // 11.0
-void w()
-char w::b
-char w::b2
-char w::b2#0 // 101.0
-char w::i
-char w::i#1 // 151.5
-char w::i#2 // 126.25
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -486,38 +413,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-char *SCREEN2
-__constant char *SCREEN2#0 = SCREEN+$28*3 // SCREEN2
-char *SCREEN3
-__constant char *SCREEN3#0 = SCREEN+$28*6 // SCREEN3
-char *SCREEN4
-__constant char *SCREEN4#0 = SCREEN+(unsigned int)$28*9 // SCREEN4
-void main()
-char main::b
-char main::b#1 // reg byte x 16.5
-char main::b#2 // reg byte x 11.0
-char main::b2
-char main::b2#0 // reg byte a 22.0
-signed char main::sb
-signed char main::sb#0 // reg byte a 11.0
-void w()
-char w::b
-__constant char w::b#0 = (char)w::w1-w::w2 // b
-char w::b2
-char w::b2#0 // reg byte x 101.0
-char w::i
-char w::i#1 // reg byte y 151.5
-char w::i#2 // reg byte y 126.25
-__constant unsigned int w::w1 = $514
-__constant unsigned int w::w2 = $4e2
 
-reg byte x [ main::b#2 main::b#1 ]
-reg byte y [ w::i#2 w::i#1 ]
-reg byte a [ main::b2#0 ]
-reg byte a [ main::sb#0 ]
-reg byte x [ w::b2#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 648
@@ -622,3 +520,8 @@ w: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

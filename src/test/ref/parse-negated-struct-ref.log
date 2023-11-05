@@ -32,17 +32,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_A_B = 0
-void __start()
-__loadstore volatile struct A aa = { b: 1 }
-void main()
-bool main::$0
-bool main::$1
-char *main::$2
-char *main::$3
-bool main::$4
-__constant char * const main::SCREEN = (char *)$400
-__constant struct A *main::a = &aa
 
 Adding number conversion cast (unumber) 0 in main::$4 = 0 != *main::$2
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -98,8 +87,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore volatile struct A aa = { b: 1 }
-void main()
 
 Initial phi equivalence classes
 Added variable aa to live range equivalence class [ aa ]
@@ -181,13 +168,9 @@ Removing instruction __b1:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__loadstore volatile struct A aa = { b: 1 } // mem[1]
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-__constant struct A *main::a = &aa
 
-mem[1] [ aa ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 21
@@ -234,3 +217,8 @@ main: {
 .segment Data
   aa: .byte 1
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

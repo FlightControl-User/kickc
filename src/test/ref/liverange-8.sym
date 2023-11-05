@@ -1,22 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-char idx
-char idx#15 // reg byte x 1203.0
-char idx#16 // reg byte x 211.39999999999998
-char idx#19 // reg byte x 37.33333333333333
-void main()
-char main::c
-char main::c#1 // reg byte a 16.5
-char main::c#2 // reg byte a 11.0
-void out(char c)
-char out::c
-char out::c#0 // reg byte a 202.0
-char out::c#1 // reg byte a 202.0
-char out::c#2 // reg byte a 601.5
-void out2(char c)
-char out2::c
-char out2::c#0 // reg byte a 71.0
 
-reg byte a [ main::c#2 main::c#1 ]
-reg byte x [ idx#15 idx#19 idx#16 ]
-reg byte a [ out::c#2 out::c#0 out::c#1 ]
-reg byte a [ out2::c#0 ]
+
+Maximum zeropage register consumed: 0 (0x0)

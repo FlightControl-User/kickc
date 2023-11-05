@@ -1,11 +1,3 @@
-void main()
-char opcode
-char opcode#10 // reg byte a 0.5
-void popup_selector()
-char popup_selector::k
-char popup_selector::k#1 // reg byte x 202.0
-char popup_selector::k#2 // reg byte x 134.66666666666666
-__constant char * const screen = (char *) 1024
 
-reg byte x [ popup_selector::k#2 popup_selector::k#1 ]
-reg byte a [ opcode#10 ]
+
+Maximum zeropage register consumed: 0 (0x0)

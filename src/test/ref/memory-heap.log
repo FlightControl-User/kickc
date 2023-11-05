@@ -112,74 +112,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *HEAP_TOP = (char *)$a000
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-void __start()
-void free(void *ptr)
-void *free::ptr
-void *free::ptr#0
-void *free::ptr#1
-char *heap_head
-char *heap_head#0
-char *heap_head#1
-char *heap_head#10
-char *heap_head#11
-char *heap_head#12
-char *heap_head#13
-char *heap_head#14
-char *heap_head#15
-char *heap_head#16
-char *heap_head#17
-char *heap_head#18
-char *heap_head#19
-char *heap_head#2
-char *heap_head#20
-char *heap_head#3
-char *heap_head#4
-char *heap_head#5
-char *heap_head#6
-char *heap_head#7
-char *heap_head#8
-char *heap_head#9
-void main()
-number main::$4
-bool main::$5
-char *main::buf1
-char *main::buf1#0
-char *main::buf1#1
-char *main::buf1#2
-char *main::buf1#3
-char *main::buf1#4
-char *main::buf1#5
-char *main::buf2
-char *main::buf2#0
-char *main::buf2#1
-char *main::buf2#2
-char *main::buf2#3
-char *main::buf2#4
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant char *main::screen = (char *)$400
-void * malloc(unsigned int size)
-char *malloc::mem
-char *malloc::mem#0
-void *malloc::return
-void *malloc::return#0
-void *malloc::return#1
-void *malloc::return#2
-void *malloc::return#3
-void *malloc::return#4
-void *malloc::return#5
-void *malloc::return#6
-unsigned int malloc::size
-unsigned int malloc::size#0
-unsigned int malloc::size#1
-unsigned int malloc::size#2
 
 Adding number conversion cast (unumber) $64 in malloc::size#0 = $64
 Adding number conversion cast (unumber) $64 in malloc::size#1 = $64
@@ -348,23 +280,6 @@ malloc::@return: scope:[malloc]  from malloc
 
 
 VARIABLE REGISTER WEIGHTS
-char *heap_head
-char *heap_head#0 // 3.25
-char *heap_head#8 // 13.0
-void main()
-char main::$4 // 22.0
-char *main::buf1
-char *main::buf1#0 // 1.666666666666667
-char *main::buf2
-char *main::buf2#0 // 1.875
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 16.5
-void * malloc(unsigned int size)
-char *malloc::mem
-char *malloc::mem#0 // 4.4
-void *malloc::return
-unsigned int malloc::size
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -570,36 +485,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *HEAP_TOP = (char *) 40960
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-char *heap_head
-char *heap_head#0 // heap_head zp[2]:2 3.25
-char *heap_head#8 // heap_head zp[2]:2 13.0
-void main()
-char main::$4 // reg byte a 22.0
-char *main::buf1
-char *main::buf1#0 // buf1 zp[2]:6 1.666666666666667
-char *main::buf2
-char *main::buf2#0 // buf2 zp[2]:4 1.875
-char main::i
-char main::i#1 // reg byte y 16.5
-char main::i#2 // reg byte y 16.5
-__constant char *main::screen = (char *) 1024
-void * malloc(unsigned int size)
-char *malloc::mem
-char *malloc::mem#0 // mem zp[2]:4 4.4
-void *malloc::return
-unsigned int malloc::size
 
-reg byte y [ main::i#2 main::i#1 ]
-zp[2]:2 [ heap_head#8 heap_head#0 ]
-zp[2]:6 [ main::buf1#0 ]
-zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
-reg byte a [ main::$4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 401
@@ -719,3 +607,11 @@ malloc: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ heap_head#8 heap_head#0 ]
+zp[2]:6 [ main::buf1#0 ]
+zp[2]:4 [ main::buf2#0 malloc::mem#0 ]
+
+Maximum zeropage register consumed: 6 (0x6)

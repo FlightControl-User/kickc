@@ -71,29 +71,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BORDER = (char *)$d020
-__constant char * const RASTER = (char *)$d012
-__constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall char fn1()
-__constant char fn1::OFFSET_STACK_RETURN_0 = 0
-char fn1::return
-char fn1::return#0
-char fn1::return#1
-char fn1::return#2
-__stackcall char fn2()
-__constant char fn2::OFFSET_STACK_RETURN_0 = 0
-char fn2::return
-char fn2::return#0
-char fn2::return#1
-char fn2::return#2
-void main()
-void set_border(char (*fn)())
-char set_border::$0
-char (*set_border::fn)()
-char (*set_border::fn#0)()
-char (*set_border::fn#1)()
-char (*set_border::fn#2)()
 
 Adding number conversion cast (unumber) 0 in fn2::return#0 = 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -192,16 +169,6 @@ set_border::@return: scope:[set_border]  from set_border::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall char fn1()
-char fn1::return
-char fn1::return#0 // 4.0
-__stackcall char fn2()
-char fn2::return
-void main()
-void set_border(char (*fn)())
-char set_border::$0 // 202.0
-char (*set_border::fn)()
-char (*set_border::fn#2)()
 
 Initial phi equivalence classes
 [ set_border::fn#2 ]
@@ -367,27 +334,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BORDER = (char *) 53280
-__constant char * const RASTER = (char *) 53266
-__constant unsigned int STACK_BASE = $103
-__stackcall char fn1()
-__constant char fn1::OFFSET_STACK_RETURN_0 = 0
-char fn1::return
-char fn1::return#0 // reg byte a 4.0
-__stackcall char fn2()
-__constant char fn2::OFFSET_STACK_RETURN_0 = 0
-char fn2::return
-__constant char fn2::return#0 = 0 // return
-void main()
-void set_border(char (*fn)())
-char set_border::$0 // reg byte a 202.0
-char (*set_border::fn)()
-char (*set_border::fn#2)() // fn zp[2]:2
 
-zp[2]:2 [ set_border::fn#2 ]
-reg byte a [ fn1::return#0 ]
-reg byte a [ set_border::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 140
@@ -490,3 +439,9 @@ set_border: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ set_border::fn#2 ]
+
+Maximum zeropage register consumed: 2 (0x2)

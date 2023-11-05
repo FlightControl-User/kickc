@@ -33,19 +33,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_PERSON_NAME = 1
-__constant char SIZEOF_STRUCT_PERSON = $10
-void __start()
-void main()
-char *main::$0
-char *main::$1
-char *main::$2
-char *main::$3
-__constant char * const main::SCREEN = (char *)$400
-struct Person *main::person
-struct Person *main::person#0
-struct Person *main::person#1
-__constant struct Person persons[2] = { { id: 7, name: "jesper", age: $141 }, { id: 9, name: "henry", age: $7b } }
 
 Adding number conversion cast (unumber) 2 in main::SCREEN[0] = main::$0[2]
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::$0[(unumber)2]
@@ -119,8 +106,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-struct Person *main::person
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -189,15 +174,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_PERSON_NAME = 1
-__constant char SIZEOF_STRUCT_PERSON = $10
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-struct Person *main::person
-__constant struct Person *main::person#1 = persons+SIZEOF_STRUCT_PERSON // person
-__constant struct Person persons[2] = { { id: 7, name: "jesper", age: $141 }, { id: 9, name: "henry", age: $7b } }
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 22
@@ -247,3 +226,8 @@ main: {
   .fill 7, 0
   .word $7b
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

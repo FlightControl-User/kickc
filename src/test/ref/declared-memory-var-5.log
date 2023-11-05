@@ -24,16 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_FOO_THING1 = 0
-__constant char OFFSET_STRUCT_FOO_THING2 = 1
-void __start()
-__loadstore struct foo bar = { thing1: 'a', thing2: 'b' }
-void main()
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -81,9 +71,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore struct foo bar = { thing1: 'a', thing2: 'b' }
-void main()
-char main::i
 
 Initial phi equivalence classes
 Added variable bar to live range equivalence class [ bar ]
@@ -146,14 +133,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_FOO_THING2 = 1
-__loadstore struct foo bar = { thing1: 'a', thing2: 'b' } // mem[2]
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
 
-mem[2] [ bar ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 22
@@ -193,3 +175,8 @@ main: {
 .segment Data
   bar: .byte 'a', 'b'
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

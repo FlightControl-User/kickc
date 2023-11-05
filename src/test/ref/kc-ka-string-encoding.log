@@ -26,14 +26,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-int main()
-int main::return
-int main::return#0
-int main::return#1
-int main::return#2
-int main::return#3
-__constant char strTemp[] = "v=X"pm
 
 Adding number conversion cast (unumber) 2 in strTemp[2] = 'e'pm
 Adding number conversion cast (unumber) 0 in strTemp[3] = 0
@@ -90,8 +82,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-int main()
-int main::return
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -157,11 +147,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5RedundantLabelElimination
 
 FINAL SYMBOL TABLE
-int main()
-int main::return
-__constant char strTemp[] = "v=X"pm
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 38
@@ -209,3 +197,8 @@ main: {
   strTemp: .text "v=X"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

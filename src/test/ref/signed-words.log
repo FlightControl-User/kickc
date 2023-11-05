@@ -217,164 +217,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const RASTER = (char *)$d012
-__constant char * const SCREEN = (char *)$400
-__constant char * const SPRITE = (char *)$2000
-__constant char * const SPRITES_COLOR = (char *)$d027
-__constant char * const SPRITES_ENABLE = (char *)$d015
-__constant char * const SPRITES_EXPAND_X = (char *)$d01d
-__constant char * const SPRITES_EXPAND_Y = (char *)$d017
-__constant char * const SPRITES_PTR = SCREEN+$3f8
-__constant char * const SPRITES_XMSB = (char *)$d010
-__constant char * const SPRITES_XPOS = (char *)$d000
-__constant char * const SPRITES_YPOS = (char *)$d001
-__constant const char WHITE = 1
-void __start()
-void anim()
-bool anim::$0
-bool anim::$1
-int anim::$10
-number anim::$11
-bool anim::$12
-bool anim::$13
-int anim::$2
-int anim::$3
-int anim::$4
-int anim::$5
-int anim::$7
-char anim::$9
-int anim::sprite_x
-int anim::sprite_x#0
-int anim::sprite_y
-int anim::sprite_y#0
-__constant const int g = -5
-void init()
-bool init::$0
-bool init::$1
-char init::i
-char init::i#0
-char init::i#1
-char init::i#2
-char *init::sc
-char *init::sc#0
-char *init::sc#1
-char *init::sc#2
-char *init::sc#3
-void main()
-bool main::$1
-int xpos
-int xpos#0
-int xpos#1
-int xpos#10
-int xpos#11
-int xpos#12
-int xpos#13
-int xpos#14
-int xpos#15
-int xpos#16
-int xpos#17
-int xpos#18
-int xpos#19
-int xpos#2
-int xpos#20
-int xpos#21
-int xpos#3
-int xpos#4
-int xpos#5
-int xpos#6
-int xpos#7
-int xpos#8
-int xpos#9
-int xvel
-int xvel#0
-int xvel#1
-int xvel#10
-int xvel#11
-int xvel#12
-int xvel#13
-int xvel#14
-int xvel#15
-int xvel#16
-int xvel#17
-int xvel#18
-int xvel#19
-int xvel#2
-int xvel#20
-int xvel#21
-int xvel#3
-int xvel#4
-int xvel#5
-int xvel#6
-int xvel#7
-int xvel#8
-int xvel#9
-int ypos
-int ypos#0
-int ypos#1
-int ypos#10
-int ypos#11
-int ypos#12
-int ypos#13
-int ypos#14
-int ypos#15
-int ypos#16
-int ypos#17
-int ypos#18
-int ypos#19
-int ypos#2
-int ypos#20
-int ypos#21
-int ypos#3
-int ypos#4
-int ypos#5
-int ypos#6
-int ypos#7
-int ypos#8
-int ypos#9
-int yvel
-int yvel#0
-int yvel#1
-int yvel#10
-int yvel#11
-int yvel#12
-int yvel#13
-int yvel#14
-int yvel#15
-int yvel#16
-int yvel#17
-int yvel#18
-int yvel#19
-int yvel#2
-int yvel#3
-int yvel#4
-int yvel#5
-int yvel#6
-int yvel#7
-int yvel#8
-int yvel#9
-int yvel_init
-int yvel_init#0
-int yvel_init#1
-int yvel_init#10
-int yvel_init#11
-int yvel_init#12
-int yvel_init#13
-int yvel_init#14
-int yvel_init#15
-int yvel_init#16
-int yvel_init#17
-int yvel_init#18
-int yvel_init#19
-int yvel_init#2
-int yvel_init#20
-int yvel_init#21
-int yvel_init#3
-int yvel_init#4
-int yvel_init#5
-int yvel_init#6
-int yvel_init#7
-int yvel_init#8
-int yvel_init#9
 
 Adding number conversion cast (unumber) $3f8 in 
 Adding number conversion cast (unumber) $ff in main::$1 = *RASTER != $ff
@@ -743,44 +585,6 @@ anim::@return: scope:[anim]  from anim::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void anim()
-int anim::$5 // 202.0
-int anim::$7 // 202.0
-char anim::$9 // 202.0
-int anim::sprite_x
-int anim::sprite_x#0 // 40.4
-int anim::sprite_y
-int anim::sprite_y#0 // 50.5
-void init()
-char init::i
-char init::i#1 // 151.5
-char init::i#2 // 151.5
-char *init::sc
-char *init::sc#1 // 202.0
-char *init::sc#2 // 134.66666666666666
-void main()
-int xpos
-int xpos#10 // 101.0
-int xpos#11 // 17.75
-int xpos#14 // 78.5
-int xvel
-int xvel#11 // 22.42857142857143
-int xvel#14 // 103.75
-int xvel#16 // 33.666666666666664
-int ypos
-int ypos#11 // 67.33333333333333
-int ypos#12 // 19.363636363636363
-int ypos#15 // 103.75
-int yvel
-int yvel#10 // 303.0
-int yvel#11 // 16.384615384615383
-int yvel#14 // 78.5
-int yvel#23 // 202.0
-int yvel#3 // 151.5
-int yvel_init
-int yvel_init#12 // 15.214285714285715
-int yvel_init#15 // 83.0
-int yvel_init#2 // 101.0
 
 Initial phi equivalence classes
 [ xvel#14 xvel#11 xvel#16 ]
@@ -1099,8 +903,8 @@ init: {
 }
   // anim
 anim: {
-    .label __5 = $a
-    .label __7 = 8
+    .label anim__5 = $a
+    .label anim__7 = 8
     .label sprite_x = $a
     .label sprite_y = 8
     // [22] if(ypos#15>=0) goto anim::@1 -- vwsz1_ge_0_then_la1 
@@ -1210,16 +1014,16 @@ anim: {
     sta.z ypos+1
     // [33] anim::$5 = xpos#11 >> 7 -- vwsz1=vwsz2_ror_7 
     lda.z xpos+1
-    sta.z __5
+    sta.z anim__5
     and #$80
     beq !+
     lda #$ff
   !:
-    sta.z __5+1
+    sta.z anim__5+1
     lda.z xpos
     rol
-    rol.z __5
-    rol.z __5+1
+    rol.z anim__5
+    rol.z anim__5+1
     // [34] anim::sprite_x#0 = anim::$5 + $a0 -- vwsz1=vwsz1_plus_vwsc1 
     clc
     lda.z sprite_x
@@ -1232,22 +1036,22 @@ anim: {
     lda.z ypos
     sta.z $ff
     lda.z ypos+1
-    sta.z __7
+    sta.z anim__7
     lda #0
     bit.z ypos+1
     bpl !+
     lda #$ff
   !:
-    sta.z __7+1
+    sta.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     // [36] anim::sprite_y#0 = $e6 - anim::$7 -- vwsz1=vwsc1_minus_vwsz1 
     lda #<$e6
     sec
@@ -1327,68 +1131,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const RASTER = (char *) 53266
-__constant char * const SCREEN = (char *) 1024
-__constant char * const SPRITE = (char *) 8192
-__constant char * const SPRITES_COLOR = (char *) 53287
-__constant char * const SPRITES_ENABLE = (char *) 53269
-__constant char * const SPRITES_EXPAND_X = (char *) 53277
-__constant char * const SPRITES_EXPAND_Y = (char *) 53271
-__constant char * const SPRITES_PTR = SCREEN+$3f8
-__constant char * const SPRITES_XMSB = (char *) 53264
-__constant char * const SPRITES_XPOS = (char *) 53248
-__constant char * const SPRITES_YPOS = (char *) 53249
-__constant const char WHITE = 1
-void anim()
-int anim::$5 // zp[2]:10 202.0
-int anim::$7 // zp[2]:8 202.0
-char anim::$9 // reg byte a 202.0
-int anim::sprite_x
-int anim::sprite_x#0 // sprite_x zp[2]:10 40.4
-int anim::sprite_y
-int anim::sprite_y#0 // sprite_y zp[2]:8 50.5
-__constant const int g = -5
-void init()
-char init::i
-char init::i#1 // reg byte x 151.5
-char init::i#2 // reg byte x 151.5
-char *init::sc
-char *init::sc#1 // sc zp[2]:4 202.0
-char *init::sc#2 // sc zp[2]:4 134.66666666666666
-void main()
-int xpos
-int xpos#10 // xpos zp[2]:12 101.0
-int xpos#11 // xpos zp[2]:12 17.75
-int xpos#14 // xpos zp[2]:12 78.5
-int xvel
-int xvel#11 // xvel zp[2]:4 22.42857142857143
-int xvel#14 // xvel zp[2]:4 103.75
-int xvel#16 // xvel zp[2]:4 33.666666666666664
-int ypos
-int ypos#11 // ypos zp[2]:14 67.33333333333333
-int ypos#12 // ypos zp[2]:14 19.363636363636363
-int ypos#15 // ypos zp[2]:14 103.75
-int yvel
-int yvel#10 // yvel_1 zp[2]:2 303.0
-int yvel#11 // yvel_1 zp[2]:2 16.384615384615383
-int yvel#14 // yvel_1 zp[2]:2 78.5
-int yvel#23 // yvel_1 zp[2]:2 202.0
-int yvel#3 // yvel zp[2]:6 151.5
-int yvel_init
-int yvel_init#12 // yvel_init zp[2]:6 15.214285714285715
-int yvel_init#15 // yvel_init zp[2]:6 83.0
-int yvel_init#2 // yvel_init zp[2]:6 101.0
 
-zp[2]:6 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ]
-zp[2]:4 [ init::sc#2 init::sc#1 xvel#14 xvel#11 xvel#16 ]
-reg byte x [ init::i#2 init::i#1 ]
-zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ]
-zp[2]:12 [ xpos#10 xpos#14 xpos#11 ]
-zp[2]:14 [ ypos#11 ypos#15 ypos#12 ]
-zp[2]:10 [ anim::$5 anim::sprite_x#0 ]
-zp[2]:8 [ anim::$7 anim::sprite_y#0 ]
-reg byte a [ anim::$9 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6364
@@ -1574,8 +1319,8 @@ init: {
 }
   // anim
 anim: {
-    .label __5 = $a
-    .label __7 = 8
+    .label anim__5 = $a
+    .label anim__7 = 8
     .label sprite_x = $a
     .label sprite_y = 8
     // if(ypos<0)
@@ -1677,16 +1422,16 @@ anim: {
     // xpos>>7
     // [33] anim::$5 = xpos#11 >> 7 -- vwsz1=vwsz2_ror_7 
     lda.z xpos+1
-    sta.z __5
+    sta.z anim__5
     and #$80
     beq !+
     lda #$ff
   !:
-    sta.z __5+1
+    sta.z anim__5+1
     lda.z xpos
     rol
-    rol.z __5
-    rol.z __5+1
+    rol.z anim__5
+    rol.z anim__5+1
     // signed word sprite_x = xpos>>7 + 160
     // [34] anim::sprite_x#0 = anim::$5 + $a0 -- vwsz1=vwsz1_plus_vwsc1 
     clc
@@ -1701,22 +1446,22 @@ anim: {
     lda.z ypos
     sta.z $ff
     lda.z ypos+1
-    sta.z __7
+    sta.z anim__7
     lda #0
     bit.z ypos+1
     bpl !+
     lda #$ff
   !:
-    sta.z __7+1
+    sta.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     rol.z $ff
-    rol.z __7
-    rol.z __7+1
+    rol.z anim__7
+    rol.z anim__7+1
     // signed word sprite_y = 230 - ypos>>5
     // [36] anim::sprite_y#0 = $e6 - anim::$7 -- vwsz1=vwsc1_minus_vwsz1 
     lda #<$e6
@@ -1747,3 +1492,15 @@ anim: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:6 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ]
+zp[2]:4 [ init::sc#2 init::sc#1 xvel#14 xvel#11 xvel#16 ]
+zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ]
+zp[2]:12 [ xpos#10 xpos#14 xpos#11 ]
+zp[2]:14 [ ypos#11 ypos#15 ypos#12 ]
+zp[2]:10 [ anim::$5 anim::sprite_x#0 ]
+zp[2]:8 [ anim::$7 anim::sprite_y#0 ]
+
+Maximum zeropage register consumed: 14 (0xe)

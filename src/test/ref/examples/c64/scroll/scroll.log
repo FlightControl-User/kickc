@@ -120,76 +120,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant char * const SCREEN = (char *)$400
-__constant const char TEXT[] = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void fillscreen(char *screen , char fill)
-char *fillscreen::$0
-bool fillscreen::$1
-char *fillscreen::cursor
-char *fillscreen::cursor#0
-char *fillscreen::cursor#1
-char *fillscreen::cursor#2
-char *fillscreen::cursor#3
-char fillscreen::fill
-char fillscreen::fill#0
-char fillscreen::fill#1
-char fillscreen::fill#2
-char fillscreen::fill#3
-char *fillscreen::screen
-char *fillscreen::screen#0
-char *fillscreen::screen#1
-char *fillscreen::screen#2
-char *fillscreen::screen#3
-void main()
-bool main::$1
-bool main::$2
-bool main::$4
-bool main::$5
-bool main::$6
-number main::$7
-bool main::$8
-bool main::$9
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__constant char * const main::line = SCREEN+$28
-char *main::nxt
-char *main::nxt#0
-char *main::nxt#1
-char *main::nxt#10
-char *main::nxt#11
-char *main::nxt#2
-char *main::nxt#3
-char *main::nxt#4
-char *main::nxt#5
-char *main::nxt#6
-char *main::nxt#7
-char *main::nxt#8
-char *main::nxt#9
-char main::scroll
-char main::scroll#0
-char main::scroll#1
-char main::scroll#10
-char main::scroll#11
-char main::scroll#2
-char main::scroll#3
-char main::scroll#4
-char main::scroll#5
-char main::scroll#6
-char main::scroll#7
-char main::scroll#8
-char main::scroll#9
 
 Adding number conversion cast (unumber) $28 in 
 Adding number conversion cast (unumber) $20 in fillscreen::fill#0 = $20
@@ -408,29 +338,6 @@ fillscreen::@2: scope:[fillscreen]  from fillscreen::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void fillscreen(char *screen , char fill)
-char *fillscreen::cursor
-char *fillscreen::cursor#1 // 202.0
-char *fillscreen::cursor#2 // 134.66666666666666
-char fillscreen::fill
-char *fillscreen::screen
-void main()
-char main::c
-char main::c#0 // 16.5
-char main::c#1 // 22.0
-char main::c#2 // 33.0
-char main::i
-char main::i#1 // 202.0
-char main::i#2 // 168.33333333333331
-char *main::nxt
-char *main::nxt#1 // 22.0
-char *main::nxt#10 // 20.500000000000004
-char *main::nxt#11 // 11.0
-char *main::nxt#4 // 11.0
-char main::scroll
-char main::scroll#1 // 16.5
-char main::scroll#4 // 11.0
-char main::scroll#7 // 56.0
 
 Initial phi equivalence classes
 [ main::scroll#7 main::scroll#4 main::scroll#1 ]
@@ -730,44 +637,9 @@ Removing instruction jmp __b4
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant char * const SCREEN = (char *) 1024
-__constant const char TEXT[] = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void fillscreen(char *screen , char fill)
-char *fillscreen::cursor
-char *fillscreen::cursor#1 // cursor zp[2]:2 202.0
-char *fillscreen::cursor#2 // cursor zp[2]:2 134.66666666666666
-char fillscreen::fill
-__constant char fillscreen::fill#0 = $20 // fill
-char *fillscreen::screen
-void main()
-char main::c
-char main::c#0 // reg byte x 16.5
-char main::c#1 // reg byte x 22.0
-char main::c#2 // reg byte x 33.0
-char main::i
-char main::i#1 // reg byte x 202.0
-char main::i#2 // reg byte x 168.33333333333331
-__constant char * const main::line = SCREEN+$28
-char *main::nxt
-char *main::nxt#1 // nxt zp[2]:4 22.0
-char *main::nxt#10 // nxt zp[2]:4 20.500000000000004
-char *main::nxt#11 // nxt zp[2]:4 11.0
-char *main::nxt#4 // nxt zp[2]:4 11.0
-char main::scroll
-char main::scroll#1 // reg byte x 16.5
-char main::scroll#4 // reg byte x 11.0
-char main::scroll#7 // reg byte x 56.0
 
-reg byte x [ main::scroll#7 main::scroll#4 main::scroll#1 ]
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::c#2 main::c#0 main::c#1 ]
-zp[2]:4 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
-zp[2]:2 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6262
@@ -964,3 +836,10 @@ fillscreen: {
   TEXT: .text "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::nxt#4 main::nxt#10 main::nxt#11 main::nxt#1 ]
+zp[2]:2 [ fillscreen::cursor#2 fillscreen::cursor#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

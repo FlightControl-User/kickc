@@ -1,4 +1,3 @@
-void main()
-__constant signed char *main::SCREEN = (signed char *) 1024
-__constant signed char main::msg[] = { -1, 0, 1 }
 
+
+Maximum zeropage register consumed: 0 (0x0)

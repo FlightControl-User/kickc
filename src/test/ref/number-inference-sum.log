@@ -31,20 +31,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-bool main::$2
-bool main::$3
-number main::$4
-__constant char * const main::BG_COLOR = (char *)$d020
-__constant const char main::RED = 2
-__constant char main::b1 = $fa
-char main::b2
-char main::b2#0
-__constant unsigned int * const main::screen = (unsigned int *)$400
-unsigned int main::w
-unsigned int main::w#0
 
 Adding number conversion cast (unumber) $fa in main::b2#0 = main::b1 + $fa
 Adding number conversion cast (unumber) 1 in main::w#0 = main::b2#0 + 1
@@ -113,9 +99,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::b2
-unsigned int main::w
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -181,17 +164,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::BG_COLOR = (char *) 53280
-__constant const char main::RED = 2
-__constant char main::b1 = $fa
-char main::b2
-__constant char main::b2#0 = main::b1+$fa // b2
-__constant unsigned int * const main::screen = (unsigned int *) 1024
-unsigned int main::w
-__constant unsigned int main::w#0 = main::b2#0+1 // w
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -236,3 +211,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

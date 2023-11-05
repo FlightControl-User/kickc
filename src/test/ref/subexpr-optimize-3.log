@@ -38,24 +38,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-number main::$0
-number main::$1
-number main::$2
-number main::$3
-number main::$4
-number main::$5
-bool main::$6
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char *main::screen
-char *main::screen#0
-char *main::screen#1
-char *main::screen#2
-char *main::screen#3
 
 Adding number conversion cast (unumber) 2 in main::$0 = main::i#2 * 2
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#2 * (unumber)2
@@ -155,18 +137,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$2 // 22.0
-char main::$3 // 22.0
-char main::$4 // 8.25
-char main::$5 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 4.888888888888889
-char *main::screen
-char *main::screen#1 // 11.0
-char *main::screen#2 // 7.333333333333333
-char *main::screen#3 // 6.6000000000000005
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -248,7 +218,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __4 = 4
+    .label main__4 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -274,11 +244,11 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // [4] main::$2 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // [5] *main::screen#3 = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
@@ -290,7 +260,7 @@ main: {
     // [7] main::$5 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // [8] *main::screen#1 = main::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (screen),y
@@ -326,26 +296,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$2 // reg byte a 22.0
-char main::$3 // reg byte a 22.0
-char main::$4 // zp[1]:4 8.25
-char main::$5 // reg byte a 22.0
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 4.888888888888889
-char *main::screen
-char *main::screen#1 // screen zp[2]:2 11.0
-char *main::screen#2 // screen zp[2]:2 7.333333333333333
-char *main::screen#3 // screen zp[2]:2 6.6000000000000005
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::screen#3 main::screen#2 main::screen#1 ]
-reg byte a [ main::$3 ]
-zp[1]:4 [ main::$4 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 891
@@ -365,7 +318,7 @@ Score: 891
 .segment Code
   // main
 main: {
-    .label __4 = 4
+    .label main__4 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#3 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -389,12 +342,12 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // i*2+i+3
     // [4] main::$2 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // *screen++ = i*2+i+3
     // [5] *main::screen#3 = main::$2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -409,7 +362,7 @@ main: {
     // [7] main::$5 = main::$4 + 3 -- vbuaa=vbuz1_plus_vbuc1 
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // *screen++ = i*2+i+3
     // [8] *main::screen#1 = main::$5 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -433,3 +386,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::screen#3 main::screen#2 main::screen#1 ]
+zp[1]:4 [ main::$4 ]
+
+Maximum zeropage register consumed: 4 (0x4)

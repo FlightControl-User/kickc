@@ -65,38 +65,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char *main::$0
-char main::$1
-char main::$2
-char main::$3
-bool main::$4
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char sum(char a , char b)
-char sum::$0
-char sum::a
-char sum::a#0
-char sum::a#1
-char sum::a#2
-char sum::b
-char sum::b#0
-char sum::b#1
-char sum::b#2
-char sum::return
-char sum::return#0
-char sum::return#1
-char sum::return#2
-char sum::return#3
-char sum::return#4
-char sum::return#5
-char sum::return#6
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -187,26 +155,6 @@ sum::@return: scope:[sum]  from sum
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 3.6666666666666665
-char main::$2 // 22.0
-char main::$3 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 5.9230769230769225
-char sum(char a , char b)
-char sum::a
-char sum::a#0 // 11.0
-char sum::a#1 // 11.0
-char sum::a#2 // 123.0
-char sum::b
-char sum::b#0 // 22.0
-char sum::b#1 // 22.0
-char sum::b#2 // 123.0
-char sum::return
-char sum::return#0 // 22.0
-char sum::return#1 // 22.0
-char sum::return#2 // 30.75
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -313,7 +261,7 @@ main: {
     // main::@2
   __b2:
     // [6] main::$1 = sum::return#0 -- vbum1=vbuaa 
-    sta __1
+    sta main__1
     // [7] sum::a#1 = main::i#2 -- vbuaa=vbuxx 
     txa
     // [8] sum::b#1 = main::i#2
@@ -330,7 +278,7 @@ main: {
     // [11] main::$2 = sum::return#1
     // [12] main::$3 = main::$1 + main::$2 -- vbuaa=vbum1_plus_vbuaa 
     clc
-    adc __1
+    adc main__1
     // [13] main::SCREEN[main::i#2] = main::$3 -- pbuc1_derefidx_vbuxx=vbuaa 
     // Generates an intermediate
     sta SCREEN,x
@@ -345,7 +293,7 @@ main: {
     // [16] return 
     rts
   .segment Data
-    __1: .byte 0
+    main__1: .byte 0
 }
 .segment Code
   // sum
@@ -385,38 +333,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // mem[1] 3.6666666666666665
-char main::$2 // reg byte a 22.0
-char main::$3 // reg byte a 22.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 5.9230769230769225
-char sum(char a , char b)
-char sum::a
-char sum::a#0 // reg byte a 11.0
-char sum::a#1 // reg byte a 11.0
-char sum::a#2 // reg byte a 123.0
-char sum::b
-char sum::b#0 // reg byte x 22.0
-char sum::b#1 // reg byte x 22.0
-char sum::b#2 // reg byte x 123.0
-char sum::return
-char sum::return#0 // reg byte a 22.0
-char sum::return#1 // reg byte a 22.0
-char sum::return#2 // reg byte a 30.75
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ sum::a#2 sum::a#0 sum::a#1 ]
-reg byte x [ sum::b#2 sum::b#0 sum::b#1 ]
-reg byte a [ sum::return#0 ]
-mem[1] [ main::$1 ]
-reg byte a [ sum::return#1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ sum::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 307
@@ -459,7 +378,7 @@ main: {
     // [5] sum::return#0 = sum::return#2
     // main::@2
     // [6] main::$1 = sum::return#0 -- vbum1=vbuaa 
-    sta __1
+    sta main__1
     // [7] sum::a#1 = main::i#2 -- vbuaa=vbuxx 
     txa
     // [8] sum::b#1 = main::i#2
@@ -475,7 +394,7 @@ main: {
     // sum(i,i)+sum(i,i)
     // [12] main::$3 = main::$1 + main::$2 -- vbuaa=vbum1_plus_vbuaa 
     clc
-    adc __1
+    adc main__1
     // *(SCREEN+i) = sum(i,i)+sum(i,i)
     // [13] main::SCREEN[main::i#2] = main::$3 -- pbuc1_derefidx_vbuxx=vbuaa 
     // Generates an intermediate
@@ -491,7 +410,7 @@ main: {
     // [16] return 
     rts
   .segment Data
-    __1: .byte 0
+    main__1: .byte 0
 }
 .segment Code
   // sum
@@ -509,3 +428,8 @@ sum: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

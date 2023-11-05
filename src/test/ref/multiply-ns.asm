@@ -10,8 +10,8 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __21 = 2
-    .label __46 = 3
+    .label main__21 = 2
+    .label main__46 = 3
     ldx #0
   __b1:
     // (SCREEN+0*40)[i] = i*1
@@ -26,7 +26,7 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __21
+    sta.z main__21
     // (SCREEN+2*40)[i] = i*3
     sta SCREEN+2*$28,x
     // i*4
@@ -44,7 +44,7 @@ main: {
     tya
     sta SCREEN+4*$28,x
     // i*6
-    lda.z __21
+    lda.z main__21
     asl
     // (SCREEN+5*40)[i] = i*6
     sta SCREEN+5*$28,x
@@ -52,7 +52,7 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __46
+    sta.z main__46
     // (SCREEN+6*40)[i] = i*7
     sta SCREEN+6*$28,x
     // i*8
@@ -80,7 +80,7 @@ main: {
     // (SCREEN+10*40)[i] = i*11
     sta SCREEN+$a*$28,x
     // i*12
-    lda.z __21
+    lda.z main__21
     asl
     asl
     // (SCREEN+11*40)[i] = i*12
@@ -92,7 +92,7 @@ main: {
     // (SCREEN+12*40)[i] = i*13
     sta SCREEN+$c*$28,x
     // i*14
-    lda.z __46
+    lda.z main__46
     asl
     // (SCREEN+13*40)[i] = i*14
     sta SCREEN+$d*$28,x

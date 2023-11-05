@@ -1,12 +1,3 @@
-void main()
-char main::$4 // reg byte a 4.0
-char main::$5 // reg byte a 4.0
-__constant char * const main::SCREEN = (char *) 1024
-__loadstore volatile long main::ds // zp[4]:6 0.4
-__loadstore volatile unsigned long main::du // zp[4]:2 0.4444444444444444
-char main::i
 
-zp[4]:2 [ main::du ]
-zp[4]:6 [ main::ds ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
+
+Maximum zeropage register consumed: 0 (0x0)

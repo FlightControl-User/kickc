@@ -20,13 +20,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_MOVE_F = 0
-__constant char OFFSET_UNION_DATA_M = 0
-__constant char * const SCREEN = (char *)$400
-void __start()
-__loadstore union Data data = { m: move }
-void main()
-__constant const struct Move move = { f: 1, t: 2, s: 3 }
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *((char *)(struct Move *)&data+OFFSET_UNION_DATA_M+OFFSET_STRUCT_MOVE_F)
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -64,8 +57,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore union Data data = { m: move }
-void main()
 
 Initial phi equivalence classes
 Added variable data to live range equivalence class [ data ]
@@ -127,13 +118,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__loadstore union Data data = { m: move } // mem[4]
-void main()
-__constant const struct Move move = { f: 1, t: 2, s: 3 }
 
-mem[4] [ data ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 14
@@ -168,3 +155,8 @@ main: {
   move: .byte 1, 2, 3
   data: .fill 1, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

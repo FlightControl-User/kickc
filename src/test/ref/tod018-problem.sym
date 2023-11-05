@@ -1,5 +1,3 @@
-void main()
-__constant char * const main::D018 = (char *) 53272
-__constant char main::d018val = byte1 main::screen&$3fff
-__constant char * const main::screen = (char *) 1024
 
+
+Maximum zeropage register consumed: 0 (0x0)

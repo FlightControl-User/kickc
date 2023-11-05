@@ -42,32 +42,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_BLOCK_NEXT = 2
-__constant char OFFSET_STRUCT_BLOCK_PREV = 4
-__constant char SIZEOF_STRUCT_BLOCK = 6
-void __start()
-__constant struct Block blocks[$a] = { fill( $a, 0) }
-void main()
-bool main::$0
-unsigned int *main::$1
-unsigned int *main::$2
-unsigned int *main::$3
-unsigned int *main::$4
-unsigned int *main::$5
-unsigned int *main::$6
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-struct Block *main::ptr
-struct Block *main::ptr#0
-struct Block *main::ptr#1
-struct Block *main::ptr#2
-struct Block *main::ptr#3
-struct Block *main::ptr2
-struct Block *main::ptr2#0
-struct Block *main::ptr2#1
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -142,14 +116,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 8.25
-struct Block *main::ptr
-struct Block *main::ptr#1 // 11.0
-struct Block *main::ptr#2 // 7.333333333333333
-struct Block *main::ptr2
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -263,22 +229,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_BLOCK_NEXT = 2
-__constant char OFFSET_STRUCT_BLOCK_PREV = 4
-__constant char SIZEOF_STRUCT_BLOCK = 6
-__constant struct Block blocks[$a] = { fill( $a, 0) }
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 8.25
-struct Block *main::ptr
-struct Block *main::ptr#1 // ptr zp[2]:2 11.0
-struct Block *main::ptr#2 // ptr zp[2]:2 7.333333333333333
-struct Block *main::ptr2
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::ptr#2 main::ptr#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 876
@@ -356,3 +309,9 @@ main: {
 .segment Data
   blocks: .fill 6*$a, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::ptr#2 main::ptr#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

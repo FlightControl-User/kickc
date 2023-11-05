@@ -70,41 +70,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-__loadstore volatile char main::b
-__loadstore volatile unsigned long main::d
-__constant void *main::vb = (void *)&main::b
-__constant void *main::vd = (void *)&main::d
-__constant void *main::vw = (void *)&main::w
-__loadstore volatile unsigned int main::w
-void print(void *ptr)
-void *print::ptr
-void *print::ptr#0
-void *print::ptr#1
-void *print::ptr#2
-void *print::ptr#3
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -188,16 +153,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#13 // 13.0
-char idx#14 // 2.5
-void main()
-__loadstore volatile char main::b // 20.0
-__loadstore volatile unsigned long main::d // 20.0
-__loadstore volatile unsigned int main::w // 20.0
-void print(void *ptr)
-void *print::ptr
-void *print::ptr#3
 
 Initial phi equivalence classes
 [ print::ptr#3 ]
@@ -369,27 +324,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char idx
-char idx#13 // reg byte x 13.0
-char idx#14 // reg byte x 2.5
-void main()
-__loadstore volatile char main::b // zp[1]:8 20.0
-__loadstore volatile unsigned long main::d // zp[4]:2 20.0
-__constant void *main::vb = (void *)&main::b
-__constant void *main::vd = (void *)&main::d
-__constant void *main::vw = (void *)&main::w
-__loadstore volatile unsigned int main::w // zp[2]:6 20.0
-void print(void *ptr)
-void *print::ptr
-void *print::ptr#3 // ptr zp[2]:9
 
-zp[2]:9 [ print::ptr#3 ]
-reg byte x [ idx#13 idx#14 ]
-zp[4]:2 [ main::d ]
-zp[2]:6 [ main::w ]
-zp[1]:8 [ main::b ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 111
@@ -495,3 +432,12 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:9 [ print::ptr#3 ]
+zp[4]:2 [ main::d ]
+zp[2]:6 [ main::w ]
+zp[1]:8 [ main::b ]
+
+Maximum zeropage register consumed: 9 (0x9)

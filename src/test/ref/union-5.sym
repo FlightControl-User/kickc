@@ -1,5 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-__loadstore union IPV4 ipv4 = { d: $12345678 } // mem[4]
-void main()
 
-mem[4] [ ipv4 ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -2544,1870 +2544,6 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-__constant char BINARY = 2
-__constant char * const COLORRAM = (char *)$d800
-__constant char DECIMAL = $a
-__constant char * const DEFAULT_SCREEN = (char *)$400
-__constant char DIGITS[] = "0123456789abcdef"z
-__constant char HEXADECIMAL = $10
-__constant const char LIGHT_BLUE = $e
-__constant char OCTAL = 8
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant unsigned int RADIX_BINARY_VALUES[] = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
-__constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
-__constant unsigned int RADIX_HEXADECIMAL_VALUES[] = { $1000, $100, $10 }
-__constant unsigned int RADIX_OCTAL_VALUES[] = { $8000, $1000, $200, $40, 8 }
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-__constant const char brick = $e6
-__constant char buffer[] = { 0, 0, 0, 0 }
-__constant const unsigned int c = $7800
-__constant const char chrono[] = { $54, $4d, $3a, $39 }
-void chrono_restart()
-void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii
-void clear_screen(char n , char m)
-bool clear_screen::$2
-number clear_screen::$3
-number clear_screen::$4
-number clear_screen::$5
-char clear_screen::m
-char clear_screen::m#0
-char clear_screen::m#1
-char clear_screen::m#2
-char clear_screen::m#3
-char clear_screen::m#4
-char clear_screen::m#5
-char clear_screen::n
-char clear_screen::n#0
-char clear_screen::n#1
-char clear_screen::n#2
-char clear_screen::n#3
-char clear_screen::n#4
-char clear_screen::n#5
-void conio_c64_init()
-bool conio_c64_init::$0
-bool conio_c64_init::$1
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#1
-char conio_c64_init::line#2
-__loadstore char conio_cursor_x
-__loadstore char conio_cursor_y
-__loadstore char *conio_line_color
-__loadstore char *conio_line_text
-__loadstore char conio_scroll_enable
-__loadstore char conio_textcolor
-void cputc(char c)
-bool cputc::$0
-bool cputc::$1
-bool cputc::$2
-char cputc::c
-char cputc::c#0
-char cputc::c#1
-char cputc::c#2
-void cputln()
-void cputs(const char *s)
-char cputs::$0
-bool cputs::$2
-char cputs::c
-char cputs::c#0
-char cputs::c#1
-char cputs::c#2
-const char *cputs::s
-const char *cputs::s#0
-const char *cputs::s#1
-const char *cputs::s#10
-const char *cputs::s#11
-const char *cputs::s#12
-const char *cputs::s#13
-const char *cputs::s#2
-const char *cputs::s#3
-const char *cputs::s#4
-const char *cputs::s#5
-const char *cputs::s#6
-const char *cputs::s#7
-const char *cputs::s#8
-const char *cputs::s#9
-void cscroll()
-bool cscroll::$0
-bool cscroll::$1
-bool cscroll::$7
-unsigned int div16u8u(unsigned int dividend , char divisor)
-char div16u8u::$0
-char div16u8u::$2
-unsigned int div16u8u::dividend
-unsigned int div16u8u::dividend#0
-unsigned int div16u8u::dividend#1
-unsigned int div16u8u::dividend#2
-char div16u8u::divisor
-char div16u8u::divisor#0
-char div16u8u::divisor#1
-char div16u8u::divisor#2
-unsigned int div16u8u::quotient
-unsigned int div16u8u::quotient#0
-char div16u8u::quotient_hi
-char div16u8u::quotient_hi#0
-char div16u8u::quotient_hi#1
-char div16u8u::quotient_lo
-char div16u8u::quotient_lo#0
-unsigned int div16u8u::return
-unsigned int div16u8u::return#0
-unsigned int div16u8u::return#1
-unsigned int div16u8u::return#2
-unsigned int div16u8u::return#3
-unsigned int div16u8u::return#4
-char divr8u(char dividend , char divisor , char rem)
-char divr8u::$0
-number divr8u::$1
-bool divr8u::$10
-bool divr8u::$2
-bool divr8u::$3
-number divr8u::$4
-char divr8u::$5
-char divr8u::$6
-bool divr8u::$7
-bool divr8u::$8
-char divr8u::$9
-char divr8u::dividend
-char divr8u::dividend#0
-char divr8u::dividend#1
-char divr8u::dividend#2
-char divr8u::dividend#3
-char divr8u::dividend#4
-char divr8u::dividend#5
-char divr8u::dividend#6
-char divr8u::dividend#7
-char divr8u::dividend#8
-char divr8u::divisor
-char divr8u::divisor#0
-char divr8u::divisor#1
-char divr8u::divisor#2
-char divr8u::divisor#3
-char divr8u::divisor#4
-char divr8u::divisor#5
-char divr8u::divisor#6
-char divr8u::divisor#7
-char divr8u::i
-char divr8u::i#0
-char divr8u::i#1
-char divr8u::i#2
-char divr8u::i#3
-char divr8u::i#4
-char divr8u::i#5
-char divr8u::i#6
-char divr8u::quotient
-char divr8u::quotient#0
-char divr8u::quotient#1
-char divr8u::quotient#2
-char divr8u::quotient#3
-char divr8u::quotient#4
-char divr8u::quotient#5
-char divr8u::quotient#6
-char divr8u::quotient#7
-char divr8u::quotient#8
-char divr8u::rem
-char divr8u::rem#0
-char divr8u::rem#1
-char divr8u::rem#10
-char divr8u::rem#11
-char divr8u::rem#2
-char divr8u::rem#3
-char divr8u::rem#4
-char divr8u::rem#5
-char divr8u::rem#6
-char divr8u::rem#7
-char divr8u::rem#8
-char divr8u::rem#9
-char divr8u::return
-char divr8u::return#0
-char divr8u::return#1
-char divr8u::return#2
-char divr8u::return#3
-char divr8u::return#4
-char divr8u::return#5
-char divr8u::return#6
-__constant const char down = $11
-unsigned int duck
-unsigned int duck#0
-unsigned int duck#1
-unsigned int duck#10
-unsigned int duck#11
-unsigned int duck#12
-unsigned int duck#13
-unsigned int duck#14
-unsigned int duck#15
-unsigned int duck#16
-unsigned int duck#17
-unsigned int duck#18
-unsigned int duck#19
-unsigned int duck#2
-unsigned int duck#20
-unsigned int duck#21
-unsigned int duck#22
-unsigned int duck#23
-unsigned int duck#24
-unsigned int duck#25
-unsigned int duck#26
-unsigned int duck#27
-unsigned int duck#28
-unsigned int duck#29
-unsigned int duck#3
-unsigned int duck#30
-unsigned int duck#31
-unsigned int duck#32
-unsigned int duck#33
-unsigned int duck#34
-unsigned int duck#35
-unsigned int duck#36
-unsigned int duck#37
-unsigned int duck#38
-unsigned int duck#39
-unsigned int duck#4
-unsigned int duck#40
-unsigned int duck#41
-unsigned int duck#42
-unsigned int duck#43
-unsigned int duck#44
-unsigned int duck#45
-unsigned int duck#46
-unsigned int duck#47
-unsigned int duck#48
-unsigned int duck#49
-unsigned int duck#5
-unsigned int duck#50
-unsigned int duck#51
-unsigned int duck#52
-unsigned int duck#53
-unsigned int duck#54
-unsigned int duck#55
-unsigned int duck#56
-unsigned int duck#57
-unsigned int duck#58
-unsigned int duck#6
-unsigned int duck#7
-unsigned int duck#8
-unsigned int duck#9
-__constant const char duck_udg[] = { $e, $1b, $3f, $1f, $f, 7, $f, $1f, 0, 0, 0, 0, 0, $c0, $70, $bc, $1f, $1d, $1e, $f, 3, 1, 1, 3, $ce, $1e, $7c, $f8, $e0, $40, $40, $e0, 0, 0, 0, 0, 0, 0, 0, 0 }
-__constant const char ducknumber[] = { $44, $55, $43, $4b, $3a }
-__constant const char foot[] = "PRESS: 1,3,5,7 or 9
-
-"
-__constant const char game_over[] = "
-
-
-
-GAME OVER"
-void gotoxy(char x , char y)
-bool gotoxy::$0
-bool gotoxy::$1
-bool gotoxy::$2
-bool gotoxy::$3
-char *gotoxy::$5
-char *gotoxy::$6
-unsigned int gotoxy::$7
-unsigned int gotoxy::line_offset
-unsigned int gotoxy::line_offset#0
-char gotoxy::x
-char gotoxy::x#0
-char gotoxy::x#1
-char gotoxy::x#2
-char gotoxy::x#3
-char gotoxy::x#4
-char gotoxy::x#5
-char gotoxy::x#6
-char gotoxy::x#7
-char gotoxy::y
-char gotoxy::y#0
-char gotoxy::y#1
-char gotoxy::y#2
-char gotoxy::y#3
-char gotoxy::y#4
-char gotoxy::y#5
-char gotoxy::y#6
-char gotoxy::y#7
-__constant const char green = $1e
-__constant const char high_score[] = "
-
-Hi-Score: "
-unsigned int hiscore
-unsigned int hiscore#0
-unsigned int hiscore#1
-unsigned int hiscore#10
-unsigned int hiscore#100
-unsigned int hiscore#101
-unsigned int hiscore#102
-unsigned int hiscore#103
-unsigned int hiscore#104
-unsigned int hiscore#105
-unsigned int hiscore#106
-unsigned int hiscore#107
-unsigned int hiscore#108
-unsigned int hiscore#109
-unsigned int hiscore#11
-unsigned int hiscore#110
-unsigned int hiscore#111
-unsigned int hiscore#112
-unsigned int hiscore#113
-unsigned int hiscore#114
-unsigned int hiscore#115
-unsigned int hiscore#116
-unsigned int hiscore#117
-unsigned int hiscore#118
-unsigned int hiscore#119
-unsigned int hiscore#12
-unsigned int hiscore#120
-unsigned int hiscore#121
-unsigned int hiscore#122
-unsigned int hiscore#13
-unsigned int hiscore#14
-unsigned int hiscore#15
-unsigned int hiscore#16
-unsigned int hiscore#17
-unsigned int hiscore#18
-unsigned int hiscore#19
-unsigned int hiscore#2
-unsigned int hiscore#20
-unsigned int hiscore#21
-unsigned int hiscore#22
-unsigned int hiscore#23
-unsigned int hiscore#24
-unsigned int hiscore#25
-unsigned int hiscore#26
-unsigned int hiscore#27
-unsigned int hiscore#28
-unsigned int hiscore#29
-unsigned int hiscore#3
-unsigned int hiscore#30
-unsigned int hiscore#31
-unsigned int hiscore#32
-unsigned int hiscore#33
-unsigned int hiscore#34
-unsigned int hiscore#35
-unsigned int hiscore#36
-unsigned int hiscore#37
-unsigned int hiscore#38
-unsigned int hiscore#39
-unsigned int hiscore#4
-unsigned int hiscore#40
-unsigned int hiscore#41
-unsigned int hiscore#42
-unsigned int hiscore#43
-unsigned int hiscore#44
-unsigned int hiscore#45
-unsigned int hiscore#46
-unsigned int hiscore#47
-unsigned int hiscore#48
-unsigned int hiscore#49
-unsigned int hiscore#5
-unsigned int hiscore#50
-unsigned int hiscore#51
-unsigned int hiscore#52
-unsigned int hiscore#53
-unsigned int hiscore#54
-unsigned int hiscore#55
-unsigned int hiscore#56
-unsigned int hiscore#57
-unsigned int hiscore#58
-unsigned int hiscore#59
-unsigned int hiscore#6
-unsigned int hiscore#60
-unsigned int hiscore#61
-unsigned int hiscore#62
-unsigned int hiscore#63
-unsigned int hiscore#64
-unsigned int hiscore#65
-unsigned int hiscore#66
-unsigned int hiscore#67
-unsigned int hiscore#68
-unsigned int hiscore#69
-unsigned int hiscore#7
-unsigned int hiscore#70
-unsigned int hiscore#71
-unsigned int hiscore#72
-unsigned int hiscore#73
-unsigned int hiscore#74
-unsigned int hiscore#75
-unsigned int hiscore#76
-unsigned int hiscore#77
-unsigned int hiscore#78
-unsigned int hiscore#79
-unsigned int hiscore#8
-unsigned int hiscore#80
-unsigned int hiscore#81
-unsigned int hiscore#82
-unsigned int hiscore#83
-unsigned int hiscore#84
-unsigned int hiscore#85
-unsigned int hiscore#86
-unsigned int hiscore#87
-unsigned int hiscore#88
-unsigned int hiscore#89
-unsigned int hiscore#9
-unsigned int hiscore#90
-unsigned int hiscore#91
-unsigned int hiscore#92
-unsigned int hiscore#93
-unsigned int hiscore#94
-unsigned int hiscore#95
-unsigned int hiscore#96
-unsigned int hiscore#97
-unsigned int hiscore#98
-unsigned int hiscore#99
-__constant const char home = $13
-__constant const char intro[] = "
-
-
-DIFFICULTY
-----------
-
-
-"
-char j
-char j#0
-char j#1
-char j#10
-char j#11
-char j#12
-char j#13
-char j#14
-char j#15
-char j#16
-char j#17
-char j#18
-char j#19
-char j#2
-char j#20
-char j#21
-char j#22
-char j#23
-char j#24
-char j#25
-char j#26
-char j#3
-char j#4
-char j#5
-char j#6
-char j#7
-char j#8
-char j#9
-char k
-char k#0
-char k#1
-char k#10
-char k#100
-char k#101
-char k#102
-char k#103
-char k#104
-char k#105
-char k#11
-char k#12
-char k#13
-char k#14
-char k#15
-char k#16
-char k#17
-char k#18
-char k#19
-char k#2
-char k#20
-char k#21
-char k#22
-char k#23
-char k#24
-char k#25
-char k#26
-char k#27
-char k#28
-char k#29
-char k#3
-char k#30
-char k#31
-char k#32
-char k#33
-char k#34
-char k#35
-char k#36
-char k#37
-char k#38
-char k#39
-char k#4
-char k#40
-char k#41
-char k#42
-char k#43
-char k#44
-char k#45
-char k#46
-char k#47
-char k#48
-char k#49
-char k#5
-char k#50
-char k#51
-char k#52
-char k#53
-char k#54
-char k#55
-char k#56
-char k#57
-char k#58
-char k#59
-char k#6
-char k#60
-char k#61
-char k#62
-char k#63
-char k#64
-char k#65
-char k#66
-char k#67
-char k#68
-char k#69
-char k#7
-char k#70
-char k#71
-char k#72
-char k#73
-char k#74
-char k#75
-char k#76
-char k#77
-char k#78
-char k#79
-char k#8
-char k#80
-char k#81
-char k#82
-char k#83
-char k#84
-char k#85
-char k#86
-char k#87
-char k#88
-char k#89
-char k#9
-char k#90
-char k#91
-char k#92
-char k#93
-char k#94
-char k#95
-char k#96
-char k#97
-char k#98
-char k#99
-__loadstore volatile char l
-__constant const char levels[] = "1.EASIEST
-
-3.EASY
-
-5.MEDIUM
-
-7.HARD
-
-9.EXPERT
-
-
-
-
-"
-__constant const char lock = 8
-__constant const char lower = $e
-__loadstore volatile char m
-void main()
-number main::$100
-bool main::$103
-number main::$104
-bool main::$105
-bool main::$106
-number main::$107
-bool main::$108
-bool main::$109
-bool main::$11
-number main::$110
-bool main::$111
-bool main::$112
-bool main::$113
-bool main::$114
-bool main::$115
-bool main::$116
-bool main::$117
-unsigned int main::$118
-unsigned int main::$119
-number main::$120
-unsigned int main::$121
-number main::$122
-unsigned int main::$123
-number main::$124
-unsigned int main::$125
-number main::$126
-number main::$127
-number main::$128
-number main::$129
-number main::$130
-number main::$131
-number main::$132
-number main::$133
-number main::$134
-unsigned int main::$136
-number main::$137
-number main::$138
-number main::$139
-number main::$140
-number main::$141
-number main::$142
-number main::$143
-number main::$144
-number main::$145
-number main::$147
-unsigned int main::$150
-number main::$151
-number main::$152
-number main::$153
-number main::$154
-number main::$155
-number main::$156
-bool main::$157
-bool main::$16
-bool main::$167
-bool main::$168
-bool main::$173
-bool main::$174
-bool main::$175
-bool main::$176
-bool main::$18
-bool main::$2
-bool main::$23
-bool main::$24
-number main::$25
-number main::$26
-number main::$27
-unsigned int main::$29
-number main::$3
-bool main::$30
-bool main::$31
-bool main::$32
-unsigned int main::$35
-number main::$36
-bool main::$37
-bool main::$44
-bool main::$49
-bool main::$54
-number main::$57
-number main::$61
-number main::$62
-bool main::$63
-bool main::$64
-bool main::$65
-number main::$66
-bool main::$67
-bool main::$68
-number main::$69
-bool main::$70
-bool main::$71
-number main::$72
-bool main::$73
-bool main::$74
-bool main::$76
-number main::$78
-bool main::$79
-bool main::$80
-number main::$81
-bool main::$82
-bool main::$83
-number main::$84
-bool main::$85
-bool main::$86
-number main::$87
-number main::$88
-bool main::$89
-bool main::$90
-number main::$91
-number main::$92
-bool main::$93
-bool main::$94
-bool main::$95
-number main::$96
-number main::$97
-number main::$98
-void * memcpy(void *destination , void *source , unsigned int num)
-bool memcpy::$1
-char *memcpy::$2
-void *memcpy::destination
-void *memcpy::destination#0
-void *memcpy::destination#1
-void *memcpy::destination#2
-void *memcpy::destination#3
-void *memcpy::destination#4
-void *memcpy::destination#5
-char *memcpy::dst
-char *memcpy::dst#0
-char *memcpy::dst#1
-char *memcpy::dst#2
-char *memcpy::dst#3
-unsigned int memcpy::num
-unsigned int memcpy::num#0
-unsigned int memcpy::num#1
-unsigned int memcpy::num#2
-void *memcpy::return
-void *memcpy::return#0
-void *memcpy::return#1
-void *memcpy::return#2
-void *memcpy::return#3
-void *memcpy::return#4
-void *memcpy::source
-void *memcpy::source#0
-void *memcpy::source#1
-void *memcpy::source#2
-char *memcpy::src
-char *memcpy::src#0
-char *memcpy::src#1
-char *memcpy::src#2
-char *memcpy::src#3
-char *memcpy::src_end
-char *memcpy::src_end#0
-char *memcpy::src_end#1
-char *memcpy::src_end#2
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char memset::c#5
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-unsigned int memset::num#3
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::return#4
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void *memset::str#6
-char n
-char n#0
-char n#1
-char n#10
-char n#100
-char n#101
-char n#102
-char n#103
-char n#104
-char n#105
-char n#106
-char n#107
-char n#108
-char n#109
-char n#11
-char n#110
-char n#111
-char n#112
-char n#113
-char n#114
-char n#115
-char n#116
-char n#117
-char n#118
-char n#119
-char n#12
-char n#120
-char n#121
-char n#13
-char n#14
-char n#15
-char n#16
-char n#17
-char n#18
-char n#19
-char n#2
-char n#20
-char n#21
-char n#22
-char n#23
-char n#24
-char n#25
-char n#26
-char n#27
-char n#28
-char n#29
-char n#3
-char n#30
-char n#31
-char n#32
-char n#33
-char n#34
-char n#35
-char n#36
-char n#37
-char n#38
-char n#39
-char n#4
-char n#40
-char n#41
-char n#42
-char n#43
-char n#44
-char n#45
-char n#46
-char n#47
-char n#48
-char n#49
-char n#5
-char n#50
-char n#51
-char n#52
-char n#53
-char n#54
-char n#55
-char n#56
-char n#57
-char n#58
-char n#59
-char n#6
-char n#60
-char n#61
-char n#62
-char n#63
-char n#64
-char n#65
-char n#66
-char n#67
-char n#68
-char n#69
-char n#7
-char n#70
-char n#71
-char n#72
-char n#73
-char n#74
-char n#75
-char n#76
-char n#77
-char n#78
-char n#79
-char n#8
-char n#80
-char n#81
-char n#82
-char n#83
-char n#84
-char n#85
-char n#86
-char n#87
-char n#88
-char n#89
-char n#9
-char n#90
-char n#91
-char n#92
-char n#93
-char n#94
-char n#95
-char n#96
-char n#97
-char n#98
-char n#99
-unsigned int peephole
-unsigned int peephole#0
-unsigned int peephole#1
-unsigned int peephole#10
-unsigned int peephole#11
-unsigned int peephole#12
-unsigned int peephole#13
-unsigned int peephole#14
-unsigned int peephole#15
-unsigned int peephole#16
-unsigned int peephole#17
-unsigned int peephole#18
-unsigned int peephole#19
-unsigned int peephole#2
-unsigned int peephole#20
-unsigned int peephole#21
-unsigned int peephole#22
-unsigned int peephole#23
-unsigned int peephole#24
-unsigned int peephole#25
-unsigned int peephole#26
-unsigned int peephole#27
-unsigned int peephole#28
-unsigned int peephole#29
-unsigned int peephole#3
-unsigned int peephole#30
-unsigned int peephole#31
-unsigned int peephole#32
-unsigned int peephole#33
-unsigned int peephole#34
-unsigned int peephole#35
-unsigned int peephole#36
-unsigned int peephole#37
-unsigned int peephole#38
-unsigned int peephole#39
-unsigned int peephole#4
-unsigned int peephole#40
-unsigned int peephole#41
-unsigned int peephole#42
-unsigned int peephole#43
-unsigned int peephole#44
-unsigned int peephole#45
-unsigned int peephole#46
-unsigned int peephole#47
-unsigned int peephole#48
-unsigned int peephole#49
-unsigned int peephole#5
-unsigned int peephole#50
-unsigned int peephole#51
-unsigned int peephole#52
-unsigned int peephole#53
-unsigned int peephole#54
-unsigned int peephole#55
-unsigned int peephole#56
-unsigned int peephole#57
-unsigned int peephole#58
-unsigned int peephole#59
-unsigned int peephole#6
-unsigned int peephole#60
-unsigned int peephole#61
-unsigned int peephole#62
-unsigned int peephole#63
-unsigned int peephole#64
-unsigned int peephole#65
-unsigned int peephole#66
-unsigned int peephole#67
-unsigned int peephole#68
-unsigned int peephole#69
-unsigned int peephole#7
-unsigned int peephole#70
-unsigned int peephole#71
-unsigned int peephole#72
-unsigned int peephole#73
-unsigned int peephole#74
-unsigned int peephole#75
-unsigned int peephole#76
-unsigned int peephole#77
-unsigned int peephole#78
-unsigned int peephole#79
-unsigned int peephole#8
-unsigned int peephole#80
-unsigned int peephole#81
-unsigned int peephole#82
-unsigned int peephole#83
-unsigned int peephole#84
-unsigned int peephole#85
-unsigned int peephole#9
-__constant const char play_again[] = "
-
-
-Play Again (Y/N)?"
-__constant char points[] = { 0, 0, 0, 0 }
-void random(char k , char n)
-bool random::$0
-bool random::$1
-bool random::$2
-char random::k
-char random::k#0
-char random::k#1
-char random::k#2
-char random::k#3
-char random::k#4
-char random::n
-char random::n#0
-char random::n#1
-char random::n#2
-char random::n#3
-char random::n#4
-void read_chrono()
-number read_chrono::$0
-number read_chrono::$1
-unsigned int read_chrono::$2
-bool read_chrono::$3
-bool read_chrono::$4
-number read_chrono::$5
-__constant const char red = $1c
-char rem8u
-char rem8u#0
-char rem8u#1
-char rem8u#10
-char rem8u#100
-char rem8u#101
-char rem8u#102
-char rem8u#103
-char rem8u#104
-char rem8u#105
-char rem8u#106
-char rem8u#107
-char rem8u#108
-char rem8u#109
-char rem8u#11
-char rem8u#110
-char rem8u#111
-char rem8u#112
-char rem8u#113
-char rem8u#114
-char rem8u#115
-char rem8u#116
-char rem8u#117
-char rem8u#118
-char rem8u#119
-char rem8u#12
-char rem8u#120
-char rem8u#121
-char rem8u#122
-char rem8u#123
-char rem8u#124
-char rem8u#125
-char rem8u#126
-char rem8u#127
-char rem8u#128
-char rem8u#129
-char rem8u#13
-char rem8u#130
-char rem8u#131
-char rem8u#132
-char rem8u#133
-char rem8u#134
-char rem8u#135
-char rem8u#136
-char rem8u#137
-char rem8u#138
-char rem8u#139
-char rem8u#14
-char rem8u#15
-char rem8u#16
-char rem8u#17
-char rem8u#18
-char rem8u#19
-char rem8u#2
-char rem8u#20
-char rem8u#21
-char rem8u#22
-char rem8u#23
-char rem8u#24
-char rem8u#25
-char rem8u#26
-char rem8u#27
-char rem8u#28
-char rem8u#29
-char rem8u#3
-char rem8u#30
-char rem8u#31
-char rem8u#32
-char rem8u#33
-char rem8u#34
-char rem8u#35
-char rem8u#36
-char rem8u#37
-char rem8u#38
-char rem8u#39
-char rem8u#4
-char rem8u#40
-char rem8u#41
-char rem8u#42
-char rem8u#43
-char rem8u#44
-char rem8u#45
-char rem8u#46
-char rem8u#47
-char rem8u#48
-char rem8u#49
-char rem8u#5
-char rem8u#50
-char rem8u#51
-char rem8u#52
-char rem8u#53
-char rem8u#54
-char rem8u#55
-char rem8u#56
-char rem8u#57
-char rem8u#58
-char rem8u#59
-char rem8u#6
-char rem8u#60
-char rem8u#61
-char rem8u#62
-char rem8u#63
-char rem8u#64
-char rem8u#65
-char rem8u#66
-char rem8u#67
-char rem8u#68
-char rem8u#69
-char rem8u#7
-char rem8u#70
-char rem8u#71
-char rem8u#72
-char rem8u#73
-char rem8u#74
-char rem8u#75
-char rem8u#76
-char rem8u#77
-char rem8u#78
-char rem8u#79
-char rem8u#8
-char rem8u#80
-char rem8u#81
-char rem8u#82
-char rem8u#83
-char rem8u#84
-char rem8u#85
-char rem8u#86
-char rem8u#87
-char rem8u#88
-char rem8u#89
-char rem8u#9
-char rem8u#90
-char rem8u#91
-char rem8u#92
-char rem8u#93
-char rem8u#94
-char rem8u#95
-char rem8u#96
-char rem8u#97
-char rem8u#98
-char rem8u#99
-__constant const char reverse_on = $12
-__constant const char right = $1d
-unsigned int score
-unsigned int score#0
-unsigned int score#1
-unsigned int score#10
-unsigned int score#100
-unsigned int score#101
-unsigned int score#102
-unsigned int score#103
-unsigned int score#104
-unsigned int score#105
-unsigned int score#106
-unsigned int score#107
-unsigned int score#108
-unsigned int score#11
-unsigned int score#12
-unsigned int score#13
-unsigned int score#14
-unsigned int score#15
-unsigned int score#16
-unsigned int score#17
-unsigned int score#18
-unsigned int score#19
-unsigned int score#2
-unsigned int score#20
-unsigned int score#21
-unsigned int score#22
-unsigned int score#23
-unsigned int score#24
-unsigned int score#25
-unsigned int score#26
-unsigned int score#27
-unsigned int score#28
-unsigned int score#29
-unsigned int score#3
-unsigned int score#30
-unsigned int score#31
-unsigned int score#32
-unsigned int score#33
-unsigned int score#34
-unsigned int score#35
-unsigned int score#36
-unsigned int score#37
-unsigned int score#38
-unsigned int score#39
-unsigned int score#4
-unsigned int score#40
-unsigned int score#41
-unsigned int score#42
-unsigned int score#43
-unsigned int score#44
-unsigned int score#45
-unsigned int score#46
-unsigned int score#47
-unsigned int score#48
-unsigned int score#49
-unsigned int score#5
-unsigned int score#50
-unsigned int score#51
-unsigned int score#52
-unsigned int score#53
-unsigned int score#54
-unsigned int score#55
-unsigned int score#56
-unsigned int score#57
-unsigned int score#58
-unsigned int score#59
-unsigned int score#6
-unsigned int score#60
-unsigned int score#61
-unsigned int score#62
-unsigned int score#63
-unsigned int score#64
-unsigned int score#65
-unsigned int score#66
-unsigned int score#67
-unsigned int score#68
-unsigned int score#69
-unsigned int score#7
-unsigned int score#70
-unsigned int score#71
-unsigned int score#72
-unsigned int score#73
-unsigned int score#74
-unsigned int score#75
-unsigned int score#76
-unsigned int score#77
-unsigned int score#78
-unsigned int score#79
-unsigned int score#8
-unsigned int score#80
-unsigned int score#81
-unsigned int score#82
-unsigned int score#83
-unsigned int score#84
-unsigned int score#85
-unsigned int score#86
-unsigned int score#87
-unsigned int score#88
-unsigned int score#89
-unsigned int score#9
-unsigned int score#90
-unsigned int score#91
-unsigned int score#92
-unsigned int score#93
-unsigned int score#94
-unsigned int score#95
-unsigned int score#96
-unsigned int score#97
-unsigned int score#98
-unsigned int score#99
-char textcolor(char color)
-char textcolor::color
-char textcolor::color#0
-char textcolor::color#1
-char textcolor::color#2
-char textcolor::color#3
-char textcolor::color#4
-char textcolor::color#5
-char textcolor::color#6
-char textcolor::color#7
-char textcolor::old
-char textcolor::old#0
-char textcolor::return
-char textcolor::return#0
-char textcolor::return#1
-char textcolor::return#2
-char textcolor::return#3
-char textcolor::return#4
-char textcolor::return#5
-char textcolor::return#6
-char textcolor::return#7
-char textcolor::return#8
-char textcolor::return#9
-unsigned int time
-unsigned int time#0
-unsigned int time#1
-unsigned int time#10
-unsigned int time#11
-unsigned int time#12
-unsigned int time#13
-unsigned int time#14
-unsigned int time#15
-unsigned int time#16
-unsigned int time#17
-unsigned int time#18
-unsigned int time#19
-unsigned int time#2
-unsigned int time#20
-unsigned int time#21
-unsigned int time#22
-unsigned int time#23
-unsigned int time#24
-unsigned int time#25
-unsigned int time#26
-unsigned int time#27
-unsigned int time#28
-unsigned int time#29
-unsigned int time#3
-unsigned int time#30
-unsigned int time#31
-unsigned int time#32
-unsigned int time#33
-unsigned int time#34
-unsigned int time#35
-unsigned int time#36
-unsigned int time#37
-unsigned int time#38
-unsigned int time#39
-unsigned int time#4
-unsigned int time#40
-unsigned int time#41
-unsigned int time#42
-unsigned int time#43
-unsigned int time#44
-unsigned int time#45
-unsigned int time#46
-unsigned int time#47
-unsigned int time#48
-unsigned int time#49
-unsigned int time#5
-unsigned int time#50
-unsigned int time#51
-unsigned int time#52
-unsigned int time#53
-unsigned int time#54
-unsigned int time#55
-unsigned int time#56
-unsigned int time#57
-unsigned int time#58
-unsigned int time#59
-unsigned int time#6
-unsigned int time#60
-unsigned int time#7
-unsigned int time#8
-unsigned int time#9
-unsigned int tu
-unsigned int tu#0
-unsigned int tu#1
-unsigned int tu#10
-unsigned int tu#11
-unsigned int tu#12
-unsigned int tu#13
-unsigned int tu#14
-unsigned int tu#15
-unsigned int tu#16
-unsigned int tu#17
-unsigned int tu#18
-unsigned int tu#19
-unsigned int tu#2
-unsigned int tu#20
-unsigned int tu#21
-unsigned int tu#22
-unsigned int tu#23
-unsigned int tu#24
-unsigned int tu#25
-unsigned int tu#26
-unsigned int tu#27
-unsigned int tu#28
-unsigned int tu#29
-unsigned int tu#3
-unsigned int tu#30
-unsigned int tu#31
-unsigned int tu#32
-unsigned int tu#33
-unsigned int tu#34
-unsigned int tu#35
-unsigned int tu#36
-unsigned int tu#37
-unsigned int tu#38
-unsigned int tu#39
-unsigned int tu#4
-unsigned int tu#40
-unsigned int tu#41
-unsigned int tu#42
-unsigned int tu#43
-unsigned int tu#44
-unsigned int tu#45
-unsigned int tu#46
-unsigned int tu#47
-unsigned int tu#48
-unsigned int tu#49
-unsigned int tu#5
-unsigned int tu#50
-unsigned int tu#51
-unsigned int tu#52
-unsigned int tu#53
-unsigned int tu#54
-unsigned int tu#55
-unsigned int tu#56
-unsigned int tu#57
-unsigned int tu#58
-unsigned int tu#59
-unsigned int tu#6
-unsigned int tu#60
-unsigned int tu#61
-unsigned int tu#62
-unsigned int tu#63
-unsigned int tu#64
-unsigned int tu#65
-unsigned int tu#66
-unsigned int tu#67
-unsigned int tu#68
-unsigned int tu#69
-unsigned int tu#7
-unsigned int tu#70
-unsigned int tu#71
-unsigned int tu#72
-unsigned int tu#73
-unsigned int tu#74
-unsigned int tu#75
-unsigned int tu#76
-unsigned int tu#77
-unsigned int tu#78
-unsigned int tu#79
-unsigned int tu#8
-unsigned int tu#80
-unsigned int tu#81
-unsigned int tu#82
-unsigned int tu#83
-unsigned int tu#84
-unsigned int tu#85
-unsigned int tu#9
-void utoa(unsigned int value , char *buffer , char radix)
-bool utoa::$0
-bool utoa::$1
-char utoa::$10
-char utoa::$11
-bool utoa::$2
-bool utoa::$3
-number utoa::$4
-bool utoa::$5
-bool utoa::$6
-bool utoa::$7
-bool utoa::$8
-unsigned int utoa::$9
-char *utoa::buffer
-char *utoa::buffer#0
-char *utoa::buffer#1
-char *utoa::buffer#10
-char *utoa::buffer#11
-char *utoa::buffer#12
-char *utoa::buffer#13
-char *utoa::buffer#14
-char *utoa::buffer#15
-char *utoa::buffer#16
-char *utoa::buffer#17
-char *utoa::buffer#18
-char *utoa::buffer#19
-char *utoa::buffer#2
-char *utoa::buffer#20
-char *utoa::buffer#21
-char *utoa::buffer#22
-char *utoa::buffer#3
-char *utoa::buffer#4
-char *utoa::buffer#5
-char *utoa::buffer#6
-char *utoa::buffer#7
-char *utoa::buffer#8
-char *utoa::buffer#9
-char utoa::digit
-char utoa::digit#0
-char utoa::digit#1
-char utoa::digit#2
-char utoa::digit#3
-char utoa::digit#4
-char utoa::digit#5
-char utoa::digit#6
-unsigned int utoa::digit_value
-unsigned int utoa::digit_value#0
-unsigned int utoa::digit_value#1
-unsigned int *utoa::digit_values
-unsigned int *utoa::digit_values#0
-unsigned int *utoa::digit_values#1
-unsigned int *utoa::digit_values#10
-unsigned int *utoa::digit_values#2
-unsigned int *utoa::digit_values#3
-unsigned int *utoa::digit_values#4
-unsigned int *utoa::digit_values#5
-unsigned int *utoa::digit_values#6
-unsigned int *utoa::digit_values#7
-unsigned int *utoa::digit_values#8
-unsigned int *utoa::digit_values#9
-char utoa::max_digits
-char utoa::max_digits#0
-char utoa::max_digits#1
-char utoa::max_digits#10
-char utoa::max_digits#2
-char utoa::max_digits#3
-char utoa::max_digits#4
-char utoa::max_digits#5
-char utoa::max_digits#6
-char utoa::max_digits#7
-char utoa::max_digits#8
-char utoa::max_digits#9
-char utoa::radix
-char utoa::radix#0
-char utoa::radix#1
-char utoa::radix#2
-char utoa::radix#3
-char utoa::radix#4
-char utoa::radix#5
-char utoa::started
-char utoa::started#0
-char utoa::started#1
-char utoa::started#2
-char utoa::started#3
-char utoa::started#4
-unsigned int utoa::value
-unsigned int utoa::value#0
-unsigned int utoa::value#1
-unsigned int utoa::value#10
-unsigned int utoa::value#11
-unsigned int utoa::value#12
-unsigned int utoa::value#13
-unsigned int utoa::value#14
-unsigned int utoa::value#15
-unsigned int utoa::value#16
-unsigned int utoa::value#2
-unsigned int utoa::value#3
-unsigned int utoa::value#4
-unsigned int utoa::value#5
-unsigned int utoa::value#6
-unsigned int utoa::value#7
-unsigned int utoa::value#8
-unsigned int utoa::value#9
-unsigned int utoa_append(char *buffer , unsigned int value , unsigned int sub)
-bool utoa_append::$0
-char *utoa_append::buffer
-char *utoa_append::buffer#0
-char *utoa_append::buffer#1
-char *utoa_append::buffer#2
-char *utoa_append::buffer#3
-char *utoa_append::buffer#4
-char utoa_append::digit
-char utoa_append::digit#0
-char utoa_append::digit#1
-char utoa_append::digit#2
-char utoa_append::digit#3
-char utoa_append::digit#4
-unsigned int utoa_append::return
-unsigned int utoa_append::return#0
-unsigned int utoa_append::return#1
-unsigned int utoa_append::return#2
-unsigned int utoa_append::return#3
-unsigned int utoa_append::return#4
-unsigned int utoa_append::sub
-unsigned int utoa_append::sub#0
-unsigned int utoa_append::sub#1
-unsigned int utoa_append::sub#2
-unsigned int utoa_append::sub#3
-unsigned int utoa_append::value
-unsigned int utoa_append::value#0
-unsigned int utoa_append::value#1
-unsigned int utoa_append::value#2
-unsigned int utoa_append::value#3
-unsigned int utoa_append::value#4
-unsigned int utoa_append::value#5
-void wait(char n)
-bool wait::$0
-bool wait::$1
-char wait::n
-char wait::n#0
-char wait::n#1
-char wait::n#10
-char wait::n#2
-char wait::n#3
-char wait::n#4
-char wait::n#5
-char wait::n#6
-char wait::n#7
-char wait::n#8
-char wait::n#9
-void write_score()
-bool write_score::$0
-bool write_score::$1
-bool write_score::$10
-bool write_score::$3
-bool write_score::$4
-bool write_score::$5
-bool write_score::$6
-bool write_score::$9
-unsigned int y
-unsigned int y#0
-unsigned int y#1
-unsigned int y#10
-unsigned int y#100
-unsigned int y#101
-unsigned int y#102
-unsigned int y#103
-unsigned int y#104
-unsigned int y#105
-unsigned int y#106
-unsigned int y#107
-unsigned int y#108
-unsigned int y#109
-unsigned int y#11
-unsigned int y#110
-unsigned int y#111
-unsigned int y#112
-unsigned int y#113
-unsigned int y#114
-unsigned int y#115
-unsigned int y#116
-unsigned int y#117
-unsigned int y#118
-unsigned int y#119
-unsigned int y#12
-unsigned int y#120
-unsigned int y#121
-unsigned int y#122
-unsigned int y#123
-unsigned int y#124
-unsigned int y#125
-unsigned int y#126
-unsigned int y#13
-unsigned int y#14
-unsigned int y#15
-unsigned int y#16
-unsigned int y#17
-unsigned int y#18
-unsigned int y#19
-unsigned int y#2
-unsigned int y#20
-unsigned int y#21
-unsigned int y#22
-unsigned int y#23
-unsigned int y#24
-unsigned int y#25
-unsigned int y#26
-unsigned int y#27
-unsigned int y#28
-unsigned int y#29
-unsigned int y#3
-unsigned int y#30
-unsigned int y#31
-unsigned int y#32
-unsigned int y#33
-unsigned int y#34
-unsigned int y#35
-unsigned int y#36
-unsigned int y#37
-unsigned int y#38
-unsigned int y#39
-unsigned int y#4
-unsigned int y#40
-unsigned int y#41
-unsigned int y#42
-unsigned int y#43
-unsigned int y#44
-unsigned int y#45
-unsigned int y#46
-unsigned int y#47
-unsigned int y#48
-unsigned int y#49
-unsigned int y#5
-unsigned int y#50
-unsigned int y#51
-unsigned int y#52
-unsigned int y#53
-unsigned int y#54
-unsigned int y#55
-unsigned int y#56
-unsigned int y#57
-unsigned int y#58
-unsigned int y#59
-unsigned int y#6
-unsigned int y#60
-unsigned int y#61
-unsigned int y#62
-unsigned int y#63
-unsigned int y#64
-unsigned int y#65
-unsigned int y#66
-unsigned int y#67
-unsigned int y#68
-unsigned int y#69
-unsigned int y#7
-unsigned int y#70
-unsigned int y#71
-unsigned int y#72
-unsigned int y#73
-unsigned int y#74
-unsigned int y#75
-unsigned int y#76
-unsigned int y#77
-unsigned int y#78
-unsigned int y#79
-unsigned int y#8
-unsigned int y#80
-unsigned int y#81
-unsigned int y#82
-unsigned int y#83
-unsigned int y#84
-unsigned int y#85
-unsigned int y#86
-unsigned int y#87
-unsigned int y#88
-unsigned int y#89
-unsigned int y#9
-unsigned int y#90
-unsigned int y#91
-unsigned int y#92
-unsigned int y#93
-unsigned int y#94
-unsigned int y#95
-unsigned int y#96
-unsigned int y#97
-unsigned int y#98
-unsigned int y#99
-__constant const char yellow = $9e
-__constant const char your_score[] = "
-
-
-Your Score: "
-unsigned int z
-unsigned int z#0
-unsigned int z#1
-unsigned int z#10
-unsigned int z#100
-unsigned int z#101
-unsigned int z#102
-unsigned int z#103
-unsigned int z#104
-unsigned int z#105
-unsigned int z#106
-unsigned int z#107
-unsigned int z#108
-unsigned int z#109
-unsigned int z#11
-unsigned int z#110
-unsigned int z#111
-unsigned int z#112
-unsigned int z#113
-unsigned int z#114
-unsigned int z#115
-unsigned int z#116
-unsigned int z#117
-unsigned int z#118
-unsigned int z#119
-unsigned int z#12
-unsigned int z#120
-unsigned int z#121
-unsigned int z#122
-unsigned int z#123
-unsigned int z#124
-unsigned int z#125
-unsigned int z#126
-unsigned int z#127
-unsigned int z#128
-unsigned int z#129
-unsigned int z#13
-unsigned int z#130
-unsigned int z#131
-unsigned int z#132
-unsigned int z#133
-unsigned int z#134
-unsigned int z#135
-unsigned int z#136
-unsigned int z#14
-unsigned int z#15
-unsigned int z#16
-unsigned int z#17
-unsigned int z#18
-unsigned int z#19
-unsigned int z#2
-unsigned int z#20
-unsigned int z#21
-unsigned int z#22
-unsigned int z#23
-unsigned int z#24
-unsigned int z#25
-unsigned int z#26
-unsigned int z#27
-unsigned int z#28
-unsigned int z#29
-unsigned int z#3
-unsigned int z#30
-unsigned int z#31
-unsigned int z#32
-unsigned int z#33
-unsigned int z#34
-unsigned int z#35
-unsigned int z#36
-unsigned int z#37
-unsigned int z#38
-unsigned int z#39
-unsigned int z#4
-unsigned int z#40
-unsigned int z#41
-unsigned int z#42
-unsigned int z#43
-unsigned int z#44
-unsigned int z#45
-unsigned int z#46
-unsigned int z#47
-unsigned int z#48
-unsigned int z#49
-unsigned int z#5
-unsigned int z#50
-unsigned int z#51
-unsigned int z#52
-unsigned int z#53
-unsigned int z#54
-unsigned int z#55
-unsigned int z#56
-unsigned int z#57
-unsigned int z#58
-unsigned int z#59
-unsigned int z#6
-unsigned int z#60
-unsigned int z#61
-unsigned int z#62
-unsigned int z#63
-unsigned int z#64
-unsigned int z#65
-unsigned int z#66
-unsigned int z#67
-unsigned int z#68
-unsigned int z#69
-unsigned int z#7
-unsigned int z#70
-unsigned int z#71
-unsigned int z#72
-unsigned int z#73
-unsigned int z#74
-unsigned int z#75
-unsigned int z#76
-unsigned int z#77
-unsigned int z#78
-unsigned int z#79
-unsigned int z#8
-unsigned int z#80
-unsigned int z#81
-unsigned int z#82
-unsigned int z#83
-unsigned int z#84
-unsigned int z#85
-unsigned int z#86
-unsigned int z#87
-unsigned int z#88
-unsigned int z#89
-unsigned int z#9
-unsigned int z#90
-unsigned int z#91
-unsigned int z#92
-unsigned int z#93
-unsigned int z#94
-unsigned int z#95
-unsigned int z#96
-unsigned int z#97
-unsigned int z#98
-unsigned int z#99
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) 5 in utoa::max_digits#1 = 5
@@ -7945,310 +6081,6 @@ memset::@3: scope:[memset]  from memset::@2
 null depth in calling loop Loop head: write_score::@9 tails: write_score::@14 blocks: write_score::@14 write_score::@10 write_score::@9  in scope chrout
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void chrono_restart()
-void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // 3.0310104636363637E7
-void clear_screen(char n , char m)
-unsigned int clear_screen::$4 // 100001.0
-unsigned int clear_screen::$5 // 66667.33333333333
-char clear_screen::m
-char clear_screen::n
-char clear_screen::n#5 // 12500.125
-void conio_c64_init()
-char conio_c64_init::line
-char conio_c64_init::line#0 // 11.0
-char conio_c64_init::line#2 // 22.0
-__loadstore char conio_cursor_x // 200133.45333333334
-__loadstore char conio_cursor_y // 3516593.4945054944
-__loadstore char *conio_line_color // 2662771.1807228914
-__loadstore char *conio_line_text // 2600117.7411764706
-__loadstore char conio_textcolor // 1629048.4677419355
-void cputc(char c)
-char cputc::c
-char cputc::c#0 // 1050001.5
-void cputln()
-void cputs(const char *s)
-char cputs::c
-char cputs::c#1 // 100001.0
-const char *cputs::s
-const char *cputs::s#0 // 50000.5
-const char *cputs::s#10 // 150502.0
-const char *cputs::s#11 // 1001.0
-void cscroll()
-unsigned int div16u8u(unsigned int dividend , char divisor)
-unsigned int div16u8u::dividend
-unsigned int div16u8u::dividend#0 // 420000.60000000003
-char div16u8u::divisor
-unsigned int div16u8u::quotient
-char div16u8u::quotient_hi
-char div16u8u::quotient_hi#0 // 333333.6666666667
-char div16u8u::quotient_lo
-char div16u8u::quotient_lo#0 // 2000002.0
-unsigned int div16u8u::return
-unsigned int div16u8u::return#0 // 366667.3333333334
-unsigned int div16u8u::return#2 // 9166.833333333332
-char divr8u(char dividend , char divisor , char rem)
-char divr8u::$1 // 2.00000000002E11
-char divr8u::dividend
-char divr8u::dividend#0 // 2.500000000025E10
-char divr8u::dividend#1 // 2000002.0
-char divr8u::dividend#2 // 1000001.0
-char divr8u::dividend#3 // 5.0001666667333336E10
-char divr8u::dividend#5 // 1.2000003E7
-char divr8u::divisor
-char divr8u::i
-char divr8u::i#1 // 1.500000000015E11
-char divr8u::i#2 // 1.6666666666833334E10
-char divr8u::quotient
-char divr8u::quotient#1 // 1.500000000015E11
-char divr8u::quotient#2 // 1.00000000001E11
-char divr8u::quotient#3 // 2.8571428571714287E10
-char divr8u::rem
-char divr8u::rem#0 // 1.00000000001E11
-char divr8u::rem#1 // 2.00000000002E11
-char divr8u::rem#10 // 1.1000002E7
-char divr8u::rem#11 // 2.702711801846847E9
-char divr8u::rem#2 // 2.00000000002E11
-char divr8u::rem#4 // 2000002.0
-char divr8u::rem#5 // 2.00010000003E11
-char divr8u::rem#6 // 1.00000000001E11
-char divr8u::return
-char divr8u::return#0 // 5.000033333416667E10
-char divr8u::return#2 // 2000002.0
-char divr8u::return#3 // 2000002.0
-unsigned int duck
-unsigned int duck#0 // 6.6666667333333336E7
-unsigned int duck#1 // 4237745.88135593
-void gotoxy(char x , char y)
-char *gotoxy::$5 // 20002.0
-char *gotoxy::$6 // 20002.0
-unsigned int gotoxy::$7 // 15001.5
-unsigned int gotoxy::$8 // 20002.0
-unsigned int gotoxy::$9 // 20002.0
-unsigned int gotoxy::line_offset
-unsigned int gotoxy::line_offset#0 // 10001.0
-char gotoxy::x
-char gotoxy::y
-char gotoxy::y#2 // 22.0
-char gotoxy::y#4 // 6671.0
-char gotoxy::y#5 // 6667.333333333333
-unsigned int hiscore
-unsigned int hiscore#110 // 1.1744186046511627
-unsigned int hiscore#123 // 202.0
-unsigned int hiscore#124 // 202.0
-unsigned int hiscore#19 // 31.076923076923077
-char j
-char j#11 // 7500.75
-char j#13 // 1001.0
-char j#16 // 1001.0
-char j#19 // 1034.6666666666667
-char j#2 // 20002.0
-char j#3 // 2002.0
-char j#5 // 2002.0
-char k
-char k#1 // 2002.0
-char k#101 // 273.0
-__loadstore volatile char l // 455.79148936170213
-__loadstore volatile char m // 3.8961039106499544E16
-void main()
-unsigned int main::$104 // 2500.25
-unsigned int main::$107 // 2500.25
-unsigned int main::$110 // 2500.25
-unsigned int main::$119 // 6667.333333333333
-unsigned int main::$120 // 10001.0
-unsigned int main::$122 // 10001.0
-unsigned int main::$124 // 10001.0
-unsigned int main::$125 // 10001.0
-unsigned int main::$127 // 10001.0
-unsigned int main::$128 // 10001.0
-unsigned int main::$130 // 10001.0
-unsigned int main::$131 // 10001.0
-unsigned int main::$133 // 10001.0
-unsigned int main::$134 // 10001.0
-unsigned int main::$136 // 10001.0
-unsigned int main::$138 // 10001.0
-unsigned int main::$139 // 10001.0
-unsigned int main::$141 // 10001.0
-unsigned int main::$142 // 10001.0
-unsigned int main::$144 // 10001.0
-unsigned int main::$145 // 10001.0
-unsigned int main::$150 // 1001.0
-unsigned int main::$151 // 2002.0
-unsigned int main::$152 // 1001.0
-unsigned int main::$153 // 2002.0
-unsigned int main::$154 // 1001.0
-unsigned int main::$155 // 2002.0
-unsigned int main::$156 // 1001.0
-char main::$177 // 2002.0
-unsigned int main::$179 // 20002.0
-unsigned int main::$180 // 20002.0
-char main::$26 // 2002.0
-unsigned int main::$29 // 2002.0
-unsigned int main::$3 // 101.0
-unsigned int main::$35 // 2002.0
-unsigned int main::$57 // 2002.0
-unsigned int main::$61 // 2.00000002E8
-unsigned int main::$66 // 2.00000002E7
-unsigned int main::$69 // 2.00000002E7
-unsigned int main::$72 // 2.00000002E7
-char main::$78 // 20002.0
-char main::$81 // 20002.0
-char main::$84 // 20002.0
-char main::$88 // 20002.0
-char main::$92 // 20002.0
-unsigned int main::$96 // 15001.5
-unsigned int main::$97 // 20002.0
-void * memcpy(void *destination , void *source , unsigned int num)
-void *memcpy::destination
-void *memcpy::destination#2
-char *memcpy::dst
-char *memcpy::dst#1 // 1.000000000001E12
-char *memcpy::dst#2 // 1.0003333333346667E12
-char *memcpy::dst#4 // 2.000000002E9
-unsigned int memcpy::num
-void *memcpy::return
-void *memcpy::source
-void *memcpy::source#2
-char *memcpy::src
-char *memcpy::src#1 // 2.000000000002E12
-char *memcpy::src#2 // 1.00025000000125E12
-char *memcpy::src#4 // 1.000000001E9
-char *memcpy::src_end
-char *memcpy::src_end#0 // 1.2512500000025E11
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#1 // 2.00000002E8
-char memset::c#4 // 1.4287142857171426E11
-char *memset::dst
-char *memset::dst#1 // 2.000000000002E12
-char *memset::dst#2 // 1.3336666666683335E12
-char *memset::dst#4 // 2.000000002E9
-char *memset::end
-char *memset::end#0 // 1.668333333336667E11
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3
-char n
-char n#1 // 20002.0
-char n#101 // 4429.142857142857
-char n#109 // 7.769230769230769
-char n#14 // 344.8620689655172
-char n#20 // 220.07272727272726
-char n#52 // 93.84375
-char n#89 // 35.644067796610166
-unsigned int peephole
-unsigned int peephole#12 // 617.7352941176471
-unsigned int peephole#52 // 62.5625
-void random(char k , char n)
-char random::$3 // 5.5E17
-char random::k
-char random::k#0 // 500.5
-char random::k#4 // 2.00000000000000192E17
-char random::n
-char random::n#0 // 2002.0
-char random::n#4 // 2.00000000000002E16
-void read_chrono()
-unsigned int read_chrono::$0 // 200002.0
-unsigned int read_chrono::$5 // 200002.0
-char rem8u
-char rem8u#127 // 11.6
-char rem8u#25 // 220.07272727272726
-char rem8u#48 // 93.84375
-unsigned int score
-unsigned int score#13 // 70334.66666666666
-unsigned int score#19 // 1272.9090909090908
-unsigned int score#38 // 3843.0654205607475
-unsigned int score#4 // 2002.0
-unsigned int score#43 // 566.0943396226415
-unsigned int score#6 // 20002.0
-unsigned int score#8 // 10001.0
-unsigned int score#81 // 15001.5
-char textcolor(char color)
-char textcolor::color
-char textcolor::color#7 // 1001.0
-char textcolor::old
-char textcolor::return
-unsigned int time
-unsigned int time#11 // 20002.0
-unsigned int time#17 // 566.0943396226415
-unsigned int time#38 // 10001.0
-unsigned int tu
-unsigned int tu#1 // 166.83333333333334
-unsigned int tu#13 // 32.032
-void utoa(unsigned int value , char *buffer , char radix)
-char utoa::$10 // 2.0000000002E10
-char utoa::$11 // 2000002.0
-char *utoa::buffer
-char *utoa::buffer#10 // 2.857285714714286E9
-char *utoa::buffer#15 // 1.50000000015E10
-char *utoa::buffer#3 // 2000002.0
-char *utoa::buffer#4 // 2.0000000002E10
-char utoa::digit
-char utoa::digit#1 // 2.0000000002E10
-char utoa::digit#2 // 2.857142857428571E9
-unsigned int utoa::digit_value
-unsigned int utoa::digit_value#0 // 6.0000000006E9
-unsigned int *utoa::digit_values
-char utoa::max_digits
-char utoa::radix
-char utoa::started
-char utoa::started#2 // 5.0000000005E9
-char utoa::started#4 // 1.0000000001E10
-unsigned int utoa::value
-unsigned int utoa::value#0 // 1.0000000001E10
-unsigned int utoa::value#1 // 200002.0
-unsigned int utoa::value#10 // 1100103.0
-unsigned int utoa::value#2 // 202.0
-unsigned int utoa::value#3 // 5.714428572142858E9
-unsigned int utoa::value#7 // 1.50000000015E10
-unsigned int utoa_append(char *buffer , unsigned int value , unsigned int sub)
-char *utoa_append::buffer
-char *utoa_append::buffer#0 // 1.375000000025E10
-char utoa_append::digit
-char utoa_append::digit#1 // 1.0E16
-char utoa_append::digit#2 // 1.000005E16
-unsigned int utoa_append::return
-unsigned int utoa_append::return#0 // 2.0000000002E10
-unsigned int utoa_append::sub
-unsigned int utoa_append::sub#0 // 3.333335E15
-unsigned int utoa_append::value
-unsigned int utoa_append::value#0 // 3.6666666667333336E10
-unsigned int utoa_append::value#1 // 2.0E16
-unsigned int utoa_append::value#2 // 5.000018333333334E15
-void wait(char n)
-char wait::n
-char wait::n#6 // 1.25000000125E8
-void write_score()
-unsigned int y
-unsigned int y#0 // 20002.0
-unsigned int y#1 // 20002.0
-unsigned int y#10 // 13334.666666666666
-unsigned int y#11 // 13334.666666666666
-unsigned int y#114 // 11.6
-unsigned int y#12 // 13334.666666666666
-unsigned int y#13 // 2285.9428571428575
-unsigned int y#130 // 20002.0
-unsigned int y#141 // 20002.0
-unsigned int y#18 // 509.61904761904765
-unsigned int y#2 // 20002.0
-unsigned int y#3 // 20002.0
-unsigned int y#35 // 2353.1764705882347
-unsigned int y#49 // 93.84375
-unsigned int z
-unsigned int z#1 // 200002.0
-unsigned int z#100 // 1050.15
-unsigned int z#102 // 93.84375
-unsigned int z#128 // 93.84375
-unsigned int z#2 // 66667.33333333333
-unsigned int z#23 // 1.0333333334666666E10
-unsigned int z#25 // 2.564438476923077E7
-unsigned int z#28 // 266.93333333333334
-unsigned int z#4 // 2.0000000002E10
-unsigned int z#48 // 857.2285714285714
-unsigned int z#53 // 70503.0
-unsigned int z#9 // 2002.0
 
 Initial phi equivalence classes
 [ conio_c64_init::line#2 conio_c64_init::line#0 ]
@@ -9649,53 +7481,53 @@ conio_c64_init: {
 }
   // main
 main: {
-    .label __3 = $70
-    .label __26 = 8
-    .label __29 = 5
-    .label __35 = $66
-    .label __57 = $64
-    .label __61 = $d
-    .label __66 = $b
-    .label __69 = $19
-    .label __72 = $1b
-    .label __78 = $10
-    .label __81 = 7
-    .label __84 = 3
-    .label __88 = $36
-    .label __92 = $37
-    .label __96 = $2e
-    .label __97 = $2e
-    .label __104 = $5d
-    .label __107 = $5f
-    .label __110 = $61
-    .label __119 = $4a
-    .label __120 = $51
-    .label __122 = $53
-    .label __124 = $4a
-    .label __125 = $4d
-    .label __127 = $3a
-    .label __128 = $3a
-    .label __130 = $3c
-    .label __131 = $3c
-    .label __133 = $3e
-    .label __134 = $3e
-    .label __136 = $4f
-    .label __138 = $40
-    .label __139 = $40
-    .label __141 = $42
-    .label __142 = $42
-    .label __144 = $44
-    .label __145 = $44
-    .label __150 = $69
-    .label __151 = $57
-    .label __152 = $57
-    .label __153 = $59
-    .label __154 = $59
-    .label __155 = $5b
-    .label __156 = $5b
-    .label __177 = 8
-    .label __179 = $38
-    .label __180 = $2e
+    .label main__3 = $70
+    .label main__26 = 8
+    .label main__29 = 5
+    .label main__35 = $66
+    .label main__57 = $64
+    .label main__61 = $d
+    .label main__66 = $b
+    .label main__69 = $19
+    .label main__72 = $1b
+    .label main__78 = $10
+    .label main__81 = 7
+    .label main__84 = 3
+    .label main__88 = $36
+    .label main__92 = $37
+    .label main__96 = $2e
+    .label main__97 = $2e
+    .label main__104 = $5d
+    .label main__107 = $5f
+    .label main__110 = $61
+    .label main__119 = $4a
+    .label main__120 = $51
+    .label main__122 = $53
+    .label main__124 = $4a
+    .label main__125 = $4d
+    .label main__127 = $3a
+    .label main__128 = $3a
+    .label main__130 = $3c
+    .label main__131 = $3c
+    .label main__133 = $3e
+    .label main__134 = $3e
+    .label main__136 = $4f
+    .label main__138 = $40
+    .label main__139 = $40
+    .label main__141 = $42
+    .label main__142 = $42
+    .label main__144 = $44
+    .label main__145 = $44
+    .label main__150 = $69
+    .label main__151 = $57
+    .label main__152 = $57
+    .label main__153 = $59
+    .label main__154 = $59
+    .label main__155 = $5b
+    .label main__156 = $5b
+    .label main__177 = 8
+    .label main__179 = $38
+    .label main__180 = $2e
     // [19] *((char *) 36879) = 8 -- _deref_pbuc1=vbuc2 
     lda #8
     sta $900f
@@ -9961,12 +7793,12 @@ main: {
     // [63] main::$177 = l << 1 -- vbuz1=vbuz2_rol_1 
     lda.z l
     asl
-    sta.z __177
+    sta.z main__177
     // [64] main::$26 = main::$177 + l -- vbuz1=vbuz1_plus_vbuz2 
-    lda.z __26
+    lda.z main__26
     clc
     adc.z l
-    sta.z __26
+    sta.z main__26
     // [65] random::n#0 = $1a - main::$26 -- vbuz1=vbuc1_minus_vbuz1 
     lda #$1a
     sec
@@ -9986,15 +7818,15 @@ main: {
     lda.z m
     clc
     adc.z z_1
-    sta.z __29
+    sta.z main__29
     lda #0
     adc.z z_1+1
-    sta.z __29+1
+    sta.z main__29+1
     // [68] if(main::$29<=$1f9) goto main::@14 -- vwuz1_le_vwuc1_then_la1 
-    lda.z __29+1
+    lda.z main__29+1
     cmp #>$1f9
     bne !+
-    lda.z __29
+    lda.z main__29
     cmp #<$1f9
   !:
     bcc __b14_from___b71
@@ -10260,42 +8092,42 @@ main: {
     lda.z m
     clc
     adc #<$1e15
-    sta.z __61
+    sta.z main__61
     lda #>$1e15
     adc #0
-    sta.z __61+1
+    sta.z main__61+1
     // [113] duck#1 = main::$61 + duck#0 -- vwuz1=vwuz2_plus_vwuz1 
     clc
     lda.z duck
-    adc.z __61
+    adc.z main__61
     sta.z duck
     lda.z duck+1
-    adc.z __61+1
+    adc.z main__61+1
     sta.z duck+1
     // [114] main::$66 = duck#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z duck
     adc #1
-    sta.z __66
+    sta.z main__66
     lda.z duck+1
     adc #0
-    sta.z __66+1
+    sta.z main__66+1
     // [115] main::$69 = duck#1 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z duck
-    sta.z __69
+    sta.z main__69
     lda #0
     adc.z duck+1
-    sta.z __69+1
+    sta.z main__69+1
     // [116] main::$72 = duck#1 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z duck
-    sta.z __72
+    sta.z main__72
     lda #0
     adc.z duck+1
-    sta.z __72+1
+    sta.z main__72+1
     // [117] if(duck#1>$1fe3) goto main::@24 -- vwuz1_gt_vwuc1_then_la1 
     lda #>$1fe3
     cmp.z duck+1
@@ -10319,7 +8151,7 @@ main: {
     // [119] if(*((char *)main::$66)==brick) goto main::@24 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
-    cmp (__66),y
+    cmp (main__66),y
     beq __b24_from___b105
     jmp __b104
     // main::@104
@@ -10327,7 +8159,7 @@ main: {
     // [120] if(*((char *)main::$69)==brick) goto main::@24 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
-    cmp (__69),y
+    cmp (main__69),y
     beq __b24_from___b104
     jmp __b103
     // main::@103
@@ -10335,7 +8167,7 @@ main: {
     // [121] if(*((char *)main::$72)==brick) goto main::@24 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
-    cmp (__72),y
+    cmp (main__72),y
     beq __b24_from___b103
     // [122] phi from main::@103 to main::@25 [phi:main::@103->main::@25]
   __b25_from___b103:
@@ -10412,65 +8244,65 @@ main: {
     lda.z duck
     clc
     adc #<c
-    sta.z __150
+    sta.z main__150
     lda.z duck+1
     adc #>c
-    sta.z __150+1
+    sta.z main__150+1
     // [133] *((char *)main::$150) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__150),y
+    sta (main__150),y
     // [134] main::$151 = duck#1 -- vwuz1=vwuz2 
     lda.z duck
-    sta.z __151
+    sta.z main__151
     lda.z duck+1
-    sta.z __151+1
+    sta.z main__151+1
     // [135] main::$152 = main::$151 + 1+c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __152
+    lda.z main__152
     clc
     adc #<1+c
-    sta.z __152
-    lda.z __152+1
+    sta.z main__152
+    lda.z main__152+1
     adc #>1+c
-    sta.z __152+1
+    sta.z main__152+1
     // [136] *((char *)main::$152) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__152),y
+    sta (main__152),y
     // [137] main::$153 = duck#1 -- vwuz1=vwuz2 
     lda.z duck
-    sta.z __153
+    sta.z main__153
     lda.z duck+1
-    sta.z __153+1
+    sta.z main__153+1
     // [138] main::$154 = main::$153 + $16+c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __154
+    lda.z main__154
     clc
     adc #<$16+c
-    sta.z __154
-    lda.z __154+1
+    sta.z main__154
+    lda.z main__154+1
     adc #>$16+c
-    sta.z __154+1
+    sta.z main__154+1
     // [139] *((char *)main::$154) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__154),y
+    sta (main__154),y
     // [140] main::$155 = duck#1 -- vwuz1=vwuz2 
     lda.z duck
-    sta.z __155
+    sta.z main__155
     lda.z duck+1
-    sta.z __155+1
+    sta.z main__155+1
     // [141] main::$156 = main::$155 + $17+c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __156
+    lda.z main__156
     clc
     adc #<$17+c
-    sta.z __156
-    lda.z __156+1
+    sta.z main__156
+    lda.z main__156+1
     adc #>$17+c
-    sta.z __156+1
+    sta.z main__156+1
     // [142] *((char *)main::$156) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__156),y
+    sta (main__156),y
     // [143] if(tu#1<$b) goto main::@22 -- vwuz1_lt_vbuc1_then_la1 
     lda.z tu+1
     bne !+
@@ -10751,9 +8583,9 @@ main: {
     // [187] main::$78 = $10 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #$10
     and.z m
-    sta.z __78
+    sta.z main__78
     // [188] if(main::$78!=0) goto main::@29 -- vbuz1_neq_0_then_la1 
-    lda.z __78
+    lda.z main__78
     bne __b29_from___b85
     jmp __b37
     // main::@37
@@ -10774,9 +8606,9 @@ main: {
     // [191] main::$81 = $80 & n#14 -- vbuz1=vbuc1_band_vbuz2 
     lda #$80
     and.z n
-    sta.z __81
+    sta.z main__81
     // [192] if(main::$81!=0) goto main::@30 -- vbuz1_neq_0_then_la1 
-    lda.z __81
+    lda.z main__81
     bne __b30_from___b29
     jmp __b38
     // main::@38
@@ -10796,9 +8628,9 @@ main: {
     // [195] main::$84 = 4 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #4
     and.z m
-    sta.z __84
+    sta.z main__84
     // [196] if(main::$84!=0) goto main::@31 -- vbuz1_neq_0_then_la1 
-    lda.z __84
+    lda.z main__84
     bne __b31_from___b30
     jmp __b39
     // main::@39
@@ -10821,9 +8653,9 @@ main: {
     // [199] main::$88 = 8 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #8
     and.z m
-    sta.z __88
+    sta.z main__88
     // [200] if(main::$88!=0) goto main::@32 -- vbuz1_neq_0_then_la1 
-    lda.z __88
+    lda.z main__88
     bne __b32_from___b31
     jmp __b40
     // main::@40
@@ -10846,9 +8678,9 @@ main: {
     // [203] main::$92 = $20 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #$20
     and.z m
-    sta.z __92
+    sta.z main__92
     // [204] if(main::$92!=0) goto main::@33 -- vbuz1_neq_0_then_la1 
-    lda.z __92
+    lda.z main__92
     bne __b33_from___b32
     jmp __b41
     // main::@41
@@ -10870,37 +8702,37 @@ main: {
     sec
     lda #<$c
     sbc.z div16u8u.return_1
-    sta.z __96
+    sta.z main__96
     lda #>$c
     sbc.z div16u8u.return_1+1
-    sta.z __96+1
+    sta.z main__96+1
     // [208] main::$179 = main::$96 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __96
+    lda.z main__96
     asl
-    sta.z __179
-    lda.z __96+1
+    sta.z main__179
+    lda.z main__96+1
     rol
-    sta.z __179+1
-    asl.z __179
-    rol.z __179+1
+    sta.z main__179+1
+    asl.z main__179
+    rol.z main__179+1
     // [209] main::$180 = main::$179 + main::$96 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __180
-    adc.z __179
-    sta.z __180
-    lda.z __180+1
-    adc.z __179+1
-    sta.z __180+1
+    lda.z main__180
+    adc.z main__179
+    sta.z main__180
+    lda.z main__180+1
+    adc.z main__179+1
+    sta.z main__180+1
     // [210] main::$97 = main::$180 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __97
-    rol.z __97+1
+    asl.z main__97
+    rol.z main__97+1
     // [211] score#8 = score#19 + main::$97 -- vwuz1=vwuz1_plus_vwuz2 
     clc
     lda.z score
-    adc.z __97
+    adc.z main__97
     sta.z score
     lda.z score+1
-    adc.z __97+1
+    adc.z main__97+1
     sta.z score+1
     // [212] call wait
     // [381] phi from main::@42 to wait [phi:main::@42->wait]
@@ -10937,26 +8769,26 @@ main: {
     clc
     lda.z y
     adc #1
-    sta.z __104
+    sta.z main__104
     lda.z y+1
     adc #0
-    sta.z __104+1
+    sta.z main__104+1
     // [217] main::$107 = y#13 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z y
-    sta.z __107
+    sta.z main__107
     lda #0
     adc.z y+1
-    sta.z __107+1
+    sta.z main__107+1
     // [218] main::$110 = y#13 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z y
-    sta.z __110
+    sta.z main__110
     lda #0
     adc.z y+1
-    sta.z __110+1
+    sta.z main__110+1
     // [219] if(*((char *)y#13)==brick) goto main::@36 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
@@ -10968,14 +8800,14 @@ main: {
     // [220] if(*((char *)main::$104)==brick) goto main::@36 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
-    cmp (__104),y
+    cmp (main__104),y
     beq __b36_from___b111
     jmp __b110
     // main::@110
   __b110:
     // [221] if(*((char *)main::$107)!=brick) goto main::@109 -- _deref_pbuz1_neq_vbuc1_then_la1 
     ldy #0
-    lda (__107),y
+    lda (main__107),y
     cmp #brick
     bne __b109
     // [222] phi from main::@107 main::@108 main::@109 main::@110 main::@111 to main::@36 [phi:main::@107/main::@108/main::@109/main::@110/main::@111->main::@36]
@@ -11000,86 +8832,86 @@ main: {
     lda.z y_1
     clc
     adc #<c
-    sta.z __125
+    sta.z main__125
     lda.z y_1+1
     adc #>c
-    sta.z __125+1
+    sta.z main__125+1
     // [225] *((char *)main::$125) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__125),y
+    sta (main__125),y
     // [226] main::$127 = y#35 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z y_1
     adc #1
-    sta.z __127
+    sta.z main__127
     lda.z y_1+1
     adc #0
-    sta.z __127+1
+    sta.z main__127+1
     // [227] *((char *)main::$127) = $ed -- _deref_pbuz1=vbuc1 
     lda #$ed
     ldy #0
-    sta (__127),y
+    sta (main__127),y
     // [228] main::$128 = main::$127 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __128
+    lda.z main__128
     clc
     adc #<c
-    sta.z __128
-    lda.z __128+1
+    sta.z main__128
+    lda.z main__128+1
     adc #>c
-    sta.z __128+1
+    sta.z main__128+1
     // [229] *((char *)main::$128) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__128),y
+    sta (main__128),y
     // [230] main::$130 = y#35 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z y_1
-    sta.z __130
+    sta.z main__130
     lda #0
     adc.z y_1+1
-    sta.z __130+1
+    sta.z main__130+1
     // [231] *((char *)main::$130) = $ee -- _deref_pbuz1=vbuc1 
     lda #$ee
     ldy #0
-    sta (__130),y
+    sta (main__130),y
     // [232] main::$131 = main::$130 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __131
+    lda.z main__131
     clc
     adc #<c
-    sta.z __131
-    lda.z __131+1
+    sta.z main__131
+    lda.z main__131+1
     adc #>c
-    sta.z __131+1
+    sta.z main__131+1
     // [233] *((char *)main::$131) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__131),y
+    sta (main__131),y
     // [234] main::$133 = y#35 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z y_1
-    sta.z __133
+    sta.z main__133
     lda #0
     adc.z y_1+1
-    sta.z __133+1
+    sta.z main__133+1
     // [235] *((char *)main::$133) = $f0 -- _deref_pbuz1=vbuc1 
     lda #$f0
     ldy #0
-    sta (__133),y
+    sta (main__133),y
     // [236] main::$134 = main::$133 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __134
+    lda.z main__134
     clc
     adc #<c
-    sta.z __134
-    lda.z __134+1
+    sta.z main__134
+    lda.z main__134+1
     adc #>c
-    sta.z __134+1
+    sta.z main__134+1
     // [237] *((char *)main::$134) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__134),y
+    sta (main__134),y
     // [238] call wait
   // Clear peephole if there is not bricks contact
     // [381] phi from main::@36 to wait [phi:main::@36->wait]
@@ -11100,86 +8932,86 @@ main: {
     lda.z duck
     clc
     adc #<c
-    sta.z __136
+    sta.z main__136
     lda.z duck+1
     adc #>c
-    sta.z __136+1
+    sta.z main__136+1
     // [241] *((char *)main::$136) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__136),y
+    sta (main__136),y
     // [242] main::$138 = duck#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z duck
     adc #1
-    sta.z __138
+    sta.z main__138
     lda.z duck+1
     adc #0
-    sta.z __138+1
+    sta.z main__138+1
     // [243] *((char *)main::$138) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__138),y
+    sta (main__138),y
     // [244] main::$139 = main::$138 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __139
+    lda.z main__139
     clc
     adc #<c
-    sta.z __139
-    lda.z __139+1
+    sta.z main__139
+    lda.z main__139+1
     adc #>c
-    sta.z __139+1
+    sta.z main__139+1
     // [245] *((char *)main::$139) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__139),y
+    sta (main__139),y
     // [246] main::$141 = duck#1 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z duck
-    sta.z __141
+    sta.z main__141
     lda #0
     adc.z duck+1
-    sta.z __141+1
+    sta.z main__141+1
     // [247] *((char *)main::$141) = 2 -- _deref_pbuz1=vbuc1 
     lda #2
     ldy #0
-    sta (__141),y
+    sta (main__141),y
     // [248] main::$142 = main::$141 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __142
+    lda.z main__142
     clc
     adc #<c
-    sta.z __142
-    lda.z __142+1
+    sta.z main__142
+    lda.z main__142+1
     adc #>c
-    sta.z __142+1
+    sta.z main__142+1
     // [249] *((char *)main::$142) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__142),y
+    sta (main__142),y
     // [250] main::$144 = duck#1 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z duck
-    sta.z __144
+    sta.z main__144
     lda #0
     adc.z duck+1
-    sta.z __144+1
+    sta.z main__144+1
     // [251] *((char *)main::$144) = 3 -- _deref_pbuz1=vbuc1 
     lda #3
     ldy #0
-    sta (__144),y
+    sta (main__144),y
     // [252] main::$145 = main::$144 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __145
+    lda.z main__145
     clc
     adc #<c
-    sta.z __145
-    lda.z __145+1
+    sta.z main__145
+    lda.z main__145+1
     adc #>c
-    sta.z __145+1
+    sta.z main__145+1
     // [253] *((char *)main::$145) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
     ldy #0
-    sta (__145),y
+    sta (main__145),y
     // [254] call wait
     // [381] phi from main::@89 to wait [phi:main::@89->wait]
   wait_from___b89:
@@ -11211,7 +9043,7 @@ main: {
     // [256] if(*((char *)main::$110)==brick) goto main::@36 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
-    cmp (__110),y
+    cmp (main__110),y
     beq __b36_from___b109
     jmp __b108
     // main::@108
@@ -11244,50 +9076,50 @@ main: {
     lda.z peephole
     clc
     adc #<c
-    sta.z __119
+    sta.z main__119
     lda.z peephole+1
     adc #>c
-    sta.z __119+1
+    sta.z main__119+1
     // [260] *((char *)main::$119) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__119),y
+    sta (main__119),y
     // [261] main::$120 = main::$119 + 1 -- vwuz1=vwuz2_plus_1 
     clc
-    lda.z __119
+    lda.z main__119
     adc #1
-    sta.z __120
-    lda.z __119+1
+    sta.z main__120
+    lda.z main__119+1
     adc #0
-    sta.z __120+1
+    sta.z main__120+1
     // [262] *((char *)main::$120) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__120),y
+    sta (main__120),y
     // [263] main::$122 = main::$119 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
-    adc.z __119
-    sta.z __122
+    adc.z main__119
+    sta.z main__122
     lda #0
-    adc.z __119+1
-    sta.z __122+1
+    adc.z main__119+1
+    sta.z main__122+1
     // [264] *((char *)main::$122) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__122),y
+    sta (main__122),y
     // [265] main::$124 = main::$119 + $17 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$17
     clc
-    adc.z __124
-    sta.z __124
+    adc.z main__124
+    sta.z main__124
     bcc !+
-    inc.z __124+1
+    inc.z main__124+1
   !:
     // [266] *((char *)main::$124) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__124),y
+    sta (main__124),y
     // [267] y#141 = y#13 -- vwuz1=vwuz2 
     lda.z y
     sta.z y_1
@@ -11333,12 +9165,12 @@ main: {
     lda #$30
     clc
     adc.z tu
-    sta.z __57
+    sta.z main__57
     lda #0
     adc.z tu+1
-    sta.z __57+1
+    sta.z main__57+1
     // [273] chrout::petscii = main::$57 -- vbuz1=vwuz2 
-    lda.z __57
+    lda.z main__57
     sta.z chrout.petscii
     // [274] call chrout
     jsr chrout
@@ -11404,16 +9236,16 @@ main: {
     lda.z m
     clc
     adc.z z_1
-    sta.z __35
+    sta.z main__35
     lda #0
     adc.z z_1+1
-    sta.z __35+1
+    sta.z main__35+1
     // [286] z#9 = main::$35 + 1 -- vwuz1=vwuz2_plus_1 
     clc
-    lda.z __35
+    lda.z main__35
     adc #1
     sta.z z_1
-    lda.z __35+1
+    lda.z main__35+1
     adc #0
     sta.z z_1+1
     // [287] if(z#9<$1fa) goto main::@13 -- vwuz1_lt_vwuc1_then_la1 
@@ -11501,15 +9333,15 @@ main: {
     lda.z m
     clc
     adc #<$1c00
-    sta.z __3
+    sta.z main__3
     lda #>$1c00
     adc #0
-    sta.z __3+1
+    sta.z main__3+1
     // [302] *((char *)main::$3) = duck_udg[m] -- _deref_pbuz1=pbuc1_derefidx_vbuz2 
     ldy.z m
     lda duck_udg,y
     ldy #0
-    sta (__3),y
+    sta (main__3),y
     // [303] m = ++ m -- vbuz1=_inc_vbuz1 
     inc.z m
     jmp __b1
@@ -11518,13 +9350,13 @@ main: {
 // Set the cursor to the specified position
 // void gotoxy(char x, __zp($4c) char y)
 gotoxy: {
-    .label __5 = $48
-    .label __6 = $2c
-    .label __7 = $2c
+    .label gotoxy__5 = $48
+    .label gotoxy__6 = $2c
+    .label gotoxy__7 = $2c
     .label line_offset = $2c
     .label y = $4c
-    .label __8 = $46
-    .label __9 = $2c
+    .label gotoxy__8 = $46
+    .label gotoxy__9 = $2c
     // [305] if(gotoxy::y#4<$19+1) goto gotoxy::@3 -- vbuz1_lt_vbuc1_then_la1 
     lda.z y
     cmp #$19+1
@@ -11557,26 +9389,26 @@ gotoxy: {
     sta.z conio_cursor_y
     // [310] gotoxy::$7 = (unsigned int)gotoxy::y#5 -- vwuz1=_word_vbuz2 
     lda.z y
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
+    sta.z gotoxy__7+1
     // [311] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __7
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     // [312] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     // [313] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
     asl.z line_offset
     rol.z line_offset+1
@@ -11588,27 +9420,27 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // [315] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // [316] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // [317] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     jmp __breturn
     // gotoxy::@return
@@ -11632,8 +9464,8 @@ chrout: {
   // clear_screen
 // void clear_screen(__zp(8) char n, char m)
 clear_screen: {
-    .label __4 = $23
-    .label __5 = 9
+    .label clear_screen__4 = $23
+    .label clear_screen__5 = 9
     .label n = 8
     // [322] phi from clear_screen to clear_screen::@1 [phi:clear_screen->clear_screen::@1]
   __b1_from_clear_screen:
@@ -11686,26 +9518,26 @@ clear_screen: {
     lda.z z
     clc
     adc #<$1e00
-    sta.z __5
+    sta.z clear_screen__5
     lda.z z+1
     adc #>$1e00
-    sta.z __5+1
+    sta.z clear_screen__5+1
     // [330] clear_screen::$4 = clear_screen::$5 + c -- vwuz1=vwuz2_plus_vwuc1 
-    lda.z __5
+    lda.z clear_screen__5
     clc
     adc #<c
-    sta.z __4
-    lda.z __5+1
+    sta.z clear_screen__4
+    lda.z clear_screen__5+1
     adc #>c
-    sta.z __4+1
+    sta.z clear_screen__4+1
     // [331] *((char *)clear_screen::$4) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
-    sta (__4),y
+    sta (clear_screen__4),y
     // [332] *((char *)clear_screen::$5) = clear_screen::n#5 -- _deref_pbuz1=vbuz2 
     lda.z n
     ldy #0
-    sta (__5),y
+    sta (clear_screen__5),y
     // [333] z#1 = ++ z#2 -- vwuz1=_inc_vwuz1 
     inc.z z
     bne !+
@@ -11773,7 +9605,7 @@ cputs: {
 random: {
     .label k = 3
     .label n = 8
-    .label __3 = 2
+    .label random__3 = 2
     jmp __b1
     // random::@1
   __b1:
@@ -11782,7 +9614,7 @@ random: {
     sta.z m
     // [347] random::$3 = m -- vbuz1=vbuz2 
     lda.z m
-    sta.z __3
+    sta.z random__3
     // [348] if(m<random::k#4) goto random::@1 -- vbuz1_lt_vbuz2_then_la1 
     lda.z m
     cmp.z k
@@ -11792,7 +9624,7 @@ random: {
   __b2:
     // [349] if(random::$3>random::n#4) goto random::@1 -- vbuz1_gt_vbuz2_then_la1 
     lda.z n
-    cmp.z __3
+    cmp.z random__3
     bcc __b1
     jmp __breturn
     // random::@return
@@ -12037,8 +9869,8 @@ wait: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void utoa(__zp(5) unsigned int value, __zp($d) char *buffer, char radix)
 utoa: {
-    .label __10 = $11
-    .label __11 = 2
+    .label utoa__10 = $11
+    .label utoa__11 = 2
     .label digit_value = 9
     .label buffer = $d
     .label digit = 3
@@ -12070,9 +9902,9 @@ utoa: {
   __b3:
     // [393] utoa::$11 = (char)utoa::value#3 -- vbuz1=_byte_vwuz2 
     lda.z value
-    sta.z __11
+    sta.z utoa__11
     // [394] *utoa::buffer#10 = DIGITS[utoa::$11] -- _deref_pbuz1=pbuc1_derefidx_vbuz2 
-    ldy.z __11
+    ldy.z utoa__11
     lda DIGITS,y
     ldy #0
     sta (buffer),y
@@ -12095,9 +9927,9 @@ utoa: {
     // [398] utoa::$10 = utoa::digit#2 << 1 -- vbuz1=vbuz2_rol_1 
     lda.z digit
     asl
-    sta.z __10
+    sta.z utoa__10
     // [399] utoa::digit_value#0 = RADIX_DECIMAL_VALUES[utoa::$10] -- vwuz1=pwuc1_derefidx_vbuz2 
-    ldy.z __10
+    ldy.z utoa__10
     lda RADIX_DECIMAL_VALUES,y
     sta.z digit_value
     lda RADIX_DECIMAL_VALUES+1,y
@@ -12164,17 +9996,17 @@ utoa: {
 }
   // read_chrono
 read_chrono: {
-    .label __0 = $23
-    .label __5 = 9
+    .label read_chrono__0 = $23
+    .label read_chrono__5 = 9
     // asm { jsr$ffde stal stxm  }
     jsr $ffde
     sta l
     stx m
     // [412] read_chrono::$0 = m << 8 -- vwuz1=vbuz2_rol_8 
     lda.z m
-    sta.z __0+1
+    sta.z read_chrono__0+1
     lda #0
-    sta.z __0
+    sta.z read_chrono__0
     // [413] div16u8u::dividend#0 = read_chrono::$0 + l -- vwuz1=vwuz1_plus_vbuz2 
     lda.z l
     clc
@@ -12213,12 +10045,12 @@ read_chrono: {
     sec
     lda #<$b9
     sbc.z div16u8u.return_1
-    sta.z __5
+    sta.z read_chrono__5
     lda #>$b9
     sbc.z div16u8u.return_1+1
-    sta.z __5+1
+    sta.z read_chrono__5+1
     // [420] *((char *) 7701) = read_chrono::$5 -- _deref_pbuc1=vwuz1 
-    lda.z __5
+    lda.z read_chrono__5
     sta $1e15
     jmp __breturn
     // read_chrono::@return
@@ -12433,7 +10265,7 @@ cputln: {
 // Implemented using simple binary division
 // __zp($10) char divr8u(__zp(3) char dividend, char divisor, __zp($f) char rem)
 divr8u: {
-    .label __1 = $11
+    .label divr8u__1 = $11
     .label rem = $f
     .label dividend = 3
     .label quotient = $10
@@ -12464,9 +10296,9 @@ divr8u: {
     // [459] divr8u::$1 = divr8u::dividend#3 & $80 -- vbuz1=vbuz2_band_vbuc1 
     lda #$80
     and.z dividend
-    sta.z __1
+    sta.z divr8u__1
     // [460] if(divr8u::$1==0) goto divr8u::@2 -- vbuz1_eq_0_then_la1 
-    lda.z __1
+    lda.z divr8u__1
     beq __b2_from___b1
     jmp __b4
     // divr8u::@4
@@ -12955,7 +10787,7 @@ Removing instruction lda #>0
 Removing instruction lda #<0
 Removing instruction lda #>0
 Removing instruction lda #0
-Removing instruction lda.z __29+1
+Removing instruction lda.z main__29+1
 Removing instruction lda #>0
 Removing instruction lda #>0
 Replacing instruction ldy #0 with TAY
@@ -12965,11 +10797,11 @@ Replacing instruction lda #0 with TYA
 Removing instruction ldy #0
 Replacing instruction lda #0 with TYA
 Removing instruction ldy #0
-Removing instruction lda.z __78
-Removing instruction lda.z __81
-Removing instruction lda.z __84
-Removing instruction lda.z __88
-Removing instruction lda.z __92
+Removing instruction lda.z main__78
+Removing instruction lda.z main__81
+Removing instruction lda.z main__84
+Removing instruction lda.z main__88
+Removing instruction lda.z main__92
 Removing instruction ldy #0
 Removing instruction ldy #0
 Removing instruction ldy #0
@@ -13006,13 +10838,13 @@ Replacing instruction ldy #0 with TAY
 Replacing instruction ldx #0 with TAX
 Removing instruction lda #>0
 Removing instruction lda #0
-Replacing instruction ldy.z __11 with TAY
+Replacing instruction ldy.z utoa__11 with TAY
 Replacing instruction ldy #0 with TAY
-Replacing instruction ldy.z __10 with TAY
+Replacing instruction ldy.z utoa__10 with TAY
 Replacing instruction lda.z m with TXA
 Removing instruction ldy.z conio_cursor_x
 Removing instruction lda #0
-Removing instruction lda.z __1
+Removing instruction lda.z divr8u__1
 Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Replacing label __b2_from_conio_c64_init with __b1
@@ -13390,447 +11222,9 @@ Fixing long branch [716] bne __b34 to beq
 Fixing long branch [790] bne __b109 to beq
 
 FINAL SYMBOL TABLE
-__constant char * const COLORRAM = (char *) 55296
-__constant char * const DEFAULT_SCREEN = (char *) 1024
-__constant char DIGITS[] = "0123456789abcdef"z
-__constant const char LIGHT_BLUE = $e
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
-void __start()
-__constant const char brick = $e6
-__constant char buffer[] = { 0, 0, 0, 0 }
-__constant const unsigned int c = $7800
-__constant const char chrono[] = { $54, $4d, $3a, $39 }
-void chrono_restart()
-void chrout(volatile char petscii)
-__loadstore volatile char chrout::petscii // zp[1]:24 3.0310104636363637E7
-void clear_screen(char n , char m)
-unsigned int clear_screen::$4 // zp[2]:35 100001.0
-unsigned int clear_screen::$5 // zp[2]:9 66667.33333333333
-char clear_screen::m
-char clear_screen::n
-char clear_screen::n#5 // n zp[1]:8 12500.125
-void conio_c64_init()
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
-char conio_c64_init::line
-char conio_c64_init::line#0 // line zp[1]:76 11.0
-char conio_c64_init::line#2 // line zp[1]:76 22.0
-__loadstore char conio_cursor_x // zp[1]:39 200133.45333333334
-__loadstore char conio_cursor_y // zp[1]:29 3516593.4945054944
-__loadstore char *conio_line_color // zp[2]:30 2662771.1807228914
-__loadstore char *conio_line_text // zp[2]:32 2600117.7411764706
-__loadstore char conio_textcolor // zp[1]:34 1629048.4677419355
-void cputc(char c)
-char cputc::c
-char cputc::c#0 // c zp[1]:2 1050001.5
-void cputln()
-void cputs(const char *s)
-char cputs::c
-char cputs::c#1 // c zp[1]:2 100001.0
-const char *cputs::s
-const char *cputs::s#0 // s zp[2]:5 50000.5
-const char *cputs::s#10 // s zp[2]:5 150502.0
-const char *cputs::s#11 // s zp[2]:5 1001.0
-void cscroll()
-unsigned int div16u8u(unsigned int dividend , char divisor)
-unsigned int div16u8u::dividend
-unsigned int div16u8u::dividend#0 // dividend zp[2]:35 420000.60000000003
-char div16u8u::divisor
-__constant char div16u8u::divisor#0 = $3c // divisor
-unsigned int div16u8u::quotient
-char div16u8u::quotient_hi
-char div16u8u::quotient_hi#0 // quotient_hi zp[1]:2 333333.6666666667
-char div16u8u::quotient_lo
-char div16u8u::quotient_lo#0 // quotient_lo zp[1]:16 2000002.0
-unsigned int div16u8u::return
-unsigned int div16u8u::return#0 // return zp[2]:18 366667.3333333334
-unsigned int div16u8u::return#2 // return_1 zp[2]:48 9166.833333333332
-char divr8u(char dividend , char divisor , char rem)
-char divr8u::$1 // zp[1]:17 2.00000000002E11
-char divr8u::dividend
-char divr8u::dividend#0 // dividend zp[1]:3 2.500000000025E10
-char divr8u::dividend#1 // dividend zp[1]:3 2000002.0
-char divr8u::dividend#2 // dividend zp[1]:3 1000001.0
-char divr8u::dividend#3 // dividend zp[1]:3 5.0001666667333336E10
-char divr8u::dividend#5 // dividend zp[1]:3 1.2000003E7
-char divr8u::divisor
-char divr8u::i
-char divr8u::i#1 // i zp[1]:7 1.500000000015E11
-char divr8u::i#2 // i zp[1]:7 1.6666666666833334E10
-char divr8u::quotient
-char divr8u::quotient#1 // quotient zp[1]:16 1.500000000015E11
-char divr8u::quotient#2 // quotient zp[1]:16 1.00000000001E11
-char divr8u::quotient#3 // quotient zp[1]:16 2.8571428571714287E10
-char divr8u::rem
-char divr8u::rem#0 // rem zp[1]:15 1.00000000001E11
-char divr8u::rem#1 // rem zp[1]:15 2.00000000002E11
-char divr8u::rem#10 // rem zp[1]:15 1.1000002E7
-char divr8u::rem#11 // rem zp[1]:15 2.702711801846847E9
-char divr8u::rem#2 // rem zp[1]:15 2.00000000002E11
-char divr8u::rem#4 // rem zp[1]:15 2000002.0
-char divr8u::rem#5 // rem zp[1]:15 2.00010000003E11
-char divr8u::rem#6 // rem zp[1]:15 1.00000000001E11
-char divr8u::return
-char divr8u::return#0 // return zp[1]:16 5.000033333416667E10
-char divr8u::return#2 // return zp[1]:16 2000002.0
-char divr8u::return#3 // return zp[1]:16 2000002.0
-__constant const char down = $11
-unsigned int duck
-unsigned int duck#0 // duck zp[2]:22 6.6666667333333336E7
-unsigned int duck#1 // duck zp[2]:22 4237745.88135593
-__constant const char duck_udg[] = { $e, $1b, $3f, $1f, $f, 7, $f, $1f, 0, 0, 0, 0, 0, $c0, $70, $bc, $1f, $1d, $1e, $f, 3, 1, 1, 3, $ce, $1e, $7c, $f8, $e0, $40, $40, $e0, 0, 0, 0, 0, 0, 0, 0, 0 }
-__constant const char ducknumber[] = { $44, $55, $43, $4b, $3a }
-__constant const char foot[] = "PRESS: 1,3,5,7 or 9
-
-"
-__constant const char game_over[] = "
 
 
-
-GAME OVER"
-void gotoxy(char x , char y)
-char *gotoxy::$5 // zp[2]:72 20002.0
-char *gotoxy::$6 // zp[2]:44 20002.0
-unsigned int gotoxy::$7 // zp[2]:44 15001.5
-unsigned int gotoxy::$8 // zp[2]:70 20002.0
-unsigned int gotoxy::$9 // zp[2]:44 20002.0
-unsigned int gotoxy::line_offset
-unsigned int gotoxy::line_offset#0 // line_offset zp[2]:44 10001.0
-char gotoxy::x
-char gotoxy::y
-char gotoxy::y#2 // y zp[1]:76 22.0
-char gotoxy::y#4 // y zp[1]:76 6671.0
-char gotoxy::y#5 // y zp[1]:76 6667.333333333333
-__constant const char green = $1e
-__constant const char high_score[] = "
-
-Hi-Score: "
-unsigned int hiscore
-unsigned int hiscore#110 // hiscore_1 zp[2]:108 1.1744186046511627
-unsigned int hiscore#123 // hiscore_1 zp[2]:108 202.0
-unsigned int hiscore#124 // hiscore zp[2]:42 202.0
-unsigned int hiscore#19 // hiscore zp[2]:42 31.076923076923077
-__constant const char home = $13
-__constant const char intro[] = "
-
-
-DIFFICULTY
-----------
-
-
-"
-char j
-char j#11 // j zp[1]:50 7500.75
-char j#13 // j_1 zp[1]:85 1001.0
-char j#16 // j_2 zp[1]:86 1001.0
-char j#19 // j_3 zp[1]:104 1034.6666666666667
-char j#2 // j zp[1]:50 20002.0
-char j#3 // j_1 zp[1]:85 2002.0
-char j#5 // j_2 zp[1]:86 2002.0
-char k
-char k#1 // k zp[1]:99 2002.0
-char k#101 // k zp[1]:99 273.0
-__loadstore volatile char l // zp[1]:107 455.79148936170213
-__constant const char levels[] = "1.EASIEST
-
-3.EASY
-
-5.MEDIUM
-
-7.HARD
-
-9.EXPERT
-
-
-
-
-"
-__constant const char lock = 8
-__constant const char lower = $e
-__loadstore volatile char m // zp[1]:4 3.8961039106499544E16
-void main()
-unsigned int main::$104 // zp[2]:93 2500.25
-unsigned int main::$107 // zp[2]:95 2500.25
-unsigned int main::$110 // zp[2]:97 2500.25
-unsigned int main::$119 // zp[2]:74 6667.333333333333
-unsigned int main::$120 // zp[2]:81 10001.0
-unsigned int main::$122 // zp[2]:83 10001.0
-unsigned int main::$124 // zp[2]:74 10001.0
-unsigned int main::$125 // zp[2]:77 10001.0
-unsigned int main::$127 // zp[2]:58 10001.0
-unsigned int main::$128 // zp[2]:58 10001.0
-unsigned int main::$130 // zp[2]:60 10001.0
-unsigned int main::$131 // zp[2]:60 10001.0
-unsigned int main::$133 // zp[2]:62 10001.0
-unsigned int main::$134 // zp[2]:62 10001.0
-unsigned int main::$136 // zp[2]:79 10001.0
-unsigned int main::$138 // zp[2]:64 10001.0
-unsigned int main::$139 // zp[2]:64 10001.0
-unsigned int main::$141 // zp[2]:66 10001.0
-unsigned int main::$142 // zp[2]:66 10001.0
-unsigned int main::$144 // zp[2]:68 10001.0
-unsigned int main::$145 // zp[2]:68 10001.0
-unsigned int main::$150 // zp[2]:105 1001.0
-unsigned int main::$151 // zp[2]:87 2002.0
-unsigned int main::$152 // zp[2]:87 1001.0
-unsigned int main::$153 // zp[2]:89 2002.0
-unsigned int main::$154 // zp[2]:89 1001.0
-unsigned int main::$155 // zp[2]:91 2002.0
-unsigned int main::$156 // zp[2]:91 1001.0
-char main::$177 // zp[1]:8 2002.0
-unsigned int main::$179 // zp[2]:56 20002.0
-unsigned int main::$180 // zp[2]:46 20002.0
-char main::$26 // zp[1]:8 2002.0
-unsigned int main::$29 // zp[2]:5 2002.0
-unsigned int main::$3 // zp[2]:112 101.0
-unsigned int main::$35 // zp[2]:102 2002.0
-unsigned int main::$57 // zp[2]:100 2002.0
-unsigned int main::$61 // zp[2]:13 2.00000002E8
-unsigned int main::$66 // zp[2]:11 2.00000002E7
-unsigned int main::$69 // zp[2]:25 2.00000002E7
-unsigned int main::$72 // zp[2]:27 2.00000002E7
-char main::$78 // zp[1]:16 20002.0
-char main::$81 // zp[1]:7 20002.0
-char main::$84 // zp[1]:3 20002.0
-char main::$88 // zp[1]:54 20002.0
-char main::$92 // zp[1]:55 20002.0
-unsigned int main::$96 // zp[2]:46 15001.5
-unsigned int main::$97 // zp[2]:46 20002.0
-void * memcpy(void *destination , void *source , unsigned int num)
-void *memcpy::destination
-void *memcpy::destination#2 // destination zp[2]:11
-char *memcpy::dst
-char *memcpy::dst#1 // dst zp[2]:11 1.000000000001E12
-char *memcpy::dst#2 // dst zp[2]:11 1.0003333333346667E12
-char *memcpy::dst#4 // dst zp[2]:11 2.000000002E9
-unsigned int memcpy::num
-void *memcpy::return
-void *memcpy::source
-void *memcpy::source#2 // source zp[2]:13
-char *memcpy::src
-char *memcpy::src#1 // src zp[2]:13 2.000000000002E12
-char *memcpy::src#2 // src zp[2]:13 1.00025000000125E12
-char *memcpy::src#4 // src zp[2]:13 1.000000001E9
-char *memcpy::src_end
-char *memcpy::src_end#0 // src_end zp[2]:9 1.2512500000025E11
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#1 // c zp[1]:16 2.00000002E8
-char memset::c#4 // c zp[1]:16 1.4287142857171426E11
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:11 2.000000000002E12
-char *memset::dst#2 // dst zp[2]:11 1.3336666666683335E12
-char *memset::dst#4 // dst zp[2]:11 2.000000002E9
-char *memset::end
-char *memset::end#0 // end zp[2]:18 1.668333333336667E11
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3 // str zp[2]:11
-char n
-char n#1 // n zp[1]:51 20002.0
-char n#101 // n zp[1]:51 4429.142857142857
-char n#109 // n zp[1]:51 7.769230769230769
-char n#14 // n zp[1]:51 344.8620689655172
-char n#20 // n zp[1]:51 220.07272727272726
-char n#52 // n zp[1]:51 93.84375
-char n#89 // n zp[1]:51 35.644067796610166
-unsigned int peephole
-unsigned int peephole#12 // peephole zp[2]:52 617.7352941176471
-unsigned int peephole#52 // peephole zp[2]:52 62.5625
-__constant const char play_again[] = "
-
-
-Play Again (Y/N)?"
-__constant char points[] = { 0, 0, 0, 0 }
-void random(char k , char n)
-char random::$3 // zp[1]:2 5.5E17
-char random::k
-char random::k#0 // k zp[1]:3 500.5
-char random::k#4 // k zp[1]:3 2.00000000000000192E17
-char random::n
-char random::n#0 // n zp[1]:8 2002.0
-char random::n#4 // n zp[1]:8 2.00000000000002E16
-void read_chrono()
-unsigned int read_chrono::$0 // zp[2]:35 200002.0
-unsigned int read_chrono::$5 // zp[2]:9 200002.0
-__constant const char red = $1c
-char rem8u
-char rem8u#127 // rem8u zp[1]:15 11.6
-char rem8u#25 // rem8u zp[1]:15 220.07272727272726
-char rem8u#48 // rem8u zp[1]:15 93.84375
-__constant const char reverse_on = $12
-__constant const char right = $1d
-unsigned int score
-unsigned int score#13 // score zp[2]:42 70334.66666666666
-unsigned int score#19 // score zp[2]:42 1272.9090909090908
-unsigned int score#38 // score zp[2]:42 3843.0654205607475
-unsigned int score#4 // score zp[2]:42 2002.0
-unsigned int score#43 // score zp[2]:42 566.0943396226415
-unsigned int score#6 // score zp[2]:42 20002.0
-unsigned int score#8 // score zp[2]:42 10001.0
-unsigned int score#81 // score zp[2]:42 15001.5
-char textcolor(char color)
-char textcolor::color
-char textcolor::color#7 // color zp[1]:8 1001.0
-char textcolor::old
-char textcolor::return
-unsigned int time
-unsigned int time#11 // time zp[2]:48 20002.0
-unsigned int time#17 // time zp[2]:48 566.0943396226415
-unsigned int time#38 // time zp[2]:48 10001.0
-unsigned int tu
-unsigned int tu#1 // tu zp[2]:110 166.83333333333334
-unsigned int tu#13 // tu zp[2]:110 32.032
-void utoa(unsigned int value , char *buffer , char radix)
-char utoa::$10 // zp[1]:17 2.0000000002E10
-char utoa::$11 // zp[1]:2 2000002.0
-char *utoa::buffer
-char *utoa::buffer#10 // buffer zp[2]:13 2.857285714714286E9
-char *utoa::buffer#15 // buffer zp[2]:13 1.50000000015E10
-char *utoa::buffer#3 // buffer zp[2]:13 2000002.0
-char *utoa::buffer#4 // buffer zp[2]:13 2.0000000002E10
-char utoa::digit
-char utoa::digit#1 // digit zp[1]:3 2.0000000002E10
-char utoa::digit#2 // digit zp[1]:3 2.857142857428571E9
-unsigned int utoa::digit_value
-unsigned int utoa::digit_value#0 // digit_value zp[2]:9 6.0000000006E9
-unsigned int *utoa::digit_values
-char utoa::max_digits
-char utoa::radix
-char utoa::started
-char utoa::started#2 // started zp[1]:16 5.0000000005E9
-char utoa::started#4 // started zp[1]:16 1.0000000001E10
-unsigned int utoa::value
-unsigned int utoa::value#0 // value zp[2]:5 1.0000000001E10
-unsigned int utoa::value#1 // value zp[2]:5 200002.0
-unsigned int utoa::value#10 // value zp[2]:5 1100103.0
-unsigned int utoa::value#2 // value zp[2]:5 202.0
-unsigned int utoa::value#3 // value zp[2]:5 5.714428572142858E9
-unsigned int utoa::value#7 // value zp[2]:5 1.50000000015E10
-unsigned int utoa_append(char *buffer , unsigned int value , unsigned int sub)
-char *utoa_append::buffer
-char *utoa_append::buffer#0 // buffer zp[2]:13 1.375000000025E10
-char utoa_append::digit
-char utoa_append::digit#1 // digit zp[1]:7 1.0E16
-char utoa_append::digit#2 // digit zp[1]:7 1.000005E16
-unsigned int utoa_append::return
-unsigned int utoa_append::return#0 // return zp[2]:5 2.0000000002E10
-unsigned int utoa_append::sub
-unsigned int utoa_append::sub#0 // sub zp[2]:9 3.333335E15
-unsigned int utoa_append::value
-unsigned int utoa_append::value#0 // value zp[2]:5 3.6666666667333336E10
-unsigned int utoa_append::value#1 // value zp[2]:5 2.0E16
-unsigned int utoa_append::value#2 // value zp[2]:5 5.000018333333334E15
-void wait(char n)
-char wait::n
-char wait::n#6 // n zp[1]:3 1.25000000125E8
-void write_score()
-unsigned int y
-unsigned int y#0 // y zp[2]:40 20002.0
-unsigned int y#1 // y zp[2]:40 20002.0
-unsigned int y#10 // y zp[2]:40 13334.666666666666
-unsigned int y#11 // y zp[2]:40 13334.666666666666
-unsigned int y#114 // y zp[2]:40 11.6
-unsigned int y#12 // y zp[2]:40 13334.666666666666
-unsigned int y#13 // y zp[2]:40 2285.9428571428575
-unsigned int y#130 // y zp[2]:40 20002.0
-unsigned int y#141 // y_1 zp[2]:52 20002.0
-unsigned int y#18 // y zp[2]:40 509.61904761904765
-unsigned int y#2 // y zp[2]:40 20002.0
-unsigned int y#3 // y zp[2]:40 20002.0
-unsigned int y#35 // y_1 zp[2]:52 2353.1764705882347
-unsigned int y#49 // y zp[2]:40 93.84375
-__constant const char yellow = $9e
-__constant const char your_score[] = "
-
-
-Your Score: "
-unsigned int z
-unsigned int z#1 // z zp[2]:37 200002.0
-unsigned int z#100 // z_1 zp[2]:20 1050.15
-unsigned int z#102 // z_1 zp[2]:20 93.84375
-unsigned int z#128 // z_1 zp[2]:20 93.84375
-unsigned int z#2 // z zp[2]:37 66667.33333333333
-unsigned int z#23 // z_1 zp[2]:20 1.0333333334666666E10
-unsigned int z#25 // z_1 zp[2]:20 2.564438476923077E7
-unsigned int z#28 // z_1 zp[2]:20 266.93333333333334
-unsigned int z#4 // z_1 zp[2]:20 2.0000000002E10
-unsigned int z#48 // z_1 zp[2]:20 857.2285714285714
-unsigned int z#53 // z_1 zp[2]:20 70503.0
-unsigned int z#9 // z_1 zp[2]:20 2002.0
-
-zp[1]:76 [ conio_c64_init::line#2 conio_c64_init::line#0 gotoxy::y#5 gotoxy::y#4 gotoxy::y#2 ]
-zp[2]:108 [ hiscore#110 hiscore#123 ]
-zp[1]:99 [ k#101 k#1 ]
-zp[1]:85 [ j#13 j#3 ]
-zp[1]:86 [ j#16 j#5 ]
-zp[2]:110 [ tu#13 tu#1 ]
-zp[2]:52 [ peephole#52 peephole#12 y#35 y#141 ]
-zp[1]:51 [ n#52 n#89 n#109 n#20 n#101 n#14 n#1 ]
-zp[2]:48 [ time#11 time#17 time#38 div16u8u::return#2 ]
-zp[2]:40 [ y#13 y#12 y#11 y#10 y#0 y#49 y#114 y#18 y#130 y#1 y#2 y#3 ]
-zp[2]:42 [ score#81 hiscore#19 hiscore#124 score#19 score#43 score#38 score#8 score#13 score#4 score#6 ]
-zp[1]:50 [ j#11 j#2 ]
-zp[2]:37 [ z#2 z#1 ]
-zp[1]:8 [ random::n#4 random::n#0 main::$26 main::$177 textcolor::color#7 clear_screen::n#5 ]
-zp[2]:20 [ z#53 z#48 z#100 z#102 z#128 z#28 z#9 z#25 z#23 z#4 ]
-zp[1]:15 [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 rem8u#48 rem8u#127 rem8u#25 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ]
-zp[1]:39 [ conio_cursor_x ]
-zp[1]:29 [ conio_cursor_y ]
-zp[2]:32 [ conio_line_text ]
-zp[2]:30 [ conio_line_color ]
-zp[1]:34 [ conio_textcolor ]
-zp[1]:107 [ l ]
-zp[1]:4 [ m ]
-zp[1]:24 [ chrout::petscii ]
-zp[2]:5 [ main::$29 utoa::value#3 utoa::value#7 utoa::value#10 utoa::value#2 utoa::value#1 utoa::value#0 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 cputs::s#10 cputs::s#11 cputs::s#0 ]
-zp[2]:22 [ duck#0 duck#1 ]
-zp[2]:13 [ main::$61 memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 utoa::buffer#10 utoa::buffer#15 utoa::buffer#4 utoa::buffer#3 utoa_append::buffer#0 ]
-zp[2]:11 [ main::$66 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
-zp[2]:25 [ main::$69 ]
-zp[2]:27 [ main::$72 ]
-zp[2]:105 [ main::$150 ]
-zp[2]:87 [ main::$151 main::$152 ]
-zp[2]:89 [ main::$153 main::$154 ]
-zp[2]:91 [ main::$155 main::$156 ]
-zp[1]:104 [ j#19 ]
-zp[1]:16 [ main::$78 memset::c#4 memset::c#1 divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 divr8u::return#2 divr8u::return#3 div16u8u::quotient_lo#0 utoa::started#2 utoa::started#4 ]
-zp[1]:7 [ main::$81 divr8u::i#2 divr8u::i#1 utoa_append::digit#2 utoa_append::digit#1 ]
-zp[1]:3 [ main::$84 divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 utoa::digit#2 utoa::digit#1 wait::n#6 random::k#4 random::k#0 ]
-zp[1]:54 [ main::$88 ]
-zp[1]:55 [ main::$92 ]
-zp[2]:46 [ main::$96 main::$180 main::$97 ]
-zp[2]:56 [ main::$179 ]
-zp[2]:93 [ main::$104 ]
-zp[2]:95 [ main::$107 ]
-zp[2]:97 [ main::$110 ]
-zp[2]:77 [ main::$125 ]
-zp[2]:58 [ main::$127 main::$128 ]
-zp[2]:60 [ main::$130 main::$131 ]
-zp[2]:62 [ main::$133 main::$134 ]
-zp[2]:79 [ main::$136 ]
-zp[2]:64 [ main::$138 main::$139 ]
-zp[2]:66 [ main::$141 main::$142 ]
-zp[2]:68 [ main::$144 main::$145 ]
-zp[2]:74 [ main::$119 main::$124 ]
-zp[2]:81 [ main::$120 ]
-zp[2]:83 [ main::$122 ]
-zp[2]:100 [ main::$57 ]
-zp[2]:102 [ main::$35 ]
-zp[2]:112 [ main::$3 ]
-zp[2]:44 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
-zp[2]:70 [ gotoxy::$8 ]
-zp[2]:72 [ gotoxy::$5 ]
-zp[2]:35 [ read_chrono::$0 div16u8u::dividend#0 clear_screen::$4 ]
-zp[1]:2 [ div16u8u::quotient_hi#0 utoa::$11 random::$3 cputs::c#1 cputc::c#0 ]
-zp[1]:17 [ divr8u::$1 utoa::$10 ]
-zp[2]:9 [ memcpy::src_end#0 read_chrono::$5 utoa::digit_value#0 utoa_append::sub#0 clear_screen::$5 ]
-zp[2]:18 [ memset::end#0 div16u8u::return#0 ]
-
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2147483647
@@ -13980,53 +11374,53 @@ conio_c64_init: {
 }
   // main
 main: {
-    .label __3 = $70
-    .label __26 = 8
-    .label __29 = 5
-    .label __35 = $66
-    .label __57 = $64
-    .label __61 = $d
-    .label __66 = $b
-    .label __69 = $19
-    .label __72 = $1b
-    .label __78 = $10
-    .label __81 = 7
-    .label __84 = 3
-    .label __88 = $36
-    .label __92 = $37
-    .label __96 = $2e
-    .label __97 = $2e
-    .label __104 = $5d
-    .label __107 = $5f
-    .label __110 = $61
-    .label __119 = $4a
-    .label __120 = $51
-    .label __122 = $53
-    .label __124 = $4a
-    .label __125 = $4d
-    .label __127 = $3a
-    .label __128 = $3a
-    .label __130 = $3c
-    .label __131 = $3c
-    .label __133 = $3e
-    .label __134 = $3e
-    .label __136 = $4f
-    .label __138 = $40
-    .label __139 = $40
-    .label __141 = $42
-    .label __142 = $42
-    .label __144 = $44
-    .label __145 = $44
-    .label __150 = $69
-    .label __151 = $57
-    .label __152 = $57
-    .label __153 = $59
-    .label __154 = $59
-    .label __155 = $5b
-    .label __156 = $5b
-    .label __177 = 8
-    .label __179 = $38
-    .label __180 = $2e
+    .label main__3 = $70
+    .label main__26 = 8
+    .label main__29 = 5
+    .label main__35 = $66
+    .label main__57 = $64
+    .label main__61 = $d
+    .label main__66 = $b
+    .label main__69 = $19
+    .label main__72 = $1b
+    .label main__78 = $10
+    .label main__81 = 7
+    .label main__84 = 3
+    .label main__88 = $36
+    .label main__92 = $37
+    .label main__96 = $2e
+    .label main__97 = $2e
+    .label main__104 = $5d
+    .label main__107 = $5f
+    .label main__110 = $61
+    .label main__119 = $4a
+    .label main__120 = $51
+    .label main__122 = $53
+    .label main__124 = $4a
+    .label main__125 = $4d
+    .label main__127 = $3a
+    .label main__128 = $3a
+    .label main__130 = $3c
+    .label main__131 = $3c
+    .label main__133 = $3e
+    .label main__134 = $3e
+    .label main__136 = $4f
+    .label main__138 = $40
+    .label main__139 = $40
+    .label main__141 = $42
+    .label main__142 = $42
+    .label main__144 = $44
+    .label main__145 = $44
+    .label main__150 = $69
+    .label main__151 = $57
+    .label main__152 = $57
+    .label main__153 = $59
+    .label main__154 = $59
+    .label main__155 = $5b
+    .label main__156 = $5b
+    .label main__177 = 8
+    .label main__179 = $38
+    .label main__180 = $2e
     // POKE
     // [19] *((char *) 36879) = 8 -- _deref_pbuc1=vbuc2 
     lda #8
@@ -14263,12 +11657,12 @@ main: {
     // [63] main::$177 = l << 1 -- vbuz1=vbuz2_rol_1 
     lda.z l
     asl
-    sta.z __177
+    sta.z main__177
     // [64] main::$26 = main::$177 + l -- vbuz1=vbuz1_plus_vbuz2 
-    lda.z __26
+    lda.z main__26
     clc
     adc.z l
-    sta.z __26
+    sta.z main__26
     // random((7-l),26-(3*l))
     // [65] random::n#0 = $1a - main::$26 -- vbuz1=vbuc1_minus_vbuz1 
     lda #$1a
@@ -14287,15 +11681,15 @@ main: {
     lda.z m
     clc
     adc.z z_1
-    sta.z __29
+    sta.z main__29
     lda #0
     adc.z z_1+1
-    sta.z __29+1
+    sta.z main__29+1
     // if (z+m>505)
     // [68] if(main::$29<=$1f9) goto main::@14 -- vwuz1_le_vwuc1_then_la1 
     cmp #>$1f9
     bne !+
-    lda.z __29
+    lda.z main__29
     cmp #<$1f9
   !:
     bcs !__b24+
@@ -14538,44 +11932,44 @@ main: {
     lda.z m
     clc
     adc #<$1e15
-    sta.z __61
+    sta.z main__61
     lda #>$1e15
     adc #0
-    sta.z __61+1
+    sta.z main__61+1
     // duck=m+7701+duck
     // [113] duck#1 = main::$61 + duck#0 -- vwuz1=vwuz2_plus_vwuz1 
     clc
     lda.z duck
-    adc.z __61
+    adc.z main__61
     sta.z duck
     lda.z duck+1
-    adc.z __61+1
+    adc.z main__61+1
     sta.z duck+1
     // PEEK
     // [114] main::$66 = duck#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z duck
     adc #1
-    sta.z __66
+    sta.z main__66
     lda.z duck+1
     adc #0
-    sta.z __66+1
+    sta.z main__66+1
     // [115] main::$69 = duck#1 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z duck
-    sta.z __69
+    sta.z main__69
     lda #0
     adc.z duck+1
-    sta.z __69+1
+    sta.z main__69+1
     // [116] main::$72 = duck#1 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z duck
-    sta.z __72
+    sta.z main__72
     lda #0
     adc.z duck+1
-    sta.z __72+1
+    sta.z main__72+1
     // while ((duck>8163) || PEEK(duck)==brick || PEEK(duck+1)==brick || PEEK(duck+22)==brick || PEEK(duck+23)==brick)
     // [117] if(duck#1>$1fe3) goto main::@24 -- vwuz1_gt_vwuc1_then_la1 
     lda #>$1fe3
@@ -14594,15 +11988,15 @@ main: {
     beq __b11
     // main::@105
     // [119] if(*((char *)main::$66)==brick) goto main::@24 -- _deref_pbuz1_eq_vbuc1_then_la1 
-    cmp (__66),y
+    cmp (main__66),y
     beq __b11
     // main::@104
     // [120] if(*((char *)main::$69)==brick) goto main::@24 -- _deref_pbuz1_eq_vbuc1_then_la1 
-    cmp (__69),y
+    cmp (main__69),y
     beq __b11
     // main::@103
     // [121] if(*((char *)main::$72)==brick) goto main::@24 -- _deref_pbuz1_eq_vbuc1_then_la1 
-    cmp (__72),y
+    cmp (main__72),y
     bne !__b11+
     jmp __b11
   !__b11:
@@ -14677,62 +12071,62 @@ main: {
     lda.z duck
     clc
     adc #<c
-    sta.z __150
+    sta.z main__150
     lda.z duck+1
     adc #>c
-    sta.z __150+1
+    sta.z main__150+1
     // [133] *((char *)main::$150) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     tay
-    sta (__150),y
+    sta (main__150),y
     // [134] main::$151 = duck#1 -- vwuz1=vwuz2 
     lda.z duck
-    sta.z __151
+    sta.z main__151
     lda.z duck+1
-    sta.z __151+1
+    sta.z main__151+1
     // [135] main::$152 = main::$151 + 1+c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __152
+    lda.z main__152
     clc
     adc #<1+c
-    sta.z __152
-    lda.z __152+1
+    sta.z main__152
+    lda.z main__152+1
     adc #>1+c
-    sta.z __152+1
+    sta.z main__152+1
     // [136] *((char *)main::$152) = 0 -- _deref_pbuz1=vbuc1 
     tya
-    sta (__152),y
+    sta (main__152),y
     // [137] main::$153 = duck#1 -- vwuz1=vwuz2 
     lda.z duck
-    sta.z __153
+    sta.z main__153
     lda.z duck+1
-    sta.z __153+1
+    sta.z main__153+1
     // [138] main::$154 = main::$153 + $16+c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __154
+    lda.z main__154
     clc
     adc #<$16+c
-    sta.z __154
-    lda.z __154+1
+    sta.z main__154
+    lda.z main__154+1
     adc #>$16+c
-    sta.z __154+1
+    sta.z main__154+1
     // [139] *((char *)main::$154) = 0 -- _deref_pbuz1=vbuc1 
     tya
-    sta (__154),y
+    sta (main__154),y
     // [140] main::$155 = duck#1 -- vwuz1=vwuz2 
     lda.z duck
-    sta.z __155
+    sta.z main__155
     lda.z duck+1
-    sta.z __155+1
+    sta.z main__155+1
     // [141] main::$156 = main::$155 + $17+c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __156
+    lda.z main__156
     clc
     adc #<$17+c
-    sta.z __156
-    lda.z __156+1
+    sta.z main__156
+    lda.z main__156+1
     adc #>$17+c
-    sta.z __156+1
+    sta.z main__156+1
     // [142] *((char *)main::$156) = 0 -- _deref_pbuz1=vbuc1 
     tya
-    sta (__156),y
+    sta (main__156),y
     // while (tu<11)
     // [143] if(tu#1<$b) goto main::@22 -- vwuz1_lt_vbuc1_then_la1 
     lda.z tu+1
@@ -14977,7 +12371,7 @@ main: {
     // [187] main::$78 = $10 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #$10
     and.z m
-    sta.z __78
+    sta.z main__78
     // if ((16&m)==0)
     // [188] if(main::$78!=0) goto main::@29 -- vbuz1_neq_0_then_la1 
     bne __b29
@@ -14997,7 +12391,7 @@ main: {
     // [191] main::$81 = $80 & n#14 -- vbuz1=vbuc1_band_vbuz2 
     lda #$80
     and.z n
-    sta.z __81
+    sta.z main__81
     // if ((128&n)==0)
     // [192] if(main::$81!=0) goto main::@30 -- vbuz1_neq_0_then_la1 
     bne __b30
@@ -15016,7 +12410,7 @@ main: {
     // [195] main::$84 = 4 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #4
     and.z m
-    sta.z __84
+    sta.z main__84
     // if ((4&m)==0)
     // [196] if(main::$84!=0) goto main::@31 -- vbuz1_neq_0_then_la1 
     bne __b31
@@ -15038,7 +12432,7 @@ main: {
     // [199] main::$88 = 8 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #8
     and.z m
-    sta.z __88
+    sta.z main__88
     // if ((8&m)==0)
     // [200] if(main::$88!=0) goto main::@32 -- vbuz1_neq_0_then_la1 
     bne __b32
@@ -15060,7 +12454,7 @@ main: {
     // [203] main::$92 = $20 & m -- vbuz1=vbuc1_band_vbuz2 
     lda #$20
     and.z m
-    sta.z __92
+    sta.z main__92
     // if ((32&m)==0)
     // [204] if(main::$92!=0) goto main::@33 -- vbuz1_neq_0_then_la1 
     bne __b33
@@ -15087,39 +12481,39 @@ main: {
     sec
     lda #<$c
     sbc.z div16u8u.return_1
-    sta.z __96
+    sta.z main__96
     lda #>$c
     sbc.z div16u8u.return_1+1
-    sta.z __96+1
+    sta.z main__96+1
     // (12-time)*10
     // [208] main::$179 = main::$96 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __96
+    lda.z main__96
     asl
-    sta.z __179
-    lda.z __96+1
+    sta.z main__179
+    lda.z main__96+1
     rol
-    sta.z __179+1
-    asl.z __179
-    rol.z __179+1
+    sta.z main__179+1
+    asl.z main__179
+    rol.z main__179+1
     // [209] main::$180 = main::$179 + main::$96 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __180
-    adc.z __179
-    sta.z __180
-    lda.z __180+1
-    adc.z __179+1
-    sta.z __180+1
+    lda.z main__180
+    adc.z main__179
+    sta.z main__180
+    lda.z main__180+1
+    adc.z main__179+1
+    sta.z main__180+1
     // [210] main::$97 = main::$180 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __97
-    rol.z __97+1
+    asl.z main__97
+    rol.z main__97+1
     // score=score+(12-time)*10
     // [211] score#8 = score#19 + main::$97 -- vwuz1=vwuz1_plus_vwuz2 
     clc
     lda.z score
-    adc.z __97
+    adc.z main__97
     sta.z score
     lda.z score+1
-    adc.z __97+1
+    adc.z main__97+1
     sta.z score+1
     // wait(10)
     // [212] call wait
@@ -15153,26 +12547,26 @@ main: {
     clc
     lda.z y
     adc #1
-    sta.z __104
+    sta.z main__104
     lda.z y+1
     adc #0
-    sta.z __104+1
+    sta.z main__104+1
     // [217] main::$107 = y#13 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z y
-    sta.z __107
+    sta.z main__107
     lda #0
     adc.z y+1
-    sta.z __107+1
+    sta.z main__107+1
     // [218] main::$110 = y#13 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z y
-    sta.z __110
+    sta.z main__110
     lda #0
     adc.z y+1
-    sta.z __110+1
+    sta.z main__110+1
     // if (PEEK(y)!=brick && PEEK(y+1)!=brick && PEEK(y+22)!=brick && PEEK(y+23)!=brick && y>7702 && y<8163)
     // [219] if(*((char *)y#13)==brick) goto main::@36 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
@@ -15181,11 +12575,11 @@ main: {
     beq __b36
     // main::@111
     // [220] if(*((char *)main::$104)==brick) goto main::@36 -- _deref_pbuz1_eq_vbuc1_then_la1 
-    cmp (__104),y
+    cmp (main__104),y
     beq __b36
     // main::@110
     // [221] if(*((char *)main::$107)!=brick) goto main::@109 -- _deref_pbuz1_neq_vbuc1_then_la1 
-    lda (__107),y
+    lda (main__107),y
     cmp #brick
     beq !__b109+
     jmp __b109
@@ -15204,79 +12598,79 @@ main: {
     lda.z y_1
     clc
     adc #<c
-    sta.z __125
+    sta.z main__125
     lda.z y_1+1
     adc #>c
-    sta.z __125+1
+    sta.z main__125+1
     // [225] *((char *)main::$125) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__125),y
+    sta (main__125),y
     // [226] main::$127 = y#35 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z y_1
     adc #1
-    sta.z __127
+    sta.z main__127
     lda.z y_1+1
     adc #0
-    sta.z __127+1
+    sta.z main__127+1
     // [227] *((char *)main::$127) = $ed -- _deref_pbuz1=vbuc1 
     lda #$ed
-    sta (__127),y
+    sta (main__127),y
     // [228] main::$128 = main::$127 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __128
+    lda.z main__128
     clc
     adc #<c
-    sta.z __128
-    lda.z __128+1
+    sta.z main__128
+    lda.z main__128+1
     adc #>c
-    sta.z __128+1
+    sta.z main__128+1
     // [229] *((char *)main::$128) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__128),y
+    sta (main__128),y
     // [230] main::$130 = y#35 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z y_1
-    sta.z __130
+    sta.z main__130
     tya
     adc.z y_1+1
-    sta.z __130+1
+    sta.z main__130+1
     // [231] *((char *)main::$130) = $ee -- _deref_pbuz1=vbuc1 
     lda #$ee
-    sta (__130),y
+    sta (main__130),y
     // [232] main::$131 = main::$130 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __131
+    lda.z main__131
     clc
     adc #<c
-    sta.z __131
-    lda.z __131+1
+    sta.z main__131
+    lda.z main__131+1
     adc #>c
-    sta.z __131+1
+    sta.z main__131+1
     // [233] *((char *)main::$131) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__131),y
+    sta (main__131),y
     // [234] main::$133 = y#35 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z y_1
-    sta.z __133
+    sta.z main__133
     tya
     adc.z y_1+1
-    sta.z __133+1
+    sta.z main__133+1
     // [235] *((char *)main::$133) = $f0 -- _deref_pbuz1=vbuc1 
     lda #$f0
-    sta (__133),y
+    sta (main__133),y
     // [236] main::$134 = main::$133 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __134
+    lda.z main__134
     clc
     adc #<c
-    sta.z __134
-    lda.z __134+1
+    sta.z main__134
+    lda.z main__134+1
     adc #>c
-    sta.z __134+1
+    sta.z main__134+1
     // [237] *((char *)main::$134) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__134),y
+    sta (main__134),y
     // wait(5)
     // [238] call wait
   // Clear peephole if there is not bricks contact
@@ -15296,79 +12690,79 @@ main: {
     lda.z duck
     clc
     adc #<c
-    sta.z __136
+    sta.z main__136
     lda.z duck+1
     adc #>c
-    sta.z __136+1
+    sta.z main__136+1
     // [241] *((char *)main::$136) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
-    sta (__136),y
+    sta (main__136),y
     // [242] main::$138 = duck#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z duck
     adc #1
-    sta.z __138
+    sta.z main__138
     lda.z duck+1
     adc #0
-    sta.z __138+1
+    sta.z main__138+1
     // [243] *((char *)main::$138) = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__138),y
+    sta (main__138),y
     // [244] main::$139 = main::$138 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __139
+    lda.z main__139
     clc
     adc #<c
-    sta.z __139
-    lda.z __139+1
+    sta.z main__139
+    lda.z main__139+1
     adc #>c
-    sta.z __139+1
+    sta.z main__139+1
     // [245] *((char *)main::$139) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
-    sta (__139),y
+    sta (main__139),y
     // [246] main::$141 = duck#1 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
     adc.z duck
-    sta.z __141
+    sta.z main__141
     tya
     adc.z duck+1
-    sta.z __141+1
+    sta.z main__141+1
     // [247] *((char *)main::$141) = 2 -- _deref_pbuz1=vbuc1 
     lda #2
-    sta (__141),y
+    sta (main__141),y
     // [248] main::$142 = main::$141 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __142
+    lda.z main__142
     clc
     adc #<c
-    sta.z __142
-    lda.z __142+1
+    sta.z main__142
+    lda.z main__142+1
     adc #>c
-    sta.z __142+1
+    sta.z main__142+1
     // [249] *((char *)main::$142) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
-    sta (__142),y
+    sta (main__142),y
     // [250] main::$144 = duck#1 + $17 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$17
     clc
     adc.z duck
-    sta.z __144
+    sta.z main__144
     tya
     adc.z duck+1
-    sta.z __144+1
+    sta.z main__144+1
     // [251] *((char *)main::$144) = 3 -- _deref_pbuz1=vbuc1 
     lda #3
-    sta (__144),y
+    sta (main__144),y
     // [252] main::$145 = main::$144 + c -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __145
+    lda.z main__145
     clc
     adc #<c
-    sta.z __145
-    lda.z __145+1
+    sta.z main__145
+    lda.z main__145+1
     adc #>c
-    sta.z __145+1
+    sta.z main__145+1
     // [253] *((char *)main::$145) = 7 -- _deref_pbuz1=vbuc1 
     lda #7
-    sta (__145),y
+    sta (main__145),y
     // wait(5)
     // [254] call wait
     // [381] phi from main::@89 to wait [phi:main::@89->wait]
@@ -15398,7 +12792,7 @@ main: {
     // [256] if(*((char *)main::$110)==brick) goto main::@36 -- _deref_pbuz1_eq_vbuc1_then_la1 
     lda #brick
     ldy #0
-    cmp (__110),y
+    cmp (main__110),y
     bne !__b36+
     jmp __b36
   !__b36:
@@ -15434,48 +12828,48 @@ main: {
     lda.z peephole
     clc
     adc #<c
-    sta.z __119
+    sta.z main__119
     lda.z peephole+1
     adc #>c
-    sta.z __119+1
+    sta.z main__119+1
     // [260] *((char *)main::$119) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     tay
-    sta (__119),y
+    sta (main__119),y
     // [261] main::$120 = main::$119 + 1 -- vwuz1=vwuz2_plus_1 
     clc
-    lda.z __119
+    lda.z main__119
     adc #1
-    sta.z __120
-    lda.z __119+1
+    sta.z main__120
+    lda.z main__119+1
     adc #0
-    sta.z __120+1
+    sta.z main__120+1
     // [262] *((char *)main::$120) = 0 -- _deref_pbuz1=vbuc1 
     tya
-    sta (__120),y
+    sta (main__120),y
     // [263] main::$122 = main::$119 + $16 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$16
     clc
-    adc.z __119
-    sta.z __122
+    adc.z main__119
+    sta.z main__122
     tya
-    adc.z __119+1
-    sta.z __122+1
+    adc.z main__119+1
+    sta.z main__122+1
     // [264] *((char *)main::$122) = 0 -- _deref_pbuz1=vbuc1 
     tya
-    sta (__122),y
+    sta (main__122),y
     // [265] main::$124 = main::$119 + $17 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$17
     clc
-    adc.z __124
-    sta.z __124
+    adc.z main__124
+    sta.z main__124
     bcc !+
-    inc.z __124+1
+    inc.z main__124+1
   !:
     // [266] *((char *)main::$124) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     tay
-    sta (__124),y
+    sta (main__124),y
     // [267] y#141 = y#13 -- vwuz1=vwuz2 
     lda.z y
     sta.z y_1
@@ -15519,13 +12913,13 @@ main: {
     lda #$30
     clc
     adc.z tu
-    sta.z __57
+    sta.z main__57
     lda #0
     adc.z tu+1
-    sta.z __57+1
+    sta.z main__57+1
     // chrout(48+tu)
     // [273] chrout::petscii = main::$57 -- vbuz1=vwuz2 
-    lda.z __57
+    lda.z main__57
     sta.z chrout.petscii
     // [274] call chrout
     jsr chrout
@@ -15587,17 +12981,17 @@ main: {
     lda.z m
     clc
     adc.z z_1
-    sta.z __35
+    sta.z main__35
     lda #0
     adc.z z_1+1
-    sta.z __35+1
+    sta.z main__35+1
     // z=z+m+1
     // [286] z#9 = main::$35 + 1 -- vwuz1=vwuz2_plus_1 
     clc
-    lda.z __35
+    lda.z main__35
     adc #1
     sta.z z_1
-    lda.z __35+1
+    lda.z main__35+1
     adc #0
     sta.z z_1+1
     // while (z<506)
@@ -15685,15 +13079,15 @@ main: {
     lda.z m
     clc
     adc #<$1c00
-    sta.z __3
+    sta.z main__3
     lda #>$1c00
     adc #0
-    sta.z __3+1
+    sta.z main__3+1
     // [302] *((char *)main::$3) = duck_udg[m] -- _deref_pbuz1=pbuc1_derefidx_vbuz2 
     ldy.z m
     lda duck_udg,y
     ldy #0
-    sta (__3),y
+    sta (main__3),y
     // for (m=0; m<40; m++)
     // [303] m = ++ m -- vbuz1=_inc_vbuz1 
     inc.z m
@@ -15703,13 +13097,13 @@ main: {
 // Set the cursor to the specified position
 // void gotoxy(char x, __zp($4c) char y)
 gotoxy: {
-    .label __5 = $48
-    .label __6 = $2c
-    .label __7 = $2c
+    .label gotoxy__5 = $48
+    .label gotoxy__6 = $2c
+    .label gotoxy__7 = $2c
     .label line_offset = $2c
     .label y = $4c
-    .label __8 = $46
-    .label __9 = $2c
+    .label gotoxy__8 = $46
+    .label gotoxy__9 = $2c
     // if(y>CONIO_HEIGHT)
     // [305] if(gotoxy::y#4<$19+1) goto gotoxy::@3 -- vbuz1_lt_vbuc1_then_la1 
     lda.z y
@@ -15737,26 +13131,26 @@ gotoxy: {
     // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     // [310] gotoxy::$7 = (unsigned int)gotoxy::y#5 -- vwuz1=_word_vbuz2 
     lda.z y
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
+    sta.z gotoxy__7+1
     // [311] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __7
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     // [312] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     // [313] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
     asl.z line_offset
     rol.z line_offset+1
@@ -15769,30 +13163,30 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // conio_line_text = CONIO_SCREEN_TEXT + line_offset
     // [315] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
     // [316] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // conio_line_color = CONIO_SCREEN_COLORS + line_offset
     // [317] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     // gotoxy::@return
     // }
@@ -15815,8 +13209,8 @@ chrout: {
   // clear_screen
 // void clear_screen(__zp(8) char n, char m)
 clear_screen: {
-    .label __4 = $23
-    .label __5 = 9
+    .label clear_screen__4 = $23
+    .label clear_screen__5 = 9
     .label n = 8
     // [322] phi from clear_screen to clear_screen::@1 [phi:clear_screen->clear_screen::@1]
     // [322] phi z#2 = 0 [phi:clear_screen->clear_screen::@1#0] -- vwuz1=vbuc1 
@@ -15863,25 +13257,25 @@ clear_screen: {
     lda.z z
     clc
     adc #<$1e00
-    sta.z __5
+    sta.z clear_screen__5
     lda.z z+1
     adc #>$1e00
-    sta.z __5+1
+    sta.z clear_screen__5+1
     // [330] clear_screen::$4 = clear_screen::$5 + c -- vwuz1=vwuz2_plus_vwuc1 
-    lda.z __5
+    lda.z clear_screen__5
     clc
     adc #<c
-    sta.z __4
-    lda.z __5+1
+    sta.z clear_screen__4
+    lda.z clear_screen__5+1
     adc #>c
-    sta.z __4+1
+    sta.z clear_screen__4+1
     // [331] *((char *)clear_screen::$4) = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     tay
-    sta (__4),y
+    sta (clear_screen__4),y
     // [332] *((char *)clear_screen::$5) = clear_screen::n#5 -- _deref_pbuz1=vbuz2 
     lda.z n
-    sta (__5),y
+    sta (clear_screen__5),y
     // for (z=0; z<506; ++z)
     // [333] z#1 = ++ z#2 -- vwuz1=_inc_vwuz1 
     inc.z z
@@ -15947,7 +13341,7 @@ cputs: {
 random: {
     .label k = 3
     .label n = 8
-    .label __3 = 2
+    .label random__3 = 2
     // random::@1
   __b1:
     // m=PEEK
@@ -15956,7 +13350,7 @@ random: {
     sta.z m
     // m>n
     // [347] random::$3 = m -- vbuz1=vbuz2 
-    sta.z __3
+    sta.z random__3
     // while (m<k || m>n)
     // [348] if(m<random::k#4) goto random::@1 -- vbuz1_lt_vbuz2_then_la1 
     lda.z m
@@ -15965,7 +13359,7 @@ random: {
     // random::@2
     // [349] if(random::$3>random::n#4) goto random::@1 -- vbuz1_gt_vbuz2_then_la1 
     lda.z n
-    cmp.z __3
+    cmp.z random__3
     bcc __b1
     // random::@return
     // }
@@ -16197,8 +13591,8 @@ wait: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void utoa(__zp(5) unsigned int value, __zp($d) char *buffer, char radix)
 utoa: {
-    .label __10 = $11
-    .label __11 = 2
+    .label utoa__10 = $11
+    .label utoa__11 = 2
     .label digit_value = 9
     .label buffer = $d
     .label digit = 3
@@ -16227,7 +13621,7 @@ utoa: {
     // *buffer++ = DIGITS[(char)value]
     // [393] utoa::$11 = (char)utoa::value#3 -- vbuz1=_byte_vwuz2 
     lda.z value
-    sta.z __11
+    sta.z utoa__11
     // [394] *utoa::buffer#10 = DIGITS[utoa::$11] -- _deref_pbuz1=pbuc1_derefidx_vbuz2 
     tay
     lda DIGITS,y
@@ -16254,7 +13648,7 @@ utoa: {
     // [398] utoa::$10 = utoa::digit#2 << 1 -- vbuz1=vbuz2_rol_1 
     lda.z digit
     asl
-    sta.z __10
+    sta.z utoa__10
     // [399] utoa::digit_value#0 = RADIX_DECIMAL_VALUES[utoa::$10] -- vwuz1=pwuc1_derefidx_vbuz2 
     tay
     lda RADIX_DECIMAL_VALUES,y
@@ -16320,8 +13714,8 @@ utoa: {
 }
   // read_chrono
 read_chrono: {
-    .label __0 = $23
-    .label __5 = 9
+    .label read_chrono__0 = $23
+    .label read_chrono__5 = 9
     // asm
     // asm { jsr$ffde stal stxm  }
     jsr $ffde
@@ -16330,9 +13724,9 @@ read_chrono: {
     // m*256
     // [412] read_chrono::$0 = m << 8 -- vwuz1=vbuz2_rol_8 
     txa
-    sta.z __0+1
+    sta.z read_chrono__0+1
     lda #0
-    sta.z __0
+    sta.z read_chrono__0
     // div16u8u((m*256)+l,60)
     // [413] div16u8u::dividend#0 = read_chrono::$0 + l -- vwuz1=vwuz1_plus_vbuz2 
     lda.z l
@@ -16371,12 +13765,12 @@ read_chrono: {
     sec
     lda #<$b9
     sbc.z div16u8u.return_1
-    sta.z __5
+    sta.z read_chrono__5
     lda #>$b9
     sbc.z div16u8u.return_1+1
-    sta.z __5+1
+    sta.z read_chrono__5+1
     // [420] *((char *) 7701) = read_chrono::$5 -- _deref_pbuc1=vwuz1 
-    lda.z __5
+    lda.z read_chrono__5
     sta $1e15
     // read_chrono::@return
   __breturn:
@@ -16589,7 +13983,7 @@ cputln: {
 // Implemented using simple binary division
 // __zp($10) char divr8u(__zp(3) char dividend, char divisor, __zp($f) char rem)
 divr8u: {
-    .label __1 = $11
+    .label divr8u__1 = $11
     .label rem = $f
     .label dividend = 3
     .label quotient = $10
@@ -16617,7 +14011,7 @@ divr8u: {
     // [459] divr8u::$1 = divr8u::dividend#3 & $80 -- vbuz1=vbuz2_band_vbuc1 
     lda #$80
     and.z dividend
-    sta.z __1
+    sta.z divr8u__1
     // if( (dividend & $80) != 0 )
     // [460] if(divr8u::$1==0) goto divr8u::@2 -- vbuz1_eq_0_then_la1 
     beq __b2
@@ -16903,3 +14297,75 @@ memset: {
   high_score: .text @"\n\nHi-Score: "
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:76 [ conio_c64_init::line#2 conio_c64_init::line#0 gotoxy::y#5 gotoxy::y#4 gotoxy::y#2 ]
+zp[2]:108 [ hiscore#110 hiscore#123 ]
+zp[1]:99 [ k#101 k#1 ]
+zp[1]:85 [ j#13 j#3 ]
+zp[1]:86 [ j#16 j#5 ]
+zp[2]:110 [ tu#13 tu#1 ]
+zp[2]:52 [ peephole#52 peephole#12 y#35 y#141 ]
+zp[1]:51 [ n#52 n#89 n#109 n#20 n#101 n#14 n#1 ]
+zp[2]:48 [ time#11 time#17 time#38 div16u8u::return#2 ]
+zp[2]:40 [ y#13 y#12 y#11 y#10 y#0 y#49 y#114 y#18 y#130 y#1 y#2 y#3 ]
+zp[2]:42 [ score#81 hiscore#19 hiscore#124 score#19 score#43 score#38 score#8 score#13 score#4 score#6 ]
+zp[1]:50 [ j#11 j#2 ]
+zp[2]:37 [ z#2 z#1 ]
+zp[1]:8 [ random::n#4 random::n#0 main::$26 main::$177 textcolor::color#7 clear_screen::n#5 ]
+zp[2]:20 [ z#53 z#48 z#100 z#102 z#128 z#28 z#9 z#25 z#23 z#4 ]
+zp[1]:15 [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 rem8u#48 rem8u#127 rem8u#25 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ]
+zp[1]:39 [ conio_cursor_x ]
+zp[1]:29 [ conio_cursor_y ]
+zp[2]:32 [ conio_line_text ]
+zp[2]:30 [ conio_line_color ]
+zp[1]:34 [ conio_textcolor ]
+zp[1]:107 [ l ]
+zp[1]:4 [ m ]
+zp[1]:24 [ chrout::petscii ]
+zp[2]:5 [ main::$29 utoa::value#3 utoa::value#7 utoa::value#10 utoa::value#2 utoa::value#1 utoa::value#0 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 cputs::s#10 cputs::s#11 cputs::s#0 ]
+zp[2]:22 [ duck#0 duck#1 ]
+zp[2]:13 [ main::$61 memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 utoa::buffer#10 utoa::buffer#15 utoa::buffer#4 utoa::buffer#3 utoa_append::buffer#0 ]
+zp[2]:11 [ main::$66 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
+zp[2]:25 [ main::$69 ]
+zp[2]:27 [ main::$72 ]
+zp[2]:105 [ main::$150 ]
+zp[2]:87 [ main::$151 main::$152 ]
+zp[2]:89 [ main::$153 main::$154 ]
+zp[2]:91 [ main::$155 main::$156 ]
+zp[1]:104 [ j#19 ]
+zp[1]:16 [ main::$78 memset::c#4 memset::c#1 divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 divr8u::return#2 divr8u::return#3 div16u8u::quotient_lo#0 utoa::started#2 utoa::started#4 ]
+zp[1]:7 [ main::$81 divr8u::i#2 divr8u::i#1 utoa_append::digit#2 utoa_append::digit#1 ]
+zp[1]:3 [ main::$84 divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 utoa::digit#2 utoa::digit#1 wait::n#6 random::k#4 random::k#0 ]
+zp[1]:54 [ main::$88 ]
+zp[1]:55 [ main::$92 ]
+zp[2]:46 [ main::$96 main::$180 main::$97 ]
+zp[2]:56 [ main::$179 ]
+zp[2]:93 [ main::$104 ]
+zp[2]:95 [ main::$107 ]
+zp[2]:97 [ main::$110 ]
+zp[2]:77 [ main::$125 ]
+zp[2]:58 [ main::$127 main::$128 ]
+zp[2]:60 [ main::$130 main::$131 ]
+zp[2]:62 [ main::$133 main::$134 ]
+zp[2]:79 [ main::$136 ]
+zp[2]:64 [ main::$138 main::$139 ]
+zp[2]:66 [ main::$141 main::$142 ]
+zp[2]:68 [ main::$144 main::$145 ]
+zp[2]:74 [ main::$119 main::$124 ]
+zp[2]:81 [ main::$120 ]
+zp[2]:83 [ main::$122 ]
+zp[2]:100 [ main::$57 ]
+zp[2]:102 [ main::$35 ]
+zp[2]:112 [ main::$3 ]
+zp[2]:44 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
+zp[2]:70 [ gotoxy::$8 ]
+zp[2]:72 [ gotoxy::$5 ]
+zp[2]:35 [ read_chrono::$0 div16u8u::dividend#0 clear_screen::$4 ]
+zp[1]:2 [ div16u8u::quotient_hi#0 utoa::$11 random::$3 cputs::c#1 cputc::c#0 ]
+zp[1]:17 [ divr8u::$1 utoa::$10 ]
+zp[2]:9 [ memcpy::src_end#0 read_chrono::$5 utoa::digit_value#0 utoa_append::sub#0 clear_screen::$5 ]
+zp[2]:18 [ memset::end#0 div16u8u::return#0 ]
+
+Maximum zeropage register consumed: 112 (0x70)

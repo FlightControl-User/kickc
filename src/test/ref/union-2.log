@@ -23,15 +23,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_JIG_DATA = 1
-__constant char OFFSET_STRUCT_JIG_TYPE = 0
-__constant char OFFSET_UNION_DATA_B = 0
-__constant char OFFSET_UNION_DATA_W = 0
-__constant char * const SCREEN = (char *)$400
-__constant char WORD = 1
-void __start()
-__loadstore struct Jig jig = {}
-void main()
 
 Adding number conversion cast (unumber) $1234 in *((unsigned int *)(union Data *)&jig+OFFSET_STRUCT_JIG_DATA+OFFSET_UNION_DATA_W) = $1234
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *((char *)&jig+OFFSET_STRUCT_JIG_TYPE)
@@ -85,8 +76,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore struct Jig jig = {}
-void main()
 
 Initial phi equivalence classes
 Added variable jig to live range equivalence class [ jig ]
@@ -164,15 +153,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_JIG_DATA = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_JIG = 3
-__constant char WORD = 1
-__loadstore struct Jig jig = {} // mem[3]
-void main()
 
-mem[3] [ jig ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 40
@@ -223,3 +206,8 @@ main: {
 .segment Data
   jig: .fill SIZEOF_STRUCT_JIG, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

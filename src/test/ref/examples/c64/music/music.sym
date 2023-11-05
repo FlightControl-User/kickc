@@ -1,10 +1,3 @@
-__constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
-    .fill music.size, music.getData(i)
- }}
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void main()
-__constant void (*musicInit)() = (void (*)())MUSIC
-__constant void (*musicPlay)() = (void (*)())MUSIC+3
 
+
+Maximum zeropage register consumed: 0 (0x0)

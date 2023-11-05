@@ -43,19 +43,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_$0_HEADER = 0
-__constant char *SCREEN = (char *)$400
-__constant unsigned int SIZEOF_STRUCT_$0 = $11a
-void __start()
-void main()
-unsigned int main::$0
-bool main::$1
-__loadstore struct $0 main::b
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-unsigned int main::i#3
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -115,13 +102,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::$2 // 11.0
-char *main::$3 // 22.0
-__loadstore struct $0 main::b
-unsigned int main::i
-unsigned int main::i#1 // 22.0
-unsigned int main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -177,8 +157,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label i = 2
-    .label __2 = 6
-    .label __3 = 4
+    .label main__2 = 6
+    .label main__3 = 4
     // [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) -- _deref_pssc1=_memset_vwuc2 
     lda #<b
     sta.z $fe
@@ -229,23 +209,23 @@ main: {
     lda.z i
     clc
     adc #<b
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     adc #>b
-    sta.z __2+1
+    sta.z main__2+1
     // [5] main::$3 = SCREEN + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __3
+    sta.z main__3
     lda.z i+1
     adc #>SCREEN
-    sta.z __3+1
+    sta.z main__3+1
     // [6] *main::$3 = *main::$2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     ldy #0
-    sta (__3),y
+    sta (main__3),y
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -273,21 +253,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-__constant unsigned int SIZEOF_STRUCT_$0 = $11a
-void main()
-char *main::$2 // zp[2]:6 11.0
-char *main::$3 // zp[2]:4 22.0
-__loadstore struct $0 main::b // mem[282]
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:2 22.0
-unsigned int main::i#2 // i zp[2]:2 11.0
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:6 [ main::$2 ]
-zp[2]:4 [ main::$3 ]
-mem[282] [ main::b ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 955
@@ -309,8 +277,8 @@ Score: 955
   // main
 main: {
     .label i = 2
-    .label __2 = 6
-    .label __3 = 4
+    .label main__2 = 6
+    .label main__3 = 4
     // bug b
     // [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) -- _deref_pssc1=_memset_vwuc2 
     lda #<b
@@ -360,22 +328,22 @@ main: {
     lda.z i
     clc
     adc #<b
-    sta.z __2
+    sta.z main__2
     lda.z i+1
     adc #>b
-    sta.z __2+1
+    sta.z main__2+1
     // [5] main::$3 = SCREEN + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<SCREEN
-    sta.z __3
+    sta.z main__3
     lda.z i+1
     adc #>SCREEN
-    sta.z __3+1
+    sta.z main__3+1
     // [6] *main::$3 = *main::$2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__2),y
-    sta (__3),y
+    lda (main__2),y
+    sta (main__3),y
     // for(unsigned int i=0;i<sizeof b;i++)
     // [7] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -390,3 +358,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::i#2 main::i#1 ]
+zp[2]:6 [ main::$2 ]
+zp[2]:4 [ main::$3 ]
+
+Maximum zeropage register consumed: 6 (0x6)

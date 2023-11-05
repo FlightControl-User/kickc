@@ -49,23 +49,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_POINTER = 2
-void __start()
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *)$d020
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *)$d021
-__constant void (*fns[2])() = { &fn1, &fn2 }
-void main()
-number main::$0
-number main::$2
-void (*main::f)()
-void (*main::f#0)()
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#1 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#1 & (unumber)1
@@ -145,16 +128,6 @@ fn1::@return: scope:[fn1]  from fn1
 
 
 VARIABLE REGISTER WEIGHTS
-void fn1()
-void fn2()
-void main()
-char main::$0 // 22.0
-char main::$2 // 22.0
-void (*main::f)()
-void (*main::f#0)() // 110.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -294,25 +267,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *) 53280
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *) 53281
-__constant void (*fns[2])() = { &fn1, &fn2 }
-void main()
-char main::$0 // reg byte a 22.0
-char main::$2 // reg byte a 22.0
-void (*main::f)()
-void (*main::f#0)() // f zp[2]:2 110.0
-char main::i
-char main::i#1 // i zp[1]:4 16.5
-char main::i#2 // i zp[1]:4 22.0
 
-zp[1]:4 [ main::i#2 main::i#1 ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$2 ]
-zp[2]:2 [ main::f#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 504
@@ -394,3 +351,10 @@ fn1: {
   // declare fns as array 2 of pointer to function (void) returning void
   fns: .word fn1, fn2
 
+
+ZERO PAGE TABLE
+
+zp[1]:4 [ main::i#2 main::i#1 ]
+zp[2]:2 [ main::f#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)

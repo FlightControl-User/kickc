@@ -22,10 +22,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char *main::c = (char *)&main::t
-__loadstore volatile unsigned long main::t
 
 Adding number conversion cast (unumber) 0 in *((char *)$400) = main::c[0]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -59,8 +55,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore volatile unsigned long main::t // 20.0
 
 Initial phi equivalence classes
 Added variable main::t to live range equivalence class [ main::t ]
@@ -127,12 +121,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char *main::c = (char *)&main::t
-__loadstore volatile unsigned long main::t // zp[4]:2 20.0
 
-zp[4]:2 [ main::t ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 31
@@ -175,3 +166,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[4]:2 [ main::t ]
+
+Maximum zeropage register consumed: 2 (0x2)

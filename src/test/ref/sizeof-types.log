@@ -64,44 +64,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_BOOL = 1
-__constant char SIZEOF_CHAR = 1
-__constant char SIZEOF_INT = 2
-__constant char SIZEOF_LONG = 4
-__constant char SIZEOF_POINTER = 2
-__constant char SIZEOF_SIGNED_CHAR = 1
-__constant char SIZEOF_UNSIGNED_INT = 2
-__constant char SIZEOF_UNSIGNED_LONG = 4
-__constant char SIZEOF_VOID = 0
-void __start()
-void main()
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#10
-char main::idx#11
-char main::idx#12
-char main::idx#13
-char main::idx#14
-char main::idx#15
-char main::idx#16
-char main::idx#17
-char main::idx#18
-char main::idx#19
-char main::idx#2
-char main::idx#20
-char main::idx#21
-char main::idx#22
-char main::idx#23
-char main::idx#24
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-char main::idx#9
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -359,8 +321,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -497,19 +457,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_BOOL = 1
-__constant char SIZEOF_CHAR = 1
-__constant char SIZEOF_INT = 2
-__constant char SIZEOF_LONG = 4
-__constant char SIZEOF_POINTER = 2
-__constant char SIZEOF_SIGNED_CHAR = 1
-__constant char SIZEOF_UNSIGNED_INT = 2
-__constant char SIZEOF_UNSIGNED_LONG = 4
-void main()
-char main::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 120
@@ -622,3 +572,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

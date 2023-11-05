@@ -57,35 +57,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct deviceslot $0 = { hostSlot: 'A', mode: 'R', file: "f1" }
-__constant struct deviceslot $1 = { hostSlot: 'B', mode: 'W', file: "f2" }
-__constant char OFFSET_STRUCT_DEVICESLOTSA_SLOT = 0
-__constant char OFFSET_STRUCT_DEVICESLOT_MODE = 1
-__constant char * const OUT = (char *)$8000
-__constant unsigned int SIZEOF_STRUCT_DEVICESLOT = $102
-__constant unsigned int SIZEOF_STRUCT_DEVICESLOTSA = $204
-void __start()
-void main()
-char *main::$0
-bool main::$1
-struct deviceslot *main::$10
-number main::$2
-number main::$3
-unsigned int main::$4
-struct deviceslot *main::$5
-struct deviceslot *main::$6
-struct deviceslot *main::$7
-struct deviceslot *main::$8
-struct deviceslot *main::$9
-__loadstore struct deviceslot main::ds
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-__loadstore struct deviceslot main::s1
-__loadstore struct deviceslot main::s2
-__constant struct deviceslotsA *main::slotsA = &main::ssA
-__loadstore volatile struct deviceslotsA main::ssA
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_STRUCT_DEVICESLOT
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)0 * SIZEOF_STRUCT_DEVICESLOT
@@ -208,19 +179,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::$0 // 22.0
-struct deviceslot *main::$13 // 11.0
-unsigned int main::$14 // 22.0
-unsigned int main::$15 // 22.0
-unsigned int main::$4 // 22.0
-__loadstore struct deviceslot main::ds
-unsigned int main::i
-unsigned int main::i#1 // 16.5
-unsigned int main::i#2 // 6.875
-__loadstore struct deviceslot main::s1
-__loadstore struct deviceslot main::s2
-__loadstore volatile struct deviceslotsA main::ssA
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -318,12 +276,12 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label slotsA = ssA
-    .label __0 = 6
-    .label __4 = 2
+    .label main__0 = 6
+    .label main__4 = 2
     .label i = 4
-    .label __13 = 2
-    .label __14 = 2
-    .label __15 = 2
+    .label main__13 = 2
+    .label main__14 = 2
+    .label main__15 = 2
     // [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssc2_memcpy_vwuc3 
     lda #<@__0
     sta.z $fc
@@ -463,33 +421,33 @@ main: {
     lsr
     lda.z i
     ror
-    sta.z __14+1
+    sta.z main__14+1
     lda #0
     ror
-    sta.z __14
+    sta.z main__14
     // [7] main::$15 = main::$14 + main::i#2 -- vwuz1=vwuz1_plus_vwuz2 
     clc
-    lda.z __15
+    lda.z main__15
     adc.z i
-    sta.z __15
-    lda.z __15+1
+    sta.z main__15
+    lda.z main__15+1
     adc.z i+1
-    sta.z __15+1
+    sta.z main__15+1
     // [8] main::$4 = main::$15 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __4
-    rol.z __4+1
+    asl.z main__4
+    rol.z main__4+1
     // [9] main::$13 = (struct deviceslot *)main::slotsA + main::$4 -- pssz1=pssc1_plus_vwuz1 
-    lda.z __13
+    lda.z main__13
     clc
     adc #<slotsA
-    sta.z __13
-    lda.z __13+1
+    sta.z main__13
+    lda.z main__13+1
     adc #>slotsA
-    sta.z __13+1
+    sta.z main__13+1
     // [10] *(&main::ds) = memcpy(*main::$13, struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssz1_memcpy_vwuc2 
-    lda.z __13
+    lda.z main__13
     sta.z $fc
-    lda.z __13+1
+    lda.z main__13+1
     sta.z $fd
     lda #<ds
     sta.z $fe
@@ -515,14 +473,14 @@ main: {
     lda.z i
     clc
     adc #<OUT
-    sta.z __0
+    sta.z main__0
     lda.z i+1
     adc #>OUT
-    sta.z __0+1
+    sta.z main__0+1
     // [12] *main::$0 = *((char *)&main::ds+OFFSET_STRUCT_DEVICESLOT_MODE) -- _deref_pbuz1=_deref_pbuc1 
     lda ds+OFFSET_STRUCT_DEVICESLOT_MODE
     ldy #0
-    sta (__0),y
+    sta (main__0),y
     // [13] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -572,35 +530,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant struct deviceslot $0 = { hostSlot: 'A', mode: 'R', file: "f1" }
-__constant struct deviceslot $1 = { hostSlot: 'B', mode: 'W', file: "f2" }
-__constant char OFFSET_STRUCT_DEVICESLOT_MODE = 1
-__constant char * const OUT = (char *) 32768
-__constant unsigned int SIZEOF_STRUCT_DEVICESLOT = $102
-__constant unsigned int SIZEOF_STRUCT_DEVICESLOTSA = $204
-void main()
-char *main::$0 // zp[2]:6 22.0
-struct deviceslot *main::$13 // zp[2]:2 11.0
-unsigned int main::$14 // zp[2]:2 22.0
-unsigned int main::$15 // zp[2]:2 22.0
-unsigned int main::$4 // zp[2]:2 22.0
-__loadstore struct deviceslot main::ds // mem[258]
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:4 16.5
-unsigned int main::i#2 // i zp[2]:4 6.875
-__loadstore struct deviceslot main::s1 // mem[258]
-__loadstore struct deviceslot main::s2 // mem[258]
-__constant struct deviceslotsA *main::slotsA = &main::ssA
-__loadstore volatile struct deviceslotsA main::ssA // mem[516]
 
-zp[2]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::$14 main::$15 main::$4 main::$13 ]
-zp[2]:6 [ main::$0 ]
-mem[258] [ main::s1 ]
-mem[258] [ main::s2 ]
-mem[516] [ main::ssA ]
-mem[258] [ main::ds ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2267
@@ -626,12 +558,12 @@ Score: 2267
   // main
 main: {
     .label slotsA = ssA
-    .label __0 = 6
-    .label __4 = 2
+    .label main__0 = 6
+    .label main__4 = 2
     .label i = 4
-    .label __13 = 2
-    .label __14 = 2
-    .label __15 = 2
+    .label main__13 = 2
+    .label main__14 = 2
+    .label main__15 = 2
     // deviceslot_t s1 = {'A', 'R', "f1"}
     // [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssc2_memcpy_vwuc3 
     lda #<@__0
@@ -772,33 +704,33 @@ main: {
     lsr
     lda.z i
     ror
-    sta.z __14+1
+    sta.z main__14+1
     lda #0
     ror
-    sta.z __14
+    sta.z main__14
     // [7] main::$15 = main::$14 + main::i#2 -- vwuz1=vwuz1_plus_vwuz2 
     clc
-    lda.z __15
+    lda.z main__15
     adc.z i
-    sta.z __15
-    lda.z __15+1
+    sta.z main__15
+    lda.z main__15+1
     adc.z i+1
-    sta.z __15+1
+    sta.z main__15+1
     // [8] main::$4 = main::$15 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __4
-    rol.z __4+1
+    asl.z main__4
+    rol.z main__4+1
     // [9] main::$13 = (struct deviceslot *)main::slotsA + main::$4 -- pssz1=pssc1_plus_vwuz1 
-    lda.z __13
+    lda.z main__13
     clc
     adc #<slotsA
-    sta.z __13
-    lda.z __13+1
+    sta.z main__13
+    lda.z main__13+1
     adc #>slotsA
-    sta.z __13+1
+    sta.z main__13+1
     // [10] *(&main::ds) = memcpy(*main::$13, struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssz1_memcpy_vwuc2 
-    lda.z __13
+    lda.z main__13
     sta.z $fc
-    lda.z __13+1
+    lda.z main__13+1
     sta.z $fd
     lda #<ds
     sta.z $fe
@@ -825,15 +757,15 @@ main: {
     lda.z i
     clc
     adc #<OUT
-    sta.z __0
+    sta.z main__0
     lda.z i+1
     adc #>OUT
-    sta.z __0+1
+    sta.z main__0+1
     // *(OUT + i) = ds.mode
     // [12] *main::$0 = *((char *)&main::ds+OFFSET_STRUCT_DEVICESLOT_MODE) -- _deref_pbuz1=_deref_pbuc1 
     lda ds+OFFSET_STRUCT_DEVICESLOT_MODE
     ldy #0
-    sta (__0),y
+    sta (main__0),y
     // for(unsigned int i: 0..1)
     // [13] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -866,3 +798,11 @@ main: {
   .byte 0
   .fill $fd, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::i#2 main::i#1 ]
+zp[2]:2 [ main::$14 main::$15 main::$4 main::$13 ]
+zp[2]:6 [ main::$0 ]
+
+Maximum zeropage register consumed: 6 (0x6)

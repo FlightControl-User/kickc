@@ -1,4 +1,3 @@
-__constant char OFFSET_STRUCT___DCB_DUNIT = 1
-__constant unsigned int OFFSET_STRUCT___OS_DCB = $100
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

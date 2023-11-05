@@ -89,8 +89,8 @@ main: {
     rts
   __b2:
     // struct Point p = get(i)
-    lda.z i
     pha
+    lda.z i
     pha
     jsr get
     pla

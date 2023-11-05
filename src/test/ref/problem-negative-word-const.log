@@ -46,25 +46,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-number main::$0
-bool main::$1
-bool main::$2
-char main::$3
-bool main::$4
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-unsigned int main::w
-unsigned int main::w#0
-unsigned int main::w#1
-unsigned int main::w#2
-__constant unsigned int *screen = (char *)$400
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#2 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#2 & (unumber)1
@@ -163,15 +144,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 22.0
-char main::$3 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 5.5
-unsigned int main::w
-unsigned int main::w#0 // 5.5
-unsigned int main::w#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -315,22 +287,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$0 // reg byte a 22.0
-char main::$3 // reg byte a 22.0
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 5.5
-unsigned int main::w
-unsigned int main::w#0 // w zp[2]:2 5.5
-unsigned int main::w#2 // w zp[2]:2 11.0
-__constant unsigned int *screen = (char *) 1024
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::w#2 main::w#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 576
@@ -407,3 +366,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::w#2 main::w#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

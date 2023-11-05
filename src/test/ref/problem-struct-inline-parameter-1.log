@@ -61,38 +61,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-void print(char c , char fmt_prefix , char fmt_postfix)
-char print::c
-char print::c#0
-char print::c#1
-struct format print::fmt
-char print::fmt_postfix
-char print::fmt_postfix#0
-char print::fmt_postfix#1
-char print::fmt_prefix
-char print::fmt_prefix#0
-char print::fmt_prefix#1
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -181,13 +149,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-void main()
-void print(char c , char fmt_prefix , char fmt_postfix)
-char print::c
-struct format print::fmt
-char print::fmt_postfix
-char print::fmt_prefix
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -264,19 +225,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char idx
-void main()
-void print(char c , char fmt_prefix , char fmt_postfix)
-char print::c
-__constant char print::c#0 = 'c' // c
-struct format print::fmt
-char print::fmt_postfix
-__constant char print::fmt_postfix#0 = '-' // fmt_postfix
-char print::fmt_prefix
-__constant char print::fmt_prefix#0 = '-' // fmt_prefix
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 36
@@ -330,3 +281,8 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

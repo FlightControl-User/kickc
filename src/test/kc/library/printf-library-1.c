@@ -3,47 +3,29 @@
 
 // Instead of using conio.c and conio.h, this code imports a
 // conio (.asm) library, already pre-compiled.
-// The functions to be declared external by the compiler
-// are defined using the #pragma import directive.
+// The functions, defined using the #pragma directive,
+// are declared as external __stackcall by the compiler.
+// So any function in your code using the conio functions will follow
+// stack calling convention.
+// In the ideal world, these functions should not be provided but
+// linked by a "linker".
 
-#pragma import("conio", clrscr, gotoxy, wherex, wherey)
-#pragma import("conio", screensize, screensizex, screensizey)
-#pragma import("conio", cputc, cputln, cputcxy, cputs, cputsxy)
-#pragma import("conio", textcolor, bgcolor, bordercolor, kbhit)
-#pragma import("conio", cursor, scroll)
-#pragma import("conio", screenlayer0, screenlayer1)
-#pragma import("conio", cpeekc, cpeekcxy)
+
+#pragma asm_import("lib/conio", clrscr, gotoxy, wherex, wherey)
+#pragma asm_import("lib/conio", screensize, screensizex, screensizey)
+#pragma asm_import("lib/conio", cputc, cputln, cputcxy, cputs, cputsxy)
+#pragma asm_import("lib/conio", textcolor, bgcolor, bordercolor, kbhit)
+#pragma asm_import("lib/conio", cursor, scroll)
+#pragma asm_import("lib/conio", screenlayer0, screenlayer1)
+#pragma asm_import("lib/conio", cpeekc, cpeekcxy)
 
 
 
 // Linkage
 #pragma link("printf-library.ld")
 
-#define __conio_lib__
-
-extern __stackcall __library(conio) void clrscr(void);
-extern __stackcall __library(conio) void gotoxy(unsigned char x, unsigned char y);
-extern __stackcall __library(conio) unsigned char wherex(void);
-extern __stackcall __library(conio) unsigned char wherey(void);
-extern __stackcall __library(conio) void screensize(unsigned char* x, unsigned char* y);
-extern __stackcall __library(conio) char screensizex();
-extern __stackcall __library(conio) char screensizey();
-extern __stackcall __library(conio) void cputc(char c);
-extern __stackcall __library(conio) void cputln();
-extern __stackcall __library(conio) void cputcxy(unsigned char x, unsigned char y, char c);
-extern __stackcall __library(conio) void cputs(const char* s);
-extern __stackcall __library(conio) void cputsxy(unsigned char x, unsigned char y, const char* s);
-extern __stackcall __library(conio) unsigned char textcolor(unsigned char color);
-extern __stackcall __library(conio) unsigned char bgcolor(unsigned char color);
-extern __stackcall __library(conio) unsigned char bordercolor(unsigned char color);
-extern __stackcall __library(conio) unsigned char kbhit (void);
-extern __stackcall __library(conio) unsigned char cursor(unsigned char onoff);
-extern __stackcall __library(conio) unsigned char scroll(unsigned char onoff);
-extern __stackcall __library(conio) void screenlayer0();
-extern __stackcall __library(conio) void screenlayer1();
-extern __stackcall __library(conio) unsigned char cpeekc();
-extern __stackcall __library(conio) unsigned char cpeekcxy(unsigned char x, unsigned char y);
-
+#include <conio.h>
+#include <cx16-conio.h>
 #include <printf.h>
 
 void main() {
@@ -76,10 +58,3 @@ void main() {
     printf("An unsigned long: %lu\n", ul);
     
 }
-
-#ifndef __INTELLISENSE__
-__export char CONIO[] = kickasm(resource "./lib/conio.asm") {{
-    #define __conio__
-    #import "conio.asm"
-}};
-#endif

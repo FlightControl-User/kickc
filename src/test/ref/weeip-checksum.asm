@@ -67,10 +67,10 @@ main: {
  */
 // void add_checksum(__zp(6) unsigned int v)
 add_checksum: {
-    .label __3 = 2
-    .label __6 = 4
-    .label __14 = 2
-    .label __15 = 4
+    .label add_checksum__3 = 2
+    .label add_checksum__6 = 4
+    .label add_checksum__14 = 2
+    .label add_checksum__15 = 4
     .label v = 6
     // _a = chks.b[0]
     /*
@@ -80,9 +80,9 @@ add_checksum: {
     // HIGH
     ldx.z v+1
     // (uint16_t)_a + HIGH
-    sta.z __14
+    sta.z add_checksum__14
     lda #0
-    sta.z __14+1
+    sta.z add_checksum__14+1
     // _b16 = (uint16_t)_a + HIGH
     txa
     clc
@@ -94,10 +94,10 @@ add_checksum: {
     // _b = LOW
     ldx.z _b16
     // HIGH
-    lda.z __3+1
-    sta.z __3
+    lda.z add_checksum__3+1
+    sta.z add_checksum__3
     lda #0
-    sta.z __3+1
+    sta.z add_checksum__3+1
     // _c = HIGH
     tay
     // chks.b[0] = _b
@@ -110,15 +110,15 @@ add_checksum: {
     // LOW
     ldx.z v
     // (uint16_t)_a + (LOW(v))
-    sta.z __15
+    sta.z add_checksum__15
     tya
-    sta.z __15+1
+    sta.z add_checksum__15+1
     txa
     clc
-    adc.z __6
-    sta.z __6
+    adc.z add_checksum__6
+    sta.z add_checksum__6
     bcc !+
-    inc.z __6+1
+    inc.z add_checksum__6+1
   !:
     // _b16 = (uint16_t)_a + (LOW(v)) + _c
     tya
@@ -148,7 +148,4 @@ add_checksum: {
     rts
 }
 .segment Data
-  /**
- * Last checksum computation result.
- */
   chks: .fill SIZEOF_UNION___0, 0

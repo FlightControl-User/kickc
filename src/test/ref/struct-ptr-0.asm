@@ -11,13 +11,13 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     ldx #0
   __b1:
     // points[i].x = i
     txa
     asl
-    sta.z __4
+    sta.z main__4
     tay
     txa
     sta points,y
@@ -27,7 +27,7 @@ main: {
     iny
     // points[i].y = i+1
     tya
-    ldy.z __4
+    ldy.z main__4
     sta points+OFFSET_STRUCT_POINT_Y,y
     // for( byte i: 0..4)
     inx

@@ -1,6 +1,3 @@
-void main()
-char *main::screen
-char *main::screen#1 // screen zp[2]:2 22.0
-char *main::screen#2 // screen zp[2]:2 14.666666666666666
 
-zp[2]:2 [ main::screen#2 main::screen#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

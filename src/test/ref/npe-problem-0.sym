@@ -1,5 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-__constant char bram[$64] = { fill( $64, 0) }
-char *bram_base
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

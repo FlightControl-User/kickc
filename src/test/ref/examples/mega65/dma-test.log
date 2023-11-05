@@ -73,37 +73,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const DEFAULT_SCREEN = (char *)$800
-__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
-__constant const char DMA_COMMAND_COPY = 0
-__loadstore volatile struct DMA_LIST_F018B DMA_SCREEN_UP = { command: DMA_COMMAND_COPY, count: (unsigned int)$18*$50, src: DEFAULT_SCREEN+$50, src_bank: 0, dest: DEFAULT_SCREEN, dest_bank: 0, sub_command: 0, modulo: 0 }
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRLSBTRIG = 0
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-void __start()
-void main()
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-char memoryRemap::$1
-char memoryRemap::$2
-number memoryRemap::$3
-number memoryRemap::$6
-char memoryRemap::$7
-number memoryRemap::$8
-__loadstore volatile char memoryRemap::aVal
-unsigned int memoryRemap::lowerPageOffset
-unsigned int memoryRemap::lowerPageOffset#0
-unsigned int memoryRemap::lowerPageOffset#1
-char memoryRemap::remapBlocks
-char memoryRemap::remapBlocks#0
-char memoryRemap::remapBlocks#1
-unsigned int memoryRemap::upperPageOffset
-unsigned int memoryRemap::upperPageOffset#0
-unsigned int memoryRemap::upperPageOffset#1
-__loadstore volatile char memoryRemap::xVal
-__loadstore volatile char memoryRemap::yVal
-__loadstore volatile char memoryRemap::zVal
 
 Adding number conversion cast (unumber) $50 in 
 Adding number conversion cast (unumber) 4 in memoryRemap::$1 = memoryRemap::remapBlocks#1 << 4
@@ -268,16 +237,6 @@ memoryRemap::@return: scope:[memoryRemap]  from memoryRemap
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore volatile struct DMA_LIST_F018B DMA_SCREEN_UP = { command: DMA_COMMAND_COPY, count: (unsigned int)$18*$50, src: DEFAULT_SCREEN+$50, src_bank: 0, dest: DEFAULT_SCREEN, dest_bank: 0, sub_command: 0, modulo: 0 }
-void main()
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-__loadstore volatile char memoryRemap::aVal // 2.75
-unsigned int memoryRemap::lowerPageOffset
-char memoryRemap::remapBlocks
-unsigned int memoryRemap::upperPageOffset
-__loadstore volatile char memoryRemap::xVal // 3.6666666666666665
-__loadstore volatile char memoryRemap::yVal // 5.5
-__loadstore volatile char memoryRemap::zVal // 11.0
 
 Initial phi equivalence classes
 Added variable memoryRemap::aVal to live range equivalence class [ memoryRemap::aVal ]
@@ -505,30 +464,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const DEFAULT_SCREEN = (char *) 2048
-__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
-__constant const char DMA_COMMAND_COPY = 0
-__loadstore volatile struct DMA_LIST_F018B DMA_SCREEN_UP = { command: DMA_COMMAND_COPY, count: (unsigned int)$18*$50, src: DEFAULT_SCREEN+$50, src_bank: 0, dest: DEFAULT_SCREEN, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-void main()
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-__loadstore volatile char memoryRemap::aVal // zp[1]:5 2.75
-unsigned int memoryRemap::lowerPageOffset
-char memoryRemap::remapBlocks
-unsigned int memoryRemap::upperPageOffset
-__loadstore volatile char memoryRemap::xVal // zp[1]:4 3.6666666666666665
-__loadstore volatile char memoryRemap::yVal // zp[1]:3 5.5
-__loadstore volatile char memoryRemap::zVal // zp[1]:2 11.0
 
-zp[1]:5 [ memoryRemap::aVal ]
-zp[1]:4 [ memoryRemap::xVal ]
-zp[1]:3 [ memoryRemap::yVal ]
-zp[1]:2 [ memoryRemap::zVal ]
-mem[12] [ DMA_SCREEN_UP ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 81
@@ -676,3 +614,12 @@ memoryRemap: {
   .byte 0, 0
   .word 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:5 [ memoryRemap::aVal ]
+zp[1]:4 [ memoryRemap::xVal ]
+zp[1]:3 [ memoryRemap::yVal ]
+zp[1]:2 [ memoryRemap::zVal ]
+
+Maximum zeropage register consumed: 5 (0x5)

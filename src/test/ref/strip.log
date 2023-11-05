@@ -110,64 +110,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char msg1[] = "hello world!"
-__constant char msg2[] = "goodbye blue sky!"
-void print(char *msg)
-bool print::$0
-char *print::msg
-char *print::msg#0
-char *print::msg#1
-char *print::msg#2
-char *print::msg#3
-char *print::msg#4
-char *screen
-char *screen#0
-char *screen#1
-char *screen#10
-char *screen#11
-char *screen#12
-char *screen#13
-char *screen#14
-char *screen#15
-char *screen#16
-char *screen#17
-char *screen#18
-char *screen#19
-char *screen#2
-char *screen#3
-char *screen#4
-char *screen#5
-char *screen#6
-char *screen#7
-char *screen#8
-char *screen#9
-void strip(char *p , char c)
-bool strip::$0
-bool strip::$1
-bool strip::$2
-char strip::c
-char strip::c#0
-char strip::c#1
-char strip::c#2
-char strip::c#3
-char strip::c#4
-char strip::c#5
-char *strip::dest
-char *strip::dest#0
-char *strip::dest#1
-char *strip::dest#2
-char *strip::dest#3
-char *strip::dest#4
-char *strip::p
-char *strip::p#0
-char *strip::p#1
-char *strip::p#2
-char *strip::p#3
-char *strip::p#4
-char *strip::p#5
-char *strip::p#6
 
 Adding number conversion cast (unumber) 0 in strip::$2 = *strip::p#5 != 0
 Adding number conversion cast (unumber) 0 in print::$0 = *print::msg#2 != 0
@@ -335,29 +277,6 @@ print::@return: scope:[print]  from print::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *msg)
-char *print::msg
-char *print::msg#2 // 151.5
-char *print::msg#3 // 104.66666666666666
-char *print::msg#4 // 11.0
-char *screen
-char *screen#11 // 157.0
-char *screen#12 // 25.5
-char *screen#17 // 13.0
-void strip(char *p , char c)
-char strip::c
-char strip::c#3 // 10.1
-char *strip::dest
-char *strip::dest#0 // 11.0
-char *strip::dest#1 // 202.0
-char *strip::dest#2 // 138.33333333333331
-char *strip::dest#4 // 75.75
-char *strip::p
-char *strip::p#2 // 101.0
-char *strip::p#4 // 85.99999999999999
-char *strip::p#7 // 22.0
-char *strip::p#8 // 202.0
 
 Initial phi equivalence classes
 [ strip::c#3 ]
@@ -665,38 +584,9 @@ Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char msg1[] = "hello world!"
-__constant char msg2[] = "goodbye blue sky!"
-void print(char *msg)
-char *print::msg
-char *print::msg#2 // msg zp[2]:2 151.5
-char *print::msg#3 // msg zp[2]:2 104.66666666666666
-char *print::msg#4 // msg zp[2]:2 11.0
-char *screen
-char *screen#11 // screen zp[2]:6 157.0
-char *screen#12 // screen zp[2]:6 25.5
-char *screen#17 // screen zp[2]:6 13.0
-void strip(char *p , char c)
-char strip::c
-char strip::c#3 // reg byte x 10.1
-char *strip::dest
-char *strip::dest#0 // dest zp[2]:4 11.0
-char *strip::dest#1 // dest zp[2]:4 202.0
-char *strip::dest#2 // dest zp[2]:4 138.33333333333331
-char *strip::dest#4 // dest zp[2]:4 75.75
-char *strip::p
-char *strip::p#2 // p zp[2]:8 101.0
-char *strip::p#4 // p_1 zp[2]:2 85.99999999999999
-char *strip::p#7 // p_1 zp[2]:2 22.0
-char *strip::p#8 // p_1 zp[2]:2 202.0
 
-reg byte x [ strip::c#3 ]
-zp[2]:4 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ]
-zp[2]:2 [ print::msg#3 print::msg#4 print::msg#2 strip::p#4 strip::p#7 strip::p#8 ]
-zp[2]:6 [ screen#11 screen#17 screen#12 ]
-zp[2]:8 [ strip::p#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1423
@@ -881,3 +771,12 @@ print: {
   msg2: .text "goodbye blue sky!"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ]
+zp[2]:2 [ print::msg#3 print::msg#4 print::msg#2 strip::p#4 strip::p#7 strip::p#8 ]
+zp[2]:6 [ screen#11 screen#17 screen#12 ]
+zp[2]:8 [ strip::p#2 ]
+
+Maximum zeropage register consumed: 8 (0x8)

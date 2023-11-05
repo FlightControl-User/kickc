@@ -60,37 +60,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant unsigned int * const SCREEN = (char *)$400
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-__constant char msg1[] = { 'a', 'b', 'c', 'd' }
-__constant char msg2[] = { '1', '2', '3', '4' }
-void print(char *m)
-char *print::$0
-char print::$1
-char *print::m
-char *print::m#0
-char *print::m#1
-char *print::m#2
-char screen_idx
-char screen_idx#0
-char screen_idx#1
-char screen_idx#10
-char screen_idx#11
-char screen_idx#12
-char screen_idx#13
-char screen_idx#14
-char screen_idx#15
-char screen_idx#16
-char screen_idx#2
-char screen_idx#3
-char screen_idx#4
-char screen_idx#5
-char screen_idx#6
-char screen_idx#7
-char screen_idx#8
-char screen_idx#9
 
 Adding number conversion cast (unumber) 2 in print::$0 = print::m#2 + 2
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -177,14 +146,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *m)
-char print::$1 // 22.0
-char *print::m
-char *print::m#2
-char screen_idx
-char screen_idx#11 // 8.0
-char screen_idx#12 // 3.25
 
 Initial phi equivalence classes
 [ print::m#2 ]
@@ -315,22 +276,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int * const SCREEN = (char *) 1024
-void main()
-__constant char msg1[] = { 'a', 'b', 'c', 'd' }
-__constant char msg2[] = { '1', '2', '3', '4' }
-void print(char *m)
-char print::$1 // reg byte a 22.0
-char *print::m
-char *print::m#2 // m zp[2]:3
-char screen_idx
-char screen_idx#11 // screen_idx zp[1]:2 8.0
-char screen_idx#12 // screen_idx zp[1]:2 3.25
 
-zp[2]:3 [ print::m#2 ]
-zp[1]:2 [ screen_idx#11 screen_idx#12 ]
-reg byte a [ print::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 86
@@ -410,3 +358,10 @@ print: {
   msg1: .byte 'a', 'b', 'c', 'd'
   msg2: .byte '1', '2', '3', '4'
 
+
+ZERO PAGE TABLE
+
+zp[2]:3 [ print::m#2 ]
+zp[1]:2 [ screen_idx#11 screen_idx#12 ]
+
+Maximum zeropage register consumed: 3 (0x3)

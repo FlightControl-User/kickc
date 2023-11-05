@@ -238,139 +238,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const COLS = (char *)$d800
-__constant const char GREEN = 5
-__constant const char RED = 2
-__constant char * const SCREEN = (char *)$400
-__constant char TYPEID_CHAR = 1
-__constant char TYPEID_INT = 4
-__constant char TYPEID_LONG = 6
-__constant char TYPEID_SIGNED_CHAR = 2
-__constant char TYPEID_UNSIGNED_INT = 3
-__constant char TYPEID_UNSIGNED_LONG = 5
-void __start()
-void assertType(char t1 , char t2)
-bool assertType::$0
-char assertType::t1
-char assertType::t1#0
-char assertType::t1#1
-char assertType::t1#10
-char assertType::t1#11
-char assertType::t1#12
-char assertType::t1#13
-char assertType::t1#14
-char assertType::t1#15
-char assertType::t1#16
-char assertType::t1#17
-char assertType::t1#18
-char assertType::t1#19
-char assertType::t1#2
-char assertType::t1#3
-char assertType::t1#4
-char assertType::t1#5
-char assertType::t1#6
-char assertType::t1#7
-char assertType::t1#8
-char assertType::t1#9
-char assertType::t2
-char assertType::t2#0
-char assertType::t2#1
-char assertType::t2#10
-char assertType::t2#11
-char assertType::t2#12
-char assertType::t2#13
-char assertType::t2#14
-char assertType::t2#15
-char assertType::t2#16
-char assertType::t2#2
-char assertType::t2#3
-char assertType::t2#4
-char assertType::t2#5
-char assertType::t2#6
-char assertType::t2#7
-char assertType::t2#8
-char assertType::t2#9
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#20
-char idx#21
-char idx#22
-char idx#23
-char idx#24
-char idx#25
-char idx#26
-char idx#27
-char idx#28
-char idx#29
-char idx#3
-char idx#30
-char idx#31
-char idx#32
-char idx#33
-char idx#34
-char idx#35
-char idx#36
-char idx#37
-char idx#38
-char idx#39
-char idx#4
-char idx#40
-char idx#41
-char idx#42
-char idx#43
-char idx#44
-char idx#45
-char idx#46
-char idx#47
-char idx#48
-char idx#49
-char idx#5
-char idx#50
-char idx#51
-char idx#52
-char idx#53
-char idx#54
-char idx#55
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-bool main::$1
-char *main::s
-char *main::s#0
-char *main::s#1
-char *main::s#2
-char *main::s#3
-void testSimpleTypes()
-char testSimpleTypes::$0
-char testSimpleTypes::$10
-char testSimpleTypes::$12
-char testSimpleTypes::$14
-char testSimpleTypes::$16
-char testSimpleTypes::$18
-char testSimpleTypes::$2
-char testSimpleTypes::$20
-char testSimpleTypes::$22
-char testSimpleTypes::$24
-char testSimpleTypes::$26
-char testSimpleTypes::$28
-char testSimpleTypes::$30
-char testSimpleTypes::$4
-char testSimpleTypes::$6
-char testSimpleTypes::$8
 
 Alias main::s#2 = main::s#3 
 Alias idx#50 = idx#55 idx#53 
@@ -723,19 +590,6 @@ assertType::@1: scope:[assertType]  from assertType
 
 
 VARIABLE REGISTER WEIGHTS
-void assertType(char t1 , char t2)
-char assertType::t1
-char assertType::t1#16 // 50.5
-char assertType::t2
-char assertType::t2#16 // 101.0
-char idx
-char idx#20 // 8.3125
-char idx#44 // 113.8
-void main()
-char *main::s
-char *main::s#1 // 22.0
-char *main::s#2 // 14.666666666666666
-void testSimpleTypes()
 
 Initial phi equivalence classes
 [ main::s#2 main::s#1 ]
@@ -1214,35 +1068,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const COLS = (char *)$d800
-__constant const char GREEN = 5
-__constant const char RED = 2
-__constant char * const SCREEN = (char *)$400
-__constant char TYPEID_CHAR = 1
-__constant char TYPEID_INT = 4
-__constant char TYPEID_LONG = 6
-__constant char TYPEID_SIGNED_CHAR = 2
-__constant char TYPEID_UNSIGNED_INT = 3
-__constant char TYPEID_UNSIGNED_LONG = 5
-void assertType(char t1 , char t2)
-char assertType::t1
-char assertType::t1#16 // reg byte x 50.5
-char assertType::t2
-char assertType::t2#16 // reg byte y 101.0
-char idx
-char idx#20 // idx zp[1]:2 8.3125
-char idx#44 // idx zp[1]:2 113.8
-void main()
-char *main::s
-char *main::s#1 // s zp[2]:3 22.0
-char *main::s#2 // s zp[2]:3 14.666666666666666
-void testSimpleTypes()
 
-zp[2]:3 [ main::s#2 main::s#1 ]
-reg byte x [ assertType::t1#16 ]
-reg byte y [ assertType::t2#16 ]
-zp[1]:2 [ idx#44 idx#20 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 765
@@ -1545,3 +1373,10 @@ assertType: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:3 [ main::s#2 main::s#1 ]
+zp[1]:2 [ idx#44 idx#20 ]
+
+Maximum zeropage register consumed: 3 (0x3)

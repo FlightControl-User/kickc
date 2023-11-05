@@ -1,4 +1,3 @@
-void main()
-__constant char main::ON = 1
-__constant char * const main::SCREEN = (char *) 1024
 
+
+Maximum zeropage register consumed: 0 (0x0)

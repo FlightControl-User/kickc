@@ -1,23 +1,3 @@
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant struct Point $1 = { x: 4, y: 5 }
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__loadstore struct Point main::point1 // zp[2]:2
-__loadstore struct Point main::point2 // zp[2]:4
-void print(char p_x , char p_y)
-struct Point print::p
-char print::p_x
-char print::p_x#0 // reg byte x 2.0
-char print::p_x#1 // reg byte x 2.0
-char print::p_x#2 // reg byte x 15.0
-char print::p_y
-char print::p_y#0 // reg byte a 4.0
-char print::p_y#1 // reg byte a 4.0
-char print::p_y#2 // reg byte a 7.5
 
-reg byte x [ print::p_x#2 print::p_x#0 print::p_x#1 ]
-reg byte a [ print::p_y#2 print::p_y#0 print::p_y#1 ]
-zp[2]:2 [ main::point1 ]
-zp[2]:4 [ main::point2 ]
+
+Maximum zeropage register consumed: 0 (0x0)

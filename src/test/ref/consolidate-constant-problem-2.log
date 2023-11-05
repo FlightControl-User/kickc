@@ -51,30 +51,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-number main::$1
-char *main::$2
-bool main::$4
-char main::COLS
-char main::COLS#0
-char main::COLS#1
-char main::COLS#2
-char main::COLS#3
-char main::COLS#4
-char main::COLS#5
-char main::COLS#6
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char *main::sc
-char *main::sc#0
-char *main::sc#1
-char *main::sc#2
 
 Adding number conversion cast (unumber) 2 in main::$0 = main::COLS#2 < 2
 Adding number conversion cast (unumber) 4 in main::$1 = main::COLS#3 * 4
@@ -161,17 +137,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 22.0
-char *main::$2 // 22.0
-char main::COLS
-char main::COLS#1 // 22.0
-char main::COLS#2 // 16.11111111111111
-char main::i
-char main::i#1 // 202.0
-char main::i#2 // 134.66666666666666
-char *main::sc
-char *main::sc#0 // 22.4
 
 Initial phi equivalence classes
 [ main::COLS#2 main::COLS#1 ]
@@ -233,7 +198,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __2 = 2
+    .label main__2 = 2
     .label sc = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -259,10 +224,10 @@ main: {
     // [5] main::$2 = SCREEN + main::$1 -- pbuz1=pbuc1_plus_vbuaa 
     clc
     adc #<SCREEN
-    sta.z __2
+    sta.z main__2
     lda #>SCREEN
     adc #0
-    sta.z __2+1
+    sta.z main__2+1
     // [6] main::sc#0 = main::$2 + 2 -- pbuz1=pbuz1_plus_vbuc1 
     lda #2
     clc
@@ -319,24 +284,9 @@ Removing instruction __b3_from___b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::$1 // reg byte a 22.0
-char *main::$2 // zp[2]:2 22.0
-char main::COLS
-char main::COLS#1 // reg byte x 22.0
-char main::COLS#2 // reg byte x 16.11111111111111
-char main::i
-char main::i#1 // reg byte y 202.0
-char main::i#2 // reg byte y 134.66666666666666
-char *main::sc
-char *main::sc#0 // sc zp[2]:2 22.4
 
-reg byte x [ main::COLS#2 main::COLS#1 ]
-reg byte y [ main::i#2 main::i#1 ]
-reg byte a [ main::$1 ]
-zp[2]:2 [ main::$2 main::sc#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2446
@@ -357,7 +307,7 @@ Score: 2446
 .segment Code
   // main
 main: {
-    .label __2 = 2
+    .label main__2 = 2
     .label sc = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::COLS#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -383,10 +333,10 @@ main: {
     // [5] main::$2 = SCREEN + main::$1 -- pbuz1=pbuc1_plus_vbuaa 
     clc
     adc #<SCREEN
-    sta.z __2
+    sta.z main__2
     lda #>SCREEN
     adc #0
-    sta.z __2+1
+    sta.z main__2+1
     // char* sc = SCREEN + COLS*4 + 2
     // [6] main::sc#0 = main::$2 + 2 -- pbuz1=pbuz1_plus_vbuc1 
     lda #2
@@ -427,3 +377,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::$2 main::sc#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

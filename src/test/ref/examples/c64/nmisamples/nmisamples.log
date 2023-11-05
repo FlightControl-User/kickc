@@ -72,29 +72,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
-__constant char * const CIA2_INTERRUPT = (char *)$dd0d
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant void (** const KERNEL_NMI)() = (void (**)())$318
-__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-__constant char OFFSET_STRUCT_MOS6526_CIA_TIMER_A = 4
-__constant char OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6581_SID_VOLUME_FILTER_MODE = $18
-__constant char SAMPLE[SAMPLE_SIZE] = kickasm {{ .import binary "moments_sample.bin"  }}
-__constant const unsigned int SAMPLE_SIZE = $6100
-__constant struct MOS6581_SID * const SID = (struct MOS6581_SID *)$d400
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void main()
-__interrupt(hardware_clobber) void nmi()
-number nmi::$1
-__interrupt(hardware_clobber) void nmi2()
-char nmi2::$1
-char nmi2::$2
-bool nmi2::$3
-bool nmi2::$4
-__loadstore char * volatile sample
 
 Adding number conversion cast (unumber) $88 in *((unsigned int *)CIA2+OFFSET_STRUCT_MOS6526_CIA_TIMER_A) = $88
 Adding number conversion cast (unumber) $81 in *((char *)CIA2+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = $81
@@ -212,14 +189,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-__interrupt(hardware_clobber) void nmi()
-char nmi::$1 // 4.0
-__interrupt(hardware_clobber) void nmi2()
-char nmi2::$1 // 4.0
-char nmi2::$2 // 4.0
-__loadstore char * volatile sample // 1.9999999999999996
 
 Initial phi equivalence classes
 Added variable sample to live range equivalence class [ sample ]
@@ -497,33 +466,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
-__constant char * const CIA2_INTERRUPT = (char *) 56589
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant void (** const KERNEL_NMI)() = (void (**)()) 792
-__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-__constant char OFFSET_STRUCT_MOS6526_CIA_TIMER_A = 4
-__constant char OFFSET_STRUCT_MOS6526_CIA_TIMER_A_CONTROL = $e
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6581_SID_VOLUME_FILTER_MODE = $18
-__constant char SAMPLE[SAMPLE_SIZE] = kickasm {{ .import binary "moments_sample.bin"  }}
-__constant const unsigned int SAMPLE_SIZE = $6100
-__constant struct MOS6581_SID * const SID = (struct MOS6581_SID *) 54272
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void __start()
-void main()
-__interrupt(hardware_clobber) void nmi()
-char nmi::$1 // reg byte a 4.0
-__interrupt(hardware_clobber) void nmi2()
-char nmi2::$1 // reg byte a 4.0
-char nmi2::$2 // reg byte a 4.0
-__loadstore char * volatile sample // zp[2]:2 1.9999999999999996
 
-zp[2]:2 [ sample ]
-reg byte a [ nmi2::$1 ]
-reg byte a [ nmi2::$2 ]
-reg byte a [ nmi::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 579
@@ -734,3 +679,9 @@ main: {
 SAMPLE:
 .import binary "moments_sample.bin" 
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ sample ]
+
+Maximum zeropage register consumed: 2 (0x2)

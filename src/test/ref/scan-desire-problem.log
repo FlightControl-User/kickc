@@ -273,186 +273,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant char * const BG_COLOR1 = (char *)$d022
-__constant char * const BG_COLOR2 = (char *)$d023
-__constant char * const BG_COLOR3 = (char *)$d024
-__constant const char BLACK = 0
-__constant const char BLUE = 6
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant char * const D018 = (char *)$d018
-__constant const char GREEN = 5
-__constant const char RED = 2
-__constant char * const SPRITES_COLOR = (char *)$d027
-__constant char * const SPRITES_ENABLE = (char *)$d015
-__constant char * const SPRITES_EXPAND_X = (char *)$d01d
-__constant char * const SPRITES_EXPAND_Y = (char *)$d017
-__constant char * const SPRITES_MC = (char *)$d01c
-__constant char * const SPRITES_XMSB = (char *)$d010
-__constant const char WHITE = 1
-__constant const char YELLOW = 7
-void __start()
-__constant char * const charset = (char *)$2000
-__constant char * const colors = (char *)$d800
-void draw_block(char tileno , char x , char y , char color)
-char draw_block::$0
-number draw_block::$10
-char draw_block::$2
-unsigned int draw_block::$4
-number draw_block::$5
-number draw_block::$6
-number draw_block::$7
-number draw_block::$8
-number draw_block::$9
-char draw_block::color
-char draw_block::color#0
-char draw_block::drawtile
-char draw_block::drawtile#0
-char draw_block::tileno
-char draw_block::tileno#0
-char draw_block::tileno#1
-char draw_block::tileno#2
-char draw_block::tileno#3
-char draw_block::x
-char draw_block::x#0
-char draw_block::x#1
-unsigned int draw_block::x1
-unsigned int draw_block::x1#0
-unsigned int draw_block::x1#1
-char draw_block::y
-char draw_block::y#0
-char draw_block::y#1
-char draw_block::y#2
-unsigned int draw_block::z
-unsigned int draw_block::z#0
-unsigned int draw_block::z#1
-void init()
-char init::$3
-number init::toD0181_$0
-number init::toD0181_$1
-char init::toD0181_$2
-char init::toD0181_$3
-number init::toD0181_$4
-number init::toD0181_$5
-number init::toD0181_$6
-unsigned int init::toD0181_$7
-char *init::toD0181_gfx
-char *init::toD0181_gfx#0
-char *init::toD0181_gfx#1
-char init::toD0181_return
-char init::toD0181_return#0
-char init::toD0181_return#1
-char init::toD0181_return#2
-char init::toD0181_return#3
-char *init::toD0181_screen
-char *init::toD0181_screen#0
-char *init::toD0181_screen#1
-void init_sprites()
-__constant char * const level_address = (char *)$3000
-void main()
-bool main::$1
-bool main::$2
-char main::tile
-char main::tile#0
-char main::x
-char main::x#0
-char main::x#1
-char main::x#2
-char main::x#3
-char main::x#4
-char main::x#5
-char main::x#6
-char main::x#7
-char main::y
-char main::y#0
-char main::y#1
-char main::y#2
-char main::y#3
-char main::y#4
-char main::z
-char main::z#0
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char memset::c#5
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-unsigned int memset::num#3
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::return#4
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void *memset::str#6
-unsigned int mul8u(char a , char b)
-bool mul8u::$0
-number mul8u::$1
-bool mul8u::$2
-bool mul8u::$3
-unsigned int mul8u::$4
-char mul8u::$5
-unsigned int mul8u::$6
-char mul8u::a
-char mul8u::a#0
-char mul8u::a#1
-char mul8u::a#2
-char mul8u::a#3
-char mul8u::a#4
-char mul8u::a#5
-char mul8u::a#6
-char mul8u::b
-char mul8u::b#0
-char mul8u::b#1
-unsigned int mul8u::mb
-unsigned int mul8u::mb#0
-unsigned int mul8u::mb#1
-unsigned int mul8u::mb#2
-unsigned int mul8u::mb#3
-unsigned int mul8u::mb#4
-unsigned int mul8u::mb#5
-unsigned int mul8u::res
-unsigned int mul8u::res#0
-unsigned int mul8u::res#1
-unsigned int mul8u::res#2
-unsigned int mul8u::res#3
-unsigned int mul8u::res#4
-unsigned int mul8u::res#5
-unsigned int mul8u::res#6
-unsigned int mul8u::return
-unsigned int mul8u::return#0
-unsigned int mul8u::return#1
-unsigned int mul8u::return#2
-unsigned int mul8u::return#3
-unsigned int mul8u::return#4
-__constant char * const screen = (char *)$400
-__constant char * const tileset = (char *)$2800
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) 0 in mul8u::$0 = mul8u::a#2 != 0
@@ -987,79 +807,6 @@ mul8u::@3: scope:[mul8u]  from mul8u::@2 mul8u::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void draw_block(char tileno , char x , char y , char color)
-unsigned int draw_block::$10 // 1001.0
-char *draw_block::$11 // 2002.0
-char *draw_block::$12 // 2002.0
-char *draw_block::$13 // 2002.0
-char *draw_block::$14 // 2002.0
-char *draw_block::$15 // 2002.0
-char *draw_block::$16 // 2002.0
-char *draw_block::$17 // 2002.0
-char *draw_block::$18 // 2002.0
-unsigned int draw_block::$6 // 1001.0
-unsigned int draw_block::$8 // 1001.0
-char draw_block::color
-char draw_block::drawtile
-char draw_block::drawtile#0 // 1001.0
-char draw_block::tileno
-char draw_block::tileno#0 // 367.33333333333337
-char draw_block::tileno#1 // 250.25
-char draw_block::x
-char draw_block::x#0 // 367.33333333333337
-unsigned int draw_block::x1
-unsigned int draw_block::x1#0 // 333.6666666666667
-char draw_block::y
-char draw_block::y#0 // 367.33333333333337
-char draw_block::y#1 // 2002.0
-unsigned int draw_block::z
-unsigned int draw_block::z#0 // 2002.0
-unsigned int draw_block::z#1 // 375.375
-void init()
-char *init::toD0181_gfx
-char init::toD0181_return
-char *init::toD0181_screen
-void init_sprites()
-void main()
-char main::tile
-char main::tile#0 // 202.0
-char main::x
-char main::x#1 // 22.0
-char main::x#2 // 21.363636363636363
-char main::y
-char main::y#1 // 202.0
-char main::y#2 // 63.125
-char main::z
-char main::z#0 // 202.0
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // 143.0
-char *memset::dst
-char *memset::dst#1 // 2002.0
-char *memset::dst#2 // 1368.3333333333335
-char *memset::dst#4 // 202.0
-char *memset::end
-char *memset::end#0 // 183.66666666666669
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3
-unsigned int mul8u(char a , char b)
-char mul8u::$1 // 2.0000002E7
-char mul8u::a
-char mul8u::a#0 // 1.0000001E7
-char mul8u::a#1 // 5501.0
-char mul8u::a#2 // 6668334.166666666
-char mul8u::b
-unsigned int mul8u::mb
-unsigned int mul8u::mb#1 // 2.0000002E7
-unsigned int mul8u::mb#2 // 4285714.714285715
-unsigned int mul8u::res
-unsigned int mul8u::res#1 // 2.0000002E7
-unsigned int mul8u::res#2 // 5000167.333333333
-unsigned int mul8u::res#6 // 1.0000001E7
-unsigned int mul8u::return
-unsigned int mul8u::return#2 // 2002.0
 
 Initial phi equivalence classes
 [ main::x#2 main::x#1 ]
@@ -1556,21 +1303,21 @@ init: {
   // draw_block
 // void draw_block(__register(Y) char tileno, __register(X) char x, __zp($14) char y, char color)
 draw_block: {
-    .label __6 = 8
-    .label __8 = $a
-    .label __10 = 6
+    .label draw_block__6 = 8
+    .label draw_block__8 = $a
+    .label draw_block__10 = 6
     .label y = $14
     .label x1 = 6
     .label z = 2
     .label z_1 = 6
-    .label __11 = 4
-    .label __12 = $c
-    .label __13 = $e
-    .label __14 = 8
-    .label __15 = $10
-    .label __16 = $a
-    .label __17 = $12
-    .label __18 = 6
+    .label draw_block__11 = 4
+    .label draw_block__12 = $c
+    .label draw_block__13 = $e
+    .label draw_block__14 = 8
+    .label draw_block__15 = $10
+    .label draw_block__16 = $a
+    .label draw_block__17 = $12
+    .label draw_block__18 = 6
     // [30] draw_block::tileno#1 = draw_block::tileno#0 << 2 -- vbuyy=vbuyy_rol_2 
     tya
     asl
@@ -1611,122 +1358,122 @@ draw_block: {
     lda.z z_1
     clc
     adc #<screen
-    sta.z __11
+    sta.z draw_block__11
     lda.z z_1+1
     adc #>screen
-    sta.z __11+1
+    sta.z draw_block__11+1
     // [40] *draw_block::$11 = draw_block::drawtile#0 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
-    sta (__11),y
+    sta (draw_block__11),y
     // [41] draw_block::$12 = colors + draw_block::z#1 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z z_1
     clc
     adc #<colors
-    sta.z __12
+    sta.z draw_block__12
     lda.z z_1+1
     adc #>colors
-    sta.z __12+1
+    sta.z draw_block__12+1
     // [42] *draw_block::$12 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__12),y
+    sta (draw_block__12),y
     // [43] draw_block::$6 = draw_block::z#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z z_1
     adc #1
-    sta.z __6
+    sta.z draw_block__6
     lda.z z_1+1
     adc #0
-    sta.z __6+1
+    sta.z draw_block__6+1
     // [44] draw_block::$13 = screen + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __6
+    lda.z draw_block__6
     clc
     adc #<screen
-    sta.z __13
-    lda.z __6+1
+    sta.z draw_block__13
+    lda.z draw_block__6+1
     adc #>screen
-    sta.z __13+1
+    sta.z draw_block__13+1
     // [45] *draw_block::$13 = 1 -- _deref_pbuz1=vbuc1 
     lda #1
     ldy #0
-    sta (__13),y
+    sta (draw_block__13),y
     // [46] draw_block::$14 = colors + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __14
+    lda.z draw_block__14
     clc
     adc #<colors
-    sta.z __14
-    lda.z __14+1
+    sta.z draw_block__14
+    lda.z draw_block__14+1
     adc #>colors
-    sta.z __14+1
+    sta.z draw_block__14+1
     // [47] *draw_block::$14 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__14),y
+    sta (draw_block__14),y
     // [48] draw_block::$8 = draw_block::z#1 + $28 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z z_1
-    sta.z __8
+    sta.z draw_block__8
     lda #0
     adc.z z_1+1
-    sta.z __8+1
+    sta.z draw_block__8+1
     // [49] draw_block::$15 = screen + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __8
+    lda.z draw_block__8
     clc
     adc #<screen
-    sta.z __15
-    lda.z __8+1
+    sta.z draw_block__15
+    lda.z draw_block__8+1
     adc #>screen
-    sta.z __15+1
+    sta.z draw_block__15+1
     // [50] *draw_block::$15 = 2 -- _deref_pbuz1=vbuc1 
     lda #2
     ldy #0
-    sta (__15),y
+    sta (draw_block__15),y
     // [51] draw_block::$16 = colors + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __16
+    lda.z draw_block__16
     clc
     adc #<colors
-    sta.z __16
-    lda.z __16+1
+    sta.z draw_block__16
+    lda.z draw_block__16+1
     adc #>colors
-    sta.z __16+1
+    sta.z draw_block__16+1
     // [52] *draw_block::$16 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__16),y
+    sta (draw_block__16),y
     // [53] draw_block::$10 = draw_block::z#1 + $29 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$29
     clc
-    adc.z __10
-    sta.z __10
+    adc.z draw_block__10
+    sta.z draw_block__10
     bcc !+
-    inc.z __10+1
+    inc.z draw_block__10+1
   !:
     // [54] draw_block::$17 = screen + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __10
+    lda.z draw_block__10
     clc
     adc #<screen
-    sta.z __17
-    lda.z __10+1
+    sta.z draw_block__17
+    lda.z draw_block__10+1
     adc #>screen
-    sta.z __17+1
+    sta.z draw_block__17+1
     // [55] *draw_block::$17 = 3 -- _deref_pbuz1=vbuc1 
     lda #3
     ldy #0
-    sta (__17),y
+    sta (draw_block__17),y
     // [56] draw_block::$18 = colors + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z draw_block__18
     clc
     adc #<colors
-    sta.z __18
-    lda.z __18+1
+    sta.z draw_block__18
+    lda.z draw_block__18+1
     adc #>colors
-    sta.z __18+1
+    sta.z draw_block__18+1
     // [57] *draw_block::$18 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
     ldy #0
-    sta (__18),y
+    sta (draw_block__18),y
     jmp __breturn
     // draw_block::@return
   __breturn:
@@ -1960,127 +1707,9 @@ Relabelling long label __b2_from___b1 to __b4
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant char * const BG_COLOR1 = (char *) 53282
-__constant char * const BG_COLOR2 = (char *) 53283
-__constant char * const BG_COLOR3 = (char *) 53284
-__constant const char BLACK = 0
-__constant const char BLUE = 6
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant char * const D018 = (char *) 53272
-__constant const char GREEN = 5
-__constant const char RED = 2
-__constant char * const SPRITES_COLOR = (char *) 53287
-__constant char * const SPRITES_ENABLE = (char *) 53269
-__constant char * const SPRITES_EXPAND_X = (char *) 53277
-__constant char * const SPRITES_EXPAND_Y = (char *) 53271
-__constant char * const SPRITES_MC = (char *) 53276
-__constant char * const SPRITES_XMSB = (char *) 53264
-__constant const char WHITE = 1
-__constant const char YELLOW = 7
-__constant char * const charset = (char *) 8192
-__constant char * const colors = (char *) 55296
-void draw_block(char tileno , char x , char y , char color)
-unsigned int draw_block::$10 // zp[2]:6 1001.0
-char *draw_block::$11 // zp[2]:4 2002.0
-char *draw_block::$12 // zp[2]:12 2002.0
-char *draw_block::$13 // zp[2]:14 2002.0
-char *draw_block::$14 // zp[2]:8 2002.0
-char *draw_block::$15 // zp[2]:16 2002.0
-char *draw_block::$16 // zp[2]:10 2002.0
-char *draw_block::$17 // zp[2]:18 2002.0
-char *draw_block::$18 // zp[2]:6 2002.0
-unsigned int draw_block::$6 // zp[2]:8 1001.0
-unsigned int draw_block::$8 // zp[2]:10 1001.0
-char draw_block::color
-char draw_block::drawtile
-char draw_block::drawtile#0 // reg byte x 1001.0
-char draw_block::tileno
-char draw_block::tileno#0 // reg byte y 367.33333333333337
-char draw_block::tileno#1 // reg byte y 250.25
-char draw_block::x
-char draw_block::x#0 // reg byte x 367.33333333333337
-unsigned int draw_block::x1
-unsigned int draw_block::x1#0 // x1 zp[2]:6 333.6666666666667
-char draw_block::y
-char draw_block::y#0 // y zp[1]:20 367.33333333333337
-char draw_block::y#1 // reg byte a 2002.0
-unsigned int draw_block::z
-unsigned int draw_block::z#0 // z zp[2]:2 2002.0
-unsigned int draw_block::z#1 // z_1 zp[2]:6 375.375
-void init()
-char *init::toD0181_gfx
-char init::toD0181_return
-__constant char init::toD0181_return#0 = byte1 (unsigned int)screen&$3fff*4|byte1 (unsigned int)charset/4&$f // toD0181_return
-char *init::toD0181_screen
-void init_sprites()
-__constant char * const level_address = (char *) 12288
-void main()
-char main::tile
-char main::tile#0 // reg byte y 202.0
-char main::x
-char main::x#1 // x zp[1]:21 22.0
-char main::x#2 // x zp[1]:21 21.363636363636363
-char main::y
-char main::y#1 // y zp[1]:20 202.0
-char main::y#2 // y zp[1]:20 63.125
-char main::z
-char main::z#0 // reg byte a 202.0
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // reg byte x 143.0
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 2002.0
-char *memset::dst#2 // dst zp[2]:2 1368.3333333333335
-char *memset::dst#4 // dst zp[2]:2 202.0
-char *memset::end
-char *memset::end#0 // end zp[2]:6 183.66666666666669
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3 // str zp[2]:2
-unsigned int mul8u(char a , char b)
-char mul8u::$1 // reg byte a 2.0000002E7
-char mul8u::a
-char mul8u::a#0 // reg byte x 1.0000001E7
-char mul8u::a#1 // reg byte x 5501.0
-char mul8u::a#2 // reg byte x 6668334.166666666
-char mul8u::b
-__constant char mul8u::b#0 = $28 // b
-unsigned int mul8u::mb
-unsigned int mul8u::mb#1 // mb zp[2]:4 2.0000002E7
-unsigned int mul8u::mb#2 // mb zp[2]:4 4285714.714285715
-unsigned int mul8u::res
-unsigned int mul8u::res#1 // res zp[2]:2 2.0000002E7
-unsigned int mul8u::res#2 // res zp[2]:2 5000167.333333333
-unsigned int mul8u::res#6 // res zp[2]:2 1.0000001E7
-unsigned int mul8u::return
-unsigned int mul8u::return#2 // return zp[2]:2 2002.0
-__constant char * const screen = (char *) 1024
-__constant char * const tileset = (char *) 10240
 
-zp[1]:21 [ main::x#2 main::x#1 ]
-zp[1]:20 [ main::y#2 main::y#1 draw_block::y#0 ]
-reg byte x [ memset::c#4 ]
-reg byte x [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
-zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 draw_block::z#0 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
-reg byte a [ main::z#0 ]
-reg byte y [ main::tile#0 ]
-reg byte y [ draw_block::tileno#0 ]
-reg byte x [ draw_block::x#0 ]
-reg byte y [ draw_block::tileno#1 ]
-reg byte a [ draw_block::y#1 ]
-reg byte x [ draw_block::drawtile#0 ]
-zp[2]:4 [ draw_block::$11 mul8u::mb#2 mul8u::mb#1 ]
-zp[2]:12 [ draw_block::$12 ]
-zp[2]:8 [ draw_block::$6 draw_block::$14 ]
-zp[2]:14 [ draw_block::$13 ]
-zp[2]:10 [ draw_block::$8 draw_block::$16 ]
-zp[2]:16 [ draw_block::$15 ]
-zp[2]:18 [ draw_block::$17 ]
-zp[2]:6 [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ]
-reg byte a [ mul8u::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 75552
@@ -2279,21 +1908,21 @@ init: {
   // draw_block
 // void draw_block(__register(Y) char tileno, __register(X) char x, __zp($14) char y, char color)
 draw_block: {
-    .label __6 = 8
-    .label __8 = $a
-    .label __10 = 6
+    .label draw_block__6 = 8
+    .label draw_block__8 = $a
+    .label draw_block__10 = 6
     .label y = $14
     .label x1 = 6
     .label z = 2
     .label z_1 = 6
-    .label __11 = 4
-    .label __12 = $c
-    .label __13 = $e
-    .label __14 = 8
-    .label __15 = $10
-    .label __16 = $a
-    .label __17 = $12
-    .label __18 = 6
+    .label draw_block__11 = 4
+    .label draw_block__12 = $c
+    .label draw_block__13 = $e
+    .label draw_block__14 = 8
+    .label draw_block__15 = $10
+    .label draw_block__16 = $a
+    .label draw_block__17 = $12
+    .label draw_block__18 = 6
     // tileno = tileno << 2
     // [30] draw_block::tileno#1 = draw_block::tileno#0 << 2 -- vbuyy=vbuyy_rol_2 
     tya
@@ -2339,126 +1968,126 @@ draw_block: {
     lda.z z_1
     clc
     adc #<screen
-    sta.z __11
+    sta.z draw_block__11
     lda.z z_1+1
     adc #>screen
-    sta.z __11+1
+    sta.z draw_block__11+1
     // [40] *draw_block::$11 = draw_block::drawtile#0 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
-    sta (__11),y
+    sta (draw_block__11),y
     // colors[z] = YELLOW
     // [41] draw_block::$12 = colors + draw_block::z#1 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z z_1
     clc
     adc #<colors
-    sta.z __12
+    sta.z draw_block__12
     lda.z z_1+1
     adc #>colors
-    sta.z __12+1
+    sta.z draw_block__12+1
     // [42] *draw_block::$12 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__12),y
+    sta (draw_block__12),y
     // z+1
     // [43] draw_block::$6 = draw_block::z#1 + 1 -- vwuz1=vwuz2_plus_1 
     clc
     lda.z z_1
     adc #1
-    sta.z __6
+    sta.z draw_block__6
     lda.z z_1+1
     adc #0
-    sta.z __6+1
+    sta.z draw_block__6+1
     // screen[z+1] = 1
     // [44] draw_block::$13 = screen + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __6
+    lda.z draw_block__6
     clc
     adc #<screen
-    sta.z __13
-    lda.z __6+1
+    sta.z draw_block__13
+    lda.z draw_block__6+1
     adc #>screen
-    sta.z __13+1
+    sta.z draw_block__13+1
     // [45] *draw_block::$13 = 1 -- _deref_pbuz1=vbuc1 
     lda #1
-    sta (__13),y
+    sta (draw_block__13),y
     // colors[z+1] = YELLOW
     // [46] draw_block::$14 = colors + draw_block::$6 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __14
+    lda.z draw_block__14
     clc
     adc #<colors
-    sta.z __14
-    lda.z __14+1
+    sta.z draw_block__14
+    lda.z draw_block__14+1
     adc #>colors
-    sta.z __14+1
+    sta.z draw_block__14+1
     // [47] *draw_block::$14 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__14),y
+    sta (draw_block__14),y
     // z+40
     // [48] draw_block::$8 = draw_block::z#1 + $28 -- vwuz1=vwuz2_plus_vbuc1 
     lda #$28
     clc
     adc.z z_1
-    sta.z __8
+    sta.z draw_block__8
     tya
     adc.z z_1+1
-    sta.z __8+1
+    sta.z draw_block__8+1
     // screen[z+40] = 2
     // [49] draw_block::$15 = screen + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __8
+    lda.z draw_block__8
     clc
     adc #<screen
-    sta.z __15
-    lda.z __8+1
+    sta.z draw_block__15
+    lda.z draw_block__8+1
     adc #>screen
-    sta.z __15+1
+    sta.z draw_block__15+1
     // [50] *draw_block::$15 = 2 -- _deref_pbuz1=vbuc1 
     lda #2
-    sta (__15),y
+    sta (draw_block__15),y
     // colors[z+40] = YELLOW
     // [51] draw_block::$16 = colors + draw_block::$8 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __16
+    lda.z draw_block__16
     clc
     adc #<colors
-    sta.z __16
-    lda.z __16+1
+    sta.z draw_block__16
+    lda.z draw_block__16+1
     adc #>colors
-    sta.z __16+1
+    sta.z draw_block__16+1
     // [52] *draw_block::$16 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__16),y
+    sta (draw_block__16),y
     // z+41
     // [53] draw_block::$10 = draw_block::z#1 + $29 -- vwuz1=vwuz1_plus_vbuc1 
     lda #$29
     clc
-    adc.z __10
-    sta.z __10
+    adc.z draw_block__10
+    sta.z draw_block__10
     bcc !+
-    inc.z __10+1
+    inc.z draw_block__10+1
   !:
     // screen[z+41] = 3
     // [54] draw_block::$17 = screen + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __10
+    lda.z draw_block__10
     clc
     adc #<screen
-    sta.z __17
-    lda.z __10+1
+    sta.z draw_block__17
+    lda.z draw_block__10+1
     adc #>screen
-    sta.z __17+1
+    sta.z draw_block__17+1
     // [55] *draw_block::$17 = 3 -- _deref_pbuz1=vbuc1 
     lda #3
     ldy #0
-    sta (__17),y
+    sta (draw_block__17),y
     // colors[z+41] = YELLOW
     // [56] draw_block::$18 = colors + draw_block::$10 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z draw_block__18
     clc
     adc #<colors
-    sta.z __18
-    lda.z __18+1
+    sta.z draw_block__18
+    lda.z draw_block__18+1
     adc #>colors
-    sta.z __18+1
+    sta.z draw_block__18+1
     // [57] *draw_block::$18 = YELLOW -- _deref_pbuz1=vbuc1 
     lda #YELLOW
-    sta (__18),y
+    sta (draw_block__18),y
     // draw_block::@return
     // }
     // [58] return 
@@ -2613,3 +2242,19 @@ mul8u: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:21 [ main::x#2 main::x#1 ]
+zp[1]:20 [ main::y#2 main::y#1 draw_block::y#0 ]
+zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 draw_block::z#0 memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:4 [ draw_block::$11 mul8u::mb#2 mul8u::mb#1 ]
+zp[2]:12 [ draw_block::$12 ]
+zp[2]:8 [ draw_block::$6 draw_block::$14 ]
+zp[2]:14 [ draw_block::$13 ]
+zp[2]:10 [ draw_block::$8 draw_block::$16 ]
+zp[2]:16 [ draw_block::$15 ]
+zp[2]:18 [ draw_block::$17 ]
+zp[2]:6 [ memset::end#0 draw_block::x1#0 draw_block::z#1 draw_block::$10 draw_block::$18 ]
+
+Maximum zeropage register consumed: 21 (0x15)

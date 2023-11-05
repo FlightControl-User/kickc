@@ -3,7 +3,7 @@ CONTROL FLOW GRAPH SSA
 
 void main()
 main: scope:[main]  from __start
-  call empty 
+  call empty
   to:main::@1
 main::@1: scope:[main]  from main
   to:main::@return
@@ -20,7 +20,7 @@ empty::@return: scope:[empty]  from empty
 
 void __start()
 __start: scope:[__start]  from
-  call main 
+  call main
   to:__start::@1
 __start::@1: scope:[__start]  from __start
   to:__start::@return
@@ -29,11 +29,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void empty()
-void main()
 
-Removing call to empty/unused procedure [0] call empty 
+Removing call to empty/unused procedure [0] call empty
 Removing unused procedure empty
 Removing unused procedure block empty
 Removing unused procedure block empty::@return
@@ -64,7 +61,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -109,9 +105,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6
@@ -139,3 +135,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

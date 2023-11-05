@@ -41,21 +41,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-number main::$1
-bool main::$2
-bool main::$3
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-char main::c#4
-char main::c#5
-char main::c#6
-__constant char * const main::screen = (char *)$400
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::c#3 < $64
 Adding number conversion cast (unumber) 4 in main::$1 = main::c#4 & 4
@@ -132,13 +117,6 @@ main::@3: scope:[main]  from main::@2 main::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 22.0
-char main::c
-char main::c#1 // 22.0
-char main::c#2 // 22.0
-char main::c#3 // 13.2
-char main::c#5 // 33.0
 
 Initial phi equivalence classes
 [ main::c#5 main::c#3 main::c#1 main::c#2 ]
@@ -252,18 +230,9 @@ Removing instruction __b1_from___b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // reg byte a 22.0
-char main::c
-char main::c#1 // reg byte x 22.0
-char main::c#2 // reg byte x 22.0
-char main::c#3 // reg byte x 13.2
-char main::c#5 // reg byte x 33.0
-__constant char * const main::screen = (char *) 1024
 
-reg byte x [ main::c#5 main::c#3 main::c#1 main::c#2 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 356
@@ -333,3 +302,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

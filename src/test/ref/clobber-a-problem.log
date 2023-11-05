@@ -50,23 +50,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char BLACK = 0
-__constant char *BORDER_COLOR = (char *)$d020
-__constant char DARK_GREY = $b
-__constant void (** const KERNEL_IRQ)() = (void (**)())$314
-__constant char *RASTER = (char *)$d012
-void __start()
-__interrupt(hardware_clobber) void irq()
-number irq::$0
-bool irq::$1
-bool irq::$2
-char irq::raster_next
-char irq::raster_next#0
-char irq::raster_next#1
-char irq::raster_next#2
-char irq::raster_next#3
-__loadstore volatile char irq_raster_next
-void main()
 
 Adding number conversion cast (unumber) $15 in irq_raster_next = irq_raster_next + $15
 Adding number conversion cast (unumber) 7 in irq::$0 = irq::raster_next#0 & 7
@@ -157,15 +140,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__interrupt(hardware_clobber) void irq()
-char irq::$0 // 4.0
-char irq::raster_next
-char irq::raster_next#0 // 2.6666666666666665
-char irq::raster_next#1 // 4.0
-char irq::raster_next#2 // 6.0
-__loadstore volatile char irq_raster_next // 4.0
-void main()
 
 Initial phi equivalence classes
 [ irq::raster_next#2 irq::raster_next#0 irq::raster_next#1 ]
@@ -333,25 +307,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char BLACK = 0
-__constant char *BORDER_COLOR = (char *) 53280
-__constant char DARK_GREY = $b
-__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
-__constant char *RASTER = (char *) 53266
-void __start()
-__interrupt(hardware_clobber) void irq()
-char irq::$0 // reg byte a 4.0
-char irq::raster_next
-char irq::raster_next#0 // reg byte x 2.6666666666666665
-char irq::raster_next#1 // reg byte x 4.0
-char irq::raster_next#2 // reg byte x 6.0
-__loadstore volatile char irq_raster_next // zp[1]:2 4.0
-void main()
 
-reg byte x [ irq::raster_next#2 irq::raster_next#0 irq::raster_next#1 ]
-zp[1]:2 [ irq_raster_next ]
-reg byte a [ irq::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 249
@@ -454,3 +412,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ irq_raster_next ]
+
+Maximum zeropage register consumed: 2 (0x2)

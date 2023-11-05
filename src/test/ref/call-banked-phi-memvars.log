@@ -77,46 +77,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant int * const SCREEN = (int *)$400
-__constant char SIZEOF_INT = 2
-void __start()
-void main()
-bool main::$0
-int main::$1
-number main::$2
-int main::$3
-char main::$4
-number main::$5
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-__bank(cx16_ram, 1) int plus(int a , int b)
-int plus::a
-int plus::a#0
-int plus::a#1
-int plus::a#2
-int plus::b
-int plus::b#0
-int plus::b#1
-int plus::b#2
-int plus::r
-int plus::r#0
-int plus::r#1
-int plus::r#2
-int plus::r#3
-int plus::r#4
-int plus::return
-int plus::return#0
-int plus::return#1
-int plus::return#2
-int plus::return#3
-int plus::return#4
-int plus::return#5
-int plus::return#6
 
 Adding number conversion cast (unumber) 5 in main::$0 = main::i#2 < 5
 Adding number conversion cast (snumber) $64 in plus::a#0 = $64
@@ -232,30 +192,6 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-int main::$1 // 11.0
-char main::$2 // 4.4
-int main::$3 // 11.0
-char main::$4 // 22.0
-char main::$5 // 22.0
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 3.6666666666666665
-__bank(cx16_ram, 1) int plus(int a , int b)
-int plus::a
-int plus::a#2 // 67.33333333333333
-int plus::b
-int plus::b#0 // 22.0
-int plus::b#1 // 22.0
-int plus::b#2 // 56.0
-int plus::r
-int plus::r#1 // 202.0
-int plus::r#2 // 202.0
-int plus::r#3 // 202.0
-int plus::return
-int plus::return#0 // 22.0
-int plus::return#1 // 22.0
-int plus::return#2 // 30.75
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -448,9 +384,9 @@ main: {
     asl
     tax
     // [9] SCREEN[main::$4] = main::$1 -- pwsc1_derefidx_vbuxx=vwsm1 
-    lda __1
+    lda main__1
     sta SCREEN,x
-    lda __1+1
+    lda main__1+1
     sta SCREEN+1,x
     // [10] main::$2 = $a + main::i#2 -- vbuxx=vbuc1_plus_vbuyy 
     tya
@@ -491,9 +427,9 @@ main: {
     asl
     tax
     // [16] SCREEN[main::$5] = main::$3 -- pwsc1_derefidx_vbuxx=vwsm1 
-    lda __3
+    lda main__3
     sta SCREEN,x
-    lda __3+1
+    lda main__3+1
     sta SCREEN+1,x
     // [17] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
     iny
@@ -502,8 +438,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#0] -- register_copy 
     jmp __b1
   .segment Data
-    .label __1 = plus.b
-    .label __3 = plus.b
+    .label main__1 = plus.b
+    .label main__3 = plus.b
 }
 .segment RAM_Bank1
   // plus
@@ -575,40 +511,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant int * const SCREEN = (int *) 1024
-void main()
-int main::$1 // mem[2] 11.0
-char main::$2 // reg byte x 4.4
-int main::$3 // mem[2] 11.0
-char main::$4 // reg byte x 22.0
-char main::$5 // reg byte x 22.0
-char main::i
-char main::i#1 // reg byte y 22.0
-char main::i#2 // reg byte y 3.6666666666666665
-__bank(cx16_ram, 1) int plus(int a , int b)
-int plus::a
-int plus::a#2 // a mem[2] 67.33333333333333
-int plus::b
-int plus::b#0 // b mem[2] 22.0
-int plus::b#1 // b mem[2] 22.0
-int plus::b#2 // b mem[2] 56.0
-int plus::r
-int plus::r#1 // r mem[2] 202.0
-int plus::r#2 // r mem[2] 202.0
-int plus::r#3 // r mem[2] 202.0
-int plus::return
-int plus::return#0 // return mem[2] 22.0
-int plus::return#1 // return mem[2] 22.0
-int plus::return#2 // return mem[2] 30.75
 
-reg byte y [ main::i#2 main::i#1 ]
-mem[2] [ plus::a#2 ]
-mem[2] [ plus::b#2 plus::b#0 plus::b#1 plus::return#2 plus::return#0 main::$1 plus::return#1 main::$3 ]
-reg byte x [ main::$4 ]
-reg byte x [ main::$2 ]
-reg byte x [ main::$5 ]
-mem[2] [ plus::r#1 plus::r#2 plus::r#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1103
@@ -688,9 +593,9 @@ main: {
     asl
     tax
     // [9] SCREEN[main::$4] = main::$1 -- pwsc1_derefidx_vbuxx=vwsm1 
-    lda __1
+    lda main__1
     sta SCREEN,x
-    lda __1+1
+    lda main__1+1
     sta SCREEN+1,x
     // 10+i
     // [10] main::$2 = $a + main::i#2 -- vbuxx=vbuc1_plus_vbuyy 
@@ -732,9 +637,9 @@ main: {
     asl
     tax
     // [16] SCREEN[main::$5] = main::$3 -- pwsc1_derefidx_vbuxx=vwsm1 
-    lda __3
+    lda main__3
     sta SCREEN,x
-    lda __3+1
+    lda main__3+1
     sta SCREEN+1,x
     // for(char i=0;i<5; i++)
     // [17] main::i#1 = ++ main::i#2 -- vbuyy=_inc_vbuyy 
@@ -743,8 +648,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@4->main::@1#0] -- register_copy 
     jmp __b1
   .segment Data
-    .label __1 = plus.b
-    .label __3 = plus.b
+    .label main__1 = plus.b
+    .label main__3 = plus.b
 }
 .segment RAM_Bank1
   // plus
@@ -801,3 +706,8 @@ plus: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

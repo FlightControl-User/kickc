@@ -728,535 +728,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant const unsigned long PI2_u4f28 = $6487ed51
-__constant const unsigned long PI_HALF_u4f28 = $1921fb54
-__constant const unsigned long PI_u4f28 = $3243f6a9
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant char SIZEOF_INT = 2
-void __start()
-unsigned long div32u16u(unsigned long dividend , unsigned int divisor)
-unsigned int div32u16u::$0
-unsigned int div32u16u::$2
-unsigned long div32u16u::dividend
-unsigned long div32u16u::dividend#0
-unsigned long div32u16u::dividend#1
-unsigned long div32u16u::dividend#2
-unsigned int div32u16u::divisor
-unsigned int div32u16u::divisor#0
-unsigned int div32u16u::divisor#1
-unsigned int div32u16u::divisor#2
-unsigned long div32u16u::quotient
-unsigned long div32u16u::quotient#0
-unsigned int div32u16u::quotient_hi
-unsigned int div32u16u::quotient_hi#0
-unsigned int div32u16u::quotient_hi#1
-unsigned int div32u16u::quotient_lo
-unsigned int div32u16u::quotient_lo#0
-unsigned long div32u16u::return
-unsigned long div32u16u::return#0
-unsigned long div32u16u::return#1
-unsigned long div32u16u::return#2
-unsigned long div32u16u::return#3
-unsigned long div32u16u::return#4
-unsigned int divr16u(unsigned int dividend , unsigned int divisor , unsigned int rem)
-unsigned int divr16u::$0
-char divr16u::$1
-unsigned int divr16u::$10
-bool divr16u::$11
-number divr16u::$2
-bool divr16u::$3
-bool divr16u::$4
-number divr16u::$5
-unsigned int divr16u::$6
-unsigned int divr16u::$7
-bool divr16u::$8
-bool divr16u::$9
-unsigned int divr16u::dividend
-unsigned int divr16u::dividend#0
-unsigned int divr16u::dividend#1
-unsigned int divr16u::dividend#2
-unsigned int divr16u::dividend#3
-unsigned int divr16u::dividend#4
-unsigned int divr16u::dividend#5
-unsigned int divr16u::dividend#6
-unsigned int divr16u::dividend#7
-unsigned int divr16u::dividend#8
-unsigned int divr16u::divisor
-unsigned int divr16u::divisor#0
-unsigned int divr16u::divisor#1
-unsigned int divr16u::divisor#2
-unsigned int divr16u::divisor#3
-unsigned int divr16u::divisor#4
-unsigned int divr16u::divisor#5
-unsigned int divr16u::divisor#6
-unsigned int divr16u::divisor#7
-char divr16u::i
-char divr16u::i#0
-char divr16u::i#1
-char divr16u::i#2
-char divr16u::i#3
-char divr16u::i#4
-char divr16u::i#5
-char divr16u::i#6
-unsigned int divr16u::quotient
-unsigned int divr16u::quotient#0
-unsigned int divr16u::quotient#1
-unsigned int divr16u::quotient#2
-unsigned int divr16u::quotient#3
-unsigned int divr16u::quotient#4
-unsigned int divr16u::quotient#5
-unsigned int divr16u::quotient#6
-unsigned int divr16u::quotient#7
-unsigned int divr16u::quotient#8
-unsigned int divr16u::rem
-unsigned int divr16u::rem#0
-unsigned int divr16u::rem#1
-unsigned int divr16u::rem#10
-unsigned int divr16u::rem#11
-unsigned int divr16u::rem#2
-unsigned int divr16u::rem#3
-unsigned int divr16u::rem#4
-unsigned int divr16u::rem#5
-unsigned int divr16u::rem#6
-unsigned int divr16u::rem#7
-unsigned int divr16u::rem#8
-unsigned int divr16u::rem#9
-unsigned int divr16u::return
-unsigned int divr16u::return#0
-unsigned int divr16u::return#1
-unsigned int divr16u::return#2
-unsigned int divr16u::return#3
-unsigned int divr16u::return#4
-unsigned int divr16u::return#5
-unsigned int divr16u::return#6
-void main()
-int *main::$2
-bool main::$3
-bool main::$4
-bool main::$5
-unsigned int main::$9
-__constant int main::sintab1[$78] = { fill( $78, 0) }
-int *main::st1
-int *main::st1#0
-int *main::st1#1
-int *main::st1#2
-int *main::st1#3
-int *main::st1#4
-int *main::st1#5
-int *main::st1#6
-int *main::st1#7
-int *main::st1#8
-__constant char main::str[4] = "   "
-__constant char main::str1[2] = " "
-int main::sw
-int main::sw#0
-int main::sw#1
-int main::sw#2
-int main::sw#3
-__constant unsigned int main::wavelength = $78
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-unsigned long mul16u(unsigned int a , unsigned int b)
-bool mul16u::$0
-number mul16u::$1
-bool mul16u::$2
-bool mul16u::$3
-unsigned long mul16u::$4
-unsigned int mul16u::$5
-unsigned long mul16u::$6
-unsigned int mul16u::a
-unsigned int mul16u::a#0
-unsigned int mul16u::a#1
-unsigned int mul16u::a#2
-unsigned int mul16u::a#3
-unsigned int mul16u::a#4
-unsigned int mul16u::a#5
-unsigned int mul16u::a#6
-unsigned int mul16u::b
-unsigned int mul16u::b#0
-unsigned int mul16u::b#1
-unsigned long mul16u::mb
-unsigned long mul16u::mb#0
-unsigned long mul16u::mb#1
-unsigned long mul16u::mb#2
-unsigned long mul16u::mb#3
-unsigned long mul16u::mb#4
-unsigned long mul16u::mb#5
-unsigned long mul16u::res
-unsigned long mul16u::res#0
-unsigned long mul16u::res#1
-unsigned long mul16u::res#2
-unsigned long mul16u::res#3
-unsigned long mul16u::res#4
-unsigned long mul16u::res#5
-unsigned long mul16u::res#6
-unsigned long mul16u::return
-unsigned long mul16u::return#0
-unsigned long mul16u::return#1
-unsigned long mul16u::return#2
-unsigned long mul16u::return#3
-unsigned long mul16u::return#4
-unsigned int mulu16_sel(unsigned int v1 , unsigned int v2 , char select)
-unsigned long mulu16_sel::$0
-unsigned long mulu16_sel::$1
-unsigned int mulu16_sel::$2
-unsigned int mulu16_sel::return
-unsigned int mulu16_sel::return#0
-unsigned int mulu16_sel::return#1
-unsigned int mulu16_sel::return#10
-unsigned int mulu16_sel::return#11
-unsigned int mulu16_sel::return#12
-unsigned int mulu16_sel::return#2
-unsigned int mulu16_sel::return#3
-unsigned int mulu16_sel::return#4
-unsigned int mulu16_sel::return#5
-unsigned int mulu16_sel::return#6
-unsigned int mulu16_sel::return#7
-unsigned int mulu16_sel::return#8
-unsigned int mulu16_sel::return#9
-char mulu16_sel::select
-char mulu16_sel::select#0
-char mulu16_sel::select#1
-char mulu16_sel::select#2
-char mulu16_sel::select#3
-char mulu16_sel::select#4
-char mulu16_sel::select#5
-char mulu16_sel::select#6
-unsigned int mulu16_sel::v1
-unsigned int mulu16_sel::v1#0
-unsigned int mulu16_sel::v1#1
-unsigned int mulu16_sel::v1#2
-unsigned int mulu16_sel::v1#3
-unsigned int mulu16_sel::v1#4
-unsigned int mulu16_sel::v1#5
-unsigned int mulu16_sel::v2
-unsigned int mulu16_sel::v2#0
-unsigned int mulu16_sel::v2#1
-unsigned int mulu16_sel::v2#2
-unsigned int mulu16_sel::v2#3
-unsigned int mulu16_sel::v2#4
-unsigned int mulu16_sel::v2#5
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0
-char print_char::ch#1
-char print_char::ch#2
-char print_char::ch#3
-char print_char::ch#4
-char print_char::ch#5
-char *print_char_cursor
-char *print_char_cursor#0
-char *print_char_cursor#1
-char *print_char_cursor#10
-char *print_char_cursor#11
-char *print_char_cursor#12
-char *print_char_cursor#13
-char *print_char_cursor#14
-char *print_char_cursor#15
-char *print_char_cursor#16
-char *print_char_cursor#17
-char *print_char_cursor#18
-char *print_char_cursor#19
-char *print_char_cursor#2
-char *print_char_cursor#20
-char *print_char_cursor#21
-char *print_char_cursor#22
-char *print_char_cursor#23
-char *print_char_cursor#24
-char *print_char_cursor#25
-char *print_char_cursor#26
-char *print_char_cursor#27
-char *print_char_cursor#28
-char *print_char_cursor#29
-char *print_char_cursor#3
-char *print_char_cursor#30
-char *print_char_cursor#31
-char *print_char_cursor#32
-char *print_char_cursor#33
-char *print_char_cursor#34
-char *print_char_cursor#35
-char *print_char_cursor#36
-char *print_char_cursor#37
-char *print_char_cursor#38
-char *print_char_cursor#39
-char *print_char_cursor#4
-char *print_char_cursor#40
-char *print_char_cursor#41
-char *print_char_cursor#42
-char *print_char_cursor#43
-char *print_char_cursor#44
-char *print_char_cursor#45
-char *print_char_cursor#46
-char *print_char_cursor#47
-char *print_char_cursor#48
-char *print_char_cursor#49
-char *print_char_cursor#5
-char *print_char_cursor#50
-char *print_char_cursor#51
-char *print_char_cursor#52
-char *print_char_cursor#53
-char *print_char_cursor#54
-char *print_char_cursor#55
-char *print_char_cursor#56
-char *print_char_cursor#57
-char *print_char_cursor#58
-char *print_char_cursor#59
-char *print_char_cursor#6
-char *print_char_cursor#60
-char *print_char_cursor#61
-char *print_char_cursor#7
-char *print_char_cursor#8
-char *print_char_cursor#9
-void print_cls()
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0
-char *print_line_cursor#1
-char *print_line_cursor#10
-char *print_line_cursor#11
-char *print_line_cursor#12
-char *print_line_cursor#13
-char *print_line_cursor#14
-char *print_line_cursor#15
-char *print_line_cursor#16
-char *print_line_cursor#17
-char *print_line_cursor#18
-char *print_line_cursor#19
-char *print_line_cursor#2
-char *print_line_cursor#20
-char *print_line_cursor#21
-char *print_line_cursor#3
-char *print_line_cursor#4
-char *print_line_cursor#5
-char *print_line_cursor#6
-char *print_line_cursor#7
-char *print_line_cursor#8
-char *print_line_cursor#9
-char *print_screen
-char *print_screen#0
-char *print_screen#1
-char *print_screen#2
-char *print_screen#3
-char *print_screen#4
-char *print_screen#5
-char *print_screen#6
-char *print_screen#7
-char *print_screen#8
-void print_sint(int w)
-bool print_sint::$0
-int print_sint::$4
-int print_sint::w
-int print_sint::w#0
-int print_sint::w#1
-int print_sint::w#2
-int print_sint::w#3
-int print_sint::w#4
-int print_sint::w#5
-int print_sint::w#6
-int print_sint::w#7
-void print_str(char *str)
-bool print_str::$1
-char *print_str::str
-char *print_str::str#0
-char *print_str::str#1
-char *print_str::str#2
-char *print_str::str#3
-char *print_str::str#4
-char *print_str::str#5
-char *print_str::str#6
-void print_uchar(char b)
-char print_uchar::$0
-number print_uchar::$2
-char print_uchar::b
-char print_uchar::b#0
-char print_uchar::b#1
-char print_uchar::b#2
-char print_uchar::b#3
-void print_uint(unsigned int w)
-char print_uint::$0
-char print_uint::$2
-unsigned int print_uint::w
-unsigned int print_uint::w#0
-unsigned int print_uint::w#1
-unsigned int print_uint::w#2
-unsigned int rem16u
-unsigned int rem16u#0
-unsigned int rem16u#1
-unsigned int rem16u#10
-unsigned int rem16u#11
-unsigned int rem16u#12
-unsigned int rem16u#13
-unsigned int rem16u#14
-unsigned int rem16u#15
-unsigned int rem16u#16
-unsigned int rem16u#17
-unsigned int rem16u#18
-unsigned int rem16u#19
-unsigned int rem16u#2
-unsigned int rem16u#20
-unsigned int rem16u#21
-unsigned int rem16u#22
-unsigned int rem16u#23
-unsigned int rem16u#24
-unsigned int rem16u#25
-unsigned int rem16u#26
-unsigned int rem16u#27
-unsigned int rem16u#28
-unsigned int rem16u#29
-unsigned int rem16u#3
-unsigned int rem16u#30
-unsigned int rem16u#31
-unsigned int rem16u#32
-unsigned int rem16u#33
-unsigned int rem16u#34
-unsigned int rem16u#35
-unsigned int rem16u#36
-unsigned int rem16u#4
-unsigned int rem16u#5
-unsigned int rem16u#6
-unsigned int rem16u#7
-unsigned int rem16u#8
-unsigned int rem16u#9
-int sin16s(unsigned long x)
-bool sin16s::$0
-bool sin16s::$1
-unsigned int sin16s::$13
-bool sin16s::$14
-bool sin16s::$15
-unsigned long sin16s::$16
-unsigned long sin16s::$17
-int sin16s::$18
-bool sin16s::$2
-bool sin16s::$3
-unsigned long sin16s::$4
-char sin16s::isUpper
-char sin16s::isUpper#0
-char sin16s::isUpper#1
-char sin16s::isUpper#2
-char sin16s::isUpper#3
-char sin16s::isUpper#4
-char sin16s::isUpper#5
-char sin16s::isUpper#6
-char sin16s::isUpper#7
-char sin16s::isUpper#8
-char sin16s::isUpper#9
-int sin16s::return
-int sin16s::return#0
-int sin16s::return#1
-int sin16s::return#2
-int sin16s::return#3
-int sin16s::return#4
-int sin16s::sinx
-int sin16s::sinx#0
-int sin16s::sinx#1
-int sin16s::sinx#2
-unsigned int sin16s::usinx
-unsigned int sin16s::usinx#0
-unsigned int sin16s::usinx#1
-unsigned int sin16s::usinx#2
-unsigned int sin16s::usinx#3
-unsigned int sin16s::usinx#4
-unsigned long sin16s::x
-unsigned long sin16s::x#0
-unsigned long sin16s::x#1
-unsigned long sin16s::x#2
-unsigned long sin16s::x#3
-unsigned long sin16s::x#4
-unsigned long sin16s::x#5
-unsigned long sin16s::x#6
-unsigned long sin16s::x#7
-unsigned int sin16s::x1
-unsigned int sin16s::x1#0
-unsigned int sin16s::x1#1
-unsigned int sin16s::x1#2
-unsigned int sin16s::x1#3
-unsigned int sin16s::x1#4
-unsigned int sin16s::x2
-unsigned int sin16s::x2#0
-unsigned int sin16s::x3
-unsigned int sin16s::x3#0
-unsigned int sin16s::x3#1
-unsigned int sin16s::x3_6
-unsigned int sin16s::x3_6#0
-unsigned int sin16s::x4
-unsigned int sin16s::x4#0
-unsigned int sin16s::x5
-unsigned int sin16s::x5#0
-unsigned int sin16s::x5_128
-unsigned int sin16s::x5_128#0
-void sin16s_gen(int *sintab , unsigned int wavelength)
-bool sin16s_gen::$1
-int sin16s_gen::$2
-unsigned long sin16s_gen::$3
-unsigned int sin16s_gen::i
-unsigned int sin16s_gen::i#0
-unsigned int sin16s_gen::i#1
-unsigned int sin16s_gen::i#2
-unsigned int sin16s_gen::i#3
-unsigned int sin16s_gen::i#4
-int *sin16s_gen::sintab
-int *sin16s_gen::sintab#0
-int *sin16s_gen::sintab#1
-int *sin16s_gen::sintab#2
-int *sin16s_gen::sintab#3
-int *sin16s_gen::sintab#4
-int *sin16s_gen::sintab#5
-int *sin16s_gen::sintab#6
-unsigned long sin16s_gen::step
-unsigned long sin16s_gen::step#0
-unsigned long sin16s_gen::step#1
-unsigned long sin16s_gen::step#2
-unsigned long sin16s_gen::step#3
-unsigned int sin16s_gen::wavelength
-unsigned int sin16s_gen::wavelength#0
-unsigned int sin16s_gen::wavelength#1
-unsigned int sin16s_gen::wavelength#2
-unsigned int sin16s_gen::wavelength#3
-unsigned int sin16s_gen::wavelength#4
-unsigned int sin16s_gen::wavelength#5
-unsigned long sin16s_gen::x
-unsigned long sin16s_gen::x#0
-unsigned long sin16s_gen::x#1
-unsigned long sin16s_gen::x#2
-unsigned long sin16s_gen::x#3
-unsigned long sin16s_gen::x#4
 
 Adding number conversion cast (unumber) 1 in sin16s::isUpper#1 = 1
 Adding number conversion cast (unumber) 3 in sin16s::$4 = sin16s::x#6 << 3
@@ -2205,188 +1676,6 @@ mul16u::@3: scope:[mul16u]  from mul16u::@2 mul16u::@4
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned long div32u16u(unsigned long dividend , unsigned int divisor)
-unsigned long div32u16u::dividend
-unsigned int div32u16u::divisor
-unsigned long div32u16u::quotient
-unsigned int div32u16u::quotient_hi
-unsigned int div32u16u::quotient_hi#0 // 40.4
-unsigned int div32u16u::quotient_lo
-unsigned int div32u16u::quotient_lo#0 // 202.0
-unsigned long div32u16u::return
-unsigned long div32u16u::return#0 // 22.0
-unsigned long div32u16u::return#1 // 37.33333333333333
-unsigned int divr16u(unsigned int dividend , unsigned int divisor , unsigned int rem)
-char divr16u::$1 // 20002.0
-char divr16u::$2 // 20002.0
-unsigned int divr16u::dividend
-unsigned int divr16u::dividend#0 // 2500.25
-unsigned int divr16u::dividend#3 // 4429.142857142857
-unsigned int divr16u::dividend#5 // 1001.0
-unsigned int divr16u::divisor
-char divr16u::i
-char divr16u::i#1 // 15001.5
-char divr16u::i#2 // 1538.6153846153845
-unsigned int divr16u::quotient
-unsigned int divr16u::quotient#1 // 15001.5
-unsigned int divr16u::quotient#2 // 10001.0
-unsigned int divr16u::quotient#3 // 2500.25
-unsigned int divr16u::rem
-unsigned int divr16u::rem#0 // 7500.75
-unsigned int divr16u::rem#1 // 20002.0
-unsigned int divr16u::rem#10 // 1102.0
-unsigned int divr16u::rem#11 // 10334.666666666666
-unsigned int divr16u::rem#2 // 20002.0
-unsigned int divr16u::rem#4 // 202.0
-unsigned int divr16u::rem#5 // 21003.0
-unsigned int divr16u::rem#6 // 10001.0
-unsigned int divr16u::return
-unsigned int divr16u::return#0 // 4315.0
-unsigned int divr16u::return#2 // 202.0
-unsigned int divr16u::return#3 // 202.0
-void main()
-int *main::st1
-int *main::st1#1 // 22.0
-int *main::st1#2 // 4.0
-int main::sw
-int main::sw#0 // 6.6000000000000005
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char *memset::dst
-char *memset::dst#1 // 2002.0
-char *memset::dst#2 // 1334.6666666666667
-char *memset::end
-unsigned int memset::num
-void *memset::return
-void *memset::str
-unsigned long mul16u(unsigned int a , unsigned int b)
-char mul16u::$1 // 2.0000002E7
-unsigned int mul16u::a
-unsigned int mul16u::a#0 // 36667.33333333333
-unsigned int mul16u::a#1 // 1.0000001E7
-unsigned int mul16u::a#2 // 6683334.166666666
-unsigned int mul16u::b
-unsigned int mul16u::b#0 // 10001.0
-unsigned long mul16u::mb
-unsigned long mul16u::mb#0 // 200002.0
-unsigned long mul16u::mb#1 // 2.0000002E7
-unsigned long mul16u::mb#2 // 4300000.571428571
-unsigned long mul16u::res
-unsigned long mul16u::res#1 // 2.0000002E7
-unsigned long mul16u::res#2 // 5001667.333333333
-unsigned long mul16u::res#6 // 1.0000001E7
-unsigned long mul16u::return
-unsigned long mul16u::return#0 // 20002.0
-unsigned int mulu16_sel(unsigned int v1 , unsigned int v2 , char select)
-unsigned long mulu16_sel::$0 // 20002.0
-unsigned long mulu16_sel::$1 // 20002.0
-unsigned int mulu16_sel::return
-unsigned int mulu16_sel::return#0 // 2002.0
-unsigned int mulu16_sel::return#1 // 2002.0
-unsigned int mulu16_sel::return#10 // 2002.0
-unsigned int mulu16_sel::return#11 // 2002.0
-unsigned int mulu16_sel::return#12 // 2143.714285714286
-unsigned int mulu16_sel::return#2 // 2002.0
-char mulu16_sel::select
-char mulu16_sel::select#5 // 1666.8333333333333
-unsigned int mulu16_sel::v1
-unsigned int mulu16_sel::v1#0 // 1001.0
-unsigned int mulu16_sel::v1#1 // 1001.0
-unsigned int mulu16_sel::v1#2 // 2002.0
-unsigned int mulu16_sel::v1#3 // 1001.0
-unsigned int mulu16_sel::v1#4 // 1001.0
-unsigned int mulu16_sel::v1#5 // 15006.0
-unsigned int mulu16_sel::v2
-unsigned int mulu16_sel::v2#0 // 2002.0
-unsigned int mulu16_sel::v2#1 // 2002.0
-unsigned int mulu16_sel::v2#3 // 2002.0
-unsigned int mulu16_sel::v2#4 // 2002.0
-unsigned int mulu16_sel::v2#5 // 7002.5
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // 20002.0
-char print_char::ch#3 // 20002.0
-char print_char::ch#4 // 20002.0
-char print_char::ch#5 // 130004.0
-char *print_char_cursor
-char *print_char_cursor#1 // 2875.0
-char *print_char_cursor#12 // 5000.576923076923
-char *print_char_cursor#20 // 6.6000000000000005
-char *print_char_cursor#36 // 115103.5
-char *print_char_cursor#54 // 44.8
-char *print_char_cursor#58 // 123.0
-void print_cls()
-char *print_line_cursor
-char *print_screen
-void print_sint(int w)
-int print_sint::w
-int print_sint::w#0 // 202.0
-int print_sint::w#1 // 52.33333333333333
-int print_sint::w#4 // 202.0
-void print_str(char *str)
-char *print_str::str
-char *print_str::str#0 // 20002.0
-char *print_str::str#3 // 10026.25
-char *print_str::str#6 // 101.0
-void print_uchar(char b)
-char print_uchar::$0 // 20002.0
-char print_uchar::$2 // 20002.0
-char print_uchar::b
-char print_uchar::b#0 // 2002.0
-char print_uchar::b#1 // 2002.0
-char print_uchar::b#2 // 5501.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // 701.0
-unsigned int rem16u
-unsigned int rem16u#14 // 220.39999999999998
-int sin16s(unsigned long x)
-unsigned long sin16s::$4 // 2002.0
-char sin16s::isUpper
-char sin16s::isUpper#2 // 30.333333333333332
-int sin16s::return
-int sin16s::return#0 // 202.0
-int sin16s::return#1 // 701.0
-int sin16s::return#5 // 2002.0
-int sin16s::sinx
-int sin16s::sinx#1 // 2002.0
-unsigned int sin16s::usinx
-unsigned int sin16s::usinx#0 // 166.83333333333334
-unsigned int sin16s::usinx#1 // 500.5
-unsigned long sin16s::x
-unsigned long sin16s::x#0 // 1552.0
-unsigned long sin16s::x#1 // 2002.0
-unsigned long sin16s::x#2 // 2002.0
-unsigned long sin16s::x#4 // 2502.5
-unsigned long sin16s::x#6 // 3003.0
-unsigned int sin16s::x1
-unsigned int sin16s::x1#0 // 318.5
-unsigned int sin16s::x2
-unsigned int sin16s::x2#0 // 2002.0
-unsigned int sin16s::x3
-unsigned int sin16s::x3#0 // 500.5
-unsigned int sin16s::x3_6
-unsigned int sin16s::x3_6#0 // 2002.0
-unsigned int sin16s::x4
-unsigned int sin16s::x4#0 // 2002.0
-unsigned int sin16s::x5
-unsigned int sin16s::x5#0 // 2002.0
-unsigned int sin16s::x5_128
-unsigned int sin16s::x5_128#0 // 2002.0
-void sin16s_gen(int *sintab , unsigned int wavelength)
-int sin16s_gen::$2 // 202.0
-unsigned int sin16s_gen::i
-unsigned int sin16s_gen::i#1 // 202.0
-unsigned int sin16s_gen::i#2 // 33.666666666666664
-int *sin16s_gen::sintab
-int *sin16s_gen::sintab#0 // 67.33333333333333
-int *sin16s_gen::sintab#2 // 43.285714285714285
-unsigned long sin16s_gen::step
-unsigned long sin16s_gen::step#0 // 10.181818181818182
-unsigned int sin16s_gen::wavelength
-unsigned long sin16s_gen::x
-unsigned long sin16s_gen::x#1 // 101.0
-unsigned long sin16s_gen::x#2 // 37.875
 
 Initial phi equivalence classes
 [ main::st1#2 main::st1#1 ]
@@ -3030,7 +2319,7 @@ main: {
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
 // void sin16s_gen(__zp($1a) int *sintab, unsigned int wavelength)
 sin16s_gen: {
-    .label __2 = $18
+    .label sin16s_gen__2 = $18
     .label step = $20
     .label sintab = $1a
     // u[4.28]
@@ -3106,10 +2395,10 @@ sin16s_gen: {
     // [27] sin16s_gen::$2 = sin16s::return#0
     // [28] *sin16s_gen::sintab#2 = sin16s_gen::$2 -- _deref_pwsz1=vwsz2 
     ldy #0
-    lda.z __2
+    lda.z sin16s_gen__2
     sta (sintab),y
     iny
-    lda.z __2+1
+    lda.z sin16s_gen__2+1
     sta (sintab),y
     // [29] sin16s_gen::sintab#0 = sin16s_gen::sintab#2 + SIZEOF_INT -- pwsz1=pwsz1_plus_vbuc1 
     lda #SIZEOF_INT
@@ -3330,7 +2619,7 @@ div32u16u: {
 // result: signed int sin(x) s[0.15] - using the full range  -$7fff - $7fff
 // __zp($18) int sin16s(__zp($14) unsigned long x)
 sin16s: {
-    .label __4 = 2
+    .label sin16s__4 = 2
     .label x = $14
     .label return = $18
     .label x1 = $c
@@ -3434,29 +2723,29 @@ sin16s: {
     // [68] sin16s::$4 = sin16s::x#6 << 3 -- vduz1=vduz2_rol_3 
     lda.z x
     asl
-    sta.z __4
+    sta.z sin16s__4
     lda.z x+1
     rol
-    sta.z __4+1
+    sta.z sin16s__4+1
     lda.z x+2
     rol
-    sta.z __4+2
+    sta.z sin16s__4+2
     lda.z x+3
     rol
-    sta.z __4+3
-    asl.z __4
-    rol.z __4+1
-    rol.z __4+2
-    rol.z __4+3
-    asl.z __4
-    rol.z __4+1
-    rol.z __4+2
-    rol.z __4+3
+    sta.z sin16s__4+3
+    asl.z sin16s__4
+    rol.z sin16s__4+1
+    rol.z sin16s__4+2
+    rol.z sin16s__4+3
+    asl.z sin16s__4
+    rol.z sin16s__4+1
+    rol.z sin16s__4+2
+    rol.z sin16s__4+3
     // [69] sin16s::x1#0 = word1  sin16s::$4 -- vwuz1=_word1_vduz2 
     // sinx = x - x^3/6 + x5/128;
-    lda.z __4+2
+    lda.z sin16s__4+2
     sta.z x1
-    lda.z __4+3
+    lda.z sin16s__4+3
     sta.z x1+1
     // [70] mulu16_sel::v1#0 = sin16s::x1#0 -- vwuz1=vwuz2 
     lda.z x1
@@ -3839,8 +3128,8 @@ divr16u: {
 // The select parameter indicates how many of the highest bits of the 32-bit result to skip
 // __zp($a) unsigned int mulu16_sel(__zp($e) unsigned int v1, __zp($10) unsigned int v2, __register(X) char select)
 mulu16_sel: {
-    .label __0 = 2
-    .label __1 = 2
+    .label mulu16_sel__0 = 2
+    .label mulu16_sel__1 = 2
     .label v1 = $e
     .label v2 = $10
     .label return = $a
@@ -3862,17 +3151,17 @@ mulu16_sel: {
     cpx #0
     beq !e+
   !:
-    asl.z __1
-    rol.z __1+1
-    rol.z __1+2
-    rol.z __1+3
+    asl.z mulu16_sel__1
+    rol.z mulu16_sel__1+1
+    rol.z mulu16_sel__1+2
+    rol.z mulu16_sel__1+3
     dex
     bne !-
   !e:
     // [142] mulu16_sel::return#12 = word1  mulu16_sel::$1 -- vwuz1=_word1_vduz2 
-    lda.z __1+2
+    lda.z mulu16_sel__1+2
     sta.z return
-    lda.z __1+3
+    lda.z mulu16_sel__1+3
     sta.z return+1
     jmp __breturn
     // mulu16_sel::@return
@@ -4201,231 +3490,9 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
-__constant const unsigned long PI2_u4f28 = $6487ed51
-__constant const unsigned long PI_HALF_u4f28 = $1921fb54
-__constant const unsigned long PI_u4f28 = $3243f6a9
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant char SIZEOF_INT = 2
-unsigned long div32u16u(unsigned long dividend , unsigned int divisor)
-unsigned long div32u16u::dividend
-unsigned int div32u16u::divisor
-unsigned long div32u16u::quotient
-unsigned int div32u16u::quotient_hi
-unsigned int div32u16u::quotient_hi#0 // quotient_hi zp[2]:10 40.4
-unsigned int div32u16u::quotient_lo
-unsigned int div32u16u::quotient_lo#0 // quotient_lo zp[2]:16 202.0
-unsigned long div32u16u::return
-unsigned long div32u16u::return#0 // return zp[4]:32 22.0
-unsigned long div32u16u::return#1 // return zp[4]:32 37.33333333333333
-unsigned int divr16u(unsigned int dividend , unsigned int divisor , unsigned int rem)
-char divr16u::$1 // reg byte a 20002.0
-char divr16u::$2 // reg byte a 20002.0
-unsigned int divr16u::dividend
-unsigned int divr16u::dividend#0 // dividend zp[2]:12 2500.25
-unsigned int divr16u::dividend#3 // dividend zp[2]:12 4429.142857142857
-unsigned int divr16u::dividend#5 // dividend zp[2]:12 1001.0
-unsigned int divr16u::divisor
-char divr16u::i
-char divr16u::i#1 // reg byte x 15001.5
-char divr16u::i#2 // reg byte x 1538.6153846153845
-unsigned int divr16u::quotient
-unsigned int divr16u::quotient#1 // quotient zp[2]:16 15001.5
-unsigned int divr16u::quotient#2 // quotient zp[2]:16 10001.0
-unsigned int divr16u::quotient#3 // quotient zp[2]:16 2500.25
-unsigned int divr16u::rem
-unsigned int divr16u::rem#0 // rem zp[2]:14 7500.75
-unsigned int divr16u::rem#1 // rem zp[2]:14 20002.0
-unsigned int divr16u::rem#10 // rem zp[2]:14 1102.0
-unsigned int divr16u::rem#11 // rem zp[2]:14 10334.666666666666
-unsigned int divr16u::rem#2 // rem zp[2]:14 20002.0
-unsigned int divr16u::rem#4 // rem zp[2]:14 202.0
-unsigned int divr16u::rem#5 // rem zp[2]:14 21003.0
-unsigned int divr16u::rem#6 // rem zp[2]:14 10001.0
-unsigned int divr16u::return
-unsigned int divr16u::return#0 // return zp[2]:16 4315.0
-unsigned int divr16u::return#2 // return zp[2]:16 202.0
-unsigned int divr16u::return#3 // return zp[2]:16 202.0
-void main()
-__constant int main::sintab1[$78] = { fill( $78, 0) }
-int *main::st1
-int *main::st1#1 // st1 zp[2]:36 22.0
-int *main::st1#2 // st1 zp[2]:36 4.0
-__constant char main::str[4] = "   "
-__constant char main::str1[2] = " "
-int main::sw
-int main::sw#0 // sw zp[2]:26 6.6000000000000005
-__constant unsigned int main::wavelength = $78
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-__constant char memset::c#0 = ' ' // c
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:24 2002.0
-char *memset::dst#2 // dst zp[2]:24 1334.6666666666667
-char *memset::end
-__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
-unsigned int memset::num
-__constant unsigned int memset::num#0 = $3e8 // num
-void *memset::return
-void *memset::str
-__constant void *memset::str#0 = (void *)print_screen#0 // str
-unsigned long mul16u(unsigned int a , unsigned int b)
-char mul16u::$1 // reg byte a 2.0000002E7
-unsigned int mul16u::a
-unsigned int mul16u::a#0 // a zp[2]:10 36667.33333333333
-unsigned int mul16u::a#1 // a zp[2]:10 1.0000001E7
-unsigned int mul16u::a#2 // a zp[2]:10 6683334.166666666
-unsigned int mul16u::b
-unsigned int mul16u::b#0 // b zp[2]:16 10001.0
-unsigned long mul16u::mb
-unsigned long mul16u::mb#0 // mb zp[4]:6 200002.0
-unsigned long mul16u::mb#1 // mb zp[4]:6 2.0000002E7
-unsigned long mul16u::mb#2 // mb zp[4]:6 4300000.571428571
-unsigned long mul16u::res
-unsigned long mul16u::res#1 // res zp[4]:2 2.0000002E7
-unsigned long mul16u::res#2 // res zp[4]:2 5001667.333333333
-unsigned long mul16u::res#6 // res zp[4]:2 1.0000001E7
-unsigned long mul16u::return
-unsigned long mul16u::return#0 // return zp[4]:2 20002.0
-unsigned int mulu16_sel(unsigned int v1 , unsigned int v2 , char select)
-unsigned long mulu16_sel::$0 // zp[4]:2 20002.0
-unsigned long mulu16_sel::$1 // zp[4]:2 20002.0
-unsigned int mulu16_sel::return
-unsigned int mulu16_sel::return#0 // return zp[2]:10 2002.0
-unsigned int mulu16_sel::return#1 // return_1 zp[2]:14 2002.0
-unsigned int mulu16_sel::return#10 // return_1 zp[2]:14 2002.0
-unsigned int mulu16_sel::return#11 // return zp[2]:10 2002.0
-unsigned int mulu16_sel::return#12 // return zp[2]:10 2143.714285714286
-unsigned int mulu16_sel::return#2 // return zp[2]:10 2002.0
-char mulu16_sel::select
-char mulu16_sel::select#5 // reg byte x 1666.8333333333333
-unsigned int mulu16_sel::v1
-unsigned int mulu16_sel::v1#0 // v1 zp[2]:14 1001.0
-unsigned int mulu16_sel::v1#1 // v1 zp[2]:14 1001.0
-unsigned int mulu16_sel::v1#2 // v1 zp[2]:14 2002.0
-unsigned int mulu16_sel::v1#3 // v1 zp[2]:14 1001.0
-unsigned int mulu16_sel::v1#4 // v1 zp[2]:14 1001.0
-unsigned int mulu16_sel::v1#5 // v1 zp[2]:14 15006.0
-unsigned int mulu16_sel::v2
-unsigned int mulu16_sel::v2#0 // v2 zp[2]:16 2002.0
-unsigned int mulu16_sel::v2#1 // v2 zp[2]:16 2002.0
-unsigned int mulu16_sel::v2#3 // v2 zp[2]:16 2002.0
-unsigned int mulu16_sel::v2#4 // v2 zp[2]:16 2002.0
-unsigned int mulu16_sel::v2#5 // v2 zp[2]:16 7002.5
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // reg byte a 20002.0
-char print_char::ch#3 // reg byte a 20002.0
-char print_char::ch#4 // reg byte a 20002.0
-char print_char::ch#5 // reg byte a 130004.0
-char *print_char_cursor
-char *print_char_cursor#1 // print_char_cursor zp[2]:12 2875.0
-char *print_char_cursor#12 // print_char_cursor zp[2]:12 5000.576923076923
-char *print_char_cursor#20 // print_char_cursor zp[2]:12 6.6000000000000005
-char *print_char_cursor#36 // print_char_cursor zp[2]:12 115103.5
-char *print_char_cursor#54 // print_char_cursor zp[2]:12 44.8
-char *print_char_cursor#58 // print_char_cursor zp[2]:12 123.0
-void print_cls()
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_screen
-__constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_sint(int w)
-int print_sint::w
-int print_sint::w#0 // w zp[2]:26 202.0
-int print_sint::w#1 // w zp[2]:26 52.33333333333333
-int print_sint::w#4 // w zp[2]:26 202.0
-void print_str(char *str)
-char *print_str::str
-char *print_str::str#0 // str zp[2]:18 20002.0
-char *print_str::str#3 // str zp[2]:18 10026.25
-char *print_str::str#6 // str zp[2]:18 101.0
-void print_uchar(char b)
-char print_uchar::$0 // reg byte a 20002.0
-char print_uchar::$2 // reg byte x 20002.0
-char print_uchar::b
-char print_uchar::b#0 // reg byte x 2002.0
-char print_uchar::b#1 // reg byte x 2002.0
-char print_uchar::b#2 // reg byte x 5501.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:26 701.0
-unsigned int rem16u
-unsigned int rem16u#14 // rem16u zp[2]:14 220.39999999999998
-int sin16s(unsigned long x)
-unsigned long sin16s::$4 // zp[4]:2 2002.0
-char sin16s::isUpper
-char sin16s::isUpper#2 // reg byte y 30.333333333333332
-int sin16s::return
-int sin16s::return#0 // return zp[2]:24 202.0
-int sin16s::return#1 // return zp[2]:24 701.0
-int sin16s::return#5 // return zp[2]:24 2002.0
-int sin16s::sinx
-int sin16s::sinx#1 // sinx zp[2]:24 2002.0
-unsigned int sin16s::usinx
-unsigned int sin16s::usinx#0 // usinx zp[2]:24 166.83333333333334
-unsigned int sin16s::usinx#1 // usinx zp[2]:24 500.5
-unsigned long sin16s::x
-unsigned long sin16s::x#0 // x zp[4]:20 1552.0
-unsigned long sin16s::x#1 // x zp[4]:20 2002.0
-unsigned long sin16s::x#2 // x zp[4]:20 2002.0
-unsigned long sin16s::x#4 // x zp[4]:20 2502.5
-unsigned long sin16s::x#6 // x zp[4]:20 3003.0
-unsigned int sin16s::x1
-unsigned int sin16s::x1#0 // x1 zp[2]:12 318.5
-unsigned int sin16s::x2
-unsigned int sin16s::x2#0 // x2 zp[2]:14 2002.0
-unsigned int sin16s::x3
-unsigned int sin16s::x3#0 // x3 zp[2]:14 500.5
-unsigned int sin16s::x3_6
-unsigned int sin16s::x3_6#0 // x3_6 zp[2]:10 2002.0
-unsigned int sin16s::x4
-unsigned int sin16s::x4#0 // x4 zp[2]:14 2002.0
-unsigned int sin16s::x5
-unsigned int sin16s::x5#0 // x5 zp[2]:10 2002.0
-unsigned int sin16s::x5_128
-unsigned int sin16s::x5_128#0 // x5_128 zp[2]:10 2002.0
-void sin16s_gen(int *sintab , unsigned int wavelength)
-int sin16s_gen::$2 // zp[2]:24 202.0
-unsigned int sin16s_gen::i
-unsigned int sin16s_gen::i#1 // i zp[2]:18 202.0
-unsigned int sin16s_gen::i#2 // i zp[2]:18 33.666666666666664
-int *sin16s_gen::sintab
-int *sin16s_gen::sintab#0 // sintab zp[2]:26 67.33333333333333
-int *sin16s_gen::sintab#2 // sintab zp[2]:26 43.285714285714285
-unsigned long sin16s_gen::step
-unsigned long sin16s_gen::step#0 // step zp[4]:32 10.181818181818182
-unsigned int sin16s_gen::wavelength
-unsigned long sin16s_gen::x
-unsigned long sin16s_gen::x#1 // x zp[4]:28 101.0
-unsigned long sin16s_gen::x#2 // x zp[4]:28 37.875
 
-zp[2]:36 [ main::st1#2 main::st1#1 ]
-zp[4]:28 [ sin16s_gen::x#2 sin16s_gen::x#1 ]
-zp[2]:18 [ print_str::str#3 print_str::str#6 print_str::str#0 sin16s_gen::i#2 sin16s_gen::i#1 ]
-zp[2]:26 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 sin16s_gen::sintab#2 sin16s_gen::sintab#0 ]
-reg byte y [ sin16s::isUpper#2 ]
-zp[4]:20 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ]
-zp[2]:24 [ memset::dst#2 memset::dst#1 sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ]
-reg byte a [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ]
-reg byte x [ divr16u::i#2 divr16u::i#1 ]
-zp[2]:14 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ]
-zp[2]:16 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ]
-reg byte x [ mulu16_sel::select#5 ]
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ]
-zp[4]:32 [ div32u16u::return#0 sin16s_gen::step#0 div32u16u::return#1 ]
-zp[4]:2 [ sin16s::$4 mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ]
-zp[2]:12 [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ]
-zp[2]:10 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
-reg byte a [ divr16u::$1 ]
-reg byte a [ divr16u::$2 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
-reg byte a [ mul16u::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 19169
@@ -4576,7 +3643,7 @@ main: {
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
 // void sin16s_gen(__zp($1a) int *sintab, unsigned int wavelength)
 sin16s_gen: {
-    .label __2 = $18
+    .label sin16s_gen__2 = $18
     .label step = $20
     .label sintab = $1a
     // u[4.28]
@@ -4647,10 +3714,10 @@ sin16s_gen: {
     // *sintab++ = sin16s(x)
     // [28] *sin16s_gen::sintab#2 = sin16s_gen::$2 -- _deref_pwsz1=vwsz2 
     ldy #0
-    lda.z __2
+    lda.z sin16s_gen__2
     sta (sintab),y
     iny
-    lda.z __2+1
+    lda.z sin16s_gen__2+1
     sta (sintab),y
     // *sintab++ = sin16s(x);
     // [29] sin16s_gen::sintab#0 = sin16s_gen::sintab#2 + SIZEOF_INT -- pwsz1=pwsz1_plus_vbuc1 
@@ -4857,7 +3924,7 @@ div32u16u: {
 // result: signed int sin(x) s[0.15] - using the full range  -$7fff - $7fff
 // __zp($18) int sin16s(__zp($14) unsigned long x)
 sin16s: {
-    .label __4 = 2
+    .label sin16s__4 = 2
     .label x = $14
     .label return = $18
     .label x1 = $c
@@ -4957,30 +4024,30 @@ sin16s: {
     // [68] sin16s::$4 = sin16s::x#6 << 3 -- vduz1=vduz2_rol_3 
     lda.z x
     asl
-    sta.z __4
+    sta.z sin16s__4
     lda.z x+1
     rol
-    sta.z __4+1
+    sta.z sin16s__4+1
     lda.z x+2
     rol
-    sta.z __4+2
+    sta.z sin16s__4+2
     lda.z x+3
     rol
-    sta.z __4+3
-    asl.z __4
-    rol.z __4+1
-    rol.z __4+2
-    rol.z __4+3
-    asl.z __4
-    rol.z __4+1
-    rol.z __4+2
-    rol.z __4+3
+    sta.z sin16s__4+3
+    asl.z sin16s__4
+    rol.z sin16s__4+1
+    rol.z sin16s__4+2
+    rol.z sin16s__4+3
+    asl.z sin16s__4
+    rol.z sin16s__4+1
+    rol.z sin16s__4+2
+    rol.z sin16s__4+3
     // unsigned int x1 = WORD1(x<<3)
     // [69] sin16s::x1#0 = word1  sin16s::$4 -- vwuz1=_word1_vduz2 
     // sinx = x - x^3/6 + x5/128;
-    lda.z __4+2
+    lda.z sin16s__4+2
     sta.z x1
-    lda.z __4+3
+    lda.z sin16s__4+3
     sta.z x1+1
     // unsigned int x2 = mulu16_sel(x1, x1, 0)
     // [70] mulu16_sel::v1#0 = sin16s::x1#0 -- vwuz1=vwuz2 
@@ -5346,8 +4413,8 @@ divr16u: {
 // The select parameter indicates how many of the highest bits of the 32-bit result to skip
 // __zp($a) unsigned int mulu16_sel(__zp($e) unsigned int v1, __zp($10) unsigned int v2, __register(X) char select)
 mulu16_sel: {
-    .label __0 = 2
-    .label __1 = 2
+    .label mulu16_sel__0 = 2
+    .label mulu16_sel__1 = 2
     .label v1 = $e
     .label v2 = $10
     .label return = $a
@@ -5369,18 +4436,18 @@ mulu16_sel: {
     cpx #0
     beq !e+
   !:
-    asl.z __1
-    rol.z __1+1
-    rol.z __1+2
-    rol.z __1+3
+    asl.z mulu16_sel__1
+    rol.z mulu16_sel__1+1
+    rol.z mulu16_sel__1+2
+    rol.z mulu16_sel__1+3
     dex
     bne !-
   !e:
     // WORD1(mul16u(v1, v2)<<select)
     // [142] mulu16_sel::return#12 = word1  mulu16_sel::$1 -- vwuz1=_word1_vduz2 
-    lda.z __1+2
+    lda.z mulu16_sel__1+2
     sta.z return
-    lda.z __1+3
+    lda.z mulu16_sel__1+3
     sta.z return+1
     // mulu16_sel::@return
     // }
@@ -5515,3 +4582,21 @@ mul16u: {
 .segment Data
   print_hextab: .text "0123456789abcdef"
 
+
+ZERO PAGE TABLE
+
+zp[2]:36 [ main::st1#2 main::st1#1 ]
+zp[4]:28 [ sin16s_gen::x#2 sin16s_gen::x#1 ]
+zp[2]:18 [ print_str::str#3 print_str::str#6 print_str::str#0 sin16s_gen::i#2 sin16s_gen::i#1 ]
+zp[2]:26 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 sin16s_gen::sintab#2 sin16s_gen::sintab#0 ]
+zp[4]:20 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ]
+zp[2]:24 [ memset::dst#2 memset::dst#1 sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ]
+zp[2]:14 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ]
+zp[2]:16 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ]
+zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ]
+zp[4]:32 [ div32u16u::return#0 sin16s_gen::step#0 div32u16u::return#1 ]
+zp[4]:2 [ sin16s::$4 mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ]
+zp[2]:12 [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ]
+zp[2]:10 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
+
+Maximum zeropage register consumed: 36 (0x24)

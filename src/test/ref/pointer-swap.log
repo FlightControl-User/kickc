@@ -153,114 +153,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant char buffer1[$a] = { fill( $a, 0) }
-__constant char buffer2[$a] = { fill( $a, 0) }
-__constant char hextab[] = "0123456789abcdef"z
-void main()
-char *newbuffer
-char *newbuffer#0
-char *newbuffer#1
-char *newbuffer#10
-char *newbuffer#11
-char *newbuffer#12
-char *newbuffer#13
-char *newbuffer#14
-char *newbuffer#15
-char *newbuffer#16
-char *newbuffer#17
-char *newbuffer#18
-char *newbuffer#19
-char *newbuffer#2
-char *newbuffer#20
-char *newbuffer#21
-char *newbuffer#3
-char *newbuffer#4
-char *newbuffer#5
-char *newbuffer#6
-char *newbuffer#7
-char *newbuffer#8
-char *newbuffer#9
-char *oldbuffer
-char *oldbuffer#0
-char *oldbuffer#1
-char *oldbuffer#10
-char *oldbuffer#11
-char *oldbuffer#12
-char *oldbuffer#13
-char *oldbuffer#14
-char *oldbuffer#15
-char *oldbuffer#16
-char *oldbuffer#17
-char *oldbuffer#18
-char *oldbuffer#19
-char *oldbuffer#2
-char *oldbuffer#20
-char *oldbuffer#21
-char *oldbuffer#3
-char *oldbuffer#4
-char *oldbuffer#5
-char *oldbuffer#6
-char *oldbuffer#7
-char *oldbuffer#8
-char *oldbuffer#9
-void print()
-number print::$0
-number print::$1
-number print::$2
-char print::$3
-char print::$4
-char print::$5
-char *screen
-char *screen#0
-char *screen#1
-char *screen#10
-char *screen#11
-char *screen#12
-char *screen#13
-char *screen#14
-char *screen#15
-char *screen#16
-char *screen#17
-char *screen#18
-char *screen#19
-char *screen#2
-char *screen#20
-char *screen#21
-char *screen#22
-char *screen#23
-char *screen#24
-char *screen#25
-char *screen#3
-char *screen#4
-char *screen#5
-char *screen#6
-char *screen#7
-char *screen#8
-char *screen#9
-void swap()
-char *tempbuffer
-char *tempbuffer#0
-char *tempbuffer#1
-char *tempbuffer#10
-char *tempbuffer#11
-char *tempbuffer#12
-char *tempbuffer#13
-char *tempbuffer#14
-char *tempbuffer#15
-char *tempbuffer#16
-char *tempbuffer#17
-char *tempbuffer#18
-char *tempbuffer#19
-char *tempbuffer#2
-char *tempbuffer#20
-char *tempbuffer#3
-char *tempbuffer#4
-char *tempbuffer#5
-char *tempbuffer#6
-char *tempbuffer#7
-char *tempbuffer#8
-char *tempbuffer#9
 
 Adding number conversion cast (unumber) $f in print::$0 = print::$3 & $f
 Adding number conversion cast (unumber) print::$0 in print::$0 = print::$3 & (unumber)$f
@@ -459,33 +351,6 @@ swap::@return: scope:[swap]  from swap
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *newbuffer
-char *newbuffer#0 // 2.375
-char *newbuffer#22 // 11.0
-char *newbuffer#23 // 4.0
-char *newbuffer#24 // 4.0
-char *newbuffer#9 // 2.75
-char *oldbuffer
-char *oldbuffer#22 // 22.0
-char *oldbuffer#9 // 1.5714285714285714
-void print()
-char print::$0 // 202.0
-char print::$1 // 202.0
-char print::$2 // 202.0
-char print::$3 // 202.0
-char print::$4 // 202.0
-char print::$5 // 202.0
-char *screen
-char *screen#0 // 7.0
-char *screen#12 // 41.5
-void swap()
-char *tempbuffer
-char *tempbuffer#0 // 3.0
-char *tempbuffer#21 // 7.333333333333333
-char *tempbuffer#22 // 2.0
-char *tempbuffer#23 // 2.0
-char *tempbuffer#9 // 11.0
 
 Initial phi equivalence classes
 [ tempbuffer#9 tempbuffer#21 ]
@@ -786,50 +651,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char buffer1[$a] = { fill( $a, 0) }
-__constant char buffer2[$a] = { fill( $a, 0) }
-__constant char hextab[] = "0123456789abcdef"z
-void main()
-char *newbuffer
-char *newbuffer#0 // newbuffer zp[2]:10 2.375
-char *newbuffer#22 // newbuffer_1 zp[2]:8 11.0
-char *newbuffer#23 // newbuffer zp[2]:10 4.0
-char *newbuffer#24 // newbuffer zp[2]:10 4.0
-char *newbuffer#9 // newbuffer_1 zp[2]:8 2.75
-char *oldbuffer
-char *oldbuffer#22 // oldbuffer zp[2]:4 22.0
-char *oldbuffer#9 // oldbuffer zp[2]:4 1.5714285714285714
-void print()
-char print::$0 // reg byte a 202.0
-char print::$1 // reg byte a 202.0
-char print::$2 // reg byte a 202.0
-char print::$3 // reg byte a 202.0
-char print::$4 // reg byte a 202.0
-char print::$5 // reg byte a 202.0
-char *screen
-char *screen#0 // screen zp[2]:2 7.0
-char *screen#12 // screen zp[2]:2 41.5
-void swap()
-char *tempbuffer
-char *tempbuffer#0 // tempbuffer zp[2]:12 3.0
-char *tempbuffer#21 // tempbuffer_1 zp[2]:6 7.333333333333333
-char *tempbuffer#22 // tempbuffer zp[2]:12 2.0
-char *tempbuffer#23 // tempbuffer zp[2]:12 2.0
-char *tempbuffer#9 // tempbuffer_1 zp[2]:6 11.0
 
-zp[2]:6 [ tempbuffer#9 tempbuffer#21 ]
-zp[2]:2 [ screen#12 screen#0 ]
-zp[2]:8 [ newbuffer#9 newbuffer#22 ]
-zp[2]:4 [ oldbuffer#9 oldbuffer#22 ]
-zp[2]:12 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
-zp[2]:10 [ newbuffer#0 newbuffer#23 newbuffer#24 ]
-reg byte a [ print::$3 ]
-reg byte a [ print::$0 ]
-reg byte a [ print::$4 ]
-reg byte a [ print::$1 ]
-reg byte a [ print::$5 ]
-reg byte a [ print::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 264
@@ -1017,3 +841,14 @@ swap: {
   buffer2: .fill $a, 0
   hextab: .text "0123456789abcdef"
 
+
+ZERO PAGE TABLE
+
+zp[2]:6 [ tempbuffer#9 tempbuffer#21 ]
+zp[2]:2 [ screen#12 screen#0 ]
+zp[2]:8 [ newbuffer#9 newbuffer#22 ]
+zp[2]:4 [ oldbuffer#9 oldbuffer#22 ]
+zp[2]:12 [ tempbuffer#0 tempbuffer#22 tempbuffer#23 ]
+zp[2]:10 [ newbuffer#0 newbuffer#23 newbuffer#24 ]
+
+Maximum zeropage register consumed: 12 (0xc)

@@ -100,59 +100,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-bool cond(char b)
-bool cond::$0
-char cond::b
-char cond::b#0
-char cond::b#1
-bool cond::return
-bool cond::return#0
-bool cond::return#1
-bool cond::return#2
-bool cond::return#3
-bool cond::return#4
-char m1(char i)
-number m1::$0
-char m1::i
-char m1::i#0
-char m1::i#1
-char m1::return
-char m1::return#0
-char m1::return#1
-char m1::return#2
-char m1::return#3
-char m1::return#4
-char m2(char i)
-number m2::$0
-char m2::i
-char m2::i#0
-char m2::i#1
-char m2::return
-char m2::return#0
-char m2::return#1
-char m2::return#2
-char m2::return#3
-char m2::return#4
-void main()
-bool main::$0
-char main::$1
-char main::$2
-char main::$3
-char main::$4
-char main::$5
-bool main::$6
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
 
 Adding number conversion cast (unumber) 5 in cond::$0 = cond::b#1 < 5
 Adding number conversion cast (unumber) 5 in m1::$0 = 5 + m1::i#1
@@ -288,32 +235,6 @@ m1::@return: scope:[m1]  from m1
 
 
 VARIABLE REGISTER WEIGHTS
-bool cond(char b)
-char cond::b
-char cond::b#0 // 112.0
-bool cond::return
-bool cond::return#0 // 22.0
-bool cond::return#1 // 37.33333333333333
-char m1(char i)
-char m1::i
-char m1::i#0 // 112.0
-char m1::return
-char m1::return#0 // 22.0
-char m1::return#1 // 37.33333333333333
-char m2(char i)
-char m2::i
-char m2::i#0 // 112.0
-char m2::return
-char m2::return#0 // 22.0
-char m2::return#1 // 37.33333333333333
-void main()
-bool main::$0 // 22.0
-char main::$2 // 22.0
-char main::$4 // 22.0
-char main::$5 // 33.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 4.125
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -539,47 +460,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-bool cond(char b)
-char cond::b
-char cond::b#0 // reg byte a 112.0
-bool cond::return
-bool cond::return#0 // reg byte a 22.0
-bool cond::return#1 // reg byte a 37.33333333333333
-char m1(char i)
-char m1::i
-char m1::i#0 // reg byte a 112.0
-char m1::return
-char m1::return#0 // reg byte a 22.0
-char m1::return#1 // reg byte a 37.33333333333333
-char m2(char i)
-char m2::i
-char m2::i#0 // reg byte a 112.0
-char m2::return
-char m2::return#0 // reg byte a 22.0
-char m2::return#1 // reg byte a 37.33333333333333
-void main()
-bool main::$0 // reg byte a 22.0
-char main::$2 // reg byte a 22.0
-char main::$4 // reg byte a 22.0
-char main::$5 // reg byte a 33.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 4.125
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$5 main::$4 main::$2 ]
-reg byte a [ cond::b#0 ]
-reg byte a [ cond::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ m2::i#0 ]
-reg byte a [ m2::return#0 ]
-reg byte a [ m1::i#0 ]
-reg byte a [ m1::return#0 ]
-reg byte a [ cond::return#1 ]
-reg byte a [ m2::return#1 ]
-reg byte a [ m1::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 490
@@ -699,3 +582,8 @@ m1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

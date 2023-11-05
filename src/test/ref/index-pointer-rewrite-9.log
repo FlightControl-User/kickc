@@ -41,28 +41,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_BALL_POS = 0
-__constant char OFFSET_STRUCT_BALL_SYM = 2
-__constant char OFFSET_STRUCT_BALL_VEL = 1
-__constant char SIZEOF_STRUCT_BALL = 3
-void __start()
-__constant struct Ball balls[$19] = { fill( $19, 0) }
-void main()
-bool main::$0
-unsigned int main::$1
-unsigned int main::$2
-unsigned int main::$3
-char *main::$4
-char *main::$5
-char *main::$6
-char *main::$7
-char *main::$8
-char *main::$9
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-unsigned int main::i#3
 
 Adding number conversion cast (unumber) $19 in main::$0 = main::i#2 < $19
 Adding number conversion cast (unumber) $a in main::$8[OFFSET_STRUCT_BALL_VEL] = main::$7[OFFSET_STRUCT_BALL_VEL] + $a
@@ -148,13 +126,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::$10 // 22.0
-unsigned int main::$2 // 22.0
-char *main::$8 // 25.666666666666668
-unsigned int main::i
-unsigned int main::i#1 // 22.0
-unsigned int main::i#2 // 6.875
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -215,10 +186,10 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __2 = 2
-    .label __8 = 2
+    .label main__2 = 2
+    .label main__8 = 2
     .label i = 4
-    .label __10 = 2
+    .label main__10 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -246,44 +217,44 @@ main: {
     // [4] main::$10 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __10
+    sta.z main__10
     lda.z i+1
     rol
-    sta.z __10+1
+    sta.z main__10+1
     // [5] main::$2 = main::$10 + main::i#2 -- vwuz1=vwuz1_plus_vwuz2 
     clc
-    lda.z __2
+    lda.z main__2
     adc.z i
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc.z i+1
-    sta.z __2+1
+    sta.z main__2+1
     // [6] main::$8 = (char *)balls + main::$2 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<balls
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>balls
-    sta.z __8+1
+    sta.z main__8+1
     // [7] *main::$8 = *main::$8 + main::$8[OFFSET_STRUCT_BALL_VEL] -- _deref_pbuz1=_deref_pbuz1_plus_pbuz1_derefidx_vbuc1 
     ldy #0
-    lda (__8),y
+    lda (main__8),y
     ldy #OFFSET_STRUCT_BALL_VEL
     clc
-    adc (__8),y
+    adc (main__8),y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // [8] main::$8[OFFSET_STRUCT_BALL_VEL] = main::$8[OFFSET_STRUCT_BALL_VEL] + $a -- pbuz1_derefidx_vbuc1=pbuz1_derefidx_vbuc1_plus_vbuc2 
     lda #$a
     ldy #OFFSET_STRUCT_BALL_VEL
     clc
-    adc (__8),y
-    sta (__8),y
+    adc (main__8),y
+    sta (main__8),y
     // [9] main::$8[OFFSET_STRUCT_BALL_SYM] = '*' -- pbuz1_derefidx_vbuc1=vbuc2 
     lda #'*'
     ldy #OFFSET_STRUCT_BALL_SYM
-    sta (__8),y
+    sta (main__8),y
     // [10] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -310,20 +281,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_BALL_SYM = 2
-__constant char OFFSET_STRUCT_BALL_VEL = 1
-__constant struct Ball balls[$19] = { fill( $19, 0) }
-void main()
-unsigned int main::$10 // zp[2]:2 22.0
-unsigned int main::$2 // zp[2]:2 22.0
-char *main::$8 // zp[2]:2 25.666666666666668
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:4 22.0
-unsigned int main::i#2 // i zp[2]:4 6.875
 
-zp[2]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::$10 main::$2 main::$8 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1436
@@ -346,10 +306,10 @@ Score: 1436
 .segment Code
   // main
 main: {
-    .label __2 = 2
-    .label __8 = 2
+    .label main__2 = 2
+    .label main__8 = 2
     .label i = 4
-    .label __10 = 2
+    .label main__10 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -375,46 +335,46 @@ main: {
     // [4] main::$10 = main::i#2 << 1 -- vwuz1=vwuz2_rol_1 
     lda.z i
     asl
-    sta.z __10
+    sta.z main__10
     lda.z i+1
     rol
-    sta.z __10+1
+    sta.z main__10+1
     // [5] main::$2 = main::$10 + main::i#2 -- vwuz1=vwuz1_plus_vwuz2 
     clc
-    lda.z __2
+    lda.z main__2
     adc.z i
-    sta.z __2
-    lda.z __2+1
+    sta.z main__2
+    lda.z main__2+1
     adc.z i+1
-    sta.z __2+1
+    sta.z main__2+1
     // [6] main::$8 = (char *)balls + main::$2 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<balls
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>balls
-    sta.z __8+1
+    sta.z main__8+1
     // [7] *main::$8 = *main::$8 + main::$8[OFFSET_STRUCT_BALL_VEL] -- _deref_pbuz1=_deref_pbuz1_plus_pbuz1_derefidx_vbuc1 
     ldy #0
-    lda (__8),y
+    lda (main__8),y
     ldy #OFFSET_STRUCT_BALL_VEL
     clc
-    adc (__8),y
+    adc (main__8),y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // balls[i].vel += 10
     // [8] main::$8[OFFSET_STRUCT_BALL_VEL] = main::$8[OFFSET_STRUCT_BALL_VEL] + $a -- pbuz1_derefidx_vbuc1=pbuz1_derefidx_vbuc1_plus_vbuc2 
     lda #$a
     ldy #OFFSET_STRUCT_BALL_VEL
     clc
-    adc (__8),y
-    sta (__8),y
+    adc (main__8),y
+    sta (main__8),y
     // balls[i].sym ='*'
     // [9] main::$8[OFFSET_STRUCT_BALL_SYM] = '*' -- pbuz1_derefidx_vbuc1=vbuc2 
     lda #'*'
     ldy #OFFSET_STRUCT_BALL_SYM
-    sta (__8),y
+    sta (main__8),y
     // for(unsigned short i=0;i<NUM_BALLS;i++)
     // [10] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -429,3 +389,10 @@ main: {
 .segment Data
   balls: .fill 3*$19, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::i#2 main::i#1 ]
+zp[2]:2 [ main::$10 main::$2 main::$8 ]
+
+Maximum zeropage register consumed: 4 (0x4)

@@ -15,7 +15,7 @@ main: {
     // Move the entities
     .label line = 5
     .label i = 2
-    .label __11 = 3
+    .label main__11 = 3
     // asm
     sei
   // Wait for raster refresh
@@ -74,14 +74,14 @@ main: {
     clc
     lda.z line
     adc entities,x
-    sta.z __11
+    sta.z main__11
     lda.z line+1
     adc entities+1,x
-    sta.z __11+1
+    sta.z main__11+1
     // Draw symbol
     lda #'*'
     ldy #0
-    sta (__11),y
+    sta (main__11),y
     // line +=40
     // Next line
     lda #$28

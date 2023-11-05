@@ -30,15 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char TABLE[$a] = { fill( $a, 0) }
-void __start()
-void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -91,10 +82,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 18.333333333333332
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -165,14 +152,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char TABLE[$a] = { fill( $a, 0) }
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 18.333333333333332
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 191
@@ -219,3 +201,8 @@ main: {
 .segment Data
   TABLE: .fill $a, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

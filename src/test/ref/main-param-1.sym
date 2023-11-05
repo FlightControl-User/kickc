@@ -1,6 +1,3 @@
-int main(int argc , char **argv)
-__constant char *main::SCREEN = (char *) 1024
-int main::argc
-char **main::argv
-int main::return
 
+
+Maximum zeropage register consumed: 0 (0x0)

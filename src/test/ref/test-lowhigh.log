@@ -390,263 +390,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-void __start()
-void main()
-bool main::$1
-unsigned int main::$10
-unsigned int main::$13
-char main::$16
-char main::$19
-char main::$22
-char main::$25
-unsigned int main::$28
-unsigned int main::$29
-unsigned int main::$3
-number main::$4
-unsigned int main::$6
-number main::$7
-unsigned long main::dw
-unsigned long main::dw#0
-unsigned long main::dw#1
-unsigned long main::dw#10
-unsigned long main::dw#11
-unsigned long main::dw#12
-unsigned long main::dw#13
-unsigned long main::dw#14
-unsigned long main::dw#15
-unsigned long main::dw#16
-unsigned long main::dw#17
-unsigned long main::dw#2
-unsigned long main::dw#3
-unsigned long main::dw#4
-unsigned long main::dw#5
-unsigned long main::dw#6
-unsigned long main::dw#7
-unsigned long main::dw#8
-unsigned long main::dw#9
-unsigned long main::dw2
-unsigned long main::dw2#0
-unsigned long main::dw2#1
-unsigned long main::dw2#10
-unsigned long main::dw2#11
-unsigned long main::dw2#12
-unsigned long main::dw2#13
-unsigned long main::dw2#14
-unsigned long main::dw2#2
-unsigned long main::dw2#3
-unsigned long main::dw2#4
-unsigned long main::dw2#5
-unsigned long main::dw2#6
-unsigned long main::dw2#7
-unsigned long main::dw2#8
-unsigned long main::dw2#9
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0
-char print_char::ch#1
-char print_char::ch#2
-char print_char::ch#3
-char print_char::ch#4
-char print_char::ch#5
-char print_char::ch#6
-char print_char::ch#7
-char print_char::ch#8
-char *print_char_cursor
-char *print_char_cursor#0
-char *print_char_cursor#1
-char *print_char_cursor#10
-char *print_char_cursor#11
-char *print_char_cursor#12
-char *print_char_cursor#13
-char *print_char_cursor#14
-char *print_char_cursor#15
-char *print_char_cursor#16
-char *print_char_cursor#17
-char *print_char_cursor#18
-char *print_char_cursor#19
-char *print_char_cursor#2
-char *print_char_cursor#20
-char *print_char_cursor#21
-char *print_char_cursor#22
-char *print_char_cursor#23
-char *print_char_cursor#24
-char *print_char_cursor#25
-char *print_char_cursor#26
-char *print_char_cursor#27
-char *print_char_cursor#28
-char *print_char_cursor#29
-char *print_char_cursor#3
-char *print_char_cursor#30
-char *print_char_cursor#31
-char *print_char_cursor#32
-char *print_char_cursor#33
-char *print_char_cursor#34
-char *print_char_cursor#35
-char *print_char_cursor#36
-char *print_char_cursor#37
-char *print_char_cursor#38
-char *print_char_cursor#39
-char *print_char_cursor#4
-char *print_char_cursor#40
-char *print_char_cursor#41
-char *print_char_cursor#42
-char *print_char_cursor#43
-char *print_char_cursor#44
-char *print_char_cursor#45
-char *print_char_cursor#46
-char *print_char_cursor#47
-char *print_char_cursor#48
-char *print_char_cursor#49
-char *print_char_cursor#5
-char *print_char_cursor#50
-char *print_char_cursor#51
-char *print_char_cursor#52
-char *print_char_cursor#53
-char *print_char_cursor#54
-char *print_char_cursor#55
-char *print_char_cursor#56
-char *print_char_cursor#57
-char *print_char_cursor#58
-char *print_char_cursor#59
-char *print_char_cursor#6
-char *print_char_cursor#60
-char *print_char_cursor#61
-char *print_char_cursor#62
-char *print_char_cursor#63
-char *print_char_cursor#64
-char *print_char_cursor#65
-char *print_char_cursor#66
-char *print_char_cursor#67
-char *print_char_cursor#68
-char *print_char_cursor#69
-char *print_char_cursor#7
-char *print_char_cursor#70
-char *print_char_cursor#71
-char *print_char_cursor#72
-char *print_char_cursor#73
-char *print_char_cursor#8
-char *print_char_cursor#9
-void print_cls()
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0
-char *print_line_cursor#1
-char *print_line_cursor#10
-char *print_line_cursor#11
-char *print_line_cursor#12
-char *print_line_cursor#13
-char *print_line_cursor#14
-char *print_line_cursor#15
-char *print_line_cursor#16
-char *print_line_cursor#17
-char *print_line_cursor#18
-char *print_line_cursor#19
-char *print_line_cursor#2
-char *print_line_cursor#20
-char *print_line_cursor#21
-char *print_line_cursor#22
-char *print_line_cursor#23
-char *print_line_cursor#24
-char *print_line_cursor#25
-char *print_line_cursor#26
-char *print_line_cursor#27
-char *print_line_cursor#28
-char *print_line_cursor#29
-char *print_line_cursor#3
-char *print_line_cursor#30
-char *print_line_cursor#31
-char *print_line_cursor#32
-char *print_line_cursor#33
-char *print_line_cursor#34
-char *print_line_cursor#35
-char *print_line_cursor#36
-char *print_line_cursor#4
-char *print_line_cursor#5
-char *print_line_cursor#6
-char *print_line_cursor#7
-char *print_line_cursor#8
-char *print_line_cursor#9
-void print_ln()
-char *print_ln::$0
-bool print_ln::$1
-char *print_screen
-char *print_screen#0
-char *print_screen#1
-char *print_screen#2
-char *print_screen#3
-char *print_screen#4
-char *print_screen#5
-char *print_screen#6
-char *print_screen#7
-void print_uchar(char b)
-char print_uchar::$0
-number print_uchar::$2
-char print_uchar::b
-char print_uchar::b#0
-char print_uchar::b#1
-char print_uchar::b#2
-char print_uchar::b#3
-char print_uchar::b#4
-char print_uchar::b#5
-char print_uchar::b#6
-char print_uchar::b#7
-void print_uint(unsigned int w)
-char print_uint::$0
-char print_uint::$2
-unsigned int print_uint::w
-unsigned int print_uint::w#0
-unsigned int print_uint::w#1
-unsigned int print_uint::w#2
-unsigned int print_uint::w#3
-unsigned int print_uint::w#4
-unsigned int print_uint::w#5
-void print_ulong(unsigned long dw)
-unsigned int print_ulong::$0
-unsigned int print_ulong::$2
-unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0
-unsigned long print_ulong::dw#1
-unsigned long print_ulong::dw#2
 
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#10 + $28
 Adding number conversion cast (unumber) 4 in print_uchar::$0 = print_uchar::b#6 >> 4
@@ -1125,68 +868,6 @@ memset::@2: scope:[memset]  from memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::$28 // 22.0
-unsigned int main::$29 // 22.0
-unsigned int main::$3 // 22.0
-unsigned int main::$6 // 22.0
-unsigned long main::dw
-unsigned long main::dw#1 // 11.0
-unsigned long main::dw#10 // 1.8333333333333335
-unsigned long main::dw2
-unsigned long main::dw2#1 // 7.333333333333333
-unsigned long main::dw2#10 // 3.52
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char *memset::dst
-char *memset::dst#1 // 2002.0
-char *memset::dst#2 // 1334.6666666666667
-char *memset::end
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // 20002.0
-char print_char::ch#1 // 20002.0
-char print_char::ch#8 // 120003.0
-char *print_char_cursor
-char *print_char_cursor#11 // 2635.5869565217386
-char *print_char_cursor#30 // 11.2
-char *print_char_cursor#45 // 110035.0
-char *print_char_cursor#67 // 612.5
-char *print_char_cursor#69 // 4015.6666666666656
-char *print_char_cursor#76 // 202.0
-void print_cls()
-char *print_line_cursor
-char *print_line_cursor#0 // 5004.166666666666
-char *print_line_cursor#10 // 20103.0
-char *print_line_cursor#16 // 3.1111111111111107
-char *print_line_cursor#38 // 20002.0
-char *print_line_cursor#39 // 22.0
-void print_ln()
-char *print_screen
-void print_uchar(char b)
-char print_uchar::$0 // 20002.0
-char print_uchar::$2 // 20002.0
-char print_uchar::b
-char print_uchar::b#0 // 2002.0
-char print_uchar::b#1 // 2002.0
-char print_uchar::b#2 // 22.0
-char print_uchar::b#3 // 22.0
-char print_uchar::b#4 // 22.0
-char print_uchar::b#5 // 22.0
-char print_uchar::b#6 // 5512.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // 101.0
-unsigned int print_uint::w#1 // 202.0
-unsigned int print_uint::w#2 // 22.0
-unsigned int print_uint::w#3 // 22.0
-unsigned int print_uint::w#4 // 742.0
-void print_ulong(unsigned long dw)
-unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // 53.25
 
 Initial phi equivalence classes
 [ main::dw#10 main::dw#1 ]
@@ -1366,10 +1047,10 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __3 = 8
-    .label __6 = 2
-    .label __28 = 8
-    .label __29 = 2
+    .label main__3 = 8
+    .label main__6 = 2
+    .label main__28 = 8
+    .label main__29 = 2
     .label dw2 = $a
     .label dw = $e
     // [1] call print_cls
@@ -1422,43 +1103,43 @@ main: {
   __b2:
     // [5] main::$3 = word1  main::dw#10 -- vwuz1=_word1_vduz2 
     lda.z dw+2
-    sta.z __3
+    sta.z main__3
     lda.z dw+3
-    sta.z __3+1
+    sta.z main__3+1
     // [6] main::$28 = main::$3 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __28
+    lda.z main__28
     clc
     adc #<$1111
-    sta.z __28
-    lda.z __28+1
+    sta.z main__28
+    lda.z main__28+1
     adc #>$1111
-    sta.z __28+1
+    sta.z main__28+1
     // [7] main::dw2#1 = main::dw#10 word1= main::$28 -- vduz1=vduz2_setword1_vwuz3 
     lda.z dw
     sta.z dw2
     lda.z dw+1
     sta.z dw2+1
-    lda.z __28
+    lda.z main__28
     sta.z dw2+2
-    lda.z __28+1
+    lda.z main__28+1
     sta.z dw2+3
     // [8] main::$6 = word0  main::dw#10 -- vwuz1=_word0_vduz2 
     lda.z dw
-    sta.z __6
+    sta.z main__6
     lda.z dw+1
-    sta.z __6+1
+    sta.z main__6+1
     // [9] main::$29 = main::$6 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __29
+    lda.z main__29
     clc
     adc #<$1111
-    sta.z __29
-    lda.z __29+1
+    sta.z main__29
+    lda.z main__29+1
     adc #>$1111
-    sta.z __29+1
+    sta.z main__29+1
     // [10] main::dw2#10 = main::dw2#1 word0= main::$29 -- vduz1=vduz1_setword0_vwuz2 
-    lda.z __29
+    lda.z main__29
     sta.z dw2
-    lda.z __29+1
+    lda.z main__29+1
     sta.z dw2+1
     // [11] print_ulong::dw#0 = main::dw2#10
     // [12] call print_ulong
@@ -1977,90 +1658,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-void main()
-unsigned int main::$28 // zp[2]:8 22.0
-unsigned int main::$29 // zp[2]:2 22.0
-unsigned int main::$3 // zp[2]:8 22.0
-unsigned int main::$6 // zp[2]:2 22.0
-unsigned long main::dw
-unsigned long main::dw#1 // dw zp[4]:14 11.0
-unsigned long main::dw#10 // dw zp[4]:14 1.8333333333333335
-unsigned long main::dw2
-unsigned long main::dw2#1 // dw2 zp[4]:10 7.333333333333333
-unsigned long main::dw2#10 // dw2 zp[4]:10 3.52
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-__constant char memset::c#0 = ' ' // c
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:6 2002.0
-char *memset::dst#2 // dst zp[2]:6 1334.6666666666667
-char *memset::end
-__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
-unsigned int memset::num
-__constant unsigned int memset::num#0 = $3e8 // num
-void *memset::return
-void *memset::str
-__constant void *memset::str#0 = (void *)print_screen#0 // str
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // reg byte a 20002.0
-char print_char::ch#1 // reg byte a 20002.0
-char print_char::ch#8 // reg byte a 120003.0
-char *print_char_cursor
-char *print_char_cursor#11 // print_char_cursor zp[2]:2 2635.5869565217386
-char *print_char_cursor#30 // print_char_cursor_1 zp[2]:6 11.2
-char *print_char_cursor#45 // print_char_cursor zp[2]:2 110035.0
-char *print_char_cursor#67 // print_char_cursor zp[2]:2 612.5
-char *print_char_cursor#69 // print_char_cursor zp[2]:2 4015.6666666666656
-char *print_char_cursor#76 // print_char_cursor zp[2]:2 202.0
-void print_cls()
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:6 5004.166666666666
-char *print_line_cursor#10 // print_line_cursor_1 zp[2]:4 20103.0
-char *print_line_cursor#16 // print_line_cursor_1 zp[2]:4 3.1111111111111107
-char *print_line_cursor#38 // print_line_cursor_1 zp[2]:4 20002.0
-char *print_line_cursor#39 // print_line_cursor_1 zp[2]:4 22.0
-void print_ln()
-char *print_screen
-__constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_uchar(char b)
-char print_uchar::$0 // reg byte a 20002.0
-char print_uchar::$2 // reg byte x 20002.0
-char print_uchar::b
-char print_uchar::b#0 // reg byte x 2002.0
-char print_uchar::b#1 // reg byte x 2002.0
-char print_uchar::b#2 // reg byte x 22.0
-char print_uchar::b#3 // reg byte x 22.0
-char print_uchar::b#4 // reg byte x 22.0
-char print_uchar::b#5 // reg byte x 22.0
-char print_uchar::b#6 // reg byte x 5512.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:8 101.0
-unsigned int print_uint::w#1 // w zp[2]:8 202.0
-unsigned int print_uint::w#2 // w zp[2]:8 22.0
-unsigned int print_uint::w#3 // w zp[2]:8 22.0
-unsigned int print_uint::w#4 // w zp[2]:8 742.0
-void print_ulong(unsigned long dw)
-unsigned long print_ulong::dw
-unsigned long print_ulong::dw#0 // dw zp[4]:10 53.25
 
-zp[4]:14 [ main::dw#10 main::dw#1 ]
-reg byte a [ print_char::ch#8 print_char::ch#0 print_char::ch#1 ]
-reg byte x [ print_uchar::b#6 print_uchar::b#3 print_uchar::b#4 print_uchar::b#5 print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-zp[2]:4 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ]
-zp[2]:6 [ memset::dst#2 memset::dst#1 print_char_cursor#30 print_line_cursor#0 ]
-zp[2]:8 [ main::$3 main::$28 print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ]
-zp[4]:10 [ main::dw2#1 main::dw2#10 print_ulong::dw#0 ]
-zp[2]:2 [ main::$6 main::$29 print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 8232
@@ -2088,10 +1688,10 @@ Score: 8232
 .segment Code
   // main
 main: {
-    .label __3 = 8
-    .label __6 = 2
-    .label __28 = 8
-    .label __29 = 2
+    .label main__3 = 8
+    .label main__6 = 2
+    .label main__28 = 8
+    .label main__29 = 2
     .label dw2 = $a
     .label dw = $e
     // print_cls()
@@ -2143,46 +1743,46 @@ main: {
     // WORD1(dw)
     // [5] main::$3 = word1  main::dw#10 -- vwuz1=_word1_vduz2 
     lda.z dw+2
-    sta.z __3
+    sta.z main__3
     lda.z dw+3
-    sta.z __3+1
+    sta.z main__3+1
     // WORD1(dw2) = WORD1(dw) + $1111
     // [6] main::$28 = main::$3 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __28
+    lda.z main__28
     clc
     adc #<$1111
-    sta.z __28
-    lda.z __28+1
+    sta.z main__28
+    lda.z main__28+1
     adc #>$1111
-    sta.z __28+1
+    sta.z main__28+1
     // [7] main::dw2#1 = main::dw#10 word1= main::$28 -- vduz1=vduz2_setword1_vwuz3 
     lda.z dw
     sta.z dw2
     lda.z dw+1
     sta.z dw2+1
-    lda.z __28
+    lda.z main__28
     sta.z dw2+2
-    lda.z __28+1
+    lda.z main__28+1
     sta.z dw2+3
     // WORD0(dw)
     // [8] main::$6 = word0  main::dw#10 -- vwuz1=_word0_vduz2 
     lda.z dw
-    sta.z __6
+    sta.z main__6
     lda.z dw+1
-    sta.z __6+1
+    sta.z main__6+1
     // WORD0(dw2) = WORD0(dw) + $1111
     // [9] main::$29 = main::$6 + $1111 -- vwuz1=vwuz1_plus_vwuc1 
-    lda.z __29
+    lda.z main__29
     clc
     adc #<$1111
-    sta.z __29
-    lda.z __29+1
+    sta.z main__29
+    lda.z main__29+1
     adc #>$1111
-    sta.z __29+1
+    sta.z main__29+1
     // [10] main::dw2#10 = main::dw2#1 word0= main::$29 -- vduz1=vduz1_setword0_vwuz2 
-    lda.z __29
+    lda.z main__29
     sta.z dw2
-    lda.z __29+1
+    lda.z main__29+1
     sta.z dw2+1
     // print_ulong(dw2)
     // [11] print_ulong::dw#0 = main::dw2#10
@@ -2561,3 +2161,14 @@ memset: {
 .segment Data
   print_hextab: .text "0123456789abcdef"
 
+
+ZERO PAGE TABLE
+
+zp[4]:14 [ main::dw#10 main::dw#1 ]
+zp[2]:4 [ print_line_cursor#10 print_line_cursor#16 print_line_cursor#39 print_line_cursor#38 ]
+zp[2]:6 [ memset::dst#2 memset::dst#1 print_char_cursor#30 print_line_cursor#0 ]
+zp[2]:8 [ main::$3 main::$28 print_uint::w#4 print_uint::w#2 print_uint::w#3 print_uint::w#0 print_uint::w#1 ]
+zp[4]:10 [ main::dw2#1 main::dw2#10 print_ulong::dw#0 ]
+zp[2]:2 [ main::$6 main::$29 print_char_cursor#67 print_char_cursor#45 print_char_cursor#11 print_char_cursor#69 print_char_cursor#76 ]
+
+Maximum zeropage register consumed: 14 (0xe)

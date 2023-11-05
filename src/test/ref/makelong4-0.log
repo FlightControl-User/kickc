@@ -85,57 +85,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void __start()
-void main()
-bool main::$0
-bool main::$1
-bool main::$2
-bool main::$3
-unsigned long main::$4
-__constant unsigned long * const main::SCREEN = (unsigned int *)$400
-char main::hihi
-char main::hihi#0
-char main::hihi#1
-char main::hihi#2
-char main::hihi#3
-char main::hilo
-char main::hilo#0
-char main::hilo#1
-char main::hilo#2
-char main::hilo#3
-char main::hilo#4
-char main::hilo#5
-char main::hilo#6
-char main::lohi
-char main::lohi#0
-char main::lohi#1
-char main::lohi#2
-char main::lohi#3
-char main::lohi#4
-char main::lohi#5
-char main::lohi#6
-char main::lohi#7
-char main::lohi#8
-char main::lohi#9
-char main::lolo
-char main::lolo#0
-char main::lolo#1
-char main::lolo#10
-char main::lolo#11
-char main::lolo#12
-char main::lolo#2
-char main::lolo#3
-char main::lolo#4
-char main::lolo#5
-char main::lolo#6
-char main::lolo#7
-char main::lolo#8
-char main::lolo#9
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::lolo#2 < $64
 Adding number conversion cast (unumber) $64 in main::$1 = main::lohi#2 < $64
@@ -267,25 +216,6 @@ main::@7: scope:[main]  from main::@6
 
 
 VARIABLE REGISTER WEIGHTS
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void main()
-unsigned long main::$4 // 10001.0
-char main::hihi
-char main::hihi#1 // 20002.0
-char main::hihi#2 // 6000.6
-char main::hilo
-char main::hilo#1 // 2002.0
-char main::hilo#2 // 375.375
-char main::lohi
-char main::lohi#1 // 202.0
-char main::lohi#2 // 27.545454545454547
-char main::lolo
-char main::lolo#1 // 22.0
-char main::lolo#2 // 2.357142857142857
 
 Initial phi equivalence classes
 [ main::lolo#2 main::lolo#1 ]
@@ -632,7 +562,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     .label lolo = 7
     .label lohi = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -718,19 +648,19 @@ main: {
   __b7:
     // [14] main::$4 = call MAKELONG4(main::hihi#2, main::hilo#2, main::lohi#2, main::lolo#2) -- vduz1=_makelong4_(vbuz2)_(vbuz3)_(vbuyy)_(vbuxx) 
     lda.z main.lolo
-    sta.z main.__4
+    sta.z main.main__4
     lda.z main.lohi
-    sta.z main.__4+1
-    sty.z main.__4+2
-    stx.z main.__4+3
+    sta.z main.main__4+1
+    sty.z main.main__4+2
+    stx.z main.main__4+3
     // [15] *main::SCREEN = main::$4 -- _deref_pduc1=vduz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+1
-    lda.z __4+2
+    lda.z main__4+2
     sta SCREEN+2
-    lda.z __4+3
+    lda.z main__4+3
     sta SCREEN+3
     // [16] main::hihi#1 = ++ main::hihi#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -771,33 +701,9 @@ Relabelling long label __b6_from___b4 to __b8
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-__intrinsic __intrinsiccall unsigned long MAKELONG4(char hihi , char hilo , char lohi , char lolo)
-char MAKELONG4::hihi
-char MAKELONG4::hilo
-char MAKELONG4::lohi
-char MAKELONG4::lolo
-void main()
-unsigned long main::$4 // zp[4]:2 10001.0
-__constant unsigned long * const main::SCREEN = (unsigned int *) 1024
-char main::hihi
-char main::hihi#1 // reg byte x 20002.0
-char main::hihi#2 // reg byte x 6000.6
-char main::hilo
-char main::hilo#1 // reg byte y 2002.0
-char main::hilo#2 // reg byte y 375.375
-char main::lohi
-char main::lohi#1 // lohi zp[1]:6 202.0
-char main::lohi#2 // lohi zp[1]:6 27.545454545454547
-char main::lolo
-char main::lolo#1 // lolo zp[1]:7 22.0
-char main::lolo#2 // lolo zp[1]:7 2.357142857142857
 
-zp[1]:7 [ main::lolo#2 main::lolo#1 ]
-zp[1]:6 [ main::lohi#2 main::lohi#1 ]
-reg byte y [ main::hilo#2 main::hilo#1 ]
-reg byte x [ main::hihi#2 main::hihi#1 ]
-zp[4]:2 [ main::$4 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 588761
@@ -818,7 +724,7 @@ Score: 588761
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     .label lolo = 7
     .label lohi = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -895,20 +801,20 @@ main: {
     // MAKELONG4(hihi, hilo, lohi, lolo)
     // [14] main::$4 = call MAKELONG4(main::hihi#2, main::hilo#2, main::lohi#2, main::lolo#2) -- vduz1=_makelong4_(vbuz2)_(vbuz3)_(vbuyy)_(vbuxx) 
     lda.z main.lolo
-    sta.z main.__4
+    sta.z main.main__4
     lda.z main.lohi
-    sta.z main.__4+1
-    sty.z main.__4+2
-    stx.z main.__4+3
+    sta.z main.main__4+1
+    sty.z main.main__4+2
+    stx.z main.main__4+3
     // *SCREEN = MAKELONG4(hihi, hilo, lohi, lolo)
     // [15] *main::SCREEN = main::$4 -- _deref_pduc1=vduz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+1
-    lda.z __4+2
+    lda.z main__4+2
     sta SCREEN+2
-    lda.z __4+3
+    lda.z main__4+3
     sta SCREEN+3
     // for(char hihi=0;hihi<100;hihi++)
     // [16] main::hihi#1 = ++ main::hihi#2 -- vbuxx=_inc_vbuxx 
@@ -919,3 +825,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:7 [ main::lolo#2 main::lolo#1 ]
+zp[1]:6 [ main::lohi#2 main::lohi#1 ]
+zp[4]:2 [ main::$4 ]
+
+Maximum zeropage register consumed: 7 (0x7)

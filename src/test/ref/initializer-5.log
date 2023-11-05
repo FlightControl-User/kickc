@@ -39,29 +39,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char SIZEOF_STRUCT_POINT = 3
-void __start()
-void main()
-char main::$0
-char main::$1
-bool main::$2
-char main::$3
-char main::$4
-char main::$5
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-__constant struct Point points[] = { { x: 1, y: 2 }, { x: 3, y: 4 }, { x: 5, y: 6 } }
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -141,19 +118,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 22.0
-char main::$1 // 22.0
-char main::$4 // 7.333333333333333
-char main::$6 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 4.0
-char main::idx
-char main::idx#1 // 11.0
-char main::idx#2 // 11.0
-char main::idx#3 // 7.333333333333333
-char main::idx#4 // 8.25
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -246,7 +210,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 3
+    .label main__4 = 3
     .label idx = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -270,16 +234,16 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // [4] main::SCREEN[main::idx#4] = ((char *)points)[main::$4] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
-    ldy.z __4
+    ldy.z main__4
     lda points,y
     ldy.z idx
     sta SCREEN,y
     // [5] main::idx#1 = ++ main::idx#4 -- vbuz1=_inc_vbuz1 
     inc.z idx
     // [6] main::$0 = byte0  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte0_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y,y
     // [7] main::SCREEN[main::idx#1] = main::$0 -- pbuc1_derefidx_vbuz1=vbuaa 
     ldy.z idx
@@ -287,7 +251,7 @@ main: {
     // [8] main::idx#2 = ++ main::idx#1 -- vbuz1=_inc_vbuz1 
     inc.z idx
     // [9] main::$1 = byte1  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte1_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y+1,y
     // [10] main::SCREEN[main::idx#2] = main::$1 -- pbuc1_derefidx_vbuz1=vbuaa 
     ldy.z idx
@@ -319,7 +283,7 @@ Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Replacing instruction ldx #0 with TAX
-Replacing instruction ldy.z __4 with TAY
+Replacing instruction ldy.z main__4 with TAY
 Replacing label __b1_from___b1 with __b1
 Removing instruction __b1_from___b1:
 Succesful ASM optimization Pass5RedundantLabelElimination
@@ -330,30 +294,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_POINT_Y = 1
-void main()
-char main::$0 // reg byte a 22.0
-char main::$1 // reg byte a 22.0
-char main::$4 // zp[1]:3 7.333333333333333
-char main::$6 // reg byte a 22.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 4.0
-char main::idx
-char main::idx#1 // idx zp[1]:2 11.0
-char main::idx#2 // idx zp[1]:2 11.0
-char main::idx#3 // idx zp[1]:2 7.333333333333333
-char main::idx#4 // idx zp[1]:2 8.25
-__constant struct Point points[] = { { x: 1, y: 2 }, { x: 3, y: 4 }, { x: 5, y: 6 } }
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[1]:2 [ main::idx#4 main::idx#3 main::idx#1 main::idx#2 ]
-reg byte a [ main::$6 ]
-zp[1]:3 [ main::$4 ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 896
@@ -375,7 +318,7 @@ Score: 896
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 3
+    .label main__4 = 3
     .label idx = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#4 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -396,7 +339,7 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // [4] main::SCREEN[main::idx#4] = ((char *)points)[main::$4] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
     tay
     lda points,y
@@ -407,7 +350,7 @@ main: {
     inc.z idx
     // BYTE0(points[i].y)
     // [6] main::$0 = byte0  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte0_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y,y
     // SCREEN[idx++] = BYTE0(points[i].y)
     // [7] main::SCREEN[main::idx#1] = main::$0 -- pbuc1_derefidx_vbuz1=vbuaa 
@@ -418,7 +361,7 @@ main: {
     inc.z idx
     // BYTE1(points[i].y)
     // [9] main::$1 = byte1  ((int *)points+OFFSET_STRUCT_POINT_Y)[main::$4] -- vbuaa=_byte1_pwsc1_derefidx_vbuz1 
-    ldy.z __4
+    ldy.z main__4
     lda points+OFFSET_STRUCT_POINT_Y+1,y
     // SCREEN[idx++] = BYTE1(points[i].y)
     // [10] main::SCREEN[main::idx#2] = main::$1 -- pbuc1_derefidx_vbuz1=vbuaa 
@@ -447,3 +390,10 @@ main: {
   .byte 5
   .word 6
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::idx#4 main::idx#3 main::idx#1 main::idx#2 ]
+zp[1]:3 [ main::$4 ]
+
+Maximum zeropage register consumed: 3 (0x3)

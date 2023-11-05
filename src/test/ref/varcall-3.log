@@ -49,20 +49,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant int * const BGCOL = (int *)$d020
-void __start()
-void main()
-int main::$0
-int main::$1
-int main::a
-int main::a#0
-int main::a#1
-int main::a#2
-__varcall int plus(int a , int b)
-int plus::$0
-__loadstore int plus::a
-__loadstore int plus::b
-__loadstore int plus::return
 
 Adding number conversion cast (snumber) $203 in plus::b = $203
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -129,15 +115,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-int main::a
-int main::a#1 // 2.6666666666666665
-int main::a#2 // 4.0
-__varcall int plus(int a , int b)
-int plus::$0 // 22.0
-__loadstore int plus::a // 3.75
-__loadstore int plus::b // 7.5
-__loadstore int plus::return // 3.75
 
 Initial phi equivalence classes
 Added variable plus::$0 to live range equivalence class [ plus::$0 ]
@@ -213,15 +190,15 @@ plus: {
     .label a = 2
     .label b = 4
     .label return = 2
-    .label __0 = 2
+    .label plus__0 = 2
     // [0] plus::$0 = plus::a + plus::b -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __0
+    lda.z plus__0
     adc.z b
-    sta.z __0
-    lda.z __0+1
+    sta.z plus__0
+    lda.z plus__0+1
     adc.z b+1
-    sta.z __0+1
+    sta.z plus__0+1
     // [1] plus::return = plus::$0
     jmp __breturn
     // plus::@return
@@ -291,20 +268,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant int * const BGCOL = (int *) 53280
-void main()
-int main::a
-int main::a#1 // a zp[2]:4 2.6666666666666665
-int main::a#2 // a_1 zp[2]:2 4.0
-__varcall int plus(int a , int b)
-int plus::$0 // zp[2]:2 22.0
-__loadstore int plus::a // zp[2]:2 3.75
-__loadstore int plus::b // zp[2]:4 7.5
-__loadstore int plus::return // zp[2]:2 3.75
 
-zp[2]:2 [ plus::$0 plus::return plus::a main::a#2 ]
-zp[2]:4 [ plus::b main::a#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 128
@@ -330,16 +296,16 @@ plus: {
     .label a = 2
     .label b = 4
     .label return = 2
-    .label __0 = 2
+    .label plus__0 = 2
     // a+b
     // [0] plus::$0 = plus::a + plus::b -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __0
+    lda.z plus__0
     adc.z b
-    sta.z __0
-    lda.z __0+1
+    sta.z plus__0
+    lda.z plus__0+1
     adc.z b+1
-    sta.z __0+1
+    sta.z plus__0+1
     // return a+b;
     // [1] plus::return = plus::$0
     // plus::@return
@@ -406,3 +372,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ plus::$0 plus::return plus::a main::a#2 ]
+zp[2]:4 [ plus::b main::a#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

@@ -92,54 +92,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void incw1()
-void incw2()
-void main()
-number main::$4
-number main::$5
-__constant unsigned int *main::SCREEN = (char *)$400
-unsigned int w1
-unsigned int w1#0
-unsigned int w1#1
-unsigned int w1#10
-unsigned int w1#11
-unsigned int w1#12
-unsigned int w1#13
-unsigned int w1#14
-unsigned int w1#15
-unsigned int w1#16
-unsigned int w1#17
-unsigned int w1#18
-unsigned int w1#2
-unsigned int w1#3
-unsigned int w1#4
-unsigned int w1#5
-unsigned int w1#6
-unsigned int w1#7
-unsigned int w1#8
-unsigned int w1#9
-unsigned int w2
-unsigned int w2#0
-unsigned int w2#1
-unsigned int w2#10
-unsigned int w2#11
-unsigned int w2#12
-unsigned int w2#13
-unsigned int w2#14
-unsigned int w2#15
-unsigned int w2#16
-unsigned int w2#17
-unsigned int w2#18
-unsigned int w2#2
-unsigned int w2#3
-unsigned int w2#4
-unsigned int w2#5
-unsigned int w2#6
-unsigned int w2#7
-unsigned int w2#8
-unsigned int w2#9
 
 Adding number conversion cast (unumber) 0 in main::$4 = 0 * SIZEOF_UNSIGNED_INT
 Adding number conversion cast (unumber) main::$4 in main::$4 = (unumber)0 * SIZEOF_UNSIGNED_INT
@@ -266,15 +218,6 @@ incw2::@return: scope:[incw2]  from incw2
 
 
 VARIABLE REGISTER WEIGHTS
-void incw1()
-void incw2()
-void main()
-unsigned int w1
-unsigned int w1#12 // 13.0
-unsigned int w1#13 // 1.6666666666666667
-unsigned int w2
-unsigned int w2#11 // 13.0
-unsigned int w2#12 // 1.875
 
 Initial phi equivalence classes
 [ w1#12 w1#13 ]
@@ -442,21 +385,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-void incw1()
-void incw2()
-void main()
-__constant unsigned int *main::SCREEN = (char *) 1024
-unsigned int w1
-unsigned int w1#12 // w1 zp[2]:4 13.0
-unsigned int w1#13 // w1 zp[2]:4 1.6666666666666667
-unsigned int w2
-unsigned int w2#11 // w2 zp[2]:2 13.0
-unsigned int w2#12 // w2 zp[2]:2 1.875
 
-zp[2]:4 [ w1#12 w1#13 ]
-zp[2]:2 [ w2#11 w2#12 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 110
@@ -559,3 +490,10 @@ incw2: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ w1#12 w1#13 ]
+zp[2]:2 [ w2#11 w2#12 ]
+
+Maximum zeropage register consumed: 4 (0x4)

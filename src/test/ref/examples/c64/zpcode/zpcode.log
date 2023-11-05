@@ -85,32 +85,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *BG_COLOR = (char *)$d020
-__constant char *RASTER = (char *)$d012
-void __start()
-void loop()
-bool loop::$1
-char loop::i
-char loop::i#0
-char loop::i#1
-char loop::i#2
-void main()
-bool main::$0
-bool main::$1
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__constant char *main::zpCode = (char *)&zpLoop
-__constant char zpCodeData[] = kickasm {{ .segmentout [segments="ZpCode"]
- }}
-void zpLoop()
-bool zpLoop::$1
-char zpLoop::i
-char zpLoop::i#0
-char zpLoop::i#1
-char zpLoop::i#2
 
 Adding number conversion cast (unumber) $14 in main::$0 = main::i#2 < $14
 Adding number conversion cast (unumber) $ff in main::$1 = *RASTER != $ff
@@ -257,18 +231,6 @@ loop::@return: scope:[loop]  from loop::@1
 null depth in calling loop Loop head: main::@3 tails: main::@6 blocks: main::@6 main::@5 main::@4 main::@3  in scope zpLoop
 
 VARIABLE REGISTER WEIGHTS
-void loop()
-char loop::i
-char loop::i#1 // 15001.5
-char loop::i#2 // 10001.0
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 18.333333333333332
-void zpLoop()
-char zpLoop::i
-char zpLoop::i#1 // 1501.5
-char zpLoop::i#2 // 1001.0
 
 Initial phi equivalence classes
 [ zpLoop::i#2 zpLoop::i#1 ]
@@ -483,28 +445,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *BG_COLOR = (char *) 53280
-__constant char *RASTER = (char *) 53266
-void loop()
-char loop::i
-char loop::i#1 // reg byte x 15001.5
-char loop::i#2 // reg byte x 10001.0
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 18.333333333333332
-__constant char *main::zpCode = (char *)&zpLoop
-__constant char zpCodeData[] = kickasm {{ .segmentout [segments="ZpCode"]
- }}
-void zpLoop()
-char zpLoop::i
-char zpLoop::i#1 // reg byte x 1501.5
-char zpLoop::i#2 // reg byte x 1001.0
 
-reg byte x [ zpLoop::i#2 zpLoop::i#1 ]
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ loop::i#2 loop::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2771
@@ -640,3 +583,8 @@ zpCodeData:
 .segmentout [segments="ZpCode"]
 
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

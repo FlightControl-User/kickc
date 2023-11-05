@@ -74,15 +74,15 @@ get: {
     .const OFFSET_STACK_RETURN_0 = 0
     .label return = $a
     .label v = $e
-    .label __0 = 3
-    .label __2 = 4
+    .label get__0 = 3
+    .label get__2 = 4
     tsx
     lda STACK_BASE+OFFSET_STACK_I,x
     tay
     // i/2
     tya
     lsr
-    sta.z __0
+    sta.z get__0
     // i+1
     tya
     tax
@@ -90,13 +90,13 @@ get: {
     // i*2
     tya
     asl
-    sta.z __2
+    sta.z get__2
     // struct Vector v = { {i, i/2}, {i+1, i*2} }
     sty.z v
-    lda.z __0
+    lda.z get__0
     sta.z v+OFFSET_STRUCT_POINT_Y
     stx.z v+OFFSET_STRUCT_VECTOR_P2
-    lda.z __2
+    lda.z get__2
     sta.z v+OFFSET_STRUCT_VECTOR_P2+OFFSET_STRUCT_POINT_Y
     // return v;
     ldy #SIZEOF_STRUCT_VECTOR
@@ -131,10 +131,10 @@ main: {
     rts
   __b2:
     // struct Vector v = get(i)
+    pha
+    pha
+    pha
     lda.z i
-    pha
-    pha
-    pha
     pha
     jsr get
     pla

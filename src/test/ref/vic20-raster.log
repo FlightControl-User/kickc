@@ -27,12 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
-__constant char OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
-__constant struct MOS6561_VIC * const VIC = (struct MOS6561_VIC *)$9000
-void __start()
-void main()
-bool main::$0
 
 Simplifying constant pointer cast (struct MOS6561_VIC *) 36864
 Successful SSA optimization PassNCastSimplification
@@ -67,7 +61,6 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -132,12 +125,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
-__constant char OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
-__constant struct MOS6561_VIC * const VIC = (struct MOS6561_VIC *) 36864
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 112
@@ -184,3 +174,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

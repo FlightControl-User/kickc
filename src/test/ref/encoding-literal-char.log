@@ -37,28 +37,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant const char ccpu = 'A'pu
-__constant const char cpm = 'A'pm
-__constant const char csm = 'A'
-__constant const char csu = 'A'su
-void main()
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-char main::idx#9
-__constant char * const screen = (char *)$400
-__constant const char spm[] = "A"pm
-__constant const char spu[] = "A"pu
-__constant const char ssm[] = "A"
-__constant const char ssu[] = "A"su
 
 Adding number conversion cast (unumber) $28 in main::idx#5 = $28
 Adding number conversion cast (unumber) 0 in screen[main::idx#5] = spm[0]
@@ -177,8 +155,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -276,19 +252,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant const char ccpu = 'A'pu
-__constant const char cpm = 'A'pm
-__constant const char csm = 'A'
-__constant const char csu = 'A'su
-void main()
-char main::idx
-__constant char * const screen = (char *) 1024
-__constant const char spm[] = "A"pm
-__constant const char spu[] = "A"pu
-__constant const char ssm[] = "A"
-__constant const char ssu[] = "A"su
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 62
@@ -369,3 +335,8 @@ main: {
   ssu: .text "A"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -53,20 +53,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant const char *OUT = (char *)$8000
-void __start()
-void foo(char *x1 , char *x2)
-__loadstore volatile char foo::a2
-__loadstore volatile char * volatile foo::v1
-__loadstore char * volatile foo::v2
-char *foo::x1
-char *foo::x1#0
-char *foo::x1#1
-char *foo::x2
-char *foo::x2#0
-void main()
-__constant char main::a[] = { $80, $4f, 2, $d }
-__constant char main::b[] = { $80, $6e, $d9, $ec }
 
 Simplifying constant pointer cast (char *) 32768
 Successful SSA optimization PassNCastSimplification
@@ -128,13 +114,6 @@ foo::@return: scope:[foo]  from foo
 
 
 VARIABLE REGISTER WEIGHTS
-void foo(char *x1 , char *x2)
-__loadstore volatile char foo::a2 // 5.5
-__loadstore volatile char * volatile foo::v1 // 11.0
-__loadstore char * volatile foo::v2 // 22.0
-char *foo::x1
-char *foo::x2
-void main()
 
 Initial phi equivalence classes
 Added variable foo::v1 to live range equivalence class [ foo::v1 ]
@@ -255,20 +234,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant const char *OUT = (char *) 32768
-void foo(char *x1 , char *x2)
-__loadstore volatile char foo::a2 // zp[1]:132 5.5
-__loadstore volatile char * volatile foo::v1 // zp[2]:130 11.0
-__loadstore char * volatile foo::v2 // zp[2]:128 22.0
-char *foo::x1
-char *foo::x2
-void main()
-__constant char main::a[] = { $80, $4f, 2, $d }
 
-zp[2]:130 [ foo::v1 ]
-zp[2]:128 [ foo::v2 ]
-zp[1]:132 [ foo::a2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 320
@@ -348,3 +316,11 @@ foo: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:130 [ foo::v1 ]
+zp[2]:128 [ foo::v2 ]
+zp[1]:132 [ foo::a2 ]
+
+Maximum zeropage register consumed: 132 (0x84)

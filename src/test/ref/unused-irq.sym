@@ -1,6 +1,3 @@
-__constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
-__constant char * const SCREEN = (char *) 1024
-__interrupt(rom_min_c64) void irq1()
-__interrupt(rom_min_c64) void irq2()
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

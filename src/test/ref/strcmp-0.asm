@@ -399,9 +399,9 @@ main: {
     sta.z memcmp.n
     lda #>2
     sta.z memcmp.n+1
-    lda #<__35
+    lda #<main__35
     sta.z memcmp.str2
-    lda #>__35
+    lda #>main__35
     sta.z memcmp.str2+1
     lda #<str12
     sta.z memcmp.str1
@@ -449,13 +449,13 @@ main: {
     sta.z memcmp.n
     lda #>1
     sta.z memcmp.n+1
-    lda #<__39
+    lda #<main__39
     sta.z memcmp.str2
-    lda #>__39
+    lda #>main__39
     sta.z memcmp.str2+1
-    lda #<__38
+    lda #<main__38
     sta.z memcmp.str1
-    lda #>__38
+    lda #>main__38
     sta.z memcmp.str1+1
     jsr memcmp
     // memcmp("xy","xz", 1)
@@ -563,15 +563,15 @@ main: {
     .byte 0
     message12: .text "aa<aacx strncmp(3)"
     .byte 0
-    __35: .text "aba"
+    main__35: .text "aba"
     .byte 0
     message13: .text "aa<ab memcmp(2)"
     .byte 0
     message14: .text "x=x memcmp(2)"
     .byte 0
-    __38: .text "xy"
+    main__38: .text "xy"
     .byte 0
-    __39: .text "xz"
+    main__39: .text "xz"
     .byte 0
     message15: .text "xy=xz memcmp(1)"
     .byte 0
@@ -583,12 +583,12 @@ main: {
 // void gotoxy(char x, __register(X) char y)
 gotoxy: {
     .const x = 0
-    .label __5 = $1f
-    .label __6 = $1a
-    .label __7 = $1a
+    .label gotoxy__5 = $1f
+    .label gotoxy__6 = $1a
+    .label gotoxy__7 = $1a
     .label line_offset = $1a
-    .label __8 = $1d
-    .label __9 = $1a
+    .label gotoxy__8 = $1d
+    .label gotoxy__9 = $1a
     // if(y>CONIO_HEIGHT)
     cpx #$19+1
     bcc __b2
@@ -601,24 +601,24 @@ gotoxy: {
     stx.z conio_cursor_y
     // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     txa
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
-    lda.z __7
+    sta.z gotoxy__7+1
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
@@ -629,27 +629,27 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // conio_line_text = CONIO_SCREEN_TEXT + line_offset
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // conio_line_color = CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     // }
     rts

@@ -64,28 +64,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const COLORS = (char *)$d800
-__constant const char CRAM2K = 1
-__constant volatile char * const IO_BANK = (char *)$d030
-__constant volatile char * const IO_KEY = (char *)$d02f
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant char * const SCREEN = (char *)$800
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void main()
-bool main::$0
-bool main::$1
-char *main::col
-char *main::col#0
-char *main::col#1
-char *main::col#2
-char *main::col#3
-char *main::sc
-char *main::sc#0
-char *main::sc#1
-char *main::sc#2
-char *main::sc#3
 
 Adding number conversion cast (unumber) $47 in *IO_KEY = $47
 Adding number conversion cast (unumber) $53 in *IO_KEY = $53
@@ -177,13 +155,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::col
-char *main::col#1 // 22.0
-char *main::col#2 // 14.666666666666666
-char *main::sc
-char *main::sc#1 // 22.0
-char *main::sc#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::sc#2 main::sc#1 ]
@@ -376,25 +347,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const COLORS = (char *) 55296
-__constant const char CRAM2K = 1
-__constant volatile char * const IO_BANK = (char *) 53296
-__constant volatile char * const IO_KEY = (char *) 53295
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant char * const SCREEN = (char *) 2048
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void main()
-char *main::col
-char *main::col#1 // col zp[2]:4 22.0
-char *main::col#2 // col zp[2]:4 14.666666666666666
-char *main::sc
-char *main::sc#1 // sc zp[2]:2 22.0
-char *main::sc#2 // sc zp[2]:2 14.666666666666666
 
-zp[2]:2 [ main::sc#2 main::sc#1 ]
-zp[2]:4 [ main::col#2 main::col#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1064
@@ -537,3 +492,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::sc#2 main::sc#1 ]
+zp[2]:4 [ main::col#2 main::col#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

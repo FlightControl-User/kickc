@@ -70,47 +70,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct ATARI_ANTIC * const ANTIC = (struct ATARI_ANTIC *)$d400
-__constant const char BLANK4 = $30
-__constant const char BLANK8 = $70
-__constant char DISPLAY_LIST[] = { BLANK8, BLANK8, BLANK8, LMS|MODE7, byte0 TEXT, byte1 TEXT, BLANK4, MODE2, JVB, byte0 DISPLAY_LIST, byte1 DISPLAY_LIST }
-__constant struct ATARI_GTIA_WRITE * const GTIA = (struct ATARI_GTIA_WRITE *)$d000
-__constant const char JVB = $41
-__constant const char LMS = $40
-__constant const char MODE2 = 2
-__constant const char MODE7 = 7
-__constant char OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
-__constant char OFFSET_STRUCT_ATARI_ANTIC_DMACTL = 0
-__constant char OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
-__constant char OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
-__constant char TEXT[] = "HELLO atari 8BITDemonstrates ANTIC display list!"sa
-void __start()
-void main()
-bool main::$0
-bool main::$1
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-char main::col
-char main::col#0
-char main::col#1
-char main::col#2
-char main::col#3
-char main::col#4
-char main::col#5
-char main::col#6
-char main::l
-char main::l#0
-char main::l#1
-char main::l#2
-char main::l#3
 
 Adding number conversion cast (unumber) $21 in *((char *)ANTIC+OFFSET_STRUCT_ATARI_ANTIC_DMACTL) = $21
 Adding number conversion cast (unumber) $28 in *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0) = $28
@@ -233,17 +192,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::c
-char main::c#1 // 101.0
-char main::c#2 // 103.75
-char main::col
-char main::col#1 // 2.75
-char main::col#2 // 78.33333333333334
-char main::col#8 // 22.0
-char main::l
-char main::l#1 // 202.0
-char main::l#2 // 60.599999999999994
 
 Initial phi equivalence classes
 [ main::l#2 main::l#1 ]
@@ -454,40 +402,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant struct ATARI_ANTIC * const ANTIC = (struct ATARI_ANTIC *) 54272
-__constant const char BLANK4 = $30
-__constant const char BLANK8 = $70
-__constant char DISPLAY_LIST[] = { BLANK8, BLANK8, BLANK8, LMS|MODE7, byte0 TEXT, byte1 TEXT, BLANK4, MODE2, JVB, byte0 DISPLAY_LIST, byte1 DISPLAY_LIST }
-__constant struct ATARI_GTIA_WRITE * const GTIA = (struct ATARI_GTIA_WRITE *) 53248
-__constant const char JVB = $41
-__constant const char LMS = $40
-__constant const char MODE2 = 2
-__constant const char MODE7 = 7
-__constant char OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
-__constant char OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
-__constant char OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
-__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
-__constant char TEXT[] = "HELLO atari 8BITDemonstrates ANTIC display list!"sa
-void main()
-char main::c
-char main::c#1 // reg byte y 101.0
-char main::c#2 // reg byte y 103.75
-char main::col
-char main::col#1 // reg byte x 2.75
-char main::col#2 // reg byte y 78.33333333333334
-char main::col#8 // reg byte y 22.0
-char main::l
-char main::l#1 // reg byte a 202.0
-char main::l#2 // reg byte a 60.599999999999994
 
-reg byte a [ main::l#2 main::l#1 ]
-reg byte y [ main::c#2 main::col#2 main::col#8 main::c#1 ]
-reg byte x [ main::col#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3634
@@ -631,3 +548,8 @@ main: {
   // https://en.wikipedia.org/wiki/ANTIC
   DISPLAY_LIST: .byte BLANK8, BLANK8, BLANK8, LMS|MODE7, <TEXT, >TEXT, BLANK4, MODE2, JVB, <DISPLAY_LIST, >DISPLAY_LIST
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

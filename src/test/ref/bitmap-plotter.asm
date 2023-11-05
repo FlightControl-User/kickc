@@ -100,7 +100,7 @@ init_screen: {
     jmp __b1
 }
 init_plot_tables: {
-    .label __9 = 7
+    .label init_plot_tables__9 = 7
     .label yoffs = 2
     ldy #$80
     ldx #0
@@ -136,11 +136,11 @@ init_plot_tables: {
   __b3:
     // y&$7
     lda #7
-    sax.z __9
+    sax.z init_plot_tables__9
     // BYTE0(yoffs)
     lda.z yoffs
     // y&$7 | BYTE0(yoffs)
-    ora.z __9
+    ora.z init_plot_tables__9
     // plot_ylo[y] = y&$7 | BYTE0(yoffs)
     sta plot_ylo,x
     // BYTE1(yoffs)
@@ -149,7 +149,7 @@ init_plot_tables: {
     sta plot_yhi,x
     // if((y&$7)==7)
     lda #7
-    cmp.z __9
+    cmp.z init_plot_tables__9
     bne __b4
     // yoffs = yoffs + 40*8
     lda.z yoffs

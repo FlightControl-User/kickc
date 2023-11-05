@@ -81,42 +81,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant char IRQ_CHANGE_IDX[] = { $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT }
-__constant const char IRQ_CHANGE_NEXT = $7f
-__constant char IRQ_CHANGE_VAL[] = { $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60 }
-__constant char * const IRQ_ENABLE = (char *)$d01a
-__constant const char IRQ_RASTER = 1
-__constant char * const IRQ_STATUS = (char *)$d019
-__constant void (** const KERNEL_IRQ)() = (void (**)())$314
-__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-__constant char * const RASTER = (char *)$d012
-__constant char * const SCREEN = (char *)$400
-__constant char * const VICII_BASE = (char *)$d000
-__constant char * const VICII_CONTROL1 = (char *)$d011
-__constant const char VICII_SIZE = $30
-void __start()
-__loadstore volatile char irq_idx
-void main()
-__interrupt(rom_min_c64) void table_driven_irq()
-bool table_driven_irq::$0
-bool table_driven_irq::$1
-bool table_driven_irq::$2
-bool table_driven_irq::$3
-number table_driven_irq::$4
-number table_driven_irq::$5
-char table_driven_irq::idx
-char table_driven_irq::idx#0
-char table_driven_irq::idx#1
-char table_driven_irq::idx#2
-char table_driven_irq::idx#3
-char table_driven_irq::val
-char table_driven_irq::val#0
-char table_driven_irq::val#1
-char table_driven_irq::val#2
-char table_driven_irq::val#3
-char table_driven_irq::val#4
 
 Adding number conversion cast (unumber) $7f in *VICII_CONTROL1 = *VICII_CONTROL1 & $7f
 Adding number conversion cast (unumber) $60 in *RASTER = $60
@@ -262,14 +226,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__loadstore volatile char irq_idx // 6.0
-void main()
-__interrupt(rom_min_c64) void table_driven_irq()
-char table_driven_irq::idx
-char table_driven_irq::idx#0 // 11.0
-char table_driven_irq::val
-char table_driven_irq::val#0 // 6.166666666666666
 
 Initial phi equivalence classes
 Added variable irq_idx to live range equivalence class [ irq_idx ]
@@ -550,34 +506,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Fixing long branch [75] bcs $ea81 to bcc
 
 FINAL SYMBOL TABLE
-__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant char IRQ_CHANGE_IDX[] = { $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT }
-__constant const char IRQ_CHANGE_NEXT = $7f
-__constant char IRQ_CHANGE_VAL[] = { $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60 }
-__constant char * const IRQ_ENABLE = (char *) 53274
-__constant const char IRQ_RASTER = 1
-__constant char * const IRQ_STATUS = (char *) 53273
-__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
-__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-__constant char * const RASTER = (char *) 53266
-__constant char * const SCREEN = (char *) 1024
-__constant char * const VICII_BASE = (char *) 53248
-__constant char * const VICII_CONTROL1 = (char *) 53265
-__constant const char VICII_SIZE = $30
-void __start()
-__loadstore volatile char irq_idx // zp[1]:2 6.0
-void main()
-__interrupt(rom_min_c64) void table_driven_irq()
-char table_driven_irq::idx
-char table_driven_irq::idx#0 // reg byte a 11.0
-char table_driven_irq::val
-char table_driven_irq::val#0 // reg byte x 6.166666666666666
 
-zp[1]:2 [ irq_idx ]
-reg byte a [ table_driven_irq::idx#0 ]
-reg byte x [ table_driven_irq::val#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 625
@@ -769,3 +700,9 @@ main: {
   IRQ_CHANGE_IDX: .byte $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT, $20, $21, IRQ_CHANGE_NEXT
   IRQ_CHANGE_VAL: .byte $b, $b, $63, 0, 0, $80, 7, 7, $83, 0, 0, $60
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ irq_idx ]
+
+Maximum zeropage register consumed: 2 (0x2)

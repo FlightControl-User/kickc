@@ -248,169 +248,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant char * const CHARGEN = (char *)$d000
-__constant char * const CHARSET8 = (char *)$8000
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
-__constant const char DTV_BADLINE_OFF = $20
-__constant const char DTV_CHUNKY = $40
-__constant char * const DTV_CONTROL = (char *)$d03c
-__constant char * const DTV_FEATURE = (char *)$d03f
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant const char DTV_HIGHCOLOR = 4
-__constant const char DTV_LINEAR = 1
-__constant char * const DTV_PALETTE = (char *)$d200
-__constant char * const DTV_PLANEA_MODULO_HI = (char *)$d039
-__constant char * const DTV_PLANEA_MODULO_LO = (char *)$d038
-__constant char * const DTV_PLANEA_START_HI = (char *)$d045
-__constant char * const DTV_PLANEA_START_LO = (char *)$d03a
-__constant char * const DTV_PLANEA_START_MI = (char *)$d03b
-__constant char * const DTV_PLANEA_STEP = (char *)$d046
-__constant char * const DTV_PLANEB_MODULO_HI = (char *)$d048
-__constant char * const DTV_PLANEB_MODULO_LO = (char *)$d047
-__constant char * const DTV_PLANEB_START_HI = (char *)$d04b
-__constant char * const DTV_PLANEB_START_LO = (char *)$d049
-__constant char * const DTV_PLANEB_START_MI = (char *)$d04a
-__constant char * const DTV_PLANEB_STEP = (char *)$d04c
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A = 0
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-__constant char * const PROCPORT = (char *)1
-__constant char * const PROCPORT_DDR = (char *)0
-__constant const char PROCPORT_DDR_MEMORY_MASK = 7
-__constant const char PROCPORT_RAM_CHARROM = 1
-__constant const char PROCPORT_RAM_IO = 5
-__constant char * const RASTER = (char *)$d012
-__constant char * const SCREEN = (char *)$7c00
-__constant char * const VICII_CONTROL1 = (char *)$d011
-__constant char * const VICII_CONTROL2 = (char *)$d016
-__constant const char VICII_CSEL = 8
-__constant const char VICII_DEN = $10
-__constant const char VICII_ECM = $40
-__constant const char VICII_MCM = $10
-__constant char * const VICII_MEMORY = (char *)$d018
-__constant const char VICII_RSEL = 8
-void __start()
-void dtvSetCpuBankSegment1(char cpuBankIdx)
-__constant char *dtvSetCpuBankSegment1::cpuBank = (char *)$ff
-char dtvSetCpuBankSegment1::cpuBankIdx
-char dtvSetCpuBankSegment1::cpuBankIdx#0
-char dtvSetCpuBankSegment1::cpuBankIdx#1
-char dtvSetCpuBankSegment1::cpuBankIdx#2
-void gfx_init()
-void gfx_init_plane_charset8()
-number gfx_init_plane_charset8::$2
-bool gfx_init_plane_charset8::$3
-bool gfx_init_plane_charset8::$4
-number gfx_init_plane_charset8::$5
-bool gfx_init_plane_charset8::$6
-bool gfx_init_plane_charset8::$7
-bool gfx_init_plane_charset8::$8
-char gfx_init_plane_charset8::bits
-char gfx_init_plane_charset8::bits#0
-char gfx_init_plane_charset8::bits#1
-char gfx_init_plane_charset8::bits#2
-char gfx_init_plane_charset8::bits#3
-char gfx_init_plane_charset8::bits#4
-char gfx_init_plane_charset8::c
-char gfx_init_plane_charset8::c#0
-char gfx_init_plane_charset8::c#1
-char gfx_init_plane_charset8::c#2
-char gfx_init_plane_charset8::ch
-char gfx_init_plane_charset8::ch#0
-char gfx_init_plane_charset8::ch#1
-char gfx_init_plane_charset8::ch#2
-char gfx_init_plane_charset8::ch#3
-char gfx_init_plane_charset8::ch#4
-char gfx_init_plane_charset8::ch#5
-char gfx_init_plane_charset8::ch#6
-char gfx_init_plane_charset8::ch#7
-char gfx_init_plane_charset8::ch#8
-char *gfx_init_plane_charset8::chargen
-char *gfx_init_plane_charset8::chargen#0
-char *gfx_init_plane_charset8::chargen#1
-char *gfx_init_plane_charset8::chargen#2
-char *gfx_init_plane_charset8::chargen#3
-char *gfx_init_plane_charset8::chargen#4
-char *gfx_init_plane_charset8::chargen#5
-char *gfx_init_plane_charset8::chargen#6
-char *gfx_init_plane_charset8::chargen#7
-char *gfx_init_plane_charset8::chargen#8
-char gfx_init_plane_charset8::col
-char gfx_init_plane_charset8::col#0
-char gfx_init_plane_charset8::col#1
-char gfx_init_plane_charset8::col#2
-char gfx_init_plane_charset8::col#3
-char gfx_init_plane_charset8::col#4
-char gfx_init_plane_charset8::col#5
-char gfx_init_plane_charset8::col#6
-char gfx_init_plane_charset8::col#7
-char gfx_init_plane_charset8::col#8
-char gfx_init_plane_charset8::cp
-char gfx_init_plane_charset8::cp#0
-char gfx_init_plane_charset8::cp#1
-char gfx_init_plane_charset8::cp#2
-char gfx_init_plane_charset8::cp#3
-char gfx_init_plane_charset8::cp#4
-char gfx_init_plane_charset8::cr
-char gfx_init_plane_charset8::cr#0
-char gfx_init_plane_charset8::cr#1
-char gfx_init_plane_charset8::cr#2
-char gfx_init_plane_charset8::cr#3
-char gfx_init_plane_charset8::cr#4
-char gfx_init_plane_charset8::cr#5
-char gfx_init_plane_charset8::cr#6
-char *gfx_init_plane_charset8::gfxa
-char *gfx_init_plane_charset8::gfxa#0
-char *gfx_init_plane_charset8::gfxa#1
-char *gfx_init_plane_charset8::gfxa#2
-char *gfx_init_plane_charset8::gfxa#3
-char *gfx_init_plane_charset8::gfxa#4
-char *gfx_init_plane_charset8::gfxa#5
-char *gfx_init_plane_charset8::gfxa#6
-char *gfx_init_plane_charset8::gfxa#7
-char *gfx_init_plane_charset8::gfxa#8
-char gfx_init_plane_charset8::gfxbCpuBank
-char gfx_init_plane_charset8::gfxbCpuBank#0
-char gfx_init_plane_charset8::gfxbCpuBank#1
-char gfx_init_plane_charset8::gfxbCpuBank#2
-void gfx_init_screen0()
-number gfx_init_screen0::$0
-number gfx_init_screen0::$1
-number gfx_init_screen0::$2
-number gfx_init_screen0::$3
-bool gfx_init_screen0::$4
-bool gfx_init_screen0::$5
-char *gfx_init_screen0::ch
-char *gfx_init_screen0::ch#0
-char *gfx_init_screen0::ch#1
-char *gfx_init_screen0::ch#2
-char *gfx_init_screen0::ch#3
-char *gfx_init_screen0::ch#4
-char gfx_init_screen0::cx
-char gfx_init_screen0::cx#0
-char gfx_init_screen0::cx#1
-char gfx_init_screen0::cx#2
-char gfx_init_screen0::cy
-char gfx_init_screen0::cy#0
-char gfx_init_screen0::cy#1
-char gfx_init_screen0::cy#2
-char gfx_init_screen0::cy#3
-char gfx_init_screen0::cy#4
-void main()
-bool main::$1
-bool main::$2
-number main::$3
-number main::$4
-number main::$5
-bool main::$6
-char main::j
-char main::j#0
-char main::j#1
-char main::j#2
-char main::rst
-char main::rst#0
-char main::rst#1
-char main::rst#2
 
 Adding number conversion cast (unumber) VICII_DEN|VICII_ECM|VICII_RSEL|3 in *VICII_CONTROL1 = VICII_DEN|VICII_ECM|VICII_RSEL|3
 Adding number conversion cast (unumber) 3 in *VICII_CONTROL1 = ((unumber)) VICII_DEN|VICII_ECM|VICII_RSEL|3
@@ -964,67 +801,6 @@ dtvSetCpuBankSegment1::@return: scope:[dtvSetCpuBankSegment1]  from dtvSetCpuBan
 
 
 VARIABLE REGISTER WEIGHTS
-void dtvSetCpuBankSegment1(char cpuBankIdx)
-char dtvSetCpuBankSegment1::cpuBankIdx
-char dtvSetCpuBankSegment1::cpuBankIdx#2 // 1001.0
-void gfx_init()
-void gfx_init_plane_charset8()
-char gfx_init_plane_charset8::$2 // 200002.0
-char gfx_init_plane_charset8::bits
-char gfx_init_plane_charset8::bits#0 // 10001.0
-char gfx_init_plane_charset8::bits#1 // 50000.5
-char gfx_init_plane_charset8::bits#2 // 44286.28571428572
-char gfx_init_plane_charset8::c
-char gfx_init_plane_charset8::c#2 // 200002.0
-char gfx_init_plane_charset8::c#3 // 200002.0
-char gfx_init_plane_charset8::ch
-char gfx_init_plane_charset8::ch#1 // 1501.5
-char gfx_init_plane_charset8::ch#8 // 117.76470588235294
-char *gfx_init_plane_charset8::chargen
-char *gfx_init_plane_charset8::chargen#1 // 1312.6875
-char *gfx_init_plane_charset8::chargen#2 // 15502.0
-char *gfx_init_plane_charset8::chargen#3 // 2002.0
-char gfx_init_plane_charset8::col
-char gfx_init_plane_charset8::col#1 // 30143.428571428572
-char gfx_init_plane_charset8::col#2 // 38750.5
-char gfx_init_plane_charset8::col#5 // 7001.0
-char gfx_init_plane_charset8::col#6 // 2002.0
-char gfx_init_plane_charset8::cp
-char gfx_init_plane_charset8::cp#1 // 150001.5
-char gfx_init_plane_charset8::cp#2 // 22222.444444444445
-char gfx_init_plane_charset8::cr
-char gfx_init_plane_charset8::cr#1 // 15001.5
-char gfx_init_plane_charset8::cr#6 // 1428.7142857142858
-char *gfx_init_plane_charset8::gfxa
-char *gfx_init_plane_charset8::gfxa#1 // 23444.88888888889
-char *gfx_init_plane_charset8::gfxa#2 // 51667.33333333333
-char *gfx_init_plane_charset8::gfxa#5 // 7001.0
-char *gfx_init_plane_charset8::gfxa#6 // 2002.0
-char gfx_init_plane_charset8::gfxbCpuBank
-void gfx_init_screen0()
-char gfx_init_screen0::$0 // 20002.0
-char gfx_init_screen0::$1 // 10001.0
-char gfx_init_screen0::$2 // 20002.0
-char gfx_init_screen0::$3 // 20002.0
-char *gfx_init_screen0::ch
-char *gfx_init_screen0::ch#1 // 4200.6
-char *gfx_init_screen0::ch#2 // 5167.333333333333
-char *gfx_init_screen0::ch#3 // 2002.0
-char gfx_init_screen0::cx
-char gfx_init_screen0::cx#1 // 15001.5
-char gfx_init_screen0::cx#2 // 4286.142857142857
-char gfx_init_screen0::cy
-char gfx_init_screen0::cy#1 // 1501.5
-char gfx_init_screen0::cy#4 // 1200.3
-void main()
-char main::$3 // 202.0
-char main::$4 // 202.0
-char main::$5 // 202.0
-char main::j
-char main::j#1 // 16.5
-char main::j#2 // 22.0
-char main::rst
-char main::rst#1 // 57.714285714285715
 
 Initial phi equivalence classes
 [ main::j#2 main::j#1 ]
@@ -1613,7 +1389,7 @@ gfx_init: {
   // gfx_init_screen0
 // Initialize VIC screen 0 ( value is %yyyyxxxx where yyyy is ypos and xxxx is xpos)
 gfx_init_screen0: {
-    .label __1 = 8
+    .label gfx_init_screen0__1 = 8
     .label ch = 6
     .label cy = 9
     // [46] phi from gfx_init_screen0 to gfx_init_screen0::@1 [phi:gfx_init_screen0->gfx_init_screen0::@1]
@@ -1655,12 +1431,12 @@ gfx_init_screen0: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z gfx_init_screen0__1
     // [50] gfx_init_screen0::$2 = gfx_init_screen0::cx#2 & $f -- vbuaa=vbuxx_band_vbuc1 
     txa
     and #$f
     // [51] gfx_init_screen0::$3 = gfx_init_screen0::$1 | gfx_init_screen0::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z gfx_init_screen0__1
     // [52] *gfx_init_screen0::ch#2 = gfx_init_screen0::$3 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (ch),y
@@ -1964,130 +1740,9 @@ Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant char * const CHARGEN = (char *) 53248
-__constant char * const CHARSET8 = (char *) 32768
-__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
-__constant const char DTV_BADLINE_OFF = $20
-__constant const char DTV_CHUNKY = $40
-__constant char * const DTV_CONTROL = (char *) 53308
-__constant char * const DTV_FEATURE = (char *) 53311
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant const char DTV_HIGHCOLOR = 4
-__constant const char DTV_LINEAR = 1
-__constant char * const DTV_PALETTE = (char *) 53760
-__constant char * const DTV_PLANEA_MODULO_HI = (char *) 53305
-__constant char * const DTV_PLANEA_MODULO_LO = (char *) 53304
-__constant char * const DTV_PLANEA_START_HI = (char *) 53317
-__constant char * const DTV_PLANEA_START_LO = (char *) 53306
-__constant char * const DTV_PLANEA_START_MI = (char *) 53307
-__constant char * const DTV_PLANEA_STEP = (char *) 53318
-__constant char * const DTV_PLANEB_MODULO_HI = (char *) 53320
-__constant char * const DTV_PLANEB_MODULO_LO = (char *) 53319
-__constant char * const DTV_PLANEB_START_HI = (char *) 53323
-__constant char * const DTV_PLANEB_START_LO = (char *) 53321
-__constant char * const DTV_PLANEB_START_MI = (char *) 53322
-__constant char * const DTV_PLANEB_STEP = (char *) 53324
-__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-__constant char * const PROCPORT = (char *) 1
-__constant char * const PROCPORT_DDR = (char *) 0
-__constant const char PROCPORT_DDR_MEMORY_MASK = 7
-__constant const char PROCPORT_RAM_CHARROM = 1
-__constant const char PROCPORT_RAM_IO = 5
-__constant char * const RASTER = (char *) 53266
-__constant char * const SCREEN = (char *) 31744
-__constant char * const VICII_CONTROL1 = (char *) 53265
-__constant char * const VICII_CONTROL2 = (char *) 53270
-__constant const char VICII_CSEL = 8
-__constant const char VICII_DEN = $10
-__constant const char VICII_ECM = $40
-__constant const char VICII_MCM = $10
-__constant char * const VICII_MEMORY = (char *) 53272
-__constant const char VICII_RSEL = 8
-void dtvSetCpuBankSegment1(char cpuBankIdx)
-__constant char *dtvSetCpuBankSegment1::cpuBank = (char *) 255
-char dtvSetCpuBankSegment1::cpuBankIdx
-char dtvSetCpuBankSegment1::cpuBankIdx#2 // reg byte a 1001.0
-void gfx_init()
-void gfx_init_plane_charset8()
-char gfx_init_plane_charset8::$2 // reg byte a 200002.0
-char gfx_init_plane_charset8::bits
-char gfx_init_plane_charset8::bits#0 // bits zp[1]:2 10001.0
-char gfx_init_plane_charset8::bits#1 // bits zp[1]:2 50000.5
-char gfx_init_plane_charset8::bits#2 // bits zp[1]:2 44286.28571428572
-char gfx_init_plane_charset8::c
-char gfx_init_plane_charset8::c#2 // reg byte a 200002.0
-char gfx_init_plane_charset8::c#3 // reg byte a 200002.0
-char gfx_init_plane_charset8::ch
-char gfx_init_plane_charset8::ch#1 // ch zp[1]:9 1501.5
-char gfx_init_plane_charset8::ch#8 // ch zp[1]:9 117.76470588235294
-char *gfx_init_plane_charset8::chargen
-char *gfx_init_plane_charset8::chargen#1 // chargen zp[2]:6 1312.6875
-char *gfx_init_plane_charset8::chargen#2 // chargen zp[2]:6 15502.0
-char *gfx_init_plane_charset8::chargen#3 // chargen zp[2]:6 2002.0
-char gfx_init_plane_charset8::col
-char gfx_init_plane_charset8::col#1 // col zp[1]:5 30143.428571428572
-char gfx_init_plane_charset8::col#2 // col zp[1]:5 38750.5
-char gfx_init_plane_charset8::col#5 // col zp[1]:5 7001.0
-char gfx_init_plane_charset8::col#6 // col zp[1]:5 2002.0
-char gfx_init_plane_charset8::cp
-char gfx_init_plane_charset8::cp#1 // reg byte x 150001.5
-char gfx_init_plane_charset8::cp#2 // reg byte x 22222.444444444445
-char gfx_init_plane_charset8::cr
-char gfx_init_plane_charset8::cr#1 // cr zp[1]:8 15001.5
-char gfx_init_plane_charset8::cr#6 // cr zp[1]:8 1428.7142857142858
-char *gfx_init_plane_charset8::gfxa
-char *gfx_init_plane_charset8::gfxa#1 // gfxa zp[2]:3 23444.88888888889
-char *gfx_init_plane_charset8::gfxa#2 // gfxa zp[2]:3 51667.33333333333
-char *gfx_init_plane_charset8::gfxa#5 // gfxa zp[2]:3 7001.0
-char *gfx_init_plane_charset8::gfxa#6 // gfxa zp[2]:3 2002.0
-char gfx_init_plane_charset8::gfxbCpuBank
-__constant char gfx_init_plane_charset8::gfxbCpuBank#0 = (char)CHARSET8/$4000 // gfxbCpuBank
-void gfx_init_screen0()
-char gfx_init_screen0::$0 // reg byte a 20002.0
-char gfx_init_screen0::$1 // zp[1]:8 10001.0
-char gfx_init_screen0::$2 // reg byte a 20002.0
-char gfx_init_screen0::$3 // reg byte a 20002.0
-char *gfx_init_screen0::ch
-char *gfx_init_screen0::ch#1 // ch zp[2]:6 4200.6
-char *gfx_init_screen0::ch#2 // ch zp[2]:6 5167.333333333333
-char *gfx_init_screen0::ch#3 // ch zp[2]:6 2002.0
-char gfx_init_screen0::cx
-char gfx_init_screen0::cx#1 // reg byte x 15001.5
-char gfx_init_screen0::cx#2 // reg byte x 4286.142857142857
-char gfx_init_screen0::cy
-char gfx_init_screen0::cy#1 // cy zp[1]:9 1501.5
-char gfx_init_screen0::cy#4 // cy zp[1]:9 1200.3
-void main()
-char main::$3 // reg byte a 202.0
-char main::$4 // reg byte a 202.0
-char main::$5 // reg byte a 202.0
-char main::j
-char main::j#1 // reg byte x 16.5
-char main::j#2 // reg byte x 22.0
-char main::rst
-char main::rst#1 // reg byte x 57.714285714285715
 
-reg byte x [ main::j#2 main::j#1 ]
-reg byte x [ gfx_init_screen0::cx#2 gfx_init_screen0::cx#1 ]
-zp[1]:9 [ gfx_init_plane_charset8::ch#8 gfx_init_plane_charset8::ch#1 gfx_init_screen0::cy#4 gfx_init_screen0::cy#1 ]
-zp[2]:6 [ gfx_init_plane_charset8::chargen#2 gfx_init_plane_charset8::chargen#3 gfx_init_plane_charset8::chargen#1 gfx_init_screen0::ch#2 gfx_init_screen0::ch#3 gfx_init_screen0::ch#1 ]
-zp[1]:2 [ gfx_init_plane_charset8::bits#2 gfx_init_plane_charset8::bits#0 gfx_init_plane_charset8::bits#1 ]
-zp[2]:3 [ gfx_init_plane_charset8::gfxa#2 gfx_init_plane_charset8::gfxa#5 gfx_init_plane_charset8::gfxa#6 gfx_init_plane_charset8::gfxa#1 ]
-zp[1]:5 [ gfx_init_plane_charset8::col#2 gfx_init_plane_charset8::col#5 gfx_init_plane_charset8::col#6 gfx_init_plane_charset8::col#1 ]
-reg byte x [ gfx_init_plane_charset8::cp#2 gfx_init_plane_charset8::cp#1 ]
-reg byte a [ gfx_init_plane_charset8::c#2 gfx_init_plane_charset8::c#3 ]
-reg byte a [ dtvSetCpuBankSegment1::cpuBankIdx#2 ]
-reg byte x [ main::rst#1 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
-reg byte a [ gfx_init_screen0::$0 ]
-zp[1]:8 [ gfx_init_screen0::$1 gfx_init_plane_charset8::cr#6 gfx_init_plane_charset8::cr#1 ]
-reg byte a [ gfx_init_screen0::$2 ]
-reg byte a [ gfx_init_screen0::$3 ]
-reg byte a [ gfx_init_plane_charset8::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 75350
@@ -2470,7 +2125,7 @@ gfx_init: {
   // gfx_init_screen0
 // Initialize VIC screen 0 ( value is %yyyyxxxx where yyyy is ypos and xxxx is xpos)
 gfx_init_screen0: {
-    .label __1 = 8
+    .label gfx_init_screen0__1 = 8
     .label ch = 6
     .label cy = 9
     // [46] phi from gfx_init_screen0 to gfx_init_screen0::@1 [phi:gfx_init_screen0->gfx_init_screen0::@1]
@@ -2506,14 +2161,14 @@ gfx_init_screen0: {
     asl
     asl
     asl
-    sta.z __1
+    sta.z gfx_init_screen0__1
     // cx&$f
     // [50] gfx_init_screen0::$2 = gfx_init_screen0::cx#2 & $f -- vbuaa=vbuxx_band_vbuc1 
     txa
     and #$f
     // (cy&$f)*$10|(cx&$f)
     // [51] gfx_init_screen0::$3 = gfx_init_screen0::$1 | gfx_init_screen0::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z gfx_init_screen0__1
     // *ch++ = (cy&$f)*$10|(cx&$f)
     // [52] *gfx_init_screen0::ch#2 = gfx_init_screen0::$3 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2722,3 +2377,14 @@ dtvSetCpuBankSegment1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:9 [ gfx_init_plane_charset8::ch#8 gfx_init_plane_charset8::ch#1 gfx_init_screen0::cy#4 gfx_init_screen0::cy#1 ]
+zp[2]:6 [ gfx_init_plane_charset8::chargen#2 gfx_init_plane_charset8::chargen#3 gfx_init_plane_charset8::chargen#1 gfx_init_screen0::ch#2 gfx_init_screen0::ch#3 gfx_init_screen0::ch#1 ]
+zp[1]:2 [ gfx_init_plane_charset8::bits#2 gfx_init_plane_charset8::bits#0 gfx_init_plane_charset8::bits#1 ]
+zp[2]:3 [ gfx_init_plane_charset8::gfxa#2 gfx_init_plane_charset8::gfxa#5 gfx_init_plane_charset8::gfxa#6 gfx_init_plane_charset8::gfxa#1 ]
+zp[1]:5 [ gfx_init_plane_charset8::col#2 gfx_init_plane_charset8::col#5 gfx_init_plane_charset8::col#6 gfx_init_plane_charset8::col#1 ]
+zp[1]:8 [ gfx_init_screen0::$1 gfx_init_plane_charset8::cr#6 gfx_init_plane_charset8::cr#1 ]
+
+Maximum zeropage register consumed: 9 (0x9)

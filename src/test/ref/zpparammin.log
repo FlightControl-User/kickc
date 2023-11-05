@@ -87,59 +87,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-__constant char *SCREEN2 = (char *)$400+$28
-void __start()
-void main()
-number main::$0
-number main::$1
-char main::$2
-number main::$3
-number main::$4
-char main::$5
-bool main::$6
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char sum(char a , char b , char c)
-char sum::$0
-char sum::$1
-char sum::a
-char sum::a#0
-char sum::a#1
-char sum::b
-char sum::b#0
-char sum::b#1
-char sum::c
-char sum::c#0
-char sum::c#1
-char sum::return
-char sum::return#0
-char sum::return#1
-char sum::return#2
-char sum::return#3
-char sum::return#4
-char sum2(char a , char b , char c)
-char sum2::$0
-char sum2::$1
-char sum2::a
-char sum2::a#0
-char sum2::a#1
-char sum2::b
-char sum2::b#0
-char sum2::b#1
-char sum2::c
-char sum2::c#0
-char sum2::c#1
-char sum2::return
-char sum2::return#0
-char sum2::return#1
-char sum2::return#2
-char sum2::return#3
-char sum2::return#4
 
 Adding number conversion cast (unumber) $28 in 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#2 + 1
@@ -272,34 +219,6 @@ sum2::@return: scope:[sum2]  from sum2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$2 // 22.0
-char main::$5 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 7.333333333333333
-char sum(char a , char b , char c)
-char sum::$0 // 202.0
-char sum::a
-char sum::a#0 // 112.0
-char sum::b
-char sum::b#0 // 37.33333333333333
-char sum::c
-char sum::c#0 // 37.33333333333333
-char sum::return
-char sum::return#0 // 22.0
-char sum::return#1 // 37.33333333333333
-char sum2(char a , char b , char c)
-char sum2::$0 // 202.0
-char sum2::a
-char sum2::a#0 // 112.0
-char sum2::b
-char sum2::b#0 // 37.33333333333333
-char sum2::c
-char sum2::c#0 // 37.33333333333333
-char sum2::return
-char sum2::return#0 // 22.0
-char sum2::return#1 // 37.33333333333333
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -543,53 +462,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-__constant char *SCREEN2 = (char *) 1024+$28
-void main()
-char main::$2 // reg byte a 22.0
-char main::$5 // reg byte a 22.0
-char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 7.333333333333333
-char sum(char a , char b , char c)
-char sum::$0 // reg byte a 202.0
-char sum::a
-char sum::a#0 // reg byte y 112.0
-char sum::b
-char sum::b#0 // reg byte a 37.33333333333333
-char sum::c
-char sum::c#0 // reg byte x 37.33333333333333
-char sum::return
-char sum::return#0 // reg byte a 22.0
-char sum::return#1 // reg byte a 37.33333333333333
-char sum2(char a , char b , char c)
-char sum2::$0 // reg byte a 202.0
-char sum2::a
-char sum2::a#0 // reg byte y 112.0
-char sum2::b
-char sum2::b#0 // reg byte a 37.33333333333333
-char sum2::c
-char sum2::c#0 // reg byte x 37.33333333333333
-char sum2::return
-char sum2::return#0 // reg byte a 22.0
-char sum2::return#1 // reg byte a 37.33333333333333
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte a [ sum::b#0 ]
-reg byte x [ sum::c#0 ]
-reg byte y [ sum::a#0 ]
-reg byte a [ sum::return#0 ]
-reg byte a [ main::$2 ]
-reg byte a [ sum2::b#0 ]
-reg byte x [ sum2::c#0 ]
-reg byte y [ sum2::a#0 ]
-reg byte a [ sum2::return#0 ]
-reg byte a [ main::$5 ]
-reg byte a [ sum::$0 ]
-reg byte a [ sum::return#1 ]
-reg byte a [ sum2::$0 ]
-reg byte a [ sum2::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 805
@@ -708,3 +583,9 @@ sum2: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

@@ -35,18 +35,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant char fibs[$19] = { fill( $19, 0) }
-void main()
-bool main::$0
-number main::$1
-number main::$2
-char main::$3
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-unsigned int main::i#3
 
 Adding number conversion cast (unumber) 0 in fibs[0] = 0
 Adding number conversion cast (unumber) 0 in fibs[0] = ((unumber)) 0
@@ -141,14 +129,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$3 // 11.0
-char *main::$4 // 11.0
-char *main::$5 // 22.0
-char *main::$6 // 22.0
-unsigned int main::i
-unsigned int main::i#1 // 22.0
-unsigned int main::i#2 // 9.428571428571429
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -217,9 +197,9 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label i = 2
-    .label __4 = 8
-    .label __5 = 4
-    .label __6 = 6
+    .label main__4 = 8
+    .label main__5 = 4
+    .label main__6 = 6
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta fibs
@@ -254,37 +234,37 @@ main: {
     lda.z i
     clc
     adc #<fibs
-    sta.z __4
+    sta.z main__4
     lda.z i+1
     adc #>fibs
-    sta.z __4+1
+    sta.z main__4+1
     // [6] main::$5 = fibs+1 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+1
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     adc #>fibs+1
-    sta.z __5+1
+    sta.z main__5+1
     // [7] main::$3 = *main::$4 + *main::$5 -- vbuxx=_deref_pbuz1_plus__deref_pbuz2 
     ldy #0
-    lda (__4),y
+    lda (main__4),y
     clc
     ldy #0
-    adc (__5),y
+    adc (main__5),y
     tax
     // [8] main::$6 = fibs+2 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+2
-    sta.z __6
+    sta.z main__6
     lda.z i+1
     adc #>fibs+2
-    sta.z __6+1
+    sta.z main__6+1
     // [9] *main::$6 = main::$3 -- _deref_pbuz1=vbuxx 
     txa
     ldy #0
-    sta (__6),y
+    sta (main__6),y
     // [10] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
     bne !+
@@ -313,22 +293,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char fibs[$19] = { fill( $19, 0) }
-void main()
-char main::$3 // reg byte x 11.0
-char *main::$4 // zp[2]:8 11.0
-char *main::$5 // zp[2]:4 22.0
-char *main::$6 // zp[2]:6 22.0
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:2 22.0
-unsigned int main::i#2 // i zp[2]:2 9.428571428571429
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:8 [ main::$4 ]
-zp[2]:4 [ main::$5 ]
-reg byte x [ main::$3 ]
-zp[2]:6 [ main::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1173
@@ -351,9 +318,9 @@ Score: 1173
   // main
 main: {
     .label i = 2
-    .label __4 = 8
-    .label __5 = 4
-    .label __6 = 6
+    .label main__4 = 8
+    .label main__5 = 4
+    .label main__6 = 6
     // fibs[0] = 0
     // [0] *fibs = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -388,36 +355,36 @@ main: {
     lda.z i
     clc
     adc #<fibs
-    sta.z __4
+    sta.z main__4
     lda.z i+1
     adc #>fibs
-    sta.z __4+1
+    sta.z main__4+1
     // [6] main::$5 = fibs+1 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+1
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     adc #>fibs+1
-    sta.z __5+1
+    sta.z main__5+1
     // [7] main::$3 = *main::$4 + *main::$5 -- vbuxx=_deref_pbuz1_plus__deref_pbuz2 
     ldy #0
-    lda (__4),y
+    lda (main__4),y
     clc
-    adc (__5),y
+    adc (main__5),y
     tax
     // fibs[i+2] = fibs[i]+fibs[i+1]
     // [8] main::$6 = fibs+2 + main::i#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z i
     clc
     adc #<fibs+2
-    sta.z __6
+    sta.z main__6
     lda.z i+1
     adc #>fibs+2
-    sta.z __6+1
+    sta.z main__6+1
     // [9] *main::$6 = main::$3 -- _deref_pbuz1=vbuxx 
     txa
-    sta (__6),y
+    sta (main__6),y
     // for(unsigned short i=0;i<NUM_FIBS-2;i++)
     // [10] main::i#1 = ++ main::i#2 -- vwuz1=_inc_vwuz1 
     inc.z i
@@ -432,3 +399,12 @@ main: {
 .segment Data
   fibs: .fill $19, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::i#2 main::i#1 ]
+zp[2]:8 [ main::$4 ]
+zp[2]:4 [ main::$5 ]
+zp[2]:6 [ main::$6 ]
+
+Maximum zeropage register consumed: 8 (0x8)

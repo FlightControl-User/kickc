@@ -134,21 +134,21 @@ init: {
 }
 // void draw_block(__register(Y) char tileno, __register(X) char x, __zp($14) char y, char color)
 draw_block: {
-    .label __6 = 8
-    .label __8 = $a
-    .label __10 = 6
+    .label draw_block__6 = 8
+    .label draw_block__8 = $a
+    .label draw_block__10 = 6
     .label y = $14
     .label x1 = 6
     .label z = 2
     .label z_1 = 6
-    .label __11 = 4
-    .label __12 = $c
-    .label __13 = $e
-    .label __14 = 8
-    .label __15 = $10
-    .label __16 = $a
-    .label __17 = $12
-    .label __18 = 6
+    .label draw_block__11 = 4
+    .label draw_block__12 = $c
+    .label draw_block__13 = $e
+    .label draw_block__14 = 8
+    .label draw_block__15 = $10
+    .label draw_block__16 = $a
+    .label draw_block__17 = $12
+    .label draw_block__18 = 6
     // tileno = tileno << 2
     tya
     asl
@@ -182,108 +182,108 @@ draw_block: {
     lda.z z_1
     clc
     adc #<screen
-    sta.z __11
+    sta.z draw_block__11
     lda.z z_1+1
     adc #>screen
-    sta.z __11+1
+    sta.z draw_block__11+1
     txa
     ldy #0
-    sta (__11),y
+    sta (draw_block__11),y
     // colors[z] = YELLOW
     lda.z z_1
     clc
     adc #<colors
-    sta.z __12
+    sta.z draw_block__12
     lda.z z_1+1
     adc #>colors
-    sta.z __12+1
+    sta.z draw_block__12+1
     lda #YELLOW
-    sta (__12),y
+    sta (draw_block__12),y
     // z+1
     clc
     lda.z z_1
     adc #1
-    sta.z __6
+    sta.z draw_block__6
     lda.z z_1+1
     adc #0
-    sta.z __6+1
+    sta.z draw_block__6+1
     // screen[z+1] = 1
-    lda.z __6
+    lda.z draw_block__6
     clc
     adc #<screen
-    sta.z __13
-    lda.z __6+1
+    sta.z draw_block__13
+    lda.z draw_block__6+1
     adc #>screen
-    sta.z __13+1
+    sta.z draw_block__13+1
     lda #1
-    sta (__13),y
+    sta (draw_block__13),y
     // colors[z+1] = YELLOW
-    lda.z __14
+    lda.z draw_block__14
     clc
     adc #<colors
-    sta.z __14
-    lda.z __14+1
+    sta.z draw_block__14
+    lda.z draw_block__14+1
     adc #>colors
-    sta.z __14+1
+    sta.z draw_block__14+1
     lda #YELLOW
-    sta (__14),y
+    sta (draw_block__14),y
     // z+40
     lda #$28
     clc
     adc.z z_1
-    sta.z __8
+    sta.z draw_block__8
     tya
     adc.z z_1+1
-    sta.z __8+1
+    sta.z draw_block__8+1
     // screen[z+40] = 2
-    lda.z __8
+    lda.z draw_block__8
     clc
     adc #<screen
-    sta.z __15
-    lda.z __8+1
+    sta.z draw_block__15
+    lda.z draw_block__8+1
     adc #>screen
-    sta.z __15+1
+    sta.z draw_block__15+1
     lda #2
-    sta (__15),y
+    sta (draw_block__15),y
     // colors[z+40] = YELLOW
-    lda.z __16
+    lda.z draw_block__16
     clc
     adc #<colors
-    sta.z __16
-    lda.z __16+1
+    sta.z draw_block__16
+    lda.z draw_block__16+1
     adc #>colors
-    sta.z __16+1
+    sta.z draw_block__16+1
     lda #YELLOW
-    sta (__16),y
+    sta (draw_block__16),y
     // z+41
     lda #$29
     clc
-    adc.z __10
-    sta.z __10
+    adc.z draw_block__10
+    sta.z draw_block__10
     bcc !+
-    inc.z __10+1
+    inc.z draw_block__10+1
   !:
     // screen[z+41] = 3
-    lda.z __10
+    lda.z draw_block__10
     clc
     adc #<screen
-    sta.z __17
-    lda.z __10+1
+    sta.z draw_block__17
+    lda.z draw_block__10+1
     adc #>screen
-    sta.z __17+1
+    sta.z draw_block__17+1
     lda #3
     ldy #0
-    sta (__17),y
+    sta (draw_block__17),y
     // colors[z+41] = YELLOW
-    lda.z __18
+    lda.z draw_block__18
     clc
     adc #<colors
-    sta.z __18
-    lda.z __18+1
+    sta.z draw_block__18
+    lda.z draw_block__18+1
     adc #>colors
-    sta.z __18+1
+    sta.z draw_block__18+1
     lda #YELLOW
-    sta (__18),y
+    sta (draw_block__18),y
     // }
     rts
 }

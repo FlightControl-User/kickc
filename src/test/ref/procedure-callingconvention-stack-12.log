@@ -81,36 +81,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant unsigned int STACK_BASE = $103
-void __start()
-__loadstore char idx
-__stackcall void main()
-__constant char main::str[6] = "hello"
-__constant char main::str1[6] = "world"
-__stackcall void print(char *str , char spacing)
-bool print::$0
-bool print::$1
-__constant char print::OFFSET_STACK_SPACING = 0
-__constant char print::OFFSET_STACK_STR = 1
-char print::c
-char print::c#0
-char print::c#1
-char print::c#2
-char print::c#3
-char print::spacing
-char print::spacing#0
-char print::spacing#1
-char print::spacing#2
-char print::spacing#3
-char print::spacing#4
-char *print::str
-char *print::str#0
-char *print::str#1
-char *print::str#2
-char *print::str#3
-char *print::str#4
-char *print::str#5
 
 Adding number conversion cast (unumber) 1 in stackpush(char) = 1
 Adding number conversion cast (unumber) 2 in stackpush(char) = 2
@@ -227,19 +197,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__loadstore char idx // 1571.8095238095236
-__stackcall void main()
-__stackcall void print(char *str , char spacing)
-char print::c
-char print::c#1 // 20002.0
-char print::c#2 // 7500.75
-char print::spacing
-char print::spacing#0 // 918.3636363636363
-char *print::str
-char *print::str#0 // 101.0
-char *print::str#1 // 1833.6666666666665
-char *print::str#2 // 3276.25
 
 Initial phi equivalence classes
 [ print::str#2 print::str#0 print::str#1 ]
@@ -491,31 +448,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant unsigned int STACK_BASE = $103
-void __start()
-__loadstore char idx // zp[1]:4 1571.8095238095236
-__stackcall void main()
-__constant char main::str[6] = "hello"
-__constant char main::str1[6] = "world"
-__stackcall void print(char *str , char spacing)
-__constant char print::OFFSET_STACK_SPACING = 0
-__constant char print::OFFSET_STACK_STR = 1
-char print::c
-char print::c#1 // reg byte x 20002.0
-char print::c#2 // reg byte x 7500.75
-char print::spacing
-char print::spacing#0 // spacing zp[1]:5 918.3636363636363
-char *print::str
-char *print::str#0 // str zp[2]:2 101.0
-char *print::str#1 // str zp[2]:2 1833.6666666666665
-char *print::str#2 // str zp[2]:2 3276.25
 
-zp[2]:2 [ print::str#2 print::str#0 print::str#1 ]
-reg byte x [ print::c#2 print::c#1 ]
-zp[1]:4 [ idx ]
-zp[1]:5 [ print::spacing#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3613
@@ -674,3 +609,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ print::str#2 print::str#0 print::str#1 ]
+zp[1]:4 [ idx ]
+zp[1]:5 [ print::spacing#0 ]
+
+Maximum zeropage register consumed: 5 (0x5)

@@ -1,26 +1,3 @@
-char fct(char x , char *z)
-char fct::a // !reg byte a
-char fct::return
-char fct::return#0 // reg byte a 4.0
-char fct::return#1 // reg byte a 4.0
-char fct::return#2 // reg byte a 3.75
-char fct::x
-char fct::x#2 // reg byte x 11.0
-char *fct::z
-char *fct::z#2 // z zp[2]:2 11.0
-void main()
-char main::a1
-char main::a1#0 // reg byte a 4.0
-char main::a2
-char main::a2#0 // reg byte a 4.0
-__constant char *main::screen = (char *) 1024
-char main::x
-char *main::z
 
-reg byte x [ fct::x#2 ]
-zp[2]:2 [ fct::z#2 ]
-reg byte a [ fct::return#0 ]
-reg byte a [ main::a1#0 ]
-reg byte a [ fct::return#1 ]
-reg byte a [ main::a2#0 ]
-reg byte a [ fct::return#2 ]
+
+Maximum zeropage register consumed: 0 (0x0)

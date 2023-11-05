@@ -37,22 +37,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-__constant char bram[$64] = { fill( $64, 0) }
-char *bram_base
-char *bram_base#0
-char *bram_base#1
-char *bram_base#10
-char *bram_base#2
-char *bram_base#3
-char *bram_base#4
-char *bram_base#5
-char *bram_base#6
-char *bram_base#7
-char *bram_base#8
-char *bram_base#9
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *bram_base#6
 Adding number conversion cast (unumber) 1 in SCREEN[1] = *bram_base#0
@@ -116,8 +100,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-char *bram_base
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -171,12 +153,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char bram[$64] = { fill( $64, 0) }
-char *bram_base
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 22
@@ -213,3 +192,8 @@ main: {
 .segment Data
   bram: .fill $64, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

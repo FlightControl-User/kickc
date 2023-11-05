@@ -1,5 +1,3 @@
-int main(int argc , char **argv)
-int main::argc
-char **main::argv
-int main::return
 
+
+Maximum zeropage register consumed: 0 (0x0)

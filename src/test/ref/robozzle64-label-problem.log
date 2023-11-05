@@ -103,71 +103,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-bool main::$2
-unsigned int *main::screen
-unsigned int *main::screen#0
-unsigned int *main::screen#1
-unsigned int *main::screen#2
-unsigned int *main::screen#3
-unsigned int *main::screen#4
-unsigned int *main::screen#5
-char main::y
-char main::y#0
-char main::y#1
-char main::y#2
-char main::y#3
-char main::y#4
-unsigned int main::z1
-unsigned int main::z1#0
-unsigned int main::z2
-unsigned int main::z2#0
-unsigned int mul8u(char a , char b)
-bool mul8u::$0
-number mul8u::$1
-bool mul8u::$2
-bool mul8u::$3
-unsigned int mul8u::$4
-char mul8u::$5
-unsigned int mul8u::$6
-char mul8u::a
-char mul8u::a#0
-char mul8u::a#1
-char mul8u::a#2
-char mul8u::a#3
-char mul8u::a#4
-char mul8u::a#5
-char mul8u::a#6
-char mul8u::a#7
-char mul8u::b
-char mul8u::b#0
-char mul8u::b#1
-char mul8u::b#2
-unsigned int mul8u::mb
-unsigned int mul8u::mb#0
-unsigned int mul8u::mb#1
-unsigned int mul8u::mb#2
-unsigned int mul8u::mb#3
-unsigned int mul8u::mb#4
-unsigned int mul8u::mb#5
-unsigned int mul8u::res
-unsigned int mul8u::res#0
-unsigned int mul8u::res#1
-unsigned int mul8u::res#2
-unsigned int mul8u::res#3
-unsigned int mul8u::res#4
-unsigned int mul8u::res#5
-unsigned int mul8u::res#6
-unsigned int mul8u::return
-unsigned int mul8u::return#0
-unsigned int mul8u::return#1
-unsigned int mul8u::return#2
-unsigned int mul8u::return#3
-unsigned int mul8u::return#4
-unsigned int mul8u::return#5
-unsigned int mul8u::return#6
 
 Adding number conversion cast (unumber) 0 in mul8u::$0 = mul8u::a#3 != 0
 Adding number conversion cast (unumber) 1 in mul8u::$1 = mul8u::a#4 & 1
@@ -352,36 +287,6 @@ mul8u::@3: scope:[mul8u]  from mul8u::@2 mul8u::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int *main::screen
-unsigned int *main::screen#1 // 4.0
-unsigned int *main::screen#2 // 7.333333333333333
-char main::y
-char main::y#1 // 16.5
-char main::y#2 // 3.6666666666666665
-unsigned int main::z1
-unsigned int main::z1#0 // 22.0
-unsigned int main::z2
-unsigned int main::z2#0 // 22.0
-unsigned int mul8u(char a , char b)
-char mul8u::$1 // 20002.0
-char mul8u::a
-char mul8u::a#0 // 10001.0
-char mul8u::a#1 // 22.0
-char mul8u::a#2 // 22.0
-char mul8u::a#3 // 6684.166666666666
-char mul8u::a#6 // 123.0
-char mul8u::b
-unsigned int mul8u::mb
-unsigned int mul8u::mb#1 // 20002.0
-unsigned int mul8u::mb#2 // 4286.142857142857
-unsigned int mul8u::res
-unsigned int mul8u::res#1 // 20002.0
-unsigned int mul8u::res#2 // 4289.285714285714
-unsigned int mul8u::res#6 // 10001.0
-unsigned int mul8u::return
-unsigned int mul8u::return#2 // 22.0
-unsigned int mul8u::return#3 // 22.0
 
 Initial phi equivalence classes
 [ main::y#2 main::y#1 ]
@@ -668,45 +573,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-unsigned int *main::screen
-unsigned int *main::screen#1 // screen zp[2]:7 4.0
-unsigned int *main::screen#2 // screen zp[2]:7 7.333333333333333
-char main::y
-char main::y#1 // y zp[1]:6 16.5
-char main::y#2 // y zp[1]:6 3.6666666666666665
-unsigned int main::z1
-unsigned int main::z1#0 // z1 zp[2]:2 22.0
-unsigned int main::z2
-unsigned int main::z2#0 // z2 zp[2]:2 22.0
-unsigned int mul8u(char a , char b)
-char mul8u::$1 // reg byte a 20002.0
-char mul8u::a
-char mul8u::a#0 // reg byte x 10001.0
-char mul8u::a#1 // reg byte x 22.0
-char mul8u::a#2 // reg byte x 22.0
-char mul8u::a#3 // reg byte x 6684.166666666666
-char mul8u::a#6 // reg byte x 123.0
-char mul8u::b
-unsigned int mul8u::mb
-unsigned int mul8u::mb#1 // mb zp[2]:4 20002.0
-unsigned int mul8u::mb#2 // mb zp[2]:4 4286.142857142857
-unsigned int mul8u::res
-unsigned int mul8u::res#1 // res zp[2]:2 20002.0
-unsigned int mul8u::res#2 // res zp[2]:2 4289.285714285714
-unsigned int mul8u::res#6 // res zp[2]:2 10001.0
-unsigned int mul8u::return
-unsigned int mul8u::return#2 // return zp[2]:2 22.0
-unsigned int mul8u::return#3 // return zp[2]:2 22.0
 
-zp[1]:6 [ main::y#2 main::y#1 ]
-zp[2]:7 [ main::screen#1 main::screen#2 ]
-reg byte x [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ]
-zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 main::z1#0 main::z2#0 ]
-zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ]
-reg byte a [ mul8u::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 7974
@@ -874,3 +743,12 @@ mul8u: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:6 [ main::y#2 main::y#1 ]
+zp[2]:7 [ main::screen#1 main::screen#2 ]
+zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 main::z1#0 main::z2#0 ]
+zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ]
+
+Maximum zeropage register consumed: 7 (0x7)

@@ -514,394 +514,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const CHARGEN = (char *)$d000
-__constant char * const D018 = (char *)$d018
-__constant char * const FONT_COMPRESSED = (char *)$2800
-__constant char FONT_COMPRESSED_MAP[$100] = { fill( $100, 0) }
-__constant char * const FONT_ORIGINAL = (char *)$2000
-__constant char * const PROCPORT = (char *)1
-__constant const char PROCPORT_BASIC_KERNEL_IO = 7
-__constant const char PROCPORT_RAM_CHARROM = 1
-__constant char * const SCREEN = (char *)$400
-void __start()
-void font_2x2(char *font_original , char *font_2x2)
-number font_2x2::$1
-char font_2x2::$10
-number font_2x2::$11
-char font_2x2::$12
-char font_2x2::$13
-number font_2x2::$14
-char font_2x2::$15
-bool font_2x2::$16
-bool font_2x2::$17
-char *font_2x2::$18
-char *font_2x2::$19
-char font_2x2::$2
-bool font_2x2::$20
-bool font_2x2::$21
-bool font_2x2::$22
-char font_2x2::$3
-char font_2x2::$4
-unsigned int font_2x2::$5
-unsigned int font_2x2::$6
-unsigned int font_2x2::$7
-unsigned int font_2x2::$8
-bool font_2x2::$9
-char font_2x2::b
-char font_2x2::b#0
-char font_2x2::b#1
-char font_2x2::b#2
-char font_2x2::b#3
-char font_2x2::b#4
-char font_2x2::b#5
-char font_2x2::c
-char font_2x2::c#0
-char font_2x2::c#1
-char font_2x2::c#10
-char font_2x2::c#11
-char font_2x2::c#2
-char font_2x2::c#3
-char font_2x2::c#4
-char font_2x2::c#5
-char font_2x2::c#6
-char font_2x2::c#7
-char font_2x2::c#8
-char font_2x2::c#9
-char *font_2x2::font_2x2
-char *font_2x2::font_2x2#0
-char *font_2x2::font_2x2#1
-char *font_2x2::font_original
-char *font_2x2::font_original#0
-char *font_2x2::font_original#1
-char font_2x2::glyph_bit
-char font_2x2::glyph_bit#0
-char font_2x2::glyph_bits
-char font_2x2::glyph_bits#0
-char font_2x2::glyph_bits#1
-char font_2x2::glyph_bits#2
-char font_2x2::glyph_bits#3
-char font_2x2::glyph_bits#4
-char font_2x2::glyph_bits#5
-unsigned int font_2x2::glyph_bits_2x2
-unsigned int font_2x2::glyph_bits_2x2#0
-unsigned int font_2x2::glyph_bits_2x2#1
-unsigned int font_2x2::glyph_bits_2x2#2
-unsigned int font_2x2::glyph_bits_2x2#3
-unsigned int font_2x2::glyph_bits_2x2#4
-unsigned int font_2x2::glyph_bits_2x2#5
-unsigned int font_2x2::glyph_bits_2x2#6
-unsigned int font_2x2::glyph_bits_2x2#7
-char font_2x2::l
-char font_2x2::l#0
-char font_2x2::l#1
-char font_2x2::l#2
-char font_2x2::l#3
-char font_2x2::l#4
-char font_2x2::l#5
-char font_2x2::l#6
-char font_2x2::l#7
-char font_2x2::l#8
-char font_2x2::l#9
-char font_2x2::l2
-char font_2x2::l2#0
-char font_2x2::l2#1
-char font_2x2::l2#2
-char font_2x2::l2#3
-char font_2x2::l2#4
-char font_2x2::l2#5
-char font_2x2::l2#6
-char font_2x2::l2#7
-char font_2x2::l2#8
-char font_2x2::l2#9
-char *font_2x2::next_2x2
-char *font_2x2::next_2x2#0
-char *font_2x2::next_2x2#1
-char *font_2x2::next_2x2#10
-char *font_2x2::next_2x2#11
-char *font_2x2::next_2x2#2
-char *font_2x2::next_2x2#3
-char *font_2x2::next_2x2#4
-char *font_2x2::next_2x2#5
-char *font_2x2::next_2x2#6
-char *font_2x2::next_2x2#7
-char *font_2x2::next_2x2#8
-char *font_2x2::next_2x2#9
-char *font_2x2::next_2x2_left
-char *font_2x2::next_2x2_left#0
-char *font_2x2::next_2x2_left#1
-char *font_2x2::next_2x2_left#2
-char *font_2x2::next_2x2_left#3
-char *font_2x2::next_2x2_left#4
-char *font_2x2::next_2x2_left#5
-char *font_2x2::next_2x2_left#6
-char *font_2x2::next_2x2_left#7
-char *font_2x2::next_2x2_left#8
-char *font_2x2::next_2x2_right
-char *font_2x2::next_2x2_right#0
-char *font_2x2::next_2x2_right#1
-char *font_2x2::next_2x2_right#2
-char *font_2x2::next_2x2_right#3
-char *font_2x2::next_2x2_right#4
-char *font_2x2::next_2x2_right#5
-char *font_2x2::next_2x2_right#6
-char *font_2x2::next_2x2_right#7
-char *font_2x2::next_2x2_right#8
-char *font_2x2::next_original
-char *font_2x2::next_original#0
-char *font_2x2::next_original#1
-char *font_2x2::next_original#10
-char *font_2x2::next_original#11
-char *font_2x2::next_original#2
-char *font_2x2::next_original#3
-char *font_2x2::next_original#4
-char *font_2x2::next_original#5
-char *font_2x2::next_original#6
-char *font_2x2::next_original#7
-char *font_2x2::next_original#8
-char *font_2x2::next_original#9
-char font_compress(char *font_original , char *font_compressed , char *compress_mapping)
-bool font_compress::$1
-bool font_compress::$2
-bool font_compress::$3
-bool font_compress::$4
-char *font_compress::compress_mapping
-char *font_compress::compress_mapping#0
-char *font_compress::compress_mapping#1
-char *font_compress::compress_mapping#2
-char *font_compress::compress_mapping#3
-char *font_compress::compress_mapping#4
-char *font_compress::compress_mapping#5
-char *font_compress::compress_mapping#6
-char *font_compress::compress_mapping#7
-char *font_compress::font_compressed
-char *font_compress::font_compressed#0
-char *font_compress::font_compressed#1
-char *font_compress::font_compressed#2
-char *font_compress::font_compressed#3
-char *font_compress::font_compressed#4
-char *font_compress::font_compressed#5
-char *font_compress::font_compressed#6
-char *font_compress::font_compressed#7
-char *font_compress::font_original
-char *font_compress::font_original#0
-char *font_compress::font_original#1
-char font_compress::font_size
-char font_compress::font_size#0
-char font_compress::font_size#1
-char font_compress::font_size#2
-char font_compress::font_size#3
-char font_compress::font_size#4
-char font_compress::font_size#5
-char font_compress::font_size#6
-char font_compress::font_size#7
-char font_compress::font_size#8
-char font_compress::found
-char font_compress::found#0
-char font_compress::found#1
-char font_compress::found#2
-char font_compress::i
-char font_compress::i#0
-char font_compress::i#1
-char font_compress::i#2
-char font_compress::i#3
-char font_compress::i#4
-char font_compress::i#5
-char font_compress::i#6
-char font_compress::i#7
-char font_compress::l
-char font_compress::l#0
-char font_compress::l#1
-char font_compress::l#2
-char *font_compress::next_compressed
-char *font_compress::next_compressed#0
-char *font_compress::next_compressed#1
-char *font_compress::next_compressed#2
-char *font_compress::next_compressed#3
-char *font_compress::next_compressed#4
-char *font_compress::next_compressed#5
-char *font_compress::next_compressed#6
-char *font_compress::next_compressed#7
-char *font_compress::next_original
-char *font_compress::next_original#0
-char *font_compress::next_original#1
-char *font_compress::next_original#2
-char *font_compress::next_original#3
-char *font_compress::next_original#4
-char *font_compress::next_original#5
-char *font_compress::next_original#6
-char *font_compress::next_original#7
-char font_compress::return
-char font_compress::return#0
-char font_compress::return#1
-char font_compress::return#2
-char font_compress::return#3
-char font_find(char *glyph , char *font , char font_size)
-bool font_find::$0
-bool font_find::$1
-bool font_find::$2
-bool font_find::$3
-bool font_find::$4
-bool font_find::$5
-char *font_find::font
-char *font_find::font#0
-char *font_find::font#1
-char *font_find::font#2
-char *font_find::font#3
-char *font_find::font#4
-char *font_find::font#5
-char *font_find::font#6
-char *font_find::font#7
-char *font_find::font#8
-char *font_find::font#9
-char font_find::font_size
-char font_find::font_size#0
-char font_find::font_size#1
-char font_find::font_size#2
-char font_find::font_size#3
-char font_find::font_size#4
-char font_find::font_size#5
-char font_find::font_size#6
-char font_find::font_size#7
-char font_find::font_size#8
-char font_find::found
-char font_find::found#0
-char font_find::found#1
-char font_find::found#2
-char font_find::found#3
-char font_find::found#4
-char *font_find::glyph
-char *font_find::glyph#0
-char *font_find::glyph#1
-char *font_find::glyph#2
-char *font_find::glyph#3
-char *font_find::glyph#4
-char *font_find::glyph#5
-char *font_find::glyph#6
-char *font_find::glyph#7
-char *font_find::glyph#8
-char font_find::i
-char font_find::i#0
-char font_find::i#1
-char font_find::i#2
-char font_find::i#3
-char font_find::i#4
-char font_find::i#5
-char font_find::i#6
-char font_find::i#7
-char font_find::i#8
-char font_find::i#9
-char font_find::l
-char font_find::l#0
-char font_find::l#1
-char font_find::l#2
-char font_find::l#3
-char font_find::return
-char font_find::return#0
-char font_find::return#1
-char font_find::return#2
-char font_find::return#3
-char font_find::return#4
-char font_find::return#5
-void main()
-char main::$2
-bool main::$5
-bool main::$6
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-char main::c#4
-char main::c#5
-number main::toD0181_$0
-number main::toD0181_$1
-char main::toD0181_$2
-char main::toD0181_$3
-number main::toD0181_$4
-number main::toD0181_$5
-number main::toD0181_$6
-unsigned int main::toD0181_$7
-char *main::toD0181_gfx
-char *main::toD0181_gfx#0
-char *main::toD0181_gfx#1
-char main::toD0181_return
-char main::toD0181_return#0
-char main::toD0181_return#1
-char main::toD0181_return#2
-char main::toD0181_return#3
-char *main::toD0181_screen
-char *main::toD0181_screen#0
-char *main::toD0181_screen#1
-char main::x
-char main::x#0
-char main::x#1
-char main::x#2
-char main::x#3
-char main::y
-char main::y#0
-char main::y#1
-char main::y#2
-char main::y#3
-char main::y#4
-char main::y#5
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void show(char c , char x , char y , char *font_mapping)
-number show::$0
-char *show::$1
-number show::$2
-number show::$4
-number show::$5
-number show::$6
-unsigned int show::$7
-char show::c
-char show::c#0
-char show::c#1
-char *show::font_mapping
-char *show::font_mapping#0
-char *show::font_mapping#1
-char *show::ptr
-char *show::ptr#0
-char show::x
-char show::x#0
-char show::x#1
-char show::y
-char show::y#0
-char show::y#1
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#1 > 0
 Adding number conversion cast (unumber) $3fff in main::toD0181_$0 = main::toD0181_$7 & $3fff
@@ -1770,147 +1382,6 @@ font_find::@5: scope:[font_find]  from font_find::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void font_2x2(char *font_original , char *font_2x2)
-char font_2x2::$1 // 20002.0
-char font_2x2::$10 // 2002.0
-char font_2x2::$11 // 1001.0
-char font_2x2::$12 // 2002.0
-char font_2x2::$13 // 2002.0
-char font_2x2::$14 // 1001.0
-char font_2x2::$15 // 2002.0
-unsigned int font_2x2::$5 // 20002.0
-unsigned int font_2x2::$7 // 20002.0
-char font_2x2::b
-char font_2x2::b#1 // 15001.5
-char font_2x2::b#2 // 2000.2
-char font_2x2::c
-char font_2x2::c#1 // 151.5
-char font_2x2::c#11 // 5.611111111111111
-char *font_2x2::font_2x2
-char *font_2x2::font_original
-char font_2x2::glyph_bit
-char font_2x2::glyph_bit#0 // 5000.5
-char font_2x2::glyph_bits
-char font_2x2::glyph_bits#0 // 2002.0
-char font_2x2::glyph_bits#1 // 6667.333333333333
-char font_2x2::glyph_bits#2 // 3444.8888888888887
-unsigned int font_2x2::glyph_bits_2x2
-unsigned int font_2x2::glyph_bits_2x2#1 // 20002.0
-unsigned int font_2x2::glyph_bits_2x2#2 // 2000.5000000000002
-unsigned int font_2x2::glyph_bits_2x2#3 // 4000.4
-char font_2x2::l
-char font_2x2::l#1 // 1501.5
-char font_2x2::l#2 // 103.55172413793102
-char font_2x2::l2
-char font_2x2::l2#1 // 1501.5
-char font_2x2::l2#8 // 250.25000000000003
-char font_2x2::l2#9 // 667.3333333333334
-char *font_2x2::next_2x2
-char *font_2x2::next_2x2#1 // 50.5
-char *font_2x2::next_2x2_left
-char *font_2x2::next_2x2_left#0 // 70.76470588235294
-char *font_2x2::next_2x2_left#1 // 1001.0
-char *font_2x2::next_2x2_left#10 // 202.0
-char *font_2x2::next_2x2_left#7 // 157.8846153846154
-char *font_2x2::next_2x2_left#8 // 1001.0
-char *font_2x2::next_2x2_right
-char *font_2x2::next_2x2_right#0 // 101.0
-char *font_2x2::next_2x2_right#1 // 2002.0
-char *font_2x2::next_2x2_right#7 // 157.8846153846154
-char *font_2x2::next_2x2_right#8 // 1001.0
-char *font_2x2::next_original
-char *font_2x2::next_original#1 // 67.33333333333333
-char *font_2x2::next_original#4 // 34.371428571428574
-char font_compress(char *font_original , char *font_compressed , char *compress_mapping)
-char *font_compress::compress_mapping
-char *font_compress::font_compressed
-char *font_compress::font_original
-char font_compress::font_size
-char font_compress::font_size#1 // 101.0
-char font_compress::font_size#2 // 38.84615384615385
-char font_compress::font_size#9 // 202.0
-char font_compress::found
-char font_compress::found#0 // 101.0
-char font_compress::found#2 // 303.0
-char font_compress::found#3 // 202.0
-char font_compress::i
-char font_compress::i#1 // 101.0
-char font_compress::i#4 // 16.833333333333332
-char font_compress::l
-char font_compress::l#1 // 1501.5
-char font_compress::l#2 // 2002.0
-char *font_compress::next_compressed
-char *font_compress::next_compressed#1 // 67.33333333333333
-char *font_compress::next_compressed#4 // 108.66666666666669
-char *font_compress::next_compressed#7 // 50.5
-char *font_compress::next_original
-char *font_compress::next_original#1 // 50.5
-char *font_compress::next_original#2 // 76.70588235294117
-char font_compress::return
-char font_compress::return#1 // 60.599999999999994
-char font_compress::return#5 // 202.0
-char font_find(char *glyph , char *font , char font_size)
-char *font_find::font
-char *font_find::font#1 // 100001.0
-char *font_find::font#4 // 150000.375
-char font_find::font_size
-char font_find::font_size#0 // 8341.833333333332
-char font_find::found
-char font_find::found#2 // 100001.0
-char *font_find::glyph
-char *font_find::glyph#0 // 76930.92307692308
-char font_find::i
-char font_find::i#1 // 200002.0
-char font_find::i#2 // 44444.88888888889
-char font_find::l
-char font_find::l#1 // 1500001.5
-char font_find::l#2 // 2000002.0
-char font_find::return
-char font_find::return#0 // 202.0
-char font_find::return#3 // 33367.33333333333
-void main()
-char main::c
-char main::c#1 // 42.599999999999994
-char main::c#2 // 62.8
-char main::c#4 // 22.0
-char *main::toD0181_gfx
-char main::toD0181_return
-char *main::toD0181_screen
-char main::x
-char main::x#1 // 151.5
-char main::x#2 // 50.5
-char main::y
-char main::y#1 // 16.5
-char main::y#4 // 13.666666666666664
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#0 // 17.166666666666664
-char *memset::dst
-char *memset::dst#1 // 202.0
-char *memset::dst#2 // 134.66666666666666
-char *memset::end
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void show(char c , char x , char y , char *font_mapping)
-unsigned int show::$0 // 2002.0
-char *show::$1 // 1001.0
-char show::$2 // 2002.0
-char show::$4 // 2002.0
-char show::$5 // 2002.0
-char show::$6 // 2002.0
-unsigned int show::$7 // 1501.5
-unsigned int show::$8 // 2002.0
-unsigned int show::$9 // 2002.0
-char show::c
-char show::c#0 // 273.6666666666667
-char *show::font_mapping
-char *show::ptr
-char *show::ptr#0 // 715.0
-char show::x
-char show::x#0 // 157.42857142857142
-char show::y
-char show::y#0 // 101.0
 
 Initial phi equivalence classes
 [ main::y#4 main::y#1 ]
@@ -2460,8 +1931,8 @@ main: {
 // Create a 2x2-font by doubling all pixels of the 64 first chars
 // void font_2x2(char *font_original, char *font_2x2)
 font_2x2: {
-    .label __5 = 6
-    .label __7 = 6
+    .label font_2x2__5 = 6
+    .label font_2x2__7 = 6
     .label next_2x2_left = 4
     .label next_2x2_right = 2
     .label glyph_bits = 8
@@ -2576,15 +2047,15 @@ font_2x2: {
     // font_2x2::@5
   __b5:
     // [33] font_2x2::$5 = font_2x2::glyph_bits_2x2#3 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __5
-    rol.z __5+1
+    asl.z font_2x2__5
+    rol.z font_2x2__5+1
     // [34] font_2x2::glyph_bits_2x2#1 = font_2x2::$5 | font_2x2::glyph_bit#0 -- vwuz1=vwuz1_bor_vbuxx 
     txa
     ora.z glyph_bits_2x2
     sta.z glyph_bits_2x2
     // [35] font_2x2::$7 = font_2x2::glyph_bits_2x2#1 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __7
-    rol.z __7+1
+    asl.z font_2x2__7
+    rol.z font_2x2__7+1
     // [36] font_2x2::glyph_bits_2x2#2 = font_2x2::$7 | font_2x2::glyph_bit#0 -- vwuz1=vwuz1_bor_vbuxx 
     txa
     ora.z glyph_bits_2x2
@@ -2887,51 +2358,51 @@ memset: {
 // Show a 2x2 char on the screen at 2x2-position (x, y) using a font compress mapping
 // void show(__zp($e) char c, __register(X) char x, __register(A) char y, char *font_mapping)
 show: {
-    .label __0 = 6
-    .label __1 = 6
-    .label __7 = 6
+    .label show__0 = 6
+    .label show__1 = 6
+    .label show__7 = 6
     .label c = $e
     .label ptr = 6
-    .label __8 = 4
-    .label __9 = 6
+    .label show__8 = 4
+    .label show__9 = 6
     // [91] show::$7 = (unsigned int)show::y#0 -- vwuz1=_word_vbuaa 
-    sta.z __7
+    sta.z show__7
     lda #0
-    sta.z __7+1
+    sta.z show__7+1
     // [92] show::$8 = show::$7 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __7
+    lda.z show__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z show__8
+    lda.z show__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z show__8+1
+    asl.z show__8
+    rol.z show__8+1
     // [93] show::$9 = show::$8 + show::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z show__9
+    adc.z show__8
+    sta.z show__9
+    lda.z show__9+1
+    adc.z show__8+1
+    sta.z show__9+1
     // [94] show::$0 = show::$9 << 4 -- vwuz1=vwuz1_rol_4 
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
     // [95] show::$1 = SCREEN + show::$0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __1
+    lda.z show__1
     clc
     adc #<SCREEN
-    sta.z __1
-    lda.z __1+1
+    sta.z show__1
+    lda.z show__1+1
     adc #>SCREEN
-    sta.z __1+1
+    sta.z show__1+1
     // [96] show::$2 = show::x#0 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
@@ -3197,197 +2668,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Fixing long branch [195] bne __b1 to beq
 
 FINAL SYMBOL TABLE
-__constant char * const CHARGEN = (char *) 53248
-__constant char * const D018 = (char *) 53272
-__constant char * const FONT_COMPRESSED = (char *) 10240
-__constant char FONT_COMPRESSED_MAP[$100] = { fill( $100, 0) }
-__constant char * const FONT_ORIGINAL = (char *) 8192
-__constant char * const PROCPORT = (char *) 1
-__constant const char PROCPORT_BASIC_KERNEL_IO = 7
-__constant const char PROCPORT_RAM_CHARROM = 1
-__constant char * const SCREEN = (char *) 1024
-void font_2x2(char *font_original , char *font_2x2)
-char font_2x2::$1 // reg byte a 20002.0
-char font_2x2::$10 // reg byte a 2002.0
-char font_2x2::$11 // reg byte y 1001.0
-char font_2x2::$12 // reg byte a 2002.0
-char font_2x2::$13 // reg byte a 2002.0
-char font_2x2::$14 // reg byte y 1001.0
-char font_2x2::$15 // reg byte a 2002.0
-unsigned int font_2x2::$5 // zp[2]:6 20002.0
-unsigned int font_2x2::$7 // zp[2]:6 20002.0
-char font_2x2::b
-char font_2x2::b#1 // reg byte y 15001.5
-char font_2x2::b#2 // reg byte y 2000.2
-char font_2x2::c
-char font_2x2::c#1 // c zp[1]:9 151.5
-char font_2x2::c#11 // c zp[1]:9 5.611111111111111
-char *font_2x2::font_2x2
-char *font_2x2::font_original
-char font_2x2::glyph_bit
-char font_2x2::glyph_bit#0 // reg byte x 5000.5
-char font_2x2::glyph_bits
-char font_2x2::glyph_bits#0 // glyph_bits zp[1]:8 2002.0
-char font_2x2::glyph_bits#1 // glyph_bits zp[1]:8 6667.333333333333
-char font_2x2::glyph_bits#2 // glyph_bits zp[1]:8 3444.8888888888887
-unsigned int font_2x2::glyph_bits_2x2
-unsigned int font_2x2::glyph_bits_2x2#1 // glyph_bits_2x2 zp[2]:6 20002.0
-unsigned int font_2x2::glyph_bits_2x2#2 // glyph_bits_2x2 zp[2]:6 2000.5000000000002
-unsigned int font_2x2::glyph_bits_2x2#3 // glyph_bits_2x2 zp[2]:6 4000.4
-char font_2x2::l
-char font_2x2::l#1 // l zp[1]:13 1501.5
-char font_2x2::l#2 // l zp[1]:13 103.55172413793102
-char font_2x2::l2
-char font_2x2::l2#1 // l2 zp[1]:12 1501.5
-char font_2x2::l2#8 // l2 zp[1]:12 250.25000000000003
-char font_2x2::l2#9 // l2 zp[1]:12 667.3333333333334
-char *font_2x2::next_2x2
-char *font_2x2::next_2x2#1 // next_2x2 zp[2]:4 50.5
-char *font_2x2::next_2x2_left
-char *font_2x2::next_2x2_left#0 // next_2x2_left zp[2]:4 70.76470588235294
-char *font_2x2::next_2x2_left#1 // next_2x2_left_1 zp[2]:10 1001.0
-char *font_2x2::next_2x2_left#10 // next_2x2_left_1 zp[2]:10 202.0
-char *font_2x2::next_2x2_left#7 // next_2x2_left_1 zp[2]:10 157.8846153846154
-char *font_2x2::next_2x2_left#8 // next_2x2_left_1 zp[2]:10 1001.0
-char *font_2x2::next_2x2_right
-char *font_2x2::next_2x2_right#0 // next_2x2_right zp[2]:2 101.0
-char *font_2x2::next_2x2_right#1 // next_2x2_right zp[2]:2 2002.0
-char *font_2x2::next_2x2_right#7 // next_2x2_right zp[2]:2 157.8846153846154
-char *font_2x2::next_2x2_right#8 // next_2x2_right zp[2]:2 1001.0
-char *font_2x2::next_original
-char *font_2x2::next_original#1 // next_original zp[2]:15 67.33333333333333
-char *font_2x2::next_original#4 // next_original zp[2]:15 34.371428571428574
-char font_compress(char *font_original , char *font_compressed , char *compress_mapping)
-char *font_compress::compress_mapping
-char *font_compress::font_compressed
-char *font_compress::font_original
-char font_compress::font_size
-char font_compress::font_size#1 // reg byte x 101.0
-char font_compress::font_size#2 // font_size zp[1]:9 38.84615384615385
-char font_compress::font_size#9 // font_size zp[1]:9 202.0
-char font_compress::found
-char font_compress::found#0 // reg byte a 101.0
-char font_compress::found#2 // reg byte a 303.0
-char font_compress::found#3 // reg byte a 202.0
-char font_compress::i
-char font_compress::i#1 // i zp[1]:13 101.0
-char font_compress::i#4 // i zp[1]:13 16.833333333333332
-char font_compress::l
-char font_compress::l#1 // reg byte y 1501.5
-char font_compress::l#2 // reg byte y 2002.0
-char *font_compress::next_compressed
-char *font_compress::next_compressed#1 // next_compressed zp[2]:15 67.33333333333333
-char *font_compress::next_compressed#4 // next_compressed zp[2]:15 108.66666666666669
-char *font_compress::next_compressed#7 // next_compressed zp[2]:15 50.5
-char *font_compress::next_original
-char *font_compress::next_original#1 // next_original zp[2]:4 50.5
-char *font_compress::next_original#2 // next_original zp[2]:4 76.70588235294117
-char font_compress::return
-char font_compress::return#1 // reg byte x 60.599999999999994
-char font_compress::return#5 // reg byte x 202.0
-char font_find(char *glyph , char *font , char font_size)
-char *font_find::font
-char *font_find::font#1 // font zp[2]:2 100001.0
-char *font_find::font#4 // font zp[2]:2 150000.375
-char font_find::font_size
-char font_find::font_size#0 // font_size zp[1]:9 8341.833333333332
-char font_find::found
-char font_find::found#2 // reg byte a 100001.0
-char *font_find::glyph
-char *font_find::glyph#0 // glyph zp[2]:4 76930.92307692308
-char font_find::i
-char font_find::i#1 // reg byte x 200002.0
-char font_find::i#2 // reg byte x 44444.88888888889
-char font_find::l
-char font_find::l#1 // reg byte y 1500001.5
-char font_find::l#2 // reg byte y 2000002.0
-char font_find::return
-char font_find::return#0 // reg byte a 202.0
-char font_find::return#3 // reg byte x 33367.33333333333
-void main()
-char main::c
-char main::c#1 // c zp[1]:14 42.599999999999994
-char main::c#2 // c zp[1]:14 62.8
-char main::c#4 // c zp[1]:14 22.0
-char *main::toD0181_gfx
-char main::toD0181_return
-__constant char main::toD0181_return#0 = byte1 (unsigned int)SCREEN&$3fff*4|byte1 (unsigned int)FONT_COMPRESSED/4&$f // toD0181_return
-char *main::toD0181_screen
-char main::x
-char main::x#1 // x zp[1]:17 151.5
-char main::x#2 // x zp[1]:17 50.5
-char main::y
-char main::y#1 // y zp[1]:18 16.5
-char main::y#4 // y zp[1]:18 13.666666666666664
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#0 // reg byte x 17.166666666666664
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:10 202.0
-char *memset::dst#2 // dst zp[2]:10 134.66666666666666
-char *memset::end
-__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
-unsigned int memset::num
-__constant unsigned int memset::num#0 = $400 // num
-void *memset::return
-void *memset::str
-__constant void *memset::str#0 = (void *)SCREEN // str
-void show(char c , char x , char y , char *font_mapping)
-unsigned int show::$0 // zp[2]:6 2002.0
-char *show::$1 // zp[2]:6 1001.0
-char show::$2 // reg byte a 2002.0
-char show::$4 // reg byte x 2002.0
-char show::$5 // reg byte a 2002.0
-char show::$6 // reg byte a 2002.0
-unsigned int show::$7 // zp[2]:6 1501.5
-unsigned int show::$8 // zp[2]:4 2002.0
-unsigned int show::$9 // zp[2]:6 2002.0
-char show::c
-char show::c#0 // c zp[1]:14 273.6666666666667
-char *show::font_mapping
-char *show::ptr
-char *show::ptr#0 // ptr zp[2]:6 715.0
-char show::x
-char show::x#0 // reg byte x 157.42857142857142
-char show::y
-char show::y#0 // reg byte a 101.0
 
-zp[1]:18 [ main::y#4 main::y#1 ]
-zp[1]:14 [ main::c#2 main::c#4 main::c#1 show::c#0 ]
-zp[1]:17 [ main::x#2 main::x#1 ]
-zp[1]:12 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
-zp[1]:8 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
-reg byte y [ font_2x2::b#2 font_2x2::b#1 ]
-reg byte x [ font_2x2::glyph_bit#0 ]
-zp[1]:9 [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 font_2x2::c#11 font_2x2::c#1 ]
-zp[1]:13 [ font_compress::i#4 font_compress::i#1 font_2x2::l#2 font_2x2::l#1 ]
-zp[2]:15 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 font_2x2::next_original#4 font_2x2::next_original#1 ]
-reg byte y [ font_compress::l#2 font_compress::l#1 ]
-reg byte a [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ]
-reg byte x [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ]
-zp[2]:10 [ memset::dst#2 memset::dst#1 font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ]
-zp[2]:2 [ font_find::font#4 font_find::font#1 font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ]
-reg byte x [ font_find::return#3 font_find::i#2 font_find::i#1 ]
-reg byte y [ font_find::l#2 font_find::l#1 ]
-reg byte a [ font_find::found#2 ]
-reg byte x [ memset::c#0 ]
-reg byte x [ show::x#0 ]
-reg byte a [ show::y#0 ]
-reg byte a [ font_2x2::$1 ]
-reg byte a [ font_2x2::$10 ]
-reg byte y [ font_2x2::$11 ]
-reg byte a [ font_2x2::$12 ]
-reg byte a [ font_2x2::$13 ]
-reg byte y [ font_2x2::$14 ]
-reg byte a [ font_2x2::$15 ]
-reg byte a [ font_find::return#0 ]
-zp[2]:6 [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ]
-zp[2]:4 [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
-reg byte a [ show::$2 ]
-reg byte x [ show::$4 ]
-reg byte a [ show::$5 ]
-reg byte a [ show::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 122824
@@ -3523,8 +2806,8 @@ main: {
 // Create a 2x2-font by doubling all pixels of the 64 first chars
 // void font_2x2(char *font_original, char *font_2x2)
 font_2x2: {
-    .label __5 = 6
-    .label __7 = 6
+    .label font_2x2__5 = 6
+    .label font_2x2__7 = 6
     .label next_2x2_left = 4
     .label next_2x2_right = 2
     .label glyph_bits = 8
@@ -3626,8 +2909,8 @@ font_2x2: {
   __b5:
     // glyph_bits_2x2<<1
     // [33] font_2x2::$5 = font_2x2::glyph_bits_2x2#3 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __5
-    rol.z __5+1
+    asl.z font_2x2__5
+    rol.z font_2x2__5+1
     // glyph_bits_2x2 = glyph_bits_2x2<<1|glyph_bit
     // [34] font_2x2::glyph_bits_2x2#1 = font_2x2::$5 | font_2x2::glyph_bit#0 -- vwuz1=vwuz1_bor_vbuxx 
     txa
@@ -3635,8 +2918,8 @@ font_2x2: {
     sta.z glyph_bits_2x2
     // glyph_bits_2x2<<1
     // [35] font_2x2::$7 = font_2x2::glyph_bits_2x2#1 << 1 -- vwuz1=vwuz1_rol_1 
-    asl.z __7
-    rol.z __7+1
+    asl.z font_2x2__7
+    rol.z font_2x2__7+1
     // glyph_bits_2x2 = glyph_bits_2x2<<1|glyph_bit
     // [36] font_2x2::glyph_bits_2x2#2 = font_2x2::$7 | font_2x2::glyph_bit#0 -- vwuz1=vwuz1_bor_vbuxx 
     txa
@@ -3938,53 +3221,53 @@ memset: {
 // Show a 2x2 char on the screen at 2x2-position (x, y) using a font compress mapping
 // void show(__zp($e) char c, __register(X) char x, __register(A) char y, char *font_mapping)
 show: {
-    .label __0 = 6
-    .label __1 = 6
-    .label __7 = 6
+    .label show__0 = 6
+    .label show__1 = 6
+    .label show__7 = 6
     .label c = $e
     .label ptr = 6
-    .label __8 = 4
-    .label __9 = 6
+    .label show__8 = 4
+    .label show__9 = 6
     // (unsigned int)y*80
     // [91] show::$7 = (unsigned int)show::y#0 -- vwuz1=_word_vbuaa 
-    sta.z __7
+    sta.z show__7
     lda #0
-    sta.z __7+1
+    sta.z show__7+1
     // [92] show::$8 = show::$7 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __7
+    lda.z show__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z show__8
+    lda.z show__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z show__8+1
+    asl.z show__8
+    rol.z show__8+1
     // [93] show::$9 = show::$8 + show::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z show__9
+    adc.z show__8
+    sta.z show__9
+    lda.z show__9+1
+    adc.z show__8+1
+    sta.z show__9+1
     // [94] show::$0 = show::$9 << 4 -- vwuz1=vwuz1_rol_4 
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
-    asl.z __0
-    rol.z __0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
+    asl.z show__0
+    rol.z show__0+1
     // SCREEN + (unsigned int)y*80
     // [95] show::$1 = SCREEN + show::$0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __1
+    lda.z show__1
     clc
     adc #<SCREEN
-    sta.z __1
-    lda.z __1+1
+    sta.z show__1
+    lda.z show__1+1
     adc #>SCREEN
-    sta.z __1+1
+    sta.z show__1+1
     // x*2
     // [96] show::$2 = show::x#0 << 1 -- vbuaa=vbuxx_rol_1 
     txa
@@ -4125,3 +3408,20 @@ font_find: {
   .align $100
   FONT_COMPRESSED_MAP: .fill $100, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:18 [ main::y#4 main::y#1 ]
+zp[1]:14 [ main::c#2 main::c#4 main::c#1 show::c#0 ]
+zp[1]:17 [ main::x#2 main::x#1 ]
+zp[1]:12 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
+zp[1]:8 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
+zp[1]:9 [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 font_2x2::c#11 font_2x2::c#1 ]
+zp[1]:13 [ font_compress::i#4 font_compress::i#1 font_2x2::l#2 font_2x2::l#1 ]
+zp[2]:15 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 font_2x2::next_original#4 font_2x2::next_original#1 ]
+zp[2]:10 [ memset::dst#2 memset::dst#1 font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ]
+zp[2]:2 [ font_find::font#4 font_find::font#1 font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ]
+zp[2]:6 [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ]
+zp[2]:4 [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
+
+Maximum zeropage register consumed: 18 (0x12)

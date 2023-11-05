@@ -48,25 +48,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant unsigned int * const SCREEN = (char *)$400
-__constant char SIZEOF_UNSIGNED_INT = 2
-__constant unsigned int STACK_BASE = $103
-void __start()
-void main()
-unsigned int main::$0
-number main::$1
-__stackcall unsigned int plus(unsigned int a , unsigned int b)
-unsigned int plus::$0
-__constant char plus::OFFSET_STACK_A = 2
-__constant char plus::OFFSET_STACK_B = 0
-__constant char plus::OFFSET_STACK_RETURN_2 = 2
-unsigned int plus::a
-unsigned int plus::a#0
-unsigned int plus::b
-unsigned int plus::b#0
-unsigned int plus::return
-unsigned int plus::return#0
-unsigned int plus::return#1
 
 Adding number conversion cast (unumber) $1234 in stackpush(unsigned int) = $1234
 Adding number conversion cast (unumber) $2345 in stackpush(unsigned int) = $2345
@@ -140,15 +121,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::$0 // 4.0
-__stackcall unsigned int plus(unsigned int a , unsigned int b)
-unsigned int plus::a
-unsigned int plus::a#0 // 11.0
-unsigned int plus::b
-unsigned int plus::b#0 // 22.0
-unsigned int plus::return
-unsigned int plus::return#0 // 22.0
 
 Initial phi equivalence classes
 Added variable plus::a#0 to live range equivalence class [ plus::a#0 ]
@@ -251,7 +223,7 @@ plus: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     // [5] stackpush(unsigned int) = $1234 -- _stackpushword_=vwuc1 
     lda #>$1234
     pha
@@ -269,13 +241,13 @@ main: {
     pla
     // [9] main::$0 = stackpull(unsigned int) -- vwuz1=_stackpullword_ 
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // [10] *SCREEN = main::$0 -- _deref_pwuc1=vwuz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     jmp __breturn
     // main::@return
@@ -294,24 +266,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int * const SCREEN = (char *) 1024
-__constant unsigned int STACK_BASE = $103
-void main()
-unsigned int main::$0 // zp[2]:2 4.0
-__stackcall unsigned int plus(unsigned int a , unsigned int b)
-__constant char plus::OFFSET_STACK_A = 2
-__constant char plus::OFFSET_STACK_B = 0
-__constant char plus::OFFSET_STACK_RETURN_2 = 2
-unsigned int plus::a
-unsigned int plus::a#0 // a zp[2]:2 11.0
-unsigned int plus::b
-unsigned int plus::b#0 // b zp[2]:4 22.0
-unsigned int plus::return
-unsigned int plus::return#0 // return zp[2]:2 22.0
 
-zp[2]:4 [ plus::b#0 ]
-zp[2]:2 [ main::$0 plus::a#0 plus::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 146
@@ -374,7 +331,7 @@ plus: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     // plus(0x1234, 0x2345)
     // [5] stackpush(unsigned int) = $1234 -- _stackpushword_=vwuc1 
     lda #>$1234
@@ -393,14 +350,14 @@ main: {
     pla
     // [9] main::$0 = stackpull(unsigned int) -- vwuz1=_stackpullword_ 
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // SCREEN[0] = plus(0x1234, 0x2345)
     // [10] *SCREEN = main::$0 -- _deref_pwuc1=vwuz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // main::@return
     // }
@@ -409,3 +366,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ plus::b#0 ]
+zp[2]:2 [ main::$0 plus::a#0 plus::return#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)

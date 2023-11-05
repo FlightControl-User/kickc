@@ -1,6 +1,3 @@
-__constant char * const BGCOL = (char *) 53281
-void main()
-__varcall void setbg(char col)
-__loadstore char setbg::col // zp[1]:2 7.5
 
-zp[1]:2 [ setbg::col ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -41,16 +41,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__loadstore volatile char main::tile
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -104,11 +94,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 11.0
-__loadstore volatile char main::tile // 2.1666666666666665
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -215,16 +200,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction ldx #0 with TAX
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 11.0
-__loadstore volatile char main::tile // zp[1]:2 2.1666666666666665
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[1]:2 [ main::tile ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2766
@@ -286,3 +264,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::tile ]
+
+Maximum zeropage register consumed: 2 (0x2)

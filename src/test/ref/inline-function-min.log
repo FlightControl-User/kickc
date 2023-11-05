@@ -78,48 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::sum1_$0
-char main::sum1_a
-char main::sum1_a#0
-char main::sum1_a#1
-char main::sum1_b
-char main::sum1_b#0
-char main::sum1_b#1
-char main::sum1_return
-char main::sum1_return#0
-char main::sum1_return#1
-char main::sum1_return#2
-char main::sum1_return#3
-char main::sum2_$0
-char main::sum2_a
-char main::sum2_a#0
-char main::sum2_a#1
-char main::sum2_b
-char main::sum2_b#0
-char main::sum2_b#1
-char main::sum2_return
-char main::sum2_return#0
-char main::sum2_return#1
-char main::sum2_return#2
-char main::sum2_return#3
-char main::sum3_$0
-char main::sum3_a
-char main::sum3_a#0
-char main::sum3_a#1
-char main::sum3_b
-char main::sum3_b#0
-char main::sum3_b#1
-char main::sum3_return
-char main::sum3_return#0
-char main::sum3_return#1
-char main::sum3_return#2
-char main::sum3_return#3
-__constant char *screen = (char *)$400
 
 Adding number conversion cast (unumber) 2 in main::sum1_a#0 = 2
 Adding number conversion cast (unumber) 1 in main::sum1_b#0 = 1
@@ -245,16 +203,6 @@ main::@return: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::sum1_a
-char main::sum1_b
-char main::sum1_return
-char main::sum2_a
-char main::sum2_b
-char main::sum2_return
-char main::sum3_a
-char main::sum3_b
-char main::sum3_return
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -360,28 +308,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::sum1_a
-__constant char main::sum1_a#0 = 2 // sum1_a
-char main::sum1_b
-__constant char main::sum1_b#0 = 1 // sum1_b
-char main::sum1_return
-__constant char main::sum1_return#0 = main::sum1_a#0+main::sum1_b#0 // sum1_return
-char main::sum2_a
-__constant char main::sum2_a#0 = $a // sum2_a
-char main::sum2_b
-__constant char main::sum2_b#0 = 3 // sum2_b
-char main::sum2_return
-__constant char main::sum2_return#0 = main::sum2_a#0+main::sum2_b#0 // sum2_return
-char main::sum3_a
-__constant char main::sum3_a#0 = 4 // sum3_a
-char main::sum3_b
-__constant char main::sum3_b#0 = 8 // sum3_b
-char main::sum3_return
-__constant char main::sum3_return#0 = main::sum3_a#0+main::sum3_b#0 // sum3_return
-__constant char *screen = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -439,3 +368,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

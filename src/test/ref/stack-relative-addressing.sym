@@ -1,5 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-__constant char * const STACK = (char *) 259
-void main()
-void peek_stack()
 
+
+Maximum zeropage register consumed: 0 (0x0)

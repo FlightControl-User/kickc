@@ -1,5 +1,3 @@
-void __start()
-void main()
-__loadstore char *screen // zp[2]:2 11.5
 
-zp[2]:2 [ screen ]
+
+Maximum zeropage register consumed: 0 (0x0)

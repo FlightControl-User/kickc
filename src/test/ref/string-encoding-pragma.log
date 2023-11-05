@@ -38,26 +38,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char *main::$0
-char *main::$1
-char *main::$2
-char *main::$3
-char *main::$4
-char *main::$5
-bool main::$6
-__constant char *main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant char petscii_mixed1[] = "abcABC2"pm
-__constant char petscii_mixed2[] = "abcABC3"pm
-__constant char screencode_mixed1[] = "abcABC1"
-__constant char screencode_mixed2[] = "abcABC4"
-__constant char screencode_mixed3[] = "abcABC6"
-__constant char screencode_upper[] = "abcABC5"su
 
 Adding number conversion cast (unumber) $28*2 in main::$0 = main::SCREEN + $28*2
 Adding number conversion cast (unumber) $28*0 in main::$1 = main::SCREEN + $28*0
@@ -161,10 +141,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.000000000000004
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -286,20 +262,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char *main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.000000000000004
-__constant char petscii_mixed1[] = "abcABC2"pm
-__constant char petscii_mixed2[] = "abcABC3"pm
-__constant char screencode_mixed1[] = "abcABC1"
-__constant char screencode_mixed2[] = "abcABC4"
-__constant char screencode_mixed3[] = "abcABC6"
-__constant char screencode_upper[] = "abcABC5"su
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 661
@@ -383,3 +348,8 @@ main: {
   screencode_mixed3: .text "abcABC6"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

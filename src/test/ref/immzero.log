@@ -30,18 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-unsigned int main::$0
-bool main::$1
-char main::j
-char main::j#0
-char main::j#1
-char main::j#2
-unsigned int main::w
-unsigned int main::w#0
-unsigned int main::w#1
-unsigned int main::w#2
 
 Simplifying constant integer cast 0
 Successful SSA optimization PassNCastSimplification
@@ -100,13 +88,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::j
-char main::j#1 // 16.5
-char main::j#2 // 16.5
-unsigned int main::w
-unsigned int main::w#1 // 7.333333333333333
-unsigned int main::w#2 // 22.0
 
 Initial phi equivalence classes
 [ main::w#2 main::w#1 ]
@@ -203,17 +184,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::j
-char main::j#1 // reg byte x 16.5
-char main::j#2 // reg byte x 16.5
-unsigned int main::w
-unsigned int main::w#1 // w zp[2]:2 7.333333333333333
-unsigned int main::w#2 // w zp[2]:2 22.0
 
-zp[2]:2 [ main::w#2 main::w#1 ]
-reg byte x [ main::j#2 main::j#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 346
@@ -268,3 +241,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::w#2 main::w#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

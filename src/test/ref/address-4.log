@@ -37,15 +37,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant unsigned int *SCREEN = (char *)$400
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-bool main::$0
-char main::$1
-char main::$2
-__constant const unsigned int main::ch = $102
-__loadstore char main::i // !zp[-1]:2
 
 Adding number conversion cast (unumber) 8 in main::$0 = main::i < 8
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -96,10 +87,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 22.0
-char main::$2 // 22.0
-__loadstore char main::i // !zp[-1]:2 9.875
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -202,17 +189,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int *SCREEN = (char *) 1024
-void main()
-char main::$1 // reg byte a 22.0
-char main::$2 // reg byte a 22.0
-__constant const unsigned int main::ch = $102
-__loadstore char main::i // !zp[-1]:2 zp[1]:2 9.875
 
-zp[1]:2 [ main::i ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 636
@@ -283,3 +262,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i ]
+
+Maximum zeropage register consumed: 2 (0x2)

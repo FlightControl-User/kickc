@@ -148,85 +148,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const DEFAULT_SCREEN = (char *)$800
-__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
-__constant const char DMA_COMMAND_COPY = 0
-__constant const char DMA_OPTION_DEST_MB = $81
-__constant const char DMA_OPTION_END = 0
-__constant const char DMA_OPTION_FORMAT_F018B = $a
-__constant const char DMA_OPTION_SRC_MB = $80
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-__constant char OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
-void __start()
-void main()
-void memcpy_dma256(char dest_mb , char dest_bank , void *dest , char src_mb , char src_bank , void *src , unsigned int num)
-char *memcpy_dma256::$0
-char memcpy_dma256::$1
-char **memcpy_dma256::$10
-char *memcpy_dma256::$11
-char **memcpy_dma256::$12
-char memcpy_dma256::$2
-unsigned int *memcpy_dma256::$3
-char *memcpy_dma256::$4
-char **memcpy_dma256::$5
-char *memcpy_dma256::$6
-char **memcpy_dma256::$7
-unsigned int *memcpy_dma256::$8
-char *memcpy_dma256::$9
-void *memcpy_dma256::dest
-void *memcpy_dma256::dest#0
-void *memcpy_dma256::dest#1
-char memcpy_dma256::dest_bank
-char memcpy_dma256::dest_bank#0
-char memcpy_dma256::dest_bank#1
-char memcpy_dma256::dest_mb
-char memcpy_dma256::dest_mb#0
-char memcpy_dma256::dest_mb#1
-char memcpy_dma256::dmaMode
-char memcpy_dma256::dmaMode#0
-struct DMA_LIST_F018B *memcpy_dma256::f018b
-struct DMA_LIST_F018B *memcpy_dma256::f018b#0
-unsigned int memcpy_dma256::num
-unsigned int memcpy_dma256::num#0
-unsigned int memcpy_dma256::num#1
-void *memcpy_dma256::src
-void *memcpy_dma256::src#0
-void *memcpy_dma256::src#1
-char memcpy_dma256::src_bank
-char memcpy_dma256::src_bank#0
-char memcpy_dma256::src_bank#1
-char memcpy_dma256::src_mb
-char memcpy_dma256::src_mb#0
-char memcpy_dma256::src_mb#1
-__constant char memcpy_dma_command256[] = { DMA_OPTION_SRC_MB, 0, DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_COPY, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-char memoryRemap::$1
-char memoryRemap::$2
-number memoryRemap::$3
-number memoryRemap::$6
-char memoryRemap::$7
-number memoryRemap::$8
-__loadstore volatile char memoryRemap::aVal
-unsigned int memoryRemap::lowerPageOffset
-unsigned int memoryRemap::lowerPageOffset#0
-unsigned int memoryRemap::lowerPageOffset#1
-char memoryRemap::remapBlocks
-char memoryRemap::remapBlocks#0
-char memoryRemap::remapBlocks#1
-unsigned int memoryRemap::upperPageOffset
-unsigned int memoryRemap::upperPageOffset#0
-unsigned int memoryRemap::upperPageOffset#1
-__loadstore volatile char memoryRemap::xVal
-__loadstore volatile char memoryRemap::yVal
-__loadstore volatile char memoryRemap::zVal
 
 Adding number conversion cast (unumber) 4 in memoryRemap::$1 = memoryRemap::remapBlocks#1 << 4
 Adding number conversion cast (unumber) $f in memoryRemap::$3 = memoryRemap::$2 & $f
@@ -496,26 +417,6 @@ memcpy_dma256::@return: scope:[memcpy_dma256]  from memcpy_dma256
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void memcpy_dma256(char dest_mb , char dest_bank , void *dest , char src_mb , char src_bank , void *src , unsigned int num)
-void *memcpy_dma256::dest
-char memcpy_dma256::dest_bank
-char memcpy_dma256::dest_mb
-char memcpy_dma256::dmaMode
-char memcpy_dma256::dmaMode#0 // 1.6923076923076923
-struct DMA_LIST_F018B *memcpy_dma256::f018b
-unsigned int memcpy_dma256::num
-void *memcpy_dma256::src
-char memcpy_dma256::src_bank
-char memcpy_dma256::src_mb
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-__loadstore volatile char memoryRemap::aVal // 2.75
-unsigned int memoryRemap::lowerPageOffset
-char memoryRemap::remapBlocks
-unsigned int memoryRemap::upperPageOffset
-__loadstore volatile char memoryRemap::xVal // 3.6666666666666665
-__loadstore volatile char memoryRemap::yVal // 5.5
-__loadstore volatile char memoryRemap::zVal // 11.0
 
 Initial phi equivalence classes
 Added variable memoryRemap::aVal to live range equivalence class [ memoryRemap::aVal ]
@@ -847,59 +748,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const DEFAULT_SCREEN = (char *) 2048
-__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
-__constant const char DMA_COMMAND_COPY = 0
-__constant const char DMA_OPTION_DEST_MB = $81
-__constant const char DMA_OPTION_END = 0
-__constant const char DMA_OPTION_FORMAT_F018B = $a
-__constant const char DMA_OPTION_SRC_MB = $80
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-__constant char OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
-void main()
-void memcpy_dma256(char dest_mb , char dest_bank , void *dest , char src_mb , char src_bank , void *src , unsigned int num)
-void *memcpy_dma256::dest
-__constant void *memcpy_dma256::dest#0 = (void *)DEFAULT_SCREEN // dest
-char memcpy_dma256::dest_bank
-__constant char memcpy_dma256::dest_bank#0 = 0 // dest_bank
-char memcpy_dma256::dest_mb
-__constant char memcpy_dma256::dest_mb#0 = 0 // dest_mb
-char memcpy_dma256::dmaMode
-char memcpy_dma256::dmaMode#0 // reg byte x 1.6923076923076923
-struct DMA_LIST_F018B *memcpy_dma256::f018b
-__constant struct DMA_LIST_F018B *memcpy_dma256::f018b#0 = (struct DMA_LIST_F018B *)memcpy_dma_command256+6 // f018b
-unsigned int memcpy_dma256::num
-__constant unsigned int memcpy_dma256::num#0 = (unsigned int)$18*$50 // num
-void *memcpy_dma256::src
-__constant void *memcpy_dma256::src#0 = (void *)DEFAULT_SCREEN+$50 // src
-char memcpy_dma256::src_bank
-__constant char memcpy_dma256::src_bank#0 = 0 // src_bank
-char memcpy_dma256::src_mb
-__constant char memcpy_dma256::src_mb#0 = 0 // src_mb
-__constant char memcpy_dma_command256[] = { DMA_OPTION_SRC_MB, 0, DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_COPY, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
-void memoryRemap(char remapBlocks , unsigned int lowerPageOffset , unsigned int upperPageOffset)
-__loadstore volatile char memoryRemap::aVal // zp[1]:5 2.75
-unsigned int memoryRemap::lowerPageOffset
-char memoryRemap::remapBlocks
-unsigned int memoryRemap::upperPageOffset
-__loadstore volatile char memoryRemap::xVal // zp[1]:4 3.6666666666666665
-__loadstore volatile char memoryRemap::yVal // zp[1]:3 5.5
-__loadstore volatile char memoryRemap::zVal // zp[1]:2 11.0
 
-zp[1]:5 [ memoryRemap::aVal ]
-zp[1]:4 [ memoryRemap::xVal ]
-zp[1]:3 [ memoryRemap::yVal ]
-zp[1]:2 [ memoryRemap::zVal ]
-reg byte x [ memcpy_dma256::dmaMode#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 155
@@ -1127,3 +978,12 @@ memcpy_dma256: {
   // Contains DMA options options for setting MB followed by DMA_LIST_F018B struct.
   memcpy_dma_command256: .byte DMA_OPTION_SRC_MB, 0, DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_COPY, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:5 [ memoryRemap::aVal ]
+zp[1]:4 [ memoryRemap::xVal ]
+zp[1]:3 [ memoryRemap::yVal ]
+zp[1]:2 [ memoryRemap::zVal ]
+
+Maximum zeropage register consumed: 5 (0x5)

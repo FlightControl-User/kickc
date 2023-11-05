@@ -103,68 +103,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-__constant char build[$28] = { fill( $28, 0) }
-__constant char hello[] = "hello"
-void main()
-bool main::$3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__constant char space[] = " "
-char * strncat(char *destination , const char *source , unsigned int num)
-bool strncat::$0
-bool strncat::$1
-char *strncat::destination
-char *strncat::destination#0
-char *strncat::destination#1
-char *strncat::destination#2
-char *strncat::destination#3
-char *strncat::destination#4
-char *strncat::destination#5
-char *strncat::destination#6
-char *strncat::destination#7
-char *strncat::destination#8
-char *strncat::dst
-char *strncat::dst#0
-char *strncat::dst#1
-char *strncat::dst#2
-char *strncat::dst#3
-char *strncat::dst#4
-char *strncat::dst#5
-char *strncat::dst#6
-char *strncat::dst#7
-unsigned int strncat::num
-unsigned int strncat::num#0
-unsigned int strncat::num#1
-unsigned int strncat::num#2
-unsigned int strncat::num#3
-unsigned int strncat::num#4
-unsigned int strncat::num#5
-unsigned int strncat::num#6
-unsigned int strncat::num#7
-unsigned int strncat::num#8
-char *strncat::return
-char *strncat::return#0
-char *strncat::return#1
-char *strncat::return#2
-char *strncat::return#3
-char *strncat::return#4
-char *strncat::return#5
-const char *strncat::source
-const char *strncat::source#0
-const char *strncat::source#1
-const char *strncat::source#2
-const char *strncat::source#3
-const char *strncat::source#4
-const char *strncat::source#5
-const char *strncat::source#6
-const char *strncat::source#7
-const char *strncat::source#8
-__constant char world[] = "world war 3"
 
 Adding number conversion cast (unumber) 5 in strncat::num#0 = 5
 Adding number conversion cast (unumber) 5 in strncat::num#1 = 5
@@ -360,25 +298,6 @@ strncat::@2: scope:[strncat]  from strncat::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 18.333333333333332
-char * strncat(char *destination , const char *source , unsigned int num)
-char *strncat::destination
-char *strncat::dst
-char *strncat::dst#1 // 202.0
-char *strncat::dst#2 // 202.0
-char *strncat::dst#3 // 202.0
-char *strncat::dst#5 // 85.99999999999999
-unsigned int strncat::num
-unsigned int strncat::num#3 // 101.0
-unsigned int strncat::num#4 // 60.599999999999994
-char *strncat::return
-const char *strncat::source
-const char *strncat::source#3 // 40.4
-const char *strncat::source#4 // 202.0
-const char *strncat::source#7 // 25.25
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -656,36 +575,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction lda #>5 with TYA
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char build[$28] = { fill( $28, 0) }
-__constant char hello[] = "hello"
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 18.333333333333332
-__constant char space[] = " "
-char * strncat(char *destination , const char *source , unsigned int num)
-char *strncat::destination
-char *strncat::dst
-char *strncat::dst#1 // dst zp[2]:2 202.0
-char *strncat::dst#2 // dst zp[2]:2 202.0
-char *strncat::dst#3 // dst zp[2]:2 202.0
-char *strncat::dst#5 // dst zp[2]:2 85.99999999999999
-unsigned int strncat::num
-unsigned int strncat::num#3 // num zp[2]:6 101.0
-unsigned int strncat::num#4 // num zp[2]:6 60.599999999999994
-char *strncat::return
-const char *strncat::source
-const char *strncat::source#3 // source zp[2]:4 40.4
-const char *strncat::source#4 // source zp[2]:4 202.0
-const char *strncat::source#7 // source zp[2]:4 25.25
-__constant char world[] = "world war 3"
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ]
-zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
-zp[2]:6 [ strncat::num#4 strncat::num#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1575
@@ -873,3 +765,11 @@ strncat: {
   .byte 0
   build: .fill $28, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ]
+zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
+zp[2]:6 [ strncat::num#4 strncat::num#3 ]
+
+Maximum zeropage register consumed: 6 (0x6)

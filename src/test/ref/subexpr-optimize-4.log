@@ -72,44 +72,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-number main::$0
-number main::$1
-number main::$10
-number main::$11
-bool main::$12
-bool main::$13
-bool main::$14
-number main::$2
-number main::$3
-number main::$4
-number main::$5
-number main::$6
-number main::$7
-number main::$8
-number main::$9
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
-char *main::screen
-char *main::screen#0
-char *main::screen#1
-char *main::screen#2
-char *main::screen#3
-char *main::screen#4
-char *main::screen#5
-char *main::screen#6
-char *main::screen#7
-char *main::screen#8
-char *main::screen#9
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#2 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#2 & (unumber)1
@@ -270,21 +232,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$10 // 22.0
-char main::$11 // 33.0
-char main::$2 // 22.0
-char main::$4 // 22.0
-char main::$5 // 33.0
-char main::$6 // 4.714285714285714
-char main::$8 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 5.5
-char *main::screen
-char *main::screen#1 // 5.5
-char *main::screen#2 // 7.333333333333333
-char *main::screen#3 // 4.714285714285714
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -363,7 +310,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __6 = 4
+    .label main__6 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -384,9 +331,9 @@ main: {
   __b1:
     // [2] main::$6 = main::i#2 & 1 -- vbuz1=vbuxx_band_vbuc1 
     lda #1
-    sax.z __6
+    sax.z main__6
     // [3] if(0!=main::$6) goto main::@2 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b2
     jmp __b3
     // main::@3
@@ -411,7 +358,7 @@ main: {
     inc.z screen+1
   !:
     // [8] if(0!=main::$6) goto main::@5 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b5
     jmp __b6
     // main::@6
@@ -488,28 +435,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$10 // reg byte a 22.0
-char main::$11 // reg byte a 33.0
-char main::$2 // reg byte a 22.0
-char main::$4 // reg byte a 22.0
-char main::$5 // reg byte a 33.0
-char main::$6 // zp[1]:4 4.714285714285714
-char main::$8 // reg byte a 22.0
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 5.5
-char *main::screen
-char *main::screen#1 // screen zp[2]:2 5.5
-char *main::screen#2 // screen zp[2]:2 7.333333333333333
-char *main::screen#3 // screen zp[2]:2 4.714285714285714
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::screen#3 main::screen#2 main::screen#1 ]
-reg byte a [ main::$5 main::$4 main::$2 ]
-reg byte a [ main::$11 main::$10 main::$8 ]
-zp[1]:4 [ main::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1061
@@ -529,7 +457,7 @@ Score: 1061
 .segment Code
   // main
 main: {
-    .label __6 = 4
+    .label main__6 = 4
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#3 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -547,10 +475,10 @@ main: {
     // i&1
     // [2] main::$6 = main::i#2 & 1 -- vbuz1=vbuxx_band_vbuc1 
     lda #1
-    sax.z __6
+    sax.z main__6
     // (i&1)?i+3:i*4
     // [3] if(0!=main::$6) goto main::@2 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b2
     // main::@3
     // [4] main::$2 = main::i#2 << 2 -- vbuaa=vbuxx_rol_2 
@@ -573,7 +501,7 @@ main: {
   !:
     // (i&1)?i+3:i*4
     // [8] if(0!=main::$6) goto main::@5 -- 0_neq_vbuz1_then_la1 
-    lda.z __6
+    lda.z main__6
     bne __b5
     // main::@6
     // [9] main::$8 = main::i#2 << 2 -- vbuaa=vbuxx_rol_2 
@@ -622,3 +550,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::screen#3 main::screen#2 main::screen#1 ]
+zp[1]:4 [ main::$6 ]
+
+Maximum zeropage register consumed: 4 (0x4)

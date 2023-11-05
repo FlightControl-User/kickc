@@ -87,58 +87,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-number main::$0
-number main::$1
-bool main::$10
-bool main::$11
-bool main::$12
-number main::$2
-number main::$3
-number main::$4
-number main::$5
-number main::$6
-number main::$7
-number main::$8
-bool main::$9
-__constant char * const main::SCREEN = (char *)$400
-char main::b
-char main::b#0
-char main::b#1
-char main::b#10
-char main::b#2
-char main::b#3
-char main::b#4
-char main::b#5
-char main::b#6
-char main::b#7
-char main::b#8
-char main::b#9
-char main::i
-char main::i#0
-char main::i#1
-char main::i#10
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
-char main::i#9
-char main::v
-char main::v#0
-char main::v#1
-char main::v#2
-char main::v#3
-char main::v#4
-char main::v#5
-char main::v#6
-char main::v#7
-char main::v#8
-char main::x
-char main::x#0
 
 Adding number conversion cast (unumber) 0 in main::$11 = 0 != main::b#2
 Adding number conversion cast (unumber) 2 in main::$1 = main::v#2 & 2
@@ -320,23 +268,6 @@ main::@6: scope:[main]  from main::@3 main::@5
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 202.0
-char main::$13 // 101.0
-char main::$5 // 202.0
-char main::$7 // 202.0
-char main::b
-char main::b#1 // 16.5
-char main::b#4 // 8.785714285714286
-char main::i
-char main::i#1 // 42.599999999999994
-char main::i#2 // 31.4
-char main::i#8 // 22.0
-char main::v
-char main::v#1 // 151.5
-char main::v#2 // 27.545454545454547
-char main::x
-char main::x#0 // 202.0
 
 Initial phi equivalence classes
 [ main::b#4 main::b#1 ]
@@ -540,33 +471,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // reg byte a 202.0
-char main::$13 // reg byte a 101.0
-char main::$5 // reg byte a 202.0
-char main::$7 // reg byte a 202.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::b
-char main::b#1 // b zp[1]:2 16.5
-char main::b#4 // b zp[1]:2 8.785714285714286
-char main::i
-char main::i#1 // reg byte y 42.599999999999994
-char main::i#2 // reg byte y 31.4
-char main::i#8 // reg byte y 22.0
-char main::v
-char main::v#1 // reg byte x 151.5
-char main::v#2 // reg byte x 27.545454545454547
-char main::x
-char main::x#0 // reg byte a 202.0
 
-zp[1]:2 [ main::b#4 main::b#1 ]
-reg byte x [ main::v#2 main::v#1 ]
-reg byte y [ main::i#2 main::i#8 main::i#1 ]
-reg byte a [ main::x#0 main::$7 ]
-reg byte a [ main::$13 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 5351
@@ -679,3 +586,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::b#4 main::b#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

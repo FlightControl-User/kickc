@@ -78,33 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char * const main::SCREEN1 = (char *)$400
-__constant char * const main::SCREEN2 = main::SCREEN1+$28
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-__constant char *main::ptr = &val
-void setp(char *p , char v)
-char *setp::p
-char *setp::p#0
-char *setp::p#1
-char setp::v
-char setp::v#0
-char setp::v#1
-void setv(char v)
-char setv::v
-char setv::v#0
-char setv::v#1
-__loadstore volatile char val
 
 Adding number conversion cast (unumber) $28 in 
 Adding number conversion cast (unumber) 1 in val = 1
@@ -288,15 +261,6 @@ setp::@return: scope:[setp]  from setp
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-char main::idx
-void setp(char *p , char v)
-char *setp::p
-char setp::v
-void setv(char v)
-char setv::v
-__loadstore volatile char val // 14.692307692307692
 
 Initial phi equivalence classes
 Added variable val to live range equivalence class [ val ]
@@ -501,23 +465,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void __start()
-void main()
-__constant char * const main::SCREEN1 = (char *) 1024
-__constant char * const main::SCREEN2 = main::SCREEN1+$28
-char main::idx
-__constant char *main::ptr = &val
-void setp(char *p , char v)
-char *setp::p
-char setp::v
-__constant char setp::v#0 = 5 // v
-void setv(char v)
-char setv::v
-__constant char setv::v#0 = 4 // v
-__loadstore volatile char val // zp[1]:2 14.692307692307692
 
-zp[1]:2 [ val ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 148
@@ -661,3 +611,9 @@ setp: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ val ]
+
+Maximum zeropage register consumed: 2 (0x2)

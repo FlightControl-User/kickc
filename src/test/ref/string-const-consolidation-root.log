@@ -123,67 +123,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void print(char *s)
-bool print::$0
-char *print::s
-char *print::s#0
-char *print::s#1
-char *print::s#2
-char *print::s#3
-char *print::s#4
-char *print::s#5
-char *print::s#6
-char *print::s#7
-char *print::s#8
-char *print::s#9
-void print1()
-__constant char print1::s[8] = "string1"
-__constant char print1::s1[8] = "string2"
-void print2()
-__constant char print2::s[8] = "string1"
-__constant char print2::s1[8] = "string2"
-__constant char *s = "string3"
-__constant char *s1 = "string4"
-char *screen
-char *screen#0
-char *screen#1
-char *screen#10
-char *screen#11
-char *screen#12
-char *screen#13
-char *screen#14
-char *screen#15
-char *screen#16
-char *screen#17
-char *screen#18
-char *screen#19
-char *screen#2
-char *screen#20
-char *screen#21
-char *screen#22
-char *screen#23
-char *screen#24
-char *screen#25
-char *screen#26
-char *screen#27
-char *screen#28
-char *screen#29
-char *screen#3
-char *screen#30
-char *screen#31
-char *screen#32
-char *screen#33
-char *screen#34
-char *screen#35
-char *screen#36
-char *screen#4
-char *screen#5
-char *screen#6
-char *screen#7
-char *screen#8
-char *screen#9
 
 Adding number conversion cast (unumber) 0 in print::$0 = 0 != *print::s#7
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -361,18 +300,6 @@ print::@2: scope:[print]  from print::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *s)
-char *print::s
-char *print::s#6 // 2002.0
-char *print::s#7 // 1026.25
-char *print::s#9 // 101.0
-void print1()
-void print2()
-char *screen
-char *screen#11 // 1001.0
-char *screen#12 // 185.8235294117647
-char *screen#36 // 156.0
 
 Initial phi equivalence classes
 [ screen#36 screen#12 screen#11 ]
@@ -632,26 +559,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void print(char *s)
-char *print::s
-char *print::s#6 // s zp[2]:2 2002.0
-char *print::s#7 // s zp[2]:2 1026.25
-char *print::s#9 // s zp[2]:2 101.0
-void print1()
-void print2()
-__constant char *s = "string3"
-__constant char *s1 = "string4"
-char *screen
-char *screen#11 // screen zp[2]:4 1001.0
-char *screen#12 // screen zp[2]:4 185.8235294117647
-char *screen#36 // screen zp[2]:4 156.0
-__constant char string_0[8] = "string1"
-__constant char string_1[8] = "string2"
 
-zp[2]:4 [ screen#36 screen#12 screen#11 ]
-zp[2]:2 [ print::s#7 print::s#9 print::s#6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 677
@@ -823,3 +733,10 @@ print: {
   string_1: .text "string2"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ screen#36 screen#12 screen#11 ]
+zp[2]:2 [ print::s#7 print::s#9 print::s#6 ]
+
+Maximum zeropage register consumed: 4 (0x4)

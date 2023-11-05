@@ -75,45 +75,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-void main()
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
 
 Adding number conversion cast (unumber) $3e8 in memset::num#0 = $3e8
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#1 > 0
@@ -228,16 +189,6 @@ memset::@2: scope:[memset]  from memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char *memset::dst
-char *memset::dst#1 // 202.0
-char *memset::dst#2 // 134.66666666666666
-char *memset::end
-unsigned int memset::num
-void *memset::return
-void *memset::str
 
 Initial phi equivalence classes
 [ memset::dst#2 memset::dst#1 ]
@@ -347,24 +298,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-void main()
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-__constant char memset::c#0 = 'c' // c
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 202.0
-char *memset::dst#2 // dst zp[2]:2 134.66666666666666
-char *memset::end
-__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
-unsigned int memset::num
-__constant unsigned int memset::num#0 = $3e8 // num
-void *memset::return
-void *memset::str
-__constant void *memset::str#0 = (void *)SCREEN // str
 
-zp[2]:2 [ memset::dst#2 memset::dst#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 523
@@ -442,3 +378,9 @@ memset: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ memset::dst#2 memset::dst#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

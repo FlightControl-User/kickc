@@ -1,17 +1,3 @@
-void line(char x0 , char x1)
-char line::x
-char line::x#0 // reg byte x 11.0
-char line::x#1 // reg byte x 202.0
-char line::x#2 // reg byte x 103.75
-char line::x0
-char line::x1
-char line::x1#3 // x1 zp[1]:4 16.833333333333332
-void main()
-char *screen
-char *screen#11 // screen zp[2]:2 52.66666666666666
-char *screen#18 // screen zp[2]:2 13.0
-char *screen#3 // screen zp[2]:2 101.0
 
-zp[1]:4 [ line::x1#3 ]
-zp[2]:2 [ screen#18 screen#11 screen#3 ]
-reg byte x [ line::x#2 line::x#0 line::x#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -165,126 +165,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_UNION_$0_B = 0
-__constant char OFFSET_UNION_$0_U = 0
-__constant unsigned int * const SCREEN = (unsigned int *)$400
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-char _a
-char _a#0
-char _a#1
-char _a#10
-char _a#11
-char _a#12
-char _a#13
-char _a#14
-char _a#15
-char _a#16
-char _a#17
-char _a#18
-char _a#19
-char _a#2
-char _a#20
-char _a#3
-char _a#4
-char _a#5
-char _a#6
-char _a#7
-char _a#8
-char _a#9
-char _b
-char _b#0
-char _b#1
-char _b#10
-char _b#11
-char _b#12
-char _b#13
-char _b#14
-char _b#15
-char _b#16
-char _b#17
-char _b#18
-char _b#19
-char _b#2
-char _b#20
-char _b#3
-char _b#4
-char _b#5
-char _b#6
-char _b#7
-char _b#8
-char _b#9
-unsigned int _b16
-unsigned int _b16#0
-unsigned int _b16#1
-unsigned int _b16#10
-unsigned int _b16#11
-unsigned int _b16#12
-unsigned int _b16#13
-unsigned int _b16#14
-unsigned int _b16#15
-unsigned int _b16#16
-unsigned int _b16#17
-unsigned int _b16#18
-unsigned int _b16#19
-unsigned int _b16#2
-unsigned int _b16#20
-unsigned int _b16#3
-unsigned int _b16#4
-unsigned int _b16#5
-unsigned int _b16#6
-unsigned int _b16#7
-unsigned int _b16#8
-unsigned int _b16#9
-char _c
-char _c#0
-char _c#1
-char _c#10
-char _c#11
-char _c#12
-char _c#13
-char _c#14
-char _c#15
-char _c#16
-char _c#17
-char _c#18
-char _c#19
-char _c#2
-char _c#20
-char _c#3
-char _c#4
-char _c#5
-char _c#6
-char _c#7
-char _c#8
-char _c#9
-void add_checksum(unsigned int v)
-char add_checksum::$0
-unsigned int add_checksum::$1
-bool add_checksum::$10
-bool add_checksum::$11
-bool add_checksum::$12
-unsigned int add_checksum::$14
-unsigned int add_checksum::$15
-bool add_checksum::$16
-char add_checksum::$2
-unsigned int add_checksum::$3
-char add_checksum::$4
-char add_checksum::$5
-unsigned int add_checksum::$6
-unsigned int add_checksum::$7
-char add_checksum::$8
-char add_checksum::$9
-unsigned int add_checksum::v
-unsigned int add_checksum::v#0
-unsigned int add_checksum::v#1
-unsigned int add_checksum::v#2
-unsigned int add_checksum::v#3
-__loadstore union $0 chks = {}
-void main()
-number main::$3
-number main::$4
-number main::$5
 
 Adding number conversion cast (unumber) 0 in _a#0 = ((char *)&chks+OFFSET_UNION_$0_B)[0]
 Adding number conversion cast (unumber) 8 in add_checksum::$3 = _b16#0 >> 8
@@ -555,29 +435,6 @@ add_checksum::@return: scope:[add_checksum]  from add_checksum add_checksum::@1 
 
 
 VARIABLE REGISTER WEIGHTS
-char _a
-char _a#0 // 5.5
-char _a#1 // 5.5
-char _b
-char _b#0 // 7.333333333333333
-char _b#1 // 11.0
-unsigned int _b16
-unsigned int _b16#0 // 16.5
-unsigned int _b16#1 // 16.5
-char _c
-char _c#0 // 3.6666666666666665
-char _c#1 // 11.0
-void add_checksum(unsigned int v)
-char add_checksum::$0 // 11.0
-unsigned int add_checksum::$14 // 22.0
-unsigned int add_checksum::$15 // 22.0
-unsigned int add_checksum::$3 // 22.0
-char add_checksum::$5 // 11.0
-unsigned int add_checksum::$6 // 22.0
-unsigned int add_checksum::v
-unsigned int add_checksum::v#3 // 2.2
-__loadstore union $0 chks = {}
-void main()
 
 Initial phi equivalence classes
 [ add_checksum::v#3 ]
@@ -792,10 +649,10 @@ main: {
  */
 // void add_checksum(__zp(6) unsigned int v)
 add_checksum: {
-    .label __3 = 2
-    .label __6 = 4
-    .label __14 = 2
-    .label __15 = 4
+    .label add_checksum__3 = 2
+    .label add_checksum__6 = 4
+    .label add_checksum__14 = 2
+    .label add_checksum__15 = 4
     .label v = 6
     // [9] _a#0 = *((char *)&chks) -- vbuaa=_deref_pbuc1 
     /*
@@ -805,9 +662,9 @@ add_checksum: {
     // [10] add_checksum::$0 = byte1  add_checksum::v#3 -- vbuxx=_byte1_vwuz1 
     ldx.z v+1
     // [11] add_checksum::$14 = (unsigned int)_a#0 -- vwuz1=_word_vbuaa 
-    sta.z __14
+    sta.z add_checksum__14
     lda #0
-    sta.z __14+1
+    sta.z add_checksum__14+1
     // [12] _b16#0 = add_checksum::$14 + add_checksum::$0 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
@@ -819,12 +676,12 @@ add_checksum: {
     // [13] _b#0 = byte0  _b16#0 -- vbuxx=_byte0_vwuz1 
     ldx.z _b16
     // [14] add_checksum::$3 = _b16#0 >> 8 -- vwuz1=vwuz1_ror_8 
-    lda.z __3+1
-    sta.z __3
+    lda.z add_checksum__3+1
+    sta.z add_checksum__3
     lda #0
-    sta.z __3+1
+    sta.z add_checksum__3+1
     // [15] _c#0 = byte1  add_checksum::$3 -- vbuyy=_byte1_vwuz1 
-    ldy.z __3+1
+    ldy.z add_checksum__3+1
     // [16] *((char *)&chks) = _b#0 -- _deref_pbuc1=vbuxx 
     stx chks
     // [17] _a#1 = *((char *)&chks+1) -- vbuaa=_deref_pbuc1 
@@ -835,16 +692,16 @@ add_checksum: {
     // [18] add_checksum::$5 = byte0  add_checksum::v#3 -- vbuxx=_byte0_vwuz1 
     ldx.z v
     // [19] add_checksum::$15 = (unsigned int)_a#1 -- vwuz1=_word_vbuaa 
-    sta.z __15
+    sta.z add_checksum__15
     lda #0
-    sta.z __15+1
+    sta.z add_checksum__15+1
     // [20] add_checksum::$6 = add_checksum::$15 + add_checksum::$5 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
-    adc.z __6
-    sta.z __6
+    adc.z add_checksum__6
+    sta.z add_checksum__6
     bcc !+
-    inc.z __6+1
+    inc.z add_checksum__6+1
   !:
     // [21] _b16#1 = add_checksum::$6 + _c#0 -- vwuz1=vwuz1_plus_vbuyy 
     tya
@@ -884,9 +741,6 @@ add_checksum: {
 }
   // File Data
 .segment Data
-  /**
- * Last checksum computation result.
- */
   chks: .fill SIZEOF_UNION___0, 0
 
 ASSEMBLER OPTIMIZATIONS
@@ -899,7 +753,7 @@ Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction lda #>0
-Replacing instruction ldy.z __3+1 with TAY
+Replacing instruction ldy.z add_checksum__3+1 with TAY
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Removing instruction add_checksum_from_main:
 Removing instruction __b1:
@@ -914,46 +768,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction lda #0 with TYA
 
 FINAL SYMBOL TABLE
-__constant unsigned int * const SCREEN = (unsigned int *) 1024
-__constant char SIZEOF_UNION_$0 = 2
-__constant char SIZEOF_UNSIGNED_INT = 2
-char _a
-char _a#0 // reg byte a 5.5
-char _a#1 // reg byte a 5.5
-char _b
-char _b#0 // reg byte x 7.333333333333333
-char _b#1 // reg byte x 11.0
-unsigned int _b16
-unsigned int _b16#0 // _b16 zp[2]:2 16.5
-unsigned int _b16#1 // _b16_1 zp[2]:4 16.5
-char _c
-char _c#0 // reg byte y 3.6666666666666665
-char _c#1 // reg byte a 11.0
-void add_checksum(unsigned int v)
-char add_checksum::$0 // reg byte x 11.0
-unsigned int add_checksum::$14 // zp[2]:2 22.0
-unsigned int add_checksum::$15 // zp[2]:4 22.0
-unsigned int add_checksum::$3 // zp[2]:2 22.0
-char add_checksum::$5 // reg byte x 11.0
-unsigned int add_checksum::$6 // zp[2]:4 22.0
-unsigned int add_checksum::v
-unsigned int add_checksum::v#3 // v zp[2]:6 2.2
-__loadstore union $0 chks = {} // mem[2]
-void main()
 
-zp[2]:6 [ add_checksum::v#3 ]
-reg byte a [ _a#0 ]
-reg byte x [ add_checksum::$0 ]
-zp[2]:2 [ add_checksum::$14 _b16#0 add_checksum::$3 ]
-reg byte x [ _b#0 ]
-reg byte y [ _c#0 ]
-reg byte a [ _a#1 ]
-reg byte x [ add_checksum::$5 ]
-zp[2]:4 [ add_checksum::$15 add_checksum::$6 _b16#1 ]
-reg byte x [ _b#1 ]
-reg byte a [ _c#1 ]
-mem[2] [ chks ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 251
@@ -1050,10 +867,10 @@ main: {
  */
 // void add_checksum(__zp(6) unsigned int v)
 add_checksum: {
-    .label __3 = 2
-    .label __6 = 4
-    .label __14 = 2
-    .label __15 = 4
+    .label add_checksum__3 = 2
+    .label add_checksum__6 = 4
+    .label add_checksum__14 = 2
+    .label add_checksum__15 = 4
     .label v = 6
     // _a = chks.b[0]
     // [9] _a#0 = *((char *)&chks) -- vbuaa=_deref_pbuc1 
@@ -1066,9 +883,9 @@ add_checksum: {
     ldx.z v+1
     // (uint16_t)_a + HIGH
     // [11] add_checksum::$14 = (unsigned int)_a#0 -- vwuz1=_word_vbuaa 
-    sta.z __14
+    sta.z add_checksum__14
     lda #0
-    sta.z __14+1
+    sta.z add_checksum__14+1
     // _b16 = (uint16_t)_a + HIGH
     // [12] _b16#0 = add_checksum::$14 + add_checksum::$0 -- vwuz1=vwuz1_plus_vbuxx 
     txa
@@ -1083,10 +900,10 @@ add_checksum: {
     ldx.z _b16
     // HIGH
     // [14] add_checksum::$3 = _b16#0 >> 8 -- vwuz1=vwuz1_ror_8 
-    lda.z __3+1
-    sta.z __3
+    lda.z add_checksum__3+1
+    sta.z add_checksum__3
     lda #0
-    sta.z __3+1
+    sta.z add_checksum__3+1
     // _c = HIGH
     // [15] _c#0 = byte1  add_checksum::$3 -- vbuyy=_byte1_vwuz1 
     tay
@@ -1104,16 +921,16 @@ add_checksum: {
     ldx.z v
     // (uint16_t)_a + (LOW(v))
     // [19] add_checksum::$15 = (unsigned int)_a#1 -- vwuz1=_word_vbuaa 
-    sta.z __15
+    sta.z add_checksum__15
     tya
-    sta.z __15+1
+    sta.z add_checksum__15+1
     // [20] add_checksum::$6 = add_checksum::$15 + add_checksum::$5 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
-    adc.z __6
-    sta.z __6
+    adc.z add_checksum__6
+    sta.z add_checksum__6
     bcc !+
-    inc.z __6+1
+    inc.z add_checksum__6+1
   !:
     // _b16 = (uint16_t)_a + (LOW(v)) + _c
     // [21] _b16#1 = add_checksum::$6 + _c#0 -- vwuz1=vwuz1_plus_vbuyy 
@@ -1156,8 +973,13 @@ add_checksum: {
 }
   // File Data
 .segment Data
-  /**
- * Last checksum computation result.
- */
   chks: .fill SIZEOF_UNION___0, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:6 [ add_checksum::v#3 ]
+zp[2]:2 [ add_checksum::$14 _b16#0 add_checksum::$3 ]
+zp[2]:4 [ add_checksum::$15 add_checksum::$6 _b16#1 ]
+
+Maximum zeropage register consumed: 6 (0x6)

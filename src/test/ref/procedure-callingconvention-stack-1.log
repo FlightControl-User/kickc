@@ -47,23 +47,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant unsigned int STACK_BASE = $103
-void __start()
-void main()
-char main::$0
-__stackcall char plus(char a , char b)
-char plus::$0
-__constant char plus::OFFSET_STACK_A = 1
-__constant char plus::OFFSET_STACK_B = 0
-__constant char plus::OFFSET_STACK_RETURN_1 = 1
-char plus::a
-char plus::a#0
-char plus::b
-char plus::b#0
-char plus::return
-char plus::return#0
-char plus::return#1
 
 Adding number conversion cast (unumber) 7 in stackpush(char) = 7
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
@@ -122,15 +105,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-__stackcall char plus(char a , char b)
-char plus::a
-char plus::a#0 // 11.0
-char plus::b
-char plus::b#0 // 22.0
-char plus::return
-char plus::return#0 // 22.0
 
 Initial phi equivalence classes
 Added variable plus::a#0 to live range equivalence class [ plus::a#0 ]
@@ -257,26 +231,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant unsigned int STACK_BASE = $103
-void main()
-char main::$0 // reg byte a 4.0
-__stackcall char plus(char a , char b)
-__constant char plus::OFFSET_STACK_A = 1
-__constant char plus::OFFSET_STACK_B = 0
-__constant char plus::OFFSET_STACK_RETURN_1 = 1
-char plus::a
-char plus::a#0 // a zp[1]:2 11.0
-char plus::b
-char plus::b#0 // reg byte a 22.0
-char plus::return
-char plus::return#0 // reg byte a 22.0
 
-zp[1]:2 [ plus::a#0 ]
-reg byte a [ plus::b#0 ]
-reg byte a [ plus::return#0 ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 67
@@ -347,3 +304,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ plus::a#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

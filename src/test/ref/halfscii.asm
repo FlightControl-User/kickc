@@ -13,10 +13,10 @@
   .label CHARSET4 = $2800
 .segment Code
 main: {
-    .label __1 = 7
-    .label __11 = 8
-    .label __21 = 9
-    .label __30 = 4
+    .label main__1 = 7
+    .label main__11 = 8
+    .label main__21 = 9
+    .label main__30 = 4
     .label chargen1 = $a
     .label charset4 = 5
     .label chargen = 2
@@ -46,7 +46,7 @@ main: {
     lda #$60
     ldy #0
     and (chargen),y
-    sta.z __1
+    sta.z main__1
     // *chargen1 & %01100000
     lda #$60
     and (chargen1),y
@@ -54,7 +54,7 @@ main: {
     lsr
     lsr
     // (*chargen & %01100000) | (*chargen1 & %01100000)/4
-    ora.z __1
+    ora.z main__1
     // ((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2
     lsr
     // ((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2/4
@@ -78,7 +78,7 @@ main: {
     lda #$18
     ldy #0
     and (chargen),y
-    sta.z __11
+    sta.z main__11
     // *chargen1 & %00011000
     lda #$18
     and (chargen1),y
@@ -86,7 +86,7 @@ main: {
     lsr
     lsr
     // (*chargen & %00011000) | (*chargen1 & %00011000)/4
-    ora.z __11
+    ora.z main__11
     // ((*chargen & %00011000) | (*chargen1 & %00011000)/4)/2
     lsr
     // bits = bits_count[((*chargen & %00011000) | (*chargen1 & %00011000)/4)/2]
@@ -108,14 +108,14 @@ main: {
     and (chargen),y
     // (*chargen & %00000110)*2
     asl
-    sta.z __21
+    sta.z main__21
     // *chargen1 & %00000110
     lda #6
     and (chargen1),y
     // (*chargen1 & %00000110)/2
     lsr
     // (*chargen & %00000110)*2 | (*chargen1 & %00000110)/2
-    ora.z __21
+    ora.z main__21
     // bits = bits_count[((*chargen & %00000110)*2 | (*chargen1 & %00000110)/2)]
     tay
     lda bits_count,y
@@ -136,12 +136,12 @@ main: {
     // (*chargen & %00000001)*4
     asl
     asl
-    sta.z __30
+    sta.z main__30
     // *chargen1 & %00000001
     lda #1
     and (chargen1),y
     // (*chargen & %00000001)*4 | (*chargen1 & %00000001)
-    ora.z __30
+    ora.z main__30
     // bits = bits_count[((*chargen & %00000001)*4 | (*chargen1 & %00000001))]
     tay
     lda bits_count,y

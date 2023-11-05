@@ -77,47 +77,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant int * const SCREEN = (int *)$400
-__constant char SIZEOF_INT = 2
-__constant int VALS[] = { 1, 2, 3, 4 }
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-int *main::$2
-bool main::$4
-char main::$5
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-void print(int *p)
-char print::$0
-int *print::p
-int *print::p#0
-int *print::p#1
-int *print::p#2
-int *print::p#3
 
 Adding number conversion cast (unumber) 1*SIZEOF_INT in print::p#1 = VALS+1*SIZEOF_INT
 Adding number conversion cast (unumber) 1 in print::p#1 = VALS+(unumber)1*SIZEOF_INT
@@ -238,19 +197,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#13 // 71.66666666666666
-char idx#14 // 10.363636363636363
-void main()
-char main::$5 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 8.25
-void print(int *p)
-char print::$0 // 202.0
-int *print::p
-int *print::p#2 // 22.0
-int *print::p#3 // 56.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -445,29 +391,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant int * const SCREEN = (int *) 1024
-__constant char SIZEOF_INT = 2
-__constant int VALS[] = { 1, 2, 3, 4 }
-char idx
-char idx#13 // idx zp[1]:2 71.66666666666666
-char idx#14 // idx zp[1]:2 10.363636363636363
-void main()
-char main::$5 // reg byte a 22.0
-char main::i
-char main::i#1 // i zp[1]:5 16.5
-char main::i#2 // i zp[1]:5 8.25
-void print(int *p)
-char print::$0 // reg byte a 202.0
-int *print::p
-int *print::p#2 // p zp[2]:3 22.0
-int *print::p#3 // p zp[2]:3 56.0
 
-zp[1]:5 [ main::i#2 main::i#1 ]
-zp[1]:2 [ idx#13 idx#14 ]
-zp[2]:3 [ print::p#3 print::p#2 ]
-reg byte a [ main::$5 ]
-reg byte a [ print::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 457
@@ -581,3 +507,11 @@ print: {
 .segment Data
   VALS: .word 1, 2, 3, 4
 
+
+ZERO PAGE TABLE
+
+zp[1]:5 [ main::i#2 main::i#1 ]
+zp[1]:2 [ idx#13 idx#14 ]
+zp[2]:3 [ print::p#3 print::p#2 ]
+
+Maximum zeropage register consumed: 5 (0x5)

@@ -28,8 +28,8 @@ main::@1: scope:[main]  from main main::@2
   to:main::@return
 main::@2: scope:[main]  from main::@1
   main::i#3 = phi( main::@1/main::i#2 )
-  stackpush(char) = main::i#3
   sideeffect stackpushpadding(1)
+  stackpush(char) = main::i#3
   callexecute get 
   main::p = stackpull(struct Point)
   stackpush(struct Point) = main::p
@@ -80,32 +80,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_POINT = 2
-__constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall struct Point get(char i)
-number get::$0
-__constant char get::OFFSET_STACK_I = 0
-__constant char get::OFFSET_STACK_RETURN_0 = 0
-char get::i
-char get::i#0
-__loadstore struct Point get::p
-__loadstore struct Point get::return
-__loadstore char idx
-__stackcall void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__loadstore struct Point main::p
-__stackcall void print(struct Point p)
-__constant char print::OFFSET_STACK_P = 0
-__loadstore struct Point print::p
 
 Adding number conversion cast (unumber) 5 in main::$0 = main::i#2 < 5
 Adding number conversion cast (unumber) 2 in get::$0 = get::i#0 / 2
@@ -206,8 +180,8 @@ main::@return: scope:[main]  from main::@1
   [21] return 
   to:@return
 main::@2: scope:[main]  from main::@1
-  [22] stackpush(char) = main::i#2
   sideeffect stackpushpadding(1)
+  [23] stackpush(char) = main::i#2
   [24] callexecute get 
   [25] main::p = stackpull(struct Point)
   [26] stackpush(struct Point) = main::p
@@ -220,21 +194,6 @@ null depth in calling loop Loop head: main::@1 tails: main::@2 blocks: main::@2 
 null depth in calling loop Loop head: main::@1 tails: main::@2 blocks: main::@2 main::@1  in scope get
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__stackcall struct Point get(char i)
-char get::$0 // 1001.0
-char get::i
-char get::i#0 // 1501.5
-__loadstore struct Point get::p
-__loadstore struct Point get::return // 47.666666666666664
-__loadstore char idx // 316.2105263157895
-__stackcall void main()
-char main::i
-char main::i#1 // 202.0
-char main::i#2 // 44.888888888888886
-__loadstore struct Point main::p // 202.0
-__stackcall void print(struct Point p)
-__loadstore struct Point print::p // 333.6666666666667
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -276,7 +235,7 @@ Removing always clobbered register reg byte a as potential for zp[1]:2 [ get::i#
 Statement [15] *(&get::return) = memcpy(*(&get::p), struct Point, SIZEOF_STRUCT_POINT) [ get::p get::return ] ( main:3::get:24 [ idx main::i#2 get::p get::return ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] stackidx(struct Point,get::OFFSET_STACK_RETURN_0) = get::return [ get::p get::return ] ( main:3::get:24 [ idx main::i#2 get::p get::return ] { }  ) always clobbers reg byte a reg byte x 
 Statement [20] if(main::i#2<5) goto main::@2 [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
-Statement [22] stackpush(char) = main::i#2 [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
+Statement [23] stackpush(char) = main::i#2 [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [25] main::p = stackpull(struct Point) [ idx get::p get::return main::i#2 main::p ] ( main:3 [ idx get::p get::return main::i#2 main::p ] { }  ) always clobbers reg byte a 
 Statement [26] stackpush(struct Point) = main::p [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
 Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
@@ -289,7 +248,7 @@ Statement [12] get::$0 = get::i#0 >> 1 [ get::i#0 get::$0 get::p get::return ] (
 Statement [15] *(&get::return) = memcpy(*(&get::p), struct Point, SIZEOF_STRUCT_POINT) [ get::p get::return ] ( main:3::get:24 [ idx main::i#2 get::p get::return ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] stackidx(struct Point,get::OFFSET_STACK_RETURN_0) = get::return [ get::p get::return ] ( main:3::get:24 [ idx main::i#2 get::p get::return ] { }  ) always clobbers reg byte a reg byte x 
 Statement [20] if(main::i#2<5) goto main::@2 [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
-Statement [22] stackpush(char) = main::i#2 [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
+Statement [23] stackpush(char) = main::i#2 [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [25] main::p = stackpull(struct Point) [ idx get::p get::return main::i#2 main::p ] ( main:3 [ idx get::p get::return main::i#2 main::p ] { }  ) always clobbers reg byte a 
 Statement [26] stackpush(struct Point) = main::p [ idx get::p get::return main::i#2 ] ( main:3 [ idx get::p get::return main::i#2 ] { }  ) always clobbers reg byte a 
 Statement sideeffect stackpullpadding(2) always clobbers reg byte a 
@@ -457,10 +416,10 @@ main: {
     rts
     // main::@2
   __b2:
-    // [22] stackpush(char) = main::i#2 -- _stackpushbyte_=vbuz1 
-    lda.z i
-    pha
     // sideeffect stackpushpadding(1) -- _stackpushpadding_1 
+    pha
+    // [23] stackpush(char) = main::i#2 -- _stackpushbyte_=vbuz1 
+    lda.z i
     pha
     // [24] callexecute get  -- call_vprc1 
     jsr get
@@ -512,37 +471,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_POINT = 2
-__constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall struct Point get(char i)
-char get::$0 // reg byte a 1001.0
-__constant char get::OFFSET_STACK_I = 0
-__constant char get::OFFSET_STACK_RETURN_0 = 0
-char get::i
-char get::i#0 // reg byte x 1501.5
-__loadstore struct Point get::p // zp[2]:8
-__loadstore struct Point get::return // zp[2]:6 47.666666666666664
-__loadstore char idx // zp[1]:4 316.2105263157895
-__stackcall void main()
-char main::i
-char main::i#1 // i zp[1]:5 202.0
-char main::i#2 // i zp[1]:5 44.888888888888886
-__loadstore struct Point main::p // zp[2]:2 202.0
-__stackcall void print(struct Point p)
-__constant char print::OFFSET_STACK_P = 0
-__loadstore struct Point print::p // zp[2]:2 333.6666666666667
 
-zp[1]:5 [ main::i#2 main::i#1 ]
-zp[1]:4 [ idx ]
-reg byte x [ get::i#0 ]
-reg byte a [ get::$0 ]
-zp[2]:2 [ main::p print::p ]
-zp[2]:6 [ get::return ]
-zp[2]:8 [ get::p ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 861
@@ -674,10 +605,10 @@ main: {
     // main::@2
   __b2:
     // struct Point p = get(i)
-    // [22] stackpush(char) = main::i#2 -- _stackpushbyte_=vbuz1 
-    lda.z i
-    pha
     // sideeffect stackpushpadding(1) -- _stackpushpadding_1 
+    pha
+    // [23] stackpush(char) = main::i#2 -- _stackpushbyte_=vbuz1 
+    lda.z i
     pha
     // [24] callexecute get  -- call_vprc1 
     jsr get
@@ -705,3 +636,13 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:5 [ main::i#2 main::i#1 ]
+zp[1]:4 [ idx ]
+zp[2]:2 [ main::p print::p ]
+zp[2]:6 [ get::return ]
+zp[2]:8 [ get::p ]
+
+Maximum zeropage register consumed: 8 (0x8)

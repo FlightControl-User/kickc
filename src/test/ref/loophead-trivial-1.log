@@ -30,15 +30,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) $28 in main::$0 = main::i#2 < $28
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -89,10 +80,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -170,14 +157,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 14.666666666666666
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 191
@@ -228,3 +210,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

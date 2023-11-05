@@ -68,38 +68,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-bool main::$1
-bool main::$2
-bool main::$3
-char main::max
-char main::max#0
-char main::max#1
-char main::max#2
-char main::max#3
-char main::max#4
-char main::max#5
-char main::max#6
-char main::min
-char main::min#0
-char main::min#1
-char main::min#2
-char main::min#3
-char main::min#4
-char main::min#5
-char main::min#6
-char main::pos
-char main::pos#0
-char main::pos#1
-char main::pos#2
-char main::pos#3
-char main::pos#4
-char main::pos#5
-char main::pos#6
-char main::pos#7
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::min#3
 Adding number conversion cast (unumber) 1 in SCREEN[1] = main::max#3
@@ -214,18 +182,6 @@ main::@4: scope:[main]  from main::@3 main::@6
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::max
-char main::max#2 // 5.5
-char main::max#3 // 11.0
-char main::max#9 // 22.0
-char main::min
-char main::min#2 // 11.0
-char main::min#3 // 6.285714285714286
-char main::min#9 // 22.0
-char main::pos
-char main::pos#1 // 7.699999999999999
-char main::pos#2 // 22.0
 
 Initial phi equivalence classes
 [ main::pos#2 main::pos#1 ]
@@ -356,24 +312,9 @@ Removing instruction __b1_from___b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-void main()
-char main::max
-char main::max#2 // reg byte y 5.5
-char main::max#3 // reg byte y 11.0
-char main::max#9 // reg byte y 22.0
-char main::min
-char main::min#2 // reg byte x 11.0
-char main::min#3 // reg byte x 6.285714285714286
-char main::min#9 // reg byte x 22.0
-char main::pos
-char main::pos#1 // reg byte a 7.699999999999999
-char main::pos#2 // reg byte a 22.0
 
-reg byte a [ main::pos#2 main::pos#1 ]
-reg byte x [ main::min#2 main::min#3 main::min#9 ]
-reg byte y [ main::max#2 main::max#3 main::max#9 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 460
@@ -449,3 +390,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

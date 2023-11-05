@@ -558,420 +558,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant char * const BITMAP = (char *)$2000
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant char * const D011 = (char *)$d011
-__constant const char PURPLE = 4
-__constant char * const SCREEN = (char *)$400
-__constant const char VICII_BMM = $20
-__constant const char VICII_DEN = $10
-__constant char * const VICII_MEMORY = (char *)$d018
-__constant const char VICII_RSEL = 8
-__constant const char WHITE = 1
-void __start()
-unsigned int abs_u16(unsigned int w)
-char abs_u16::$0
-number abs_u16::$1
-unsigned int abs_u16::$2
-bool abs_u16::$3
-unsigned int abs_u16::return
-unsigned int abs_u16::return#0
-unsigned int abs_u16::return#1
-unsigned int abs_u16::return#2
-unsigned int abs_u16::return#3
-unsigned int abs_u16::return#4
-unsigned int abs_u16::return#5
-unsigned int abs_u16::return#6
-unsigned int abs_u16::return#7
-unsigned int abs_u16::w
-unsigned int abs_u16::w#0
-unsigned int abs_u16::w#1
-unsigned int abs_u16::w#2
-unsigned int abs_u16::w#3
-unsigned int abs_u16::w#4
-void bitmap_clear(char bgcol , char fgcol)
-number bitmap_clear::$0
-char bitmap_clear::bgcol
-char bitmap_clear::bgcol#0
-char bitmap_clear::bgcol#1
-char bitmap_clear::col
-char bitmap_clear::col#0
-char bitmap_clear::fgcol
-char bitmap_clear::fgcol#0
-char bitmap_clear::fgcol#1
-char *bitmap_gfx
-char *bitmap_gfx#0
-char *bitmap_gfx#1
-char *bitmap_gfx#10
-char *bitmap_gfx#11
-char *bitmap_gfx#12
-char *bitmap_gfx#13
-char *bitmap_gfx#14
-char *bitmap_gfx#15
-char *bitmap_gfx#16
-char *bitmap_gfx#17
-char *bitmap_gfx#18
-char *bitmap_gfx#19
-char *bitmap_gfx#2
-char *bitmap_gfx#20
-char *bitmap_gfx#21
-char *bitmap_gfx#22
-char *bitmap_gfx#23
-char *bitmap_gfx#24
-char *bitmap_gfx#25
-char *bitmap_gfx#26
-char *bitmap_gfx#27
-char *bitmap_gfx#3
-char *bitmap_gfx#4
-char *bitmap_gfx#5
-char *bitmap_gfx#6
-char *bitmap_gfx#7
-char *bitmap_gfx#8
-char *bitmap_gfx#9
-void bitmap_init(char *gfx , char *screen)
-bool bitmap_init::$0
-bool bitmap_init::$1
-char *bitmap_init::$10
-bool bitmap_init::$11
-bool bitmap_init::$2
-number bitmap_init::$3
-char bitmap_init::$4
-number bitmap_init::$5
-char bitmap_init::$6
-number bitmap_init::$7
-bool bitmap_init::$8
-bool bitmap_init::$9
-char bitmap_init::bits
-char bitmap_init::bits#0
-char bitmap_init::bits#1
-char bitmap_init::bits#2
-char bitmap_init::bits#3
-char bitmap_init::bits#4
-char *bitmap_init::gfx
-char *bitmap_init::gfx#0
-char *bitmap_init::gfx#1
-char *bitmap_init::gfx#2
-char *bitmap_init::gfx#3
-char *bitmap_init::gfx#4
-char *bitmap_init::gfx#5
-char *bitmap_init::screen
-char *bitmap_init::screen#0
-char *bitmap_init::screen#1
-char bitmap_init::x
-char bitmap_init::x#0
-char bitmap_init::x#1
-char bitmap_init::x#2
-char bitmap_init::x#3
-char bitmap_init::x#4
-char bitmap_init::y
-char bitmap_init::y#0
-char bitmap_init::y#1
-char bitmap_init::y#2
-char bitmap_init::y#3
-char bitmap_init::y#4
-char *bitmap_init::yoffs
-char *bitmap_init::yoffs#0
-char *bitmap_init::yoffs#1
-char *bitmap_init::yoffs#2
-char *bitmap_init::yoffs#3
-char *bitmap_init::yoffs#4
-void bitmap_line(unsigned int x1 , unsigned int y1 , unsigned int x2 , unsigned int y2)
-unsigned int bitmap_line::$0
-unsigned int bitmap_line::$10
-bool bitmap_line::$12
-bool bitmap_line::$17
-bool bitmap_line::$18
-bool bitmap_line::$19
-unsigned int bitmap_line::$2
-bool bitmap_line::$22
-bool bitmap_line::$23
-bool bitmap_line::$24
-bool bitmap_line::$4
-bool bitmap_line::$5
-bool bitmap_line::$6
-bool bitmap_line::$7
-unsigned int bitmap_line::$8
-unsigned int bitmap_line::dx
-unsigned int bitmap_line::dx#0
-unsigned int bitmap_line::dx#1
-unsigned int bitmap_line::dx#10
-unsigned int bitmap_line::dx#11
-unsigned int bitmap_line::dx#12
-unsigned int bitmap_line::dx#13
-unsigned int bitmap_line::dx#14
-unsigned int bitmap_line::dx#2
-unsigned int bitmap_line::dx#3
-unsigned int bitmap_line::dx#4
-unsigned int bitmap_line::dx#5
-unsigned int bitmap_line::dx#6
-unsigned int bitmap_line::dx#7
-unsigned int bitmap_line::dx#8
-unsigned int bitmap_line::dx#9
-unsigned int bitmap_line::dy
-unsigned int bitmap_line::dy#0
-unsigned int bitmap_line::dy#1
-unsigned int bitmap_line::dy#10
-unsigned int bitmap_line::dy#11
-unsigned int bitmap_line::dy#12
-unsigned int bitmap_line::dy#13
-unsigned int bitmap_line::dy#2
-unsigned int bitmap_line::dy#3
-unsigned int bitmap_line::dy#4
-unsigned int bitmap_line::dy#5
-unsigned int bitmap_line::dy#6
-unsigned int bitmap_line::dy#7
-unsigned int bitmap_line::dy#8
-unsigned int bitmap_line::dy#9
-unsigned int bitmap_line::e
-unsigned int bitmap_line::e#0
-unsigned int bitmap_line::e#1
-unsigned int bitmap_line::e#2
-unsigned int bitmap_line::e#3
-unsigned int bitmap_line::e#4
-unsigned int bitmap_line::e#5
-unsigned int bitmap_line::e#6
-unsigned int bitmap_line::e1
-unsigned int bitmap_line::e1#0
-unsigned int bitmap_line::e1#1
-unsigned int bitmap_line::e1#2
-unsigned int bitmap_line::e1#3
-unsigned int bitmap_line::e1#4
-unsigned int bitmap_line::e1#5
-unsigned int bitmap_line::e1#6
-unsigned int bitmap_line::sx
-unsigned int bitmap_line::sx#0
-unsigned int bitmap_line::sx#1
-unsigned int bitmap_line::sx#10
-unsigned int bitmap_line::sx#11
-unsigned int bitmap_line::sx#2
-unsigned int bitmap_line::sx#3
-unsigned int bitmap_line::sx#4
-unsigned int bitmap_line::sx#5
-unsigned int bitmap_line::sx#6
-unsigned int bitmap_line::sx#7
-unsigned int bitmap_line::sx#8
-unsigned int bitmap_line::sx#9
-unsigned int bitmap_line::sy
-unsigned int bitmap_line::sy#0
-unsigned int bitmap_line::sy#1
-unsigned int bitmap_line::sy#10
-unsigned int bitmap_line::sy#2
-unsigned int bitmap_line::sy#3
-unsigned int bitmap_line::sy#4
-unsigned int bitmap_line::sy#5
-unsigned int bitmap_line::sy#6
-unsigned int bitmap_line::sy#7
-unsigned int bitmap_line::sy#8
-unsigned int bitmap_line::sy#9
-unsigned int bitmap_line::x
-unsigned int bitmap_line::x#0
-unsigned int bitmap_line::x#1
-unsigned int bitmap_line::x#10
-unsigned int bitmap_line::x#11
-unsigned int bitmap_line::x#12
-unsigned int bitmap_line::x#13
-unsigned int bitmap_line::x#14
-unsigned int bitmap_line::x#15
-unsigned int bitmap_line::x#16
-unsigned int bitmap_line::x#17
-unsigned int bitmap_line::x#18
-unsigned int bitmap_line::x#19
-unsigned int bitmap_line::x#2
-unsigned int bitmap_line::x#3
-unsigned int bitmap_line::x#4
-unsigned int bitmap_line::x#5
-unsigned int bitmap_line::x#6
-unsigned int bitmap_line::x#7
-unsigned int bitmap_line::x#8
-unsigned int bitmap_line::x#9
-unsigned int bitmap_line::x1
-unsigned int bitmap_line::x1#0
-unsigned int bitmap_line::x1#1
-unsigned int bitmap_line::x1#2
-unsigned int bitmap_line::x1#3
-unsigned int bitmap_line::x1#4
-unsigned int bitmap_line::x2
-unsigned int bitmap_line::x2#0
-unsigned int bitmap_line::x2#1
-unsigned int bitmap_line::x2#10
-unsigned int bitmap_line::x2#11
-unsigned int bitmap_line::x2#2
-unsigned int bitmap_line::x2#3
-unsigned int bitmap_line::x2#4
-unsigned int bitmap_line::x2#5
-unsigned int bitmap_line::x2#6
-unsigned int bitmap_line::x2#7
-unsigned int bitmap_line::x2#8
-unsigned int bitmap_line::x2#9
-unsigned int bitmap_line::y
-unsigned int bitmap_line::y#0
-unsigned int bitmap_line::y#1
-unsigned int bitmap_line::y#10
-unsigned int bitmap_line::y#11
-unsigned int bitmap_line::y#12
-unsigned int bitmap_line::y#13
-unsigned int bitmap_line::y#14
-unsigned int bitmap_line::y#15
-unsigned int bitmap_line::y#16
-unsigned int bitmap_line::y#17
-unsigned int bitmap_line::y#18
-unsigned int bitmap_line::y#19
-unsigned int bitmap_line::y#2
-unsigned int bitmap_line::y#3
-unsigned int bitmap_line::y#4
-unsigned int bitmap_line::y#5
-unsigned int bitmap_line::y#6
-unsigned int bitmap_line::y#7
-unsigned int bitmap_line::y#8
-unsigned int bitmap_line::y#9
-unsigned int bitmap_line::y1
-unsigned int bitmap_line::y1#0
-unsigned int bitmap_line::y1#1
-unsigned int bitmap_line::y1#2
-unsigned int bitmap_line::y1#3
-unsigned int bitmap_line::y1#4
-unsigned int bitmap_line::y1#5
-unsigned int bitmap_line::y2
-unsigned int bitmap_line::y2#0
-unsigned int bitmap_line::y2#1
-unsigned int bitmap_line::y2#10
-unsigned int bitmap_line::y2#11
-unsigned int bitmap_line::y2#2
-unsigned int bitmap_line::y2#3
-unsigned int bitmap_line::y2#4
-unsigned int bitmap_line::y2#5
-unsigned int bitmap_line::y2#6
-unsigned int bitmap_line::y2#7
-unsigned int bitmap_line::y2#8
-unsigned int bitmap_line::y2#9
-void bitmap_plot(unsigned int x , char y)
-unsigned int bitmap_plot::$0
-number bitmap_plot::$1
-char bitmap_plot::$2
-char *bitmap_plot::plotter
-char *bitmap_plot::plotter#0
-char *bitmap_plot::plotter#1
-unsigned int bitmap_plot::x
-unsigned int bitmap_plot::x#0
-unsigned int bitmap_plot::x#1
-unsigned int bitmap_plot::x#2
-unsigned int bitmap_plot::x#3
-unsigned int bitmap_plot::x#4
-char bitmap_plot::y
-char bitmap_plot::y#0
-char bitmap_plot::y#1
-char bitmap_plot::y#2
-char bitmap_plot::y#3
-char bitmap_plot::y#4
-__constant const char bitmap_plot_bit[$100] = { fill( $100, 0) }
-__constant const char bitmap_plot_yhi[$100] = { fill( $100, 0) }
-__constant const char bitmap_plot_ylo[$100] = { fill( $100, 0) }
-char *bitmap_screen
-char *bitmap_screen#0
-char *bitmap_screen#1
-char *bitmap_screen#10
-char *bitmap_screen#11
-char *bitmap_screen#12
-char *bitmap_screen#13
-char *bitmap_screen#14
-char *bitmap_screen#15
-char *bitmap_screen#16
-char *bitmap_screen#17
-char *bitmap_screen#18
-char *bitmap_screen#19
-char *bitmap_screen#2
-char *bitmap_screen#20
-char *bitmap_screen#21
-char *bitmap_screen#22
-char *bitmap_screen#23
-char *bitmap_screen#24
-char *bitmap_screen#25
-char *bitmap_screen#26
-char *bitmap_screen#3
-char *bitmap_screen#4
-char *bitmap_screen#5
-char *bitmap_screen#6
-char *bitmap_screen#7
-char *bitmap_screen#8
-char *bitmap_screen#9
-void main()
-bool main::$3
-bool main::$4
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char memset::c#5
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-unsigned int memset::num#3
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::return#4
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void *memset::str#6
-unsigned int next
-unsigned int next#0
-unsigned int next#1
-unsigned int next#10
-unsigned int next#11
-unsigned int next#12
-unsigned int next#13
-unsigned int next#14
-unsigned int next#15
-unsigned int next#2
-unsigned int next#3
-unsigned int next#4
-unsigned int next#5
-unsigned int next#6
-unsigned int next#7
-unsigned int next#8
-unsigned int next#9
-unsigned int sgn_u16(unsigned int w)
-char sgn_u16::$0
-number sgn_u16::$1
-bool sgn_u16::$2
-unsigned int sgn_u16::return
-unsigned int sgn_u16::return#0
-unsigned int sgn_u16::return#1
-unsigned int sgn_u16::return#2
-unsigned int sgn_u16::return#3
-unsigned int sgn_u16::return#4
-unsigned int sgn_u16::return#5
-unsigned int sgn_u16::return#6
-unsigned int sgn_u16::return#7
-unsigned int sgn_u16::w
-unsigned int sgn_u16::w#0
-unsigned int sgn_u16::w#1
-unsigned int sgn_u16::w#2
 
 Adding number conversion cast (unumber) 1 in bitmap_init::bits#1 = bitmap_init::bits#3 >> 1
 Adding number conversion cast (unumber) 0 in bitmap_init::$0 = bitmap_init::bits#1 == 0
@@ -1788,129 +1374,6 @@ bitmap_plot::@return: scope:[bitmap_plot]  from bitmap_plot
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned int abs_u16(unsigned int w)
-char abs_u16::$0 // 2002.0
-char abs_u16::$1 // 2002.0
-unsigned int abs_u16::return
-unsigned int abs_u16::return#0 // 202.0
-unsigned int abs_u16::return#1 // 202.0
-unsigned int abs_u16::return#2 // 2002.0
-unsigned int abs_u16::return#4 // 551.0
-unsigned int abs_u16::w
-unsigned int abs_u16::w#0 // 202.0
-unsigned int abs_u16::w#2 // 776.0
-void bitmap_clear(char bgcol , char fgcol)
-char bitmap_clear::bgcol
-char bitmap_clear::col
-char bitmap_clear::fgcol
-char *bitmap_gfx
-void bitmap_init(char *gfx , char *screen)
-char bitmap_init::$4 // 202.0
-char bitmap_init::$5 // 202.0
-char bitmap_init::$6 // 202.0
-char bitmap_init::$7 // 50.5
-char bitmap_init::bits
-char bitmap_init::bits#1 // 101.0
-char bitmap_init::bits#3 // 151.5
-char bitmap_init::bits#4 // 67.33333333333333
-char *bitmap_init::gfx
-char *bitmap_init::screen
-char bitmap_init::x
-char bitmap_init::x#1 // 151.5
-char bitmap_init::x#2 // 50.5
-char bitmap_init::y
-char bitmap_init::y#1 // 151.5
-char bitmap_init::y#2 // 50.5
-char *bitmap_init::yoffs
-char *bitmap_init::yoffs#1 // 202.0
-char *bitmap_init::yoffs#2 // 63.125
-char *bitmap_init::yoffs#4 // 101.0
-void bitmap_line(unsigned int x1 , unsigned int y1 , unsigned int x2 , unsigned int y2)
-unsigned int bitmap_line::dx
-unsigned int bitmap_line::dx#0 // 800.1842105263158
-unsigned int bitmap_line::dy
-unsigned int bitmap_line::dy#0 // 868.7714285714285
-unsigned int bitmap_line::e
-unsigned int bitmap_line::e#0 // 202.0
-unsigned int bitmap_line::e#1 // 13334.666666666666
-unsigned int bitmap_line::e#2 // 20002.0
-unsigned int bitmap_line::e#3 // 4020.6000000000004
-unsigned int bitmap_line::e#6 // 15001.5
-unsigned int bitmap_line::e1
-unsigned int bitmap_line::e1#0 // 202.0
-unsigned int bitmap_line::e1#1 // 13334.666666666666
-unsigned int bitmap_line::e1#2 // 20002.0
-unsigned int bitmap_line::e1#3 // 4020.6000000000004
-unsigned int bitmap_line::e1#6 // 15001.5
-unsigned int bitmap_line::sx
-unsigned int bitmap_line::sx#0 // 693.2068965517242
-unsigned int bitmap_line::sy
-unsigned int bitmap_line::sy#0 // 773.1923076923076
-unsigned int bitmap_line::x
-unsigned int bitmap_line::x#1 // 10001.0
-unsigned int bitmap_line::x#12 // 20002.0
-unsigned int bitmap_line::x#13 // 5714.857142857143
-unsigned int bitmap_line::x#15 // 5714.857142857143
-unsigned int bitmap_line::x#6 // 20103.0
-unsigned int bitmap_line::x#7 // 7500.75
-unsigned int bitmap_line::x1
-unsigned int bitmap_line::x2
-unsigned int bitmap_line::x2#0 // 340.4666666666667
-unsigned int bitmap_line::y
-unsigned int bitmap_line::y#1 // 5714.857142857143
-unsigned int bitmap_line::y#13 // 20002.0
-unsigned int bitmap_line::y#15 // 4286.142857142857
-unsigned int bitmap_line::y#2 // 10001.0
-unsigned int bitmap_line::y#4 // 5000.5
-unsigned int bitmap_line::y#7 // 10001.0
-unsigned int bitmap_line::y1
-unsigned int bitmap_line::y2
-void bitmap_plot(unsigned int x , char y)
-unsigned int bitmap_plot::$1 // 200002.0
-char bitmap_plot::$2 // 200002.0
-char *bitmap_plot::plotter
-unsigned int bitmap_plot::plotter#0 // 50000.5
-char *bitmap_plot::plotter#1 // 150001.5
-unsigned int bitmap_plot::x
-unsigned int bitmap_plot::x#1 // 10001.0
-unsigned int bitmap_plot::x#2 // 101.0
-unsigned int bitmap_plot::x#3 // 10001.0
-unsigned int bitmap_plot::x#4 // 55026.25
-char bitmap_plot::y
-char bitmap_plot::y#1 // 20002.0
-char bitmap_plot::y#2 // 202.0
-char bitmap_plot::y#3 // 20002.0
-char bitmap_plot::y#4 // 220105.0
-char *bitmap_screen
-void main()
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // 125.125
-char *memset::dst
-char *memset::dst#1 // 2002.0
-char *memset::dst#2 // 1368.3333333333335
-char *memset::dst#4 // 202.0
-char *memset::end
-char *memset::end#0 // 183.66666666666669
-unsigned int memset::num
-unsigned int memset::num#2 // 101.0
-void *memset::return
-void *memset::str
-void *memset::str#3
-unsigned int next
-unsigned int next#0 // 11.0
-unsigned int next#11 // 22.0
-unsigned int next#6 // 11.0
-unsigned int sgn_u16(unsigned int w)
-char sgn_u16::$0 // 2002.0
-char sgn_u16::$1 // 2002.0
-unsigned int sgn_u16::return
-unsigned int sgn_u16::return#0 // 202.0
-unsigned int sgn_u16::return#1 // 202.0
-unsigned int sgn_u16::return#4 // 50.5
-unsigned int sgn_u16::w
-unsigned int sgn_u16::w#0 // 202.0
-unsigned int sgn_u16::w#2 // 1102.0
 
 Initial phi equivalence classes
 [ next#6 next#11 next#0 ]
@@ -2361,7 +1824,7 @@ main: {
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $18
+    .label bitmap_init__7 = $18
     .label yoffs = $14
     // [15] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   __b1_from_bitmap_init:
@@ -2424,11 +1887,11 @@ bitmap_init: {
   __b3:
     // [24] bitmap_init::$7 = bitmap_init::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // [25] bitmap_init::$4 = byte0  bitmap_init::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // [26] bitmap_init::$5 = bitmap_init::$7 | bitmap_init::$4 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __7
+    ora.z bitmap_init__7
     // [27] bitmap_plot_ylo[bitmap_init::y#2] = bitmap_init::$5 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_ylo,x
     // [28] bitmap_init::$6 = byte1  bitmap_init::yoffs#2 -- vbuaa=_byte1_pbuz1 
@@ -2437,7 +1900,7 @@ bitmap_init: {
     sta bitmap_plot_yhi,x
     // [30] if(bitmap_init::$7!=7) goto bitmap_init::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4_from___b3
     jmp __b5
     // bitmap_init::@5
@@ -3007,7 +2470,7 @@ sgn_u16: {
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // [113] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
@@ -3018,17 +2481,17 @@ bitmap_plot: {
     // [114] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 -- vwuz1=vwuz2_band_vwuc1 
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
+    sta.z bitmap_plot__1+1
     // [115] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 -- pbuz1=pbuz1_plus_vwuz2 
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // [116] bitmap_plot::$2 = byte0  bitmap_plot::x#4 -- vbuxx=_byte0_vwuz1 
     ldx.z x
@@ -3210,174 +2673,9 @@ Succesful ASM optimization Pass5UnreachableCodeElimination
 Fixing long branch [177] beq __b4 to bne
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant char * const BITMAP = (char *) 8192
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant char * const D011 = (char *) 53265
-__constant const char PURPLE = 4
-__constant char * const SCREEN = (char *) 1024
-__constant const char VICII_BMM = $20
-__constant const char VICII_DEN = $10
-__constant char * const VICII_MEMORY = (char *) 53272
-__constant const char VICII_RSEL = 8
-__constant const char WHITE = 1
-unsigned int abs_u16(unsigned int w)
-char abs_u16::$0 // reg byte a 2002.0
-char abs_u16::$1 // reg byte a 2002.0
-unsigned int abs_u16::return
-unsigned int abs_u16::return#0 // return zp[2]:14 202.0
-unsigned int abs_u16::return#1 // return zp[2]:14 202.0
-unsigned int abs_u16::return#2 // return zp[2]:14 2002.0
-unsigned int abs_u16::return#4 // return zp[2]:14 551.0
-unsigned int abs_u16::w
-unsigned int abs_u16::w#0 // w zp[2]:14 202.0
-unsigned int abs_u16::w#2 // w zp[2]:14 776.0
-void bitmap_clear(char bgcol , char fgcol)
-char bitmap_clear::bgcol
-char bitmap_clear::col
-__constant char bitmap_clear::col#0 = WHITE*$10+PURPLE // col
-char bitmap_clear::fgcol
-char *bitmap_gfx
-void bitmap_init(char *gfx , char *screen)
-char bitmap_init::$4 // reg byte a 202.0
-char bitmap_init::$5 // reg byte a 202.0
-char bitmap_init::$6 // reg byte a 202.0
-char bitmap_init::$7 // zp[1]:24 50.5
-char bitmap_init::bits
-char bitmap_init::bits#1 // reg byte a 101.0
-char bitmap_init::bits#3 // reg byte a 151.5
-char bitmap_init::bits#4 // reg byte a 67.33333333333333
-char *bitmap_init::gfx
-char *bitmap_init::screen
-char bitmap_init::x
-char bitmap_init::x#1 // reg byte x 151.5
-char bitmap_init::x#2 // reg byte x 50.5
-char bitmap_init::y
-char bitmap_init::y#1 // reg byte x 151.5
-char bitmap_init::y#2 // reg byte x 50.5
-char *bitmap_init::yoffs
-char *bitmap_init::yoffs#1 // yoffs zp[2]:20 202.0
-char *bitmap_init::yoffs#2 // yoffs zp[2]:20 63.125
-char *bitmap_init::yoffs#4 // yoffs zp[2]:20 101.0
-void bitmap_line(unsigned int x1 , unsigned int y1 , unsigned int x2 , unsigned int y2)
-unsigned int bitmap_line::dx
-unsigned int bitmap_line::dx#0 // dx zp[2]:18 800.1842105263158
-unsigned int bitmap_line::dy
-unsigned int bitmap_line::dy#0 // dy zp[2]:14 868.7714285714285
-unsigned int bitmap_line::e
-unsigned int bitmap_line::e#0 // e zp[2]:10 202.0
-unsigned int bitmap_line::e#1 // e zp[2]:10 13334.666666666666
-unsigned int bitmap_line::e#2 // e zp[2]:10 20002.0
-unsigned int bitmap_line::e#3 // e zp[2]:10 4020.6000000000004
-unsigned int bitmap_line::e#6 // e zp[2]:10 15001.5
-unsigned int bitmap_line::e1
-unsigned int bitmap_line::e1#0 // e1 zp[2]:12 202.0
-unsigned int bitmap_line::e1#1 // e1 zp[2]:12 13334.666666666666
-unsigned int bitmap_line::e1#2 // e1 zp[2]:12 20002.0
-unsigned int bitmap_line::e1#3 // e1 zp[2]:12 4020.6000000000004
-unsigned int bitmap_line::e1#6 // e1 zp[2]:12 15001.5
-unsigned int bitmap_line::sx
-unsigned int bitmap_line::sx#0 // sx zp[2]:22 693.2068965517242
-unsigned int bitmap_line::sy
-unsigned int bitmap_line::sy#0 // sy zp[2]:16 773.1923076923076
-unsigned int bitmap_line::x
-unsigned int bitmap_line::x#1 // x zp[2]:6 10001.0
-unsigned int bitmap_line::x#12 // x zp[2]:6 20002.0
-unsigned int bitmap_line::x#13 // x zp[2]:6 5714.857142857143
-unsigned int bitmap_line::x#15 // x zp[2]:6 5714.857142857143
-unsigned int bitmap_line::x#6 // x zp[2]:6 20103.0
-unsigned int bitmap_line::x#7 // x zp[2]:6 7500.75
-unsigned int bitmap_line::x1
-__constant unsigned int bitmap_line::x1#0 = 0 // x1
-unsigned int bitmap_line::x2
-unsigned int bitmap_line::x2#0 // x2 zp[2]:20 340.4666666666667
-unsigned int bitmap_line::y
-unsigned int bitmap_line::y#1 // y zp[2]:8 5714.857142857143
-unsigned int bitmap_line::y#13 // y zp[2]:8 20002.0
-unsigned int bitmap_line::y#15 // y zp[2]:8 4286.142857142857
-unsigned int bitmap_line::y#2 // y zp[2]:8 10001.0
-unsigned int bitmap_line::y#4 // y zp[2]:8 5000.5
-unsigned int bitmap_line::y#7 // y zp[2]:8 10001.0
-unsigned int bitmap_line::y1
-__constant unsigned int bitmap_line::y1#0 = 0 // y1
-unsigned int bitmap_line::y2
-__constant unsigned int bitmap_line::y2#0 = $64 // y2
-void bitmap_plot(unsigned int x , char y)
-unsigned int bitmap_plot::$1 // zp[2]:4 200002.0
-char bitmap_plot::$2 // reg byte x 200002.0
-char *bitmap_plot::plotter
-unsigned int bitmap_plot::plotter#0 // plotter zp[2]:2 50000.5
-char *bitmap_plot::plotter#1 // plotter zp[2]:2 150001.5
-unsigned int bitmap_plot::x
-unsigned int bitmap_plot::x#1 // x zp[2]:6 10001.0
-unsigned int bitmap_plot::x#2 // x zp[2]:6 101.0
-unsigned int bitmap_plot::x#3 // x zp[2]:6 10001.0
-unsigned int bitmap_plot::x#4 // x zp[2]:6 55026.25
-char bitmap_plot::y
-char bitmap_plot::y#1 // reg byte x 20002.0
-char bitmap_plot::y#2 // reg byte x 202.0
-char bitmap_plot::y#3 // reg byte x 20002.0
-char bitmap_plot::y#4 // reg byte x 220105.0
-__constant const char bitmap_plot_bit[$100] = { fill( $100, 0) }
-__constant const char bitmap_plot_yhi[$100] = { fill( $100, 0) }
-__constant const char bitmap_plot_ylo[$100] = { fill( $100, 0) }
-char *bitmap_screen
-void main()
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // reg byte x 125.125
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:6 2002.0
-char *memset::dst#2 // dst zp[2]:6 1368.3333333333335
-char *memset::dst#4 // dst zp[2]:6 202.0
-char *memset::end
-char *memset::end#0 // end zp[2]:10 183.66666666666669
-unsigned int memset::num
-unsigned int memset::num#2 // num zp[2]:10 101.0
-void *memset::return
-void *memset::str
-void *memset::str#3 // str zp[2]:6
-unsigned int next
-unsigned int next#0 // next zp[2]:20 11.0
-unsigned int next#11 // next zp[2]:20 22.0
-unsigned int next#6 // next zp[2]:20 11.0
-unsigned int sgn_u16(unsigned int w)
-char sgn_u16::$0 // reg byte a 2002.0
-char sgn_u16::$1 // reg byte a 2002.0
-unsigned int sgn_u16::return
-unsigned int sgn_u16::return#0 // return zp[2]:16 202.0
-unsigned int sgn_u16::return#1 // return zp[2]:16 202.0
-unsigned int sgn_u16::return#4 // return zp[2]:16 50.5
-unsigned int sgn_u16::w
-unsigned int sgn_u16::w#0 // w zp[2]:2 202.0
-unsigned int sgn_u16::w#2 // w zp[2]:2 1102.0
 
-reg byte a [ bitmap_init::bits#3 bitmap_init::bits#4 bitmap_init::bits#1 ]
-reg byte x [ bitmap_init::x#2 bitmap_init::x#1 ]
-reg byte x [ bitmap_init::y#2 bitmap_init::y#1 ]
-zp[2]:20 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 next#6 next#11 next#0 bitmap_line::x2#0 ]
-zp[2]:8 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y#1 bitmap_line::y#2 ]
-zp[2]:12 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ]
-zp[2]:10 [ memset::num#2 memset::end#0 bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ]
-zp[2]:6 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#1 bitmap_plot::x#3 ]
-reg byte x [ memset::c#4 ]
-zp[2]:14 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::return#0 abs_u16::return#1 bitmap_line::dy#0 ]
-zp[2]:16 [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 bitmap_line::sy#0 ]
-reg byte x [ bitmap_plot::y#4 bitmap_plot::y#2 bitmap_plot::y#1 bitmap_plot::y#3 ]
-zp[1]:24 [ bitmap_init::$7 ]
-reg byte a [ bitmap_init::$4 ]
-reg byte a [ bitmap_init::$5 ]
-reg byte a [ bitmap_init::$6 ]
-zp[2]:18 [ bitmap_line::dx#0 ]
-zp[2]:22 [ bitmap_line::sx#0 ]
-reg byte a [ abs_u16::$0 ]
-reg byte a [ abs_u16::$1 ]
-reg byte a [ sgn_u16::$0 ]
-reg byte a [ sgn_u16::$1 ]
-zp[2]:2 [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sgn_u16::w#0 ]
-zp[2]:4 [ bitmap_plot::$1 ]
-reg byte x [ bitmap_plot::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 29778
@@ -3495,7 +2793,7 @@ main: {
 // Initialize bitmap plotting tables
 // void bitmap_init(char *gfx, char *screen)
 bitmap_init: {
-    .label __7 = $18
+    .label bitmap_init__7 = $18
     .label yoffs = $14
     // [15] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
     // [15] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
@@ -3548,13 +2846,13 @@ bitmap_init: {
     // y&$7
     // [24] bitmap_init::$7 = bitmap_init::y#2 & 7 -- vbuz1=vbuxx_band_vbuc1 
     lda #7
-    sax.z __7
+    sax.z bitmap_init__7
     // BYTE0(yoffs)
     // [25] bitmap_init::$4 = byte0  bitmap_init::yoffs#2 -- vbuaa=_byte0_pbuz1 
     lda.z yoffs
     // y&$7 | BYTE0(yoffs)
     // [26] bitmap_init::$5 = bitmap_init::$7 | bitmap_init::$4 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __7
+    ora.z bitmap_init__7
     // bitmap_plot_ylo[y] = y&$7 | BYTE0(yoffs)
     // [27] bitmap_plot_ylo[bitmap_init::y#2] = bitmap_init::$5 -- pbuc1_derefidx_vbuxx=vbuaa 
     sta bitmap_plot_ylo,x
@@ -3567,7 +2865,7 @@ bitmap_init: {
     // if((y&$7)==7)
     // [30] if(bitmap_init::$7!=7) goto bitmap_init::@4 -- vbuz1_neq_vbuc1_then_la1 
     lda #7
-    cmp.z __7
+    cmp.z bitmap_init__7
     bne __b4
     // bitmap_init::@5
     // yoffs = yoffs + 40*8
@@ -4106,7 +3404,7 @@ sgn_u16: {
 // Plot a single dot in the bitmap
 // void bitmap_plot(__zp(6) unsigned int x, __register(X) char y)
 bitmap_plot: {
-    .label __1 = 4
+    .label bitmap_plot__1 = 4
     .label plotter = 2
     .label x = 6
     // MAKEWORD( bitmap_plot_yhi[y], bitmap_plot_ylo[y] )
@@ -4119,18 +3417,18 @@ bitmap_plot: {
     // [114] bitmap_plot::$1 = bitmap_plot::x#4 & $fff8 -- vwuz1=vwuz2_band_vwuc1 
     lda.z x
     and #<$fff8
-    sta.z __1
+    sta.z bitmap_plot__1
     lda.z x+1
     and #>$fff8
-    sta.z __1+1
+    sta.z bitmap_plot__1+1
     // plotter += ( x & $fff8 )
     // [115] bitmap_plot::plotter#1 = (char *)bitmap_plot::plotter#0 + bitmap_plot::$1 -- pbuz1=pbuz1_plus_vwuz2 
     clc
     lda.z plotter
-    adc.z __1
+    adc.z bitmap_plot__1
     sta.z plotter
     lda.z plotter+1
-    adc.z __1+1
+    adc.z bitmap_plot__1+1
     sta.z plotter+1
     // BYTE0(x)
     // [116] bitmap_plot::$2 = byte0  bitmap_plot::x#4 -- vbuxx=_byte0_vwuz1 
@@ -4153,3 +3451,20 @@ bitmap_plot: {
   bitmap_plot_yhi: .fill $100, 0
   bitmap_plot_bit: .fill $100, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:20 [ bitmap_init::yoffs#2 bitmap_init::yoffs#4 bitmap_init::yoffs#1 next#6 next#11 next#0 bitmap_line::x2#0 ]
+zp[2]:8 [ bitmap_line::y#15 bitmap_line::y#7 bitmap_line::y#13 bitmap_line::y#4 bitmap_line::y#1 bitmap_line::y#2 ]
+zp[2]:12 [ bitmap_line::e1#3 bitmap_line::e1#6 bitmap_line::e1#0 bitmap_line::e1#2 bitmap_line::e1#1 ]
+zp[2]:10 [ memset::num#2 memset::end#0 bitmap_line::e#3 bitmap_line::e#0 bitmap_line::e#6 bitmap_line::e#1 bitmap_line::e#2 ]
+zp[2]:6 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 bitmap_line::x#7 bitmap_line::x#6 bitmap_line::x#15 bitmap_line::x#13 bitmap_line::x#12 bitmap_line::x#1 bitmap_plot::x#4 bitmap_plot::x#2 bitmap_plot::x#1 bitmap_plot::x#3 ]
+zp[2]:14 [ abs_u16::return#4 abs_u16::return#2 abs_u16::w#2 abs_u16::w#0 abs_u16::return#0 abs_u16::return#1 bitmap_line::dy#0 ]
+zp[2]:16 [ sgn_u16::return#4 sgn_u16::return#0 sgn_u16::return#1 bitmap_line::sy#0 ]
+zp[1]:24 [ bitmap_init::$7 ]
+zp[2]:18 [ bitmap_line::dx#0 ]
+zp[2]:22 [ bitmap_line::sx#0 ]
+zp[2]:2 [ bitmap_plot::plotter#0 bitmap_plot::plotter#1 sgn_u16::w#2 sgn_u16::w#0 ]
+zp[2]:4 [ bitmap_plot::$1 ]
+
+Maximum zeropage register consumed: 24 (0x18)

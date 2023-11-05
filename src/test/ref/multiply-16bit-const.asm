@@ -18,13 +18,13 @@
 .segment Code
 main: {
     .label i = $13
-    .label __5 = 2
-    .label __6 = 2
-    .label __7 = 2
-    .label __8 = 2
-    .label __9 = 2
-    .label __10 = 2
-    .label __11 = 2
+    .label main__5 = 2
+    .label main__6 = 2
+    .label main__7 = 2
+    .label main__8 = 2
+    .label main__9 = 2
+    .label main__10 = 2
+    .label main__11 = 2
     // print_cls()
     jsr print_cls
     lda #<print_screen
@@ -66,87 +66,87 @@ main: {
     // print_ulong_decimal(i*555)
     lda.z i
     asl
-    sta.z __5
+    sta.z main__5
     lda.z i+1
     rol
-    sta.z __5+1
+    sta.z main__5+1
     lda.z i+2
     rol
-    sta.z __5+2
+    sta.z main__5+2
     lda.z i+3
     rol
-    sta.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
-    asl.z __5
-    rol.z __5+1
-    rol.z __5+2
-    rol.z __5+3
+    sta.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
+    asl.z main__5
+    rol.z main__5+1
+    rol.z main__5+2
+    rol.z main__5+3
     clc
-    lda.z __6
+    lda.z main__6
     adc.z i
-    sta.z __6
-    lda.z __6+1
+    sta.z main__6
+    lda.z main__6+1
     adc.z i+1
-    sta.z __6+1
-    lda.z __6+2
+    sta.z main__6+1
+    lda.z main__6+2
     adc.z i+2
-    sta.z __6+2
-    lda.z __6+3
+    sta.z main__6+2
+    lda.z main__6+3
     adc.z i+3
-    sta.z __6+3
-    asl.z __7
-    rol.z __7+1
-    rol.z __7+2
-    rol.z __7+3
-    asl.z __7
-    rol.z __7+1
-    rol.z __7+2
-    rol.z __7+3
+    sta.z main__6+3
+    asl.z main__7
+    rol.z main__7+1
+    rol.z main__7+2
+    rol.z main__7+3
+    asl.z main__7
+    rol.z main__7+1
+    rol.z main__7+2
+    rol.z main__7+3
     clc
-    lda.z __8
+    lda.z main__8
     adc.z i
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc.z i+1
-    sta.z __8+1
-    lda.z __8+2
+    sta.z main__8+1
+    lda.z main__8+2
     adc.z i+2
-    sta.z __8+2
-    lda.z __8+3
+    sta.z main__8+2
+    lda.z main__8+3
     adc.z i+3
-    sta.z __8+3
-    asl.z __9
-    rol.z __9+1
-    rol.z __9+2
-    rol.z __9+3
-    asl.z __9
-    rol.z __9+1
-    rol.z __9+2
-    rol.z __9+3
+    sta.z main__8+3
+    asl.z main__9
+    rol.z main__9+1
+    rol.z main__9+2
+    rol.z main__9+3
+    asl.z main__9
+    rol.z main__9+1
+    rol.z main__9+2
+    rol.z main__9+3
     clc
-    lda.z __10
+    lda.z main__10
     adc.z i
-    sta.z __10
-    lda.z __10+1
+    sta.z main__10
+    lda.z main__10+1
     adc.z i+1
-    sta.z __10+1
-    lda.z __10+2
+    sta.z main__10+1
+    lda.z main__10+2
     adc.z i+2
-    sta.z __10+2
-    lda.z __10+3
+    sta.z main__10+2
+    lda.z main__10+3
     adc.z i+3
-    sta.z __10+3
-    asl.z __11
-    rol.z __11+1
-    rol.z __11+2
-    rol.z __11+3
+    sta.z main__10+3
+    asl.z main__11
+    rol.z main__11+1
+    rol.z main__11+2
+    rol.z main__11+3
     clc
     lda.z print_ulong_decimal.w
     adc.z i

@@ -12,7 +12,7 @@
 main: {
     .label i = 2
     .label j = 4
-    .label __4 = 6
+    .label main__4 = 6
     .label k = 6
     // __address(0x2) char i=0
     lda #0
@@ -44,9 +44,9 @@ main: {
   !:
     // int k = (int)i*2
     lda.z i
-    sta.z __4
+    sta.z main__4
     lda #0
-    sta.z __4+1
+    sta.z main__4+1
     asl.z k
     rol.z k+1
     // SCREEN[i++] = k

@@ -74,46 +74,6 @@ __start::@return: scope:[__start]  from __start::@4
   to:@return
 
 SYMBOL TABLE SSA
-char *MEM
-char *MEM#0
-char *MEM#1
-char *MEM#10
-char *MEM#11
-char *MEM#12
-char *MEM#2
-char *MEM#3
-char *MEM#4
-char *MEM#5
-char *MEM#6
-char *MEM#7
-char *MEM#8
-char *MEM#9
-char *SCREEN_1
-char *SCREEN_1#0
-char *SCREEN_1#1
-char *SCREEN_1#2
-char *SCREEN_1#3
-char *SCREEN_1#4
-char *SCREEN_1#5
-char *SCREEN_1#6
-char *SCREEN_2
-char *SCREEN_2#0
-char *SCREEN_2#1
-char *SCREEN_2#2
-char *SCREEN_2#3
-char *SCREEN_2#4
-char *SCREEN_2#5
-void __start()
-void main()
-char * malloc()
-char *malloc::return
-char *malloc::return#0
-char *malloc::return#1
-char *malloc::return#2
-char *malloc::return#3
-char *malloc::return#4
-char *malloc::return#5
-char *malloc::return#6
 
 Adding number conversion cast (unumber) 0 in *SCREEN_1#2 = 0
 Adding number conversion cast (unumber) 0 in *SCREEN_2#2 = 0
@@ -210,20 +170,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-char *MEM
-char *MEM#0 // 4.0
-char *MEM#6 // 13.0
-char *SCREEN_1
-char *SCREEN_1#0 // 2.6
-char *SCREEN_2
-char *SCREEN_2#0 // 4.333333333333333
-void __start()
-void main()
-char * malloc()
-char *malloc::return
-char *malloc::return#0 // 3.75
-char *malloc::return#2 // 4.0
-char *malloc::return#3 // 4.0
 
 Initial phi equivalence classes
 [ MEM#6 MEM#0 ]
@@ -409,25 +355,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char *MEM
-char *MEM#0 // MEM zp[2]:2 4.0
-char *MEM#6 // MEM zp[2]:2 13.0
-char *SCREEN_1
-char *SCREEN_1#0 // SCREEN_1 zp[2]:6 2.6
-char *SCREEN_2
-char *SCREEN_2#0 // SCREEN_2 zp[2]:4 4.333333333333333
-void __start()
-void main()
-char * malloc()
-char *malloc::return
-char *malloc::return#0 // return zp[2]:4 3.75
-char *malloc::return#2 // return_1 zp[2]:6 4.0
-char *malloc::return#3 // return zp[2]:4 4.0
 
-zp[2]:2 [ MEM#6 MEM#0 ]
-zp[2]:6 [ malloc::return#2 SCREEN_1#0 ]
-zp[2]:4 [ malloc::return#3 SCREEN_2#0 malloc::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 98
@@ -526,3 +456,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ MEM#6 MEM#0 ]
+zp[2]:6 [ malloc::return#2 SCREEN_1#0 ]
+zp[2]:4 [ malloc::return#3 SCREEN_2#0 malloc::return#0 ]
+
+Maximum zeropage register consumed: 6 (0x6)

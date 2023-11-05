@@ -155,113 +155,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *CHARGEN = (char *)$d000
-__constant char *CHARSET4 = (char *)$2800
-__constant char *D018 = (char *)$d018
-__constant char *PROCPORT = (char *)1
-__constant char *SCREEN = (char *)$400
-void __start()
-__constant char bits_count[] = { 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4 }
-void main()
-number main::$1
-number main::$10
-number main::$11
-number main::$12
-number main::$13
-number main::$14
-number main::$15
-bool main::$16
-bool main::$17
-number main::$18
-number main::$19
-number main::$2
-number main::$20
-number main::$21
-number main::$22
-number main::$23
-number main::$24
-bool main::$25
-bool main::$26
-number main::$27
-number main::$28
-number main::$29
-number main::$3
-number main::$30
-number main::$31
-number main::$32
-bool main::$33
-bool main::$34
-number main::$35
-number main::$36
-char *main::$37
-char *main::$38
-bool main::$39
-number main::$4
-bool main::$40
-number main::$5
-number main::$6
-bool main::$7
-bool main::$8
-number main::$9
-char main::bits
-char main::bits#0
-char main::bits#1
-char main::bits#2
-char main::bits#3
-char main::bits_gen
-char main::bits_gen#0
-char main::bits_gen#1
-char main::bits_gen#10
-char main::bits_gen#11
-char main::bits_gen#12
-char main::bits_gen#13
-char main::bits_gen#14
-char main::bits_gen#15
-char main::bits_gen#16
-char main::bits_gen#2
-char main::bits_gen#3
-char main::bits_gen#4
-char main::bits_gen#5
-char main::bits_gen#6
-char main::bits_gen#7
-char main::bits_gen#8
-char main::bits_gen#9
-char *main::chargen
-char *main::chargen#0
-char *main::chargen#1
-char *main::chargen#10
-char *main::chargen#2
-char *main::chargen#3
-char *main::chargen#4
-char *main::chargen#5
-char *main::chargen#6
-char *main::chargen#7
-char *main::chargen#8
-char *main::chargen#9
-char *main::chargen1
-char *main::chargen1#0
-char *main::chargen1#1
-char *main::chargen1#2
-char *main::chargen1#3
-char *main::chargen1#4
-char *main::chargen1#5
-char *main::chargen1#6
-char *main::charset4
-char *main::charset4#0
-char *main::charset4#1
-char *main::charset4#10
-char *main::charset4#2
-char *main::charset4#3
-char *main::charset4#4
-char *main::charset4#5
-char *main::charset4#6
-char *main::charset4#7
-char *main::charset4#8
-char *main::charset4#9
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
 
 Adding number conversion cast (unumber) $32 in *PROCPORT = $32
 Adding number conversion cast (unumber) 1 in main::chargen1#0 = main::chargen#2 + 1
@@ -640,55 +533,6 @@ main::@return: scope:[main]  from main::@12
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 7.333333333333333
-char main::$11 // 7.333333333333333
-char main::$12 // 22.0
-char main::$13 // 22.0
-char main::$14 // 22.0
-char main::$15 // 22.0
-char main::$2 // 22.0
-char main::$20 // 22.0
-char main::$21 // 7.333333333333333
-char main::$22 // 22.0
-char main::$23 // 22.0
-char main::$24 // 22.0
-char main::$29 // 22.0
-char main::$3 // 22.0
-char main::$30 // 11.0
-char main::$31 // 22.0
-char main::$32 // 22.0
-char main::$4 // 22.0
-char main::$5 // 22.0
-char main::$6 // 22.0
-char main::bits
-char main::bits#0 // 22.0
-char main::bits#1 // 22.0
-char main::bits#2 // 22.0
-char main::bits#3 // 22.0
-char main::bits_gen
-char main::bits_gen#1 // 4.125
-char main::bits_gen#11 // 33.0
-char main::bits_gen#13 // 33.0
-char main::bits_gen#14 // 4.125
-char main::bits_gen#15 // 33.0
-char main::bits_gen#16 // 4.714285714285714
-char main::bits_gen#4 // 22.0
-char main::bits_gen#6 // 22.0
-char main::bits_gen#7 // 22.0
-char main::bits_gen#8 // 22.0
-char main::bits_gen#9 // 11.0
-char *main::chargen
-char *main::chargen#1 // 16.5
-char *main::chargen#10 // 1.75
-char *main::chargen1
-char *main::chargen1#0 // 1.6176470588235294
-char *main::charset4
-char *main::charset4#1 // 7.333333333333333
-char *main::charset4#10 // 0.7674418604651163
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::chargen#10 main::chargen#1 ]
@@ -987,10 +831,10 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 7
-    .label __11 = 8
-    .label __21 = 9
-    .label __30 = 4
+    .label main__1 = 7
+    .label main__11 = 8
+    .label main__21 = 9
+    .label main__30 = 4
     .label chargen1 = $a
     .label charset4 = 5
     .label chargen = 2
@@ -1031,7 +875,7 @@ main: {
     lda #$60
     ldy #0
     and (chargen),y
-    sta.z __1
+    sta.z main__1
     // [5] main::$2 = *main::chargen1#0 & $60 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$60
     ldy #0
@@ -1040,7 +884,7 @@ main: {
     lsr
     lsr
     // [7] main::$4 = main::$1 | main::$3 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z main__1
     // [8] main::$5 = main::$4 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
     // [9] main::$6 = main::$5 >> 2 -- vbuaa=vbuaa_ror_2 
@@ -1076,7 +920,7 @@ main: {
     lda #$18
     ldy #0
     and (chargen),y
-    sta.z __11
+    sta.z main__11
     // [16] main::$12 = *main::chargen1#0 & $18 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$18
     ldy #0
@@ -1085,7 +929,7 @@ main: {
     lsr
     lsr
     // [18] main::$14 = main::$11 | main::$13 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __11
+    ora.z main__11
     // [19] main::$15 = main::$14 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
     // [20] main::bits#1 = bits_count[main::$15] -- vbuaa=pbuc1_derefidx_vbuaa 
@@ -1116,7 +960,7 @@ main: {
     and (chargen),y
     // [26] main::$21 = main::$20 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __21
+    sta.z main__21
     // [27] main::$22 = *main::chargen1#0 & 6 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #6
     ldy #0
@@ -1124,7 +968,7 @@ main: {
     // [28] main::$23 = main::$22 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
     // [29] main::$24 = main::$21 | main::$23 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __21
+    ora.z main__21
     // [30] main::bits#2 = bits_count[main::$24] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda bits_count,y
@@ -1154,13 +998,13 @@ main: {
     // [36] main::$30 = main::$29 << 2 -- vbuz1=vbuaa_rol_2 
     asl
     asl
-    sta.z __30
+    sta.z main__30
     // [37] main::$31 = *main::chargen1#0 & 1 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #1
     ldy #0
     and (chargen1),y
     // [38] main::$32 = main::$30 | main::$31 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __30
+    ora.z main__30
     // [39] main::bits#3 = bits_count[main::$32] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
     lda bits_count,y
@@ -1306,96 +1150,9 @@ Fixing long branch [133] bcc __b1 to bcs
 Fixing long branch [139] bcc __b1 to bcs
 
 FINAL SYMBOL TABLE
-__constant char *CHARGEN = (char *) 53248
-__constant char *CHARSET4 = (char *) 10240
-__constant char *D018 = (char *) 53272
-__constant char *PROCPORT = (char *) 1
-__constant char *SCREEN = (char *) 1024
-__constant char bits_count[] = { 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4 }
-void main()
-char main::$1 // zp[1]:7 7.333333333333333
-char main::$11 // zp[1]:8 7.333333333333333
-char main::$12 // reg byte a 22.0
-char main::$13 // reg byte a 22.0
-char main::$14 // reg byte a 22.0
-char main::$15 // reg byte a 22.0
-char main::$2 // reg byte a 22.0
-char main::$20 // reg byte a 22.0
-char main::$21 // zp[1]:9 7.333333333333333
-char main::$22 // reg byte a 22.0
-char main::$23 // reg byte a 22.0
-char main::$24 // reg byte a 22.0
-char main::$29 // reg byte a 22.0
-char main::$3 // reg byte a 22.0
-char main::$30 // zp[1]:4 11.0
-char main::$31 // reg byte a 22.0
-char main::$32 // reg byte a 22.0
-char main::$4 // reg byte a 22.0
-char main::$5 // reg byte a 22.0
-char main::$6 // reg byte a 22.0
-char main::bits
-char main::bits#0 // reg byte a 22.0
-char main::bits#1 // reg byte a 22.0
-char main::bits#2 // reg byte a 22.0
-char main::bits#3 // reg byte a 22.0
-char main::bits_gen
-char main::bits_gen#1 // reg byte x 4.125
-char main::bits_gen#11 // reg byte x 33.0
-char main::bits_gen#13 // reg byte x 33.0
-char main::bits_gen#14 // reg byte x 4.125
-char main::bits_gen#15 // reg byte x 33.0
-char main::bits_gen#16 // reg byte x 4.714285714285714
-char main::bits_gen#4 // reg byte x 22.0
-char main::bits_gen#6 // reg byte x 22.0
-char main::bits_gen#7 // reg byte a 22.0
-char main::bits_gen#8 // reg byte x 22.0
-char main::bits_gen#9 // reg byte a 11.0
-char *main::chargen
-char *main::chargen#1 // chargen zp[2]:2 16.5
-char *main::chargen#10 // chargen zp[2]:2 1.75
-char *main::chargen1
-char *main::chargen1#0 // chargen1 zp[2]:10 1.6176470588235294
-char *main::charset4
-char *main::charset4#1 // charset4 zp[2]:5 7.333333333333333
-char *main::charset4#10 // charset4 zp[2]:5 0.7674418604651163
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
 
-zp[2]:2 [ main::chargen#10 main::chargen#1 ]
-zp[2]:5 [ main::charset4#10 main::charset4#1 ]
-reg byte a [ main::bits_gen#9 ]
-reg byte x [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
-reg byte x [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
-reg byte x [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:10 [ main::chargen1#0 ]
-zp[1]:7 [ main::$1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
-reg byte a [ main::$6 ]
-reg byte a [ main::bits#0 ]
-zp[1]:8 [ main::$11 ]
-reg byte a [ main::$12 ]
-reg byte a [ main::$13 ]
-reg byte a [ main::$14 ]
-reg byte a [ main::$15 ]
-reg byte a [ main::bits#1 ]
-reg byte a [ main::$20 ]
-zp[1]:9 [ main::$21 ]
-reg byte a [ main::$22 ]
-reg byte a [ main::$23 ]
-reg byte a [ main::$24 ]
-reg byte a [ main::bits#2 ]
-reg byte a [ main::$29 ]
-zp[1]:4 [ main::$30 ]
-reg byte a [ main::$31 ]
-reg byte a [ main::$32 ]
-reg byte a [ main::bits#3 ]
-reg byte a [ main::bits_gen#7 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3106
@@ -1419,10 +1176,10 @@ Score: 3106
 .segment Code
   // main
 main: {
-    .label __1 = 7
-    .label __11 = 8
-    .label __21 = 9
-    .label __30 = 4
+    .label main__1 = 7
+    .label main__11 = 8
+    .label main__21 = 9
+    .label main__30 = 4
     .label chargen1 = $a
     .label charset4 = 5
     .label chargen = 2
@@ -1463,7 +1220,7 @@ main: {
     lda #$60
     ldy #0
     and (chargen),y
-    sta.z __1
+    sta.z main__1
     // *chargen1 & %01100000
     // [5] main::$2 = *main::chargen1#0 & $60 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$60
@@ -1474,7 +1231,7 @@ main: {
     lsr
     // (*chargen & %01100000) | (*chargen1 & %01100000)/4
     // [7] main::$4 = main::$1 | main::$3 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z main__1
     // ((*chargen & %01100000) | (*chargen1 & %01100000)/4)/2
     // [8] main::$5 = main::$4 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
@@ -1511,7 +1268,7 @@ main: {
     lda #$18
     ldy #0
     and (chargen),y
-    sta.z __11
+    sta.z main__11
     // *chargen1 & %00011000
     // [16] main::$12 = *main::chargen1#0 & $18 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #$18
@@ -1522,7 +1279,7 @@ main: {
     lsr
     // (*chargen & %00011000) | (*chargen1 & %00011000)/4
     // [18] main::$14 = main::$11 | main::$13 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __11
+    ora.z main__11
     // ((*chargen & %00011000) | (*chargen1 & %00011000)/4)/2
     // [19] main::$15 = main::$14 >> 1 -- vbuaa=vbuaa_ror_1 
     lsr
@@ -1555,7 +1312,7 @@ main: {
     // (*chargen & %00000110)*2
     // [26] main::$21 = main::$20 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __21
+    sta.z main__21
     // *chargen1 & %00000110
     // [27] main::$22 = *main::chargen1#0 & 6 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #6
@@ -1565,7 +1322,7 @@ main: {
     lsr
     // (*chargen & %00000110)*2 | (*chargen1 & %00000110)/2
     // [29] main::$24 = main::$21 | main::$23 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __21
+    ora.z main__21
     // bits = bits_count[((*chargen & %00000110)*2 | (*chargen1 & %00000110)/2)]
     // [30] main::bits#2 = bits_count[main::$24] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
@@ -1596,14 +1353,14 @@ main: {
     // [36] main::$30 = main::$29 << 2 -- vbuz1=vbuaa_rol_2 
     asl
     asl
-    sta.z __30
+    sta.z main__30
     // *chargen1 & %00000001
     // [37] main::$31 = *main::chargen1#0 & 1 -- vbuaa=_deref_pbuz1_band_vbuc1 
     lda #1
     and (chargen1),y
     // (*chargen & %00000001)*4 | (*chargen1 & %00000001)
     // [38] main::$32 = main::$30 | main::$31 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __30
+    ora.z main__30
     // bits = bits_count[((*chargen & %00000001)*4 | (*chargen1 & %00000001))]
     // [39] main::bits#3 = bits_count[main::$32] -- vbuaa=pbuc1_derefidx_vbuaa 
     tay
@@ -1696,3 +1453,15 @@ main: {
 .segment Data
   bits_count: .byte 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::chargen#10 main::chargen#1 ]
+zp[2]:5 [ main::charset4#10 main::charset4#1 ]
+zp[2]:10 [ main::chargen1#0 ]
+zp[1]:7 [ main::$1 ]
+zp[1]:8 [ main::$11 ]
+zp[1]:9 [ main::$21 ]
+zp[1]:4 [ main::$30 ]
+
+Maximum zeropage register consumed: 10 (0xa)

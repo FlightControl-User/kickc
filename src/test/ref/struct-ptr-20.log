@@ -59,45 +59,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_SETTING_ID = 1
-__constant char OFFSET_STRUCT_SETTING_OFF = 0
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_SETTING = 2
-void __start()
-void main()
-unsigned int main::$0
-unsigned int main::$1
-char *main::$10
-bool main::$11
-const struct Setting *main::$2
-bool main::$3
-bool main::$4
-bool main::$5
-char main::$6
-char *main::$7
-char *main::$8
-char *main::$9
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::len
-char main::len#0
-char main::len#1
-char main::len#2
-char main::len#3
-char main::len#4
-struct Setting *main::setting
-struct Setting *main::setting#0
-struct Setting *main::setting#1
-struct Setting *main::setting#2
-struct Setting *main::setting#3
-struct Setting *main::setting#4
-struct Setting *main::setting#5
-__constant const struct Setting settings[] = { { off: 0, id: 'a' }, { off: 1, id: 'b' }, { off: 0, id: 'c' } }
 
 Adding number conversion cast (unumber) 0 in main::$11 = 0 != *main::$7
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -219,15 +180,6 @@ main::@3: scope:[main]  from main::@2 main::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
-char main::idx#1 // 22.0
-char main::idx#2 // 11.0
-char main::idx#5 // 16.5
-char main::len
-struct Setting *main::setting
-struct Setting *main::setting#1 // 22.0
-struct Setting *main::setting#2 // 5.5
 
 Initial phi equivalence classes
 [ main::setting#2 main::setting#1 ]
@@ -366,24 +318,9 @@ Removing instruction __b1_from___b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_SETTING_ID = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_SETTING = 2
-void main()
-char main::idx
-char main::idx#1 // reg byte x 22.0
-char main::idx#2 // reg byte x 11.0
-char main::idx#5 // reg byte x 16.5
-char main::len
-__constant char main::len#0 = 3*SIZEOF_STRUCT_SETTING/SIZEOF_STRUCT_SETTING // len
-struct Setting *main::setting
-struct Setting *main::setting#1 // setting zp[2]:2 22.0
-struct Setting *main::setting#2 // setting zp[2]:2 5.5
-__constant const struct Setting settings[] = { { off: 0, id: 'a' }, { off: 1, id: 'b' }, { off: 0, id: 'c' } }
 
-zp[2]:2 [ main::setting#2 main::setting#1 ]
-reg byte x [ main::idx#2 main::idx#5 main::idx#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 771
@@ -471,3 +408,9 @@ main: {
 .segment Data
   settings: .byte 0, 'a', 1, 'b', 0, 'c'
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::setting#2 main::setting#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

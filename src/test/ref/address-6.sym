@@ -1,9 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-void __start()
-__loadstore volatile char idx // !mem[-1]:12288 mem[1]:12288 0.2222222222222222
-void main()
-void print(volatile char ch)
-__loadstore volatile char print::ch // zp[1]:2 11.0
 
-mem[1]:12288 [ idx ]
-zp[1]:2 [ print::ch ]
+
+Maximum zeropage register consumed: 0 (0x0)

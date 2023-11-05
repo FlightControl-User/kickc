@@ -29,11 +29,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *)$d020
-void main()
-__constant void (*main::f)() = &fn1
 
 Simplifying constant pointer cast (char *) 53280
 Successful SSA optimization PassNCastSimplification
@@ -75,8 +70,6 @@ fn1::@return: scope:[fn1]  from fn1
 
 
 VARIABLE REGISTER WEIGHTS
-__stackcall void fn1()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -137,11 +130,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__stackcall void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *) 53280
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -182,3 +173,8 @@ fn1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

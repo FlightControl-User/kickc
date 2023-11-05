@@ -1,5 +1,3 @@
-__constant char *SCREEN = (char *) 1024
-__constant char TEXT[] = "hello, world!
-"at
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

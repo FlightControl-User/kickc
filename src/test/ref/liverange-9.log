@@ -111,64 +111,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#20
-char idx#21
-char idx#22
-char idx#23
-char idx#24
-char idx#25
-char idx#26
-char idx#27
-char idx#28
-char idx#29
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-bool main::$1
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-void out(char c)
-char out::c
-char out::c#0
-char out::c#1
-char out::c#2
-char out::c#3
-void outsw(char c)
-char outsw::c
-char outsw::c#0
-char outsw::c#1
-char outsw::c#2
-void outw(char c)
-char outw::$0
-number outw::$2
-char outw::c
-char outw::c#0
-char outw::c#1
-char outw::c#2
 
 Adding number conversion cast (unumber) 4 in outw::$0 = outw::c#1 << 4
 Adding number conversion cast (unumber) $f in outw::$2 = outw::c#2 & $f
@@ -319,25 +261,6 @@ outw::@return: scope:[outw]  from outw::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#21 // 12104.0
-char idx#22 // 1467.6666666666667
-char idx#25 // 37.33333333333333
-void main()
-char main::c
-char main::c#1 // 16.5
-char main::c#2 // 11.0
-void out(char c)
-char out::c
-char out::c#1 // 2002.0
-char out::c#2 // 2002.0
-char out::c#3 // 6001.5
-void outsw(char c)
-char outsw::c
-char outsw::c#0 // 37.33333333333333
-void outw(char c)
-char outw::c
-char outw::c#0 // 701.0
 
 Initial phi equivalence classes
 [ main::c#2 main::c#1 ]
@@ -534,33 +457,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char idx
-char idx#21 // reg byte x 12104.0
-char idx#22 // reg byte x 1467.6666666666667
-char idx#25 // reg byte x 37.33333333333333
-void main()
-char main::c
-char main::c#1 // reg byte y 16.5
-char main::c#2 // reg byte y 11.0
-void out(char c)
-char out::c
-char out::c#1 // reg byte a 2002.0
-char out::c#2 // reg byte a 2002.0
-char out::c#3 // reg byte a 6001.5
-void outsw(char c)
-char outsw::c
-char outsw::c#0 // reg byte y 37.33333333333333
-void outw(char c)
-char outw::c
-char outw::c#0 // reg byte y 701.0
 
-reg byte y [ main::c#2 main::c#1 ]
-reg byte x [ idx#21 idx#25 idx#22 ]
-reg byte a [ out::c#3 out::c#1 out::c#2 ]
-reg byte y [ outsw::c#0 ]
-reg byte y [ outw::c#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 182
@@ -675,3 +574,8 @@ outw: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

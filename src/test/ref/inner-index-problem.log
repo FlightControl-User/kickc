@@ -33,19 +33,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-bool main::$0
-char main::$1
-char main::$2
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__constant unsigned int v[5] = { fill( 5, 0) }
-__constant unsigned int x[5] = { fill( 5, 0) }
 
 Adding number conversion cast (unumber) 5 in main::$0 = main::i#2 < 5
 Adding number conversion cast (unumber) 5 in v[main::$1] = v[main::$1] + 5
@@ -113,11 +100,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$2 // 33.0
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 8.8
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -221,17 +203,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$2 // reg byte y 33.0
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 8.8
-__constant unsigned int v[5] = { fill( 5, 0) }
-__constant unsigned int x[5] = { fill( 5, 0) }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte y [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 731
@@ -301,3 +275,8 @@ main: {
   v: .fill 2*5, 0
   x: .fill 2*5, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -46,23 +46,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct MOS6529_PIO * const KEYBOARD_PORT = (struct MOS6529_PIO *)$fd30
-__constant char OFFSET_STRUCT_MOS6529_PIO_PORT = 0
-__constant char OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
-__constant struct MOS7360_TED * const TED = (struct MOS7360_TED *)$ff00
-void __start()
-char kbhit()
-char kbhit::$0
-char kbhit::return
-char kbhit::return#0
-char kbhit::return#1
-char kbhit::return#2
-char kbhit::return#3
-char kbhit::return#4
-void main()
-char main::$0
-bool main::$1
-bool main::$2
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 != main::$0
 Adding number conversion cast (unumber) 0 in *((char *)KEYBOARD_PORT+OFFSET_STRUCT_MOS6529_PIO_PORT) = 0
@@ -141,12 +124,6 @@ kbhit::@return: scope:[kbhit]  from kbhit
 
 
 VARIABLE REGISTER WEIGHTS
-char kbhit()
-char kbhit::return
-char kbhit::return#0 // 22.0
-char kbhit::return#1 // 37.33333333333333
-void main()
-char main::$0 // 22.0
 
 Initial phi equivalence classes
 Added variable kbhit::return#0 to live range equivalence class [ kbhit::return#0 ]
@@ -283,20 +260,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct MOS6529_PIO * const KEYBOARD_PORT = (struct MOS6529_PIO *) 64816
-__constant char OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
-__constant struct MOS7360_TED * const TED = (struct MOS7360_TED *) 65280
-char kbhit()
-char kbhit::return
-char kbhit::return#0 // reg byte a 22.0
-char kbhit::return#1 // reg byte a 37.33333333333333
-void main()
-char main::$0 // reg byte a 22.0
 
-reg byte a [ kbhit::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ kbhit::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 129
@@ -374,3 +340,8 @@ kbhit: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

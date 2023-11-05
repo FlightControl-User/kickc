@@ -75,32 +75,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *)$d020
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *)$d021
-void (*)() getfn(char b)
-number getfn::$0
-bool getfn::$1
-char getfn::b
-char getfn::b#0
-char getfn::b#1
-void (*getfn::return)()
-void (*getfn::return#0)()
-void (*getfn::return#1)()
-void (*getfn::return#2)()
-void (*getfn::return#3)()
-void (*getfn::return#4)()
-void (*getfn::return#5)()
-void main()
-void (*main::$0)()
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
 
 Adding number conversion cast (unumber) 1 in getfn::$0 = getfn::b#1 & 1
 Adding number conversion cast (unumber) getfn::$0 in getfn::$0 = getfn::b#1 & (unumber)1
@@ -208,20 +182,6 @@ getfn::@return: scope:[getfn]  from getfn getfn::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void fn1()
-void fn2()
-void (*)() getfn(char b)
-char getfn::$0 // 202.0
-char getfn::b
-char getfn::b#0 // 112.0
-void (*getfn::return)()
-void (*getfn::return#0)() // 22.0
-void (*getfn::return#3)() // 3.6666666666666665
-void main()
-void (*main::$0)() // 110.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -317,7 +277,7 @@ fn1: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 4
     // [5] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -349,7 +309,7 @@ main: {
     jmp __b1
     // Outside Flow
   icall1:
-    jmp (__0)
+    jmp (main__0)
 }
   // getfn
 // declare getfn as function (char b) returning pointer to function (void) returning void
@@ -417,28 +377,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *) 53280
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *) 53281
-void (*)() getfn(char b)
-char getfn::$0 // reg byte a 202.0
-char getfn::b
-char getfn::b#0 // reg byte a 112.0
-void (*getfn::return)()
-void (*getfn::return#0)() // return zp[2]:2 22.0
-void (*getfn::return#3)() // return zp[2]:2 3.6666666666666665
-void main()
-void (*main::$0)() // zp[2]:2 110.0
-char main::i
-char main::i#1 // i zp[1]:4 16.5
-char main::i#2 // i zp[1]:4 22.0
 
-zp[1]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ getfn::return#3 getfn::return#0 main::$0 ]
-reg byte a [ getfn::b#0 ]
-reg byte a [ getfn::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 392
@@ -480,7 +421,7 @@ fn1: {
 }
   // main
 main: {
-    .label __0 = 2
+    .label main__0 = 2
     .label i = 4
     // [5] phi from main to main::@1 [phi:main->main::@1]
     // [5] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -508,7 +449,7 @@ main: {
     jmp __b2
     // Outside Flow
   icall1:
-    jmp (__0)
+    jmp (main__0)
 }
   // getfn
 // declare getfn as function (char b) returning pointer to function (void) returning void
@@ -545,3 +486,10 @@ getfn: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:4 [ main::i#2 main::i#1 ]
+zp[2]:2 [ getfn::return#3 getfn::return#0 main::$0 ]
+
+Maximum zeropage register consumed: 4 (0x4)

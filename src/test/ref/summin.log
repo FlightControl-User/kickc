@@ -71,43 +71,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$3
-char main::s1
-char main::s1#0
-char main::s1#1
-char main::s1#2
-char main::s2
-char main::s2#0
-char main::s2#1
-char main::s3
-char main::s3#0
-char main::s4
-char main::s4#0
-__constant char *screen = (char *)$400
-char sum(char a , char b)
-char sum::$0
-char sum::a
-char sum::a#0
-char sum::a#1
-char sum::a#2
-char sum::a#3
-char sum::b
-char sum::b#0
-char sum::b#1
-char sum::b#2
-char sum::b#3
-char sum::return
-char sum::return#0
-char sum::return#1
-char sum::return#2
-char sum::return#3
-char sum::return#4
-char sum::return#5
-char sum::return#6
-char sum::return#7
-char sum::return#8
 
 Adding number conversion cast (unumber) 1 in sum::a#0 = 1
 Adding number conversion cast (unumber) 2 in sum::b#0 = 2
@@ -220,26 +183,6 @@ sum::@return: scope:[sum]  from sum
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$3 // 4.0
-char main::s1
-char main::s1#0 // 0.5714285714285714
-char main::s2
-char main::s2#0 // 1.0
-char main::s3
-char main::s3#0 // 2.0
-char main::s4
-char main::s4#0 // 4.0
-char sum(char a , char b)
-char sum::a
-char sum::a#3 // 11.0
-char sum::b
-char sum::b#3 // 11.0
-char sum::return
-char sum::return#0 // 4.0
-char sum::return#1 // 4.0
-char sum::return#2 // 4.0
-char sum::return#3 // 3.4000000000000004
 
 Initial phi equivalence classes
 [ sum::a#3 ]
@@ -429,40 +372,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$3 // reg byte a 4.0
-char main::s1
-char main::s1#0 // s1 zp[1]:3 0.5714285714285714
-char main::s2
-char main::s2#0 // reg byte y 1.0
-char main::s3
-char main::s3#0 // s3 zp[1]:2 2.0
-char main::s4
-char main::s4#0 // reg byte a 4.0
-__constant char *screen = (char *) 1024
-char sum(char a , char b)
-char sum::a
-char sum::a#3 // reg byte x 11.0
-char sum::b
-char sum::b#3 // reg byte a 11.0
-char sum::return
-char sum::return#0 // reg byte a 4.0
-char sum::return#1 // reg byte a 4.0
-char sum::return#2 // reg byte a 4.0
-char sum::return#3 // reg byte a 3.4000000000000004
 
-reg byte x [ sum::a#3 ]
-reg byte a [ sum::b#3 ]
-reg byte a [ sum::return#0 ]
-zp[1]:3 [ main::s1#0 ]
-reg byte a [ sum::return#1 ]
-reg byte y [ main::s2#0 ]
-reg byte a [ sum::return#2 ]
-zp[1]:2 [ main::s3#0 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::s4#0 ]
-reg byte a [ sum::return#3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 74
@@ -555,3 +467,10 @@ sum: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:3 [ main::s1#0 ]
+zp[1]:2 [ main::s3#0 ]
+
+Maximum zeropage register consumed: 3 (0x3)

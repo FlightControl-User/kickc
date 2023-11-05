@@ -60,39 +60,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-char fct(char x , char *z)
-char fct::a // !reg byte a
-char fct::a#0 // !reg byte a
-char fct::return
-char fct::return#0
-char fct::return#1
-char fct::return#2
-char fct::return#3
-char fct::return#4
-char fct::return#5
-char fct::return#6
-char fct::x
-char fct::x#0
-char fct::x#1
-char fct::x#2
-char *fct::z
-char *fct::z#0
-char *fct::z#1
-char *fct::z#2
-void main()
-char main::a1
-char main::a1#0
-char main::a2
-char main::a2#0
-__constant char *main::screen = (char *)$400
-char main::x
-char main::x#0
-char main::x#1
-char *main::z
-char *main::z#0
-char *main::z#1
-char *main::z#2
 
 Adding number conversion cast (unumber) $f0 in main::z#0[2] = $f0
 Adding number conversion cast (unumber) 2 in main::z#0[2] = ((unumber)) $f0
@@ -215,23 +182,6 @@ fct::@return: scope:[fct]  from fct
 
 
 VARIABLE REGISTER WEIGHTS
-char fct(char x , char *z)
-char fct::a // !reg byte a
-char fct::return
-char fct::return#0 // 4.0
-char fct::return#1 // 4.0
-char fct::return#2 // 3.75
-char fct::x
-char fct::x#2 // 11.0
-char *fct::z
-char *fct::z#2 // 11.0
-void main()
-char main::a1
-char main::a1#0 // 4.0
-char main::a2
-char main::a2#0 // 4.0
-char main::x
-char *main::z
 
 Initial phi equivalence classes
 [ fct::x#2 ]
@@ -376,33 +326,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char fct(char x , char *z)
-char fct::a // !reg byte a
-char fct::return
-char fct::return#0 // reg byte a 4.0
-char fct::return#1 // reg byte a 4.0
-char fct::return#2 // reg byte a 3.75
-char fct::x
-char fct::x#2 // reg byte x 11.0
-char *fct::z
-char *fct::z#2 // z zp[2]:2 11.0
-void main()
-char main::a1
-char main::a1#0 // reg byte a 4.0
-char main::a2
-char main::a2#0 // reg byte a 4.0
-__constant char *main::screen = (char *) 1024
-char main::x
-char *main::z
 
-reg byte x [ fct::x#2 ]
-zp[2]:2 [ fct::z#2 ]
-reg byte a [ fct::return#0 ]
-reg byte a [ main::a1#0 ]
-reg byte a [ fct::return#1 ]
-reg byte a [ main::a2#0 ]
-reg byte a [ fct::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 77
@@ -489,3 +415,9 @@ fct: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ fct::z#2 ]
+
+Maximum zeropage register consumed: 2 (0x2)

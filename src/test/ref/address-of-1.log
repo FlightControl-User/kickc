@@ -53,23 +53,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char *main::SCREEN = (char *)$400
-__loadstore volatile char main::b1
-__loadstore volatile char main::b2
-__loadstore volatile char main::b3
-void setByte(char *ptr , char b)
-char setByte::b
-char setByte::b#0
-char setByte::b#1
-char setByte::b#2
-char setByte::b#3
-char *setByte::ptr
-char *setByte::ptr#0
-char *setByte::ptr#1
-char *setByte::ptr#2
-char *setByte::ptr#3
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::b1
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::b2
@@ -162,15 +145,6 @@ setByte::@return: scope:[setByte]  from setByte
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore volatile char main::b1 // 0.36363636363636365
-__loadstore volatile char main::b2 // 0.36363636363636365
-__loadstore volatile char main::b3 // 0.36363636363636365
-void setByte(char *ptr , char b)
-char setByte::b
-char setByte::b#3 // 11.0
-char *setByte::ptr
-char *setByte::ptr#3 // 11.0
 
 Initial phi equivalence classes
 [ setByte::b#3 ]
@@ -352,23 +326,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char *main::SCREEN = (char *) 1024
-__loadstore volatile char main::b1 // zp[1]:4 0.36363636363636365
-__loadstore volatile char main::b2 // zp[1]:5 0.36363636363636365
-__loadstore volatile char main::b3 // zp[1]:6 0.36363636363636365
-void setByte(char *ptr , char b)
-char setByte::b
-char setByte::b#3 // reg byte x 11.0
-char *setByte::ptr
-char *setByte::ptr#3 // ptr zp[2]:2 11.0
 
-reg byte x [ setByte::b#3 ]
-zp[2]:2 [ setByte::ptr#3 ]
-zp[1]:4 [ main::b1 ]
-zp[1]:5 [ main::b2 ]
-zp[1]:6 [ main::b3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 108
@@ -473,3 +433,12 @@ setByte: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ setByte::ptr#3 ]
+zp[1]:4 [ main::b1 ]
+zp[1]:5 [ main::b2 ]
+zp[1]:6 [ main::b3 ]
+
+Maximum zeropage register consumed: 6 (0x6)

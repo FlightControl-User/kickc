@@ -64,37 +64,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_UNION_DATA_B = 0
-__constant char OFFSET_UNION_DATA_W = 0
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_UNION_DATA = 2
-void __start()
-__loadstore union Data data1 = { b: $12 }
-__loadstore union Data data2 = { b: $34 }
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-void print(union Data data)
-char print::$0
-__loadstore union Data print::data
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -168,17 +137,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore union Data data1 = { b: $12 }
-__loadstore union Data data2 = { b: $34 }
-char idx
-char idx#13 // 8.0
-char idx#14 // 3.25
-char idx#3 // 16.5
-char idx#4 // 16.5
-void main()
-void print(union Data data)
-char print::$0 // 22.0
-__loadstore union Data print::data
 
 Initial phi equivalence classes
 [ idx#13 idx#14 ]
@@ -334,28 +292,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_UNION_DATA = 2
-__loadstore union Data data1 = { b: $12 } // mem[2]
-__loadstore union Data data2 = { b: $34 } // mem[2]
-char idx
-char idx#13 // reg byte x 8.0
-char idx#14 // reg byte x 3.25
-char idx#3 // reg byte x 16.5
-char idx#4 // reg byte x 16.5
-void main()
-void print(union Data data)
-char print::$0 // reg byte a 22.0
-__loadstore union Data print::data // zp[2]:2
 
-reg byte x [ idx#13 idx#14 ]
-reg byte a [ print::$0 ]
-reg byte x [ idx#3 ]
-reg byte x [ idx#4 ]
-mem[2] [ data1 ]
-mem[2] [ data2 ]
-zp[2]:2 [ print::data ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 87
@@ -447,3 +386,9 @@ print: {
   data2: .byte $34
   .fill 1, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ print::data ]
+
+Maximum zeropage register consumed: 2 (0x2)

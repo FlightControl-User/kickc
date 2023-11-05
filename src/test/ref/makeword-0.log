@@ -47,26 +47,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-bool main::$1
-__constant unsigned int * const main::SCREEN = (unsigned int *)$400
-char main::hi
-char main::hi#0
-char main::hi#1
-char main::hi#2
-char main::hi#3
-unsigned int main::i
-unsigned int main::i#0
-char main::lo
-char main::lo#0
-char main::lo#1
-char main::lo#2
-char main::lo#3
-char main::lo#4
-char main::lo#5
-char main::lo#6
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::lo#2 < $64
 Adding number conversion cast (unumber) $64 in main::$1 = main::hi#2 < $64
@@ -142,15 +122,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::hi
-char main::hi#1 // 202.0
-char main::hi#2 // 101.0
-unsigned int main::i
-unsigned int main::i#0 // 202.0
-char main::lo
-char main::lo#1 // 22.0
-char main::lo#2 // 19.142857142857142
 
 Initial phi equivalence classes
 [ main::lo#2 main::lo#1 ]
@@ -269,21 +240,9 @@ Relabelling long label __b2_from___b1 to __b4
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-void main()
-__constant unsigned int * const main::SCREEN = (unsigned int *) 1024
-char main::hi
-char main::hi#1 // reg byte y 202.0
-char main::hi#2 // reg byte y 101.0
-unsigned int main::i
-unsigned int main::i#0 // i zp[2]:2 202.0
-char main::lo
-char main::lo#1 // reg byte x 22.0
-char main::lo#2 // reg byte x 19.142857142857142
 
-reg byte x [ main::lo#2 main::lo#1 ]
-reg byte y [ main::hi#2 main::hi#1 ]
-zp[2]:2 [ main::i#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3071
@@ -356,3 +315,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::i#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

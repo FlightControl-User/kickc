@@ -45,23 +45,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$0
-bool main::$1
-__constant char * const main::SCREEN = (char *)$400
-__loadstore volatile char main::i
-char sub1(char i)
-char sub1::$0
-char sub1::i
-char sub1::i#0
-char sub1::i#1
-char sub1::return
-char sub1::return#0
-char sub1::return#1
-char sub1::return#2
-char sub1::return#3
-char sub1::return#4
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -122,15 +105,6 @@ sub1::@return: scope:[sub1]  from sub1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 22.0
-__loadstore volatile char main::i // 7.125
-char sub1(char i)
-char sub1::i
-char sub1::i#0 // 213.0
-char sub1::return
-char sub1::return#0 // 22.0
-char sub1::return#1 // 37.33333333333333
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -245,23 +219,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$0 // reg byte a 22.0
-__constant char * const main::SCREEN = (char *) 1024
-__loadstore volatile char main::i // zp[1]:129 7.125
-char sub1(char i)
-char sub1::i
-char sub1::i#0 // reg byte a 213.0
-char sub1::return
-char sub1::return#0 // reg byte a 22.0
-char sub1::return#1 // reg byte a 37.33333333333333
 
-zp[1]:129 [ main::i ]
-reg byte a [ sub1::i#0 ]
-reg byte a [ sub1::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ sub1::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 314
@@ -326,3 +286,9 @@ sub1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:129 [ main::i ]
+
+Maximum zeropage register consumed: 129 (0x81)

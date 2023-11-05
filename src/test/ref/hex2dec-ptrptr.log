@@ -170,99 +170,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char DIGITS[] = "0123456789abcdef"
-void __start()
-void cls()
-char *cls::$0
-bool cls::$1
-char *cls::sc
-char *cls::sc#0
-char *cls::sc#1
-char *cls::sc#2
-__constant char *cls::screen = (char *)$400
-void main()
-char *main::screen
-char *main::screen#0
-char *main::screen#1
-char *main::screen#2
-char *main::screen#3
-char *main::screen#4
-char *main::screen#5
-char *main::screen#6
-char *main::screen#7
-char *main::screen#8
-char utoa16n(char nybble , unsigned int **dst , char started)
-bool utoa16n::$0
-bool utoa16n::$1
-bool utoa16n::$2
-bool utoa16n::$3
-unsigned int **utoa16n::dst
-unsigned int **utoa16n::dst#0
-unsigned int **utoa16n::dst#1
-unsigned int **utoa16n::dst#2
-unsigned int **utoa16n::dst#3
-unsigned int **utoa16n::dst#4
-unsigned int **utoa16n::dst#5
-unsigned int **utoa16n::dst#6
-unsigned int **utoa16n::dst#7
-char utoa16n::nybble
-char utoa16n::nybble#0
-char utoa16n::nybble#1
-char utoa16n::nybble#2
-char utoa16n::nybble#3
-char utoa16n::nybble#4
-char utoa16n::nybble#5
-char utoa16n::nybble#6
-char utoa16n::nybble#7
-char utoa16n::return
-char utoa16n::return#0
-char utoa16n::return#1
-char utoa16n::return#2
-char utoa16n::return#3
-char utoa16n::return#4
-char utoa16n::return#5
-char utoa16n::return#6
-char utoa16n::return#7
-char utoa16n::return#8
-char utoa16n::return#9
-char utoa16n::started
-char utoa16n::started#0
-char utoa16n::started#1
-char utoa16n::started#2
-char utoa16n::started#3
-char utoa16n::started#4
-char utoa16n::started#5
-char utoa16n::started#6
-char utoa16n::started#7
-char utoa16n::started#8
-void utoa16w(unsigned int value , char * volatile dst)
-char utoa16w::$0
-char utoa16w::$1
-number utoa16w::$10
-char utoa16w::$2
-char utoa16w::$3
-number utoa16w::$4
-char utoa16w::$5
-char utoa16w::$6
-char utoa16w::$7
-char utoa16w::$8
-char utoa16w::$9
-__loadstore char * volatile utoa16w::dst
-char utoa16w::started
-char utoa16w::started#0
-char utoa16w::started#1
-char utoa16w::started#2
-char utoa16w::started#3
-unsigned int utoa16w::value
-unsigned int utoa16w::value#0
-unsigned int utoa16w::value#1
-unsigned int utoa16w::value#2
-unsigned int utoa16w::value#3
-unsigned int utoa16w::value#4
-unsigned int utoa16w::value#5
-unsigned int utoa16w::value#6
-unsigned int utoa16w::value#7
-unsigned int utoa16w::value#8
 
 Adding number conversion cast (unumber) 0 in utoa16w::value#0 = 0
 Adding number conversion cast (unumber) $28 in main::screen#1 = main::screen#5 + $28
@@ -603,39 +510,6 @@ utoa16n::@return: scope:[utoa16n]  from utoa16n::@1 utoa16n::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void cls()
-char *cls::sc
-char *cls::sc#1 // 151.5
-char *cls::sc#2 // 151.5
-void main()
-char *main::screen
-char utoa16n(char nybble , unsigned int **dst , char started)
-unsigned int **utoa16n::dst
-char utoa16n::nybble
-char utoa16n::nybble#0 // 22.0
-char utoa16n::nybble#1 // 11.0
-char utoa16n::nybble#2 // 11.0
-char utoa16n::nybble#3 // 22.0
-char utoa16n::nybble#4 // 49.2
-char utoa16n::return
-char utoa16n::return#0 // 22.0
-char utoa16n::return#1 // 22.0
-char utoa16n::return#4 // 32.0
-char utoa16n::started
-char utoa16n::started#1 // 22.0
-char utoa16n::started#2 // 22.0
-char utoa16n::started#7 // 41.0
-void utoa16w(unsigned int value , char * volatile dst)
-char utoa16w::$0 // 22.0
-char utoa16w::$3 // 22.0
-char utoa16w::$6 // 22.0
-char utoa16w::$9 // 22.0
-__loadstore char * volatile utoa16w::dst // 0.65625
-char utoa16w::started
-char utoa16w::started#1 // 7.333333333333333
-char utoa16w::started#2 // 7.333333333333333
-unsigned int utoa16w::value
-unsigned int utoa16w::value#5 // 2.75
 
 Initial phi equivalence classes
 [ cls::sc#2 cls::sc#1 ]
@@ -1089,55 +963,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char DIGITS[] = "0123456789abcdef"
-void cls()
-char *cls::sc
-char *cls::sc#1 // sc zp[2]:2 151.5
-char *cls::sc#2 // sc zp[2]:2 151.5
-__constant char *cls::screen = (char *) 1024
-void main()
-char *main::screen
-char utoa16n(char nybble , unsigned int **dst , char started)
-unsigned int **utoa16n::dst
-char utoa16n::nybble
-char utoa16n::nybble#0 // reg byte a 22.0
-char utoa16n::nybble#1 // reg byte a 11.0
-char utoa16n::nybble#2 // reg byte a 11.0
-char utoa16n::nybble#3 // reg byte a 22.0
-char utoa16n::nybble#4 // reg byte a 49.2
-char utoa16n::return
-char utoa16n::return#0 // reg byte x 22.0
-char utoa16n::return#1 // reg byte x 22.0
-char utoa16n::return#4 // reg byte x 32.0
-char utoa16n::started
-char utoa16n::started#1 // reg byte x 22.0
-char utoa16n::started#2 // reg byte x 22.0
-char utoa16n::started#7 // reg byte x 41.0
-void utoa16w(unsigned int value , char * volatile dst)
-char utoa16w::$0 // reg byte a 22.0
-char utoa16w::$3 // reg byte a 22.0
-char utoa16w::$6 // reg byte a 22.0
-char utoa16w::$9 // reg byte a 22.0
-__loadstore char * volatile utoa16w::dst // zp[2]:4 0.65625
-char utoa16w::started
-char utoa16w::started#1 // reg byte x 7.333333333333333
-char utoa16w::started#2 // reg byte x 7.333333333333333
-unsigned int utoa16w::value
-unsigned int utoa16w::value#5 // value zp[2]:2 2.75
 
-zp[2]:2 [ utoa16w::value#5 cls::sc#2 cls::sc#1 ]
-reg byte a [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ]
-reg byte x [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
-zp[2]:4 [ utoa16w::dst ]
-reg byte a [ utoa16w::$0 ]
-reg byte x [ utoa16n::return#0 ]
-reg byte x [ utoa16w::started#1 ]
-reg byte a [ utoa16w::$3 ]
-reg byte x [ utoa16n::return#1 ]
-reg byte x [ utoa16w::started#2 ]
-reg byte a [ utoa16w::$6 ]
-reg byte a [ utoa16w::$9 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 751
@@ -1409,3 +1237,10 @@ utoa16n: {
   DIGITS: .text "0123456789abcdef"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ utoa16w::value#5 cls::sc#2 cls::sc#1 ]
+zp[2]:4 [ utoa16w::dst ]
+
+Maximum zeropage register consumed: 4 (0x4)

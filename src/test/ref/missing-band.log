@@ -46,25 +46,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-__constant char bar[$a] = { 9, 1, 2, 3, 4, 5, 6, 7, 8, 9 }
-char foo(char x)
-char foo::return
-char foo::return#0
-char foo::return#1
-char foo::return#2
-char foo::return#3
-char foo::return#4
-char foo::x
-char foo::x#0
-char foo::x#1
-void main()
-char main::$0
-number main::$1
-unsigned int main::a
-unsigned int main::a#0
-unsigned int main::a#1
 
 Adding number conversion cast (unumber) 1 in foo::x#0 = 1
 Adding number conversion cast (unumber) 3 in main::$1 = main::$0 & 3
@@ -137,15 +118,6 @@ foo::@return: scope:[foo]  from foo
 
 
 VARIABLE REGISTER WEIGHTS
-char foo(char x)
-char foo::return
-char foo::return#0 // 4.0
-char foo::return#1 // 4.333333333333333
-char foo::x
-void main()
-char main::$0 // 4.0
-unsigned int main::a
-unsigned int main::a#1 // 2.0
 
 Initial phi equivalence classes
 Added variable foo::return#0 to live range equivalence class [ foo::return#0 ]
@@ -246,24 +218,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-__constant char bar[$a] = { 9, 1, 2, 3, 4, 5, 6, 7, 8, 9 }
-char foo(char x)
-char foo::return
-char foo::return#0 // reg byte a 4.0
-char foo::return#1 // reg byte a 4.333333333333333
-char foo::x
-__constant char foo::x#0 = 1 // x
-void main()
-char main::$0 // reg byte a 4.0
-unsigned int main::a
-unsigned int main::a#1 // a zp[2]:2 2.0
 
-reg byte a [ foo::return#0 ]
-reg byte a [ main::$0 ]
-zp[2]:2 [ main::a#1 ]
-reg byte a [ foo::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 39
@@ -323,3 +280,9 @@ foo: {
 .segment Data
   bar: .byte 9, 1, 2, 3, 4, 5, 6, 7, 8, 9
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::a#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

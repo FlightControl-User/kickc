@@ -63,33 +63,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char opcode
-char opcode#0
-char opcode#1
-char opcode#10
-char opcode#11
-char opcode#12
-char opcode#13
-char opcode#14
-char opcode#15
-char opcode#2
-char opcode#3
-char opcode#4
-char opcode#5
-char opcode#6
-char opcode#7
-char opcode#8
-char opcode#9
-void popup_selector()
-bool popup_selector::$0
-char popup_selector::k
-char popup_selector::k#0
-char popup_selector::k#1
-char popup_selector::k#2
-char popup_selector::k#3
-__constant char * const screen = (char *)$400
 
 Adding number conversion cast (unumber) $28 in screen[$28] = opcode#7
 Adding number conversion cast (unumber) $29 in screen[$29] = opcode#0
@@ -189,13 +162,6 @@ popup_selector::@2: scope:[popup_selector]  from popup_selector::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char opcode
-char opcode#10 // 0.5
-void popup_selector()
-char popup_selector::k
-char popup_selector::k#1 // 202.0
-char popup_selector::k#2 // 134.66666666666666
 
 Initial phi equivalence classes
 [ popup_selector::k#2 popup_selector::k#1 ]
@@ -314,18 +280,9 @@ Removing instruction lda #'b'
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-void main()
-char opcode
-char opcode#10 // reg byte a 0.5
-void popup_selector()
-char popup_selector::k
-char popup_selector::k#1 // reg byte x 202.0
-char popup_selector::k#2 // reg byte x 134.66666666666666
-__constant char * const screen = (char *) 1024
 
-reg byte x [ popup_selector::k#2 popup_selector::k#1 ]
-reg byte a [ opcode#10 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 233
@@ -400,3 +357,8 @@ popup_selector: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

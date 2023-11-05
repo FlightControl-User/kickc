@@ -138,75 +138,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char * const screen = (char *)$400
-void scrollup1()
-bool scrollup1::$0
-bool scrollup1::$1
-unsigned int scrollup1::$2
-unsigned int scrollup1::$3
-number scrollup1::$4
-char scrollup1::c
-char scrollup1::c#0
-char scrollup1::c#1
-char scrollup1::c#2
-char scrollup1::c#3
-unsigned int scrollup1::line
-unsigned int scrollup1::line#0
-unsigned int scrollup1::line#1
-unsigned int scrollup1::line#2
-unsigned int scrollup1::line#3
-unsigned int scrollup1::line#4
-unsigned int scrollup1::line#5
-unsigned int scrollup1::line#6
-void scrollup2()
-bool scrollup2::$0
-bool scrollup2::$1
-char scrollup2::c
-char scrollup2::c#0
-char scrollup2::c#1
-char scrollup2::c#2
-char scrollup2::l
-char scrollup2::l#0
-char scrollup2::l#1
-char scrollup2::l#2
-char scrollup2::l#3
-char scrollup2::l#4
-char *scrollup2::line1
-char *scrollup2::line1#0
-char *scrollup2::line1#1
-char *scrollup2::line1#2
-char *scrollup2::line1#3
-char *scrollup2::line1#4
-char *scrollup2::line2
-char *scrollup2::line2#0
-char *scrollup2::line2#1
-char *scrollup2::line2#2
-char *scrollup2::line2#3
-char *scrollup2::line2#4
-void scrollup3()
-bool scrollup3::$0
-bool scrollup3::$1
-number scrollup3::$2
-char scrollup3::c
-char scrollup3::c#0
-char scrollup3::c#1
-char scrollup3::c#2
-char scrollup3::c#3
-unsigned int scrollup3::l2
-unsigned int scrollup3::l2#0
-unsigned int scrollup3::l2#1
-unsigned int scrollup3::l2#2
-unsigned int scrollup3::l2#3
-unsigned int scrollup3::line
-unsigned int scrollup3::line#0
-unsigned int scrollup3::line#1
-unsigned int scrollup3::line#2
-unsigned int scrollup3::line#3
-unsigned int scrollup3::line#4
-unsigned int scrollup3::line#5
-unsigned int scrollup3::line#6
 
 Adding number conversion cast (unumber) $28*$18 in scrollup1::$0 = scrollup1::line#2 < $28*$18
 Adding number conversion cast (unumber) $28 in scrollup1::$1 = scrollup1::c#2 < $28
@@ -472,45 +403,6 @@ scrollup3::@4: scope:[scrollup3]  from scrollup3::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void scrollup1()
-unsigned int scrollup1::$4 // 1501.5
-char *scrollup1::$5 // 1001.0
-char *scrollup1::$6 // 2002.0
-char scrollup1::c
-char scrollup1::c#1 // 2002.0
-char scrollup1::c#2 // 667.3333333333334
-unsigned int scrollup1::line
-unsigned int scrollup1::line#1 // 202.0
-unsigned int scrollup1::line#2 // 144.88888888888889
-void scrollup2()
-char scrollup2::c
-char scrollup2::c#1 // 1501.5
-char scrollup2::c#2 // 500.5
-char scrollup2::l
-char scrollup2::l#1 // 151.5
-char scrollup2::l#4 // 28.857142857142858
-char *scrollup2::line1
-char *scrollup2::line1#1 // 350.5
-char *scrollup2::line1#2 // 1552.0
-char *scrollup2::line1#3 // 202.0
-char *scrollup2::line2
-char *scrollup2::line2#1 // 420.59999999999997
-char *scrollup2::line2#2 // 1034.6666666666667
-char *scrollup2::line2#3 // 202.0
-void scrollup3()
-char *scrollup3::$3 // 1001.0
-char *scrollup3::$4 // 2002.0
-char scrollup3::c
-char scrollup3::c#1 // 2002.0
-char scrollup3::c#2 // 500.5
-unsigned int scrollup3::l2
-unsigned int scrollup3::l2#1 // 1001.0
-unsigned int scrollup3::l2#2 // 821.0
-unsigned int scrollup3::l2#4 // 202.0
-unsigned int scrollup3::line
-unsigned int scrollup3::line#1 // 202.0
-unsigned int scrollup3::line#2 // 40.4
 
 Initial phi equivalence classes
 [ scrollup1::line#2 scrollup1::line#1 ]
@@ -679,10 +571,10 @@ main: {
 }
   // scrollup1
 scrollup1: {
-    .label __4 = 2
+    .label scrollup1__4 = 2
     .label line = 4
-    .label __5 = 8
-    .label __6 = 2
+    .label scrollup1__5 = 8
+    .label scrollup1__6 = 2
     // [8] phi from scrollup1 to scrollup1::@1 [phi:scrollup1->scrollup1::@1]
   __b1_from_scrollup1:
     // [8] phi scrollup1::line#2 = 0 [phi:scrollup1->scrollup1::@1#0] -- vwuz1=vwuc1 
@@ -738,31 +630,31 @@ scrollup1: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z scrollup1__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z scrollup1__4+1
     // [15] scrollup1::$5 = screen+$28 + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __4
+    lda.z scrollup1__4
     clc
     adc #<screen+$28
-    sta.z __5
-    lda.z __4+1
+    sta.z scrollup1__5
+    lda.z scrollup1__4+1
     adc #>screen+$28
-    sta.z __5+1
+    sta.z scrollup1__5+1
     // [16] scrollup1::$6 = screen + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z scrollup1__6
     clc
     adc #<screen
-    sta.z __6
-    lda.z __6+1
+    sta.z scrollup1__6
+    lda.z scrollup1__6+1
     adc #>screen
-    sta.z __6+1
+    sta.z scrollup1__6+1
     // [17] *scrollup1::$6 = *scrollup1::$5 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__5),y
+    lda (scrollup1__5),y
     ldy #0
-    sta (__6),y
+    sta (scrollup1__6),y
     // [18] scrollup1::c#1 = ++ scrollup1::c#2 -- vbuxx=_inc_vbuxx 
     inx
     // [11] phi from scrollup1::@3 to scrollup1::@2 [phi:scrollup1::@3->scrollup1::@2]
@@ -853,8 +745,8 @@ scrollup2: {
 scrollup3: {
     .label l2 = 2
     .label line = 6
-    .label __3 = 8
-    .label __4 = 4
+    .label scrollup3__3 = 8
+    .label scrollup3__4 = 4
     // [31] phi from scrollup3 to scrollup3::@1 [phi:scrollup3->scrollup3::@1]
   __b1_from_scrollup3:
     // [31] phi scrollup3::line#2 = 0 [phi:scrollup3->scrollup3::@1#0] -- vwuz1=vwuc1 
@@ -918,23 +810,23 @@ scrollup3: {
     lda.z l2
     clc
     adc #<screen+$28
-    sta.z __3
+    sta.z scrollup3__3
     lda.z l2+1
     adc #>screen+$28
-    sta.z __3+1
+    sta.z scrollup3__3+1
     // [39] scrollup3::$4 = screen + scrollup3::l2#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z l2
     clc
     adc #<screen
-    sta.z __4
+    sta.z scrollup3__4
     lda.z l2+1
     adc #>screen
-    sta.z __4+1
+    sta.z scrollup3__4+1
     // [40] *scrollup3::$4 = *scrollup3::$3 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__3),y
+    lda (scrollup3__3),y
     ldy #0
-    sta (__4),y
+    sta (scrollup3__4),y
     // [41] scrollup3::l2#1 = ++ scrollup3::l2#2 -- vwuz1=_inc_vwuz1 
     inc.z l2
     bne !+
@@ -1009,56 +901,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const screen = (char *) 1024
-void scrollup1()
-unsigned int scrollup1::$4 // zp[2]:2 1501.5
-char *scrollup1::$5 // zp[2]:8 1001.0
-char *scrollup1::$6 // zp[2]:2 2002.0
-char scrollup1::c
-char scrollup1::c#1 // reg byte x 2002.0
-char scrollup1::c#2 // reg byte x 667.3333333333334
-unsigned int scrollup1::line
-unsigned int scrollup1::line#1 // line zp[2]:4 202.0
-unsigned int scrollup1::line#2 // line zp[2]:4 144.88888888888889
-void scrollup2()
-char scrollup2::c
-char scrollup2::c#1 // reg byte x 1501.5
-char scrollup2::c#2 // reg byte x 500.5
-char scrollup2::l
-char scrollup2::l#1 // l zp[1]:10 151.5
-char scrollup2::l#4 // l zp[1]:10 28.857142857142858
-char *scrollup2::line1
-char *scrollup2::line1#1 // line1 zp[2]:6 350.5
-char *scrollup2::line1#2 // line1 zp[2]:6 1552.0
-char *scrollup2::line1#3 // line1 zp[2]:6 202.0
-char *scrollup2::line2
-char *scrollup2::line2#1 // line2 zp[2]:4 420.59999999999997
-char *scrollup2::line2#2 // line2 zp[2]:4 1034.6666666666667
-char *scrollup2::line2#3 // line2 zp[2]:4 202.0
-void scrollup3()
-char *scrollup3::$3 // zp[2]:8 1001.0
-char *scrollup3::$4 // zp[2]:4 2002.0
-char scrollup3::c
-char scrollup3::c#1 // reg byte x 2002.0
-char scrollup3::c#2 // reg byte x 500.5
-unsigned int scrollup3::l2
-unsigned int scrollup3::l2#1 // l2 zp[2]:2 1001.0
-unsigned int scrollup3::l2#2 // l2 zp[2]:2 821.0
-unsigned int scrollup3::l2#4 // l2 zp[2]:2 202.0
-unsigned int scrollup3::line
-unsigned int scrollup3::line#1 // line zp[2]:6 202.0
-unsigned int scrollup3::line#2 // line zp[2]:6 40.4
 
-reg byte x [ scrollup1::c#2 scrollup1::c#1 ]
-zp[1]:10 [ scrollup2::l#4 scrollup2::l#1 ]
-reg byte x [ scrollup2::c#2 scrollup2::c#1 ]
-zp[2]:6 [ scrollup3::line#2 scrollup3::line#1 scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ]
-reg byte x [ scrollup3::c#2 scrollup3::c#1 ]
-zp[2]:2 [ scrollup1::$4 scrollup1::$6 scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ]
-zp[2]:8 [ scrollup3::$3 scrollup1::$5 ]
-zp[2]:4 [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 21407
@@ -1102,10 +947,10 @@ main: {
 }
   // scrollup1
 scrollup1: {
-    .label __4 = 2
+    .label scrollup1__4 = 2
     .label line = 4
-    .label __5 = 8
-    .label __6 = 2
+    .label scrollup1__5 = 8
+    .label scrollup1__6 = 2
     // [8] phi from scrollup1 to scrollup1::@1 [phi:scrollup1->scrollup1::@1]
     // [8] phi scrollup1::line#2 = 0 [phi:scrollup1->scrollup1::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -1157,31 +1002,31 @@ scrollup1: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z scrollup1__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z scrollup1__4+1
     // screen[line+c] = screen[line+c+40]
     // [15] scrollup1::$5 = screen+$28 + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz2 
-    lda.z __4
+    lda.z scrollup1__4
     clc
     adc #<screen+$28
-    sta.z __5
-    lda.z __4+1
+    sta.z scrollup1__5
+    lda.z scrollup1__4+1
     adc #>screen+$28
-    sta.z __5+1
+    sta.z scrollup1__5+1
     // [16] scrollup1::$6 = screen + scrollup1::$4 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z scrollup1__6
     clc
     adc #<screen
-    sta.z __6
-    lda.z __6+1
+    sta.z scrollup1__6
+    lda.z scrollup1__6+1
     adc #>screen
-    sta.z __6+1
+    sta.z scrollup1__6+1
     // [17] *scrollup1::$6 = *scrollup1::$5 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__5),y
-    sta (__6),y
+    lda (scrollup1__5),y
+    sta (scrollup1__6),y
     // for (byte c=0; c<40; ++c)
     // [18] scrollup1::c#1 = ++ scrollup1::c#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -1264,8 +1109,8 @@ scrollup2: {
 scrollup3: {
     .label l2 = 2
     .label line = 6
-    .label __3 = 8
-    .label __4 = 4
+    .label scrollup3__3 = 8
+    .label scrollup3__4 = 4
     // [31] phi from scrollup3 to scrollup3::@1 [phi:scrollup3->scrollup3::@1]
     // [31] phi scrollup3::line#2 = 0 [phi:scrollup3->scrollup3::@1#0] -- vwuz1=vwuc1 
     lda #<0
@@ -1324,22 +1169,22 @@ scrollup3: {
     lda.z l2
     clc
     adc #<screen+$28
-    sta.z __3
+    sta.z scrollup3__3
     lda.z l2+1
     adc #>screen+$28
-    sta.z __3+1
+    sta.z scrollup3__3+1
     // [39] scrollup3::$4 = screen + scrollup3::l2#2 -- pbuz1=pbuc1_plus_vwuz2 
     lda.z l2
     clc
     adc #<screen
-    sta.z __4
+    sta.z scrollup3__4
     lda.z l2+1
     adc #>screen
-    sta.z __4+1
+    sta.z scrollup3__4+1
     // [40] *scrollup3::$4 = *scrollup3::$3 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
-    lda (__3),y
-    sta (__4),y
+    lda (scrollup3__3),y
+    sta (scrollup3__4),y
     // screen[l2++] = screen[l2+40];
     // [41] scrollup3::l2#1 = ++ scrollup3::l2#2 -- vwuz1=_inc_vwuz1 
     inc.z l2
@@ -1356,3 +1201,13 @@ scrollup3: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:10 [ scrollup2::l#4 scrollup2::l#1 ]
+zp[2]:6 [ scrollup3::line#2 scrollup3::line#1 scrollup2::line1#2 scrollup2::line1#3 scrollup2::line1#1 ]
+zp[2]:2 [ scrollup1::$4 scrollup1::$6 scrollup3::l2#2 scrollup3::l2#4 scrollup3::l2#1 ]
+zp[2]:8 [ scrollup3::$3 scrollup1::$5 ]
+zp[2]:4 [ scrollup3::$4 scrollup2::line2#2 scrollup2::line2#3 scrollup2::line2#1 scrollup1::line#2 scrollup1::line#1 ]
+
+Maximum zeropage register consumed: 10 (0xa)

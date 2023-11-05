@@ -48,29 +48,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-char main::$0
-char main::$1
-number main::$10
-number main::$11
-number main::$12
-number main::$13
-char main::$2
-char main::$3
-char main::$4
-char main::$5
-bool main::$6
-char main::$7
-number main::$8
-number main::$9
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant unsigned int main::words[] = { $3031, $3233, $3435 }
 
 Adding number conversion cast (unumber) $101 in main::words[main::$7] = main::words[main::$7] + $101
 Adding number conversion cast (unumber) 0 in main::$8 = 0 * SIZEOF_UNSIGNED_INT
@@ -229,17 +206,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char main::$2 // 4.0
-char main::$3 // 4.0
-char main::$4 // 4.0
-char main::$5 // 4.0
-char main::$7 // 33.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -397,30 +363,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-char main::$2 // reg byte a 4.0
-char main::$3 // reg byte a 4.0
-char main::$4 // reg byte a 4.0
-char main::$5 // reg byte a 4.0
-char main::$7 // reg byte a 33.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 11.0
-__constant unsigned int main::words[] = { $3031, $3233, $3435 }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$7 ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 449
@@ -514,3 +459,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

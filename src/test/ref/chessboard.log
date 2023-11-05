@@ -59,43 +59,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-number main::$0
-bool main::$1
-number main::$2
-char *main::$3
-char *main::$4
-bool main::$5
-char main::color
-char main::color#0
-char main::color#1
-char main::color#2
-char main::color#3
-char main::color#4
-char main::color#5
-char *main::colors
-char *main::colors#0
-char *main::colors#1
-char *main::colors#2
-char *main::colors#3
-char *main::colors#4
-char main::column
-char main::column#0
-char main::column#1
-char main::column#2
-char main::row
-char main::row#0
-char main::row#1
-char main::row#2
-char main::row#3
-char main::row#4
-char *main::screen
-char *main::screen#0
-char *main::screen#1
-char *main::screen#2
-char *main::screen#3
-char *main::screen#4
 
 Adding number conversion cast (unumber) $a0 in main::screen#2[main::column#2] = $a0
 Adding number conversion cast (unumber) 1 in main::$0 = main::color#3 ^ 1
@@ -225,24 +188,6 @@ main::@return: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::color
-char main::color#1 // 71.0
-char main::color#2 // 4.4
-char main::color#3 // 104.66666666666666
-char main::color#5 // 22.0
-char *main::colors
-char *main::colors#1 // 7.333333333333333
-char *main::colors#4 // 13.666666666666664
-char main::column
-char main::column#1 // 151.5
-char main::column#2 // 101.0
-char main::row
-char main::row#1 // 16.5
-char main::row#4 // 2.2
-char *main::screen
-char *main::screen#1 // 5.5
-char *main::screen#4 // 15.375
 
 Initial phi equivalence classes
 [ main::screen#4 main::screen#1 ]
@@ -427,31 +372,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::color
-char main::color#1 // reg byte x 71.0
-char main::color#2 // reg byte x 4.4
-char main::color#3 // reg byte x 104.66666666666666
-char main::color#5 // reg byte x 22.0
-char *main::colors
-char *main::colors#1 // colors zp[2]:2 7.333333333333333
-char *main::colors#4 // colors zp[2]:2 13.666666666666664
-char main::column
-char main::column#1 // reg byte y 151.5
-char main::column#2 // reg byte y 101.0
-char main::row
-char main::row#1 // row zp[1]:6 16.5
-char main::row#4 // row zp[1]:6 2.2
-char *main::screen
-char *main::screen#1 // screen zp[2]:4 5.5
-char *main::screen#4 // screen zp[2]:4 15.375
 
-zp[2]:4 [ main::screen#4 main::screen#1 ]
-zp[2]:2 [ main::colors#4 main::colors#1 ]
-zp[1]:6 [ main::row#4 main::row#1 ]
-reg byte y [ main::column#2 main::column#1 ]
-reg byte x [ main::color#3 main::color#5 main::color#2 main::color#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3861
@@ -563,3 +486,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::screen#4 main::screen#1 ]
+zp[2]:2 [ main::colors#4 main::colors#1 ]
+zp[1]:6 [ main::row#4 main::row#1 ]
+
+Maximum zeropage register consumed: 6 (0x6)

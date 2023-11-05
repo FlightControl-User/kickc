@@ -24,14 +24,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-unsigned int main::$0
-__constant char * const main::PTR = (char *)$9ffe
-__constant char * const main::SCREEN = (char *)$400
-__constant const char main::STRING[] = "camelot"z
-char *main::ptr
-char *main::ptr#0
 
 Adding number conversion cast (unumber) 1 in *(main::PTR+1) = byte1 main::STRING
 Adding number conversion cast (unumber) 1 in main::$0 = *(main::PTR+1) w= *main::PTR
@@ -71,9 +63,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::ptr
-unsigned int main::ptr#0 // 2.0
 
 Initial phi equivalence classes
 Added variable main::ptr#0 to live range equivalence class [ main::ptr#0 ]
@@ -149,15 +138,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::PTR = (char *) 40958
-__constant char * const main::SCREEN = (char *) 1024
-__constant const char main::STRING[] = "camelot"z
-char *main::ptr
-unsigned int main::ptr#0 // ptr zp[2]:2 2.0
 
-zp[2]:2 [ main::ptr#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 39
@@ -209,3 +192,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::ptr#0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

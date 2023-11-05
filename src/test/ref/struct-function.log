@@ -51,24 +51,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_MENU_ITEM_CODE = 2
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_MENU_ITEM = 4
-void __start()
-void exit()
-void file()
-void main()
-bool main::$0
-char main::$2
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-__constant struct MENU_ITEM menu[] = { { text: menu_item_text, code: &file }, { text: menu_item_text1, code: &exit } }
-__constant char menu_item_text[5] = "File"
-__constant char menu_item_text1[5] = "Exit"
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'f'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = 'x'
@@ -153,13 +135,6 @@ file::@return: scope:[file]  from file
 
 
 VARIABLE REGISTER WEIGHTS
-void exit()
-void file()
-void main()
-char main::$2 // 110.0
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -306,22 +281,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_MENU_ITEM_CODE = 2
-__constant char * const SCREEN = (char *) 1024
-void exit()
-void file()
-void main()
-char main::$2 // reg byte a 110.0
-char main::i
-char main::i#1 // i zp[1]:2 22.0
-char main::i#2 // i zp[1]:2 14.666666666666666
-__constant struct MENU_ITEM menu[] = { { text: menu_item_text, code: &file }, { text: menu_item_text1, code: &exit } }
-__constant char menu_item_text[5] = "File"
-__constant char menu_item_text1[5] = "Exit"
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte a [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 555
@@ -411,3 +373,9 @@ file: {
   menu_item_text1: .text "Exit"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

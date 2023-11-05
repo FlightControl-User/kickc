@@ -50,33 +50,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$0_x
-char main::$0_y
-__constant char * const main::SCREEN = (char *)$400
-char main::q_x
-char main::q_x#0
-char main::q_x#1
-char main::q_y
-char main::q_y#0
-char main::q_y#1
-struct Point point()
-__constant char point::p_x = 2
-__constant char point::p_y = 3
-struct Point point::return
-struct Point point::return#0
-struct Point point::return#1
-char point::return_x
-char point::return_x#0
-char point::return_x#1
-char point::return_x#2
-char point::return_x#3
-char point::return_y
-char point::return_y#0
-char point::return_y#1
-char point::return_y#2
-char point::return_y#3
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::q_x#1
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::q_y#1
@@ -162,13 +135,6 @@ point::@return: scope:[point]  from point
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::q_x
-char main::q_y
-struct Point point()
-struct Point point::return
-char point::return_x
-char point::return_y
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -247,18 +213,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char main::q_x
-char main::q_y
-struct Point point()
-__constant char point::p_x = 2
-__constant char point::p_y = 3
-struct Point point::return
-char point::return_x
-char point::return_y
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
@@ -307,3 +264,8 @@ point: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

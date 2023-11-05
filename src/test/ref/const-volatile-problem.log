@@ -47,23 +47,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant void (** const IRQ)() = (void (**)())$314
-char *PLEX_SCREEN_PTR1
-char *PLEX_SCREEN_PTR1#0
-char *PLEX_SCREEN_PTR1#1
-char *PLEX_SCREEN_PTR1#2
-char *PLEX_SCREEN_PTR1#3
-char *PLEX_SCREEN_PTR1#4
-char *PLEX_SCREEN_PTR1#5
-char *PLEX_SCREEN_PTR1#6
-char *PLEX_SCREEN_PTR1#7
-char *PLEX_SCREEN_PTR1#8
-char *PLEX_SCREEN_PTR1#9
-__constant char *PLEX_SCREEN_PTR2 = (char *)$500
-void __start()
-__loadstore volatile char idx
-__interrupt(rom_sys_c64) void irq()
-void main()
 
 Simplifying constant pointer cast (void (**)()) 788
 Simplifying constant pointer cast (char *) 1280
@@ -132,12 +115,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-char *PLEX_SCREEN_PTR1
-char *PLEX_SCREEN_PTR1#6 // 4.0
-void __start()
-__loadstore volatile char idx // 4.666666666666666
-__interrupt(rom_sys_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 [ PLEX_SCREEN_PTR1#6 ]
@@ -266,18 +243,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant void (** const IRQ)() = (void (**)()) 788
-char *PLEX_SCREEN_PTR1
-char *PLEX_SCREEN_PTR1#6 // PLEX_SCREEN_PTR1 zp[2]:3 4.0
-__constant char *PLEX_SCREEN_PTR2 = (char *) 1280
-void __start()
-__loadstore volatile char idx // zp[1]:2 4.666666666666666
-__interrupt(rom_sys_c64) void irq()
-void main()
 
-zp[2]:3 [ PLEX_SCREEN_PTR1#6 ]
-zp[1]:2 [ idx ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 98
@@ -358,3 +326,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:3 [ PLEX_SCREEN_PTR1#6 ]
+zp[1]:2 [ idx ]
+
+Maximum zeropage register consumed: 3 (0x3)

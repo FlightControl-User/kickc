@@ -32,13 +32,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char main::str[4] = "qwe"
-void print(char *str)
-char *print::str
-char *print::str#0
-char *print::str#1
 
 Simplifying constant integer cast print::str#1
 Simplifying constant pointer cast (char **) 128
@@ -85,9 +78,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *str)
-char *print::str
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -156,12 +146,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char main::str[4] = "qwe"
-void print(char *str)
-char *print::str
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 28
@@ -209,3 +196,8 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -21,12 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant int DATA[$3e8] = { fill( $3e8, 0) }
-__constant int * const SCREEN = (int *)$400
-__constant char SIZEOF_INT = 2
-void __start()
-void main()
-number main::$0
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_INT
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)0 * SIZEOF_INT
@@ -75,7 +69,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -131,11 +124,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant int DATA[$3e8] = { fill( $3e8, 0) }
-__constant int * const SCREEN = (int *) 1024
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 22
@@ -174,3 +165,8 @@ main: {
   // Data to be put on the screen
   DATA: .fill 2*$3e8, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

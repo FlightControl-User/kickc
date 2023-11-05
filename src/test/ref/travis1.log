@@ -241,169 +241,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant const char READY_FRAMES = 5
-void __start()
-char action_count
-char action_count#0
-char action_count#1
-char action_count#10
-char action_count#11
-char action_count#12
-char action_count#13
-char action_count#14
-char action_count#15
-char action_count#16
-char action_count#17
-char action_count#18
-char action_count#19
-char action_count#2
-char action_count#20
-char action_count#21
-char action_count#3
-char action_count#4
-char action_count#5
-char action_count#6
-char action_count#7
-char action_count#8
-char action_count#9
-bool game_ready()
-bool game_ready::$0
-bool game_ready::$1
-bool game_ready::$3
-bool game_ready::return
-bool game_ready::return#0
-bool game_ready::return#1
-bool game_ready::return#2
-bool game_ready::return#3
-bool game_ready::return#4
-__constant char game_ready::str[6] = "ready"
-void main()
-bool main::$0
-bool main::$1
-bool main::$3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-__constant char main::str[7] = "ready!"
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0
-char print_char::ch#1
-char *print_char_cursor
-char *print_char_cursor#0
-char *print_char_cursor#1
-char *print_char_cursor#10
-char *print_char_cursor#11
-char *print_char_cursor#12
-char *print_char_cursor#13
-char *print_char_cursor#14
-char *print_char_cursor#15
-char *print_char_cursor#16
-char *print_char_cursor#17
-char *print_char_cursor#18
-char *print_char_cursor#19
-char *print_char_cursor#2
-char *print_char_cursor#20
-char *print_char_cursor#21
-char *print_char_cursor#22
-char *print_char_cursor#23
-char *print_char_cursor#24
-char *print_char_cursor#25
-char *print_char_cursor#26
-char *print_char_cursor#27
-char *print_char_cursor#28
-char *print_char_cursor#29
-char *print_char_cursor#3
-char *print_char_cursor#30
-char *print_char_cursor#31
-char *print_char_cursor#32
-char *print_char_cursor#33
-char *print_char_cursor#34
-char *print_char_cursor#35
-char *print_char_cursor#36
-char *print_char_cursor#37
-char *print_char_cursor#38
-char *print_char_cursor#39
-char *print_char_cursor#4
-char *print_char_cursor#40
-char *print_char_cursor#41
-char *print_char_cursor#42
-char *print_char_cursor#43
-char *print_char_cursor#44
-char *print_char_cursor#45
-char *print_char_cursor#5
-char *print_char_cursor#6
-char *print_char_cursor#7
-char *print_char_cursor#8
-char *print_char_cursor#9
-char *print_line_cursor
-char *print_line_cursor#0
-char *print_line_cursor#1
-char *print_line_cursor#10
-char *print_line_cursor#11
-char *print_line_cursor#12
-char *print_line_cursor#13
-char *print_line_cursor#14
-char *print_line_cursor#15
-char *print_line_cursor#16
-char *print_line_cursor#17
-char *print_line_cursor#18
-char *print_line_cursor#19
-char *print_line_cursor#2
-char *print_line_cursor#20
-char *print_line_cursor#21
-char *print_line_cursor#22
-char *print_line_cursor#23
-char *print_line_cursor#24
-char *print_line_cursor#25
-char *print_line_cursor#26
-char *print_line_cursor#27
-char *print_line_cursor#28
-char *print_line_cursor#29
-char *print_line_cursor#3
-char *print_line_cursor#30
-char *print_line_cursor#31
-char *print_line_cursor#32
-char *print_line_cursor#33
-char *print_line_cursor#34
-char *print_line_cursor#4
-char *print_line_cursor#5
-char *print_line_cursor#6
-char *print_line_cursor#7
-char *print_line_cursor#8
-char *print_line_cursor#9
-void print_ln()
-char *print_ln::$0
-bool print_ln::$1
-char *print_screen
-char *print_screen#0
-char *print_screen#1
-char *print_screen#2
-char *print_screen#3
-char *print_screen#4
-void print_str(char *str)
-bool print_str::$1
-char *print_str::str
-char *print_str::str#0
-char *print_str::str#1
-char *print_str::str#2
-char *print_str::str#3
-char *print_str::str#4
-char *print_str::str#5
-void print_str_ln(char *str)
-char *print_str_ln::str
-char *print_str_ln::str#0
-char *print_str_ln::str#1
-char *print_str_ln::str#2
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#2
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#14 + $28
@@ -694,44 +531,6 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-char action_count
-char action_count#11 // 101.0
-char action_count#12 // 17.75
-char action_count#15 // 71.0
-bool game_ready()
-bool game_ready::return
-bool game_ready::return#0 // 22.0
-bool game_ready::return#1 // 37.33333333333333
-void main()
-bool main::$0 // 22.0
-char main::i
-char main::i#1 // 11.0
-char main::i#2 // 3.142857142857143
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // 1.1000002E7
-char *print_char_cursor
-char *print_char_cursor#21 // 2000909.5454545454
-char *print_char_cursor#25 // 2750000.5
-char *print_char_cursor#33 // 3371.0
-char *print_char_cursor#37 // 28.0
-char *print_char_cursor#47 // 22.0
-char *print_char_cursor#50 // 22.0
-char *print_line_cursor
-char *print_line_cursor#14 // 2010003.0
-char *print_line_cursor#15 // 166669.27777777775
-char *print_line_cursor#24 // 2022.6000000000001
-char *print_line_cursor#26 // 28.0
-void print_ln()
-char *print_screen
-void print_str(char *str)
-char *print_str::str
-char *print_str::str#0 // 5501.0
-char *print_str::str#1 // 2000002.0
-char *print_str::str#2 // 1002501.25
-void print_str_ln(char *str)
-char *print_str_ln::str
-char *print_str_ln::str#2 // 1001.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -1153,63 +952,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant const char READY_FRAMES = 5
-char action_count
-char action_count#11 // reg byte x 101.0
-char action_count#12 // reg byte x 17.75
-char action_count#15 // reg byte x 71.0
-bool game_ready()
-bool game_ready::return
-bool game_ready::return#0 // reg byte a 22.0
-bool game_ready::return#1 // reg byte a 37.33333333333333
-__constant char game_ready::str[6] = "ready"
-void main()
-bool main::$0 // reg byte a 22.0
-char main::i
-char main::i#1 // i zp[1]:8 11.0
-char main::i#2 // i zp[1]:8 3.142857142857143
-__constant char main::str[7] = "ready!"
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // reg byte a 1.1000002E7
-char *print_char_cursor
-char *print_char_cursor#21 // print_char_cursor zp[2]:2 2000909.5454545454
-char *print_char_cursor#25 // print_char_cursor zp[2]:2 2750000.5
-char *print_char_cursor#33 // print_char_cursor zp[2]:2 3371.0
-char *print_char_cursor#37 // print_char_cursor zp[2]:2 28.0
-char *print_char_cursor#47 // print_char_cursor zp[2]:2 22.0
-char *print_char_cursor#50 // print_char_cursor zp[2]:2 22.0
-char *print_line_cursor
-char *print_line_cursor#14 // print_line_cursor zp[2]:6 2010003.0
-char *print_line_cursor#15 // print_line_cursor zp[2]:6 166669.27777777775
-char *print_line_cursor#24 // print_line_cursor zp[2]:6 2022.6000000000001
-char *print_line_cursor#26 // print_line_cursor zp[2]:6 28.0
-void print_ln()
-char *print_screen
-__constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_str(char *str)
-char *print_str::str
-char *print_str::str#0 // str zp[2]:4 5501.0
-char *print_str::str#1 // str zp[2]:4 2000002.0
-char *print_str::str#2 // str zp[2]:4 1002501.25
-void print_str_ln(char *str)
-char *print_str_ln::str
-char *print_str_ln::str#2 // str zp[2]:4 1001.0
 
-zp[1]:8 [ main::i#2 main::i#1 ]
-reg byte x [ action_count#11 action_count#15 action_count#12 ]
-zp[2]:4 [ print_str_ln::str#2 print_str::str#2 print_str::str#0 print_str::str#1 ]
-zp[2]:2 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ]
-zp[2]:6 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ]
-reg byte a [ game_ready::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ game_ready::return#1 ]
-reg byte a [ print_char::ch#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 8716
@@ -1468,3 +1213,12 @@ print_char: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:8 [ main::i#2 main::i#1 ]
+zp[2]:4 [ print_str_ln::str#2 print_str::str#2 print_str::str#0 print_str::str#1 ]
+zp[2]:2 [ print_char_cursor#21 print_char_cursor#33 print_char_cursor#37 print_char_cursor#50 print_char_cursor#47 print_char_cursor#25 ]
+zp[2]:6 [ print_line_cursor#14 print_line_cursor#24 print_line_cursor#26 print_line_cursor#15 ]
+
+Maximum zeropage register consumed: 8 (0x8)

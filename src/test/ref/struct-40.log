@@ -60,59 +60,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#10
-char main::idx#11
-char main::idx#12
-char main::idx#13
-char main::idx#14
-char main::idx#15
-char main::idx#16
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-char main::idx#9
-struct Point main::v1_p
-__constant char main::v1_p_x = 2
-__constant char main::v1_p_y = 3
-struct Point main::v1_q
-__constant char main::v1_q_x = 4
-__constant char main::v1_q_y = 5
-struct Point main::v2_p
-char main::v2_p_x
-char main::v2_p_x#0
-char main::v2_p_y
-char main::v2_p_y#0
-struct Point main::v2_q
-char main::v2_q_x
-char main::v2_q_x#0
-char main::v2_q_y
-char main::v2_q_y#0
-struct Point main::v3_p
-char main::v3_p_x
-char main::v3_p_x#0
-char main::v3_p_y
-char main::v3_p_y#0
-struct Point main::v3_q
-__constant char main::v3_q_x = 6
-__constant char main::v3_q_y = 7
-struct Point main::v4_p
-char main::v4_p_x
-char main::v4_p_x#0
-char main::v4_p_y
-char main::v4_p_y#0
-struct Point main::v4_q
-__constant char main::v4_q_x = 8
-__constant char main::v4_q_y = 9
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -315,24 +262,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
-struct Point main::v1_p
-struct Point main::v1_q
-struct Point main::v2_p
-char main::v2_p_x
-char main::v2_p_y
-struct Point main::v2_q
-char main::v2_q_x
-char main::v2_q_y
-struct Point main::v3_p
-char main::v3_p_x
-char main::v3_p_y
-struct Point main::v3_q
-struct Point main::v4_p
-char main::v4_p_x
-char main::v4_p_y
-struct Point main::v4_q
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -453,35 +382,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::idx
-struct Point main::v1_p
-__constant char main::v1_p_x = 2
-__constant char main::v1_p_y = 3
-struct Point main::v1_q
-__constant char main::v1_q_x = 4
-__constant char main::v1_q_y = 5
-struct Point main::v2_p
-char main::v2_p_x
-char main::v2_p_y
-struct Point main::v2_q
-char main::v2_q_x
-char main::v2_q_y
-struct Point main::v3_p
-char main::v3_p_x
-char main::v3_p_y
-struct Point main::v3_q
-__constant char main::v3_q_x = 6
-__constant char main::v3_q_y = 7
-struct Point main::v4_p
-char main::v4_p_x
-char main::v4_p_y
-struct Point main::v4_q
-__constant char main::v4_q_x = 8
-__constant char main::v4_q_y = 9
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 102
@@ -581,3 +484,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

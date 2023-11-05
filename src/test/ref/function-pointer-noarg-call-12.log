@@ -49,21 +49,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_POINTER = 2
-void __start()
-__constant void (*addrtable[$100])() = { fill( $100, 0) }
-void main()
-number main::$2
-number main::$3
-number main::$4
-number main::$5
-void (*main::fn)()
-void (*main::fn#0)()
-void (*main::fn#1)()
-void myFunc()
-__constant char * const myFunc::BORDER_COLOR = (char *)$d020
-void myFunc2()
-__constant char * const myFunc2::BG_COLOR = (char *)$d021
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_POINTER
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)0 * SIZEOF_POINTER
@@ -164,12 +149,6 @@ myFunc::@return: scope:[myFunc]  from myFunc
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void (*main::fn)()
-void (*main::fn#0)() // 20.0
-void (*main::fn#1)() // 20.0
-void myFunc()
-void myFunc2()
 
 Initial phi equivalence classes
 Added variable main::fn#0 to live range equivalence class [ main::fn#0 ]
@@ -296,20 +275,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_POINTER = 2
-__constant void (*addrtable[$100])() = { fill( $100, 0) }
-void main()
-void (*main::fn)()
-void (*main::fn#0)() // fn zp[2]:2 20.0
-void (*main::fn#1)() // fn_1 zp[2]:4 20.0
-void myFunc()
-__constant char * const myFunc::BORDER_COLOR = (char *) 53280
-void myFunc2()
-__constant char * const myFunc2::BG_COLOR = (char *) 53281
 
-zp[2]:2 [ main::fn#0 ]
-zp[2]:4 [ main::fn#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 194
@@ -399,3 +367,10 @@ myFunc: {
 .segment Data
   addrtable: .fill 2*$100, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::fn#0 ]
+zp[2]:4 [ main::fn#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

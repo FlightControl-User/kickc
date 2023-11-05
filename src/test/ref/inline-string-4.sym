@@ -1,7 +1,3 @@
-void main()
-__constant unsigned long main::dw = (unsigned long)main::msg
-__constant const char main::msg[] = "camelot"
-void output(unsigned long dw)
-unsigned long output::dw
-__constant unsigned long * const screen = (char *) 1024
 
+
+Maximum zeropage register consumed: 0 (0x0)

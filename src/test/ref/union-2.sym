@@ -1,8 +1,3 @@
-__constant char OFFSET_STRUCT_JIG_DATA = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_JIG = 3
-__constant char WORD = 1
-__loadstore struct Jig jig = {} // mem[3]
-void main()
 
-mem[3] [ jig ]
+
+Maximum zeropage register consumed: 0 (0x0)

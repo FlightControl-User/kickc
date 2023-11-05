@@ -56,27 +56,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant const char BLACK = 0
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
-__constant char * const IRQ_ENABLE = (char *)$d01a
-__constant const char IRQ_RASTER = 1
-__constant char * const IRQ_STATUS = (char *)$d019
-__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-__constant char * const PROCPORT = (char *)1
-__constant char * const PROCPORT_DDR = (char *)0
-__constant const char PROCPORT_DDR_MEMORY_MASK = 7
-__constant const char PROCPORT_RAM_IO = 5
-__constant char * const RASTER = (char *)$d012
-__constant char * const VICII_CONTROL1 = (char *)$d011
-__constant const char WHITE = 1
-void __start()
-void do_irq()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
@@ -160,9 +139,6 @@ do_irq::@return: scope:[do_irq]  from do_irq
 
 
 VARIABLE REGISTER WEIGHTS
-void do_irq()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -355,28 +331,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant const char BLACK = 0
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
-__constant char * const IRQ_ENABLE = (char *) 53274
-__constant const char IRQ_RASTER = 1
-__constant char * const IRQ_STATUS = (char *) 53273
-__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-__constant char * const PROCPORT = (char *) 1
-__constant char * const PROCPORT_DDR = (char *) 0
-__constant const char PROCPORT_DDR_MEMORY_MASK = 7
-__constant const char PROCPORT_RAM_IO = 5
-__constant char * const RASTER = (char *) 53266
-__constant char * const VICII_CONTROL1 = (char *) 53265
-__constant const char WHITE = 1
-void do_irq()
-__interrupt(hardware_clobber) void irq()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 294
@@ -538,3 +495,8 @@ do_irq: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

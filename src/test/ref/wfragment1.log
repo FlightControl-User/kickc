@@ -50,31 +50,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant const char MAX_OBJECTS = $10
-__constant unsigned int OBJ_WORLD_X[MAX_OBJECTS] = { fill( MAX_OBJECTS, 0) }
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-bool main::$1
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-bool move_enemy(char obj_slot)
-char move_enemy::$0
-char move_enemy::obj_slot
-char move_enemy::obj_slot#0
-char move_enemy::obj_slot#1
-bool move_enemy::return
-bool move_enemy::return#0
-bool move_enemy::return#1
-bool move_enemy::return#2
-bool move_enemy::return#3
 
 Adding number conversion cast (unumber) 1 in OBJ_WORLD_X[move_enemy::$0] = OBJ_WORLD_X[move_enemy::$0] - 1
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -166,15 +141,6 @@ move_enemy::@return: scope:[move_enemy]  from move_enemy
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
-bool move_enemy(char obj_slot)
-char move_enemy::$0 // 303.0
-char move_enemy::obj_slot
-char move_enemy::obj_slot#0 // 112.0
-bool move_enemy::return
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -294,26 +260,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant const char MAX_OBJECTS = $10
-__constant unsigned int OBJ_WORLD_X[MAX_OBJECTS] = { fill( MAX_OBJECTS, 0) }
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-void main()
-char main::i
-char main::i#1 // reg byte y 16.5
-char main::i#2 // reg byte y 11.0
-bool move_enemy(char obj_slot)
-char move_enemy::$0 // reg byte a 303.0
-char move_enemy::obj_slot
-char move_enemy::obj_slot#0 // reg byte a 112.0
-bool move_enemy::return
 
-reg byte y [ main::i#2 main::i#1 ]
-reg byte a [ move_enemy::obj_slot#0 ]
-reg byte a [ move_enemy::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 202
@@ -380,3 +329,8 @@ move_enemy: {
 .segment Data
   OBJ_WORLD_X: .fill 2*MAX_OBJECTS, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -91,36 +91,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void bool_const_if()
-__constant bool bool_const_if::b = true
-void bool_const_inline()
-bool bool_const_inline::$0
-bool bool_const_inline::$1
-bool bool_const_inline::$2
-bool bool_const_inline::$3
-bool bool_const_inline::$4
-bool bool_const_inline::$5
-bool bool_const_inline::$6
-bool bool_const_inline::$7
-__constant char bool_const_inline::a = $17
-void bool_const_vars()
-bool bool_const_vars::$0
-bool bool_const_vars::$1
-bool bool_const_vars::$2
-bool bool_const_vars::$4
-bool bool_const_vars::$5
-bool bool_const_vars::$7
-bool bool_const_vars::$8
-__constant char bool_const_vars::a = $e
-bool bool_const_vars::b
-bool bool_const_vars::b#0
-bool bool_const_vars::b1
-bool bool_const_vars::b1#0
-bool bool_const_vars::b2
-bool bool_const_vars::b2#0
-void main()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 't'
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'f'
@@ -322,13 +292,6 @@ bool_const_inline::@return: scope:[bool_const_inline]  from bool_const_inline::@
 
 
 VARIABLE REGISTER WEIGHTS
-void bool_const_if()
-void bool_const_inline()
-void bool_const_vars()
-bool bool_const_vars::b
-bool bool_const_vars::b1
-bool bool_const_vars::b2
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -471,16 +434,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void bool_const_if()
-void bool_const_inline()
-void bool_const_vars()
-bool bool_const_vars::b
-bool bool_const_vars::b1
-bool bool_const_vars::b2
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 60
@@ -563,3 +519,8 @@ bool_const_inline: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

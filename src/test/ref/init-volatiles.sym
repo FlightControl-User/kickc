@@ -1,5 +1,3 @@
-void __start()
-void main()
-__loadstore volatile char x // zp[1]:2 63.2
 
-zp[1]:2 [ x ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -69,46 +69,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const COLS = (char *)$d020
-void __start()
-void main()
-char main::$0
-char main::$1
-struct Col main::a_error
-__constant char main::a_error_bg = 4
-__constant char main::a_error_border = 3
-struct Col main::a_normal
-__constant char main::a_normal_bg = 2
-__constant char main::a_normal_border = 1
-struct Col main::b_error
-__constant char main::b_error_bg = 8
-__constant char main::b_error_border = 7
-struct Col main::b_normal
-__constant char main::b_normal_bg = 6
-__constant char main::b_normal_border = 5
-struct Col main::c_error
-__constant char main::c_error_bg = $c
-__constant char main::c_error_border = $b
-struct Col main::c_normal
-__constant char main::c_normal_bg = $a
-__constant char main::c_normal_border = 9
-__varcall char plus(char a_normal_border , char a_normal_bg , char a_error_border , char a_error_bg , char b_normal_border , char b_normal_bg , char b_error_border , char b_error_bg)
-char plus::$0
-char plus::$1
-char plus::$2
-char plus::$3
-char plus::$4
-char plus::$5
-char plus::$6
-__loadstore char plus::a_error_bg
-__loadstore char plus::a_error_border
-__loadstore char plus::a_normal_bg
-__loadstore char plus::a_normal_border
-__loadstore char plus::b_error_bg
-__loadstore char plus::b_error_border
-__loadstore char plus::b_normal_bg
-__loadstore char plus::b_normal_border
-__loadstore char plus::return
 
 Simplifying constant pointer cast (char *) 53280
 Successful SSA optimization PassNCastSimplification
@@ -175,32 +135,6 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-struct Col main::a_error
-struct Col main::a_normal
-struct Col main::b_error
-struct Col main::b_normal
-struct Col main::c_error
-struct Col main::c_normal
-__varcall char plus(char a_normal_border , char a_normal_bg , char a_error_border , char a_error_bg , char b_normal_border , char b_normal_bg , char b_error_border , char b_error_bg)
-char plus::$0 // 22.0
-char plus::$1 // 22.0
-char plus::$2 // 22.0
-char plus::$3 // 22.0
-char plus::$4 // 22.0
-char plus::$5 // 22.0
-char plus::$6 // 22.0
-__loadstore char plus::a_error_bg // 1.0
-__loadstore char plus::a_error_border // 1.0
-__loadstore char plus::a_normal_bg // 1.0
-__loadstore char plus::a_normal_border // 0.9375
-__loadstore char plus::b_error_bg // 1.875
-__loadstore char plus::b_error_border // 1.875
-__loadstore char plus::b_normal_bg // 1.875
-__loadstore char plus::b_normal_border // 1.875
-__loadstore char plus::return // 3.75
 
 Initial phi equivalence classes
 Added variable plus::a_normal_border to live range equivalence class [ plus::a_normal_border ]
@@ -497,65 +431,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const COLS = (char *) 53280
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-struct Col main::a_error
-__constant char main::a_error_bg = 4
-__constant char main::a_error_border = 3
-struct Col main::a_normal
-__constant char main::a_normal_bg = 2
-__constant char main::a_normal_border = 1
-struct Col main::b_error
-__constant char main::b_error_bg = 8
-__constant char main::b_error_border = 7
-struct Col main::b_normal
-__constant char main::b_normal_bg = 6
-__constant char main::b_normal_border = 5
-struct Col main::c_error
-__constant char main::c_error_bg = $c
-__constant char main::c_error_border = $b
-struct Col main::c_normal
-__constant char main::c_normal_bg = $a
-__constant char main::c_normal_border = 9
-__varcall char plus(char a_normal_border , char a_normal_bg , char a_error_border , char a_error_bg , char b_normal_border , char b_normal_bg , char b_error_border , char b_error_bg)
-char plus::$0 // reg byte a 22.0
-char plus::$1 // reg byte a 22.0
-char plus::$2 // reg byte a 22.0
-char plus::$3 // reg byte a 22.0
-char plus::$4 // reg byte a 22.0
-char plus::$5 // reg byte a 22.0
-char plus::$6 // reg byte a 22.0
-__loadstore char plus::a_error_bg // zp[1]:9 1.0
-__loadstore char plus::a_error_border // zp[1]:8 1.0
-__loadstore char plus::a_normal_bg // zp[1]:7 1.0
-__loadstore char plus::a_normal_border // zp[1]:10 0.9375
-__loadstore char plus::b_error_bg // zp[1]:6 1.875
-__loadstore char plus::b_error_border // zp[1]:5 1.875
-__loadstore char plus::b_normal_bg // zp[1]:4 1.875
-__loadstore char plus::b_normal_border // zp[1]:3 1.875
-__loadstore char plus::return // zp[1]:2 3.75
 
-zp[1]:10 [ plus::a_normal_border ]
-zp[1]:7 [ plus::a_normal_bg ]
-zp[1]:8 [ plus::a_error_border ]
-zp[1]:9 [ plus::a_error_bg ]
-zp[1]:3 [ plus::b_normal_border ]
-zp[1]:4 [ plus::b_normal_bg ]
-zp[1]:5 [ plus::b_error_border ]
-zp[1]:6 [ plus::b_error_bg ]
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
-reg byte a [ plus::$0 ]
-reg byte a [ plus::$1 ]
-reg byte a [ plus::$2 ]
-reg byte a [ plus::$3 ]
-reg byte a [ plus::$4 ]
-reg byte a [ plus::$5 ]
-reg byte a [ plus::$6 ]
-zp[1]:2 [ plus::return ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 159
@@ -709,3 +587,17 @@ plus: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:10 [ plus::a_normal_border ]
+zp[1]:7 [ plus::a_normal_bg ]
+zp[1]:8 [ plus::a_error_border ]
+zp[1]:9 [ plus::a_error_bg ]
+zp[1]:3 [ plus::b_normal_border ]
+zp[1]:4 [ plus::b_normal_bg ]
+zp[1]:5 [ plus::b_error_border ]
+zp[1]:6 [ plus::b_error_bg ]
+zp[1]:2 [ plus::return ]
+
+Maximum zeropage register consumed: 10 (0xa)

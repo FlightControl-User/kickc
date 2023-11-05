@@ -1,5 +1,3 @@
-__constant char * const BG_COLOR = (char *) 53281
-__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
-__interrupt(rom_sys_c64) void irq()
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -21,12 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-number main::$0
-__constant unsigned int *main::screen = (unsigned int *)$400
-__constant unsigned int main::w = 1w=2
 
 Adding number conversion cast (unumber) 1 in 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_UNSIGNED_INT
@@ -73,7 +67,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -125,11 +118,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant unsigned int *main::screen = (unsigned int *) 1024
-__constant unsigned int main::w = 1w=2
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
@@ -164,3 +155,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

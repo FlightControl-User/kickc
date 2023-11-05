@@ -64,33 +64,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_UNION_DATA_B = 0
-__constant char OFFSET_UNION_DATA_W = 0
-__constant char * const SCREEN = (char *)$400
-void __start()
-union Data data(unsigned int i)
-unsigned int data::i
-unsigned int data::i#0
-unsigned int data::i#1
-unsigned int data::i#2
-__loadstore union Data data::return
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-__loadstore union Data main::d1
-__loadstore union Data main::d2
 
 Adding number conversion cast (unumber) $1234 in data::i#0 = $1234
 Adding number conversion cast (unumber) $5678 in data::i#1 = $5678
@@ -194,14 +167,6 @@ data::@return: scope:[data]  from data
 
 
 VARIABLE REGISTER WEIGHTS
-union Data data(unsigned int i)
-unsigned int data::i
-unsigned int data::i#2 // 11.0
-__loadstore union Data data::return
-char idx
-void main()
-__loadstore union Data main::d1
-__loadstore union Data main::d2
 
 Initial phi equivalence classes
 [ data::i#2 ]
@@ -342,22 +307,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_UNION_DATA = 2
-union Data data(unsigned int i)
-unsigned int data::i
-unsigned int data::i#2 // i zp[2]:2 11.0
-__loadstore union Data data::return // zp[2]:8
-char idx
-void main()
-__loadstore union Data main::d1 // zp[2]:4
-__loadstore union Data main::d2 // zp[2]:6
 
-zp[2]:2 [ data::i#2 ]
-zp[2]:4 [ main::d1 ]
-zp[2]:6 [ main::d2 ]
-zp[2]:8 [ data::return ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 102
@@ -448,3 +400,12 @@ data: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ data::i#2 ]
+zp[2]:4 [ main::d1 ]
+zp[2]:6 [ main::d2 ]
+zp[2]:8 [ data::return ]
+
+Maximum zeropage register consumed: 8 (0x8)

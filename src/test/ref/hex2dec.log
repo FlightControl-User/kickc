@@ -309,200 +309,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant char DIGITS[] = "0123456789abcdef"
-__constant char SIZEOF_UNSIGNED_INT = 2
-__constant unsigned int UTOA10_SUB[] = { $7530, $2710, $bb8, $3e8, $12c, $64, $1e, $a }
-__constant char UTOA10_VAL[] = { 3, 1, 3, 1, 3, 1, 3, 1 }
-void __start()
-void cls()
-char *cls::$0
-bool cls::$1
-char *cls::sc
-char *cls::sc#0
-char *cls::sc#1
-char *cls::sc#2
-__constant char *cls::screen = (char *)$400
-__constant char * const control = (char *)$d011
-void main()
-number main::$1
-char *main::$15
-bool main::$17
-char *main::$18
-char *main::$19
-char main::$2
-bool main::$4
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__constant char main::msg[] = "raster lines"
-char main::rst
-char main::rst#0
-char *main::screen
-char *main::screen#0
-char *main::screen#1
-char *main::screen#10
-char *main::screen#11
-char *main::screen#12
-char *main::screen#2
-char *main::screen#3
-char *main::screen#4
-char *main::screen#5
-char *main::screen#6
-char *main::screen#7
-char *main::screen#8
-char *main::screen#9
-char main::time
-char main::time#0
-char main::time_end
-char main::time_end#0
-char main::time_start
-char main::time_start#0
-char main::time_start#1
-char main::time_start#2
-char main::time_start#3
-char main::time_start#4
-char main::time_start#5
-__constant char * const raster = (char *)$d012
-void utoa10w(unsigned int value , char *dst)
-bool utoa10w::$0
-number utoa10w::$1
-bool utoa10w::$2
-bool utoa10w::$3
-bool utoa10w::$4
-bool utoa10w::$5
-bool utoa10w::$6
-char utoa10w::$7
-char utoa10w::$8
-char utoa10w::$9
-char utoa10w::bStarted
-char utoa10w::bStarted#0
-char utoa10w::bStarted#1
-char utoa10w::bStarted#2
-char utoa10w::bStarted#3
-char utoa10w::bStarted#4
-char utoa10w::bStarted#5
-char utoa10w::bStarted#6
-char utoa10w::bStarted#7
-char utoa10w::digit
-char utoa10w::digit#0
-char utoa10w::digit#1
-char utoa10w::digit#2
-char utoa10w::digit#3
-char utoa10w::digit#4
-char utoa10w::digit#5
-char utoa10w::digit#6
-char utoa10w::digit#7
-char utoa10w::digit#8
-char *utoa10w::dst
-char *utoa10w::dst#0
-char *utoa10w::dst#1
-char *utoa10w::dst#10
-char *utoa10w::dst#11
-char *utoa10w::dst#2
-char *utoa10w::dst#3
-char *utoa10w::dst#4
-char *utoa10w::dst#5
-char *utoa10w::dst#6
-char *utoa10w::dst#7
-char *utoa10w::dst#8
-char *utoa10w::dst#9
-char utoa10w::i
-char utoa10w::i#0
-char utoa10w::i#1
-char utoa10w::i#2
-char utoa10w::i#3
-char utoa10w::i#4
-char utoa10w::i#5
-char utoa10w::i#6
-char utoa10w::i#7
-char utoa10w::i#8
-unsigned int utoa10w::value
-unsigned int utoa10w::value#0
-unsigned int utoa10w::value#1
-unsigned int utoa10w::value#10
-unsigned int utoa10w::value#2
-unsigned int utoa10w::value#3
-unsigned int utoa10w::value#4
-unsigned int utoa10w::value#5
-unsigned int utoa10w::value#6
-unsigned int utoa10w::value#7
-unsigned int utoa10w::value#8
-unsigned int utoa10w::value#9
-char utoa16n(char nybble , unsigned int **dst , char started)
-bool utoa16n::$0
-bool utoa16n::$1
-bool utoa16n::$2
-bool utoa16n::$3
-unsigned int **utoa16n::dst
-unsigned int **utoa16n::dst#0
-unsigned int **utoa16n::dst#1
-unsigned int **utoa16n::dst#2
-unsigned int **utoa16n::dst#3
-unsigned int **utoa16n::dst#4
-unsigned int **utoa16n::dst#5
-unsigned int **utoa16n::dst#6
-unsigned int **utoa16n::dst#7
-char utoa16n::nybble
-char utoa16n::nybble#0
-char utoa16n::nybble#1
-char utoa16n::nybble#2
-char utoa16n::nybble#3
-char utoa16n::nybble#4
-char utoa16n::nybble#5
-char utoa16n::nybble#6
-char utoa16n::nybble#7
-char utoa16n::return
-char utoa16n::return#0
-char utoa16n::return#1
-char utoa16n::return#2
-char utoa16n::return#3
-char utoa16n::return#4
-char utoa16n::return#5
-char utoa16n::return#6
-char utoa16n::return#7
-char utoa16n::return#8
-char utoa16n::return#9
-char utoa16n::started
-char utoa16n::started#0
-char utoa16n::started#1
-char utoa16n::started#2
-char utoa16n::started#3
-char utoa16n::started#4
-char utoa16n::started#5
-char utoa16n::started#6
-char utoa16n::started#7
-char utoa16n::started#8
-void utoa16w(unsigned int value , char * volatile dst)
-char utoa16w::$0
-char utoa16w::$1
-number utoa16w::$10
-char utoa16w::$2
-char utoa16w::$3
-number utoa16w::$4
-char utoa16w::$5
-char utoa16w::$6
-char utoa16w::$7
-char utoa16w::$8
-char utoa16w::$9
-__loadstore char * volatile utoa16w::dst
-char utoa16w::started
-char utoa16w::started#0
-char utoa16w::started#1
-char utoa16w::started#2
-char utoa16w::started#3
-unsigned int utoa16w::value
-unsigned int utoa16w::value#0
-unsigned int utoa16w::value#1
-unsigned int utoa16w::value#2
-unsigned int utoa16w::value#3
-unsigned int utoa16w::value#4
-unsigned int utoa16w::value#5
-unsigned int utoa16w::value#6
-unsigned int utoa16w::value#7
-unsigned int utoa16w::value#8
 
 Adding number conversion cast (unumber) $80 in main::$1 = *control & $80
 Adding number conversion cast (unumber) main::$1 in main::$1 = *control & (unumber)$80
@@ -1086,75 +892,6 @@ utoa16n::@return: scope:[utoa16n]  from utoa16n::@1 utoa16n::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void cls()
-char *cls::sc
-char *cls::sc#1 // 151.5
-char *cls::sc#2 // 151.5
-void main()
-char main::$1 // 101.0
-char main::$2 // 202.0
-char main::i
-char main::i#1 // 202.0
-char main::i#2 // 168.33333333333331
-char main::rst
-char main::rst#0 // 202.0
-char *main::screen
-char main::time
-char main::time#0 // 11.0
-char main::time_end
-char main::time_end#0 // 11.0
-char main::time_start
-char main::time_start#0 // 1.2941176470588236
-void utoa10w(unsigned int value , char *dst)
-char utoa10w::$1 // 20002.0
-char utoa10w::$8 // 10001.0
-char utoa10w::$9 // 202.0
-char utoa10w::bStarted
-char utoa10w::bStarted#2 // 2500.25
-char utoa10w::digit
-char utoa10w::digit#1 // 10001.0
-char utoa10w::digit#3 // 8334.166666666666
-char utoa10w::digit#7 // 6667.333333333333
-char *utoa10w::dst
-char *utoa10w::dst#1 // 20002.0
-char *utoa10w::dst#11 // 7778.555555555557
-char *utoa10w::dst#2 // 202.0
-char *utoa10w::dst#4 // 6041.0
-char *utoa10w::dst#8 // 30003.0
-char utoa10w::i
-char utoa10w::i#1 // 15001.5
-char utoa10w::i#2 // 5833.916666666667
-unsigned int utoa10w::value
-unsigned int utoa10w::value#0 // 56.0
-unsigned int utoa10w::value#1 // 20002.0
-unsigned int utoa10w::value#10 // 3854.3076923076924
-char utoa16n(char nybble , unsigned int **dst , char started)
-unsigned int **utoa16n::dst
-char utoa16n::nybble
-char utoa16n::nybble#0 // 202.0
-char utoa16n::nybble#1 // 101.0
-char utoa16n::nybble#2 // 101.0
-char utoa16n::nybble#3 // 202.0
-char utoa16n::nybble#4 // 481.2
-char utoa16n::return
-char utoa16n::return#0 // 202.0
-char utoa16n::return#1 // 202.0
-char utoa16n::return#4 // 314.8571428571429
-char utoa16n::started
-char utoa16n::started#1 // 202.0
-char utoa16n::started#2 // 202.0
-char utoa16n::started#7 // 401.0
-void utoa16w(unsigned int value , char * volatile dst)
-char utoa16w::$0 // 202.0
-char utoa16w::$3 // 202.0
-char utoa16w::$6 // 202.0
-char utoa16w::$9 // 202.0
-__loadstore char * volatile utoa16w::dst // 4.875
-char utoa16w::started
-char utoa16w::started#1 // 67.33333333333333
-char utoa16w::started#2 // 67.33333333333333
-unsigned int utoa16w::value
-unsigned int utoa16w::value#5 // 25.25
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -1410,7 +1147,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 4
+    .label main__1 = 4
     .label time_start = 7
     // asm { sei  }
     sei
@@ -1424,12 +1161,12 @@ main: {
     // [2] main::$1 = *control & $80 -- vbuz1=_deref_pbuc1_band_vbuc2 
     lda #$80
     and control
-    sta.z __1
+    sta.z main__1
     // [3] main::$2 = *raster >> 1 -- vbuaa=_deref_pbuc1_ror_1 
     lda raster
     lsr
     // [4] main::rst#0 = main::$1 | main::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z main__1
     // [5] if(main::rst#0!=$30) goto main::@1 -- vbuaa_neq_vbuc1_then_la1 
     cmp #$30
     bne __b1
@@ -2006,109 +1743,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant char DIGITS[] = "0123456789abcdef"
-__constant unsigned int UTOA10_SUB[] = { $7530, $2710, $bb8, $3e8, $12c, $64, $1e, $a }
-__constant char UTOA10_VAL[] = { 3, 1, 3, 1, 3, 1, 3, 1 }
-void cls()
-char *cls::sc
-char *cls::sc#1 // sc zp[2]:5 151.5
-char *cls::sc#2 // sc zp[2]:5 151.5
-__constant char *cls::screen = (char *) 1024
-__constant char * const control = (char *) 53265
-void main()
-char main::$1 // zp[1]:4 101.0
-char main::$2 // reg byte a 202.0
-char main::i
-char main::i#1 // reg byte x 202.0
-char main::i#2 // reg byte x 168.33333333333331
-__constant char main::msg[] = "raster lines"
-char main::rst
-char main::rst#0 // reg byte a 202.0
-char *main::screen
-char main::time
-char main::time#0 // reg byte a 11.0
-char main::time_end
-char main::time_end#0 // reg byte x 11.0
-char main::time_start
-char main::time_start#0 // time_start zp[1]:7 1.2941176470588236
-__constant char * const raster = (char *) 53266
-void utoa10w(unsigned int value , char *dst)
-char utoa10w::$1 // reg byte a 20002.0
-char utoa10w::$8 // reg byte y 10001.0
-char utoa10w::$9 // reg byte x 202.0
-char utoa10w::bStarted
-char utoa10w::bStarted#2 // bStarted zp[1]:7 2500.25
-char utoa10w::digit
-char utoa10w::digit#1 // digit zp[1]:4 10001.0
-char utoa10w::digit#3 // digit zp[1]:4 8334.166666666666
-char utoa10w::digit#7 // digit zp[1]:4 6667.333333333333
-char *utoa10w::dst
-char *utoa10w::dst#1 // dst zp[2]:2 20002.0
-char *utoa10w::dst#11 // dst zp[2]:2 7778.555555555557
-char *utoa10w::dst#2 // dst zp[2]:2 202.0
-char *utoa10w::dst#4 // dst zp[2]:2 6041.0
-char *utoa10w::dst#8 // dst zp[2]:2 30003.0
-char utoa10w::i
-char utoa10w::i#1 // reg byte x 15001.5
-char utoa10w::i#2 // reg byte x 5833.916666666667
-unsigned int utoa10w::value
-unsigned int utoa10w::value#0 // value zp[2]:5 56.0
-unsigned int utoa10w::value#1 // value zp[2]:5 20002.0
-unsigned int utoa10w::value#10 // value zp[2]:5 3854.3076923076924
-char utoa16n(char nybble , unsigned int **dst , char started)
-unsigned int **utoa16n::dst
-char utoa16n::nybble
-char utoa16n::nybble#0 // reg byte a 202.0
-char utoa16n::nybble#1 // reg byte a 101.0
-char utoa16n::nybble#2 // reg byte a 101.0
-char utoa16n::nybble#3 // reg byte a 202.0
-char utoa16n::nybble#4 // reg byte a 481.2
-char utoa16n::return
-char utoa16n::return#0 // reg byte x 202.0
-char utoa16n::return#1 // reg byte x 202.0
-char utoa16n::return#4 // reg byte x 314.8571428571429
-char utoa16n::started
-char utoa16n::started#1 // reg byte x 202.0
-char utoa16n::started#2 // reg byte x 202.0
-char utoa16n::started#7 // reg byte x 401.0
-void utoa16w(unsigned int value , char * volatile dst)
-char utoa16w::$0 // reg byte a 202.0
-char utoa16w::$3 // reg byte a 202.0
-char utoa16w::$6 // reg byte a 202.0
-char utoa16w::$9 // reg byte a 202.0
-__loadstore char * volatile utoa16w::dst // zp[2]:8 4.875
-char utoa16w::started
-char utoa16w::started#1 // reg byte x 67.33333333333333
-char utoa16w::started#2 // reg byte x 67.33333333333333
-unsigned int utoa16w::value
-unsigned int utoa16w::value#5 // value zp[2]:5 25.25
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ utoa10w::i#2 utoa10w::i#1 ]
-zp[2]:5 [ utoa10w::value#10 utoa10w::value#0 utoa10w::value#1 utoa16w::value#5 cls::sc#2 cls::sc#1 ]
-zp[2]:2 [ utoa10w::dst#8 utoa10w::dst#11 utoa10w::dst#4 utoa10w::dst#1 utoa10w::dst#2 ]
-reg byte a [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ]
-reg byte x [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
-zp[1]:4 [ main::$1 utoa10w::digit#3 utoa10w::digit#1 utoa10w::digit#7 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::rst#0 ]
-zp[1]:7 [ main::time_start#0 utoa10w::bStarted#2 ]
-zp[2]:8 [ utoa16w::dst ]
-reg byte x [ main::time_end#0 ]
-reg byte a [ main::time#0 ]
-reg byte a [ utoa16w::$0 ]
-reg byte x [ utoa16n::return#0 ]
-reg byte x [ utoa16w::started#1 ]
-reg byte a [ utoa16w::$3 ]
-reg byte x [ utoa16n::return#1 ]
-reg byte x [ utoa16w::started#2 ]
-reg byte a [ utoa16w::$6 ]
-reg byte a [ utoa16w::$9 ]
-reg byte y [ utoa10w::$8 ]
-reg byte a [ utoa10w::$1 ]
-reg byte x [ utoa10w::$9 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 21516
@@ -2131,7 +1768,7 @@ Score: 21516
 .segment Code
   // main
 main: {
-    .label __1 = 4
+    .label main__1 = 4
     .label time_start = 7
     // asm
     // asm { sei  }
@@ -2146,14 +1783,14 @@ main: {
     // [2] main::$1 = *control & $80 -- vbuz1=_deref_pbuc1_band_vbuc2 
     lda #$80
     and control
-    sta.z __1
+    sta.z main__1
     // *raster>>1
     // [3] main::$2 = *raster >> 1 -- vbuaa=_deref_pbuc1_ror_1 
     lda raster
     lsr
     // unsigned char rst = (*control&0x80)|(*raster>>1)
     // [4] main::rst#0 = main::$1 | main::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z main__1
     // while (rst!=0x30)
     // [5] if(main::rst#0!=$30) goto main::@1 -- vbuaa_neq_vbuc1_then_la1 
     cmp #$30
@@ -2616,3 +2253,13 @@ utoa16n: {
   // Digit addition values used for decimal utoa()
   UTOA10_VAL: .byte 3, 1, 3, 1, 3, 1, 3, 1
 
+
+ZERO PAGE TABLE
+
+zp[2]:5 [ utoa10w::value#10 utoa10w::value#0 utoa10w::value#1 utoa16w::value#5 cls::sc#2 cls::sc#1 ]
+zp[2]:2 [ utoa10w::dst#8 utoa10w::dst#11 utoa10w::dst#4 utoa10w::dst#1 utoa10w::dst#2 ]
+zp[1]:4 [ main::$1 utoa10w::digit#3 utoa10w::digit#1 utoa10w::digit#7 ]
+zp[1]:7 [ main::time_start#0 utoa10w::bStarted#2 ]
+zp[2]:8 [ utoa16w::dst ]
+
+Maximum zeropage register consumed: 8 (0x8)

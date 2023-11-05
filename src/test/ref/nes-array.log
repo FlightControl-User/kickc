@@ -60,39 +60,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_INT = 2
-void __start()
-int foo(char x , int *y)
-int foo::$0
-char foo::$1
-int foo::return
-int foo::return#0
-int foo::return#1
-int foo::return#2
-int foo::return#3
-int foo::return#4
-int foo::return#5
-int foo::return#6
-char foo::x
-char foo::x#0
-char foo::x#1
-char foo::x#2
-int *foo::y
-int *foo::y#0
-int *foo::y#1
-int *foo::y#2
-void main()
-int main::$0
-int main::$1
-int *main::SCREEN
-int *main::SCREEN#0
-int *main::SCREEN#1
-int *main::SCREEN#2
-int *main::SCREEN#3
-int *main::SCREEN#4
-__loadstore volatile int main::y1
-__loadstore volatile int main::y2
-__constant int wow[4] = { (int)$cafe, (int)$babe, $1234, $5678 }
 
 Adding number conversion cast (unumber) 1 in foo::x#0 = 1
 Adding number conversion cast (unumber) 2 in foo::x#1 = 2
@@ -189,22 +156,6 @@ foo::@return: scope:[foo]  from foo
 
 
 VARIABLE REGISTER WEIGHTS
-int foo(char x , int *y)
-char foo::$1 // 22.0
-int foo::return
-int foo::return#0 // 3.75
-int foo::return#2 // 4.0
-int foo::return#3 // 4.0
-char foo::x
-char foo::x#2 // 11.0
-int *foo::y
-int *foo::y#2 // 5.5
-void main()
-int main::$0 // 4.0
-int main::$1 // 4.0
-int *main::SCREEN
-__loadstore volatile int main::y1 // 20.0
-__loadstore volatile int main::y2 // 20.0
 
 Initial phi equivalence classes
 [ foo::x#2 ]
@@ -298,8 +249,8 @@ main: {
     .label SCREEN = $400
     .label y1 = 4
     .label y2 = 6
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // [0] main::y1 = $1234 -- vwsz1=vwsc1 
     lda #<$1234
     sta.z y1
@@ -327,9 +278,9 @@ main: {
   __b1:
     // [4] main::$0 = foo::return#2
     // [5] *main::SCREEN#0 = main::$0 -- _deref_pwsc1=vwsz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // [6] call foo
     // [11] phi from main::@1 to foo [phi:main::@1->foo]
@@ -348,9 +299,9 @@ main: {
   __b2:
     // [8] main::$1 = foo::return#3
     // [9] *(main::SCREEN#0+SIZEOF_INT) = main::$1 -- _deref_pwsc1=vwsz1 
-    lda.z __1
+    lda.z main__1
     sta SCREEN+SIZEOF_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+SIZEOF_INT+1
     jmp __breturn
     // main::@return
@@ -404,32 +355,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_INT = 2
-int foo(char x , int *y)
-char foo::$1 // reg byte a 22.0
-int foo::return
-int foo::return#0 // return zp[2]:2 3.75
-int foo::return#2 // return zp[2]:2 4.0
-int foo::return#3 // return zp[2]:2 4.0
-char foo::x
-char foo::x#2 // reg byte x 11.0
-int *foo::y
-int *foo::y#2 // y zp[2]:2 5.5
-void main()
-int main::$0 // zp[2]:2 4.0
-int main::$1 // zp[2]:2 4.0
-int *main::SCREEN
-__constant int *main::SCREEN#0 = (int *) 1024 // SCREEN
-__loadstore volatile int main::y1 // zp[2]:4 20.0
-__loadstore volatile int main::y2 // zp[2]:6 20.0
-__constant int wow[4] = { $cafe, $babe, $1234, $5678 }
 
-reg byte x [ foo::x#2 ]
-zp[2]:2 [ foo::y#2 foo::return#0 foo::return#2 main::$0 foo::return#3 main::$1 ]
-zp[2]:4 [ main::y1 ]
-zp[2]:6 [ main::y2 ]
-reg byte a [ foo::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 141
@@ -454,8 +382,8 @@ main: {
     .label SCREEN = $400
     .label y1 = 4
     .label y2 = 6
-    .label __0 = 2
-    .label __1 = 2
+    .label main__0 = 2
+    .label main__1 = 2
     // int y1 = 0x1234
     // [0] main::y1 = $1234 -- vwsz1=vwsc1 
     lda #<$1234
@@ -485,9 +413,9 @@ main: {
     // [4] main::$0 = foo::return#2
     // *SCREEN++ = foo(1, &y1)
     // [5] *main::SCREEN#0 = main::$0 -- _deref_pwsc1=vwsz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // foo(2, &y2)
     // [6] call foo
@@ -506,9 +434,9 @@ main: {
     // [8] main::$1 = foo::return#3
     // *SCREEN++ = foo(2, &y2)
     // [9] *(main::SCREEN#0+SIZEOF_INT) = main::$1 -- _deref_pwsc1=vwsz1 
-    lda.z __1
+    lda.z main__1
     sta SCREEN+SIZEOF_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+SIZEOF_INT+1
     // main::@return
     // }
@@ -546,3 +474,11 @@ foo: {
 .segment Data
   wow: .word $cafe, $babe, $1234, $5678
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ foo::y#2 foo::return#0 foo::return#2 main::$0 foo::return#3 main::$1 ]
+zp[2]:4 [ main::y1 ]
+zp[2]:6 [ main::y2 ]
+
+Maximum zeropage register consumed: 6 (0x6)

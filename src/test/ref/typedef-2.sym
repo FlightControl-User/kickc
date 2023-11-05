@@ -1,7 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-void __start()
-void main()
-unsigned int main::w
-__loadstore char * volatile ptr // zp[2]:2 1.0
 
-zp[2]:2 [ ptr ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -37,17 +37,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct netconfig $0 = { ssid: "123", password: "abc" }
-__constant char OFFSET_STRUCT_NETCONFIG_SSID = 0
-__constant const char *OUT = (char *)$8000
-__constant char SIZEOF_STRUCT_NETCONFIG = $60
-__constant char SIZEOF_STRUCT_OTHER = 2
-void __start()
-void main()
-const char *main::$0
-__loadstore struct netconfig main::a
-__loadstore struct netconfig main::b
-__loadstore struct other main::x
 
 Adding number conversion cast (unumber) 0 in main::$0 = OUT + 0
 Adding number conversion cast (unumber) 0 in *main::$0 = ((char *)&main::a+OFFSET_STRUCT_NETCONFIG_SSID)[0]
@@ -103,10 +92,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore struct netconfig main::a
-__loadstore struct netconfig main::b
-__loadstore struct other main::x
 
 Initial phi equivalence classes
 Added variable main::x to live range equivalence class [ main::x ]
@@ -208,19 +193,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct netconfig $0 = { ssid: "123", password: "abc" }
-__constant const char *OUT = (char *) 32768
-__constant char SIZEOF_STRUCT_NETCONFIG = $60
-__constant char SIZEOF_STRUCT_OTHER = 2
-void main()
-__loadstore struct netconfig main::a // mem[96]
-__loadstore struct netconfig main::b // mem[96]
-__loadstore struct other main::x // mem[2]
 
-mem[2] [ main::x ]
-mem[96] [ main::a ]
-mem[96] [ main::b ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 56
@@ -289,3 +264,8 @@ main: {
   .byte 0
   .fill $3c, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

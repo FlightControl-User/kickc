@@ -31,20 +31,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant struct Point $1 = { x: 4, y: 5 }
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char OFFSET_STRUCT_VECTOR_P = 0
-__constant char OFFSET_STRUCT_VECTOR_Q = 2
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_POINT = 2
-__constant char SIZEOF_STRUCT_VECTOR = 4
-void __start()
-void main()
-__loadstore struct Point main::p1
-__loadstore struct Point main::p2
-__loadstore struct Vector main::v
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_P+OFFSET_STRUCT_POINT_X)
 Adding number conversion cast (unumber) 1 in SCREEN[1] = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_P+OFFSET_STRUCT_POINT_Y)
@@ -106,10 +92,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore struct Point main::p1
-__loadstore struct Point main::p2
-__loadstore struct Vector main::v
 
 Initial phi equivalence classes
 Added variable main::v to live range equivalence class [ main::v ]
@@ -236,22 +218,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant struct Point $1 = { x: 4, y: 5 }
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char OFFSET_STRUCT_VECTOR_Q = 2
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_POINT = 2
-__constant char SIZEOF_STRUCT_VECTOR = 4
-void main()
-__loadstore struct Point main::p1 // zp[2]:6
-__loadstore struct Point main::p2 // zp[2]:8
-__loadstore struct Vector main::v // zp[4]:2
 
-zp[4]:2 [ main::v ]
-zp[2]:6 [ main::p1 ]
-zp[2]:8 [ main::p2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 111
@@ -345,3 +314,11 @@ main: {
   __0: .byte 2, 3
   __1: .byte 4, 5
 
+
+ZERO PAGE TABLE
+
+zp[4]:2 [ main::v ]
+zp[2]:6 [ main::p1 ]
+zp[2]:8 [ main::p2 ]
+
+Maximum zeropage register consumed: 8 (0x8)

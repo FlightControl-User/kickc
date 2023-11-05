@@ -56,22 +56,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-void proc1()
-void proc2()
-void (*proc_ptr)()
-void (*proc_ptr#0)()
-void (*proc_ptr#1)()
-void (*proc_ptr#2)()
-void (*proc_ptr#3)()
-void (*proc_ptr#4)()
-void (*proc_ptr#5)()
-void (*proc_ptr#6)()
-void (*proc_ptr#7)()
-void (*proc_ptr#8)()
-void (*proc_ptr#9)()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'a'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = 'b'
@@ -154,10 +138,6 @@ proc1::@return: scope:[proc1]  from proc1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__stackcall void proc1()
-__stackcall void proc2()
-void (*proc_ptr)()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -247,13 +227,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-__stackcall void proc1()
-__stackcall void proc2()
-void (*proc_ptr)()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 42
@@ -311,3 +287,8 @@ proc1: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

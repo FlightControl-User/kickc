@@ -21,10 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__constant char * const main::SCREEN = (char *)$400
-__constant char table[] = "cml!"z
 
 Adding number conversion cast (unumber) 0 in *(main::SCREEN+$28) = table[0]
 Adding number conversion cast (unumber) $28 in *(main::SCREEN+$28) = table[(unumber)0]
@@ -61,7 +57,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -121,11 +116,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-__constant char table[] = "cml!"z
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 32
@@ -168,3 +161,8 @@ main: {
 .segment Data
   table: .text "cml!"
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

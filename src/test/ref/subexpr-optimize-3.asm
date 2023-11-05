@@ -9,7 +9,7 @@
 :BasicUpstart(main)
 .segment Code
 main: {
-    .label __4 = 4
+    .label main__4 = 4
     .label screen = 2
     lda #<$400
     sta.z screen
@@ -24,11 +24,11 @@ main: {
     stx.z $ff
     clc
     adc.z $ff
-    sta.z __4
+    sta.z main__4
     // i*2+i+3
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // *screen++ = i*2+i+3
     ldy #0
     sta (screen),y
@@ -40,7 +40,7 @@ main: {
     // i*2+i+3
     lda #3
     clc
-    adc.z __4
+    adc.z main__4
     // *screen++ = i*2+i+3
     ldy #0
     sta (screen),y

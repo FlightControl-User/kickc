@@ -46,28 +46,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_UNION_DATA_B = 0
-__constant char OFFSET_UNION_DATA_W = 0
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_UNION_DATA = 2
-void __start()
-__constant union Data datas[$a] = { fill( $a, 0) }
-void main()
-bool main::$0
-number main::$1
-bool main::$2
-char main::$3
-char main::$4
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i1
-char main::i1#0
-char main::i1#1
-char main::i1#2
-char main::i1#3
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Adding number conversion cast (unumber) $1230 in main::$1 = $1230 + main::i#3
@@ -161,16 +139,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::$1 // 11.0
-char main::$3 // 22.0
-char main::$4 // 22.0
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 11.0
-char main::i1
-char main::i1#1 // 22.0
-char main::i1#2 // 13.75
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -236,7 +204,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -283,18 +251,18 @@ main: {
     txa
     clc
     adc #<$1230
-    sta.z __1
+    sta.z main__1
     lda #>$1230
     adc #0
-    sta.z __1+1
+    sta.z main__1+1
     // [10] main::$3 = main::i#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
     // [11] ((unsigned int *)datas)[main::$3] = main::$1 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __1
+    lda.z main__1
     sta datas,y
-    lda.z __1+1
+    lda.z main__1+1
     sta datas+1,y
     // [12] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -320,25 +288,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant union Data datas[$a] = { fill( $a, 0) }
-void main()
-unsigned int main::$1 // zp[2]:2 11.0
-char main::$3 // reg byte a 22.0
-char main::$4 // reg byte a 22.0
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 11.0
-char main::i1
-char main::i1#1 // reg byte x 22.0
-char main::i1#2 // reg byte x 13.75
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::i1#2 main::i1#1 ]
-reg byte a [ main::$4 ]
-zp[2]:2 [ main::$1 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 771
@@ -359,7 +311,7 @@ Score: 771
 .segment Code
   // main
 main: {
-    .label __1 = 2
+    .label main__1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -405,19 +357,19 @@ main: {
     txa
     clc
     adc #<$1230
-    sta.z __1
+    sta.z main__1
     lda #>$1230
     adc #0
-    sta.z __1+1
+    sta.z main__1+1
     // datas[i].w = 0x1230+i
     // [10] main::$3 = main::i#2 << 1 -- vbuaa=vbuxx_rol_1 
     txa
     asl
     // [11] ((unsigned int *)datas)[main::$3] = main::$1 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __1
+    lda.z main__1
     sta datas,y
-    lda.z __1+1
+    lda.z main__1+1
     sta datas+1,y
     // for(char i=0;i<10;i++)
     // [12] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
@@ -430,3 +382,9 @@ main: {
 .segment Data
   datas: .fill 2*$a, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::$1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

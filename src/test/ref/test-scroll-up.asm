@@ -20,10 +20,10 @@ main: {
     rts
 }
 scrollup1: {
-    .label __4 = 2
+    .label scrollup1__4 = 2
     .label line = 4
-    .label __5 = 8
-    .label __6 = 2
+    .label scrollup1__5 = 8
+    .label scrollup1__6 = 2
     lda #<0
     sta.z line
     sta.z line+1
@@ -59,28 +59,28 @@ scrollup1: {
     txa
     clc
     adc.z line
-    sta.z __4
+    sta.z scrollup1__4
     lda #0
     adc.z line+1
-    sta.z __4+1
+    sta.z scrollup1__4+1
     // screen[line+c] = screen[line+c+40]
-    lda.z __4
+    lda.z scrollup1__4
     clc
     adc #<screen+$28
-    sta.z __5
-    lda.z __4+1
+    sta.z scrollup1__5
+    lda.z scrollup1__4+1
     adc #>screen+$28
-    sta.z __5+1
-    lda.z __6
+    sta.z scrollup1__5+1
+    lda.z scrollup1__6
     clc
     adc #<screen
-    sta.z __6
-    lda.z __6+1
+    sta.z scrollup1__6
+    lda.z scrollup1__6+1
     adc #>screen
-    sta.z __6+1
+    sta.z scrollup1__6+1
     ldy #0
-    lda (__5),y
-    sta (__6),y
+    lda (scrollup1__5),y
+    sta (scrollup1__6),y
     // for (byte c=0; c<40; ++c)
     inx
     jmp __b2
@@ -130,8 +130,8 @@ scrollup2: {
 scrollup3: {
     .label l2 = 2
     .label line = 6
-    .label __3 = 8
-    .label __4 = 4
+    .label scrollup3__3 = 8
+    .label scrollup3__4 = 4
     lda #<0
     sta.z line
     sta.z line+1
@@ -171,20 +171,20 @@ scrollup3: {
     lda.z l2
     clc
     adc #<screen+$28
-    sta.z __3
+    sta.z scrollup3__3
     lda.z l2+1
     adc #>screen+$28
-    sta.z __3+1
+    sta.z scrollup3__3+1
     lda.z l2
     clc
     adc #<screen
-    sta.z __4
+    sta.z scrollup3__4
     lda.z l2+1
     adc #>screen
-    sta.z __4+1
+    sta.z scrollup3__4+1
     ldy #0
-    lda (__3),y
-    sta (__4),y
+    lda (scrollup3__3),y
+    sta (scrollup3__4),y
     // screen[l2++] = screen[l2+40];
     inc.z l2
     bne !+

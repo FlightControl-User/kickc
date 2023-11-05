@@ -91,41 +91,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void testBytes()
-__constant char * const testBytes::SCREEN = (char *)$400
-char testBytes::idx
-char testBytes::idx#0
-char testBytes::idx#1
-char testBytes::idx#10
-char testBytes::idx#11
-char testBytes::idx#12
-char testBytes::idx#13
-char testBytes::idx#2
-char testBytes::idx#3
-char testBytes::idx#4
-char testBytes::idx#5
-char testBytes::idx#6
-char testBytes::idx#7
-char testBytes::idx#8
-char testBytes::idx#9
-void testSBytes()
-__constant signed char * const testSBytes::SCREEN = (signed char *)$428
-char testSBytes::idx
-char testSBytes::idx#0
-char testSBytes::idx#1
-char testSBytes::idx#10
-char testSBytes::idx#11
-char testSBytes::idx#12
-char testSBytes::idx#2
-char testSBytes::idx#3
-char testSBytes::idx#4
-char testSBytes::idx#5
-char testSBytes::idx#6
-char testSBytes::idx#7
-char testSBytes::idx#8
-char testSBytes::idx#9
 
 Adding number conversion cast (unumber) $c in testBytes::SCREEN[testBytes::idx#0] = $c
 Adding number conversion cast (unumber) 6+6 in testBytes::SCREEN[testBytes::idx#1] = 6+6
@@ -547,11 +512,6 @@ testSBytes::@return: scope:[testSBytes]  from testSBytes
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void testBytes()
-char testBytes::idx
-void testSBytes()
-char testSBytes::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -736,15 +696,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void testBytes()
-__constant char * const testBytes::SCREEN = (char *) 1024
-char testBytes::idx
-void testSBytes()
-__constant signed char * const testSBytes::SCREEN = (signed char *) 1064
-char testSBytes::idx
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 180
@@ -897,3 +851,8 @@ testSBytes: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

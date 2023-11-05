@@ -32,18 +32,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_INT = 2
-void __start()
-void main()
-bool main::$0
-char main::$1
-number main::$2
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant int *main::screen = (int *)$400
-__constant int world[3] = { fill( 3, 0) }
 
 Adding number conversion cast (snumber) $190 in world[main::$1] = $190
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_INT
@@ -127,11 +115,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -235,17 +218,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // reg byte a 22.0
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 11.0
-__constant int *main::screen = (int *) 1024
-__constant int world[3] = { fill( 3, 0) }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 307
@@ -305,3 +280,8 @@ main: {
 .segment Data
   world: .fill 2*3, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

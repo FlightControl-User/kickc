@@ -57,27 +57,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void incscreen(unsigned int ptr)
-char *incscreen::$0
-char *incscreen::$10
-char *incscreen::$11
-char *incscreen::$20
-char *incscreen::$21
-char *incscreen::$9
-unsigned int incscreen::ptr
-unsigned int incscreen::ptr#0
-unsigned int incscreen::ptr#1
-void main()
-bool main::$0
-__constant unsigned int main::offset = (unsigned int)$28*$a
-char main::x
-char main::x#0
-char main::x#1
-char main::x#2
-char main::x#3
-char main::x#4
-__constant char *screen = (char *)$400
 
 Adding number conversion cast (unumber) $fe in main::$0 = main::x#2 < $fe
 Adding number conversion cast (unumber) 1 in incscreen::$10 = incscreen::$9 + 1
@@ -184,12 +163,6 @@ incscreen::@return: scope:[incscreen]  from incscreen
 
 
 VARIABLE REGISTER WEIGHTS
-void incscreen(unsigned int ptr)
-unsigned int incscreen::ptr
-void main()
-char main::x
-char main::x#1 // 22.0
-char main::x#2 // 8.25
 
 Initial phi equivalence classes
 [ main::x#2 main::x#1 ]
@@ -294,17 +267,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void incscreen(unsigned int ptr)
-unsigned int incscreen::ptr
-void main()
-__constant unsigned int main::offset = (unsigned int)$28*$a
-char main::x
-char main::x#1 // reg byte x 22.0
-char main::x#2 // reg byte x 8.25
-__constant char *screen = (char *) 1024
 
-reg byte x [ main::x#2 main::x#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 211
@@ -374,3 +339,8 @@ incscreen: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

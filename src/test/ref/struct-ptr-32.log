@@ -49,33 +49,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_PERSON_AGE = $e
-__constant char OFFSET_STRUCT_PERSON_ID = 0
-__constant char OFFSET_STRUCT_PERSON_NAME = 1
-__constant char SIZEOF_STRUCT_PERSON = $10
-void __start()
-void main()
-number main::$0
-number main::$1
-unsigned int *main::$10
-unsigned int *main::$11
-char *main::$12
-char *main::$13
-char *main::$14
-char *main::$15
-number main::$2
-number main::$3
-number main::$4
-number main::$5
-char *main::$6
-char *main::$7
-char *main::$8
-char *main::$9
-__constant char * const main::SCREEN = (char *)$400
-struct Person *main::person
-struct Person *main::person#0
-struct Person *main::person#1
-__constant struct Person persons[2] = { fill( 2, 0) }
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_STRUCT_PERSON
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)0 * SIZEOF_STRUCT_PERSON
@@ -258,8 +231,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-struct Person *main::person
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -348,16 +319,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_PERSON_AGE = $e
-__constant char OFFSET_STRUCT_PERSON_NAME = 1
-__constant char SIZEOF_STRUCT_PERSON = $10
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-struct Person *main::person
-__constant struct Person *main::person#1 = persons+SIZEOF_STRUCT_PERSON // person
-__constant struct Person persons[2] = { fill( 2, 0) }
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 70
@@ -427,3 +391,8 @@ main: {
 .segment Data
   persons: .fill $10*2, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

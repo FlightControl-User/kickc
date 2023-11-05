@@ -1,18 +1,3 @@
-__constant char *SCREEN = (char *) 1024
-__constant char TEXT[] = "01234567"
-void main()
-char main::c
-char main::c#0 // reg byte y 16.5
-char main::c#1 // reg byte y 22.0
-char main::c#2 // reg byte y 16.5
-char main::i
-char main::i#1 // reg byte x 11.0
-char main::i#2 // reg byte x 4.4
-char *main::nxt
-char *main::nxt#1 // nxt zp[2]:2 22.0
-char *main::nxt#3 // nxt zp[2]:2 11.0
-char *main::nxt#4 // nxt zp[2]:2 7.333333333333333
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte y [ main::c#2 main::c#0 main::c#1 ]
-zp[2]:2 [ main::nxt#4 main::nxt#3 main::nxt#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

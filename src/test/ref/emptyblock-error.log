@@ -64,13 +64,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *B = (char *)$1000
-void __start()
-void main()
-void menu()
-void mode()
-bool mode::$0
-bool mode::$1
 
 Adding number conversion cast (unumber) 0 in mode::$0 = *B == 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -166,9 +159,6 @@ mode::@2: scope:[mode]  from mode::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void menu()
-void mode()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -270,12 +260,9 @@ Removing instruction __b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *B = (char *) 4096
-void main()
-void menu()
-void mode()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6551
@@ -332,3 +319,8 @@ mode: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

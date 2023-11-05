@@ -1,12 +1,3 @@
-void main()
-__constant char *main::BG_COLOR = (char *) 53281
-__constant char main::b = 4
-__constant char main::bs[] = { 'c', 'm' }
-__constant char *main::pos = (char *) 1281
-char *main::sc
-__constant char *main::sc#0 = (char *)main::w2#0 // sc
-unsigned int main::w
-__constant unsigned int main::w#0 = main::b*$100 // w
-unsigned int main::w2
-__constant unsigned int main::w2#0 = 1w=1+main::w#0 // w2
 
+
+Maximum zeropage register consumed: 0 (0x0)

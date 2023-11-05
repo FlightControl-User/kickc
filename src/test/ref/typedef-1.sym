@@ -1,6 +1,3 @@
-__constant char OFFSET_STRUCT_POINTDEF_Y = 1
-void main()
-__constant struct PointDef *main::SCREEN = (struct PointDef *) 1024
-__constant char main::p_x = 4
-__constant char main::p_y = 7
 
+
+Maximum zeropage register consumed: 0 (0x0)

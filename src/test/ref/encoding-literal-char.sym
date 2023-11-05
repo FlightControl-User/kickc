@@ -1,12 +1,3 @@
-__constant const char ccpu = 'A'pu
-__constant const char cpm = 'A'pm
-__constant const char csm = 'A'
-__constant const char csu = 'A'su
-void main()
-char main::idx
-__constant char * const screen = (char *) 1024
-__constant const char spm[] = "A"pm
-__constant const char spu[] = "A"pu
-__constant const char ssm[] = "A"
-__constant const char ssu[] = "A"su
 
+
+Maximum zeropage register consumed: 0 (0x0)

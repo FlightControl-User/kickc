@@ -1,5 +1,3 @@
-__constant signed char * const SCREEN = (signed char *) 1024
-void main()
-void printneg(signed char c)
-signed char printneg::c
 
+
+Maximum zeropage register consumed: 0 (0x0)

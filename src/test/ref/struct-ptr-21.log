@@ -37,27 +37,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_SETTING_BUF = 1
-__constant char OFFSET_STRUCT_SETTING_LEN = 0
-__constant unsigned int * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_SETTING = 3
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-bool main::$0
-char main::$1
-char *main::$2
-unsigned int **main::$3
-char *main::$4
-unsigned int **main::$5
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-__constant struct Setting *main::setting = settings+0*SIZEOF_STRUCT_SETTING
-__constant unsigned int seq[] = { 1, 2, 3 }
-__constant struct Setting settings[] = { { len: 3, buf: seq+0*SIZEOF_UNSIGNED_INT } }
 
 Adding number conversion cast (unumber) 0*SIZEOF_UNSIGNED_INT in 
 Adding number conversion cast (unumber) 0 in 
@@ -146,11 +125,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 33.0
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -251,19 +225,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_SETTING_BUF = 1
-__constant unsigned int * const SCREEN = (char *) 1024
-void main()
-char main::$1 // reg byte a 33.0
-char main::i
-char main::i#1 // reg byte x 22.0
-char main::i#2 // reg byte x 11.0
-__constant unsigned int seq[] = { 1, 2, 3 }
-__constant struct Setting settings[] = { { len: 3, buf: seq } }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 571
@@ -328,3 +292,8 @@ main: {
   settings: .byte 3
   .word seq
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

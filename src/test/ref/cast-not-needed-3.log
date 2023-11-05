@@ -50,31 +50,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_POINTER = 2
-void __start()
-void main()
-char *main::$0
-char main::$1
-__constant char *main::DSP = (char *)$400
-char main::getScreen1_$0
-char main::getScreen1_id
-char main::getScreen1_id#0
-char main::getScreen1_id#1
-char *main::getScreen1_return
-char *main::getScreen1_return#0
-char *main::getScreen1_return#1
-char *main::getScreen1_return#2
-char *main::getScreen1_return#3
-char *main::spritePtr1_$0
-char main::spritePtr1_return
-char main::spritePtr1_return#0
-char main::spritePtr1_return#1
-char main::spritePtr1_return#2
-char main::spritePtr1_return#3
-char *main::spritePtr1_screen
-char *main::spritePtr1_screen#0
-char *main::spritePtr1_screen#1
-__constant char *screens[] = { (char *)$400, (char *)$1400 }
 
 Adding number conversion cast (unumber) 0 in main::getScreen1_id#0 = 0
 Adding number conversion cast (unumber) $378 in main::spritePtr1_$0 = main::spritePtr1_screen#1 + $378
@@ -155,14 +130,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::getScreen1_id
-char *main::getScreen1_return
-char *main::getScreen1_return#0 // 4.0
-char *main::spritePtr1_$0 // 4.0
-char main::spritePtr1_return
-char main::spritePtr1_return#0 // 4.0
-char *main::spritePtr1_screen
 
 Initial phi equivalence classes
 Added variable main::getScreen1_return#0 to live range equivalence class [ main::getScreen1_return#0 ]
@@ -208,7 +175,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label DSP = $400
-    .label spritePtr1___0 = 2
+    .label spritePtr1_main__0 = 2
     .label getScreen1_return = 2
     jmp getScreen1
     // main::getScreen1
@@ -222,16 +189,16 @@ main: {
     // main::spritePtr1
   spritePtr1:
     // [2] main::spritePtr1_$0 = main::getScreen1_return#0 + $378 -- pbuz1=pbuz1_plus_vwuc1 
-    lda.z spritePtr1___0
+    lda.z spritePtr1_main__0
     clc
     adc #<$378
-    sta.z spritePtr1___0
-    lda.z spritePtr1___0+1
+    sta.z spritePtr1_main__0
+    lda.z spritePtr1_main__0+1
     adc #>$378
-    sta.z spritePtr1___0+1
+    sta.z spritePtr1_main__0+1
     // [3] main::spritePtr1_return#0 = *main::spritePtr1_$0 -- vbuaa=_deref_pbuz1 
     ldy #0
-    lda (spritePtr1___0),y
+    lda (spritePtr1_main__0),y
     jmp __b1
     // main::@1
   __b1:
@@ -260,20 +227,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char *main::DSP = (char *) 1024
-char main::getScreen1_id
-char *main::getScreen1_return
-char *main::getScreen1_return#0 // getScreen1_return zp[2]:2 4.0
-char *main::spritePtr1_$0 // zp[2]:2 4.0
-char main::spritePtr1_return
-char main::spritePtr1_return#0 // reg byte a 4.0
-char *main::spritePtr1_screen
-__constant char *screens[] = { (char *) 1024, (char *) 5120 }
 
-zp[2]:2 [ main::getScreen1_return#0 main::spritePtr1_$0 ]
-reg byte a [ main::spritePtr1_return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 49
@@ -294,7 +250,7 @@ Score: 49
   // main
 main: {
     .label DSP = $400
-    .label spritePtr1___0 = 2
+    .label spritePtr1_main__0 = 2
     .label getScreen1_return = 2
     // main::getScreen1
     // return screens[id];
@@ -306,17 +262,17 @@ main: {
     // main::spritePtr1
     // screen+$378
     // [2] main::spritePtr1_$0 = main::getScreen1_return#0 + $378 -- pbuz1=pbuz1_plus_vwuc1 
-    lda.z spritePtr1___0
+    lda.z spritePtr1_main__0
     clc
     adc #<$378
-    sta.z spritePtr1___0
-    lda.z spritePtr1___0+1
+    sta.z spritePtr1_main__0
+    lda.z spritePtr1_main__0+1
     adc #>$378
-    sta.z spritePtr1___0+1
+    sta.z spritePtr1_main__0+1
     // return (byte)*(screen+$378);
     // [3] main::spritePtr1_return#0 = *main::spritePtr1_$0 -- vbuaa=_deref_pbuz1 
     ldy #0
-    lda (spritePtr1___0),y
+    lda (spritePtr1_main__0),y
     // main::@1
     // DSP[0] = spritePtr(getScreen(0))
     // [4] *main::DSP = main::spritePtr1_return#0 -- _deref_pbuc1=vbuaa 
@@ -330,3 +286,9 @@ main: {
 .segment Data
   screens: .word $400, $1400
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::getScreen1_return#0 main::spritePtr1_$0 ]
+
+Maximum zeropage register consumed: 2 (0x2)

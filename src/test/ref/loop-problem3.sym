@@ -1,6 +1,3 @@
-void main()
-char *main::sc
-char *main::sc#1 // sc zp[2]:2 22.0
-char *main::sc#2 // sc zp[2]:2 48.33333333333332
 
-zp[2]:2 [ main::sc#2 main::sc#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

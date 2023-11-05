@@ -65,37 +65,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fill(char *screen , char ch)
-number fill::$0
-char *fill::$1
-bool fill::$2
-bool fill::$3
-char fill::ch
-char fill::ch#0
-char fill::ch#1
-char fill::ch#2
-char fill::ch#3
-char fill::ch#4
-char fill::ch#5
-char fill::i
-char fill::i#0
-char fill::i#1
-char fill::i#2
-char fill::i#3
-char fill::i#4
-char fill::j
-char fill::j#0
-char fill::j#1
-char fill::j#2
-char *fill::screen
-char *fill::screen#0
-char *fill::screen#1
-char *fill::screen#2
-char *fill::screen#3
-char *fill::screen#4
-char *fill::screen#5
-void main()
 
 Adding number conversion cast (unumber) $28 in fill::$0 = fill::j#2 * $28
 Adding number conversion cast (unumber) fill::$0 in fill::$0 = fill::j#2 * (unumber)$28
@@ -288,18 +257,6 @@ fill::@return: scope:[fill]  from fill::@3
 
 
 VARIABLE REGISTER WEIGHTS
-void fill(char *screen , char ch)
-char *fill::$5 // 202.0
-char *fill::$7 // 202.0
-char fill::ch
-char fill::ch#4 // 33.666666666666664
-char fill::i
-char fill::i#1 // 151.5
-char fill::i#4 // 84.16666666666666
-char fill::j
-char *fill::screen
-char *fill::screen#4 // 33.666666666666664
-void main()
 
 Initial phi equivalence classes
 [ fill::screen#4 ]
@@ -401,8 +358,8 @@ main: {
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
     .label screen = 6
-    .label __5 = 2
-    .label __7 = 4
+    .label fill__5 = 2
+    .label fill__7 = 4
     // [6] phi from fill to fill::@1 [phi:fill->fill::@1]
   __b1_from_fill:
     // [6] phi fill::i#4 = 0 [phi:fill->fill::@1#0] -- vbuyy=vbuc1 
@@ -427,13 +384,13 @@ fill: {
     lda #1*$28
     clc
     adc.z screen
-    sta.z __5
+    sta.z fill__5
     lda #0
     adc.z screen+1
-    sta.z __5+1
+    sta.z fill__5+1
     // [9] fill::$5[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__5),y
+    sta (fill__5),y
     jmp __b2_2
     // fill::@2_2
   __b2_2:
@@ -441,13 +398,13 @@ fill: {
     lda #2*$28
     clc
     adc.z screen
-    sta.z __7
+    sta.z fill__7
     lda #0
     adc.z screen+1
-    sta.z __7+1
+    sta.z fill__7+1
     // [11] fill::$7[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__7),y
+    sta (fill__7),y
     jmp __b3
     // fill::@3
   __b3:
@@ -494,25 +451,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void fill(char *screen , char ch)
-char *fill::$5 // zp[2]:2 202.0
-char *fill::$7 // zp[2]:4 202.0
-char fill::ch
-char fill::ch#4 // reg byte x 33.666666666666664
-char fill::i
-char fill::i#1 // reg byte y 151.5
-char fill::i#4 // reg byte y 84.16666666666666
-char fill::j
-char *fill::screen
-char *fill::screen#4 // screen zp[2]:6 33.666666666666664
-void main()
 
-zp[2]:6 [ fill::screen#4 ]
-reg byte x [ fill::ch#4 ]
-reg byte y [ fill::i#4 fill::i#1 ]
-zp[2]:2 [ fill::$5 ]
-zp[2]:4 [ fill::$7 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 733
@@ -565,8 +506,8 @@ main: {
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
     .label screen = 6
-    .label __5 = 2
-    .label __7 = 4
+    .label fill__5 = 2
+    .label fill__7 = 4
     // [6] phi from fill to fill::@1 [phi:fill->fill::@1]
     // [6] phi fill::i#4 = 0 [phi:fill->fill::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -585,28 +526,28 @@ fill: {
     lda #1*$28
     clc
     adc.z screen
-    sta.z __5
+    sta.z fill__5
     lda #0
     adc.z screen+1
-    sta.z __5+1
+    sta.z fill__5+1
     // (screen+j*40)[i] = ch
     // [9] fill::$5[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__5),y
+    sta (fill__5),y
     // fill::@2_2
     // screen+j*40
     // [10] fill::$7 = fill::screen#4 + 2*$28 -- pbuz1=pbuz2_plus_vbuc1 
     lda #2*$28
     clc
     adc.z screen
-    sta.z __7
+    sta.z fill__7
     lda #0
     adc.z screen+1
-    sta.z __7+1
+    sta.z fill__7+1
     // (screen+j*40)[i] = ch
     // [11] fill::$7[fill::i#4] = fill::ch#4 -- pbuz1_derefidx_vbuyy=vbuxx 
     txa
-    sta (__7),y
+    sta (fill__7),y
     // fill::@3
     // for(byte i: 0..39)
     // [12] fill::i#1 = ++ fill::i#4 -- vbuyy=_inc_vbuyy 
@@ -621,3 +562,11 @@ fill: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:6 [ fill::screen#4 ]
+zp[2]:2 [ fill::$5 ]
+zp[2]:4 [ fill::$7 ]
+
+Maximum zeropage register consumed: 6 (0x6)

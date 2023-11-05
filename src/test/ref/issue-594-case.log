@@ -39,22 +39,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char DEVICES = 1
-__constant char HOSTS = 0
-__constant const char *OUT = (char *)$8000
-void __start()
-__constant char _substate_hosts::DEVICES = 1
-__constant char _substate_hosts::DONE = 2
-__constant char _substate_hosts::HOSTS = 0
-void main()
-bool main::$0
-number main::$1
-number main::$2
-number main::$3
-__constant char *main::ss = &main::substate
-__loadstore volatile char main::substate
-char main::x
-char main::x#0
 
 Adding number conversion cast (unumber) main::$3 in main::x#0 = main::$3
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -117,10 +101,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore volatile char main::substate // 20.0
-char main::x
-char main::x#0 // 2.0
 
 Initial phi equivalence classes
 [ main::x#0 ]
@@ -215,21 +195,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char DEVICES = 1
-__constant char HOSTS = 0
-__constant const char *OUT = (char *) 32768
-__constant char _substate_hosts::DEVICES = 1
-__constant char _substate_hosts::DONE = 2
-__constant char _substate_hosts::HOSTS = 0
-void main()
-__constant char *main::ss = &main::substate
-__loadstore volatile char main::substate // zp[1]:2 20.0
-char main::x
-char main::x#0 // reg byte a 2.0
 
-reg byte a [ main::x#0 ]
-zp[1]:2 [ main::substate ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 29
@@ -285,3 +253,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::substate ]
+
+Maximum zeropage register consumed: 2 (0x2)

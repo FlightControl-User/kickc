@@ -162,107 +162,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char GREEN = 5
-__constant char RED = 2
-void __start()
-__constant char *cols = (char *)$d800
-void main()
-char main::a
-char main::a#0
-char main::a#1
-char main::a#10
-char main::a#11
-char main::a#12
-char main::a#13
-char main::a#14
-char main::a#15
-char main::a#16
-char main::a#17
-char main::a#18
-char main::a#19
-char main::a#2
-char main::a#20
-char main::a#3
-char main::a#4
-char main::a#5
-char main::a#6
-char main::a#7
-char main::a#8
-char main::a#9
-char main::i
-char main::i#0
-char main::i#1
-char main::i#10
-char main::i#11
-char main::i#12
-char main::i#13
-char main::i#14
-char main::i#15
-char main::i#16
-char main::i#17
-char main::i#18
-char main::i#19
-char main::i#2
-char main::i#20
-char main::i#21
-char main::i#22
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
-char main::i#9
-__constant char ref[] = { 3, 4, 3, $12, 9, 1, 4, 2, 4, 5, 1, 0 }
-__constant char *screen1 = (char *)$400
-char *screen2
-char *screen2#0
-char *screen2#1
-char *screen2#10
-char *screen2#11
-char *screen2#12
-char *screen2#13
-char *screen2#14
-char *screen2#15
-char *screen2#16
-char *screen2#2
-char *screen2#3
-char *screen2#4
-char *screen2#5
-char *screen2#6
-char *screen2#7
-char *screen2#8
-char *screen2#9
-void test(char i , char a)
-bool test::$0
-char test::a
-char test::a#0
-char test::a#1
-char test::a#10
-char test::a#11
-char test::a#2
-char test::a#3
-char test::a#4
-char test::a#5
-char test::a#6
-char test::a#7
-char test::a#8
-char test::a#9
-char test::i
-char test::i#0
-char test::i#1
-char test::i#10
-char test::i#11
-char test::i#12
-char test::i#13
-char test::i#2
-char test::i#3
-char test::i#4
-char test::i#5
-char test::i#6
-char test::i#7
-char test::i#8
-char test::i#9
 
 Adding number conversion cast (unumber) 1 in main::a#1 = main::a#11 + 1
 Adding number conversion cast (unumber) 1 in main::a#2 = main::a#12 - 1
@@ -654,15 +553,6 @@ test::@1: scope:[test]  from test
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::a
-char main::i
-char *screen2
-void test(char i , char a)
-char test::a
-char test::a#11 // 7.333333333333333
-char test::i
-char test::i#11 // 16.5
 
 Initial phi equivalence classes
 [ test::a#11 ]
@@ -978,25 +868,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char GREEN = 5
-__constant char RED = 2
-__constant char *cols = (char *) 55296
-void main()
-char main::a
-char main::i
-__constant char ref[] = { 3, 4, 3, $12, 9, 1, 4, 2, 4, 5, 1, 0 }
-__constant char *screen1 = (char *) 1024
-char *screen2
-__constant char *screen2#0 = screen1+$28 // screen2
-void test(char i , char a)
-char test::a
-char test::a#11 // a zp[1]:2 7.333333333333333
-char test::i
-char test::i#11 // reg byte x 16.5
 
-zp[1]:2 [ test::a#11 ]
-reg byte x [ test::i#11 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 202
@@ -1194,3 +1068,9 @@ test: {
 .segment Data
   ref: .byte 3, 4, 3, $12, 9, 1, 4, 2, 4, 5, 1, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ test::a#11 ]
+
+Maximum zeropage register consumed: 2 (0x2)

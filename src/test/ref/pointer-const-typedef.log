@@ -43,29 +43,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-__constant char * const cp0 = (char *)$400
-__constant char * const cp1 = (char *)$400
-__constant char * const cp2 = (char *)$400
-__constant const char * const cpc0 = (char *)$400
-__constant const char * const cpc1 = (char *)$400
-__constant const char * const cpc2 = (char *)$400
-void main()
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-char main::idx#4
-char main::idx#5
-char main::idx#6
-char main::idx#7
-char main::idx#8
-char main::idx#9
-__constant const char *pc0 = (char *)$400
-__constant const char *pc1 = (char *)$400
-__constant const char *pc2 = (char *)$400
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (char *) 1024
@@ -193,8 +170,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -287,20 +262,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-__constant char * const cp0 = (char *) 1024
-__constant char * const cp1 = (char *) 1024
-__constant char * const cp2 = (char *) 1024
-__constant const char * const cpc0 = (char *) 1024
-__constant const char * const cpc1 = (char *) 1024
-__constant const char * const cpc2 = (char *) 1024
-void main()
-char main::idx
-__constant const char *pc0 = (char *) 1024
-__constant const char *pc1 = (char *) 1024
-__constant const char *pc2 = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 78
@@ -376,3 +340,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

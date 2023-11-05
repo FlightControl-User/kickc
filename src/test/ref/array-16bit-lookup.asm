@@ -11,7 +11,7 @@
 .segment Code
 main: {
     .label SCREEN = $400
-    .label __0 = 4
+    .label main__0 = 4
     ldx #0
   __b1:
     // getValue(idx)
@@ -24,9 +24,9 @@ main: {
     txa
     asl
     tay
-    lda.z __0
+    lda.z main__0
     sta SCREEN,y
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1,y
     // for(unsigned char idx : 0..128)
     inx

@@ -44,22 +44,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char MESSAGE[] = "hello
-world\"pm
-void __start()
-void chrout(char c)
-char chrout::c
-char chrout::c#0
-char chrout::c#1
-void main()
-bool main::$1
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-__constant char * const memA = (char *)$ff
 
 Adding number conversion cast (unumber) 0 in main::$1 = 0 != MESSAGE[main::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -125,13 +109,6 @@ chrout::@return: scope:[chrout]  from chrout
 
 
 VARIABLE REGISTER WEIGHTS
-void chrout(char c)
-char chrout::c
-char chrout::c#0 // 112.0
-void main()
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -254,20 +231,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char MESSAGE[] = "hello
-world\"pm
-void chrout(char c)
-char chrout::c
-char chrout::c#0 // reg byte a 112.0
-void main()
-char main::i
-char main::i#1 // i zp[1]:2 22.0
-char main::i#2 // i zp[1]:2 11.0
-__constant char * const memA = (char *) 255
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte a [ chrout::c#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 406
@@ -341,3 +307,9 @@ chrout: {
   MESSAGE: .text @"hello\nworld\\"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

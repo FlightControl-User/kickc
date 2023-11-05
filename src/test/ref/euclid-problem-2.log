@@ -116,71 +116,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char euclid(char a , char b)
-bool euclid::$0
-bool euclid::$1
-char euclid::$2
-char euclid::$3
-char euclid::a
-char euclid::a#0
-char euclid::a#1
-char euclid::a#10
-char euclid::a#2
-char euclid::a#3
-char euclid::a#4
-char euclid::a#5
-char euclid::a#6
-char euclid::a#7
-char euclid::a#8
-char euclid::a#9
-char euclid::b
-char euclid::b#0
-char euclid::b#1
-char euclid::b#2
-char euclid::b#3
-char euclid::b#4
-char euclid::b#5
-char euclid::b#6
-char euclid::b#7
-char euclid::b#8
-char euclid::b#9
-char euclid::return
-char euclid::return#0
-char euclid::return#1
-char euclid::return#10
-char euclid::return#2
-char euclid::return#3
-char euclid::return#4
-char euclid::return#5
-char euclid::return#6
-char euclid::return#7
-char euclid::return#8
-char euclid::return#9
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::$3
 
 Adding number conversion cast (unumber) $80 in euclid::a#0 = $80
 Adding number conversion cast (unumber) 2 in euclid::b#0 = 2
@@ -387,26 +322,6 @@ euclid::@3: scope:[euclid]  from euclid::@2
 
 
 VARIABLE REGISTER WEIGHTS
-char euclid(char a , char b)
-char euclid::a
-char euclid::a#10 // 11.0
-char euclid::a#4 // 202.0
-char euclid::a#5 // 80.66666666666666
-char euclid::b
-char euclid::b#4 // 202.0
-char euclid::b#5 // 179.5
-char euclid::b#9 // 11.0
-char euclid::return
-char euclid::return#0 // 4.0
-char euclid::return#1 // 4.0
-char euclid::return#2 // 4.0
-char euclid::return#3 // 4.0
-char idx
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char main::$2 // 4.0
-char main::$3 // 4.0
 
 Initial phi equivalence classes
 [ euclid::a#5 euclid::a#10 euclid::a#4 ]
@@ -646,39 +561,9 @@ Removing instruction __b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char euclid(char a , char b)
-char euclid::a
-char euclid::a#10 // a zp[1]:2 11.0
-char euclid::a#4 // a zp[1]:2 202.0
-char euclid::a#5 // a zp[1]:2 80.66666666666666
-char euclid::b
-char euclid::b#4 // reg byte x 202.0
-char euclid::b#5 // reg byte x 179.5
-char euclid::b#9 // reg byte x 11.0
-char euclid::return
-char euclid::return#0 // reg byte a 4.0
-char euclid::return#1 // reg byte a 4.0
-char euclid::return#2 // reg byte a 4.0
-char euclid::return#3 // reg byte a 4.0
-char idx
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-char main::$2 // reg byte a 4.0
-char main::$3 // reg byte a 4.0
 
-zp[1]:2 [ euclid::a#5 euclid::a#10 euclid::a#4 ]
-reg byte x [ euclid::b#5 euclid::b#9 euclid::b#4 ]
-reg byte a [ euclid::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ euclid::return#1 ]
-reg byte a [ main::$1 ]
-reg byte a [ euclid::return#2 ]
-reg byte a [ main::$2 ]
-reg byte a [ euclid::return#3 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 472
@@ -818,3 +703,9 @@ euclid: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ euclid::a#5 euclid::a#10 euclid::a#4 ]
+
+Maximum zeropage register consumed: 2 (0x2)

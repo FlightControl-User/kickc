@@ -108,53 +108,53 @@ conio_c64_init: {
     rts
 }
 main: {
-    .label __3 = $70
-    .label __26 = 8
-    .label __29 = 5
-    .label __35 = $66
-    .label __57 = $64
-    .label __61 = $d
-    .label __66 = $b
-    .label __69 = $19
-    .label __72 = $1b
-    .label __78 = $10
-    .label __81 = 7
-    .label __84 = 3
-    .label __88 = $36
-    .label __92 = $37
-    .label __96 = $2e
-    .label __97 = $2e
-    .label __104 = $5d
-    .label __107 = $5f
-    .label __110 = $61
-    .label __119 = $4a
-    .label __120 = $51
-    .label __122 = $53
-    .label __124 = $4a
-    .label __125 = $4d
-    .label __127 = $3a
-    .label __128 = $3a
-    .label __130 = $3c
-    .label __131 = $3c
-    .label __133 = $3e
-    .label __134 = $3e
-    .label __136 = $4f
-    .label __138 = $40
-    .label __139 = $40
-    .label __141 = $42
-    .label __142 = $42
-    .label __144 = $44
-    .label __145 = $44
-    .label __150 = $69
-    .label __151 = $57
-    .label __152 = $57
-    .label __153 = $59
-    .label __154 = $59
-    .label __155 = $5b
-    .label __156 = $5b
-    .label __177 = 8
-    .label __179 = $38
-    .label __180 = $2e
+    .label main__3 = $70
+    .label main__26 = 8
+    .label main__29 = 5
+    .label main__35 = $66
+    .label main__57 = $64
+    .label main__61 = $d
+    .label main__66 = $b
+    .label main__69 = $19
+    .label main__72 = $1b
+    .label main__78 = $10
+    .label main__81 = 7
+    .label main__84 = 3
+    .label main__88 = $36
+    .label main__92 = $37
+    .label main__96 = $2e
+    .label main__97 = $2e
+    .label main__104 = $5d
+    .label main__107 = $5f
+    .label main__110 = $61
+    .label main__119 = $4a
+    .label main__120 = $51
+    .label main__122 = $53
+    .label main__124 = $4a
+    .label main__125 = $4d
+    .label main__127 = $3a
+    .label main__128 = $3a
+    .label main__130 = $3c
+    .label main__131 = $3c
+    .label main__133 = $3e
+    .label main__134 = $3e
+    .label main__136 = $4f
+    .label main__138 = $40
+    .label main__139 = $40
+    .label main__141 = $42
+    .label main__142 = $42
+    .label main__144 = $44
+    .label main__145 = $44
+    .label main__150 = $69
+    .label main__151 = $57
+    .label main__152 = $57
+    .label main__153 = $59
+    .label main__154 = $59
+    .label main__155 = $5b
+    .label main__156 = $5b
+    .label main__177 = 8
+    .label main__179 = $38
+    .label main__180 = $2e
     // POKE
     lda #8
     sta $900f
@@ -301,11 +301,11 @@ main: {
     // 3*l
     lda.z l
     asl
-    sta.z __177
-    lda.z __26
+    sta.z main__177
+    lda.z main__26
     clc
     adc.z l
-    sta.z __26
+    sta.z main__26
     // random((7-l),26-(3*l))
     lda #$1a
     sec
@@ -317,14 +317,14 @@ main: {
     lda.z m
     clc
     adc.z z_1
-    sta.z __29
+    sta.z main__29
     lda #0
     adc.z z_1+1
-    sta.z __29+1
+    sta.z main__29+1
     // if (z+m>505)
     cmp #>$1f9
     bne !+
-    lda.z __29
+    lda.z main__29
     cmp #<$1f9
   !:
     bcs !__b24+
@@ -475,40 +475,40 @@ main: {
     lda.z m
     clc
     adc #<$1e15
-    sta.z __61
+    sta.z main__61
     lda #>$1e15
     adc #0
-    sta.z __61+1
+    sta.z main__61+1
     // duck=m+7701+duck
     clc
     lda.z duck
-    adc.z __61
+    adc.z main__61
     sta.z duck
     lda.z duck+1
-    adc.z __61+1
+    adc.z main__61+1
     sta.z duck+1
     // PEEK
     clc
     lda.z duck
     adc #1
-    sta.z __66
+    sta.z main__66
     lda.z duck+1
     adc #0
-    sta.z __66+1
+    sta.z main__66+1
     lda #$16
     clc
     adc.z duck
-    sta.z __69
+    sta.z main__69
     lda #0
     adc.z duck+1
-    sta.z __69+1
+    sta.z main__69+1
     lda #$17
     clc
     adc.z duck
-    sta.z __72
+    sta.z main__72
     lda #0
     adc.z duck+1
-    sta.z __72+1
+    sta.z main__72+1
     // while ((duck>8163) || PEEK(duck)==brick || PEEK(duck+1)==brick || PEEK(duck+22)==brick || PEEK(duck+23)==brick)
     lda #>$1fe3
     cmp.z duck+1
@@ -522,11 +522,11 @@ main: {
     ldy #0
     cmp (duck),y
     beq __b11
-    cmp (__66),y
+    cmp (main__66),y
     beq __b11
-    cmp (__69),y
+    cmp (main__69),y
     beq __b11
-    cmp (__72),y
+    cmp (main__72),y
     bne !__b11+
     jmp __b11
   !__b11:
@@ -573,52 +573,52 @@ main: {
     lda.z duck
     clc
     adc #<c
-    sta.z __150
+    sta.z main__150
     lda.z duck+1
     adc #>c
-    sta.z __150+1
+    sta.z main__150+1
     lda #0
     tay
-    sta (__150),y
+    sta (main__150),y
     lda.z duck
-    sta.z __151
+    sta.z main__151
     lda.z duck+1
-    sta.z __151+1
-    lda.z __152
+    sta.z main__151+1
+    lda.z main__152
     clc
     adc #<1+c
-    sta.z __152
-    lda.z __152+1
+    sta.z main__152
+    lda.z main__152+1
     adc #>1+c
-    sta.z __152+1
+    sta.z main__152+1
     tya
-    sta (__152),y
+    sta (main__152),y
     lda.z duck
-    sta.z __153
+    sta.z main__153
     lda.z duck+1
-    sta.z __153+1
-    lda.z __154
+    sta.z main__153+1
+    lda.z main__154
     clc
     adc #<$16+c
-    sta.z __154
-    lda.z __154+1
+    sta.z main__154
+    lda.z main__154+1
     adc #>$16+c
-    sta.z __154+1
+    sta.z main__154+1
     tya
-    sta (__154),y
+    sta (main__154),y
     lda.z duck
-    sta.z __155
+    sta.z main__155
     lda.z duck+1
-    sta.z __155+1
-    lda.z __156
+    sta.z main__155+1
+    lda.z main__156
     clc
     adc #<$17+c
-    sta.z __156
-    lda.z __156+1
+    sta.z main__156
+    lda.z main__156+1
     adc #>$17+c
-    sta.z __156+1
+    sta.z main__156+1
     tya
-    sta (__156),y
+    sta (main__156),y
     // while (tu<11)
     lda.z tu+1
     bne !+
@@ -765,7 +765,7 @@ main: {
     // 16&m
     lda #$10
     and.z m
-    sta.z __78
+    sta.z main__78
     // if ((16&m)==0)
     bne __b29
     // y--;
@@ -778,7 +778,7 @@ main: {
     // 128&n
     lda #$80
     and.z n
-    sta.z __81
+    sta.z main__81
     // if ((128&n)==0)
     bne __b30
     // y++;
@@ -790,7 +790,7 @@ main: {
     // 4&m
     lda #4
     and.z m
-    sta.z __84
+    sta.z main__84
     // if ((4&m)==0)
     bne __b31
     // y=y-22
@@ -805,7 +805,7 @@ main: {
     // 8&m
     lda #8
     and.z m
-    sta.z __88
+    sta.z main__88
     // if ((8&m)==0)
     bne __b32
     // y=y+22
@@ -820,7 +820,7 @@ main: {
     // 32&m
     lda #$20
     and.z m
-    sta.z __92
+    sta.z main__92
     // if ((32&m)==0)
     bne __b33
     // POKE
@@ -841,35 +841,35 @@ main: {
     sec
     lda #<$c
     sbc.z div16u8u.return_1
-    sta.z __96
+    sta.z main__96
     lda #>$c
     sbc.z div16u8u.return_1+1
-    sta.z __96+1
+    sta.z main__96+1
     // (12-time)*10
-    lda.z __96
+    lda.z main__96
     asl
-    sta.z __179
-    lda.z __96+1
+    sta.z main__179
+    lda.z main__96+1
     rol
-    sta.z __179+1
-    asl.z __179
-    rol.z __179+1
+    sta.z main__179+1
+    asl.z main__179
+    rol.z main__179+1
     clc
-    lda.z __180
-    adc.z __179
-    sta.z __180
-    lda.z __180+1
-    adc.z __179+1
-    sta.z __180+1
-    asl.z __97
-    rol.z __97+1
+    lda.z main__180
+    adc.z main__179
+    sta.z main__180
+    lda.z main__180+1
+    adc.z main__179+1
+    sta.z main__180+1
+    asl.z main__97
+    rol.z main__97+1
     // score=score+(12-time)*10
     clc
     lda.z score
-    adc.z __97
+    adc.z main__97
     sta.z score
     lda.z score+1
-    adc.z __97+1
+    adc.z main__97+1
     sta.z score+1
     // wait(10)
     lda #$a
@@ -888,32 +888,32 @@ main: {
     clc
     lda.z y
     adc #1
-    sta.z __104
+    sta.z main__104
     lda.z y+1
     adc #0
-    sta.z __104+1
+    sta.z main__104+1
     lda #$16
     clc
     adc.z y
-    sta.z __107
+    sta.z main__107
     lda #0
     adc.z y+1
-    sta.z __107+1
+    sta.z main__107+1
     lda #$17
     clc
     adc.z y
-    sta.z __110
+    sta.z main__110
     lda #0
     adc.z y+1
-    sta.z __110+1
+    sta.z main__110+1
     // if (PEEK(y)!=brick && PEEK(y+1)!=brick && PEEK(y+22)!=brick && PEEK(y+23)!=brick && y>7702 && y<8163)
     lda #brick
     ldy #0
     cmp (y),y
     beq __b36
-    cmp (__104),y
+    cmp (main__104),y
     beq __b36
-    lda (__107),y
+    lda (main__107),y
     cmp #brick
     beq !__b109+
     jmp __b109
@@ -926,66 +926,66 @@ main: {
     lda.z y_1
     clc
     adc #<c
-    sta.z __125
+    sta.z main__125
     lda.z y_1+1
     adc #>c
-    sta.z __125+1
+    sta.z main__125+1
     lda #1
-    sta (__125),y
+    sta (main__125),y
     clc
     lda.z y_1
     adc #1
-    sta.z __127
+    sta.z main__127
     lda.z y_1+1
     adc #0
-    sta.z __127+1
+    sta.z main__127+1
     lda #$ed
-    sta (__127),y
-    lda.z __128
+    sta (main__127),y
+    lda.z main__128
     clc
     adc #<c
-    sta.z __128
-    lda.z __128+1
+    sta.z main__128
+    lda.z main__128+1
     adc #>c
-    sta.z __128+1
+    sta.z main__128+1
     lda #1
-    sta (__128),y
+    sta (main__128),y
     lda #$16
     clc
     adc.z y_1
-    sta.z __130
+    sta.z main__130
     tya
     adc.z y_1+1
-    sta.z __130+1
+    sta.z main__130+1
     lda #$ee
-    sta (__130),y
-    lda.z __131
+    sta (main__130),y
+    lda.z main__131
     clc
     adc #<c
-    sta.z __131
-    lda.z __131+1
+    sta.z main__131
+    lda.z main__131+1
     adc #>c
-    sta.z __131+1
+    sta.z main__131+1
     lda #1
-    sta (__131),y
+    sta (main__131),y
     lda #$17
     clc
     adc.z y_1
-    sta.z __133
+    sta.z main__133
     tya
     adc.z y_1+1
-    sta.z __133+1
+    sta.z main__133+1
     lda #$f0
-    sta (__133),y
-    lda.z __134
+    sta (main__133),y
+    lda.z main__134
     clc
     adc #<c
-    sta.z __134
-    lda.z __134+1
+    sta.z main__134
+    lda.z main__134+1
     adc #>c
-    sta.z __134+1
+    sta.z main__134+1
     lda #1
-    sta (__134),y
+    sta (main__134),y
     // wait(5)
   // Clear peephole if there is not bricks contact
     lda #5
@@ -998,66 +998,66 @@ main: {
     lda.z duck
     clc
     adc #<c
-    sta.z __136
+    sta.z main__136
     lda.z duck+1
     adc #>c
-    sta.z __136+1
+    sta.z main__136+1
     lda #7
-    sta (__136),y
+    sta (main__136),y
     clc
     lda.z duck
     adc #1
-    sta.z __138
+    sta.z main__138
     lda.z duck+1
     adc #0
-    sta.z __138+1
+    sta.z main__138+1
     lda #1
-    sta (__138),y
-    lda.z __139
+    sta (main__138),y
+    lda.z main__139
     clc
     adc #<c
-    sta.z __139
-    lda.z __139+1
+    sta.z main__139
+    lda.z main__139+1
     adc #>c
-    sta.z __139+1
+    sta.z main__139+1
     lda #7
-    sta (__139),y
+    sta (main__139),y
     lda #$16
     clc
     adc.z duck
-    sta.z __141
+    sta.z main__141
     tya
     adc.z duck+1
-    sta.z __141+1
+    sta.z main__141+1
     lda #2
-    sta (__141),y
-    lda.z __142
+    sta (main__141),y
+    lda.z main__142
     clc
     adc #<c
-    sta.z __142
-    lda.z __142+1
+    sta.z main__142
+    lda.z main__142+1
     adc #>c
-    sta.z __142+1
+    sta.z main__142+1
     lda #7
-    sta (__142),y
+    sta (main__142),y
     lda #$17
     clc
     adc.z duck
-    sta.z __144
+    sta.z main__144
     tya
     adc.z duck+1
-    sta.z __144+1
+    sta.z main__144+1
     lda #3
-    sta (__144),y
-    lda.z __145
+    sta (main__144),y
+    lda.z main__145
     clc
     adc #<c
-    sta.z __145
-    lda.z __145+1
+    sta.z main__145
+    lda.z main__145+1
     adc #>c
-    sta.z __145+1
+    sta.z main__145+1
     lda #7
-    sta (__145),y
+    sta (main__145),y
     // wait(5)
     lda #5
     sta.z wait.n
@@ -1071,7 +1071,7 @@ main: {
     // if (PEEK(y)!=brick && PEEK(y+1)!=brick && PEEK(y+22)!=brick && PEEK(y+23)!=brick && y>7702 && y<8163)
     lda #brick
     ldy #0
-    cmp (__110),y
+    cmp (main__110),y
     bne !__b36+
     jmp __b36
   !__b36:
@@ -1101,41 +1101,41 @@ main: {
     lda.z peephole
     clc
     adc #<c
-    sta.z __119
+    sta.z main__119
     lda.z peephole+1
     adc #>c
-    sta.z __119+1
+    sta.z main__119+1
     lda #0
     tay
-    sta (__119),y
+    sta (main__119),y
     clc
-    lda.z __119
+    lda.z main__119
     adc #1
-    sta.z __120
-    lda.z __119+1
+    sta.z main__120
+    lda.z main__119+1
     adc #0
-    sta.z __120+1
+    sta.z main__120+1
     tya
-    sta (__120),y
+    sta (main__120),y
     lda #$16
     clc
-    adc.z __119
-    sta.z __122
+    adc.z main__119
+    sta.z main__122
     tya
-    adc.z __119+1
-    sta.z __122+1
+    adc.z main__119+1
+    sta.z main__122+1
     tya
-    sta (__122),y
+    sta (main__122),y
     lda #$17
     clc
-    adc.z __124
-    sta.z __124
+    adc.z main__124
+    sta.z main__124
     bcc !+
-    inc.z __124+1
+    inc.z main__124+1
   !:
     lda #0
     tay
-    sta (__124),y
+    sta (main__124),y
     lda.z y
     sta.z y_1
     lda.z y+1
@@ -1162,12 +1162,12 @@ main: {
     lda #$30
     clc
     adc.z tu
-    sta.z __57
+    sta.z main__57
     lda #0
     adc.z tu+1
-    sta.z __57+1
+    sta.z main__57+1
     // chrout(48+tu)
-    lda.z __57
+    lda.z main__57
     sta.z chrout.petscii
     jsr chrout
     jmp __b11
@@ -1205,16 +1205,16 @@ main: {
     lda.z m
     clc
     adc.z z_1
-    sta.z __35
+    sta.z main__35
     lda #0
     adc.z z_1+1
-    sta.z __35+1
+    sta.z main__35+1
     // z=z+m+1
     clc
-    lda.z __35
+    lda.z main__35
     adc #1
     sta.z z_1
-    lda.z __35+1
+    lda.z main__35+1
     adc #0
     sta.z z_1+1
     // while (z<506)
@@ -1270,14 +1270,14 @@ main: {
     lda.z m
     clc
     adc #<$1c00
-    sta.z __3
+    sta.z main__3
     lda #>$1c00
     adc #0
-    sta.z __3+1
+    sta.z main__3+1
     ldy.z m
     lda duck_udg,y
     ldy #0
-    sta (__3),y
+    sta (main__3),y
     // for (m=0; m<40; m++)
     inc.z m
     jmp __b1
@@ -1285,13 +1285,13 @@ main: {
 // Set the cursor to the specified position
 // void gotoxy(char x, __zp($4c) char y)
 gotoxy: {
-    .label __5 = $48
-    .label __6 = $2c
-    .label __7 = $2c
+    .label gotoxy__5 = $48
+    .label gotoxy__6 = $2c
+    .label gotoxy__7 = $2c
     .label line_offset = $2c
     .label y = $4c
-    .label __8 = $46
-    .label __9 = $2c
+    .label gotoxy__8 = $46
+    .label gotoxy__9 = $2c
     // if(y>CONIO_HEIGHT)
     lda.z y
     cmp #$19+1
@@ -1307,24 +1307,24 @@ gotoxy: {
     sta.z conio_cursor_y
     // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     lda.z y
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
-    lda.z __7
+    sta.z gotoxy__7+1
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     asl.z line_offset
     rol.z line_offset+1
     asl.z line_offset
@@ -1335,27 +1335,27 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // conio_line_text = CONIO_SCREEN_TEXT + line_offset
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // conio_line_color = CONIO_SCREEN_COLORS + line_offset
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     // }
     rts
@@ -1371,8 +1371,8 @@ chrout: {
 }
 // void clear_screen(__zp(8) char n, char m)
 clear_screen: {
-    .label __4 = $23
-    .label __5 = 9
+    .label clear_screen__4 = $23
+    .label clear_screen__5 = 9
     .label n = 8
     lda #<0
     sta.z z
@@ -1403,22 +1403,22 @@ clear_screen: {
     lda.z z
     clc
     adc #<$1e00
-    sta.z __5
+    sta.z clear_screen__5
     lda.z z+1
     adc #>$1e00
-    sta.z __5+1
-    lda.z __5
+    sta.z clear_screen__5+1
+    lda.z clear_screen__5
     clc
     adc #<c
-    sta.z __4
-    lda.z __5+1
+    sta.z clear_screen__4
+    lda.z clear_screen__5+1
     adc #>c
-    sta.z __4+1
+    sta.z clear_screen__4+1
     lda #0
     tay
-    sta (__4),y
+    sta (clear_screen__4),y
     lda.z n
-    sta (__5),y
+    sta (clear_screen__5),y
     // for (z=0; z<506; ++z)
     inc.z z
     bne !+
@@ -1464,19 +1464,19 @@ cputs: {
 random: {
     .label k = 3
     .label n = 8
-    .label __3 = 2
+    .label random__3 = 2
   __b1:
     // m=PEEK
     lda $9114
     sta.z m
     // m>n
-    sta.z __3
+    sta.z random__3
     // while (m<k || m>n)
     lda.z m
     cmp.z k
     bcc __b1
     lda.z n
-    cmp.z __3
+    cmp.z random__3
     bcc __b1
     // }
     rts
@@ -1634,8 +1634,8 @@ wait: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void utoa(__zp(5) unsigned int value, __zp($d) char *buffer, char radix)
 utoa: {
-    .label __10 = $11
-    .label __11 = 2
+    .label utoa__10 = $11
+    .label utoa__11 = 2
     .label digit_value = 9
     .label buffer = $d
     .label digit = 3
@@ -1655,7 +1655,7 @@ utoa: {
     bcc __b2
     // *buffer++ = DIGITS[(char)value]
     lda.z value
-    sta.z __11
+    sta.z utoa__11
     tay
     lda DIGITS,y
     ldy #0
@@ -1675,7 +1675,7 @@ utoa: {
     // unsigned int digit_value = digit_values[digit]
     lda.z digit
     asl
-    sta.z __10
+    sta.z utoa__10
     tay
     lda RADIX_DECIMAL_VALUES,y
     sta.z digit_value
@@ -1711,17 +1711,17 @@ utoa: {
     jmp __b4
 }
 read_chrono: {
-    .label __0 = $23
-    .label __5 = 9
+    .label read_chrono__0 = $23
+    .label read_chrono__5 = 9
     // asm
     jsr $ffde
     sta l
     stx m
     // m*256
     txa
-    sta.z __0+1
+    sta.z read_chrono__0+1
     lda #0
-    sta.z __0
+    sta.z read_chrono__0
     // div16u8u((m*256)+l,60)
     lda.z l
     clc
@@ -1751,11 +1751,11 @@ read_chrono: {
     sec
     lda #<$b9
     sbc.z div16u8u.return_1
-    sta.z __5
+    sta.z read_chrono__5
     lda #>$b9
     sbc.z div16u8u.return_1+1
-    sta.z __5+1
-    lda.z __5
+    sta.z read_chrono__5+1
+    lda.z read_chrono__5
     sta $1e15
   __breturn:
     // }
@@ -1905,7 +1905,7 @@ cputln: {
 // Implemented using simple binary division
 // __zp($10) char divr8u(__zp(3) char dividend, char divisor, __zp($f) char rem)
 divr8u: {
-    .label __1 = $11
+    .label divr8u__1 = $11
     .label rem = $f
     .label dividend = 3
     .label quotient = $10
@@ -1920,7 +1920,7 @@ divr8u: {
     // dividend & $80
     lda #$80
     and.z dividend
-    sta.z __1
+    sta.z divr8u__1
     // if( (dividend & $80) != 0 )
     beq __b2
     // rem = rem | 1

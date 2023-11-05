@@ -1,4 +1,3 @@
-__constant const char *VDP_REG = (char *) 40961
-void main()
-__constant char main::addr = 3
 
+
+Maximum zeropage register consumed: 0 (0x0)

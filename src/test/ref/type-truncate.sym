@@ -1,6 +1,3 @@
-void main()
-char main::b
-__constant char main::b#0 = (char)main::w // b
-__constant char * const main::screen = (char *) 1024
-__constant unsigned int main::w = $1388
 
+
+Maximum zeropage register consumed: 0 (0x0)

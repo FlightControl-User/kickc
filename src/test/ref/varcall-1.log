@@ -34,11 +34,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BGCOL = (char *)$d021
-void __start()
-void main()
-__varcall void setbg(char col)
-__loadstore char setbg::col
 
 Adding number conversion cast (unumber) 0 in setbg::col = 0
 Adding number conversion cast (unumber) $b in setbg::col = $b
@@ -87,9 +82,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__varcall void setbg(char col)
-__loadstore char setbg::col // 7.5
 
 Initial phi equivalence classes
 Added variable setbg::col to live range equivalence class [ setbg::col ]
@@ -171,13 +163,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BGCOL = (char *) 53281
-void main()
-__varcall void setbg(char col)
-__loadstore char setbg::col // zp[1]:2 7.5
 
-zp[1]:2 [ setbg::col ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 41
@@ -231,3 +219,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ setbg::col ]
+
+Maximum zeropage register consumed: 2 (0x2)

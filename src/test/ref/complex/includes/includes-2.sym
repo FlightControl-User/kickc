@@ -1,7 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-void main()
-unsigned int strlen(char *str)
-unsigned int strlen::return
-__constant unsigned int strlen::return#0 = 'x' // return
-char *strlen::str
 
+
+Maximum zeropage register consumed: 0 (0x0)

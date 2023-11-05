@@ -51,30 +51,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$0
-char main::$1
-__constant char * const main::SCREEN = (char *)$400
-char sum(char a , char b)
-char sum::$0
-number sum::$1
-char sum::a
-char sum::a#0
-char sum::a#1
-char sum::a#2
-char sum::b
-char sum::b#0
-char sum::b#1
-char sum::b#2
-char sum::return
-char sum::return#0
-char sum::return#1
-char sum::return#2
-char sum::return#3
-char sum::return#4
-char sum::return#5
-char sum::return#6
 
 Adding number conversion cast (unumber) 1 in sum::$1 = sum::$0 + 1
 Adding number conversion cast (unumber) sum::$1 in sum::$1 = sum::$0 + (unumber)1
@@ -170,19 +146,6 @@ sum::@return: scope:[sum]  from sum
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char sum(char a , char b)
-char sum::$0 // 22.0
-char sum::a
-char sum::a#2 // 11.0
-char sum::b
-char sum::b#2 // 11.0
-char sum::return
-char sum::return#0 // 3.75
-char sum::return#2 // 4.0
-char sum::return#3 // 4.0
 
 Initial phi equivalence classes
 [ sum::a#2 ]
@@ -321,30 +284,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-__constant char * const main::SCREEN = (char *) 1024
-char sum(char a , char b)
-char sum::$0 // reg byte a 22.0
-char sum::a
-char sum::a#2 // reg byte x 11.0
-char sum::b
-char sum::b#2 // reg byte a 11.0
-char sum::return
-char sum::return#0 // reg byte a 3.75
-char sum::return#2 // reg byte a 4.0
-char sum::return#3 // reg byte a 4.0
 
-reg byte x [ sum::a#2 ]
-reg byte a [ sum::b#2 ]
-reg byte a [ sum::return#2 ]
-reg byte a [ main::$0 ]
-reg byte a [ sum::return#3 ]
-reg byte a [ main::$1 ]
-reg byte a [ sum::$0 ]
-reg byte a [ sum::return#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 52
@@ -419,3 +361,8 @@ sum: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

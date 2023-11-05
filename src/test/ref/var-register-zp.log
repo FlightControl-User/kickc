@@ -42,18 +42,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant int *SCREEN = (int *)$400
-__constant char SIZEOF_INT = 2
-void __start()
-void main()
-bool main::$0
-char main::$2
-char main::$3
-int main::$4
-__loadstore char main::i // !zp[-1]:2
-__loadstore int main::j // !zp[-1]:4
-int main::k
-int main::k#0
 
 Adding number conversion cast (unumber) 4 in main::$0 = main::i < 4
 Adding number conversion cast (snumber) 2 in main::k#0 = main::$4 * 2
@@ -112,14 +100,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$2 // 22.0
-char main::$3 // 22.0
-int main::$4 // 22.0
-__loadstore char main::i // !zp[-1]:2 6.583333333333334
-__loadstore int main::j // !zp[-1]:4 3.1818181818181817
-int main::k
-int main::k#0 // 11.0
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -185,7 +165,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 main: {
     .label i = 2
     .label j = 4
-    .label __4 = 6
+    .label main__4 = 6
     .label k = 6
     // [0] main::i = 0 -- vbuz1=vbuc1 
     lda #0
@@ -227,9 +207,9 @@ main: {
   !:
     // [8] main::$4 = (int)main::i -- vwsz1=_sword_vbuz2 
     lda.z i
-    sta.z __4
+    sta.z main__4
     lda #0
-    sta.z __4+1
+    sta.z main__4+1
     // [9] main::k#0 = main::$4 << 1 -- vwsz1=vwsz1_rol_1 
     asl.z k
     rol.z k+1
@@ -259,22 +239,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant int *SCREEN = (int *) 1024
-void main()
-char main::$2 // reg byte a 22.0
-char main::$3 // reg byte a 22.0
-int main::$4 // zp[2]:6 22.0
-__loadstore char main::i // !zp[-1]:2 zp[1]:2 6.583333333333334
-__loadstore int main::j // !zp[-1]:4 zp[2]:4 3.1818181818181817
-int main::k
-int main::k#0 // k zp[2]:6 11.0
 
-zp[1]:2 [ main::i ]
-zp[2]:4 [ main::j ]
-reg byte a [ main::$2 ]
-zp[2]:6 [ main::$4 main::k#0 ]
-reg byte a [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1017
@@ -297,7 +264,7 @@ Score: 1017
 main: {
     .label i = 2
     .label j = 4
-    .label __4 = 6
+    .label main__4 = 6
     .label k = 6
     // __address(0x2) char i=0
     // [0] main::i = 0 -- vbuz1=vbuc1 
@@ -341,9 +308,9 @@ main: {
     // int k = (int)i*2
     // [8] main::$4 = (int)main::i -- vwsz1=_sword_vbuz2 
     lda.z i
-    sta.z __4
+    sta.z main__4
     lda #0
-    sta.z __4+1
+    sta.z main__4+1
     // [9] main::k#0 = main::$4 << 1 -- vwsz1=vwsz1_rol_1 
     asl.z k
     rol.z k+1
@@ -364,3 +331,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i ]
+zp[2]:4 [ main::j ]
+zp[2]:6 [ main::$4 main::k#0 ]
+
+Maximum zeropage register consumed: 6 (0x6)

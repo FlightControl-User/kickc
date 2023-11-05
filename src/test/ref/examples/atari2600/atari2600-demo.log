@@ -106,58 +106,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_COLUBK = 9
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_COLUPF = 8
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE = $2a
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_PF0 = $d
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_PF1 = $e
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_PF2 = $f
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK = 1
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_VSYNC = 0
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC = 2
-__constant char OFFSET_STRUCT_MOS6532_RIOT_INTIM = 4
-__constant char OFFSET_STRUCT_MOS6532_RIOT_TIM64T = $16
-__constant struct MOS6532_RIOT * const RIOT = (struct MOS6532_RIOT *)$280
-__constant const char SINTABLE[$100] = kickasm {{ .fill $100, round(127.5+127.5*sin(2*PI*i/256))
- }}
-__constant struct ATARI_TIA_WRITE * const TIA = (struct ATARI_TIA_WRITE *)0
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-bool main::$0
-bool main::$1
-bool main::$2
-bool main::$3
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) $a0 in *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_PF0) = $a0
 Adding number conversion cast (unumber) $55 in *((char *)TIA+OFFSET_STRUCT_ATARI_TIA_WRITE_PF1) = $55
@@ -374,17 +322,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#0 // 6.588235294117648
-char idx#1 // 11.181818181818182
-void main()
-char main::c
-char main::c#0 // 11.0
-char main::c#1 // 101.0
-char main::c#2 // 89.75
-char main::i
-char main::i#1 // 202.0
-char main::i#2 // 33.666666666666664
 
 Initial phi equivalence classes
 [ idx#1 idx#0 ]
@@ -684,36 +621,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction ldy #0 with TAY
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_COLUBK = 9
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_COLUPF = 8
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_HMOVE = $2a
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_PF0 = $d
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_PF1 = $e
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_PF2 = $f
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_VBLANK = 1
-__constant char OFFSET_STRUCT_ATARI_TIA_WRITE_WSYNC = 2
-__constant char OFFSET_STRUCT_MOS6532_RIOT_INTIM = 4
-__constant char OFFSET_STRUCT_MOS6532_RIOT_TIM64T = $16
-__constant struct MOS6532_RIOT * const RIOT = (struct MOS6532_RIOT *) 640
-__constant const char SINTABLE[$100] = kickasm {{ .fill $100, round(127.5+127.5*sin(2*PI*i/256))
- }}
-__constant struct ATARI_TIA_WRITE * const TIA = (struct ATARI_TIA_WRITE *) 0
-char idx
-char idx#0 // idx zp[1]:128 6.588235294117648
-char idx#1 // idx zp[1]:128 11.181818181818182
-void main()
-char main::c
-char main::c#0 // reg byte x 11.0
-char main::c#1 // reg byte x 101.0
-char main::c#2 // reg byte x 89.75
-char main::i
-char main::i#1 // reg byte y 202.0
-char main::i#2 // reg byte y 33.666666666666664
 
-zp[1]:128 [ idx#1 idx#0 ]
-reg byte y [ main::i#2 main::i#1 ]
-reg byte x [ main::c#2 main::c#0 main::c#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6985
@@ -923,3 +833,9 @@ SINTABLE:
 .fill $100, round(127.5+127.5*sin(2*PI*i/256))
 
 
+
+ZERO PAGE TABLE
+
+zp[1]:128 [ idx#1 idx#0 ]
+
+Maximum zeropage register consumed: 128 (0x80)

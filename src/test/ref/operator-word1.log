@@ -61,44 +61,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-unsigned int main::$0
-unsigned int main::$1
-char main::$10
-char main::$11
-char main::$12
-char main::$13
-char main::$14
-char main::$15
-unsigned int main::$2
-unsigned int main::$3
-unsigned int main::$4
-unsigned int main::$5
-unsigned int main::$6
-char main::$7
-char main::$8
-char main::$9
-__constant unsigned int * const main::SCREEN = (char *)$400
-__loadstore volatile signed char main::bs
-__loadstore volatile char main::bu
-__loadstore volatile long main::ds
-__loadstore volatile unsigned long main::du
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
-char main::i#9
-__loadstore char * volatile main::ptr
-__loadstore volatile int main::ws
-__loadstore volatile unsigned int main::wu
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (char *) 0
@@ -276,12 +238,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::$4 // 4.0
-unsigned int main::$5 // 4.0
-__loadstore volatile long main::ds // 0.4444444444444444
-__loadstore volatile unsigned long main::du // 0.5
-char main::i
 
 Initial phi equivalence classes
 Added variable main::du to live range equivalence class [ main::du ]
@@ -343,8 +299,8 @@ main: {
     .label SCREEN = $400
     .label du = 6
     .label ds = $a
-    .label __4 = 2
-    .label __5 = 4
+    .label main__4 = 2
+    .label main__5 = 4
     // [0] main::du = $1e8480 -- vduz1=vduc1 
     lda #<$1e8480
     sta.z du
@@ -395,23 +351,23 @@ main: {
     sta SCREEN+5*SIZEOF_UNSIGNED_INT+1
     // [8] main::$4 = word1  main::du -- vwuz1=_word1_vduz2 
     lda.z du+2
-    sta.z __4
+    sta.z main__4
     lda.z du+3
-    sta.z __4+1
+    sta.z main__4+1
     // [9] *(main::SCREEN+6*SIZEOF_UNSIGNED_INT) = main::$4 -- _deref_pwuc1=vwuz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
     // [10] main::$5 = word1  main::ds -- vwuz1=_word1_vdsz2 
     lda.z ds+2
-    sta.z __5
+    sta.z main__5
     lda.z ds+3
-    sta.z __5+1
+    sta.z main__5+1
     // [11] *(main::SCREEN+7*SIZEOF_UNSIGNED_INT) = main::$5 -- _deref_pwuc1=vwuz1 
-    lda.z __5
+    lda.z main__5
     sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
+    lda.z main__5+1
     sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
     // [12] *(main::SCREEN+8*SIZEOF_UNSIGNED_INT) = 0 -- _deref_pwuc1=vwuc2 
     lda #<0
@@ -446,20 +402,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-unsigned int main::$4 // zp[2]:2 4.0
-unsigned int main::$5 // zp[2]:4 4.0
-__constant unsigned int * const main::SCREEN = (char *) 1024
-__loadstore volatile long main::ds // zp[4]:10 0.4444444444444444
-__loadstore volatile unsigned long main::du // zp[4]:6 0.5
-char main::i
 
-zp[4]:6 [ main::du ]
-zp[4]:10 [ main::ds ]
-zp[2]:2 [ main::$4 ]
-zp[2]:4 [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 158
@@ -483,8 +428,8 @@ main: {
     .label SCREEN = $400
     .label du = 6
     .label ds = $a
-    .label __4 = 2
-    .label __5 = 4
+    .label main__4 = 2
+    .label main__5 = 4
     // volatile unsigned long du = 2000000
     // [0] main::du = $1e8480 -- vduz1=vduc1 
     lda #<$1e8480
@@ -533,26 +478,26 @@ main: {
     // WORD1(du)
     // [8] main::$4 = word1  main::du -- vwuz1=_word1_vduz2 
     lda.z du+2
-    sta.z __4
+    sta.z main__4
     lda.z du+3
-    sta.z __4+1
+    sta.z main__4+1
     // SCREEN[i++] = WORD1(du)
     // [9] *(main::SCREEN+6*SIZEOF_UNSIGNED_INT) = main::$4 -- _deref_pwuc1=vwuz1 
-    lda.z __4
+    lda.z main__4
     sta SCREEN+6*SIZEOF_UNSIGNED_INT
-    lda.z __4+1
+    lda.z main__4+1
     sta SCREEN+6*SIZEOF_UNSIGNED_INT+1
     // WORD1(ds)
     // [10] main::$5 = word1  main::ds -- vwuz1=_word1_vdsz2 
     lda.z ds+2
-    sta.z __5
+    sta.z main__5
     lda.z ds+3
-    sta.z __5+1
+    sta.z main__5+1
     // SCREEN[i++] = WORD1(ds)
     // [11] *(main::SCREEN+7*SIZEOF_UNSIGNED_INT) = main::$5 -- _deref_pwuc1=vwuz1 
-    lda.z __5
+    lda.z main__5
     sta SCREEN+7*SIZEOF_UNSIGNED_INT
-    lda.z __5+1
+    lda.z main__5+1
     sta SCREEN+7*SIZEOF_UNSIGNED_INT+1
     // SCREEN[i++] = WORD1(ptr)
     // [12] *(main::SCREEN+8*SIZEOF_UNSIGNED_INT) = 0 -- _deref_pwuc1=vwuc2 
@@ -566,3 +511,12 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[4]:6 [ main::du ]
+zp[4]:10 [ main::ds ]
+zp[2]:2 [ main::$4 ]
+zp[2]:4 [ main::$5 ]
+
+Maximum zeropage register consumed: 10 (0xa)

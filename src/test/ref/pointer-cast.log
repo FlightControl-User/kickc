@@ -72,50 +72,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_INT = 2
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-signed char *main::$0
-unsigned int *main::$1
-unsigned int *main::$10
-int *main::$11
-number main::$12
-number main::$13
-number main::$14
-number main::$15
-number main::$16
-number main::$17
-number main::$18
-number main::$19
-int *main::$2
-signed char *main::$20
-unsigned int *main::$21
-int *main::$22
-signed char *main::$23
-unsigned int *main::$24
-int *main::$25
-signed char *main::$26
-unsigned int *main::$27
-int *main::$28
-signed char *main::$29
-signed char *main::$3
-unsigned int *main::$30
-int *main::$31
-unsigned int *main::$4
-int *main::$5
-signed char *main::$6
-unsigned int *main::$7
-int *main::$8
-signed char *main::$9
-__constant signed char sb = -$29
-__constant signed char *sb_screen = (signed char *)$428
-__constant int sw = -$3000
-__constant int *sw_screen = (int *)$478
-__constant char ub = $29
-__constant char *ub_screen = (char *)$400
-__constant unsigned int uw = $3000
-__constant unsigned int *uw_screen = (unsigned int *)$450
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::$20 + 1
 Adding number conversion cast (unumber) 1 in main::$12 = 1 * SIZEOF_UNSIGNED_INT
@@ -322,7 +278,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -456,19 +411,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_INT = 2
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-__constant signed char sb = -$29
-__constant signed char *sb_screen = (signed char *) 1064
-__constant int sw = -$3000
-__constant int *sw_screen = (int *) 1144
-__constant char ub = $29
-__constant char *ub_screen = (char *) 1024
-__constant unsigned int uw = $3000
-__constant unsigned int *uw_screen = (unsigned int *) 1104
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 150
@@ -585,3 +530,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

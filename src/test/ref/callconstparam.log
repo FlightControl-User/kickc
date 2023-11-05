@@ -75,45 +75,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void line(char x0 , char x1)
-bool line::$0
-char line::x
-char line::x#0
-char line::x#1
-char line::x#2
-char line::x#3
-char line::x0
-char line::x0#0
-char line::x0#1
-char line::x0#2
-char line::x1
-char line::x1#0
-char line::x1#1
-char line::x1#2
-char line::x1#3
-char line::x1#4
-void main()
-char *screen
-char *screen#0
-char *screen#1
-char *screen#10
-char *screen#11
-char *screen#12
-char *screen#13
-char *screen#14
-char *screen#15
-char *screen#16
-char *screen#17
-char *screen#18
-char *screen#2
-char *screen#3
-char *screen#4
-char *screen#5
-char *screen#6
-char *screen#7
-char *screen#8
-char *screen#9
 
 Adding number conversion cast (unumber) 1 in line::x0#0 = 1
 Adding number conversion cast (unumber) 2 in line::x1#0 = 2
@@ -230,19 +191,6 @@ line::@2: scope:[line]  from line::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void line(char x0 , char x1)
-char line::x
-char line::x#0 // 11.0
-char line::x#1 // 202.0
-char line::x#2 // 103.75
-char line::x0
-char line::x1
-char line::x1#3 // 16.833333333333332
-void main()
-char *screen
-char *screen#11 // 52.66666666666666
-char *screen#18 // 13.0
-char *screen#3 // 101.0
 
 Initial phi equivalence classes
 [ line::x1#3 ]
@@ -387,24 +335,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void line(char x0 , char x1)
-char line::x
-char line::x#0 // reg byte x 11.0
-char line::x#1 // reg byte x 202.0
-char line::x#2 // reg byte x 103.75
-char line::x0
-char line::x1
-char line::x1#3 // x1 zp[1]:4 16.833333333333332
-void main()
-char *screen
-char *screen#11 // screen zp[2]:2 52.66666666666666
-char *screen#18 // screen zp[2]:2 13.0
-char *screen#3 // screen zp[2]:2 101.0
 
-zp[1]:4 [ line::x1#3 ]
-zp[2]:2 [ screen#18 screen#11 screen#3 ]
-reg byte x [ line::x#2 line::x#0 line::x#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 378
@@ -495,3 +428,10 @@ line: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:4 [ line::x1#3 ]
+zp[2]:2 [ screen#18 screen#11 screen#3 ]
+
+Maximum zeropage register consumed: 4 (0x4)

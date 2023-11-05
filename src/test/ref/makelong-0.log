@@ -47,26 +47,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-bool main::$1
-__constant unsigned long * const main::SCREEN = (unsigned int *)$400
-unsigned int main::hi
-unsigned int main::hi#0
-unsigned int main::hi#1
-unsigned int main::hi#2
-unsigned int main::hi#3
-unsigned long main::i
-unsigned long main::i#0
-unsigned int main::lo
-unsigned int main::lo#0
-unsigned int main::lo#1
-unsigned int main::lo#2
-unsigned int main::lo#3
-unsigned int main::lo#4
-unsigned int main::lo#5
-unsigned int main::lo#6
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::lo#2 < $64
 Adding number conversion cast (unumber) $64 in main::$1 = main::hi#2 < $64
@@ -142,15 +122,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::hi
-unsigned int main::hi#1 // 202.0
-unsigned int main::hi#2 // 101.0
-unsigned long main::i
-unsigned long main::i#0 // 202.0
-unsigned int main::lo
-unsigned int main::lo#1 // 22.0
-unsigned int main::lo#2 // 19.142857142857142
 
 Initial phi equivalence classes
 [ main::lo#2 main::lo#1 ]
@@ -301,21 +272,9 @@ Relabelling long label __b2_from___b1 to __b4
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
-void main()
-__constant unsigned long * const main::SCREEN = (unsigned int *) 1024
-unsigned int main::hi
-unsigned int main::hi#1 // hi zp[2]:2 202.0
-unsigned int main::hi#2 // hi zp[2]:2 101.0
-unsigned long main::i
-unsigned long main::i#0 // i zp[4]:4 202.0
-unsigned int main::lo
-unsigned int main::lo#1 // lo zp[2]:8 22.0
-unsigned int main::lo#2 // lo zp[2]:8 19.142857142857142
 
-zp[2]:8 [ main::lo#2 main::lo#1 ]
-zp[2]:2 [ main::hi#2 main::hi#1 ]
-zp[4]:4 [ main::i#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 9221
@@ -418,3 +377,11 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:8 [ main::lo#2 main::lo#1 ]
+zp[2]:2 [ main::hi#2 main::hi#1 ]
+zp[4]:4 [ main::i#0 ]
+
+Maximum zeropage register consumed: 8 (0x8)

@@ -35,21 +35,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::$3
-char main::$4
-char main::$5
-__constant char * const main::SCREEN = (char *)$400+$28*6
-unsigned int *main::wp
-unsigned int *main::wp#0
-unsigned int *main::wp#1
-unsigned int *main::wp#2
-unsigned int *main::wp#3
 
 Adding number conversion cast (unumber) $28*6 in 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::$0
@@ -144,14 +129,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char main::$2 // 4.0
-char main::$3 // 4.0
-char main::$4 // 4.0
-char main::$5 // 4.0
-unsigned int *main::wp
 
 Initial phi equivalence classes
 Added variable main::$0 to live range equivalence class [ main::$0 ]
@@ -250,24 +227,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-char main::$2 // reg byte a 4.0
-char main::$3 // reg byte a 4.0
-char main::$4 // reg byte a 4.0
-char main::$5 // reg byte a 4.0
-__constant char * const main::SCREEN = (char *) 1024+$28*6
-unsigned int *main::wp
 
-reg byte a [ main::$0 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
@@ -332,3 +294,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -1,10 +1,3 @@
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-char *main::bp
-__constant char *main::bp#0 = (char *)main::vp#0 // bp
-void *main::vp
-__constant void *main::vp#0 = (void *)main::wp // vp
-__loadstore volatile unsigned int main::w // zp[2]:2 20.0
-__constant unsigned int *main::wp = &main::w
 
-zp[2]:2 [ main::w ]
+
+Maximum zeropage register consumed: 0 (0x0)

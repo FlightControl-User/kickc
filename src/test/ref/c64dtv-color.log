@@ -58,29 +58,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant const char DTV_BADLINE_OFF = $20
-__constant const char DTV_BORDER_OFF = 2
-__constant char * const DTV_CONTROL = (char *)$d03c
-__constant char * const DTV_FEATURE = (char *)$d03f
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant const char DTV_HIGHCOLOR = 4
-__constant char * const DTV_PALETTE = (char *)$d200
-__constant char * const RASTER = (char *)$d012
-void __start()
-void main()
-bool main::$0
-bool main::$2
-bool main::$4
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-__constant char main::palette[$10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, $a, $b, $c, $d, $e, $f }
-char main::r
-char main::r#0
-char main::r#1
-char main::r#2
 
 Adding number conversion cast (unumber) $40 in main::$0 = *RASTER != $40
 Adding number conversion cast (unumber) 0 in *BG_COLOR = 0
@@ -186,13 +163,6 @@ main::@4: scope:[main]  from main::@3 main::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::c
-char main::c#1 // 151.5
-char main::c#2 // 201.99999999999997
-char main::r
-char main::r#1 // 151.5
-char main::r#2 // 67.33333333333333
 
 Initial phi equivalence classes
 [ main::r#2 main::r#1 ]
@@ -374,27 +344,9 @@ Removing instruction jmp __b4
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant const char DTV_BADLINE_OFF = $20
-__constant const char DTV_BORDER_OFF = 2
-__constant char * const DTV_CONTROL = (char *) 53308
-__constant char * const DTV_FEATURE = (char *) 53311
-__constant const char DTV_FEATURE_ENABLE = 1
-__constant const char DTV_HIGHCOLOR = 4
-__constant char * const DTV_PALETTE = (char *) 53760
-__constant char * const RASTER = (char *) 53266
-void main()
-char main::c
-char main::c#1 // reg byte x 151.5
-char main::c#2 // reg byte x 201.99999999999997
-__constant char main::palette[$10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, $a, $b, $c, $d, $e, $f }
-char main::r
-char main::r#1 // reg byte x 151.5
-char main::r#2 // reg byte x 67.33333333333333
 
-reg byte x [ main::r#2 main::r#1 ]
-reg byte x [ main::c#2 main::c#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 10174
@@ -522,3 +474,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

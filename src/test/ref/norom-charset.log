@@ -118,82 +118,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *CHARSET = (char *)$3000
-__constant char *SCREEN = (char *)$400
-__constant char SIZEOF_UNSIGNED_INT = 2
-__constant char *VICII_MEMORY = (char *)$d018
-void __start()
-__constant unsigned int charset_spec_row[] = { $f7da, $f7de, $f24e, $d6de }
-void gen_char3(char *dst , unsigned int spec)
-char gen_char3::$0
-number gen_char3::$1
-bool gen_char3::$2
-bool gen_char3::$3
-number gen_char3::$4
-number gen_char3::$5
-number gen_char3::$6
-bool gen_char3::$7
-bool gen_char3::$8
-char gen_char3::b
-char gen_char3::b#0
-char gen_char3::b#1
-char gen_char3::b#2
-char gen_char3::b#3
-char gen_char3::b#4
-char gen_char3::b#5
-char gen_char3::b#6
-char gen_char3::c
-char gen_char3::c#0
-char gen_char3::c#1
-char gen_char3::c#2
-char gen_char3::c#3
-char gen_char3::c#4
-char *gen_char3::dst
-char *gen_char3::dst#0
-char *gen_char3::dst#1
-char *gen_char3::dst#2
-char *gen_char3::dst#3
-char *gen_char3::dst#4
-char *gen_char3::dst#5
-char *gen_char3::dst#6
-char gen_char3::r
-char gen_char3::r#0
-char gen_char3::r#1
-char gen_char3::r#2
-char gen_char3::r#3
-char gen_char3::r#4
-char gen_char3::r#5
-char gen_char3::r#6
-unsigned int gen_char3::spec
-unsigned int gen_char3::spec#0
-unsigned int gen_char3::spec#1
-unsigned int gen_char3::spec#2
-unsigned int gen_char3::spec#3
-unsigned int gen_char3::spec#4
-unsigned int gen_char3::spec#5
-unsigned int gen_char3::spec#6
-unsigned int gen_char3::spec#7
-void main()
-number main::$1
-number main::$2
-number main::$3
-bool main::$4
-char *main::$6
-char main::$7
-unsigned int main::$8
-unsigned int main::$9
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-char main::c#4
-char *main::charset
-char *main::charset#0
-char *main::charset#1
-char *main::charset#2
-char *main::charset#3
-char *main::charset#4
 
 Adding number conversion cast (unumber) 8 in main::charset#0 = CHARSET + 8
 Adding number conversion cast (unumber) 4 in main::$4 = main::c#2 != 4
@@ -435,35 +359,6 @@ gen_char3::@return: scope:[gen_char3]  from gen_char3::@5
 
 
 VARIABLE REGISTER WEIGHTS
-void gen_char3(char *dst , unsigned int spec)
-char gen_char3::$0 // 200002.0
-char gen_char3::$1 // 200002.0
-char gen_char3::b
-char gen_char3::b#1 // 52500.75
-char gen_char3::b#2 // 200002.0
-char gen_char3::b#3 // 300003.0
-char gen_char3::b#4 // 75000.75
-char gen_char3::c
-char gen_char3::c#1 // 150001.5
-char gen_char3::c#2 // 25000.25
-char *gen_char3::dst
-char *gen_char3::dst#0 // 588.9411764705882
-char gen_char3::r
-char gen_char3::r#1 // 15001.5
-char gen_char3::r#6 // 2500.25
-unsigned int gen_char3::spec
-unsigned int gen_char3::spec#0 // 56.0
-unsigned int gen_char3::spec#1 // 35000.5
-unsigned int gen_char3::spec#2 // 44286.28571428572
-unsigned int gen_char3::spec#4 // 20103.0
-void main()
-char main::$7 // 11.0
-char main::c
-char main::c#1 // 22.0
-char main::c#2 // 6.285714285714286
-char *main::charset
-char *main::charset#1 // 11.0
-char *main::charset#2 // 5.5
 
 Initial phi equivalence classes
 [ main::c#2 main::c#1 ]
@@ -761,50 +656,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *CHARSET = (char *) 12288
-__constant char *SCREEN = (char *) 1024
-__constant char *VICII_MEMORY = (char *) 53272
-__constant unsigned int charset_spec_row[] = { $f7da, $f7de, $f24e, $d6de }
-void gen_char3(char *dst , unsigned int spec)
-char gen_char3::$0 // reg byte a 200002.0
-char gen_char3::$1 // reg byte a 200002.0
-char gen_char3::b
-char gen_char3::b#1 // reg byte y 52500.75
-char gen_char3::b#2 // reg byte y 200002.0
-char gen_char3::b#3 // reg byte y 300003.0
-char gen_char3::b#4 // reg byte y 75000.75
-char gen_char3::c
-char gen_char3::c#1 // reg byte x 150001.5
-char gen_char3::c#2 // reg byte x 25000.25
-char *gen_char3::dst
-char *gen_char3::dst#0 // dst zp[2]:5 588.9411764705882
-char gen_char3::r
-char gen_char3::r#1 // r zp[1]:4 15001.5
-char gen_char3::r#6 // r zp[1]:4 2500.25
-unsigned int gen_char3::spec
-unsigned int gen_char3::spec#0 // spec zp[2]:2 56.0
-unsigned int gen_char3::spec#1 // spec zp[2]:2 35000.5
-unsigned int gen_char3::spec#2 // spec zp[2]:2 44286.28571428572
-unsigned int gen_char3::spec#4 // spec zp[2]:2 20103.0
-void main()
-char main::$7 // reg byte x 11.0
-char main::c
-char main::c#1 // c zp[1]:7 22.0
-char main::c#2 // c zp[1]:7 6.285714285714286
-char *main::charset
-char *main::charset#1 // charset zp[2]:5 11.0
-char *main::charset#2 // charset zp[2]:5 5.5
 
-zp[1]:7 [ main::c#2 main::c#1 ]
-zp[2]:5 [ main::charset#2 main::charset#1 gen_char3::dst#0 ]
-zp[1]:4 [ gen_char3::r#6 gen_char3::r#1 ]
-zp[2]:2 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
-reg byte x [ gen_char3::c#2 gen_char3::c#1 ]
-reg byte y [ gen_char3::b#3 gen_char3::b#4 gen_char3::b#1 gen_char3::b#2 ]
-reg byte x [ main::$7 ]
-reg byte a [ gen_char3::$0 ]
-reg byte a [ gen_char3::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 45574
@@ -977,3 +831,12 @@ gen_char3: {
   // The 5x3 char is stored as 5x 3-bit rows followed by a zero. %aaabbbcc cdddeee0
   charset_spec_row: .word $f7da, $f7de, $f24e, $d6de
 
+
+ZERO PAGE TABLE
+
+zp[1]:7 [ main::c#2 main::c#1 ]
+zp[2]:5 [ main::charset#2 main::charset#1 gen_char3::dst#0 ]
+zp[1]:4 [ gen_char3::r#6 gen_char3::r#1 ]
+zp[2]:2 [ gen_char3::spec#2 gen_char3::spec#4 gen_char3::spec#0 gen_char3::spec#1 ]
+
+Maximum zeropage register consumed: 7 (0x7)

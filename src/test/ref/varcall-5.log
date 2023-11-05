@@ -56,29 +56,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct Cols * const COLS = (struct Cols * const )$d020
-__constant char OFFSET_STRUCT_COLS_BG = 1
-__constant char OFFSET_STRUCT_COLS_BORDER = 0
-__constant char SIZEOF_STRUCT_COLS = 2
-void __start()
-__loadstore struct Cols a = {}
-void main()
-char main::$0_bg
-char main::$0_border
-char main::$1_bg
-char main::$1_border
-__varcall struct Cols make(char v)
-char make::$0
-char make::c_bg
-char make::c_bg#0
-char make::c_bg#1
-char make::c_border
-char make::c_border#0
-char make::c_border#1
-__loadstore struct Cols make::return
-__loadstore char make::return_bg
-__loadstore char make::return_border
-__loadstore char make::v
 
 Adding number conversion cast (unumber) 1 in make::v = 1
 Adding number conversion cast (unumber) 2 in make::v = 2
@@ -160,21 +137,6 @@ make::@return: scope:[make]  from make
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore struct Cols a = {}
-void main()
-char main::$0_bg // 2.0
-char main::$0_border // 2.0
-char main::$1_bg // 2.0
-char main::$1_border // 2.0
-__varcall struct Cols make(char v)
-char make::$0 // 22.0
-char make::c_bg
-char make::c_bg#1 // 11.0
-char make::c_border
-char make::c_border#1 // 7.333333333333333
-__loadstore char make::return_bg // 2.5
-__loadstore char make::return_border // 3.0
-__loadstore char make::v // 12.333333333333332
 
 Initial phi equivalence classes
 Added variable make::v to live range equivalence class [ make::v ]
@@ -360,37 +322,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct Cols * const COLS = (struct Cols *) 53280
-__constant char OFFSET_STRUCT_COLS_BG = 1
-__constant char SIZEOF_STRUCT_COLS = 2
-__loadstore struct Cols a = {} // mem[2]
-void main()
-char main::$0_bg // reg byte a 2.0
-char main::$0_border // reg byte x 2.0
-char main::$1_bg // reg byte a 2.0
-char main::$1_border // reg byte x 2.0
-__varcall struct Cols make(char v)
-char make::$0 // reg byte a 22.0
-char make::c_bg
-char make::c_bg#1 // reg byte a 11.0
-char make::c_border
-char make::c_border#1 // reg byte x 7.333333333333333
-__loadstore char make::return_bg // zp[1]:4 2.5
-__loadstore char make::return_border // zp[1]:3 3.0
-__loadstore char make::v // zp[1]:2 12.333333333333332
 
-zp[1]:2 [ make::v ]
-reg byte x [ main::$0_border ]
-reg byte a [ main::$0_bg ]
-reg byte x [ main::$1_border ]
-reg byte a [ main::$1_bg ]
-reg byte x [ make::c_border#1 ]
-reg byte a [ make::$0 ]
-reg byte a [ make::c_bg#1 ]
-zp[1]:3 [ make::return_border ]
-zp[1]:4 [ make::return_bg ]
-mem[2] [ a ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 107
@@ -494,3 +428,11 @@ make: {
 .segment Data
   a: .fill SIZEOF_STRUCT_COLS, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ make::v ]
+zp[1]:3 [ make::return_border ]
+zp[1]:4 [ make::return_bg ]
+
+Maximum zeropage register consumed: 4 (0x4)

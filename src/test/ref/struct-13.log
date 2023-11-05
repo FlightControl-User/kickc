@@ -23,12 +23,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-__loadstore struct Point point = {}
 
 Adding number conversion cast (unumber) 2 in *((char *)&point+OFFSET_STRUCT_POINT_X) = 2
 Adding number conversion cast (unumber) 3 in *((char *)&point+OFFSET_STRUCT_POINT_Y) = 3
@@ -82,8 +76,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore struct Point point = {}
 
 Initial phi equivalence classes
 Added variable point to live range equivalence class [ point ]
@@ -154,14 +146,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__loadstore struct Point point = {} // mem[2]
 
-mem[2] [ point ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 34
@@ -209,3 +196,8 @@ main: {
 .segment Data
   point: .fill SIZEOF_STRUCT_POINT, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

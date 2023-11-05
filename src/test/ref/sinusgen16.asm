@@ -101,7 +101,7 @@ main: {
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
 // void sin16s_gen(__zp($1a) int *sintab, unsigned int wavelength)
 sin16s_gen: {
-    .label __2 = $18
+    .label sin16s_gen__2 = $18
     .label step = $20
     .label sintab = $1a
     // u[4.28]
@@ -152,10 +152,10 @@ sin16s_gen: {
     jsr sin16s
     // *sintab++ = sin16s(x)
     ldy #0
-    lda.z __2
+    lda.z sin16s_gen__2
     sta (sintab),y
     iny
-    lda.z __2+1
+    lda.z sin16s_gen__2+1
     sta (sintab),y
     // *sintab++ = sin16s(x);
     lda #SIZEOF_INT
@@ -291,7 +291,7 @@ div32u16u: {
 // result: signed int sin(x) s[0.15] - using the full range  -$7fff - $7fff
 // __zp($18) int sin16s(__zp($14) unsigned long x)
 sin16s: {
-    .label __4 = 2
+    .label sin16s__4 = 2
     .label x = $14
     .label return = $18
     .label x1 = $c
@@ -374,29 +374,29 @@ sin16s: {
     // x<<3
     lda.z x
     asl
-    sta.z __4
+    sta.z sin16s__4
     lda.z x+1
     rol
-    sta.z __4+1
+    sta.z sin16s__4+1
     lda.z x+2
     rol
-    sta.z __4+2
+    sta.z sin16s__4+2
     lda.z x+3
     rol
-    sta.z __4+3
-    asl.z __4
-    rol.z __4+1
-    rol.z __4+2
-    rol.z __4+3
-    asl.z __4
-    rol.z __4+1
-    rol.z __4+2
-    rol.z __4+3
+    sta.z sin16s__4+3
+    asl.z sin16s__4
+    rol.z sin16s__4+1
+    rol.z sin16s__4+2
+    rol.z sin16s__4+3
+    asl.z sin16s__4
+    rol.z sin16s__4+1
+    rol.z sin16s__4+2
+    rol.z sin16s__4+3
     // unsigned int x1 = WORD1(x<<3)
     // sinx = x - x^3/6 + x5/128;
-    lda.z __4+2
+    lda.z sin16s__4+2
     sta.z x1
-    lda.z __4+3
+    lda.z sin16s__4+3
     sta.z x1+1
     // unsigned int x2 = mulu16_sel(x1, x1, 0)
     lda.z x1
@@ -633,8 +633,8 @@ divr16u: {
 // The select parameter indicates how many of the highest bits of the 32-bit result to skip
 // __zp($a) unsigned int mulu16_sel(__zp($e) unsigned int v1, __zp($10) unsigned int v2, __register(X) char select)
 mulu16_sel: {
-    .label __0 = 2
-    .label __1 = 2
+    .label mulu16_sel__0 = 2
+    .label mulu16_sel__1 = 2
     .label v1 = $e
     .label v2 = $10
     .label return = $a
@@ -649,17 +649,17 @@ mulu16_sel: {
     cpx #0
     beq !e+
   !:
-    asl.z __1
-    rol.z __1+1
-    rol.z __1+2
-    rol.z __1+3
+    asl.z mulu16_sel__1
+    rol.z mulu16_sel__1+1
+    rol.z mulu16_sel__1+2
+    rol.z mulu16_sel__1+3
     dex
     bne !-
   !e:
     // WORD1(mul16u(v1, v2)<<select)
-    lda.z __1+2
+    lda.z mulu16_sel__1+2
     sta.z return
-    lda.z __1+3
+    lda.z mulu16_sel__1+3
     sta.z return+1
     // }
     rts

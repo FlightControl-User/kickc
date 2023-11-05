@@ -60,22 +60,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d020
-__constant char * const CIA1_INTERRUPT = (char *)$dc0d
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant char * const IRQ_ENABLE = (char *)$d01a
-__constant const char IRQ_RASTER = 1
-__constant char * const IRQ_STATUS = (char *)$d019
-__constant void (** const KERNEL_IRQ)() = (void (**)())$314
-__constant char * const RASTER = (char *)$d012
-__constant char * const VICII_CONTROL1 = (char *)$d011
-void __start()
-__interrupt(rom_min_c64) void irq()
-bool irq::$1
-bool irq::$2
-void main()
-bool main::$0
-bool main::$1
 
 Adding number conversion cast (unumber) $7f in *VICII_CONTROL1 = *VICII_CONTROL1 & $7f
 Adding number conversion cast (unumber) $fd in *RASTER = $fd
@@ -177,8 +161,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -318,19 +300,9 @@ Removing instruction __b1:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53280
-__constant char * const CIA1_INTERRUPT = (char *) 56333
-__constant const char CIA_INTERRUPT_CLEAR = $7f
-__constant char * const IRQ_ENABLE = (char *) 53274
-__constant const char IRQ_RASTER = 1
-__constant char * const IRQ_STATUS = (char *) 53273
-__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
-__constant char * const RASTER = (char *) 53266
-__constant char * const VICII_CONTROL1 = (char *) 53265
-__interrupt(rom_min_c64) void irq()
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 978
@@ -432,3 +404,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

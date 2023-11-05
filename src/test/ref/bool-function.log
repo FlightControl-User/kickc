@@ -64,37 +64,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-bool isSet(char i , bool b)
-number isSet::$0
-bool isSet::$1
-bool isSet::$2
-bool isSet::b
-bool isSet::b#0
-bool isSet::b#1
-char isSet::i
-char isSet::i#0
-char isSet::i#1
-bool isSet::return
-bool isSet::return#0
-bool isSet::return#1
-bool isSet::return#2
-bool isSet::return#3
-bool isSet::return#4
-void main()
-number main::$0
-bool main::$1
-bool main::$2
-bool main::$3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-__constant char *main::screen = (char *)$400
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#2 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#2 & (unumber)1
@@ -201,22 +170,6 @@ isSet::@return: scope:[isSet]  from isSet
 
 
 VARIABLE REGISTER WEIGHTS
-bool isSet(char i , bool b)
-char isSet::$0 // 202.0
-bool isSet::$1 // 202.0
-bool isSet::b
-bool isSet::b#0 // 28.0
-char isSet::i
-char isSet::i#0 // 112.0
-bool isSet::return
-bool isSet::return#0 // 22.0
-bool isSet::return#1 // 37.33333333333333
-void main()
-char main::$0 // 22.0
-bool main::$2 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 6.6
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -405,34 +358,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-bool isSet(char i , bool b)
-char isSet::$0 // reg byte a 202.0
-bool isSet::$1 // reg byte a 202.0
-bool isSet::b
-bool isSet::b#0 // reg byte y 28.0
-char isSet::i
-char isSet::i#0 // reg byte a 112.0
-bool isSet::return
-bool isSet::return#0 // reg byte a 22.0
-bool isSet::return#1 // reg byte a 37.33333333333333
-void main()
-char main::$0 // reg byte a 22.0
-bool main::$2 // reg byte a 22.0
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 6.6
-__constant char *main::screen = (char *) 1024
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$0 ]
-reg byte y [ isSet::b#0 ]
-reg byte a [ isSet::i#0 ]
-reg byte a [ isSet::return#0 ]
-reg byte a [ main::$2 ]
-reg byte a [ isSet::$0 ]
-reg byte a [ isSet::$1 ]
-reg byte a [ isSet::return#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 551
@@ -533,3 +461,8 @@ isSet: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

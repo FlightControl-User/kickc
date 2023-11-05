@@ -1,20 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-__constant char henry_initials[$40] = "hg"
-char idx
-char idx#12 // reg byte x 84.0
-char idx#14 // reg byte x 3.25
-char idx#20 // reg byte x 13.0
-char idx#3 // reg byte x 101.0
-__constant char jesper_initials[$40] = "jg"
-void main()
-void print_person(unsigned long person_id , char *person_initials)
-char print_person::i
-char print_person::i#1 // reg byte y 202.0
-char print_person::i#2 // reg byte y 101.0
-unsigned long print_person::person_id
-char *print_person::person_initials
-char *print_person::person_initials#4 // person_initials zp[2]:2 33.666666666666664
 
-zp[2]:2 [ print_person::person_initials#4 ]
-reg byte y [ print_person::i#2 print_person::i#1 ]
-reg byte x [ idx#12 idx#20 idx#14 idx#3 ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -60,22 +60,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void model_ma_mem()
-bool model_ma_mem::$0
-__loadstore char model_ma_mem::i
-__loadstore char *model_ma_mem::screen
-void model_ssa_zp()
-bool model_ssa_zp::$0
-char model_ssa_zp::i
-char model_ssa_zp::i#0
-char model_ssa_zp::i#1
-char model_ssa_zp::i#2
-char *model_ssa_zp::screen
-char *model_ssa_zp::screen#0
-char *model_ssa_zp::screen#1
-char *model_ssa_zp::screen#2
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (char *) 1064
@@ -175,17 +159,6 @@ model_ssa_zp::@return: scope:[model_ssa_zp]  from model_ssa_zp::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void model_ma_mem()
-__loadstore char model_ma_mem::i // 62.8
-__loadstore char *model_ma_mem::screen // 52.33333333333333
-void model_ssa_zp()
-char model_ssa_zp::i
-char model_ssa_zp::i#1 // 151.5
-char model_ssa_zp::i#2 // 67.33333333333333
-char *model_ssa_zp::screen
-char *model_ssa_zp::screen#1 // 67.33333333333333
-char *model_ssa_zp::screen#2 // 151.5
 
 Initial phi equivalence classes
 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ]
@@ -376,23 +349,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-void model_ma_mem()
-__loadstore char model_ma_mem::i // mem[1] 62.8
-__loadstore char *model_ma_mem::screen // mem[2] 52.33333333333333
-void model_ssa_zp()
-char model_ssa_zp::i
-char model_ssa_zp::i#1 // reg byte x 151.5
-char model_ssa_zp::i#2 // reg byte x 67.33333333333333
-char *model_ssa_zp::screen
-char *model_ssa_zp::screen#1 // screen zp[2]:2 67.33333333333333
-char *model_ssa_zp::screen#2 // screen zp[2]:2 151.5
 
-zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ]
-reg byte x [ model_ssa_zp::i#2 model_ssa_zp::i#1 ]
-mem[2] [ model_ma_mem::screen ]
-mem[1] [ model_ma_mem::i ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 988
@@ -515,3 +474,9 @@ model_ssa_zp: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ model_ssa_zp::screen#2 model_ssa_zp::screen#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

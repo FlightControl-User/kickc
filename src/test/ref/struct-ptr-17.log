@@ -78,48 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant struct Point * const SCREEN = (struct Point *)$400
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-struct Point get(char i)
-char get::i
-char get::i#0
-char get::i#1
-char get::i#2
-char get::p_x
-char get::p_x#0
-__constant char get::p_y = 7
-struct Point get::return
-struct Point get::return#0
-struct Point get::return#1
-char get::return_x
-char get::return_x#0
-char get::return_x#1
-char get::return_x#2
-char get::return_x#3
-char get::return_x#4
-char get::return_x#5
-char get::return_y
-char get::return_y#0
-char get::return_y#1
-char get::return_y#2
-char get::return_y#3
-char get::return_y#4
-char get::return_y#5
-void main()
-char main::$0_x
-char main::$0_y
-char main::$1_x
-char main::$1_y
-bool main::$2
-char main::$3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) 0 in get::i#0 = 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -239,23 +197,6 @@ get::@return: scope:[get]  from get
 
 
 VARIABLE REGISTER WEIGHTS
-struct Point get(char i)
-char get::i
-char get::i#1 // 22.0
-char get::p_x
-struct Point get::return
-char get::return_x
-char get::return_x#0 // 4.0
-char get::return_x#1 // 22.0
-char get::return_x#2 // 6.0
-char get::return_y
-void main()
-char main::$0_x // 4.0
-char main::$1_x // 11.0
-char main::$3 // 16.5
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 5.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -333,7 +274,7 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1_x = 2
+    .label main__1_x = 2
     // [1] call get
     // [17] phi from main to get [phi:main->get]
   get_from_main:
@@ -373,13 +314,13 @@ main: {
     // main::@3
   __b3:
     // [10] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // [11] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [12] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #get.p_y
@@ -429,35 +370,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant struct Point * const SCREEN = (struct Point *) 1024
-struct Point get(char i)
-char get::i
-char get::i#1 // reg byte a 22.0
-char get::p_x
-__constant char get::p_y = 7
-struct Point get::return
-char get::return_x
-char get::return_x#0 // reg byte a 4.0
-char get::return_x#1 // reg byte a 22.0
-char get::return_x#2 // reg byte a 6.0
-char get::return_y
-void main()
-char main::$0_x // reg byte a 4.0
-char main::$1_x // zp[1]:2 11.0
-char main::$3 // reg byte x 16.5
-char main::i
-char main::i#1 // reg byte y 16.5
-char main::i#2 // reg byte y 5.5
 
-reg byte y [ main::i#2 main::i#1 ]
-reg byte a [ get::return_x#2 get::i#1 ]
-reg byte a [ get::return_x#0 ]
-reg byte a [ main::$0_x ]
-reg byte a [ get::return_x#1 ]
-zp[1]:2 [ main::$1_x ]
-reg byte x [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 381
@@ -479,7 +394,7 @@ Score: 381
 .segment Code
   // main
 main: {
-    .label __1_x = 2
+    .label main__1_x = 2
     // get(0)
     // [1] call get
     // [17] phi from main to get [phi:main->get]
@@ -514,14 +429,14 @@ main: {
     // [9] get::return_x#1 = get::return_x#2
     // main::@3
     // [10] main::$1_x = get::return_x#1 -- vbuz1=vbuaa 
-    sta.z __1_x
+    sta.z main__1_x
     // SCREEN[i] = get(i)
     // [11] main::$3 = main::i#2 << 1 -- vbuxx=vbuyy_rol_1 
     tya
     asl
     tax
     // [12] ((char *)SCREEN)[main::$3] = main::$1_x -- pbuc1_derefidx_vbuxx=vbuz1 
-    lda.z __1_x
+    lda.z main__1_x
     sta SCREEN,x
     // [13] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = get::p_y -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #get.p_y
@@ -547,3 +462,9 @@ get: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::$1_x ]
+
+Maximum zeropage register consumed: 2 (0x2)

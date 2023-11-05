@@ -27,17 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char ARR1[$130] = { fill( $130, 0) }
-__constant char ARR2[] = { 1, 2, 3 }
-void __start()
-void main()
-number main::$1
-unsigned int main::$2
-number main::$3
-unsigned int main::i
-unsigned int main::i#0
-char main::j
-char main::j#0
 
 Adding number conversion cast (unumber) 1 in main::$1 = main::i#0 - 1
 Adding number conversion cast (unumber) main::$1 in main::$1 = main::i#0 - (unumber)1
@@ -128,9 +117,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-unsigned int main::i
-char main::j
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -189,16 +175,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char ARR1[$130] = { fill( $130, 0) }
-__constant char ARR2[] = { 1, 2, 3 }
-__constant char SIZEOF_CHAR = 1
-void main()
-unsigned int main::i
-__constant unsigned int main::i#0 = $130*SIZEOF_CHAR // i
-char main::j
-__constant char main::j#0 = 3*SIZEOF_CHAR // j
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 16
@@ -237,3 +216,8 @@ main: {
   ARR1: .fill $130, 0
   ARR2: .byte 1, 2, 3
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

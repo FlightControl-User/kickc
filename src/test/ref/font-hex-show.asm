@@ -42,7 +42,7 @@ main: {
 // Make charset from proto chars
 // void init_font_hex(__zp(5) char *charset)
 init_font_hex: {
-    .label __0 = 3
+    .label init_font_hex__0 = 3
     .label idx = 2
     .label proto_lo = 7
     .label charset = 5
@@ -83,14 +83,14 @@ init_font_hex: {
     asl
     asl
     asl
-    sta.z __0
+    sta.z init_font_hex__0
     // proto_lo[i]<<1
     txa
     tay
     lda (proto_lo),y
     asl
     // proto_hi[i]<<4 | proto_lo[i]<<1
-    ora.z __0
+    ora.z init_font_hex__0
     // charset[idx++] = proto_hi[i]<<4 | proto_lo[i]<<1
     ldy.z idx
     sta (charset),y

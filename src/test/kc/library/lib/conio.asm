@@ -4,16 +4,12 @@
   // Upstart
 .cpu _65c02
   
-#if __conio__
+#if __asm_import__
 #else
-.segmentdef Basic                   [start=$0801]
 .segmentdef Code                    [start=$80d]
 .segmentdef CodeConIO               [startAfter="Code"]
 .segmentdef Data                    [startAfter="CodeConIO"]
 .segmentdef DataConIO               [startAfter="Data"]
-
-.segment Basic
-:BasicUpstart(__start)
 #endif
   // Global Constants & labels
   .const WHITE = 1
@@ -82,117 +78,163 @@ __start: {
     // __start::@1
     // #pragma constructor_for(conio_x16_init, cputc, clrscr, cscroll)
     // [4] call conio_x16_init
-    // [38] phi from __start::@1 to conio_x16_init [phi:__start::@1->conio_x16_init]
+    // [6] phi from __start::@1 to conio_x16_init [phi:__start::@1->conio_x16_init]
     jsr conio_x16_init
     // __start::@return
     // [5] return 
     rts
 }
 .segment CodeConIO
-  // screenlayer1
-// Set the layer with which the conio will interact.
-screenlayer1: {
-    // screenlayer(1, *VERA_L1_MAPBASE, *VERA_L1_CONFIG)
-    // [6] screenlayer::mapbase#1 = *VERA_L1_MAPBASE -- vbum1=_deref_pbuc1 
-    lda VERA_L1_MAPBASE
-    sta screenlayer.mapbase
-    // [7] screenlayer::config#1 = *VERA_L1_CONFIG -- vbum1=_deref_pbuc1 
-    lda VERA_L1_CONFIG
-    sta screenlayer.config
-    // [8] call screenlayer
-    // [231] phi from screenlayer1 to screenlayer [phi:screenlayer1->screenlayer]
-    // [231] phi screenlayer::config#2 = screenlayer::config#1 [phi:screenlayer1->screenlayer#0] -- register_copy 
-    // [231] phi screenlayer::mapbase#2 = screenlayer::mapbase#1 [phi:screenlayer1->screenlayer#1] -- register_copy 
-    jsr screenlayer
-    // screenlayer1::@return
+  // conio_x16_init
+/// Set initial screen values.
+conio_x16_init: {
+    // screenlayer1()
+    // [7] call screenlayer1
+    jsr screenlayer1
+    // conio_x16_init::@1
+    // textcolor(CONIO_TEXTCOLOR_DEFAULT)
+    // [8] stackpush(char) = WHITE -- _stackpushbyte_=vbuc1 
+    lda #WHITE
+    pha
+    // [9] callexecute textcolor  -- call_vprc1 
+    jsr textcolor
+    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+    pla
+    // bgcolor(CONIO_BACKCOLOR_DEFAULT)
+    // [11] stackpush(char) = BLUE -- _stackpushbyte_=vbuc1 
+    lda #BLUE
+    pha
+    // [12] callexecute bgcolor  -- call_vprc1 
+    jsr bgcolor
+    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+    pla
+    // cursor(0)
+    // [14] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
+    lda #0
+    pha
+    // [15] callexecute cursor  -- call_vprc1 
+    jsr cursor
+    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
+    pla
+    // cbm_k_plot_get()
+    // [17] call cbm_k_plot_get
+    jsr cbm_k_plot_get
+    // [18] cbm_k_plot_get::return#2 = cbm_k_plot_get::return#0
+    // conio_x16_init::@2
+    // [19] conio_x16_init::$4 = cbm_k_plot_get::return#2
+    // BYTE1(cbm_k_plot_get())
+    // [20] conio_x16_init::$5 = byte1  conio_x16_init::$4 -- vbum1=_byte1_vwum2 
+    lda conio_x16_init__4+1
+    sta conio_x16_init__5
+    // __conio.cursor_x = BYTE1(cbm_k_plot_get())
+    // [21] *((char *)&__conio) = conio_x16_init::$5 -- _deref_pbuc1=vbum1 
+    sta __conio
+    // cbm_k_plot_get()
+    // [22] call cbm_k_plot_get
+    jsr cbm_k_plot_get
+    // [23] cbm_k_plot_get::return#3 = cbm_k_plot_get::return#0
+    // conio_x16_init::@3
+    // [24] conio_x16_init::$6 = cbm_k_plot_get::return#3
+    // BYTE0(cbm_k_plot_get())
+    // [25] conio_x16_init::$7 = byte0  conio_x16_init::$6 -- vbum1=_byte0_vwum2 
+    lda conio_x16_init__6
+    sta conio_x16_init__7
+    // __conio.cursor_y = BYTE0(cbm_k_plot_get())
+    // [26] *((char *)&__conio+1) = conio_x16_init::$7 -- _deref_pbuc1=vbum1 
+    sta __conio+1
+    // gotoxy(__conio.cursor_x, __conio.cursor_y)
+    // [27] stackpush(char) = *((char *)&__conio) -- _stackpushbyte_=_deref_pbuc1 
+    lda __conio
+    pha
+    // [28] stackpush(char) = *((char *)&__conio+1) -- _stackpushbyte_=_deref_pbuc1 
+    lda __conio+1
+    pha
+    // [29] callexecute gotoxy  -- call_vprc1 
+    jsr gotoxy
+    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
+    pla
+    pla
+    // __conio.scroll[0] = 1
+    // [31] *((char *)&__conio+$f) = 1 -- _deref_pbuc1=vbuc2 
+    lda #1
+    sta __conio+$f
+    // __conio.scroll[1] = 1
+    // [32] *((char *)&__conio+$f+1) = 1 -- _deref_pbuc1=vbuc2 
+    sta __conio+$f+1
+    // conio_x16_init::@return
     // }
-    // [9] return 
+    // [33] return 
     rts
+  .segment DataConIO
+    .label conio_x16_init__4 = cbm_k_plot_get.return
+    conio_x16_init__5: .byte 0
+    .label conio_x16_init__6 = cbm_k_plot_get.return
+    conio_x16_init__7: .byte 0
 }
-  // screenlayer0
-// Set the layer with which the conio will interact.
-// - layer: value of 0 or 1.
-screenlayer0: {
-    // screenlayer(0, *VERA_L0_MAPBASE, *VERA_L0_CONFIG)
-    // [10] screenlayer::mapbase#0 = *VERA_L0_MAPBASE -- vbum1=_deref_pbuc1 
-    lda VERA_L0_MAPBASE
-    sta screenlayer.mapbase
-    // [11] screenlayer::config#0 = *VERA_L0_CONFIG -- vbum1=_deref_pbuc1 
-    lda VERA_L0_CONFIG
-    sta screenlayer.config
-    // [12] call screenlayer
-    // [231] phi from screenlayer0 to screenlayer [phi:screenlayer0->screenlayer]
-    // [231] phi screenlayer::config#2 = screenlayer::config#0 [phi:screenlayer0->screenlayer#0] -- register_copy 
-    // [231] phi screenlayer::mapbase#2 = screenlayer::mapbase#0 [phi:screenlayer0->screenlayer#1] -- register_copy 
-    jsr screenlayer
-    // screenlayer0::@return
-    // }
-    // [13] return 
-    rts
-}
+.segment CodeConIO
   // cpeekcxy
 // char cpeekcxy(__mem() char x, __mem() char y)
 cpeekcxy: {
     .const OFFSET_STACK_X = 1
     .const OFFSET_STACK_Y = 0
     .const OFFSET_STACK_RETURN_1 = 1
-    // [14] cpeekcxy::x#0 = stackidx(char,cpeekcxy::OFFSET_STACK_X) -- vbum1=_stackidxbyte_vbuc1 
+    // [34] cpeekcxy::x#0 = stackidx(char,cpeekcxy::OFFSET_STACK_X) -- vbum1=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_X,x
     sta x
-    // [15] cpeekcxy::y#0 = stackidx(char,cpeekcxy::OFFSET_STACK_Y) -- vbum1=_stackidxbyte_vbuc1 
+    // [35] cpeekcxy::y#0 = stackidx(char,cpeekcxy::OFFSET_STACK_Y) -- vbum1=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_Y,x
     sta y
     // gotoxy(x,y)
-    // [16] stackpush(char) = cpeekcxy::x#0 -- _stackpushbyte_=vbum1 
+    // [36] stackpush(char) = cpeekcxy::x#0 -- _stackpushbyte_=vbum1 
     lda x
     pha
-    // [17] stackpush(char) = cpeekcxy::y#0 -- _stackpushbyte_=vbum1 
+    // [37] stackpush(char) = cpeekcxy::y#0 -- _stackpushbyte_=vbum1 
     lda y
     pha
-    // [18] callexecute gotoxy  -- call_vprc1 
+    // [38] callexecute gotoxy  -- call_vprc1 
     jsr gotoxy
     // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
     pla
     pla
     // cpeekcxy::cpeekc1
     // *VERA_CTRL &= ~VERA_ADDRSEL
-    // [20] *VERA_CTRL = *VERA_CTRL & ~VERA_ADDRSEL -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
+    // [40] *VERA_CTRL = *VERA_CTRL & ~VERA_ADDRSEL -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
     // BYTE0(__conio.offset)
-    // [21] cpeekcxy::cpeekc1_$0 = byte0  *((unsigned int *)&__conio+$13) -- vbum1=_byte0__deref_pwuc1 
+    // [41] cpeekcxy::cpeekc1_$0 = byte0  *((unsigned int *)&__conio+$13) -- vbum1=_byte0__deref_pwuc1 
     lda __conio+$13
     sta cpeekc1_cpeekcxy__0
     // *VERA_ADDRX_L = BYTE0(__conio.offset)
-    // [22] *VERA_ADDRX_L = cpeekcxy::cpeekc1_$0 -- _deref_pbuc1=vbum1 
+    // [42] *VERA_ADDRX_L = cpeekcxy::cpeekc1_$0 -- _deref_pbuc1=vbum1 
     sta VERA_ADDRX_L
     // BYTE1(__conio.offset)
-    // [23] cpeekcxy::cpeekc1_$1 = byte1  *((unsigned int *)&__conio+$13) -- vbum1=_byte1__deref_pwuc1 
+    // [43] cpeekcxy::cpeekc1_$1 = byte1  *((unsigned int *)&__conio+$13) -- vbum1=_byte1__deref_pwuc1 
     lda __conio+$13+1
     sta cpeekc1_cpeekcxy__1
     // *VERA_ADDRX_M = BYTE1(__conio.offset)
-    // [24] *VERA_ADDRX_M = cpeekcxy::cpeekc1_$1 -- _deref_pbuc1=vbum1 
+    // [44] *VERA_ADDRX_M = cpeekcxy::cpeekc1_$1 -- _deref_pbuc1=vbum1 
     sta VERA_ADDRX_M
     // __conio.mapbase_bank | VERA_INC_0
-    // [25] cpeekcxy::cpeekc1_$2 = *((char *)&__conio+5) -- vbum1=_deref_pbuc1 
+    // [45] cpeekcxy::cpeekc1_$2 = *((char *)&__conio+5) -- vbum1=_deref_pbuc1 
     lda __conio+5
     sta cpeekc1_cpeekcxy__2
     // *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_0
-    // [26] *VERA_ADDRX_H = cpeekcxy::cpeekc1_$2 -- _deref_pbuc1=vbum1 
+    // [46] *VERA_ADDRX_H = cpeekcxy::cpeekc1_$2 -- _deref_pbuc1=vbum1 
     sta VERA_ADDRX_H
     // return *VERA_DATA0;
-    // [27] cpeekcxy::cpeekc1_return#0 = *VERA_DATA0 -- vbum1=_deref_pbuc1 
+    // [47] cpeekcxy::cpeekc1_return#0 = *VERA_DATA0 -- vbum1=_deref_pbuc1 
     lda VERA_DATA0
     sta cpeekc1_return
     // cpeekcxy::@return
     // }
-    // [28] stackidx(char,cpeekcxy::OFFSET_STACK_RETURN_1) = cpeekcxy::cpeekc1_return#0 -- _stackidxbyte_vbuc1=vbum1 
+    // [48] stackidx(char,cpeekcxy::OFFSET_STACK_RETURN_1) = cpeekcxy::cpeekc1_return#0 -- _stackidxbyte_vbuc1=vbum1 
     tsx
     sta STACK_BASE+OFFSET_STACK_RETURN_1,x
-    // [29] return 
+    // [49] return 
     rts
   .segment DataConIO
     cpeekc1_cpeekcxy__0: .byte 0
@@ -206,34 +248,34 @@ cpeekcxy: {
   // cpeekc
 cpeekc: {
     // *VERA_CTRL &= ~VERA_ADDRSEL
-    // [30] *VERA_CTRL = *VERA_CTRL & ~VERA_ADDRSEL -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
+    // [50] *VERA_CTRL = *VERA_CTRL & ~VERA_ADDRSEL -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
     lda #VERA_ADDRSEL^$ff
     and VERA_CTRL
     sta VERA_CTRL
     // BYTE0(__conio.offset)
-    // [31] cpeekc::$0 = byte0  *((unsigned int *)&__conio+$13) -- vbum1=_byte0__deref_pwuc1 
+    // [51] cpeekc::$0 = byte0  *((unsigned int *)&__conio+$13) -- vbum1=_byte0__deref_pwuc1 
     lda __conio+$13
     sta cpeekc__0
     // *VERA_ADDRX_L = BYTE0(__conio.offset)
-    // [32] *VERA_ADDRX_L = cpeekc::$0 -- _deref_pbuc1=vbum1 
+    // [52] *VERA_ADDRX_L = cpeekc::$0 -- _deref_pbuc1=vbum1 
     sta VERA_ADDRX_L
     // BYTE1(__conio.offset)
-    // [33] cpeekc::$1 = byte1  *((unsigned int *)&__conio+$13) -- vbum1=_byte1__deref_pwuc1 
+    // [53] cpeekc::$1 = byte1  *((unsigned int *)&__conio+$13) -- vbum1=_byte1__deref_pwuc1 
     lda __conio+$13+1
     sta cpeekc__1
     // *VERA_ADDRX_M = BYTE1(__conio.offset)
-    // [34] *VERA_ADDRX_M = cpeekc::$1 -- _deref_pbuc1=vbum1 
+    // [54] *VERA_ADDRX_M = cpeekc::$1 -- _deref_pbuc1=vbum1 
     sta VERA_ADDRX_M
     // __conio.mapbase_bank | VERA_INC_0
-    // [35] cpeekc::$2 = *((char *)&__conio+5) -- vbum1=_deref_pbuc1 
+    // [55] cpeekc::$2 = *((char *)&__conio+5) -- vbum1=_deref_pbuc1 
     lda __conio+5
     sta cpeekc__2
     // *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_0
-    // [36] *VERA_ADDRX_H = cpeekc::$2 -- _deref_pbuc1=vbum1 
+    // [56] *VERA_ADDRX_H = cpeekc::$2 -- _deref_pbuc1=vbum1 
     sta VERA_ADDRX_H
     // cpeekc::@return
     // }
-    // [37] return 
+    // [57] return 
     rts
   .segment DataConIO
     cpeekc__0: .byte 0
@@ -241,93 +283,47 @@ cpeekc: {
     cpeekc__2: .byte 0
 }
 .segment CodeConIO
-  // conio_x16_init
-/// Set initial screen values.
-conio_x16_init: {
-    // screenlayer1()
-    // [39] call screenlayer1
-    jsr screenlayer1
-    // conio_x16_init::@1
-    // textcolor(CONIO_TEXTCOLOR_DEFAULT)
-    // [40] stackpush(char) = WHITE -- _stackpushbyte_=vbuc1 
-    lda #WHITE
-    pha
-    // [41] callexecute textcolor  -- call_vprc1 
-    jsr textcolor
-    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
-    pla
-    // bgcolor(CONIO_BACKCOLOR_DEFAULT)
-    // [43] stackpush(char) = BLUE -- _stackpushbyte_=vbuc1 
-    lda #BLUE
-    pha
-    // [44] callexecute bgcolor  -- call_vprc1 
-    jsr bgcolor
-    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
-    pla
-    // cursor(0)
-    // [46] stackpush(char) = 0 -- _stackpushbyte_=vbuc1 
-    lda #0
-    pha
-    // [47] callexecute cursor  -- call_vprc1 
-    jsr cursor
-    // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
-    pla
-    // cbm_k_plot_get()
-    // [49] call cbm_k_plot_get
-    jsr cbm_k_plot_get
-    // [50] cbm_k_plot_get::return#2 = cbm_k_plot_get::return#0
-    // conio_x16_init::@2
-    // [51] conio_x16_init::$4 = cbm_k_plot_get::return#2
-    // BYTE1(cbm_k_plot_get())
-    // [52] conio_x16_init::$5 = byte1  conio_x16_init::$4 -- vbum1=_byte1_vwum2 
-    lda conio_x16_init__4+1
-    sta conio_x16_init__5
-    // __conio.cursor_x = BYTE1(cbm_k_plot_get())
-    // [53] *((char *)&__conio) = conio_x16_init::$5 -- _deref_pbuc1=vbum1 
-    sta __conio
-    // cbm_k_plot_get()
-    // [54] call cbm_k_plot_get
-    jsr cbm_k_plot_get
-    // [55] cbm_k_plot_get::return#3 = cbm_k_plot_get::return#0
-    // conio_x16_init::@3
-    // [56] conio_x16_init::$6 = cbm_k_plot_get::return#3
-    // BYTE0(cbm_k_plot_get())
-    // [57] conio_x16_init::$7 = byte0  conio_x16_init::$6 -- vbum1=_byte0_vwum2 
-    lda conio_x16_init__6
-    sta conio_x16_init__7
-    // __conio.cursor_y = BYTE0(cbm_k_plot_get())
-    // [58] *((char *)&__conio+1) = conio_x16_init::$7 -- _deref_pbuc1=vbum1 
-    sta __conio+1
-    // gotoxy(__conio.cursor_x, __conio.cursor_y)
-    // [59] stackpush(char) = *((char *)&__conio) -- _stackpushbyte_=_deref_pbuc1 
-    lda __conio
-    pha
-    // [60] stackpush(char) = *((char *)&__conio+1) -- _stackpushbyte_=_deref_pbuc1 
-    lda __conio+1
-    pha
-    // [61] callexecute gotoxy  -- call_vprc1 
-    jsr gotoxy
-    // sideeffect stackpullpadding(2) -- _stackpullpadding_2 
-    pla
-    pla
-    // __conio.scroll[0] = 1
-    // [63] *((char *)&__conio+$f) = 1 -- _deref_pbuc1=vbuc2 
-    lda #1
-    sta __conio+$f
-    // __conio.scroll[1] = 1
-    // [64] *((char *)&__conio+$f+1) = 1 -- _deref_pbuc1=vbuc2 
-    sta __conio+$f+1
-    // conio_x16_init::@return
+  // screenlayer1
+// Set the layer with which the conio will interact.
+screenlayer1: {
+    // screenlayer(1, *VERA_L1_MAPBASE, *VERA_L1_CONFIG)
+    // [58] screenlayer::mapbase#1 = *VERA_L1_MAPBASE -- vbum1=_deref_pbuc1 
+    lda VERA_L1_MAPBASE
+    sta screenlayer.mapbase
+    // [59] screenlayer::config#1 = *VERA_L1_CONFIG -- vbum1=_deref_pbuc1 
+    lda VERA_L1_CONFIG
+    sta screenlayer.config
+    // [60] call screenlayer
+    // [236] phi from screenlayer1 to screenlayer [phi:screenlayer1->screenlayer]
+    // [236] phi screenlayer::config#2 = screenlayer::config#1 [phi:screenlayer1->screenlayer#0] -- register_copy 
+    // [236] phi screenlayer::mapbase#2 = screenlayer::mapbase#1 [phi:screenlayer1->screenlayer#1] -- register_copy 
+    jsr screenlayer
+    // screenlayer1::@return
+    // }
+    // [61] return 
+    rts
+}
+  // screenlayer0
+// Set the layer with which the conio will interact.
+// - layer: value of 0 or 1.
+screenlayer0: {
+    // screenlayer(0, *VERA_L0_MAPBASE, *VERA_L0_CONFIG)
+    // [62] screenlayer::mapbase#0 = *VERA_L0_MAPBASE -- vbum1=_deref_pbuc1 
+    lda VERA_L0_MAPBASE
+    sta screenlayer.mapbase
+    // [63] screenlayer::config#0 = *VERA_L0_CONFIG -- vbum1=_deref_pbuc1 
+    lda VERA_L0_CONFIG
+    sta screenlayer.config
+    // [64] call screenlayer
+    // [236] phi from screenlayer0 to screenlayer [phi:screenlayer0->screenlayer]
+    // [236] phi screenlayer::config#2 = screenlayer::config#0 [phi:screenlayer0->screenlayer#0] -- register_copy 
+    // [236] phi screenlayer::mapbase#2 = screenlayer::mapbase#0 [phi:screenlayer0->screenlayer#1] -- register_copy 
+    jsr screenlayer
+    // screenlayer0::@return
     // }
     // [65] return 
     rts
-  .segment DataConIO
-    .label conio_x16_init__4 = cbm_k_plot_get.return
-    conio_x16_init__5: .byte 0
-    .label conio_x16_init__6 = cbm_k_plot_get.return
-    conio_x16_init__7: .byte 0
 }
-.segment CodeConIO
   // scroll
 // If onoff is 1, scrolling is enabled when outputting past the end of the screen
 // If onoff is 0, scrolling is disabled and the cursor instead moves to (0,0)
@@ -1258,53 +1254,89 @@ clrscr: {
     c: .byte 0
 }
 .segment CodeConIO
+  // cbm_k_plot_get
+/**
+ * @brief Get current x and y cursor position.
+ * @return An unsigned int where the hi byte is the x coordinate and the low byte is the y coordinate of the screen position.
+ */
+cbm_k_plot_get: {
+    // __mem unsigned char x
+    // [231] cbm_k_plot_get::x = 0 -- vbum1=vbuc1 
+    lda #0
+    sta x
+    // __mem unsigned char y
+    // [232] cbm_k_plot_get::y = 0 -- vbum1=vbuc1 
+    sta y
+    // kickasm
+    // kickasm( uses cbm_k_plot_get::x uses cbm_k_plot_get::y uses CBM_PLOT) {{ sec         jsr CBM_PLOT         stx y         sty x      }}
+    sec
+        jsr CBM_PLOT
+        stx y
+        sty x
+    
+    // MAKEWORD(x,y)
+    // [234] cbm_k_plot_get::return#0 = cbm_k_plot_get::x w= cbm_k_plot_get::y -- vwum1=vbum2_word_vbum3 
+    lda x
+    sta return+1
+    lda y
+    sta return
+    // cbm_k_plot_get::@return
+    // }
+    // [235] return 
+    rts
+  .segment DataConIO
+    x: .byte 0
+    y: .byte 0
+    return: .word 0
+}
+.segment CodeConIO
   // screenlayer
 // --- layer management in VERA ---
 // void screenlayer(char layer, __mem() char mapbase, __mem() char config)
 screenlayer: {
     // __mem char vera_dc_hscale_temp = *VERA_DC_HSCALE
-    // [232] screenlayer::vera_dc_hscale_temp#0 = *VERA_DC_HSCALE -- vbum1=_deref_pbuc1 
+    // [237] screenlayer::vera_dc_hscale_temp#0 = *VERA_DC_HSCALE -- vbum1=_deref_pbuc1 
     lda VERA_DC_HSCALE
     sta vera_dc_hscale_temp
     // __mem char vera_dc_vscale_temp = *VERA_DC_VSCALE
-    // [233] screenlayer::vera_dc_vscale_temp#0 = *VERA_DC_VSCALE -- vbum1=_deref_pbuc1 
+    // [238] screenlayer::vera_dc_vscale_temp#0 = *VERA_DC_VSCALE -- vbum1=_deref_pbuc1 
     lda VERA_DC_VSCALE
     sta vera_dc_vscale_temp
     // __conio.layer = 0
-    // [234] *((char *)&__conio+2) = 0 -- _deref_pbuc1=vbuc2 
+    // [239] *((char *)&__conio+2) = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta __conio+2
     // mapbase >> 7
-    // [235] screenlayer::$0 = screenlayer::mapbase#2 >> 7 -- vbum1=vbum2_ror_7 
+    // [240] screenlayer::$0 = screenlayer::mapbase#2 >> 7 -- vbum1=vbum2_ror_7 
     lda mapbase
     rol
     rol
     and #1
     sta screenlayer__0
     // __conio.mapbase_bank = mapbase >> 7
-    // [236] *((char *)&__conio+5) = screenlayer::$0 -- _deref_pbuc1=vbum1 
+    // [241] *((char *)&__conio+5) = screenlayer::$0 -- _deref_pbuc1=vbum1 
     sta __conio+5
     // (mapbase)<<1
-    // [237] screenlayer::$1 = screenlayer::mapbase#2 << 1 -- vbum1=vbum1_rol_1 
+    // [242] screenlayer::$1 = screenlayer::mapbase#2 << 1 -- vbum1=vbum1_rol_1 
     asl screenlayer__1
     // MAKEWORD((mapbase)<<1,0)
-    // [238] screenlayer::$2 = screenlayer::$1 w= 0 -- vwum1=vbum2_word_vbuc1 
+    // [243] screenlayer::$2 = screenlayer::$1 w= 0 -- vwum1=vbum2_word_vbuc1 
     lda #0
     ldy screenlayer__1
     sty screenlayer__2+1
     sta screenlayer__2
     // __conio.mapbase_offset = MAKEWORD((mapbase)<<1,0)
-    // [239] *((unsigned int *)&__conio+3) = screenlayer::$2 -- _deref_pwuc1=vwum1 
+    // [244] *((unsigned int *)&__conio+3) = screenlayer::$2 -- _deref_pwuc1=vwum1 
     sta __conio+3
     tya
     sta __conio+3+1
     // config & VERA_LAYER_WIDTH_MASK
-    // [240] screenlayer::$7 = screenlayer::config#2 & VERA_LAYER_WIDTH_MASK -- vbum1=vbum2_band_vbuc1 
+    // [245] screenlayer::$7 = screenlayer::config#2 & VERA_LAYER_WIDTH_MASK -- vbum1=vbum2_band_vbuc1 
     lda #VERA_LAYER_WIDTH_MASK
     and config
     sta screenlayer__7
     // (config & VERA_LAYER_WIDTH_MASK) >> 4
-    // [241] screenlayer::$8 = screenlayer::$7 >> 4 -- vbum1=vbum1_ror_4 
+    // [246] screenlayer::$8 = screenlayer::$7 >> 4 -- vbum1=vbum1_ror_4 
     lda screenlayer__8
     lsr
     lsr
@@ -1312,17 +1344,17 @@ screenlayer: {
     lsr
     sta screenlayer__8
     // __conio.mapwidth = VERA_LAYER_DIM[ (config & VERA_LAYER_WIDTH_MASK) >> 4]
-    // [242] *((char *)&__conio+8) = screenlayer::VERA_LAYER_DIM[screenlayer::$8] -- _deref_pbuc1=pbuc2_derefidx_vbum1 
+    // [247] *((char *)&__conio+8) = screenlayer::VERA_LAYER_DIM[screenlayer::$8] -- _deref_pbuc1=pbuc2_derefidx_vbum1 
     tay
     lda VERA_LAYER_DIM,y
     sta __conio+8
     // config & VERA_LAYER_HEIGHT_MASK
-    // [243] screenlayer::$5 = screenlayer::config#2 & VERA_LAYER_HEIGHT_MASK -- vbum1=vbum1_band_vbuc1 
+    // [248] screenlayer::$5 = screenlayer::config#2 & VERA_LAYER_HEIGHT_MASK -- vbum1=vbum1_band_vbuc1 
     lda #VERA_LAYER_HEIGHT_MASK
     and screenlayer__5
     sta screenlayer__5
     // (config & VERA_LAYER_HEIGHT_MASK) >> 6
-    // [244] screenlayer::$6 = screenlayer::$5 >> 6 -- vbum1=vbum1_ror_6 
+    // [249] screenlayer::$6 = screenlayer::$5 >> 6 -- vbum1=vbum1_ror_6 
     lda screenlayer__6
     rol
     rol
@@ -1330,14 +1362,14 @@ screenlayer: {
     and #3
     sta screenlayer__6
     // __conio.mapheight = VERA_LAYER_DIM[ (config & VERA_LAYER_HEIGHT_MASK) >> 6]
-    // [245] *((char *)&__conio+9) = screenlayer::VERA_LAYER_DIM[screenlayer::$6] -- _deref_pbuc1=pbuc2_derefidx_vbum1 
+    // [250] *((char *)&__conio+9) = screenlayer::VERA_LAYER_DIM[screenlayer::$6] -- _deref_pbuc1=pbuc2_derefidx_vbum1 
     tay
     lda VERA_LAYER_DIM,y
     sta __conio+9
     // __conio.rowskip = VERA_LAYER_SKIP[(config & VERA_LAYER_WIDTH_MASK)>>4]
-    // [246] screenlayer::$16 = screenlayer::$8 << 1 -- vbum1=vbum1_rol_1 
+    // [251] screenlayer::$16 = screenlayer::$8 << 1 -- vbum1=vbum1_rol_1 
     asl screenlayer__16
-    // [247] *((unsigned int *)&__conio+$a) = screenlayer::VERA_LAYER_SKIP[screenlayer::$16] -- _deref_pwuc1=pwuc2_derefidx_vbum1 
+    // [252] *((unsigned int *)&__conio+$a) = screenlayer::VERA_LAYER_SKIP[screenlayer::$16] -- _deref_pwuc1=pwuc2_derefidx_vbum1 
     // __conio.rowshift = ((config & VERA_LAYER_WIDTH_MASK)>>4)+6;
     ldy screenlayer__16
     lda VERA_LAYER_SKIP,y
@@ -1345,7 +1377,7 @@ screenlayer: {
     lda VERA_LAYER_SKIP+1,y
     sta __conio+$a+1
     // vera_dc_hscale_temp == 0x80
-    // [248] screenlayer::$9 = screenlayer::vera_dc_hscale_temp#0 == $80 -- vbom1=vbum2_eq_vbuc1 
+    // [253] screenlayer::$9 = screenlayer::vera_dc_hscale_temp#0 == $80 -- vbom1=vbum2_eq_vbuc1 
     lda vera_dc_hscale_temp
     eor #$80
     beq !+
@@ -1354,8 +1386,8 @@ screenlayer: {
     eor #1
     sta screenlayer__9
     // 40 << (char)(vera_dc_hscale_temp == 0x80)
-    // [249] screenlayer::$18 = (char)screenlayer::$9
-    // [250] screenlayer::$10 = $28 << screenlayer::$18 -- vbum1=vbuc1_rol_vbum1 
+    // [254] screenlayer::$18 = (char)screenlayer::$9
+    // [255] screenlayer::$10 = $28 << screenlayer::$18 -- vbum1=vbuc1_rol_vbum1 
     lda #$28
     ldy screenlayer__10
     cpy #0
@@ -1367,14 +1399,14 @@ screenlayer: {
   !e:
     sta screenlayer__10
     // (40 << (char)(vera_dc_hscale_temp == 0x80))-1
-    // [251] screenlayer::$11 = screenlayer::$10 - 1 -- vbum1=vbum1_minus_1 
+    // [256] screenlayer::$11 = screenlayer::$10 - 1 -- vbum1=vbum1_minus_1 
     dec screenlayer__11
     // __conio.width = (40 << (char)(vera_dc_hscale_temp == 0x80))-1
-    // [252] *((char *)&__conio+6) = screenlayer::$11 -- _deref_pbuc1=vbum1 
+    // [257] *((char *)&__conio+6) = screenlayer::$11 -- _deref_pbuc1=vbum1 
     lda screenlayer__11
     sta __conio+6
     // vera_dc_vscale_temp == 0x80
-    // [253] screenlayer::$12 = screenlayer::vera_dc_vscale_temp#0 == $80 -- vbom1=vbum2_eq_vbuc1 
+    // [258] screenlayer::$12 = screenlayer::vera_dc_vscale_temp#0 == $80 -- vbom1=vbum2_eq_vbuc1 
     lda vera_dc_vscale_temp
     eor #$80
     beq !+
@@ -1383,8 +1415,8 @@ screenlayer: {
     eor #1
     sta screenlayer__12
     // 30 << (char)(vera_dc_vscale_temp == 0x80)
-    // [254] screenlayer::$19 = (char)screenlayer::$12
-    // [255] screenlayer::$13 = $1e << screenlayer::$19 -- vbum1=vbuc1_rol_vbum1 
+    // [259] screenlayer::$19 = (char)screenlayer::$12
+    // [260] screenlayer::$13 = $1e << screenlayer::$19 -- vbum1=vbuc1_rol_vbum1 
     lda #$1e
     ldy screenlayer__13
     cpy #0
@@ -1396,49 +1428,49 @@ screenlayer: {
   !e:
     sta screenlayer__13
     // (30 << (char)(vera_dc_vscale_temp == 0x80))-1
-    // [256] screenlayer::$14 = screenlayer::$13 - 1 -- vbum1=vbum1_minus_1 
+    // [261] screenlayer::$14 = screenlayer::$13 - 1 -- vbum1=vbum1_minus_1 
     dec screenlayer__14
     // __conio.height = (30 << (char)(vera_dc_vscale_temp == 0x80))-1
-    // [257] *((char *)&__conio+7) = screenlayer::$14 -- _deref_pbuc1=vbum1 
+    // [262] *((char *)&__conio+7) = screenlayer::$14 -- _deref_pbuc1=vbum1 
     lda screenlayer__14
     sta __conio+7
     // unsigned int mapbase_offset = __conio.mapbase_offset
-    // [258] screenlayer::mapbase_offset#0 = *((unsigned int *)&__conio+3) -- vwum1=_deref_pwuc1 
+    // [263] screenlayer::mapbase_offset#0 = *((unsigned int *)&__conio+3) -- vwum1=_deref_pwuc1 
     lda __conio+3
     sta mapbase_offset
     lda __conio+3+1
     sta mapbase_offset+1
-    // [259] phi from screenlayer to screenlayer::@1 [phi:screenlayer->screenlayer::@1]
-    // [259] phi screenlayer::mapbase_offset#2 = screenlayer::mapbase_offset#0 [phi:screenlayer->screenlayer::@1#0] -- register_copy 
-    // [259] phi screenlayer::y#2 = 0 [phi:screenlayer->screenlayer::@1#1] -- vbum1=vbuc1 
+    // [264] phi from screenlayer to screenlayer::@1 [phi:screenlayer->screenlayer::@1]
+    // [264] phi screenlayer::mapbase_offset#2 = screenlayer::mapbase_offset#0 [phi:screenlayer->screenlayer::@1#0] -- register_copy 
+    // [264] phi screenlayer::y#2 = 0 [phi:screenlayer->screenlayer::@1#1] -- vbum1=vbuc1 
     lda #0
     sta y
     // screenlayer::@1
   __b1:
     // for(register char y=0; y<=__conio.height; y++)
-    // [260] if(screenlayer::y#2<=*((char *)&__conio+7)) goto screenlayer::@2 -- vbum1_le__deref_pbuc1_then_la1 
+    // [265] if(screenlayer::y#2<=*((char *)&__conio+7)) goto screenlayer::@2 -- vbum1_le__deref_pbuc1_then_la1 
     lda __conio+7
     cmp y
     bcs __b2
     // screenlayer::@return
     // }
-    // [261] return 
+    // [266] return 
     rts
     // screenlayer::@2
   __b2:
     // __conio.offsets[y] = mapbase_offset
-    // [262] screenlayer::$17 = screenlayer::y#2 << 1 -- vbum1=vbum2_rol_1 
+    // [267] screenlayer::$17 = screenlayer::y#2 << 1 -- vbum1=vbum2_rol_1 
     lda y
     asl
     sta screenlayer__17
-    // [263] ((unsigned int *)&__conio+$15)[screenlayer::$17] = screenlayer::mapbase_offset#2 -- pwuc1_derefidx_vbum1=vwum2 
+    // [268] ((unsigned int *)&__conio+$15)[screenlayer::$17] = screenlayer::mapbase_offset#2 -- pwuc1_derefidx_vbum1=vwum2 
     tay
     lda mapbase_offset
     sta __conio+$15,y
     lda mapbase_offset+1
     sta __conio+$15+1,y
     // mapbase_offset += __conio.rowskip
-    // [264] screenlayer::mapbase_offset#1 = screenlayer::mapbase_offset#2 + *((unsigned int *)&__conio+$a) -- vwum1=vwum1_plus__deref_pwuc1 
+    // [269] screenlayer::mapbase_offset#1 = screenlayer::mapbase_offset#2 + *((unsigned int *)&__conio+$a) -- vwum1=vwum1_plus__deref_pwuc1 
     clc
     lda mapbase_offset
     adc __conio+$a
@@ -1447,11 +1479,11 @@ screenlayer: {
     adc __conio+$a+1
     sta mapbase_offset+1
     // for(register char y=0; y<=__conio.height; y++)
-    // [265] screenlayer::y#1 = ++ screenlayer::y#2 -- vbum1=_inc_vbum1 
+    // [270] screenlayer::y#1 = ++ screenlayer::y#2 -- vbum1=_inc_vbum1 
     inc y
-    // [259] phi from screenlayer::@2 to screenlayer::@1 [phi:screenlayer::@2->screenlayer::@1]
-    // [259] phi screenlayer::mapbase_offset#2 = screenlayer::mapbase_offset#1 [phi:screenlayer::@2->screenlayer::@1#0] -- register_copy 
-    // [259] phi screenlayer::y#2 = screenlayer::y#1 [phi:screenlayer::@2->screenlayer::@1#1] -- register_copy 
+    // [264] phi from screenlayer::@2 to screenlayer::@1 [phi:screenlayer::@2->screenlayer::@1]
+    // [264] phi screenlayer::mapbase_offset#2 = screenlayer::mapbase_offset#1 [phi:screenlayer::@2->screenlayer::@1#0] -- register_copy 
+    // [264] phi screenlayer::y#2 = screenlayer::y#1 [phi:screenlayer::@2->screenlayer::@1#1] -- register_copy 
     jmp __b1
   .segment DataConIO
     VERA_LAYER_DIM: .byte $1f, $3f, $7f, $ff
@@ -1473,48 +1505,12 @@ screenlayer: {
     screenlayer__17: .byte 0
     .label screenlayer__18 = screenlayer__9
     .label screenlayer__19 = screenlayer__12
+    mapbase: .byte 0
+    config: .byte 0
     vera_dc_hscale_temp: .byte 0
     vera_dc_vscale_temp: .byte 0
     mapbase_offset: .word 0
     y: .byte 0
-    mapbase: .byte 0
-    config: .byte 0
-}
-.segment CodeConIO
-  // cbm_k_plot_get
-/**
- * @brief Get current x and y cursor position.
- * @return An unsigned int where the hi byte is the x coordinate and the low byte is the y coordinate of the screen position.
- */
-cbm_k_plot_get: {
-    // __mem unsigned char x
-    // [266] cbm_k_plot_get::x = 0 -- vbum1=vbuc1 
-    lda #0
-    sta x
-    // __mem unsigned char y
-    // [267] cbm_k_plot_get::y = 0 -- vbum1=vbuc1 
-    sta y
-    // kickasm
-    // kickasm( uses cbm_k_plot_get::x uses cbm_k_plot_get::y uses CBM_PLOT) {{ sec         jsr CBM_PLOT         stx y         sty x      }}
-    sec
-        jsr CBM_PLOT
-        stx y
-        sty x
-    
-    // MAKEWORD(x,y)
-    // [269] cbm_k_plot_get::return#0 = cbm_k_plot_get::x w= cbm_k_plot_get::y -- vwum1=vbum2_word_vbum3 
-    lda x
-    sta return+1
-    lda y
-    sta return
-    // cbm_k_plot_get::@return
-    // }
-    // [270] return 
-    rts
-  .segment DataConIO
-    x: .byte 0
-    y: .byte 0
-    return: .word 0
 }
 .segment CodeConIO
   // cbm_k_getin

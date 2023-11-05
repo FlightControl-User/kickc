@@ -39,21 +39,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$0
-number main::$1
-bool main::$2
-bool main::$3
-bool main::$4
-bool main::$5
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-__constant char * const main::screen = (char *)$400
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Adding number conversion cast (unumber) 1 in main::$1 = main::i#2 & 1
@@ -140,11 +125,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 11.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -250,16 +230,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$1 // reg byte a 11.0
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 11.0
-__constant char * const main::screen = (char *) 1024
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 291
@@ -319,3 +292,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

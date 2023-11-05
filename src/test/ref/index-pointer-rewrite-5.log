@@ -40,24 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-__constant unsigned int fibs[$19] = { fill( $19, 0) }
-void main()
-bool main::$0
-number main::$1
-number main::$2
-unsigned int main::$3
-number main::$4
-number main::$5
-char main::$6
-number main::$7
-number main::$8
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) 0 in main::$4 = 0 * SIZEOF_UNSIGNED_INT
 Adding number conversion cast (unumber) main::$4 in main::$4 = (unumber)0 * SIZEOF_UNSIGNED_INT
@@ -168,16 +150,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 4.4
-char main::$2 // 11.0
-unsigned int main::$3 // 11.0
-char main::$6 // 11.0
-char main::$7 // 22.0
-char main::$8 // 22.0
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 7.333333333333334
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -264,8 +236,8 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
   // main
 main: {
-    .label __1 = 5
-    .label __3 = 3
+    .label main__1 = 5
+    .label main__3 = 3
     .label i = 2
     // [0] *fibs = 0 -- _deref_pwuc1=vbuc2 
     lda #<0
@@ -300,7 +272,7 @@ main: {
     lda.z i
     clc
     adc #2
-    sta.z __1
+    sta.z main__1
     // [6] main::$2 = main::i#2 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z i
     inx
@@ -316,18 +288,18 @@ main: {
     clc
     lda fibs,x
     adc fibs,y
-    sta.z __3
+    sta.z main__3
     lda fibs+1,x
     adc fibs+1,y
-    sta.z __3+1
+    sta.z main__3+1
     // [10] main::$8 = main::$1 << 1 -- vbuaa=vbuz1_rol_1 
-    lda.z __1
+    lda.z main__1
     asl
     // [11] fibs[main::$8] = main::$3 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __3
+    lda.z main__3
     sta fibs,y
-    lda.z __3+1
+    lda.z main__3+1
     sta fibs+1,y
     // [12] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -354,27 +326,9 @@ Removing instruction lda #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_UNSIGNED_INT = 2
-__constant unsigned int fibs[$19] = { fill( $19, 0) }
-void main()
-char main::$1 // zp[1]:5 4.4
-char main::$2 // reg byte x 11.0
-unsigned int main::$3 // zp[2]:3 11.0
-char main::$6 // reg byte y 11.0
-char main::$7 // reg byte a 22.0
-char main::$8 // reg byte a 22.0
-char main::i
-char main::i#1 // i zp[1]:2 22.0
-char main::i#2 // i zp[1]:2 7.333333333333334
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-zp[1]:5 [ main::$1 ]
-reg byte x [ main::$2 ]
-reg byte y [ main::$6 ]
-reg byte a [ main::$7 ]
-zp[2]:3 [ main::$3 ]
-reg byte a [ main::$8 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 983
@@ -397,8 +351,8 @@ Score: 983
 .segment Code
   // main
 main: {
-    .label __1 = 5
-    .label __3 = 3
+    .label main__1 = 5
+    .label main__3 = 3
     .label i = 2
     // fibs[0] = 0
     // [0] *fibs = 0 -- _deref_pwuc1=vbuc2 
@@ -432,7 +386,7 @@ main: {
     lda.z i
     clc
     adc #2
-    sta.z __1
+    sta.z main__1
     // i+1
     // [6] main::$2 = main::i#2 + 1 -- vbuxx=vbuz1_plus_1 
     ldx.z i
@@ -450,19 +404,19 @@ main: {
     clc
     lda fibs,x
     adc fibs,y
-    sta.z __3
+    sta.z main__3
     lda fibs+1,x
     adc fibs+1,y
-    sta.z __3+1
+    sta.z main__3+1
     // fibs[i+2] = fibs[i]+fibs[i+1]
     // [10] main::$8 = main::$1 << 1 -- vbuaa=vbuz1_rol_1 
-    lda.z __1
+    lda.z main__1
     asl
     // [11] fibs[main::$8] = main::$3 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __3
+    lda.z main__3
     sta fibs,y
-    lda.z __3+1
+    lda.z main__3+1
     sta fibs+1,y
     // for(char i=0;i<NUM_FIBS-2;i++)
     // [12] main::i#1 = ++ main::i#2 -- vbuz1=_inc_vbuz1 
@@ -475,3 +429,11 @@ main: {
 .segment Data
   fibs: .fill 2*$19, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i#2 main::i#1 ]
+zp[1]:5 [ main::$1 ]
+zp[2]:3 [ main::$3 ]
+
+Maximum zeropage register consumed: 5 (0x5)

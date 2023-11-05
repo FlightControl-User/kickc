@@ -49,29 +49,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-char * first(char *msg)
-char *first::$0
-char *first::msg
-char *first::msg#0
-char *first::msg#1
-char *first::msg#2
-char *first::return
-char *first::return#0
-char *first::return#1
-char *first::return#2
-char *first::return#3
-char *first::return#4
-char *first::return#5
-char *first::return#6
-void main()
-char *main::$0
-char *main::$1
-char *main::$2
-char *main::$3
-__constant char * const main::SCREEN = (char *)$400
-__constant char msg1[] = "hello world!"
-__constant char msg2[] = "goodbye sky?"
 
 Adding number conversion cast (unumber) 0 in main::$1 = main::$0 + 0
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = *main::$1
@@ -165,15 +142,6 @@ first::@return: scope:[first]  from first
 
 
 VARIABLE REGISTER WEIGHTS
-char * first(char *msg)
-char *first::msg
-char *first::return
-char *first::return#0 // 4.0
-char *first::return#1 // 4.0
-char *first::return#2 // 1.0
-void main()
-char *main::$0 // 4.0
-char *main::$2 // 4.0
 
 Initial phi equivalence classes
 [ first::return#2 ]
@@ -236,8 +204,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 2
-    .label __2 = 2
+    .label main__0 = 2
+    .label main__2 = 2
     // [1] call first
     // [10] phi from main to first [phi:main->first]
   first_from_main:
@@ -254,7 +222,7 @@ main: {
     // [3] main::$0 = first::return#0
     // [4] *main::SCREEN = *main::$0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__0),y
+    lda (main__0),y
     sta SCREEN
     // [5] call first
     // [10] phi from main::@1 to first [phi:main::@1->first]
@@ -272,7 +240,7 @@ main: {
     // [7] main::$2 = first::return#1
     // [8] *(main::SCREEN+1) = *main::$2 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     sta SCREEN+1
     jmp __breturn
     // main::@return
@@ -312,21 +280,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char * first(char *msg)
-char *first::msg
-char *first::return
-char *first::return#0 // return zp[2]:2 4.0
-char *first::return#1 // return zp[2]:2 4.0
-char *first::return#2 // return zp[2]:2 1.0
-void main()
-char *main::$0 // zp[2]:2 4.0
-char *main::$2 // zp[2]:2 4.0
-__constant char * const main::SCREEN = (char *) 1024
-__constant char msg1[] = "hello world!"
-__constant char msg2[] = "goodbye sky?"
 
-zp[2]:2 [ first::return#2 first::return#0 first::return#1 main::$0 main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 66
@@ -347,8 +303,8 @@ Score: 66
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 2
-    .label __2 = 2
+    .label main__0 = 2
+    .label main__2 = 2
     // first(msg1)
     // [1] call first
     // [10] phi from main to first [phi:main->first]
@@ -365,7 +321,7 @@ main: {
     // SCREEN[0] = *(first(msg1)+0)
     // [4] *main::SCREEN = *main::$0 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__0),y
+    lda (main__0),y
     sta SCREEN
     // first(msg2)
     // [5] call first
@@ -383,7 +339,7 @@ main: {
     // SCREEN[1] = *(first(msg2)+0)
     // [8] *(main::SCREEN+1) = *main::$2 -- _deref_pbuc1=_deref_pbuz1 
     ldy #0
-    lda (__2),y
+    lda (main__2),y
     sta SCREEN+1
     // main::@return
     // }
@@ -405,3 +361,9 @@ first: {
   msg2: .text "goodbye sky?"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ first::return#2 first::return#0 first::return#1 main::$0 main::$2 ]
+
+Maximum zeropage register consumed: 2 (0x2)

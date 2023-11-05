@@ -1,7 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_CHAR = 1
-__constant char SIZEOF_UNSIGNED_INT = 2
-void main()
-char main::idx
-__constant const char main::sz = 7
 
+
+Maximum zeropage register consumed: 0 (0x0)

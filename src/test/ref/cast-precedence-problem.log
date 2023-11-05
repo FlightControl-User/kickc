@@ -40,24 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-unsigned int main::$1
-char main::$4
-bool main::$6
-char main::$7
-__constant char *main::BG_COLOR = (char *)$d021
-__constant char *main::SCREEN = (char *)$400
-__constant char main::max = $c8
-char main::midb
-char main::midb#0
-char main::midw
-char main::midw#0
-__constant char main::min = $a
-char main::sumb
-char main::sumb#0
-unsigned int main::sumw
-unsigned int main::sumw#0
 
 Adding number conversion cast (unumber) 1 in main::$1 = main::sumw#0 >> 1
 Adding number conversion cast (unumber) 1 in main::midw#0 = main::$7 + 1
@@ -159,11 +141,6 @@ main::@1: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::midb
-char main::midw
-char main::sumb
-unsigned int main::sumw
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -247,21 +224,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__constant char *main::BG_COLOR = (char *) 53281
-__constant char *main::SCREEN = (char *) 1024
-__constant char main::max = $c8
-char main::midb
-__constant char main::midb#0 = main::sumb#0>>1+1 // midb
-char main::midw
-__constant char main::midw#0 = (char)main::sumw#0>>1+1 // midw
-__constant char main::min = $a
-char main::sumb
-__constant char main::sumb#0 = main::min+main::max // sumb
-unsigned int main::sumw
-__constant unsigned int main::sumw#0 = main::min+main::max // sumw
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 46
@@ -321,3 +286,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

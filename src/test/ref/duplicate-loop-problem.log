@@ -44,24 +44,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const DC00 = (char *)$dc00
-void __start()
-char key
-char key#0
-char key#1
-char key#2
-char key#3
-char key#4
-char key#5
-char key#6
-char key#7
-char key#8
-char key#9
-void main()
-bool main::$0
-number main::$1
-bool main::$2
-bool main::$3
 
 Adding number conversion cast (unumber) 0 in main::$0 = key#0 == 0
 Adding number conversion cast (unumber) $1f in main::$1 = key#0 & $1f
@@ -135,10 +117,6 @@ main::@2: scope:[main]  from main::@1 main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-char key
-char key#0 // 151.5
-void main()
-char main::$1 // 101.0
 
 Initial phi equivalence classes
 Added variable key#0 to live range equivalence class [ key#0 ]
@@ -221,15 +199,9 @@ Removing instruction __b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const DC00 = (char *) 56320
-char key
-char key#0 // reg byte x 151.5
-void main()
-char main::$1 // reg byte a 101.0
 
-reg byte x [ key#0 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1730
@@ -274,3 +246,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

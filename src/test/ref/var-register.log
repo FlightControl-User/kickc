@@ -70,42 +70,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-bool main::$2
-bool main::$3
-bool main::$4
-char main::a
-char main::a#0
-char main::a#1
-char main::a#2
-char main::a#3
-char main::val1
-char main::val1#0
-char main::x
-char main::x#0
-char main::x#1
-char main::x#2
-char main::x#3
-char main::x#4
-char main::x#5
-char main::x#6
-char main::x#7
-char main::y
-char main::y#0
-char main::y#1
-char main::y#2
-char main::y#3
-char main::y#4
-char main::y#5
-void print(char idx , char val)
-__constant char * const print::SCREEN = (char *)$400
-char print::idx
-char print::idx#0
-char print::idx#1
-char print::val
-char print::val#0
-char print::val#1
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -220,23 +184,6 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::a
-char main::a#1 // 1501.5
-char main::a#2 // 600.5999999999999
-char main::val1
-char main::val1#0 // 1001.0
-char main::x
-char main::x#1 // 16.5
-char main::x#7 // 93.0
-char main::y
-char main::y#1 // 151.5
-char main::y#4 // 150.375
-void print(char idx , char val)
-char print::idx
-char print::idx#0 // 5501.0
-char print::val
-char print::val#0 // 11002.0
 
 Initial phi equivalence classes
 [ main::x#7 main::x#1 ]
@@ -419,32 +366,9 @@ Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::a
-char main::a#1 // reg byte y 1501.5
-char main::a#2 // reg byte y 600.5999999999999
-char main::val1
-char main::val1#0 // reg byte a 1001.0
-char main::x
-char main::x#1 // x zp[1]:2 16.5
-char main::x#7 // x zp[1]:2 93.0
-char main::y
-char main::y#1 // reg byte x 151.5
-char main::y#4 // reg byte x 150.375
-void print(char idx , char val)
-__constant char * const print::SCREEN = (char *) 1024
-char print::idx
-char print::idx#0 // reg byte x 5501.0
-char print::val
-char print::val#0 // reg byte a 11002.0
 
-zp[1]:2 [ main::x#7 main::x#1 ]
-reg byte x [ main::y#4 main::y#1 ]
-reg byte y [ main::a#2 main::a#1 ]
-reg byte a [ main::val1#0 ]
-reg byte x [ print::idx#0 ]
-reg byte a [ print::val#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 22542
@@ -537,3 +461,9 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::x#7 main::x#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

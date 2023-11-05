@@ -71,61 +71,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_CIRCLE_CENTER = 1
-__constant char OFFSET_STRUCT_CIRCLE_RADIUS = 0
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char SIZEOF_STRUCT_CIRCLE = 3
-void __start()
-__constant struct Circle circles[2] = { fill( 2, 0) }
-void main()
-bool main::$0
-number main::$1
-char *main::$10
-char *main::$11
-struct Point *main::$12
-char *main::$13
-struct Point *main::$14
-char *main::$15
-char *main::$16
-struct Point *main::$17
-char *main::$18
-struct Point *main::$19
-number main::$2
-char *main::$20
-char *main::$21
-char *main::$22
-char *main::$23
-char *main::$24
-struct Point *main::$25
-char *main::$26
-struct Point *main::$27
-char *main::$28
-number main::$3
-number main::$4
-number main::$5
-number main::$6
-struct Point *main::$7
-char *main::$8
-struct Point *main::$9
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
-struct Circle *main::ptr
-struct Circle *main::ptr#0
-struct Circle *main::ptr#1
-struct Circle *main::ptr#2
-char main::x
-char main::x#0
-char main::y
-char main::y#0
 
 Adding number conversion cast (unumber) 0 in main::$1 = 0 * SIZEOF_STRUCT_CIRCLE
 Adding number conversion cast (unumber) main::$1 in main::$1 = (unumber)0 * SIZEOF_STRUCT_CIRCLE
@@ -351,22 +296,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-struct Point *main::$28 // 11.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 2.4444444444444446
-char main::idx
-char main::idx#1 // 16.5
-char main::idx#2 // 5.5
-char main::idx#3 // 6.6000000000000005
-struct Circle *main::ptr
-struct Circle *main::ptr#1 // 7.333333333333333
-struct Circle *main::ptr#2 // 2.75
-char main::x
-char main::x#0 // 7.333333333333333
-char main::y
-char main::y#0 // 7.333333333333333
 
 Initial phi equivalence classes
 [ main::ptr#2 main::ptr#1 ]
@@ -470,7 +399,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __28 = 3
+    .label main__28 = 3
     .label x = 7
     .label ptr = 5
     .label i = 2
@@ -521,13 +450,13 @@ main: {
     lda #OFFSET_STRUCT_CIRCLE_CENTER
     clc
     adc.z ptr
-    sta.z __28
+    sta.z main__28
     lda #0
     adc.z ptr+1
-    sta.z __28+1
+    sta.z main__28+1
     // [9] main::y#0 = ((char *)main::$28)[OFFSET_STRUCT_POINT_Y] -- vbuyy=pbuz1_derefidx_vbuc1 
     ldy #OFFSET_STRUCT_POINT_Y
-    lda (__28),y
+    lda (main__28),y
     tay
     // [10] main::SCREEN[main::idx#3] = main::x#0 -- pbuc1_derefidx_vbuxx=vbuz1 
     lda.z x
@@ -579,36 +508,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_CIRCLE_CENTER = 1
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char SIZEOF_STRUCT_CIRCLE = 3
-__constant struct Circle circles[2] = { fill( 2, 0) }
-void main()
-struct Point *main::$28 // zp[2]:3 11.0
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 2.4444444444444446
-char main::idx
-char main::idx#1 // reg byte x 16.5
-char main::idx#2 // reg byte x 5.5
-char main::idx#3 // reg byte x 6.6000000000000005
-struct Circle *main::ptr
-struct Circle *main::ptr#1 // ptr zp[2]:5 7.333333333333333
-struct Circle *main::ptr#2 // ptr zp[2]:5 2.75
-char main::x
-char main::x#0 // x zp[1]:7 7.333333333333333
-char main::y
-char main::y#0 // reg byte y 7.333333333333333
 
-zp[2]:5 [ main::ptr#2 main::ptr#1 ]
-reg byte x [ main::idx#3 main::idx#2 ]
-zp[1]:2 [ main::i#2 main::i#1 ]
-zp[1]:7 [ main::x#0 ]
-zp[2]:3 [ main::$28 ]
-reg byte y [ main::y#0 ]
-reg byte x [ main::idx#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1082
@@ -632,7 +534,7 @@ Score: 1082
   // main
 main: {
     .label SCREEN = $400
-    .label __28 = 3
+    .label main__28 = 3
     .label x = 7
     .label ptr = 5
     .label i = 2
@@ -687,13 +589,13 @@ main: {
     tya
     clc
     adc.z ptr
-    sta.z __28
+    sta.z main__28
     lda #0
     adc.z ptr+1
-    sta.z __28+1
+    sta.z main__28+1
     // [9] main::y#0 = ((char *)main::$28)[OFFSET_STRUCT_POINT_Y] -- vbuyy=pbuz1_derefidx_vbuc1 
     ldy #OFFSET_STRUCT_POINT_Y
-    lda (__28),y
+    lda (main__28),y
     tay
     // SCREEN[idx++] = x
     // [10] main::SCREEN[main::idx#3] = main::x#0 -- pbuc1_derefidx_vbuxx=vbuz1 
@@ -734,3 +636,12 @@ main: {
 .segment Data
   circles: .fill 3*2, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:5 [ main::ptr#2 main::ptr#1 ]
+zp[1]:2 [ main::i#2 main::i#1 ]
+zp[1]:7 [ main::x#0 ]
+zp[2]:3 [ main::$28 ]
+
+Maximum zeropage register consumed: 7 (0x7)

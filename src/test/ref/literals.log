@@ -37,20 +37,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *SCREEN = (char *)$400
-void __start()
-__constant char ch = 'a'
-void main()
-number main::$0
-number main::$1
-bool main::$2
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant char num = 1
-__constant char nums[] = { 2, 3, 4, 5 }
-__constant char str[] = "bcde"
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ch
 Adding number conversion cast (unumber) 2 in SCREEN[2] = num
@@ -130,10 +116,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -231,18 +213,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char *SCREEN = (char *) 1024
-__constant char ch = 'a'
-void main()
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
-__constant char num = 1
-__constant char nums[] = { 2, 3, 4, 5 }
-__constant char str[] = "bcde"
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 293
@@ -304,3 +277,8 @@ main: {
   .byte 0
   nums: .byte 2, 3, 4, 5
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

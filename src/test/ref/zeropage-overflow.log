@@ -83,68 +83,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_INT = 2
-void __start()
-void main()
-bool main::$0
-char main::$1
-char main::$10
-char main::$2
-char main::$3
-char main::$4
-char main::$5
-char main::$6
-char main::$7
-char main::$8
-char main::$9
-__constant int * const main::SCREEN = (int *)$400
-int main::a
-int main::a#0
-int main::a#1
-int main::a#2
-int main::a#3
-int main::a#4
-int main::a#5
-int main::b
-int main::b#0
-int main::b#1
-int main::b#2
-int main::b#3
-int main::c
-int main::c#0
-int main::c#1
-int main::c#2
-int main::c#3
-int main::d
-int main::d#0
-int main::d#1
-int main::d#2
-int main::d#3
-int main::e
-int main::e#0
-int main::e#1
-int main::e#2
-int main::e#3
-int main::f
-int main::f#0
-int main::f#1
-int main::f#2
-int main::f#3
-int main::g
-int main::g#0
-int main::g#1
-int main::g#2
-int main::g#3
-int main::h
-int main::h#0
-int main::h#1
-int main::h#2
-int main::h#3
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -279,37 +217,6 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$2 // 6.3684210526315805
-int main::a
-int main::a#1 // 4.125
-int main::a#2 // 3.3000000000000003
-int main::a#3 // 11.0
-int main::a#4 // 8.25
-int main::b
-int main::b#1 // 1.2222222222222223
-int main::b#2 // 5.5
-int main::c
-int main::c#1 // 1.375
-int main::c#2 // 4.125
-int main::d
-int main::d#1 // 1.5714285714285714
-int main::d#2 // 3.3000000000000003
-int main::e
-int main::e#1 // 2.2
-int main::e#2 // 2.357142857142857
-int main::f
-int main::f#1 // 2.75
-int main::f#2 // 2.0625
-int main::g
-int main::g#1 // 3.6666666666666665
-int main::g#2 // 1.8333333333333335
-int main::h
-int main::h#1 // 5.5
-int main::h#2 // 1.6500000000000001
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 1.9130434782608696
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -648,50 +555,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$2 // reg byte x 6.3684210526315805
-__constant int * const main::SCREEN = (int *) 1024
-int main::a
-int main::a#1 // a zp[2]:247 4.125
-int main::a#2 // a zp[2]:247 3.3000000000000003
-int main::a#3 // a zp[2]:247 11.0
-int main::a#4 // a zp[2]:247 8.25
-int main::b
-int main::b#1 // b mem[2] 1.2222222222222223
-int main::b#2 // b mem[2] 5.5
-int main::c
-int main::c#1 // c mem[2] 1.375
-int main::c#2 // c mem[2] 4.125
-int main::d
-int main::d#1 // d mem[2] 1.5714285714285714
-int main::d#2 // d mem[2] 3.3000000000000003
-int main::e
-int main::e#1 // e mem[2] 2.2
-int main::e#2 // e mem[2] 2.357142857142857
-int main::f
-int main::f#1 // f mem[2] 2.75
-int main::f#2 // f mem[2] 2.0625
-int main::g
-int main::g#1 // g mem[2] 3.6666666666666665
-int main::g#2 // g mem[2] 1.8333333333333335
-int main::h
-int main::h#1 // h zp[2]:249 5.5
-int main::h#2 // h zp[2]:249 1.6500000000000001
-char main::i
-char main::i#1 // reg byte y 22.0
-char main::i#2 // reg byte y 1.9130434782608696
 
-reg byte y [ main::i#2 main::i#1 ]
-zp[2]:247 [ main::a#4 main::a#3 main::a#1 main::a#2 ]
-mem[2] [ main::b#2 main::b#1 ]
-mem[2] [ main::c#2 main::c#1 ]
-mem[2] [ main::d#2 main::d#1 ]
-mem[2] [ main::e#2 main::e#1 ]
-mem[2] [ main::f#2 main::f#1 ]
-mem[2] [ main::g#2 main::g#1 ]
-zp[2]:249 [ main::h#2 main::h#1 ]
-reg byte x [ main::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 3891
@@ -903,3 +769,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:247 [ main::a#4 main::a#3 main::a#1 main::a#2 ]
+zp[2]:249 [ main::h#2 main::h#1 ]
+
+Maximum zeropage register consumed: 249 (0xf9)

@@ -86,50 +86,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char *BG_COLOR = (char *)$d021
-__constant char *D018 = (char *)$d018
-__constant char *RASTER = (char *)$d012
-void __start()
-__constant char *charset1 = (char *)$1000
-__constant char *charset2 = (char *)$1800
-void main()
-bool main::$0
-char main::$1
-bool main::$2
-char main::$3
-number main::toD0181_$0
-number main::toD0181_$1
-number main::toD0181_$2
-unsigned int main::toD0181_$3
-unsigned int main::toD0181_$4
-char *main::toD0181_charset
-char *main::toD0181_charset#0
-char *main::toD0181_charset#1
-char main::toD0181_return
-char main::toD0181_return#0
-char main::toD0181_return#1
-char main::toD0181_return#2
-char main::toD0181_return#3
-char *main::toD0181_screen
-char *main::toD0181_screen#0
-char *main::toD0181_screen#1
-number main::toD0182_$0
-number main::toD0182_$1
-number main::toD0182_$2
-unsigned int main::toD0182_$3
-unsigned int main::toD0182_$4
-char *main::toD0182_charset
-char *main::toD0182_charset#0
-char *main::toD0182_charset#1
-char main::toD0182_return
-char main::toD0182_return#0
-char main::toD0182_return#1
-char main::toD0182_return#2
-char main::toD0182_return#3
-char *main::toD0182_screen
-char *main::toD0182_screen#0
-char *main::toD0182_screen#1
-__constant char *screen = (char *)$400
 
 Adding number conversion cast (unumber) $ff in main::$0 = *RASTER != $ff
 Adding number conversion cast (unumber) $40 in main::toD0181_$0 = main::toD0181_$3 / $40
@@ -296,13 +252,6 @@ main::@4: scope:[main]  from main::toD0182
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::toD0181_charset
-char main::toD0181_return
-char *main::toD0181_screen
-char *main::toD0182_charset
-char main::toD0182_return
-char *main::toD0182_screen
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -412,23 +361,9 @@ Removing instruction __b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char *BG_COLOR = (char *) 53281
-__constant char *D018 = (char *) 53272
-__constant char *RASTER = (char *) 53266
-__constant char *charset1 = (char *) 4096
-__constant char *charset2 = (char *) 6144
-void main()
-char *main::toD0181_charset
-char main::toD0181_return
-__constant char main::toD0181_return#0 = (char)(unsigned int)screen/$40|(unsigned int)charset1/$400 // toD0181_return
-char *main::toD0181_screen
-char *main::toD0182_charset
-char main::toD0182_return
-__constant char main::toD0182_return#0 = (char)(unsigned int)screen/$40|(unsigned int)charset2/$400 // toD0182_return
-char *main::toD0182_screen
-__constant char *screen = (char *) 1024
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1972
@@ -500,3 +435,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

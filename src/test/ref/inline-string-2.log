@@ -101,57 +101,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-void print(char *msg)
-bool print::$0
-char *print::msg
-char *print::msg#0
-char *print::msg#1
-char *print::msg#2
-char *print::msg#3
-char *print::msg#4
-void print_msg(char idx)
-bool print_msg::$0
-__constant char print_msg::$2[7] = "Hello "
-__constant char print_msg::$3[7] = "World!"
-char print_msg::idx
-char print_msg::idx#0
-char print_msg::idx#1
-char print_msg::idx#2
-char *print_msg::msg
-char *print_msg::msg#0
-char *print_msg::msg#1
-char *print_msg::msg#2
-char *print_msg::msg#3
-char *screen
-char *screen#0
-char *screen#1
-char *screen#10
-char *screen#11
-char *screen#12
-char *screen#13
-char *screen#14
-char *screen#15
-char *screen#16
-char *screen#17
-char *screen#18
-char *screen#19
-char *screen#2
-char *screen#20
-char *screen#21
-char *screen#22
-char *screen#23
-char *screen#24
-char *screen#25
-char *screen#26
-char *screen#3
-char *screen#4
-char *screen#5
-char *screen#6
-char *screen#7
-char *screen#8
-char *screen#9
 
 Adding number conversion cast (unumber) 1 in print_msg::idx#0 = 1
 Adding number conversion cast (unumber) 2 in print_msg::idx#1 = 2
@@ -302,21 +251,6 @@ print::@2: scope:[print]  from print::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void print(char *msg)
-char *print::msg
-char *print::msg#0 // 56.0
-char *print::msg#1 // 2002.0
-char *print::msg#2 // 1026.25
-void print_msg(char idx)
-char print_msg::idx
-char print_msg::idx#2 // 11.0
-char *print_msg::msg
-char *print_msg::msg#3 // 11.0
-char *screen
-char *screen#15 // 388.25
-char *screen#20 // 17.166666666666664
-char *screen#5 // 1001.0
 
 Initial phi equivalence classes
 [ print_msg::idx#2 ]
@@ -520,28 +454,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-void print(char *msg)
-char *print::msg
-char *print::msg#0 // msg zp[2]:2 56.0
-char *print::msg#1 // msg zp[2]:2 2002.0
-char *print::msg#2 // msg zp[2]:2 1026.25
-void print_msg(char idx)
-char print_msg::idx
-char print_msg::idx#2 // reg byte x 11.0
-char *print_msg::msg
-__constant char *print_msg::msg#1 = "Hello " // msg_1
-__constant char *print_msg::msg#2 = "World!" // msg_2
-char *print_msg::msg#3 // msg zp[2]:2 11.0
-char *screen
-char *screen#15 // screen zp[2]:4 388.25
-char *screen#20 // screen zp[2]:4 17.166666666666664
-char *screen#5 // screen zp[2]:4 1001.0
 
-reg byte x [ print_msg::idx#2 ]
-zp[2]:4 [ screen#20 screen#15 screen#5 ]
-zp[2]:2 [ print_msg::msg#3 print::msg#2 print::msg#0 print::msg#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 612
@@ -670,3 +585,10 @@ print: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ screen#20 screen#15 screen#5 ]
+zp[2]:2 [ print_msg::msg#3 print::msg#2 print::msg#0 print::msg#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

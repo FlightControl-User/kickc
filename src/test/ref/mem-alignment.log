@@ -40,24 +40,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant char bs[$100] = { fill( $100, 0) }
-void main()
-bool main::$0
-bool main::$1
-__constant char main::cs[$100] = { fill( $100, 0) }
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i1
-char main::i1#0
-char main::i1#1
-char main::i1#2
-char main::j
-char main::j#0
-char main::j#1
-char main::j#2
 
 Simple Condition main::$0 [5] if(main::i#1!=rangelast(0,$ff)) goto main::@1
 Simple Condition main::$1 [13] if(main::i1#1!=rangelast(0,$ff)) goto main::@3
@@ -139,16 +121,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
-char main::i1
-char main::i1#1 // 16.5
-char main::i1#2 // 11.0
-char main::j
-char main::j#1 // 7.333333333333333
-char main::j#2 // 16.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -268,23 +240,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char bs[$100] = { fill( $100, 0) }
-void main()
-__constant char main::cs[$100] = { fill( $100, 0) }
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
-char main::i1
-char main::i1#1 // reg byte y 16.5
-char main::i1#2 // reg byte y 11.0
-char main::j
-char main::j#1 // reg byte x 7.333333333333333
-char main::j#2 // reg byte x 16.5
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::j#2 main::j#1 ]
-reg byte y [ main::i1#2 main::i1#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 381
@@ -356,3 +314,8 @@ main: {
   .align $100
   bs: .fill $100, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -180,99 +180,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant const char GREEN = 5
-__constant char * const LOAD_SPRITE = (char *)$3000
-__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-__constant char * const SCREEN = (char *)$400
-__constant char SPRITE[] = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
-    .for (var y=0; y<21; y++)
-        .for (var x=0;x<3; x++)
-            .byte pic.getSinglecolorByte(x,y)
- }}
-__constant char * const SPRITES_COLOR = (char *)$d027
-__constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
-__constant char * const SPRITES_XPOS = (char *)$d000
-__constant char * const SPRITES_YPOS = (char *)$d001
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void error(volatile char err)
-__loadstore volatile char error::err
-char load(char * volatile address , volatile char verify)
-__loadstore char * volatile load::address
-char load::return
-char load::return#0
-char load::return#1
-char load::return#2
-char load::return#3
-char load::return#4
-__loadstore volatile char load::status
-__loadstore volatile char load::verify
-char loadFileToMemory(char device , char *filename , char *address)
-char loadFileToMemory::$2
-char *loadFileToMemory::address
-char *loadFileToMemory::address#0
-char *loadFileToMemory::address#1
-char *loadFileToMemory::address#2
-char *loadFileToMemory::address#3
-char loadFileToMemory::device
-char loadFileToMemory::device#0
-char loadFileToMemory::device#1
-char loadFileToMemory::device#2
-char *loadFileToMemory::filename
-char *loadFileToMemory::filename#0
-char *loadFileToMemory::filename#1
-char loadFileToMemory::return
-char loadFileToMemory::return#0
-char loadFileToMemory::return#1
-char loadFileToMemory::return#2
-char loadFileToMemory::return#3
-char loadFileToMemory::return#4
-void main()
-bool main::$1
-bool main::$2
-char main::$3
-__constant char main::filename[7] = "SPRITE"
-char main::status
-char main::status#0
-char main::status#1
-number main::toSpritePtr1_$0
-unsigned int main::toSpritePtr1_$1
-char main::toSpritePtr1_return
-char main::toSpritePtr1_return#0
-char main::toSpritePtr1_return#1
-char main::toSpritePtr1_return#2
-char main::toSpritePtr1_return#3
-char *main::toSpritePtr1_sprite
-char *main::toSpritePtr1_sprite#0
-char *main::toSpritePtr1_sprite#1
-void setlfs(volatile char device)
-__loadstore volatile char setlfs::device
-void setnam(char * volatile filename)
-unsigned int setnam::$0
-__loadstore char * volatile setnam::filename
-__loadstore volatile char setnam::filename_len
-unsigned int strlen(char *str)
-bool strlen::$0
-unsigned int strlen::len
-unsigned int strlen::len#0
-unsigned int strlen::len#1
-unsigned int strlen::len#2
-unsigned int strlen::len#3
-unsigned int strlen::len#4
-unsigned int strlen::return
-unsigned int strlen::return#0
-unsigned int strlen::return#1
-unsigned int strlen::return#2
-unsigned int strlen::return#3
-unsigned int strlen::return#4
-char *strlen::str
-char *strlen::str#0
-char *strlen::str#1
-char *strlen::str#2
-char *strlen::str#3
-char *strlen::str#4
 
 Adding number conversion cast (unumber) 0 in strlen::$0 = 0 != *strlen::str#2
 Adding number conversion cast (unumber) 8 in loadFileToMemory::device#0 = 8
@@ -533,44 +440,6 @@ strlen::@2: scope:[strlen]  from strlen::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void error(volatile char err)
-__loadstore volatile char error::err // 2.0
-char load(char * volatile address , volatile char verify)
-__loadstore char * volatile load::address // 3.6666666666666665
-char load::return
-char load::return#0 // 22.0
-char load::return#1 // 202.0
-char load::return#2 // 37.33333333333333
-__loadstore volatile char load::status // 101.0
-__loadstore volatile char load::verify // 5.5
-char loadFileToMemory(char device , char *filename , char *address)
-char *loadFileToMemory::address
-char loadFileToMemory::device
-char *loadFileToMemory::filename
-char loadFileToMemory::return
-char loadFileToMemory::return#0 // 4.0
-char loadFileToMemory::return#1 // 4.333333333333333
-void main()
-char main::status
-char main::status#0 // 2.0
-char main::toSpritePtr1_return
-char *main::toSpritePtr1_sprite
-void setlfs(volatile char device)
-__loadstore volatile char setlfs::device // 11.0
-void setnam(char * volatile filename)
-unsigned int setnam::$0 // 101.0
-__loadstore char * volatile setnam::filename // 18.666666666666664
-__loadstore volatile char setnam::filename_len // 101.0
-unsigned int strlen(char *str)
-unsigned int strlen::len
-unsigned int strlen::len#1 // 10001.0
-unsigned int strlen::len#2 // 5025.75
-unsigned int strlen::return
-unsigned int strlen::return#2 // 202.0
-char *strlen::str
-char *strlen::str#0 // 20002.0
-char *strlen::str#1 // 551.0
-char *strlen::str#2 // 10334.666666666666
 
 Initial phi equivalence classes
 [ strlen::str#2 strlen::str#1 strlen::str#0 ]
@@ -898,7 +767,7 @@ error: {
 setnam: {
     .label filename = 8
     .label filename_len = 6
-    .label __0 = 4
+    .label setnam__0 = 4
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
     lda.z filename
     sta.z strlen.str
@@ -914,7 +783,7 @@ setnam: {
   __b1:
     // [30] setnam::$0 = strlen::return#2
     // [31] setnam::filename_len = (char)setnam::$0 -- vbuz1=_byte_vwuz2 
-    lda.z __0
+    lda.z setnam__0
     sta.z filename_len
     // asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }
     lda filename_len
@@ -1075,80 +944,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant const char GREEN = 5
-__constant char * const LOAD_SPRITE = (char *) 12288
-__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-__constant char * const SCREEN = (char *) 1024
-__constant char SPRITE[] = kickasm {{ .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
-    .for (var y=0; y<21; y++)
-        .for (var x=0;x<3; x++)
-            .byte pic.getSinglecolorByte(x,y)
- }}
-__constant char * const SPRITES_COLOR = (char *) 53287
-__constant char * const SPRITES_PTR = SCREEN+OFFSET_SPRITE_PTRS
-__constant char * const SPRITES_XPOS = (char *) 53248
-__constant char * const SPRITES_YPOS = (char *) 53249
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void error(volatile char err)
-__loadstore volatile char error::err // zp[1]:14 2.0
-char load(char * volatile address , volatile char verify)
-__loadstore char * volatile load::address // zp[2]:12 3.6666666666666665
-char load::return
-char load::return#0 // reg byte a 22.0
-char load::return#1 // reg byte a 202.0
-char load::return#2 // reg byte a 37.33333333333333
-__loadstore volatile char load::status // zp[1]:7 101.0
-__loadstore volatile char load::verify // zp[1]:11 5.5
-char loadFileToMemory(char device , char *filename , char *address)
-char *loadFileToMemory::address
-char loadFileToMemory::device
-__constant char loadFileToMemory::device#0 = 8 // device
-char *loadFileToMemory::filename
-char loadFileToMemory::return
-char loadFileToMemory::return#0 // reg byte a 4.0
-char loadFileToMemory::return#1 // reg byte a 4.333333333333333
-void main()
-__constant char main::filename[7] = "SPRITE"
-char main::status
-char main::status#0 // reg byte x 2.0
-char main::toSpritePtr1_return
-__constant char main::toSpritePtr1_return#0 = (char)(unsigned int)LOAD_SPRITE/$40 // toSpritePtr1_return
-char *main::toSpritePtr1_sprite
-void setlfs(volatile char device)
-__loadstore volatile char setlfs::device // zp[1]:10 11.0
-void setnam(char * volatile filename)
-unsigned int setnam::$0 // zp[2]:4 101.0
-__loadstore char * volatile setnam::filename // zp[2]:8 18.666666666666664
-__loadstore volatile char setnam::filename_len // zp[1]:6 101.0
-unsigned int strlen(char *str)
-unsigned int strlen::len
-unsigned int strlen::len#1 // len zp[2]:4 10001.0
-unsigned int strlen::len#2 // len zp[2]:4 5025.75
-unsigned int strlen::return
-unsigned int strlen::return#2 // return zp[2]:4 202.0
-char *strlen::str
-char *strlen::str#0 // str zp[2]:2 20002.0
-char *strlen::str#1 // str zp[2]:2 551.0
-char *strlen::str#2 // str zp[2]:2 10334.666666666666
 
-zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ]
-zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 setnam::$0 ]
-reg byte a [ loadFileToMemory::return#0 ]
-reg byte x [ main::status#0 ]
-zp[1]:14 [ error::err ]
-zp[2]:8 [ setnam::filename ]
-zp[1]:10 [ setlfs::device ]
-zp[2]:12 [ load::address ]
-zp[1]:11 [ load::verify ]
-reg byte a [ load::return#0 ]
-reg byte a [ loadFileToMemory::return#1 ]
-zp[1]:6 [ setnam::filename_len ]
-zp[1]:7 [ load::status ]
-reg byte a [ load::return#1 ]
-reg byte a [ load::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 720
@@ -1315,7 +1113,7 @@ error: {
 setnam: {
     .label filename = 8
     .label filename_len = 6
-    .label __0 = 4
+    .label setnam__0 = 4
     // strlen(filename)
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
     lda.z filename
@@ -1331,7 +1129,7 @@ setnam: {
     // [30] setnam::$0 = strlen::return#2
     // char filename_len = (char)strlen(filename)
     // [31] setnam::filename_len = (char)setnam::$0 -- vbuz1=_byte_vwuz2 
-    lda.z __0
+    lda.z setnam__0
     sta.z filename_len
     // asm
     // asm { ldafilename_len ldxfilename ldyfilename+1 jsr$ffbd  }
@@ -1444,3 +1242,17 @@ SPRITE:
             .byte pic.getSinglecolorByte(x,y)
 
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ strlen::str#2 strlen::str#1 strlen::str#0 ]
+zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 setnam::$0 ]
+zp[1]:14 [ error::err ]
+zp[2]:8 [ setnam::filename ]
+zp[1]:10 [ setlfs::device ]
+zp[2]:12 [ load::address ]
+zp[1]:11 [ load::verify ]
+zp[1]:6 [ setnam::filename_len ]
+zp[1]:7 [ load::status ]
+
+Maximum zeropage register consumed: 14 (0xe)

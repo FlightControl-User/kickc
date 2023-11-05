@@ -52,34 +52,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::$3
-char main::$4
-char main::$5
-char main::$6
-__constant char * const main::SCREEN = (char *)$400
-__loadstore volatile signed char main::bs
-__loadstore volatile char main::bu
-__loadstore volatile long main::ds
-__loadstore volatile unsigned long main::du
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
-char main::i#9
-__loadstore char * volatile main::ptr
-__loadstore volatile int main::ws
-__loadstore volatile unsigned int main::wu
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (char *) 0
@@ -220,18 +192,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$2 // 4.0
-char main::$3 // 4.0
-char main::$4 // 4.0
-char main::$5 // 4.0
-char main::$6 // 4.0
-__loadstore volatile long main::ds // 0.3333333333333333
-__loadstore volatile unsigned long main::du // 0.36363636363636365
-char main::i
-__loadstore char * volatile main::ptr // 0.3076923076923077
-__loadstore volatile int main::ws // 0.4
-__loadstore volatile unsigned int main::wu // 0.4444444444444444
 
 Initial phi equivalence classes
 Added variable main::wu to live range equivalence class [ main::wu ]
@@ -407,31 +367,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-char main::$2 // reg byte a 4.0
-char main::$3 // reg byte a 4.0
-char main::$4 // reg byte a 4.0
-char main::$5 // reg byte a 4.0
-char main::$6 // reg byte a 4.0
-__constant char * const main::SCREEN = (char *) 1024
-__loadstore volatile long main::ds // zp[4]:10 0.3333333333333333
-__loadstore volatile unsigned long main::du // zp[4]:6 0.36363636363636365
-char main::i
-__loadstore char * volatile main::ptr // zp[2]:14 0.3076923076923077
-__loadstore volatile int main::ws // zp[2]:4 0.4
-__loadstore volatile unsigned int main::wu // zp[2]:2 0.4444444444444444
 
-zp[2]:2 [ main::wu ]
-zp[2]:4 [ main::ws ]
-zp[4]:6 [ main::du ]
-zp[4]:10 [ main::ds ]
-zp[2]:14 [ main::ptr ]
-reg byte a [ main::$2 ]
-reg byte a [ main::$3 ]
-reg byte a [ main::$4 ]
-reg byte a [ main::$5 ]
-reg byte a [ main::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 129
@@ -545,3 +483,13 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::wu ]
+zp[2]:4 [ main::ws ]
+zp[4]:6 [ main::du ]
+zp[4]:10 [ main::ds ]
+zp[2]:14 [ main::ptr ]
+
+Maximum zeropage register consumed: 14 (0xe)

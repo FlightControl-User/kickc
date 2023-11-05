@@ -1,10 +1,3 @@
-__constant char *SCREEN = (char *) 1024
-__constant char *SCREEN2 = (char *) 1024+$28
-void main()
-__constant char main::data[] = { 1, 2, 3 }
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
-__constant char main::txt[] = "qwe"z
 
-reg byte x [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

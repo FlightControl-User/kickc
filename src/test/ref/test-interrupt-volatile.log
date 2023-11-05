@@ -42,12 +42,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d020
-__constant void (** const KERNEL_IRQ)() = (void (**)())$314
-void __start()
-__loadstore volatile char col
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Simplifying constant pointer cast (void (**)()) 788
 Simplifying constant pointer cast (char *) 53280
@@ -107,10 +101,6 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__loadstore volatile char col // 41.2
-__interrupt(rom_min_c64) void irq()
-void main()
 
 Initial phi equivalence classes
 Added variable col to live range equivalence class [ col ]
@@ -221,15 +211,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53280
-__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
-void __start()
-__loadstore volatile char col // zp[1]:2 41.2
-__interrupt(rom_min_c64) void irq()
-void main()
 
-zp[1]:2 [ col ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 150
@@ -297,3 +281,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ col ]
+
+Maximum zeropage register consumed: 2 (0x2)

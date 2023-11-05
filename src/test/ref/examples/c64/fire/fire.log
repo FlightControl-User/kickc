@@ -363,242 +363,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant const char BLACK = 0
-__constant char *BUFFER = (char *)$4000
-__constant char *CHARSET = (char *)$3000
-__constant char * const COLS = (char *)$d800
-__constant char * const D018 = (char *)$d018
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL = $12
-__constant char OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
-__constant char OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
-__constant char *SCREEN1 = (char *)$3800
-__constant char *SCREEN2 = (char *)$3c00
-__constant struct MOS6581_SID * const SID = (struct MOS6581_SID *)$d400
-__constant const char SID_CONTROL_NOISE = $80
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-__constant const char YELLOW = 7
-void __start()
-void fillscreen(char *screen , char fill)
-bool fillscreen::$0
-char fillscreen::fill
-char fillscreen::fill#0
-char fillscreen::fill#1
-char fillscreen::fill#2
-char fillscreen::fill#3
-char fillscreen::fill#4
-char fillscreen::fill#5
-unsigned int fillscreen::i
-unsigned int fillscreen::i#0
-unsigned int fillscreen::i#1
-unsigned int fillscreen::i#2
-char *fillscreen::screen
-char *fillscreen::screen#0
-char *fillscreen::screen#1
-char *fillscreen::screen#2
-char *fillscreen::screen#3
-char *fillscreen::screen#4
-char *fillscreen::screen#5
-char *fillscreen::screen#6
-void fire(char *screenbase)
-char *fire::$0
-char *fire::$1
-char *fire::$10
-bool fire::$11
-char fire::$12
-number fire::$13
-number fire::$14
-char *fire::$2
-bool fire::$3
-char fire::$4
-char fire::$5
-char fire::$6
-bool fire::$8
-bool fire::$9
-char *fire::buffer
-char *fire::buffer#0
-char *fire::buffer#1
-char *fire::buffer#10
-char *fire::buffer#11
-char *fire::buffer#2
-char *fire::buffer#3
-char *fire::buffer#4
-char *fire::buffer#5
-char *fire::buffer#6
-char *fire::buffer#7
-char *fire::buffer#8
-char *fire::buffer#9
-char fire::c
-char fire::c#0
-char fire::c#1
-char fire::c#2
-char fire::c#3
-char *fire::screen
-char *fire::screen#0
-char *fire::screen#1
-char *fire::screen#10
-char *fire::screen#11
-char *fire::screen#2
-char *fire::screen#3
-char *fire::screen#4
-char *fire::screen#5
-char *fire::screen#6
-char *fire::screen#7
-char *fire::screen#8
-char *fire::screen#9
-char *fire::screenbase
-char *fire::screenbase#0
-char *fire::screenbase#1
-char *fire::screenbase#2
-char *fire::screenbase#3
-char *fire::screenbase#4
-char *fire::screenbase#5
-char *fire::screenbase#6
-char *fire::screenbase#7
-char fire::sid_rnd1_return
-char fire::sid_rnd1_return#0
-char fire::sid_rnd1_return#1
-char fire::sid_rnd1_return#2
-char fire::sid_rnd1_return#3
-void main()
-char main::$7
-char main::$9
-number main::toD0181_$0
-number main::toD0181_$1
-char main::toD0181_$2
-char main::toD0181_$3
-number main::toD0181_$4
-number main::toD0181_$5
-number main::toD0181_$6
-unsigned int main::toD0181_$7
-char *main::toD0181_gfx
-char *main::toD0181_gfx#0
-char *main::toD0181_gfx#1
-char main::toD0181_return
-char main::toD0181_return#0
-char main::toD0181_return#1
-char main::toD0181_return#2
-char main::toD0181_return#3
-char *main::toD0181_screen
-char *main::toD0181_screen#0
-char *main::toD0181_screen#1
-number main::toD0182_$0
-number main::toD0182_$1
-char main::toD0182_$2
-char main::toD0182_$3
-number main::toD0182_$4
-number main::toD0182_$5
-number main::toD0182_$6
-unsigned int main::toD0182_$7
-char *main::toD0182_gfx
-char *main::toD0182_gfx#0
-char *main::toD0182_gfx#1
-char main::toD0182_return
-char main::toD0182_return#0
-char main::toD0182_return#1
-char main::toD0182_return#2
-char main::toD0182_return#3
-char *main::toD0182_screen
-char *main::toD0182_screen#0
-char *main::toD0182_screen#1
-void makecharset(char *charset)
-char *makecharset::$0
-bool makecharset::$1
-number makecharset::$10
-number makecharset::$11
-number makecharset::$12
-number makecharset::$13
-char *makecharset::$14
-unsigned int makecharset::$15
-unsigned int makecharset::$16
-unsigned int makecharset::$17
-char *makecharset::$3
-bool makecharset::$4
-bool makecharset::$5
-bool makecharset::$6
-bool makecharset::$7
-bool makecharset::$8
-bool makecharset::$9
-char makecharset::b
-char makecharset::b#0
-char makecharset::b#1
-char makecharset::b#2
-char makecharset::b#3
-char makecharset::b#4
-char makecharset::b#5
-char makecharset::b#6
-char makecharset::bc
-char makecharset::bc#0
-char makecharset::bc#1
-char makecharset::bc#2
-char makecharset::bc#3
-char makecharset::bc#4
-char makecharset::bc#5
-char makecharset::bc#6
-char makecharset::bc#7
-char makecharset::bc#8
-char makecharset::bc#9
-__constant const char makecharset::bittab[8] = { 1, 2, 4, 8, $10, $20, $40, $80 }
-char makecharset::c
-char makecharset::c#0
-char makecharset::c#1
-char makecharset::c#10
-char makecharset::c#11
-char makecharset::c#2
-char makecharset::c#3
-char makecharset::c#4
-char makecharset::c#5
-char makecharset::c#6
-char makecharset::c#7
-char makecharset::c#8
-char makecharset::c#9
-char *makecharset::charset
-char *makecharset::charset#0
-char *makecharset::charset#1
-char *makecharset::charset#10
-char *makecharset::charset#11
-char *makecharset::charset#12
-char *makecharset::charset#13
-char *makecharset::charset#14
-char *makecharset::charset#15
-char *makecharset::charset#16
-char *makecharset::charset#17
-char *makecharset::charset#2
-char *makecharset::charset#3
-char *makecharset::charset#4
-char *makecharset::charset#5
-char *makecharset::charset#6
-char *makecharset::charset#7
-char *makecharset::charset#8
-char *makecharset::charset#9
-char *makecharset::font
-char *makecharset::font#0
-char *makecharset::font#1
-char *makecharset::font#2
-char *makecharset::font#3
-char *makecharset::font1
-char *makecharset::font1#0
-char *makecharset::font1#1
-char *makecharset::font1#2
-char *makecharset::font1#3
-char makecharset::i
-char makecharset::i#0
-char makecharset::i#1
-char makecharset::i#2
-char makecharset::i#3
-char makecharset::i#4
-char makecharset::i#5
-char makecharset::i#6
-char makecharset::i#7
-char makecharset::i#8
-char makecharset::ii
-char makecharset::ii#0
-char makecharset::ii#1
-char makecharset::ii#2
-char makecharset::ii#3
-char makecharset::ii#4
-char makecharset::ii#5
 
 Adding number conversion cast (unumber) 0 in fillscreen::fill#0 = 0
 Adding number conversion cast (unumber) 0 in fillscreen::fill#1 = 0
@@ -1296,83 +1060,6 @@ fire::@4: scope:[fire]  from fire::@2 fire::@5
 
 
 VARIABLE REGISTER WEIGHTS
-void fillscreen(char *screen , char fill)
-char fillscreen::fill
-char fillscreen::fill#5 // 16.833333333333332
-unsigned int fillscreen::i
-unsigned int fillscreen::i#1 // 151.5
-unsigned int fillscreen::i#2 // 67.33333333333333
-char *fillscreen::screen
-char *fillscreen::screen#4 // 67.33333333333333
-char *fillscreen::screen#5 // 157.0
-char *fillscreen::screen#6 // 11.0
-void fire(char *screenbase)
-char fire::$13 // 20002.0
-char fire::$14 // 20002.0
-char fire::$4 // 20002.0
-char fire::$5 // 20002.0
-char fire::$6 // 20002.0
-char *fire::buffer
-char *fire::buffer#10 // 6250.625
-char *fire::buffer#2 // 20002.0
-char *fire::buffer#3 // 20002.0
-char *fire::buffer#4 // 7500.750000000001
-char fire::c
-char fire::c#0 // 20002.0
-char fire::c#1 // 20002.0
-char fire::c#2 // 30003.0
-char *fire::screen
-char *fire::screen#0 // 13.466666666666667
-char *fire::screen#1 // 202.0
-char *fire::screen#10 // 4300.571428571429
-char *fire::screen#12 // 202.0
-char *fire::screen#2 // 10001.0
-char *fire::screen#3 // 10001.0
-char *fire::screen#4 // 2736.7272727272725
-char *fire::screenbase
-char fire::sid_rnd1_return
-char fire::sid_rnd1_return#0 // 20002.0
-void main()
-char *main::toD0181_gfx
-char main::toD0181_return
-char *main::toD0181_screen
-char *main::toD0182_gfx
-char main::toD0182_return
-char *main::toD0182_screen
-void makecharset(char *charset)
-char makecharset::$11 // 20002.0
-char makecharset::$12 // 20002.0
-char makecharset::$13 // 20002.0
-unsigned int makecharset::$15 // 2002.0
-unsigned int makecharset::$16 // 2002.0
-unsigned int makecharset::$17 // 2002.0
-char *makecharset::$18 // 2002.0
-char makecharset::b
-char makecharset::b#1 // 20002.0
-char makecharset::b#2 // 2583.6666666666665
-char makecharset::b#6 // 15001.5
-char makecharset::bc
-char makecharset::bc#1 // 20002.0
-char makecharset::bc#2 // 4000.4
-char makecharset::bc#3 // 2750.5
-char makecharset::bc#6 // 1001.0
-char makecharset::bc#7 // 15001.5
-char makecharset::c
-char makecharset::c#1 // 202.0
-char makecharset::c#2 // 490.6666666666667
-char *makecharset::charset
-char *makecharset::font
-char *makecharset::font#1 // 202.0
-char *makecharset::font#2 // 134.66666666666666
-char *makecharset::font1
-char *makecharset::font1#1 // 202.0
-char *makecharset::font1#2 // 134.66666666666666
-char makecharset::i
-char makecharset::i#1 // 2002.0
-char makecharset::i#2 // 778.0555555555555
-char makecharset::ii
-char makecharset::ii#1 // 20002.0
-char makecharset::ii#2 // 4000.4
 
 Initial phi equivalence classes
 [ fillscreen::fill#5 ]
@@ -1867,16 +1554,16 @@ fillscreen: {
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
   __b1_from_makecharset:
     // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
@@ -1971,36 +1658,36 @@ makecharset: {
   __b10:
     // [41] makecharset::$17 = (unsigned int)makecharset::c#2 -- vwuz1=_word_vbuz2 
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
+    sta.z makecharset__17+1
     // [42] makecharset::$15 = makecharset::$17 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     // [45] *makecharset::$18 = makecharset::b#2 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // [46] makecharset::i#1 = ++ makecharset::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
     // [36] phi from makecharset::@10 to makecharset::@6 [phi:makecharset::@10->makecharset::@6]
@@ -2032,10 +1719,10 @@ makecharset: {
     adc.z ii
     // [52] makecharset::$13 = makecharset::$12 & 7 -- vbuz1=vbuaa_band_vbuc1 
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] -- vbuyy=vbuyy_plus_pbuc1_derefidx_vbuz1 
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay
@@ -2362,124 +2049,9 @@ Fixing long branch [155] bne __b4 to beq
 Fixing long branch [160] bne __b4 to beq
 
 FINAL SYMBOL TABLE
-__constant const char BLACK = 0
-__constant char *BUFFER = (char *) 16384
-__constant char *CHARSET = (char *) 12288
-__constant char * const COLS = (char *) 55296
-__constant char * const D018 = (char *) 53272
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6581_SID_CH3_CONTROL = $12
-__constant char OFFSET_STRUCT_MOS6581_SID_CH3_FREQ = $e
-__constant char OFFSET_STRUCT_MOS6581_SID_CH3_OSC = $1b
-__constant char *SCREEN1 = (char *) 14336
-__constant char *SCREEN2 = (char *) 15360
-__constant struct MOS6581_SID * const SID = (struct MOS6581_SID *) 54272
-__constant const char SID_CONTROL_NOISE = $80
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-__constant const char YELLOW = 7
-void fillscreen(char *screen , char fill)
-char fillscreen::fill
-char fillscreen::fill#5 // reg byte x 16.833333333333332
-unsigned int fillscreen::i
-unsigned int fillscreen::i#1 // i zp[2]:10 151.5
-unsigned int fillscreen::i#2 // i zp[2]:10 67.33333333333333
-char *fillscreen::screen
-char *fillscreen::screen#4 // screen zp[2]:2 67.33333333333333
-char *fillscreen::screen#5 // screen zp[2]:2 157.0
-char *fillscreen::screen#6 // screen zp[2]:2 11.0
-void fire(char *screenbase)
-char fire::$13 // reg byte a 20002.0
-char fire::$14 // reg byte a 20002.0
-char fire::$4 // reg byte a 20002.0
-char fire::$5 // reg byte a 20002.0
-char fire::$6 // reg byte a 20002.0
-char *fire::buffer
-char *fire::buffer#10 // buffer_1 zp[2]:4 6250.625
-char *fire::buffer#2 // buffer zp[2]:2 20002.0
-char *fire::buffer#3 // buffer_1 zp[2]:4 20002.0
-char *fire::buffer#4 // buffer zp[2]:2 7500.750000000001
-char fire::c
-char fire::c#0 // reg byte a 20002.0
-char fire::c#1 // reg byte a 20002.0
-char fire::c#2 // reg byte a 30003.0
-char *fire::screen
-char *fire::screen#0 // screen zp[2]:7 13.466666666666667
-char *fire::screen#1 // screen zp[2]:7 202.0
-char *fire::screen#10 // screen zp[2]:7 4300.571428571429
-char *fire::screen#12 // screen_1 zp[2]:10 202.0
-char *fire::screen#2 // screen_1 zp[2]:10 10001.0
-char *fire::screen#3 // screen zp[2]:7 10001.0
-char *fire::screen#4 // screen_1 zp[2]:10 2736.7272727272725
-char *fire::screenbase
-char fire::sid_rnd1_return
-char fire::sid_rnd1_return#0 // reg byte a 20002.0
-void main()
-char *main::toD0181_gfx
-char main::toD0181_return
-__constant char main::toD0181_return#0 = byte1 (unsigned int)SCREEN1&$3fff*4|byte1 (unsigned int)CHARSET/4&$f // toD0181_return
-char *main::toD0181_screen
-char *main::toD0182_gfx
-char main::toD0182_return
-__constant char main::toD0182_return#0 = byte1 (unsigned int)SCREEN2&$3fff*4|byte1 (unsigned int)CHARSET/4&$f // toD0182_return
-char *main::toD0182_screen
-void makecharset(char *charset)
-char makecharset::$11 // reg byte a 20002.0
-char makecharset::$12 // reg byte a 20002.0
-char makecharset::$13 // zp[1]:9 20002.0
-unsigned int makecharset::$15 // zp[2]:7 2002.0
-unsigned int makecharset::$16 // zp[2]:7 2002.0
-unsigned int makecharset::$17 // zp[2]:7 2002.0
-char *makecharset::$18 // zp[2]:7 2002.0
-char makecharset::b
-char makecharset::b#1 // reg byte y 20002.0
-char makecharset::b#2 // reg byte y 2583.6666666666665
-char makecharset::b#6 // reg byte y 15001.5
-char makecharset::bc
-char makecharset::bc#1 // reg byte x 20002.0
-char makecharset::bc#2 // reg byte x 4000.4
-char makecharset::bc#3 // reg byte x 2750.5
-char makecharset::bc#6 // reg byte x 1001.0
-char makecharset::bc#7 // reg byte x 15001.5
-__constant const char makecharset::bittab[8] = { 1, 2, 4, 8, $10, $20, $40, $80 }
-char makecharset::c
-char makecharset::c#1 // c zp[1]:13 202.0
-char makecharset::c#2 // c zp[1]:13 490.6666666666667
-char *makecharset::charset
-char *makecharset::font
-char *makecharset::font#1 // font zp[2]:2 202.0
-char *makecharset::font#2 // font zp[2]:2 134.66666666666666
-char *makecharset::font1
-char *makecharset::font1#1 // font1 zp[2]:10 202.0
-char *makecharset::font1#2 // font1 zp[2]:10 134.66666666666666
-char makecharset::i
-char makecharset::i#1 // i zp[1]:12 2002.0
-char makecharset::i#2 // i zp[1]:12 778.0555555555555
-char makecharset::ii
-char makecharset::ii#1 // ii zp[1]:6 20002.0
-char makecharset::ii#2 // ii zp[1]:6 4000.4
 
-reg byte x [ fillscreen::fill#5 ]
-zp[1]:13 [ makecharset::c#2 makecharset::c#1 ]
-zp[1]:12 [ makecharset::i#2 makecharset::i#1 ]
-reg byte x [ makecharset::bc#6 makecharset::bc#3 makecharset::bc#7 makecharset::bc#1 makecharset::bc#2 ]
-zp[1]:6 [ makecharset::ii#2 makecharset::ii#1 ]
-reg byte y [ makecharset::b#2 makecharset::b#6 makecharset::b#1 ]
-zp[2]:2 [ fire::buffer#4 fire::buffer#2 makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ]
-zp[2]:10 [ fire::screen#4 fire::screen#12 fire::screen#2 makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ]
-zp[2]:4 [ fire::buffer#10 fire::buffer#3 ]
-reg byte a [ fire::c#2 fire::c#0 fire::c#1 ]
-zp[2]:7 [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ]
-reg byte a [ makecharset::$11 ]
-reg byte a [ makecharset::$12 ]
-zp[1]:9 [ makecharset::$13 ]
-reg byte a [ fire::sid_rnd1_return#0 ]
-reg byte a [ fire::$13 ]
-reg byte a [ fire::$14 ]
-reg byte a [ fire::$4 ]
-reg byte a [ fire::$5 ]
-reg byte a [ fire::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 102503
@@ -2692,16 +2264,16 @@ fillscreen: {
 // Make a fire-friendly charset in chars $00-$3f of the passed charset
 // void makecharset(char *charset)
 makecharset: {
-    .label __13 = 9
-    .label __15 = 7
-    .label __16 = 7
-    .label __17 = 7
+    .label makecharset__13 = 9
+    .label makecharset__15 = 7
+    .label makecharset__16 = 7
+    .label makecharset__17 = 7
     .label font = 2
     .label font1 = $a
     .label c = $d
     .label i = $c
     .label ii = 6
-    .label __18 = 7
+    .label makecharset__18 = 7
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
     // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
     lda #<CHARSET
@@ -2797,38 +2369,38 @@ makecharset: {
     // ((unsigned short)c) << 3
     // [41] makecharset::$17 = (unsigned int)makecharset::c#2 -- vwuz1=_word_vbuz2 
     lda.z c
-    sta.z __17
+    sta.z makecharset__17
     lda #0
-    sta.z __17+1
+    sta.z makecharset__17+1
     // [42] makecharset::$15 = makecharset::$17 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
-    asl.z __15
-    rol.z __15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
+    asl.z makecharset__15
+    rol.z makecharset__15+1
     // (((unsigned short)c) << 3) + i
     // [43] makecharset::$16 = makecharset::$15 + makecharset::i#2 -- vwuz1=vwuz1_plus_vbuz2 
     lda.z i
     clc
-    adc.z __16
-    sta.z __16
+    adc.z makecharset__16
+    sta.z makecharset__16
     bcc !+
-    inc.z __16+1
+    inc.z makecharset__16+1
   !:
     // (charset + (1 * 8)) [(((unsigned short)c) << 3) + i] = b
     // [44] makecharset::$18 = CHARSET+1*8 + makecharset::$16 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __18
+    lda.z makecharset__18
     clc
     adc #<CHARSET+1*8
-    sta.z __18
-    lda.z __18+1
+    sta.z makecharset__18
+    lda.z makecharset__18+1
     adc #>CHARSET+1*8
-    sta.z __18+1
+    sta.z makecharset__18+1
     // [45] *makecharset::$18 = makecharset::b#2 -- _deref_pbuz1=vbuyy 
     tya
     ldy #0
-    sta (__18),y
+    sta (makecharset__18),y
     // for (unsigned char bc = 0, i = 0; i < 8; i++)
     // [46] makecharset::i#1 = ++ makecharset::i#2 -- vbuz1=_inc_vbuz1 
     inc.z i
@@ -2864,11 +2436,11 @@ makecharset: {
     // (ii + (i & 1)) & 0x7
     // [52] makecharset::$13 = makecharset::$12 & 7 -- vbuz1=vbuaa_band_vbuc1 
     and #7
-    sta.z __13
+    sta.z makecharset__13
     // b += bittab[(ii + (i & 1)) & 0x7]
     // [53] makecharset::b#1 = makecharset::b#2 + makecharset::bittab[makecharset::$13] -- vbuyy=vbuyy_plus_pbuc1_derefidx_vbuz1 
     tya
-    ldy.z __13
+    ldy.z makecharset__13
     clc
     adc bittab,y
     tay
@@ -3083,3 +2655,16 @@ fire: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:13 [ makecharset::c#2 makecharset::c#1 ]
+zp[1]:12 [ makecharset::i#2 makecharset::i#1 ]
+zp[1]:6 [ makecharset::ii#2 makecharset::ii#1 ]
+zp[2]:2 [ fire::buffer#4 fire::buffer#2 makecharset::font#2 makecharset::font#1 fillscreen::screen#5 fillscreen::screen#6 fillscreen::screen#4 ]
+zp[2]:10 [ fire::screen#4 fire::screen#12 fire::screen#2 makecharset::font1#2 makecharset::font1#1 fillscreen::i#2 fillscreen::i#1 ]
+zp[2]:4 [ fire::buffer#10 fire::buffer#3 ]
+zp[2]:7 [ makecharset::$17 makecharset::$15 makecharset::$16 makecharset::$18 fire::screen#0 fire::screen#10 fire::screen#1 fire::screen#3 ]
+zp[1]:9 [ makecharset::$13 ]
+
+Maximum zeropage register consumed: 13 (0xd)

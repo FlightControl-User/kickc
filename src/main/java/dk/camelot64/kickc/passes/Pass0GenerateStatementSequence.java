@@ -3,6 +3,7 @@ package dk.camelot64.kickc.passes;
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.SourceLoader;
+import dk.camelot64.kickc.asm.AsmImport;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.operators.*;
@@ -42,7 +43,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    private final Stack<Scope> scopeStack;
    /** All #pragma constructor_for() statements. Collected during parsing and handled by {@link #generate()} before returning. */
    private final List<KickCParser.PragmaContext> pragmaConstructorFors;
-
 
    public Pass0GenerateStatementSequence(CParser cParser, KickCParser.FileContext fileCtx, Program program, Procedure.CallingConvention initialCallingConvention, StringEncoding defaultEncoding, String defaultInterruptType) {
       this.cParser = cParser;
@@ -323,13 +323,31 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             this.pragmaConstructorFors.add(ctx);
             return null;
          }
-         case CParser.PRAGMA_LIBRARY -> { // Defines that the result is an asm routine or capability library instead of a program.
+         case CParser.PRAGMA_ASM_LIBRARY -> { // Defines that the result is an asm routine or capability library instead of a program.
             this.asmLibrary = pragmaParamName(pragmaParamSingle(ctx));
             program.setAsmLibrary(this.asmLibrary);
+         }
+         case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
+            String libraryName = pragmaParamString(pragmaParamFirst(ctx));
+            List<String> procedures = pragmaParamAsmImportProcedures(ctx.pragmaParam(), libraryName);
+
+            program.addAsmImportProcedures(libraryName, procedures);
          }
          default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
       return null;
+   }
+
+   /**
+    * Check that a #pragma has a parameter - and return that parameter
+    *
+    * @param ctx The #pragma
+    * @return The single parameter
+    */
+   private static KickCParser.PragmaParamContext pragmaParamFirst(KickCParser.PragmaContext ctx) {
+      if(ctx.pragmaParam().size() < 1)
+         throw new CompileError("#pragma expects minimum one parameter!", new StatementSource(ctx));
+      return ctx.pragmaParam().get(0);
    }
 
    /**
@@ -437,6 +455,27 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       return reservedZps;
    }
 
+   /**
+    * Parse all the function names from the library import function list, delimited by comma.
+    *
+    * @param libraryFunctionParams The library function params
+    * @return The list of parsed function parameters
+    */
+   private List<String> pragmaParamAsmImportProcedures(List<KickCParser.PragmaParamContext> libraryParams, String libraryName) {
+      List<String> procedures = new ArrayList<>();
+      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(1, libraryParams.size())) {
+         if(reserveCtx instanceof KickCParser.PragmaParamNameContext) {
+            final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
+            // Only a single reserved address
+            String procedureName = name.getText();
+            procedures.add(procedureName);
+         } else {
+            throw new CompileError("Expected a NAME parameter. Found '" + reserveCtx.getText() + "'.", new StatementSource(reserveCtx.getParent()));
+         }
+      }
+      return procedures;
+   }
+
    /** The current calling convention for procedures. */
    private Procedure.CallingConvention currentCallingConvention;
 
@@ -462,37 +501,47 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
 
-      // Declare & define the procedure
-      Procedure procedure = declareProcedure(true, ctx, StatementSource.procedureDecl(ctx));
+      String procedureName = varDecl.getVarName();
+      Procedure procDeclared = (Procedure)program.getScope().getSymbol(new SymbolRef(procedureName));
+      AsmImport asmImport = this.program.isProcedureInAsmImport(procedureName);
 
-      varDecl.exitType();
+      // We skip the procedure definition if:
+      //  - it is already defined in an asm library.
+      //  - it is declared as extern.
+      if(asmImport == null && (procDeclared == null || !procDeclared.isDeclaredExtern())) {
 
-      // enter the procedure
-      scopeStack.push(procedure);
+         // Declare & define the procedure
+         Procedure procedure = declareProcedure(true, ctx, StatementSource.procedureDecl(ctx));
 
-      /** Copied to solve Issue #820 - the preparation of the return block */
-      Variable returnVar = procedure.getLocalVar("return");
+         varDecl.exitType();
 
-      // Add the body
-      addStatement(new StatementProcedureBegin(procedure.getRef(), StatementSource.procedureBegin(ctx), Comment.NO_COMMENTS));
+         // enter the procedure
+         scopeStack.push(procedure);
 
-      Label procExit = procedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
-      if(ctx.stmtSeq() != null) {
-         this.visit(ctx.stmtSeq());
+         /** Copied to solve Issue #820 - the preparation of the return block */
+         Variable returnVar = procedure.getLocalVar("return");
+
+         // Add the body
+         addStatement(new StatementProcedureBegin(procedure.getRef(), StatementSource.procedureBegin(ctx), Comment.NO_COMMENTS));
+
+         Label procExit = procedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
+         if (ctx.stmtSeq() != null) {
+            this.visit(ctx.stmtSeq());
+         }
+         addStatement(new StatementLabel(procExit.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+         if (Procedure.CallingConvention.PHI_CALL.equals(procedure.getCallingConvention()) && returnVar != null && returnVar.isKindPhiMaster()) {
+            addStatement(new StatementAssignment(returnVar.getVariableRef(), returnVar.getRef(), false, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+         }
+         SymbolVariableRef returnVarRef = null;
+         if (returnVar != null) {
+            returnVarRef = returnVar.getRef();
+         }
+         addStatement(new StatementReturn(returnVarRef, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+         addStatement(new StatementProcedureEnd(procedure.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
+
+         // exit the procedure
+         scopeStack.pop();
       }
-      addStatement(new StatementLabel(procExit.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-      if(Procedure.CallingConvention.PHI_CALL.equals(procedure.getCallingConvention()) && returnVar != null && returnVar.isKindPhiMaster()) {
-         addStatement(new StatementAssignment(returnVar.getVariableRef(), returnVar.getRef(), false, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-      }
-      SymbolVariableRef returnVarRef = null;
-      if(returnVar != null) {
-         returnVarRef = returnVar.getRef();
-      }
-      addStatement(new StatementReturn(returnVarRef, StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-      addStatement(new StatementProcedureEnd(procedure.getRef(), StatementSource.procedureEnd(ctx), Comment.NO_COMMENTS));
-
-      // exit the procedure
-      scopeStack.pop();
 
       return null;
    }
@@ -531,6 +580,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
          procedure = (Procedure) existingSymbol;
       } else {
+         AsmImport asmImport = this.program.isProcedureInAsmImport(procedure.getFullName());
+         if(asmImport != null)
+            this.program.setProcedureAsAsmImport(procedure, asmImport);
          program.getScope().add(procedure);
          program.createProcedureCompilation(procedure.getRef());
       }

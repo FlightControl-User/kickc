@@ -278,205 +278,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BITMAP = (char *)$2000
-__constant const char BLUE = 6
-__constant char * const BORDER_COLOR = (char *)$d020
-__constant char * const D011 = (char *)$d011
-__constant char * const SCREEN = (char *)$400
-__constant const char VICII_BMM = $20
-__constant const char VICII_DEN = $10
-__constant char * const VICII_MEMORY = (char *)$d018
-__constant const char VICII_RSEL = 8
-void __start()
-__constant char bitmask[] = { $80, $40, $20, $10, 8, 4, 2, 1 }
-void circle(int xc , int yc , int r)
-int circle::$0
-int circle::$10
-number circle::$11
-int circle::$12
-int circle::$13
-int circle::$15
-int circle::$16
-int circle::$18
-int circle::$19
-bool circle::$2
-int circle::$21
-int circle::$22
-int circle::$24
-int circle::$25
-int circle::$27
-int circle::$28
-bool circle::$3
-int circle::$30
-int circle::$31
-int circle::$33
-int circle::$34
-number circle::$4
-int circle::$5
-int circle::$6
-int circle::$7
-number circle::$8
-int circle::$9
-int circle::p
-int circle::p#0
-int circle::p#1
-int circle::p#10
-int circle::p#11
-int circle::p#12
-int circle::p#13
-int circle::p#14
-int circle::p#15
-int circle::p#2
-int circle::p#3
-int circle::p#4
-int circle::p#5
-int circle::p#6
-int circle::p#7
-int circle::p#8
-int circle::p#9
-int circle::r
-int circle::r#0
-int circle::r#1
-int circle::x1
-int circle::x1#0
-int circle::x1#1
-int circle::x1#10
-int circle::x1#11
-int circle::x1#12
-int circle::x1#13
-int circle::x1#14
-int circle::x1#2
-int circle::x1#3
-int circle::x1#4
-int circle::x1#5
-int circle::x1#6
-int circle::x1#7
-int circle::x1#8
-int circle::x1#9
-int circle::xc
-int circle::xc#0
-int circle::xc#1
-int circle::xc#10
-int circle::xc#11
-int circle::xc#12
-int circle::xc#13
-int circle::xc#14
-int circle::xc#2
-int circle::xc#3
-int circle::xc#4
-int circle::xc#5
-int circle::xc#6
-int circle::xc#7
-int circle::xc#8
-int circle::xc#9
-int circle::y
-int circle::y#0
-int circle::y#1
-int circle::y#10
-int circle::y#11
-int circle::y#12
-int circle::y#13
-int circle::y#14
-int circle::y#2
-int circle::y#3
-int circle::y#4
-int circle::y#5
-int circle::y#6
-int circle::y#7
-int circle::y#8
-int circle::y#9
-int circle::yc
-int circle::yc#0
-int circle::yc#1
-int circle::yc#10
-int circle::yc#11
-int circle::yc#12
-int circle::yc#13
-int circle::yc#14
-int circle::yc#2
-int circle::yc#3
-int circle::yc#4
-int circle::yc#5
-int circle::yc#6
-int circle::yc#7
-int circle::yc#8
-int circle::yc#9
-void fill(char *start , int size , char val)
-bool fill::$1
-char *fill::addr
-char *fill::addr#0
-char *fill::addr#1
-char *fill::addr#2
-char *fill::addr#3
-char *fill::end
-char *fill::end#0
-char *fill::end#1
-char *fill::end#2
-int fill::size
-int fill::size#0
-int fill::size#1
-int fill::size#2
-char *fill::start
-char *fill::start#0
-char *fill::start#1
-char *fill::start#2
-char fill::val
-char fill::val#0
-char fill::val#1
-char fill::val#2
-char fill::val#3
-char fill::val#4
-void main()
-bool main::$2
-int main::i
-int main::i#0
-int main::i#1
-int main::i#2
-int main::i#3
-int main::i#4
-void plot(int x , int y)
-bool plot::$0
-bool plot::$1
-number plot::$10
-int plot::$11
-number plot::$12
-number plot::$13
-char plot::$14
-bool plot::$2
-bool plot::$3
-bool plot::$4
-bool plot::$5
-bool plot::$6
-bool plot::$7
-number plot::$8
-char plot::$9
-char *plot::location
-char *plot::location#0
-char *plot::location#1
-char *plot::location#2
-char *plot::location#3
-int plot::x
-int plot::x#0
-int plot::x#1
-int plot::x#2
-int plot::x#3
-int plot::x#4
-int plot::x#5
-int plot::x#6
-int plot::x#7
-int plot::x#8
-int plot::x#9
-int plot::y
-int plot::y#0
-int plot::y#1
-int plot::y#2
-int plot::y#3
-int plot::y#4
-int plot::y#5
-int plot::y#6
-int plot::y#7
-int plot::y#8
-int plot::y#9
 
 Adding number conversion cast (snumber) $28*$19*8 in fill::size#0 = $28*$19*8
 Adding number conversion cast (unumber) 0 in fill::val#0 = 0
@@ -923,80 +724,6 @@ plot::@return: scope:[plot]  from plot plot::@1 plot::@2 plot::@3 plot::@4
 
 
 VARIABLE REGISTER WEIGHTS
-void circle(int xc , int yc , int r)
-int circle::$0 // 202.0
-int circle::$10 // 20002.0
-int circle::$5 // 20002.0
-int circle::$6 // 20002.0
-int circle::$7 // 20002.0
-int circle::$9 // 20002.0
-int circle::p
-int circle::p#0 // 202.0
-int circle::p#1 // 20002.0
-int circle::p#10 // 1153.9615384615383
-int circle::p#2 // 20002.0
-int circle::p#3 // 5729.285714285716
-int circle::r
-int circle::r#0 // 71.0
-int circle::x1
-int circle::x1#1 // 20002.0
-int circle::x1#10 // 3611.472222222223
-int circle::xc
-int circle::y
-int circle::y#1 // 6000.6
-int circle::y#10 // 4231.192307692308
-int circle::y#13 // 6684.166666666666
-int circle::yc
-void fill(char *start , int size , char val)
-char *fill::addr
-char *fill::addr#0 // 11.0
-char *fill::addr#1 // 202.0
-char *fill::addr#2 // 138.33333333333331
-char *fill::end
-char *fill::end#0 // 22.4
-int fill::size
-int fill::size#2 // 11.0
-char *fill::start
-char fill::val
-char fill::val#4 // 16.833333333333332
-void main()
-int main::i
-int main::i#1 // 22.0
-int main::i#2 // 11.0
-void plot(int x , int y)
-char plot::$10 // 200002.0
-int plot::$11 // 150001.5
-int plot::$12 // 200002.0
-signed char plot::$13 // 200002.0
-char plot::$14 // 200002.0
-int plot::$15 // 200002.0
-int plot::$16 // 200002.0
-int plot::$8 // 200002.0
-char plot::$9 // 200002.0
-char *plot::location
-char *plot::location#1 // 66667.33333333333
-char *plot::location#2 // 40000.4
-char *plot::location#3 // 100001.0
-int plot::x
-int plot::x#0 // 10001.0
-int plot::x#1 // 10001.0
-int plot::x#2 // 10001.0
-int plot::x#3 // 10001.0
-int plot::x#4 // 10001.0
-int plot::x#5 // 10001.0
-int plot::x#6 // 10001.0
-int plot::x#7 // 10001.0
-int plot::x#8 // 32000.800000000003
-int plot::y
-int plot::y#0 // 20002.0
-int plot::y#1 // 20002.0
-int plot::y#2 // 20002.0
-int plot::y#3 // 20002.0
-int plot::y#4 // 20002.0
-int plot::y#5 // 20002.0
-int plot::y#6 // 20002.0
-int plot::y#7 // 20002.0
-int plot::y#8 // 48001.2
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -1460,12 +1187,12 @@ fill: {
 circle: {
     .const xc = $a0
     .const yc = $64
-    .label __0 = $a
-    .label __5 = 8
-    .label __6 = 8
-    .label __7 = $a
-    .label __9 = 6
-    .label __10 = $a
+    .label circle__0 = $a
+    .label circle__5 = 8
+    .label circle__6 = 8
+    .label circle__7 = $a
+    .label circle__9 = 6
+    .label circle__10 = $a
     .label r = $e
     .label p = $a
     .label y = $e
@@ -1473,10 +1200,10 @@ circle: {
     // [20] circle::$0 = circle::r#0 << 1 -- vwsz1=vwsz2_rol_1 
     lda.z r
     asl
-    sta.z __0
+    sta.z circle__0
     lda.z r+1
     rol
-    sta.z __0+1
+    sta.z circle__0+1
     // [21] circle::p#0 = 3 - circle::$0 -- vwsz1=vwuc1_minus_vwsz1 
     lda #<3
     sec
@@ -1531,23 +1258,23 @@ circle: {
     lda.z x1
     sec
     sbc.z y
-    sta.z __5
+    sta.z circle__5
     lda.z x1+1
     sbc.z y+1
-    sta.z __5+1
+    sta.z circle__5+1
     // [28] circle::$6 = circle::$5 << 2 -- vwsz1=vwsz1_rol_2 
-    asl.z __6
-    rol.z __6+1
-    asl.z __6
-    rol.z __6+1
+    asl.z circle__6
+    rol.z circle__6+1
+    asl.z circle__6
+    rol.z circle__6+1
     // [29] circle::$7 = circle::p#3 + circle::$6 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __7
-    adc.z __6
-    sta.z __7
-    lda.z __7+1
-    adc.z __6+1
-    sta.z __7+1
+    lda.z circle__7
+    adc.z circle__6
+    sta.z circle__7
+    lda.z circle__7+1
+    adc.z circle__6+1
+    sta.z circle__7+1
     // [30] circle::p#2 = circle::$7 + $a -- vwsz1=vwsz1_plus_vbsc1 
     lda.z p
     clc
@@ -1780,20 +1507,20 @@ circle: {
     // [57] circle::$9 = circle::x1#10 << 2 -- vwsz1=vwsz2_rol_2 
     lda.z x1
     asl
-    sta.z __9
+    sta.z circle__9
     lda.z x1+1
     rol
-    sta.z __9+1
-    asl.z __9
-    rol.z __9+1
+    sta.z circle__9+1
+    asl.z circle__9
+    rol.z circle__9+1
     // [58] circle::$10 = circle::p#3 + circle::$9 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __10
-    adc.z __9
-    sta.z __10
-    lda.z __10+1
-    adc.z __9+1
-    sta.z __10+1
+    lda.z circle__10
+    adc.z circle__9
+    sta.z circle__10
+    lda.z circle__10+1
+    adc.z circle__9+1
+    sta.z circle__10+1
     // [59] circle::p#1 = circle::$10 + 6 -- vwsz1=vwsz1_plus_vbsc1 
     lda.z p
     clc
@@ -1807,14 +1534,14 @@ circle: {
   // plot
 // void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __8 = 4
-    .label __11 = 6
-    .label __12 = 2
+    .label plot__8 = 4
+    .label plot__11 = 6
+    .label plot__12 = 2
     .label x = 8
     .label y = 6
     .label location = 4
-    .label __15 = 2
-    .label __16 = 2
+    .label plot__15 = 2
+    .label plot__16 = 2
     // [61] if(plot::x#8<0) goto plot::@return -- vwsz1_lt_0_then_la1 
     lda.z x+1
     bmi __breturn
@@ -1854,10 +1581,10 @@ plot: {
     // [65] plot::$8 = plot::x#8 & $fff8 -- vwsz1=vwsz2_band_vdsc1 
     lda.z x
     and #<$fff8
-    sta.z __8
+    sta.z plot__8
     lda.z x+1
     and #>$fff8
-    sta.z __8+1
+    sta.z plot__8+1
     // [66] plot::location#1 = BITMAP + plot::$8 -- pbuz1=pbuc1_plus_vwsz1 
     lda #<BITMAP
     clc
@@ -1878,55 +1605,55 @@ plot: {
     inc.z location+1
   !:
     // [70] plot::$11 = plot::y#8 >> 3 -- vwsz1=vwsz1_ror_3 
-    lda.z __11+1
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
-    lda.z __11+1
+    ror.z plot__11+1
+    ror.z plot__11
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
-    lda.z __11+1
+    ror.z plot__11+1
+    ror.z plot__11
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
+    ror.z plot__11+1
+    ror.z plot__11
     // [71] plot::$15 = plot::$11 << 2 -- vwsz1=vwsz2_rol_2 
-    lda.z __11
+    lda.z plot__11
     asl
-    sta.z __15
-    lda.z __11+1
+    sta.z plot__15
+    lda.z plot__11+1
     rol
-    sta.z __15+1
-    asl.z __15
-    rol.z __15+1
+    sta.z plot__15+1
+    asl.z plot__15
+    rol.z plot__15+1
     // [72] plot::$16 = plot::$15 + plot::$11 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __16
-    adc.z __11
-    sta.z __16
-    lda.z __16+1
-    adc.z __11+1
-    sta.z __16+1
+    lda.z plot__16
+    adc.z plot__11
+    sta.z plot__16
+    lda.z plot__16+1
+    adc.z plot__11+1
+    sta.z plot__16+1
     // [73] plot::$12 = plot::$16 << 6 -- vwsz1=vwsz1_rol_6 
-    lda.z __12+1
+    lda.z plot__12+1
     sta.z $ff
-    lda.z __12
-    sta.z __12+1
+    lda.z plot__12
+    sta.z plot__12+1
     lda #0
-    sta.z __12
+    sta.z plot__12
     lsr.z $ff
-    ror.z __12+1
-    ror.z __12
+    ror.z plot__12+1
+    ror.z plot__12
     lsr.z $ff
-    ror.z __12+1
-    ror.z __12
+    ror.z plot__12+1
+    ror.z plot__12
     // [74] plot::location#3 = plot::location#2 + plot::$12 -- pbuz1=pbuz1_plus_vwsz2 
     clc
     lda.z location
-    adc.z __12
+    adc.z plot__12
     sta.z location
     lda.z location+1
-    adc.z __12+1
+    adc.z plot__12+1
     sta.z location+1
     // [75] plot::$13 = plot::x#8 & 7 -- vbsaa=vwsz1_band_vbsc1 
     lda #7
@@ -2029,107 +1756,9 @@ Fixing long branch [381] bmi __breturn to bpl
 Fixing long branch [391] bpl __breturn to bmi
 
 FINAL SYMBOL TABLE
-__constant char * const BITMAP = (char *) 8192
-__constant const char BLUE = 6
-__constant char * const BORDER_COLOR = (char *) 53280
-__constant char * const D011 = (char *) 53265
-__constant char * const SCREEN = (char *) 1024
-__constant const char VICII_BMM = $20
-__constant const char VICII_DEN = $10
-__constant char * const VICII_MEMORY = (char *) 53272
-__constant const char VICII_RSEL = 8
-__constant char bitmask[] = { $80, $40, $20, $10, 8, 4, 2, 1 }
-void circle(int xc , int yc , int r)
-int circle::$0 // zp[2]:10 202.0
-int circle::$10 // zp[2]:10 20002.0
-int circle::$5 // zp[2]:8 20002.0
-int circle::$6 // zp[2]:8 20002.0
-int circle::$7 // zp[2]:10 20002.0
-int circle::$9 // zp[2]:6 20002.0
-int circle::p
-int circle::p#0 // p zp[2]:10 202.0
-int circle::p#1 // p zp[2]:10 20002.0
-int circle::p#10 // p zp[2]:10 1153.9615384615383
-int circle::p#2 // p zp[2]:10 20002.0
-int circle::p#3 // p zp[2]:10 5729.285714285716
-int circle::r
-int circle::r#0 // r zp[2]:14 71.0
-int circle::x1
-int circle::x1#1 // x1 zp[2]:12 20002.0
-int circle::x1#10 // x1 zp[2]:12 3611.472222222223
-int circle::xc
-__constant int circle::xc#0 = $a0 // xc
-int circle::y
-int circle::y#1 // y zp[2]:14 6000.6
-int circle::y#10 // y zp[2]:14 4231.192307692308
-int circle::y#13 // y zp[2]:14 6684.166666666666
-int circle::yc
-__constant int circle::yc#0 = $64 // yc
-void fill(char *start , int size , char val)
-char *fill::addr
-char *fill::addr#0 // addr zp[2]:14 11.0
-char *fill::addr#1 // addr zp[2]:14 202.0
-char *fill::addr#2 // addr zp[2]:14 138.33333333333331
-char *fill::end
-char *fill::end#0 // end zp[2]:12 22.4
-int fill::size
-int fill::size#2 // size zp[2]:12 11.0
-char *fill::start
-char fill::val
-char fill::val#4 // reg byte x 16.833333333333332
-void main()
-int main::i
-int main::i#1 // i zp[2]:16 22.0
-int main::i#2 // i zp[2]:16 11.0
-void plot(int x , int y)
-char plot::$10 // reg byte a 200002.0
-int plot::$11 // zp[2]:6 150001.5
-int plot::$12 // zp[2]:2 200002.0
-signed char plot::$13 // reg byte a 200002.0
-char plot::$14 // reg byte a 200002.0
-int plot::$15 // zp[2]:2 200002.0
-int plot::$16 // zp[2]:2 200002.0
-int plot::$8 // zp[2]:4 200002.0
-char plot::$9 // reg byte a 200002.0
-char *plot::location
-char *plot::location#1 // location zp[2]:4 66667.33333333333
-char *plot::location#2 // location zp[2]:4 40000.4
-char *plot::location#3 // location zp[2]:4 100001.0
-int plot::x
-int plot::x#0 // x zp[2]:8 10001.0
-int plot::x#1 // x zp[2]:8 10001.0
-int plot::x#2 // x zp[2]:8 10001.0
-int plot::x#3 // x zp[2]:8 10001.0
-int plot::x#4 // x zp[2]:8 10001.0
-int plot::x#5 // x zp[2]:8 10001.0
-int plot::x#6 // x zp[2]:8 10001.0
-int plot::x#7 // x zp[2]:8 10001.0
-int plot::x#8 // x zp[2]:8 32000.800000000003
-int plot::y
-int plot::y#0 // y zp[2]:6 20002.0
-int plot::y#1 // y zp[2]:6 20002.0
-int plot::y#2 // y zp[2]:6 20002.0
-int plot::y#3 // y zp[2]:6 20002.0
-int plot::y#4 // y zp[2]:6 20002.0
-int plot::y#5 // y zp[2]:6 20002.0
-int plot::y#6 // y zp[2]:6 20002.0
-int plot::y#7 // y zp[2]:6 20002.0
-int plot::y#8 // y zp[2]:6 48001.2
 
-zp[2]:16 [ main::i#2 main::i#1 ]
-reg byte x [ fill::val#4 ]
-zp[2]:12 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
-zp[2]:14 [ circle::y#13 circle::r#0 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
-zp[2]:10 [ circle::p#3 circle::p#0 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 circle::$0 ]
-zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-zp[2]:6 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$11 ]
-zp[2]:4 [ plot::$8 plot::location#1 plot::location#2 plot::location#3 ]
-reg byte a [ plot::$9 ]
-reg byte a [ plot::$10 ]
-zp[2]:2 [ plot::$15 plot::$16 plot::$12 ]
-reg byte a [ plot::$13 ]
-reg byte a [ plot::$14 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 51752
@@ -2324,12 +1953,12 @@ fill: {
 circle: {
     .const xc = $a0
     .const yc = $64
-    .label __0 = $a
-    .label __5 = 8
-    .label __6 = 8
-    .label __7 = $a
-    .label __9 = 6
-    .label __10 = $a
+    .label circle__0 = $a
+    .label circle__5 = 8
+    .label circle__6 = 8
+    .label circle__7 = $a
+    .label circle__9 = 6
+    .label circle__10 = $a
     .label r = $e
     .label p = $a
     .label y = $e
@@ -2338,10 +1967,10 @@ circle: {
     // [20] circle::$0 = circle::r#0 << 1 -- vwsz1=vwsz2_rol_1 
     lda.z r
     asl
-    sta.z __0
+    sta.z circle__0
     lda.z r+1
     rol
-    sta.z __0+1
+    sta.z circle__0+1
     // int p = 3-(r << 1)
     // [21] circle::p#0 = 3 - circle::$0 -- vwsz1=vwuc1_minus_vwsz1 
     lda #<3
@@ -2397,25 +2026,25 @@ circle: {
     lda.z x1
     sec
     sbc.z y
-    sta.z __5
+    sta.z circle__5
     lda.z x1+1
     sbc.z y+1
-    sta.z __5+1
+    sta.z circle__5+1
     // (x-y) << 2
     // [28] circle::$6 = circle::$5 << 2 -- vwsz1=vwsz1_rol_2 
-    asl.z __6
-    rol.z __6+1
-    asl.z __6
-    rol.z __6+1
+    asl.z circle__6
+    rol.z circle__6+1
+    asl.z circle__6
+    rol.z circle__6+1
     // p + ((x-y) << 2)
     // [29] circle::$7 = circle::p#3 + circle::$6 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __7
-    adc.z __6
-    sta.z __7
-    lda.z __7+1
-    adc.z __6+1
-    sta.z __7+1
+    lda.z circle__7
+    adc.z circle__6
+    sta.z circle__7
+    lda.z circle__7+1
+    adc.z circle__6+1
+    sta.z circle__7+1
     // p = p + ((x-y) << 2) + 10
     // [30] circle::p#2 = circle::$7 + $a -- vwsz1=vwsz1_plus_vbsc1 
     lda.z p
@@ -2631,21 +2260,21 @@ circle: {
     // [57] circle::$9 = circle::x1#10 << 2 -- vwsz1=vwsz2_rol_2 
     lda.z x1
     asl
-    sta.z __9
+    sta.z circle__9
     lda.z x1+1
     rol
-    sta.z __9+1
-    asl.z __9
-    rol.z __9+1
+    sta.z circle__9+1
+    asl.z circle__9
+    rol.z circle__9+1
     // p + (x << 2)
     // [58] circle::$10 = circle::p#3 + circle::$9 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __10
-    adc.z __9
-    sta.z __10
-    lda.z __10+1
-    adc.z __9+1
-    sta.z __10+1
+    lda.z circle__10
+    adc.z circle__9
+    sta.z circle__10
+    lda.z circle__10+1
+    adc.z circle__9+1
+    sta.z circle__10+1
     // p = p + (x << 2) + 6
     // [59] circle::p#1 = circle::$10 + 6 -- vwsz1=vwsz1_plus_vbsc1 
     lda.z p
@@ -2660,14 +2289,14 @@ circle: {
   // plot
 // void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __8 = 4
-    .label __11 = 6
-    .label __12 = 2
+    .label plot__8 = 4
+    .label plot__11 = 6
+    .label plot__12 = 2
     .label x = 8
     .label y = 6
     .label location = 4
-    .label __15 = 2
-    .label __16 = 2
+    .label plot__15 = 2
+    .label plot__16 = 2
     // if (x < 0 || x > 319 || y < 0 || y > 199)
     // [61] if(plot::x#8<0) goto plot::@return -- vwsz1_lt_0_then_la1 
     lda.z x+1
@@ -2709,10 +2338,10 @@ plot: {
     // [65] plot::$8 = plot::x#8 & $fff8 -- vwsz1=vwsz2_band_vdsc1 
     lda.z x
     and #<$fff8
-    sta.z __8
+    sta.z plot__8
     lda.z x+1
     and #>$fff8
-    sta.z __8+1
+    sta.z plot__8+1
     // location += x & $fff8
     // [66] plot::location#1 = BITMAP + plot::$8 -- pbuz1=pbuc1_plus_vwsz1 
     lda #<BITMAP
@@ -2738,57 +2367,57 @@ plot: {
   !:
     // y >> 3
     // [70] plot::$11 = plot::y#8 >> 3 -- vwsz1=vwsz1_ror_3 
-    lda.z __11+1
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
-    lda.z __11+1
+    ror.z plot__11+1
+    ror.z plot__11
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
-    lda.z __11+1
+    ror.z plot__11+1
+    ror.z plot__11
+    lda.z plot__11+1
     cmp #$80
-    ror.z __11+1
-    ror.z __11
+    ror.z plot__11+1
+    ror.z plot__11
     // (y >> 3) * 320
     // [71] plot::$15 = plot::$11 << 2 -- vwsz1=vwsz2_rol_2 
-    lda.z __11
+    lda.z plot__11
     asl
-    sta.z __15
-    lda.z __11+1
+    sta.z plot__15
+    lda.z plot__11+1
     rol
-    sta.z __15+1
-    asl.z __15
-    rol.z __15+1
+    sta.z plot__15+1
+    asl.z plot__15
+    rol.z plot__15+1
     // [72] plot::$16 = plot::$15 + plot::$11 -- vwsz1=vwsz1_plus_vwsz2 
     clc
-    lda.z __16
-    adc.z __11
-    sta.z __16
-    lda.z __16+1
-    adc.z __11+1
-    sta.z __16+1
+    lda.z plot__16
+    adc.z plot__11
+    sta.z plot__16
+    lda.z plot__16+1
+    adc.z plot__11+1
+    sta.z plot__16+1
     // [73] plot::$12 = plot::$16 << 6 -- vwsz1=vwsz1_rol_6 
-    lda.z __12+1
+    lda.z plot__12+1
     sta.z $ff
-    lda.z __12
-    sta.z __12+1
+    lda.z plot__12
+    sta.z plot__12+1
     lda #0
-    sta.z __12
+    sta.z plot__12
     lsr.z $ff
-    ror.z __12+1
-    ror.z __12
+    ror.z plot__12+1
+    ror.z plot__12
     lsr.z $ff
-    ror.z __12+1
-    ror.z __12
+    ror.z plot__12+1
+    ror.z plot__12
     // location += ((y >> 3) * 320)
     // [74] plot::location#3 = plot::location#2 + plot::$12 -- pbuz1=pbuz1_plus_vwsz2 
     clc
     lda.z location
-    adc.z __12
+    adc.z plot__12
     sta.z location
     lda.z location+1
-    adc.z __12+1
+    adc.z plot__12+1
     sta.z location+1
     // x & 7
     // [75] plot::$13 = plot::x#8 & 7 -- vbsaa=vwsz1_band_vbsc1 
@@ -2813,3 +2442,16 @@ plot: {
 .segment Data
   bitmask: .byte $80, $40, $20, $10, 8, 4, 2, 1
 
+
+ZERO PAGE TABLE
+
+zp[2]:16 [ main::i#2 main::i#1 ]
+zp[2]:12 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
+zp[2]:14 [ circle::y#13 circle::r#0 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
+zp[2]:10 [ circle::p#3 circle::p#0 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 circle::$0 ]
+zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
+zp[2]:6 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$11 ]
+zp[2]:4 [ plot::$8 plot::location#1 plot::location#2 plot::location#3 ]
+zp[2]:2 [ plot::$15 plot::$16 plot::$12 ]
+
+Maximum zeropage register consumed: 16 (0x10)

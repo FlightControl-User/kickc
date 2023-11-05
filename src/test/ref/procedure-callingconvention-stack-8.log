@@ -47,17 +47,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-__stackcall void main()
-__stackcall void printline()
-bool printline::$0
-char printline::i
-char printline::i#0
-char printline::i#1
-char printline::i#2
-char printline::i#3
-__loadstore char val
 
 Adding number conversion cast (unumber) $50 in SCREEN[$50] = val
 Adding number conversion cast (unumber) $28 in printline::$0 = printline::i#2 < $28
@@ -139,13 +128,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__stackcall void main()
-__stackcall void printline()
-char printline::i
-char printline::i#1 // 2002.0
-char printline::i#2 // 1334.6666666666667
-__loadstore char val // 12.0
 
 Initial phi equivalence classes
 [ printline::i#2 printline::i#1 ]
@@ -287,18 +269,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void __start()
-__stackcall void main()
-__stackcall void printline()
-char printline::i
-char printline::i#1 // reg byte x 2002.0
-char printline::i#2 // reg byte x 1334.6666666666667
-__loadstore char val // zp[1]:2 12.0
 
-reg byte x [ printline::i#2 printline::i#1 ]
-zp[1]:2 [ val ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 232
@@ -382,3 +355,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ val ]
+
+Maximum zeropage register consumed: 2 (0x2)

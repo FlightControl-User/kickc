@@ -1,4 +1,3 @@
-__constant char MESSAGE[] = "camelot!"
-__constant char *SCREEN = (char *) 1024
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

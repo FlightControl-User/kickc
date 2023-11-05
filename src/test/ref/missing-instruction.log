@@ -21,9 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-__loadstore volatile char main::test
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -48,8 +45,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore volatile char main::test // 2.0
 
 Initial phi equivalence classes
 Added variable main::test to live range equivalence class [ main::test ]
@@ -105,11 +100,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void main()
-__loadstore volatile char main::test // zp[1]:2 2.0
 
-zp[1]:2 [ main::test ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 15
@@ -143,3 +136,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::test ]
+
+Maximum zeropage register consumed: 2 (0x2)

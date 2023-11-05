@@ -44,28 +44,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
-number main::$0
-bool main::$1
-bool main::$2
-char main::$3
-char main::$4
-char main::$5
-char main::$6
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i1
-char main::i1#0
-char main::i1#1
-char main::i1#2
-__constant struct Point points[4] = { fill( 4, 0) }
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#2 + 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#2 + (unumber)1
@@ -172,16 +150,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 22.0
-char main::$4 // 11.0
-char main::$6 // 16.5
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
-char main::i1
-char main::i1#1 // 16.5
-char main::i1#2 // 13.75
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -252,7 +220,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -267,9 +235,9 @@ main: {
     // [2] main::$4 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __4
+    sta.z main__4
     // [3] ((char *)points)[main::$4] = main::i#2 -- pbuc1_derefidx_vbuz1=vbuxx 
-    ldy.z __4
+    ldy.z main__4
     txa
     sta points,y
     // [4] main::$0 = main::i#2 + 1 -- vbuyy=vbuxx_plus_1 
@@ -278,7 +246,7 @@ main: {
     iny
     // [5] ((char *)points+OFFSET_STRUCT_POINT_Y)[main::$4] = main::$0 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __4
+    ldy.z main__4
     sta points+OFFSET_STRUCT_POINT_Y,y
     // [6] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -326,7 +294,7 @@ Removing instruction jmp __b1
 Removing instruction jmp __b2
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Replacing instruction ldy.z __4 with TAY
+Replacing instruction ldy.z main__4 with TAY
 Replacing label __b1_from___b1 with __b1
 Replacing label __b2_from___b2 with __b2
 Removing instruction __b1_from___b1:
@@ -341,26 +309,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_POINT_Y = 1
-void main()
-char main::$0 // reg byte y 22.0
-char main::$4 // zp[1]:2 11.0
-char main::$6 // reg byte x 16.5
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 11.0
-char main::i1
-char main::i1#1 // reg byte y 16.5
-char main::i1#2 // reg byte y 13.75
-__constant struct Point points[4] = { fill( 4, 0) }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte y [ main::i1#2 main::i1#1 ]
-zp[1]:2 [ main::$4 ]
-reg byte y [ main::$0 ]
-reg byte x [ main::$6 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 746
@@ -382,7 +333,7 @@ Score: 746
   // main
 main: {
     .label SCREEN = $400
-    .label __4 = 2
+    .label main__4 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -394,7 +345,7 @@ main: {
     // [2] main::$4 = main::i#2 << 1 -- vbuz1=vbuxx_rol_1 
     txa
     asl
-    sta.z __4
+    sta.z main__4
     // [3] ((char *)points)[main::$4] = main::i#2 -- pbuc1_derefidx_vbuz1=vbuxx 
     tay
     txa
@@ -407,7 +358,7 @@ main: {
     // points[i].y = i+1
     // [5] ((char *)points+OFFSET_STRUCT_POINT_Y)[main::$4] = main::$0 -- pbuc1_derefidx_vbuz1=vbuyy 
     tya
-    ldy.z __4
+    ldy.z main__4
     sta points+OFFSET_STRUCT_POINT_Y,y
     // for( byte i: 0..4)
     // [6] main::i#1 = ++ main::i#2 -- vbuxx=_inc_vbuxx 
@@ -449,3 +400,9 @@ main: {
 .segment Data
   points: .fill 2*4, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::$4 ]
+
+Maximum zeropage register consumed: 2 (0x2)

@@ -1,13 +1,3 @@
-__constant struct MOS6529_PIO * const KEYBOARD_PORT = (struct MOS6529_PIO *) 64816
-__constant char OFFSET_STRUCT_MOS7360_TED_KEYBOARD_INPUT = 8
-__constant struct MOS7360_TED * const TED = (struct MOS7360_TED *) 65280
-char kbhit()
-char kbhit::return
-char kbhit::return#0 // reg byte a 22.0
-char kbhit::return#1 // reg byte a 37.33333333333333
-void main()
-char main::$0 // reg byte a 22.0
 
-reg byte a [ kbhit::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ kbhit::return#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -1,4 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-char idx
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

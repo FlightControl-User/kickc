@@ -21,6 +21,7 @@
 
 #include <cx16.h>
 #include <conio.h>
+#include <cx16-conio.h>
 #include <cx16-vera.h>
 #include <kernal.h>
 #include <string.h>

@@ -51,33 +51,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char SIZEOF_UNSIGNED_INT = 2
-void __start()
-__constant unsigned int arr16[$80] = { fill( $80, 0) }
-unsigned int getValue(unsigned int index)
-number getValue::$0
-number getValue::$1
-number getValue::$2
-number getValue::$3
-unsigned int getValue::index
-unsigned int getValue::index#0
-unsigned int getValue::index#1
-unsigned int getValue::return
-unsigned int getValue::return#0
-unsigned int getValue::return#1
-unsigned int getValue::return#2
-unsigned int getValue::return#3
-unsigned int getValue::return#4
-void main()
-unsigned int main::$0
-bool main::$1
-char main::$2
-__constant unsigned int *main::SCREEN = (unsigned int *)$400
-char main::idx
-char main::idx#0
-char main::idx#1
-char main::idx#2
-char main::idx#3
 
 Adding number conversion cast (unumber) $7f in getValue::$0 = getValue::index#1 & $7f
 Adding number conversion cast (unumber) getValue::$0 in getValue::$0 = getValue::index#1 & (unumber)$7f
@@ -182,22 +155,6 @@ getValue::@return: scope:[getValue]  from getValue
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned int getValue(unsigned int index)
-char getValue::$0 // 202.0
-char getValue::$1 // 202.0
-char getValue::$2 // 101.0
-char getValue::$3 // 202.0
-unsigned int getValue::index
-unsigned int getValue::index#0 // 112.0
-unsigned int getValue::return
-unsigned int getValue::return#0 // 22.0
-unsigned int getValue::return#1 // 37.33333333333333
-void main()
-unsigned int main::$0 // 11.0
-char main::$2 // 22.0
-char main::idx
-char main::idx#1 // 16.5
-char main::idx#2 // 6.285714285714286
 
 Initial phi equivalence classes
 [ main::idx#2 main::idx#1 ]
@@ -296,7 +253,7 @@ ASSEMBLER BEFORE OPTIMIZATION
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 4
+    .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::idx#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -325,9 +282,9 @@ main: {
     asl
     // [7] main::SCREEN[main::$2] = main::$0 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __0
+    lda.z main__0
     sta SCREEN,y
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1,y
     // [8] main::idx#1 = ++ main::idx#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -388,34 +345,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant unsigned int arr16[$80] = { fill( $80, 0) }
-unsigned int getValue(unsigned int index)
-char getValue::$0 // reg byte a 202.0
-char getValue::$1 // reg byte a 202.0
-char getValue::$2 // reg byte a 101.0
-char getValue::$3 // reg byte a 202.0
-unsigned int getValue::index
-unsigned int getValue::index#0 // index zp[2]:2 112.0
-unsigned int getValue::return
-unsigned int getValue::return#0 // return zp[2]:4 22.0
-unsigned int getValue::return#1 // return zp[2]:4 37.33333333333333
-void main()
-unsigned int main::$0 // zp[2]:4 11.0
-char main::$2 // reg byte a 22.0
-__constant unsigned int *main::SCREEN = (unsigned int *) 1024
-char main::idx
-char main::idx#1 // reg byte x 16.5
-char main::idx#2 // reg byte x 6.285714285714286
 
-reg byte x [ main::idx#2 main::idx#1 ]
-zp[2]:2 [ getValue::index#0 ]
-zp[2]:4 [ getValue::return#0 main::$0 getValue::return#1 ]
-reg byte a [ main::$2 ]
-reg byte a [ getValue::$0 ]
-reg byte a [ getValue::$3 ]
-reg byte a [ getValue::$1 ]
-reg byte a [ getValue::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 502
@@ -437,7 +369,7 @@ Score: 502
   // main
 main: {
     .label SCREEN = $400
-    .label __0 = 4
+    .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -462,9 +394,9 @@ main: {
     asl
     // [7] main::SCREEN[main::$2] = main::$0 -- pwuc1_derefidx_vbuaa=vwuz1 
     tay
-    lda.z __0
+    lda.z main__0
     sta SCREEN,y
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1,y
     // for(unsigned char idx : 0..128)
     // [8] main::idx#1 = ++ main::idx#2 -- vbuxx=_inc_vbuxx 
@@ -510,3 +442,10 @@ getValue: {
 .segment Data
   arr16: .fill 2*$80, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ getValue::index#0 ]
+zp[2]:4 [ getValue::return#0 main::$0 getValue::return#1 ]
+
+Maximum zeropage register consumed: 4 (0x4)

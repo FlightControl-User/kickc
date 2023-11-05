@@ -30,14 +30,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-char main::$0
-unsigned int main::w
-unsigned int main::w#0
-unsigned int main::w#1
-__loadstore char * volatile ptr
 
 Adding number conversion cast (unumber) $32 in main::w#1 = main::w#0 + $32
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
@@ -107,10 +99,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-unsigned int main::w
-__loadstore char * volatile ptr // 1.0
 
 Initial phi equivalence classes
 Added variable ptr to live range equivalence class [ ptr ]
@@ -197,14 +185,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void __start()
-void main()
-unsigned int main::w
-__loadstore char * volatile ptr // zp[2]:2 1.0
 
-zp[2]:2 [ ptr ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 34
@@ -253,3 +236,9 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ ptr ]
+
+Maximum zeropage register consumed: 2 (0x2)

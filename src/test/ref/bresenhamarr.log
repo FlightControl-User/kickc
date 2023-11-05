@@ -73,61 +73,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void main()
-number main::$10
-number main::$11
-char main::$12
-number main::$13
-bool main::$14
-number main::$3
-number main::$5
-number main::$6
-char main::$7
-bool main::$8
-bool main::$9
-__constant char main::STAR = $51
-char main::e
-char main::e#0
-char main::e#1
-char main::e#2
-char main::e#3
-char main::e#4
-char main::e#5
-unsigned int main::idx
-unsigned int main::idx#0
-unsigned int main::idx#1
-unsigned int main::idx#2
-unsigned int main::idx#3
-unsigned int main::idx#4
-unsigned int main::idx#5
-__constant char main::screen[$28*$19] = (char *)$400
-char main::x
-char main::x#0
-char main::x#1
-char main::x#2
-char main::x#3
-char main::x#4
-__constant char main::x0 = 0
-__constant char main::x1 = $27
-char main::xd
-char main::xd#0
-char main::xd#1
-char main::xd#2
-char main::xd#3
-char main::y
-char main::y#0
-char main::y#1
-char main::y#2
-char main::y#3
-char main::y#4
-__constant char main::y0 = 0
-__constant char main::y1 = $18
-char main::yd
-char main::yd#0
-char main::yd#1
-char main::yd#2
-char main::yd#3
 
 Adding number conversion cast (unumber) 2 in main::e#0 = main::yd#0 / 2
 Adding number conversion cast (unumber) $28 in main::$3 = main::y#0 * $28
@@ -290,27 +235,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::$15 // 22.0
-char main::e
-char main::e#1 // 11.0
-char main::e#2 // 22.0
-char main::e#3 // 4.4
-char main::e#5 // 16.5
-unsigned int main::idx
-unsigned int main::idx#1 // 8.25
-unsigned int main::idx#2 // 11.0
-unsigned int main::idx#3 // 8.25
-unsigned int main::idx#5 // 16.5
-char main::x
-char main::x#1 // 3.666666666666667
-char main::x#2 // 7.333333333333333
-char main::xd
-char main::y
-char main::y#1 // 7.333333333333333
-char main::y#2 // 4.714285714285714
-char main::y#4 // 16.5
-char main::yd
 
 Initial phi equivalence classes
 [ main::idx#3 main::idx#5 main::idx#1 main::idx#2 ]
@@ -395,7 +319,7 @@ main: {
     .label x = 7
     .label idx = 2
     .label y = 4
-    .label __15 = 5
+    .label main__15 = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::y#2 = main::y0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -425,14 +349,14 @@ main: {
     lda.z idx
     clc
     adc #<screen
-    sta.z __15
+    sta.z main__15
     lda.z idx+1
     adc #>screen
-    sta.z __15+1
+    sta.z main__15+1
     // [3] *main::$15 = main::STAR -- _deref_pbuz1=vbuc1 
     lda #STAR
     ldy #0
-    sta (__15),y
+    sta (main__15),y
     // [4] main::x#1 = main::x#2 + 1 -- vbuz1=vbuz1_plus_1 
     inc.z x
     // [5] main::idx#1 = main::idx#3 + 1 -- vwuz1=vwuz1_plus_1 
@@ -507,40 +431,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-void main()
-char *main::$15 // zp[2]:5 22.0
-__constant char main::STAR = $51
-char main::e
-char main::e#1 // reg byte x 11.0
-char main::e#2 // reg byte x 22.0
-char main::e#3 // reg byte x 4.4
-char main::e#5 // reg byte x 16.5
-unsigned int main::idx
-unsigned int main::idx#1 // idx zp[2]:2 8.25
-unsigned int main::idx#2 // idx zp[2]:2 11.0
-unsigned int main::idx#3 // idx zp[2]:2 8.25
-unsigned int main::idx#5 // idx zp[2]:2 16.5
-__constant char main::screen[$28*$19] = (char *) 1024
-char main::x
-char main::x#1 // x zp[1]:7 3.666666666666667
-char main::x#2 // x zp[1]:7 7.333333333333333
-__constant char main::x0 = 0
-__constant char main::x1 = $27
-char main::xd
-char main::y
-char main::y#1 // y zp[1]:4 7.333333333333333
-char main::y#2 // y zp[1]:4 4.714285714285714
-char main::y#4 // y zp[1]:4 16.5
-__constant char main::y0 = 0
-__constant char main::y1 = $18
-char main::yd
 
-zp[2]:2 [ main::idx#3 main::idx#5 main::idx#1 main::idx#2 ]
-zp[1]:7 [ main::x#2 main::x#1 ]
-reg byte x [ main::e#3 main::e#5 main::e#1 main::e#2 ]
-zp[1]:4 [ main::y#2 main::y#4 main::y#1 ]
-zp[2]:5 [ main::$15 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1111
@@ -568,7 +461,7 @@ main: {
     .label x = 7
     .label idx = 2
     .label y = 4
-    .label __15 = 5
+    .label main__15 = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::y#2 = main::y0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
     lda #y0
@@ -594,14 +487,14 @@ main: {
     lda.z idx
     clc
     adc #<screen
-    sta.z __15
+    sta.z main__15
     lda.z idx+1
     adc #>screen
-    sta.z __15+1
+    sta.z main__15+1
     // [3] *main::$15 = main::STAR -- _deref_pbuz1=vbuc1 
     lda #STAR
     ldy #0
-    sta (__15),y
+    sta (main__15),y
     // x = x + 1
     // [4] main::x#1 = main::x#2 + 1 -- vbuz1=vbuz1_plus_1 
     inc.z x
@@ -655,3 +548,12 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::idx#3 main::idx#5 main::idx#1 main::idx#2 ]
+zp[1]:7 [ main::x#2 main::x#1 ]
+zp[1]:4 [ main::y#2 main::y#4 main::y#1 ]
+zp[2]:5 [ main::$15 ]
+
+Maximum zeropage register consumed: 7 (0x7)

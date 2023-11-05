@@ -332,203 +332,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant const unsigned int COUNT = $4000
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant const char SQRT_COUNT = $80
-__constant char Sieve[COUNT] = { fill( COUNT, 0) }
-unsigned int Ticks
-unsigned int Ticks#0
-unsigned int Ticks#1
-unsigned int Ticks#10
-unsigned int Ticks#11
-unsigned int Ticks#12
-unsigned int Ticks#13
-unsigned int Ticks#14
-unsigned int Ticks#15
-unsigned int Ticks#16
-unsigned int Ticks#17
-unsigned int Ticks#18
-unsigned int Ticks#19
-unsigned int Ticks#2
-unsigned int Ticks#20
-unsigned int Ticks#21
-unsigned int Ticks#22
-unsigned int Ticks#23
-unsigned int Ticks#24
-unsigned int Ticks#25
-unsigned int Ticks#26
-unsigned int Ticks#27
-unsigned int Ticks#28
-unsigned int Ticks#3
-unsigned int Ticks#4
-unsigned int Ticks#5
-unsigned int Ticks#6
-unsigned int Ticks#7
-unsigned int Ticks#8
-unsigned int Ticks#9
-void __start()
-void end()
-__loadstore volatile unsigned int last_time
-int main()
-int main::return
-int main::return#0
-int main::return#1
-int main::return#2
-int main::return#3
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0
-char print_char::ch#1
-char print_char::ch#2
-char *print_char_cursor
-char *print_char_cursor#0
-char *print_char_cursor#1
-char *print_char_cursor#10
-char *print_char_cursor#11
-char *print_char_cursor#12
-char *print_char_cursor#13
-char *print_char_cursor#14
-char *print_char_cursor#15
-char *print_char_cursor#16
-char *print_char_cursor#17
-char *print_char_cursor#18
-char *print_char_cursor#19
-char *print_char_cursor#2
-char *print_char_cursor#20
-char *print_char_cursor#21
-char *print_char_cursor#22
-char *print_char_cursor#23
-char *print_char_cursor#24
-char *print_char_cursor#25
-char *print_char_cursor#26
-char *print_char_cursor#27
-char *print_char_cursor#28
-char *print_char_cursor#29
-char *print_char_cursor#3
-char *print_char_cursor#30
-char *print_char_cursor#31
-char *print_char_cursor#32
-char *print_char_cursor#33
-char *print_char_cursor#34
-char *print_char_cursor#35
-char *print_char_cursor#36
-char *print_char_cursor#37
-char *print_char_cursor#38
-char *print_char_cursor#39
-char *print_char_cursor#4
-char *print_char_cursor#40
-char *print_char_cursor#41
-char *print_char_cursor#42
-char *print_char_cursor#43
-char *print_char_cursor#44
-char *print_char_cursor#45
-char *print_char_cursor#46
-char *print_char_cursor#47
-char *print_char_cursor#48
-char *print_char_cursor#49
-char *print_char_cursor#5
-char *print_char_cursor#50
-char *print_char_cursor#51
-char *print_char_cursor#52
-char *print_char_cursor#6
-char *print_char_cursor#7
-char *print_char_cursor#8
-char *print_char_cursor#9
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0
-char *print_line_cursor#1
-char *print_line_cursor#10
-char *print_line_cursor#11
-char *print_line_cursor#12
-char *print_line_cursor#13
-char *print_line_cursor#14
-char *print_line_cursor#15
-char *print_line_cursor#16
-char *print_line_cursor#17
-char *print_line_cursor#18
-char *print_line_cursor#19
-char *print_line_cursor#2
-char *print_line_cursor#20
-char *print_line_cursor#21
-char *print_line_cursor#22
-char *print_line_cursor#23
-char *print_line_cursor#24
-char *print_line_cursor#25
-char *print_line_cursor#26
-char *print_line_cursor#27
-char *print_line_cursor#28
-char *print_line_cursor#29
-char *print_line_cursor#3
-char *print_line_cursor#30
-char *print_line_cursor#31
-char *print_line_cursor#32
-char *print_line_cursor#33
-char *print_line_cursor#34
-char *print_line_cursor#4
-char *print_line_cursor#5
-char *print_line_cursor#6
-char *print_line_cursor#7
-char *print_line_cursor#8
-char *print_line_cursor#9
-void print_ln()
-char *print_ln::$0
-bool print_ln::$1
-char *print_screen
-char *print_screen#0
-char *print_screen#1
-char *print_screen#2
-char *print_screen#3
-char *print_screen#4
-void print_uchar(char b)
-char print_uchar::$0
-number print_uchar::$2
-char print_uchar::b
-char print_uchar::b#0
-char print_uchar::b#1
-char print_uchar::b#2
-char print_uchar::b#3
-void print_uint(unsigned int w)
-char print_uint::$0
-char print_uint::$2
-unsigned int print_uint::w
-unsigned int print_uint::w#0
-unsigned int print_uint::w#1
-unsigned int print_uint::w#2
-void round()
-bool round::$0
-bool round::$1
-bool round::$2
-bool round::$3
-char round::$4
-char *round::$5
-bool round::$6
-char round::I
-char round::I#0
-char round::I#1
-char round::I#2
-char round::I#3
-char round::I#4
-char round::I#5
-char round::I#6
-char round::I#7
-char round::I#8
-char *round::S
-char *round::S#0
-char *round::S#1
-char *round::S#2
-char *round::S#3
-char *round::S#4
-char *round::p
-char *round::p#0
-char *round::p#1
-char *round::p#2
-char *round::p#3
-void start()
-__constant unsigned int * const start::LAST_TIME = &last_time
 
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#9 + $28
 Adding number conversion cast (unumber) 4 in print_uchar::$0 = print_uchar::b#2 >> 4
@@ -934,51 +737,6 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned int Ticks
-unsigned int Ticks#0 // 101.0
-unsigned int Ticks#1 // 202.0
-void __start()
-void end()
-__loadstore volatile unsigned int last_time // 14.500000000000002
-int main()
-int main::return
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // 20002.0
-char print_char::ch#1 // 20002.0
-char print_char::ch#2 // 120003.0
-char *print_char_cursor
-char *print_char_cursor#26 // 110002.0
-char *print_char_cursor#27 // 7117.882352941177
-char *print_char_cursor#37 // 3667.333333333333
-char *print_line_cursor
-char *print_line_cursor#0 // 15001.5
-char *print_line_cursor#9 // 20002.0
-void print_ln()
-char *print_screen
-void print_uchar(char b)
-char print_uchar::$0 // 20002.0
-char print_uchar::$2 // 20002.0
-char print_uchar::b
-char print_uchar::b#0 // 2002.0
-char print_uchar::b#1 // 2002.0
-char print_uchar::b#2 // 5501.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // 701.0
-void round()
-char round::$4 // 2002.0
-char round::I
-char round::I#2 // 2002.0
-char round::I#3 // 1667.3333333333333
-char *round::S
-char *round::S#1 // 2002.0
-char *round::S#2 // 20002.0
-char *round::S#3 // 13668.333333333332
-char *round::p
-char *round::p#1 // 2002.0
-char *round::p#2 // 1334.6666666666667
-void start()
 
 Initial phi equivalence classes
 [ round::p#2 round::p#1 ]
@@ -1695,74 +1453,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant const unsigned int COUNT = $4000
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant const char SQRT_COUNT = $80
-__constant char Sieve[COUNT] = { fill( COUNT, 0) }
-unsigned int Ticks
-unsigned int Ticks#0 // Ticks zp[2]:8 101.0
-unsigned int Ticks#1 // Ticks_1 zp[2]:6 202.0
-void __start()
-void end()
-__loadstore volatile unsigned int last_time // zp[2]:10 14.500000000000002
-int main()
-int main::return
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // reg byte a 20002.0
-char print_char::ch#1 // reg byte a 20002.0
-char print_char::ch#2 // reg byte a 120003.0
-char *print_char_cursor
-char *print_char_cursor#26 // print_char_cursor zp[2]:2 110002.0
-char *print_char_cursor#27 // print_char_cursor zp[2]:2 7117.882352941177
-char *print_char_cursor#37 // print_char_cursor zp[2]:2 3667.333333333333
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:4 15001.5
-char *print_line_cursor#9 // print_line_cursor zp[2]:4 20002.0
-void print_ln()
-char *print_screen
-__constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_uchar(char b)
-char print_uchar::$0 // reg byte a 20002.0
-char print_uchar::$2 // reg byte x 20002.0
-char print_uchar::b
-char print_uchar::b#0 // reg byte x 2002.0
-char print_uchar::b#1 // reg byte x 2002.0
-char print_uchar::b#2 // reg byte x 5501.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:6 701.0
-void round()
-char round::$4 // reg byte a 2002.0
-char round::I
-char round::I#2 // reg byte x 2002.0
-char round::I#3 // reg byte x 1667.3333333333333
-char *round::S
-char *round::S#1 // S zp[2]:2 2002.0
-char *round::S#2 // S zp[2]:2 20002.0
-char *round::S#3 // S zp[2]:2 13668.333333333332
-char *round::p
-char *round::p#1 // p zp[2]:4 2002.0
-char *round::p#2 // p zp[2]:4 1334.6666666666667
-void start()
-__constant unsigned int * const start::LAST_TIME = &last_time
 
-reg byte x [ round::I#3 round::I#2 ]
-zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
-zp[2]:10 [ last_time ]
-reg byte a [ round::$4 ]
-zp[2]:8 [ Ticks#0 ]
-zp[2]:6 [ Ticks#1 print_uint::w#0 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6485
@@ -2181,3 +1874,13 @@ print_char: {
   .align $100
   Sieve: .fill COUNT, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ print_line_cursor#9 print_line_cursor#0 round::p#2 round::p#1 ]
+zp[2]:2 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 round::S#3 round::S#2 round::S#1 ]
+zp[2]:10 [ last_time ]
+zp[2]:8 [ Ticks#0 ]
+zp[2]:6 [ Ticks#1 print_uint::w#0 ]
+
+Maximum zeropage register consumed: 10 (0xa)

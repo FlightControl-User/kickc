@@ -44,19 +44,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$c01a
-__constant char MESSAGE[] = "hello world"
-__constant char SCREEN[$32] = { fill( $32, 0) }
-__constant void (*VECTORS[])() = { &nmiHandler, &entryPoint }
-void __start()
-void entryPoint()
-bool entryPoint::$0
-char entryPoint::i
-char entryPoint::i#0
-char entryPoint::i#1
-char entryPoint::i#2
-void main()
-__interrupt(hardware_clobber) void nmiHandler()
 
 Simplifying constant pointer cast (char *) 49178
 Successful SSA optimization PassNCastSimplification
@@ -127,12 +114,6 @@ entryPoint::@return: scope:[entryPoint]  from entryPoint::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void entryPoint()
-char entryPoint::i
-char entryPoint::i#1 // 16.5
-char entryPoint::i#2 // 22.0
-void main()
-__interrupt(hardware_clobber) void nmiHandler()
 
 Initial phi equivalence classes
 [ entryPoint::i#2 entryPoint::i#1 ]
@@ -253,19 +234,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 49178
-__constant char MESSAGE[] = "hello world"
-__constant char SCREEN[$32] = { fill( $32, 0) }
-__constant void (*VECTORS[])() = { &nmiHandler, &entryPoint }
-void entryPoint()
-char entryPoint::i
-char entryPoint::i#1 // reg byte x 16.5
-char entryPoint::i#2 // reg byte x 22.0
-void main()
-__interrupt(hardware_clobber) void nmiHandler()
 
-reg byte x [ entryPoint::i#2 entryPoint::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 264
@@ -342,3 +313,8 @@ entryPoint: {
 .segment Vectors
   VECTORS: .word nmiHandler, entryPoint
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

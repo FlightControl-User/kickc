@@ -473,302 +473,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct RICOH_2A03 *APU = (struct RICOH_2A03 *)$4000
-__constant char * const FR_COUNTER = (char *)$4017
-__constant char * const MEMORY = (char *)0
-__constant char MESSAGE[$40] = "rex-of-camelot-presents-a-dxycp-on-nintendo-entertainment-system"z
-__constant char OFFSET_STRUCT_RICOH_2A03_DMC_FREQ = $10
-__constant char OFFSET_STRUCT_RICOH_2A03_JOY1 = $16
-__constant char OFFSET_STRUCT_RICOH_2A03_OAMDMA = $14
-__constant char OFFSET_STRUCT_RICOH_2C02_OAMADDR = 3
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUADDR = 6
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUCTRL = 0
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUDATA = 7
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUMASK = 1
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUSCROLL = 5
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUSTATUS = 2
-__constant char OFFSET_STRUCT_SPRITEDATA_ATTRIBUTES = 2
-__constant char OFFSET_STRUCT_SPRITEDATA_TILE = 1
-__constant char OFFSET_STRUCT_SPRITEDATA_X = 3
-__constant char OFFSET_STRUCT_SPRITEDATA_Y = 0
-__constant char PALETTE[$20] = { 1, $21, $f, $30, 1, $21, $f, $30, 1, $21, $f, $30, 1, $21, $f, $30, 1, $f, $30, 8, 1, $f, $18, 8, 1, $30, $37, $1a, $f, $f, $f, $f }
-__constant struct RICOH_2C02 *PPU = (struct RICOH_2C02 *)$2000
-__constant char * const PPU_ATTRIBUTE_TABLE_0 = (char *)$23c0
-__constant char * const PPU_NAME_TABLE_0 = (char *)$2000
-__constant char * const PPU_PALETTE = (char *)$3f00
-__constant volatile char * const PPU_PPUSTATUS = (char *)$2002
-__constant const char SINTABLE_184[$ef] = kickasm {{ .fill 239, round(71.5+71.5*sin(2*PI*i/239))
- }}
-__constant const char SINTABLE_240[$100] = kickasm {{ .fill $100, round(115.5+107.5*sin(2*PI*i/256))
- }}
-__constant const char SINTABLE_64[$59] = kickasm {{ .fill 89, round(52.5+52.5*sin(2*PI*i/89))
- }}
-__constant char SIZEOF_STRUCT_SPRITEDATA = 4
-__constant struct SpriteData SPRITE_BUFFER[$100] = { fill( $100, 0) }
-__constant char TILES[] = kickasm {{ .var filechargen = LoadBinary("characters.901225-01.bin")
-     .for(var c=0; c<256; c++) {
-        // Plane 0
-        .fill 8, filechargen.get(c*8+i)
-        // Plane 1
-        .fill 8, 0
-    }
- }}
-__constant void (*VECTORS[])() = { &vblank, &main, 0 }
-void __start()
-void main()
-unsigned int main::$1
-bool main::$6
-char main::$7
-bool main::$8
-char *main::enableVideoOutput1_$0
-char *main::enableVideoOutput1_$1
-char *main::enableVideoOutput1_$2
-char *main::enableVideoOutput1_$3
-bool main::initNES1_$5
-char *main::initNES1_disableAudioOutput1_$0
-char *main::initNES1_disableAudioOutput1_$1
-char *main::initNES1_disableVideoOutput1_$0
-char *main::initNES1_disableVideoOutput1_$1
-char *main::initNES1_disableVideoOutput1_$2
-char *main::initNES1_disableVideoOutput1_$3
-char main::initNES1_i
-char main::initNES1_i#0
-char main::initNES1_i#1
-char main::initNES1_i#2
-number main::initNES1_waitForVBlank1_$0
-bool main::initNES1_waitForVBlank1_$1
-volatile char *main::initNES1_waitForVBlank1_$2
-volatile char *main::initNES1_waitForVBlank1_$3
-bool main::initNES1_waitForVBlank1_$4
-number main::initNES1_waitForVBlank2_$0
-bool main::initNES1_waitForVBlank2_$1
-volatile char *main::initNES1_waitForVBlank2_$2
-volatile char *main::initNES1_waitForVBlank2_$3
-bool main::initNES1_waitForVBlank2_$4
-char main::s
-char main::s#0
-char main::s#1
-char main::s#2
-char main::s#3
-void ppuDataFill(void * const ppuData , char val , unsigned int size)
-bool ppuDataFill::$1
-unsigned int ppuDataFill::i
-unsigned int ppuDataFill::i#0
-unsigned int ppuDataFill::i#1
-unsigned int ppuDataFill::i#2
-unsigned int ppuDataFill::i#3
-unsigned int ppuDataFill::i#4
-unsigned int ppuDataFill::i#5
-void * const ppuDataFill::ppuData
-void * const ppuDataFill::ppuData#0
-void * const ppuDataFill::ppuData#1
-void * const ppuDataFill::ppuData#2
-char ppuDataFill::ppuDataPrepare1_$0
-char ppuDataFill::ppuDataPrepare1_$1
-char *ppuDataFill::ppuDataPrepare1_$2
-char *ppuDataFill::ppuDataPrepare1_$3
-char *ppuDataFill::ppuDataPrepare1_$4
-char *ppuDataFill::ppuDataPrepare1_$5
-void * const ppuDataFill::ppuDataPrepare1_ppuData
-void * const ppuDataFill::ppuDataPrepare1_ppuData#0
-void * const ppuDataFill::ppuDataPrepare1_ppuData#1
-char *ppuDataFill::ppuDataPut1_$0
-char *ppuDataFill::ppuDataPut1_$1
-char ppuDataFill::ppuDataPut1_val
-char ppuDataFill::ppuDataPut1_val#0
-char ppuDataFill::ppuDataPut1_val#1
-unsigned int ppuDataFill::size
-unsigned int ppuDataFill::size#0
-unsigned int ppuDataFill::size#1
-unsigned int ppuDataFill::size#2
-unsigned int ppuDataFill::size#3
-unsigned int ppuDataFill::size#4
-unsigned int ppuDataFill::size#5
-unsigned int ppuDataFill::size#6
-unsigned int ppuDataFill::size#7
-unsigned int ppuDataFill::size#8
-char ppuDataFill::val
-char ppuDataFill::val#0
-char ppuDataFill::val#1
-char ppuDataFill::val#2
-char ppuDataFill::val#3
-char ppuDataFill::val#4
-char ppuDataFill::val#5
-char ppuDataFill::val#6
-char ppuDataFill::val#7
-char ppuDataFill::val#8
-void ppuDataTransfer(void * const ppuData , void * const cpuData , unsigned int size)
-bool ppuDataTransfer::$1
-void * const ppuDataTransfer::cpuData
-void * const ppuDataTransfer::cpuData#0
-void * const ppuDataTransfer::cpuData#1
-void * const ppuDataTransfer::cpuData#2
-void * const ppuDataTransfer::cpuData#3
-char *ppuDataTransfer::cpuSrc
-char *ppuDataTransfer::cpuSrc#0
-char *ppuDataTransfer::cpuSrc#1
-char *ppuDataTransfer::cpuSrc#2
-char *ppuDataTransfer::cpuSrc#3
-char *ppuDataTransfer::cpuSrc#4
-char *ppuDataTransfer::cpuSrc#5
-unsigned int ppuDataTransfer::i
-unsigned int ppuDataTransfer::i#0
-unsigned int ppuDataTransfer::i#1
-unsigned int ppuDataTransfer::i#2
-unsigned int ppuDataTransfer::i#3
-unsigned int ppuDataTransfer::i#4
-unsigned int ppuDataTransfer::i#5
-void * const ppuDataTransfer::ppuData
-void * const ppuDataTransfer::ppuData#0
-void * const ppuDataTransfer::ppuData#1
-char ppuDataTransfer::ppuDataPrepare1_$0
-char ppuDataTransfer::ppuDataPrepare1_$1
-char *ppuDataTransfer::ppuDataPrepare1_$2
-char *ppuDataTransfer::ppuDataPrepare1_$3
-char *ppuDataTransfer::ppuDataPrepare1_$4
-char *ppuDataTransfer::ppuDataPrepare1_$5
-void * const ppuDataTransfer::ppuDataPrepare1_ppuData
-void * const ppuDataTransfer::ppuDataPrepare1_ppuData#0
-void * const ppuDataTransfer::ppuDataPrepare1_ppuData#1
-char *ppuDataTransfer::ppuDataPut1_$0
-char *ppuDataTransfer::ppuDataPut1_$1
-char ppuDataTransfer::ppuDataPut1_val
-char ppuDataTransfer::ppuDataPut1_val#0
-char ppuDataTransfer::ppuDataPut1_val#1
-unsigned int ppuDataTransfer::size
-unsigned int ppuDataTransfer::size#0
-unsigned int ppuDataTransfer::size#1
-unsigned int ppuDataTransfer::size#2
-unsigned int ppuDataTransfer::size#3
-unsigned int ppuDataTransfer::size#4
-unsigned int ppuDataTransfer::size#5
-unsigned int ppuDataTransfer::size#6
-unsigned int ppuDataTransfer::size#7
-char readJoy1()
-bool readJoy1::$0
-char readJoy1::$1
-number readJoy1::$2
-number readJoy1::$3
-char *readJoy1::$4
-char *readJoy1::$5
-char *readJoy1::$6
-char *readJoy1::$7
-char *readJoy1::$8
-char *readJoy1::$9
-char readJoy1::i
-char readJoy1::i#0
-char readJoy1::i#1
-char readJoy1::i#2
-char readJoy1::i#3
-char readJoy1::joy
-char readJoy1::joy#0
-char readJoy1::joy#1
-char readJoy1::joy#2
-char readJoy1::joy#3
-char readJoy1::joy#4
-char readJoy1::return
-char readJoy1::return#0
-char readJoy1::return#1
-char readJoy1::return#2
-char readJoy1::return#3
-char readJoy1::return#4
-__interrupt(hardware_all) void vblank()
-number vblank::$10
-number vblank::$11
-number vblank::$12
-bool vblank::$13
-char vblank::$14
-bool vblank::$15
-number vblank::$16
-number vblank::$17
-number vblank::$18
-number vblank::$19
-bool vblank::$2
-number vblank::$20
-bool vblank::$21
-number vblank::$22
-number vblank::$23
-number vblank::$24
-number vblank::$25
-number vblank::$26
-char vblank::$27
-char vblank::$28
-char *vblank::$29
-bool vblank::$3
-char *vblank::$30
-char *vblank::$31
-char *vblank::$32
-bool vblank::$33
-number vblank::$4
-number vblank::$5
-number vblank::$6
-number vblank::$7
-bool vblank::$8
-number vblank::$9
-char vblank::joy
-char vblank::joy#0
-char vblank::ppuSpriteBufferDmaTransfer1_$0
-char *vblank::ppuSpriteBufferDmaTransfer1_$1
-char *vblank::ppuSpriteBufferDmaTransfer1_$2
-char *vblank::ppuSpriteBufferDmaTransfer1_$3
-char *vblank::ppuSpriteBufferDmaTransfer1_$4
-struct SpriteData *vblank::ppuSpriteBufferDmaTransfer1_spriteBuffer
-struct SpriteData *vblank::ppuSpriteBufferDmaTransfer1_spriteBuffer#0
-struct SpriteData *vblank::ppuSpriteBufferDmaTransfer1_spriteBuffer#1
-char vblank::s
-char vblank::s#0
-char vblank::s#1
-char vblank::s#2
-char vblank::s#3
-char vblank::s#4
-char vblank::s#5
-char vblank::s#6
-char vblank::s#7
-char vblank::s#8
-char vblank::s#9
-char vblank::x_idx
-char vblank::x_idx#0
-char vblank::x_idx#1
-char vblank::x_idx#10
-char vblank::x_idx#11
-char vblank::x_idx#2
-char vblank::x_idx#3
-char vblank::x_idx#4
-char vblank::x_idx#5
-char vblank::x_idx#6
-char vblank::x_idx#7
-char vblank::x_idx#8
-char vblank::x_idx#9
-char vblank::x_idx_2
-char vblank::x_idx_2#0
-char vblank::x_idx_2#1
-char vblank::x_idx_2#2
-char vblank::x_idx_2#3
-char vblank::x_idx_2#4
-char vblank::x_idx_2#5
-char vblank::x_idx_2#6
-char vblank::x_idx_2#7
-char vblank::x_idx_2#8
-char vblank::y_idx
-char vblank::y_idx#0
-char vblank::y_idx#1
-char vblank::y_idx#10
-char vblank::y_idx#11
-char vblank::y_idx#12
-char vblank::y_idx#13
-char vblank::y_idx#14
-char vblank::y_idx#15
-char vblank::y_idx#2
-char vblank::y_idx#3
-char vblank::y_idx#4
-char vblank::y_idx#5
-char vblank::y_idx#6
-char vblank::y_idx#7
-char vblank::y_idx#8
-char vblank::y_idx#9
-__loadstore volatile char x_sin_idx
-__loadstore volatile char x_sin_idx_2
-__loadstore volatile char y_sin_idx
 
 Adding number conversion cast (unumber) 1 in *readJoy1::$4 = 1
 Adding number conversion cast (unumber) 0 in *readJoy1::$5 = 0
@@ -1691,87 +1395,6 @@ ppuDataFill::@2: scope:[ppuDataFill]  from ppuDataFill::ppuDataPut1
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-char main::$7 // 126.25
-char main::initNES1_i
-char main::initNES1_i#1 // 151.5
-char main::initNES1_i#2 // 112.22222222222223
-char main::initNES1_waitForVBlank1_$0 // 202.0
-char main::initNES1_waitForVBlank2_$0 // 202.0
-char main::s
-char main::s#1 // 202.0
-char main::s#2 // 72.14285714285714
-void ppuDataFill(void * const ppuData , char val , unsigned int size)
-unsigned int ppuDataFill::i
-unsigned int ppuDataFill::i#1 // 2002.0
-unsigned int ppuDataFill::i#2 // 1001.0
-void * const ppuDataFill::ppuData
-char ppuDataFill::ppuDataPrepare1_$0 // 202.0
-char ppuDataFill::ppuDataPrepare1_$1 // 202.0
-void * const ppuDataFill::ppuDataPrepare1_ppuData
-void * const ppuDataFill::ppuDataPrepare1_ppuData#0 // 67.33333333333333
-char ppuDataFill::ppuDataPut1_val
-unsigned int ppuDataFill::size
-unsigned int ppuDataFill::size#3 // 111.22222222222223
-char ppuDataFill::val
-char ppuDataFill::val#4 // 111.22222222222223
-void ppuDataTransfer(void * const ppuData , void * const cpuData , unsigned int size)
-void * const ppuDataTransfer::cpuData
-char *ppuDataTransfer::cpuSrc
-char *ppuDataTransfer::cpuSrc#1 // 1001.0
-char *ppuDataTransfer::cpuSrc#2 // 750.75
-unsigned int ppuDataTransfer::i
-unsigned int ppuDataTransfer::i#1 // 2002.0
-unsigned int ppuDataTransfer::i#2 // 600.5999999999999
-void * const ppuDataTransfer::ppuData
-void * const ppuDataTransfer::ppuDataPrepare1_ppuData
-char ppuDataTransfer::ppuDataPut1_val
-char ppuDataTransfer::ppuDataPut1_val#0 // 2002.0
-unsigned int ppuDataTransfer::size
-char readJoy1()
-char readJoy1::$1 // 101.0
-char readJoy1::$2 // 202.0
-char readJoy1::i
-char readJoy1::i#1 // 202.0
-char readJoy1::i#2 // 60.599999999999994
-char readJoy1::joy
-char readJoy1::joy#1 // 101.0
-char readJoy1::joy#2 // 51.0
-char readJoy1::return
-char readJoy1::return#2 // 4.0
-__interrupt(hardware_all) void vblank()
-char vblank::$10 // 4.0
-char vblank::$12 // 4.0
-char vblank::$14 // 22.0
-char vblank::$17 // 22.0
-char vblank::$19 // 22.0
-char vblank::$23 // 22.0
-char vblank::$25 // 22.0
-char vblank::$28 // 8.25
-char vblank::$5 // 4.0
-char vblank::$7 // 4.0
-char vblank::joy
-char vblank::joy#0 // 4.0
-struct SpriteData *vblank::ppuSpriteBufferDmaTransfer1_spriteBuffer
-char vblank::s
-char vblank::s#1 // 22.0
-char vblank::s#2 // 2.933333333333333
-char vblank::x_idx
-char vblank::x_idx#0 // 0.6666666666666666
-char vblank::x_idx#1 // 5.5
-char vblank::x_idx#2 // 7.125
-char vblank::x_idx_2
-char vblank::x_idx_2#0 // 4.0
-char vblank::x_idx_2#1 // 16.5
-char vblank::x_idx_2#2 // 4.75
-char vblank::y_idx
-char vblank::y_idx#0 // 0.3333333333333333
-char vblank::y_idx#1 // 1.8333333333333333
-char vblank::y_idx#2 // 8.75
-__loadstore volatile char x_sin_idx // 0.7692307692307693
-__loadstore volatile char x_sin_idx_2 // 0.5555555555555556
-__loadstore volatile char y_sin_idx // 0.8
 
 Initial phi equivalence classes
 [ vblank::$7 vblank::$5 ]
@@ -2206,11 +1829,11 @@ __start: {
   // vblank
 // NMI Called when the PPU refreshes the screen (also known as the V-Blank period)
 vblank: {
-    .label __17 = $a
-    .label __19 = $a
-    .label __23 = 9
-    .label __25 = 9
-    .label __28 = $d
+    .label vblank__17 = $a
+    .label vblank__19 = $a
+    .label vblank__23 = 9
+    .label vblank__25 = 9
+    .label vblank__28 = $d
     .label y_idx = $c
     .label x_idx = $a
     .label x_idx_2 = 9
@@ -2346,11 +1969,11 @@ vblank: {
     lda.z s
     asl
     asl
-    sta.z __28
+    sta.z vblank__28
     // [32] ((char *)SPRITE_BUFFER)[vblank::$28] = SINTABLE_240[vblank::y_idx#2] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
     ldy.z y_idx
     lda SINTABLE_240,y
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER,y
     // [33] vblank::y_idx#1 = vblank::y_idx#2 - 4 -- vbuz1=vbuz1_minus_vbuc1 
     lax.z y_idx
@@ -2363,7 +1986,7 @@ vblank: {
     clc
     adc SINTABLE_64,y
     // [35] ((char *)SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X)[vblank::$28] = vblank::$14 -- pbuc1_derefidx_vbuz1=vbuaa 
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X,y
     // [36] if(vblank::x_idx#2<3) goto vblank::@8 -- vbuz1_lt_vbuc1_then_la1 
     lda.z x_idx
@@ -2373,9 +1996,9 @@ vblank: {
     // vblank::@9
   __b9:
     // [37] vblank::$17 = vblank::x_idx#2 - 3 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __17
+    lax.z vblank__17
     axs #3
-    stx.z __17
+    stx.z vblank__17
     // [38] phi from vblank::@8 vblank::@9 to vblank::@10 [phi:vblank::@8/vblank::@9->vblank::@10]
   __b10_from___b8:
   __b10_from___b9:
@@ -2391,9 +2014,9 @@ vblank: {
     // vblank::@12
   __b12:
     // [40] vblank::$23 = vblank::x_idx_2#2 + 3 -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __23
+    lax.z vblank__23
     axs #-[3]
-    stx.z __23
+    stx.z vblank__23
     // [41] phi from vblank::@11 vblank::@12 to vblank::@13 [phi:vblank::@11/vblank::@12->vblank::@13]
   __b13_from___b11:
   __b13_from___b12:
@@ -2413,16 +2036,16 @@ vblank: {
     // vblank::@11
   __b11:
     // [43] vblank::$25 = vblank::x_idx_2#2 - $56 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __25
+    lax.z vblank__25
     axs #$56
-    stx.z __25
+    stx.z vblank__25
     jmp __b13_from___b11
     // vblank::@8
   __b8:
     // [44] vblank::$19 = vblank::x_idx#2 + $ec -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __19
+    lax.z vblank__19
     axs #-[$ec]
-    stx.z __19
+    stx.z vblank__19
     jmp __b10_from___b8
 }
   // main
@@ -2650,7 +2273,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = 8
+    .label readJoy1__1 = 8
     // [87] *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) = 1 -- _deref_pbuc1=vbuc2 
     // Latch the controller buttons
     lda #1
@@ -2679,12 +2302,12 @@ readJoy1: {
   __b2:
     // [92] readJoy1::$1 = readJoy1::joy#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __1
+    sta.z readJoy1__1
     // [93] readJoy1::$2 = *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) & 1 -- vbuaa=_deref_pbuc1_band_vbuc2 
     lda #1
     and APU+OFFSET_STRUCT_RICOH_2A03_JOY1
     // [94] readJoy1::joy#1 = readJoy1::$1 | readJoy1::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z readJoy1__1
     // [95] readJoy1::i#1 = ++ readJoy1::i#2 -- vbuxx=_inc_vbuxx 
     inx
     // [89] phi from readJoy1::@2 to readJoy1::@1 [phi:readJoy1::@2->readJoy1::@1]
@@ -3008,160 +2631,9 @@ Removing instruction lda #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
-__constant struct RICOH_2A03 *APU = (struct RICOH_2A03 *) 16384
-__constant char * const FR_COUNTER = (char *) 16407
-__constant char * const MEMORY = (char *) 0
-__constant char MESSAGE[$40] = "rex-of-camelot-presents-a-dxycp-on-nintendo-entertainment-system"z
-__constant char OFFSET_STRUCT_RICOH_2A03_DMC_FREQ = $10
-__constant char OFFSET_STRUCT_RICOH_2A03_JOY1 = $16
-__constant char OFFSET_STRUCT_RICOH_2A03_OAMDMA = $14
-__constant char OFFSET_STRUCT_RICOH_2C02_OAMADDR = 3
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUADDR = 6
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUDATA = 7
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUMASK = 1
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUSCROLL = 5
-__constant char OFFSET_STRUCT_RICOH_2C02_PPUSTATUS = 2
-__constant char OFFSET_STRUCT_SPRITEDATA_ATTRIBUTES = 2
-__constant char OFFSET_STRUCT_SPRITEDATA_TILE = 1
-__constant char OFFSET_STRUCT_SPRITEDATA_X = 3
-__constant char PALETTE[$20] = { 1, $21, $f, $30, 1, $21, $f, $30, 1, $21, $f, $30, 1, $21, $f, $30, 1, $f, $30, 8, 1, $f, $18, 8, 1, $30, $37, $1a, $f, $f, $f, $f }
-__constant struct RICOH_2C02 *PPU = (struct RICOH_2C02 *) 8192
-__constant char * const PPU_ATTRIBUTE_TABLE_0 = (char *) 9152
-__constant char * const PPU_NAME_TABLE_0 = (char *) 8192
-__constant char * const PPU_PALETTE = (char *) 16128
-__constant volatile char * const PPU_PPUSTATUS = (char *) 8194
-__constant const char SINTABLE_184[$ef] = kickasm {{ .fill 239, round(71.5+71.5*sin(2*PI*i/239))
- }}
-__constant const char SINTABLE_240[$100] = kickasm {{ .fill $100, round(115.5+107.5*sin(2*PI*i/256))
- }}
-__constant const char SINTABLE_64[$59] = kickasm {{ .fill 89, round(52.5+52.5*sin(2*PI*i/89))
- }}
-__constant char SIZEOF_CHAR = 1
-__constant struct SpriteData SPRITE_BUFFER[$100] = { fill( $100, 0) }
-__constant char TILES[] = kickasm {{ .var filechargen = LoadBinary("characters.901225-01.bin")
-     .for(var c=0; c<256; c++) {
-        // Plane 0
-        .fill 8, filechargen.get(c*8+i)
-        // Plane 1
-        .fill 8, 0
-    }
- }}
-__constant void (*VECTORS[])() = { &vblank, &main, 0 }
-void __start()
-void main()
-char main::$7 // reg byte y 126.25
-char main::initNES1_i
-char main::initNES1_i#1 // reg byte x 151.5
-char main::initNES1_i#2 // reg byte x 112.22222222222223
-char main::initNES1_waitForVBlank1_$0 // reg byte a 202.0
-char main::initNES1_waitForVBlank2_$0 // reg byte a 202.0
-char main::s
-char main::s#1 // reg byte x 202.0
-char main::s#2 // reg byte x 72.14285714285714
-void ppuDataFill(void * const ppuData , char val , unsigned int size)
-unsigned int ppuDataFill::i
-unsigned int ppuDataFill::i#1 // i zp[2]:2 2002.0
-unsigned int ppuDataFill::i#2 // i zp[2]:2 1001.0
-void * const ppuDataFill::ppuData
-char ppuDataFill::ppuDataPrepare1_$0 // reg byte a 202.0
-char ppuDataFill::ppuDataPrepare1_$1 // reg byte a 202.0
-void * const ppuDataFill::ppuDataPrepare1_ppuData
-void * const ppuDataFill::ppuDataPrepare1_ppuData#0 // ppuDataPrepare1_ppuData zp[2]:4 67.33333333333333
-char ppuDataFill::ppuDataPut1_val
-unsigned int ppuDataFill::size
-unsigned int ppuDataFill::size#3 // size zp[2]:6 111.22222222222223
-char ppuDataFill::val
-char ppuDataFill::val#4 // reg byte x 111.22222222222223
-void ppuDataTransfer(void * const ppuData , void * const cpuData , unsigned int size)
-void * const ppuDataTransfer::cpuData
-__constant void * const ppuDataTransfer::cpuData#0 = (void * const )PALETTE // cpuData
-char *ppuDataTransfer::cpuSrc
-char *ppuDataTransfer::cpuSrc#1 // cpuSrc zp[2]:6 1001.0
-char *ppuDataTransfer::cpuSrc#2 // cpuSrc zp[2]:6 750.75
-unsigned int ppuDataTransfer::i
-unsigned int ppuDataTransfer::i#1 // i zp[2]:4 2002.0
-unsigned int ppuDataTransfer::i#2 // i zp[2]:4 600.5999999999999
-void * const ppuDataTransfer::ppuData
-__constant void * const ppuDataTransfer::ppuData#0 = (void * const )PPU_PALETTE // ppuData
-void * const ppuDataTransfer::ppuDataPrepare1_ppuData
-char ppuDataTransfer::ppuDataPut1_val
-char ppuDataTransfer::ppuDataPut1_val#0 // reg byte a 2002.0
-unsigned int ppuDataTransfer::size
-__constant unsigned int ppuDataTransfer::size#0 = $20*SIZEOF_CHAR // size
-char readJoy1()
-char readJoy1::$1 // zp[1]:8 101.0
-char readJoy1::$2 // reg byte a 202.0
-char readJoy1::i
-char readJoy1::i#1 // reg byte x 202.0
-char readJoy1::i#2 // reg byte x 60.599999999999994
-char readJoy1::joy
-char readJoy1::joy#1 // reg byte a 101.0
-char readJoy1::joy#2 // reg byte a 51.0
-char readJoy1::return
-char readJoy1::return#2 // reg byte a 4.0
-__interrupt(hardware_all) void vblank()
-char vblank::$10 // reg byte x 4.0
-char vblank::$12 // reg byte x 4.0
-char vblank::$14 // reg byte a 22.0
-char vblank::$17 // zp[1]:10 22.0
-char vblank::$19 // zp[1]:10 22.0
-char vblank::$23 // zp[1]:9 22.0
-char vblank::$25 // zp[1]:9 22.0
-char vblank::$28 // zp[1]:13 8.25
-char vblank::$5 // reg byte x 4.0
-char vblank::$7 // reg byte x 4.0
-char vblank::joy
-char vblank::joy#0 // reg byte a 4.0
-struct SpriteData *vblank::ppuSpriteBufferDmaTransfer1_spriteBuffer
-char vblank::s
-char vblank::s#1 // s zp[1]:11 22.0
-char vblank::s#2 // s zp[1]:11 2.933333333333333
-char vblank::x_idx
-char vblank::x_idx#0 // x_idx zp[1]:10 0.6666666666666666
-char vblank::x_idx#1 // x_idx zp[1]:10 5.5
-char vblank::x_idx#2 // x_idx zp[1]:10 7.125
-char vblank::x_idx_2
-char vblank::x_idx_2#0 // x_idx_2 zp[1]:9 4.0
-char vblank::x_idx_2#1 // x_idx_2 zp[1]:9 16.5
-char vblank::x_idx_2#2 // x_idx_2 zp[1]:9 4.75
-char vblank::y_idx
-char vblank::y_idx#0 // y_idx zp[1]:12 0.3333333333333333
-char vblank::y_idx#1 // y_idx zp[1]:12 1.8333333333333333
-char vblank::y_idx#2 // y_idx zp[1]:12 8.75
-__loadstore volatile char x_sin_idx // zp[1]:15 0.7692307692307693
-__loadstore volatile char x_sin_idx_2 // zp[1]:16 0.5555555555555556
-__loadstore volatile char y_sin_idx // zp[1]:14 0.8
 
-reg byte x [ vblank::$7 vblank::$5 ]
-reg byte x [ vblank::$12 vblank::$10 ]
-zp[1]:11 [ vblank::s#2 vblank::s#1 ]
-zp[1]:12 [ vblank::y_idx#2 vblank::y_idx#1 vblank::y_idx#0 ]
-zp[1]:10 [ vblank::x_idx#2 vblank::x_idx#1 vblank::x_idx#0 vblank::$19 vblank::$17 ]
-zp[1]:9 [ vblank::x_idx_2#2 vblank::x_idx_2#1 vblank::x_idx_2#0 vblank::$25 vblank::$23 ]
-reg byte x [ main::initNES1_i#2 main::initNES1_i#1 ]
-reg byte x [ main::s#2 main::s#1 ]
-reg byte x [ readJoy1::i#2 readJoy1::i#1 ]
-reg byte a [ readJoy1::joy#2 readJoy1::joy#1 ]
-zp[2]:4 [ ppuDataFill::ppuDataPrepare1_ppuData#0 ppuDataTransfer::i#2 ppuDataTransfer::i#1 ]
-zp[2]:6 [ ppuDataFill::size#3 ppuDataTransfer::cpuSrc#2 ppuDataTransfer::cpuSrc#1 ]
-reg byte x [ ppuDataFill::val#4 ]
-zp[2]:2 [ ppuDataFill::i#2 ppuDataFill::i#1 ]
-zp[1]:14 [ y_sin_idx ]
-zp[1]:15 [ x_sin_idx ]
-zp[1]:16 [ x_sin_idx_2 ]
-reg byte a [ readJoy1::return#2 ]
-reg byte a [ vblank::joy#0 ]
-zp[1]:13 [ vblank::$28 ]
-reg byte a [ vblank::$14 ]
-reg byte a [ main::initNES1_waitForVBlank1_$0 ]
-reg byte a [ main::initNES1_waitForVBlank2_$0 ]
-reg byte y [ main::$7 ]
-zp[1]:8 [ readJoy1::$1 ]
-reg byte a [ readJoy1::$2 ]
-reg byte a [ ppuDataTransfer::ppuDataPut1_val#0 ]
-reg byte a [ ppuDataFill::ppuDataPrepare1_$0 ]
-reg byte a [ ppuDataFill::ppuDataPrepare1_$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 4692
@@ -3285,11 +2757,11 @@ __start: {
   // vblank
 // NMI Called when the PPU refreshes the screen (also known as the V-Blank period)
 vblank: {
-    .label __17 = $a
-    .label __19 = $a
-    .label __23 = 9
-    .label __25 = 9
-    .label __28 = $d
+    .label vblank__17 = $a
+    .label vblank__19 = $a
+    .label vblank__23 = 9
+    .label vblank__25 = 9
+    .label vblank__28 = $d
     .label y_idx = $c
     .label x_idx = $a
     .label x_idx_2 = 9
@@ -3420,11 +2892,11 @@ vblank: {
     lda.z s
     asl
     asl
-    sta.z __28
+    sta.z vblank__28
     // [32] ((char *)SPRITE_BUFFER)[vblank::$28] = SINTABLE_240[vblank::y_idx#2] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuz2 
     ldy.z y_idx
     lda SINTABLE_240,y
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER,y
     // y_idx -= 4
     // [33] vblank::y_idx#1 = vblank::y_idx#2 - 4 -- vbuz1=vbuz1_minus_vbuc1 
@@ -3440,7 +2912,7 @@ vblank: {
     adc SINTABLE_64,y
     // SPRITE_BUFFER[s].x = SINTABLE_184[x_idx] + SINTABLE_64[x_idx_2]
     // [35] ((char *)SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X)[vblank::$28] = vblank::$14 -- pbuc1_derefidx_vbuz1=vbuaa 
-    ldy.z __28
+    ldy.z vblank__28
     sta SPRITE_BUFFER+OFFSET_STRUCT_SPRITEDATA_X,y
     // (x_idx<3) ? x_idx+236 : x_idx-3
     // [36] if(vblank::x_idx#2<3) goto vblank::@8 -- vbuz1_lt_vbuc1_then_la1 
@@ -3449,9 +2921,9 @@ vblank: {
     bcc __b8
     // vblank::@9
     // [37] vblank::$17 = vblank::x_idx#2 - 3 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __17
+    lax.z vblank__17
     axs #3
-    stx.z __17
+    stx.z vblank__17
     // [38] phi from vblank::@8 vblank::@9 to vblank::@10 [phi:vblank::@8/vblank::@9->vblank::@10]
     // [38] phi vblank::x_idx#1 = vblank::$19 [phi:vblank::@8/vblank::@9->vblank::@10#0] -- register_copy 
     // vblank::@10
@@ -3463,9 +2935,9 @@ vblank: {
     bcs __b11
     // vblank::@12
     // [40] vblank::$23 = vblank::x_idx_2#2 + 3 -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __23
+    lax.z vblank__23
     axs #-[3]
-    stx.z __23
+    stx.z vblank__23
     // [41] phi from vblank::@11 vblank::@12 to vblank::@13 [phi:vblank::@11/vblank::@12->vblank::@13]
     // [41] phi vblank::x_idx_2#1 = vblank::$25 [phi:vblank::@11/vblank::@12->vblank::@13#0] -- register_copy 
     // vblank::@13
@@ -3483,17 +2955,17 @@ vblank: {
   __b11:
     // (x_idx_2>=86) ? x_idx_2-86 : x_idx_2+3
     // [43] vblank::$25 = vblank::x_idx_2#2 - $56 -- vbuz1=vbuz1_minus_vbuc1 
-    lax.z __25
+    lax.z vblank__25
     axs #$56
-    stx.z __25
+    stx.z vblank__25
     jmp __b13
     // vblank::@8
   __b8:
     // (x_idx<3) ? x_idx+236 : x_idx-3
     // [44] vblank::$19 = vblank::x_idx#2 + $ec -- vbuz1=vbuz1_plus_vbuc1 
-    lax.z __19
+    lax.z vblank__19
     axs #-[$ec]
-    stx.z __19
+    stx.z vblank__19
     jmp __b10
 }
   // main
@@ -3698,7 +3170,7 @@ main: {
 // - bit 6: B
 // - bit 7: A
 readJoy1: {
-    .label __1 = 8
+    .label readJoy1__1 = 8
     // APU->JOY1 = 1
     // [87] *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) = 1 -- _deref_pbuc1=vbuc2 
     // Latch the controller buttons
@@ -3727,14 +3199,14 @@ readJoy1: {
     // joy<<1
     // [92] readJoy1::$1 = readJoy1::joy#2 << 1 -- vbuz1=vbuaa_rol_1 
     asl
-    sta.z __1
+    sta.z readJoy1__1
     // APU->JOY1&1
     // [93] readJoy1::$2 = *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) & 1 -- vbuaa=_deref_pbuc1_band_vbuc2 
     lda #1
     and APU+OFFSET_STRUCT_RICOH_2A03_JOY1
     // joy = joy<<1 | APU->JOY1&1
     // [94] readJoy1::joy#1 = readJoy1::$1 | readJoy1::$2 -- vbuaa=vbuz1_bor_vbuaa 
-    ora.z __1
+    ora.z readJoy1__1
     // for(char i=0;i<8;i++)
     // [95] readJoy1::i#1 = ++ readJoy1::i#2 -- vbuxx=_inc_vbuxx 
     inx
@@ -3913,3 +3385,20 @@ TILES:
 .segment Vectors
   VECTORS: .word vblank, main, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:11 [ vblank::s#2 vblank::s#1 ]
+zp[1]:12 [ vblank::y_idx#2 vblank::y_idx#1 vblank::y_idx#0 ]
+zp[1]:10 [ vblank::x_idx#2 vblank::x_idx#1 vblank::x_idx#0 vblank::$19 vblank::$17 ]
+zp[1]:9 [ vblank::x_idx_2#2 vblank::x_idx_2#1 vblank::x_idx_2#0 vblank::$25 vblank::$23 ]
+zp[2]:4 [ ppuDataFill::ppuDataPrepare1_ppuData#0 ppuDataTransfer::i#2 ppuDataTransfer::i#1 ]
+zp[2]:6 [ ppuDataFill::size#3 ppuDataTransfer::cpuSrc#2 ppuDataTransfer::cpuSrc#1 ]
+zp[2]:2 [ ppuDataFill::i#2 ppuDataFill::i#1 ]
+zp[1]:14 [ y_sin_idx ]
+zp[1]:15 [ x_sin_idx ]
+zp[1]:16 [ x_sin_idx_2 ]
+zp[1]:13 [ vblank::$28 ]
+zp[1]:8 [ readJoy1::$1 ]
+
+Maximum zeropage register consumed: 16 (0x10)

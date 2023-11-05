@@ -105,44 +105,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-__constant unsigned int STACK_BASE = $103
-void __start()
-__stackcall void fn1(char c)
-__constant char fn1::OFFSET_STACK_C = 0
-char fn1::c
-char fn1::c#0
-__stackcall void fn2(char d)
-__constant char fn2::OFFSET_STACK_D = 0
-char fn2::d
-char fn2::d#0
-__stackcall void fn3(char e)
-__constant char fn3::OFFSET_STACK_E = 0
-char fn3::e
-char fn3::e#0
-void main()
-bool main::$0
-number main::$1
-bool main::$2
-bool main::$3
-number main::$5
-bool main::$6
-void (*main::f)(char)
-void (*main::f#0)(char)
-void (*main::f#1)(char)
-void (*main::f#2)(char)
-void (*main::f#3)(char)
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
-char main::i#7
-char main::i#8
-char main::i#9
 
 Adding number conversion cast (unumber) $a0 in main::$0 = main::i#2 < $a0
 Adding number conversion cast (unumber) 1 in main::$1 = main::i#3 & 1
@@ -283,23 +245,6 @@ main::@6: scope:[main]  from main::@3 main::@5
 null depth in calling loop Loop head: main::@1 tails: main::@4 blocks: main::@4 main::@6 main::@7 main::@3 main::@5 main::@2 main::@1  in scope fn3
 
 VARIABLE REGISTER WEIGHTS
-__stackcall void fn1(char c)
-char fn1::c
-char fn1::c#0 // 4.0
-__stackcall void fn2(char d)
-char fn2::d
-char fn2::d#0 // 4.0
-__stackcall void fn3(char e)
-char fn3::e
-char fn3::e#0 // 202.0
-void main()
-char main::$1 // 22.0
-char main::$5 // 22.0
-void (*main::f)(char)
-void (*main::f#3)(char)
-char main::i
-char main::i#1 // 22.0
-char main::i#2 // 5.9230769230769225
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -568,37 +513,9 @@ Removing instruction __b6_from___b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-__constant unsigned int STACK_BASE = $103
-__stackcall void fn1(char c)
-__constant char fn1::OFFSET_STACK_C = 0
-char fn1::c
-char fn1::c#0 // reg byte a 4.0
-__stackcall void fn2(char d)
-__constant char fn2::OFFSET_STACK_D = 0
-char fn2::d
-char fn2::d#0 // reg byte a 4.0
-__stackcall void fn3(char e)
-__constant char fn3::OFFSET_STACK_E = 0
-char fn3::e
-char fn3::e#0 // reg byte a 202.0
-void main()
-char main::$1 // reg byte a 22.0
-char main::$5 // reg byte a 22.0
-void (*main::f)(char)
-void (*main::f#3)(char) // f zp[2]:3
-char main::i
-char main::i#1 // i zp[1]:2 22.0
-char main::i#2 // i zp[1]:2 5.9230769230769225
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-zp[2]:3 [ main::f#3 ]
-reg byte a [ fn3::e#0 ]
-reg byte a [ fn2::d#0 ]
-reg byte a [ fn1::c#0 ]
-reg byte a [ main::$1 ]
-reg byte a [ main::$5 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1094
@@ -760,3 +677,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i#2 main::i#1 ]
+zp[2]:3 [ main::f#3 ]
+
+Maximum zeropage register consumed: 3 (0x3)

@@ -97,11 +97,11 @@ circle: {
     .const xc = $64
     .const yc = $64
     .const r = $32
-    .label __5 = 8
-    .label __6 = 8
-    .label __7 = $a
-    .label __9 = 6
-    .label __10 = $a
+    .label circle__5 = 8
+    .label circle__6 = 8
+    .label circle__7 = $a
+    .label circle__9 = 6
+    .label circle__10 = $a
     .label p = $a
     .label y = $c
     .label x1 = $e
@@ -146,23 +146,23 @@ circle: {
     lda.z x1
     sec
     sbc.z y
-    sta.z __5
+    sta.z circle__5
     lda.z x1+1
     sbc.z y+1
-    sta.z __5+1
+    sta.z circle__5+1
     // (x-y) << 2
-    asl.z __6
-    rol.z __6+1
-    asl.z __6
-    rol.z __6+1
+    asl.z circle__6
+    rol.z circle__6+1
+    asl.z circle__6
+    rol.z circle__6+1
     // p + ((x-y) << 2)
     clc
-    lda.z __7
-    adc.z __6
-    sta.z __7
-    lda.z __7+1
-    adc.z __6+1
-    sta.z __7+1
+    lda.z circle__7
+    adc.z circle__6
+    sta.z circle__7
+    lda.z circle__7+1
+    adc.z circle__6+1
+    sta.z circle__7+1
     // p = p + ((x-y) << 2) + 10
     lda.z p
     clc
@@ -310,20 +310,20 @@ circle: {
     // x << 2
     lda.z x1
     asl
-    sta.z __9
+    sta.z circle__9
     lda.z x1+1
     rol
-    sta.z __9+1
-    asl.z __9
-    rol.z __9+1
+    sta.z circle__9+1
+    asl.z circle__9
+    rol.z circle__9+1
     // p + (x << 2)
     clc
-    lda.z __10
-    adc.z __9
-    sta.z __10
-    lda.z __10+1
-    adc.z __9+1
-    sta.z __10+1
+    lda.z circle__10
+    adc.z circle__9
+    sta.z circle__10
+    lda.z circle__10+1
+    adc.z circle__9+1
+    sta.z circle__10+1
     // p = p + (x << 2) + 6
     lda.z p
     clc
@@ -336,21 +336,21 @@ circle: {
 }
 // void plot(__zp(8) int x, __zp(6) int y)
 plot: {
-    .label __0 = 4
-    .label __2 = 6
-    .label __3 = 2
+    .label plot__0 = 4
+    .label plot__2 = 6
+    .label plot__3 = 2
     .label x = 8
     .label y = 6
     .label location = 4
-    .label __7 = 2
-    .label __8 = 2
+    .label plot__7 = 2
+    .label plot__8 = 2
     // x & $fff8
     lda.z x
     and #<$fff8
-    sta.z __0
+    sta.z plot__0
     lda.z x+1
     and #>$fff8
-    sta.z __0+1
+    sta.z plot__0+1
     // location += x & $fff8
     lda #<BITMAP
     clc
@@ -370,53 +370,53 @@ plot: {
     inc.z location+1
   !:
     // y >> 3
-    lda.z __2+1
+    lda.z plot__2+1
     cmp #$80
-    ror.z __2+1
-    ror.z __2
-    lda.z __2+1
+    ror.z plot__2+1
+    ror.z plot__2
+    lda.z plot__2+1
     cmp #$80
-    ror.z __2+1
-    ror.z __2
-    lda.z __2+1
+    ror.z plot__2+1
+    ror.z plot__2
+    lda.z plot__2+1
     cmp #$80
-    ror.z __2+1
-    ror.z __2
+    ror.z plot__2+1
+    ror.z plot__2
     // (y >> 3) * 320
-    lda.z __2
+    lda.z plot__2
     asl
-    sta.z __7
-    lda.z __2+1
+    sta.z plot__7
+    lda.z plot__2+1
     rol
-    sta.z __7+1
-    asl.z __7
-    rol.z __7+1
+    sta.z plot__7+1
+    asl.z plot__7
+    rol.z plot__7+1
     clc
-    lda.z __8
-    adc.z __2
-    sta.z __8
-    lda.z __8+1
-    adc.z __2+1
-    sta.z __8+1
-    lda.z __3+1
+    lda.z plot__8
+    adc.z plot__2
+    sta.z plot__8
+    lda.z plot__8+1
+    adc.z plot__2+1
+    sta.z plot__8+1
+    lda.z plot__3+1
     sta.z $ff
-    lda.z __3
-    sta.z __3+1
+    lda.z plot__3
+    sta.z plot__3+1
     lda #0
-    sta.z __3
+    sta.z plot__3
     lsr.z $ff
-    ror.z __3+1
-    ror.z __3
+    ror.z plot__3+1
+    ror.z plot__3
     lsr.z $ff
-    ror.z __3+1
-    ror.z __3
+    ror.z plot__3+1
+    ror.z plot__3
     // location += ((y >> 3) * 320)
     clc
     lda.z location
-    adc.z __3
+    adc.z plot__3
     sta.z location
     lda.z location+1
-    adc.z __3+1
+    adc.z plot__3+1
     sta.z location+1
     // x & 7
     lda #7

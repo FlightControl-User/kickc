@@ -1,12 +1,3 @@
-__constant const char BLANK4 = $30
-__constant const char BLANK8 = $70
-__constant char DISPLAY_LIST[] = { BLANK8, BLANK8, BLANK8, LMS|MODE7, byte0 TEXT, byte1 TEXT, BLANK4, MODE2, JVB, byte0 DISPLAY_LIST, byte1 DISPLAY_LIST }
-__constant const char JVB = $41
-__constant const char LMS = $40
-__constant const char MODE2 = 2
-__constant const char MODE7 = 7
-__constant char ** const SDLST = (char **) 560
-__constant char * const SDMCTL = (char *) 559
-__constant char TEXT[] = "HELLO atari 8BITDemonstrates ANTIC display list"sa
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

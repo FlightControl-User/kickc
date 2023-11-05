@@ -48,21 +48,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *)$d020
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *)$d021
-void main()
-char main::$0
-char main::$1
-char main::$2
-char main::$3
-__constant char * const main::SCREEN = (char *)$400
-void (*main::f)()
-void (*main::f#0)()
-void (*main::f#1)()
-void (*main::f#2)()
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::$0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::$1
@@ -159,10 +144,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void fn1()
-void fn2()
-void main()
-void (*main::f)()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -253,15 +234,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *) 53280
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *) 53281
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-void (*main::f)()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 54
@@ -327,3 +302,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

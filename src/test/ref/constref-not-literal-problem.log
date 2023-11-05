@@ -50,27 +50,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char A[] = "qwe"
-__constant char *B = (char *)$8000
-void __start()
-void copy(void *destination , void *source)
-bool copy::$0
-bool copy::$1
-unsigned int copy::$2
-unsigned int copy::$3
-void *copy::destination
-void *copy::destination#0
-void *copy::destination#1
-void *copy::destination#2
-char *copy::dst
-char *copy::dst#0
-void *copy::source
-void *copy::source#0
-void *copy::source#1
-void *copy::source#2
-char *copy::src
-char *copy::src#0
-void main()
 
 Inlining cast copy::src#0 = (char *)copy::source#2
 Inlining cast copy::dst#0 = (char *)copy::destination#2
@@ -141,12 +120,6 @@ copy::@return: scope:[copy]  from copy copy::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void copy(void *destination , void *source)
-void *copy::destination
-char *copy::dst
-void *copy::source
-char *copy::src
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -232,20 +205,9 @@ Removing instruction __b1:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char A[] = "qwe"
-__constant char *B = (char *) 32768
-void copy(void *destination , void *source)
-void *copy::destination
-__constant void *copy::destination#0 = (void *)B // destination
-char *copy::dst
-__constant char *copy::dst#0 = (char *)copy::destination#0 // dst
-void *copy::source
-__constant void *copy::source#0 = (void *)A // source
-char *copy::src
-__constant char *copy::src#0 = (char *)copy::source#0 // src
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 41
@@ -308,3 +270,8 @@ copy: {
   A: .text "qwe"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -21,11 +21,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_ATARI_PIA_PORTA = 0
-__constant char OFFSET_STRUCT___PIA_PORTA = 0
-__constant struct ATARI_PIA * const PIA2 = (struct ATARI_PIA *)$d300
-void __start()
-void main()
 
 Adding number conversion cast (unumber) 7 in *((char *)(struct __pia *)$d300+OFFSET_STRUCT___PIA_PORTA) = 7
 Adding number conversion cast (unumber) 7 in *((char *)PIA2+OFFSET_STRUCT_ATARI_PIA_PORTA) = 7
@@ -70,7 +65,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -130,10 +124,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct ATARI_PIA * const PIA2 = (struct ATARI_PIA *) 54016
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 16
@@ -169,3 +162,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

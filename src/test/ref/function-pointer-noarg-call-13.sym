@@ -1,8 +1,3 @@
-void enableDLI(void * volatile dliptr)
-__loadstore void * volatile enableDLI::dliptr // zp[2]:128 2.0
-void fn1()
-void fn2()
-void main()
-__constant const char *r = (char *) 32768
 
-zp[2]:128 [ enableDLI::dliptr ]
+
+Maximum zeropage register consumed: 0 (0x0)

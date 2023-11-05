@@ -33,7 +33,7 @@ test: {
     .label colorMem = $d800
     .label other = $c000
     .label dst = 4
-    .label __1 = 2
+    .label test__1 = 2
     .label diff = 2
     .label videoMem = 2
     // __ma unsigned char *dst
@@ -49,17 +49,17 @@ test: {
     sbc.z diff+1
     sta.z diff+1
     // other + ((unsigned int)diff)
-    lda.z __1
+    lda.z test__1
     clc
     adc #<other
-    sta.z __1
-    lda.z __1+1
+    sta.z test__1
+    lda.z test__1+1
     adc #>other
-    sta.z __1+1
+    sta.z test__1+1
     // dst = other + ((unsigned int)diff)
-    lda.z __1
+    lda.z test__1
     sta.z dst
-    lda.z __1+1
+    lda.z test__1+1
     sta.z dst+1
     // dst[0] = 1
     lda #1

@@ -75,39 +75,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-void bitmap_init(char *screen)
-char *bitmap_init::screen
-char *bitmap_init::screen#0
-char *bitmap_init::screen#1
-char *bitmap_screen
-char *bitmap_screen#0
-char *bitmap_screen#1
-char *bitmap_screen#10
-char *bitmap_screen#11
-char *bitmap_screen#12
-char *bitmap_screen#13
-char *bitmap_screen#14
-char *bitmap_screen#15
-char *bitmap_screen#16
-char *bitmap_screen#2
-char *bitmap_screen#3
-char *bitmap_screen#4
-char *bitmap_screen#5
-char *bitmap_screen#6
-char *bitmap_screen#7
-char *bitmap_screen#8
-char *bitmap_screen#9
-void main()
-bool main::$1
-void memset(void *str)
-char *memset::dst
-char *memset::dst#0
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-__constant char * const myscreen = (char *)$7000
 
 Adding number conversion cast (unumber) 0 in *memset::dst#0 = 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -201,11 +168,6 @@ memset::@return: scope:[memset]  from memset
 
 
 VARIABLE REGISTER WEIGHTS
-char *bitmap_screen
-void main()
-void memset(void *str)
-char *memset::dst
-void *memset::str
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -271,16 +233,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char *bitmap_screen
-void main()
-void memset(void *str)
-char *memset::dst
-__constant char *memset::dst#0 = (char *)memset::str#0 // dst
-void *memset::str
-__constant void *memset::str#0 = (void *)myscreen // str
-__constant char * const myscreen = (char *) 28672
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -325,3 +280,8 @@ memset: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

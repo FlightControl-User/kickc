@@ -40,17 +40,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
-    .fill music.size, music.getData(i)
- }}
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void main()
-bool main::$1
-__constant void (*musicInit)() = (void (*)())MUSIC
-__constant void (*musicPlay)() = (void (*)())MUSIC+3
 
 Adding number conversion cast (unumber) 3 in 
 Adding number conversion cast (unumber) $fd in main::$1 = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $fd
@@ -105,7 +94,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -203,17 +191,9 @@ Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char MUSIC[] = kickasm {{ .const music = LoadSid("toiletrensdyr.sid")
-    .fill music.size, music.getData(i)
- }}
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void main()
-__constant void (*musicInit)() = (void (*)())MUSIC
-__constant void (*musicPlay)() = (void (*)())MUSIC+3
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1066
@@ -283,3 +263,8 @@ MUSIC:
     .fill music.size, music.getData(i)
 
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

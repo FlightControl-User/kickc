@@ -66,25 +66,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-__constant char ff[] = kickasm {{ jmp (main.f)
- }}
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *)$d020
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *)$d021
-void main()
-number main::$0
-bool main::$1
-__loadstore void (* volatile main::f)()
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i#3
-char main::i#4
-char main::i#5
-char main::i#6
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#1 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#1 & (unumber)1
@@ -169,14 +150,6 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void fn1()
-void fn2()
-void main()
-char main::$0 // 22.0
-__loadstore void (* volatile main::f)() // 12.0
-char main::i
-char main::i#1 // 5.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -332,23 +305,9 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction ldx #0 with TAX
 
 FINAL SYMBOL TABLE
-__constant char ff[] = kickasm {{ jmp (main.f)
- }}
-void fn1()
-__constant char * const fn1::BORDER_COLOR = (char *) 53280
-void fn2()
-__constant char * const fn2::BG_COLOR = (char *) 53281
-void main()
-char main::$0 // reg byte a 22.0
-__loadstore void (* volatile main::f)() // zp[2]:2 12.0
-char main::i
-char main::i#1 // reg byte x 5.5
-char main::i#2 // reg byte x 22.0
 
-reg byte x [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::f ]
-reg byte a [ main::$0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 2977
@@ -446,3 +405,9 @@ ff:
 jmp (main.f)
 
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::f ]
+
+Maximum zeropage register consumed: 2 (0x2)

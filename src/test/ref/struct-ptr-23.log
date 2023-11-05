@@ -87,54 +87,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_PERSON_ID = 0
-__constant char OFFSET_STRUCT_PERSON_INITIALS = 1
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_PERSON = 5
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#20
-char idx#21
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-struct Person *main::person
-struct Person *main::person#0
-struct Person *main::person#1
-struct Person *main::person#2
-__constant struct Person persons[] = { { id: 1, initials: "jgr" }, { id: 8, initials: "hbg" } }
-void print_person(struct Person *person)
-char print_person::$0
-char *print_person::$1
-char *print_person::$2
-char *print_person::$3
-char *print_person::$4
-char *print_person::$5
-char *print_person::$6
-char *print_person::$7
-char *print_person::$8
-struct Person *print_person::person
-struct Person *print_person::person#0
-struct Person *print_person::person#1
-struct Person *print_person::person#2
 
 Adding number conversion cast (unumber) 0 in SCREEN[idx#4] = print_person::$2[0]
 Adding number conversion cast (unumber) 1 in SCREEN[idx#5] = print_person::$3[1]
@@ -262,22 +214,6 @@ print_person::@return: scope:[print_person]  from print_person
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#16 // 8.0
-char idx#17 // 3.25
-char idx#3 // 16.5
-char idx#4 // 16.5
-char idx#5 // 11.0
-char idx#6 // 11.0
-char idx#7 // 16.5
-void main()
-struct Person *main::person
-void print_person(struct Person *person)
-char print_person::$0 // 22.0
-char *print_person::$3 // 22.0
-char *print_person::$4 // 22.0
-struct Person *print_person::person
-struct Person *print_person::person#2
 
 Initial phi equivalence classes
 [ print_person::person#2 ]
@@ -421,8 +357,8 @@ main: {
   // print_person
 // void print_person(__zp(2) struct Person *person)
 print_person: {
-    .label __3 = 4
-    .label __4 = 2
+    .label print_person__3 = 4
+    .label print_person__4 = 2
     .label person = 2
     // [6] print_person::$0 = '0' + *((char *)print_person::person#2) -- vbuaa=vbuc1_plus__deref_pbuz1 
     lda #'0'
@@ -448,27 +384,27 @@ print_person: {
     lda #OFFSET_STRUCT_PERSON_INITIALS
     clc
     adc.z person
-    sta.z __3
+    sta.z print_person__3
     lda #0
     adc.z person+1
-    sta.z __3+1
+    sta.z print_person__3+1
     // [14] SCREEN[idx#5] = print_person::$3[1] -- pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2 
     ldy #1
-    lda (__3),y
+    lda (print_person__3),y
     sta SCREEN,x
     // [15] idx#6 = ++ idx#5 -- vbuxx=_inc_vbuxx 
     inx
     // [16] print_person::$4 = (char *)print_person::person#2 + OFFSET_STRUCT_PERSON_INITIALS -- pbuz1=pbuz1_plus_vbuc1 
     lda #OFFSET_STRUCT_PERSON_INITIALS
     clc
-    adc.z __4
-    sta.z __4
+    adc.z print_person__4
+    sta.z print_person__4
     bcc !+
-    inc.z __4+1
+    inc.z print_person__4+1
   !:
     // [17] SCREEN[idx#6] = print_person::$4[2] -- pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2 
     ldy #2
-    lda (__4),y
+    lda (print_person__4),y
     sta SCREEN,x
     // [18] idx#7 = ++ idx#6 -- vbuxx=_inc_vbuxx 
     inx
@@ -507,38 +443,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_PERSON_INITIALS = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_PERSON = 5
-char idx
-char idx#16 // reg byte x 8.0
-char idx#17 // reg byte x 3.25
-char idx#3 // reg byte x 16.5
-char idx#4 // reg byte x 16.5
-char idx#5 // reg byte x 11.0
-char idx#6 // reg byte x 11.0
-char idx#7 // reg byte x 16.5
-void main()
-struct Person *main::person
-__constant struct Person *main::person#1 = persons+SIZEOF_STRUCT_PERSON // person
-__constant struct Person persons[] = { { id: 1, initials: "jgr" }, { id: 8, initials: "hbg" } }
-void print_person(struct Person *person)
-char print_person::$0 // reg byte a 22.0
-char *print_person::$3 // zp[2]:4 22.0
-char *print_person::$4 // zp[2]:2 22.0
-struct Person *print_person::person
-struct Person *print_person::person#2 // person zp[2]:2
 
-zp[2]:2 [ print_person::person#2 print_person::$4 ]
-reg byte x [ idx#16 idx#17 ]
-reg byte a [ print_person::$0 ]
-reg byte x [ idx#3 ]
-reg byte x [ idx#4 ]
-reg byte x [ idx#5 ]
-zp[2]:4 [ print_person::$3 ]
-reg byte x [ idx#6 ]
-reg byte x [ idx#7 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 159
@@ -593,8 +500,8 @@ main: {
   // print_person
 // void print_person(__zp(2) struct Person *person)
 print_person: {
-    .label __3 = 4
-    .label __4 = 2
+    .label print_person__3 = 4
+    .label print_person__4 = 2
     .label person = 2
     // '0'+person->id
     // [6] print_person::$0 = '0' + *((char *)print_person::person#2) -- vbuaa=vbuc1_plus__deref_pbuz1 
@@ -628,13 +535,13 @@ print_person: {
     tya
     clc
     adc.z person
-    sta.z __3
+    sta.z print_person__3
     lda #0
     adc.z person+1
-    sta.z __3+1
+    sta.z print_person__3+1
     // [14] SCREEN[idx#5] = print_person::$3[1] -- pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2 
     ldy #1
-    lda (__3),y
+    lda (print_person__3),y
     sta SCREEN,x
     // SCREEN[idx++] = person->initials[1];
     // [15] idx#6 = ++ idx#5 -- vbuxx=_inc_vbuxx 
@@ -643,14 +550,14 @@ print_person: {
     // [16] print_person::$4 = (char *)print_person::person#2 + OFFSET_STRUCT_PERSON_INITIALS -- pbuz1=pbuz1_plus_vbuc1 
     lda #OFFSET_STRUCT_PERSON_INITIALS
     clc
-    adc.z __4
-    sta.z __4
+    adc.z print_person__4
+    sta.z print_person__4
     bcc !+
-    inc.z __4+1
+    inc.z print_person__4+1
   !:
     // [17] SCREEN[idx#6] = print_person::$4[2] -- pbuc1_derefidx_vbuxx=pbuz1_derefidx_vbuc2 
     ldy #2
-    lda (__4),y
+    lda (print_person__4),y
     sta SCREEN,x
     // SCREEN[idx++] = person->initials[2];
     // [18] idx#7 = ++ idx#6 -- vbuxx=_inc_vbuxx 
@@ -675,3 +582,10 @@ print_person: {
   .text "hbg"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ print_person::person#2 print_person::$4 ]
+zp[2]:4 [ print_person::$3 ]
+
+Maximum zeropage register consumed: 4 (0x4)

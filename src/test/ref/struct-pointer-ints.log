@@ -45,27 +45,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_MYSTRUCT_A = 0
-__constant char SIZEOF_STRUCT_MYSTRUCT = 4
-void __start()
-int main()
-int main::return
-int main::return#0
-int main::return#1
-int main::return#2
-int main::return#3
-__loadstore volatile struct myStruct main::s
-void update(struct myStruct *s , unsigned int size)
-unsigned int *update::$0
-unsigned int *update::$1
-unsigned int *update::$2
-unsigned int *update::$3
-struct myStruct *update::s
-struct myStruct *update::s#0
-struct myStruct *update::s#1
-unsigned int update::size
-unsigned int update::size#0
-unsigned int update::size#1
 
 Adding number conversion cast (unumber) $3e8 in update::size#0 = $3e8
 Adding number conversion cast (snumber) 0 in main::return#0 = 0
@@ -144,12 +123,6 @@ update::@return: scope:[update]  from update
 
 
 VARIABLE REGISTER WEIGHTS
-int main()
-int main::return
-__loadstore volatile struct myStruct main::s
-void update(struct myStruct *s , unsigned int size)
-struct myStruct *update::s
-unsigned int update::size
 
 Initial phi equivalence classes
 Added variable main::s to live range equivalence class [ main::s ]
@@ -236,18 +209,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char SIZEOF_STRUCT_MYSTRUCT = 4
-int main()
-int main::return
-__loadstore volatile struct myStruct main::s // zp[4]:2
-void update(struct myStruct *s , unsigned int size)
-struct myStruct *update::s
-__constant struct myStruct *update::s#0 = &main::s // s
-unsigned int update::size
-__constant unsigned int update::size#0 = $3e8 // size
 
-zp[4]:2 [ main::s ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 49
@@ -307,3 +271,9 @@ update: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[4]:2 [ main::s ]
+
+Maximum zeropage register consumed: 2 (0x2)

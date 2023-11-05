@@ -70,40 +70,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_DATA_C = 0
-__constant char OFFSET_STRUCT_DATA_D = 1
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_DATA = 2
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-__loadstore struct Data main::x
-__loadstore struct Data main::y
-struct Data sum(char a , char b)
-char sum::$0
-char sum::a
-char sum::a#0
-char sum::a#1
-char sum::a#2
-char sum::b
-char sum::b#0
-char sum::b#1
-char sum::b#2
-__loadstore struct Data sum::d
-__loadstore struct Data sum::return
 
 Adding number conversion cast (unumber) 1 in sum::a#0 = 1
 Adding number conversion cast (unumber) 2 in sum::b#0 = 2
@@ -223,18 +189,6 @@ sum::@return: scope:[sum]  from sum
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-void main()
-__loadstore struct Data main::x
-__loadstore struct Data main::y
-struct Data sum(char a , char b)
-char sum::$0 // 22.0
-char sum::a
-char sum::a#2 // 11.0
-char sum::b
-char sum::b#2 // 7.333333333333333
-__loadstore struct Data sum::d
-__loadstore struct Data sum::return
 
 Initial phi equivalence classes
 [ sum::a#2 ]
@@ -408,30 +362,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_DATA_D = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_DATA = 2
-char idx
-void main()
-__loadstore struct Data main::x // zp[2]:2
-__loadstore struct Data main::y // zp[2]:4
-struct Data sum(char a , char b)
-char sum::$0 // reg byte a 22.0
-char sum::a
-char sum::a#2 // reg byte a 11.0
-char sum::b
-char sum::b#2 // reg byte x 7.333333333333333
-__loadstore struct Data sum::d // zp[2]:8
-__loadstore struct Data sum::return // zp[2]:6
 
-reg byte a [ sum::a#2 ]
-reg byte x [ sum::b#2 ]
-reg byte a [ sum::$0 ]
-zp[2]:2 [ main::x ]
-zp[2]:4 [ main::y ]
-zp[2]:6 [ sum::return ]
-zp[2]:8 [ sum::d ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 108
@@ -533,3 +466,12 @@ sum: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::x ]
+zp[2]:4 [ main::y ]
+zp[2]:6 [ sum::return ]
+zp[2]:8 [ sum::d ]
+
+Maximum zeropage register consumed: 8 (0x8)

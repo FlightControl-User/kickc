@@ -51,25 +51,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
-__constant char OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
-__constant char OFFSET_STRUCT_EUI48_B = 0
-__constant char OFFSET_STRUCT_IP_HDR_SOURCE = $c
-__constant char OFFSET_STRUCT_IP_IP = 0
-__constant char OFFSET_STRUCT_IP_T = $14
-__constant char OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
-__constant char OFFSET_UNION_HEADER_ARP = 0
-__constant char OFFSET_UNION_HEADER_IP = 0
-__constant char OFFSET_UNION_IPV4_B = 0
-__constant char OFFSET_UNION_IPV4_D = 0
-__constant char OFFSET_UNION_T_TCP = 0
-__constant union HEADER * const SCREEN = (union HEADER *)$400
-__constant char SIZEOF_UNION_HEADER = $28
-void __start()
-__loadstore union HEADER header = {}
-void main()
-number main::$0
-number main::$1
 
 Adding number conversion cast (unumber) $ff in ((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_UNION_HEADER_ARP+OFFSET_STRUCT_ARP_HDR_ORIG_HW+OFFSET_STRUCT_EUI48_B)[5] = $ff
 Adding number conversion cast (unumber) 5 in ((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_UNION_HEADER_ARP+OFFSET_STRUCT_ARP_HDR_ORIG_HW+OFFSET_STRUCT_EUI48_B)[5] = ((unumber)) $ff
@@ -180,8 +161,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-__loadstore union HEADER header = {}
-void main()
 
 Initial phi equivalence classes
 Added variable header to live range equivalence class [ header ]
@@ -301,18 +280,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
-__constant char OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
-__constant char OFFSET_STRUCT_IP_HDR_SOURCE = $c
-__constant char OFFSET_STRUCT_IP_T = $14
-__constant char OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
-__constant union HEADER * const SCREEN = (union HEADER *) 1024
-__constant char SIZEOF_UNION_HEADER = $28
-__loadstore union HEADER header = {} // mem[40]
-void main()
 
-mem[40] [ header ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 84
@@ -386,3 +356,8 @@ main: {
 .segment Data
   header: .fill SIZEOF_UNION_HEADER, 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

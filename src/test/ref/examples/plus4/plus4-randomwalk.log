@@ -217,142 +217,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const DEFAULT_COLORRAM = (char *)$800
-__constant char * const DEFAULT_SCREEN = (char *)$c00
-__constant char FADE[$10] = { 2, $12, $22, $32, $42, $52, $62, $72, $76, $66, $56, $46, $36, $26, $16, 6 }
-__constant char OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
-__constant char OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
-__constant char OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant struct MOS7360_TED * const TED = (struct MOS7360_TED *)$ff00
-__constant char VISITS[$3e8] = { fill( $3e8, 0) }
-void __start()
-void main()
-unsigned int main::$10
-number main::$12
-number main::$13
-bool main::$14
-bool main::$15
-bool main::$16
-bool main::$17
-number main::$18
-bool main::$19
-bool main::$20
-bool main::$21
-bool main::$22
-bool main::$23
-unsigned int main::$24
-bool main::$25
-bool main::$26
-bool main::$27
-bool main::$28
-number main::$3
-char *main::$5
-char *main::$6
-char *main::$8
-number main::$9
-char main::cnt
-char main::cnt#0
-unsigned int main::offset
-unsigned int main::offset#0
-char main::rnd
-char main::rnd#0
-char main::rnd#1
-char main::rnd#2
-char main::x
-char main::x#0
-char main::x#1
-char main::x#10
-char main::x#11
-char main::x#12
-char main::x#13
-char main::x#14
-char main::x#15
-char main::x#16
-char main::x#2
-char main::x#3
-char main::x#4
-char main::x#5
-char main::x#6
-char main::x#7
-char main::x#8
-char main::x#9
-char main::y
-char main::y#0
-char main::y#1
-char main::y#10
-char main::y#11
-char main::y#12
-char main::y#13
-char main::y#14
-char main::y#15
-char main::y#16
-char main::y#2
-char main::y#3
-char main::y#4
-char main::y#5
-char main::y#6
-char main::y#7
-char main::y#8
-char main::y#9
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char memset::c#5
-char memset::c#6
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-unsigned int memset::num#3
-unsigned int memset::num#4
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::return#4
-void *memset::return#5
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void *memset::str#6
-void *memset::str#7
-unsigned int rand()
-unsigned int rand::$0
-unsigned int rand::$1
-unsigned int rand::$2
-unsigned int rand::return
-unsigned int rand::return#0
-unsigned int rand::return#1
-unsigned int rand::return#2
-unsigned int rand::return#3
-unsigned int rand::return#4
-__loadstore volatile unsigned int rand_state
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#3 > 0
 Adding number conversion cast (unumber) 7 in rand::$0 = rand_state << 7
@@ -796,56 +660,6 @@ rand::@return: scope:[rand]  from rand
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void main()
-unsigned int main::$10 // 202.0
-char main::$12 // 202.0
-char main::$13 // 202.0
-char main::$18 // 202.0
-unsigned int main::$24 // 151.5
-unsigned int main::$29 // 202.0
-unsigned int main::$3 // 202.0
-unsigned int main::$30 // 202.0
-char *main::$6 // 202.0
-char *main::$8 // 101.0
-char main::$9 // 202.0
-char main::cnt
-char main::cnt#0 // 101.0
-unsigned int main::offset
-unsigned int main::offset#0 // 75.75
-char main::rnd
-char main::rnd#0 // 134.66666666666666
-char main::x
-char main::x#1 // 101.0
-char main::x#10 // 1804.5
-char main::x#11 // 60.99999999999998
-char main::x#2 // 101.0
-char main::y
-char main::y#1 // 101.0
-char main::y#10 // 1804.5
-char main::y#11 // 57.392857142857125
-char main::y#2 // 101.0
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#5 // 143.0
-char *memset::dst
-char *memset::dst#1 // 2002.0
-char *memset::dst#2 // 1368.3333333333335
-char *memset::dst#4 // 202.0
-char *memset::end
-char *memset::end#0 // 183.66666666666669
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#4
-unsigned int rand()
-unsigned int rand::$0 // 2002.0
-unsigned int rand::$1 // 2002.0
-unsigned int rand::$2 // 2002.0
-unsigned int rand::return
-unsigned int rand::return#0 // 367.33333333333337
-unsigned int rand::return#2 // 202.0
-__loadstore volatile unsigned int rand_state // 185.40740740740742
 
 Initial phi equivalence classes
 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
@@ -1134,15 +948,15 @@ __start: {
 }
   // main
 main: {
-    .label __3 = 2
-    .label __6 = $f
-    .label __8 = 2
-    .label __10 = $b
-    .label __24 = 2
+    .label main__3 = 2
+    .label main__6 = $f
+    .label main__8 = 2
+    .label main__10 = $b
+    .label main__24 = 2
     .label offset = 2
     .label y = 6
-    .label __29 = $d
-    .label __30 = 2
+    .label main__29 = $d
+    .label main__30 = 2
     // [6] call memset
     // [49] phi from main to memset [phi:main->memset]
   memset_from_main:
@@ -1210,33 +1024,33 @@ main: {
   __b2:
     // [14] main::$24 = (unsigned int)main::y#11 -- vwuz1=_word_vbuz2 
     lda.z y
-    sta.z __24
+    sta.z main__24
     lda #0
-    sta.z __24+1
+    sta.z main__24+1
     // [15] main::$29 = main::$24 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __24
+    lda.z main__24
     asl
-    sta.z __29
-    lda.z __24+1
+    sta.z main__29
+    lda.z main__24+1
     rol
-    sta.z __29+1
-    asl.z __29
-    rol.z __29+1
+    sta.z main__29+1
+    asl.z main__29
+    rol.z main__29+1
     // [16] main::$30 = main::$29 + main::$24 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __30
-    adc.z __29
-    sta.z __30
-    lda.z __30+1
-    adc.z __29+1
-    sta.z __30+1
+    lda.z main__30
+    adc.z main__29
+    sta.z main__30
+    lda.z main__30+1
+    adc.z main__29+1
+    sta.z main__30+1
     // [17] main::$3 = main::$30 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
     // [18] main::offset#0 = main::$3 + main::x#11 -- vwuz1=vwuz1_plus_vbuxx 
     txa
     clc
@@ -1249,29 +1063,29 @@ main: {
     lda.z offset
     clc
     adc #<VISITS
-    sta.z __6
+    sta.z main__6
     lda.z offset+1
     adc #>VISITS
-    sta.z __6+1
+    sta.z main__6+1
     // [20] *main::$6 = ++ *main::$6 -- _deref_pbuz1=_inc__deref_pbuz1 
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     clc
     adc #1
     ldy #0
-    sta (__6),y
+    sta (main__6),y
     // [21] main::cnt#0 = *main::$6 -- vbuyy=_deref_pbuz1 
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     tay
     // [22] main::$8 = DEFAULT_COLORRAM + main::offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<DEFAULT_COLORRAM
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>DEFAULT_COLORRAM
-    sta.z __8+1
+    sta.z main__8+1
     // [23] main::$9 = main::cnt#0 & $f -- vbuaa=vbuyy_band_vbuc1 
     tya
     and #$f
@@ -1279,7 +1093,7 @@ main: {
     tay
     lda FADE,y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // [25] call rand
     jsr rand
     // [26] rand::return#2 = rand::return#0
@@ -1288,7 +1102,7 @@ main: {
   __b13:
     // [27] main::$10 = rand::return#2
     // [28] main::rnd#0 = byte1  main::$10 -- vbuyy=_byte1_vwuz1 
-    ldy.z __10+1
+    ldy.z main__10+1
     // [29] main::$12 = main::rnd#0 & $80 -- vbuaa=vbuyy_band_vbuc1 
     tya
     and #$80
@@ -1471,50 +1285,50 @@ memset: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = 4
-    .label __1 = 7
-    .label __2 = 9
+    .label rand__0 = 4
+    .label rand__1 = 7
+    .label rand__2 = 9
     .label return = $b
     // [57] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
     lda.z rand_state+1
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // [58] rand_state = rand_state ^ rand::$0 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // [59] rand::$1 = rand_state >> 9 -- vwuz1=vwuz2_ror_9 
     lda.z rand_state+1
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // [60] rand_state = rand_state ^ rand::$1 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // [61] rand::$2 = rand_state << 8 -- vwuz1=vwuz2_rol_8 
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // [62] rand_state = rand_state ^ rand::$2 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // [63] rand::return#0 = rand_state -- vwuz1=vwuz2 
     lda.z rand_state
@@ -1629,87 +1443,9 @@ Removing unreachable instruction jmp __b6
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
-__constant char * const DEFAULT_COLORRAM = (char *) 2048
-__constant char * const DEFAULT_SCREEN = (char *) 3072
-__constant char FADE[$10] = { 2, $12, $22, $32, $42, $52, $62, $72, $76, $66, $56, $46, $36, $26, $16, 6 }
-__constant char OFFSET_STRUCT_MOS7360_TED_BG_COLOR = $15
-__constant char OFFSET_STRUCT_MOS7360_TED_BORDER_COLOR = $19
-__constant char OFFSET_STRUCT_MOS7360_TED_RASTER_LO = $1d
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant struct MOS7360_TED * const TED = (struct MOS7360_TED *) 65280
-__constant char VISITS[$3e8] = { fill( $3e8, 0) }
-void __start()
-void main()
-unsigned int main::$10 // zp[2]:11 202.0
-char main::$12 // reg byte a 202.0
-char main::$13 // reg byte a 202.0
-char main::$18 // reg byte a 202.0
-unsigned int main::$24 // zp[2]:2 151.5
-unsigned int main::$29 // zp[2]:13 202.0
-unsigned int main::$3 // zp[2]:2 202.0
-unsigned int main::$30 // zp[2]:2 202.0
-char *main::$6 // zp[2]:15 202.0
-char *main::$8 // zp[2]:2 101.0
-char main::$9 // reg byte a 202.0
-char main::cnt
-char main::cnt#0 // reg byte y 101.0
-unsigned int main::offset
-unsigned int main::offset#0 // offset zp[2]:2 75.75
-char main::rnd
-char main::rnd#0 // reg byte y 134.66666666666666
-char main::x
-char main::x#1 // reg byte x 101.0
-char main::x#10 // reg byte x 1804.5
-char main::x#11 // reg byte x 60.99999999999998
-char main::x#2 // reg byte x 101.0
-char main::y
-char main::y#1 // y zp[1]:6 101.0
-char main::y#10 // y zp[1]:6 1804.5
-char main::y#11 // y zp[1]:6 57.392857142857125
-char main::y#2 // y zp[1]:6 101.0
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#5 // reg byte x 143.0
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 2002.0
-char *memset::dst#2 // dst zp[2]:2 1368.3333333333335
-char *memset::dst#4 // dst zp[2]:2 202.0
-char *memset::end
-char *memset::end#0 // end zp[2]:4 183.66666666666669
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#4 // str zp[2]:2
-unsigned int rand()
-unsigned int rand::$0 // zp[2]:4 2002.0
-unsigned int rand::$1 // zp[2]:7 2002.0
-unsigned int rand::$2 // zp[2]:9 2002.0
-unsigned int rand::return
-unsigned int rand::return#0 // return zp[2]:11 367.33333333333337
-unsigned int rand::return#2 // return zp[2]:11 202.0
-__loadstore volatile unsigned int rand_state // zp[2]:17 185.40740740740742
 
-zp[1]:6 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
-reg byte x [ main::x#11 main::x#10 main::x#2 main::x#1 ]
-reg byte x [ memset::c#5 ]
-zp[2]:17 [ rand_state ]
-zp[2]:2 [ main::$24 main::$30 main::$3 main::offset#0 main::$8 memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ]
-zp[2]:13 [ main::$29 ]
-zp[2]:15 [ main::$6 ]
-reg byte y [ main::cnt#0 ]
-reg byte a [ main::$9 ]
-zp[2]:11 [ rand::return#2 main::$10 rand::return#0 ]
-reg byte y [ main::rnd#0 ]
-reg byte a [ main::$12 ]
-reg byte a [ main::$13 ]
-reg byte a [ main::$18 ]
-zp[2]:4 [ rand::$0 memset::end#0 ]
-zp[2]:7 [ rand::$1 ]
-zp[2]:9 [ rand::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 6463
@@ -1770,15 +1506,15 @@ __start: {
 }
   // main
 main: {
-    .label __3 = 2
-    .label __6 = $f
-    .label __8 = 2
-    .label __10 = $b
-    .label __24 = 2
+    .label main__3 = 2
+    .label main__6 = $f
+    .label main__8 = 2
+    .label main__10 = $b
+    .label main__24 = 2
     .label offset = 2
     .label y = 6
-    .label __29 = $d
-    .label __30 = 2
+    .label main__29 = $d
+    .label main__30 = 2
     // memset(DEFAULT_SCREEN, 0xa0, 1000)
     // [6] call memset
     // [49] phi from main to memset [phi:main->memset]
@@ -1836,33 +1572,33 @@ main: {
     // (unsigned int)y*40
     // [14] main::$24 = (unsigned int)main::y#11 -- vwuz1=_word_vbuz2 
     lda.z y
-    sta.z __24
+    sta.z main__24
     lda #0
-    sta.z __24+1
+    sta.z main__24+1
     // [15] main::$29 = main::$24 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __24
+    lda.z main__24
     asl
-    sta.z __29
-    lda.z __24+1
+    sta.z main__29
+    lda.z main__24+1
     rol
-    sta.z __29+1
-    asl.z __29
-    rol.z __29+1
+    sta.z main__29+1
+    asl.z main__29
+    rol.z main__29+1
     // [16] main::$30 = main::$29 + main::$24 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __30
-    adc.z __29
-    sta.z __30
-    lda.z __30+1
-    adc.z __29+1
-    sta.z __30+1
+    lda.z main__30
+    adc.z main__29
+    sta.z main__30
+    lda.z main__30+1
+    adc.z main__29+1
+    sta.z main__30+1
     // [17] main::$3 = main::$30 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
-    asl.z __3
-    rol.z __3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
+    asl.z main__3
+    rol.z main__3+1
     // unsigned int offset = (unsigned int)y*40+x
     // [18] main::offset#0 = main::$3 + main::x#11 -- vwuz1=vwuz1_plus_vbuxx 
     txa
@@ -1877,29 +1613,29 @@ main: {
     lda.z offset
     clc
     adc #<VISITS
-    sta.z __6
+    sta.z main__6
     lda.z offset+1
     adc #>VISITS
-    sta.z __6+1
+    sta.z main__6+1
     // char cnt = ++*(VISITS+offset)
     // [20] *main::$6 = ++ *main::$6 -- _deref_pbuz1=_inc__deref_pbuz1 
     ldy #0
-    lda (__6),y
+    lda (main__6),y
     clc
     adc #1
-    sta (__6),y
+    sta (main__6),y
     // [21] main::cnt#0 = *main::$6 -- vbuyy=_deref_pbuz1 
-    lda (__6),y
+    lda (main__6),y
     tay
     // DEFAULT_COLORRAM+offset
     // [22] main::$8 = DEFAULT_COLORRAM + main::offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __8
+    lda.z main__8
     clc
     adc #<DEFAULT_COLORRAM
-    sta.z __8
-    lda.z __8+1
+    sta.z main__8
+    lda.z main__8+1
     adc #>DEFAULT_COLORRAM
-    sta.z __8+1
+    sta.z main__8+1
     // cnt&0xf
     // [23] main::$9 = main::cnt#0 & $f -- vbuaa=vbuyy_band_vbuc1 
     tya
@@ -1909,7 +1645,7 @@ main: {
     tay
     lda FADE,y
     ldy #0
-    sta (__8),y
+    sta (main__8),y
     // rand()
     // [25] call rand
     jsr rand
@@ -1918,7 +1654,7 @@ main: {
     // [27] main::$10 = rand::return#2
     // char rnd = BYTE1(rand())
     // [28] main::rnd#0 = byte1  main::$10 -- vbuyy=_byte1_vwuz1 
-    ldy.z __10+1
+    ldy.z main__10+1
     // rnd & 0x80
     // [29] main::$12 = main::rnd#0 & $80 -- vbuaa=vbuyy_band_vbuc1 
     tya
@@ -2081,9 +1817,9 @@ memset: {
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
 rand: {
-    .label __0 = 4
-    .label __1 = 7
-    .label __2 = 9
+    .label rand__0 = 4
+    .label rand__1 = 7
+    .label rand__2 = 9
     .label return = $b
     // rand_state << 7
     // [57] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
@@ -2091,45 +1827,45 @@ rand: {
     lsr
     lda.z rand_state
     ror
-    sta.z __0+1
+    sta.z rand__0+1
     lda #0
     ror
-    sta.z __0
+    sta.z rand__0
     // rand_state ^= rand_state << 7
     // [58] rand_state = rand_state ^ rand::$0 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __0
+    eor.z rand__0
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __0+1
+    eor.z rand__0+1
     sta.z rand_state+1
     // rand_state >> 9
     // [59] rand::$1 = rand_state >> 9 -- vwuz1=vwuz2_ror_9 
     lsr
-    sta.z __1
+    sta.z rand__1
     lda #0
-    sta.z __1+1
+    sta.z rand__1+1
     // rand_state ^= rand_state >> 9
     // [60] rand_state = rand_state ^ rand::$1 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __1
+    eor.z rand__1
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __1+1
+    eor.z rand__1+1
     sta.z rand_state+1
     // rand_state << 8
     // [61] rand::$2 = rand_state << 8 -- vwuz1=vwuz2_rol_8 
     lda.z rand_state
-    sta.z __2+1
+    sta.z rand__2+1
     lda #0
-    sta.z __2
+    sta.z rand__2
     // rand_state ^= rand_state << 8
     // [62] rand_state = rand_state ^ rand::$2 -- vwuz1=vwuz1_bxor_vwuz2 
     lda.z rand_state
-    eor.z __2
+    eor.z rand__2
     sta.z rand_state
     lda.z rand_state+1
-    eor.z __2+1
+    eor.z rand__2+1
     sta.z rand_state+1
     // return rand_state;
     // [63] rand::return#0 = rand_state -- vwuz1=vwuz2 
@@ -2149,3 +1885,17 @@ rand: {
   // The number of times each character has been visited
   VISITS: .fill $3e8, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:6 [ main::y#11 main::y#10 main::y#2 main::y#1 ]
+zp[2]:17 [ rand_state ]
+zp[2]:2 [ main::$24 main::$30 main::$3 main::offset#0 main::$8 memset::str#4 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:13 [ main::$29 ]
+zp[2]:15 [ main::$6 ]
+zp[2]:11 [ rand::return#2 main::$10 rand::return#0 ]
+zp[2]:4 [ rand::$0 memset::end#0 ]
+zp[2]:7 [ rand::$1 ]
+zp[2]:9 [ rand::$2 ]
+
+Maximum zeropage register consumed: 17 (0x11)

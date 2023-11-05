@@ -1,5 +1,3 @@
-__constant char * const SCREEN = (char *) 1024
-void main()
-__constant char main::ubc1 = $c+$d+$e
-__constant char main::ubc2 = $fa
 
+
+Maximum zeropage register consumed: 0 (0x0)

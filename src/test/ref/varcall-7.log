@@ -48,30 +48,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct Cols * const COLS = (struct Cols *)$d020
-__constant char OFFSET_STRUCT_COLS_BG = 1
-__constant char OFFSET_STRUCT_COLS_BORDER = 0
-void __start()
-void main()
-__constant char main::a_bg = 2
-__constant char main::a_border = 1
-__constant char main::b_bg = 3
-__constant char main::b_border = 2
-struct Cols main::c
-char main::c_bg
-char main::c_bg#0
-char main::c_border
-char main::c_border#0
-__varcall struct Cols plus(char a_border , char a_bg , char b_border , char b_bg)
-char plus::$0
-char plus::$1
-__loadstore char plus::a_bg
-__loadstore char plus::a_border
-__loadstore char plus::b_bg
-__loadstore char plus::b_border
-__loadstore struct Cols plus::return
-__loadstore char plus::return_bg
-__loadstore char plus::return_border
 
 Simplifying constant pointer cast (struct Cols *) 53280
 Successful SSA optimization PassNCastSimplification
@@ -152,11 +128,6 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-struct Cols main::c
-char main::c_bg
-char main::c_border
-__varcall struct Cols plus()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -233,21 +204,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct Cols * const COLS = (struct Cols *) 53280
-__constant char OFFSET_STRUCT_COLS_BG = 1
-void main()
-__constant char main::a_bg = 2
-__constant char main::a_border = 1
-__constant char main::b_bg = 3
-__constant char main::b_border = 2
-struct Cols main::c
-char main::c_bg
-char main::c_border
-__varcall struct Cols plus()
-__constant char plus::return_bg = main::a_bg+main::b_bg
-__constant char plus::return_border = main::a_border+main::b_border
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 30
@@ -299,3 +258,8 @@ plus: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

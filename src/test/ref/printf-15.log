@@ -386,203 +386,6 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const COLORRAM = (char *)$d800
-__constant char * const DEFAULT_SCREEN = (char *)$400
-__constant const char LIGHT_BLUE = $e
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant unsigned int STACK_BASE = $103
-void __start()
-void clrscr()
-bool clrscr::$0
-bool clrscr::$1
-char clrscr::c
-char clrscr::c#0
-char clrscr::c#1
-char clrscr::c#2
-char clrscr::c#3
-char clrscr::l
-char clrscr::l#0
-char clrscr::l#1
-char clrscr::l#2
-char clrscr::l#3
-char clrscr::l#4
-char clrscr::l#5
-char clrscr::l#6
-char *clrscr::line_cols
-char *clrscr::line_cols#0
-char *clrscr::line_cols#1
-char *clrscr::line_cols#2
-char *clrscr::line_cols#3
-char *clrscr::line_cols#4
-char *clrscr::line_cols#5
-char *clrscr::line_cols#6
-char *clrscr::line_text
-char *clrscr::line_text#0
-char *clrscr::line_text#1
-char *clrscr::line_text#2
-char *clrscr::line_text#3
-char *clrscr::line_text#4
-char *clrscr::line_text#5
-char *clrscr::line_text#6
-void conio_c64_init()
-bool conio_c64_init::$0
-bool conio_c64_init::$1
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *)$d6
-char conio_c64_init::line
-char conio_c64_init::line#0
-char conio_c64_init::line#1
-char conio_c64_init::line#2
-__loadstore char conio_cursor_x
-__loadstore char conio_cursor_y
-__loadstore char *conio_line_color
-__loadstore char *conio_line_text
-__loadstore char conio_scroll_enable
-__loadstore char conio_textcolor
-__stackcall void cputc(char c)
-bool cputc::$0
-bool cputc::$1
-bool cputc::$2
-__constant char cputc::OFFSET_STACK_C = 0
-char cputc::c
-char cputc::c#0
-char cputc::c#1
-void cputln()
-void cscroll()
-bool cscroll::$0
-bool cscroll::$1
-bool cscroll::$7
-void gotoxy(char x , char y)
-bool gotoxy::$0
-bool gotoxy::$1
-bool gotoxy::$2
-bool gotoxy::$3
-char *gotoxy::$5
-char *gotoxy::$6
-unsigned int gotoxy::$7
-unsigned int gotoxy::line_offset
-unsigned int gotoxy::line_offset#0
-char gotoxy::x
-char gotoxy::x#0
-char gotoxy::x#1
-char gotoxy::x#2
-char gotoxy::x#3
-char gotoxy::x#4
-char gotoxy::x#5
-char gotoxy::x#6
-char gotoxy::y
-char gotoxy::y#0
-char gotoxy::y#1
-char gotoxy::y#2
-char gotoxy::y#3
-char gotoxy::y#4
-char gotoxy::y#5
-char gotoxy::y#6
-void main()
-__constant char main::s[8] = "Lone 1
-"
-__constant char main::s1[8] = "Lone 2
-"
-void * memcpy(void *destination , void *source , unsigned int num)
-bool memcpy::$1
-char *memcpy::$2
-void *memcpy::destination
-void *memcpy::destination#0
-void *memcpy::destination#1
-void *memcpy::destination#2
-void *memcpy::destination#3
-void *memcpy::destination#4
-void *memcpy::destination#5
-char *memcpy::dst
-char *memcpy::dst#0
-char *memcpy::dst#1
-char *memcpy::dst#2
-char *memcpy::dst#3
-unsigned int memcpy::num
-unsigned int memcpy::num#0
-unsigned int memcpy::num#1
-unsigned int memcpy::num#2
-void *memcpy::return
-void *memcpy::return#0
-void *memcpy::return#1
-void *memcpy::return#2
-void *memcpy::return#3
-void *memcpy::return#4
-void *memcpy::source
-void *memcpy::source#0
-void *memcpy::source#1
-void *memcpy::source#2
-char *memcpy::src
-char *memcpy::src#0
-char *memcpy::src#1
-char *memcpy::src#2
-char *memcpy::src#3
-char *memcpy::src_end
-char *memcpy::src_end#0
-char *memcpy::src_end#1
-char *memcpy::src_end#2
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char memset::c#5
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-unsigned int memset::num#3
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::return#4
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void *memset::str#6
-void printf_str(void (*putc)(char) , const char *s)
-char printf_str::$0
-bool printf_str::$2
-char printf_str::c
-char printf_str::c#0
-char printf_str::c#1
-char printf_str::c#2
-void (*printf_str::putc)(char)
-void (*printf_str::putc#0)(char)
-void (*printf_str::putc#1)(char)
-void (*printf_str::putc#2)(char)
-void (*printf_str::putc#3)(char)
-void (*printf_str::putc#4)(char)
-const char *printf_str::s
-const char *printf_str::s#0
-const char *printf_str::s#1
-const char *printf_str::s#2
-const char *printf_str::s#3
-const char *printf_str::s#4
-const char *printf_str::s#5
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) $19 in clrscr::$0 = clrscr::l#2 < $19
@@ -1282,84 +1085,6 @@ null depth in calling loop Loop head: printf_str::@1 tails: printf_str::@2 block
 null depth in calling loop Loop head: printf_str::@1 tails: printf_str::@2 blocks: printf_str::@2 printf_str::@1  in scope cputc
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-void clrscr()
-char clrscr::c
-char clrscr::c#1 // 20002.0
-char clrscr::c#2 // 12501.25
-char clrscr::l
-char clrscr::l#1 // 2002.0
-char clrscr::l#2 // 333.6666666666667
-char *clrscr::line_cols
-char *clrscr::line_cols#1 // 1001.0
-char *clrscr::line_cols#5 // 1500.375
-char *clrscr::line_text
-char *clrscr::line_text#1 // 667.3333333333334
-char *clrscr::line_text#5 // 1714.7142857142858
-void conio_c64_init()
-char conio_c64_init::line
-char conio_c64_init::line#0 // 11.0
-char conio_c64_init::line#2 // 22.0
-__loadstore char conio_cursor_x // 4845.4838709677415
-__loadstore char conio_cursor_y // 68089.55319148937
-__loadstore char *conio_line_color // 49115.75555555556
-__loadstore char *conio_line_text // 48048.02173913043
-__stackcall void cputc(char c)
-char cputc::c
-char cputc::c#0 // 15001.5
-void cputln()
-void cscroll()
-void gotoxy(char x , char y)
-char *gotoxy::$5 // 202.0
-char *gotoxy::$6 // 202.0
-unsigned int gotoxy::$7 // 151.5
-unsigned int gotoxy::$8 // 202.0
-unsigned int gotoxy::$9 // 202.0
-unsigned int gotoxy::line_offset
-unsigned int gotoxy::line_offset#0 // 101.0
-char gotoxy::x
-char gotoxy::y
-char gotoxy::y#2 // 71.0
-char gotoxy::y#4 // 67.33333333333333
-void main()
-void * memcpy(void *destination , void *source , unsigned int num)
-void *memcpy::destination
-void *memcpy::destination#2
-char *memcpy::dst
-char *memcpy::dst#1 // 1.000000001E9
-char *memcpy::dst#2 // 1.0033333346666667E9
-char *memcpy::dst#4 // 2.0000002E7
-unsigned int memcpy::num
-void *memcpy::return
-void *memcpy::source
-void *memcpy::source#2
-char *memcpy::src
-char *memcpy::src#1 // 2.000000002E9
-char *memcpy::src#2 // 1.00250000125E9
-char *memcpy::src#4 // 1.0000001E7
-char *memcpy::src_end
-char *memcpy::src_end#0 // 1.2625000025E8
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // 1.42857143E8
-char *memset::dst
-char *memset::dst#1 // 2.000000002E9
-char *memset::dst#2 // 1.3366666683333335E9
-char *memset::dst#4 // 2.0000002E7
-char *memset::end
-char *memset::end#0 // 1.683333336666667E8
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3
-void printf_str(void (*putc)(char) , const char *s)
-char printf_str::c
-char printf_str::c#1 // 1001.0
-void (*printf_str::putc)(char)
-const char *printf_str::s
-const char *printf_str::s#0 // 400.4
-const char *printf_str::s#3 // 1552.0
-const char *printf_str::s#4 // 101.0
 
 Initial phi equivalence classes
 [ conio_c64_init::line#2 conio_c64_init::line#0 ]
@@ -1835,12 +1560,12 @@ main: {
 // void gotoxy(char x, __register(X) char y)
 gotoxy: {
     .const x = 0
-    .label __5 = $14
-    .label __6 = $10
-    .label __7 = $10
+    .label gotoxy__5 = $14
+    .label gotoxy__6 = $10
+    .label gotoxy__7 = $10
     .label line_offset = $10
-    .label __8 = $12
-    .label __9 = $10
+    .label gotoxy__8 = $12
+    .label gotoxy__9 = $10
     // [34] if(gotoxy::y#2<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19+1
     bcc __b3_from_gotoxy
@@ -1870,26 +1595,26 @@ gotoxy: {
     stx.z conio_cursor_y
     // [39] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
     txa
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
+    sta.z gotoxy__7+1
     // [40] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __7
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     // [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     // [42] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
     asl.z line_offset
     rol.z line_offset+1
@@ -1901,27 +1626,27 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // [44] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // [46] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     jmp __breturn
     // gotoxy::@return
@@ -2435,119 +2160,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const COLORRAM = (char *) 55296
-__constant char * const DEFAULT_SCREEN = (char *) 1024
-__constant const char LIGHT_BLUE = $e
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant unsigned int STACK_BASE = $103
-void __start()
-void clrscr()
-char clrscr::c
-char clrscr::c#1 // reg byte y 20002.0
-char clrscr::c#2 // reg byte y 12501.25
-char clrscr::l
-char clrscr::l#1 // reg byte x 2002.0
-char clrscr::l#2 // reg byte x 333.6666666666667
-char *clrscr::line_cols
-char *clrscr::line_cols#1 // line_cols zp[2]:4 1001.0
-char *clrscr::line_cols#5 // line_cols zp[2]:4 1500.375
-char *clrscr::line_text
-char *clrscr::line_text#1 // line_text zp[2]:14 667.3333333333334
-char *clrscr::line_text#5 // line_text zp[2]:14 1714.7142857142858
-void conio_c64_init()
-__constant char * const conio_c64_init::BASIC_CURSOR_LINE = (char *) 214
-char conio_c64_init::line
-char conio_c64_init::line#0 // reg byte x 11.0
-char conio_c64_init::line#2 // reg byte x 22.0
-__loadstore char conio_cursor_x // zp[1]:13 4845.4838709677415
-__loadstore char conio_cursor_y // zp[1]:8 68089.55319148937
-__loadstore char *conio_line_color // zp[2]:9 49115.75555555556
-__loadstore char *conio_line_text // zp[2]:11 48048.02173913043
-__stackcall void cputc(char c)
-__constant char cputc::OFFSET_STACK_C = 0
-char cputc::c
-char cputc::c#0 // reg byte a 15001.5
-void cputln()
-void cscroll()
-void gotoxy(char x , char y)
-char *gotoxy::$5 // zp[2]:20 202.0
-char *gotoxy::$6 // zp[2]:16 202.0
-unsigned int gotoxy::$7 // zp[2]:16 151.5
-unsigned int gotoxy::$8 // zp[2]:18 202.0
-unsigned int gotoxy::$9 // zp[2]:16 202.0
-unsigned int gotoxy::line_offset
-unsigned int gotoxy::line_offset#0 // line_offset zp[2]:16 101.0
-char gotoxy::x
-__constant char gotoxy::x#2 = 0 // x
-char gotoxy::y
-char gotoxy::y#2 // reg byte x 71.0
-char gotoxy::y#4 // reg byte x 67.33333333333333
-void main()
-__constant char main::s[8] = "Lone 1
-"
-__constant char main::s1[8] = "Lone 2
-"
-void * memcpy(void *destination , void *source , unsigned int num)
-void *memcpy::destination
-void *memcpy::destination#2 // destination zp[2]:2
-char *memcpy::dst
-char *memcpy::dst#1 // dst zp[2]:2 1.000000001E9
-char *memcpy::dst#2 // dst zp[2]:2 1.0033333346666667E9
-char *memcpy::dst#4 // dst zp[2]:2 2.0000002E7
-unsigned int memcpy::num
-void *memcpy::return
-void *memcpy::source
-void *memcpy::source#2 // source zp[2]:4
-char *memcpy::src
-char *memcpy::src#1 // src zp[2]:4 2.000000002E9
-char *memcpy::src#2 // src zp[2]:4 1.00250000125E9
-char *memcpy::src#4 // src zp[2]:4 1.0000001E7
-char *memcpy::src_end
-char *memcpy::src_end#0 // src_end zp[2]:6 1.2625000025E8
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // reg byte x 1.42857143E8
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 2.000000002E9
-char *memset::dst#2 // dst zp[2]:2 1.3366666683333335E9
-char *memset::dst#4 // dst zp[2]:2 2.0000002E7
-char *memset::end
-char *memset::end#0 // end zp[2]:6 1.683333336666667E8
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3 // str zp[2]:2
-void printf_str(void (*putc)(char) , const char *s)
-char printf_str::c
-char printf_str::c#1 // reg byte a 1001.0
-void (*printf_str::putc)(char)
-const char *printf_str::s
-const char *printf_str::s#0 // s zp[2]:14 400.4
-const char *printf_str::s#3 // s zp[2]:14 1552.0
-const char *printf_str::s#4 // s zp[2]:14 101.0
 
-reg byte x [ conio_c64_init::line#2 conio_c64_init::line#0 ]
-reg byte x [ gotoxy::y#4 gotoxy::y#2 ]
-reg byte x [ clrscr::l#2 clrscr::l#1 ]
-reg byte y [ clrscr::c#2 clrscr::c#1 ]
-zp[2]:14 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 clrscr::line_text#5 clrscr::line_text#1 ]
-zp[2]:4 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 clrscr::line_cols#5 clrscr::line_cols#1 ]
-zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
-reg byte x [ memset::c#4 ]
-zp[1]:13 [ conio_cursor_x ]
-zp[1]:8 [ conio_cursor_y ]
-zp[2]:11 [ conio_line_text ]
-zp[2]:9 [ conio_line_color ]
-reg byte a [ cputc::c#0 ]
-zp[2]:16 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
-zp[2]:18 [ gotoxy::$8 ]
-zp[2]:20 [ gotoxy::$5 ]
-reg byte a [ printf_str::c#1 ]
-zp[2]:6 [ memset::end#0 memcpy::src_end#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 14546
@@ -2736,12 +2351,12 @@ main: {
 // void gotoxy(char x, __register(X) char y)
 gotoxy: {
     .const x = 0
-    .label __5 = $14
-    .label __6 = $10
-    .label __7 = $10
+    .label gotoxy__5 = $14
+    .label gotoxy__6 = $10
+    .label gotoxy__7 = $10
     .label line_offset = $10
-    .label __8 = $12
-    .label __9 = $10
+    .label gotoxy__8 = $12
+    .label gotoxy__9 = $10
     // if(y>CONIO_HEIGHT)
     // [34] if(gotoxy::y#2<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
     cpx #$19+1
@@ -2766,26 +2381,26 @@ gotoxy: {
     // unsigned int line_offset = (unsigned int)y*CONIO_WIDTH
     // [39] gotoxy::$7 = (unsigned int)gotoxy::y#4 -- vwuz1=_word_vbuxx 
     txa
-    sta.z __7
+    sta.z gotoxy__7
     lda #0
-    sta.z __7+1
+    sta.z gotoxy__7+1
     // [40] gotoxy::$8 = gotoxy::$7 << 2 -- vwuz1=vwuz2_rol_2 
-    lda.z __7
+    lda.z gotoxy__7
     asl
-    sta.z __8
-    lda.z __7+1
+    sta.z gotoxy__8
+    lda.z gotoxy__7+1
     rol
-    sta.z __8+1
-    asl.z __8
-    rol.z __8+1
+    sta.z gotoxy__8+1
+    asl.z gotoxy__8
+    rol.z gotoxy__8+1
     // [41] gotoxy::$9 = gotoxy::$8 + gotoxy::$7 -- vwuz1=vwuz2_plus_vwuz1 
     clc
-    lda.z __9
-    adc.z __8
-    sta.z __9
-    lda.z __9+1
-    adc.z __8+1
-    sta.z __9+1
+    lda.z gotoxy__9
+    adc.z gotoxy__8
+    sta.z gotoxy__9
+    lda.z gotoxy__9+1
+    adc.z gotoxy__8+1
+    sta.z gotoxy__9+1
     // [42] gotoxy::line_offset#0 = gotoxy::$9 << 3 -- vwuz1=vwuz1_rol_3 
     asl.z line_offset
     rol.z line_offset+1
@@ -2798,30 +2413,30 @@ gotoxy: {
     lda.z line_offset
     clc
     adc #<DEFAULT_SCREEN
-    sta.z __5
+    sta.z gotoxy__5
     lda.z line_offset+1
     adc #>DEFAULT_SCREEN
-    sta.z __5+1
+    sta.z gotoxy__5+1
     // conio_line_text = CONIO_SCREEN_TEXT + line_offset
     // [44] conio_line_text = gotoxy::$5 -- pbuz1=pbuz2 
-    lda.z __5
+    lda.z gotoxy__5
     sta.z conio_line_text
-    lda.z __5+1
+    lda.z gotoxy__5+1
     sta.z conio_line_text+1
     // CONIO_SCREEN_COLORS + line_offset
     // [45] gotoxy::$6 = COLORRAM + gotoxy::line_offset#0 -- pbuz1=pbuc1_plus_vwuz1 
-    lda.z __6
+    lda.z gotoxy__6
     clc
     adc #<COLORRAM
-    sta.z __6
-    lda.z __6+1
+    sta.z gotoxy__6
+    lda.z gotoxy__6+1
     adc #>COLORRAM
-    sta.z __6+1
+    sta.z gotoxy__6+1
     // conio_line_color = CONIO_SCREEN_COLORS + line_offset
     // [46] conio_line_color = gotoxy::$6 -- pbuz1=pbuz2 
-    lda.z __6
+    lda.z gotoxy__6
     sta.z conio_line_color
-    lda.z __6+1
+    lda.z gotoxy__6+1
     sta.z conio_line_color+1
     // gotoxy::@return
     // }
@@ -3205,3 +2820,19 @@ memset: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:14 [ printf_str::s#3 printf_str::s#4 printf_str::s#0 clrscr::line_text#5 clrscr::line_text#1 ]
+zp[2]:4 [ memcpy::source#2 memcpy::src#2 memcpy::src#4 memcpy::src#1 clrscr::line_cols#5 clrscr::line_cols#1 ]
+zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 memcpy::destination#2 memcpy::dst#2 memcpy::dst#4 memcpy::dst#1 ]
+zp[1]:13 [ conio_cursor_x ]
+zp[1]:8 [ conio_cursor_y ]
+zp[2]:11 [ conio_line_text ]
+zp[2]:9 [ conio_line_color ]
+zp[2]:16 [ gotoxy::$7 gotoxy::$9 gotoxy::line_offset#0 gotoxy::$6 ]
+zp[2]:18 [ gotoxy::$8 ]
+zp[2]:20 [ gotoxy::$5 ]
+zp[2]:6 [ memset::end#0 memcpy::src_end#0 ]
+
+Maximum zeropage register consumed: 20 (0x14)

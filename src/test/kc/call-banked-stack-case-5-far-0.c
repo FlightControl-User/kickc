@@ -27,7 +27,7 @@
  * 
  */
 
-#pragma link("call-banked-phi.ld")
+#pragma link("call-banked-stack.ld")
 
 char* const SCREEN = (char*)0x0400;
 

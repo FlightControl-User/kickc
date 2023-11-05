@@ -1,5 +1,3 @@
-void main()
-__constant char main::str[4] = "qwe"
-void print(char *str)
-char *print::str
 
+
+Maximum zeropage register consumed: 0 (0x0)

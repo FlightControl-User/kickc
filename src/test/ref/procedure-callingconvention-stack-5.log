@@ -52,21 +52,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant int * const SCREEN = (int *)$400
-__constant char SIZEOF_INT = 2
-__constant unsigned int STACK_BASE = $103
-void __start()
-__loadstore int current
-void main()
-int main::$0
-int main::$1
-number main::$2
-number main::$3
-__stackcall int next()
-__constant char next::OFFSET_STACK_RETURN_0 = 0
-int next::return
-int next::return#0
-int next::return#1
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_INT
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)0 * SIZEOF_INT
@@ -160,14 +145,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void __start()
-__loadstore int current // 27.727272727272727
-void main()
-int main::$0 // 22.0
-int main::$1 // 22.0
-__stackcall int next()
-int next::return
-int next::return#0 // 101.0
 
 Initial phi equivalence classes
 Added variable current to live range equivalence class [ current ]
@@ -281,8 +258,8 @@ next: {
 }
   // main
 main: {
-    .label __0 = 2
-    .label __1 = 4
+    .label main__0 = 2
+    .label main__1 = 4
     // sideeffect stackpushpadding(2) -- _stackpushpadding_2 
     pha
     pha
@@ -290,13 +267,13 @@ main: {
     jsr next
     // [11] main::$0 = stackpull(int) -- vwsz1=_stackpullsword_ 
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // [12] *SCREEN = main::$0 -- _deref_pwsc1=vwsz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // sideeffect stackpushpadding(2) -- _stackpushpadding_2 
     pha
@@ -305,13 +282,13 @@ main: {
     jsr next
     // [15] main::$1 = stackpull(int) -- vwsz1=_stackpullsword_ 
     pla
-    sta.z __1
+    sta.z main__1
     pla
-    sta.z __1+1
+    sta.z main__1+1
     // [16] *(SCREEN+1*SIZEOF_INT) = main::$1 -- _deref_pwsc1=vwsz1 
-    lda.z __1
+    lda.z main__1
     sta SCREEN+1*SIZEOF_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+1*SIZEOF_INT+1
     jmp __breturn
     // main::@return
@@ -338,22 +315,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant int * const SCREEN = (int *) 1024
-__constant char SIZEOF_INT = 2
-__constant unsigned int STACK_BASE = $103
-void __start()
-__loadstore int current // zp[2]:4 27.727272727272727
-void main()
-int main::$0 // zp[2]:2 22.0
-int main::$1 // zp[2]:4 22.0
-__stackcall int next()
-__constant char next::OFFSET_STACK_RETURN_0 = 0
-int next::return
-int next::return#0 // return zp[2]:2 101.0
 
-zp[2]:2 [ main::$0 next::return#0 ]
-zp[2]:4 [ main::$1 current ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 156
@@ -421,8 +385,8 @@ next: {
 }
   // main
 main: {
-    .label __0 = 2
-    .label __1 = 4
+    .label main__0 = 2
+    .label main__1 = 4
     // next()
     // sideeffect stackpushpadding(2) -- _stackpushpadding_2 
     pha
@@ -431,14 +395,14 @@ main: {
     jsr next
     // [11] main::$0 = stackpull(int) -- vwsz1=_stackpullsword_ 
     pla
-    sta.z __0
+    sta.z main__0
     pla
-    sta.z __0+1
+    sta.z main__0+1
     // SCREEN[0] = next()
     // [12] *SCREEN = main::$0 -- _deref_pwsc1=vwsz1 
-    lda.z __0
+    lda.z main__0
     sta SCREEN
-    lda.z __0+1
+    lda.z main__0+1
     sta SCREEN+1
     // next()
     // sideeffect stackpushpadding(2) -- _stackpushpadding_2 
@@ -448,14 +412,14 @@ main: {
     jsr next
     // [15] main::$1 = stackpull(int) -- vwsz1=_stackpullsword_ 
     pla
-    sta.z __1
+    sta.z main__1
     pla
-    sta.z __1+1
+    sta.z main__1+1
     // SCREEN[1] = next()
     // [16] *(SCREEN+1*SIZEOF_INT) = main::$1 -- _deref_pwsc1=vwsz1 
-    lda.z __1
+    lda.z main__1
     sta SCREEN+1*SIZEOF_INT
-    lda.z __1+1
+    lda.z main__1+1
     sta SCREEN+1*SIZEOF_INT+1
     // main::@return
     // }
@@ -464,3 +428,10 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::$0 next::return#0 ]
+zp[2]:4 [ main::$1 current ]
+
+Maximum zeropage register consumed: 4 (0x4)

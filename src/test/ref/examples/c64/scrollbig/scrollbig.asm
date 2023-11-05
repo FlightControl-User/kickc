@@ -109,7 +109,7 @@ scroll_soft: {
     rts
 }
 scroll_bit: {
-    .label __7 = 6
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // current_bit = current_bit/2
@@ -124,12 +124,12 @@ scroll_bit: {
     lda #0
     sta.z c+1
     // c*8
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // current_chargen = CHARGEN+c*8
     lda.z current_chargen
     clc

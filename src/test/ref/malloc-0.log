@@ -70,50 +70,6 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
-char *BYTES
-char *BYTES#0
-char *BYTES#1
-char *BYTES#2
-char *BYTES#3
-char *BYTES#4
-char *BYTES#5
-char *BYTES#6
-__constant char *HEAP_TOP = (char *)$a000
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-void __start()
-char *heap_head
-char *heap_head#0
-char *heap_head#1
-char *heap_head#10
-char *heap_head#2
-char *heap_head#3
-char *heap_head#4
-char *heap_head#5
-char *heap_head#6
-char *heap_head#7
-char *heap_head#8
-char *heap_head#9
-void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-void * malloc(unsigned int size)
-char *malloc::mem
-char *malloc::mem#0
-void *malloc::return
-void *malloc::return#0
-void *malloc::return#1
-void *malloc::return#2
-void *malloc::return#3
-void *malloc::return#4
-unsigned int malloc::size
-unsigned int malloc::size#0
-unsigned int malloc::size#1
 
 Adding number conversion cast (unumber) $100 in malloc::size#0 = $100
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -240,17 +196,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char *BYTES
-void __start()
-char *heap_head
-void main()
-char main::i
-char main::i#1 // 151.5
-char main::i#2 // 202.0
-void * malloc(unsigned int size)
-char *malloc::mem
-void *malloc::return
-unsigned int malloc::size
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -385,29 +330,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-char *BYTES
-__constant char *BYTES#0 = (char *)malloc::return#0 // BYTES
-__constant char *HEAP_TOP = (char *) 40960
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-void __start()
-char *heap_head
-void main()
-char main::i
-char main::i#1 // reg byte x 151.5
-char main::i#2 // reg byte x 202.0
-void * malloc(unsigned int size)
-char *malloc::mem
-__constant char *malloc::mem#0 = HEAP_TOP-malloc::size#0 // mem
-void *malloc::return
-__constant void *malloc::return#0 = (void *)malloc::mem#0 // return
-unsigned int malloc::size
-__constant unsigned int malloc::size#0 = $100 // size
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 185
@@ -484,3 +409,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

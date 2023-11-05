@@ -12,8 +12,8 @@
   .const SIZEOF_UNSIGNED_INT = 2
 .segment Code
 main: {
-    .label __1 = 5
-    .label __3 = 3
+    .label main__1 = 5
+    .label main__3 = 3
     .label i = 2
     // fibs[0] = 0
     lda #<0
@@ -37,7 +37,7 @@ main: {
     lda.z i
     clc
     adc #2
-    sta.z __1
+    sta.z main__1
     // i+1
     ldx.z i
     inx
@@ -51,17 +51,17 @@ main: {
     clc
     lda fibs,x
     adc fibs,y
-    sta.z __3
+    sta.z main__3
     lda fibs+1,x
     adc fibs+1,y
-    sta.z __3+1
+    sta.z main__3+1
     // fibs[i+2] = fibs[i]+fibs[i+1]
-    lda.z __1
+    lda.z main__1
     asl
     tay
-    lda.z __3
+    lda.z main__3
     sta fibs,y
-    lda.z __3+1
+    lda.z main__3+1
     sta fibs+1,y
     // for(char i=0;i<NUM_FIBS-2;i++)
     inc.z i

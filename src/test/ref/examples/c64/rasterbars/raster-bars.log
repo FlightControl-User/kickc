@@ -56,25 +56,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-void main()
-bool main::$0
-bool main::$1
-void raster()
-bool raster::$0
-char raster::col
-char raster::col#0
-char raster::col#1
-char raster::col#2
-char raster::i
-char raster::i#0
-char raster::i#1
-char raster::i#2
-__constant char rastercols[] = { $b, 0, $b, $b, $c, $b, $c, $c, $f, $c, $f, $f, 1, $f, 1, 1, $f, 1, $f, $f, $c, $f, $c, $c, $b, $c, $b, $b, 0, $b, 0, $ff }
 
 Adding number conversion cast (unumber) $a in main::$0 = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $a
 Adding number conversion cast (unumber) $b in main::$1 = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $b
@@ -162,15 +143,6 @@ raster::@return: scope:[raster]  from raster::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void raster()
-char raster::col
-char raster::col#0 // 202.0
-char raster::col#1 // 10001.0
-char raster::col#2 // 15052.0
-char raster::i
-char raster::i#1 // 7500.75
-char raster::i#2 // 6667.333333333333
 
 Initial phi equivalence classes
 [ raster::col#2 raster::col#0 raster::col#1 ]
@@ -352,24 +324,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-void main()
-void raster()
-char raster::col
-char raster::col#0 // reg byte a 202.0
-char raster::col#1 // reg byte a 10001.0
-char raster::col#2 // reg byte a 15052.0
-char raster::i
-char raster::i#1 // reg byte x 7500.75
-char raster::i#2 // reg byte x 6667.333333333333
-__constant char rastercols[] = { $b, 0, $b, $b, $c, $b, $c, $c, $f, $c, $f, $f, 1, $f, 1, 1, $f, 1, $f, $f, $c, $f, $c, $c, $b, $c, $b, $b, 0, $b, 0, $ff }
 
-reg byte a [ raster::col#2 raster::col#0 raster::col#1 ]
-reg byte x [ raster::i#2 raster::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 8340
@@ -507,3 +464,8 @@ raster: {
 .segment Data
   rastercols: .byte $b, 0, $b, $b, $c, $b, $c, $c, $f, $c, $f, $f, 1, $f, 1, 1, $f, 1, $f, $f, $c, $f, $c, $c, $b, $c, $b, $b, 0, $b, 0, $ff
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

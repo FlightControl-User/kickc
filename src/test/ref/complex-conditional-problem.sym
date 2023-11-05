@@ -1,8 +1,3 @@
-__constant char * const RASTER = (char *) 53266
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::key
-char main::key#0 // reg byte a 11.0
-char main::key#2 // reg byte a 22.0
 
-reg byte a [ main::key#2 main::key#0 ]
+
+Maximum zeropage register consumed: 0 (0x0)

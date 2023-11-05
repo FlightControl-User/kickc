@@ -22,11 +22,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT___DCB_DDEVIC = 0
-__constant char OFFSET_STRUCT___DCB_DUNIT = 1
-__constant unsigned int OFFSET_STRUCT___OS_DCB = $100
-void __start()
-void main()
 
 Adding number conversion cast (unumber) 1 in *((char *)(struct __dcb *)(struct __os *)0+OFFSET_STRUCT___OS_DCB+OFFSET_STRUCT___DCB_DDEVIC) = 1
 Adding number conversion cast (unumber) 2 in *((char *)(struct __dcb *)(struct __os *)0+OFFSET_STRUCT___OS_DCB+OFFSET_STRUCT___DCB_DUNIT) = 2
@@ -72,7 +67,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -131,11 +125,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT___DCB_DUNIT = 1
-__constant unsigned int OFFSET_STRUCT___OS_DCB = $100
-void main()
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 18
@@ -173,3 +165,8 @@ main: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

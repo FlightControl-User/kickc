@@ -130,76 +130,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const BG_COLOR = (char *)$d021
-__constant const char BLACK = 0
-__constant char * const COLS = (char *)$d800
-__constant const char JMP = $4c
-__constant char MESSAGE[] = "hello world!"
-__constant const char NOP = $ea
-__constant char * const RASTER = (char *)$d012
-__constant char * const SCREEN = (char *)$400
-__constant struct SysCall SYSCALLS[] = { { xjmp: JMP, syscall: &syscall1, xnop: NOP }, { xjmp: JMP, syscall: &syscall2, xnop: NOP } }
-__constant struct SysCall SYSCALL_RESET[] = { { xjmp: JMP, syscall: &main, xnop: NOP } }
-__constant char * const VICII_MEMORY = (char *)$d018
-__constant const char WHITE = 1
-void __start()
-void main()
-bool main::$2
-bool main::$3
-bool main::$4
-bool main::$5
-char *main::msg
-char *main::msg#0
-char *main::msg#1
-char *main::msg#2
-char *main::msg#3
-char *main::sc
-char *main::sc#0
-char *main::sc#1
-char *main::sc#2
-char *main::sc#3
-void * memset(void *str , char c , unsigned int num)
-bool memset::$0
-bool memset::$1
-bool memset::$3
-char *memset::$4
-char memset::c
-char memset::c#0
-char memset::c#1
-char memset::c#2
-char memset::c#3
-char memset::c#4
-char memset::c#5
-char *memset::dst
-char *memset::dst#0
-char *memset::dst#1
-char *memset::dst#2
-char *memset::dst#3
-char *memset::end
-char *memset::end#0
-char *memset::end#1
-char *memset::end#2
-unsigned int memset::num
-unsigned int memset::num#0
-unsigned int memset::num#1
-unsigned int memset::num#2
-unsigned int memset::num#3
-void *memset::return
-void *memset::return#0
-void *memset::return#1
-void *memset::return#2
-void *memset::return#3
-void *memset::return#4
-void *memset::str
-void *memset::str#0
-void *memset::str#1
-void *memset::str#2
-void *memset::str#3
-void *memset::str#4
-void *memset::str#5
-void *memset::str#6
-void syscall1()
-void syscall2()
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#2 > 0
 Adding number conversion cast (unumber) $14 in *VICII_MEMORY = $14
@@ -419,28 +349,6 @@ memset::@3: scope:[memset]  from memset::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char *main::msg
-char *main::msg#1 // 22.0
-char *main::msg#2 // 11.0
-char *main::sc
-char *main::sc#1 // 11.0
-char *main::sc#2 // 11.0
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // 14.428571428571429
-char *memset::dst
-char *memset::dst#1 // 202.0
-char *memset::dst#2 // 138.33333333333331
-char *memset::dst#4 // 22.0
-char *memset::end
-char *memset::end#0 // 18.666666666666664
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3
-void syscall1()
-void syscall2()
 
 Initial phi equivalence classes
 [ main::msg#2 main::msg#1 ]
@@ -767,47 +675,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const BG_COLOR = (char *) 53281
-__constant const char BLACK = 0
-__constant char * const COLS = (char *) 55296
-__constant const char JMP = $4c
-__constant char MESSAGE[] = "hello world!"
-__constant const char NOP = $ea
-__constant char * const RASTER = (char *) 53266
-__constant char * const SCREEN = (char *) 1024
-__constant struct SysCall SYSCALLS[] = { { xjmp: JMP, syscall: &syscall1, xnop: NOP }, { xjmp: JMP, syscall: &syscall2, xnop: NOP } }
-__constant struct SysCall SYSCALL_RESET[] = { { xjmp: JMP, syscall: &main, xnop: NOP } }
-__constant char * const VICII_MEMORY = (char *) 53272
-__constant const char WHITE = 1
-void main()
-char *main::msg
-char *main::msg#1 // msg zp[2]:4 22.0
-char *main::msg#2 // msg zp[2]:4 11.0
-char *main::sc
-char *main::sc#1 // sc zp[2]:6 11.0
-char *main::sc#2 // sc zp[2]:6 11.0
-void * memset(void *str , char c , unsigned int num)
-char memset::c
-char memset::c#4 // reg byte x 14.428571428571429
-char *memset::dst
-char *memset::dst#1 // dst zp[2]:2 202.0
-char *memset::dst#2 // dst zp[2]:2 138.33333333333331
-char *memset::dst#4 // dst zp[2]:2 22.0
-char *memset::end
-char *memset::end#0 // end zp[2]:8 18.666666666666664
-unsigned int memset::num
-void *memset::return
-void *memset::str
-void *memset::str#3 // str zp[2]:2
-void syscall1()
-void syscall2()
 
-zp[2]:4 [ main::msg#2 main::msg#1 ]
-zp[2]:6 [ main::sc#2 main::sc#1 ]
-zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
-reg byte x [ memset::c#4 ]
-zp[2]:8 [ memset::end#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1600
@@ -1023,3 +893,12 @@ memset: {
   .word main
   .byte NOP
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::msg#2 main::msg#1 ]
+zp[2]:6 [ main::sc#2 main::sc#1 ]
+zp[2]:2 [ memset::str#3 memset::dst#2 memset::dst#4 memset::dst#1 ]
+zp[2]:8 [ memset::end#0 ]
+
+Maximum zeropage register consumed: 8 (0x8)

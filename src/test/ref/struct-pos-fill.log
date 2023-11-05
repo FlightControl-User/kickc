@@ -118,99 +118,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_POS_X = 0
-__constant char OFFSET_STRUCT_POS_Y = 1
-__constant char SIZEOF_STRUCT_POS = 2
-__constant char XSPACE = $14
-__constant char YSPACE = $14
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#2
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-char line
-char line#0
-char line#1
-char line#10
-char line#11
-char line#12
-char line#13
-char line#14
-char line#2
-char line#3
-char line#4
-char line#5
-char line#6
-char line#7
-char line#8
-char line#9
-void main()
-bool main::$0
-bool main::$1
-char main::$2
-char main::$3
-__constant struct pos p[$40] = { fill( $40, 0) }
-char row
-char row#0
-char row#1
-char row#10
-char row#11
-char row#12
-char row#13
-char row#14
-char row#2
-char row#3
-char row#4
-char row#5
-char row#6
-char row#7
-char row#8
-char row#9
-char x
-char x#0
-char x#1
-char x#10
-char x#11
-char x#12
-char x#13
-char x#14
-char x#15
-char x#2
-char x#3
-char x#4
-char x#5
-char x#6
-char x#7
-char x#8
-char x#9
-char y
-char y#0
-char y#1
-char y#10
-char y#11
-char y#12
-char y#13
-char y#14
-char y#2
-char y#3
-char y#4
-char y#5
-char y#6
-char y#7
-char y#8
-char y#9
 
 Adding number conversion cast (unumber) 0 in line#0 = 0
 Adding number conversion cast (unumber) 8 in main::$0 = line#6 < 8
@@ -367,26 +274,6 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#0 // 67.33333333333333
-char idx#1 // 7.333333333333333
-char idx#13 // 46.42857142857143
-char line
-char line#1 // 22.0
-char line#13 // 2.75
-void main()
-char main::$3 // 151.5
-char row
-char row#1 // 202.0
-char row#14 // 43.285714285714285
-char x
-char x#0 // 22.0
-char x#1 // 101.0
-char x#11 // 11.0
-char x#12 // 40.625
-char y
-char y#0 // 11.0
-char y#1 // 11.181818181818182
 
 Initial phi equivalence classes
 [ line#13 line#1 ]
@@ -588,38 +475,9 @@ Removing instruction __b3_from___b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_POS_Y = 1
-__constant char XSPACE = $14
-__constant char YSPACE = $14
-char idx
-char idx#0 // idx zp[1]:3 67.33333333333333
-char idx#1 // idx zp[1]:3 7.333333333333333
-char idx#13 // idx zp[1]:3 46.42857142857143
-char line
-char line#1 // line zp[1]:4 22.0
-char line#13 // line zp[1]:4 2.75
-void main()
-char main::$3 // reg byte x 151.5
-__constant struct pos p[$40] = { fill( $40, 0) }
-char row
-char row#1 // reg byte y 202.0
-char row#14 // reg byte y 43.285714285714285
-char x
-char x#0 // x zp[1]:2 22.0
-char x#1 // x zp[1]:2 101.0
-char x#11 // x zp[1]:2 11.0
-char x#12 // x zp[1]:2 40.625
-char y
-char y#0 // y zp[1]:5 11.0
-char y#1 // y zp[1]:5 11.181818181818182
 
-zp[1]:4 [ line#13 line#1 ]
-zp[1]:2 [ x#11 x#12 x#0 x#1 ]
-zp[1]:3 [ idx#1 idx#13 idx#0 ]
-zp[1]:5 [ y#1 y#0 ]
-reg byte y [ row#14 row#1 ]
-reg byte x [ main::$3 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 5181
@@ -734,3 +592,12 @@ main: {
 .segment Data
   p: .fill 2*$40, 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:4 [ line#13 line#1 ]
+zp[1]:2 [ x#11 x#12 x#0 x#1 ]
+zp[1]:3 [ idx#1 idx#13 idx#0 ]
+zp[1]:5 [ y#1 y#0 ]
+
+Maximum zeropage register consumed: 5 (0x5)

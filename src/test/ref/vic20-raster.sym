@@ -1,5 +1,3 @@
-__constant char OFFSET_STRUCT_MOS6561_VIC_BORDER_BACKGROUND_COLOR = $f
-__constant char OFFSET_STRUCT_MOS6561_VIC_RASTER = 4
-__constant struct MOS6561_VIC * const VIC = (struct MOS6561_VIC *) 36864
-void main()
 
+
+Maximum zeropage register consumed: 0 (0x0)

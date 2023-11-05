@@ -1,5 +1,3 @@
-bool framedone
-bool framedone#1 // reg byte a 50.5
-void main()
 
-reg byte a [ framedone#1 ]
+
+Maximum zeropage register consumed: 0 (0x0)

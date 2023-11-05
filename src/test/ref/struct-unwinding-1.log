@@ -44,28 +44,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct Point $0 = { x: 1, y: 2 }
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant struct Point * const SCREEN = (struct Point *)$400
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
-number main::$0
-number main::$1
-number main::$2
-number main::$3
-number main::$4
-char *main::$5
-char *main::$6
-char *main::$7
-char *main::$8
-__loadstore struct Point main::p1
-char main::p2_x
-char main::p2_x#0
-char main::p2_x#1
-char main::p2_y
-char main::p2_y#0
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_STRUCT_POINT
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)0 * SIZEOF_STRUCT_POINT
@@ -190,12 +168,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore struct Point main::p1
-char main::p2_x
-char main::p2_x#0 // 2.0
-char main::p2_y
-char main::p2_y#0 // 1.0
 
 Initial phi equivalence classes
 Added variable main::p2_x#0 to live range equivalence class [ main::p2_x#0 ]
@@ -328,21 +300,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct Point $0 = { x: 1, y: 2 }
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant struct Point * const SCREEN = (struct Point *) 1024
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__loadstore struct Point main::p1 // zp[2]:2
-char main::p2_x
-char main::p2_x#0 // reg byte a 2.0
-char main::p2_y
-char main::p2_y#0 // reg byte x 1.0
 
-reg byte a [ main::p2_x#0 ]
-reg byte x [ main::p2_y#0 ]
-zp[2]:2 [ main::p1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 105
@@ -433,3 +393,9 @@ main: {
 .segment Data
   __0: .byte 1, 2
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::p1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

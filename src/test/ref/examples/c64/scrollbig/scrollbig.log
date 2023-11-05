@@ -348,246 +348,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const CHARGEN = (char *)$d000
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant char * const PROCPORT = (char *)1
-__constant char *SCREEN = (char *)$400
-__constant char *TEXT = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
-void __start()
-char current_bit
-char current_bit#0
-char current_bit#1
-char current_bit#10
-char current_bit#11
-char current_bit#12
-char current_bit#13
-char current_bit#14
-char current_bit#15
-char current_bit#16
-char current_bit#17
-char current_bit#18
-char current_bit#19
-char current_bit#2
-char current_bit#20
-char current_bit#21
-char current_bit#22
-char current_bit#23
-char current_bit#24
-char current_bit#25
-char current_bit#26
-char current_bit#27
-char current_bit#28
-char current_bit#29
-char current_bit#3
-char current_bit#30
-char current_bit#31
-char current_bit#32
-char current_bit#4
-char current_bit#5
-char current_bit#6
-char current_bit#7
-char current_bit#8
-char current_bit#9
-char *current_chargen
-char *current_chargen#0
-char *current_chargen#1
-char *current_chargen#10
-char *current_chargen#11
-char *current_chargen#12
-char *current_chargen#13
-char *current_chargen#14
-char *current_chargen#15
-char *current_chargen#16
-char *current_chargen#17
-char *current_chargen#18
-char *current_chargen#19
-char *current_chargen#2
-char *current_chargen#20
-char *current_chargen#21
-char *current_chargen#22
-char *current_chargen#23
-char *current_chargen#24
-char *current_chargen#25
-char *current_chargen#26
-char *current_chargen#27
-char *current_chargen#28
-char *current_chargen#29
-char *current_chargen#3
-char *current_chargen#30
-char *current_chargen#31
-char *current_chargen#4
-char *current_chargen#5
-char *current_chargen#6
-char *current_chargen#7
-char *current_chargen#8
-char *current_chargen#9
-void fillscreen(char *screen , char fill)
-char *fillscreen::$0
-bool fillscreen::$1
-char *fillscreen::cursor
-char *fillscreen::cursor#0
-char *fillscreen::cursor#1
-char *fillscreen::cursor#2
-char *fillscreen::cursor#3
-char fillscreen::fill
-char fillscreen::fill#0
-char fillscreen::fill#1
-char fillscreen::fill#2
-char fillscreen::fill#3
-char *fillscreen::screen
-char *fillscreen::screen#0
-char *fillscreen::screen#1
-char *fillscreen::screen#2
-char *fillscreen::screen#3
-void main()
-bool main::$1
-bool main::$2
-char next_char()
-bool next_char::$0
-bool next_char::$1
-char next_char::c
-char next_char::c#0
-char next_char::c#1
-char next_char::c#2
-char next_char::return
-char next_char::return#0
-char next_char::return#1
-char next_char::return#2
-char next_char::return#3
-char next_char::return#4
-char *nxt
-char *nxt#0
-char *nxt#1
-char *nxt#10
-char *nxt#11
-char *nxt#12
-char *nxt#13
-char *nxt#14
-char *nxt#15
-char *nxt#16
-char *nxt#17
-char *nxt#18
-char *nxt#19
-char *nxt#2
-char *nxt#20
-char *nxt#21
-char *nxt#22
-char *nxt#23
-char *nxt#24
-char *nxt#25
-char *nxt#26
-char *nxt#27
-char *nxt#28
-char *nxt#29
-char *nxt#3
-char *nxt#30
-char *nxt#31
-char *nxt#32
-char *nxt#33
-char *nxt#34
-char *nxt#35
-char *nxt#36
-char *nxt#37
-char *nxt#38
-char *nxt#39
-char *nxt#4
-char *nxt#5
-char *nxt#6
-char *nxt#7
-char *nxt#8
-char *nxt#9
-char scroll
-char scroll#0
-char scroll#1
-char scroll#10
-char scroll#11
-char scroll#12
-char scroll#13
-char scroll#14
-char scroll#15
-char scroll#16
-char scroll#17
-char scroll#18
-char scroll#19
-char scroll#2
-char scroll#20
-char scroll#21
-char scroll#3
-char scroll#4
-char scroll#5
-char scroll#6
-char scroll#7
-char scroll#8
-char scroll#9
-void scroll_bit()
-number scroll_bit::$0
-bool scroll_bit::$1
-bool scroll_bit::$10
-bool scroll_bit::$11
-char *scroll_bit::$12
-bool scroll_bit::$13
-bool scroll_bit::$2
-char *scroll_bit::$4
-number scroll_bit::$7
-char *scroll_bit::$8
-char scroll_bit::$9
-char scroll_bit::b
-char scroll_bit::b#0
-char scroll_bit::b#1
-char scroll_bit::b#2
-char scroll_bit::bits
-char scroll_bit::bits#0
-unsigned int scroll_bit::c
-unsigned int scroll_bit::c#0
-char scroll_bit::r
-char scroll_bit::r#0
-char scroll_bit::r#1
-char scroll_bit::r#2
-char scroll_bit::r#3
-char scroll_bit::r#4
-char *scroll_bit::sc
-char *scroll_bit::sc#0
-char *scroll_bit::sc#1
-char *scroll_bit::sc#2
-char *scroll_bit::sc#3
-char *scroll_bit::sc#4
-void scroll_hard()
-bool scroll_hard::$0
-char *scroll_hard::$1
-char *scroll_hard::$10
-char *scroll_hard::$11
-number scroll_hard::$12
-char *scroll_hard::$13
-char *scroll_hard::$14
-number scroll_hard::$15
-char *scroll_hard::$16
-char *scroll_hard::$17
-number scroll_hard::$18
-char *scroll_hard::$19
-char *scroll_hard::$2
-char *scroll_hard::$20
-number scroll_hard::$21
-char *scroll_hard::$22
-char *scroll_hard::$23
-number scroll_hard::$24
-number scroll_hard::$3
-char *scroll_hard::$4
-char *scroll_hard::$5
-number scroll_hard::$6
-char *scroll_hard::$7
-char *scroll_hard::$8
-number scroll_hard::$9
-char scroll_hard::i
-char scroll_hard::i#0
-char scroll_hard::i#1
-char scroll_hard::i#2
-char scroll_hard::i#3
-void scroll_soft()
-bool scroll_soft::$0
-bool scroll_soft::$1
 
 Adding number conversion cast (unumber) $20 in fillscreen::fill#0 = $20
 Adding number conversion cast (unumber) $fe in main::$1 = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) != $fe
@@ -1229,60 +989,6 @@ scroll_hard::@2: scope:[scroll_hard]  from scroll_hard::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char current_bit
-char current_bit#13 // 42.599999999999994
-char current_bit#23 // 5616.833333333334
-char current_bit#30 // 187.85714285714286
-char current_bit#4 // 1501.5
-char *current_chargen
-char *current_chargen#12 // 42.599999999999994
-char *current_chargen#21 // 5672.444444444444
-char *current_chargen#28 // 146.11111111111111
-char *current_chargen#4 // 2002.0
-void fillscreen(char *screen , char fill)
-char *fillscreen::cursor
-char *fillscreen::cursor#1 // 202.0
-char *fillscreen::cursor#2 // 134.66666666666666
-char fillscreen::fill
-char *fillscreen::screen
-void main()
-char next_char()
-char next_char::c
-char next_char::c#0 // 15001.5
-char next_char::c#1 // 20002.0
-char next_char::return
-char next_char::return#0 // 2002.0
-char next_char::return#1 // 5250.75
-char *nxt
-char *nxt#15 // 42.599999999999994
-char *nxt#19 // 20002.0
-char *nxt#20 // 1571.7142857142858
-char *nxt#33 // 1776.4166666666665
-char *nxt#37 // 116.83333333333334
-char scroll
-char scroll#11 // 42.599999999999994
-char scroll#19 // 78.5
-char scroll#2 // 151.5
-void scroll_bit()
-unsigned int scroll_bit::$7 // 2002.0
-char scroll_bit::$9 // 200002.0
-char scroll_bit::b
-char scroll_bit::b#2 // 100001.0
-char scroll_bit::bits
-char scroll_bit::bits#0 // 200002.0
-unsigned int scroll_bit::c
-unsigned int scroll_bit::c#0 // 2002.0
-char scroll_bit::r
-char scroll_bit::r#1 // 150001.5
-char scroll_bit::r#2 // 37500.375
-char *scroll_bit::sc
-char *scroll_bit::sc#1 // 66667.33333333333
-char *scroll_bit::sc#2 // 42857.57142857143
-void scroll_hard()
-char scroll_hard::i
-char scroll_hard::i#1 // 2000002.0
-char scroll_hard::i#2 // 1900001.9000000006
-void scroll_soft()
 
 Initial phi equivalence classes
 [ scroll#19 scroll#11 scroll#2 ]
@@ -1610,7 +1316,7 @@ scroll_soft: {
 }
   // scroll_bit
 scroll_bit: {
-    .label __7 = 6
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // [21] current_bit#4 = current_bit#30 >> 1 -- vbuz1=vbuz1_ror_1 
@@ -1635,12 +1341,12 @@ scroll_bit: {
     lda #0
     sta.z c+1
     // [27] scroll_bit::$7 = scroll_bit::c#0 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // [28] current_chargen#4 = CHARGEN + scroll_bit::$7 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z current_chargen
     clc
@@ -1926,83 +1632,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const CHARGEN = (char *) 53248
-__constant char OFFSET_STRUCT_MOS6569_VICII_BG_COLOR = $21
-__constant char OFFSET_STRUCT_MOS6569_VICII_CONTROL2 = $16
-__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-__constant char * const PROCPORT = (char *) 1
-__constant char *SCREEN = (char *) 1024
-__constant char *TEXT = "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
-__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
-char current_bit
-char current_bit#13 // current_bit zp[1]:8 42.599999999999994
-char current_bit#23 // current_bit zp[1]:8 5616.833333333334
-char current_bit#30 // current_bit zp[1]:8 187.85714285714286
-char current_bit#4 // current_bit zp[1]:8 1501.5
-char *current_chargen
-char *current_chargen#12 // current_chargen zp[2]:6 42.599999999999994
-char *current_chargen#21 // current_chargen zp[2]:6 5672.444444444444
-char *current_chargen#28 // current_chargen zp[2]:6 146.11111111111111
-char *current_chargen#4 // current_chargen zp[2]:6 2002.0
-void fillscreen(char *screen , char fill)
-char *fillscreen::cursor
-char *fillscreen::cursor#1 // cursor zp[2]:6 202.0
-char *fillscreen::cursor#2 // cursor zp[2]:6 134.66666666666666
-char fillscreen::fill
-__constant char fillscreen::fill#0 = $20 // fill
-char *fillscreen::screen
-void main()
-char next_char()
-char next_char::c
-char next_char::c#0 // reg byte x 15001.5
-char next_char::c#1 // reg byte x 20002.0
-char next_char::return
-char next_char::return#0 // reg byte a 2002.0
-char next_char::return#1 // reg byte x 5250.75
-char *nxt
-char *nxt#15 // nxt zp[2]:4 42.599999999999994
-char *nxt#19 // nxt zp[2]:4 20002.0
-char *nxt#20 // nxt zp[2]:4 1571.7142857142858
-char *nxt#33 // nxt zp[2]:4 1776.4166666666665
-char *nxt#37 // nxt zp[2]:4 116.83333333333334
-char scroll
-char scroll#11 // reg byte x 42.599999999999994
-char scroll#19 // reg byte x 78.5
-char scroll#2 // reg byte x 151.5
-void scroll_bit()
-unsigned int scroll_bit::$7 // zp[2]:6 2002.0
-char scroll_bit::$9 // reg byte a 200002.0
-char scroll_bit::b
-char scroll_bit::b#2 // reg byte a 100001.0
-char scroll_bit::bits
-char scroll_bit::bits#0 // reg byte a 200002.0
-unsigned int scroll_bit::c
-unsigned int scroll_bit::c#0 // c zp[2]:6 2002.0
-char scroll_bit::r
-char scroll_bit::r#1 // reg byte x 150001.5
-char scroll_bit::r#2 // reg byte x 37500.375
-char *scroll_bit::sc
-char *scroll_bit::sc#1 // sc zp[2]:2 66667.33333333333
-char *scroll_bit::sc#2 // sc zp[2]:2 42857.57142857143
-void scroll_hard()
-char scroll_hard::i
-char scroll_hard::i#1 // reg byte x 2000002.0
-char scroll_hard::i#2 // reg byte x 1900001.9000000006
-void scroll_soft()
 
-reg byte x [ scroll#19 scroll#11 scroll#2 ]
-zp[1]:8 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
-zp[2]:6 [ fillscreen::cursor#2 fillscreen::cursor#1 current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ]
-reg byte x [ scroll_bit::r#2 scroll_bit::r#1 ]
-zp[2]:2 [ scroll_bit::sc#2 scroll_bit::sc#1 ]
-reg byte a [ scroll_bit::b#2 ]
-zp[2]:4 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
-reg byte x [ next_char::return#1 next_char::c#0 next_char::c#1 ]
-reg byte x [ scroll_hard::i#2 scroll_hard::i#1 ]
-reg byte a [ next_char::return#0 ]
-reg byte a [ scroll_bit::bits#0 ]
-reg byte a [ scroll_bit::$9 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 20882
@@ -2176,7 +1808,7 @@ scroll_soft: {
 }
   // scroll_bit
 scroll_bit: {
-    .label __7 = 6
+    .label scroll_bit__7 = 6
     .label c = 6
     .label sc = 2
     // current_bit = current_bit/2
@@ -2200,12 +1832,12 @@ scroll_bit: {
     sta.z c+1
     // c*8
     // [27] scroll_bit::$7 = scroll_bit::c#0 << 3 -- vwuz1=vwuz1_rol_3 
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
-    asl.z __7
-    rol.z __7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
+    asl.z scroll_bit__7
+    rol.z scroll_bit__7+1
     // current_chargen = CHARGEN+c*8
     // [28] current_chargen#4 = CHARGEN + scroll_bit::$7 -- pbuz1=pbuc1_plus_vwuz1 
     lda.z current_chargen
@@ -2409,3 +2041,12 @@ scroll_hard: {
   TEXT: .text "-= this is rex of camelot testing a scroller created in kickc. kickc is an optimizing c-compiler for 6502 assembler. =-     "
   .byte 0
 
+
+ZERO PAGE TABLE
+
+zp[1]:8 [ current_bit#30 current_bit#13 current_bit#23 current_bit#4 ]
+zp[2]:6 [ fillscreen::cursor#2 fillscreen::cursor#1 current_chargen#28 current_chargen#12 current_chargen#21 current_chargen#4 scroll_bit::$7 scroll_bit::c#0 ]
+zp[2]:2 [ scroll_bit::sc#2 scroll_bit::sc#1 ]
+zp[2]:4 [ nxt#19 nxt#33 nxt#15 nxt#37 nxt#20 ]
+
+Maximum zeropage register consumed: 8 (0x8)

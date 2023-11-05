@@ -51,29 +51,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-char main::$0
-char main::$1
-char plus(char a , char b)
-char plus::$0
-char plus::a
-char plus::a#0
-char plus::a#1
-char plus::a#2
-char plus::b
-char plus::b#0
-char plus::b#1
-char plus::b#2
-char plus::return
-char plus::return#0
-char plus::return#1
-char plus::return#2
-char plus::return#3
-char plus::return#4
-char plus::return#5
-char plus::return#6
 
 Adding number conversion cast (unumber) 7 in plus::b#0 = 7
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
@@ -163,18 +140,6 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
-char plus(char a , char b)
-char plus::a
-char plus::a#2 // 11.0
-char plus::b
-char plus::b#2 // 11.0
-char plus::return
-char plus::return#0 // 4.0
-char plus::return#1 // 4.0
-char plus::return#2 // 3.75
 
 Initial phi equivalence classes
 [ plus::a#2 ]
@@ -336,28 +301,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-char plus(char a , char b)
-char plus::a
-char plus::a#2 // reg byte x 11.0
-char plus::b
-char plus::b#2 // reg byte a 11.0
-char plus::return
-char plus::return#0 // reg byte a 4.0
-char plus::return#1 // reg byte a 4.0
-char plus::return#2 // reg byte a 3.75
 
-reg byte x [ plus::a#2 ]
-reg byte a [ plus::b#2 ]
-reg byte a [ plus::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ plus::return#1 ]
-reg byte a [ main::$1 ]
-reg byte a [ plus::return#2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 48
@@ -460,3 +406,8 @@ plus: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

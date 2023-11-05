@@ -28,16 +28,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-void main()
-bool main::$0
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant char msg[] = "cml"
-__constant char msgz[] = "cml"z
 
 Adding number conversion cast (unumber) $28 in (SCREEN+$28)[main::i#2] = msgz[main::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -95,10 +85,6 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -185,16 +171,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-void main()
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 22.0
-__constant char msg[] = "cml"
-__constant char msgz[] = "cml"z
 
-reg byte x [ main::i#2 main::i#1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 281
@@ -247,3 +226,8 @@ main: {
   msg: .text "cml"
   .byte 0
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -78,45 +78,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char * const SCREEN = (char *)$400
-void __start()
-char idx
-char idx#0
-char idx#1
-char idx#10
-char idx#11
-char idx#12
-char idx#13
-char idx#14
-char idx#15
-char idx#16
-char idx#17
-char idx#18
-char idx#19
-char idx#2
-char idx#20
-char idx#3
-char idx#4
-char idx#5
-char idx#6
-char idx#7
-char idx#8
-char idx#9
-void main()
-bool main::$1
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-void out(char c)
-char out::c
-char out::c#0
-char out::c#1
-void out2(char c)
-char out2::c
-char out2::c#0
-char out2::c#1
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -216,19 +177,6 @@ out::@return: scope:[out]  from out
 
 
 VARIABLE REGISTER WEIGHTS
-char idx
-char idx#14 // 251.625
-char idx#17 // 337.33333333333337
-void main()
-char main::c
-char main::c#1 // 16.5
-char main::c#2 // 11.0
-void out(char c)
-char out::c
-char out::c#0 // 551.0
-void out2(char c)
-char out2::c
-char out2::c#0 // 112.0
 
 Initial phi equivalence classes
 [ main::c#2 main::c#1 ]
@@ -359,26 +307,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char * const SCREEN = (char *) 1024
-char idx
-char idx#14 // reg byte x 251.625
-char idx#17 // reg byte x 337.33333333333337
-void main()
-char main::c
-char main::c#1 // reg byte a 16.5
-char main::c#2 // reg byte a 11.0
-void out(char c)
-char out::c
-char out::c#0 // reg byte a 551.0
-void out2(char c)
-char out2::c
-char out2::c#0 // reg byte a 112.0
 
-reg byte a [ main::c#2 main::c#1 ]
-reg byte x [ idx#17 idx#14 ]
-reg byte a [ out2::c#0 ]
-reg byte a [ out::c#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 216
@@ -455,3 +386,8 @@ out: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

@@ -55,28 +55,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-void __start()
-char get(char *ptr)
-bool get::$0
-bool get::$1
-char *get::ptr
-char *get::ptr#0
-char *get::ptr#1
-char *get::ptr#2
-char *get::ptr#3
-char get::return
-char get::return#0
-char get::return#1
-char get::return#2
-char get::return#3
-char get::return#4
-char get::return#5
-char get::return#6
-char get::return#7
-void main()
-char main::$0
-char main::$1
-__constant char *main::SCREEN = (char *)$400
 
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::$0
 Adding number conversion cast (unumber) 0 in get::ptr#1 = 0
@@ -177,17 +155,6 @@ get::@return: scope:[get]  from get get::@1
 
 
 VARIABLE REGISTER WEIGHTS
-char get(char *ptr)
-char *get::ptr
-char *get::ptr#2 // 11.0
-char get::return
-char get::return#0 // 4.0
-char get::return#1 // 4.0
-char get::return#2 // 22.0
-char get::return#4 // 3.75
-void main()
-char main::$0 // 4.0
-char main::$1 // 4.0
 
 Initial phi equivalence classes
 [ get::ptr#2 ]
@@ -336,26 +303,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-char get(char *ptr)
-char *get::ptr
-char *get::ptr#2 // ptr zp[2]:2 11.0
-char get::return
-char get::return#0 // reg byte a 4.0
-char get::return#1 // reg byte a 4.0
-char get::return#2 // reg byte a 22.0
-char get::return#4 // reg byte a 3.75
-void main()
-char main::$0 // reg byte a 4.0
-char main::$1 // reg byte a 4.0
-__constant char *main::SCREEN = (char *) 1024
 
-zp[2]:2 [ get::ptr#2 ]
-reg byte a [ get::return#4 get::return#2 ]
-reg byte a [ get::return#0 ]
-reg byte a [ main::$0 ]
-reg byte a [ get::return#1 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 73
@@ -440,3 +390,9 @@ get: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ get::ptr#2 ]
+
+Maximum zeropage register consumed: 2 (0x2)

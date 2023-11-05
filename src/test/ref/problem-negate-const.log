@@ -34,15 +34,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant signed char * const SCREEN = (signed char *)$400
-void __start()
-void main()
-void printneg(signed char c)
-signed char printneg::$0
-signed char printneg::c
-signed char printneg::c#0
-signed char printneg::c#1
-signed char printneg::c#2
 
 Adding number conversion cast (snumber) -4 in printneg::c#0 = -4
 Adding number conversion cast (unumber) 0 in SCREEN[0] = printneg::c#1
@@ -109,9 +100,6 @@ printneg::@return: scope:[printneg]  from printneg
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-void printneg(signed char c)
-signed char printneg::c
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -176,12 +164,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant signed char * const SCREEN = (signed char *) 1024
-void main()
-void printneg(signed char c)
-signed char printneg::c
 
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 24
@@ -225,3 +210,8 @@ printneg: {
 }
   // File Data
 
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)

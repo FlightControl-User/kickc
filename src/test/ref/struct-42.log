@@ -37,24 +37,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *)$400
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
-bool main::$0
-char main::$1
-number main::$2
-number main::$3
-char *main::$4
-char *main::$5
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-__constant struct Point points[3] = { fill( 3, 0) }
 
 Adding number conversion cast (unumber) 2 in main::$2 = 2 * SIZEOF_STRUCT_POINT
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)2 * SIZEOF_STRUCT_POINT
@@ -157,11 +139,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$1 // 22.0
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -286,20 +263,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char * const SCREEN = (char *) 1024
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-char main::$1 // reg byte a 22.0
-char main::i
-char main::i#1 // i zp[1]:2 16.5
-char main::i#2 // i zp[1]:2 11.0
-__constant struct Point points[3] = { fill( 3, 0) }
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-reg byte a [ main::$1 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 467
@@ -371,3 +337,9 @@ main: {
   points: .fill 2*3, 0
   __0: .byte 2, 3
 
+
+ZERO PAGE TABLE
+
+zp[1]:2 [ main::i#2 main::i#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)

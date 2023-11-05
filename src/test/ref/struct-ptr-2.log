@@ -54,38 +54,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant const char OFFS_X = 0
-__constant const char OFFS_Y = 1
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
-char *main::$1
-char main::$10
-char *main::$11
-char *main::$12
-char *main::$13
-char *main::$14
-char *main::$2
-number main::$3
-bool main::$4
-char *main::$6
-char *main::$7
-bool main::$8
-char main::$9
-__constant char * const main::SCREEN = (char *)$400
-char main::i
-char main::i#0
-char main::i#1
-char main::i#2
-char main::i1
-char main::i1#0
-char main::i1#1
-char main::i1#2
-struct Point *main::point_i
-struct Point *main::point_i#0
-struct Point *main::point_i1
-struct Point *main::point_i1#0
-__constant struct Point points[4] = { fill( 4, 0) }
 
 Adding number conversion cast (unumber) 4 in main::$3 = main::i#2 + 4
 Adding number conversion cast (unumber) main::$3 in main::$3 = main::i#2 + (unumber)4
@@ -211,20 +179,6 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-char main::$10 // 16.5
-char main::$3 // 22.0
-char main::$9 // 16.5
-char main::i
-char main::i#1 // 16.5
-char main::i#2 // 9.166666666666666
-char main::i1
-char main::i1#1 // 16.5
-char main::i1#2 // 11.0
-struct Point *main::point_i
-struct Point *main::point_i#0 // 3.6666666666666665
-struct Point *main::point_i1
-struct Point *main::point_i1#0 // 5.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -420,32 +374,9 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant const char OFFS_Y = 1
-void main()
-char main::$10 // reg byte y 16.5
-char main::$3 // reg byte a 22.0
-char main::$9 // reg byte y 16.5
-__constant char * const main::SCREEN = (char *) 1024
-char main::i
-char main::i#1 // reg byte x 16.5
-char main::i#2 // reg byte x 9.166666666666666
-char main::i1
-char main::i1#1 // reg byte x 16.5
-char main::i1#2 // reg byte x 11.0
-struct Point *main::point_i
-struct Point *main::point_i#0 // point_i zp[2]:4 3.6666666666666665
-struct Point *main::point_i1
-struct Point *main::point_i1#0 // point_i1 zp[2]:2 5.5
-__constant struct Point points[4] = { fill( 4, 0) }
 
-reg byte x [ main::i#2 main::i#1 ]
-reg byte x [ main::i1#2 main::i1#1 ]
-reg byte y [ main::$9 ]
-zp[2]:4 [ main::point_i#0 ]
-reg byte a [ main::$3 ]
-reg byte y [ main::$10 ]
-zp[2]:2 [ main::point_i1#0 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 1046
@@ -554,3 +485,10 @@ main: {
 .segment Data
   points: .fill 2*4, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:4 [ main::point_i#0 ]
+zp[2]:2 [ main::point_i1#0 ]
+
+Maximum zeropage register consumed: 4 (0x4)

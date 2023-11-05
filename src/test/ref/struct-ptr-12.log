@@ -27,19 +27,6 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant char OFFSET_STRUCT_POINT_X = 0
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char SIZEOF_STRUCT_POINT = 2
-void __start()
-void main()
-char *main::$0
-char *main::$1
-char *main::$2
-char *main::$3
-__constant char * const main::SCREEN = (char *)$400
-__loadstore volatile struct Point main::p
-__constant struct Point *main::q = &main::p
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = *main::$0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = *main::$1
@@ -98,8 +85,6 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
-void main()
-__loadstore volatile struct Point main::p
 
 Initial phi equivalence classes
 Added variable main::p to live range equivalence class [ main::p ]
@@ -172,16 +157,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
-__constant struct Point $0 = { x: 2, y: 3 }
-__constant char OFFSET_STRUCT_POINT_Y = 1
-__constant char SIZEOF_STRUCT_POINT = 2
-void main()
-__constant char * const main::SCREEN = (char *) 1024
-__loadstore volatile struct Point main::p // zp[2]:2
-__constant struct Point *main::q = &main::p
 
-zp[2]:2 [ main::p ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 36
@@ -231,3 +209,9 @@ main: {
 .segment Data
   __0: .byte 2, 3
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ main::p ]
+
+Maximum zeropage register consumed: 2 (0x2)

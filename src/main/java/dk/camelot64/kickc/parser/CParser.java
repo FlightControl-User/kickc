@@ -124,8 +124,9 @@ public class CParser {
      * In this way, all generated assets as part of the library are contained within this namespace
      * and can be called or used by other routines.
      */
-    public static final String PRAGMA_LIBRARY = "library";
+    public static final String PRAGMA_ASM_LIBRARY = "asm_library";
 
+    public static final String PRAGMA_ASM_IMPORT = "asm_import";
 
     /**
      * The Program.

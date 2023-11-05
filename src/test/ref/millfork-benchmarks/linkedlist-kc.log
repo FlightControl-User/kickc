@@ -420,300 +420,6 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
-__constant char OFFSET_STRUCT_NODE_NEXT = 0
-__constant char OFFSET_STRUCT_NODE_VALUE = 2
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-__constant char SIZEOF_STRUCT_NODE = 4
-unsigned int Ticks
-unsigned int Ticks#0
-unsigned int Ticks#1
-unsigned int Ticks#10
-unsigned int Ticks#11
-unsigned int Ticks#12
-unsigned int Ticks#13
-unsigned int Ticks#14
-unsigned int Ticks#15
-unsigned int Ticks#16
-unsigned int Ticks#17
-unsigned int Ticks#18
-unsigned int Ticks#19
-unsigned int Ticks#2
-unsigned int Ticks#20
-unsigned int Ticks#21
-unsigned int Ticks#22
-unsigned int Ticks#23
-unsigned int Ticks#24
-unsigned int Ticks#25
-unsigned int Ticks#26
-unsigned int Ticks#3
-unsigned int Ticks#4
-unsigned int Ticks#5
-unsigned int Ticks#6
-unsigned int Ticks#7
-unsigned int Ticks#8
-unsigned int Ticks#9
-void __start()
-struct node * alloc()
-struct node *alloc::$0
-unsigned int alloc::$1
-struct node *alloc::result
-struct node *alloc::result#0
-struct node *alloc::result#1
-struct node *alloc::return
-struct node *alloc::return#0
-struct node *alloc::return#1
-struct node *alloc::return#2
-struct node *alloc::return#3
-struct node *alloc::return#4
-void end()
-unsigned int free_
-unsigned int free_#0
-unsigned int free_#1
-unsigned int free_#10
-unsigned int free_#11
-unsigned int free_#12
-unsigned int free_#13
-unsigned int free_#14
-unsigned int free_#15
-unsigned int free_#16
-unsigned int free_#17
-unsigned int free_#18
-unsigned int free_#19
-unsigned int free_#2
-unsigned int free_#20
-unsigned int free_#21
-unsigned int free_#22
-unsigned int free_#23
-unsigned int free_#24
-unsigned int free_#25
-unsigned int free_#26
-unsigned int free_#27
-unsigned int free_#28
-unsigned int free_#29
-unsigned int free_#3
-unsigned int free_#30
-unsigned int free_#31
-unsigned int free_#32
-unsigned int free_#4
-unsigned int free_#5
-unsigned int free_#6
-unsigned int free_#7
-unsigned int free_#8
-unsigned int free_#9
-__constant struct node heap[$fa0] = { fill( $fa0, 0) }
-void init()
-__loadstore volatile unsigned int last_time
-void main()
-bool main::$4
-unsigned int main::$5
-bool main::$7
-char main::c
-char main::c#0
-char main::c#1
-char main::c#2
-char main::c#3
-char main::c#4
-char main::c#5
-char main::c#6
-char main::c#7
-char main::c#8
-unsigned int main::i
-unsigned int main::i#0
-unsigned int main::i#1
-unsigned int main::i#2
-unsigned int main::i#3
-void prepend(unsigned int x)
-struct node *prepend::$0
-struct node **prepend::$1
-unsigned int *prepend::$2
-struct node **prepend::$3
-unsigned int *prepend::$4
-struct node *prepend::new
-struct node *prepend::new#0
-struct node *prepend::new#1
-unsigned int prepend::x
-unsigned int prepend::x#0
-unsigned int prepend::x#1
-unsigned int prepend::x#2
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0
-char print_char::ch#1
-char print_char::ch#2
-char print_char::ch#3
-char *print_char_cursor
-char *print_char_cursor#0
-char *print_char_cursor#1
-char *print_char_cursor#10
-char *print_char_cursor#11
-char *print_char_cursor#12
-char *print_char_cursor#13
-char *print_char_cursor#14
-char *print_char_cursor#15
-char *print_char_cursor#16
-char *print_char_cursor#17
-char *print_char_cursor#18
-char *print_char_cursor#19
-char *print_char_cursor#2
-char *print_char_cursor#20
-char *print_char_cursor#21
-char *print_char_cursor#22
-char *print_char_cursor#23
-char *print_char_cursor#24
-char *print_char_cursor#25
-char *print_char_cursor#26
-char *print_char_cursor#27
-char *print_char_cursor#28
-char *print_char_cursor#29
-char *print_char_cursor#3
-char *print_char_cursor#30
-char *print_char_cursor#31
-char *print_char_cursor#32
-char *print_char_cursor#33
-char *print_char_cursor#34
-char *print_char_cursor#35
-char *print_char_cursor#36
-char *print_char_cursor#37
-char *print_char_cursor#38
-char *print_char_cursor#39
-char *print_char_cursor#4
-char *print_char_cursor#40
-char *print_char_cursor#41
-char *print_char_cursor#42
-char *print_char_cursor#43
-char *print_char_cursor#44
-char *print_char_cursor#45
-char *print_char_cursor#46
-char *print_char_cursor#47
-char *print_char_cursor#48
-char *print_char_cursor#49
-char *print_char_cursor#5
-char *print_char_cursor#50
-char *print_char_cursor#51
-char *print_char_cursor#6
-char *print_char_cursor#7
-char *print_char_cursor#8
-char *print_char_cursor#9
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0
-char *print_line_cursor#1
-char *print_line_cursor#10
-char *print_line_cursor#11
-char *print_line_cursor#12
-char *print_line_cursor#13
-char *print_line_cursor#14
-char *print_line_cursor#15
-char *print_line_cursor#16
-char *print_line_cursor#17
-char *print_line_cursor#18
-char *print_line_cursor#19
-char *print_line_cursor#2
-char *print_line_cursor#20
-char *print_line_cursor#21
-char *print_line_cursor#22
-char *print_line_cursor#23
-char *print_line_cursor#24
-char *print_line_cursor#25
-char *print_line_cursor#26
-char *print_line_cursor#27
-char *print_line_cursor#28
-char *print_line_cursor#29
-char *print_line_cursor#3
-char *print_line_cursor#30
-char *print_line_cursor#31
-char *print_line_cursor#32
-char *print_line_cursor#4
-char *print_line_cursor#5
-char *print_line_cursor#6
-char *print_line_cursor#7
-char *print_line_cursor#8
-char *print_line_cursor#9
-void print_ln()
-char *print_ln::$0
-bool print_ln::$1
-char *print_screen
-char *print_screen#0
-char *print_screen#1
-char *print_screen#2
-char *print_screen#3
-char *print_screen#4
-void print_uchar(char b)
-char print_uchar::$0
-number print_uchar::$2
-char print_uchar::b
-char print_uchar::b#0
-char print_uchar::b#1
-char print_uchar::b#2
-char print_uchar::b#3
-void print_uint(unsigned int w)
-char print_uint::$0
-char print_uint::$2
-unsigned int print_uint::w
-unsigned int print_uint::w#0
-unsigned int print_uint::w#1
-unsigned int print_uint::w#2
-struct node *root
-struct node *root#0
-struct node *root#1
-struct node *root#10
-struct node *root#11
-struct node *root#12
-struct node *root#13
-struct node *root#14
-struct node *root#15
-struct node *root#16
-struct node *root#17
-struct node *root#18
-struct node *root#19
-struct node *root#2
-struct node *root#20
-struct node *root#21
-struct node *root#22
-struct node *root#23
-struct node *root#24
-struct node *root#25
-struct node *root#26
-struct node *root#27
-struct node *root#28
-struct node *root#29
-struct node *root#3
-struct node *root#4
-struct node *root#5
-struct node *root#6
-struct node *root#7
-struct node *root#8
-struct node *root#9
-void start()
-__constant unsigned int * const start::LAST_TIME = &last_time
-unsigned int sum()
-unsigned int *sum::$0
-struct node **sum::$1
-unsigned int *sum::$2
-struct node **sum::$3
-bool sum::$4
-struct node *sum::current
-struct node *sum::current#0
-struct node *sum::current#1
-struct node *sum::current#2
-struct node *sum::current#3
-struct node *sum::current#4
-unsigned int sum::return
-unsigned int sum::return#0
-unsigned int sum::return#1
-unsigned int sum::return#2
-unsigned int sum::return#3
-unsigned int sum::return#4
-unsigned int sum::s
-unsigned int sum::s#0
-unsigned int sum::s#1
-unsigned int sum::s#2
-unsigned int sum::s#3
-unsigned int sum::s#4
-unsigned int sum::s#5
 
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#9 + $28
 Adding number conversion cast (unumber) 4 in print_uchar::$0 = print_uchar::b#2 >> 4
@@ -1198,73 +904,6 @@ print_uchar::@return: scope:[print_uchar]  from print_uchar::@1
 
 
 VARIABLE REGISTER WEIGHTS
-unsigned int Ticks
-unsigned int Ticks#0 // 101.0
-unsigned int Ticks#1 // 202.0
-void __start()
-struct node * alloc()
-unsigned int alloc::$1 // 200002.0
-struct node *alloc::result
-struct node *alloc::return
-struct node *alloc::return#0 // 27500.5
-struct node *alloc::return#2 // 20002.0
-void end()
-unsigned int free_
-unsigned int free_#14 // 8416.833333333332
-unsigned int free_#24 // 40200.600000000006
-__loadstore volatile unsigned int last_time // 18.454545454545453
-void main()
-unsigned int main::$5 // 101.0
-char main::c
-char main::c#1 // 151.5
-char main::c#7 // 16.833333333333332
-unsigned int main::i
-unsigned int main::i#1 // 1501.5
-unsigned int main::i#2 // 1001.0
-void prepend(unsigned int x)
-struct node *prepend::new
-struct node *prepend::new#1 // 6667.333333333333
-unsigned int prepend::x
-unsigned int prepend::x#0 // 1833.6666666666665
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // 20002.0
-char print_char::ch#1 // 20002.0
-char print_char::ch#2 // 202.0
-char print_char::ch#3 // 120104.0
-char *print_char_cursor
-char *print_char_cursor#27 // 110052.5
-char *print_char_cursor#28 // 4336.833333333333
-char *print_char_cursor#48 // 18.363636363636363
-char *print_line_cursor
-char *print_line_cursor#0 // 15001.5
-char *print_line_cursor#9 // 20002.0
-void print_ln()
-char *print_screen
-void print_uchar(char b)
-char print_uchar::$0 // 20002.0
-char print_uchar::$2 // 20002.0
-char print_uchar::b
-char print_uchar::b#0 // 2002.0
-char print_uchar::b#1 // 2002.0
-char print_uchar::b#2 // 5501.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // 701.0
-struct node *root
-struct node *root#12 // 2000.4999999999998
-struct node *root#22 // 1833.6666666666665
-void start()
-unsigned int sum()
-struct node *sum::current
-struct node *sum::current#1 // 2002.0
-struct node *sum::current#2 // 200002.0
-struct node *sum::current#3 // 67001.0
-unsigned int sum::return
-unsigned int sum::return#2 // 202.0
-unsigned int sum::s
-unsigned int sum::s#2 // 100001.0
-unsigned int sum::s#3 // 50025.75
 
 Initial phi equivalence classes
 [ main::c#7 main::c#1 ]
@@ -1526,7 +1165,7 @@ __start: {
 }
   // main
 main: {
-    .label __5 = 6
+    .label main__5 = 6
     .label i = $a
     // [6] call start
     jsr start
@@ -1606,7 +1245,7 @@ main: {
   __b6:
     // [16] main::$5 = sum::return#2
     // [17] print_char::ch#2 = (char)main::$5 -- vbuaa=_byte_vwuz1 
-    lda.z __5
+    lda.z main__5
     // [18] call print_char
     // [40] phi from main::@6 to print_char [phi:main::@6->print_char]
   print_char_from___b6:
@@ -1803,17 +1442,17 @@ end: {
 }
   // alloc
 alloc: {
-    .label __1 = 4
+    .label alloc__1 = 4
     .label return = 4
     // [53] alloc::$1 = free_#24 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z free_
     asl
-    sta.z __1
+    sta.z alloc__1
     lda.z free_+1
     rol
-    sta.z __1+1
-    asl.z __1
-    rol.z __1+1
+    sta.z alloc__1+1
+    asl.z alloc__1
+    rol.z alloc__1+1
     // [54] alloc::return#0 = heap + alloc::$1 -- pssz1=pssc1_plus_vwuz1 
     lda.z return
     clc
@@ -2039,96 +1678,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
-__constant char OFFSET_STRUCT_NODE_VALUE = 2
-__constant char RADIX::BINARY = 2
-__constant char RADIX::DECIMAL = $a
-__constant char RADIX::HEXADECIMAL = $10
-__constant char RADIX::OCTAL = 8
-unsigned int Ticks
-unsigned int Ticks#0 // Ticks zp[2]:4 101.0
-unsigned int Ticks#1 // Ticks_1 zp[2]:12 202.0
-void __start()
-struct node * alloc()
-unsigned int alloc::$1 // zp[2]:4 200002.0
-struct node *alloc::result
-struct node *alloc::return
-struct node *alloc::return#0 // return zp[2]:4 27500.5
-struct node *alloc::return#2 // return zp[2]:4 20002.0
-void end()
-unsigned int free_
-unsigned int free_#14 // free_ zp[2]:6 8416.833333333332
-unsigned int free_#24 // free_ zp[2]:6 40200.600000000006
-__constant struct node heap[$fa0] = { fill( $fa0, 0) }
-__loadstore volatile unsigned int last_time // zp[2]:14 18.454545454545453
-void main()
-unsigned int main::$5 // zp[2]:6 101.0
-char main::c
-char main::c#1 // reg byte x 151.5
-char main::c#7 // reg byte x 16.833333333333332
-unsigned int main::i
-unsigned int main::i#1 // i zp[2]:10 1501.5
-unsigned int main::i#2 // i zp[2]:10 1001.0
-void prepend(unsigned int x)
-struct node *prepend::new
-struct node *prepend::new#1 // new zp[2]:4 6667.333333333333
-unsigned int prepend::x
-unsigned int prepend::x#0 // x zp[2]:10 1833.6666666666665
-void print_char(char ch)
-char print_char::ch
-char print_char::ch#0 // reg byte a 20002.0
-char print_char::ch#1 // reg byte a 20002.0
-char print_char::ch#2 // reg byte a 202.0
-char print_char::ch#3 // reg byte a 120104.0
-char *print_char_cursor
-char *print_char_cursor#27 // print_char_cursor zp[2]:8 110052.5
-char *print_char_cursor#28 // print_char_cursor zp[2]:8 4336.833333333333
-char *print_char_cursor#48 // print_char_cursor zp[2]:8 18.363636363636363
-__constant const char print_hextab[] = "0123456789abcdef"z
-char *print_line_cursor
-char *print_line_cursor#0 // print_line_cursor zp[2]:10 15001.5
-char *print_line_cursor#9 // print_line_cursor zp[2]:10 20002.0
-void print_ln()
-char *print_screen
-__constant char *print_screen#0 = (char *) 1024 // print_screen
-void print_uchar(char b)
-char print_uchar::$0 // reg byte a 20002.0
-char print_uchar::$2 // reg byte x 20002.0
-char print_uchar::b
-char print_uchar::b#0 // reg byte x 2002.0
-char print_uchar::b#1 // reg byte x 2002.0
-char print_uchar::b#2 // reg byte x 5501.0
-void print_uint(unsigned int w)
-unsigned int print_uint::w
-unsigned int print_uint::w#0 // w zp[2]:12 701.0
-struct node *root
-struct node *root#12 // root zp[2]:2 2000.4999999999998
-struct node *root#22 // root zp[2]:2 1833.6666666666665
-void start()
-__constant unsigned int * const start::LAST_TIME = &last_time
-unsigned int sum()
-struct node *sum::current
-struct node *sum::current#1 // current zp[2]:2 2002.0
-struct node *sum::current#2 // current zp[2]:2 200002.0
-struct node *sum::current#3 // current zp[2]:2 67001.0
-unsigned int sum::return
-unsigned int sum::return#2 // return zp[2]:6 202.0
-unsigned int sum::s
-unsigned int sum::s#2 // s zp[2]:6 100001.0
-unsigned int sum::s#3 // s zp[2]:6 50025.75
 
-reg byte x [ main::c#7 main::c#1 ]
-zp[2]:2 [ root#22 root#12 sum::current#3 sum::current#1 sum::current#2 ]
-zp[2]:6 [ sum::s#3 sum::s#2 sum::return#2 main::$5 free_#24 free_#14 ]
-reg byte a [ print_char::ch#3 print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-zp[2]:8 [ print_char_cursor#27 print_char_cursor#48 print_char_cursor#28 ]
-zp[2]:10 [ print_line_cursor#9 print_line_cursor#0 main::i#2 main::i#1 prepend::x#0 ]
-reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-zp[2]:14 [ last_time ]
-zp[2]:4 [ Ticks#0 alloc::return#2 prepend::new#1 alloc::return#0 alloc::$1 ]
-zp[2]:12 [ Ticks#1 print_uint::w#0 ]
-reg byte a [ print_uchar::$0 ]
-reg byte x [ print_uchar::$2 ]
 
+Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
 Score: 14167
@@ -2177,7 +1729,7 @@ __start: {
 }
   // main
 main: {
-    .label __5 = 6
+    .label main__5 = 6
     .label i = $a
     // start()
     // [6] call start
@@ -2241,7 +1793,7 @@ main: {
     // [16] main::$5 = sum::return#2
     // print_char((byte)sum())
     // [17] print_char::ch#2 = (char)main::$5 -- vbuaa=_byte_vwuz1 
-    lda.z __5
+    lda.z main__5
     // [18] call print_char
     // [40] phi from main::@6 to print_char [phi:main::@6->print_char]
     // [40] phi print_char_cursor#27 = print_char_cursor#48 [phi:main::@6->print_char#0] -- register_copy 
@@ -2434,18 +1986,18 @@ end: {
 }
   // alloc
 alloc: {
-    .label __1 = 4
+    .label alloc__1 = 4
     .label return = 4
     // heap + free_
     // [53] alloc::$1 = free_#24 << 2 -- vwuz1=vwuz2_rol_2 
     lda.z free_
     asl
-    sta.z __1
+    sta.z alloc__1
     lda.z free_+1
     rol
-    sta.z __1+1
-    asl.z __1
-    rol.z __1+1
+    sta.z alloc__1+1
+    asl.z alloc__1
+    rol.z alloc__1+1
     // [54] alloc::return#0 = heap + alloc::$1 -- pssz1=pssc1_plus_vwuz1 
     lda.z return
     clc
@@ -2571,3 +2123,15 @@ print_uchar: {
   print_hextab: .text "0123456789abcdef"
   heap: .fill 4*$fa0, 0
 
+
+ZERO PAGE TABLE
+
+zp[2]:2 [ root#22 root#12 sum::current#3 sum::current#1 sum::current#2 ]
+zp[2]:6 [ sum::s#3 sum::s#2 sum::return#2 main::$5 free_#24 free_#14 ]
+zp[2]:8 [ print_char_cursor#27 print_char_cursor#48 print_char_cursor#28 ]
+zp[2]:10 [ print_line_cursor#9 print_line_cursor#0 main::i#2 main::i#1 prepend::x#0 ]
+zp[2]:14 [ last_time ]
+zp[2]:4 [ Ticks#0 alloc::return#2 prepend::new#1 alloc::return#0 alloc::$1 ]
+zp[2]:12 [ Ticks#1 print_uint::w#0 ]
+
+Maximum zeropage register consumed: 14 (0xe)
