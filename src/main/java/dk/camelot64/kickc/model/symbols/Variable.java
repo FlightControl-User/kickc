@@ -298,6 +298,14 @@ public class Variable implements Symbol {
       return Kind.LOAD_STORE.equals(getKind());
    }
 
+   public boolean isAsmExportParameter() {
+      Procedure procedure = this.getContainingProcedure();
+      if(procedure != null)
+         return procedure.isAsmExported() && procedure.getParameters().contains(this);
+      else
+         return false;
+   }
+
    public boolean isKindIntermediate() {
       return Kind.INTERMEDIATE.equals(getKind());
    }

@@ -58,6 +58,17 @@ public class Procedure extends Scope {
       this.asmLibrary = asmLibrary;
    }
 
+   private boolean asmExported;
+
+   public boolean isAsmExported() {
+      return asmExported;
+   }
+
+   public void setAsmExported(boolean asmExported) {
+      this.asmExported = asmExported;
+   }
+
+
    /**
     * The bank that the procedure code is placed in.
     * Used to decide whether to produce near, close or far call code when generating calls.

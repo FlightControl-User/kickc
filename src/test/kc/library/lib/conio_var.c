@@ -1,6 +1,6 @@
 
 #pragma link("conio.ld")
-#pragma encoding(petscii_mixed)
+#pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 #pragma asm_library("conio_var")
 #pragma asm_export("conio_var", __varcall, __conio_var_start, conio_x16_init)

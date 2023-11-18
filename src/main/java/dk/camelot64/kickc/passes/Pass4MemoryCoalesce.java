@@ -112,24 +112,16 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
 
       Procedure proc1 = program.getScope().getProcedure((ProcedureRef)threads1.toArray()[0]);
       Procedure proc2 = program.getScope().getProcedure((ProcedureRef)threads2.toArray()[0]);
-      if(program.isProcedureAsmExport(proc1.getFullName()) || program.isProcedureAsmExport(proc2.getFullName()) ) {
+      if(proc1.isAsmExported() || proc2.isAsmExported()) {
          return true;
       } else {
          return threads1.equals(threads2);
       }
    }
 
-   private static boolean isExportParameter(VariableRef varRef, Program program) {
+   private static boolean isAsmExportParameter(VariableRef varRef, Program program) {
       Variable variable = program.getScope().getVariable(varRef);
-      ScopeRef scopeRef = variable.getScope().getRef();
-      if (scopeRef instanceof ProcedureRef) {
-         if (program.isProcedureAsmExport(scopeRef.getFullName())) {
-            Procedure procedure = program.getScope().getProcedure((ProcedureRef)scopeRef);
-            if(procedure.getParameters().contains(variable))
-               return true;
-         }
-      }
-      return false;
+      return variable.isAsmExportParameter();
    }
 
    /**
@@ -144,9 +136,9 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     */
    private static boolean canCoalesceExports(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
       for(VariableRef varRef : ec1.getVariables()) {
-         if(isExportParameter(varRef, program)) {
+         if(isAsmExportParameter(varRef, program)) {
             for(VariableRef varRef2 : ec2.getVariables()) {
-               if(isExportParameter(varRef2, program))
+               if(isAsmExportParameter(varRef2, program))
                   return false;
             }
          }

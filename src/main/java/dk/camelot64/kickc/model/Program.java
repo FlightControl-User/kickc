@@ -730,6 +730,7 @@ public class Program {
       procedure.setAsmLibrary(asmLibrary.getFullName());
       procedure.setDeclaredExtern(false);
       procedure.setDeclaredInline(false);
+      procedure.setAsmExported(true);
    }
 
 }
