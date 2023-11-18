@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.model.symbols;
 
 import dk.camelot64.kickc.model.Comment;
+import dk.camelot64.kickc.model.Directive;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -46,15 +47,15 @@ public class Procedure extends Scope {
    /** The source of the procedure definition. */
    private StatementSource definitionSource;
 
-   /** The library where the function resides */
-   private String library;
+   /** The .asm library where the procedure resides in compiled form. */
+   private String asmLibrary;
 
-   public String getLibrary() {
-      return library;
+   public String getAsmLibrary() {
+      return asmLibrary;
    }
 
-   public void setLibrary(String library) {
-      this.library = library;
+   public void setAsmLibrary(String asmLibrary) {
+      this.asmLibrary = asmLibrary;
    }
 
    /**
@@ -133,7 +134,7 @@ public class Procedure extends Scope {
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
-      this.library = null;
+      this.asmLibrary = null;
    }
 
    public StatementSource getDefinitionSource() {
@@ -207,6 +208,10 @@ public class Procedure extends Scope {
       this.parameterNames = new ArrayList<>();
       for(Variable parameter : parameters) {
          parameterNames.add(parameter.getLocalName());
+         if(parameter.getRegister() instanceof Directive.Register.MemZp) {
+            if (((Directive.MemZp) parameter.getRegister()).zp != null)
+               this.addReservedZp(((Directive.MemZp) parameter.getRegister()).zp);
+         }
       }
    }
 
@@ -272,6 +277,10 @@ public class Procedure extends Scope {
     */
    public void setReservedZps(List<Integer> reservedZps) {
       this.reservedZps = reservedZps;
+   }
+
+   public void addReservedZp(Integer reservedZp) {
+      this.reservedZps.add(reservedZp);
    }
 
    /**

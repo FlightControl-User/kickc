@@ -171,7 +171,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testNesConio() throws IOException {
-      compileAndCompare("examples/nes/nes-conio.c");
+      compileAndCompare("examples/nes/nes-conio-stack.c");
    }
 
    @Test
@@ -241,7 +241,7 @@ public class TestProgramsThorough extends TestPrograms {
 
    @Test
    public void testAtariXlConioTest() throws IOException {
-      compileAndCompare("examples/atarixl/atarixl-conio.c");
+      compileAndCompare("examples/atarixl/atarixl-conio-stack.c");
    }
 
    @Test

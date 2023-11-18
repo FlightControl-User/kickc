@@ -62,6 +62,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
          // Copy Resource Files
          for(Path asmResourceFile : getProgram().getAsmResourceFiles()) {
             File binFile = getTmpFile(tmpDir, asmResourceFile.getFileName().toString());
+            getLog().append("Preparing to copy " + asmResourceFile.toString() + " to " + binFile.toPath());
             Files.copy(asmResourceFile, binFile.toPath());
          }
       } catch(IOException e) {

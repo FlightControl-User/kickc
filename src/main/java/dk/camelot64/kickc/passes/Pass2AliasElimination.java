@@ -130,8 +130,16 @@ public class Pass2AliasElimination extends Pass2SsaOptimization {
                      // Alias assignment
                      VariableRef alias = (VariableRef) assignment.getrValue2();
                      List<VarAssignments.VarAssignment> assignments = VarAssignments.get(alias, program.getGraph(), program.getScope());
+
+                     /* TODO: Sven; Here I need to build the logic to evaluate that if a var has
+                              never been assigned, that it only accepts to continue if the procedure
+                              is exported.
+                              Instead of continue always, the throw exception is to be done when
+                              the assignment.size() == 0 and the procedure is exported.
+                              :throw new InternalError("Error! Var is never assigned! " + alias);:
+                      */
                      if(assignments.size() == 0)
-                        throw new InternalError("Error! Var is never assigned! " + alias);
+                        continue;
                      else if(assignments.size() > 1)
                         // Multiple assignments exist
                         continue;

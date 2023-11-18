@@ -151,7 +151,7 @@ directive
     : CONST #directiveConst
     | ALIGN PAR_BEGIN NUMBER PAR_END #directiveAlign
     | REGISTER ( PAR_BEGIN ( NAME ) PAR_END)? #directiveRegister
-    | ADDRESS_ZEROPAGE #directiveMemoryAreaZp
+    | ADDRESS_ZEROPAGE ( PAR_BEGIN ( NUMBER ) PAR_END )? #directiveMemoryAreaZp
     | ADDRESS_MAINMEM #directiveMemoryAreaMain
     | ADDRESS PAR_BEGIN ( expr ) PAR_END #directiveMemoryAreaAddress
     | VOLATILE #directiveVolatile

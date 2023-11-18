@@ -19,3 +19,5 @@ kickc.iml
 */workspace.xml
 /gen/*
 **/fragment/cache/*
+/src/test/kc/library/.target/
+/src/test/kc/library/lib/.target/

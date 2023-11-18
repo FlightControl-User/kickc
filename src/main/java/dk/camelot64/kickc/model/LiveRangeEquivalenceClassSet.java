@@ -61,7 +61,7 @@ public class LiveRangeEquivalenceClassSet {
    }
 
    /**
-    * Consolidates two live range equivalence calsses into one.
+    * Consolidates two live range equivalence classes into one.
     * All variables and live ranges from the other class is added to the first one - and the other one is deleted.
     *
     * @param equivalenceClass The first live range equivalence class.

@@ -3,7 +3,7 @@ package dk.camelot64.kickc.passes;
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.SourceLoader;
-import dk.camelot64.kickc.asm.AsmImport;
+import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.operators.*;
@@ -324,14 +324,22 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             return null;
          }
          case CParser.PRAGMA_ASM_LIBRARY -> { // Defines that the result is an asm routine or capability library instead of a program.
-            this.asmLibrary = pragmaParamName(pragmaParamSingle(ctx));
+            this.asmLibrary = pragmaParamString(pragmaParamSingle(ctx));
             program.setAsmLibrary(this.asmLibrary);
+         }
+         case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the asm_library.
+            String libraryName = pragmaParamString(pragmaParamFirst(ctx));
+            Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
+            List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
+
+            program.addAsmExportProcedures(libraryName, callingConvention, procedures);
          }
          case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
             String libraryName = pragmaParamString(pragmaParamFirst(ctx));
-            List<String> procedures = pragmaParamAsmImportProcedures(ctx.pragmaParam(), libraryName);
+            Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
+            List<String> procedures = pragmaParamAsmImportProcedures(ctx.pragmaParam());
 
-            program.addAsmImportProcedures(libraryName, procedures);
+            program.addAsmImportProcedures(libraryName, callingConvention, procedures);
          }
          default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
@@ -461,9 +469,30 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     * @param libraryFunctionParams The library function params
     * @return The list of parsed function parameters
     */
-   private List<String> pragmaParamAsmImportProcedures(List<KickCParser.PragmaParamContext> libraryParams, String libraryName) {
+   private List<String> pragmaParamAsmImportProcedures(List<KickCParser.PragmaParamContext> libraryParams) {
       List<String> procedures = new ArrayList<>();
-      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(1, libraryParams.size())) {
+      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(2, libraryParams.size())) {
+         if(reserveCtx instanceof KickCParser.PragmaParamNameContext) {
+            final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
+            // Only a single reserved address
+            String procedureName = name.getText();
+            procedures.add(procedureName);
+         } else {
+            throw new CompileError("Expected a NAME parameter. Found '" + reserveCtx.getText() + "'.", new StatementSource(reserveCtx.getParent()));
+         }
+      }
+      return procedures;
+   }
+
+   /**
+    * Parse all the function names from the library export function list, delimited by comma.
+    *
+    * @param libraryParams The library function params
+    * @return The list of parsed function parameters
+    */
+   private List<String> pragmaParamAsmExportProcedures(List<KickCParser.PragmaParamContext> libraryParams) {
+      List<String> procedures = new ArrayList<>();
+      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(2, libraryParams.size())) {
          if(reserveCtx instanceof KickCParser.PragmaParamNameContext) {
             final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
             // Only a single reserved address
@@ -503,7 +532,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
       String procedureName = varDecl.getVarName();
       Procedure procDeclared = (Procedure)program.getScope().getSymbol(new SymbolRef(procedureName));
-      AsmImport asmImport = this.program.isProcedureInAsmImport(procedureName);
+      AsmLibrary asmImport = this.program.isProcedureInAsmImport(procedureName);
 
       // We skip the procedure definition if:
       //  - it is already defined in an asm library.
@@ -580,14 +609,21 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
          procedure = (Procedure) existingSymbol;
       } else {
-         AsmImport asmImport = this.program.isProcedureInAsmImport(procedure.getFullName());
+         AsmLibrary asmImport = this.program.isProcedureInAsmImport(procedure.getFullName());
          if(asmImport != null)
             this.program.setProcedureAsAsmImport(procedure, asmImport);
          program.getScope().add(procedure);
          program.createProcedureCompilation(procedure.getRef());
       }
 
-      if(procedure.isDeclaredExtern() && !defineProcedure) {
+      // TODO: remove the library dependency and rework to one routine call.
+      AsmLibrary asmExport = this.program.getAsmExportLibrary(procedure);
+      if(asmExport != null)
+         this.program.setProcedureAsAsmExport(procedure, asmExport);
+
+
+//      if(procedure.isDeclaredExtern() && !defineProcedure) {
+      if(procedure.isDeclaredExtern() && !defineProcedure && existingSymbol == null) {
 
          /** This is an almost exact copy of a procedure definition.
           * When a procedure is defined external, the required control blocks are to be allocated
@@ -627,7 +663,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if (parameter.name == null)
                throw new CompileError("Illegal unnamed parameter.", statementSource);
 
-            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, parameter.directives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
             final Variable paramVar = varBuilder.build();
             parameterList.add(paramVar);
          }
@@ -730,7 +766,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public Object visitParameterDeclTypeDeclarator(KickCParser.ParameterDeclTypeDeclaratorContext ctx) {
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
-      ParameterDecl paramDecl = new ParameterDecl(varDecl.getVarName(), varDecl.getEffectiveType());
+      ParameterDecl paramDecl = new ParameterDecl(varDecl.getVarName(), varDecl.getEffectiveType(), varDecl.getDeclDirectives());
       varDecl.exitType();
       return paramDecl;
    }
@@ -738,12 +774,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    @Override
    public Object visitParameterDeclTypeName(KickCParser.ParameterDeclTypeNameContext ctx) {
       SymbolType paramType = (SymbolType) this.visit(ctx.typeName());
-      return new ParameterDecl(null, paramType);
+      return new ParameterDecl(null, paramType, null);
    }
 
    @Override
    public Object visitParameterDeclList(KickCParser.ParameterDeclListContext ctx) {
-      return new ParameterDecl(null, SymbolType.PARAM_LIST);
+      return new ParameterDecl(null, SymbolType.PARAM_LIST, null);
    }
 
    @Override
@@ -976,10 +1012,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    static class ParameterDecl {
       final public String name;
       final public SymbolType type;
+      final public List<Directive> directives;
 
-      public ParameterDecl(String name, SymbolType type) {
+      public ParameterDecl(String name, SymbolType type, List<Directive> directives) {
          this.name = name;
          this.type = type;
+         this.directives = directives;
       }
    }
 
@@ -1339,7 +1377,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             Bank bank = new Bank(directiveBank.getBankArea(), directiveBank.getBankNumber());
             procedure.setBank(bank);
          } else if(directive instanceof Directive.Library) {
-            procedure.setLibrary(((Directive.Library) directive).getLibrary());
+            procedure.setAsmLibrary(((Directive.Library) directive).getLibrary());
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1439,7 +1477,16 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    @Override
    public Directive visitDirectiveMemoryAreaZp(KickCParser.DirectiveMemoryAreaZpContext ctx) {
-      return new Directive.MemZp();
+      String zpText = ctx.NUMBER().getText();
+      if(zpText != null)
+         try {
+            Number zpNumber = NumberParser.parseLiteral(zpText);
+            return new Directive.MemZp(zpNumber.intValue());
+         } catch(NumberFormatException e) {
+            throw  new CompileError(e.getMessage(), new StatementSource(ctx));
+         }
+      else
+         return new Directive.MemZp();
    }
 
    @Override

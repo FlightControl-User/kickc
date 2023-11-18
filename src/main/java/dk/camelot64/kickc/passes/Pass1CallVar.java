@@ -1,8 +1,6 @@
 package dk.camelot64.kickc.passes;
 
 import dk.camelot64.kickc.model.Comment;
-import dk.camelot64.kickc.model.ControlFlowBlock;
-import dk.camelot64.kickc.model.Graph;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.*;
 import dk.camelot64.kickc.model.symbols.Procedure;
@@ -87,6 +85,7 @@ public class Pass1CallVar extends Pass2SsaOptimization {
                   for(int i = 0; i < parameterDefs.size(); i++) {
                      final RValue parameterVal = call.getParameters().get(i);
                      final Variable parameterDef = parameterDefs.get(i);
+                     parameterDef.setAsmLibrary(procedure.getAsmLibrary());
                      stmtIt.add(new StatementAssignment(parameterDef.getVariableRef(), parameterVal, false, source, comments));
                      comments = Comment.NO_COMMENTS;
                   }

@@ -56,6 +56,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
                   canCoalesceSegments(ec1, ec2, program) &&
                   canCoalesceVolatile(ec1, ec2, program) &&
                   canCoalesceThreads(ec1, ec2, threadHeads, program) &&
+//                  canCoalesceExports(ec1, ec2, program) &&
                   canCoalesceClobber(ec1, ec2, unknownFragments, program);
    }
 
@@ -85,6 +86,8 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       return dataSegment1.equals(dataSegment2);
    }
 
+
+
    /**
     * Determines if two live range equivalence classes can be coalesced without cross-thread clobber.
     * This is possible if they are both only called from the same thread head.
@@ -105,7 +108,51 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       if(threads1.isEmpty() || threads2.isEmpty()) {
          return true;
       }
-      return threads1.equals(threads2);
+
+
+      Procedure proc1 = program.getScope().getProcedure((ProcedureRef)threads1.toArray()[0]);
+      Procedure proc2 = program.getScope().getProcedure((ProcedureRef)threads2.toArray()[0]);
+      if(program.isProcedureAsmExport(proc1.getFullName()) || program.isProcedureAsmExport(proc2.getFullName()) ) {
+         return true;
+      } else {
+         return threads1.equals(threads2);
+      }
+   }
+
+   private static boolean isExportParameter(VariableRef varRef, Program program) {
+      Variable variable = program.getScope().getVariable(varRef);
+      ScopeRef scopeRef = variable.getScope().getRef();
+      if (scopeRef instanceof ProcedureRef) {
+         if (program.isProcedureAsmExport(scopeRef.getFullName())) {
+            Procedure procedure = program.getScope().getProcedure((ProcedureRef)scopeRef);
+            if(procedure.getParameters().contains(variable))
+               return true;
+         }
+      }
+      return false;
+   }
+
+   /**
+    * Determines if two live range equivalence classes can be coalesced when exported.
+    * This is possible if they are both exported and input parameters.
+    *
+    * @param ec1 One equivalence class
+    * @param ec2 Another equivalence class
+    * @param threadHeads The heads (in the call graph) from each thread in the program
+    * @param program The program
+    * @return True if the two equivalence classes can be coalesced into one without problems.
+    */
+   private static boolean canCoalesceExports(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
+      for(VariableRef varRef : ec1.getVariables()) {
+         if(isExportParameter(varRef, program)) {
+            for(VariableRef varRef2 : ec2.getVariables()) {
+               if(isExportParameter(varRef2, program))
+                  return false;
+            }
+         }
+      }
+
+      return true;
    }
 
    /**
@@ -170,10 +217,14 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
          int zp = ((Registers.RegisterZpMem) register1).getZp();
          if(program.getReservedZps().contains(zp))
             return false;
+         if(register1.isAddressHardcoded())
+            return false;
       }
       if(register2 instanceof Registers.RegisterZpMem) {
          int zp = ((Registers.RegisterZpMem) register2).getZp();
          if(program.getReservedZps().contains(zp))
+            return false;
+         if(register2.isAddressHardcoded())
             return false;
       }
       return true;

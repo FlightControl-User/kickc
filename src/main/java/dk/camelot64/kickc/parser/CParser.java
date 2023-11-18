@@ -127,6 +127,7 @@ public class CParser {
     public static final String PRAGMA_ASM_LIBRARY = "asm_library";
 
     public static final String PRAGMA_ASM_IMPORT = "asm_import";
+    public static final String PRAGMA_ASM_EXPORT = "asm_export";
 
     /**
      * The Program.

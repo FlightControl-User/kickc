@@ -249,7 +249,9 @@ public class Compiler {
       new Pass1AssertNoLValueIntermediate(program).execute();
       new PassNAddTypeConversionAssignment(program, true).execute();
       new Pass1AddressOfHandling(program).execute();
+
       new Pass1AsmUsesHandling(program).execute();
+
       new Pass1AssertProcedureCallParameters(program).execute();
       new Pass1ModifiedVarsAnalysis(program).execute();
       new Pass1CallStackVarPrepare(program).execute();
@@ -747,8 +749,10 @@ public class Compiler {
 
    private void pass5GenerateAndOptimizeAsm() {
 
-      getLog().append("\nASSEMBLER BEFORE OPTIMIZATION");
-      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      if(getLog().isVerboseAsm()) {
+         getLog().append("\nASSEMBLER BEFORE OPTIMIZATION");
+         getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      }
 
       getLog().append("ASSEMBLER OPTIMIZATIONS");
       List<Pass5AsmOptimization> pass5Optimizations = new ArrayList<>();
@@ -769,8 +773,10 @@ public class Compiler {
                getLog().append("Succesful ASM optimization " + optimization.getClass().getSimpleName());
                asmOptimized = true;
                if(getLog().isVerboseAsmOptimize()) {
-                  getLog().append("ASSEMBLER");
-                  getLog().append(program.getAsm().toString());
+                  if(getLog().isVerboseAsm()) {
+                     getLog().append("ASSEMBLER");
+                     getLog().append(program.getAsm().toString());
+                  }
                }
             }
          }
@@ -786,9 +792,11 @@ public class Compiler {
       getLog().append("\nFINAL SYMBOL TABLE");
       getLog().append(program.getScope().toStringVars(program, false, false));
 
-      getLog().append("\nFINAL ASSEMBLER");
-      getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
-      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+      if(getLog().isVerboseAsm()) {
+         getLog().append("\nFINAL ASSEMBLER");
+         getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
+         getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+      }
 
       getLog().append("\nZERO PAGE TABLE");
       getLog().append(program.getScope().toStringVars(program, true, true));

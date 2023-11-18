@@ -287,13 +287,17 @@ public class AsmFormat {
    public static String getAsmSymbolName(Program program, Symbol symbol, ScopeRef codeScopeRef) {
       ScopeRef symbolScopeRef = symbol.getScope().getRef();
       String asmName = symbol.getLocalName();
-      if(symbol instanceof Variable && ((Variable) symbol).getAsmName() != null) {
-         asmName = ((Variable) symbol).getAsmName();
+      String asmLibrary = "";
+      if(symbol instanceof Variable boundVariable) {
+         if (boundVariable.getAsmName() != null) {
+               asmName = boundVariable.getAsmName();
+               asmLibrary = boundVariable.getAsmLibrary();
+         }
       }
       if(!symbolScopeRef.equals(codeScopeRef)) {
-         if(symbolScopeRef.getFullName().length() > 0)
+         if(!symbolScopeRef.getFullName().isEmpty())
             // Reference to symbol in another scope
-            return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+            return asmFix2(asmLibrary + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
          else {
             // Check if the local code scope has a symbol with the same name
             final Scope codeScope = program.getScope().getScope(codeScopeRef);
@@ -303,7 +307,7 @@ public class AsmFormat {
             else
                // Implicit reference to global symbol
                if (symbol instanceof Procedure) {
-                  String namespace = ((Procedure)symbol).getLibrary();
+                  String namespace = ((Procedure)symbol).getAsmLibrary();
                   if (namespace != null)
                      asmName = namespace + "." + asmName;
                }
@@ -312,7 +316,7 @@ public class AsmFormat {
       } else {
          // Reference to local symbol
          if (symbol instanceof Procedure) {
-            String namespace = ((Procedure)symbol).getLibrary();
+            String namespace = ((Procedure)symbol).getAsmLibrary();
             if (namespace != null)
                asmName = namespace + "." + asmName;
          }

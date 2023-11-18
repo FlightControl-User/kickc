@@ -2,7 +2,7 @@ package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.OutputFileManager;
-import dk.camelot64.kickc.asm.AsmImport;
+import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
@@ -110,9 +110,14 @@ public class Program {
    private String asmLibrary;
 
    /**
-    * Defines the asm source to be imported with extern __stackcall functions.
+    * Defines the asm source to be imported with the defined procedures.
     */
-   private Map<String, AsmImport> asmImports;
+   private Map<String, AsmLibrary> asmImports;
+
+   /**
+    * Defines the asm source to be exported with the defined procedures.
+    */
+   private Map<String, AsmLibrary> asmExports;
 
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
    public Program() {
@@ -127,6 +132,7 @@ public class Program {
       this.reservedZps = new ArrayList<>();
       this.procedureCompilations = new ArrayList<>();
       this.asmImports = new LinkedHashMap<>();
+      this.asmExports = new LinkedHashMap<>();
    }
 
    /**
@@ -195,7 +201,11 @@ public class Program {
    public String prettyControlFlowGraph() {
       StringBuilder graphPretty = new StringBuilder();
       for(ProcedureCompilation procedureCompilation : getProcedureCompilations()) {
-         graphPretty.append(procedureCompilation.getGraph().toString(this));
+         if(procedureCompilation.getGraph() != null) {
+            graphPretty.append(procedureCompilation.getGraph().toString(this));
+         } else {
+            graphPretty.append(procedureCompilation.toString()).append(": null");
+         }
       }
       return graphPretty.toString();
    }
@@ -617,33 +627,34 @@ public class Program {
       return entryPointBlocks;
    }
 
-   public Map<String, AsmImport> getAsmImports() {
+   public Map<String, AsmLibrary> getAsmImports() {
       return asmImports;
    }
 
-   public void setAsmImports(Map<String, AsmImport> asmImports) {
+   public void setAsmImports(Map<String, AsmLibrary> asmImports) {
       this.asmImports = asmImports;
    }
 
-   public void addAsmImportProcedures(String asmImport, List<String> procedures) {
+
+   public void addAsmImportProcedures(String asmImport, Procedure.CallingConvention callingConvention, List<String> procedures) {
       Path asmImportResource = Paths.get(asmImport + ".asm").toAbsolutePath();
       String asmImportName = Paths.get(asmImport).getFileName().toString();
 
-      AsmImport library = this.asmImports.get(asmImportName);
+      AsmLibrary library = this.asmImports.get(asmImportName);
 
       if(library == null) {
-         this.asmImports.put(asmImportName, new AsmImport(asmImportName, asmImportResource));
+         this.asmImports.put(asmImportName, new AsmLibrary(asmImportName, asmImportResource));
          this.addAsmResourceFile(asmImportResource);
       }
       for(String procedureName : procedures) {
-         this.asmImports.get(asmImportName).addProcedure(procedureName);
+         this.asmImports.get(asmImportName).addProcedure(procedureName, callingConvention);
       }
    }
 
-   public AsmImport isProcedureInAsmImport(String procedureName) {
-      Map<String, AsmImport> asmImports = this.getAsmImports();
+   public AsmLibrary isProcedureInAsmImport(String procedureName) {
+      Map<String, AsmLibrary> asmImports = this.getAsmImports();
       for (String asmImportKey : asmImports.keySet()) {
-         AsmImport library = asmImports.get(asmImportKey);
+         AsmLibrary library = asmImports.get(asmImportKey);
          if (library.hasProcedure(procedureName)) {
             return library;
          }
@@ -651,16 +662,70 @@ public class Program {
    return null;
    }
 
-   public void setProcedureAsAsmImport(Procedure procedure, AsmImport asmImport) {
+   public void setProcedureAsAsmImport(Procedure procedure, AsmLibrary asmImport) {
       // Here we check if the procedure declaration is already included in the asm import.
       // If yes, the procedure should:,
       //   - have a stackcall calling convention
       //   - be external
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
-      procedure.setCallingConvention(Procedure.CallingConvention.STACK_CALL);
-      procedure.setLibrary(asmImport.getFullName());
+      procedure.setCallingConvention(asmImport.getProcedureCallingConvention(procedure.getFullName()));
+      procedure.setAsmLibrary(asmImport.getFullName());
       procedure.setDeclaredExtern(true);
       procedure.setDeclaredInline(false);
    }
+   public Map<String, AsmLibrary> getAsmExports() {
+      return asmExports;
+   }
+
+   public void addAsmExportProcedures(String asmExport, Procedure.CallingConvention callingConvention, List<String> procedures) {
+      Path asmExportResource = Paths.get(asmExport + ".asm").toAbsolutePath();
+      String asmExportName = Paths.get(asmExport).getFileName().toString();
+
+      AsmLibrary library = this.asmExports.get(asmExportName);
+
+      if(library == null) {
+         this.asmExports.put(asmExportName, new AsmLibrary(asmExportName, asmExportResource));
+//         this.addAsmResourceFile(asmExportResource); // Not yet, only when designing the multiple exports from one source file.
+      }
+      for(String procedureName : procedures) {
+         this.asmExports.get(asmExportName).addProcedure(procedureName, callingConvention);
+      }
+   }
+
+   public boolean isProcedureAsmExport(String procedureName) {
+      Map<String, AsmLibrary> asmExports = this.getAsmExports();
+      for (String asmExportKey : asmExports.keySet()) {
+         AsmLibrary library = asmExports.get(asmExportKey);
+         if (library.hasProcedure(procedureName)) {
+            return true;
+         }
+      }
+      return false;
+   }
+
+   public AsmLibrary getAsmExportLibrary(Procedure procedure) {
+      Map<String, AsmLibrary> asmExports = this.getAsmExports();
+      for (String asmExportKey : asmExports.keySet()) {
+         AsmLibrary library = asmExports.get(asmExportKey);
+         if (library.hasProcedure(procedure.getFullName())) {
+            return library;
+         }
+      }
+      return null;
+   }
+
+   public void setProcedureAsAsmExport(Procedure procedure, AsmLibrary asmLibrary) {
+      // Here we check if the procedure declaration is already included in the asm export.
+      // If yes, the procedure should:,
+      //   - have a stackcall or varcall calling convention
+      //   - be external
+      //   - not inlined
+      //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
+      procedure.setCallingConvention(asmLibrary.getProcedureCallingConvention(procedure.getFullName()));
+      procedure.setAsmLibrary(asmLibrary.getFullName());
+      procedure.setDeclaredExtern(false);
+      procedure.setDeclaredInline(false);
+   }
+
 }

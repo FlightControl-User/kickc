@@ -94,7 +94,13 @@ public class Directive {
 
    /** Variable __zp */
    public static class MemZp extends Directive {
-      public MemZp() { super("__zp"); }
+      public Integer zp;
+      public MemZp(Integer zp) {
+         super("__zp");
+         this.zp = zp;
+      }
+
+      public MemZp() {super( "__zp");}
    }
 
    /** Variable __mem */

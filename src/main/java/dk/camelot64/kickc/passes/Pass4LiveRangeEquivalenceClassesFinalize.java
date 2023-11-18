@@ -4,6 +4,7 @@ import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.StatementAssignment;
 import dk.camelot64.kickc.model.statements.StatementCall;
 import dk.camelot64.kickc.model.statements.StatementCallFinalize;
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.StructDefinition;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.RValue;
@@ -57,6 +58,19 @@ public class Pass4LiveRangeEquivalenceClassesFinalize extends Pass2Base {
       // Add all other variables one by one to an available equivalence class - or create a new one
       EquivalenceClassAdder equivalenceClassAdder = new EquivalenceClassAdder(liveRangeEquivalenceClassSet);
       equivalenceClassAdder.visitGraph(getGraph());
+
+      // Add any load/store variables with an initializer - and load/store struct  variables
+      for(Variable variable : getSymbols().getAllVariables(true)) {
+         if(variable.getScope() instanceof Procedure procedure) {
+            // check if export
+            if(getProgram().isProcedureAsmExport((procedure.getFullName()))) {
+               List<Variable> params = procedure.getParameters();
+               if(params.contains(variable)) {
+                  addToEquivalenceClassSet(variable.getVariableRef(), new ArrayList<>(), liveRangeEquivalenceClassSet);
+               }
+            }
+         }
+      }
 
       // Add any load/store variables with an initializer - and load/store struct  variables
       for(Variable variable : getSymbols().getAllVariables(true)) {

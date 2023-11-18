@@ -57,7 +57,7 @@ final public class AsmFragmentInstanceSpecBuilder {
               (callingDistance.equals(Bank.CallingDistance.NEAR)?null:toBank.bankArea()));
         ScopeRef codeScope = program.getScope().getRef();
         bindings.bind("c1", new ConstantInteger(toBank.bankNumber()));
-        bindings.bind("la1", new LabelRef(((toProcedure.getLibrary() != null)?toProcedure.getLibrary().toLowerCase() + ".":"") + toProcedure.getFullName()));
+        bindings.bind("la1", new LabelRef(((toProcedure.getAsmLibrary() != null)?toProcedure.getAsmLibrary().toLowerCase() + ".":"") + toProcedure.getFullName()));
         return new AsmFragmentInstanceSpec(program, signature, bindings, codeScope);
     }
 

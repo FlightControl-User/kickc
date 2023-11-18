@@ -200,11 +200,25 @@ public class Pass4CodeGeneration {
             asm.addNamespaceEnd();
         }
 
-        // Now we import each asm library imported through the #pragma import() statement.
+        // In case of an asm library import, we generate the instructions to import the library.
+        // TODO: Solve the need for the #define __asm_import__, to solve the .segmentdef conflict.
         for(String asmLibraryName : program.getAsmImports().keySet()) {
             asm.addComment("Asm library " + asmLibraryName + ":", false);
             asm.addLine( new AsmInlineKickAsm( "#define __asm_import__", null, null, null));
             asm.addLine( new AsmInlineKickAsm("#import \"" + asmLibraryName + ".asm\"", null, null, null));
+        }
+
+        // In case of an asm library export, we generate the exported procedure prototypes,
+        // to be imported into the C program. These prototypes set the register and zeropage usages.
+        // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
+        for(AsmLibrary asmLibrary : program.getAsmExports().values()) {
+            for(String procedureName : asmLibrary.getProcedures()) {
+                Procedure procedure = getScope().getProcedure(new ProcedureRef(procedureName));
+                if(procedure != null) {
+                    // Generate parameter information
+                    generateSignatureComments(asm, procedure);
+                }
+            }
         }
         program.setAsm(asm);
     }
@@ -269,9 +283,8 @@ public class Pass4CodeGeneration {
             signature.append(param.getType().toCDecl(parameter.getLocalName()));
         }
         signature.append(")");
-        if (i > 0) {
-            asm.addComment(signature.toString(), false);
-        }
+        // Always add the signature comments...
+        asm.addComment(signature.toString(), false);
         if(!procedure.getBank().isCommon()) {
             asm.addComment(" " + procedure.getBank(), false);
         }
@@ -918,12 +931,12 @@ public class Pass4CodeGeneration {
                 } else if (Procedure.CallingConvention.STACK_CALL.equals(toProcedure.getCallingConvention())) {
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        if(toProcedure.getLibrary() == null) {
+                        if(toProcedure.getAsmLibrary() == null) {
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
                         } else {
                             // Call the library routine and clobber all registers.
                             // Possibly an option to be given that specific routines only clobber specific registers.
-                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getAsmLibrary() + "." + call.getProcedure().getFullName(), false);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     } else {
@@ -944,7 +957,7 @@ public class Pass4CodeGeneration {
 //                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     } else {
-                        if (toProcedure.getLibrary() == null) {
+                        if (toProcedure.getAsmLibrary() == null) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
                         } else {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);

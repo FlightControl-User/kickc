@@ -114,6 +114,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-v"}, description = "Verbose output describing the compilation process")
    private boolean verbose = false;
 
+   @CommandLine.Option(names = {"-vnoasm"}, description = "Verbosity Option. Don't show any generated assembler during compilation.")
+   private boolean verboseAsm = false;
+
    @CommandLine.Option(names = {"-vasmout"}, description = "Verbosity Option. Show KickAssembler standard output during compilation.")
    private boolean verboseAsmOut = false;
 
@@ -583,6 +586,10 @@ public class KickC implements Callable<Integer> {
       }
       if(verboseAsmOptimize) {
          compiler.getLog().setVerboseAsmOptimize(true);
+         compiler.getLog().setSysOut(true);
+      }
+      if(verboseAsm) {
+         compiler.getLog().setVerboseAsm(false);
          compiler.getLog().setSysOut(true);
       }
       if(verboseFixLongBranch) {

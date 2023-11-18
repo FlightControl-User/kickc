@@ -199,7 +199,7 @@ public class Registers {
 
       @Override
       public String toString() {
-         return "zp[" + getBytes() + "]:" + getZp();
+         return "zp[" + getBytes() + "]:" + String.format("%03d", getZp()) + String.format(" (0x%02x)", getZp());
       }
 
       @Override

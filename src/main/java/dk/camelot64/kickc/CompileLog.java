@@ -28,6 +28,12 @@ public class CompileLog {
    private boolean verboseAsmOptimize = false;
 
    /**
+    * Should ASM output be verbose.
+    */
+
+   private boolean verboseAsm = true;
+
+   /**
     * Should SSA optimization be verbose.
     */
    private boolean verboseSSAOptimize = false;
@@ -272,6 +278,10 @@ public class CompileLog {
       setVerboseFragmentLog(true);
       return this;
    }
+
+   public boolean isVerboseAsm() { return verboseAsm; }
+
+   public void setVerboseAsm(boolean verboseAsm) { this.verboseAsm = verboseAsm; }
 
    public boolean isVerboseAsmOptimize() {
       return verboseAsmOptimize;

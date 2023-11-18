@@ -104,6 +104,18 @@ public class Variable implements Symbol {
    /** If the variable is a struct that is/should be unwound to variables for each member. */
    private boolean structUnwind;
 
+
+   public void setAsmLibrary(String asmLibrary) {
+      this.asmLibrary = asmLibrary;
+   }
+
+   public String getAsmLibrary() {
+      return asmLibrary != null ? asmLibrary + "." : "";
+   }
+
+   /** The imported asm library where the variable is declared for specific cases */
+   private String asmLibrary;
+
    /**
     * Create a variable (or constant)
     *

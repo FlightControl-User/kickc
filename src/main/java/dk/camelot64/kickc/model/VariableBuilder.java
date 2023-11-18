@@ -302,6 +302,15 @@ public class VariableBuilder {
    }
 
    /**
+    * Declared as extern (__extern keyword)
+    *
+    * @return true if declared as __extern
+    */
+   public boolean isExtern() {
+      return hasDirective(Directive.Extern.class);
+   }
+
+   /**
     * Declared but not defined. ( "extern" keyword)
     *
     * @return true if the variable is declared but not defined.
@@ -459,6 +468,11 @@ public class VariableBuilder {
             throw new CompileError("Error! Unknown register " + registerDirective.name);
          }
          return register;
+      }
+
+      Directive.MemZp zpDirective = findDirective(Directive.MemZp.class, directives);
+      if(zpDirective != null) {
+         return new Registers.RegisterZpMem(zpDirective.zp, -1, true);
       }
 
       // No hard-coded register
