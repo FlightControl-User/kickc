@@ -11,7 +11,7 @@
 // linked by a "linker".
 
 
-#pragma asm_import("conio_var", __varcall, conio_x16_init, clrscr, gotoxy)
+#pragma asm_import("conio_var", __varcall, __conio_var_start, conio_x16_init, clrscr, gotoxy)
 #pragma asm_import("conio_var", __varcall, wherex, wherey)
 #pragma asm_import("conio_var", __varcall, screensize, screensizex, screensizey)
 #pragma asm_import("conio_var", __stackcall, cputc )
@@ -21,7 +21,7 @@
 #pragma asm_import("conio_var", __varcall, screenlayer0, screenlayer1)
 //#pragma asm_import("conio_var", __varcall, cpeekc, cpeekcxy)
 
-// void __start()
+extern void __conio_var_start();
 extern void conio_x16_init();
 extern void clrscr();
 extern void gotoxy(__zp($d) char x, __zp(2) char y);
@@ -53,10 +53,6 @@ extern void screenlayer1();
 
 void main() {
 
-    asm { jsr conio_var.__start }
-
-    textcolor(WHITE);
-    bgcolor(GREEN);
     clrscr();
 
     char c = 'e';

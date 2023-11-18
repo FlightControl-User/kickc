@@ -21,7 +21,7 @@ public class PassNEliminateEmptyStart extends Pass2SsaOptimization {
 
    @Override
    public boolean step() {
-      final ProcedureRef startProcRef = new ProcedureRef(SymbolRef.START_PROC_NAME);
+      final ProcedureRef startProcRef = new ProcedureRef(this.getProgram().getStartProcedureName());
       StatementCall singleCall = getSingleCall(startProcRef);
       if(singleCall != null) {
          // Are there any constants in the scope that are used elsewhere?

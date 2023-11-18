@@ -27,7 +27,7 @@ public class PassNEliminateUnusedConstructors extends Pass2SsaOptimization {
          allConstructors.addAll(procedure.getConstructorRefs());
       }
 
-      Procedure startProc = getProgramScope().getLocalProcedure(SymbolRef.START_PROC_NAME);
+      Procedure startProc = getProgramScope().getLocalProcedure(this.getProgram().getStartProcedureName());
       if(startProc != null) {
          // find all constructor-calls in __init() pointing to unused constructors
          List<ProcedureRef> unusedConstructors = new ArrayList<>();

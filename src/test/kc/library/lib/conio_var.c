@@ -3,7 +3,7 @@
 #pragma encoding(petscii_mixed)
 #pragma var_model(zp)
 #pragma asm_library("conio_var")
-#pragma asm_export("conio_var", __varcall, __start, conio_x16_init)
+#pragma asm_export("conio_var", __varcall, __conio_var_start, conio_x16_init)
 #pragma asm_export("conio_var", __varcall, clrscr)
 #pragma asm_export("conio_var", __varcall, gotoxy)
 #pragma asm_export("conio_var", __varcall, wherex, wherey)

@@ -334,6 +334,10 @@ public class Program {
       return startProcedure;
    }
 
+   public String getStartProcedureName() {
+      return startProcedure.getFullName();
+   }
+
    public void setStartProcedure(ProcedureRef startProcedure) {
       this.startProcedure = startProcedure;
    }

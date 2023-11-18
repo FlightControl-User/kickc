@@ -186,8 +186,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
       // Add the _start() procedure to the program
       {
-         program.setStartProcedure(new ProcedureRef(SymbolRef.START_PROC_NAME));
-         final Procedure startProcedure = new Procedure(SymbolRef.START_PROC_NAME, new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
+         String startProcedureName = SymbolRef.START_PROC_NAME;
+         if (asmLibrary != null) {
+            startProcedureName = "__" + asmLibrary + "_start";
+         }
+         program.setStartProcedure(new ProcedureRef(startProcedureName));
+         final Procedure startProcedure = new Procedure(program.getStartProcedureName(), new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
@@ -220,6 +224,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                startSequence.addStatement(new StatementCall(null, SymbolRef.MAIN_PROC_NAME, params, StatementSource.NONE, Comment.NO_COMMENTS));
             } else
                throw new CompileError("main() has wrong number of parameters. It must have zero or 2 parameters.", mainProc.getDefinitionSource());
+         }
+
+         // For each imported library, call the __start procedure of the library.
+         for(AsmLibrary importedLibrary: program.getAsmImports().values()) {
+            startSequence.addStatement( new StatementCall(null, "__" + importedLibrary.getFullName() + "_start",  new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
          }
 
          final Label startReturnLabel = startProcedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);

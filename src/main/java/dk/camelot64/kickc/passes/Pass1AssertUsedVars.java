@@ -32,7 +32,7 @@ public class Pass1AssertUsedVars extends Pass1Base {
       getProgram().clearControlFlowBlockSuccessorClosure();
       VariableReferenceInfos referenceInfos = getProgram().getVariableReferenceInfos();
 
-      Graph.Block startBlock = getProgram().getGraph().getBlock(new LabelRef(SymbolRef.START_PROC_NAME));
+      Graph.Block startBlock = getProgram().getGraph().getBlock(new LabelRef(this.getProgram().getStartProcedureName()));
       final LinkedHashSet<SymbolVariableRef> defined = new LinkedHashSet<>();
       // Add all variables with an init-value
       for(Variable var : getProgramScope().getAllVars(true)) {
