@@ -14,37 +14,17 @@
 #pragma var_model(zp)
 
 
-#pragma asm_import("conio_var", __varcall, __conio_var_start, conio_x16_init, clrscr, gotoxy)
-#pragma asm_import("conio_var", __varcall, wherex, wherey)
-#pragma asm_import("conio_var", __varcall, screensize, screensizex, screensizey)
-#pragma asm_import("conio_var", __stackcall, cputc )
-#pragma asm_import("conio_var", __varcall, cputln, cputcxy, cputs, cputsxy)
-#pragma asm_import("conio_var", __varcall, textcolor, bgcolor, bordercolor, kbhit)
-#pragma asm_import("conio_var", __varcall, cursor, scroll)
-#pragma asm_import("conio_var", __varcall, screenlayer0, screenlayer1)
+//#pragma asm_import("conio_var", __varcall, __conio_var_start, conio_x16_init, clrscr, gotoxy)
+//#pragma asm_import("conio_var", __varcall, wherex, wherey)
+//#pragma asm_import("conio_var", __varcall, screensize, screensizex, screensizey)
+//#pragma asm_import("conio_var", __stackcall, cputc )
+//#pragma asm_import("conio_var", __varcall, cputln, cputcxy, cputs, cputsxy)
+//#pragma asm_import("conio_var", __varcall, textcolor, bgcolor, bordercolor, kbhit)
+//#pragma asm_import("conio_var", __varcall, cursor, scroll)
+//#pragma asm_import("conio_var", __varcall, screenlayer0, screenlayer1)
 //#pragma asm_import("conio_var", __varcall, cpeekc, cpeekcxy)
 
-extern void __conio_var_start();
-extern void conio_x16_init();
-extern void clrscr();
-extern void gotoxy(__zp(2) char x, __zp(5) char y);
-extern __zp($b) char wherex();
-extern __zp(8) char wherey();
-extern void screensize(__zp(6) char *x, __zp($e) char *y);
-extern __zp(5) char screensizex();
-extern __zp(2) char screensizey();
-extern void cputln();
-extern void cputc(__zp(8) char c);
-extern void cputcxy(__zp(2) char x, __zp(5) char y, __zp(3) char c);
-extern void cputs(__zp($c) const char *s);
-extern void cputsxy(__zp(2) char x, __zp(5) char y, __zp($e) const char *s);
-extern __zp(8) char textcolor(__zp(2) char color);
-extern __zp(8) char bgcolor(__zp(2) char color);
-extern __zp(8) char bordercolor(__zp(3) char color);
-extern char kbhit();
-extern __zp(8) char cursor(__zp(2) char onoff);
-extern __zp(5) char scroll(__zp(3) char onoff);
-extern void screenlayer1();
+#include "conio_var.h"
 
 // Linkage
 #pragma link("printf-library.ld")

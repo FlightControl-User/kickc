@@ -1,5 +1,6 @@
 package dk.camelot64.kickc;
 
+import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateCache;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateUsages;
@@ -360,7 +361,7 @@ public class KickC implements Callable<Integer> {
          }
 
          if(calling != null) {
-            Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvension(calling);
+            Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(calling);
             if(callingConvention == null) {
                System.err.println("Unknown calling convention " + calling);
                StringBuffer supported = new StringBuffer();
@@ -417,6 +418,22 @@ public class KickC implements Callable<Integer> {
          asmWriter.write(asmCodeString);
          asmWriter.close();
          asmOutputStream.close();
+
+         // In case of asm library exports, we generate the exported procedure prototypes,
+         // to be imported into the C program. These prototypes set the register and zeropage usages.
+         // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
+         for(AsmLibrary asmLibrary : program.getAsmExports().values()) {
+            String headers = asmLibrary.generateHeaders(program);
+            Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
+            System.out.println("Writing asm export header file " + asmExportHeaderPath);
+            FileOutputStream asmExportOutputStream = new FileOutputStream(asmExportHeaderPath.toFile());
+            OutputStreamWriter asmExportWriter = new OutputStreamWriter(asmExportOutputStream);
+            asmExportWriter.write(headers);
+            asmExportWriter.close();
+            asmExportOutputStream.close();
+         }
+
+
 
          // Save the fragment synthesizer cache files
          program.getAsmFragmentMasterSynthesizer().finalize(compiler.getLog());

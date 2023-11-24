@@ -348,7 +348,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
             List<String> procedures = pragmaParamAsmImportProcedures(ctx.pragmaParam());
 
-            program.addAsmImportProcedures(libraryName, callingConvention, procedures);
+            AsmLibrary asmLibrary = program.addAsmImportLibrary(libraryName);
+            program.addAsmImportProcedures(asmLibrary, callingConvention, procedures);
          }
          default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
@@ -406,7 +407,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       if(!(paramCtx instanceof KickCParser.PragmaParamCallingConventionContext))
          throw new CompileError("Expected a CALLINGCONVENTION parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
       final String callingConventionName = ((KickCParser.PragmaParamCallingConventionContext) paramCtx).CALLINGCONVENTION().getText();
-      final Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvension(callingConventionName);
+      final Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(callingConventionName);
       if(callingConvention == null)
          throw new CompileError("Expected a CALLINGCONVENTION parameter. Found '" + paramCtx.getText() + "'.", new StatementSource(paramCtx.getParent()));
       return callingConvention;
@@ -1385,8 +1386,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          } else if(directive instanceof Directive.Bank directiveBank) {
             Bank bank = new Bank(directiveBank.getBankArea(), directiveBank.getBankNumber());
             procedure.setBank(bank);
-         } else if(directive instanceof Directive.Library) {
-            procedure.setAsmLibrary(((Directive.Library) directive).getLibrary());
+         } else if(directive instanceof Directive.AsmImportDirective) {
+            procedure.setAsmImportLibrary(((Directive.AsmImportDirective) directive).getAsmLibrary());
+            program.addAsmImportLibrary(((Directive.AsmImportDirective) directive).getAsmLibrary());
+         } else if(directive instanceof Directive.AsmExportDirective) {
+            procedure.setAsmExportLibrary(((Directive.AsmExportDirective) directive).getAsmLibrary());
+            // TODO: add also the asmExportLibrary ...
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1455,14 +1460,20 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       return new Directive.Interrupt(interruptType);
    }
 
-   public Object visitDirectiveLibrary(KickCParser.DirectiveLibraryContext ctx) {
-      String library = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
-      return new Directive.Library(library);
+   public Object visitDirectiveAsmImport(KickCParser.DirectiveAsmImportContext ctx) {
+      String asmImport = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
+      this.program.addAsmImportLibrary(asmImport);
+      return new Directive.AsmImportDirective(asmImport);
+   }
+
+   public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
+      String asmExport = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
+      return new Directive.AsmExportDirective(asmExport);
    }
 
    @Override
    public Directive visitDirectiveCallingConvention(KickCParser.DirectiveCallingConventionContext ctx) {
-      Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvension(ctx.getText());
+      Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(ctx.getText());
       return new Directive.CallingConvention(callingConvention);
    }
 

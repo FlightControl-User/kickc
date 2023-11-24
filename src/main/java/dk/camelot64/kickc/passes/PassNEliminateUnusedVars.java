@@ -36,7 +36,6 @@ public class PassNEliminateUnusedVars extends Pass2SsaOptimization {
       boolean modified = false;
       for(var block : getGraph().getAllBlocks()) {
          Procedure procedure = getProgram().getProcedure(block);
-         AsmLibrary asmLibrary = getProgram().getAsmExportLibrary(procedure);
          ListIterator<Statement> stmtIt = block.getStatements().listIterator();
          while(stmtIt.hasNext()) {
             Statement statement = stmtIt.next();

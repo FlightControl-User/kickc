@@ -182,23 +182,37 @@ public class Directive {
       }
    }
 
-   /** Indicates the location is in a library. */
-   public static class Library extends Directive {
-      public String getLibrary() {
-         return library;
+   /** Indicates the location is in an asm library. */
+   public static class AsmLibraryDirective extends Directive {
+      public String getAsmLibrary() {
+         return asmLibrary;
       }
 
-      public void setLibrary(String library) {
-         this.library = library;
+      public void setAsmLibrary(String asmLibrary) {
+         this.asmLibrary = asmLibrary;
       }
 
-      private String library;
+      private String asmLibrary;
 
-      public Library(String library) {
-         super("__library");
-         this.library = library;
+      public AsmLibraryDirective(String name) {
+         super(name);
       }
    }
 
+   /** Indicates the item is imported from an asm library during compilation. */
+   public static class AsmImportDirective extends AsmLibraryDirective {
+      public AsmImportDirective(String asmImportLibrary) {
+         super("__asm_import");
+         this.setAsmLibrary(asmImportLibrary);
+      }
+   }
+
+   /** Indicates the item is exported to an asm library during compilation. */
+   public static class AsmExportDirective extends AsmLibraryDirective {
+      public AsmExportDirective(String asmExportLibrary) {
+         super("__asm_export");
+         this.setAsmLibrary(asmExportLibrary);
+      }
+   }
 
 }

@@ -49,23 +49,25 @@ public class Procedure extends Scope {
 
    /** The .asm library where the procedure resides in compiled form. */
    private String asmLibrary;
+   private boolean asmImportLibrary;
+   private boolean asmExportLibrary;
 
    public String getAsmLibrary() {
       return asmLibrary;
    }
 
-   public void setAsmLibrary(String asmLibrary) {
+   public void setAsmImportLibrary(String asmLibrary) {
       this.asmLibrary = asmLibrary;
+      this.asmImportLibrary = true;
    }
 
-   private boolean asmExported;
-
-   public boolean isAsmExported() {
-      return asmExported;
+   public void setAsmExportLibrary(String asmLibrary) {
+      this.asmLibrary = asmLibrary;
+      this.asmExportLibrary = true;
    }
 
-   public void setAsmExported(boolean asmExported) {
-      this.asmExported = asmExported;
+   public boolean isAsmLibrary() {
+      return this.asmLibrary != null;
    }
 
 
@@ -120,7 +122,7 @@ public class Procedure extends Scope {
       }
 
       /** Get a calling convention by name. */
-      public static CallingConvention getCallingConvension(String name) {
+      public static CallingConvention getCallingConvention(String name) {
          for(CallingConvention value : CallingConvention.values()) {
             if(value.getName().equalsIgnoreCase(name)) {
                return value;
