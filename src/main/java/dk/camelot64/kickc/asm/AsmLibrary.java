@@ -1,6 +1,11 @@
 package dk.camelot64.kickc.asm;
 
+import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.Scope;
+import dk.camelot64.kickc.model.symbols.Variable;
+import dk.camelot64.kickc.model.values.ProcedureRef;
 
 import java.nio.file.Path;
 import java.util.*;
@@ -45,6 +50,79 @@ public class AsmLibrary extends AsmLine {
 
    public boolean hasProcedure(String procedureName) {
       return procedures.containsKey(procedureName);
+   }
+
+   /**
+    * Generate part of a comment that describes a returnvalue/parameter
+    *
+    * @param param     The variable to describe
+    * @param scope     The scope (procedure)
+    * @param signature The signature to append to
+    * @return The version of the variable chosen
+    */
+   Variable generateSignatureVar(Variable param, Scope scope, StringBuilder signature) {
+      if (param == null) return param;
+      if (param.isKindPhiMaster()) {
+         List<Variable> versions = new ArrayList<>(scope.getVersions(param));
+         if (versions.size() > 0) if (param.getLocalName().equals("return")) {
+            // Choose the last version for return values
+            param = versions.get(versions.size() - 1);
+         } else {
+            // Choose the first version for parameters
+            param = versions.get(0);
+         }
+         else
+            // Parameter optimized away to a constant or unused
+            return param;
+      }
+
+      Registers.Register allocation = param.getAllocation();
+      if (allocation instanceof Registers.RegisterZpMem) {
+         Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) allocation;
+         signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
+      } else if (allocation instanceof Registers.RegisterMainMem) {
+         Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
+         signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
+      } else if (allocation instanceof Registers.RegisterAByte) {
+         signature.append("__register(A) ");
+      } else if (allocation instanceof Registers.RegisterXByte) {
+         signature.append("__register(X) ");
+      } else if (allocation instanceof Registers.RegisterYByte) {
+         signature.append("__register(Y) ");
+      } else if (allocation instanceof Registers.RegisterZByte) {
+         signature.append("__register(Z) ");
+      }
+      return param;
+   }
+
+   private String generateHeader(Procedure procedure) {
+      StringBuilder signature = new StringBuilder();
+      signature.append("extern ");
+      signature.append(procedure.getCallingConvention().getName()).append(" ");
+      signature.append("__asm_import(").append(this.getFullName()).append(") ");
+      generateSignatureVar(procedure.getLocalVar("return"), procedure, signature);
+      signature.append(procedure.getReturnType().toCDecl());
+      signature.append(" ").append(procedure.getLocalName()).append("(");
+      int i = 0;
+      for (Variable parameter : procedure.getParameters()) {
+         if (i++ > 0) signature.append(", ");
+         Variable param = generateSignatureVar(parameter, procedure, signature);
+         signature.append(param.getType().toCDecl(parameter.getLocalName()));
+      }
+      signature.append(");");
+      signature.append("\n");
+      // Always add the signature comments...
+      return signature.toString();
+   }
+
+   public String generateHeaders(Program program) {
+      StringBuilder headers = new StringBuilder();
+      for(String procedureName: this.getProcedures()) {
+         Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
+         if(procedure != null)
+            headers.append(generateHeader(procedure));
+      }
+      return headers.toString();
    }
 
    @Override

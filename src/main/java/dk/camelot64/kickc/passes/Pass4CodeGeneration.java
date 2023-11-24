@@ -208,18 +208,6 @@ public class Pass4CodeGeneration {
             asm.addLine( new AsmInlineKickAsm("#import \"" + asmLibraryName + ".asm\"", null, null, null));
         }
 
-        // In case of an asm library export, we generate the exported procedure prototypes,
-        // to be imported into the C program. These prototypes set the register and zeropage usages.
-        // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
-        for(AsmLibrary asmLibrary : program.getAsmExports().values()) {
-            for(String procedureName : asmLibrary.getProcedures()) {
-                Procedure procedure = getScope().getProcedure(new ProcedureRef(procedureName));
-                if(procedure != null) {
-                    // Generate parameter information
-                    generateSignatureComments(asm, procedure);
-                }
-            }
-        }
         program.setAsm(asm);
     }
 

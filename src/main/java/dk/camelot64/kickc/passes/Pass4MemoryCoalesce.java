@@ -112,7 +112,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
 
       Procedure proc1 = program.getScope().getProcedure((ProcedureRef)threads1.toArray()[0]);
       Procedure proc2 = program.getScope().getProcedure((ProcedureRef)threads2.toArray()[0]);
-      if(proc1.isAsmExported() || proc2.isAsmExported()) {
+      if(proc1.isAsmLibrary() || proc2.isAsmLibrary()) {
          return true;
       } else {
          return threads1.equals(threads2);
@@ -121,7 +121,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
 
    private static boolean isAsmExportParameter(VariableRef varRef, Program program) {
       Variable variable = program.getScope().getVariable(varRef);
-      return variable.isAsmExportParameter();
+      return variable.isAsmLibraryParameter();
    }
 
    /**

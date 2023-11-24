@@ -2,6 +2,7 @@ package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.OutputFileManager;
+import dk.camelot64.kickc.asm.AsmFormat;
 import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
@@ -358,6 +359,7 @@ public class Program {
       this.asm = asm;
    }
 
+
    /**
     * Get the call-graph for the program. Calculates the call-graph if it has not already been calculated.
     *
@@ -639,19 +641,17 @@ public class Program {
       this.asmImports = asmImports;
    }
 
+   public AsmLibrary addAsmImportLibrary(String asmImportLibraryName) {
+      Path asmImportResource = Paths.get(asmImportLibraryName + ".asm").toAbsolutePath();
+      AsmLibrary asmLibrary = this.asmImports.putIfAbsent(asmImportLibraryName, new AsmLibrary(asmImportLibraryName, asmImportResource));
+//      this.addAsmResourceFile(asmImportResource);
+      return asmLibrary;
+   }
 
-   public void addAsmImportProcedures(String asmImport, Procedure.CallingConvention callingConvention, List<String> procedures) {
-      Path asmImportResource = Paths.get(asmImport + ".asm").toAbsolutePath();
-      String asmImportName = Paths.get(asmImport).getFileName().toString();
+   public void addAsmImportProcedures(AsmLibrary asmImportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
 
-      AsmLibrary library = this.asmImports.get(asmImportName);
-
-      if(library == null) {
-         this.asmImports.put(asmImportName, new AsmLibrary(asmImportName, asmImportResource));
-         this.addAsmResourceFile(asmImportResource);
-      }
       for(String procedureName : procedures) {
-         this.asmImports.get(asmImportName).addProcedure(procedureName, callingConvention);
+         asmImportLibrary.addProcedure(procedureName, callingConvention);
       }
    }
 
@@ -674,7 +674,7 @@ public class Program {
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
       procedure.setCallingConvention(asmImport.getProcedureCallingConvention(procedure.getFullName()));
-      procedure.setAsmLibrary(asmImport.getFullName());
+      procedure.setAsmImportLibrary(asmImport.getFullName());
       procedure.setDeclaredExtern(true);
       procedure.setDeclaredInline(false);
    }
@@ -727,10 +727,9 @@ public class Program {
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
       procedure.setCallingConvention(asmLibrary.getProcedureCallingConvention(procedure.getFullName()));
-      procedure.setAsmLibrary(asmLibrary.getFullName());
+      procedure.setAsmExportLibrary(asmLibrary.getFullName());
       procedure.setDeclaredExtern(false);
       procedure.setDeclaredInline(false);
-      procedure.setAsmExported(true);
    }
 
 }

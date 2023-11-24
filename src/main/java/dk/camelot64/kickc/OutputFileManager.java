@@ -108,6 +108,10 @@ public class OutputFileManager {
       return getOutputFile(getOutputDirectory(), getAsmExtension());
    }
 
+   public Path getAsmExportHeaderFile() {
+      return getOutputFile(getOutputDirectory(), "h");
+   }
+
    /**
     * Get the output file name with a specific extension
     *

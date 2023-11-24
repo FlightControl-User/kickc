@@ -166,7 +166,8 @@ directive
     | INTERRUPT ( PAR_BEGIN NAME PAR_END )? #directiveInterrupt
     | LOCAL_RESERVE PAR_BEGIN pragmaParam ( COMMA pragmaParam )* PAR_END  #directiveReserveZp
     | CALLINGCONVENTION #directiveCallingConvention
-    | LIBRARY PAR_BEGIN pragmaParam PAR_END #directiveLibrary
+    | ASM_IMPORT PAR_BEGIN pragmaParam PAR_END #directiveAsmImport
+    | ASM_EXPORT PAR_BEGIN pragmaParam PAR_END #directiveAsmExport
     ;
 
 stmtSeq
