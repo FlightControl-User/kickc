@@ -61,6 +61,18 @@ public class Procedure extends Scope {
       this.asmImportLibrary = true;
    }
 
+   public boolean isAsmImportLibrary() {
+      return this.asmLibrary != null && this.asmImportLibrary;
+   }
+
+   public String getCallFullName() {
+      if(this.isAsmImportLibrary()) {
+         return this.getAsmLibrary() + "." + this.getFullName();
+      } else {
+         return this.getFullName();
+      }
+   }
+
    public void setAsmExportLibrary(String asmLibrary) {
       this.asmLibrary = asmLibrary;
       this.asmExportLibrary = true;
