@@ -924,7 +924,7 @@ public class Pass4CodeGeneration {
                         } else {
                             // Call the library routine and clobber all registers.
                             // Possibly an option to be given that specific routines only clobber specific registers.
-                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getAsmLibrary() + "." + call.getProcedure().getFullName(), false);
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getCallFullName(), false);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     } else {
