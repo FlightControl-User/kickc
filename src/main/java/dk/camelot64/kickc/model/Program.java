@@ -643,7 +643,8 @@ public class Program {
 
    public AsmLibrary addAsmImportLibrary(String asmImportLibraryName) {
       Path asmImportResource = Paths.get(asmImportLibraryName + ".asm").toAbsolutePath();
-      AsmLibrary asmLibrary = this.asmImports.putIfAbsent(asmImportLibraryName, new AsmLibrary(asmImportLibraryName, asmImportResource));
+      AsmLibrary asmLibrary = new AsmLibrary(asmImportLibraryName, asmImportResource);
+     this.asmImports.putIfAbsent(asmImportLibraryName, asmLibrary);
 //      this.addAsmResourceFile(asmImportResource);
       return asmLibrary;
    }
@@ -682,18 +683,17 @@ public class Program {
       return asmExports;
    }
 
-   public void addAsmExportProcedures(String asmExport, Procedure.CallingConvention callingConvention, List<String> procedures) {
-      Path asmExportResource = Paths.get(asmExport + ".asm").toAbsolutePath();
-      String asmExportName = Paths.get(asmExport).getFileName().toString();
+   public AsmLibrary addAsmExportLibrary(String asmExportLibraryName) {
+      Path asmExportResource = Paths.get(asmExportLibraryName + ".asm").toAbsolutePath();
+      AsmLibrary asmLibrary = new AsmLibrary(asmExportLibraryName, asmExportResource);
+      this.asmExports.putIfAbsent(asmExportLibraryName, asmLibrary);
+//      this.addAsmResourceFile(asmImportResource);
+      return asmLibrary;
+   }
 
-      AsmLibrary library = this.asmExports.get(asmExportName);
-
-      if(library == null) {
-         this.asmExports.put(asmExportName, new AsmLibrary(asmExportName, asmExportResource));
-//         this.addAsmResourceFile(asmExportResource); // Not yet, only when designing the multiple exports from one source file.
-      }
+   public void addAsmExportProcedures(AsmLibrary asmExportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
       for(String procedureName : procedures) {
-         this.asmExports.get(asmExportName).addProcedure(procedureName, callingConvention);
+         this.asmExports.get(asmExportLibrary.getFullName()).addProcedure(procedureName, callingConvention);
       }
    }
 

@@ -341,7 +341,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
             List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
 
-            program.addAsmExportProcedures(libraryName, callingConvention, procedures);
+            AsmLibrary asmLibrary = program.addAsmExportLibrary(libraryName);
+            program.addAsmExportProcedures(asmLibrary, callingConvention, procedures);
          }
          case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
             String libraryName = pragmaParamString(pragmaParamFirst(ctx));
