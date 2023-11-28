@@ -114,6 +114,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-v"}, description = "Verbose output describing the compilation process")
    private boolean verbose = false;
 
+   @CommandLine.Option(names = {"-vnoasm"}, description = "Verbosity Option. Don't show any generated assembler during compilation.")
+   private boolean verboseAsm = false;
+
    @CommandLine.Option(names = {"-vasmout"}, description = "Verbosity Option. Show KickAssembler standard output during compilation.")
    private boolean verboseAsmOut = false;
 
@@ -122,6 +125,9 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-vcreate"}, description = "Verbosity Option. Creation of the Single Static Assignment Control Flow Graph.")
    private boolean verboseCreateSsa = false;
+
+   @CommandLine.Option(names = {"-vmermaid"}, description = "Verbosity Option. Visualize the Single Static Assignment Control Flow Graph in Mermaid.")
+   private boolean verboseCreateSsaMermaid = false;
 
    @CommandLine.Option(names = {"-voptimize"}, description = "Verbosity Option. Control Flow Graph Optimization.")
    private boolean verboseSSAOptimize = false;
@@ -499,34 +505,25 @@ public class KickC implements Callable<Integer> {
 
          // Execute the binary file if instructed
          if(emulator != null) {
-            List<String> emulatorCommand = new ArrayList<>();
-            emulatorCommand.addAll(Arrays.asList(emulator.split(" ")));
-
             // Find commandline options for the emulator
-            if( emulator.equals("C64Debugger") ) {
+            String emuOptions = "";
+            if(emulator.equals("C64Debugger")) {
                Path viceSymbolsPath = program.getOutputFileManager().getOutputFile("vs");
-               emulatorCommand.add("-symbol");
-               emulatorCommand.add(viceSymbolsPath.toString());
-               emulatorCommand.add("-autojmp");
-               emulatorCommand.add("-prg");
+               emuOptions = "-symbols " + viceSymbolsPath + " -autojmp -prg ";
             }
             // The program names used by VICE emulators
             List<String> viceEmus = Arrays.asList("x64", "x64sc", "x128", "x64dtv", "xcbm2", "xcbm5x0", "xpet", "xplus4", "xscpu64", "xvic");
             if(viceEmus.contains(emulator)) {
                Path viceSymbolsPath = program.getOutputFileManager().getOutputFile("vs");
-               emulatorCommand.add("-moncommands");
-               emulatorCommand.add(viceSymbolsPath.toAbsolutePath().toString());
+               emuOptions = "-moncommands " + viceSymbolsPath.toAbsolutePath().toString() + " ";
             }
-            emulatorCommand.add(outputBinaryFilePath.toAbsolutePath().toString());
             System.out.println("Executing " + outputBinaryFilePath + " using " + emulator);
+            String executeCommand = emulator + " " + emuOptions + outputBinaryFilePath.toAbsolutePath().toString();
             if(verbose) {
-               System.out.println("Executing command:  " + String.join(" ", emulatorCommand));
+               System.out.println("Executing command:  " + executeCommand);
             }
             try {
-               ProcessBuilder processBuilder = new ProcessBuilder();
-               processBuilder.command(emulatorCommand);
-               processBuilder.inheritIO();
-               Process process = processBuilder.start();
+               Process process = Runtime.getRuntime().exec(executeCommand);
                process.waitFor();
             } catch(Throwable e) {
                System.err.println("Executing emulator failed! " + e.getMessage());
@@ -552,6 +549,10 @@ public class KickC implements Callable<Integer> {
       }
       if(verboseCreateSsa) {
          compiler.getLog().setVerboseCreateSsa(true);
+         compiler.getLog().setSysOut(true);
+      }
+      if(verboseCreateSsaMermaid) {
+         compiler.getLog().setVerboseSsaMermaid(true);
          compiler.getLog().setSysOut(true);
       }
       if(verboseSSAOptimize) {
@@ -592,6 +593,10 @@ public class KickC implements Callable<Integer> {
       }
       if(verboseAsmOptimize) {
          compiler.getLog().setVerboseAsmOptimize(true);
+         compiler.getLog().setSysOut(true);
+      }
+      if(verboseAsm) {
+         compiler.getLog().setVerboseAsm(false);
          compiler.getLog().setSysOut(true);
       }
       if(verboseFixLongBranch) {

@@ -220,6 +220,8 @@ public class Compiler {
       new Pass1GenerateControlFlowGraph(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("FIRST CONTROL FLOW GRAPH");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-after-parsing");
          getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1ResolveForwardReferences(program).execute();
@@ -249,13 +251,17 @@ public class Compiler {
       new Pass1AssertNoLValueIntermediate(program).execute();
       new PassNAddTypeConversionAssignment(program, true).execute();
       new Pass1AddressOfHandling(program).execute();
+
       new Pass1AsmUsesHandling(program).execute();
+
       new Pass1AssertProcedureCallParameters(program).execute();
       new Pass1ModifiedVarsAnalysis(program).execute();
       new Pass1CallStackVarPrepare(program).execute();
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE SIZEOF FIX");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-before-sizeof-fix");
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -270,6 +276,8 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH AFTER UNWIND");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-after-unwind");
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -283,6 +291,8 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE INLINING");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-before-inlining");
          getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1ProcedureInline(program).execute();
@@ -293,6 +303,8 @@ public class Compiler {
 
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("INITIAL CONTROL FLOW GRAPH");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-initial");
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -314,6 +326,8 @@ public class Compiler {
       new Pass1CallStackVarConvert(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("PROCEDURE CALLS");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-procedure-calls");
          getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1CallStack(program).execute();
@@ -321,6 +335,8 @@ public class Compiler {
       new Pass1CallPhiParameters(program).execute();
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("PROCEDURE PARAMETERS");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass1-cfg-procedure-parameters");
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNUnwindLValueLists(program).execute();
@@ -334,6 +350,8 @@ public class Compiler {
 
 
       getLog().append("\nCONTROL FLOW GRAPH SSA");
+      if(getLog().isVerboseSsaMermaid())
+         program.toFileMermaidControlFlowGraph("pass1-cfg-final-ssa");
       getLog().append(program.prettyControlFlowGraph());
 
       getLog().append("SYMBOL TABLE SSA");
@@ -465,6 +483,8 @@ public class Compiler {
 
       if(getLog().isVerboseLoopUnroll()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE UNROLLING");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass2-cfg-before-unrolling");
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -474,6 +494,8 @@ public class Compiler {
          if(unrolled) {
             if(getLog().isVerboseLoopUnroll()) {
                getLog().append("UNROLLED CONTROL FLOW GRAPH");
+               if(getLog().isVerboseSsaMermaid())
+                  program.toFileMermaidControlFlowGraph("pass2-cfg-after-unrolling");
                getLog().append(program.prettyControlFlowGraph());
             }
             pass2Optimize();
@@ -560,6 +582,8 @@ public class Compiler {
          getLog().append("Successful SSA optimization " + optimization.getClass().getSimpleName() + "");
          if(getLog().isVerboseSSAOptimize()) {
             getLog().append("CONTROL FLOW GRAPH");
+            if(getLog().isVerboseSsaMermaid())
+               program.toFileMermaidControlFlowGraph("pass-2-cfg-ssa-" + optimization.getClass().getSimpleName());
             getLog().append(program.prettyControlFlowGraph());
          }
       }
@@ -604,16 +628,22 @@ public class Compiler {
 
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass3x-cfg-optimized");
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNCullEmptyBlocks(program, false).step();
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass3-cfg-empty-blocks-culled");
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNRenumberLabels(program, false).execute();
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
+         if(getLog().isVerboseSsaMermaid())
+            program.toFileMermaidControlFlowGraph("pass3-cfg-labels-renumbered");
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNBlockSequencePlanner(program).step();
@@ -637,6 +667,8 @@ public class Compiler {
       program.getLiveRangeVariablesEffective();
 
       getLog().append("\nFINAL CONTROL FLOW GRAPH");
+      if(getLog().isVerboseSsaMermaid())
+         program.toFileMermaidControlFlowGraph("pass3-cfg-final");
       getLog().append(program.prettyControlFlowGraph());
 
    }
@@ -747,8 +779,10 @@ public class Compiler {
 
    private void pass5GenerateAndOptimizeAsm() {
 
-      getLog().append("\nASSEMBLER BEFORE OPTIMIZATION");
-      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      if(getLog().isVerboseAsm()) {
+         getLog().append("\nASSEMBLER BEFORE OPTIMIZATION");
+         getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
+      }
 
       getLog().append("ASSEMBLER OPTIMIZATIONS");
       List<Pass5AsmOptimization> pass5Optimizations = new ArrayList<>();
@@ -769,8 +803,10 @@ public class Compiler {
                getLog().append("Succesful ASM optimization " + optimization.getClass().getSimpleName());
                asmOptimized = true;
                if(getLog().isVerboseAsmOptimize()) {
-                  getLog().append("ASSEMBLER");
-                  getLog().append(program.getAsm().toString());
+                  if(getLog().isVerboseAsm()) {
+                     getLog().append("ASSEMBLER");
+                     getLog().append(program.getAsm().toString());
+                  }
                }
             }
          }
@@ -786,9 +822,11 @@ public class Compiler {
       getLog().append("\nFINAL SYMBOL TABLE");
       getLog().append(program.getScope().toStringVars(program, false));
 
-      getLog().append("\nFINAL ASSEMBLER");
-      getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
-      getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+      if(getLog().isVerboseAsm()) {
+         getLog().append("\nFINAL ASSEMBLER");
+         getLog().append("Score: " + Pass4RegisterUpliftCombinations.getAsmScore(program) + "\n");
+         getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(false, true, true, false), program));
+      }
 
    }
 

@@ -28,6 +28,12 @@ public class CompileLog {
    private boolean verboseAsmOptimize = false;
 
    /**
+    * Should ASM output be verbose.
+    */
+
+   private boolean verboseAsm = true;
+
+   /**
     * Should SSA optimization be verbose.
     */
    private boolean verboseSSAOptimize = false;
@@ -65,7 +71,8 @@ public class CompileLog {
    /**
     * Should the creation of the SSA be verbose.
     */
-   private boolean verboseCreateSsa = false;
+
+   private boolean verboseSsaMermaid = false;
 
    /**
     * Output information about struct unwinding
@@ -234,6 +241,11 @@ public class CompileLog {
       this.verboseCreateSsa = verboseCreateSsa;
    }
 
+   public CompileLog verboseSsaMermaid() {
+      setVerboseSsaMermaid(true);
+      return this;
+   }
+
    public boolean isVerboseUplift() {
       return verboseUplift;
    }
@@ -272,6 +284,10 @@ public class CompileLog {
       setVerboseFragmentLog(true);
       return this;
    }
+
+   public boolean isVerboseAsm() { return verboseAsm; }
+
+   public void setVerboseAsm(boolean verboseAsm) { this.verboseAsm = verboseAsm; }
 
    public boolean isVerboseAsmOptimize() {
       return verboseAsmOptimize;
@@ -334,5 +350,15 @@ public class CompileLog {
 
    public boolean isVerboseComments() {
       return verboseComments;
+   }
+
+   private boolean verboseCreateSsa = false;
+
+   public boolean isVerboseSsaMermaid() {
+      return verboseSsaMermaid;
+   }
+
+   public void setVerboseSsaMermaid(boolean verboseSsaMermaid) {
+      this.verboseSsaMermaid = verboseSsaMermaid;
    }
 }

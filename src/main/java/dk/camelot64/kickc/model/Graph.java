@@ -2,6 +2,7 @@ package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.model.statements.Statement;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ScopeRef;
 
@@ -102,6 +103,21 @@ public interface Graph {
       return out.toString();
    }
 
+   default String toMermaid(ProcedureCompilation procedureCompilation, Program program) {
+      StringBuilder mermaid = new StringBuilder();
+      Procedure procedure = (Procedure) program.getScope().getProcedure(procedureCompilation.getProcedureRef());
+      mermaid.append("\nsubgraph \"").append(procedure.toString(program)).append("\"\n");
+      HashSet<String> flow = new HashSet<String>();
+      for(Graph.Block block : getAllBlocks()) {
+         mermaid.append(block.toMermaid(program, this, flow));
+      }
+      mermaid.append("\nend\n");
+      for(String edge : flow) {
+         mermaid.append(edge);
+      }
+      return mermaid.toString();
+   }
+
    interface Block {
 
       LabelRef getLabel();
@@ -156,5 +172,7 @@ public interface Graph {
       void addStatementBeforeCall(Statement newStatement);
 
       String toString(Program program, Graph graph);
+
+      String toMermaid(Program program, Graph graph, HashSet<String> flow);
    }
 }

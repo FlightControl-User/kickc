@@ -5,10 +5,7 @@ import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ScopeRef;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.*;
 
 /**
  * A named/labelled sequence of SSA statements connected to other basic blocks.
@@ -188,6 +185,67 @@ public class ControlFlowBlock implements Graph.Block {
          out.append(defaultSuccessor.getFullName());
          out.append("\n");
       }
+      return out.toString();
+   }
+
+   private String mermaidString(String label) {
+      return label.replace(":","_").replace("@","_");
+   }
+   public String toMermaid(Program program, Graph graph, HashSet<String> mermaidFlow) {
+      StringBuilder out = new StringBuilder();
+      StringBuilder outStatements = new StringBuilder();
+
+      if(graph != null) {
+         List<Graph.Block> predecessors = program.getGraph().getPredecessors(this);
+         if(predecessors.size() > 0) {
+            for(Graph.Block predecessor : predecessors) {
+               String flow = mermaidString(predecessor.getLabel().getFullName()) +
+                       "-->" +
+                       mermaidString(this.getLabel().getFullName()) +
+                       "\n";
+               mermaidFlow.add(flow);
+               if (program.isProcedureEntry(this)) {
+                  flow = mermaidString(this.getLabel().getLocalName() + "___return") +
+                          "-->" +
+                          mermaidString(predecessor.getLabel().getFullName()) +
+                          "\n";
+                  mermaidFlow.add(flow);
+               }
+            }
+         }
+      } else {
+         mermaidFlow.add(" @UNKNOWN");
+      }
+      outStatements.append("\n");
+      outStatements.append(mermaidString(this.getLabel().getFullName())).append("[\"`");
+      outStatements.append("**" + this.getLabel().getFullName() + "**");
+      outStatements.append("\n");
+      int index = 0;
+      if(!statements.isEmpty()) {
+         for (Statement statement : statements) {
+//            String statementString = statement.toString(program, program.getLog().isVerboseLiveRanges());
+            if(statement instanceof StatementCall) {
+//               outStatements.append("[").append(index).append("] ");
+               outStatements.append(statement.toString(program, program.getLog().isVerboseLiveRanges()));
+               outStatements.append("\n");
+            }
+            index++;
+         }
+      } else {
+         outStatements.append(" <-> ");
+      }
+      outStatements.append("`\"]\n");
+
+//      if(defaultSuccessor != null) {
+//         String flow = mermaidString(this.getLabel().getFullName()) +
+//                 "-->" +
+//                 mermaidString(defaultSuccessor.getFullName()) +
+//                 " \n";
+//         mermaidFlow.add(flow);
+//      }
+
+      out.append(outStatements);
+
       return out.toString();
    }
 

@@ -130,6 +130,20 @@ public class OutputFileManager {
    }
 
    /**
+    * Get the extended output file name in a specific directory with a name and specific extension
+    *
+    * @return The output file.
+    */
+   public Path getMermaidOutputFile(String name, String extension) {
+      Path outputDir = getOutputDirectory();
+      String fileName = getOutputBaseName();
+      fileName += "-" + name;
+      if(extension.length() > 0) fileName += "." + extension;
+      final Path outputFile = outputDir.resolve(fileName);
+      return outputFile.normalize();
+   }
+
+   /**
     * Get the output directory
     * <i>Output-path</i> is the directory where the output files are generated. The following is a prioritized list specifying how the compiler finds this folder:
     * <ol>
