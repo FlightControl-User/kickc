@@ -226,9 +226,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                throw new CompileError("main() has wrong number of parameters. It must have zero or 2 parameters.", mainProc.getDefinitionSource());
          }
 
-         // For each imported library, call the __start procedure of the library.
+         // 820/17 - For each imported library, call the start procedure of the library.
          for(AsmLibrary importedLibrary: program.getAsmImports().values()) {
-            startSequence.addStatement( new StatementCall(null, "__" + importedLibrary.getFullName() + "_start",  new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
+            String procedureStartName = "__" + importedLibrary.getFullName() + "_start";
+            Procedure procedureStart = this.program.getScope().getProcedure(new ProcedureRef(procedureStartName));
+            if(procedureStart != null) {
+               startSequence.addStatement(new StatementCall(null, procedureStartName, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
+            }
          }
 
          final Label startReturnLabel = startProcedure.addLabel(SymbolRef.PROCEXIT_BLOCK_NAME);
@@ -543,7 +547,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
       String procedureName = varDecl.getVarName();
       Procedure procDeclared = (Procedure)program.getScope().getSymbol(new SymbolRef(procedureName));
-      AsmLibrary asmImport = this.program.isProcedureInAsmImport(procedureName);
+      AsmLibrary asmImport = this.program.getProcedureAsmImportLibrary(procedureName);
 
       // We skip the procedure definition if:
       //  - it is already defined in an asm library.
@@ -620,7 +624,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
          procedure = (Procedure) existingSymbol;
       } else {
-         AsmLibrary asmImport = this.program.isProcedureInAsmImport(procedure.getFullName());
+         AsmLibrary asmImport = this.program.getProcedureAsmImportLibrary(procedure.getFullName());
          if(asmImport != null)
             this.program.setProcedureAsAsmImport(procedure, asmImport);
          program.getScope().add(procedure);

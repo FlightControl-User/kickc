@@ -14,7 +14,7 @@
 #include "conio_var.h"
 
 // Linkage
-#pragma link("printf-library.ld")
+#pragma link("library.ld")
 
 #include <conio.h>
 #include <cx16-conio.h>

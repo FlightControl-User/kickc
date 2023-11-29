@@ -75,7 +75,7 @@ __conio_var_start: {
     // __conio_var_start::@1
     // #pragma constructor_for(conio_x16_init, cputc, clrscr, cscroll)
     // [4] callexecute conio_x16_init  -- call_var_near 
-    jsr conio_var.conio_x16_init
+    jsr conio_x16_init
     // __conio_var_start::@return
     // [5] return 
     rts
@@ -91,25 +91,25 @@ conio_x16_init: {
     .label conio_x16_init__7 = 5
     // screenlayer1()
     // [7] callexecute screenlayer1  -- call_var_near 
-    jsr conio_var.screenlayer1
+    jsr screenlayer1
     // textcolor(CONIO_TEXTCOLOR_DEFAULT)
     // [8] textcolor::color = WHITE -- vbuz1=vbuc1 
     lda #WHITE
     sta.z conio_var.textcolor.color
     // [9] callexecute textcolor  -- call_var_near 
-    jsr conio_var.textcolor
+    jsr textcolor
     // bgcolor(CONIO_BACKCOLOR_DEFAULT)
     // [10] bgcolor::color = BLUE -- vbuz1=vbuc1 
     lda #BLUE
     sta.z conio_var.bgcolor.color
     // [11] callexecute bgcolor  -- call_var_near 
-    jsr conio_var.bgcolor
+    jsr bgcolor
     // cursor(0)
     // [12] cursor::onoff = 0 -- vbuz1=vbuc1 
     lda #0
     sta.z conio_var.cursor.onoff
     // [13] callexecute cursor  -- call_var_near 
-    jsr conio_var.cursor
+    jsr cursor
     // cbm_k_plot_get()
     // [14] call cbm_k_plot_get
     jsr cbm_k_plot_get
@@ -144,7 +144,7 @@ conio_x16_init: {
     lda __conio+1
     sta.z conio_var.gotoxy.y
     // [26] callexecute gotoxy  -- call_var_near 
-    jsr conio_var.gotoxy
+    jsr gotoxy
     // __conio.scroll[0] = 1
     // [27] *((char *)&__conio+$f) = 1 -- _deref_pbuc1=vbuc2 
     lda #1
@@ -346,7 +346,7 @@ cputsxy: {
     // [61] gotoxy::x = cputsxy::x
     // [62] gotoxy::y = cputsxy::y
     // [63] callexecute gotoxy  -- call_var_near 
-    jsr conio_var.gotoxy
+    jsr gotoxy
     // cputs(s)
     // [64] cputs::s = cputsxy::s -- pbuz1=pbuz2 
     lda.z s
@@ -354,7 +354,7 @@ cputsxy: {
     lda.z s+1
     sta.z conio_var.cputs.s+1
     // [65] callexecute cputs  -- call_var_near 
-    jsr conio_var.cputs
+    jsr cputs
     // cputsxy::@return
     // }
     // [66] return 
@@ -392,7 +392,7 @@ cputs: {
     lda.z c
     pha
     // [73] callexecute cputc  -- call_stack_near 
-    jsr conio_var.cputc
+    jsr cputc
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
     jmp __b1
@@ -409,13 +409,13 @@ cputcxy: {
     // [75] gotoxy::x = cputcxy::x
     // [76] gotoxy::y = cputcxy::y
     // [77] callexecute gotoxy  -- call_var_near 
-    jsr conio_var.gotoxy
+    jsr gotoxy
     // cputc(c)
     // [78] stackpush(char) = cputcxy::c -- _stackpushbyte_=vbuz1 
     lda.z c
     pha
     // [79] callexecute cputc  -- call_stack_near 
-    jsr conio_var.cputc
+    jsr cputc
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
     // cputcxy::@return
@@ -557,7 +557,7 @@ cputc: {
   __b6:
     // cputln()
     // [108] callexecute cputln  -- call_var_near 
-    jsr conio_var.cputln
+    jsr cputln
     jmp __b7
     // cputc::@5
   __b5:
@@ -587,14 +587,14 @@ cputc: {
   __b8:
     // cputln()
     // [114] callexecute cputln  -- call_var_near 
-    jsr conio_var.cputln
+    jsr cputln
     rts
     // [115] phi from cputc to cputc::@1 [phi:cputc->cputc::@1]
     // cputc::@1
   __b1:
     // cputln()
     // [116] callexecute cputln  -- call_var_near 
-    jsr conio_var.cputln
+    jsr cputln
     rts
 }
   // screensizey
@@ -1243,7 +1243,7 @@ cscroll: {
     // [218] gotoxy::y = 0 -- vbuz1=vbuc1 
     sta.z conio_var.gotoxy.y
     // [219] callexecute gotoxy  -- call_var_near 
-    jsr conio_var.gotoxy
+    jsr gotoxy
     // cscroll::@return
   __breturn:
     // }
@@ -1264,7 +1264,7 @@ cscroll: {
     lda __conio+7
     sta.z conio_var.gotoxy.y
     // [225] callexecute gotoxy  -- call_var_near 
-    jsr conio_var.gotoxy
+    jsr gotoxy
     // clearline()
     // [226] call clearline
     jsr clearline
