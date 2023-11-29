@@ -221,6 +221,11 @@ public class Procedure extends Scope {
       return procedureType.getReturnType();
    }
 
+    // 820/11 - Check if the variable is a return variable of the procedure.
+   public boolean isReturn(Variable returnvar) {
+       return findVariable(returnvar.getLocalName()) != null && returnvar.isVariable() && returnvar.getLocalName().contains("return");
+   }
+
    public List<Variable> getParameters() {
       ArrayList<Variable> parameters = new ArrayList<>();
       for(String name : parameterNames) {

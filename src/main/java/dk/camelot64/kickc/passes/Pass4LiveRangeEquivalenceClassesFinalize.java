@@ -59,13 +59,21 @@ public class Pass4LiveRangeEquivalenceClassesFinalize extends Pass2Base {
       EquivalenceClassAdder equivalenceClassAdder = new EquivalenceClassAdder(liveRangeEquivalenceClassSet);
       equivalenceClassAdder.visitGraph(getGraph());
 
-      // Add any load/store variables with an initializer - and load/store struct  variables
+      // TODO: SVEN - this needs to be carefully tested and reworked where necessary.
+      // The purpose here is to allocate variables that are not compiled but in libraries.
+      // And these need to be allocated to equivalence classes in order to coalesce.
       for(Variable variable : getSymbols().getAllVariables(true)) {
          if(variable.getScope() instanceof Procedure procedure) {
-            // check if export
+            // 820/10 - __varcall exported zeropages to be allocated in equivalence classes.
             if(getProgram().isProcedureAsmExport((procedure.getFullName()))) {
                List<Variable> params = procedure.getParameters();
                if(params.contains(variable)) {
+                  addToEquivalenceClassSet(variable.getVariableRef(), new ArrayList<>(), liveRangeEquivalenceClassSet);
+               }
+            }
+            // 820/11 - __varcall imported return values to be allocated in equivalence classes.
+            if(procedure.isAsmImportLibrary()) {
+               if(procedure.isReturn(variable)) {
                   addToEquivalenceClassSet(variable.getVariableRef(), new ArrayList<>(), liveRangeEquivalenceClassSet);
                }
             }

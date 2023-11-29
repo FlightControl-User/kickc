@@ -18,9 +18,6 @@
 
 #pragma zp_reserve(0x80..0xFF)
 
-#pragma code_seg(CodeConIO)
-#pragma data_seg(DataConIO)
-
 //#include "conio-test.h"
 
 #include <conio.h>

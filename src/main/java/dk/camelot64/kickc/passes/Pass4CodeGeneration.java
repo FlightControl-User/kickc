@@ -88,7 +88,7 @@ public class Pass4CodeGeneration {
         asm.startChunk(currentScope, null, "File Comments");
         generateComments(asm, program.getMainFileComments());
 
-        // Create a namespace if the output of the compile is an .asm library instead of a program.
+        // 820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
         if (program.getAsmLibrary() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program.getAsmLibrary());
@@ -190,17 +190,24 @@ public class Pass4CodeGeneration {
                 }
             }
         }
-        generateScopeEnding(asm, currentScope);
+        // 820/24 - Scope ending of the normal assembler and/or asm library export generation.
+        if (oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
+            // The current block is in a different scope. End the old scope.
+            generateScopeEnding(asm, currentScope);
+        }
 
         currentScope = ScopeRef.ROOT;
         asm.startChunk(currentScope, null, "File Data");
         addData(asm, ScopeRef.ROOT);
         addAbsoluteAddressData(asm, ScopeRef.ROOT);
+
+        // 820/24 - Close the namespace of the asm library.
         if (program.getAsmLibrary() != null) {
             asm.addNamespaceEnd();
         }
 
         // In case of an asm library import, we generate the instructions to import the library.
+        // 820/25 - Import asm libraries.
         // TODO: Solve the need for the #define __asm_import__, to solve the .segmentdef conflict.
         for(String asmLibraryName : program.getAsmImports().keySet()) {
             asm.addComment("Asm library " + asmLibraryName + ":", false);
@@ -912,7 +919,7 @@ public class Pass4CodeGeneration {
                     }
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
+                        asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getCallFullName(), false);
                     }  else {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
                     }

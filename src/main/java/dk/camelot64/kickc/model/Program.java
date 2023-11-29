@@ -641,6 +641,9 @@ public class Program {
       this.asmImports = asmImports;
    }
 
+   /**
+    *  820/20 - Add a new library in the asm import list.
+    */
    public AsmLibrary addAsmImportLibrary(String asmImportLibraryName) {
       Path asmImportResource = Paths.get(asmImportLibraryName + ".asm").toAbsolutePath();
       AsmLibrary asmLibrary = new AsmLibrary(asmImportLibraryName, asmImportResource);
@@ -649,6 +652,9 @@ public class Program {
       return asmLibrary;
    }
 
+   /**
+    *  820/20 - Add the procedure to a library.
+    */
    public void addAsmImportProcedures(AsmLibrary asmImportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
 
       for(String procedureName : procedures) {
@@ -656,7 +662,24 @@ public class Program {
       }
    }
 
-   public AsmLibrary isProcedureInAsmImport(String procedureName) {
+   /**
+    *  820/20 - Check if the procedure is in the asm import list.
+    */
+   public boolean isProcedureAsmImport(String procedureName) {
+      Map<String, AsmLibrary> asmImports = this.getAsmImports();
+      for (String asmImportKey : asmImports.keySet()) {
+         AsmLibrary library = asmImports.get(asmImportKey);
+         if (library.hasProcedure(procedureName)) {
+            return true;
+         }
+      }
+   return false;
+   }
+
+   /**
+    * 820/20 - Get the asm import library of the procedure.
+    */
+   public AsmLibrary getProcedureAsmImportLibrary(String procedureName) {
       Map<String, AsmLibrary> asmImports = this.getAsmImports();
       for (String asmImportKey : asmImports.keySet()) {
          AsmLibrary library = asmImports.get(asmImportKey);
@@ -664,7 +687,7 @@ public class Program {
             return library;
          }
       }
-   return null;
+      return null;
    }
 
    public void setProcedureAsAsmImport(Procedure procedure, AsmLibrary asmImport) {
