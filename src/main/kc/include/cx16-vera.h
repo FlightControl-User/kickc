@@ -127,6 +127,12 @@ char* const VERA_DC_VSTART = (char*)0x9f2b;
 /// $9F2C	DC_VSTOP (DCSEL=1)	Active Display V-Stop (8:1)
 char* const VERA_DC_VSTOP = (char*)0x9f2c;
 
+char* const VERA_DC63_VER0 = (char*)0x9f29;
+char* const VERA_DC63_VER1 = (char*)0x9f2a;
+char* const VERA_DC63_VER2 = (char*)0x9f2b;
+char* const VERA_DC63_VER3 = (char*)0x9f2c;
+
+
 /// Configuration work tables
 
 /// Bit 4-5. Map Width	(0:32 tiles, 1:64 tiles, 2:128 tiles, 3:256 tiles)
