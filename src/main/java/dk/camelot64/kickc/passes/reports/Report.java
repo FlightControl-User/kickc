@@ -1,0 +1,33 @@
+package dk.camelot64.kickc.passes.reports;
+
+import dk.camelot64.kickc.model.InternalError;
+import dk.camelot64.kickc.model.Program;
+
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.file.Path;
+
+public abstract class Report {
+
+    final protected Program program;
+
+    abstract String configureReport();
+
+    abstract String generateReport(Program program);
+
+    Report(Program program, String pass, String extension) {
+        this.program = program;
+        Path reportPath = program.getOutputFileManager().getMermaidOutputFile(pass, extension);
+        System.out.println("Writing mermaid file " + reportPath);
+        try {
+            FileOutputStream reportOutputStream = new FileOutputStream(reportPath.toFile());
+            OutputStreamWriter reportWriter = new OutputStreamWriter(reportOutputStream);
+            String reportDiagramString = generateReport(this.program);
+            reportWriter.write(reportDiagramString);
+            reportWriter.close();
+            reportOutputStream.close();
+        } catch(Exception e) {
+            throw new InternalError("Error creating report " + reportPath, e);
+        }
+    };
+}

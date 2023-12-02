@@ -68,11 +68,6 @@ public class CompileLog {
     */
    private boolean verboseParse = false;
 
-   /**
-    * Should the creation of the SSA be verbose.
-    */
-
-   private boolean verboseSsaMermaid = false;
 
    /**
     * Output information about struct unwinding
@@ -101,6 +96,19 @@ public class CompileLog {
     * Should the log be output to System.out while being built
     */
    private boolean sysOut = false;
+
+   /**
+    * Create .mmd files containing the Control Block Flow Graph in mermaid.
+    */
+
+   private boolean reportsCFGMermaid = false;
+
+
+   /**
+    * Create .mmd files containing the Call Graph in mermaid.
+    */
+
+   private boolean reportsCGMermaid = false;
 
    public CompileLog() {
       this.log = new StringBuilder();
@@ -241,11 +249,6 @@ public class CompileLog {
       this.verboseCreateSsa = verboseCreateSsa;
    }
 
-   public CompileLog verboseSsaMermaid() {
-      setVerboseSsaMermaid(true);
-      return this;
-   }
-
    public boolean isVerboseUplift() {
       return verboseUplift;
    }
@@ -354,11 +357,20 @@ public class CompileLog {
 
    private boolean verboseCreateSsa = false;
 
-   public boolean isVerboseSsaMermaid() {
-      return verboseSsaMermaid;
+   public boolean isReportsCFGMermaid() {
+      return reportsCFGMermaid;
    }
 
-   public void setVerboseSsaMermaid(boolean verboseSsaMermaid) {
-      this.verboseSsaMermaid = verboseSsaMermaid;
+   public void setReportsCFGMermaid(boolean reportsCFGMermaid) {
+      this.reportsCFGMermaid = reportsCFGMermaid;
    }
+
+   public boolean isReportsCGMermaid() {
+      return reportsCGMermaid;
+   }
+
+   public void setReportsCGMermaid(boolean reportsCGMermaid) {
+      this.reportsCGMermaid = reportsCGMermaid;
+   }
+
 }

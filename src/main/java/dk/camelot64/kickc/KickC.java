@@ -126,8 +126,6 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-vcreate"}, description = "Verbosity Option. Creation of the Single Static Assignment Control Flow Graph.")
    private boolean verboseCreateSsa = false;
 
-   @CommandLine.Option(names = {"-vmermaid"}, description = "Verbosity Option. Visualize the Single Static Assignment Control Flow Graph in Mermaid.")
-   private boolean verboseCreateSsaMermaid = false;
 
    @CommandLine.Option(names = {"-voptimize"}, description = "Verbosity Option. Control Flow Graph Optimization.")
    private boolean verboseSSAOptimize = false;
@@ -161,6 +159,12 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-vfixlongbranch"}, description = "Verbosity Option. Fix Long ASM branches.")
    private boolean verboseFixLongBranch = false;
+
+   @CommandLine.Option(names = {"-rcfg", "-cfgreports"}, description = "Report Option. Visualize the Control block Flow Graph in Mermaid.")
+   private boolean reportCFGMermaid = false;
+
+   @CommandLine.Option(names = {"-rcg", "-cgreports"}, description = "Report Option. Visualize the Call Graph between the different functions in Mermaid.")
+   private boolean reportCGMermaid = false;
 
    @CommandLine.Option(names = {"-Wfragment"}, description = "Warning Option. Missing fragments produces a warning instead of an error.")
    private boolean warnFragmentMissing = false;
@@ -197,6 +201,7 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-calling"}, description = "Configure calling convention. Default is __phicall. See #pragma calling")
    private String calling = null;
+
 
    /** Program Exit Code signaling a compile error. */
    public static final int COMPILE_ERROR = CommandLine.ExitCode.SOFTWARE;
@@ -551,10 +556,6 @@ public class KickC implements Callable<Integer> {
          compiler.getLog().setVerboseCreateSsa(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseCreateSsaMermaid) {
-         compiler.getLog().setVerboseSsaMermaid(true);
-         compiler.getLog().setSysOut(true);
-      }
       if(verboseSSAOptimize) {
          compiler.getLog().setVerboseSSAOptimize(true);
          compiler.getLog().setSysOut(true);
@@ -603,7 +604,14 @@ public class KickC implements Callable<Integer> {
          compiler.getLog().setVerboseFixLongBranch(true);
          compiler.getLog().setSysOut(true);
       }
-
+      if(reportCFGMermaid) {
+         compiler.getLog().setReportsCFGMermaid(true);
+         compiler.getLog().setSysOut(true);
+      }
+      if(reportCGMermaid) {
+         compiler.getLog().setReportsCGMermaid(true);
+         compiler.getLog().setSysOut(true);
+      }
    }
 
    /**

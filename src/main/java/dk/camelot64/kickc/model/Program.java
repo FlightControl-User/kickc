@@ -190,45 +190,6 @@ public class Program {
       return graphPretty.toString();
    }
 
-   /**
-    * Mermaid-print the entire control flow graph of all procedures.
-    * @return The mermaid-printed control flow graph
-    */
-   public String mermaidControlFlowGraph() {
-      StringBuilder mermaid = new StringBuilder();
-//      mermaid.append("```mermaid\n");
-      mermaid.append("---\n");
-      mermaid.append("config:\n");
-      mermaid.append("    theme: dark\n");
-      mermaid.append("    flowchart:\n");
-      mermaid.append("        wrappingWidth: 600\n");
-      mermaid.append("---\n");
-      mermaid.append("graph TD\n");
-      for(ProcedureCompilation procedureCompilation : getProcedureCompilations()) {
-         Graph graph = procedureCompilation.getGraph();
-         if(graph != null) {
-            mermaid.append(graph.toMermaid(procedureCompilation,this));
-         }
-      }
-      return mermaid.toString();
-   }
-
-   public void toFileMermaidControlFlowGraph(String pass) {
-      Path mermaidPath = getOutputFileManager().getMermaidOutputFile(pass, "mmd");
-      System.out.println("Writing mermaid file " + mermaidPath);
-      try {
-         FileOutputStream mermaidOutputStream = new FileOutputStream(mermaidPath.toFile());
-         OutputStreamWriter mermaidWriter = new OutputStreamWriter(mermaidOutputStream);
-         String mermaidDiagramString = mermaidControlFlowGraph();
-         if(mermaidDiagramString != null) {
-            mermaidWriter.write(mermaidDiagramString);
-         }
-         mermaidWriter.close();
-         mermaidOutputStream.close();
-      } catch(Exception e) {
-         throw new InternalError("Cannot open " + mermaidPath, e);
-      }
-   }
 
    public OutputFileManager getOutputFileManager() {
       return outputFileManager;

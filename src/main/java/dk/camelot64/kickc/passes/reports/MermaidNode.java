@@ -1,0 +1,100 @@
+package dk.camelot64.kickc.passes.reports;
+
+import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.statements.Statement;
+import dk.camelot64.kickc.model.statements.StatementCall;
+import dk.camelot64.kickc.model.statements.StatementConditionalJump;
+
+import javax.swing.text.AbstractDocument;
+import java.util.LinkedList;
+import java.util.List;
+
+public class MermaidNode extends Mermaid {
+
+    public MermaidNode(String id, String title) {
+        super(id, title);
+        this.type = Type.SEQUENCE;
+        this.statements = new LinkedList<Statement>();
+    }
+
+    public enum Type { SEQUENCE, CALL, BRANCH }
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    private Type type;
+
+    public List<Statement> getStatements() {
+        return statements;
+    }
+
+    public void setStatements(List<Statement> statements) {
+        this.statements = statements;
+        if(!statements.isEmpty()) {
+            Statement lastStatement = this.statements.get(this.statements.size() - 1);
+
+            if (lastStatement instanceof StatementCall) {
+                type = Type.CALL;
+            } else if (lastStatement instanceof StatementConditionalJump) {
+                type = Type.BRANCH;
+            } else {
+                type = Type.SEQUENCE;
+            }
+        } else {
+            type = Type.SEQUENCE;
+        }
+    }
+
+    public String toStringStatements() {
+        StringBuilder stmtString = new StringBuilder();
+        for(Statement statement : getStatements()) {
+            stmtString.append(statement).append("\n");
+        }
+        return stmtString.toString();
+    }
+
+    private List<Statement> statements;
+
+    public String getText(Program program) {
+        StringBuilder text = new StringBuilder();
+
+        text.append(getId());
+
+        switch(getType()) {
+            case SEQUENCE -> {
+                text.append("[\"`");
+            }
+            case CALL -> {
+                text.append("[[\"`");
+            }
+            case BRANCH  -> {
+                text.append("{{\"`");
+            }
+        }
+
+        text.append("**").append(getTitle()).append("**").append("\n\n");
+
+        for(Statement statement: getStatements()) {
+            text.append(statement.toString(program, program.getLog().isVerboseLiveRanges())).append("\n");
+        }
+
+        switch(getType()) {
+            case SEQUENCE -> {
+                text.append("`\"]\n");
+            }
+            case CALL -> {
+                text.append("`\"]]\n");
+            }
+            case BRANCH  -> {
+                text.append("`\"}}\n");
+            }
+        }
+
+        return text.toString();
+    }
+}
