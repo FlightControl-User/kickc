@@ -49,14 +49,14 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     * @param program The program
     * @return True if the two equivalence classes can be coalesced into one without problems.
     */
-   static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program) {
+   static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program, boolean disableUplift) {
       return
             canCoalesceNotEqual(ec1, ec2) &&
                   canCoalesceCompatible(ec1, ec2, program) &&
                   canCoalesceSegments(ec1, ec2, program) &&
                   canCoalesceVolatile(ec1, ec2, program) &&
                   canCoalesceThreads(ec1, ec2, threadHeads, program) &&
-                  canCoalesceClobber(ec1, ec2, unknownFragments, program);
+                  canCoalesceClobber(ec1, ec2, unknownFragments, program, disableUplift);
    }
 
    /**
@@ -186,12 +186,12 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     * @param program The program
     * @return True if the two equivalence classes can be coalesced into one without problems.
     */
-   private static boolean canCoalesceClobber(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Set<String> unknownFragments, Program program) {
+   private static boolean canCoalesceClobber(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Set<String> unknownFragments, Program program, boolean disableUplift) {
       Registers.Register register1 = ec1.getRegister();
       // Try out the coalesce to test if it works
       RegisterCombination combination = new RegisterCombination();
       combination.setRegister(ec2, register1);
-      return Pass4RegisterUpliftCombinations.generateCombinationAsm(combination, program, unknownFragments, ScopeRef.ROOT);
+      return Pass4RegisterUpliftCombinations.generateCombinationAsm(combination, program, unknownFragments, ScopeRef.ROOT, disableUplift);
    }
 
    /**
@@ -229,12 +229,12 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     * @param program The program.
     * @return true if the coalescence succeeds and the program was updated. false otherwise.
     */
-   public static boolean attemptCoalesce(LiveRangeEquivalenceClassCoalesceCandidate candidate, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program) {
+   public static boolean attemptCoalesce(LiveRangeEquivalenceClassCoalesceCandidate candidate, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program, boolean disableUplift) {
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = program.getLiveRangeEquivalenceClassSet();
       List<LiveRangeEquivalenceClass> equivalenceClasses = liveRangeEquivalenceClassSet.getEquivalenceClasses();
       if(equivalenceClasses.contains(candidate.getEc1()) && equivalenceClasses.contains(candidate.getEc2())) {
          // Both equivalence classes still exist
-         if(Pass4MemoryCoalesce.canCoalesce(candidate.getEc1(), candidate.getEc2(), threadHeads, unknownFragments, program)) {
+         if(Pass4MemoryCoalesce.canCoalesce(candidate.getEc1(), candidate.getEc2(), threadHeads, unknownFragments, program, disableUplift)) {
             String scoreString = (candidate.getScore() == null) ? "" : (" - score: " + candidate.getScore());
             program.getLog().append("Coalescing zero page register [ " + candidate.getEc1() + " ] with [ " + candidate.getEc2() + " ]" + scoreString);
             liveRangeEquivalenceClassSet.consolidate(candidate.getEc1(), candidate.getEc2());

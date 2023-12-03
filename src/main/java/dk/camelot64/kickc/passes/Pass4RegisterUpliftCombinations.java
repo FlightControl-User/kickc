@@ -43,7 +43,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
             program.getLog().append("Uplift attempts [" + scope + "] " + countCombinations + "/" + combinationIterator.getNumIterations() + " (limiting to " + maxCombinations + ")");
          }
          RegisterCombination combination = combinationIterator.next();
-         if(!generateCombinationAsm(combination, program, unknownFragments, scope)) {
+         if(!generateCombinationAsm(combination, program, unknownFragments, scope, false)) {
             continue;
          }
          // If no clobber - Find value of the resulting allocation
@@ -89,7 +89,8 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
          RegisterCombination combination,
          Program program,
          Set<String> unknownFragments,
-         ScopeRef scope) {
+         ScopeRef scope,
+         boolean disableUplift) {
       // Reset register allocation to original zero page allocation
       new Pass4RegistersFinalize(program).allocate(false, false);
       // Apply the uplift combination
@@ -106,31 +107,35 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
 
          return false;
       }
-      // Generate ASM
-      try {
-         program.clearPhiTransitions();
-         new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
-      } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
-         unknownFragments.add(e.getFragmentSignature());
-         if(program.getLog().isVerboseUplift()) {
-            StringBuilder msg = new StringBuilder();
-            msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
-            msg.append("missing fragment " + e.getFragmentSignature());
-            msg.append(" allocation: ").append(combination.toString());
-            program.getLog().append(msg.toString());
+      // #786, only generate ASM fragments when really uplifting, when only doing coalesce, don't generate ASM.
+      // This greatly speeds up the compilation for testing.
+      if(!disableUplift) {
+         // Generate ASM
+         try {
+            program.clearPhiTransitions();
+            new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+         } catch (AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
+            unknownFragments.add(e.getFragmentSignature());
+            if (program.getLog().isVerboseUplift()) {
+               StringBuilder msg = new StringBuilder();
+               msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
+               msg.append("missing fragment " + e.getFragmentSignature());
+               msg.append(" allocation: ").append(combination.toString());
+               program.getLog().append(msg.toString());
+            }
+            return false;
          }
-         return false;
-      }
-      boolean hasClobberProblem = new Pass4AssertNoCpuClobber(program).hasClobberProblem(false);
-      if(hasClobberProblem) {
-         if(program.getLog().isVerboseUplift()) {
-            StringBuilder msg = new StringBuilder();
-            msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
-            msg.append("clobber");
-            msg.append(" allocation: ").append(combination.toString());
-            program.getLog().append(msg.toString());
+         boolean hasClobberProblem = new Pass4AssertNoCpuClobber(program).hasClobberProblem(false);
+         if (hasClobberProblem) {
+            if (program.getLog().isVerboseUplift()) {
+               StringBuilder msg = new StringBuilder();
+               msg.append("Uplift attempt [" + (scope == null ? "" : scope) + "] ");
+               msg.append("clobber");
+               msg.append(" allocation: ").append(combination.toString());
+               program.getLog().append(msg.toString());
+            }
+            return false;
          }
-         return false;
       }
       return true;
    }

@@ -20,13 +20,13 @@ public class Pass4MemoryCoalesceExhaustive extends Pass2Base {
       super(program);
    }
 
-   public void coalesce() {
+   public void coalesce(boolean disableUplift) {
       LinkedHashSet<String> unknownFragments = new LinkedHashSet<>();
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = getProgram().getLiveRangeEquivalenceClassSet();
       Collection<ScopeRef> threads = Pass4MemoryCoalesce.getThreadHeads(getProgram());
       boolean change;
       do {
-         change = coalesce(liveRangeEquivalenceClassSet, threads, unknownFragments);
+         change = coalesce(liveRangeEquivalenceClassSet, threads, unknownFragments, disableUplift);
       } while(change);
 
       if(unknownFragments.size() > 0) {
@@ -45,11 +45,11 @@ public class Pass4MemoryCoalesceExhaustive extends Pass2Base {
     * @param unknownFragments Receives information about any unknown fragments encountered during ASM generation
     * @return true if any classes were coalesced. False otherwise.
     */
-   private boolean coalesce(LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet, Collection<ScopeRef> threadHeads, Set<String> unknownFragments) {
+   private boolean coalesce(LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, boolean disableUplift) {
       for(LiveRangeEquivalenceClass thisEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
          for(LiveRangeEquivalenceClass otherEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
             Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate candidate = new Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate(thisEquivalenceClass, otherEquivalenceClass, null);
-            boolean modified = Pass4MemoryCoalesce.attemptCoalesce(candidate, threadHeads, unknownFragments, getProgram());
+            boolean modified = Pass4MemoryCoalesce.attemptCoalesce(candidate, threadHeads, unknownFragments, getProgram(), disableUplift);
             if(modified) {
                return true;
             }

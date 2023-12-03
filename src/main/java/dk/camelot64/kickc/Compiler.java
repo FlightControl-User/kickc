@@ -718,16 +718,16 @@ public class Compiler {
       }
 
       // Register coalesce on assignment (saving bytes & cycles)
-      new Pass4MemoryCoalesceAssignment(program).coalesce();
+      new Pass4MemoryCoalesceAssignment(program).coalesce(disableUplift); // #786
 
       // Coalesce can be completely disabled for compilation speed reasons during programming and testing.
       if(!disableCoalesce) {
          // Register coalesce on call graph (saving ZP)
-         new Pass4MemoryCoalesceCallGraph(program).coalesce();
+         new Pass4MemoryCoalesceCallGraph(program).coalesce(disableUplift); // #786
 
          if (enableZeroPageCoalesce) {
             // Register coalesce using exhaustive search (saving even more ZP - but slow)
-            new Pass4MemoryCoalesceExhaustive(program).coalesce();
+            new Pass4MemoryCoalesceExhaustive(program).coalesce(disableUplift); // #786
          }
       }
       new Pass4RegistersFinalize(program).allocate(true, true);
