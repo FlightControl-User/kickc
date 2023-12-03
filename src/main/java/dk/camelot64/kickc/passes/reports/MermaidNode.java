@@ -6,6 +6,7 @@ import dk.camelot64.kickc.model.statements.StatementCall;
 import dk.camelot64.kickc.model.statements.StatementConditionalJump;
 
 import javax.swing.text.AbstractDocument;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -24,15 +25,27 @@ public class MermaidNode extends Mermaid {
         super(toID(title), title);
         this.type = Type.SEQUENCE;
         this.statements = new LinkedList<Statement>();
+        this.flows = new HashSet<MermaidFlow>();
     }
 
     public MermaidNode(String id, String title) {
         super(id, title);
         this.type = Type.SEQUENCE;
         this.statements = new LinkedList<Statement>();
+        this.flows = new HashSet<MermaidFlow>();
     }
 
     public enum Type { SEQUENCE, CALL, BRANCH }
+
+    private Type type;
+
+    protected HashSet<MermaidFlow> flows;
+
+    private List<Statement> statements;
+
+    public List<Statement> getStatements() {
+        return statements;
+    }
 
     public Type getType() {
         return type;
@@ -40,12 +53,6 @@ public class MermaidNode extends Mermaid {
 
     public void setType(Type type) {
         this.type = type;
-    }
-
-    private Type type;
-
-    public List<Statement> getStatements() {
-        return statements;
     }
 
     public void setStatements(List<Statement> statements) {
@@ -72,8 +79,6 @@ public class MermaidNode extends Mermaid {
         }
         return stmtString.toString();
     }
-
-    private List<Statement> statements;
 
     public String getText(Program program) {
         StringBuilder text = new StringBuilder();
@@ -111,5 +116,22 @@ public class MermaidNode extends Mermaid {
         }
 
         return text.toString();
+    }
+
+    public HashSet<MermaidFlow> getFlows() {
+        return flows;
+    }
+
+    public void setFlows(HashSet<MermaidFlow> flows) {
+        this.flows = flows;
+    }
+
+    public void addFlow(MermaidFlow flow) {
+        this.flows.add(flow);
+    }
+
+    public void addFlow(MermaidNode from, MermaidNode to, String title, MermaidFlow.Type type, MermaidFlow.Direction direction) {
+        MermaidFlow flow = new MermaidFlow(from, to, title, type, direction);
+        this.flows.add(flow);
     }
 }

@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 /**
- * Create sub graphcs for mermaid report generation.
+ * Create sub graphics for mermaid report generation.
  * Sub graphs contain nodes, and can either be located as a single entity in root, or embedded in other sub graphs.
  * A sub graph models dependencies to other sub graphs.
  */

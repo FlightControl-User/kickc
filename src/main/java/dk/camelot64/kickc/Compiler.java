@@ -10,7 +10,7 @@ import dk.camelot64.kickc.model.values.StringEncoding;
 import dk.camelot64.kickc.parser.CParser;
 import dk.camelot64.kickc.parser.KickCParser;
 import dk.camelot64.kickc.passes.*;
-import dk.camelot64.kickc.passes.reports.ReportCFG;
+import dk.camelot64.kickc.passes.reports.*;
 import dk.camelot64.kickc.preprocessor.CPreprocessor;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.TokenSource;
@@ -671,7 +671,7 @@ public class Compiler {
       if(getLog().isReportsCFGMermaid())
          new ReportCFG(program, "pass3-cfg-final", "md");
       if(getLog().isReportsCGMermaid()) {
-         new ReportCFG(program, "pass3-cg-final", "md");
+         new ReportCG(program, "pass3-cg-final", "md");
       }
       getLog().append(program.prettyControlFlowGraph());
 

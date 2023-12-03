@@ -13,6 +13,8 @@ import java.nio.file.Path;
 public abstract class Report {
 
     final protected Program program;
+    protected String pass;
+    protected String extension;
 
     abstract String configureReport();
 
@@ -20,6 +22,11 @@ public abstract class Report {
 
     Report(Program program, String pass, String extension) {
         this.program = program;
+        this.pass = pass;
+        this.extension = extension;
+    };
+
+    public void generateReport() {
         Path reportPath = program.getOutputFileManager().getMermaidOutputFile(pass, extension);
         System.out.println("Generating report " + reportPath);
         try {
@@ -32,5 +39,5 @@ public abstract class Report {
         } catch(Exception e) {
             throw new InternalError("Error generating report " + reportPath, e);
         }
-    };
+    }
 }
