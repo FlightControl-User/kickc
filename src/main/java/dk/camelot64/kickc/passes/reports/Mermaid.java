@@ -1,6 +1,10 @@
 package dk.camelot64.kickc.passes.reports;
 
-public class Mermaid {
+
+/**
+ * A structure to generate reports expressed in the mermaid syntax for graphics generation.
+ */
+public abstract class Mermaid {
 
     protected String id;
     protected String title;
@@ -9,6 +13,10 @@ public class Mermaid {
     public Mermaid(String id, String title) {
         this.id = id;
         this.title = title;
+    }
+
+    public static String toID(String label) {
+        return label.replace(":","_").replace("@","_");
     }
 
     public String getId() {

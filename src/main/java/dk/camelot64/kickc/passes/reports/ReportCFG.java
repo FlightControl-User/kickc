@@ -13,6 +13,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
+/**
+ * Create a report of the Control Block Flow Graph (CFG) of the whole Program.
+ * This class generates a markdown report with embedded mermaid graphics of
+ * the whole Program CFGs.
+ */
 public class ReportCFG extends Report {
 
     public ReportCFG(Program program, String pass, String extension) {
@@ -40,15 +45,12 @@ public class ReportCFG extends Report {
         return report.toString();
     }
 
-    private String mermaidString(String label) {
-        return label.replace(":","_").replace("@","_");
-    }
 
     public void mermaidCFGBlock(Graph graph, Graph.Block block, MermaidSubGraph mermaidSubGraph) {
 
         String blockName = block.getLabel().getFullName();
 
-        MermaidNode node = mermaidSubGraph.addNode(new MermaidNode(mermaidString(blockName), blockName));
+        MermaidNode node = mermaidSubGraph.addNode(new MermaidNode(blockName));
 
         node.setStatements(block.getStatements());
 
@@ -60,23 +62,23 @@ public class ReportCFG extends Report {
                 String predecessorLocalNodeName = predecessor.getScope().getLocalName();
 
                 if (program.isProcedureEntry(block)) {
-                    MermaidSubGraph procedureSubGraph = mermaidSubGraph.addProcedureSubGraph(new MermaidSubGraph(mermaidString(predecessorLocalNodeName), predecessorLocalNodeName));
-                    MermaidNode nodePredecessor = procedureSubGraph.addNode(new MermaidNode(mermaidString(predecessorLocalNodeName), predecessorNodeName));
-                    mermaidSubGraph.addFlow(new MermaidFlow(nodePredecessor, node, "call", MermaidFlow.Type.FULL, MermaidFlow.Direction.UNI));
+                    MermaidSubGraph procedureSubGraph = mermaidSubGraph.addProcedureSubGraph(predecessorLocalNodeName);
+                    MermaidNode nodePredecessor = procedureSubGraph.addNode(predecessorNodeName);
+                    mermaidSubGraph.addFlow(nodePredecessor, node, "call", MermaidFlow.Type.FULL, MermaidFlow.Direction.UNI);
                     String blockReturnName = block.getLabel().getLocalName() + "::@return";
-                    MermaidNode nodeReturn = mermaidSubGraph.addNode(new MermaidNode(mermaidString(blockReturnName), blockReturnName));
-                    mermaidSubGraph.addFlow(new MermaidFlow(nodeReturn, nodePredecessor, "return", MermaidFlow.Type.FULL, MermaidFlow.Direction.UNI));
+                    MermaidNode nodeReturn = mermaidSubGraph.addNode(blockReturnName);
+                    mermaidSubGraph.addFlow(nodeReturn, nodePredecessor, "return", MermaidFlow.Type.FULL, MermaidFlow.Direction.UNI);
                 } else {
-                    MermaidNode nodePredecessor = mermaidSubGraph.addNode(new MermaidNode(mermaidString(predecessorNodeName), predecessorNodeName));
+                    MermaidNode nodePredecessor = mermaidSubGraph.addNode(predecessorNodeName);
                     LabelRef successorLabel = predecessor.getConditionalSuccessor();
                     Graph.Block successor = null;
                     if(successorLabel != null) {
                         successor = graph.getBlock(successorLabel);
                     }
                     if( successor != null && successor.equals(block))  {
-                        mermaidSubGraph.addFlow(new MermaidFlow(nodePredecessor, node, "true", MermaidFlow.Type.DOTTED, MermaidFlow.Direction.UNI));
+                        mermaidSubGraph.addFlow(nodePredecessor, node, "true", MermaidFlow.Type.DOTTED, MermaidFlow.Direction.UNI);
                     } else {
-                        mermaidSubGraph.addFlow(new MermaidFlow(nodePredecessor, node, null, MermaidFlow.Type.DOTTED, MermaidFlow.Direction.UNI));
+                        mermaidSubGraph.addFlow(nodePredecessor, node, null, MermaidFlow.Type.DOTTED, MermaidFlow.Direction.UNI);
                     }
                 }
             }
@@ -86,9 +88,9 @@ public class ReportCFG extends Report {
             for (Statement statement : block.getStatements()) {
                 if(statement instanceof StatementCall) {
                     String procedureName = ((StatementCall) statement).getProcedureName();
-                    MermaidSubGraph procedureSubGraph = mermaidSubGraph.addProcedureSubGraph(new MermaidSubGraph(mermaidString(procedureName), procedureName));
-                    MermaidNode procedureNode = procedureSubGraph.addNode(new MermaidNode(procedureName, procedureName));
-                    mermaidSubGraph.addFlow(new MermaidFlow(node, procedureNode,"call", MermaidFlow.Type.FULL, MermaidFlow.Direction.BI));
+                    MermaidSubGraph procedureSubGraph = mermaidSubGraph.addProcedureSubGraph(procedureName);
+                    MermaidNode procedureNode = procedureSubGraph.addNode(procedureName);
+                    mermaidSubGraph.addFlow(node, procedureNode,"call", MermaidFlow.Type.FULL, MermaidFlow.Direction.BI);
                 }
             }
         }

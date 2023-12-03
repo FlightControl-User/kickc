@@ -2,6 +2,10 @@ package dk.camelot64.kickc.passes.reports;
 
 import dk.camelot64.kickc.model.Program;
 
+/**
+ * Create the flow components for mermaid report generation.
+ * Flows are interconnecting mermaid nodes or sub graphs.
+ */
 public class MermaidFlow extends Mermaid{
 
     public enum Type {

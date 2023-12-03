@@ -7,6 +7,9 @@ import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
 import java.nio.file.Path;
 
+/**
+ * Base class for compiler reports generated in separate files in the compiler output directory.
+ */
 public abstract class Report {
 
     final protected Program program;
@@ -18,7 +21,7 @@ public abstract class Report {
     Report(Program program, String pass, String extension) {
         this.program = program;
         Path reportPath = program.getOutputFileManager().getMermaidOutputFile(pass, extension);
-        System.out.println("Writing mermaid file " + reportPath);
+        System.out.println("Generating report " + reportPath);
         try {
             FileOutputStream reportOutputStream = new FileOutputStream(reportPath.toFile());
             OutputStreamWriter reportWriter = new OutputStreamWriter(reportOutputStream);
@@ -27,7 +30,7 @@ public abstract class Report {
             reportWriter.close();
             reportOutputStream.close();
         } catch(Exception e) {
-            throw new InternalError("Error creating report " + reportPath, e);
+            throw new InternalError("Error generating report " + reportPath, e);
         }
     };
 }

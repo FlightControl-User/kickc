@@ -9,7 +9,22 @@ import javax.swing.text.AbstractDocument;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * Create nodes for mermaid report generation.
+ * Nodes are the final element in sub graphs or root.
+ * They are expressed with an Id and a Title. The Id represents the
+ * key to be interconnected through flows, while the Title is displayed
+ * inside the graphics box. The title is expressed in markdown.
+ * Each node can have statements, which is a list of Statements and are
+ * shown in the graphics box expressed in markdown.
+ */
 public class MermaidNode extends Mermaid {
+
+    public MermaidNode(String title) {
+        super(toID(title), title);
+        this.type = Type.SEQUENCE;
+        this.statements = new LinkedList<Statement>();
+    }
 
     public MermaidNode(String id, String title) {
         super(id, title);
