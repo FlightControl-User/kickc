@@ -17,7 +17,7 @@ public class Pass4MemoryCoalesceAssignment extends Pass2Base {
       super(program);
    }
 
-   public void coalesce() {
+   public void coalesce(boolean disableUplift) {
       CoalesceVarScores coalesceVarScores = new CoalesceVarScores(getProgram());
       LinkedHashSet<String> unknownFragments = new LinkedHashSet<>();
       Collection<ScopeRef> threadHeads = Pass4MemoryCoalesce.getThreadHeads(getProgram());
@@ -30,7 +30,7 @@ public class Pass4MemoryCoalesceAssignment extends Pass2Base {
          List<Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate> coalesceCandidates =
                equivalenceClassScores.getCoalesceCandidates();
          for(Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate candidate : coalesceCandidates) {
-            change |= Pass4MemoryCoalesce.attemptCoalesce(candidate, threadHeads, unknownFragments, getProgram());
+            change |= Pass4MemoryCoalesce.attemptCoalesce(candidate, threadHeads, unknownFragments, getProgram(), disableUplift);
          }
       } while(change);
 

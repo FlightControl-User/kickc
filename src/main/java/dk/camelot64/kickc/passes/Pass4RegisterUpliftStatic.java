@@ -91,7 +91,8 @@ public class Pass4RegisterUpliftStatic extends Pass2Base {
             combination,
             getProgram(),
             new HashSet<>(),
-            null);
+            null,
+              false);
 
       if(success) {
          // If no clobber - Find value of the resulting allocation

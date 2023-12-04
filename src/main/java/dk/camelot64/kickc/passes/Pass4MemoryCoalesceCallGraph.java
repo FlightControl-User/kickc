@@ -20,13 +20,13 @@ public class Pass4MemoryCoalesceCallGraph extends Pass2Base {
       super(program);
    }
 
-   public void coalesce() {
+   public void coalesce(boolean disableUplift) {
       LinkedHashSet<String> unknownFragments = new LinkedHashSet<>();
       LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = getProgram().getLiveRangeEquivalenceClassSet();
       Collection<ScopeRef> threads = Pass4MemoryCoalesce.getThreadHeads(getProgram());
       boolean modified;
       do {
-         modified = coalesce(liveRangeEquivalenceClassSet, threads, unknownFragments);
+         modified = coalesce(liveRangeEquivalenceClassSet, threads, unknownFragments, disableUplift);
       } while(modified);
 
       if(unknownFragments.size() > 0) {
@@ -45,7 +45,7 @@ public class Pass4MemoryCoalesceCallGraph extends Pass2Base {
     * @param unknownFragments Receives information about any unknown fragments encountered during ASM generation
     * @return true if any classes were coalesced. False otherwise.
     */
-   private boolean coalesce(LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet, Collection<ScopeRef> threadHeads, Set<String> unknownFragments) {
+   private boolean coalesce(LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, boolean disableUplift) {
       boolean modified = false;
       CallGraph callGraph = getProgram().getCallGraph();
       // All live range equivalence classes already handled - we handle each only once
@@ -71,7 +71,7 @@ public class Pass4MemoryCoalesceCallGraph extends Pass2Base {
                continue;
             // No scope overlap - attempt to coalesce
             Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate candidate = new Pass4MemoryCoalesce.LiveRangeEquivalenceClassCoalesceCandidate(thisEC, otherEC, null);
-            if(Pass4MemoryCoalesce.attemptCoalesce(candidate, threadHeads, unknownFragments, getProgram())) {
+            if(Pass4MemoryCoalesce.attemptCoalesce(candidate, threadHeads, unknownFragments, getProgram(), disableUplift)) {
                // Succesfully coalesced with already handled EC - move on to the next one!
                coalesced = true;
                modified = true;
