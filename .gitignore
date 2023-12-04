@@ -6,6 +6,10 @@
 */*.brk
 */*.prg
 */*.sym
+*/src/*.md
+*/src/*.mmd
+*/src/*.mermaid
+*/src/*.markdown
 */.tmpdirs
 */bin/
 **/.DS_Store
@@ -15,6 +19,7 @@ kickc.iml
 **/.vscode/*
 **/.vscode/*.log
 **/target/*
+**/.target/*
 */workspace.xml
 /gen/*
 /src/main/fragment/cache
