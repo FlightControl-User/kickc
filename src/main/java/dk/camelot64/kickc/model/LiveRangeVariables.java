@@ -87,6 +87,20 @@ public class LiveRangeVariables {
    }
 
    /**
+    * Get the maximum index of all live ranges
+    * @return The maximum index of all live ranges
+    */
+   public int getMaxIndex() {
+      int maxIndex = 0;
+      for(LiveRange liveRange: liveRanges.values()) {
+         int liveRangeMaxIndex = liveRange.getMaxIndex();
+         if(maxIndex < liveRangeMaxIndex)
+            maxIndex = liveRangeMaxIndex;
+      }
+      return maxIndex;
+   }
+
+   /**
     *  Get variable live ranges by statement index. Usable for quick access if you plan to iterate many statements.
     * @return variable live ranges by statement index
     */

@@ -14,6 +14,8 @@ import dk.camelot64.kickc.model.values.ScopeRef;
 import dk.camelot64.kickc.passes.calcs.*;
 import dk.camelot64.kickc.passes.utils.ProcedureUtils;
 
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
@@ -202,14 +204,13 @@ public class Program {
    public String prettyControlFlowGraph() {
       StringBuilder graphPretty = new StringBuilder();
       for(ProcedureCompilation procedureCompilation : getProcedureCompilations()) {
-         if(procedureCompilation.getGraph() != null) {
-            graphPretty.append(procedureCompilation.getGraph().toString(this));
-         } else {
-            graphPretty.append(procedureCompilation.toString()).append(": null");
-         }
+         Graph graph = procedureCompilation.getGraph();
+         if(graph != null)
+            graphPretty.append(graph.toString(this));
       }
       return graphPretty.toString();
    }
+
 
    public OutputFileManager getOutputFileManager() {
       return outputFileManager;

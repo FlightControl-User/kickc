@@ -6,6 +6,10 @@
 */*.brk
 */*.prg
 */*.sym
+*/src/*.md
+*/src/*.mmd
+*/src/*.mermaid
+*/src/*.markdown
 */.tmpdirs
 */bin/
 **/.DS_Store

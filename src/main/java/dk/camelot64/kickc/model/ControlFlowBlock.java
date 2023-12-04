@@ -5,10 +5,7 @@ import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ScopeRef;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.*;
 
 /**
  * A named/labelled sequence of SSA statements connected to other basic blocks.
@@ -190,6 +187,7 @@ public class ControlFlowBlock implements Graph.Block {
       }
       return out.toString();
    }
+
 
    @Override
    public boolean equals(Object o) {

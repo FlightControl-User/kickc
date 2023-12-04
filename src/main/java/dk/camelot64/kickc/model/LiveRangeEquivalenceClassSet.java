@@ -73,7 +73,7 @@ public class LiveRangeEquivalenceClassSet {
    }
 
    /**
-    * Informs the set that class of a variable has ben set - called by add/remove methods inside LiveRangeEquivalenceClass
+    * Informs the set that class of a variable has been set - called by add/remove methods inside LiveRangeEquivalenceClass
     *
     * @param variable The variable
     * @param equivalenceClass The class

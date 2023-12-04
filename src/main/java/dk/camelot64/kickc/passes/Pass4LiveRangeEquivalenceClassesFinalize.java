@@ -90,6 +90,25 @@ public class Pass4LiveRangeEquivalenceClassesFinalize extends Pass2Base {
             addToEquivalenceClassSet(variable.getVariableRef(), new ArrayList<>(), liveRangeEquivalenceClassSet);
       }
 
+      getLog().append("Overlapping live ranges variables");
+      LiveRangeVariables liveRanges = getProgram().getLiveRangeVariables();
+      int maxIndex = liveRanges.getMaxIndex();
+      StringBuilder div = new StringBuilder();
+      div.append(" ".repeat(8));
+      for(int i=0; i<=maxIndex; i++) {
+         if(i % 10 != 0)
+            div.append("-");
+         else
+            div.append("x");
+      }
+      getLog().append(div.toString());
+      for(Variable variable: getProgram().getScope().getAllVariables(true)) {
+         LiveRange liveRange = liveRanges.getLiveRange(variable.getVariableRef());
+         if (liveRange != null) {
+            getLog().append(liveRange.toString(maxIndex) + " : " + variable.toString(getProgram()));
+         }
+      }
+
       getLog().append("Complete equivalence classes");
       for(LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
          getLog().append(liveRangeEquivalenceClass.toString());
