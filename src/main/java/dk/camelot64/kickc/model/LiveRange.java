@@ -33,6 +33,17 @@ public class LiveRange {
       return s;
    }
 
+   public String toString(int maxIndex) {
+      StringBuilder range = new StringBuilder();
+      range.append(" ").append(String.format("%4d", size())).append(" : ");
+      StringBuilder canvas = new StringBuilder(" ".repeat(maxIndex+1));
+      for(LiveInterval interval : intervals) {
+         interval.paintOn(canvas);
+      }
+      range.append(canvas);
+      return range.toString();
+   }
+
    /**
     * Get the underlying statement intervals
     * @return The intervals
@@ -185,6 +196,11 @@ public class LiveRange {
          return lastStatementIdx - firstStatementIdx + 1;
       }
 
+      public void paintOn(StringBuilder canvas) {
+         for(int i=firstStatementIdx; i<=lastStatementIdx;i++) {
+            canvas.setCharAt(i, '*');
+         }
+      }
    }
 
 

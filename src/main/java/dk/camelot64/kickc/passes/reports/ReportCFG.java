@@ -20,31 +20,11 @@ import java.util.List;
  */
 public class ReportCFG extends Report {
 
+    private MermaidGraph mermaidGraph;
+
     public ReportCFG(Program program, String pass, String extension) {
         super(program, pass, extension);
     }
-
-    @Override
-    public String configureReport() {
-        StringBuilder report = new StringBuilder();
-        report.append("---\n");
-        report.append("config:\n");
-        report.append("    theme: dark\n");
-        report.append("    flowchart:\n");
-        report.append("        wrappingWidth: 800\n");
-        report.append("        nodeSpacing : 40\n");
-        report.append("        rankSpacing : 40\n");
-        report.append("        titleTopMargin : 40\n");
-        report.append("        padding : 10\n");
-        report.append("        htmlLabels: false\n");
-
-
-
-        report.append("---\n");
-        report.append("graph TD\n");
-        return report.toString();
-    }
-
 
     public void mermaidCFGBlock(Graph graph, Graph.Block block, MermaidSubGraph mermaidSubGraph) {
 
@@ -102,11 +82,12 @@ public class ReportCFG extends Report {
         String procedureTitle = procedure.toString(program);
 
         MermaidSubGraph subGraphProcedure = new MermaidSubGraph(procedureName, procedureTitle);
+        mermaidGraph.addProcedureSubGraph(subGraphProcedure);
         for(Graph.Block block : graph.getAllBlocks()) {
             mermaidCFGBlock(graph, block, subGraphProcedure);
         }
 
-        return subGraphProcedure.getText(program);
+        return mermaidGraph.getText(program);
     }
 
     @Override
@@ -116,6 +97,7 @@ public class ReportCFG extends Report {
             Procedure procedure = program.getScope().getProcedure(procedureCompilation.getProcedureRef());
             Graph graph = procedureCompilation.getGraph();
             if(graph != null) {
+                mermaidGraph = new MermaidGraph(MermaidGraph.Direction.TOP_DOWN);
                 report.append("Procedure " + procedure.getFullName() + "\n");
                 report.append("```mermaid\n");
                 report.append(configureReport());

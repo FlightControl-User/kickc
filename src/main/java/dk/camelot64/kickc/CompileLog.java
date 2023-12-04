@@ -107,8 +107,13 @@ public class CompileLog {
    /**
     * Create .mmd files containing the Call Graph in mermaid.
     */
-
    private boolean reportsCGMermaid = false;
+
+   /**
+    * Create .md files containing the Register Interference Graph of the alive
+    * variables in mermaid. The RIG is input for the register coalesce.
+    */
+   private boolean reportsRIGMermaid = false;
 
    public CompileLog() {
       this.log = new StringBuilder();
@@ -373,4 +378,11 @@ public class CompileLog {
       this.reportsCGMermaid = reportsCGMermaid;
    }
 
+   public boolean isReportsRIGMermaid() {
+      return reportsRIGMermaid;
+   }
+
+   public void setReportsRIGMermaid(boolean reportsRIGMermaid) {
+      this.reportsRIGMermaid = reportsRIGMermaid;
+   }
 }

@@ -160,11 +160,14 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-vfixlongbranch"}, description = "Verbosity Option. Fix Long ASM branches.")
    private boolean verboseFixLongBranch = false;
 
-   @CommandLine.Option(names = {"-rcfg", "-cfgreports"}, description = "Report Option. Visualize the Control block Flow Graph in Mermaid.")
+   @CommandLine.Option(names = {"-rcfg", "-reportcfg"}, description = "Report Option. Visualize the Control block Flow Graph in Mermaid.")
    private boolean reportCFGMermaid = false;
 
-   @CommandLine.Option(names = {"-rcg", "-cgreports"}, description = "Report Option. Visualize the Call Graph between the different functions in Mermaid.")
+   @CommandLine.Option(names = {"-rcg", "-reportcg"}, description = "Report Option. Visualize the Call Graph between the different functions in Mermaid.")
    private boolean reportCGMermaid = false;
+
+   @CommandLine.Option(names = {"-rrig", "-reportrig"}, description = "Report Option. Visualize the Register Interference Graph between the different alive variables per procedure in Mermaid.")
+   private boolean reportRIGMermaid = false;
 
    @CommandLine.Option(names = {"-Wfragment"}, description = "Warning Option. Missing fragments produces a warning instead of an error.")
    private boolean warnFragmentMissing = false;
@@ -610,6 +613,10 @@ public class KickC implements Callable<Integer> {
       }
       if(reportCGMermaid) {
          compiler.getLog().setReportsCGMermaid(true);
+         compiler.getLog().setSysOut(true);
+      }
+      if(reportRIGMermaid) {
+         compiler.getLog().setReportsRIGMermaid(true);
          compiler.getLog().setSysOut(true);
       }
    }

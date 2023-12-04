@@ -222,7 +222,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("FIRST CONTROL FLOW GRAPH");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass1-cfg-after-parsing", "md");
+            new ReportCFG(program, "pass1-cfg-after-parsing", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1ResolveForwardReferences(program).execute();
@@ -262,7 +262,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE SIZEOF FIX");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass1-cfg-before-sizeof-fix", "md");
+            new ReportCFG(program, "pass1-cfg-before-sizeof-fix", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -278,7 +278,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH AFTER UNWIND");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program,"pass1-cfg-after-unwind", "md");
+            new ReportCFG(program,"pass1-cfg-after-unwind", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -293,7 +293,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE INLINING");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass1-cfg-before-inlining", "md");
+            new ReportCFG(program, "pass1-cfg-before-inlining", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1ProcedureInline(program).execute();
@@ -305,7 +305,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("INITIAL CONTROL FLOW GRAPH");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass1-cfg-initial", "md");
+            new ReportCFG(program, "pass1-cfg-initial", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -328,7 +328,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("PROCEDURE CALLS");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass1-cfg-procedure-calls", "md");
+            new ReportCFG(program, "pass1-cfg-procedure-calls", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new Pass1CallStack(program).execute();
@@ -337,7 +337,7 @@ public class Compiler {
       if(getLog().isVerbosePass1CreateSsa()) {
          getLog().append("PROCEDURE PARAMETERS");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass1-cfg-procedure-parameters", "md");
+            new ReportCFG(program, "pass1-cfg-procedure-parameters", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNUnwindLValueLists(program).execute();
@@ -352,7 +352,7 @@ public class Compiler {
 
       getLog().append("\nCONTROL FLOW GRAPH SSA");
       if(getLog().isReportsCFGMermaid())
-         new ReportCFG(program, "pass1-cfg-final-ssa", "md");
+         new ReportCFG(program, "pass1-cfg-final-ssa", "md").generateReport();
       getLog().append(program.prettyControlFlowGraph());
 
       getLog().append("SYMBOL TABLE SSA");
@@ -485,7 +485,7 @@ public class Compiler {
       if(getLog().isVerboseLoopUnroll()) {
          getLog().append("CONTROL FLOW GRAPH BEFORE UNROLLING");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass2-cfg-before-unrolling", "md");
+            new ReportCFG(program, "pass2-cfg-before-unrolling", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
 
@@ -496,7 +496,7 @@ public class Compiler {
             if(getLog().isVerboseLoopUnroll()) {
                getLog().append("UNROLLED CONTROL FLOW GRAPH");
                if(getLog().isReportsCFGMermaid())
-                  new ReportCFG(program, "pass2-cfg-after-unrolling", "md");
+                  new ReportCFG(program, "pass2-cfg-after-unrolling", "md").generateReport();
                getLog().append(program.prettyControlFlowGraph());
             }
             pass2Optimize();
@@ -584,7 +584,7 @@ public class Compiler {
          if(getLog().isVerboseSSAOptimize()) {
             getLog().append("CONTROL FLOW GRAPH");
             if(getLog().isReportsCFGMermaid())
-               new ReportCFG(program, "pass-2-cfg-ssa-" + optimization.getClass().getSimpleName(), "md");
+               new ReportCFG(program, "pass-2-cfg-ssa-" + optimization.getClass().getSimpleName(), "md").generateReport();
             getLog().append(program.prettyControlFlowGraph());
          }
       }
@@ -630,21 +630,21 @@ public class Compiler {
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass3x-cfg-optimized", "md");
+            new ReportCFG(program, "pass3x-cfg-optimized", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNCullEmptyBlocks(program, false).step();
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass3-cfg-empty-blocks-culled", "md");
+            new ReportCFG(program, "pass3-cfg-empty-blocks-culled", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNRenumberLabels(program, false).execute();
       if(getLog().isVerboseSSAOptimize()) {
          getLog().append("CONTROL FLOW GRAPH");
          if(getLog().isReportsCFGMermaid())
-            new ReportCFG(program, "pass3-cfg-labels-renumbered", "md");
+            new ReportCFG(program, "pass3-cfg-labels-renumbered", "md").generateReport();
          getLog().append(program.prettyControlFlowGraph());
       }
       new PassNBlockSequencePlanner(program).step();
@@ -669,9 +669,9 @@ public class Compiler {
 
       getLog().append("\nFINAL CONTROL FLOW GRAPH");
       if(getLog().isReportsCFGMermaid())
-         new ReportCFG(program, "pass3-cfg-final", "md");
+         new ReportCFG(program, "pass3-cfg-final", "md").generateReport();
       if(getLog().isReportsCGMermaid()) {
-         new ReportCG(program, "pass3-cg-final", "md");
+         new ReportCG(program, "pass3-cg-final", "md").generateReport();
       }
       getLog().append(program.prettyControlFlowGraph());
 
@@ -753,6 +753,8 @@ public class Compiler {
          new Pass4RegisterUpliftRemains(program).performUplift(upliftCombinations);
       }
 
+      if(getLog().isReportsRIGMermaid())
+         new ReportRIG(program, "pass4-rig", "md").generateReport();
       // Register coalesce on assignment (saving bytes & cycles)
       new Pass4MemoryCoalesceAssignment(program).coalesce();
 

@@ -30,14 +30,14 @@ public class MermaidGraph extends Mermaid {
     protected Direction direction;
     protected HashMap<String, MermaidNode> nodes;
     protected HashMap<String, MermaidFlow> flows;
-    protected HashMap<String, MermaidGraph> subGraphs;
+    protected HashMap<String, MermaidSubGraph> subGraphs;
 
     public MermaidGraph(Direction direction) {
         super(toID(""), "");
         this.direction = direction;
         this.nodes = new HashMap<String, MermaidNode>();
         this.flows = new HashMap<String, MermaidFlow>();
-        this.subGraphs = new HashMap<String, MermaidGraph>();
+        this.subGraphs = new HashMap<String, MermaidSubGraph>();
     }
 
     public String getText(Program program) {
@@ -47,7 +47,7 @@ public class MermaidGraph extends Mermaid {
         text.append("graph ").append(this.direction.toString()).append("\n");
 
         // sub graphs
-        for(MermaidGraph subGraph : getSubGraphs().values()) {
+        for(MermaidSubGraph subGraph : getSubGraphs().values()) {
             text.append(subGraph.getText(program));
         }
 
@@ -108,15 +108,15 @@ public class MermaidGraph extends Mermaid {
         this.flows.remove(flow.getFrom().getId() + "::" + flow.getTo().getId());
     }
 
-    public HashMap<String, MermaidGraph> getSubGraphs() {
+    public HashMap<String, MermaidSubGraph> getSubGraphs() {
         return subGraphs;
     }
 
-    public void setSubGraphs(HashMap<String, MermaidGraph> subGraphs) {
+    public void setSubGraphs(HashMap<String, MermaidSubGraph> subGraphs) {
         this.subGraphs = subGraphs;
     }
 
-    public MermaidGraph addProcedureSubGraph(MermaidGraph subGraph) {
+    public MermaidSubGraph addProcedureSubGraph(MermaidSubGraph subGraph) {
         this.subGraphs.putIfAbsent(subGraph.id, subGraph);
         return subGraph;
     }

@@ -16,7 +16,21 @@ public abstract class Report {
     protected String pass;
     protected String extension;
 
-    abstract String configureReport();
+    public String configureReport() {
+        StringBuilder report = new StringBuilder();
+        report.append("---\n");
+        report.append("config:\n");
+        report.append("    theme: dark\n");
+        report.append("    flowchart:\n");
+        report.append("        wrappingWidth: 800\n");
+        report.append("        nodeSpacing : 40\n");
+        report.append("        rankSpacing : 40\n");
+        report.append("        titleTopMargin : 40\n");
+        report.append("        padding : 10\n");
+        report.append("        htmlLabels: false\n");
+        report.append("---\n");
+        return report.toString();
+    }
 
     abstract String generateReport(Program program);
 
