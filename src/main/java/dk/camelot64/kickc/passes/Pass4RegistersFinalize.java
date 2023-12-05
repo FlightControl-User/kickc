@@ -185,15 +185,15 @@ public class Pass4RegistersFinalize extends Pass2Base {
                int sizeBytes = variable.getType().getSizeBytes();
                if(overflowToMainMem) {
                   if (zp + sizeBytes > 0x100) {
-                     // Zero-page exhausted - move to main memory instead (TODO: prioritize!)
+                     // Zero-page exhausted - move to main memory instead (TODO: prioritize!) SVEN: I AGREE
                      register = new Registers.RegisterMainMem(variableRef, variable.getType().getSizeBytes(), null, false);
-                     getLog().append("Zero-page exhausted. Moving allocation to main memory " + variable.toString());
+                     //getLog().append("Zero-page exhausted. Moving allocation to main memory " + variable.toString());
                   }
                }
             }
             equivalenceClass.setRegister(register);
             if(before == null || !before.equals(register.toString())) {
-               getLog().append("Allocated " + (before == null ? "" : ("(was " + before + ") ")) + equivalenceClass.toString());
+               getLog().append((before == null ? "Allocated" : "Re-allocated " + before) + " to " + equivalenceClass.toString() + " // " + registerWeights.getTotalWeight(equivalenceClass));
             }
          }
       }
