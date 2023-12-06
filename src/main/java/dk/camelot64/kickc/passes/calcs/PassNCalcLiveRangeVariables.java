@@ -2,9 +2,12 @@ package dk.camelot64.kickc.passes.calcs;
 
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.Statement;
+import dk.camelot64.kickc.model.statements.StatementAssignment;
 import dk.camelot64.kickc.model.statements.StatementCalling;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.Scope;
+import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ProcedureRef;
 import dk.camelot64.kickc.model.values.VariableRef;
@@ -75,6 +78,12 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
     * Calls to methods are also given special consideration.
     * Variables used inside the method must be propagated back to all callers while variables not used inside the method must skip the method entirely back to the statement before the call.
     *
+    * #820/26 - Ensure that in pass3, .asm export library procedure parameters are registered as "alive",
+    *           so that during further pass4 calculations, the coalesce or uplift of these parameters are
+    *           considered as interfering when there are multiple input parameters within the procedure to be
+    *           coalesced. This to ensure that these input parameters are not simply allocated to one ZP!
+    *           I tested this thoroughly.
+    *
     * @param liveRanges The live ranges to propagate.
     * @return true if any live ranges was modified. false if no modification was performed (and the propagation is complete)
     */
@@ -86,8 +95,27 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
          List<VariableRef> aliveNextStmt = liveRangeVariablesByStatement.getAlive(
              nextStmt.getIndex());
          Collection<VariableRef> definedNextStmt = referenceInfo.getDefinedVars(nextStmt);
+         Collection<VariableRef> usedNextStmt = referenceInfo.getUsedVars(nextStmt);
          initLiveRange(liveRanges, definedNextStmt);
          Collection<PreviousStatement> previousStmts = getPreviousStatements(nextStmt);
+         // #820/26 - For .asm exported procedures, we need to consider for the first statement of a block
+         // the input parameters ...
+         if(previousStmts.isEmpty()) {
+            SymbolInfos scope = getProgram().getSymbolInfos();
+            for(VariableRef parameterRef : usedNextStmt) {
+               Variable var = scope.getVariable(parameterRef);
+               if(var.isAsmLibraryParameter()) {
+                  boolean addAlive = liveRanges.addAlive(parameterRef,
+                          nextStmt.getIndex());
+                  modified |= addAlive;
+                  if (addAlive && getLog().isVerboseLiveRanges()) {
+                     getLog().append("Propagated alive parameter " + var + " to "
+                             + nextStmt.getIndex());
+                  }
+               }
+            }
+         }
+
          for (PreviousStatement previousStmt : previousStmts) {
             if (PreviousStatement.Type.NORMAL.equals(previousStmt.getType())) {
                // Add all vars alive in the next statement
