@@ -51,12 +51,12 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     */
    static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program, boolean disableUplift) {
       return
-            canCoalesceNotEqual(ec1, ec2) &&
-                  canCoalesceCompatible(ec1, ec2, program) &&
-                  canCoalesceSegments(ec1, ec2, program) &&
-                  canCoalesceVolatile(ec1, ec2, program) &&
-                  canCoalesceThreads(ec1, ec2, threadHeads, program) &&
-                  canCoalesceClobber(ec1, ec2, unknownFragments, program, disableUplift);
+         canCoalesceNotEqual(ec1, ec2) &&
+         canCoalesceCompatible(ec1, ec2, program) &&
+         canCoalesceSegments(ec1, ec2, program) &&
+         canCoalesceVolatile(ec1, ec2, program) &&
+         canCoalesceThreads(ec1, ec2, threadHeads, program) &&
+         canCoalesceClobber(ec1, ec2, unknownFragments, program, disableUplift);
    }
 
    /**
@@ -91,6 +91,9 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     * Determines if two live range equivalence classes can be coalesced without cross-thread clobber.
     * This is possible if they are both only called from the same thread head.
     *
+    * Added #820/27 - Ensure that .asm exported libraries are coalesced together, even if their threads differ.
+    * Variables are coalesced if both first functions of the equivalent classes are an .asm exported procedure.
+    *
     * @param ec1 One equivalence class
     * @param ec2 Another equivalence class
     * @param threadHeads The heads (in the call graph) from each thread in the program
@@ -109,41 +112,19 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       }
 
 
+      /* #820/27 - We allow the coalesce if the first procedure in the thread is an .asm export library
+         for the equivalence class1 and class2.
+         We want to coalesce the parameters of all exported procedures in the same
+         zero-page allocations as much as possible.
+      */
       Procedure proc1 = program.getScope().getProcedure((ProcedureRef)threads1.toArray()[0]);
       Procedure proc2 = program.getScope().getProcedure((ProcedureRef)threads2.toArray()[0]);
-      if(proc1.isAsmLibrary() || proc2.isAsmLibrary()) {
+      if(proc1.isAsmExportLibrary() && proc2.isAsmExportLibrary()) {
          return true;
       } else {
+         // Otherwise it is a normal equivalence test.
          return threads1.equals(threads2);
       }
-   }
-
-   private static boolean isAsmExportParameter(VariableRef varRef, Program program) {
-      Variable variable = program.getScope().getVariable(varRef);
-      return variable.isAsmLibraryParameter();
-   }
-
-   /**
-    * Determines if two live range equivalence classes can be coalesced when exported.
-    * This is possible if they are both exported and input parameters.
-    *
-    * @param ec1 One equivalence class
-    * @param ec2 Another equivalence class
-    * @param threadHeads The heads (in the call graph) from each thread in the program
-    * @param program The program
-    * @return True if the two equivalence classes can be coalesced into one without problems.
-    */
-   private static boolean canCoalesceExports(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
-      for(VariableRef varRef : ec1.getVariables()) {
-         if(isAsmExportParameter(varRef, program)) {
-            for(VariableRef varRef2 : ec2.getVariables()) {
-               if(isAsmExportParameter(varRef2, program))
-                  return false;
-            }
-         }
-      }
-
-      return true;
    }
 
    /**

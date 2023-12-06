@@ -108,8 +108,19 @@ public class OutputFileManager {
       return getOutputFile(getOutputDirectory(), getAsmExtension());
    }
 
+
+   /**
+    * #820/8
+    * When creating an .asm export library, a C header file is created with the C function
+    * parameter and return prototypes and library import directives.
+    * The name of the header file is the name of the library + `_asm.h`.
+    * The header file is allocated to be written in the output directory of the KICKC
+    * compiler setting `-odir` to ensure that as a result of compilation, the .asm file and the .h
+    * file can be found and used at the same output location.
+    * @return The path to the header file that is generated when creating an .asm export library.
+    */
    public Path getAsmExportHeaderFile() {
-      return getOutputFile(getOutputDirectory(), "h");
+      return getOutputFile(getOutputDirectory(), "_asm", "h");
    }
 
    /**
@@ -122,14 +133,36 @@ public class OutputFileManager {
    }
 
    /**
+    * Get the output file name in a specific directory with a suffix added and a specific extension
+    *
+    * @return The output file with the specified directory, suffix added and extension
+    */
+   public Path getOutputFile(Path outputDir, String suffix, String extension) {
+      String fileName = getOutputBaseName() + suffix;
+      if(extension.length() > 0) fileName += "." + extension;
+      final Path outputFile = outputDir.resolve(fileName);
+      return outputFile.normalize();
+   }
+
+   /**
     * Get the output file name in a specific directory with a specific extension
     *
     * @return The output file with the specified directory and extension
     */
    public Path getOutputFile(Path outputDir, String extension) {
-      String fileName = getOutputBaseName();
+      return getOutputFile(outputDir, "", extension);
+   }
+
+   /**
+    * Get a file name in a specific directory with a specific extension.
+    * This has been added to facilitate the creation of files other than the base file name
+    * of the compilation result. Mainly used for .asm export libraries for the moment.
+    *
+    * @return The file with the specified directory and extension
+    */
+   public Path getFile(Path dir, String fileName, String extension) {
       if(extension.length() > 0) fileName += "." + extension;
-      final Path outputFile = outputDir.resolve(fileName);
+      final Path outputFile = dir.resolve(fileName);
       return outputFile.normalize();
    }
 
