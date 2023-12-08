@@ -49,13 +49,13 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     * @param program The program
     * @return True if the two equivalence classes can be coalesced into one without problems.
     */
-   static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program) {
+   static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program, boolean disableUplift) {
       boolean resultCoalesceNotEqual = canCoalesceNotEqual(ec1, ec2);
-      boolean resultCoalesceCompatible = canCoalesceCompatible(ec1, ec2, program);
-      boolean resultCoalesceSegments = canCoalesceSegments(ec1, ec2, program);
-      boolean resultCoalesceVolatile = canCoalesceVolatile(ec1, ec2, program);
-      boolean resultCoalesceThreads = canCoalesceThreads(ec1, ec2, threadHeads, program);
-      boolean resultCoalesceClobber = canCoalesceClobber(ec1, ec2, unknownFragments, program);
+      boolean resultCoalesceCompatible = resultCoalesceNotEqual && canCoalesceCompatible(ec1, ec2, program);
+      boolean resultCoalesceSegments = resultCoalesceCompatible && canCoalesceSegments(ec1, ec2, program);
+      boolean resultCoalesceVolatile = resultCoalesceSegments && canCoalesceVolatile(ec1, ec2, program);
+      boolean resultCoalesceThreads = resultCoalesceVolatile && canCoalesceThreads(ec1, ec2, threadHeads, program);
+      boolean resultCoalesceClobber = resultCoalesceThreads && canCoalesceClobber(ec1, ec2, unknownFragments, program, disableUplift);
       return resultCoalesceNotEqual &&
              resultCoalesceCompatible &&
              resultCoalesceSegments &&
