@@ -306,6 +306,14 @@ public class Variable implements Symbol {
          return false;
    }
 
+   public boolean isAsmLibraryReturn() {
+      Procedure procedure = this.getContainingProcedure();
+      if(procedure != null)
+         return procedure.isAsmLibrary() && procedure.isReturn(this);
+      else
+         return false;
+   }
+
    public boolean isKindIntermediate() {
       return Kind.INTERMEDIATE.equals(getKind());
    }

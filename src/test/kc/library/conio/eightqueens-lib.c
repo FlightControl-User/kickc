@@ -1,4 +1,4 @@
-// N Queens Problem in C Using Backtracking
+// N Queens Problem in C Using Backtracking, now implemented with a core library of conio functions.
 //
 // N Queens Problem is a famous puzzle in which n-queens are to be placed on a nxn chess board such that no two queens are in the same row, column or diagonal.
 //
@@ -6,9 +6,13 @@
 
 #pragma var_model(zp)
 
-#include "conio_var.h"
+// The import of the generated .asm conio_var library.
+#include "conio_var_asm.h"
 
 #include <stdio.h>
+
+// Note that the imported functions in the conio.c source file will NOT be compiled,
+// when the conio_var_asm.h is included for those protyped .asm library functions.
 #include <conio.h>
 
 #define QUEENS 8
