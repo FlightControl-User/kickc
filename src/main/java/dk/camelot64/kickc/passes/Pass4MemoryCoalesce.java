@@ -50,13 +50,18 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
     * @return True if the two equivalence classes can be coalesced into one without problems.
     */
    static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program, boolean disableUplift) {
-      return
-         canCoalesceNotEqual(ec1, ec2) &&
-         canCoalesceCompatible(ec1, ec2, program) &&
-         canCoalesceSegments(ec1, ec2, program) &&
-         canCoalesceVolatile(ec1, ec2, program) &&
-         canCoalesceThreads(ec1, ec2, threadHeads, program) &&
-         canCoalesceClobber(ec1, ec2, unknownFragments, program, disableUplift);
+      boolean resultCoalesceNotEqual = canCoalesceNotEqual(ec1, ec2);
+      boolean resultCoalesceCompatible = resultCoalesceNotEqual && canCoalesceCompatible(ec1, ec2, program);
+      boolean resultCoalesceSegments = resultCoalesceCompatible && canCoalesceSegments(ec1, ec2, program);
+      boolean resultCoalesceVolatile = resultCoalesceSegments && canCoalesceVolatile(ec1, ec2, program);
+      boolean resultCoalesceThreads = resultCoalesceVolatile && canCoalesceThreads(ec1, ec2, threadHeads, program);
+      boolean resultCoalesceClobber = resultCoalesceThreads && canCoalesceClobber(ec1, ec2, unknownFragments, program, disableUplift);
+      return resultCoalesceNotEqual &&
+             resultCoalesceCompatible &&
+             resultCoalesceSegments &&
+             resultCoalesceVolatile &&
+             resultCoalesceThreads &&
+             resultCoalesceClobber;
    }
 
    /**
@@ -112,9 +117,8 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       }
 
 
-      /* #820/27 - We allow the coalesce if the first procedure in the thread is an .asm export library
-         for the equivalence class1 and class2.
-         We want to coalesce the parameters of all exported procedures in the same
+      /* #820/27 - We allow the coalesce if the thread heads are both an .asm export library
+         for the equivalence class1 and class2. We want to coalesce the parameters of all exported procedures in the same
          zero-page allocations as much as possible.
       */
       Procedure proc1 = program.getScope().getProcedure((ProcedureRef)threads1.toArray()[0]);
@@ -122,7 +126,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       if(proc1.isAsmExportLibrary() && proc2.isAsmExportLibrary()) {
          return true;
       } else {
-         // Otherwise it is a normal equivalence test.
+         // #820/27 - Otherwise it is a normal equivalence test.
          return threads1.equals(threads2);
       }
    }
@@ -189,8 +193,6 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
          int zp = ((Registers.RegisterZpMem) register1).getZp();
          if(program.getReservedZps().contains(zp))
             return false;
-         if(register1.isAddressHardcoded())
-            return false;
       }
       if(register2 instanceof Registers.RegisterZpMem) {
          int zp = ((Registers.RegisterZpMem) register2).getZp();
@@ -198,6 +200,17 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
             return false;
          if(register2.isAddressHardcoded())
             return false;
+      }
+
+      // #820/27 - Check for imported .asm libraries if the register memory areas are hardcoded.
+      // And coalesce only when these hardcoded memory areas are equal.
+      if(register1 instanceof Registers.RegisterZpMem && register2 instanceof Registers.RegisterZpMem) {
+         int zp1 = ((Registers.RegisterZpMem) register1).getZp();
+         int zp2 = ((Registers.RegisterZpMem) register2).getZp();
+
+         if(register1.isAddressHardcoded() && register2.isAddressHardcoded())
+            if(zp1 != zp2)
+               return false;
       }
       return true;
 }

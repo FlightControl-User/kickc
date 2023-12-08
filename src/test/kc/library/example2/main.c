@@ -1,8 +1,5 @@
-/* Compile with C64
-
-   Here we use the calc.asm library functions.
-   We also use the printf to nicely display the result and to document how the
-   imported calc.asm library works and how it compiles with the main source.
+/* Here we use the calc.asm library functions.
+   This is a compile that allows to display the result using printf.
 */
 
 #pragma encoding(screencode_mixed)
@@ -13,8 +10,6 @@
 // contained in the calc.asm file in assembler.
 #include "calc_asm.h"
 
-// We include the C64 and printf stuff.
-#include <c64.h>
 #include <stdio.h>
 #include <printf.h>
 

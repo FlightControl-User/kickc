@@ -152,7 +152,7 @@ directive
     | ALIGN PAR_BEGIN NUMBER PAR_END #directiveAlign
     | REGISTER ( PAR_BEGIN ( NAME ) PAR_END)? #directiveRegister
     | ADDRESS_ZEROPAGE ( PAR_BEGIN ( NUMBER ) PAR_END )? #directiveMemoryAreaZp
-    | ADDRESS_MAINMEM #directiveMemoryAreaMain
+    | ADDRESS_MAINMEM ( PAR_BEGIN () PAR_END )? #directiveMemoryAreaMain
     | ADDRESS PAR_BEGIN ( expr ) PAR_END #directiveMemoryAreaAddress
     | VOLATILE #directiveVolatile
     | STATIC #directiveStatic
