@@ -4,19 +4,10 @@
      - A new calc.asm file created in the compiler output directory.
      - A new calc_asm.h file created in the compiler output directory.
 
-   The verbose of the compile should show the following ZP configuration:
-   ---
-   zp[1]:002 (0x02) [ plus::$0 plus::return min::$0 min::return ]
-   zp[1]:003 (0x03) [ min::a plus::a ]
-   zp[1]:004 (0x04) [ min::b plus::b ]
-
-   Maximum zeropage register consumed: 4 (0x4)
-   ---
-
-   The compile ensures that both plus and min are procedures are coalesced.
-   But the parameters of plus and min are nicely allocated to other ZP.
-   As plus and min contain atomic functionality, there is no nesting possible,
-   so coalescing the ZP of these two functions make absolute sense.
+   The compile ensures that the exported procedures are coalesced per procedure, but
+   cross procedure there is overlap of ZP, so that the least zeropage is consumed by the library.
+   Nested functions should have been taken into consideration during ZP allocation, and there
+   should be no overlap of nested function parameters.
 
 */
 
@@ -29,6 +20,9 @@
 // Register the compilation as an calc.asm export library output artefact.
 // There is no main() function!
 #pragma asm_library("calc")
+
+// For the moment, allocated local procedure variables to memory.
+#pragma var_model(local_mem)
 
 // Register the exported procedures that should be included in the calc.asm export library.
 #pragma asm_export("calc", __varcall, plus, min)

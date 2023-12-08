@@ -20,4 +20,4 @@ kickc.iml
 /gen/*
 **/fragment/cache/*
 /src/test/kc/library/.target/
-/src/test/kc/library/lib/.target/
+/src/test/kc/library/lib (will be deleted)/.target/

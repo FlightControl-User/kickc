@@ -1,9 +1,20 @@
+/* Here we use the calc.asm library functions.
+   This is a minimal source compilation for asm debugging, to test the asm library functionality
+   and compilation result.
+*/
 
-#include "lib_proto.h"
+#pragma encoding(screencode_mixed)
+#pragma var_model(zp)
 
-__export char r;
+// We include the calc_asm.h generated C function prototype file.
+// This file contains the function prototypes for plus and min, which are
+// contained in the calc.asm file in assembler.
+#include "calc_asm.h"
+
+__export char r; // Ensure that r does not get deleted by the optimizer by exporting it.
 
 void main() {
-
-    r = plus(4,5);
+    r = 10;
+    r = plus(5,4);
+    r = min(5,4);
 }
