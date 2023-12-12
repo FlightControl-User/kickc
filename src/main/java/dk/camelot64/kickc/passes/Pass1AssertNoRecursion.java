@@ -22,7 +22,7 @@ public class Pass1AssertNoRecursion extends Pass1Base {
       for(Procedure procedure : procedures) {
          Collection<ScopeRef> recursiveCalls = callGraph.getRecursiveCalls(procedure.getRef());
          if(recursiveCalls.contains(procedure.getRef()) && !Procedure.CallingConvention.STACK_CALL.equals(procedure.getCallingConvention())) {
-//            throw new CompileError("ERROR! Recursion not allowed! Occurs in " + procedure.getRef());
+            throw new CompileError("ERROR! Recursion not allowed! Occurs in " + procedure.getRef());
          }
       }
       return false;

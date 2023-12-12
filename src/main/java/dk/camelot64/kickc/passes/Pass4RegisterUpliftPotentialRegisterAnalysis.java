@@ -70,7 +70,7 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
       RegisterPotentials registerPotentials = getProgram().getRegisterPotentials();
 
       VariableReferenceInfos referenceInfo = getProgram().getVariableReferenceInfos();
-          for(var block : getProgram().getGraph().getAllBlocks()) {
+      for(var block : getProgram().getGraph().getAllBlocks()) {
          for(Statement statement : block.getStatements()) {
 
             // Find all variables referenced/assigned in the statement

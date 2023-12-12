@@ -15,11 +15,10 @@
 
 // // Register the compilation as an export library output artefact.
 // // There is no main() function!
- #pragma asm_library
- #pragma calling(__varcall)
+#pragma asm_library
+#pragma calling(__varcall)
 
- #pragma var_model(local_mem)
-
+#pragma var_model(local_mem)
 
 #define LRU_CACHE_MAX 96
 
