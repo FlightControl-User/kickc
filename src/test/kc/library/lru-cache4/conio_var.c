@@ -2,8 +2,6 @@
 // Create an .asm library of imporant conio functions.
 // Export to conio_var.asm
 
-#pragma link("conio.ld")
-
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
