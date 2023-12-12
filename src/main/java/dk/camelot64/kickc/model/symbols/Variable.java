@@ -109,8 +109,8 @@ public class Variable implements Symbol {
       this.asmLibrary = asmLibrary;
    }
 
-   public String getAsmLibrary() {
-      return asmLibrary != null ? asmLibrary + "." : "";
+   public String getAsmLibraryLabel() {
+      return asmLibrary != null ? asmLibrary.replace("-", "_") : null;
    }
 
    /** The imported asm library where the variable is declared for specific cases */

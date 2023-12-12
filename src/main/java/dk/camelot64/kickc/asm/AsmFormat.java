@@ -287,18 +287,30 @@ public class AsmFormat {
    public static String getAsmSymbolName(Program program, Symbol symbol, ScopeRef codeScopeRef) {
       ScopeRef symbolScopeRef = symbol.getScope().getRef();
       String asmName = symbol.getLocalName();
-      String asmLibrary = "";
+      String asmLibraryLabel = null;
       if(symbol instanceof Variable boundVariable) {
          if (boundVariable.getAsmName() != null) {
                asmName = boundVariable.getAsmName();
-               asmLibrary = boundVariable.getAsmLibrary();
+               asmLibraryLabel = boundVariable.getAsmLibraryLabel();
          }
       }
       if(!symbolScopeRef.equals(codeScopeRef)) {
-         if(!symbolScopeRef.getFullName().isEmpty())
+         if(!symbolScopeRef.getFullName().isEmpty()) {
+            if (codeScopeRef instanceof ProcedureRef procedureRef) {
+               Procedure procedure = program.getScope().getProcedure(procedureRef);
+               String procedureAsmLibraryLabal = procedure.getAsmLibraryLabel();
+               if (asmLibraryLabel != null) {
+                  if (procedureAsmLibraryLabal != null && procedureAsmLibraryLabal.equals(asmLibraryLabel)) {
+                     return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+                  } else {
+                     return asmFix2(asmLibraryLabel + "." + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+                  }
+               }
+            }
             // Reference to symbol in another scope
-            return asmFix2(asmLibrary + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
-         else {
+            // #820/29 - Deal with the library prefix to reference the correct namespace.
+            return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+         } else {
             // Check if the local code scope has a symbol with the same name
             final Scope codeScope = program.getScope().getScope(codeScopeRef);
             if(codeScope.getLocalSymbol(symbol.getLocalName()) != null)
@@ -307,7 +319,7 @@ public class AsmFormat {
             else
                // Implicit reference to global symbol
                if (symbol instanceof Procedure) {
-                  String namespace = ((Procedure)symbol).getAsmLibrary();
+                  String namespace = ((Procedure)symbol).getAsmLibraryLabel();
                   if (namespace != null)
                      asmName = namespace + "." + asmName;
                }
@@ -316,7 +328,7 @@ public class AsmFormat {
       } else {
          // Reference to local symbol
          if (symbol instanceof Procedure) {
-            String namespace = ((Procedure)symbol).getAsmLibrary();
+            String namespace = ((Procedure)symbol).getAsmLibraryLabel();
             if (namespace != null)
                asmName = namespace + "." + asmName;
          }

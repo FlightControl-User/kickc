@@ -56,6 +56,13 @@ public class Procedure extends Scope {
       return asmLibrary;
    }
 
+   public String getAsmLibraryLabel() {
+      if(asmLibrary != null)
+         return asmLibrary.replace("-","_");
+      else
+         return null;
+   }
+
    /**
     * Attaches the .asm library that is imported to a procedure.
     * Note that the boolean this.asmImportLibrary of the procedure keeps the identity of the
@@ -79,7 +86,7 @@ public class Procedure extends Scope {
 
    public String getCallFullName() {
       if(this.isAsmImportLibrary()) {
-         return this.getAsmLibrary() + "." + this.getFullName();
+         return this.getAsmLibraryLabel() + "." + this.getFullName();
       } else {
          return this.getFullName();
       }
@@ -249,9 +256,14 @@ public class Procedure extends Scope {
       return procedureType.getReturnType();
    }
 
-    // 820/11 - Check if the variable is a return variable of the procedure.
+    // #820/11 - Check if the variable is a return variable of the procedure.
    public boolean isReturn(Variable returnvar) {
        return findVariable(returnvar.getLocalName()) != null && returnvar.isVariable() && returnvar.getLocalName().contains("return");
+   }
+
+   // #820/10 - Check if the variable is a parameter of the procedure.
+   public boolean isParameter(Variable variable) {
+      return parameterNames.contains(variable.getLocalName());
    }
 
    public List<Variable> getParameters() {

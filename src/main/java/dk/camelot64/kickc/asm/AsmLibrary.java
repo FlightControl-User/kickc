@@ -13,9 +13,10 @@ import java.util.*;
 /** Define a KickAss library that is exported. */
 public class AsmLibrary extends AsmLine {
 
-   public String getFullName() {
+   public String getName() {
       return name;
    }
+   public String getLabelName() { return name.replace("-", "_"); }
    private final String name;
 
    public Path getPath() {
@@ -25,6 +26,8 @@ public class AsmLibrary extends AsmLine {
 
 
    private final HashMap<String, Procedure.CallingConvention> procedures;
+
+   private boolean exportAll;
 
    public AsmLibrary(String name, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
       this.name = name;
@@ -39,6 +42,7 @@ public class AsmLibrary extends AsmLine {
    public Set<String> getProcedures() {
       return this.procedures.keySet();
    }
+
    public AsmLibrary addProcedure(String procedureName, Procedure.CallingConvention callingConvention) {
       procedures.put(procedureName, callingConvention);
       return this;
@@ -99,7 +103,7 @@ public class AsmLibrary extends AsmLine {
       StringBuilder signature = new StringBuilder();
       signature.append("extern ");
       signature.append(procedure.getCallingConvention().getName()).append(" ");
-      signature.append("__asm_import(").append(this.getFullName()).append(") ");
+      signature.append("__asm_import(\"").append(this.getName()).append("\") ");
       generateSignatureVar(procedure.getLocalVar("return"), procedure, signature);
       signature.append(procedure.getReturnType().toCDecl());
       signature.append(" ").append(procedure.getLocalName()).append("(");

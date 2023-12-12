@@ -70,7 +70,7 @@ INLINE: 'inline' ;
 VOLATILE: 'volatile' ;
 STATIC: 'static' ;
 INTERRUPT: '__interrupt' ;
-REGISTER: 'register' ;
+REGISTER: 'register' | '__register' ;
 LOCAL_RESERVE: '__zp_reserve' ;
 ADDRESS: '__address' ;
 ADDRESS_ZEROPAGE: '__zp' ;
