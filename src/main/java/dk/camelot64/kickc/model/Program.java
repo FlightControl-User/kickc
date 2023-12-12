@@ -2,7 +2,7 @@ package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.OutputFileManager;
-import dk.camelot64.kickc.asm.AsmFormat;
+import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
@@ -14,8 +14,6 @@ import dk.camelot64.kickc.model.values.ScopeRef;
 import dk.camelot64.kickc.passes.calcs.*;
 import dk.camelot64.kickc.passes.utils.ProcedureUtils;
 
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
@@ -120,7 +118,8 @@ public class Program {
    /**
     * Defines the asm source to be exported with the defined procedures.
     */
-   private Map<String, AsmLibrary> asmExports;
+   private Map<String, AsmExportLibrary> asmExports;
+
 
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
    public Program() {
@@ -256,8 +255,13 @@ public class Program {
       return targetPlatform;
    }
 
+
    public String getAsmLibrary() {
       return this.asmLibrary;
+   }
+
+   public String getAsmLibraryLabel() {
+      return this.asmLibrary.replace("-","_");
    }
 
    public void setAsmLibrary(String asmLibrary) {
@@ -643,6 +647,24 @@ public class Program {
    }
 
    /**
+    * Checks if there is an .asm import library with the given base name.
+    * @param asmImportLibraryName The .asm import library base name.
+    * @return true if there is an .asm import library with the given base name.
+    */
+   public boolean hasAsmImportLibrary(String asmImportLibraryName) {
+      return asmImports.get(asmImportLibraryName) != null;
+   }
+
+   /**
+    * Checks if there is an .asm import library with the given base name.
+    * @param asmImportLibraryName The .asm import library base name.
+    * @return The .asm import library.
+    */
+   public AsmLibrary getAsmImportLibrary(String asmImportLibraryName) {
+      return asmImports.get(asmImportLibraryName);
+   }
+
+   /**
     *  #820/20 - Add a new library in the asm import list.
     *  When adding an asm import library, it is important for the compiler to handle these input
     *  .asm source files correctly. KICKC in pass5 does optimizations using kickasm (yes!).
@@ -703,7 +725,7 @@ public class Program {
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
       procedure.setCallingConvention(asmImport.getProcedureCallingConvention(procedure.getFullName()));
-      procedure.setAsmImportLibrary(asmImport.getFullName());
+      procedure.setAsmImportLibrary(asmImport.getName());
       procedure.setDeclaredExtern(true);
       procedure.setDeclaredInline(false);
    }
@@ -713,7 +735,7 @@ public class Program {
     *
     * @return All .asm export libraries!
     */
-   public Map<String, AsmLibrary> getAsmExports() {
+   public Map<String, AsmExportLibrary> getAsmExports() {
       return asmExports;
    }
 
@@ -723,12 +745,24 @@ public class Program {
     * @param asmExportLibraryName The library name of the .asm export library.
     * @return The new object of the .asm export library.
     */
-   public AsmLibrary addAsmExportLibrary(String asmExportLibraryName) {
+   public AsmExportLibrary addAsmExportLibrary(String asmExportLibraryName, boolean exportAll) {
       Path asmExportResource = Paths.get(asmExportLibraryName + ".asm").toAbsolutePath();
-      AsmLibrary asmLibrary = new AsmLibrary(asmExportLibraryName, asmExportResource);
+      AsmExportLibrary asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
       this.asmExports.putIfAbsent(asmExportLibraryName, asmLibrary);
 //      this.addAsmResourceFile(asmExportResource);
       return asmLibrary;
+   }
+
+   /**
+    * #820/20 - Add to an .asm export library (AsmLibrary) object
+    * a procedures with a specified calling convention.
+    *
+    * @param asmExportLibrary The AsmLibrary object of the .asm export library.
+    * @param callingConvention The CallingConvention, which is either __stackcall or __varcall.
+    * @param procedureName The procedure to be added.
+    */
+   public void addAsmExportProcedure(AsmExportLibrary asmExportLibrary, Procedure.CallingConvention callingConvention, String procedureName) {
+      this.asmExports.get(asmExportLibrary.getName()).addProcedure(procedureName, callingConvention);
    }
 
    /**
@@ -739,9 +773,9 @@ public class Program {
     * @param callingConvention The CallingConvention, which is either __stackcall or __varcall.
     * @param procedures The list of procedures to be added.
     */
-   public void addAsmExportProcedures(AsmLibrary asmExportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
+   public void addAsmExportProcedures(AsmExportLibrary asmExportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
       for(String procedureName : procedures) {
-         this.asmExports.get(asmExportLibrary.getFullName()).addProcedure(procedureName, callingConvention);
+         addAsmExportProcedure(asmExportLibrary, callingConvention, procedureName);
       }
    }
 
@@ -752,9 +786,9 @@ public class Program {
     * @return true if the procedure is part of an .asm export library.
     */
    public boolean isProcedureAsmExport(String procedureName) {
-      Map<String, AsmLibrary> asmExports = this.getAsmExports();
+      Map<String, AsmExportLibrary> asmExports = this.getAsmExports();
       for (String asmExportKey : asmExports.keySet()) {
-         AsmLibrary library = asmExports.get(asmExportKey);
+         AsmExportLibrary library = asmExports.get(asmExportKey);
          if (library.hasProcedure(procedureName)) {
             return true;
          }
@@ -768,11 +802,11 @@ public class Program {
     * @param procedure The Procedure object.
     * @return The AsmLibrary object that is an .asm export library.
     */
-   public AsmLibrary getAsmExportLibrary(Procedure procedure) {
-      Map<String, AsmLibrary> asmExports = this.getAsmExports();
+   public AsmExportLibrary getAsmExportLibrary(Procedure procedure) {
+      Map<String, AsmExportLibrary> asmExports = this.getAsmExports();
       for (String asmExportKey : asmExports.keySet()) {
-         AsmLibrary library = asmExports.get(asmExportKey);
-         if (library.hasProcedure(procedure.getFullName())) {
+         AsmExportLibrary library = asmExports.get(asmExportKey);
+         if(library.isExportAll(procedure) || library.hasProcedure(procedure.getFullName())) {
             return library;
          }
       }
@@ -796,7 +830,7 @@ public class Program {
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
       procedure.setCallingConvention(asmExportLibrary.getProcedureCallingConvention(procedure.getFullName()));
-      procedure.setAsmExportLibrary(asmExportLibrary.getFullName());
+      procedure.setAsmExportLibrary(asmExportLibrary.getName());
       procedure.setDeclaredExtern(false);
       procedure.setDeclaredInline(false);
    }

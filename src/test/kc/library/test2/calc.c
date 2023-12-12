@@ -11,9 +11,6 @@
 
 */
 
-// A link file is still needed, but this must be eliminated.
-#pragma link("calc.ld")
-
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
@@ -25,7 +22,7 @@
 #pragma var_model(local_mem)
 
 // Register the exported procedures that should be included in the calc.asm export library.
-#pragma asm_export("calc", __varcall, plus, min, plus_min)
+#pragma asm_export("calc", __varcall, plus, min)
 
 // The plus function.
 char plus(char a, char b) {
@@ -35,12 +32,6 @@ char plus(char a, char b) {
 // The min function.
 char min(char a, char b) {
     return a-b;
-}
-
-char plus_min(char a, char p, char m) {
-    char pr = plus(a,p);
-    char mr = min(pr,m);
-    return mr;
 }
 
 

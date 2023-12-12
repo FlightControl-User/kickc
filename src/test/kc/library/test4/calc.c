@@ -11,16 +11,12 @@
 
 */
 
-
-// A link file is still needed, but this must be eliminated.
-#pragma link("calc.ld")
-
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
 // Register the compilation as an calc.asm export library output artefact.
 // There is no main() function!
-#pragma asm_library("calc")
+#pragma asm_library
 
 // For the moment, allocated local procedure variables to memory.
 #pragma var_model(local_mem)

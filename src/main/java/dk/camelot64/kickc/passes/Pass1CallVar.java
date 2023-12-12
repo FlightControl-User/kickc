@@ -61,7 +61,7 @@ public class Pass1CallVar extends Pass2SsaOptimization {
                   final LValue lValue = call.getlValue();
                   if(lValue!=null) {
                      Variable returnVar = procedure.getLocalVariable("return");
-                     // 820/11 - Procedure return value of an asm library.
+                     // #820/11 - Procedure return value of an asm library.
                      returnVar.setAsmLibrary(procedure.getAsmLibrary());  // This is key to bind the variable during assembler generation!
                      generateCallFinalize(lValue, returnVar,  source, comments, stmtIt, statement);
                   }

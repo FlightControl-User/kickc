@@ -1,0 +1,37 @@
+package dk.camelot64.kickc.asm;
+
+import dk.camelot64.kickc.FileNameUtils;
+import dk.camelot64.kickc.model.symbols.Procedure;
+
+import java.nio.file.Path;
+import java.util.HashMap;
+
+public class AsmExportLibrary extends AsmLibrary {
+
+    private boolean exportAll;
+
+    public AsmExportLibrary(String name, Path resource, HashMap<String, Procedure.CallingConvention> procedures, boolean exportAll) {
+        super(name, resource, procedures);
+        this.exportAll = exportAll;
+    }
+
+    public AsmExportLibrary(String name, Path resource, boolean exportAll) {
+        super(name, resource);
+        this.exportAll = exportAll;
+    }
+
+    public boolean isExportAll() {
+        return exportAll;
+    }
+
+    public void setExportAll(boolean exportAll) {
+        this.exportAll = exportAll;
+    }
+
+    public boolean isExportAll(Procedure procedure) {
+        Path path = Path.of(procedure.getDefinitionSource().getFileName());
+        String base = FileNameUtils.removeExtension(path.getFileName().getName(0).toString());
+        return exportAll && base.equals(getName());
+    }
+
+}
