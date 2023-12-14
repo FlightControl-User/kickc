@@ -82,8 +82,16 @@ public class OutputFileManager {
       this.currentDir = currentDir;
    }
 
+   public Path getCurrentDir() {
+      return this.currentDir;
+   }
+
    public void setPrimaryCFile(Path primaryCFile) {
       this.primaryCFile = primaryCFile;
+   }
+
+   public Path getPrimaryCFile() {
+      return this.primaryCFile;
    }
 
    public void setBinaryExtension(String binaryExtension) {

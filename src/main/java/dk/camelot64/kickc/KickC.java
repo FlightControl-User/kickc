@@ -306,7 +306,7 @@ public class KickC implements Callable<Integer> {
 
          program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
 
-         final Path primaryCFile = cFiles.get(0);
+         final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(cFiles.get(0));
          program.getOutputFileManager().setPrimaryCFile(primaryCFile);
 
          if(outputDir != null)

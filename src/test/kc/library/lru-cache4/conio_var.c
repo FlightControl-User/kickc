@@ -20,6 +20,7 @@
 #pragma asm_export("conio_var", __varcall, screenlayer1, screenlayer2)
 #pragma asm_export("conio_var", __varcall, cpeekc, cpeekcxy)
 
+
 // For the moment, allocate local procedure variables to memory.
 #pragma var_model(local_mem)
 

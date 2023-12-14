@@ -480,6 +480,7 @@ Precedence rules can be overridden by using explicit parentheses in expressions.
 
 The following table shows KickC operator precedences. Operators at the top of the table binds most tightly.
 
+|   |   |   |
 | Precedence | Operators | Associativity |
 | --- | --- | --- |
 | 1 | `a++` `a--` `f( )` `a[b]` | Left-to-right |
@@ -1181,128 +1182,7 @@ If you are coding a library, you can specify that a function is init-code that n
 
 If proc1, proc2, or proc3 are never used, then the init function is not called, and the KickC optimizer will delete it unless it is explicitly called elsewhere.
 
-## 2.11 Libraries
-
-KickC has now a new facility that allows to **export** and **import** pre-compiled functions in the form **kick assembler libraries**. 
-
-Libraries prevent you to compile every time your large and growing program. 
-
-The idea of libraries is that you first define your `<library>.asm` files, which are meant to contain small and independent part of pre-compiled logic. Those small libraries can then be used to speed up compilation time for your main program, and libraries can be re-used accross different main programs. 
-
-However, using libraries have specific consequences, like code size, segmentation, optimization, and more ..., which is explained further in this section.
-
-In summary, the compiler handles libraries as follows, depending on whether you import or export:
-
-  - **export**: Library functions are exported during assembler code generation to indicated `<library>.asm` files, which are saved at the output directory location. You will indicate the C functions that need to be exported, using a special `#pragma asm_export` keyword, or by using the function directive keyword `__asm_export` at the function declaration.
-  
-  - **import**: Library functions are imported during assembler code generation of your main program, importing the indicated `<library>.asm` files, which are read from the source directory location. You must indicate which C functions are defined within libraries, using a special `#pragma asm_import` keyword, or by using the function directive keyword `__asm_import` at the function declaration.
-
-### 2.11.1 Consequences and dependencies using libraries
-
-However, as libraries are already pre-compiled, important limitations and design decisions are to be taken. Library functions are callable using a pre-defined interface mechanism, outlining the sequence of calling parameters and return value, implemented through a KICKC function calling convention.
-
-As a consequence such pre-compiled interface, there are the following attention points, of which you need to be aware of:
-
-  1. **"Less" optimized assembler**: Your resulting assembler using pre-compiled code in libraries will be less optimized by KickC (through SSA optimization), compared to compiling all your source in one compilation run. KickC cannot optimize library functions accross the interface boundaries, as the pre-compiled assembler has the interface of such functions already defined in assembler level. The resulting assembler will be more generic, and as a consequence, less-optimized. However, the assembler code that is generated "within" the library, will be fully optimized, as long as library function interface boundaries are not crossed.
-
-  2. **Zero page allocation**: There is a high likelyhood that your library will have to consume 6502 **zero page** registers within the .asm library. Because these zero page allocations are pre-compiled or statically defined, it is important that your C program indicates the zero page usage by the library functions when importing! You need to ensure that the zero page used by the library functions are not conflicting with the zero page usage of your main program. The compiler however, will indicate if such is the case and will refuse further compilation if there is any unresolvable conflict. As a best practice, ensure that libraries use zero page in the lower regions of the 6502 processor, and that your functions are "atomic".
-
-  3. **Zero page coalesce**: Related to point 2, any zero page usage in your .asm library will take dedicated space in your KickC program, and zero page coalesce cannot not take into account any of the .asm library reserved zero pages!
-
-  4. **Limit functional dependencies**: Ensure that the functions being **exported** in a library are as much as possible **atomic** and **self contained**. Exporting library functions with lots of dependencies result in code overhead and possibly even duplicate code! And this is the main difference compared to normal C style `.o` (object) files linkage. Your .asm libraries **contains all the code** required to run the functionality of the library functions and is **self-contained**. So ensure that when exporting functions into .asm libraries, that no extra or unexpected code or logic is exported, which can be a result of function calling dependencies. Carefully ensure that your library functions are atomic or self-contained. It is good practice to inspect the generated assembler in your .asm libraries when creating libraries, so verify if there aren't any other embedded and unwanted functions within your .asm library. But be aware that in some cases such cannot be avoided.
-
-### 2.11.2 Export C functions to .asm libraries
- 
-When creating your first exported `<library>.asm` file, is is best to define a small separate .c program, that contains the functions to be exported in the .asm library, and use the KickC export facilities to export your functions. Let us explore the compiler facilities for exporting libraries, followed by an example.
-
-There are two different but complementary facilities to export C functions within your C program, the first using a `#pragma` directive and the other using a `function()` directive.
-
-- **`#pragma asm_export( "<library>", <__calling_convention>, <foo>, <foo>, ...)`**  
-  The `#pragma asm_export` indicates in your C program which functions are to be exported and by which calling convention: 
-    - `"<library>"` : A string containing the `<library>` name to be exported. The library name is **excluding** the .asm extension! 
-    - `<__calling_convention>` : Indicating which KickC function calling mechanism or convention is applied to export the function.
-    - `<foo>` - The function name(s) to be exported, comma separated.
-
-    For example:
-
-    `#pragma asm_export("flight_lib", __stackcall, flight_init)`  
-    `#pragma asm_export("flight_lib", __varcall, flight_route, flight_progress)`   
-    
-    Creates after compilation a `flight_engine.asm` file, containing 3 exported functions `flight_init`, `flight_route` and `flight_progress`. `flight_init` is exported using the _6502 stack_ calling convention while `flight_route` and `flight_distance` are exported using the zeropage calling convention.
-
-
-- **`<type> __asm_export("<library>") <__calling_convention> foo()`**  
-
-    A function declaration can use the `__asm_export("<library>")` directive to indicate that the function is exported to the `<library>`, accompanied with the normal other function directives:
-  
-    - `<type>` - Each function `foo()` must have a type declaration, following the normal syntax.
-    - `<__calling_convention>` - Optionally, the `foo()` can be declared using one of the KickC supported calling conventions directives.
-    - Each `foo()` must be specifically declared with an `__asm_export("<library>")` directive to have it exported.
-
-
-The difference between the two function export facilities is that using the `#pragma __asm_export` preprocessor directive allows to also export functions that are already defined within the standard KickC C libraries, which are included in your program using the `#include` preprocessor command. For example, it is possible to export *conio* C library functions to an .asm library using the #pragma technique: 
-```
-#pragma asm_export("conio_lib", __stackcall, conio_init, cputs, cputsxy)
-#include <conio.h>
-```
-
-
-When exporting C functions that are of your own creation, for example, for C functions `flight_init`, `flight_route` and `flight_progress`, it is recommended to export those using compiler directives:
-
-```
-void __asm_export("flight_lib") __stackcall flight_init(char flightno);
-void __asm_export("flight_lib") __varcall flight_route(char flightno, int direction);
-void __asm_export("flight_lib") __varcall flight_direction(char flightno, signed char distance);
-```
-
-As a result, a new `flight_lib.asm` file will be created in your output directory.
-
-> Additionally, a new `flight_lib.h` file will also be created, and is to be used when importing the `flight_lib.asm` library into your main program. The header file contains the exact function prototype declarations for each function within the `flight_lib.asm` library, namely also the exact zero page and/or register for each parameter defining the interface for each library function.
-
-### 2.11.3 Import .asm libraries for usage in your C programs.
-
-Once you have your .asm library files, like `flight_lib.asm` (see above), you are ready to import those libraries and use them in your main C programs.
-
-The KickC compiler only provides `function()` directive language facilities to import C functions.
-This is to enforce the programmer to declare imported .asm functions with its parameter register usage prototypes, which can be through main memory locations, through zeropage registers or through cpu registers.
-
-- **`extern <type> __asm_import("<library>") <__calling_convention> foo( <type> __zp(number) <parameter>, ...)`**  
-  A function declaration can use the `__asm_import("<library>")` directive to indicate that the function is imported from the `<library>`, accompanied with the normal other function directives:
-  
-    - `extern` - Each imported function must be declared as external.
-    - `<type>` - Each function `foo()` must have a type declaration, following the normal syntax.
-    - `<__calling_convention>` - Optionally, the `foo()` can be declared using one of the KickC supported calling conventions directives.
-    - Each `foo()` must be specifically declared with an `__asm_import("<library>")` directive to indicate it is imported
-
-  parameters:
-
-    - Each `<parameter>` and its containing `<type>` must be declared with the specific registers, which can be zeropage register or cpu register based. 
-    - The `__zp(#nr)` directive for each parameter specifies to the KickC compiler which zeropage registers are being used for the .asm library function interface. 
-    - The `__register([A,X,Y])` directive specifies for each parameter which CPU register is used to interface with the .asm library function. The KickC compiler will take these register allocations into account when interfacing with these external .asm library functions from your main C program!
-
-Let us illustrate with an example for our flight_lib.asm library.
-
-As we already know, a `flight_lib.h` file was created by the compiler. It is required that this `flight_lib.h` file gets imported in your main C program, as this header file contains the external library function declarations and register usage. 
-
-```
-// This header file was generated by KickC and contains for each library function:
-// - The library import definition
-// - Function calling convention used
-// - Function parameter memory location, zeropage register or cpu register allocation.
-#include "flight_lib.h"
-
-int main() {
-  ....
-  flight_init(1);
-  flight_route(1, 90);
-  flight_progress(1, 2);
-  ...
-}
-```
-
-In practice using libraries is fairly easy, it just requires you to practice a bit with it, and gain experience. A best practice is to start small, and grow slowly the complexity as you gain experience and deeper understanding of how .asm libraries work.
-
-The test folder in the KickC source code contains a library directory with a concrete example exporting and importing a conio .asm library file.
+## [2.11 Libraries](2.11.libraries)
 
 ## 2.12 Comparison with Standard C99
 

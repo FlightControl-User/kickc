@@ -679,10 +679,14 @@ public class Program {
     */
    public AsmLibrary addAsmImportLibrary(String asmImportLibraryName) {
       Path asmImportResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "asm");;
+      Path asmImportSymbolsResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "sym");;
       AsmLibrary asmLibrary = new AsmLibrary(asmImportLibraryName, asmImportResource);
       this.asmImports.putIfAbsent(asmImportLibraryName, asmLibrary);
       if(!this.getAsmResourceFiles().contains(asmImportResource))
          this.addAsmResourceFile(asmImportResource); // #820/20 here ...
+      if(!this.getAsmResourceFiles().contains(asmImportSymbolsResource))
+         this.addAsmResourceFile(asmImportSymbolsResource); // #820/20 here ...
+
       return asmLibrary;
    }
 

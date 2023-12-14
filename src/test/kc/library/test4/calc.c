@@ -18,9 +18,6 @@
 // There is no main() function!
 #pragma asm_library
 
-// For the moment, allocated local procedure variables to memory.
-#pragma var_model(local_mem)
-
 // Register the exported procedures that should be included in the calc.asm export library.
 #pragma asm_export("calc", __varcall, plus, min, plus_min)
 
