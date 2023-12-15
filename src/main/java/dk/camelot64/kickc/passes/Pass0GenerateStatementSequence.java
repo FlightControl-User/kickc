@@ -364,8 +364,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             }
          }
          case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the asm_library.
-            String libraryName = pragmaParamString(pragmaParamFirst(ctx));
-            Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
+            String libraryName = program.getAsmLibrary();
+            Procedure.CallingConvention callingConvention = currentCallingConvention;
             List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
 
             AsmExportLibrary asmLibrary = program.addAsmExportLibrary(libraryName, false);
@@ -530,7 +530,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private List<String> pragmaParamAsmExportProcedures(List<KickCParser.PragmaParamContext> libraryParams) {
       List<String> procedures = new ArrayList<>();
-      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(2, libraryParams.size())) {
+      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(0, libraryParams.size())) {
          if(reserveCtx instanceof KickCParser.PragmaParamNameContext) {
             final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
             // Only a single reserved address
@@ -753,7 +753,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          // TODO: remove the library dependency and rework to one routine call.
          AsmExportLibrary asmExport = this.program.getAsmExportLibrary(procedure);
          if(asmExport != null) {
-            if(!program.isProcedureAsmExport(procedure.getFullName())) {
+            if(!program.isProcedureAsmExport(procedure.getFullName()) && asmExport.isExportAll()) {
                program.addAsmExportProcedure(asmExport, currentCallingConvention, procedure.getFullName());
             }
             this.program.setProcedureAsAsmExport(procedure, asmExport);
@@ -1499,7 +1499,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
-      String asmExport = ctx.pragmaParam().getText().toLowerCase(Locale.ENGLISH);
+      String asmExport = program.getAsmLibrary();
+      if(asmExport == null) {
+         throw new CompileError("__asm_export directive used before #pragma asm_library declaration.", new StatementSource(ctx));
+      }
       return new Directive.AsmExportDirective(asmExport);
    }
 

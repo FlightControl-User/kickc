@@ -1,4 +1,4 @@
-## 2.11 Libraries
+## 2.11 .ASM Libraries
 
 KickC has now a new facility that allows to create pre-compiled assembler libraries, with flexible **export** facilities, and use these libraries with easy **import** facilities. 
 Throughout this section, we will refer to these libraries as **.asm libraries**, as the artefacts of libraries are actually kick assembler (kickass) .asm source files.
@@ -56,9 +56,9 @@ graph TD
     subgraph plane.c
         include["#include flight_lib_asm.h"]
         main[["int main() {
-            flight_init( 1 );
-            flight_route( 1, 270 );
-            flight_direction( 1, 2000 ); }
+            flight_init( 2 );
+            flight_route( 2, 10 );
+            flight_direction( 2, 2000 ); }
         "]]     
         include-.->main
     end
@@ -85,7 +85,7 @@ graph TD
 
 ```
 
-The `#pragma asm_library` specify that *flight_lib.c* is a library and can be compiled separately, 
+The `#pragma asm_library` specifies that *flight_lib.c* is a library and can be compiled separately, 
 generating 2 output files: a *flight_lib.asm* file (the .asm library) and 
 *flight_lib_asm.h* (the _asm.h C header) that contains specific C function 
 prototypes to be used by the main C program. The *flight_lib_asm.h* contains prototypes for the 3 flight functions, with .asm library directives to tell kickc that these functions are pre-compiled in *flight_lib.asm*.  
@@ -162,7 +162,7 @@ Consider again the library C source file called *flight_lib.c*, as introduced ea
 
 void __stackcall flight_init(char flightno);
 void __varcall flight_route(char flightno, int direction);
-char __varcall flight_direction(char flightno, signed char distance);
+void __varcall flight_direction(char flightno, signed char distance);
 
 void __varcall flight_internal...;
 ```

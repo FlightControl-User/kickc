@@ -19,9 +19,6 @@
 #pragma asm_library
 #pragma calling(__varcall)
 
-// For the moment, allocated local procedure variables to memory.
-#pragma var_model(local_mem)
-
 // The plus functions
 
 char plus1(char d) {

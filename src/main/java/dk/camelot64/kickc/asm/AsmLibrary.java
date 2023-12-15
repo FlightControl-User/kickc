@@ -190,8 +190,10 @@ public class AsmLibrary extends AsmLine {
       StringBuilder headers = new StringBuilder();
       for(String procedureName: this.getProcedures()) {
          Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
-         if(procedure != null)
-            headers.append(generateHeader(procedure));
+         if(procedure != null) {
+            if(procedure.isAsmExportLibrary())
+               headers.append(generateHeader(procedure));
+         }
       }
       return headers.toString();
    }

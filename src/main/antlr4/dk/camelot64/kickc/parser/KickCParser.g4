@@ -167,7 +167,7 @@ directive
     | LOCAL_RESERVE PAR_BEGIN pragmaParam ( COMMA pragmaParam )* PAR_END  #directiveReserveZp
     | CALLINGCONVENTION #directiveCallingConvention
     | ASM_IMPORT PAR_BEGIN pragmaParam PAR_END #directiveAsmImport
-    | ASM_EXPORT PAR_BEGIN pragmaParam PAR_END #directiveAsmExport
+    | ASM_EXPORT #directiveAsmExport
     ;
 
 stmtSeq

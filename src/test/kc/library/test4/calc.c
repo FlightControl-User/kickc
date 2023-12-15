@@ -19,7 +19,8 @@
 #pragma asm_library
 
 // Register the exported procedures that should be included in the calc.asm export library.
-#pragma asm_export("calc", __varcall, plus, min, plus_min)
+#pragma calling(__varcall)
+#pragma asm_export(plus_min)
 
 // The plus function.
 char plus(char a, char b) {
