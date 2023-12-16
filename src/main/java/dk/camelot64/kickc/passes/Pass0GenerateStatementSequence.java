@@ -293,7 +293,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             program.getLog().append("Loading link script \"" + linkScriptName + "\"");
             Path currentPath = cParser.getSourceFolderPath(ctx);
             final File linkScriptFile = SourceLoader.loadFile(linkScriptName, currentPath, program.getTargetPlatformPaths());
-            program.getTargetPlatform().setLinkScriptFile(linkScriptFile);
+            program.getTargetPlatform().setLinkScriptFile(linkScriptFile, false);
          }
          case CParser.PRAGMA_EXTENSION -> {
             String extension = pragmaParamString(pragmaParamSingle(ctx));

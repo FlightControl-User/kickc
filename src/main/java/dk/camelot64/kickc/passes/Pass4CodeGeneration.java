@@ -18,6 +18,7 @@ import dk.camelot64.kickc.model.values.*;
 import dk.camelot64.kickc.passes.calcs.PassNCalcVariableReferenceInfos;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.util.*;
 
@@ -121,8 +122,15 @@ public class Pass4CodeGeneration {
         final TargetCpu targetCpu = program.getTargetCpu();
         if (!targetCpu.equals(TargetCpu.DEFAULT)) asm.addLine(new AsmSetCpu(targetCpu));
 
-        if (program.getAsmLibrary() == null) {
-            String linkScriptBody = targetPlatform.getLinkScriptBody();
+        File linkScriptFile = targetPlatform.getLinkScriptFile();
+        String linkScriptBody = "";
+        if((program.getAsmLibrary() == null) || ((program.getAsmLibrary() != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
+            if (program.getAsmLibrary() == null ) {
+                linkScriptBody += "\n" +
+                        "#if __asm_import__\n" +
+                        "#else\n";
+            }
+            linkScriptBody += targetPlatform.getLinkScriptBody();
             String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
             linkScriptBody = linkScriptBody.replace("%O", outputFileName);
             linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
@@ -132,18 +140,21 @@ public class Pass4CodeGeneration {
             Number startAddress = program.getTargetPlatform().getStartAddress();
             if (startAddress != null)
                 linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
-            asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
+            if (program.getAsmLibrary() == null) {
+                linkScriptBody += "\n#endif";
+            }
         } else {
             // #820/31 - Generate Code and Data segment stub for .asm libraries,
             // to have a Code and Data segment defined when exporting, but not when importing.
-            String linkScriptBody = "\n" +
+            // This standard import will only get executed when there isn't a link script.
+            linkScriptBody += "\n" +
                     "#if __asm_import__\n" +
                     "#else\n" +
                     "   .segmentdef Code\n" +
                     "   .segmentdef Data\n" +
                     "#endif\n";
-            asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
         }
+        asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
 
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");

@@ -264,7 +264,7 @@ public class KickC implements Callable<Integer> {
 
       // Update link script
       if(linkScript != null) {
-         program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()));
+         program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()), false);
       }
 
       // Update output file extension
