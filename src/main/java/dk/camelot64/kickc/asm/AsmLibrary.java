@@ -96,9 +96,10 @@ public class AsmLibrary extends AsmLine {
     * @param param     The variable to describe
     * @param scope     The scope (procedure)
     * @param signature The signature to append to
+    * @param isStackCall true if the signature is for stack call.
     * @return The version of the variable chosen
     */
-   Variable generateSignatureVar(Variable param, Scope scope, StringBuilder signature) {
+   Variable generateSignatureVar(Variable param, Scope scope, StringBuilder signature, boolean isStackCall) {
       if (param == null) return param;
       if (param.isKindPhiMaster()) {
          List<Variable> versions = new ArrayList<>(scope.getVersions(param));
@@ -114,21 +115,23 @@ public class AsmLibrary extends AsmLine {
             return param;
       }
 
-      Registers.Register allocation = param.getAllocation();
-      if (allocation instanceof Registers.RegisterZpMem) {
-         Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) allocation;
-         signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
-      } else if (allocation instanceof Registers.RegisterMainMem) {
-         Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
-         signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
-      } else if (allocation instanceof Registers.RegisterAByte) {
-         signature.append("__register(A) ");
-      } else if (allocation instanceof Registers.RegisterXByte) {
-         signature.append("__register(X) ");
-      } else if (allocation instanceof Registers.RegisterYByte) {
-         signature.append("__register(Y) ");
-      } else if (allocation instanceof Registers.RegisterZByte) {
-         signature.append("__register(Z) ");
+      if(!isStackCall) {
+         Registers.Register allocation = param.getAllocation();
+         if (allocation instanceof Registers.RegisterZpMem) {
+            Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) allocation;
+            signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
+         } else if (allocation instanceof Registers.RegisterMainMem) {
+            Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
+            signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
+         } else if (allocation instanceof Registers.RegisterAByte) {
+            signature.append("__register(A) ");
+         } else if (allocation instanceof Registers.RegisterXByte) {
+            signature.append("__register(X) ");
+         } else if (allocation instanceof Registers.RegisterYByte) {
+            signature.append("__register(Y) ");
+         } else if (allocation instanceof Registers.RegisterZByte) {
+            signature.append("__register(Z) ");
+         }
       }
       return param;
    }
@@ -139,13 +142,16 @@ public class AsmLibrary extends AsmLine {
     * which can be __mem, __zp, __register for the procedure parameters and return value.
     * Local variables, when allocated to __zp within the pre-compiled .asm library,
     * are reserved using __zp_reserve directive.
+    * __stackcall procedures don't produce __mem, __zp, __register directives.
     * @param procedure The procedure to generate the header for.
     * @return A String with the generated function prototype.
     */
    private String generateHeader(Procedure procedure) {
       StringBuilder signature = new StringBuilder();
+      Procedure.CallingConvention callingConvention = procedure.getCallingConvention();
+      boolean isStackCall = callingConvention == Procedure.CallingConvention.STACK_CALL;
       signature.append("extern ");
-      signature.append(procedure.getCallingConvention().getName()).append(" ");
+      signature.append(callingConvention.getName()).append(" ");
       signature.append("__asm_import(\"").append(this.getName()).append("\") ");
 
       // reserve used zero pages if any.
@@ -161,13 +167,13 @@ public class AsmLibrary extends AsmLine {
       }
       signature.append(zp);
 
-      generateSignatureVar(procedure.getLocalVar("return"), procedure, signature);
+      generateSignatureVar(procedure.getLocalVar("return"), procedure, signature, isStackCall);
       signature.append(procedure.getReturnType().toCDecl());
       signature.append(" ").append(procedure.getLocalName()).append("(");
       int i = 0;
       for (Variable parameter : procedure.getParameters()) {
          if (i++ > 0) signature.append(", ");
-         Variable param = generateSignatureVar(parameter, procedure, signature);
+         Variable param = generateSignatureVar(parameter, procedure, signature, isStackCall);
          signature.append(param.getType().toCDecl(parameter.getLocalName()));
       }
       signature.append(");");
