@@ -1,0 +1,12 @@
+lda {m1}
+sta $fe
+lda {m1}+1
+sta $ff
+lda ($fe),y
+sta {m1}+1
+lda {m2}
+sta $fe
+lda {m2}+1
+sta $ff
+lda ($fe),y
+sta {m1}
