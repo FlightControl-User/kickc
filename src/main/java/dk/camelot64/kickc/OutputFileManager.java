@@ -104,7 +104,7 @@ public class OutputFileManager {
     * @return The binary output file
     */
    public Path getBinaryOutputFile() {
-      return getOutputFile(getOutputDirectory(), getBinaryExtension());
+      return getOutputFile(getOutputDirectory(), "", getBinaryExtension());
    }
 
    /**
@@ -113,7 +113,7 @@ public class OutputFileManager {
     * @return The output file with the specified extension
     */
    public Path getAsmOutputFile() {
-      return getOutputFile(getOutputDirectory(), getAsmExtension());
+      return getOutputFile(getOutputDirectory(), "", getAsmExtension());
    }
 
 
@@ -137,7 +137,7 @@ public class OutputFileManager {
     * @return The output file with the specified extension
     */
    public Path getOutputFile(String extension) {
-      return getOutputFile(getOutputDirectory(), extension);
+      return getOutputFile(getOutputDirectory(), "", extension);
    }
 
    /**
@@ -152,25 +152,7 @@ public class OutputFileManager {
       return outputFile.normalize();
    }
 
-   /**
-    * Get the output file name in a specific directory with a specific extension
-    *
-    * @return The output file with the specified directory and extension
-    */
-   public Path getOutputFile(Path outputDir, String extension) {
-      return getOutputFile(outputDir, "", extension);
-   }
 
-   /**
-    * Get a file name in a specific directory with a specific extension.
-    * This has been added to facilitate the creation of files other than the base file name
-    * of the compilation result. Mainly used for .asm export libraries for the moment.
-    *
-    * @return The file with the specified directory and extension
-    */
-   public Path getFile(Path dir, String fileName, String extension) {
-      return getOutputFile(outputDir, "", extension);
-   }
 
    /**
     * Get a file name in a specific directory with a specific extension.
@@ -195,7 +177,7 @@ public class OutputFileManager {
       String fileName = getOutputBaseName();
       fileName += "-" + name;
       if(extension.length() > 0) fileName += "." + extension;
-      final Path outputFile = dir.resolve(fileName);
+      final Path outputFile = outputDir.resolve(fileName);
       return outputFile.normalize();
    }
 

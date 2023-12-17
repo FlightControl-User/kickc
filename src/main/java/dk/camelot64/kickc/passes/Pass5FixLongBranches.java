@@ -57,7 +57,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       try {
          //getLog().append("ASM");
          //getLog().append(getProgram().getAsm().toString(false, true));
-         final Path asmFilePath = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension());
+         final Path asmFilePath = getProgram().getOutputFileManager().getOutputFile(tmpDir, "", getProgram().getOutputFileManager().getAsmExtension());
          writeOutputFile(asmFilePath, getProgram().getAsm().toString(new AsmProgram.AsmPrintState(false), null));
          // Copy Resource Files
          for(Path asmResourceFile : getProgram().getAsmResourceFiles()) {
@@ -70,8 +70,8 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
       }
 
       // Compile using KickAssembler - catch the output in a String
-      File asmFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getAsmExtension()).toFile();
-      File binaryFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, getProgram().getOutputFileManager().getBinaryExtension()).toFile();
+      File asmFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, "", getProgram().getOutputFileManager().getAsmExtension()).toFile();
+      File binaryFile = getProgram().getOutputFileManager().getOutputFile(tmpDir, "", getProgram().getOutputFileManager().getBinaryExtension()).toFile();
       ByteArrayOutputStream kickAssOut = new ByteArrayOutputStream();
       System.setOut(new PrintStream(kickAssOut));
       int asmRes = -1;
