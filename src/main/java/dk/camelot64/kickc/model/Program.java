@@ -678,10 +678,14 @@ public class Program {
     */
    public AsmLibrary addAsmImportLibrary(String asmImportLibraryName) {
       Path asmImportResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "asm");;
+      Path asmImportSymbolsResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "sym");;
       AsmLibrary asmLibrary = new AsmLibrary(asmImportLibraryName, asmImportResource);
       this.asmImports.putIfAbsent(asmImportLibraryName, asmLibrary);
       if(!this.getAsmResourceFiles().contains(asmImportResource))
          this.addAsmResourceFile(asmImportResource); // #820/20 here ...
+      if(!this.getAsmResourceFiles().contains(asmImportSymbolsResource))
+         this.addAsmResourceFile(asmImportSymbolsResource); // #820/20 here ...
+
       return asmLibrary;
    }
 
@@ -692,6 +696,7 @@ public class Program {
 
       for(String procedureName : procedures) {
          asmImportLibrary.addProcedure(procedureName, callingConvention);
+         this.getLog().append("Procedure " + procedureName + " imported from .asm library " + asmImportLibrary.getName() );
       }
    }
 
@@ -747,8 +752,13 @@ public class Program {
     */
    public AsmExportLibrary addAsmExportLibrary(String asmExportLibraryName, boolean exportAll) {
       Path asmExportResource = Paths.get(asmExportLibraryName + ".asm").toAbsolutePath();
-      AsmExportLibrary asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
-      this.asmExports.putIfAbsent(asmExportLibraryName, asmLibrary);
+      AsmExportLibrary asmLibrary = asmExports.get(asmExportLibraryName);
+      if(asmLibrary == null) {
+         asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
+         asmExports.put(asmExportLibraryName, asmLibrary);
+      } else {
+         asmLibrary.setExportAll(exportAll);
+      }
 //      this.addAsmResourceFile(asmExportResource);
       return asmLibrary;
    }
@@ -763,6 +773,7 @@ public class Program {
     */
    public void addAsmExportProcedure(AsmExportLibrary asmExportLibrary, Procedure.CallingConvention callingConvention, String procedureName) {
       this.asmExports.get(asmExportLibrary.getName()).addProcedure(procedureName, callingConvention);
+      this.getLog().append("Procedure " + procedureName + " exported to .asm library " + asmExportLibrary.getName() );
    }
 
    /**

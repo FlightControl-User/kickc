@@ -16,13 +16,10 @@
 
 // Register the compilation as an calc.asm export library output artefact.
 // There is no main() function!
-#pragma asm_library("calc")
-
-// For the moment, allocated local procedure variables to memory.
-#pragma var_model(local_mem)
+#pragma asm_library
 
 // Register the exported procedures that should be included in the calc.asm export library.
-#pragma asm_export("calc", __varcall, plus, min, plus_min)
+#pragma asm_export(plus_min)
 
 // The plus function.
 char plus(char a, char b) {

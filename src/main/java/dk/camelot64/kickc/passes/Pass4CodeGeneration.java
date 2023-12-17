@@ -18,6 +18,8 @@ import dk.camelot64.kickc.model.values.*;
 import dk.camelot64.kickc.passes.calcs.PassNCalcVariableReferenceInfos;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
 
+import java.io.File;
+import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -80,6 +82,23 @@ public class Pass4CodeGeneration {
         return program.getScope();
     }
 
+    public boolean generateProcedure(Procedure procedure) {
+        if(!procedure.isDeclaredExtern()) {
+            /* In search for further source code library or object file filtering.
+            String primaryCFile = program.getOutputFileManager().getPrimaryCFile().getFileName().toString();
+            if(procedure.getDefinitionSource() != null) {
+                if(procedure.getDefinitionSource().getFileName().equals(primaryCFile) || procedure.isAsmExportLibrary()) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+            */
+            return true;
+        }
+        return false;
+    }
+
     public void generate() {
         AsmProgram asm = new AsmProgram(program.getTargetCpu());
         ScopeRef currentScope = ScopeRef.ROOT;
@@ -103,8 +122,15 @@ public class Pass4CodeGeneration {
         final TargetCpu targetCpu = program.getTargetCpu();
         if (!targetCpu.equals(TargetCpu.DEFAULT)) asm.addLine(new AsmSetCpu(targetCpu));
 
-        if (program.getAsmLibrary() == null) {
-            String linkScriptBody = targetPlatform.getLinkScriptBody();
+        File linkScriptFile = targetPlatform.getLinkScriptFile();
+        String linkScriptBody = "";
+        if((program.getAsmLibrary() == null) || ((program.getAsmLibrary() != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
+            if (program.getAsmLibrary() != null ) {
+                linkScriptBody += "\n" +
+                        "#if __asm_import__\n" +
+                        "#else\n";
+            }
+            linkScriptBody += targetPlatform.getLinkScriptBody();
             String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
             linkScriptBody = linkScriptBody.replace("%O", outputFileName);
             linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
@@ -114,50 +140,56 @@ public class Pass4CodeGeneration {
             Number startAddress = program.getTargetPlatform().getStartAddress();
             if (startAddress != null)
                 linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
-            asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
+            if (program.getAsmLibrary() != null) {
+                linkScriptBody += "\n#endif";
+            }
         } else {
             // #820/31 - Generate Code and Data segment stub for .asm libraries,
             // to have a Code and Data segment defined when exporting, but not when importing.
-            String linkScriptBody = "\n" +
+            // This standard import will only get executed when there isn't a link script.
+            linkScriptBody += "\n" +
                     "#if __asm_import__\n" +
                     "#else\n" +
                     "   .segmentdef Code\n" +
                     "   .segmentdef Data\n" +
                     "#endif\n";
-            asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
         }
+        asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
 
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");
         addConstantsAndLabels(asm, currentScope);
         Procedure oldProcedure = null;
         for (Graph.Block block : getGraph().getAllBlocks()) {
-            /** Issue #820 - Reworked the code generation, avoiding code to be generated
+            /** #820 - Reworked the code generation, avoiding code to be generated
              * for procedures which are external. These must be included through linkage.
+             * Also, code that is not part of the main library, is not generated.
              */
             Procedure procedure = program.getProcedure(block);
             if (!block.getScope().equals(currentScope)) {
 
-                if (oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
+                if (oldProcedure != null && generateProcedure(oldProcedure)) {
                     // The current block is in a different scope. End the old scope.
                     generateScopeEnding(asm, currentScope);
                 }
                 currentScope = block.getScope();
                 oldProcedure = procedure;
-                if (program.isProcedureEntry(block)) {
-                    currentCodeSegmentName = procedure.getSegmentCode();
-                }
-                if (!procedure.isDeclaredExtern()) {
+
+                if(generateProcedure(procedure)) {
+                    if (program.isProcedureEntry(block)) {
+                        currentCodeSegmentName = procedure.getSegmentCode();
+                    }
+                    // Set segment and procedure label.
                     setCurrentSegment(currentCodeSegmentName, asm);
                     asm.startChunk(currentScope, null, block.getLabel().getFullName());
-                }
-                // Add any procedure comments
-                if (program.isProcedureEntry(block)) {
-                    generateComments(asm, procedure.getComments());
-                    // Generate parameter information
-                    generateSignatureComments(asm, procedure);
-                }
-                if (!procedure.isDeclaredExtern()) {
+
+                    // Add any procedure comments
+                    if (program.isProcedureEntry(block)) {
+                        generateComments(asm, procedure.getComments());
+                        // Generate parameter information
+                        generateSignatureComments(asm, procedure);
+                    }
+
                     // Start the new scope
                     asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
                     // Add all ZP labels for the scope
@@ -165,7 +197,7 @@ public class Pass4CodeGeneration {
                 }
             }
 
-            if (!program.getProcedure(block).isDeclaredExtern()) {
+            if (generateProcedure(procedure)) {
                 generateComments(asm, block.getComments());
                 // Generate entry points (if needed)
                 genBlockEntryPoints(asm, block);
@@ -203,7 +235,7 @@ public class Pass4CodeGeneration {
             }
         }
         // 820/24 - Scope ending of the normal assembler and/or asm library export generation.
-        if (oldProcedure != null && !oldProcedure.isDeclaredExtern()) {
+        if (oldProcedure != null && generateProcedure(oldProcedure)) {
             // The current block is in a different scope. End the old scope.
             generateScopeEnding(asm, currentScope);
         }
@@ -213,7 +245,7 @@ public class Pass4CodeGeneration {
         addData(asm, ScopeRef.ROOT);
         addAbsoluteAddressData(asm, ScopeRef.ROOT);
 
-        // 820/24 - Close the namespace of the asm library.
+        // #820/24 - Close the namespace of the asm library.
         if (program.getAsmLibrary() != null) {
             asm.addNamespaceEnd();
         }

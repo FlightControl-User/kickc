@@ -471,7 +471,7 @@ public class VariableBuilder {
       }
 
       Directive.MemZp zpDirective = findDirective(Directive.MemZp.class, directives);
-      if(zpDirective != null) {
+      if(zpDirective != null && zpDirective.zp != null) {
          return new Registers.RegisterZpMem(zpDirective.zp, -1, true);
       }
 

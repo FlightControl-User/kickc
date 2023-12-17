@@ -6,23 +6,27 @@
 #pragma var_model(zp)
 
 // Declare this compilation to generate the conio_var_asm file!
-#pragma asm_library("conio_var")
+#pragma asm_library
 
 // Declare the procedures to be exported to the .asm libary with the indicated calling convention.
-#pragma asm_export("conio_var", __varcall, __conio_var_start, conio_x16_init)
-#pragma asm_export("conio_var", __varcall, clrscr)
-#pragma asm_export("conio_var", __varcall, gotoxy)
-#pragma asm_export("conio_var", __varcall, wherex, wherey)
-#pragma asm_export("conio_var", __varcall, screensize, screensizex, screensizey, cputln )
-#pragma asm_export("conio_var", __stackcall, cputc )
-#pragma asm_export("conio_var", __varcall, cputcxy, cputs, cputsxy, textcolor, bgcolor, bordercolor )
-#pragma asm_export("conio_var", __varcall, kbhit, cursor, scroll )
-#pragma asm_export("conio_var", __varcall, screenlayer1, screenlayer2)
-#pragma asm_export("conio_var", __varcall, cpeekc, cpeekcxy)
+#pragma calling(__varcall)
+#pragma asm_export(__conio_var_start, conio_x16_init)
+#pragma asm_export(clrscr)
+#pragma asm_export(gotoxy)
+#pragma asm_export(wherex, wherey)
+#pragma asm_export(screensize, screensizex, screensizey, cputln )
+#pragma asm_export(cputcxy, cputs, cputsxy, textcolor, bgcolor, bordercolor )
+#pragma asm_export(kbhit, cursor, scroll )
+#pragma asm_export(screenlayer1, screenlayer2)
+#pragma asm_export(cpeekc, cpeekcxy)
 
-// For the moment, allocate local procedure variables to memory.
-#pragma var_model(local_mem)
+#pragma calling(__stackcall)
+#pragma asm_export(cputc )
+
+#pragma calling(__phicall)
+
+// Allocate local procedure variables to memory.
+#pragma var_model(zp)
 
 #include <conio.h>
-//#include <cx16-conio.h>
 

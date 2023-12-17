@@ -8,7 +8,6 @@
    cross procedure there is overlap of ZP, so that the least zeropage is consumed by the library.
    Nested functions should have been taken into consideration during ZP allocation, and there
    should be no overlap of nested function parameters.
-
 */
 
 #pragma encoding(screencode_mixed)
@@ -16,13 +15,14 @@
 
 // Register the compilation as an calc.asm export library output artefact.
 // There is no main() function!
-#pragma asm_library("calc")
+#pragma asm_library
 
 // For the moment, allocated local procedure variables to memory.
 #pragma var_model(local_mem)
 
 // Register the exported procedures that should be included in the calc.asm export library.
-#pragma asm_export("calc", __varcall, plus, min)
+#pragma calling(__varcall)
+#pragma asm_export(plus, min)
 
 // The plus function.
 char plus(char a, char b) {

@@ -82,8 +82,16 @@ public class OutputFileManager {
       this.currentDir = currentDir;
    }
 
+   public Path getCurrentDir() {
+      return this.currentDir;
+   }
+
    public void setPrimaryCFile(Path primaryCFile) {
       this.primaryCFile = primaryCFile;
+   }
+
+   public Path getPrimaryCFile() {
+      return this.primaryCFile;
    }
 
    public void setBinaryExtension(String binaryExtension) {
@@ -161,6 +169,17 @@ public class OutputFileManager {
     * @return The file with the specified directory and extension
     */
    public Path getFile(Path dir, String fileName, String extension) {
+      return getOutputFile(outputDir, "", extension);
+   }
+
+   /**
+    * Get a file name in a specific directory with a specific extension.
+    * This has been added to facilitate the creation of files other than the base file name
+    * of the compilation result. Mainly used for .asm export libraries for the moment.
+    *
+    * @return The file with the specified directory and extension
+    */
+   public Path getFile(Path dir, String fileName, String extension) {
       if(extension.length() > 0) fileName += "." + extension;
       final Path outputFile = dir.resolve(fileName);
       return outputFile.normalize();
@@ -176,7 +195,7 @@ public class OutputFileManager {
       String fileName = getOutputBaseName();
       fileName += "-" + name;
       if(extension.length() > 0) fileName += "." + extension;
-      final Path outputFile = outputDir.resolve(fileName);
+      final Path outputFile = dir.resolve(fileName);
       return outputFile.normalize();
    }
 

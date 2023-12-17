@@ -46,7 +46,7 @@ public class CTargetPlatformParser {
          {
             final String linkScriptName = platformJson.getString("link", null);
             if(linkScriptName != null)
-               targetPlatform.setLinkScriptFile(SourceLoader.loadFile(linkScriptName, currentFolder, platformSearchPaths));
+               targetPlatform.setLinkScriptFile(SourceLoader.loadFile(linkScriptName, currentFolder, platformSearchPaths), true);
          }
          {
             final String startAddress = platformJson.getString("start_address", null);
