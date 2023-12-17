@@ -6,8 +6,8 @@
 
 #pragma asm_library
 
-#pragma calling(__varcall)
-#pragma asm_export(__printf_lib_start, conio_x16_init)
+#pragma calling(__stackcall)
+#pragma asm_export(__printf_lib_start, conio_c64_init)
 #pragma asm_export(clrscr)
 #pragma asm_export(gotoxy)
 #pragma asm_export(wherex, wherey)
@@ -17,6 +17,7 @@
 #pragma asm_export(screenlayer1, screenlayer2)
 #pragma asm_export(cpeekc, cpeekcxy)
 
+#pragma calling(__stackcall)
 #pragma asm_export(printf_str)
 #pragma asm_export(printf_uint, printf_sint)
 #pragma asm_export(printf_ulong, printf_slong)

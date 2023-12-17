@@ -6,6 +6,8 @@
 #include <printf.h>
 #include <math.h>
 
+__zp char test;
+
 void main() {
     clrscr();
 
