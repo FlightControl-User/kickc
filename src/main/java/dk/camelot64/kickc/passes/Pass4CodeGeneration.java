@@ -125,7 +125,7 @@ public class Pass4CodeGeneration {
         File linkScriptFile = targetPlatform.getLinkScriptFile();
         String linkScriptBody = "";
         if((program.getAsmLibrary() == null) || ((program.getAsmLibrary() != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
-            if (program.getAsmLibrary() == null ) {
+            if (program.getAsmLibrary() != null ) {
                 linkScriptBody += "\n" +
                         "#if __asm_import__\n" +
                         "#else\n";
@@ -140,7 +140,7 @@ public class Pass4CodeGeneration {
             Number startAddress = program.getTargetPlatform().getStartAddress();
             if (startAddress != null)
                 linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
-            if (program.getAsmLibrary() == null) {
+            if (program.getAsmLibrary() != null) {
                 linkScriptBody += "\n#endif";
             }
         } else {
