@@ -1532,9 +1532,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    @Override
    public Directive visitDirectiveMemoryAreaZp(KickCParser.DirectiveMemoryAreaZpContext ctx) {
-      String zpText = ctx.NUMBER().getText();
-      if(zpText != null)
+      if(ctx.NUMBER() != null)
          try {
+            String zpText = ctx.NUMBER().getText();
             Number zpNumber = NumberParser.parseLiteral(zpText);
             return new Directive.MemZp(zpNumber.intValue());
          } catch(NumberFormatException e) {
