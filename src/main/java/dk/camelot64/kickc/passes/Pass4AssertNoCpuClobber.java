@@ -155,6 +155,12 @@ public class Pass4AssertNoCpuClobber extends Pass2Base {
                   // No need to register that is assigned by the statement - it will be clobbered
                   continue;
                }
+
+               Variable aliveVar = getProgram().getSymbolInfos().getVariable(aliveVarRef);
+               if(aliveVar.isAsmLibraryParameter()) {
+                  // Library parameters are external and cannot be clobbered.
+                  continue;
+               }
                // Alive and not assigned to - clobber not allowed!
                if(clobberRegisters.contains(aliveVarRegister)) {
                   if(verbose) {
