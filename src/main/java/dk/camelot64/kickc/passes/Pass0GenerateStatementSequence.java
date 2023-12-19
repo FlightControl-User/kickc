@@ -1039,13 +1039,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private void addResourceFile(ParserRuleContext ctx, String resourceFileName) {
       Path currentPath = cParser.getSourceFolderPath(ctx);
-      File resourceFile = SourceLoader.loadFile(resourceFileName, currentPath, new ArrayList<>());
+      Path resourceFile = SourceLoader.loadFile(resourceFileName, currentPath, new ArrayList<>()).toPath();
       if(resourceFile == null)
          throw new CompileError("File  not found " + resourceFileName);
-      if(!program.getAsmResourceFiles().contains(resourceFile.toPath()))
-         program.addAsmResourceFile(resourceFile.toPath());
+      if(!program.getAsmResourceFiles().contains(resourceFile))
+         program.addAsmResourceFile(resourceFile);
       if(program.getLog().isVerboseParse()) {
-         program.getLog().append("Added resource " + resourceFile.getPath().replace('\\', '/'));
+         program.getLog().append("Added resource " + resourceFile.toString().replace('\\', '/'));
       }
    }
 

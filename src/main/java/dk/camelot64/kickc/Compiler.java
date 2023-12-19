@@ -131,6 +131,10 @@ public class Compiler {
       program.getTargetPlatformPaths().add(path);
    }
 
+   public void addAsmLibraryPath(String path) {
+      program.getAsmLibraryPaths().add(path);
+   }
+
    /**
     * Create a CParser and initialize it by adding any command-line defines and loading the files.
     *

@@ -8,6 +8,7 @@ import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.ProcedureRef;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.util.*;
 
@@ -20,9 +21,6 @@ public class AsmLibrary extends AsmLine {
    public String getLabelName() { return name.replace("-", "_"); }
    private final String name;
 
-   public Path getPath() {
-      return resource;
-   }
    private final Path resource;
 
 

@@ -85,6 +85,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-P", "-platformdir", "-targetdir"}, description = "Path to a target platform folder, where the compiler looks for target platform files. This option can be repeated to add multiple target platform folders.")
    private List<Path> targetPlatformDir = null;
 
+   @CommandLine.Option(names = {"-A", "-asmlibdir"}, description = "Path to an asm library folder, where the compiler looks for .asm and _asm.h files. This option can be repeated to add multiple include folders.")
+   private List<Path> asmLibDir = null;
+
    @CommandLine.Option(names = {"-Ouplift"}, description = "Optimization Option. Number of combinations to test when uplifting variables to registers in a scope. By default 100 combinations are tested.")
    private Integer optimizeUpliftCombinations = null;
 
@@ -230,6 +233,12 @@ public class KickC implements Callable<Integer> {
       if(targetPlatformDir != null) {
          for(Path platformPath : targetPlatformDir) {
             compiler.addTargetPlatformPath(platformPath.toString());
+         }
+      }
+
+      if(asmLibDir != null) {
+         for(Path asmLibPath : asmLibDir) {
+            compiler.addAsmLibraryPath(asmLibPath.toString());
          }
       }
 
