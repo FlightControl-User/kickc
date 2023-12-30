@@ -1,4 +1,4 @@
-ldy {c2}
+ldy #{c2}
 lda ({z1}),y
 sta {c1},x
 iny
