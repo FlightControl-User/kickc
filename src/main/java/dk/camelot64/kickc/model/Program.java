@@ -2,6 +2,7 @@ package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.OutputFileManager;
+import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
@@ -14,12 +15,16 @@ import dk.camelot64.kickc.model.values.ScopeRef;
 import dk.camelot64.kickc.passes.calcs.*;
 import dk.camelot64.kickc.passes.utils.ProcedureUtils;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
 /** A KickC Intermediate Compiler Language (ICL) Program */
 public class Program {
+
+   /** Contains the current path of the program location */
+   private Path currentPath;
 
    /** The log containing information about the compilation process. */
    private CompileLog log;
@@ -33,6 +38,10 @@ public class Program {
    private List<String> libraryPaths;
    /** Paths used for target files. PASS 0 (STATIC) */
    private List<String> targetPlatformPaths;
+
+   /** Paths used for .asm library files. */
+   private List<String> asmLibraryPaths;
+
    /** All loaded H/C-files. PASS 0 (STATIC) */
    private List<String> loadedFiles;
 
@@ -129,12 +138,14 @@ public class Program {
       this.includePaths = new ArrayList<>();
       this.libraryPaths = new ArrayList<>();
       this.targetPlatformPaths = new ArrayList<>();
+      this.asmLibraryPaths = new ArrayList<>();
       this.loadedFiles = new ArrayList<>();
       this.asmResourceFiles = new ArrayList<>();
       this.reservedZps = new ArrayList<>();
       this.procedureCompilations = new ArrayList<>();
       this.asmImports = new LinkedHashMap<>();
       this.asmExports = new LinkedHashMap<>();
+      this.currentPath = new File(".").toPath();
    }
 
    /**
@@ -210,6 +221,13 @@ public class Program {
       return graphPretty.toString();
    }
 
+   public Path getCurrentPath() {
+      return currentPath;
+   }
+
+   public void setCurrentPath(Path currentPath) {
+      this.currentPath = currentPath;
+   }
 
    public OutputFileManager getOutputFileManager() {
       return outputFileManager;
@@ -303,6 +321,8 @@ public class Program {
    public List<String> getTargetPlatformPaths() {
       return targetPlatformPaths;
    }
+
+   public List<String> getAsmLibraryPaths() { return asmLibraryPaths; }
 
    public List<String> getLoadedFiles() {
       return loadedFiles;
@@ -677,16 +697,18 @@ public class Program {
     *  from where the .asm import library file will be copied, for kickasm to assemble.
     */
    public AsmLibrary addAsmImportLibrary(String asmImportLibraryName) {
-      Path asmImportResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "asm");;
-      Path asmImportSymbolsResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "sym");;
-      AsmLibrary asmLibrary = new AsmLibrary(asmImportLibraryName, asmImportResource);
-      this.asmImports.putIfAbsent(asmImportLibraryName, asmLibrary);
-      if(!this.getAsmResourceFiles().contains(asmImportResource))
-         this.addAsmResourceFile(asmImportResource); // #820/20 here ...
-      if(!this.getAsmResourceFiles().contains(asmImportSymbolsResource))
-         this.addAsmResourceFile(asmImportSymbolsResource); // #820/20 here ...
-
-      return asmLibrary;
+//      Path asmImportResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "asm");;
+      String asmImportResourceName = asmImportLibraryName + ".asm";
+      File asmImportResource = SourceLoader.loadFile(asmImportResourceName, getCurrentPath(), getAsmLibraryPaths());
+      if(asmImportResource != null) {
+         AsmLibrary asmLibrary = new AsmLibrary(asmImportLibraryName, asmImportResource.toPath());
+         this.asmImports.putIfAbsent(asmImportLibraryName, asmLibrary);
+         if (!this.getAsmResourceFiles().contains(asmImportResource.toPath()))
+            this.addAsmResourceFile(asmImportResource.toPath()); // #820/20 here ...
+         return asmLibrary;
+      } else {
+         throw new CompileError("Could not find .asm library \"" + asmImportResourceName + "\" from folders [" + getCurrentPath().toString() + "], " + getAsmLibraryPaths().toString());
+      }
    }
 
    /**

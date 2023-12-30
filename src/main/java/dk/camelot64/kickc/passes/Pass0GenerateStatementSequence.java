@@ -195,14 +195,15 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             startProcedureName = "__" + program.getAsmLibraryLabel() + "_start";
          }
          program.setStartProcedure(new ProcedureRef(startProcedureName));
-         if(program.getAsmLibrary() != null) {
-            AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibrary());
-            program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, startProcedureName);
-         }
          final Procedure startProcedure = new Procedure(program.getStartProcedureName(), new SymbolTypeProcedure(SymbolType.VOID, new ArrayList<>()), program.getScope(), Scope.SEGMENT_CODE_DEFAULT, Scope.SEGMENT_DATA_DEFAULT, Procedure.CallingConvention.PHI_CALL, Bank.COMMON);
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
+         if(program.getAsmLibrary() != null) {
+            AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibrary());
+            program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, startProcedureName);
+            startProcedure.setAsmExportLibrary(program.getAsmLibrary());
+         }
          final StatementSequence startSequence = startProcedureCompilation.getStatementSequence();
          startSequence.addStatement(new StatementProcedureBegin(startProcedure.getRef(), StatementSource.NONE, Comment.NO_COMMENTS));
          if(initCompilation != null)
@@ -1039,13 +1040,13 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
     */
    private void addResourceFile(ParserRuleContext ctx, String resourceFileName) {
       Path currentPath = cParser.getSourceFolderPath(ctx);
-      File resourceFile = SourceLoader.loadFile(resourceFileName, currentPath, new ArrayList<>());
+      Path resourceFile = SourceLoader.loadFile(resourceFileName, currentPath, new ArrayList<>()).toPath();
       if(resourceFile == null)
          throw new CompileError("File  not found " + resourceFileName);
-      if(!program.getAsmResourceFiles().contains(resourceFile.toPath()))
-         program.addAsmResourceFile(resourceFile.toPath());
+      if(!program.getAsmResourceFiles().contains(resourceFile))
+         program.addAsmResourceFile(resourceFile);
       if(program.getLog().isVerboseParse()) {
-         program.getLog().append("Added resource " + resourceFile.getPath().replace('\\', '/'));
+         program.getLog().append("Added resource " + resourceFile.toString().replace('\\', '/'));
       }
    }
 

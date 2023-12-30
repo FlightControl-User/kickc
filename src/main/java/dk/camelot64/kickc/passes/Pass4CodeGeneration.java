@@ -103,16 +103,20 @@ public class Pass4CodeGeneration {
         AsmProgram asm = new AsmProgram(program.getTargetCpu());
         ScopeRef currentScope = ScopeRef.ROOT;
 
+
+        // 820/25 - #import .asm libraries only once!
+        asm.startChunk(currentScope, null, null);
+        asm.addImportOnce();
+
         // Add file level comments
         asm.startChunk(currentScope, null, "File Comments");
         generateComments(asm, program.getMainFileComments());
 
-        // 820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
+        // #820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
         if (program.getAsmLibrary() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program.getAsmLibraryLabel());
         }
-
 
         asm.startChunk(currentScope, null, "Upstart");
 
@@ -127,7 +131,7 @@ public class Pass4CodeGeneration {
         if((program.getAsmLibrary() == null) || ((program.getAsmLibrary() != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
             if (program.getAsmLibrary() != null ) {
                 linkScriptBody += "\n" +
-                        "#if __asm_import__\n" +
+                        "#if __asm_import__" + program.getAsmLibrary() + "__\n" +
                         "#else\n";
             }
             linkScriptBody += targetPlatform.getLinkScriptBody();
@@ -148,7 +152,7 @@ public class Pass4CodeGeneration {
             // to have a Code and Data segment defined when exporting, but not when importing.
             // This standard import will only get executed when there isn't a link script.
             linkScriptBody += "\n" +
-                    "#if __asm_import__\n" +
+                    "#if __asm_import__" + program.getAsmLibrary() + "__\n" +
                     "#else\n" +
                     "   .segmentdef Code\n" +
                     "   .segmentdef Data\n" +
@@ -159,6 +163,7 @@ public class Pass4CodeGeneration {
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");
         addConstantsAndLabels(asm, currentScope);
+
         Procedure oldProcedure = null;
         for (Graph.Block block : getGraph().getAllBlocks()) {
             /** #820 - Reworked the code generation, avoiding code to be generated
@@ -250,14 +255,7 @@ public class Pass4CodeGeneration {
             asm.addNamespaceEnd();
         }
 
-        // In case of an asm library import, we generate the instructions to import the library.
-        // 820/25 - Import asm libraries.
-        // TODO: Solve the need for the #define __asm_import__, to solve the .segmentdef conflict.
-        for(String asmLibraryName : program.getAsmImports().keySet()) {
-            asm.addComment("Asm library " + asmLibraryName + ":", false);
-            asm.addLine( new AsmInlineKickAsm( "#define __asm_import__", null, null, null));
-            asm.addLine( new AsmInlineKickAsm("#import \"" + asmLibraryName + ".asm\"", null, null, null));
-        }
+        generateImportAsmLibraries(asm, program); // #820/25 - .asm library #import stub code.
 
         program.setAsm(asm);
     }
@@ -383,6 +381,24 @@ public class Pass4CodeGeneration {
             asm.addComment(comment.getComment(), comment.isBlock());
         }
     }
+
+    /**
+     * 820/25 - Generate the #import stub kickasm pre-processor code,
+     * to #import any .asm library used in the main program.
+     * Inside the .asm library code, the #define will be #undef-ined to ensure
+     * the .asm library is #import-ed only once.
+     *
+     * @param asm The assembler source code being generated.
+     * @param program The main program.
+     */
+    private void generateImportAsmLibraries(AsmProgram asm, Program program) {
+        for (String asmLibraryName : program.getAsmImports().keySet()) {
+            asm.addComment("Asm library " + asmLibraryName + ":", false);
+            asm.addLine(new AsmInlineKickAsm("#define __asm_import__" + asmLibraryName + "__", null, null, null));
+            asm.addLine(new AsmInlineKickAsm("#import \"" + asmLibraryName + ".asm\"", null, null, null));
+        }
+    }
+
 
     private boolean hasData(Variable constantVar) {
         ConstantValue constantValue = constantVar.getInitValue();
