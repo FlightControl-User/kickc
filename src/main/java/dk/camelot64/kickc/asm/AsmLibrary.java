@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.asm;
 
+import dk.camelot64.kickc.model.CallGraph;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.Registers;
 import dk.camelot64.kickc.model.symbols.Procedure;
@@ -7,6 +8,7 @@ import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.ProcedureRef;
+import dk.camelot64.kickc.model.values.ScopeRef;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -63,7 +65,7 @@ public class AsmLibrary extends AsmLine {
     * @param scope     The scope (procedure)
     * @param zp        The zero pages to append
     */
-   void generateZPVar(Variable param, Scope scope, StringBuilder zp) {
+   void generateZPVar(Set<String> zp, Variable param, Scope scope) {
       if (param == null) return;
       if (param.isKindPhiMaster()) {
          List<Variable> versions = new ArrayList<>(scope.getVersions(param));
@@ -81,8 +83,9 @@ public class AsmLibrary extends AsmLine {
 
       Registers.Register allocation = param.getAllocation();
       if (allocation instanceof Registers.RegisterZpMem registerZp) {
-         if(!zp.isEmpty()) zp.append(", ");
-         zp.append(AsmFormat.getAsmNumber(registerZp.getZp()));
+         for(byte b=0; b<allocation.getBytes(); b++) {
+            zp.add(Integer.toString(registerZp.getZp()+b));
+         }
       }
 
       return;
@@ -135,6 +138,35 @@ public class AsmLibrary extends AsmLine {
    }
 
    /**
+    * #820/40 - Reserve used zero-page registers usage by the procedure, if any.
+    * If there are nested calls within the procedure to other exported procedures,
+    * then the zero-page reserve must include all the zero-pages
+    * of those nested functions!
+    *
+    * @param zp The set of consolidated zero-page used.
+    * @param procedureRef The reference to the procedure to generate the nested zero-page usage for.
+    * @param program The program.
+    * @return The set of reserved zero-page collected in String type format.
+    */
+   private Set<String> generateZP(Set<String> zp, ProcedureRef procedureRef, Program program) {
+      CallGraph callGraph = program.getCallGraph();
+      Collection<ScopeRef> calls =
+              callGraph.getRecursiveCalls(procedureRef);
+      for(ScopeRef called : calls) {
+         if(called instanceof ProcedureRef calledRef) {
+            generateZP(zp, calledRef, program);
+         }
+      }
+      Procedure procedure = program.getScope().getProcedure(procedureRef);
+      for (Symbol symbol : procedure.getSymbols().values()) {
+         if (symbol instanceof Variable variable) {
+            generateZPVar(zp, variable, procedure);
+         }
+      }
+      return zp;
+   }
+
+   /**
     * Generate a header for a C function prototype for .asm library import.
     * It defines the signature of each procedure in terms of the registers used,
     * which can be __mem, __zp, __register for the procedure parameters and return value.
@@ -144,7 +176,7 @@ public class AsmLibrary extends AsmLine {
     * @param procedure The procedure to generate the header for.
     * @return A String with the generated function prototype.
     */
-   private String generateHeader(Procedure procedure) {
+   private String generateHeader(Procedure procedure, Program program) {
       StringBuilder signature = new StringBuilder();
       Procedure.CallingConvention callingConvention = procedure.getCallingConvention();
       boolean isStackCall = callingConvention == Procedure.CallingConvention.STACK_CALL;
@@ -152,18 +184,13 @@ public class AsmLibrary extends AsmLine {
       signature.append(callingConvention.getName()).append(" ");
       signature.append("__asm_import(\"").append(this.getName()).append("\") ");
 
-      // reserve used zero pages if any.
-      StringBuilder zp = new StringBuilder();
-      for(Symbol symbol : procedure.getSymbols().values()) {
-         if(symbol instanceof Variable variable) {
-            generateZPVar(variable, procedure, zp);
-         }
+      Set<String> zpSet = generateZP(new HashSet<String>(), procedure.getRef(), program);
+      if(!zpSet.isEmpty()) {
+         String zpDelimited = String.join(",", zpSet);
+         signature.append("__zp_reserve( ");
+         signature.append(zpDelimited);
+         signature.append(" ) ");
       }
-      if(!zp.isEmpty()) {
-         zp.insert(0, "__zp_reserve(");
-         zp.append(") ");
-      }
-      signature.append(zp);
 
       generateSignatureVar(procedure.getLocalVar("return"), procedure, signature, isStackCall);
       signature.append(procedure.getReturnType().toCDecl());
@@ -196,7 +223,7 @@ public class AsmLibrary extends AsmLine {
          Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
          if(procedure != null) {
             if(procedure.isAsmExportLibrary())
-               headers.append(generateHeader(procedure));
+               headers.append(generateHeader(procedure, program));
          }
       }
       return headers.toString();

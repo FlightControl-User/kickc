@@ -151,7 +151,7 @@ public class SymbolTypeStruct implements SymbolType {
       }  else {
          cdecl.append("struct ");
       }
-      cdecl.append(this.structName);
+      cdecl.append(this.getStructTypeName());
       if(parentCDecl.length()>0)
          cdecl.append(" ");
       cdecl.append(parentCDecl);
