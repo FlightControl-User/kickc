@@ -46,23 +46,6 @@ struct MOS6522_VIA * const VIA1 = (struct MOS6522_VIA*)0x9f60;
  */
 struct MOS6522_VIA * const VIA2 = (struct MOS6522_VIA*)0x9f70;
 
-__export volatile __address(0x00) unsigned char BRAM = 0;
-__export volatile __address(0x01) unsigned char BROM = 4;
-
-/// Interrupt Vectors
-/// https://github.com/commanderx16/x16-emulator/wiki/(ASM-Programming)-Interrupts-and-interrupt-handling
-
-// The vector used when the KERNAL serves IRQ interrupts
-
-/// $FFFE	(ROM) Universal interrupt vector - The vector used when the HARDWARE serves IRQ interrupts
-IRQ_TYPE* const HARDWARE_IRQ = (IRQ_TYPE*)0xfffe;
-/// $0314	(RAM) IRQ vector - The vector used when the KERNAL serves IRQ interrupts
-IRQ_TYPE* const KERNEL_IRQ = (IRQ_TYPE*)0x0314;
-/// $0316	(RAM) BRK vector - The vector used when the KERNAL serves IRQ caused by a BRK
-IRQ_TYPE* const KERNEL_BRK = (IRQ_TYPE*)0x0316;
-
-void cx16_kernal_irq(IRQ_TYPE irq);
-
 byte const CX16_ROM_KERNAL = 0;
 byte const CX16_ROM_BASIC = 4;
 

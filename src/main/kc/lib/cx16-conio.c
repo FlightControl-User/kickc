@@ -49,7 +49,7 @@ typedef struct {
     unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
 } cx16_conio_t;
 
-cx16_conio_t __conio;
+__mem cx16_conio_t __conio;
 
 
 /// Initializer for conio.h on X16 Commander.
@@ -95,7 +95,7 @@ void clrscr(void)
         *VERA_ADDRX_L = BYTE0(ch);
         *VERA_ADDRX_M = BYTE1(ch);
 
-        unsigned char c = __conio.mapwidth;
+        unsigned char c = __conio.mapwidth+1;
         do{
             *VERA_DATA0 = ' ';
             *VERA_DATA0 = __conio.color;
@@ -187,12 +187,28 @@ void cputc(char c) {
         } else {
             if(__conio.cursor_x >= __conio.mapwidth)
                 cputln();
-            else
+            else {
                 __conio.cursor_x++;
                 __conio.offset++;
                 __conio.offset++;
+            }
         }
     }
+}
+
+inline unsigned char cpeekc() {
+#ifndef __CONIO_BSOUT
+    *VERA_CTRL &= ~VERA_ADDRSEL;
+    *VERA_ADDRX_L = BYTE0(__conio.offset);
+    *VERA_ADDRX_M = BYTE1(__conio.offset);
+    *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_0;
+    return *VERA_DATA0;
+#endif
+}
+
+inline unsigned char cpeekcxy(unsigned char x, unsigned char y) {
+    gotoxy(x,y);
+    return cpeekc();
 }
 
 unsigned char cpeekc() {

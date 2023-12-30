@@ -14,8 +14,6 @@
 #endif
 
 
-typedef void (*IRQ_TYPE)(void);                         ///< Pointer to interrupt function.
-
 typedef unsigned char       bram_bank_t;                ///< Represents a bank in banked ram.
 typedef unsigned char       brom_bank_t;                ///< Represents a bank in banked rom.
 typedef unsigned char       vram_bank_t;                ///< Represents a bank in vera ram.

@@ -6,10 +6,10 @@
  * Please refer to the [CX16 programmers reference guide](https://github.com/X16Community/x16-docs/blob/master/Commander%20X16%20Programmer's%20Reference%20Guide.md) for the detailed list
  * of APIs backward compatible with the C64.
 
- * @version 0.1
- * @date 2022-01-29
+ * @version 0.2
+ * @date 2023-07-01
  *
- * @copyright Copyright (c) 2022
+ * @copyright Copyright (c) 2023
  *
  */
 
@@ -169,7 +169,6 @@ cx16_k_screen_mode_error_t cx16_k_screen_set_mode(unsigned char mode);
  * @param offset The offset of the character set in ram.
  */
 inline void cx16_k_screen_set_charset(char charset, char *offset) {
-
 
     {asm {
         lda charset
