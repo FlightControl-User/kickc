@@ -22,20 +22,8 @@
 #include <stdlib.h>
 #include <cx16-vera.h>
 
-// Initializer for X16 Commander interrupt vector
-#pragma constructor_for(cx16_init, cx16_kernal_irq)
-
-__mem __export word isr_vsync = 0x0314;
-
-void cx16_init()
-{
-    isr_vsync = *(word *)0x0314;
-}
-
-void cx16_kernal_irq(IRQ_TYPE irq)
-{
-    *KERNEL_IRQ = irq;
-}
+__export volatile __address(0x00) unsigned char BRAM = 0;
+__export volatile __address(0x01) unsigned char BROM = 4;
 
 /**
  * @brief Push the old bank on the stack and set the active bank of banked ram on the X16.
