@@ -196,21 +196,6 @@ void cputc(char c) {
     }
 }
 
-inline unsigned char cpeekc() {
-#ifndef __CONIO_BSOUT
-    *VERA_CTRL &= ~VERA_ADDRSEL;
-    *VERA_ADDRX_L = BYTE0(__conio.offset);
-    *VERA_ADDRX_M = BYTE1(__conio.offset);
-    *VERA_ADDRX_H = __conio.mapbase_bank | VERA_INC_0;
-    return *VERA_DATA0;
-#endif
-}
-
-inline unsigned char cpeekcxy(unsigned char x, unsigned char y) {
-    gotoxy(x,y);
-    return cpeekc();
-}
-
 unsigned char cpeekc() {
 #ifndef __CONIO_BSOUT
     *VERA_CTRL &= ~VERA_ADDRSEL;
