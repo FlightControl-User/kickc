@@ -1,14 +1,12 @@
 package dk.camelot64.kickc.passes;
 
 import dk.camelot64.kickc.model.CompileError;
-import dk.camelot64.kickc.model.ControlFlowBlock;
 import dk.camelot64.kickc.model.Graph;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.values.LabelRef;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 /** Asserts that the program does not contain any predecessors in Phi-blocks that are not true predecessors */
 public class Pass2AssertPhiPredecessors extends Pass2SsaAssertion {
@@ -21,7 +19,7 @@ public class Pass2AssertPhiPredecessors extends Pass2SsaAssertion {
    public void check() throws AssertionFailed {
       // We cannot do this assertion if the output is an assembler library,
       // since an asm library does not contain a main function ...
-      if(this.getProgram().getAsmLibrary() == null) {
+      if(this.getProgram().getAsmLibraryName() == null) {
          for (var block : getGraph().getAllBlocks()) {
             if (block.hasPhiBlock()) {
                StatementPhiBlock phiBlock = block.getPhiBlock();

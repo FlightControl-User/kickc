@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model.symbols;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -105,16 +106,16 @@ public class Variable implements Symbol {
    private boolean structUnwind;
 
 
-   public void setAsmLibrary(String asmLibrary) {
-      this.asmLibrary = asmLibrary;
+   public void setAsmLibrary(String asmLibraryName) {
+      this.asmLibrary = new AsmIdentifier(asmLibraryName);
    }
 
    public String getAsmLibraryLabel() {
-      return asmLibrary != null ? asmLibrary.replace("-", "_") : null;
+      return asmLibrary != null ? asmLibrary.getAsm() : null;
    }
 
    /** The imported asm library where the variable is declared for specific cases */
-   private String asmLibrary;
+   private AsmIdentifier asmLibrary;
 
    /**
     * Create a variable (or constant)
@@ -312,6 +313,10 @@ public class Variable implements Symbol {
          return procedure.isAsmLibrary() && procedure.isReturn(this);
       else
          return false;
+   }
+
+   public String getExportAsmLibrary() {
+      return asmLibrary != null ? asmLibrary.toString() : null;
    }
 
    public boolean isKindIntermediate() {

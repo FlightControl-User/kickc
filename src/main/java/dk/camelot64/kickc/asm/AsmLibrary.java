@@ -10,18 +10,17 @@ import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.ProcedureRef;
 import dk.camelot64.kickc.model.values.ScopeRef;
 
-import java.io.File;
 import java.nio.file.Path;
 import java.util.*;
 
 /** Define a KickAss library that is exported. */
 public class AsmLibrary extends AsmLine {
 
-   public String getName() {
-      return name;
+   public String getAsmLibraryName() {
+      return asmLibraryName.toString();
    }
-   public String getLabelName() { return name.replace("-", "_"); }
-   private final String name;
+   public String getLabelName() { return asmLibraryName.getAsm(); }
+   private final AsmIdentifier asmLibraryName;
 
    private final Path resource;
 
@@ -30,14 +29,14 @@ public class AsmLibrary extends AsmLine {
 
    private boolean exportAll;
 
-   public AsmLibrary(String name, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
-      this.name = name;
+   public AsmLibrary(String asmLibraryName, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
+      this.asmLibraryName = new AsmIdentifier(asmLibraryName);
       this.resource = resource;
       this.procedures = procedures;
    }
 
-   public AsmLibrary(String name, Path resource) {
-      this(name, resource, new LinkedHashMap<>());
+   public AsmLibrary(String asmLibraryName, Path resource) {
+      this(asmLibraryName, resource, new LinkedHashMap<>());
    }
 
    public Set<String> getProcedures() {
@@ -182,7 +181,7 @@ public class AsmLibrary extends AsmLine {
       boolean isStackCall = callingConvention == Procedure.CallingConvention.STACK_CALL;
       signature.append("extern ");
       signature.append(callingConvention.getName()).append(" ");
-      signature.append("__asm_import(\"").append(this.getName()).append("\") ");
+      signature.append("__asm_import(\"").append(this.getAsmLibraryName()).append("\") ");
 
       Set<String> zpSet = generateZP(new HashSet<String>(), procedure.getRef(), program);
       if(!zpSet.isEmpty()) {
@@ -243,7 +242,7 @@ public class AsmLibrary extends AsmLine {
    public String getAsm() {
       StringBuilder asm = new StringBuilder();
       asm.append(".export ").append(" [ ");
-      asm.append("name=\"").append(name).append("\"");
+      asm.append("name=\"").append(asmLibraryName).append("\"");
       for(String procedureName : procedures.keySet()) {
          asm.append(",");
          asm.append(procedureName);

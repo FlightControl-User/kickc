@@ -31,7 +31,7 @@ public class AsmExportLibrary extends AsmLibrary {
     public boolean isExportAll(Procedure procedure) {
         Path path = Path.of(procedure.getDefinitionSource().getFileName());
         String base = FileNameUtils.removeExtension(path.getFileName().getName(0).toString());
-        return exportAll && base.equals(getName());
+        return exportAll && base.equals(getAsmLibraryName());
     }
 
 }

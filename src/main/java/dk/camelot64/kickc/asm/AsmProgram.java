@@ -152,6 +152,8 @@ public class AsmProgram {
 
    public void addImportOnce() { addLine( new AsmImportOnce());}
 
+   public void addAsmImportLibrary(AsmImportLibrary asmImportLibrary) { addLine(asmImportLibrary); }
+
    public AsmInstruction addInstruction(String mnemonic, CpuAddressingMode addressingMode, String operand1, boolean isOperandZp) {
       CpuOpcode cpuOpcode = targetCpu.getCpu65xx().getOpcode(mnemonic, addressingMode, isOperandZp);
       AsmInstruction asmInstruction = new AsmInstruction(cpuOpcode, operand1, null, null);
@@ -221,6 +223,14 @@ public class AsmProgram {
     */
    public void addInlinedKickAsm(String kickAsmCode, Long bytes, Long cycles, CpuClobber cpuClobber) {
       addLine(new AsmInlineKickAsm(kickAsmCode, bytes, cycles, cpuClobber));
+   }
+
+   /**
+    * Add ignored kick assembler code when imported (but not when exported) an .asm library.
+    *
+    */
+   public void addIgnoredImportInlinedKickAsm(String identifier, String kickAsmCode, Long bytes, Long cycles, CpuClobber cpuClobber) {
+      addLine(new AsmIgnoredImportInlinedKickAsm(identifier, new AsmInlineKickAsm(kickAsmCode, bytes, cycles, cpuClobber)));
    }
 
    /**

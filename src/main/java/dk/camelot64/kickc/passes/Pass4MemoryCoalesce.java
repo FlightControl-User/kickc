@@ -147,7 +147,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
          ScopeRef scopeRef = variable.getScope().getRef();
          if(scopeRef.equals(ScopeRef.ROOT) ) {
             Procedure localProcedure = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
-            if(localProcedure != null && program.getAsmLibrary() != "") {
+            if(localProcedure != null && program.getAsmLibraryName() != "") {
                ProcedureRef mainThreadHead = localProcedure.getRef();
                if(!threads.contains(mainThreadHead)) {
                   threads.add(mainThreadHead);
