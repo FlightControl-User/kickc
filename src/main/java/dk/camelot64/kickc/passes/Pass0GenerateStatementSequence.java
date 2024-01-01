@@ -5,6 +5,7 @@ import dk.camelot64.kickc.FileNameUtils;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.AsmExportLibrary;
+import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
@@ -17,7 +18,6 @@ import dk.camelot64.kickc.parser.CParser;
 import dk.camelot64.kickc.parser.KickCParser;
 import dk.camelot64.kickc.parser.KickCParserBaseVisitor;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
-import kickass.nonasm.tools.FileUtil;
 import org.antlr.v4.runtime.BufferedTokenStream;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
@@ -159,21 +159,27 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          final Procedure constructorProc = program.getScope().getLocalProcedure(constructorProcName);
          if(constructorProc == null)
             throw new CompileError("Constructor procedure not found " + constructorProcName, new StatementSource(pragmaConstructorFor));
-         for(int i = 1; i < names.size(); i++) {
-            final String procName = pragmaParamName(names.get(i));
-            final Procedure proc = program.getScope().getLocalProcedure(procName);
-            if(proc == null)
-               throw new CompileError("Procedure not found " + procName, new StatementSource(pragmaConstructorFor));
-            if(program.getLog().isVerboseParse())
-               program.getLog().append("Added constructor procedure " + constructorProc.getRef().toString() + " to procedure " + proc.getRef().toString());
-            proc.getConstructorRefs().add(constructorProc.getRef());
-         }
-         if(!constructorProcs.contains(constructorProc.getRef())) {
-            constructorProcs.add(constructorProc.getRef());
-            // Add call to constructor procedure to the __init() procedure
-            addStatement(new StatementCall(null, constructorProc.getLocalName(), new ArrayList<>(), new StatementSource(pragmaConstructorFor), Comment.NO_COMMENTS));
-            // Mark the constructor procedure
-            constructorProc.setConstructor(true);
+         if(!constructorProc.isAsmImportLibrary()) { // #820/41 - Only generate constructor_for when there is no import.
+            for (int i = 1; i < names.size(); i++) {
+               final String procName = pragmaParamName(names.get(i));
+               final Procedure proc = program.getScope().getLocalProcedure(procName);
+               if (proc == null)
+                  throw new CompileError("Procedure not found " + procName, new StatementSource(pragmaConstructorFor));
+               if (program.getLog().isVerboseParse())
+                  program.getLog().append("Added constructor procedure " + constructorProc.getRef().toString() + " to procedure " + proc.getRef().toString());
+               proc.getConstructorRefs().add(constructorProc.getRef());
+            }
+            if (!constructorProcs.contains(constructorProc.getRef())) {
+               constructorProcs.add(constructorProc.getRef());
+               // Add call to constructor procedure to the __init() procedure
+               addStatement(new StatementCall(null, constructorProc.getLocalName(), new ArrayList<>(), new StatementSource(pragmaConstructorFor), Comment.NO_COMMENTS));
+               // Mark the constructor procedure
+               constructorProc.setConstructor(true);
+               // #820/41 - Export the constructor_for procedure(s) so that when imported, they are not generated.
+               AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibraryName());
+               program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
+               constructorProc.setAsmExportLibrary(program.getAsmLibraryName());
+            }
          }
       }
 
@@ -191,7 +197,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       // Add the _start() procedure to the program
       {
          String startProcedureName = SymbolRef.START_PROC_NAME;
-         if (program.getAsmLibrary() != null) {
+         if (program.getAsmLibraryName() != null) {
             startProcedureName = "__" + program.getAsmLibraryLabel() + "_start";
          }
          program.setStartProcedure(new ProcedureRef(startProcedureName));
@@ -199,10 +205,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          startProcedure.setParameters(new ArrayList<>());
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
-         if(program.getAsmLibrary() != null) {
-            AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibrary());
+         if(program.getAsmLibraryName() != null) {
+            AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibraryName());
             program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, startProcedureName);
-            startProcedure.setAsmExportLibrary(program.getAsmLibrary());
+            startProcedure.setAsmExportLibrary(program.getAsmLibraryName());
          }
          final StatementSequence startSequence = startProcedureCompilation.getStatementSequence();
          startSequence.addStatement(new StatementProcedureBegin(startProcedure.getRef(), StatementSource.NONE, Comment.NO_COMMENTS));
@@ -211,7 +217,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
          // Only check for a main function if the compilation is not for a library of .asm functions to be included during linkage.
          // Libraries are activated using the #pragma library( library_name ) option.
-         if (program.getAsmLibrary() == null) {
+         if (program.getAsmLibraryName() == null) {
             // 820/17 - For each imported library, call the start procedure of the library.
             for(AsmLibrary importedLibrary: program.getAsmImports().values()) {
                String procedureStartName = "__" + importedLibrary.getLabelName() + "_start";
@@ -360,12 +366,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                throw new CompileError("#pragma asm_library: too many parameters!", new StatementSource(ctx));
             }
             if(!program.hasAsmImportLibrary(asmLibraryName)) {
-               program.setAsmLibrary(asmLibraryName);
+               program.setAsmLibraryName(asmLibraryName);
                program.addAsmExportLibrary(asmLibraryName, exportAll);
             }
          }
          case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the asm_library.
-            String libraryName = program.getAsmLibrary();
+            String libraryName = program.getAsmLibraryName();
             Procedure.CallingConvention callingConvention = currentCallingConvention;
             List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
 
@@ -377,8 +383,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             Procedure.CallingConvention callingConvention = pragmaParamCallingConvention(ctx.pragmaParam(1));
             List<String> procedures = pragmaParamAsmImportProcedures(ctx.pragmaParam());
 
-            AsmLibrary asmLibrary = program.addAsmImportLibrary(libraryName);
-            program.addAsmImportProcedures(asmLibrary, callingConvention, procedures);
+            AsmImportLibrary asmImportLibrary = program.addAsmImportLibrary(libraryName);
+            program.addAsmImportProcedures(asmImportLibrary, callingConvention, procedures);
          }
          default -> program.getLog().append("Warning! Unknown #pragma " + pragmaName);
       }
@@ -566,7 +572,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
       String procedureName = varDecl.getVarName();
       Procedure procDeclared = (Procedure)program.getScope().getSymbol(new SymbolRef(procedureName));
-      AsmLibrary asmImport = this.program.getProcedureAsmImportLibrary(procedureName);
+      AsmImportLibrary asmImport = this.program.getProcedureAsmImportLibrary(procedureName);
 
       // We skip the procedure definition if:
       //  - it is already defined in an asm library.
@@ -643,9 +649,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
          procedure = (Procedure) existingSymbol;
       } else {
-         AsmLibrary asmImport = this.program.getProcedureAsmImportLibrary(procedure.getFullName());
-         if(asmImport != null)
-            this.program.setProcedureAsAsmImport(procedure, asmImport);
+         AsmImportLibrary asmImportLibrary = this.program.getProcedureAsmImportLibrary(procedure.getFullName());
+         if(asmImportLibrary != null)
+            this.program.setProcedureAsAsmImport(procedure, asmImportLibrary);
          program.getScope().add(procedure);
          program.createProcedureCompilation(procedure.getRef());
       }
@@ -1500,7 +1506,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
-      String asmExport = program.getAsmLibrary();
+      String asmExport = program.getAsmLibraryName();
       if(asmExport == null) {
          throw new CompileError("__asm_export directive used before #pragma asm_library declaration.", new StatementSource(ctx));
       }

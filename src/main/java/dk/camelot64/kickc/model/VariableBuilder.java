@@ -86,6 +86,7 @@ public class VariableBuilder {
       variable.setMemoryAddress(this.getAddress());
       variable.setDeclarationOnly(this.isDeclarationOnly());
       variable.setStructUnwind(this.getStructUnwind());
+      variable.setAsmLibrary(this.getAsmLibrary());
 
       // Check if the symbol has already been declared
       Symbol declaredSymbol = this.scope.getLocalSymbol(this.varName);
@@ -433,6 +434,21 @@ public class VariableBuilder {
       if(addressDirective != null) {
          if(isArray()) {
             return addressDirective.addressValue;
+         }
+      }
+      return null;
+   }
+
+   /**
+    * Get the .asm export library of the variables data
+    *
+    * @return The .asm export library
+    */
+   public String getAsmLibrary() {
+      Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
+      if(asmLibraryDirective != null) {
+         if(isArray()) {
+            return asmLibraryDirective.getAsmLibrary();
          }
       }
       return null;

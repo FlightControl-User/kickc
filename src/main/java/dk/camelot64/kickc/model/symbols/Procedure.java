@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model.symbols;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.Comment;
 import dk.camelot64.kickc.model.Directive;
 import dk.camelot64.kickc.model.Program;
@@ -48,17 +49,17 @@ public class Procedure extends Scope {
    private StatementSource definitionSource;
 
    /** The .asm library where the procedure resides in compiled form. */
-   private String asmLibrary;
+   private AsmIdentifier asmLibrary;
    private boolean asmImportLibrary;
    private boolean asmExportLibrary;
 
    public String getAsmLibrary() {
-      return asmLibrary;
+      return asmLibrary.toString();
    }
 
    public String getAsmLibraryLabel() {
       if(asmLibrary != null)
-         return asmLibrary.replace("-","_");
+         return asmLibrary.getAsm();
       else
          return null;
    }
@@ -68,10 +69,10 @@ public class Procedure extends Scope {
     * Note that the boolean this.asmImportLibrary of the procedure keeps the identity of the
     * library for later enquiries!
     *
-    * @param asmLibrary The .asm library that is imported.
+    * @param asmLibraryName The .asm library name that is imported.
     */
-   public void setAsmImportLibrary(String asmLibrary) {
-      this.asmLibrary = asmLibrary;
+   public void setAsmImportLibrary(String asmLibraryName) {
+      this.asmLibrary = new AsmIdentifier(asmLibraryName);
       this.asmImportLibrary = true;
    }
 
@@ -97,10 +98,10 @@ public class Procedure extends Scope {
     * Note that the boolean this.asmExportLibrary of the procedure keeps the identity of the
     * library for later enquiries!
     *
-    * @param asmLibrary The .asm library that is exported.
+    * @param asmLibraryName The .asm library name that is exported.
     */
-   public void setAsmExportLibrary(String asmLibrary) {
-      this.asmLibrary = asmLibrary;
+   public void setAsmExportLibrary(String asmLibraryName) {
+      this.asmLibrary = new AsmIdentifier(asmLibraryName);
       this.asmExportLibrary = true;
    }
 

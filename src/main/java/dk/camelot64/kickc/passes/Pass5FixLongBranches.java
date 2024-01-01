@@ -12,6 +12,7 @@ import kickass.nonasm.c64.CharToPetsciiConverter;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -114,7 +115,7 @@ public class Pass5FixLongBranches extends Pass5AsmOptimization {
                      return true;
                   }
                }
-               throw new CompileError("Error! Failed to fix long branch at " + contextLine);
+               throw new CompileError(output + "\nError! Failed to fix long branch at " + contextLine);
             }
          }
          // KickAssembler returned error, but no long branch was found. Fail with the output from KickAss

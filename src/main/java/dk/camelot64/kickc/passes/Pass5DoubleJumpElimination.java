@@ -41,6 +41,8 @@ public class Pass5DoubleJumpElimination extends Pass5AsmOptimization {
             } else if(line instanceof AsmNamespaceBegin) {
             } else if(line instanceof AsmNamespaceEnd) {
             } else if(line instanceof AsmImportOnce) {
+            } else if(line instanceof AsmImportLibrary) {
+            } else if(line instanceof AsmIgnoredImportInlinedKickAsm) {
             } else if(line instanceof AsmInstruction) {
                if(currentLabel != null) {
                   AsmInstruction asmInstruction = (AsmInstruction) line;

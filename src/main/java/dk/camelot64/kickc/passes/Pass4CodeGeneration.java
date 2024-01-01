@@ -19,7 +19,6 @@ import dk.camelot64.kickc.passes.calcs.PassNCalcVariableReferenceInfos;
 import dk.camelot64.kickc.passes.utils.SizeOfConstants;
 
 import java.io.File;
-import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -101,6 +100,7 @@ public class Pass4CodeGeneration {
 
     public void generate() {
         AsmProgram asm = new AsmProgram(program.getTargetCpu());
+        String asmLibraryName = program.getAsmLibraryName();
         ScopeRef currentScope = ScopeRef.ROOT;
 
 
@@ -113,7 +113,7 @@ public class Pass4CodeGeneration {
         generateComments(asm, program.getMainFileComments());
 
         // #820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
-        if (program.getAsmLibrary() != null) {
+        if (program.getAsmLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program.getAsmLibraryLabel());
         }
@@ -128,12 +128,7 @@ public class Pass4CodeGeneration {
 
         File linkScriptFile = targetPlatform.getLinkScriptFile();
         String linkScriptBody = "";
-        if((program.getAsmLibrary() == null) || ((program.getAsmLibrary() != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
-            if (program.getAsmLibrary() != null ) {
-                linkScriptBody += "\n" +
-                        "#if __asm_import__" + program.getAsmLibrary() + "__\n" +
-                        "#else\n";
-            }
+        if((asmLibraryName == null) || ((asmLibraryName != null) && (!targetPlatform.isDefaultLinkScriptFile()))) {
             linkScriptBody += targetPlatform.getLinkScriptBody();
             String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
             linkScriptBody = linkScriptBody.replace("%O", outputFileName);
@@ -144,21 +139,19 @@ public class Pass4CodeGeneration {
             Number startAddress = program.getTargetPlatform().getStartAddress();
             if (startAddress != null)
                 linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
-            if (program.getAsmLibrary() != null) {
-                linkScriptBody += "\n#endif";
-            }
         } else {
             // #820/31 - Generate Code and Data segment stub for .asm libraries,
             // to have a Code and Data segment defined when exporting, but not when importing.
             // This standard import will only get executed when there isn't a link script.
             linkScriptBody += "\n" +
-                    "#if __asm_import__" + program.getAsmLibrary() + "__\n" +
-                    "#else\n" +
                     "   .segmentdef Code\n" +
-                    "   .segmentdef Data\n" +
-                    "#endif\n";
+                    "   .segmentdef Data\n";
         }
-        asm.addLine(new AsmInlineKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL));
+        if(asmLibraryName != null) {
+            asm.addIgnoredImportInlinedKickAsm(asmLibraryName, linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
+        } else {
+            asm.addInlinedKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
+        }
 
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");
@@ -246,14 +239,19 @@ public class Pass4CodeGeneration {
         }
 
         currentScope = ScopeRef.ROOT;
-        asm.startChunk(currentScope, null, "File Data");
-        addData(asm, ScopeRef.ROOT);
-        addAbsoluteAddressData(asm, ScopeRef.ROOT);
+        asm.startChunk(currentScope, null, "File Data Internal or Ignore");
+
+        addData(asm, ScopeRef.ROOT, null);
+        addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
 
         // #820/24 - Close the namespace of the asm library.
-        if (program.getAsmLibrary() != null) {
+        if (program.getAsmLibraryName() != null) {
             asm.addNamespaceEnd();
         }
+
+        asm.startChunk(currentScope, null, "Exported Global Data");
+        addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
+        addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
 
         generateImportAsmLibraries(asm, program); // #820/25 - .asm library #import stub code.
 
@@ -296,7 +294,7 @@ public class Pass4CodeGeneration {
             if (asm.hasStash()) asm.startChunk(currentScope, null, "Outside Flow");
             // Generate all stashed ASM lines
             asm.addStash();
-            addData(asm, currentScope);
+            addData(asm, currentScope, null);
             asm.addScopeEnd();
         }
     }
@@ -392,13 +390,23 @@ public class Pass4CodeGeneration {
      * @param program The main program.
      */
     private void generateImportAsmLibraries(AsmProgram asm, Program program) {
-        for (String asmLibraryName : program.getAsmImports().keySet()) {
-            asm.addComment("Asm library " + asmLibraryName + ":", false);
-            asm.addLine(new AsmInlineKickAsm("#define __asm_import__" + asmLibraryName + "__", null, null, null));
-            asm.addLine(new AsmInlineKickAsm("#import \"" + asmLibraryName + ".asm\"", null, null, null));
+        for (AsmImportLibrary asmImportLibrary : program.getAsmImports().values()) {
+            asm.addAsmImportLibrary(asmImportLibrary);
         }
     }
 
+    private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibrary) {
+        String varExportAsmLibrary = constantVar.getExportAsmLibrary();
+        if(exportAsmLibrary != null) {
+            if(varExportAsmLibrary != null) {
+                return constantVar.getExportAsmLibrary().equals(exportAsmLibrary);
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
 
     private boolean hasData(Variable constantVar) {
         ConstantValue constantValue = constantVar.getInitValue();
@@ -586,13 +594,13 @@ public class Pass4CodeGeneration {
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addAbsoluteAddressData(AsmProgram asm, ScopeRef scopeRef) {
+    private void addAbsoluteAddressData(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
         Scope scope = program.getScope().getScope(scopeRef);
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
         Set<String> added = new LinkedHashSet<>();
         // Add all constants arrays incl. strings with data
         for (Variable constantVar : scopeConstants) {
-            if (hasData(constantVar)) {
+            if (hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
                 // Skip if already added
                 String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
                 if (added.contains(asmName)) {
@@ -633,13 +641,13 @@ public class Pass4CodeGeneration {
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addData(AsmProgram asm, ScopeRef scopeRef) {
+    private void addData(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
         Scope scope = program.getScope().getScope(scopeRef);
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
         Set<String> added = new LinkedHashSet<>();
         // Add all constants arrays incl. strings with data
         for (Variable constantVar : scopeConstants) {
-            if (hasData(constantVar)) {
+            if (hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
                 // Skip if already added
                 String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
                 if (added.contains(asmName)) {
@@ -648,7 +656,12 @@ public class Pass4CodeGeneration {
                 // Skip if address is absolute
                 if (constantVar.getMemoryAddress() != null) continue;
                 // Set segment
-                setCurrentSegment(constantVar.getDataSegment(), asm);
+                // We use a dummy segment if an .asm library for data to be ignored during import.
+                String dataSegment = constantVar.getDataSegment();
+//                if(exportAsmLibrary == null && scopeRef == ScopeRef.ROOT) {
+//                    dataSegment = "Default";
+//                }
+                setCurrentSegment(dataSegment, asm);
                 // Add any comments
                 generateComments(asm, constantVar.getComments());
                 // Add any alignment
@@ -671,51 +684,53 @@ public class Pass4CodeGeneration {
         // Add all memory variables
         Collection<Variable> scopeVariables = scope.getAllVariables(false);
         for (Variable variable : scopeVariables) {
-            Registers.Register allocation = variable.getAllocation();
-            if (variable.getAllocation() instanceof Registers.RegisterMainMem) {
-                Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
-                // Skip PHI masters
-                if (variable.isKindPhiMaster()) continue;
-                // Skip if already added
-                if (added.contains(variable.getAsmName())) continue;
-                if (variable.isKindLoadStore() || variable.isKindPhiVersion() || variable.isKindIntermediate()) {
-                    final Variable mainVar = program.getScope().getVariable(registerMainMem.getVariableRef());
-                    if (registerMainMem.getAddress() == null) {
-                        // Generate into the data segment
-                        // Set segment
-                        setCurrentSegment(variable.getDataSegment(), asm);
-                        // Add any comments
-                        generateComments(asm, variable.getComments());
-                        final String mainAsmName = AsmFormat.getAsmConstant(program, new ConstantSymbolPointer(mainVar.getRef()), 99, scopeRef);
-                        final String asmSymbolName = AsmFormat.getAsmSymbolName(program, variable, scopeRef);
-                        if (!mainAsmName.equals(asmSymbolName)) {
-                            asm.addLabelDecl(asmSymbolName, mainAsmName);
-                        } else {
-                            // Add any alignment
-                            Integer declaredAlignment = variable.getMemoryAlignment();
-                            if (declaredAlignment != null) {
-                                String alignment = AsmFormat.getAsmNumber(declaredAlignment);
-                                asm.addDataAlignment(alignment);
-                            }
-                            if (variable.getInitValue() != null) {
-                                // Variable has a constant init Value
-                                ConstantValue constantValue = variable.getInitValue();
-                                AsmDataChunk asmDataChunk = new AsmDataChunk();
-                                addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
+            if(hasExportAsmLibrary(variable, exportAsmLibrary)) {
+                Registers.Register allocation = variable.getAllocation();
+                if (variable.getAllocation() instanceof Registers.RegisterMainMem) {
+                    Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
+                    // Skip PHI masters
+                    if (variable.isKindPhiMaster()) continue;
+                    // Skip if already added
+                    if (added.contains(variable.getAsmName())) continue;
+                    if (variable.isKindLoadStore() || variable.isKindPhiVersion() || variable.isKindIntermediate()) {
+                        final Variable mainVar = program.getScope().getVariable(registerMainMem.getVariableRef());
+                        if (registerMainMem.getAddress() == null) {
+                            // Generate into the data segment
+                            // Set segment
+                            setCurrentSegment(variable.getDataSegment(), asm);
+                            // Add any comments
+                            generateComments(asm, variable.getComments());
+                            final String mainAsmName = AsmFormat.getAsmConstant(program, new ConstantSymbolPointer(mainVar.getRef()), 99, scopeRef);
+                            final String asmSymbolName = AsmFormat.getAsmSymbolName(program, variable, scopeRef);
+                            if (!mainAsmName.equals(asmSymbolName)) {
+                                asm.addLabelDecl(asmSymbolName, mainAsmName);
                             } else {
-                                // Zero-fill variable
-                                AsmDataChunk asmDataChunk = new AsmDataChunk();
-                                ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
-                                addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
-                                asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
-                            }
+                                // Add any alignment
+                                Integer declaredAlignment = variable.getMemoryAlignment();
+                                if (declaredAlignment != null) {
+                                    String alignment = AsmFormat.getAsmNumber(declaredAlignment);
+                                    asm.addDataAlignment(alignment);
+                                }
+                                if (variable.getInitValue() != null) {
+                                    // Variable has a constant init Value
+                                    ConstantValue constantValue = variable.getInitValue();
+                                    AsmDataChunk asmDataChunk = new AsmDataChunk();
+                                    addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
+                                    asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
+                                } else {
+                                    // Zero-fill variable
+                                    AsmDataChunk asmDataChunk = new AsmDataChunk();
+                                    ConstantValue zeroValue = Initializers.createZeroValue(new Initializers.ValueTypeSpec(variable.getType()), null);
+                                    addChunkData(asmDataChunk, zeroValue, variable.getType(), variable.getArraySpec(), scopeRef);
+                                    asmDataChunk.addToAsm(AsmFormat.asmFix2(variable.getAsmName(), variable.getScope().getLocalName()), asm);
+                                }
 
+                            }
+                            added.add(variable.getAsmName());
                         }
-                        added.add(variable.getAsmName());
+                    } else {
+                        throw new InternalError("Not handled variable storage " + variable.toString());
                     }
-                } else {
-                    throw new InternalError("Not handled variable storage " + variable.toString());
                 }
             }
         }
