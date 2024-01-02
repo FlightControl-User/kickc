@@ -14,7 +14,7 @@ public class Pass1AssertVariableDefined extends Pass1Base {
    @Override
    public boolean step() {
       for(Variable var : getProgramScope().getAllVars(true)) {
-         if(var.isDeclarationOnly())
+         if(var.isDeclarationOnly() && !var.isAsmImportLibraryGlobal())
             throw new CompileError("Error! Variable is declared but never defined: " +  var.getFullName());
       }
       return false;

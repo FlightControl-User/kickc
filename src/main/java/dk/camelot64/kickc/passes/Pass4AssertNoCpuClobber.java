@@ -157,7 +157,7 @@ public class Pass4AssertNoCpuClobber extends Pass2Base {
                }
 
                Variable aliveVar = getProgram().getSymbolInfos().getVariable(aliveVarRef);
-               if(aliveVar.isAsmLibraryParameter()) {
+               if(aliveVar.isAsmExportLibraryParameter()) {
                   // Library parameters are external and cannot be clobbered.
                   continue;
                }

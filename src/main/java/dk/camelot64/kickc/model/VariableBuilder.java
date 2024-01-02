@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeConversion;
@@ -86,7 +87,11 @@ public class VariableBuilder {
       variable.setMemoryAddress(this.getAddress());
       variable.setDeclarationOnly(this.isDeclarationOnly());
       variable.setStructUnwind(this.getStructUnwind());
-      variable.setAsmLibrary(this.getAsmLibrary());
+
+      // Set the Export and Import and associated variable flags.
+      // (note that these are set inside these procedures).
+      variable.setAsmExportLibrary(this.getAsmExportLibrary());
+      variable.setAsmImportLibrary(this.getAsmImportLibrary());
 
       // Check if the symbol has already been declared
       Symbol declaredSymbol = this.scope.getLocalSymbol(this.varName);
@@ -317,7 +322,7 @@ public class VariableBuilder {
     * @return true if the variable is declared but not defined.
     */
    public boolean isDeclarationOnly() {
-      return hasDirective(Directive.Extern.class);
+      return hasDirective(Directive.Extern.class) && getAsmImportLibrary() == null;
    }
 
    /**
@@ -444,12 +449,18 @@ public class VariableBuilder {
     *
     * @return The .asm export library
     */
-   public String getAsmLibrary() {
+   public String getAsmExportLibrary() {
       Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
       if(asmLibraryDirective != null) {
-         if(isArray()) {
-            return asmLibraryDirective.getAsmLibrary();
-         }
+         return asmLibraryDirective.getAsmLibrary();
+      }
+      return null;
+   }
+
+   public String getAsmImportLibrary() {
+      Directive.AsmImportDirective asmLibraryDirective = findDirective(Directive.AsmImportDirective.class, directives);
+      if(asmLibraryDirective != null) {
+         return asmLibraryDirective.getAsmLibrary();
       }
       return null;
    }

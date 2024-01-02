@@ -177,8 +177,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                constructorProc.setConstructor(true);
                // #820/41 - Export the constructor_for procedure(s) so that when imported, they are not generated.
                AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibraryName());
-               program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
-               constructorProc.setAsmExportLibrary(program.getAsmLibraryName());
+               if(asmExportLibrary != null) {
+                  program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
+                  constructorProc.setAsmExportLibrary(program.getAsmLibraryName());
+               }
             }
          }
       }
@@ -1507,9 +1509,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
    public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
       String asmExport = program.getAsmLibraryName();
-      if(asmExport == null) {
-         throw new CompileError("__asm_export directive used before #pragma asm_library declaration.", new StatementSource(ctx));
-      }
+//      if(asmExport == null) {
+//         throw new CompileError("__asm_export directive used before #pragma asm_library declaration.", new StatementSource(ctx));
+//      }
       return new Directive.AsmExportDirective(asmExport);
    }
 

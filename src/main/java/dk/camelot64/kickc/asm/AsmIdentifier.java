@@ -39,7 +39,7 @@ public class AsmIdentifier extends AsmLine {
     * @return the kickasm identifier version of the string.
     */
    public String getAsm() {
-      return identifier != null ? identifier.replace("-","") : null;
+      return identifier != null ? identifier.replace("-","_") : null;
    }
 
    /**
@@ -47,8 +47,7 @@ public class AsmIdentifier extends AsmLine {
     * illegal kickasm identifier character replacement.
     * @return The original string given.
     */
-   @Override
    public String toString() {
-      return identifier;
+      return identifier != null ? identifier : null;
    }
 }

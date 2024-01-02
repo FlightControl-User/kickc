@@ -7,7 +7,8 @@ public class AsmIgnoredImportInlinedKickAsm extends AsmLine {
    private AsmInlineKickAsm body;
 
    public AsmIgnoredImportInlinedKickAsm(String identifier, AsmInlineKickAsm body) {
-      this.identifier = new AsmIdentifier(identifier).getAsm();
+      if(identifier != null)
+         this.identifier = new AsmIdentifier(identifier).getAsm();
       this.body = body;
    }
 

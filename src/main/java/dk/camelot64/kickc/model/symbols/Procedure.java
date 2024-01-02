@@ -54,7 +54,7 @@ public class Procedure extends Scope {
    private boolean asmExportLibrary;
 
    public String getAsmLibrary() {
-      return asmLibrary.toString();
+      return asmLibrary != null ? asmLibrary.toString() : null;
    }
 
    public String getAsmLibraryLabel() {
@@ -72,7 +72,8 @@ public class Procedure extends Scope {
     * @param asmLibraryName The .asm library name that is imported.
     */
    public void setAsmImportLibrary(String asmLibraryName) {
-      this.asmLibrary = new AsmIdentifier(asmLibraryName);
+      if(asmLibraryName != null)
+         this.asmLibrary = new AsmIdentifier(asmLibraryName);
       this.asmImportLibrary = true;
    }
 
@@ -101,7 +102,8 @@ public class Procedure extends Scope {
     * @param asmLibraryName The .asm library name that is exported.
     */
    public void setAsmExportLibrary(String asmLibraryName) {
-      this.asmLibrary = new AsmIdentifier(asmLibraryName);
+      if(asmLibraryName != null)
+         this.asmLibrary = new AsmIdentifier(asmLibraryName);
       this.asmExportLibrary = true;
    }
 

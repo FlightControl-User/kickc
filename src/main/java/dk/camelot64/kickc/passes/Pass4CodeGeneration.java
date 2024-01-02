@@ -116,6 +116,9 @@ public class Pass4CodeGeneration {
         if (program.getAsmLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program.getAsmLibraryLabel());
+        } else {
+            asm.startChunk(currentScope, null, "Main Program");
+            asm.addNamespaceBegin(program.getOutputFileManager().getOutputBaseName());
         }
 
         asm.startChunk(currentScope, null, "Upstart");
@@ -155,7 +158,7 @@ public class Pass4CodeGeneration {
 
         // Generate global ZP labels
         asm.startChunk(currentScope, null, "Global Constants & labels");
-        addConstantsAndLabels(asm, currentScope);
+        addConstantsAndLabels(asm, currentScope, null);
 
         Procedure oldProcedure = null;
         for (Graph.Block block : getGraph().getAllBlocks()) {
@@ -191,7 +194,7 @@ public class Pass4CodeGeneration {
                     // Start the new scope
                     asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
                     // Add all ZP labels for the scope
-                    addConstantsAndLabels(asm, currentScope);
+                    addConstantsAndLabels(asm, currentScope, null);
                 }
             }
 
@@ -245,13 +248,17 @@ public class Pass4CodeGeneration {
         addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
 
         // #820/24 - Close the namespace of the asm library.
-        if (program.getAsmLibraryName() != null) {
+//        if (program.getAsmLibraryName() != null) {
             asm.addNamespaceEnd();
-        }
+//        }
 
-        asm.startChunk(currentScope, null, "Exported Global Data");
-        addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
-        addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
+        // #820/34 - Export the global data, but when the compilation is an .asm export library.
+        if (program.getAsmLibraryName() != null) {
+            asm.startChunk(currentScope, null, "Exported Global Data");
+            // Add the global data elements for the ROOT scope of the .asm library.
+            addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
+            addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
+        }
 
         generateImportAsmLibraries(asm, program); // #820/25 - .asm library #import stub code.
 
@@ -399,12 +406,16 @@ public class Pass4CodeGeneration {
         String varExportAsmLibrary = constantVar.getExportAsmLibrary();
         if(exportAsmLibrary != null) {
             if(varExportAsmLibrary != null) {
-                return constantVar.getExportAsmLibrary().equals(exportAsmLibrary);
+                return varExportAsmLibrary.equals(exportAsmLibrary);
             } else {
                 return false;
             }
         } else {
-            return true;
+            boolean isImportAsmLibraryGlobal = constantVar.isAsmImportLibraryGlobal();
+            boolean isExportAsmLibraryParameter = constantVar.isAsmExportLibraryParameter();
+            boolean isExportAsmLibraryReturn = constantVar.isAsmExportLibraryReturn();
+            return ( varExportAsmLibrary == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
+                    && !isImportAsmLibraryGlobal;
         }
     }
 
@@ -480,13 +491,16 @@ public class Pass4CodeGeneration {
     }
 
     /**
-     * Add constant declarations for constants without data and labels for memory variables without data.
-     * Added before the the code of the scope.
+     * Add global exported struct size constant declarations for structure variables that are exported and thus global.
+     * Added for all structure variables in a library at the end code of the ROOT scope.
+     *
+     * This is a dirty copy but I feel that the code to handle and create the size structure type symbols
+     * was also a bit "dirty" and this whole size thing is candidate for a some serious code rework overall ...
      *
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addConstantsAndLabels(AsmProgram asm, ScopeRef scopeRef) {
+    private void addGlobalStructSizeConstant(AsmProgram asm, ScopeRef scopeRef, Variable var) {
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
@@ -494,6 +508,36 @@ public class Pass4CodeGeneration {
         // First add all constants without data that can become constants in KickAsm
         for (Variable constantVar : scopeConstants) {
             if (!hasData(constantVar)) {
+                String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
+                if (asmName != null && !added.contains(asmName)) {
+                    if ((constantVar.getLocalName().equals("SIZEOF_" + var.getType().getConstantFriendlyName()))) {
+                        // Use constant otherwise
+                        added.add(asmName);
+                        // Find the constant value calculation
+                        String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+                        addConstant(asmName, constantVar, asmConstant, asm);
+                    }
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Add constant declarations for constants without data and labels for memory variables without data.
+     * Added before the the code of the scope.
+     *
+     * @param asm      The ASM program
+     * @param scopeRef The scope
+     */
+    private void addConstantsAndLabels(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
+        Scope scope = program.getScope().getScope(scopeRef);
+        Set<String> added = new LinkedHashSet<>();
+        Collection<Variable> scopeConstants = scope.getAllConstants(false);
+
+        // First add all constants without data that can become constants in KickAsm
+        for (Variable constantVar : scopeConstants) {
+            if (!hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
                 String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
                 if (asmName != null && !added.contains(asmName)) {
                     if (isIntTypeInScope(constantVar)) {
@@ -518,7 +562,7 @@ public class Pass4CodeGeneration {
 
         // Add constants without data that must be labels in KickAsm
         for (Variable constantVar : scopeConstants) {
-            if (!hasData(constantVar)) {
+            if (!hasData(constantVar) && hasExportAsmLibrary(constantVar, exportAsmLibrary)) {
                 String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
                 if (asmName != null && !added.contains(asmName)) {
                     if (constantVar.getType() instanceof SymbolTypePointer) {
@@ -713,6 +757,8 @@ public class Pass4CodeGeneration {
                                 }
                                 if (variable.getInitValue() != null) {
                                     // Variable has a constant init Value
+                                    if(exportAsmLibrary != null)
+                                        addGlobalStructSizeConstant(asm, scopeRef, variable);
                                     ConstantValue constantValue = variable.getInitValue();
                                     AsmDataChunk asmDataChunk = new AsmDataChunk();
                                     addChunkData(asmDataChunk, constantValue, variable.getType(), variable.getArraySpec(), scopeRef);
