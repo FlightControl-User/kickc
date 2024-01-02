@@ -13,7 +13,7 @@
 
 // Note that the imported functions in the conio.c source file will NOT be compiled,
 // when the conio_var_asm.h is included for those protyped .asm library functions.
-#include <conio.h>
+// #include <conio.h>
 
 #define QUEENS 8
 #define PRINT_SOLUTIONS
