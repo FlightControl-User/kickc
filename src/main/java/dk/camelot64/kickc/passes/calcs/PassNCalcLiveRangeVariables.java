@@ -2,11 +2,9 @@ package dk.camelot64.kickc.passes.calcs;
 
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.statements.Statement;
-import dk.camelot64.kickc.model.statements.StatementAssignment;
 import dk.camelot64.kickc.model.statements.StatementCalling;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.Procedure;
-import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.LabelRef;
 import dk.camelot64.kickc.model.values.ProcedureRef;
@@ -167,7 +165,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                          aliveVar)) {
                         // #828/26 - We check if the last is not a return of an imported .asm libraries routines.
                         Variable var = getProgram().getSymbolInfos().getVariable(aliveVar);
-                        if(!var.isAsmLibraryReturn()) { // #820/26 - if it is a return, we skip ...
+                        if(!var.isAsmExportLibraryReturn()) { // #820/26 - if it is a return, we skip ...
                            boolean added = liveRanges.addAlive(aliveVar,
                                    previousStmt.getStatementIdx());
                            modified |= added;

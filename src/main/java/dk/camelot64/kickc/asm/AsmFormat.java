@@ -291,7 +291,7 @@ public class AsmFormat {
       if(symbol instanceof Variable boundVariable) {
          if (boundVariable.getAsmName() != null) {
                asmName = boundVariable.getAsmName();
-               asmLibraryLabel = boundVariable.getAsmLibraryLabel();
+               asmLibraryLabel = boundVariable.getAsmExportLibraryLabel();
          }
       }
       if(!symbolScopeRef.equals(codeScopeRef)) {

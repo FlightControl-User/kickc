@@ -286,7 +286,8 @@ public class Program {
    }
 
    public void setAsmLibraryName(String asmLibraryName) {
-      this.asmLibraryName = new AsmIdentifier(asmLibraryName);
+      if(asmLibraryName != null)
+         this.asmLibraryName = new AsmIdentifier(asmLibraryName);
    }
 
    public void setTargetPlatform(TargetPlatform targetPlatform) {

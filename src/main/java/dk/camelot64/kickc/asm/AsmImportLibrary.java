@@ -7,10 +7,6 @@ import java.util.HashMap;
 
 public class AsmImportLibrary extends AsmLibrary {
 
-    public AsmImportLibrary(String name, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
-        super(name, resource, procedures);
-    }
-
     public AsmImportLibrary(String name, Path resource) {
         super(name, resource);
     }

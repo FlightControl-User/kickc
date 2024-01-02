@@ -7,8 +7,7 @@ import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
-import dk.camelot64.kickc.model.values.ProcedureRef;
-import dk.camelot64.kickc.model.values.ScopeRef;
+import dk.camelot64.kickc.model.values.*;
 
 import java.nio.file.Path;
 import java.util.*;
@@ -30,7 +29,10 @@ public class AsmLibrary extends AsmLine {
    private boolean exportAll;
 
    public AsmLibrary(String asmLibraryName, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
-      this.asmLibraryName = new AsmIdentifier(asmLibraryName);
+      if(asmLibraryName != null)
+         this.asmLibraryName = new AsmIdentifier(asmLibraryName);
+      else
+         this.asmLibraryName = null;
       this.resource = resource;
       this.procedures = procedures;
    }
@@ -90,6 +92,25 @@ public class AsmLibrary extends AsmLine {
       return;
    }
 
+   void generatePrototypeVar(Variable var, StringBuilder signature) {
+      Registers.Register allocation = var.getAllocation();
+      if (allocation instanceof Registers.RegisterZpMem) {
+         Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) allocation;
+         signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
+      } else if (allocation instanceof Registers.RegisterMainMem) {
+         Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
+         signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
+      } else if (allocation instanceof Registers.RegisterAByte) {
+         signature.append("__register(A) ");
+      } else if (allocation instanceof Registers.RegisterXByte) {
+         signature.append("__register(X) ");
+      } else if (allocation instanceof Registers.RegisterYByte) {
+         signature.append("__register(Y) ");
+      } else if (allocation instanceof Registers.RegisterZByte) {
+         signature.append("__register(Z) ");
+      }
+   }
+
    /**
     * Generate part of a comment that describes a returnvalue/parameter
     *
@@ -116,22 +137,7 @@ public class AsmLibrary extends AsmLine {
       }
 
       if(!isStackCall) {
-         Registers.Register allocation = param.getAllocation();
-         if (allocation instanceof Registers.RegisterZpMem) {
-            Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) allocation;
-            signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
-         } else if (allocation instanceof Registers.RegisterMainMem) {
-            Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
-            signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
-         } else if (allocation instanceof Registers.RegisterAByte) {
-            signature.append("__register(A) ");
-         } else if (allocation instanceof Registers.RegisterXByte) {
-            signature.append("__register(X) ");
-         } else if (allocation instanceof Registers.RegisterYByte) {
-            signature.append("__register(Y) ");
-         } else if (allocation instanceof Registers.RegisterZByte) {
-            signature.append("__register(Z) ");
-         }
+         generatePrototypeVar(param, signature);
       }
       return param;
    }
@@ -175,7 +181,7 @@ public class AsmLibrary extends AsmLine {
     * @param procedure The procedure to generate the header for.
     * @return A String with the generated function prototype.
     */
-   private String generateHeader(Procedure procedure, Program program) {
+   private String generateProcedureHeader(Procedure procedure, Program program) {
       StringBuilder signature = new StringBuilder();
       Procedure.CallingConvention callingConvention = procedure.getCallingConvention();
       boolean isStackCall = callingConvention == Procedure.CallingConvention.STACK_CALL;
@@ -206,23 +212,75 @@ public class AsmLibrary extends AsmLine {
       return signature.toString();
    }
 
-   /**
-    * Generate a header file for an .asm library import.
-    * This is to be used by the main program to import an .asm library.
-    * It defines the signature of each procedure in terms of the registers used,
-    * which can be __mem, __zp, __register for the procedure parameters and return value.
-    * Local variables, when allocated to __zp within the pre-compiled .asm library,
-    * are reserved using __zp_reserve directive.
-    * @param program The program
-    * @return A string with the generated function prototypes for import.
-    */
+   private boolean hasData(Variable constantVar) {
+      ConstantValue constantValue = constantVar.getInitValue();
+      if (constantValue instanceof ConstantArray) return true;
+      else if (constantValue instanceof ConstantStructValue) return true;
+      else if (constantValue instanceof ConstantString) return true;
+      else return false;
+   }
+
+   private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibrary) {
+      String varExportAsmLibrary = constantVar.getExportAsmLibrary();
+      if(exportAsmLibrary != null) {
+         if(varExportAsmLibrary != null) {
+            return constantVar.getExportAsmLibrary().equals(exportAsmLibrary);
+         } else {
+            return false;
+         }
+      } else {
+         return true;
+      }
+   }
+
+   private String generateVariableHeader(Variable variable, Program program) {
+      StringBuilder signature = new StringBuilder();
+      signature.append("extern ");
+      signature.append("__asm_import(\"").append(this.getAsmLibraryName()).append("\") ");
+      generatePrototypeVar(variable, signature);
+//      signature.append(variable.getType().toCDecl());
+//      signature.append(variable.getLocalName()).append(" ");
+      signature.append(variable.toCDecl());
+      if(variable.isKindConstant()) {
+         signature.append(" = ").append(variable.getInitValue());
+      }
+      signature.append(";");
+      signature.append("\n");
+      // Always add the signature comments...
+      return signature.toString();
+
+   }
+      /**
+       * Generate a header file for an .asm library import.
+       * This is to be used by the main program to import an .asm library.
+       * It defines for each the registers used, which can be `__mem`, `__zp`, `__register`:
+       * - the extern declaration of each exported global variable in the .asm library.
+       * - the extern declaration of each exported procedure in the .asm library,
+       *   in terms of the registers used, for the procedure parameters and return value.
+       *   Local variables, when allocated to `__zp` within the pre-compiled .asm library,
+       *   are reserved using `__zp_reserve` directive.
+       * @param program The program
+       * @return A string with the generated function prototypes for import.
+       */
    public String generateHeaders(Program program) {
       StringBuilder headers = new StringBuilder();
+      // Generate the global variables headers.
+
+      Scope scope  = program.getScope().getScope(ScopeRef.ROOT);
+      Collection<Variable> scopeConstants = scope.getAllVars(false);
+      Set<String> added = new LinkedHashSet<>();
+      // Add all constants arrays incl. strings with data
+      for (Variable constantVar : scopeConstants) {
+         if (hasExportAsmLibrary(constantVar, this.getAsmLibraryName())) {
+            headers.append(generateVariableHeader(constantVar, program));
+         }
+      }
+      // Generate the procedure headers.
       for(String procedureName: this.getProcedures()) {
          Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
          if(procedure != null) {
             if(procedure.isAsmExportLibrary())
-               headers.append(generateHeader(procedure, program));
+               headers.append(generateProcedureHeader(procedure, program));
          }
       }
       return headers.toString();
