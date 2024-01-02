@@ -10,7 +10,6 @@
 
 // Declare the procedures to be exported to the .asm libary with the indicated calling convention.
 #pragma calling(__varcall)
-#pragma asm_export(__conio_var_start, conio_x16_init)
 #pragma asm_export(clrscr)
 #pragma asm_export(gotoxy)
 #pragma asm_export(wherex, wherey)

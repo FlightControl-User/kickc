@@ -3,9 +3,7 @@
 
 #include <set_asm.h>
 
-//#include "set.c"
-
-extern char __asm_import("set") set_total = 10;
+// #include "set.c"
 
 #include <conio.h>
 #include <stdio.h>
