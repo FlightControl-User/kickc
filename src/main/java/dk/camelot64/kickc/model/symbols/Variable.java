@@ -107,7 +107,6 @@ public class Variable implements Symbol {
       if(asmLibraryName != null) {
          this.asmExportLibrary = new AsmIdentifier(asmLibraryName);
          setExport(true);
-         setOptimize(false);
          setDeclarationOnly(false);
       }
    }
@@ -117,7 +116,6 @@ public class Variable implements Symbol {
          this.asmImportLibrary = new AsmIdentifier(asmLibraryName);
          setExport(false);
          setDeclarationOnly(false);
-         setOptimize(false);
       }
    }
 

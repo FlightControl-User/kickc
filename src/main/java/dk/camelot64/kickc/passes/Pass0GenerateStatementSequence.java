@@ -1144,6 +1144,14 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             } else if(directive instanceof Directive.Const) {
                // Type-qualifier directive const
                this.declType = this.declType.getQualified(this.declType.isVolatile(), true);
+            } else if(directive instanceof Directive.AsmExportDirective) {
+               // Type-qualifier directive volatile
+               this.declDirectives.add(directive);
+               this.declType = this.declType.getQualified(true, this.declType.isNomodify());
+            } else if(directive instanceof Directive.AsmImportDirective) {
+               // Type-qualifier directive volatile
+               this.declDirectives.add(directive);
+               this.declType = this.declType.getQualified(true, this.declType.isNomodify());
             } else {
                // variable directive
                if(!this.declDirectives.contains(directive))
@@ -1512,6 +1520,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 //      if(asmExport == null) {
 //         throw new CompileError("__asm_export directive used before #pragma asm_library declaration.", new StatementSource(ctx));
 //      }
+
       return new Directive.AsmExportDirective(asmExport);
    }
 
