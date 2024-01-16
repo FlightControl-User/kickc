@@ -10,13 +10,11 @@
  *
  */
 
-// // Register the compilation as an export library output artefact.
-// // There is no main() function!
+#pragma var_model(mem)
+
 #pragma asm_library
-#pragma calling(__varcall)
 
-#pragma var_model(zp)
-
+#pragma calling(__stackcall)
 #pragma asm_export(lru_cache_init)
 #pragma asm_export(lru_cache_find_last)
 #pragma asm_export(lru_cache_is_max)
@@ -30,10 +28,12 @@
 
 #pragma calling(__phicall)
 
+#include <conio-mem-stackcall_asm.h>
+
 #define LRU_CACHE_MAX 24
 #define LRU_CACHE_SIZE 32
 
-#include "lru-cache.h"
+#include "lru-cache-mem-stackcall.h"
 #include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>

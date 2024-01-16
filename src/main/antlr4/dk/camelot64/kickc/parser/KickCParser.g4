@@ -36,6 +36,7 @@ declSeq
 decl
     : declVariables ';'
     | declFunction
+    | structForwardDef
     | structDef ';'
     | enumDef ';'
     | pragma
@@ -97,8 +98,12 @@ structRef
     : (STRUCT|UNION) NAME
     ;
 
+structForwardDef
+    : (STRUCT|UNION) NAME ';'
+    ;
+
 structDef
-    : (STRUCT|UNION) NAME? CURLY_BEGIN structMembers+ CURLY_END
+    : (STRUCT|UNION) NAME? CURLY_BEGIN structMembers+ CURLY_END #structDefinition
     ;
 
 structMembers

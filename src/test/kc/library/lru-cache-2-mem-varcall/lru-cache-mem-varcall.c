@@ -1,3 +1,4 @@
+
 /**
  * @file lru-cache.c
  * @author Sven Van de Velde (sven.van.de.velde@telenet.be)
@@ -10,20 +11,31 @@
  *
  */
 
-// // A link file is still needed, but this must be eliminated.
-//  #pragma link("lru-cache.ld")
+#pragma var_model(mem, local_mem, global_zp, parameter_zp)
 
-// // Register the compilation as an export library output artefact.
-// // There is no main() function!
 #pragma asm_library
+
 #pragma calling(__varcall)
+#pragma asm_export(lru_cache_init)
+#pragma asm_export(lru_cache_find_last)
+#pragma asm_export(lru_cache_is_max)
+#pragma asm_export(lru_cache_index)
+#pragma asm_export(lru_cache_get)
+#pragma asm_export(lru_cache_set)
+#pragma asm_export(lru_cache_data)
+#pragma asm_export(lru_cache_insert)
+#pragma asm_export(lru_cache_delete)
+#pragma asm_export(lru_cache_display)
 
-#pragma var_model(local_mem)
+#pragma calling(__phicall)
 
-#define LRU_CACHE_MAX 96
+#include <conio-mem-varcall_asm.h>
 
-#include <cx16.h>
-#include "lru-cache.h"
+#define LRU_CACHE_MAX 24
+#define LRU_CACHE_SIZE 32
+
+#include "lru-cache-mem-varcall.h"
+
 #include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -349,15 +361,13 @@ void lru_cache_display(char x, char y) {
     gotoxy(x, y);
 
     printf("least recently used cache statistics\n");
-    printf("size = %3u, first = %2x, last = %2x, count = %2x\n\n", LRU_CACHE_SIZE, lru_cache.first, lru_cache.last, lru_cache.count);
-
-    printf("least recently used hash table\n\n");
+    printf("size:%02x, first:%02x, last:%02x, cnt:%2x\n\n", LRU_CACHE_SIZE, lru_cache.first, lru_cache.last, lru_cache.count);
 
     printf("   ");
     do {
-        printf("  %02x/%02x ", col, col + 8);
+        printf("   %1x/%1x  ", col, col + 8);
         col++;
-    } while (col < 8);
+    } while (col < 4);
     printf("\n");
 
     col = 0;
@@ -374,7 +384,7 @@ void lru_cache_display(char x, char y) {
                 printf(" ----:--");
             }
             index++;
-        } while (index < index_row + 8);
+        } while (index < index_row + 4);
         printf("\n");
 
         index = index_row;
@@ -383,11 +393,11 @@ void lru_cache_display(char x, char y) {
             printf(" %02x:", lru_cache.next[index]);
             printf("%02x  ", lru_cache.prev[index]);
             index++;
-        } while (index < index_row + 8);
+        } while (index < index_row + 4);
         printf("\n");
 
-        index_row += 8;
-    } while (index_row < 128);
+        index_row += 4;
+    } while (index_row < 4*4*2);
 
     printf("\n");
 
@@ -397,7 +407,7 @@ void lru_cache_display(char x, char y) {
     lru_cache_index_t count = 0;
     col = 0;
 
-    while (count < lru_cache.size) {
+    while (count < 6) {
         if (count < lru_cache.count)
             printf(" %4x", lru_cache.key[index]);
         else

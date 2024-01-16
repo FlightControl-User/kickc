@@ -546,6 +546,10 @@ public class Variable implements Symbol {
       return MemoryArea.MAIN_MEMORY.equals(getMemoryArea());
    }
 
+   public boolean isMemoryAreaZP() {
+      return MemoryArea.ZEROPAGE_MEMORY.equals(getMemoryArea());
+   }
+
    public Integer getMemoryAlignment() {
       return memoryAlignment;
    }

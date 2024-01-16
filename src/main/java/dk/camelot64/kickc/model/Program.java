@@ -754,7 +754,7 @@ public class Program {
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
       procedure.setCallingConvention(asmImport.getProcedureCallingConvention(procedure.getFullName()));
-      procedure.setAsmImportLibrary(asmImport.getAsmLibraryName());
+      procedure.setAsmImportLibrary(asmImport.getAsmLibraryName().toString());
       procedure.setDeclaredExtern(true);
       procedure.setDeclaredInline(false);
    }
@@ -776,12 +776,18 @@ public class Program {
     */
    public AsmExportLibrary addAsmExportLibrary(String asmExportLibraryName, boolean exportAll) {
       Path asmExportResource = Paths.get(asmExportLibraryName + ".asm").toAbsolutePath();
-      AsmExportLibrary asmLibrary = asmExports.get(asmExportLibraryName);
-      if(asmLibrary == null) {
-         asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
-         asmExports.put(asmExportLibraryName, asmLibrary);
-      } else {
-         asmLibrary.setExportAll(exportAll);
+      AsmExportLibrary asmLibrary = null;
+      if(asmExportLibraryName!=null) {
+         // Only calculate the .asm export library when the .asm library is declared in the main program.
+         // Otherwise ignore. This is important for .asm library imports, where library sources are
+         // imported that contain the #pragma asm_export pro-processor statements.
+         asmLibrary = asmExports.get(asmExportLibraryName);
+         if (asmLibrary == null) {
+            asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
+            asmExports.put(asmExportLibraryName, asmLibrary);
+         } else {
+            asmLibrary.setExportAll(exportAll);
+         }
       }
 //      this.addAsmResourceFile(asmExportResource);
       return asmLibrary;
@@ -865,7 +871,7 @@ public class Program {
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
       procedure.setCallingConvention(asmExportLibrary.getProcedureCallingConvention(procedure.getFullName()));
-      procedure.setAsmExportLibrary(asmExportLibrary.getAsmLibraryName());
+      procedure.setAsmExportLibrary(asmExportLibrary.getAsmLibraryName().toString());
       procedure.setDeclaredExtern(false);
       procedure.setDeclaredInline(false);
    }

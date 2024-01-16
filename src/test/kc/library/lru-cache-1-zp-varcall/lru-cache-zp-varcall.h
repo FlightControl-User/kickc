@@ -33,7 +33,7 @@ typedef unsigned char lru_cache_index_t;
 
 
 
-typedef struct {
+typedef struct lru_cache_table_s {
     lru_cache_key_t key[LRU_CACHE_SIZE];   
     lru_cache_data_t data[LRU_CACHE_SIZE];
     lru_cache_index_t prev[LRU_CACHE_SIZE];

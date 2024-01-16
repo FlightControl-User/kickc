@@ -298,9 +298,9 @@ public class AsmFormat {
          if(!symbolScopeRef.getFullName().isEmpty()) {
             if (codeScopeRef instanceof ProcedureRef procedureRef) {
                Procedure procedure = program.getScope().getProcedure(procedureRef);
-               String procedureAsmLibraryLabal = procedure.getAsmLibraryLabel();
+               String procedureAsmLibraryLabel = procedure.getAsmLibraryLabel();
                if (asmLibraryLabel != null) {
-                  if (procedureAsmLibraryLabal != null && procedureAsmLibraryLabal.equals(asmLibraryLabel)) {
+                  if (procedureAsmLibraryLabel != null && procedureAsmLibraryLabel.equals(asmLibraryLabel)) {
                      return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
                   } else {
                      return asmFix2(asmLibraryLabel + "." + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());

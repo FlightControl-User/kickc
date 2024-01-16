@@ -121,7 +121,8 @@ public abstract class Scope implements Symbol {
 
    public <T extends Symbol> T add(T symbol) {
       if(symbols.get(symbol.getLocalName()) != null) {
-         throw new CompileError("Symbol already declared " + symbol.getLocalName());
+//         throw new CompileError("Symbol already declared " + symbol.getLocalName());
+//         symbols.remove(symbol.getLocalName());
       }
       symbols.put(symbol.getLocalName(), symbol);
       return symbol;

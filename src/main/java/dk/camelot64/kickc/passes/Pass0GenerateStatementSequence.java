@@ -222,7 +222,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          if (program.getAsmLibraryName() == null) {
             // 820/17 - For each imported library, call the start procedure of the library.
             for(AsmLibrary importedLibrary: program.getAsmImports().values()) {
-               String procedureStartName = "__" + importedLibrary.getLabelName() + "_start";
+               String procedureStartName = "__" + importedLibrary.getAsmLibraryIdentifier() + "_start";
                Procedure procedureStart = this.program.getScope().getProcedure(new ProcedureRef(procedureStartName));
                if(procedureStart != null) {
                   startSequence.addStatement(new StatementCall(null, procedureStartName, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
@@ -354,31 +354,41 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             return null;
          }
          case CParser.PRAGMA_ASM_LIBRARY -> { // Defines that the result is an asm routine or capability library instead of a program.
-            String asmLibraryName = "";
+            String asmLibraryName = null;
             boolean exportAll = true;
             if(ctx.pragmaParam().size() == 0) {
                StatementSource stmtSource = new StatementSource(ctx);
                Path filePath = Paths.get(stmtSource.getFileName());
-               asmLibraryName = filePath.getFileName().toString();
-               asmLibraryName = FileNameUtils.removeExtension(asmLibraryName);
+               String mainBase = program.getOutputFileManager().getOutputBaseName();
+               String stmtBase = filePath.getFileName().toString();
+               stmtBase = FileNameUtils.removeExtension(stmtBase);
+               if(mainBase.equals(stmtBase)) {
+                  asmLibraryName = stmtBase;
+               }
             } else if(ctx.pragmaParam().size() == 1) {
                asmLibraryName = pragmaParamString(pragmaParamSingle(ctx));
                exportAll = false;
             } else {
                throw new CompileError("#pragma asm_library: too many parameters!", new StatementSource(ctx));
             }
-            if(!program.hasAsmImportLibrary(asmLibraryName)) {
-               program.setAsmLibraryName(asmLibraryName);
-               program.addAsmExportLibrary(asmLibraryName, exportAll);
+            if(asmLibraryName != null) {
+               if(!program.hasAsmImportLibrary(asmLibraryName)) {
+                  program.setAsmLibraryName(asmLibraryName);
+                  program.addAsmExportLibrary(asmLibraryName, exportAll);
+               }
             }
          }
          case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the asm_library.
-            String libraryName = program.getAsmLibraryName();
-            Procedure.CallingConvention callingConvention = currentCallingConvention;
-            List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
+            String asmExportLibraryName = program.getAsmLibraryName();
 
-            AsmExportLibrary asmLibrary = program.addAsmExportLibrary(libraryName, false);
-            program.addAsmExportProcedures(asmLibrary, callingConvention, procedures);
+            if(asmExportLibraryName != null) {
+               // Only export the procedures when there is a library declared in the main program!
+               // Otherwise ignore the asm_export #pragma.
+               Procedure.CallingConvention callingConvention = currentCallingConvention;
+               List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
+               AsmExportLibrary asmExportLibrary = program.addAsmExportLibrary(asmExportLibraryName, false);
+               program.addAsmExportProcedures(asmExportLibrary, callingConvention, procedures);
+            }
          }
          case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
             String libraryName = pragmaParamString(pragmaParamFirst(ctx));
@@ -658,6 +668,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          program.createProcedureCompilation(procedure.getRef());
       }
 
+      /**
+       * If the procedure was define before the actual Library Import was used,
+       * then the defined procedure must be removed, and only the declaration must be kept.
+       */
 
 
 //      if(procedure.isDeclaredExtern() && !defineProcedure) {
@@ -1439,7 +1453,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             program.addAsmImportLibrary(((Directive.AsmImportDirective) directive).getAsmLibrary());
          } else if(directive instanceof Directive.AsmExportDirective) {
             procedure.setAsmExportLibrary(((Directive.AsmExportDirective) directive).getAsmLibrary());
-            // TODO: add also the asmExportLibrary ...
          } else if(directive instanceof Directive.CallingConvention) {
             procedure.setCallingConvention(((Directive.CallingConvention) directive).callingConvention);
          } else if(directive instanceof Directive.Interrupt) {
@@ -1450,6 +1463,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             procedure.setDeclaredIntrinsic(true);
          } else if(directive instanceof Directive.Extern) {
             procedure.setDeclaredExtern(true);
+            // TODO: check this ...
             //} else {
             //   throw new CompileError("Unsupported function directive " + directive.getName(), source);
          }
@@ -2248,10 +2262,24 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    }
 
    @Override
-   public Object visitStructDef(KickCParser.StructDefContext ctx) {
+   public Object visitStructForwardDef(KickCParser.StructForwardDefContext ctx) {
 
       boolean isUnion = ctx.UNION() != null;
+      String structDefName;
+      if(ctx.NAME() != null) {
+         structDefName = ctx.NAME().getText();
+      } else {
+         structDefName = program.getScope().allocateIntermediateVariableName();
+      }
+      StructDefinition structDefinition = program.getScope().addStructDefinition(structDefName, isUnion);
+      varDecl.setDeclType(structDefinition.getType());
+      return null;
+   }
 
+   @Override
+   public Object visitStructDefinition(KickCParser.StructDefinitionContext ctx) {
+
+      boolean isUnion = ctx.UNION() != null;
       String structDefName;
       if(ctx.NAME() != null) {
          structDefName = ctx.NAME().getText();

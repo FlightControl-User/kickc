@@ -113,7 +113,10 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       Collection<ScopeRef> threads1 = getEquivalenceClassThreads(ec1, program, threadHeads, callGraph);
       Collection<ScopeRef> threads2 = getEquivalenceClassThreads(ec2, program, threadHeads, callGraph);
       if(threads1.isEmpty() || threads2.isEmpty()) {
-         return true;
+         // Global variables in .asm libraries are not linked to main because it is not there!
+         // Therefore, the threads can be empty if the equivalence class concerns a global variable.
+         // In this case, never coalesce with a global variable (those zero-pages should stay persistent)!
+         return false;
       }
 
 
@@ -147,7 +150,8 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
          ScopeRef scopeRef = variable.getScope().getRef();
          if(scopeRef.equals(ScopeRef.ROOT) ) {
             Procedure localProcedure = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
-            if(localProcedure != null && program.getAsmLibraryName() != "") {
+            // Global variables in .asm libraries are not linked to main because it is not there!
+            if(localProcedure != null && program.getAsmLibraryName() != null) {
                ProcedureRef mainThreadHead = localProcedure.getRef();
                if(!threads.contains(mainThreadHead)) {
                   threads.add(mainThreadHead);
@@ -190,12 +194,14 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
          return false;
       // check if either are in the reserved zp registers
       if(register1 instanceof Registers.RegisterZpMem) {
-         int zp = ((Registers.RegisterZpMem) register1).getZp();
+         Integer zp = ((Registers.RegisterZpMem) register1).getZp();
          if(program.getReservedZps().contains(zp))
+            return false;
+         if(register1.isAddressHardcoded())
             return false;
       }
       if(register2 instanceof Registers.RegisterZpMem) {
-         int zp = ((Registers.RegisterZpMem) register2).getZp();
+         Integer zp = ((Registers.RegisterZpMem) register2).getZp();
          if(program.getReservedZps().contains(zp))
             return false;
          if(register2.isAddressHardcoded())
