@@ -1,4 +1,4 @@
-// Commodore 64 conio.h implementation
+// Commodore 128 conio.h implementation
 #include <conio.h>
 #include <c128.h>
 
@@ -16,7 +16,7 @@
 #endif
 // The default text color
 #ifndef CONIO_TEXTCOLOR_DEFAULT
-#define CONIO_TEXTCOLOR_DEFAULT LIGHT_BLUE
+#define CONIO_TEXTCOLOR_DEFAULT LIGHT_GREEN
 #endif
 
 // Use the shared CMB flat memory implementation

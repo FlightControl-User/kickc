@@ -1,13 +1,11 @@
 #pragma encoding(screencode_mixed)
-#pragma struct_model(classic)
+#pragma struct_model(classic) // This is important or kickc messes up the parameters ...
+#pragma zp_reserve($0..$1f)
 
-// #include "printf_lib_asm.h"
+#include "printf_lib_asm.h"
 
 #include <conio.h>
 #include <printf.h>
-#include <math.h>
-
-__zp char test;
 
 void main() {
 

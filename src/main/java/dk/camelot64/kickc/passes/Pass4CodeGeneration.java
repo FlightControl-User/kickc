@@ -116,9 +116,6 @@ public class Pass4CodeGeneration {
         if (program.getAsmLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program.getAsmLibraryLabel());
-        } else {
-            asm.startChunk(currentScope, null, "Main Program");
-            asm.addNamespaceBegin(program.getOutputFileManager().getOutputBaseName());
         }
 
         asm.startChunk(currentScope, null, "Upstart");
@@ -248,9 +245,9 @@ public class Pass4CodeGeneration {
         addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
 
         // #820/24 - Close the namespace of the asm library.
-//        if (program.getAsmLibraryName() != null) {
+        if (program.getAsmLibraryName() != null) {
             asm.addNamespaceEnd();
-//        }
+        }
 
         // #820/34 - Export the global data, but when the compilation is an .asm export library.
         if (program.getAsmLibraryName() != null) {
@@ -504,18 +501,22 @@ public class Pass4CodeGeneration {
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
+        String asmExportLibraryName = program.getAsmLibraryName();
 
-        // First add all constants without data that can become constants in KickAsm
-        for (Variable constantVar : scopeConstants) {
-            if (!hasData(constantVar)) {
-                String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
-                if (asmName != null && !added.contains(asmName)) {
-                    if ((constantVar.getLocalName().equals("SIZEOF_" + var.getType().getConstantFriendlyName()))) {
-                        // Use constant otherwise
-                        added.add(asmName);
-                        // Find the constant value calculation
-                        String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                        addConstant(asmName, constantVar, asmConstant, asm);
+        if(var.isStruct()) {
+            String typeVar = "SIZEOF_" + var.getType().getConstantFriendlyName();
+            // First add all constants without data that can become constants in KickAsm
+            for (Variable constantVar : scopeConstants) {
+                if (!hasData(constantVar)) {
+                    String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
+                    if (asmName != null && !added.contains(asmName)) {
+                        if (constantVar.getLocalName().equals(typeVar)) {
+                            // Use constant otherwise
+                            added.add(asmName);
+                            // Find the constant value calculation
+                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+                            addConstant(asmName, constantVar, asmConstant, asm);
+                        }
                     }
                 }
             }
@@ -1075,6 +1076,7 @@ public class Pass4CodeGeneration {
                     } else {
                         if (toProcedure.getAsmLibrary() == null) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
+                            asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         } else {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
 

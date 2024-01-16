@@ -12,28 +12,29 @@ import dk.camelot64.kickc.model.values.*;
 import java.nio.file.Path;
 import java.util.*;
 
-/** Define a KickAss library that is exported. */
+/**
+ * A Kick assembler "library" helper class used to import and export assembler from a C source.
+ */
 public class AsmLibrary extends AsmLine {
 
    public String getAsmLibraryName() {
-      return asmLibraryName.toString();
+      return this.asmLibraryName.toString();
    }
-   public String getLabelName() { return asmLibraryName.getAsm(); }
+
+   public String getAsmLibraryIdentifier() {
+      return this.asmLibraryName.getAsm();
+   }
+
    private final AsmIdentifier asmLibraryName;
-
-   private final Path resource;
-
 
    private final HashMap<String, Procedure.CallingConvention> procedures;
 
-   private boolean exportAll;
-
    public AsmLibrary(String asmLibraryName, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
-      if(asmLibraryName != null)
+      if(asmLibraryName!=null) {
          this.asmLibraryName = new AsmIdentifier(asmLibraryName);
-      else
+      } else {
          this.asmLibraryName = null;
-      this.resource = resource;
+      }
       this.procedures = procedures;
    }
 
@@ -45,9 +46,8 @@ public class AsmLibrary extends AsmLine {
       return this.procedures.keySet();
    }
 
-   public AsmLibrary addProcedure(String procedureName, Procedure.CallingConvention callingConvention) {
+   public void addProcedure(String procedureName, Procedure.CallingConvention callingConvention) {
       procedures.put(procedureName, callingConvention);
-      return this;
    }
 
    public Procedure.CallingConvention getProcedureCallingConvention(String procedureName) {
@@ -70,7 +70,7 @@ public class AsmLibrary extends AsmLine {
       if (param == null) return;
       if (param.isKindPhiMaster()) {
          List<Variable> versions = new ArrayList<>(scope.getVersions(param));
-         if (versions.size() > 0) if (param.getLocalName().equals("return")) {
+         if (!versions.isEmpty()) if (param.getLocalName().equals("return")) {
             // Choose the last version for return values
             param = versions.get(versions.size() - 1);
          } else {
@@ -88,18 +88,14 @@ public class AsmLibrary extends AsmLine {
             zp.add(Integer.toString(registerZp.getZp()+b));
          }
       }
-
-      return;
    }
 
    void generatePrototypeVar(Variable var, StringBuilder signature) {
       Registers.Register allocation = var.getAllocation();
-      if (allocation instanceof Registers.RegisterZpMem) {
-         Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) allocation;
-         signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
-      } else if (allocation instanceof Registers.RegisterMainMem) {
-         Registers.RegisterMainMem registerMainMem = (Registers.RegisterMainMem) allocation;
-         signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
+      if (allocation instanceof Registers.RegisterZpMem registerZp) {
+          signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
+      } else if (allocation instanceof Registers.RegisterMainMem registerMainMem) {
+          signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
       } else if (allocation instanceof Registers.RegisterAByte) {
          signature.append("__register(A) ");
       } else if (allocation instanceof Registers.RegisterXByte) {
@@ -136,9 +132,7 @@ public class AsmLibrary extends AsmLine {
             return param;
       }
 
-      if(!isStackCall) {
-         generatePrototypeVar(param, signature);
-      }
+      generatePrototypeVar(param, signature);
       return param;
    }
 
@@ -163,7 +157,8 @@ public class AsmLibrary extends AsmLine {
          }
       }
       Procedure procedure = program.getScope().getProcedure(procedureRef);
-      for (Symbol symbol : procedure.getSymbols().values()) {
+      HashMap<String, Symbol> procedureSymbols = procedure.getSymbols();
+      for (Symbol symbol : procedureSymbols.values()) {
          if (symbol instanceof Variable variable) {
             generateZPVar(zp, variable, procedure);
          }
@@ -212,6 +207,33 @@ public class AsmLibrary extends AsmLine {
       return signature.toString();
    }
 
+   /**
+    * Generate struct forward declarations for C function prototypes for .asm library import,
+    * that use structs in the parameters or return values.
+    * @param procedure The procedure to generate the struct forward for.
+    * @return A String with the generated function prototype.
+    */
+   private String generateProcedureStructForwards(Procedure procedure, Program program) {
+      StringBuilder signature = new StringBuilder();
+      HashSet<String> structForwards = new HashSet<>();
+
+      Variable returnVariable = procedure.getLocalVar("return");
+      if(returnVariable != null && returnVariable.isStruct()) {
+         String structReturn = generateVariableStructForward(returnVariable, program);
+         structForwards.add(structReturn);
+      }
+
+      for (Variable parameter : procedure.getParameters()) {
+         if(parameter.isStruct()) {
+            String paramStruct = generateVariableStructForward(parameter, program);
+            structForwards.add(paramStruct);
+         }
+      }
+      if(!structForwards.isEmpty())
+         signature.append(String.join(";\n", structForwards)).append(";\n");
+      return signature.toString();
+   }
+
    private boolean hasData(Variable constantVar) {
       ConstantValue constantValue = constantVar.getInitValue();
       if (constantValue instanceof ConstantArray) return true;
@@ -231,6 +253,16 @@ public class AsmLibrary extends AsmLine {
       } else {
          return true;
       }
+   }
+
+   private String generateVariableStructForward(Variable variable, Program program) {
+      StringBuilder signature = new StringBuilder();
+      if(variable.isStruct()) {
+         String structName = variable.getType().toCDecl();
+         signature.append(structName).append(";\n");
+      }
+      return signature.toString();
+
    }
 
    private String generateVariableHeader(Variable variable, Program program) {
@@ -264,26 +296,41 @@ public class AsmLibrary extends AsmLine {
        */
    public String generateHeaders(Program program) {
       StringBuilder headers = new StringBuilder();
-      // Generate the global variables headers.
+      StringBuilder structs = new StringBuilder();
 
+      // Generate the global variables headers.
       Scope scope  = program.getScope().getScope(ScopeRef.ROOT);
-      Collection<Variable> scopeConstants = scope.getAllVars(false);
-      Set<String> added = new LinkedHashSet<>();
+      Collection<Variable> globalVariables = scope.getAllVars(false);
+      Set<String> zp = new HashSet<>();
       // Add all constants arrays incl. strings with data
-      for (Variable constantVar : scopeConstants) {
-         if (hasExportAsmLibrary(constantVar, this.getAsmLibraryName())) {
-            headers.append(generateVariableHeader(constantVar, program));
+      for (Variable globalVariable : globalVariables) {
+         if (hasExportAsmLibrary(globalVariable, this.getAsmLibraryName())) {
+            if(globalVariable.isMemoryAreaZP()) {
+               Registers.RegisterZpMem registerZpMem = (Registers.RegisterZpMem)globalVariable.getAllocation();
+               if(registerZpMem != null) {
+                   for(byte b=0; b<registerZpMem.getBytes(); b++) {
+                       zp.add(Integer.toString(registerZpMem.getZp()+b));
+                   }
+               }
+            }
+            headers.append(generateVariableHeader(globalVariable, program));
+            structs.append(generateVariableStructForward(globalVariable, program));
          }
       }
+
+      if(!zp.isEmpty())
+         headers.insert(0, "#pragma zp_reserve(" + String.join(",", zp) + ")\n");
+
       // Generate the procedure headers.
       for(String procedureName: this.getProcedures()) {
          Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
          if(procedure != null) {
             if(procedure.isAsmExportLibrary())
                headers.append(generateProcedureHeader(procedure, program));
+               structs.append(generateProcedureStructForwards(procedure, program));
          }
       }
-      return headers.toString();
+      return structs.toString() + headers.toString();
    }
 
    @Override

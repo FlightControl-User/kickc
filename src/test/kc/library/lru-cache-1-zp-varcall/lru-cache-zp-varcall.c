@@ -10,13 +10,12 @@
  *
  */
 
-// // Register the compilation as an export library output artefact.
-// // There is no main() function!
-#pragma asm_library
-#pragma calling(__varcall)
 
 #pragma var_model(zp)
 
+#pragma asm_library
+
+#pragma calling(__varcall)
 #pragma asm_export(lru_cache_init)
 #pragma asm_export(lru_cache_find_last)
 #pragma asm_export(lru_cache_is_max)
@@ -30,10 +29,13 @@
 
 #pragma calling(__phicall)
 
+#include <conio-zp-varcall_asm.h>
+
 #define LRU_CACHE_MAX 24
 #define LRU_CACHE_SIZE 32
 
-#include "lru-cache.h"
+#include "lru-cache-zp-varcall.h"
+
 #include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -405,7 +407,7 @@ void lru_cache_display(char x, char y) {
     lru_cache_index_t count = 0;
     col = 0;
 
-    while (count < 8) {
+    while (count < 6) {
         if (count < lru_cache.count)
             printf(" %4x", lru_cache.key[index]);
         else

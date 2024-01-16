@@ -1,12 +1,14 @@
 #pragma var_model(zp)
 
-#include <lru-cache_asm.h>
+#include <conio-zp-varcall_asm.h>
+#include <lru-cache-zp-varcall_asm.h>
 
 #include <conio.h>
 #include <stdio.h>
 #include <string.h>
-#include "lru-cache.h"
+#include "lru-cache-zp-varcall.h"
 #include <division.h>
+#include <6502.h>
 
 void wait_key()
 {
@@ -56,6 +58,8 @@ void delete (lru_cache_key_t key)
 
 void main()
 {
+    SEI();
+
     lru_cache_init();
 
     clrscr();
@@ -85,4 +89,6 @@ void main()
         }
         // ch = kbhit();
     } while (ch != 'x');
+
+    CLI();
 }

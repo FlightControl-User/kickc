@@ -1,26 +1,20 @@
-#pragma var_model(zp)
+#pragma var_model(mem)
+#pragma calling(__phicall)
 
-#include <lru-cache_asm.h>
+#include <lru-cache-mem-stackcall_asm.h>
+#include <conio-mem-stackcall_asm.h>
 
 #include <conio.h>
 #include <stdio.h>
 #include <string.h>
-#include "lru-cache.h"
+#include "lru-cache-mem-stackcall.h"
 #include <division.h>
-
-volatile unsigned char row = 0;
-volatile unsigned char col = 0;
-volatile unsigned char count = 0;
-
-// lru_cache_table_t lru_cache;
-
 
 void wait_key()
 {
-    while (!kbhit())
-        ;
+    // while (!kbhit())
+    //     ;
 }
-
 
 void display()
 {
@@ -62,28 +56,35 @@ void delete (lru_cache_key_t key)
     display();
 }
 
-void main() {
-
+void main()
+{
     lru_cache_init();
 
     clrscr();
+    scroll(0);
 
-    insert(0x0, 0x0);
-    insert(0x80, 0x80);
-    insert(0x100, 0x100);
-    insert(0x1, 0x1);
-    insert(0x200, 0x200);
-    insert(0x2, 0x2);
-    insert(0x82, 0x82);
-    delete(0x0);
-    delete(0x100);
-    delete(0x80);
-    delete(0x1);
-    insert(0x201, 0x201);
-    insert(0x81, 0x81);
-    delete(0x2);
-    delete(0x81);
-    delete(0x201);
-    delete(0x82);
-    delete(0x200);
+    int cache[128];
+
+    // char ch = kbhit();
+    char ch = 0;
+    do {
+        if (lru_cache_is_max()) {
+            lru_cache_key_t last = lru_cache_find_last();
+            delete(last);
+        } else {
+            lru_cache_key_t key = rand() % 0x20;
+            lru_cache_data_t data = get(key);
+            if (data != LRU_CACHE_NOTHING) {
+                data += 1;
+                if (data < 20) {
+                    set(key, data);
+                } else {
+                    delete(key);
+                }
+            } else {
+                insert(key, 0);
+            }
+        }
+        // ch = kbhit();
+    } while (ch != 'x');
 }

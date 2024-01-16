@@ -100,12 +100,23 @@ public class VariableBuilder {
          declaredSymbol = null;
 
       if(declaredSymbol != null) {
-         if(!(declaredSymbol instanceof Variable))
+         if(!(declaredSymbol instanceof Variable declaredVar))
             throw new CompileError("Error! Conflicting declarations for: " + variable.getFullName());
-         Variable declaredVar = (Variable) declaredSymbol;
-         if(!declaredVar.isDeclarationOnly() && !variable.isDeclarationOnly())
+         if(!declaredVar.isDeclarationOnly() && !variable.isDeclarationOnly()) {
+            if(declaredVar.isAsmImportLibraryGlobal()) {
+               // In the case the declaration of the import is BEFORE the actual declaration/definition.
+               return declaredVar;
+            }
+            if(variable.isAsmImportLibraryGlobal()) {
+               // In the case the declaration of the import is AFTER the actual declaration and/or definition of the procedure.
+               // In this case we clean up the original and return the variable, which is the imported version.
+               this.scope.remove(declaredSymbol);
+               this.scope.add(variable);
+               return variable;
+            }
             throw new CompileError("Error! Redefinition of variable: " + variable.getFullName());
-         if(!SymbolTypeConversion.variableDeclarationMatch(declaredVar, variable))
+         }
+         if(!SymbolTypeConversion.variableDeclarationMatch(declaredVar, variable) && !variable.isAsmExportLibraryGlobal())
             throw new CompileError("Error! Conflicting declarations for: " + variable.getFullName());
 
          // Update the variable with the definition
