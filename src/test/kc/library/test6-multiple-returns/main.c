@@ -1,7 +1,7 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include "calc_asm.h"
+#include "calc_lib_asm.h"
 
 __export char r; // Ensure that r does not get deleted by the optimizer by exporting it.
 

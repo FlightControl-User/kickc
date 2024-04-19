@@ -138,9 +138,24 @@ public class AsmProgram {
       return asmLabel;
    }
 
-   public void addNamespaceBegin(String namespace) { addLine(new AsmNamespaceBegin(namespace)); }
 
-   public void addNamespaceEnd() { addLine(new AsmNamespaceEnd()); }
+   /** #820/1 - Handle begin namespace for the .asm library.
+    *
+    * @param program
+    */
+   public void addNamespaceBegin(Program program) {
+      program.setAsmLibraryNamespace(true);
+      addLine(new AsmNamespaceBegin(program.getAsmLibraryLabel()));
+   }
+
+   /** #820/1 - Handle end namespace for the .asm library.
+    *
+    * @param program
+    */
+   public void addNamespaceEnd(Program program) {
+      program.setAsmLibraryNamespace(false);
+      addLine(new AsmNamespaceEnd());
+   }
 
    public void addScopeBegin(String label) {
       addLine(new AsmScopeBegin(label));

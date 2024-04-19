@@ -375,6 +375,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                if(!program.hasAsmImportLibrary(asmLibraryName)) {
                   program.setAsmLibraryName(asmLibraryName);
                   program.addAsmExportLibrary(asmLibraryName, exportAll);
+                  // The scope of the program needs to have a reference to the name of the .asm library.
+                  // For use in AsmFormat!
+                  program.getScope().setAsmLibraryName(asmLibraryName);
                }
             }
          }
@@ -387,7 +390,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                Procedure.CallingConvention callingConvention = currentCallingConvention;
                List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
                AsmExportLibrary asmExportLibrary = program.addAsmExportLibrary(asmExportLibraryName, false);
-               program.addAsmExportProcedures(asmExportLibrary, callingConvention, procedures);
+               program.addAsmExportProcedures(asmExportLibrary, currentCallingConvention, procedures);
+               // TODO: #820/2 - Ensure that an export can be done with a calling convention tagged.
+               // Versus the current currentCallingConvention implementation.
+               //program.addAsmExportProcedures(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, procedures);
             }
          }
          case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
@@ -2559,6 +2565,32 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       String typedefName = varDecl.getVarName();
       VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
       varBuilder.build();
+      if(typedefName != null) {
+          // #820/50 - Define the name of structures, based on the typedef name, if any.
+          // For structures, the generation of CDecl has a hidden and conceptual problem ...
+          // Structures with an empty name get the structure name $n allocated by the compiler.
+          // And this name can vary depending on the structure declaration order etc.
+          // Also, the structure name struct $0 etc is not C syntax compatible.
+          // So, in order to avoid conflicts, we use the typedef name if given.
+          // We could also have given the struct name the typedef name appended with _s,
+          // but that idea seemed to be way too complicated to implement.
+          // Because the generated struct definition name $n gets assigned during parsing
+          // before the typedef name is parsed.
+          // It is complicated to replace the structure definition name once it is defined and allocated.
+          // So the idea is that the typedef name gets stored as part of the structure type definition,
+          // and used in CDecl when needed.
+          if(varDecl.declType instanceof SymbolTypeStruct) {
+             ProgramScope programScope = program.getScope();
+             StructDefinition structDef = ((SymbolTypeStruct) varDecl.declType).getStructDefinition(programScope);
+             if(structDef.getLocalName().startsWith("$")) {
+                varDecl.declType.setTypeDefName(typedefName);
+                //StructDefinition structDefinition = ((SymbolTypeStruct) varDecl.declType).replaceStructDefinition(programScope, typedefName);
+                StructDefinition structDefinition = ((SymbolTypeStruct) varDecl.declType).getStructDefinition(programScope);
+                structDefinition.setTypeDefStruct((SymbolTypeStruct) varDecl.declType);
+                //((SymbolTypeStruct) varDecl.declType).setStructName(typedefName);
+             }
+          }
+      }
       scopeStack.pop();
       varDecl.exitType();
       return null;

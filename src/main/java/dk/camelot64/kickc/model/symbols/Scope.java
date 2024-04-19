@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model.symbols;
 
+import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.*;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -17,7 +18,9 @@ public abstract class Scope implements Symbol {
    /** The default data segment. */
    public static final String SEGMENT_DATA_DEFAULT = "Data";
 
-   private String name;
+   protected String name;
+
+   protected AsmIdentifier asmLibraryIdentifier;
    private HashMap<String, Symbol> symbols;
    private int intermediateVarCount = 0;
    private int intermediateLabelCount = 1;
@@ -28,6 +31,7 @@ public abstract class Scope implements Symbol {
 
    public Scope(String name, Scope parentScope, String segmentData) {
       this.name = name;
+      this.asmLibraryIdentifier = new AsmIdentifier("");
       this.parentScope = parentScope;
       this.symbols = new LinkedHashMap<>();
       this.segmentData = Objects.requireNonNull(segmentData);
@@ -47,7 +51,7 @@ public abstract class Scope implements Symbol {
          return this.getScope().getContainingProcedure();
    }
 
-   private void setFullName() {
+   protected void setFullName() {
       String scopeName = (parentScope == null) ? "" : parentScope.getFullName();
       fullName = (scopeName.length() > 0) ? scopeName + "::" + name : name;
    }
@@ -183,6 +187,13 @@ public abstract class Scope implements Symbol {
     */
    public Symbol getLocalSymbol(String name) {
       return symbols.get(name);
+   }
+
+   public Symbol replaceLocalSymbol(String oldName, String newName) {
+      Symbol symbolValue = symbols.get(oldName);
+      symbols.put(newName, symbolValue);
+      symbols.remove(oldName);
+      return symbolValue;
    }
 
    /**
@@ -343,6 +354,15 @@ public abstract class Scope implements Symbol {
       return (StructDefinition) symbol;
    }
 
+   public StructDefinition replaceLocalStructDefinition(String oldName, String newName) {
+      final Symbol oldSymbol = getLocalSymbol(oldName);
+      if(oldSymbol != null && !(oldSymbol instanceof StructDefinition))
+         throw new InternalError("Symbol is not a struct definition! " + oldSymbol.toString());
+      return (StructDefinition) replaceLocalSymbol(oldName, newName);
+
+   }
+
+
    public EnumDefinition getLocalEnumDefinition(String name) {
       final Symbol symbol = getLocalSymbol(name);
       if(symbol != null && !(symbol instanceof EnumDefinition))
@@ -454,4 +474,14 @@ public abstract class Scope implements Symbol {
       return result;
    }
 
+   public String getAsmLibraryName() {
+      if(asmLibraryIdentifier != null)
+         return asmLibraryIdentifier.getAsm();
+      else
+         return null;
+   }
+
+   public void setAsmLibraryName(String asmLibraryName) {
+      this.asmLibraryIdentifier.setIdentifier(asmLibraryName);
+   }
 }

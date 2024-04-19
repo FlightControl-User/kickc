@@ -120,6 +120,16 @@ public class Program {
     */
    private AsmIdentifier asmLibraryName;
 
+   /** #820/34 - Declare global variables that aren't yet declared.
+    * Specifies whether during ASM generation, a library .namespace is active.
+    */
+   private boolean asmLibraryNamespace;
+
+   /** #820/34 - Declare global variables that aren't yet declared.
+    * Keeps all the symbols that have been added into the library
+    */
+   private HashMap<String, Symbol> asmLibraryNamespaceSymbols;
+
    /**
     * Defines the asm source to be imported with the defined procedures.
     */
@@ -128,7 +138,7 @@ public class Program {
    /**
     * Defines the asm source to be exported with the defined procedures.
     */
-   private Map<String, AsmExportLibrary> asmExports;
+   private final Map<String, AsmExportLibrary> asmExports;
 
 
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
@@ -147,6 +157,8 @@ public class Program {
       this.asmImports = new LinkedHashMap<>();
       this.asmExports = new LinkedHashMap<>();
       this.currentPath = new File(".").toPath();
+      this.asmLibraryNamespace = false;
+      this.asmLibraryNamespaceSymbols = new HashMap<>();
    }
 
    /**
@@ -877,5 +889,22 @@ public class Program {
       procedure.setDeclaredExtern(false);
       procedure.setDeclaredInline(false);
    }
+
+   public boolean isAsmLibraryNamespace() {
+      return asmLibraryNamespace;
+   }
+
+   public void setAsmLibraryNamespace(boolean asmLibraryNamespace) {
+      this.asmLibraryNamespace = asmLibraryNamespace;
+   }
+
+   public HashMap<String, Symbol> getAsmLibraryNamespaceSymbols() {
+      return asmLibraryNamespaceSymbols;
+   }
+
+   public void setAsmLibraryNamespaceSymbols(HashMap<String, Symbol> asmLibraryNamespaceSymbols) {
+      this.asmLibraryNamespaceSymbols = asmLibraryNamespaceSymbols;
+   }
+
 
 }

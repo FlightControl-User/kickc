@@ -13,6 +13,8 @@ import dk.camelot64.kickc.model.types.SymbolTypeInference;
 import dk.camelot64.kickc.model.types.SymbolTypePointer;
 import dk.camelot64.kickc.model.values.*;
 
+import java.util.HashMap;
+
 /** Formatting of numbers, constants, names and more for KickAssembler */
 public class AsmFormat {
 
@@ -287,11 +289,12 @@ public class AsmFormat {
    public static String getAsmSymbolName(Program program, Symbol symbol, ScopeRef codeScopeRef) {
       ScopeRef symbolScopeRef = symbol.getScope().getRef();
       String asmName = symbol.getLocalName();
-      String asmLibraryLabel = null;
+      String asmLibraryLabel = "";
       if(symbol instanceof Variable boundVariable) {
          if (boundVariable.getAsmName() != null) {
                asmName = boundVariable.getAsmName();
-               asmLibraryLabel = boundVariable.getAsmExportLibraryLabel();
+               if(boundVariable.getAsmExportLibraryLabel() != null)
+                  asmLibraryLabel = boundVariable.getAsmExportLibraryLabel() + ".";
          }
       }
       if(!symbolScopeRef.equals(codeScopeRef)) {
@@ -299,11 +302,12 @@ public class AsmFormat {
             if (codeScopeRef instanceof ProcedureRef procedureRef) {
                Procedure procedure = program.getScope().getProcedure(procedureRef);
                String procedureAsmLibraryLabel = procedure.getAsmLibraryLabel();
-               if (asmLibraryLabel != null) {
+               // #820/34 - Handle global variables within libraries correctly.
+               if (!asmLibraryLabel.isEmpty()) {
                   if (procedureAsmLibraryLabel != null && procedureAsmLibraryLabel.equals(asmLibraryLabel)) {
                      return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
                   } else {
-                     return asmFix2(asmLibraryLabel + "." + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+                     return asmFix2(asmLibraryLabel + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
                   }
                }
             }
@@ -332,7 +336,22 @@ public class AsmFormat {
             if (namespace != null)
                asmName = namespace + "." + asmName;
          }
-         return asmFix2(asmName, codeScopeRef.getLocalName());
+         // #820/34 - Handle global variables within libraries.
+         if(codeScopeRef.equals(ScopeRef.ROOT)) {
+            String asmLibraryName = program.getScope().getAsmLibraryName();
+            HashMap<String, Symbol> asmLibraryNameSpaceSymbols = program.getAsmLibraryNamespaceSymbols();
+            if(program.isAsmLibraryNamespace()) {
+               asmLibraryNameSpaceSymbols.put(asmName, symbol);
+            }
+            if(asmLibraryName.isEmpty() || asmLibraryNameSpaceSymbols.get(asmName) == null) {
+               return asmFix2(asmName, codeScopeRef.getLocalName());
+            } else {
+               asmLibraryName = asmLibraryName + ".";
+               return asmLibraryName + asmFix2(asmName, codeScopeRef.getLocalName());
+            }
+         } else {
+            return asmFix2(asmName, codeScopeRef.getLocalName());
+         }
       }
    }
 

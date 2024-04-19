@@ -7,6 +7,8 @@ import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Scope;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
+import dk.camelot64.kickc.model.types.SymbolType;
+import dk.camelot64.kickc.model.types.SymbolTypeStruct;
 import dk.camelot64.kickc.model.values.*;
 
 import java.nio.file.Path;
@@ -257,9 +259,15 @@ public class AsmLibrary extends AsmLine {
 
    private String generateVariableStructForward(Variable variable, Program program) {
       StringBuilder signature = new StringBuilder();
+      // #820/50 - Handle struct definitions correctly for proper declaration.
       if(variable.isStruct()) {
-         String structName = variable.getType().toCDecl();
-         signature.append(structName).append(";\n");
+         SymbolType symbolType = variable.getType();
+         if(symbolType instanceof SymbolTypeStruct typeStruct) {
+            if(typeStruct.getTypeDefName() == null) {
+               String structName = variable.getType().toCDecl();
+               signature.append(structName).append(";\n");
+            }
+         }
       }
       return signature.toString();
 
@@ -313,7 +321,11 @@ public class AsmLibrary extends AsmLine {
                    }
                }
             }
-            headers.append(generateVariableHeader(globalVariable, program));
+            // TODO: #820/50 - Declaration of global variables only when they are exported using asm_export pragma.
+            // This requires rework. It is a challenge to generate only those global var
+            // By default at this moment, all global variables in libraries are encapsulated in the asm namespace.
+            // This prevents any conflict of global variables.
+            // headers.append(generateVariableHeader(globalVariable, program));
             structs.append(generateVariableStructForward(globalVariable, program));
          }
       }
