@@ -1,6 +1,6 @@
 package dk.camelot64.kickc.asm;
 
-/** The end of a namespace scope (for an .asm library and other assembler level encapsulation purposes) */
+/** #820/1 - The end of a namespace scope (for an .asm library and other assembler level encapsulation purposes) */
 public class AsmNamespaceEnd extends AsmLine {
 
    public AsmNamespaceEnd() {
@@ -18,7 +18,7 @@ public class AsmNamespaceEnd extends AsmLine {
 
    @Override
    public String getAsm() {
-      return "}";
+      return "} // namespace";
    }
 
    @Override

@@ -20,7 +20,7 @@
          #define __STDIO_FILECOUNT 4
      #endif
 
-     typedef struct file_handle_s {
+     typedef struct {
          char filename[__STDIO_FILECOUNT*__STDIO_FILELEN];
          char channel[__STDIO_FILECOUNT];
          char device[__STDIO_FILECOUNT];

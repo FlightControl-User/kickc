@@ -2,6 +2,7 @@ package dk.camelot64.kickc.model.types;
 
 import dk.camelot64.kickc.model.symbols.ProgramScope;
 import dk.camelot64.kickc.model.symbols.StructDefinition;
+import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.ConstantInteger;
 import dk.camelot64.kickc.model.values.ConstantLiteral;
@@ -10,7 +11,10 @@ import dk.camelot64.kickc.model.values.ConstantValue;
 import java.util.Locale;
 import java.util.Objects;
 
-/** A struct/union */
+/**
+ * A struct/union
+ * #820/50 - Handle typedefs linkage.
+ */
 public class SymbolTypeStruct implements SymbolType {
 
    /** Name of the struct/union type. */
@@ -27,12 +31,15 @@ public class SymbolTypeStruct implements SymbolType {
    /** Const type qualifier. */
    private final boolean isNomodify;
 
+   private String typeDefName;
+
    public SymbolTypeStruct(String structName, boolean isUnion, int sizeBytes, boolean isVolatile, boolean isNomodify) {
       this.structName = structName;
       this.isUnion = isUnion;
       this.sizeBytes = sizeBytes;
       this.isVolatile = isVolatile;
       this.isNomodify = isNomodify;
+      this.typeDefName = null;
    }
 
    public SymbolTypeStruct(StructDefinition structDefinition, boolean isVolatile, boolean isNomodify) {
@@ -41,14 +48,34 @@ public class SymbolTypeStruct implements SymbolType {
       this.sizeBytes = calculateSizeBytes(structDefinition, null);
       this.isVolatile = isVolatile;
       this.isNomodify = isNomodify;
+      this.typeDefName = null;
    }
 
    @Override
    public SymbolType getQualified(boolean isVolatile, boolean isNomodify) {
-      return new SymbolTypeStruct(this.structName, isUnion, this.sizeBytes, isVolatile, isNomodify);
+      SymbolTypeStruct typeStruct = new SymbolTypeStruct(this.structName, isUnion, this.sizeBytes, isVolatile, isNomodify);
+      typeStruct.typeDefName = this.typeDefName;
+      return typeStruct;
    }
 
-   public boolean isUnion() {
+   public String getTypeDefName() {
+      return this.typeDefName;
+   }
+
+   public void setTypeDefName(String typeDefName) {
+      this.typeDefName = typeDefName;
+   }
+
+
+    public String getStructName() {
+       if(typeDefName != null) {
+          return typeDefName;
+       } else {
+          return structName;
+       }
+   }
+
+    public boolean isUnion() {
       return isUnion;
    }
 
@@ -146,12 +173,16 @@ public class SymbolTypeStruct implements SymbolType {
          cdecl.append("volatile ");
       if(isNomodify())
          cdecl.append("const ");
-      if(isUnion) {
-         cdecl.append("union ");
-      }  else {
-         cdecl.append("struct ");
+      if(getTypeDefName() == null) {
+         if (isUnion) {
+            cdecl.append("union ");
+         } else {
+            cdecl.append("struct ");
+         }
+         cdecl.append(this.getStructName());
+      } else {
+         cdecl.append(this.getStructName());
       }
-      cdecl.append(this.getStructTypeName());
       if(parentCDecl.length()>0)
          cdecl.append(" ");
       cdecl.append(parentCDecl);
@@ -161,9 +192,9 @@ public class SymbolTypeStruct implements SymbolType {
    @Override
    public String getConstantFriendlyName() {
       if(isUnion) {
-         return "UNION_"+structName.toUpperCase(Locale.ENGLISH);
+         return "UNION_"+getStructName().toUpperCase(Locale.ENGLISH);
       } else {
-         return "STRUCT_"+structName.toUpperCase(Locale.ENGLISH);
+         return "STRUCT_"+getStructName().toUpperCase(Locale.ENGLISH);
       }
    }
 }

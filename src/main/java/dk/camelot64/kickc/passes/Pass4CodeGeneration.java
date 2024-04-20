@@ -103,9 +103,9 @@ public class Pass4CodeGeneration {
         String asmLibraryName = program.getAsmLibraryName();
         ScopeRef currentScope = ScopeRef.ROOT;
 
+        asm.startChunk(currentScope, null, null);
 
         // 820/25 - #import .asm libraries only once!
-        asm.startChunk(currentScope, null, null);
         asm.addImportOnce();
 
         // Add file level comments
@@ -115,7 +115,7 @@ public class Pass4CodeGeneration {
         // #820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
         if (program.getAsmLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
-            asm.addNamespaceBegin(program.getAsmLibraryLabel());
+            asm.addNamespaceBegin(program);
         }
 
         asm.startChunk(currentScope, null, "Upstart");
@@ -238,26 +238,22 @@ public class Pass4CodeGeneration {
             generateScopeEnding(asm, currentScope);
         }
 
-        currentScope = ScopeRef.ROOT;
-        asm.startChunk(currentScope, null, "File Data Internal or Ignore");
-
-        addData(asm, ScopeRef.ROOT, null);
-        addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
-
-        // #820/24 - Close the namespace of the asm library.
-        if (program.getAsmLibraryName() != null) {
-            asm.addNamespaceEnd();
-        }
-
-        // #820/34 - Export the global data, but when the compilation is an .asm export library.
-        if (program.getAsmLibraryName() != null) {
-            asm.startChunk(currentScope, null, "Exported Global Data");
+        if (program.getAsmLibraryName() == null) {
+            asm.startChunk(ScopeRef.ROOT, null, "File Data Internal or Ignore");
+            addData(asm, ScopeRef.ROOT, null);
+            addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
+        } else {
+            // #820/34 - Export the global data, but when the compilation is an .asm export library.
+            asm.startChunk(ScopeRef.ROOT, null, "Exported Global Data");
             // Add the global data elements for the ROOT scope of the .asm library.
             addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
             addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
+            // #820/24 - Close the namespace of the asm library.
+            asm.addNamespaceEnd(program);
         }
 
-        generateImportAsmLibraries(asm, program); // #820/25 - .asm library #import stub code.
+        // #820/25 - .asm library #import stub code.
+        generateImportAsmLibraries(asm, program);
 
         program.setAsm(asm);
     }
@@ -298,7 +294,7 @@ public class Pass4CodeGeneration {
             if (asm.hasStash()) asm.startChunk(currentScope, null, "Outside Flow");
             // Generate all stashed ASM lines
             asm.addStash();
-            addData(asm, currentScope, null);
+            addData(asm, currentScope, program.getAsmLibraryName());
             asm.addScopeEnd();
         }
     }
@@ -405,16 +401,16 @@ public class Pass4CodeGeneration {
             if(varExportAsmLibrary != null) {
                 return varExportAsmLibrary.equals(exportAsmLibrary);
             } else {
-                return false;
+                return true; // Bugfix
             }
         } else {
-            boolean isImportAsmLibraryGlobal = constantVar.isAsmImportLibraryGlobal();
-            boolean isExportAsmLibraryParameter = constantVar.isAsmExportLibraryParameter();
-            boolean isExportAsmLibraryReturn = constantVar.isAsmExportLibraryReturn();
-            return ( varExportAsmLibrary == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
-                    && !isImportAsmLibraryGlobal;
-        }
+        boolean isImportAsmLibraryGlobal = constantVar.isAsmImportLibraryGlobal();
+        boolean isExportAsmLibraryParameter = constantVar.isAsmExportLibraryParameter();
+        boolean isExportAsmLibraryReturn = constantVar.isAsmExportLibraryReturn();
+        return ( varExportAsmLibrary == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
+                && !isImportAsmLibraryGlobal;
     }
+}
 
     private boolean hasData(Variable constantVar) {
         ConstantValue constantValue = constantVar.getInitValue();
@@ -504,22 +500,22 @@ public class Pass4CodeGeneration {
         String asmExportLibraryName = program.getAsmLibraryName();
 
         if(var.isStruct()) {
-            String typeVar = "SIZEOF_" + var.getType().getConstantFriendlyName();
-            // First add all constants without data that can become constants in KickAsm
-            for (Variable constantVar : scopeConstants) {
-                if (!hasData(constantVar)) {
-                    String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
-                    if (asmName != null && !added.contains(asmName)) {
-                        if (constantVar.getLocalName().equals(typeVar)) {
-                            // Use constant otherwise
-                            added.add(asmName);
-                            // Find the constant value calculation
-                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                            addConstant(asmName, constantVar, asmConstant, asm);
-                        }
-                    }
-                }
-            }
+//            String typeVar = "SIZEOF_" + var.getType().getConstantFriendlyName();
+//            // First add all constants without data that can become constants in KickAsm
+//            for (Variable constantVar : scopeConstants) {
+//                if (!hasData(constantVar)) {
+//                    String asmName = constantVar.getAsmName() == null ? constantVar.getLocalName() : constantVar.getAsmName();
+//                    if (asmName != null && !added.contains(asmName)) {
+//                        if (constantVar.getLocalName().equals(typeVar)) {
+//                            // Use constant otherwise
+//                            added.add(asmName);
+//                            // Find the constant value calculation
+//                            String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
+//                            addConstant(asmName, constantVar, asmConstant, asm);
+//                        }
+//                    }
+//                }
+//            }
         }
     }
 
@@ -546,6 +542,7 @@ public class Pass4CodeGeneration {
                         if (!useLabelForConst(scopeRef, constantVar)) {
                             // Use constant for constant integers not referenced outside scope
                             added.add(asmName);
+                            program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
                             // Find the constant value calculation
                             String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
                             addConstant(asmName, constantVar, asmConstant, asm);
@@ -553,9 +550,12 @@ public class Pass4CodeGeneration {
                     } else if (!(constantVar.getType() instanceof SymbolTypePointer)) {
                         // Use constant otherwise
                         added.add(asmName);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
                         // Find the constant value calculation
                         String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
-                        addConstant(asmName, constantVar, asmConstant, asm);
+//                        constantVar.setAsmExportLibrary(exportAsmLibrary);
+                        addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
+//                        addConstant(asmName, constantVar, asmConstant, asm);
                     }
                 }
             }
@@ -569,6 +569,7 @@ public class Pass4CodeGeneration {
                     if (constantVar.getType() instanceof SymbolTypePointer) {
                         // Must use a label for pointers
                         added.add(asmName);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
                         String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
                         addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
                     } else if (isIntTypeInScope(constantVar)) {
@@ -576,6 +577,7 @@ public class Pass4CodeGeneration {
                         if (useLabelForConst(scopeRef, constantVar)) {
                             // Use label for integers referenced in other scope - to allow cross-scope referencing
                             added.add(asmName);
+                            program.getAsmLibraryNamespaceSymbols().put(asmName, constantVar);
                             // Add any comments
                             String asmConstant = AsmFormat.getAsmConstant(program, constantVar.getInitValue(), 99, scopeRef);
                             addConstantLabelDecl(asmName, constantVar, asmConstant, asm);
@@ -595,12 +597,14 @@ public class Pass4CodeGeneration {
                     String asmName = scopeVar.getAsmName();
                     if (asmName != null && !added.contains(asmName)) {
                         added.add(asmName);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, scopeVar);
                         addConstantLabelDecl(asmName, scopeVar, AsmFormat.getAsmNumber(registerZp.getZp()), asm);
                     }
                 } else if (Registers.RegisterType.MAIN_MEM.equals(register.getType()) && ((Registers.RegisterMainMem) register).getAddress() != null) {
                     String asmName = scopeVar.getAsmName();
                     if (asmName != null && !added.contains(asmName)) {
                         added.add(asmName);
+                        program.getAsmLibraryNamespaceSymbols().put(asmName, scopeVar);
                         // Add the label declaration
                         Long address = ((Registers.RegisterMainMem) register).getAddress();
                         addConstantLabelDecl(asmName, scopeVar, AsmFormat.getAsmNumber(address), asm);

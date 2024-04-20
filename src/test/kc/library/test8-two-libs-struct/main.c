@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include <cx_asm.h>
-#include <cy_asm.h>
-#include <print_asm.h>
+#include <cx_lib_asm.h>
+#include <cy_lib_asm.h>
+#include <print_lib_asm.h>
 
 #include <stdio.h>
 
@@ -14,5 +14,5 @@ void main() {
     clrscr();
 
     printf("x = %u\n", get_x(1));
-    printf("y = %u\n", get_y(1));
+    printf("y = %u\n", get_y(2));
 }
