@@ -4,7 +4,7 @@
 #include <printf.h>
 
 // Buffer used for stringified number being printed
-struct printf_buffer_number printf_buffer;
+__asm_export struct printf_buffer_number printf_buffer;
 
 // Print a formatted string.
 // https://en.wikipedia.org/wiki/Printf_format_string

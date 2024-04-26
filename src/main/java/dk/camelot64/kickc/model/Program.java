@@ -133,12 +133,12 @@ public class Program {
    /**
     * Defines the asm source to be imported with the defined procedures.
     */
-   private Map<String, AsmImportLibrary> asmImports;
+   private Map<String, AsmImportLibrary> asmImportLibraries;
 
    /**
     * Defines the asm source to be exported with the defined procedures.
     */
-   private final Map<String, AsmExportLibrary> asmExports;
+   private final Map<String, AsmExportLibrary> asmExportLibraries;
 
 
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
@@ -154,8 +154,8 @@ public class Program {
       this.asmResourceFiles = new ArrayList<>();
       this.reservedZps = new ArrayList<>();
       this.procedureCompilations = new ArrayList<>();
-      this.asmImports = new LinkedHashMap<>();
-      this.asmExports = new LinkedHashMap<>();
+      this.asmImportLibraries = new LinkedHashMap<>();
+      this.asmExportLibraries = new LinkedHashMap<>();
       this.currentPath = new File(".").toPath();
       this.asmLibraryNamespace = false;
       this.asmLibraryNamespaceSymbols = new HashMap<>();
@@ -674,12 +674,12 @@ public class Program {
       return entryPointBlocks;
    }
 
-   public Map<String, AsmImportLibrary> getAsmImports() {
-      return asmImports;
+   public Map<String, AsmImportLibrary> getAsmImportLibraries() {
+      return asmImportLibraries;
    }
 
-   public void setAsmImports(Map<String, AsmImportLibrary> asmImports) {
-      this.asmImports = asmImports;
+   public void setAsmImportLibraries(Map<String, AsmImportLibrary> asmImports) {
+      this.asmImportLibraries = asmImports;
    }
 
    /**
@@ -688,7 +688,7 @@ public class Program {
     * @return true if there is an .asm import library with the given base name.
     */
    public boolean hasAsmImportLibrary(String asmImportLibraryName) {
-      return asmImports.get(asmImportLibraryName) != null;
+      return asmImportLibraries.get(asmImportLibraryName) != null;
    }
 
    /**
@@ -697,7 +697,7 @@ public class Program {
     * @return The .asm import library.
     */
    public AsmImportLibrary getAsmImportLibrary(String asmImportLibraryName) {
-      return asmImports.get(asmImportLibraryName);
+      return asmImportLibraries.get(asmImportLibraryName);
    }
 
    /**
@@ -718,7 +718,7 @@ public class Program {
       File asmImportResource = SourceLoader.loadFile(asmImportResourceName, getCurrentPath(), getAsmLibraryPaths());
       if(asmImportResource != null) {
          AsmImportLibrary asmLibrary = new AsmImportLibrary(asmImportLibraryName, asmImportResource.toPath());
-         this.asmImports.putIfAbsent(asmImportLibraryName, asmLibrary);
+         this.asmImportLibraries.putIfAbsent(asmImportLibraryName, asmLibrary);
          if (!this.getAsmResourceFiles().contains(asmImportResource.toPath()))
             this.addAsmResourceFile(asmImportResource.toPath()); // #820/20 here ...
          return asmLibrary;
@@ -733,7 +733,7 @@ public class Program {
    public void addAsmImportProcedures(AsmImportLibrary asmImportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
 
       for(String procedureName : procedures) {
-         asmImportLibrary.addProcedure(procedureName, callingConvention);
+         asmImportLibrary.addSymbol(procedureName, callingConvention);
          this.getLog().append("Procedure " + procedureName + " imported from .asm library " + asmImportLibrary.getAsmLibraryName() );
       }
    }
@@ -742,10 +742,10 @@ public class Program {
     * 820/20 - Get the .asm import library of the procedure.
     */
    public AsmImportLibrary getProcedureAsmImportLibrary(String procedureName) {
-      Map<String, AsmImportLibrary> asmImports = this.getAsmImports();
+      Map<String, AsmImportLibrary> asmImports = this.getAsmImportLibraries();
       for (String asmImportKey : asmImports.keySet()) {
          AsmImportLibrary library = asmImports.get(asmImportKey);
-         if (library.hasProcedure(procedureName)) {
+         if (library.hasSymbol(procedureName)) {
             return library;
          }
       }
@@ -778,8 +778,8 @@ public class Program {
     *
     * @return All .asm export libraries!
     */
-   public Map<String, AsmExportLibrary> getAsmExports() {
-      return asmExports;
+   public Map<String, AsmExportLibrary> getAsmExportLibraries() {
+      return asmExportLibraries;
    }
 
    /**
@@ -795,10 +795,10 @@ public class Program {
          // Only calculate the .asm export library when the .asm library is declared in the main program.
          // Otherwise ignore. This is important for .asm library imports, where library sources are
          // imported that contain the #pragma asm_export pro-processor statements.
-         asmLibrary = asmExports.get(asmExportLibraryName);
+         asmLibrary = asmExportLibraries.get(asmExportLibraryName);
          if (asmLibrary == null) {
             asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
-            asmExports.put(asmExportLibraryName, asmLibrary);
+            asmExportLibraries.put(asmExportLibraryName, asmLibrary);
          } else {
             asmLibrary.setExportAll(exportAll);
          }
@@ -816,7 +816,7 @@ public class Program {
     * @param procedureName The procedure to be added.
     */
    public void addAsmExportProcedure(AsmExportLibrary asmExportLibrary, Procedure.CallingConvention callingConvention, String procedureName) {
-      this.asmExports.get(asmExportLibrary.getAsmLibraryName()).addProcedure(procedureName, callingConvention);
+      this.asmExportLibraries.get(asmExportLibrary.getAsmLibraryName()).addSymbol(procedureName, callingConvention);
       this.getLog().append("Procedure " + procedureName + " exported to .asm library " + asmExportLibrary.getAsmLibraryName() );
    }
 
@@ -841,10 +841,10 @@ public class Program {
     * @return true if the procedure is part of an .asm export library.
     */
    public boolean isProcedureAsmExport(String procedureName) {
-      Map<String, AsmExportLibrary> asmExports = this.getAsmExports();
+      Map<String, AsmExportLibrary> asmExports = this.getAsmExportLibraries();
       for (String asmExportKey : asmExports.keySet()) {
          AsmExportLibrary library = asmExports.get(asmExportKey);
-         if (library.hasProcedure(procedureName)) {
+         if (library.hasSymbol(procedureName)) {
             return true;
          }
       }
@@ -852,21 +852,30 @@ public class Program {
    }
 
    /**
-    * 820/20 - Retrieve the .asm export library (AsmLibrary) object from a given Procedure object.
+    * 820/20 - Retrieve the .asm export library (AsmLibrary) object from a given Symbol object.
     *
-    * @param procedure The Procedure object.
+    * @param symbol The Symbol object.
     * @return The AsmLibrary object that is an .asm export library.
     */
-   public AsmExportLibrary getAsmExportLibrary(Procedure procedure) {
-      Map<String, AsmExportLibrary> asmExports = this.getAsmExports();
+   public AsmExportLibrary getAsmExportLibraryFromSymbol(Symbol symbol) {
+      Map<String, AsmExportLibrary> asmExports = this.getAsmExportLibraries();
       for (String asmExportKey : asmExports.keySet()) {
          AsmExportLibrary library = asmExports.get(asmExportKey);
-         if(library.isExportAll(procedure) || library.hasProcedure(procedure.getFullName())) {
-            return library;
+         if(symbol instanceof Procedure procedure) {
+            if (library.isExportAll((Procedure) procedure) || library.hasSymbol(procedure.getFullName())) {
+               return library;
+            }
          }
+         if(symbol instanceof Variable variable) {
+            if (library.hasSymbol(variable.getFullName())) {
+               return library;
+            }
+         }
+
       }
       return null;
    }
+
 
    /**
     * #820/20 - Configure the Procedure object as an .asm import library,

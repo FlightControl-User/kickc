@@ -215,7 +215,7 @@ public class Variable implements Symbol {
       constVar.setComments(variable.getComments());
       constVar.setStructUnwind(variable.isStructUnwind());
       constVar.setAsmImportLibrary(variable.getImportAsmLibrary());
-      constVar.setAsmExportLibrary(variable.getExportAsmLibrary());
+//      constVar.setAsmExportLibrary(variable.getExportAsmLibrary());
       return constVar;
    }
 

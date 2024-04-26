@@ -390,7 +390,7 @@ public class Pass4CodeGeneration {
      * @param program The main program.
      */
     private void generateImportAsmLibraries(AsmProgram asm, Program program) {
-        for (AsmImportLibrary asmImportLibrary : program.getAsmImports().values()) {
+        for (AsmImportLibrary asmImportLibrary : program.getAsmImportLibraries().values()) {
             asm.addAsmImportLibrary(asmImportLibrary);
         }
     }

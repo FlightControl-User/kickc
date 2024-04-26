@@ -12,24 +12,24 @@
 #define CONIO_BYTES CONIO_HEIGHT*CONIO_WIDTH
 
 // The current cursor x-position
-__ma char conio_cursor_x = 0;
+__ma __asm_export char conio_cursor_x = 0;
 // The current cursor y-position
-__ma char conio_cursor_y = 0;
+__ma __asm_export char conio_cursor_y = 0;
 // The current text cursor line start
-__ma char *conio_line_text = CONIO_SCREEN_TEXT;
+__ma __asm_export char *conio_line_text = CONIO_SCREEN_TEXT;
 
 #ifndef __PET8032__
 // The current color cursor line start
-__ma char *conio_line_color = CONIO_SCREEN_COLORS;
+__ma __asm_export char *conio_line_color = CONIO_SCREEN_COLORS;
 #endif
 
 // The current text color
-__ma char conio_textcolor = CONIO_TEXTCOLOR_DEFAULT;
+__ma __asm_export char conio_textcolor = CONIO_TEXTCOLOR_DEFAULT;
 // Is a cursor whown when waiting for input (0: no, other: yes)
-__ma char conio_display_cursor = 0;
+__ma __asm_export char conio_display_cursor = 0;
 // Is scrolling enabled when outputting beyond the end of the screen (1: yes, 0: no).
 // If disabled the cursor just moves back to (0,0) instead
-__ma char conio_scroll_enable = 1;
+__ma __asm_export char conio_scroll_enable = 1;
 
 // clears the screen and moves the cursor to the upper left-hand corner of the screen.
 void clrscr(void) {

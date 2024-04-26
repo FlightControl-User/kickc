@@ -431,7 +431,7 @@ public class KickC implements Callable<Integer> {
          // In case of asm library exports, we generate the exported procedure prototypes,
          // to be imported into the C program. These prototypes set the register and zeropage usages.
          // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
-         for(AsmLibrary asmLibrary : program.getAsmExports().values()) {
+         for(AsmLibrary asmLibrary : program.getAsmExportLibraries().values()) {
             String headers = asmLibrary.generateHeaders(program);
             Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
             System.out.println("Writing asm export header file " + asmExportHeaderPath);
