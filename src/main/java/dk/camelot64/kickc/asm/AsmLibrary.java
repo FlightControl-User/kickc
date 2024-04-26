@@ -29,35 +29,35 @@ public class AsmLibrary extends AsmLine {
 
    private final AsmIdentifier asmLibraryName;
 
-   private final HashMap<String, Procedure.CallingConvention> procedures;
+   private final HashMap<String, Procedure.CallingConvention> symbols;
 
-   public AsmLibrary(String asmLibraryName, Path resource, HashMap<String, Procedure.CallingConvention> procedures) {
+   public AsmLibrary(String asmLibraryName, Path resource, HashMap<String, Procedure.CallingConvention> symbols) {
       if(asmLibraryName!=null) {
          this.asmLibraryName = new AsmIdentifier(asmLibraryName);
       } else {
          this.asmLibraryName = null;
       }
-      this.procedures = procedures;
+      this.symbols = symbols;
    }
 
    public AsmLibrary(String asmLibraryName, Path resource) {
       this(asmLibraryName, resource, new LinkedHashMap<>());
    }
 
-   public Set<String> getProcedures() {
-      return this.procedures.keySet();
+   public Set<String> getSymbols() {
+      return this.symbols.keySet();
    }
 
-   public void addProcedure(String procedureName, Procedure.CallingConvention callingConvention) {
-      procedures.put(procedureName, callingConvention);
+   public void addSymbol(String symbolName, Procedure.CallingConvention callingConvention) {
+      symbols.put(symbolName, callingConvention);
    }
 
    public Procedure.CallingConvention getProcedureCallingConvention(String procedureName) {
-      return procedures.get(procedureName);
+      return symbols.get(procedureName);
    }
 
-   public boolean hasProcedure(String procedureName) {
-      return procedures.containsKey(procedureName);
+   public boolean hasSymbol(String symbolName) {
+      return symbols.containsKey(symbolName);
    }
 
 
@@ -281,9 +281,9 @@ public class AsmLibrary extends AsmLine {
 //      signature.append(variable.getType().toCDecl());
 //      signature.append(variable.getLocalName()).append(" ");
       signature.append(variable.toCDecl());
-      if(variable.isKindConstant()) {
-         signature.append(" = ").append(variable.getInitValue());
-      }
+//      if(variable.isKindConstant()) {
+//         signature.append(" = ").append(variable.getInitValue());
+//      }
       signature.append(";");
       signature.append("\n");
       // Always add the signature comments...
@@ -325,7 +325,7 @@ public class AsmLibrary extends AsmLine {
             // This requires rework. It is a challenge to generate only those global var
             // By default at this moment, all global variables in libraries are encapsulated in the asm namespace.
             // This prevents any conflict of global variables.
-            // headers.append(generateVariableHeader(globalVariable, program));
+             headers.append(generateVariableHeader(globalVariable, program));
             structs.append(generateVariableStructForward(globalVariable, program));
          }
       }
@@ -334,7 +334,7 @@ public class AsmLibrary extends AsmLine {
          headers.insert(0, "#pragma zp_reserve(" + String.join(",", zp) + ")\n");
 
       // Generate the procedure headers.
-      for(String procedureName: this.getProcedures()) {
+      for(String procedureName: this.getSymbols()) {
          Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
          if(procedure != null) {
             if(procedure.isAsmExportLibrary())
@@ -360,7 +360,7 @@ public class AsmLibrary extends AsmLine {
       StringBuilder asm = new StringBuilder();
       asm.append(".export ").append(" [ ");
       asm.append("name=\"").append(asmLibraryName).append("\"");
-      for(String procedureName : procedures.keySet()) {
+      for(String procedureName : symbols.keySet()) {
          asm.append(",");
          asm.append(procedureName);
       }

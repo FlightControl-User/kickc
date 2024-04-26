@@ -176,7 +176,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                // Mark the constructor procedure
                constructorProc.setConstructor(true);
                // #820/41 - Export the constructor_for procedure(s) so that when imported, they are not generated.
-               AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibraryName());
+               AsmExportLibrary asmExportLibrary = program.getAsmExportLibraries().get(program.getAsmLibraryName());
                if(asmExportLibrary != null) {
                   program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
                   constructorProc.setAsmExportLibrary(program.getAsmLibraryName());
@@ -208,7 +208,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
          if(program.getAsmLibraryName() != null) {
-            AsmExportLibrary asmExportLibrary = program.getAsmExports().get(program.getAsmLibraryName());
+            AsmExportLibrary asmExportLibrary = program.getAsmExportLibraries().get(program.getAsmLibraryName());
             program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, startProcedureName);
             startProcedure.setAsmExportLibrary(program.getAsmLibraryName());
          }
@@ -221,7 +221,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          // Libraries are activated using the #pragma library( library_name ) option.
          if (program.getAsmLibraryName() == null) {
             // 820/17 - For each imported library, call the start procedure of the library.
-            for(AsmLibrary importedLibrary: program.getAsmImports().values()) {
+            for(AsmLibrary importedLibrary: program.getAsmImportLibraries().values()) {
                String procedureStartName = "__" + importedLibrary.getAsmLibraryIdentifier() + "_start";
                Procedure procedureStart = this.program.getScope().getProcedure(new ProcedureRef(procedureStartName));
                if(procedureStart != null) {
@@ -721,7 +721,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if (parameter.name == null)
                throw new CompileError("Illegal unnamed parameter.", statementSource);
 
-            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, parameter.directives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, parameter.directives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
             final Variable paramVar = varBuilder.build();
             parameterList.add(paramVar);
          }
@@ -733,7 +733,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          }
          // Add return variable
          if(!SymbolType.VOID.equals(procedure.getReturnType())) {
-            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
             builder.build();
          }
 
@@ -780,7 +780,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          // Export the procedure to an .asm export library when either the source is flagged as a library
          // and/or specific procedures are flagged as a library.
          // TODO: remove the library dependency and rework to one routine call.
-         AsmExportLibrary asmExport = this.program.getAsmExportLibrary(procedure);
+         AsmExportLibrary asmExport = this.program.getAsmExportLibraryFromSymbol(procedure);
          if(asmExport != null) {
             if(!program.isProcedureAsmExport(procedure.getFullName()) && asmExport.isExportAll()) {
                program.addAsmExportProcedure(asmExport, currentCallingConvention, procedure.getFullName());
@@ -810,7 +810,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if(parameter.name == null)
                throw new CompileError("Illegal unnamed parameter.", statementSource);
 
-            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, null, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
             final Variable paramVar = varBuilder.build();
             parameterList.add(paramVar);
          }
@@ -822,7 +822,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          }
          // Add return variable
          if(!SymbolType.VOID.equals(procedure.getReturnType())) {
-            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            final VariableBuilder builder = new VariableBuilder("return", procedure, false, false, procedure.getReturnType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
             builder.build();
          }
          // exit the procedure
@@ -1167,11 +1167,11 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             } else if(directive instanceof Directive.AsmExportDirective) {
                // Type-qualifier directive volatile
                this.declDirectives.add(directive);
-               this.declType = this.declType.getQualified(true, this.declType.isNomodify());
+               this.declType = this.declType.getQualified(false, this.declType.isNomodify());
             } else if(directive instanceof Directive.AsmImportDirective) {
                // Type-qualifier directive volatile
                this.declDirectives.add(directive);
-               this.declType = this.declType.getQualified(true, this.declType.isNomodify());
+               this.declType = this.declType.getQualified(false, this.declType.isNomodify());
             } else {
                // variable directive
                if(!this.declDirectives.contains(directive))
@@ -1307,7 +1307,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             final List<Directive> effectiveDirectives = varDecl.getDeclDirectives();
             final List<Comment> declComments = varDecl.getDeclComments();
             varDecl.exitVar();
-            VariableBuilder varBuilder = new VariableBuilder(varName, getCurrentScope(), false, false, effectiveType, effectiveDirectives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+            VariableBuilder varBuilder = new VariableBuilder(varName, getCurrentScope(), false, false, effectiveType, effectiveDirectives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
             Variable variable = varBuilder.build();
             if(isStructMember && (initializer != null))
                throw new CompileError("Initializer not supported inside structs " + effectiveType.toCDecl(), declSource);
@@ -1416,7 +1416,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       ConstantArrayKickAsm constantArrayKickAsm = new ConstantArrayKickAsm(((SymbolTypePointer) varDecl.getEffectiveType()).getElementType(), kasm.kickAsmCode, kasm.uses, ((SymbolTypePointer) effectiveType).getArraySpec().getArraySize());
       // Add a constant variable
       Scope scope = getCurrentScope();
-      VariableBuilder varBuilder = new VariableBuilder(varName, scope, false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+      VariableBuilder varBuilder = new VariableBuilder(varName, scope, false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
       Variable variable = varBuilder.build();
       // Set constant value
       variable.setInitValue(getConstInitValue(constantArrayKickAsm, null, statementSource));
@@ -1998,7 +1998,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       String varName = varDecl.getVarName();
       Variable lValue;
       if(varType != null) {
-         VariableBuilder varBuilder = new VariableBuilder(varName, blockScope, false, false, varType, varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+         VariableBuilder varBuilder = new VariableBuilder(varName, blockScope, false, false, varType, varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
          lValue = varBuilder.build();
       } else {
          lValue = getCurrentScope().findVariable(varName);
@@ -2563,7 +2563,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       this.visit(ctx.declType());
       this.visit(ctx.declarator());
       String typedefName = varDecl.getVarName();
-      VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig());
+      VariableBuilder varBuilder = new VariableBuilder(typedefName, getCurrentScope(), false, false, varDecl.getEffectiveType(), varDecl.getDeclDirectives(), currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
       varBuilder.build();
       if(typedefName != null) {
           // #820/50 - Define the name of structures, based on the typedef name, if any.

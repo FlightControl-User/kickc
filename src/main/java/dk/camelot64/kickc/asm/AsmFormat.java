@@ -321,13 +321,18 @@ public class AsmFormat {
                // Explicit reference to global symbol
                return "@" + asmFix(asmName);
             else
-               // Implicit reference to global symbol
                if (symbol instanceof Procedure) {
+                  // Implicit reference to imported .asm library procedure.
                   String namespace = ((Procedure)symbol).getAsmLibraryLabel();
                   if (namespace != null)
                      asmName = namespace + "." + asmName;
+               } else if(symbol instanceof Variable var) {
+                  // Implicit reference to imported global .asm library variable.
+                  String namespace = ((Variable)symbol).getImportAsmLibrary();
+                  if(namespace != null)
+                     asmName = namespace + "." + asmName;
                }
-               return asmFix(asmName);
+            return asmFix(asmName);
          }
       } else {
          // Reference to local symbol
