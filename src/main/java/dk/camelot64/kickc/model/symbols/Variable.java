@@ -214,7 +214,7 @@ public class Variable implements Symbol {
       constVar.setExport(variable.isExport());
       constVar.setComments(variable.getComments());
       constVar.setStructUnwind(variable.isStructUnwind());
-      constVar.setAsmImportLibrary(variable.getImportAsmLibrary());
+      constVar.setAsmImportLibrary(variable.getImportAsmLibraryName());
 //      constVar.setAsmExportLibrary(variable.getExportAsmLibrary());
       return constVar;
    }
@@ -336,13 +336,22 @@ public class Variable implements Symbol {
       return this.asmImportLibrary != null;
    }
 
-   public String getExportAsmLibrary() {
+   public String getExportAsmLibraryName() {
       return asmExportLibrary != null ? asmExportLibrary.toString() : null;
    }
 
-   public String getImportAsmLibrary() {
+   public String getExportAsmLibraryLabel() {
+      return asmExportLibrary != null ? asmExportLibrary.getAsm() : null;
+   }
+
+   public String getImportAsmLibraryName() {
       return asmImportLibrary != null ? asmImportLibrary.toString() : null;
    }
+
+   public String getImportAsmLibraryLabel() {
+      return asmImportLibrary != null ? asmImportLibrary.getAsm() : null;
+   }
+
 
    public boolean isKindIntermediate() {
       return Kind.INTERMEDIATE.equals(getKind());
