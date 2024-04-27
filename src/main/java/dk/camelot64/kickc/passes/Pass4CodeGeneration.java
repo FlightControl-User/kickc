@@ -395,11 +395,11 @@ public class Pass4CodeGeneration {
         }
     }
 
-    private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibrary) {
-        String varExportAsmLibrary = constantVar.getExportAsmLibrary();
-        if(exportAsmLibrary != null) {
-            if(varExportAsmLibrary != null) {
-                return varExportAsmLibrary.equals(exportAsmLibrary);
+    private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibraryName) {
+        String varExportAsmLibraryName = constantVar.getExportAsmLibraryName();
+        if(exportAsmLibraryName != null) {
+            if(varExportAsmLibraryName != null) {
+                return varExportAsmLibraryName.equals(exportAsmLibraryName);
             } else {
                 return true; // Bugfix
             }
@@ -407,7 +407,7 @@ public class Pass4CodeGeneration {
         boolean isImportAsmLibraryGlobal = constantVar.isAsmImportLibraryGlobal();
         boolean isExportAsmLibraryParameter = constantVar.isAsmExportLibraryParameter();
         boolean isExportAsmLibraryReturn = constantVar.isAsmExportLibraryReturn();
-        return ( varExportAsmLibrary == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
+        return ( varExportAsmLibraryName == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
                 && !isImportAsmLibraryGlobal;
     }
 }

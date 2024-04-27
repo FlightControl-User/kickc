@@ -244,11 +244,11 @@ public class AsmLibrary extends AsmLine {
       else return false;
    }
 
-   private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibrary) {
-      String varExportAsmLibrary = constantVar.getExportAsmLibrary();
-      if(exportAsmLibrary != null) {
-         if(varExportAsmLibrary != null) {
-            return constantVar.getExportAsmLibrary().equals(exportAsmLibrary);
+   private boolean hasExportAsmLibrary(Variable constantVar, String exportAsmLibraryName) {
+      if(exportAsmLibraryName != null) {
+         String varExportAsmLibraryName = constantVar.getExportAsmLibraryName();
+         if(varExportAsmLibraryName != null) {
+            return varExportAsmLibraryName.equals(exportAsmLibraryName);
          } else {
             return false;
          }
