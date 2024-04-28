@@ -1048,7 +1048,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                if(initializer != null)
                   PrePostModifierHandler.addPreModifiers(this, initializer, declSource);
                RValue initValue = (initializer == null) ? null : (RValue) visit(initializer);
-               initValue = Initializers.constantify(initValue, new Initializers.ValueTypeSpec(effectiveType), program, declSource);
+               initValue = Initializers.constantify(initValue, new Initializers.ValueTypeSpec(effectiveType), variable.getDataSegment(), program, declSource);
                boolean isPermanent = ScopeRef.ROOT.equals(variable.getScope().getRef()) || variable.isPermanent();
                if(variable.isKindConstant() || (isPermanent && variable.isKindLoadStore() && Variable.MemoryArea.MAIN_MEMORY.equals(variable.getMemoryArea()) && initValue instanceof ConstantValue && !isStructMember && variable.getRegister() == null)) {
                   // Set initial value
