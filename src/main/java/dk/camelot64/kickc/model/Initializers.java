@@ -71,7 +71,7 @@ public class Initializers {
     * @param source The statement source (for error messages)
     * @return The constantified value. A {@link ConstantValue} is possible
     */
-   public static RValue constantify(RValue initValue, ValueTypeSpec typeSpec, Program program, StatementSource source) {
+   public static RValue constantify(RValue initValue, ValueTypeSpec typeSpec, String segmentData, Program program, StatementSource source) {
       // Remove any const/volatile qualifiers
       typeSpec = new ValueTypeSpec(typeSpec.getType().getQualified(false, false));
 
@@ -84,21 +84,21 @@ public class Initializers {
          final CastValue castValue = (CastValue) initValue;
          if(castValue.getValue() instanceof ValueList && castValue.getToType() instanceof SymbolTypeStruct) {
             final SymbolType toType = castValue.getToType();
-            final RValue constantSub = constantify(castValue.getValue(), new ValueTypeSpec(toType), program, source);
+            final RValue constantSub = constantify(castValue.getValue(), new ValueTypeSpec(toType), segmentData, program, source);
             if(constantSub instanceof ConstantValue) {
                return new ConstantCastValue(toType, (ConstantValue) constantSub);
             }
          }
       } else if(initValue instanceof UnionDesignator) {
-         initValue = constantifyUnion((UnionDesignator) initValue, (SymbolTypeStruct) typeSpec.getType(), program, source);
+         initValue = constantifyUnion((UnionDesignator) initValue, (SymbolTypeStruct) typeSpec.getType(), segmentData, program, source);
       } else if(initValue instanceof ValueList) {
          ValueList initList = (ValueList) initValue;
          if(typeSpec.getType() instanceof SymbolTypePointer && ((SymbolTypePointer) typeSpec.getType()).getArraySpec() != null) {
             // Type is an array
-            initValue = constantifyArray(initList, (SymbolTypePointer) typeSpec.getType(), program, source);
+            initValue = constantifyArray(initList, (SymbolTypePointer) typeSpec.getType(), segmentData, program, source);
          } else if(typeSpec.getType() instanceof SymbolTypeStruct) {
             // Type is a struct
-            initValue = constantifyStructOrUnion(initList, (SymbolTypeStruct) typeSpec.getType(), program, source);
+            initValue = constantifyStructOrUnion(initList, (SymbolTypeStruct) typeSpec.getType(), segmentData, program, source);
          } else {
             throw new CompileError("Value list cannot initialize type " + typeSpec.getType(), source);
          }
@@ -138,7 +138,7 @@ public class Initializers {
     * @param source The source line
     * @return The constantified value
     */
-   private static RValue constantifyUnion(UnionDesignator unionInit, SymbolTypeStruct structType, Program program, StatementSource source) {
+   private static RValue constantifyUnion(UnionDesignator unionInit, SymbolTypeStruct structType, String segmentData, Program program, StatementSource source) {
       StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
       Collection<Variable> memberDefinitions = structDefinition.getAllVars(false);
 
@@ -154,7 +154,7 @@ public class Initializers {
       if(memberDef==null)
          throw new CompileError( "Union member not found", source);
 
-      RValue constantifiedMemberValue = constantify(initValue, new ValueTypeSpec(memberDef.getType()), program, source);
+      RValue constantifiedMemberValue = constantify(initValue, new ValueTypeSpec(memberDef.getType()), segmentData, program, source);
       if(constantifiedMemberValue instanceof ConstantValue) {
          LinkedHashMap<SymbolVariableRef, ConstantValue> constMemberMap = new LinkedHashMap<>();
          constMemberMap.put(memberDef.getRef(), (ConstantValue) constantifiedMemberValue);
@@ -173,7 +173,7 @@ public class Initializers {
     * @param source The source line
     * @return The constantified value
     */
-   private static RValue constantifyStructOrUnion(ValueList valueList, SymbolTypeStruct structType, Program program, StatementSource source) {
+   private static RValue constantifyStructOrUnion(ValueList valueList, SymbolTypeStruct structType, String segmentData, Program program, StatementSource source) {
       // Recursively cast all sub-elements
       StructDefinition structDefinition = structType.getStructDefinition(program.getScope());
       Collection<Variable> memberDefinitions = structDefinition.getAllVars(false);
@@ -204,7 +204,7 @@ public class Initializers {
       for(int i = 0; i < structInitNeedSize; i++) {
          Variable memberDef = memberDefIt.next();
          RValue memberValue = valueIt.next();
-         RValue constantifiedMemberValue = constantify(memberValue, new ValueTypeSpec(memberDef.getType()), program, source);
+         RValue constantifiedMemberValue = constantify(memberValue, new ValueTypeSpec(memberDef.getType()), segmentData, program, source);
          constantifiedList.add(constantifiedMemberValue);
          if(constantifiedMemberValue instanceof ConstantValue)
             constMemberMap.put(memberDef.getRef(), (ConstantValue) constantifiedMemberValue);
@@ -229,7 +229,7 @@ public class Initializers {
     * @param source The source line
     * @return The constantified value
     */
-   private static RValue constantifyArray(ValueList valueList, SymbolTypePointer arrayType, Program program, StatementSource source) {
+   private static RValue constantifyArray(ValueList valueList, SymbolTypePointer arrayType, String segmentData, Program program, StatementSource source) {
       ArraySpec arraySpec = arrayType.getArraySpec();
       SymbolType elementType = arrayType.getElementType();
       // TODO: Handle array of array
@@ -237,7 +237,7 @@ public class Initializers {
       boolean allConst = true;
       List<RValue> constantifiedList = new ArrayList<>();
       for(RValue elementValue : valueList.getList()) {
-         RValue constantifiedElement = constantify(elementValue, elementTypeSpec, program, source);
+         RValue constantifiedElement = constantify(elementValue, elementTypeSpec, segmentData, program, source);
          constantifiedList.add(constantifiedElement);
          if(!(constantifiedElement instanceof ConstantValue))
             allConst = false;
@@ -248,7 +248,7 @@ public class Initializers {
          for(RValue rValue : constantifiedList) {
             constElementList.add((ConstantValue) rValue);
          }
-         return new ConstantArrayList(constElementList, elementType, arraySpec.getArraySize());
+         return new ConstantArrayList(constElementList, elementType, arraySpec.getArraySize(), segmentData);
       } else {
          // Convert to a ValueList with a cast to the pointer-type (throwing away the array size)
          return new CastValue(arrayType, new ValueList(constantifiedList));

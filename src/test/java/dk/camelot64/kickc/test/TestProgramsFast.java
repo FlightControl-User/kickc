@@ -4040,6 +4040,11 @@ public class TestProgramsFast extends TestPrograms {
    }
 
    @Test
+   public void testStringConstConsolidationSegmented() throws IOException {
+      compileAndCompare("string-const-consolidation-segmented.c");
+   }
+
+   @Test
    public void testStringConstConsolidationRoot() throws IOException {
       compileAndCompare("string-const-consolidation-root.c");
    }

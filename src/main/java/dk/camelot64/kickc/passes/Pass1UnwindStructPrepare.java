@@ -36,7 +36,7 @@ public class Pass1UnwindStructPrepare extends Pass2SsaOptimization {
                if(!(rValue instanceof ConstantValue) && lValueType instanceof SymbolTypeStruct) {
                   // TODO: Constantify all R-Values?
                   Initializers.ValueTypeSpec lValueTypeSpec = new Initializers.ValueTypeSpec(lValueType);
-                  RValue rValueConstantified = Initializers.constantify(rValue, lValueTypeSpec, getProgram(), assignment.getSource());
+                  RValue rValueConstantified = Initializers.constantify(rValue, lValueTypeSpec, getProgram().getScope().getSegmentData(), getProgram(), assignment.getSource());
                   if(!rValue.equals(rValueConstantified)) {
                      assignment.setrValue2(rValueConstantified);
                      getLog().append("Constantified RValue "+assignment.toString(getProgram(), false));
