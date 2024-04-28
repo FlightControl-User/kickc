@@ -22,10 +22,13 @@ public class ConstantArrayList implements ConstantArray {
    /** Array size (from declaration) */
    private ConstantValue size;
 
-   public ConstantArrayList(List<ConstantValue> list, SymbolType elementType, ConstantValue size) {
+   private String segmentData;
+
+   public ConstantArrayList(List<ConstantValue> list, SymbolType elementType, ConstantValue size, String segmentData) {
       this.list = list;
       this.elementType = elementType;
       this.size = size;
+      this.segmentData = segmentData;
    }
 
    @Override
@@ -39,6 +42,10 @@ public class ConstantArrayList implements ConstantArray {
 
    public List<ConstantValue> getElements() {
       return list;
+   }
+
+   public String getSegmentData() {
+      return segmentData;
    }
 
    @Override
