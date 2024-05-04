@@ -47,8 +47,9 @@ public class Pass4RegisterUpliftPotentialInitialize extends Pass2Base {
                registerPotentials.setPotentialRegisters(equivalenceClass, Arrays.asList(zpRegister));
             } else if(declaredRegister instanceof Registers.RegisterMainMem) {
                VariableRef varRef = ((Registers.RegisterMainMem) declaredRegister).getVariableRef();
+               Variable var = getProgram().getScope().getVar(varRef);
                Long address = ((Registers.RegisterMainMem) declaredRegister).getAddress();
-               Registers.RegisterMainMem memRegister = new Registers.RegisterMainMem(varRef, bytes, address, true);
+               Registers.RegisterMainMem memRegister = new Registers.RegisterMainMem(varRef, bytes, address, true, var.isAsmLibraryImport());
                registerPotentials.setPotentialRegisters(equivalenceClass, Arrays.asList(memRegister));
             } else {
                registerPotentials.setPotentialRegisters(equivalenceClass, Arrays.asList(declaredRegister));

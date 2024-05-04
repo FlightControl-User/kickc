@@ -78,11 +78,15 @@ public class Registers {
       /** True if the address of the register is declared in the code (non-relocatable) */
       private boolean addressHardcoded;
 
-      public RegisterMainMem(VariableRef variableRef, int bytes, Long address, boolean addressHardcoded) {
+      /** True if the register is related to an import library. The parameters and return value of an import library cannot be used for coalescing */
+      private boolean isAsmLibraryImport;
+
+      public RegisterMainMem(VariableRef variableRef, int bytes, Long address, boolean addressHardcoded, boolean isAsmLibraryImport) {
          this.variableRef = variableRef;
          this.bytes = bytes;
          this.address = address;
          this.addressHardcoded = addressHardcoded;
+         this.isAsmLibraryImport = isAsmLibraryImport;
       }
 
       public VariableRef getVariableRef() {
@@ -120,6 +124,10 @@ public class Registers {
       @Override
       public boolean isHardware() {
          return false;
+      }
+
+      public boolean isAsmLibraryImport() {
+         return isAsmLibraryImport;
       }
 
       @Override
