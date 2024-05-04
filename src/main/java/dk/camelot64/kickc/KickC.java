@@ -482,15 +482,21 @@ public class KickC implements Callable<Integer> {
 
          if(assemble || emulator != null) {
             Path kasmLogPath = program.getOutputFileManager().getOutputFile("klog");
-            System.out.println("Assembling to " + outputBinaryFilePath.toString());
             List<String> assembleCommand = new ArrayList<>();
             assembleCommand.add(asmPath.toString());
             assembleCommand.add("-log");
             assembleCommand.add(kasmLogPath.toString());
             final String linkScriptBody = program.getTargetPlatform().getLinkScriptBody();
-            if(!linkScriptBody.contains(".file") && !linkScriptBody.contains(".disk")) {
-               assembleCommand.add("-o");
-               assembleCommand.add(outputBinaryFilePath.toString());
+            if(program.getAsmLibraryName() == null) {
+               if (!linkScriptBody.contains(".file") && !linkScriptBody.contains(".disk")) {
+                  assembleCommand.add("-o");
+                  assembleCommand.add(outputBinaryFilePath.toString());
+               }
+               System.out.println("Assembling to " + outputBinaryFilePath.toString());
+            } else {
+               // #820/47 - Do not generate a .prg for asm libraries.
+               System.out.println("Assembling to library.");
+               assembleCommand.add("-binfile");
             }
             assembleCommand.add("-vicesymbols");
             assembleCommand.add("-showmem");
