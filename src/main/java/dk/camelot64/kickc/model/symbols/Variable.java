@@ -352,6 +352,13 @@ public class Variable implements Symbol {
       return asmImportLibrary != null ? asmImportLibrary.getAsm() : null;
    }
 
+   public boolean isAsmLibraryImport() {
+      return asmImportLibrary != null;
+   }
+
+   public boolean isAsmLibraryExport() {
+      return asmExportLibrary != null;
+   }
 
    public boolean isKindIntermediate() {
       return Kind.INTERMEDIATE.equals(getKind());

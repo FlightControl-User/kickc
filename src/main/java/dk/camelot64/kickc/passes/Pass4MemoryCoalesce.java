@@ -208,6 +208,15 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
             return false;
       }
 
+      // 820/46 - Don't coalesce if one of the registers represents
+      // a return value or a parameter from an asm import library.
+      if(register1 instanceof Registers.RegisterMainMem regMem && regMem.isAsmLibraryImport()) {
+         return false;
+      }
+      if(register2 instanceof Registers.RegisterMainMem regMem && regMem.isAsmLibraryImport()) {
+            return false;
+      }
+
       // #820/27 - Check for imported .asm libraries if the register memory areas are hardcoded.
       // And coalesce only when these hardcoded memory areas are equal.
       if(register1 instanceof Registers.RegisterZpMem && register2 instanceof Registers.RegisterZpMem) {
