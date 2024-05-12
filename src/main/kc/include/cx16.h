@@ -12,7 +12,7 @@
  *
  */
 
-
+#pragma once
 
 #ifndef __CX16__
 #error "Target platform must be cx16"

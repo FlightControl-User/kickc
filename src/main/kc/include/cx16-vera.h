@@ -3,6 +3,8 @@
 ///
 /// https://github.com/commanderx16/x16-docs/blob/master/VERA%20Programmer's%20Reference.md
 
+#pragma once
+
 // Location of default PETSCII character tiles in the VERA
 unsigned int const VERA_PETSCII_TILE = 0xF000;
 unsigned int const VERA_PETSCII_TILE_SIZE = 0x0800;
