@@ -184,8 +184,20 @@ public class AsmLibrary extends AsmLine {
       boolean isStackCall = callingConvention == Procedure.CallingConvention.STACK_CALL;
       signature.append("extern ");
       signature.append(callingConvention.getName()).append(" ");
+
+      // Add asm import directive.
       signature.append("__asm_import(\"").append(this.getAsmLibraryName()).append("\") ");
 
+      // Add banking directive, if any.
+      if(!procedure.getBank().bankArea().isEmpty()) {
+         signature.append("__bank( ");
+         signature.append(procedure.getBank().bankArea());
+         signature.append(", " );
+         signature.append(procedure.getBank().bankNumber());
+         signature.append(" ) ");
+      }
+
+      // Add reserved zero-page registers, if any.
       Set<String> zpSet = generateZP(new HashSet<String>(), procedure.getRef(), program);
       if(!zpSet.isEmpty()) {
          String zpDelimited = String.join(",", zpSet);
