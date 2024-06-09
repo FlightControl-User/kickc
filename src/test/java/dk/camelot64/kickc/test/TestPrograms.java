@@ -137,7 +137,7 @@ public class TestPrograms {
 
    private void testFile(String fileName, Integer upliftCombinations, CompileLog compileLog) {
       System.out.println("Testing output for " + fileName);
-      Compiler compiler = new Compiler();
+      Compiler compiler = new Compiler(new Program());
       //compiler.enableZeroPageCoalesce();
       compiler.setWarnFragmentMissing(true);
       compiler.setAsmFragmentBaseFolder(new File("src/main/fragment/").toPath());

@@ -8,6 +8,7 @@ import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
+import dk.camelot64.kickc.model.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.values.LabelRef;
@@ -141,6 +142,11 @@ public class Program {
    private final Map<String, AsmExportLibrary> asmExportLibraries;
 
 
+   /**
+    * Contains the resulting object file, generated for linkage.
+    */
+   private final LinkObjectFile linkObjectFile;
+
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
    public Program() {
       this.outputFileManager = new OutputFileManager();
@@ -159,6 +165,7 @@ public class Program {
       this.currentPath = new File(".").toPath();
       this.asmLibraryNamespace = false;
       this.asmLibraryNamespaceSymbols = new HashMap<>();
+      this.linkObjectFile = new LinkObjectFile(this);
    }
 
    /**
@@ -330,15 +337,31 @@ public class Program {
       return includePaths;
    }
 
+   public void addIncludePath(String path) {
+      getIncludePaths().add(path);
+   }
+
    public List<String> getLibraryPaths() {
       return libraryPaths;
+   }
+
+   public void addLibraryPath(String path) {
+      getLibraryPaths().add(path);
    }
 
    public List<String> getTargetPlatformPaths() {
       return targetPlatformPaths;
    }
 
+   public void addTargetPlatformPath(String path) {
+      getTargetPlatformPaths().add(path);
+   }
+
    public List<String> getAsmLibraryPaths() { return asmLibraryPaths; }
+
+   public void addAsmLibraryPath(String path) {
+      getAsmLibraryPaths().add(path);
+   }
 
    public List<String> getLoadedFiles() {
       return loadedFiles;
@@ -915,5 +938,8 @@ public class Program {
       this.asmLibraryNamespaceSymbols = asmLibraryNamespaceSymbols;
    }
 
+   public LinkObjectFile getObjectFile() {
+      return linkObjectFile;
+   }
 
 }

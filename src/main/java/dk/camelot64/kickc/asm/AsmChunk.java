@@ -74,6 +74,10 @@ public class AsmChunk {
       lines.add(line);
    }
 
+   public void addChunk(AsmChunk asmChunk) {
+      lines.addAll(asmChunk.lines);
+   }
+
    public CpuClobber getClobberOverwrite() {
       return clobberOverwrite;
    }

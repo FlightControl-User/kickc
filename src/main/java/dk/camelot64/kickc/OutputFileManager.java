@@ -132,6 +132,14 @@ public class OutputFileManager {
    }
 
    /**
+    * #834/x
+    * @return The path to the object (.o) file that is generated when creating an .asm export library.
+    */
+   public Path getObjectFile() {
+      return getOutputFile(getOutputDirectory(), "", "o");
+   }
+
+   /**
     * Get the output file name with a specific extension
     *
     * @return The output file with the specified extension

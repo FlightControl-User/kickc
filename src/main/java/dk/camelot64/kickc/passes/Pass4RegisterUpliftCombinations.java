@@ -109,7 +109,7 @@ public class Pass4RegisterUpliftCombinations extends Pass2Base {
       // Generate ASM
       try {
          program.clearPhiTransitions();
-         new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+         new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmLibraryName(), null);
       } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
          unknownFragments.add(e.getFragmentSignature());
          if(program.getLog().isVerboseUplift()) {

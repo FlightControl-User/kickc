@@ -159,9 +159,7 @@ unsigned char wherey(void) {
 // Moves the cursor forward. Scrolls the entire screen if needed
 void cputc(char c) {
 
-    if(c=='\n') {
-        cputln();
-    } else {
+    if(c!='\n') {
 
 #ifdef __CONIO_BSOUT
         cbm_k_plot_set(0,0);
@@ -193,6 +191,8 @@ void cputc(char c) {
                 __conio.offset++;
             }
         }
+    } else {
+        cputln();
     }
 }
 

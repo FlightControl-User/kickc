@@ -53,6 +53,7 @@ public class AsmProgram {
       this.stash = new ArrayList<>();
    }
 
+
    public TargetCpu getTargetCpu() {
       return targetCpu;
    }
@@ -61,11 +62,14 @@ public class AsmProgram {
       return chunks;
    }
 
-   public AsmChunk startChunk(ScopeRef scopeRef, Integer statementIndex, String source) {
+   public AsmChunk startChunk(ScopeRef scopeRef, Integer statementIndex, String source, AsmChunks asmChunks) {
       AsmChunk chunk = new AsmChunk(nextChunkIndex++, scopeRef, statementIndex, source);
       chunks.add(chunk);
+      if(asmChunks != null)
+         asmChunks.addChunk(chunk);
       return chunk;
    }
+
 
    public AsmChunk getCurrentChunk() {
       return chunks.get(chunks.size() - 1);
@@ -143,9 +147,9 @@ public class AsmProgram {
     *
     * @param program
     */
-   public void addNamespaceBegin(Program program) {
+   public void addNamespaceBegin(Program program, String namespace) {
       program.setAsmLibraryNamespace(true);
-      addLine(new AsmNamespaceBegin(program.getAsmLibraryLabel()));
+      addLine(new AsmNamespaceBegin(namespace));
    }
 
    /** #820/1 - Handle end namespace for the .asm library.

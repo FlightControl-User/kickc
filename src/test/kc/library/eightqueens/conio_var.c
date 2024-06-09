@@ -20,7 +20,7 @@
 #pragma asm_export(cpeekc, cpeekcxy)
 
 #pragma calling(__stackcall)
-#pragma asm_export(cputc )
+#pragma asm_export(cputc)
 
 #pragma calling(__phicall)
 

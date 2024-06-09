@@ -25,7 +25,11 @@ import java.util.Map;
  */
 public class Compiler {
 
-   private Program program;
+   private final Program program;
+
+   public Compiler(Program program) {
+      this.program = program;
+   }
 
    /** The number of combinations to test when uplifting variables into registers. */
    private int upliftCombinations = 100;
@@ -50,10 +54,6 @@ public class Compiler {
 
    /** The initial calling convention to use when compiling (from command line parameter). */
    private Procedure.CallingConvention callingConvention;
-
-   public Compiler() {
-      this.program = new Program();
-   }
 
    public Program getProgram() {
       return program;
@@ -117,22 +117,6 @@ public class Compiler {
 
    public CompileLog getLog() {
       return program.getLog();
-   }
-
-   public void addIncludePath(String path) {
-      program.getIncludePaths().add(path);
-   }
-
-   public void addLibraryPath(String path) {
-      program.getLibraryPaths().add(path);
-   }
-
-   public void addTargetPlatformPath(String path) {
-      program.getTargetPlatformPaths().add(path);
-   }
-
-   public void addAsmLibraryPath(String path) {
-      program.getAsmLibraryPaths().add(path);
    }
 
    /**
@@ -685,7 +669,7 @@ public class Compiler {
       new Pass4RegistersFinalize(program).allocate(true, false);
 
       // Initial Code generation
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmLibraryName(), null);
       //getLog().append("\nINITIAL ASM");
       //getLog().append("Target platform is " + program.getTargetPlatform().getName() + " / " + program.getTargetCpu().getName().toUpperCase(Locale.ENGLISH));
       //getLog().append(program.getAsm().toString(new AsmProgram.AsmPrintState(true), program));
@@ -741,7 +725,7 @@ public class Compiler {
 
       // Final ASM code generation before optimization
       program.clearPhiTransitions();
-      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate();
+      new Pass4CodeGeneration(program, false, program.isWarnFragmentMissing()).generate(program.getAsmLibraryName(), program.getObjectFile());
       new Pass4AssertNoCpuClobber(program).check();
 
       // Remove unnecessary register savings from interrupts {@link InterruptType#HARDWARE_NOCLOBBER}
