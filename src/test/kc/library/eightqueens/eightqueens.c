@@ -15,21 +15,21 @@
 // when the conio_var_asm.h is included for those protyped .asm library functions.
 // #include <conio.h>
 
-#define QUEENS 8
+#define QUEENS 10
 #define PRINT_SOLUTIONS
 
 // The board. board[i] holds the column position of the queen on row i. 
-char board[20];
+char board[80];
 
 // The number of found solutions
-unsigned long count = 0; 
+unsigned int count = 0;
 
 void main() {
   clrscr();
   printf(" - n queens problem using backtracking -");
   printf("\nnumber of queens:%u",QUEENS);
   queens();
-  printf("\n\nsolutions: %lu\n",count);
+  printf("\n\nsolutions: %u\n",count);
   while(!kbhit()) ;
 }
 
@@ -101,7 +101,7 @@ inline char diff(char a, char b) {
 // Print the board with a legal placement.
 void print() {
   gotoxy(0,5);
-  printf("\n#%lu:\n ",count);
+  printf("\n#%u:\n ",count);
   for(char i=1;i<=QUEENS;++i)
     printf("%x",i);
   for(char i=1;i<=QUEENS;++i) {

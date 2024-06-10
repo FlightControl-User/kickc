@@ -179,7 +179,11 @@ public class Linker {
             LinkGlobals globals = linkObjectFile.parseGlobals();
             linkFiles.addFile(oFile.getFileName().toFile().getName(), init, upstart, procedures, globals, libraryName);
         }
-        LinkNode node = linkGraph.buildCallGraph("__start");
+        String main = "main";
+        if(linkGraph.getProcedures().getProcedure("__start") != null) {
+            main = "__start";
+        }
+        LinkNode node = linkGraph.buildCallGraph(main);
         // Now we traverse the node and allocate zeropage for each procedure that requires it.
         List<LinkProcedures> procedureLevels = linkGraph.levelOrderTraversal("__start");
         int maxZp = allocateProcedureZp(procedureLevels, program.getTargetPlatform());

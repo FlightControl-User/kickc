@@ -1,33 +1,20 @@
 package dk.camelot64.kickc.model.linker;
 
-import dk.camelot64.cpufamily6502.CpuClobber;
-import dk.camelot64.kickc.asm.AsmProgram;
-import dk.camelot64.kickc.model.TargetPlatform;
-import dk.camelot64.kickc.model.values.ScopeRef;
-
 import java.util.*;
 
 public class LinkGraph {
-    private LinkProcedures linkProcedures;
-    private LinkProcedureCalls procedureCalls;
-    private Map<String, LinkNode> nodeMap;
+    private final LinkProcedures linkProcedures;
+    private final LinkProcedureCalls procedureCalls;
+    private final Map<String, LinkNode> nodeMap;
 
     public LinkGraph() {
         this.linkProcedures = new LinkProcedures();
         this.procedureCalls = new LinkProcedureCalls();
-        this.nodeMap = new HashMap<String, LinkNode>();
-    }
-
-    public LinkProcedureCalls getProcedureCalls() {
-        return procedureCalls;
+        this.nodeMap = new HashMap<>();
     }
 
     public Map<String, LinkNode> getNodeMap() {
         return nodeMap;
-    }
-
-    public void addProcedure(String procedureName, LinkProcedures calledProcedureNames) {
-        procedureCalls.addProcedureCalls(procedureName, calledProcedureNames);
     }
 
     public void addProcedureCalls(LinkProcedureCalls procedureCalls) {
@@ -42,8 +29,8 @@ public class LinkGraph {
         }
     }
 
-    public void setProcedureCalls(LinkProcedureCalls procedureCalls) {
-        this.procedureCalls = procedureCalls;
+    public LinkProcedures getProcedures() {
+        return this.linkProcedures;
     }
 
     public LinkNode buildCallGraph(String rootFunction) {
@@ -56,19 +43,21 @@ public class LinkGraph {
         }
 
         LinkProcedure procedure = linkProcedures.getProcedure(functionName);
-        procedure.setCalled(true);
-        LinkNode node = new LinkNode(procedure);
-        nodeMap.put(functionName, node);
+        if(procedure != null) {
+            procedure.setCalled(true);
+            LinkNode node = new LinkNode(procedure);
+            nodeMap.put(functionName, node);
 
-        LinkProcedures called = procedureCalls.getProceduresCalled(functionName);
-        if (called != null) {
-            for (String calledFunction : called.getProcedureNames()) {
-                LinkNode childNode = buildCallGraphRecursive(calledFunction);
-                node.addCalledFunction(childNode);
+            LinkProcedures called = procedureCalls.getProceduresCalled(functionName);
+            if (called != null) {
+                for (String calledFunction : called.getProcedureNames()) {
+                    LinkNode childNode = buildCallGraphRecursive(calledFunction);
+                    node.addCalledFunction(childNode);
+                }
             }
+            return node;
         }
-
-        return node;
+        return null;
     }
 
     // New method for level-order traversal
