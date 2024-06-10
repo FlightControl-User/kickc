@@ -1,13 +1,16 @@
 package dk.camelot64.kickc.model.linker;
 
+import dk.camelot64.kickc.asm.AsmChunk;
+
 import java.util.HashMap;
 import java.util.Set;
 
 public class LinkGlobals {
     HashMap<String, Integer> ZPs;
     String asmBegin;
-    String asmInit;
-    String asmData;
+    String asmConstants;
+    String asmVariables;
+    String asmEnd;
 
     public LinkGlobals() {
         this.ZPs = new HashMap<>();
@@ -33,24 +36,32 @@ public class LinkGlobals {
         this.asmBegin = asmBegin;
     }
 
-    public void setAsmInit(String asmInit) {
-        this.asmInit = asmInit;
+    public void setAsmEnd(String asmEnd) {
+        this.asmEnd = asmEnd;
     }
 
-    public void setAsmData(String asmData) {
-        this.asmData = asmData;
+    public void setAsmConstants(String asmConstants) {
+        this.asmConstants = asmConstants;
+    }
+
+    public void setAsmVariables(String asmVariables) {
+        this.asmVariables = asmVariables;
     }
 
     public String getAsmBegin() {
         return asmBegin;
     }
 
-    public String getAsmInit() {
-        return asmInit;
+    public String getAsmConstants() {
+        return asmConstants;
     }
 
-    public String getAsmData() {
-        return asmData;
+    public String getAsmVariables() {
+        return asmVariables;
+    }
+
+    public String getAsmEnd() {
+        return asmEnd;
     }
 }
 

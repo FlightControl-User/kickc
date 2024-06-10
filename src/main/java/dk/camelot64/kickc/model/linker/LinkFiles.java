@@ -8,14 +8,12 @@ public class LinkFiles {
     Map<String, LinkProcedures> procedures;
     Map<String, String> libraries;
     Map<String, LinkGlobals> globals;
-    Map<String, String> init;
     Map<String, String> upstart;
 
     public LinkFiles() {
         procedures = new HashMap<>();
         libraries = new HashMap<>();
         globals = new HashMap<>();
-        init = new HashMap<>();
         upstart = new HashMap<>();
     }
 
@@ -23,7 +21,6 @@ public class LinkFiles {
         this.globals.put(fileName, globals);
         this.procedures.put(fileName, procedures);
         this.libraries.put(fileName, libraryName);
-        this.init.put(fileName, init);
         this.upstart.put(fileName, upstart);
     }
 
@@ -43,11 +40,8 @@ public class LinkFiles {
         return procedures.keySet();
     }
 
-    public String getInit(String fileName) {
-        return init.get(fileName);
-    }
-
     public String getUpstart(String fileName) {
         return upstart.get(fileName);
     }
+
 }

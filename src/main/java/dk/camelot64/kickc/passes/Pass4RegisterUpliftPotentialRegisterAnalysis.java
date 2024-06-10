@@ -164,9 +164,9 @@ public class Pass4RegisterUpliftPotentialRegisterAnalysis extends Pass2Base {
          combination.allocate(getProgram());
          // Generate ASM
          AsmProgram asm = new AsmProgram(getProgram().getTargetCpu());
-         asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(getProgram(), false), null);
+         asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(getProgram(), false));
          try {
-            (new Pass4CodeGeneration(getProgram(), false, false)).generateStatementAsm(asm, null, block, statement, false);
+            (new Pass4CodeGeneration(getProgram(), false, false)).generateStatementAsm(asm, block, statement, false);
          } catch(AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
             unknownFragments.add(e.getFragmentSignature());
             StringBuilder msg = new StringBuilder();

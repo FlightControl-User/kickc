@@ -58,15 +58,13 @@ public class AsmProgram {
       return targetCpu;
    }
 
-   public Collection<AsmChunk> getChunks() {
+   public List<AsmChunk> getChunks() {
       return chunks;
    }
 
-   public AsmChunk startChunk(ScopeRef scopeRef, Integer statementIndex, String source, AsmChunks asmChunks) {
+   public AsmChunk startChunk(ScopeRef scopeRef, Integer statementIndex, String source) {
       AsmChunk chunk = new AsmChunk(nextChunkIndex++, scopeRef, statementIndex, source);
       chunks.add(chunk);
-      if(asmChunks != null)
-         asmChunks.addChunk(chunk);
       return chunk;
    }
 
@@ -343,6 +341,7 @@ public class AsmProgram {
       }
       return null;
    }
+
 
    /**
     * Get information about the size of the program

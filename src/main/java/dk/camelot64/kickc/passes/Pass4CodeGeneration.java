@@ -103,30 +103,22 @@ public class Pass4CodeGeneration {
         return false;
     }
 
-    public void generate(String asmLibraryName, LinkObjectFile linkObjectFile) {
+    public void generate(String asmLibraryName) {
         AsmProgram asm = new AsmProgram(program.getTargetCpu());
 
         ScopeRef currentScope = ScopeRef.ROOT;
-
-        // Initialization chunks for object file.
-        AsmChunks asmChunksInit = new AsmChunks();
-        asm.startChunk(currentScope, null, null, asmChunksInit);
-
-        // Add file level comments
-        asm.startChunk(currentScope, null, "File Comments", asmChunksInit);
-        generateComments(asm, program.getMainFileComments());
 
         if(linkObjectFile != null && asmLibraryName != null)
             linkObjectFile.addLibrary(asmLibraryName);
 
         // #820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
         if (program.getAsmLibraryName() != null) {
-            asm.startChunk(currentScope, null, "Library", null);
+            asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program, program.getAsmLibraryLabel());
         }
 
         AsmChunks asmChunksUpstart = new AsmChunks();
-        asm.startChunk(currentScope, null, "Upstart", asmChunksUpstart);
+        asm.startChunk(currentScope, null, "Upstart");
 
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
@@ -161,25 +153,18 @@ public class Pass4CodeGeneration {
             asm.addInlinedKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
         }
 
-        if(linkObjectFile != null) {
-            linkObjectFile.addTargetPlatform();
-            linkObjectFile.addCallGraph();
-            linkObjectFile.addInit(asmChunksInit);
-            linkObjectFile.addUpstart(asmChunksUpstart);
-        }
+        asm.startChunk(currentScope, null, "start-assembler");
+
+        // Add file level comments
+        asm.startChunk(currentScope, null, "File Comments");
+        generateComments(asm, program.getMainFileComments());
 
         // Generate global ZP labels
-        AsmChunks asmChunksGlobalBegin = new AsmChunks();
-        AsmChunks asmChunksGlobalInit = new AsmChunks();
-        asm.startChunk(currentScope, null, "Global Constants & labels", asmChunksGlobalBegin);
-        addZPLabels(asm, null, currentScope, null);
-        addConstantsAndLabels(asm, asmChunksGlobalInit, currentScope, null);
+        asm.startChunk(currentScope, null, "Global constants and variables");
+        addConstantsAndLabels(asm, currentScope, null);
+        addZeroPage(asm, currentScope, null);
 
         Procedure oldProcedure = null;
-        AsmChunks asmChunksProcedureBegin = new AsmChunks();
-        AsmChunks asmChunksProcedureZp = new AsmChunks();
-        AsmChunks asmChunksProcedureBody = new AsmChunks();
-        AsmChunks asmChunksSegmentCode = new AsmChunks();
         for (Graph.Block block : getGraph().getAllBlocks()) {
             /** #820 - Reworked the code generation, avoiding code to be generated
              * for procedures which are external. These must be included through linkage.
@@ -191,12 +176,6 @@ public class Pass4CodeGeneration {
                 if (oldProcedure != null && generateProcedure(oldProcedure)) {
                     // The current block is in a different scope. End the old scope.
                     generateScopeEnding(asm, currentScope);
-                    if(linkObjectFile != null)
-                        linkObjectFile.addProcedure(currentScope, oldProcedure, asmChunksProcedureBegin, asmChunksProcedureZp, asmChunksProcedureBody, asmChunksSegmentCode );
-                    asmChunksProcedureBegin = new AsmChunks();
-                    asmChunksProcedureZp = new AsmChunks();
-                    asmChunksProcedureBody = new AsmChunks();
-                    asmChunksSegmentCode = new AsmChunks();
                 }
                 currentScope = block.getScope();
                 oldProcedure = procedure;
@@ -206,11 +185,11 @@ public class Pass4CodeGeneration {
                         currentCodeSegmentName = procedure.getSegmentCode();
                     }
                     // Segment code chunk.
-                    asm.startChunk(currentScope, null, "code segment", asmChunksSegmentCode);
+                    asm.startChunk(currentScope, null, "code segment");
                     setCurrentSegment(currentCodeSegmentName, asm);
 
                     //  Procedure begin chunk.
-                    asm.startChunk(currentScope, null, block.getLabel().getFullName(), asmChunksProcedureBegin);
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
 
                     // Add any procedure comments
                     if (program.isProcedureEntry(block)) {
@@ -223,35 +202,35 @@ public class Pass4CodeGeneration {
                     asm.addScopeBegin(AsmFormat.asmFix(block.getLabel().getFullName()));
 
                     // Add all ZP labels for the scope
-                    addZPLabels(asm, null, currentScope, null);
-                    addConstantsAndLabels(asm, asmChunksProcedureZp, currentScope, null);
+                    addConstantsAndLabels(asm, currentScope, null);
+                    addZeroPage(asm,currentScope, null);
                 }
             }
 
             if (generateProcedure(procedure)) {
                 generateComments(asm, block.getComments());
                 // Generate entry points (if needed)
-                genBlockEntryPoints(asm, asmChunksProcedureBody, block);
+                genBlockEntryPoints(asm, block);
 
                 if (program.isProcedureEntry(block)) {
                     // Generate interrupt entry if needed
                     if (procedure != null && procedure.getInterruptType() != null) {
-                        generateInterruptEntry(asm, asmChunksProcedureBody, procedure);
+                        generateInterruptEntry(asm, procedure);
                     }
                 } else {
                     // Generate label for block inside procedure
-                    asm.startChunk(currentScope, null, block.getLabel().getFullName(), asmChunksProcedureBody);
+                    asm.startChunk(currentScope, null, block.getLabel().getFullName());
                     asm.addLabel(AsmFormat.asmFix(block.getLabel().getLocalName()));
                 }
                 // Generate statements
-                genStatements(asm, asmChunksProcedureBody, block);
+                genStatements(asm, block);
                 // Generate exit
                 Graph.Block defaultSuccessor = getGraph().getDefaultSuccessor(block);
                 if (defaultSuccessor != null) {
                     if (defaultSuccessor.hasPhiBlock()) {
                         PhiTransitions.PhiTransition transition = getTransitions(defaultSuccessor).getTransition(block);
                         if (!transitionIsGenerated(transition)) {
-                            genBlockPhiTransition(asm, asmChunksProcedureBody, block, defaultSuccessor, defaultSuccessor.getScope());
+                            genBlockPhiTransition(asm, block, defaultSuccessor, defaultSuccessor.getScope());
                             String label = AsmFormat.asmFix(defaultSuccessor.getLabel().getLocalName());
                             asm.addInstruction("JMP", CpuAddressingMode.ABS, label, false);
                         } else {
@@ -269,28 +248,27 @@ public class Pass4CodeGeneration {
         if (oldProcedure != null && generateProcedure(oldProcedure)) {
             // The current block is in a different scope. End the old scope.
             generateScopeEnding(asm, currentScope);
-            if(linkObjectFile != null)
-                linkObjectFile.addProcedure(currentScope, oldProcedure, asmChunksProcedureBegin, asmChunksProcedureZp, asmChunksProcedureBody, asmChunksSegmentCode);
         }
 
-        AsmChunks asmChunksGlobalData = new AsmChunks();
         if (program.getAsmLibraryName() == null) {
-            asm.startChunk(ScopeRef.ROOT, null, "File Data Internal or Ignore", asmChunksGlobalData);
+            asm.startChunk(ScopeRef.ROOT, null, "File Data Internal or Ignore");
             addData(asm, ScopeRef.ROOT, null);
             addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
         } else {
             // #820/34 - Export the global data, but when the compilation is an .asm export library.
-            asm.startChunk(ScopeRef.ROOT, null, "Exported Global Data", asmChunksGlobalData);
+            asm.startChunk(ScopeRef.ROOT, null, "Exported Global Data");
             // Add the global data elements for the ROOT scope of the .asm library.
             addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
             addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
-            // #820/24 - Close the namespace of the asm library.
-            asm.startChunk(ScopeRef.ROOT, null, "End Namespace", null);
-            asm.addNamespaceEnd(program);
         }
 
-        if(linkObjectFile != null)
-            linkObjectFile.addGlobals(ScopeRef.ROOT, asmChunksGlobalBegin, asmChunksGlobalInit, asmChunksGlobalData);
+        asm.startChunk(ScopeRef.ROOT, null, "end-assembler");
+
+        if (program.getAsmLibraryName() != null) {
+            // #820/24 - Close the namespace of the asm library.
+            asm.startChunk(ScopeRef.ROOT, null, "End Namespace");
+            asm.addNamespaceEnd(program);
+        }
 
         // #820/25 - .asm library #import stub code.
         generateImportAsmLibraries(asm, program);
@@ -567,8 +545,8 @@ public class Pass4CodeGeneration {
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addZPLabels(AsmProgram asm, AsmChunks asmChunks, ScopeRef scopeRef, String exportAsmLibrary) {
-        asm.startChunk(scopeRef, null, null, asmChunks);
+    private void addZeroPage(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
+        asm.startChunk(scopeRef, null, "variables-zero-page");
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
 
@@ -601,11 +579,12 @@ public class Pass4CodeGeneration {
      * @param asm      The ASM program
      * @param scopeRef The scope
      */
-    private void addConstantsAndLabels(AsmProgram asm, AsmChunks asmChunks, ScopeRef scopeRef, String exportAsmLibrary) {
-        asm.startChunk(scopeRef, null, null, asmChunks);
+    private void addConstantsAndLabels(AsmProgram asm, ScopeRef scopeRef, String exportAsmLibrary) {
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
         Collection<Variable> scopeConstants = scope.getAllConstants(false);
+
+        asm.startChunk(scopeRef, null, "constants");
 
         // First add all constants without data that can become constants in KickAsm
         for (Variable constantVar : scopeConstants) {
@@ -663,6 +642,7 @@ public class Pass4CodeGeneration {
         }
 
         // Add labels for memory variables without data
+        asm.startChunk(scopeRef, null, "variables");
         Collection<Variable> scopeVars = scope.getAllVariables(false);
         for (Variable scopeVar : scopeVars) {
             Registers.Register register = scopeVar.getAllocation();
@@ -1044,13 +1024,13 @@ public class Pass4CodeGeneration {
         }
     }
 
-    private void genStatements(AsmProgram asm, AsmChunks asmChunks, Graph.Block block) {
+    private void genStatements(AsmProgram asm, Graph.Block block) {
         Iterator<Statement> statementsIt = block.getStatements().iterator();
         while (statementsIt.hasNext()) {
             Statement statement = statementsIt.next();
             if (!(statement instanceof StatementPhiBlock)) {
                 try {
-                    generateStatementAsm(asm, asmChunks, block, statement, true);
+                    generateStatementAsm(asm, block, statement, true);
                 } catch (AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
                     StatementSource statementSource = statement.getSource();
                     if (warnFragmentMissing) {
@@ -1077,8 +1057,8 @@ public class Pass4CodeGeneration {
      * @param block     The block containing the statement
      * @param statement The statement to generate ASM code for
      */
-    void generateStatementAsm(AsmProgram asm, AsmChunks asmChunks, Graph.Block block, Statement statement, boolean genCallPhiEntry) {
-        asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(program, verboseAliveInfo), asmChunks);
+    void generateStatementAsm(AsmProgram asm, Graph.Block block, Statement statement, boolean genCallPhiEntry) {
+        asm.startChunk(block.getScope(), statement.getIndex(), statement.toString(program, verboseAliveInfo));
         generateComments(asm, statement.getComments());
         if (!(statement instanceof StatementPhiBlock)) {
             if (statement instanceof StatementAssignment) {
@@ -1117,7 +1097,7 @@ public class Pass4CodeGeneration {
                             if (transitionIsGenerated(transition)) {
                                 throw new InternalError("Error! JSR transition already generated. Must modify PhiTransitions code to ensure this does not happen.");
                             }
-                            genBlockPhiTransition(asm, asmChunks, block, callSuccessor, block.getScope());
+                            genBlockPhiTransition(asm, block, callSuccessor, block.getScope());
                         }
                     }
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
@@ -1190,7 +1170,7 @@ public class Pass4CodeGeneration {
                 if (procedure == null || procedure.getInterruptType() == null) {
                     asm.addInstruction("rts", CpuAddressingMode.NON, null, false);
                 } else {
-                    generateInterruptExit(asm, asmChunks, procedure);
+                    generateInterruptExit(asm, procedure);
                 }
             } else if (statement instanceof StatementAsm) {
                 StatementAsm statementAsm = (StatementAsm) statement;
@@ -1265,7 +1245,7 @@ public class Pass4CodeGeneration {
      * @param asm       The assembler to generate code into
      * @param procedure The interrupt procedure
      */
-    private void generateInterruptEntry(AsmProgram asm, AsmChunks asmChunks, Procedure procedure) {
+    private void generateInterruptEntry(AsmProgram asm, Procedure procedure) {
         final String interruptType = procedure.getInterruptType().toLowerCase();
         AsmFragmentInstanceSpec entryFragment;
         String entryName;
@@ -1277,7 +1257,7 @@ public class Pass4CodeGeneration {
             entryName = entryFragment.getSignature();
         }
         try {
-            asm.startChunk(procedure.getRef(), null, "interrupt(" + entryName + ")", asmChunks);
+            asm.startChunk(procedure.getRef(), null, "interrupt(" + entryName + ")");
             AsmFragmentCodeGenerator.generateAsm(asm, entryFragment, program);
         } catch (AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
             throw new CompileError("Interrupt type not supported " + procedure.getInterruptType() + " int " + procedure + "\n" + e.getMessage());
@@ -1290,7 +1270,7 @@ public class Pass4CodeGeneration {
      * @param asm       The assembler to generate code into
      * @param procedure The procedure
      */
-    private void generateInterruptExit(AsmProgram asm, AsmChunks asmChunks, Procedure procedure) {
+    private void generateInterruptExit(AsmProgram asm, Procedure procedure) {
         final String interruptType = procedure.getInterruptType().toLowerCase();
         AsmFragmentInstanceSpec entryFragment;
         String entryName;
@@ -1301,7 +1281,7 @@ public class Pass4CodeGeneration {
             entryFragment = AsmFragmentInstanceSpecBuilder.interruptExit(interruptType, program);
             entryName = entryFragment.getSignature();
         }
-        asm.startChunk(procedure.getRef(), null, "interrupt(" + entryName + ")", asmChunks);
+        asm.startChunk(procedure.getRef(), null, "interrupt(" + entryName + ")");
         try {
             AsmFragmentCodeGenerator.generateAsm(asm, entryFragment, program);
         } catch (AsmFragmentTemplateSynthesizer.UnknownFragmentException e) {
@@ -1331,12 +1311,12 @@ public class Pass4CodeGeneration {
      * @param asm     The ASM program to generate into
      * @param toBlock The block to generate remaining entry points for.
      */
-    private void genBlockEntryPoints(AsmProgram asm, AsmChunks asmChunks, Graph.Block toBlock) {
+    private void genBlockEntryPoints(AsmProgram asm, Graph.Block toBlock) {
         PhiTransitions transitions = getTransitions(toBlock);
         for (var fromBlock : transitions.getFromBlocks()) {
             PhiTransitions.PhiTransition transition = transitions.getTransition(fromBlock);
             if (!transitionIsGenerated(transition) && toBlock.getLabel().equals(fromBlock.getConditionalSuccessor())) {
-                genBlockPhiTransition(asm, asmChunks, fromBlock, toBlock, toBlock.getScope());
+                genBlockPhiTransition(asm, fromBlock, toBlock, toBlock.getScope());
                 asm.addInstruction("JMP", CpuAddressingMode.ABS, AsmFormat.asmFix(toBlock.getLabel().getLocalName()), false);
             }
         }
@@ -1354,7 +1334,7 @@ public class Pass4CodeGeneration {
      *                  If the transition code is inserted in the to-block, this is the scope of the to-block.
      *                  If the transition code is inserted in the from-block this is the scope of the from-block.
      */
-    private void genBlockPhiTransition(AsmProgram asm, AsmChunks asmChunks, Graph.Block fromBlock, Graph.Block toBlock, ScopeRef scope) {
+    private void genBlockPhiTransition(AsmProgram asm, Graph.Block fromBlock, Graph.Block toBlock, ScopeRef scope) {
         PhiTransitions transitions = getTransitions(toBlock);
         PhiTransitions.PhiTransition transition = transitions.getTransition(fromBlock);
         if (!transitionIsGenerated(transition)) {
@@ -1364,7 +1344,7 @@ public class Pass4CodeGeneration {
                 chunkSrc += fBlock.getLabel().getFullName() + " ";
             }
             chunkSrc += "to " + toBlock.getLabel().getFullName();
-            asm.startChunk(scope, toFirstStatement.getIndex(), chunkSrc, asmChunks);
+            asm.startChunk(scope, toFirstStatement.getIndex(), chunkSrc);
             asm.getCurrentChunk().setSubStatementId(transition.getTransitionId());
             for (var fBlock : transition.getFromBlocks()) {
                 asm.addLabel(AsmFormat.asmFix(toBlock.getLabel().getLocalName() + "_from_" + fBlock.getLabel().getLocalName()));
@@ -1375,7 +1355,7 @@ public class Pass4CodeGeneration {
                 RValue rValue = assignment.getrValue();
                 Statement statement = assignment.getPhiBlock();
                 // Generate an ASM move fragment
-                asm.startChunk(scope, statement.getIndex(), "[" + statement.getIndex() + "] phi " + lValue.toString(program) + " = " + rValue.toString(program), asmChunks);
+                asm.startChunk(scope, statement.getIndex(), "[" + statement.getIndex() + "] phi " + lValue.toString(program) + " = " + rValue.toString(program));
                 asm.getCurrentChunk().setSubStatementId(transition.getTransitionId());
                 asm.getCurrentChunk().setSubStatementIdx(assignment.getAssignmentIdx());
                 if (isRegisterCopy(lValue, rValue)) {

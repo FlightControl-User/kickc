@@ -98,21 +98,4 @@ public class LinkGraph {
 
         return result;
     }
-
-
-
-    public AsmProgram generateAssembler(List<LinkProcedures> procedureLevels, TargetPlatform targetPlatform) {
-        AsmProgram asm = new AsmProgram(targetPlatform.getCpu());
-        for (LinkProcedures procedures : procedureLevels) {
-            for (String procedureName : procedures.getProcedureNames()) {
-                LinkProcedure procedure = procedures.getProcedure(procedureName);
-                asm.startChunk(ScopeRef.ROOT, null, null, null);
-                asm.addInlinedKickAsm(procedure.asmBegin, 0L, 0L, CpuClobber.CLOBBER_ALL);
-                asm.addInlinedKickAsm(procedure.asmZp, 0L, 0L, CpuClobber.CLOBBER_ALL);
-                asm.addInlinedKickAsm(procedure.asmBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
-            }
-        }
-        return asm;
-    }
-
 }

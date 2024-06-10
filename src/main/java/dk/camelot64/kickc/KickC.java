@@ -373,7 +373,6 @@ public class KickC implements Callable<Integer> {
 
          if(processFiles != null && !processFiles.isEmpty()) {
 
-
             if (outputDir != null)
                program.getOutputFileManager().setOutputDir(outputDir);
 
@@ -487,8 +486,7 @@ public class KickC implements Callable<Integer> {
             // #834/x
             Path objectFilePath = program.getOutputFileManager().getObjectFile();
             System.out.println("Writing object file " + objectFilePath);
-            program.getObjectFile().generateObjectFile(objectFilePath);
-
+            program.getObjectFile().generateObjectFile(program.getAsm(), objectFilePath);
 
             // In case of asm library exports, we generate the exported procedure prototypes,
             // to be imported into the C program. These prototypes set the register and zeropage usages.
@@ -503,7 +501,6 @@ public class KickC implements Callable<Integer> {
                asmExportWriter.close();
                asmExportOutputStream.close();
             }
-
 
             // Save the fragment synthesizer cache files
             program.getAsmFragmentMasterSynthesizer().finalize(compiler.getLog());

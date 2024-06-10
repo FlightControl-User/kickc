@@ -188,51 +188,46 @@ public class Linker {
 
         // Generate assembler
         AsmProgram asm = new AsmProgram(program.getTargetPlatform().getCpu());
-        asm.startChunk(ScopeRef.ROOT, null, null, null);
+        asm.startChunk(ScopeRef.ROOT, null, null);
 
-        asm.addInlinedKickAsm(linkFiles.getUpstart(oFiles.get(0).getFileName().toFile().getName()), 0L, 0L, CpuClobber.CLOBBER_ALL);
+        asm.addInlinedKickAsm(linkFiles.getUpstart(oFiles.get(0).toFile().toString()), 0L, 0L, CpuClobber.CLOBBER_ALL);
 
         for (String fileName : linkFiles.getFileNames()) {
 
-
             String libraryName = linkFiles.getLibraryName(fileName);
 
-            asm.addInlinedKickAsm(linkFiles.getInit(fileName), 0L, 0L, CpuClobber.CLOBBER_ALL);
-
-            // Add if the source is a library (contains exported procedures).
             if(libraryName != null) {
                 asm.addNamespaceBegin(program, libraryName);
             }
 
-
             // Add the globals and initialization.
             LinkGlobals globals = linkFiles.getGlobals(fileName);
             asm.addInlinedKickAsm(globals.getAsmBegin(), 0L, 0L, CpuClobber.CLOBBER_ALL);
+            asm.addInlinedKickAsm(globals.getAsmConstants(), 0L, 0L, CpuClobber.CLOBBER_ALL);
+            asm.addInlinedKickAsm(globals.getAsmVariables(), 0L, 0L, CpuClobber.CLOBBER_ALL);
             for(String zpLabel: globals.getZPsKeySet()) {
                 asm.addLabelDecl(zpLabel, globals.getZp(zpLabel).toString());
             }
-            asm.addInlinedKickAsm(globals.getAsmInit(), 0L, 0L, CpuClobber.CLOBBER_ALL);
 
             // Add the procedures.
             LinkProcedures procedures = linkFiles.getProcedures(fileName);
             for (String procedureName : procedures.getProcedureNames()) {
                 LinkProcedure procedure = procedures.getProcedure(procedureName);
                 if (procedure.isCalled()) {
-                    asm.addInlinedKickAsm(procedure.getAsmCode(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(procedure.getAsmBegin(), 0L, 0L, CpuClobber.CLOBBER_ALL);
+                    asm.addInlinedKickAsm(procedure.getAsmConstants(), 0L, 0L, CpuClobber.CLOBBER_ALL);
+                    asm.addInlinedKickAsm(procedure.getAsmVariables(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     for (String labelZP : procedure.getZPsKeySet()) {
                         asm.addLabelDecl(labelZP, procedure.getZp(labelZP).toString());
                     }
-                    asm.addInlinedKickAsm(procedure.getAsmZp(), 0L, 0L, CpuClobber.CLOBBER_ALL);
-                    asm.addInlinedKickAsm(procedure.getAsmBody(), 0L, 0L, CpuClobber.CLOBBER_ALL);
+                    asm.addInlinedKickAsm(procedure.getAsmEnd(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                 }
             }
 
             // Add the file data.
-            asm.addInlinedKickAsm(globals.getAsmData(), 0L, 0L, CpuClobber.CLOBBER_ALL);
+            asm.addInlinedKickAsm(globals.getAsmEnd(), 0L, 0L, CpuClobber.CLOBBER_ALL);
 
-            // Close the namespace if a library.
-            if (libraryName != null) {
+            if(libraryName != null) {
                 asm.addNamespaceEnd(program);
             }
         }

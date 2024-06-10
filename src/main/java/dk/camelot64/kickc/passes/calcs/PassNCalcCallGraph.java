@@ -39,7 +39,7 @@ public class PassNCalcCallGraph extends PassNCalcBase<CallGraph> {
                    RValue ptr = ptrDefRefSimple.getPointer();
                    if(ptr instanceof VariableRef varRef) {
                       String ptrName = varRef.getLocalName();
-                      if(ptrName.equals("putc")) {
+                      if(ptrName.startsWith("putc")) {
                         callBlock.addCall(new ProcedureRef("cputc"), (StatementCalling) statement);
                       }
                    }

@@ -1,5 +1,7 @@
 package dk.camelot64.kickc.model.linker;
 
+import dk.camelot64.kickc.asm.AsmChunk;
+
 import java.util.HashMap;
 import java.util.Set;
 
@@ -8,10 +10,11 @@ public class LinkProcedure {
     String name;
     boolean allocatedZp;
     HashMap<String, Integer> ZPs;
-    String asmCode;
     String asmBegin;
+    String asmConstants;
+    String asmVariables;
     String asmZp;
-    String asmBody;
+    String asmEnd;
     boolean called;
 
     public LinkProcedure() {
@@ -43,10 +46,6 @@ public class LinkProcedure {
         return ZPs.keySet();
     }
 
-    public void setAsmCode(String asmCode) {
-        this.asmCode = asmCode;
-    }
-
     public void setAsmBegin(String asmBegin) {
         this.asmBegin = asmBegin;
     }
@@ -55,12 +54,16 @@ public class LinkProcedure {
         this.asmZp = asmZp;
     }
 
-    public void setAsmBody(String asmBody) {
-        this.asmBody = asmBody;
+    public void setAsmConstants(String asmConstants) {
+        this.asmConstants = asmConstants;
     }
 
-    public String getAsmCode() {
-        return asmCode;
+    public void setAsmVariables(String asmVariables) {
+        this.asmVariables = asmVariables;
+    }
+
+    public void setAsmEnd(String asmEnd) {
+        this.asmEnd = asmEnd;
     }
 
     public String getAsmBegin() {
@@ -71,8 +74,16 @@ public class LinkProcedure {
         return asmZp;
     }
 
-    public String getAsmBody() {
-        return asmBody;
+    public String getAsmConstants() {
+        return asmConstants;
+    }
+
+    public String getAsmEnd() {
+        return asmEnd;
+    }
+
+    public String getAsmVariables() {
+        return asmVariables;
     }
 
     public String getName() {

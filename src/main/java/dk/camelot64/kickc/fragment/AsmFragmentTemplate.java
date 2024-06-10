@@ -147,7 +147,7 @@ public class AsmFragmentTemplate {
       AsmFragmentInstance fragmentInstance =
             new AsmFragmentInstance(new Program(), signature, ScopeRef.ROOT, this, bindings);
       AsmProgram asm = new AsmProgram(targetCpu);
-      asm.startChunk(ScopeRef.ROOT, null, signature, null);
+      asm.startChunk(ScopeRef.ROOT, null, signature);
       fragmentInstance.generate(asm);
       CpuClobber cpuClobber = asm.getClobber();
       this.clobber = new AsmFragmentClobber(cpuClobber);

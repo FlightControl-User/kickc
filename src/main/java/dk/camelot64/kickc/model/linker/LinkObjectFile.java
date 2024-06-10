@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model.linker;
 
+import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.*;
 import dk.camelot64.kickc.model.*;
@@ -117,48 +118,95 @@ public class LinkObjectFile {
     }
 
     public void addLibrary(String libraryName) {
-        objectFileBuilder.add("library", libraryName);
+        if(libraryName != null)
+            objectFileBuilder.add("library", libraryName);
     }
 
-    public void addInit(AsmChunks asm_init) {
-        objectFileBuilder.add("asm_init", asm_init.toString());
-    }
+    public void addUpstart() {
 
-    public void addUpstart(AsmChunks asm_upstart) {
-        objectFileBuilder.add("asm_upstart", asm_upstart.toString());
-    }
+        String asmUpstart = "";
+        final TargetPlatform targetPlatform = program.getTargetPlatform();
 
-    public void addGlobals(ScopeRef currentScope, AsmChunks asmChunksBegin, AsmChunks asmChunksInit, AsmChunks asmChunksData) {
+        // Add Target CPU - if it is not the default
+        final TargetCpu targetCpu = program.getTargetCpu();
+        if (!targetCpu.equals(TargetCpu.DEFAULT))
+            asmUpstart += new AsmSetCpu(targetCpu).getAsm();
+
+        String linkScriptBody = "";
+        linkScriptBody += targetPlatform.getLinkScriptBody();
+        String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
+        linkScriptBody = linkScriptBody.replace("%O", outputFileName);
+        linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
+        linkScriptBody = linkScriptBody.replace("%^O", outputFileName.toUpperCase());
+        String entryName = program.getStartProcedure().getFullName();
+        linkScriptBody = linkScriptBody.replace("%E", entryName);
+        Number startAddress = program.getTargetPlatform().getStartAddress();
+        if (startAddress != null)
+            linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
+        asmUpstart += linkScriptBody;
+
+        objectFileBuilder.add("asm_upstart", asmUpstart);
+    }
+    public void addGlobals(AsmProgram asm) {
+
+        AsmChunks asmChunksGlobal = new AsmChunks(asm.getChunks()).getChunksScope(ScopeRef.ROOT);
+        AsmChunks asmChunksBegin = asmChunksGlobal.getChunksFromSourceTillSource("start-assembler", "constants");
+        AsmChunk asmChunkConstants = asmChunksGlobal.getChunkSource("constants");
+        AsmChunk asmChunkVariables = asmChunksGlobal.getChunkSource("variables");
+        AsmChunks asmChunksEnd = asmChunksGlobal.getChunksFromSourceTillSource("variables-zero-page", "end-assembler");
+
         JsonObjectBuilder zpBuilder = Json.createObjectBuilder();
-        zpBuilder.add("zp", jsonZp(currentScope));
-        zpBuilder.add("asm_begin", asmChunksBegin.toString());
-        zpBuilder.add("asm_init", asmChunksInit.toString());
-        zpBuilder.add("asm_data", asmChunksData.toString());
+
+        zpBuilder.add("zp", jsonZp(ScopeRef.ROOT));
+        if (asmChunksBegin != null)
+            zpBuilder.add("asm_begin", asmChunksBegin.toString());
+        if(asmChunkConstants != null)
+            zpBuilder.add("asm_constants", asmChunkConstants.toString());
+        if(asmChunkVariables != null)
+            zpBuilder.add("asm_variables", asmChunkVariables.toString());
+        if (asmChunksEnd != null)
+            zpBuilder.add("asm_end", asmChunksEnd.toString());
         objectFileBuilder.add("globals", zpBuilder);
     }
 
-    public void addProcedure(ScopeRef currentScope, Procedure procedure, AsmChunks asmChunksBegin, AsmChunks asmChunksZp, AsmChunks asmChunksBody, AsmChunks asmChunksCode) {
+    public void addProcedure(AsmProgram asm, ScopeRef scopeRef, Procedure procedure) {
+
+        AsmChunks asmChunksProcedure = new AsmChunks(asm.getChunks()).getChunksScope(scopeRef);
+        AsmChunks asmChunksBegin = asmChunksProcedure.getChunksTillSource("constants");
+        AsmChunk asmChunkConstants = asmChunksProcedure.getChunkSource("constants");
+        AsmChunk asmChunkVariables = asmChunksProcedure.getChunkSource("variables");
+        AsmChunks asmChunksEnd = asmChunksProcedure.getChunksFromSourceExclusive("variables-zero-page");
+
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
         // Add procedure to the json list with its ZP labels.
-        procedureBuilder.add("zp", jsonZp(currentScope));
-        if (asmChunksCode != null)
-            procedureBuilder.add("asm_code", asmChunksCode.toString());
+        procedureBuilder.add("zp", jsonZp(scopeRef));
         if (asmChunksBegin != null)
             procedureBuilder.add("asm_begin", asmChunksBegin.toString());
-        if (asmChunksZp != null)
-            procedureBuilder.add("asm_zp", asmChunksZp.toString());
-        if (asmChunksBody != null)
-            procedureBuilder.add("asm_body", asmChunksBody.toString());
+        if (asmChunkConstants != null)
+            procedureBuilder.add("asm_constants", asmChunkConstants.toString());
+        if (asmChunkVariables != null)
+            procedureBuilder.add("asm_variables", asmChunkVariables.toString());
+        if (asmChunksEnd != null)
+            procedureBuilder.add("asm_end", asmChunksEnd.toString());
         proceduresBuilder.add(procedure.getLocalName(), procedureBuilder);
     }
 
-    private void addProcedures() {
+    private void addProcedures(AsmProgram asm) {
+        for(Procedure procedure: program.getScope().getAllProcedures(false)) {
+            if(!procedure.isDeclaredExtern())
+                addProcedure(asm, procedure.getRef(), procedure);
+        }
         objectFileBuilder.add("procedures", proceduresBuilder);
     }
 
-    public void generateObjectFile(Path objectFile) {
+    public void generateObjectFile(AsmProgram asm, Path objectFile) {
 
-        addProcedures();
+        addTargetPlatform();
+        addLibrary(program.getAsmLibraryName());
+        addUpstart();
+        addCallGraph();
+        addGlobals(asm);
+        addProcedures(asm);
 
         Map<String, Object> config = Map.of(JsonGenerator.PRETTY_PRINTING, true);
         JsonWriterFactory writerFactory = Json.createWriterFactory(config);
@@ -236,10 +284,10 @@ public class LinkObjectFile {
                 for (String zpName:jsonZp.keySet()) {
                     linkProcedure.addZp(zpName, jsonZp.getInt(zpName));
                 }
-                linkProcedure.setAsmCode(jsonProcedure.getString("asm_code", null));
-                linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", null));
-                linkProcedure.setAsmZp(jsonProcedure.getString("asm_zp", null));
-                linkProcedure.setAsmBody(jsonProcedure.getString("asm_body", null));
+                linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
+                linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
+                linkProcedure.setAsmVariables(jsonProcedure.getString("asm_variables", ""));
+                linkProcedure.setAsmEnd(jsonProcedure.getString("asm_end", ""));
                 procedures.addProcedure(procedureName, linkProcedure);
             }
             return procedures;
@@ -256,9 +304,10 @@ public class LinkObjectFile {
             for (String globalLabel:jsonZp.keySet()) {
                 globals.addZp(globalLabel, jsonZp.getInt(globalLabel));
             }
-            globals.setAsmBegin(jsonGlobals.getString("asm_begin", null));
-            globals.setAsmInit(jsonGlobals.getString("asm_init", null));
-            globals.setAsmData(jsonGlobals.getString("asm_data", null));
+            globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));
+            globals.setAsmConstants(jsonGlobals.getString("asm_constants", ""));
+            globals.setAsmVariables(jsonGlobals.getString("asm_variables", ""));
+            globals.setAsmEnd(jsonGlobals.getString("asm_end", ""));
             return globals;
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing procedure calls " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
