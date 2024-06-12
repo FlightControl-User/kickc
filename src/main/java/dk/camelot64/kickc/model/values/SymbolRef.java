@@ -111,4 +111,14 @@ public class SymbolRef implements Value {
 
    }
 
+   public String getLocalNameUnversioned() {
+      String localName = getLocalName();
+      if(isVersion()) {
+         return localName.substring(0, localName.indexOf("#"));
+      } else {
+         return localName;
+      }
+
+   }
+
 }

@@ -13,7 +13,7 @@ Generate a calculation library that can add and subtract 2 chars.
 #pragma asm_export(plus, min)
 #pragma calling(__phicall)
 
-char plus(char a, char b) {
+long plus(unsigned long a, unsigned long b) {
     return a+b;
 }
 

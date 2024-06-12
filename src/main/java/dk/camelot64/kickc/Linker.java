@@ -108,7 +108,7 @@ public class Linker {
                 maxZeroPageUsage = Math.max(maxZeroPageUsage, zeroPageUsage);
                 procedure.setAllocatedZp(true);
             }
-            cumulativeZeroPageUsage = maxZeroPageUsage+1;
+            cumulativeZeroPageUsage = maxZeroPageUsage;
         }
         return cumulativeZeroPageUsage;
     }

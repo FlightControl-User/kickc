@@ -79,6 +79,44 @@ public class LinkObjectFile {
     }
 
 
+    public JsonObjectBuilder jsonLiveRangeEquivalenceClasses() {
+
+        JsonObjectBuilder jsonLrecBuilder = Json.createObjectBuilder();
+
+        LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = program.getLiveRangeEquivalenceClassSet();
+        if(liveRangeEquivalenceClassSet != null) {
+            Integer maxZP = 0;
+            for(LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
+                Registers.Register register = liveRangeEquivalenceClass.getRegister();
+                if(register != null && Registers.RegisterType.ZP_MEM == register.getType()) {
+                    List<VariableRef> lrecVarsRef = liveRangeEquivalenceClass.getVariables();
+                    Map<String,ArrayList<String>> procedureVars = new HashMap<>();
+                    JsonObjectBuilder jsonProcedureBuilder = Json.createObjectBuilder();
+                    for(VariableRef variableRef : lrecVarsRef) {
+                        String procedureName = variableRef.getScopeNames();
+                        if(procedureVars.get(procedureName) == null) {
+                            procedureVars.put(procedureName, new ArrayList<>());
+                        }
+                        ArrayList<String> fieldList = procedureVars.get(procedureName);
+                        String fieldName = variableRef.getLocalNameUnversioned();
+                        if(!fieldList.contains(fieldName))
+                            fieldList.add(fieldName);
+                    }
+                    for(String procedureName : procedureVars.keySet()) {
+                        JsonArrayBuilder jsonLrecArray = Json.createArrayBuilder();
+                        for(String fieldName : procedureVars.get(procedureName)) {
+                            jsonLrecArray.add(AsmFormat.asmFix2(fieldName, procedureName));
+                        }
+                        jsonProcedureBuilder.add(procedureName, jsonLrecArray);
+                    }
+                    Integer ZP = ((Registers.RegisterZpMem) register).getZp();
+                    jsonLrecBuilder.add(ZP.toString(),jsonProcedureBuilder);
+                }
+            }
+        }
+        return jsonLrecBuilder;
+    }
+
     public JsonObjectBuilder jsonZp(ScopeRef scopeRef) {
 
         JsonObjectBuilder globalsZPBuilder = Json.createObjectBuilder();
@@ -147,6 +185,11 @@ public class LinkObjectFile {
 
         objectFileBuilder.add("asm_upstart", asmUpstart);
     }
+
+    public void addLiveRangeEquivalenceClasses() {
+        objectFileBuilder.add("LREC", jsonLiveRangeEquivalenceClasses());
+    }
+
     public void addGlobals(AsmProgram asm) {
 
         AsmChunks asmChunksGlobal = new AsmChunks(asm.getChunks()).getChunksScope(ScopeRef.ROOT);
@@ -204,6 +247,7 @@ public class LinkObjectFile {
         addTargetPlatform();
         addLibrary(program.getAsmLibraryName());
         addUpstart();
+        addLiveRangeEquivalenceClasses();
         addCallGraph();
         addGlobals(asm);
         addProcedures(asm);

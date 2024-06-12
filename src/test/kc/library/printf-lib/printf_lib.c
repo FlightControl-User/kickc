@@ -1,7 +1,7 @@
 /* Generate a library for printing. */
 
 #pragma encoding(screencode_mixed)
-#pragma var_model(mem)
+#pragma var_model(zp)
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
 
 #pragma asm_library
