@@ -198,13 +198,13 @@ public class AsmLibrary extends AsmLine {
       }
 
       // Add reserved zero-page registers, if any.
-      Set<String> zpSet = generateZP(new HashSet<String>(), procedure.getRef(), program);
-      if(!zpSet.isEmpty()) {
-         String zpDelimited = String.join(",", zpSet);
-         signature.append("__zp_reserve( ");
-         signature.append(zpDelimited);
-         signature.append(" ) ");
-      }
+//      Set<String> zpSet = generateZP(new HashSet<String>(), procedure.getRef(), program);
+//      if(!zpSet.isEmpty()) {
+//         String zpDelimited = String.join(",", zpSet);
+//         signature.append("__zp_reserve( ");
+//         signature.append(zpDelimited);
+//         signature.append(" ) ");
+//      }
 
       generateSignatureVar(procedure.getLocalVar("return"), procedure, signature, isStackCall);
       signature.append(procedure.getReturnType().toCDecl());
@@ -342,8 +342,8 @@ public class AsmLibrary extends AsmLine {
          }
       }
 
-      if(!zp.isEmpty())
-         headers.insert(0, "#pragma zp_reserve(" + String.join(",", zp) + ")\n");
+//      if(!zp.isEmpty())
+//         headers.insert(0, "#pragma zp_reserve(" + String.join(",", zp) + ")\n");
 
       // Generate the procedure headers.
       for(String procedureName: this.getSymbols()) {

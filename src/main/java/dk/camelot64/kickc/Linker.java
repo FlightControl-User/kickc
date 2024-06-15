@@ -101,7 +101,7 @@ public class Linker {
         HashMap<String, Integer> allocatedZPs = new HashMap<>();
 
         // Loop from startZp to endZp
-        while (currentZp <= maxZp) {
+        while (currentZp < maxZp) {
             // Skip reserved Zp values
             if (reservedZp.contains(allocateZp)) {
                 allocateZp++;
@@ -178,7 +178,7 @@ public class Linker {
             for (LinkProcedure linkProcedure : linkProcedures.getLinkProcedures()) {
                 StringBuilder zpText = new StringBuilder();
                 for(String label: linkProcedure.getZPsKeySet()) {
-                    zpText.append("[" + linkProcedure.getZp(label) + "]:" + label + " ");
+                    zpText.append("[" + Integer.toHexString(linkProcedure.getZp(label)) + "]:" + label + " ");
                 }
                 Integer maxZP = getMaxZp(linkProcedure.getZPs());
                 Integer minZP = getMinZp(linkProcedure.getZPs());
