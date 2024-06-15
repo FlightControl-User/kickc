@@ -1,26 +1,49 @@
 package dk.camelot64.kickc.model.linker;
 
+import dk.camelot64.kickc.model.Program;
+
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-public class LinkProcedures {
+public class LinkProcedures extends LinkBase {
 
-    Map<String, LinkProcedure> procedures;
+    Set<LinkProcedure> procedures;
 
-    public LinkProcedures() {
-        procedures = new HashMap<>();
+    public LinkProcedures(Program program) {
+        super(program);
+        procedures = new HashSet<>();
     }
 
-    public void addProcedure(String procedureName, LinkProcedure procedure) {
-        procedures.put(procedureName, procedure);
+    public void addProcedure(LinkProcedure linkProcedure) {
+        procedures.add(linkProcedure);
     }
 
-    public LinkProcedure getProcedure(String procedureName) {
-        return procedures.get(procedureName);
+    public LinkProcedure getProcedure(String linkProcedureName, String linkLibraryName) {
+        for(LinkProcedure linkProcedure: getLinkProcedures()) {
+            if(linkProcedure.equals(linkProcedureName, linkLibraryName))
+                return linkProcedure;
+        }
+        return null;
     }
 
-    public Set<String> getProcedureNames() {
-        return procedures.keySet();
+    public LinkProcedure getProcedureCalled(String linkProcedureName, String linkLibraryName) {
+        for(LinkProcedure linkProcedure: getLinkProcedures()) {
+            if(linkProcedure.matches(linkProcedureName, linkLibraryName))
+                return linkProcedure;
+        }
+        return null;
     }
+
+    public void addLinkProcedures(LinkProcedures procedures) {
+        for (LinkProcedure linkProcedure : procedures.getLinkProcedures()) {
+            this.addProcedure(linkProcedure);
+        }
+    }
+
+    public Set<LinkProcedure> getLinkProcedures() {
+        return procedures;
+    }
+
 }

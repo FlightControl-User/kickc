@@ -26,6 +26,6 @@ public class LinkNode {
 
     @Override
     public String toString() {
-        return linkProcedure.getName();
+        return linkProcedure.getLinkProcedureName();
     }
 }

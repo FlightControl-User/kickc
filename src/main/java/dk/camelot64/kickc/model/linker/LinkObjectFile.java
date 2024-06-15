@@ -1,6 +1,5 @@
 package dk.camelot64.kickc.model.linker;
 
-import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.*;
 import dk.camelot64.kickc.model.*;
@@ -19,10 +18,9 @@ import java.util.*;
  * Object file generation for compiled source.
  * The file format is JSON.
  */
-public class LinkObjectFile {
+public class LinkObjectFile extends LinkBase {
 
     ScopeRef currentScope = ScopeRef.ROOT;
-    Program program;
 
     Path objectFile;
     JsonReader jsonReader;
@@ -31,8 +29,9 @@ public class LinkObjectFile {
     JsonObjectBuilder objectFileBuilder;
     JsonObjectBuilder proceduresBuilder;
 
-    public LinkObjectFile(Program program) {
-        this.program = program;
+    public LinkObjectFile(Program program, Path objectFile) {
+        super(program);
+        this.objectFile = objectFile;
         this.proceduresBuilder = Json.createObjectBuilder();
         this.objectFileBuilder = Json.createObjectBuilder();
     }
@@ -119,7 +118,8 @@ public class LinkObjectFile {
 
     public JsonObjectBuilder jsonZp(ScopeRef scopeRef) {
 
-        JsonObjectBuilder globalsZPBuilder = Json.createObjectBuilder();
+        JsonObjectBuilder jsonZPBuilder = Json.createObjectBuilder();
+        JsonObjectBuilder jsonZPFields = Json.createObjectBuilder();
 
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
@@ -145,14 +145,17 @@ public class LinkObjectFile {
                                 addedZp.put(allocatedZp, libraryZp);
                                 Zp += registerZp.getBytes();
                             }
-                            globalsZPBuilder.add(asmName.replace("$", scopeVar.getScope().getLocalName() + "__"), libraryZp);
+                            jsonZPFields.add(asmName.replace("$", scopeVar.getScope().getLocalName() + "__"), libraryZp);
                         }
                     }
                 }
             }
         }
 
-        return globalsZPBuilder;
+        jsonZPBuilder.add("zp_size", Zp);
+        jsonZPBuilder.add("zp_fields", jsonZPFields);
+
+        return jsonZPBuilder;
     }
 
     public void addLibrary(String libraryName) {
@@ -223,6 +226,7 @@ public class LinkObjectFile {
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
         // Add procedure to the json list with its ZP labels.
         procedureBuilder.add("zp", jsonZp(scopeRef));
+        procedureBuilder.add("exported", procedure.isAsmExportLibrary());
         if (asmChunksBegin != null)
             procedureBuilder.add("asm_begin", asmChunksBegin.toString());
         if (asmChunkConstants != null)
@@ -242,10 +246,10 @@ public class LinkObjectFile {
         objectFileBuilder.add("procedures", proceduresBuilder);
     }
 
-    public void generateObjectFile(AsmProgram asm, Path objectFile) {
+    public void generateObjectFile(AsmProgram asm) {
 
         addTargetPlatform();
-        addLibrary(program.getAsmLibraryName());
+        addLibrary(program.getAsmLibraryLabel());
         addUpstart();
         addLiveRangeEquivalenceClasses();
         addCallGraph();
@@ -265,50 +269,59 @@ public class LinkObjectFile {
         }
     }
 
-    public String parseLibrary() {
+    public LinkLibrary parseLibrary() {
         try {
-            return jsonReadObject.getString("library", null);
+            return new LinkLibrary(jsonReadObject.getString("library", null));
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing target platform " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
-    public String parseInit() {
+    public LinkInit parseInit() {
         try {
-            return jsonReadObject.getString("asm_init", null);
+            return new LinkInit(jsonReadObject.getString("asm_init", null));
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing init section " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
-    public String parseUpstart() {
+    public LinkUpstart parseUpstart() {
         try {
-            return jsonReadObject.getString("asm_upstart", null);
+            return new LinkUpstart(jsonReadObject.getString("asm_upstart", null));
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing upstart section " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
-    public String parseTargetPlatform() {
+    public LinkPlatform parseTargetPlatform() {
         try {
             final JsonObject jsonTargetPlatform = jsonReadObject.getJsonObject("target_platform");
-            return jsonTargetPlatform.getString("platform");
+            return new LinkPlatform(jsonTargetPlatform.getString("platform"));
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing target platform " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
-    public LinkProcedureCalls parseProcedureCalls(LinkProcedures linkProcedures) {
+    public LinkProcedureCalls parseProcedureCalls(LinkProcedures linkProcedures, LinkLibrary linkLibrary) {
         LinkProcedureCalls procedureCalls = new LinkProcedureCalls();
         try {
             final JsonObject jsonCallGraph = jsonReadObject.getJsonObject("call_graph");
             for (String procedureName : jsonCallGraph.keySet()) {
-                final JsonArray jsonCalls = jsonCallGraph.getJsonArray(procedureName);
-                LinkProcedures calls = new LinkProcedures();
-                for (int i = 0; i < jsonCalls.size(); i++) {
-                    calls.addProcedure(jsonCalls.getString(i), linkProcedures.getProcedure(jsonCalls.getString(i)));
-                }
-                procedureCalls.addProcedureCalls(procedureName, calls);
+                LinkProcedure callerProcedure = linkProcedures.getProcedure(procedureName, linkLibrary.getLibraryName());
+                if(callerProcedure != null) {
+                    final JsonArray jsonCalls = jsonCallGraph.getJsonArray(procedureName);
+                    LinkProcedures calledProcedures = new LinkProcedures(program);
+                    for (int i = 0; i < jsonCalls.size(); i++) {
+                        String calledProcedureName = jsonCalls.getString(i);
+                        LinkProcedure linkProcedure = linkProcedures.getProcedureCalled(calledProcedureName, linkLibrary.getLibraryName());
+                        if (linkProcedure != null)
+                            calledProcedures.addProcedure(linkProcedure);
+                        else
+                            throw new CompileError("Error parsing procedure calls. Called procedure not found: " + calledProcedureName + ", library =" + linkLibrary.getLibraryName() + "\n");
+                    }
+                    procedureCalls.addProcedureCalls(callerProcedure, calledProcedures);
+                } else
+                    throw new CompileError("Error parsing procedure calls. Caller procedure not found:" + procedureName + ", library =" + linkLibrary.getLibraryName() + "\n");
             }
             return procedureCalls;
         } catch (CompileError | JsonParsingException e) {
@@ -316,23 +329,25 @@ public class LinkObjectFile {
         }
     }
 
-    public LinkProcedures parseProcedures() {
-        LinkProcedures procedures = new LinkProcedures();
+    public LinkProcedures parseProcedures(LinkLibrary linkLibrary) {
+        LinkProcedures procedures = new LinkProcedures(program);
         try {
             final JsonObject jsonProcedures = jsonReadObject.getJsonObject("procedures");
             for (String procedureName : jsonProcedures.keySet()) {
                 final JsonObject jsonProcedure = jsonProcedures.getJsonObject(procedureName);
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
-                LinkProcedure linkProcedure = new LinkProcedure(procedureName);
-                procedures.addProcedure(procedureName, linkProcedure);
-                for (String zpName:jsonZp.keySet()) {
-                    linkProcedure.addZp(zpName, jsonZp.getInt(zpName));
+                final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
+                final boolean isExported = jsonProcedure.getBoolean("exported");
+                LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName(), isExported);
+                for (String zpName:jsonZpFields.keySet()) {
+                    linkProcedure.addZp(zpName, jsonZpFields.getInt(zpName));
                 }
+                linkProcedure.setZPSize(jsonZp.getInt("zp_size"));
                 linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
                 linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
                 linkProcedure.setAsmVariables(jsonProcedure.getString("asm_variables", ""));
                 linkProcedure.setAsmEnd(jsonProcedure.getString("asm_end", ""));
-                procedures.addProcedure(procedureName, linkProcedure);
+                procedures.addProcedure(linkProcedure);
             }
             return procedures;
         } catch (CompileError | JsonParsingException e) {
@@ -340,14 +355,16 @@ public class LinkObjectFile {
         }
     }
 
-    public LinkGlobals parseGlobals() {
-        LinkGlobals globals = new LinkGlobals();
+    public LinkGlobals parseGlobals(LinkLibrary linkLibrary) {
+        LinkGlobals globals = new LinkGlobals(program);
         try {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
             final JsonObject jsonZp = jsonGlobals.getJsonObject("zp");
-            for (String globalLabel:jsonZp.keySet()) {
-                globals.addZp(globalLabel, jsonZp.getInt(globalLabel));
+            final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
+            for (String globalLabel:jsonZpFields.keySet()) {
+                globals.addZp(globalLabel, jsonZpFields.getInt(globalLabel));
             }
+            globals.setZPSize(jsonZp.getInt("zp_size"));
             globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));
             globals.setAsmConstants(jsonGlobals.getString("asm_constants", ""));
             globals.setAsmVariables(jsonGlobals.getString("asm_variables", ""));
@@ -358,13 +375,12 @@ public class LinkObjectFile {
         }
     }
 
-    public void readObjectFile(Path objectFile, Path currentFolder, List<String> platformSearchPaths) {
+    public void readObjectFile(Path currentFolder, List<String> platformSearchPaths) {
         try {
             File objectFileFound = SourceLoader.loadFile(objectFile.toFile().toString(), currentFolder, platformSearchPaths);
             if(objectFileFound != null) {
                 jsonReader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)));
                 jsonReadObject = jsonReader.readObject();
-                this.objectFile = objectFile;
             } else {
                 throw new CompileError("Error object file not found! " + objectFile.toFile().getName() + "\n");
             }

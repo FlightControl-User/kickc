@@ -137,6 +137,7 @@ public class TestPrograms {
 
    private void testFile(String fileName, Integer upliftCombinations, CompileLog compileLog) {
       System.out.println("Testing output for " + fileName);
+      Program program = new Program();
       Compiler compiler = new Compiler(new Program());
       //compiler.enableZeroPageCoalesce();
       compiler.setWarnFragmentMissing(true);
@@ -144,17 +145,16 @@ public class TestPrograms {
       if(compileLog != null) {
          compiler.setLog(compileLog);
       }
-      compiler.addIncludePath(testPath);
-      compiler.addIncludePath(stdIncludePath);
-      compiler.addLibraryPath(stdLibPath);
-      compiler.addTargetPlatformPath(stdPlatformPath);
+      program.addIncludePath(testPath);
+      program.addIncludePath(stdIncludePath);
+      program.addLibraryPath(stdLibPath);
+      program.addTargetPlatformPath(stdPlatformPath);
       if(upliftCombinations != null) {
          compiler.setUpliftCombinations(upliftCombinations);
       }
       final ArrayList<Path> files = new ArrayList<>();
       final Path filePath = Paths.get(fileName);
       files.add(filePath);
-      Program program = compiler.getProgram();
       // Initialize the master ASM fragment synthesizer
       final Path targetPath;
       try {

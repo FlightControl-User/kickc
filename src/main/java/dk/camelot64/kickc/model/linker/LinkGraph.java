@@ -1,31 +1,28 @@
 package dk.camelot64.kickc.model.linker;
 
+import dk.camelot64.kickc.model.Program;
+
 import java.util.*;
 
-public class LinkGraph {
+public class LinkGraph extends LinkBase {
     private final LinkProcedures linkProcedures;
     private final LinkProcedureCalls procedureCalls;
-    private final Map<String, LinkNode> nodeMap;
+    private final Map<LinkProcedure, LinkNode> nodeMap;
 
-    public LinkGraph() {
-        this.linkProcedures = new LinkProcedures();
+    public LinkGraph(Program program, LinkProcedures linkProcedures) {
+        super(program);
+        this.linkProcedures = linkProcedures;
         this.procedureCalls = new LinkProcedureCalls();
         this.nodeMap = new HashMap<>();
     }
 
-    public Map<String, LinkNode> getNodeMap() {
+    public Map<LinkProcedure, LinkNode> getNodeMap() {
         return nodeMap;
     }
 
     public void addProcedureCalls(LinkProcedureCalls procedureCalls) {
-        for (String procedureName : procedureCalls.getProcedureNames()) {
-            this.procedureCalls.addProcedureCalls(procedureName, procedureCalls.getProceduresCalled(procedureName));
-        }
-    }
-
-    public void addProcedures(LinkProcedures procedures) {
-        for (String procedureName : procedures.getProcedureNames()) {
-            this.linkProcedures.addProcedure(procedureName, procedures.getProcedure(procedureName));
+        for (LinkProcedure linkProcedure : procedureCalls.getLinkProcedures()) {
+            this.procedureCalls.addProcedureCalls(linkProcedure, procedureCalls.getProceduresCalled(linkProcedure));
         }
     }
 
@@ -33,25 +30,24 @@ public class LinkGraph {
         return this.linkProcedures;
     }
 
-    public LinkNode buildCallGraph(String rootFunction) {
-        return buildCallGraphRecursive(rootFunction);
+    public LinkNode buildCallGraph(LinkProcedure rootProcedure) {
+        return buildCallGraphRecursive(rootProcedure);
     }
 
-    private LinkNode buildCallGraphRecursive(String functionName) {
-        if (nodeMap.containsKey(functionName)) {
-            return nodeMap.get(functionName);
+    private LinkNode buildCallGraphRecursive(LinkProcedure linkProcedure) {
+        if (nodeMap.containsKey(linkProcedure)) {
+            return nodeMap.get(linkProcedure);
         }
 
-        LinkProcedure procedure = linkProcedures.getProcedure(functionName);
-        if(procedure != null) {
-            procedure.setCalled(true);
-            LinkNode node = new LinkNode(procedure);
-            nodeMap.put(functionName, node);
+        if(linkProcedure != null) {
+            linkProcedure.setCalled(true);
+            LinkNode node = new LinkNode(linkProcedure);
+            nodeMap.put(linkProcedure, node);
 
-            LinkProcedures called = procedureCalls.getProceduresCalled(functionName);
+            LinkProcedures called = procedureCalls.getProceduresCalled(linkProcedure);
             if (called != null) {
-                for (String calledFunction : called.getProcedureNames()) {
-                    LinkNode childNode = buildCallGraphRecursive(calledFunction);
+                for (LinkProcedure calledLinkProcedure : called.getLinkProcedures()) {
+                    LinkNode childNode = buildCallGraphRecursive(calledLinkProcedure);
                     node.addCalledFunction(childNode);
                 }
             }
@@ -61,23 +57,23 @@ public class LinkGraph {
     }
 
     // New method for level-order traversal
-    public List<LinkProcedures> levelOrderTraversal(String rootProcedure) {
+    public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure) {
         List<LinkProcedures> result = new LinkedList<>();
-        if (!nodeMap.containsKey(rootProcedure)) {
+        if (!nodeMap.containsKey(linkProcedure)) {
             return result;
         }
 
         Queue<LinkNode> queue = new LinkedList<>();
-        queue.add(nodeMap.get(rootProcedure));
+        queue.add(nodeMap.get(linkProcedure));
 
         while (!queue.isEmpty()) {
             int levelSize = queue.size();
-            LinkProcedures currentLevel = new LinkProcedures();
+            LinkProcedures currentLevel = new LinkProcedures(program);
 
             for (int i = 0; i < levelSize; i++) {
                 LinkNode currentNode = queue.poll();
                 assert currentNode != null;
-                currentLevel.addProcedure(currentNode.getProcedure().getName(), currentNode.getProcedure());
+                currentLevel.addProcedure(currentNode.getProcedure());
 
                 queue.addAll(currentNode.getCalledProcedures());
             }

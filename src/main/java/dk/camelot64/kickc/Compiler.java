@@ -707,11 +707,11 @@ public class Compiler {
          new Pass4RegisterUpliftRemains(program).performUplift(upliftCombinations);
       }
 
-      // Register coalesce on assignment (saving bytes & cycles)
-      new Pass4MemoryCoalesceAssignment(program).coalesce();
-
       // Coalesce can be completely disabled for compilation speed reasons during programming and testing.
       if(!disableCoalesce) {
+         // Register coalesce on assignment (saving bytes & cycles)
+         new Pass4MemoryCoalesceAssignment(program).coalesce();
+
          // Register coalesce on call graph (saving ZP)
          new Pass4MemoryCoalesceCallGraph(program).coalesce();
 

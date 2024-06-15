@@ -8,6 +8,7 @@ import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSynthesisResult;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
+import dk.camelot64.kickc.model.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.parser.CParser;
@@ -164,6 +165,9 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-vfixlongbranch"}, description = "Verbosity Option. Fix Long ASM branches.")
    private boolean verboseFixLongBranch = false;
 
+   @CommandLine.Option(names = {"-vlink"}, description = "Verbosity Option. Linking object (.o) files into a program.")
+   private boolean verboseLinker = false;
+
    @CommandLine.Option(names = {"-Wfragment"}, description = "Warning Option. Missing fragments produces a warning instead of an error.")
    private boolean warnFragmentMissing = false;
 
@@ -300,6 +304,7 @@ public class KickC implements Callable<Integer> {
       if(link) {
          /* linker mode */
          Linker linker = new Linker(program);
+         configVerbosity(linker);
 
          linker.link(processFiles);
 
@@ -486,7 +491,8 @@ public class KickC implements Callable<Integer> {
             // #834/x
             Path objectFilePath = program.getOutputFileManager().getObjectFile();
             System.out.println("Writing object file " + objectFilePath);
-            program.getObjectFile().generateObjectFile(program.getAsm(), objectFilePath);
+            LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
+            objectFile.generateObjectFile(program.getAsm());
 
             // In case of asm library exports, we generate the exported procedure prototypes,
             // to be imported into the C program. These prototypes set the register and zeropage usages.
@@ -637,65 +643,76 @@ public class KickC implements Callable<Integer> {
    }
 
    private void configVerbosity(Compiler compiler) {
-      if(verbose) {
+      if (verbose) {
          compiler.getLog().setSysOut(true);
       }
 
-      if(verboseParse) {
+      if (verboseParse) {
          compiler.getLog().setVerboseParse(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseCreateSsa) {
+      if (verboseCreateSsa) {
          compiler.getLog().setVerboseCreateSsa(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseSSAOptimize) {
+      if (verboseSSAOptimize) {
          compiler.getLog().setVerboseSSAOptimize(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseSizeInfo) {
+      if (verboseSizeInfo) {
          compiler.getLog().setVerboseSizeInfo(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseNonOptimization) {
+      if (verboseNonOptimization) {
          compiler.getLog().setVerboseNonOptimization(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseSequencePlan) {
+      if (verboseSequencePlan) {
          compiler.getLog().setVerboseSequencePlan(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseLoopAnalysis) {
+      if (verboseLoopAnalysis) {
          compiler.getLog().setVerboseLoopAnalysis(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseLoopUnroll) {
+      if (verboseLoopUnroll) {
          compiler.getLog().setVerboseLoopUnroll(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseLiveRanges) {
+      if (verboseLiveRanges) {
          compiler.getLog().setVerboseLiveRanges(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseUplift) {
+      if (verboseUplift) {
          compiler.getLog().setVerboseUplift(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseFragments) {
+      if (verboseFragments) {
          compiler.getLog().setVerboseFragmentLog(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseAsmOptimize) {
+      if (verboseAsmOptimize) {
          compiler.getLog().setVerboseAsmOptimize(true);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseAsm) {
+      if (verboseAsm) {
          compiler.getLog().setVerboseAsm(false);
          compiler.getLog().setSysOut(true);
       }
-      if(verboseFixLongBranch) {
+      if (verboseFixLongBranch) {
          compiler.getLog().setVerboseFixLongBranch(true);
          compiler.getLog().setSysOut(true);
+      }
+   }
+
+   private void configVerbosity(Linker linker) {
+      if (verbose) {
+         linker.getLog().setSysOut(true);
+      }
+
+      if (verboseLinker) {
+         linker.getLog().setVerboseLink(true);
+         linker.getLog().setSysOut(true);
       }
 
    }

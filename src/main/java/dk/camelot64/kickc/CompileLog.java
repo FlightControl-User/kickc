@@ -97,6 +97,11 @@ public class CompileLog {
    private boolean verboseFixLongBranch = false;
 
    /**
+    * Print info when linking object (.o) files
+    */
+   private boolean verboseLink = false;
+
+   /**
     * Should the log be output to System.out while being built
     */
    private boolean sysOut = false;
@@ -301,6 +306,8 @@ public class CompileLog {
    }
 
 
+
+
    public void setVerboseSSAOptimize(boolean verboseSSAOptimize) {
       this.verboseSSAOptimize = verboseSSAOptimize;
    }
@@ -344,5 +351,13 @@ public class CompileLog {
 
    public boolean isVerboseComments() {
       return verboseComments;
+   }
+
+   public void setVerboseLink(boolean verboseLink) {
+      this.verboseLink = verboseLink;
+   }
+
+   public boolean isVerboseLink() {
+      return verboseLink;
    }
 }

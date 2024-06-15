@@ -142,11 +142,6 @@ public class Program {
    private final Map<String, AsmExportLibrary> asmExportLibraries;
 
 
-   /**
-    * Contains the resulting object file, generated for linkage.
-    */
-   private final LinkObjectFile linkObjectFile;
-
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
    public Program() {
       this.outputFileManager = new OutputFileManager();
@@ -165,7 +160,6 @@ public class Program {
       this.currentPath = new File(".").toPath();
       this.asmLibraryNamespace = false;
       this.asmLibraryNamespaceSymbols = new HashMap<>();
-      this.linkObjectFile = new LinkObjectFile(this);
    }
 
    /**
@@ -936,10 +930,6 @@ public class Program {
 
    public void setAsmLibraryNamespaceSymbols(HashMap<String, Symbol> asmLibraryNamespaceSymbols) {
       this.asmLibraryNamespaceSymbols = asmLibraryNamespaceSymbols;
-   }
-
-   public LinkObjectFile getObjectFile() {
-      return linkObjectFile;
    }
 
 }

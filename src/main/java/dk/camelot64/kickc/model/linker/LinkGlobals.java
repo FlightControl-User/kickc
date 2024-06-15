@@ -1,18 +1,20 @@
 package dk.camelot64.kickc.model.linker;
 
-import dk.camelot64.kickc.asm.AsmChunk;
+import dk.camelot64.kickc.model.Program;
 
 import java.util.HashMap;
 import java.util.Set;
 
-public class LinkGlobals {
+public class LinkGlobals extends LinkBase {
     HashMap<String, Integer> ZPs;
+    int ZPSize;
     String asmBegin;
     String asmConstants;
     String asmVariables;
     String asmEnd;
 
-    public LinkGlobals() {
+    public LinkGlobals(Program program) {
+        super(program);
         this.ZPs = new HashMap<>();
     }
 
@@ -30,6 +32,14 @@ public class LinkGlobals {
 
     public Set<String> getZPsKeySet() {
         return ZPs.keySet();
+    }
+
+    public int getZPSize() {
+        return ZPSize;
+    }
+
+    public void setZPSize(int ZPSize) {
+        this.ZPSize = ZPSize;
     }
 
     public void setAsmBegin(String asmBegin) {

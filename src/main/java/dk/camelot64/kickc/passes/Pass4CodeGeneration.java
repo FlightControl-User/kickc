@@ -42,9 +42,6 @@ public class Pass4CodeGeneration {
      */
     private final Program program;
 
-    // The object file being generated.
-    private final LinkObjectFile linkObjectFile;
-
     /**
      * Keeps track of the phi transitions into blocks during code generation.
      * Used to ensure that duplicate transitions are only code generated once.
@@ -75,7 +72,6 @@ public class Pass4CodeGeneration {
         this.program = program;
         this.verboseAliveInfo = verboseAliveInfo;
         this.warnFragmentMissing = warnFragmentMissing;
-        this.linkObjectFile = new LinkObjectFile(this.program);
     }
 
     Graph getGraph() {
@@ -108,17 +104,15 @@ public class Pass4CodeGeneration {
 
         ScopeRef currentScope = ScopeRef.ROOT;
 
-        if(linkObjectFile != null && asmLibraryName != null)
-            linkObjectFile.addLibrary(asmLibraryName);
-
         // #820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
         if (program.getAsmLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program, program.getAsmLibraryLabel());
         }
 
-        AsmChunks asmChunksUpstart = new AsmChunks();
         asm.startChunk(currentScope, null, "Upstart");
+
+        asm.addImportOnce();
 
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
