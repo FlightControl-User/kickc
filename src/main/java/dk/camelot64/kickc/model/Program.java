@@ -719,29 +719,17 @@ public class Program {
 
    /**
     *  #820/20 - Add a new library in the asm import list.
-    *  When adding an asm import library, it is important for the compiler to handle these input
-    *  .asm source files correctly. KICKC in pass5 does optimizations using kickasm (yes!).
-    *  For this, kickc copies in pass5 (in @link Pass5FixLongBranches) the .asm source files
-    *  to the temporary directory where kickasm will compile and assemble. For this, the
-    *  resource must first be copied into this temporary directory.
-    *  So the asmImportResource ensures that the asm import library file gets declared in kickc
-    *  as a resource, and copied into the temp directory when kickass needs it.
-    *  The asmImportResource gets the OUTPUT directory of KICKC as the input source directory
-    *  from where the .asm import library file will be copied, for kickasm to assemble.
+    *  If the collection of import libraries does not contain the asmLibrary,
+    *  it will be added to the collection.
+    *
+    * @param asmImportLibraryName The name of the asmlibrary.
+    * @return The reference to the asmLibrary is returned within
+    *     *  the asmImportLibraries collection.
     */
    public AsmImportLibrary addAsmImportLibrary(String asmImportLibraryName) {
-//      Path asmImportResource = outputFileManager.getFile(outputFileManager.getOutputDirectory(),asmImportLibraryName, "asm");;
-      String asmImportResourceName = asmImportLibraryName + ".asm";
-      File asmImportResource = SourceLoader.loadFile(asmImportResourceName, getCurrentPath(), getAsmLibraryPaths());
-      if(asmImportResource != null) {
-         AsmImportLibrary asmLibrary = new AsmImportLibrary(asmImportLibraryName, asmImportResource.toPath());
-         this.asmImportLibraries.putIfAbsent(asmImportLibraryName, asmLibrary);
-         if (!this.getAsmResourceFiles().contains(asmImportResource.toPath()))
-            this.addAsmResourceFile(asmImportResource.toPath()); // #820/20 here ...
-         return asmLibrary;
-      } else {
-         throw new CompileError("Could not find .asm library \"" + asmImportResourceName + "\" from folders [" + getCurrentPath().toString() + "], " + getAsmLibraryPaths().toString());
-      }
+      AsmImportLibrary asmLibrary = new AsmImportLibrary(asmImportLibraryName, this);
+      asmImportLibraries.putIfAbsent(asmImportLibraryName, asmLibrary);
+      return asmImportLibraries.get(asmImportLibraryName);
    }
 
    /**
@@ -780,7 +768,7 @@ public class Program {
    public void setProcedureAsAsmImport(Procedure procedure, AsmImportLibrary asmImport) {
       // Here we check if the procedure declaration is already included in the asm import.
       // If yes, the procedure should:,
-      //   - have a stackcall calling convention
+      //   - have the configured calling convention
       //   - be external
       //   - not inlined
       //   - have a library name tagged for further processing of the namespace and asm inclusion etc.
@@ -806,21 +794,19 @@ public class Program {
     * @return The new object of the .asm export library.
     */
    public AsmExportLibrary addAsmExportLibrary(String asmExportLibraryName, boolean exportAll) {
-      Path asmExportResource = Paths.get(asmExportLibraryName + ".asm").toAbsolutePath();
       AsmExportLibrary asmLibrary = null;
-      if(asmExportLibraryName!=null) {
+      if(asmExportLibraryName != null) {
          // Only calculate the .asm export library when the .asm library is declared in the main program.
          // Otherwise ignore. This is important for .asm library imports, where library sources are
          // imported that contain the #pragma asm_export pro-processor statements.
          asmLibrary = asmExportLibraries.get(asmExportLibraryName);
          if (asmLibrary == null) {
-            asmLibrary = new AsmExportLibrary(asmExportLibraryName, asmExportResource, exportAll);
+            asmLibrary = new AsmExportLibrary(asmExportLibraryName, exportAll);
             asmExportLibraries.put(asmExportLibraryName, asmLibrary);
          } else {
             asmLibrary.setExportAll(exportAll);
          }
       }
-//      this.addAsmResourceFile(asmExportResource);
       return asmLibrary;
    }
 

@@ -147,6 +147,7 @@ public class Pass4CodeGeneration {
             asm.addInlinedKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
         }
 
+        // !! This is a placeholder to indicate the start of the object (.o) file assembler.
         asm.startChunk(currentScope, null, "start-assembler");
 
         // Add file level comments
@@ -256,6 +257,7 @@ public class Pass4CodeGeneration {
             addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
         }
 
+        // !! This is a placeholder to indicate the end of the object (.o) file assembler.
         asm.startChunk(ScopeRef.ROOT, null, "end-assembler");
 
         if (program.getAsmLibraryName() != null) {

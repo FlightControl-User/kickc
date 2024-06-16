@@ -31,7 +31,7 @@ public class AsmLibrary extends AsmLine {
 
    private final HashMap<String, Procedure.CallingConvention> symbols;
 
-   public AsmLibrary(String asmLibraryName, Path resource, HashMap<String, Procedure.CallingConvention> symbols) {
+   public AsmLibrary(String asmLibraryName, HashMap<String, Procedure.CallingConvention> symbols) {
       if(asmLibraryName!=null) {
          this.asmLibraryName = new AsmIdentifier(asmLibraryName);
       } else {
@@ -40,8 +40,8 @@ public class AsmLibrary extends AsmLine {
       this.symbols = symbols;
    }
 
-   public AsmLibrary(String asmLibraryName, Path resource) {
-      this(asmLibraryName, resource, new LinkedHashMap<>());
+   public AsmLibrary(String asmLibraryName) {
+      this(asmLibraryName, new LinkedHashMap<>());
    }
 
    public Set<String> getSymbols() {

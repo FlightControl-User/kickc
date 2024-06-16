@@ -4,10 +4,7 @@
 #pragma asm_library
 #pragma calling(__varcall)
 
-extern __varcall __asm_import("min_lib") __zp char min(__zp char a, __zp char m);
-extern __varcall __asm_import("min_lib") __zp char min2(__zp char a, __zp char m);
-
-//#include <min_lib_asm.h>
+#include "min.h"
 
 // The plus functions
 

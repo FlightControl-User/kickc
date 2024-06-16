@@ -10,13 +10,8 @@ public class AsmExportLibrary extends AsmLibrary {
 
     private boolean exportAll;
 
-    public AsmExportLibrary(String name, Path resource, HashMap<String, Procedure.CallingConvention> procedures, boolean exportAll) {
-        super(name, resource, procedures);
-        this.exportAll = exportAll;
-    }
-
-    public AsmExportLibrary(String name, Path resource, boolean exportAll) {
-        super(name, resource);
+    public AsmExportLibrary(String name, boolean exportAll) {
+        super(name);
         this.exportAll = exportAll;
     }
 

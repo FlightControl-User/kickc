@@ -1,19 +1,39 @@
 package dk.camelot64.kickc.asm;
 
+import dk.camelot64.kickc.model.Program;
+import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.Variable;
+
 import java.nio.file.Path;
+import java.util.Collection;
 
 public class AsmImportLibrary extends AsmLibrary {
 
-    public AsmImportLibrary(String name, Path resource) {
-        super(name, resource);
+    Program program;
+    public AsmImportLibrary(String name, Program program) {
+        super(name);
+        this.program = program;
     }
 
     @Override
     public String getAsm() {
         StringBuilder asm = new StringBuilder();
-        asm.append(" // Asm import library ").append(getAsmLibraryName()).append(":").append("\n");
-        asm.append("#define __asm_import__").append(getAsmLibraryIdentifier()).append("__").append("\n");
-        asm.append("#import \"").append(getAsmLibraryName()).append(".asm\"").append("\n");
+        Collection<Procedure> allProcedures = program.getScope().getAllProcedures(false);
+
+        // Loop each procedure and when imported from an asm library, create a dummy section.
+        asm.append(" // Asm import library ").append(getAsmLibraryName()).append(":").append(System.lineSeparator());
+        asm.append(".namespace ").append(getAsmLibraryIdentifier()).append(" {").append(System.lineSeparator());
+        for(Procedure procedure : allProcedures) {
+            if(procedure.isAsmImportLibrary()) {
+                asm.append(procedure.getLocalName()).append(": {").append(System.lineSeparator());
+                for (Variable parameter : procedure.getParameters()) {
+                    asm.append("  .label " + parameter.getAsmName()).append(" = 0").append(System.lineSeparator());
+                }
+                asm.append("  .label return = 0").append(System.lineSeparator());
+                asm.append("}").append(System.lineSeparator());
+            }
+        }
+        asm.append("} // namespace").append(getAsmLibraryIdentifier()).append(System.lineSeparator());
         return asm.toString();
     }
 }

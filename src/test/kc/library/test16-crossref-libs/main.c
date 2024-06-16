@@ -1,10 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-extern __varcall __asm_import("plus_lib") __zp char plus(__zp char a, __zp char p);
-extern __varcall __asm_import("min_lib") __zp char min(__zp char a, __zp char m);
-
-#include <print_lib_asm.h>
+#include "print.h"
+#include "min.h"
+#include "plus.h"
 
 #include <stdio.h>
 
