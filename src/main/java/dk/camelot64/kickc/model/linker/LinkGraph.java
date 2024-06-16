@@ -64,7 +64,12 @@ public class LinkGraph extends LinkBase {
         }
 
         Queue<LinkNode> queue = new LinkedList<>();
-        queue.add(nodeMap.get(linkProcedure));
+        Set<LinkNode> inCurrentPath = new HashSet<>();
+        Set<LinkNode> fullyProcessed = new HashSet<>();
+        LinkNode startNode = nodeMap.get(linkProcedure);
+
+        queue.add(startNode);
+        inCurrentPath.add(startNode);
 
         while (!queue.isEmpty()) {
             int levelSize = queue.size();
@@ -75,10 +80,21 @@ public class LinkGraph extends LinkBase {
                 assert currentNode != null;
                 currentLevel.addProcedure(currentNode.getProcedure());
 
-                queue.addAll(currentNode.getCalledProcedures());
+                inCurrentPath.remove(currentNode);
+                fullyProcessed.add(currentNode);
+
+                for (LinkNode calledNode : currentNode.getCalledProcedures()) {
+                    if (!inCurrentPath.contains(calledNode)) {
+                        if (!fullyProcessed.contains(calledNode)) {
+                            queue.add(calledNode);
+                            inCurrentPath.add(calledNode);
+                        }
+                    }
+                }
             }
 
             result.add(currentLevel);
+            inCurrentPath.clear(); // Clear the path tracking set at the end of each level
         }
 
         return result;
