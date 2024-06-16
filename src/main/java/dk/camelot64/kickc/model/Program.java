@@ -734,6 +734,18 @@ public class Program {
 
    /**
     *  820/20 - Add the procedure to an .asm import library.
+    *
+    * @param asmImportLibrary The import library collection to add the procedure to.
+    * @param callingConvention The calling convention that is implemented by the procedure.
+    * @param procedureName The local name of the procedure.
+    */
+   public void addAsmImportProcedure(AsmImportLibrary asmImportLibrary, Procedure.CallingConvention callingConvention, String procedureName) {
+      asmImportLibrary.addSymbol(procedureName, callingConvention);
+      this.getLog().append("Procedure " + procedureName + " imported from .asm library " + asmImportLibrary.getAsmLibraryName() );
+   }
+
+   /**
+    *  820/20 - Add the procedures to an .asm import library.
     */
    public void addAsmImportProcedures(AsmImportLibrary asmImportLibrary, Procedure.CallingConvention callingConvention, List<String> procedures) {
 

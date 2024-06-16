@@ -56,47 +56,84 @@ public class LinkGraph extends LinkBase {
         return null;
     }
 
+    // Old method for level-order traversal
+//    public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure) {
+//        List<LinkProcedures> result = new LinkedList<>();
+//        if (!nodeMap.containsKey(linkProcedure)) {
+//            return result;
+//        }
+//
+//        Queue<LinkNode> queue = new LinkedList<>();
+//        queue.add(nodeMap.get(linkProcedure));
+//
+//        while (!queue.isEmpty()) {
+//            int levelSize = queue.size();
+//            LinkProcedures currentLevel = new LinkProcedures(program);
+//
+//            for (int i = 0; i < levelSize; i++) {
+//                LinkNode currentNode = queue.poll();
+//                assert currentNode != null;
+//                currentLevel.addProcedure(currentNode.getProcedure());
+//
+//                queue.addAll(currentNode.getCalledProcedures());
+//            }
+//
+//            result.add(currentLevel);
+//        }
+//
+//        return result;
+//    }
+
     // New method for level-order traversal
     public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure) {
         List<LinkProcedures> result = new LinkedList<>();
-        if (!nodeMap.containsKey(linkProcedure)) {
+        if (linkProcedure == null || !nodeMap.containsKey(linkProcedure)) {
             return result;
         }
 
-        Queue<LinkNode> queue = new LinkedList<>();
-        Set<LinkNode> inCurrentPath = new HashSet<>();
-        Set<LinkNode> fullyProcessed = new HashSet<>();
+        Queue<TraversalNode> queue = new LinkedList<>();
         LinkNode startNode = nodeMap.get(linkProcedure);
 
-        queue.add(startNode);
-        inCurrentPath.add(startNode);
+        queue.add(new TraversalNode(startNode, new HashSet<>()));
 
         while (!queue.isEmpty()) {
             int levelSize = queue.size();
             LinkProcedures currentLevel = new LinkProcedures(program);
+            Set<LinkNode> currentLevelVisited = new HashSet<>();
 
             for (int i = 0; i < levelSize; i++) {
-                LinkNode currentNode = queue.poll();
+                TraversalNode traversalNode = queue.poll();
+                LinkNode currentNode = traversalNode.node;
+                Set<LinkNode> currentPath = traversalNode.path;
+
                 assert currentNode != null;
                 currentLevel.addProcedure(currentNode.getProcedure());
-
-                inCurrentPath.remove(currentNode);
-                fullyProcessed.add(currentNode);
+                currentLevelVisited.add(currentNode);
 
                 for (LinkNode calledNode : currentNode.getCalledProcedures()) {
-                    if (!inCurrentPath.contains(calledNode)) {
-                        if (!fullyProcessed.contains(calledNode)) {
-                            queue.add(calledNode);
-                            inCurrentPath.add(calledNode);
-                        }
+                    if (!currentPath.contains(calledNode)) {
+                        Set<LinkNode> newPath = new HashSet<>(currentPath);
+                        newPath.add(currentNode);
+                        queue.add(new TraversalNode(calledNode, newPath));
                     }
                 }
             }
 
             result.add(currentLevel);
-            inCurrentPath.clear(); // Clear the path tracking set at the end of each level
         }
 
         return result;
     }
+
+    private static class TraversalNode {
+        LinkNode node;
+        Set<LinkNode> path;
+
+        TraversalNode(LinkNode node, Set<LinkNode> path) {
+            this.node = node;
+            this.path = path;
+        }
+    }
+
+
 }

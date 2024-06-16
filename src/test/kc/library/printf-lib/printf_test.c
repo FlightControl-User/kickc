@@ -1,7 +1,7 @@
 #pragma encoding(screencode_mixed)
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
 
-#pragma var_model(mem)
+#pragma var_model(zp)
 
 #include "printf_lib_asm.h"
 

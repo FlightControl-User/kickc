@@ -1456,8 +1456,10 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             Bank bank = new Bank(directiveBank.getBankArea(), directiveBank.getBankNumber());
             procedure.setBank(bank);
          } else if(directive instanceof Directive.AsmImportDirective) {
-            procedure.setAsmImportLibrary(((Directive.AsmImportDirective) directive).getAsmLibrary());
-            program.addAsmImportLibrary(((Directive.AsmImportDirective) directive).getAsmLibrary());
+            String asmImportLibraryString = ((Directive.AsmImportDirective) directive).getAsmLibrary();
+            procedure.setAsmImportLibrary(asmImportLibraryString);
+            AsmImportLibrary asmImportLibrary = program.addAsmImportLibrary(asmImportLibraryString);
+            program.addAsmImportProcedure(asmImportLibrary, procedure.getCallingConvention(), procedure.getLocalName());
          } else if(directive instanceof Directive.AsmExportDirective) {
             procedure.setAsmExportLibrary(((Directive.AsmExportDirective) directive).getAsmLibrary());
          } else if(directive instanceof Directive.CallingConvention) {
