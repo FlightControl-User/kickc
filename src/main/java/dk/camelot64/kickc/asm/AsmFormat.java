@@ -294,7 +294,7 @@ public class AsmFormat {
          if (boundVariable.getAsmName() != null) {
                asmName = boundVariable.getAsmName();
                if(boundVariable.getAsmExportLibraryLabel() != null)
-                  asmLibraryLabel = boundVariable.getAsmExportLibraryLabel() + ".";
+                  asmLibraryLabel = boundVariable.getAsmExportLibraryLabel();
          }
       }
       if(!symbolScopeRef.equals(codeScopeRef)) {
@@ -307,7 +307,7 @@ public class AsmFormat {
                   if (procedureAsmLibraryLabel != null && procedureAsmLibraryLabel.equals(asmLibraryLabel)) {
                      return asmFix2(symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
                   } else {
-                     return asmFix2(asmLibraryLabel + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
+                     return asmFix2(asmLibraryLabel + "." + symbolScopeRef.getFullName() + "." + asmName, symbolScopeRef.getFullName());
                   }
                }
             }
@@ -334,7 +334,7 @@ public class AsmFormat {
                   // Reference to exported global .asm library variable.
                   String exportLibraryName = ((Variable)symbol).getExportAsmLibraryLabel();
                   if(exportLibraryName != null)
-                     return exportLibraryName + "." + asmName;
+                     return /*exportLibraryName + "." +*/ asmName;
                }
             return asmFix(asmName);
          }
@@ -347,16 +347,16 @@ public class AsmFormat {
          }
          // #820/34 - Handle global variables within libraries.
          if(codeScopeRef.equals(ScopeRef.ROOT)) {
-            String asmLibraryName = program.getScope().getAsmLibraryName();
+//            String asmLibraryName = program.getScope().getAsmLibraryName();
             HashMap<String, Symbol> asmLibraryNameSpaceSymbols = program.getAsmLibraryNamespaceSymbols();
             if(program.isAsmLibraryNamespace()) {
                asmLibraryNameSpaceSymbols.put(asmName, symbol);
             }
-            if(asmLibraryName.isEmpty() || asmLibraryNameSpaceSymbols.get(asmName) == null) {
+            if(asmLibraryLabel.isEmpty() || asmLibraryNameSpaceSymbols.get(asmName) == null) {
                return asmFix2(asmName, codeScopeRef.getLocalName());
             } else {
-               asmLibraryName = asmLibraryName + ".";
-               return asmLibraryName + asmFix2(asmName, codeScopeRef.getLocalName());
+//               asmLibraryName = asmLibraryName + ".";
+               return asmLibraryLabel + "." + asmFix2(asmName, codeScopeRef.getLocalName());
             }
          } else {
             return asmFix2(asmName, codeScopeRef.getLocalName());

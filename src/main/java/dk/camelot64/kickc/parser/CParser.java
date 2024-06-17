@@ -13,6 +13,7 @@ import org.antlr.v4.runtime.*;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.*;
 
 /**
@@ -50,7 +51,7 @@ public class CParser {
     public static final String PRAGMA_VAR_MODEL = "var_model";
     /**
      * #pragma link("filename") selects a custom linker file.
-     * See {@link Pass4CodeGeneration#generate()}
+     * See {@link Pass4CodeGeneration#generate(String)}
      */
     public static final String PRAGMA_LINKSCRIPT = "link";
     /**
@@ -165,6 +166,18 @@ public class CParser {
     private List<String> typedefs;
 
     /**
+     * Flag that indicates if the CFiles in the scope of the parser have modified.
+     * This is to trigger a conditional compilation if one of the underlying sources have changed.
+     */
+
+    private boolean cFilesModified;
+
+    /**
+     * Timestamp that contains the last modified timestamp of the object file.
+     */
+    private Instant lastModifiedTimeStamp;
+
+    /**
      * A C-file that has been imported & parsed.
      */
     public static class CFile {
@@ -191,6 +204,8 @@ public class CParser {
         this.preprocessedTokenStream = new CommonTokenStream(preprocessor);
         this.parser = new KickCParser(preprocessedTokenStream, this);
         this.typedefs = new ArrayList<>();
+        this.setcFilesModified(false);
+        this.setLastModifiedTimeStamp(Instant.MIN);
         parser.setBuildParseTree(true);
         parser.addErrorListener(new BaseErrorListener() {
             @Override
@@ -214,6 +229,22 @@ public class CParser {
 
     public boolean isTypedef(String identifier) {
         return typedefs.contains(identifier);
+    }
+
+    public boolean iscFilesModified() {
+        return cFilesModified;
+    }
+
+    public void setcFilesModified(boolean cFilesModified) {
+        this.cFilesModified = cFilesModified;
+    }
+
+    public Instant getLastModifiedTimeStamp() {
+        return lastModifiedTimeStamp;
+    }
+
+    public void setLastModifiedTimeStamp(Instant lastModifiedTimeStamp) {
+        this.lastModifiedTimeStamp = lastModifiedTimeStamp;
     }
 
     /**
@@ -335,6 +366,13 @@ public class CParser {
             List<String> included = program.getLoadedFiles();
             if (included.contains(filePath.toString())) {
                 return null;
+            }
+
+            // Check if the modified timestamp of the c file is later than the modified timestamp of the object file.
+            Instant fileModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(filePath);
+            if(fileModifiedTimeStamp.isAfter(lastModifiedTimeStamp)) {
+                // Flag as modified, this requires a complete new compilation.
+                setcFilesModified(true);
             }
             final CharStream fileStream = CharStreams.fromPath(filePath);
             included.add(filePath.toString());

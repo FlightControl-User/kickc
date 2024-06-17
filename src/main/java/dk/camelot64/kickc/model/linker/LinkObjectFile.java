@@ -66,7 +66,8 @@ public class LinkObjectFile extends LinkBase {
                     for (CallGraph.CallBlock.Call call : callBlock.getCalls()) {
                         ProcedureRef procedureRefCalled = call.getProcedure();
                         if (procedureRefCalled != null) {
-                            String procedureNameCalled = procedureRefCalled.getFullName();
+                            Procedure procedureCalled = program.getScope().getProcedure(procedureRefCalled);
+                            String procedureNameCalled = procedureCalled.getCallFullName();
                             callBuilder.add(procedureNameCalled);
                         }
                     }
@@ -312,8 +313,17 @@ public class LinkObjectFile extends LinkBase {
                     final JsonArray jsonCalls = jsonCallGraph.getJsonArray(procedureName);
                     LinkProcedures calledProcedures = new LinkProcedures(program);
                     for (int i = 0; i < jsonCalls.size(); i++) {
-                        String calledProcedureName = jsonCalls.getString(i);
-                        LinkProcedure linkProcedure = linkProcedures.getProcedureCalled(calledProcedureName, linkLibrary.getLibraryName());
+                        String calledProcedureJson = jsonCalls.getString(i);
+                        String[] parts = calledProcedureJson.split("\\.");
+                        String calledProcedureName, calledLibraryName;
+                        if(parts.length == 1) {
+                            calledProcedureName = parts[0];
+                            calledLibraryName = linkLibrary.getLibraryName();
+                        } else {
+                            calledLibraryName = parts[0];
+                            calledProcedureName = parts[1];
+                        }
+                        LinkProcedure linkProcedure = linkProcedures.getProcedureCalled(calledProcedureName, calledLibraryName, linkLibrary.getLibraryName());
                         if (linkProcedure != null)
                             calledProcedures.addProcedure(linkProcedure);
                         else

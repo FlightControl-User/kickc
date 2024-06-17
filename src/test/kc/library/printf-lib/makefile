@@ -1,2 +1,2 @@
-printf_test.o
-printf_lib.o
+printf_test.c
+printf_lib.c

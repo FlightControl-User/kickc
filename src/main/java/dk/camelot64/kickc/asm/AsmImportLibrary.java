@@ -2,6 +2,7 @@ package dk.camelot64.kickc.asm;
 
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.symbols.Procedure;
+import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
 
 import java.nio.file.Path;
@@ -19,10 +20,22 @@ public class AsmImportLibrary extends AsmLibrary {
     public String getAsm() {
         StringBuilder asm = new StringBuilder();
         Collection<Procedure> allProcedures = program.getScope().getAllProcedures(false);
+        Collection<Symbol> symbols = program.getScope().getAllSymbols(false);
 
-        // Loop each procedure and when imported from an asm library, create a dummy section.
+        // Create a dummy assembler section to be able to compile the temporary code.
         asm.append(" // Asm import library ").append(getAsmLibraryName()).append(":").append(System.lineSeparator());
         asm.append(".namespace ").append(getAsmLibraryIdentifier()).append(" {").append(System.lineSeparator());
+
+        // Loop each global and when imported from an asm library, create a dummy global label.
+        for(Symbol symbol: symbols) {
+            if(symbol instanceof Variable variable) {
+                if(((Variable) symbol).isAsmLibraryImport()) {
+                    asm.append(".label " + variable.getLocalName() + " = 0" + System.lineSeparator());
+                }
+            }
+        }
+
+        // Loop each procedure and when imported from an asm library, create a dummy procedure.
         for(Procedure procedure : allProcedures) {
             if(procedure.isAsmImportLibrary()) {
                 asm.append(procedure.getLocalName()).append(": {").append(System.lineSeparator());

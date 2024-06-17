@@ -1,2 +1,2 @@
-eightqueens.o
-conio_var.o
+eightqueens.c
+conio_var.c

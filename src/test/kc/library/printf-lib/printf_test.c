@@ -3,10 +3,7 @@
 
 #pragma var_model(zp)
 
-#include "printf_lib_asm.h"
-
-//#include <conio.h>
-#include <printf.h>
+#include "printf.h"
 
 char char_test = 'T';
 

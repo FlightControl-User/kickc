@@ -9,7 +9,7 @@ public class LinkProcedure {
     String linkLibraryName;
     boolean exported;
     boolean allocatedZp;
-    HashMap<String, Integer> ZPs;
+    HashMap<String, Integer> ZPs; // Zeropage parameters, local values and return values.
     int ZPSize;
     String asmBegin;
     String asmConstants;
@@ -37,13 +37,13 @@ public class LinkProcedure {
 
     public boolean equals(String linkProcedureName, String linkLibraryName) {
         if(this.linkProcedureName.equals(linkProcedureName)) {
+            if(linkLibraryName == null && this.linkLibraryName == null) {
+                return true;
+            }
             if(this.linkLibraryName != null && this.linkLibraryName.equals(linkLibraryName) ) {
                 return true;
-            } else {
-                if(linkLibraryName == null) {
-                    return true;
-                }
             }
+            return false;
         }
         return false;
     }

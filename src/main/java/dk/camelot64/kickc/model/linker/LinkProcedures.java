@@ -28,9 +28,9 @@ public class LinkProcedures extends LinkBase {
         return null;
     }
 
-    public LinkProcedure getProcedureCalled(String linkProcedureName, String linkLibraryName) {
+    public LinkProcedure getProcedureCalled(String calledProcedureName, String calledLibraryName, String linkLibraryName) {
         for(LinkProcedure linkProcedure: getLinkProcedures()) {
-            if(linkProcedure.matches(linkProcedureName, linkLibraryName))
+            if(linkProcedure.equals(calledProcedureName, calledLibraryName))
                 return linkProcedure;
         }
         return null;

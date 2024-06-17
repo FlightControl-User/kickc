@@ -204,12 +204,6 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-calling"}, description = "Configure calling convention. Default is __phicall. See #pragma calling")
    private String calling = null;
 
-   @CommandLine.Option(names = {"-lnk", "-link"}, description = "Link multiple (.o) object files.")
-   private boolean link = false;
-
-   @CommandLine.Option(names = {"-lib", "library"}, description = "Compile to an (.o) object file.")
-   private String library = null;
-
    @CommandLine.Option(names = "-makefile", description = "Path to make file, containing file paths")
    private String makefile = null;
 
@@ -300,184 +294,253 @@ public class KickC implements Callable<Integer> {
          program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()), false);
       }
 
+      program.setLog(new CompileLog());
 
-      if(link) {
-         /* linker mode */
-         Linker linker = new Linker(program);
-         configVerbosity(linker);
+      if(processFiles != null && !processFiles.isEmpty()) {
+         for(Path processFile: processFiles) {
+            if(processFile.toFile().getName().endsWith(".c")) {
 
-         linker.link(processFiles);
+               List<Path> compileFile = new ArrayList<Path>();
+               compileFile.add(processFile);
 
-         asmPath = program.getOutputFileManager().getAsmOutputFile();
-         System.out.println("Writing asm file " + asmPath);
-         FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
-         OutputStreamWriter asmWriter = new OutputStreamWriter(asmOutputStream);
-         String asmCodeString = program.getAsm().toString(new AsmProgram.AsmPrintState(interleaveSourceFile, interleaveSourceCode, interleaveIclFile, false), program);
-         asmWriter.write(asmCodeString);
-         asmWriter.close();
-         asmOutputStream.close();
+               program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
+               final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(compileFile.get(0));
+               program.getOutputFileManager().setPrimaryCFile(primaryCFile);
 
-      } else {
-         /* compile mode */
-         Compiler compiler = new Compiler(program);
+               /* compile mode */
+               Compiler compiler = new Compiler(program);
 
-         if(fragmentDir == null) {
-            fragmentDir = new File("fragment/").toPath();
-         }
-         compiler.setAsmFragmentBaseFolder(fragmentDir);
-
-         // Initialize tmp dir manager
-         TmpDirManager.init(program.getAsmFragmentBaseFolder());
-
-         configVerbosity(compiler);
-
-         // Initialize the master ASM fragment synthesizer
-         final Path asmFragmentCacheFolder = optimizeNoFragmentCache ? null : program.getAsmFragmentBaseFolder().resolve(AsmFragmentTemplateCache.CACHE_FOLDER_NAME);
-         program.initAsmFragmentMasterSynthesizer(asmFragmentCacheFolder);
-
-         if(fragment != null) {
-            if(verbose) {
-               compiler.getLog().setVerboseFragmentLog(true);
-            }
-            compiler.getLog().setSysOut(true);
-            try {
-               final AsmFragmentTemplateMasterSynthesizer masterSynthesizer = compiler.getAsmFragmentMasterSynthesizer();
-               final AsmFragmentTemplateSynthesizer cpuSynthesizer = masterSynthesizer.getSynthesizer(program.getTargetCpu());
-               Collection<AsmFragmentSynthesisResult> fragmentTemplates = cpuSynthesizer.getBestTemplates(fragment, compiler.getLog());
-               for(AsmFragmentSynthesisResult fragmentTemplate : fragmentTemplates) {
-                  AsmFragmentTemplateUsages.logTemplate(compiler.getLog(), fragmentTemplate, "");
+               if (fragmentDir == null) {
+                  fragmentDir = new File("fragment/").toPath();
                }
-               if(fragmentTemplates.size() == 0) {
-                  compiler.getLog().append("Cannot create " + fragment);
-                  return COMPILE_ERROR;
-               }
-            } catch (CompileError e) {
-               // Print the error and exit with compile error
-               System.err.println(e.format());
-               return COMPILE_ERROR;
-            }
-         }
+               compiler.setAsmFragmentBaseFolder(fragmentDir);
 
+               // Initialize tmp dir manager
+               TmpDirManager.init(program.getAsmFragmentBaseFolder());
 
-         // Update link script
-         if(linkScript != null) {
-            program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()), false);
-         }
+               configVerbosity(compiler);
 
-         // Update output file extension
-         if(outputExtension != null) {
-            program.getTargetPlatform().setOutFileExtension(outputExtension);
-            program.getOutputFileManager().setBinaryExtension(outputExtension);
-         }
+               // Initialize the master ASM fragment synthesizer
+               final Path asmFragmentCacheFolder = optimizeNoFragmentCache ? null : program.getAsmFragmentBaseFolder().resolve(AsmFragmentTemplateCache.CACHE_FOLDER_NAME);
+               program.initAsmFragmentMasterSynthesizer(asmFragmentCacheFolder);
 
-         // Update CPU
-         if(cpu != null) {
-            TargetCpu targetCpu = TargetCpu.getTargetCpu(cpu, false);
-            program.getTargetPlatform().setCpu(targetCpu);
-         }
-
-         if(processFiles != null && !processFiles.isEmpty()) {
-
-            if (outputDir != null)
-               program.getOutputFileManager().setOutputDir(outputDir);
-
-            if (outputFileName != null)
-               program.getOutputFileManager().setOutputFileName(outputFileName);
-
-            if (optimizeNoUplift)
-               compiler.setDisableUplift(true);
-
-            if (optimizeDisableLongBranchFix)
-               compiler.setDisableLongBranchFix(true);
-
-            if (optimizeUpliftCombinations != null)
-               compiler.setUpliftCombinations(optimizeUpliftCombinations);
-
-            if (optimizeZeroPageCoalesce)
-               compiler.enableZeroPageCoalesce();
-            if (optimizeNoCoalesce)
-               compiler.disableCoalesce();
-
-            if (optimizeLoopHeadConstant)
-               compiler.enableLoopHeadConstant();
-            else if (optimizeNoLoopHeadConstant)
-               compiler.disableLoopHeadConstant();
-
-            compiler.setEnableLiveRangeCallPath(optimizeLiveRangeCallPath);
-
-            if (warnFragmentMissing)
-               compiler.setWarnFragmentMissing(true);
-
-            if (warnArrayType)
-               compiler.setWarnArrayType(true);
-
-            if (varModel != null) {
-               List<String> settings = Arrays.asList(varModel.split(","));
-               settings = settings.stream().map(String::trim).collect(Collectors.toList());
-               try {
-                  VariableBuilderConfig config = VariableBuilderConfig.fromSettings(settings, StatementSource.NONE);
-                  config.setStructModelClassic(program.getTargetPlatform().getVariableBuilderConfig().isStructModelClassic());
-                  program.getTargetPlatform().setVariableBuilderConfig(config);
-               } catch (CompileError e) {
-                  System.err.println(e.getMessage());
-                  return COMPILE_ERROR;
-               }
-            }
-
-            if (structModel != null) {
-               boolean isClassic = structModel.equalsIgnoreCase("classic");
-               program.getTargetPlatform().getVariableBuilderConfig().setStructModelClassic(isClassic);
-            }
-
-            if (calling != null) {
-               Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(calling);
-               if (callingConvention == null) {
-                  System.err.println("Unknown calling convention " + calling);
-                  StringBuffer supported = new StringBuffer();
-                  supported.append("The supported calling conventions are: ");
-                  for (Procedure.CallingConvention value : Procedure.CallingConvention.values()) {
-                     supported.append(value.getName()).append(" ");
+               if (fragment != null) {
+                  if (verbose) {
+                     compiler.getLog().setVerboseFragmentLog(true);
                   }
-                  System.err.println(supported);
-                  return COMPILE_ERROR;
+                  compiler.getLog().setSysOut(true);
+                  try {
+                     final AsmFragmentTemplateMasterSynthesizer masterSynthesizer = compiler.getAsmFragmentMasterSynthesizer();
+                     final AsmFragmentTemplateSynthesizer cpuSynthesizer = masterSynthesizer.getSynthesizer(program.getTargetCpu());
+                     Collection<AsmFragmentSynthesisResult> fragmentTemplates = cpuSynthesizer.getBestTemplates(fragment, compiler.getLog());
+                     for (AsmFragmentSynthesisResult fragmentTemplate : fragmentTemplates) {
+                        AsmFragmentTemplateUsages.logTemplate(compiler.getLog(), fragmentTemplate, "");
+                     }
+                     if (fragmentTemplates.size() == 0) {
+                        compiler.getLog().append("Cannot create " + fragment);
+                        return COMPILE_ERROR;
+                     }
+                  } catch (CompileError e) {
+                     // Print the error and exit with compile error
+                     System.err.println(e.format());
+                     return COMPILE_ERROR;
+                  }
                }
-               compiler.setCallingConvention(callingConvention);
-            }
 
-            StringBuilder CFileNames = new StringBuilder();
-            processFiles.forEach(path -> CFileNames.append(path.toString()).append(" "));
 
-            Map<String, String> effectiveDefines = new LinkedHashMap<>();
-            effectiveDefines.put("__KICKC__", "1");
-            if (defines != null)
-               effectiveDefines.putAll(defines);
-            if (program.getTargetPlatform().getDefines() != null)
-               effectiveDefines.putAll(program.getTargetPlatform().getDefines());
-            program.addReservedZps(program.getTargetPlatform().getReservedZps());
-
-            if (assemble || execute || debug || emulator != null)
-               program.getOutputFileManager().setAssembleOutput(true);
-
-            if (preprocess) {
-               System.out.println("Preprocessing " + CFileNames);
-               try {
-                  compiler.preprocess(processFiles, effectiveDefines);
-               } catch (CompileError e) {
-                  // Print the error and exit with compile error
-                  System.err.println(e.getMessage());
-                  return COMPILE_ERROR;
+               // Update link script
+               if (linkScript != null) {
+                  program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()), false);
                }
-               return null;
-            }
 
-            System.out.println("Compiling " + CFileNames);
-            try {
-               compiler.compile(processFiles, effectiveDefines);
-            } catch (CompileError e) {
-               // Print the error and exit with compile error
-               System.err.println(e.format());
-               return COMPILE_ERROR;
-            }
+               // Update output file extension
+               if (outputExtension != null) {
+                  program.getTargetPlatform().setOutFileExtension(outputExtension);
+                  program.getOutputFileManager().setBinaryExtension(outputExtension);
+               }
+
+               // Update CPU
+               if (cpu != null) {
+                  TargetCpu targetCpu = TargetCpu.getTargetCpu(cpu, false);
+                  program.getTargetPlatform().setCpu(targetCpu);
+               }
+
+               if (compileFile != null && !compileFile.isEmpty()) {
+
+                  if (outputDir != null)
+                     program.getOutputFileManager().setOutputDir(outputDir);
+
+                  if (outputFileName != null)
+                     program.getOutputFileManager().setOutputFileName(outputFileName);
+
+                  if (optimizeNoUplift)
+                     compiler.setDisableUplift(true);
+
+                  if (optimizeDisableLongBranchFix)
+                     compiler.setDisableLongBranchFix(true);
+
+                  if (optimizeUpliftCombinations != null)
+                     compiler.setUpliftCombinations(optimizeUpliftCombinations);
+
+                  if (optimizeZeroPageCoalesce)
+                     compiler.enableZeroPageCoalesce();
+                  if (optimizeNoCoalesce)
+                     compiler.disableCoalesce();
+
+                  if (optimizeLoopHeadConstant)
+                     compiler.enableLoopHeadConstant();
+                  else if (optimizeNoLoopHeadConstant)
+                     compiler.disableLoopHeadConstant();
+
+                  compiler.setEnableLiveRangeCallPath(optimizeLiveRangeCallPath);
+
+                  if (warnFragmentMissing)
+                     compiler.setWarnFragmentMissing(true);
+
+                  if (warnArrayType)
+                     compiler.setWarnArrayType(true);
+
+                  if (varModel != null) {
+                     List<String> settings = Arrays.asList(varModel.split(","));
+                     settings = settings.stream().map(String::trim).collect(Collectors.toList());
+                     try {
+                        VariableBuilderConfig config = VariableBuilderConfig.fromSettings(settings, StatementSource.NONE);
+                        config.setStructModelClassic(program.getTargetPlatform().getVariableBuilderConfig().isStructModelClassic());
+                        program.getTargetPlatform().setVariableBuilderConfig(config);
+                     } catch (CompileError e) {
+                        System.err.println(e.getMessage());
+                        return COMPILE_ERROR;
+                     }
+                  }
+
+                  if (structModel != null) {
+                     boolean isClassic = structModel.equalsIgnoreCase("classic");
+                     program.getTargetPlatform().getVariableBuilderConfig().setStructModelClassic(isClassic);
+                  }
+
+                  if (calling != null) {
+                     Procedure.CallingConvention callingConvention = Procedure.CallingConvention.getCallingConvention(calling);
+                     if (callingConvention == null) {
+                        System.err.println("Unknown calling convention " + calling);
+                        StringBuffer supported = new StringBuffer();
+                        supported.append("The supported calling conventions are: ");
+                        for (Procedure.CallingConvention value : Procedure.CallingConvention.values()) {
+                           supported.append(value.getName()).append(" ");
+                        }
+                        System.err.println(supported);
+                        return COMPILE_ERROR;
+                     }
+                     compiler.setCallingConvention(callingConvention);
+                  }
+
+                  StringBuilder CFileNames = new StringBuilder();
+                  compileFile.forEach(path -> CFileNames.append(path.toString()).append(" "));
+
+                  Map<String, String> effectiveDefines = new LinkedHashMap<>();
+                  effectiveDefines.put("__KICKC__", "1");
+                  if (defines != null)
+                     effectiveDefines.putAll(defines);
+                  if (program.getTargetPlatform().getDefines() != null)
+                     effectiveDefines.putAll(program.getTargetPlatform().getDefines());
+                  program.addReservedZps(program.getTargetPlatform().getReservedZps());
+
+                  if (assemble || execute || debug || emulator != null)
+                     program.getOutputFileManager().setAssembleOutput(true);
+
+                  if (preprocess) {
+                     System.out.println("Preprocessing " + CFileNames);
+                     try {
+                        compiler.preprocess(compileFile, effectiveDefines);
+                     } catch (CompileError e) {
+                        // Print the error and exit with compile error
+                        System.err.println(e.getMessage());
+                        return COMPILE_ERROR;
+                     }
+                     return null;
+                  }
+
+                  boolean compiled = false;
+                  System.out.println("Compiling " + CFileNames);
+                  try {
+                     compiled = compiler.compile(compileFile, effectiveDefines);
+                  } catch (CompileError e) {
+                     // Print the error and exit with compile error
+                     System.err.println(e.format());
+                     return COMPILE_ERROR;
+                  }
+                  if(compiled) {
+                     asmPath = program.getOutputFileManager().getAsmOutputFile();
+                     System.out.println("Writing asm file " + asmPath);
+                     FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
+                     OutputStreamWriter asmWriter = new OutputStreamWriter(asmOutputStream);
+                     String asmCodeString = program.getAsm().toString(new AsmProgram.AsmPrintState(interleaveSourceFile, interleaveSourceCode, interleaveIclFile, false), program);
+                     asmWriter.write(asmCodeString);
+                     asmWriter.close();
+                     asmOutputStream.close();
+
+                     // #834/x
+                     Path objectFilePath = program.getOutputFileManager().getObjectFile();
+                     System.out.println("Writing object file " + objectFilePath);
+                     LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
+                     objectFile.generateObjectFile(program.getAsm());
+
+                     // In case of asm library exports, we generate the exported procedure prototypes,
+                     // to be imported into the C program. These prototypes set the register and zeropage usages.
+                     // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
+                     for (AsmLibrary asmLibrary : program.getAsmExportLibraries().values()) {
+                        String headers = asmLibrary.generateHeaders(program);
+                        Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
+                        System.out.println("Writing asm export header file " + asmExportHeaderPath);
+                        FileOutputStream asmExportOutputStream = new FileOutputStream(asmExportHeaderPath.toFile());
+                        OutputStreamWriter asmExportWriter = new OutputStreamWriter(asmExportOutputStream);
+                        asmExportWriter.write(headers);
+                        asmExportWriter.close();
+                        asmExportOutputStream.close();
+                     }
+
+                     // Save the fragment synthesizer cache files
+                     program.getAsmFragmentMasterSynthesizer().finalize(compiler.getLog());
+
+                     // Copy Resource Files (if out-dir is different from in-dir)
+                     if (program.getOutputFileManager().shouldCopyResources()) {
+                        for (Path resourcePath : program.getAsmResourceFiles()) {
+                           Path outResourcePath = program.getOutputFileManager().getOutputDirectory().resolve(resourcePath.getFileName().toString());
+                           if (Files.exists(outResourcePath)) {
+                              FileTime resModified = Files.getLastModifiedTime(resourcePath);
+                              FileTime outModified = Files.getLastModifiedTime(outResourcePath);
+                              if (outModified.toMillis() >= resModified.toMillis()) {
+                                 // Outfile is newer - move on to next file
+                                 System.out.println("Resource already copied " + outResourcePath);
+                                 continue;
+                              }
+                              // Resource is newer than existing file - delete it
+                              Files.delete(outResourcePath);
+                           }
+                           System.out.println("Copying resource " + outResourcePath);
+                           Files.copy(resourcePath, outResourcePath);
+                        }
+                     }
+                  }
+               }
+               program.clean();
+            } // Compile
+         }
+
+         ArrayList<Path> objectFiles = new ArrayList<>();
+         for(Path processFile: processFiles) {
+            if(processFile.toFile().getName().endsWith(".c") || processFile.endsWith(".c"))
+               objectFiles.add(FileNameUtils.replaceExtension(processFile, ".o"));
+         }
+
+         {
+            final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(objectFiles.get(0));
+            program.getOutputFileManager().setPrimaryCFile(primaryCFile);
+
+            /* linker mode */
+            Linker linker = new Linker(program);
+            configVerbosity(linker);
+
+            linker.link(objectFiles);
 
             asmPath = program.getOutputFileManager().getAsmOutputFile();
             System.out.println("Writing asm file " + asmPath);
@@ -487,52 +550,9 @@ public class KickC implements Callable<Integer> {
             asmWriter.write(asmCodeString);
             asmWriter.close();
             asmOutputStream.close();
-
-            // #834/x
-            Path objectFilePath = program.getOutputFileManager().getObjectFile();
-            System.out.println("Writing object file " + objectFilePath);
-            LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
-            objectFile.generateObjectFile(program.getAsm());
-
-            // In case of asm library exports, we generate the exported procedure prototypes,
-            // to be imported into the C program. These prototypes set the register and zeropage usages.
-            // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
-            for (AsmLibrary asmLibrary : program.getAsmExportLibraries().values()) {
-               String headers = asmLibrary.generateHeaders(program);
-               Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
-               System.out.println("Writing asm export header file " + asmExportHeaderPath);
-               FileOutputStream asmExportOutputStream = new FileOutputStream(asmExportHeaderPath.toFile());
-               OutputStreamWriter asmExportWriter = new OutputStreamWriter(asmExportOutputStream);
-               asmExportWriter.write(headers);
-               asmExportWriter.close();
-               asmExportOutputStream.close();
-            }
-
-            // Save the fragment synthesizer cache files
-            program.getAsmFragmentMasterSynthesizer().finalize(compiler.getLog());
-
-            // Copy Resource Files (if out-dir is different from in-dir)
-            if (program.getOutputFileManager().shouldCopyResources()) {
-               for (Path resourcePath : program.getAsmResourceFiles()) {
-                  Path outResourcePath = program.getOutputFileManager().getOutputDirectory().resolve(resourcePath.getFileName().toString());
-                  if (Files.exists(outResourcePath)) {
-                     FileTime resModified = Files.getLastModifiedTime(resourcePath);
-                     FileTime outModified = Files.getLastModifiedTime(outResourcePath);
-                     if (outModified.toMillis() >= resModified.toMillis()) {
-                        // Outfile is newer - move on to next file
-                        System.out.println("Resource already copied " + outResourcePath);
-                        continue;
-                     }
-                     // Resource is newer than existing file - delete it
-                     Files.delete(outResourcePath);
-                  }
-                  System.out.println("Copying resource " + outResourcePath);
-                  Files.copy(resourcePath, outResourcePath);
-               }
-            }
-
          }
-      } // end
+
+      }
 
       // Assemble the asm-file if instructed
       Path outputBinaryFilePath = program.getOutputFileManager().getBinaryOutputFile();

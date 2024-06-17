@@ -17,7 +17,7 @@
 #pragma asm_export(cputcxy, cputs, cputsxy, textcolor, bgcolor, bordercolor )
 #pragma asm_export(kbhit, cursor, scroll )
 #pragma asm_export(screenlayer1, screenlayer2)
-#pragma asm_export(cpeekc, cpeekcxy)
+#pragma asm_export(cpeekc, cpeekcxy, khbit)
 
 #pragma calling(__stackcall)
 #pragma asm_export(cputc)
@@ -28,4 +28,5 @@
 #pragma var_model(zp)
 
 #include <conio.h>
+
 

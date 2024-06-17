@@ -1,14 +1,14 @@
 #pragma var_model(zp)
 
-#include <conio-zp-varcall_asm.h>
-#include <lru-cache-zp-varcall_asm.h>
+#include "conio-asm.h"
+#include "lru-cache-zp-varcall-asm.h"
 
 #include <conio.h>
 #include <stdio.h>
 #include <string.h>
-#include "lru-cache-zp-varcall.h"
 #include <division.h>
 #include <6502.h>
+
 
 void wait_key()
 {

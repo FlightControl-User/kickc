@@ -1,3 +1,3 @@
-lru-cache-1-zp-varcall.o
-conio-zp-varcall.o
-lru-cache-zp-varcall.o
+lru-cache-1-zp-varcall.c
+conio-zp-varcall.c
+lru-cache-zp-varcall.c

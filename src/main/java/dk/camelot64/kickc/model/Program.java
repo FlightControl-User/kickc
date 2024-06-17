@@ -65,7 +65,7 @@ public class Program {
    /** Reserved ZP addresses that the compiler cannot use. PASS 0-5 (STATIC) */
    private List<Integer> reservedZps;
    /** Resource files that should be copied to the output folder to be compiled with the generated ASM. PASS 0-5 (STATIC) */
-   private final List<Path> asmResourceFiles;
+   private List<Path> asmResourceFiles;
    /** Comments for the (main) file. PASS 0-4 (STATIC) */
    private List<Comment> mainFileComments;
 
@@ -139,14 +139,13 @@ public class Program {
    /**
     * Defines the asm source to be exported with the defined procedures.
     */
-   private final Map<String, AsmExportLibrary> asmExportLibraries;
+   private Map<String, AsmExportLibrary> asmExportLibraries;
 
 
    /** All #pragma code segments. Collected during parsing. These are used by the bank() pragmas to validate if the code segment exists during compilation.*/
    public Program() {
       this.outputFileManager = new OutputFileManager();
       this.scope = new ProgramScope();
-      this.log = new CompileLog();
       this.includePaths = new ArrayList<>();
       this.libraryPaths = new ArrayList<>();
       this.targetPlatformPaths = new ArrayList<>();
@@ -163,12 +162,27 @@ public class Program {
    }
 
    /**
+    * Clean the program, but keep the search paths and other compiler/linker input properties intact.
+    */
+   public void clean() {
+      this.scope = new ProgramScope();
+      this.loadedFiles = new ArrayList<>();
+      this.asmResourceFiles = new ArrayList<>();
+      this.procedureCompilations = new ArrayList<>();
+      this.asmImportLibraries = new LinkedHashMap<>();
+      this.asmExportLibraries = new LinkedHashMap<>();
+      this.asmLibraryNamespace = false;
+      this.asmLibraryNamespaceSymbols = new HashMap<>();
+      this.asmLibraryName = null;
+   }
+
+   /**
     * Clears all data that is only used in PASS 1
     */
    public void endPass1() {
-      this.includePaths = null;
-      this.libraryPaths = null;
-      this.targetPlatformPaths = null;
+//      this.includePaths = null;
+//      this.libraryPaths = null;
+//      this.targetPlatformPaths = null;
       this.loadedFiles = null;
       this.procedureModifiedVars = null;
       this.structVariableMemberUnwinding = null;

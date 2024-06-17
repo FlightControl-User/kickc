@@ -13,6 +13,7 @@ void main() {
     clrscr();
     r = plus(r, 2);
     printf("r: %u\n", r);
+
     r = min(r, 1);
     printf("r: %u\n", r);
 

@@ -225,7 +225,7 @@ public class Linker {
 
         for (Path oFile : oFiles) {
             final LinkObjectFile linkObjectFile = new LinkObjectFile(program, oFile);
-            linkObjectFile.readObjectFile(currentPath, program.getLibraryPaths());
+            linkObjectFile.readObjectFile(currentPath, program.getAsmLibraryPaths());
             linkJson.addLinkObjectFile(linkObjectFile);
         }
 

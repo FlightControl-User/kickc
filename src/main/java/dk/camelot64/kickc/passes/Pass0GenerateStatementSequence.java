@@ -359,15 +359,12 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if(ctx.pragmaParam().size() == 0) {
                StatementSource stmtSource = new StatementSource(ctx);
                Path filePath = Paths.get(stmtSource.getFileName());
-               String mainBase = program.getOutputFileManager().getOutputBaseName();
                String stmtBase = filePath.getFileName().toString();
                stmtBase = FileNameUtils.removeExtension(stmtBase);
-               if(mainBase.equals(stmtBase)) {
-                  asmLibraryName = stmtBase;
-               }
+               asmLibraryName = stmtBase;
             } else if(ctx.pragmaParam().size() == 1) {
                asmLibraryName = pragmaParamString(pragmaParamSingle(ctx));
-               exportAll = false;
+               exportAll = true;
             } else {
                throw new CompileError("#pragma asm_library: too many parameters!", new StatementSource(ctx));
             }

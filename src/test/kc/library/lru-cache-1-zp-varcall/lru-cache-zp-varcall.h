@@ -11,7 +11,6 @@
  */
 
 
-
 #ifndef LRU_CACHE_SIZE
     #define LRU_CACHE_SIZE 128
 #endif
@@ -51,7 +50,7 @@ void lru_cache_init();
 lru_cache_index_t lru_cache_hash(lru_cache_key_t key);
 
 lru_cache_key_t lru_cache_find_last();
-inline bool lru_cache_is_max();
+bool lru_cache_is_max();
 
 lru_cache_index_t lru_cache_index(lru_cache_key_t key);
 lru_cache_data_t lru_cache_get(lru_cache_index_t index);

@@ -13,7 +13,7 @@
 
 #pragma var_model(zp)
 
-#pragma asm_library
+#pragma asm_library("lru_cache")
 
 #pragma calling(__varcall)
 #pragma asm_export(lru_cache_init)
@@ -29,7 +29,7 @@
 
 #pragma calling(__phicall)
 
-#include <conio-zp-varcall_asm.h>
+#include "conio-asm.h"
 
 #define LRU_CACHE_MAX 24
 #define LRU_CACHE_SIZE 32
@@ -79,7 +79,7 @@ lru_cache_index_t lru_cache_hash(lru_cache_key_t key)
 //     return lru_cache_seed % LRU_CACHE_SIZE;
 // }
 
-inline bool lru_cache_is_max()
+bool lru_cache_is_max()
 {
     return lru_cache.count >= LRU_CACHE_MAX;
 }

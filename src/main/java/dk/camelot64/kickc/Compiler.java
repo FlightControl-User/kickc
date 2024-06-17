@@ -16,6 +16,7 @@ import org.antlr.v4.runtime.TokenSource;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +26,7 @@ import java.util.Map;
  */
 public class Compiler {
 
-   private final Program program;
+   private Program program;
 
    public Compiler(Program program) {
       this.program = program;
@@ -134,6 +135,17 @@ public class Compiler {
             cParser.define(macroName, defines.get(macroName));
          }
       }
+
+      // Search for the related object file of the first file in the compile list (this is the output file).
+      // If the timestamp is smaller than any c file that is modified, then a compilation is required!
+      Instant lastModifiedTimeStamp = Instant.MIN;
+      Path objectPath = FileNameUtils.replaceExtension(cFiles.get(0), ".o");
+      File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getAsmLibraryPaths());
+      if(objectFile != null) {
+         lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(objectFile.toPath());
+         cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);
+      }
+
       for(Path cFile : cFiles) {
          final TokenSource cFileTokens = cParser.loadCFile(cFile.toString(), currentPath, program.getIncludePaths(), false);
          cParser.addSourceLast(cFileTokens);
@@ -154,7 +166,7 @@ public class Compiler {
       System.out.println();
    }
 
-   public void compile(List<Path> cFiles, Map<String, String> defines) {
+   public boolean compile(List<Path> cFiles, Map<String, String> defines) {
       if(cFiles.size() == 0)
          throw new CompileError("Error! You must supply at least one file to compile!");
 
@@ -164,36 +176,41 @@ public class Compiler {
       // Parse the files
       KickCParser.FileContext cFileContext = cParser.getParser().file();
 
-      if(callingConvention == null) {
-         callingConvention = Procedure.CallingConvention.PHI_CALL;
+      if(cParser.iscFilesModified()) {
+
+         if(callingConvention == null) {
+            callingConvention = Procedure.CallingConvention.PHI_CALL;
+         }
+
+         // Find encoding
+         StringEncoding encoding = program.getTargetPlatform().getEncoding();
+         if(encoding==null)
+            encoding = StringEncoding.SCREENCODE_MIXED;
+
+         // Find default interrupt type
+         String interruptType = program.getTargetPlatform().getInterruptType();
+
+         Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
+         pass0GenerateStatementSequence.generate();
+
+         pass1GenerateSSA();
+         pass2Optimize();
+         pass2UnrollLoops();
+         pass2InlineConstants();
+         pass2FinalizeAllNumbers();
+
+         //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
+         //getLog().append(program.prettyControlFlowGraph());
+
+         //getLog().append("SYMBOL TABLE PASS 2");
+         //getLog().append(program.getScope().toString(program, null));
+
+         pass3Analysis();
+         pass4RegisterAllocation();
+         pass5GenerateAndOptimizeAsm();
+         return true;
       }
-
-      // Find encoding
-      StringEncoding encoding = program.getTargetPlatform().getEncoding();
-      if(encoding==null)
-         encoding = StringEncoding.SCREENCODE_MIXED;
-
-      // Find default interrupt type
-      String interruptType = program.getTargetPlatform().getInterruptType();
-
-      Pass0GenerateStatementSequence pass0GenerateStatementSequence = new Pass0GenerateStatementSequence(cParser, cFileContext, program, callingConvention, encoding, interruptType);
-      pass0GenerateStatementSequence.generate();
-
-      pass1GenerateSSA();
-      pass2Optimize();
-      pass2UnrollLoops();
-      pass2InlineConstants();
-      pass2FinalizeAllNumbers();
-
-      //getLog().append("\nCONTROL FLOW GRAPH PASS 2");
-      //getLog().append(program.prettyControlFlowGraph());
-
-      //getLog().append("SYMBOL TABLE PASS 2");
-      //getLog().append(program.getScope().toString(program, null));
-
-      pass3Analysis();
-      pass4RegisterAllocation();
-      pass5GenerateAndOptimizeAsm();
+      return false;
    }
 
    private void pass1GenerateSSA() {
