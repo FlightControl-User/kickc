@@ -1,4 +1,4 @@
-main.o
-print_lib.o
-plus_lib.o
-min_lib.o
+main.c
+plus_lib.c
+min_lib.c
+plus2_lib.c

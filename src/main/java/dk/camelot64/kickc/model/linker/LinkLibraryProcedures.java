@@ -3,6 +3,7 @@ package dk.camelot64.kickc.model.linker;
 import dk.camelot64.kickc.model.Program;
 
 import java.util.HashMap;
+import java.util.Set;
 
 public class LinkLibraryProcedures extends LinkBase{
     private HashMap<LinkLibrary, LinkProcedures> linkLibraryProceduresHashMap;
@@ -14,6 +15,10 @@ public class LinkLibraryProcedures extends LinkBase{
 
     public HashMap<LinkLibrary, LinkProcedures> getLinkLibraryProceduresHashMap() {
         return linkLibraryProceduresHashMap;
+    }
+
+    public Set<LinkLibrary> getLinkLibraries() {
+        return linkLibraryProceduresHashMap.keySet();
     }
 
     public void addLinkLibraryProcedures(LinkLibrary linkLibrary, LinkProcedures addLinkProcedures) {
@@ -28,4 +33,5 @@ public class LinkLibraryProcedures extends LinkBase{
     public LinkProcedures getLinkProcedures(LinkLibrary linkLibrary) {
         return linkLibraryProceduresHashMap.get(linkLibrary);
     }
+
 }

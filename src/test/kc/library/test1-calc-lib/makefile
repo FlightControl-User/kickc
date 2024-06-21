@@ -1,2 +1,2 @@
-main.o
-calc_lib.o
+main.c
+calc_lib.c

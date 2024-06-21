@@ -9,7 +9,7 @@ public class LinkProcedure {
     String linkLibraryName;
     boolean exported;
     boolean allocatedZp;
-    HashMap<String, Integer> ZPs; // Zeropage parameters, local values and return values.
+    LinkZeroPages ZPs; // Zeropage parameters, local values and return values.
     int ZPSize;
     String asmBegin;
     String asmConstants;
@@ -19,7 +19,7 @@ public class LinkProcedure {
     boolean called;
 
     public LinkProcedure() {
-        ZPs = new HashMap<>();
+        ZPs = new LinkZeroPages();
         ZPSize = 0;
         allocatedZp = false;
         called = false;
@@ -29,7 +29,7 @@ public class LinkProcedure {
         this.linkProcedureName = procedureName;
         this.linkLibraryName = libraryName;
         this.exported = exported;
-        ZPs = new HashMap<>();
+        ZPs = new LinkZeroPages();
         ZPSize = 0;
         allocatedZp = false;
         called = false;
@@ -37,13 +37,11 @@ public class LinkProcedure {
 
     public boolean equals(String linkProcedureName, String linkLibraryName) {
         if(this.linkProcedureName.equals(linkProcedureName)) {
-            if(linkLibraryName == null && this.linkLibraryName == null) {
-                return true;
+            if(linkLibraryName == null) {
+                return this.linkLibraryName == null;
+            } else {
+                return linkLibraryName.equals(this.linkLibraryName);
             }
-            if(this.linkLibraryName != null && this.linkLibraryName.equals(linkLibraryName) ) {
-                return true;
-            }
-            return false;
         }
         return false;
     }
@@ -55,27 +53,26 @@ public class LinkProcedure {
             } else {
                 if(linkLibraryName == null && this.linkLibraryName == null)
                     return true;
-                if (this.linkLibraryName != null && this.linkLibraryName.equals(linkLibraryName))
-                    return true;
+                return this.linkLibraryName != null && this.linkLibraryName.equals(linkLibraryName);
                 }
         }
         return false;
     }
 
-    public void addZp(String label, Integer Zp) {
-        ZPs.put(label, Zp);
+    public void addZp(String label, LinkZeroPage Zp) {
+        ZPs.addLinkZeroPage(label, Zp);
     }
 
-    public Integer getZp(String label) {
-        return ZPs.get(label);
+    public void setZPs(LinkZeroPages linkZPs) {
+        ZPs = linkZPs;
     }
 
-    public HashMap<String, Integer> getZPs() {
+    public LinkZeroPage getZp(String label) {
+        return ZPs.getLinkZeroPage(label);
+    }
+
+    public LinkZeroPages getZPs() {
         return ZPs;
-    }
-
-    public Set<String> getZPsKeySet() {
-        return ZPs.keySet();
     }
 
     public void setZPSize(int ZPSize) {
@@ -130,6 +127,14 @@ public class LinkProcedure {
         return linkProcedureName;
     }
 
+    public String getLinkLibraryName() {
+        return linkLibraryName;
+    }
+
+    public String getLinkProcedureLibraryName() {
+        return ((linkLibraryName == null) ? "" : linkLibraryName + ".") + linkProcedureName;
+    }
+
     public void setCalled(boolean called) {
         this.called = called;
     }
@@ -152,6 +157,8 @@ public class LinkProcedure {
 
     @Override
     public String toString() {
-        return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName;
+        return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName +
+                " " +
+                getZPs().toString();
     }
 }

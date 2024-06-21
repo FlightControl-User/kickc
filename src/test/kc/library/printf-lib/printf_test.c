@@ -3,7 +3,7 @@
 
 #pragma var_model(zp)
 
-#include "printf.h"
+#include "print.h"
 
 char char_test = 'T';
 

@@ -254,6 +254,7 @@ public class KickC implements Callable<Integer> {
       }
 
       if(makefile != null) {
+         program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
          try (BufferedReader reader = new BufferedReader(new FileReader(makefile))) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -434,7 +435,7 @@ public class KickC implements Callable<Integer> {
                   }
 
                   StringBuilder CFileNames = new StringBuilder();
-                  compileFile.forEach(path -> CFileNames.append(path.toString()).append(" "));
+                  compileFile.forEach(path -> CFileNames.append(path.toAbsolutePath().toString()).append(" "));
 
                   Map<String, String> effectiveDefines = new LinkedHashMap<>();
                   effectiveDefines.put("__KICKC__", "1");
@@ -533,14 +534,15 @@ public class KickC implements Callable<Integer> {
          }
 
          {
-            final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(objectFiles.get(0));
-            program.getOutputFileManager().setPrimaryCFile(primaryCFile);
+            final Path primaryOFile = program.getOutputFileManager().getCurrentDir().resolve(objectFiles.get(0));
+            program.getOutputFileManager().setPrimaryCFile(primaryOFile);
 
             /* linker mode */
             Linker linker = new Linker(program);
             configVerbosity(linker);
 
-            linker.link(objectFiles);
+            System.out.println("Linking " + objectFiles);
+            linker.link(objectFiles, program.getAsmLibraryPaths());
 
             asmPath = program.getOutputFileManager().getAsmOutputFile();
             System.out.println("Writing asm file " + asmPath);

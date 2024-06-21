@@ -8,12 +8,13 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include "calc_lib_asm.h"
+#include "calc.h"
 
-__export char r;
+__export unsigned long r;
 
 void main() {
     r = 10;
-    r = plus(5,4);
+//    r = plus(5,4);
     r = min(5,4);
+    shift(r);
 }

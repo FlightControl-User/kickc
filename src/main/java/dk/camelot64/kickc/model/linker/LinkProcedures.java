@@ -46,4 +46,18 @@ public class LinkProcedures extends LinkBase {
         return procedures;
     }
 
+    public Set<LinkProcedure> getRootProcedures(LinkProcedureCalls procedureCalls) {
+        Set<LinkProcedure> allProcedures = new HashSet<>(procedures);
+        Set<LinkProcedure> calledProcedures = new HashSet<>();
+
+        for (LinkProcedure caller : procedureCalls.getLinkProcedures()) {
+            LinkProcedures called = procedureCalls.getProceduresCalled(caller);
+            if (called != null) {
+                calledProcedures.addAll(called.getLinkProcedures());
+            }
+        }
+
+        allProcedures.removeAll(calledProcedures);
+        return allProcedures;
+    }
 }

@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.model.linker;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import dk.camelot64.kickc.model.Program;
 
@@ -25,5 +26,7 @@ public class LinkLibraryGlobals extends LinkBase {
         return linkLibraryGlobalsHashMap.keySet();
     }
 
-
+    public HashMap<LinkLibrary, LinkGlobals> getLinkLibraryGlobalsHashMap() {
+        return linkLibraryGlobalsHashMap;
+    }
 }

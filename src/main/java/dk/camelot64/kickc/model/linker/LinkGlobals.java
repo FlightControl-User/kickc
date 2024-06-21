@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Set;
 
 public class LinkGlobals extends LinkBase {
-    HashMap<String, Integer> ZPs;
+    LinkZeroPages ZPs;
     int ZPSize;
     String asmBegin;
     String asmConstants;
@@ -15,23 +15,23 @@ public class LinkGlobals extends LinkBase {
 
     public LinkGlobals(Program program) {
         super(program);
-        this.ZPs = new HashMap<>();
+        this.ZPs = new LinkZeroPages();
     }
 
-    public void addZp(String globalLabel, Integer Zp) {
-        ZPs.put(globalLabel, Zp);
+    public void addZp(String globalLabel, LinkZeroPage Zp) {
+        ZPs.addLinkZeroPage(globalLabel, Zp);
     }
 
-    public Integer getZp(String globalLabel) {
-        return ZPs.get(globalLabel);
+    public LinkZeroPage getZp(String globalLabel) {
+        return ZPs.getLinkZeroPage(globalLabel);
     }
 
-    public HashMap<String, Integer> getZPs() {
+    public LinkZeroPages getZPs() {
         return ZPs;
     }
 
-    public Set<String> getZPsKeySet() {
-        return ZPs.keySet();
+    public void setZPs(LinkZeroPages linkZPs) {
+        ZPs = linkZPs;
     }
 
     public int getZPSize() {
