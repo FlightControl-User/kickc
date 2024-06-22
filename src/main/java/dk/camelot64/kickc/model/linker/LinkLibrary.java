@@ -2,6 +2,10 @@ package dk.camelot64.kickc.model.linker;
 
 import dk.camelot64.kickc.model.Program;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Set;
+
 /**
  * Represents a link library in the linker.
  * This class manages the global variables and procedures for a specific library.
@@ -66,6 +70,16 @@ public class LinkLibrary extends LinkBase {
     public LinkGlobals getLinkGlobals() {
         return linkGlobals;
     }
+
+    /**
+     * Gets the list of zero pages for the link library.
+     *
+     * @return the list of zero pages for the link library.
+     */
+    public Collection<LinkZeroPage> getLinkGlobalsZeroPages() {
+        return linkGlobals.getLinkZeroPages().getLinkZeroPages().values();
+    }
+
 
     // LinkProcedures
 

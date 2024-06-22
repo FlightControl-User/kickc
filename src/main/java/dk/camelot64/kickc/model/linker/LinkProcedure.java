@@ -19,10 +19,7 @@ public class LinkProcedure {
     int allocatedLevel;
 
     /** The zero page parameters, local values, and return values for the procedure. */
-    LinkZeroPages ZPs;
-
-    /** The size of the zero page. */
-    int ZPSize;
+    LinkZeroPages ZeroPages;
 
     /** The assembly code to be executed at the beginning of the procedure. */
     String asmBegin;
@@ -32,9 +29,6 @@ public class LinkProcedure {
 
     /** The assembly variables used in the procedure. */
     String asmVariables;
-
-    /** The assembly code for the zero page variables. */
-    String asmZp;
 
     /** The assembly code to be executed at the end of the procedure. */
     String asmEnd;
@@ -53,8 +47,7 @@ public class LinkProcedure {
         this.linkProcedureName = procedureName;
         this.linkLibraryName = libraryName;
         this.exported = exported;
-        ZPs = new LinkZeroPages();
-        ZPSize = 0;
+        ZeroPages = new LinkZeroPages();
         allocatedLevel = -1;
         called = false;
     }
@@ -78,33 +71,13 @@ public class LinkProcedure {
     }
 
     /**
-     * Checks if this procedure matches the specified procedure name and library name.
-     *
-     * @param linkProcedureName the name of the procedure to compare
-     * @param linkLibraryName the name of the library to compare
-     * @return true if the procedure matches the specified name and library, false otherwise
-     */
-    public boolean matches(String linkProcedureName, String linkLibraryName) {
-        if (this.linkProcedureName.equals(linkProcedureName)) {
-            if (isExported()) {
-                return true;
-            } else {
-                if (linkLibraryName == null && this.linkLibraryName == null)
-                    return true;
-                return this.linkLibraryName != null && this.linkLibraryName.equals(linkLibraryName);
-            }
-        }
-        return false;
-    }
-
-    /**
      * Adds a zero page variable to this procedure.
      *
      * @param label the label of the zero page variable
      * @param Zp the zero page variable to add
      */
     public void addZeroPage(String label, LinkZeroPage Zp) {
-        ZPs.addLinkZeroPage(label, Zp);
+        ZeroPages.addLinkZeroPage(label, Zp);
     }
 
     /**
@@ -124,8 +97,8 @@ public class LinkProcedure {
      *
      * @param linkZPs the zero page parameters to set
      */
-    public void setZPs(LinkZeroPages linkZPs) {
-        ZPs = linkZPs;
+    public void setZeroPages(LinkZeroPages linkZPs) {
+        ZeroPages = linkZPs;
     }
 
     /**
@@ -135,7 +108,7 @@ public class LinkProcedure {
      * @return the zero page variable with the specified label
      */
     public LinkZeroPage getZp(String label) {
-        return ZPs.getLinkZeroPage(label);
+        return ZeroPages.getLinkZeroPage(label);
     }
 
     /**
@@ -143,26 +116,8 @@ public class LinkProcedure {
      *
      * @return the zero page parameters
      */
-    public LinkZeroPages getZPs() {
-        return ZPs;
-    }
-
-    /**
-     * Sets the size of the zero page.
-     *
-     * @param ZPSize the size of the zero page to set
-     */
-    public void setZPSize(int ZPSize) {
-        this.ZPSize = ZPSize;
-    }
-
-    /**
-     * Gets the size of the zero page.
-     *
-     * @return the size of the zero page
-     */
-    public int getZPSize() {
-        return ZPSize;
+    public LinkZeroPages getZeroPages() {
+        return ZeroPages;
     }
 
     /**
@@ -172,15 +127,6 @@ public class LinkProcedure {
      */
     public void setAsmBegin(String asmBegin) {
         this.asmBegin = asmBegin;
-    }
-
-    /**
-     * Sets the assembly code for the zero page variables.
-     *
-     * @param asmZp the assembly code to set
-     */
-    public void setAsmZp(String asmZp) {
-        this.asmZp = asmZp;
     }
 
     /**
@@ -217,15 +163,6 @@ public class LinkProcedure {
      */
     public String getAsmBegin() {
         return asmBegin;
-    }
-
-    /**
-     * Gets the assembly code for the zero page variables.
-     *
-     * @return the assembly code for the zero page variables
-     */
-    public String getAsmZp() {
-        return asmZp;
     }
 
     /**
@@ -345,6 +282,6 @@ public class LinkProcedure {
     public String toString() {
         return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName +
                 " " +
-                getZPs().toString();
+                getZeroPages().toString();
     }
 }

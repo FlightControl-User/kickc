@@ -446,7 +446,7 @@ public class LinkObjectFile extends LinkBase {
                 LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName(), isExported);
 
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
-                linkProcedure.setZPs(parseZp(jsonZp));
+                linkProcedure.setZeroPages(parseZp(jsonZp));
 
                 linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
                 linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
@@ -473,7 +473,7 @@ public class LinkObjectFile extends LinkBase {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
 
             final JsonObject jsonZp = jsonGlobals.getJsonObject("zp");
-            globals.setZPs(parseZp(jsonZp));
+            globals.setLinkZeroPages(parseZp(jsonZp));
 
             globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));
             globals.setAsmConstants(jsonGlobals.getString("asm_constants", ""));

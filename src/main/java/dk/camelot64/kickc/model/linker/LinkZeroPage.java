@@ -10,20 +10,20 @@ import java.util.List;
 public class LinkZeroPage {
 
     /** The starting address of the zero page memory allocation. */
-    private Integer zp;
+    private Integer address;
 
     /** The number of bytes allocated in the zero page memory. */
-    private Integer bytes;
+    private Integer size;
 
     /**
      * Constructs a new LinkZeroPage instance with the specified zero page address and size in bytes.
      *
-     * @param zp the starting address of the zero page memory allocation
-     * @param bytes the number of bytes allocated in the zero page memory
+     * @param address the starting address of the zero page memory allocation
+     * @param size the number of bytes allocated in the zero page memory
      */
-    public LinkZeroPage(Integer zp, Integer bytes) {
-        this.zp = zp;
-        this.bytes = bytes;
+    public LinkZeroPage(Integer address, Integer size) {
+        this.address = address;
+        this.size = size;
     }
 
     /**
@@ -31,17 +31,17 @@ public class LinkZeroPage {
      *
      * @return the starting address of the zero page memory allocation
      */
-    public Integer getZp() {
-        return zp;
+    public Integer getAddress() {
+        return address;
     }
 
     /**
      * Sets the starting address of the zero page memory allocation.
      *
-     * @param zp the starting address of the zero page memory allocation to set
+     * @param address the starting address of the zero page memory allocation to set
      */
-    public void setZp(Integer zp) {
-        this.zp = zp;
+    public void setAddress(Integer address) {
+        this.address = address;
     }
 
     /**
@@ -49,21 +49,8 @@ public class LinkZeroPage {
      *
      * @return the number of bytes allocated in the zero page memory
      */
-    public Integer getBytes() {
-        return bytes;
-    }
-
-    /**
-     * Gets the list of addresses allocated in the zero page memory.
-     *
-     * @return the list of addresses allocated in the zero page memory
-     */
-    public List<Integer> getZpAddresses() {
-        List<Integer> zpAddresses = new ArrayList<>();
-        for (int i = 0; i < bytes; i++) {
-            zpAddresses.add(zp + i);
-        }
-        return zpAddresses;
+    public Integer getSize() {
+        return size;
     }
 
     /**
@@ -73,6 +60,6 @@ public class LinkZeroPage {
      */
     @Override
     public String toString() {
-        return zp.toString();
+        return address.toString();
     }
 }

@@ -9,7 +9,7 @@ import dk.camelot64.kickc.model.Program;
 public class LinkGlobals extends LinkBase {
 
     /** The zero page variables for the linker. */
-    LinkZeroPages ZPs;
+    LinkZeroPages linkZeroPages;
 
     /** The size of the zero page. */
     int ZPSize;
@@ -33,7 +33,7 @@ public class LinkGlobals extends LinkBase {
      */
     public LinkGlobals(Program program) {
         super(program);
-        this.ZPs = new LinkZeroPages();
+        this.linkZeroPages = new LinkZeroPages();
     }
 
     /**
@@ -43,7 +43,7 @@ public class LinkGlobals extends LinkBase {
      * @param Zp the zero page variable to add
      */
     public void addZp(String globalLabel, LinkZeroPage Zp) {
-        ZPs.addLinkZeroPage(globalLabel, Zp);
+        linkZeroPages.addLinkZeroPage(globalLabel, Zp);
     }
 
     /**
@@ -53,7 +53,7 @@ public class LinkGlobals extends LinkBase {
      * @return the zero page variable
      */
     public LinkZeroPage getZp(String globalLabel) {
-        return ZPs.getLinkZeroPage(globalLabel);
+        return linkZeroPages.getLinkZeroPage(globalLabel);
     }
 
     /**
@@ -61,17 +61,17 @@ public class LinkGlobals extends LinkBase {
      *
      * @return the zero page variables
      */
-    public LinkZeroPages getZPs() {
-        return ZPs;
+    public LinkZeroPages getLinkZeroPages() {
+        return linkZeroPages;
     }
 
     /**
      * Sets the zero page variables.
      *
-     * @param linkZPs the zero page variables to set
+     * @param linkZeroPages the zero page variables to set
      */
-    public void setZPs(LinkZeroPages linkZPs) {
-        ZPs = linkZPs;
+    public void setLinkZeroPages(LinkZeroPages linkZeroPages) {
+        this.linkZeroPages = linkZeroPages;
     }
 
     /**
