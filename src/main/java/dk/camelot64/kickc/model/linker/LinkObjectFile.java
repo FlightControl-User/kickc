@@ -268,7 +268,7 @@ public class LinkObjectFile extends LinkBase {
 
     public LinkLibrary parseLibrary() {
         try {
-            return new LinkLibrary(jsonReadObject.getString("library", null));
+            return new LinkLibrary(jsonReadObject.getString("library", null), program);
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing target platform " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
