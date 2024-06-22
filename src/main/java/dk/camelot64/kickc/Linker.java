@@ -15,7 +15,7 @@ import java.nio.file.Path;
 import java.util.*;
 
 /**
- * Perform KickC compilation and optimizations
+ * Performs KickC compilation and optimizations.
  */
 public class Linker {
 
@@ -31,9 +31,13 @@ public class Linker {
     private static final int ZP_END = 255;
     private final Set<Integer> usedZeroPages;
 
-
     boolean verboseLinker;
 
+    /**
+     * Constructs a new Linker instance with the specified program.
+     *
+     * @param program the program to be linked
+     */
     public Linker(Program program) {
         this.program = program;
         this.linkLibraries = new LinkLibraries();
@@ -43,26 +47,33 @@ public class Linker {
         this.usedZeroPages = new HashSet<>();
     }
 
+    /**
+     * Allocates zero-page memory for global variables.
+     */
     private void allocateZeroPagesForGlobals() {
-        for(LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+        for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             for (LinkZeroPage zpGlobal : linkLibrary.getLinkGlobals().getZPs().getLinkZeroPages().values()) {
                 allocateZeroPage(zpGlobal);
             }
         }
     }
 
+    /**
+     * Allocates zero-page memory for procedures, considering call graph levels.
+     *
+     * @param levels        the call graph levels of procedures
+     * @param rootProcedure the root procedure of the call graph
+     */
     private void allocateZeroPagesForProcedures(List<LinkProcedures> levels, LinkProcedure rootProcedure) {
-
-
         // Process levels in reverse order
         Collections.reverse(levels);
 
         Map<LinkLibrary, Map<Integer, Integer>> allZeroPageAllocations = new HashMap<>();
-        for(LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+        for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             allZeroPageAllocations.put(linkLibrary, new HashMap<>());
         }
 
-        int currentLevel = levels.size()-1;
+        int currentLevel = levels.size() - 1;
         for (LinkProcedures level : levels) {
             // Temporary zero-page usage set for the current level
             Set<Integer> tempUsedZeroPages = new HashSet<>(usedZeroPages);
@@ -71,7 +82,7 @@ public class Linker {
                 for (LinkProcedure proc : level.getLinkProcedures()) {
                     if ((proc.getLinkLibraryName() == null && linkLibrary.getLibraryName() == null) ||
                             (proc.getLinkLibraryName() != null && proc.getLinkLibraryName().equals(linkLibrary.getLibraryName()))) {
-                        if(!proc.isAllocatedLevel()) {
+                        if (!proc.isAllocatedLevel()) {
                             updateZeroPageAllocationsForProcedure(proc, linkLibraryZeroPageAllocations, tempUsedZeroPages);
                             proc.setAllocatedLevel(currentLevel);
                         }
@@ -84,28 +95,46 @@ public class Linker {
         }
     }
 
+    /**
+     * Updates zero-page allocations for a specific procedure.
+     * This method ensures that the procedure's zero-page variables are allocated in memory,
+     * considering the zero-page allocations for the link library and the temporary set of used zero pages.
+     *
+     * @param proc                          the procedure to update
+     * @param linkLibraryZeroPageAllocations the zero-page allocations for the link library
+     * @param tempUsedZeroPages             the temporary set of used zero pages for the current level
+     */
     private void updateZeroPageAllocationsForProcedure(LinkProcedure proc, Map<Integer, Integer> linkLibraryZeroPageAllocations, Set<Integer> tempUsedZeroPages) {
-
+        // A set to keep track of zero pages used by the current procedure
         Set<Integer> procedureUsedZeroPages = new HashSet<>();
 
+        // Iterate over each zero-page variable in the procedure
         for (String linkZeroPageLabel : proc.getZPs().getLinkZeroPages().keySet()) {
-
+            // Retrieve the zero-page variable and its properties
             LinkZeroPage zp = proc.getZp(linkZeroPageLabel);
             int requiredBytes = zp.getBytes();
             int originalAddress = zp.getZp();
 
+            // Check if the zero-page variable is already allocated in the link library
             if (linkLibraryZeroPageAllocations.containsKey(zp.getZp())) {
+                // The zero-page variable has been allocated before; reuse the allocation
                 int oldZeroPageAddress = zp.getZp();
                 int newZeroPageAddress = linkLibraryZeroPageAllocations.get(oldZeroPageAddress);
-//                int newZeroPageAddress = findFreeZeroPage(requiredBytes, procedureUsedZeroPages);
+
+                // Update the procedure's zero-page variable to the new address
                 proc.updateZeroPage(newZeroPageAddress, requiredBytes, linkZeroPageLabel);
+
+                // Mark the new zero-page addresses as used
                 for (int i = 0; i < requiredBytes; i++) {
                     int procedureUsedZeroPageAddress = newZeroPageAddress + i;
                     procedureUsedZeroPages.add(procedureUsedZeroPageAddress);
                     tempUsedZeroPages.add(procedureUsedZeroPageAddress);
                 }
             } else {
+                // The zero-page variable has not been allocated before; find a free zero-page address
                 int newZeroPageAddress = findFreeZeroPage(requiredBytes, tempUsedZeroPages);
+
+                // Update the procedure's zero-page variable to the new address
                 proc.updateZeroPage(newZeroPageAddress, requiredBytes, linkZeroPageLabel);
 
                 // Mark the allocated addresses as used and track them
@@ -113,7 +142,7 @@ public class Linker {
                     int procedureUsedZeroPageAddress = newZeroPageAddress + i;
                     linkLibraryZeroPageAllocations.put(originalAddress + i, newZeroPageAddress + i);
 
-                    // tempUsedZeroPages will only add zeropage if not already added.
+                    // tempUsedZeroPages will only add zero-page if not already added
                     procedureUsedZeroPages.add(procedureUsedZeroPageAddress);
                     tempUsedZeroPages.add(procedureUsedZeroPageAddress);
                 }
@@ -121,6 +150,13 @@ public class Linker {
         }
     }
 
+    /**
+     * Finds a free zero-page address that can accommodate the required bytes.
+     *
+     * @param requiredBytes      the number of bytes required
+     * @param tempUsedZeroPages the temporary set of used zero pages
+     * @return the starting address of the allocated zero-page memory
+     */
     private int findFreeZeroPage(int requiredBytes, Set<Integer> tempUsedZeroPages) {
         for (int address = ZP_START; address + requiredBytes - 1 <= ZP_END; address++) {
             boolean isFree = true;
@@ -137,6 +173,11 @@ public class Linker {
         throw new RuntimeException("Insufficient zero-page memory available for allocation.");
     }
 
+    /**
+     * Allocates zero-page memory for a specific zero-page variable.
+     *
+     * @param zp the zero-page variable to allocate
+     */
     private void allocateZeroPage(LinkZeroPage zp) {
         int requiredBytes = zp.getBytes();
         int address = findFreeZeroPage(requiredBytes, new HashSet<>());
@@ -148,31 +189,66 @@ public class Linker {
         }
     }
 
-
+    /**
+     * Gets the program being linked.
+     *
+     * @return the program being linked
+     */
     public Program getProgram() {
         return program;
     }
 
+    /**
+     * Sets the compile log for the linker.
+     *
+     * @param compileLog the compile log to set
+     */
     public void setLog(CompileLog compileLog) {
         program.setLog(compileLog);
     }
 
+    /**
+     * Gets the compile log associated with the program.
+     *
+     * @return the compile log
+     */
     public CompileLog getLog() {
         return program.getLog();
     }
 
+    /**
+     * Sets the initialization code for the linker.
+     *
+     * @param linkInit the initialization code to set
+     */
     public void setLinkInit(LinkInit linkInit) {
         this.linkInit = linkInit;
     }
 
+    /**
+     * Sets the upstart code for the linker.
+     *
+     * @param linkUpstart the upstart code to set
+     */
     public void setLinkUpstart(LinkUpstart linkUpstart) {
         this.linkUpstart = linkUpstart;
     }
 
+    /**
+     * Sets the platform information for the linker.
+     *
+     * @param linkPlatform the platform information to set
+     */
     public void setLinkPlatform(LinkPlatform linkPlatform) {
         this.linkPlatform = linkPlatform;
     }
 
+    /**
+     * Gets the maximum zero-page address used by the specified zero-page variables.
+     *
+     * @param ZPs the zero-page variables
+     * @return the maximum zero-page address used
+     */
     public Integer getMaxZp(LinkZeroPages ZPs) {
         int maxZp = -1;
         for (String label : ZPs.getLinkZeroPages().keySet()) {
@@ -183,6 +259,12 @@ public class Linker {
         return maxZp;
     }
 
+    /**
+     * Gets the minimum zero-page address used by the specified zero-page variables.
+     *
+     * @param ZPs the zero-page variables
+     * @return the minimum zero-page address used
+     */
     public Integer getMinZp(LinkZeroPages ZPs) {
         int minZp = 256;
         for (String label : ZPs.getLinkZeroPages().keySet()) {
@@ -193,6 +275,11 @@ public class Linker {
         return minZp;
     }
 
+    /**
+     * Prints the zero-page usage of procedures at different levels.
+     *
+     * @param procedureLevels the levels of procedures in the call graph
+     */
     public void printProcedureLevels(List<LinkProcedures> procedureLevels) {
         int level = 0;
 
@@ -228,8 +315,12 @@ public class Linker {
         }
     }
 
+    /**
+     * Prints the zero-page usage of global variables.
+     *
+     * @param linkLibraries the link libraries containing the global variables
+     */
     void printGlobals(LinkLibraries linkLibraries) {
-
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             if (getLog().isVerboseLink()) getLog().append("\nGlobal variables zero-page usage:\n");
             LinkGlobals linkGlobals = linkLibrary.getLinkGlobals();
@@ -243,6 +334,12 @@ public class Linker {
         }
     }
 
+    /**
+     * Links the specified object files with the given search paths.
+     *
+     * @param oFiles      the object files to link
+     * @param searchPaths the search paths for locating the object files
+     */
     public void link(List<Path> oFiles, List<String> searchPaths) {
         if (oFiles.size() == 0)
             throw new CompileError("Error! You must supply at least one object (.o) file to link!");
@@ -261,6 +358,11 @@ public class Linker {
         linkFiles(oLinkFiles);
     }
 
+    /**
+     * Links the specified object files.
+     *
+     * @param oFiles the object files to link
+     */
     private void linkFiles(List<Path> oFiles) {
         LinkGraph linkGraph = new LinkGraph(program, linkLibraries);
 
@@ -315,7 +417,6 @@ public class Linker {
         asm.addInlinedKickAsm(linkUpstart.getUpstartAsm(), 0L, 0L, CpuClobber.CLOBBER_ALL);
 
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
-
             String libraryName = linkLibrary.getLibraryName();
 
             if (libraryName != null) {
@@ -356,5 +457,4 @@ public class Linker {
         }
         program.setAsm(asm);
     }
-
 }

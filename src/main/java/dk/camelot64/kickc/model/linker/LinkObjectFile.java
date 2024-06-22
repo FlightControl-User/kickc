@@ -20,17 +20,30 @@ import java.util.*;
  */
 public class LinkObjectFile extends LinkBase {
 
+    /** The current scope reference. */
     ScopeRef currentScope = ScopeRef.ROOT;
 
+    /** The path to the object file. */
     Path objectFile;
+
+    /** The JSON reader for reading the object file. */
     JsonReader jsonReader;
+
+    /** The JSON object read from the object file. */
     JsonObject jsonReadObject;
 
+    /** The JSON object builder for creating the object file. */
     JsonObjectBuilder objectFileBuilder;
+
+    /** The JSON object builder for creating the procedures section. */
     JsonObjectBuilder proceduresBuilder;
 
-//    public static Integer zpInit = 0;
-
+    /**
+     * Constructs a new LinkObjectFile instance with the specified program and object file path.
+     *
+     * @param program the program being linked
+     * @param objectFile the path to the object file
+     */
     public LinkObjectFile(Program program, Path objectFile) {
         super(program);
         this.objectFile = objectFile;
@@ -38,7 +51,9 @@ public class LinkObjectFile extends LinkBase {
         this.objectFileBuilder = Json.createObjectBuilder();
     }
 
-
+    /**
+     * Adds the target platform information to the JSON object.
+     */
     public void addTargetPlatform() {
         final JsonObjectBuilder jsonPlatformBuilder = Json.createObjectBuilder();
         final JsonArrayBuilder jsonZPBuilder = Json.createArrayBuilder();
@@ -54,6 +69,9 @@ public class LinkObjectFile extends LinkBase {
         objectFileBuilder.add("target_platform", jsonPlatformBuilder);
     }
 
+    /**
+     * Adds the call graph to the JSON object.
+     */
     public void addCallGraph() {
         CallGraph callGraph = new PassNCalcCallGraph(program).calculate();
 
@@ -64,7 +82,7 @@ public class LinkObjectFile extends LinkBase {
             CallGraph.CallBlock callBlock = callGraph.getCallBlock(procedureRef);
             Procedure procedure = program.getScope().getProcedure(procedureRef);
             if (!procedure.isAsmImportLibrary()) {
-                if(callBlock != null) {
+                if (callBlock != null) {
                     for (CallGraph.CallBlock.Call call : callBlock.getCalls()) {
                         ProcedureRef procedureRefCalled = call.getProcedure();
                         if (procedureRefCalled != null) {
@@ -80,57 +98,59 @@ public class LinkObjectFile extends LinkBase {
         objectFileBuilder.add("call_graph", procedureBuilder);
     }
 
-
+    /**
+     * Generates the JSON object for the live range equivalence classes.
+     *
+     * @return the JSON object builder for the live range equivalence classes
+     */
     public JsonObjectBuilder jsonLiveRangeEquivalenceClasses() {
-
         JsonObjectBuilder jsonLrecBuilder = Json.createObjectBuilder();
 
         LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = program.getLiveRangeEquivalenceClassSet();
-        if(liveRangeEquivalenceClassSet != null) {
-            Integer maxZP = 0;
-            for(LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
+        if (liveRangeEquivalenceClassSet != null) {
+            for (LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
                 Registers.Register register = liveRangeEquivalenceClass.getRegister();
-                if(register != null && Registers.RegisterType.ZP_MEM == register.getType()) {
+                if (register != null && Registers.RegisterType.ZP_MEM == register.getType()) {
                     List<VariableRef> lrecVarsRef = liveRangeEquivalenceClass.getVariables();
-                    Map<String,ArrayList<String>> procedureVars = new HashMap<>();
+                    Map<String, ArrayList<String>> procedureVars = new HashMap<>();
                     JsonObjectBuilder jsonProcedureBuilder = Json.createObjectBuilder();
-                    for(VariableRef variableRef : lrecVarsRef) {
+                    for (VariableRef variableRef : lrecVarsRef) {
                         String procedureName = variableRef.getScopeNames();
-                        if(procedureVars.get(procedureName) == null) {
+                        if (procedureVars.get(procedureName) == null) {
                             procedureVars.put(procedureName, new ArrayList<>());
                         }
                         ArrayList<String> fieldList = procedureVars.get(procedureName);
                         String fieldName = variableRef.getLocalNameUnversioned();
-                        if(!fieldList.contains(fieldName))
+                        if (!fieldList.contains(fieldName))
                             fieldList.add(fieldName);
                     }
-                    for(String procedureName : procedureVars.keySet()) {
+                    for (String procedureName : procedureVars.keySet()) {
                         JsonArrayBuilder jsonLrecArray = Json.createArrayBuilder();
-                        for(String fieldName : procedureVars.get(procedureName)) {
+                        for (String fieldName : procedureVars.get(procedureName)) {
                             jsonLrecArray.add(AsmFormat.asmFix2(fieldName, procedureName));
                         }
                         jsonProcedureBuilder.add(procedureName, jsonLrecArray);
                     }
                     Integer ZP = ((Registers.RegisterZpMem) register).getZp();
-                    jsonLrecBuilder.add(ZP.toString(),jsonProcedureBuilder);
+                    jsonLrecBuilder.add(ZP.toString(), jsonProcedureBuilder);
                 }
             }
         }
         return jsonLrecBuilder;
     }
 
+    /**
+     * Generates the JSON object for the zero page variables in the specified scope.
+     *
+     * @param scopeRef the reference to the scope
+     * @return the JSON object builder for the zero page variables
+     */
     public JsonObjectBuilder jsonZp(ScopeRef scopeRef) {
-
         JsonObjectBuilder jsonZPBuilder = Json.createObjectBuilder();
         JsonObjectBuilder jsonZPFields = Json.createObjectBuilder();
 
         Scope scope = program.getScope().getScope(scopeRef);
         Set<String> added = new LinkedHashSet<>();
-        LinkedHashMap<Integer, Integer> addedZp = new LinkedHashMap<>();
-        Collection<Variable> scopeConstants = scope.getAllConstants(false);
-
-        // Add labels for memory variables without data
-        int Zp = 0;
         Collection<Variable> scopeVars = scope.getAllVariables(false);
         for (Variable scopeVar : scopeVars) {
             Registers.Register register = scopeVar.getAllocation();
@@ -149,29 +169,32 @@ public class LinkObjectFile extends LinkBase {
             }
         }
 
-        jsonZPBuilder.add("zp_size", Zp);
         jsonZPBuilder.add("zp_fields", jsonZPFields);
-
         return jsonZPBuilder;
     }
 
+    /**
+     * Adds the library name to the JSON object.
+     *
+     * @param libraryName the name of the library to add
+     */
     public void addLibrary(String libraryName) {
-        if(libraryName != null)
+        if (libraryName != null)
             objectFileBuilder.add("library", libraryName);
     }
 
+    /**
+     * Adds the upstart assembly code to the JSON object.
+     */
     public void addUpstart() {
-
         String asmUpstart = "";
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
-        // Add Target CPU - if it is not the default
         final TargetCpu targetCpu = program.getTargetCpu();
         if (!targetCpu.equals(TargetCpu.DEFAULT))
             asmUpstart += new AsmSetCpu(targetCpu).getAsm();
 
-        String linkScriptBody = "";
-        linkScriptBody += targetPlatform.getLinkScriptBody();
+        String linkScriptBody = targetPlatform.getLinkScriptBody();
         String outputFileName = program.getOutputFileManager().getBinaryOutputFile().getFileName().toString();
         linkScriptBody = linkScriptBody.replace("%O", outputFileName);
         linkScriptBody = linkScriptBody.replace("%_O", outputFileName.toLowerCase());
@@ -186,12 +209,19 @@ public class LinkObjectFile extends LinkBase {
         objectFileBuilder.add("asm_upstart", asmUpstart);
     }
 
+    /**
+     * Adds the live range equivalence classes to the JSON object.
+     */
     public void addLiveRangeEquivalenceClasses() {
         objectFileBuilder.add("LREC", jsonLiveRangeEquivalenceClasses());
     }
 
+    /**
+     * Adds the global variables to the JSON object.
+     *
+     * @param asm the assembly program
+     */
     public void addGlobals(AsmProgram asm) {
-
         AsmChunks asmChunksGlobal = new AsmChunks(asm.getChunks()).getChunksScope(ScopeRef.ROOT);
         AsmChunks asmChunksBegin = asmChunksGlobal.getChunksFromSourceTillSource("start-assembler", "constants");
         AsmChunk asmChunkConstants = asmChunksGlobal.getChunkSource("constants");
@@ -203,17 +233,23 @@ public class LinkObjectFile extends LinkBase {
         zpBuilder.add("zp", jsonZp(ScopeRef.ROOT));
         if (asmChunksBegin != null)
             zpBuilder.add("asm_begin", asmChunksBegin.toString());
-        if(asmChunkConstants != null)
+        if (asmChunkConstants != null)
             zpBuilder.add("asm_constants", asmChunkConstants.toString());
-        if(asmChunkVariables != null)
+        if (asmChunkVariables != null)
             zpBuilder.add("asm_variables", asmChunkVariables.toString());
         if (asmChunksEnd != null)
             zpBuilder.add("asm_end", asmChunksEnd.toString());
         objectFileBuilder.add("globals", zpBuilder);
     }
 
+    /**
+     * Adds a procedure to the JSON object.
+     *
+     * @param asm the assembly program
+     * @param scopeRef the reference to the scope of the procedure
+     * @param procedure the procedure to add
+     */
     public void addProcedure(AsmProgram asm, ScopeRef scopeRef, Procedure procedure) {
-
         AsmChunks asmChunksProcedure = new AsmChunks(asm.getChunks()).getChunksScope(scopeRef);
         AsmChunks asmChunksBegin = asmChunksProcedure.getChunksTillSource("constants");
         AsmChunk asmChunkConstants = asmChunksProcedure.getChunkSource("constants");
@@ -221,7 +257,6 @@ public class LinkObjectFile extends LinkBase {
         AsmChunks asmChunksEnd = asmChunksProcedure.getChunksFromSourceExclusive("variables-zero-page");
 
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
-        // Add procedure to the json list with its ZP labels.
         procedureBuilder.add("zp", jsonZp(scopeRef));
         procedureBuilder.add("exported", procedure.isAsmExportLibrary());
         if (asmChunksBegin != null)
@@ -235,20 +270,28 @@ public class LinkObjectFile extends LinkBase {
         proceduresBuilder.add(procedure.getLocalName(), procedureBuilder);
     }
 
+    /**
+     * Adds all procedures to the JSON object.
+     *
+     * @param asm the assembly program
+     */
     private void addProcedures(AsmProgram asm) {
-        for(Procedure procedure: program.getScope().getAllProcedures(false)) {
-            if(!procedure.isDeclaredExtern())
+        for (Procedure procedure : program.getScope().getAllProcedures(false)) {
+            if (!procedure.isDeclaredExtern())
                 addProcedure(asm, procedure.getRef(), procedure);
         }
         objectFileBuilder.add("procedures", proceduresBuilder);
     }
 
+    /**
+     * Generates the object file in JSON format.
+     *
+     * @param asm the assembly program
+     */
     public void generateObjectFile(AsmProgram asm) {
-
         addTargetPlatform();
         addLibrary(program.getAsmLibraryLabel());
         addUpstart();
-//        addLiveRangeEquivalenceClasses();
         addCallGraph();
         addGlobals(asm);
         addProcedures(asm);
@@ -266,6 +309,11 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
+    /**
+     * Parses the library information from the JSON object.
+     *
+     * @return the link library
+     */
     public LinkLibrary parseLibrary() {
         try {
             return new LinkLibrary(jsonReadObject.getString("library", null), program);
@@ -274,6 +322,11 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
+    /**
+     * Parses the initialization code from the JSON object.
+     *
+     * @return the link initialization code
+     */
     public LinkInit parseInit() {
         try {
             return new LinkInit(jsonReadObject.getString("asm_init", null));
@@ -282,6 +335,11 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
+    /**
+     * Parses the upstart code from the JSON object.
+     *
+     * @return the link upstart code
+     */
     public LinkUpstart parseUpstart() {
         try {
             return new LinkUpstart(jsonReadObject.getString("asm_upstart", null));
@@ -290,6 +348,11 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
+    /**
+     * Parses the target platform information from the JSON object.
+     *
+     * @return the link platform
+     */
     public LinkPlatform parseTargetPlatform() {
         try {
             final JsonObject jsonTargetPlatform = jsonReadObject.getJsonObject("target_platform");
@@ -299,40 +362,48 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
+    /**
+     * Parses the procedure calls from the JSON object.
+     *
+     * @param linkProcedures the link procedures
+     * @param linkLibrary the link library
+     * @return the link procedure calls
+     */
     public LinkProcedureCalls parseProcedureCalls(LinkProcedures linkProcedures, LinkLibrary linkLibrary) {
         LinkProcedureCalls procedureCalls = new LinkProcedureCalls();
         try {
             final JsonObject jsonCallGraph = jsonReadObject.getJsonObject("call_graph");
             for (String procedureName : jsonCallGraph.keySet()) {
                 LinkProcedure callerProcedure = linkProcedures.getProcedure(procedureName, linkLibrary.getLibraryName());
-                if(callerProcedure != null) {
+                if (callerProcedure != null) {
                     final JsonArray jsonCalls = jsonCallGraph.getJsonArray(procedureName);
                     LinkProcedures calledProcedures = new LinkProcedures(program);
                     for (int i = 0; i < jsonCalls.size(); i++) {
                         String calledProcedureJson = jsonCalls.getString(i);
                         String[] parts = calledProcedureJson.split("\\.");
                         String calledProcedureName, calledLibraryName;
-                        if(parts.length == 1) {
+                        if (parts.length == 1) {
                             calledProcedureName = parts[0];
                             calledLibraryName = linkLibrary.getLibraryName();
                         } else {
                             calledLibraryName = parts[0];
                             calledProcedureName = parts[1];
                         }
-                        String jsonProcedureName = ((calledLibraryName==null)?"":calledLibraryName+".")+calledProcedureName;
+                        String jsonProcedureName = ((calledLibraryName == null) ? "" : calledLibraryName + ".") + calledProcedureName;
                         LinkProcedure linkProcedure = linkProcedures.getProcedureCalled(calledProcedureName, calledLibraryName, linkLibrary.getLibraryName());
                         if (linkProcedure != null) {
                             calledProcedures.addProcedure(linkProcedure);
-                            if(!jsonProcedureName.equals(linkProcedure.getLinkProcedureLibraryName())) {
+                            if (!jsonProcedureName.equals(linkProcedure.getLinkProcedureLibraryName())) {
                                 throw new CompileError("Error parsing procedure calls. Conflict in procedure: " + calledProcedureName + "; " + linkProcedure.getLinkProcedureLibraryName() + "\n");
                             }
-                        }
-                        else
+                        } else {
                             throw new CompileError("Error parsing procedure calls. Called procedure not found: " + calledProcedureName + ", library =" + linkLibrary.getLibraryName() + "\n");
+                        }
                     }
                     procedureCalls.addProcedureCalls(callerProcedure, calledProcedures);
-                } else
+                } else {
                     throw new CompileError("Error parsing procedure calls. Caller procedure not found:" + procedureName + ", library =" + linkLibrary.getLibraryName() + "\n");
+                }
             }
             return procedureCalls;
         } catch (CompileError | JsonParsingException e) {
@@ -340,21 +411,30 @@ public class LinkObjectFile extends LinkBase {
         }
     }
 
+    /**
+     * Parses the zero page variables from the JSON object.
+     *
+     * @param jsonZp the JSON object for zero page variables
+     * @return the link zero pages
+     */
     public LinkZeroPages parseZp(JsonObject jsonZp) {
         LinkZeroPages linkZeroPages = new LinkZeroPages();
         final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
         for (String zpName : jsonZpFields.keySet()) {
             JsonArray jsonZpProperties = jsonZpFields.getJsonArray(zpName);
-//            linkZPHashMap.put(zpName, new LinkZP(jsonZpProperties.getInt(0), jsonZpProperties.getInt(1) ));
             int zp = jsonZpProperties.getInt(0);
             int bytes = jsonZpProperties.getInt(1);
             linkZeroPages.addLinkZeroPage(zpName, new LinkZeroPage(zp, bytes));
         }
-//        linkProcedure.setZPSize(jsonZp.getInt("zp_size"));
-
         return linkZeroPages;
     }
 
+    /**
+     * Parses the procedures from the JSON object.
+     *
+     * @param linkLibrary the link library
+     * @return the link procedures
+     */
     public LinkProcedures parseProcedures(LinkLibrary linkLibrary) {
         LinkProcedures procedures = new LinkProcedures(program);
         try {
@@ -377,15 +457,20 @@ public class LinkObjectFile extends LinkBase {
             }
             return procedures;
         } catch (CompileError | JsonParsingException e) {
-            throw new CompileError("Error parsing procedure calls " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
+            throw new CompileError("Error parsing procedures " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
+    /**
+     * Parses the global variables from the JSON object.
+     *
+     * @param linkLibrary the link library
+     * @return the link globals
+     */
     public LinkGlobals parseGlobals(LinkLibrary linkLibrary) {
         LinkGlobals globals = new LinkGlobals(program);
         try {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
-//            globals.setZPSize(jsonZp.getInt("zp_size"));
 
             final JsonObject jsonZp = jsonGlobals.getJsonObject("zp");
             globals.setZPs(parseZp(jsonZp));
@@ -396,14 +481,17 @@ public class LinkObjectFile extends LinkBase {
             globals.setAsmEnd(jsonGlobals.getString("asm_end", ""));
             return globals;
         } catch (CompileError | JsonParsingException e) {
-            throw new CompileError("Error parsing procedure calls " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
+            throw new CompileError("Error parsing globals " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
+    /**
+     * Reads the object file and parses the JSON content.
+     */
     public void readObjectFile() {
         try {
             File objectFileFound = SourceLoader.loadFile(objectFile.toFile().toString(), null, null);
-            if(objectFileFound != null) {
+            if (objectFileFound != null) {
                 jsonReader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)));
                 jsonReadObject = jsonReader.readObject();
             } else {

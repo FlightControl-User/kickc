@@ -3,50 +3,92 @@ package dk.camelot64.kickc.model.linker;
 import dk.camelot64.kickc.model.Program;
 import java.util.*;
 
+/**
+ * Represents the call graph for procedures in the linker.
+ * This class is used to build and traverse the call graph of procedures.
+ */
 public class LinkGraph {
 
+    /** The program being linked. */
     private final Program program;
+
+    /** The procedure calls in the linker. */
     private final LinkProcedureCalls procedureCalls;
+
+    /** A map of procedures to their corresponding nodes in the call graph. */
     private final Map<LinkProcedure, LinkNode> nodeMap;
 
+    /**
+     * Constructs a new LinkGraph instance with the specified program and libraries.
+     *
+     * @param program the program being linked
+     * @param linkLibraries the libraries containing the procedures
+     */
     public LinkGraph(Program program, LinkLibraries linkLibraries) {
         this.program = program;
         this.procedureCalls = new LinkProcedureCalls();
         this.nodeMap = new HashMap<>();
     }
 
+    /**
+     * Adds procedure calls to the call graph.
+     *
+     * @param procedureCalls the procedure calls to add
+     */
     public void addProcedureCalls(LinkProcedureCalls procedureCalls) {
         for (LinkProcedure linkProcedure : procedureCalls.getLinkProcedures()) {
             this.procedureCalls.addProcedureCalls(linkProcedure, procedureCalls.getProceduresCalled(linkProcedure));
         }
     }
 
+    /**
+     * Builds the call graph starting from the root procedure.
+     *
+     * @param rootProcedure the root procedure to start building the call graph from
+     * @return the root node of the call graph
+     */
     public LinkNode buildCallGraph(LinkProcedure rootProcedure) {
         return buildCallGraphRecursive(rootProcedure);
     }
 
+    /**
+     * Recursively builds the call graph for the given procedure.
+     *
+     * @param linkProcedure the procedure to build the call graph for
+     * @return the node representing the procedure in the call graph
+     */
     private LinkNode buildCallGraphRecursive(LinkProcedure linkProcedure) {
+        // Check if the procedure is already in the node map
         if (nodeMap.containsKey(linkProcedure)) {
             return nodeMap.get(linkProcedure);
         }
 
+        // If the procedure is not null, add it to the node map
         if(linkProcedure != null) {
-            linkProcedure.setCalled(true);
-            LinkNode node = new LinkNode(linkProcedure);
-            nodeMap.put(linkProcedure, node);
+            linkProcedure.setCalled(true); // Mark the procedure as called
+            LinkNode node = new LinkNode(linkProcedure); // Create a new node for the procedure
+            nodeMap.put(linkProcedure, node); // Add the procedure and its node to the node map
 
+            // Get the procedures called by this procedure
             LinkProcedures called = procedureCalls.getProceduresCalled(linkProcedure);
             if (called != null) {
+                // Recursively add each called procedure to the call graph
                 for (LinkProcedure calledLinkProcedure : called.getLinkProcedures()) {
                     LinkNode childNode = buildCallGraphRecursive(calledLinkProcedure);
-                    node.addCalledFunction(childNode);
+                    node.addCalledFunction(childNode); // Add the child node to the current node
                 }
             }
             return node;
         }
-        return null;
+        return null; // Return null if the procedure is null
     }
 
+    /**
+     * Performs a level-order traversal of the call graph starting from the specified procedure.
+     *
+     * @param linkProcedure the procedure to start the traversal from
+     * @return a list of procedures at each level of the call graph
+     */
     public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure) {
         List<LinkProcedures> result = new LinkedList<>();
         if (linkProcedure == null || !nodeMap.containsKey(linkProcedure)) {
@@ -56,41 +98,54 @@ public class LinkGraph {
         Queue<TraversalNode> queue = new LinkedList<>();
         LinkNode startNode = nodeMap.get(linkProcedure);
 
-        queue.add(new TraversalNode(startNode, new HashSet<>()));
+        queue.add(new TraversalNode(startNode, new HashSet<>())); // Start the traversal with the root node
 
         while (!queue.isEmpty()) {
-            int levelSize = queue.size();
-            LinkProcedures currentLevel = new LinkProcedures(program);
-            Set<LinkNode> currentLevelVisited = new HashSet<>();
+            int levelSize = queue.size(); // Get the number of nodes at the current level
+            LinkProcedures currentLevel = new LinkProcedures(program); // Create a new set for the current level
+            Set<LinkNode> currentLevelVisited = new HashSet<>(); // Track visited nodes at the current level
 
             for (int i = 0; i < levelSize; i++) {
-                TraversalNode traversalNode = queue.poll();
+                TraversalNode traversalNode = queue.poll(); // Get the next node in the queue
                 LinkNode currentNode = traversalNode.node;
                 Set<LinkNode> currentPath = traversalNode.path;
 
                 assert currentNode != null;
-                currentLevel.addProcedure(currentNode.getProcedure());
-                currentLevelVisited.add(currentNode);
+                currentLevel.addProcedure(currentNode.getProcedure()); // Add the procedure to the current level
+                currentLevelVisited.add(currentNode); // Mark the node as visited
 
+                // Add the child nodes to the queue if they haven't been visited in the current path
                 for (LinkNode calledNode : currentNode.getCalledProcedures()) {
                     if (!currentPath.contains(calledNode)) {
                         Set<LinkNode> newPath = new HashSet<>(currentPath);
-                        newPath.add(currentNode);
-                        queue.add(new TraversalNode(calledNode, newPath));
+                        newPath.add(currentNode); // Add the current node to the path
+                        queue.add(new TraversalNode(calledNode, newPath)); // Add the child node to the queue
                     }
                 }
             }
 
-            result.add(currentLevel);
+            result.add(currentLevel); // Add the current level to the result
         }
 
         return result;
     }
 
+    /**
+     * Represents a node in the traversal queue.
+     */
     private static class TraversalNode {
+        /** The current node being traversed. */
         LinkNode node;
+
+        /** The path of nodes leading to the current node. */
         Set<LinkNode> path;
 
+        /**
+         * Constructs a new TraversalNode with the specified node and path.
+         *
+         * @param node the current node
+         * @param path the path of nodes leading to the current node
+         */
         TraversalNode(LinkNode node, Set<LinkNode> path) {
             this.node = node;
             this.path = path;
