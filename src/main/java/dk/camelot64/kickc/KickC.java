@@ -269,44 +269,43 @@ public class KickC implements Callable<Integer> {
          }
       }
 
-      if(processFiles != null && !processFiles.isEmpty()) {
-         program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
-         final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(processFiles.get(0));
-         program.getOutputFileManager().setPrimaryCFile(primaryCFile);
-         if (outputDir != null)
-            program.getOutputFileManager().setOutputDir(outputDir);
-         if (outputFileName != null)
-            program.getOutputFileManager().setOutputFileName(outputFileName);
-      }
-
-      // Set up Target Platform
-      try {
-         final TargetPlatform platform = CParser.loadPlatformFile(targetPlatform, currentPath, program.getTargetPlatformPaths());
-         program.setTargetPlatform(platform);
-         program.getOutputFileManager().setBinaryExtension(platform.getOutFileExtension());
-      } catch(CompileError e) {
-         // Print the error and exit with compile error
-         System.err.println(e.getMessage());
-         return COMPILE_ERROR;
-      }
-
-      // Update link script
-      if(linkScript != null) {
-         program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()), false);
-      }
 
       program.setLog(new CompileLog());
 
       if(processFiles != null && !processFiles.isEmpty()) {
+
+         program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
+         final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(processFiles.get(0));
+         program.getOutputFileManager().setPrimaryCFile(primaryCFile);
+
+         if (outputDir != null)
+            program.getOutputFileManager().setOutputDir(outputDir);
+         if (outputFileName != null)
+            program.getOutputFileManager().setOutputFileName(outputFileName);
+
+         // Set up Target Platform
+         try {
+            final TargetPlatform platform = CParser.loadPlatformFile(targetPlatform, currentPath, program.getTargetPlatformPaths());
+            program.setTargetPlatform(platform);
+            program.getOutputFileManager().setBinaryExtension(platform.getOutFileExtension());
+         } catch(CompileError e) {
+            // Print the error and exit with compile error
+            System.err.println(e.getMessage());
+            return COMPILE_ERROR;
+         }
+
+         // Update link script
+         if(linkScript != null) {
+            program.getTargetPlatform().setLinkScriptFile(SourceLoader.loadFile(linkScript, currentPath, program.getTargetPlatformPaths()), false);
+         }
+
+         Collections.reverse(processFiles); // Compile from the least dependent to the most dependent.
+
          for(Path processFile: processFiles) {
             if(processFile.toFile().getName().endsWith(".c")) {
 
                List<Path> compileFile = new ArrayList<Path>();
                compileFile.add(processFile);
-
-               program.getOutputFileManager().setCurrentDir(FileSystems.getDefault().getPath("."));
-               final Path primaryCFile = program.getOutputFileManager().getCurrentDir().resolve(compileFile.get(0));
-               program.getOutputFileManager().setPrimaryCFile(primaryCFile);
 
                /* compile mode */
                Compiler compiler = new Compiler(program);
@@ -470,6 +469,7 @@ public class KickC implements Callable<Integer> {
                      return COMPILE_ERROR;
                   }
                   if(compiled) {
+                     program.getOutputFileManager().setPrimaryCFile(compileFile.get(0));
                      asmPath = program.getOutputFileManager().getAsmOutputFile();
                      System.out.println("Writing asm file " + asmPath);
                      FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
@@ -480,7 +480,7 @@ public class KickC implements Callable<Integer> {
                      asmOutputStream.close();
 
                      // #834/x
-                     Path objectFilePath = program.getOutputFileManager().getObjectFile();
+                     Path objectFilePath = program.getOutputFileManager().getObjectFile("");
                      System.out.println("Writing object file " + objectFilePath);
                      LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
                      objectFile.generateObjectFile(program.getAsm());
@@ -527,10 +527,13 @@ public class KickC implements Callable<Integer> {
             } // Compile
          }
 
+         Collections.reverse(processFiles); // Reverse again for the linkage, the first file is the output.
+
          ArrayList<Path> objectFiles = new ArrayList<>();
          for(Path processFile: processFiles) {
-            if(processFile.toFile().getName().endsWith(".c") || processFile.endsWith(".c"))
+            if(processFile.getFileName().toString().toLowerCase().endsWith(".c")) {
                objectFiles.add(FileNameUtils.replaceExtension(processFile, ".o"));
+            }
          }
 
          {
