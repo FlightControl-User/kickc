@@ -11,7 +11,7 @@ public class LinkGraph {
     private final LinkLibraries linkLibraries;
     private final LinkProcedureCalls procedureCalls;
     private final Map<LinkProcedure, LinkNode> nodeMap;
-    private static final int ZP_START = 0;
+    private static final int ZP_START = 2;
     private static final int ZP_END = 255;
     private final Set<Integer> usedZeroPages;
 
@@ -25,9 +25,9 @@ public class LinkGraph {
         this.usedZeroPages = new HashSet<>();
     }
 
-    public void mergeAndAllocate() {
+    public void mergeAndAllocate(LinkProcedure rootProcedure) {
         // Normalize zero-page addresses for all libraries
-        normalizeZeroPageAddresses();
+//        normalizeZeroPageAddresses();
 
         // Step 1: Merge Procedures and Global Variables
         Map<String, LinkProcedure> mergedProcedures = new HashMap<>();
@@ -43,15 +43,16 @@ public class LinkGraph {
             }
         }
 
-        // Step 2: Reallocate Zero-Page Addresses
+        // Step 2: Allocate Zero-Page Addresses
         allocateZeroPagesForGlobals(mergedGlobals);
-        allocateZeroPagesForProcedures(mergedProcedures);
+        allocateZeroPagesForProcedures(mergedProcedures, rootProcedure);
     }
+
 
     private void normalizeZeroPageAddresses() {
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             int currentAddress = ZP_START;
-            Set<Integer> updatedAddresses = new HashSet<>();
+            HashMap<Integer, Integer> newLinkLibraryZeroPageAddresses = new HashMap<>();
 
             // Normalize globals
             LinkGlobals globals = linkLibraryGlobals.getLinkGlobals(linkLibrary);
@@ -66,20 +67,18 @@ public class LinkGraph {
             LinkProcedures procedures = linkLibraryProcedures.getLinkProcedures(linkLibrary);
             if (procedures != null) {
                 for (LinkProcedure proc : procedures.getLinkProcedures()) {
-                    for (LinkZeroPage zp : proc.getZPs().getLinkZeroPages().values()) {
-                        if (!updatedAddresses.contains(zp.getZp())) {
+                    for (String linkZeroPageLabel : proc.getZPs().getLinkZeroPages().keySet()) {
+                        LinkZeroPage zp = proc.getZp(linkZeroPageLabel);
+                        if (!newLinkLibraryZeroPageAddresses.containsKey(zp.getZp())) {
                             int originalAddress = zp.getZp();
-                            zp.setZp(currentAddress);
-
+                            proc.updateZeroPage(currentAddress, zp.getBytes(), linkZeroPageLabel);
                             // Track the original address to avoid reallocation
                             for (int i = 0; i < zp.getBytes(); i++) {
-                                updatedAddresses.add(originalAddress + i);
+                                newLinkLibraryZeroPageAddresses.put(originalAddress + i, currentAddress);
                             }
-
-                            // Baseline zero-page allocation for all procedures in the same library using the same original zero-page address
-                            baselineZeroPageAllocationForLibrary(linkLibrary, originalAddress, currentAddress, zp.getBytes());
-
                             currentAddress += zp.getBytes();
+                        } else {
+                            proc.updateZeroPage(newLinkLibraryZeroPageAddresses.get(zp.getZp()), zp.getBytes(), linkZeroPageLabel);
                         }
                     }
                 }
@@ -87,18 +86,6 @@ public class LinkGraph {
         }
     }
 
-    private void baselineZeroPageAllocationForLibrary(LinkLibrary linkLibrary, int originalAddress, int newAddress, int bytes) {
-        LinkProcedures procedures = linkLibraryProcedures.getLinkProcedures(linkLibrary);
-        if (procedures != null) {
-            for (LinkProcedure proc : procedures.getLinkProcedures()) {
-                for (LinkZeroPage zp : proc.getZPs().getLinkZeroPages().values()) {
-                    if (zp.getZp() == originalAddress) {
-                        zp.setZp(newAddress);
-                    }
-                }
-            }
-        }
-    }
 
     private void allocateZeroPagesForGlobals(Map<String, LinkZeroPage> globals) {
         for (LinkZeroPage zpGlobal : globals.values()) {
@@ -106,63 +93,83 @@ public class LinkGraph {
         }
     }
 
-    private void allocateZeroPagesForProcedures(Map<String, LinkProcedure> procedures) {
-        Map<LinkLibrary, Map<Integer, Integer>> libraryZeroPageAllocations = new HashMap<>();
+    private void allocateZeroPagesForProcedures(Map<String, LinkProcedure> procedures, LinkProcedure rootProcedure) {
 
-        for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
-            libraryZeroPageAllocations.put(linkLibrary, new HashMap<>());
-            for (LinkProcedure proc : linkLibraryProcedures.getLinkProcedures(linkLibrary).getLinkProcedures()) {
-                updateZeroPageAllocationsForProcedure(proc, libraryZeroPageAllocations.get(linkLibrary));
-            }
+        // Get the call graph levels for all procedures
+        List<LinkProcedures> levels = levelOrderTraversal(rootProcedure);
+
+        // Process levels in reverse order
+        Collections.reverse(levels);
+
+        Map<LinkLibrary, Map<Integer, Integer>> allZeroPageAllocations = new HashMap<>();
+        for(LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+            allZeroPageAllocations.put(linkLibrary, new HashMap<>());
         }
-    }
 
-    private void updateZeroPageAllocationsForProcedure(LinkProcedure proc, Map<Integer, Integer> zeroPageAllocations) {
-        for (LinkZeroPage zp : proc.getZPs().getLinkZeroPages().values()) {
-            if (zeroPageAllocations.containsKey(zp.getZp())) {
-                int newAddress = zeroPageAllocations.get(zp.getZp());
-                zp.setZp(newAddress);
-            } else {
-                int requiredBytes = zp.getBytes();
-                int address = findFreeZeroPage(requiredBytes);
-                int originalAddress = zp.getZp();
-                zp.setZp(address);
-
-                // Mark the allocated addresses as used and track them
-                for (int i = 0; i < requiredBytes; i++) {
-                    usedZeroPages.add(address + i);
-                    zeroPageAllocations.put(originalAddress + i, address + i);
-                }
-
-                // Propagate the updated zero-page allocations to nested procedures within the same library
-                propagateZeroPageAllocation(proc.getLinkLibraryName(), originalAddress, address, requiredBytes, zeroPageAllocations);
-            }
-        }
-    }
-
-    private void propagateZeroPageAllocation(String libraryName, int originalAddress, int newAddress, int requiredBytes, Map<Integer, Integer> zeroPageAllocations) {
-        LinkLibrary linkLibrary = linkLibraries.getLinkLibrary(libraryName);
-        if (linkLibrary != null) {
-            for (LinkProcedure proc : linkLibraryProcedures.getLinkProcedures(linkLibrary).getLinkProcedures()) {
-                for (LinkZeroPage nestedZp : proc.getZPs().getLinkZeroPages().values()) {
-                    if (zeroPageAllocations.containsKey(nestedZp.getZp())) {
-                        nestedZp.setZp(zeroPageAllocations.get(nestedZp.getZp()));
-                    } else if (nestedZp.getZp() == originalAddress) {
-                        nestedZp.setZp(newAddress);
-                        for (int i = 0; i < requiredBytes; i++) {
-                            zeroPageAllocations.put(originalAddress + i, newAddress + i);
+        int currentLevel = levels.size()-1;
+        for (LinkProcedures level : levels) {
+            // Temporary zero-page usage set for the current level
+            Set<Integer> tempUsedZeroPages = new HashSet<>(usedZeroPages);
+            for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+                Map<Integer, Integer> linkLibraryZeroPageAllocations = allZeroPageAllocations.get(linkLibrary);
+                for (LinkProcedure proc : level.getLinkProcedures()) {
+                    if ((proc.getLinkLibraryName() == null && linkLibrary.getLibraryName() == null) ||
+                            (proc.getLinkLibraryName() != null && proc.getLinkLibraryName().equals(linkLibrary.getLibraryName()))) {
+                        if(!proc.isAllocatedLevel()) {
+                            updateZeroPageAllocationsForProcedure(proc, linkLibraryZeroPageAllocations, tempUsedZeroPages);
+                            proc.setAllocatedLevel(currentLevel);
                         }
                     }
                 }
             }
+            // Update the global usedZeroPages set after processing the level
+            usedZeroPages.addAll(tempUsedZeroPages);
+            currentLevel--;
         }
     }
 
-    private int findFreeZeroPage(int requiredBytes) {
+    private void updateZeroPageAllocationsForProcedure(LinkProcedure proc, Map<Integer, Integer> linkLibraryZeroPageAllocations, Set<Integer> tempUsedZeroPages) {
+
+        Set<Integer> procedureUsedZeroPages = new HashSet<>();
+
+        for (String linkZeroPageLabel : proc.getZPs().getLinkZeroPages().keySet()) {
+
+            LinkZeroPage zp = proc.getZp(linkZeroPageLabel);
+            int requiredBytes = zp.getBytes();
+            int originalAddress = zp.getZp();
+
+            if (linkLibraryZeroPageAllocations.containsKey(zp.getZp())) {
+                int oldZeroPageAddress = zp.getZp();
+                int newZeroPageAddress = linkLibraryZeroPageAllocations.get(oldZeroPageAddress);
+//                int newZeroPageAddress = findFreeZeroPage(requiredBytes, procedureUsedZeroPages);
+                proc.updateZeroPage(newZeroPageAddress, requiredBytes, linkZeroPageLabel);
+                for (int i = 0; i < requiredBytes; i++) {
+                    int procedureUsedZeroPageAddress = newZeroPageAddress + i;
+                    procedureUsedZeroPages.add(procedureUsedZeroPageAddress);
+                    tempUsedZeroPages.add(procedureUsedZeroPageAddress);
+                }
+            } else {
+                int newZeroPageAddress = findFreeZeroPage(requiredBytes, tempUsedZeroPages);
+                proc.updateZeroPage(newZeroPageAddress, requiredBytes, linkZeroPageLabel);
+
+                // Mark the allocated addresses as used and track them
+                for (int i = 0; i < requiredBytes; i++) {
+                    int procedureUsedZeroPageAddress = newZeroPageAddress + i;
+                    linkLibraryZeroPageAllocations.put(originalAddress + i, newZeroPageAddress + i);
+
+                    // tempUsedZeroPages will only add zeropage if not already added.
+                    procedureUsedZeroPages.add(procedureUsedZeroPageAddress);
+                    tempUsedZeroPages.add(procedureUsedZeroPageAddress);
+                }
+            }
+        }
+    }
+
+    private int findFreeZeroPage(int requiredBytes, Set<Integer> tempUsedZeroPages) {
         for (int address = ZP_START; address + requiredBytes - 1 <= ZP_END; address++) {
             boolean isFree = true;
             for (int i = 0; i < requiredBytes; i++) {
-                if (usedZeroPages.contains(address + i)) {
+                if (usedZeroPages.contains(address + i) || tempUsedZeroPages.contains(address + i)) {
                     isFree = false;
                     break;
                 }
@@ -176,7 +183,7 @@ public class LinkGraph {
 
     private void allocateZeroPage(LinkZeroPage zp) {
         int requiredBytes = zp.getBytes();
-        int address = findFreeZeroPage(requiredBytes);
+        int address = findFreeZeroPage(requiredBytes, new HashSet<>());
         zp.setZp(address);
 
         // Mark the allocated addresses as used

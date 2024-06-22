@@ -726,6 +726,7 @@ public class Compiler {
 
       // Coalesce can be completely disabled for compilation speed reasons during programming and testing.
       if(!disableCoalesce) {
+
          // Register coalesce on assignment (saving bytes & cycles)
          new Pass4MemoryCoalesceAssignment(program).coalesce();
 

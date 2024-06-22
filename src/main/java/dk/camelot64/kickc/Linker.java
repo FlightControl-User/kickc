@@ -140,11 +140,11 @@ public class Linker {
             int maxZeroPageUsage = -1;
 
             for (LinkProcedure linkProcedure : procedures.getLinkProcedures()) {
-                if(linkProcedure.isAllocatedZp()) continue; // skip already allocated procedures.
+                if(linkProcedure.isAllocatedLevel()) continue; // skip already allocated procedures.
                 int zeroPageUsage = linkProcedure.getZPSize();
                 zeroPageUsage = allocateZp(linkProcedure.getZPs(), cumulativeZeroPageUsage, zeroPageUsage, reservedZp);
                 maxZeroPageUsage = Math.max(maxZeroPageUsage, zeroPageUsage);
-                linkProcedure.setAllocatedZp(true);
+                linkProcedure.setAllocatedLevel(1);
             }
             cumulativeZeroPageUsage = maxZeroPageUsage;
         }
@@ -191,7 +191,7 @@ public class Linker {
                 if(maxZP == -1) maxZP = 0;
                 if(minZP == 256) minZP = 0;
                 if(getLog().isVerboseLink())
-                    getLog().append(indentation + "[" + AsmFormat.getAsmNumber(minZP) + "-" + AsmFormat.getAsmNumber(maxZP) + "]:" +  linkProcedure + (!zpText.isEmpty() ? " - " + zpText : ""));
+                    getLog().append(indentation + "(" + linkProcedure.getAllocatedLevel() + ") " + "[" + AsmFormat.getAsmNumber(minZP) + "-" + AsmFormat.getAsmNumber(maxZP) + "]:" +  linkProcedure + (!zpText.isEmpty() ? " - " + zpText : ""));
             }
             level++;
         }
@@ -266,7 +266,7 @@ public class Linker {
         }
 
         LinkNode node = linkGraph.buildCallGraph(mainProcedure);
-        linkGraph.mergeAndAllocate();
+        linkGraph.mergeAndAllocate(mainProcedure);
         // Now we traverse the node and allocate zeropage for each procedure that requires it.
         List<LinkProcedures> procedureLevels = linkGraph.levelOrderTraversal(mainProcedure);
 //        int maxZp = allocateProcedureZp(procedureLevels, program.getTargetPlatform());

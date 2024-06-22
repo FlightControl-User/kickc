@@ -30,7 +30,7 @@
 
 char add_a(char a) { 
     printf("add_a(%02x), ", bank_get_bram());
-    return a+1; 
+    return a+1;
 }
 
 char add_c(char a) { 

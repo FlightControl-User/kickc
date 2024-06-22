@@ -138,7 +138,7 @@ public class LinkObjectFile extends LinkBase {
                 if (Registers.RegisterType.ZP_MEM.equals(register.getType())) {
                     Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
                     String asmName = scopeVar.getAsmName();
-                    if (asmName != null && !added.contains(asmName)) {
+                    if (asmName != null && !added.contains(asmName) && !registerZp.isAddressHardcoded()) {
                         added.add(asmName);
                         JsonArrayBuilder jsonZpProperties = Json.createArrayBuilder();
                         jsonZpProperties.add(registerZp.getZp());

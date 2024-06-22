@@ -24,6 +24,11 @@ public class LinkZeroPages {
         return this;
     }
 
+    public LinkZeroPages removeLinkZeroPage(String linkZeroPageLabel) {
+        linkZeroPages.remove(linkZeroPageLabel);
+        return this;
+    }
+
     public LinkZeroPage getLinkZeroPage(String linkZeroPageLabel) {
         return linkZeroPages.get(linkZeroPageLabel);
     }

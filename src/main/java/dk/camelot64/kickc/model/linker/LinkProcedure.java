@@ -1,14 +1,11 @@
 package dk.camelot64.kickc.model.linker;
 
-import java.util.HashMap;
-import java.util.Set;
-
 public class LinkProcedure {
 
     String linkProcedureName;
     String linkLibraryName;
     boolean exported;
-    boolean allocatedZp;
+    int allocatedLevel;
     LinkZeroPages ZPs; // Zeropage parameters, local values and return values.
     int ZPSize;
     String asmBegin;
@@ -18,20 +15,13 @@ public class LinkProcedure {
     String asmEnd;
     boolean called;
 
-    public LinkProcedure() {
-        ZPs = new LinkZeroPages();
-        ZPSize = 0;
-        allocatedZp = false;
-        called = false;
-    }
-
     public LinkProcedure(String procedureName, String libraryName, boolean exported) {
         this.linkProcedureName = procedureName;
         this.linkLibraryName = libraryName;
         this.exported = exported;
         ZPs = new LinkZeroPages();
         ZPSize = 0;
-        allocatedZp = false;
+        allocatedLevel = -1;
         called = false;
     }
 
@@ -59,9 +49,15 @@ public class LinkProcedure {
         return false;
     }
 
-    public void addZp(String label, LinkZeroPage Zp) {
+    public void addZeroPage(String label, LinkZeroPage Zp) {
         ZPs.addLinkZeroPage(label, Zp);
     }
+
+    public void updateZeroPage(int linkZeroPageAddress, int linkZeroPageBytes, String linkZeroPageLabel) {
+        LinkZeroPage newZeroPage = new LinkZeroPage(linkZeroPageAddress, linkZeroPageBytes);
+        addZeroPage(linkZeroPageLabel, newZeroPage);
+    }
+
 
     public void setZPs(LinkZeroPages linkZPs) {
         ZPs = linkZPs;
@@ -143,12 +139,16 @@ public class LinkProcedure {
         return called;
     }
 
-    public boolean isAllocatedZp() {
-        return allocatedZp;
+    public boolean isAllocatedLevel() {
+        return allocatedLevel != -1;
     }
 
-    public void setAllocatedZp(boolean allocatedZp) {
-        this.allocatedZp = allocatedZp;
+    public int getAllocatedLevel() {
+        return allocatedLevel;
+    }
+
+    public void setAllocatedLevel(int allocatedLevel) {
+        this.allocatedLevel = allocatedLevel;
     }
 
     public boolean isExported() {

@@ -477,7 +477,9 @@ public class Variable implements Symbol {
    }
 
    public String getAsmName() {
-      return asmName;
+      if(asmName != null)
+         return asmName;
+      return name;
    }
 
    public void setAsmName(String asmName) {
