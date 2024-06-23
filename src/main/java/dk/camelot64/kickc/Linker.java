@@ -297,9 +297,13 @@ public class Linker {
     public void logProcedureZeroPageUsagePerCallLevel(List<LinkProcedures> procedureLevels) {
         int level = 0;
 
+        Collections.reverse(procedureLevels);
+
         if (getLog().isVerboseLink())
             getLog().append("\nProcedures zero-page usage: [$zp(-$zp)]:(library.)procedure - ([$zp(-$zp)]:parameters})");
+
         for (LinkProcedures linkProcedures : procedureLevels) {
+
             String indentation = "  ".repeat(level);
             int maxZPUsage = -1;
             int minZPUsage = 256;
@@ -335,8 +339,8 @@ public class Linker {
      * @param linkLibraries the link libraries containing the global variables
      */
     void logGlobalZeroPageUsage(LinkLibraries linkLibraries) {
+        if (getLog().isVerboseLink()) getLog().append("\nGlobal variables zero-page usage:\n");
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
-            if (getLog().isVerboseLink()) getLog().append("\nGlobal variables zero-page usage:\n");
             LinkGlobals linkGlobals = linkLibrary.getLinkGlobals();
             for (String linkZeroPageLabel : linkGlobals.getLinkZeroPages().getLinkZeroPageVariables().keySet()) {
                 if (getLog().isVerboseLink()) {
@@ -346,6 +350,7 @@ public class Linker {
                 }
             }
         }
+        getLog().append(System.lineSeparator());
     }
 
     /**
