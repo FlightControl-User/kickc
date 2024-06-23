@@ -1,4 +1,4 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 /**
  * Represents the upstart assembly code for the linker.

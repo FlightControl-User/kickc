@@ -2,13 +2,11 @@ package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.OutputFileManager;
-import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
-import dk.camelot64.kickc.model.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.statements.StatementPhiBlock;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.values.LabelRef;
@@ -19,7 +17,6 @@ import dk.camelot64.kickc.passes.utils.ProcedureUtils;
 
 import java.io.File;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 
 /** A KickC Intermediate Compiler Language (ICL) Program */

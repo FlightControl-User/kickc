@@ -8,7 +8,7 @@ import dk.camelot64.kickc.fragment.synthesis.AsmFragmentSynthesisResult;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateMasterSynthesizer;
 import dk.camelot64.kickc.fragment.synthesis.AsmFragmentTemplateSynthesizer;
 import dk.camelot64.kickc.model.*;
-import dk.camelot64.kickc.model.linker.LinkObjectFile;
+import dk.camelot64.kickc.linker.LinkObjectFile;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.parser.CParser;

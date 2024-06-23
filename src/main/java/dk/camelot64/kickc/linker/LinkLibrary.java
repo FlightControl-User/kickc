@@ -1,10 +1,8 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.model.Program;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Set;
 
 /**
  * Represents a link library in the linker.
@@ -20,6 +18,9 @@ public class LinkLibrary extends LinkBase {
 
     /** The procedures for the link library. */
     private LinkProcedures linkProcedures;
+
+    /** The reserved zero page within the link library. */
+    private LinkZeroPageAddresses linkReservedZpAddresses;
 
     /**
      * Constructs a new LinkLibrary instance with the specified library name and program.
@@ -51,6 +52,7 @@ public class LinkLibrary extends LinkBase {
         return libraryName;
     }
 
+
     // LinkGlobals
 
     /**
@@ -76,8 +78,8 @@ public class LinkLibrary extends LinkBase {
      *
      * @return the list of zero pages for the link library.
      */
-    public Collection<LinkZeroPage> getLinkGlobalsZeroPages() {
-        return linkGlobals.getLinkZeroPages().getLinkZeroPages().values();
+    public Collection<LinkZeroPageVariable> getLinkGlobalsZeroPages() {
+        return linkGlobals.getLinkZeroPages().getLinkZeroPageVariables().values();
     }
 
 
@@ -99,5 +101,22 @@ public class LinkLibrary extends LinkBase {
      */
     public void setLinkProcedures(LinkProcedures linkProcedures) {
         this.linkProcedures = linkProcedures;
+    }
+
+    /** Gets the reserved zero page addresses for the link library.
+     *
+     * @return the reserved zero page addresses for the link libray.
+     */
+    public LinkZeroPageAddresses getLinkReservedZpAddresses() {
+        return linkReservedZpAddresses;
+    }
+
+    /**
+     * Sets the reserved zero page addresses for the link library.
+     *
+     * @param linkReservedZpAddresses the reserved zero page addresses.
+     */
+    public void setLinkReservedZpAddresses(LinkZeroPageAddresses linkReservedZpAddresses) {
+        this.linkReservedZpAddresses = linkReservedZpAddresses;
     }
 }

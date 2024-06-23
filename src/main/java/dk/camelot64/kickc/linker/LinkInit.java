@@ -1,4 +1,4 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 public class LinkInit {
     private String linkInit;

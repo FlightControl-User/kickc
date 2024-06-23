@@ -1,13 +1,10 @@
-package dk.camelot64.kickc.model.linker;
-
-import java.util.ArrayList;
-import java.util.List;
+package dk.camelot64.kickc.linker;
 
 /**
  * Represents a zero page memory allocation for the linker.
  * This class manages the zero page memory addresses and their sizes.
  */
-public class LinkZeroPage {
+public class LinkZeroPageVariable {
 
     /** The starting address of the zero page memory allocation. */
     private Integer address;
@@ -21,7 +18,7 @@ public class LinkZeroPage {
      * @param address the starting address of the zero page memory allocation
      * @param size the number of bytes allocated in the zero page memory
      */
-    public LinkZeroPage(Integer address, Integer size) {
+    public LinkZeroPageVariable(Integer address, Integer size) {
         this.address = address;
         this.size = size;
     }

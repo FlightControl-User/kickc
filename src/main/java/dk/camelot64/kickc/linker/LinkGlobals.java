@@ -1,4 +1,4 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.model.Program;
 
@@ -9,7 +9,7 @@ import dk.camelot64.kickc.model.Program;
 public class LinkGlobals extends LinkBase {
 
     /** The zero page variables for the linker. */
-    LinkZeroPages linkZeroPages;
+    LinkZeroPageVariables linkZpVariables;
 
     /** The size of the zero page. */
     int ZPSize;
@@ -33,7 +33,7 @@ public class LinkGlobals extends LinkBase {
      */
     public LinkGlobals(Program program) {
         super(program);
-        this.linkZeroPages = new LinkZeroPages();
+        this.linkZpVariables = new LinkZeroPageVariables();
     }
 
     /**
@@ -42,8 +42,8 @@ public class LinkGlobals extends LinkBase {
      * @param globalLabel the label for the zero page variable
      * @param Zp the zero page variable to add
      */
-    public void addZp(String globalLabel, LinkZeroPage Zp) {
-        linkZeroPages.addLinkZeroPage(globalLabel, Zp);
+    public void addZp(String globalLabel, LinkZeroPageVariable Zp) {
+        linkZpVariables.addLinkZeroPageVariable(globalLabel, Zp);
     }
 
     /**
@@ -52,8 +52,8 @@ public class LinkGlobals extends LinkBase {
      * @param globalLabel the label of the zero page variable
      * @return the zero page variable
      */
-    public LinkZeroPage getZp(String globalLabel) {
-        return linkZeroPages.getLinkZeroPage(globalLabel);
+    public LinkZeroPageVariable getZp(String globalLabel) {
+        return linkZpVariables.getLinkZeroPage(globalLabel);
     }
 
     /**
@@ -61,17 +61,17 @@ public class LinkGlobals extends LinkBase {
      *
      * @return the zero page variables
      */
-    public LinkZeroPages getLinkZeroPages() {
-        return linkZeroPages;
+    public LinkZeroPageVariables getLinkZeroPages() {
+        return linkZpVariables;
     }
 
     /**
      * Sets the zero page variables.
      *
-     * @param linkZeroPages the zero page variables to set
+     * @param linkZeroPageVariables the zero page variables to set
      */
-    public void setLinkZeroPages(LinkZeroPages linkZeroPages) {
-        this.linkZeroPages = linkZeroPages;
+    public void setLinkZeroPages(LinkZeroPageVariables linkZeroPageVariables) {
+        this.linkZpVariables = linkZeroPageVariables;
     }
 
     /**

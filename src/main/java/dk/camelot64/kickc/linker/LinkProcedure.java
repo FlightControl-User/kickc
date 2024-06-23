@@ -1,4 +1,4 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 /**
  * Represents a procedure in the linker.
@@ -18,8 +18,8 @@ public class LinkProcedure {
     /** The allocated level of the procedure. */
     int allocatedLevel;
 
-    /** The zero page parameters, local values, and return values for the procedure. */
-    LinkZeroPages ZeroPages;
+    /** The zero page variables, which are parameters, local values, and return values for the procedure using zero page. */
+    LinkZeroPageVariables zpVariables;
 
     /** The assembly code to be executed at the beginning of the procedure. */
     String asmBegin;
@@ -46,8 +46,8 @@ public class LinkProcedure {
     public LinkProcedure(String procedureName, String libraryName, boolean exported) {
         this.linkProcedureName = procedureName;
         this.linkLibraryName = libraryName;
+        zpVariables = new LinkZeroPageVariables();
         this.exported = exported;
-        ZeroPages = new LinkZeroPages();
         allocatedLevel = -1;
         called = false;
     }
@@ -74,50 +74,50 @@ public class LinkProcedure {
      * Adds a zero page variable to this procedure.
      *
      * @param label the label of the zero page variable
-     * @param Zp the zero page variable to add
+     * @param zpVariable the zero page variable to add
      */
-    public void addZeroPage(String label, LinkZeroPage Zp) {
-        ZeroPages.addLinkZeroPage(label, Zp);
+    public void addZeroPageVariable(String label, LinkZeroPageVariable zpVariable) {
+        zpVariables.addLinkZeroPageVariable(label, zpVariable);
     }
 
     /**
      * Updates a zero page variable for this procedure.
      *
-     * @param linkZeroPageAddress the address of the zero page variable
-     * @param linkZeroPageBytes the size in bytes of the zero page variable
-     * @param linkZeroPageLabel the label of the zero page variable
+     * @param linkZpAddress the address of the zero page variable
+     * @param size the size in bytes of the zero page variable
+     * @param linkZpLabel the label of the zero page variable
      */
-    public void updateZeroPage(int linkZeroPageAddress, int linkZeroPageBytes, String linkZeroPageLabel) {
-        LinkZeroPage newZeroPage = new LinkZeroPage(linkZeroPageAddress, linkZeroPageBytes);
-        addZeroPage(linkZeroPageLabel, newZeroPage);
+    public void updateZeroPageVariableAddress(int linkZpAddress, int size, String linkZpLabel) {
+        LinkZeroPageVariable newZpVariable = new LinkZeroPageVariable(linkZpAddress, size);
+        addZeroPageVariable(linkZpLabel, newZpVariable);
     }
 
     /**
-     * Sets the zero page parameters for this procedure.
+     * Sets the zero page variables for this procedure.
      *
-     * @param linkZPs the zero page parameters to set
+     * @param linkZpVariables the zero page variables to set
      */
-    public void setZeroPages(LinkZeroPages linkZPs) {
-        ZeroPages = linkZPs;
+    public void setZeroPageVariables(LinkZeroPageVariables linkZpVariables) {
+        this.zpVariables = linkZpVariables;
     }
 
     /**
      * Gets a zero page variable by its label.
      *
-     * @param label the label of the zero page variable
+     * @param linkZpVariableLabel the label of the zero page variable
      * @return the zero page variable with the specified label
      */
-    public LinkZeroPage getZp(String label) {
-        return ZeroPages.getLinkZeroPage(label);
+    public LinkZeroPageVariable getZeroPageVariable(String linkZpVariableLabel) {
+        return this.zpVariables.getLinkZeroPage(linkZpVariableLabel);
     }
 
     /**
-     * Gets the zero page parameters for this procedure.
+     * Gets the zero page variables for this procedure.
      *
-     * @return the zero page parameters
+     * @return the zero page variables
      */
-    public LinkZeroPages getZeroPages() {
-        return ZeroPages;
+    public LinkZeroPageVariables getZeroPageVariables() {
+        return zpVariables;
     }
 
     /**
@@ -282,6 +282,6 @@ public class LinkProcedure {
     public String toString() {
         return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName +
                 " " +
-                getZeroPages().toString();
+                getZeroPageVariables().toString();
     }
 }

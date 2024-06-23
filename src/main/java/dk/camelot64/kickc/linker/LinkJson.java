@@ -1,11 +1,8 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.model.Program;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Manages the JSON representation of the linked object files.

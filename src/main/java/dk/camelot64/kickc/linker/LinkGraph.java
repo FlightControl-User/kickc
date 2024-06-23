@@ -1,4 +1,4 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.model.Program;
 import java.util.*;

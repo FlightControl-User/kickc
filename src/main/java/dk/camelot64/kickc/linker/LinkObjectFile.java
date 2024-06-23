@@ -1,4 +1,4 @@
-package dk.camelot64.kickc.model.linker;
+package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.*;
@@ -61,10 +61,6 @@ public class LinkObjectFile extends LinkBase {
 
         jsonPlatformBuilder.add("platform", targetPlatform.getName());
         jsonPlatformBuilder.add("cpu", targetPlatform.getCpu().getName());
-        for (Integer zp : targetPlatform.getReservedZps()) {
-            jsonZPBuilder.add(zp);
-        }
-        jsonPlatformBuilder.add("zp_reserved", jsonZPBuilder);
 
         objectFileBuilder.add("target_platform", jsonPlatformBuilder);
     }
@@ -140,12 +136,21 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
+     * Generates the JSON object for the reserved zero page within the object file.
+     *
+     * @return the JSON object builder for the reserved zero page.
+     */
+    public JsonArrayBuilder jsonZeroPageReserved() {
+        return Json.createArrayBuilder(program.getReservedZps());
+    }
+
+    /**
      * Generates the JSON object for the zero page variables in the specified scope.
      *
      * @param scopeRef the reference to the scope
      * @return the JSON object builder for the zero page variables
      */
-    public JsonObjectBuilder jsonZp(ScopeRef scopeRef) {
+    public JsonObjectBuilder jsonScopeZeroPageUsage(ScopeRef scopeRef) {
         JsonObjectBuilder jsonZPBuilder = Json.createObjectBuilder();
         JsonObjectBuilder jsonZPFields = Json.createObjectBuilder();
 
@@ -210,6 +215,14 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
+     * Adds reserved zero page to the JSON object.
+     */
+    public void addReservedZps() {
+        objectFileBuilder.add("zp_reserved", jsonZeroPageReserved());
+    }
+
+
+    /**
      * Adds the live range equivalence classes to the JSON object.
      */
     public void addLiveRangeEquivalenceClasses() {
@@ -230,7 +243,7 @@ public class LinkObjectFile extends LinkBase {
 
         JsonObjectBuilder zpBuilder = Json.createObjectBuilder();
 
-        zpBuilder.add("zp", jsonZp(ScopeRef.ROOT));
+        zpBuilder.add("zp", jsonScopeZeroPageUsage(ScopeRef.ROOT));
         if (asmChunksBegin != null)
             zpBuilder.add("asm_begin", asmChunksBegin.toString());
         if (asmChunkConstants != null)
@@ -257,7 +270,7 @@ public class LinkObjectFile extends LinkBase {
         AsmChunks asmChunksEnd = asmChunksProcedure.getChunksFromSourceExclusive("variables-zero-page");
 
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
-        procedureBuilder.add("zp", jsonZp(scopeRef));
+        procedureBuilder.add("zp", jsonScopeZeroPageUsage(scopeRef));
         procedureBuilder.add("exported", procedure.isAsmExportLibrary());
         if (asmChunksBegin != null)
             procedureBuilder.add("asm_begin", asmChunksBegin.toString());
@@ -292,6 +305,7 @@ public class LinkObjectFile extends LinkBase {
         addTargetPlatform();
         addLibrary(program.getAsmLibraryLabel());
         addUpstart();
+        addReservedZps();
         addCallGraph();
         addGlobals(asm);
         addProcedures(asm);
@@ -417,16 +431,36 @@ public class LinkObjectFile extends LinkBase {
      * @param jsonZp the JSON object for zero page variables
      * @return the link zero pages
      */
-    public LinkZeroPages parseZp(JsonObject jsonZp) {
-        LinkZeroPages linkZeroPages = new LinkZeroPages();
+    public LinkZeroPageVariables parseZpFields(JsonObject jsonZp) {
+        LinkZeroPageVariables linkZeroPageVariables = new LinkZeroPageVariables();
         final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
         for (String zpName : jsonZpFields.keySet()) {
             JsonArray jsonZpProperties = jsonZpFields.getJsonArray(zpName);
             int zp = jsonZpProperties.getInt(0);
             int bytes = jsonZpProperties.getInt(1);
-            linkZeroPages.addLinkZeroPage(zpName, new LinkZeroPage(zp, bytes));
+            linkZeroPageVariables.addLinkZeroPageVariable(zpName, new LinkZeroPageVariable(zp, bytes));
         }
-        return linkZeroPages;
+        return linkZeroPageVariables;
+    }
+
+    /**
+     * Parses reserved zero page
+     */
+    private LinkZeroPageAddresses parseZeroPageAddresses(JsonArray jsonZpAddresses) {
+        LinkZeroPageAddresses linkZpAddresses = new LinkZeroPageAddresses();
+        for(int i = 0; i < jsonZpAddresses.size(); i++) {
+            linkZpAddresses.addLinkZpAddress(jsonZpAddresses.getInt(i));
+        }
+        return linkZpAddresses;
+    }
+
+    /**
+     * Returns the reserved zero page addresses from the zp_reserved json array.
+     * @return the link  reserved zero page addresses
+     */
+    public LinkZeroPageAddresses parseReservedZeroPageAddresses() {
+        final JsonArray jsonReservedZpAddresses = jsonReadObject.getJsonArray("zp_reserved");
+        return parseZeroPageAddresses(jsonReservedZpAddresses);
     }
 
     /**
@@ -446,7 +480,7 @@ public class LinkObjectFile extends LinkBase {
                 LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName(), isExported);
 
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
-                linkProcedure.setZeroPages(parseZp(jsonZp));
+                linkProcedure.setZeroPageVariables(parseZpFields(jsonZp));
 
                 linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
                 linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
@@ -473,7 +507,7 @@ public class LinkObjectFile extends LinkBase {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
 
             final JsonObject jsonZp = jsonGlobals.getJsonObject("zp");
-            globals.setLinkZeroPages(parseZp(jsonZp));
+            globals.setLinkZeroPages(parseZpFields(jsonZp));
 
             globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));
             globals.setAsmConstants(jsonGlobals.getString("asm_constants", ""));
