@@ -7,3 +7,4 @@
 
 #pragma asm_import("conio_var", __stackcall, cputc)
 
+#include <conio.h>

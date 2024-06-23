@@ -7,7 +7,7 @@
 #pragma var_model(zp)
 
 // The import of the generated .asm conio_var library.
-#include "conio_lib.h"
+#include <conio_var_asm.h>
 
 #include <stdio.h>
 

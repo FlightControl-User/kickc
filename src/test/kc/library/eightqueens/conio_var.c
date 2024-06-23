@@ -10,6 +10,7 @@
 
 // Declare the procedures to be exported to the .asm libary with the indicated calling convention.
 #pragma calling(__varcall)
+#pragma asm_export(__conio_var_start)
 #pragma asm_export(clrscr)
 #pragma asm_export(gotoxy)
 #pragma asm_export(wherex, wherey)
@@ -23,6 +24,9 @@
 #pragma asm_export(cputc)
 
 #pragma calling(__phicall)
+
+#pragma asm_export(conio_cursor_x, conio_cursor_y, conio_line_text, conio_line_color)
+#pragma asm_export(conio_textcolor, conio_display_cursor, conio_scroll_enable)
 
 // Allocate local procedure variables to memory.
 #pragma var_model(zp)
