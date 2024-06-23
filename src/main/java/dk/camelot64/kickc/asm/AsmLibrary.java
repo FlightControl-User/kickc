@@ -95,7 +95,7 @@ public class AsmLibrary extends AsmLine {
    void generatePrototypeVar(Variable var, StringBuilder signature) {
       Registers.Register allocation = var.getAllocation();
       if (allocation instanceof Registers.RegisterZpMem registerZp) {
-          signature.append("__zp(").append(AsmFormat.getAsmNumber(registerZp.getZp())).append(") ");
+          signature.append("__zp ");
       } else if (allocation instanceof Registers.RegisterMainMem registerMainMem) {
           signature.append("__mem(").append(registerMainMem.getAddress() == null ? "" : AsmFormat.getAsmNumber(registerMainMem.getAddress())).append(") ");
       } else if (allocation instanceof Registers.RegisterAByte) {
