@@ -159,15 +159,16 @@ public class LinkObjectFile extends LinkBase {
         Collection<Variable> scopeVars = scope.getAllVariables(false);
         for (Variable scopeVar : scopeVars) {
             Registers.Register register = scopeVar.getAllocation();
-            if (register != null) {
+            if (register != null && !scopeVar.isKindConstant()) {
                 if (Registers.RegisterType.ZP_MEM.equals(register.getType())) {
                     Registers.RegisterZpMem registerZp = (Registers.RegisterZpMem) register;
                     String asmName = scopeVar.getAsmName();
-                    if (asmName != null && !added.contains(asmName) && !registerZp.isAddressHardcoded()) {
+                    if (asmName != null && !added.contains(asmName)) {
                         added.add(asmName);
                         JsonArrayBuilder jsonZpProperties = Json.createArrayBuilder();
                         jsonZpProperties.add(registerZp.getZp());
                         jsonZpProperties.add(registerZp.getBytes());
+                        jsonZpProperties.add(register.isAddressHardcoded());
                         jsonZPFields.add(asmName.replace("$", scopeVar.getScope().getLocalName() + "__"), jsonZpProperties);
                     }
                 }
@@ -431,14 +432,15 @@ public class LinkObjectFile extends LinkBase {
      * @param jsonZp the JSON object for zero page variables
      * @return the link zero pages
      */
-    public LinkZeroPageVariables parseZpFields(JsonObject jsonZp) {
+    public LinkZeroPageVariables parseZpFields(JsonObject jsonZp, LinkLibrary linkLibrary) {
         LinkZeroPageVariables linkZeroPageVariables = new LinkZeroPageVariables();
         final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
         for (String zpName : jsonZpFields.keySet()) {
             JsonArray jsonZpProperties = jsonZpFields.getJsonArray(zpName);
-            int zp = jsonZpProperties.getInt(0);
+            int address = jsonZpProperties.getInt(0);
             int bytes = jsonZpProperties.getInt(1);
-            linkZeroPageVariables.addLinkZeroPageVariable(zpName, new LinkZeroPageVariable(zp, bytes));
+            boolean hardcoded = jsonZpProperties.getBoolean(2);
+            linkZeroPageVariables.addLinkZeroPageVariable(zpName, new LinkZeroPageVariable(linkLibrary, zpName, address, bytes, hardcoded));
         }
         return linkZeroPageVariables;
     }
@@ -480,7 +482,7 @@ public class LinkObjectFile extends LinkBase {
                 LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName(), isExported);
 
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
-                linkProcedure.setZeroPageVariables(parseZpFields(jsonZp));
+                linkProcedure.setZeroPageVariables(parseZpFields(jsonZp, linkLibrary));
 
                 linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
                 linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
@@ -507,7 +509,7 @@ public class LinkObjectFile extends LinkBase {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
 
             final JsonObject jsonZp = jsonGlobals.getJsonObject("zp");
-            globals.setLinkZeroPages(parseZpFields(jsonZp));
+            globals.setLinkZeroPages(parseZpFields(jsonZp, linkLibrary));
 
             globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));
             globals.setAsmConstants(jsonGlobals.getString("asm_constants", ""));

@@ -83,13 +83,16 @@ public class LinkProcedure {
     /**
      * Updates a zero page variable for this procedure.
      *
-     * @param linkZpAddress the address of the zero page variable
-     * @param size the size in bytes of the zero page variable
-     * @param linkZpLabel the label of the zero page variable
+     * @param oldZpVariable the old zero page variable to be replaced.
+     * @param address the address of the zero page variable
      */
-    public void updateZeroPageVariableAddress(int linkZpAddress, int size, String linkZpLabel) {
-        LinkZeroPageVariable newZpVariable = new LinkZeroPageVariable(linkZpAddress, size);
-        addZeroPageVariable(linkZpLabel, newZpVariable);
+    public void updateZeroPageVariableAddress(LinkZeroPageVariable oldZpVariable, int address) {
+        int size = oldZpVariable.getSize();
+        boolean hardcoded = oldZpVariable.isHardcoded();
+        LinkLibrary oldZpVariableLinkLibrary = oldZpVariable.getLinkLibrary();
+        String oldZpVariableLabel = oldZpVariable.getLabel();
+        LinkZeroPageVariable newZpVariable = new LinkZeroPageVariable(oldZpVariableLinkLibrary, oldZpVariableLabel, address, size, hardcoded);
+        addZeroPageVariable(oldZpVariableLabel, newZpVariable);
     }
 
     /**

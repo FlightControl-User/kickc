@@ -53,14 +53,36 @@ public class Linker {
             }
         }
     }
-        /**
+
+    /**
+     * Allocates any hardcoded zero-page memory. Such memory addresses are flagged as used.
+     */
+    private void allocateHardcodedZeroPages() {
+        for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
+            // Allocate the reserved zero page addresses from each library.
+            for (LinkZeroPageVariable zpGlobalVariable : linkLibrary.getLinkGlobalsZeroPages()) {
+                if(zpGlobalVariable.isHardcoded())
+                    hardcodeZeroPageVariable(zpGlobalVariable);
+            }
+
+            for(LinkProcedure linkProcedure : linkLibrary.getLinkProcedures().getLinkProcedures()) {
+                for(LinkZeroPageVariable zpProcedureVariable : linkProcedure.getZeroPageVariables().getLinkZeroPageVariables().values()) {
+                    if(zpProcedureVariable.isHardcoded())
+                        hardcodeZeroPageVariable(zpProcedureVariable);
+                }
+            }
+        }
+    }
+
+    /**
          * Allocates zero-page memory for global variables and reserved zero page memory.
          */
     private void allocateGlobalVariablesZeroPages() {
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             // Allocated the zero page global variables from each library.
             for (LinkZeroPageVariable zpGlobalVariable : linkLibrary.getLinkGlobalsZeroPages()) {
-                allocateZeroPageVariable(zpGlobalVariable);
+                if(!zpGlobalVariable.isHardcoded())
+                    allocateZeroPageVariable(zpGlobalVariable);
             }
         }
     }
@@ -113,10 +135,9 @@ public class Linker {
     private void updateZeroPageAllocationsForProcedure(LinkProcedure proc, Map<Integer, Integer> linkLibraryZpAllocations, Set<Integer> libraryZpsUsed) {
 
         // Iterate over each zero-page variable in the procedure
-        for (String zpVariableLabel : proc.getZeroPageVariables().getLinkZeroPageVariables().keySet()) {
+        for (LinkZeroPageVariable zpVariable : proc.getZeroPageVariables().getLinkZeroPageVariables().values()) {
 
             // Retrieve the zero-page variable and its properties
-            LinkZeroPageVariable zpVariable = proc.getZeroPageVariable(zpVariableLabel);
             int oldZpVariableSize = zpVariable.getSize();
             int oldZpVariableAddress = zpVariable.getAddress();
 
@@ -127,7 +148,7 @@ public class Linker {
                 int newZpVariableAddress = linkLibraryZpAllocations.get(oldZpVariableAddress);
 
                 // Update the procedure's zero-page variable to the new address
-                proc.updateZeroPageVariableAddress(newZpVariableAddress, oldZpVariableSize, zpVariableLabel);
+                proc.updateZeroPageVariableAddress(zpVariable, newZpVariableAddress);
 
                 // Mark the new zero-page addresses as used
                 for (int i = 0; i < oldZpVariableSize; i++) {
@@ -141,7 +162,7 @@ public class Linker {
                 int newZpVariableAddress = findFreeZeroPage(oldZpVariableSize, libraryZpsUsed);
 
                 // Update the procedure's zero-page variable to the new address
-                proc.updateZeroPageVariableAddress(newZpVariableAddress, oldZpVariableSize, zpVariableLabel);
+                proc.updateZeroPageVariableAddress(zpVariable, newZpVariableAddress);
 
                 // Mark the allocated addresses as used and track them
                 for (int i = 0; i < oldZpVariableSize; i++) {
@@ -193,13 +214,39 @@ public class Linker {
      * @param zpVariable the zero-page variable to allocate
      */
     private void allocateZeroPageVariable(LinkZeroPageVariable zpVariable) {
-        int requiredBytes = zpVariable.getSize();
-        int address = findFreeZeroPage(requiredBytes, new HashSet<>());
-        zpVariable.setAddress(address);
+        if(!zpVariable.isHardcoded()) {
+            int requiredBytes = zpVariable.getSize();
+            int address = findFreeZeroPage(requiredBytes, new HashSet<>());
+            zpVariable.setAddress(address);
 
-        // Mark the allocated addresses as used
-        for (int i = 0; i < requiredBytes; i++) {
-            allocatedZps.add(address + i);
+            // Mark the allocated addresses as used
+            for (int i = 0; i < requiredBytes; i++) {
+                allocatedZps.add(address + i);
+            }
+        } else {
+            throw new CompileError("This zero page variable has a hardcoded zero page address and cannot be allocated to an other zero page address: " + zpVariable.getFullLabel());
+        }
+    }
+
+    /**
+     * Hardcode zero-page memory for a specific zero-page variable.
+     *
+     * @param zpVariable the hardcoded zero-page variable to allocate
+     */
+    private void hardcodeZeroPageVariable(LinkZeroPageVariable zpVariable) {
+        if(zpVariable.isHardcoded()) {
+            int requiredBytes = zpVariable.getSize();
+            int address = zpVariable.getAddress();
+            if(!allocatedZps.contains(address)) {
+                // Mark the hardcoded zero page addresses as used
+                for (int i = 0; i < requiredBytes; i++) {
+                    allocatedZps.add(address + i);
+                }
+            } else {
+                throw new CompileError("This zero page variable is conflicting with an other hardcoded zero page address in an other library: " + zpVariable.getFullLabel());
+            }
+        } else {
+            throw new CompileError("This zero page variable does not have a hardcoded zero page address: " + zpVariable.getFullLabel());
         }
     }
 
@@ -425,6 +472,7 @@ public class Linker {
 
         // Allocate Zero-Page Addresses
         allocateReservedZeroPages();
+        allocateHardcodedZeroPages();
         allocateGlobalVariablesZeroPages();
         allocateProceduresZeroPages(linkProceduresLevelled);
 
