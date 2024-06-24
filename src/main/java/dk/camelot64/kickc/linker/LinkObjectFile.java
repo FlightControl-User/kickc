@@ -273,6 +273,8 @@ public class LinkObjectFile extends LinkBase {
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
         procedureBuilder.add("zp", jsonScopeZeroPageUsage(scopeRef));
         procedureBuilder.add("exported", procedure.isAsmExportLibrary());
+        if(procedure.getInterruptType() != null)
+            procedureBuilder.add("interrupt", procedure.getInterruptType() != null);
         if (asmChunksBegin != null)
             procedureBuilder.add("asm_begin", asmChunksBegin.toString());
         if (asmChunkConstants != null)
@@ -478,8 +480,11 @@ public class LinkObjectFile extends LinkBase {
             for (String procedureName : jsonProcedures.keySet()) {
                 final JsonObject jsonProcedure = jsonProcedures.getJsonObject(procedureName);
 
-                final boolean isExported = jsonProcedure.getBoolean("exported");
-                LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName(), isExported);
+                final boolean isExported = jsonProcedure.getBoolean("exported", false);
+                final boolean isInterrupt = jsonProcedure.getBoolean( "interrupt", false);
+                LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName());
+                linkProcedure.setExported(isExported);
+                linkProcedure.setInterrupt(isInterrupt);
 
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
                 linkProcedure.setZeroPageVariables(parseZpFields(jsonZp, linkLibrary));

@@ -44,11 +44,16 @@ public class LinkGraph {
     /**
      * Builds the call graph starting from the root procedure.
      *
-     * @param rootProcedure the root procedure to start building the call graph from
-     * @return the root node of the call graph
+     * @param rootProcedures the set of root procedures to start building the call graph from
+     * @return the map of root nodes having each a the call graph, indexed by the root procedures.
      */
-    public LinkNode buildCallGraph(LinkProcedure rootProcedure) {
-        return buildCallGraphRecursive(rootProcedure);
+    public Map<LinkProcedure, LinkNode> buildCallGraphsFromRootProcedures(Set<LinkProcedure> rootProcedures) {
+        Map<LinkProcedure, LinkNode> callGraphs = new HashMap<>();
+        for(LinkProcedure rootProcedure : rootProcedures) {
+            LinkNode rootNode = buildCallGraphRecursive(rootProcedure);
+            callGraphs.put(rootProcedure, rootNode);
+        }
+        return callGraphs;
     }
 
     /**
@@ -81,6 +86,47 @@ public class LinkGraph {
             return node;
         }
         return null; // Return null if the procedure is null
+    }
+
+    /**
+     * Identifies all root procedures (procedures that don't have a caller).
+     * This method is required because there are interrupts and other kind of procedures that
+     * are not directly called by the main function, but are "set" to a function pointer,
+     * using a function address reference and then later called through various means:
+     *   - interrupt vectors
+     *   - intrinsic procedures using pointer assigned procedures (like cputc).
+     *
+     * @return a set of root procedures
+     */
+    public Set<LinkProcedure> getRootProcedures() {
+        Set<LinkProcedure> allProcedures = new HashSet<>(procedureCalls.getLinkProcedures());
+        Set<LinkProcedure> calledProcedures = new HashSet<>();
+
+        // Collect all called procedures
+        for (LinkProcedure caller : procedureCalls.getLinkProcedures()) {
+            LinkProcedures called = procedureCalls.getProceduresCalled(caller);
+            if (called != null) {
+                calledProcedures.addAll(called.getLinkProcedures());
+            }
+        }
+
+        // Root procedures are those that are not in the calledProcedures set
+        allProcedures.removeAll(calledProcedures);
+        return allProcedures;
+    }
+
+    /**
+     * Perform for each root procedures a level-order traversal of the root procedure call graph.
+     *
+     * @param rootProcedures the set of root procedures to build the levelled graph for.
+     */
+    public Map<LinkProcedure, List<LinkProcedures>> levelOrderTraversalRootProcedures(Set<LinkProcedure> rootProcedures) {
+        Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs = new HashMap<>();
+        for(LinkProcedure rootProcedure : rootProcedures) {
+            List<LinkProcedures> levelledCallGraph = levelOrderTraversal(rootProcedure);
+            levelledCallGraphs.put(rootProcedure, levelledCallGraph);
+        }
+        return levelledCallGraphs;
     }
 
     /**

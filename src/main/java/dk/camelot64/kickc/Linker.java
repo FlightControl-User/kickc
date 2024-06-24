@@ -383,9 +383,8 @@ public class Linker {
     /**
      * Prints the zero-page usage of global variables.
      *
-     * @param linkLibraries the link libraries containing the global variables
      */
-    void logGlobalZeroPageUsage(LinkLibraries linkLibraries) {
+    void logGlobalZeroPageUsage() {
         if (getLog().isVerboseLink()) getLog().append("\nGlobal variables zero-page usage:\n");
         for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
             LinkGlobals linkGlobals = linkLibrary.getLinkGlobals();
@@ -460,26 +459,35 @@ public class Linker {
             linkGraph.addProcedureCalls(procedureCalls);
         }
 
-        LinkProcedure mainProcedure = linkProcedures.getProcedure("main", null);
-        if (linkProcedures.getProcedure("__start", null) != null) {
-            mainProcedure = linkProcedures.getProcedure("__start", null);
+        // Retrieve the set of procedures that are the root of a call graph (not called by anything).
+        Set<LinkProcedure> rootProcedures = linkGraph.getRootProcedures();
+
+        // For this set, build the call graph(s), that is, return for each root procedure it's root Node.
+        Map<LinkProcedure, LinkNode> callGraphs = linkGraph.buildCallGraphsFromRootProcedures(rootProcedures);
+
+        // Get the flattened and levelled call graphs for all root procedures.
+        Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs = linkGraph.levelOrderTraversalRootProcedures(rootProcedures);
+
+        // Allocate the zero page addresses.
+        allocateReservedZeroPages(); // Reserved zero page (using #pragma zp_reserve).
+        allocateHardcodedZeroPages(); // Any variable on zero page that have hardcoded addresses (using __address directive).
+        allocateGlobalVariablesZeroPages(); // All global variables on zero page.
+
+        // Log thee allocated zero page addresses.
+        logGlobalZeroPageUsage();
+
+
+        // ** This is the most crucial part of the whole linker!!! **
+        // Iterate through the levelled call graphs for each root procedure, and allocate zero page properly.
+        for(List<LinkProcedures> levelledCallGraph : levelledCallGraphs.values()) {
+            allocateProceduresZeroPages(levelledCallGraph);
+            logProcedureZeroPageUsagePerCallLevel(levelledCallGraph);
         }
 
-        linkGraph.buildCallGraph(mainProcedure);
-
-        // Get the call graph levels for all procedures
-        List<LinkProcedures> linkProceduresLevelled = linkGraph.levelOrderTraversal(mainProcedure);
-
-        // Allocate Zero-Page Addresses
-        allocateReservedZeroPages();
-        allocateHardcodedZeroPages();
-        allocateGlobalVariablesZeroPages();
-        allocateProceduresZeroPages(linkProceduresLevelled);
-
-        logProcedureZeroPageUsagePerCallLevel(linkProceduresLevelled);
-        logGlobalZeroPageUsage(linkLibraries);
-
-        // Generate assembler
+        // Generate the assembler program, combining the assembler from all linked libraries.
+        // Procedure inclusion is calculated by the call graphs, using a called flag.
+        // Each included procedure has a called flag, which determines the procedures is linked or not.
+        // Some procedures can be interrupt calls, and also those are included by the link.
         AsmProgram asm = new AsmProgram(program.getTargetPlatform().getCpu());
         asm.startChunk(ScopeRef.ROOT, null, null);
 
@@ -505,7 +513,9 @@ public class Linker {
             // Add the procedures.
             LinkProcedures procedures = linkLibrary.getLinkProcedures();
             for (LinkProcedure linkProcedure : procedures.getLinkProcedures()) {
-                if (linkProcedure.isCalled()) {
+
+                // Here we decide, whether to include the procedure assembler code.
+                if (linkProcedure.isCalled() || linkProcedure.isInterrupt()) {
                     asm.addInlinedKickAsm(linkProcedure.getAsmBegin(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(linkProcedure.getAsmConstants(), 0L, 0L, CpuClobber.CLOBBER_ALL);
                     asm.addInlinedKickAsm(linkProcedure.getAsmVariables(), 0L, 0L, CpuClobber.CLOBBER_ALL);

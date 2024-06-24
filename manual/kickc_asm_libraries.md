@@ -1,24 +1,94 @@
-# Creating and Using .asm Libraries in KickC
+# Build and use assembler libraries in KickC
 
 ## 1. Introduction
 
-.asm libraries are a new, powerful feature in KickC that allow for the creation of pre-compiled assembler libraries with flexible export facilities. These libraries can be easily imported into other programs, significantly speeding up compilation times and enabling efficient reuse of pre-compiled code across multiple projects. The `#pragma asm_library` directive plays a key role in defining and generating these libraries.
+KickC now supports building multiple pre-compiled object files, containing the compiled assembler and meta data,
+that can be used to link those object files into a functional program, similar to the functionality of the GCC compiler.  
+This feature significantly speeds up your development process by enabling the creation and use of 
+structured code libraries, promoting code reuse.
 
-## 2. Benefits of Using .asm Libraries
+KickC's library facilities provide a clean way to define interfaces for your libraries 
+using new `#pragma` and pre-compilation directives. These directives are used within your source code 
+to specify which variables and functions are exported and imported, allowing the KickC compiler 
+to appropriately manage these elements through the linker and .o files.
 
-Using .asm libraries provides several significant advantages:
+### Benefits of Using Code Libraries
 
-1. **Faster Compilation Times**: By reusing pre-compiled code, you can significantly reduce the time needed to compile large programs.
-2. **Code Reuse**: .asm libraries allow you to reuse code across multiple projects, promoting modularity and reducing redundancy.
-3. **Reduced Zero-Page Footprint**: By carefully managing zero-page usage, you can optimize memory usage and avoid conflicts in your programs.
-4. **Self-Contained Functions**: Ensuring that library functions are self-contained minimizes dependencies and potential issues with code duplication.
-5. **Flexibility in Function Exporting**: The ability to selectively export functions helps maintain a clean and efficient library interface.
+- **Faster Compilation**: Reusing pre-compiled code significantly reduces the time needed to compile large programs.
+- **Code Reuse**: .asm libraries enable code reuse across multiple projects, promoting modularity and reducing redundancy.
+- **Reduced Zero-Page Footprint**: Careful management of zero-page usage optimizes memory usage and avoids conflicts in your programs.
+- **Clean Interface**: Build clean library interfaces by only exporting the necessary functions and encapsulating the rest of the code within the library.
+- **Linker Usage**: Utilize the linker to link multiple object (.o) files without re-compilation, streamlining the development process.
 
-## 3. Purpose
+## 2. Summary of assembler library features
 
-The `#pragma asm_library` directive specifies that the output of the compilation should be an object file (.o) and an assembly source file (.asm). The object file can be linked by a linker, while the assembly source file provides a readable representation of the compiled code. This directive is particularly useful for creating libraries that can be imported and used in other assembly or C programs, enhancing modularity and code reuse.
+KickC provides several powerful features for building and using libraries:
 
-## 4. Syntax
+1. **Multiple Object Files**: Allows creation and linking of multiple pre-compiled object files.
+2. **Pre-compiler directives**: Use `#pragma` directives to define which variables and 
+    functions are exported and imported, ensuring clean and maintainable interfaces.
+3**Zero-Page Optimization**: Efficient management of zero-page usage to optimize memory and prevent conflicts.
+4**Generated Headers**: Automatically generates header files containing the exported 
+    function prototypes and global variables, so use in your .c source code as `#incude` files.
+
+### Syntactic Features
+
+Use the following keywords and directives, to create or use assembler libraries:
+
+1. **`#pragma asm_library [("library_name")]`**:
+    - **Purpose**: Indicates that the output of the compilation should result in an object file (.o)
+       and a library assembly source file (.asm).
+    - **Example**:
+      ```c
+      #pragma asm_library("my_asm_lib")
+      ```
+    - **Notes:**:
+      - The name of the assembly library ´"library_name"´ can optionally be specified as a string between brackets,
+        and must be one word (with optional underscores).
+      - The usage of ´#pragma asm_library´ does not result a final program .prg.
+         However, the resulting assembler library .asm file is compiled by KickAsm to ensure that 
+         the assembler is syntactically correct.
+
+2. **`#pragma calling(calling_convention)`**:
+    - **Purpose**: Defines the calling convention for functions that follow this directive.
+    - **Example**:
+      ```c
+      #pragma calling(__varcall)
+      ```
+
+3. **`#pragma asm_export(function_name)`**:
+    - **Purpose**: Specifies which functions should be exported and included in the assembly library.
+    - **Example**:
+      ```c
+      #pragma asm_export(function1)
+      ```
+
+4. **`#pragma asm_import("library_name", calling_convention, function1, function2, ...)`**:
+    - **Purpose**: Imports functions from an external .asm library.
+    - **Example**:
+      ```c
+      #pragma asm_import("conio_var", __varcall, clrscr, gotoxy, wherex, wherey)
+      ```
+
+5. **`.namespace` Directive**:
+    - **Purpose**: Encapsulates assembler code within a specific scope to avoid naming conflicts and maintain organization.
+    - **Example**:
+      ```asm
+      .namespace MyLib {
+        // Assembler code here
+      }
+      ```
+
+6. **Generated _asm.h File**:
+    - **Purpose**: Contains function prototypes and global variables, making it easy to import and use libraries in other programs.
+    - **Example**:
+      ```c
+      // mylib_asm.h
+      extern __asm_import("mylib") void myFunction();
+      ```
+
+These new syntactic features in KickC streamline the process of creating, managing, and utilizing code libraries, enhancing both the efficiency and modularity of your programming projects.
+## Syntax
 
 The syntax for the `#pragma asm_library` directive is straightforward. It can take one optional parameter, which specifies the name of the assembly library to be generated. If no parameter is provided, the compiler uses the base name of the current file.
 
