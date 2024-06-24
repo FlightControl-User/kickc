@@ -1,7 +1,5 @@
-Fixing struct type size struct $0 to 282
-Fixing struct type size struct $0 to 282
-Fixing struct type SIZE_OF struct $0 to 282
-Fixing struct type SIZE_OF struct $0 to 282
+Fixing struct type size bug to 282
+Fixing struct type size bug to 282
 Resolving sizeof() main::$0 = sizeof  main::b
 Inlined call call __init
 Removing C-classic struct-unwound assignment main::b = struct-unwound {*(&main::b)}
@@ -10,18 +8,18 @@ CONTROL FLOW GRAPH SSA
 
 void main()
 main: scope:[main]  from __start::@1
-  *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0)
+  *(&main::b) = memset(bug, SIZEOF_STRUCT_BUG)
   main::i#0 = 0
   to:main::@1
 main::@1: scope:[main]  from main main::@2
   main::i#2 = phi( main/main::i#0, main::@2/main::i#1 )
-  main::$0 = SIZEOF_STRUCT_$0
+  main::$0 = SIZEOF_STRUCT_BUG
   main::$1 = main::i#2 < main::$0
   if(main::$1) goto main::@2
   to:main::@return
 main::@2: scope:[main]  from main::@1
   main::i#3 = phi( main::@1/main::i#2 )
-  SCREEN[main::i#3] = ((char *)&main::b+OFFSET_STRUCT_$0_HEADER)[main::i#3]
+  SCREEN[main::i#3] = ((char *)&main::b+OFFSET_STRUCT_BUG_HEADER)[main::i#3]
   main::i#1 = ++ main::i#3
   to:main::@1
 main::@return: scope:[main]  from main::@1
@@ -43,6 +41,17 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_BUG_HEADER = 0
+__constant char *SCREEN = (char *)$400
+__constant unsigned int SIZEOF_STRUCT_BUG = $11a
+unsigned int main::$0
+bool main::$1
+__loadstore bug main::b
+unsigned int main::i
+unsigned int main::i#0
+unsigned int main::i#1
+unsigned int main::i#2
+unsigned int main::i#3
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -51,14 +60,14 @@ Successful SSA optimization Pass2AliasElimination
 Simple Condition main::$1 [5] if(main::i#2<main::$0) goto main::@2
 Successful SSA optimization Pass2ConditionalJumpSimplification
 Constant main::i#0 = 0
-Constant main::$0 = SIZEOF_STRUCT_$0
+Constant main::$0 = SIZEOF_STRUCT_BUG
 Successful SSA optimization Pass2ConstantIdentification
-De-inlining pointer[w] to *(pointer+w)   [6] SCREEN[main::i#2] = ((char *)&main::b+OFFSET_STRUCT_$0_HEADER)[main::i#2]
+De-inlining pointer[w] to *(pointer+w)   [6] SCREEN[main::i#2] = ((char *)&main::b+OFFSET_STRUCT_BUG_HEADER)[main::i#2]
 De-inlining pointer[w] to *(pointer+w)   [6] SCREEN[main::i#2] = *main::$2
 Successful SSA optimization Pass2DeInlineWordDerefIdx
-Simplifying expression containing zero (char *)&main::b in main::$2 = (char *)&main::b+OFFSET_STRUCT_$0_HEADER + main::i#2
+Simplifying expression containing zero (char *)&main::b in main::$2 = (char *)&main::b+OFFSET_STRUCT_BUG_HEADER + main::i#2
 Successful SSA optimization PassNSimplifyExpressionWithZero
-Eliminating unused constant OFFSET_STRUCT_$0_HEADER
+Eliminating unused constant OFFSET_STRUCT_BUG_HEADER
 Successful SSA optimization PassNEliminateUnusedVars
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -69,12 +78,13 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Inlining constant with var siblings main::i#0
 Constant inlined main::i#0 = 0
-Constant inlined main::$0 = $11a
+Constant inlined main::$0 = SIZEOF_STRUCT_BUG
 Successful SSA optimization Pass2ConstantInlining
 Finalized unsigned number type (unsigned int) $11a
 Finalized unsigned number type (unsigned int) $11a
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -84,11 +94,11 @@ FINAL CONTROL FLOW GRAPH
 
 void main()
 main: scope:[main]  from
-  [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0)
+  [0] *(&main::b) = memset(bug, SIZEOF_STRUCT_BUG)
   to:main::@1
 main::@1: scope:[main]  from main main::@2
   [1] main::i#2 = phi( main/0, main::@2/main::i#1 )
-  [2] if(main::i#2<$11a) goto main::@2
+  [2] if(main::i#2<SIZEOF_STRUCT_BUG) goto main::@2
   to:main::@return
 main::@return: scope:[main]  from main::@1
   [3] return 
@@ -102,6 +112,12 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::$2 // 11.0
+char *main::$3 // 22.0
+__loadstore bug main::b
+unsigned int main::i
+unsigned int main::i#1 // 22.0
+unsigned int main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -113,34 +129,32 @@ Complete equivalence classes
 [ main::$2 ]
 [ main::$3 ]
 [ main::b ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::$3 ]
-Allocated zp[2]:6 [ main::$2 ]
-Allocated zp[282]:256 [ main::b ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 33.0
+Allocated to zp[2]:004 (0x04) [ main::$3 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$2 ] // 11.0
+Allocated to zp[282]:256 (0x100) [ main::b ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) [ main::b ] (  [ main::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Statement [2] if(main::i#2<$11a) goto main::@2 [ main::i#2 main::b ] (  [ main::i#2 main::b ] { }  ) always clobbers reg byte a 
+Statement [0] *(&main::b) = memset(bug, SIZEOF_STRUCT_BUG) [ main::b ] (  [ main::b ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [2] if(main::i#2<SIZEOF_STRUCT_BUG) goto main::@2 [ main::i#2 main::b ] (  [ main::i#2 main::b ] { }  ) always clobbers reg byte a 
 Statement [4] main::$2 = (char *)&main::b + main::i#2 [ main::i#2 main::$2 main::b ] (  [ main::i#2 main::$2 main::b ] { }  ) always clobbers reg byte a 
 Statement [5] main::$3 = SCREEN + main::i#2 [ main::i#2 main::$2 main::b main::$3 ] (  [ main::i#2 main::$2 main::b main::$3 ] { }  ) always clobbers reg byte a 
 Statement [6] *main::$3 = *main::$2 [ main::i#2 main::b ] (  [ main::i#2 main::b ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ main::$2 ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ main::$3 ] : zp[2]:4 , 
-Potential registers zp[282]:256 [ main::b ] : zp[282]:256 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ main::$2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ main::$3 ] : zp[2]:004 (0x04) , 
+Potential registers zp[282]:256 (0x100) [ main::b ] : zp[282]:256 (0x100) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::$3 ] 11: zp[2]:6 [ main::$2 ] 0: zp[282]:256 [ main::b ] 
+Uplift Scope [main] 33: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::$3 ] 11: zp[2]:006 (0x06) [ main::$2 ] 0: zp[282]:256 (0x100) [ main::b ] 
 Uplift Scope [$0] 
 Uplift Scope [] 
 
-Uplifting [main] best 1055 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$3 ] zp[2]:6 [ main::$2 ] zp[282]:256 [ main::b ] 
+Uplifting [main] best 1055 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::$3 ] zp[2]:006 (0x06) [ main::$2 ] zp[282]:256 (0x100) [ main::b ] 
 Uplifting [$0] best 1055 combination 
 Uplifting [] best 1055 combination 
-Zero-page exhausted. Moving allocation to main memory main::b
-Allocated (was zp[282]:256) mem[282] [ main::b ]
+Re-allocated zp[282]:256 (0x100) to mem[282] [ main::b ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-with-huge-array.prg", type="prg", segments="Program"]
@@ -150,16 +164,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT___0 = $11a
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_BUG = $11a
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label main__2 = 6
     .label main__3 = 4
-    // [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) -- _deref_pssc1=_memset_vwuc2 
+    // [0] *(&main::b) = memset(bug, SIZEOF_STRUCT_BUG) -- _deref_pssc1=_memset_vwuc2 
     lda #<b
     sta.z $fe
     lda #>b
@@ -175,9 +199,9 @@ main: {
     inc.z $ff
     inx
   !:
-    cpy #<SIZEOF_STRUCT___0
+    cpy #<SIZEOF_STRUCT_BUG
     bne !n-
-    cpx #>SIZEOF_STRUCT___0
+    cpx #>SIZEOF_STRUCT_BUG
     bne !n-
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -189,13 +213,13 @@ main: {
     jmp __b1
     // main::@1
   __b1:
-    // [2] if(main::i#2<$11a) goto main::@2 -- vwuz1_lt_vwuc1_then_la1 
+    // [2] if(main::i#2<SIZEOF_STRUCT_BUG) goto main::@2 -- vwuz1_lt_vwuc1_then_la1 
     lda.z i+1
-    cmp #>$11a
+    cmp #>SIZEOF_STRUCT_BUG
     bcc __b2
     bne !+
     lda.z i
-    cmp #<$11a
+    cmp #<SIZEOF_STRUCT_BUG
     bcc __b2
   !:
     jmp __breturn
@@ -236,9 +260,10 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
   .segment Data
-    b: .fill SIZEOF_STRUCT___0, 0
+    b: .fill SIZEOF_STRUCT_BUG, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -253,6 +278,14 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+__constant unsigned int SIZEOF_STRUCT_BUG = $11a
+char *main::$2 // zp[2]:006 (0x06) 11.0
+char *main::$3 // zp[2]:004 (0x04) 22.0
+__loadstore bug main::b // mem[282]
+unsigned int main::i
+unsigned int main::i#1 // i zp[2]:002 (0x02) 22.0
+unsigned int main::i#2 // i zp[2]:002 (0x02) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -260,7 +293,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 955
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-with-huge-array.prg", type="prg", segments="Program"]
@@ -270,17 +302,27 @@ Score: 955
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT___0 = $11a
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_BUG = $11a
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label main__2 = 6
     .label main__3 = 4
     // bug b
-    // [0] *(&main::b) = memset(struct $0, SIZEOF_STRUCT_$0) -- _deref_pssc1=_memset_vwuc2 
+    // [0] *(&main::b) = memset(bug, SIZEOF_STRUCT_BUG) -- _deref_pssc1=_memset_vwuc2 
     lda #<b
     sta.z $fe
     lda #>b
@@ -296,9 +338,9 @@ main: {
     inc.z $ff
     inx
   !:
-    cpy #<SIZEOF_STRUCT___0
+    cpy #<SIZEOF_STRUCT_BUG
     bne !n-
-    cpx #>SIZEOF_STRUCT___0
+    cpx #>SIZEOF_STRUCT_BUG
     bne !n-
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
@@ -308,13 +350,13 @@ main: {
     // main::@1
   __b1:
     // for(unsigned int i=0;i<sizeof b;i++)
-    // [2] if(main::i#2<$11a) goto main::@2 -- vwuz1_lt_vwuc1_then_la1 
+    // [2] if(main::i#2<SIZEOF_STRUCT_BUG) goto main::@2 -- vwuz1_lt_vwuc1_then_la1 
     lda.z i+1
-    cmp #>$11a
+    cmp #>SIZEOF_STRUCT_BUG
     bcc __b2
     bne !+
     lda.z i
-    cmp #<$11a
+    cmp #<SIZEOF_STRUCT_BUG
     bcc __b2
   !:
     // main::@return
@@ -354,15 +396,23 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
   .segment Data
-    b: .fill SIZEOF_STRUCT___0, 0
+    b: .fill SIZEOF_STRUCT_BUG, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::$2 // zp[2]:006 (0x06) 11.0
+char *main::$3 // zp[2]:004 (0x04) 22.0
+__loadstore bug main::b // mem[282]
+unsigned int main::i#1 // i zp[2]:002 (0x02) 22.0
+unsigned int main::i#2 // i zp[2]:002 (0x02) 11.0
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:6 [ main::$2 ]
-zp[2]:4 [ main::$3 ]
+zp[2]:002 (0x02) [ main::i#2 main::i#1 ]
+zp[2]:006 (0x06) [ main::$2 ]
+zp[2]:004 (0x04) [ main::$3 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

@@ -39,6 +39,24 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_INT = 2
+int main::$0
+char main::$1
+char main::$2
+bool main::$3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+int *main::pos_ptr
+int *main::pos_ptr#0
+int *main::pos_ptr#1
+int *main::pos_ptr#2
+char *main::vram_ptr
+char *main::vram_ptr#0
+char *main::vram_ptr#1
+char *main::vram_ptr#2
+char *main::vram_ptr#3
 
 Simplifying constant pointer cast (int *) 1024
 Simplifying constant pointer cast (char *) 1064
@@ -74,6 +92,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [14] main::pos_ptr#3 = main::pos_ptr#1
@@ -111,6 +130,19 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+int main::$0 // 22.0
+char main::$1 // 22.0
+char main::$2 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 2.2
+int *main::pos_ptr
+int *main::pos_ptr#1 // 7.333333333333333
+int *main::pos_ptr#2 // 6.111111111111112
+char *main::vram_ptr
+char *main::vram_ptr#1 // 11.0
+char *main::vram_ptr#2 // 5.5
+char *main::vram_ptr#3 // 6.6000000000000005
 
 Initial phi equivalence classes
 [ main::pos_ptr#2 main::pos_ptr#1 ]
@@ -128,17 +160,17 @@ Complete equivalence classes
 [ main::$1 ]
 [ main::vram_ptr#1 ]
 [ main::$2 ]
-Allocated zp[2]:2 [ main::$0 ]
-Allocated zp[1]:4 [ main::$1 ]
-Allocated zp[1]:5 [ main::$2 ]
-Allocated zp[1]:6 [ main::i#2 main::i#1 ]
-Allocated zp[2]:7 [ main::pos_ptr#2 main::pos_ptr#1 ]
-Allocated zp[2]:9 [ main::vram_ptr#3 main::vram_ptr#2 ]
-Allocated zp[2]:11 [ main::vram_ptr#1 ]
+Allocated to zp[2]:002 (0x02) [ main::$0 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ main::$1 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$2 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ main::i#2 main::i#1 ] // 18.7
+Allocated to zp[2]:007 (0x07) [ main::pos_ptr#2 main::pos_ptr#1 ] // 13.444444444444445
+Allocated to zp[2]:009 (0x09) [ main::vram_ptr#3 main::vram_ptr#2 ] // 12.100000000000001
+Allocated to zp[2]:011 (0x0b) [ main::vram_ptr#1 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *main::pos_ptr#2 = $55aa [ main::pos_ptr#2 main::vram_ptr#3 main::i#2 ] (  [ main::pos_ptr#2 main::vram_ptr#3 main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:6 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:006 (0x06) [ main::i#2 main::i#1 ]
 Statement [3] main::$0 = *main::pos_ptr#2 & $aa55 [ main::pos_ptr#2 main::vram_ptr#3 main::i#2 main::$0 ] (  [ main::pos_ptr#2 main::vram_ptr#3 main::i#2 main::$0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] *main::vram_ptr#3 = main::$1 [ main::pos_ptr#2 main::vram_ptr#3 main::i#2 ] (  [ main::pos_ptr#2 main::vram_ptr#3 main::i#2 ] { }  ) always clobbers reg byte y 
 Statement [6] main::vram_ptr#1 = ++ main::vram_ptr#3 [ main::pos_ptr#2 main::i#2 main::vram_ptr#1 ] (  [ main::pos_ptr#2 main::i#2 main::vram_ptr#1 ] { }  ) always clobbers reg byte a 
@@ -154,28 +186,26 @@ Statement [7] main::$2 = byte1  *main::pos_ptr#2 [ main::pos_ptr#2 main::i#2 mai
 Statement [8] *main::vram_ptr#1 = main::$2 [ main::pos_ptr#2 main::i#2 main::vram_ptr#1 ] (  [ main::pos_ptr#2 main::i#2 main::vram_ptr#1 ] { }  ) always clobbers reg byte y 
 Statement [9] main::vram_ptr#2 = ++ main::vram_ptr#1 [ main::pos_ptr#2 main::i#2 main::vram_ptr#2 ] (  [ main::pos_ptr#2 main::i#2 main::vram_ptr#2 ] { }  ) always clobbers reg byte a 
 Statement [10] main::pos_ptr#1 = main::pos_ptr#2 + SIZEOF_INT [ main::i#2 main::pos_ptr#1 main::vram_ptr#2 ] (  [ main::i#2 main::pos_ptr#1 main::vram_ptr#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:7 [ main::pos_ptr#2 main::pos_ptr#1 ] : zp[2]:7 , 
-Potential registers zp[2]:9 [ main::vram_ptr#3 main::vram_ptr#2 ] : zp[2]:9 , 
-Potential registers zp[1]:6 [ main::i#2 main::i#1 ] : zp[1]:6 , reg byte x , 
-Potential registers zp[2]:2 [ main::$0 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ main::$1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:11 [ main::vram_ptr#1 ] : zp[2]:11 , 
-Potential registers zp[1]:5 [ main::$2 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:007 (0x07) [ main::pos_ptr#2 main::pos_ptr#1 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:009 (0x09) [ main::vram_ptr#3 main::vram_ptr#2 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:006 (0x06) [ main::i#2 main::i#1 ] : zp[1]:006 (0x06) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ main::$0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ main::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:011 (0x0b) [ main::vram_ptr#1 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:005 (0x05) [ main::$2 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[2]:2 [ main::$0 ] 22: zp[1]:4 [ main::$1 ] 22: zp[1]:5 [ main::$2 ] 18.7: zp[1]:6 [ main::i#2 main::i#1 ] 13.44: zp[2]:7 [ main::pos_ptr#2 main::pos_ptr#1 ] 12.1: zp[2]:9 [ main::vram_ptr#3 main::vram_ptr#2 ] 11: zp[2]:11 [ main::vram_ptr#1 ] 
+Uplift Scope [main] 22: zp[2]:002 (0x02) [ main::$0 ] 22: zp[1]:004 (0x04) [ main::$1 ] 22: zp[1]:005 (0x05) [ main::$2 ] 18.7: zp[1]:006 (0x06) [ main::i#2 main::i#1 ] 13.44: zp[2]:007 (0x07) [ main::pos_ptr#2 main::pos_ptr#1 ] 12.1: zp[2]:009 (0x09) [ main::vram_ptr#3 main::vram_ptr#2 ] 11: zp[2]:011 (0x0b) [ main::vram_ptr#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1631 combination zp[2]:2 [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte x [ main::i#2 main::i#1 ] zp[2]:7 [ main::pos_ptr#2 main::pos_ptr#1 ] zp[2]:9 [ main::vram_ptr#3 main::vram_ptr#2 ] zp[2]:11 [ main::vram_ptr#1 ] 
+Uplifting [main] best 1631 combination zp[2]:002 (0x02) [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte x [ main::i#2 main::i#1 ] zp[2]:007 (0x07) [ main::pos_ptr#2 main::pos_ptr#1 ] zp[2]:009 (0x09) [ main::vram_ptr#3 main::vram_ptr#2 ] zp[2]:011 (0x0b) [ main::vram_ptr#1 ] 
 Uplifting [] best 1631 combination 
-Coalescing zero page register [ zp[2]:9 [ main::vram_ptr#3 main::vram_ptr#2 ] ] with [ zp[2]:11 [ main::vram_ptr#1 ] ] - score: 2
-Allocated (was zp[2]:9) zp[2]:2 [ main::vram_ptr#3 main::vram_ptr#2 main::vram_ptr#1 ]
-Allocated (was zp[2]:2) zp[2]:4 [ main::$0 ]
-Allocated (was zp[2]:7) zp[2]:6 [ main::pos_ptr#2 main::pos_ptr#1 ]
+Coalescing zero page register [ zp[2]:009 (0x09) [ main::vram_ptr#3 main::vram_ptr#2 ] ] with [ zp[2]:011 (0x0b) [ main::vram_ptr#1 ] ] - score: 2
+Re-allocated zp[2]:009 (0x09) to zp[2]:002 (0x02) [ main::vram_ptr#3 main::vram_ptr#2 main::vram_ptr#1 ] // 23.1
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ main::$0 ] // 22.0
+Re-allocated zp[2]:007 (0x07) to zp[2]:006 (0x06) [ main::pos_ptr#2 main::pos_ptr#1 ] // 13.444444444444445
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test binary ANDing pointers by Clay Cowgill
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-anding.prg", type="prg", segments="Program"]
@@ -185,11 +215,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_INT = 2
+  // start-assembler
+  // File Comments
+// Test binary ANDing pointers by Clay Cowgill
+  // Global constants and variables
+  // constants
+  .label SIZEOF_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     .label vram_ptr = 2
     .label pos_ptr = 6
@@ -273,7 +314,8 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -289,6 +331,20 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char SIZEOF_INT = 2
+int main::$0 // zp[2]:004 (0x04) 22.0
+char main::$1 // reg byte a 22.0
+char main::$2 // reg byte a 22.0
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 2.2
+int *main::pos_ptr
+int *main::pos_ptr#1 // pos_ptr zp[2]:006 (0x06) 7.333333333333333
+int *main::pos_ptr#2 // pos_ptr zp[2]:006 (0x06) 6.111111111111112
+char *main::vram_ptr
+char *main::vram_ptr#1 // vram_ptr zp[2]:002 (0x02) 11.0
+char *main::vram_ptr#2 // vram_ptr zp[2]:002 (0x02) 5.5
+char *main::vram_ptr#3 // vram_ptr zp[2]:002 (0x02) 6.6000000000000005
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -296,8 +352,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1431
 
-  // File Comments
-// Test binary ANDing pointers by Clay Cowgill
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-anding.prg", type="prg", segments="Program"]
@@ -307,11 +361,22 @@ Score: 1431
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_INT = 2
+  // start-assembler
+  // File Comments
+// Test binary ANDing pointers by Clay Cowgill
+  // Global constants and variables
+  // constants
+  .label SIZEOF_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     .label vram_ptr = 2
     .label pos_ptr = 6
@@ -400,13 +465,26 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+int main::$0 // zp[2]:004 (0x04) 22.0
+char main::$1 // reg byte a 22.0
+char main::$2 // reg byte a 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 2.2
+int *main::pos_ptr#1 // pos_ptr zp[2]:006 (0x06) 7.333333333333333
+int *main::pos_ptr#2 // pos_ptr zp[2]:006 (0x06) 6.111111111111112
+char *main::vram_ptr#1 // vram_ptr zp[2]:002 (0x02) 11.0
+char *main::vram_ptr#2 // vram_ptr zp[2]:002 (0x02) 5.5
+char *main::vram_ptr#3 // vram_ptr zp[2]:002 (0x02) 6.6000000000000005
 
-zp[2]:6 [ main::pos_ptr#2 main::pos_ptr#1 ]
-zp[2]:2 [ main::vram_ptr#3 main::vram_ptr#2 main::vram_ptr#1 ]
-zp[2]:4 [ main::$0 ]
+zp[2]:006 (0x06) [ main::pos_ptr#2 main::pos_ptr#1 ]
+zp[2]:002 (0x02) [ main::vram_ptr#3 main::vram_ptr#2 main::vram_ptr#1 ]
+zp[2]:004 (0x04) [ main::$0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

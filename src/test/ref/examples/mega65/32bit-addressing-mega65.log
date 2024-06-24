@@ -29,6 +29,8 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__loadstore volatile unsigned long ADDR32
+__constant const unsigned long MEGA65_MEM_COLOR_RAM = $ff80000
 
 Adding number conversion cast (unumber) $800 in ADDR32 = $800
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -43,6 +45,7 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -80,33 +83,31 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile unsigned long ADDR32 // 12.0
 
 Initial phi equivalence classes
 Added variable ADDR32 to live range equivalence class [ ADDR32 ]
 Complete equivalence classes
 [ ADDR32 ]
-Allocated zp[4]:2 [ ADDR32 ]
+Allocated to zp[4]:002 (0x02) [ ADDR32 ] // 12.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] ADDR32 = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] ADDR32 = MEGA65_MEM_COLOR_RAM [ ADDR32 ] ( main:3 [ ADDR32 ] { }  ) always clobbers reg byte a 
 Statement asm { ldz#0 !: tza sta((ADDR32)),z inz cpz#80 bne!-  } always clobbers reg byte a reg byte z 
 Statement [7] ADDR32 = $800 [ ADDR32 ] ( main:3 [ ADDR32 ] { }  ) always clobbers reg byte a 
 Statement asm { lda#'*' ldz#79 !: sta((ADDR32)),z dez bpl!-  } always clobbers reg byte a reg byte z 
-Potential registers zp[4]:2 [ ADDR32 ] : zp[4]:2 , 
+Potential registers zp[4]:002 (0x02) [ ADDR32 ] : zp[4]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 12: zp[4]:2 [ ADDR32 ] 
+Uplift Scope [] 12: zp[4]:002 (0x02) [ ADDR32 ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [] best 148 combination zp[4]:2 [ ADDR32 ] 
+Uplifting [] best 148 combination zp[4]:002 (0x02) [ ADDR32 ] 
 Uplifting [main] best 148 combination 
 Uplifting [__start] best 148 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// 32-bit addressing using the new addressing mode
-// Absolute 32-bit address to use for storing/loading data
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -120,13 +121,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(__start)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// 32-bit addressing using the new addressing mode
+// Absolute 32-bit address to use for storing/loading data
+  // Global constants and variables
+  // constants
   // The address of the coloir RAM in MEGA65 main memory
-  .const MEGA65_MEM_COLOR_RAM = $ff80000
+  .label MEGA65_MEM_COLOR_RAM = $ff80000
+  // variables
+  // variables-zero-page
   .label ADDR32 = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -152,8 +165,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] ADDR32 = MEGA65_MEM_COLOR_RAM -- vduz1=vduc1 
     // Modify Color Ram using 32-bit addressing
     lda #<MEGA65_MEM_COLOR_RAM
@@ -195,7 +214,8 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -214,6 +234,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__loadstore volatile unsigned long ADDR32 // zp[4]:002 (0x02) 12.0
+__constant const unsigned long MEGA65_MEM_COLOR_RAM = $ff80000
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -221,9 +243,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 107
 
-  // File Comments
-// 32-bit addressing using the new addressing mode
-// Absolute 32-bit address to use for storing/loading data
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -237,13 +256,25 @@ Score: 107
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(__start)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// 32-bit addressing using the new addressing mode
+// Absolute 32-bit address to use for storing/loading data
+  // Global constants and variables
+  // constants
   // The address of the coloir RAM in MEGA65 main memory
-  .const MEGA65_MEM_COLOR_RAM = $ff80000
+  .label MEGA65_MEM_COLOR_RAM = $ff80000
+  // variables
+  // variables-zero-page
   .label ADDR32 = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile __zp unsigned long ADDR32
     // [1] ADDR32 = 0 -- vduz1=vduc1 
@@ -262,8 +293,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // ADDR32 = MEGA65_MEM_COLOR_RAM
     // [5] ADDR32 = MEGA65_MEM_COLOR_RAM -- vduz1=vduc1 
     // Modify Color Ram using 32-bit addressing
@@ -308,11 +345,15 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile unsigned long ADDR32 // zp[4]:002 (0x02) 12.0
 
-zp[4]:2 [ ADDR32 ]
+zp[4]:002 (0x02) [ ADDR32 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

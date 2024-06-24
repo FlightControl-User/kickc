@@ -78,6 +78,43 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+char main::$0
+char main::$1
+bool main::toUpper1_$0
+bool main::toUpper1_bo
+bool main::toUpper1_bo#0
+bool main::toUpper1_bo#1
+char main::toUpper1_ch
+char main::toUpper1_ch#0
+char main::toUpper1_ch#1
+char main::toUpper1_res
+char main::toUpper1_res#0
+char main::toUpper1_res#1
+char main::toUpper1_res#2
+char main::toUpper1_res#3
+char main::toUpper1_return
+char main::toUpper1_return#0
+char main::toUpper1_return#1
+char main::toUpper1_return#2
+char main::toUpper1_return#3
+bool main::toUpper2_$0
+bool main::toUpper2_bo
+bool main::toUpper2_bo#0
+bool main::toUpper2_bo#1
+char main::toUpper2_ch
+char main::toUpper2_ch#0
+char main::toUpper2_ch#1
+char main::toUpper2_res
+char main::toUpper2_res#0
+char main::toUpper2_res#1
+char main::toUpper2_res#2
+char main::toUpper2_res#3
+char main::toUpper2_return
+char main::toUpper2_return#0
+char main::toUpper2_return#1
+char main::toUpper2_return#2
+char main::toUpper2_return#3
+__constant char *screen = (char *)$400
 
 Adding number conversion cast (unumber) $40 in main::toUpper1_res#1 = main::toUpper1_res#3 + $40
 Adding number conversion cast (unumber) 0 in screen[0] = main::$0
@@ -149,6 +186,7 @@ Adding NOP phi() at start of main::toUpper2
 Adding NOP phi() at start of main::toUpper2_@1
 Adding NOP phi() at start of main::toUpper2_@return
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -185,6 +223,14 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+bool main::toUpper1_bo
+char main::toUpper1_ch
+char main::toUpper1_res
+char main::toUpper1_return
+bool main::toUpper2_bo
+char main::toUpper2_ch
+char main::toUpper2_res
+char main::toUpper2_return
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -200,8 +246,6 @@ Uplifting [main] best 87 combination
 Uplifting [] best 87 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test inlining a slightly complex print function (containing an if)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-function-if.prg", type="prg", segments="Program"]
@@ -211,14 +255,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inlining a slightly complex print function (containing an if)
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toUpper1_ch = 'c'
     .const toUpper2_ch = 'm'
     .const toUpper1_return = toUpper1_ch+$40
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::toUpper1 [phi:main->main::toUpper1]
   toUpper1_from_main:
     jmp toUpper1
@@ -247,7 +302,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp toUpper1
@@ -267,6 +323,18 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+bool main::toUpper1_bo
+char main::toUpper1_ch
+__constant char main::toUpper1_ch#0 = 'c' // toUpper1_ch
+char main::toUpper1_res
+char main::toUpper1_return
+__constant char main::toUpper1_return#0 = main::toUpper1_ch#0+$40 // toUpper1_return
+bool main::toUpper2_bo
+char main::toUpper2_ch
+__constant char main::toUpper2_ch#0 = 'm' // toUpper2_ch
+char main::toUpper2_res
+char main::toUpper2_return
+__constant char *screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -274,8 +342,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Test inlining a slightly complex print function (containing an if)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-function-if.prg", type="prg", segments="Program"]
@@ -285,14 +351,25 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inlining a slightly complex print function (containing an if)
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toUpper1_ch = 'c'
     .const toUpper2_ch = 'm'
     .const toUpper1_return = toUpper1_ch+$40
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::toUpper1 [phi:main->main::toUpper1]
     // main::toUpper1
     // main::@1
@@ -312,10 +389,13 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

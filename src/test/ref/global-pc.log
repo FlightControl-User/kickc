@@ -27,6 +27,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d021
+__constant char * const RASTER = (char *)$d012
+char main::col
+char main::col#0
 
 Simplifying constant pointer cast (char *) 53281
 Simplifying constant pointer cast (char *) 53266
@@ -42,6 +46,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -61,25 +66,25 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::col
+char main::col#0 // 22.0
 
 Initial phi equivalence classes
 Added variable main::col#0 to live range equivalence class [ main::col#0 ]
 Complete equivalence classes
 [ main::col#0 ]
-Allocated zp[1]:2 [ main::col#0 ]
+Allocated to zp[1]:002 (0x02) [ main::col#0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::col#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::col#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:2 [ main::col#0 ] 
+Uplift Scope [main] 22: zp[1]:002 (0x02) [ main::col#0 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 115 combination reg byte a [ main::col#0 ] 
 Uplifting [] best 115 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test setting the program PC through a #pc directive
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="global-pc.prg", type="prg", segments="Program"]
@@ -89,12 +94,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test setting the program PC through a #pc directive
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d021
   .label RASTER = $d012
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     jmp __b1
@@ -106,13 +122,18 @@ main: {
     sta BG_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53281
+__constant char * const RASTER = (char *) 53266
+char main::col
+char main::col#0 // reg byte a 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -120,8 +141,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 112
 
-  // File Comments
-// Test setting the program PC through a #pc directive
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="global-pc.prg", type="prg", segments="Program"]
@@ -131,12 +150,23 @@ Score: 112
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test setting the program PC through a #pc directive
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d021
   .label RASTER = $d012
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -150,10 +180,14 @@ main: {
     sta BG_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::col#0 // reg byte a 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

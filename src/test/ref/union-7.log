@@ -64,6 +64,34 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_UNION_DATA_B = 0
+__constant char OFFSET_UNION_DATA_W = 0
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_UNION_DATA = 2
+__loadstore union Data data1 = { b: $12 }
+__loadstore union Data data2 = { b: $34 }
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#13
+char idx#14
+char idx#15
+char idx#16
+char idx#17
+char idx#18
+char idx#2
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+char print::$0
+__loadstore union Data print::data
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -99,6 +127,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print:1 print:4 
+Calls in [print] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [3] idx#19 = idx#14
@@ -137,6 +166,15 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore union Data data1 = { b: $12 }
+__loadstore union Data data2 = { b: $34 }
+char idx
+char idx#13 // 8.0
+char idx#14 // 3.25
+char idx#3 // 16.5
+char idx#4 // 16.5
+char print::$0 // 22.0
+__loadstore union Data print::data
 
 Initial phi equivalence classes
 [ idx#13 idx#14 ]
@@ -154,49 +192,47 @@ Complete equivalence classes
 [ data1 ]
 [ data2 ]
 [ print::data ]
-Allocated zp[1]:2 [ print::$0 ]
-Allocated zp[1]:3 [ idx#3 ]
-Allocated zp[1]:4 [ idx#4 ]
-Allocated zp[1]:5 [ idx#13 idx#14 ]
-Allocated mem[2] [ data1 ]
-Allocated mem[2] [ data2 ]
-Allocated zp[2]:6 [ print::data ]
+Allocated to zp[1]:002 (0x02) [ print::$0 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ idx#3 ] // 16.5
+Allocated to zp[1]:004 (0x04) [ idx#4 ] // 16.5
+Allocated to zp[1]:005 (0x05) [ idx#13 idx#14 ] // 11.25
+Allocated to mem[2] [ data1 ] // 0.0
+Allocated to mem[2] [ data2 ] // 0.0
+Allocated to zp[2]:006 (0x06) [ print::data ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&print::data) = memcpy(*(&data1), union Data, SIZEOF_UNION_DATA) [ print::data data2 ] (  [ print::data data2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [2] *(&print::data) = memcpy(*(&data2), union Data, SIZEOF_UNION_DATA) [ print::data idx#14 ] (  [ print::data idx#14 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ idx#13 idx#14 ]
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ idx#13 idx#14 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ idx#13 idx#14 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ idx#13 idx#14 ]
 Statement [9] SCREEN[idx#3] = *((char *)&print::data) [ print::data idx#3 ] ( print:1 [ data2 print::data idx#3 ] { }  print:3 [ print::data idx#3 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ idx#3 ]
 Statement [11] SCREEN[idx#4] = ' ' [ print::data idx#4 ] ( print:1 [ data2 print::data idx#4 ] { }  print:3 [ print::data idx#4 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ idx#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ idx#4 ]
 Statement [0] *(&print::data) = memcpy(*(&data1), union Data, SIZEOF_UNION_DATA) [ print::data data2 ] (  [ print::data data2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [2] *(&print::data) = memcpy(*(&data2), union Data, SIZEOF_UNION_DATA) [ print::data idx#14 ] (  [ print::data idx#14 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a reg byte y 
 Statement [9] SCREEN[idx#3] = *((char *)&print::data) [ print::data idx#3 ] ( print:1 [ data2 print::data idx#3 ] { }  print:3 [ print::data idx#3 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a 
 Statement [11] SCREEN[idx#4] = ' ' [ print::data idx#4 ] ( print:1 [ data2 print::data idx#4 ] { }  print:3 [ print::data idx#4 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:5 [ idx#13 idx#14 ] : zp[1]:5 , reg byte x , 
-Potential registers zp[1]:2 [ print::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ idx#3 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ idx#4 ] : zp[1]:4 , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ idx#13 idx#14 ] : zp[1]:005 (0x05) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ print::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ idx#3 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ idx#4 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
 Potential registers mem[2] [ data1 ] : mem[2] , 
 Potential registers mem[2] [ data2 ] : mem[2] , 
-Potential registers zp[2]:6 [ print::data ] : zp[2]:6 , 
+Potential registers zp[2]:006 (0x06) [ print::data ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 16.5: zp[1]:3 [ idx#3 ] 16.5: zp[1]:4 [ idx#4 ] 11.25: zp[1]:5 [ idx#13 idx#14 ] 0: mem[2] [ data1 ] 0: mem[2] [ data2 ] 
-Uplift Scope [print] 22: zp[1]:2 [ print::$0 ] 0: zp[2]:6 [ print::data ] 
+Uplift Scope [] 16.5: zp[1]:003 (0x03) [ idx#3 ] 16.5: zp[1]:004 (0x04) [ idx#4 ] 11.25: zp[1]:005 (0x05) [ idx#13 idx#14 ] 0: mem[2] [ data1 ] 0: mem[2] [ data2 ] 
+Uplift Scope [print] 22: zp[1]:002 (0x02) [ print::$0 ] 0: zp[2]:006 (0x06) [ print::data ] 
 Uplift Scope [Data] 
 Uplift Scope [main] 
 
 Uplifting [] best 102 combination reg byte x [ idx#3 ] reg byte x [ idx#4 ] reg byte x [ idx#13 idx#14 ] mem[2] [ data1 ] mem[2] [ data2 ] 
-Uplifting [print] best 96 combination reg byte a [ print::$0 ] zp[2]:6 [ print::data ] 
+Uplifting [print] best 96 combination reg byte a [ print::$0 ] zp[2]:006 (0x06) [ print::data ] 
 Uplifting [Data] best 96 combination 
 Uplifting [main] best 96 combination 
-Allocated (was zp[2]:6) zp[2]:2 [ print::data ]
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ print::data ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal union with C-Standard behavior - union parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-7.prg", type="prg", segments="Program"]
@@ -206,12 +242,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_DATA = 2
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union parameter
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *(&print::data) = memcpy(*(&data1), union Data, SIZEOF_UNION_DATA) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_UNION_DATA
   !:
@@ -246,9 +293,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) union Data data)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label data = 2
     // [6] print::$0 = byte1  *((unsigned int *)&print::data) -- vbuaa=_byte1__deref_pwuc1 
     lda.z data+1
@@ -272,12 +324,14 @@ print: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   data1: .byte $12
   .fill 1, 0
+.segment Data
   data2: .byte $34
   .fill 1, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -292,6 +346,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_UNION_DATA = 2
+__loadstore union Data data1 = { b: $12 } // mem[2]
+__loadstore union Data data2 = { b: $34 } // mem[2]
+char idx
+char idx#13 // reg byte x 8.0
+char idx#14 // reg byte x 3.25
+char idx#3 // reg byte x 16.5
+char idx#4 // reg byte x 16.5
+char print::$0 // reg byte a 22.0
+__loadstore union Data print::data // zp[2]:002 (0x02)
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -299,8 +364,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 87
 
-  // File Comments
-// Minimal union with C-Standard behavior - union parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-7.prg", type="prg", segments="Program"]
@@ -310,12 +373,23 @@ Score: 87
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_DATA = 2
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union parameter
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print(data1)
     // [0] *(&print::data) = memcpy(*(&data1), union Data, SIZEOF_UNION_DATA) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
     ldy #SIZEOF_UNION_DATA
@@ -347,9 +421,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) union Data data)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label data = 2
     // BYTE1(data.w)
     // [6] print::$0 = byte1  *((unsigned int *)&print::data) -- vbuaa=_byte1__deref_pwuc1 
@@ -379,16 +458,26 @@ print: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   data1: .byte $12
   .fill 1, 0
+.segment Data
   data2: .byte $34
   .fill 1, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char idx#13 // reg byte x 8.0
+char idx#14 // reg byte x 3.25
+char idx#3 // reg byte x 16.5
+char idx#4 // reg byte x 16.5
+char print::$0 // reg byte a 22.0
+__loadstore union Data print::data // zp[2]:002 (0x02)
 
-zp[2]:2 [ print::data ]
+zp[2]:002 (0x02) [ print::data ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

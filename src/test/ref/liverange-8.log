@@ -85,6 +85,45 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#13
+char idx#14
+char idx#15
+char idx#16
+char idx#17
+char idx#18
+char idx#19
+char idx#2
+char idx#20
+char idx#21
+char idx#22
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+bool main::$1
+char main::c
+char main::c#0
+char main::c#1
+char main::c#2
+char main::c#3
+char out::c
+char out::c#0
+char out::c#1
+char out::c#2
+char out2::c
+char out2::c#0
+char out2::c#1
+char out2::c#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -136,6 +175,7 @@ Adding NOP phi() at start of out2::@2
 CALL GRAPH
 Calls in [main] to out2:3 
 Calls in [out2] to out:12 out:16 
+Calls in [out] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [7] main::c#4 = main::c#1
@@ -195,6 +235,19 @@ out::@return: scope:[out]  from out
 
 
 VARIABLE REGISTER WEIGHTS
+char idx
+char idx#15 // 1203.0
+char idx#16 // 211.39999999999998
+char idx#19 // 37.33333333333333
+char main::c
+char main::c#1 // 16.5
+char main::c#2 // 11.0
+char out::c
+char out::c#0 // 202.0
+char out::c#1 // 202.0
+char out::c#2 // 601.5
+char out2::c
+char out2::c#0 // 71.0
 
 Initial phi equivalence classes
 [ main::c#2 main::c#1 ]
@@ -206,21 +259,21 @@ Complete equivalence classes
 [ idx#15 idx#19 idx#16 ]
 [ out::c#2 out::c#0 out::c#1 ]
 [ out2::c#0 ]
-Allocated zp[1]:2 [ idx#15 idx#19 idx#16 ]
-Allocated zp[1]:3 [ out::c#2 out::c#0 out::c#1 ]
-Allocated zp[1]:4 [ out2::c#0 ]
-Allocated zp[1]:5 [ main::c#2 main::c#1 ]
+Allocated to zp[1]:002 (0x02) [ idx#15 idx#19 idx#16 ] // 1451.7333333333331
+Allocated to zp[1]:003 (0x03) [ out::c#2 out::c#0 out::c#1 ] // 1005.5
+Allocated to zp[1]:004 (0x04) [ out2::c#0 ] // 71.0
+Allocated to zp[1]:005 (0x05) [ main::c#2 main::c#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:5 [ main::c#2 main::c#1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ idx#15 idx#19 idx#16 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ out::c#2 out::c#0 out::c#1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ out2::c#0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::c#2 main::c#1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ idx#15 idx#19 idx#16 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ out::c#2 out::c#0 out::c#1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ out2::c#0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 1,451.73: zp[1]:2 [ idx#15 idx#19 idx#16 ] 
-Uplift Scope [out] 1,005.5: zp[1]:3 [ out::c#2 out::c#0 out::c#1 ] 
-Uplift Scope [out2] 71: zp[1]:4 [ out2::c#0 ] 
-Uplift Scope [main] 27.5: zp[1]:5 [ main::c#2 main::c#1 ] 
+Uplift Scope [] 1,451.73: zp[1]:002 (0x02) [ idx#15 idx#19 idx#16 ] 
+Uplift Scope [out] 1,005.5: zp[1]:003 (0x03) [ out::c#2 out::c#0 out::c#1 ] 
+Uplift Scope [out2] 71: zp[1]:004 (0x04) [ out2::c#0 ] 
+Uplift Scope [main] 27.5: zp[1]:005 (0x05) [ main::c#2 main::c#1 ] 
 
 Uplifting [] best 496 combination reg byte x [ idx#15 idx#19 idx#16 ] 
 Uplifting [out] best 487 combination reg byte a [ out::c#2 out::c#0 out::c#1 ] 
@@ -228,9 +281,6 @@ Uplifting [out2] best 451 combination reg byte a [ out2::c#0 ]
 Uplifting [main] best 351 combination reg byte a [ main::c#2 main::c#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test effective live range and register allocation
-// Here main::c, out2::c and out::c can all have the same allocation - and the global idx can be allocated to a hardware register.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-8.prg", type="prg", segments="Program"]
@@ -240,11 +290,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test effective live range and register allocation
+// Here main::c, out2::c and out::c can all have the same allocation - and the global idx can be allocated to a hardware register.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi idx#19 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -277,9 +339,14 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // out2
 // void out2(__register(A) char c)
 out2: {
+    // constants
+    // variables
+    // variables-zero-page
     // [7] out::c#0 = out2::c#0
     // [8] call out
     // [12] phi from out2 to out [phi:out2->out]
@@ -303,9 +370,14 @@ out2: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // out
 // void out(__register(A) char c)
 out: {
+    // constants
+    // variables
+    // variables-zero-page
     // [13] idx#16 = ++ idx#15 -- vbuxx=_inc_vbuxx 
     inx
     // [14] SCREEN[idx#16] = out::c#2 -- pbuc1_derefidx_vbuxx=vbuaa 
@@ -316,7 +388,8 @@ out: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -343,6 +416,20 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char idx
+char idx#15 // reg byte x 1203.0
+char idx#16 // reg byte x 211.39999999999998
+char idx#19 // reg byte x 37.33333333333333
+char main::c
+char main::c#1 // reg byte a 16.5
+char main::c#2 // reg byte a 11.0
+char out::c
+char out::c#0 // reg byte a 202.0
+char out::c#1 // reg byte a 202.0
+char out::c#2 // reg byte a 601.5
+char out2::c
+char out2::c#0 // reg byte a 71.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -350,9 +437,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 222
 
-  // File Comments
-// Test effective live range and register allocation
-// Here main::c, out2::c and out::c can all have the same allocation - and the global idx can be allocated to a hardware register.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-8.prg", type="prg", segments="Program"]
@@ -362,11 +446,23 @@ Score: 222
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test effective live range and register allocation
+// Here main::c, out2::c and out::c can all have the same allocation - and the global idx can be allocated to a hardware register.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi idx#19 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -394,9 +490,14 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // out2
 // void out2(__register(A) char c)
 out2: {
+    // constants
+    // variables
+    // variables-zero-page
     // out(c)
     // [7] out::c#0 = out2::c#0
     // [8] call out
@@ -417,9 +518,14 @@ out2: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // out
 // void out(__register(A) char c)
 out: {
+    // constants
+    // variables
+    // variables-zero-page
     // idx++;
     // [13] idx#16 = ++ idx#15 -- vbuxx=_inc_vbuxx 
     inx
@@ -431,10 +537,22 @@ out: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char idx#15 // reg byte x 1203.0
+char idx#16 // reg byte x 211.39999999999998
+char idx#19 // reg byte x 37.33333333333333
+char main::c#1 // reg byte a 16.5
+char main::c#2 // reg byte a 11.0
+char out::c#0 // reg byte a 202.0
+char out::c#1 // reg byte a 202.0
+char out::c#2 // reg byte a 601.5
+char out2::c#0 // reg byte a 71.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

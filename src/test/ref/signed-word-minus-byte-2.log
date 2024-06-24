@@ -32,6 +32,19 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_INT = 2
+number main::$0
+bool main::$1
+char main::$2
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+__constant int *main::screen = (int *)$400
+int main::w1
+int main::w1#0
+int main::w1#1
+int main::w1#2
 
 Adding number conversion cast (snumber) $29 in main::$0 = main::w1#2 - $29
 Adding number conversion cast (snumber) main::$0 in main::$0 = main::w1#2 - (snumber)$29
@@ -74,6 +87,7 @@ Successful SSA optimization PassNEliminateUnusedVars
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] main::w1#3 = main::w1#1
@@ -103,6 +117,13 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$2 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 8.25
+int main::w1
+int main::w1#1 // 6.6000000000000005
+int main::w1#2 // 22.0
 
 Initial phi equivalence classes
 [ main::w1#2 main::w1#1 ]
@@ -112,31 +133,29 @@ Complete equivalence classes
 [ main::w1#2 main::w1#1 ]
 [ main::i#2 main::i#1 ]
 [ main::$2 ]
-Allocated zp[2]:2 [ main::w1#2 main::w1#1 ]
-Allocated zp[1]:4 [ main::i#2 main::i#1 ]
-Allocated zp[1]:5 [ main::$2 ]
+Allocated to zp[2]:002 (0x02) [ main::w1#2 main::w1#1 ] // 28.6
+Allocated to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 24.75
+Allocated to zp[1]:005 (0x05) [ main::$2 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::w1#1 = main::w1#2 - $29 [ main::i#2 main::w1#1 ] (  [ main::i#2 main::w1#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [3] main::$2 = main::i#2 << 1 [ main::i#2 main::w1#1 main::$2 ] (  [ main::i#2 main::w1#1 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [4] main::screen[main::$2] = main::w1#1 [ main::i#2 main::w1#1 ] (  [ main::i#2 main::w1#1 ] { }  ) always clobbers reg byte a 
 Statement [2] main::w1#1 = main::w1#2 - $29 [ main::i#2 main::w1#1 ] (  [ main::i#2 main::w1#1 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$2 = main::i#2 << 1 [ main::i#2 main::w1#1 main::$2 ] (  [ main::i#2 main::w1#1 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [4] main::screen[main::$2] = main::w1#1 [ main::i#2 main::w1#1 ] (  [ main::i#2 main::w1#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::w1#2 main::w1#1 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$2 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ main::w1#2 main::w1#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$2 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 28.6: zp[2]:2 [ main::w1#2 main::w1#1 ] 24.75: zp[1]:4 [ main::i#2 main::i#1 ] 22: zp[1]:5 [ main::$2 ] 
+Uplift Scope [main] 28.6: zp[2]:002 (0x02) [ main::w1#2 main::w1#1 ] 24.75: zp[1]:004 (0x04) [ main::i#2 main::i#1 ] 22: zp[1]:005 (0x05) [ main::$2 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 681 combination zp[2]:2 [ main::w1#2 main::w1#1 ] reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] 
+Uplifting [main] best 681 combination zp[2]:002 (0x02) [ main::w1#2 main::w1#1 ] reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$2 ] 
 Uplifting [] best 681 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests subtracting bytes from signed words
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="signed-word-minus-byte-2.prg", type="prg", segments="Program"]
@@ -146,11 +165,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests subtracting bytes from signed words
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label w1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -197,7 +227,8 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -213,6 +244,14 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::$2 // reg byte a 22.0
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 8.25
+__constant int *main::screen = (int *) 1024
+int main::w1
+int main::w1#1 // w1 zp[2]:002 (0x02) 6.6000000000000005
+int main::w1#2 // w1 zp[2]:002 (0x02) 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -220,8 +259,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 591
 
-  // File Comments
-// Tests subtracting bytes from signed words
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="signed-word-minus-byte-2.prg", type="prg", segments="Program"]
@@ -231,11 +268,22 @@ Score: 591
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests subtracting bytes from signed words
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label w1 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -280,11 +328,19 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$2 // reg byte a 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 8.25
+int main::w1#1 // w1 zp[2]:002 (0x02) 6.6000000000000005
+int main::w1#2 // w1 zp[2]:002 (0x02) 22.0
 
-zp[2]:2 [ main::w1#2 main::w1#1 ]
+zp[2]:002 (0x02) [ main::w1#2 main::w1#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

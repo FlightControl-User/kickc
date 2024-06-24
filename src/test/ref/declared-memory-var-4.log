@@ -46,6 +46,29 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_FOO_THING1 = 0
+__constant char OFFSET_STRUCT_FOO_THING2 = 1
+__constant char OFFSET_STRUCT_FOO_THING3 = 2
+__loadstore volatile struct foo bar = { thing1: 'a', thing2: 'b', thing3: "qwe" }
+bool main::$0
+char *main::$1
+char *main::$2
+char *main::$3
+char *main::$4
+char *main::$5
+char *main::$6
+__constant char * const main::SCREEN = (char *)$400
+__constant struct foo *main::barp = &bar
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -121,6 +144,7 @@ Finalized unsigned number type (char) $c
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] main::j#3 = main::j#1
@@ -149,6 +173,13 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile struct foo bar = { thing1: 'a', thing2: 'b', thing3: "qwe" }
+char main::i
+char main::i#3 // 7.333333333333333
+char main::i#4 // 16.5
+char main::j
+char main::j#1 // 16.5
+char main::j#2 // 11.0
 
 Initial phi equivalence classes
 [ main::j#2 main::j#1 ]
@@ -158,24 +189,24 @@ Complete equivalence classes
 [ main::j#2 main::j#1 ]
 [ main::i#4 main::i#3 ]
 [ bar ]
-Allocated zp[1]:2 [ main::j#2 main::j#1 ]
-Allocated zp[1]:3 [ main::i#4 main::i#3 ]
-Allocated mem[14] [ bar ]
+Allocated to zp[1]:002 (0x02) [ main::j#2 main::j#1 ] // 27.5
+Allocated to zp[1]:003 (0x03) [ main::i#4 main::i#3 ] // 23.833333333333332
+Allocated to mem[14] [ bar ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *main::SCREEN = *((char *)main::barp) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(main::SCREEN+1) = *((char *)main::barp+OFFSET_STRUCT_FOO_THING2) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] main::SCREEN[main::i#4] = ((char *)main::barp+OFFSET_STRUCT_FOO_THING3)[main::j#2] [ main::j#2 main::i#4 ] (  [ main::j#2 main::i#4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::j#2 main::j#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#4 main::i#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::j#2 main::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#4 main::i#3 ]
 Statement [0] *main::SCREEN = *((char *)main::barp) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(main::SCREEN+1) = *((char *)main::barp+OFFSET_STRUCT_FOO_THING2) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] main::SCREEN[main::i#4] = ((char *)main::barp+OFFSET_STRUCT_FOO_THING3)[main::j#2] [ main::j#2 main::i#4 ] (  [ main::j#2 main::i#4 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::j#2 main::j#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::i#4 main::i#3 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::j#2 main::j#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#4 main::i#3 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 Potential registers mem[14] [ bar ] : mem[14] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::j#2 main::j#1 ] 23.83: zp[1]:3 [ main::i#4 main::i#3 ] 
+Uplift Scope [main] 27.5: zp[1]:002 (0x02) [ main::j#2 main::j#1 ] 23.83: zp[1]:003 (0x03) [ main::i#4 main::i#3 ] 
 Uplift Scope [foo] 
 Uplift Scope [] 0: mem[14] [ bar ] 
 
@@ -184,9 +215,6 @@ Uplifting [foo] best 332 combination
 Uplifting [] best 332 combination mem[14] [ bar ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
-// Test a memory variable struct value - containing a fixed size array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-memory-var-4.prg", type="prg", segments="Program"]
@@ -196,14 +224,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_FOO_THING2 = 1
-  .const OFFSET_STRUCT_FOO_THING3 = 2
+  // start-assembler
+  // File Comments
+// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
+// Test a memory variable struct value - containing a fixed size array
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_FOO_THING2 = 1
+  .label OFFSET_STRUCT_FOO_THING3 = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label barp = bar
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = *((char *)main::barp) -- _deref_pbuc1=_deref_pbuc2 
     lda barp
     sta SCREEN
@@ -240,12 +280,13 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bar: .byte 'a', 'b'
   .text "qwe"
   .byte 0
   .fill 8, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -261,6 +302,17 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_FOO_THING2 = 1
+__constant char OFFSET_STRUCT_FOO_THING3 = 2
+__loadstore volatile struct foo bar = { thing1: 'a', thing2: 'b', thing3: "qwe" } // mem[14]
+__constant char * const main::SCREEN = (char *) 1024
+__constant struct foo *main::barp = &bar
+char main::i
+char main::i#3 // reg byte x 7.333333333333333
+char main::i#4 // reg byte x 16.5
+char main::j
+char main::j#1 // reg byte y 16.5
+char main::j#2 // reg byte y 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -268,9 +320,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 242
 
-  // File Comments
-// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
-// Test a memory variable struct value - containing a fixed size array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-memory-var-4.prg", type="prg", segments="Program"]
@@ -280,14 +329,26 @@ Score: 242
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_FOO_THING2 = 1
-  .const OFFSET_STRUCT_FOO_THING3 = 2
+  // start-assembler
+  // File Comments
+// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
+// Test a memory variable struct value - containing a fixed size array
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_FOO_THING2 = 1
+  .label OFFSET_STRUCT_FOO_THING3 = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label barp = bar
+    // variables
+    // variables-zero-page
     // SCREEN[i++] = barp->thing1
     // [0] *main::SCREEN = *((char *)main::barp) -- _deref_pbuc1=_deref_pbuc2 
     lda barp
@@ -324,15 +385,22 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bar: .byte 'a', 'b'
   .text "qwe"
   .byte 0
   .fill 8, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#3 // reg byte x 7.333333333333333
+char main::i#4 // reg byte x 16.5
+char main::j#1 // reg byte y 16.5
+char main::j#2 // reg byte y 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

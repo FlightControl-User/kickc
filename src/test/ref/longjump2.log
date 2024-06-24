@@ -57,6 +57,18 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool long1::$0
+__constant char *long1::SCREEN = (char *)$400
+char long1::i
+char long1::i#0
+char long1::i#1
+char long1::i#2
+bool long2::$0
+__constant char *long2::SCREEN = (char *)$400
+char long2::i
+char long2::i#0
+char long2::i#1
+char long2::i#2
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (char *) 1024
@@ -99,6 +111,8 @@ Adding NOP phi() at start of long1
 Adding NOP phi() at start of long2
 CALL GRAPH
 Calls in [main] to long1:1 long2:3 
+Calls in [long1] to 
+Calls in [long2] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [13] long1::i#3 = long1::i#1
@@ -159,6 +173,12 @@ long2::@return: scope:[long2]  from long2::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char long1::i
+char long1::i#1 // 151.5
+char long1::i#2 // 134.66666666666666
+char long2::i
+char long2::i#1 // 151.5
+char long2::i#2 // 134.66666666666666
 
 Initial phi equivalence classes
 [ long1::i#2 long1::i#1 ]
@@ -166,15 +186,15 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ long1::i#2 long1::i#1 ]
 [ long2::i#2 long2::i#1 ]
-Allocated zp[1]:2 [ long1::i#2 long1::i#1 ]
-Allocated zp[1]:3 [ long2::i#2 long2::i#1 ]
+Allocated to zp[1]:002 (0x02) [ long1::i#2 long1::i#1 ] // 286.16666666666663
+Allocated to zp[1]:003 (0x03) [ long2::i#2 long2::i#1 ] // 286.16666666666663
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ long1::i#2 long1::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ long2::i#2 long2::i#1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ long1::i#2 long1::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ long2::i#2 long2::i#1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [long1] 286.17: zp[1]:2 [ long1::i#2 long1::i#1 ] 
-Uplift Scope [long2] 286.17: zp[1]:3 [ long2::i#2 long2::i#1 ] 
+Uplift Scope [long1] 286.17: zp[1]:002 (0x02) [ long1::i#2 long1::i#1 ] 
+Uplift Scope [long2] 286.17: zp[1]:003 (0x03) [ long2::i#2 long2::i#1 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
@@ -184,8 +204,6 @@ Uplifting [main] best 10766 combination
 Uplifting [] best 10766 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal example program generating two long jumps
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="longjump2.prg", type="prg", segments="Program"]
@@ -195,10 +213,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal example program generating two long jumps
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call long1
     // [5] phi from main to long1 [phi:main->long1]
   long1_from_main:
@@ -218,9 +247,15 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // long1
+// void long1()
 long1: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [6] phi from long1 to long1::@1 [phi:long1->long1::@1]
   __b1_from_long1:
     // [6] phi long1::i#2 = 0 [phi:long1->long1::@1#0] -- vbuxx=vbuc1 
@@ -503,9 +538,15 @@ long1: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // long2
+// void long2()
 long2: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [13] phi from long2 to long2::@1 [phi:long2->long2::@1]
   __b1_from_long2:
     // [13] phi long2::i#2 = 0 [phi:long2->long2::@1#0] -- vbuxx=vbuc1 
@@ -788,7 +829,8 @@ long2: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -816,10 +858,18 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Removing instruction jmp __b1
 Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
-Fixing long branch [279] bne __b1 to beq
-Fixing long branch [548] bne __b1 to beq
+Fixing long branch [282] bne __b1 to beq
+Fixing long branch [553] bne __b1 to beq
 
 FINAL SYMBOL TABLE
+__constant char *long1::SCREEN = (char *) 1024
+char long1::i
+char long1::i#1 // reg byte x 151.5
+char long1::i#2 // reg byte x 134.66666666666666
+__constant char *long2::SCREEN = (char *) 1024
+char long2::i
+char long2::i#1 // reg byte x 151.5
+char long2::i#2 // reg byte x 134.66666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -827,8 +877,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 10640
 
-  // File Comments
-// Minimal example program generating two long jumps
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="longjump2.prg", type="prg", segments="Program"]
@@ -838,10 +886,21 @@ Score: 10640
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal example program generating two long jumps
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // long1()
     // [1] call long1
     // [5] phi from main to long1 [phi:main->long1]
@@ -857,9 +916,15 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // long1
+// void long1()
 long1: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [6] phi from long1 to long1::@1 [phi:long1->long1::@1]
     // [6] phi long1::i#2 = 0 [phi:long1->long1::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -1142,9 +1207,15 @@ long1: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // long2
+// void long2()
 long2: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [13] phi from long2 to long2::@1 [phi:long2->long2::@1]
     // [13] phi long2::i#2 = 0 [phi:long2->long2::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -1427,10 +1498,17 @@ long2: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char long1::i#1 // reg byte x 151.5
+char long1::i#2 // reg byte x 134.66666666666666
+char long2::i#1 // reg byte x 151.5
+char long2::i#2 // reg byte x 134.66666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

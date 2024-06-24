@@ -36,6 +36,14 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char f::return
+char f::return#0
+char f::return#1
+char f::return#2
+char f::return#3
+char f::return#4
+char main::$0
+__constant char * const main::SCREEN = (char *)$400
 
 Adding number conversion cast (unumber) 7 in f::return#0 = 7
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::$0
@@ -73,6 +81,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of f
 CALL GRAPH
 Calls in [main] to f:1 
+Calls in [f] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -103,6 +112,7 @@ f::@return: scope:[f]  from f
 
 
 VARIABLE REGISTER WEIGHTS
+char f::return
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -119,8 +129,6 @@ Uplifting [main] best 60 combination
 Uplifting [] best 60 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Procedure Declaration - a void procedure declared with empty parenthesis
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-5.prg", type="prg", segments="Program"]
@@ -130,11 +138,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Procedure Declaration - a void procedure declared with empty parenthesis
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] call f
     // [4] phi from main to f [phi:main->f]
   f_from_main:
@@ -151,16 +170,23 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // f
+// char f()
 f: {
+    // constants
     .label return = 7
+    // variables
+    // variables-zero-page
     jmp __breturn
     // f::@return
   __breturn:
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -174,6 +200,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char f::return
+__constant char f::return#0 = 7 // return
+__constant char * const main::SCREEN = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -181,8 +210,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Procedure Declaration - a void procedure declared with empty parenthesis
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-5.prg", type="prg", segments="Program"]
@@ -192,11 +219,22 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Procedure Declaration - a void procedure declared with empty parenthesis
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // f()
     // [1] call f
     // [4] phi from main to f [phi:main->f]
@@ -211,17 +249,26 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // f
+// char f()
 f: {
+    // constants
     .label return = 7
+    // variables
+    // variables-zero-page
     // f::@return
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

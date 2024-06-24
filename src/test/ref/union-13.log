@@ -24,6 +24,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_UNION_B_B = 0
+__constant char * const SCREEN = (char *)$400
+__loadstore union B b1 = { a: { b: 1 } }
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ((char *)&b1+OFFSET_UNION_B_B)[0]
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ((char *)&b1+OFFSET_UNION_B_B)[(unumber)0]
@@ -50,6 +53,7 @@ Finalized unsigned number type (char) 4
 Finalized unsigned number type (char) 4
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -66,12 +70,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore union B b1 = { a: { b: 1 } }
 
 Initial phi equivalence classes
 Added variable b1 to live range equivalence class [ b1 ]
 Complete equivalence classes
 [ b1 ]
-Allocated mem[4] [ b1 ]
+Allocated to mem[4] [ b1 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *SCREEN = *((char *)&b1) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Potential registers mem[4] [ b1 ] : mem[4] , 
@@ -88,8 +93,6 @@ Uplifting [main] best 17 combination
 Uplifting [] best 17 combination mem[4] [ b1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// More extensive union with C99 style designator initialization behaviour using const expressions.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-13.prg", type="prg", segments="Program"]
@@ -99,11 +102,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// More extensive union with C99 style designator initialization behaviour using const expressions.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *((char *)&b1) -- _deref_pbuc1=_deref_pbuc2 
     lda b1
     sta SCREEN
@@ -113,11 +127,12 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   b1: .byte 1
   .fill 1, 0
   .fill 2, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -126,6 +141,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore union B b1 = { a: { b: 1 } } // mem[4]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -133,8 +150,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 14
 
-  // File Comments
-// More extensive union with C99 style designator initialization behaviour using const expressions.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-13.prg", type="prg", segments="Program"]
@@ -144,11 +159,22 @@ Score: 14
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// More extensive union with C99 style designator initialization behaviour using const expressions.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = b1.b[0]
     // [0] *SCREEN = *((char *)&b1) -- _deref_pbuc1=_deref_pbuc2 
     lda b1
@@ -158,14 +184,17 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   b1: .byte 1
   .fill 1, 0
   .fill 2, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

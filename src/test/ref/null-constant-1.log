@@ -55,6 +55,25 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool get::$0
+bool get::$1
+char *get::ptr
+char *get::ptr#0
+char *get::ptr#1
+char *get::ptr#2
+char *get::ptr#3
+char get::return
+char get::return#0
+char get::return#1
+char get::return#2
+char get::return#3
+char get::return#4
+char get::return#5
+char get::return#6
+char get::return#7
+char main::$0
+char main::$1
+__constant char *main::SCREEN = (char *)$400
 
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::$0
 Adding number conversion cast (unumber) 0 in get::ptr#1 = 0
@@ -111,6 +130,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of get::@2
 CALL GRAPH
 Calls in [main] to get:1 get:5 
+Calls in [get] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [16] get::return#8 = get::return#2
@@ -155,6 +175,15 @@ get::@return: scope:[get]  from get get::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *get::ptr
+char *get::ptr#2 // 11.0
+char get::return
+char get::return#0 // 4.0
+char get::return#1 // 4.0
+char get::return#2 // 22.0
+char get::return#4 // 3.75
+char main::$0 // 4.0
+char main::$1 // 4.0
 
 Initial phi equivalence classes
 [ get::ptr#2 ]
@@ -170,35 +199,33 @@ Complete equivalence classes
 [ main::$0 ]
 [ get::return#1 ]
 [ main::$1 ]
-Allocated zp[1]:2 [ get::return#4 get::return#2 ]
-Allocated zp[2]:3 [ get::ptr#2 ]
-Allocated zp[1]:5 [ get::return#0 ]
-Allocated zp[1]:6 [ main::$0 ]
-Allocated zp[1]:7 [ get::return#1 ]
-Allocated zp[1]:8 [ main::$1 ]
+Allocated to zp[1]:002 (0x02) [ get::return#4 get::return#2 ] // 25.75
+Allocated to zp[2]:003 (0x03) [ get::ptr#2 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ get::return#0 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ main::$0 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ get::return#1 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ main::$1 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [11] if(0!=get::ptr#2) goto get::@1 [ get::ptr#2 ] ( get:1 [ get::ptr#2 ] { { get::return#0 = get::return#4 } }  get:5 [ get::ptr#2 ] { { get::return#1 = get::return#4 } }  ) always clobbers reg byte a 
 Statement [12] get::return#2 = *get::ptr#2 [ get::return#2 ] ( get:1 [ get::return#2 ] { { get::return#0 = get::return#4 } }  get:5 [ get::return#2 ] { { get::return#1 = get::return#4 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:3 [ get::ptr#2 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ get::return#4 get::return#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ get::return#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ get::return#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$1 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ get::ptr#2 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ get::return#4 get::return#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ get::return#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ get::return#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::$1 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [get] 25.75: zp[1]:2 [ get::return#4 get::return#2 ] 11: zp[2]:3 [ get::ptr#2 ] 4: zp[1]:5 [ get::return#0 ] 4: zp[1]:7 [ get::return#1 ] 
-Uplift Scope [main] 4: zp[1]:6 [ main::$0 ] 4: zp[1]:8 [ main::$1 ] 
+Uplift Scope [get] 25.75: zp[1]:002 (0x02) [ get::return#4 get::return#2 ] 11: zp[2]:003 (0x03) [ get::ptr#2 ] 4: zp[1]:005 (0x05) [ get::return#0 ] 4: zp[1]:007 (0x07) [ get::return#1 ] 
+Uplift Scope [main] 4: zp[1]:006 (0x06) [ main::$0 ] 4: zp[1]:008 (0x08) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [get] best 96 combination reg byte a [ get::return#4 get::return#2 ] zp[2]:3 [ get::ptr#2 ] reg byte a [ get::return#0 ] reg byte a [ get::return#1 ] 
+Uplifting [get] best 96 combination reg byte a [ get::return#4 get::return#2 ] zp[2]:003 (0x03) [ get::ptr#2 ] reg byte a [ get::return#0 ] reg byte a [ get::return#1 ] 
 Uplifting [main] best 84 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] 
 Uplifting [] best 84 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ get::ptr#2 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ get::ptr#2 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the NULL pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="null-constant-1.prg", type="prg", segments="Program"]
@@ -208,11 +235,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the NULL pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] call get
     // [10] phi from main to get [phi:main->get]
   get_from_main:
@@ -251,9 +289,14 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // get
 // __register(A) char get(__zp(2) char *ptr)
 get: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // [11] if(0!=get::ptr#2) goto get::@1 -- 0_neq_pbuz1_then_la1 
     lda.z ptr
@@ -278,7 +321,8 @@ get: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -303,6 +347,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *get::ptr
+char *get::ptr#2 // ptr zp[2]:002 (0x02) 11.0
+char get::return
+char get::return#0 // reg byte a 4.0
+char get::return#1 // reg byte a 4.0
+char get::return#2 // reg byte a 22.0
+char get::return#4 // reg byte a 3.75
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+__constant char *main::SCREEN = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -310,8 +364,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 73
 
-  // File Comments
-// Test the NULL pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="null-constant-1.prg", type="prg", segments="Program"]
@@ -321,11 +373,22 @@ Score: 73
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the NULL pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // get(SCREEN)
     // [1] call get
     // [10] phi from main to get [phi:main->get]
@@ -362,9 +425,14 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // get
 // __register(A) char get(__zp(2) char *ptr)
 get: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // if(NULL==ptr)
     // [11] if(0!=get::ptr#2) goto get::@1 -- 0_neq_pbuz1_then_la1 
@@ -388,11 +456,21 @@ get: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *get::ptr#2 // ptr zp[2]:002 (0x02) 11.0
+char get::return#0 // reg byte a 4.0
+char get::return#1 // reg byte a 4.0
+char get::return#2 // reg byte a 22.0
+char get::return#4 // reg byte a 3.75
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
 
-zp[2]:2 [ get::ptr#2 ]
+zp[2]:002 (0x02) [ get::ptr#2 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

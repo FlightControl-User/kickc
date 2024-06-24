@@ -162,6 +162,93 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char HEXTAB[] = "0123456789abcdef"
+__constant char * const SCREEN = (char *)$400
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#13
+char idx#14
+char idx#15
+char idx#16
+char idx#17
+char idx#18
+char idx#19
+char idx#2
+char idx#20
+char idx#21
+char idx#22
+char idx#23
+char idx#24
+char idx#25
+char idx#26
+char idx#27
+char idx#28
+char idx#29
+char idx#3
+char idx#30
+char idx#31
+char idx#32
+char idx#33
+char idx#34
+char idx#35
+char idx#36
+char idx#37
+char idx#38
+char idx#39
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+bool main::$1
+bool main::$3
+int main::sw
+int main::sw#0
+int main::sw#1
+int main::sw#2
+int main::sw#3
+unsigned int main::w
+unsigned int main::w#0
+unsigned int main::w#1
+unsigned int main::w#2
+unsigned int main::w#3
+char out::c
+char out::c#0
+char out::c#1
+char out::c#2
+char out::c#3
+char out::c#4
+char out::c#5
+bool outsw::$0
+bool outsw::$1
+int outsw::$4
+int outsw::sw
+int outsw::sw#0
+int outsw::sw#1
+int outsw::sw#2
+int outsw::sw#3
+int outsw::sw#4
+int outsw::sw#5
+char outw::$0
+char outw::$1
+number outw::$10
+char outw::$3
+number outw::$4
+char outw::$6
+char outw::$7
+char outw::$9
+unsigned int outw::w
+unsigned int outw::w#0
+unsigned int outw::w#1
+unsigned int outw::w#2
+unsigned int outw::w#3
+unsigned int outw::w#4
+unsigned int outw::w#5
 
 Adding number conversion cast (snumber) 0 in outsw::$0 = outsw::sw#2 < 0
 Adding number conversion cast (unumber) 4 in outw::$1 = outw::$0 << 4
@@ -270,6 +357,7 @@ CALL GRAPH
 Calls in [main] to outsw:3 outw:11 
 Calls in [outsw] to out:20 outw:28 
 Calls in [outw] to out:39 out:45 out:51 out:57 
+Calls in [out] to 
 
 Created 9 initial phi equivalence classes
 Coalesced [9] outw::w#6 = outw::w#0
@@ -400,6 +488,40 @@ out::@return: scope:[out]  from out
 
 
 VARIABLE REGISTER WEIGHTS
+char idx
+char idx#11 // 797.5172413793105
+char idx#27 // 14106.0
+char idx#31 // 53.25
+char idx#33 // 151.5
+char idx#35 // 278.25
+int main::sw
+int main::sw#1 // 16.5
+int main::sw#2 // 11.0
+unsigned int main::w
+unsigned int main::w#1 // 16.5
+unsigned int main::w#2 // 11.0
+char out::c
+char out::c#1 // 2002.0
+char out::c#2 // 2002.0
+char out::c#3 // 2002.0
+char out::c#4 // 2002.0
+char out::c#5 // 7002.5
+int outsw::sw
+int outsw::sw#0 // 78.5
+int outsw::sw#1 // 202.0
+int outsw::sw#3 // 202.0
+char outw::$0 // 2002.0
+char outw::$1 // 2002.0
+char outw::$10 // 2002.0
+char outw::$3 // 2002.0
+char outw::$4 // 2002.0
+char outw::$6 // 2002.0
+char outw::$7 // 2002.0
+char outw::$9 // 2002.0
+unsigned int outw::w
+unsigned int outw::w#0 // 22.0
+unsigned int outw::w#1 // 202.0
+unsigned int outw::w#2 // 316.61538461538464
 
 Initial phi equivalence classes
 [ main::sw#2 main::sw#1 ]
@@ -431,23 +553,23 @@ Complete equivalence classes
 [ outw::$7 ]
 [ outw::$9 ]
 [ outw::$10 ]
-Allocated zp[1]:2 [ idx#27 idx#35 idx#33 idx#31 idx#11 ]
-Allocated zp[1]:3 [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ]
-Allocated zp[1]:4 [ outw::$0 ]
-Allocated zp[1]:5 [ outw::$1 ]
-Allocated zp[1]:6 [ outw::$3 ]
-Allocated zp[1]:7 [ outw::$4 ]
-Allocated zp[1]:8 [ outw::$6 ]
-Allocated zp[1]:9 [ outw::$7 ]
-Allocated zp[1]:10 [ outw::$9 ]
-Allocated zp[1]:11 [ outw::$10 ]
-Allocated zp[2]:12 [ outw::w#2 outw::w#0 outw::w#1 ]
-Allocated zp[2]:14 [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ]
-Allocated zp[2]:16 [ main::sw#2 main::sw#1 ]
-Allocated zp[2]:18 [ main::w#2 main::w#1 ]
+Allocated to zp[1]:002 (0x02) [ idx#27 idx#35 idx#33 idx#31 idx#11 ] // 15386.51724137931
+Allocated to zp[1]:003 (0x03) [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ] // 15010.5
+Allocated to zp[1]:004 (0x04) [ outw::$0 ] // 2002.0
+Allocated to zp[1]:005 (0x05) [ outw::$1 ] // 2002.0
+Allocated to zp[1]:006 (0x06) [ outw::$3 ] // 2002.0
+Allocated to zp[1]:007 (0x07) [ outw::$4 ] // 2002.0
+Allocated to zp[1]:008 (0x08) [ outw::$6 ] // 2002.0
+Allocated to zp[1]:009 (0x09) [ outw::$7 ] // 2002.0
+Allocated to zp[1]:010 (0x0a) [ outw::$9 ] // 2002.0
+Allocated to zp[1]:011 (0x0b) [ outw::$10 ] // 2002.0
+Allocated to zp[2]:012 (0x0c) [ outw::w#2 outw::w#0 outw::w#1 ] // 540.6153846153846
+Allocated to zp[2]:014 (0x0e) [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] // 482.5
+Allocated to zp[2]:016 (0x10) [ main::sw#2 main::sw#1 ] // 27.5
+Allocated to zp[2]:018 (0x12) [ main::w#2 main::w#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] outsw::sw#0 = main::sw#2 [ main::sw#2 idx#31 outsw::sw#0 ] (  [ main::sw#2 idx#31 outsw::sw#0 ] { { outsw::sw#0 = main::sw#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ idx#27 idx#35 idx#33 idx#31 idx#11 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ idx#27 idx#35 idx#33 idx#31 idx#11 ]
 Statement [5] if(main::sw#1!=$14) goto main::@1 [ main::sw#1 idx#11 ] (  [ main::sw#1 idx#11 ] { }  ) always clobbers reg byte a 
 Statement [7] outw::w#0 = main::w#2 [ idx#11 main::w#2 outw::w#0 ] (  [ idx#11 main::w#2 outw::w#0 ] { { outw::w#0 = outw::w#2 main::w#2 } { idx#11 = idx#35 } }  ) always clobbers reg byte a 
 Statement [10] if(main::w#1!=$28) goto main::@2 [ idx#11 main::w#1 ] (  [ idx#11 main::w#1 ] { }  ) always clobbers reg byte a 
@@ -465,51 +587,48 @@ Statement [15] outsw::sw#1 = - outsw::sw#0 [ idx#11 outsw::sw#1 ] ( outsw:3 [ ma
 Statement [17] outw::w#1 = (unsigned int)outsw::sw#3 [ idx#33 outw::w#1 ] ( outsw:3 [ main::sw#2 idx#33 outw::w#1 ] { { outsw::sw#0 = main::sw#2 } { outw::w#1 = outw::w#2 } { idx#33 = idx#35 } }  ) always clobbers reg byte a 
 Statement [22] outw::$1 = outw::$0 << 4 [ outw::w#2 idx#35 outw::$1 ] ( outw:8 [ main::w#2 outw::w#2 idx#35 outw::$1 ] { { outw::w#0 = outw::w#2 main::w#2 } { idx#11 = idx#35 idx#27 } { out::c#1 = out::c#5 } }  outsw:3::outw:18 [ main::sw#2 outw::w#2 idx#35 outw::$1 ] { { outsw::sw#0 = main::sw#2 } { outw::w#1 = outw::w#2 } { idx#27 = idx#35 idx#33 } { out::c#1 = out::c#5 } }  ) always clobbers reg byte a 
 Statement [30] outw::$7 = outw::$6 << 4 [ idx#11 outw::w#2 outw::$7 ] ( outw:8 [ main::w#2 idx#11 outw::w#2 outw::$7 ] { { outw::w#0 = outw::w#2 main::w#2 } { idx#11 = idx#35 idx#27 } { out::c#3 = out::c#5 } }  outsw:3::outw:18 [ main::sw#2 idx#11 outw::w#2 outw::$7 ] { { outsw::sw#0 = main::sw#2 } { outw::w#1 = outw::w#2 } { idx#33 = idx#35 } { idx#11 = idx#27 } { out::c#3 = out::c#5 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:16 [ main::sw#2 main::sw#1 ] : zp[2]:16 , 
-Potential registers zp[2]:18 [ main::w#2 main::w#1 ] : zp[2]:18 , 
-Potential registers zp[2]:14 [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] : zp[2]:14 , 
-Potential registers zp[2]:12 [ outw::w#2 outw::w#0 outw::w#1 ] : zp[2]:12 , 
-Potential registers zp[1]:2 [ idx#27 idx#35 idx#33 idx#31 idx#11 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ outw::$0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ outw::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ outw::$3 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ outw::$4 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ outw::$6 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ outw::$7 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ outw::$9 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ outw::$10 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:016 (0x10) [ main::sw#2 main::sw#1 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:018 (0x12) [ main::w#2 main::w#1 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:014 (0x0e) [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:012 (0x0c) [ outw::w#2 outw::w#0 outw::w#1 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[1]:002 (0x02) [ idx#27 idx#35 idx#33 idx#31 idx#11 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ outw::$0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ outw::$1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ outw::$3 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ outw::$4 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ outw::$6 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ outw::$7 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ outw::$9 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ outw::$10 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [outw] 2,002: zp[1]:4 [ outw::$0 ] 2,002: zp[1]:5 [ outw::$1 ] 2,002: zp[1]:6 [ outw::$3 ] 2,002: zp[1]:7 [ outw::$4 ] 2,002: zp[1]:8 [ outw::$6 ] 2,002: zp[1]:9 [ outw::$7 ] 2,002: zp[1]:10 [ outw::$9 ] 2,002: zp[1]:11 [ outw::$10 ] 540.62: zp[2]:12 [ outw::w#2 outw::w#0 outw::w#1 ] 
-Uplift Scope [] 15,386.52: zp[1]:2 [ idx#27 idx#35 idx#33 idx#31 idx#11 ] 
-Uplift Scope [out] 15,010.5: zp[1]:3 [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ] 
-Uplift Scope [outsw] 482.5: zp[2]:14 [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] 
-Uplift Scope [main] 27.5: zp[2]:16 [ main::sw#2 main::sw#1 ] 27.5: zp[2]:18 [ main::w#2 main::w#1 ] 
+Uplift Scope [outw] 2,002: zp[1]:004 (0x04) [ outw::$0 ] 2,002: zp[1]:005 (0x05) [ outw::$1 ] 2,002: zp[1]:006 (0x06) [ outw::$3 ] 2,002: zp[1]:007 (0x07) [ outw::$4 ] 2,002: zp[1]:008 (0x08) [ outw::$6 ] 2,002: zp[1]:009 (0x09) [ outw::$7 ] 2,002: zp[1]:010 (0x0a) [ outw::$9 ] 2,002: zp[1]:011 (0x0b) [ outw::$10 ] 540.62: zp[2]:012 (0x0c) [ outw::w#2 outw::w#0 outw::w#1 ] 
+Uplift Scope [] 15,386.52: zp[1]:002 (0x02) [ idx#27 idx#35 idx#33 idx#31 idx#11 ] 
+Uplift Scope [out] 15,010.5: zp[1]:003 (0x03) [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ] 
+Uplift Scope [outsw] 482.5: zp[2]:014 (0x0e) [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] 
+Uplift Scope [main] 27.5: zp[2]:016 (0x10) [ main::sw#2 main::sw#1 ] 27.5: zp[2]:018 (0x12) [ main::w#2 main::w#1 ] 
 
-Uplifting [outw] best 1500 combination reg byte a [ outw::$0 ] reg byte a [ outw::$1 ] reg byte a [ outw::$3 ] reg byte a [ outw::$4 ] zp[1]:8 [ outw::$6 ] zp[1]:9 [ outw::$7 ] zp[1]:10 [ outw::$9 ] zp[1]:11 [ outw::$10 ] zp[2]:12 [ outw::w#2 outw::w#0 outw::w#1 ] 
+Uplifting [outw] best 1500 combination reg byte a [ outw::$0 ] reg byte a [ outw::$1 ] reg byte a [ outw::$3 ] reg byte a [ outw::$4 ] zp[1]:008 (0x08) [ outw::$6 ] zp[1]:009 (0x09) [ outw::$7 ] zp[1]:010 (0x0a) [ outw::$9 ] zp[1]:011 (0x0b) [ outw::$10 ] zp[2]:012 (0x0c) [ outw::w#2 outw::w#0 outw::w#1 ] 
 Limited combination testing to 100 combinations of 65536 possible.
 Uplifting [] best 1464 combination reg byte x [ idx#27 idx#35 idx#33 idx#31 idx#11 ] 
 Uplifting [out] best 1446 combination reg byte a [ out::c#5 out::c#1 out::c#2 out::c#3 out::c#4 ] 
-Uplifting [outsw] best 1446 combination zp[2]:14 [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] 
-Uplifting [main] best 1446 combination zp[2]:16 [ main::sw#2 main::sw#1 ] zp[2]:18 [ main::w#2 main::w#1 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ outw::$6 ]
+Uplifting [outsw] best 1446 combination zp[2]:014 (0x0e) [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] 
+Uplifting [main] best 1446 combination zp[2]:016 (0x10) [ main::sw#2 main::sw#1 ] zp[2]:018 (0x12) [ main::w#2 main::w#1 ] 
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ outw::$6 ]
 Uplifting [outw] best 1440 combination reg byte a [ outw::$6 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ outw::$7 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ outw::$7 ]
 Uplifting [outw] best 1436 combination reg byte a [ outw::$7 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ outw::$9 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ outw::$9 ]
 Uplifting [outw] best 1430 combination reg byte a [ outw::$9 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ outw::$10 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ outw::$10 ]
 Uplifting [outw] best 1426 combination reg byte a [ outw::$10 ] 
-Coalescing zero page register [ zp[2]:18 [ main::w#2 main::w#1 ] ] with [ zp[2]:12 [ outw::w#2 outw::w#0 outw::w#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ main::w#2 main::w#1 outw::w#2 outw::w#0 outw::w#1 ] ] with [ zp[2]:14 [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] ] - score: 1
-Allocated (was zp[2]:18) zp[2]:2 [ main::w#2 main::w#1 outw::w#2 outw::w#0 outw::w#1 outsw::sw#3 outsw::sw#0 outsw::sw#1 ]
-Allocated (was zp[2]:16) zp[2]:4 [ main::sw#2 main::sw#1 ]
+Coalescing zero page register [ zp[2]:018 (0x12) [ main::w#2 main::w#1 ] ] with [ zp[2]:012 (0x0c) [ outw::w#2 outw::w#0 outw::w#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ main::w#2 main::w#1 outw::w#2 outw::w#0 outw::w#1 ] ] with [ zp[2]:014 (0x0e) [ outsw::sw#3 outsw::sw#0 outsw::sw#1 ] ] - score: 1
+Re-allocated zp[2]:018 (0x12) to zp[2]:002 (0x02) [ main::w#2 main::w#1 outw::w#2 outw::w#0 outw::w#1 outsw::sw#3 outsw::sw#0 outsw::sw#1 ] // 1050.6153846153848
+Re-allocated zp[2]:016 (0x10) to zp[2]:004 (0x04) [ main::sw#2 main::sw#1 ] // 27.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test effective live range and register allocation
-// Here outsw::sw and outw::w should have the same allocation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-10.prg", type="prg", segments="Program"]
@@ -519,11 +638,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test effective live range and register allocation
+// Here outsw::sw and outw::w should have the same allocation
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sw = 4
     .label w = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -606,9 +737,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // outsw
 // void outsw(__zp(2) int sw)
 outsw: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sw = 2
     // [12] if(outsw::sw#0>=0) goto outsw::@1 -- vwsz1_ge_0_then_la1 
     lda.z sw+1
@@ -657,9 +793,14 @@ outsw: {
     // [19] return 
     rts
 }
+  // code segment
+.segment Code
   // outw
 // void outw(__zp(2) unsigned int w)
 outw: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [21] outw::$0 = byte1  outw::w#2 -- vbuaa=_byte1_vwuz1 
     lda.z w+1
@@ -734,9 +875,14 @@ outw: {
     // [37] return 
     rts
 }
+  // code segment
+.segment Code
   // out
 // void out(__register(A) char c)
 out: {
+    // constants
+    // variables
+    // variables-zero-page
     // [39] idx#11 = ++ idx#27 -- vbuxx=_inc_vbuxx 
     inx
     // [40] SCREEN[idx#11] = out::c#5 -- pbuc1_derefidx_vbuxx=vbuaa 
@@ -747,10 +893,11 @@ out: {
     // [41] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   HEXTAB: .text "0123456789abcdef"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -807,6 +954,42 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char HEXTAB[] = "0123456789abcdef"
+__constant char * const SCREEN = (char *) 1024
+char idx
+char idx#11 // reg byte x 797.5172413793105
+char idx#27 // reg byte x 14106.0
+char idx#31 // reg byte x 53.25
+char idx#33 // reg byte x 151.5
+char idx#35 // reg byte x 278.25
+int main::sw
+int main::sw#1 // sw zp[2]:004 (0x04) 16.5
+int main::sw#2 // sw zp[2]:004 (0x04) 11.0
+unsigned int main::w
+unsigned int main::w#1 // w zp[2]:002 (0x02) 16.5
+unsigned int main::w#2 // w zp[2]:002 (0x02) 11.0
+char out::c
+char out::c#1 // reg byte a 2002.0
+char out::c#2 // reg byte a 2002.0
+char out::c#3 // reg byte a 2002.0
+char out::c#4 // reg byte a 2002.0
+char out::c#5 // reg byte a 7002.5
+int outsw::sw
+int outsw::sw#0 // sw zp[2]:002 (0x02) 78.5
+int outsw::sw#1 // sw zp[2]:002 (0x02) 202.0
+int outsw::sw#3 // sw zp[2]:002 (0x02) 202.0
+char outw::$0 // reg byte a 2002.0
+char outw::$1 // reg byte a 2002.0
+char outw::$10 // reg byte a 2002.0
+char outw::$3 // reg byte a 2002.0
+char outw::$4 // reg byte a 2002.0
+char outw::$6 // reg byte a 2002.0
+char outw::$7 // reg byte a 2002.0
+char outw::$9 // reg byte a 2002.0
+unsigned int outw::w
+unsigned int outw::w#0 // w zp[2]:002 (0x02) 22.0
+unsigned int outw::w#1 // w zp[2]:002 (0x02) 202.0
+unsigned int outw::w#2 // w zp[2]:002 (0x02) 316.61538461538464
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -814,9 +997,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1064
 
-  // File Comments
-// Test effective live range and register allocation
-// Here outsw::sw and outw::w should have the same allocation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-10.prg", type="prg", segments="Program"]
@@ -826,11 +1006,23 @@ Score: 1064
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test effective live range and register allocation
+// Here outsw::sw and outw::w should have the same allocation
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sw = 4
     .label w = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -902,9 +1094,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // outsw
 // void outsw(__zp(2) int sw)
 outsw: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sw = 2
     // if(sw<0)
     // [12] if(outsw::sw#0>=0) goto outsw::@1 -- vwsz1_ge_0_then_la1 
@@ -946,9 +1143,14 @@ outsw: {
     // [19] return 
     rts
 }
+  // code segment
+.segment Code
   // outw
 // void outw(__zp(2) unsigned int w)
 outw: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // BYTE1(w)
     // [21] outw::$0 = byte1  outw::w#2 -- vbuaa=_byte1_vwuz1 
@@ -1024,9 +1226,14 @@ outw: {
     // [37] return 
     rts
 }
+  // code segment
+.segment Code
   // out
 // void out(__register(A) char c)
 out: {
+    // constants
+    // variables
+    // variables-zero-page
     // idx++;
     // [39] idx#11 = ++ idx#27 -- vbuxx=_inc_vbuxx 
     inx
@@ -1038,15 +1245,46 @@ out: {
     // [41] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   HEXTAB: .text "0123456789abcdef"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char idx#11 // reg byte x 797.5172413793105
+char idx#27 // reg byte x 14106.0
+char idx#31 // reg byte x 53.25
+char idx#33 // reg byte x 151.5
+char idx#35 // reg byte x 278.25
+int main::sw#1 // sw zp[2]:004 (0x04) 16.5
+int main::sw#2 // sw zp[2]:004 (0x04) 11.0
+unsigned int main::w#1 // w zp[2]:002 (0x02) 16.5
+unsigned int main::w#2 // w zp[2]:002 (0x02) 11.0
+char out::c#1 // reg byte a 2002.0
+char out::c#2 // reg byte a 2002.0
+char out::c#3 // reg byte a 2002.0
+char out::c#4 // reg byte a 2002.0
+char out::c#5 // reg byte a 7002.5
+int outsw::sw#0 // sw zp[2]:002 (0x02) 78.5
+int outsw::sw#1 // sw zp[2]:002 (0x02) 202.0
+int outsw::sw#3 // sw zp[2]:002 (0x02) 202.0
+char outw::$0 // reg byte a 2002.0
+char outw::$1 // reg byte a 2002.0
+char outw::$10 // reg byte a 2002.0
+char outw::$3 // reg byte a 2002.0
+char outw::$4 // reg byte a 2002.0
+char outw::$6 // reg byte a 2002.0
+char outw::$7 // reg byte a 2002.0
+char outw::$9 // reg byte a 2002.0
+unsigned int outw::w#0 // w zp[2]:002 (0x02) 22.0
+unsigned int outw::w#1 // w zp[2]:002 (0x02) 202.0
+unsigned int outw::w#2 // w zp[2]:002 (0x02) 316.61538461538464
 
-zp[2]:4 [ main::sw#2 main::sw#1 ]
-zp[2]:2 [ main::w#2 main::w#1 outw::w#2 outw::w#0 outw::w#1 outsw::sw#3 outsw::sw#0 outsw::sw#1 ]
+zp[2]:004 (0x04) [ main::sw#2 main::sw#1 ]
+zp[2]:002 (0x02) [ main::w#2 main::w#1 outw::w#2 outw::w#0 outw::w#1 outsw::sw#3 outsw::sw#0 outsw::sw#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

@@ -24,6 +24,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const main::SCREEN = (char *)$400
+char *main::bp
+char *main::bp#0
+void *main::vp
+void *main::vp#0
+__loadstore volatile unsigned int main::w
+__constant unsigned int *main::wp = &main::w
 
 Inlining cast main::vp#0 = (void *)main::wp
 Inlining cast main::bp#0 = (char *)main::vp#0
@@ -42,6 +49,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -59,27 +67,28 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::bp
+void *main::vp
+__loadstore volatile unsigned int main::w // 20.0
 
 Initial phi equivalence classes
 Added variable main::w to live range equivalence class [ main::w ]
 Complete equivalence classes
 [ main::w ]
-Allocated zp[2]:2 [ main::w ]
+Allocated to zp[2]:002 (0x02) [ main::w ] // 20.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::w = $4d2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *main::SCREEN = *main::bp#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::w ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ main::w ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 20: zp[2]:2 [ main::w ] 
+Uplift Scope [main] 20: zp[2]:002 (0x02) [ main::w ] 
 Uplift Scope [] 
 
-Uplifting [main] best 26 combination zp[2]:2 [ main::w ] 
+Uplifting [main] best 26 combination zp[2]:002 (0x02) [ main::w ] 
 Uplifting [] best 26 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test simple void pointer (conversion without casting)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-void-0.prg", type="prg", segments="Program"]
@@ -89,14 +98,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test simple void pointer (conversion without casting)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label wp = w
     .label vp = wp
     .label bp = vp
+    // variables
+    // variables-zero-page
     .label w = 2
     // [0] main::w = $4d2 -- vwuz1=vwuc1 
     lda #<$4d2
@@ -112,7 +132,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -121,6 +142,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+char *main::bp
+__constant char *main::bp#0 = (char *)main::vp#0 // bp
+void *main::vp
+__constant void *main::vp#0 = (void *)main::wp // vp
+__loadstore volatile unsigned int main::w // zp[2]:002 (0x02) 20.0
+__constant unsigned int *main::wp = &main::w
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -128,8 +156,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 23
 
-  // File Comments
-// Test simple void pointer (conversion without casting)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-void-0.prg", type="prg", segments="Program"]
@@ -139,14 +165,25 @@ Score: 23
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test simple void pointer (conversion without casting)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label wp = w
     .label vp = wp
     .label bp = vp
+    // variables
+    // variables-zero-page
     .label w = 2
     // word w = 1234
     // [0] main::w = $4d2 -- vwuz1=vwuc1 
@@ -163,11 +200,15 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile unsigned int main::w // zp[2]:002 (0x02) 20.0
 
-zp[2]:2 [ main::w ]
+zp[2]:002 (0x02) [ main::w ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

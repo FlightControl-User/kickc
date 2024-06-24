@@ -35,6 +35,23 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+char *main::cols
+char *main::cols#0
+char *main::cols#1
+char *main::cols#2
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char *main::screen
+char *main::screen#0
+char *main::screen#1
+char *main::screen#2
+char main::sin
+char main::sin#0
+__constant char sintab[] = kickasm {{ .fill 25, 20 + 20*sin(toRadians(i*360/25))
+ }}
 
 Adding number conversion cast (unumber) $28 in main::screen#1 = main::screen#2 + $28
 Adding number conversion cast (unumber) 1 in main::cols#2[main::sin#0] = 1
@@ -83,6 +100,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [10] main::i#3 = main::i#1
@@ -116,6 +134,17 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::cols
+char *main::cols#1 // 7.333333333333333
+char *main::cols#2 // 6.6000000000000005
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 5.5
+char *main::screen
+char *main::screen#1 // 4.4
+char *main::screen#2 // 11.0
+char main::sin
+char main::sin#0 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -127,14 +156,14 @@ Complete equivalence classes
 [ main::screen#2 main::screen#1 ]
 [ main::cols#2 main::cols#1 ]
 [ main::sin#0 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:3 [ main::screen#2 main::screen#1 ]
-Allocated zp[2]:5 [ main::cols#2 main::cols#1 ]
-Allocated zp[1]:7 [ main::sin#0 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 22.0
+Allocated to zp[2]:003 (0x03) [ main::screen#2 main::screen#1 ] // 15.4
+Allocated to zp[2]:005 (0x05) [ main::cols#2 main::cols#1 ] // 13.933333333333334
+Allocated to zp[1]:007 (0x07) [ main::sin#0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] main::screen#2[main::sin#0] = '*' [ main::i#2 main::screen#2 main::cols#2 main::sin#0 ] (  [ main::i#2 main::screen#2 main::cols#2 main::sin#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ main::sin#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ main::sin#0 ]
 Statement [4] main::screen#1 = main::screen#2 + $28 [ main::i#2 main::cols#2 main::screen#1 main::sin#0 ] (  [ main::i#2 main::cols#2 main::screen#1 main::sin#0 ] { }  ) always clobbers reg byte a 
 Statement [5] main::cols#2[main::sin#0] = 1 [ main::i#2 main::cols#2 main::screen#1 ] (  [ main::i#2 main::cols#2 main::screen#1 ] { }  ) always clobbers reg byte a 
 Statement [6] main::cols#1 = main::cols#2 + $28 [ main::i#2 main::screen#1 main::cols#1 ] (  [ main::i#2 main::screen#1 main::cols#1 ] { }  ) always clobbers reg byte a 
@@ -142,23 +171,21 @@ Statement [3] main::screen#2[main::sin#0] = '*' [ main::i#2 main::screen#2 main:
 Statement [4] main::screen#1 = main::screen#2 + $28 [ main::i#2 main::cols#2 main::screen#1 main::sin#0 ] (  [ main::i#2 main::cols#2 main::screen#1 main::sin#0 ] { }  ) always clobbers reg byte a 
 Statement [5] main::cols#2[main::sin#0] = 1 [ main::i#2 main::cols#2 main::screen#1 ] (  [ main::i#2 main::cols#2 main::screen#1 ] { }  ) always clobbers reg byte a 
 Statement [6] main::cols#1 = main::cols#2 + $28 [ main::i#2 main::screen#1 main::cols#1 ] (  [ main::i#2 main::screen#1 main::cols#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ main::screen#2 main::screen#1 ] : zp[2]:3 , 
-Potential registers zp[2]:5 [ main::cols#2 main::cols#1 ] : zp[2]:5 , 
-Potential registers zp[1]:7 [ main::sin#0 ] : zp[1]:7 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ main::screen#2 main::screen#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:005 (0x05) [ main::cols#2 main::cols#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:007 (0x07) [ main::sin#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:2 [ main::i#2 main::i#1 ] 15.4: zp[2]:3 [ main::screen#2 main::screen#1 ] 13.93: zp[2]:5 [ main::cols#2 main::cols#1 ] 11: zp[1]:7 [ main::sin#0 ] 
+Uplift Scope [main] 22: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 15.4: zp[2]:003 (0x03) [ main::screen#2 main::screen#1 ] 13.93: zp[2]:005 (0x05) [ main::cols#2 main::cols#1 ] 11: zp[1]:007 (0x07) [ main::sin#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 936 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:3 [ main::screen#2 main::screen#1 ] zp[2]:5 [ main::cols#2 main::cols#1 ] reg byte y [ main::sin#0 ] 
+Uplifting [main] best 936 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:003 (0x03) [ main::screen#2 main::screen#1 ] zp[2]:005 (0x05) [ main::cols#2 main::cols#1 ] reg byte y [ main::sin#0 ] 
 Uplifting [] best 936 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::screen#2 main::screen#1 ]
-Allocated (was zp[2]:5) zp[2]:4 [ main::cols#2 main::cols#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ] // 15.4
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ] // 13.933333333333334
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example of inline kickasm data
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-kasm-data.prg", type="prg", segments="Program"]
@@ -168,10 +195,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example of inline kickasm data
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     .label cols = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -232,12 +270,13 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $1000 "sintab"
 sintab:
 .fill 25, 20 + 20*sin(toRadians(i*360/25))
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -253,6 +292,19 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char *main::cols
+char *main::cols#1 // cols zp[2]:004 (0x04) 7.333333333333333
+char *main::cols#2 // cols zp[2]:004 (0x04) 6.6000000000000005
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 5.5
+char *main::screen
+char *main::screen#1 // screen zp[2]:002 (0x02) 4.4
+char *main::screen#2 // screen zp[2]:002 (0x02) 11.0
+char main::sin
+char main::sin#0 // reg byte y 11.0
+__constant char sintab[] = kickasm {{ .fill 25, 20 + 20*sin(toRadians(i*360/25))
+ }}
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -260,8 +312,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 846
 
-  // File Comments
-// Example of inline kickasm data
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-kasm-data.prg", type="prg", segments="Program"]
@@ -271,10 +321,21 @@ Score: 846
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example of inline kickasm data
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     .label cols = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -336,17 +397,27 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $1000 "sintab"
 sintab:
 .fill 25, 20 + 20*sin(toRadians(i*360/25))
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::cols#1 // cols zp[2]:004 (0x04) 7.333333333333333
+char *main::cols#2 // cols zp[2]:004 (0x04) 6.6000000000000005
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 5.5
+char *main::screen#1 // screen zp[2]:002 (0x02) 4.4
+char *main::screen#2 // screen zp[2]:002 (0x02) 11.0
+char main::sin#0 // reg byte y 11.0
 
-zp[2]:2 [ main::screen#2 main::screen#1 ]
-zp[2]:4 [ main::cols#2 main::cols#1 ]
+zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ]
+zp[2]:004 (0x04) [ main::cols#2 main::cols#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

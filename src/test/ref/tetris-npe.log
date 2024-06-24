@@ -67,6 +67,42 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *RASTER = (char *)$d012
+__constant char RATE = $32
+__constant char *SCREEN = (char *)$400
+char counter
+char counter#0
+char counter#1
+char counter#10
+char counter#11
+char counter#12
+char counter#13
+char counter#2
+char counter#3
+char counter#4
+char counter#5
+char counter#6
+char counter#7
+char counter#8
+char counter#9
+bool main::$0
+bool main::$1
+bool main::$2
+char ypos
+char ypos#0
+char ypos#1
+char ypos#10
+char ypos#11
+char ypos#12
+char ypos#13
+char ypos#2
+char ypos#3
+char ypos#4
+char ypos#5
+char ypos#6
+char ypos#7
+char ypos#8
+char ypos#9
 
 Adding number conversion cast (unumber) $ff in main::$0 = *RASTER != $ff
 Adding number conversion cast (unumber) 0 in main::$1 = counter#0 == 0
@@ -125,6 +161,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@5(between main::@3 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [7] ypos#15 = ypos#0
@@ -158,6 +195,12 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char counter
+char counter#0 // 151.5
+char counter#11 // 101.0
+char ypos
+char ypos#0 // 16.5
+char ypos#1 // 56.0
 
 Initial phi equivalence classes
 [ counter#11 counter#0 ]
@@ -165,26 +208,24 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ counter#11 counter#0 ]
 [ ypos#1 ypos#0 ]
-Allocated zp[1]:2 [ counter#11 counter#0 ]
-Allocated zp[1]:3 [ ypos#1 ypos#0 ]
+Allocated to zp[1]:002 (0x02) [ counter#11 counter#0 ] // 252.5
+Allocated to zp[1]:003 (0x03) [ ypos#1 ypos#0 ] // 72.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(*RASTER!=$ff) goto main::@2 [ counter#11 ypos#1 ] (  [ counter#11 ypos#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ counter#11 counter#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ ypos#1 ypos#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ counter#11 counter#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ ypos#1 ypos#0 ]
 Statement [2] if(*RASTER!=$ff) goto main::@2 [ counter#11 ypos#1 ] (  [ counter#11 ypos#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ counter#11 counter#0 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ ypos#1 ypos#0 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ counter#11 counter#0 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ ypos#1 ypos#0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 252.5: zp[1]:2 [ counter#11 counter#0 ] 72.5: zp[1]:3 [ ypos#1 ypos#0 ] 
+Uplift Scope [] 252.5: zp[1]:002 (0x02) [ counter#11 counter#0 ] 72.5: zp[1]:003 (0x03) [ ypos#1 ypos#0 ] 
 Uplift Scope [main] 
 
 Uplifting [] best 14040 combination reg byte y [ counter#11 counter#0 ] reg byte x [ ypos#1 ypos#0 ] 
 Uplifting [main] best 14040 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// NullPointerException using current_movedown_rate in the main loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="tetris-npe.prg", type="prg", segments="Program"]
@@ -194,13 +235,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RATE = $32
+  // start-assembler
+  // File Comments
+// NullPointerException using current_movedown_rate in the main loop
+  // Global constants and variables
+  // constants
+  .label RATE = $32
   .label RASTER = $d012
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi ypos#1 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -244,7 +296,8 @@ main: {
     ldy #RATE
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -267,6 +320,15 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *RASTER = (char *) 53266
+__constant char RATE = $32
+__constant char *SCREEN = (char *) 1024
+char counter
+char counter#0 // reg byte y 151.5
+char counter#11 // reg byte y 101.0
+char ypos
+char ypos#0 // reg byte x 16.5
+char ypos#1 // reg byte x 56.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -274,8 +336,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 10110
 
-  // File Comments
-// NullPointerException using current_movedown_rate in the main loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="tetris-npe.prg", type="prg", segments="Program"]
@@ -285,13 +345,24 @@ Score: 10110
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RATE = $32
+  // start-assembler
+  // File Comments
+// NullPointerException using current_movedown_rate in the main loop
+  // Global constants and variables
+  // constants
+  .label RATE = $32
   .label RASTER = $d012
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi ypos#1 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -328,10 +399,17 @@ main: {
     ldy #RATE
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char counter#0 // reg byte y 151.5
+char counter#11 // reg byte y 101.0
+char ypos#0 // reg byte x 16.5
+char ypos#1 // reg byte x 56.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

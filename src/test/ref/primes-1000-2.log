@@ -631,6 +631,480 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char BINARY = 2
+__constant char DECIMAL = $a
+__constant char DIGITS[] = "0123456789abcdef"z
+__constant char HEXADECIMAL = $10
+__constant char OCTAL = 8
+__constant unsigned int PRIMES[$3e8] = { fill( $3e8, 0) }
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant unsigned int RADIX_BINARY_VALUES[] = { $8000, $4000, $2000, $1000, $800, $400, $200, $100, $80, $40, $20, $10, 8, 4, 2 }
+__constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
+__constant unsigned int RADIX_HEXADECIMAL_VALUES[] = { $1000, $100, $10 }
+__constant unsigned int RADIX_OCTAL_VALUES[] = { $8000, $1000, $200, $40, 8 }
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char decimal_digits[6] = { fill( 6, 0) }
+char div16u8u::$0
+char div16u8u::$2
+unsigned int div16u8u::dividend
+unsigned int div16u8u::dividend#0
+unsigned int div16u8u::dividend#1
+unsigned int div16u8u::dividend#2
+char div16u8u::divisor
+char div16u8u::divisor#0
+char div16u8u::divisor#1
+char div16u8u::divisor#2
+unsigned int div16u8u::quotient
+unsigned int div16u8u::quotient#0
+char div16u8u::quotient_hi
+char div16u8u::quotient_hi#0
+char div16u8u::quotient_hi#1
+char div16u8u::quotient_lo
+char div16u8u::quotient_lo#0
+unsigned int div16u8u::return
+unsigned int div16u8u::return#0
+unsigned int div16u8u::return#1
+unsigned int div16u8u::return#2
+unsigned int div16u8u::return#3
+char divr8u::$0
+number divr8u::$1
+bool divr8u::$10
+bool divr8u::$2
+bool divr8u::$3
+number divr8u::$4
+char divr8u::$5
+char divr8u::$6
+bool divr8u::$7
+bool divr8u::$8
+char divr8u::$9
+char divr8u::dividend
+char divr8u::dividend#0
+char divr8u::dividend#1
+char divr8u::dividend#2
+char divr8u::dividend#3
+char divr8u::dividend#4
+char divr8u::dividend#5
+char divr8u::dividend#6
+char divr8u::dividend#7
+char divr8u::dividend#8
+char divr8u::divisor
+char divr8u::divisor#0
+char divr8u::divisor#1
+char divr8u::divisor#2
+char divr8u::divisor#3
+char divr8u::divisor#4
+char divr8u::divisor#5
+char divr8u::divisor#6
+char divr8u::divisor#7
+char divr8u::i
+char divr8u::i#0
+char divr8u::i#1
+char divr8u::i#2
+char divr8u::i#3
+char divr8u::i#4
+char divr8u::i#5
+char divr8u::i#6
+char divr8u::quotient
+char divr8u::quotient#0
+char divr8u::quotient#1
+char divr8u::quotient#2
+char divr8u::quotient#3
+char divr8u::quotient#4
+char divr8u::quotient#5
+char divr8u::quotient#6
+char divr8u::quotient#7
+char divr8u::quotient#8
+char divr8u::rem
+char divr8u::rem#0
+char divr8u::rem#1
+char divr8u::rem#10
+char divr8u::rem#11
+char divr8u::rem#2
+char divr8u::rem#3
+char divr8u::rem#4
+char divr8u::rem#5
+char divr8u::rem#6
+char divr8u::rem#7
+char divr8u::rem#8
+char divr8u::rem#9
+char divr8u::return
+char divr8u::return#0
+char divr8u::return#1
+char divr8u::return#2
+char divr8u::return#3
+char divr8u::return#4
+char divr8u::return#5
+char divr8u::return#6
+unsigned int main::$0
+bool main::$1
+number main::$10
+number main::$11
+char main::$12
+char main::$13
+unsigned int main::$14
+bool main::$2
+bool main::$4
+bool main::$5
+bool main::$6
+bool main::$9
+char main::p
+char main::p#0
+bool mul8u::$0
+number mul8u::$1
+bool mul8u::$2
+bool mul8u::$3
+unsigned int mul8u::$4
+char mul8u::$5
+unsigned int mul8u::$6
+char mul8u::a
+char mul8u::a#0
+char mul8u::a#1
+char mul8u::a#2
+char mul8u::a#3
+char mul8u::a#4
+char mul8u::a#5
+char mul8u::a#6
+char mul8u::b
+char mul8u::b#0
+char mul8u::b#1
+unsigned int mul8u::mb
+unsigned int mul8u::mb#0
+unsigned int mul8u::mb#1
+unsigned int mul8u::mb#2
+unsigned int mul8u::mb#3
+unsigned int mul8u::mb#4
+unsigned int mul8u::mb#5
+unsigned int mul8u::res
+unsigned int mul8u::res#0
+unsigned int mul8u::res#1
+unsigned int mul8u::res#2
+unsigned int mul8u::res#3
+unsigned int mul8u::res#4
+unsigned int mul8u::res#5
+unsigned int mul8u::res#6
+unsigned int mul8u::return
+unsigned int mul8u::return#0
+unsigned int mul8u::return#1
+unsigned int mul8u::return#2
+unsigned int mul8u::return#3
+unsigned int mul8u::return#4
+unsigned int potential
+unsigned int potential#0
+unsigned int potential#1
+unsigned int potential#10
+unsigned int potential#11
+unsigned int potential#12
+unsigned int potential#13
+unsigned int potential#14
+unsigned int potential#15
+unsigned int potential#16
+unsigned int potential#17
+unsigned int potential#18
+unsigned int potential#19
+unsigned int potential#2
+unsigned int potential#20
+unsigned int potential#21
+unsigned int potential#3
+unsigned int potential#4
+unsigned int potential#5
+unsigned int potential#6
+unsigned int potential#7
+unsigned int potential#8
+unsigned int potential#9
+unsigned int prime_idx
+unsigned int prime_idx#0
+unsigned int prime_idx#1
+unsigned int prime_idx#10
+unsigned int prime_idx#11
+unsigned int prime_idx#12
+unsigned int prime_idx#13
+unsigned int prime_idx#14
+unsigned int prime_idx#15
+unsigned int prime_idx#16
+unsigned int prime_idx#17
+unsigned int prime_idx#18
+unsigned int prime_idx#19
+unsigned int prime_idx#2
+unsigned int prime_idx#20
+unsigned int prime_idx#3
+unsigned int prime_idx#4
+unsigned int prime_idx#5
+unsigned int prime_idx#6
+unsigned int prime_idx#7
+unsigned int prime_idx#8
+unsigned int prime_idx#9
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char print_char::ch#2
+char *print_char_cursor
+char *print_char_cursor#0
+char *print_char_cursor#1
+char *print_char_cursor#10
+char *print_char_cursor#11
+char *print_char_cursor#12
+char *print_char_cursor#13
+char *print_char_cursor#14
+char *print_char_cursor#15
+char *print_char_cursor#16
+char *print_char_cursor#17
+char *print_char_cursor#18
+char *print_char_cursor#19
+char *print_char_cursor#2
+char *print_char_cursor#20
+char *print_char_cursor#21
+char *print_char_cursor#22
+char *print_char_cursor#23
+char *print_char_cursor#24
+char *print_char_cursor#25
+char *print_char_cursor#26
+char *print_char_cursor#27
+char *print_char_cursor#28
+char *print_char_cursor#29
+char *print_char_cursor#3
+char *print_char_cursor#30
+char *print_char_cursor#31
+char *print_char_cursor#32
+char *print_char_cursor#33
+char *print_char_cursor#34
+char *print_char_cursor#35
+char *print_char_cursor#36
+char *print_char_cursor#37
+char *print_char_cursor#38
+char *print_char_cursor#4
+char *print_char_cursor#5
+char *print_char_cursor#6
+char *print_char_cursor#7
+char *print_char_cursor#8
+char *print_char_cursor#9
+char *print_line_cursor
+char *print_line_cursor#0
+char *print_line_cursor#1
+char *print_line_cursor#2
+char *print_line_cursor#3
+char *print_line_cursor#4
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+bool print_str::$1
+char *print_str::str
+char *print_str::str#0
+char *print_str::str#1
+char *print_str::str#2
+char *print_str::str#3
+char *print_str::str#4
+char *print_str::str#5
+unsigned int print_uint_decimal::w
+unsigned int print_uint_decimal::w#0
+unsigned int print_uint_decimal::w#1
+char rem8u
+char rem8u#0
+char rem8u#1
+char rem8u#10
+char rem8u#11
+char rem8u#12
+char rem8u#13
+char rem8u#14
+char rem8u#15
+char rem8u#16
+char rem8u#17
+char rem8u#18
+char rem8u#19
+char rem8u#2
+char rem8u#20
+char rem8u#21
+char rem8u#22
+char rem8u#23
+char rem8u#24
+char rem8u#25
+char rem8u#26
+char rem8u#27
+char rem8u#28
+char rem8u#29
+char rem8u#3
+char rem8u#30
+char rem8u#4
+char rem8u#5
+char rem8u#6
+char rem8u#7
+char rem8u#8
+char rem8u#9
+char test_idx
+char test_idx#0
+char test_idx#1
+char test_idx#10
+char test_idx#11
+char test_idx#12
+char test_idx#13
+char test_idx#14
+char test_idx#15
+char test_idx#16
+char test_idx#2
+char test_idx#3
+char test_idx#4
+char test_idx#5
+char test_idx#6
+char test_idx#7
+char test_idx#8
+char test_idx#9
+char test_last
+char test_last#0
+char test_last#1
+char test_last#10
+char test_last#11
+char test_last#12
+char test_last#13
+char test_last#14
+char test_last#15
+char test_last#16
+char test_last#17
+char test_last#18
+char test_last#19
+char test_last#2
+char test_last#20
+char test_last#3
+char test_last#4
+char test_last#5
+char test_last#6
+char test_last#7
+char test_last#8
+char test_last#9
+bool utoa::$0
+bool utoa::$1
+char utoa::$10
+char utoa::$11
+bool utoa::$2
+bool utoa::$3
+number utoa::$4
+bool utoa::$5
+bool utoa::$6
+bool utoa::$7
+bool utoa::$8
+unsigned int utoa::$9
+char *utoa::buffer
+char *utoa::buffer#0
+char *utoa::buffer#1
+char *utoa::buffer#10
+char *utoa::buffer#11
+char *utoa::buffer#12
+char *utoa::buffer#13
+char *utoa::buffer#14
+char *utoa::buffer#15
+char *utoa::buffer#16
+char *utoa::buffer#17
+char *utoa::buffer#18
+char *utoa::buffer#19
+char *utoa::buffer#2
+char *utoa::buffer#20
+char *utoa::buffer#21
+char *utoa::buffer#3
+char *utoa::buffer#4
+char *utoa::buffer#5
+char *utoa::buffer#6
+char *utoa::buffer#7
+char *utoa::buffer#8
+char *utoa::buffer#9
+char utoa::digit
+char utoa::digit#0
+char utoa::digit#1
+char utoa::digit#2
+char utoa::digit#3
+char utoa::digit#4
+char utoa::digit#5
+char utoa::digit#6
+unsigned int utoa::digit_value
+unsigned int utoa::digit_value#0
+unsigned int utoa::digit_value#1
+unsigned int *utoa::digit_values
+unsigned int *utoa::digit_values#0
+unsigned int *utoa::digit_values#1
+unsigned int *utoa::digit_values#10
+unsigned int *utoa::digit_values#2
+unsigned int *utoa::digit_values#3
+unsigned int *utoa::digit_values#4
+unsigned int *utoa::digit_values#5
+unsigned int *utoa::digit_values#6
+unsigned int *utoa::digit_values#7
+unsigned int *utoa::digit_values#8
+unsigned int *utoa::digit_values#9
+char utoa::max_digits
+char utoa::max_digits#0
+char utoa::max_digits#1
+char utoa::max_digits#10
+char utoa::max_digits#2
+char utoa::max_digits#3
+char utoa::max_digits#4
+char utoa::max_digits#5
+char utoa::max_digits#6
+char utoa::max_digits#7
+char utoa::max_digits#8
+char utoa::max_digits#9
+char utoa::radix
+char utoa::radix#0
+char utoa::radix#1
+char utoa::radix#2
+char utoa::radix#3
+char utoa::radix#4
+char utoa::started
+char utoa::started#0
+char utoa::started#1
+char utoa::started#2
+char utoa::started#3
+char utoa::started#4
+unsigned int utoa::value
+unsigned int utoa::value#0
+unsigned int utoa::value#1
+unsigned int utoa::value#10
+unsigned int utoa::value#11
+unsigned int utoa::value#12
+unsigned int utoa::value#13
+unsigned int utoa::value#14
+unsigned int utoa::value#15
+unsigned int utoa::value#2
+unsigned int utoa::value#3
+unsigned int utoa::value#4
+unsigned int utoa::value#5
+unsigned int utoa::value#6
+unsigned int utoa::value#7
+unsigned int utoa::value#8
+unsigned int utoa::value#9
+bool utoa_append::$0
+char *utoa_append::buffer
+char *utoa_append::buffer#0
+char *utoa_append::buffer#1
+char *utoa_append::buffer#2
+char *utoa_append::buffer#3
+char *utoa_append::buffer#4
+char utoa_append::digit
+char utoa_append::digit#0
+char utoa_append::digit#1
+char utoa_append::digit#2
+char utoa_append::digit#3
+char utoa_append::digit#4
+unsigned int utoa_append::return
+unsigned int utoa_append::return#0
+unsigned int utoa_append::return#1
+unsigned int utoa_append::return#2
+unsigned int utoa_append::return#3
+unsigned int utoa_append::return#4
+unsigned int utoa_append::sub
+unsigned int utoa_append::sub#0
+unsigned int utoa_append::sub#1
+unsigned int utoa_append::sub#2
+unsigned int utoa_append::sub#3
+unsigned int utoa_append::value
+unsigned int utoa_append::value#0
+unsigned int utoa_append::value#1
+unsigned int utoa_append::value#2
+unsigned int utoa_append::value#3
+unsigned int utoa_append::value#4
+unsigned int utoa_append::value#5
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#2
 Adding number conversion cast (unumber) 5 in utoa::max_digits#1 = 5
@@ -1138,10 +1612,14 @@ Adding NOP phi() at start of utoa
 Adding NOP phi() at start of utoa::@1
 CALL GRAPH
 Calls in [main] to mul8u:7 div16u8u:20 print_uint_decimal:32 print_char:34 
+Calls in [mul8u] to 
 Calls in [div16u8u] to divr8u:68 divr8u:75 
 Calls in [print_uint_decimal] to utoa:79 print_str:81 
+Calls in [print_char] to 
+Calls in [divr8u] to 
 Calls in [utoa] to utoa_append:143 
 Calls in [print_str] to print_char:155 
+Calls in [utoa_append] to 
 
 Created 35 initial phi equivalence classes
 Coalesced [12] test_last#22 = test_last#1
@@ -1491,6 +1969,136 @@ utoa_append::@2: scope:[utoa_append]  from utoa_append::@1
 null depth in calling loop Loop head: print_str::@1 tails: print_str::@3 blocks: print_str::@3 print_str::@2 print_str::@1  in scope print_char
 
 VARIABLE REGISTER WEIGHTS
+unsigned int div16u8u::dividend
+unsigned int div16u8u::dividend#0 // 420.59999999999997
+char div16u8u::divisor
+char div16u8u::divisor#0 // 420.59999999999997
+unsigned int div16u8u::quotient
+char div16u8u::quotient_hi
+char div16u8u::quotient_lo
+unsigned int div16u8u::return
+char divr8u::$1 // 2.0000002E7
+char divr8u::dividend
+char divr8u::dividend#0 // 2500000.25
+char divr8u::dividend#1 // 1001.0
+char divr8u::dividend#2 // 667.3333333333334
+char divr8u::dividend#3 // 5001667.333333333
+char divr8u::dividend#5 // 12003.0
+char divr8u::divisor
+char divr8u::divisor#0 // 2002.0
+char divr8u::divisor#1 // 1001.0
+char divr8u::divisor#6 // 1333466.933333333
+char divr8u::i
+char divr8u::i#1 // 1.50000015E7
+char divr8u::i#2 // 1666666.8333333333
+char divr8u::quotient
+char divr8u::quotient#1 // 1.50000015E7
+char divr8u::quotient#2 // 1.0000001E7
+char divr8u::quotient#3 // 2857143.1428571427
+char divr8u::rem
+char divr8u::rem#0 // 1.0000001E7
+char divr8u::rem#1 // 2.0000002E7
+char divr8u::rem#10 // 11002.0
+char divr8u::rem#11 // 1.0003334666666666E7
+char divr8u::rem#2 // 2.0000002E7
+char divr8u::rem#4 // 2002.0
+char divr8u::rem#5 // 2.0010003E7
+char divr8u::rem#6 // 1.0000001E7
+char divr8u::return
+char divr8u::return#0 // 1.0000001E7
+unsigned int main::$0 // 22.0
+char main::$12 // 11.0
+char main::$13 // 50.5
+unsigned int main::$14 // 22.0
+unsigned int *main::$15 // 22.0
+char main::p
+char main::p#0 // 16.5
+char mul8u::$1 // 20002.0
+char mul8u::a
+char mul8u::a#0 // 10001.0
+char mul8u::a#1 // 37.33333333333333
+char mul8u::a#2 // 6684.166666666666
+char mul8u::b
+char mul8u::b#0 // 11.0
+unsigned int mul8u::mb
+unsigned int mul8u::mb#0 // 202.0
+unsigned int mul8u::mb#1 // 20002.0
+unsigned int mul8u::mb#2 // 4300.571428571429
+unsigned int mul8u::res
+unsigned int mul8u::res#1 // 20002.0
+unsigned int mul8u::res#2 // 5002.333333333333
+unsigned int mul8u::res#6 // 10001.0
+unsigned int mul8u::return
+unsigned int mul8u::return#2 // 22.0
+unsigned int potential
+unsigned int potential#1 // 22.0
+unsigned int potential#10 // 59.28571428571429
+unsigned int potential#11 // 30.545454545454547
+unsigned int potential#15 // 3.0
+unsigned int potential#2 // 202.0
+unsigned int prime_idx
+unsigned int prime_idx#1 // 4.888888888888889
+unsigned int prime_idx#17 // 1.0
+char print_char::ch
+char print_char::ch#0 // 200002.0
+char print_char::ch#2 // 1100002.0
+char *print_char_cursor
+char *print_char_cursor#1 // 210100.40000000002
+char *print_char_cursor#17 // 183335.50000000003
+char *print_char_cursor#34 // 32.64516129032258
+char *print_line_cursor
+char *print_screen
+char *print_str::str
+char *print_str::str#0 // 200002.0
+char *print_str::str#2 // 100001.0
+unsigned int print_uint_decimal::w
+unsigned int print_uint_decimal::w#0 // 112.0
+char rem8u
+char rem8u#0 // 1233.6666666666665
+char test_idx
+char test_idx#1 // 101.0
+char test_idx#10 // 151.5
+char test_idx#7 // 60.599999999999994
+char test_last
+char test_last#1 // 22.0
+char test_last#13 // 4.888888888888889
+char test_last#19 // 6.380952380952381
+char utoa::$10 // 200002.0
+char utoa::$11 // 2002.0
+char *utoa::buffer
+char *utoa::buffer#11 // 28714.714285714286
+char *utoa::buffer#14 // 150001.5
+char *utoa::buffer#4 // 2002.0
+char *utoa::buffer#5 // 200002.0
+char utoa::digit
+char utoa::digit#1 // 200002.0
+char utoa::digit#2 // 28571.714285714286
+unsigned int utoa::digit_value
+unsigned int utoa::digit_value#0 // 60000.600000000006
+unsigned int *utoa::digit_values
+char utoa::max_digits
+char utoa::radix
+char utoa::started
+char utoa::started#2 // 50000.5
+char utoa::started#4 // 100001.0
+unsigned int utoa::value
+unsigned int utoa::value#0 // 551.0
+unsigned int utoa::value#1 // 100001.0
+unsigned int utoa::value#2 // 57286.42857142857
+unsigned int utoa::value#6 // 150001.5
+char *utoa_append::buffer
+char *utoa_append::buffer#0 // 137500.25
+char utoa_append::digit
+char utoa_append::digit#1 // 1.000000001E9
+char utoa_append::digit#2 // 1.0005000015E9
+unsigned int utoa_append::return
+unsigned int utoa_append::return#0 // 200002.0
+unsigned int utoa_append::sub
+unsigned int utoa_append::sub#0 // 3.333500005E8
+unsigned int utoa_append::value
+unsigned int utoa_append::value#0 // 366667.3333333334
+unsigned int utoa_append::value#1 // 2.000000002E9
+unsigned int utoa_append::value#2 // 5.0018333416666675E8
 
 Initial phi equivalence classes
 [ test_last#13 test_last#19 test_last#1 ]
@@ -1578,89 +2186,89 @@ Complete equivalence classes
 [ utoa_append::buffer#0 ]
 [ utoa_append::sub#0 ]
 [ utoa_append::return#0 ]
-Allocated zp[2]:2 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ]
-Allocated zp[1]:4 [ utoa_append::digit#2 utoa_append::digit#1 ]
-Allocated zp[2]:5 [ utoa_append::sub#0 ]
-Allocated zp[1]:7 [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ]
-Allocated zp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
-Allocated zp[1]:9 [ divr8u::$1 ]
-Allocated zp[1]:10 [ divr8u::i#2 divr8u::i#1 ]
-Allocated zp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
-Allocated zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ]
-Allocated zp[1]:13 [ print_char::ch#2 print_char::ch#0 ]
-Allocated zp[2]:14 [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ]
-Allocated zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ]
-Allocated zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ]
-Allocated zp[2]:20 [ print_str::str#2 print_str::str#0 ]
-Allocated zp[1]:22 [ utoa::digit#2 utoa::digit#1 ]
-Allocated zp[1]:23 [ utoa::$10 ]
-Allocated zp[2]:24 [ utoa_append::return#0 ]
-Allocated zp[1]:26 [ utoa::started#2 utoa::started#4 ]
-Allocated zp[2]:27 [ utoa_append::buffer#0 ]
-Allocated zp[2]:29 [ utoa::digit_value#0 ]
-Allocated zp[2]:31 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ]
-Allocated zp[2]:33 [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ]
-Allocated zp[1]:35 [ mul8u::$1 ]
-Allocated zp[1]:36 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
-Allocated zp[1]:37 [ utoa::$11 ]
-Allocated zp[2]:38 [ utoa::buffer#4 ]
-Allocated zp[1]:40 [ rem8u#0 ]
-Allocated zp[2]:41 [ div16u8u::dividend#0 ]
-Allocated zp[1]:43 [ div16u8u::divisor#0 ]
-Allocated zp[2]:44 [ potential#10 potential#1 potential#15 potential#11 potential#2 ]
-Allocated zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ]
-Allocated zp[2]:47 [ print_uint_decimal::w#0 ]
-Allocated zp[1]:49 [ main::$13 ]
-Allocated zp[1]:50 [ test_last#13 test_last#19 test_last#1 ]
-Allocated zp[2]:51 [ mul8u::return#2 ]
-Allocated zp[2]:53 [ main::$0 ]
-Allocated zp[2]:55 [ main::$14 ]
-Allocated zp[2]:57 [ main::$15 ]
-Allocated zp[1]:59 [ main::p#0 ]
-Allocated zp[1]:60 [ main::$12 ]
-Allocated zp[1]:61 [ mul8u::b#0 ]
-Allocated zp[2]:62 [ prime_idx#17 prime_idx#1 ]
+Allocated to zp[2]:002 (0x02) [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] // 2.5005500035E9
+Allocated to zp[1]:004 (0x04) [ utoa_append::digit#2 utoa_append::digit#1 ] // 2.0005000025E9
+Allocated to zp[2]:005 (0x05) [ utoa_append::sub#0 ] // 3.333500005E8
+Allocated to zp[1]:007 (0x07) [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] // 9.002634766666666E7
+Allocated to zp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] // 3.785714664285714E7
+Allocated to zp[1]:009 (0x09) [ divr8u::$1 ] // 2.0000002E7
+Allocated to zp[1]:010 (0x0a) [ divr8u::i#2 divr8u::i#1 ] // 1.6666668333333334E7
+Allocated to zp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] // 7515338.916666666
+Allocated to zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] // 1336469.933333333
+Allocated to zp[1]:013 (0x0d) [ print_char::ch#2 print_char::ch#0 ] // 1300004.0
+Allocated to zp[2]:014 (0x0e) [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] // 393468.5451612904
+Allocated to zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] // 378718.2142857143
+Allocated to zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] // 307839.9285714286
+Allocated to zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] // 300003.0
+Allocated to zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ] // 228573.7142857143
+Allocated to zp[1]:023 (0x17) [ utoa::$10 ] // 200002.0
+Allocated to zp[2]:024 (0x18) [ utoa_append::return#0 ] // 200002.0
+Allocated to zp[1]:026 (0x1a) [ utoa::started#2 utoa::started#4 ] // 150001.5
+Allocated to zp[2]:027 (0x1b) [ utoa_append::buffer#0 ] // 137500.25
+Allocated to zp[2]:029 (0x1d) [ utoa::digit_value#0 ] // 60000.600000000006
+Allocated to zp[2]:031 (0x1f) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] // 35005.33333333333
+Allocated to zp[2]:033 (0x21) [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] // 24504.571428571428
+Allocated to zp[1]:035 (0x23) [ mul8u::$1 ] // 20002.0
+Allocated to zp[1]:036 (0x24) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] // 16722.5
+Allocated to zp[1]:037 (0x25) [ utoa::$11 ] // 2002.0
+Allocated to zp[2]:038 (0x26) [ utoa::buffer#4 ] // 2002.0
+Allocated to zp[1]:040 (0x28) [ rem8u#0 ] // 1233.6666666666665
+Allocated to zp[2]:041 (0x29) [ div16u8u::dividend#0 ] // 420.59999999999997
+Allocated to zp[1]:043 (0x2b) [ div16u8u::divisor#0 ] // 420.59999999999997
+Allocated to zp[2]:044 (0x2c) [ potential#10 potential#1 potential#15 potential#11 potential#2 ] // 316.83116883116884
+Allocated to zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ] // 313.1
+Allocated to zp[2]:047 (0x2f) [ print_uint_decimal::w#0 ] // 112.0
+Allocated to zp[1]:049 (0x31) [ main::$13 ] // 50.5
+Allocated to zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ] // 33.26984126984127
+Allocated to zp[2]:051 (0x33) [ mul8u::return#2 ] // 22.0
+Allocated to zp[2]:053 (0x35) [ main::$0 ] // 22.0
+Allocated to zp[2]:055 (0x37) [ main::$14 ] // 22.0
+Allocated to zp[2]:057 (0x39) [ main::$15 ] // 22.0
+Allocated to zp[1]:059 (0x3b) [ main::p#0 ] // 16.5
+Allocated to zp[1]:060 (0x3c) [ main::$12 ] // 11.0
+Allocated to zp[1]:061 (0x3d) [ mul8u::b#0 ] // 11.0
+Allocated to zp[2]:062 (0x3e) [ prime_idx#17 prime_idx#1 ] // 5.888888888888889
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(PRIMES+1*SIZEOF_UNSIGNED_INT) = 2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(PRIMES+2*SIZEOF_UNSIGNED_INT) = 3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] main::$12 = test_last#13 << 1 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 main::$12 ] (  [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 main::$12 ] { { mul8u::a#1 = main::p#0 mul8u::b#0 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:50 [ test_last#13 test_last#19 test_last#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ]
 Statement [4] main::p#0 = (char)PRIMES[main::$12] [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 main::p#0 ] (  [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 main::p#0 ] { { mul8u::a#1 = main::p#0 mul8u::b#0 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [8] mul8u::return#2 = mul8u::res#2 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 mul8u::return#2 ] (  [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 mul8u::return#2 ] { { mul8u::a#1 = main::p#0 mul8u::b#0 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [9] main::$0 = mul8u::return#2 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 main::$0 ] (  [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [10] if(potential#15<=main::$0) goto main::@2 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 ] (  [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 ] { }  ) always clobbers reg byte a 
 Statement [13] potential#1 = potential#15 + 2 [ prime_idx#17 print_char_cursor#34 test_last#19 potential#1 ] (  [ prime_idx#17 print_char_cursor#34 test_last#19 potential#1 ] { }  ) always clobbers reg byte a 
 Statement [15] main::$13 = test_idx#7 << 1 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 main::$13 ] (  [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 main::$13 ] { { potential#10 = div16u8u::dividend#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ]
 Statement [16] div16u8u::dividend#0 = potential#10 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 main::$13 div16u8u::dividend#0 ] (  [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 main::$13 div16u8u::dividend#0 ] { { potential#10 = div16u8u::dividend#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:49 [ main::$13 ]
+Removing always clobbered register reg byte a as potential for zp[1]:049 (0x31) [ main::$13 ]
 Statement [17] div16u8u::divisor#0 = (char)PRIMES[main::$13] [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 ] (  [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 ] { { potential#10 = div16u8u::dividend#0 } }  ) always clobbers reg byte a 
 Statement [21] potential#2 = potential#10 + 2 [ prime_idx#17 print_char_cursor#34 test_last#19 potential#2 ] (  [ prime_idx#17 print_char_cursor#34 test_last#19 potential#2 ] { }  ) always clobbers reg byte a 
 Statement [25] main::$14 = prime_idx#1 << 1 [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 main::$14 ] (  [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 main::$14 ] { { potential#11 = print_uint_decimal::w#0 } }  ) always clobbers reg byte a 
 Statement [26] main::$15 = PRIMES + main::$14 [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 main::$15 ] (  [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 main::$15 ] { { potential#11 = print_uint_decimal::w#0 } }  ) always clobbers reg byte a 
 Statement [27] *main::$15 = potential#11 [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 ] (  [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 ] { { potential#11 = print_uint_decimal::w#0 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:50 [ test_last#13 test_last#19 test_last#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ]
 Statement [28] print_uint_decimal::w#0 = potential#11 [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 print_uint_decimal::w#0 ] (  [ print_char_cursor#34 test_last#19 potential#11 prime_idx#1 print_uint_decimal::w#0 ] { { potential#11 = print_uint_decimal::w#0 } }  ) always clobbers reg byte a 
 Statement [32] if(prime_idx#1<$3e8) goto main::@1 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#17 ] (  [ test_last#19 potential#11 prime_idx#1 print_char_cursor#17 ] { }  ) always clobbers reg byte a 
 Statement [34] mul8u::mb#0 = (unsigned int)mul8u::b#0 [ mul8u::a#1 mul8u::mb#0 ] ( mul8u:7 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 mul8u::a#1 mul8u::mb#0 ] { { mul8u::a#1 = main::p#0 mul8u::b#0 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:36 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:036 (0x24) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ]
 Statement [38] mul8u::$1 = mul8u::a#2 & 1 [ mul8u::res#2 mul8u::a#2 mul8u::mb#2 mul8u::$1 ] ( mul8u:7 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 mul8u::res#2 mul8u::a#2 mul8u::mb#2 mul8u::$1 ] { { mul8u::a#1 = main::p#0 mul8u::b#0 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [40] mul8u::res#1 = mul8u::res#2 + mul8u::mb#2 [ mul8u::a#2 mul8u::mb#2 mul8u::res#1 ] ( mul8u:7 [ test_last#13 potential#15 prime_idx#17 print_char_cursor#34 mul8u::a#2 mul8u::mb#2 mul8u::res#1 ] { { mul8u::a#1 = main::p#0 mul8u::b#0 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [52] utoa::value#0 = print_uint_decimal::w#0 [ print_char_cursor#34 utoa::value#0 ] ( print_uint_decimal:29 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::value#0 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a 
 Statement [58] *print_char_cursor#1 = print_char::ch#2 [ print_char_cursor#1 ] ( print_char:31 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#1 ] { }  print_uint_decimal:29::print_str:55::print_char:104 [ test_last#19 potential#11 prime_idx#1 print_str::str#2 print_char_cursor#1 ] { { potential#11 = print_uint_decimal::w#0 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Statement [66] divr8u::rem#1 = divr8u::rem#0 | 1 [ divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#1 ] ( div16u8u:18::divr8u:46 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#1 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::dividend#1 = divr8u::dividend#5 } { divr8u::divisor#0 = divr8u::divisor#6 div16u8u::divisor#0 } }  div16u8u:18::divr8u:50 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#1 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::rem#10 = divr8u::rem#4 rem8u#0 } { divr8u::dividend#2 = divr8u::dividend#5 } { divr8u::divisor#1 = divr8u::divisor#6 div16u8u::divisor#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:43 [ div16u8u::divisor#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ divr8u::i#2 divr8u::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:043 (0x2b) [ div16u8u::divisor#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ divr8u::i#2 divr8u::i#1 ]
 Statement [72] divr8u::rem#2 = divr8u::rem#6 - divr8u::divisor#6 [ divr8u::divisor#6 divr8u::i#2 divr8u::dividend#0 divr8u::quotient#2 divr8u::rem#2 ] ( div16u8u:18::divr8u:46 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 divr8u::divisor#6 divr8u::i#2 divr8u::dividend#0 divr8u::quotient#2 divr8u::rem#2 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::dividend#1 = divr8u::dividend#5 } { divr8u::divisor#0 = divr8u::divisor#6 div16u8u::divisor#0 } }  div16u8u:18::divr8u:50 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 divr8u::divisor#6 divr8u::i#2 divr8u::dividend#0 divr8u::quotient#2 divr8u::rem#2 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::rem#10 = divr8u::rem#4 rem8u#0 } { divr8u::dividend#2 = divr8u::dividend#5 } { divr8u::divisor#1 = divr8u::divisor#6 div16u8u::divisor#0 } }  ) always clobbers reg byte a 
 Statement [82] *utoa::buffer#11 = DIGITS[utoa::$11] [ utoa::buffer#11 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::buffer#11 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a reg byte y 
 Statement [83] utoa::buffer#4 = ++ utoa::buffer#11 [ utoa::buffer#4 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::buffer#4 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a 
 Statement [84] *utoa::buffer#4 = 0 [ ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a reg byte y 
 Statement [86] utoa::$10 = utoa::digit#2 << 1 [ utoa::digit#2 utoa::value#2 utoa::started#2 utoa::buffer#11 utoa::$10 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::value#2 utoa::started#2 utoa::buffer#11 utoa::$10 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ utoa::digit#2 utoa::digit#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:26 [ utoa::started#2 utoa::started#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:026 (0x1a) [ utoa::started#2 utoa::started#4 ]
 Statement [87] utoa::digit_value#0 = RADIX_DECIMAL_VALUES[utoa::$10] [ utoa::digit#2 utoa::value#2 utoa::started#2 utoa::buffer#11 utoa::digit_value#0 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::value#2 utoa::started#2 utoa::buffer#11 utoa::digit_value#0 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a 
 Statement [89] if(utoa::value#2>=utoa::digit_value#0) goto utoa::@5 [ utoa::digit#2 utoa::value#2 utoa::started#2 utoa::buffer#11 utoa::digit_value#0 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::value#2 utoa::started#2 utoa::buffer#11 utoa::digit_value#0 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a 
 Statement [92] utoa_append::buffer#0 = utoa::buffer#11 [ utoa::digit#2 utoa::value#2 utoa::buffer#11 utoa::digit_value#0 utoa_append::buffer#0 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::value#2 utoa::buffer#11 utoa::digit_value#0 utoa_append::buffer#0 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a 
@@ -1671,9 +2279,9 @@ Statement [97] utoa::value#1 = utoa_append::return#0 [ utoa::digit#2 utoa::buffe
 Statement [101] if(0!=*print_str::str#2) goto print_str::@2 [ print_char_cursor#1 print_str::str#2 ] ( print_uint_decimal:29::print_str:55 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#1 print_str::str#2 ] { { potential#11 = print_uint_decimal::w#0 } }  ) always clobbers reg byte a reg byte y 
 Statement [103] print_char::ch#0 = *print_str::str#2 [ print_char::ch#0 print_char_cursor#1 print_str::str#2 ] ( print_uint_decimal:29::print_str:55 [ test_last#19 potential#11 prime_idx#1 print_char::ch#0 print_char_cursor#1 print_str::str#2 ] { { potential#11 = print_uint_decimal::w#0 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [108] if(utoa_append::value#2>=utoa_append::sub#0) goto utoa_append::@2 [ utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#2 utoa_append::digit#2 ] ( print_uint_decimal:29::utoa:53::utoa_append:95 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::buffer#11 utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#2 utoa_append::digit#2 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ utoa_append::digit#2 utoa_append::digit#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ utoa_append::digit#2 utoa_append::digit#1 ]
 Statement [109] *utoa_append::buffer#0 = DIGITS[utoa_append::digit#2] [ utoa_append::value#2 ] ( print_uint_decimal:29::utoa:53::utoa_append:95 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::buffer#11 utoa_append::value#2 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:22 [ utoa::digit#2 utoa::digit#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ]
 Statement [112] utoa_append::value#1 = utoa_append::value#2 - utoa_append::sub#0 [ utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#1 utoa_append::digit#1 ] ( print_uint_decimal:29::utoa:53::utoa_append:95 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::buffer#11 utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#1 utoa_append::digit#1 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a 
 Statement [0] *(PRIMES+1*SIZEOF_UNSIGNED_INT) = 2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(PRIMES+2*SIZEOF_UNSIGNED_INT) = 3 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -1698,7 +2306,7 @@ Statement [40] mul8u::res#1 = mul8u::res#2 + mul8u::mb#2 [ mul8u::a#2 mul8u::mb#
 Statement [52] utoa::value#0 = print_uint_decimal::w#0 [ print_char_cursor#34 utoa::value#0 ] ( print_uint_decimal:29 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::value#0 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a 
 Statement [58] *print_char_cursor#1 = print_char::ch#2 [ print_char_cursor#1 ] ( print_char:31 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#1 ] { }  print_uint_decimal:29::print_str:55::print_char:104 [ test_last#19 potential#11 prime_idx#1 print_str::str#2 print_char_cursor#1 ] { { potential#11 = print_uint_decimal::w#0 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte y 
 Statement [64] divr8u::$1 = divr8u::dividend#3 & $80 [ divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#0 divr8u::$1 ] ( div16u8u:18::divr8u:46 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#0 divr8u::$1 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::dividend#1 = divr8u::dividend#5 } { divr8u::divisor#0 = divr8u::divisor#6 div16u8u::divisor#0 } }  div16u8u:18::divr8u:50 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#0 divr8u::$1 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::rem#10 = divr8u::rem#4 rem8u#0 } { divr8u::dividend#2 = divr8u::dividend#5 } { divr8u::divisor#1 = divr8u::divisor#6 div16u8u::divisor#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ]
 Statement [66] divr8u::rem#1 = divr8u::rem#0 | 1 [ divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#1 ] ( div16u8u:18::divr8u:46 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#1 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::dividend#1 = divr8u::dividend#5 } { divr8u::divisor#0 = divr8u::divisor#6 div16u8u::divisor#0 } }  div16u8u:18::divr8u:50 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 divr8u::divisor#6 divr8u::dividend#3 divr8u::quotient#3 divr8u::i#2 divr8u::rem#1 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::rem#10 = divr8u::rem#4 rem8u#0 } { divr8u::dividend#2 = divr8u::dividend#5 } { divr8u::divisor#1 = divr8u::divisor#6 div16u8u::divisor#0 } }  ) always clobbers reg byte a 
 Statement [72] divr8u::rem#2 = divr8u::rem#6 - divr8u::divisor#6 [ divr8u::divisor#6 divr8u::i#2 divr8u::dividend#0 divr8u::quotient#2 divr8u::rem#2 ] ( div16u8u:18::divr8u:46 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 div16u8u::dividend#0 div16u8u::divisor#0 divr8u::divisor#6 divr8u::i#2 divr8u::dividend#0 divr8u::quotient#2 divr8u::rem#2 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::dividend#1 = divr8u::dividend#5 } { divr8u::divisor#0 = divr8u::divisor#6 div16u8u::divisor#0 } }  div16u8u:18::divr8u:50 [ prime_idx#17 print_char_cursor#34 test_last#19 test_idx#7 potential#10 divr8u::divisor#6 divr8u::i#2 divr8u::dividend#0 divr8u::quotient#2 divr8u::rem#2 ] { { potential#10 = div16u8u::dividend#0 } { divr8u::rem#10 = divr8u::rem#4 rem8u#0 } { divr8u::dividend#2 = divr8u::dividend#5 } { divr8u::divisor#1 = divr8u::divisor#6 div16u8u::divisor#0 } }  ) always clobbers reg byte a 
 Statement [82] *utoa::buffer#11 = DIGITS[utoa::$11] [ utoa::buffer#11 ] ( print_uint_decimal:29::utoa:53 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::buffer#11 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } }  ) always clobbers reg byte a reg byte y 
@@ -1758,121 +2366,117 @@ Statement [103] print_char::ch#0 = *print_str::str#2 [ print_char::ch#0 print_ch
 Statement [108] if(utoa_append::value#2>=utoa_append::sub#0) goto utoa_append::@2 [ utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#2 utoa_append::digit#2 ] ( print_uint_decimal:29::utoa:53::utoa_append:95 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::buffer#11 utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#2 utoa_append::digit#2 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a 
 Statement [109] *utoa_append::buffer#0 = DIGITS[utoa_append::digit#2] [ utoa_append::value#2 ] ( print_uint_decimal:29::utoa:53::utoa_append:95 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::buffer#11 utoa_append::value#2 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [112] utoa_append::value#1 = utoa_append::value#2 - utoa_append::sub#0 [ utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#1 utoa_append::digit#1 ] ( print_uint_decimal:29::utoa:53::utoa_append:95 [ test_last#19 potential#11 prime_idx#1 print_char_cursor#34 utoa::digit#2 utoa::buffer#11 utoa_append::buffer#0 utoa_append::sub#0 utoa_append::value#1 utoa_append::digit#1 ] { { potential#11 = print_uint_decimal::w#0 utoa::value#0 } { utoa_append::buffer#0 = utoa::buffer#11 } { utoa_append::value#0 = utoa::value#2 } { utoa_append::sub#0 = utoa::digit_value#0 } { utoa_append::return#0 = utoa_append::value#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:50 [ test_last#13 test_last#19 test_last#1 ] : zp[1]:50 , reg byte x , 
-Potential registers zp[2]:62 [ prime_idx#17 prime_idx#1 ] : zp[2]:62 , 
-Potential registers zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ] : zp[1]:46 , reg byte x , reg byte y , 
-Potential registers zp[2]:44 [ potential#10 potential#1 potential#15 potential#11 potential#2 ] : zp[2]:44 , 
-Potential registers zp[1]:36 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] : zp[1]:36 , reg byte x , reg byte y , 
-Potential registers zp[2]:31 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] : zp[2]:31 , 
-Potential registers zp[2]:33 [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] : zp[2]:33 , 
-Potential registers zp[1]:13 [ print_char::ch#2 print_char::ch#0 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] : zp[1]:12 , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] : zp[1]:11 , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ divr8u::i#2 divr8u::i#1 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ utoa::digit#2 utoa::digit#1 ] : zp[1]:22 , reg byte x , 
-Potential registers zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] : zp[2]:18 , 
-Potential registers zp[1]:26 [ utoa::started#2 utoa::started#4 ] : zp[1]:26 , reg byte x , reg byte y , 
-Potential registers zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] : zp[2]:16 , 
-Potential registers zp[2]:20 [ print_str::str#2 print_str::str#0 ] : zp[2]:20 , 
-Potential registers zp[2]:14 [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] : zp[2]:14 , 
-Potential registers zp[2]:2 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ utoa_append::digit#2 utoa_append::digit#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:60 [ main::$12 ] : zp[1]:60 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:59 [ main::p#0 ] : zp[1]:59 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:61 [ mul8u::b#0 ] : zp[1]:61 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:51 [ mul8u::return#2 ] : zp[2]:51 , 
-Potential registers zp[2]:53 [ main::$0 ] : zp[2]:53 , 
-Potential registers zp[1]:49 [ main::$13 ] : zp[1]:49 , reg byte x , reg byte y , 
-Potential registers zp[2]:41 [ div16u8u::dividend#0 ] : zp[2]:41 , 
-Potential registers zp[1]:43 [ div16u8u::divisor#0 ] : zp[1]:43 , reg byte x , reg byte y , 
-Potential registers zp[2]:55 [ main::$14 ] : zp[2]:55 , 
-Potential registers zp[2]:57 [ main::$15 ] : zp[2]:57 , 
-Potential registers zp[2]:47 [ print_uint_decimal::w#0 ] : zp[2]:47 , 
-Potential registers zp[1]:35 [ mul8u::$1 ] : zp[1]:35 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ divr8u::$1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:40 [ rem8u#0 ] : zp[1]:40 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:37 [ utoa::$11 ] : zp[1]:37 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:38 [ utoa::buffer#4 ] : zp[2]:38 , 
-Potential registers zp[1]:23 [ utoa::$10 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:29 [ utoa::digit_value#0 ] : zp[2]:29 , 
-Potential registers zp[2]:27 [ utoa_append::buffer#0 ] : zp[2]:27 , 
-Potential registers zp[2]:5 [ utoa_append::sub#0 ] : zp[2]:5 , 
-Potential registers zp[2]:24 [ utoa_append::return#0 ] : zp[2]:24 , 
+Potential registers zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ] : zp[1]:050 (0x32) , reg byte x , 
+Potential registers zp[2]:062 (0x3e) [ prime_idx#17 prime_idx#1 ] : zp[2]:062 (0x3e) , 
+Potential registers zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ] : zp[1]:046 (0x2e) , reg byte x , reg byte y , 
+Potential registers zp[2]:044 (0x2c) [ potential#10 potential#1 potential#15 potential#11 potential#2 ] : zp[2]:044 (0x2c) , 
+Potential registers zp[1]:036 (0x24) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] : zp[1]:036 (0x24) , reg byte x , reg byte y , 
+Potential registers zp[2]:031 (0x1f) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] : zp[2]:031 (0x1f) , 
+Potential registers zp[2]:033 (0x21) [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] : zp[2]:033 (0x21) , 
+Potential registers zp[1]:013 (0x0d) [ print_char::ch#2 print_char::ch#0 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] : zp[1]:011 (0x0b) , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ divr8u::i#2 divr8u::i#1 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ] : zp[1]:022 (0x16) , reg byte x , 
+Potential registers zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] : zp[2]:018 (0x12) , 
+Potential registers zp[1]:026 (0x1a) [ utoa::started#2 utoa::started#4 ] : zp[1]:026 (0x1a) , reg byte x , reg byte y , 
+Potential registers zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:014 (0x0e) [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:002 (0x02) [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ utoa_append::digit#2 utoa_append::digit#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:060 (0x3c) [ main::$12 ] : zp[1]:060 (0x3c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:059 (0x3b) [ main::p#0 ] : zp[1]:059 (0x3b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:061 (0x3d) [ mul8u::b#0 ] : zp[1]:061 (0x3d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:051 (0x33) [ mul8u::return#2 ] : zp[2]:051 (0x33) , 
+Potential registers zp[2]:053 (0x35) [ main::$0 ] : zp[2]:053 (0x35) , 
+Potential registers zp[1]:049 (0x31) [ main::$13 ] : zp[1]:049 (0x31) , reg byte x , reg byte y , 
+Potential registers zp[2]:041 (0x29) [ div16u8u::dividend#0 ] : zp[2]:041 (0x29) , 
+Potential registers zp[1]:043 (0x2b) [ div16u8u::divisor#0 ] : zp[1]:043 (0x2b) , reg byte x , reg byte y , 
+Potential registers zp[2]:055 (0x37) [ main::$14 ] : zp[2]:055 (0x37) , 
+Potential registers zp[2]:057 (0x39) [ main::$15 ] : zp[2]:057 (0x39) , 
+Potential registers zp[2]:047 (0x2f) [ print_uint_decimal::w#0 ] : zp[2]:047 (0x2f) , 
+Potential registers zp[1]:035 (0x23) [ mul8u::$1 ] : zp[1]:035 (0x23) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ divr8u::$1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:040 (0x28) [ rem8u#0 ] : zp[1]:040 (0x28) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:037 (0x25) [ utoa::$11 ] : zp[1]:037 (0x25) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:038 (0x26) [ utoa::buffer#4 ] : zp[2]:038 (0x26) , 
+Potential registers zp[1]:023 (0x17) [ utoa::$10 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:029 (0x1d) [ utoa::digit_value#0 ] : zp[2]:029 (0x1d) , 
+Potential registers zp[2]:027 (0x1b) [ utoa_append::buffer#0 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[2]:005 (0x05) [ utoa_append::sub#0 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:024 (0x18) [ utoa_append::return#0 ] : zp[2]:024 (0x18) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [utoa_append] 2,500,550,003.5: zp[2]:2 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] 2,000,500,002.5: zp[1]:4 [ utoa_append::digit#2 utoa_append::digit#1 ] 333,350,000.5: zp[2]:5 [ utoa_append::sub#0 ] 200,002: zp[2]:24 [ utoa_append::return#0 ] 137,500.25: zp[2]:27 [ utoa_append::buffer#0 ] 
-Uplift Scope [divr8u] 90,026,347.67: zp[1]:7 [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] 37,857,146.64: zp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] 20,000,002: zp[1]:9 [ divr8u::$1 ] 16,666,668.33: zp[1]:10 [ divr8u::i#2 divr8u::i#1 ] 7,515,338.92: zp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] 1,336,469.93: zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] 
-Uplift Scope [utoa] 378,718.21: zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] 307,839.93: zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] 228,573.71: zp[1]:22 [ utoa::digit#2 utoa::digit#1 ] 200,002: zp[1]:23 [ utoa::$10 ] 150,001.5: zp[1]:26 [ utoa::started#2 utoa::started#4 ] 60,000.6: zp[2]:29 [ utoa::digit_value#0 ] 2,002: zp[1]:37 [ utoa::$11 ] 2,002: zp[2]:38 [ utoa::buffer#4 ] 
-Uplift Scope [print_char] 1,300,004: zp[1]:13 [ print_char::ch#2 print_char::ch#0 ] 
-Uplift Scope [] 393,468.55: zp[2]:14 [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] 1,233.67: zp[1]:40 [ rem8u#0 ] 316.83: zp[2]:44 [ potential#10 potential#1 potential#15 potential#11 potential#2 ] 313.1: zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ] 33.27: zp[1]:50 [ test_last#13 test_last#19 test_last#1 ] 5.89: zp[2]:62 [ prime_idx#17 prime_idx#1 ] 
-Uplift Scope [print_str] 300,003: zp[2]:20 [ print_str::str#2 print_str::str#0 ] 
-Uplift Scope [mul8u] 35,005.33: zp[2]:31 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] 24,504.57: zp[2]:33 [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] 20,002: zp[1]:35 [ mul8u::$1 ] 16,722.5: zp[1]:36 [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] 22: zp[2]:51 [ mul8u::return#2 ] 11: zp[1]:61 [ mul8u::b#0 ] 
-Uplift Scope [div16u8u] 420.6: zp[2]:41 [ div16u8u::dividend#0 ] 420.6: zp[1]:43 [ div16u8u::divisor#0 ] 
-Uplift Scope [main] 50.5: zp[1]:49 [ main::$13 ] 22: zp[2]:53 [ main::$0 ] 22: zp[2]:55 [ main::$14 ] 22: zp[2]:57 [ main::$15 ] 16.5: zp[1]:59 [ main::p#0 ] 11: zp[1]:60 [ main::$12 ] 
-Uplift Scope [print_uint_decimal] 112: zp[2]:47 [ print_uint_decimal::w#0 ] 
+Uplift Scope [utoa_append] 2,500,550,003.5: zp[2]:002 (0x02) [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] 2,000,500,002.5: zp[1]:004 (0x04) [ utoa_append::digit#2 utoa_append::digit#1 ] 333,350,000.5: zp[2]:005 (0x05) [ utoa_append::sub#0 ] 200,002: zp[2]:024 (0x18) [ utoa_append::return#0 ] 137,500.25: zp[2]:027 (0x1b) [ utoa_append::buffer#0 ] 
+Uplift Scope [divr8u] 90,026,347.67: zp[1]:007 (0x07) [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] 37,857,146.64: zp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] 20,000,002: zp[1]:009 (0x09) [ divr8u::$1 ] 16,666,668.33: zp[1]:010 (0x0a) [ divr8u::i#2 divr8u::i#1 ] 7,515,338.92: zp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] 1,336,469.93: zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] 
+Uplift Scope [utoa] 378,718.21: zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] 307,839.93: zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] 228,573.71: zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ] 200,002: zp[1]:023 (0x17) [ utoa::$10 ] 150,001.5: zp[1]:026 (0x1a) [ utoa::started#2 utoa::started#4 ] 60,000.6: zp[2]:029 (0x1d) [ utoa::digit_value#0 ] 2,002: zp[1]:037 (0x25) [ utoa::$11 ] 2,002: zp[2]:038 (0x26) [ utoa::buffer#4 ] 
+Uplift Scope [print_char] 1,300,004: zp[1]:013 (0x0d) [ print_char::ch#2 print_char::ch#0 ] 
+Uplift Scope [] 393,468.55: zp[2]:014 (0x0e) [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] 1,233.67: zp[1]:040 (0x28) [ rem8u#0 ] 316.83: zp[2]:044 (0x2c) [ potential#10 potential#1 potential#15 potential#11 potential#2 ] 313.1: zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ] 33.27: zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ] 5.89: zp[2]:062 (0x3e) [ prime_idx#17 prime_idx#1 ] 
+Uplift Scope [print_str] 300,003: zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] 
+Uplift Scope [mul8u] 35,005.33: zp[2]:031 (0x1f) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] 24,504.57: zp[2]:033 (0x21) [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] 20,002: zp[1]:035 (0x23) [ mul8u::$1 ] 16,722.5: zp[1]:036 (0x24) [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] 22: zp[2]:051 (0x33) [ mul8u::return#2 ] 11: zp[1]:061 (0x3d) [ mul8u::b#0 ] 
+Uplift Scope [div16u8u] 420.6: zp[2]:041 (0x29) [ div16u8u::dividend#0 ] 420.6: zp[1]:043 (0x2b) [ div16u8u::divisor#0 ] 
+Uplift Scope [main] 50.5: zp[1]:049 (0x31) [ main::$13 ] 22: zp[2]:053 (0x35) [ main::$0 ] 22: zp[2]:055 (0x37) [ main::$14 ] 22: zp[2]:057 (0x39) [ main::$15 ] 16.5: zp[1]:059 (0x3b) [ main::p#0 ] 11: zp[1]:060 (0x3c) [ main::$12 ] 
+Uplift Scope [print_uint_decimal] 112: zp[2]:047 (0x2f) [ print_uint_decimal::w#0 ] 
 Uplift Scope [RADIX] 
 
-Uplifting [utoa_append] best 201828 combination zp[2]:2 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ] zp[2]:5 [ utoa_append::sub#0 ] zp[2]:24 [ utoa_append::return#0 ] zp[2]:27 [ utoa_append::buffer#0 ] 
-Uplifting [divr8u] best 182819 combination reg byte y [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] zp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] reg byte a [ divr8u::$1 ] reg byte x [ divr8u::i#2 divr8u::i#1 ] zp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] 
+Uplifting [utoa_append] best 201828 combination zp[2]:002 (0x02) [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] reg byte x [ utoa_append::digit#2 utoa_append::digit#1 ] zp[2]:005 (0x05) [ utoa_append::sub#0 ] zp[2]:024 (0x18) [ utoa_append::return#0 ] zp[2]:027 (0x1b) [ utoa_append::buffer#0 ] 
+Uplifting [divr8u] best 182819 combination reg byte y [ divr8u::rem#5 divr8u::rem#10 divr8u::rem#4 divr8u::rem#11 divr8u::rem#6 divr8u::rem#0 divr8u::rem#1 divr8u::rem#2 ] zp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] reg byte a [ divr8u::$1 ] reg byte x [ divr8u::i#2 divr8u::i#1 ] zp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] 
 Limited combination testing to 100 combinations of 972 possible.
-Uplifting [utoa] best 181713 combination zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] zp[1]:22 [ utoa::digit#2 utoa::digit#1 ] reg byte a [ utoa::$10 ] reg byte x [ utoa::started#2 utoa::started#4 ] zp[2]:29 [ utoa::digit_value#0 ] reg byte x [ utoa::$11 ] zp[2]:38 [ utoa::buffer#4 ] 
+Uplifting [utoa] best 181713 combination zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ] reg byte a [ utoa::$10 ] reg byte x [ utoa::started#2 utoa::started#4 ] zp[2]:029 (0x1d) [ utoa::digit_value#0 ] reg byte x [ utoa::$11 ] zp[2]:038 (0x26) [ utoa::buffer#4 ] 
 Uplifting [print_char] best 181407 combination reg byte a [ print_char::ch#2 print_char::ch#0 ] 
-Uplifting [] best 181301 combination zp[2]:14 [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] reg byte y [ rem8u#0 ] zp[2]:44 [ potential#10 potential#1 potential#15 potential#11 potential#2 ] zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ] zp[1]:50 [ test_last#13 test_last#19 test_last#1 ] zp[2]:62 [ prime_idx#17 prime_idx#1 ] 
-Uplifting [print_str] best 181301 combination zp[2]:20 [ print_str::str#2 print_str::str#0 ] 
-Uplifting [mul8u] best 180738 combination zp[2]:31 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] zp[2]:33 [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] reg byte a [ mul8u::$1 ] reg byte x [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] zp[2]:51 [ mul8u::return#2 ] reg byte a [ mul8u::b#0 ] 
-Uplifting [div16u8u] best 180738 combination zp[2]:41 [ div16u8u::dividend#0 ] zp[1]:43 [ div16u8u::divisor#0 ] 
-Uplifting [main] best 180228 combination reg byte x [ main::$13 ] zp[2]:53 [ main::$0 ] zp[2]:55 [ main::$14 ] zp[2]:57 [ main::$15 ] reg byte a [ main::p#0 ] reg byte a [ main::$12 ] 
-Uplifting [print_uint_decimal] best 180228 combination zp[2]:47 [ print_uint_decimal::w#0 ] 
+Uplifting [] best 181301 combination zp[2]:014 (0x0e) [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] reg byte y [ rem8u#0 ] zp[2]:044 (0x2c) [ potential#10 potential#1 potential#15 potential#11 potential#2 ] zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ] zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ] zp[2]:062 (0x3e) [ prime_idx#17 prime_idx#1 ] 
+Uplifting [print_str] best 181301 combination zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] 
+Uplifting [mul8u] best 180738 combination zp[2]:031 (0x1f) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] zp[2]:033 (0x21) [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] reg byte a [ mul8u::$1 ] reg byte x [ mul8u::a#2 mul8u::a#1 mul8u::a#0 ] zp[2]:051 (0x33) [ mul8u::return#2 ] reg byte a [ mul8u::b#0 ] 
+Uplifting [div16u8u] best 180738 combination zp[2]:041 (0x29) [ div16u8u::dividend#0 ] zp[1]:043 (0x2b) [ div16u8u::divisor#0 ] 
+Uplifting [main] best 180228 combination reg byte x [ main::$13 ] zp[2]:053 (0x35) [ main::$0 ] zp[2]:055 (0x37) [ main::$14 ] zp[2]:057 (0x39) [ main::$15 ] reg byte a [ main::p#0 ] reg byte a [ main::$12 ] 
+Uplifting [print_uint_decimal] best 180228 combination zp[2]:047 (0x2f) [ print_uint_decimal::w#0 ] 
 Uplifting [RADIX] best 180228 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
-Uplifting [divr8u] best 180228 combination zp[1]:8 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
-Uplifting [divr8u] best 180228 combination zp[1]:11 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ]
-Uplifting [divr8u] best 180228 combination zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ utoa::digit#2 utoa::digit#1 ]
-Uplifting [utoa] best 180228 combination zp[1]:22 [ utoa::digit#2 utoa::digit#1 ] 
-Attempting to uplift remaining variables inzp[1]:43 [ div16u8u::divisor#0 ]
-Uplifting [div16u8u] best 180228 combination zp[1]:43 [ div16u8u::divisor#0 ] 
-Attempting to uplift remaining variables inzp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ]
-Uplifting [] best 180228 combination zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ] 
-Attempting to uplift remaining variables inzp[1]:50 [ test_last#13 test_last#19 test_last#1 ]
-Uplifting [] best 180228 combination zp[1]:50 [ test_last#13 test_last#19 test_last#1 ] 
-Coalescing zero page register [ zp[1]:12 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] ] with [ zp[1]:43 [ div16u8u::divisor#0 ] ] - score: 2
-Coalescing zero page register [ zp[2]:44 [ potential#10 potential#1 potential#15 potential#11 potential#2 ] ] with [ zp[2]:41 [ div16u8u::dividend#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:44 [ potential#10 potential#1 potential#15 potential#11 potential#2 div16u8u::dividend#0 ] ] with [ zp[2]:47 [ print_uint_decimal::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:31 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] ] with [ zp[2]:51 [ mul8u::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] ] with [ zp[2]:2 [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] ] with [ zp[2]:24 [ utoa_append::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] ] with [ zp[2]:38 [ utoa::buffer#4 ] ] - score: 1
-Coalescing zero page register [ zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 ] ] with [ zp[2]:27 [ utoa_append::buffer#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:55 [ main::$14 ] ] with [ zp[2]:57 [ main::$15 ] ] - score: 1
-Coalescing zero page register [ zp[2]:29 [ utoa::digit_value#0 ] ] with [ zp[2]:5 [ utoa_append::sub#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:31 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 ] ] with [ zp[2]:53 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[1]:22 [ utoa::digit#2 utoa::digit#1 ] ] with [ zp[1]:46 [ test_idx#7 test_idx#10 test_idx#1 ] ]
-Coalescing zero page register [ zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 ] ] with [ zp[2]:33 [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] ]
-Coalescing zero page register [ zp[2]:20 [ print_str::str#2 print_str::str#0 ] ] with [ zp[2]:16 [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 utoa_append::buffer#0 ] ]
-Coalescing zero page register [ zp[2]:55 [ main::$14 main::$15 ] ] with [ zp[2]:18 [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] ]
-Allocated (was zp[2]:55) zp[2]:2 [ main::$14 main::$15 utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ]
-Allocated (was zp[2]:29) zp[2]:4 [ utoa::digit_value#0 utoa_append::sub#0 ]
-Allocated (was zp[1]:8) zp[1]:6 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
-Allocated (was zp[1]:11) zp[1]:7 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
-Allocated (was zp[1]:12) zp[1]:8 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 div16u8u::divisor#0 ]
-Allocated (was zp[2]:20) zp[2]:9 [ print_str::str#2 print_str::str#0 utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 utoa_append::buffer#0 ]
-Allocated (was zp[2]:14) zp[2]:11 [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ]
-Allocated (was zp[1]:22) zp[1]:13 [ utoa::digit#2 utoa::digit#1 test_idx#7 test_idx#10 test_idx#1 ]
-Allocated (was zp[2]:31) zp[2]:14 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 main::$0 ]
-Allocated (was zp[2]:44) zp[2]:16 [ potential#10 potential#1 potential#15 potential#11 potential#2 div16u8u::dividend#0 print_uint_decimal::w#0 ]
-Allocated (was zp[1]:50) zp[1]:18 [ test_last#13 test_last#19 test_last#1 ]
-Allocated (was zp[2]:62) zp[2]:19 [ prime_idx#17 prime_idx#1 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
+Uplifting [divr8u] best 180228 combination zp[1]:008 (0x08) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
+Uplifting [divr8u] best 180228 combination zp[1]:011 (0x0b) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] 
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ]
+Uplifting [divr8u] best 180228 combination zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] 
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ]
+Uplifting [utoa] best 180228 combination zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ] 
+Attempting to uplift remaining variables inzp[1]:043 (0x2b) [ div16u8u::divisor#0 ]
+Uplifting [div16u8u] best 180228 combination zp[1]:043 (0x2b) [ div16u8u::divisor#0 ] 
+Attempting to uplift remaining variables inzp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ]
+Uplifting [] best 180228 combination zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ] 
+Attempting to uplift remaining variables inzp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ]
+Uplifting [] best 180228 combination zp[1]:050 (0x32) [ test_last#13 test_last#19 test_last#1 ] 
+Coalescing zero page register [ zp[1]:012 (0x0c) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 ] ] with [ zp[1]:043 (0x2b) [ div16u8u::divisor#0 ] ] - score: 2
+Coalescing zero page register [ zp[2]:044 (0x2c) [ potential#10 potential#1 potential#15 potential#11 potential#2 ] ] with [ zp[2]:041 (0x29) [ div16u8u::dividend#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:044 (0x2c) [ potential#10 potential#1 potential#15 potential#11 potential#2 div16u8u::dividend#0 ] ] with [ zp[2]:047 (0x2f) [ print_uint_decimal::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:031 (0x1f) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] ] with [ zp[2]:051 (0x33) [ mul8u::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 ] ] with [ zp[2]:002 (0x02) [ utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 ] ] with [ zp[2]:024 (0x18) [ utoa_append::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 ] ] with [ zp[2]:038 (0x26) [ utoa::buffer#4 ] ] - score: 1
+Coalescing zero page register [ zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 ] ] with [ zp[2]:027 (0x1b) [ utoa_append::buffer#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:055 (0x37) [ main::$14 ] ] with [ zp[2]:057 (0x39) [ main::$15 ] ] - score: 1
+Coalescing zero page register [ zp[2]:029 (0x1d) [ utoa::digit_value#0 ] ] with [ zp[2]:005 (0x05) [ utoa_append::sub#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:031 (0x1f) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 ] ] with [ zp[2]:053 (0x35) [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[1]:022 (0x16) [ utoa::digit#2 utoa::digit#1 ] ] with [ zp[1]:046 (0x2e) [ test_idx#7 test_idx#10 test_idx#1 ] ]
+Coalescing zero page register [ zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 ] ] with [ zp[2]:033 (0x21) [ mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] ]
+Coalescing zero page register [ zp[2]:020 (0x14) [ print_str::str#2 print_str::str#0 ] ] with [ zp[2]:016 (0x10) [ utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 utoa_append::buffer#0 ] ]
+Coalescing zero page register [ zp[2]:055 (0x37) [ main::$14 main::$15 ] ] with [ zp[2]:018 (0x12) [ utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] ]
+Re-allocated zp[2]:055 (0x37) to zp[2]:002 (0x02) [ main::$14 main::$15 utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ] // 2.5010823940000005E9
+Re-allocated zp[2]:029 (0x1d) to zp[2]:004 (0x04) [ utoa::digit_value#0 utoa_append::sub#0 ] // 3.334100011E8
+Re-allocated zp[1]:008 (0x08) to zp[1]:006 (0x06) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ] // 3.785714664285714E7
+Re-allocated zp[1]:011 (0x0b) to zp[1]:007 (0x07) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ] // 7515338.916666666
+Re-allocated zp[1]:012 (0x0c) to zp[1]:008 (0x08) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 div16u8u::divisor#0 ] // 1336890.5333333332
+Re-allocated zp[2]:020 (0x14) to zp[2]:009 (0x09) [ print_str::str#2 print_str::str#0 utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 utoa_append::buffer#0 ] // 818223.4642857143
+Re-allocated zp[2]:014 (0x0e) to zp[2]:011 (0x0b) [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ] // 393468.5451612904
+Re-allocated zp[1]:022 (0x16) to zp[1]:013 (0x0d) [ utoa::digit#2 utoa::digit#1 test_idx#7 test_idx#10 test_idx#1 ] // 228886.8142857143
+Re-allocated zp[2]:031 (0x1f) to zp[2]:014 (0x0e) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 main::$0 ] // 35049.33333333333
+Re-allocated zp[2]:044 (0x2c) to zp[2]:016 (0x10) [ potential#10 potential#1 potential#15 potential#11 potential#2 div16u8u::dividend#0 print_uint_decimal::w#0 ] // 849.4311688311689
+Re-allocated zp[1]:050 (0x32) to zp[1]:018 (0x12) [ test_last#13 test_last#19 test_last#1 ] // 33.26984126984127
+Re-allocated zp[2]:062 (0x3e) to zp[2]:019 (0x13) [ prime_idx#17 prime_idx#1 ] // 5.888888888888889
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Calculates the 1000 first primes
-// From A Comparison of Language Speed, The Transactor, March 1987, Volume 7, Issue 5
-// http://csbruce.com/cbm/transactor/pdfs/trans_v7_i05.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="primes-1000-2.prg", type="prg", segments="Program"]
@@ -1882,9 +2486,17 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Calculates the 1000 first primes
+// From A Comparison of Language Speed, The Transactor, March 1987, Volume 7, Issue 5
+// http://csbruce.com/cbm/transactor/pdfs/trans_v7_i05.pdf
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = $b
   // The number currently being tested for whether it is a prime
   .label potential = $10
@@ -1894,9 +2506,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label test_idx = $d
   // The index of the last prime we put into the PRIME[] table
   .label prime_idx = $13
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__0 = $e
     .label main__14 = 2
     .label main__15 = 2
@@ -2108,10 +2725,15 @@ main: {
     // [33] return 
     rts
 }
+  // code segment
+.segment Code
   // mul8u
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
 // __zp($e) unsigned int mul8u(__register(X) char a, __register(A) char b)
 mul8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mb = 2
     .label res = $e
     .label return = $e
@@ -2179,11 +2801,16 @@ mul8u: {
     // [35] phi mul8u::a#2 = mul8u::a#0 [phi:mul8u::@3->mul8u::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // div16u8u
 // Divide unsigned 16-bit unsigned long dividend with a 8-bit unsigned char divisor
 // The 8-bit unsigned char remainder can be found in rem8u after the division
 // unsigned int div16u8u(__zp($10) unsigned int dividend, __zp(8) char divisor)
 div16u8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dividend = $10
     .label divisor = 8
     // [44] divr8u::dividend#1 = byte1  div16u8u::dividend#0 -- vbuz1=_byte1_vwuz2 
@@ -2219,10 +2846,15 @@ div16u8u: {
     // [51] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint_decimal
 // Print a unsigned int as DECIMAL
 // void print_uint_decimal(__zp($10) unsigned int w)
 print_uint_decimal: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $10
     // [52] utoa::value#0 = print_uint_decimal::w#0 -- vwuz1=vwuz2 
     lda.z w
@@ -2248,10 +2880,15 @@ print_uint_decimal: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [58] *print_char_cursor#1 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -2266,6 +2903,8 @@ print_char: {
     // [60] return 
     rts
 }
+  // code segment
+.segment Code
   // divr8u
 // Performs division on two 8 bit unsigned chars and an initial remainder
 // Returns dividend/divisor.
@@ -2273,6 +2912,9 @@ print_char: {
 // Implemented using simple binary division
 // __zp(6) char divr8u(__zp(7) char dividend, __zp(8) char divisor, __register(Y) char rem)
 divr8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dividend = 7
     .label quotient = 6
     .label return = 6
@@ -2360,6 +3002,8 @@ divr8u: {
     // [77] return 
     rts
 }
+  // code segment
+.segment Code
   // utoa
 // Converts unsigned number value to a string representing it in RADIX format.
 // If the leading digits are zero they are not included in the string.
@@ -2368,7 +3012,10 @@ divr8u: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void utoa(__zp(2) unsigned int value, __zp(9) char *buffer, char radix)
 utoa: {
+    // constants
     .const max_digits = 5
+    // variables
+    // variables-zero-page
     .label value = 2
     .label digit_value = 4
     .label buffer = 9
@@ -2486,10 +3133,15 @@ utoa: {
     // [90] phi utoa::value#6 = utoa::value#1 [phi:utoa::@6->utoa::@4#2] -- register_copy 
     jmp __b4
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(9) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 9
     // [100] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
   __b1_from_print_str:
@@ -2536,6 +3188,8 @@ print_str: {
     // [100] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // utoa_append
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
@@ -2547,6 +3201,9 @@ print_str: {
 // returns : the value reduced by sub * digit so that it is less than sub.
 // __zp(2) unsigned int utoa_append(__zp(9) char *buffer, __zp(2) unsigned int value, __zp(4) unsigned int sub)
 utoa_append: {
+    // constants
+    // variables
+    // variables-zero-page
     .label buffer = 9
     .label value = 2
     .label sub = 4
@@ -2598,16 +3255,20 @@ utoa_append: {
     // [107] phi utoa_append::value#2 = utoa_append::value#1 [phi:utoa_append::@2->utoa_append::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // The digits used for numbers
   DIGITS: .text "0123456789abcdef"
+.segment Data
   // Values of decimal digits
   RADIX_DECIMAL_VALUES: .word $2710, $3e8, $64, $a
+.segment Data
   // Digits used for storing the decimal unsigned int
   decimal_digits: .fill 6, 0
+.segment Data
   // Table that is filled with the primes we are finding
   PRIMES: .fill 2*$3e8, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -2738,10 +3399,151 @@ Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction lda #<0
 Removing instruction lda.z digit_value+1
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
-Fixing long branch [126] bcc __b1 to bcs
-Fixing long branch [132] bcc __b1 to bcs
+Fixing long branch [127] bcc __b1 to bcs
+Fixing long branch [133] bcc __b1 to bcs
 
 FINAL SYMBOL TABLE
+__constant char DIGITS[] = "0123456789abcdef"z
+__constant unsigned int PRIMES[$3e8] = { fill( $3e8, 0) }
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char decimal_digits[6] = { fill( 6, 0) }
+unsigned int div16u8u::dividend
+unsigned int div16u8u::dividend#0 // dividend zp[2]:016 (0x10) 420.59999999999997
+char div16u8u::divisor
+char div16u8u::divisor#0 // divisor zp[1]:008 (0x08) 420.59999999999997
+unsigned int div16u8u::quotient
+char div16u8u::quotient_hi
+char div16u8u::quotient_lo
+unsigned int div16u8u::return
+char divr8u::$1 // reg byte a 2.0000002E7
+char divr8u::dividend
+char divr8u::dividend#0 // dividend zp[1]:007 (0x07) 2500000.25
+char divr8u::dividend#1 // dividend zp[1]:007 (0x07) 1001.0
+char divr8u::dividend#2 // dividend zp[1]:007 (0x07) 667.3333333333334
+char divr8u::dividend#3 // dividend zp[1]:007 (0x07) 5001667.333333333
+char divr8u::dividend#5 // dividend zp[1]:007 (0x07) 12003.0
+char divr8u::divisor
+char divr8u::divisor#0 // divisor zp[1]:008 (0x08) 2002.0
+char divr8u::divisor#1 // divisor zp[1]:008 (0x08) 1001.0
+char divr8u::divisor#6 // divisor zp[1]:008 (0x08) 1333466.933333333
+char divr8u::i
+char divr8u::i#1 // reg byte x 1.50000015E7
+char divr8u::i#2 // reg byte x 1666666.8333333333
+char divr8u::quotient
+char divr8u::quotient#1 // quotient zp[1]:006 (0x06) 1.50000015E7
+char divr8u::quotient#2 // quotient zp[1]:006 (0x06) 1.0000001E7
+char divr8u::quotient#3 // quotient zp[1]:006 (0x06) 2857143.1428571427
+char divr8u::rem
+char divr8u::rem#0 // reg byte y 1.0000001E7
+char divr8u::rem#1 // reg byte y 2.0000002E7
+char divr8u::rem#10 // reg byte y 11002.0
+char divr8u::rem#11 // reg byte y 1.0003334666666666E7
+char divr8u::rem#2 // reg byte y 2.0000002E7
+char divr8u::rem#4 // reg byte y 2002.0
+char divr8u::rem#5 // reg byte y 2.0010003E7
+char divr8u::rem#6 // reg byte y 1.0000001E7
+char divr8u::return
+char divr8u::return#0 // return zp[1]:006 (0x06) 1.0000001E7
+unsigned int main::$0 // zp[2]:014 (0x0e) 22.0
+char main::$12 // reg byte a 11.0
+char main::$13 // reg byte x 50.5
+unsigned int main::$14 // zp[2]:002 (0x02) 22.0
+unsigned int *main::$15 // zp[2]:002 (0x02) 22.0
+char main::p
+char main::p#0 // reg byte a 16.5
+char mul8u::$1 // reg byte a 20002.0
+char mul8u::a
+char mul8u::a#0 // reg byte x 10001.0
+char mul8u::a#1 // reg byte x 37.33333333333333
+char mul8u::a#2 // reg byte x 6684.166666666666
+char mul8u::b
+char mul8u::b#0 // reg byte a 11.0
+unsigned int mul8u::mb
+unsigned int mul8u::mb#0 // mb zp[2]:002 (0x02) 202.0
+unsigned int mul8u::mb#1 // mb zp[2]:002 (0x02) 20002.0
+unsigned int mul8u::mb#2 // mb zp[2]:002 (0x02) 4300.571428571429
+unsigned int mul8u::res
+unsigned int mul8u::res#1 // res zp[2]:014 (0x0e) 20002.0
+unsigned int mul8u::res#2 // res zp[2]:014 (0x0e) 5002.333333333333
+unsigned int mul8u::res#6 // res zp[2]:014 (0x0e) 10001.0
+unsigned int mul8u::return
+unsigned int mul8u::return#2 // return zp[2]:014 (0x0e) 22.0
+unsigned int potential
+unsigned int potential#1 // potential zp[2]:016 (0x10) 22.0
+unsigned int potential#10 // potential zp[2]:016 (0x10) 59.28571428571429
+unsigned int potential#11 // potential zp[2]:016 (0x10) 30.545454545454547
+unsigned int potential#15 // potential zp[2]:016 (0x10) 3.0
+unsigned int potential#2 // potential zp[2]:016 (0x10) 202.0
+unsigned int prime_idx
+unsigned int prime_idx#1 // prime_idx zp[2]:019 (0x13) 4.888888888888889
+unsigned int prime_idx#17 // prime_idx zp[2]:019 (0x13) 1.0
+char print_char::ch
+char print_char::ch#0 // reg byte a 200002.0
+char print_char::ch#2 // reg byte a 1100002.0
+char *print_char_cursor
+char *print_char_cursor#1 // print_char_cursor zp[2]:011 (0x0b) 210100.40000000002
+char *print_char_cursor#17 // print_char_cursor zp[2]:011 (0x0b) 183335.50000000003
+char *print_char_cursor#34 // print_char_cursor zp[2]:011 (0x0b) 32.64516129032258
+char *print_line_cursor
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+char *print_str::str
+char *print_str::str#0 // str zp[2]:009 (0x09) 200002.0
+char *print_str::str#2 // str zp[2]:009 (0x09) 100001.0
+unsigned int print_uint_decimal::w
+unsigned int print_uint_decimal::w#0 // w zp[2]:016 (0x10) 112.0
+char rem8u
+char rem8u#0 // reg byte y 1233.6666666666665
+char test_idx
+char test_idx#1 // test_idx zp[1]:013 (0x0d) 101.0
+char test_idx#10 // test_idx zp[1]:013 (0x0d) 151.5
+char test_idx#7 // test_idx zp[1]:013 (0x0d) 60.599999999999994
+char test_last
+char test_last#1 // test_last zp[1]:018 (0x12) 22.0
+char test_last#13 // test_last zp[1]:018 (0x12) 4.888888888888889
+char test_last#19 // test_last zp[1]:018 (0x12) 6.380952380952381
+char utoa::$10 // reg byte a 200002.0
+char utoa::$11 // reg byte x 2002.0
+char *utoa::buffer
+char *utoa::buffer#11 // buffer zp[2]:009 (0x09) 28714.714285714286
+char *utoa::buffer#14 // buffer zp[2]:009 (0x09) 150001.5
+char *utoa::buffer#4 // buffer zp[2]:009 (0x09) 2002.0
+char *utoa::buffer#5 // buffer zp[2]:009 (0x09) 200002.0
+char utoa::digit
+char utoa::digit#1 // digit zp[1]:013 (0x0d) 200002.0
+char utoa::digit#2 // digit zp[1]:013 (0x0d) 28571.714285714286
+unsigned int utoa::digit_value
+unsigned int utoa::digit_value#0 // digit_value zp[2]:004 (0x04) 60000.600000000006
+unsigned int *utoa::digit_values
+char utoa::max_digits
+__constant char utoa::max_digits#1 = 5 // max_digits
+char utoa::radix
+char utoa::started
+char utoa::started#2 // reg byte x 50000.5
+char utoa::started#4 // reg byte x 100001.0
+unsigned int utoa::value
+unsigned int utoa::value#0 // value zp[2]:002 (0x02) 551.0
+unsigned int utoa::value#1 // value zp[2]:002 (0x02) 100001.0
+unsigned int utoa::value#2 // value zp[2]:002 (0x02) 57286.42857142857
+unsigned int utoa::value#6 // value zp[2]:002 (0x02) 150001.5
+char *utoa_append::buffer
+char *utoa_append::buffer#0 // buffer zp[2]:009 (0x09) 137500.25
+char utoa_append::digit
+char utoa_append::digit#1 // reg byte x 1.000000001E9
+char utoa_append::digit#2 // reg byte x 1.0005000015E9
+unsigned int utoa_append::return
+unsigned int utoa_append::return#0 // return zp[2]:002 (0x02) 200002.0
+unsigned int utoa_append::sub
+unsigned int utoa_append::sub#0 // sub zp[2]:004 (0x04) 3.333500005E8
+unsigned int utoa_append::value
+unsigned int utoa_append::value#0 // value zp[2]:002 (0x02) 366667.3333333334
+unsigned int utoa_append::value#1 // value zp[2]:002 (0x02) 2.000000002E9
+unsigned int utoa_append::value#2 // value zp[2]:002 (0x02) 5.0018333416666675E8
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -2749,10 +3551,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 139370
 
-  // File Comments
-// Calculates the 1000 first primes
-// From A Comparison of Language Speed, The Transactor, March 1987, Volume 7, Issue 5
-// http://csbruce.com/cbm/transactor/pdfs/trans_v7_i05.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="primes-1000-2.prg", type="prg", segments="Program"]
@@ -2762,9 +3560,17 @@ Score: 139370
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Calculates the 1000 first primes
+// From A Comparison of Language Speed, The Transactor, March 1987, Volume 7, Issue 5
+// http://csbruce.com/cbm/transactor/pdfs/trans_v7_i05.pdf
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = $b
   // The number currently being tested for whether it is a prime
   .label potential = $10
@@ -2774,9 +3580,14 @@ Score: 139370
   .label test_idx = $d
   // The index of the last prime we put into the PRIME[] table
   .label prime_idx = $13
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__0 = $e
     .label main__14 = 2
     .label main__15 = 2
@@ -2977,10 +3788,15 @@ main: {
     // [33] return 
     rts
 }
+  // code segment
+.segment Code
   // mul8u
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
 // __zp($e) unsigned int mul8u(__register(X) char a, __register(A) char b)
 mul8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mb = 2
     .label res = $e
     .label return = $e
@@ -3044,11 +3860,16 @@ mul8u: {
     // [35] phi mul8u::a#2 = mul8u::a#0 [phi:mul8u::@3->mul8u::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // div16u8u
 // Divide unsigned 16-bit unsigned long dividend with a 8-bit unsigned char divisor
 // The 8-bit unsigned char remainder can be found in rem8u after the division
 // unsigned int div16u8u(__zp($10) unsigned int dividend, __zp(8) char divisor)
 div16u8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dividend = $10
     .label divisor = 8
     // unsigned char quotient_hi = divr8u(BYTE1(dividend), divisor, 0)
@@ -3081,10 +3902,15 @@ div16u8u: {
     // [51] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint_decimal
 // Print a unsigned int as DECIMAL
 // void print_uint_decimal(__zp($10) unsigned int w)
 print_uint_decimal: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $10
     // utoa(w, decimal_digits, DECIMAL)
     // [52] utoa::value#0 = print_uint_decimal::w#0 -- vwuz1=vwuz2 
@@ -3106,10 +3932,15 @@ print_uint_decimal: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [58] *print_char_cursor#1 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -3125,6 +3956,8 @@ print_char: {
     // [60] return 
     rts
 }
+  // code segment
+.segment Code
   // divr8u
 // Performs division on two 8 bit unsigned chars and an initial remainder
 // Returns dividend/divisor.
@@ -3132,6 +3965,9 @@ print_char: {
 // Implemented using simple binary division
 // __zp(6) char divr8u(__zp(7) char dividend, __zp(8) char divisor, __register(Y) char rem)
 divr8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dividend = 7
     .label quotient = 6
     .label return = 6
@@ -3213,6 +4049,8 @@ divr8u: {
     // [77] return 
     rts
 }
+  // code segment
+.segment Code
   // utoa
 // Converts unsigned number value to a string representing it in RADIX format.
 // If the leading digits are zero they are not included in the string.
@@ -3221,7 +4059,10 @@ divr8u: {
 // - radix : The radix to convert the number to (from the enum RADIX)
 // void utoa(__zp(2) unsigned int value, __zp(9) char *buffer, char radix)
 utoa: {
+    // constants
     .const max_digits = 5
+    // variables
+    // variables-zero-page
     .label value = 2
     .label digit_value = 4
     .label buffer = 9
@@ -3335,10 +4176,15 @@ utoa: {
     // [90] phi utoa::value#6 = utoa::value#1 [phi:utoa::@6->utoa::@4#2] -- register_copy 
     jmp __b4
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(9) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 9
     // [100] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
     // [100] phi print_char_cursor#1 = print_char_cursor#34 [phi:print_str->print_str::@1#0] -- register_copy 
@@ -3381,6 +4227,8 @@ print_str: {
     // [100] phi print_str::str#2 = print_str::str#0 [phi:print_str::@3->print_str::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // utoa_append
 // Used to convert a single digit of an unsigned number value to a string representation
 // Counts a single digit up from '0' as long as the value is larger than sub.
@@ -3392,6 +4240,9 @@ print_str: {
 // returns : the value reduced by sub * digit so that it is less than sub.
 // __zp(2) unsigned int utoa_append(__zp(9) char *buffer, __zp(2) unsigned int value, __zp(4) unsigned int sub)
 utoa_append: {
+    // constants
+    // variables
+    // variables-zero-page
     .label buffer = 9
     .label value = 2
     .label sub = 4
@@ -3441,31 +4292,125 @@ utoa_append: {
     // [107] phi utoa_append::value#2 = utoa_append::value#1 [phi:utoa_append::@2->utoa_append::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // The digits used for numbers
   DIGITS: .text "0123456789abcdef"
+.segment Data
   // Values of decimal digits
   RADIX_DECIMAL_VALUES: .word $2710, $3e8, $64, $a
+.segment Data
   // Digits used for storing the decimal unsigned int
   decimal_digits: .fill 6, 0
+.segment Data
   // Table that is filled with the primes we are finding
   PRIMES: .fill 2*$3e8, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int div16u8u::dividend#0 // dividend zp[2]:016 (0x10) 420.59999999999997
+char div16u8u::divisor#0 // divisor zp[1]:008 (0x08) 420.59999999999997
+char divr8u::$1 // reg byte a 2.0000002E7
+char divr8u::dividend#0 // dividend zp[1]:007 (0x07) 2500000.25
+char divr8u::dividend#1 // dividend zp[1]:007 (0x07) 1001.0
+char divr8u::dividend#2 // dividend zp[1]:007 (0x07) 667.3333333333334
+char divr8u::dividend#3 // dividend zp[1]:007 (0x07) 5001667.333333333
+char divr8u::dividend#5 // dividend zp[1]:007 (0x07) 12003.0
+char divr8u::divisor#0 // divisor zp[1]:008 (0x08) 2002.0
+char divr8u::divisor#1 // divisor zp[1]:008 (0x08) 1001.0
+char divr8u::divisor#6 // divisor zp[1]:008 (0x08) 1333466.933333333
+char divr8u::i#1 // reg byte x 1.50000015E7
+char divr8u::i#2 // reg byte x 1666666.8333333333
+char divr8u::quotient#1 // quotient zp[1]:006 (0x06) 1.50000015E7
+char divr8u::quotient#2 // quotient zp[1]:006 (0x06) 1.0000001E7
+char divr8u::quotient#3 // quotient zp[1]:006 (0x06) 2857143.1428571427
+char divr8u::rem#0 // reg byte y 1.0000001E7
+char divr8u::rem#1 // reg byte y 2.0000002E7
+char divr8u::rem#10 // reg byte y 11002.0
+char divr8u::rem#11 // reg byte y 1.0003334666666666E7
+char divr8u::rem#2 // reg byte y 2.0000002E7
+char divr8u::rem#4 // reg byte y 2002.0
+char divr8u::rem#5 // reg byte y 2.0010003E7
+char divr8u::rem#6 // reg byte y 1.0000001E7
+char divr8u::return#0 // return zp[1]:006 (0x06) 1.0000001E7
+unsigned int main::$0 // zp[2]:014 (0x0e) 22.0
+char main::$12 // reg byte a 11.0
+char main::$13 // reg byte x 50.5
+unsigned int main::$14 // zp[2]:002 (0x02) 22.0
+unsigned int *main::$15 // zp[2]:002 (0x02) 22.0
+char main::p#0 // reg byte a 16.5
+char mul8u::$1 // reg byte a 20002.0
+char mul8u::a#0 // reg byte x 10001.0
+char mul8u::a#1 // reg byte x 37.33333333333333
+char mul8u::a#2 // reg byte x 6684.166666666666
+char mul8u::b#0 // reg byte a 11.0
+unsigned int mul8u::mb#0 // mb zp[2]:002 (0x02) 202.0
+unsigned int mul8u::mb#1 // mb zp[2]:002 (0x02) 20002.0
+unsigned int mul8u::mb#2 // mb zp[2]:002 (0x02) 4300.571428571429
+unsigned int mul8u::res#1 // res zp[2]:014 (0x0e) 20002.0
+unsigned int mul8u::res#2 // res zp[2]:014 (0x0e) 5002.333333333333
+unsigned int mul8u::res#6 // res zp[2]:014 (0x0e) 10001.0
+unsigned int mul8u::return#2 // return zp[2]:014 (0x0e) 22.0
+unsigned int potential#1 // potential zp[2]:016 (0x10) 22.0
+unsigned int potential#10 // potential zp[2]:016 (0x10) 59.28571428571429
+unsigned int potential#11 // potential zp[2]:016 (0x10) 30.545454545454547
+unsigned int potential#15 // potential zp[2]:016 (0x10) 3.0
+unsigned int potential#2 // potential zp[2]:016 (0x10) 202.0
+unsigned int prime_idx#1 // prime_idx zp[2]:019 (0x13) 4.888888888888889
+unsigned int prime_idx#17 // prime_idx zp[2]:019 (0x13) 1.0
+char print_char::ch#0 // reg byte a 200002.0
+char print_char::ch#2 // reg byte a 1100002.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:011 (0x0b) 210100.40000000002
+char *print_char_cursor#17 // print_char_cursor zp[2]:011 (0x0b) 183335.50000000003
+char *print_char_cursor#34 // print_char_cursor zp[2]:011 (0x0b) 32.64516129032258
+char *print_str::str#0 // str zp[2]:009 (0x09) 200002.0
+char *print_str::str#2 // str zp[2]:009 (0x09) 100001.0
+unsigned int print_uint_decimal::w#0 // w zp[2]:016 (0x10) 112.0
+char rem8u#0 // reg byte y 1233.6666666666665
+char test_idx#1 // test_idx zp[1]:013 (0x0d) 101.0
+char test_idx#10 // test_idx zp[1]:013 (0x0d) 151.5
+char test_idx#7 // test_idx zp[1]:013 (0x0d) 60.599999999999994
+char test_last#1 // test_last zp[1]:018 (0x12) 22.0
+char test_last#13 // test_last zp[1]:018 (0x12) 4.888888888888889
+char test_last#19 // test_last zp[1]:018 (0x12) 6.380952380952381
+char utoa::$10 // reg byte a 200002.0
+char utoa::$11 // reg byte x 2002.0
+char *utoa::buffer#11 // buffer zp[2]:009 (0x09) 28714.714285714286
+char *utoa::buffer#14 // buffer zp[2]:009 (0x09) 150001.5
+char *utoa::buffer#4 // buffer zp[2]:009 (0x09) 2002.0
+char *utoa::buffer#5 // buffer zp[2]:009 (0x09) 200002.0
+char utoa::digit#1 // digit zp[1]:013 (0x0d) 200002.0
+char utoa::digit#2 // digit zp[1]:013 (0x0d) 28571.714285714286
+unsigned int utoa::digit_value#0 // digit_value zp[2]:004 (0x04) 60000.600000000006
+char utoa::started#2 // reg byte x 50000.5
+char utoa::started#4 // reg byte x 100001.0
+unsigned int utoa::value#0 // value zp[2]:002 (0x02) 551.0
+unsigned int utoa::value#1 // value zp[2]:002 (0x02) 100001.0
+unsigned int utoa::value#2 // value zp[2]:002 (0x02) 57286.42857142857
+unsigned int utoa::value#6 // value zp[2]:002 (0x02) 150001.5
+char *utoa_append::buffer#0 // buffer zp[2]:009 (0x09) 137500.25
+char utoa_append::digit#1 // reg byte x 1.000000001E9
+char utoa_append::digit#2 // reg byte x 1.0005000015E9
+unsigned int utoa_append::return#0 // return zp[2]:002 (0x02) 200002.0
+unsigned int utoa_append::sub#0 // sub zp[2]:004 (0x04) 3.333500005E8
+unsigned int utoa_append::value#0 // value zp[2]:002 (0x02) 366667.3333333334
+unsigned int utoa_append::value#1 // value zp[2]:002 (0x02) 2.000000002E9
+unsigned int utoa_append::value#2 // value zp[2]:002 (0x02) 5.0018333416666675E8
 
-zp[1]:18 [ test_last#13 test_last#19 test_last#1 ]
-zp[2]:19 [ prime_idx#17 prime_idx#1 ]
-zp[2]:16 [ potential#10 potential#1 potential#15 potential#11 potential#2 div16u8u::dividend#0 print_uint_decimal::w#0 ]
-zp[2]:14 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 main::$0 ]
-zp[1]:8 [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 div16u8u::divisor#0 ]
-zp[1]:7 [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
-zp[1]:6 [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
-zp[1]:13 [ utoa::digit#2 utoa::digit#1 test_idx#7 test_idx#10 test_idx#1 ]
-zp[2]:9 [ print_str::str#2 print_str::str#0 utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 utoa_append::buffer#0 ]
-zp[2]:11 [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ]
-zp[2]:2 [ main::$14 main::$15 utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ]
-zp[2]:4 [ utoa::digit_value#0 utoa_append::sub#0 ]
+zp[1]:018 (0x12) [ test_last#13 test_last#19 test_last#1 ]
+zp[2]:019 (0x13) [ prime_idx#17 prime_idx#1 ]
+zp[2]:016 (0x10) [ potential#10 potential#1 potential#15 potential#11 potential#2 div16u8u::dividend#0 print_uint_decimal::w#0 ]
+zp[2]:014 (0x0e) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 main::$0 ]
+zp[1]:008 (0x08) [ divr8u::divisor#6 divr8u::divisor#0 divr8u::divisor#1 div16u8u::divisor#0 ]
+zp[1]:007 (0x07) [ divr8u::dividend#3 divr8u::dividend#5 divr8u::dividend#1 divr8u::dividend#2 divr8u::dividend#0 ]
+zp[1]:006 (0x06) [ divr8u::quotient#3 divr8u::return#0 divr8u::quotient#1 divr8u::quotient#2 ]
+zp[1]:013 (0x0d) [ utoa::digit#2 utoa::digit#1 test_idx#7 test_idx#10 test_idx#1 ]
+zp[2]:009 (0x09) [ print_str::str#2 print_str::str#0 utoa::buffer#11 utoa::buffer#14 utoa::buffer#5 utoa::buffer#4 utoa_append::buffer#0 ]
+zp[2]:011 (0x0b) [ print_char_cursor#1 print_char_cursor#34 print_char_cursor#17 ]
+zp[2]:002 (0x02) [ main::$14 main::$15 utoa::value#2 utoa::value#6 utoa::value#0 utoa::value#1 utoa_append::value#2 utoa_append::value#0 utoa_append::value#1 utoa_append::return#0 mul8u::mb#2 mul8u::mb#0 mul8u::mb#1 ]
+zp[2]:004 (0x04) [ utoa::digit_value#0 utoa_append::sub#0 ]
 
 Maximum zeropage register consumed: 19 (0x13)
+
+

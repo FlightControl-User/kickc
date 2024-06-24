@@ -26,6 +26,8 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+__constant char main::a = 'a'
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'x'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = main::a
@@ -49,6 +51,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -81,9 +84,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the preprocessor
-// #define and #undef - expected output on screen is xa
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-2.prg", type="prg", segments="Program"]
@@ -93,12 +93,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// #define and #undef - expected output on screen is xa
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const a = 'a'
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = 'x' -- _deref_pbuc1=vbuc2 
     lda #'x'
     sta SCREEN
@@ -111,7 +123,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -120,6 +133,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+__constant char main::a = 'a'
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -127,9 +142,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Test the preprocessor
-// #define and #undef - expected output on screen is xa
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-2.prg", type="prg", segments="Program"]
@@ -139,12 +151,24 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// #define and #undef - expected output on screen is xa
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const a = 'a'
+    // variables
+    // variables-zero-page
     // SCREEN[0] = a
     // [0] *SCREEN = 'x' -- _deref_pbuc1=vbuc2 
     lda #'x'
@@ -158,10 +182,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

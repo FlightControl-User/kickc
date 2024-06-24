@@ -1,4 +1,3 @@
-// Test of simple enum - char values with increment
   // Commodore 64 PRG executable file
 .file [name="enum-2.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,13 +6,33 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const B = 'b'
+    // File Comments
+// Test of simple enum - char values with increment
+  // Global constants and variables
+
+    // constants
+  .label B = 'b'
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    // *SCREEN = letter
-    lda #B
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *main::SCREEN = B -- _deref_pbuc1=vbuc2 
+  lda #B
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

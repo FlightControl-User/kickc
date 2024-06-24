@@ -70,6 +70,38 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#13
+char idx#14
+char idx#15
+char idx#16
+char idx#17
+char idx#18
+char idx#2
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+__loadstore volatile char main::b
+__loadstore volatile unsigned long main::d
+__constant void *main::vb = (void *)&main::b
+__constant void *main::vd = (void *)&main::d
+__constant void *main::vw = (void *)&main::w
+__loadstore volatile unsigned int main::w
+void *print::ptr
+void *print::ptr#0
+void *print::ptr#1
+void *print::ptr#2
+void *print::ptr#3
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -110,6 +142,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main::@3
 CALL GRAPH
 Calls in [main] to print:3 print:5 print:7 
+Calls in [print] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [4] idx#19 = idx#14
@@ -153,6 +186,14 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
+char idx
+char idx#13 // 13.0
+char idx#14 // 2.5
+__loadstore volatile char main::b // 20.0
+__loadstore volatile unsigned long main::d // 20.0
+__loadstore volatile unsigned int main::w // 20.0
+void *print::ptr
+void *print::ptr#3
 
 Initial phi equivalence classes
 [ print::ptr#3 ]
@@ -166,43 +207,41 @@ Complete equivalence classes
 [ main::d ]
 [ main::w ]
 [ main::b ]
-Allocated zp[4]:2 [ main::d ]
-Allocated zp[2]:6 [ main::w ]
-Allocated zp[1]:8 [ main::b ]
-Allocated zp[1]:9 [ idx#13 idx#14 ]
-Allocated zp[2]:10 [ print::ptr#3 ]
+Allocated to zp[4]:002 (0x02) [ main::d ] // 20.0
+Allocated to zp[2]:006 (0x06) [ main::w ] // 20.0
+Allocated to zp[1]:008 (0x08) [ main::b ] // 20.0
+Allocated to zp[1]:009 (0x09) [ idx#13 idx#14 ] // 15.5
+Allocated to zp[2]:010 (0x0a) [ print::ptr#3 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::d = $12345678 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] main::w = $1234 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] main::b = $12 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] SCREEN[idx#13] = *((char *)print::ptr#3) [ idx#13 ] ( print:3 [ idx#13 ] { }  print:5 [ idx#13 ] { { idx#13 = idx#14 } }  print:7 [ idx#13 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ idx#13 idx#14 ]
-Removing always clobbered register reg byte y as potential for zp[1]:9 [ idx#13 idx#14 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ idx#13 idx#14 ]
+Removing always clobbered register reg byte y as potential for zp[1]:009 (0x09) [ idx#13 idx#14 ]
 Statement [0] main::d = $12345678 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] main::w = $1234 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] main::b = $12 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] SCREEN[idx#13] = *((char *)print::ptr#3) [ idx#13 ] ( print:3 [ idx#13 ] { }  print:5 [ idx#13 ] { { idx#13 = idx#14 } }  print:7 [ idx#13 ] { { idx#13 = idx#14 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:10 [ print::ptr#3 ] : zp[2]:10 , 
-Potential registers zp[1]:9 [ idx#13 idx#14 ] : zp[1]:9 , reg byte x , 
-Potential registers zp[4]:2 [ main::d ] : zp[4]:2 , 
-Potential registers zp[2]:6 [ main::w ] : zp[2]:6 , 
-Potential registers zp[1]:8 [ main::b ] : zp[1]:8 , 
+Potential registers zp[2]:010 (0x0a) [ print::ptr#3 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[1]:009 (0x09) [ idx#13 idx#14 ] : zp[1]:009 (0x09) , reg byte x , 
+Potential registers zp[4]:002 (0x02) [ main::d ] : zp[4]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ main::w ] : zp[2]:006 (0x06) , 
+Potential registers zp[1]:008 (0x08) [ main::b ] : zp[1]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 20: zp[4]:2 [ main::d ] 20: zp[2]:6 [ main::w ] 20: zp[1]:8 [ main::b ] 
-Uplift Scope [] 15.5: zp[1]:9 [ idx#13 idx#14 ] 
-Uplift Scope [print] 0: zp[2]:10 [ print::ptr#3 ] 
+Uplift Scope [main] 20: zp[4]:002 (0x02) [ main::d ] 20: zp[2]:006 (0x06) [ main::w ] 20: zp[1]:008 (0x08) [ main::b ] 
+Uplift Scope [] 15.5: zp[1]:009 (0x09) [ idx#13 idx#14 ] 
+Uplift Scope [print] 0: zp[2]:010 (0x0a) [ print::ptr#3 ] 
 
-Uplifting [main] best 132 combination zp[4]:2 [ main::d ] zp[2]:6 [ main::w ] zp[1]:8 [ main::b ] 
+Uplifting [main] best 132 combination zp[4]:002 (0x02) [ main::d ] zp[2]:006 (0x06) [ main::w ] zp[1]:008 (0x08) [ main::b ] 
 Uplifting [] best 123 combination reg byte x [ idx#13 idx#14 ] 
-Uplifting [print] best 123 combination zp[2]:10 [ print::ptr#3 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ main::b ]
-Uplifting [main] best 123 combination zp[1]:8 [ main::b ] 
-Allocated (was zp[2]:10) zp[2]:9 [ print::ptr#3 ]
+Uplifting [print] best 123 combination zp[2]:010 (0x0a) [ print::ptr#3 ] 
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::b ]
+Uplifting [main] best 123 combination zp[1]:008 (0x08) [ main::b ] 
+Re-allocated zp[2]:010 (0x0a) to zp[2]:009 (0x09) [ print::ptr#3 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test simple void pointer - void pointer function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-void-1.prg", type="prg", segments="Program"]
@@ -212,14 +251,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test simple void pointer - void pointer function
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label vb = b
     .label vw = w
     .label vd = d
+    // variables
+    // variables-zero-page
     .label d = 2
     .label w = 6
     .label b = 8
@@ -287,9 +337,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(9) void *ptr)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 9
     // [10] SCREEN[idx#13] = *((char *)print::ptr#3) -- pbuc1_derefidx_vbuxx=_deref_pbuz1 
     ldy #0
@@ -303,7 +358,8 @@ print: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -324,6 +380,18 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char idx
+char idx#13 // reg byte x 13.0
+char idx#14 // reg byte x 2.5
+__loadstore volatile char main::b // zp[1]:008 (0x08) 20.0
+__loadstore volatile unsigned long main::d // zp[4]:002 (0x02) 20.0
+__constant void *main::vb = (void *)&main::b
+__constant void *main::vd = (void *)&main::d
+__constant void *main::vw = (void *)&main::w
+__loadstore volatile unsigned int main::w // zp[2]:006 (0x06) 20.0
+void *print::ptr
+void *print::ptr#3 // ptr zp[2]:009 (0x09)
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -331,8 +399,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 111
 
-  // File Comments
-// Test simple void pointer - void pointer function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-void-1.prg", type="prg", segments="Program"]
@@ -342,14 +408,25 @@ Score: 111
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test simple void pointer - void pointer function
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label vb = b
     .label vw = w
     .label vd = d
+    // variables
+    // variables-zero-page
     .label d = 2
     .label w = 6
     .label b = 8
@@ -413,9 +490,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(9) void *ptr)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 9
     // SCREEN[idx++] = *((byte*)ptr)
     // [10] SCREEN[idx#13] = *((char *)print::ptr#3) -- pbuc1_derefidx_vbuxx=_deref_pbuz1 
@@ -430,14 +512,23 @@ print: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char idx#13 // reg byte x 13.0
+char idx#14 // reg byte x 2.5
+__loadstore volatile char main::b // zp[1]:008 (0x08) 20.0
+__loadstore volatile unsigned long main::d // zp[4]:002 (0x02) 20.0
+__loadstore volatile unsigned int main::w // zp[2]:006 (0x06) 20.0
+void *print::ptr#3 // ptr zp[2]:009 (0x09)
 
-zp[2]:9 [ print::ptr#3 ]
-zp[4]:2 [ main::d ]
-zp[2]:6 [ main::w ]
-zp[1]:8 [ main::b ]
+zp[2]:009 (0x09) [ print::ptr#3 ]
+zp[4]:002 (0x02) [ main::d ]
+zp[2]:006 (0x06) [ main::w ]
+zp[1]:008 (0x08) [ main::b ]
 
 Maximum zeropage register consumed: 9 (0x9)
+
+

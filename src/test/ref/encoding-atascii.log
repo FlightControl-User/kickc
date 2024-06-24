@@ -27,6 +27,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+__constant char TEXT[] = "hello, world!
+"at
 
 Adding number conversion cast (unumber) $d in SCREEN[0] = TEXT[$d]
 Adding number conversion cast (unumber) 0 in SCREEN[0] = TEXT[(unumber)$d]
@@ -55,6 +58,7 @@ Consolidated array index constant in *(TEXT+$d)
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -89,8 +93,6 @@ Uplifting [main] best 23 combination
 Uplifting [] best 23 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests ATASCII encoding
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="encoding-atascii.prg", type="prg", segments="Program"]
@@ -100,11 +102,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests ATASCII encoding
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *(TEXT+$d) -- _deref_pbuc1=_deref_pbuc2 
     lda TEXT+$d
     sta SCREEN
@@ -118,10 +131,11 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text @"hello, world!\$9b"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -130,6 +144,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+__constant char TEXT[] = "hello, world!
+"at
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -137,8 +154,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 20
 
-  // File Comments
-// Tests ATASCII encoding
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="encoding-atascii.prg", type="prg", segments="Program"]
@@ -148,11 +163,22 @@ Score: 20
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests ATASCII encoding
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = TEXT[13]
     // [0] *SCREEN = *(TEXT+$d) -- _deref_pbuc1=_deref_pbuc2 
     lda TEXT+$d
@@ -167,13 +193,16 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text @"hello, world!\$9b"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

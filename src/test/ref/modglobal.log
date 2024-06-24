@@ -102,6 +102,72 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SCREEN[$100] = (char *)$400
+char cnt
+char cnt#0
+char cnt#1
+char cnt#10
+char cnt#11
+char cnt#12
+char cnt#13
+char cnt#14
+char cnt#15
+char cnt#16
+char cnt#17
+char cnt#2
+char cnt#3
+char cnt#4
+char cnt#5
+char cnt#6
+char cnt#7
+char cnt#8
+char cnt#9
+char cnt2
+char cnt2#0
+char cnt2#1
+char cnt2#10
+char cnt2#11
+char cnt2#12
+char cnt2#13
+char cnt2#14
+char cnt2#15
+char cnt2#16
+char cnt2#2
+char cnt2#3
+char cnt2#4
+char cnt2#5
+char cnt2#6
+char cnt2#7
+char cnt2#8
+char cnt2#9
+char cnt3
+char cnt3#0
+char cnt3#1
+char cnt3#10
+char cnt3#11
+char cnt3#12
+char cnt3#13
+char cnt3#14
+char cnt3#15
+char cnt3#16
+char cnt3#2
+char cnt3#3
+char cnt3#4
+char cnt3#5
+char cnt3#6
+char cnt3#7
+char cnt3#8
+char cnt3#9
+char inccnt::return
+char inccnt::return#0
+char inccnt::return#1
+char inccnt::return#2
+char inccnt::return#3
+char inccnt::return#4
+char inccnt::return#5
+char inccnt::return#6
+char main::$0
+char main::$1
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
 Adding number conversion cast (unumber) 1 in SCREEN[1] = main::$1
@@ -180,6 +246,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to inccnt:1 inccnt:9 
+Calls in [inccnt] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [6] cnt#18 = cnt#1
@@ -229,6 +296,22 @@ inccnt::@return: scope:[inccnt]  from inccnt
 
 
 VARIABLE REGISTER WEIGHTS
+char cnt
+char cnt#1 // 4.0
+char cnt#12 // 13.0
+char cnt#13 // 2.666666666666667
+char cnt2
+char cnt2#11 // 6.5
+char cnt2#12 // 1.1538461538461537
+char cnt3
+char cnt3#11 // 4.333333333333333
+char cnt3#12 // 1.1538461538461537
+char inccnt::return
+char inccnt::return#0 // 4.0
+char inccnt::return#1 // 4.0
+char inccnt::return#2 // 3.75
+char main::$0 // 4.0
+char main::$1 // 4.0
 
 Initial phi equivalence classes
 [ cnt#12 cnt#1 ]
@@ -250,41 +333,40 @@ Complete equivalence classes
 [ main::$1 ]
 [ cnt#13 ]
 [ inccnt::return#2 ]
-Allocated zp[1]:2 [ cnt#12 cnt#1 ]
-Allocated zp[1]:3 [ cnt2#11 cnt2#12 ]
-Allocated zp[1]:4 [ cnt3#11 cnt3#12 ]
-Allocated zp[1]:5 [ inccnt::return#0 ]
-Allocated zp[1]:6 [ main::$0 ]
-Allocated zp[1]:7 [ inccnt::return#1 ]
-Allocated zp[1]:8 [ main::$1 ]
-Allocated zp[1]:9 [ inccnt::return#2 ]
-Allocated zp[1]:10 [ cnt#13 ]
+Allocated to zp[1]:002 (0x02) [ cnt#12 cnt#1 ] // 17.0
+Allocated to zp[1]:003 (0x03) [ cnt2#11 cnt2#12 ] // 7.653846153846153
+Allocated to zp[1]:004 (0x04) [ cnt3#11 cnt3#12 ] // 5.487179487179487
+Allocated to zp[1]:005 (0x05) [ inccnt::return#0 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ main::$0 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ inccnt::return#1 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ main::$1 ] // 4.0
+Allocated to zp[1]:009 (0x09) [ inccnt::return#2 ] // 3.75
+Allocated to zp[1]:010 (0x0a) [ cnt#13 ] // 2.666666666666667
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ cnt#12 cnt#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ cnt2#11 cnt2#12 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ cnt3#11 cnt3#12 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ inccnt::return#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ inccnt::return#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$1 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ cnt#13 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ inccnt::return#2 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ cnt#12 cnt#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ cnt2#11 cnt2#12 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ cnt3#11 cnt3#12 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ inccnt::return#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ inccnt::return#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::$1 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ cnt#13 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ inccnt::return#2 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 17: zp[1]:2 [ cnt#12 cnt#1 ] 7.65: zp[1]:3 [ cnt2#11 cnt2#12 ] 5.49: zp[1]:4 [ cnt3#11 cnt3#12 ] 2.67: zp[1]:10 [ cnt#13 ] 
-Uplift Scope [inccnt] 4: zp[1]:5 [ inccnt::return#0 ] 4: zp[1]:7 [ inccnt::return#1 ] 3.75: zp[1]:9 [ inccnt::return#2 ] 
-Uplift Scope [main] 4: zp[1]:6 [ main::$0 ] 4: zp[1]:8 [ main::$1 ] 
+Uplift Scope [] 17: zp[1]:002 (0x02) [ cnt#12 cnt#1 ] 7.65: zp[1]:003 (0x03) [ cnt2#11 cnt2#12 ] 5.49: zp[1]:004 (0x04) [ cnt3#11 cnt3#12 ] 2.67: zp[1]:010 (0x0a) [ cnt#13 ] 
+Uplift Scope [inccnt] 4: zp[1]:005 (0x05) [ inccnt::return#0 ] 4: zp[1]:007 (0x07) [ inccnt::return#1 ] 3.75: zp[1]:009 (0x09) [ inccnt::return#2 ] 
+Uplift Scope [main] 4: zp[1]:006 (0x06) [ main::$0 ] 4: zp[1]:008 (0x08) [ main::$1 ] 
 
-Uplifting [] best 112 combination reg byte a [ cnt#12 cnt#1 ] reg byte y [ cnt2#11 cnt2#12 ] reg byte x [ cnt3#11 cnt3#12 ] zp[1]:10 [ cnt#13 ] 
+Uplifting [] best 112 combination reg byte a [ cnt#12 cnt#1 ] reg byte y [ cnt2#11 cnt2#12 ] reg byte x [ cnt3#11 cnt3#12 ] zp[1]:010 (0x0a) [ cnt#13 ] 
 Limited combination testing to 100 combinations of 256 possible.
 Uplifting [inccnt] best 91 combination reg byte a [ inccnt::return#0 ] reg byte a [ inccnt::return#1 ] reg byte a [ inccnt::return#2 ] 
 Uplifting [main] best 79 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ cnt#13 ]
-Uplifting [] best 79 combination zp[1]:10 [ cnt#13 ] 
-Allocated (was zp[1]:10) zp[1]:2 [ cnt#13 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ cnt#13 ]
+Uplifting [] best 79 combination zp[1]:010 (0x0a) [ cnt#13 ] 
+Re-allocated zp[1]:010 (0x0a) to zp[1]:002 (0x02) [ cnt#13 ] // 2.666666666666667
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="modglobal.prg", type="prg", segments="Program"]
@@ -294,12 +376,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label cnt = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call inccnt
     // [13] phi from main to inccnt [phi:main->inccnt]
   inccnt_from_main:
@@ -345,8 +437,14 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // inccnt
+// __register(A) char inccnt()
 inccnt: {
+    // constants
+    // variables
+    // variables-zero-page
     // [14] cnt#13 = ++ cnt#12 -- vbuz1=_inc_vbuaa 
     clc
     adc #1
@@ -363,7 +461,8 @@ inccnt: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -383,6 +482,23 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char SCREEN[$100] = (char *) 1024
+char cnt
+char cnt#1 // reg byte a 4.0
+char cnt#12 // reg byte a 13.0
+char cnt#13 // cnt zp[1]:002 (0x02) 2.666666666666667
+char cnt2
+char cnt2#11 // reg byte y 6.5
+char cnt2#12 // reg byte y 1.1538461538461537
+char cnt3
+char cnt3#11 // reg byte x 4.333333333333333
+char cnt3#12 // reg byte x 1.1538461538461537
+char inccnt::return
+char inccnt::return#0 // reg byte a 4.0
+char inccnt::return#1 // reg byte a 4.0
+char inccnt::return#2 // reg byte a 3.75
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -390,7 +506,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 64
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="modglobal.prg", type="prg", segments="Program"]
@@ -400,12 +515,22 @@ Score: 64
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label cnt = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // inccnt()
     // [1] call inccnt
     // [13] phi from main to inccnt [phi:main->inccnt]
@@ -453,8 +578,14 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // inccnt
+// __register(A) char inccnt()
 inccnt: {
+    // constants
+    // variables
+    // variables-zero-page
     // ++cnt;
     // [14] cnt#13 = ++ cnt#12 -- vbuz1=_inc_vbuaa 
     clc
@@ -473,11 +604,26 @@ inccnt: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char cnt#1 // reg byte a 4.0
+char cnt#12 // reg byte a 13.0
+char cnt#13 // cnt zp[1]:002 (0x02) 2.666666666666667
+char cnt2#11 // reg byte y 6.5
+char cnt2#12 // reg byte y 1.1538461538461537
+char cnt3#11 // reg byte x 4.333333333333333
+char cnt3#12 // reg byte x 1.1538461538461537
+char inccnt::return#0 // reg byte a 4.0
+char inccnt::return#1 // reg byte a 4.0
+char inccnt::return#2 // reg byte a 3.75
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
 
-zp[1]:2 [ cnt#13 ]
+zp[1]:002 (0x02) [ cnt#13 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

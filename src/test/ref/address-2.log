@@ -33,6 +33,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__loadstore char i // !mem[-1]:8192
+bool main::$0
 
 Adding number conversion cast (unumber) 7 in main::$0 = i < 7
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -49,6 +52,7 @@ Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -91,6 +95,7 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char i // !mem[-1]:8192 84.49999999999999
 
 Initial phi equivalence classes
 Added variable i to live range equivalence class [ i ]
@@ -114,9 +119,6 @@ Attempting to uplift remaining variables inmem[1]:8192 [ i ]
 Uplifting [] best 405 combination mem[1]:8192 [ i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that address vars are turned into load/store and located at hardcoded addresses
-// Hard-coded mainmem-page address - global variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-2.prg", type="prg", segments="Program"]
@@ -126,12 +128,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that address vars are turned into load/store and located at hardcoded addresses
+// Hard-coded mainmem-page address - global variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
   .label i = $2000
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -153,8 +167,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -177,7 +197,8 @@ main: {
     inc i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -196,6 +217,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore char i // !mem[-1]:8192 mem[1]:8192 84.49999999999999
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -203,9 +226,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 309
 
-  // File Comments
-// Test that address vars are turned into load/store and located at hardcoded addresses
-// Hard-coded mainmem-page address - global variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-2.prg", type="prg", segments="Program"]
@@ -215,12 +235,24 @@ Score: 309
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that address vars are turned into load/store and located at hardcoded addresses
+// Hard-coded mainmem-page address - global variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
   .label i = $2000
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // char __address(0x2000) i = 3
     // [1] i = 3 -- vbum1=vbuc1 
@@ -235,8 +267,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // while(i<7)
@@ -260,10 +298,13 @@ main: {
     inc i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

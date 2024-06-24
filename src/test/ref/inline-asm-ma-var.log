@@ -33,6 +33,14 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+__loadstore volatile char main::value
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -56,6 +64,7 @@ Inlining constant with var siblings main::i#0
 Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -82,6 +91,10 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 11.0
+__loadstore volatile char main::value // 4.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -89,32 +102,30 @@ Added variable main::value to live range equivalence class [ main::value ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::value ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::value ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 33.0
+Allocated to zp[1]:003 (0x03) [ main::value ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::value = 0 [ main::value ] (  [ main::value ] { }  ) always clobbers reg byte a 
 Statement [4] main::value = main::value + main::i#2 [ main::value main::i#2 ] (  [ main::value main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement asm { lda#$55 eorvalue staSCREEN  } always clobbers reg byte a 
 Statement [0] main::value = 0 [ main::value ] (  [ main::value ] { }  ) always clobbers reg byte a 
 Statement [4] main::value = main::value + main::i#2 [ main::value main::i#2 ] (  [ main::value main::i#2 ] { }  ) always clobbers reg byte a 
 Statement asm { lda#$55 eorvalue staSCREEN  } always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::value ] : zp[1]:3 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::value ] : zp[1]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::i#2 main::i#1 ] 4: zp[1]:3 [ main::value ] 
+Uplift Scope [main] 33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 4: zp[1]:003 (0x03) [ main::value ] 
 Uplift Scope [] 
 
-Uplifting [main] best 386 combination reg byte x [ main::i#2 main::i#1 ] zp[1]:3 [ main::value ] 
+Uplifting [main] best 386 combination reg byte x [ main::i#2 main::i#1 ] zp[1]:003 (0x03) [ main::value ] 
 Uplifting [] best 386 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ main::value ]
-Uplifting [main] best 386 combination zp[1]:3 [ main::value ] 
-Allocated (was zp[1]:3) zp[1]:2 [ main::value ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ main::value ]
+Uplifting [main] best 386 combination zp[1]:003 (0x03) [ main::value ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ main::value ] // 4.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test access to __ma variable from inline ASM
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-ma-var.prg", type="prg", segments="Program"]
@@ -124,11 +135,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test access to __ma variable from inline ASM
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label value = 2
     // [0] main::value = 0 -- vbuz1=vbuc1 
     lda #0
@@ -166,7 +188,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -179,6 +202,11 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction ldx #0 with TAX
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 11.0
+__loadstore volatile char main::value // zp[1]:002 (0x02) 4.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -186,8 +214,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 326
 
-  // File Comments
-// Test access to __ma variable from inline ASM
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-ma-var.prg", type="prg", segments="Program"]
@@ -197,11 +223,22 @@ Score: 326
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test access to __ma variable from inline ASM
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label value = 2
     // __ma char value = 0
     // [0] main::value = 0 -- vbuz1=vbuc1 
@@ -240,11 +277,17 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 11.0
+__loadstore volatile char main::value // zp[1]:002 (0x02) 4.0
 
-zp[1]:2 [ main::value ]
+zp[1]:002 (0x02) [ main::value ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

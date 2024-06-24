@@ -30,6 +30,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+bool main::$0
+char main::i // !reg byte z
+char main::i#0 // !reg byte z
+char main::i#1 // !reg byte z
+char main::i#2 // !reg byte z
+char main::i#3 // !reg byte z
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::i#2 < $64
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -54,6 +61,7 @@ Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::i#4 = main::i#1
@@ -80,6 +88,9 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i // !reg byte z
+char main::i#1 // !reg byte z 22.0
+char main::i#2 // !reg byte z 18.333333333333332
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -98,9 +109,6 @@ Uplifting [main] best 251 combination reg byte z [ main::i#2 main::i#1 ]
 Uplifting [] best 251 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the 65CE02 CPU
-// A program that uses 65CE02 instructions
   // Upstart
 .cpu _65ce02
   // Commodore 64 PRG executable file
@@ -111,11 +119,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the 65CE02 CPU
+// A program that uses 65CE02 instructions
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuzz=vbuc1 
@@ -144,7 +164,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -156,6 +177,10 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char main::i // !reg byte z
+char main::i#1 // !reg byte z 22.0
+char main::i#2 // !reg byte z 18.333333333333332
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -163,9 +188,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 191
 
-  // File Comments
-// Test the 65CE02 CPU
-// A program that uses 65CE02 instructions
   // Upstart
 .cpu _65ce02
   // Commodore 64 PRG executable file
@@ -176,11 +198,23 @@ Score: 191
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the 65CE02 CPU
+// A program that uses 65CE02 instructions
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuzz=vbuc1 
     ldz #0
@@ -208,10 +242,15 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // !reg byte z 22.0
+char main::i#2 // !reg byte z 18.333333333333332
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

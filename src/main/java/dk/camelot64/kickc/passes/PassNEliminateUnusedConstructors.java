@@ -36,11 +36,13 @@ public class PassNEliminateUnusedConstructors extends Pass2SsaOptimization {
             for(Statement statement : block.getStatements()) {
                if(statement instanceof StatementCalling) {
                   final ProcedureRef procedureRef = ((StatementCalling) statement).getProcedure();
-                  final Procedure procedure = getProgramScope().getProcedure(procedureRef);
-                  if(procedure.isConstructor()) {
-                     // This is a constructor call!
-                     if(!allConstructors.contains(procedureRef)) {
-                        unusedConstructors.add(procedureRef);
+                  if(procedureRef != null) {
+                     final Procedure procedure = getProgramScope().getProcedure(procedureRef);
+                     if (procedure.isConstructor()) {
+                        // This is a constructor call!
+                        if (!allConstructors.contains(procedureRef)) {
+                           unusedConstructors.add(procedureRef);
+                        }
                      }
                   }
                }

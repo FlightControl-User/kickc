@@ -1,4 +1,3 @@
-// Support for '\0' literal character
   // Commodore 64 PRG executable file
 .file [name="string-escapes-8.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,12 +6,32 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Support for '\0' literal character
+  // Global constants and variables
+
+    // constants
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[0] = '\0'
-    lda #'@'
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = '@' -- _deref_pbuc1=vbuc2 
+  lda #'@'
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

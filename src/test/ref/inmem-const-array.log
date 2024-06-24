@@ -42,6 +42,27 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant const char GREEN = 5
+__constant const char RED = 2
+__constant const char WHITE = 1
+bool main::$0
+bool main::$1
+bool main::$2
+__constant char *main::cols = (char *)$d800
+__constant char main::colseq[] = { WHITE, RED, GREEN }
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::j#3
+char main::j#4
+__constant char *main::screen = (char *)$400
 
 Adding number conversion cast (unumber) 3 in main::$0 = main::j#1 == 3
 Adding number conversion cast (unumber) 0 in main::j#2 = 0
@@ -94,6 +115,7 @@ Added new block during phi lifting main::@5(between main::@1 and main::@2)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [11] main::i#5 = main::i#1
@@ -134,6 +156,13 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 6.285714285714286
+char main::j
+char main::j#1 // 11.0
+char main::j#3 // 11.0
+char main::j#4 // 7.333333333333333
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -141,27 +170,26 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::j#3 main::j#4 main::j#1 ]
-Allocated zp[1]:2 [ main::j#3 main::j#4 main::j#1 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ] // 29.333333333333332
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 22.785714285714285
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::screen[main::i#2] = '*' [ main::i#2 main::j#3 ] (  [ main::i#2 main::j#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::j#3 main::j#4 main::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ]
 Statement [3] main::cols[main::i#2] = main::colseq[main::j#3] [ main::i#2 main::j#3 ] (  [ main::i#2 main::j#3 ] { }  ) always clobbers reg byte a 
 Statement [2] main::screen[main::i#2] = '*' [ main::i#2 main::j#3 ] (  [ main::i#2 main::j#3 ] { }  ) always clobbers reg byte a 
 Statement [3] main::cols[main::i#2] = main::colseq[main::j#3] [ main::i#2 main::j#3 ] (  [ main::i#2 main::j#3 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ main::j#3 main::j#4 main::j#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 29.33: zp[1]:2 [ main::j#3 main::j#4 main::j#1 ] 22.79: zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 29.33: zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ] 22.79: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 541 combination reg byte y [ main::j#3 main::j#4 main::j#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 541 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inmem-const-array.prg", type="prg", segments="Program"]
@@ -171,15 +199,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const WHITE = 1
-  .const RED = 2
-  .const GREEN = 5
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label WHITE = 1
+  .label RED = 2
+  .label GREEN = 5
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
     .label cols = $d800
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::j#3 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -234,7 +272,8 @@ main: {
   .segment Data
     colseq: .byte WHITE, RED, GREEN
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -258,6 +297,19 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant const char GREEN = 5
+__constant const char RED = 2
+__constant const char WHITE = 1
+__constant char *main::cols = (char *) 55296
+__constant char main::colseq[] = { WHITE, RED, GREEN }
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 6.285714285714286
+char main::j
+char main::j#1 // reg byte y 11.0
+char main::j#3 // reg byte y 11.0
+char main::j#4 // reg byte y 7.333333333333333
+__constant char *main::screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -265,7 +317,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 361
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inmem-const-array.prg", type="prg", segments="Program"]
@@ -275,15 +326,25 @@ Score: 361
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const WHITE = 1
-  .const RED = 2
-  .const GREEN = 5
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label WHITE = 1
+  .label RED = 2
+  .label GREEN = 5
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
     .label cols = $d800
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::j#3 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -330,10 +391,18 @@ main: {
   .segment Data
     colseq: .byte WHITE, RED, GREEN
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 6.285714285714286
+char main::j#1 // reg byte y 11.0
+char main::j#3 // reg byte y 11.0
+char main::j#4 // reg byte y 7.333333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

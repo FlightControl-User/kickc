@@ -108,6 +108,66 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_POINT_X = 0
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant struct Point * const SCREEN = (struct Point *)$400
+__constant char SIZEOF_STRUCT_POINT = 2
+bool get::$0
+bool get::$1
+char *get::$10
+char *get::$11
+char *get::$12
+char *get::$13
+char *get::$2
+char *get::$3
+char *get::$4
+char *get::$5
+char *get::$6
+char *get::$7
+char *get::$8
+char *get::$9
+char get::i
+char get::i#0
+char get::i#1
+char get::i#2
+char get::i#3
+struct Point get::return
+struct Point get::return#0
+struct Point get::return#1
+struct Point get::return#2
+struct Point get::return#3
+char get::return_x
+char get::return_x#0
+char get::return_x#1
+char get::return_x#2
+char get::return_x#3
+char get::return_x#4
+char get::return_x#5
+char get::return_x#6
+char get::return_x#7
+char get::return_y
+char get::return_y#0
+char get::return_y#1
+char get::return_y#2
+char get::return_y#3
+char get::return_y#4
+char get::return_y#5
+char get::return_y#6
+char get::return_y#7
+char main::$0_x
+char main::$0_y
+char main::$1_x
+char main::$1_y
+bool main::$2
+char main::$3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+__constant struct Point *p0 = (struct Point *)$a000
+__constant struct Point *p1 = (struct Point *)$b000
+__constant struct Point *p2 = (struct Point *)$e000
 
 Adding number conversion cast (unumber) 0 in get::i#0 = 0
 Adding number conversion cast (unumber) 0 in get::$0 = get::i#2 == 0
@@ -220,6 +280,7 @@ Added new block during phi lifting main::@4(between main::@3 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to get:1 get:11 
+Calls in [get] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [10] get::i#4 = get::i#1
@@ -297,6 +358,32 @@ get::@1: scope:[get]  from get
 
 
 VARIABLE REGISTER WEIGHTS
+char get::i
+char get::i#1 // 22.0
+char get::i#2 // 106.5
+struct Point get::return
+char get::return_x
+char get::return_x#0 // 2.0
+char get::return_x#1 // 11.0
+char get::return_x#2 // 101.0
+char get::return_x#3 // 101.0
+char get::return_x#4 // 101.0
+char get::return_x#7 // 79.0
+char get::return_y
+char get::return_y#0 // 2.0
+char get::return_y#1 // 11.0
+char get::return_y#2 // 202.0
+char get::return_y#3 // 202.0
+char get::return_y#4 // 202.0
+char get::return_y#7 // 52.66666666666666
+char main::$0_x // 2.0
+char main::$0_y // 2.0
+char main::$1_x // 7.333333333333333
+char main::$1_y // 7.333333333333333
+char main::$3 // 16.5
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 4.4
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -326,76 +413,74 @@ Complete equivalence classes
 [ main::$1_x ]
 [ main::$1_y ]
 [ main::$3 ]
-Allocated zp[1]:2 [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ]
-Allocated zp[1]:3 [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ]
-Allocated zp[1]:4 [ get::i#2 get::i#1 ]
-Allocated zp[1]:5 [ main::i#2 main::i#1 ]
-Allocated zp[1]:6 [ main::$3 ]
-Allocated zp[1]:7 [ get::return_x#1 ]
-Allocated zp[1]:8 [ get::return_y#1 ]
-Allocated zp[1]:9 [ main::$1_x ]
-Allocated zp[1]:10 [ main::$1_y ]
-Allocated zp[1]:11 [ get::return_x#0 ]
-Allocated zp[1]:12 [ get::return_y#0 ]
-Allocated zp[1]:13 [ main::$0_x ]
-Allocated zp[1]:14 [ main::$0_y ]
+Allocated to zp[1]:002 (0x02) [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] // 658.6666666666666
+Allocated to zp[1]:003 (0x03) [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] // 382.0
+Allocated to zp[1]:004 (0x04) [ get::i#2 get::i#1 ] // 128.5
+Allocated to zp[1]:005 (0x05) [ main::i#2 main::i#1 ] // 20.9
+Allocated to zp[1]:006 (0x06) [ main::$3 ] // 16.5
+Allocated to zp[1]:007 (0x07) [ get::return_x#1 ] // 11.0
+Allocated to zp[1]:008 (0x08) [ get::return_y#1 ] // 11.0
+Allocated to zp[1]:009 (0x09) [ main::$1_x ] // 7.333333333333333
+Allocated to zp[1]:010 (0x0a) [ main::$1_y ] // 7.333333333333333
+Allocated to zp[1]:011 (0x0b) [ get::return_x#0 ] // 2.0
+Allocated to zp[1]:012 (0x0c) [ get::return_y#0 ] // 2.0
+Allocated to zp[1]:013 (0x0d) [ main::$0_x ] // 2.0
+Allocated to zp[1]:014 (0x0e) [ main::$0_y ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [15] main::$3 = main::i#2 << 1 [ main::i#2 main::$1_x main::$1_y main::$3 ] (  [ main::i#2 main::$1_x main::$1_y main::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ main::$1_x ]
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ main::$1_y ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ main::$1_x ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ main::$1_y ]
 Statement [16] ((char *)SCREEN)[main::$3] = main::$1_x [ main::i#2 main::$1_y main::$3 ] (  [ main::i#2 main::$1_y main::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ main::$3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ main::$3 ]
 Statement [17] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = main::$1_y [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [15] main::$3 = main::i#2 << 1 [ main::i#2 main::$1_x main::$1_y main::$3 ] (  [ main::i#2 main::$1_x main::$1_y main::$3 ] { }  ) always clobbers reg byte a 
 Statement [16] ((char *)SCREEN)[main::$3] = main::$1_x [ main::i#2 main::$1_y main::$3 ] (  [ main::i#2 main::$1_y main::$3 ] { }  ) always clobbers reg byte a 
 Statement [17] ((char *)SCREEN+OFFSET_STRUCT_POINT_Y)[main::$3] = main::$1_y [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:5 [ main::i#2 main::i#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ get::i#2 get::i#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ get::return_x#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ get::return_y#0 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ main::$0_x ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ main::$0_y ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ get::return_x#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ get::return_y#1 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::$1_x ] : zp[1]:9 , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::$1_y ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$3 ] : zp[1]:6 , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::i#2 main::i#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ get::i#2 get::i#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ get::return_x#0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ get::return_y#0 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ main::$0_x ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ main::$0_y ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ get::return_x#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ get::return_y#1 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::$1_x ] : zp[1]:009 (0x09) , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::$1_y ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$3 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [get] 658.67: zp[1]:2 [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] 382: zp[1]:3 [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] 128.5: zp[1]:4 [ get::i#2 get::i#1 ] 11: zp[1]:7 [ get::return_x#1 ] 11: zp[1]:8 [ get::return_y#1 ] 2: zp[1]:11 [ get::return_x#0 ] 2: zp[1]:12 [ get::return_y#0 ] 
-Uplift Scope [main] 20.9: zp[1]:5 [ main::i#2 main::i#1 ] 16.5: zp[1]:6 [ main::$3 ] 7.33: zp[1]:9 [ main::$1_x ] 7.33: zp[1]:10 [ main::$1_y ] 2: zp[1]:13 [ main::$0_x ] 2: zp[1]:14 [ main::$0_y ] 
+Uplift Scope [get] 658.67: zp[1]:002 (0x02) [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] 382: zp[1]:003 (0x03) [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] 128.5: zp[1]:004 (0x04) [ get::i#2 get::i#1 ] 11: zp[1]:007 (0x07) [ get::return_x#1 ] 11: zp[1]:008 (0x08) [ get::return_y#1 ] 2: zp[1]:011 (0x0b) [ get::return_x#0 ] 2: zp[1]:012 (0x0c) [ get::return_y#0 ] 
+Uplift Scope [main] 20.9: zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 16.5: zp[1]:006 (0x06) [ main::$3 ] 7.33: zp[1]:009 (0x09) [ main::$1_x ] 7.33: zp[1]:010 (0x0a) [ main::$1_y ] 2: zp[1]:013 (0x0d) [ main::$0_x ] 2: zp[1]:014 (0x0e) [ main::$0_y ] 
 Uplift Scope [Point] 
 Uplift Scope [] 
 
-Uplifting [get] best 853 combination reg byte x [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] reg byte a [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] reg byte a [ get::i#2 get::i#1 ] reg byte a [ get::return_x#1 ] zp[1]:8 [ get::return_y#1 ] zp[1]:11 [ get::return_x#0 ] zp[1]:12 [ get::return_y#0 ] 
+Uplifting [get] best 853 combination reg byte x [ get::return_y#7 get::return_y#2 get::return_y#3 get::return_y#4 ] reg byte a [ get::return_x#7 get::return_x#2 get::return_x#3 get::return_x#4 ] reg byte a [ get::i#2 get::i#1 ] reg byte a [ get::return_x#1 ] zp[1]:008 (0x08) [ get::return_y#1 ] zp[1]:011 (0x0b) [ get::return_x#0 ] zp[1]:012 (0x0c) [ get::return_y#0 ] 
 Limited combination testing to 100 combinations of 16384 possible.
-Uplifting [main] best 673 combination reg byte y [ main::i#2 main::i#1 ] reg byte x [ main::$3 ] zp[1]:9 [ main::$1_x ] zp[1]:10 [ main::$1_y ] zp[1]:13 [ main::$0_x ] zp[1]:14 [ main::$0_y ] 
+Uplifting [main] best 673 combination reg byte y [ main::i#2 main::i#1 ] reg byte x [ main::$3 ] zp[1]:009 (0x09) [ main::$1_x ] zp[1]:010 (0x0a) [ main::$1_y ] zp[1]:013 (0x0d) [ main::$0_x ] zp[1]:014 (0x0e) [ main::$0_y ] 
 Limited combination testing to 100 combinations of 1296 possible.
 Uplifting [Point] best 673 combination 
 Uplifting [] best 673 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ get::return_y#1 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ get::return_y#1 ]
 Uplifting [get] best 613 combination reg byte x [ get::return_y#1 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ main::$1_x ]
-Uplifting [main] best 613 combination zp[1]:9 [ main::$1_x ] 
-Attempting to uplift remaining variables inzp[1]:10 [ main::$1_y ]
-Uplifting [main] best 613 combination zp[1]:10 [ main::$1_y ] 
-Attempting to uplift remaining variables inzp[1]:11 [ get::return_x#0 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ main::$1_x ]
+Uplifting [main] best 613 combination zp[1]:009 (0x09) [ main::$1_x ] 
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ main::$1_y ]
+Uplifting [main] best 613 combination zp[1]:010 (0x0a) [ main::$1_y ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ get::return_x#0 ]
 Uplifting [get] best 607 combination reg byte a [ get::return_x#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ get::return_y#0 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ get::return_y#0 ]
 Uplifting [get] best 601 combination reg byte x [ get::return_y#0 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ main::$0_x ]
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ main::$0_x ]
 Uplifting [main] best 595 combination reg byte a [ main::$0_x ] 
-Attempting to uplift remaining variables inzp[1]:14 [ main::$0_y ]
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ main::$0_y ]
 Uplifting [main] best 589 combination reg byte x [ main::$0_y ] 
-Allocated (was zp[1]:9) zp[1]:2 [ main::$1_x ]
-Allocated (was zp[1]:10) zp[1]:3 [ main::$1_y ]
+Re-allocated zp[1]:009 (0x09) to zp[1]:002 (0x02) [ main::$1_x ] // 7.333333333333333
+Re-allocated zp[1]:010 (0x0a) to zp[1]:003 (0x03) [ main::$1_y ] // 7.333333333333333
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem with returning a dereferenced pointer to a struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-16.prg", type="prg", segments="Program"]
@@ -405,15 +490,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with returning a dereferenced pointer to a struct
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
   .label p0 = $a000
   .label p1 = $b000
   .label p2 = $e000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__1_x = 2
     .label main__1_y = 3
     // [1] call get
@@ -481,9 +577,14 @@ main: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // get
 // struct Point get(__register(A) char i)
 get: {
+    // constants
+    // variables
+    // variables-zero-page
     // [22] if(get::i#2==0) goto get::@1 -- vbuaa_eq_0_then_la1 
     cmp #0
     beq __b1
@@ -526,7 +627,8 @@ get: {
     ldx p0+OFFSET_STRUCT_POINT_Y
     jmp __breturn_from___b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -563,6 +665,37 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant struct Point * const SCREEN = (struct Point *) 1024
+char get::i
+char get::i#1 // reg byte a 22.0
+char get::i#2 // reg byte a 106.5
+struct Point get::return
+char get::return_x
+char get::return_x#0 // reg byte a 2.0
+char get::return_x#1 // reg byte a 11.0
+char get::return_x#2 // reg byte a 101.0
+char get::return_x#3 // reg byte a 101.0
+char get::return_x#4 // reg byte a 101.0
+char get::return_x#7 // reg byte a 79.0
+char get::return_y
+char get::return_y#0 // reg byte x 2.0
+char get::return_y#1 // reg byte x 11.0
+char get::return_y#2 // reg byte x 202.0
+char get::return_y#3 // reg byte x 202.0
+char get::return_y#4 // reg byte x 202.0
+char get::return_y#7 // reg byte x 52.66666666666666
+char main::$0_x // reg byte a 2.0
+char main::$0_y // reg byte x 2.0
+char main::$1_x // zp[1]:002 (0x02) 7.333333333333333
+char main::$1_y // zp[1]:003 (0x03) 7.333333333333333
+char main::$3 // reg byte x 16.5
+char main::i
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 4.4
+__constant struct Point *p0 = (struct Point *) 40960
+__constant struct Point *p1 = (struct Point *) 45056
+__constant struct Point *p2 = (struct Point *) 57344
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -570,8 +703,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 463
 
-  // File Comments
-// Demonstrates problem with returning a dereferenced pointer to a struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-16.prg", type="prg", segments="Program"]
@@ -581,15 +712,26 @@ Score: 463
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Demonstrates problem with returning a dereferenced pointer to a struct
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
   .label p0 = $a000
   .label p1 = $b000
   .label p2 = $e000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__1_x = 2
     .label main__1_y = 3
     // get(0)
@@ -653,9 +795,14 @@ main: {
     // [20] return 
     rts
 }
+  // code segment
+.segment Code
   // get
 // struct Point get(__register(A) char i)
 get: {
+    // constants
+    // variables
+    // variables-zero-page
     // if(i==0)
     // [22] if(get::i#2==0) goto get::@1 -- vbuaa_eq_0_then_la1 
     cmp #0
@@ -695,12 +842,36 @@ get: {
     ldx p0+OFFSET_STRUCT_POINT_Y
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char get::i#1 // reg byte a 22.0
+char get::i#2 // reg byte a 106.5
+char get::return_x#0 // reg byte a 2.0
+char get::return_x#1 // reg byte a 11.0
+char get::return_x#2 // reg byte a 101.0
+char get::return_x#3 // reg byte a 101.0
+char get::return_x#4 // reg byte a 101.0
+char get::return_x#7 // reg byte a 79.0
+char get::return_y#0 // reg byte x 2.0
+char get::return_y#1 // reg byte x 11.0
+char get::return_y#2 // reg byte x 202.0
+char get::return_y#3 // reg byte x 202.0
+char get::return_y#4 // reg byte x 202.0
+char get::return_y#7 // reg byte x 52.66666666666666
+char main::$0_x // reg byte a 2.0
+char main::$0_y // reg byte x 2.0
+char main::$1_x // zp[1]:002 (0x02) 7.333333333333333
+char main::$1_y // zp[1]:003 (0x03) 7.333333333333333
+char main::$3 // reg byte x 16.5
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 4.4
 
-zp[1]:2 [ main::$1_x ]
-zp[1]:3 [ main::$1_y ]
+zp[1]:002 (0x02) [ main::$1_x ]
+zp[1]:003 (0x03) [ main::$1_y ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

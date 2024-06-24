@@ -42,6 +42,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d020
+__constant void (** const KERNEL_IRQ)() = (void (**)())$314
+__loadstore volatile char col
 
 Simplifying constant pointer cast (void (**)()) 788
 Simplifying constant pointer cast (char *) 53280
@@ -56,6 +59,8 @@ Adding NOP phi() at start of __start::@2
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -101,34 +106,34 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char col // 41.2
 
 Initial phi equivalence classes
 Added variable col to live range equivalence class [ col ]
 Complete equivalence classes
 [ col ]
-Allocated zp[1]:2 [ col ]
+Allocated to zp[1]:002 (0x02) [ col ] // 41.2
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] col = 0 [ col ] (  [ col ] { }  ) always clobbers reg byte a 
 Statement asm { lda$dc0d  } always clobbers reg byte a 
 Statement [6] *BG_COLOR = col [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] *KERNEL_IRQ = &irq [ col ] ( main:3 [ col ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ col ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ col ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 41.2: zp[1]:2 [ col ] 
+Uplift Scope [] 41.2: zp[1]:002 (0x02) [ col ] 
 Uplift Scope [main] 
 Uplift Scope [irq] 
 Uplift Scope [__start] 
 
-Uplifting [] best 192 combination zp[1]:2 [ col ] 
+Uplifting [] best 192 combination zp[1]:002 (0x02) [ col ] 
 Uplifting [main] best 192 combination 
 Uplifting [irq] best 192 combination 
 Uplifting [__start] best 192 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ col ]
-Uplifting [] best 192 combination zp[1]:2 [ col ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ col ]
+Uplifting [] best 192 combination zp[1]:002 (0x02) [ col ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-interrupt-volatile.prg", type="prg", segments="Program"]
@@ -138,13 +143,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label KERNEL_IRQ = $314
   .label BG_COLOR = $d020
+  // variables
+  // variables-zero-page
   .label col = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -164,8 +179,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // asm { lda$dc0d  }
     lda $dc0d
@@ -179,8 +200,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [8] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
     sta KERNEL_IRQ
@@ -193,7 +220,8 @@ main: {
     inc.z col
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -211,6 +239,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53280
+__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
+__loadstore volatile char col // zp[1]:002 (0x02) 41.2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -218,7 +249,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 150
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-interrupt-volatile.prg", type="prg", segments="Program"]
@@ -228,13 +258,23 @@ Score: 150
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label KERNEL_IRQ = $314
   .label BG_COLOR = $d020
+  // variables
+  // variables-zero-page
   .label col = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile byte col = 0
     // [1] col = 0 -- vbuz1=vbuc1 
@@ -248,8 +288,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // asm
     // asm { lda$dc0d  }
@@ -264,8 +310,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *KERNEL_IRQ = &irq
     // [8] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
@@ -279,11 +331,15 @@ main: {
     inc.z col
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char col // zp[1]:002 (0x02) 41.2
 
-zp[1]:2 [ col ]
+zp[1]:002 (0x02) [ col ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

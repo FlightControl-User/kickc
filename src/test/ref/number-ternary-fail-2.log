@@ -148,6 +148,99 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *HEAP_TOP = (char *)$a000
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+number SolveMaze::$0
+bool SolveMaze::$1
+bool SolveMaze::$10
+number SolveMaze::$2
+bool SolveMaze::$3
+bool SolveMaze::$4
+unsigned int SolveMaze::$5
+unsigned int SolveMaze::$6
+number SolveMaze::$7
+number SolveMaze::$8
+number SolveMaze::$9
+unsigned int SolveMaze::forward
+unsigned int SolveMaze::forward#0
+unsigned int SolveMaze::forward#1
+unsigned int SolveMaze::forward#2
+unsigned int SolveMaze::forward#3
+unsigned int SolveMaze::forward#4
+unsigned int SolveMaze::height
+unsigned int SolveMaze::height#0
+unsigned int SolveMaze::height#1
+unsigned int SolveMaze::height#2
+unsigned int SolveMaze::height#3
+unsigned int SolveMaze::height#4
+unsigned int SolveMaze::height#5
+unsigned int SolveMaze::height#6
+unsigned int SolveMaze::height#7
+unsigned int SolveMaze::height#8
+char *SolveMaze::maze
+char *SolveMaze::maze#0
+char *SolveMaze::maze#1
+char *SolveMaze::maze#2
+char *SolveMaze::maze#3
+char *SolveMaze::maze#4
+char *SolveMaze::maze#5
+char *SolveMaze::maze#6
+char *SolveMaze::maze#7
+char *SolveMaze::maze#8
+unsigned int SolveMaze::width
+unsigned int SolveMaze::width#0
+unsigned int SolveMaze::width#1
+unsigned int SolveMaze::width#2
+unsigned int SolveMaze::width#3
+unsigned int SolveMaze::width#4
+unsigned int SolveMaze::width#5
+unsigned int SolveMaze::width#6
+unsigned int SolveMaze::width#7
+unsigned int SolveMaze::width#8
+__constant unsigned int SolveMaze::x = 3
+__constant unsigned int SolveMaze::y = 2
+void *free::ptr
+void *free::ptr#0
+char *heap_head
+char *heap_head#0
+char *heap_head#1
+char *heap_head#10
+char *heap_head#11
+char *heap_head#12
+char *heap_head#13
+char *heap_head#14
+char *heap_head#15
+char *heap_head#16
+char *heap_head#2
+char *heap_head#3
+char *heap_head#4
+char *heap_head#5
+char *heap_head#6
+char *heap_head#7
+char *heap_head#8
+char *heap_head#9
+unsigned int main::$0
+void *main::$1
+__constant unsigned int main::height = (unsigned int)6*2+3
+char *main::maze
+char *main::maze#0
+char *main::maze#1
+char *main::maze#2
+__constant unsigned int main::width = (unsigned int)$12*2+3
+char *malloc::mem
+char *malloc::mem#0
+void *malloc::return
+void *malloc::return#0
+void *malloc::return#1
+void *malloc::return#2
+void *malloc::return#3
+void *malloc::return#4
+unsigned int malloc::size
+unsigned int malloc::size#0
+unsigned int malloc::size#1
 
 Adding number conversion cast (unumber) 2 in SolveMaze::$0 = SolveMaze::width#1 - 2
 Adding number conversion cast (unumber) SolveMaze::$0 in SolveMaze::$0 = SolveMaze::width#1 - (unumber)2
@@ -338,6 +431,8 @@ Adding NOP phi() at start of SolveMaze::@6
 Adding NOP phi() at start of SolveMaze::@3
 CALL GRAPH
 Calls in [main] to malloc:1 SolveMaze:3 
+Calls in [malloc] to 
+Calls in [SolveMaze] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -398,6 +493,17 @@ SolveMaze::@4: scope:[SolveMaze]  from SolveMaze::@2 SolveMaze::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char SolveMaze::$9 // 101.0
+unsigned int SolveMaze::forward
+unsigned int SolveMaze::forward#3 // 101.0
+unsigned int SolveMaze::height
+char *SolveMaze::maze
+unsigned int SolveMaze::width
+char *heap_head
+char *main::maze
+char *malloc::mem
+void *malloc::return
+unsigned int malloc::size
 
 Initial phi equivalence classes
 [ SolveMaze::forward#3 ]
@@ -405,30 +511,27 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ SolveMaze::forward#3 ]
 [ SolveMaze::$9 ]
-Allocated zp[2]:2 [ SolveMaze::forward#3 ]
-Allocated zp[1]:4 [ SolveMaze::$9 ]
+Allocated to zp[2]:002 (0x02) [ SolveMaze::forward#3 ] // 101.0
+Allocated to zp[1]:004 (0x04) [ SolveMaze::$9 ] // 101.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [10] if(0!=SolveMaze::forward#3) goto SolveMaze::@3 [ ] ( SolveMaze:3 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ SolveMaze::forward#3 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ SolveMaze::$9 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ SolveMaze::forward#3 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ SolveMaze::$9 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [SolveMaze] 101: zp[2]:2 [ SolveMaze::forward#3 ] 101: zp[1]:4 [ SolveMaze::$9 ] 
+Uplift Scope [SolveMaze] 101: zp[2]:002 (0x02) [ SolveMaze::forward#3 ] 101: zp[1]:004 (0x04) [ SolveMaze::$9 ] 
 Uplift Scope [malloc] 
 Uplift Scope [RADIX] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [SolveMaze] best 611 combination zp[2]:2 [ SolveMaze::forward#3 ] reg byte a [ SolveMaze::$9 ] 
+Uplifting [SolveMaze] best 611 combination zp[2]:002 (0x02) [ SolveMaze::forward#3 ] reg byte a [ SolveMaze::$9 ] 
 Uplifting [malloc] best 611 combination 
 Uplifting [RADIX] best 611 combination 
 Uplifting [main] best 611 combination 
 Uplifting [] best 611 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Failing number type resolving in ternary operator
-// Currently fails in the ternary operator with number-issues if integer literal is not specified!
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-ternary-fail-2.prg", type="prg", segments="Program"]
@@ -438,15 +541,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Failing number type resolving in ternary operator
+// Currently fails in the ternary operator with number-issues if integer literal is not specified!
+  // Global constants and variables
+  // constants
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label width = $12*2+3
     .label height = 6*2+3
     .label maze = malloc.return
+    // variables
+    // variables-zero-page
     // [1] call malloc
     // [6] phi from main to malloc [phi:main->malloc]
   malloc_from_main:
@@ -472,25 +587,35 @@ main: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
     .const size = main.width*main.height
     .label mem = HEAP_TOP-size
     .label return = mem
+    // variables
+    // variables-zero-page
     jmp __breturn
     // malloc::@return
   __breturn:
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // SolveMaze
 // void SolveMaze(char *maze, unsigned int width, unsigned int height)
 SolveMaze: {
+    // constants
     .const x = 3
     .const y = 2
+    // variables
+    // variables-zero-page
     .label forward = 2
     // [9] phi from SolveMaze to SolveMaze::@1 [phi:SolveMaze->SolveMaze::@1]
   __b1_from_SolveMaze:
@@ -537,7 +662,8 @@ SolveMaze: {
     sta.z forward+1
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -572,6 +698,30 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
+__constant char *HEAP_TOP = (char *) 40960
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+char SolveMaze::$9 // reg byte a 101.0
+unsigned int SolveMaze::forward
+unsigned int SolveMaze::forward#3 // forward zp[2]:002 (0x02) 101.0
+unsigned int SolveMaze::height
+char *SolveMaze::maze
+unsigned int SolveMaze::width
+__constant unsigned int SolveMaze::x = 3
+__constant unsigned int SolveMaze::y = 2
+char *heap_head
+__constant unsigned int main::height = (unsigned int)6*2+3
+char *main::maze
+__constant char *main::maze#1 = (char *)malloc::return#0 // maze
+__constant unsigned int main::width = (unsigned int)$12*2+3
+char *malloc::mem
+__constant char *malloc::mem#0 = HEAP_TOP-malloc::size#0 // mem
+void *malloc::return
+__constant void *malloc::return#0 = (void *)malloc::mem#0 // return
+unsigned int malloc::size
+__constant unsigned int malloc::size#0 = main::width*main::height // size
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -579,9 +729,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 426
 
-  // File Comments
-// Failing number type resolving in ternary operator
-// Currently fails in the ternary operator with number-issues if integer literal is not specified!
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-ternary-fail-2.prg", type="prg", segments="Program"]
@@ -591,15 +738,27 @@ Score: 426
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Failing number type resolving in ternary operator
+// Currently fails in the ternary operator with number-issues if integer literal is not specified!
+  // Global constants and variables
+  // constants
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label width = $12*2+3
     .label height = 6*2+3
     .label maze = malloc.return
+    // variables
+    // variables-zero-page
     // malloc(width * height)
     // [1] call malloc
     // [6] phi from main to malloc [phi:main->malloc]
@@ -619,23 +778,33 @@ main: {
     // }
     // [5] return 
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
     .const size = main.width*main.height
     .label mem = HEAP_TOP-size
     .label return = mem
+    // variables
+    // variables-zero-page
     // malloc::@return
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // SolveMaze
 // void SolveMaze(char *maze, unsigned int width, unsigned int height)
 SolveMaze: {
+    // constants
     .const x = 3
     .const y = 2
+    // variables
+    // variables-zero-page
     .label forward = 2
     // [9] phi from SolveMaze to SolveMaze::@1 [phi:SolveMaze->SolveMaze::@1]
     // [9] phi SolveMaze::forward#3 = 0 [phi:SolveMaze->SolveMaze::@1#0] -- vwuz1=vwuc1 
@@ -674,11 +843,16 @@ SolveMaze: {
     sta.z forward+1
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char SolveMaze::$9 // reg byte a 101.0
+unsigned int SolveMaze::forward#3 // forward zp[2]:002 (0x02) 101.0
 
-zp[2]:2 [ SolveMaze::forward#3 ]
+zp[2]:002 (0x02) [ SolveMaze::forward#3 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

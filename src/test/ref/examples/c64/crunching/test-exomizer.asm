@@ -1,6 +1,3 @@
-// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
-// Exomizer Example
-// https://github.com/p-a/kickass-cruncher-plugins
   // Commodore 64 PRG executable file - with the cruncher plugin enabled
 .plugin "se.triad.kickass.CruncherPlugins"
 .file [name="test-exomizer.prg", type="prg", segments="Program"]
@@ -10,10 +7,17 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
+// Exomizer Example
+// https://github.com/p-a/kickass-cruncher-plugins
+  // Global constants and variables
+
+    // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -27,32 +31,49 @@
   // Address to decrunch the sprite to
   .label SPRITE = $2000
   .label SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .const toSpritePtr1_return = SPRITE/$40
-    // kickasm
-    // Decrunch sprite file into memory
-    :EXO_DECRUNCH(CRUNCHED_SPRITE_END)
+
+    // constants
+  .const toSpritePtr1_return = SPRITE/$40
+
+    // variables
+
+    // kickasm() {{ :EXO_DECRUNCH(CRUNCHED_SPRITE_END)      }}
+  // Decrunch sprite file into memory
+  :EXO_DECRUNCH(CRUNCHED_SPRITE_END)
     
-    // VICII->SPRITES_ENABLE = %00000001
-    // Show the loaded sprite on screen
-    lda #1
-    sta VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE
-    // SPRITES_PTR[0] = toSpritePtr(SPRITE)
-    lda #toSpritePtr1_return
-    sta SPRITES_PTR
-    // SPRITES_COLOR[0] = GREEN
-    lda #GREEN
-    sta SPRITES_COLOR
-    // SPRITES_XPOS[0] = 0x15
-    lda #$15
-    sta SPRITES_XPOS
-    // SPRITES_YPOS[0] = 0x33
-    lda #$33
-    sta SPRITES_YPOS
-    // }
-    rts
+  // [1] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 -- _deref_pbuc1=vbuc2 
+  // Show the loaded sprite on screen
+  lda #1
+  sta VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE
+  // [2] phi from main to main::toSpritePtr1 [phi:main->main::toSpritePtr1]
+  // main::toSpritePtr1
+  // main::@1
+  // [3] *SPRITES_PTR = main::toSpritePtr1_return#0 -- _deref_pbuc1=vbuc2 
+  lda #toSpritePtr1_return
+  sta SPRITES_PTR
+  // [4] *SPRITES_COLOR = GREEN -- _deref_pbuc1=vbuc2 
+  lda #GREEN
+  sta SPRITES_COLOR
+  // [5] *SPRITES_XPOS = $15 -- _deref_pbuc1=vbuc2 
+  lda #$15
+  sta SPRITES_XPOS
+  // [6] *SPRITES_YPOS = $33 -- _deref_pbuc1=vbuc2 
+  lda #$33
+  sta SPRITES_YPOS
+  // main::@return
+  // [7] return 
+  rts
 }
+
+  // File Data Internal or Ignore
 .segment Data
 // The exomizer decruncher
 EXOMIZER:
@@ -61,6 +82,7 @@ EXOMIZER:
     .const EXO_DECRUNCH_TABLE = $0200
     #import "exomizer_decrunch.asm"
 
+.segment Data
 // Array with crunched data created using inline kickasm
 CRUNCHED_SPRITE:
 .modify MemExomizer(false, true) {
@@ -71,4 +93,5 @@ CRUNCHED_SPRITE:
                 .byte pic.getSinglecolorByte(x,y)
     }
     CRUNCHED_SPRITE_END:
+
 

@@ -50,6 +50,24 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char A[] = "qwe"
+__constant char *B = (char *)$8000
+bool copy::$0
+bool copy::$1
+unsigned int copy::$2
+unsigned int copy::$3
+void *copy::destination
+void *copy::destination#0
+void *copy::destination#1
+void *copy::destination#2
+char *copy::dst
+char *copy::dst#0
+void *copy::source
+void *copy::source#0
+void *copy::source#1
+void *copy::source#2
+char *copy::src
+char *copy::src#0
 
 Inlining cast copy::src#0 = (char *)copy::source#2
 Inlining cast copy::dst#0 = (char *)copy::destination#2
@@ -83,62 +101,54 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
+Removing unused procedure main
+Removing unused procedure block main
+Removing unused procedure block main::@1
+Removing unused procedure block main::@return
+Successful SSA optimization PassNEliminateEmptyStart
 Constant inlined copy::$2 = (unsigned int)copy::destination#0
 Constant inlined copy::$3 = (unsigned int)copy::source#0
 Successful SSA optimization Pass2ConstantInlining
-Adding NOP phi() at start of main
-Adding NOP phi() at start of main::@1
 CALL GRAPH
-Calls in [main] to copy:1 
+Calls in [copy] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
-Culled Empty Block label main::@1
-Adding NOP phi() at start of main
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
-  [0] phi()
-  [1] call copy
-  to:main::@return
-main::@return: scope:[main]  from main
-  [2] return 
-  to:@return
-
 void copy(void *destination , void *source)
-copy: scope:[copy]  from main
-  [3] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return
+copy: scope:[copy]  from
+  [0] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return
   to:copy::@1
 copy::@1: scope:[copy]  from copy
-  [4] *copy::dst#0 = *copy::src#0
+  [1] *copy::dst#0 = *copy::src#0
   to:copy::@return
 copy::@return: scope:[copy]  from copy copy::@1
-  [5] return 
+  [2] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+void *copy::destination
+char *copy::dst
+void *copy::source
+char *copy::src
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [3] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return [ ] ( copy:1 [ ] { }  ) always clobbers reg byte a 
-Statement [4] *copy::dst#0 = *copy::src#0 [ ] ( copy:1 [ ] { }  ) always clobbers reg byte a 
+Statement [0] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [1] *copy::dst#0 = *copy::src#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 
 Uplift Scope [copy] 
 Uplift Scope [] 
 
-Uplifting [main] best 50 combination 
-Uplifting [copy] best 50 combination 
-Uplifting [] best 50 combination 
+Uplifting [copy] best 35 combination 
+Uplifting [] best 35 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates a problem where constant references are not literal
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="constref-not-literal-problem.prg", type="prg", segments="Program"]
@@ -147,29 +157,29 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(copy)
+  // start-assembler
+  // File Comments
+// Demonstrates a problem where constant references are not literal
+  // Global constants and variables
+  // constants
   .label B = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // [1] call copy
-    jsr copy
-    jmp __breturn
-    // main::@return
-  __breturn:
-    // [2] return 
-    rts
-}
   // copy
 // Copy a byte if the destination is after the source
 // void copy(void *destination, void *source)
 copy: {
+    // constants
     .label destination = B
     .label source = A
     .label src = source
     .label dst = destination
-    // [3] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return -- vwuc1_le_vwuc2_then_la1 
+    // variables
+    // variables-zero-page
+    // [0] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return -- vwuc1_le_vwuc2_then_la1 
     lda #>destination
     cmp #>source
     bne !+
@@ -181,39 +191,46 @@ copy: {
     jmp __b1
     // copy::@1
   __b1:
-    // [4] *copy::dst#0 = *copy::src#0 -- _deref_pbuc1=_deref_pbuc2 
+    // [1] *copy::dst#0 = *copy::src#0 -- _deref_pbuc1=_deref_pbuc2 
     lda src
     sta dst
     jmp __breturn
     // copy::@return
   __breturn:
-    // [5] return 
+    // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   A: .text "qwe"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
-Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __breturn:
 Removing instruction __b1:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char A[] = "qwe"
+__constant char *B = (char *) 32768
+void *copy::destination
+__constant void *copy::destination#0 = (void *)B // destination
+char *copy::dst
+__constant char *copy::dst#0 = (char *)copy::destination#0 // dst
+void *copy::source
+__constant void *copy::source#0 = (void *)A // source
+char *copy::src
+__constant char *copy::src#0 = (char *)copy::source#0 // src
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 41
+Score: 29
 
-  // File Comments
-// Demonstrates a problem where constant references are not literal
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="constref-not-literal-problem.prg", type="prg", segments="Program"]
@@ -222,30 +239,30 @@ Score: 41
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(copy)
+  // start-assembler
+  // File Comments
+// Demonstrates a problem where constant references are not literal
+  // Global constants and variables
+  // constants
   .label B = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // copy(B, A)
-    // [1] call copy
-    jsr copy
-    // main::@return
-    // }
-    // [2] return 
-    rts
-}
   // copy
 // Copy a byte if the destination is after the source
 // void copy(void *destination, void *source)
 copy: {
+    // constants
     .label destination = B
     .label source = A
     .label src = source
     .label dst = destination
+    // variables
+    // variables-zero-page
     // if((unsigned int)destination>(unsigned int)source)
-    // [3] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return -- vwuc1_le_vwuc2_then_la1 
+    // [0] if((unsigned int)copy::destination#0<=(unsigned int)copy::source#0) goto copy::@return -- vwuc1_le_vwuc2_then_la1 
     lda #>destination
     cmp #>source
     bne !+
@@ -256,22 +273,25 @@ copy: {
     bcc __breturn
     // copy::@1
     // *dst = *src
-    // [4] *copy::dst#0 = *copy::src#0 -- _deref_pbuc1=_deref_pbuc2 
+    // [1] *copy::dst#0 = *copy::src#0 -- _deref_pbuc1=_deref_pbuc2 
     lda src
     sta dst
     // copy::@return
   __breturn:
     // }
-    // [5] return 
+    // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   A: .text "qwe"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

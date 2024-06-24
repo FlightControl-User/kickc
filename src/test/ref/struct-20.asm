@@ -1,4 +1,3 @@
-// Minimal struct with C-Standard behavior - struct containing struct with initializer using sub-struct value
   // Commodore 64 PRG executable file
 .file [name="struct-20.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,57 +6,79 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_VECTOR_Q = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+    // File Comments
+// Minimal struct with C-Standard behavior - struct containing struct with initializer using sub-struct value
+  // Global constants and variables
+
+    // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_VECTOR_Q = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label p1 = 2
-    .label p2 = 4
-    .label v = 6
-    // __ma struct Point p1 = { 2, 3 }
-    ldy #SIZEOF_STRUCT_POINT
-  !:
-    lda __0-1,y
-    sta p1-1,y
-    dey
-    bne !-
-    // __ma struct Point p2 = { 4, 5 }
-    ldy #SIZEOF_STRUCT_POINT
-  !:
-    lda __1-1,y
-    sta p2-1,y
-    dey
-    bne !-
-    // __ma struct Vector v = { p1, p2 }
-    ldy #SIZEOF_STRUCT_POINT
-  !:
-    lda p1-1,y
-    sta v-1,y
-    dey
-    bne !-
-    ldy #SIZEOF_STRUCT_POINT
-  !:
-    lda p2-1,y
-    sta v+OFFSET_STRUCT_VECTOR_Q-1,y
-    dey
-    bne !-
-    // SCREEN[0] = v.p.x
-    lda.z v
-    sta SCREEN
-    // SCREEN[1] = v.p.y
-    lda.z v+OFFSET_STRUCT_POINT_Y
-    sta SCREEN+1
-    // SCREEN[2] = v.q.x
-    lda.z v+OFFSET_STRUCT_VECTOR_Q
-    sta SCREEN+2
-    // SCREEN[3] = v.q.y
-    lda.z v+OFFSET_STRUCT_VECTOR_Q+OFFSET_STRUCT_POINT_Y
-    sta SCREEN+3
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+  .label p1 = 2
+  .label p2 = 4
+  .label v = 6
+    // [0] *(&main::p1) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
+  ldy #SIZEOF_STRUCT_POINT
+!:
+  lda __0-1,y
+  sta p1-1,y
+  dey
+  bne !-
+  // [1] *(&main::p2) = memcpy(*(&$1), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
+  ldy #SIZEOF_STRUCT_POINT
+!:
+  lda __1-1,y
+  sta p2-1,y
+  dey
+  bne !-
+  // [2] *((struct Point *)&main::v) = memcpy(*(&main::p1), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
+  ldy #SIZEOF_STRUCT_POINT
+!:
+  lda p1-1,y
+  sta v-1,y
+  dey
+  bne !-
+  // [3] *((struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q) = memcpy(*(&main::p2), struct Point, SIZEOF_STRUCT_POINT) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
+  ldy #SIZEOF_STRUCT_POINT
+!:
+  lda p2-1,y
+  sta v+OFFSET_STRUCT_VECTOR_Q-1,y
+  dey
+  bne !-
+  // [4] *SCREEN = *((char *)(struct Point *)&main::v) -- _deref_pbuc1=_deref_pbuc2 
+  lda.z v
+  sta SCREEN
+  // [5] *(SCREEN+1) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_POINT_Y) -- _deref_pbuc1=_deref_pbuc2 
+  lda.z v+OFFSET_STRUCT_POINT_Y
+  sta SCREEN+1
+  // [6] *(SCREEN+2) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q) -- _deref_pbuc1=_deref_pbuc2 
+  lda.z v+OFFSET_STRUCT_VECTOR_Q
+  sta SCREEN+2
+  // [7] *(SCREEN+3) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q+OFFSET_STRUCT_POINT_Y) -- _deref_pbuc1=_deref_pbuc2 
+  lda.z v+OFFSET_STRUCT_VECTOR_Q+OFFSET_STRUCT_POINT_Y
+  sta SCREEN+3
+  // main::@return
+  // [8] return 
+  rts
 }
+
+    // File Data Internal or Ignore
 .segment Data
   __0: .byte 2, 3
+.segment Data
   __1: .byte 4, 5
+

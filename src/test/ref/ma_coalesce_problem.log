@@ -40,6 +40,14 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant const char SINTABLE[$100] = kickasm {{ .for(var i=0;i<$100;i++)
+        .byte round(127.5+127.5*sin(2*PI*i/256))
+ }}
+__loadstore char c1A = 0
+bool main::$0
+__loadstore char main::c1a
+__loadstore char main::i
 
 Adding number conversion cast (unumber) $28 in main::$0 = main::i < $28
 Adding number conversion cast (unumber) 4 in main::c1a = main::c1a + 4
@@ -70,6 +78,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -104,6 +113,9 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char c1A = 0 // 4.125
+__loadstore char main::c1a // 52.33333333333333
+__loadstore char main::i // 83.0
 
 Initial phi equivalence classes
 Added variable main::c1a to live range equivalence class [ main::c1a ]
@@ -113,9 +125,9 @@ Complete equivalence classes
 [ main::c1a ]
 [ main::i ]
 [ c1A ]
-Allocated mem[1] [ main::i ]
-Allocated mem[1] [ main::c1a ]
-Allocated mem[1] [ c1A ]
+Allocated to mem[1] [ main::i ] // 83.0
+Allocated to mem[1] [ main::c1a ] // 52.33333333333333
+Allocated to mem[1] [ c1A ] // 4.125
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] main::c1a = c1A [ main::c1a c1A ] (  [ main::c1a c1A ] { }  ) always clobbers reg byte a 
 Statement [2] main::i = 0 [ main::c1a c1A main::i ] (  [ main::c1a c1A main::i ] { }  ) always clobbers reg byte a 
@@ -141,9 +153,6 @@ Attempting to uplift remaining variables inmem[1] [ c1A ]
 Uplifting [] best 5130 combination mem[1] [ c1A ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem with __ma coalescing
-// c1a is erroneously zp-coalesced with c1A
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ma_coalesce_problem.prg", type="prg", segments="Program"]
@@ -153,11 +162,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problem with __ma coalescing
+// c1a is erroneously zp-coalesced with c1A
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -198,16 +219,20 @@ main: {
     jmp __b2
   .segment Data
     c1a: .byte 0
+  .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   .align $100
 SINTABLE:
 .for(var i=0;i<$100;i++)
         .byte round(127.5+127.5*sin(2*PI*i/256))
 
+.segment Data
   // Plasma state variables
   c1A: .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -218,6 +243,13 @@ Removing instruction __b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant const char SINTABLE[$100] = kickasm {{ .for(var i=0;i<$100;i++)
+        .byte round(127.5+127.5*sin(2*PI*i/256))
+ }}
+__loadstore char c1A = 0 // mem[1] 4.125
+__loadstore char main::c1a // mem[1] 52.33333333333333
+__loadstore char main::i // mem[1] 83.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -225,9 +257,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 4770
 
-  // File Comments
-// Demonstrates problem with __ma coalescing
-// c1a is erroneously zp-coalesced with c1A
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ma_coalesce_problem.prg", type="prg", segments="Program"]
@@ -237,11 +266,23 @@ Score: 4770
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problem with __ma coalescing
+// c1a is erroneously zp-coalesced with c1A
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // char c1a = c1A
@@ -285,19 +326,25 @@ main: {
     jmp __b2
   .segment Data
     c1a: .byte 0
+  .segment Data
     i: .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   .align $100
 SINTABLE:
 .for(var i=0;i<$100;i++)
         .byte round(127.5+127.5*sin(2*PI*i/256))
 
+.segment Data
   // Plasma state variables
   c1A: .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

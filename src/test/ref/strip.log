@@ -110,6 +110,60 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char msg1[] = "hello world!"
+__constant char msg2[] = "goodbye blue sky!"
+bool print::$0
+char *print::msg
+char *print::msg#0
+char *print::msg#1
+char *print::msg#2
+char *print::msg#3
+char *print::msg#4
+char *screen
+char *screen#0
+char *screen#1
+char *screen#10
+char *screen#11
+char *screen#12
+char *screen#13
+char *screen#14
+char *screen#15
+char *screen#16
+char *screen#17
+char *screen#18
+char *screen#19
+char *screen#2
+char *screen#3
+char *screen#4
+char *screen#5
+char *screen#6
+char *screen#7
+char *screen#8
+char *screen#9
+bool strip::$0
+bool strip::$1
+bool strip::$2
+char strip::c
+char strip::c#0
+char strip::c#1
+char strip::c#2
+char strip::c#3
+char strip::c#4
+char strip::c#5
+char *strip::dest
+char *strip::dest#0
+char *strip::dest#1
+char *strip::dest#2
+char *strip::dest#3
+char *strip::dest#4
+char *strip::p
+char *strip::p#0
+char *strip::p#1
+char *strip::p#2
+char *strip::p#3
+char *strip::p#4
+char *strip::p#5
+char *strip::p#6
 
 Adding number conversion cast (unumber) 0 in strip::$2 = *strip::p#5 != 0
 Adding number conversion cast (unumber) 0 in print::$0 = *print::msg#2 != 0
@@ -186,6 +240,8 @@ Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of main::@4
 CALL GRAPH
 Calls in [main] to strip:1 print:3 strip:5 print:7 
+Calls in [strip] to 
+Calls in [print] to 
 
 Created 9 initial phi equivalence classes
 Coalesced [6] screen#20 = screen#12
@@ -277,6 +333,26 @@ print::@return: scope:[print]  from print::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *print::msg
+char *print::msg#2 // 151.5
+char *print::msg#3 // 104.66666666666666
+char *print::msg#4 // 11.0
+char *screen
+char *screen#11 // 157.0
+char *screen#12 // 25.5
+char *screen#17 // 13.0
+char strip::c
+char strip::c#3 // 10.1
+char *strip::dest
+char *strip::dest#0 // 11.0
+char *strip::dest#1 // 202.0
+char *strip::dest#2 // 138.33333333333331
+char *strip::dest#4 // 75.75
+char *strip::p
+char *strip::p#2 // 101.0
+char *strip::p#4 // 85.99999999999999
+char *strip::p#7 // 22.0
+char *strip::p#8 // 202.0
 
 Initial phi equivalence classes
 [ strip::c#3 ]
@@ -292,17 +368,17 @@ Complete equivalence classes
 [ print::msg#3 print::msg#4 print::msg#2 ]
 [ screen#11 screen#17 screen#12 ]
 [ strip::p#2 ]
-Allocated zp[2]:2 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ]
-Allocated zp[2]:4 [ strip::p#4 strip::p#7 strip::p#8 ]
-Allocated zp[2]:6 [ print::msg#3 print::msg#4 print::msg#2 ]
-Allocated zp[2]:8 [ screen#11 screen#17 screen#12 ]
-Allocated zp[2]:10 [ strip::p#2 ]
-Allocated zp[1]:12 [ strip::c#3 ]
+Allocated to zp[2]:002 (0x02) [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] // 427.0833333333333
+Allocated to zp[2]:004 (0x04) [ strip::p#4 strip::p#7 strip::p#8 ] // 310.0
+Allocated to zp[2]:006 (0x06) [ print::msg#3 print::msg#4 print::msg#2 ] // 267.16666666666663
+Allocated to zp[2]:008 (0x08) [ screen#11 screen#17 screen#12 ] // 195.5
+Allocated to zp[2]:010 (0x0a) [ strip::p#2 ] // 101.0
+Allocated to zp[1]:012 (0x0c) [ strip::c#3 ] // 10.1
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [10] strip::p#7 = strip::dest#0 [ strip::dest#0 strip::c#3 strip::p#7 ] ( strip:1 [ strip::dest#0 strip::c#3 strip::p#7 ] { }  strip:5 [ screen#12 strip::dest#0 strip::c#3 strip::p#7 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ strip::c#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ strip::c#3 ]
 Statement [12] if(*strip::p#4==strip::c#3) goto strip::@2 [ strip::c#3 strip::p#4 strip::dest#2 ] ( strip:1 [ strip::c#3 strip::p#4 strip::dest#2 ] { }  strip:5 [ screen#12 strip::c#3 strip::p#4 strip::dest#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:12 [ strip::c#3 ]
+Removing always clobbered register reg byte y as potential for zp[1]:012 (0x0c) [ strip::c#3 ]
 Statement [13] *strip::dest#2 = *strip::p#4 [ strip::c#3 strip::p#4 strip::dest#2 ] ( strip:1 [ strip::c#3 strip::p#4 strip::dest#2 ] { }  strip:5 [ screen#12 strip::c#3 strip::p#4 strip::dest#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] strip::p#2 = ++ strip::p#4 [ strip::c#3 strip::p#4 strip::dest#4 strip::p#2 ] ( strip:1 [ strip::c#3 strip::p#4 strip::dest#4 strip::p#2 ] { }  strip:5 [ screen#12 strip::c#3 strip::p#4 strip::dest#4 strip::p#2 ] { }  ) always clobbers reg byte a 
 Statement [17] if(*strip::p#4!=0) goto strip::@4 [ strip::c#3 strip::dest#4 strip::p#2 ] ( strip:1 [ strip::c#3 strip::dest#4 strip::p#2 ] { }  strip:5 [ screen#12 strip::c#3 strip::dest#4 strip::p#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -317,32 +393,30 @@ Statement [17] if(*strip::p#4!=0) goto strip::@4 [ strip::c#3 strip::dest#4 stri
 Statement [19] strip::p#8 = strip::p#2 [ strip::c#3 strip::p#8 strip::dest#4 ] ( strip:1 [ strip::c#3 strip::p#8 strip::dest#4 ] { }  strip:5 [ screen#12 strip::c#3 strip::p#8 strip::dest#4 ] { }  ) always clobbers reg byte a 
 Statement [22] *screen#11 = *print::msg#3 [ print::msg#3 screen#11 ] ( print:3 [ print::msg#3 screen#11 ] { }  print:7 [ print::msg#3 screen#11 ] { { screen#12 = screen#17 } }  ) always clobbers reg byte a reg byte y 
 Statement [25] if(*print::msg#2!=0) goto print::@1 [ screen#12 print::msg#2 ] ( print:3 [ screen#12 print::msg#2 ] { }  print:7 [ screen#12 print::msg#2 ] { { screen#12 = screen#17 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:12 [ strip::c#3 ] : zp[1]:12 , reg byte x , 
-Potential registers zp[2]:4 [ strip::p#4 strip::p#7 strip::p#8 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ print::msg#3 print::msg#4 print::msg#2 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ screen#11 screen#17 screen#12 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ strip::p#2 ] : zp[2]:10 , 
+Potential registers zp[1]:012 (0x0c) [ strip::c#3 ] : zp[1]:012 (0x0c) , reg byte x , 
+Potential registers zp[2]:004 (0x04) [ strip::p#4 strip::p#7 strip::p#8 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ print::msg#3 print::msg#4 print::msg#2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ screen#11 screen#17 screen#12 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ strip::p#2 ] : zp[2]:010 (0x0a) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [strip] 427.08: zp[2]:2 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] 310: zp[2]:4 [ strip::p#4 strip::p#7 strip::p#8 ] 101: zp[2]:10 [ strip::p#2 ] 10.1: zp[1]:12 [ strip::c#3 ] 
-Uplift Scope [print] 267.17: zp[2]:6 [ print::msg#3 print::msg#4 print::msg#2 ] 
-Uplift Scope [] 195.5: zp[2]:8 [ screen#11 screen#17 screen#12 ] 
+Uplift Scope [strip] 427.08: zp[2]:002 (0x02) [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] 310: zp[2]:004 (0x04) [ strip::p#4 strip::p#7 strip::p#8 ] 101: zp[2]:010 (0x0a) [ strip::p#2 ] 10.1: zp[1]:012 (0x0c) [ strip::c#3 ] 
+Uplift Scope [print] 267.17: zp[2]:006 (0x06) [ print::msg#3 print::msg#4 print::msg#2 ] 
+Uplift Scope [] 195.5: zp[2]:008 (0x08) [ screen#11 screen#17 screen#12 ] 
 Uplift Scope [main] 
 
-Uplifting [strip] best 1675 combination zp[2]:2 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] zp[2]:4 [ strip::p#4 strip::p#7 strip::p#8 ] zp[2]:10 [ strip::p#2 ] reg byte x [ strip::c#3 ] 
-Uplifting [print] best 1675 combination zp[2]:6 [ print::msg#3 print::msg#4 print::msg#2 ] 
-Uplifting [] best 1675 combination zp[2]:8 [ screen#11 screen#17 screen#12 ] 
+Uplifting [strip] best 1675 combination zp[2]:002 (0x02) [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] zp[2]:004 (0x04) [ strip::p#4 strip::p#7 strip::p#8 ] zp[2]:010 (0x0a) [ strip::p#2 ] reg byte x [ strip::c#3 ] 
+Uplifting [print] best 1675 combination zp[2]:006 (0x06) [ print::msg#3 print::msg#4 print::msg#2 ] 
+Uplifting [] best 1675 combination zp[2]:008 (0x08) [ screen#11 screen#17 screen#12 ] 
 Uplifting [main] best 1675 combination 
-Coalescing zero page register [ zp[2]:6 [ print::msg#3 print::msg#4 print::msg#2 ] ] with [ zp[2]:4 [ strip::p#4 strip::p#7 strip::p#8 ] ]
-Allocated (was zp[2]:6) zp[2]:2 [ print::msg#3 print::msg#4 print::msg#2 strip::p#4 strip::p#7 strip::p#8 ]
-Allocated (was zp[2]:2) zp[2]:4 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ]
-Allocated (was zp[2]:8) zp[2]:6 [ screen#11 screen#17 screen#12 ]
-Allocated (was zp[2]:10) zp[2]:8 [ strip::p#2 ]
+Coalescing zero page register [ zp[2]:006 (0x06) [ print::msg#3 print::msg#4 print::msg#2 ] ] with [ zp[2]:004 (0x04) [ strip::p#4 strip::p#7 strip::p#8 ] ]
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ print::msg#3 print::msg#4 print::msg#2 strip::p#4 strip::p#7 strip::p#8 ] // 577.1666666666666
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ] // 427.0833333333333
+Re-allocated zp[2]:008 (0x08) to zp[2]:006 (0x06) [ screen#11 screen#17 screen#12 ] // 195.5
+Re-allocated zp[2]:010 (0x0a) to zp[2]:008 (0x08) [ strip::p#2 ] // 101.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests of strip() function from https://news.ycombinator.com/item?id=12080871
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="strip.prg", type="prg", segments="Program"]
@@ -352,11 +426,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests of strip() function from https://news.ycombinator.com/item?id=12080871
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 6
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call strip
     // [9] phi from main to strip [phi:main->strip]
   strip_from_main:
@@ -424,9 +509,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // strip
 // void strip(__zp(8) char *p, __register(X) char c)
 strip: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dest = 4
     .label p = 8
     .label p_1 = 2
@@ -495,9 +585,14 @@ strip: {
     sta.z p_1+1
     jmp __b1_from___b4
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char *msg)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [21] phi from print print::@1 to print::@1 [phi:print/print::@1->print::@1]
   __b1_from_print:
@@ -533,12 +628,14 @@ print: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg1: .text "hello world!"
   .byte 0
+.segment Data
   msg2: .text "goodbye blue sky!"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -584,6 +681,28 @@ Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+__constant char msg1[] = "hello world!"
+__constant char msg2[] = "goodbye blue sky!"
+char *print::msg
+char *print::msg#2 // msg zp[2]:002 (0x02) 151.5
+char *print::msg#3 // msg zp[2]:002 (0x02) 104.66666666666666
+char *print::msg#4 // msg zp[2]:002 (0x02) 11.0
+char *screen
+char *screen#11 // screen zp[2]:006 (0x06) 157.0
+char *screen#12 // screen zp[2]:006 (0x06) 25.5
+char *screen#17 // screen zp[2]:006 (0x06) 13.0
+char strip::c
+char strip::c#3 // reg byte x 10.1
+char *strip::dest
+char *strip::dest#0 // dest zp[2]:004 (0x04) 11.0
+char *strip::dest#1 // dest zp[2]:004 (0x04) 202.0
+char *strip::dest#2 // dest zp[2]:004 (0x04) 138.33333333333331
+char *strip::dest#4 // dest zp[2]:004 (0x04) 75.75
+char *strip::p
+char *strip::p#2 // p zp[2]:008 (0x08) 101.0
+char *strip::p#4 // p_1 zp[2]:002 (0x02) 85.99999999999999
+char *strip::p#7 // p_1 zp[2]:002 (0x02) 22.0
+char *strip::p#8 // p_1 zp[2]:002 (0x02) 202.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -591,8 +710,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1423
 
-  // File Comments
-// Tests of strip() function from https://news.ycombinator.com/item?id=12080871
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="strip.prg", type="prg", segments="Program"]
@@ -602,11 +719,22 @@ Score: 1423
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests of strip() function from https://news.ycombinator.com/item?id=12080871
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label screen = 6
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // strip(msg1, ' ')
     // [1] call strip
     // [9] phi from main to strip [phi:main->strip]
@@ -664,9 +792,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // strip
 // void strip(__zp(8) char *p, __register(X) char c)
 strip: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dest = 4
     .label p = 8
     .label p_1 = 2
@@ -728,9 +861,14 @@ strip: {
     sta.z p_1+1
     jmp __b1
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) char *msg)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label msg = 2
     // [21] phi from print print::@1 to print::@1 [phi:print/print::@1->print::@1]
     // [21] phi screen#11 = screen#17 [phi:print/print::@1->print::@1#0] -- register_copy 
@@ -764,19 +902,38 @@ print: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg1: .text "hello world!"
   .byte 0
+.segment Data
   msg2: .text "goodbye blue sky!"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *print::msg#2 // msg zp[2]:002 (0x02) 151.5
+char *print::msg#3 // msg zp[2]:002 (0x02) 104.66666666666666
+char *print::msg#4 // msg zp[2]:002 (0x02) 11.0
+char *screen#11 // screen zp[2]:006 (0x06) 157.0
+char *screen#12 // screen zp[2]:006 (0x06) 25.5
+char *screen#17 // screen zp[2]:006 (0x06) 13.0
+char strip::c#3 // reg byte x 10.1
+char *strip::dest#0 // dest zp[2]:004 (0x04) 11.0
+char *strip::dest#1 // dest zp[2]:004 (0x04) 202.0
+char *strip::dest#2 // dest zp[2]:004 (0x04) 138.33333333333331
+char *strip::dest#4 // dest zp[2]:004 (0x04) 75.75
+char *strip::p#2 // p zp[2]:008 (0x08) 101.0
+char *strip::p#4 // p_1 zp[2]:002 (0x02) 85.99999999999999
+char *strip::p#7 // p_1 zp[2]:002 (0x02) 22.0
+char *strip::p#8 // p_1 zp[2]:002 (0x02) 202.0
 
-zp[2]:4 [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ]
-zp[2]:2 [ print::msg#3 print::msg#4 print::msg#2 strip::p#4 strip::p#7 strip::p#8 ]
-zp[2]:6 [ screen#11 screen#17 screen#12 ]
-zp[2]:8 [ strip::p#2 ]
+zp[2]:004 (0x04) [ strip::dest#2 strip::dest#0 strip::dest#4 strip::dest#1 ]
+zp[2]:002 (0x02) [ print::msg#3 print::msg#4 print::msg#2 strip::p#4 strip::p#7 strip::p#8 ]
+zp[2]:006 (0x06) [ screen#11 screen#17 screen#12 ]
+zp[2]:008 (0x08) [ strip::p#2 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+
+

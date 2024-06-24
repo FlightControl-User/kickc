@@ -41,6 +41,16 @@ __start::@return: scope:[__start]  from __start
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+char main::val
+char main::val#0
+char main::val#1
+bool printline::$0
+char printline::i
+char printline::i#0
+char printline::i#1
+char printline::i#2
+char printline::i#3
 
 Adding number conversion cast (unumber) $50 in SCREEN[$50] = main::val#1
 Adding number conversion cast (unumber) $28 in printline::$0 = printline::i#2 < $28
@@ -70,6 +80,7 @@ Adding NOP phi() at start of __start
 Adding NOP phi() at start of printline
 CALL GRAPH
 Calls in [__start] to main:1 
+Calls in [printline] to 
 Calls in [main] to printline:11 
 
 Created 1 initial phi equivalence classes
@@ -117,6 +128,11 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::val
+char main::val#1 // 11.0
+char printline::i
+char printline::i#1 // 2002.0
+char printline::i#2 // 1334.6666666666667
 
 Initial phi equivalence classes
 [ printline::i#2 printline::i#1 ]
@@ -124,31 +140,40 @@ Added variable main::val#1 to live range equivalence class [ main::val#1 ]
 Complete equivalence classes
 [ printline::i#2 printline::i#1 ]
 [ main::val#1 ]
-Allocated zp[1]:2 [ printline::i#2 printline::i#1 ]
-Allocated zp[1]:3 [ main::val#1 ]
+Allocated to zp[1]:002 (0x02) [ printline::i#2 printline::i#1 ] // 3336.666666666667
+Allocated to zp[1]:003 (0x03) [ main::val#1 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [7] SCREEN[printline::i#2] = '*' [ printline::i#2 ] ( main:1::printline:10 [ main::val#1 printline::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::val#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ printline::i#2 printline::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::val#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ printline::i#2 printline::i#1 ]
+Statement [10] callexecute printline  [ main::val#1 ] ( main:1 [ main::val#1 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Removing always clobbered register reg byte x as potential for zp[1]:003 (0x03) [ main::val#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::val#1 ]
+Statement [11] *(SCREEN+$50) = main::val#1 [ ] ( main:1 [ ] { }  ) always clobbers reg byte a 
+Statement [1] callexecute main  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [7] SCREEN[printline::i#2] = '*' [ printline::i#2 ] ( main:1::printline:10 [ main::val#1 printline::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ printline::i#2 printline::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::val#1 ] : zp[1]:3 , reg byte x , reg byte y , 
+Statement [9] main::val#1 = *SCREEN [ main::val#1 ] ( main:1 [ main::val#1 ] { }  ) always clobbers reg byte a 
+Statement [10] callexecute printline  [ main::val#1 ] ( main:1 [ main::val#1 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [11] *(SCREEN+$50) = main::val#1 [ ] ( main:1 [ ] { }  ) always clobbers reg byte a 
+Potential registers zp[1]:002 (0x02) [ printline::i#2 printline::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::val#1 ] : zp[1]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [printline] 3,336.67: zp[1]:2 [ printline::i#2 printline::i#1 ] 
-Uplift Scope [main] 11: zp[1]:3 [ main::val#1 ] 
+Uplift Scope [printline] 3,336.67: zp[1]:002 (0x02) [ printline::i#2 printline::i#1 ] 
+Uplift Scope [main] 11: zp[1]:003 (0x03) [ main::val#1 ] 
 Uplift Scope [__start] 
 Uplift Scope [] 
 
 Uplifting [printline] best 295 combination reg byte x [ printline::i#2 printline::i#1 ] 
-Uplifting [main] best 289 combination reg byte y [ main::val#1 ] 
-Uplifting [__start] best 289 combination 
-Uplifting [] best 289 combination 
+Uplifting [main] best 295 combination zp[1]:003 (0x03) [ main::val#1 ] 
+Uplifting [__start] best 295 combination 
+Uplifting [] best 295 combination 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ main::val#1 ]
+Uplifting [main] best 295 combination zp[1]:003 (0x03) [ main::val#1 ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ main::val#1 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a procedure with calling convention stack
-// Illustrates live ranges for main::val and printline::i
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-callingconvention-stack-7.prg", type="prg", segments="Program"]
@@ -158,11 +183,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a procedure with calling convention stack
+// Illustrates live ranges for main::val and printline::i
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] callexecute main  -- call_vprc1 
     jsr main
     jmp __breturn
@@ -171,8 +208,14 @@ __start: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // printline
+// void printline()
 printline: {
+    // constants
+    // variables
+    // variables-zero-page
     // [4] phi from printline to printline::@1 [phi:printline->printline::@1]
   __b1_from_printline:
     // [4] phi printline::i#2 = 0 [phi:printline->printline::@1#0] -- vbuxx=vbuc1 
@@ -200,21 +243,31 @@ printline: {
     // [4] phi printline::i#2 = printline::i#1 [phi:printline::@2->printline::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
-    // [9] main::val#1 = *SCREEN -- vbuyy=_deref_pbuc1 
-    ldy SCREEN
+    // constants
+    // variables
+    // variables-zero-page
+    .label val = 2
+    // [9] main::val#1 = *SCREEN -- vbuz1=_deref_pbuc1 
+    lda SCREEN
+    sta.z val
     // [10] callexecute printline  -- call_vprc1 
     jsr printline
-    // [11] *(SCREEN+$50) = main::val#1 -- _deref_pbuc1=vbuyy 
-    sty SCREEN+$50
+    // [11] *(SCREEN+$50) = main::val#1 -- _deref_pbuc1=vbuz1 
+    lda.z val
+    sta SCREEN+$50
     jmp __breturn
     // main::@return
   __breturn:
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -230,16 +283,19 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char main::val
+char main::val#1 // val zp[1]:002 (0x02) 11.0
+char printline::i
+char printline::i#1 // reg byte x 2002.0
+char printline::i#2 // reg byte x 1334.6666666666667
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 223
+Score: 229
 
-  // File Comments
-// Test a procedure with calling convention stack
-// Illustrates live ranges for main::val and printline::i
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-callingconvention-stack-7.prg", type="prg", segments="Program"]
@@ -249,19 +305,37 @@ Score: 223
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a procedure with calling convention stack
+// Illustrates live ranges for main::val and printline::i
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] callexecute main  -- call_vprc1 
     jsr main
     // __start::@return
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // printline
+// void printline()
 printline: {
+    // constants
+    // variables
+    // variables-zero-page
     // [4] phi from printline to printline::@1 [phi:printline->printline::@1]
     // [4] phi printline::i#2 = 0 [phi:printline->printline::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -288,26 +362,42 @@ printline: {
     // [4] phi printline::i#2 = printline::i#1 [phi:printline::@2->printline::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
+    .label val = 2
     // val = *SCREEN
-    // [9] main::val#1 = *SCREEN -- vbuyy=_deref_pbuc1 
-    ldy SCREEN
+    // [9] main::val#1 = *SCREEN -- vbuz1=_deref_pbuc1 
+    lda SCREEN
+    sta.z val
     // printline()
     // [10] callexecute printline  -- call_vprc1 
     jsr printline
     // SCREEN[80] = val
-    // [11] *(SCREEN+$50) = main::val#1 -- _deref_pbuc1=vbuyy 
-    sty SCREEN+$50
+    // [11] *(SCREEN+$50) = main::val#1 -- _deref_pbuc1=vbuz1 
+    lda.z val
+    sta SCREEN+$50
     // main::@return
     // }
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::val#1 // val zp[1]:002 (0x02) 11.0
+char printline::i#1 // reg byte x 2002.0
+char printline::i#2 // reg byte x 1334.6666666666667
+
+zp[1]:002 (0x02) [ main::val#1 ]
+
+Maximum zeropage register consumed: 2 (0x2)
 
 
-Maximum zeropage register consumed: 0 (0x0)

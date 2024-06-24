@@ -77,6 +77,29 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+number line::$1
+char line::l
+char line::l#0
+char line::l#1
+char line::l#2
+char line::l#3
+bool main::$1
+bool main::$3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::j#3
+char plot::x
+char plot::x#0
+char plot::x#1
+char plot::x#2
 
 Adding number conversion cast (unumber) $14 in line::$1 = line::l#3 + $14
 Adding number conversion cast (unumber) line::$1 in line::$1 = line::l#3 + (unumber)$14
@@ -131,6 +154,7 @@ Adding NOP phi() at start of line::@2
 CALL GRAPH
 Calls in [main] to line:4 line:11 
 Calls in [line] to plot:20 plot:23 
+Calls in [plot] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [3] line::l#4 = line::l#0
@@ -202,6 +226,20 @@ plot::@return: scope:[plot]  from plot
 
 
 VARIABLE REGISTER WEIGHTS
+char line::l
+char line::l#0 // 22.0
+char line::l#1 // 22.0
+char line::l#2 // 74.66666666666666
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 11.0
+char main::j
+char main::j#1 // 16.5
+char main::j#2 // 11.0
+char plot::x
+char plot::x#0 // 202.0
+char plot::x#1 // 202.0
+char plot::x#2 // 1203.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -213,26 +251,26 @@ Complete equivalence classes
 [ main::j#2 main::j#1 ]
 [ line::l#2 line::l#0 line::l#1 ]
 [ plot::x#2 plot::x#0 plot::x#1 ]
-Allocated zp[1]:2 [ plot::x#2 plot::x#0 plot::x#1 ]
-Allocated zp[1]:3 [ line::l#2 line::l#0 line::l#1 ]
-Allocated zp[1]:4 [ main::i#2 main::i#1 ]
-Allocated zp[1]:5 [ main::j#2 main::j#1 ]
+Allocated to zp[1]:002 (0x02) [ plot::x#2 plot::x#0 plot::x#1 ] // 1607.0
+Allocated to zp[1]:003 (0x03) [ line::l#2 line::l#0 line::l#1 ] // 118.66666666666666
+Allocated to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 27.5
+Allocated to zp[1]:005 (0x05) [ main::j#2 main::j#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [19] SCREEN[plot::x#2] = '*' [ ] ( line:3::plot:14 [ main::i#2 line::l#2 ] { { plot::x#0 = plot::x#2 line::l#2 line::l#0 main::i#2 } }  line:8::plot:14 [ main::j#2 line::l#2 ] { { plot::x#0 = plot::x#2 line::l#2 line::l#1 main::j#2 } }  line:3::plot:16 [ main::i#2 ] { { line::l#0 = line::l#2 main::i#2 } { plot::x#1 = plot::x#2 } }  line:8::plot:16 [ main::j#2 ] { { line::l#1 = line::l#2 main::j#2 } { plot::x#1 = plot::x#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ line::l#2 line::l#0 line::l#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::j#2 main::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ line::l#2 line::l#0 line::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::j#2 main::j#1 ]
 Statement [15] plot::x#1 = line::l#2 + $14 [ plot::x#1 ] ( line:3 [ main::i#2 plot::x#1 ] { { line::l#0 = line::l#2 main::i#2 } { plot::x#1 = plot::x#2 } }  line:8 [ main::j#2 plot::x#1 ] { { line::l#1 = line::l#2 main::j#2 } { plot::x#1 = plot::x#2 } }  ) always clobbers reg byte a 
 Statement [19] SCREEN[plot::x#2] = '*' [ ] ( line:3::plot:14 [ main::i#2 line::l#2 ] { { plot::x#0 = plot::x#2 line::l#2 line::l#0 main::i#2 } }  line:8::plot:14 [ main::j#2 line::l#2 ] { { plot::x#0 = plot::x#2 line::l#2 line::l#1 main::j#2 } }  line:3::plot:16 [ main::i#2 ] { { line::l#0 = line::l#2 main::i#2 } { plot::x#1 = plot::x#2 } }  line:8::plot:16 [ main::j#2 ] { { line::l#1 = line::l#2 main::j#2 } { plot::x#1 = plot::x#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::j#2 main::j#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ line::l#2 line::l#0 line::l#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ plot::x#2 plot::x#0 plot::x#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::j#2 main::j#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ line::l#2 line::l#0 line::l#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ plot::x#2 plot::x#0 plot::x#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 1,607: zp[1]:2 [ plot::x#2 plot::x#0 plot::x#1 ] 
-Uplift Scope [line] 118.67: zp[1]:3 [ line::l#2 line::l#0 line::l#1 ] 
-Uplift Scope [main] 27.5: zp[1]:4 [ main::i#2 main::i#1 ] 27.5: zp[1]:5 [ main::j#2 main::j#1 ] 
+Uplift Scope [plot] 1,607: zp[1]:002 (0x02) [ plot::x#2 plot::x#0 plot::x#1 ] 
+Uplift Scope [line] 118.67: zp[1]:003 (0x03) [ line::l#2 line::l#0 line::l#1 ] 
+Uplift Scope [main] 27.5: zp[1]:004 (0x04) [ main::i#2 main::i#1 ] 27.5: zp[1]:005 (0x05) [ main::j#2 main::j#1 ] 
 Uplift Scope [] 
 
 Uplifting [plot] best 692 combination reg byte x [ plot::x#2 plot::x#0 plot::x#1 ] 
@@ -241,8 +279,6 @@ Uplifting [main] best 468 combination reg byte y [ main::i#2 main::i#1 ] reg byt
 Uplifting [] best 468 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Two levels of functions to test that register allocation handles live ranges and call-ranges optimally to allocate the fewest possible ZP-variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="overlap-allocation-2.prg", type="prg", segments="Program"]
@@ -252,11 +288,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Two levels of functions to test that register allocation handles live ranges and call-ranges optimally to allocate the fewest possible ZP-variables
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -317,9 +364,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // line
 // void line(__register(X) char l)
 line: {
+    // constants
+    // variables
+    // variables-zero-page
     // [13] plot::x#0 = line::l#2
     // [14] call plot
     // [18] phi from line to plot [phi:line->plot]
@@ -343,9 +395,14 @@ line: {
     // [17] return 
     rts
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__register(X) char x)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     // [19] SCREEN[plot::x#2] = '*' -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #'*'
     sta SCREEN,x
@@ -355,7 +412,8 @@ plot: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -390,6 +448,21 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char line::l
+char line::l#0 // reg byte x 22.0
+char line::l#1 // reg byte x 22.0
+char line::l#2 // reg byte x 74.66666666666666
+char main::i
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 11.0
+char main::j
+char main::j#1 // reg byte y 16.5
+char main::j#2 // reg byte y 11.0
+char plot::x
+char plot::x#0 // reg byte x 202.0
+char plot::x#1 // reg byte x 202.0
+char plot::x#2 // reg byte x 1203.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -397,8 +470,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 303
 
-  // File Comments
-// Two levels of functions to test that register allocation handles live ranges and call-ranges optimally to allocate the fewest possible ZP-variables
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="overlap-allocation-2.prg", type="prg", segments="Program"]
@@ -408,11 +479,22 @@ Score: 303
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Two levels of functions to test that register allocation handles live ranges and call-ranges optimally to allocate the fewest possible ZP-variables
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -462,9 +544,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // line
 // void line(__register(X) char l)
 line: {
+    // constants
+    // variables
+    // variables-zero-page
     // plot(l)
     // [13] plot::x#0 = line::l#2
     // [14] call plot
@@ -485,9 +572,14 @@ line: {
     // [17] return 
     rts
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__register(X) char x)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[x] = '*'
     // [19] SCREEN[plot::x#2] = '*' -- pbuc1_derefidx_vbuxx=vbuc2 
     lda #'*'
@@ -497,10 +589,23 @@ plot: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char line::l#0 // reg byte x 22.0
+char line::l#1 // reg byte x 22.0
+char line::l#2 // reg byte x 74.66666666666666
+char main::i#1 // reg byte y 16.5
+char main::i#2 // reg byte y 11.0
+char main::j#1 // reg byte y 16.5
+char main::j#2 // reg byte y 11.0
+char plot::x#0 // reg byte x 202.0
+char plot::x#1 // reg byte x 202.0
+char plot::x#2 // reg byte x 1203.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

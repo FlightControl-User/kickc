@@ -155,6 +155,111 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *CHARGEN = (char *)$d000
+__constant char *CHARSET4 = (char *)$2800
+__constant char *D018 = (char *)$d018
+__constant char *PROCPORT = (char *)1
+__constant char *SCREEN = (char *)$400
+__constant char bits_count[] = { 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4 }
+number main::$1
+number main::$10
+number main::$11
+number main::$12
+number main::$13
+number main::$14
+number main::$15
+bool main::$16
+bool main::$17
+number main::$18
+number main::$19
+number main::$2
+number main::$20
+number main::$21
+number main::$22
+number main::$23
+number main::$24
+bool main::$25
+bool main::$26
+number main::$27
+number main::$28
+number main::$29
+number main::$3
+number main::$30
+number main::$31
+number main::$32
+bool main::$33
+bool main::$34
+number main::$35
+number main::$36
+char *main::$37
+char *main::$38
+bool main::$39
+number main::$4
+bool main::$40
+number main::$5
+number main::$6
+bool main::$7
+bool main::$8
+number main::$9
+char main::bits
+char main::bits#0
+char main::bits#1
+char main::bits#2
+char main::bits#3
+char main::bits_gen
+char main::bits_gen#0
+char main::bits_gen#1
+char main::bits_gen#10
+char main::bits_gen#11
+char main::bits_gen#12
+char main::bits_gen#13
+char main::bits_gen#14
+char main::bits_gen#15
+char main::bits_gen#16
+char main::bits_gen#2
+char main::bits_gen#3
+char main::bits_gen#4
+char main::bits_gen#5
+char main::bits_gen#6
+char main::bits_gen#7
+char main::bits_gen#8
+char main::bits_gen#9
+char *main::chargen
+char *main::chargen#0
+char *main::chargen#1
+char *main::chargen#10
+char *main::chargen#2
+char *main::chargen#3
+char *main::chargen#4
+char *main::chargen#5
+char *main::chargen#6
+char *main::chargen#7
+char *main::chargen#8
+char *main::chargen#9
+char *main::chargen1
+char *main::chargen1#0
+char *main::chargen1#1
+char *main::chargen1#2
+char *main::chargen1#3
+char *main::chargen1#4
+char *main::chargen1#5
+char *main::chargen1#6
+char *main::charset4
+char *main::charset4#0
+char *main::charset4#1
+char *main::charset4#10
+char *main::charset4#2
+char *main::charset4#3
+char *main::charset4#4
+char *main::charset4#5
+char *main::charset4#6
+char *main::charset4#7
+char *main::charset4#8
+char *main::charset4#9
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
 
 Adding number conversion cast (unumber) $32 in *PROCPORT = $32
 Adding number conversion cast (unumber) 1 in main::chargen1#0 = main::chargen#2 + 1
@@ -423,6 +528,7 @@ Added new block during phi lifting main::@16(between main::@4 and main::@5)
 Added new block during phi lifting main::@17(between main::@11 and main::@11)
 Adding NOP phi() at start of main::@6
 CALL GRAPH
+Calls in [main] to 
 
 Created 7 initial phi equivalence classes
 Coalesced [23] main::bits_gen#18 = main::bits_gen#4
@@ -533,6 +639,54 @@ main::@return: scope:[main]  from main::@12
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$1 // 7.333333333333333
+char main::$11 // 7.333333333333333
+char main::$12 // 22.0
+char main::$13 // 22.0
+char main::$14 // 22.0
+char main::$15 // 22.0
+char main::$2 // 22.0
+char main::$20 // 22.0
+char main::$21 // 7.333333333333333
+char main::$22 // 22.0
+char main::$23 // 22.0
+char main::$24 // 22.0
+char main::$29 // 22.0
+char main::$3 // 22.0
+char main::$30 // 11.0
+char main::$31 // 22.0
+char main::$32 // 22.0
+char main::$4 // 22.0
+char main::$5 // 22.0
+char main::$6 // 22.0
+char main::bits
+char main::bits#0 // 22.0
+char main::bits#1 // 22.0
+char main::bits#2 // 22.0
+char main::bits#3 // 22.0
+char main::bits_gen
+char main::bits_gen#1 // 4.125
+char main::bits_gen#11 // 33.0
+char main::bits_gen#13 // 33.0
+char main::bits_gen#14 // 4.125
+char main::bits_gen#15 // 33.0
+char main::bits_gen#16 // 4.714285714285714
+char main::bits_gen#4 // 22.0
+char main::bits_gen#6 // 22.0
+char main::bits_gen#7 // 22.0
+char main::bits_gen#8 // 22.0
+char main::bits_gen#9 // 11.0
+char *main::chargen
+char *main::chargen#1 // 16.5
+char *main::chargen#10 // 1.75
+char *main::chargen1
+char *main::chargen1#0 // 1.6176470588235294
+char *main::charset4
+char *main::charset4#1 // 7.333333333333333
+char *main::charset4#10 // 0.7674418604651163
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::chargen#10 main::chargen#1 ]
@@ -602,75 +756,75 @@ Complete equivalence classes
 [ main::$32 ]
 [ main::bits#3 ]
 [ main::bits_gen#7 ]
-Allocated zp[1]:2 [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
-Allocated zp[1]:3 [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
-Allocated zp[1]:4 [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
-Allocated zp[1]:5 [ main::i#2 main::i#1 ]
-Allocated zp[1]:6 [ main::$2 ]
-Allocated zp[1]:7 [ main::$3 ]
-Allocated zp[1]:8 [ main::$4 ]
-Allocated zp[1]:9 [ main::$5 ]
-Allocated zp[1]:10 [ main::$6 ]
-Allocated zp[1]:11 [ main::bits#0 ]
-Allocated zp[1]:12 [ main::$12 ]
-Allocated zp[1]:13 [ main::$13 ]
-Allocated zp[1]:14 [ main::$14 ]
-Allocated zp[1]:15 [ main::$15 ]
-Allocated zp[1]:16 [ main::bits#1 ]
-Allocated zp[1]:17 [ main::$20 ]
-Allocated zp[1]:18 [ main::$22 ]
-Allocated zp[1]:19 [ main::$23 ]
-Allocated zp[1]:20 [ main::$24 ]
-Allocated zp[1]:21 [ main::bits#2 ]
-Allocated zp[1]:22 [ main::$29 ]
-Allocated zp[1]:23 [ main::$31 ]
-Allocated zp[1]:24 [ main::$32 ]
-Allocated zp[1]:25 [ main::bits#3 ]
-Allocated zp[1]:26 [ main::bits_gen#7 ]
-Allocated zp[2]:27 [ main::chargen#10 main::chargen#1 ]
-Allocated zp[1]:29 [ main::bits_gen#9 ]
-Allocated zp[1]:30 [ main::$30 ]
-Allocated zp[2]:31 [ main::charset4#10 main::charset4#1 ]
-Allocated zp[1]:33 [ main::$1 ]
-Allocated zp[1]:34 [ main::$11 ]
-Allocated zp[1]:35 [ main::$21 ]
-Allocated zp[2]:36 [ main::chargen1#0 ]
+Allocated to zp[1]:002 (0x02) [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ] // 59.714285714285715
+Allocated to zp[1]:003 (0x03) [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ] // 59.125
+Allocated to zp[1]:004 (0x04) [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ] // 59.125
+Allocated to zp[1]:005 (0x05) [ main::i#2 main::i#1 ] // 38.5
+Allocated to zp[1]:006 (0x06) [ main::$2 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ main::$3 ] // 22.0
+Allocated to zp[1]:008 (0x08) [ main::$4 ] // 22.0
+Allocated to zp[1]:009 (0x09) [ main::$5 ] // 22.0
+Allocated to zp[1]:010 (0x0a) [ main::$6 ] // 22.0
+Allocated to zp[1]:011 (0x0b) [ main::bits#0 ] // 22.0
+Allocated to zp[1]:012 (0x0c) [ main::$12 ] // 22.0
+Allocated to zp[1]:013 (0x0d) [ main::$13 ] // 22.0
+Allocated to zp[1]:014 (0x0e) [ main::$14 ] // 22.0
+Allocated to zp[1]:015 (0x0f) [ main::$15 ] // 22.0
+Allocated to zp[1]:016 (0x10) [ main::bits#1 ] // 22.0
+Allocated to zp[1]:017 (0x11) [ main::$20 ] // 22.0
+Allocated to zp[1]:018 (0x12) [ main::$22 ] // 22.0
+Allocated to zp[1]:019 (0x13) [ main::$23 ] // 22.0
+Allocated to zp[1]:020 (0x14) [ main::$24 ] // 22.0
+Allocated to zp[1]:021 (0x15) [ main::bits#2 ] // 22.0
+Allocated to zp[1]:022 (0x16) [ main::$29 ] // 22.0
+Allocated to zp[1]:023 (0x17) [ main::$31 ] // 22.0
+Allocated to zp[1]:024 (0x18) [ main::$32 ] // 22.0
+Allocated to zp[1]:025 (0x19) [ main::bits#3 ] // 22.0
+Allocated to zp[1]:026 (0x1a) [ main::bits_gen#7 ] // 22.0
+Allocated to zp[2]:027 (0x1b) [ main::chargen#10 main::chargen#1 ] // 18.25
+Allocated to zp[1]:029 (0x1d) [ main::bits_gen#9 ] // 11.0
+Allocated to zp[1]:030 (0x1e) [ main::$30 ] // 11.0
+Allocated to zp[2]:031 (0x1f) [ main::charset4#10 main::charset4#1 ] // 8.10077519379845
+Allocated to zp[1]:033 (0x21) [ main::$1 ] // 7.333333333333333
+Allocated to zp[1]:034 (0x22) [ main::$11 ] // 7.333333333333333
+Allocated to zp[1]:035 (0x23) [ main::$21 ] // 7.333333333333333
+Allocated to zp[2]:036 (0x24) [ main::chargen1#0 ] // 1.6176470588235294
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] *PROCPORT = $32 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] main::chargen1#0 = main::chargen#10 + 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 ] { }  ) always clobbers reg byte a 
 Statement [4] main::$1 = *main::chargen#10 & $60 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$1 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] main::$2 = *main::chargen1#0 & $60 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$1 main::$2 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$1 main::$2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:33 [ main::$1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:33 [ main::$1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:033 (0x21) [ main::$1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:033 (0x21) [ main::$1 ]
 Statement [6] main::$3 = main::$2 >> 2 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$1 main::$3 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$1 main::$3 ] { }  ) always clobbers reg byte a 
 Statement [8] main::$5 = main::$4 >> 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$5 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [9] main::$6 = main::$5 >> 2 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$6 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::$6 ] { }  ) always clobbers reg byte a 
 Statement [14] main::bits_gen#1 = main::bits_gen#9 << 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 ] { }  ) always clobbers reg byte a 
 Statement [15] main::$11 = *main::chargen#10 & $18 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$11 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$11 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
 Statement [16] main::$12 = *main::chargen1#0 & $18 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$11 main::$12 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$11 main::$12 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:34 [ main::$11 ]
-Removing always clobbered register reg byte y as potential for zp[1]:34 [ main::$11 ]
+Removing always clobbered register reg byte a as potential for zp[1]:034 (0x22) [ main::$11 ]
+Removing always clobbered register reg byte y as potential for zp[1]:034 (0x22) [ main::$11 ]
 Statement [17] main::$13 = main::$12 >> 2 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$11 main::$13 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$11 main::$13 ] { }  ) always clobbers reg byte a 
 Statement [19] main::$15 = main::$14 >> 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$15 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#1 main::$15 ] { }  ) always clobbers reg byte a 
 Statement [24] main::bits_gen#14 = main::bits_gen#11 << 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 ] { }  ) always clobbers reg byte a 
 Statement [25] main::$20 = *main::chargen#10 & 6 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$20 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$20 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
 Statement [26] main::$21 = main::$20 << 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$21 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$21 ] { }  ) always clobbers reg byte a 
 Statement [27] main::$22 = *main::chargen1#0 & 6 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$21 main::$22 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$21 main::$22 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:35 [ main::$21 ]
-Removing always clobbered register reg byte y as potential for zp[1]:35 [ main::$21 ]
+Removing always clobbered register reg byte a as potential for zp[1]:035 (0x23) [ main::$21 ]
+Removing always clobbered register reg byte y as potential for zp[1]:035 (0x23) [ main::$21 ]
 Statement [28] main::$23 = main::$22 >> 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$21 main::$23 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#14 main::$21 main::$23 ] { }  ) always clobbers reg byte a 
 Statement [34] main::bits_gen#16 = main::bits_gen#13 << 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#16 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#16 ] { }  ) always clobbers reg byte a 
 Statement [35] main::$29 = *main::chargen#10 & 1 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#16 main::$29 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#16 main::$29 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
 Statement [36] main::$30 = main::$29 << 2 [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#16 main::$30 ] (  [ main::chargen#10 main::charset4#10 main::chargen1#0 main::bits_gen#16 main::$30 ] { }  ) always clobbers reg byte a 
 Statement [37] main::$31 = *main::chargen1#0 & 1 [ main::chargen#10 main::charset4#10 main::bits_gen#16 main::$30 main::$31 ] (  [ main::chargen#10 main::charset4#10 main::bits_gen#16 main::$30 main::$31 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:30 [ main::$30 ]
-Removing always clobbered register reg byte y as potential for zp[1]:30 [ main::$30 ]
+Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ main::$30 ]
+Removing always clobbered register reg byte y as potential for zp[1]:030 (0x1e) [ main::$30 ]
 Statement [43] main::bits_gen#7 = main::bits_gen#15 << 1 [ main::chargen#10 main::charset4#10 main::bits_gen#7 ] (  [ main::chargen#10 main::charset4#10 main::bits_gen#7 ] { }  ) always clobbers reg byte a 
 Statement [44] *main::charset4#10 = main::bits_gen#7 [ main::chargen#10 main::charset4#10 ] (  [ main::chargen#10 main::charset4#10 ] { }  ) always clobbers reg byte y 
 Statement [46] main::chargen#1 = main::chargen#10 + 2 [ main::chargen#1 main::charset4#1 ] (  [ main::chargen#1 main::charset4#1 ] { }  ) always clobbers reg byte a 
@@ -704,115 +858,114 @@ Statement [46] main::chargen#1 = main::chargen#10 + 2 [ main::chargen#1 main::ch
 Statement [47] if(main::chargen#1<CHARGEN+$800) goto main::@1 [ main::chargen#1 main::charset4#1 ] (  [ main::chargen#1 main::charset4#1 ] { }  ) always clobbers reg byte a 
 Statement [48] *PROCPORT = $37 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [54] *D018 = $19 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:27 [ main::chargen#10 main::chargen#1 ] : zp[2]:27 , 
-Potential registers zp[2]:31 [ main::charset4#10 main::charset4#1 ] : zp[2]:31 , 
-Potential registers zp[1]:29 [ main::bits_gen#9 ] : zp[1]:29 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ] : zp[1]:3 , reg byte x , 
-Potential registers zp[1]:4 [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[1]:2 [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[1]:5 [ main::i#2 main::i#1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:36 [ main::chargen1#0 ] : zp[2]:36 , 
-Potential registers zp[1]:33 [ main::$1 ] : zp[1]:33 , reg byte x , 
-Potential registers zp[1]:6 [ main::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::$3 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ main::$4 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::$5 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::$6 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ main::bits#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:34 [ main::$11 ] : zp[1]:34 , reg byte x , 
-Potential registers zp[1]:12 [ main::$12 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ main::$13 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ main::$14 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ main::$15 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ main::bits#1 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ main::$20 ] : zp[1]:17 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:35 [ main::$21 ] : zp[1]:35 , reg byte x , 
-Potential registers zp[1]:18 [ main::$22 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ main::$23 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:20 [ main::$24 ] : zp[1]:20 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:21 [ main::bits#2 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ main::$29 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:30 [ main::$30 ] : zp[1]:30 , reg byte x , 
-Potential registers zp[1]:23 [ main::$31 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:24 [ main::$32 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:25 [ main::bits#3 ] : zp[1]:25 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:26 [ main::bits_gen#7 ] : zp[1]:26 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:027 (0x1b) [ main::chargen#10 main::chargen#1 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[2]:031 (0x1f) [ main::charset4#10 main::charset4#1 ] : zp[2]:031 (0x1f) , 
+Potential registers zp[1]:029 (0x1d) [ main::bits_gen#9 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ] : zp[1]:003 (0x03) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[1]:005 (0x05) [ main::i#2 main::i#1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:036 (0x24) [ main::chargen1#0 ] : zp[2]:036 (0x24) , 
+Potential registers zp[1]:033 (0x21) [ main::$1 ] : zp[1]:033 (0x21) , reg byte x , 
+Potential registers zp[1]:006 (0x06) [ main::$2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::$3 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::$4 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::$5 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::$6 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ main::bits#0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:034 (0x22) [ main::$11 ] : zp[1]:034 (0x22) , reg byte x , 
+Potential registers zp[1]:012 (0x0c) [ main::$12 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ main::$13 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ main::$14 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ main::$15 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ main::bits#1 ] : zp[1]:016 (0x10) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:017 (0x11) [ main::$20 ] : zp[1]:017 (0x11) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:035 (0x23) [ main::$21 ] : zp[1]:035 (0x23) , reg byte x , 
+Potential registers zp[1]:018 (0x12) [ main::$22 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:019 (0x13) [ main::$23 ] : zp[1]:019 (0x13) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:020 (0x14) [ main::$24 ] : zp[1]:020 (0x14) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:021 (0x15) [ main::bits#2 ] : zp[1]:021 (0x15) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ main::$29 ] : zp[1]:022 (0x16) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:030 (0x1e) [ main::$30 ] : zp[1]:030 (0x1e) , reg byte x , 
+Potential registers zp[1]:023 (0x17) [ main::$31 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:024 (0x18) [ main::$32 ] : zp[1]:024 (0x18) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:025 (0x19) [ main::bits#3 ] : zp[1]:025 (0x19) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:026 (0x1a) [ main::bits_gen#7 ] : zp[1]:026 (0x1a) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 59.71: zp[1]:2 [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ] 59.12: zp[1]:3 [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ] 59.12: zp[1]:4 [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ] 38.5: zp[1]:5 [ main::i#2 main::i#1 ] 22: zp[1]:6 [ main::$2 ] 22: zp[1]:7 [ main::$3 ] 22: zp[1]:8 [ main::$4 ] 22: zp[1]:9 [ main::$5 ] 22: zp[1]:10 [ main::$6 ] 22: zp[1]:11 [ main::bits#0 ] 22: zp[1]:12 [ main::$12 ] 22: zp[1]:13 [ main::$13 ] 22: zp[1]:14 [ main::$14 ] 22: zp[1]:15 [ main::$15 ] 22: zp[1]:16 [ main::bits#1 ] 22: zp[1]:17 [ main::$20 ] 22: zp[1]:18 [ main::$22 ] 22: zp[1]:19 [ main::$23 ] 22: zp[1]:20 [ main::$24 ] 22: zp[1]:21 [ main::bits#2 ] 22: zp[1]:22 [ main::$29 ] 22: zp[1]:23 [ main::$31 ] 22: zp[1]:24 [ main::$32 ] 22: zp[1]:25 [ main::bits#3 ] 22: zp[1]:26 [ main::bits_gen#7 ] 18.25: zp[2]:27 [ main::chargen#10 main::chargen#1 ] 11: zp[1]:29 [ main::bits_gen#9 ] 11: zp[1]:30 [ main::$30 ] 8.1: zp[2]:31 [ main::charset4#10 main::charset4#1 ] 7.33: zp[1]:33 [ main::$1 ] 7.33: zp[1]:34 [ main::$11 ] 7.33: zp[1]:35 [ main::$21 ] 1.62: zp[2]:36 [ main::chargen1#0 ] 
+Uplift Scope [main] 59.71: zp[1]:002 (0x02) [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ] 59.12: zp[1]:003 (0x03) [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ] 59.12: zp[1]:004 (0x04) [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ] 38.5: zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 22: zp[1]:006 (0x06) [ main::$2 ] 22: zp[1]:007 (0x07) [ main::$3 ] 22: zp[1]:008 (0x08) [ main::$4 ] 22: zp[1]:009 (0x09) [ main::$5 ] 22: zp[1]:010 (0x0a) [ main::$6 ] 22: zp[1]:011 (0x0b) [ main::bits#0 ] 22: zp[1]:012 (0x0c) [ main::$12 ] 22: zp[1]:013 (0x0d) [ main::$13 ] 22: zp[1]:014 (0x0e) [ main::$14 ] 22: zp[1]:015 (0x0f) [ main::$15 ] 22: zp[1]:016 (0x10) [ main::bits#1 ] 22: zp[1]:017 (0x11) [ main::$20 ] 22: zp[1]:018 (0x12) [ main::$22 ] 22: zp[1]:019 (0x13) [ main::$23 ] 22: zp[1]:020 (0x14) [ main::$24 ] 22: zp[1]:021 (0x15) [ main::bits#2 ] 22: zp[1]:022 (0x16) [ main::$29 ] 22: zp[1]:023 (0x17) [ main::$31 ] 22: zp[1]:024 (0x18) [ main::$32 ] 22: zp[1]:025 (0x19) [ main::bits#3 ] 22: zp[1]:026 (0x1a) [ main::bits_gen#7 ] 18.25: zp[2]:027 (0x1b) [ main::chargen#10 main::chargen#1 ] 11: zp[1]:029 (0x1d) [ main::bits_gen#9 ] 11: zp[1]:030 (0x1e) [ main::$30 ] 8.1: zp[2]:031 (0x1f) [ main::charset4#10 main::charset4#1 ] 7.33: zp[1]:033 (0x21) [ main::$1 ] 7.33: zp[1]:034 (0x22) [ main::$11 ] 7.33: zp[1]:035 (0x23) [ main::$21 ] 1.62: zp[2]:036 (0x24) [ main::chargen1#0 ] 
 Uplift Scope [] 
 
 Uplifting [] best 5069 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ]
 Uplifting [main] best 5019 combination reg byte x [ main::bits_gen#15 main::bits_gen#16 main::bits_gen#8 ] 
-Attempting to uplift remaining variables inzp[1]:3 [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ]
 Uplifting [main] best 4969 combination reg byte x [ main::bits_gen#11 main::bits_gen#1 main::bits_gen#4 ] 
-Attempting to uplift remaining variables inzp[1]:4 [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ]
 Uplifting [main] best 4919 combination reg byte x [ main::bits_gen#13 main::bits_gen#14 main::bits_gen#6 ] 
-Attempting to uplift remaining variables inzp[1]:5 [ main::i#2 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ main::i#2 main::i#1 ]
 Uplifting [main] best 4819 combination reg byte x [ main::i#2 main::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:6 [ main::$2 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ main::$2 ]
 Uplifting [main] best 4759 combination reg byte a [ main::$2 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ main::$3 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ main::$3 ]
 Uplifting [main] best 4699 combination reg byte a [ main::$3 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ main::$4 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::$4 ]
 Uplifting [main] best 4639 combination reg byte a [ main::$4 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ main::$5 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ main::$5 ]
 Uplifting [main] best 4579 combination reg byte a [ main::$5 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ main::$6 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ main::$6 ]
 Uplifting [main] best 4539 combination reg byte a [ main::$6 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ main::bits#0 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ main::bits#0 ]
 Uplifting [main] best 4479 combination reg byte a [ main::bits#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ main::$12 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ main::$12 ]
 Uplifting [main] best 4419 combination reg byte a [ main::$12 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ main::$13 ]
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ main::$13 ]
 Uplifting [main] best 4359 combination reg byte a [ main::$13 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ main::$14 ]
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ main::$14 ]
 Uplifting [main] best 4299 combination reg byte a [ main::$14 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ main::$15 ]
+Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ main::$15 ]
 Uplifting [main] best 4259 combination reg byte a [ main::$15 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ main::bits#1 ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ main::bits#1 ]
 Uplifting [main] best 4199 combination reg byte a [ main::bits#1 ] 
-Attempting to uplift remaining variables inzp[1]:17 [ main::$20 ]
+Attempting to uplift remaining variables inzp[1]:017 (0x11) [ main::$20 ]
 Uplifting [main] best 4139 combination reg byte a [ main::$20 ] 
-Attempting to uplift remaining variables inzp[1]:18 [ main::$22 ]
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ main::$22 ]
 Uplifting [main] best 4079 combination reg byte a [ main::$22 ] 
-Attempting to uplift remaining variables inzp[1]:19 [ main::$23 ]
+Attempting to uplift remaining variables inzp[1]:019 (0x13) [ main::$23 ]
 Uplifting [main] best 4019 combination reg byte a [ main::$23 ] 
-Attempting to uplift remaining variables inzp[1]:20 [ main::$24 ]
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ main::$24 ]
 Uplifting [main] best 3979 combination reg byte a [ main::$24 ] 
-Attempting to uplift remaining variables inzp[1]:21 [ main::bits#2 ]
+Attempting to uplift remaining variables inzp[1]:021 (0x15) [ main::bits#2 ]
 Uplifting [main] best 3919 combination reg byte a [ main::bits#2 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ main::$29 ]
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ main::$29 ]
 Uplifting [main] best 3859 combination reg byte a [ main::$29 ] 
-Attempting to uplift remaining variables inzp[1]:23 [ main::$31 ]
+Attempting to uplift remaining variables inzp[1]:023 (0x17) [ main::$31 ]
 Uplifting [main] best 3799 combination reg byte a [ main::$31 ] 
-Attempting to uplift remaining variables inzp[1]:24 [ main::$32 ]
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ main::$32 ]
 Uplifting [main] best 3759 combination reg byte a [ main::$32 ] 
-Attempting to uplift remaining variables inzp[1]:25 [ main::bits#3 ]
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ main::bits#3 ]
 Uplifting [main] best 3699 combination reg byte a [ main::bits#3 ] 
-Attempting to uplift remaining variables inzp[1]:26 [ main::bits_gen#7 ]
+Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ main::bits_gen#7 ]
 Uplifting [main] best 3639 combination reg byte a [ main::bits_gen#7 ] 
-Attempting to uplift remaining variables inzp[1]:29 [ main::bits_gen#9 ]
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ main::bits_gen#9 ]
 Uplifting [main] best 3549 combination reg byte a [ main::bits_gen#9 ] 
-Attempting to uplift remaining variables inzp[1]:30 [ main::$30 ]
-Uplifting [main] best 3549 combination zp[1]:30 [ main::$30 ] 
-Attempting to uplift remaining variables inzp[1]:33 [ main::$1 ]
-Uplifting [main] best 3549 combination zp[1]:33 [ main::$1 ] 
-Attempting to uplift remaining variables inzp[1]:34 [ main::$11 ]
-Uplifting [main] best 3549 combination zp[1]:34 [ main::$11 ] 
-Attempting to uplift remaining variables inzp[1]:35 [ main::$21 ]
-Uplifting [main] best 3549 combination zp[1]:35 [ main::$21 ] 
-Allocated (was zp[2]:27) zp[2]:2 [ main::chargen#10 main::chargen#1 ]
-Allocated (was zp[1]:30) zp[1]:4 [ main::$30 ]
-Allocated (was zp[2]:31) zp[2]:5 [ main::charset4#10 main::charset4#1 ]
-Allocated (was zp[1]:33) zp[1]:7 [ main::$1 ]
-Allocated (was zp[1]:34) zp[1]:8 [ main::$11 ]
-Allocated (was zp[1]:35) zp[1]:9 [ main::$21 ]
-Allocated (was zp[2]:36) zp[2]:10 [ main::chargen1#0 ]
+Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ main::$30 ]
+Uplifting [main] best 3549 combination zp[1]:030 (0x1e) [ main::$30 ] 
+Attempting to uplift remaining variables inzp[1]:033 (0x21) [ main::$1 ]
+Uplifting [main] best 3549 combination zp[1]:033 (0x21) [ main::$1 ] 
+Attempting to uplift remaining variables inzp[1]:034 (0x22) [ main::$11 ]
+Uplifting [main] best 3549 combination zp[1]:034 (0x22) [ main::$11 ] 
+Attempting to uplift remaining variables inzp[1]:035 (0x23) [ main::$21 ]
+Uplifting [main] best 3549 combination zp[1]:035 (0x23) [ main::$21 ] 
+Re-allocated zp[2]:027 (0x1b) to zp[2]:002 (0x02) [ main::chargen#10 main::chargen#1 ] // 18.25
+Re-allocated zp[1]:030 (0x1e) to zp[1]:004 (0x04) [ main::$30 ] // 11.0
+Re-allocated zp[2]:031 (0x1f) to zp[2]:005 (0x05) [ main::charset4#10 main::charset4#1 ] // 8.10077519379845
+Re-allocated zp[1]:033 (0x21) to zp[1]:007 (0x07) [ main::$1 ] // 7.333333333333333
+Re-allocated zp[1]:034 (0x22) to zp[1]:008 (0x08) [ main::$11 ] // 7.333333333333333
+Re-allocated zp[1]:035 (0x23) to zp[1]:009 (0x09) [ main::$21 ] // 7.333333333333333
+Re-allocated zp[2]:036 (0x24) to zp[2]:010 (0x0a) [ main::chargen1#0 ] // 1.6176470588235294
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="halfscii.prg", type="prg", segments="Program"]
@@ -822,15 +975,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label CHARGEN = $d000
   .label PROCPORT = 1
   .label D018 = $d018
   .label CHARSET4 = $2800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__1 = 7
     .label main__11 = 8
     .label main__21 = 9
@@ -1090,9 +1253,10 @@ main: {
     // [55] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bits_count: .byte 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1146,10 +1310,64 @@ Succesful ASM optimization Pass5RelabelLongLabels
 Removing instruction jmp __b1
 Removing instruction jmp __b11
 Succesful ASM optimization Pass5NextJumpElimination
-Fixing long branch [133] bcc __b1 to bcs
-Fixing long branch [139] bcc __b1 to bcs
+Fixing long branch [134] bcc __b1 to bcs
+Fixing long branch [140] bcc __b1 to bcs
 
 FINAL SYMBOL TABLE
+__constant char *CHARGEN = (char *) 53248
+__constant char *CHARSET4 = (char *) 10240
+__constant char *D018 = (char *) 53272
+__constant char *PROCPORT = (char *) 1
+__constant char *SCREEN = (char *) 1024
+__constant char bits_count[] = { 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4 }
+char main::$1 // zp[1]:007 (0x07) 7.333333333333333
+char main::$11 // zp[1]:008 (0x08) 7.333333333333333
+char main::$12 // reg byte a 22.0
+char main::$13 // reg byte a 22.0
+char main::$14 // reg byte a 22.0
+char main::$15 // reg byte a 22.0
+char main::$2 // reg byte a 22.0
+char main::$20 // reg byte a 22.0
+char main::$21 // zp[1]:009 (0x09) 7.333333333333333
+char main::$22 // reg byte a 22.0
+char main::$23 // reg byte a 22.0
+char main::$24 // reg byte a 22.0
+char main::$29 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+char main::$30 // zp[1]:004 (0x04) 11.0
+char main::$31 // reg byte a 22.0
+char main::$32 // reg byte a 22.0
+char main::$4 // reg byte a 22.0
+char main::$5 // reg byte a 22.0
+char main::$6 // reg byte a 22.0
+char main::bits
+char main::bits#0 // reg byte a 22.0
+char main::bits#1 // reg byte a 22.0
+char main::bits#2 // reg byte a 22.0
+char main::bits#3 // reg byte a 22.0
+char main::bits_gen
+char main::bits_gen#1 // reg byte x 4.125
+char main::bits_gen#11 // reg byte x 33.0
+char main::bits_gen#13 // reg byte x 33.0
+char main::bits_gen#14 // reg byte x 4.125
+char main::bits_gen#15 // reg byte x 33.0
+char main::bits_gen#16 // reg byte x 4.714285714285714
+char main::bits_gen#4 // reg byte x 22.0
+char main::bits_gen#6 // reg byte x 22.0
+char main::bits_gen#7 // reg byte a 22.0
+char main::bits_gen#8 // reg byte x 22.0
+char main::bits_gen#9 // reg byte a 11.0
+char *main::chargen
+char *main::chargen#1 // chargen zp[2]:002 (0x02) 16.5
+char *main::chargen#10 // chargen zp[2]:002 (0x02) 1.75
+char *main::chargen1
+char *main::chargen1#0 // chargen1 zp[2]:010 (0x0a) 1.6176470588235294
+char *main::charset4
+char *main::charset4#1 // charset4 zp[2]:005 (0x05) 7.333333333333333
+char *main::charset4#10 // charset4 zp[2]:005 (0x05) 0.7674418604651163
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1157,7 +1375,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 3106
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="halfscii.prg", type="prg", segments="Program"]
@@ -1167,15 +1384,25 @@ Score: 3106
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label CHARGEN = $d000
   .label PROCPORT = 1
   .label D018 = $d018
   .label CHARSET4 = $2800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__1 = 7
     .label main__11 = 8
     .label main__21 = 9
@@ -1449,19 +1676,64 @@ main: {
     // [55] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bits_count: .byte 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$1 // zp[1]:007 (0x07) 7.333333333333333
+char main::$11 // zp[1]:008 (0x08) 7.333333333333333
+char main::$12 // reg byte a 22.0
+char main::$13 // reg byte a 22.0
+char main::$14 // reg byte a 22.0
+char main::$15 // reg byte a 22.0
+char main::$2 // reg byte a 22.0
+char main::$20 // reg byte a 22.0
+char main::$21 // zp[1]:009 (0x09) 7.333333333333333
+char main::$22 // reg byte a 22.0
+char main::$23 // reg byte a 22.0
+char main::$24 // reg byte a 22.0
+char main::$29 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+char main::$30 // zp[1]:004 (0x04) 11.0
+char main::$31 // reg byte a 22.0
+char main::$32 // reg byte a 22.0
+char main::$4 // reg byte a 22.0
+char main::$5 // reg byte a 22.0
+char main::$6 // reg byte a 22.0
+char main::bits#0 // reg byte a 22.0
+char main::bits#1 // reg byte a 22.0
+char main::bits#2 // reg byte a 22.0
+char main::bits#3 // reg byte a 22.0
+char main::bits_gen#1 // reg byte x 4.125
+char main::bits_gen#11 // reg byte x 33.0
+char main::bits_gen#13 // reg byte x 33.0
+char main::bits_gen#14 // reg byte x 4.125
+char main::bits_gen#15 // reg byte x 33.0
+char main::bits_gen#16 // reg byte x 4.714285714285714
+char main::bits_gen#4 // reg byte x 22.0
+char main::bits_gen#6 // reg byte x 22.0
+char main::bits_gen#7 // reg byte a 22.0
+char main::bits_gen#8 // reg byte x 22.0
+char main::bits_gen#9 // reg byte a 11.0
+char *main::chargen#1 // chargen zp[2]:002 (0x02) 16.5
+char *main::chargen#10 // chargen zp[2]:002 (0x02) 1.75
+char *main::chargen1#0 // chargen1 zp[2]:010 (0x0a) 1.6176470588235294
+char *main::charset4#1 // charset4 zp[2]:005 (0x05) 7.333333333333333
+char *main::charset4#10 // charset4 zp[2]:005 (0x05) 0.7674418604651163
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.0
 
-zp[2]:2 [ main::chargen#10 main::chargen#1 ]
-zp[2]:5 [ main::charset4#10 main::charset4#1 ]
-zp[2]:10 [ main::chargen1#0 ]
-zp[1]:7 [ main::$1 ]
-zp[1]:8 [ main::$11 ]
-zp[1]:9 [ main::$21 ]
-zp[1]:4 [ main::$30 ]
+zp[2]:002 (0x02) [ main::chargen#10 main::chargen#1 ]
+zp[2]:005 (0x05) [ main::charset4#10 main::charset4#1 ]
+zp[2]:010 (0x0a) [ main::chargen1#0 ]
+zp[1]:007 (0x07) [ main::$1 ]
+zp[1]:008 (0x08) [ main::$11 ]
+zp[1]:009 (0x09) [ main::$21 ]
+zp[1]:004 (0x04) [ main::$30 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+
+

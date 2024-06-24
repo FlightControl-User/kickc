@@ -21,6 +21,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_UNION_DATA_B = 0
+__constant char OFFSET_UNION_DATA_W = 0
+__constant char * const SCREEN = (char *)$400
+__loadstore union Data data = {}
 
 Adding number conversion cast (unumber) $4d2 in *((unsigned int *)&data+OFFSET_UNION_DATA_W) = $4d2
 Adding number conversion cast (unumber) 0 in SCREEN[0] = *((char *)&data+OFFSET_UNION_DATA_B)
@@ -47,6 +51,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -64,12 +69,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore union Data data = {}
 
 Initial phi equivalence classes
 Added variable data to live range equivalence class [ data ]
 Complete equivalence classes
 [ data ]
-Allocated mem[2] [ data ]
+Allocated to mem[2] [ data ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((unsigned int *)&data) = $4d2 [ data ] (  [ data ] { }  ) always clobbers reg byte a 
 Statement [1] *SCREEN = *((char *)&data) [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -85,8 +91,6 @@ Uplifting [main] best 29 combination
 Uplifting [] best 29 combination mem[2] [ data ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal union with C-Standard behavior
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-0.prg", type="prg", segments="Program"]
@@ -96,12 +100,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_DATA = 2
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((unsigned int *)&data) = $4d2 -- _deref_pwuc1=vwuc2 
     lda #<$4d2
     sta data
@@ -116,9 +131,10 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   data: .fill SIZEOF_UNION_DATA, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -127,6 +143,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_UNION_DATA = 2
+__loadstore union Data data = {} // mem[2]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -134,8 +153,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 26
 
-  // File Comments
-// Minimal union with C-Standard behavior
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-0.prg", type="prg", segments="Program"]
@@ -145,12 +162,23 @@ Score: 26
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_DATA = 2
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // data.w = 1234
     // [0] *((unsigned int *)&data) = $4d2 -- _deref_pwuc1=vwuc2 
     lda #<$4d2
@@ -166,12 +194,15 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   data: .fill SIZEOF_UNION_DATA, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

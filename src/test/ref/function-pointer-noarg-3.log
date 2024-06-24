@@ -66,6 +66,21 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char ff[] = kickasm {{ jmp (main.f)
+ }}
+__constant char * const fn1::BORDER_COLOR = (char *)$d020
+__constant char * const fn2::BG_COLOR = (char *)$d021
+number main::$0
+bool main::$1
+__loadstore void (* volatile main::f)()
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char main::i#6
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#1 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#1 & (unumber)1
@@ -102,6 +117,9 @@ Inlining constant with var siblings main::i#0
 Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [fn2] to 
+Calls in [fn1] to 
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [11] main::i#7 = main::i#1
@@ -150,6 +168,11 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 22.0
+__loadstore void (* volatile main::f)() // 12.0
+char main::i
+char main::i#1 // 5.5
+char main::i#2 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -159,37 +182,35 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::f ]
 [ main::$0 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$0 ]
-Allocated zp[2]:4 [ main::f ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 27.5
+Allocated to zp[1]:003 (0x03) [ main::$0 ] // 22.0
+Allocated to zp[2]:004 (0x04) [ main::f ] // 12.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] main::f = (void (*)()) 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] main::f = &fn2 [ main::f main::i#1 ] (  [ main::f main::i#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [11] main::f = &fn1 [ main::f main::i#1 ] (  [ main::f main::i#1 ] { }  ) always clobbers reg byte a 
 Statement [4] main::f = (void (*)()) 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] main::$0 = main::i#1 & 1 [ main::i#1 main::$0 ] (  [ main::i#1 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [9] main::f = &fn2 [ main::f main::i#1 ] (  [ main::f main::i#1 ] { }  ) always clobbers reg byte a 
 Statement [11] main::f = &fn1 [ main::f main::i#1 ] (  [ main::f main::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:4 [ main::f ] : zp[2]:4 , 
-Potential registers zp[1]:3 [ main::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ main::f ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ main::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$0 ] 12: zp[2]:4 [ main::f ] 
+Uplift Scope [main] 27.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$0 ] 12: zp[2]:004 (0x04) [ main::f ] 
 Uplift Scope [fn1] 
 Uplift Scope [fn2] 
 Uplift Scope [] 
 
-Uplifting [main] best 3105 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] zp[2]:4 [ main::f ] 
+Uplifting [main] best 3105 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$0 ] zp[2]:004 (0x04) [ main::f ] 
 Uplifting [fn1] best 3105 combination 
 Uplifting [fn2] best 3105 combination 
 Uplifting [] best 3105 combination 
-Allocated (was zp[2]:4) zp[2]:2 [ main::f ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::f ] // 12.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating and assigning pointers to non-args no-return functions - plus inline kickasm-based calling
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-3.prg", type="prg", segments="Program"]
@@ -199,11 +220,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating and assigning pointers to non-args no-return functions - plus inline kickasm-based calling
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn2
+// void fn2()
 fn2: {
+    // constants
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // [0] *fn2::BG_COLOR = ++ *fn2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     jmp __breturn
@@ -212,9 +244,15 @@ fn2: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [2] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
     jmp __breturn
@@ -223,8 +261,14 @@ fn1: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label f = 2
     // [4] main::f = (void (*)()) 0 -- pprz1=pprc1 
     lda #<0
@@ -276,12 +320,13 @@ main: {
     sta.z f+1
     jmp __b4
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // Inline KickAsm function
 ff:
 jmp (main.f)
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -305,6 +350,15 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction ldx #0 with TAX
 
 FINAL SYMBOL TABLE
+__constant char ff[] = kickasm {{ jmp (main.f)
+ }}
+__constant char * const fn1::BORDER_COLOR = (char *) 53280
+__constant char * const fn2::BG_COLOR = (char *) 53281
+char main::$0 // reg byte a 22.0
+__loadstore void (* volatile main::f)() // zp[2]:002 (0x02) 12.0
+char main::i
+char main::i#1 // reg byte x 5.5
+char main::i#2 // reg byte x 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -312,8 +366,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 2977
 
-  // File Comments
-// Tests creating and assigning pointers to non-args no-return functions - plus inline kickasm-based calling
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-3.prg", type="prg", segments="Program"]
@@ -323,11 +375,22 @@ Score: 2977
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating and assigning pointers to non-args no-return functions - plus inline kickasm-based calling
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn2
+// void fn2()
 fn2: {
+    // constants
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // (*BG_COLOR)++;
     // [0] *fn2::BG_COLOR = ++ *fn2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -336,9 +399,15 @@ fn2: {
     // [1] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
+// void fn1()
 fn1: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // (*BORDER_COLOR)++;
     // [2] *fn1::BORDER_COLOR = ++ *fn1::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
@@ -347,8 +416,14 @@ fn1: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label f = 2
     // void (*f)()
     // [4] main::f = (void (*)()) 0 -- pprz1=pprc1 
@@ -398,16 +473,23 @@ main: {
     sta.z f+1
     jmp __b4
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // Inline KickAsm function
 ff:
 jmp (main.f)
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+__loadstore void (* volatile main::f)() // zp[2]:002 (0x02) 12.0
+char main::i#1 // reg byte x 5.5
+char main::i#2 // reg byte x 22.0
 
-zp[2]:2 [ main::f ]
+zp[2]:002 (0x02) [ main::f ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

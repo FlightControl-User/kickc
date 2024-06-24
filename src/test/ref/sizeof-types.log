@@ -64,6 +64,42 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_BOOL = 1
+__constant char SIZEOF_CHAR = 1
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_LONG = 4
+__constant char SIZEOF_POINTER = 2
+__constant char SIZEOF_SIGNED_CHAR = 1
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char SIZEOF_UNSIGNED_LONG = 4
+__constant char SIZEOF_VOID = 0
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#10
+char main::idx#11
+char main::idx#12
+char main::idx#13
+char main::idx#14
+char main::idx#15
+char main::idx#16
+char main::idx#17
+char main::idx#18
+char main::idx#19
+char main::idx#2
+char main::idx#20
+char main::idx#21
+char main::idx#22
+char main::idx#23
+char main::idx#24
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+char main::idx#7
+char main::idx#8
+char main::idx#9
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -286,6 +322,7 @@ Simplifying constant integer increment ++$15
 Simplifying constant integer increment ++$16
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -321,6 +358,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -354,8 +392,6 @@ Uplifting [main] best 129 combination
 Uplifting [] best 129 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the sizeof() operator on types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-types.prg", type="prg", segments="Program"]
@@ -365,19 +401,30 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_SIGNED_CHAR = 1
-  .const SIZEOF_BOOL = 1
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_INT = 2
-  .const SIZEOF_POINTER = 2
-  .const SIZEOF_UNSIGNED_LONG = 4
-  .const SIZEOF_LONG = 4
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on types
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_SIGNED_CHAR = 1
+  .label SIZEOF_BOOL = 1
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_INT = 2
+  .label SIZEOF_POINTER = 2
+  .label SIZEOF_UNSIGNED_LONG = 4
+  .label SIZEOF_LONG = 4
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0' -- _deref_pbuc1=vbuc2 
     lda #'0'
     sta SCREEN
@@ -444,7 +491,8 @@ main: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -457,6 +505,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_BOOL = 1
+__constant char SIZEOF_CHAR = 1
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_LONG = 4
+__constant char SIZEOF_POINTER = 2
+__constant char SIZEOF_SIGNED_CHAR = 1
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char SIZEOF_UNSIGNED_LONG = 4
+char main::idx
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -464,8 +522,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 120
 
-  // File Comments
-// Tests the sizeof() operator on types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-types.prg", type="prg", segments="Program"]
@@ -475,19 +531,30 @@ Score: 120
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_SIGNED_CHAR = 1
-  .const SIZEOF_BOOL = 1
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_INT = 2
-  .const SIZEOF_POINTER = 2
-  .const SIZEOF_UNSIGNED_LONG = 4
-  .const SIZEOF_LONG = 4
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on types
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_SIGNED_CHAR = 1
+  .label SIZEOF_BOOL = 1
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_INT = 2
+  .label SIZEOF_POINTER = 2
+  .label SIZEOF_UNSIGNED_LONG = 4
+  .label SIZEOF_LONG = 4
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = '0'+sizeof(void)
     // [0] *SCREEN = '0' -- _deref_pbuc1=vbuc2 
     lda #'0'
@@ -570,10 +637,13 @@ main: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

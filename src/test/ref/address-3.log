@@ -28,6 +28,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+bool main::$0
+__loadstore char main::i // !mem[-1]:8192
 
 Adding number conversion cast (unumber) 7 in main::$0 = main::i < 7
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -44,6 +47,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -67,6 +71,7 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char main::i // !mem[-1]:8192 14.25
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -88,9 +93,6 @@ Attempting to uplift remaining variables inmem[1]:8192 [ main::i ]
 Uplifting [main] best 330 combination mem[1]:8192 [ main::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that address vars are turned into load/store and located at hardcoded addresses
-// Hard-coded mainmem address - local variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-3.prg", type="prg", segments="Program"]
@@ -100,12 +102,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that address vars are turned into load/store and located at hardcoded addresses
+// Hard-coded mainmem address - local variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
     .label i = $2000
+    // variables-zero-page
     // [0] main::i = 3 -- vbum1=vbuc1 
     lda #3
     sta i
@@ -131,7 +145,8 @@ main: {
     inc i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -141,6 +156,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore char main::i // !mem[-1]:8192 mem[1]:8192 14.25
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -148,9 +165,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 297
 
-  // File Comments
-// Test that address vars are turned into load/store and located at hardcoded addresses
-// Hard-coded mainmem address - local variable
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-3.prg", type="prg", segments="Program"]
@@ -160,12 +174,24 @@ Score: 297
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that address vars are turned into load/store and located at hardcoded addresses
+// Hard-coded mainmem address - local variable
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
     .label i = $2000
+    // variables-zero-page
     // char __address(0x2000) i = 3
     // [0] main::i = 3 -- vbum1=vbuc1 
     lda #3
@@ -193,10 +219,13 @@ main: {
     inc i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

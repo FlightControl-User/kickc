@@ -29,6 +29,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__loadstore volatile char c1
+__loadstore volatile char c2
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = c1
 Adding number conversion cast (unumber) 1 in SCREEN[1] = c2
@@ -49,6 +52,7 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:4 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -85,6 +89,8 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char c1 // 4.333333333333333
+__loadstore volatile char c2 // 4.333333333333333
 
 Initial phi equivalence classes
 Added variable c1 to live range equivalence class [ c1 ]
@@ -92,34 +98,30 @@ Added variable c2 to live range equivalence class [ c2 ]
 Complete equivalence classes
 [ c1 ]
 [ c2 ]
-Allocated zp[1]:2 [ c1 ]
-Allocated zp[1]:3 [ c2 ]
+Allocated to zp[1]:002 (0x02) [ c1 ] // 4.333333333333333
+Allocated to zp[1]:003 (0x03) [ c2 ] // 4.333333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] c1 = 'o' [ c1 ] (  [ c1 ] { }  ) always clobbers reg byte a 
 Statement [2] c2 = 'k' [ c1 c2 ] (  [ c1 c2 ] { }  ) always clobbers reg byte a 
 Statement [6] *SCREEN = c1 [ c2 ] ( main:4 [ c2 ] { }  ) always clobbers reg byte a 
 Statement [7] *(SCREEN+1) = c2 [ ] ( main:4 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ c1 ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ c2 ] : zp[1]:3 , 
+Potential registers zp[1]:002 (0x02) [ c1 ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:003 (0x03) [ c2 ] : zp[1]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 4.33: zp[1]:2 [ c1 ] 4.33: zp[1]:3 [ c2 ] 
+Uplift Scope [] 4.33: zp[1]:002 (0x02) [ c1 ] 4.33: zp[1]:003 (0x03) [ c2 ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [] best 81 combination zp[1]:2 [ c1 ] zp[1]:3 [ c2 ] 
+Uplifting [] best 81 combination zp[1]:002 (0x02) [ c1 ] zp[1]:003 (0x03) [ c2 ] 
 Uplifting [main] best 81 combination 
 Uplifting [__start] best 81 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ c1 ]
-Uplifting [] best 81 combination zp[1]:2 [ c1 ] 
-Attempting to uplift remaining variables inzp[1]:3 [ c2 ]
-Uplifting [] best 81 combination zp[1]:3 [ c2 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ c1 ]
+Uplifting [] best 81 combination zp[1]:002 (0x02) [ c1 ] 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ c2 ]
+Uplifting [] best 81 combination zp[1]:003 (0x03) [ c2 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests static initialization code
-// Currently placed outside any function scope and pushed into @begin block.
-// To be put into an initializer function.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-init-code-0.prg", type="prg", segments="Program"]
@@ -129,15 +131,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests static initialization code
+// Currently placed outside any function scope and pushed into @begin block.
+// To be put into an initializer function.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   // Initialize a volatile ZP-variable (will be done in the initializer)
   .label c1 = 2
   // Initialize another volatile ZP-variable (will be done in the initializer)
   .label c2 = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -160,8 +175,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] *SCREEN = c1 -- _deref_pbuc1=vbuz1 
     lda.z c1
     sta SCREEN
@@ -174,7 +195,8 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -191,6 +213,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore volatile char c1 // zp[1]:002 (0x02) 4.333333333333333
+__loadstore volatile char c2 // zp[1]:003 (0x03) 4.333333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -198,10 +223,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Tests static initialization code
-// Currently placed outside any function scope and pushed into @begin block.
-// To be put into an initializer function.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-init-code-0.prg", type="prg", segments="Program"]
@@ -211,15 +232,28 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests static initialization code
+// Currently placed outside any function scope and pushed into @begin block.
+// To be put into an initializer function.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   // Initialize a volatile ZP-variable (will be done in the initializer)
   .label c1 = 2
   // Initialize another volatile ZP-variable (will be done in the initializer)
   .label c2 = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile char c1 = 'o'
     // [1] c1 = 'o' -- vbuz1=vbuc1 
@@ -237,8 +271,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = c1
     // [6] *SCREEN = c1 -- _deref_pbuc1=vbuz1 
     lda.z c1
@@ -252,12 +292,17 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char c1 // zp[1]:002 (0x02) 4.333333333333333
+__loadstore volatile char c2 // zp[1]:003 (0x03) 4.333333333333333
 
-zp[1]:2 [ c1 ]
-zp[1]:3 [ c2 ]
+zp[1]:002 (0x02) [ c1 ]
+zp[1]:003 (0x03) [ c2 ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

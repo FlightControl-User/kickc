@@ -502,25 +502,7 @@ public class KickC implements Callable<Integer> {
                      // Save the fragment synthesizer cache files
                      program.getAsmFragmentMasterSynthesizer().finalize(compiler.getLog());
 
-                     // Copy Resource Files (if out-dir is different from in-dir)
-                     if (program.getOutputFileManager().shouldCopyResources()) {
-                        for (Path resourcePath : program.getAsmResourceFiles()) {
-                           Path outResourcePath = program.getOutputFileManager().getOutputDirectory().resolve(resourcePath.getFileName().toString());
-                           if (Files.exists(outResourcePath)) {
-                              FileTime resModified = Files.getLastModifiedTime(resourcePath);
-                              FileTime outModified = Files.getLastModifiedTime(outResourcePath);
-                              if (outModified.toMillis() >= resModified.toMillis()) {
-                                 // Outfile is newer - move on to next file
-                                 System.out.println("Resource already copied " + outResourcePath);
-                                 continue;
-                              }
-                              // Resource is newer than existing file - delete it
-                              Files.delete(outResourcePath);
-                           }
-                           System.out.println("Copying resource " + outResourcePath);
-                           Files.copy(resourcePath, outResourcePath);
-                        }
-                     }
+                     program.copyResourceFiles();
                   }
                }
                program.clean();

@@ -46,6 +46,9 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__loadstore volatile char idx // !zp[-1]:003 (0x03)
+__loadstore volatile char print::ch
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -56,6 +59,7 @@ Adding NOP phi() at start of main::@3
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to print:7 print:9 print:11 
+Calls in [print] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -108,6 +112,8 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char idx // !zp[-1]:003 (0x03) 0.2222222222222222
+__loadstore volatile char print::ch // 11.0
 
 Initial phi equivalence classes
 Added variable idx to live range equivalence class [ idx ]
@@ -115,35 +121,32 @@ Added variable print::ch to live range equivalence class [ print::ch ]
 Complete equivalence classes
 [ idx ]
 [ print::ch ]
-Allocated zp[1]:2 [ print::ch ]
+Allocated to zp[1]:002 (0x02) [ print::ch ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] idx = 0 [ idx ] (  [ idx ] { }  ) always clobbers reg byte a 
 Statement [5] print::ch = 'c' [ idx print::ch ] ( main:3 [ idx print::ch ] { }  ) always clobbers reg byte a 
 Statement [7] print::ch = 'm' [ idx print::ch ] ( main:3 [ idx print::ch ] { }  ) always clobbers reg byte a 
 Statement [9] print::ch = 'l' [ idx print::ch ] ( main:3 [ idx print::ch ] { }  ) always clobbers reg byte a 
 Statement asm { ldxidx ldach staSCREEN,x incidx  } always clobbers reg byte a reg byte x 
-Potential registers zp[1]:3 [ idx ] : zp[1]:3 , 
-Potential registers zp[1]:2 [ print::ch ] : zp[1]:2 , 
+Potential registers zp[1]:003 (0x03) [ idx ] : zp[1]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ print::ch ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 11: zp[1]:2 [ print::ch ] 
-Uplift Scope [] 0.22: zp[1]:3 [ idx ] 
+Uplift Scope [print] 11: zp[1]:002 (0x02) [ print::ch ] 
+Uplift Scope [] 0.22: zp[1]:003 (0x03) [ idx ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [print] best 129 combination zp[1]:2 [ print::ch ] 
-Uplifting [] best 129 combination zp[1]:3 [ idx ] 
+Uplifting [print] best 129 combination zp[1]:002 (0x02) [ print::ch ] 
+Uplifting [] best 129 combination zp[1]:003 (0x03) [ idx ] 
 Uplifting [main] best 129 combination 
 Uplifting [__start] best 129 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ print::ch ]
-Uplifting [print] best 129 combination zp[1]:2 [ print::ch ] 
-Attempting to uplift remaining variables inzp[1]:3 [ idx ]
-Uplifting [] best 129 combination zp[1]:3 [ idx ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ print::ch ]
+Uplifting [print] best 129 combination zp[1]:002 (0x02) [ print::ch ] 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ idx ]
+Uplifting [] best 129 combination zp[1]:003 (0x03) [ idx ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as at a hard-coded address
-// zero-page hard-coded address parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-5.prg", type="prg", segments="Program"]
@@ -153,12 +156,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as at a hard-coded address
+// zero-page hard-coded address parameter
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -178,8 +193,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] print::ch = 'c' -- vbuz1=vbuc1 
     lda #'c'
     sta.z print.ch
@@ -207,9 +228,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) volatile char ch)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ch = 2
     // asm { ldxidx ldach staSCREEN,x incidx  }
     ldx idx
@@ -222,7 +248,8 @@ print: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -245,6 +272,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore volatile char idx // !zp[-1]:003 (0x03) zp[1]:003 (0x03) 0.2222222222222222
+__loadstore volatile char print::ch // zp[1]:002 (0x02) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -252,9 +282,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 81
 
-  // File Comments
-// Test declaring a variable as at a hard-coded address
-// zero-page hard-coded address parameter
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-5.prg", type="prg", segments="Program"]
@@ -264,12 +291,24 @@ Score: 81
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as at a hard-coded address
+// zero-page hard-coded address parameter
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile char __address(0x03) idx
     // [1] idx = 0 -- vbuz1=vbuc1 
@@ -283,8 +322,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print('c')
     // [5] print::ch = 'c' -- vbuz1=vbuc1 
     lda #'c'
@@ -310,9 +355,14 @@ main: {
     // [11] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__zp(2) volatile char ch)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ch = 2
     // asm
     // asm { ldxidx ldach staSCREEN,x incidx  }
@@ -325,13 +375,17 @@ print: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
-__loadstore volatile char idx // !zp[-1]:3 zp[1]:3 0.2222222222222222
+__loadstore volatile char idx // !zp[-1]:003 (0x03) zp[1]:003 (0x03) 0.2222222222222222
+__loadstore volatile char print::ch // zp[1]:002 (0x02) 11.0
 
-zp[1]:3 [ idx ]
-zp[1]:2 [ print::ch ]
+zp[1]:003 (0x03) [ idx ]
+zp[1]:002 (0x02) [ print::ch ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

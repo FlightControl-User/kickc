@@ -29,6 +29,18 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *main::SCREEN = (char *)$400
+int main::argc
+int main::argc#0
+int main::argc#1
+char **main::argv
+char **main::argv#0
+char **main::argv#1
+int main::return
+int main::return#0
+int main::return#1
+int main::return#2
+int main::return#3
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = (char)main::argc#1
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = (char)main::argv#1
@@ -78,6 +90,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(main::SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -95,6 +108,9 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+int main::argc
+char **main::argv
+int main::return
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -110,8 +126,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test main() with parameters
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="main-param-1.prg", type="prg", segments="Program"]
@@ -121,12 +135,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test main() with parameters
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // int main(int argc, char **argv)
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta SCREEN
@@ -139,7 +163,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -150,6 +175,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::SCREEN = (char *) 1024
+int main::argc
+char **main::argv
+int main::return
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -157,8 +186,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 16
 
-  // File Comments
-// Test main() with parameters
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="main-param-1.prg", type="prg", segments="Program"]
@@ -168,12 +195,22 @@ Score: 16
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test main() with parameters
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // int main(int argc, char **argv)
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = (char)argc
     // [0] *main::SCREEN = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -186,10 +223,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

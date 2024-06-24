@@ -21,6 +21,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'o'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = 'k'
@@ -42,6 +43,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -74,9 +76,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests static initialization code
-// No initialization code should call main() directly removing _start() and _init()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-init-code-1.prg", type="prg", segments="Program"]
@@ -86,11 +85,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests static initialization code
+// No initialization code should call main() directly removing _start() and _init()
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = 'o' -- _deref_pbuc1=vbuc2 
     lda #'o'
     sta SCREEN
@@ -103,7 +114,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -112,6 +124,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -119,9 +132,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Tests static initialization code
-// No initialization code should call main() directly removing _start() and _init()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-init-code-1.prg", type="prg", segments="Program"]
@@ -131,11 +141,23 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests static initialization code
+// No initialization code should call main() directly removing _start() and _init()
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = 'o'
     // [0] *SCREEN = 'o' -- _deref_pbuc1=vbuc2 
     lda #'o'
@@ -149,10 +171,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

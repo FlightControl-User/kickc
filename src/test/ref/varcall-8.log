@@ -66,6 +66,27 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct Cols $0 = { border: 1, bg: 7 }
+__constant struct Cols $1 = { border: 2, bg: 6 }
+__constant struct Cols $2 = { border: 3, bg: 5 }
+__constant struct Cols * const COLS = (struct Cols *)$d020
+__constant char OFFSET_STRUCT_COLS_BG = 1
+__constant char SIZEOF_STRUCT_COLS = 2
+struct Cols *main::$1
+__loadstore volatile struct Cols main::a
+__loadstore volatile struct Cols main::b
+__loadstore volatile struct Cols main::c
+struct Cols *main::m
+struct Cols *main::m#0
+struct Cols *main::m#1
+bool min::$0
+char *min::$1
+char *min::$2
+char *min::$3
+char *min::$4
+__loadstore struct Cols *min::a
+__loadstore struct Cols *min::b
+__loadstore struct Cols *min::return
 
 Simplifying constant pointer cast (struct Cols *) 53280
 Successful SSA optimization PassNCastSimplification
@@ -89,6 +110,7 @@ Inlining Noop Cast [1] min::$4 = (char *)min::b keeping min::b
 Successful SSA optimization Pass2NopCastInlining
 CALL GRAPH
 Calls in [main] to min:5 min:10 
+Calls in [min] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -131,6 +153,15 @@ min::@1: scope:[min]  from min
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile struct Cols main::a
+__loadstore volatile struct Cols main::b
+__loadstore volatile struct Cols main::c
+struct Cols *main::m
+struct Cols *main::m#0 // 2.0
+struct Cols *main::m#1 // 2.0
+__loadstore struct Cols *min::a // 3.0
+__loadstore struct Cols *min::b // 5.0
+__loadstore struct Cols *min::return // 5.2
 
 Initial phi equivalence classes
 Added variable min::a to live range equivalence class [ min::a ]
@@ -150,60 +181,59 @@ Complete equivalence classes
 [ main::a ]
 [ main::b ]
 [ main::c ]
-Allocated zp[2]:2 [ min::return ]
-Allocated zp[2]:4 [ min::b ]
-Allocated zp[2]:6 [ min::a ]
-Allocated zp[2]:8 [ main::m#0 ]
-Allocated zp[2]:10 [ main::m#1 ]
-Allocated zp[2]:12 [ main::a ]
-Allocated zp[2]:14 [ main::b ]
-Allocated zp[2]:16 [ main::c ]
+Allocated to zp[2]:002 (0x02) [ min::return ] // 5.2
+Allocated to zp[2]:004 (0x04) [ min::b ] // 5.0
+Allocated to zp[2]:006 (0x06) [ min::a ] // 3.0
+Allocated to zp[2]:008 (0x08) [ main::m#0 ] // 2.0
+Allocated to zp[2]:010 (0x0a) [ main::m#1 ] // 2.0
+Allocated to zp[2]:012 (0x0c) [ main::a ] // 0.0
+Allocated to zp[2]:014 (0x0e) [ main::b ] // 0.0
+Allocated to zp[2]:016 (0x10) [ main::c ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::a) = memcpy(*(&$0), struct Cols, SIZEOF_STRUCT_COLS) [ main::b main::c main::a ] (  [ main::b main::c main::a ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *(&main::b) = memcpy(*(&$1), struct Cols, SIZEOF_STRUCT_COLS) [ main::b main::c main::a ] (  [ main::b main::c main::a ] { }  ) always clobbers reg byte a reg byte y 
 Statement [2] *(&main::c) = memcpy(*(&$2), struct Cols, SIZEOF_STRUCT_COLS) [ main::b main::c main::a ] (  [ main::b main::c main::a ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] min::a = &main::a [ main::b main::c min::a ] (  [ main::b main::c min::a ] { }  ) always clobbers reg byte a 
 Statement [4] min::b = &main::b [ main::c min::a min::b ] (  [ main::c min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [5] callexecute min  [ main::c min::return ] (  [ main::c min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [6] main::m#0 = min::return [ main::c main::m#0 ] (  [ main::c main::m#0 ] { }  ) always clobbers reg byte a 
 Statement [7] *COLS = memcpy(*main::m#0, struct Cols, SIZEOF_STRUCT_COLS) [ main::c main::m#0 ] (  [ main::c main::m#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [8] min::a = main::m#0 [ main::c min::a ] (  [ main::c min::a ] { }  ) always clobbers reg byte a 
 Statement [9] min::b = &main::c [ min::a min::b ] (  [ min::a min::b ] { }  ) always clobbers reg byte a 
+Statement [10] callexecute min  [ min::return ] (  [ min::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [11] main::m#1 = min::return [ main::m#1 ] (  [ main::m#1 ] { }  ) always clobbers reg byte a 
 Statement [12] *COLS = memcpy(*main::m#1, struct Cols, SIZEOF_STRUCT_COLS) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [14] if(((char *)min::a)[OFFSET_STRUCT_COLS_BG]<((char *)min::b)[OFFSET_STRUCT_COLS_BG]) goto min::@1 [ min::a min::b ] ( min:5 [ main::c min::a min::b ] { { main::m#0 = min::a } }  min:10 [ min::a min::b ] { { main::m#0 = min::a } }  ) always clobbers reg byte a reg byte y 
 Statement [15] min::return = min::b [ min::return ] ( min:5 [ main::c min::return ] { { main::m#0 = min::a } }  min:10 [ min::return ] { { main::m#0 = min::a } }  ) always clobbers reg byte a 
 Statement [17] min::return = min::a [ min::return ] ( min:5 [ main::c min::return ] { { main::m#0 = min::a } }  min:10 [ min::return ] { { main::m#0 = min::a } }  ) always clobbers reg byte a 
-Potential registers zp[2]:6 [ min::a ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ min::b ] : zp[2]:4 , 
-Potential registers zp[2]:8 [ main::m#0 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ main::m#1 ] : zp[2]:10 , 
-Potential registers zp[2]:2 [ min::return ] : zp[2]:2 , 
-Potential registers zp[2]:12 [ main::a ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ main::b ] : zp[2]:14 , 
-Potential registers zp[2]:16 [ main::c ] : zp[2]:16 , 
+Potential registers zp[2]:006 (0x06) [ min::a ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ min::b ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:008 (0x08) [ main::m#0 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ main::m#1 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:002 (0x02) [ min::return ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:012 (0x0c) [ main::a ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ main::b ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:016 (0x10) [ main::c ] : zp[2]:016 (0x10) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [min] 5.2: zp[2]:2 [ min::return ] 5: zp[2]:4 [ min::b ] 3: zp[2]:6 [ min::a ] 
-Uplift Scope [main] 2: zp[2]:8 [ main::m#0 ] 2: zp[2]:10 [ main::m#1 ] 0: zp[2]:12 [ main::a ] 0: zp[2]:14 [ main::b ] 0: zp[2]:16 [ main::c ] 
+Uplift Scope [min] 5.2: zp[2]:002 (0x02) [ min::return ] 5: zp[2]:004 (0x04) [ min::b ] 3: zp[2]:006 (0x06) [ min::a ] 
+Uplift Scope [main] 2: zp[2]:008 (0x08) [ main::m#0 ] 2: zp[2]:010 (0x0a) [ main::m#1 ] 0: zp[2]:012 (0x0c) [ main::a ] 0: zp[2]:014 (0x0e) [ main::b ] 0: zp[2]:016 (0x10) [ main::c ] 
 Uplift Scope [Cols] 
 Uplift Scope [] 
 
-Uplifting [min] best 231 combination zp[2]:2 [ min::return ] zp[2]:4 [ min::b ] zp[2]:6 [ min::a ] 
-Uplifting [main] best 231 combination zp[2]:8 [ main::m#0 ] zp[2]:10 [ main::m#1 ] zp[2]:12 [ main::a ] zp[2]:14 [ main::b ] zp[2]:16 [ main::c ] 
+Uplifting [min] best 231 combination zp[2]:002 (0x02) [ min::return ] zp[2]:004 (0x04) [ min::b ] zp[2]:006 (0x06) [ min::a ] 
+Uplifting [main] best 231 combination zp[2]:008 (0x08) [ main::m#0 ] zp[2]:010 (0x0a) [ main::m#1 ] zp[2]:012 (0x0c) [ main::a ] zp[2]:014 (0x0e) [ main::b ] zp[2]:016 (0x10) [ main::c ] 
 Uplifting [Cols] best 231 combination 
 Uplifting [] best 231 combination 
-Coalescing zero page register [ zp[2]:6 [ min::a ] ] with [ zp[2]:8 [ main::m#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ min::a main::m#0 ] ] with [ zp[2]:2 [ min::return ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ min::a main::m#0 min::return ] ] with [ zp[2]:10 [ main::m#1 ] ] - score: 1
-Allocated (was zp[2]:6) zp[2]:2 [ min::a main::m#0 min::return main::m#1 ]
-Allocated (was zp[2]:12) zp[2]:6 [ main::a ]
-Allocated (was zp[2]:14) zp[2]:8 [ main::b ]
-Allocated (was zp[2]:16) zp[2]:10 [ main::c ]
+Coalescing zero page register [ zp[2]:006 (0x06) [ min::a ] ] with [ zp[2]:008 (0x08) [ main::m#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ min::a main::m#0 ] ] with [ zp[2]:002 (0x02) [ min::return ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ min::a main::m#0 min::return ] ] with [ zp[2]:010 (0x0a) [ main::m#1 ] ] - score: 1
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ min::a main::m#0 min::return main::m#1 ] // 12.2
+Re-allocated zp[2]:012 (0x0c) to zp[2]:006 (0x06) [ main::a ] // 0.0
+Re-allocated zp[2]:014 (0x0e) to zp[2]:008 (0x08) [ main::b ] // 0.0
+Re-allocated zp[2]:016 (0x10) to zp[2]:010 (0x0a) [ main::c ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Pointer to Struct parameter & return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-8.prg", type="prg", segments="Program"]
@@ -213,13 +243,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_COLS = 2
-  .const OFFSET_STRUCT_COLS_BG = 1
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Pointer to Struct parameter & return value
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_COLS = 2
+  .label OFFSET_STRUCT_COLS_BG = 1
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 6
     .label b = 8
     .label c = $a
@@ -291,9 +333,14 @@ main: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // min
 // __zp(2) struct Cols * min(__zp(2) struct Cols *a, __zp(4) struct Cols *b)
 min: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     .label b = 4
     .label return = 2
@@ -320,11 +367,14 @@ min: {
     // [17] min::return = min::a
     jmp __breturn
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 1, 7
+.segment Data
   __1: .byte 2, 6
+.segment Data
   __2: .byte 3, 5
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -343,6 +393,21 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
+__constant struct Cols $0 = { border: 1, bg: 7 }
+__constant struct Cols $1 = { border: 2, bg: 6 }
+__constant struct Cols $2 = { border: 3, bg: 5 }
+__constant struct Cols * const COLS = (struct Cols *) 53280
+__constant char OFFSET_STRUCT_COLS_BG = 1
+__constant char SIZEOF_STRUCT_COLS = 2
+__loadstore volatile struct Cols main::a // zp[2]:006 (0x06)
+__loadstore volatile struct Cols main::b // zp[2]:008 (0x08)
+__loadstore volatile struct Cols main::c // zp[2]:010 (0x0a)
+struct Cols *main::m
+struct Cols *main::m#0 // m zp[2]:002 (0x02) 2.0
+struct Cols *main::m#1 // m zp[2]:002 (0x02) 2.0
+__loadstore struct Cols *min::a // zp[2]:002 (0x02) 3.0
+__loadstore struct Cols *min::b // zp[2]:004 (0x04) 5.0
+__loadstore struct Cols *min::return // zp[2]:002 (0x02) 5.2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -350,9 +415,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 171
 
-  // File Comments
-// Test __varcall calling convention
-// Pointer to Struct parameter & return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-8.prg", type="prg", segments="Program"]
@@ -362,13 +424,25 @@ Score: 171
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_COLS = 2
-  .const OFFSET_STRUCT_COLS_BG = 1
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Pointer to Struct parameter & return value
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_COLS = 2
+  .label OFFSET_STRUCT_COLS_BG = 1
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 6
     .label b = 8
     .label c = $a
@@ -447,9 +521,14 @@ main: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // min
 // __zp(2) struct Cols * min(__zp(2) struct Cols *a, __zp(4) struct Cols *b)
 min: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     .label b = 4
     .label return = 2
@@ -475,19 +554,32 @@ min: {
     // return a;
     // [17] min::return = min::a
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 1, 7
+.segment Data
   __1: .byte 2, 6
+.segment Data
   __2: .byte 3, 5
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile struct Cols main::a // zp[2]:006 (0x06)
+__loadstore volatile struct Cols main::b // zp[2]:008 (0x08)
+__loadstore volatile struct Cols main::c // zp[2]:010 (0x0a)
+struct Cols *main::m#0 // m zp[2]:002 (0x02) 2.0
+struct Cols *main::m#1 // m zp[2]:002 (0x02) 2.0
+__loadstore struct Cols *min::a // zp[2]:002 (0x02) 3.0
+__loadstore struct Cols *min::b // zp[2]:004 (0x04) 5.0
+__loadstore struct Cols *min::return // zp[2]:002 (0x02) 5.2
 
-zp[2]:2 [ min::a main::m#0 min::return main::m#1 ]
-zp[2]:4 [ min::b ]
-zp[2]:6 [ main::a ]
-zp[2]:8 [ main::b ]
-zp[2]:10 [ main::c ]
+zp[2]:002 (0x02) [ min::a main::m#0 min::return main::m#1 ]
+zp[2]:004 (0x04) [ min::b ]
+zp[2]:006 (0x06) [ main::a ]
+zp[2]:008 (0x08) [ main::b ]
+zp[2]:010 (0x0a) [ main::c ]
 
 Maximum zeropage register consumed: 10 (0xa)
+
+

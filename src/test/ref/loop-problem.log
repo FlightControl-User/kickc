@@ -57,6 +57,13 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+bool b::$1
+char b::i
+char b::i#0
+char b::i#1
+char b::i#2
+char b::i#3
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -90,6 +97,7 @@ Adding NOP phi() at start of main::@2
 Adding NOP phi() at start of b
 CALL GRAPH
 Calls in [main] to d:1 b:3 
+Calls in [d] to 
 Calls in [b] to d:10 
 
 Created 1 initial phi equivalence classes
@@ -142,18 +150,21 @@ b::@return: scope:[b]  from b::@2
 null depth in calling loop Loop head: b::@1 tails: b::@2 blocks: b::@2 b::@1  in scope d
 
 VARIABLE REGISTER WEIGHTS
+char b::i
+char b::i#1 // 151.5
+char b::i#2 // 101.0
 
 Initial phi equivalence classes
 [ b::i#2 b::i#1 ]
 Complete equivalence classes
 [ b::i#2 b::i#1 ]
-Allocated zp[1]:2 [ b::i#2 b::i#1 ]
+Allocated to zp[1]:002 (0x02) [ b::i#2 b::i#1 ] // 252.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *SCREEN = '0' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ b::i#2 b::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ b::i#2 b::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [b] 252.5: zp[1]:2 [ b::i#2 b::i#1 ] 
+Uplift Scope [b] 252.5: zp[1]:002 (0x02) [ b::i#2 b::i#1 ] 
 Uplift Scope [main] 
 Uplift Scope [d] 
 Uplift Scope [] 
@@ -164,8 +175,6 @@ Uplifting [d] best 316 combination
 Uplifting [] best 316 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A simple loop results in NullPointerException during loop analysis
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-problem.prg", type="prg", segments="Program"]
@@ -175,11 +184,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A simple loop results in NullPointerException during loop analysis
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0' -- _deref_pbuc1=vbuc2 
     lda #'0'
     sta SCREEN
@@ -200,8 +220,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // d
+// void d()
 d: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] *SCREEN = ++ *SCREEN -- _deref_pbuc1=_inc__deref_pbuc1 
     inc SCREEN
     jmp __breturn
@@ -210,8 +236,14 @@ d: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // b
+// void b()
 b: {
+    // constants
+    // variables
+    // variables-zero-page
     // [8] phi from b to b::@1 [phi:b->b::@1]
   __b1_from_b:
     // [8] phi b::i#2 = 0 [phi:b->b::@1#0] -- vbuxx=vbuc1 
@@ -239,7 +271,8 @@ b: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -265,6 +298,10 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char b::i
+char b::i#1 // reg byte x 151.5
+char b::i#2 // reg byte x 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -272,8 +309,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 187
 
-  // File Comments
-// A simple loop results in NullPointerException during loop analysis
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-problem.prg", type="prg", segments="Program"]
@@ -283,11 +318,22 @@ Score: 187
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A simple loop results in NullPointerException during loop analysis
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *SCREEN = '0'
     // [0] *SCREEN = '0' -- _deref_pbuc1=vbuc2 
     lda #'0'
@@ -306,8 +352,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // d
+// void d()
 d: {
+    // constants
+    // variables
+    // variables-zero-page
     // (*SCREEN)++;
     // [5] *SCREEN = ++ *SCREEN -- _deref_pbuc1=_inc__deref_pbuc1 
     inc SCREEN
@@ -316,8 +368,14 @@ d: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // b
+// void b()
 b: {
+    // constants
+    // variables
+    // variables-zero-page
     // [8] phi from b to b::@1 [phi:b->b::@1]
     // [8] phi b::i#2 = 0 [phi:b->b::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -340,10 +398,15 @@ b: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char b::i#1 // reg byte x 151.5
+char b::i#2 // reg byte x 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

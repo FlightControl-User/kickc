@@ -32,6 +32,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool *main::$0
+bool main::$1
+bool *main::bscreen
+bool *main::bscreen#0
+bool *main::bscreen#1
+bool *main::bscreen#2
+bool *main::bscreen#3
 
 Adding number conversion cast (unumber) 0 in main::bscreen#0[0] = true
 Adding number conversion cast (unumber) 1 in main::bscreen#0[1] = false
@@ -79,6 +86,7 @@ Successful SSA optimization Pass2ConstantAdditionElimination
 Simplifying constant integer increment ++(bool *) 1024+2
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -101,6 +109,7 @@ main::@return: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+bool *main::bscreen
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -119,8 +128,6 @@ Uplifting [main] best 44 combination
 Uplifting [] best 44 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a pointer to a boolean
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bool-pointer.prg", type="prg", segments="Program"]
@@ -130,10 +137,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a pointer to a boolean
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((bool *) 1024) = true -- _deref_pboc1=vboc2 
     lda #1
     sta $400
@@ -159,7 +177,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -172,6 +191,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+bool *main::bscreen
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -179,8 +199,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 40
 
-  // File Comments
-// Tests a pointer to a boolean
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bool-pointer.prg", type="prg", segments="Program"]
@@ -190,10 +208,21 @@ Score: 40
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a pointer to a boolean
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // bscreen[0] = true
     // [0] *((bool *) 1024) = true -- _deref_pboc1=vboc2 
     lda #1
@@ -222,10 +251,13 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

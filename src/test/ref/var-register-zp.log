@@ -42,6 +42,16 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant int *SCREEN = (int *)$400
+__constant char SIZEOF_INT = 2
+bool main::$0
+char main::$2
+char main::$3
+int main::$4
+__loadstore char main::i // !zp[-1]:002 (0x02)
+__loadstore int main::j // !zp[-1]:004 (0x04)
+int main::k
+int main::k#0
 
 Adding number conversion cast (unumber) 4 in main::$0 = main::i < 4
 Adding number conversion cast (snumber) 2 in main::k#0 = main::$4 * 2
@@ -69,6 +79,7 @@ Successful SSA optimization Pass2MultiplyToShiftRewriting
 Eliminating unused constant SIZEOF_INT
 Successful SSA optimization PassNEliminateUnusedVars
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -100,6 +111,13 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$2 // 22.0
+char main::$3 // 22.0
+int main::$4 // 22.0
+__loadstore char main::i // !zp[-1]:002 (0x02) 6.583333333333334
+__loadstore int main::j // !zp[-1]:004 (0x04) 3.1818181818181817
+int main::k
+int main::k#0 // 11.0
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
@@ -115,10 +133,10 @@ Complete equivalence classes
 [ main::$4 ]
 [ main::k#0 ]
 [ main::$3 ]
-Allocated zp[1]:3 [ main::$2 ]
-Allocated zp[2]:6 [ main::$4 ]
-Allocated zp[1]:8 [ main::$3 ]
-Allocated zp[2]:9 [ main::k#0 ]
+Allocated to zp[1]:003 (0x03) [ main::$2 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$4 ] // 22.0
+Allocated to zp[1]:008 (0x08) [ main::$3 ] // 22.0
+Allocated to zp[2]:009 (0x09) [ main::k#0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 0 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement [1] main::j = 0 [ main::i main::j ] (  [ main::i main::j ] { }  ) always clobbers reg byte a 
@@ -129,26 +147,24 @@ Statement [8] main::$4 = (int)main::i [ main::i main::j main::$4 ] (  [ main::i 
 Statement [9] main::k#0 = main::$4 << 1 [ main::i main::j main::k#0 ] (  [ main::i main::j main::k#0 ] { }  ) always clobbers reg byte a 
 Statement [10] main::$3 = main::i << 1 [ main::i main::j main::k#0 main::$3 ] (  [ main::i main::j main::k#0 main::$3 ] { }  ) always clobbers reg byte a 
 Statement [11] SCREEN[main::$3] = main::k#0 [ main::i main::j ] (  [ main::i main::j ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i ] : zp[1]:2 , 
-Potential registers zp[2]:4 [ main::j ] : zp[2]:4 , 
-Potential registers zp[1]:3 [ main::$2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:6 [ main::$4 ] : zp[2]:6 , 
-Potential registers zp[2]:9 [ main::k#0 ] : zp[2]:9 , 
-Potential registers zp[1]:8 [ main::$3 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i ] : zp[1]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::j ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ main::$2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ main::$4 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:009 (0x09) [ main::k#0 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:008 (0x08) [ main::$3 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[1]:3 [ main::$2 ] 22: zp[2]:6 [ main::$4 ] 22: zp[1]:8 [ main::$3 ] 11: zp[2]:9 [ main::k#0 ] 6.58: zp[1]:2 [ main::i ] 3.18: zp[2]:4 [ main::j ] 
+Uplift Scope [main] 22: zp[1]:003 (0x03) [ main::$2 ] 22: zp[2]:006 (0x06) [ main::$4 ] 22: zp[1]:008 (0x08) [ main::$3 ] 11: zp[2]:009 (0x09) [ main::k#0 ] 6.58: zp[1]:002 (0x02) [ main::i ] 3.18: zp[2]:004 (0x04) [ main::j ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1114 combination reg byte a [ main::$2 ] zp[2]:6 [ main::$4 ] reg byte a [ main::$3 ] zp[2]:9 [ main::k#0 ] zp[1]:2 [ main::i ] zp[2]:4 [ main::j ] 
+Uplifting [main] best 1114 combination reg byte a [ main::$2 ] zp[2]:006 (0x06) [ main::$4 ] reg byte a [ main::$3 ] zp[2]:009 (0x09) [ main::k#0 ] zp[1]:002 (0x02) [ main::i ] zp[2]:004 (0x04) [ main::j ] 
 Uplifting [] best 1114 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i ]
-Uplifting [main] best 1114 combination zp[1]:2 [ main::i ] 
-Coalescing zero page register [ zp[2]:6 [ main::$4 ] ] with [ zp[2]:9 [ main::k#0 ] ] - score: 1
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i ]
+Uplifting [main] best 1114 combination zp[1]:002 (0x02) [ main::i ] 
+Coalescing zero page register [ zp[2]:006 (0x06) [ main::$4 ] ] with [ zp[2]:009 (0x09) [ main::k#0 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as register on a specific ZP address
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="var-register-zp.prg", type="prg", segments="Program"]
@@ -158,11 +174,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as register on a specific ZP address
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label j = 4
     .label main__4 = 6
@@ -226,7 +253,8 @@ main: {
     inc.z i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -239,6 +267,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant int *SCREEN = (int *) 1024
+char main::$2 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+int main::$4 // zp[2]:006 (0x06) 22.0
+__loadstore char main::i // !zp[-1]:002 (0x02) zp[1]:002 (0x02) 6.583333333333334
+__loadstore int main::j // !zp[-1]:004 (0x04) zp[2]:004 (0x04) 3.1818181818181817
+int main::k
+int main::k#0 // k zp[2]:006 (0x06) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -246,8 +282,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1017
 
-  // File Comments
-// Test declaring a variable as register on a specific ZP address
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="var-register-zp.prg", type="prg", segments="Program"]
@@ -257,11 +291,22 @@ Score: 1017
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring a variable as register on a specific ZP address
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label j = 4
     .label main__4 = 6
@@ -329,13 +374,22 @@ main: {
     inc.z i
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$2 // reg byte a 22.0
+char main::$3 // reg byte a 22.0
+int main::$4 // zp[2]:006 (0x06) 22.0
+__loadstore char main::i // !zp[-1]:002 (0x02) zp[1]:002 (0x02) 6.583333333333334
+__loadstore int main::j // !zp[-1]:004 (0x04) zp[2]:004 (0x04) 3.1818181818181817
+int main::k#0 // k zp[2]:006 (0x06) 11.0
 
-zp[1]:2 [ main::i ]
-zp[2]:4 [ main::j ]
-zp[2]:6 [ main::$4 main::k#0 ]
+zp[1]:002 (0x02) [ main::i ]
+zp[2]:004 (0x04) [ main::j ]
+zp[2]:006 (0x06) [ main::$4 main::k#0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

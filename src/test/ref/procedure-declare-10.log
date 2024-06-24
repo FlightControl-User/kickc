@@ -65,6 +65,42 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char STRING[] = "hello world"
+unsigned int main::$0
+bool memcpy::$1
+char *memcpy::$2
+void *memcpy::destination
+void *memcpy::destination#0
+void *memcpy::destination#1
+void *memcpy::destination#2
+void *memcpy::destination#3
+void *memcpy::destination#4
+char *memcpy::dst
+char *memcpy::dst#0
+char *memcpy::dst#1
+char *memcpy::dst#2
+char *memcpy::dst#3
+unsigned int memcpy::num
+unsigned int memcpy::num#0
+unsigned int memcpy::num#1
+void *memcpy::return
+void *memcpy::return#0
+void *memcpy::return#1
+void *memcpy::return#2
+void *memcpy::return#3
+void *memcpy::source
+void *memcpy::source#0
+void *memcpy::source#1
+char *memcpy::src
+char *memcpy::src#0
+char *memcpy::src#1
+char *memcpy::src#2
+char *memcpy::src#3
+char *memcpy::src_end
+char *memcpy::src_end#0
+char *memcpy::src_end#1
+char *memcpy::src_end#2
 
 Inlining cast memcpy::src#0 = (char *)memcpy::source#1
 Inlining cast memcpy::dst#0 = (char *)memcpy::destination#1
@@ -103,6 +139,11 @@ Removing unused procedure block __start
 Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
+Removing unused procedure main
+Removing unused procedure block main
+Removing unused procedure block main::@1
+Removing unused procedure block main::@return
+Successful SSA optimization PassNEliminateEmptyStart
 Resolving string sizeof() sizeof STRING
 Successful SSA optimization PassNSizeOfSimplification
 Constant right-side identified [0] memcpy::src_end#0 = memcpy::$2 + memcpy::num#0
@@ -121,53 +162,51 @@ Constant inlined memcpy::$2 = (char *)memcpy::source#0
 Constant inlined memcpy::dst#0 = (char *)memcpy::destination#0
 Constant inlined memcpy::src#0 = (char *)memcpy::source#0
 Successful SSA optimization Pass2ConstantInlining
-Adding NOP phi() at start of main
-Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of memcpy
 Adding NOP phi() at start of memcpy::@3
 CALL GRAPH
-Calls in [main] to memcpy:1 
+Calls in [memcpy] to 
 
 Created 2 initial phi equivalence classes
-Coalesced [12] memcpy::src#4 = memcpy::src#1
-Coalesced [13] memcpy::dst#4 = memcpy::dst#1
+Coalesced [8] memcpy::src#4 = memcpy::src#1
+Coalesced [9] memcpy::dst#4 = memcpy::dst#1
 Coalesced down to 2 phi equivalence classes
-Culled Empty Block label main::@1
 Culled Empty Block label memcpy::@3
-Adding NOP phi() at start of main
 Adding NOP phi() at start of memcpy
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
-  [0] phi()
-  [1] call memcpy
-  to:main::@return
-main::@return: scope:[main]  from main
-  [2] return 
-  to:@return
-
 void * memcpy(void *destination , void *source , unsigned int num)
-memcpy: scope:[memcpy]  from main
-  [3] phi()
+memcpy: scope:[memcpy]  from
+  [0] phi()
   to:memcpy::@1
 memcpy::@1: scope:[memcpy]  from memcpy memcpy::@2
-  [4] memcpy::dst#2 = phi( memcpy/(char *)memcpy::destination#0, memcpy::@2/memcpy::dst#1 )
-  [4] memcpy::src#2 = phi( memcpy/(char *)memcpy::source#0, memcpy::@2/memcpy::src#1 )
-  [5] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
+  [1] memcpy::dst#2 = phi( memcpy/(char *)memcpy::destination#0, memcpy::@2/memcpy::dst#1 )
+  [1] memcpy::src#2 = phi( memcpy/(char *)memcpy::source#0, memcpy::@2/memcpy::src#1 )
+  [2] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2
   to:memcpy::@return
 memcpy::@return: scope:[memcpy]  from memcpy::@1
-  [6] return 
+  [3] return 
   to:@return
 memcpy::@2: scope:[memcpy]  from memcpy::@1
-  [7] *memcpy::dst#2 = *memcpy::src#2
-  [8] memcpy::dst#1 = ++ memcpy::dst#2
-  [9] memcpy::src#1 = ++ memcpy::src#2
+  [4] *memcpy::dst#2 = *memcpy::src#2
+  [5] memcpy::dst#1 = ++ memcpy::dst#2
+  [6] memcpy::src#1 = ++ memcpy::src#2
   to:memcpy::@1
 
 
 VARIABLE REGISTER WEIGHTS
+void *memcpy::destination
+char *memcpy::dst
+char *memcpy::dst#1 // 11.0
+char *memcpy::dst#2 // 11.0
+unsigned int memcpy::num
+void *memcpy::return
+void *memcpy::source
+char *memcpy::src
+char *memcpy::src#1 // 22.0
+char *memcpy::src#2 // 11.0
+char *memcpy::src_end
 
 Initial phi equivalence classes
 [ memcpy::src#2 memcpy::src#1 ]
@@ -175,26 +214,22 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ memcpy::src#2 memcpy::src#1 ]
 [ memcpy::dst#2 memcpy::dst#1 ]
-Allocated zp[2]:2 [ memcpy::src#2 memcpy::src#1 ]
-Allocated zp[2]:4 [ memcpy::dst#2 memcpy::dst#1 ]
+Allocated to zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#1 ] // 33.0
+Allocated to zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#1 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [5] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src#2 memcpy::dst#2 ] ( memcpy:1 [ memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
-Statement [7] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src#2 memcpy::dst#2 ] ( memcpy:1 [ memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ memcpy::src#2 memcpy::src#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ memcpy::dst#2 memcpy::dst#1 ] : zp[2]:4 , 
+Statement [2] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 [ memcpy::src#2 memcpy::dst#2 ] (  [ memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a 
+Statement [4] *memcpy::dst#2 = *memcpy::src#2 [ memcpy::src#2 memcpy::dst#2 ] (  [ memcpy::src#2 memcpy::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
+Potential registers zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memcpy] 303: zp[2]:2 [ memcpy::src#2 memcpy::src#1 ] 202: zp[2]:4 [ memcpy::dst#2 memcpy::dst#1 ] 
-Uplift Scope [main] 
+Uplift Scope [memcpy] 33: zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#1 ] 22: zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#1 ] 
 Uplift Scope [] 
 
-Uplifting [memcpy] best 866 combination zp[2]:2 [ memcpy::src#2 memcpy::src#1 ] zp[2]:4 [ memcpy::dst#2 memcpy::dst#1 ] 
-Uplifting [main] best 866 combination 
-Uplifting [] best 866 combination 
+Uplifting [memcpy] best 851 combination zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#1 ] zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#1 ] 
+Uplifting [] best 851 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Complex procedure declaration and definition.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-10.prg", type="prg", segments="Program"]
@@ -203,42 +238,40 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
+:BasicUpstart(memcpy)
+  // start-assembler
+  // File Comments
+// Complex procedure declaration and definition.
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // [1] call memcpy
-    // [3] phi from main to memcpy [phi:main->memcpy]
-  memcpy_from_main:
-    jsr memcpy
-    jmp __breturn
-    // main::@return
-  __breturn:
-    // [2] return 
-    rts
-}
   // memcpy
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 // void * memcpy(void *destination, void *source, unsigned int num)
 memcpy: {
+    // constants
     .const num = $c*SIZEOF_CHAR
     .label destination = SCREEN
     .label source = STRING
     .label src_end = source+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     .label src = 2
-    // [4] phi from memcpy to memcpy::@1 [phi:memcpy->memcpy::@1]
+    // [1] phi from memcpy to memcpy::@1 [phi:memcpy->memcpy::@1]
   __b1_from_memcpy:
-    // [4] phi memcpy::dst#2 = (char *)memcpy::destination#0 [phi:memcpy->memcpy::@1#0] -- pbuz1=pbuc1 
+    // [1] phi memcpy::dst#2 = (char *)memcpy::destination#0 [phi:memcpy->memcpy::@1#0] -- pbuz1=pbuc1 
     lda #<destination
     sta.z dst
     lda #>destination
     sta.z dst+1
-    // [4] phi memcpy::src#2 = (char *)memcpy::source#0 [phi:memcpy->memcpy::@1#1] -- pbuz1=pbuc1 
+    // [1] phi memcpy::src#2 = (char *)memcpy::source#0 [phi:memcpy->memcpy::@1#1] -- pbuz1=pbuc1 
     lda #<source
     sta.z src
     lda #>source
@@ -246,7 +279,7 @@ memcpy: {
     jmp __b1
     // memcpy::@1
   __b1:
-    // [5] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [2] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z src+1
     cmp #>src_end
     bne __b2
@@ -256,60 +289,74 @@ memcpy: {
     jmp __breturn
     // memcpy::@return
   __breturn:
-    // [6] return 
+    // [3] return 
     rts
     // memcpy::@2
   __b2:
-    // [7] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
+    // [4] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
     lda (src),y
     ldy #0
     sta (dst),y
-    // [8] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
+    // [5] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [9] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
+    // [6] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
     inc.z src
     bne !+
     inc.z src+1
   !:
-    // [4] phi from memcpy::@2 to memcpy::@1 [phi:memcpy::@2->memcpy::@1]
+    // [1] phi from memcpy::@2 to memcpy::@1 [phi:memcpy::@2->memcpy::@1]
   __b1_from___b2:
-    // [4] phi memcpy::dst#2 = memcpy::dst#1 [phi:memcpy::@2->memcpy::@1#0] -- register_copy 
-    // [4] phi memcpy::src#2 = memcpy::src#1 [phi:memcpy::@2->memcpy::@1#1] -- register_copy 
+    // [1] phi memcpy::dst#2 = memcpy::dst#1 [phi:memcpy::@2->memcpy::@1#0] -- register_copy 
+    // [1] phi memcpy::src#2 = memcpy::src#1 [phi:memcpy::@2->memcpy::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   STRING: .text "hello world"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
-Removing instruction jmp __breturn
 Removing instruction jmp __b1
 Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
 Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
-Removing instruction memcpy_from_main:
-Removing instruction __breturn:
 Removing instruction __b1_from_memcpy:
 Removing instruction __breturn:
 Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_CHAR = 1
+__constant char STRING[] = "hello world"
+void *memcpy::destination
+__constant void *memcpy::destination#0 = (void *)SCREEN // destination
+char *memcpy::dst
+char *memcpy::dst#1 // dst zp[2]:004 (0x04) 11.0
+char *memcpy::dst#2 // dst zp[2]:004 (0x04) 11.0
+unsigned int memcpy::num
+__constant unsigned int memcpy::num#0 = $c*SIZEOF_CHAR // num
+void *memcpy::return
+void *memcpy::source
+__constant void *memcpy::source#0 = (void *)STRING // source
+char *memcpy::src
+char *memcpy::src#1 // src zp[2]:002 (0x02) 22.0
+char *memcpy::src#2 // src zp[2]:002 (0x02) 11.0
+char *memcpy::src_end
+__constant char *memcpy::src_end#0 = (char *)memcpy::source#0+memcpy::num#0 // src_end
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 783
+Score: 771
 
-  // File Comments
-// Complex procedure declaration and definition.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-10.prg", type="prg", segments="Program"]
@@ -318,40 +365,39 @@ Score: 783
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
+:BasicUpstart(memcpy)
+  // start-assembler
+  // File Comments
+// Complex procedure declaration and definition.
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // memcpy(SCREEN, STRING, sizeof(STRING))
-    // [1] call memcpy
-    // [3] phi from main to memcpy [phi:main->memcpy]
-    jsr memcpy
-    // main::@return
-    // }
-    // [2] return 
-    rts
-}
   // memcpy
 // Copy block of memory (forwards)
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 // void * memcpy(void *destination, void *source, unsigned int num)
 memcpy: {
+    // constants
     .const num = $c*SIZEOF_CHAR
     .label destination = SCREEN
     .label source = STRING
     .label src_end = source+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     .label src = 2
-    // [4] phi from memcpy to memcpy::@1 [phi:memcpy->memcpy::@1]
-    // [4] phi memcpy::dst#2 = (char *)memcpy::destination#0 [phi:memcpy->memcpy::@1#0] -- pbuz1=pbuc1 
+    // [1] phi from memcpy to memcpy::@1 [phi:memcpy->memcpy::@1]
+    // [1] phi memcpy::dst#2 = (char *)memcpy::destination#0 [phi:memcpy->memcpy::@1#0] -- pbuz1=pbuc1 
     lda #<destination
     sta.z dst
     lda #>destination
     sta.z dst+1
-    // [4] phi memcpy::src#2 = (char *)memcpy::source#0 [phi:memcpy->memcpy::@1#1] -- pbuz1=pbuc1 
+    // [1] phi memcpy::src#2 = (char *)memcpy::source#0 [phi:memcpy->memcpy::@1#1] -- pbuz1=pbuc1 
     lda #<source
     sta.z src
     lda #>source
@@ -359,7 +405,7 @@ memcpy: {
     // memcpy::@1
   __b1:
     // while(src!=src_end)
-    // [5] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuc1_then_la1 
+    // [2] if(memcpy::src#2!=memcpy::src_end#0) goto memcpy::@2 -- pbuz1_neq_pbuc1_then_la1 
     lda.z src+1
     cmp #>src_end
     bne __b2
@@ -368,40 +414,47 @@ memcpy: {
     bne __b2
     // memcpy::@return
     // }
-    // [6] return 
+    // [3] return 
     rts
     // memcpy::@2
   __b2:
     // *dst++ = *src++
-    // [7] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
+    // [4] *memcpy::dst#2 = *memcpy::src#2 -- _deref_pbuz1=_deref_pbuz2 
     ldy #0
     lda (src),y
     sta (dst),y
     // *dst++ = *src++;
-    // [8] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
+    // [5] memcpy::dst#1 = ++ memcpy::dst#2 -- pbuz1=_inc_pbuz1 
     inc.z dst
     bne !+
     inc.z dst+1
   !:
-    // [9] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
+    // [6] memcpy::src#1 = ++ memcpy::src#2 -- pbuz1=_inc_pbuz1 
     inc.z src
     bne !+
     inc.z src+1
   !:
-    // [4] phi from memcpy::@2 to memcpy::@1 [phi:memcpy::@2->memcpy::@1]
-    // [4] phi memcpy::dst#2 = memcpy::dst#1 [phi:memcpy::@2->memcpy::@1#0] -- register_copy 
-    // [4] phi memcpy::src#2 = memcpy::src#1 [phi:memcpy::@2->memcpy::@1#1] -- register_copy 
+    // [1] phi from memcpy::@2 to memcpy::@1 [phi:memcpy::@2->memcpy::@1]
+    // [1] phi memcpy::dst#2 = memcpy::dst#1 [phi:memcpy::@2->memcpy::@1#0] -- register_copy 
+    // [1] phi memcpy::src#2 = memcpy::src#1 [phi:memcpy::@2->memcpy::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   STRING: .text "hello world"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *memcpy::dst#1 // dst zp[2]:004 (0x04) 11.0
+char *memcpy::dst#2 // dst zp[2]:004 (0x04) 11.0
+char *memcpy::src#1 // src zp[2]:002 (0x02) 22.0
+char *memcpy::src#2 // src zp[2]:002 (0x02) 11.0
 
-zp[2]:2 [ memcpy::src#2 memcpy::src#1 ]
-zp[2]:4 [ memcpy::dst#2 memcpy::dst#1 ]
+zp[2]:002 (0x02) [ memcpy::src#2 memcpy::src#1 ]
+zp[2]:004 (0x04) [ memcpy::dst#2 memcpy::dst#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

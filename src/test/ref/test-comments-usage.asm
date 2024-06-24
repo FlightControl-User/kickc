@@ -1,4 +1,3 @@
-// Tests that single-line comments are only included once in the output
   // Commodore 64 PRG executable file
 .file [name="test-comments-usage.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,13 +6,33 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Tests that single-line comments are only included once in the output
+  // Global constants and variables
+
+    // constants
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
 // The program entry point
+// void main()
 main: {
-    // *SCREEN = 'a'
-    lda #'a'
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
+  lda #'a'
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

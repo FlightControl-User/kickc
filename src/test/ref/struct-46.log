@@ -37,6 +37,15 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct netconfig $0 = { ssid: "123", password: "abc" }
+__constant char OFFSET_STRUCT_NETCONFIG_SSID = 0
+__constant const char *OUT = (char *)$8000
+__constant char SIZEOF_STRUCT_NETCONFIG = $60
+__constant char SIZEOF_STRUCT_OTHER = 2
+const char *main::$0
+__loadstore struct netconfig main::a
+__loadstore struct netconfig main::b
+__loadstore struct other main::x
 
 Adding number conversion cast (unumber) 0 in main::$0 = OUT + 0
 Adding number conversion cast (unumber) 0 in *main::$0 = ((char *)&main::a+OFFSET_STRUCT_NETCONFIG_SSID)[0]
@@ -73,6 +82,7 @@ Finalized unsigned number type (char) $40
 Finalized unsigned number type (char) $40
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -92,6 +102,9 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore struct netconfig main::a
+__loadstore struct netconfig main::b
+__loadstore struct other main::x
 
 Initial phi equivalence classes
 Added variable main::x to live range equivalence class [ main::x ]
@@ -101,9 +114,9 @@ Complete equivalence classes
 [ main::x ]
 [ main::a ]
 [ main::b ]
-Allocated mem[2] [ main::x ]
-Allocated mem[96] [ main::a ]
-Allocated mem[96] [ main::b ]
+Allocated to mem[2] [ main::x ] // 0.0
+Allocated to mem[96] [ main::a ] // 0.0
+Allocated to mem[96] [ main::b ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::x) = memset(struct other, SIZEOF_STRUCT_OTHER) [ main::a main::b ] (  [ main::a main::b ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *(&main::a) = memcpy(*(&$0), struct netconfig, SIZEOF_STRUCT_NETCONFIG) [ main::a main::b ] (  [ main::a main::b ] { }  ) always clobbers reg byte a reg byte y 
@@ -125,9 +138,6 @@ Uplifting [main] best 59 combination mem[2] [ main::x ] mem[96] [ main::a ] mem[
 Uplifting [] best 59 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/587
-// Creating variable instances of structs with array members fails to compile
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-46.prg", type="prg", segments="Program"]
@@ -137,13 +147,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_OTHER = 2
-  .const SIZEOF_STRUCT_NETCONFIG = $60
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/587
+// Creating variable instances of structs with array members fails to compile
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_OTHER = 2
+  .label SIZEOF_STRUCT_NETCONFIG = $60
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *(&main::x) = memset(struct other, SIZEOF_STRUCT_OTHER) -- _deref_pssc1=_memset_vbuc2 
     ldy #SIZEOF_STRUCT_OTHER
     lda #0
@@ -175,16 +197,20 @@ main: {
     rts
   .segment Data
     x: .fill SIZEOF_STRUCT_OTHER, 0
+  .segment Data
     a: .fill SIZEOF_STRUCT_NETCONFIG, 0
+  .segment Data
     b: .fill SIZEOF_STRUCT_NETCONFIG, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   __0: .text "123"
   .byte 0
   .fill $1c, 0
   .text "abc"
   .byte 0
   .fill $3c, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -193,6 +219,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant struct netconfig $0 = { ssid: "123", password: "abc" }
+__constant const char *OUT = (char *) 32768
+__constant char SIZEOF_STRUCT_NETCONFIG = $60
+__constant char SIZEOF_STRUCT_OTHER = 2
+__loadstore struct netconfig main::a // mem[96]
+__loadstore struct netconfig main::b // mem[96]
+__loadstore struct other main::x // mem[2]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -200,9 +233,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 56
 
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/587
-// Creating variable instances of structs with array members fails to compile
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-46.prg", type="prg", segments="Program"]
@@ -212,13 +242,25 @@ Score: 56
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_OTHER = 2
-  .const SIZEOF_STRUCT_NETCONFIG = $60
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/587
+// Creating variable instances of structs with array members fails to compile
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_OTHER = 2
+  .label SIZEOF_STRUCT_NETCONFIG = $60
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // Other x
     // [0] *(&main::x) = memset(struct other, SIZEOF_STRUCT_OTHER) -- _deref_pssc1=_memset_vbuc2 
     ldy #SIZEOF_STRUCT_OTHER
@@ -253,19 +295,25 @@ main: {
     rts
   .segment Data
     x: .fill SIZEOF_STRUCT_OTHER, 0
+  .segment Data
     a: .fill SIZEOF_STRUCT_NETCONFIG, 0
+  .segment Data
     b: .fill SIZEOF_STRUCT_NETCONFIG, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   __0: .text "123"
   .byte 0
   .fill $1c, 0
   .text "abc"
   .byte 0
   .fill $3c, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

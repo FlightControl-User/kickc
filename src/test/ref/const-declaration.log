@@ -21,6 +21,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BODY1 = SCREEN+MARGIN_TOP*LINE_LEN+MARGIN_LEFT
+__constant char * const BODY2 = SCREEN+OFFSET
+__constant const char LINE_LEN = $28
+__constant const char MARGIN_LEFT = 4
+__constant const char MARGIN_TOP = 4
+__constant const unsigned int OFFSET = (unsigned int)$28*5+5
+__constant char * const SCREEN = (char *)$400
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -34,6 +41,7 @@ Finalized unsigned number type (char) 5
 Finalized unsigned number type (char) 5
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -66,8 +74,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a number of constant declarations
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-declaration.prg", type="prg", segments="Program"]
@@ -77,17 +83,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const LINE_LEN = $28
-  .const MARGIN_TOP = 4
-  .const MARGIN_LEFT = 4
-  .const OFFSET = $28*5+5
+  // start-assembler
+  // File Comments
+// Tests a number of constant declarations
+  // Global constants and variables
+  // constants
+  .label LINE_LEN = $28
+  .label MARGIN_TOP = 4
+  .label MARGIN_LEFT = 4
+  .label OFFSET = $28*5+5
   .label SCREEN = $400
   .label BODY1 = SCREEN+MARGIN_TOP*LINE_LEN+MARGIN_LEFT
   .label BODY2 = SCREEN+OFFSET
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *BODY1 = '*' -- _deref_pbuc1=vbuc2 
     lda #'*'
     sta BODY1
@@ -100,7 +117,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -111,6 +129,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BODY1 = SCREEN+MARGIN_TOP*LINE_LEN+MARGIN_LEFT
+__constant char * const BODY2 = SCREEN+OFFSET
+__constant const char LINE_LEN = $28
+__constant const char MARGIN_LEFT = 4
+__constant const char MARGIN_TOP = 4
+__constant const unsigned int OFFSET = (unsigned int)$28*5+5
+__constant char * const SCREEN = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -118,8 +143,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 16
 
-  // File Comments
-// Tests a number of constant declarations
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-declaration.prg", type="prg", segments="Program"]
@@ -129,17 +152,28 @@ Score: 16
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const LINE_LEN = $28
-  .const MARGIN_TOP = 4
-  .const MARGIN_LEFT = 4
-  .const OFFSET = $28*5+5
+  // start-assembler
+  // File Comments
+// Tests a number of constant declarations
+  // Global constants and variables
+  // constants
+  .label LINE_LEN = $28
+  .label MARGIN_TOP = 4
+  .label MARGIN_LEFT = 4
+  .label OFFSET = $28*5+5
   .label SCREEN = $400
   .label BODY1 = SCREEN+MARGIN_TOP*LINE_LEN+MARGIN_LEFT
   .label BODY2 = SCREEN+OFFSET
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *BODY1 = '*'
     // [0] *BODY1 = '*' -- _deref_pbuc1=vbuc2 
     lda #'*'
@@ -152,10 +186,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

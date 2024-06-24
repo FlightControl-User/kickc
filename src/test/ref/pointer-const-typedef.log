@@ -43,6 +43,27 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+__constant char * const cp0 = (char *)$400
+__constant char * const cp1 = (char *)$400
+__constant char * const cp2 = (char *)$400
+__constant const char * const cpc0 = (char *)$400
+__constant const char * const cpc1 = (char *)$400
+__constant const char * const cpc2 = (char *)$400
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#2
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+char main::idx#7
+char main::idx#8
+char main::idx#9
+__constant const char *pc0 = (char *)$400
+__constant const char *pc1 = (char *)$400
+__constant const char *pc2 = (char *)$400
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (char *) 1024
@@ -146,6 +167,7 @@ Simplifying constant integer increment ++6
 Simplifying constant integer increment ++7
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -170,6 +192,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -192,8 +215,6 @@ Uplifting [main] best 81 combination
 Uplifting [] best 81 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test pointer to const and const pointer combined with typedef
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-const-typedef.prg", type="prg", segments="Program"]
@@ -203,7 +224,11 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test pointer to const and const pointer combined with typedef
+  // Global constants and variables
+  // constants
   // Const pointer
   .label cp0 = $400
   .label cp1 = $400
@@ -217,9 +242,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label pc1 = $400
   .label pc2 = $400
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *pc0 -- _deref_pbuc1=_deref_pbuc2 
     lda pc0
     sta SCREEN
@@ -253,7 +285,8 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -262,6 +295,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+__constant char * const cp0 = (char *) 1024
+__constant char * const cp1 = (char *) 1024
+__constant char * const cp2 = (char *) 1024
+__constant const char * const cpc0 = (char *) 1024
+__constant const char * const cpc1 = (char *) 1024
+__constant const char * const cpc2 = (char *) 1024
+char main::idx
+__constant const char *pc0 = (char *) 1024
+__constant const char *pc1 = (char *) 1024
+__constant const char *pc2 = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -269,8 +313,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 78
 
-  // File Comments
-// Test pointer to const and const pointer combined with typedef
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-const-typedef.prg", type="prg", segments="Program"]
@@ -280,7 +322,11 @@ Score: 78
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test pointer to const and const pointer combined with typedef
+  // Global constants and variables
+  // constants
   // Const pointer
   .label cp0 = $400
   .label cp1 = $400
@@ -294,9 +340,16 @@ Score: 78
   .label pc1 = $400
   .label pc2 = $400
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = *pc0
     // [0] *SCREEN = *pc0 -- _deref_pbuc1=_deref_pbuc2 
     lda pc0
@@ -338,10 +391,13 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

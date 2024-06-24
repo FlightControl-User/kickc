@@ -78,6 +78,29 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const main::SCREEN1 = (char *)$400
+__constant char * const main::SCREEN2 = main::SCREEN1+$28
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#2
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+char main::idx#7
+char main::idx#8
+__constant char *main::ptr = &val
+char *setp::p
+char *setp::p#0
+char *setp::p#1
+char setp::v
+char setp::v#0
+char setp::v#1
+char setv::v
+char setv::v#0
+char setv::v#1
+__loadstore volatile char val
 
 Adding number conversion cast (unumber) $28 in 
 Adding number conversion cast (unumber) 1 in val = 1
@@ -191,6 +214,8 @@ Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to setv:17 setp:20 
+Calls in [setv] to 
+Calls in [setp] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -261,12 +286,17 @@ setp::@return: scope:[setp]  from setp
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
+char *setp::p
+char setp::v
+char setv::v
+__loadstore volatile char val // 14.692307692307692
 
 Initial phi equivalence classes
 Added variable val to live range equivalence class [ val ]
 Complete equivalence classes
 [ val ]
-Allocated zp[1]:2 [ val ]
+Allocated to zp[1]:002 (0x02) [ val ] // 14.692307692307692
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] val = 0 [ val ] (  [ val ] { }  ) always clobbers reg byte a 
 Statement [5] *main::SCREEN1 = val [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
@@ -286,26 +316,24 @@ Statement [20] *(main::SCREEN1+5) = val [ ] ( main:3 [ ] { }  ) always clobbers 
 Statement [21] *(main::SCREEN2+5) = *main::ptr [ ] ( main:3 [ ] { }  ) always clobbers reg byte a 
 Statement [23] val = setv::v#0 [ val ] ( main:3::setv:16 [ val ] { }  ) always clobbers reg byte a 
 Statement [25] *main::ptr = setp::v#0 [ ] ( main:3::setp:19 [ val ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ val ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ val ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 14.69: zp[1]:2 [ val ] 
+Uplift Scope [] 14.69: zp[1]:002 (0x02) [ val ] 
 Uplift Scope [main] 
 Uplift Scope [setv] 
 Uplift Scope [setp] 
 Uplift Scope [__start] 
 
-Uplifting [] best 205 combination zp[1]:2 [ val ] 
+Uplifting [] best 205 combination zp[1]:002 (0x02) [ val ] 
 Uplifting [main] best 205 combination 
 Uplifting [setv] best 205 combination 
 Uplifting [setp] best 205 combination 
 Uplifting [__start] best 205 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ val ]
-Uplifting [] best 205 combination zp[1]:2 [ val ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ val ]
+Uplifting [] best 205 combination zp[1]:002 (0x02) [ val ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test address-of by assigning the affected variable in multiple ways
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-of-2.prg", type="prg", segments="Program"]
@@ -315,11 +343,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test address-of by assigning the affected variable in multiple ways
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label val = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -339,12 +378,18 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN1 = $400
     .label SCREEN2 = SCREEN1+$28
     // Use address-of - hereafter all versions of val must be in the same memory
     .label ptr = val
+    // variables
+    // variables-zero-page
     // [5] *main::SCREEN1 = val -- _deref_pbuc1=vbuz1 
     lda.z val
     sta SCREEN1
@@ -411,10 +456,15 @@ main: {
     // [22] return 
     rts
 }
+  // code segment
+.segment Code
   // setv
 // void setv(char v)
 setv: {
+    // constants
     .const v = 4
+    // variables
+    // variables-zero-page
     // [23] val = setv::v#0 -- vbuz1=vbuc1 
     lda #v
     sta.z val
@@ -424,10 +474,15 @@ setv: {
     // [24] return 
     rts
 }
+  // code segment
+.segment Code
   // setp
 // void setp(char *p, char v)
 setp: {
+    // constants
     .const v = 5
+    // variables
+    // variables-zero-page
     // [25] *main::ptr = setp::v#0 -- _deref_pbuc1=vbuc2 
     lda #v
     sta.z main.ptr
@@ -437,7 +492,8 @@ setp: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -465,6 +521,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN1 = (char *) 1024
+__constant char * const main::SCREEN2 = main::SCREEN1+$28
+char main::idx
+__constant char *main::ptr = &val
+char *setp::p
+char setp::v
+__constant char setp::v#0 = 5 // v
+char setv::v
+__constant char setv::v#0 = 4 // v
+__loadstore volatile char val // zp[1]:002 (0x02) 14.692307692307692
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -472,8 +538,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 148
 
-  // File Comments
-// Test address-of by assigning the affected variable in multiple ways
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-of-2.prg", type="prg", segments="Program"]
@@ -483,11 +547,22 @@ Score: 148
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test address-of by assigning the affected variable in multiple ways
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label val = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // byte val = 0
     // [1] val = 0 -- vbuz1=vbuc1 
@@ -501,12 +576,18 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN1 = $400
     .label SCREEN2 = SCREEN1+$28
     // Use address-of - hereafter all versions of val must be in the same memory
     .label ptr = val
+    // variables
+    // variables-zero-page
     // SCREEN1[idx] = val
     // [5] *main::SCREEN1 = val -- _deref_pbuc1=vbuz1 
     lda.z val
@@ -583,10 +664,15 @@ main: {
     // [22] return 
     rts
 }
+  // code segment
+.segment Code
   // setv
 // void setv(char v)
 setv: {
+    // constants
     .const v = 4
+    // variables
+    // variables-zero-page
     // val = v
     // [23] val = setv::v#0 -- vbuz1=vbuc1 
     lda #v
@@ -596,10 +682,15 @@ setv: {
     // [24] return 
     rts
 }
+  // code segment
+.segment Code
   // setp
 // void setp(char *p, char v)
 setp: {
+    // constants
     .const v = 5
+    // variables
+    // variables-zero-page
     // *p = v
     // [25] *main::ptr = setp::v#0 -- _deref_pbuc1=vbuc2 
     lda #v
@@ -609,11 +700,15 @@ setp: {
     // [26] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char val // zp[1]:002 (0x02) 14.692307692307692
 
-zp[1]:2 [ val ]
+zp[1]:002 (0x02) [ val ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

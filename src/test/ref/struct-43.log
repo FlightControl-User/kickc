@@ -31,6 +31,16 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_POINT_ID = 5
+__constant char OFFSET_STRUCT_POINT_POS = 1
+__constant unsigned int * const SCREEN = (char *)$400
+__constant char SIZEOF_UNSIGNED_INT = 2
+number main::$0
+number main::$1
+number main::$2
+number main::$3
+number main::$4
+__loadstore struct Point point1 = { x: 4, pos: { 1, 2 }, id: 3 }
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_UNSIGNED_INT
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)0 * SIZEOF_UNSIGNED_INT
@@ -99,6 +109,7 @@ Finalized unsigned number type (char) 2
 Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -117,12 +128,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore struct Point point1 = { x: 4, pos: { 1, 2 }, id: 3 }
 
 Initial phi equivalence classes
 Added variable point1 to live range equivalence class [ point1 ]
 Complete equivalence classes
 [ point1 ]
-Allocated mem[7] [ point1 ]
+Allocated to mem[7] [ point1 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *SCREEN = *((unsigned int *)&point1+OFFSET_STRUCT_POINT_ID) [ point1 ] (  [ point1 ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+1*SIZEOF_UNSIGNED_INT) = *((unsigned int *)&point1+OFFSET_STRUCT_POINT_POS) [ point1 ] (  [ point1 ] { }  ) always clobbers reg byte a 
@@ -139,8 +151,6 @@ Uplifting [main] best 57 combination
 Uplifting [] best 57 combination mem[7] [ point1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with C-Standard behavior - struct with internal int array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-43.prg", type="prg", segments="Program"]
@@ -150,14 +160,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const OFFSET_STRUCT_POINT_ID = 5
-  .const OFFSET_STRUCT_POINT_POS = 1
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - struct with internal int array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label OFFSET_STRUCT_POINT_ID = 5
+  .label OFFSET_STRUCT_POINT_POS = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *((unsigned int *)&point1+OFFSET_STRUCT_POINT_ID) -- _deref_pwuc1=_deref_pwuc2 
     lda point1+OFFSET_STRUCT_POINT_ID
     sta SCREEN
@@ -179,10 +200,11 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point1: .byte 4
   .word 1, 2, 3
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -191,6 +213,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_POINT_ID = 5
+__constant char OFFSET_STRUCT_POINT_POS = 1
+__constant unsigned int * const SCREEN = (char *) 1024
+__constant char SIZEOF_UNSIGNED_INT = 2
+__loadstore struct Point point1 = { x: 4, pos: { 1, 2 }, id: 3 } // mem[7]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -198,8 +225,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 54
 
-  // File Comments
-// Minimal struct with C-Standard behavior - struct with internal int array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-43.prg", type="prg", segments="Program"]
@@ -209,14 +234,25 @@ Score: 54
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const OFFSET_STRUCT_POINT_ID = 5
-  .const OFFSET_STRUCT_POINT_POS = 1
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - struct with internal int array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label OFFSET_STRUCT_POINT_ID = 5
+  .label OFFSET_STRUCT_POINT_POS = 1
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = point1.id
     // [0] *SCREEN = *((unsigned int *)&point1+OFFSET_STRUCT_POINT_ID) -- _deref_pwuc1=_deref_pwuc2 
     lda point1+OFFSET_STRUCT_POINT_ID
@@ -240,13 +276,16 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   point1: .byte 4
   .word 1, 2, 3
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

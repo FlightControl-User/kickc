@@ -65,6 +65,34 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+number fill::$0
+char *fill::$1
+bool fill::$2
+bool fill::$3
+char fill::ch
+char fill::ch#0
+char fill::ch#1
+char fill::ch#2
+char fill::ch#3
+char fill::ch#4
+char fill::ch#5
+char fill::i
+char fill::i#0
+char fill::i#1
+char fill::i#2
+char fill::i#3
+char fill::i#4
+char fill::j
+char fill::j#0
+char fill::j#1
+char fill::j#2
+char *fill::screen
+char *fill::screen#0
+char *fill::screen#1
+char *fill::screen#2
+char *fill::screen#3
+char *fill::screen#4
+char *fill::screen#5
 
 Adding number conversion cast (unumber) $28 in fill::$0 = fill::j#2 * $28
 Adding number conversion cast (unumber) fill::$0 in fill::$0 = fill::j#2 * (unumber)$28
@@ -204,6 +232,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to fill:1 fill:3 
+Calls in [fill] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [16] fill::i#5 = fill::i#1
@@ -257,6 +286,16 @@ fill::@return: scope:[fill]  from fill::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char *fill::$5 // 202.0
+char *fill::$7 // 202.0
+char fill::ch
+char fill::ch#4 // 33.666666666666664
+char fill::i
+char fill::i#1 // 151.5
+char fill::i#4 // 84.16666666666666
+char fill::j
+char *fill::screen
+char *fill::screen#4 // 33.666666666666664
 
 Initial phi equivalence classes
 [ fill::screen#4 ]
@@ -270,15 +309,15 @@ Complete equivalence classes
 [ fill::i#4 fill::i#1 ]
 [ fill::$5 ]
 [ fill::$7 ]
-Allocated zp[1]:2 [ fill::i#4 fill::i#1 ]
-Allocated zp[2]:3 [ fill::$5 ]
-Allocated zp[2]:5 [ fill::$7 ]
-Allocated zp[2]:7 [ fill::screen#4 ]
-Allocated zp[1]:9 [ fill::ch#4 ]
+Allocated to zp[1]:002 (0x02) [ fill::i#4 fill::i#1 ] // 235.66666666666666
+Allocated to zp[2]:003 (0x03) [ fill::$5 ] // 202.0
+Allocated to zp[2]:005 (0x05) [ fill::$7 ] // 202.0
+Allocated to zp[2]:007 (0x07) [ fill::screen#4 ] // 33.666666666666664
+Allocated to zp[1]:009 (0x09) [ fill::ch#4 ] // 33.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [8] fill::$5 = fill::screen#4 + 1*$28 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$5 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$5 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$5 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ fill::ch#4 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ fill::i#4 fill::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ fill::ch#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ fill::i#4 fill::i#1 ]
 Statement [9] fill::$5[fill::i#4] = fill::ch#4 [ fill::screen#4 fill::ch#4 fill::i#4 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  ) always clobbers reg byte a 
 Statement [10] fill::$7 = fill::screen#4 + 2*$28 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$7 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$7 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$7 ] { }  ) always clobbers reg byte a 
 Statement [11] fill::$7[fill::i#4] = fill::ch#4 [ fill::screen#4 fill::ch#4 fill::i#4 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  ) always clobbers reg byte a 
@@ -287,27 +326,25 @@ Statement [8] fill::$5 = fill::screen#4 + 1*$28 [ fill::screen#4 fill::ch#4 fill
 Statement [9] fill::$5[fill::i#4] = fill::ch#4 [ fill::screen#4 fill::ch#4 fill::i#4 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  ) always clobbers reg byte a 
 Statement [10] fill::$7 = fill::screen#4 + 2*$28 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$7 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$7 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 fill::$7 ] { }  ) always clobbers reg byte a 
 Statement [11] fill::$7[fill::i#4] = fill::ch#4 [ fill::screen#4 fill::ch#4 fill::i#4 ] ( fill:1 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  fill:3 [ fill::screen#4 fill::ch#4 fill::i#4 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:7 [ fill::screen#4 ] : zp[2]:7 , 
-Potential registers zp[1]:9 [ fill::ch#4 ] : zp[1]:9 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ fill::i#4 fill::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ fill::$5 ] : zp[2]:3 , 
-Potential registers zp[2]:5 [ fill::$7 ] : zp[2]:5 , 
+Potential registers zp[2]:007 (0x07) [ fill::screen#4 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:009 (0x09) [ fill::ch#4 ] : zp[1]:009 (0x09) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ fill::i#4 fill::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ fill::$5 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:005 (0x05) [ fill::$7 ] : zp[2]:005 (0x05) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fill] 235.67: zp[1]:2 [ fill::i#4 fill::i#1 ] 202: zp[2]:3 [ fill::$5 ] 202: zp[2]:5 [ fill::$7 ] 33.67: zp[2]:7 [ fill::screen#4 ] 33.67: zp[1]:9 [ fill::ch#4 ] 
+Uplift Scope [fill] 235.67: zp[1]:002 (0x02) [ fill::i#4 fill::i#1 ] 202: zp[2]:003 (0x03) [ fill::$5 ] 202: zp[2]:005 (0x05) [ fill::$7 ] 33.67: zp[2]:007 (0x07) [ fill::screen#4 ] 33.67: zp[1]:009 (0x09) [ fill::ch#4 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [fill] best 949 combination reg byte y [ fill::i#4 fill::i#1 ] zp[2]:3 [ fill::$5 ] zp[2]:5 [ fill::$7 ] zp[2]:7 [ fill::screen#4 ] reg byte x [ fill::ch#4 ] 
+Uplifting [fill] best 949 combination reg byte y [ fill::i#4 fill::i#1 ] zp[2]:003 (0x03) [ fill::$5 ] zp[2]:005 (0x05) [ fill::$7 ] zp[2]:007 (0x07) [ fill::screen#4 ] reg byte x [ fill::ch#4 ] 
 Uplifting [main] best 949 combination 
 Uplifting [] best 949 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ fill::$5 ]
-Allocated (was zp[2]:5) zp[2]:4 [ fill::$7 ]
-Allocated (was zp[2]:7) zp[2]:6 [ fill::screen#4 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ fill::$5 ] // 202.0
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ fill::$7 ] // 202.0
+Re-allocated zp[2]:007 (0x07) to zp[2]:006 (0x06) [ fill::screen#4 ] // 33.666666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests elimination of plus 0
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="plus-0.prg", type="prg", segments="Program"]
@@ -317,10 +354,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests elimination of plus 0
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call fill
     // [5] phi from main to fill [phi:main->fill]
   fill_from_main:
@@ -354,9 +402,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // fill
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 6
     .label fill__5 = 2
     .label fill__7 = 4
@@ -419,7 +472,8 @@ fill: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -451,6 +505,16 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char *fill::$5 // zp[2]:002 (0x02) 202.0
+char *fill::$7 // zp[2]:004 (0x04) 202.0
+char fill::ch
+char fill::ch#4 // reg byte x 33.666666666666664
+char fill::i
+char fill::i#1 // reg byte y 151.5
+char fill::i#4 // reg byte y 84.16666666666666
+char fill::j
+char *fill::screen
+char *fill::screen#4 // screen zp[2]:006 (0x06) 33.666666666666664
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -458,8 +522,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 733
 
-  // File Comments
-// Tests elimination of plus 0
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="plus-0.prg", type="prg", segments="Program"]
@@ -469,10 +531,21 @@ Score: 733
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests elimination of plus 0
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // fill((byte*)$400,'a')
     // [1] call fill
     // [5] phi from main to fill [phi:main->fill]
@@ -502,9 +575,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // fill
 // void fill(__zp(6) char *screen, __register(X) char ch)
 fill: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 6
     .label fill__5 = 2
     .label fill__7 = 4
@@ -560,13 +638,22 @@ fill: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *fill::$5 // zp[2]:002 (0x02) 202.0
+char *fill::$7 // zp[2]:004 (0x04) 202.0
+char fill::ch#4 // reg byte x 33.666666666666664
+char fill::i#1 // reg byte y 151.5
+char fill::i#4 // reg byte y 84.16666666666666
+char *fill::screen#4 // screen zp[2]:006 (0x06) 33.666666666666664
 
-zp[2]:6 [ fill::screen#4 ]
-zp[2]:2 [ fill::$5 ]
-zp[2]:4 [ fill::$7 ]
+zp[2]:006 (0x06) [ fill::screen#4 ]
+zp[2]:002 (0x02) [ fill::$5 ]
+zp[2]:004 (0x04) [ fill::$7 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

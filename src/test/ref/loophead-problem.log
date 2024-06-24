@@ -63,6 +63,30 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+char opcode
+char opcode#0
+char opcode#1
+char opcode#10
+char opcode#11
+char opcode#12
+char opcode#13
+char opcode#14
+char opcode#15
+char opcode#2
+char opcode#3
+char opcode#4
+char opcode#5
+char opcode#6
+char opcode#7
+char opcode#8
+char opcode#9
+bool popup_selector::$0
+char popup_selector::k
+char popup_selector::k#0
+char popup_selector::k#1
+char popup_selector::k#2
+char popup_selector::k#3
+__constant char * const screen = (char *)$400
 
 Adding number conversion cast (unumber) $28 in screen[$28] = opcode#7
 Adding number conversion cast (unumber) $29 in screen[$29] = opcode#0
@@ -123,6 +147,7 @@ Successful SSA optimization Pass2ConstantAdditionElimination
 Adding NOP phi() at start of popup_selector
 CALL GRAPH
 Calls in [main] to popup_selector:1 
+Calls in [popup_selector] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [10] popup_selector::k#4 = popup_selector::k#1
@@ -162,6 +187,11 @@ popup_selector::@2: scope:[popup_selector]  from popup_selector::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char opcode
+char opcode#10 // 0.5
+char popup_selector::k
+char popup_selector::k#1 // 202.0
+char popup_selector::k#2 // 134.66666666666666
 
 Initial phi equivalence classes
 [ popup_selector::k#2 popup_selector::k#1 ]
@@ -169,20 +199,20 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ popup_selector::k#2 popup_selector::k#1 ]
 [ opcode#10 ]
-Allocated zp[1]:2 [ popup_selector::k#2 popup_selector::k#1 ]
-Allocated zp[1]:3 [ opcode#10 ]
+Allocated to zp[1]:002 (0x02) [ popup_selector::k#2 popup_selector::k#1 ] // 336.66666666666663
+Allocated to zp[1]:003 (0x03) [ opcode#10 ] // 0.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(screen+$28) = 'a' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] screen[popup_selector::k#2] = 'b' [ popup_selector::k#2 ] ( popup_selector:1 [ popup_selector::k#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ popup_selector::k#2 popup_selector::k#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ popup_selector::k#2 popup_selector::k#1 ]
 Statement [0] *(screen+$28) = 'a' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] screen[popup_selector::k#2] = 'b' [ popup_selector::k#2 ] ( popup_selector:1 [ popup_selector::k#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ popup_selector::k#2 popup_selector::k#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ opcode#10 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ popup_selector::k#2 popup_selector::k#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ opcode#10 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [popup_selector] 336.67: zp[1]:2 [ popup_selector::k#2 popup_selector::k#1 ] 
-Uplift Scope [] 0.5: zp[1]:3 [ opcode#10 ] 
+Uplift Scope [popup_selector] 336.67: zp[1]:002 (0x02) [ popup_selector::k#2 popup_selector::k#1 ] 
+Uplift Scope [] 0.5: zp[1]:003 (0x03) [ opcode#10 ] 
 Uplift Scope [main] 
 
 Uplifting [popup_selector] best 382 combination reg byte x [ popup_selector::k#2 popup_selector::k#1 ] 
@@ -190,11 +220,6 @@ Uplifting [] best 319 combination reg byte a [ opcode#10 ]
 Uplifting [main] best 319 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates a problem where constant loophead unrolling results in an error
-// The result is a NullPointerException
-// The cause is that the Unroller does not handle the variable opcode correctly.
-// The Unroller gets the verwions for opcode wrong because it misses the fact that it is modified inside call to popup_selector()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loophead-problem.prg", type="prg", segments="Program"]
@@ -204,12 +229,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates a problem where constant loophead unrolling results in an error
+// The result is a NullPointerException
+// The cause is that the Unroller does not handle the variable opcode correctly.
+// The Unroller gets the verwions for opcode wrong because it misses the fact that it is modified inside call to popup_selector()
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // Offending unroll variable
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *(screen+$28) = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
     sta screen+$28
@@ -228,8 +267,14 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // popup_selector
+// void popup_selector()
 popup_selector: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] phi from popup_selector to popup_selector::@1 [phi:popup_selector->popup_selector::@1]
   __b1_from_popup_selector:
     // [5] phi opcode#10 = 'a' [phi:popup_selector->popup_selector::@1#0] -- vbuaa=vbuc1 
@@ -261,7 +306,8 @@ popup_selector: {
     // [5] phi popup_selector::k#2 = popup_selector::k#1 [phi:popup_selector::@2->popup_selector::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -280,6 +326,12 @@ Removing instruction lda #'b'
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+char opcode
+char opcode#10 // reg byte a 0.5
+char popup_selector::k
+char popup_selector::k#1 // reg byte x 202.0
+char popup_selector::k#2 // reg byte x 134.66666666666666
+__constant char * const screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -287,11 +339,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 233
 
-  // File Comments
-// Demonstrates a problem where constant loophead unrolling results in an error
-// The result is a NullPointerException
-// The cause is that the Unroller does not handle the variable opcode correctly.
-// The Unroller gets the verwions for opcode wrong because it misses the fact that it is modified inside call to popup_selector()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loophead-problem.prg", type="prg", segments="Program"]
@@ -301,12 +348,26 @@ Score: 233
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates a problem where constant loophead unrolling results in an error
+// The result is a NullPointerException
+// The cause is that the Unroller does not handle the variable opcode correctly.
+// The Unroller gets the verwions for opcode wrong because it misses the fact that it is modified inside call to popup_selector()
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // Offending unroll variable
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // screen[40] = opcode
     // [0] *(screen+$28) = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
@@ -324,8 +385,14 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // popup_selector
+// void popup_selector()
 popup_selector: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] phi from popup_selector to popup_selector::@1 [phi:popup_selector->popup_selector::@1]
     // [5] phi opcode#10 = 'a' [phi:popup_selector->popup_selector::@1#0] -- vbuaa=vbuc1 
     lda #'a'
@@ -355,10 +422,16 @@ popup_selector: {
     // [5] phi popup_selector::k#2 = popup_selector::k#1 [phi:popup_selector::@2->popup_selector::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char opcode#10 // reg byte a 0.5
+char popup_selector::k#1 // reg byte x 202.0
+char popup_selector::k#2 // reg byte x 134.66666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -48,6 +48,24 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char ball_active[8] = { 0, 1, 0, 1, 0, 1, 1, 1 }
+bool main::$0
+bool main::$1
+bool main::$2
+bool main::$3
+bool main::$4
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+__constant char * const main::screen = (char *)$400
+char main::temp
+char main::temp#0
+char main::temp#1
+char main::temp#2
+char main::temp#3
 
 Adding number conversion cast (unumber) 0 in main::$2 = ball_active[main::i#2] < 0
 Adding number conversion cast (unumber) 0 in main::$0 = main::temp#2 < 0
@@ -109,6 +127,7 @@ Added new block during phi lifting main::@6(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@4
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::i#5 = main::i#1
@@ -136,26 +155,27 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 22.0
+char main::temp
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 211 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 211 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Examples of unsigned comparisons to values outside the range of unsigned
-// These should be optimized to constants
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="optimize-unsigned-comparisons.prg", type="prg", segments="Program"]
@@ -165,10 +185,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Examples of unsigned comparisons to values outside the range of unsigned
+// These should be optimized to constants
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -194,7 +226,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -213,6 +246,10 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.0
+char main::temp
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -220,9 +257,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 91
 
-  // File Comments
-// Examples of unsigned comparisons to values outside the range of unsigned
-// These should be optimized to constants
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="optimize-unsigned-comparisons.prg", type="prg", segments="Program"]
@@ -232,10 +266,22 @@ Score: 91
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Examples of unsigned comparisons to values outside the range of unsigned
+// These should be optimized to constants
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -255,10 +301,15 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

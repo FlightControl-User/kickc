@@ -29,6 +29,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *BG_COLOR = (char *)$d020
 
 Simplifying constant pointer cast (char *) 53280
 Successful SSA optimization PassNCastSimplification
@@ -45,6 +46,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -76,9 +78,6 @@ Uplifting [main] best 180 combination
 Uplifting [] best 180 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Incrementing / decrementing pointer content should result in code modifying the memory location - eg. inc $d020.
-// Currently it does not but instead leads to just reading the value a few times.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="incd020.prg", type="prg", segments="Program"]
@@ -88,11 +87,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Incrementing / decrementing pointer content should result in code modifying the memory location - eg. inc $d020.
+// Currently it does not but instead leads to just reading the value a few times.
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -102,13 +113,15 @@ main: {
     dec BG_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *BG_COLOR = (char *) 53280
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -116,9 +129,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 150
 
-  // File Comments
-// Incrementing / decrementing pointer content should result in code modifying the memory location - eg. inc $d020.
-// Currently it does not but instead leads to just reading the value a few times.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="incd020.prg", type="prg", segments="Program"]
@@ -128,11 +138,23 @@ Score: 150
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Incrementing / decrementing pointer content should result in code modifying the memory location - eg. inc $d020.
+// Currently it does not but instead leads to just reading the value a few times.
+  // Global constants and variables
+  // constants
   .label BG_COLOR = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // ++*BG_COLOR;
@@ -143,10 +165,13 @@ main: {
     dec BG_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

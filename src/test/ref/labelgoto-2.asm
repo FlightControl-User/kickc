@@ -1,5 +1,3 @@
-// Test labels/goto
-// a simple goto a forward label
   // Commodore 64 PRG executable file
 .file [name="labelgoto-2.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -8,12 +6,34 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Test labels/goto
+// a simple goto a forward label
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    // SCREEN[1] = '*'
-    lda #'*'
-    sta SCREEN+1
-    // }
-    rts
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // main::skip
+  // [1] *(main::SCREEN+1) = '*' -- _deref_pbuc1=vbuc2 
+  lda #'*'
+  sta SCREEN+1
+  // main::@return
+  // [2] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

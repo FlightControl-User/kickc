@@ -56,6 +56,18 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+void (*proc_ptr)()
+void (*proc_ptr#0)()
+void (*proc_ptr#1)()
+void (*proc_ptr#2)()
+void (*proc_ptr#3)()
+void (*proc_ptr#4)()
+void (*proc_ptr#5)()
+void (*proc_ptr#6)()
+void (*proc_ptr#7)()
+void (*proc_ptr#8)()
+void (*proc_ptr#9)()
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'a'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = 'b'
@@ -99,6 +111,8 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to proc1:1 proc2:3 
+Calls in [proc2] to 
+Calls in [proc1] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -138,10 +152,13 @@ proc1::@return: scope:[proc1]  from proc1
 
 
 VARIABLE REGISTER WEIGHTS
+void (*proc_ptr)()
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] callexecute proc1  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [3] callexecute proc2  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [5] *(SCREEN+1) = 'b' [ ] ( proc2:3 [ ] { }  ) always clobbers reg byte a 
 Statement [7] *SCREEN = 'a' [ ] ( proc1:1 [ ] { }  ) always clobbers reg byte a 
 
@@ -157,8 +174,6 @@ Uplifting [main] best 54 combination
 Uplifting [] best 54 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Pointer to procedure
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-8.prg", type="prg", segments="Program"]
@@ -168,11 +183,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Pointer to procedure
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] callexecute proc1  -- call_vprc1 
     jsr proc1
     // [2] phi from main to main::@1 [phi:main->main::@1]
@@ -188,8 +214,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // proc2
+// void proc2()
 proc2: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] *(SCREEN+1) = 'b' -- _deref_pbuc1=vbuc2 
     lda #'b'
     sta SCREEN+1
@@ -199,8 +231,14 @@ proc2: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // proc1
+// void proc1()
 proc1: {
+    // constants
+    // variables
+    // variables-zero-page
     // [7] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
     sta SCREEN
@@ -210,7 +248,8 @@ proc1: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -227,6 +266,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+void (*proc_ptr)()
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -234,8 +275,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Pointer to procedure
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-8.prg", type="prg", segments="Program"]
@@ -245,11 +284,22 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Pointer to procedure
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // (*proc_ptr)()
     // [1] callexecute proc1  -- call_vprc1 
     jsr proc1
@@ -263,8 +313,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // proc2
+// void proc2()
 proc2: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[1] = 'b'
     // [5] *(SCREEN+1) = 'b' -- _deref_pbuc1=vbuc2 
     lda #'b'
@@ -274,8 +330,14 @@ proc2: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // proc1
+// void proc1()
 proc1: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = 'a'
     // [7] *SCREEN = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
@@ -285,10 +347,13 @@ proc1: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

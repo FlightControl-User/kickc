@@ -42,6 +42,30 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_BLOCK_NEXT = 2
+__constant char OFFSET_STRUCT_BLOCK_PREV = 4
+__constant char SIZEOF_STRUCT_BLOCK = 6
+__constant struct Block blocks[$a] = { fill( $a, 0) }
+bool main::$0
+unsigned int *main::$1
+unsigned int *main::$2
+unsigned int *main::$3
+unsigned int *main::$4
+unsigned int *main::$5
+unsigned int *main::$6
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+struct Block *main::ptr
+struct Block *main::ptr#0
+struct Block *main::ptr#1
+struct Block *main::ptr#2
+struct Block *main::ptr#3
+struct Block *main::ptr2
+struct Block *main::ptr2#0
+struct Block *main::ptr2#1
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -87,6 +111,7 @@ Finalized unsigned number type (char) $a
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -116,6 +141,13 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 8.25
+struct Block *main::ptr
+struct Block *main::ptr#1 // 11.0
+struct Block *main::ptr#2 // 7.333333333333333
+struct Block *main::ptr2
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -123,30 +155,29 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::ptr#2 main::ptr#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:3 [ main::ptr#2 main::ptr#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 30.25
+Allocated to zp[2]:003 (0x03) [ main::ptr#2 main::ptr#1 ] // 18.333333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] ((unsigned int *)(struct Block *)((unsigned int *)main::ptr#2)[OFFSET_STRUCT_BLOCK_PREV])[OFFSET_STRUCT_BLOCK_NEXT] = ((unsigned int *)main::ptr#2)[OFFSET_STRUCT_BLOCK_NEXT] [ main::i#2 main::ptr#2 ] (  [ main::i#2 main::ptr#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [5] main::ptr#1 = main::ptr#2 + SIZEOF_STRUCT_BLOCK [ main::i#2 main::ptr#1 ] (  [ main::i#2 main::ptr#1 ] { }  ) always clobbers reg byte a 
 Statement [4] ((unsigned int *)(struct Block *)((unsigned int *)main::ptr#2)[OFFSET_STRUCT_BLOCK_PREV])[OFFSET_STRUCT_BLOCK_NEXT] = ((unsigned int *)main::ptr#2)[OFFSET_STRUCT_BLOCK_NEXT] [ main::i#2 main::ptr#2 ] (  [ main::i#2 main::ptr#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] main::ptr#1 = main::ptr#2 + SIZEOF_STRUCT_BLOCK [ main::i#2 main::ptr#1 ] (  [ main::i#2 main::ptr#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[2]:3 [ main::ptr#2 main::ptr#1 ] : zp[2]:3 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ main::ptr#2 main::ptr#1 ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 30.25: zp[1]:2 [ main::i#2 main::i#1 ] 18.33: zp[2]:3 [ main::ptr#2 main::ptr#1 ] 
+Uplift Scope [main] 30.25: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 18.33: zp[2]:003 (0x03) [ main::ptr#2 main::ptr#1 ] 
 Uplift Scope [Block] 
 Uplift Scope [] 
 
-Uplifting [main] best 936 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:3 [ main::ptr#2 main::ptr#1 ] 
+Uplifting [main] best 936 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:003 (0x03) [ main::ptr#2 main::ptr#1 ] 
 Uplifting [Block] best 936 combination 
 Uplifting [] best 936 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::ptr#2 main::ptr#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::ptr#2 main::ptr#1 ] // 18.333333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-pointer-typing.prg", type="prg", segments="Program"]
@@ -156,13 +187,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_BLOCK = 6
-  .const OFFSET_STRUCT_BLOCK_PREV = 4
-  .const OFFSET_STRUCT_BLOCK_NEXT = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_BLOCK = 6
+  .label OFFSET_STRUCT_BLOCK_PREV = 4
+  .label OFFSET_STRUCT_BLOCK_NEXT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -215,9 +256,10 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   blocks: .fill 6*$a, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -229,6 +271,17 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_BLOCK_NEXT = 2
+__constant char OFFSET_STRUCT_BLOCK_PREV = 4
+__constant char SIZEOF_STRUCT_BLOCK = 6
+__constant struct Block blocks[$a] = { fill( $a, 0) }
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 8.25
+struct Block *main::ptr
+struct Block *main::ptr#1 // ptr zp[2]:002 (0x02) 11.0
+struct Block *main::ptr#2 // ptr zp[2]:002 (0x02) 7.333333333333333
+struct Block *main::ptr2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -236,7 +289,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 876
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-pointer-typing.prg", type="prg", segments="Program"]
@@ -246,13 +298,23 @@ Score: 876
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_BLOCK = 6
-  .const OFFSET_STRUCT_BLOCK_PREV = 4
-  .const OFFSET_STRUCT_BLOCK_NEXT = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_BLOCK = 6
+  .label OFFSET_STRUCT_BLOCK_PREV = 4
+  .label OFFSET_STRUCT_BLOCK_NEXT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ptr = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::ptr#2 = blocks [phi:main->main::@1#0] -- pssz1=pssc1 
@@ -305,13 +367,20 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   blocks: .fill 6*$a, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 8.25
+struct Block *main::ptr#1 // ptr zp[2]:002 (0x02) 11.0
+struct Block *main::ptr#2 // ptr zp[2]:002 (0x02) 7.333333333333333
 
-zp[2]:2 [ main::ptr#2 main::ptr#1 ]
+zp[2]:002 (0x02) [ main::ptr#2 main::ptr#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

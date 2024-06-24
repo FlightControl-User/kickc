@@ -70,6 +70,45 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct ATARI_ANTIC * const ANTIC = (struct ATARI_ANTIC *)$d400
+__constant const char BLANK4 = $30
+__constant const char BLANK8 = $70
+__constant char DISPLAY_LIST[] = { BLANK8, BLANK8, BLANK8, LMS|MODE7, byte0 TEXT, byte1 TEXT, BLANK4, MODE2, JVB, byte0 DISPLAY_LIST, byte1 DISPLAY_LIST }
+__constant struct ATARI_GTIA_WRITE * const GTIA = (struct ATARI_GTIA_WRITE *)$d000
+__constant const char JVB = $41
+__constant const char LMS = $40
+__constant const char MODE2 = 2
+__constant const char MODE7 = 7
+__constant char OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
+__constant char OFFSET_STRUCT_ATARI_ANTIC_DMACTL = 0
+__constant char OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
+__constant char OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
+__constant char TEXT[] = "HELLO atari 8BITDemonstrates ANTIC display list!"sa
+bool main::$0
+bool main::$1
+char main::c
+char main::c#0
+char main::c#1
+char main::c#2
+char main::c#3
+char main::col
+char main::col#0
+char main::col#1
+char main::col#2
+char main::col#3
+char main::col#4
+char main::col#5
+char main::col#6
+char main::l
+char main::l#0
+char main::l#1
+char main::l#2
+char main::l#3
 
 Adding number conversion cast (unumber) $21 in *((char *)ANTIC+OFFSET_STRUCT_ATARI_ANTIC_DMACTL) = $21
 Adding number conversion cast (unumber) $28 in *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0) = $28
@@ -145,6 +184,7 @@ Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@6(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [10] main::c#4 = main::col#2
@@ -192,6 +232,16 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char main::c
+char main::c#1 // 101.0
+char main::c#2 // 103.75
+char main::col
+char main::col#1 // 2.75
+char main::col#2 // 78.33333333333334
+char main::col#8 // 22.0
+char main::l
+char main::l#1 // 202.0
+char main::l#2 // 60.599999999999994
 
 Initial phi equivalence classes
 [ main::l#2 main::l#1 ]
@@ -201,9 +251,9 @@ Complete equivalence classes
 [ main::l#2 main::l#1 ]
 [ main::c#2 main::col#2 main::col#8 main::c#1 ]
 [ main::col#1 ]
-Allocated zp[1]:128 [ main::c#2 main::col#2 main::col#8 main::c#1 ]
-Allocated zp[1]:129 [ main::l#2 main::l#1 ]
-Allocated zp[1]:130 [ main::col#1 ]
+Allocated to zp[1]:128 (0x80) [ main::c#2 main::col#2 main::col#8 main::c#1 ] // 305.08333333333337
+Allocated to zp[1]:129 (0x81) [ main::l#2 main::l#1 ] // 262.6
+Allocated to zp[1]:130 (0x82) [ main::col#1 ] // 2.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] *((char *)ANTIC) = $21 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *((char **)ANTIC+OFFSET_STRUCT_ATARI_ANTIC_DLIST) = DISPLAY_LIST [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -212,9 +262,9 @@ Statement [4] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1) = $48 [ ] ( 
 Statement [5] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2) = $80 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3) = $c8 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] if(*((char *)ANTIC+OFFSET_STRUCT_ATARI_ANTIC_VCOUNT)!=$28) goto main::@1 [ main::col#2 ] (  [ main::col#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:128 [ main::c#2 main::col#2 main::col#8 main::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:128 (0x80) [ main::c#2 main::col#2 main::col#8 main::c#1 ]
 Statement [12] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK) = 0 [ main::col#1 ] (  [ main::col#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:130 [ main::col#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:130 (0x82) [ main::col#1 ]
 Statement [1] *((char *)ANTIC) = $21 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *((char **)ANTIC+OFFSET_STRUCT_ATARI_ANTIC_DLIST) = DISPLAY_LIST [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0) = $28 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -223,12 +273,12 @@ Statement [5] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2) = $80 [ ] ( 
 Statement [6] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3) = $c8 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] if(*((char *)ANTIC+OFFSET_STRUCT_ATARI_ANTIC_VCOUNT)!=$28) goto main::@1 [ main::col#2 ] (  [ main::col#2 ] { }  ) always clobbers reg byte a 
 Statement [12] *((char *)GTIA+OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK) = 0 [ main::col#1 ] (  [ main::col#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:129 [ main::l#2 main::l#1 ] : zp[1]:129 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:128 [ main::c#2 main::col#2 main::col#8 main::c#1 ] : zp[1]:128 , reg byte x , reg byte y , 
-Potential registers zp[1]:130 [ main::col#1 ] : zp[1]:130 , reg byte x , reg byte y , 
+Potential registers zp[1]:129 (0x81) [ main::l#2 main::l#1 ] : zp[1]:129 (0x81) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:128 (0x80) [ main::c#2 main::col#2 main::col#8 main::c#1 ] : zp[1]:128 (0x80) , reg byte x , reg byte y , 
+Potential registers zp[1]:130 (0x82) [ main::col#1 ] : zp[1]:130 (0x82) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 305.08: zp[1]:128 [ main::c#2 main::col#2 main::col#8 main::c#1 ] 262.6: zp[1]:129 [ main::l#2 main::l#1 ] 2.75: zp[1]:130 [ main::col#1 ] 
+Uplift Scope [main] 305.08: zp[1]:128 (0x80) [ main::c#2 main::col#2 main::col#8 main::c#1 ] 262.6: zp[1]:129 (0x81) [ main::l#2 main::l#1 ] 2.75: zp[1]:130 (0x82) [ main::col#1 ] 
 Uplift Scope [ATARI_ANTIC] 
 Uplift Scope [ATARI_GTIA_READ] 
 Uplift Scope [ATARI_GTIA_WRITE] 
@@ -245,8 +295,6 @@ Uplifting [ATARI_POKEY_WRITE] best 5134 combination
 Uplifting [] best 5134 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Raster Bars for Atari XL / XE
   // Upstart
   // Atari XL/XE executable XEX file with a single segment
 // https://www.atarimax.com/jindroush.atari.org/afmtexe.html
@@ -256,34 +304,45 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Program [segments="Code, Data"]
 .segmentdef Code [start=$2000]
 .segmentdef Data [startAfter="Code"]
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Raster Bars for Atari XL / XE
+  // Global constants and variables
+  // constants
   /// 2: High Resolution Text Mode. 8 scanlines per char, 32/40/48 chars wide.  bit 7 controls inversion or blinking, based on modes in CHACTL.
-  .const MODE2 = 2
+  .label MODE2 = 2
   /// 7:  Single color text in five colors. 16 scanlines per char, 16/20/24 chars wide.  the upper two bits are used to select the foreground color used by 1 bits, with 00-11 producing PF0-PF3.
-  .const MODE7 = 7
+  .label MODE7 = 7
   /// Load memory scan counter (LMS operation) - Load memory scan counter with new 16-bit address. Can be combined with mode instructions by OR.
-  .const LMS = $40
+  .label LMS = $40
   /// Jump and wait for Vertical Blank - suspends the display list until vertical blank and then jumps. This is usually used to terminate the display list and restart it for the next frame.
-  .const JVB = $41
+  .label JVB = $41
   /// Blank 4 lines
-  .const BLANK4 = $30
+  .label BLANK4 = $30
   /// Blank 8 lines
-  .const BLANK8 = $70
-  .const OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
-  .const OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
-  .const OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
+  .label BLANK8 = $70
+  .label OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
+  .label OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
+  .label OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
   /// Atari GTIA write registers
   .label GTIA = $d000
   /// Atari ANTIC registers
   .label ANTIC = $d400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     // Disable IRQ
     sei
@@ -371,15 +430,17 @@ main: {
     // [10] phi main::l#2 = main::l#1 [phi:main::@4->main::@3#1] -- register_copy 
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Message to show
 .encoding "ascii"
   TEXT: .text @"\$28\$25\$2c\$2c\$2f\$00atari\$00\$18\$22\$29\$34\$24emonstrates\$00\$21\$2e\$34\$29\$23\$00display\$00list\$01"
   .byte 0
+.segment Data
   // ANTIC Display List Program
   // https://en.wikipedia.org/wiki/ANTIC
   DISPLAY_LIST: .byte BLANK8, BLANK8, BLANK8, LMS|MODE7, <TEXT, >TEXT, BLANK4, MODE2, JVB, <DISPLAY_LIST, >DISPLAY_LIST
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -402,6 +463,34 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant struct ATARI_ANTIC * const ANTIC = (struct ATARI_ANTIC *) 54272
+__constant const char BLANK4 = $30
+__constant const char BLANK8 = $70
+__constant char DISPLAY_LIST[] = { BLANK8, BLANK8, BLANK8, LMS|MODE7, byte0 TEXT, byte1 TEXT, BLANK4, MODE2, JVB, byte0 DISPLAY_LIST, byte1 DISPLAY_LIST }
+__constant struct ATARI_GTIA_WRITE * const GTIA = (struct ATARI_GTIA_WRITE *) 53248
+__constant const char JVB = $41
+__constant const char LMS = $40
+__constant const char MODE2 = 2
+__constant const char MODE7 = 7
+__constant char OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
+__constant char OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
+__constant char OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
+__constant char OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
+__constant char TEXT[] = "HELLO atari 8BITDemonstrates ANTIC display list!"sa
+char main::c
+char main::c#1 // reg byte y 101.0
+char main::c#2 // reg byte y 103.75
+char main::col
+char main::col#1 // reg byte x 2.75
+char main::col#2 // reg byte y 78.33333333333334
+char main::col#8 // reg byte y 22.0
+char main::l
+char main::l#1 // reg byte a 202.0
+char main::l#2 // reg byte a 60.599999999999994
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -409,8 +498,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 3634
 
-  // File Comments
-// Raster Bars for Atari XL / XE
   // Upstart
   // Atari XL/XE executable XEX file with a single segment
 // https://www.atarimax.com/jindroush.atari.org/afmtexe.html
@@ -420,34 +507,45 @@ Score: 3634
 .segmentdef Program [segments="Code, Data"]
 .segmentdef Code [start=$2000]
 .segmentdef Data [startAfter="Code"]
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Raster Bars for Atari XL / XE
+  // Global constants and variables
+  // constants
   /// 2: High Resolution Text Mode. 8 scanlines per char, 32/40/48 chars wide.  bit 7 controls inversion or blinking, based on modes in CHACTL.
-  .const MODE2 = 2
+  .label MODE2 = 2
   /// 7:  Single color text in five colors. 16 scanlines per char, 16/20/24 chars wide.  the upper two bits are used to select the foreground color used by 1 bits, with 00-11 producing PF0-PF3.
-  .const MODE7 = 7
+  .label MODE7 = 7
   /// Load memory scan counter (LMS operation) - Load memory scan counter with new 16-bit address. Can be combined with mode instructions by OR.
-  .const LMS = $40
+  .label LMS = $40
   /// Jump and wait for Vertical Blank - suspends the display list until vertical blank and then jumps. This is usually used to terminate the display list and restart it for the next frame.
-  .const JVB = $41
+  .label JVB = $41
   /// Blank 4 lines
-  .const BLANK4 = $30
+  .label BLANK4 = $30
   /// Blank 8 lines
-  .const BLANK8 = $70
-  .const OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
-  .const OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
-  .const OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
-  .const OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
+  .label BLANK8 = $70
+  .label OFFSET_STRUCT_ATARI_ANTIC_DLIST = 2
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF0 = $16
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF1 = $17
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF2 = $18
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLPF3 = $19
+  .label OFFSET_STRUCT_ATARI_ANTIC_VCOUNT = $b
+  .label OFFSET_STRUCT_ATARI_ANTIC_WSYNC = $a
+  .label OFFSET_STRUCT_ATARI_GTIA_WRITE_COLBK = $1a
   /// Atari GTIA write registers
   .label GTIA = $d000
   /// Atari ANTIC registers
   .label ANTIC = $d400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     // Disable IRQ
@@ -538,18 +636,29 @@ main: {
     // [10] phi main::l#2 = main::l#1 [phi:main::@4->main::@3#1] -- register_copy 
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Message to show
 .encoding "ascii"
   TEXT: .text @"\$28\$25\$2c\$2c\$2f\$00atari\$00\$18\$22\$29\$34\$24emonstrates\$00\$21\$2e\$34\$29\$23\$00display\$00list\$01"
   .byte 0
+.segment Data
   // ANTIC Display List Program
   // https://en.wikipedia.org/wiki/ANTIC
   DISPLAY_LIST: .byte BLANK8, BLANK8, BLANK8, LMS|MODE7, <TEXT, >TEXT, BLANK4, MODE2, JVB, <DISPLAY_LIST, >DISPLAY_LIST
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::c#1 // reg byte y 101.0
+char main::c#2 // reg byte y 103.75
+char main::col#1 // reg byte x 2.75
+char main::col#2 // reg byte y 78.33333333333334
+char main::col#8 // reg byte y 22.0
+char main::l#1 // reg byte a 202.0
+char main::l#2 // reg byte a 60.599999999999994
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

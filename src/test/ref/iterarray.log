@@ -30,6 +30,15 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+number main::$0
+number main::$1
+number main::$2
+bool main::$3
+__constant char main::buf[$10] = (char *)$1100
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
 
 Adding number conversion cast (unumber) 2 in main::$0 = 2 + main::i#2
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)2 + main::i#2
@@ -76,6 +85,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#3 = main::i#1
@@ -102,6 +112,10 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$1 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -109,21 +123,20 @@ Added variable main::$1 to live range equivalence class [ main::$1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::$1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 31.166666666666664
+Allocated to zp[1]:003 (0x03) [ main::$1 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 31.17: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[1]:3 [ main::$1 ] 
+Uplift Scope [main] 31.17: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[1]:003 (0x03) [ main::$1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 291 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::$1 ] 
 Uplifting [] best 291 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="iterarray.prg", type="prg", segments="Program"]
@@ -133,11 +146,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label buf = $1100
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 5 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -166,7 +189,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -182,6 +206,11 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::$1 // reg byte a 22.0
+__constant char main::buf[$10] = (char *) 4352
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 14.666666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -189,7 +218,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 201
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="iterarray.prg", type="prg", segments="Program"]
@@ -199,11 +227,21 @@ Score: 201
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label buf = $1100
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 5 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #5
@@ -231,10 +269,16 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$1 // reg byte a 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 14.666666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

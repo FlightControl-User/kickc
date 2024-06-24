@@ -31,6 +31,12 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#2
+char main::idx#3
 
 Adding number conversion cast (unumber) '0'+4 in SCREEN[main::idx#0] = '0'+4
 Adding number conversion cast (unumber) 4 in SCREEN[main::idx#0] = ((unumber)) '0'+4
@@ -80,6 +86,7 @@ Successful SSA optimization Pass2ConstantSimplification
 Simplifying constant integer increment ++1
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -98,6 +105,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -114,9 +122,6 @@ Uplifting [main] best 27 combination
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the preprocessor
-// Macro with parameters
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-9.prg", type="prg", segments="Program"]
@@ -126,11 +131,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// Macro with parameters
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0'+4 -- _deref_pbuc1=vbuc2 
     lda #'0'+4
     sta SCREEN
@@ -146,7 +163,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -155,6 +173,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char main::idx
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -162,9 +182,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Test the preprocessor
-// Macro with parameters
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-9.prg", type="prg", segments="Program"]
@@ -174,11 +191,23 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// Macro with parameters
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = SUM
     // [0] *SCREEN = '0'+4 -- _deref_pbuc1=vbuc2 
     lda #'0'+4
@@ -196,10 +225,13 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

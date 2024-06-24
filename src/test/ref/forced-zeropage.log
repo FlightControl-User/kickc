@@ -25,6 +25,11 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+unsigned int main::$0
+char *main::$1
+unsigned int main::u
+unsigned int main::u#0
+unsigned int main::u#1
 
 Adding number conversion cast (unumber) $d400 in main::$1 = *((char **)$d1) + $d400
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -49,6 +54,7 @@ Inlining constant with var siblings main::u#0
 Constant inlined main::u#0 = $22b
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -68,6 +74,9 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::$1 // 4.0
+unsigned int main::u
+unsigned int main::u#1 // 4.0
 
 Initial phi equivalence classes
 Added variable main::u#1 to live range equivalence class [ main::u#1 ]
@@ -75,26 +84,24 @@ Added variable main::$1 to live range equivalence class [ main::$1 ]
 Complete equivalence classes
 [ main::u#1 ]
 [ main::$1 ]
-Allocated zp[2]:2 [ main::u#1 ]
-Allocated zp[2]:4 [ main::$1 ]
+Allocated to zp[2]:002 (0x02) [ main::u#1 ] // 4.0
+Allocated to zp[2]:004 (0x04) [ main::$1 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::u#1 = *((unsigned int *) 160) - $22b [ main::u#1 ] (  [ main::u#1 ] { }  ) always clobbers reg byte a 
 Statement [1] *((unsigned int *) 1024) = main::u#1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] main::$1 = *((char **) 209) + $d400 [ main::$1 ] (  [ main::$1 ] { }  ) always clobbers reg byte a 
 Statement [3] *((char **) 243) = main::$1 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::u#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$1 ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ main::u#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 4: zp[2]:2 [ main::u#1 ] 4: zp[2]:4 [ main::$1 ] 
+Uplift Scope [main] 4: zp[2]:002 (0x02) [ main::u#1 ] 4: zp[2]:004 (0x04) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 71 combination zp[2]:2 [ main::u#1 ] zp[2]:4 [ main::$1 ] 
+Uplifting [main] best 71 combination zp[2]:002 (0x02) [ main::u#1 ] zp[2]:004 (0x04) [ main::$1 ] 
 Uplifting [] best 71 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test some forced zeropage access
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="forced-zeropage.prg", type="prg", segments="Program"]
@@ -104,10 +111,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test some forced zeropage access
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__1 = 4
     .label u = 2
     // [0] main::u#1 = *((unsigned int *) 160) - $22b -- vwuz1=_deref_pwuc1_minus_vwuc2 
@@ -142,7 +160,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -151,6 +170,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *main::$1 // zp[2]:004 (0x04) 4.0
+unsigned int main::u
+unsigned int main::u#1 // u zp[2]:002 (0x02) 4.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -158,8 +180,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 68
 
-  // File Comments
-// Test some forced zeropage access
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="forced-zeropage.prg", type="prg", segments="Program"]
@@ -169,10 +189,21 @@ Score: 68
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test some forced zeropage access
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__1 = 4
     .label u = 2
     // u = *(word *)0xA0 - u
@@ -210,12 +241,17 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::$1 // zp[2]:004 (0x04) 4.0
+unsigned int main::u#1 // u zp[2]:002 (0x02) 4.0
 
-zp[2]:2 [ main::u#1 ]
-zp[2]:4 [ main::$1 ]
+zp[2]:002 (0x02) [ main::u#1 ]
+zp[2]:004 (0x04) [ main::$1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

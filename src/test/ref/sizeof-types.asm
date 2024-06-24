@@ -1,4 +1,3 @@
-// Tests the sizeof() operator on types
   // Commodore 64 PRG executable file
 .file [name="sizeof-types.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,74 +6,94 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_SIGNED_CHAR = 1
-  .const SIZEOF_BOOL = 1
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_INT = 2
-  .const SIZEOF_POINTER = 2
-  .const SIZEOF_UNSIGNED_LONG = 4
-  .const SIZEOF_LONG = 4
+    // File Comments
+// Tests the sizeof() operator on types
+  // Global constants and variables
+
+    // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_SIGNED_CHAR = 1
+  .label SIZEOF_BOOL = 1
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_INT = 2
+  .label SIZEOF_POINTER = 2
+  .label SIZEOF_UNSIGNED_LONG = 4
+  .label SIZEOF_LONG = 4
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[idx++] = '0'+sizeof(void)
-    lda #'0'
-    sta SCREEN
-    // SCREEN[idx++] = '0'+sizeof(byte)
-    lda #'0'+SIZEOF_CHAR
-    sta SCREEN+2
-    // SCREEN[idx++] = '0'+sizeof(signed byte)
-    lda #'0'+SIZEOF_SIGNED_CHAR
-    sta SCREEN+3
-    // SCREEN[idx++] = '0'+sizeof(unsigned char)
-    lda #'0'+SIZEOF_CHAR
-    sta SCREEN+4
-    // SCREEN[idx++] = '0'+sizeof(signed char)
-    lda #'0'+SIZEOF_SIGNED_CHAR
-    sta SCREEN+5
-    // SCREEN[idx++] = '0'+sizeof(bool)
-    lda #'0'+SIZEOF_BOOL
-    sta SCREEN+6
-    // SCREEN[idx++] = '0'+sizeof(word)
-    lda #'0'+SIZEOF_UNSIGNED_INT
-    sta SCREEN+8
-    // SCREEN[idx++] = '0'+sizeof(signed word)
-    lda #'0'+SIZEOF_INT
-    sta SCREEN+9
-    // SCREEN[idx++] = '0'+sizeof(unsigned int)
-    lda #'0'+SIZEOF_UNSIGNED_INT
-    sta SCREEN+$a
-    // SCREEN[idx++] = '0'+sizeof(signed int)
-    lda #'0'+SIZEOF_INT
-    sta SCREEN+$b
-    // SCREEN[idx++] = '0'+sizeof(unsigned short)
-    lda #'0'+SIZEOF_UNSIGNED_INT
-    sta SCREEN+$c
-    // SCREEN[idx++] = '0'+sizeof(signed short)
-    lda #'0'+SIZEOF_INT
-    sta SCREEN+$d
-    // SCREEN[idx++] = '0'+sizeof(byte*)
-    lda #'0'+SIZEOF_POINTER
-    sta SCREEN+$f
-    // SCREEN[idx++] = '0'+sizeof(word*)
-    sta SCREEN+$10
-    // SCREEN[idx++] = '0'+sizeof(int**)
-    sta SCREEN+$11
-    // SCREEN[idx++] = '0'+sizeof(int***)
-    sta SCREEN+$12
-    // SCREEN[idx++] = '0'+sizeof(dword)
-    lda #'0'+SIZEOF_UNSIGNED_LONG
-    sta SCREEN+$14
-    // SCREEN[idx++] = '0'+sizeof(signed dword)
-    lda #'0'+SIZEOF_LONG
-    sta SCREEN+$15
-    // SCREEN[idx++] = '0'+sizeof(unsigned long)
-    lda #'0'+SIZEOF_UNSIGNED_LONG
-    sta SCREEN+$16
-    // SCREEN[idx++] = '0'+sizeof(signed long)
-    lda #'0'+SIZEOF_LONG
-    sta SCREEN+$17
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = '0' -- _deref_pbuc1=vbuc2 
+  lda #'0'
+  sta SCREEN
+  // [1] *(SCREEN+2) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_CHAR
+  sta SCREEN+2
+  // [2] *(SCREEN+3) = '0'+SIZEOF_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_SIGNED_CHAR
+  sta SCREEN+3
+  // [3] *(SCREEN+4) = '0'+SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_CHAR
+  sta SCREEN+4
+  // [4] *(SCREEN+5) = '0'+SIZEOF_SIGNED_CHAR -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_SIGNED_CHAR
+  sta SCREEN+5
+  // [5] *(SCREEN+6) = '0'+SIZEOF_BOOL -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_BOOL
+  sta SCREEN+6
+  // [6] *(SCREEN+8) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_UNSIGNED_INT
+  sta SCREEN+8
+  // [7] *(SCREEN+9) = '0'+SIZEOF_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_INT
+  sta SCREEN+9
+  // [8] *(SCREEN+$a) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_UNSIGNED_INT
+  sta SCREEN+$a
+  // [9] *(SCREEN+$b) = '0'+SIZEOF_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_INT
+  sta SCREEN+$b
+  // [10] *(SCREEN+$c) = '0'+SIZEOF_UNSIGNED_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_UNSIGNED_INT
+  sta SCREEN+$c
+  // [11] *(SCREEN+$d) = '0'+SIZEOF_INT -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_INT
+  sta SCREEN+$d
+  // [12] *(SCREEN+$f) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_POINTER
+  sta SCREEN+$f
+  // [13] *(SCREEN+$10) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+  sta SCREEN+$10
+  // [14] *(SCREEN+$11) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+  sta SCREEN+$11
+  // [15] *(SCREEN+$12) = '0'+SIZEOF_POINTER -- _deref_pbuc1=vbuc2 
+  sta SCREEN+$12
+  // [16] *(SCREEN+$14) = '0'+SIZEOF_UNSIGNED_LONG -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_UNSIGNED_LONG
+  sta SCREEN+$14
+  // [17] *(SCREEN+$15) = '0'+SIZEOF_LONG -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_LONG
+  sta SCREEN+$15
+  // [18] *(SCREEN+$16) = '0'+SIZEOF_UNSIGNED_LONG -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_UNSIGNED_LONG
+  sta SCREEN+$16
+  // [19] *(SCREEN+$17) = '0'+SIZEOF_LONG -- _deref_pbuc1=vbuc2 
+  lda #'0'+SIZEOF_LONG
+  sta SCREEN+$17
+  // main::@return
+  // [20] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

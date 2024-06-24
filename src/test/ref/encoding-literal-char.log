@@ -37,6 +37,26 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant const char ccpu = 'A'pu
+__constant const char cpm = 'A'pm
+__constant const char csm = 'A'
+__constant const char csu = 'A'su
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#2
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+char main::idx#7
+char main::idx#8
+char main::idx#9
+__constant char * const screen = (char *)$400
+__constant const char spm[] = "A"pm
+__constant const char spu[] = "A"pu
+__constant const char ssm[] = "A"
+__constant const char ssu[] = "A"su
 
 Adding number conversion cast (unumber) $28 in main::idx#5 = $28
 Adding number conversion cast (unumber) 0 in screen[main::idx#5] = spm[0]
@@ -132,6 +152,7 @@ Simplifying constant integer increment ++$29
 Simplifying constant integer increment ++$2a
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -155,6 +176,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -176,8 +198,6 @@ Uplifting [main] best 65 combination
 Uplifting [] best 65 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests encoding of literal chars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="encoding-literal-char.prg", type="prg", segments="Program"]
@@ -187,19 +207,30 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests encoding of literal chars
+  // Global constants and variables
+  // constants
 .encoding "petscii_mixed"
-  .const cpm = 'A'
+  .label cpm = 'A'
 .encoding "petscii_upper"
-  .const ccpu = 'A'
+  .label ccpu = 'A'
 .encoding "screencode_mixed"
-  .const csm = 'A'
+  .label csm = 'A'
 .encoding "screencode_upper"
-  .const csu = 'A'
+  .label csu = 'A'
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *screen = cpm -- _deref_pbuc1=vbuc2 
     lda #cpm
     sta screen
@@ -230,20 +261,24 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .encoding "petscii_mixed"
   spm: .text "A"
   .byte 0
+.segment Data
 .encoding "petscii_upper"
   spu: .text "A"
   .byte 0
+.segment Data
 .encoding "screencode_mixed"
   ssm: .text "A"
   .byte 0
+.segment Data
 .encoding "screencode_upper"
   ssu: .text "A"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -252,6 +287,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant const char ccpu = 'A'pu
+__constant const char cpm = 'A'pm
+__constant const char csm = 'A'
+__constant const char csu = 'A'su
+char main::idx
+__constant char * const screen = (char *) 1024
+__constant const char spm[] = "A"pm
+__constant const char spu[] = "A"pu
+__constant const char ssm[] = "A"
+__constant const char ssu[] = "A"su
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -259,8 +304,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 62
 
-  // File Comments
-// Tests encoding of literal chars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="encoding-literal-char.prg", type="prg", segments="Program"]
@@ -270,19 +313,30 @@ Score: 62
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests encoding of literal chars
+  // Global constants and variables
+  // constants
 .encoding "petscii_mixed"
-  .const cpm = 'A'
+  .label cpm = 'A'
 .encoding "petscii_upper"
-  .const ccpu = 'A'
+  .label ccpu = 'A'
 .encoding "screencode_mixed"
-  .const csm = 'A'
+  .label csm = 'A'
 .encoding "screencode_upper"
-  .const csu = 'A'
+  .label csu = 'A'
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // screen[idx++] = cpm
     // [0] *screen = cpm -- _deref_pbuc1=vbuc2 
     lda #cpm
@@ -320,23 +374,29 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .encoding "petscii_mixed"
   spm: .text "A"
   .byte 0
+.segment Data
 .encoding "petscii_upper"
   spu: .text "A"
   .byte 0
+.segment Data
 .encoding "screencode_mixed"
   ssm: .text "A"
   .byte 0
+.segment Data
 .encoding "screencode_upper"
   ssu: .text "A"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

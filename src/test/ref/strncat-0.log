@@ -103,6 +103,65 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char build[$28] = { fill( $28, 0) }
+__constant char hello[] = "hello"
+bool main::$3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+__constant char space[] = " "
+bool strncat::$0
+bool strncat::$1
+char *strncat::destination
+char *strncat::destination#0
+char *strncat::destination#1
+char *strncat::destination#2
+char *strncat::destination#3
+char *strncat::destination#4
+char *strncat::destination#5
+char *strncat::destination#6
+char *strncat::destination#7
+char *strncat::destination#8
+char *strncat::dst
+char *strncat::dst#0
+char *strncat::dst#1
+char *strncat::dst#2
+char *strncat::dst#3
+char *strncat::dst#4
+char *strncat::dst#5
+char *strncat::dst#6
+char *strncat::dst#7
+unsigned int strncat::num
+unsigned int strncat::num#0
+unsigned int strncat::num#1
+unsigned int strncat::num#2
+unsigned int strncat::num#3
+unsigned int strncat::num#4
+unsigned int strncat::num#5
+unsigned int strncat::num#6
+unsigned int strncat::num#7
+unsigned int strncat::num#8
+char *strncat::return
+char *strncat::return#0
+char *strncat::return#1
+char *strncat::return#2
+char *strncat::return#3
+char *strncat::return#4
+char *strncat::return#5
+const char *strncat::source
+const char *strncat::source#0
+const char *strncat::source#1
+const char *strncat::source#2
+const char *strncat::source#3
+const char *strncat::source#4
+const char *strncat::source#5
+const char *strncat::source#6
+const char *strncat::source#7
+const char *strncat::source#8
+__constant char world[] = "world war 3"
 
 Adding number conversion cast (unumber) 5 in strncat::num#0 = 5
 Adding number conversion cast (unumber) 5 in strncat::num#1 = 5
@@ -220,6 +279,7 @@ Adding NOP phi() at start of main::@4
 Adding NOP phi() at start of main::@5
 CALL GRAPH
 Calls in [main] to strncat:1 strncat:3 strncat:5 
+Calls in [strncat] to 
 
 Created 6 initial phi equivalence classes
 Coalesced [12] main::i#4 = main::i#1
@@ -298,6 +358,23 @@ strncat::@2: scope:[strncat]  from strncat::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 18.333333333333332
+char *strncat::destination
+char *strncat::dst
+char *strncat::dst#1 // 202.0
+char *strncat::dst#2 // 202.0
+char *strncat::dst#3 // 202.0
+char *strncat::dst#5 // 85.99999999999999
+unsigned int strncat::num
+unsigned int strncat::num#3 // 101.0
+unsigned int strncat::num#4 // 60.599999999999994
+char *strncat::return
+const char *strncat::source
+const char *strncat::source#3 // 40.4
+const char *strncat::source#4 // 202.0
+const char *strncat::source#7 // 25.25
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -309,13 +386,13 @@ Complete equivalence classes
 [ strncat::source#4 strncat::source#7 strncat::source#3 ]
 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
 [ strncat::num#4 strncat::num#3 ]
-Allocated zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
-Allocated zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ]
-Allocated zp[2]:6 [ strncat::num#4 strncat::num#3 ]
-Allocated zp[1]:8 [ main::i#2 main::i#1 ]
+Allocated to zp[2]:002 (0x02) [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] // 692.0
+Allocated to zp[2]:004 (0x04) [ strncat::source#4 strncat::source#7 strncat::source#3 ] // 267.65
+Allocated to zp[2]:006 (0x06) [ strncat::num#4 strncat::num#3 ] // 161.6
+Allocated to zp[1]:008 (0x08) [ main::i#2 main::i#1 ] // 40.33333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] if(0!=build[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::i#2 main::i#1 ]
 Statement [9] SCREEN[main::i#2] = build[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [13] if(0!=*strncat::dst#3) goto strncat::@2 [ strncat::source#7 strncat::dst#3 ] ( strncat:1 [ strncat::source#7 strncat::dst#3 ] { }  strncat:3 [ strncat::source#7 strncat::dst#3 ] { }  strncat:5 [ strncat::source#7 strncat::dst#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [15] *strncat::dst#5 = *strncat::source#4 [ strncat::source#4 strncat::dst#5 strncat::num#4 ] ( strncat:1 [ strncat::source#4 strncat::dst#5 strncat::num#4 ] { }  strncat:3 [ strncat::source#4 strncat::dst#5 strncat::num#4 ] { }  strncat:5 [ strncat::source#4 strncat::dst#5 strncat::num#4 ] { }  ) always clobbers reg byte a reg byte y 
@@ -331,23 +408,21 @@ Statement [17] if(0==strncat::num#4) goto strncat::@5 [ strncat::dst#5 strncat::
 Statement [18] if(0!=*strncat::dst#5) goto strncat::@4 [ strncat::dst#5 strncat::num#4 strncat::source#3 ] ( strncat:1 [ strncat::dst#5 strncat::num#4 strncat::source#3 ] { }  strncat:3 [ strncat::dst#5 strncat::num#4 strncat::source#3 ] { }  strncat:5 [ strncat::dst#5 strncat::num#4 strncat::source#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [19] *strncat::dst#5 = 0 [ ] ( strncat:1 [ ] { }  strncat:3 [ ] { }  strncat:5 [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [21] strncat::num#3 = -- strncat::num#4 [ strncat::dst#5 strncat::source#3 strncat::num#3 ] ( strncat:1 [ strncat::dst#5 strncat::source#3 strncat::num#3 ] { }  strncat:3 [ strncat::dst#5 strncat::source#3 strncat::num#3 ] { }  strncat:5 [ strncat::dst#5 strncat::source#3 strncat::num#3 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:8 [ main::i#2 main::i#1 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ strncat::num#4 strncat::num#3 ] : zp[2]:6 , 
+Potential registers zp[1]:008 (0x08) [ main::i#2 main::i#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ strncat::source#4 strncat::source#7 strncat::source#3 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ strncat::num#4 strncat::num#3 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [strncat] 692: zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] 267.65: zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ] 161.6: zp[2]:6 [ strncat::num#4 strncat::num#3 ] 
-Uplift Scope [main] 40.33: zp[1]:8 [ main::i#2 main::i#1 ] 
+Uplift Scope [strncat] 692: zp[2]:002 (0x02) [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] 267.65: zp[2]:004 (0x04) [ strncat::source#4 strncat::source#7 strncat::source#3 ] 161.6: zp[2]:006 (0x06) [ strncat::num#4 strncat::num#3 ] 
+Uplift Scope [main] 40.33: zp[1]:008 (0x08) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [strncat] best 1904 combination zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ] zp[2]:6 [ strncat::num#4 strncat::num#3 ] 
+Uplifting [strncat] best 1904 combination zp[2]:002 (0x02) [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ] zp[2]:004 (0x04) [ strncat::source#4 strncat::source#7 strncat::source#3 ] zp[2]:006 (0x06) [ strncat::num#4 strncat::num#3 ] 
 Uplifting [main] best 1784 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 1784 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test strncat() implementation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="strncat-0.prg", type="prg", segments="Program"]
@@ -357,11 +432,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test strncat() implementation
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call strncat
     // [11] phi from main to strncat [phi:main->strncat]
   strncat_from_main:
@@ -427,11 +513,16 @@ main: {
     // [6] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // strncat
 // Appends the first num characters of source to destination, plus a terminating null-character.
 // If the length of the C string in source is less than num, only the content up to the terminating null-character is copied.
 // char * strncat(char *destination, __zp(4) const char *source, __zp(6) unsigned int num)
 strncat: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 2
     .label source = 4
     .label num = 6
@@ -530,15 +621,19 @@ strncat: {
     // [12] phi strncat::dst#3 = strncat::dst#1 [phi:strncat::@2->strncat::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   hello: .text "hello"
   .byte 0
+.segment Data
   space: .text " "
   .byte 0
+.segment Data
   world: .text "world war 3"
   .byte 0
+.segment Data
   build: .fill $28, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b3
@@ -575,6 +670,28 @@ Succesful ASM optimization Pass5UnusedLabelElimination
 Replacing instruction lda #>5 with TYA
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char build[$28] = { fill( $28, 0) }
+__constant char hello[] = "hello"
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
+__constant char space[] = " "
+char *strncat::destination
+char *strncat::dst
+char *strncat::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *strncat::dst#2 // dst zp[2]:002 (0x02) 202.0
+char *strncat::dst#3 // dst zp[2]:002 (0x02) 202.0
+char *strncat::dst#5 // dst zp[2]:002 (0x02) 85.99999999999999
+unsigned int strncat::num
+unsigned int strncat::num#3 // num zp[2]:006 (0x06) 101.0
+unsigned int strncat::num#4 // num zp[2]:006 (0x06) 60.599999999999994
+char *strncat::return
+const char *strncat::source
+const char *strncat::source#3 // source zp[2]:004 (0x04) 40.4
+const char *strncat::source#4 // source zp[2]:004 (0x04) 202.0
+const char *strncat::source#7 // source zp[2]:004 (0x04) 25.25
+__constant char world[] = "world war 3"
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -582,8 +699,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1575
 
-  // File Comments
-// Test strncat() implementation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="strncat-0.prg", type="prg", segments="Program"]
@@ -593,11 +708,22 @@ Score: 1575
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test strncat() implementation
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // strncat(build, hello, 5)
     // [1] call strncat
     // [11] phi from main to strncat [phi:main->strncat]
@@ -656,11 +782,16 @@ main: {
     // [6] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // strncat
 // Appends the first num characters of source to destination, plus a terminating null-character.
 // If the length of the C string in source is less than num, only the content up to the terminating null-character is copied.
 // char * strncat(char *destination, __zp(4) const char *source, __zp(6) unsigned int num)
 strncat: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 2
     .label source = 4
     .label num = 6
@@ -755,21 +886,38 @@ strncat: {
     // [12] phi strncat::dst#3 = strncat::dst#1 [phi:strncat::@2->strncat::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   hello: .text "hello"
   .byte 0
+.segment Data
   space: .text " "
   .byte 0
+.segment Data
   world: .text "world war 3"
   .byte 0
+.segment Data
   build: .fill $28, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
+char *strncat::dst#1 // dst zp[2]:002 (0x02) 202.0
+char *strncat::dst#2 // dst zp[2]:002 (0x02) 202.0
+char *strncat::dst#3 // dst zp[2]:002 (0x02) 202.0
+char *strncat::dst#5 // dst zp[2]:002 (0x02) 85.99999999999999
+unsigned int strncat::num#3 // num zp[2]:006 (0x06) 101.0
+unsigned int strncat::num#4 // num zp[2]:006 (0x06) 60.599999999999994
+const char *strncat::source#3 // source zp[2]:004 (0x04) 40.4
+const char *strncat::source#4 // source zp[2]:004 (0x04) 202.0
+const char *strncat::source#7 // source zp[2]:004 (0x04) 25.25
 
-zp[2]:4 [ strncat::source#4 strncat::source#7 strncat::source#3 ]
-zp[2]:2 [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
-zp[2]:6 [ strncat::num#4 strncat::num#3 ]
+zp[2]:004 (0x04) [ strncat::source#4 strncat::source#7 strncat::source#3 ]
+zp[2]:002 (0x02) [ strncat::dst#5 strncat::dst#3 strncat::dst#1 strncat::dst#2 ]
+zp[2]:006 (0x06) [ strncat::num#4 strncat::num#3 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

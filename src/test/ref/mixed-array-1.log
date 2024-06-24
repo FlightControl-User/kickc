@@ -22,6 +22,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant signed char *main::SCREEN = (signed char *)$400
+__constant signed char main::msg[] = { -1, 0, 1 }
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::msg[0]
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::msg[(unumber)0]
@@ -59,6 +61,7 @@ Consolidated array index constant in *(main::msg+2)
 Consolidated array index constant in *(main::SCREEN+2)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -93,8 +96,6 @@ Uplifting [main] best 33 combination
 Uplifting [] best 33 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test an array with mixed byte/number types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="mixed-array-1.prg", type="prg", segments="Program"]
@@ -104,11 +105,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test an array with mixed byte/number types
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = *main::msg -- _deref_pbsc1=_deref_pbsc2 
     lda msg
     sta SCREEN
@@ -126,7 +138,8 @@ main: {
   .segment Data
     msg: .byte -1, 0, 1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -135,6 +148,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant signed char *main::SCREEN = (signed char *) 1024
+__constant signed char main::msg[] = { -1, 0, 1 }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -142,8 +157,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Test an array with mixed byte/number types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="mixed-array-1.prg", type="prg", segments="Program"]
@@ -153,11 +166,22 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test an array with mixed byte/number types
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = msg[0]
     // [0] *main::SCREEN = *main::msg -- _deref_pbsc1=_deref_pbsc2 
     lda msg
@@ -177,10 +201,13 @@ main: {
   .segment Data
     msg: .byte -1, 0, 1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

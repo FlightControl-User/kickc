@@ -37,6 +37,16 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char Q1 = '"'
+__constant char Q2 = '''
+__constant char S[] = ""'"
+__constant char * const SCREEN = (char *)$400
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
 
 Adding number conversion cast (unumber) $28 in SCREEN[$28] = Q1
 Adding number conversion cast (unumber) $29 in SCREEN[$29] = Q2
@@ -71,6 +81,7 @@ Consolidated array index constant in *(SCREEN+$28)
 Consolidated array index constant in *(SCREEN+$29)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -97,35 +108,35 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 18.333333333333332
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 40.33333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(SCREEN+$28) = Q1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+$29) = Q2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] if(0!=S[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [5] SCREEN[main::i#2] = S[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [0] *(SCREEN+$28) = Q1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+$29) = Q2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] if(0!=S[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] SCREEN[main::i#2] = S[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 40.33: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 40.33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 333 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 333 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test using some simple supported string escape
-// Test escaping of quotes in chars and strings
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-7.prg", type="prg", segments="Program"]
@@ -135,13 +146,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const Q1 = '"'
-  .const Q2 = '\''
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape
+// Test escaping of quotes in chars and strings
+  // Global constants and variables
+  // constants
+  .label Q1 = '"'
+  .label Q2 = '\''
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *(SCREEN+$28) = Q1 -- _deref_pbuc1=vbuc2 
     lda #Q1
     sta SCREEN+$28
@@ -176,10 +199,11 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   S: .text @"\"'"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -191,6 +215,13 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char Q1 = '"'
+__constant char Q2 = '''
+__constant char S[] = ""'"
+__constant char * const SCREEN = (char *) 1024
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -198,9 +229,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 273
 
-  // File Comments
-// Test using some simple supported string escape
-// Test escaping of quotes in chars and strings
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-7.prg", type="prg", segments="Program"]
@@ -210,13 +238,25 @@ Score: 273
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const Q1 = '"'
-  .const Q2 = '\''
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape
+// Test escaping of quotes in chars and strings
+  // Global constants and variables
+  // constants
+  .label Q1 = '"'
+  .label Q2 = '\''
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[40] = Q1
     // [0] *(SCREEN+$28) = Q1 -- _deref_pbuc1=vbuc2 
     lda #Q1
@@ -252,13 +292,18 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   S: .text @"\"'"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

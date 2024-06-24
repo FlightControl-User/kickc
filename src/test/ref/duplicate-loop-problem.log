@@ -44,6 +44,22 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const DC00 = (char *)$dc00
+char key
+char key#0
+char key#1
+char key#2
+char key#3
+char key#4
+char key#5
+char key#6
+char key#7
+char key#8
+char key#9
+bool main::$0
+number main::$1
+bool main::$2
+bool main::$3
 
 Adding number conversion cast (unumber) 0 in main::$0 = key#0 == 0
 Adding number conversion cast (unumber) $1f in main::$1 = key#0 & $1f
@@ -91,6 +107,7 @@ Successful SSA optimization Pass2ConditionalJumpSequenceImprovement
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -117,6 +134,9 @@ main::@2: scope:[main]  from main::@1 main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char key
+char key#0 // 151.5
+char main::$1 // 101.0
 
 Initial phi equivalence classes
 Added variable key#0 to live range equivalence class [ key#0 ]
@@ -124,23 +144,20 @@ Added variable main::$1 to live range equivalence class [ main::$1 ]
 Complete equivalence classes
 [ key#0 ]
 [ main::$1 ]
-Allocated zp[1]:2 [ key#0 ]
-Allocated zp[1]:3 [ main::$1 ]
+Allocated to zp[1]:002 (0x02) [ key#0 ] // 151.5
+Allocated to zp[1]:003 (0x03) [ main::$1 ] // 101.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ key#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ key#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 151.5: zp[1]:2 [ key#0 ] 
-Uplift Scope [main] 101: zp[1]:3 [ main::$1 ] 
+Uplift Scope [] 151.5: zp[1]:002 (0x02) [ key#0 ] 
+Uplift Scope [main] 101: zp[1]:003 (0x03) [ main::$1 ] 
 
 Uplifting [] best 2490 combination reg byte x [ key#0 ] 
 Uplifting [main] best 2090 combination reg byte a [ main::$1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Duplicate Loop Problem from Richard-William Loerakker
-// Resulted in infinite loop in loop depth analysis
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="duplicate-loop-problem.prg", type="prg", segments="Program"]
@@ -150,11 +167,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Duplicate Loop Problem from Richard-William Loerakker
+// Resulted in infinite loop in loop depth analysis
+  // Global constants and variables
+  // constants
   .label DC00 = $dc00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -180,7 +209,8 @@ main: {
   __b2:
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -199,6 +229,10 @@ Removing instruction __b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const DC00 = (char *) 56320
+char key
+char key#0 // reg byte x 151.5
+char main::$1 // reg byte a 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -206,9 +240,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1730
 
-  // File Comments
-// Duplicate Loop Problem from Richard-William Loerakker
-// Resulted in infinite loop in loop depth analysis
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="duplicate-loop-problem.prg", type="prg", segments="Program"]
@@ -218,11 +249,23 @@ Score: 1730
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Duplicate Loop Problem from Richard-William Loerakker
+// Resulted in infinite loop in loop depth analysis
+  // Global constants and variables
+  // constants
   .label DC00 = $dc00
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // key = *DC00
@@ -244,10 +287,15 @@ main: {
     // main::@2
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char key#0 // reg byte x 151.5
+char main::$1 // reg byte a 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -514,6 +514,387 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const CHARGEN = (char *)$d000
+__constant char * const D018 = (char *)$d018
+__constant char * const FONT_COMPRESSED = (char *)$2800
+__constant char FONT_COMPRESSED_MAP[$100] = { fill( $100, 0) }
+__constant char * const FONT_ORIGINAL = (char *)$2000
+__constant char * const PROCPORT = (char *)1
+__constant const char PROCPORT_BASIC_KERNEL_IO = 7
+__constant const char PROCPORT_RAM_CHARROM = 1
+__constant char * const SCREEN = (char *)$400
+number font_2x2::$1
+char font_2x2::$10
+number font_2x2::$11
+char font_2x2::$12
+char font_2x2::$13
+number font_2x2::$14
+char font_2x2::$15
+bool font_2x2::$16
+bool font_2x2::$17
+char *font_2x2::$18
+char *font_2x2::$19
+char font_2x2::$2
+bool font_2x2::$20
+bool font_2x2::$21
+bool font_2x2::$22
+char font_2x2::$3
+char font_2x2::$4
+unsigned int font_2x2::$5
+unsigned int font_2x2::$6
+unsigned int font_2x2::$7
+unsigned int font_2x2::$8
+bool font_2x2::$9
+char font_2x2::b
+char font_2x2::b#0
+char font_2x2::b#1
+char font_2x2::b#2
+char font_2x2::b#3
+char font_2x2::b#4
+char font_2x2::b#5
+char font_2x2::c
+char font_2x2::c#0
+char font_2x2::c#1
+char font_2x2::c#10
+char font_2x2::c#11
+char font_2x2::c#2
+char font_2x2::c#3
+char font_2x2::c#4
+char font_2x2::c#5
+char font_2x2::c#6
+char font_2x2::c#7
+char font_2x2::c#8
+char font_2x2::c#9
+char *font_2x2::font_2x2
+char *font_2x2::font_2x2#0
+char *font_2x2::font_2x2#1
+char *font_2x2::font_original
+char *font_2x2::font_original#0
+char *font_2x2::font_original#1
+char font_2x2::glyph_bit
+char font_2x2::glyph_bit#0
+char font_2x2::glyph_bits
+char font_2x2::glyph_bits#0
+char font_2x2::glyph_bits#1
+char font_2x2::glyph_bits#2
+char font_2x2::glyph_bits#3
+char font_2x2::glyph_bits#4
+char font_2x2::glyph_bits#5
+unsigned int font_2x2::glyph_bits_2x2
+unsigned int font_2x2::glyph_bits_2x2#0
+unsigned int font_2x2::glyph_bits_2x2#1
+unsigned int font_2x2::glyph_bits_2x2#2
+unsigned int font_2x2::glyph_bits_2x2#3
+unsigned int font_2x2::glyph_bits_2x2#4
+unsigned int font_2x2::glyph_bits_2x2#5
+unsigned int font_2x2::glyph_bits_2x2#6
+unsigned int font_2x2::glyph_bits_2x2#7
+char font_2x2::l
+char font_2x2::l#0
+char font_2x2::l#1
+char font_2x2::l#2
+char font_2x2::l#3
+char font_2x2::l#4
+char font_2x2::l#5
+char font_2x2::l#6
+char font_2x2::l#7
+char font_2x2::l#8
+char font_2x2::l#9
+char font_2x2::l2
+char font_2x2::l2#0
+char font_2x2::l2#1
+char font_2x2::l2#2
+char font_2x2::l2#3
+char font_2x2::l2#4
+char font_2x2::l2#5
+char font_2x2::l2#6
+char font_2x2::l2#7
+char font_2x2::l2#8
+char font_2x2::l2#9
+char *font_2x2::next_2x2
+char *font_2x2::next_2x2#0
+char *font_2x2::next_2x2#1
+char *font_2x2::next_2x2#10
+char *font_2x2::next_2x2#11
+char *font_2x2::next_2x2#2
+char *font_2x2::next_2x2#3
+char *font_2x2::next_2x2#4
+char *font_2x2::next_2x2#5
+char *font_2x2::next_2x2#6
+char *font_2x2::next_2x2#7
+char *font_2x2::next_2x2#8
+char *font_2x2::next_2x2#9
+char *font_2x2::next_2x2_left
+char *font_2x2::next_2x2_left#0
+char *font_2x2::next_2x2_left#1
+char *font_2x2::next_2x2_left#2
+char *font_2x2::next_2x2_left#3
+char *font_2x2::next_2x2_left#4
+char *font_2x2::next_2x2_left#5
+char *font_2x2::next_2x2_left#6
+char *font_2x2::next_2x2_left#7
+char *font_2x2::next_2x2_left#8
+char *font_2x2::next_2x2_right
+char *font_2x2::next_2x2_right#0
+char *font_2x2::next_2x2_right#1
+char *font_2x2::next_2x2_right#2
+char *font_2x2::next_2x2_right#3
+char *font_2x2::next_2x2_right#4
+char *font_2x2::next_2x2_right#5
+char *font_2x2::next_2x2_right#6
+char *font_2x2::next_2x2_right#7
+char *font_2x2::next_2x2_right#8
+char *font_2x2::next_original
+char *font_2x2::next_original#0
+char *font_2x2::next_original#1
+char *font_2x2::next_original#10
+char *font_2x2::next_original#11
+char *font_2x2::next_original#2
+char *font_2x2::next_original#3
+char *font_2x2::next_original#4
+char *font_2x2::next_original#5
+char *font_2x2::next_original#6
+char *font_2x2::next_original#7
+char *font_2x2::next_original#8
+char *font_2x2::next_original#9
+bool font_compress::$1
+bool font_compress::$2
+bool font_compress::$3
+bool font_compress::$4
+char *font_compress::compress_mapping
+char *font_compress::compress_mapping#0
+char *font_compress::compress_mapping#1
+char *font_compress::compress_mapping#2
+char *font_compress::compress_mapping#3
+char *font_compress::compress_mapping#4
+char *font_compress::compress_mapping#5
+char *font_compress::compress_mapping#6
+char *font_compress::compress_mapping#7
+char *font_compress::font_compressed
+char *font_compress::font_compressed#0
+char *font_compress::font_compressed#1
+char *font_compress::font_compressed#2
+char *font_compress::font_compressed#3
+char *font_compress::font_compressed#4
+char *font_compress::font_compressed#5
+char *font_compress::font_compressed#6
+char *font_compress::font_compressed#7
+char *font_compress::font_original
+char *font_compress::font_original#0
+char *font_compress::font_original#1
+char font_compress::font_size
+char font_compress::font_size#0
+char font_compress::font_size#1
+char font_compress::font_size#2
+char font_compress::font_size#3
+char font_compress::font_size#4
+char font_compress::font_size#5
+char font_compress::font_size#6
+char font_compress::font_size#7
+char font_compress::font_size#8
+char font_compress::found
+char font_compress::found#0
+char font_compress::found#1
+char font_compress::found#2
+char font_compress::i
+char font_compress::i#0
+char font_compress::i#1
+char font_compress::i#2
+char font_compress::i#3
+char font_compress::i#4
+char font_compress::i#5
+char font_compress::i#6
+char font_compress::i#7
+char font_compress::l
+char font_compress::l#0
+char font_compress::l#1
+char font_compress::l#2
+char *font_compress::next_compressed
+char *font_compress::next_compressed#0
+char *font_compress::next_compressed#1
+char *font_compress::next_compressed#2
+char *font_compress::next_compressed#3
+char *font_compress::next_compressed#4
+char *font_compress::next_compressed#5
+char *font_compress::next_compressed#6
+char *font_compress::next_compressed#7
+char *font_compress::next_original
+char *font_compress::next_original#0
+char *font_compress::next_original#1
+char *font_compress::next_original#2
+char *font_compress::next_original#3
+char *font_compress::next_original#4
+char *font_compress::next_original#5
+char *font_compress::next_original#6
+char *font_compress::next_original#7
+char font_compress::return
+char font_compress::return#0
+char font_compress::return#1
+char font_compress::return#2
+char font_compress::return#3
+bool font_find::$0
+bool font_find::$1
+bool font_find::$2
+bool font_find::$3
+bool font_find::$4
+bool font_find::$5
+char *font_find::font
+char *font_find::font#0
+char *font_find::font#1
+char *font_find::font#2
+char *font_find::font#3
+char *font_find::font#4
+char *font_find::font#5
+char *font_find::font#6
+char *font_find::font#7
+char *font_find::font#8
+char *font_find::font#9
+char font_find::font_size
+char font_find::font_size#0
+char font_find::font_size#1
+char font_find::font_size#2
+char font_find::font_size#3
+char font_find::font_size#4
+char font_find::font_size#5
+char font_find::font_size#6
+char font_find::font_size#7
+char font_find::font_size#8
+char font_find::found
+char font_find::found#0
+char font_find::found#1
+char font_find::found#2
+char font_find::found#3
+char font_find::found#4
+char *font_find::glyph
+char *font_find::glyph#0
+char *font_find::glyph#1
+char *font_find::glyph#2
+char *font_find::glyph#3
+char *font_find::glyph#4
+char *font_find::glyph#5
+char *font_find::glyph#6
+char *font_find::glyph#7
+char *font_find::glyph#8
+char font_find::i
+char font_find::i#0
+char font_find::i#1
+char font_find::i#2
+char font_find::i#3
+char font_find::i#4
+char font_find::i#5
+char font_find::i#6
+char font_find::i#7
+char font_find::i#8
+char font_find::i#9
+char font_find::l
+char font_find::l#0
+char font_find::l#1
+char font_find::l#2
+char font_find::l#3
+char font_find::return
+char font_find::return#0
+char font_find::return#1
+char font_find::return#2
+char font_find::return#3
+char font_find::return#4
+char font_find::return#5
+char main::$2
+bool main::$5
+bool main::$6
+char main::c
+char main::c#0
+char main::c#1
+char main::c#2
+char main::c#3
+char main::c#4
+char main::c#5
+number main::toD0181_$0
+number main::toD0181_$1
+char main::toD0181_$2
+char main::toD0181_$3
+number main::toD0181_$4
+number main::toD0181_$5
+number main::toD0181_$6
+unsigned int main::toD0181_$7
+char *main::toD0181_gfx
+char *main::toD0181_gfx#0
+char *main::toD0181_gfx#1
+char main::toD0181_return
+char main::toD0181_return#0
+char main::toD0181_return#1
+char main::toD0181_return#2
+char main::toD0181_return#3
+char *main::toD0181_screen
+char *main::toD0181_screen#0
+char *main::toD0181_screen#1
+char main::x
+char main::x#0
+char main::x#1
+char main::x#2
+char main::x#3
+char main::y
+char main::y#0
+char main::y#1
+char main::y#2
+char main::y#3
+char main::y#4
+char main::y#5
+bool memset::$0
+bool memset::$1
+bool memset::$3
+char *memset::$4
+char memset::c
+char memset::c#0
+char memset::c#1
+char memset::c#2
+char memset::c#3
+char memset::c#4
+char *memset::dst
+char *memset::dst#0
+char *memset::dst#1
+char *memset::dst#2
+char *memset::dst#3
+char *memset::end
+char *memset::end#0
+char *memset::end#1
+char *memset::end#2
+unsigned int memset::num
+unsigned int memset::num#0
+unsigned int memset::num#1
+unsigned int memset::num#2
+void *memset::return
+void *memset::return#0
+void *memset::return#1
+void *memset::return#2
+void *memset::return#3
+void *memset::str
+void *memset::str#0
+void *memset::str#1
+void *memset::str#2
+void *memset::str#3
+void *memset::str#4
+void *memset::str#5
+number show::$0
+char *show::$1
+number show::$2
+number show::$4
+number show::$5
+number show::$6
+unsigned int show::$7
+char show::c
+char show::c#0
+char show::c#1
+char *show::font_mapping
+char *show::font_mapping#0
+char *show::font_mapping#1
+char *show::ptr
+char *show::ptr#0
+char show::x
+char show::x#0
+char show::x#1
+char show::y
+char show::y#0
+char show::y#1
 
 Adding number conversion cast (unumber) 0 in memset::$0 = memset::num#1 > 0
 Adding number conversion cast (unumber) $3fff in main::toD0181_$0 = main::toD0181_$7 & $3fff
@@ -1057,7 +1438,11 @@ Adding NOP phi() at start of font_find::@2
 Adding NOP phi() at start of font_find::@7
 CALL GRAPH
 Calls in [main] to font_2x2:2 font_compress:5 memset:11 show:19 
+Calls in [font_2x2] to 
 Calls in [font_compress] to font_find:93 
+Calls in [memset] to 
+Calls in [show] to 
+Calls in [font_find] to 
 
 Created 32 initial phi equivalence classes
 Coalesced [14] main::c#7 = main::c#4
@@ -1382,6 +1767,141 @@ font_find::@5: scope:[font_find]  from font_find::@4
 
 
 VARIABLE REGISTER WEIGHTS
+char font_2x2::$1 // 20002.0
+char font_2x2::$10 // 2002.0
+char font_2x2::$11 // 1001.0
+char font_2x2::$12 // 2002.0
+char font_2x2::$13 // 2002.0
+char font_2x2::$14 // 1001.0
+char font_2x2::$15 // 2002.0
+unsigned int font_2x2::$5 // 20002.0
+unsigned int font_2x2::$7 // 20002.0
+char font_2x2::b
+char font_2x2::b#1 // 15001.5
+char font_2x2::b#2 // 2000.2
+char font_2x2::c
+char font_2x2::c#1 // 151.5
+char font_2x2::c#11 // 5.611111111111111
+char *font_2x2::font_2x2
+char *font_2x2::font_original
+char font_2x2::glyph_bit
+char font_2x2::glyph_bit#0 // 5000.5
+char font_2x2::glyph_bits
+char font_2x2::glyph_bits#0 // 2002.0
+char font_2x2::glyph_bits#1 // 6667.333333333333
+char font_2x2::glyph_bits#2 // 3444.8888888888887
+unsigned int font_2x2::glyph_bits_2x2
+unsigned int font_2x2::glyph_bits_2x2#1 // 20002.0
+unsigned int font_2x2::glyph_bits_2x2#2 // 2000.5000000000002
+unsigned int font_2x2::glyph_bits_2x2#3 // 4000.4
+char font_2x2::l
+char font_2x2::l#1 // 1501.5
+char font_2x2::l#2 // 103.55172413793102
+char font_2x2::l2
+char font_2x2::l2#1 // 1501.5
+char font_2x2::l2#8 // 250.25000000000003
+char font_2x2::l2#9 // 667.3333333333334
+char *font_2x2::next_2x2
+char *font_2x2::next_2x2#1 // 50.5
+char *font_2x2::next_2x2_left
+char *font_2x2::next_2x2_left#0 // 70.76470588235294
+char *font_2x2::next_2x2_left#1 // 1001.0
+char *font_2x2::next_2x2_left#10 // 202.0
+char *font_2x2::next_2x2_left#7 // 157.8846153846154
+char *font_2x2::next_2x2_left#8 // 1001.0
+char *font_2x2::next_2x2_right
+char *font_2x2::next_2x2_right#0 // 101.0
+char *font_2x2::next_2x2_right#1 // 2002.0
+char *font_2x2::next_2x2_right#7 // 157.8846153846154
+char *font_2x2::next_2x2_right#8 // 1001.0
+char *font_2x2::next_original
+char *font_2x2::next_original#1 // 67.33333333333333
+char *font_2x2::next_original#4 // 34.371428571428574
+char *font_compress::compress_mapping
+char *font_compress::font_compressed
+char *font_compress::font_original
+char font_compress::font_size
+char font_compress::font_size#1 // 101.0
+char font_compress::font_size#2 // 38.84615384615385
+char font_compress::font_size#9 // 202.0
+char font_compress::found
+char font_compress::found#0 // 101.0
+char font_compress::found#2 // 303.0
+char font_compress::found#3 // 202.0
+char font_compress::i
+char font_compress::i#1 // 101.0
+char font_compress::i#4 // 16.833333333333332
+char font_compress::l
+char font_compress::l#1 // 1501.5
+char font_compress::l#2 // 2002.0
+char *font_compress::next_compressed
+char *font_compress::next_compressed#1 // 67.33333333333333
+char *font_compress::next_compressed#4 // 108.66666666666669
+char *font_compress::next_compressed#7 // 50.5
+char *font_compress::next_original
+char *font_compress::next_original#1 // 50.5
+char *font_compress::next_original#2 // 76.70588235294117
+char font_compress::return
+char font_compress::return#1 // 60.599999999999994
+char font_compress::return#5 // 202.0
+char *font_find::font
+char *font_find::font#1 // 100001.0
+char *font_find::font#4 // 150000.375
+char font_find::font_size
+char font_find::font_size#0 // 8341.833333333332
+char font_find::found
+char font_find::found#2 // 100001.0
+char *font_find::glyph
+char *font_find::glyph#0 // 76930.92307692308
+char font_find::i
+char font_find::i#1 // 200002.0
+char font_find::i#2 // 44444.88888888889
+char font_find::l
+char font_find::l#1 // 1500001.5
+char font_find::l#2 // 2000002.0
+char font_find::return
+char font_find::return#0 // 202.0
+char font_find::return#3 // 33367.33333333333
+char main::c
+char main::c#1 // 42.599999999999994
+char main::c#2 // 62.8
+char main::c#4 // 22.0
+char *main::toD0181_gfx
+char main::toD0181_return
+char *main::toD0181_screen
+char main::x
+char main::x#1 // 151.5
+char main::x#2 // 50.5
+char main::y
+char main::y#1 // 16.5
+char main::y#4 // 13.666666666666664
+char memset::c
+char memset::c#0 // 17.166666666666664
+char *memset::dst
+char *memset::dst#1 // 202.0
+char *memset::dst#2 // 134.66666666666666
+char *memset::end
+unsigned int memset::num
+void *memset::return
+void *memset::str
+unsigned int show::$0 // 2002.0
+char *show::$1 // 1001.0
+char show::$2 // 2002.0
+char show::$4 // 2002.0
+char show::$5 // 2002.0
+char show::$6 // 2002.0
+unsigned int show::$7 // 1501.5
+unsigned int show::$8 // 2002.0
+unsigned int show::$9 // 2002.0
+char show::c
+char show::c#0 // 273.6666666666667
+char *show::font_mapping
+char *show::ptr
+char *show::ptr#0 // 715.0
+char show::x
+char show::x#0 // 157.42857142857142
+char show::y
+char show::y#0 // 101.0
 
 Initial phi equivalence classes
 [ main::y#4 main::y#1 ]
@@ -1491,73 +2011,73 @@ Complete equivalence classes
 [ show::$4 ]
 [ show::$5 ]
 [ show::$6 ]
-Allocated zp[1]:2 [ font_find::l#2 font_find::l#1 ]
-Allocated zp[1]:3 [ font_find::return#3 font_find::i#2 font_find::i#1 ]
-Allocated zp[2]:4 [ font_find::font#4 font_find::font#1 ]
-Allocated zp[1]:6 [ font_find::found#2 ]
-Allocated zp[2]:7 [ font_find::glyph#0 ]
-Allocated zp[1]:9 [ font_2x2::$1 ]
-Allocated zp[2]:10 [ font_2x2::$5 ]
-Allocated zp[2]:12 [ font_2x2::glyph_bits_2x2#1 ]
-Allocated zp[2]:14 [ font_2x2::$7 ]
-Allocated zp[1]:16 [ font_2x2::b#2 font_2x2::b#1 ]
-Allocated zp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
-Allocated zp[1]:18 [ font_find::font_size#0 ]
-Allocated zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ]
-Allocated zp[1]:21 [ font_2x2::glyph_bit#0 ]
-Allocated zp[1]:22 [ font_compress::l#2 font_compress::l#1 ]
-Allocated zp[2]:23 [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ]
-Allocated zp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
-Allocated zp[2]:26 [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ]
-Allocated zp[1]:28 [ font_2x2::$10 ]
-Allocated zp[1]:29 [ font_2x2::$12 ]
-Allocated zp[1]:30 [ font_2x2::$13 ]
-Allocated zp[1]:31 [ font_2x2::$15 ]
-Allocated zp[2]:32 [ show::$8 ]
-Allocated zp[2]:34 [ show::$9 ]
-Allocated zp[2]:36 [ show::$0 ]
-Allocated zp[1]:38 [ show::$2 ]
-Allocated zp[1]:39 [ show::$4 ]
-Allocated zp[1]:40 [ show::$5 ]
-Allocated zp[1]:41 [ show::$6 ]
-Allocated zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ]
-Allocated zp[2]:43 [ show::$7 ]
-Allocated zp[1]:45 [ font_2x2::$11 ]
-Allocated zp[1]:46 [ font_2x2::$14 ]
-Allocated zp[2]:47 [ show::$1 ]
-Allocated zp[2]:49 [ show::ptr#0 ]
-Allocated zp[1]:51 [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ]
-Allocated zp[1]:52 [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ]
-Allocated zp[2]:53 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[1]:55 [ show::c#0 ]
-Allocated zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ]
-Allocated zp[2]:57 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ]
-Allocated zp[1]:59 [ main::x#2 main::x#1 ]
-Allocated zp[1]:60 [ font_find::return#0 ]
-Allocated zp[1]:61 [ show::x#0 ]
-Allocated zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ]
-Allocated zp[1]:63 [ main::c#2 main::c#4 main::c#1 ]
-Allocated zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 ]
-Allocated zp[2]:66 [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
-Allocated zp[1]:68 [ font_compress::i#4 font_compress::i#1 ]
-Allocated zp[2]:69 [ font_2x2::next_original#4 font_2x2::next_original#1 ]
-Allocated zp[1]:71 [ show::y#0 ]
-Allocated zp[1]:72 [ main::y#4 main::y#1 ]
-Allocated zp[1]:73 [ memset::c#0 ]
+Allocated to zp[1]:002 (0x02) [ font_find::l#2 font_find::l#1 ] // 3500003.5
+Allocated to zp[1]:003 (0x03) [ font_find::return#3 font_find::i#2 font_find::i#1 ] // 277814.22222222225
+Allocated to zp[2]:004 (0x04) [ font_find::font#4 font_find::font#1 ] // 250001.375
+Allocated to zp[1]:006 (0x06) [ font_find::found#2 ] // 100001.0
+Allocated to zp[2]:007 (0x07) [ font_find::glyph#0 ] // 76930.92307692308
+Allocated to zp[1]:009 (0x09) [ font_2x2::$1 ] // 20002.0
+Allocated to zp[2]:010 (0x0a) [ font_2x2::$5 ] // 20002.0
+Allocated to zp[2]:012 (0x0c) [ font_2x2::glyph_bits_2x2#1 ] // 20002.0
+Allocated to zp[2]:014 (0x0e) [ font_2x2::$7 ] // 20002.0
+Allocated to zp[1]:016 (0x10) [ font_2x2::b#2 font_2x2::b#1 ] // 17001.7
+Allocated to zp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] // 12114.222222222223
+Allocated to zp[1]:018 (0x12) [ font_find::font_size#0 ] // 8341.833333333332
+Allocated to zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] // 6000.900000000001
+Allocated to zp[1]:021 (0x15) [ font_2x2::glyph_bit#0 ] // 5000.5
+Allocated to zp[1]:022 (0x16) [ font_compress::l#2 font_compress::l#1 ] // 3503.5
+Allocated to zp[2]:023 (0x17) [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] // 3261.8846153846152
+Allocated to zp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] // 2419.0833333333335
+Allocated to zp[2]:026 (0x1a) [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] // 2361.8846153846152
+Allocated to zp[1]:028 (0x1c) [ font_2x2::$10 ] // 2002.0
+Allocated to zp[1]:029 (0x1d) [ font_2x2::$12 ] // 2002.0
+Allocated to zp[1]:030 (0x1e) [ font_2x2::$13 ] // 2002.0
+Allocated to zp[1]:031 (0x1f) [ font_2x2::$15 ] // 2002.0
+Allocated to zp[2]:032 (0x20) [ show::$8 ] // 2002.0
+Allocated to zp[2]:034 (0x22) [ show::$9 ] // 2002.0
+Allocated to zp[2]:036 (0x24) [ show::$0 ] // 2002.0
+Allocated to zp[1]:038 (0x26) [ show::$2 ] // 2002.0
+Allocated to zp[1]:039 (0x27) [ show::$4 ] // 2002.0
+Allocated to zp[1]:040 (0x28) [ show::$5 ] // 2002.0
+Allocated to zp[1]:041 (0x29) [ show::$6 ] // 2002.0
+Allocated to zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ] // 1605.051724137931
+Allocated to zp[2]:043 (0x2b) [ show::$7 ] // 1501.5
+Allocated to zp[1]:045 (0x2d) [ font_2x2::$11 ] // 1001.0
+Allocated to zp[1]:046 (0x2e) [ font_2x2::$14 ] // 1001.0
+Allocated to zp[2]:047 (0x2f) [ show::$1 ] // 1001.0
+Allocated to zp[2]:049 (0x31) [ show::ptr#0 ] // 715.0
+Allocated to zp[1]:051 (0x33) [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] // 606.0
+Allocated to zp[1]:052 (0x34) [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] // 363.6
+Allocated to zp[2]:053 (0x35) [ memset::dst#2 memset::dst#1 ] // 336.66666666666663
+Allocated to zp[1]:055 (0x37) [ show::c#0 ] // 273.6666666666667
+Allocated to zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ] // 240.84615384615384
+Allocated to zp[2]:057 (0x39) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] // 226.5
+Allocated to zp[1]:059 (0x3b) [ main::x#2 main::x#1 ] // 202.0
+Allocated to zp[1]:060 (0x3c) [ font_find::return#0 ] // 202.0
+Allocated to zp[1]:061 (0x3d) [ show::x#0 ] // 157.42857142857142
+Allocated to zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ] // 157.11111111111111
+Allocated to zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ] // 127.39999999999999
+Allocated to zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 ] // 127.20588235294117
+Allocated to zp[2]:066 (0x42) [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] // 121.26470588235294
+Allocated to zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ] // 117.83333333333333
+Allocated to zp[2]:069 (0x45) [ font_2x2::next_original#4 font_2x2::next_original#1 ] // 101.70476190476191
+Allocated to zp[1]:071 (0x47) [ show::y#0 ] // 101.0
+Allocated to zp[1]:072 (0x48) [ main::y#4 main::y#1 ] // 30.166666666666664
+Allocated to zp[1]:073 (0x49) [ memset::c#0 ] // 17.166666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] *PROCPORT = PROCPORT_RAM_CHARROM [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] *PROCPORT = PROCPORT_BASIC_KERNEL_IO [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] *D018 = main::toD0181_return#0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [24] font_2x2::next_2x2_right#0 = font_2x2::next_2x2_left#0 + (unsigned int)$40*8 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::next_2x2_right#0 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::next_2x2_right#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ]
 Statement [25] font_2x2::next_2x2_left#10 = font_2x2::next_2x2_left#0 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::next_2x2_right#0 font_2x2::next_2x2_left#10 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::next_2x2_right#0 font_2x2::next_2x2_left#10 ] { }  ) always clobbers reg byte a 
 Statement [27] font_2x2::glyph_bits#0 = font_2x2::next_original#4[font_2x2::l#2] [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#0 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
 Statement [33] font_2x2::$5 = font_2x2::glyph_bits_2x2#3 << 1 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bit#0 font_2x2::$5 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bit#0 font_2x2::$5 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ font_2x2::b#2 font_2x2::b#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:21 [ font_2x2::glyph_bit#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ font_2x2::b#2 font_2x2::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:021 (0x15) [ font_2x2::glyph_bit#0 ]
 Statement [34] font_2x2::glyph_bits_2x2#1 = font_2x2::$5 | font_2x2::glyph_bit#0 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bit#0 font_2x2::glyph_bits_2x2#1 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bit#0 font_2x2::glyph_bits_2x2#1 ] { }  ) always clobbers reg byte a 
 Statement [35] font_2x2::$7 = font_2x2::glyph_bits_2x2#1 << 1 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bit#0 font_2x2::$7 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bit#0 font_2x2::$7 ] { }  ) always clobbers reg byte a 
 Statement [36] font_2x2::glyph_bits_2x2#2 = font_2x2::$7 | font_2x2::glyph_bit#0 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bits_2x2#2 ] ( font_2x2:2 [ font_2x2::next_2x2_left#0 font_2x2::next_original#4 font_2x2::c#11 font_2x2::l#2 font_2x2::next_2x2_left#7 font_2x2::l2#8 font_2x2::next_2x2_right#7 font_2x2::glyph_bits#2 font_2x2::b#2 font_2x2::glyph_bits_2x2#2 ] { }  ) always clobbers reg byte a 
@@ -1566,23 +2086,23 @@ Statement [53] font_2x2::next_2x2_right#1 = font_2x2::next_2x2_left#0 + (unsigne
 Statement [57] font_2x2::next_2x2#1 = font_2x2::next_2x2_left#0 + 8 [ font_2x2::next_original#4 font_2x2::c#11 font_2x2::next_2x2#1 ] ( font_2x2:2 [ font_2x2::next_original#4 font_2x2::c#11 font_2x2::next_2x2#1 ] { }  ) always clobbers reg byte a 
 Statement [58] font_2x2::next_original#1 = font_2x2::next_original#4 + 8 [ font_2x2::c#11 font_2x2::next_2x2#1 font_2x2::next_original#1 ] ( font_2x2:2 [ font_2x2::c#11 font_2x2::next_2x2#1 font_2x2::next_original#1 ] { }  ) always clobbers reg byte a 
 Statement [64] font_find::glyph#0 = font_compress::next_original#2 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_find::glyph#0 ] ( font_compress:5 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_find::glyph#0 ] { { font_find::glyph#0 = font_compress::next_original#2 } { font_find::font_size#0 = font_compress::font_size#2 } { font_find::return#0 = font_find::return#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ]
-Removing always clobbered register reg byte a as potential for zp[1]:68 [ font_compress::i#4 font_compress::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ]
+Removing always clobbered register reg byte a as potential for zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ]
 Statement [71] font_compress::next_compressed#4[font_compress::l#2] = font_compress::next_original#2[font_compress::l#2] [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_compress::l#2 ] ( font_compress:5 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_compress::l#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ font_compress::l#2 font_compress::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ font_compress::l#2 font_compress::l#1 ]
 Statement [74] font_compress::next_compressed#1 = font_compress::next_compressed#4 + 8 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#1 ] ( font_compress:5 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#1 ] { }  ) always clobbers reg byte a 
 Statement [79] font_compress::next_original#1 = font_compress::next_original#2 + 8 [ font_compress::i#4 font_compress::next_original#1 font_compress::next_compressed#7 font_compress::return#1 ] ( font_compress:5 [ font_compress::i#4 font_compress::next_original#1 font_compress::next_compressed#7 font_compress::return#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:52 [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:052 (0x34) [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ]
 Statement [87] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::c#0 memset::dst#2 ] ( memset:9 [ memset::c#0 memset::dst#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:73 [ memset::c#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:073 (0x49) [ memset::c#0 ]
 Statement [89] *memset::dst#2 = memset::c#0 [ memset::c#0 memset::dst#2 ] ( memset:9 [ memset::c#0 memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:73 [ memset::c#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:073 (0x49) [ memset::c#0 ]
 Statement [91] show::$7 = (unsigned int)show::y#0 [ show::c#0 show::x#0 show::$7 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::x#0 show::$7 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:72 [ main::y#4 main::y#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:63 [ main::c#2 main::c#4 main::c#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:59 [ main::x#2 main::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:55 [ show::c#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:61 [ show::x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:072 (0x48) [ main::y#4 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:059 (0x3b) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:055 (0x37) [ show::c#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:061 (0x3d) [ show::x#0 ]
 Statement [92] show::$8 = show::$7 << 2 [ show::c#0 show::x#0 show::$7 show::$8 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::x#0 show::$7 show::$8 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a 
 Statement [93] show::$9 = show::$8 + show::$7 [ show::c#0 show::x#0 show::$9 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::x#0 show::$9 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a 
 Statement [94] show::$0 = show::$9 << 4 [ show::c#0 show::x#0 show::$0 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::x#0 show::$0 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a 
@@ -1590,17 +2110,17 @@ Statement [95] show::$1 = SCREEN + show::$0 [ show::c#0 show::x#0 show::$1 ] ( s
 Statement [96] show::$2 = show::x#0 << 1 [ show::c#0 show::$1 show::$2 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::$1 show::$2 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a 
 Statement [97] show::ptr#0 = show::$1 + show::$2 [ show::c#0 show::ptr#0 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::ptr#0 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a 
 Statement [98] *show::ptr#0 = FONT_COMPRESSED_MAP[show::c#0] [ show::c#0 show::ptr#0 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::ptr#0 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:72 [ main::y#4 main::y#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:63 [ main::c#2 main::c#4 main::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:59 [ main::x#2 main::x#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:55 [ show::c#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:072 (0x48) [ main::y#4 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:059 (0x3b) [ main::x#2 main::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:055 (0x37) [ show::c#0 ]
 Statement [100] show::ptr#0[1] = (FONT_COMPRESSED_MAP+$40)[show::$4] [ show::c#0 show::ptr#0 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::ptr#0 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a reg byte y 
 Statement [102] show::ptr#0[$28] = (FONT_COMPRESSED_MAP+$80)[show::$5] [ show::c#0 show::ptr#0 ] ( show:15 [ main::y#4 main::c#2 main::x#2 show::c#0 show::ptr#0 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a reg byte y 
 Statement [104] show::ptr#0[$29] = (FONT_COMPRESSED_MAP+$c0)[show::$6] [ ] ( show:15 [ main::y#4 main::c#2 main::x#2 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a reg byte y 
 Statement [112] if(font_find::glyph#0[font_find::l#2]==font_find::font#4[font_find::l#2]) goto font_find::@3 [ font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#4 font_find::l#2 ] ( font_compress:5::font_find:66 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#4 font_find::l#2 ] { { font_find::glyph#0 = font_compress::next_original#2 } { font_find::font_size#0 = font_compress::font_size#2 } { font_find::return#0 = font_find::return#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:18 [ font_find::font_size#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ font_find::return#3 font_find::i#2 font_find::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ font_find::l#2 font_find::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:018 (0x12) [ font_find::font_size#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ font_find::return#3 font_find::i#2 font_find::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ font_find::l#2 font_find::l#1 ]
 Statement [117] font_find::font#1 = font_find::font#4 + 8 [ font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#1 ] ( font_compress:5::font_find:66 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#1 ] { { font_find::glyph#0 = font_compress::next_original#2 } { font_find::font_size#0 = font_compress::font_size#2 } { font_find::return#0 = font_find::return#3 } }  ) always clobbers reg byte a 
 Statement [1] *PROCPORT = PROCPORT_RAM_CHARROM [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] *PROCPORT = PROCPORT_BASIC_KERNEL_IO [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -1636,160 +2156,158 @@ Statement [102] show::ptr#0[$28] = (FONT_COMPRESSED_MAP+$80)[show::$5] [ show::c
 Statement [104] show::ptr#0[$29] = (FONT_COMPRESSED_MAP+$c0)[show::$6] [ ] ( show:15 [ main::y#4 main::c#2 main::x#2 ] { { show::c#0 = main::c#2 } { show::x#0 = main::x#2 } { show::y#0 = main::y#4 } }  ) always clobbers reg byte a reg byte y 
 Statement [112] if(font_find::glyph#0[font_find::l#2]==font_find::font#4[font_find::l#2]) goto font_find::@3 [ font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#4 font_find::l#2 ] ( font_compress:5::font_find:66 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#4 font_find::l#2 ] { { font_find::glyph#0 = font_compress::next_original#2 } { font_find::font_size#0 = font_compress::font_size#2 } { font_find::return#0 = font_find::return#3 } }  ) always clobbers reg byte a 
 Statement [117] font_find::font#1 = font_find::font#4 + 8 [ font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#1 ] ( font_compress:5::font_find:66 [ font_compress::next_original#2 font_compress::font_size#2 font_compress::i#4 font_compress::next_compressed#4 font_find::glyph#0 font_find::font_size#0 font_find::i#2 font_find::font#1 ] { { font_find::glyph#0 = font_compress::next_original#2 } { font_find::font_size#0 = font_compress::font_size#2 } { font_find::return#0 = font_find::return#3 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:72 [ main::y#4 main::y#1 ] : zp[1]:72 , reg byte x , 
-Potential registers zp[1]:63 [ main::c#2 main::c#4 main::c#1 ] : zp[1]:63 , reg byte x , 
-Potential registers zp[1]:59 [ main::x#2 main::x#1 ] : zp[1]:59 , reg byte x , 
-Potential registers zp[2]:66 [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] : zp[2]:66 , 
-Potential registers zp[2]:69 [ font_2x2::next_original#4 font_2x2::next_original#1 ] : zp[2]:69 , 
-Potential registers zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ] : zp[1]:62 , reg byte x , reg byte y , 
-Potential registers zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ] : zp[1]:42 , reg byte x , reg byte y , 
-Potential registers zp[2]:26 [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] : zp[2]:26 , 
-Potential registers zp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] : zp[1]:25 , reg byte x , reg byte y , 
-Potential registers zp[2]:23 [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] : zp[2]:23 , 
-Potential registers zp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] : zp[1]:17 , reg byte x , reg byte y , 
-Potential registers zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] : zp[2]:19 , 
-Potential registers zp[1]:16 [ font_2x2::b#2 font_2x2::b#1 ] : zp[1]:16 , reg byte x , reg byte y , 
-Potential registers zp[1]:21 [ font_2x2::glyph_bit#0 ] : zp[1]:21 , reg byte x , reg byte y , 
-Potential registers zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 ] : zp[2]:64 , 
-Potential registers zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ] : zp[1]:56 , reg byte x , reg byte y , 
-Potential registers zp[1]:68 [ font_compress::i#4 font_compress::i#1 ] : zp[1]:68 , reg byte x , reg byte y , 
-Potential registers zp[2]:57 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] : zp[2]:57 , 
-Potential registers zp[1]:22 [ font_compress::l#2 font_compress::l#1 ] : zp[1]:22 , reg byte x , reg byte y , 
-Potential registers zp[1]:51 [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] : zp[1]:51 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:52 [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] : zp[1]:52 , reg byte x , reg byte y , 
-Potential registers zp[2]:53 [ memset::dst#2 memset::dst#1 ] : zp[2]:53 , 
-Potential registers zp[2]:4 [ font_find::font#4 font_find::font#1 ] : zp[2]:4 , 
-Potential registers zp[1]:3 [ font_find::return#3 font_find::i#2 font_find::i#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ font_find::l#2 font_find::l#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ font_find::found#2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:73 [ memset::c#0 ] : zp[1]:73 , reg byte x , 
-Potential registers zp[1]:55 [ show::c#0 ] : zp[1]:55 , reg byte x , 
-Potential registers zp[1]:61 [ show::x#0 ] : zp[1]:61 , reg byte x , reg byte y , 
-Potential registers zp[1]:71 [ show::y#0 ] : zp[1]:71 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ font_2x2::$1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:10 [ font_2x2::$5 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ font_2x2::glyph_bits_2x2#1 ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ font_2x2::$7 ] : zp[2]:14 , 
-Potential registers zp[1]:28 [ font_2x2::$10 ] : zp[1]:28 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:45 [ font_2x2::$11 ] : zp[1]:45 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:29 [ font_2x2::$12 ] : zp[1]:29 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:30 [ font_2x2::$13 ] : zp[1]:30 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:46 [ font_2x2::$14 ] : zp[1]:46 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:31 [ font_2x2::$15 ] : zp[1]:31 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:7 [ font_find::glyph#0 ] : zp[2]:7 , 
-Potential registers zp[1]:18 [ font_find::font_size#0 ] : zp[1]:18 , reg byte x , reg byte y , 
-Potential registers zp[1]:60 [ font_find::return#0 ] : zp[1]:60 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:43 [ show::$7 ] : zp[2]:43 , 
-Potential registers zp[2]:32 [ show::$8 ] : zp[2]:32 , 
-Potential registers zp[2]:34 [ show::$9 ] : zp[2]:34 , 
-Potential registers zp[2]:36 [ show::$0 ] : zp[2]:36 , 
-Potential registers zp[2]:47 [ show::$1 ] : zp[2]:47 , 
-Potential registers zp[1]:38 [ show::$2 ] : zp[1]:38 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:49 [ show::ptr#0 ] : zp[2]:49 , 
-Potential registers zp[1]:39 [ show::$4 ] : zp[1]:39 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:40 [ show::$5 ] : zp[1]:40 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:41 [ show::$6 ] : zp[1]:41 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:072 (0x48) [ main::y#4 main::y#1 ] : zp[1]:072 (0x48) , reg byte x , 
+Potential registers zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ] : zp[1]:063 (0x3f) , reg byte x , 
+Potential registers zp[1]:059 (0x3b) [ main::x#2 main::x#1 ] : zp[1]:059 (0x3b) , reg byte x , 
+Potential registers zp[2]:066 (0x42) [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] : zp[2]:066 (0x42) , 
+Potential registers zp[2]:069 (0x45) [ font_2x2::next_original#4 font_2x2::next_original#1 ] : zp[2]:069 (0x45) , 
+Potential registers zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ] : zp[1]:062 (0x3e) , reg byte x , reg byte y , 
+Potential registers zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ] : zp[1]:042 (0x2a) , reg byte x , reg byte y , 
+Potential registers zp[2]:026 (0x1a) [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] : zp[2]:026 (0x1a) , 
+Potential registers zp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] : zp[1]:025 (0x19) , reg byte x , reg byte y , 
+Potential registers zp[2]:023 (0x17) [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] : zp[1]:017 (0x11) , reg byte x , reg byte y , 
+Potential registers zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] : zp[2]:019 (0x13) , 
+Potential registers zp[1]:016 (0x10) [ font_2x2::b#2 font_2x2::b#1 ] : zp[1]:016 (0x10) , reg byte x , reg byte y , 
+Potential registers zp[1]:021 (0x15) [ font_2x2::glyph_bit#0 ] : zp[1]:021 (0x15) , reg byte x , reg byte y , 
+Potential registers zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 ] : zp[2]:064 (0x40) , 
+Potential registers zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ] : zp[1]:056 (0x38) , reg byte x , reg byte y , 
+Potential registers zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ] : zp[1]:068 (0x44) , reg byte x , reg byte y , 
+Potential registers zp[2]:057 (0x39) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] : zp[2]:057 (0x39) , 
+Potential registers zp[1]:022 (0x16) [ font_compress::l#2 font_compress::l#1 ] : zp[1]:022 (0x16) , reg byte x , reg byte y , 
+Potential registers zp[1]:051 (0x33) [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] : zp[1]:051 (0x33) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:052 (0x34) [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] : zp[1]:052 (0x34) , reg byte x , reg byte y , 
+Potential registers zp[2]:053 (0x35) [ memset::dst#2 memset::dst#1 ] : zp[2]:053 (0x35) , 
+Potential registers zp[2]:004 (0x04) [ font_find::font#4 font_find::font#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:003 (0x03) [ font_find::return#3 font_find::i#2 font_find::i#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ font_find::l#2 font_find::l#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ font_find::found#2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:073 (0x49) [ memset::c#0 ] : zp[1]:073 (0x49) , reg byte x , 
+Potential registers zp[1]:055 (0x37) [ show::c#0 ] : zp[1]:055 (0x37) , reg byte x , 
+Potential registers zp[1]:061 (0x3d) [ show::x#0 ] : zp[1]:061 (0x3d) , reg byte x , reg byte y , 
+Potential registers zp[1]:071 (0x47) [ show::y#0 ] : zp[1]:071 (0x47) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ font_2x2::$1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:010 (0x0a) [ font_2x2::$5 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ font_2x2::glyph_bits_2x2#1 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ font_2x2::$7 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:028 (0x1c) [ font_2x2::$10 ] : zp[1]:028 (0x1c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:045 (0x2d) [ font_2x2::$11 ] : zp[1]:045 (0x2d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:029 (0x1d) [ font_2x2::$12 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:030 (0x1e) [ font_2x2::$13 ] : zp[1]:030 (0x1e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:046 (0x2e) [ font_2x2::$14 ] : zp[1]:046 (0x2e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:031 (0x1f) [ font_2x2::$15 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:007 (0x07) [ font_find::glyph#0 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:018 (0x12) [ font_find::font_size#0 ] : zp[1]:018 (0x12) , reg byte x , reg byte y , 
+Potential registers zp[1]:060 (0x3c) [ font_find::return#0 ] : zp[1]:060 (0x3c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:043 (0x2b) [ show::$7 ] : zp[2]:043 (0x2b) , 
+Potential registers zp[2]:032 (0x20) [ show::$8 ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:034 (0x22) [ show::$9 ] : zp[2]:034 (0x22) , 
+Potential registers zp[2]:036 (0x24) [ show::$0 ] : zp[2]:036 (0x24) , 
+Potential registers zp[2]:047 (0x2f) [ show::$1 ] : zp[2]:047 (0x2f) , 
+Potential registers zp[1]:038 (0x26) [ show::$2 ] : zp[1]:038 (0x26) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:049 (0x31) [ show::ptr#0 ] : zp[2]:049 (0x31) , 
+Potential registers zp[1]:039 (0x27) [ show::$4 ] : zp[1]:039 (0x27) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:040 (0x28) [ show::$5 ] : zp[1]:040 (0x28) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:041 (0x29) [ show::$6 ] : zp[1]:041 (0x29) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [font_find] 3,500,003.5: zp[1]:2 [ font_find::l#2 font_find::l#1 ] 277,814.22: zp[1]:3 [ font_find::return#3 font_find::i#2 font_find::i#1 ] 250,001.38: zp[2]:4 [ font_find::font#4 font_find::font#1 ] 100,001: zp[1]:6 [ font_find::found#2 ] 76,930.92: zp[2]:7 [ font_find::glyph#0 ] 8,341.83: zp[1]:18 [ font_find::font_size#0 ] 202: zp[1]:60 [ font_find::return#0 ] 
-Uplift Scope [font_2x2] 20,002: zp[1]:9 [ font_2x2::$1 ] 20,002: zp[2]:10 [ font_2x2::$5 ] 20,002: zp[2]:12 [ font_2x2::glyph_bits_2x2#1 ] 20,002: zp[2]:14 [ font_2x2::$7 ] 17,001.7: zp[1]:16 [ font_2x2::b#2 font_2x2::b#1 ] 12,114.22: zp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] 6,000.9: zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] 5,000.5: zp[1]:21 [ font_2x2::glyph_bit#0 ] 3,261.88: zp[2]:23 [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] 2,419.08: zp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] 2,361.88: zp[2]:26 [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] 2,002: zp[1]:28 [ font_2x2::$10 ] 2,002: zp[1]:29 [ font_2x2::$12 ] 2,002: zp[1]:30 [ font_2x2::$13 ] 2,002: zp[1]:31 [ font_2x2::$15 ] 1,605.05: zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ] 1,001: zp[1]:45 [ font_2x2::$11 ] 1,001: zp[1]:46 [ font_2x2::$14 ] 157.11: zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ] 121.26: zp[2]:66 [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] 101.7: zp[2]:69 [ font_2x2::next_original#4 font_2x2::next_original#1 ] 
-Uplift Scope [show] 2,002: zp[2]:32 [ show::$8 ] 2,002: zp[2]:34 [ show::$9 ] 2,002: zp[2]:36 [ show::$0 ] 2,002: zp[1]:38 [ show::$2 ] 2,002: zp[1]:39 [ show::$4 ] 2,002: zp[1]:40 [ show::$5 ] 2,002: zp[1]:41 [ show::$6 ] 1,501.5: zp[2]:43 [ show::$7 ] 1,001: zp[2]:47 [ show::$1 ] 715: zp[2]:49 [ show::ptr#0 ] 273.67: zp[1]:55 [ show::c#0 ] 157.43: zp[1]:61 [ show::x#0 ] 101: zp[1]:71 [ show::y#0 ] 
-Uplift Scope [font_compress] 3,503.5: zp[1]:22 [ font_compress::l#2 font_compress::l#1 ] 606: zp[1]:51 [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] 363.6: zp[1]:52 [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] 240.85: zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ] 226.5: zp[2]:57 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] 127.21: zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 ] 117.83: zp[1]:68 [ font_compress::i#4 font_compress::i#1 ] 
-Uplift Scope [main] 202: zp[1]:59 [ main::x#2 main::x#1 ] 127.4: zp[1]:63 [ main::c#2 main::c#4 main::c#1 ] 30.17: zp[1]:72 [ main::y#4 main::y#1 ] 
-Uplift Scope [memset] 336.67: zp[2]:53 [ memset::dst#2 memset::dst#1 ] 17.17: zp[1]:73 [ memset::c#0 ] 
+Uplift Scope [font_find] 3,500,003.5: zp[1]:002 (0x02) [ font_find::l#2 font_find::l#1 ] 277,814.22: zp[1]:003 (0x03) [ font_find::return#3 font_find::i#2 font_find::i#1 ] 250,001.38: zp[2]:004 (0x04) [ font_find::font#4 font_find::font#1 ] 100,001: zp[1]:006 (0x06) [ font_find::found#2 ] 76,930.92: zp[2]:007 (0x07) [ font_find::glyph#0 ] 8,341.83: zp[1]:018 (0x12) [ font_find::font_size#0 ] 202: zp[1]:060 (0x3c) [ font_find::return#0 ] 
+Uplift Scope [font_2x2] 20,002: zp[1]:009 (0x09) [ font_2x2::$1 ] 20,002: zp[2]:010 (0x0a) [ font_2x2::$5 ] 20,002: zp[2]:012 (0x0c) [ font_2x2::glyph_bits_2x2#1 ] 20,002: zp[2]:014 (0x0e) [ font_2x2::$7 ] 17,001.7: zp[1]:016 (0x10) [ font_2x2::b#2 font_2x2::b#1 ] 12,114.22: zp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] 6,000.9: zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] 5,000.5: zp[1]:021 (0x15) [ font_2x2::glyph_bit#0 ] 3,261.88: zp[2]:023 (0x17) [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] 2,419.08: zp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] 2,361.88: zp[2]:026 (0x1a) [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] 2,002: zp[1]:028 (0x1c) [ font_2x2::$10 ] 2,002: zp[1]:029 (0x1d) [ font_2x2::$12 ] 2,002: zp[1]:030 (0x1e) [ font_2x2::$13 ] 2,002: zp[1]:031 (0x1f) [ font_2x2::$15 ] 1,605.05: zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ] 1,001: zp[1]:045 (0x2d) [ font_2x2::$11 ] 1,001: zp[1]:046 (0x2e) [ font_2x2::$14 ] 157.11: zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ] 121.26: zp[2]:066 (0x42) [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] 101.7: zp[2]:069 (0x45) [ font_2x2::next_original#4 font_2x2::next_original#1 ] 
+Uplift Scope [show] 2,002: zp[2]:032 (0x20) [ show::$8 ] 2,002: zp[2]:034 (0x22) [ show::$9 ] 2,002: zp[2]:036 (0x24) [ show::$0 ] 2,002: zp[1]:038 (0x26) [ show::$2 ] 2,002: zp[1]:039 (0x27) [ show::$4 ] 2,002: zp[1]:040 (0x28) [ show::$5 ] 2,002: zp[1]:041 (0x29) [ show::$6 ] 1,501.5: zp[2]:043 (0x2b) [ show::$7 ] 1,001: zp[2]:047 (0x2f) [ show::$1 ] 715: zp[2]:049 (0x31) [ show::ptr#0 ] 273.67: zp[1]:055 (0x37) [ show::c#0 ] 157.43: zp[1]:061 (0x3d) [ show::x#0 ] 101: zp[1]:071 (0x47) [ show::y#0 ] 
+Uplift Scope [font_compress] 3,503.5: zp[1]:022 (0x16) [ font_compress::l#2 font_compress::l#1 ] 606: zp[1]:051 (0x33) [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] 363.6: zp[1]:052 (0x34) [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] 240.85: zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ] 226.5: zp[2]:057 (0x39) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] 127.21: zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 ] 117.83: zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ] 
+Uplift Scope [main] 202: zp[1]:059 (0x3b) [ main::x#2 main::x#1 ] 127.4: zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ] 30.17: zp[1]:072 (0x48) [ main::y#4 main::y#1 ] 
+Uplift Scope [memset] 336.67: zp[2]:053 (0x35) [ memset::dst#2 memset::dst#1 ] 17.17: zp[1]:073 (0x49) [ memset::c#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
-Uplifting [font_find] best 203649 combination reg byte y [ font_find::l#2 font_find::l#1 ] reg byte x [ font_find::return#3 font_find::i#2 font_find::i#1 ] zp[2]:4 [ font_find::font#4 font_find::font#1 ] reg byte a [ font_find::found#2 ] zp[2]:7 [ font_find::glyph#0 ] zp[1]:18 [ font_find::font_size#0 ] zp[1]:60 [ font_find::return#0 ] 
+Uplifting [font_find] best 203649 combination reg byte y [ font_find::l#2 font_find::l#1 ] reg byte x [ font_find::return#3 font_find::i#2 font_find::i#1 ] zp[2]:004 (0x04) [ font_find::font#4 font_find::font#1 ] reg byte a [ font_find::found#2 ] zp[2]:007 (0x07) [ font_find::glyph#0 ] zp[1]:018 (0x12) [ font_find::font_size#0 ] zp[1]:060 (0x3c) [ font_find::return#0 ] 
 Limited combination testing to 100 combinations of 432 possible.
-Uplifting [font_2x2] best 182649 combination reg byte a [ font_2x2::$1 ] zp[2]:10 [ font_2x2::$5 ] zp[2]:12 [ font_2x2::glyph_bits_2x2#1 ] zp[2]:14 [ font_2x2::$7 ] reg byte y [ font_2x2::b#2 font_2x2::b#1 ] zp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] reg byte x [ font_2x2::glyph_bit#0 ] zp[2]:23 [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] zp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] zp[2]:26 [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] zp[1]:28 [ font_2x2::$10 ] zp[1]:29 [ font_2x2::$12 ] zp[1]:30 [ font_2x2::$13 ] zp[1]:31 [ font_2x2::$15 ] zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ] zp[1]:45 [ font_2x2::$11 ] zp[1]:46 [ font_2x2::$14 ] zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ] zp[2]:66 [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] zp[2]:69 [ font_2x2::next_original#4 font_2x2::next_original#1 ] 
+Uplifting [font_2x2] best 182649 combination reg byte a [ font_2x2::$1 ] zp[2]:010 (0x0a) [ font_2x2::$5 ] zp[2]:012 (0x0c) [ font_2x2::glyph_bits_2x2#1 ] zp[2]:014 (0x0e) [ font_2x2::$7 ] reg byte y [ font_2x2::b#2 font_2x2::b#1 ] zp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] reg byte x [ font_2x2::glyph_bit#0 ] zp[2]:023 (0x17) [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] zp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] zp[2]:026 (0x1a) [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] zp[1]:028 (0x1c) [ font_2x2::$10 ] zp[1]:029 (0x1d) [ font_2x2::$12 ] zp[1]:030 (0x1e) [ font_2x2::$13 ] zp[1]:031 (0x1f) [ font_2x2::$15 ] zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ] zp[1]:045 (0x2d) [ font_2x2::$11 ] zp[1]:046 (0x2e) [ font_2x2::$14 ] zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ] zp[2]:066 (0x42) [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] zp[2]:069 (0x45) [ font_2x2::next_original#4 font_2x2::next_original#1 ] 
 Limited combination testing to 100 combinations of 11943936 possible.
-Uplifting [show] best 182629 combination zp[2]:32 [ show::$8 ] zp[2]:34 [ show::$9 ] zp[2]:36 [ show::$0 ] reg byte a [ show::$2 ] reg byte x [ show::$4 ] reg byte a [ show::$5 ] reg byte a [ show::$6 ] zp[2]:43 [ show::$7 ] zp[2]:47 [ show::$1 ] zp[2]:49 [ show::ptr#0 ] zp[1]:55 [ show::c#0 ] zp[1]:61 [ show::x#0 ] zp[1]:71 [ show::y#0 ] 
+Uplifting [show] best 182629 combination zp[2]:032 (0x20) [ show::$8 ] zp[2]:034 (0x22) [ show::$9 ] zp[2]:036 (0x24) [ show::$0 ] reg byte a [ show::$2 ] reg byte x [ show::$4 ] reg byte a [ show::$5 ] reg byte a [ show::$6 ] zp[2]:043 (0x2b) [ show::$7 ] zp[2]:047 (0x2f) [ show::$1 ] zp[2]:049 (0x31) [ show::ptr#0 ] zp[1]:055 (0x37) [ show::c#0 ] zp[1]:061 (0x3d) [ show::x#0 ] zp[1]:071 (0x47) [ show::y#0 ] 
 Limited combination testing to 100 combinations of 6144 possible.
-Uplifting [font_compress] best 181219 combination reg byte y [ font_compress::l#2 font_compress::l#1 ] reg byte a [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] reg byte x [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ] zp[2]:57 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 ] zp[1]:68 [ font_compress::i#4 font_compress::i#1 ] 
+Uplifting [font_compress] best 181219 combination reg byte y [ font_compress::l#2 font_compress::l#1 ] reg byte a [ font_compress::found#2 font_compress::found#3 font_compress::found#0 ] reg byte x [ font_compress::return#1 font_compress::font_size#1 font_compress::return#5 ] zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ] zp[2]:057 (0x39) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 ] zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ] 
 Limited combination testing to 100 combinations of 324 possible.
-Uplifting [main] best 181219 combination zp[1]:59 [ main::x#2 main::x#1 ] zp[1]:63 [ main::c#2 main::c#4 main::c#1 ] zp[1]:72 [ main::y#4 main::y#1 ] 
-Uplifting [memset] best 181206 combination zp[2]:53 [ memset::dst#2 memset::dst#1 ] reg byte x [ memset::c#0 ] 
+Uplifting [main] best 181219 combination zp[1]:059 (0x3b) [ main::x#2 main::x#1 ] zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ] zp[1]:072 (0x48) [ main::y#4 main::y#1 ] 
+Uplifting [memset] best 181206 combination zp[2]:053 (0x35) [ memset::dst#2 memset::dst#1 ] reg byte x [ memset::c#0 ] 
 Uplifting [MOS6526_CIA] best 181206 combination 
 Uplifting [MOS6569_VICII] best 181206 combination 
 Uplifting [MOS6581_SID] best 181206 combination 
 Uplifting [] best 181206 combination 
-Attempting to uplift remaining variables inzp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
-Uplifting [font_2x2] best 181206 combination zp[1]:17 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] 
-Attempting to uplift remaining variables inzp[1]:18 [ font_find::font_size#0 ]
-Uplifting [font_find] best 181206 combination zp[1]:18 [ font_find::font_size#0 ] 
-Attempting to uplift remaining variables inzp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
-Uplifting [font_2x2] best 181206 combination zp[1]:25 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] 
-Attempting to uplift remaining variables inzp[1]:28 [ font_2x2::$10 ]
+Attempting to uplift remaining variables inzp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
+Uplifting [font_2x2] best 181206 combination zp[1]:017 (0x11) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] 
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ font_find::font_size#0 ]
+Uplifting [font_find] best 181206 combination zp[1]:018 (0x12) [ font_find::font_size#0 ] 
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
+Uplifting [font_2x2] best 181206 combination zp[1]:025 (0x19) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] 
+Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ font_2x2::$10 ]
 Uplifting [font_2x2] best 180606 combination reg byte a [ font_2x2::$10 ] 
-Attempting to uplift remaining variables inzp[1]:29 [ font_2x2::$12 ]
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ font_2x2::$12 ]
 Uplifting [font_2x2] best 180006 combination reg byte a [ font_2x2::$12 ] 
-Attempting to uplift remaining variables inzp[1]:30 [ font_2x2::$13 ]
+Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ font_2x2::$13 ]
 Uplifting [font_2x2] best 179406 combination reg byte a [ font_2x2::$13 ] 
-Attempting to uplift remaining variables inzp[1]:31 [ font_2x2::$15 ]
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ font_2x2::$15 ]
 Uplifting [font_2x2] best 178806 combination reg byte a [ font_2x2::$15 ] 
-Attempting to uplift remaining variables inzp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ]
-Uplifting [font_2x2] best 178806 combination zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ] 
-Attempting to uplift remaining variables inzp[1]:45 [ font_2x2::$11 ]
+Attempting to uplift remaining variables inzp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ]
+Uplifting [font_2x2] best 178806 combination zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ] 
+Attempting to uplift remaining variables inzp[1]:045 (0x2d) [ font_2x2::$11 ]
 Uplifting [font_2x2] best 178206 combination reg byte y [ font_2x2::$11 ] 
-Attempting to uplift remaining variables inzp[1]:46 [ font_2x2::$14 ]
+Attempting to uplift remaining variables inzp[1]:046 (0x2e) [ font_2x2::$14 ]
 Uplifting [font_2x2] best 177606 combination reg byte y [ font_2x2::$14 ] 
-Attempting to uplift remaining variables inzp[1]:55 [ show::c#0 ]
-Uplifting [show] best 177606 combination zp[1]:55 [ show::c#0 ] 
-Attempting to uplift remaining variables inzp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ]
-Uplifting [font_compress] best 177606 combination zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ] 
-Attempting to uplift remaining variables inzp[1]:59 [ main::x#2 main::x#1 ]
-Uplifting [main] best 177606 combination zp[1]:59 [ main::x#2 main::x#1 ] 
-Attempting to uplift remaining variables inzp[1]:60 [ font_find::return#0 ]
+Attempting to uplift remaining variables inzp[1]:055 (0x37) [ show::c#0 ]
+Uplifting [show] best 177606 combination zp[1]:055 (0x37) [ show::c#0 ] 
+Attempting to uplift remaining variables inzp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ]
+Uplifting [font_compress] best 177606 combination zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ] 
+Attempting to uplift remaining variables inzp[1]:059 (0x3b) [ main::x#2 main::x#1 ]
+Uplifting [main] best 177606 combination zp[1]:059 (0x3b) [ main::x#2 main::x#1 ] 
+Attempting to uplift remaining variables inzp[1]:060 (0x3c) [ font_find::return#0 ]
 Uplifting [font_find] best 177566 combination reg byte a [ font_find::return#0 ] 
-Attempting to uplift remaining variables inzp[1]:61 [ show::x#0 ]
+Attempting to uplift remaining variables inzp[1]:061 (0x3d) [ show::x#0 ]
 Uplifting [show] best 177265 combination reg byte x [ show::x#0 ] 
-Attempting to uplift remaining variables inzp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ]
-Uplifting [font_2x2] best 177265 combination zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ] 
-Attempting to uplift remaining variables inzp[1]:63 [ main::c#2 main::c#4 main::c#1 ]
-Uplifting [main] best 177265 combination zp[1]:63 [ main::c#2 main::c#4 main::c#1 ] 
-Attempting to uplift remaining variables inzp[1]:68 [ font_compress::i#4 font_compress::i#1 ]
-Uplifting [font_compress] best 177265 combination zp[1]:68 [ font_compress::i#4 font_compress::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:71 [ show::y#0 ]
+Attempting to uplift remaining variables inzp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ]
+Uplifting [font_2x2] best 177265 combination zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ] 
+Attempting to uplift remaining variables inzp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ]
+Uplifting [main] best 177265 combination zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ] 
+Attempting to uplift remaining variables inzp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ]
+Uplifting [font_compress] best 177265 combination zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:071 (0x47) [ show::y#0 ]
 Uplifting [show] best 176962 combination reg byte a [ show::y#0 ] 
-Attempting to uplift remaining variables inzp[1]:72 [ main::y#4 main::y#1 ]
-Uplifting [main] best 176962 combination zp[1]:72 [ main::y#4 main::y#1 ] 
-Coalescing zero page register [ zp[1]:63 [ main::c#2 main::c#4 main::c#1 ] ] with [ zp[1]:55 [ show::c#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] ] with [ zp[2]:10 [ font_2x2::$5 ] ] - score: 1
-Coalescing zero page register [ zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 ] ] with [ zp[2]:14 [ font_2x2::$7 ] ] - score: 1
-Coalescing zero page register [ zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 ] ] with [ zp[2]:7 [ font_find::glyph#0 ] ] - score: 1
-Coalescing zero page register [ zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 ] ] with [ zp[1]:18 [ font_find::font_size#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:43 [ show::$7 ] ] with [ zp[2]:34 [ show::$9 ] ] - score: 1
-Coalescing zero page register [ zp[2]:36 [ show::$0 ] ] with [ zp[2]:47 [ show::$1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 ] ] with [ zp[2]:12 [ font_2x2::glyph_bits_2x2#1 ] ] - score: 2
-Coalescing zero page register [ zp[2]:43 [ show::$7 show::$9 ] ] with [ zp[2]:36 [ show::$0 show::$1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:43 [ show::$7 show::$9 show::$0 show::$1 ] ] with [ zp[2]:49 [ show::ptr#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 ] ] with [ zp[2]:66 [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] ]
-Coalescing zero page register [ zp[1]:56 [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 ] ] with [ zp[1]:62 [ font_2x2::c#11 font_2x2::c#1 ] ]
-Coalescing zero page register [ zp[1]:68 [ font_compress::i#4 font_compress::i#1 ] ] with [ zp[1]:42 [ font_2x2::l#2 font_2x2::l#1 ] ]
-Coalescing zero page register [ zp[2]:57 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] ] with [ zp[2]:69 [ font_2x2::next_original#4 font_2x2::next_original#1 ] ]
-Coalescing zero page register [ zp[2]:53 [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:26 [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] ]
-Coalescing zero page register [ zp[2]:4 [ font_find::font#4 font_find::font#1 ] ] with [ zp[2]:23 [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] ]
-Coalescing zero page register [ zp[2]:43 [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 ] ] with [ zp[2]:19 [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ] ]
-Coalescing zero page register [ zp[2]:32 [ show::$8 ] ] with [ zp[2]:64 [ font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] ]
-Allocated (was zp[2]:4) zp[2]:2 [ font_find::font#4 font_find::font#1 font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ]
-Allocated (was zp[2]:32) zp[2]:4 [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
-Allocated (was zp[2]:43) zp[2]:6 [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ]
-Allocated (was zp[1]:17) zp[1]:8 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
-Allocated (was zp[1]:56) zp[1]:9 [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 font_2x2::c#11 font_2x2::c#1 ]
-Allocated (was zp[2]:53) zp[2]:10 [ memset::dst#2 memset::dst#1 font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ]
-Allocated (was zp[1]:25) zp[1]:12 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
-Allocated (was zp[1]:68) zp[1]:13 [ font_compress::i#4 font_compress::i#1 font_2x2::l#2 font_2x2::l#1 ]
-Allocated (was zp[1]:63) zp[1]:14 [ main::c#2 main::c#4 main::c#1 show::c#0 ]
-Allocated (was zp[2]:57) zp[2]:15 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 font_2x2::next_original#4 font_2x2::next_original#1 ]
-Allocated (was zp[1]:59) zp[1]:17 [ main::x#2 main::x#1 ]
-Allocated (was zp[1]:72) zp[1]:18 [ main::y#4 main::y#1 ]
+Attempting to uplift remaining variables inzp[1]:072 (0x48) [ main::y#4 main::y#1 ]
+Uplifting [main] best 176962 combination zp[1]:072 (0x48) [ main::y#4 main::y#1 ] 
+Coalescing zero page register [ zp[1]:063 (0x3f) [ main::c#2 main::c#4 main::c#1 ] ] with [ zp[1]:055 (0x37) [ show::c#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 ] ] with [ zp[2]:010 (0x0a) [ font_2x2::$5 ] ] - score: 1
+Coalescing zero page register [ zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 ] ] with [ zp[2]:014 (0x0e) [ font_2x2::$7 ] ] - score: 1
+Coalescing zero page register [ zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 ] ] with [ zp[2]:007 (0x07) [ font_find::glyph#0 ] ] - score: 1
+Coalescing zero page register [ zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 ] ] with [ zp[1]:018 (0x12) [ font_find::font_size#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:043 (0x2b) [ show::$7 ] ] with [ zp[2]:034 (0x22) [ show::$9 ] ] - score: 1
+Coalescing zero page register [ zp[2]:036 (0x24) [ show::$0 ] ] with [ zp[2]:047 (0x2f) [ show::$1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 ] ] with [ zp[2]:012 (0x0c) [ font_2x2::glyph_bits_2x2#1 ] ] - score: 2
+Coalescing zero page register [ zp[2]:043 (0x2b) [ show::$7 show::$9 ] ] with [ zp[2]:036 (0x24) [ show::$0 show::$1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:043 (0x2b) [ show::$7 show::$9 show::$0 show::$1 ] ] with [ zp[2]:049 (0x31) [ show::ptr#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 ] ] with [ zp[2]:066 (0x42) [ font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] ]
+Coalescing zero page register [ zp[1]:056 (0x38) [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 ] ] with [ zp[1]:062 (0x3e) [ font_2x2::c#11 font_2x2::c#1 ] ]
+Coalescing zero page register [ zp[1]:068 (0x44) [ font_compress::i#4 font_compress::i#1 ] ] with [ zp[1]:042 (0x2a) [ font_2x2::l#2 font_2x2::l#1 ] ]
+Coalescing zero page register [ zp[2]:057 (0x39) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 ] ] with [ zp[2]:069 (0x45) [ font_2x2::next_original#4 font_2x2::next_original#1 ] ]
+Coalescing zero page register [ zp[2]:053 (0x35) [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:026 (0x1a) [ font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] ]
+Coalescing zero page register [ zp[2]:004 (0x04) [ font_find::font#4 font_find::font#1 ] ] with [ zp[2]:023 (0x17) [ font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] ]
+Coalescing zero page register [ zp[2]:043 (0x2b) [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 ] ] with [ zp[2]:019 (0x13) [ font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ] ]
+Coalescing zero page register [ zp[2]:032 (0x20) [ show::$8 ] ] with [ zp[2]:064 (0x40) [ font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ font_find::font#4 font_find::font#1 font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ] // 253263.25961538462
+Re-allocated zp[2]:032 (0x20) to zp[2]:004 (0x04) [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ] // 79181.39366515836
+Re-allocated zp[2]:043 (0x2b) to zp[2]:006 (0x06) [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ] // 73228.4
+Re-allocated zp[1]:017 (0x11) to zp[1]:008 (0x08) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ] // 12114.222222222223
+Re-allocated zp[1]:056 (0x38) to zp[1]:009 (0x09) [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 font_2x2::c#11 font_2x2::c#1 ] // 8739.790598290598
+Re-allocated zp[2]:053 (0x35) to zp[2]:010 (0x0a) [ memset::dst#2 memset::dst#1 font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ] // 2698.551282051282
+Re-allocated zp[1]:025 (0x19) to zp[1]:012 (0x0c) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ] // 2419.0833333333335
+Re-allocated zp[1]:068 (0x44) to zp[1]:013 (0x0d) [ font_compress::i#4 font_compress::i#1 font_2x2::l#2 font_2x2::l#1 ] // 1722.8850574712644
+Re-allocated zp[1]:063 (0x3f) to zp[1]:014 (0x0e) [ main::c#2 main::c#4 main::c#1 show::c#0 ] // 401.06666666666666
+Re-allocated zp[2]:057 (0x39) to zp[2]:015 (0x0f) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 font_2x2::next_original#4 font_2x2::next_original#1 ] // 328.2047619047619
+Re-allocated zp[1]:059 (0x3b) to zp[1]:017 (0x11) [ main::x#2 main::x#1 ] // 202.0
+Re-allocated zp[1]:072 (0x48) to zp[1]:018 (0x12) [ main::y#4 main::y#1 ] // 30.166666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Creates a 2x2 font from the system CHARGEN font and compress it by identifying identical chars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="font-2x2.prg", type="prg", segments="Program"]
@@ -1799,11 +2317,15 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Creates a 2x2 font from the system CHARGEN font and compress it by identifying identical chars
+  // Global constants and variables
+  // constants
   /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
-  .const PROCPORT_RAM_CHARROM = 1
+  .label PROCPORT_RAM_CHARROM = 1
   /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
-  .const PROCPORT_BASIC_KERNEL_IO = 7
+  .label PROCPORT_BASIC_KERNEL_IO = 7
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -1814,10 +2336,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label SCREEN = $400
   .label FONT_ORIGINAL = $2000
   .label FONT_COMPRESSED = $2800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>FONT_COMPRESSED)/4&$f
+    // variables
+    // variables-zero-page
     .label c = $e
     .label x = $11
     .label y = $12
@@ -1927,10 +2456,15 @@ main: {
     inc SCREEN+$3e7
     jmp __b4
 }
+  // code segment
+.segment Code
   // font_2x2
 // Create a 2x2-font by doubling all pixels of the 64 first chars
 // void font_2x2(char *font_original, char *font_2x2)
 font_2x2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label font_2x2__5 = 6
     .label font_2x2__7 = 6
     .label next_2x2_left = 4
@@ -2177,6 +2711,8 @@ font_2x2: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // font_compress
 // Compress a font finding identical characters
 // The compressed font is put into font_compressed and the compress_mapping is updated
@@ -2184,6 +2720,9 @@ font_2x2: {
 // Returns the size of the compressed font (in chars)
 // __register(X) char font_compress(char *font_original, char *font_compressed, char *compress_mapping)
 font_compress: {
+    // constants
+    // variables
+    // variables-zero-page
     .label next_original = 4
     .label i = $d
     .label next_compressed = $f
@@ -2308,13 +2847,18 @@ font_compress: {
     ldx.z font_size
     jmp __b2_from___b7
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
     .const num = $400
     .label str = SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = $a
     // [86] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -2354,10 +2898,15 @@ memset: {
     // [86] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // show
 // Show a 2x2 char on the screen at 2x2-position (x, y) using a font compress mapping
 // void show(__zp($e) char c, __register(X) char x, __register(A) char y, char *font_mapping)
 show: {
+    // constants
+    // variables
+    // variables-zero-page
     .label show__0 = 6
     .label show__1 = 6
     .label show__7 = 6
@@ -2444,12 +2993,17 @@ show: {
     // [105] return 
     rts
 }
+  // code segment
+.segment Code
   // font_find
 // Look for a glyph within a font
 // Only looks at the first font_size glyphs
 // Returns the index of the glyph within the font. Returns 0xff if the glyph is not found.
 // __register(X) char font_find(__zp(4) char *glyph, __zp(2) char *font, __zp(9) char font_size)
 font_find: {
+    // constants
+    // variables
+    // variables-zero-page
     .label glyph = 4
     .label font_size = 9
     .label font = 2
@@ -2536,10 +3090,11 @@ font_find: {
     // [107] phi font_find::i#2 = font_find::i#1 [phi:font_find::@5->font_find::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   .align $100
   FONT_COMPRESSED_MAP: .fill $100, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b6
@@ -2665,9 +3220,157 @@ Removing instruction lda #8
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
-Fixing long branch [195] bne __b1 to beq
+Fixing long branch [197] bne __b1 to beq
 
 FINAL SYMBOL TABLE
+__constant char * const CHARGEN = (char *) 53248
+__constant char * const D018 = (char *) 53272
+__constant char * const FONT_COMPRESSED = (char *) 10240
+__constant char FONT_COMPRESSED_MAP[$100] = { fill( $100, 0) }
+__constant char * const FONT_ORIGINAL = (char *) 8192
+__constant char * const PROCPORT = (char *) 1
+__constant const char PROCPORT_BASIC_KERNEL_IO = 7
+__constant const char PROCPORT_RAM_CHARROM = 1
+__constant char * const SCREEN = (char *) 1024
+char font_2x2::$1 // reg byte a 20002.0
+char font_2x2::$10 // reg byte a 2002.0
+char font_2x2::$11 // reg byte y 1001.0
+char font_2x2::$12 // reg byte a 2002.0
+char font_2x2::$13 // reg byte a 2002.0
+char font_2x2::$14 // reg byte y 1001.0
+char font_2x2::$15 // reg byte a 2002.0
+unsigned int font_2x2::$5 // zp[2]:006 (0x06) 20002.0
+unsigned int font_2x2::$7 // zp[2]:006 (0x06) 20002.0
+char font_2x2::b
+char font_2x2::b#1 // reg byte y 15001.5
+char font_2x2::b#2 // reg byte y 2000.2
+char font_2x2::c
+char font_2x2::c#1 // c zp[1]:009 (0x09) 151.5
+char font_2x2::c#11 // c zp[1]:009 (0x09) 5.611111111111111
+char *font_2x2::font_2x2
+char *font_2x2::font_original
+char font_2x2::glyph_bit
+char font_2x2::glyph_bit#0 // reg byte x 5000.5
+char font_2x2::glyph_bits
+char font_2x2::glyph_bits#0 // glyph_bits zp[1]:008 (0x08) 2002.0
+char font_2x2::glyph_bits#1 // glyph_bits zp[1]:008 (0x08) 6667.333333333333
+char font_2x2::glyph_bits#2 // glyph_bits zp[1]:008 (0x08) 3444.8888888888887
+unsigned int font_2x2::glyph_bits_2x2
+unsigned int font_2x2::glyph_bits_2x2#1 // glyph_bits_2x2 zp[2]:006 (0x06) 20002.0
+unsigned int font_2x2::glyph_bits_2x2#2 // glyph_bits_2x2 zp[2]:006 (0x06) 2000.5000000000002
+unsigned int font_2x2::glyph_bits_2x2#3 // glyph_bits_2x2 zp[2]:006 (0x06) 4000.4
+char font_2x2::l
+char font_2x2::l#1 // l zp[1]:013 (0x0d) 1501.5
+char font_2x2::l#2 // l zp[1]:013 (0x0d) 103.55172413793102
+char font_2x2::l2
+char font_2x2::l2#1 // l2 zp[1]:012 (0x0c) 1501.5
+char font_2x2::l2#8 // l2 zp[1]:012 (0x0c) 250.25000000000003
+char font_2x2::l2#9 // l2 zp[1]:012 (0x0c) 667.3333333333334
+char *font_2x2::next_2x2
+char *font_2x2::next_2x2#1 // next_2x2 zp[2]:004 (0x04) 50.5
+char *font_2x2::next_2x2_left
+char *font_2x2::next_2x2_left#0 // next_2x2_left zp[2]:004 (0x04) 70.76470588235294
+char *font_2x2::next_2x2_left#1 // next_2x2_left_1 zp[2]:010 (0x0a) 1001.0
+char *font_2x2::next_2x2_left#10 // next_2x2_left_1 zp[2]:010 (0x0a) 202.0
+char *font_2x2::next_2x2_left#7 // next_2x2_left_1 zp[2]:010 (0x0a) 157.8846153846154
+char *font_2x2::next_2x2_left#8 // next_2x2_left_1 zp[2]:010 (0x0a) 1001.0
+char *font_2x2::next_2x2_right
+char *font_2x2::next_2x2_right#0 // next_2x2_right zp[2]:002 (0x02) 101.0
+char *font_2x2::next_2x2_right#1 // next_2x2_right zp[2]:002 (0x02) 2002.0
+char *font_2x2::next_2x2_right#7 // next_2x2_right zp[2]:002 (0x02) 157.8846153846154
+char *font_2x2::next_2x2_right#8 // next_2x2_right zp[2]:002 (0x02) 1001.0
+char *font_2x2::next_original
+char *font_2x2::next_original#1 // next_original zp[2]:015 (0x0f) 67.33333333333333
+char *font_2x2::next_original#4 // next_original zp[2]:015 (0x0f) 34.371428571428574
+char *font_compress::compress_mapping
+char *font_compress::font_compressed
+char *font_compress::font_original
+char font_compress::font_size
+char font_compress::font_size#1 // reg byte x 101.0
+char font_compress::font_size#2 // font_size zp[1]:009 (0x09) 38.84615384615385
+char font_compress::font_size#9 // font_size zp[1]:009 (0x09) 202.0
+char font_compress::found
+char font_compress::found#0 // reg byte a 101.0
+char font_compress::found#2 // reg byte a 303.0
+char font_compress::found#3 // reg byte a 202.0
+char font_compress::i
+char font_compress::i#1 // i zp[1]:013 (0x0d) 101.0
+char font_compress::i#4 // i zp[1]:013 (0x0d) 16.833333333333332
+char font_compress::l
+char font_compress::l#1 // reg byte y 1501.5
+char font_compress::l#2 // reg byte y 2002.0
+char *font_compress::next_compressed
+char *font_compress::next_compressed#1 // next_compressed zp[2]:015 (0x0f) 67.33333333333333
+char *font_compress::next_compressed#4 // next_compressed zp[2]:015 (0x0f) 108.66666666666669
+char *font_compress::next_compressed#7 // next_compressed zp[2]:015 (0x0f) 50.5
+char *font_compress::next_original
+char *font_compress::next_original#1 // next_original zp[2]:004 (0x04) 50.5
+char *font_compress::next_original#2 // next_original zp[2]:004 (0x04) 76.70588235294117
+char font_compress::return
+char font_compress::return#1 // reg byte x 60.599999999999994
+char font_compress::return#5 // reg byte x 202.0
+char *font_find::font
+char *font_find::font#1 // font zp[2]:002 (0x02) 100001.0
+char *font_find::font#4 // font zp[2]:002 (0x02) 150000.375
+char font_find::font_size
+char font_find::font_size#0 // font_size zp[1]:009 (0x09) 8341.833333333332
+char font_find::found
+char font_find::found#2 // reg byte a 100001.0
+char *font_find::glyph
+char *font_find::glyph#0 // glyph zp[2]:004 (0x04) 76930.92307692308
+char font_find::i
+char font_find::i#1 // reg byte x 200002.0
+char font_find::i#2 // reg byte x 44444.88888888889
+char font_find::l
+char font_find::l#1 // reg byte y 1500001.5
+char font_find::l#2 // reg byte y 2000002.0
+char font_find::return
+char font_find::return#0 // reg byte a 202.0
+char font_find::return#3 // reg byte x 33367.33333333333
+char main::c
+char main::c#1 // c zp[1]:014 (0x0e) 42.599999999999994
+char main::c#2 // c zp[1]:014 (0x0e) 62.8
+char main::c#4 // c zp[1]:014 (0x0e) 22.0
+char *main::toD0181_gfx
+char main::toD0181_return
+__constant char main::toD0181_return#0 = byte1 (unsigned int)SCREEN&$3fff*4|byte1 (unsigned int)FONT_COMPRESSED/4&$f // toD0181_return
+char *main::toD0181_screen
+char main::x
+char main::x#1 // x zp[1]:017 (0x11) 151.5
+char main::x#2 // x zp[1]:017 (0x11) 50.5
+char main::y
+char main::y#1 // y zp[1]:018 (0x12) 16.5
+char main::y#4 // y zp[1]:018 (0x12) 13.666666666666664
+char memset::c
+char memset::c#0 // reg byte x 17.166666666666664
+char *memset::dst
+char *memset::dst#1 // dst zp[2]:010 (0x0a) 202.0
+char *memset::dst#2 // dst zp[2]:010 (0x0a) 134.66666666666666
+char *memset::end
+__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
+unsigned int memset::num
+__constant unsigned int memset::num#0 = $400 // num
+void *memset::return
+void *memset::str
+__constant void *memset::str#0 = (void *)SCREEN // str
+unsigned int show::$0 // zp[2]:006 (0x06) 2002.0
+char *show::$1 // zp[2]:006 (0x06) 1001.0
+char show::$2 // reg byte a 2002.0
+char show::$4 // reg byte x 2002.0
+char show::$5 // reg byte a 2002.0
+char show::$6 // reg byte a 2002.0
+unsigned int show::$7 // zp[2]:006 (0x06) 1501.5
+unsigned int show::$8 // zp[2]:004 (0x04) 2002.0
+unsigned int show::$9 // zp[2]:006 (0x06) 2002.0
+char show::c
+char show::c#0 // c zp[1]:014 (0x0e) 273.6666666666667
+char *show::font_mapping
+char *show::ptr
+char *show::ptr#0 // ptr zp[2]:006 (0x06) 715.0
+char show::x
+char show::x#0 // reg byte x 157.42857142857142
+char show::y
+char show::y#0 // reg byte a 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -2675,8 +3378,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 122824
 
-  // File Comments
-// Creates a 2x2 font from the system CHARGEN font and compress it by identifying identical chars
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="font-2x2.prg", type="prg", segments="Program"]
@@ -2686,11 +3387,15 @@ Score: 122824
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Creates a 2x2 font from the system CHARGEN font and compress it by identifying identical chars
+  // Global constants and variables
+  // constants
   /// RAM in 0xA000, 0xE000 CHAR ROM in 0xD000
-  .const PROCPORT_RAM_CHARROM = 1
+  .label PROCPORT_RAM_CHARROM = 1
   /// BASIC in 0xA000, I/O in 0xD000, KERNEL in 0xE000
-  .const PROCPORT_BASIC_KERNEL_IO = 7
+  .label PROCPORT_BASIC_KERNEL_IO = 7
   /// $D018 VIC-II base addresses
   // @see #VICII_MEMORY
   .label D018 = $d018
@@ -2701,10 +3406,17 @@ Score: 122824
   .label SCREEN = $400
   .label FONT_ORIGINAL = $2000
   .label FONT_COMPRESSED = $2800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toD0181_return = (>(SCREEN&$3fff)*4)|(>FONT_COMPRESSED)/4&$f
+    // variables
+    // variables-zero-page
     .label c = $e
     .label x = $11
     .label y = $12
@@ -2802,10 +3514,15 @@ main: {
     inc SCREEN+$3e7
     jmp __b4
 }
+  // code segment
+.segment Code
   // font_2x2
 // Create a 2x2-font by doubling all pixels of the 64 first chars
 // void font_2x2(char *font_original, char *font_2x2)
 font_2x2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label font_2x2__5 = 6
     .label font_2x2__7 = 6
     .label next_2x2_left = 4
@@ -3048,6 +3765,8 @@ font_2x2: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // font_compress
 // Compress a font finding identical characters
 // The compressed font is put into font_compressed and the compress_mapping is updated
@@ -3055,6 +3774,9 @@ font_2x2: {
 // Returns the size of the compressed font (in chars)
 // __register(X) char font_compress(char *font_original, char *font_compressed, char *compress_mapping)
 font_compress: {
+    // constants
+    // variables
+    // variables-zero-page
     .label next_original = 4
     .label i = $d
     .label next_compressed = $f
@@ -3172,13 +3894,18 @@ font_compress: {
     ldx.z font_size
     jmp __b2
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, __register(X) char c, unsigned int num)
 memset: {
+    // constants
     .const num = $400
     .label str = SCREEN
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = $a
     // [86] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [86] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -3217,10 +3944,15 @@ memset: {
     // [86] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // show
 // Show a 2x2 char on the screen at 2x2-position (x, y) using a font compress mapping
 // void show(__zp($e) char c, __register(X) char x, __register(A) char y, char *font_mapping)
 show: {
+    // constants
+    // variables
+    // variables-zero-page
     .label show__0 = 6
     .label show__1 = 6
     .label show__7 = 6
@@ -3317,12 +4049,17 @@ show: {
     // [105] return 
     rts
 }
+  // code segment
+.segment Code
   // font_find
 // Look for a glyph within a font
 // Only looks at the first font_size glyphs
 // Returns the index of the glyph within the font. Returns 0xff if the glyph is not found.
 // __register(X) char font_find(__zp(4) char *glyph, __zp(2) char *font, __zp(9) char font_size)
 font_find: {
+    // constants
+    // variables
+    // variables-zero-page
     .label glyph = 4
     .label font_size = 9
     .label font = 2
@@ -3403,25 +4140,116 @@ font_find: {
     // [107] phi font_find::i#2 = font_find::i#1 [phi:font_find::@5->font_find::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   .align $100
   FONT_COMPRESSED_MAP: .fill $100, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char font_2x2::$1 // reg byte a 20002.0
+char font_2x2::$10 // reg byte a 2002.0
+char font_2x2::$11 // reg byte y 1001.0
+char font_2x2::$12 // reg byte a 2002.0
+char font_2x2::$13 // reg byte a 2002.0
+char font_2x2::$14 // reg byte y 1001.0
+char font_2x2::$15 // reg byte a 2002.0
+unsigned int font_2x2::$5 // zp[2]:006 (0x06) 20002.0
+unsigned int font_2x2::$7 // zp[2]:006 (0x06) 20002.0
+char font_2x2::b#1 // reg byte y 15001.5
+char font_2x2::b#2 // reg byte y 2000.2
+char font_2x2::c#1 // c zp[1]:009 (0x09) 151.5
+char font_2x2::c#11 // c zp[1]:009 (0x09) 5.611111111111111
+char font_2x2::glyph_bit#0 // reg byte x 5000.5
+char font_2x2::glyph_bits#0 // glyph_bits zp[1]:008 (0x08) 2002.0
+char font_2x2::glyph_bits#1 // glyph_bits zp[1]:008 (0x08) 6667.333333333333
+char font_2x2::glyph_bits#2 // glyph_bits zp[1]:008 (0x08) 3444.8888888888887
+unsigned int font_2x2::glyph_bits_2x2#1 // glyph_bits_2x2 zp[2]:006 (0x06) 20002.0
+unsigned int font_2x2::glyph_bits_2x2#2 // glyph_bits_2x2 zp[2]:006 (0x06) 2000.5000000000002
+unsigned int font_2x2::glyph_bits_2x2#3 // glyph_bits_2x2 zp[2]:006 (0x06) 4000.4
+char font_2x2::l#1 // l zp[1]:013 (0x0d) 1501.5
+char font_2x2::l#2 // l zp[1]:013 (0x0d) 103.55172413793102
+char font_2x2::l2#1 // l2 zp[1]:012 (0x0c) 1501.5
+char font_2x2::l2#8 // l2 zp[1]:012 (0x0c) 250.25000000000003
+char font_2x2::l2#9 // l2 zp[1]:012 (0x0c) 667.3333333333334
+char *font_2x2::next_2x2#1 // next_2x2 zp[2]:004 (0x04) 50.5
+char *font_2x2::next_2x2_left#0 // next_2x2_left zp[2]:004 (0x04) 70.76470588235294
+char *font_2x2::next_2x2_left#1 // next_2x2_left_1 zp[2]:010 (0x0a) 1001.0
+char *font_2x2::next_2x2_left#10 // next_2x2_left_1 zp[2]:010 (0x0a) 202.0
+char *font_2x2::next_2x2_left#7 // next_2x2_left_1 zp[2]:010 (0x0a) 157.8846153846154
+char *font_2x2::next_2x2_left#8 // next_2x2_left_1 zp[2]:010 (0x0a) 1001.0
+char *font_2x2::next_2x2_right#0 // next_2x2_right zp[2]:002 (0x02) 101.0
+char *font_2x2::next_2x2_right#1 // next_2x2_right zp[2]:002 (0x02) 2002.0
+char *font_2x2::next_2x2_right#7 // next_2x2_right zp[2]:002 (0x02) 157.8846153846154
+char *font_2x2::next_2x2_right#8 // next_2x2_right zp[2]:002 (0x02) 1001.0
+char *font_2x2::next_original#1 // next_original zp[2]:015 (0x0f) 67.33333333333333
+char *font_2x2::next_original#4 // next_original zp[2]:015 (0x0f) 34.371428571428574
+char font_compress::font_size#1 // reg byte x 101.0
+char font_compress::font_size#2 // font_size zp[1]:009 (0x09) 38.84615384615385
+char font_compress::font_size#9 // font_size zp[1]:009 (0x09) 202.0
+char font_compress::found#0 // reg byte a 101.0
+char font_compress::found#2 // reg byte a 303.0
+char font_compress::found#3 // reg byte a 202.0
+char font_compress::i#1 // i zp[1]:013 (0x0d) 101.0
+char font_compress::i#4 // i zp[1]:013 (0x0d) 16.833333333333332
+char font_compress::l#1 // reg byte y 1501.5
+char font_compress::l#2 // reg byte y 2002.0
+char *font_compress::next_compressed#1 // next_compressed zp[2]:015 (0x0f) 67.33333333333333
+char *font_compress::next_compressed#4 // next_compressed zp[2]:015 (0x0f) 108.66666666666669
+char *font_compress::next_compressed#7 // next_compressed zp[2]:015 (0x0f) 50.5
+char *font_compress::next_original#1 // next_original zp[2]:004 (0x04) 50.5
+char *font_compress::next_original#2 // next_original zp[2]:004 (0x04) 76.70588235294117
+char font_compress::return#1 // reg byte x 60.599999999999994
+char font_compress::return#5 // reg byte x 202.0
+char *font_find::font#1 // font zp[2]:002 (0x02) 100001.0
+char *font_find::font#4 // font zp[2]:002 (0x02) 150000.375
+char font_find::font_size#0 // font_size zp[1]:009 (0x09) 8341.833333333332
+char font_find::found#2 // reg byte a 100001.0
+char *font_find::glyph#0 // glyph zp[2]:004 (0x04) 76930.92307692308
+char font_find::i#1 // reg byte x 200002.0
+char font_find::i#2 // reg byte x 44444.88888888889
+char font_find::l#1 // reg byte y 1500001.5
+char font_find::l#2 // reg byte y 2000002.0
+char font_find::return#0 // reg byte a 202.0
+char font_find::return#3 // reg byte x 33367.33333333333
+char main::c#1 // c zp[1]:014 (0x0e) 42.599999999999994
+char main::c#2 // c zp[1]:014 (0x0e) 62.8
+char main::c#4 // c zp[1]:014 (0x0e) 22.0
+char main::x#1 // x zp[1]:017 (0x11) 151.5
+char main::x#2 // x zp[1]:017 (0x11) 50.5
+char main::y#1 // y zp[1]:018 (0x12) 16.5
+char main::y#4 // y zp[1]:018 (0x12) 13.666666666666664
+char memset::c#0 // reg byte x 17.166666666666664
+char *memset::dst#1 // dst zp[2]:010 (0x0a) 202.0
+char *memset::dst#2 // dst zp[2]:010 (0x0a) 134.66666666666666
+unsigned int show::$0 // zp[2]:006 (0x06) 2002.0
+char *show::$1 // zp[2]:006 (0x06) 1001.0
+char show::$2 // reg byte a 2002.0
+char show::$4 // reg byte x 2002.0
+char show::$5 // reg byte a 2002.0
+char show::$6 // reg byte a 2002.0
+unsigned int show::$7 // zp[2]:006 (0x06) 1501.5
+unsigned int show::$8 // zp[2]:004 (0x04) 2002.0
+unsigned int show::$9 // zp[2]:006 (0x06) 2002.0
+char show::c#0 // c zp[1]:014 (0x0e) 273.6666666666667
+char *show::ptr#0 // ptr zp[2]:006 (0x06) 715.0
+char show::x#0 // reg byte x 157.42857142857142
+char show::y#0 // reg byte a 101.0
 
-zp[1]:18 [ main::y#4 main::y#1 ]
-zp[1]:14 [ main::c#2 main::c#4 main::c#1 show::c#0 ]
-zp[1]:17 [ main::x#2 main::x#1 ]
-zp[1]:12 [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
-zp[1]:8 [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
-zp[1]:9 [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 font_2x2::c#11 font_2x2::c#1 ]
-zp[1]:13 [ font_compress::i#4 font_compress::i#1 font_2x2::l#2 font_2x2::l#1 ]
-zp[2]:15 [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 font_2x2::next_original#4 font_2x2::next_original#1 ]
-zp[2]:10 [ memset::dst#2 memset::dst#1 font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ]
-zp[2]:2 [ font_find::font#4 font_find::font#1 font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ]
-zp[2]:6 [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ]
-zp[2]:4 [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
+zp[1]:018 (0x12) [ main::y#4 main::y#1 ]
+zp[1]:014 (0x0e) [ main::c#2 main::c#4 main::c#1 show::c#0 ]
+zp[1]:017 (0x11) [ main::x#2 main::x#1 ]
+zp[1]:012 (0x0c) [ font_2x2::l2#8 font_2x2::l2#9 font_2x2::l2#1 ]
+zp[1]:008 (0x08) [ font_2x2::glyph_bits#2 font_2x2::glyph_bits#0 font_2x2::glyph_bits#1 ]
+zp[1]:009 (0x09) [ font_compress::font_size#2 font_compress::font_size#9 font_find::font_size#0 font_2x2::c#11 font_2x2::c#1 ]
+zp[1]:013 (0x0d) [ font_compress::i#4 font_compress::i#1 font_2x2::l#2 font_2x2::l#1 ]
+zp[2]:015 (0x0f) [ font_compress::next_compressed#4 font_compress::next_compressed#7 font_compress::next_compressed#1 font_2x2::next_original#4 font_2x2::next_original#1 ]
+zp[2]:010 (0x0a) [ memset::dst#2 memset::dst#1 font_2x2::next_2x2_left#7 font_2x2::next_2x2_left#10 font_2x2::next_2x2_left#8 font_2x2::next_2x2_left#1 ]
+zp[2]:002 (0x02) [ font_find::font#4 font_find::font#1 font_2x2::next_2x2_right#7 font_2x2::next_2x2_right#0 font_2x2::next_2x2_right#8 font_2x2::next_2x2_right#1 ]
+zp[2]:006 (0x06) [ show::$7 show::$9 show::$0 show::$1 show::ptr#0 font_2x2::glyph_bits_2x2#3 font_2x2::glyph_bits_2x2#2 font_2x2::$5 font_2x2::$7 font_2x2::glyph_bits_2x2#1 ]
+zp[2]:004 (0x04) [ show::$8 font_compress::next_original#2 font_compress::next_original#1 font_find::glyph#0 font_2x2::next_2x2_left#0 font_2x2::next_2x2#1 ]
 
 Maximum zeropage register consumed: 18 (0x12)
+
+

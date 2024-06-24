@@ -38,6 +38,24 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char *main::$0
+char *main::$1
+char *main::$2
+char *main::$3
+char *main::$4
+char *main::$5
+bool main::$6
+__constant char *main::SCREEN = (char *)$400
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+__constant char petscii_mixed1[] = "abcABC2"pm
+__constant char petscii_mixed2[] = "abcABC3"pm
+__constant char screencode_mixed1[] = "abcABC1"
+__constant char screencode_mixed2[] = "abcABC4"
+__constant char screencode_mixed3[] = "abcABC6"
+__constant char screencode_upper[] = "abcABC5"su
 
 Adding number conversion cast (unumber) $28*2 in main::$0 = main::SCREEN + $28*2
 Adding number conversion cast (unumber) $28*0 in main::$1 = main::SCREEN + $28*0
@@ -111,6 +129,7 @@ Successful SSA optimization PassNCastSimplification
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [11] main::i#3 = main::i#1
@@ -141,15 +160,18 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 22.000000000000004
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] (main::SCREEN+$28*2)[main::i#2] = screencode_mixed1[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [3] main::SCREEN[main::i#2] = petscii_mixed1[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [4] (main::SCREEN+$28*1)[main::i#2] = petscii_mixed2[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] (main::SCREEN+$28*2)[main::i#2] = screencode_mixed2[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
@@ -161,18 +183,16 @@ Statement [4] (main::SCREEN+$28*1)[main::i#2] = petscii_mixed2[main::i#2] [ main
 Statement [5] (main::SCREEN+$28*2)[main::i#2] = screencode_mixed2[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [6] (main::SCREEN+$28*4)[main::i#2] = screencode_upper[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [7] (main::SCREEN+$28*3)[main::i#2] = screencode_mixed3[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 751 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 751 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test string encoding via literals
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-encoding-pragma.prg", type="prg", segments="Program"]
@@ -182,11 +202,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test string encoding via literals
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -227,26 +258,32 @@ main: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Default encoding (screencode_mixed)
   screencode_mixed1: .text "abcABC1"
   .byte 0
+.segment Data
 .encoding "petscii_mixed"
   petscii_mixed1: .text "abcABC2"
   .byte 0
+.segment Data
   petscii_mixed2: .text "abcABC3"
   .byte 0
+.segment Data
 .encoding "screencode_mixed"
   screencode_mixed2: .text "abcABC4"
   .byte 0
+.segment Data
   // Override default encoding using suffix
 .encoding "screencode_upper"
   screencode_upper: .text "abcABC5"
   .byte 0
+.segment Data
 .encoding "screencode_mixed"
   screencode_mixed3: .text "abcABC6"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -262,6 +299,16 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::SCREEN = (char *) 1024
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.000000000000004
+__constant char petscii_mixed1[] = "abcABC2"pm
+__constant char petscii_mixed2[] = "abcABC3"pm
+__constant char screencode_mixed1[] = "abcABC1"
+__constant char screencode_mixed2[] = "abcABC4"
+__constant char screencode_mixed3[] = "abcABC6"
+__constant char screencode_upper[] = "abcABC5"su
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -269,8 +316,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 661
 
-  // File Comments
-// Test string encoding via literals
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-encoding-pragma.prg", type="prg", segments="Program"]
@@ -280,11 +325,22 @@ Score: 661
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test string encoding via literals
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -327,29 +383,39 @@ main: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Default encoding (screencode_mixed)
   screencode_mixed1: .text "abcABC1"
   .byte 0
+.segment Data
 .encoding "petscii_mixed"
   petscii_mixed1: .text "abcABC2"
   .byte 0
+.segment Data
   petscii_mixed2: .text "abcABC3"
   .byte 0
+.segment Data
 .encoding "screencode_mixed"
   screencode_mixed2: .text "abcABC4"
   .byte 0
+.segment Data
   // Override default encoding using suffix
 .encoding "screencode_upper"
   screencode_upper: .text "abcABC5"
   .byte 0
+.segment Data
 .encoding "screencode_mixed"
   screencode_mixed3: .text "abcABC6"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 22.000000000000004
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

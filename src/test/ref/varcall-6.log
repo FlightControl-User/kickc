@@ -62,6 +62,28 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct Cols * const COLS = (struct Cols *)$d020
+__constant char OFFSET_STRUCT_COLS_BG = 1
+__constant char OFFSET_STRUCT_COLS_BORDER = 0
+char main::$1_bg
+char main::$1_border
+__constant char main::a_bg = 2
+__constant char main::a_border = 1
+char main::c_bg
+char main::c_bg#0
+char main::c_bg#1
+char main::c_border
+char main::c_border#0
+char main::c_border#1
+char plus::$0
+char plus::$1
+__loadstore char plus::a_bg
+__loadstore char plus::a_border
+__loadstore char plus::b_bg
+__loadstore char plus::b_border
+__loadstore struct Cols plus::return
+__loadstore char plus::return_bg
+__loadstore char plus::return_border
 
 Adding number conversion cast (unumber) 2 in plus::b_border = 2
 Adding number conversion cast (unumber) 3 in plus::b_bg = 3
@@ -102,6 +124,7 @@ Alias candidate removed (volatile)plus::return_border = plus::$0
 Alias candidate removed (volatile)plus::return_bg = plus::$1 
 CALL GRAPH
 Calls in [main] to plus:4 plus:13 
+Calls in [plus] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -146,6 +169,20 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
+char main::c_bg
+char main::c_bg#0 // 1.5
+char main::c_bg#1 // 2.0
+char main::c_border
+char main::c_border#0 // 1.5
+char main::c_border#1 // 2.0
+char plus::$0 // 11.0
+char plus::$1 // 11.0
+__loadstore char plus::a_bg // 2.142857142857143
+__loadstore char plus::a_border // 1.875
+__loadstore char plus::b_bg // 5.0
+__loadstore char plus::b_border // 3.75
+__loadstore char plus::return_bg // 2.5
+__loadstore char plus::return_border // 3.0
 
 Initial phi equivalence classes
 Added variable plus::a_border to live range equivalence class [ plus::a_border ]
@@ -173,85 +210,86 @@ Complete equivalence classes
 [ plus::$1 ]
 [ plus::return_border ]
 [ plus::return_bg ]
-Allocated zp[1]:2 [ plus::$0 ]
-Allocated zp[1]:3 [ plus::$1 ]
-Allocated zp[1]:4 [ plus::b_bg ]
-Allocated zp[1]:5 [ plus::b_border ]
-Allocated zp[1]:6 [ plus::return_border ]
-Allocated zp[1]:7 [ plus::return_bg ]
-Allocated zp[1]:8 [ plus::a_bg ]
-Allocated zp[1]:9 [ main::c_border#1 ]
-Allocated zp[1]:10 [ main::c_bg#1 ]
-Allocated zp[1]:11 [ plus::a_border ]
-Allocated zp[1]:12 [ main::c_border#0 ]
-Allocated zp[1]:13 [ main::c_bg#0 ]
+Allocated to zp[1]:002 (0x02) [ plus::$0 ] // 11.0
+Allocated to zp[1]:003 (0x03) [ plus::$1 ] // 11.0
+Allocated to zp[1]:004 (0x04) [ plus::b_bg ] // 5.0
+Allocated to zp[1]:005 (0x05) [ plus::b_border ] // 3.75
+Allocated to zp[1]:006 (0x06) [ plus::return_border ] // 3.0
+Allocated to zp[1]:007 (0x07) [ plus::return_bg ] // 2.5
+Allocated to zp[1]:008 (0x08) [ plus::a_bg ] // 2.142857142857143
+Allocated to zp[1]:009 (0x09) [ main::c_border#1 ] // 2.0
+Allocated to zp[1]:010 (0x0a) [ main::c_bg#1 ] // 2.0
+Allocated to zp[1]:011 (0x0b) [ plus::a_border ] // 1.875
+Allocated to zp[1]:012 (0x0c) [ main::c_border#0 ] // 1.5
+Allocated to zp[1]:013 (0x0d) [ main::c_bg#0 ] // 1.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] plus::a_border = main::a_border [ plus::a_border ] (  [ plus::a_border ] { }  ) always clobbers reg byte a 
 Statement [1] plus::a_bg = main::a_bg [ plus::a_border plus::a_bg ] (  [ plus::a_border plus::a_bg ] { }  ) always clobbers reg byte a 
 Statement [2] plus::b_border = 2 [ plus::a_border plus::a_bg plus::b_border ] (  [ plus::a_border plus::a_bg plus::b_border ] { }  ) always clobbers reg byte a 
 Statement [3] plus::b_bg = 3 [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] (  [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] { }  ) always clobbers reg byte a 
+Statement [4] callexecute plus  [ plus::return_border plus::return_bg ] (  [ plus::return_border plus::return_bg ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [11] plus::b_border = main::a_border [ plus::a_border plus::a_bg plus::b_border ] (  [ plus::a_border plus::a_bg plus::b_border ] { }  ) always clobbers reg byte a 
 Statement [12] plus::b_bg = main::a_bg [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] (  [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] { }  ) always clobbers reg byte a 
+Statement [13] callexecute plus  [ plus::return_border plus::return_bg ] (  [ plus::return_border plus::return_bg ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [19] plus::$0 = plus::a_border + plus::b_border [ plus::a_bg plus::b_bg plus::$0 ] ( plus:4 [ plus::a_bg plus::b_bg plus::$0 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  plus:13 [ plus::a_bg plus::b_bg plus::$0 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  ) always clobbers reg byte a 
 Statement [20] plus::$1 = plus::a_bg + plus::b_bg [ plus::$0 plus::$1 ] ( plus:4 [ plus::$0 plus::$1 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  plus:13 [ plus::$0 plus::$1 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ plus::$0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ plus::$0 ]
 Statement [0] plus::a_border = main::a_border [ plus::a_border ] (  [ plus::a_border ] { }  ) always clobbers reg byte a 
 Statement [1] plus::a_bg = main::a_bg [ plus::a_border plus::a_bg ] (  [ plus::a_border plus::a_bg ] { }  ) always clobbers reg byte a 
 Statement [2] plus::b_border = 2 [ plus::a_border plus::a_bg plus::b_border ] (  [ plus::a_border plus::a_bg plus::b_border ] { }  ) always clobbers reg byte a 
 Statement [3] plus::b_bg = 3 [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] (  [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] { }  ) always clobbers reg byte a 
+Statement [4] callexecute plus  [ plus::return_border plus::return_bg ] (  [ plus::return_border plus::return_bg ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [11] plus::b_border = main::a_border [ plus::a_border plus::a_bg plus::b_border ] (  [ plus::a_border plus::a_bg plus::b_border ] { }  ) always clobbers reg byte a 
 Statement [12] plus::b_bg = main::a_bg [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] (  [ plus::a_border plus::a_bg plus::b_border plus::b_bg ] { }  ) always clobbers reg byte a 
+Statement [13] callexecute plus  [ plus::return_border plus::return_bg ] (  [ plus::return_border plus::return_bg ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [19] plus::$0 = plus::a_border + plus::b_border [ plus::a_bg plus::b_bg plus::$0 ] ( plus:4 [ plus::a_bg plus::b_bg plus::$0 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  plus:13 [ plus::a_bg plus::b_bg plus::$0 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  ) always clobbers reg byte a 
 Statement [20] plus::$1 = plus::a_bg + plus::b_bg [ plus::$0 plus::$1 ] ( plus:4 [ plus::$0 plus::$1 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  plus:13 [ plus::$0 plus::$1 ] { { main::c_border#0 = plus::a_border } { main::c_bg#0 = plus::a_bg } }  ) always clobbers reg byte a 
-Potential registers zp[1]:11 [ plus::a_border ] : zp[1]:11 , 
-Potential registers zp[1]:8 [ plus::a_bg ] : zp[1]:8 , 
-Potential registers zp[1]:5 [ plus::b_border ] : zp[1]:5 , 
-Potential registers zp[1]:4 [ plus::b_bg ] : zp[1]:4 , 
-Potential registers zp[1]:12 [ main::c_border#0 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ main::c_bg#0 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::c_border#1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ main::c_bg#1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ plus::$0 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ plus::$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ plus::return_border ] : zp[1]:6 , 
-Potential registers zp[1]:7 [ plus::return_bg ] : zp[1]:7 , 
+Potential registers zp[1]:011 (0x0b) [ plus::a_border ] : zp[1]:011 (0x0b) , 
+Potential registers zp[1]:008 (0x08) [ plus::a_bg ] : zp[1]:008 (0x08) , 
+Potential registers zp[1]:005 (0x05) [ plus::b_border ] : zp[1]:005 (0x05) , 
+Potential registers zp[1]:004 (0x04) [ plus::b_bg ] : zp[1]:004 (0x04) , 
+Potential registers zp[1]:012 (0x0c) [ main::c_border#0 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ main::c_bg#0 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::c_border#1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ main::c_bg#1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ plus::$0 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ plus::$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ plus::return_border ] : zp[1]:006 (0x06) , 
+Potential registers zp[1]:007 (0x07) [ plus::return_bg ] : zp[1]:007 (0x07) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plus] 11: zp[1]:2 [ plus::$0 ] 11: zp[1]:3 [ plus::$1 ] 5: zp[1]:4 [ plus::b_bg ] 3.75: zp[1]:5 [ plus::b_border ] 3: zp[1]:6 [ plus::return_border ] 2.5: zp[1]:7 [ plus::return_bg ] 2.14: zp[1]:8 [ plus::a_bg ] 1.88: zp[1]:11 [ plus::a_border ] 
-Uplift Scope [main] 2: zp[1]:9 [ main::c_border#1 ] 2: zp[1]:10 [ main::c_bg#1 ] 1.5: zp[1]:12 [ main::c_border#0 ] 1.5: zp[1]:13 [ main::c_bg#0 ] 
+Uplift Scope [plus] 11: zp[1]:002 (0x02) [ plus::$0 ] 11: zp[1]:003 (0x03) [ plus::$1 ] 5: zp[1]:004 (0x04) [ plus::b_bg ] 3.75: zp[1]:005 (0x05) [ plus::b_border ] 3: zp[1]:006 (0x06) [ plus::return_border ] 2.5: zp[1]:007 (0x07) [ plus::return_bg ] 2.14: zp[1]:008 (0x08) [ plus::a_bg ] 1.88: zp[1]:011 (0x0b) [ plus::a_border ] 
+Uplift Scope [main] 2: zp[1]:009 (0x09) [ main::c_border#1 ] 2: zp[1]:010 (0x0a) [ main::c_bg#1 ] 1.5: zp[1]:012 (0x0c) [ main::c_border#0 ] 1.5: zp[1]:013 (0x0d) [ main::c_bg#0 ] 
 Uplift Scope [Cols] 
 Uplift Scope [] 
 
-Uplifting [plus] best 148 combination reg byte x [ plus::$0 ] reg byte a [ plus::$1 ] zp[1]:4 [ plus::b_bg ] zp[1]:5 [ plus::b_border ] zp[1]:6 [ plus::return_border ] zp[1]:7 [ plus::return_bg ] zp[1]:8 [ plus::a_bg ] zp[1]:11 [ plus::a_border ] 
-Uplifting [main] best 124 combination reg byte x [ main::c_border#1 ] zp[1]:10 [ main::c_bg#1 ] reg byte x [ main::c_border#0 ] reg byte a [ main::c_bg#0 ] 
+Uplifting [plus] best 148 combination reg byte x [ plus::$0 ] reg byte a [ plus::$1 ] zp[1]:004 (0x04) [ plus::b_bg ] zp[1]:005 (0x05) [ plus::b_border ] zp[1]:006 (0x06) [ plus::return_border ] zp[1]:007 (0x07) [ plus::return_bg ] zp[1]:008 (0x08) [ plus::a_bg ] zp[1]:011 (0x0b) [ plus::a_border ] 
+Uplifting [main] best 124 combination reg byte x [ main::c_border#1 ] zp[1]:010 (0x0a) [ main::c_bg#1 ] reg byte x [ main::c_border#0 ] reg byte a [ main::c_bg#0 ] 
 Limited combination testing to 100 combinations of 256 possible.
 Uplifting [Cols] best 124 combination 
 Uplifting [] best 124 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ plus::b_bg ]
-Uplifting [plus] best 124 combination zp[1]:4 [ plus::b_bg ] 
-Attempting to uplift remaining variables inzp[1]:5 [ plus::b_border ]
-Uplifting [plus] best 124 combination zp[1]:5 [ plus::b_border ] 
-Attempting to uplift remaining variables inzp[1]:6 [ plus::return_border ]
-Uplifting [plus] best 124 combination zp[1]:6 [ plus::return_border ] 
-Attempting to uplift remaining variables inzp[1]:7 [ plus::return_bg ]
-Uplifting [plus] best 124 combination zp[1]:7 [ plus::return_bg ] 
-Attempting to uplift remaining variables inzp[1]:8 [ plus::a_bg ]
-Uplifting [plus] best 124 combination zp[1]:8 [ plus::a_bg ] 
-Attempting to uplift remaining variables inzp[1]:10 [ main::c_bg#1 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ plus::b_bg ]
+Uplifting [plus] best 124 combination zp[1]:004 (0x04) [ plus::b_bg ] 
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ plus::b_border ]
+Uplifting [plus] best 124 combination zp[1]:005 (0x05) [ plus::b_border ] 
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ plus::return_border ]
+Uplifting [plus] best 124 combination zp[1]:006 (0x06) [ plus::return_border ] 
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ plus::return_bg ]
+Uplifting [plus] best 124 combination zp[1]:007 (0x07) [ plus::return_bg ] 
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ plus::a_bg ]
+Uplifting [plus] best 124 combination zp[1]:008 (0x08) [ plus::a_bg ] 
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ main::c_bg#1 ]
 Uplifting [main] best 118 combination reg byte a [ main::c_bg#1 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ plus::a_border ]
-Uplifting [plus] best 118 combination zp[1]:11 [ plus::a_border ] 
-Allocated (was zp[1]:4) zp[1]:2 [ plus::b_bg ]
-Allocated (was zp[1]:5) zp[1]:3 [ plus::b_border ]
-Allocated (was zp[1]:6) zp[1]:4 [ plus::return_border ]
-Allocated (was zp[1]:7) zp[1]:5 [ plus::return_bg ]
-Allocated (was zp[1]:8) zp[1]:6 [ plus::a_bg ]
-Allocated (was zp[1]:11) zp[1]:7 [ plus::a_border ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ plus::a_border ]
+Uplifting [plus] best 118 combination zp[1]:011 (0x0b) [ plus::a_border ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ plus::b_bg ] // 5.0
+Re-allocated zp[1]:005 (0x05) to zp[1]:003 (0x03) [ plus::b_border ] // 3.75
+Re-allocated zp[1]:006 (0x06) to zp[1]:004 (0x04) [ plus::return_border ] // 3.0
+Re-allocated zp[1]:007 (0x07) to zp[1]:005 (0x05) [ plus::return_bg ] // 2.5
+Re-allocated zp[1]:008 (0x08) to zp[1]:006 (0x06) [ plus::a_bg ] // 2.142857142857143
+Re-allocated zp[1]:011 (0x0b) to zp[1]:007 (0x07) [ plus::a_border ] // 1.875
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Struct parameter & return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-6.prg", type="prg", segments="Program"]
@@ -261,14 +299,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct parameter & return value
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const a_border = 1
     .const a_bg = 2
+    // variables
+    // variables-zero-page
     // [0] plus::a_border = main::a_border -- vbuz1=vbuc1 
     lda #a_border
     sta.z plus.a_border
@@ -317,9 +367,14 @@ main: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // plus
 // struct Cols plus(__zp(7) char a_border, __zp(6) char a_bg, __zp(3) char b_border, __zp(2) char b_bg)
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a_border = 7
     .label a_bg = 6
     .label b_border = 3
@@ -345,7 +400,8 @@ plus: {
     // [23] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -356,6 +412,24 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant struct Cols * const COLS = (struct Cols *) 53280
+__constant char OFFSET_STRUCT_COLS_BG = 1
+__constant char main::a_bg = 2
+__constant char main::a_border = 1
+char main::c_bg
+char main::c_bg#0 // reg byte a 1.5
+char main::c_bg#1 // reg byte a 2.0
+char main::c_border
+char main::c_border#0 // reg byte x 1.5
+char main::c_border#1 // reg byte x 2.0
+char plus::$0 // reg byte x 11.0
+char plus::$1 // reg byte a 11.0
+__loadstore char plus::a_bg // zp[1]:006 (0x06) 2.142857142857143
+__loadstore char plus::a_border // zp[1]:007 (0x07) 1.875
+__loadstore char plus::b_bg // zp[1]:002 (0x02) 5.0
+__loadstore char plus::b_border // zp[1]:003 (0x03) 3.75
+__loadstore char plus::return_bg // zp[1]:005 (0x05) 2.5
+__loadstore char plus::return_border // zp[1]:004 (0x04) 3.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -363,9 +437,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 112
 
-  // File Comments
-// Test __varcall calling convention
-// Struct parameter & return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-6.prg", type="prg", segments="Program"]
@@ -375,14 +446,26 @@ Score: 112
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct parameter & return value
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const a_border = 1
     .const a_bg = 2
+    // variables
+    // variables-zero-page
     // struct Cols c = plus(a, { 2, 3 })
     // [0] plus::a_border = main::a_border -- vbuz1=vbuc1 
     lda #a_border
@@ -435,9 +518,14 @@ main: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // plus
 // struct Cols plus(__zp(7) char a_border, __zp(6) char a_bg, __zp(3) char b_border, __zp(2) char b_bg)
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a_border = 7
     .label a_bg = 6
     .label b_border = 3
@@ -465,16 +553,31 @@ plus: {
     // [23] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::c_bg#0 // reg byte a 1.5
+char main::c_bg#1 // reg byte a 2.0
+char main::c_border#0 // reg byte x 1.5
+char main::c_border#1 // reg byte x 2.0
+char plus::$0 // reg byte x 11.0
+char plus::$1 // reg byte a 11.0
+__loadstore char plus::a_bg // zp[1]:006 (0x06) 2.142857142857143
+__loadstore char plus::a_border // zp[1]:007 (0x07) 1.875
+__loadstore char plus::b_bg // zp[1]:002 (0x02) 5.0
+__loadstore char plus::b_border // zp[1]:003 (0x03) 3.75
+__loadstore char plus::return_bg // zp[1]:005 (0x05) 2.5
+__loadstore char plus::return_border // zp[1]:004 (0x04) 3.0
 
-zp[1]:7 [ plus::a_border ]
-zp[1]:6 [ plus::a_bg ]
-zp[1]:3 [ plus::b_border ]
-zp[1]:2 [ plus::b_bg ]
-zp[1]:4 [ plus::return_border ]
-zp[1]:5 [ plus::return_bg ]
+zp[1]:007 (0x07) [ plus::a_border ]
+zp[1]:006 (0x06) [ plus::a_bg ]
+zp[1]:003 (0x03) [ plus::b_border ]
+zp[1]:002 (0x02) [ plus::b_bg ]
+zp[1]:004 (0x04) [ plus::return_border ]
+zp[1]:005 (0x05) [ plus::return_bg ]
 
 Maximum zeropage register consumed: 7 (0x7)
+
+

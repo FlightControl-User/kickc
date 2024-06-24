@@ -473,6 +473,306 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant signed char PERSP_Z[$100] = kickasm {{ {
+    .var d = 256.0	
+    .var z0 = 5.0	
+    .for(var z=0;z<$100;z++) {
+    	.if(z>127) {
+    		.byte round(d / (z0 - ((z - 256) / 64.0)));
+    	} else {
+    		.byte round(d / (z0 - (z / 64.0)));
+    	}
+    }
+	}
+ }}
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char do_perspective::str[2] = "("
+__constant char do_perspective::str1[2] = ","
+__constant char do_perspective::str2[2] = ","
+__constant char do_perspective::str3[7] = ") -> ("
+__constant char do_perspective::str4[2] = ","
+__constant char do_perspective::str5[2] = ")"
+signed char do_perspective::x
+signed char do_perspective::x#0
+signed char do_perspective::x#1
+signed char do_perspective::x#2
+signed char do_perspective::x#3
+signed char do_perspective::x#4
+signed char do_perspective::x#5
+signed char do_perspective::x#6
+signed char do_perspective::x#7
+signed char do_perspective::x#8
+signed char do_perspective::y
+signed char do_perspective::y#0
+signed char do_perspective::y#1
+signed char do_perspective::y#2
+signed char do_perspective::y#3
+signed char do_perspective::y#4
+signed char do_perspective::y#5
+signed char do_perspective::y#6
+signed char do_perspective::y#7
+signed char do_perspective::y#8
+signed char do_perspective::z
+signed char do_perspective::z#0
+signed char do_perspective::z#1
+signed char do_perspective::z#2
+signed char do_perspective::z#3
+signed char do_perspective::z#4
+signed char do_perspective::z#5
+signed char do_perspective::z#6
+signed char do_perspective::z#7
+signed char do_perspective::z#8
+bool memset::$0
+bool memset::$1
+bool memset::$3
+char *memset::$4
+char memset::c
+char memset::c#0
+char memset::c#1
+char memset::c#2
+char memset::c#3
+char memset::c#4
+char *memset::dst
+char *memset::dst#0
+char *memset::dst#1
+char *memset::dst#2
+char *memset::dst#3
+char *memset::end
+char *memset::end#0
+char *memset::end#1
+char *memset::end#2
+unsigned int memset::num
+unsigned int memset::num#0
+unsigned int memset::num#1
+unsigned int memset::num#2
+void *memset::return
+void *memset::return#0
+void *memset::return#1
+void *memset::return#2
+void *memset::return#3
+void *memset::str
+void *memset::str#0
+void *memset::str#1
+void *memset::str#2
+void *memset::str#3
+void *memset::str#4
+void *memset::str#5
+char mulf_init::$1
+char mulf_init::$2
+number mulf_init::$3
+number mulf_init::$4
+number mulf_init::$5
+number mulf_init::$6
+bool mulf_init::$7
+int mulf_init::add
+int mulf_init::add#0
+int mulf_init::add#1
+int mulf_init::add#2
+char mulf_init::i
+char mulf_init::i#0
+char mulf_init::i#1
+char mulf_init::i#2
+int mulf_init::sqr
+int mulf_init::sqr#0
+int mulf_init::sqr#1
+int mulf_init::sqr#2
+char mulf_init::val
+char mulf_init::val#0
+__constant char mulf_sqr1[$200] = { fill( $200, 0) }
+__constant char mulf_sqr2[$200] = { fill( $200, 0) }
+signed char perspective::x
+signed char perspective::x#0
+signed char perspective::x#1
+signed char perspective::y
+signed char perspective::y#0
+signed char perspective::y#1
+signed char perspective::z
+signed char perspective::z#0
+signed char perspective::z#1
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char print_char::ch#2
+char print_char::ch#3
+char print_char::ch#4
+char print_char::ch#5
+char *print_char_cursor
+char *print_char_cursor#0
+char *print_char_cursor#1
+char *print_char_cursor#10
+char *print_char_cursor#11
+char *print_char_cursor#12
+char *print_char_cursor#13
+char *print_char_cursor#14
+char *print_char_cursor#15
+char *print_char_cursor#16
+char *print_char_cursor#17
+char *print_char_cursor#18
+char *print_char_cursor#19
+char *print_char_cursor#2
+char *print_char_cursor#20
+char *print_char_cursor#21
+char *print_char_cursor#22
+char *print_char_cursor#23
+char *print_char_cursor#24
+char *print_char_cursor#25
+char *print_char_cursor#26
+char *print_char_cursor#27
+char *print_char_cursor#28
+char *print_char_cursor#29
+char *print_char_cursor#3
+char *print_char_cursor#30
+char *print_char_cursor#31
+char *print_char_cursor#32
+char *print_char_cursor#33
+char *print_char_cursor#34
+char *print_char_cursor#35
+char *print_char_cursor#36
+char *print_char_cursor#37
+char *print_char_cursor#38
+char *print_char_cursor#39
+char *print_char_cursor#4
+char *print_char_cursor#40
+char *print_char_cursor#41
+char *print_char_cursor#42
+char *print_char_cursor#43
+char *print_char_cursor#44
+char *print_char_cursor#45
+char *print_char_cursor#46
+char *print_char_cursor#47
+char *print_char_cursor#48
+char *print_char_cursor#49
+char *print_char_cursor#5
+char *print_char_cursor#50
+char *print_char_cursor#51
+char *print_char_cursor#52
+char *print_char_cursor#53
+char *print_char_cursor#54
+char *print_char_cursor#55
+char *print_char_cursor#56
+char *print_char_cursor#57
+char *print_char_cursor#58
+char *print_char_cursor#59
+char *print_char_cursor#6
+char *print_char_cursor#60
+char *print_char_cursor#61
+char *print_char_cursor#62
+char *print_char_cursor#63
+char *print_char_cursor#64
+char *print_char_cursor#65
+char *print_char_cursor#66
+char *print_char_cursor#67
+char *print_char_cursor#68
+char *print_char_cursor#69
+char *print_char_cursor#7
+char *print_char_cursor#70
+char *print_char_cursor#71
+char *print_char_cursor#72
+char *print_char_cursor#73
+char *print_char_cursor#74
+char *print_char_cursor#75
+char *print_char_cursor#76
+char *print_char_cursor#77
+char *print_char_cursor#78
+char *print_char_cursor#79
+char *print_char_cursor#8
+char *print_char_cursor#9
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0
+char *print_line_cursor#1
+char *print_line_cursor#10
+char *print_line_cursor#11
+char *print_line_cursor#12
+char *print_line_cursor#13
+char *print_line_cursor#14
+char *print_line_cursor#15
+char *print_line_cursor#16
+char *print_line_cursor#17
+char *print_line_cursor#18
+char *print_line_cursor#19
+char *print_line_cursor#2
+char *print_line_cursor#20
+char *print_line_cursor#21
+char *print_line_cursor#22
+char *print_line_cursor#23
+char *print_line_cursor#24
+char *print_line_cursor#25
+char *print_line_cursor#26
+char *print_line_cursor#27
+char *print_line_cursor#28
+char *print_line_cursor#29
+char *print_line_cursor#3
+char *print_line_cursor#30
+char *print_line_cursor#31
+char *print_line_cursor#32
+char *print_line_cursor#33
+char *print_line_cursor#34
+char *print_line_cursor#35
+char *print_line_cursor#36
+char *print_line_cursor#37
+char *print_line_cursor#38
+char *print_line_cursor#39
+char *print_line_cursor#4
+char *print_line_cursor#5
+char *print_line_cursor#6
+char *print_line_cursor#7
+char *print_line_cursor#8
+char *print_line_cursor#9
+char *print_ln::$0
+bool print_ln::$1
+bool print_schar::$0
+signed char print_schar::$4
+signed char print_schar::b
+signed char print_schar::b#0
+signed char print_schar::b#1
+signed char print_schar::b#2
+signed char print_schar::b#3
+signed char print_schar::b#4
+signed char print_schar::b#5
+signed char print_schar::b#6
+signed char print_schar::b#7
+signed char print_schar::b#8
+signed char print_schar::b#9
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+char *print_screen#5
+char *print_screen#6
+char *print_screen#7
+char *print_screen#8
+bool print_str::$1
+char *print_str::str
+char *print_str::str#0
+char *print_str::str#1
+char *print_str::str#10
+char *print_str::str#2
+char *print_str::str#3
+char *print_str::str#4
+char *print_str::str#5
+char *print_str::str#6
+char *print_str::str#7
+char *print_str::str#8
+char *print_str::str#9
+char print_uchar::$0
+number print_uchar::$2
+char print_uchar::b
+char print_uchar::b#0
+char print_uchar::b#1
+char print_uchar::b#2
+char print_uchar::b#3
+char print_uchar::b#4
+__loadstore volatile unsigned int psp1
+__loadstore volatile unsigned int psp2
+__loadstore volatile signed char xr
+__loadstore volatile signed char yr
+__loadstore volatile signed char zr
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#7
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#12 + $28
@@ -798,11 +1098,16 @@ Adding NOP phi() at start of print_ln::@2
 CALL GRAPH
 Calls in [__start] to main:7 
 Calls in [main] to mulf_init:11 print_cls:14 do_perspective:16 
+Calls in [mulf_init] to 
 Calls in [print_cls] to memset:41 
 Calls in [do_perspective] to print_str:45 print_schar:47 print_str:49 print_schar:51 print_str:53 print_schar:55 print_str:57 perspective:59 print_uchar:63 print_str:65 print_uchar:69 print_str:71 print_ln:73 
+Calls in [memset] to 
 Calls in [print_str] to print_char:94 
 Calls in [print_schar] to print_char:101 print_uchar:107 print_char:111 
+Calls in [perspective] to 
 Calls in [print_uchar] to print_char:124 print_char:129 
+Calls in [print_ln] to 
+Calls in [print_char] to 
 
 Created 15 initial phi equivalence classes
 Coalesced [37] mulf_init::sqr#3 = mulf_init::sqr#1
@@ -1120,6 +1425,68 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
+signed char do_perspective::x
+signed char do_perspective::y
+signed char do_perspective::z
+char memset::c
+char *memset::dst
+char *memset::dst#1 // 20002.0
+char *memset::dst#2 // 13334.666666666666
+char *memset::end
+unsigned int memset::num
+void *memset::return
+void *memset::str
+char mulf_init::$2 // 1501.5
+char mulf_init::$6 // 1501.5
+int mulf_init::add
+int mulf_init::add#1 // 667.3333333333334
+int mulf_init::add#2 // 231.0
+char mulf_init::i
+char mulf_init::i#1 // 1501.5
+char mulf_init::i#2 // 572.0
+int mulf_init::sqr
+int mulf_init::sqr#1 // 500.5
+int mulf_init::sqr#2 // 250.25
+char mulf_init::val
+char mulf_init::val#0 // 900.9000000000001
+signed char perspective::x
+signed char perspective::y
+signed char perspective::z
+char print_char::ch
+char print_char::ch#0 // 20002.0
+char print_char::ch#3 // 20002.0
+char print_char::ch#4 // 20002.0
+char print_char::ch#5 // 130004.0
+char *print_char_cursor
+char *print_char_cursor#1 // 1277.230769230769
+char *print_char_cursor#11 // 4673.423076923077
+char *print_char_cursor#45 // 116003.5
+char *print_char_cursor#72 // 3734.6666666666665
+char *print_char_cursor#77 // 1506.0
+char *print_line_cursor
+char *print_line_cursor#0 // 15001.5
+char *print_line_cursor#12 // 20002.0
+signed char print_schar::b
+signed char print_schar::b#0 // 2002.0
+signed char print_schar::b#4 // 500.5
+signed char print_schar::b#6 // 2002.0
+char *print_screen
+char *print_str::str
+char *print_str::str#0 // 20002.0
+char *print_str::str#10 // 1001.0
+char *print_str::str#7 // 10251.25
+char print_uchar::$0 // 20002.0
+char print_uchar::$2 // 20002.0
+char print_uchar::b
+char print_uchar::b#0 // 2002.0
+char print_uchar::b#1 // 202.0
+char print_uchar::b#2 // 202.0
+char print_uchar::b#3 // 5301.25
+__loadstore volatile unsigned int psp1 // 0.5909090909090909
+__loadstore volatile unsigned int psp2 // 0.6190476190476191
+__loadstore volatile signed char xr // 167.16666666666669
+__loadstore volatile signed char yr // 111.44444444444446
+__loadstore volatile signed char zr // 1003.0
 
 Initial phi equivalence classes
 [ mulf_init::sqr#2 mulf_init::sqr#1 ]
@@ -1163,26 +1530,26 @@ Complete equivalence classes
 [ mulf_init::$6 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[1]:2 [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ]
-Allocated zp[2]:3 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ]
-Allocated zp[2]:5 [ print_line_cursor#12 print_line_cursor#0 ]
-Allocated zp[2]:7 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[2]:9 [ print_str::str#7 print_str::str#10 print_str::str#0 ]
-Allocated zp[1]:11 [ print_uchar::$0 ]
-Allocated zp[1]:12 [ print_uchar::$2 ]
-Allocated zp[1]:13 [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ]
-Allocated zp[1]:14 [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ]
-Allocated zp[1]:15 [ mulf_init::i#2 mulf_init::i#1 ]
-Allocated zp[1]:16 [ mulf_init::$2 ]
-Allocated zp[1]:17 [ mulf_init::$6 ]
-Allocated zp[1]:18 [ zr ]
-Allocated zp[1]:19 [ mulf_init::val#0 ]
-Allocated zp[2]:20 [ mulf_init::add#2 mulf_init::add#1 ]
-Allocated zp[2]:22 [ mulf_init::sqr#2 mulf_init::sqr#1 ]
-Allocated zp[1]:24 [ xr ]
-Allocated zp[1]:25 [ yr ]
-Allocated zp[2]:26 [ psp2 ]
-Allocated zp[2]:28 [ psp1 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] // 190010.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] // 127194.82051282052
+Allocated to zp[2]:005 (0x05) [ print_line_cursor#12 print_line_cursor#0 ] // 35003.5
+Allocated to zp[2]:007 (0x07) [ memset::dst#2 memset::dst#1 ] // 33336.666666666664
+Allocated to zp[2]:009 (0x09) [ print_str::str#7 print_str::str#10 print_str::str#0 ] // 31254.25
+Allocated to zp[1]:011 (0x0b) [ print_uchar::$0 ] // 20002.0
+Allocated to zp[1]:012 (0x0c) [ print_uchar::$2 ] // 20002.0
+Allocated to zp[1]:013 (0x0d) [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ] // 7707.25
+Allocated to zp[1]:014 (0x0e) [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ] // 4504.5
+Allocated to zp[1]:015 (0x0f) [ mulf_init::i#2 mulf_init::i#1 ] // 2073.5
+Allocated to zp[1]:016 (0x10) [ mulf_init::$2 ] // 1501.5
+Allocated to zp[1]:017 (0x11) [ mulf_init::$6 ] // 1501.5
+Allocated to zp[1]:018 (0x12) [ zr ] // 1003.0
+Allocated to zp[1]:019 (0x13) [ mulf_init::val#0 ] // 900.9000000000001
+Allocated to zp[2]:020 (0x14) [ mulf_init::add#2 mulf_init::add#1 ] // 898.3333333333334
+Allocated to zp[2]:022 (0x16) [ mulf_init::sqr#2 mulf_init::sqr#1 ] // 750.75
+Allocated to zp[1]:024 (0x18) [ xr ] // 167.16666666666669
+Allocated to zp[1]:025 (0x19) [ yr ] // 111.44444444444446
+Allocated to zp[2]:026 (0x1a) [ psp2 ] // 0.6190476190476191
+Allocated to zp[2]:028 (0x1c) [ psp1 ] // 0.5909090909090909
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] xr = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] yr = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -1192,16 +1559,16 @@ Statement [5] psp2 = 0 [ ] (  [ ] { }  ) always clobbers reg byte a
 Statement [11] psp1 = (unsigned int)mulf_sqr1 [ psp1 ] ( main:7 [ psp1 ] { }  ) always clobbers reg byte a 
 Statement [12] psp2 = (unsigned int)mulf_sqr2 [ psp1 psp2 ] ( main:7 [ psp1 psp2 ] { }  ) always clobbers reg byte a 
 Statement [22] mulf_init::$2 = - mulf_init::i#2 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$2 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ mulf_init::i#2 mulf_init::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:19 [ mulf_init::val#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ mulf_init::i#2 mulf_init::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:019 (0x13) [ mulf_init::val#0 ]
 Statement [23] mulf_sqr1[mulf_init::$2] = mulf_init::val#0 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$2 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ mulf_init::$2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ mulf_init::$2 ]
 Statement [24] (mulf_sqr1+$100)[mulf_init::$2] = mulf_init::val#0 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 ] { }  ) always clobbers reg byte a 
 Statement [25] (mulf_sqr2+1)[mulf_init::i#2] = mulf_init::val#0 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 ] { }  ) always clobbers reg byte a 
 Statement [26] (mulf_sqr2+$100+1)[mulf_init::i#2] = mulf_init::val#0 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 ] { }  ) always clobbers reg byte a 
 Statement [27] mulf_init::$6 = 1 - mulf_init::i#2 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$6 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$6 ] { }  ) always clobbers reg byte a 
 Statement [28] mulf_sqr2[mulf_init::$6] = mulf_init::val#0 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$6 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 mulf_init::val#0 mulf_init::$6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ mulf_init::$6 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ mulf_init::$6 ]
 Statement [29] (mulf_sqr2+$100)[mulf_init::$6] = mulf_init::val#0 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 ] ( main:7::mulf_init:10 [ mulf_init::sqr#2 mulf_init::i#2 mulf_init::add#2 ] { }  ) always clobbers reg byte a 
 Statement [30] mulf_init::sqr#1 = mulf_init::sqr#2 + mulf_init::add#2 [ mulf_init::i#2 mulf_init::add#2 mulf_init::sqr#1 ] ( main:7::mulf_init:10 [ mulf_init::i#2 mulf_init::add#2 mulf_init::sqr#1 ] { }  ) always clobbers reg byte a 
 Statement [31] mulf_init::add#1 = mulf_init::add#2 + 2 [ mulf_init::i#2 mulf_init::sqr#1 mulf_init::add#1 ] ( main:7::mulf_init:10 [ mulf_init::i#2 mulf_init::sqr#1 mulf_init::add#1 ] { }  ) always clobbers reg byte a 
@@ -1215,13 +1582,13 @@ Statement [90] yr = do_perspective::y#0 [ xr yr psp1 psp2 ] ( main:7::do_perspec
 Statement [91] zr = do_perspective::z#0 [ xr yr zr psp1 psp2 ] ( main:7::do_perspective:15::perspective:53 [ print_char_cursor#1 xr yr zr psp1 psp2 ] { }  ) always clobbers reg byte a 
 Statement asm { ldazr staPP+1 PP: ldaPERSP_Z stapsp1 eor#$ff stapsp2 clc ldyyr lda(psp1),y sbc(psp2),y adc#$80 stayr clc ldyxr lda(psp1),y sbc(psp2),y adc#$80 staxr  } always clobbers reg byte a reg byte y 
 Statement [95] print_uchar::$0 = print_uchar::b#3 >> 4 [ print_uchar::b#3 print_char_cursor#72 print_uchar::$0 ] ( main:7::do_perspective:15::print_uchar:55 [ yr print_uchar::b#3 print_char_cursor#72 print_uchar::$0 ] { { print_uchar::b#1 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_uchar:59 [ print_uchar::b#3 print_char_cursor#72 print_uchar::$0 ] { { print_uchar::b#2 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:41::print_uchar:84 [ psp1 psp2 print_uchar::b#3 print_char_cursor#72 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:45::print_uchar:84 [ psp1 psp2 print_uchar::b#3 print_char_cursor#72 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:49::print_uchar:84 [ psp1 psp2 print_uchar::b#3 print_char_cursor#72 print_uchar::$0 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ]
 Statement [98] print_uchar::$2 = print_uchar::b#3 & $f [ print_char_cursor#11 print_uchar::$2 ] ( main:7::do_perspective:15::print_uchar:55 [ yr print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#1 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#11 = print_char_cursor#45 } }  main:7::do_perspective:15::print_uchar:59 [ print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#2 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#11 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_uchar:84 [ psp1 psp2 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:45::print_uchar:84 [ psp1 psp2 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:49::print_uchar:84 [ psp1 psp2 print_char_cursor#11 print_uchar::$2 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  ) always clobbers reg byte a 
 Statement [104] print_line_cursor#0 = print_line_cursor#12 + $28 [ print_char_cursor#1 print_line_cursor#0 ] ( main:7::do_perspective:15::print_ln:63 [ print_char_cursor#1 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement [105] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_char_cursor#1 print_line_cursor#0 ] ( main:7::do_perspective:15::print_ln:63 [ print_char_cursor#1 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement [108] *print_char_cursor#45 = print_char::ch#5 [ print_char_cursor#45 ] ( main:7::do_perspective:15::print_str:39::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:43::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:47::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:51::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:57::print_char:76 [ yr print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:61::print_char:76 [ print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_char:81 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:45::print_char:81 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:49::print_char:81 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_char:87 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:45::print_char:87 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:49::print_char:87 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_uchar:55::print_char:97 [ yr print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#1 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_uchar:59::print_char:97 [ print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:41::print_uchar:84::print_char:97 [ psp1 psp2 print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:45::print_uchar:84::print_char:97 [ psp1 psp2 print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:49::print_uchar:84::print_char:97 [ psp1 psp2 print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_uchar:55::print_char:100 [ yr print_char_cursor#45 ] { { print_uchar::b#1 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#11 = print_char_cursor#45 } }  main:7::do_perspective:15::print_uchar:59::print_char:100 [ print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#11 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_uchar:84::print_char:100 [ psp1 psp2 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:45::print_uchar:84::print_char:100 [ psp1 psp2 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:49::print_uchar:84::print_char:100 [ psp1 psp2 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:14 [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ]
-Removing always clobbered register reg byte y as potential for zp[1]:13 [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:014 (0x0e) [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:013 (0x0d) [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ]
 Statement [1] xr = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] yr = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] zr = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -1255,35 +1622,35 @@ Statement [98] print_uchar::$2 = print_uchar::b#3 & $f [ print_char_cursor#11 pr
 Statement [104] print_line_cursor#0 = print_line_cursor#12 + $28 [ print_char_cursor#1 print_line_cursor#0 ] ( main:7::do_perspective:15::print_ln:63 [ print_char_cursor#1 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement [105] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_char_cursor#1 print_line_cursor#0 ] ( main:7::do_perspective:15::print_ln:63 [ print_char_cursor#1 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement [108] *print_char_cursor#45 = print_char::ch#5 [ print_char_cursor#45 ] ( main:7::do_perspective:15::print_str:39::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:43::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:47::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:51::print_char:76 [ psp1 psp2 print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:57::print_char:76 [ yr print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_str:61::print_char:76 [ print_str::str#7 print_char_cursor#45 ] { { print_char_cursor#11 = print_char_cursor#77 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_char:81 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:45::print_char:81 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:49::print_char:81 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_char:87 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:45::print_char:87 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:49::print_char:87 [ psp1 psp2 print_schar::b#4 print_char_cursor#45 ] { { print_char_cursor#1 = print_char_cursor#45 } }  main:7::do_perspective:15::print_uchar:55::print_char:97 [ yr print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#1 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_uchar:59::print_char:97 [ print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:41::print_uchar:84::print_char:97 [ psp1 psp2 print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:45::print_uchar:84::print_char:97 [ psp1 psp2 print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:49::print_uchar:84::print_char:97 [ psp1 psp2 print_uchar::b#3 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#3 = print_char::ch#5 } }  main:7::do_perspective:15::print_uchar:55::print_char:100 [ yr print_char_cursor#45 ] { { print_uchar::b#1 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#11 = print_char_cursor#45 } }  main:7::do_perspective:15::print_uchar:59::print_char:100 [ print_char_cursor#45 ] { { print_uchar::b#2 = print_uchar::b#3 } { print_char_cursor#1 = print_char_cursor#72 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#11 = print_char_cursor#45 } }  main:7::do_perspective:15::print_schar:41::print_uchar:84::print_char:100 [ psp1 psp2 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:45::print_uchar:84::print_char:100 [ psp1 psp2 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  main:7::do_perspective:15::print_schar:49::print_uchar:84::print_char:100 [ psp1 psp2 print_char_cursor#45 ] { { print_uchar::b#0 = print_uchar::b#3 } { print_char_cursor#11 = print_char_cursor#72 print_char_cursor#45 } { print_char::ch#4 = print_char::ch#5 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:22 [ mulf_init::sqr#2 mulf_init::sqr#1 ] : zp[2]:22 , 
-Potential registers zp[1]:15 [ mulf_init::i#2 mulf_init::i#1 ] : zp[1]:15 , reg byte x , reg byte y , 
-Potential registers zp[2]:20 [ mulf_init::add#2 mulf_init::add#1 ] : zp[2]:20 , 
-Potential registers zp[2]:7 [ memset::dst#2 memset::dst#1 ] : zp[2]:7 , 
-Potential registers zp[2]:9 [ print_str::str#7 print_str::str#10 print_str::str#0 ] : zp[2]:9 , 
-Potential registers zp[1]:14 [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ] : zp[1]:14 , reg byte a , reg byte x , 
-Potential registers zp[1]:13 [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ] : zp[1]:13 , reg byte x , 
-Potential registers zp[2]:5 [ print_line_cursor#12 print_line_cursor#0 ] : zp[2]:5 , 
-Potential registers zp[1]:2 [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] : zp[2]:3 , 
-Potential registers zp[1]:24 [ xr ] : zp[1]:24 , 
-Potential registers zp[1]:25 [ yr ] : zp[1]:25 , 
-Potential registers zp[1]:18 [ zr ] : zp[1]:18 , 
-Potential registers zp[2]:28 [ psp1 ] : zp[2]:28 , 
-Potential registers zp[2]:26 [ psp2 ] : zp[2]:26 , 
-Potential registers zp[1]:19 [ mulf_init::val#0 ] : zp[1]:19 , reg byte x , reg byte y , 
-Potential registers zp[1]:16 [ mulf_init::$2 ] : zp[1]:16 , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ mulf_init::$6 ] : zp[1]:17 , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ print_uchar::$0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ print_uchar::$2 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:022 (0x16) [ mulf_init::sqr#2 mulf_init::sqr#1 ] : zp[2]:022 (0x16) , 
+Potential registers zp[1]:015 (0x0f) [ mulf_init::i#2 mulf_init::i#1 ] : zp[1]:015 (0x0f) , reg byte x , reg byte y , 
+Potential registers zp[2]:020 (0x14) [ mulf_init::add#2 mulf_init::add#1 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:007 (0x07) [ memset::dst#2 memset::dst#1 ] : zp[2]:007 (0x07) , 
+Potential registers zp[2]:009 (0x09) [ print_str::str#7 print_str::str#10 print_str::str#0 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:014 (0x0e) [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , 
+Potential registers zp[1]:013 (0x0d) [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ] : zp[1]:013 (0x0d) , reg byte x , 
+Potential registers zp[2]:005 (0x05) [ print_line_cursor#12 print_line_cursor#0 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:024 (0x18) [ xr ] : zp[1]:024 (0x18) , 
+Potential registers zp[1]:025 (0x19) [ yr ] : zp[1]:025 (0x19) , 
+Potential registers zp[1]:018 (0x12) [ zr ] : zp[1]:018 (0x12) , 
+Potential registers zp[2]:028 (0x1c) [ psp1 ] : zp[2]:028 (0x1c) , 
+Potential registers zp[2]:026 (0x1a) [ psp2 ] : zp[2]:026 (0x1a) , 
+Potential registers zp[1]:019 (0x13) [ mulf_init::val#0 ] : zp[1]:019 (0x13) , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ mulf_init::$2 ] : zp[1]:016 (0x10) , reg byte x , reg byte y , 
+Potential registers zp[1]:017 (0x11) [ mulf_init::$6 ] : zp[1]:017 (0x11) , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ print_uchar::$0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ print_uchar::$2 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 190,010: zp[1]:2 [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] 
-Uplift Scope [] 127,194.82: zp[2]:3 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] 35,003.5: zp[2]:5 [ print_line_cursor#12 print_line_cursor#0 ] 1,003: zp[1]:18 [ zr ] 167.17: zp[1]:24 [ xr ] 111.44: zp[1]:25 [ yr ] 0.62: zp[2]:26 [ psp2 ] 0.59: zp[2]:28 [ psp1 ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:11 [ print_uchar::$0 ] 20,002: zp[1]:12 [ print_uchar::$2 ] 7,707.25: zp[1]:13 [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ] 
-Uplift Scope [memset] 33,336.67: zp[2]:7 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [print_str] 31,254.25: zp[2]:9 [ print_str::str#7 print_str::str#10 print_str::str#0 ] 
-Uplift Scope [mulf_init] 2,073.5: zp[1]:15 [ mulf_init::i#2 mulf_init::i#1 ] 1,501.5: zp[1]:16 [ mulf_init::$2 ] 1,501.5: zp[1]:17 [ mulf_init::$6 ] 900.9: zp[1]:19 [ mulf_init::val#0 ] 898.33: zp[2]:20 [ mulf_init::add#2 mulf_init::add#1 ] 750.75: zp[2]:22 [ mulf_init::sqr#2 mulf_init::sqr#1 ] 
-Uplift Scope [print_schar] 4,504.5: zp[1]:14 [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ] 
+Uplift Scope [print_char] 190,010: zp[1]:002 (0x02) [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] 
+Uplift Scope [] 127,194.82: zp[2]:003 (0x03) [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] 35,003.5: zp[2]:005 (0x05) [ print_line_cursor#12 print_line_cursor#0 ] 1,003: zp[1]:018 (0x12) [ zr ] 167.17: zp[1]:024 (0x18) [ xr ] 111.44: zp[1]:025 (0x19) [ yr ] 0.62: zp[2]:026 (0x1a) [ psp2 ] 0.59: zp[2]:028 (0x1c) [ psp1 ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:011 (0x0b) [ print_uchar::$0 ] 20,002: zp[1]:012 (0x0c) [ print_uchar::$2 ] 7,707.25: zp[1]:013 (0x0d) [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ] 
+Uplift Scope [memset] 33,336.67: zp[2]:007 (0x07) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [print_str] 31,254.25: zp[2]:009 (0x09) [ print_str::str#7 print_str::str#10 print_str::str#0 ] 
+Uplift Scope [mulf_init] 2,073.5: zp[1]:015 (0x0f) [ mulf_init::i#2 mulf_init::i#1 ] 1,501.5: zp[1]:016 (0x10) [ mulf_init::$2 ] 1,501.5: zp[1]:017 (0x11) [ mulf_init::$6 ] 900.9: zp[1]:019 (0x13) [ mulf_init::val#0 ] 898.33: zp[2]:020 (0x14) [ mulf_init::add#2 mulf_init::add#1 ] 750.75: zp[2]:022 (0x16) [ mulf_init::sqr#2 mulf_init::sqr#1 ] 
+Uplift Scope [print_schar] 4,504.5: zp[1]:014 (0x0e) [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -1296,11 +1663,11 @@ Uplift Scope [perspective]
 Uplift Scope [__start] 
 
 Uplifting [print_char] best 4196 combination reg byte a [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] 
-Uplifting [] best 4196 combination zp[2]:3 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] zp[2]:5 [ print_line_cursor#12 print_line_cursor#0 ] zp[1]:18 [ zr ] zp[1]:24 [ xr ] zp[1]:25 [ yr ] zp[2]:26 [ psp2 ] zp[2]:28 [ psp1 ] 
+Uplifting [] best 4196 combination zp[2]:003 (0x03) [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] zp[2]:005 (0x05) [ print_line_cursor#12 print_line_cursor#0 ] zp[1]:018 (0x12) [ zr ] zp[1]:024 (0x18) [ xr ] zp[1]:025 (0x19) [ yr ] zp[2]:026 (0x1a) [ psp2 ] zp[2]:028 (0x1c) [ psp1 ] 
 Uplifting [print_uchar] best 4175 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#3 print_uchar::b#2 print_uchar::b#1 print_uchar::b#0 ] 
-Uplifting [memset] best 4175 combination zp[2]:7 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [print_str] best 4175 combination zp[2]:9 [ print_str::str#7 print_str::str#10 print_str::str#0 ] 
-Uplifting [mulf_init] best 3785 combination reg byte y [ mulf_init::i#2 mulf_init::i#1 ] reg byte x [ mulf_init::$2 ] reg byte x [ mulf_init::$6 ] zp[1]:19 [ mulf_init::val#0 ] zp[2]:20 [ mulf_init::add#2 mulf_init::add#1 ] zp[2]:22 [ mulf_init::sqr#2 mulf_init::sqr#1 ] 
+Uplifting [memset] best 4175 combination zp[2]:007 (0x07) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [print_str] best 4175 combination zp[2]:009 (0x09) [ print_str::str#7 print_str::str#10 print_str::str#0 ] 
+Uplifting [mulf_init] best 3785 combination reg byte y [ mulf_init::i#2 mulf_init::i#1 ] reg byte x [ mulf_init::$2 ] reg byte x [ mulf_init::$6 ] zp[1]:019 (0x13) [ mulf_init::val#0 ] zp[2]:020 (0x14) [ mulf_init::add#2 mulf_init::add#1 ] zp[2]:022 (0x16) [ mulf_init::sqr#2 mulf_init::sqr#1 ] 
 Uplifting [print_schar] best 3770 combination reg byte x [ print_schar::b#6 print_schar::b#0 print_schar::b#4 ] 
 Uplifting [MOS6526_CIA] best 3770 combination 
 Uplifting [MOS6569_VICII] best 3770 combination 
@@ -1312,28 +1679,38 @@ Uplifting [main] best 3770 combination
 Uplifting [do_perspective] best 3770 combination 
 Uplifting [perspective] best 3770 combination 
 Uplifting [__start] best 3770 combination 
-Attempting to uplift remaining variables inzp[1]:18 [ zr ]
-Uplifting [] best 3770 combination zp[1]:18 [ zr ] 
-Attempting to uplift remaining variables inzp[1]:19 [ mulf_init::val#0 ]
-Uplifting [mulf_init] best 3770 combination zp[1]:19 [ mulf_init::val#0 ] 
-Attempting to uplift remaining variables inzp[1]:24 [ xr ]
-Uplifting [] best 3770 combination zp[1]:24 [ xr ] 
-Attempting to uplift remaining variables inzp[1]:25 [ yr ]
-Uplifting [] best 3770 combination zp[1]:25 [ yr ] 
-Coalescing zero page register [ zp[2]:7 [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:22 [ mulf_init::sqr#2 mulf_init::sqr#1 ] ]
-Coalescing zero page register [ zp[2]:9 [ print_str::str#7 print_str::str#10 print_str::str#0 ] ] with [ zp[2]:20 [ mulf_init::add#2 mulf_init::add#1 ] ]
-Coalescing zero page register [ zp[2]:5 [ print_line_cursor#12 print_line_cursor#0 ] ] with [ zp[2]:7 [ memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ] ]
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ]
-Allocated (was zp[2]:5) zp[2]:4 [ print_line_cursor#12 print_line_cursor#0 memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ]
-Allocated (was zp[2]:9) zp[2]:6 [ print_str::str#7 print_str::str#10 print_str::str#0 mulf_init::add#2 mulf_init::add#1 ]
-Allocated (was zp[1]:18) zp[1]:8 [ zr ]
-Allocated (was zp[1]:19) zp[1]:9 [ mulf_init::val#0 ]
-Allocated (was zp[1]:24) zp[1]:10 [ xr ]
-Allocated (was zp[1]:25) zp[1]:11 [ yr ]
-Allocated (was zp[2]:26) zp[2]:12 [ psp2 ]
-Allocated (was zp[2]:28) zp[2]:14 [ psp1 ]
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ zr ]
+Uplifting [] best 3770 combination zp[1]:018 (0x12) [ zr ] 
+Attempting to uplift remaining variables inzp[1]:019 (0x13) [ mulf_init::val#0 ]
+Uplifting [mulf_init] best 3770 combination zp[1]:019 (0x13) [ mulf_init::val#0 ] 
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ xr ]
+Uplifting [] best 3770 combination zp[1]:024 (0x18) [ xr ] 
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ yr ]
+Uplifting [] best 3770 combination zp[1]:025 (0x19) [ yr ] 
+Coalescing zero page register [ zp[2]:007 (0x07) [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:022 (0x16) [ mulf_init::sqr#2 mulf_init::sqr#1 ] ]
+Coalescing zero page register [ zp[2]:009 (0x09) [ print_str::str#7 print_str::str#10 print_str::str#0 ] ] with [ zp[2]:020 (0x14) [ mulf_init::add#2 mulf_init::add#1 ] ]
+Coalescing zero page register [ zp[2]:005 (0x05) [ print_line_cursor#12 print_line_cursor#0 ] ] with [ zp[2]:007 (0x07) [ memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ] ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ] // 127194.82051282052
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ print_line_cursor#12 print_line_cursor#0 memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ] // 69090.91666666666
+Re-allocated zp[2]:009 (0x09) to zp[2]:006 (0x06) [ print_str::str#7 print_str::str#10 print_str::str#0 mulf_init::add#2 mulf_init::add#1 ] // 32152.583333333332
+Re-allocated zp[1]:018 (0x12) to zp[1]:008 (0x08) [ zr ] // 1003.0
+Re-allocated zp[1]:019 (0x13) to zp[1]:009 (0x09) [ mulf_init::val#0 ] // 900.9000000000001
+Re-allocated zp[1]:024 (0x18) to zp[1]:010 (0x0a) [ xr ] // 167.16666666666669
+Re-allocated zp[1]:025 (0x19) to zp[1]:011 (0x0b) [ yr ] // 111.44444444444446
+Re-allocated zp[2]:026 (0x1a) to zp[2]:012 (0x0c) [ psp2 ] // 0.6190476190476191
+Re-allocated zp[2]:028 (0x1c) to zp[2]:014 (0x0e) [ psp1 ] // 0.5909090909090909
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="perspective.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 // 3D Rotation using a Rotation Matrix
 // Based on: 
@@ -1345,17 +1722,11 @@ ASSEMBLER BEFORE OPTIMIZATION
 /// The MOS 6526 Complex Interface Adapter (CIA)
 ///
 /// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-  // Upstart
-  // Commodore 64 PRG executable file
-.file [name="perspective.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   // The rotated point - updated by calling rotate()
   .label xr = $a
   .label yr = $b
@@ -1365,9 +1736,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label psp2 = $c
   .label print_char_cursor = 2
   .label print_line_cursor = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -1403,8 +1779,14 @@ __start: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [10] call mulf_init
@@ -1443,9 +1825,15 @@ main: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // mulf_init
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x) and g(x) = f(1-x) 
+// void mulf_init()
 mulf_init: {
+    // constants
+    // variables
+    // variables-zero-page
     .label val = 9
     .label sqr = 4
     .label add = 6
@@ -1536,9 +1924,15 @@ mulf_init: {
     // [34] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // [36] call memset
     // [65] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
@@ -1549,12 +1943,17 @@ print_cls: {
     // [37] return 
     rts
 }
+  // code segment
+.segment Code
   // do_perspective
 // void do_perspective(signed char x, signed char y, signed char z)
 do_perspective: {
+    // constants
     .label x = $39
     .label y = -$47
     .label z = $36
+    // variables
+    // variables-zero-page
     // [39] call print_str
     // [71] phi from do_perspective to print_str [phi:do_perspective->print_str]
   print_str_from_do_perspective:
@@ -1723,22 +2122,29 @@ do_perspective: {
   .segment Data
     str: .text "("
     .byte 0
+  .segment Data
     str1: .text ","
     .byte 0
+  .segment Data
     str3: .text ") -> ("
     .byte 0
+  .segment Data
     str5: .text ")"
     .byte 0
 }
+  // code segment
 .segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [66] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -1778,10 +2184,15 @@ memset: {
     // [66] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(6) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 6
     // [72] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   __b1_from_print_str:
@@ -1822,10 +2233,15 @@ print_str: {
   !:
     jmp __b1_from___b3
 }
+  // code segment
+.segment Code
   // print_schar
 // Print a signed char as HEX
 // void print_schar(__register(X) signed char b)
 print_schar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [79] if(print_schar::b#4<0) goto print_schar::@1 -- vbsxx_lt_0_then_la1 
     cpx #0
     bmi __b1_from_print_schar
@@ -1883,11 +2299,16 @@ print_schar: {
     tax
     jmp __b2_from___b4
 }
+  // code segment
+.segment Code
   // perspective
 // Apply perspective to a 3d-point. Result is returned in (*xr,*yr) 
 // Implemented in assembler to utilize seriously fast multiplication 
 // void perspective(signed char x, signed char y, signed char z)
 perspective: {
+    // constants
+    // variables
+    // variables-zero-page
     // [89] xr = do_perspective::x#0 -- vbsz1=vbsc1 
     lda #do_perspective.x
     sta.z xr
@@ -1923,10 +2344,15 @@ perspective: {
     // [93] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [95] print_uchar::$0 = print_uchar::b#3 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -1963,9 +2389,15 @@ print_uchar: {
     // [101] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [103] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
   __b1_from_print_ln:
     // [103] phi print_line_cursor#12 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
@@ -2003,10 +2435,15 @@ print_ln: {
     // [106] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [108] *print_char_cursor#45 = print_char::ch#5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -2021,9 +2458,10 @@ print_char: {
     // [110] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   // Multiplication tables for seriously fast multiplication. 
   // This version is optimized for speed over accuracy
   // - It can multiply signed numbers with no extra code - but only for numbers in [-$3f;$3f]  
@@ -2036,9 +2474,11 @@ print_char: {
   // f(x) = >(( x * x ))
   .align $100
   mulf_sqr1: .fill $200, 0
+.segment Data
   // g(x) =  >((( 1 - x ) * ( 1 - x )))
   .align $100
   mulf_sqr2: .fill $200, 0
+.segment Data
   // Perspective multiplication table containing (d/(z0-z)[z] for each z-value   
   .align $100
 PERSP_Z:
@@ -2054,6 +2494,7 @@ PERSP_Z:
     }
 	}
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -2203,6 +2644,99 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant signed char PERSP_Z[$100] = kickasm {{ {
+    .var d = 256.0	
+    .var z0 = 5.0	
+    .for(var z=0;z<$100;z++) {
+    	.if(z>127) {
+    		.byte round(d / (z0 - ((z - 256) / 64.0)));
+    	} else {
+    		.byte round(d / (z0 - (z / 64.0)));
+    	}
+    }
+	}
+ }}
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char do_perspective::str[2] = "("
+__constant char do_perspective::str1[2] = ","
+__constant char do_perspective::str3[7] = ") -> ("
+__constant char do_perspective::str5[2] = ")"
+signed char do_perspective::x
+__constant signed char do_perspective::x#0 = $39 // x
+signed char do_perspective::y
+__constant signed char do_perspective::y#0 = -$47 // y
+signed char do_perspective::z
+__constant signed char do_perspective::z#0 = $36 // z
+char memset::c
+__constant char memset::c#0 = ' ' // c
+char *memset::dst
+char *memset::dst#1 // dst zp[2]:004 (0x04) 20002.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 13334.666666666666
+char *memset::end
+__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
+unsigned int memset::num
+__constant unsigned int memset::num#0 = $3e8 // num
+void *memset::return
+void *memset::str
+__constant void *memset::str#0 = (void *)print_screen#0 // str
+char mulf_init::$2 // reg byte x 1501.5
+char mulf_init::$6 // reg byte x 1501.5
+int mulf_init::add
+int mulf_init::add#1 // add zp[2]:006 (0x06) 667.3333333333334
+int mulf_init::add#2 // add zp[2]:006 (0x06) 231.0
+char mulf_init::i
+char mulf_init::i#1 // reg byte y 1501.5
+char mulf_init::i#2 // reg byte y 572.0
+int mulf_init::sqr
+int mulf_init::sqr#1 // sqr zp[2]:004 (0x04) 500.5
+int mulf_init::sqr#2 // sqr zp[2]:004 (0x04) 250.25
+char mulf_init::val
+char mulf_init::val#0 // val zp[1]:009 (0x09) 900.9000000000001
+__constant char mulf_sqr1[$200] = { fill( $200, 0) }
+__constant char mulf_sqr2[$200] = { fill( $200, 0) }
+signed char perspective::x
+signed char perspective::y
+signed char perspective::z
+char print_char::ch
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#3 // reg byte a 20002.0
+char print_char::ch#4 // reg byte a 20002.0
+char print_char::ch#5 // reg byte a 130004.0
+char *print_char_cursor
+char *print_char_cursor#1 // print_char_cursor zp[2]:002 (0x02) 1277.230769230769
+char *print_char_cursor#11 // print_char_cursor zp[2]:002 (0x02) 4673.423076923077
+char *print_char_cursor#45 // print_char_cursor zp[2]:002 (0x02) 116003.5
+char *print_char_cursor#72 // print_char_cursor zp[2]:002 (0x02) 3734.6666666666665
+char *print_char_cursor#77 // print_char_cursor zp[2]:002 (0x02) 1506.0
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0 // print_line_cursor zp[2]:004 (0x04) 15001.5
+char *print_line_cursor#12 // print_line_cursor zp[2]:004 (0x04) 20002.0
+signed char print_schar::b
+signed char print_schar::b#0 // reg byte x 2002.0
+signed char print_schar::b#4 // reg byte x 500.5
+signed char print_schar::b#6 // reg byte x 2002.0
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+char *print_str::str
+char *print_str::str#0 // str zp[2]:006 (0x06) 20002.0
+char *print_str::str#10 // str zp[2]:006 (0x06) 1001.0
+char *print_str::str#7 // str zp[2]:006 (0x06) 10251.25
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 202.0
+char print_uchar::b#2 // reg byte x 202.0
+char print_uchar::b#3 // reg byte x 5301.25
+__loadstore volatile unsigned int psp1 // zp[2]:014 (0x0e) 0.5909090909090909
+__loadstore volatile unsigned int psp2 // zp[2]:012 (0x0c) 0.6190476190476191
+__loadstore volatile signed char xr // zp[1]:010 (0x0a) 167.16666666666669
+__loadstore volatile signed char yr // zp[1]:011 (0x0b) 111.44444444444446
+__loadstore volatile signed char zr // zp[1]:008 (0x08) 1003.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -2210,6 +2744,16 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 3117
 
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="perspective.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(__start)
+  // start-assembler
   // File Comments
 // 3D Rotation using a Rotation Matrix
 // Based on: 
@@ -2221,17 +2765,11 @@ Score: 3117
 /// The MOS 6526 Complex Interface Adapter (CIA)
 ///
 /// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-  // Upstart
-  // Commodore 64 PRG executable file
-.file [name="perspective.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(__start)
-  // Global Constants & labels
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   // The rotated point - updated by calling rotate()
   .label xr = $a
   .label yr = $b
@@ -2241,9 +2779,14 @@ Score: 3117
   .label psp2 = $c
   .label print_char_cursor = 2
   .label print_line_cursor = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // signed char xr
     // [1] xr = 0 -- vbsz1=vbsc1 
@@ -2271,8 +2814,14 @@ __start: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -2308,9 +2857,15 @@ main: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // mulf_init
 // Initialize the mulf_sqr multiplication tables with f(x)=int(x*x) and g(x) = f(1-x) 
+// void mulf_init()
 mulf_init: {
+    // constants
+    // variables
+    // variables-zero-page
     .label val = 9
     .label sqr = 4
     .label add = 6
@@ -2402,9 +2957,15 @@ mulf_init: {
     // [34] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // memset(print_screen, ' ', 1000)
     // [36] call memset
     // [65] phi from print_cls to memset [phi:print_cls->memset]
@@ -2414,12 +2975,17 @@ print_cls: {
     // [37] return 
     rts
 }
+  // code segment
+.segment Code
   // do_perspective
 // void do_perspective(signed char x, signed char y, signed char z)
 do_perspective: {
+    // constants
     .label x = $39
     .label y = -$47
     .label z = $36
+    // variables
+    // variables-zero-page
     // print_str("(")
     // [39] call print_str
     // [71] phi from do_perspective to print_str [phi:do_perspective->print_str]
@@ -2554,22 +3120,29 @@ do_perspective: {
   .segment Data
     str: .text "("
     .byte 0
+  .segment Data
     str1: .text ","
     .byte 0
+  .segment Data
     str3: .text ") -> ("
     .byte 0
+  .segment Data
     str5: .text ")"
     .byte 0
 }
+  // code segment
 .segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [66] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [66] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -2608,10 +3181,15 @@ memset: {
     // [66] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(6) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 6
     // [72] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
     // [72] phi print_char_cursor#1 = print_char_cursor#77 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
@@ -2648,10 +3226,15 @@ print_str: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_schar
 // Print a signed char as HEX
 // void print_schar(__register(X) signed char b)
 print_schar: {
+    // constants
+    // variables
+    // variables-zero-page
     // if(b<0)
     // [79] if(print_schar::b#4<0) goto print_schar::@1 -- vbsxx_lt_0_then_la1 
     cpx #0
@@ -2700,11 +3283,16 @@ print_schar: {
     tax
     jmp __b2
 }
+  // code segment
+.segment Code
   // perspective
 // Apply perspective to a 3d-point. Result is returned in (*xr,*yr) 
 // Implemented in assembler to utilize seriously fast multiplication 
 // void perspective(signed char x, signed char y, signed char z)
 perspective: {
+    // constants
+    // variables
+    // variables-zero-page
     // xr = x
     // [89] xr = do_perspective::x#0 -- vbsz1=vbsc1 
     lda #do_perspective.x
@@ -2742,10 +3330,15 @@ perspective: {
     // [93] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [95] print_uchar::$0 = print_uchar::b#3 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -2781,9 +3374,15 @@ print_uchar: {
     // [101] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [103] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
     // [103] phi print_line_cursor#12 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
@@ -2818,10 +3417,15 @@ print_ln: {
     // [106] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [108] *print_char_cursor#45 = print_char::ch#5 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2837,9 +3441,10 @@ print_char: {
     // [110] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   // Multiplication tables for seriously fast multiplication. 
   // This version is optimized for speed over accuracy
   // - It can multiply signed numbers with no extra code - but only for numbers in [-$3f;$3f]  
@@ -2852,9 +3457,11 @@ print_char: {
   // f(x) = >(( x * x ))
   .align $100
   mulf_sqr1: .fill $200, 0
+.segment Data
   // g(x) =  >((( 1 - x ) * ( 1 - x )))
   .align $100
   mulf_sqr2: .fill $200, 0
+.segment Data
   // Perspective multiplication table containing (d/(z0-z)[z] for each z-value   
   .align $100
 PERSP_Z:
@@ -2870,18 +3477,60 @@ PERSP_Z:
     }
 	}
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *memset::dst#1 // dst zp[2]:004 (0x04) 20002.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 13334.666666666666
+char mulf_init::$2 // reg byte x 1501.5
+char mulf_init::$6 // reg byte x 1501.5
+int mulf_init::add#1 // add zp[2]:006 (0x06) 667.3333333333334
+int mulf_init::add#2 // add zp[2]:006 (0x06) 231.0
+char mulf_init::i#1 // reg byte y 1501.5
+char mulf_init::i#2 // reg byte y 572.0
+int mulf_init::sqr#1 // sqr zp[2]:004 (0x04) 500.5
+int mulf_init::sqr#2 // sqr zp[2]:004 (0x04) 250.25
+char mulf_init::val#0 // val zp[1]:009 (0x09) 900.9000000000001
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#3 // reg byte a 20002.0
+char print_char::ch#4 // reg byte a 20002.0
+char print_char::ch#5 // reg byte a 130004.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:002 (0x02) 1277.230769230769
+char *print_char_cursor#11 // print_char_cursor zp[2]:002 (0x02) 4673.423076923077
+char *print_char_cursor#45 // print_char_cursor zp[2]:002 (0x02) 116003.5
+char *print_char_cursor#72 // print_char_cursor zp[2]:002 (0x02) 3734.6666666666665
+char *print_char_cursor#77 // print_char_cursor zp[2]:002 (0x02) 1506.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:004 (0x04) 15001.5
+char *print_line_cursor#12 // print_line_cursor zp[2]:004 (0x04) 20002.0
+signed char print_schar::b#0 // reg byte x 2002.0
+signed char print_schar::b#4 // reg byte x 500.5
+signed char print_schar::b#6 // reg byte x 2002.0
+char *print_str::str#0 // str zp[2]:006 (0x06) 20002.0
+char *print_str::str#10 // str zp[2]:006 (0x06) 1001.0
+char *print_str::str#7 // str zp[2]:006 (0x06) 10251.25
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 202.0
+char print_uchar::b#2 // reg byte x 202.0
+char print_uchar::b#3 // reg byte x 5301.25
+__loadstore volatile unsigned int psp1 // zp[2]:014 (0x0e) 0.5909090909090909
+__loadstore volatile unsigned int psp2 // zp[2]:012 (0x0c) 0.6190476190476191
+__loadstore volatile signed char xr // zp[1]:010 (0x0a) 167.16666666666669
+__loadstore volatile signed char yr // zp[1]:011 (0x0b) 111.44444444444446
+__loadstore volatile signed char zr // zp[1]:008 (0x08) 1003.0
 
-zp[2]:6 [ print_str::str#7 print_str::str#10 print_str::str#0 mulf_init::add#2 mulf_init::add#1 ]
-zp[2]:4 [ print_line_cursor#12 print_line_cursor#0 memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ]
-zp[2]:2 [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ]
-zp[1]:10 [ xr ]
-zp[1]:11 [ yr ]
-zp[1]:8 [ zr ]
-zp[2]:14 [ psp1 ]
-zp[2]:12 [ psp2 ]
-zp[1]:9 [ mulf_init::val#0 ]
+zp[2]:006 (0x06) [ print_str::str#7 print_str::str#10 print_str::str#0 mulf_init::add#2 mulf_init::add#1 ]
+zp[2]:004 (0x04) [ print_line_cursor#12 print_line_cursor#0 memset::dst#2 memset::dst#1 mulf_init::sqr#2 mulf_init::sqr#1 ]
+zp[2]:002 (0x02) [ print_char_cursor#45 print_char_cursor#72 print_char_cursor#1 print_char_cursor#77 print_char_cursor#11 ]
+zp[1]:010 (0x0a) [ xr ]
+zp[1]:011 (0x0b) [ yr ]
+zp[1]:008 (0x08) [ zr ]
+zp[2]:014 (0x0e) [ psp1 ]
+zp[2]:012 (0x0c) [ psp2 ]
+zp[1]:009 (0x09) [ mulf_init::val#0 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+
+

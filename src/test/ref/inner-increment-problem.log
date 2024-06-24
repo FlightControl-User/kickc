@@ -31,6 +31,18 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant const unsigned int CHAR_COUNTS[$100] = { fill( $100, 0) }
+__constant char SIZEOF_UNSIGNED_INT = 2
+bool main::$1
+char main::$3
+unsigned int main::i
+unsigned int main::i#0
+unsigned int main::i#1
+unsigned int main::i#2
+char *main::screen
+char *main::screen#0
+char *main::screen#1
+char *main::screen#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -67,6 +79,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] main::screen#3 = main::screen#1
@@ -96,6 +109,13 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$3 // 33.0
+unsigned int main::i
+unsigned int main::i#1 // 16.5
+unsigned int main::i#2 // 5.5
+char *main::screen
+char *main::screen#1 // 7.333333333333333
+char *main::screen#2 // 11.0
 
 Initial phi equivalence classes
 [ main::screen#2 main::screen#1 ]
@@ -105,28 +125,26 @@ Complete equivalence classes
 [ main::screen#2 main::screen#1 ]
 [ main::i#2 main::i#1 ]
 [ main::$3 ]
-Allocated zp[1]:2 [ main::$3 ]
-Allocated zp[2]:3 [ main::i#2 main::i#1 ]
-Allocated zp[2]:5 [ main::screen#2 main::screen#1 ]
+Allocated to zp[1]:002 (0x02) [ main::$3 ] // 33.0
+Allocated to zp[2]:003 (0x03) [ main::i#2 main::i#1 ] // 22.0
+Allocated to zp[2]:005 (0x05) [ main::screen#2 main::screen#1 ] // 18.333333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$3 = *main::screen#2 << 1 [ main::screen#2 main::i#2 main::$3 ] (  [ main::screen#2 main::i#2 main::$3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] if(main::i#1!=$3e8) goto main::@1 [ main::screen#1 main::i#1 ] (  [ main::screen#1 main::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:5 [ main::screen#2 main::screen#1 ] : zp[2]:5 , 
-Potential registers zp[2]:3 [ main::i#2 main::i#1 ] : zp[2]:3 , 
-Potential registers zp[1]:2 [ main::$3 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ main::screen#2 main::screen#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:003 (0x03) [ main::i#2 main::i#1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ main::$3 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::$3 ] 22: zp[2]:3 [ main::i#2 main::i#1 ] 18.33: zp[2]:5 [ main::screen#2 main::screen#1 ] 
+Uplift Scope [main] 33: zp[1]:002 (0x02) [ main::$3 ] 22: zp[2]:003 (0x03) [ main::i#2 main::i#1 ] 18.33: zp[2]:005 (0x05) [ main::screen#2 main::screen#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 976 combination reg byte a [ main::$3 ] zp[2]:3 [ main::i#2 main::i#1 ] zp[2]:5 [ main::screen#2 main::screen#1 ] 
+Uplifting [main] best 976 combination reg byte a [ main::$3 ] zp[2]:003 (0x03) [ main::i#2 main::i#1 ] zp[2]:005 (0x05) [ main::screen#2 main::screen#1 ] 
 Uplifting [] best 976 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated (was zp[2]:5) zp[2]:4 [ main::screen#2 main::screen#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 22.0
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ main::screen#2 main::screen#1 ] // 18.333333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Inner increment is not being done properly (screen++)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inner-increment-problem.prg", type="prg", segments="Program"]
@@ -136,10 +154,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Inner increment is not being done properly (screen++)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // Count the number of the different chars on the screen
     .label screen = 4
     .label i = 2
@@ -196,9 +225,10 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   CHAR_COUNTS: .fill 2*$100, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -217,6 +247,14 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant const unsigned int CHAR_COUNTS[$100] = { fill( $100, 0) }
+char main::$3 // reg byte a 33.0
+unsigned int main::i
+unsigned int main::i#1 // i zp[2]:002 (0x02) 16.5
+unsigned int main::i#2 // i zp[2]:002 (0x02) 5.5
+char *main::screen
+char *main::screen#1 // screen zp[2]:004 (0x04) 7.333333333333333
+char *main::screen#2 // screen zp[2]:004 (0x04) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -224,8 +262,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 866
 
-  // File Comments
-// Inner increment is not being done properly (screen++)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inner-increment-problem.prg", type="prg", segments="Program"]
@@ -235,10 +271,21 @@ Score: 866
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Inner increment is not being done properly (screen++)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // Count the number of the different chars on the screen
     .label screen = 4
     .label i = 2
@@ -291,14 +338,22 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   CHAR_COUNTS: .fill 2*$100, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$3 // reg byte a 33.0
+unsigned int main::i#1 // i zp[2]:002 (0x02) 16.5
+unsigned int main::i#2 // i zp[2]:002 (0x02) 5.5
+char *main::screen#1 // screen zp[2]:004 (0x04) 7.333333333333333
+char *main::screen#2 // screen zp[2]:004 (0x04) 11.0
 
-zp[2]:4 [ main::screen#2 main::screen#1 ]
-zp[2]:2 [ main::i#2 main::i#1 ]
+zp[2]:004 (0x04) [ main::screen#2 main::screen#1 ]
+zp[2]:002 (0x02) [ main::i#2 main::i#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

@@ -23,6 +23,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char main::OFF = 0
+__constant char main::ON = 1
+__constant char * const main::SCREEN = (char *)$400
+char main::state
+char main::state#0
+char main::state#1
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::state#0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::state#1
@@ -50,6 +56,7 @@ Successful SSA optimization Pass2ConstantInlining
 Consolidated array index constant in *(main::SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -67,6 +74,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::state
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -82,8 +90,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test of simple enum - anonymous enum definition
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-6.prg", type="prg", segments="Program"]
@@ -93,13 +99,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test of simple enum - anonymous enum definition
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const OFF = 0
     .const ON = 1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::ON -- _deref_pbuc1=vbuc2 
     lda #ON
     sta SCREEN
@@ -112,7 +129,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -121,6 +139,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char main::OFF = 0
+__constant char main::ON = 1
+__constant char * const main::SCREEN = (char *) 1024
+char main::state
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -128,8 +150,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Test of simple enum - anonymous enum definition
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-6.prg", type="prg", segments="Program"]
@@ -139,13 +159,24 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test of simple enum - anonymous enum definition
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const OFF = 0
     .const ON = 1
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = state
     // [0] *main::SCREEN = main::ON -- _deref_pbuc1=vbuc2 
     lda #ON
@@ -159,10 +190,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

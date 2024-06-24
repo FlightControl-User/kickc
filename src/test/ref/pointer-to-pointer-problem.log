@@ -25,6 +25,8 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant unsigned int **p1 = (unsigned int **) 0
+__constant unsigned int **p2 = (unsigned int **) 0
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -34,6 +36,7 @@ Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -64,8 +67,6 @@ Uplifting [main] best 48 combination
 Uplifting [] best 48 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates problem with pointer to pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-to-pointer-problem.prg", type="prg", segments="Program"]
@@ -75,12 +76,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problem with pointer to pointer
+  // Global constants and variables
+  // constants
   .label p1 = 0
   .label p2 = 0
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *(*p1) = *(*p2) -- _deref_(_deref_qwuc1)=_deref_(_deref_qwuc2) 
     ldy.z p2
     sty.z $fe
@@ -100,7 +112,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -109,6 +122,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant unsigned int **p1 = (unsigned int **) 0
+__constant unsigned int **p2 = (unsigned int **) 0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -116,8 +131,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 45
 
-  // File Comments
-// Demonstrates problem with pointer to pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-to-pointer-problem.prg", type="prg", segments="Program"]
@@ -127,12 +140,23 @@ Score: 45
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates problem with pointer to pointer
+  // Global constants and variables
+  // constants
   .label p1 = 0
   .label p2 = 0
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // **p1 = **p2
     // [0] *(*p1) = *(*p2) -- _deref_(_deref_qwuc1)=_deref_(_deref_qwuc2) 
     ldy.z p2
@@ -152,10 +176,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

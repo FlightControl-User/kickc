@@ -76,6 +76,44 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char CH = '
+'pm
+__constant char MESSAGE[] = "hello
+world\again"pm
+__constant char *SCREEN = (char *)$400
+number main::$0
+bool main::$1
+char *main::cursor
+char *main::cursor#0
+char *main::cursor#1
+char *main::cursor#2
+char *main::cursor#3
+char *main::cursor#4
+char *main::cursor#5
+char *main::cursor#6
+char *main::cursor#7
+char *main::cursor#8
+char *main::line
+char *main::line#0
+char *main::line#1
+char *main::line#2
+char *main::line#3
+char *main::line#4
+char *main::line#5
+char *main::line#6
+char *main::line#7
+char *main::line#8
+char *main::line#9
+char *main::msg
+char *main::msg#0
+char *main::msg#1
+char *main::msg#2
+char *main::msg#3
+char *main::msg#4
+char *main::msg#5
+char *main::msg#6
+char *main::msg#7
+char *main::msg#8
 
 Adding number conversion cast (unumber) 0 in main::$1 = 0 != *main::msg#2
 Adding number conversion cast (unumber) $a0 in SCREEN[$a0] = CH
@@ -129,6 +167,7 @@ Consolidated array index constant in *(SCREEN+$a0)
 Successful SSA optimization Pass2ConstantAdditionElimination
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [10] main::line#13 = main::line#3
@@ -189,6 +228,21 @@ main::@4: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 22.0
+char *main::cursor
+char *main::cursor#1 // 16.5
+char *main::cursor#2 // 16.5
+char *main::cursor#3 // 22.0
+char *main::cursor#4 // 5.5
+char *main::cursor#8 // 22.0
+char *main::line
+char *main::line#11 // 22.0
+char *main::line#12 // 22.0
+char *main::line#3 // 6.285714285714286
+char *main::line#8 // 22.0
+char *main::msg
+char *main::msg#1 // 22.0
+char *main::msg#2 // 5.5
 
 Initial phi equivalence classes
 [ main::msg#2 main::msg#1 ]
@@ -200,10 +254,10 @@ Complete equivalence classes
 [ main::line#3 main::line#8 main::line#11 main::line#12 ]
 [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ]
 [ main::$0 ]
-Allocated zp[2]:2 [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ]
-Allocated zp[2]:4 [ main::line#3 main::line#8 main::line#11 main::line#12 ]
-Allocated zp[2]:6 [ main::msg#2 main::msg#1 ]
-Allocated zp[1]:8 [ main::$0 ]
+Allocated to zp[2]:002 (0x02) [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] // 82.5
+Allocated to zp[2]:004 (0x04) [ main::line#3 main::line#8 main::line#11 main::line#12 ] // 72.28571428571428
+Allocated to zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] // 27.5
+Allocated to zp[1]:008 (0x08) [ main::$0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(0!=*main::msg#2) goto main::@2 [ main::msg#2 main::line#3 main::cursor#4 ] (  [ main::msg#2 main::line#3 main::cursor#4 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] *(SCREEN+$a0) = CH [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -216,22 +270,19 @@ Statement [12] main::cursor#2 = main::line#3 + $50 [ main::msg#2 main::cursor#2 
 Statement [13] main::line#12 = main::cursor#2 [ main::msg#2 main::line#12 main::cursor#2 ] (  [ main::msg#2 main::line#12 main::cursor#2 ] { }  ) always clobbers reg byte a 
 Statement [14] main::cursor#1 = main::line#3 + $28 [ main::msg#2 main::cursor#1 ] (  [ main::msg#2 main::cursor#1 ] { }  ) always clobbers reg byte a 
 Statement [15] main::line#11 = main::cursor#1 [ main::msg#2 main::line#11 main::cursor#1 ] (  [ main::msg#2 main::line#11 main::cursor#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:6 [ main::msg#2 main::msg#1 ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ main::line#3 main::line#8 main::line#11 main::line#12 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] : zp[2]:2 , 
-Potential registers zp[1]:8 [ main::$0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ main::line#3 main::line#8 main::line#11 main::line#12 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:008 (0x08) [ main::$0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 82.5: zp[2]:2 [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] 72.29: zp[2]:4 [ main::line#3 main::line#8 main::line#11 main::line#12 ] 27.5: zp[2]:6 [ main::msg#2 main::msg#1 ] 22: zp[1]:8 [ main::$0 ] 
+Uplift Scope [main] 82.5: zp[2]:002 (0x02) [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] 72.29: zp[2]:004 (0x04) [ main::line#3 main::line#8 main::line#11 main::line#12 ] 27.5: zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] 22: zp[1]:008 (0x08) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1940 combination zp[2]:2 [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] zp[2]:4 [ main::line#3 main::line#8 main::line#11 main::line#12 ] zp[2]:6 [ main::msg#2 main::msg#1 ] reg byte a [ main::$0 ] 
+Uplifting [main] best 1940 combination zp[2]:002 (0x02) [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ] zp[2]:004 (0x04) [ main::line#3 main::line#8 main::line#11 main::line#12 ] zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] reg byte a [ main::$0 ] 
 Uplifting [] best 1940 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test using some simple supported string escape \n in both string and char
-// Uses encoding PETSCII mixed
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-3.prg", type="prg", segments="Program"]
@@ -241,13 +292,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape \n in both string and char
+// Uses encoding PETSCII mixed
+  // Global constants and variables
+  // constants
 .encoding "petscii_mixed"
-  .const CH = '\n'
+  .label CH = '\n'
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cursor = 2
     .label msg = 6
     .label line = 4
@@ -370,10 +433,11 @@ main: {
     sta.z line+1
     jmp __b7_from___b4
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text @"hello\nworld\\again"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -403,6 +467,26 @@ Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+__constant char CH = '
+'pm
+__constant char MESSAGE[] = "hello
+world\again"pm
+__constant char *SCREEN = (char *) 1024
+char main::$0 // reg byte a 22.0
+char *main::cursor
+char *main::cursor#1 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#2 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#3 // cursor zp[2]:002 (0x02) 22.0
+char *main::cursor#4 // cursor zp[2]:002 (0x02) 5.5
+char *main::cursor#8 // cursor zp[2]:002 (0x02) 22.0
+char *main::line
+char *main::line#11 // line zp[2]:004 (0x04) 22.0
+char *main::line#12 // line zp[2]:004 (0x04) 22.0
+char *main::line#3 // line zp[2]:004 (0x04) 6.285714285714286
+char *main::line#8 // line zp[2]:004 (0x04) 22.0
+char *main::msg
+char *main::msg#1 // msg zp[2]:006 (0x06) 22.0
+char *main::msg#2 // msg zp[2]:006 (0x06) 5.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -410,9 +494,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1727
 
-  // File Comments
-// Test using some simple supported string escape \n in both string and char
-// Uses encoding PETSCII mixed
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-3.prg", type="prg", segments="Program"]
@@ -422,13 +503,25 @@ Score: 1727
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape \n in both string and char
+// Uses encoding PETSCII mixed
+  // Global constants and variables
+  // constants
 .encoding "petscii_mixed"
-  .const CH = '\n'
+  .label CH = '\n'
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cursor = 2
     .label msg = 6
     .label line = 4
@@ -550,16 +643,31 @@ main: {
     sta.z line+1
     jmp __b7
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text @"hello\nworld\\again"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+char *main::cursor#1 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#2 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#3 // cursor zp[2]:002 (0x02) 22.0
+char *main::cursor#4 // cursor zp[2]:002 (0x02) 5.5
+char *main::cursor#8 // cursor zp[2]:002 (0x02) 22.0
+char *main::line#11 // line zp[2]:004 (0x04) 22.0
+char *main::line#12 // line zp[2]:004 (0x04) 22.0
+char *main::line#3 // line zp[2]:004 (0x04) 6.285714285714286
+char *main::line#8 // line zp[2]:004 (0x04) 22.0
+char *main::msg#1 // msg zp[2]:006 (0x06) 22.0
+char *main::msg#2 // msg zp[2]:006 (0x06) 5.5
 
-zp[2]:6 [ main::msg#2 main::msg#1 ]
-zp[2]:4 [ main::line#3 main::line#8 main::line#11 main::line#12 ]
-zp[2]:2 [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ]
+zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ]
+zp[2]:004 (0x04) [ main::line#3 main::line#8 main::line#11 main::line#12 ]
+zp[2]:002 (0x02) [ main::cursor#4 main::cursor#8 main::cursor#1 main::cursor#2 main::cursor#3 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

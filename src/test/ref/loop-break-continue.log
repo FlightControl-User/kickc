@@ -48,6 +48,26 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+bool main::$1
+bool main::$2
+bool main::$3
+bool main::$4
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char *main::screen
+char *main::screen#0
+char *main::screen#1
+char *main::screen#2
+char *main::screen#3
+char *main::screen#4
+char *main::screen#5
+__constant char main::str[] = "hello brave new world"
 
 Adding number conversion cast (unumber) 0 in main::$0 = main::str[main::i#2] == 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -96,6 +116,7 @@ Added new block during phi lifting main::@5(between main::@4 and main::@1)
 Added new block during phi lifting main::@6(between main::@2 and main::@4)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [7] main::screen#8 = main::screen#1
@@ -136,6 +157,13 @@ main::@4: scope:[main]  from main::@2 main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 9.166666666666666
+char *main::screen
+char *main::screen#1 // 22.0
+char *main::screen#2 // 11.0
+char *main::screen#5 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -143,31 +171,28 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::screen#2 main::screen#5 main::screen#1 ]
-Allocated zp[2]:2 [ main::screen#2 main::screen#5 main::screen#1 ]
-Allocated zp[1]:4 [ main::i#2 main::i#1 ]
+Allocated to zp[2]:002 (0x02) [ main::screen#2 main::screen#5 main::screen#1 ] // 44.0
+Allocated to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 25.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::str[main::i#2]!=0) goto main::@2 [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [4] if(main::str[main::i#2]==' ') goto main::@4 [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [5] *main::screen#2 = main::str[main::i#2] [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [2] if(main::str[main::i#2]!=0) goto main::@2 [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [4] if(main::str[main::i#2]==' ') goto main::@4 [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [5] *main::screen#2 = main::str[main::i#2] [ main::i#2 main::screen#2 ] (  [ main::i#2 main::screen#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:4 [ main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:2 [ main::screen#2 main::screen#5 main::screen#1 ] : zp[2]:2 , 
+Potential registers zp[1]:004 (0x04) [ main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ main::screen#2 main::screen#5 main::screen#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 44: zp[2]:2 [ main::screen#2 main::screen#5 main::screen#1 ] 25.67: zp[1]:4 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 44: zp[2]:002 (0x02) [ main::screen#2 main::screen#5 main::screen#1 ] 25.67: zp[1]:004 (0x04) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 771 combination zp[2]:2 [ main::screen#2 main::screen#5 main::screen#1 ] reg byte x [ main::i#2 main::i#1 ] 
+Uplifting [main] best 771 combination zp[2]:002 (0x02) [ main::screen#2 main::screen#5 main::screen#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 771 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates both break & continue statements in a loop
-// Prints a message ending at NUL skipping all spaces
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-break-continue.prg", type="prg", segments="Program"]
@@ -177,10 +202,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates both break & continue statements in a loop
+// Prints a message ending at NUL skipping all spaces
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -242,7 +279,8 @@ main: {
     str: .text "hello brave new world"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -260,6 +298,14 @@ Removing instruction __b1_from___b4:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 9.166666666666666
+char *main::screen
+char *main::screen#1 // screen zp[2]:002 (0x02) 22.0
+char *main::screen#2 // screen zp[2]:002 (0x02) 11.0
+char *main::screen#5 // screen zp[2]:002 (0x02) 11.0
+__constant char main::str[] = "hello brave new world"
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -267,9 +313,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 651
 
-  // File Comments
-// Illustrates both break & continue statements in a loop
-// Prints a message ending at NUL skipping all spaces
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-break-continue.prg", type="prg", segments="Program"]
@@ -279,10 +322,22 @@ Score: 651
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates both break & continue statements in a loop
+// Prints a message ending at NUL skipping all spaces
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#2 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -341,11 +396,19 @@ main: {
     str: .text "hello brave new world"
     .byte 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 9.166666666666666
+char *main::screen#1 // screen zp[2]:002 (0x02) 22.0
+char *main::screen#2 // screen zp[2]:002 (0x02) 11.0
+char *main::screen#5 // screen zp[2]:002 (0x02) 11.0
 
-zp[2]:2 [ main::screen#2 main::screen#5 main::screen#1 ]
+zp[2]:002 (0x02) [ main::screen#2 main::screen#5 main::screen#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

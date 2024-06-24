@@ -24,6 +24,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const main::SCREEN = (char *)$400
+__loadstore volatile char main::b
+__loadstore char * volatile main::pb
+__constant char **main::ppb = &main::pb
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -33,6 +37,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -51,6 +56,8 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char main::b // 2.0
+__loadstore char * volatile main::pb // 20.0
 
 Initial phi equivalence classes
 Added variable main::b to live range equivalence class [ main::b ]
@@ -58,27 +65,25 @@ Added variable main::pb to live range equivalence class [ main::pb ]
 Complete equivalence classes
 [ main::b ]
 [ main::pb ]
-Allocated zp[2]:2 [ main::pb ]
-Allocated zp[1]:4 [ main::b ]
+Allocated to zp[2]:002 (0x02) [ main::pb ] // 20.0
+Allocated to zp[1]:004 (0x04) [ main::b ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::b = 'a' [ main::b ] (  [ main::b ] { }  ) always clobbers reg byte a 
 Statement [1] main::pb = &main::b [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *main::SCREEN = *(*main::ppb) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:4 [ main::b ] : zp[1]:4 , 
-Potential registers zp[2]:2 [ main::pb ] : zp[2]:2 , 
+Potential registers zp[1]:004 (0x04) [ main::b ] : zp[1]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ main::pb ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 20: zp[2]:2 [ main::pb ] 2: zp[1]:4 [ main::b ] 
+Uplift Scope [main] 20: zp[2]:002 (0x02) [ main::pb ] 2: zp[1]:004 (0x04) [ main::b ] 
 Uplift Scope [] 
 
-Uplifting [main] best 47 combination zp[2]:2 [ main::pb ] zp[1]:4 [ main::b ] 
+Uplifting [main] best 47 combination zp[2]:002 (0x02) [ main::pb ] zp[1]:004 (0x04) [ main::b ] 
 Uplifting [] best 47 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ main::b ]
-Uplifting [main] best 47 combination zp[1]:4 [ main::b ] 
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ main::b ]
+Uplifting [main] best 47 combination zp[1]:004 (0x04) [ main::b ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a simple pointer to a pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-pointer-1.prg", type="prg", segments="Program"]
@@ -88,12 +93,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a simple pointer to a pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label ppb = pb
+    // variables
+    // variables-zero-page
     .label b = 4
     .label pb = 2
     // [0] main::b = 'a' -- vbuz1=vbuc1 
@@ -118,7 +134,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -127,6 +144,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+__loadstore volatile char main::b // zp[1]:004 (0x04) 2.0
+__loadstore char * volatile main::pb // zp[2]:002 (0x02) 20.0
+__constant char **main::ppb = &main::pb
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -134,8 +155,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 44
 
-  // File Comments
-// Tests a simple pointer to a pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-pointer-1.prg", type="prg", segments="Program"]
@@ -145,12 +164,23 @@ Score: 44
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a simple pointer to a pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label ppb = pb
+    // variables
+    // variables-zero-page
     .label b = 4
     .label pb = 2
     // byte b = 'a'
@@ -177,12 +207,17 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char main::b // zp[1]:004 (0x04) 2.0
+__loadstore char * volatile main::pb // zp[2]:002 (0x02) 20.0
 
-zp[1]:4 [ main::b ]
-zp[2]:2 [ main::pb ]
+zp[1]:004 (0x04) [ main::b ]
+zp[2]:002 (0x02) [ main::pb ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

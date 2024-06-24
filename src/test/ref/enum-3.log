@@ -20,6 +20,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char BROKEN = 4*4+2+1
+__constant char State::BROKEN = 4*4+2+1
+__constant char State::OFF = 0
+__constant char State::ON = 4*4+2
+__constant char * const main::SCREEN = (char *)$400
+__constant char main::state = BROKEN
 
 Adding number conversion cast (unumber) 4*4+2 in 
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -39,6 +45,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying constant integer cast 4*4+2
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -71,8 +78,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test of simple enum - value with complex calculation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-3.prg", type="prg", segments="Program"]
@@ -82,12 +87,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const BROKEN = 4*4+2+1
+  // start-assembler
+  // File Comments
+// Test of simple enum - value with complex calculation
+  // Global constants and variables
+  // constants
+  .label BROKEN = 4*4+2+1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = BROKEN -- _deref_pbuc1=vbuc2 
     lda #BROKEN
     sta SCREEN
@@ -97,7 +113,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -106,6 +123,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char BROKEN = 4*4+2+1
+__constant char State::BROKEN = 4*4+2+1
+__constant char State::OFF = 0
+__constant char State::ON = 4*4+2
+__constant char * const main::SCREEN = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -113,8 +135,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Test of simple enum - value with complex calculation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="enum-3.prg", type="prg", segments="Program"]
@@ -124,12 +144,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const BROKEN = 4*4+2+1
+  // start-assembler
+  // File Comments
+// Test of simple enum - value with complex calculation
+  // Global constants and variables
+  // constants
+  .label BROKEN = 4*4+2+1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // *SCREEN = state
     // [0] *main::SCREEN = BROKEN -- _deref_pbuc1=vbuc2 
     lda #BROKEN
@@ -139,10 +170,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

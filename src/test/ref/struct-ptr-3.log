@@ -46,6 +46,29 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_POINT_X = 0
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant char SIZEOF_STRUCT_POINT = 2
+char *main::$0
+char *main::$1
+char *main::$2
+char *main::$3
+char *main::$4
+char *main::$5
+char *main::$6
+char *main::$7
+__constant char * const main::SCREEN = (char *)$400
+struct Point *points
+struct Point *points#0
+struct Point *points#1
+struct Point *points#2
+struct Point *points#3
+struct Point *points#4
+struct Point *points#5
+struct Point *points#6
+struct Point *points#7
+struct Point *points#8
+struct Point *points#9
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = *main::$0
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = *main::$1
@@ -123,6 +146,7 @@ Consolidated array index constant in *((char *)(struct Point *) 4096+SIZEOF_STRU
 Consolidated array index constant in *(main::SCREEN+3)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -142,6 +166,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+struct Point *points
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -161,8 +186,6 @@ Uplifting [main] best 41 combination
 Uplifting [] best 41 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - accessing pointer to struct in memory
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-3.prg", type="prg", segments="Program"]
@@ -172,13 +195,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - accessing pointer to struct in memory
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = *((char *)(struct Point *) 4096) -- _deref_pbuc1=_deref_pbuc2 
     lda $1000
     sta SCREEN
@@ -197,7 +231,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -206,6 +241,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant char SIZEOF_STRUCT_POINT = 2
+__constant char * const main::SCREEN = (char *) 1024
+struct Point *points
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -213,8 +252,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 38
 
-  // File Comments
-// Minimal struct - accessing pointer to struct in memory
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-3.prg", type="prg", segments="Program"]
@@ -224,13 +261,24 @@ Score: 38
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+  // start-assembler
+  // File Comments
+// Minimal struct - accessing pointer to struct in memory
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = (*points).x
     // [0] *main::SCREEN = *((char *)(struct Point *) 4096) -- _deref_pbuc1=_deref_pbuc2 
     lda $1000
@@ -252,10 +300,13 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

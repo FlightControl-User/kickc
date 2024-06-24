@@ -52,6 +52,36 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char $0[6] = "hello"
+__constant char $1[6] = "cruel"
+__constant char $2[6] = "world"
+__constant void * const NUL = (void *)0
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_POINTER = 2
+bool main::$0
+bool main::$1
+char *main::c
+char *main::c#0
+char *main::c#1
+char *main::c#2
+char *main::c#3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char main::i#6
+char **main::msg
+char **main::msg#0
+char **main::msg#1
+char **main::msg#2
+char **main::msg#3
+char **main::msg#4
+char **main::msg#5
+char **main::msg#6
+__constant char *msgs[] = { $0, $1, $2, NUL }
 
 Adding number conversion cast (unumber) 0 in main::$1 = 0 != *main::c#2
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -87,6 +117,7 @@ Constant inlined main::msg#0 = msgs
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [5] main::c#4 = main::c#0
@@ -131,6 +162,17 @@ main::@4: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::c
+char *main::c#0 // 22.0
+char *main::c#1 // 202.0
+char *main::c#2 // 103.75
+char main::i
+char main::i#1 // 101.0
+char main::i#2 // 81.25
+char main::i#4 // 7.333333333333333
+char **main::msg
+char **main::msg#1 // 22.0
+char **main::msg#2 // 5.5
 
 Initial phi equivalence classes
 [ main::msg#2 main::msg#1 ]
@@ -140,13 +182,13 @@ Complete equivalence classes
 [ main::msg#2 main::msg#1 ]
 [ main::i#4 main::i#2 main::i#1 ]
 [ main::c#2 main::c#0 main::c#1 ]
-Allocated zp[2]:2 [ main::c#2 main::c#0 main::c#1 ]
-Allocated zp[1]:4 [ main::i#4 main::i#2 main::i#1 ]
-Allocated zp[2]:5 [ main::msg#2 main::msg#1 ]
+Allocated to zp[2]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] // 327.75
+Allocated to zp[1]:004 (0x04) [ main::i#4 main::i#2 main::i#1 ] // 189.58333333333331
+Allocated to zp[2]:005 (0x05) [ main::msg#2 main::msg#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if((char *)0!=*main::msg#2) goto main::@2 [ main::msg#2 main::i#4 ] (  [ main::msg#2 main::i#4 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#4 main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ main::i#4 main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#4 main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ main::i#4 main::i#2 main::i#1 ]
 Statement [4] main::c#0 = *main::msg#2 [ main::msg#2 main::i#4 main::c#0 ] (  [ main::msg#2 main::i#4 main::c#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] if(0!=*main::c#2) goto main::@4 [ main::msg#2 main::i#2 main::c#2 ] (  [ main::msg#2 main::i#2 main::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] main::msg#1 = main::msg#2 + SIZEOF_POINTER [ main::msg#1 main::i#2 ] (  [ main::msg#1 main::i#2 ] { }  ) always clobbers reg byte a 
@@ -156,21 +198,19 @@ Statement [4] main::c#0 = *main::msg#2 [ main::msg#2 main::i#4 main::c#0 ] (  [ 
 Statement [6] if(0!=*main::c#2) goto main::@4 [ main::msg#2 main::i#2 main::c#2 ] (  [ main::msg#2 main::i#2 main::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] main::msg#1 = main::msg#2 + SIZEOF_POINTER [ main::msg#1 main::i#2 ] (  [ main::msg#1 main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [8] SCREEN[main::i#2] = *main::c#2 [ main::msg#2 main::i#2 main::c#2 ] (  [ main::msg#2 main::i#2 main::c#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:5 [ main::msg#2 main::msg#1 ] : zp[2]:5 , 
-Potential registers zp[1]:4 [ main::i#4 main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:2 [ main::c#2 main::c#0 main::c#1 ] : zp[2]:2 , 
+Potential registers zp[2]:005 (0x05) [ main::msg#2 main::msg#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:004 (0x04) [ main::i#4 main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 327.75: zp[2]:2 [ main::c#2 main::c#0 main::c#1 ] 189.58: zp[1]:4 [ main::i#4 main::i#2 main::i#1 ] 27.5: zp[2]:5 [ main::msg#2 main::msg#1 ] 
+Uplift Scope [main] 327.75: zp[2]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] 189.58: zp[1]:004 (0x04) [ main::i#4 main::i#2 main::i#1 ] 27.5: zp[2]:005 (0x05) [ main::msg#2 main::msg#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 5641 combination zp[2]:2 [ main::c#2 main::c#0 main::c#1 ] reg byte x [ main::i#4 main::i#2 main::i#1 ] zp[2]:5 [ main::msg#2 main::msg#1 ] 
+Uplifting [main] best 5641 combination zp[2]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] reg byte x [ main::i#4 main::i#2 main::i#1 ] zp[2]:005 (0x05) [ main::msg#2 main::msg#1 ] 
 Uplifting [] best 5641 combination 
-Allocated (was zp[2]:5) zp[2]:4 [ main::msg#2 main::msg#1 ]
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ] // 27.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests literal string array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="literal-string-array.prg", type="prg", segments="Program"]
@@ -180,13 +220,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_POINTER = 2
+  // start-assembler
+  // File Comments
+// Tests literal string array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_POINTER = 2
   .label SCREEN = $400
   .label NUL = 0
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label c = 2
     .label msg = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -268,18 +319,22 @@ main: {
   !:
     jmp __b3_from___b4
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Works
   // char*[] msgs = { (char*)"hello", (char*)"cruel", (char*)"world", (char*)NUL };
   // Not working
   msgs: .word __0, __1, __2, NUL
+.segment Data
   __0: .text "hello"
   .byte 0
+.segment Data
   __1: .text "cruel"
   .byte 0
+.segment Data
   __2: .text "world"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -301,6 +356,24 @@ Removing instruction __b1_from___b5:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char $0[6] = "hello"
+__constant char $1[6] = "cruel"
+__constant char $2[6] = "world"
+__constant void * const NUL = (void *) 0
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_POINTER = 2
+char *main::c
+char *main::c#0 // c zp[2]:002 (0x02) 22.0
+char *main::c#1 // c zp[2]:002 (0x02) 202.0
+char *main::c#2 // c zp[2]:002 (0x02) 103.75
+char main::i
+char main::i#1 // reg byte x 101.0
+char main::i#2 // reg byte x 81.25
+char main::i#4 // reg byte x 7.333333333333333
+char **main::msg
+char **main::msg#1 // msg zp[2]:004 (0x04) 22.0
+char **main::msg#2 // msg zp[2]:004 (0x04) 5.5
+__constant char *msgs[] = { $0, $1, $2, NUL }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -308,8 +381,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 4961
 
-  // File Comments
-// Tests literal string array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="literal-string-array.prg", type="prg", segments="Program"]
@@ -319,13 +390,24 @@ Score: 4961
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_POINTER = 2
+  // start-assembler
+  // File Comments
+// Tests literal string array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_POINTER = 2
   .label SCREEN = $400
   .label NUL = 0
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label c = 2
     .label msg = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -403,23 +485,37 @@ main: {
   !:
     jmp __b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Works
   // char*[] msgs = { (char*)"hello", (char*)"cruel", (char*)"world", (char*)NUL };
   // Not working
   msgs: .word __0, __1, __2, NUL
+.segment Data
   __0: .text "hello"
   .byte 0
+.segment Data
   __1: .text "cruel"
   .byte 0
+.segment Data
   __2: .text "world"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::c#0 // c zp[2]:002 (0x02) 22.0
+char *main::c#1 // c zp[2]:002 (0x02) 202.0
+char *main::c#2 // c zp[2]:002 (0x02) 103.75
+char main::i#1 // reg byte x 101.0
+char main::i#2 // reg byte x 81.25
+char main::i#4 // reg byte x 7.333333333333333
+char **main::msg#1 // msg zp[2]:004 (0x04) 22.0
+char **main::msg#2 // msg zp[2]:004 (0x04) 5.5
 
-zp[2]:4 [ main::msg#2 main::msg#1 ]
-zp[2]:2 [ main::c#2 main::c#0 main::c#1 ]
+zp[2]:004 (0x04) [ main::msg#2 main::msg#1 ]
+zp[2]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

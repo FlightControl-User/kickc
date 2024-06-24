@@ -31,6 +31,16 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const DEFAULT_COLORRAM = (char *)$9400
+__constant char * const DEFAULT_SCREEN = (char *)$1000
+__constant char MESSAGE[] = "hello world!"
+__constant const char RED = 2
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 != MESSAGE[main::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -56,6 +66,7 @@ Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -83,24 +94,27 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 16.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(0!=MESSAGE[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [4] DEFAULT_SCREEN[main::i#2] = MESSAGE[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] DEFAULT_COLORRAM[main::i#2] = RED [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [2] if(0!=MESSAGE[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [4] DEFAULT_SCREEN[main::i#2] = MESSAGE[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [5] DEFAULT_COLORRAM[main::i#2] = RED [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [MOS6561_VIC] 
 Uplift Scope [MOS6522_VIA] 
 Uplift Scope [] 
@@ -111,6 +125,16 @@ Uplifting [MOS6522_VIA] best 391 combination
 Uplifting [] best 391 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore VIC 20 +8k expanded executable PRG file
+.file [name="vic20-8k-simple.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1201]
+.segmentdef Code [start=$120d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
   // File Comments
 // Trivial VIC 20 program
 /// @file
@@ -123,24 +147,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 ///
 /// Used in VIC 20
 /// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
-  // Upstart
-  // Commodore VIC 20 +8k expanded executable PRG file
-.file [name="vic20-8k-simple.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1201]
-.segmentdef Code [start=$120d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
+  // Global constants and variables
+  // constants
+  .label RED = 2
   /// Default address of screen color matrix
   .label DEFAULT_COLORRAM = $9400
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $1000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -172,10 +195,11 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text "hello world!"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -187,6 +211,13 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const DEFAULT_COLORRAM = (char *) 37888
+__constant char * const DEFAULT_SCREEN = (char *) 4096
+__constant char MESSAGE[] = "hello world!"
+__constant const char RED = 2
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -194,6 +225,16 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 331
 
+  // Upstart
+  // Commodore VIC 20 +8k expanded executable PRG file
+.file [name="vic20-8k-simple.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$1201]
+.segmentdef Code [start=$120d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
   // File Comments
 // Trivial VIC 20 program
 /// @file
@@ -206,24 +247,23 @@ Score: 331
 ///
 /// Used in VIC 20
 /// http://archive.6502.org/datasheets/mos_6560_6561_vic.pdf
-  // Upstart
-  // Commodore VIC 20 +8k expanded executable PRG file
-.file [name="vic20-8k-simple.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$1201]
-.segmentdef Code [start=$120d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
+  // Global constants and variables
+  // constants
+  .label RED = 2
   /// Default address of screen color matrix
   .label DEFAULT_COLORRAM = $9400
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $1000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -255,13 +295,18 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text "hello world!"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

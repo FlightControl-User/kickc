@@ -194,6 +194,110 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *BG_COLOR = (char *)$d020
+__constant char * const BITMAP = (char *)$2000
+__constant char BMM = $20
+__constant char *D011 = (char *)$d011
+__constant char *D018 = (char *)$d018
+__constant char DEN = $10
+__constant char *FGCOL = (char *)$d021
+__constant char *RASTER = (char *)$d012
+__constant char RSEL = 8
+__constant char *SCREEN = (char *)$400
+number init_plot_tables::$0
+number init_plot_tables::$1
+bool init_plot_tables::$10
+bool init_plot_tables::$11
+char *init_plot_tables::$12
+bool init_plot_tables::$13
+bool init_plot_tables::$2
+bool init_plot_tables::$3
+bool init_plot_tables::$4
+number init_plot_tables::$5
+char init_plot_tables::$6
+number init_plot_tables::$7
+char init_plot_tables::$8
+number init_plot_tables::$9
+char init_plot_tables::bits
+char init_plot_tables::bits#0
+char init_plot_tables::bits#1
+char init_plot_tables::bits#2
+char init_plot_tables::bits#3
+char init_plot_tables::bits#4
+char init_plot_tables::x
+char init_plot_tables::x#0
+char init_plot_tables::x#1
+char init_plot_tables::x#2
+char init_plot_tables::x#3
+char init_plot_tables::x#4
+char init_plot_tables::y
+char init_plot_tables::y#0
+char init_plot_tables::y#1
+char init_plot_tables::y#2
+char init_plot_tables::y#3
+char init_plot_tables::y#4
+char *init_plot_tables::yoffs
+char *init_plot_tables::yoffs#0
+char *init_plot_tables::yoffs#1
+char *init_plot_tables::yoffs#2
+char *init_plot_tables::yoffs#3
+char *init_plot_tables::yoffs#4
+bool init_screen::$0
+char *init_screen::$1
+bool init_screen::$2
+char *init_screen::b
+char *init_screen::b#0
+char *init_screen::b#1
+char *init_screen::b#2
+char *init_screen::b#3
+char *init_screen::c
+char *init_screen::c#0
+char *init_screen::c#1
+char *init_screen::c#2
+char *init_screen::c#3
+char main::$0
+char main::$1
+unsigned int main::$11
+number main::$2
+number main::$3
+number main::$4
+bool main::$7
+char plot::$5
+char plot::$6
+char plot::$7
+char plot::$8
+char plot::$9
+char *plot::plotter
+char *plot::plotter#0
+char *plot::plotter_x
+char *plot::plotter_x#0
+char *plot::plotter_x#1
+char *plot::plotter_x#2
+unsigned int plot::plotter_y
+unsigned int plot::plotter_y#0
+unsigned int plot::plotter_y#1
+unsigned int plot::plotter_y#2
+char plot::x
+char plot::x#0
+char plot::x#1
+char plot::y
+char plot::y#0
+char plot::y#1
+__constant const char plot_bit[$100] = { fill( $100, 0) }
+__constant const char plot_xhi[$100] = { fill( $100, 0) }
+__constant const char plot_xlo[$100] = { fill( $100, 0) }
+__constant const char plot_yhi[$100] = { fill( $100, 0) }
+__constant const char plot_ylo[$100] = { fill( $100, 0) }
+bool plots::$0
+char plots::i
+char plots::i#0
+char plots::i#1
+char plots::i#2
+char plots::i#3
+char plots::i#4
+__constant char plots_cnt = 8
+__constant char plots_x[] = { $3c, $50, $6e, $50, $3c, $28, $a, $28 }
+__constant char plots_y[] = { $a, $28, $3c, $50, $6e, $50, $3c, $28 }
 
 Adding number conversion cast (unumber) 0 in *BG_COLOR = 0
 Adding number conversion cast (unumber) 0 in *FGCOL = 0
@@ -427,7 +531,10 @@ Adding NOP phi() at start of init_plot_tables::@4
 Adding NOP phi() at start of plots
 CALL GRAPH
 Calls in [main] to init_screen:4 init_plot_tables:6 plots:10 
+Calls in [init_screen] to 
+Calls in [init_plot_tables] to 
 Calls in [plots] to plot:64 
+Calls in [plot] to 
 
 Created 9 initial phi equivalence classes
 Coalesced [21] init_screen::c#4 = init_screen::c#1
@@ -595,6 +702,51 @@ plot::@return: scope:[plot]  from plot
 
 
 VARIABLE REGISTER WEIGHTS
+char init_plot_tables::$0 // 202.0
+char init_plot_tables::$6 // 202.0
+char init_plot_tables::$7 // 202.0
+char init_plot_tables::$8 // 202.0
+char init_plot_tables::$9 // 50.5
+char init_plot_tables::bits
+char init_plot_tables::bits#1 // 101.0
+char init_plot_tables::bits#3 // 60.599999999999994
+char init_plot_tables::bits#4 // 67.33333333333333
+char init_plot_tables::x
+char init_plot_tables::x#1 // 151.5
+char init_plot_tables::x#2 // 67.33333333333333
+char init_plot_tables::y
+char init_plot_tables::y#1 // 151.5
+char init_plot_tables::y#2 // 50.5
+char *init_plot_tables::yoffs
+char *init_plot_tables::yoffs#1 // 202.0
+char *init_plot_tables::yoffs#2 // 63.125
+char *init_plot_tables::yoffs#4 // 101.0
+char *init_screen::b
+char *init_screen::b#1 // 202.0
+char *init_screen::b#2 // 134.66666666666666
+char *init_screen::c
+char *init_screen::c#1 // 202.0
+char *init_screen::c#2 // 134.66666666666666
+char plot::$5 // 200002.0
+char plot::$6 // 200002.0
+char plot::$7 // 200002.0
+char plot::$8 // 200002.0
+char plot::$9 // 200002.0
+char *plot::plotter
+char *plot::plotter#0 // 150001.5
+char *plot::plotter_x
+char *plot::plotter_x#1 // 100001.0
+char *plot::plotter_x#2 // 40000.4
+unsigned int plot::plotter_y
+unsigned int plot::plotter_y#1 // 100001.0
+unsigned int plot::plotter_y#2 // 200002.0
+char plot::x
+char plot::x#0 // 28182.181818181816
+char plot::y
+char plot::y#0 // 30000.428571428572
+char plots::i
+char plots::i#1 // 20002.0
+char plots::i#2 // 10001.0
 
 Initial phi equivalence classes
 [ init_screen::b#2 init_screen::b#1 ]
@@ -646,30 +798,30 @@ Complete equivalence classes
 [ plot::plotter_y#2 ]
 [ plot::plotter#0 ]
 [ plot::$5 ]
-Allocated zp[1]:2 [ plot::$6 ]
-Allocated zp[1]:3 [ plot::$7 ]
-Allocated zp[1]:4 [ plot::$8 ]
-Allocated zp[1]:5 [ plot::$9 ]
-Allocated zp[2]:6 [ plot::plotter_y#2 ]
-Allocated zp[1]:8 [ plot::$5 ]
-Allocated zp[2]:9 [ plot::plotter#0 ]
-Allocated zp[2]:11 [ plot::plotter_x#1 ]
-Allocated zp[2]:13 [ plot::plotter_y#1 ]
-Allocated zp[2]:15 [ plot::plotter_x#2 ]
-Allocated zp[1]:17 [ plots::i#2 plots::i#1 ]
-Allocated zp[1]:18 [ plot::y#0 ]
-Allocated zp[1]:19 [ plot::x#0 ]
-Allocated zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ]
-Allocated zp[2]:22 [ init_screen::b#2 init_screen::b#1 ]
-Allocated zp[2]:24 [ init_screen::c#2 init_screen::c#1 ]
-Allocated zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
-Allocated zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ]
-Allocated zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ]
-Allocated zp[1]:29 [ init_plot_tables::$0 ]
-Allocated zp[1]:30 [ init_plot_tables::$6 ]
-Allocated zp[1]:31 [ init_plot_tables::$7 ]
-Allocated zp[1]:32 [ init_plot_tables::$8 ]
-Allocated zp[1]:33 [ init_plot_tables::$9 ]
+Allocated to zp[1]:002 (0x02) [ plot::$6 ] // 200002.0
+Allocated to zp[1]:003 (0x03) [ plot::$7 ] // 200002.0
+Allocated to zp[1]:004 (0x04) [ plot::$8 ] // 200002.0
+Allocated to zp[1]:005 (0x05) [ plot::$9 ] // 200002.0
+Allocated to zp[2]:006 (0x06) [ plot::plotter_y#2 ] // 200002.0
+Allocated to zp[1]:008 (0x08) [ plot::$5 ] // 200002.0
+Allocated to zp[2]:009 (0x09) [ plot::plotter#0 ] // 150001.5
+Allocated to zp[2]:011 (0x0b) [ plot::plotter_x#1 ] // 100001.0
+Allocated to zp[2]:013 (0x0d) [ plot::plotter_y#1 ] // 100001.0
+Allocated to zp[2]:015 (0x0f) [ plot::plotter_x#2 ] // 40000.4
+Allocated to zp[1]:017 (0x11) [ plots::i#2 plots::i#1 ] // 30003.0
+Allocated to zp[1]:018 (0x12) [ plot::y#0 ] // 30000.428571428572
+Allocated to zp[1]:019 (0x13) [ plot::x#0 ] // 28182.181818181816
+Allocated to zp[2]:020 (0x14) [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] // 366.125
+Allocated to zp[2]:022 (0x16) [ init_screen::b#2 init_screen::b#1 ] // 336.66666666666663
+Allocated to zp[2]:024 (0x18) [ init_screen::c#2 init_screen::c#1 ] // 336.66666666666663
+Allocated to zp[1]:026 (0x1a) [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] // 228.93333333333334
+Allocated to zp[1]:027 (0x1b) [ init_plot_tables::x#2 init_plot_tables::x#1 ] // 218.83333333333331
+Allocated to zp[1]:028 (0x1c) [ init_plot_tables::y#2 init_plot_tables::y#1 ] // 202.0
+Allocated to zp[1]:029 (0x1d) [ init_plot_tables::$0 ] // 202.0
+Allocated to zp[1]:030 (0x1e) [ init_plot_tables::$6 ] // 202.0
+Allocated to zp[1]:031 (0x1f) [ init_plot_tables::$7 ] // 202.0
+Allocated to zp[1]:032 (0x20) [ init_plot_tables::$8 ] // 202.0
+Allocated to zp[1]:033 (0x21) [ init_plot_tables::$9 ] // 50.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *BG_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *FGCOL = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -681,19 +833,19 @@ Statement [15] if(init_screen::c#2!=SCREEN+$400) goto init_screen::@4 [ init_scr
 Statement [17] *init_screen::c#2 = $14 [ init_screen::c#2 ] ( init_screen:4 [ init_screen::c#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [19] *init_screen::b#2 = 0 [ init_screen::b#2 ] ( init_screen:4 [ init_screen::b#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [25] plot_xhi[init_plot_tables::x#2] = byte1 BITMAP [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:027 (0x1b) [ init_plot_tables::x#2 init_plot_tables::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:026 (0x1a) [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ]
 Statement [26] plot_bit[init_plot_tables::x#2] = init_plot_tables::bits#3 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] ( init_plot_tables:6 [ init_plot_tables::x#2 init_plot_tables::bits#3 ] { }  ) always clobbers reg byte a 
 Statement [41] init_plot_tables::yoffs#1 = init_plot_tables::yoffs#2 + (unsigned int)$28*8 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] ( init_plot_tables:6 [ init_plot_tables::y#2 init_plot_tables::yoffs#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:028 (0x1c) [ init_plot_tables::y#2 init_plot_tables::y#1 ]
 Statement [57] plot::plotter_x#2 = plot::plotter_x#1 byte0= plot::$7 [ plot::x#0 plot::y#0 plot::plotter_x#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::y#0 plot::plotter_x#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ plots::i#2 plots::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:19 [ plot::x#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:18 [ plot::y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ plots::i#2 plots::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:019 (0x13) [ plot::x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:018 (0x12) [ plot::y#0 ]
 Statement [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9 [ plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter_x#2 plot::plotter_y#2 ] { }  ) always clobbers reg byte a 
 Statement [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2 [ plot::x#0 plot::plotter#0 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter#0 ] { }  ) always clobbers reg byte a 
 Statement [63] plot::$5 = *plot::plotter#0 | plot_bit[plot::x#0] [ plot::plotter#0 plot::$5 ] ( plots:9::plot:52 [ plots::i#2 plot::plotter#0 plot::$5 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:17 [ plots::i#2 plots::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:017 (0x11) [ plots::i#2 plots::i#1 ]
 Statement [64] *plot::plotter#0 = plot::$5 [ ] ( plots:9::plot:52 [ plots::i#2 ] { }  ) always clobbers reg byte y 
 Statement [0] *BG_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *FGCOL = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -714,75 +866,74 @@ Statement [61] plot::plotter_y#2 = plot::plotter_y#1 byte0= plot::$9 [ plot::x#0
 Statement [62] plot::plotter#0 = plot::plotter_x#2 + plot::plotter_y#2 [ plot::x#0 plot::plotter#0 ] ( plots:9::plot:52 [ plots::i#2 plot::x#0 plot::plotter#0 ] { }  ) always clobbers reg byte a 
 Statement [63] plot::$5 = *plot::plotter#0 | plot_bit[plot::x#0] [ plot::plotter#0 plot::$5 ] ( plots:9::plot:52 [ plots::i#2 plot::plotter#0 plot::$5 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [64] *plot::plotter#0 = plot::$5 [ ] ( plots:9::plot:52 [ plots::i#2 ] { }  ) always clobbers reg byte y 
-Potential registers zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] : zp[2]:22 , 
-Potential registers zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] : zp[2]:24 , 
-Potential registers zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ] : zp[1]:27 , reg byte x , reg byte y , 
-Potential registers zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] : zp[1]:26 , reg byte x , reg byte y , 
-Potential registers zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ] : zp[1]:28 , reg byte x , reg byte y , 
-Potential registers zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] : zp[2]:20 , 
-Potential registers zp[1]:17 [ plots::i#2 plots::i#1 ] : zp[1]:17 , reg byte x , 
-Potential registers zp[1]:29 [ init_plot_tables::$0 ] : zp[1]:29 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:33 [ init_plot_tables::$9 ] : zp[1]:33 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:30 [ init_plot_tables::$6 ] : zp[1]:30 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:31 [ init_plot_tables::$7 ] : zp[1]:31 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:32 [ init_plot_tables::$8 ] : zp[1]:32 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ plot::x#0 ] : zp[1]:19 , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ plot::y#0 ] : zp[1]:18 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ plot::$6 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:11 [ plot::plotter_x#1 ] : zp[2]:11 , 
-Potential registers zp[1]:3 [ plot::$7 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:15 [ plot::plotter_x#2 ] : zp[2]:15 , 
-Potential registers zp[1]:4 [ plot::$8 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:13 [ plot::plotter_y#1 ] : zp[2]:13 , 
-Potential registers zp[1]:5 [ plot::$9 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:6 [ plot::plotter_y#2 ] : zp[2]:6 , 
-Potential registers zp[2]:9 [ plot::plotter#0 ] : zp[2]:9 , 
-Potential registers zp[1]:8 [ plot::$5 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:022 (0x16) [ init_screen::b#2 init_screen::b#1 ] : zp[2]:022 (0x16) , 
+Potential registers zp[2]:024 (0x18) [ init_screen::c#2 init_screen::c#1 ] : zp[2]:024 (0x18) , 
+Potential registers zp[1]:027 (0x1b) [ init_plot_tables::x#2 init_plot_tables::x#1 ] : zp[1]:027 (0x1b) , reg byte x , reg byte y , 
+Potential registers zp[1]:026 (0x1a) [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] : zp[1]:026 (0x1a) , reg byte x , reg byte y , 
+Potential registers zp[1]:028 (0x1c) [ init_plot_tables::y#2 init_plot_tables::y#1 ] : zp[1]:028 (0x1c) , reg byte x , reg byte y , 
+Potential registers zp[2]:020 (0x14) [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] : zp[2]:020 (0x14) , 
+Potential registers zp[1]:017 (0x11) [ plots::i#2 plots::i#1 ] : zp[1]:017 (0x11) , reg byte x , 
+Potential registers zp[1]:029 (0x1d) [ init_plot_tables::$0 ] : zp[1]:029 (0x1d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:033 (0x21) [ init_plot_tables::$9 ] : zp[1]:033 (0x21) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:030 (0x1e) [ init_plot_tables::$6 ] : zp[1]:030 (0x1e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:031 (0x1f) [ init_plot_tables::$7 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:032 (0x20) [ init_plot_tables::$8 ] : zp[1]:032 (0x20) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:019 (0x13) [ plot::x#0 ] : zp[1]:019 (0x13) , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ plot::y#0 ] : zp[1]:018 (0x12) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ plot::$6 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:011 (0x0b) [ plot::plotter_x#1 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:003 (0x03) [ plot::$7 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:015 (0x0f) [ plot::plotter_x#2 ] : zp[2]:015 (0x0f) , 
+Potential registers zp[1]:004 (0x04) [ plot::$8 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:013 (0x0d) [ plot::plotter_y#1 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[1]:005 (0x05) [ plot::$9 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ plot::plotter_y#2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:009 (0x09) [ plot::plotter#0 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:008 (0x08) [ plot::$5 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 200,002: zp[1]:2 [ plot::$6 ] 200,002: zp[1]:3 [ plot::$7 ] 200,002: zp[1]:4 [ plot::$8 ] 200,002: zp[1]:5 [ plot::$9 ] 200,002: zp[2]:6 [ plot::plotter_y#2 ] 200,002: zp[1]:8 [ plot::$5 ] 150,001.5: zp[2]:9 [ plot::plotter#0 ] 100,001: zp[2]:11 [ plot::plotter_x#1 ] 100,001: zp[2]:13 [ plot::plotter_y#1 ] 40,000.4: zp[2]:15 [ plot::plotter_x#2 ] 30,000.43: zp[1]:18 [ plot::y#0 ] 28,182.18: zp[1]:19 [ plot::x#0 ] 
-Uplift Scope [plots] 30,003: zp[1]:17 [ plots::i#2 plots::i#1 ] 
-Uplift Scope [init_plot_tables] 366.12: zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] 228.93: zp[1]:26 [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] 218.83: zp[1]:27 [ init_plot_tables::x#2 init_plot_tables::x#1 ] 202: zp[1]:28 [ init_plot_tables::y#2 init_plot_tables::y#1 ] 202: zp[1]:29 [ init_plot_tables::$0 ] 202: zp[1]:30 [ init_plot_tables::$6 ] 202: zp[1]:31 [ init_plot_tables::$7 ] 202: zp[1]:32 [ init_plot_tables::$8 ] 50.5: zp[1]:33 [ init_plot_tables::$9 ] 
-Uplift Scope [init_screen] 336.67: zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] 336.67: zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] 
+Uplift Scope [plot] 200,002: zp[1]:002 (0x02) [ plot::$6 ] 200,002: zp[1]:003 (0x03) [ plot::$7 ] 200,002: zp[1]:004 (0x04) [ plot::$8 ] 200,002: zp[1]:005 (0x05) [ plot::$9 ] 200,002: zp[2]:006 (0x06) [ plot::plotter_y#2 ] 200,002: zp[1]:008 (0x08) [ plot::$5 ] 150,001.5: zp[2]:009 (0x09) [ plot::plotter#0 ] 100,001: zp[2]:011 (0x0b) [ plot::plotter_x#1 ] 100,001: zp[2]:013 (0x0d) [ plot::plotter_y#1 ] 40,000.4: zp[2]:015 (0x0f) [ plot::plotter_x#2 ] 30,000.43: zp[1]:018 (0x12) [ plot::y#0 ] 28,182.18: zp[1]:019 (0x13) [ plot::x#0 ] 
+Uplift Scope [plots] 30,003: zp[1]:017 (0x11) [ plots::i#2 plots::i#1 ] 
+Uplift Scope [init_plot_tables] 366.12: zp[2]:020 (0x14) [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] 228.93: zp[1]:026 (0x1a) [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] 218.83: zp[1]:027 (0x1b) [ init_plot_tables::x#2 init_plot_tables::x#1 ] 202: zp[1]:028 (0x1c) [ init_plot_tables::y#2 init_plot_tables::y#1 ] 202: zp[1]:029 (0x1d) [ init_plot_tables::$0 ] 202: zp[1]:030 (0x1e) [ init_plot_tables::$6 ] 202: zp[1]:031 (0x1f) [ init_plot_tables::$7 ] 202: zp[1]:032 (0x20) [ init_plot_tables::$8 ] 50.5: zp[1]:033 (0x21) [ init_plot_tables::$9 ] 
+Uplift Scope [init_screen] 336.67: zp[2]:022 (0x16) [ init_screen::b#2 init_screen::b#1 ] 336.67: zp[2]:024 (0x18) [ init_screen::c#2 init_screen::c#1 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [plot] best 10319 combination reg byte a [ plot::$6 ] reg byte a [ plot::$7 ] reg byte a [ plot::$8 ] reg byte a [ plot::$9 ] zp[2]:6 [ plot::plotter_y#2 ] zp[1]:8 [ plot::$5 ] zp[2]:9 [ plot::plotter#0 ] zp[2]:11 [ plot::plotter_x#1 ] zp[2]:13 [ plot::plotter_y#1 ] zp[2]:15 [ plot::plotter_x#2 ] zp[1]:18 [ plot::y#0 ] zp[1]:19 [ plot::x#0 ] 
+Uplifting [plot] best 10319 combination reg byte a [ plot::$6 ] reg byte a [ plot::$7 ] reg byte a [ plot::$8 ] reg byte a [ plot::$9 ] zp[2]:006 (0x06) [ plot::plotter_y#2 ] zp[1]:008 (0x08) [ plot::$5 ] zp[2]:009 (0x09) [ plot::plotter#0 ] zp[2]:011 (0x0b) [ plot::plotter_x#1 ] zp[2]:013 (0x0d) [ plot::plotter_y#1 ] zp[2]:015 (0x0f) [ plot::plotter_x#2 ] zp[1]:018 (0x12) [ plot::y#0 ] zp[1]:019 (0x13) [ plot::x#0 ] 
 Limited combination testing to 100 combinations of 9216 possible.
 Uplifting [plots] best 8819 combination reg byte x [ plots::i#2 plots::i#1 ] 
-Uplifting [init_plot_tables] best 8359 combination zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] reg byte y [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] reg byte x [ init_plot_tables::x#2 init_plot_tables::x#1 ] reg byte x [ init_plot_tables::y#2 init_plot_tables::y#1 ] reg byte a [ init_plot_tables::$0 ] zp[1]:30 [ init_plot_tables::$6 ] zp[1]:31 [ init_plot_tables::$7 ] zp[1]:32 [ init_plot_tables::$8 ] zp[1]:33 [ init_plot_tables::$9 ] 
+Uplifting [init_plot_tables] best 8359 combination zp[2]:020 (0x14) [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] reg byte y [ init_plot_tables::bits#3 init_plot_tables::bits#4 init_plot_tables::bits#1 ] reg byte x [ init_plot_tables::x#2 init_plot_tables::x#1 ] reg byte x [ init_plot_tables::y#2 init_plot_tables::y#1 ] reg byte a [ init_plot_tables::$0 ] zp[1]:030 (0x1e) [ init_plot_tables::$6 ] zp[1]:031 (0x1f) [ init_plot_tables::$7 ] zp[1]:032 (0x20) [ init_plot_tables::$8 ] zp[1]:033 (0x21) [ init_plot_tables::$9 ] 
 Limited combination testing to 100 combinations of 27648 possible.
-Uplifting [init_screen] best 8359 combination zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] 
+Uplifting [init_screen] best 8359 combination zp[2]:022 (0x16) [ init_screen::b#2 init_screen::b#1 ] zp[2]:024 (0x18) [ init_screen::c#2 init_screen::c#1 ] 
 Uplifting [main] best 8359 combination 
 Uplifting [] best 8359 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ plot::$5 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ plot::$5 ]
 Uplifting [plot] best 8353 combination reg byte a [ plot::$5 ] 
-Attempting to uplift remaining variables inzp[1]:18 [ plot::y#0 ]
-Uplifting [plot] best 8353 combination zp[1]:18 [ plot::y#0 ] 
-Attempting to uplift remaining variables inzp[1]:19 [ plot::x#0 ]
-Uplifting [plot] best 8353 combination zp[1]:19 [ plot::x#0 ] 
-Attempting to uplift remaining variables inzp[1]:30 [ init_plot_tables::$6 ]
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ plot::y#0 ]
+Uplifting [plot] best 8353 combination zp[1]:018 (0x12) [ plot::y#0 ] 
+Attempting to uplift remaining variables inzp[1]:019 (0x13) [ plot::x#0 ]
+Uplifting [plot] best 8353 combination zp[1]:019 (0x13) [ plot::x#0 ] 
+Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ init_plot_tables::$6 ]
 Uplifting [init_plot_tables] best 8293 combination reg byte a [ init_plot_tables::$6 ] 
-Attempting to uplift remaining variables inzp[1]:31 [ init_plot_tables::$7 ]
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ init_plot_tables::$7 ]
 Uplifting [init_plot_tables] best 8233 combination reg byte a [ init_plot_tables::$7 ] 
-Attempting to uplift remaining variables inzp[1]:32 [ init_plot_tables::$8 ]
+Attempting to uplift remaining variables inzp[1]:032 (0x20) [ init_plot_tables::$8 ]
 Uplifting [init_plot_tables] best 8173 combination reg byte a [ init_plot_tables::$8 ] 
-Attempting to uplift remaining variables inzp[1]:33 [ init_plot_tables::$9 ]
-Uplifting [init_plot_tables] best 8173 combination zp[1]:33 [ init_plot_tables::$9 ] 
-Coalescing zero page register [ zp[2]:11 [ plot::plotter_x#1 ] ] with [ zp[2]:15 [ plot::plotter_x#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:13 [ plot::plotter_y#1 ] ] with [ zp[2]:6 [ plot::plotter_y#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:11 [ plot::plotter_x#1 plot::plotter_x#2 ] ] with [ zp[2]:9 [ plot::plotter#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] ] with [ zp[2]:22 [ init_screen::b#2 init_screen::b#1 ] ]
-Coalescing zero page register [ zp[1]:19 [ plot::x#0 ] ] with [ zp[1]:33 [ init_plot_tables::$9 ] ]
-Coalescing zero page register [ zp[2]:11 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 ] ] with [ zp[2]:24 [ init_screen::c#2 init_screen::c#1 ] ]
-Coalescing zero page register [ zp[2]:13 [ plot::plotter_y#1 plot::plotter_y#2 ] ] with [ zp[2]:20 [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ] ]
-Allocated (was zp[2]:13) zp[2]:2 [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
-Allocated (was zp[2]:11) zp[2]:4 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ]
-Allocated (was zp[1]:18) zp[1]:6 [ plot::y#0 ]
-Allocated (was zp[1]:19) zp[1]:7 [ plot::x#0 init_plot_tables::$9 ]
+Attempting to uplift remaining variables inzp[1]:033 (0x21) [ init_plot_tables::$9 ]
+Uplifting [init_plot_tables] best 8173 combination zp[1]:033 (0x21) [ init_plot_tables::$9 ] 
+Coalescing zero page register [ zp[2]:011 (0x0b) [ plot::plotter_x#1 ] ] with [ zp[2]:015 (0x0f) [ plot::plotter_x#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:013 (0x0d) [ plot::plotter_y#1 ] ] with [ zp[2]:006 (0x06) [ plot::plotter_y#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:011 (0x0b) [ plot::plotter_x#1 plot::plotter_x#2 ] ] with [ zp[2]:009 (0x09) [ plot::plotter#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:020 (0x14) [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 ] ] with [ zp[2]:022 (0x16) [ init_screen::b#2 init_screen::b#1 ] ]
+Coalescing zero page register [ zp[1]:019 (0x13) [ plot::x#0 ] ] with [ zp[1]:033 (0x21) [ init_plot_tables::$9 ] ]
+Coalescing zero page register [ zp[2]:011 (0x0b) [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 ] ] with [ zp[2]:024 (0x18) [ init_screen::c#2 init_screen::c#1 ] ]
+Coalescing zero page register [ zp[2]:013 (0x0d) [ plot::plotter_y#1 plot::plotter_y#2 ] ] with [ zp[2]:020 (0x14) [ init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ] ]
+Re-allocated zp[2]:013 (0x0d) to zp[2]:002 (0x02) [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ] // 300705.7916666667
+Re-allocated zp[2]:011 (0x0b) to zp[2]:004 (0x04) [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ] // 290339.5666666667
+Re-allocated zp[1]:018 (0x12) to zp[1]:006 (0x06) [ plot::y#0 ] // 30000.428571428572
+Re-allocated zp[1]:019 (0x13) to zp[1]:007 (0x07) [ plot::x#0 init_plot_tables::$9 ] // 28232.681818181816
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitmap-plotter.prg", type="prg", segments="Program"]
@@ -792,11 +943,14 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const BMM = $20
-  .const DEN = $10
-  .const RSEL = 8
-  .const plots_cnt = 8
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label BMM = $20
+  .label DEN = $10
+  .label RSEL = 8
+  .label plots_cnt = 8
   .label BITMAP = $2000
   .label D011 = $d011
   .label RASTER = $d012
@@ -804,9 +958,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label BG_COLOR = $d020
   .label FGCOL = $d021
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *BG_COLOR = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta BG_COLOR
@@ -855,8 +1016,14 @@ main: {
     dec BG_COLOR
     jmp __b1
 }
+  // code segment
+.segment Code
   // init_screen
+// void init_screen()
 init_screen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label b = 2
     .label c = 4
     // [12] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
@@ -929,8 +1096,14 @@ init_screen: {
     // [12] phi init_screen::b#2 = init_screen::b#1 [phi:init_screen::@2->init_screen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // init_plot_tables
+// void init_plot_tables()
 init_plot_tables: {
+    // constants
+    // variables
+    // variables-zero-page
     .label init_plot_tables__9 = 7
     .label yoffs = 2
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
@@ -1049,8 +1222,14 @@ init_plot_tables: {
     // [45] return 
     rts
 }
+  // code segment
+.segment Code
   // plots
+// void plots()
 plots: {
+    // constants
+    // variables
+    // variables-zero-page
     // [47] phi from plots to plots::@1 [phi:plots->plots::@1]
   __b1_from_plots:
     // [47] phi plots::i#2 = 0 [phi:plots->plots::@1#0] -- vbuxx=vbuc1 
@@ -1086,9 +1265,14 @@ plots: {
     // [47] phi plots::i#2 = plots::i#1 [phi:plots::@3->plots::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__zp(7) char x, __zp(6) char y)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 7
     .label y = 6
     .label plotter_x = 4
@@ -1140,15 +1324,22 @@ plot: {
     // [65] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   plots_x: .byte $3c, $50, $6e, $50, $3c, $28, $a, $28
+.segment Data
   plots_y: .byte $a, $28, $3c, $50, $6e, $50, $3c, $28
+.segment Data
   plot_xlo: .fill $100, 0
+.segment Data
   plot_xhi: .fill $100, 0
+.segment Data
   plot_ylo: .fill $100, 0
+.segment Data
   plot_yhi: .fill $100, 0
+.segment Data
   plot_bit: .fill $100, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b3
@@ -1218,6 +1409,69 @@ Removing instruction jmp __b3
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *BG_COLOR = (char *) 53280
+__constant char * const BITMAP = (char *) 8192
+__constant char BMM = $20
+__constant char *D011 = (char *) 53265
+__constant char *D018 = (char *) 53272
+__constant char DEN = $10
+__constant char *FGCOL = (char *) 53281
+__constant char *RASTER = (char *) 53266
+__constant char RSEL = 8
+__constant char *SCREEN = (char *) 1024
+char init_plot_tables::$0 // reg byte a 202.0
+char init_plot_tables::$6 // reg byte a 202.0
+char init_plot_tables::$7 // reg byte a 202.0
+char init_plot_tables::$8 // reg byte a 202.0
+char init_plot_tables::$9 // zp[1]:007 (0x07) 50.5
+char init_plot_tables::bits
+char init_plot_tables::bits#1 // reg byte y 101.0
+char init_plot_tables::bits#3 // reg byte y 60.599999999999994
+char init_plot_tables::bits#4 // reg byte y 67.33333333333333
+char init_plot_tables::x
+char init_plot_tables::x#1 // reg byte x 151.5
+char init_plot_tables::x#2 // reg byte x 67.33333333333333
+char init_plot_tables::y
+char init_plot_tables::y#1 // reg byte x 151.5
+char init_plot_tables::y#2 // reg byte x 50.5
+char *init_plot_tables::yoffs
+char *init_plot_tables::yoffs#1 // yoffs zp[2]:002 (0x02) 202.0
+char *init_plot_tables::yoffs#2 // yoffs zp[2]:002 (0x02) 63.125
+char *init_plot_tables::yoffs#4 // yoffs zp[2]:002 (0x02) 101.0
+char *init_screen::b
+char *init_screen::b#1 // b zp[2]:002 (0x02) 202.0
+char *init_screen::b#2 // b zp[2]:002 (0x02) 134.66666666666666
+char *init_screen::c
+char *init_screen::c#1 // c zp[2]:004 (0x04) 202.0
+char *init_screen::c#2 // c zp[2]:004 (0x04) 134.66666666666666
+char plot::$5 // reg byte a 200002.0
+char plot::$6 // reg byte a 200002.0
+char plot::$7 // reg byte a 200002.0
+char plot::$8 // reg byte a 200002.0
+char plot::$9 // reg byte a 200002.0
+char *plot::plotter
+char *plot::plotter#0 // plotter zp[2]:004 (0x04) 150001.5
+char *plot::plotter_x
+char *plot::plotter_x#1 // plotter_x zp[2]:004 (0x04) 100001.0
+char *plot::plotter_x#2 // plotter_x zp[2]:004 (0x04) 40000.4
+unsigned int plot::plotter_y
+unsigned int plot::plotter_y#1 // plotter_y zp[2]:002 (0x02) 100001.0
+unsigned int plot::plotter_y#2 // plotter_y zp[2]:002 (0x02) 200002.0
+char plot::x
+char plot::x#0 // x zp[1]:007 (0x07) 28182.181818181816
+char plot::y
+char plot::y#0 // y zp[1]:006 (0x06) 30000.428571428572
+__constant const char plot_bit[$100] = { fill( $100, 0) }
+__constant const char plot_xhi[$100] = { fill( $100, 0) }
+__constant const char plot_xlo[$100] = { fill( $100, 0) }
+__constant const char plot_yhi[$100] = { fill( $100, 0) }
+__constant const char plot_ylo[$100] = { fill( $100, 0) }
+char plots::i
+char plots::i#1 // reg byte x 20002.0
+char plots::i#2 // reg byte x 10001.0
+__constant char plots_cnt = 8
+__constant char plots_x[] = { $3c, $50, $6e, $50, $3c, $28, $a, $28 }
+__constant char plots_y[] = { $a, $28, $3c, $50, $6e, $50, $3c, $28 }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1225,7 +1479,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 6531
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitmap-plotter.prg", type="prg", segments="Program"]
@@ -1235,11 +1488,14 @@ Score: 6531
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const BMM = $20
-  .const DEN = $10
-  .const RSEL = 8
-  .const plots_cnt = 8
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label BMM = $20
+  .label DEN = $10
+  .label RSEL = 8
+  .label plots_cnt = 8
   .label BITMAP = $2000
   .label D011 = $d011
   .label RASTER = $d012
@@ -1247,9 +1503,16 @@ Score: 6531
   .label BG_COLOR = $d020
   .label FGCOL = $d021
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *BG_COLOR = 0
     // [0] *BG_COLOR = 0 -- _deref_pbuc1=vbuc2 
     lda #0
@@ -1296,8 +1559,14 @@ main: {
     dec BG_COLOR
     jmp __b1
 }
+  // code segment
+.segment Code
   // init_screen
+// void init_screen()
 init_screen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label b = 2
     .label c = 4
     // [12] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
@@ -1369,8 +1638,14 @@ init_screen: {
     // [12] phi init_screen::b#2 = init_screen::b#1 [phi:init_screen::@2->init_screen::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // init_plot_tables
+// void init_plot_tables()
 init_plot_tables: {
+    // constants
+    // variables
+    // variables-zero-page
     .label init_plot_tables__9 = 7
     .label yoffs = 2
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
@@ -1483,8 +1758,14 @@ init_plot_tables: {
     // [45] return 
     rts
 }
+  // code segment
+.segment Code
   // plots
+// void plots()
 plots: {
+    // constants
+    // variables
+    // variables-zero-page
     // [47] phi from plots to plots::@1 [phi:plots->plots::@1]
     // [47] phi plots::i#2 = 0 [phi:plots->plots::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -1517,9 +1798,14 @@ plots: {
     // [47] phi plots::i#2 = plots::i#1 [phi:plots::@3->plots::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__zp(7) char x, __zp(6) char y)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label x = 7
     .label y = 6
     .label plotter_x = 4
@@ -1575,22 +1861,64 @@ plot: {
     // [65] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   plots_x: .byte $3c, $50, $6e, $50, $3c, $28, $a, $28
+.segment Data
   plots_y: .byte $a, $28, $3c, $50, $6e, $50, $3c, $28
+.segment Data
   plot_xlo: .fill $100, 0
+.segment Data
   plot_xhi: .fill $100, 0
+.segment Data
   plot_ylo: .fill $100, 0
+.segment Data
   plot_yhi: .fill $100, 0
+.segment Data
   plot_bit: .fill $100, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char init_plot_tables::$0 // reg byte a 202.0
+char init_plot_tables::$6 // reg byte a 202.0
+char init_plot_tables::$7 // reg byte a 202.0
+char init_plot_tables::$8 // reg byte a 202.0
+char init_plot_tables::$9 // zp[1]:007 (0x07) 50.5
+char init_plot_tables::bits#1 // reg byte y 101.0
+char init_plot_tables::bits#3 // reg byte y 60.599999999999994
+char init_plot_tables::bits#4 // reg byte y 67.33333333333333
+char init_plot_tables::x#1 // reg byte x 151.5
+char init_plot_tables::x#2 // reg byte x 67.33333333333333
+char init_plot_tables::y#1 // reg byte x 151.5
+char init_plot_tables::y#2 // reg byte x 50.5
+char *init_plot_tables::yoffs#1 // yoffs zp[2]:002 (0x02) 202.0
+char *init_plot_tables::yoffs#2 // yoffs zp[2]:002 (0x02) 63.125
+char *init_plot_tables::yoffs#4 // yoffs zp[2]:002 (0x02) 101.0
+char *init_screen::b#1 // b zp[2]:002 (0x02) 202.0
+char *init_screen::b#2 // b zp[2]:002 (0x02) 134.66666666666666
+char *init_screen::c#1 // c zp[2]:004 (0x04) 202.0
+char *init_screen::c#2 // c zp[2]:004 (0x04) 134.66666666666666
+char plot::$5 // reg byte a 200002.0
+char plot::$6 // reg byte a 200002.0
+char plot::$7 // reg byte a 200002.0
+char plot::$8 // reg byte a 200002.0
+char plot::$9 // reg byte a 200002.0
+char *plot::plotter#0 // plotter zp[2]:004 (0x04) 150001.5
+char *plot::plotter_x#1 // plotter_x zp[2]:004 (0x04) 100001.0
+char *plot::plotter_x#2 // plotter_x zp[2]:004 (0x04) 40000.4
+unsigned int plot::plotter_y#1 // plotter_y zp[2]:002 (0x02) 100001.0
+unsigned int plot::plotter_y#2 // plotter_y zp[2]:002 (0x02) 200002.0
+char plot::x#0 // x zp[1]:007 (0x07) 28182.181818181816
+char plot::y#0 // y zp[1]:006 (0x06) 30000.428571428572
+char plots::i#1 // reg byte x 20002.0
+char plots::i#2 // reg byte x 10001.0
 
-zp[1]:7 [ plot::x#0 init_plot_tables::$9 ]
-zp[1]:6 [ plot::y#0 ]
-zp[2]:4 [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ]
-zp[2]:2 [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
+zp[1]:007 (0x07) [ plot::x#0 init_plot_tables::$9 ]
+zp[1]:006 (0x06) [ plot::y#0 ]
+zp[2]:004 (0x04) [ plot::plotter_x#1 plot::plotter_x#2 plot::plotter#0 init_screen::c#2 init_screen::c#1 ]
+zp[2]:002 (0x02) [ plot::plotter_y#1 plot::plotter_y#2 init_plot_tables::yoffs#2 init_plot_tables::yoffs#4 init_plot_tables::yoffs#1 init_screen::b#2 init_screen::b#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+
+

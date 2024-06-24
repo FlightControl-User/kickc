@@ -24,6 +24,14 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_FOO_THING1 = 0
+__constant char OFFSET_STRUCT_FOO_THING2 = 1
+__loadstore struct foo bar = { thing1: 'a', thing2: 'b' }
+__constant char * const main::SCREEN = (char *)$400
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -54,6 +62,7 @@ Successful SSA optimization Pass2ConstantAdditionElimination
 Simplifying constant integer increment ++0
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -71,12 +80,14 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore struct foo bar = { thing1: 'a', thing2: 'b' }
+char main::i
 
 Initial phi equivalence classes
 Added variable bar to live range equivalence class [ bar ]
 Complete equivalence classes
 [ bar ]
-Allocated mem[2] [ bar ]
+Allocated to mem[2] [ bar ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *main::SCREEN = *((char *)&bar) [ bar ] (  [ bar ] { }  ) always clobbers reg byte a 
 Statement [1] *(main::SCREEN+1) = *((char *)&bar+OFFSET_STRUCT_FOO_THING2) [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -92,9 +103,6 @@ Uplifting [main] best 25 combination
 Uplifting [] best 25 combination mem[2] [ bar ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
-// Test a memory variable struct value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-memory-var-5.prg", type="prg", segments="Program"]
@@ -104,12 +112,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_FOO_THING2 = 1
+  // start-assembler
+  // File Comments
+// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
+// Test a memory variable struct value
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_FOO_THING2 = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = *((char *)&bar) -- _deref_pbuc1=_deref_pbuc2 
     lda bar
     sta SCREEN
@@ -122,9 +142,10 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bar: .byte 'a', 'b'
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -133,6 +154,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_FOO_THING2 = 1
+__loadstore struct foo bar = { thing1: 'a', thing2: 'b' } // mem[2]
+__constant char * const main::SCREEN = (char *) 1024
+char main::i
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -140,9 +165,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 22
 
-  // File Comments
-// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
-// Test a memory variable struct value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-memory-var-5.prg", type="prg", segments="Program"]
@@ -152,12 +174,24 @@ Score: 22
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_FOO_THING2 = 1
+  // start-assembler
+  // File Comments
+// Test declaring a variable as "memory", meaning it will be stored in memory and accessed through an implicit pointer (using load/store)
+// Test a memory variable struct value
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_FOO_THING2 = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[i++] = bar.thing1
     // [0] *main::SCREEN = *((char *)&bar) -- _deref_pbuc1=_deref_pbuc2 
     lda bar
@@ -171,12 +205,15 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bar: .byte 'a', 'b'
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

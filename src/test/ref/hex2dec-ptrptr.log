@@ -170,6 +170,94 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char DIGITS[] = "0123456789abcdef"
+char *cls::$0
+bool cls::$1
+char *cls::sc
+char *cls::sc#0
+char *cls::sc#1
+char *cls::sc#2
+__constant char *cls::screen = (char *)$400
+char *main::screen
+char *main::screen#0
+char *main::screen#1
+char *main::screen#2
+char *main::screen#3
+char *main::screen#4
+char *main::screen#5
+char *main::screen#6
+char *main::screen#7
+char *main::screen#8
+bool utoa16n::$0
+bool utoa16n::$1
+bool utoa16n::$2
+bool utoa16n::$3
+unsigned int **utoa16n::dst
+unsigned int **utoa16n::dst#0
+unsigned int **utoa16n::dst#1
+unsigned int **utoa16n::dst#2
+unsigned int **utoa16n::dst#3
+unsigned int **utoa16n::dst#4
+unsigned int **utoa16n::dst#5
+unsigned int **utoa16n::dst#6
+unsigned int **utoa16n::dst#7
+char utoa16n::nybble
+char utoa16n::nybble#0
+char utoa16n::nybble#1
+char utoa16n::nybble#2
+char utoa16n::nybble#3
+char utoa16n::nybble#4
+char utoa16n::nybble#5
+char utoa16n::nybble#6
+char utoa16n::nybble#7
+char utoa16n::return
+char utoa16n::return#0
+char utoa16n::return#1
+char utoa16n::return#2
+char utoa16n::return#3
+char utoa16n::return#4
+char utoa16n::return#5
+char utoa16n::return#6
+char utoa16n::return#7
+char utoa16n::return#8
+char utoa16n::return#9
+char utoa16n::started
+char utoa16n::started#0
+char utoa16n::started#1
+char utoa16n::started#2
+char utoa16n::started#3
+char utoa16n::started#4
+char utoa16n::started#5
+char utoa16n::started#6
+char utoa16n::started#7
+char utoa16n::started#8
+char utoa16w::$0
+char utoa16w::$1
+number utoa16w::$10
+char utoa16w::$2
+char utoa16w::$3
+number utoa16w::$4
+char utoa16w::$5
+char utoa16w::$6
+char utoa16w::$7
+char utoa16w::$8
+char utoa16w::$9
+__loadstore char * volatile utoa16w::dst
+char utoa16w::started
+char utoa16w::started#0
+char utoa16w::started#1
+char utoa16w::started#2
+char utoa16w::started#3
+unsigned int utoa16w::value
+unsigned int utoa16w::value#0
+unsigned int utoa16w::value#1
+unsigned int utoa16w::value#2
+unsigned int utoa16w::value#3
+unsigned int utoa16w::value#4
+unsigned int utoa16w::value#5
+unsigned int utoa16w::value#6
+unsigned int utoa16w::value#7
+unsigned int utoa16w::value#8
 
 Adding number conversion cast (unumber) 0 in utoa16w::value#0 = 0
 Adding number conversion cast (unumber) $28 in main::screen#1 = main::screen#5 + $28
@@ -385,7 +473,9 @@ Adding NOP phi() at start of utoa16n::@3
 Adding NOP phi() at start of utoa16n::@2
 CALL GRAPH
 Calls in [main] to cls:1 utoa16w:3 utoa16w:5 utoa16w:7 utoa16w:9 utoa16w:11 
+Calls in [cls] to 
 Calls in [utoa16w] to utoa16n:25 utoa16n:33 utoa16n:41 utoa16n:45 
+Calls in [utoa16n] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [20] cls::sc#3 = cls::sc#1
@@ -510,6 +600,35 @@ utoa16n::@return: scope:[utoa16n]  from utoa16n::@1 utoa16n::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char *cls::sc
+char *cls::sc#1 // 151.5
+char *cls::sc#2 // 151.5
+char *main::screen
+unsigned int **utoa16n::dst
+char utoa16n::nybble
+char utoa16n::nybble#0 // 22.0
+char utoa16n::nybble#1 // 11.0
+char utoa16n::nybble#2 // 11.0
+char utoa16n::nybble#3 // 22.0
+char utoa16n::nybble#4 // 49.2
+char utoa16n::return
+char utoa16n::return#0 // 22.0
+char utoa16n::return#1 // 22.0
+char utoa16n::return#4 // 32.0
+char utoa16n::started
+char utoa16n::started#1 // 22.0
+char utoa16n::started#2 // 22.0
+char utoa16n::started#7 // 41.0
+char utoa16w::$0 // 22.0
+char utoa16w::$3 // 22.0
+char utoa16w::$6 // 22.0
+char utoa16w::$9 // 22.0
+__loadstore char * volatile utoa16w::dst // 0.65625
+char utoa16w::started
+char utoa16w::started#1 // 7.333333333333333
+char utoa16w::started#2 // 7.333333333333333
+unsigned int utoa16w::value
+unsigned int utoa16w::value#5 // 2.75
 
 Initial phi equivalence classes
 [ cls::sc#2 cls::sc#1 ]
@@ -539,19 +658,19 @@ Complete equivalence classes
 [ utoa16w::started#2 ]
 [ utoa16w::$6 ]
 [ utoa16w::$9 ]
-Allocated zp[2]:2 [ cls::sc#2 cls::sc#1 ]
-Allocated zp[1]:4 [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
-Allocated zp[1]:5 [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ]
-Allocated zp[1]:6 [ utoa16w::$0 ]
-Allocated zp[1]:7 [ utoa16n::return#0 ]
-Allocated zp[1]:8 [ utoa16w::$3 ]
-Allocated zp[1]:9 [ utoa16n::return#1 ]
-Allocated zp[1]:10 [ utoa16w::$6 ]
-Allocated zp[1]:11 [ utoa16w::$9 ]
-Allocated zp[1]:12 [ utoa16w::started#1 ]
-Allocated zp[1]:13 [ utoa16w::started#2 ]
-Allocated zp[2]:14 [ utoa16w::value#5 ]
-Allocated zp[2]:16 [ utoa16w::dst ]
+Allocated to zp[2]:002 (0x02) [ cls::sc#2 cls::sc#1 ] // 303.0
+Allocated to zp[1]:004 (0x04) [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ] // 117.0
+Allocated to zp[1]:005 (0x05) [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ] // 115.2
+Allocated to zp[1]:006 (0x06) [ utoa16w::$0 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ utoa16n::return#0 ] // 22.0
+Allocated to zp[1]:008 (0x08) [ utoa16w::$3 ] // 22.0
+Allocated to zp[1]:009 (0x09) [ utoa16n::return#1 ] // 22.0
+Allocated to zp[1]:010 (0x0a) [ utoa16w::$6 ] // 22.0
+Allocated to zp[1]:011 (0x0b) [ utoa16w::$9 ] // 22.0
+Allocated to zp[1]:012 (0x0c) [ utoa16w::started#1 ] // 7.333333333333333
+Allocated to zp[1]:013 (0x0d) [ utoa16w::started#2 ] // 7.333333333333333
+Allocated to zp[2]:014 (0x0e) [ utoa16w::value#5 ] // 2.75
+Allocated to zp[2]:016 (0x10) [ utoa16w::dst ] // 0.65625
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] utoa16w::dst = (char *) 1024 [ utoa16w::dst ] (  [ utoa16w::dst ] { }  ) always clobbers reg byte a 
 Statement [4] utoa16w::dst = (char *) 1024+$28 [ utoa16w::dst ] (  [ utoa16w::dst ] { }  ) always clobbers reg byte a 
@@ -562,11 +681,11 @@ Statement [15] *cls::sc#2 = ' ' [ cls::sc#2 ] ( cls:1 [ cls::sc#2 ] { }  ) alway
 Statement [17] if(cls::sc#1!=cls::screen+$3e7+1) goto cls::@1 [ cls::sc#1 ] ( cls:1 [ cls::sc#1 ] { }  ) always clobbers reg byte a 
 Statement [21] utoa16n::nybble#0 = utoa16w::$0 >> 4 [ utoa16w::dst utoa16w::value#5 utoa16n::nybble#0 ] ( utoa16w:3 [ utoa16w::dst utoa16w::value#5 utoa16n::nybble#0 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:5 [ utoa16w::dst utoa16w::value#5 utoa16n::nybble#0 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:7 [ utoa16w::dst utoa16w::value#5 utoa16n::nybble#0 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:9 [ utoa16w::dst utoa16w::value#5 utoa16n::nybble#0 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:11 [ utoa16w::dst utoa16w::value#5 utoa16n::nybble#0 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  ) always clobbers reg byte a 
 Statement [32] utoa16n::nybble#2 = utoa16w::$6 >> 4 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] ( utoa16w:3 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:5 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:7 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:9 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:11 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ utoa16w::started#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ utoa16w::started#2 ]
 Statement [38] *utoa16w::dst = 0 [ ] ( utoa16w:3 [ ] { }  utoa16w:5 [ ] { }  utoa16w:7 [ ] { }  utoa16w:9 [ ] { }  utoa16w:11 [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [45] *(*(&utoa16w::dst)) = DIGITS[utoa16n::nybble#4] [ utoa16w::dst utoa16n::return#4 ] ( utoa16w:3::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:5::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:7::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:9::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:11::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:3::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:5::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:7::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:9::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:11::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:3::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:5::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:7::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:9::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:11::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:3::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:5::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:7::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:9::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:11::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
-Removing always clobbered register reg byte y as potential for zp[1]:4 [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:004 (0x04) [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ]
 Statement [2] utoa16w::dst = (char *) 1024 [ utoa16w::dst ] (  [ utoa16w::dst ] { }  ) always clobbers reg byte a 
 Statement [4] utoa16w::dst = (char *) 1024+$28 [ utoa16w::dst ] (  [ utoa16w::dst ] { }  ) always clobbers reg byte a 
 Statement [6] utoa16w::dst = (char *) 1024+$28+$28 [ utoa16w::dst ] (  [ utoa16w::dst ] { }  ) always clobbers reg byte a 
@@ -578,45 +697,43 @@ Statement [21] utoa16n::nybble#0 = utoa16w::$0 >> 4 [ utoa16w::dst utoa16w::valu
 Statement [32] utoa16n::nybble#2 = utoa16w::$6 >> 4 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] ( utoa16w:3 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:5 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:7 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:9 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:11 [ utoa16w::dst utoa16w::value#5 utoa16w::started#2 utoa16n::nybble#2 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  ) always clobbers reg byte a 
 Statement [38] *utoa16w::dst = 0 [ ] ( utoa16w:3 [ ] { }  utoa16w:5 [ ] { }  utoa16w:7 [ ] { }  utoa16w:9 [ ] { }  utoa16w:11 [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [45] *(*(&utoa16w::dst)) = DIGITS[utoa16n::nybble#4] [ utoa16w::dst utoa16n::return#4 ] ( utoa16w:3::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:5::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:7::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:9::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:11::utoa16n:22 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#0 = utoa16n::nybble#4 } { utoa16n::return#0 = utoa16n::return#4 } }  utoa16w:3::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:5::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:7::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:9::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:11::utoa16n:28 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#1 = utoa16n::nybble#4 } { utoa16n::started#1 = utoa16n::started#7 utoa16w::started#1 } { utoa16n::return#1 = utoa16n::return#4 } }  utoa16w:3::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:5::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:7::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:9::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:11::utoa16n:34 [ utoa16w::value#5 utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#2 = utoa16n::nybble#4 } { utoa16n::started#2 = utoa16n::started#7 utoa16w::started#2 } }  utoa16w:3::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:5::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:7::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:9::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  utoa16w:11::utoa16n:37 [ utoa16w::dst utoa16n::return#4 ] { { utoa16n::nybble#3 = utoa16n::nybble#4 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ cls::sc#2 cls::sc#1 ] : zp[2]:2 , 
-Potential registers zp[2]:14 [ utoa16w::value#5 ] : zp[2]:14 , 
-Potential registers zp[1]:5 [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ] : zp[1]:4 , reg byte x , 
-Potential registers zp[2]:16 [ utoa16w::dst ] : zp[2]:16 , 
-Potential registers zp[1]:6 [ utoa16w::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ utoa16n::return#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ utoa16w::started#1 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ utoa16w::$3 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ utoa16n::return#1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ utoa16w::started#2 ] : zp[1]:13 , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ utoa16w::$6 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ utoa16w::$9 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ cls::sc#2 cls::sc#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:014 (0x0e) [ utoa16w::value#5 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:005 (0x05) [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ] : zp[1]:004 (0x04) , reg byte x , 
+Potential registers zp[2]:016 (0x10) [ utoa16w::dst ] : zp[2]:016 (0x10) , 
+Potential registers zp[1]:006 (0x06) [ utoa16w::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ utoa16n::return#0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ utoa16w::started#1 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ utoa16w::$3 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ utoa16n::return#1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ utoa16w::started#2 ] : zp[1]:013 (0x0d) , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ utoa16w::$6 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ utoa16w::$9 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [cls] 303: zp[2]:2 [ cls::sc#2 cls::sc#1 ] 
-Uplift Scope [utoa16n] 117: zp[1]:4 [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ] 115.2: zp[1]:5 [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ] 22: zp[1]:7 [ utoa16n::return#0 ] 22: zp[1]:9 [ utoa16n::return#1 ] 
-Uplift Scope [utoa16w] 22: zp[1]:6 [ utoa16w::$0 ] 22: zp[1]:8 [ utoa16w::$3 ] 22: zp[1]:10 [ utoa16w::$6 ] 22: zp[1]:11 [ utoa16w::$9 ] 7.33: zp[1]:12 [ utoa16w::started#1 ] 7.33: zp[1]:13 [ utoa16w::started#2 ] 2.75: zp[2]:14 [ utoa16w::value#5 ] 0.66: zp[2]:16 [ utoa16w::dst ] 
+Uplift Scope [cls] 303: zp[2]:002 (0x02) [ cls::sc#2 cls::sc#1 ] 
+Uplift Scope [utoa16n] 117: zp[1]:004 (0x04) [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ] 115.2: zp[1]:005 (0x05) [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ] 22: zp[1]:007 (0x07) [ utoa16n::return#0 ] 22: zp[1]:009 (0x09) [ utoa16n::return#1 ] 
+Uplift Scope [utoa16w] 22: zp[1]:006 (0x06) [ utoa16w::$0 ] 22: zp[1]:008 (0x08) [ utoa16w::$3 ] 22: zp[1]:010 (0x0a) [ utoa16w::$6 ] 22: zp[1]:011 (0x0b) [ utoa16w::$9 ] 7.33: zp[1]:012 (0x0c) [ utoa16w::started#1 ] 7.33: zp[1]:013 (0x0d) [ utoa16w::started#2 ] 2.75: zp[2]:014 (0x0e) [ utoa16w::value#5 ] 0.66: zp[2]:016 (0x10) [ utoa16w::dst ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [cls] best 975 combination zp[2]:2 [ cls::sc#2 cls::sc#1 ] 
+Uplifting [cls] best 975 combination zp[2]:002 (0x02) [ cls::sc#2 cls::sc#1 ] 
 Uplifting [utoa16n] best 927 combination reg byte x [ utoa16n::return#4 utoa16n::started#7 utoa16n::started#1 utoa16n::started#2 ] reg byte a [ utoa16n::nybble#4 utoa16n::nybble#0 utoa16n::nybble#1 utoa16n::nybble#2 utoa16n::nybble#3 ] reg byte x [ utoa16n::return#0 ] reg byte x [ utoa16n::return#1 ] 
 Limited combination testing to 100 combinations of 128 possible.
-Uplifting [utoa16w] best 903 combination reg byte a [ utoa16w::$0 ] reg byte a [ utoa16w::$3 ] reg byte a [ utoa16w::$6 ] reg byte a [ utoa16w::$9 ] zp[1]:12 [ utoa16w::started#1 ] zp[1]:13 [ utoa16w::started#2 ] zp[2]:14 [ utoa16w::value#5 ] zp[2]:16 [ utoa16w::dst ] 
+Uplifting [utoa16w] best 903 combination reg byte a [ utoa16w::$0 ] reg byte a [ utoa16w::$3 ] reg byte a [ utoa16w::$6 ] reg byte a [ utoa16w::$9 ] zp[1]:012 (0x0c) [ utoa16w::started#1 ] zp[1]:013 (0x0d) [ utoa16w::started#2 ] zp[2]:014 (0x0e) [ utoa16w::value#5 ] zp[2]:016 (0x10) [ utoa16w::dst ] 
 Limited combination testing to 100 combinations of 3072 possible.
 Uplifting [main] best 903 combination 
 Uplifting [] best 903 combination 
-Attempting to uplift remaining variables inzp[1]:12 [ utoa16w::started#1 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ utoa16w::started#1 ]
 Uplifting [utoa16w] best 897 combination reg byte x [ utoa16w::started#1 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ utoa16w::started#2 ]
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ utoa16w::started#2 ]
 Uplifting [utoa16w] best 891 combination reg byte x [ utoa16w::started#2 ] 
-Coalescing zero page register [ zp[2]:14 [ utoa16w::value#5 ] ] with [ zp[2]:2 [ cls::sc#2 cls::sc#1 ] ]
-Allocated (was zp[2]:14) zp[2]:2 [ utoa16w::value#5 cls::sc#2 cls::sc#1 ]
-Allocated (was zp[2]:16) zp[2]:4 [ utoa16w::dst ]
+Coalescing zero page register [ zp[2]:014 (0x0e) [ utoa16w::value#5 ] ] with [ zp[2]:002 (0x02) [ cls::sc#2 cls::sc#1 ] ]
+Re-allocated zp[2]:014 (0x0e) to zp[2]:002 (0x02) [ utoa16w::value#5 cls::sc#2 cls::sc#1 ] // 305.75
+Re-allocated zp[2]:016 (0x10) to zp[2]:004 (0x04) [ utoa16w::dst ] // 0.65625
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Testing binary to hex conversion using pointer to pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="hex2dec-ptrptr.prg", type="prg", segments="Program"]
@@ -626,10 +743,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Testing binary to hex conversion using pointer to pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call cls
     // [13] phi from main to cls [phi:main->cls]
   cls_from_main:
@@ -725,9 +853,15 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // cls
+// void cls()
 cls: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [14] phi from cls to cls::@1 [phi:cls->cls::@1]
   __b1_from_cls:
@@ -765,10 +899,15 @@ cls: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // utoa16w
 // Hexadecimal utoa() for an unsigned int (16bits)
 // void utoa16w(__zp(2) unsigned int value, __zp(4) char * volatile dst)
 utoa16w: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 4
     .label value = 2
     // [20] utoa16w::$0 = byte1  utoa16w::value#5 -- vbuaa=_byte1_vwuz1 
@@ -847,10 +986,15 @@ utoa16w: {
     // [39] return 
     rts
 }
+  // code segment
+.segment Code
   // utoa16n
 // Hexadecimal utoa() for a single nybble
 // __register(X) char utoa16n(__register(A) char nybble, unsigned int **dst, __register(X) char started)
 utoa16n: {
+    // constants
+    // variables
+    // variables-zero-page
     // [41] if(utoa16n::nybble#4==0) goto utoa16n::@3 -- vbuaa_eq_0_then_la1 
     cmp #0
     beq __b3_from_utoa16n
@@ -896,11 +1040,12 @@ utoa16n: {
     // [47] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Digits used for utoa()
   DIGITS: .text "0123456789abcdef"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -963,6 +1108,37 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char DIGITS[] = "0123456789abcdef"
+char *cls::sc
+char *cls::sc#1 // sc zp[2]:002 (0x02) 151.5
+char *cls::sc#2 // sc zp[2]:002 (0x02) 151.5
+__constant char *cls::screen = (char *) 1024
+char *main::screen
+unsigned int **utoa16n::dst
+char utoa16n::nybble
+char utoa16n::nybble#0 // reg byte a 22.0
+char utoa16n::nybble#1 // reg byte a 11.0
+char utoa16n::nybble#2 // reg byte a 11.0
+char utoa16n::nybble#3 // reg byte a 22.0
+char utoa16n::nybble#4 // reg byte a 49.2
+char utoa16n::return
+char utoa16n::return#0 // reg byte x 22.0
+char utoa16n::return#1 // reg byte x 22.0
+char utoa16n::return#4 // reg byte x 32.0
+char utoa16n::started
+char utoa16n::started#1 // reg byte x 22.0
+char utoa16n::started#2 // reg byte x 22.0
+char utoa16n::started#7 // reg byte x 41.0
+char utoa16w::$0 // reg byte a 22.0
+char utoa16w::$3 // reg byte a 22.0
+char utoa16w::$6 // reg byte a 22.0
+char utoa16w::$9 // reg byte a 22.0
+__loadstore char * volatile utoa16w::dst // zp[2]:004 (0x04) 0.65625
+char utoa16w::started
+char utoa16w::started#1 // reg byte x 7.333333333333333
+char utoa16w::started#2 // reg byte x 7.333333333333333
+unsigned int utoa16w::value
+unsigned int utoa16w::value#5 // value zp[2]:002 (0x02) 2.75
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -970,8 +1146,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 751
 
-  // File Comments
-// Testing binary to hex conversion using pointer to pointer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="hex2dec-ptrptr.prg", type="prg", segments="Program"]
@@ -981,10 +1155,21 @@ Score: 751
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Testing binary to hex conversion using pointer to pointer
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // cls()
     // [1] call cls
     // [13] phi from main to cls [phi:main->cls]
@@ -1068,9 +1253,15 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // cls
+// void cls()
 cls: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [14] phi from cls to cls::@1 [phi:cls->cls::@1]
     // [14] phi cls::sc#2 = cls::screen [phi:cls->cls::@1#0] -- pbuz1=pbuc1 
@@ -1105,10 +1296,15 @@ cls: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // utoa16w
 // Hexadecimal utoa() for an unsigned int (16bits)
 // void utoa16w(__zp(2) unsigned int value, __zp(4) char * volatile dst)
 utoa16w: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 4
     .label value = 2
     // BYTE1(value)
@@ -1187,10 +1383,15 @@ utoa16w: {
     // [39] return 
     rts
 }
+  // code segment
+.segment Code
   // utoa16n
 // Hexadecimal utoa() for a single nybble
 // __register(X) char utoa16n(__register(A) char nybble, unsigned int **dst, __register(X) char started)
 utoa16n: {
+    // constants
+    // variables
+    // variables-zero-page
     // if(nybble!=0)
     // [41] if(utoa16n::nybble#4==0) goto utoa16n::@3 -- vbuaa_eq_0_then_la1 
     cmp #0
@@ -1231,16 +1432,40 @@ utoa16n: {
     // [47] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Digits used for utoa()
   DIGITS: .text "0123456789abcdef"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *cls::sc#1 // sc zp[2]:002 (0x02) 151.5
+char *cls::sc#2 // sc zp[2]:002 (0x02) 151.5
+char utoa16n::nybble#0 // reg byte a 22.0
+char utoa16n::nybble#1 // reg byte a 11.0
+char utoa16n::nybble#2 // reg byte a 11.0
+char utoa16n::nybble#3 // reg byte a 22.0
+char utoa16n::nybble#4 // reg byte a 49.2
+char utoa16n::return#0 // reg byte x 22.0
+char utoa16n::return#1 // reg byte x 22.0
+char utoa16n::return#4 // reg byte x 32.0
+char utoa16n::started#1 // reg byte x 22.0
+char utoa16n::started#2 // reg byte x 22.0
+char utoa16n::started#7 // reg byte x 41.0
+char utoa16w::$0 // reg byte a 22.0
+char utoa16w::$3 // reg byte a 22.0
+char utoa16w::$6 // reg byte a 22.0
+char utoa16w::$9 // reg byte a 22.0
+__loadstore char * volatile utoa16w::dst // zp[2]:004 (0x04) 0.65625
+char utoa16w::started#1 // reg byte x 7.333333333333333
+char utoa16w::started#2 // reg byte x 7.333333333333333
+unsigned int utoa16w::value#5 // value zp[2]:002 (0x02) 2.75
 
-zp[2]:2 [ utoa16w::value#5 cls::sc#2 cls::sc#1 ]
-zp[2]:4 [ utoa16w::dst ]
+zp[2]:002 (0x02) [ utoa16w::value#5 cls::sc#2 cls::sc#1 ]
+zp[2]:004 (0x04) [ utoa16w::dst ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

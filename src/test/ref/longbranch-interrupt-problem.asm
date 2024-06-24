@@ -1,4 +1,3 @@
-// Tests that long branch fixing works with interrupt exits (to $ea81)
   // Commodore 64 PRG executable file
 .file [name="longbranch-interrupt-problem.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,46 +6,97 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
+    // File Comments
+// Tests that long branch fixing works with interrupt exits (to $ea81)
+  // Global constants and variables
+
+    // constants
   .label BG_COLOR = $d020
   .label KERNEL_IRQ = $314
+
+    // variables
+
   .label col = 2
+    // code segment
 .segment Code
-__start: {
-    // volatile byte col = 0
-    lda #0
-    sta.z col
-    jsr main
-    rts
-}
-irq: {
-    // asm
-    lda $dc0d
-    // *BG_COLOR = col
-    lda.z col
-    sta BG_COLOR
-    // if(col!=0)
-    lda.z col
-    bne !__ea81+
-    jmp $ea81
-  !__ea81:
-    // col++;
-    inc.z col
-    // }
-    jmp $ea81
-}
+  // main
+// void main()
 main: {
-    // *KERNEL_IRQ = &irq
-    lda #<irq
-    sta KERNEL_IRQ
-    lda #>irq
-    sta KERNEL_IRQ+1
-  __b1:
-    // if(col>10)
-    lda.z col
-    cmp #$a+1
-    bcc __b1
-    // col = 0
-    lda #0
-    sta.z col
-    jmp __b1
+
+    // constants
+
+    // variables
+
+    // [10] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
+  lda #<irq
+  sta KERNEL_IRQ
+  lda #>irq
+  sta KERNEL_IRQ+1
+  // main::@1
+__b1:
+  // [11] if(col<$a+1) goto main::@1 -- vbuz1_lt_vbuc1_then_la1 
+  lda.z col
+  cmp #$a+1
+  bcc __b1
+  // main::@2
+  // [12] col = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z col
+  jmp __b1
 }
+
+    // code segment
+.segment Code
+  // irq
+// void irq()
+irq: {
+
+    // constants
+
+    // variables
+
+    // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
+  // asm { lda$dc0d  }
+  lda $dc0d
+  // [6] *BG_COLOR = col -- _deref_pbuc1=vbuz1 
+  lda.z col
+  sta BG_COLOR
+  // [7] if(col==0) goto irq::@return -- vbuz1_eq_0_then_la1 
+  lda.z col
+  bne !__ea81+
+  jmp $ea81
+!__ea81:
+  // irq::@1
+  // [8] col = ++ col -- vbuz1=_inc_vbuz1 
+  inc.z col
+  // irq::@return
+  // [9] return 
+  // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
+  jmp $ea81
+}
+
+    // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+
+    // constants
+
+    // variables
+
+    // __start::__init1
+  // [1] col = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z col
+  // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  // __start::@1
+  // [3] call main
+  jsr main
+  // __start::@return
+  // [4] return 
+  rts
+}
+
+    // File Data Internal or Ignore
+

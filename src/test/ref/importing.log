@@ -21,6 +21,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d021
+__constant const char RED = 2
+__constant char *main::screen = (char *)$400
 
 Adding number conversion cast (unumber) 1 in *main::screen = 1
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -38,6 +41,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -70,7 +74,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="importing.prg", type="prg", segments="Program"]
@@ -80,13 +83,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label RED = 2
   .label BG_COLOR = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::screen = 1 -- _deref_pbuc1=vbuc2 
     lda #1
     sta screen
@@ -99,7 +112,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -108,6 +122,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53281
+__constant const char RED = 2
+__constant char *main::screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -115,7 +132,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="importing.prg", type="prg", segments="Program"]
@@ -125,13 +141,23 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const RED = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label RED = 2
   .label BG_COLOR = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // *screen = 1
     // [0] *main::screen = 1 -- _deref_pbuc1=vbuc2 
     lda #1
@@ -145,10 +171,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

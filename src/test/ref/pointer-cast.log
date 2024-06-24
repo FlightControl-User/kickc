@@ -72,6 +72,48 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_UNSIGNED_INT = 2
+signed char *main::$0
+unsigned int *main::$1
+unsigned int *main::$10
+int *main::$11
+number main::$12
+number main::$13
+number main::$14
+number main::$15
+number main::$16
+number main::$17
+number main::$18
+number main::$19
+int *main::$2
+signed char *main::$20
+unsigned int *main::$21
+int *main::$22
+signed char *main::$23
+unsigned int *main::$24
+int *main::$25
+signed char *main::$26
+unsigned int *main::$27
+int *main::$28
+signed char *main::$29
+signed char *main::$3
+unsigned int *main::$30
+int *main::$31
+unsigned int *main::$4
+int *main::$5
+signed char *main::$6
+unsigned int *main::$7
+int *main::$8
+signed char *main::$9
+__constant signed char sb = -$29
+__constant signed char *sb_screen = (signed char *)$428
+__constant int sw = -$3000
+__constant int *sw_screen = (int *)$478
+__constant char ub = $29
+__constant char *ub_screen = (char *)$400
+__constant unsigned int uw = $3000
+__constant unsigned int *uw_screen = (unsigned int *)$450
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::$20 + 1
 Adding number conversion cast (unumber) 1 in main::$12 = 1 * SIZEOF_UNSIGNED_INT
@@ -247,6 +289,7 @@ Consolidated array index constant in *((unsigned int *)sw_screen+1*SIZEOF_UNSIGN
 Consolidated array index constant in *(sw_screen+2*SIZEOF_INT)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -307,8 +350,6 @@ Uplifting [main] best 153 combination
 Uplifting [] best 153 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests casting pointer types to other pointer types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-cast.prg", type="prg", segments="Program"]
@@ -318,20 +359,31 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_INT = 2
-  .const ub = $29
-  .const sb = -$29
-  .const uw = $3000
-  .const sw = -$3000
+  // start-assembler
+  // File Comments
+// Tests casting pointer types to other pointer types
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_INT = 2
+  .label ub = $29
+  .label sb = -$29
+  .label uw = $3000
+  .label sw = -$3000
   .label ub_screen = $400
   .label sb_screen = $428
   .label uw_screen = $450
   .label sw_screen = $478
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *ub_screen = ub -- _deref_pbuc1=vbuc2 
     lda #ub
     sta ub_screen
@@ -402,7 +454,8 @@ main: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -411,6 +464,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char SIZEOF_INT = 2
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant signed char sb = -$29
+__constant signed char *sb_screen = (signed char *) 1064
+__constant int sw = -$3000
+__constant int *sw_screen = (int *) 1144
+__constant char ub = $29
+__constant char *ub_screen = (char *) 1024
+__constant unsigned int uw = $3000
+__constant unsigned int *uw_screen = (unsigned int *) 1104
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -418,8 +481,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 150
 
-  // File Comments
-// Tests casting pointer types to other pointer types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-cast.prg", type="prg", segments="Program"]
@@ -429,20 +490,31 @@ Score: 150
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const SIZEOF_INT = 2
-  .const ub = $29
-  .const sb = -$29
-  .const uw = $3000
-  .const sw = -$3000
+  // start-assembler
+  // File Comments
+// Tests casting pointer types to other pointer types
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label SIZEOF_INT = 2
+  .label ub = $29
+  .label sb = -$29
+  .label uw = $3000
+  .label sw = -$3000
   .label ub_screen = $400
   .label sb_screen = $428
   .label uw_screen = $450
   .label sw_screen = $478
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *((byte*)ub_screen) = ub
     // [0] *ub_screen = ub -- _deref_pbuc1=vbuc2 
     lda #ub
@@ -528,10 +600,13 @@ main: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

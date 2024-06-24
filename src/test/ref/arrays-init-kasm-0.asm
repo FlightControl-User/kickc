@@ -1,4 +1,3 @@
-// Test initializing array using KickAssembler
   // Commodore 64 PRG executable file
 .file [name="arrays-init-kasm-0.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,17 +6,37 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Test initializing array using KickAssembler
+  // Global constants and variables
+
+    // constants
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[0] = SINTAB[0]
-    lda SINTAB
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = *SINTAB -- _deref_pbuc1=_deref_pbuc2 
+  lda SINTAB
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
 .segment Data
 // Sine table
 SINTAB:
 .fill 256, 128 + 128*sin(i*2*PI/256)
+
 

@@ -35,6 +35,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$1
+__constant char *main::SCREEN = (char *)$400
+char main::line
+char main::line#0
+char main::line#1
+char main::line#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -63,6 +69,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -82,6 +89,7 @@ main::@1: scope:[main]  from main main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::line
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -95,8 +103,6 @@ Uplifting [main] best 120 combination
 Uplifting [] best 120 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Problem with eliminating unused blocks/vars after the infinite loop (symbol line#2 not removed from symbol table)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unusedblockproblem.prg", type="prg", segments="Program"]
@@ -106,11 +112,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Problem with eliminating unused blocks/vars after the infinite loop (symbol line#2 not removed from symbol table)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -118,13 +135,16 @@ main: {
     inc SCREEN
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::SCREEN = (char *) 1024
+char main::line
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -132,8 +152,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 90
 
-  // File Comments
-// Problem with eliminating unused blocks/vars after the infinite loop (symbol line#2 not removed from symbol table)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unusedblockproblem.prg", type="prg", segments="Program"]
@@ -143,11 +161,22 @@ Score: 90
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Problem with eliminating unused blocks/vars after the infinite loop (symbol line#2 not removed from symbol table)
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // (*SCREEN)++;
@@ -155,10 +184,13 @@ main: {
     inc SCREEN
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

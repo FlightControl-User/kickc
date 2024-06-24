@@ -103,6 +103,68 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_UNSIGNED_INT = 2
+bool main::$2
+unsigned int *main::screen
+unsigned int *main::screen#0
+unsigned int *main::screen#1
+unsigned int *main::screen#2
+unsigned int *main::screen#3
+unsigned int *main::screen#4
+unsigned int *main::screen#5
+char main::y
+char main::y#0
+char main::y#1
+char main::y#2
+char main::y#3
+char main::y#4
+unsigned int main::z1
+unsigned int main::z1#0
+unsigned int main::z2
+unsigned int main::z2#0
+bool mul8u::$0
+number mul8u::$1
+bool mul8u::$2
+bool mul8u::$3
+unsigned int mul8u::$4
+char mul8u::$5
+unsigned int mul8u::$6
+char mul8u::a
+char mul8u::a#0
+char mul8u::a#1
+char mul8u::a#2
+char mul8u::a#3
+char mul8u::a#4
+char mul8u::a#5
+char mul8u::a#6
+char mul8u::a#7
+char mul8u::b
+char mul8u::b#0
+char mul8u::b#1
+char mul8u::b#2
+unsigned int mul8u::mb
+unsigned int mul8u::mb#0
+unsigned int mul8u::mb#1
+unsigned int mul8u::mb#2
+unsigned int mul8u::mb#3
+unsigned int mul8u::mb#4
+unsigned int mul8u::mb#5
+unsigned int mul8u::res
+unsigned int mul8u::res#0
+unsigned int mul8u::res#1
+unsigned int mul8u::res#2
+unsigned int mul8u::res#3
+unsigned int mul8u::res#4
+unsigned int mul8u::res#5
+unsigned int mul8u::res#6
+unsigned int mul8u::return
+unsigned int mul8u::return#0
+unsigned int mul8u::return#1
+unsigned int mul8u::return#2
+unsigned int mul8u::return#3
+unsigned int mul8u::return#4
+unsigned int mul8u::return#5
+unsigned int mul8u::return#6
 
 Adding number conversion cast (unumber) 0 in mul8u::$0 = mul8u::a#3 != 0
 Adding number conversion cast (unumber) 1 in mul8u::$1 = mul8u::a#4 & 1
@@ -208,6 +270,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of mul8u::@3
 CALL GRAPH
 Calls in [main] to mul8u:4 mul8u:10 
+Calls in [mul8u] to 
 
 Created 7 initial phi equivalence classes
 Coalesced [3] mul8u::a#8 = mul8u::a#1
@@ -287,6 +350,34 @@ mul8u::@3: scope:[mul8u]  from mul8u::@2 mul8u::@4
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int *main::screen
+unsigned int *main::screen#1 // 4.0
+unsigned int *main::screen#2 // 7.333333333333333
+char main::y
+char main::y#1 // 16.5
+char main::y#2 // 3.6666666666666665
+unsigned int main::z1
+unsigned int main::z1#0 // 22.0
+unsigned int main::z2
+unsigned int main::z2#0 // 22.0
+char mul8u::$1 // 20002.0
+char mul8u::a
+char mul8u::a#0 // 10001.0
+char mul8u::a#1 // 22.0
+char mul8u::a#2 // 22.0
+char mul8u::a#3 // 6684.166666666666
+char mul8u::a#6 // 123.0
+char mul8u::b
+unsigned int mul8u::mb
+unsigned int mul8u::mb#1 // 20002.0
+unsigned int mul8u::mb#2 // 4286.142857142857
+unsigned int mul8u::res
+unsigned int mul8u::res#1 // 20002.0
+unsigned int mul8u::res#2 // 4289.285714285714
+unsigned int mul8u::res#6 // 10001.0
+unsigned int mul8u::return
+unsigned int mul8u::return#2 // 22.0
+unsigned int mul8u::return#3 // 22.0
 
 Initial phi equivalence classes
 [ main::y#2 main::y#1 ]
@@ -310,28 +401,28 @@ Complete equivalence classes
 [ mul8u::return#3 ]
 [ main::z2#0 ]
 [ mul8u::$1 ]
-Allocated zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ]
-Allocated zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ]
-Allocated zp[1]:6 [ mul8u::$1 ]
-Allocated zp[1]:7 [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ]
-Allocated zp[2]:8 [ mul8u::return#2 ]
-Allocated zp[2]:10 [ main::z1#0 ]
-Allocated zp[2]:12 [ mul8u::return#3 ]
-Allocated zp[2]:14 [ main::z2#0 ]
-Allocated zp[1]:16 [ main::y#2 main::y#1 ]
-Allocated zp[2]:17 [ main::screen#1 main::screen#2 ]
+Allocated to zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] // 34292.28571428571
+Allocated to zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] // 24288.142857142855
+Allocated to zp[1]:006 (0x06) [ mul8u::$1 ] // 20002.0
+Allocated to zp[1]:007 (0x07) [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] // 16852.166666666664
+Allocated to zp[2]:008 (0x08) [ mul8u::return#2 ] // 22.0
+Allocated to zp[2]:010 (0x0a) [ main::z1#0 ] // 22.0
+Allocated to zp[2]:012 (0x0c) [ mul8u::return#3 ] // 22.0
+Allocated to zp[2]:014 (0x0e) [ main::z2#0 ] // 22.0
+Allocated to zp[1]:016 (0x10) [ main::y#2 main::y#1 ] // 20.166666666666668
+Allocated to zp[2]:017 (0x11) [ main::screen#1 main::screen#2 ] // 11.333333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] mul8u::return#2 = mul8u::res#2 [ main::y#2 main::screen#1 mul8u::return#2 ] (  [ main::y#2 main::screen#1 mul8u::return#2 ] { { mul8u::a#1 = mul8u::a#6 main::y#2 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:16 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:016 (0x10) [ main::y#2 main::y#1 ]
 Statement [5] main::z1#0 = mul8u::return#2 [ main::y#2 main::screen#1 main::z1#0 ] (  [ main::y#2 main::screen#1 main::z1#0 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [6] *main::screen#1 = main::z1#0 [ main::y#2 main::screen#1 ] (  [ main::y#2 main::screen#1 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:16 [ main::y#2 main::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:016 (0x10) [ main::y#2 main::y#1 ]
 Statement [9] mul8u::return#3 = mul8u::res#2 [ main::y#2 main::screen#1 mul8u::return#3 ] (  [ main::y#2 main::screen#1 mul8u::return#3 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [10] main::z2#0 = mul8u::return#3 [ main::y#2 main::screen#1 main::z2#0 ] (  [ main::y#2 main::screen#1 main::z2#0 ] { }  ) always clobbers reg byte a 
 Statement [11] main::screen#1[SIZEOF_UNSIGNED_INT] = main::z2#0 [ main::y#2 main::screen#1 ] (  [ main::y#2 main::screen#1 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [12] main::screen#2 = main::screen#1 + SIZEOF_UNSIGNED_INT+SIZEOF_UNSIGNED_INT [ main::y#2 main::screen#2 ] (  [ main::y#2 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [22] mul8u::res#1 = mul8u::res#2 + mul8u::mb#2 [ mul8u::a#3 mul8u::mb#2 mul8u::res#1 ] ( mul8u:3 [ main::y#2 main::screen#1 mul8u::a#3 mul8u::mb#2 mul8u::res#1 ] { { mul8u::a#1 = mul8u::a#6 main::y#2 } { mul8u::return#2 = mul8u::res#2 } }  mul8u:8 [ main::y#2 main::screen#1 mul8u::a#3 mul8u::mb#2 mul8u::res#1 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ]
 Statement [4] mul8u::return#2 = mul8u::res#2 [ main::y#2 main::screen#1 mul8u::return#2 ] (  [ main::y#2 main::screen#1 mul8u::return#2 ] { { mul8u::a#1 = mul8u::a#6 main::y#2 } { mul8u::return#2 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [5] main::z1#0 = mul8u::return#2 [ main::y#2 main::screen#1 main::z1#0 ] (  [ main::y#2 main::screen#1 main::z1#0 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [6] *main::screen#1 = main::z1#0 [ main::y#2 main::screen#1 ] (  [ main::y#2 main::screen#1 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a reg byte y 
@@ -341,38 +432,35 @@ Statement [11] main::screen#1[SIZEOF_UNSIGNED_INT] = main::z2#0 [ main::y#2 main
 Statement [12] main::screen#2 = main::screen#1 + SIZEOF_UNSIGNED_INT+SIZEOF_UNSIGNED_INT [ main::y#2 main::screen#2 ] (  [ main::y#2 main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [20] mul8u::$1 = mul8u::a#3 & 1 [ mul8u::res#2 mul8u::a#3 mul8u::mb#2 mul8u::$1 ] ( mul8u:3 [ main::y#2 main::screen#1 mul8u::res#2 mul8u::a#3 mul8u::mb#2 mul8u::$1 ] { { mul8u::a#1 = mul8u::a#6 main::y#2 } { mul8u::return#2 = mul8u::res#2 } }  mul8u:8 [ main::y#2 main::screen#1 mul8u::res#2 mul8u::a#3 mul8u::mb#2 mul8u::$1 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a 
 Statement [22] mul8u::res#1 = mul8u::res#2 + mul8u::mb#2 [ mul8u::a#3 mul8u::mb#2 mul8u::res#1 ] ( mul8u:3 [ main::y#2 main::screen#1 mul8u::a#3 mul8u::mb#2 mul8u::res#1 ] { { mul8u::a#1 = mul8u::a#6 main::y#2 } { mul8u::return#2 = mul8u::res#2 } }  mul8u:8 [ main::y#2 main::screen#1 mul8u::a#3 mul8u::mb#2 mul8u::res#1 ] { { mul8u::a#2 = mul8u::a#6 main::y#2 } { mul8u::return#3 = mul8u::res#2 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:16 [ main::y#2 main::y#1 ] : zp[1]:16 , reg byte x , 
-Potential registers zp[2]:17 [ main::screen#1 main::screen#2 ] : zp[2]:17 , 
-Potential registers zp[1]:7 [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] : zp[2]:4 , 
-Potential registers zp[2]:8 [ mul8u::return#2 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ main::z1#0 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ mul8u::return#3 ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ main::z2#0 ] : zp[2]:14 , 
-Potential registers zp[1]:6 [ mul8u::$1 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ main::y#2 main::y#1 ] : zp[1]:016 (0x10) , reg byte x , 
+Potential registers zp[2]:017 (0x11) [ main::screen#1 main::screen#2 ] : zp[2]:017 (0x11) , 
+Potential registers zp[1]:007 (0x07) [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:008 (0x08) [ mul8u::return#2 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ main::z1#0 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ mul8u::return#3 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ main::z2#0 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:006 (0x06) [ mul8u::$1 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [mul8u] 34,292.29: zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] 24,288.14: zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] 20,002: zp[1]:6 [ mul8u::$1 ] 16,852.17: zp[1]:7 [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] 22: zp[2]:8 [ mul8u::return#2 ] 22: zp[2]:12 [ mul8u::return#3 ] 
-Uplift Scope [main] 22: zp[2]:10 [ main::z1#0 ] 22: zp[2]:14 [ main::z2#0 ] 20.17: zp[1]:16 [ main::y#2 main::y#1 ] 11.33: zp[2]:17 [ main::screen#1 main::screen#2 ] 
+Uplift Scope [mul8u] 34,292.29: zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] 24,288.14: zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] 20,002: zp[1]:006 (0x06) [ mul8u::$1 ] 16,852.17: zp[1]:007 (0x07) [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] 22: zp[2]:008 (0x08) [ mul8u::return#2 ] 22: zp[2]:012 (0x0c) [ mul8u::return#3 ] 
+Uplift Scope [main] 22: zp[2]:010 (0x0a) [ main::z1#0 ] 22: zp[2]:014 (0x0e) [ main::z2#0 ] 20.17: zp[1]:016 (0x10) [ main::y#2 main::y#1 ] 11.33: zp[2]:017 (0x11) [ main::screen#1 main::screen#2 ] 
 Uplift Scope [] 
 
-Uplifting [mul8u] best 10004 combination zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ] reg byte a [ mul8u::$1 ] reg byte x [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] zp[2]:8 [ mul8u::return#2 ] zp[2]:12 [ mul8u::return#3 ] 
-Uplifting [main] best 10004 combination zp[2]:10 [ main::z1#0 ] zp[2]:14 [ main::z2#0 ] zp[1]:16 [ main::y#2 main::y#1 ] zp[2]:17 [ main::screen#1 main::screen#2 ] 
+Uplifting [mul8u] best 10004 combination zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ] reg byte a [ mul8u::$1 ] reg byte x [ mul8u::a#3 mul8u::a#6 mul8u::a#1 mul8u::a#2 mul8u::a#0 ] zp[2]:008 (0x08) [ mul8u::return#2 ] zp[2]:012 (0x0c) [ mul8u::return#3 ] 
+Uplifting [main] best 10004 combination zp[2]:010 (0x0a) [ main::z1#0 ] zp[2]:014 (0x0e) [ main::z2#0 ] zp[1]:016 (0x10) [ main::y#2 main::y#1 ] zp[2]:017 (0x11) [ main::screen#1 main::screen#2 ] 
 Uplifting [] best 10004 combination 
-Attempting to uplift remaining variables inzp[1]:16 [ main::y#2 main::y#1 ]
-Uplifting [main] best 10004 combination zp[1]:16 [ main::y#2 main::y#1 ] 
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] ] with [ zp[2]:8 [ mul8u::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 ] ] with [ zp[2]:12 [ mul8u::return#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 ] ] with [ zp[2]:10 [ main::z1#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 main::z1#0 ] ] with [ zp[2]:14 [ main::z2#0 ] ] - score: 1
-Allocated (was zp[1]:16) zp[1]:6 [ main::y#2 main::y#1 ]
-Allocated (was zp[2]:17) zp[2]:7 [ main::screen#1 main::screen#2 ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ main::y#2 main::y#1 ]
+Uplifting [main] best 10004 combination zp[1]:016 (0x10) [ main::y#2 main::y#1 ] 
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 ] ] with [ zp[2]:008 (0x08) [ mul8u::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 ] ] with [ zp[2]:012 (0x0c) [ mul8u::return#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 ] ] with [ zp[2]:010 (0x0a) [ main::z1#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 main::z1#0 ] ] with [ zp[2]:014 (0x0e) [ main::z2#0 ] ] - score: 1
+Re-allocated zp[1]:016 (0x10) to zp[1]:006 (0x06) [ main::y#2 main::y#1 ] // 20.166666666666668
+Re-allocated zp[2]:017 (0x11) to zp[2]:007 (0x07) [ main::screen#1 main::screen#2 ] // 11.333333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// Simple binary multiplication implementation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="robozzle64-label-problem.prg", type="prg", segments="Program"]
@@ -382,11 +470,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+/// @file
+/// Simple binary multiplication implementation
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label z1 = 2
     .label screen = 7
     .label z2 = 2
@@ -467,10 +567,15 @@ main: {
     // [15] return 
     rts
 }
+  // code segment
+.segment Code
   // mul8u
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
 // __zp(2) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mb = 4
     .label res = 2
     .label return = 2
@@ -538,7 +643,8 @@ mul8u: {
     // [17] phi mul8u::a#3 = mul8u::a#0 [phi:mul8u::@3->mul8u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -573,6 +679,35 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char SIZEOF_UNSIGNED_INT = 2
+unsigned int *main::screen
+unsigned int *main::screen#1 // screen zp[2]:007 (0x07) 4.0
+unsigned int *main::screen#2 // screen zp[2]:007 (0x07) 7.333333333333333
+char main::y
+char main::y#1 // y zp[1]:006 (0x06) 16.5
+char main::y#2 // y zp[1]:006 (0x06) 3.6666666666666665
+unsigned int main::z1
+unsigned int main::z1#0 // z1 zp[2]:002 (0x02) 22.0
+unsigned int main::z2
+unsigned int main::z2#0 // z2 zp[2]:002 (0x02) 22.0
+char mul8u::$1 // reg byte a 20002.0
+char mul8u::a
+char mul8u::a#0 // reg byte x 10001.0
+char mul8u::a#1 // reg byte x 22.0
+char mul8u::a#2 // reg byte x 22.0
+char mul8u::a#3 // reg byte x 6684.166666666666
+char mul8u::a#6 // reg byte x 123.0
+char mul8u::b
+unsigned int mul8u::mb
+unsigned int mul8u::mb#1 // mb zp[2]:004 (0x04) 20002.0
+unsigned int mul8u::mb#2 // mb zp[2]:004 (0x04) 4286.142857142857
+unsigned int mul8u::res
+unsigned int mul8u::res#1 // res zp[2]:002 (0x02) 20002.0
+unsigned int mul8u::res#2 // res zp[2]:002 (0x02) 4289.285714285714
+unsigned int mul8u::res#6 // res zp[2]:002 (0x02) 10001.0
+unsigned int mul8u::return
+unsigned int mul8u::return#2 // return zp[2]:002 (0x02) 22.0
+unsigned int mul8u::return#3 // return zp[2]:002 (0x02) 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -580,9 +715,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 7974
 
-  // File Comments
-/// @file
-/// Simple binary multiplication implementation
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="robozzle64-label-problem.prg", type="prg", segments="Program"]
@@ -592,11 +724,23 @@ Score: 7974
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+/// @file
+/// Simple binary multiplication implementation
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label z1 = 2
     .label screen = 7
     .label z2 = 2
@@ -674,10 +818,15 @@ main: {
     // [15] return 
     rts
 }
+  // code segment
+.segment Code
   // mul8u
 // Perform binary multiplication of two unsigned 8-bit chars into a 16-bit unsigned int
 // __zp(2) unsigned int mul8u(__register(X) char a, char b)
 mul8u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mb = 4
     .label res = 2
     .label return = 2
@@ -741,14 +890,36 @@ mul8u: {
     // [17] phi mul8u::a#3 = mul8u::a#0 [phi:mul8u::@3->mul8u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int *main::screen#1 // screen zp[2]:007 (0x07) 4.0
+unsigned int *main::screen#2 // screen zp[2]:007 (0x07) 7.333333333333333
+char main::y#1 // y zp[1]:006 (0x06) 16.5
+char main::y#2 // y zp[1]:006 (0x06) 3.6666666666666665
+unsigned int main::z1#0 // z1 zp[2]:002 (0x02) 22.0
+unsigned int main::z2#0 // z2 zp[2]:002 (0x02) 22.0
+char mul8u::$1 // reg byte a 20002.0
+char mul8u::a#0 // reg byte x 10001.0
+char mul8u::a#1 // reg byte x 22.0
+char mul8u::a#2 // reg byte x 22.0
+char mul8u::a#3 // reg byte x 6684.166666666666
+char mul8u::a#6 // reg byte x 123.0
+unsigned int mul8u::mb#1 // mb zp[2]:004 (0x04) 20002.0
+unsigned int mul8u::mb#2 // mb zp[2]:004 (0x04) 4286.142857142857
+unsigned int mul8u::res#1 // res zp[2]:002 (0x02) 20002.0
+unsigned int mul8u::res#2 // res zp[2]:002 (0x02) 4289.285714285714
+unsigned int mul8u::res#6 // res zp[2]:002 (0x02) 10001.0
+unsigned int mul8u::return#2 // return zp[2]:002 (0x02) 22.0
+unsigned int mul8u::return#3 // return zp[2]:002 (0x02) 22.0
 
-zp[1]:6 [ main::y#2 main::y#1 ]
-zp[2]:7 [ main::screen#1 main::screen#2 ]
-zp[2]:2 [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 main::z1#0 main::z2#0 ]
-zp[2]:4 [ mul8u::mb#2 mul8u::mb#1 ]
+zp[1]:006 (0x06) [ main::y#2 main::y#1 ]
+zp[2]:007 (0x07) [ main::screen#1 main::screen#2 ]
+zp[2]:002 (0x02) [ mul8u::res#2 mul8u::res#6 mul8u::res#1 mul8u::return#2 mul8u::return#3 main::z1#0 main::z2#0 ]
+zp[2]:004 (0x04) [ mul8u::mb#2 mul8u::mb#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+
+

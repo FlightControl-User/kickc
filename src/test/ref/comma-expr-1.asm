@@ -1,4 +1,3 @@
-// Tests simple comma-expression (in parenthesis)
   // Commodore 64 PRG executable file
 .file [name="comma-expr-1.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,14 +6,34 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Tests simple comma-expression (in parenthesis)
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .const b = 3
-    .const c = b+1
-    .label SCREEN = $400
-    // SCREEN[1,0] = c
-    lda #c
-    sta SCREEN
-    // }
-    rts
+
+    // constants
+  .const b = 3
+  .const c = b+1
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *main::SCREEN = main::c#0 -- _deref_pbuc1=vbuc2 
+  lda #c
+  sta SCREEN
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

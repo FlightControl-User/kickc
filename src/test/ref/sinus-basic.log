@@ -376,6 +376,192 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+char *addMEMtoFAC::mem
+char *addMEMtoFAC::mem#0
+char *addMEMtoFAC::mem#1
+char addMEMtoFAC::prepareMEM1_$0
+char addMEMtoFAC::prepareMEM1_$1
+unsigned int addMEMtoFAC::prepareMEM1_mem
+unsigned int addMEMtoFAC::prepareMEM1_mem#0
+unsigned int addMEMtoFAC::prepareMEM1_mem#1
+char *divMEMbyFAC::mem
+char *divMEMbyFAC::mem#0
+char *divMEMbyFAC::mem#1
+char divMEMbyFAC::prepareMEM1_$0
+char divMEMbyFAC::prepareMEM1_$1
+unsigned int divMEMbyFAC::prepareMEM1_mem
+unsigned int divMEMbyFAC::prepareMEM1_mem#0
+unsigned int divMEMbyFAC::prepareMEM1_mem#1
+unsigned int getFAC::return
+unsigned int getFAC::return#0
+unsigned int getFAC::return#1
+unsigned int getFAC::return#2
+unsigned int getFAC::return#3
+unsigned int getFAC::return#4
+unsigned int getFAC::w
+unsigned int getFAC::w#0
+unsigned int main::$11
+bool main::$14
+__constant char main::f_127[] = { 0, 0, 0, 0, 0 }
+__constant char * const main::f_2pi = (char *)$e2e5
+__constant char main::f_i[] = { 0, 0, 0, 0, 0 }
+char main::i
+char main::i#0
+char main::i#1
+char main::i#10
+char main::i#11
+char main::i#12
+char main::i#13
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char main::i#6
+char main::i#7
+char main::i#8
+char main::i#9
+__constant char * const memHi = (char *)$ff
+__constant char * const memLo = (char *)$fe
+char *mulFACbyMEM::mem
+char *mulFACbyMEM::mem#0
+char *mulFACbyMEM::mem#1
+char *mulFACbyMEM::mem#2
+char mulFACbyMEM::prepareMEM1_$0
+char mulFACbyMEM::prepareMEM1_$1
+unsigned int mulFACbyMEM::prepareMEM1_mem
+unsigned int mulFACbyMEM::prepareMEM1_mem#0
+unsigned int mulFACbyMEM::prepareMEM1_mem#1
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char print_char::ch#2
+char *print_char_cursor
+char *print_char_cursor#0
+char *print_char_cursor#1
+char *print_char_cursor#10
+char *print_char_cursor#11
+char *print_char_cursor#12
+char *print_char_cursor#13
+char *print_char_cursor#14
+char *print_char_cursor#15
+char *print_char_cursor#16
+char *print_char_cursor#17
+char *print_char_cursor#18
+char *print_char_cursor#19
+char *print_char_cursor#2
+char *print_char_cursor#20
+char *print_char_cursor#21
+char *print_char_cursor#22
+char *print_char_cursor#23
+char *print_char_cursor#24
+char *print_char_cursor#25
+char *print_char_cursor#26
+char *print_char_cursor#27
+char *print_char_cursor#28
+char *print_char_cursor#29
+char *print_char_cursor#3
+char *print_char_cursor#30
+char *print_char_cursor#31
+char *print_char_cursor#32
+char *print_char_cursor#33
+char *print_char_cursor#34
+char *print_char_cursor#35
+char *print_char_cursor#36
+char *print_char_cursor#37
+char *print_char_cursor#38
+char *print_char_cursor#39
+char *print_char_cursor#4
+char *print_char_cursor#40
+char *print_char_cursor#41
+char *print_char_cursor#42
+char *print_char_cursor#43
+char *print_char_cursor#44
+char *print_char_cursor#45
+char *print_char_cursor#46
+char *print_char_cursor#47
+char *print_char_cursor#48
+char *print_char_cursor#5
+char *print_char_cursor#6
+char *print_char_cursor#7
+char *print_char_cursor#8
+char *print_char_cursor#9
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0
+char *print_line_cursor#1
+char *print_line_cursor#10
+char *print_line_cursor#11
+char *print_line_cursor#12
+char *print_line_cursor#13
+char *print_line_cursor#14
+char *print_line_cursor#15
+char *print_line_cursor#16
+char *print_line_cursor#17
+char *print_line_cursor#18
+char *print_line_cursor#19
+char *print_line_cursor#2
+char *print_line_cursor#20
+char *print_line_cursor#21
+char *print_line_cursor#22
+char *print_line_cursor#23
+char *print_line_cursor#24
+char *print_line_cursor#25
+char *print_line_cursor#26
+char *print_line_cursor#27
+char *print_line_cursor#28
+char *print_line_cursor#29
+char *print_line_cursor#3
+char *print_line_cursor#30
+char *print_line_cursor#4
+char *print_line_cursor#5
+char *print_line_cursor#6
+char *print_line_cursor#7
+char *print_line_cursor#8
+char *print_line_cursor#9
+char *print_ln::$0
+bool print_ln::$1
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+char print_uchar::$0
+number print_uchar::$2
+char print_uchar::b
+char print_uchar::b#0
+char print_uchar::b#1
+char print_uchar::b#2
+char print_uchar::b#3
+char print_uint::$0
+char print_uint::$2
+unsigned int print_uint::w
+unsigned int print_uint::w#0
+unsigned int print_uint::w#1
+unsigned int print_uint::w#2
+char setFAC::prepareMEM1_$0
+char setFAC::prepareMEM1_$1
+unsigned int setFAC::prepareMEM1_mem
+unsigned int setFAC::prepareMEM1_mem#0
+unsigned int setFAC::prepareMEM1_mem#1
+unsigned int setFAC::w
+unsigned int setFAC::w#0
+unsigned int setFAC::w#1
+unsigned int setFAC::w#2
+unsigned int setFAC::w#3
+char *setMEMtoFAC::mem
+char *setMEMtoFAC::mem#0
+char *setMEMtoFAC::mem#1
+char *setMEMtoFAC::mem#2
+char setMEMtoFAC::prepareMEM1_$0
+char setMEMtoFAC::prepareMEM1_$1
+unsigned int setMEMtoFAC::prepareMEM1_mem
+unsigned int setMEMtoFAC::prepareMEM1_mem#0
+unsigned int setMEMtoFAC::prepareMEM1_mem#1
 
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#7 + $28
 Adding number conversion cast (unumber) 4 in print_uchar::$0 = print_uchar::b#2 >> 4
@@ -546,8 +732,18 @@ Adding NOP phi() at start of print_ln::@2
 Adding NOP phi() at start of print_uchar::@2
 CALL GRAPH
 Calls in [main] to setFAC:1 divFACby10:3 setMEMtoFAC:5 setFAC:10 mulFACbyMEM:12 setMEMtoFAC:14 setFAC:16 divMEMbyFAC:18 sinFAC:20 mulFACbyMEM:22 addMEMtoFAC:24 getFAC:26 print_uint:29 print_ln:31 
+Calls in [setFAC] to 
+Calls in [divFACby10] to 
+Calls in [setMEMtoFAC] to 
+Calls in [mulFACbyMEM] to 
+Calls in [divMEMbyFAC] to 
+Calls in [sinFAC] to 
+Calls in [addMEMtoFAC] to 
+Calls in [getFAC] to 
 Calls in [print_uint] to print_uchar:79 print_uchar:83 
+Calls in [print_ln] to 
 Calls in [print_uchar] to print_char:98 print_char:103 
+Calls in [print_char] to 
 
 Created 11 initial phi equivalence classes
 Coalesced [9] setFAC::prepareMEM1_mem#2 = setFAC::w#1
@@ -834,6 +1030,56 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
+char *addMEMtoFAC::mem
+unsigned int addMEMtoFAC::prepareMEM1_mem
+char *divMEMbyFAC::mem
+unsigned int divMEMbyFAC::prepareMEM1_mem
+unsigned int getFAC::return
+unsigned int getFAC::return#0 // 37.33333333333333
+unsigned int getFAC::return#2 // 22.0
+unsigned int getFAC::w
+char main::i
+char main::i#1 // 11.0
+char main::i#10 // 0.9166666666666666
+char *mulFACbyMEM::mem
+char *mulFACbyMEM::mem#2
+char mulFACbyMEM::prepareMEM1_$0 // 202.0
+char mulFACbyMEM::prepareMEM1_$1 // 202.0
+unsigned int mulFACbyMEM::prepareMEM1_mem
+char print_char::ch
+char print_char::ch#0 // 2002.0
+char print_char::ch#1 // 2002.0
+char print_char::ch#2 // 12003.0
+char *print_char_cursor
+char *print_char_cursor#24 // 11002.0
+char *print_char_cursor#25 // 1241.4117647058824
+char *print_char_cursor#33 // 401.0
+char *print_char_cursor#34 // 5.090909090909091
+char *print_char_cursor#53 // 22.0
+char *print_line_cursor
+char *print_line_cursor#0 // 4289.285714285714
+char *print_line_cursor#15 // 4.666666666666666
+char *print_line_cursor#7 // 20103.0
+char *print_screen
+char print_uchar::$0 // 2002.0
+char print_uchar::$2 // 2002.0
+char print_uchar::b
+char print_uchar::b#0 // 202.0
+char print_uchar::b#1 // 202.0
+char print_uchar::b#2 // 551.0
+unsigned int print_uint::w
+unsigned int print_uint::w#0 // 71.0
+char setFAC::prepareMEM1_$0 // 202.0
+char setFAC::prepareMEM1_$1 // 202.0
+unsigned int setFAC::prepareMEM1_mem
+unsigned int setFAC::prepareMEM1_mem#0 // 71.0
+unsigned int setFAC::w
+unsigned int setFAC::w#1 // 22.0
+char *setMEMtoFAC::mem
+char *setMEMtoFAC::mem#2
+char setMEMtoFAC::prepareMEM1_$0 // 202.0
+char setMEMtoFAC::prepareMEM1_$1 // 202.0
+unsigned int setMEMtoFAC::prepareMEM1_mem
 
 Initial phi equivalence classes
 [ main::i#10 main::i#1 ]
@@ -875,34 +1121,34 @@ Complete equivalence classes
 [ getFAC::return#0 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ]
-Allocated zp[1]:4 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-Allocated zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
-Allocated zp[1]:7 [ print_uchar::$0 ]
-Allocated zp[1]:8 [ print_uchar::$2 ]
-Allocated zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[1]:10 [ setFAC::prepareMEM1_$0 ]
-Allocated zp[1]:11 [ setFAC::prepareMEM1_$1 ]
-Allocated zp[1]:12 [ setMEMtoFAC::prepareMEM1_$0 ]
-Allocated zp[1]:13 [ setMEMtoFAC::prepareMEM1_$1 ]
-Allocated zp[1]:14 [ mulFACbyMEM::prepareMEM1_$0 ]
-Allocated zp[1]:15 [ mulFACbyMEM::prepareMEM1_$1 ]
-Allocated zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ]
-Allocated zp[2]:18 [ print_uint::w#0 ]
-Allocated zp[2]:20 [ getFAC::return#0 ]
-Allocated zp[2]:22 [ getFAC::return#2 ]
-Allocated zp[1]:24 [ main::i#10 main::i#1 ]
-Allocated zp[2]:25 [ setMEMtoFAC::mem#2 ]
-Allocated zp[2]:27 [ mulFACbyMEM::mem#2 ]
+Allocated to zp[2]:002 (0x02) [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] // 24396.95238095238
+Allocated to zp[1]:004 (0x04) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] // 16007.0
+Allocated to zp[2]:005 (0x05) [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] // 12671.502673796793
+Allocated to zp[1]:007 (0x07) [ print_uchar::$0 ] // 2002.0
+Allocated to zp[1]:008 (0x08) [ print_uchar::$2 ] // 2002.0
+Allocated to zp[1]:009 (0x09) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 955.0
+Allocated to zp[1]:010 (0x0a) [ setFAC::prepareMEM1_$0 ] // 202.0
+Allocated to zp[1]:011 (0x0b) [ setFAC::prepareMEM1_$1 ] // 202.0
+Allocated to zp[1]:012 (0x0c) [ setMEMtoFAC::prepareMEM1_$0 ] // 202.0
+Allocated to zp[1]:013 (0x0d) [ setMEMtoFAC::prepareMEM1_$1 ] // 202.0
+Allocated to zp[1]:014 (0x0e) [ mulFACbyMEM::prepareMEM1_$0 ] // 202.0
+Allocated to zp[1]:015 (0x0f) [ mulFACbyMEM::prepareMEM1_$1 ] // 202.0
+Allocated to zp[2]:016 (0x10) [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] // 93.0
+Allocated to zp[2]:018 (0x12) [ print_uint::w#0 ] // 71.0
+Allocated to zp[2]:020 (0x14) [ getFAC::return#0 ] // 37.33333333333333
+Allocated to zp[2]:022 (0x16) [ getFAC::return#2 ] // 22.0
+Allocated to zp[1]:024 (0x18) [ main::i#10 main::i#1 ] // 11.916666666666666
+Allocated to zp[2]:025 (0x19) [ setMEMtoFAC::mem#2 ] // 0.0
+Allocated to zp[2]:027 (0x1b) [ mulFACbyMEM::mem#2 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] setFAC::w#1 = (unsigned int)main::i#10 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] { { setFAC::prepareMEM1_mem#0 = setFAC::w#1 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:24 [ main::i#10 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:024 (0x18) [ main::i#10 main::i#1 ]
 Statement [25] getFAC::return#2 = getFAC::return#0 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
 Statement [26] print_uint::w#0 = getFAC::return#2 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] { { print_uint::w#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
 Statement [33] print_char_cursor#53 = print_line_cursor#0 [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] (  [ main::i#1 print_char_cursor#53 print_line_cursor#0 ] { }  ) always clobbers reg byte a 
 Statement asm { ldymemLo ldamemHi jsr$b391  } always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:24 [ main::i#10 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:24 [ main::i#10 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:024 (0x18) [ main::i#10 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:024 (0x18) [ main::i#10 main::i#1 ]
 Statement asm { jsr$bafe  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldxmemLo ldymemHi jsr$bbd4  } always clobbers reg byte a reg byte x reg byte y 
 Statement asm { ldamemLo ldymemHi jsr$ba28  } always clobbers reg byte a reg byte x reg byte y 
@@ -918,10 +1164,10 @@ Statement [70] getFAC::return#0 = *memHi w= *memLo [ getFAC::return#0 ] ( getFAC
 Statement [79] print_line_cursor#0 = print_line_cursor#7 + $28 [ print_line_cursor#0 print_char_cursor#25 ] ( print_ln:29 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
 Statement [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#25 ] ( print_ln:29 [ main::i#10 print_line_cursor#0 print_char_cursor#25 ] { }  ) always clobbers reg byte a 
 Statement [83] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [86] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#25 print_uchar::$2 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [91] *print_char_cursor#24 = print_char::ch#2 [ print_char_cursor#24 ] ( print_uint:27::print_uchar:73::print_char:85 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75::print_char:85 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:73::print_char:88 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75::print_char:88 [ main::i#10 print_line_cursor#15 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:009 (0x09) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [7] setFAC::w#1 = (unsigned int)main::i#10 [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 setFAC::w#1 ] { { setFAC::prepareMEM1_mem#0 = setFAC::w#1 } }  ) always clobbers reg byte a 
 Statement [25] getFAC::return#2 = getFAC::return#0 [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 getFAC::return#2 ] { { getFAC::return#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
 Statement [26] print_uint::w#0 = getFAC::return#2 [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] (  [ main::i#10 print_char_cursor#34 print_line_cursor#15 print_uint::w#0 ] { { print_uint::w#0 = getFAC::return#2 } }  ) always clobbers reg byte a 
@@ -945,36 +1191,36 @@ Statement [80] if(print_line_cursor#0<print_char_cursor#25) goto print_ln::@1 [ 
 Statement [83] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#33 print_uchar::$0 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [86] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#25 print_uchar::$2 ] ( print_uint:27::print_uchar:73 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75 [ main::i#10 print_line_cursor#15 print_char_cursor#25 print_uchar::$2 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [91] *print_char_cursor#24 = print_char::ch#2 [ print_char_cursor#24 ] ( print_uint:27::print_uchar:73::print_char:85 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#34 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:75::print_char:85 [ main::i#10 print_line_cursor#15 print_uchar::b#2 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#0 = print_char::ch#2 } }  print_uint:27::print_uchar:73::print_char:88 [ main::i#10 print_line_cursor#15 print_uint::w#0 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#0 = print_uchar::b#2 } { print_char_cursor#33 = print_char_cursor#34 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#24 = print_char_cursor#25 } }  print_uint:27::print_uchar:75::print_char:88 [ main::i#10 print_line_cursor#15 print_char_cursor#24 ] { { print_uint::w#0 = getFAC::return#2 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#24 = print_char_cursor#33 print_char_cursor#25 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Potential registers zp[1]:24 [ main::i#10 main::i#1 ] : zp[1]:24 , 
-Potential registers zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] : zp[2]:16 , 
-Potential registers zp[2]:25 [ setMEMtoFAC::mem#2 ] : zp[2]:25 , 
-Potential registers zp[2]:27 [ mulFACbyMEM::mem#2 ] : zp[2]:27 , 
-Potential registers zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] : zp[2]:2 , 
-Potential registers zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:9 , reg byte x , 
-Potential registers zp[1]:4 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] : zp[2]:5 , 
-Potential registers zp[2]:22 [ getFAC::return#2 ] : zp[2]:22 , 
-Potential registers zp[2]:18 [ print_uint::w#0 ] : zp[2]:18 , 
-Potential registers zp[1]:10 [ setFAC::prepareMEM1_$0 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ setFAC::prepareMEM1_$1 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ setMEMtoFAC::prepareMEM1_$0 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ setMEMtoFAC::prepareMEM1_$1 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ mulFACbyMEM::prepareMEM1_$0 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ mulFACbyMEM::prepareMEM1_$1 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:20 [ getFAC::return#0 ] : zp[2]:20 , 
-Potential registers zp[1]:7 [ print_uchar::$0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ print_uchar::$2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:024 (0x18) [ main::i#10 main::i#1 ] : zp[1]:024 (0x18) , 
+Potential registers zp[2]:016 (0x10) [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:025 (0x19) [ setMEMtoFAC::mem#2 ] : zp[2]:025 (0x19) , 
+Potential registers zp[2]:027 (0x1b) [ mulFACbyMEM::mem#2 ] : zp[2]:027 (0x1b) , 
+Potential registers zp[2]:002 (0x02) [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:009 (0x09) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:009 (0x09) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:022 (0x16) [ getFAC::return#2 ] : zp[2]:022 (0x16) , 
+Potential registers zp[2]:018 (0x12) [ print_uint::w#0 ] : zp[2]:018 (0x12) , 
+Potential registers zp[1]:010 (0x0a) [ setFAC::prepareMEM1_$0 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ setFAC::prepareMEM1_$1 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ setMEMtoFAC::prepareMEM1_$0 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ setMEMtoFAC::prepareMEM1_$1 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ mulFACbyMEM::prepareMEM1_$0 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ mulFACbyMEM::prepareMEM1_$1 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:020 (0x14) [ getFAC::return#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[1]:007 (0x07) [ print_uchar::$0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ print_uchar::$2 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 24,396.95: zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] 12,671.5: zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 
-Uplift Scope [print_char] 16,007: zp[1]:4 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [print_uchar] 2,002: zp[1]:7 [ print_uchar::$0 ] 2,002: zp[1]:8 [ print_uchar::$2 ] 955: zp[1]:9 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [setFAC] 202: zp[1]:10 [ setFAC::prepareMEM1_$0 ] 202: zp[1]:11 [ setFAC::prepareMEM1_$1 ] 93: zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
-Uplift Scope [setMEMtoFAC] 202: zp[1]:12 [ setMEMtoFAC::prepareMEM1_$0 ] 202: zp[1]:13 [ setMEMtoFAC::prepareMEM1_$1 ] 0: zp[2]:25 [ setMEMtoFAC::mem#2 ] 
-Uplift Scope [mulFACbyMEM] 202: zp[1]:14 [ mulFACbyMEM::prepareMEM1_$0 ] 202: zp[1]:15 [ mulFACbyMEM::prepareMEM1_$1 ] 0: zp[2]:27 [ mulFACbyMEM::mem#2 ] 
-Uplift Scope [print_uint] 71: zp[2]:18 [ print_uint::w#0 ] 
-Uplift Scope [getFAC] 37.33: zp[2]:20 [ getFAC::return#0 ] 22: zp[2]:22 [ getFAC::return#2 ] 
-Uplift Scope [main] 11.92: zp[1]:24 [ main::i#10 main::i#1 ] 
+Uplift Scope [] 24,396.95: zp[2]:002 (0x02) [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] 12,671.5: zp[2]:005 (0x05) [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 
+Uplift Scope [print_char] 16,007: zp[1]:004 (0x04) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [print_uchar] 2,002: zp[1]:007 (0x07) [ print_uchar::$0 ] 2,002: zp[1]:008 (0x08) [ print_uchar::$2 ] 955: zp[1]:009 (0x09) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [setFAC] 202: zp[1]:010 (0x0a) [ setFAC::prepareMEM1_$0 ] 202: zp[1]:011 (0x0b) [ setFAC::prepareMEM1_$1 ] 93: zp[2]:016 (0x10) [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
+Uplift Scope [setMEMtoFAC] 202: zp[1]:012 (0x0c) [ setMEMtoFAC::prepareMEM1_$0 ] 202: zp[1]:013 (0x0d) [ setMEMtoFAC::prepareMEM1_$1 ] 0: zp[2]:025 (0x19) [ setMEMtoFAC::mem#2 ] 
+Uplift Scope [mulFACbyMEM] 202: zp[1]:014 (0x0e) [ mulFACbyMEM::prepareMEM1_$0 ] 202: zp[1]:015 (0x0f) [ mulFACbyMEM::prepareMEM1_$1 ] 0: zp[2]:027 (0x1b) [ mulFACbyMEM::mem#2 ] 
+Uplift Scope [print_uint] 71: zp[2]:018 (0x12) [ print_uint::w#0 ] 
+Uplift Scope [getFAC] 37.33: zp[2]:020 (0x14) [ getFAC::return#0 ] 22: zp[2]:022 (0x16) [ getFAC::return#2 ] 
+Uplift Scope [main] 11.92: zp[1]:024 (0x18) [ main::i#10 main::i#1 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
 Uplift Scope [addMEMtoFAC] 
@@ -982,38 +1228,33 @@ Uplift Scope [divMEMbyFAC]
 Uplift Scope [sinFAC] 
 Uplift Scope [divFACby10] 
 
-Uplifting [] best 6433 combination zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] zp[2]:5 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 
+Uplifting [] best 6433 combination zp[2]:002 (0x02) [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ] zp[2]:005 (0x05) [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] 
 Uplifting [print_char] best 6424 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
 Uplifting [print_uchar] best 6406 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [setFAC] best 6394 combination reg byte a [ setFAC::prepareMEM1_$0 ] reg byte a [ setFAC::prepareMEM1_$1 ] zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
-Uplifting [setMEMtoFAC] best 6382 combination reg byte a [ setMEMtoFAC::prepareMEM1_$0 ] reg byte a [ setMEMtoFAC::prepareMEM1_$1 ] zp[2]:25 [ setMEMtoFAC::mem#2 ] 
-Uplifting [mulFACbyMEM] best 6370 combination reg byte a [ mulFACbyMEM::prepareMEM1_$0 ] reg byte a [ mulFACbyMEM::prepareMEM1_$1 ] zp[2]:27 [ mulFACbyMEM::mem#2 ] 
-Uplifting [print_uint] best 6370 combination zp[2]:18 [ print_uint::w#0 ] 
-Uplifting [getFAC] best 6370 combination zp[2]:20 [ getFAC::return#0 ] zp[2]:22 [ getFAC::return#2 ] 
-Uplifting [main] best 6370 combination zp[1]:24 [ main::i#10 main::i#1 ] 
+Uplifting [setFAC] best 6394 combination reg byte a [ setFAC::prepareMEM1_$0 ] reg byte a [ setFAC::prepareMEM1_$1 ] zp[2]:016 (0x10) [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] 
+Uplifting [setMEMtoFAC] best 6382 combination reg byte a [ setMEMtoFAC::prepareMEM1_$0 ] reg byte a [ setMEMtoFAC::prepareMEM1_$1 ] zp[2]:025 (0x19) [ setMEMtoFAC::mem#2 ] 
+Uplifting [mulFACbyMEM] best 6370 combination reg byte a [ mulFACbyMEM::prepareMEM1_$0 ] reg byte a [ mulFACbyMEM::prepareMEM1_$1 ] zp[2]:027 (0x1b) [ mulFACbyMEM::mem#2 ] 
+Uplifting [print_uint] best 6370 combination zp[2]:018 (0x12) [ print_uint::w#0 ] 
+Uplifting [getFAC] best 6370 combination zp[2]:020 (0x14) [ getFAC::return#0 ] zp[2]:022 (0x16) [ getFAC::return#2 ] 
+Uplifting [main] best 6370 combination zp[1]:024 (0x18) [ main::i#10 main::i#1 ] 
 Uplifting [print_ln] best 6370 combination 
 Uplifting [RADIX] best 6370 combination 
 Uplifting [addMEMtoFAC] best 6370 combination 
 Uplifting [divMEMbyFAC] best 6370 combination 
 Uplifting [sinFAC] best 6370 combination 
 Uplifting [divFACby10] best 6370 combination 
-Attempting to uplift remaining variables inzp[1]:24 [ main::i#10 main::i#1 ]
-Uplifting [main] best 6370 combination zp[1]:24 [ main::i#10 main::i#1 ] 
-Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 ] ] with [ zp[2]:18 [ print_uint::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 ] ] with [ zp[2]:20 [ getFAC::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:25 [ setMEMtoFAC::mem#2 ] ] with [ zp[2]:16 [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
-Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 ] ] with [ zp[2]:27 [ mulFACbyMEM::mem#2 ] ]
-Coalescing zero page register [ zp[2]:22 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 ] ] with [ zp[2]:25 [ setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
-Allocated (was zp[2]:5) zp[2]:4 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
-Allocated (was zp[2]:22) zp[2]:6 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ]
-Allocated (was zp[1]:24) zp[1]:8 [ main::i#10 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ main::i#10 main::i#1 ]
+Uplifting [main] best 6370 combination zp[1]:024 (0x18) [ main::i#10 main::i#1 ] 
+Coalescing zero page register [ zp[2]:022 (0x16) [ getFAC::return#2 ] ] with [ zp[2]:018 (0x12) [ print_uint::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:022 (0x16) [ getFAC::return#2 print_uint::w#0 ] ] with [ zp[2]:020 (0x14) [ getFAC::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:025 (0x19) [ setMEMtoFAC::mem#2 ] ] with [ zp[2]:016 (0x10) [ setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
+Coalescing zero page register [ zp[2]:022 (0x16) [ getFAC::return#2 print_uint::w#0 getFAC::return#0 ] ] with [ zp[2]:027 (0x1b) [ mulFACbyMEM::mem#2 ] ]
+Coalescing zero page register [ zp[2]:022 (0x16) [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 ] ] with [ zp[2]:025 (0x19) [ setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ] ]
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ] // 12671.502673796793
+Re-allocated zp[2]:022 (0x16) to zp[2]:006 (0x06) [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ] // 223.33333333333331
+Re-allocated zp[1]:024 (0x18) to zp[1]:008 (0x08) [ main::i#10 main::i#1 ] // 11.916666666666666
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sinus-basic.prg", type="prg", segments="Program"]
@@ -1023,17 +1264,31 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   // Zeropage addresses used to hold lo/hi-bytes of addresses of float numbers in MEM
   .label memLo = $fe
   .label memHi = $ff
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_line_cursor = 2
   .label print_char_cursor = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label f_2pi = $e2e5
+    // variables
+    // variables-zero-page
     .label i = 8
     // [1] call setFAC
     // [34] phi from main to setFAC [phi:main->setFAC]
@@ -1226,14 +1481,19 @@ main: {
     jmp __b1
   .segment Data
     f_i: .byte 0, 0, 0, 0, 0
+  .segment Data
     f_127: .byte 0, 0, 0, 0, 0
 }
+  // code segment
 .segment Code
   // setFAC
 // FAC = unsigned int
 // Set the FAC (floating point accumulator) to the integer value of a 16bit unsigned int
 // void setFAC(__zp(6) unsigned int w)
 setFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     .label prepareMEM1_mem = 6
     .label w = 6
     jmp prepareMEM1
@@ -1261,10 +1521,16 @@ setFAC: {
     // [40] return 
     rts
 }
+  // code segment
+.segment Code
   // divFACby10
 // FAC = FAC/10
 // Set FAC to FAC divided by 10
+// void divFACby10()
 divFACby10: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { jsr$bafe  }
     jsr $bafe
     jmp __breturn
@@ -1273,12 +1539,17 @@ divFACby10: {
     // [42] return 
     rts
 }
+  // code segment
+.segment Code
   // setMEMtoFAC
 // MEM = FAC
 // Stores the value of the FAC to memory
 // Stores 5 chars (means it is necessary to allocate 5 chars to avoid clobbering other data using eg. char[] mem = {0, 0, 0, 0, 0};)
 // void setMEMtoFAC(__zp(6) char *mem)
 setMEMtoFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mem = 6
     jmp prepareMEM1
     // setMEMtoFAC::prepareMEM1
@@ -1304,12 +1575,17 @@ setMEMtoFAC: {
     // [49] return 
     rts
 }
+  // code segment
+.segment Code
   // mulFACbyMEM
 // FAC = MEM*FAC
 // Set FAC to MEM (float saved in memory) multiplied by FAC (float accumulator)
 // Reads 5 chars from memory
 // void mulFACbyMEM(__zp(6) char *mem)
 mulFACbyMEM: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mem = 6
     jmp prepareMEM1
     // mulFACbyMEM::prepareMEM1
@@ -1335,13 +1611,18 @@ mulFACbyMEM: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // divMEMbyFAC
 // FAC = MEM/FAC
 // Set FAC to MEM (float saved in memory) divided by FAC (float accumulator)
 // Reads 5 chars from memory
 // void divMEMbyFAC(char *mem)
 divMEMbyFAC: {
+    // constants
     .const prepareMEM1_mem = main.f_i
+    // variables
+    // variables-zero-page
     jmp prepareMEM1
     // divMEMbyFAC::prepareMEM1
   prepareMEM1:
@@ -1364,11 +1645,17 @@ divMEMbyFAC: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // sinFAC
 // FAC = sin(FAC)
 // Set FAC to sine of the FAC - sin(FAC)
 // Sine is calculated on radians (0-2*PI)
+// void sinFAC()
 sinFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { jsr$e26b  }
     jsr $e26b
     jmp __breturn
@@ -1377,13 +1664,18 @@ sinFAC: {
     // [63] return 
     rts
 }
+  // code segment
+.segment Code
   // addMEMtoFAC
 // FAC = MEM+FAC
 // Set FAC to MEM (float saved in memory) plus FAC (float accumulator)
 // Reads 5 chars from memory
 // void addMEMtoFAC(char *mem)
 addMEMtoFAC: {
+    // constants
     .const prepareMEM1_mem = main.f_127
+    // variables
+    // variables-zero-page
     jmp prepareMEM1
     // addMEMtoFAC::prepareMEM1
   prepareMEM1:
@@ -1406,11 +1698,17 @@ addMEMtoFAC: {
     // [68] return 
     rts
 }
+  // code segment
+.segment Code
   // getFAC
 // unsigned int = FAC
 // Get the value of the FAC (floating point accumulator) as an integer 16bit unsigned int
 // Destroys the value in the FAC in the process
+// __zp(6) unsigned int getFAC()
 getFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 6
     // asm { jsr$b1aa stymemLo stamemHi  }
     // Load FAC (floating point accumulator) integer part into unsigned int register Y,A
@@ -1428,10 +1726,15 @@ getFAC: {
     // [71] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(6) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 6
     // [72] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -1458,9 +1761,15 @@ print_uint: {
     // [76] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [78] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
@@ -1491,10 +1800,15 @@ print_ln: {
     // [81] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [83] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -1531,10 +1845,15 @@ print_uchar: {
     // [89] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [91] *print_char_cursor#24 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -1549,9 +1868,10 @@ print_char: {
     // [93] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -1674,6 +1994,69 @@ Replacing instruction ldy memHi with TAY
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+char *addMEMtoFAC::mem
+unsigned int addMEMtoFAC::prepareMEM1_mem
+__constant unsigned int addMEMtoFAC::prepareMEM1_mem#0 = (unsigned int)main::f_127 // prepareMEM1_mem
+char *divMEMbyFAC::mem
+unsigned int divMEMbyFAC::prepareMEM1_mem
+__constant unsigned int divMEMbyFAC::prepareMEM1_mem#0 = (unsigned int)main::f_i // prepareMEM1_mem
+unsigned int getFAC::return
+unsigned int getFAC::return#0 // return zp[2]:006 (0x06) 37.33333333333333
+unsigned int getFAC::return#2 // return zp[2]:006 (0x06) 22.0
+unsigned int getFAC::w
+__constant char main::f_127[] = { 0, 0, 0, 0, 0 }
+__constant char * const main::f_2pi = (char *) 58085
+__constant char main::f_i[] = { 0, 0, 0, 0, 0 }
+char main::i
+char main::i#1 // i zp[1]:008 (0x08) 11.0
+char main::i#10 // i zp[1]:008 (0x08) 0.9166666666666666
+__constant char * const memHi = (char *) 255
+__constant char * const memLo = (char *) 254
+char *mulFACbyMEM::mem
+char *mulFACbyMEM::mem#2 // mem zp[2]:006 (0x06)
+char mulFACbyMEM::prepareMEM1_$0 // reg byte a 202.0
+char mulFACbyMEM::prepareMEM1_$1 // reg byte a 202.0
+unsigned int mulFACbyMEM::prepareMEM1_mem
+char print_char::ch
+char print_char::ch#0 // reg byte a 2002.0
+char print_char::ch#1 // reg byte a 2002.0
+char print_char::ch#2 // reg byte a 12003.0
+char *print_char_cursor
+char *print_char_cursor#24 // print_char_cursor zp[2]:004 (0x04) 11002.0
+char *print_char_cursor#25 // print_char_cursor zp[2]:004 (0x04) 1241.4117647058824
+char *print_char_cursor#33 // print_char_cursor zp[2]:004 (0x04) 401.0
+char *print_char_cursor#34 // print_char_cursor zp[2]:004 (0x04) 5.090909090909091
+char *print_char_cursor#53 // print_char_cursor zp[2]:004 (0x04) 22.0
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0 // print_line_cursor zp[2]:002 (0x02) 4289.285714285714
+char *print_line_cursor#15 // print_line_cursor zp[2]:002 (0x02) 4.666666666666666
+char *print_line_cursor#7 // print_line_cursor zp[2]:002 (0x02) 20103.0
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+char print_uchar::$0 // reg byte a 2002.0
+char print_uchar::$2 // reg byte x 2002.0
+char print_uchar::b
+char print_uchar::b#0 // reg byte x 202.0
+char print_uchar::b#1 // reg byte x 202.0
+char print_uchar::b#2 // reg byte x 551.0
+unsigned int print_uint::w
+unsigned int print_uint::w#0 // w zp[2]:006 (0x06) 71.0
+char setFAC::prepareMEM1_$0 // reg byte a 202.0
+char setFAC::prepareMEM1_$1 // reg byte a 202.0
+unsigned int setFAC::prepareMEM1_mem
+unsigned int setFAC::prepareMEM1_mem#0 // prepareMEM1_mem zp[2]:006 (0x06) 71.0
+unsigned int setFAC::w
+unsigned int setFAC::w#1 // w zp[2]:006 (0x06) 22.0
+char *setMEMtoFAC::mem
+char *setMEMtoFAC::mem#2 // mem zp[2]:006 (0x06)
+char setMEMtoFAC::prepareMEM1_$0 // reg byte a 202.0
+char setMEMtoFAC::prepareMEM1_$1 // reg byte a 202.0
+unsigned int setMEMtoFAC::prepareMEM1_mem
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1681,11 +2064,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 4947
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sinus-basic.prg", type="prg", segments="Program"]
@@ -1695,17 +2073,31 @@ Score: 4947
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   // Zeropage addresses used to hold lo/hi-bytes of addresses of float numbers in MEM
   .label memLo = $fe
   .label memHi = $ff
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_line_cursor = 2
   .label print_char_cursor = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label f_2pi = $e2e5
+    // variables
+    // variables-zero-page
     .label i = 8
     // setFAC(1275)
     // [1] call setFAC
@@ -1862,14 +2254,19 @@ main: {
     jmp __b1
   .segment Data
     f_i: .byte 0, 0, 0, 0, 0
+  .segment Data
     f_127: .byte 0, 0, 0, 0, 0
 }
+  // code segment
 .segment Code
   // setFAC
 // FAC = unsigned int
 // Set the FAC (floating point accumulator) to the integer value of a 16bit unsigned int
 // void setFAC(__zp(6) unsigned int w)
 setFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     .label prepareMEM1_mem = 6
     .label w = 6
     // setFAC::prepareMEM1
@@ -1896,10 +2293,16 @@ setFAC: {
     // [40] return 
     rts
 }
+  // code segment
+.segment Code
   // divFACby10
 // FAC = FAC/10
 // Set FAC to FAC divided by 10
+// void divFACby10()
 divFACby10: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { jsr$bafe  }
     jsr $bafe
@@ -1908,12 +2311,17 @@ divFACby10: {
     // [42] return 
     rts
 }
+  // code segment
+.segment Code
   // setMEMtoFAC
 // MEM = FAC
 // Stores the value of the FAC to memory
 // Stores 5 chars (means it is necessary to allocate 5 chars to avoid clobbering other data using eg. char[] mem = {0, 0, 0, 0, 0};)
 // void setMEMtoFAC(__zp(6) char *mem)
 setMEMtoFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mem = 6
     // setMEMtoFAC::prepareMEM1
     // BYTE0(mem)
@@ -1939,12 +2347,17 @@ setMEMtoFAC: {
     // [49] return 
     rts
 }
+  // code segment
+.segment Code
   // mulFACbyMEM
 // FAC = MEM*FAC
 // Set FAC to MEM (float saved in memory) multiplied by FAC (float accumulator)
 // Reads 5 chars from memory
 // void mulFACbyMEM(__zp(6) char *mem)
 mulFACbyMEM: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mem = 6
     // mulFACbyMEM::prepareMEM1
     // BYTE0(mem)
@@ -1970,13 +2383,18 @@ mulFACbyMEM: {
     // [56] return 
     rts
 }
+  // code segment
+.segment Code
   // divMEMbyFAC
 // FAC = MEM/FAC
 // Set FAC to MEM (float saved in memory) divided by FAC (float accumulator)
 // Reads 5 chars from memory
 // void divMEMbyFAC(char *mem)
 divMEMbyFAC: {
+    // constants
     .const prepareMEM1_mem = main.f_i
+    // variables
+    // variables-zero-page
     // divMEMbyFAC::prepareMEM1
     // *memLo = BYTE0(mem)
     // [58] *memLo = byte0 divMEMbyFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
@@ -1997,11 +2415,17 @@ divMEMbyFAC: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // sinFAC
 // FAC = sin(FAC)
 // Set FAC to sine of the FAC - sin(FAC)
 // Sine is calculated on radians (0-2*PI)
+// void sinFAC()
 sinFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { jsr$e26b  }
     jsr $e26b
@@ -2010,13 +2434,18 @@ sinFAC: {
     // [63] return 
     rts
 }
+  // code segment
+.segment Code
   // addMEMtoFAC
 // FAC = MEM+FAC
 // Set FAC to MEM (float saved in memory) plus FAC (float accumulator)
 // Reads 5 chars from memory
 // void addMEMtoFAC(char *mem)
 addMEMtoFAC: {
+    // constants
     .const prepareMEM1_mem = main.f_127
+    // variables
+    // variables-zero-page
     // addMEMtoFAC::prepareMEM1
     // *memLo = BYTE0(mem)
     // [65] *memLo = byte0 addMEMtoFAC::prepareMEM1_mem#0 -- _deref_pbuc1=vbuc2 
@@ -2037,11 +2466,17 @@ addMEMtoFAC: {
     // [68] return 
     rts
 }
+  // code segment
+.segment Code
   // getFAC
 // unsigned int = FAC
 // Get the value of the FAC (floating point accumulator) as an integer 16bit unsigned int
 // Destroys the value in the FAC in the process
+// __zp(6) unsigned int getFAC()
 getFAC: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 6
     // asm
     // asm { jsr$b1aa stymemLo stamemHi  }
@@ -2059,10 +2494,15 @@ getFAC: {
     // [71] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(6) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 6
     // print_uchar(BYTE1(w))
     // [72] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
@@ -2086,9 +2526,15 @@ print_uint: {
     // [76] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [78] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
     // [78] phi print_line_cursor#7 = print_line_cursor#15 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
@@ -2117,10 +2563,15 @@ print_ln: {
     // [81] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [83] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -2156,10 +2607,15 @@ print_uchar: {
     // [89] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [91] *print_char_cursor#24 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -2175,16 +2631,50 @@ print_char: {
     // [93] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int getFAC::return#0 // return zp[2]:006 (0x06) 37.33333333333333
+unsigned int getFAC::return#2 // return zp[2]:006 (0x06) 22.0
+char main::i#1 // i zp[1]:008 (0x08) 11.0
+char main::i#10 // i zp[1]:008 (0x08) 0.9166666666666666
+char *mulFACbyMEM::mem#2 // mem zp[2]:006 (0x06)
+char mulFACbyMEM::prepareMEM1_$0 // reg byte a 202.0
+char mulFACbyMEM::prepareMEM1_$1 // reg byte a 202.0
+char print_char::ch#0 // reg byte a 2002.0
+char print_char::ch#1 // reg byte a 2002.0
+char print_char::ch#2 // reg byte a 12003.0
+char *print_char_cursor#24 // print_char_cursor zp[2]:004 (0x04) 11002.0
+char *print_char_cursor#25 // print_char_cursor zp[2]:004 (0x04) 1241.4117647058824
+char *print_char_cursor#33 // print_char_cursor zp[2]:004 (0x04) 401.0
+char *print_char_cursor#34 // print_char_cursor zp[2]:004 (0x04) 5.090909090909091
+char *print_char_cursor#53 // print_char_cursor zp[2]:004 (0x04) 22.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:002 (0x02) 4289.285714285714
+char *print_line_cursor#15 // print_line_cursor zp[2]:002 (0x02) 4.666666666666666
+char *print_line_cursor#7 // print_line_cursor zp[2]:002 (0x02) 20103.0
+char print_uchar::$0 // reg byte a 2002.0
+char print_uchar::$2 // reg byte x 2002.0
+char print_uchar::b#0 // reg byte x 202.0
+char print_uchar::b#1 // reg byte x 202.0
+char print_uchar::b#2 // reg byte x 551.0
+unsigned int print_uint::w#0 // w zp[2]:006 (0x06) 71.0
+char setFAC::prepareMEM1_$0 // reg byte a 202.0
+char setFAC::prepareMEM1_$1 // reg byte a 202.0
+unsigned int setFAC::prepareMEM1_mem#0 // prepareMEM1_mem zp[2]:006 (0x06) 71.0
+unsigned int setFAC::w#1 // w zp[2]:006 (0x06) 22.0
+char *setMEMtoFAC::mem#2 // mem zp[2]:006 (0x06)
+char setMEMtoFAC::prepareMEM1_$0 // reg byte a 202.0
+char setMEMtoFAC::prepareMEM1_$1 // reg byte a 202.0
 
-zp[1]:8 [ main::i#10 main::i#1 ]
-zp[2]:2 [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ]
-zp[2]:4 [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
-zp[2]:6 [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ]
+zp[1]:008 (0x08) [ main::i#10 main::i#1 ]
+zp[2]:002 (0x02) [ print_line_cursor#7 print_line_cursor#15 print_line_cursor#0 ]
+zp[2]:004 (0x04) [ print_char_cursor#24 print_char_cursor#33 print_char_cursor#34 print_char_cursor#53 print_char_cursor#25 ]
+zp[2]:006 (0x06) [ getFAC::return#2 print_uint::w#0 getFAC::return#0 mulFACbyMEM::mem#2 setMEMtoFAC::mem#2 setFAC::prepareMEM1_mem#0 setFAC::w#1 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+
+

@@ -320,6 +320,181 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant const char BLACK = 0
+__constant char * const D011 = (char *)$d011
+__constant const char GREEN = 5
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+__constant const char PLEX_COUNT = $20
+__constant char PLEX_FREE_YPOS[8] = { fill( 8, 0) }
+__constant char PLEX_PTR[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__loadstore char * volatile PLEX_SCREEN_PTR
+__constant char PLEX_SORTED_IDX[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__constant unsigned int PLEX_XPOS[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__constant char PLEX_YPOS[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__constant char *SCREEN = (char *)$400
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char SPRITE[] = kickasm {{ .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
+    .for (var y=0; y<21; y++)
+        .for (var x=0;x<3; x++)
+            .byte pic.getSinglecolorByte(x,y)
+ }}
+__constant char * const SPRITES_COLOR = (char *)$d027
+__constant char * const SPRITES_XMSB = (char *)$d010
+__constant char * const SPRITES_XPOS = (char *)$d000
+__constant char * const SPRITES_YPOS = (char *)$d001
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
+__constant const char VICII_DEN = $10
+__constant const char VICII_RSEL = 8
+__constant const char VICII_RST8 = $80
+__constant char YSIN[$100] = kickasm {{ .var min = 50
+    .var max = 250-21
+    .var ampl = max-min;
+    .for(var i=0;i<256;i++)
+        .byte round(min+(ampl/2)+(ampl/2)*sin(toRadians(360*i/256)))
+ }}
+bool init::$1
+bool init::$2
+char init::$3
+char init::ss
+char init::ss#0
+char init::ss#1
+char init::ss#2
+char init::sx
+char init::sx#0
+char init::sx#1
+char init::sx#2
+unsigned int init::xp
+unsigned int init::xp#0
+unsigned int init::xp#1
+unsigned int init::xp#2
+bool loop::$0
+bool loop::$11
+bool loop::$2
+char loop::$5
+bool loop::$6
+bool loop::$8
+char loop::plexFreeNextYpos1_return
+char loop::plexFreeNextYpos1_return#0
+char loop::plexFreeNextYpos1_return#1
+char loop::plexFreeNextYpos1_return#2
+char loop::plexFreeNextYpos1_return#3
+char loop::rasterY
+char loop::rasterY#0
+char loop::rasterY#1
+char loop::sin_idx
+char loop::sin_idx#0
+char loop::sin_idx#1
+char loop::sin_idx#10
+char loop::sin_idx#11
+char loop::sin_idx#12
+char loop::sin_idx#13
+char loop::sin_idx#14
+char loop::sin_idx#15
+char loop::sin_idx#16
+char loop::sin_idx#17
+char loop::sin_idx#2
+char loop::sin_idx#3
+char loop::sin_idx#4
+char loop::sin_idx#5
+char loop::sin_idx#6
+char loop::sin_idx#7
+char loop::sin_idx#8
+char loop::sin_idx#9
+char loop::ss
+char loop::ss#0
+char loop::ss#1
+char loop::ss#2
+char loop::ss#3
+char loop::ss#4
+char loop::ss#5
+char loop::ss#6
+char loop::ss#7
+char loop::ss#8
+char loop::sy
+char loop::sy#0
+char loop::sy#1
+char loop::sy#2
+char loop::y_idx
+char loop::y_idx#0
+char loop::y_idx#1
+char loop::y_idx#2
+bool plexInit::$1
+char plexInit::i
+char plexInit::i#0
+char plexInit::i#1
+char plexInit::i#2
+char *plexInit::plexSetScreen1_$0
+char *plexInit::plexSetScreen1_screen
+char *plexInit::plexSetScreen1_screen#0
+char *plexInit::plexSetScreen1_screen#1
+char *plexInit::screen
+char *plexInit::screen#0
+char *plexInit::screen#1
+char plexShowSprite::$10
+char plexShowSprite::$2
+bool plexShowSprite::$3
+number plexShowSprite::$4
+number plexShowSprite::$5
+bool plexShowSprite::$6
+bool plexShowSprite::$7
+number plexShowSprite::$8
+char plexShowSprite::$9
+number plexShowSprite::plexFreeAdd1_$0
+number plexShowSprite::plexFreeAdd1_$1
+number plexShowSprite::plexFreeAdd1_$2
+char plexShowSprite::plexFreeAdd1_ypos
+char plexShowSprite::plexFreeAdd1_ypos#0
+char plexShowSprite::plexFreeAdd1_ypos#1
+char plexShowSprite::plex_sprite_idx2
+char plexShowSprite::plex_sprite_idx2#0
+char plexShowSprite::plex_sprite_idx2#1
+char plexShowSprite::plex_sprite_idx2#2
+char plexShowSprite::xpos_idx
+char plexShowSprite::xpos_idx#0
+char plexShowSprite::ypos
+char plexShowSprite::ypos#0
+number plexSort::$1
+bool plexSort::$2
+bool plexSort::$3
+number plexSort::$4
+bool plexSort::$5
+bool plexSort::$6
+bool plexSort::$7
+bool plexSort::$8
+char plexSort::m
+char plexSort::m#0
+char plexSort::m#1
+char plexSort::m#2
+char plexSort::m#3
+char plexSort::m#4
+char plexSort::m#5
+char plexSort::m#6
+char plexSort::nxt_idx
+char plexSort::nxt_idx#0
+char plexSort::nxt_idx#1
+char plexSort::nxt_idx#2
+char plexSort::nxt_idx#3
+char plexSort::nxt_y
+char plexSort::nxt_y#0
+char plexSort::nxt_y#1
+char plexSort::nxt_y#2
+bool plexSort::plexFreePrepare1_$0
+char plexSort::plexFreePrepare1_s
+char plexSort::plexFreePrepare1_s#0
+char plexSort::plexFreePrepare1_s#1
+char plexSort::plexFreePrepare1_s#2
+char plexSort::s
+char plexSort::s#0
+char plexSort::s#1
+char plexSort::s#2
+char plexSort::s#3
+char plexSort::s#4
+__loadstore volatile char plex_free_next
+__loadstore volatile char plex_show_idx
+__loadstore volatile char plex_sprite_idx
+__loadstore volatile char plex_sprite_msb
 
 Adding number conversion cast (unumber) $3f8 in plexInit::plexSetScreen1_$0 = plexInit::plexSetScreen1_screen#1 + $3f8
 Adding number conversion cast (unumber) 1 in plexInit::i#1 = plexInit::i#2 + rangenext(0,PLEX_COUNT-1)
@@ -678,6 +853,9 @@ Calls in [__start] to main:7
 Calls in [main] to init:11 loop:13 
 Calls in [init] to plexInit:17 
 Calls in [loop] to plexSort:47 plexShowSprite:59 
+Calls in [plexInit] to 
+Calls in [plexSort] to 
+Calls in [plexShowSprite] to 
 
 Created 11 initial phi equivalence classes
 Coalesced [32] init::ss#3 = init::ss#1
@@ -954,6 +1132,73 @@ plexShowSprite::@1: scope:[plexShowSprite]  from plexShowSprite::@5
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char * volatile PLEX_SCREEN_PTR // 1402.8333333333335
+char init::$3 // 2002.0
+char init::ss
+char init::ss#1 // 1501.5
+char init::ss#2 // 1501.5
+char init::sx
+char init::sx#1 // 1501.5
+char init::sx#2 // 800.8
+unsigned int init::xp
+unsigned int init::xp#1 // 667.3333333333334
+unsigned int init::xp#2 // 750.75
+char loop::$5 // 20002.0
+char loop::plexFreeNextYpos1_return
+char loop::plexFreeNextYpos1_return#0 // 55001.0
+char loop::rasterY
+char loop::sin_idx
+char loop::sin_idx#1 // 133.46666666666667
+char loop::sin_idx#6 // 333.6666666666667
+char loop::ss
+char loop::ss#1 // 15001.5
+char loop::ss#5 // 3333.6666666666665
+char loop::sy
+char loop::sy#1 // 15001.5
+char loop::sy#2 // 10001.0
+char loop::y_idx
+char loop::y_idx#1 // 6667.333333333333
+char loop::y_idx#2 // 15502.0
+char loop::y_idx#3 // 2002.0
+char plexInit::i
+char plexInit::i#1 // 15001.5
+char plexInit::i#2 // 20002.0
+char *plexInit::plexSetScreen1_screen
+char *plexInit::screen
+char plexShowSprite::$10 // 100001.0
+char plexShowSprite::$2 // 200002.0
+char plexShowSprite::$4 // 200002.0
+char plexShowSprite::$5 // 200002.0
+char plexShowSprite::$8 // 200002.0
+char plexShowSprite::plexFreeAdd1_$0 // 200002.0
+char plexShowSprite::plexFreeAdd1_$1 // 200002.0
+char plexShowSprite::plexFreeAdd1_$2 // 200002.0
+char plexShowSprite::plexFreeAdd1_ypos
+char plexShowSprite::plexFreeAdd1_ypos#0 // 150001.5
+char plexShowSprite::plex_sprite_idx2
+char plexShowSprite::plex_sprite_idx2#0 // 27273.0
+char plexShowSprite::xpos_idx
+char plexShowSprite::xpos_idx#0 // 200002.0
+char plexShowSprite::ypos
+char plexSort::m
+char plexSort::m#1 // 1500001.5
+char plexSort::m#2 // 416667.0833333334
+char plexSort::nxt_idx
+char plexSort::nxt_idx#0 // 300000.30000000005
+char plexSort::nxt_y
+char plexSort::nxt_y#0 // 1500000.375
+char plexSort::plexFreePrepare1_s
+char plexSort::plexFreePrepare1_s#1 // 1500001.5
+char plexSort::plexFreePrepare1_s#2 // 1500001.5
+char plexSort::s
+char plexSort::s#1 // 1.3666668333333332E7
+char plexSort::s#2 // 2000002.0
+char plexSort::s#3 // 2.05000025E7
+char plexSort::s#6 // 2000002.0
+__loadstore volatile char plex_free_next // 8648.837837837838
+__loadstore volatile char plex_show_idx // 10851.234042553191
+__loadstore volatile char plex_sprite_idx // 9318.340909090908
+__loadstore volatile char plex_sprite_msb // 13555.755555555555
 
 Initial phi equivalence classes
 [ init::sx#2 init::sx#1 ]
@@ -1023,39 +1268,39 @@ Complete equivalence classes
 [ plexShowSprite::$8 ]
 [ plexShowSprite::$4 ]
 [ plexShowSprite::$5 ]
-Allocated zp[1]:2 [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ]
-Allocated zp[1]:3 [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ]
-Allocated zp[1]:4 [ plexSort::s#2 ]
-Allocated zp[1]:5 [ plexSort::m#2 plexSort::m#1 ]
-Allocated zp[1]:6 [ plexSort::nxt_y#0 ]
-Allocated zp[1]:7 [ plexSort::nxt_idx#0 ]
-Allocated zp[1]:8 [ plexShowSprite::plexFreeAdd1_$0 ]
-Allocated zp[1]:9 [ plexShowSprite::plexFreeAdd1_$1 ]
-Allocated zp[1]:10 [ plexShowSprite::plexFreeAdd1_$2 ]
-Allocated zp[1]:11 [ plexShowSprite::xpos_idx#0 ]
-Allocated zp[1]:12 [ plexShowSprite::$2 ]
-Allocated zp[1]:13 [ plexShowSprite::$8 ]
-Allocated zp[1]:14 [ plexShowSprite::$4 ]
-Allocated zp[1]:15 [ plexShowSprite::$5 ]
-Allocated zp[1]:16 [ plexShowSprite::plexFreeAdd1_ypos#0 ]
-Allocated zp[1]:17 [ plexShowSprite::$10 ]
-Allocated zp[1]:18 [ loop::plexFreeNextYpos1_return#0 ]
-Allocated zp[1]:19 [ plexInit::i#2 plexInit::i#1 ]
-Allocated zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ]
-Allocated zp[1]:21 [ loop::sy#2 loop::sy#1 ]
-Allocated zp[1]:22 [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ]
-Allocated zp[1]:23 [ loop::$5 ]
-Allocated zp[1]:24 [ loop::ss#5 loop::ss#1 ]
-Allocated zp[1]:25 [ plex_sprite_msb ]
-Allocated zp[1]:26 [ plex_show_idx ]
-Allocated zp[1]:27 [ plex_sprite_idx ]
-Allocated zp[1]:28 [ plex_free_next ]
-Allocated zp[1]:29 [ init::ss#2 init::ss#1 ]
-Allocated zp[1]:30 [ init::sx#2 init::sx#1 ]
-Allocated zp[1]:31 [ init::$3 ]
-Allocated zp[2]:32 [ init::xp#2 init::xp#1 ]
-Allocated zp[2]:34 [ PLEX_SCREEN_PTR ]
-Allocated zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ]
+Allocated to zp[1]:002 (0x02) [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] // 3.616667283333333E7
+Allocated to zp[1]:003 (0x03) [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] // 3000003.0
+Allocated to zp[1]:004 (0x04) [ plexSort::s#2 ] // 2000002.0
+Allocated to zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ] // 1916668.5833333335
+Allocated to zp[1]:006 (0x06) [ plexSort::nxt_y#0 ] // 1500000.375
+Allocated to zp[1]:007 (0x07) [ plexSort::nxt_idx#0 ] // 300000.30000000005
+Allocated to zp[1]:008 (0x08) [ plexShowSprite::plexFreeAdd1_$0 ] // 200002.0
+Allocated to zp[1]:009 (0x09) [ plexShowSprite::plexFreeAdd1_$1 ] // 200002.0
+Allocated to zp[1]:010 (0x0a) [ plexShowSprite::plexFreeAdd1_$2 ] // 200002.0
+Allocated to zp[1]:011 (0x0b) [ plexShowSprite::xpos_idx#0 ] // 200002.0
+Allocated to zp[1]:012 (0x0c) [ plexShowSprite::$2 ] // 200002.0
+Allocated to zp[1]:013 (0x0d) [ plexShowSprite::$8 ] // 200002.0
+Allocated to zp[1]:014 (0x0e) [ plexShowSprite::$4 ] // 200002.0
+Allocated to zp[1]:015 (0x0f) [ plexShowSprite::$5 ] // 200002.0
+Allocated to zp[1]:016 (0x10) [ plexShowSprite::plexFreeAdd1_ypos#0 ] // 150001.5
+Allocated to zp[1]:017 (0x11) [ plexShowSprite::$10 ] // 100001.0
+Allocated to zp[1]:018 (0x12) [ loop::plexFreeNextYpos1_return#0 ] // 55001.0
+Allocated to zp[1]:019 (0x13) [ plexInit::i#2 plexInit::i#1 ] // 35003.5
+Allocated to zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ] // 27273.0
+Allocated to zp[1]:021 (0x15) [ loop::sy#2 loop::sy#1 ] // 25002.5
+Allocated to zp[1]:022 (0x16) [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] // 24171.333333333332
+Allocated to zp[1]:023 (0x17) [ loop::$5 ] // 20002.0
+Allocated to zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ] // 18335.166666666668
+Allocated to zp[1]:025 (0x19) [ plex_sprite_msb ] // 13555.755555555555
+Allocated to zp[1]:026 (0x1a) [ plex_show_idx ] // 10851.234042553191
+Allocated to zp[1]:027 (0x1b) [ plex_sprite_idx ] // 9318.340909090908
+Allocated to zp[1]:028 (0x1c) [ plex_free_next ] // 8648.837837837838
+Allocated to zp[1]:029 (0x1d) [ init::ss#2 init::ss#1 ] // 3003.0
+Allocated to zp[1]:030 (0x1e) [ init::sx#2 init::sx#1 ] // 2302.3
+Allocated to zp[1]:031 (0x1f) [ init::$3 ] // 2002.0
+Allocated to zp[2]:032 (0x20) [ init::xp#2 init::xp#1 ] // 1418.0833333333335
+Allocated to zp[2]:034 (0x22) [ PLEX_SCREEN_PTR ] // 1402.8333333333335
+Allocated to zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ] // 467.1333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] PLEX_SCREEN_PTR = (char *) 1024+$3f8 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] plex_show_idx = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -1064,54 +1309,54 @@ Statement [4] plex_sprite_msb = 1 [ ] (  [ ] { }  ) always clobbers reg byte a
 Statement [5] plex_free_next = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [14] *D011 = VICII_DEN|VICII_RSEL|3 [ ] ( main:7::init:10 [ ] { }  ) always clobbers reg byte a 
 Statement [17] PLEX_PTR[init::sx#2] = (char)SPRITE/$40 [ PLEX_SCREEN_PTR init::sx#2 init::xp#2 ] ( main:7::init:10 [ PLEX_SCREEN_PTR init::sx#2 init::xp#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:30 [ init::sx#2 init::sx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ init::sx#2 init::sx#1 ]
 Statement [18] init::$3 = init::sx#2 << 1 [ PLEX_SCREEN_PTR init::sx#2 init::xp#2 init::$3 ] ( main:7::init:10 [ PLEX_SCREEN_PTR init::sx#2 init::xp#2 init::$3 ] { }  ) always clobbers reg byte a 
 Statement [19] PLEX_XPOS[init::$3] = init::xp#2 [ PLEX_SCREEN_PTR init::sx#2 init::xp#2 ] ( main:7::init:10 [ PLEX_SCREEN_PTR init::sx#2 init::xp#2 ] { }  ) always clobbers reg byte a 
 Statement [20] init::xp#1 = init::xp#2 + 9 [ PLEX_SCREEN_PTR init::sx#2 init::xp#1 ] ( main:7::init:10 [ PLEX_SCREEN_PTR init::sx#2 init::xp#1 ] { }  ) always clobbers reg byte a 
 Statement [23] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = $ff [ PLEX_SCREEN_PTR ] ( main:7::init:10 [ PLEX_SCREEN_PTR ] { }  ) always clobbers reg byte a 
 Statement [25] SPRITES_COLOR[init::ss#2] = GREEN [ PLEX_SCREEN_PTR init::ss#2 ] ( main:7::init:10 [ PLEX_SCREEN_PTR init::ss#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:29 [ init::ss#2 init::ss#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) [ init::ss#2 init::ss#1 ]
 Statement [31] if(*((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER)!=$ff) goto loop::@2 [ PLEX_SCREEN_PTR loop::sin_idx#6 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR loop::sin_idx#6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ]
 Statement [35] PLEX_YPOS[loop::sy#2] = YSIN[loop::y_idx#2] [ PLEX_SCREEN_PTR loop::sin_idx#6 loop::y_idx#2 loop::sy#2 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR loop::sin_idx#6 loop::y_idx#2 loop::sy#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:21 [ loop::sy#2 loop::sy#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:021 (0x15) [ loop::sy#2 loop::sy#1 ]
 Statement [36] loop::y_idx#1 = loop::y_idx#2 + 8 [ PLEX_SCREEN_PTR loop::sin_idx#6 loop::sy#2 loop::y_idx#1 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR loop::sin_idx#6 loop::sy#2 loop::y_idx#1 ] { }  ) always clobbers reg byte a 
 Statement [42] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = BLACK [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 ] { }  ) always clobbers reg byte a 
 Statement [43] loop::$5 = *D011 & VICII_RST8 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 loop::$5 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 loop::$5 ] { }  ) always clobbers reg byte a 
 Statement [46] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = BLACK [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 loop::ss#5 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 loop::ss#5 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:24 [ loop::ss#5 loop::ss#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ]
 Statement [47] loop::plexFreeNextYpos1_return#0 = PLEX_FREE_YPOS[plex_free_next] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 loop::ss#5 loop::plexFreeNextYpos1_return#0 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next loop::sin_idx#1 loop::ss#5 loop::plexFreeNextYpos1_return#0 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:24 [ loop::ss#5 loop::ss#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ]
 Statement [53] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = BLACK [ PLEX_SCREEN_PTR loop::sin_idx#1 ] ( main:7::loop:12 [ PLEX_SCREEN_PTR loop::sin_idx#1 ] { }  ) always clobbers reg byte a 
 Statement [55] PLEX_SCREEN_PTR = SCREEN+$3f8 [ PLEX_SCREEN_PTR ] ( main:7::init:10::plexInit:15 [ PLEX_SCREEN_PTR ] { }  ) always clobbers reg byte a 
 Statement [68] (PLEX_SORTED_IDX+1)[plexSort::s#3] = PLEX_SORTED_IDX[plexSort::s#3] [ plexSort::m#2 plexSort::nxt_idx#0 plexSort::nxt_y#0 plexSort::s#3 ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plexSort::m#2 plexSort::nxt_idx#0 plexSort::nxt_y#0 plexSort::s#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ plexSort::m#2 plexSort::m#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ plexSort::nxt_idx#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ plexSort::nxt_y#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ plexSort::nxt_idx#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ plexSort::nxt_y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ]
 Statement [71] if(plexSort::nxt_y#0<PLEX_YPOS[PLEX_SORTED_IDX[plexSort::s#1]]) goto plexSort::@3 [ plexSort::m#2 plexSort::nxt_idx#0 plexSort::nxt_y#0 plexSort::s#1 ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plexSort::m#2 plexSort::nxt_idx#0 plexSort::nxt_y#0 plexSort::s#1 ] { }  ) always clobbers reg byte a 
 Statement [73] PLEX_SORTED_IDX[plexSort::s#2] = plexSort::nxt_idx#0 [ plexSort::m#2 ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plexSort::m#2 ] { }  ) always clobbers reg byte a 
 Statement [76] plex_show_idx = 0 [ plex_show_idx ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plex_show_idx ] { }  ) always clobbers reg byte a 
 Statement [77] plex_sprite_idx = 0 [ plex_show_idx plex_sprite_idx ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plex_show_idx plex_sprite_idx ] { }  ) always clobbers reg byte a 
 Statement [78] plex_sprite_msb = 1 [ plex_show_idx plex_sprite_idx plex_sprite_msb ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plex_show_idx plex_sprite_idx plex_sprite_msb ] { }  ) always clobbers reg byte a 
 Statement [81] PLEX_FREE_YPOS[plexSort::plexFreePrepare1_s#2] = 0 [ plex_show_idx plex_sprite_idx plex_sprite_msb plexSort::plexFreePrepare1_s#2 ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plex_show_idx plex_sprite_idx plex_sprite_msb plexSort::plexFreePrepare1_s#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ]
 Statement [84] plex_free_next = 0 [ plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] ( main:7::loop:12::plexSort:41 [ PLEX_SCREEN_PTR loop::sin_idx#1 plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] { }  ) always clobbers reg byte a 
 Statement [86] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] { }  ) always clobbers reg byte a 
 Statement [87] plexShowSprite::plexFreeAdd1_ypos#0 = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::plexFreeAdd1_ypos#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::plexFreeAdd1_ypos#0 ] { }  ) always clobbers reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:24 [ loop::ss#5 loop::ss#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ]
-Removing always clobbered register reg byte y as potential for zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ]
+Removing always clobbered register reg byte x as potential for zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ]
 Statement [90] PLEX_FREE_YPOS[plex_free_next] = plexShowSprite::plexFreeAdd1_$0 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] { }  ) always clobbers reg byte y 
 Statement [94] PLEX_SCREEN_PTR[plex_sprite_idx] = PLEX_PTR[PLEX_SORTED_IDX[plex_show_idx]] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ]
 Statement [95] plexShowSprite::xpos_idx#0 = PLEX_SORTED_IDX[plex_show_idx] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::xpos_idx#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::xpos_idx#0 ] { }  ) always clobbers reg byte y 
 Statement [96] plexShowSprite::$10 = plexShowSprite::xpos_idx#0 << 1 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::$10 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::$10 ] { }  ) always clobbers reg byte a 
 Statement [97] SPRITES_XPOS[plexShowSprite::plex_sprite_idx2#0] = (char)PLEX_XPOS[plexShowSprite::$10] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::$10 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::$10 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ plexShowSprite::$10 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ plexShowSprite::$10 ]
 Statement [98] plexShowSprite::$2 = byte1  PLEX_XPOS[plexShowSprite::$10] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::$2 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::$2 ] { }  ) always clobbers reg byte a 
 Statement [100] plexShowSprite::$8 = $ff ^ plex_sprite_msb [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::$8 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::$8 ] { }  ) always clobbers reg byte a 
 Statement [101] *SPRITES_XMSB = *SPRITES_XMSB & plexShowSprite::$8 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] { }  ) always clobbers reg byte a 
@@ -1152,7 +1397,7 @@ Statement [84] plex_free_next = 0 [ plex_show_idx plex_sprite_idx plex_sprite_ms
 Statement [86] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] { }  ) always clobbers reg byte a 
 Statement [87] plexShowSprite::plexFreeAdd1_ypos#0 = PLEX_YPOS[PLEX_SORTED_IDX[plex_show_idx]] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::plexFreeAdd1_ypos#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::plexFreeAdd1_ypos#0 ] { }  ) always clobbers reg byte x reg byte y 
 Statement [88] SPRITES_YPOS[plexShowSprite::plex_sprite_idx2#0] = plexShowSprite::plexFreeAdd1_ypos#0 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::plexFreeAdd1_ypos#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::plexFreeAdd1_ypos#0 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:16 [ plexShowSprite::plexFreeAdd1_ypos#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:016 (0x10) [ plexShowSprite::plexFreeAdd1_ypos#0 ]
 Statement [90] PLEX_FREE_YPOS[plex_free_next] = plexShowSprite::plexFreeAdd1_$0 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] { }  ) always clobbers reg byte y 
 Statement [94] PLEX_SCREEN_PTR[plex_sprite_idx] = PLEX_PTR[PLEX_SORTED_IDX[plex_show_idx]] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [95] plexShowSprite::xpos_idx#0 = PLEX_SORTED_IDX[plex_show_idx] [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::xpos_idx#0 ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next plexShowSprite::plex_sprite_idx2#0 plexShowSprite::xpos_idx#0 ] { }  ) always clobbers reg byte y 
@@ -1209,134 +1454,126 @@ Statement [101] *SPRITES_XMSB = *SPRITES_XMSB & plexShowSprite::$8 [ PLEX_SCREEN
 Statement [107] if(plex_sprite_msb!=0) goto plexShowSprite::@return [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] { }  ) always clobbers reg byte a 
 Statement [108] plex_sprite_msb = 1 [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] { }  ) always clobbers reg byte a 
 Statement [110] *SPRITES_XMSB = *SPRITES_XMSB | plex_sprite_msb [ PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] ( main:7::loop:12::plexShowSprite:50 [ loop::sin_idx#1 loop::ss#5 PLEX_SCREEN_PTR plex_show_idx plex_sprite_idx plex_sprite_msb plex_free_next ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:30 [ init::sx#2 init::sx#1 ] : zp[1]:30 , reg byte x , reg byte y , 
-Potential registers zp[2]:32 [ init::xp#2 init::xp#1 ] : zp[2]:32 , 
-Potential registers zp[1]:29 [ init::ss#2 init::ss#1 ] : zp[1]:29 , reg byte x , reg byte y , 
-Potential registers zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ] : zp[1]:36 , 
-Potential registers zp[1]:22 [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] : zp[1]:22 , reg byte x , reg byte y , 
-Potential registers zp[1]:21 [ loop::sy#2 loop::sy#1 ] : zp[1]:21 , reg byte x , reg byte y , 
-Potential registers zp[1]:24 [ loop::ss#5 loop::ss#1 ] : zp[1]:24 , 
-Potential registers zp[1]:19 [ plexInit::i#2 plexInit::i#1 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ plexSort::m#2 plexSort::m#1 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[2]:34 [ PLEX_SCREEN_PTR ] : zp[2]:34 , 
-Potential registers zp[1]:26 [ plex_show_idx ] : zp[1]:26 , 
-Potential registers zp[1]:27 [ plex_sprite_idx ] : zp[1]:27 , 
-Potential registers zp[1]:25 [ plex_sprite_msb ] : zp[1]:25 , 
-Potential registers zp[1]:28 [ plex_free_next ] : zp[1]:28 , 
-Potential registers zp[1]:31 [ init::$3 ] : zp[1]:31 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:23 [ loop::$5 ] : zp[1]:23 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ loop::plexFreeNextYpos1_return#0 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ plexSort::nxt_idx#0 ] : zp[1]:7 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ plexSort::nxt_y#0 ] : zp[1]:6 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ plexSort::s#2 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ] : zp[1]:20 , 
-Potential registers zp[1]:16 [ plexShowSprite::plexFreeAdd1_ypos#0 ] : zp[1]:16 , reg byte a , reg byte x , 
-Potential registers zp[1]:8 [ plexShowSprite::plexFreeAdd1_$0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ plexShowSprite::plexFreeAdd1_$1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ plexShowSprite::plexFreeAdd1_$2 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ plexShowSprite::xpos_idx#0 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ plexShowSprite::$10 ] : zp[1]:17 , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ plexShowSprite::$2 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ plexShowSprite::$8 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ plexShowSprite::$4 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ plexShowSprite::$5 ] : zp[1]:15 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:030 (0x1e) [ init::sx#2 init::sx#1 ] : zp[1]:030 (0x1e) , reg byte x , reg byte y , 
+Potential registers zp[2]:032 (0x20) [ init::xp#2 init::xp#1 ] : zp[2]:032 (0x20) , 
+Potential registers zp[1]:029 (0x1d) [ init::ss#2 init::ss#1 ] : zp[1]:029 (0x1d) , reg byte x , reg byte y , 
+Potential registers zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ] : zp[1]:036 (0x24) , 
+Potential registers zp[1]:022 (0x16) [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] : zp[1]:022 (0x16) , reg byte x , reg byte y , 
+Potential registers zp[1]:021 (0x15) [ loop::sy#2 loop::sy#1 ] : zp[1]:021 (0x15) , reg byte x , reg byte y , 
+Potential registers zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ] : zp[1]:024 (0x18) , 
+Potential registers zp[1]:019 (0x13) [ plexInit::i#2 plexInit::i#1 ] : zp[1]:019 (0x13) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[2]:034 (0x22) [ PLEX_SCREEN_PTR ] : zp[2]:034 (0x22) , 
+Potential registers zp[1]:026 (0x1a) [ plex_show_idx ] : zp[1]:026 (0x1a) , 
+Potential registers zp[1]:027 (0x1b) [ plex_sprite_idx ] : zp[1]:027 (0x1b) , 
+Potential registers zp[1]:025 (0x19) [ plex_sprite_msb ] : zp[1]:025 (0x19) , 
+Potential registers zp[1]:028 (0x1c) [ plex_free_next ] : zp[1]:028 (0x1c) , 
+Potential registers zp[1]:031 (0x1f) [ init::$3 ] : zp[1]:031 (0x1f) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:023 (0x17) [ loop::$5 ] : zp[1]:023 (0x17) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ loop::plexFreeNextYpos1_return#0 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ plexSort::nxt_idx#0 ] : zp[1]:007 (0x07) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ plexSort::nxt_y#0 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ plexSort::s#2 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ] : zp[1]:020 (0x14) , 
+Potential registers zp[1]:016 (0x10) [ plexShowSprite::plexFreeAdd1_ypos#0 ] : zp[1]:016 (0x10) , reg byte a , reg byte x , 
+Potential registers zp[1]:008 (0x08) [ plexShowSprite::plexFreeAdd1_$0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ plexShowSprite::plexFreeAdd1_$1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ plexShowSprite::plexFreeAdd1_$2 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ plexShowSprite::xpos_idx#0 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:017 (0x11) [ plexShowSprite::$10 ] : zp[1]:017 (0x11) , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ plexShowSprite::$2 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ plexShowSprite::$8 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ plexShowSprite::$4 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ plexShowSprite::$5 ] : zp[1]:015 (0x0f) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plexSort] 36,166,672.83: zp[1]:2 [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] 3,000,003: zp[1]:3 [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] 2,000,002: zp[1]:4 [ plexSort::s#2 ] 1,916,668.58: zp[1]:5 [ plexSort::m#2 plexSort::m#1 ] 1,500,000.38: zp[1]:6 [ plexSort::nxt_y#0 ] 300,000.3: zp[1]:7 [ plexSort::nxt_idx#0 ] 
-Uplift Scope [plexShowSprite] 200,002: zp[1]:8 [ plexShowSprite::plexFreeAdd1_$0 ] 200,002: zp[1]:9 [ plexShowSprite::plexFreeAdd1_$1 ] 200,002: zp[1]:10 [ plexShowSprite::plexFreeAdd1_$2 ] 200,002: zp[1]:11 [ plexShowSprite::xpos_idx#0 ] 200,002: zp[1]:12 [ plexShowSprite::$2 ] 200,002: zp[1]:13 [ plexShowSprite::$8 ] 200,002: zp[1]:14 [ plexShowSprite::$4 ] 200,002: zp[1]:15 [ plexShowSprite::$5 ] 150,001.5: zp[1]:16 [ plexShowSprite::plexFreeAdd1_ypos#0 ] 100,001: zp[1]:17 [ plexShowSprite::$10 ] 27,273: zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ] 
-Uplift Scope [loop] 55,001: zp[1]:18 [ loop::plexFreeNextYpos1_return#0 ] 25,002.5: zp[1]:21 [ loop::sy#2 loop::sy#1 ] 24,171.33: zp[1]:22 [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] 20,002: zp[1]:23 [ loop::$5 ] 18,335.17: zp[1]:24 [ loop::ss#5 loop::ss#1 ] 467.13: zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ] 
-Uplift Scope [] 13,555.76: zp[1]:25 [ plex_sprite_msb ] 10,851.23: zp[1]:26 [ plex_show_idx ] 9,318.34: zp[1]:27 [ plex_sprite_idx ] 8,648.84: zp[1]:28 [ plex_free_next ] 1,402.83: zp[2]:34 [ PLEX_SCREEN_PTR ] 
-Uplift Scope [plexInit] 35,003.5: zp[1]:19 [ plexInit::i#2 plexInit::i#1 ] 
-Uplift Scope [init] 3,003: zp[1]:29 [ init::ss#2 init::ss#1 ] 2,302.3: zp[1]:30 [ init::sx#2 init::sx#1 ] 2,002: zp[1]:31 [ init::$3 ] 1,418.08: zp[2]:32 [ init::xp#2 init::xp#1 ] 
+Uplift Scope [plexSort] 36,166,672.83: zp[1]:002 (0x02) [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] 3,000,003: zp[1]:003 (0x03) [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] 2,000,002: zp[1]:004 (0x04) [ plexSort::s#2 ] 1,916,668.58: zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ] 1,500,000.38: zp[1]:006 (0x06) [ plexSort::nxt_y#0 ] 300,000.3: zp[1]:007 (0x07) [ plexSort::nxt_idx#0 ] 
+Uplift Scope [plexShowSprite] 200,002: zp[1]:008 (0x08) [ plexShowSprite::plexFreeAdd1_$0 ] 200,002: zp[1]:009 (0x09) [ plexShowSprite::plexFreeAdd1_$1 ] 200,002: zp[1]:010 (0x0a) [ plexShowSprite::plexFreeAdd1_$2 ] 200,002: zp[1]:011 (0x0b) [ plexShowSprite::xpos_idx#0 ] 200,002: zp[1]:012 (0x0c) [ plexShowSprite::$2 ] 200,002: zp[1]:013 (0x0d) [ plexShowSprite::$8 ] 200,002: zp[1]:014 (0x0e) [ plexShowSprite::$4 ] 200,002: zp[1]:015 (0x0f) [ plexShowSprite::$5 ] 150,001.5: zp[1]:016 (0x10) [ plexShowSprite::plexFreeAdd1_ypos#0 ] 100,001: zp[1]:017 (0x11) [ plexShowSprite::$10 ] 27,273: zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ] 
+Uplift Scope [loop] 55,001: zp[1]:018 (0x12) [ loop::plexFreeNextYpos1_return#0 ] 25,002.5: zp[1]:021 (0x15) [ loop::sy#2 loop::sy#1 ] 24,171.33: zp[1]:022 (0x16) [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] 20,002: zp[1]:023 (0x17) [ loop::$5 ] 18,335.17: zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ] 467.13: zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ] 
+Uplift Scope [] 13,555.76: zp[1]:025 (0x19) [ plex_sprite_msb ] 10,851.23: zp[1]:026 (0x1a) [ plex_show_idx ] 9,318.34: zp[1]:027 (0x1b) [ plex_sprite_idx ] 8,648.84: zp[1]:028 (0x1c) [ plex_free_next ] 1,402.83: zp[2]:034 (0x22) [ PLEX_SCREEN_PTR ] 
+Uplift Scope [plexInit] 35,003.5: zp[1]:019 (0x13) [ plexInit::i#2 plexInit::i#1 ] 
+Uplift Scope [init] 3,003: zp[1]:029 (0x1d) [ init::ss#2 init::ss#1 ] 2,302.3: zp[1]:030 (0x1e) [ init::sx#2 init::sx#1 ] 2,002: zp[1]:031 (0x1f) [ init::$3 ] 1,418.08: zp[2]:032 (0x20) [ init::xp#2 init::xp#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [plexSort] best 80068 combination reg byte x [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] reg byte x [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] zp[1]:4 [ plexSort::s#2 ] zp[1]:5 [ plexSort::m#2 plexSort::m#1 ] zp[1]:6 [ plexSort::nxt_y#0 ] zp[1]:7 [ plexSort::nxt_idx#0 ] 
+Uplifting [plexSort] best 80068 combination reg byte x [ plexSort::s#3 plexSort::s#1 plexSort::s#6 ] reg byte x [ plexSort::plexFreePrepare1_s#2 plexSort::plexFreePrepare1_s#1 ] zp[1]:004 (0x04) [ plexSort::s#2 ] zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ] zp[1]:006 (0x06) [ plexSort::nxt_y#0 ] zp[1]:007 (0x07) [ plexSort::nxt_idx#0 ] 
 Limited combination testing to 10 combinations of 972 possible.
-Uplifting [plexShowSprite] best 80058 combination reg byte a [ plexShowSprite::plexFreeAdd1_$0 ] reg byte x [ plexShowSprite::plexFreeAdd1_$1 ] zp[1]:10 [ plexShowSprite::plexFreeAdd1_$2 ] zp[1]:11 [ plexShowSprite::xpos_idx#0 ] zp[1]:12 [ plexShowSprite::$2 ] zp[1]:13 [ plexShowSprite::$8 ] zp[1]:14 [ plexShowSprite::$4 ] zp[1]:15 [ plexShowSprite::$5 ] zp[1]:16 [ plexShowSprite::plexFreeAdd1_ypos#0 ] zp[1]:17 [ plexShowSprite::$10 ] zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ] 
+Uplifting [plexShowSprite] best 80058 combination reg byte a [ plexShowSprite::plexFreeAdd1_$0 ] reg byte x [ plexShowSprite::plexFreeAdd1_$1 ] zp[1]:010 (0x0a) [ plexShowSprite::plexFreeAdd1_$2 ] zp[1]:011 (0x0b) [ plexShowSprite::xpos_idx#0 ] zp[1]:012 (0x0c) [ plexShowSprite::$2 ] zp[1]:013 (0x0d) [ plexShowSprite::$8 ] zp[1]:014 (0x0e) [ plexShowSprite::$4 ] zp[1]:015 (0x0f) [ plexShowSprite::$5 ] zp[1]:016 (0x10) [ plexShowSprite::plexFreeAdd1_ypos#0 ] zp[1]:017 (0x11) [ plexShowSprite::$10 ] zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ] 
 Limited combination testing to 10 combinations of 589824 possible.
-Uplifting [loop] best 78058 combination reg byte a [ loop::plexFreeNextYpos1_return#0 ] reg byte y [ loop::sy#2 loop::sy#1 ] zp[1]:22 [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] zp[1]:23 [ loop::$5 ] zp[1]:24 [ loop::ss#5 loop::ss#1 ] zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ] 
+Uplifting [loop] best 78058 combination reg byte a [ loop::plexFreeNextYpos1_return#0 ] reg byte y [ loop::sy#2 loop::sy#1 ] zp[1]:022 (0x16) [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] zp[1]:023 (0x17) [ loop::$5 ] zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ] zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ] 
 Limited combination testing to 10 combinations of 144 possible.
-Uplifting [] best 78058 combination zp[1]:25 [ plex_sprite_msb ] zp[1]:26 [ plex_show_idx ] zp[1]:27 [ plex_sprite_idx ] zp[1]:28 [ plex_free_next ] zp[2]:34 [ PLEX_SCREEN_PTR ] 
+Uplifting [] best 78058 combination zp[1]:025 (0x19) [ plex_sprite_msb ] zp[1]:026 (0x1a) [ plex_show_idx ] zp[1]:027 (0x1b) [ plex_sprite_idx ] zp[1]:028 (0x1c) [ plex_free_next ] zp[2]:034 (0x22) [ PLEX_SCREEN_PTR ] 
 Uplifting [plexInit] best 77938 combination reg byte x [ plexInit::i#2 plexInit::i#1 ] 
-Uplifting [init] best 77688 combination reg byte x [ init::ss#2 init::ss#1 ] reg byte x [ init::sx#2 init::sx#1 ] zp[1]:31 [ init::$3 ] zp[2]:32 [ init::xp#2 init::xp#1 ] 
+Uplifting [init] best 77688 combination reg byte x [ init::ss#2 init::ss#1 ] reg byte x [ init::sx#2 init::sx#1 ] zp[1]:031 (0x1f) [ init::$3 ] zp[2]:032 (0x20) [ init::xp#2 init::xp#1 ] 
 Limited combination testing to 10 combinations of 36 possible.
 Uplifting [MOS6526_CIA] best 77688 combination 
 Uplifting [MOS6569_VICII] best 77688 combination 
 Uplifting [MOS6581_SID] best 77688 combination 
 Uplifting [main] best 77688 combination 
 Uplifting [__start] best 77688 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ plexSort::s#2 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ plexSort::s#2 ]
 Uplifting [plexSort] best 77088 combination reg byte x [ plexSort::s#2 ] 
-Attempting to uplift remaining variables inzp[1]:5 [ plexSort::m#2 plexSort::m#1 ]
-Uplifting [plexSort] best 77088 combination zp[1]:5 [ plexSort::m#2 plexSort::m#1 ] 
-Attempting to uplift remaining variables inzp[1]:6 [ plexSort::nxt_y#0 ]
-Uplifting [plexSort] best 77088 combination zp[1]:6 [ plexSort::nxt_y#0 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ plexSort::nxt_idx#0 ]
-Uplifting [plexSort] best 77088 combination zp[1]:7 [ plexSort::nxt_idx#0 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ plexShowSprite::plexFreeAdd1_$2 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ]
+Uplifting [plexSort] best 77088 combination zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ] 
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ plexSort::nxt_y#0 ]
+Uplifting [plexSort] best 77088 combination zp[1]:006 (0x06) [ plexSort::nxt_y#0 ] 
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ plexSort::nxt_idx#0 ]
+Uplifting [plexSort] best 77088 combination zp[1]:007 (0x07) [ plexSort::nxt_idx#0 ] 
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ plexShowSprite::plexFreeAdd1_$2 ]
 Uplifting [plexShowSprite] best 77084 combination reg byte a [ plexShowSprite::plexFreeAdd1_$2 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ plexShowSprite::xpos_idx#0 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ plexShowSprite::xpos_idx#0 ]
 Uplifting [plexShowSprite] best 77078 combination reg byte a [ plexShowSprite::xpos_idx#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ plexShowSprite::$2 ]
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ plexShowSprite::$2 ]
 Uplifting [plexShowSprite] best 77074 combination reg byte a [ plexShowSprite::$2 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ plexShowSprite::$8 ]
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ plexShowSprite::$8 ]
 Uplifting [plexShowSprite] best 77068 combination reg byte a [ plexShowSprite::$8 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ plexShowSprite::$4 ]
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ plexShowSprite::$4 ]
 Uplifting [plexShowSprite] best 77062 combination reg byte x [ plexShowSprite::$4 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ plexShowSprite::$5 ]
+Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ plexShowSprite::$5 ]
 Uplifting [plexShowSprite] best 77058 combination reg byte a [ plexShowSprite::$5 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ plexShowSprite::plexFreeAdd1_ypos#0 ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ plexShowSprite::plexFreeAdd1_ypos#0 ]
 Uplifting [plexShowSprite] best 77049 combination reg byte a [ plexShowSprite::plexFreeAdd1_ypos#0 ] 
-Attempting to uplift remaining variables inzp[1]:17 [ plexShowSprite::$10 ]
+Attempting to uplift remaining variables inzp[1]:017 (0x11) [ plexShowSprite::$10 ]
 Uplifting [plexShowSprite] best 77042 combination reg byte x [ plexShowSprite::$10 ] 
-Attempting to uplift remaining variables inzp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ]
-Uplifting [plexShowSprite] best 77042 combination zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ]
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ]
+Uplifting [plexShowSprite] best 77042 combination zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ] 
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ]
 Uplifting [loop] best 76312 combination reg byte x [ loop::y_idx#2 loop::y_idx#3 loop::y_idx#1 ] 
-Attempting to uplift remaining variables inzp[1]:23 [ loop::$5 ]
+Attempting to uplift remaining variables inzp[1]:023 (0x17) [ loop::$5 ]
 Uplifting [loop] best 75912 combination reg byte a [ loop::$5 ] 
-Attempting to uplift remaining variables inzp[1]:24 [ loop::ss#5 loop::ss#1 ]
-Uplifting [loop] best 75912 combination zp[1]:24 [ loop::ss#5 loop::ss#1 ] 
-Attempting to uplift remaining variables inzp[1]:25 [ plex_sprite_msb ]
-Uplifting [] best 75912 combination zp[1]:25 [ plex_sprite_msb ] 
-Attempting to uplift remaining variables inzp[1]:26 [ plex_show_idx ]
-Uplifting [] best 75912 combination zp[1]:26 [ plex_show_idx ] 
-Attempting to uplift remaining variables inzp[1]:27 [ plex_sprite_idx ]
-Uplifting [] best 75912 combination zp[1]:27 [ plex_sprite_idx ] 
-Attempting to uplift remaining variables inzp[1]:28 [ plex_free_next ]
-Uplifting [] best 75912 combination zp[1]:28 [ plex_free_next ] 
-Attempting to uplift remaining variables inzp[1]:31 [ init::$3 ]
+Attempting to uplift remaining variables inzp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ]
+Uplifting [loop] best 75912 combination zp[1]:024 (0x18) [ loop::ss#5 loop::ss#1 ] 
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ plex_sprite_msb ]
+Uplifting [] best 75912 combination zp[1]:025 (0x19) [ plex_sprite_msb ] 
+Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ plex_show_idx ]
+Uplifting [] best 75912 combination zp[1]:026 (0x1a) [ plex_show_idx ] 
+Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ plex_sprite_idx ]
+Uplifting [] best 75912 combination zp[1]:027 (0x1b) [ plex_sprite_idx ] 
+Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ plex_free_next ]
+Uplifting [] best 75912 combination zp[1]:028 (0x1c) [ plex_free_next ] 
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ init::$3 ]
 Uplifting [init] best 75872 combination reg byte a [ init::$3 ] 
-Attempting to uplift remaining variables inzp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ]
-Uplifting [loop] best 75872 combination zp[1]:36 [ loop::sin_idx#6 loop::sin_idx#1 ] 
-Coalescing zero page register [ zp[1]:20 [ plexShowSprite::plex_sprite_idx2#0 ] ] with [ zp[1]:5 [ plexSort::m#2 plexSort::m#1 ] ]
-Allocated (was zp[1]:20) zp[1]:2 [ plexShowSprite::plex_sprite_idx2#0 plexSort::m#2 plexSort::m#1 ]
-Allocated (was zp[1]:6) zp[1]:3 [ plexSort::nxt_y#0 ]
-Allocated (was zp[1]:7) zp[1]:4 [ plexSort::nxt_idx#0 ]
-Allocated (was zp[1]:24) zp[1]:5 [ loop::ss#5 loop::ss#1 ]
-Allocated (was zp[1]:25) zp[1]:6 [ plex_sprite_msb ]
-Allocated (was zp[1]:26) zp[1]:7 [ plex_show_idx ]
-Allocated (was zp[1]:27) zp[1]:8 [ plex_sprite_idx ]
-Allocated (was zp[1]:28) zp[1]:9 [ plex_free_next ]
-Allocated (was zp[2]:32) zp[2]:10 [ init::xp#2 init::xp#1 ]
-Allocated (was zp[2]:34) zp[2]:12 [ PLEX_SCREEN_PTR ]
-Allocated (was zp[1]:36) zp[1]:14 [ loop::sin_idx#6 loop::sin_idx#1 ]
+Attempting to uplift remaining variables inzp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ]
+Uplifting [loop] best 75872 combination zp[1]:036 (0x24) [ loop::sin_idx#6 loop::sin_idx#1 ] 
+Coalescing zero page register [ zp[1]:020 (0x14) [ plexShowSprite::plex_sprite_idx2#0 ] ] with [ zp[1]:005 (0x05) [ plexSort::m#2 plexSort::m#1 ] ]
+Re-allocated zp[1]:020 (0x14) to zp[1]:002 (0x02) [ plexShowSprite::plex_sprite_idx2#0 plexSort::m#2 plexSort::m#1 ] // 1943941.5833333335
+Re-allocated zp[1]:006 (0x06) to zp[1]:003 (0x03) [ plexSort::nxt_y#0 ] // 1500000.375
+Re-allocated zp[1]:007 (0x07) to zp[1]:004 (0x04) [ plexSort::nxt_idx#0 ] // 300000.30000000005
+Re-allocated zp[1]:024 (0x18) to zp[1]:005 (0x05) [ loop::ss#5 loop::ss#1 ] // 18335.166666666668
+Re-allocated zp[1]:025 (0x19) to zp[1]:006 (0x06) [ plex_sprite_msb ] // 13555.755555555555
+Re-allocated zp[1]:026 (0x1a) to zp[1]:007 (0x07) [ plex_show_idx ] // 10851.234042553191
+Re-allocated zp[1]:027 (0x1b) to zp[1]:008 (0x08) [ plex_sprite_idx ] // 9318.340909090908
+Re-allocated zp[1]:028 (0x1c) to zp[1]:009 (0x09) [ plex_free_next ] // 8648.837837837838
+Re-allocated zp[2]:032 (0x20) to zp[2]:010 (0x0a) [ init::xp#2 init::xp#1 ] // 1418.0833333333335
+Re-allocated zp[2]:034 (0x22) to zp[2]:012 (0x0c) [ PLEX_SCREEN_PTR ] // 1402.8333333333335
+Re-allocated zp[1]:036 (0x24) to zp[1]:014 (0x0e) [ loop::sin_idx#6 loop::sin_idx#1 ] // 467.1333333333333
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A simple usage of the flexible sprite multiplexer routine
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="simple-multiplexer.prg", type="prg", segments="Program"]
@@ -1346,25 +1583,35 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A simple usage of the flexible sprite multiplexer routine
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1 Bit#7: RST8 9th Bit for $D012 Rasterline counter
-  .const VICII_RST8 = $80
+  .label VICII_RST8 = $80
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
+  .label VICII_RSEL = 8
   /// The colors of the C64
-  .const BLACK = 0
-  .const GREEN = 5
+  .label BLACK = 0
+  .label GREEN = 5
   // The number of sprites in the multiplexer
-  .const PLEX_COUNT = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label PLEX_COUNT = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -1380,6 +1627,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label VICII = $d000
   // Location of screen & sprites
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   // The address of the sprite pointers on the current screen (screen+0x3f8).
   .label PLEX_SCREEN_PTR = $c
   // The index in the PLEX tables of the next sprite to show
@@ -1390,9 +1639,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label plex_sprite_msb = 6
   // The index of the sprite that is free next. Since sprites are used round-robin this moves forward each time a sprite is shown.
   .label plex_free_next = 9
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -1426,8 +1680,14 @@ __start: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [10] call init
@@ -1447,9 +1707,15 @@ main: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // init
 // Initialize the program
+// void init()
 init: {
+    // constants
+    // variables
+    // variables-zero-page
     // Set the x-positions & pointers
     .label xp = $a
     // [14] *D011 = VICII_DEN|VICII_RSEL|3 -- _deref_pbuc1=vbuc2 
@@ -1534,9 +1800,15 @@ init: {
     // [28] return 
     rts
 }
+  // code segment
+.segment Code
   // loop
 // The raster loop
+// void loop()
 loop: {
+    // constants
+    // variables
+    // variables-zero-page
     // The current index into the y-sine
     .label sin_idx = $e
     .label ss = 5
@@ -1669,10 +1941,15 @@ loop: {
     // [30] phi loop::sin_idx#6 = loop::sin_idx#1 [phi:loop::@10->loop::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // plexInit
 // Initialize the multiplexer data structures
 // void plexInit(char *screen)
 plexInit: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp plexSetScreen1
     // plexInit::plexSetScreen1
   plexSetScreen1:
@@ -1706,6 +1983,8 @@ plexInit: {
     // [60] return 
     rts
 }
+  // code segment
+.segment Code
   // plexSort
 // Ensure that the indices in PLEX_SORTED_IDX is sorted based on the y-positions in PLEX_YPOS
 // Assumes that the positions are nearly sorted already (as each sprite just moves a bit)
@@ -1716,7 +1995,11 @@ plexInit: {
 // 2b. If the next element after the marker is smaller than the current element:
 //     elements before the marker are shifted right one at a time until encountering one smaller than the current one.
 //      It is then inserted at the spot. Now the marker can move forward.
+// void plexSort()
 plexSort: {
+    // constants
+    // variables
+    // variables-zero-page
     .label nxt_idx = 4
     .label nxt_y = 3
     .label m = 2
@@ -1840,10 +2123,16 @@ plexSort: {
     // [85] return 
     rts
 }
+  // code segment
+.segment Code
   // plexShowSprite
 // Show the next sprite.
 // plexSort() prepares showing the sprites
+// void plexShowSprite()
 plexShowSprite: {
+    // constants
+    // variables
+    // variables-zero-page
     .label plex_sprite_idx2 = 2
     // [86] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 -- vbuz1=vbuz2_rol_1 
     lda.z plex_sprite_idx
@@ -1943,18 +2232,23 @@ plexShowSprite: {
     sta SPRITES_XMSB
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // The x-positions of the multiplexer sprites (0x000-0x1ff)
   PLEX_XPOS: .fill 2*PLEX_COUNT, 0
+.segment Data
   // The y-positions of the multiplexer sprites.
   PLEX_YPOS: .fill PLEX_COUNT, 0
+.segment Data
   // The sprite pointers for the multiplexed sprites
   PLEX_PTR: .fill PLEX_COUNT, 0
+.segment Data
   // Indexes of the plex-sprites sorted by sprite y-position. Each call to plexSort() will fix the sorting if changes to the Y-positions have ruined it.
   PLEX_SORTED_IDX: .fill PLEX_COUNT, 0
+.segment Data
   // Contains the Y-position where each sprite is free again. PLEX_FREE_YPOS[s] holds the Y-position where sprite s is free to use again.
   PLEX_FREE_YPOS: .fill 8, 0
+.segment Data
   .align $100
 YSIN:
 .var min = 50
@@ -1963,6 +2257,7 @@ YSIN:
     .for(var i=0;i<256;i++)
         .byte round(min+(ampl/2)+(ampl/2)*sin(toRadians(360*i/256)))
 
+.segment Data
 .pc = $2000 "SPRITE"
 SPRITE:
 .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
@@ -1970,6 +2265,7 @@ SPRITE:
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -2095,6 +2391,105 @@ Removing instruction lda #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+__constant const char BLACK = 0
+__constant char * const D011 = (char *) 53265
+__constant const char GREEN = 5
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+__constant const char PLEX_COUNT = $20
+__constant char PLEX_FREE_YPOS[8] = { fill( 8, 0) }
+__constant char PLEX_PTR[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__loadstore char * volatile PLEX_SCREEN_PTR // zp[2]:012 (0x0c) 1402.8333333333335
+__constant char PLEX_SORTED_IDX[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__constant unsigned int PLEX_XPOS[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__constant char PLEX_YPOS[PLEX_COUNT] = { fill( PLEX_COUNT, 0) }
+__constant char *SCREEN = (char *) 1024
+__constant char SPRITE[] = kickasm {{ .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
+    .for (var y=0; y<21; y++)
+        .for (var x=0;x<3; x++)
+            .byte pic.getSinglecolorByte(x,y)
+ }}
+__constant char * const SPRITES_COLOR = (char *) 53287
+__constant char * const SPRITES_XMSB = (char *) 53264
+__constant char * const SPRITES_XPOS = (char *) 53248
+__constant char * const SPRITES_YPOS = (char *) 53249
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+__constant const char VICII_DEN = $10
+__constant const char VICII_RSEL = 8
+__constant const char VICII_RST8 = $80
+__constant char YSIN[$100] = kickasm {{ .var min = 50
+    .var max = 250-21
+    .var ampl = max-min;
+    .for(var i=0;i<256;i++)
+        .byte round(min+(ampl/2)+(ampl/2)*sin(toRadians(360*i/256)))
+ }}
+char init::$3 // reg byte a 2002.0
+char init::ss
+char init::ss#1 // reg byte x 1501.5
+char init::ss#2 // reg byte x 1501.5
+char init::sx
+char init::sx#1 // reg byte x 1501.5
+char init::sx#2 // reg byte x 800.8
+unsigned int init::xp
+unsigned int init::xp#1 // xp zp[2]:010 (0x0a) 667.3333333333334
+unsigned int init::xp#2 // xp zp[2]:010 (0x0a) 750.75
+char loop::$5 // reg byte a 20002.0
+char loop::plexFreeNextYpos1_return
+char loop::plexFreeNextYpos1_return#0 // reg byte a 55001.0
+char loop::rasterY
+char loop::sin_idx
+char loop::sin_idx#1 // sin_idx zp[1]:014 (0x0e) 133.46666666666667
+char loop::sin_idx#6 // sin_idx zp[1]:014 (0x0e) 333.6666666666667
+char loop::ss
+char loop::ss#1 // ss zp[1]:005 (0x05) 15001.5
+char loop::ss#5 // ss zp[1]:005 (0x05) 3333.6666666666665
+char loop::sy
+char loop::sy#1 // reg byte y 15001.5
+char loop::sy#2 // reg byte y 10001.0
+char loop::y_idx
+char loop::y_idx#1 // reg byte x 6667.333333333333
+char loop::y_idx#2 // reg byte x 15502.0
+char loop::y_idx#3 // reg byte x 2002.0
+char plexInit::i
+char plexInit::i#1 // reg byte x 15001.5
+char plexInit::i#2 // reg byte x 20002.0
+char *plexInit::plexSetScreen1_screen
+char *plexInit::screen
+char plexShowSprite::$10 // reg byte x 100001.0
+char plexShowSprite::$2 // reg byte a 200002.0
+char plexShowSprite::$4 // reg byte x 200002.0
+char plexShowSprite::$5 // reg byte a 200002.0
+char plexShowSprite::$8 // reg byte a 200002.0
+char plexShowSprite::plexFreeAdd1_$0 // reg byte a 200002.0
+char plexShowSprite::plexFreeAdd1_$1 // reg byte x 200002.0
+char plexShowSprite::plexFreeAdd1_$2 // reg byte a 200002.0
+char plexShowSprite::plexFreeAdd1_ypos
+char plexShowSprite::plexFreeAdd1_ypos#0 // reg byte a 150001.5
+char plexShowSprite::plex_sprite_idx2
+char plexShowSprite::plex_sprite_idx2#0 // plex_sprite_idx2 zp[1]:002 (0x02) 27273.0
+char plexShowSprite::xpos_idx
+char plexShowSprite::xpos_idx#0 // reg byte a 200002.0
+char plexShowSprite::ypos
+char plexSort::m
+char plexSort::m#1 // m zp[1]:002 (0x02) 1500001.5
+char plexSort::m#2 // m zp[1]:002 (0x02) 416667.0833333334
+char plexSort::nxt_idx
+char plexSort::nxt_idx#0 // nxt_idx zp[1]:004 (0x04) 300000.30000000005
+char plexSort::nxt_y
+char plexSort::nxt_y#0 // nxt_y zp[1]:003 (0x03) 1500000.375
+char plexSort::plexFreePrepare1_s
+char plexSort::plexFreePrepare1_s#1 // reg byte x 1500001.5
+char plexSort::plexFreePrepare1_s#2 // reg byte x 1500001.5
+char plexSort::s
+char plexSort::s#1 // reg byte x 1.3666668333333332E7
+char plexSort::s#2 // reg byte x 2000002.0
+char plexSort::s#3 // reg byte x 2.05000025E7
+char plexSort::s#6 // reg byte x 2000002.0
+__loadstore volatile char plex_free_next // zp[1]:009 (0x09) 8648.837837837838
+__loadstore volatile char plex_show_idx // zp[1]:007 (0x07) 10851.234042553191
+__loadstore volatile char plex_sprite_idx // zp[1]:008 (0x08) 9318.340909090908
+__loadstore volatile char plex_sprite_msb // zp[1]:006 (0x06) 13555.755555555555
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -2102,14 +2497,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 57307
 
-  // File Comments
-// A simple usage of the flexible sprite multiplexer routine
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="simple-multiplexer.prg", type="prg", segments="Program"]
@@ -2119,25 +2506,35 @@ Score: 57307
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A simple usage of the flexible sprite multiplexer routine
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1 Bit#7: RST8 9th Bit for $D012 Rasterline counter
-  .const VICII_RST8 = $80
+  .label VICII_RST8 = $80
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
+  .label VICII_RSEL = 8
   /// The colors of the C64
-  .const BLACK = 0
-  .const GREEN = 5
+  .label BLACK = 0
+  .label GREEN = 5
   // The number of sprites in the multiplexer
-  .const PLEX_COUNT = $20
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label PLEX_COUNT = $20
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -2153,6 +2550,8 @@ Score: 57307
   .label VICII = $d000
   // Location of screen & sprites
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   // The address of the sprite pointers on the current screen (screen+0x3f8).
   .label PLEX_SCREEN_PTR = $c
   // The index in the PLEX tables of the next sprite to show
@@ -2163,9 +2562,14 @@ Score: 57307
   .label plex_sprite_msb = 6
   // The index of the sprite that is free next. Since sprites are used round-robin this moves forward each time a sprite is shown.
   .label plex_free_next = 9
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // char* volatile PLEX_SCREEN_PTR = (char*)0x400+0x3f8
     // [1] PLEX_SCREEN_PTR = (char *) 1024+$3f8 -- pbuz1=pbuc1 
@@ -2196,8 +2600,14 @@ __start: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -2215,9 +2625,15 @@ main: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // init
 // Initialize the program
+// void init()
 init: {
+    // constants
+    // variables
+    // variables-zero-page
     // Set the x-positions & pointers
     .label xp = $a
     // *D011 = VICII_DEN | VICII_RSEL | 3
@@ -2299,9 +2715,15 @@ init: {
     // [28] return 
     rts
 }
+  // code segment
+.segment Code
   // loop
 // The raster loop
+// void loop()
 loop: {
+    // constants
+    // variables
+    // variables-zero-page
     // The current index into the y-sine
     .label sin_idx = $e
     .label ss = 5
@@ -2422,10 +2844,15 @@ loop: {
     // [30] phi loop::sin_idx#6 = loop::sin_idx#1 [phi:loop::@10->loop::@1#0] -- register_copy 
     jmp __b2
 }
+  // code segment
+.segment Code
   // plexInit
 // Initialize the multiplexer data structures
 // void plexInit(char *screen)
 plexInit: {
+    // constants
+    // variables
+    // variables-zero-page
     // plexInit::plexSetScreen1
     // PLEX_SCREEN_PTR = screen+0x3f8
     // [55] PLEX_SCREEN_PTR = SCREEN+$3f8 -- pbuz1=pbuc1 
@@ -2455,6 +2882,8 @@ plexInit: {
     // [60] return 
     rts
 }
+  // code segment
+.segment Code
   // plexSort
 // Ensure that the indices in PLEX_SORTED_IDX is sorted based on the y-positions in PLEX_YPOS
 // Assumes that the positions are nearly sorted already (as each sprite just moves a bit)
@@ -2465,7 +2894,11 @@ plexInit: {
 // 2b. If the next element after the marker is smaller than the current element:
 //     elements before the marker are shifted right one at a time until encountering one smaller than the current one.
 //      It is then inserted at the spot. Now the marker can move forward.
+// void plexSort()
 plexSort: {
+    // constants
+    // variables
+    // variables-zero-page
     .label nxt_idx = 4
     .label nxt_y = 3
     .label m = 2
@@ -2575,10 +3008,16 @@ plexSort: {
     // [85] return 
     rts
 }
+  // code segment
+.segment Code
   // plexShowSprite
 // Show the next sprite.
 // plexSort() prepares showing the sprites
+// void plexShowSprite()
 plexShowSprite: {
+    // constants
+    // variables
+    // variables-zero-page
     .label plex_sprite_idx2 = 2
     // char plex_sprite_idx2 = plex_sprite_idx*2
     // [86] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 -- vbuz1=vbuz2_rol_1 
@@ -2692,18 +3131,23 @@ plexShowSprite: {
     sta SPRITES_XMSB
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // The x-positions of the multiplexer sprites (0x000-0x1ff)
   PLEX_XPOS: .fill 2*PLEX_COUNT, 0
+.segment Data
   // The y-positions of the multiplexer sprites.
   PLEX_YPOS: .fill PLEX_COUNT, 0
+.segment Data
   // The sprite pointers for the multiplexed sprites
   PLEX_PTR: .fill PLEX_COUNT, 0
+.segment Data
   // Indexes of the plex-sprites sorted by sprite y-position. Each call to plexSort() will fix the sorting if changes to the Y-positions have ruined it.
   PLEX_SORTED_IDX: .fill PLEX_COUNT, 0
+.segment Data
   // Contains the Y-position where each sprite is free again. PLEX_FREE_YPOS[s] holds the Y-position where sprite s is free to use again.
   PLEX_FREE_YPOS: .fill 8, 0
+.segment Data
   .align $100
 YSIN:
 .var min = 50
@@ -2712,6 +3156,7 @@ YSIN:
     .for(var i=0;i<256;i++)
         .byte round(min+(ampl/2)+(ampl/2)*sin(toRadians(360*i/256)))
 
+.segment Data
 .pc = $2000 "SPRITE"
 SPRITE:
 .var pic = LoadPicture("balloon.png", List().add($000000, $ffffff))
@@ -2719,20 +3164,69 @@ SPRITE:
         .for (var x=0;x<3; x++)
             .byte pic.getSinglecolorByte(x,y)
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char * volatile PLEX_SCREEN_PTR // zp[2]:012 (0x0c) 1402.8333333333335
+char init::$3 // reg byte a 2002.0
+char init::ss#1 // reg byte x 1501.5
+char init::ss#2 // reg byte x 1501.5
+char init::sx#1 // reg byte x 1501.5
+char init::sx#2 // reg byte x 800.8
+unsigned int init::xp#1 // xp zp[2]:010 (0x0a) 667.3333333333334
+unsigned int init::xp#2 // xp zp[2]:010 (0x0a) 750.75
+char loop::$5 // reg byte a 20002.0
+char loop::plexFreeNextYpos1_return#0 // reg byte a 55001.0
+char loop::sin_idx#1 // sin_idx zp[1]:014 (0x0e) 133.46666666666667
+char loop::sin_idx#6 // sin_idx zp[1]:014 (0x0e) 333.6666666666667
+char loop::ss#1 // ss zp[1]:005 (0x05) 15001.5
+char loop::ss#5 // ss zp[1]:005 (0x05) 3333.6666666666665
+char loop::sy#1 // reg byte y 15001.5
+char loop::sy#2 // reg byte y 10001.0
+char loop::y_idx#1 // reg byte x 6667.333333333333
+char loop::y_idx#2 // reg byte x 15502.0
+char loop::y_idx#3 // reg byte x 2002.0
+char plexInit::i#1 // reg byte x 15001.5
+char plexInit::i#2 // reg byte x 20002.0
+char plexShowSprite::$10 // reg byte x 100001.0
+char plexShowSprite::$2 // reg byte a 200002.0
+char plexShowSprite::$4 // reg byte x 200002.0
+char plexShowSprite::$5 // reg byte a 200002.0
+char plexShowSprite::$8 // reg byte a 200002.0
+char plexShowSprite::plexFreeAdd1_$0 // reg byte a 200002.0
+char plexShowSprite::plexFreeAdd1_$1 // reg byte x 200002.0
+char plexShowSprite::plexFreeAdd1_$2 // reg byte a 200002.0
+char plexShowSprite::plexFreeAdd1_ypos#0 // reg byte a 150001.5
+char plexShowSprite::plex_sprite_idx2#0 // plex_sprite_idx2 zp[1]:002 (0x02) 27273.0
+char plexShowSprite::xpos_idx#0 // reg byte a 200002.0
+char plexSort::m#1 // m zp[1]:002 (0x02) 1500001.5
+char plexSort::m#2 // m zp[1]:002 (0x02) 416667.0833333334
+char plexSort::nxt_idx#0 // nxt_idx zp[1]:004 (0x04) 300000.30000000005
+char plexSort::nxt_y#0 // nxt_y zp[1]:003 (0x03) 1500000.375
+char plexSort::plexFreePrepare1_s#1 // reg byte x 1500001.5
+char plexSort::plexFreePrepare1_s#2 // reg byte x 1500001.5
+char plexSort::s#1 // reg byte x 1.3666668333333332E7
+char plexSort::s#2 // reg byte x 2000002.0
+char plexSort::s#3 // reg byte x 2.05000025E7
+char plexSort::s#6 // reg byte x 2000002.0
+__loadstore volatile char plex_free_next // zp[1]:009 (0x09) 8648.837837837838
+__loadstore volatile char plex_show_idx // zp[1]:007 (0x07) 10851.234042553191
+__loadstore volatile char plex_sprite_idx // zp[1]:008 (0x08) 9318.340909090908
+__loadstore volatile char plex_sprite_msb // zp[1]:006 (0x06) 13555.755555555555
 
-zp[2]:10 [ init::xp#2 init::xp#1 ]
-zp[1]:14 [ loop::sin_idx#6 loop::sin_idx#1 ]
-zp[1]:5 [ loop::ss#5 loop::ss#1 ]
-zp[2]:12 [ PLEX_SCREEN_PTR ]
-zp[1]:7 [ plex_show_idx ]
-zp[1]:8 [ plex_sprite_idx ]
-zp[1]:6 [ plex_sprite_msb ]
-zp[1]:9 [ plex_free_next ]
-zp[1]:4 [ plexSort::nxt_idx#0 ]
-zp[1]:3 [ plexSort::nxt_y#0 ]
-zp[1]:2 [ plexShowSprite::plex_sprite_idx2#0 plexSort::m#2 plexSort::m#1 ]
+zp[2]:010 (0x0a) [ init::xp#2 init::xp#1 ]
+zp[1]:014 (0x0e) [ loop::sin_idx#6 loop::sin_idx#1 ]
+zp[1]:005 (0x05) [ loop::ss#5 loop::ss#1 ]
+zp[2]:012 (0x0c) [ PLEX_SCREEN_PTR ]
+zp[1]:007 (0x07) [ plex_show_idx ]
+zp[1]:008 (0x08) [ plex_sprite_idx ]
+zp[1]:006 (0x06) [ plex_sprite_msb ]
+zp[1]:009 (0x09) [ plex_free_next ]
+zp[1]:004 (0x04) [ plexSort::nxt_idx#0 ]
+zp[1]:003 (0x03) [ plexSort::nxt_y#0 ]
+zp[1]:002 (0x02) [ plexShowSprite::plex_sprite_idx2#0 plexSort::m#2 plexSort::m#1 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+
+

@@ -70,6 +70,47 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
+char *BYTES
+char *BYTES#0
+char *BYTES#1
+char *BYTES#2
+char *BYTES#3
+char *BYTES#4
+char *BYTES#5
+char *BYTES#6
+__constant char *HEAP_TOP = (char *)$a000
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+char *heap_head
+char *heap_head#0
+char *heap_head#1
+char *heap_head#10
+char *heap_head#2
+char *heap_head#3
+char *heap_head#4
+char *heap_head#5
+char *heap_head#6
+char *heap_head#7
+char *heap_head#8
+char *heap_head#9
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char *malloc::mem
+char *malloc::mem#0
+void *malloc::return
+void *malloc::return#0
+void *malloc::return#1
+void *malloc::return#2
+void *malloc::return#3
+void *malloc::return#4
+unsigned int malloc::size
+unsigned int malloc::size#0
+unsigned int malloc::size#1
 
 Adding number conversion cast (unumber) $100 in malloc::size#0 = $100
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -141,6 +182,8 @@ Adding NOP phi() at start of malloc
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [__start] to malloc:2 main:5 
+Calls in [malloc] to 
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [16] main::i#3 = main::i#1
@@ -196,17 +239,25 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *BYTES
+char *heap_head
+char main::i
+char main::i#1 // 151.5
+char main::i#2 // 202.0
+char *malloc::mem
+void *malloc::return
+unsigned int malloc::size
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 353.5
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 353.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 353.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [malloc] 
 Uplift Scope [RADIX] 
 Uplift Scope [__start] 
@@ -219,8 +270,6 @@ Uplifting [__start] best 314 combination
 Uplifting [] best 314 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Experiments with malloc() - a byte array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="malloc-0.prg", type="prg", segments="Program"]
@@ -230,13 +279,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Experiments with malloc() - a byte array
+  // Global constants and variables
+  // constants
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label BYTES = malloc.return
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
   __init1_from___start:
     jmp __init1
@@ -261,22 +321,33 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
     .const size = $100
     .label mem = HEAP_TOP-size
     .label return = mem
+    // variables
+    // variables-zero-page
     jmp __breturn
     // malloc::@return
   __breturn:
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [9] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -302,7 +373,8 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -330,6 +402,23 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char *BYTES
+__constant char *BYTES#0 = (char *)malloc::return#0 // BYTES
+__constant char *HEAP_TOP = (char *) 40960
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+char *heap_head
+char main::i
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 202.0
+char *malloc::mem
+__constant char *malloc::mem#0 = HEAP_TOP-malloc::size#0 // mem
+void *malloc::return
+__constant void *malloc::return#0 = (void *)malloc::mem#0 // return
+unsigned int malloc::size
+__constant unsigned int malloc::size#0 = $100 // size
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -337,8 +426,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 185
 
-  // File Comments
-// Experiments with malloc() - a byte array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="malloc-0.prg", type="prg", segments="Program"]
@@ -348,13 +435,24 @@ Score: 185
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Experiments with malloc() - a byte array
+  // Global constants and variables
+  // constants
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label BYTES = malloc.return
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
     // byte* BYTES = malloc(0x100)
@@ -370,21 +468,32 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
     .const size = $100
     .label mem = HEAP_TOP-size
     .label return = mem
+    // variables
+    // variables-zero-page
     // malloc::@return
     // }
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] phi from main to main::@1 [phi:main->main::@1]
     // [9] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -407,10 +516,15 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 202.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

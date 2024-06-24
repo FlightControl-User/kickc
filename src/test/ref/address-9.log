@@ -21,6 +21,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant int DATA[$3e8] = { fill( $3e8, 0) }
+__constant int * const SCREEN = (int *)$400
+__constant char SIZEOF_INT = 2
+number main::$0
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_INT
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)0 * SIZEOF_INT
@@ -53,6 +57,7 @@ Finalized unsigned number type (unsigned int) $3e8
 Finalized unsigned number type (unsigned int) $1000
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -83,8 +88,6 @@ Uplifting [main] best 25 combination
 Uplifting [] best 25 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test declaring an integer array variable as at a hard-coded address
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-9.prg", type="prg", segments="Program"]
@@ -94,12 +97,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring an integer array variable as at a hard-coded address
+  // Global constants and variables
+  // constants
   // The screen
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *DATA -- _deref_pwsc1=_deref_pwsc2 
     lda DATA
     sta SCREEN
@@ -111,11 +125,12 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $1000 "DATA"
   // Data to be put on the screen
   DATA: .fill 2*$3e8, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -124,6 +139,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant int DATA[$3e8] = { fill( $3e8, 0) }
+__constant int * const SCREEN = (int *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -131,8 +148,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 22
 
-  // File Comments
-// Test declaring an integer array variable as at a hard-coded address
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="address-9.prg", type="prg", segments="Program"]
@@ -142,12 +157,23 @@ Score: 22
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test declaring an integer array variable as at a hard-coded address
+  // Global constants and variables
+  // constants
   // The screen
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = DATA[0]
     // [0] *SCREEN = *DATA -- _deref_pwsc1=_deref_pwsc2 
     lda DATA
@@ -159,14 +185,17 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .pc = $1000 "DATA"
   // Data to be put on the screen
   DATA: .fill 2*$3e8, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

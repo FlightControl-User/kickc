@@ -34,6 +34,11 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char bne::jsr
+char bne::jsr#0
+char bne::jsr#1
+__constant char * const lda = (char *)$400
+__constant char main::jmp = 1
 
 Adding number conversion cast (unumber) 1 in lda[1] = bne::jsr#1
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -57,6 +62,7 @@ Consolidated array index constant in *(lda+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
 Calls in [main] to bne:1 
+Calls in [bne] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -85,6 +91,7 @@ bne::@return: scope:[bne]  from bne
 
 
 VARIABLE REGISTER WEIGHTS
+char bne::jsr
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -103,9 +110,6 @@ Uplifting [bne] best 48 combination
 Uplifting [] best 48 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test using an ASM mnemonic as a C symbol names
-// Works if the C-lexer and the ASM-lexer are separated properly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="asm-mnemonic-names.prg", type="prg", segments="Program"]
@@ -115,12 +119,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using an ASM mnemonic as a C symbol names
+// Works if the C-lexer and the ASM-lexer are separated properly
+  // Global constants and variables
+  // constants
   .label lda = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label jmp = 1
+    // variables
+    // variables-zero-page
     // [0] *lda = main::jmp -- _deref_pbuc1=vbuc2 
     lda #jmp
     sta lda
@@ -141,9 +157,14 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // bne
 // void bne(char jsr)
 bne: {
+    // constants
+    // variables
+    // variables-zero-page
     // [4] *(lda+1) = main::jmp -- _deref_pbuc1=vbuc2 
     lda #main.jmp
     sta lda+1
@@ -153,7 +174,8 @@ bne: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -170,6 +192,9 @@ Replacing jump to rts with rts in jmp a
 Succesful ASM optimization Pass5DoubleJumpElimination
 
 FINAL SYMBOL TABLE
+char bne::jsr
+__constant char * const lda = (char *) 1024
+__constant char main::jmp = 1
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -177,9 +202,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 40
 
-  // File Comments
-// Test using an ASM mnemonic as a C symbol names
-// Works if the C-lexer and the ASM-lexer are separated properly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="asm-mnemonic-names.prg", type="prg", segments="Program"]
@@ -189,12 +211,24 @@ Score: 40
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using an ASM mnemonic as a C symbol names
+// Works if the C-lexer and the ASM-lexer are separated properly
+  // Global constants and variables
+  // constants
   .label lda = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label jmp = 1
+    // variables
+    // variables-zero-page
     // *lda = jmp
     // [0] *lda = main::jmp -- _deref_pbuc1=vbuc2 
     lda #jmp
@@ -214,9 +248,14 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // bne
 // void bne(char jsr)
 bne: {
+    // constants
+    // variables
+    // variables-zero-page
     // lda[1] = jsr
     // [4] *(lda+1) = main::jmp -- _deref_pbuc1=vbuc2 
     lda #main.jmp
@@ -226,10 +265,13 @@ bne: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

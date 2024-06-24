@@ -6,13 +6,32 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const matrixSize = 8
-  .const matrixSizeMask = $ff-(matrixSize-1)
+    // File Comments
+  // Global constants and variables
+
+    // constants
+  .label matrixSize = 8
+  .label matrixSizeMask = $ff-(matrixSize-1)
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // *((unsigned char *)0x400) = matrixSizeMask
-    lda #matrixSizeMask
-    sta $400
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *((char *) 1024) = matrixSizeMask -- _deref_pbuc1=vbuc2 
+  lda #matrixSizeMask
+  sta $400
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

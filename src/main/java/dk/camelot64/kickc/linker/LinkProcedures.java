@@ -2,7 +2,9 @@ package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.model.Program;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -12,7 +14,7 @@ import java.util.Set;
 public class LinkProcedures extends LinkBase {
 
     /** A set of link procedures. */
-    Set<LinkProcedure> procedures;
+    List<LinkProcedure> procedures;
 
     /**
      * Constructs a new LinkProcedures instance with the specified program.
@@ -21,7 +23,7 @@ public class LinkProcedures extends LinkBase {
      */
     public LinkProcedures(Program program) {
         super(program);
-        procedures = new HashSet<>();
+        procedures = new ArrayList<>();
     }
 
     /**
@@ -80,7 +82,7 @@ public class LinkProcedures extends LinkBase {
      *
      * @return the set of all link procedures
      */
-    public Set<LinkProcedure> getLinkProcedures() {
+    public List<LinkProcedure> getLinkProcedures() {
         return procedures;
     }
 

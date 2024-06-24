@@ -91,6 +91,31 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant bool bool_const_if::b = true
+bool bool_const_inline::$0
+bool bool_const_inline::$1
+bool bool_const_inline::$2
+bool bool_const_inline::$3
+bool bool_const_inline::$4
+bool bool_const_inline::$5
+bool bool_const_inline::$6
+bool bool_const_inline::$7
+__constant char bool_const_inline::a = $17
+bool bool_const_vars::$0
+bool bool_const_vars::$1
+bool bool_const_vars::$2
+bool bool_const_vars::$4
+bool bool_const_vars::$5
+bool bool_const_vars::$7
+bool bool_const_vars::$8
+__constant char bool_const_vars::a = $e
+bool bool_const_vars::b
+bool bool_const_vars::b#0
+bool bool_const_vars::b1
+bool bool_const_vars::b1#0
+bool bool_const_vars::b2
+bool bool_const_vars::b2#0
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 't'
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'f'
@@ -223,6 +248,9 @@ Adding NOP phi() at start of bool_const_vars::@3
 Adding NOP phi() at start of bool_const_inline
 CALL GRAPH
 Calls in [main] to bool_const_if:1 bool_const_vars:3 bool_const_inline:5 
+Calls in [bool_const_if] to 
+Calls in [bool_const_vars] to 
+Calls in [bool_const_inline] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -292,6 +320,9 @@ bool_const_inline::@return: scope:[bool_const_inline]  from bool_const_inline::@
 
 
 VARIABLE REGISTER WEIGHTS
+bool bool_const_vars::b
+bool bool_const_vars::b1
+bool bool_const_vars::b2
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -314,8 +345,6 @@ Uplifting [bool_const_inline] best 168 combination
 Uplifting [] best 168 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A Minimal test of boolean constants.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bool-const.prg", type="prg", segments="Program"]
@@ -325,11 +354,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A Minimal test of boolean constants.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call bool_const_if
     // [7] phi from main to bool_const_if [phi:main->bool_const_if]
   bool_const_if_from_main:
@@ -358,9 +398,15 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // bool_const_if
 // A constant boolean inside an if()
+// void bool_const_if()
 bool_const_if: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // bool_const_if::@1
   __b1:
@@ -373,9 +419,15 @@ bool_const_if: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // bool_const_vars
 // A bunch of constant boolean vars (used in an if)
+// void bool_const_vars()
 bool_const_vars: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // bool_const_vars::@1
   __b1:
@@ -388,9 +440,15 @@ bool_const_vars: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // bool_const_inline
 // A constant boolean inside an if()
+// void bool_const_inline()
 bool_const_inline: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // bool_const_inline::@1
   __b1:
@@ -403,7 +461,8 @@ bool_const_inline: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -434,6 +493,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+bool bool_const_vars::b
+bool bool_const_vars::b1
+bool bool_const_vars::b2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -441,8 +504,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 60
 
-  // File Comments
-// A Minimal test of boolean constants.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bool-const.prg", type="prg", segments="Program"]
@@ -452,11 +513,22 @@ Score: 60
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A Minimal test of boolean constants.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // bool_const_if()
     // [1] call bool_const_if
     // [7] phi from main to bool_const_if [phi:main->bool_const_if]
@@ -478,9 +550,15 @@ main: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // bool_const_if
 // A constant boolean inside an if()
+// void bool_const_if()
 bool_const_if: {
+    // constants
+    // variables
+    // variables-zero-page
     // bool_const_if::@1
     // SCREEN[0] = 't'
     // [8] *SCREEN = 't' -- _deref_pbuc1=vbuc2 
@@ -491,9 +569,15 @@ bool_const_if: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // bool_const_vars
 // A bunch of constant boolean vars (used in an if)
+// void bool_const_vars()
 bool_const_vars: {
+    // constants
+    // variables
+    // variables-zero-page
     // bool_const_vars::@1
     // SCREEN[1] = 'f'
     // [11] *(SCREEN+1) = 'f' -- _deref_pbuc1=vbuc2 
@@ -504,9 +588,15 @@ bool_const_vars: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // bool_const_inline
 // A constant boolean inside an if()
+// void bool_const_inline()
 bool_const_inline: {
+    // constants
+    // variables
+    // variables-zero-page
     // bool_const_inline::@1
     // SCREEN[2] = 't'
     // [14] *(SCREEN+2) = 't' -- _deref_pbuc1=vbuc2 
@@ -517,10 +607,13 @@ bool_const_inline: {
     // [15] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -89,6 +89,16 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
+__constant char * const SCREEN = (char *)$400
+__constant const char SINTABLE[$100] = kickasm {{ .for(var i=0;i<$100;i++)
+        .byte round(127.5+127.5*cos(toRadians(360*i/256)))
+ }}
+__constant const char SPRITE[$40] = kickasm {{ .fill $40,$ff  }}
+__constant char * const SPRITES_ENABLE = (char *)$d015
+__constant char * const SPRITES_XPOS = (char *)$d000
+__constant char * const SPRITES_YPOS = (char *)$d001
+__constant const char ZP_STORAGE[$100] = { fill( $100, 0) }
 
 Adding number conversion cast (unumber) 1 in *SPRITES_ENABLE = 1
 Adding number conversion cast (unumber) $64 in SPRITES_YPOS[0] = $64
@@ -138,6 +148,10 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of main::@4
 CALL GRAPH
 Calls in [main] to saveZeropage:5 sinZeropage:7 animSprite:9 restoreZeropage:11 
+Calls in [saveZeropage] to 
+Calls in [sinZeropage] to 
+Calls in [animSprite] to 
+Calls in [restoreZeropage] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -261,9 +275,6 @@ Uplifting [animSprite] best 405 combination
 Uplifting [] best 405 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Attempt to store and use a sine on zeropage
-// $00/$11 is carefully chosen to be $ff - which plays well with the processor port
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="zeropage-sinus.prg", type="prg", segments="Program"]
@@ -273,9 +284,14 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Attempt to store and use a sine on zeropage
+// $00/$11 is carefully chosen to be $ff - which plays well with the processor port
+  // Global constants and variables
+  // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
+  .label OFFSET_SPRITE_PTRS = $3f8
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -283,9 +299,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   /// Sprite enable register
   .label SPRITES_ENABLE = $d015
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     // Stop interrupts
     sei
@@ -331,9 +354,15 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // saveZeropage
 // Save all values on zeropage
+// void saveZeropage()
 saveZeropage: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { ldx#0 !: lda$00,x staZP_STORAGE,x inx bne!-  }
     ldx #0
   !:
@@ -347,9 +376,15 @@ saveZeropage: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // sinZeropage
 // Move the SINE values to zeropage
+// void sinZeropage()
 sinZeropage: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { ldx#0 !: ldaSINTABLE,x sta$00,x inx bne!-  }
     ldx #0
   !:
@@ -363,9 +398,15 @@ sinZeropage: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // animSprite
 // Move a sprite in the sine on zeropage
+// void animSprite()
 animSprite: {
+    // constants
+    // variables
+    // variables-zero-page
     // kickasm() {{ ldx #$00     repeat:         lda #$fe     !:         cmp $d012         bne !-         lda #$ff     !:         cmp $d012         bne !-         .break         lda $00,x         clc         adc #$38         sta $d000         lda #0         adc #0         sta $d010         inx         jmp repeat      }}
     ldx #$00
     repeat:
@@ -394,9 +435,15 @@ animSprite: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // restoreZeropage
 // Save all values on zeropage
+// void restoreZeropage()
 restoreZeropage: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { ldx#0 !: ldaZP_STORAGE,x sta$00,x inx bne!-  }
     ldx #0
   !:
@@ -410,7 +457,7 @@ restoreZeropage: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // A 256-byte (co)sine (with $ff in the first two entries)
   .align $100
@@ -418,13 +465,16 @@ SINTABLE:
 .for(var i=0;i<$100;i++)
         .byte round(127.5+127.5*cos(toRadians(360*i/256)))
 
+.segment Data
   // Storage for saving/restoring zeropage
   .align $100
   ZP_STORAGE: .fill $100, 0
+.segment Data
   // A single sprite to animate
   .align $40
 SPRITE:
 .fill $40,$ff 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -453,6 +503,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
+__constant char * const SCREEN = (char *) 1024
+__constant const char SINTABLE[$100] = kickasm {{ .for(var i=0;i<$100;i++)
+        .byte round(127.5+127.5*cos(toRadians(360*i/256)))
+ }}
+__constant const char SPRITE[$40] = kickasm {{ .fill $40,$ff  }}
+__constant char * const SPRITES_ENABLE = (char *) 53269
+__constant char * const SPRITES_XPOS = (char *) 53248
+__constant char * const SPRITES_YPOS = (char *) 53249
+__constant const char ZP_STORAGE[$100] = { fill( $100, 0) }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -460,9 +520,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 379
 
-  // File Comments
-// Attempt to store and use a sine on zeropage
-// $00/$11 is carefully chosen to be $ff - which plays well with the processor port
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="zeropage-sinus.prg", type="prg", segments="Program"]
@@ -472,9 +529,14 @@ Score: 379
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Attempt to store and use a sine on zeropage
+// $00/$11 is carefully chosen to be $ff - which plays well with the processor port
+  // Global constants and variables
+  // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
+  .label OFFSET_SPRITE_PTRS = $3f8
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -482,9 +544,16 @@ Score: 379
   /// Sprite enable register
   .label SPRITES_ENABLE = $d015
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     // Stop interrupts
@@ -528,9 +597,15 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // saveZeropage
 // Save all values on zeropage
+// void saveZeropage()
 saveZeropage: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { ldx#0 !: lda$00,x staZP_STORAGE,x inx bne!-  }
     ldx #0
@@ -544,9 +619,15 @@ saveZeropage: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // sinZeropage
 // Move the SINE values to zeropage
+// void sinZeropage()
 sinZeropage: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { ldx#0 !: ldaSINTABLE,x sta$00,x inx bne!-  }
     ldx #0
@@ -560,9 +641,15 @@ sinZeropage: {
     // [16] return 
     rts
 }
+  // code segment
+.segment Code
   // animSprite
 // Move a sprite in the sine on zeropage
+// void animSprite()
 animSprite: {
+    // constants
+    // variables
+    // variables-zero-page
     // kickasm
     // kickasm() {{ ldx #$00     repeat:         lda #$fe     !:         cmp $d012         bne !-         lda #$ff     !:         cmp $d012         bne !-         .break         lda $00,x         clc         adc #$38         sta $d000         lda #0         adc #0         sta $d010         inx         jmp repeat      }}
     ldx #$00
@@ -591,9 +678,15 @@ animSprite: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // restoreZeropage
 // Save all values on zeropage
+// void restoreZeropage()
 restoreZeropage: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { ldx#0 !: ldaZP_STORAGE,x sta$00,x inx bne!-  }
     ldx #0
@@ -607,7 +700,7 @@ restoreZeropage: {
     // [20] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // A 256-byte (co)sine (with $ff in the first two entries)
   .align $100
@@ -615,16 +708,21 @@ SINTABLE:
 .for(var i=0;i<$100;i++)
         .byte round(127.5+127.5*cos(toRadians(360*i/256)))
 
+.segment Data
   // Storage for saving/restoring zeropage
   .align $100
   ZP_STORAGE: .fill $100, 0
+.segment Data
   // A single sprite to animate
   .align $40
 SPRITE:
 .fill $40,$ff 
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

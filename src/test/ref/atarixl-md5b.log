@@ -199,6 +199,106 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char HEX[] = "0123456789abcdef"
+__loadstore char idx
+__loadstore char *line
+bool main::$1
+char *main::s
+char *main::s#0
+char *main::s#1
+char *main::s#2
+char *main::s#3
+bool md5::$0
+number md5::$2
+bool md5::$3
+number md5::$4
+bool md5::$6
+char md5::a
+char md5::a#0
+char md5::a#1
+char md5::a#2
+char md5::a#3
+char md5::a#4
+char md5::a#5
+char md5::a#6
+char md5::a#7
+char md5::b
+char md5::b#0
+char md5::b#1
+char md5::b#2
+char md5::b#3
+char md5::b#4
+char md5::b#5
+char md5::b#6
+char md5::b#7
+char md5::c
+char md5::c#0
+char md5::c#1
+char md5::c#2
+char md5::c#3
+char md5::c#4
+char md5::c#5
+char md5::c#6
+char md5::c#7
+char md5::i
+char md5::i#0
+char md5::i#1
+char md5::i#2
+char md5::i#3
+char md5::i#4
+char md5::i#5
+char md5::i#6
+char md5::i#7
+char md5::temp
+char md5::temp#0
+char print::a
+char print::a#0
+char print::a#1
+char print::a#2
+char print::a#3
+char print::a#4
+char print::b
+char print::b#0
+char print::b#1
+char print::b#2
+char print::b#3
+char print::b#4
+char print::b#5
+char print::b#6
+char print::c
+char print::c#0
+char print::c#1
+char print::c#2
+char print::c#3
+char print::c#4
+char print::c#5
+char print::c#6
+char print::c#7
+char print::c#8
+char print::i
+char print::i#0
+char print::i#1
+char print::i#2
+number print::print321_$0
+number print::print321_$1
+char print::print321_l
+char print::print321_l#0
+char print::print321_l#1
+number print::print322_$0
+number print::print322_$1
+char print::print322_l
+char print::print322_l#0
+char print::print322_l#1
+number print::print323_$0
+number print::print323_$1
+char print::print323_l
+char print::print323_l#0
+char print::print323_l#1
+number print::print324_$0
+number print::print324_$1
+char print::print324_l
+char print::print324_l#0
+char print::print324_l#1
 
 Adding number conversion cast (unumber) $800 in main::$1 = main::s#2 < $800
 Adding number conversion cast (unumber) $10 in print::print321_$0 = print::print321_l#1 / $10
@@ -339,6 +439,7 @@ CALL GRAPH
 Calls in [__start] to main:4 
 Calls in [main] to md5:11 
 Calls in [md5] to print:29 print:42 
+Calls in [print] to 
 
 Created 9 initial phi equivalence classes
 Coalesced [16] main::s#4 = main::s#1
@@ -506,6 +607,54 @@ print::@return: scope:[print]  from print::println1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char idx // 5873.634920634922
+__loadstore char *line // 2121.4545454545455
+char *main::s
+char *main::s#1 // 202.0
+char *main::s#2 // 134.66666666666666
+char md5::$2 // 2002.0
+char md5::a
+char md5::a#1 // 235.52941176470588
+char md5::a#3 // 667.3333333333334
+char md5::a#8 // 667.3333333333334
+char md5::a#9 // 2002.0
+char md5::b
+char md5::b#1 // 375.375
+char md5::b#2 // 263.42105263157896
+char md5::b#8 // 1001.0
+char md5::c
+char md5::i
+char md5::i#1 // 500.5
+char md5::i#2 // 375.375
+char md5::temp
+char print::a
+char print::a#0 // 667.3333333333334
+char print::a#1 // 667.3333333333334
+char print::a#2 // 1833.6666666666665
+char print::b
+char print::b#0 // 1001.0
+char print::b#1 // 1001.0
+char print::b#2 // 1100.2
+char print::c
+char print::c#0 // 2002.0
+char print::c#1 // 2002.0
+char print::c#2 // 785.8571428571429
+char print::i
+char print::i#0 // 500.5
+char print::i#1 // 500.5
+char print::print321_$0 // 20002.0
+char print::print321_$1 // 20002.0
+char print::print321_l
+char print::print321_l#0 // 5501.0
+char print::print322_$0 // 20002.0
+char print::print322_$1 // 20002.0
+char print::print322_l
+char print::print323_$0 // 20002.0
+char print::print323_$1 // 20002.0
+char print::print323_l
+char print::print324_$0 // 20002.0
+char print::print324_$1 // 20002.0
+char print::print324_l
 
 Initial phi equivalence classes
 [ main::s#2 main::s#1 ]
@@ -551,50 +700,50 @@ Complete equivalence classes
 [ print::print323_$1 ]
 [ print::print324_$0 ]
 [ print::print324_$1 ]
-Allocated zp[1]:2 [ print::print321_$0 ]
-Allocated zp[1]:3 [ print::print321_$1 ]
-Allocated zp[1]:4 [ print::print322_$0 ]
-Allocated zp[1]:5 [ print::print322_$1 ]
-Allocated zp[1]:6 [ print::print323_$0 ]
-Allocated zp[1]:7 [ print::print323_$1 ]
-Allocated zp[1]:8 [ print::print324_$0 ]
-Allocated zp[1]:9 [ print::print324_$1 ]
-Allocated zp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ]
-Allocated zp[1]:11 [ idx ]
-Allocated zp[1]:12 [ print::c#2 print::c#0 print::c#1 ]
-Allocated zp[1]:13 [ print::a#2 print::a#0 print::a#1 ]
-Allocated zp[1]:14 [ print::b#2 print::b#0 print::b#1 ]
-Allocated zp[1]:15 [ md5::a#1 md5::a#9 ]
-Allocated zp[2]:16 [ line ]
-Allocated zp[1]:18 [ md5::$2 ]
-Allocated zp[1]:19 [ md5::a#3 md5::a#8 ]
-Allocated zp[1]:20 [ md5::b#2 md5::b#8 ]
-Allocated zp[1]:21 [ md5::i#2 md5::i#1 ]
-Allocated zp[1]:22 [ md5::b#1 ]
-Allocated zp[2]:23 [ main::s#2 main::s#1 ]
+Allocated to zp[1]:002 (0x02) [ print::print321_$0 ] // 20002.0
+Allocated to zp[1]:003 (0x03) [ print::print321_$1 ] // 20002.0
+Allocated to zp[1]:004 (0x04) [ print::print322_$0 ] // 20002.0
+Allocated to zp[1]:005 (0x05) [ print::print322_$1 ] // 20002.0
+Allocated to zp[1]:006 (0x06) [ print::print323_$0 ] // 20002.0
+Allocated to zp[1]:007 (0x07) [ print::print323_$1 ] // 20002.0
+Allocated to zp[1]:008 (0x08) [ print::print324_$0 ] // 20002.0
+Allocated to zp[1]:009 (0x09) [ print::print324_$1 ] // 20002.0
+Allocated to zp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ] // 6502.0
+Allocated to zp[1]:011 (0x0b) [ idx ] // 5873.634920634922
+Allocated to zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ] // 4789.857142857143
+Allocated to zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ] // 3168.3333333333335
+Allocated to zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ] // 3102.2
+Allocated to zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ] // 2237.529411764706
+Allocated to zp[2]:016 (0x10) [ line ] // 2121.4545454545455
+Allocated to zp[1]:018 (0x12) [ md5::$2 ] // 2002.0
+Allocated to zp[1]:019 (0x13) [ md5::a#3 md5::a#8 ] // 1334.6666666666667
+Allocated to zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ] // 1264.421052631579
+Allocated to zp[1]:021 (0x15) [ md5::i#2 md5::i#1 ] // 875.875
+Allocated to zp[1]:022 (0x16) [ md5::b#1 ] // 375.375
+Allocated to zp[2]:023 (0x17) [ main::s#2 main::s#1 ] // 336.66666666666663
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] line = (char *) 1024 [ line ] (  [ line ] { }  ) always clobbers reg byte a 
 Statement [2] idx = 0 [ line idx ] (  [ line idx ] { }  ) always clobbers reg byte a 
 Statement [8] if(main::s#2<$800) goto main::@2 [ line idx main::s#2 ] ( main:4 [ line idx main::s#2 ] { }  ) always clobbers reg byte a 
 Statement [12] *main::s#2 = ' ' [ line idx main::s#2 ] ( main:4 [ line idx main::s#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [37] print::print321_$0 = print::print321_l#0 >> 4 [ line idx print::print321_l#0 print::a#2 print::b#2 print::c#2 print::print321_$0 ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx print::print321_l#0 print::a#2 print::b#2 print::c#2 print::print321_$0 ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx print::print321_l#0 print::a#2 print::b#2 print::c#2 print::print321_$0 ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:21 [ md5::i#2 md5::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ md5::b#2 md5::b#8 ]
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ md5::a#1 md5::a#9 ]
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ print::a#2 print::a#0 print::a#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:14 [ print::b#2 print::b#0 print::b#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ print::c#2 print::c#0 print::c#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:22 [ md5::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:021 (0x15) [ md5::i#2 md5::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:022 (0x16) [ md5::b#1 ]
 Statement [38] line[idx] = HEX[print::print321_$0] [ line idx print::print321_l#0 print::a#2 print::b#2 print::c#2 ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx print::print321_l#0 print::a#2 print::b#2 print::c#2 ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx print::print321_l#0 print::a#2 print::b#2 print::c#2 ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:21 [ md5::i#2 md5::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:20 [ md5::b#2 md5::b#8 ]
-Removing always clobbered register reg byte y as potential for zp[1]:15 [ md5::a#1 md5::a#9 ]
-Removing always clobbered register reg byte y as potential for zp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:13 [ print::a#2 print::a#0 print::a#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:14 [ print::b#2 print::b#0 print::b#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:12 [ print::c#2 print::c#0 print::c#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:22 [ md5::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:021 (0x15) [ md5::i#2 md5::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ]
+Removing always clobbered register reg byte y as potential for zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ]
+Removing always clobbered register reg byte y as potential for zp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:022 (0x16) [ md5::b#1 ]
 Statement [40] print::print321_$1 = print::print321_l#0 & $f [ line idx print::a#2 print::b#2 print::c#2 print::print321_$1 ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx print::a#2 print::b#2 print::c#2 print::print321_$1 ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx print::a#2 print::b#2 print::c#2 print::print321_$1 ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a 
 Statement [41] line[idx] = HEX[print::print321_$1] [ line idx print::a#2 print::b#2 print::c#2 ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx print::a#2 print::b#2 print::c#2 ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx print::a#2 print::b#2 print::c#2 ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [43] line[idx] = ' ' [ line idx print::a#2 print::b#2 print::c#2 ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx print::a#2 print::b#2 print::c#2 ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx print::a#2 print::b#2 print::c#2 ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a reg byte y 
@@ -642,79 +791,77 @@ Statement [65] line[idx] = HEX[print::print324_$1] [ line idx ] ( main:4::md5:10
 Statement [67] line[idx] = ' ' [ line idx ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a reg byte y 
 Statement [69] line = line + $28 [ line ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a 
 Statement [70] idx = 0 [ line idx ] ( main:4::md5:10::print:22 [ md5::i#2 md5::b#2 md5::a#1 line idx ] { { print::print321_l#0 = print::i#0 md5::i#2 } { print::a#0 = print::a#2 md5::a#3 } { print::b#0 = print::b#2 md5::b#2 } { print::c#0 = print::c#2 md5::a#1 } }  main:4::md5:10::print:31 [ md5::i#2 md5::b#2 md5::a#1 md5::b#1 line idx ] { { print::print321_l#0 = print::i#1 md5::i#2 } { print::a#1 = print::a#2 md5::a#1 } { print::b#1 = print::b#2 md5::b#1 } { print::c#1 = print::c#2 md5::b#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:23 [ main::s#2 main::s#1 ] : zp[2]:23 , 
-Potential registers zp[1]:21 [ md5::i#2 md5::i#1 ] : zp[1]:21 , reg byte x , 
-Potential registers zp[1]:19 [ md5::a#3 md5::a#8 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:20 [ md5::b#2 md5::b#8 ] : zp[1]:20 , reg byte x , 
-Potential registers zp[1]:15 [ md5::a#1 md5::a#9 ] : zp[1]:15 , reg byte x , 
-Potential registers zp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ] : zp[1]:10 , reg byte x , 
-Potential registers zp[1]:13 [ print::a#2 print::a#0 print::a#1 ] : zp[1]:13 , reg byte x , 
-Potential registers zp[1]:14 [ print::b#2 print::b#0 print::b#1 ] : zp[1]:14 , reg byte x , 
-Potential registers zp[1]:12 [ print::c#2 print::c#0 print::c#1 ] : zp[1]:12 , reg byte x , 
-Potential registers zp[2]:16 [ line ] : zp[2]:16 , 
-Potential registers zp[1]:11 [ idx ] : zp[1]:11 , 
-Potential registers zp[1]:18 [ md5::$2 ] : zp[1]:18 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ md5::b#1 ] : zp[1]:22 , reg byte x , 
-Potential registers zp[1]:2 [ print::print321_$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ print::print321_$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ print::print322_$0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ print::print322_$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ print::print323_$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ print::print323_$1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ print::print324_$0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ print::print324_$1 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:023 (0x17) [ main::s#2 main::s#1 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:021 (0x15) [ md5::i#2 md5::i#1 ] : zp[1]:021 (0x15) , reg byte x , 
+Potential registers zp[1]:019 (0x13) [ md5::a#3 md5::a#8 ] : zp[1]:019 (0x13) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ] : zp[1]:020 (0x14) , reg byte x , 
+Potential registers zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ] : zp[1]:015 (0x0f) , reg byte x , 
+Potential registers zp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ] : zp[1]:010 (0x0a) , reg byte x , 
+Potential registers zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ] : zp[1]:013 (0x0d) , reg byte x , 
+Potential registers zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ] : zp[1]:014 (0x0e) , reg byte x , 
+Potential registers zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ] : zp[1]:012 (0x0c) , reg byte x , 
+Potential registers zp[2]:016 (0x10) [ line ] : zp[2]:016 (0x10) , 
+Potential registers zp[1]:011 (0x0b) [ idx ] : zp[1]:011 (0x0b) , 
+Potential registers zp[1]:018 (0x12) [ md5::$2 ] : zp[1]:018 (0x12) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ md5::b#1 ] : zp[1]:022 (0x16) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ print::print321_$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ print::print321_$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ print::print322_$0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ print::print322_$1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ print::print323_$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ print::print323_$1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ print::print324_$0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ print::print324_$1 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 20,002: zp[1]:2 [ print::print321_$0 ] 20,002: zp[1]:3 [ print::print321_$1 ] 20,002: zp[1]:4 [ print::print322_$0 ] 20,002: zp[1]:5 [ print::print322_$1 ] 20,002: zp[1]:6 [ print::print323_$0 ] 20,002: zp[1]:7 [ print::print323_$1 ] 20,002: zp[1]:8 [ print::print324_$0 ] 20,002: zp[1]:9 [ print::print324_$1 ] 6,502: zp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ] 4,789.86: zp[1]:12 [ print::c#2 print::c#0 print::c#1 ] 3,168.33: zp[1]:13 [ print::a#2 print::a#0 print::a#1 ] 3,102.2: zp[1]:14 [ print::b#2 print::b#0 print::b#1 ] 
-Uplift Scope [md5] 2,237.53: zp[1]:15 [ md5::a#1 md5::a#9 ] 2,002: zp[1]:18 [ md5::$2 ] 1,334.67: zp[1]:19 [ md5::a#3 md5::a#8 ] 1,264.42: zp[1]:20 [ md5::b#2 md5::b#8 ] 875.88: zp[1]:21 [ md5::i#2 md5::i#1 ] 375.38: zp[1]:22 [ md5::b#1 ] 
-Uplift Scope [] 5,873.63: zp[1]:11 [ idx ] 2,121.45: zp[2]:16 [ line ] 
-Uplift Scope [main] 336.67: zp[2]:23 [ main::s#2 main::s#1 ] 
+Uplift Scope [print] 20,002: zp[1]:002 (0x02) [ print::print321_$0 ] 20,002: zp[1]:003 (0x03) [ print::print321_$1 ] 20,002: zp[1]:004 (0x04) [ print::print322_$0 ] 20,002: zp[1]:005 (0x05) [ print::print322_$1 ] 20,002: zp[1]:006 (0x06) [ print::print323_$0 ] 20,002: zp[1]:007 (0x07) [ print::print323_$1 ] 20,002: zp[1]:008 (0x08) [ print::print324_$0 ] 20,002: zp[1]:009 (0x09) [ print::print324_$1 ] 6,502: zp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ] 4,789.86: zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ] 3,168.33: zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ] 3,102.2: zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ] 
+Uplift Scope [md5] 2,237.53: zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ] 2,002: zp[1]:018 (0x12) [ md5::$2 ] 1,334.67: zp[1]:019 (0x13) [ md5::a#3 md5::a#8 ] 1,264.42: zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ] 875.88: zp[1]:021 (0x15) [ md5::i#2 md5::i#1 ] 375.38: zp[1]:022 (0x16) [ md5::b#1 ] 
+Uplift Scope [] 5,873.63: zp[1]:011 (0x0b) [ idx ] 2,121.45: zp[2]:016 (0x10) [ line ] 
+Uplift Scope [main] 336.67: zp[2]:023 (0x17) [ main::s#2 main::s#1 ] 
 Uplift Scope [__start] 
 
-Uplifting [print] best 2443 combination reg byte a [ print::print321_$0 ] reg byte a [ print::print321_$1 ] reg byte a [ print::print322_$0 ] reg byte a [ print::print322_$1 ] zp[1]:6 [ print::print323_$0 ] zp[1]:7 [ print::print323_$1 ] zp[1]:8 [ print::print324_$0 ] zp[1]:9 [ print::print324_$1 ] zp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ] zp[1]:12 [ print::c#2 print::c#0 print::c#1 ] zp[1]:13 [ print::a#2 print::a#0 print::a#1 ] zp[1]:14 [ print::b#2 print::b#0 print::b#1 ] 
+Uplifting [print] best 2443 combination reg byte a [ print::print321_$0 ] reg byte a [ print::print321_$1 ] reg byte a [ print::print322_$0 ] reg byte a [ print::print322_$1 ] zp[1]:006 (0x06) [ print::print323_$0 ] zp[1]:007 (0x07) [ print::print323_$1 ] zp[1]:008 (0x08) [ print::print324_$0 ] zp[1]:009 (0x09) [ print::print324_$1 ] zp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ] zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ] zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ] zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ] 
 Limited combination testing to 100 combinations of 1048576 possible.
-Uplifting [md5] best 2153 combination zp[1]:15 [ md5::a#1 md5::a#9 ] reg byte a [ md5::$2 ] reg byte y [ md5::a#3 md5::a#8 ] zp[1]:20 [ md5::b#2 md5::b#8 ] reg byte x [ md5::i#2 md5::i#1 ] zp[1]:22 [ md5::b#1 ] 
+Uplifting [md5] best 2153 combination zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ] reg byte a [ md5::$2 ] reg byte y [ md5::a#3 md5::a#8 ] zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ] reg byte x [ md5::i#2 md5::i#1 ] zp[1]:022 (0x16) [ md5::b#1 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [] best 2153 combination zp[1]:11 [ idx ] zp[2]:16 [ line ] 
-Uplifting [main] best 2153 combination zp[2]:23 [ main::s#2 main::s#1 ] 
+Uplifting [] best 2153 combination zp[1]:011 (0x0b) [ idx ] zp[2]:016 (0x10) [ line ] 
+Uplifting [main] best 2153 combination zp[2]:023 (0x17) [ main::s#2 main::s#1 ] 
 Uplifting [__start] best 2153 combination 
-Attempting to uplift remaining variables inzp[1]:6 [ print::print323_$0 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ print::print323_$0 ]
 Uplifting [print] best 2149 combination reg byte a [ print::print323_$0 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ print::print323_$1 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ print::print323_$1 ]
 Uplifting [print] best 2145 combination reg byte a [ print::print323_$1 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ print::print324_$0 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ print::print324_$0 ]
 Uplifting [print] best 2141 combination reg byte a [ print::print324_$0 ] 
-Attempting to uplift remaining variables inzp[1]:9 [ print::print324_$1 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ print::print324_$1 ]
 Uplifting [print] best 2137 combination reg byte a [ print::print324_$1 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ print::print321_l#0 print::i#0 print::i#1 ]
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ print::print321_l#0 print::i#0 print::i#1 ]
 Uplifting [print] best 2075 combination reg byte x [ print::print321_l#0 print::i#0 print::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:11 [ idx ]
-Uplifting [] best 2075 combination zp[1]:11 [ idx ] 
-Attempting to uplift remaining variables inzp[1]:12 [ print::c#2 print::c#0 print::c#1 ]
-Uplifting [print] best 2075 combination zp[1]:12 [ print::c#2 print::c#0 print::c#1 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ print::a#2 print::a#0 print::a#1 ]
-Uplifting [print] best 2075 combination zp[1]:13 [ print::a#2 print::a#0 print::a#1 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ print::b#2 print::b#0 print::b#1 ]
-Uplifting [print] best 2075 combination zp[1]:14 [ print::b#2 print::b#0 print::b#1 ] 
-Attempting to uplift remaining variables inzp[1]:15 [ md5::a#1 md5::a#9 ]
-Uplifting [md5] best 2075 combination zp[1]:15 [ md5::a#1 md5::a#9 ] 
-Attempting to uplift remaining variables inzp[1]:20 [ md5::b#2 md5::b#8 ]
-Uplifting [md5] best 2075 combination zp[1]:20 [ md5::b#2 md5::b#8 ] 
-Attempting to uplift remaining variables inzp[1]:22 [ md5::b#1 ]
-Uplifting [md5] best 2075 combination zp[1]:22 [ md5::b#1 ] 
-Coalescing zero page register [ zp[1]:14 [ print::b#2 print::b#0 print::b#1 ] ] with [ zp[1]:22 [ md5::b#1 ] ] - score: 1
-Allocated (was zp[1]:11) zp[1]:2 [ idx ]
-Allocated (was zp[1]:12) zp[1]:3 [ print::c#2 print::c#0 print::c#1 ]
-Allocated (was zp[1]:14) zp[1]:4 [ print::b#2 print::b#0 print::b#1 md5::b#1 ]
-Allocated (was zp[1]:13) zp[1]:5 [ print::a#2 print::a#0 print::a#1 ]
-Allocated (was zp[1]:15) zp[1]:6 [ md5::a#1 md5::a#9 ]
-Allocated (was zp[2]:16) zp[2]:7 [ line ]
-Allocated (was zp[1]:20) zp[1]:9 [ md5::b#2 md5::b#8 ]
-Allocated (was zp[2]:23) zp[2]:10 [ main::s#2 main::s#1 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ idx ]
+Uplifting [] best 2075 combination zp[1]:011 (0x0b) [ idx ] 
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ]
+Uplifting [print] best 2075 combination zp[1]:012 (0x0c) [ print::c#2 print::c#0 print::c#1 ] 
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ]
+Uplifting [print] best 2075 combination zp[1]:013 (0x0d) [ print::a#2 print::a#0 print::a#1 ] 
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ]
+Uplifting [print] best 2075 combination zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ] 
+Attempting to uplift remaining variables inzp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ]
+Uplifting [md5] best 2075 combination zp[1]:015 (0x0f) [ md5::a#1 md5::a#9 ] 
+Attempting to uplift remaining variables inzp[1]:020 (0x14) [ md5::b#2 md5::b#8 ]
+Uplifting [md5] best 2075 combination zp[1]:020 (0x14) [ md5::b#2 md5::b#8 ] 
+Attempting to uplift remaining variables inzp[1]:022 (0x16) [ md5::b#1 ]
+Uplifting [md5] best 2075 combination zp[1]:022 (0x16) [ md5::b#1 ] 
+Coalescing zero page register [ zp[1]:014 (0x0e) [ print::b#2 print::b#0 print::b#1 ] ] with [ zp[1]:022 (0x16) [ md5::b#1 ] ] - score: 1
+Re-allocated zp[1]:011 (0x0b) to zp[1]:002 (0x02) [ idx ] // 5873.634920634922
+Re-allocated zp[1]:012 (0x0c) to zp[1]:003 (0x03) [ print::c#2 print::c#0 print::c#1 ] // 4789.857142857143
+Re-allocated zp[1]:014 (0x0e) to zp[1]:004 (0x04) [ print::b#2 print::b#0 print::b#1 md5::b#1 ] // 3477.575
+Re-allocated zp[1]:013 (0x0d) to zp[1]:005 (0x05) [ print::a#2 print::a#0 print::a#1 ] // 3168.3333333333335
+Re-allocated zp[1]:015 (0x0f) to zp[1]:006 (0x06) [ md5::a#1 md5::a#9 ] // 2237.529411764706
+Re-allocated zp[2]:016 (0x10) to zp[2]:007 (0x07) [ line ] // 2121.4545454545455
+Re-allocated zp[1]:020 (0x14) to zp[1]:009 (0x09) [ md5::b#2 md5::b#8 ] // 1264.421052631579
+Re-allocated zp[2]:023 (0x17) to zp[2]:010 (0x0a) [ main::s#2 main::s#1 ] // 336.66666666666663
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// 8 bit converted md5 calculator
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="atarixl-md5b.prg", type="prg", segments="Program"]
@@ -724,12 +871,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// 8 bit converted md5 calculator
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label line = 7
   .label idx = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -756,8 +914,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = $a
     // [7] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -810,9 +974,15 @@ main: {
     // [7] phi main::s#2 = main::s#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // md5
+// void md5()
 md5: {
+    // constants
     .const c = $98
+    // variables
+    // variables-zero-page
     .label b = 4
     .label a = 6
     .label b_1 = 9
@@ -916,9 +1086,14 @@ md5: {
     // [15] phi md5::i#2 = md5::i#1 [phi:md5::@6->md5::@1#3] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print
 // void print(__register(X) char i, __zp(5) char a, __zp(4) char b, __zp(3) char c)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 5
     .label b = 4
     .label c = 3
@@ -1070,10 +1245,11 @@ print: {
     // [71] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   HEX: .text "0123456789abcdef"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -1133,6 +1309,56 @@ Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char HEX[] = "0123456789abcdef"
+__loadstore char idx // zp[1]:002 (0x02) 5873.634920634922
+__loadstore char *line // zp[2]:007 (0x07) 2121.4545454545455
+char *main::s
+char *main::s#1 // s zp[2]:010 (0x0a) 202.0
+char *main::s#2 // s zp[2]:010 (0x0a) 134.66666666666666
+char md5::$2 // reg byte a 2002.0
+char md5::a
+char md5::a#1 // a zp[1]:006 (0x06) 235.52941176470588
+char md5::a#3 // reg byte y 667.3333333333334
+char md5::a#8 // reg byte y 667.3333333333334
+char md5::a#9 // a zp[1]:006 (0x06) 2002.0
+char md5::b
+char md5::b#1 // b zp[1]:004 (0x04) 375.375
+char md5::b#2 // b_1 zp[1]:009 (0x09) 263.42105263157896
+char md5::b#8 // b_1 zp[1]:009 (0x09) 1001.0
+char md5::c
+__constant char md5::c#0 = $98 // c
+char md5::i
+char md5::i#1 // reg byte x 500.5
+char md5::i#2 // reg byte x 375.375
+char md5::temp
+char print::a
+char print::a#0 // a zp[1]:005 (0x05) 667.3333333333334
+char print::a#1 // a zp[1]:005 (0x05) 667.3333333333334
+char print::a#2 // a zp[1]:005 (0x05) 1833.6666666666665
+char print::b
+char print::b#0 // b zp[1]:004 (0x04) 1001.0
+char print::b#1 // b zp[1]:004 (0x04) 1001.0
+char print::b#2 // b zp[1]:004 (0x04) 1100.2
+char print::c
+char print::c#0 // c zp[1]:003 (0x03) 2002.0
+char print::c#1 // c zp[1]:003 (0x03) 2002.0
+char print::c#2 // c zp[1]:003 (0x03) 785.8571428571429
+char print::i
+char print::i#0 // reg byte x 500.5
+char print::i#1 // reg byte x 500.5
+char print::print321_$0 // reg byte a 20002.0
+char print::print321_$1 // reg byte a 20002.0
+char print::print321_l
+char print::print321_l#0 // reg byte x 5501.0
+char print::print322_$0 // reg byte a 20002.0
+char print::print322_$1 // reg byte a 20002.0
+char print::print322_l
+char print::print323_$0 // reg byte a 20002.0
+char print::print323_$1 // reg byte a 20002.0
+char print::print323_l
+char print::print324_$0 // reg byte a 20002.0
+char print::print324_$1 // reg byte a 20002.0
+char print::print324_l
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1140,8 +1366,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1690
 
-  // File Comments
-// 8 bit converted md5 calculator
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="atarixl-md5b.prg", type="prg", segments="Program"]
@@ -1151,12 +1375,23 @@ Score: 1690
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// 8 bit converted md5 calculator
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label line = 7
   .label idx = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // __ma char * line = (char*)0x0400
     // [1] line = (char *) 1024 -- pbuz1=pbuc1 
@@ -1177,8 +1412,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label s = $a
     // [7] phi from main to main::@1 [phi:main->main::@1]
     // [7] phi main::s#2 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -1225,9 +1466,15 @@ main: {
     // [7] phi main::s#2 = main::s#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // md5
+// void md5()
 md5: {
+    // constants
     .const c = $98
+    // variables
+    // variables-zero-page
     .label b = 4
     .label a = 6
     .label b_1 = 9
@@ -1321,9 +1568,14 @@ md5: {
     // [15] phi md5::i#2 = md5::i#1 [phi:md5::@6->md5::@1#3] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print
 // void print(__register(X) char i, __zp(5) char a, __zp(4) char b, __zp(3) char c)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 5
     .label b = 4
     .label c = 3
@@ -1498,21 +1750,58 @@ print: {
     // [71] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   HEX: .text "0123456789abcdef"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char idx // zp[1]:002 (0x02) 5873.634920634922
+__loadstore char *line // zp[2]:007 (0x07) 2121.4545454545455
+char *main::s#1 // s zp[2]:010 (0x0a) 202.0
+char *main::s#2 // s zp[2]:010 (0x0a) 134.66666666666666
+char md5::$2 // reg byte a 2002.0
+char md5::a#1 // a zp[1]:006 (0x06) 235.52941176470588
+char md5::a#3 // reg byte y 667.3333333333334
+char md5::a#8 // reg byte y 667.3333333333334
+char md5::a#9 // a zp[1]:006 (0x06) 2002.0
+char md5::b#1 // b zp[1]:004 (0x04) 375.375
+char md5::b#2 // b_1 zp[1]:009 (0x09) 263.42105263157896
+char md5::b#8 // b_1 zp[1]:009 (0x09) 1001.0
+char md5::i#1 // reg byte x 500.5
+char md5::i#2 // reg byte x 375.375
+char print::a#0 // a zp[1]:005 (0x05) 667.3333333333334
+char print::a#1 // a zp[1]:005 (0x05) 667.3333333333334
+char print::a#2 // a zp[1]:005 (0x05) 1833.6666666666665
+char print::b#0 // b zp[1]:004 (0x04) 1001.0
+char print::b#1 // b zp[1]:004 (0x04) 1001.0
+char print::b#2 // b zp[1]:004 (0x04) 1100.2
+char print::c#0 // c zp[1]:003 (0x03) 2002.0
+char print::c#1 // c zp[1]:003 (0x03) 2002.0
+char print::c#2 // c zp[1]:003 (0x03) 785.8571428571429
+char print::i#0 // reg byte x 500.5
+char print::i#1 // reg byte x 500.5
+char print::print321_$0 // reg byte a 20002.0
+char print::print321_$1 // reg byte a 20002.0
+char print::print321_l#0 // reg byte x 5501.0
+char print::print322_$0 // reg byte a 20002.0
+char print::print322_$1 // reg byte a 20002.0
+char print::print323_$0 // reg byte a 20002.0
+char print::print323_$1 // reg byte a 20002.0
+char print::print324_$0 // reg byte a 20002.0
+char print::print324_$1 // reg byte a 20002.0
 
-zp[2]:10 [ main::s#2 main::s#1 ]
-zp[1]:9 [ md5::b#2 md5::b#8 ]
-zp[1]:6 [ md5::a#1 md5::a#9 ]
-zp[1]:5 [ print::a#2 print::a#0 print::a#1 ]
-zp[1]:4 [ print::b#2 print::b#0 print::b#1 md5::b#1 ]
-zp[1]:3 [ print::c#2 print::c#0 print::c#1 ]
-zp[2]:7 [ line ]
-zp[1]:2 [ idx ]
+zp[2]:010 (0x0a) [ main::s#2 main::s#1 ]
+zp[1]:009 (0x09) [ md5::b#2 md5::b#8 ]
+zp[1]:006 (0x06) [ md5::a#1 md5::a#9 ]
+zp[1]:005 (0x05) [ print::a#2 print::a#0 print::a#1 ]
+zp[1]:004 (0x04) [ print::b#2 print::b#0 print::b#1 md5::b#1 ]
+zp[1]:003 (0x03) [ print::c#2 print::c#0 print::c#1 ]
+zp[2]:007 (0x07) [ line ]
+zp[1]:002 (0x02) [ idx ]
 
 Maximum zeropage register consumed: 10 (0xa)
+
+

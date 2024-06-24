@@ -1,0 +1,172 @@
+
+CONTROL FLOW GRAPH SSA
+
+void main()
+main: scope:[main]  from __start
+  *main::SCREEN = main::state
+  to:main::@return
+main::@return: scope:[main]  from main
+  return 
+  to:@return
+
+void __start()
+__start: scope:[__start]  from
+  call main
+  to:__start::@1
+__start::@1: scope:[__start]  from __start
+  to:__start::@return
+__start::@return: scope:[__start]  from __start::@1
+  return 
+  to:@return
+
+SYMBOL TABLE SSA
+__constant char ON = 1
+__constant char State::OFF = 2
+__constant char State::ON = 1
+__constant char * const main::SCREEN = (char *)$400
+__constant char main::state = ON
+
+Simplifying constant pointer cast (char *) 1024
+Successful SSA optimization PassNCastSimplification
+Removing unused procedure __start
+Removing unused procedure block __start
+Removing unused procedure block __start::@1
+Removing unused procedure block __start::@return
+Successful SSA optimization PassNEliminateEmptyStart
+Constant inlined main::state = ON
+Successful SSA optimization Pass2ConstantInlining
+CALL GRAPH
+Calls in [main] to 
+
+Created 0 initial phi equivalence classes
+Coalesced down to 0 phi equivalence classes
+
+FINAL CONTROL FLOW GRAPH
+
+void main()
+main: scope:[main]  from
+  [0] *main::SCREEN = ON
+  to:main::@return
+main::@return: scope:[main]  from main
+  [1] return 
+  to:@return
+
+
+VARIABLE REGISTER WEIGHTS
+
+Initial phi equivalence classes
+Complete equivalence classes
+REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [0] *main::SCREEN = ON [ ] (  [ ] { }  ) always clobbers reg byte a 
+
+REGISTER UPLIFT SCOPES
+Uplift Scope [State] 
+Uplift Scope [main] 
+Uplift Scope [] 
+
+Uplifting [State] best 15 combination 
+Uplifting [main] best 15 combination 
+Uplifting [] best 15 combination 
+
+ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="enum-err-1.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
+  // File Comments
+// Test of simple enum error - name already used
+  // Global constants and variables
+  // constants
+  .label ON = 1
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    .label SCREEN = $400
+    // variables
+    // variables-zero-page
+    // [0] *main::SCREEN = ON -- _deref_pbuc1=vbuc2 
+    lda #ON
+    sta SCREEN
+    jmp __breturn
+    // main::@return
+  __breturn:
+    // [1] return 
+    rts
+}
+  // File Data Internal or Ignore
+  // end-assembler
+
+ASSEMBLER OPTIMIZATIONS
+Removing instruction jmp __breturn
+Succesful ASM optimization Pass5NextJumpElimination
+Removing instruction __breturn:
+Succesful ASM optimization Pass5UnusedLabelElimination
+
+FINAL SYMBOL TABLE
+__constant char ON = 1
+__constant char State::OFF = 2
+__constant char State::ON = 1
+__constant char * const main::SCREEN = (char *) 1024
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+FINAL ASSEMBLER
+Score: 12
+
+  // Upstart
+  // Commodore 64 PRG executable file
+.file [name="enum-err-1.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+  // start-assembler
+  // File Comments
+// Test of simple enum error - name already used
+  // Global constants and variables
+  // constants
+  .label ON = 1
+  // variables
+  // variables-zero-page
+  // code segment
+.segment Code
+  // main
+// void main()
+main: {
+    // constants
+    .label SCREEN = $400
+    // variables
+    // variables-zero-page
+    // *SCREEN = state
+    // [0] *main::SCREEN = ON -- _deref_pbuc1=vbuc2 
+    lda #ON
+    sta SCREEN
+    // main::@return
+    // }
+    // [1] return 
+    rts
+}
+  // File Data Internal or Ignore
+  // end-assembler
+
+
+ZERO PAGE TABLE
+
+
+Maximum zeropage register consumed: 0 (0x0)
+
+

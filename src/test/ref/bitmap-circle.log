@@ -254,6 +254,183 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BITMAP = (char *)$2000
+__constant const char BLUE = 6
+__constant char * const BORDER_COLOR = (char *)$d020
+__constant char * const D011 = (char *)$d011
+__constant char * const SCREEN = (char *)$400
+__constant const char VICII_BMM = $20
+__constant const char VICII_DEN = $10
+__constant char * const VICII_MEMORY = (char *)$d018
+__constant const char VICII_RSEL = 8
+__constant char bitmask[] = { $80, $40, $20, $10, 8, 4, 2, 1 }
+int circle::$0
+int circle::$10
+number circle::$11
+int circle::$12
+int circle::$13
+int circle::$15
+int circle::$16
+int circle::$18
+int circle::$19
+bool circle::$2
+int circle::$21
+int circle::$22
+int circle::$24
+int circle::$25
+int circle::$27
+int circle::$28
+bool circle::$3
+int circle::$30
+int circle::$31
+int circle::$33
+int circle::$34
+number circle::$4
+int circle::$5
+int circle::$6
+int circle::$7
+number circle::$8
+int circle::$9
+int circle::p
+int circle::p#0
+int circle::p#1
+int circle::p#10
+int circle::p#11
+int circle::p#12
+int circle::p#13
+int circle::p#14
+int circle::p#15
+int circle::p#2
+int circle::p#3
+int circle::p#4
+int circle::p#5
+int circle::p#6
+int circle::p#7
+int circle::p#8
+int circle::p#9
+int circle::r
+int circle::r#0
+int circle::r#1
+int circle::x1
+int circle::x1#0
+int circle::x1#1
+int circle::x1#10
+int circle::x1#11
+int circle::x1#12
+int circle::x1#13
+int circle::x1#14
+int circle::x1#2
+int circle::x1#3
+int circle::x1#4
+int circle::x1#5
+int circle::x1#6
+int circle::x1#7
+int circle::x1#8
+int circle::x1#9
+int circle::xc
+int circle::xc#0
+int circle::xc#1
+int circle::xc#10
+int circle::xc#11
+int circle::xc#12
+int circle::xc#13
+int circle::xc#14
+int circle::xc#2
+int circle::xc#3
+int circle::xc#4
+int circle::xc#5
+int circle::xc#6
+int circle::xc#7
+int circle::xc#8
+int circle::xc#9
+int circle::y
+int circle::y#0
+int circle::y#1
+int circle::y#10
+int circle::y#11
+int circle::y#12
+int circle::y#13
+int circle::y#14
+int circle::y#2
+int circle::y#3
+int circle::y#4
+int circle::y#5
+int circle::y#6
+int circle::y#7
+int circle::y#8
+int circle::y#9
+int circle::yc
+int circle::yc#0
+int circle::yc#1
+int circle::yc#10
+int circle::yc#11
+int circle::yc#12
+int circle::yc#13
+int circle::yc#14
+int circle::yc#2
+int circle::yc#3
+int circle::yc#4
+int circle::yc#5
+int circle::yc#6
+int circle::yc#7
+int circle::yc#8
+int circle::yc#9
+bool fill::$1
+char *fill::addr
+char *fill::addr#0
+char *fill::addr#1
+char *fill::addr#2
+char *fill::addr#3
+char *fill::end
+char *fill::end#0
+char *fill::end#1
+char *fill::end#2
+int fill::size
+int fill::size#0
+int fill::size#1
+int fill::size#2
+char *fill::start
+char *fill::start#0
+char *fill::start#1
+char *fill::start#2
+char fill::val
+char fill::val#0
+char fill::val#1
+char fill::val#2
+char fill::val#3
+char fill::val#4
+number plot::$0
+number plot::$1
+int plot::$2
+number plot::$3
+number plot::$4
+char plot::$5
+char plot::$6
+char *plot::location
+char *plot::location#0
+char *plot::location#1
+char *plot::location#2
+char *plot::location#3
+int plot::x
+int plot::x#0
+int plot::x#1
+int plot::x#2
+int plot::x#3
+int plot::x#4
+int plot::x#5
+int plot::x#6
+int plot::x#7
+int plot::x#8
+int plot::y
+int plot::y#0
+int plot::y#1
+int plot::y#2
+int plot::y#3
+int plot::y#4
+int plot::y#5
+int plot::y#6
+int plot::y#7
+int plot::y#8
 
 Adding number conversion cast (snumber) $28*$19*8 in fill::size#0 = $28*$19*8
 Adding number conversion cast (unumber) 0 in fill::val#0 = 0
@@ -477,7 +654,9 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of circle
 CALL GRAPH
 Calls in [main] to fill:1 fill:3 circle:7 
+Calls in [fill] to 
 Calls in [circle] to plot:36 plot:41 plot:46 plot:51 plot:56 plot:61 plot:66 plot:71 
+Calls in [plot] to 
 
 Created 11 initial phi equivalence classes
 Coalesced [12] fill::addr#4 = fill::addr#0
@@ -650,6 +829,70 @@ plot::@return: scope:[plot]  from plot
 
 
 VARIABLE REGISTER WEIGHTS
+int circle::$10 // 202.0
+int circle::$5 // 202.0
+int circle::$6 // 202.0
+int circle::$7 // 202.0
+int circle::$9 // 202.0
+int circle::p
+int circle::p#1 // 202.0
+int circle::p#10 // 11.653846153846153
+int circle::p#2 // 202.0
+int circle::p#3 // 57.714285714285715
+int circle::r
+int circle::x1
+int circle::x1#1 // 202.0
+int circle::x1#10 // 36.47222222222223
+int circle::xc
+int circle::y
+int circle::y#1 // 60.599999999999994
+int circle::y#10 // 42.73076923076923
+int circle::y#13 // 67.33333333333333
+int circle::yc
+char *fill::addr
+char *fill::addr#0 // 11.0
+char *fill::addr#1 // 202.0
+char *fill::addr#2 // 138.33333333333331
+char *fill::end
+char *fill::end#0 // 22.4
+int fill::size
+int fill::size#2 // 11.0
+char *fill::start
+char fill::val
+char fill::val#4 // 16.833333333333332
+int plot::$0 // 2002.0
+char plot::$1 // 2002.0
+int plot::$2 // 1501.5
+int plot::$3 // 2002.0
+signed char plot::$4 // 2002.0
+char plot::$5 // 2002.0
+char plot::$6 // 2002.0
+int plot::$7 // 2002.0
+int plot::$8 // 2002.0
+char *plot::location
+char *plot::location#1 // 667.3333333333334
+char *plot::location#2 // 400.4
+char *plot::location#3 // 1001.0
+int plot::x
+int plot::x#0 // 101.0
+int plot::x#1 // 101.0
+int plot::x#2 // 101.0
+int plot::x#3 // 101.0
+int plot::x#4 // 101.0
+int plot::x#5 // 101.0
+int plot::x#6 // 101.0
+int plot::x#7 // 101.0
+int plot::x#8 // 255.45454545454544
+int plot::y
+int plot::y#0 // 202.0
+int plot::y#1 // 202.0
+int plot::y#2 // 202.0
+int plot::y#3 // 202.0
+int plot::y#4 // 202.0
+int plot::y#5 // 202.0
+int plot::y#6 // 202.0
+int plot::y#7 // 202.0
+int plot::y#8 // 301.5
 
 Initial phi equivalence classes
 [ fill::size#2 ]
@@ -705,41 +948,41 @@ Complete equivalence classes
 [ plot::location#3 ]
 [ plot::$4 ]
 [ plot::$5 ]
-Allocated zp[2]:2 [ plot::$0 ]
-Allocated zp[1]:4 [ plot::$6 ]
-Allocated zp[1]:5 [ plot::$1 ]
-Allocated zp[2]:6 [ plot::$7 ]
-Allocated zp[2]:8 [ plot::$8 ]
-Allocated zp[2]:10 [ plot::$3 ]
-Allocated zp[1]:12 [ plot::$4 ]
-Allocated zp[1]:13 [ plot::$5 ]
-Allocated zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ]
-Allocated zp[2]:16 [ plot::$2 ]
-Allocated zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-Allocated zp[2]:20 [ plot::location#3 ]
-Allocated zp[2]:22 [ plot::location#1 ]
-Allocated zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ]
-Allocated zp[2]:26 [ plot::location#2 ]
-Allocated zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ]
-Allocated zp[2]:30 [ circle::x1#10 circle::x1#1 ]
-Allocated zp[2]:32 [ circle::$5 ]
-Allocated zp[2]:34 [ circle::$6 ]
-Allocated zp[2]:36 [ circle::$7 ]
-Allocated zp[2]:38 [ circle::$9 ]
-Allocated zp[2]:40 [ circle::$10 ]
-Allocated zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ]
-Allocated zp[2]:44 [ fill::end#0 ]
-Allocated zp[1]:46 [ fill::val#4 ]
-Allocated zp[2]:47 [ fill::size#2 ]
+Allocated to zp[2]:002 (0x02) [ plot::$0 ] // 2002.0
+Allocated to zp[1]:004 (0x04) [ plot::$6 ] // 2002.0
+Allocated to zp[1]:005 (0x05) [ plot::$1 ] // 2002.0
+Allocated to zp[2]:006 (0x06) [ plot::$7 ] // 2002.0
+Allocated to zp[2]:008 (0x08) [ plot::$8 ] // 2002.0
+Allocated to zp[2]:010 (0x0a) [ plot::$3 ] // 2002.0
+Allocated to zp[1]:012 (0x0c) [ plot::$4 ] // 2002.0
+Allocated to zp[1]:013 (0x0d) [ plot::$5 ] // 2002.0
+Allocated to zp[2]:014 (0x0e) [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] // 1917.5
+Allocated to zp[2]:016 (0x10) [ plot::$2 ] // 1501.5
+Allocated to zp[2]:018 (0x12) [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] // 1063.4545454545455
+Allocated to zp[2]:020 (0x14) [ plot::location#3 ] // 1001.0
+Allocated to zp[2]:022 (0x16) [ plot::location#1 ] // 667.3333333333334
+Allocated to zp[2]:024 (0x18) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] // 473.36813186813185
+Allocated to zp[2]:026 (0x1a) [ plot::location#2 ] // 400.4
+Allocated to zp[2]:028 (0x1c) [ fill::addr#2 fill::addr#0 fill::addr#1 ] // 351.3333333333333
+Allocated to zp[2]:030 (0x1e) [ circle::x1#10 circle::x1#1 ] // 238.47222222222223
+Allocated to zp[2]:032 (0x20) [ circle::$5 ] // 202.0
+Allocated to zp[2]:034 (0x22) [ circle::$6 ] // 202.0
+Allocated to zp[2]:036 (0x24) [ circle::$7 ] // 202.0
+Allocated to zp[2]:038 (0x26) [ circle::$9 ] // 202.0
+Allocated to zp[2]:040 (0x28) [ circle::$10 ] // 202.0
+Allocated to zp[2]:042 (0x2a) [ circle::y#13 circle::y#10 circle::y#1 ] // 170.66410256410256
+Allocated to zp[2]:044 (0x2c) [ fill::end#0 ] // 22.4
+Allocated to zp[1]:046 (0x2e) [ fill::val#4 ] // 16.833333333333332
+Allocated to zp[2]:047 (0x2f) [ fill::size#2 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] *BORDER_COLOR = BLUE [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *D011 = VICII_BMM|VICII_DEN|VICII_RSEL|3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] *VICII_MEMORY = (char)(unsigned int)SCREEN&$3fff/$40|(unsigned int)BITMAP&$3fff/$400 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [10] fill::end#0 = fill::addr#0 + fill::size#2 [ fill::addr#0 fill::val#4 fill::end#0 ] ( fill:1 [ fill::addr#0 fill::val#4 fill::end#0 ] { }  fill:3 [ fill::addr#0 fill::val#4 fill::end#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:46 [ fill::val#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:046 (0x2e) [ fill::val#4 ]
 Statement [12] if(fill::addr#2!=fill::end#0) goto fill::@2 [ fill::val#4 fill::end#0 fill::addr#2 ] ( fill:1 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  fill:3 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  ) always clobbers reg byte a 
 Statement [14] *fill::addr#2 = fill::val#4 [ fill::val#4 fill::end#0 fill::addr#2 ] ( fill:1 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  fill:3 [ fill::val#4 fill::end#0 fill::addr#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:46 [ fill::val#4 ]
+Removing always clobbered register reg byte y as potential for zp[1]:046 (0x2e) [ fill::val#4 ]
 Statement [18] if(circle::x1#10<=circle::y#13) goto circle::@2 [ circle::x1#10 circle::y#13 circle::p#3 ] ( circle:7 [ circle::x1#10 circle::y#13 circle::p#3 ] { }  ) always clobbers reg byte a 
 Statement [20] if(circle::p#3<0) goto circle::@3 [ circle::x1#10 circle::y#13 circle::p#3 ] ( circle:7 [ circle::x1#10 circle::y#13 circle::p#3 ] { }  ) always clobbers reg byte a 
 Statement [21] circle::y#1 = circle::y#13 - 1 [ circle::x1#10 circle::p#3 circle::y#1 ] ( circle:7 [ circle::x1#10 circle::p#3 circle::y#1 ] { }  ) always clobbers reg byte a 
@@ -822,79 +1065,75 @@ Statement [65] plot::location#3 = plot::location#2 + plot::$3 [ plot::x#8 plot::
 Statement [66] plot::$4 = plot::x#8 & 7 [ plot::location#3 plot::$4 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$4 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a 
 Statement [67] plot::$5 = *plot::location#3 | bitmask[plot::$4] [ plot::location#3 plot::$5 ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 plot::location#3 plot::$5 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte a reg byte y 
 Statement [68] *plot::location#3 = plot::$5 [ ] ( circle:7::plot:29 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#0 = plot::x#8 } { plot::y#0 = plot::y#8 } }  circle:7::plot:32 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#1 = plot::x#8 } { plot::y#1 = plot::y#8 } }  circle:7::plot:35 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#2 = plot::x#8 } { plot::y#2 = plot::y#8 } }  circle:7::plot:38 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#3 = plot::x#8 } { plot::y#3 = plot::y#8 } }  circle:7::plot:41 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#4 = plot::x#8 } { plot::y#4 = plot::y#8 } }  circle:7::plot:44 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#5 = plot::x#8 } { plot::y#5 = plot::y#8 } }  circle:7::plot:47 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#6 = plot::x#8 } { plot::y#6 = plot::y#8 } }  circle:7::plot:50 [ circle::x1#10 circle::y#10 circle::p#10 ] { { plot::x#7 = plot::x#8 } { plot::y#7 = plot::y#8 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:47 [ fill::size#2 ] : zp[2]:47 , 
-Potential registers zp[1]:46 [ fill::val#4 ] : zp[1]:46 , reg byte x , 
-Potential registers zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] : zp[2]:28 , 
-Potential registers zp[2]:30 [ circle::x1#10 circle::x1#1 ] : zp[2]:30 , 
-Potential registers zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] : zp[2]:42 , 
-Potential registers zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] : zp[2]:24 , 
-Potential registers zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] : zp[2]:18 , 
-Potential registers zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] : zp[2]:14 , 
-Potential registers zp[2]:44 [ fill::end#0 ] : zp[2]:44 , 
-Potential registers zp[2]:32 [ circle::$5 ] : zp[2]:32 , 
-Potential registers zp[2]:34 [ circle::$6 ] : zp[2]:34 , 
-Potential registers zp[2]:36 [ circle::$7 ] : zp[2]:36 , 
-Potential registers zp[2]:38 [ circle::$9 ] : zp[2]:38 , 
-Potential registers zp[2]:40 [ circle::$10 ] : zp[2]:40 , 
-Potential registers zp[2]:2 [ plot::$0 ] : zp[2]:2 , 
-Potential registers zp[2]:22 [ plot::location#1 ] : zp[2]:22 , 
-Potential registers zp[1]:4 [ plot::$6 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ plot::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:26 [ plot::location#2 ] : zp[2]:26 , 
-Potential registers zp[2]:16 [ plot::$2 ] : zp[2]:16 , 
-Potential registers zp[2]:6 [ plot::$7 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ plot::$8 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ plot::$3 ] : zp[2]:10 , 
-Potential registers zp[2]:20 [ plot::location#3 ] : zp[2]:20 , 
-Potential registers zp[1]:12 [ plot::$4 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ plot::$5 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:047 (0x2f) [ fill::size#2 ] : zp[2]:047 (0x2f) , 
+Potential registers zp[1]:046 (0x2e) [ fill::val#4 ] : zp[1]:046 (0x2e) , reg byte x , 
+Potential registers zp[2]:028 (0x1c) [ fill::addr#2 fill::addr#0 fill::addr#1 ] : zp[2]:028 (0x1c) , 
+Potential registers zp[2]:030 (0x1e) [ circle::x1#10 circle::x1#1 ] : zp[2]:030 (0x1e) , 
+Potential registers zp[2]:042 (0x2a) [ circle::y#13 circle::y#10 circle::y#1 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[2]:024 (0x18) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] : zp[2]:024 (0x18) , 
+Potential registers zp[2]:018 (0x12) [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:014 (0x0e) [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:044 (0x2c) [ fill::end#0 ] : zp[2]:044 (0x2c) , 
+Potential registers zp[2]:032 (0x20) [ circle::$5 ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:034 (0x22) [ circle::$6 ] : zp[2]:034 (0x22) , 
+Potential registers zp[2]:036 (0x24) [ circle::$7 ] : zp[2]:036 (0x24) , 
+Potential registers zp[2]:038 (0x26) [ circle::$9 ] : zp[2]:038 (0x26) , 
+Potential registers zp[2]:040 (0x28) [ circle::$10 ] : zp[2]:040 (0x28) , 
+Potential registers zp[2]:002 (0x02) [ plot::$0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:022 (0x16) [ plot::location#1 ] : zp[2]:022 (0x16) , 
+Potential registers zp[1]:004 (0x04) [ plot::$6 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ plot::$1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:026 (0x1a) [ plot::location#2 ] : zp[2]:026 (0x1a) , 
+Potential registers zp[2]:016 (0x10) [ plot::$2 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:006 (0x06) [ plot::$7 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ plot::$8 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ plot::$3 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:020 (0x14) [ plot::location#3 ] : zp[2]:020 (0x14) , 
+Potential registers zp[1]:012 (0x0c) [ plot::$4 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ plot::$5 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 2,002: zp[2]:2 [ plot::$0 ] 2,002: zp[1]:4 [ plot::$6 ] 2,002: zp[1]:5 [ plot::$1 ] 2,002: zp[2]:6 [ plot::$7 ] 2,002: zp[2]:8 [ plot::$8 ] 2,002: zp[2]:10 [ plot::$3 ] 2,002: zp[1]:12 [ plot::$4 ] 2,002: zp[1]:13 [ plot::$5 ] 1,917.5: zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] 1,501.5: zp[2]:16 [ plot::$2 ] 1,063.45: zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] 1,001: zp[2]:20 [ plot::location#3 ] 667.33: zp[2]:22 [ plot::location#1 ] 400.4: zp[2]:26 [ plot::location#2 ] 
-Uplift Scope [circle] 473.37: zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] 238.47: zp[2]:30 [ circle::x1#10 circle::x1#1 ] 202: zp[2]:32 [ circle::$5 ] 202: zp[2]:34 [ circle::$6 ] 202: zp[2]:36 [ circle::$7 ] 202: zp[2]:38 [ circle::$9 ] 202: zp[2]:40 [ circle::$10 ] 170.66: zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] 
-Uplift Scope [fill] 351.33: zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] 22.4: zp[2]:44 [ fill::end#0 ] 16.83: zp[1]:46 [ fill::val#4 ] 11: zp[2]:47 [ fill::size#2 ] 
+Uplift Scope [plot] 2,002: zp[2]:002 (0x02) [ plot::$0 ] 2,002: zp[1]:004 (0x04) [ plot::$6 ] 2,002: zp[1]:005 (0x05) [ plot::$1 ] 2,002: zp[2]:006 (0x06) [ plot::$7 ] 2,002: zp[2]:008 (0x08) [ plot::$8 ] 2,002: zp[2]:010 (0x0a) [ plot::$3 ] 2,002: zp[1]:012 (0x0c) [ plot::$4 ] 2,002: zp[1]:013 (0x0d) [ plot::$5 ] 1,917.5: zp[2]:014 (0x0e) [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] 1,501.5: zp[2]:016 (0x10) [ plot::$2 ] 1,063.45: zp[2]:018 (0x12) [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] 1,001: zp[2]:020 (0x14) [ plot::location#3 ] 667.33: zp[2]:022 (0x16) [ plot::location#1 ] 400.4: zp[2]:026 (0x1a) [ plot::location#2 ] 
+Uplift Scope [circle] 473.37: zp[2]:024 (0x18) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] 238.47: zp[2]:030 (0x1e) [ circle::x1#10 circle::x1#1 ] 202: zp[2]:032 (0x20) [ circle::$5 ] 202: zp[2]:034 (0x22) [ circle::$6 ] 202: zp[2]:036 (0x24) [ circle::$7 ] 202: zp[2]:038 (0x26) [ circle::$9 ] 202: zp[2]:040 (0x28) [ circle::$10 ] 170.66: zp[2]:042 (0x2a) [ circle::y#13 circle::y#10 circle::y#1 ] 
+Uplift Scope [fill] 351.33: zp[2]:028 (0x1c) [ fill::addr#2 fill::addr#0 fill::addr#1 ] 22.4: zp[2]:044 (0x2c) [ fill::end#0 ] 16.83: zp[1]:046 (0x2e) [ fill::val#4 ] 11: zp[2]:047 (0x2f) [ fill::size#2 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [plot] best 6407 combination zp[2]:2 [ plot::$0 ] reg byte a [ plot::$6 ] reg byte a [ plot::$1 ] zp[2]:6 [ plot::$7 ] zp[2]:8 [ plot::$8 ] zp[2]:10 [ plot::$3 ] reg byte a [ plot::$4 ] reg byte a [ plot::$5 ] zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] zp[2]:16 [ plot::$2 ] zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] zp[2]:20 [ plot::location#3 ] zp[2]:22 [ plot::location#1 ] zp[2]:26 [ plot::location#2 ] 
+Uplifting [plot] best 6407 combination zp[2]:002 (0x02) [ plot::$0 ] reg byte a [ plot::$6 ] reg byte a [ plot::$1 ] zp[2]:006 (0x06) [ plot::$7 ] zp[2]:008 (0x08) [ plot::$8 ] zp[2]:010 (0x0a) [ plot::$3 ] reg byte a [ plot::$4 ] reg byte a [ plot::$5 ] zp[2]:014 (0x0e) [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] zp[2]:016 (0x10) [ plot::$2 ] zp[2]:018 (0x12) [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] zp[2]:020 (0x14) [ plot::location#3 ] zp[2]:022 (0x16) [ plot::location#1 ] zp[2]:026 (0x1a) [ plot::location#2 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [circle] best 6407 combination zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] zp[2]:30 [ circle::x1#10 circle::x1#1 ] zp[2]:32 [ circle::$5 ] zp[2]:34 [ circle::$6 ] zp[2]:36 [ circle::$7 ] zp[2]:38 [ circle::$9 ] zp[2]:40 [ circle::$10 ] zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] 
-Uplifting [fill] best 6391 combination zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] zp[2]:44 [ fill::end#0 ] reg byte x [ fill::val#4 ] zp[2]:47 [ fill::size#2 ] 
+Uplifting [circle] best 6407 combination zp[2]:024 (0x18) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] zp[2]:030 (0x1e) [ circle::x1#10 circle::x1#1 ] zp[2]:032 (0x20) [ circle::$5 ] zp[2]:034 (0x22) [ circle::$6 ] zp[2]:036 (0x24) [ circle::$7 ] zp[2]:038 (0x26) [ circle::$9 ] zp[2]:040 (0x28) [ circle::$10 ] zp[2]:042 (0x2a) [ circle::y#13 circle::y#10 circle::y#1 ] 
+Uplifting [fill] best 6391 combination zp[2]:028 (0x1c) [ fill::addr#2 fill::addr#0 fill::addr#1 ] zp[2]:044 (0x2c) [ fill::end#0 ] reg byte x [ fill::val#4 ] zp[2]:047 (0x2f) [ fill::size#2 ] 
 Uplifting [MOS6526_CIA] best 6391 combination 
 Uplifting [MOS6569_VICII] best 6391 combination 
 Uplifting [MOS6581_SID] best 6391 combination 
 Uplifting [main] best 6391 combination 
 Uplifting [] best 6391 combination 
-Coalescing zero page register [ zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] ] with [ zp[2]:36 [ circle::$7 ] ] - score: 2
-Coalescing zero page register [ zp[2]:24 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 ] ] with [ zp[2]:40 [ circle::$10 ] ] - score: 2
-Coalescing zero page register [ zp[2]:47 [ fill::size#2 ] ] with [ zp[2]:44 [ fill::end#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] ] with [ zp[2]:16 [ plot::$2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:32 [ circle::$5 ] ] with [ zp[2]:34 [ circle::$6 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ plot::$0 ] ] with [ zp[2]:22 [ plot::location#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:26 [ plot::location#2 ] ] with [ zp[2]:20 [ plot::location#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ plot::$7 ] ] with [ zp[2]:8 [ plot::$8 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ plot::$0 plot::location#1 ] ] with [ zp[2]:26 [ plot::location#2 plot::location#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ plot::$7 plot::$8 ] ] with [ zp[2]:10 [ plot::$3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:30 [ circle::x1#10 circle::x1#1 ] ] with [ zp[2]:47 [ fill::size#2 fill::end#0 ] ]
-Coalescing zero page register [ zp[2]:42 [ circle::y#13 circle::y#10 circle::y#1 ] ] with [ zp[2]:28 [ fill::addr#2 fill::addr#0 fill::addr#1 ] ]
-Coalescing zero page register [ zp[2]:32 [ circle::$5 circle::$6 ] ] with [ zp[2]:18 [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] ]
-Coalescing zero page register [ zp[2]:38 [ circle::$9 ] ] with [ zp[2]:14 [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ] ]
-Allocated (was zp[2]:6) zp[2]:2 [ plot::$7 plot::$8 plot::$3 ]
-Allocated (was zp[2]:2) zp[2]:4 [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
-Allocated (was zp[2]:38) zp[2]:6 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ]
-Allocated (was zp[2]:32) zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-Allocated (was zp[2]:24) zp[2]:10 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
-Allocated (was zp[2]:42) zp[2]:12 [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
-Allocated (was zp[2]:30) zp[2]:14 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
+Coalescing zero page register [ zp[2]:024 (0x18) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 ] ] with [ zp[2]:036 (0x24) [ circle::$7 ] ] - score: 2
+Coalescing zero page register [ zp[2]:024 (0x18) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 ] ] with [ zp[2]:040 (0x28) [ circle::$10 ] ] - score: 2
+Coalescing zero page register [ zp[2]:047 (0x2f) [ fill::size#2 ] ] with [ zp[2]:044 (0x2c) [ fill::end#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:014 (0x0e) [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 ] ] with [ zp[2]:016 (0x10) [ plot::$2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:032 (0x20) [ circle::$5 ] ] with [ zp[2]:034 (0x22) [ circle::$6 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plot::$0 ] ] with [ zp[2]:022 (0x16) [ plot::location#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:026 (0x1a) [ plot::location#2 ] ] with [ zp[2]:020 (0x14) [ plot::location#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ plot::$7 ] ] with [ zp[2]:008 (0x08) [ plot::$8 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plot::$0 plot::location#1 ] ] with [ zp[2]:026 (0x1a) [ plot::location#2 plot::location#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ plot::$7 plot::$8 ] ] with [ zp[2]:010 (0x0a) [ plot::$3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:030 (0x1e) [ circle::x1#10 circle::x1#1 ] ] with [ zp[2]:047 (0x2f) [ fill::size#2 fill::end#0 ] ]
+Coalescing zero page register [ zp[2]:042 (0x2a) [ circle::y#13 circle::y#10 circle::y#1 ] ] with [ zp[2]:028 (0x1c) [ fill::addr#2 fill::addr#0 fill::addr#1 ] ]
+Coalescing zero page register [ zp[2]:032 (0x20) [ circle::$5 circle::$6 ] ] with [ zp[2]:018 (0x12) [ plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] ]
+Coalescing zero page register [ zp[2]:038 (0x26) [ circle::$9 ] ] with [ zp[2]:014 (0x0e) [ plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ] ]
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ plot::$7 plot::$8 plot::$3 ] // 6006.0
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ] // 4070.7333333333336
+Re-allocated zp[2]:038 (0x26) to zp[2]:006 (0x06) [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ] // 3621.0
+Re-allocated zp[2]:032 (0x20) to zp[2]:008 (0x08) [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ] // 1467.4545454545455
+Re-allocated zp[2]:024 (0x18) to zp[2]:010 (0x0a) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ] // 877.3681318681319
+Re-allocated zp[2]:042 (0x2a) to zp[2]:012 (0x0c) [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ] // 521.9974358974359
+Re-allocated zp[2]:030 (0x1e) to zp[2]:014 (0x0e) [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ] // 271.8722222222222
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Plots a circle on a bitmap using Bresenham's Circle algorithm
-// Coded by Richard-William Loerakker
-// Original Source https://bcaorganizer.blogspot.com/p/c-program-for_21.html?fbclid=IwAR0iL8pYcCqhCPa6LmtQ9qej-YonYVepY2cBegYRIWO0l8RPeOnTVniMAac
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitmap-circle.prg", type="prg", segments="Program"]
@@ -904,18 +1143,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Plots a circle on a bitmap using Bresenham's Circle algorithm
+// Coded by Richard-William Loerakker
+// Original Source https://bcaorganizer.blogspot.com/p/c-program-for_21.html?fbclid=IwAR0iL8pYcCqhCPa6LmtQ9qej-YonYVepY2cBegYRIWO0l8RPeOnTVniMAac
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
-  .const VICII_BMM = $20
+  .label VICII_BMM = $20
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
-  .const BLUE = 6
+  .label VICII_RSEL = 8
+  .label BLUE = 6
   /// $D020 Border Color
   .label BORDER_COLOR = $d020
   /// $D011 Control Register #1
@@ -929,9 +1174,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call fill
     // [9] phi from main to fill [phi:main->fill]
   fill_from_main:
@@ -993,10 +1245,15 @@ main: {
   __b1:
     jmp __b1_from___b1
 }
+  // code segment
+.segment Code
   // fill
 // Fill some memory with a value
 // void fill(char *start, __zp($e) int size, __register(X) char val)
 fill: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = $e
     .label addr = $c
     .label size = $e
@@ -1040,12 +1297,17 @@ fill: {
   !:
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // circle
 // void circle(int xc, int yc, int r)
 circle: {
+    // constants
     .const xc = $64
     .const yc = $64
     .const r = $32
+    // variables
+    // variables-zero-page
     .label circle__5 = 8
     .label circle__6 = 8
     .label circle__7 = $a
@@ -1381,9 +1643,14 @@ circle: {
     sta.z p+1
     jmp __b4_from___b3
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__zp(8) int x, __zp(6) int y)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label plot__0 = 4
     .label plot__2 = 6
     .label plot__3 = 2
@@ -1486,9 +1753,10 @@ plot: {
     // [69] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bitmask: .byte $80, $40, $20, $10, 8, 4, 2, 1
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -1552,9 +1820,86 @@ Removing instruction __b13:
 Removing instruction __b1_from___b13:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
-Fixing long branch [134] bmi __b3 to bpl
+Fixing long branch [137] bmi __b3 to bpl
 
 FINAL SYMBOL TABLE
+__constant char * const BITMAP = (char *) 8192
+__constant const char BLUE = 6
+__constant char * const BORDER_COLOR = (char *) 53280
+__constant char * const D011 = (char *) 53265
+__constant char * const SCREEN = (char *) 1024
+__constant const char VICII_BMM = $20
+__constant const char VICII_DEN = $10
+__constant char * const VICII_MEMORY = (char *) 53272
+__constant const char VICII_RSEL = 8
+__constant char bitmask[] = { $80, $40, $20, $10, 8, 4, 2, 1 }
+int circle::$10 // zp[2]:010 (0x0a) 202.0
+int circle::$5 // zp[2]:008 (0x08) 202.0
+int circle::$6 // zp[2]:008 (0x08) 202.0
+int circle::$7 // zp[2]:010 (0x0a) 202.0
+int circle::$9 // zp[2]:006 (0x06) 202.0
+int circle::p
+int circle::p#1 // p zp[2]:010 (0x0a) 202.0
+int circle::p#10 // p zp[2]:010 (0x0a) 11.653846153846153
+int circle::p#2 // p zp[2]:010 (0x0a) 202.0
+int circle::p#3 // p zp[2]:010 (0x0a) 57.714285714285715
+int circle::r
+__constant int circle::r#0 = $32 // r
+int circle::x1
+int circle::x1#1 // x1 zp[2]:014 (0x0e) 202.0
+int circle::x1#10 // x1 zp[2]:014 (0x0e) 36.47222222222223
+int circle::xc
+__constant int circle::xc#0 = $64 // xc
+int circle::y
+int circle::y#1 // y zp[2]:012 (0x0c) 60.599999999999994
+int circle::y#10 // y zp[2]:012 (0x0c) 42.73076923076923
+int circle::y#13 // y zp[2]:012 (0x0c) 67.33333333333333
+int circle::yc
+__constant int circle::yc#0 = $64 // yc
+char *fill::addr
+char *fill::addr#0 // addr zp[2]:012 (0x0c) 11.0
+char *fill::addr#1 // addr zp[2]:012 (0x0c) 202.0
+char *fill::addr#2 // addr zp[2]:012 (0x0c) 138.33333333333331
+char *fill::end
+char *fill::end#0 // end zp[2]:014 (0x0e) 22.4
+int fill::size
+int fill::size#2 // size zp[2]:014 (0x0e) 11.0
+char *fill::start
+char fill::val
+char fill::val#4 // reg byte x 16.833333333333332
+int plot::$0 // zp[2]:004 (0x04) 2002.0
+char plot::$1 // reg byte a 2002.0
+int plot::$2 // zp[2]:006 (0x06) 1501.5
+int plot::$3 // zp[2]:002 (0x02) 2002.0
+signed char plot::$4 // reg byte a 2002.0
+char plot::$5 // reg byte a 2002.0
+char plot::$6 // reg byte a 2002.0
+int plot::$7 // zp[2]:002 (0x02) 2002.0
+int plot::$8 // zp[2]:002 (0x02) 2002.0
+char *plot::location
+char *plot::location#1 // location zp[2]:004 (0x04) 667.3333333333334
+char *plot::location#2 // location zp[2]:004 (0x04) 400.4
+char *plot::location#3 // location zp[2]:004 (0x04) 1001.0
+int plot::x
+int plot::x#0 // x zp[2]:008 (0x08) 101.0
+int plot::x#1 // x zp[2]:008 (0x08) 101.0
+int plot::x#2 // x zp[2]:008 (0x08) 101.0
+int plot::x#3 // x zp[2]:008 (0x08) 101.0
+int plot::x#4 // x zp[2]:008 (0x08) 101.0
+int plot::x#5 // x zp[2]:008 (0x08) 101.0
+int plot::x#6 // x zp[2]:008 (0x08) 101.0
+int plot::x#7 // x zp[2]:008 (0x08) 101.0
+int plot::x#8 // x zp[2]:008 (0x08) 255.45454545454544
+int plot::y
+int plot::y#0 // y zp[2]:006 (0x06) 202.0
+int plot::y#1 // y zp[2]:006 (0x06) 202.0
+int plot::y#2 // y zp[2]:006 (0x06) 202.0
+int plot::y#3 // y zp[2]:006 (0x06) 202.0
+int plot::y#4 // y zp[2]:006 (0x06) 202.0
+int plot::y#5 // y zp[2]:006 (0x06) 202.0
+int plot::y#6 // y zp[2]:006 (0x06) 202.0
+int plot::y#7 // y zp[2]:006 (0x06) 202.0
+int plot::y#8 // y zp[2]:006 (0x06) 301.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1562,10 +1907,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 6073
 
-  // File Comments
-// Plots a circle on a bitmap using Bresenham's Circle algorithm
-// Coded by Richard-William Loerakker
-// Original Source https://bcaorganizer.blogspot.com/p/c-program-for_21.html?fbclid=IwAR0iL8pYcCqhCPa6LmtQ9qej-YonYVepY2cBegYRIWO0l8RPeOnTVniMAac
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitmap-circle.prg", type="prg", segments="Program"]
@@ -1575,18 +1916,24 @@ Score: 6073
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Plots a circle on a bitmap using Bresenham's Circle algorithm
+// Coded by Richard-William Loerakker
+// Original Source https://bcaorganizer.blogspot.com/p/c-program-for_21.html?fbclid=IwAR0iL8pYcCqhCPa6LmtQ9qej-YonYVepY2cBegYRIWO0l8RPeOnTVniMAac
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1  Bit#5: BMM Turn Bitmap Mode on/off
-  .const VICII_BMM = $20
+  .label VICII_BMM = $20
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
-  .const BLUE = 6
+  .label VICII_RSEL = 8
+  .label BLUE = 6
   /// $D020 Border Color
   .label BORDER_COLOR = $d020
   /// $D011 Control Register #1
@@ -1600,9 +1947,16 @@ Score: 6073
   .label VICII_MEMORY = $d018
   .label SCREEN = $400
   .label BITMAP = $2000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // fill(BITMAP,40*25*8,0)
     // [1] call fill
     // [9] phi from main to fill [phi:main->fill]
@@ -1659,10 +2013,15 @@ main: {
   __b1:
     jmp __b1
 }
+  // code segment
+.segment Code
   // fill
 // Fill some memory with a value
 // void fill(char *start, __zp($e) int size, __register(X) char val)
 fill: {
+    // constants
+    // variables
+    // variables-zero-page
     .label end = $e
     .label addr = $c
     .label size = $e
@@ -1706,12 +2065,17 @@ fill: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // circle
 // void circle(int xc, int yc, int r)
 circle: {
+    // constants
     .const xc = $64
     .const yc = $64
     .const r = $32
+    // variables
+    // variables-zero-page
     .label circle__5 = 8
     .label circle__6 = 8
     .label circle__7 = $a
@@ -2034,9 +2398,14 @@ circle: {
     sta.z p+1
     jmp __b4
 }
+  // code segment
+.segment Code
   // plot
 // void plot(__zp(8) int x, __zp(6) int y)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label plot__0 = 4
     .label plot__2 = 6
     .label plot__3 = 2
@@ -2147,19 +2516,72 @@ plot: {
     // [69] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   bitmask: .byte $80, $40, $20, $10, 8, 4, 2, 1
+  // end-assembler
 
 
 ZERO PAGE TABLE
+int circle::$10 // zp[2]:010 (0x0a) 202.0
+int circle::$5 // zp[2]:008 (0x08) 202.0
+int circle::$6 // zp[2]:008 (0x08) 202.0
+int circle::$7 // zp[2]:010 (0x0a) 202.0
+int circle::$9 // zp[2]:006 (0x06) 202.0
+int circle::p#1 // p zp[2]:010 (0x0a) 202.0
+int circle::p#10 // p zp[2]:010 (0x0a) 11.653846153846153
+int circle::p#2 // p zp[2]:010 (0x0a) 202.0
+int circle::p#3 // p zp[2]:010 (0x0a) 57.714285714285715
+int circle::x1#1 // x1 zp[2]:014 (0x0e) 202.0
+int circle::x1#10 // x1 zp[2]:014 (0x0e) 36.47222222222223
+int circle::y#1 // y zp[2]:012 (0x0c) 60.599999999999994
+int circle::y#10 // y zp[2]:012 (0x0c) 42.73076923076923
+int circle::y#13 // y zp[2]:012 (0x0c) 67.33333333333333
+char *fill::addr#0 // addr zp[2]:012 (0x0c) 11.0
+char *fill::addr#1 // addr zp[2]:012 (0x0c) 202.0
+char *fill::addr#2 // addr zp[2]:012 (0x0c) 138.33333333333331
+char *fill::end#0 // end zp[2]:014 (0x0e) 22.4
+int fill::size#2 // size zp[2]:014 (0x0e) 11.0
+char fill::val#4 // reg byte x 16.833333333333332
+int plot::$0 // zp[2]:004 (0x04) 2002.0
+char plot::$1 // reg byte a 2002.0
+int plot::$2 // zp[2]:006 (0x06) 1501.5
+int plot::$3 // zp[2]:002 (0x02) 2002.0
+signed char plot::$4 // reg byte a 2002.0
+char plot::$5 // reg byte a 2002.0
+char plot::$6 // reg byte a 2002.0
+int plot::$7 // zp[2]:002 (0x02) 2002.0
+int plot::$8 // zp[2]:002 (0x02) 2002.0
+char *plot::location#1 // location zp[2]:004 (0x04) 667.3333333333334
+char *plot::location#2 // location zp[2]:004 (0x04) 400.4
+char *plot::location#3 // location zp[2]:004 (0x04) 1001.0
+int plot::x#0 // x zp[2]:008 (0x08) 101.0
+int plot::x#1 // x zp[2]:008 (0x08) 101.0
+int plot::x#2 // x zp[2]:008 (0x08) 101.0
+int plot::x#3 // x zp[2]:008 (0x08) 101.0
+int plot::x#4 // x zp[2]:008 (0x08) 101.0
+int plot::x#5 // x zp[2]:008 (0x08) 101.0
+int plot::x#6 // x zp[2]:008 (0x08) 101.0
+int plot::x#7 // x zp[2]:008 (0x08) 101.0
+int plot::x#8 // x zp[2]:008 (0x08) 255.45454545454544
+int plot::y#0 // y zp[2]:006 (0x06) 202.0
+int plot::y#1 // y zp[2]:006 (0x06) 202.0
+int plot::y#2 // y zp[2]:006 (0x06) 202.0
+int plot::y#3 // y zp[2]:006 (0x06) 202.0
+int plot::y#4 // y zp[2]:006 (0x06) 202.0
+int plot::y#5 // y zp[2]:006 (0x06) 202.0
+int plot::y#6 // y zp[2]:006 (0x06) 202.0
+int plot::y#7 // y zp[2]:006 (0x06) 202.0
+int plot::y#8 // y zp[2]:006 (0x06) 301.5
 
-zp[2]:14 [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
-zp[2]:12 [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
-zp[2]:10 [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
-zp[2]:8 [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
-zp[2]:6 [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ]
-zp[2]:4 [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
-zp[2]:2 [ plot::$7 plot::$8 plot::$3 ]
+zp[2]:014 (0x0e) [ circle::x1#10 circle::x1#1 fill::size#2 fill::end#0 ]
+zp[2]:012 (0x0c) [ circle::y#13 circle::y#10 circle::y#1 fill::addr#2 fill::addr#0 fill::addr#1 ]
+zp[2]:010 (0x0a) [ circle::p#3 circle::p#10 circle::p#1 circle::p#2 circle::$7 circle::$10 ]
+zp[2]:008 (0x08) [ circle::$5 circle::$6 plot::x#8 plot::x#5 plot::x#6 plot::x#7 plot::x#0 plot::x#1 plot::x#2 plot::x#3 plot::x#4 ]
+zp[2]:006 (0x06) [ circle::$9 plot::y#8 plot::y#5 plot::y#6 plot::y#7 plot::y#0 plot::y#1 plot::y#2 plot::y#3 plot::y#4 plot::$2 ]
+zp[2]:004 (0x04) [ plot::$0 plot::location#1 plot::location#2 plot::location#3 ]
+zp[2]:002 (0x02) [ plot::$7 plot::$8 plot::$3 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+
+

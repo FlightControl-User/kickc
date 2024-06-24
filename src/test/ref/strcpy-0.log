@@ -53,6 +53,24 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *dst1 = (char *)$400
+__constant char *dst2 = (char *)$428
+__constant char main::src[6] = "hello"
+__constant char main::src1[6] = "world"
+char str_cpy::$0
+bool str_cpy::$1
+char *str_cpy::dst
+char *str_cpy::dst#0
+char *str_cpy::dst#1
+char *str_cpy::dst#2
+char *str_cpy::dst#3
+char *str_cpy::dst#4
+const char *str_cpy::src
+const char *str_cpy::src#0
+const char *str_cpy::src#1
+const char *str_cpy::src#2
+const char *str_cpy::src#3
+const char *str_cpy::src#4
 
 Adding number conversion cast (unumber) 0 in str_cpy::$1 = 0 != str_cpy::$0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -91,6 +109,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to str_cpy:1 str_cpy:3 
+Calls in [str_cpy] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [7] str_cpy::src#5 = str_cpy::src#4
@@ -138,6 +157,15 @@ str_cpy::@return: scope:[str_cpy]  from str_cpy::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char str_cpy::$0 // 67.33333333333333
+char *str_cpy::dst
+char *str_cpy::dst#0 // 67.33333333333333
+char *str_cpy::dst#3 // 138.33333333333331
+char *str_cpy::dst#4 // 11.0
+const char *str_cpy::src
+const char *str_cpy::src#0 // 101.0
+const char *str_cpy::src#3 // 78.5
+const char *str_cpy::src#4 // 11.0
 
 Initial phi equivalence classes
 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
@@ -147,27 +175,26 @@ Complete equivalence classes
 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ]
 [ str_cpy::$0 ]
-Allocated zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ]
-Allocated zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
-Allocated zp[1]:6 [ str_cpy::$0 ]
+Allocated to zp[2]:002 (0x02) [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] // 216.66666666666663
+Allocated to zp[2]:004 (0x04) [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] // 190.5
+Allocated to zp[1]:006 (0x06) [ str_cpy::$0 ] // 67.33333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] *str_cpy::dst#3 = *str_cpy::src#3 [ str_cpy::src#3 str_cpy::dst#3 ] ( str_cpy:1 [ str_cpy::src#3 str_cpy::dst#3 ] { }  str_cpy:3 [ str_cpy::src#3 str_cpy::dst#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] str_cpy::$0 = *str_cpy::dst#3 [ str_cpy::src#3 str_cpy::dst#3 str_cpy::$0 ] ( str_cpy:1 [ str_cpy::src#3 str_cpy::dst#3 str_cpy::$0 ] { }  str_cpy:3 [ str_cpy::src#3 str_cpy::dst#3 str_cpy::$0 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] : zp[2]:2 , 
-Potential registers zp[1]:6 [ str_cpy::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:006 (0x06) [ str_cpy::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [str_cpy] 216.67: zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] 190.5: zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] 67.33: zp[1]:6 [ str_cpy::$0 ] 
+Uplift Scope [str_cpy] 216.67: zp[2]:002 (0x02) [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] 190.5: zp[2]:004 (0x04) [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] 67.33: zp[1]:006 (0x06) [ str_cpy::$0 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [str_cpy] best 655 combination zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] reg byte a [ str_cpy::$0 ] 
+Uplifting [str_cpy] best 655 combination zp[2]:002 (0x02) [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ] zp[2]:004 (0x04) [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ] reg byte a [ str_cpy::$0 ] 
 Uplifting [main] best 655 combination 
 Uplifting [] best 655 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="strcpy-0.prg", type="prg", segments="Program"]
@@ -177,12 +204,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label dst1 = $400
   .label dst2 = $428
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call str_cpy
     // [5] phi from main to str_cpy [phi:main->str_cpy]
   str_cpy_from_main:
@@ -224,13 +261,18 @@ main: {
   .segment Data
     src: .text "hello"
     .byte 0
+  .segment Data
     src1: .text "world"
     .byte 0
 }
+  // code segment
 .segment Code
   // str_cpy
 // void str_cpy(__zp(2) char *dst, __zp(4) const char *src)
 str_cpy: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 2
     .label src = 4
     // [6] phi from str_cpy str_cpy::@1 to str_cpy::@1 [phi:str_cpy/str_cpy::@1->str_cpy::@1]
@@ -268,7 +310,8 @@ str_cpy: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -292,6 +335,19 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *dst1 = (char *) 1024
+__constant char *dst2 = (char *) 1064
+__constant char main::src[6] = "hello"
+__constant char main::src1[6] = "world"
+char str_cpy::$0 // reg byte a 67.33333333333333
+char *str_cpy::dst
+char *str_cpy::dst#0 // dst zp[2]:002 (0x02) 67.33333333333333
+char *str_cpy::dst#3 // dst zp[2]:002 (0x02) 138.33333333333331
+char *str_cpy::dst#4 // dst zp[2]:002 (0x02) 11.0
+const char *str_cpy::src
+const char *str_cpy::src#0 // src zp[2]:004 (0x04) 101.0
+const char *str_cpy::src#3 // src zp[2]:004 (0x04) 78.5
+const char *str_cpy::src#4 // src zp[2]:004 (0x04) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -299,7 +355,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 549
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="strcpy-0.prg", type="prg", segments="Program"]
@@ -309,12 +364,22 @@ Score: 549
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label dst1 = $400
   .label dst2 = $428
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // str_cpy(dst1, "hello")
     // [1] call str_cpy
     // [5] phi from main to str_cpy [phi:main->str_cpy]
@@ -352,13 +417,18 @@ main: {
   .segment Data
     src: .text "hello"
     .byte 0
+  .segment Data
     src1: .text "world"
     .byte 0
 }
+  // code segment
 .segment Code
   // str_cpy
 // void str_cpy(__zp(2) char *dst, __zp(4) const char *src)
 str_cpy: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dst = 2
     .label src = 4
     // [6] phi from str_cpy str_cpy::@1 to str_cpy::@1 [phi:str_cpy/str_cpy::@1->str_cpy::@1]
@@ -392,12 +462,22 @@ str_cpy: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char str_cpy::$0 // reg byte a 67.33333333333333
+char *str_cpy::dst#0 // dst zp[2]:002 (0x02) 67.33333333333333
+char *str_cpy::dst#3 // dst zp[2]:002 (0x02) 138.33333333333331
+char *str_cpy::dst#4 // dst zp[2]:002 (0x02) 11.0
+const char *str_cpy::src#0 // src zp[2]:004 (0x04) 101.0
+const char *str_cpy::src#3 // src zp[2]:004 (0x04) 78.5
+const char *str_cpy::src#4 // src zp[2]:004 (0x04) 11.0
 
-zp[2]:4 [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
-zp[2]:2 [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ]
+zp[2]:004 (0x04) [ str_cpy::src#3 str_cpy::src#4 str_cpy::src#0 ]
+zp[2]:002 (0x02) [ str_cpy::dst#3 str_cpy::dst#4 str_cpy::dst#0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

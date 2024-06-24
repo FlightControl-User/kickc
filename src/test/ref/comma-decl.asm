@@ -1,4 +1,3 @@
-// Tests comma-separated declarations
   // Commodore 64 PRG executable file
 .file [name="comma-decl.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,21 +6,41 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Tests comma-separated declarations
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .const b = 'c'
-    .const c = b+1
-    .const d = c+1
-    .label SCREEN = $400
-    // SCREEN[0] = b
-    lda #b
-    sta SCREEN
-    // SCREEN[1] = c
-    lda #c
-    sta SCREEN+1
-    // SCREEN[2] = d
-    lda #d
-    sta SCREEN+2
-    // }
-    rts
+
+    // constants
+  .const b = 'c'
+  .const c = b+1
+  .const d = c+1
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *main::SCREEN = main::b -- _deref_pbuc1=vbuc2 
+  lda #b
+  sta SCREEN
+  // [1] *(main::SCREEN+1) = main::c#0 -- _deref_pbuc1=vbuc2 
+  lda #c
+  sta SCREEN+1
+  // [2] *(main::SCREEN+2) = main::d#0 -- _deref_pbuc1=vbuc2 
+  lda #d
+  sta SCREEN+2
+  // main::@return
+  // [3] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

@@ -93,6 +93,55 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char $0[$40] = "jesper"
+__constant char $1[$40] = "henriette"
+__constant char DIGIT[] = "0123456789"
+__constant char * const SCREEN = (char *)$400
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#13
+char idx#14
+char idx#15
+char idx#16
+char idx#17
+char idx#18
+char idx#19
+char idx#2
+char idx#20
+char idx#21
+char idx#22
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+__constant char main::henriette_id = 7
+__constant char main::henriette_name[$40] = { fill( $40, 0) }
+__constant char main::jesper_id = 4
+__constant char main::jesper_name[$40] = { fill( $40, 0) }
+bool print_person::$0
+char print_person::i
+char print_person::i#0
+char print_person::i#1
+char print_person::i#2
+char print_person::i#3
+struct Person print_person::person
+char print_person::person_id
+char print_person::person_id#0
+char print_person::person_id#1
+char print_person::person_id#2
+char *print_person::person_name
+char *print_person::person_name#0
+char *print_person::person_name#1
+char *print_person::person_name#2
+char *print_person::person_name#3
+char *print_person::person_name#4
 
 Adding number conversion cast (unumber) 0 in print_person::$0 = 0 != print_person::person_name#2[print_person::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -153,6 +202,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print_person:1 print_person:4 
+Calls in [print_person] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [3] idx#23 = idx#17
@@ -207,6 +257,21 @@ print_person::@2: scope:[print_person]  from print_person::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char idx
+char idx#14 // 12.0
+char idx#15 // 84.0
+char idx#17 // 3.25
+char idx#3 // 16.5
+char idx#4 // 22.0
+char idx#5 // 101.0
+char print_person::i
+char print_person::i#1 // 202.0
+char print_person::i#2 // 101.0
+struct Person print_person::person
+char print_person::person_id
+char print_person::person_id#2 // 11.0
+char *print_person::person_name
+char *print_person::person_name#4 // 20.2
 
 Initial phi equivalence classes
 [ print_person::person_id#2 ]
@@ -222,23 +287,23 @@ Complete equivalence classes
 [ print_person::i#2 print_person::i#1 ]
 [ idx#15 idx#4 idx#5 ]
 [ idx#3 ]
-Allocated zp[1]:2 [ print_person::i#2 print_person::i#1 ]
-Allocated zp[1]:3 [ idx#15 idx#4 idx#5 ]
-Allocated zp[2]:4 [ print_person::person_name#4 ]
-Allocated zp[1]:6 [ idx#3 ]
-Allocated zp[1]:7 [ idx#14 idx#17 ]
-Allocated zp[1]:8 [ print_person::person_id#2 ]
+Allocated to zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] // 303.0
+Allocated to zp[1]:003 (0x03) [ idx#15 idx#4 idx#5 ] // 207.0
+Allocated to zp[2]:004 (0x04) [ print_person::person_name#4 ] // 20.2
+Allocated to zp[1]:006 (0x06) [ idx#3 ] // 16.5
+Allocated to zp[1]:007 (0x07) [ idx#14 idx#17 ] // 15.25
+Allocated to zp[1]:008 (0x08) [ print_person::person_id#2 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *main::jesper_name = memcpy(*(&$0), char, $40) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [2] *main::henriette_name = memcpy(*(&$1), char, $40) [ idx#17 ] (  [ idx#17 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:7 [ idx#14 idx#17 ]
-Removing always clobbered register reg byte y as potential for zp[1]:7 [ idx#14 idx#17 ]
+Removing always clobbered register reg byte a as potential for zp[1]:007 (0x07) [ idx#14 idx#17 ]
+Removing always clobbered register reg byte y as potential for zp[1]:007 (0x07) [ idx#14 idx#17 ]
 Statement [6] SCREEN[idx#14] = DIGIT[print_person::person_id#2] [ idx#14 print_person::person_name#4 ] ( print_person:1 [ idx#14 print_person::person_name#4 ] { }  print_person:3 [ idx#14 print_person::person_name#4 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [8] SCREEN[idx#3] = ' ' [ print_person::person_name#4 idx#3 ] ( print_person:1 [ print_person::person_name#4 idx#3 ] { }  print_person:3 [ print_person::person_name#4 idx#3 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:6 [ idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:006 (0x06) [ idx#3 ]
 Statement [11] if(0!=print_person::person_name#4[print_person::i#2]) goto print_person::@2 [ print_person::person_name#4 print_person::i#2 idx#15 ] ( print_person:1 [ print_person::person_name#4 print_person::i#2 idx#15 ] { }  print_person:3 [ print_person::person_name#4 print_person::i#2 idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ print_person::i#2 print_person::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ idx#15 idx#4 idx#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ idx#15 idx#4 idx#5 ]
 Statement [12] SCREEN[idx#15] = ' ' [ idx#15 ] ( print_person:1 [ idx#15 ] { }  print_person:3 [ idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [15] SCREEN[idx#15] = print_person::person_name#4[print_person::i#2] [ print_person::person_name#4 print_person::i#2 idx#15 ] ( print_person:1 [ print_person::person_name#4 print_person::i#2 idx#15 ] { }  print_person:3 [ print_person::person_name#4 print_person::i#2 idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [0] *main::jesper_name = memcpy(*(&$0), char, $40) [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
@@ -248,32 +313,29 @@ Statement [8] SCREEN[idx#3] = ' ' [ print_person::person_name#4 idx#3 ] ( print_
 Statement [11] if(0!=print_person::person_name#4[print_person::i#2]) goto print_person::@2 [ print_person::person_name#4 print_person::i#2 idx#15 ] ( print_person:1 [ print_person::person_name#4 print_person::i#2 idx#15 ] { }  print_person:3 [ print_person::person_name#4 print_person::i#2 idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [12] SCREEN[idx#15] = ' ' [ idx#15 ] ( print_person:1 [ idx#15 ] { }  print_person:3 [ idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
 Statement [15] SCREEN[idx#15] = print_person::person_name#4[print_person::i#2] [ print_person::person_name#4 print_person::i#2 idx#15 ] ( print_person:1 [ print_person::person_name#4 print_person::i#2 idx#15 ] { }  print_person:3 [ print_person::person_name#4 print_person::i#2 idx#15 ] { { idx#14 = idx#17 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:8 [ print_person::person_id#2 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ idx#14 idx#17 ] : zp[1]:7 , reg byte x , 
-Potential registers zp[2]:4 [ print_person::person_name#4 ] : zp[2]:4 , 
-Potential registers zp[1]:2 [ print_person::i#2 print_person::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ idx#15 idx#4 idx#5 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ idx#3 ] : zp[1]:6 , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ print_person::person_id#2 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ idx#14 idx#17 ] : zp[1]:007 (0x07) , reg byte x , 
+Potential registers zp[2]:004 (0x04) [ print_person::person_name#4 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ idx#15 idx#4 idx#5 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ idx#3 ] : zp[1]:006 (0x06) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_person] 303: zp[1]:2 [ print_person::i#2 print_person::i#1 ] 20.2: zp[2]:4 [ print_person::person_name#4 ] 11: zp[1]:8 [ print_person::person_id#2 ] 
-Uplift Scope [] 207: zp[1]:3 [ idx#15 idx#4 idx#5 ] 16.5: zp[1]:6 [ idx#3 ] 15.25: zp[1]:7 [ idx#14 idx#17 ] 
+Uplift Scope [print_person] 303: zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] 20.2: zp[2]:004 (0x04) [ print_person::person_name#4 ] 11: zp[1]:008 (0x08) [ print_person::person_id#2 ] 
+Uplift Scope [] 207: zp[1]:003 (0x03) [ idx#15 idx#4 idx#5 ] 16.5: zp[1]:006 (0x06) [ idx#3 ] 15.25: zp[1]:007 (0x07) [ idx#14 idx#17 ] 
 Uplift Scope [Person] 
 Uplift Scope [main] 
 
-Uplifting [print_person] best 565 combination reg byte y [ print_person::i#2 print_person::i#1 ] zp[2]:4 [ print_person::person_name#4 ] reg byte x [ print_person::person_id#2 ] 
-Uplifting [] best 487 combination reg byte x [ idx#15 idx#4 idx#5 ] reg byte x [ idx#3 ] zp[1]:7 [ idx#14 idx#17 ] 
+Uplifting [print_person] best 565 combination reg byte y [ print_person::i#2 print_person::i#1 ] zp[2]:004 (0x04) [ print_person::person_name#4 ] reg byte x [ print_person::person_id#2 ] 
+Uplifting [] best 487 combination reg byte x [ idx#15 idx#4 idx#5 ] reg byte x [ idx#3 ] zp[1]:007 (0x07) [ idx#14 idx#17 ] 
 Uplifting [Person] best 487 combination 
 Uplifting [main] best 487 combination 
-Attempting to uplift remaining variables inzp[1]:7 [ idx#14 idx#17 ]
-Uplifting [] best 487 combination zp[1]:7 [ idx#14 idx#17 ] 
-Allocated (was zp[2]:4) zp[2]:2 [ print_person::person_name#4 ]
-Allocated (was zp[1]:7) zp[1]:4 [ idx#14 idx#17 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ idx#14 idx#17 ]
+Uplifting [] best 487 combination zp[1]:007 (0x07) [ idx#14 idx#17 ] 
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ print_person::person_name#4 ] // 20.2
+Re-allocated zp[1]:007 (0x07) to zp[1]:004 (0x04) [ idx#14 idx#17 ] // 15.25
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example of a struct containing an array
-// Works because the struct is only handled as a value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-12.prg", type="prg", segments="Program"]
@@ -283,14 +345,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+// Works because the struct is only handled as a value
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const jesper_id = 4
     .const henriette_id = 7
+    // variables
+    // variables-zero-page
     // [0] *main::jesper_name = memcpy(*(&$0), char, $40) -- _deref_pbuc1=_deref_qbuc2_memcpy_vbuc3 
     ldy #$40
   !:
@@ -341,12 +415,17 @@ main: {
     rts
   .segment Data
     jesper_name: .fill $40, 0
+  .segment Data
     henriette_name: .fill $40, 0
 }
+  // code segment
 .segment Code
   // print_person
 // void print_person(__register(X) char person_id, __zp(2) char *person_name)
 print_person: {
+    // constants
+    // variables
+    // variables-zero-page
     .label person_name = 2
     // [6] SCREEN[idx#14] = DIGIT[print_person::person_id#2] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuxx 
     lda DIGIT,x
@@ -401,16 +480,19 @@ print_person: {
     // [10] phi print_person::i#2 = print_person::i#1 [phi:print_person::@2->print_person::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   DIGIT: .text "0123456789"
   .byte 0
+.segment Data
   __0: .text "jesper"
   .byte 0
   .fill $39, 0
+.segment Data
   __1: .text "henriette"
   .byte 0
   .fill $36, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -430,6 +512,29 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char $0[$40] = "jesper"
+__constant char $1[$40] = "henriette"
+__constant char DIGIT[] = "0123456789"
+__constant char * const SCREEN = (char *) 1024
+char idx
+char idx#14 // idx zp[1]:004 (0x04) 12.0
+char idx#15 // reg byte x 84.0
+char idx#17 // idx zp[1]:004 (0x04) 3.25
+char idx#3 // reg byte x 16.5
+char idx#4 // reg byte x 22.0
+char idx#5 // reg byte x 101.0
+__constant char main::henriette_id = 7
+__constant char main::henriette_name[$40] = { fill( $40, 0) }
+__constant char main::jesper_id = 4
+__constant char main::jesper_name[$40] = { fill( $40, 0) }
+char print_person::i
+char print_person::i#1 // reg byte y 202.0
+char print_person::i#2 // reg byte y 101.0
+struct Person print_person::person
+char print_person::person_id
+char print_person::person_id#2 // reg byte x 11.0
+char *print_person::person_name
+char *print_person::person_name#4 // person_name zp[2]:002 (0x02) 20.2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -437,9 +542,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 418
 
-  // File Comments
-// Example of a struct containing an array
-// Works because the struct is only handled as a value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-12.prg", type="prg", segments="Program"]
@@ -449,14 +551,26 @@ Score: 418
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+// Works because the struct is only handled as a value
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label idx = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const jesper_id = 4
     .const henriette_id = 7
+    // variables
+    // variables-zero-page
     // struct Person jesper = { 4, "jesper" }
     // [0] *main::jesper_name = memcpy(*(&$0), char, $40) -- _deref_pbuc1=_deref_qbuc2_memcpy_vbuc3 
     ldy #$40
@@ -506,12 +620,17 @@ main: {
     rts
   .segment Data
     jesper_name: .fill $40, 0
+  .segment Data
     henriette_name: .fill $40, 0
 }
+  // code segment
 .segment Code
   // print_person
 // void print_person(__register(X) char person_id, __zp(2) char *person_name)
 print_person: {
+    // constants
+    // variables
+    // variables-zero-page
     .label person_name = 2
     // SCREEN[idx++] = DIGIT[person.id]
     // [6] SCREEN[idx#14] = DIGIT[print_person::person_id#2] -- pbuc1_derefidx_vbuz1=pbuc2_derefidx_vbuxx 
@@ -570,21 +689,36 @@ print_person: {
     // [10] phi print_person::i#2 = print_person::i#1 [phi:print_person::@2->print_person::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   DIGIT: .text "0123456789"
   .byte 0
+.segment Data
   __0: .text "jesper"
   .byte 0
   .fill $39, 0
+.segment Data
   __1: .text "henriette"
   .byte 0
   .fill $36, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char idx#14 // idx zp[1]:004 (0x04) 12.0
+char idx#15 // reg byte x 84.0
+char idx#17 // idx zp[1]:004 (0x04) 3.25
+char idx#3 // reg byte x 16.5
+char idx#4 // reg byte x 22.0
+char idx#5 // reg byte x 101.0
+char print_person::i#1 // reg byte y 202.0
+char print_person::i#2 // reg byte y 101.0
+char print_person::person_id#2 // reg byte x 11.0
+char *print_person::person_name#4 // person_name zp[2]:002 (0x02) 20.2
 
-zp[1]:4 [ idx#14 idx#17 ]
-zp[2]:2 [ print_person::person_name#4 ]
+zp[1]:004 (0x04) [ idx#14 idx#17 ]
+zp[2]:002 (0x02) [ print_person::person_name#4 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

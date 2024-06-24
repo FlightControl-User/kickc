@@ -1,4 +1,3 @@
-// Procedure Declaration - a procedure with paramters&return defined without declaration
   // Commodore 64 PRG executable file
 .file [name="procedure-declare-2.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,35 +6,75 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Procedure Declaration - a procedure with paramters&return defined without declaration
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
-main: {
-    .label SCREEN = $400
-    // sum('a', 1)
-    lda #1
-    ldx #'a'
-    jsr sum
-    // sum('a', 1)
-    // SCREEN[0] = sum('a', 1)
-    sta SCREEN
-    // sum('b', 2)
-    lda #2
-    ldx #'b'
-    jsr sum
-    // sum('b', 2)
-    // SCREEN[1] = sum('b', 2)
-    sta SCREEN+1
-    // }
-    rts
-}
+  // sum
 // __register(A) char sum(__register(X) char a, __register(A) char b)
 sum: {
-    // a+b
-    stx.z $ff
-    clc
-    adc.z $ff
-    // a+b+1
-    clc
-    adc #1
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [11] sum::$0 = sum::a#2 + sum::b#2 -- vbuaa=vbuxx_plus_vbuaa 
+  stx.z $ff
+  clc
+  adc.z $ff
+  // [12] sum::return#0 = sum::$0 + 1 -- vbuaa=vbuaa_plus_1 
+  clc
+  adc #1
+  // sum::@return
+  // [13] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [1] call sum
+  // [10] phi from main to sum [phi:main->sum]
+  // [10] phi sum::b#2 = 1 [phi:main->sum#0] -- vbuaa=vbuc1 
+  lda #1
+  // [10] phi sum::a#2 = 'a' [phi:main->sum#1] -- vbuxx=vbuc1 
+  ldx #'a'
+  jsr sum
+  // [2] sum::return#2 = sum::return#0
+  // main::@1
+  // [3] main::$0 = sum::return#2
+  // [4] *main::SCREEN = main::$0 -- _deref_pbuc1=vbuaa 
+  sta SCREEN
+  // [5] call sum
+  // [10] phi from main::@1 to sum [phi:main::@1->sum]
+  // [10] phi sum::b#2 = 2 [phi:main::@1->sum#0] -- vbuaa=vbuc1 
+  lda #2
+  // [10] phi sum::a#2 = 'b' [phi:main::@1->sum#1] -- vbuxx=vbuc1 
+  ldx #'b'
+  jsr sum
+  // [6] sum::return#3 = sum::return#0
+  // main::@2
+  // [7] main::$1 = sum::return#3
+  // [8] *(main::SCREEN+1) = main::$1 -- _deref_pbuc1=vbuaa 
+  sta SCREEN+1
+  // main::@return
+  // [9] return 
+  rts
+}
+
+    // File Data Internal or Ignore
+

@@ -1,15 +1,4 @@
-// MEGA65 DMA test using 256MB version
-// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
-/// @file
-/// Functions for using the F018 DMA for very fast copying or filling of memory
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
-.cpu _45gs02
-  // MEGA65 platform PRG executable starting in MEGA65 mode.
+  .cpu _45gs02// MEGA65 platform PRG executable starting in MEGA65 mode.
 .file [name="dma-test4.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$2001]
@@ -20,41 +9,50 @@
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
+    // File Comments
+// MEGA65 DMA test using 256MB version
+// Appendix J in https://mega.scryptos.com/sharefolder-link/MEGA/MEGA65+filehost/Docs/MEGA65-Book_draft.pdf
+/// @file
+/// Functions for using the F018 DMA for very fast copying or filling of memory
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+
+    // constants
   /// DMA command copy
-  .const DMA_COMMAND_COPY = 0
+  .label DMA_COMMAND_COPY = 0
   /// $00 = End of options
-  .const DMA_OPTION_END = 0
+  .label DMA_OPTION_END = 0
   /// $0B = Use F018B list format
-  .const DMA_OPTION_FORMAT_F018B = $a
+  .label DMA_OPTION_FORMAT_F018B = $a
   /// $80 $xx = Set MB of source address
-  .const DMA_OPTION_SRC_MB = $80
+  .label DMA_OPTION_SRC_MB = $80
   /// $81 $xx = Set MB of destination address
-  .const DMA_OPTION_DEST_MB = $81
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
-  .const OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
+  .label DMA_OPTION_DEST_MB = $81
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+  .label OFFSET_STRUCT_F018_DMAGIC_ETRIG = 5
   /// DMAgic F018 Controller
   .label DMA = $d700
   /// Default address of screen character matrix
   .label DEFAULT_SCREEN = $800
+
+    // variables
+
+    // code segment
 .segment Code
-main: {
-    // memoryRemap(0,0,0)
-    // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
-    jsr memoryRemap
-    // memcpy_dma256(0,0, DEFAULT_SCREEN, 0,0, DEFAULT_SCREEN+80, 24*80)
-    // Move screen up using DMA
-    jsr memcpy_dma256
-    // }
-    rts
-}
+  // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
 // See section 2.3.4 in http://www.zimmers.net/cbmpics/cbm/c65/c65manual.txt for a description of the CPU memory remapper of the C65.
@@ -81,32 +79,42 @@ main: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
-    .label aVal = 5
-    .label xVal = 4
-    .label yVal = 3
-    .label zVal = 2
-    // char aVal = BYTE0(lowerPageOffset)
-    // lower blocks offset page low
-    ldz #0
-    stz.z aVal
-    // char xVal = (remapBlocks << 4)   | (BYTE1(lowerPageOffset) & 0xf)
-    // lower blocks to map + lower blocks offset high nibble
-    stz.z xVal
-    // char yVal = BYTE0(upperPageOffset)
-    // upper blocks offset page
-    stz.z yVal
-    // char zVal = (remapBlocks & 0xf0) | (BYTE1(upperPageOffset) & 0xf)
-    // upper blocks to map + upper blocks offset page high nibble
-    stz.z zVal
-    // asm
-    lda aVal
-    ldx xVal
-    ldy yVal
-    map
-    eom
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+  .label yVal = 0
+  .label aVal = 1
+  .label xVal = 2
+  .label zVal = 3
+    // [5] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
+  // lower blocks offset page low
+  ldz #0
+  stz.z aVal
+  // [6] memoryRemap::xVal = 0 -- vbuz1=vbuc1 
+  // lower blocks to map + lower blocks offset high nibble
+  stz.z xVal
+  // [7] memoryRemap::yVal = 0 -- vbuz1=vbuc1 
+  // upper blocks offset page
+  stz.z yVal
+  // [8] memoryRemap::zVal = 0 -- vbuz1=vbuc1 
+  // upper blocks to map + upper blocks offset page high nibble
+  stz.z zVal
+  // asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  }
+  lda aVal
+  ldx xVal
+  ldy yVal
+  map
+  eom
+  // memoryRemap::@return
+  // [10] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // memcpy_dma256
 // Copy a memory block anywhere in the entire 256MB memory space using MEGA65 DMagic DMA
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
 // - dest_mb The MB value for the destination (0-255)
@@ -118,69 +126,101 @@ memoryRemap: {
 // - num The number of bytes to copy
 // void memcpy_dma256(char dest_mb, char dest_bank, void *dest, char src_mb, char src_bank, void *src, unsigned int num)
 memcpy_dma256: {
-    .const dest_mb = 0
-    .const dest_bank = 0
-    .const src_mb = 0
-    .const src_bank = 0
-    .const num = $18*$50
-    .label dest = DEFAULT_SCREEN
-    .label src = DEFAULT_SCREEN+$50
-    .label f018b = memcpy_dma_command256+6
-    // char dmaMode = DMA->EN018B
-    // Remember current F018 A/B mode
-    ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
-    // memcpy_dma_command256[1] = src_mb
-    // Set up command
-    ldz #src_mb
-    stz memcpy_dma_command256+1
-    // memcpy_dma_command256[3] = dest_mb
-    ldz #dest_mb
-    stz memcpy_dma_command256+3
-    // f018b->count = num
-    lda #<num
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT
-    lda #>num
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT+1
-    // f018b->src_bank = src_bank
-    ldz #src_bank
-    stz f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK
-    // f018b->src = src
-    lda #<src
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC
-    lda #>src
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC+1
-    // f018b->dest_bank = dest_bank
-    ldz #dest_bank
-    stz f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
-    // f018b->dest = dest
-    lda #<dest
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST
-    lda #>dest
-    sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST+1
-    // DMA->EN018B = 1
-    // Set F018B mode
-    ldz #1
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
-    // DMA->ADDRMB = 0
-    // Set address of DMA list
-    ldz #0
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
-    // DMA->ADDRBANK = 0
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
-    // DMA-> ADDRMSB = BYTE1(memcpy_dma_command256)
-    ldz #>memcpy_dma_command256
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
-    // DMA-> ETRIG = BYTE0(memcpy_dma_command256)
-    // Trigger the DMA (with option lists)
-    ldz #<memcpy_dma_command256
-    stz DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG
-    // DMA->EN018B = dmaMode
-    // Re-enable F018A mode
-    stx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
-    // }
-    rts
+
+    // constants
+  .const dest_mb = 0
+  .const dest_bank = 0
+  .const src_mb = 0
+  .const src_bank = 0
+  .const num = $18*$50
+  .label dest = DEFAULT_SCREEN
+  .label src = DEFAULT_SCREEN+$50
+  .label f018b = memcpy_dma_command256+6
+
+    // variables
+
+    // [11] memcpy_dma256::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
+  // Remember current F018 A/B mode
+  ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+  // [12] *(memcpy_dma_command256+1) = memcpy_dma256::src_mb#0 -- _deref_pbuc1=vbuc2 
+  // Set up command
+  ldz #src_mb
+  stz memcpy_dma_command256+1
+  // [13] *(memcpy_dma_command256+3) = memcpy_dma256::dest_mb#0 -- _deref_pbuc1=vbuc2 
+  ldz #dest_mb
+  stz memcpy_dma_command256+3
+  // [14] *((unsigned int *)memcpy_dma256::f018b#0+OFFSET_STRUCT_DMA_LIST_F018B_COUNT) = memcpy_dma256::num#0 -- _deref_pwuc1=vwuc2 
+  lda #<num
+  sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT
+  lda #>num
+  sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_COUNT+1
+  // [15] *((char *)memcpy_dma256::f018b#0+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK) = memcpy_dma256::src_bank#0 -- _deref_pbuc1=vbuc2 
+  ldz #src_bank
+  stz f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK
+  // [16] *((char **)memcpy_dma256::f018b#0+OFFSET_STRUCT_DMA_LIST_F018B_SRC) = (char *)memcpy_dma256::src#0 -- _deref_qbuc1=pbuc2 
+  lda #<src
+  sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC
+  lda #>src
+  sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_SRC+1
+  // [17] *((char *)memcpy_dma256::f018b#0+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK) = memcpy_dma256::dest_bank#0 -- _deref_pbuc1=vbuc2 
+  ldz #dest_bank
+  stz f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK
+  // [18] *((char **)memcpy_dma256::f018b#0+OFFSET_STRUCT_DMA_LIST_F018B_DEST) = (char *)memcpy_dma256::dest#0 -- _deref_qbuc1=pbuc2 
+  lda #<dest
+  sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST
+  lda #>dest
+  sta f018b+OFFSET_STRUCT_DMA_LIST_F018B_DEST+1
+  // [19] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) = 1 -- _deref_pbuc1=vbuc2 
+  // Set F018B mode
+  ldz #1
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+  // [20] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB) = 0 -- _deref_pbuc1=vbuc2 
+  // Set address of DMA list
+  ldz #0
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB
+  // [21] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK) = 0 -- _deref_pbuc1=vbuc2 
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK
+  // [22] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB) = byte1 memcpy_dma_command256 -- _deref_pbuc1=vbuc2 
+  ldz #>memcpy_dma_command256
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB
+  // [23] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG) = byte0 memcpy_dma_command256 -- _deref_pbuc1=vbuc2 
+  // Trigger the DMA (with option lists)
+  ldz #<memcpy_dma_command256
+  stz DMA+OFFSET_STRUCT_F018_DMAGIC_ETRIG
+  // [24] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) = memcpy_dma256::dmaMode#0 -- _deref_pbuc1=vbuxx 
+  // Re-enable F018A mode
+  stx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
+  // memcpy_dma256::@return
+  // [25] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+
+    // variables
+
+    // [1] call memoryRemap
+  // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
+  jsr memoryRemap
+  // [2] phi from main to main::@1 [phi:main->main::@1]
+  // main::@1
+  // [3] call memcpy_dma256
+  // Move screen up using DMA
+  jsr memcpy_dma256
+  // main::@return
+  // [4] return 
+  rts
+}
+
+    // File Data Internal or Ignore
 .segment Data
   // DMA list entry with options for copying data in the 256MB memory space
   // Contains DMA options options for setting MB followed by DMA_LIST_F018B struct.
   memcpy_dma_command256: .byte DMA_OPTION_SRC_MB, 0, DMA_OPTION_DEST_MB, 0, DMA_OPTION_FORMAT_F018B, DMA_OPTION_END, DMA_COMMAND_COPY, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+

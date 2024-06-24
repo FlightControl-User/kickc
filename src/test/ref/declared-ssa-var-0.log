@@ -110,6 +110,64 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN1 = (char *)$400
+__constant char * const SCREEN2 = (char *)$400+$28
+__constant char * const SCREEN3 = (char *)$400+$50
+__constant char * const SCREEN4 = (char *)$400+$78
+__loadstore char idx_nssa_g
+char idx_ssa_g
+char idx_ssa_g#0
+char idx_ssa_g#1
+char idx_ssa_g#10
+char idx_ssa_g#11
+char idx_ssa_g#12
+char idx_ssa_g#13
+char idx_ssa_g#14
+char idx_ssa_g#15
+char idx_ssa_g#16
+char idx_ssa_g#17
+char idx_ssa_g#18
+char idx_ssa_g#19
+char idx_ssa_g#2
+char idx_ssa_g#3
+char idx_ssa_g#4
+char idx_ssa_g#5
+char idx_ssa_g#6
+char idx_ssa_g#7
+char idx_ssa_g#8
+char idx_ssa_g#9
+bool main::$0
+bool main::$1
+bool main::$2
+bool main::$3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i1
+char main::i1#0
+char main::i1#1
+char main::i1#2
+char main::i2
+char main::i2#0
+char main::i2#1
+char main::i2#2
+char main::i3
+char main::i3#0
+char main::i3#1
+char main::i3#2
+__loadstore char main::idx_nssa_l
+char main::idx_ssa_l
+char main::idx_ssa_l#0
+char main::idx_ssa_l#1
+char main::idx_ssa_l#2
+char main::idx_ssa_l#3
+char main::idx_ssa_l#4
+char main::idx_ssa_l#5
+char main::idx_ssa_l#6
+char main::idx_ssa_l#7
+char main::idx_ssa_l#8
+char main::idx_ssa_l#9
 
 Adding number conversion cast (unumber) $28 in 
 Adding number conversion cast (unumber) $50 in 
@@ -229,6 +287,7 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 6 initial phi equivalence classes
 Coalesced [40] main::i3#3 = main::i3#1
@@ -323,6 +382,26 @@ main::@return: scope:[main]  from main::@8
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char idx_nssa_g // 20.61111111111111
+char idx_ssa_g
+char idx_ssa_g#1 // 71.0
+char idx_ssa_g#8 // 151.5
+char main::i
+char main::i#1 // 151.5
+char main::i#2 // 101.0
+char main::i1
+char main::i1#1 // 151.5
+char main::i1#2 // 101.0
+char main::i2
+char main::i2#1 // 151.5
+char main::i2#2 // 101.0
+char main::i3
+char main::i3#1 // 151.5
+char main::i3#2 // 101.0
+__loadstore char main::idx_nssa_l // 11.875
+char main::idx_ssa_l
+char main::idx_ssa_l#2 // 71.0
+char main::idx_ssa_l#5 // 151.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -342,14 +421,14 @@ Complete equivalence classes
 [ main::i3#2 main::i3#1 ]
 [ idx_nssa_g ]
 [ main::idx_nssa_l ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ main::i1#2 main::i1#1 ]
-Allocated zp[1]:4 [ main::i2#2 main::i2#1 ]
-Allocated zp[1]:5 [ main::i3#2 main::i3#1 ]
-Allocated zp[1]:6 [ idx_ssa_g#8 idx_ssa_g#1 ]
-Allocated zp[1]:7 [ main::idx_ssa_l#5 main::idx_ssa_l#2 ]
-Allocated zp[1]:8 [ idx_nssa_g ]
-Allocated zp[1]:9 [ main::idx_nssa_l ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 252.5
+Allocated to zp[1]:003 (0x03) [ main::i1#2 main::i1#1 ] // 252.5
+Allocated to zp[1]:004 (0x04) [ main::i2#2 main::i2#1 ] // 252.5
+Allocated to zp[1]:005 (0x05) [ main::i3#2 main::i3#1 ] // 252.5
+Allocated to zp[1]:006 (0x06) [ idx_ssa_g#8 idx_ssa_g#1 ] // 222.5
+Allocated to zp[1]:007 (0x07) [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] // 222.5
+Allocated to zp[1]:008 (0x08) [ idx_nssa_g ] // 20.61111111111111
+Allocated to zp[1]:009 (0x09) [ main::idx_nssa_l ] // 11.875
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] idx_nssa_g = 0 [ idx_nssa_g ] (  [ idx_nssa_g ] { }  ) always clobbers reg byte a 
 Statement [5] main::idx_nssa_l = 0 [ idx_nssa_g main::idx_nssa_l ] ( main:3 [ idx_nssa_g main::idx_nssa_l ] { }  ) always clobbers reg byte a 
@@ -357,13 +436,13 @@ Statement [6] *SCREEN1 = 'C' [ idx_nssa_g main::idx_nssa_l ] ( main:3 [ idx_nssa
 Statement [12] SCREEN1[idx_ssa_g#1] = '!' [ idx_nssa_g main::idx_nssa_l ] ( main:3 [ idx_nssa_g main::idx_nssa_l ] { }  ) always clobbers reg byte a 
 Statement [13] SCREEN2[idx_nssa_g] = 'C' [ idx_nssa_g main::idx_nssa_l ] ( main:3 [ idx_nssa_g main::idx_nssa_l ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] SCREEN2[idx_nssa_g] = main::i1#2 [ idx_nssa_g main::idx_nssa_l main::i1#2 ] ( main:3 [ idx_nssa_g main::idx_nssa_l main::i1#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::i1#2 main::i1#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::i1#2 main::i1#1 ]
 Statement [20] SCREEN2[idx_nssa_g] = '!' [ idx_nssa_g main::idx_nssa_l ] ( main:3 [ idx_nssa_g main::idx_nssa_l ] { }  ) always clobbers reg byte a reg byte y 
 Statement [22] *SCREEN3 = 'C' [ main::idx_nssa_l ] ( main:3 [ main::idx_nssa_l ] { }  ) always clobbers reg byte a 
 Statement [28] SCREEN3[main::idx_ssa_l#2] = '!' [ main::idx_nssa_l ] ( main:3 [ main::idx_nssa_l ] { }  ) always clobbers reg byte a 
 Statement [29] SCREEN4[main::idx_nssa_l] = 'C' [ main::idx_nssa_l ] ( main:3 [ main::idx_nssa_l ] { }  ) always clobbers reg byte a reg byte y 
 Statement [32] SCREEN4[main::idx_nssa_l] = main::i3#2 [ main::idx_nssa_l main::i3#2 ] ( main:3 [ main::idx_nssa_l main::i3#2 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ main::i3#2 main::i3#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ main::i3#2 main::i3#1 ]
 Statement [36] SCREEN4[main::idx_nssa_l] = '!' [ main::idx_nssa_l ] ( main:3 [ main::idx_nssa_l ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] idx_nssa_g = 0 [ idx_nssa_g ] (  [ idx_nssa_g ] { }  ) always clobbers reg byte a 
 Statement [5] main::idx_nssa_l = 0 [ idx_nssa_g main::idx_nssa_l ] ( main:3 [ idx_nssa_g main::idx_nssa_l ] { }  ) always clobbers reg byte a 
@@ -377,36 +456,34 @@ Statement [28] SCREEN3[main::idx_ssa_l#2] = '!' [ main::idx_nssa_l ] ( main:3 [ 
 Statement [29] SCREEN4[main::idx_nssa_l] = 'C' [ main::idx_nssa_l ] ( main:3 [ main::idx_nssa_l ] { }  ) always clobbers reg byte a reg byte y 
 Statement [32] SCREEN4[main::idx_nssa_l] = main::i3#2 [ main::idx_nssa_l main::i3#2 ] ( main:3 [ main::idx_nssa_l main::i3#2 ] { }  ) always clobbers reg byte y 
 Statement [36] SCREEN4[main::idx_nssa_l] = '!' [ main::idx_nssa_l ] ( main:3 [ main::idx_nssa_l ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ idx_ssa_g#8 idx_ssa_g#1 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::i1#2 main::i1#1 ] : zp[1]:3 , reg byte a , reg byte x , 
-Potential registers zp[1]:4 [ main::i2#2 main::i2#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::i3#2 main::i3#1 ] : zp[1]:5 , reg byte a , reg byte x , 
-Potential registers zp[1]:8 [ idx_nssa_g ] : zp[1]:8 , 
-Potential registers zp[1]:9 [ main::idx_nssa_l ] : zp[1]:9 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ idx_ssa_g#8 idx_ssa_g#1 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i1#2 main::i1#1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ main::i2#2 main::i2#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::i3#2 main::i3#1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , 
+Potential registers zp[1]:008 (0x08) [ idx_nssa_g ] : zp[1]:008 (0x08) , 
+Potential registers zp[1]:009 (0x09) [ main::idx_nssa_l ] : zp[1]:009 (0x09) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 252.5: zp[1]:2 [ main::i#2 main::i#1 ] 252.5: zp[1]:3 [ main::i1#2 main::i1#1 ] 252.5: zp[1]:4 [ main::i2#2 main::i2#1 ] 252.5: zp[1]:5 [ main::i3#2 main::i3#1 ] 222.5: zp[1]:7 [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] 11.88: zp[1]:9 [ main::idx_nssa_l ] 
-Uplift Scope [] 222.5: zp[1]:6 [ idx_ssa_g#8 idx_ssa_g#1 ] 20.61: zp[1]:8 [ idx_nssa_g ] 
+Uplift Scope [main] 252.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 252.5: zp[1]:003 (0x03) [ main::i1#2 main::i1#1 ] 252.5: zp[1]:004 (0x04) [ main::i2#2 main::i2#1 ] 252.5: zp[1]:005 (0x05) [ main::i3#2 main::i3#1 ] 222.5: zp[1]:007 (0x07) [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] 11.88: zp[1]:009 (0x09) [ main::idx_nssa_l ] 
+Uplift Scope [] 222.5: zp[1]:006 (0x06) [ idx_ssa_g#8 idx_ssa_g#1 ] 20.61: zp[1]:008 (0x08) [ idx_nssa_g ] 
 Uplift Scope [__start] 
 
-Uplifting [main] best 1559 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::i1#2 main::i1#1 ] reg byte x [ main::i2#2 main::i2#1 ] reg byte a [ main::i3#2 main::i3#1 ] zp[1]:7 [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] zp[1]:9 [ main::idx_nssa_l ] 
+Uplifting [main] best 1559 combination reg byte x [ main::i#2 main::i#1 ] reg byte a [ main::i1#2 main::i1#1 ] reg byte x [ main::i2#2 main::i2#1 ] reg byte a [ main::i3#2 main::i3#1 ] zp[1]:007 (0x07) [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] zp[1]:009 (0x09) [ main::idx_nssa_l ] 
 Limited combination testing to 100 combinations of 576 possible.
-Uplifting [] best 1466 combination reg byte y [ idx_ssa_g#8 idx_ssa_g#1 ] zp[1]:8 [ idx_nssa_g ] 
+Uplifting [] best 1466 combination reg byte y [ idx_ssa_g#8 idx_ssa_g#1 ] zp[1]:008 (0x08) [ idx_nssa_g ] 
 Uplifting [__start] best 1466 combination 
-Attempting to uplift remaining variables inzp[1]:7 [ main::idx_ssa_l#5 main::idx_ssa_l#2 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ main::idx_ssa_l#5 main::idx_ssa_l#2 ]
 Uplifting [main] best 1373 combination reg byte y [ main::idx_ssa_l#5 main::idx_ssa_l#2 ] 
-Attempting to uplift remaining variables inzp[1]:8 [ idx_nssa_g ]
-Uplifting [] best 1373 combination zp[1]:8 [ idx_nssa_g ] 
-Attempting to uplift remaining variables inzp[1]:9 [ main::idx_nssa_l ]
-Uplifting [main] best 1373 combination zp[1]:9 [ main::idx_nssa_l ] 
-Allocated (was zp[1]:8) zp[1]:2 [ idx_nssa_g ]
-Allocated (was zp[1]:9) zp[1]:3 [ main::idx_nssa_l ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ idx_nssa_g ]
+Uplifting [] best 1373 combination zp[1]:008 (0x08) [ idx_nssa_g ] 
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ main::idx_nssa_l ]
+Uplifting [main] best 1373 combination zp[1]:009 (0x09) [ main::idx_nssa_l ] 
+Re-allocated zp[1]:008 (0x08) to zp[1]:002 (0x02) [ idx_nssa_g ] // 20.61111111111111
+Re-allocated zp[1]:009 (0x09) to zp[1]:003 (0x03) [ main::idx_nssa_l ] // 11.875
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests declaring variables as __ssa / __notssa
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-ssa-var-0.prg", type="prg", segments="Program"]
@@ -416,15 +493,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests declaring variables as __ssa / __notssa
+  // Global constants and variables
+  // constants
   .label SCREEN1 = $400
   .label SCREEN2 = $400+$28
   .label SCREEN3 = $400+$50
   .label SCREEN4 = $400+$78
+  // variables
+  // variables-zero-page
   .label idx_nssa_g = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -444,8 +532,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label idx_nssa_l = 3
     // [5] main::idx_nssa_l = 0 -- vbuz1=vbuc1 
     lda #0
@@ -596,7 +690,8 @@ main: {
     // [38] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -642,6 +737,30 @@ Removing instruction jmp __b7
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN1 = (char *) 1024
+__constant char * const SCREEN2 = (char *) 1024+$28
+__constant char * const SCREEN3 = (char *) 1024+$50
+__constant char * const SCREEN4 = (char *) 1024+$78
+__loadstore char idx_nssa_g // zp[1]:002 (0x02) 20.61111111111111
+char idx_ssa_g
+char idx_ssa_g#1 // reg byte y 71.0
+char idx_ssa_g#8 // reg byte y 151.5
+char main::i
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 101.0
+char main::i1
+char main::i1#1 // reg byte a 151.5
+char main::i1#2 // reg byte a 101.0
+char main::i2
+char main::i2#1 // reg byte x 151.5
+char main::i2#2 // reg byte x 101.0
+char main::i3
+char main::i3#1 // reg byte a 151.5
+char main::i3#2 // reg byte a 101.0
+__loadstore char main::idx_nssa_l // zp[1]:003 (0x03) 11.875
+char main::idx_ssa_l
+char main::idx_ssa_l#2 // reg byte y 71.0
+char main::idx_ssa_l#5 // reg byte y 151.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -649,8 +768,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 974
 
-  // File Comments
-// Tests declaring variables as __ssa / __notssa
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="declared-ssa-var-0.prg", type="prg", segments="Program"]
@@ -660,15 +777,26 @@ Score: 974
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests declaring variables as __ssa / __notssa
+  // Global constants and variables
+  // constants
   .label SCREEN1 = $400
   .label SCREEN2 = $400+$28
   .label SCREEN3 = $400+$50
   .label SCREEN4 = $400+$78
+  // variables
+  // variables-zero-page
   .label idx_nssa_g = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // char __ma idx_nssa_g
     // [1] idx_nssa_g = 0 -- vbuz1=vbuc1 
@@ -682,8 +810,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label idx_nssa_l = 3
     // char __ma idx_nssa_l
     // [5] main::idx_nssa_l = 0 -- vbuz1=vbuc1 
@@ -834,12 +968,29 @@ main: {
     // [38] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char idx_nssa_g // zp[1]:002 (0x02) 20.61111111111111
+char idx_ssa_g#1 // reg byte y 71.0
+char idx_ssa_g#8 // reg byte y 151.5
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 101.0
+char main::i1#1 // reg byte a 151.5
+char main::i1#2 // reg byte a 101.0
+char main::i2#1 // reg byte x 151.5
+char main::i2#2 // reg byte x 101.0
+char main::i3#1 // reg byte a 151.5
+char main::i3#2 // reg byte a 101.0
+__loadstore char main::idx_nssa_l // zp[1]:003 (0x03) 11.875
+char main::idx_ssa_l#2 // reg byte y 71.0
+char main::idx_ssa_l#5 // reg byte y 151.5
 
-zp[1]:2 [ idx_nssa_g ]
-zp[1]:3 [ main::idx_nssa_l ]
+zp[1]:002 (0x02) [ idx_nssa_g ]
+zp[1]:003 (0x03) [ main::idx_nssa_l ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

@@ -56,6 +56,48 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_CHAR = 1
+__constant char SIZEOF_UNSIGNED_INT = 2
+unsigned int main::$0
+unsigned int main::$1
+unsigned int main::$10
+char main::$11
+unsigned int main::$12
+unsigned int main::$13
+char main::$14
+unsigned int main::$15
+unsigned int main::$16
+char main::$17
+char main::$18
+char main::$19
+char main::$2
+char main::$20
+char main::$21
+char main::$22
+char main::$23
+unsigned int main::$3
+unsigned int main::$4
+char main::$5
+unsigned int main::$6
+unsigned int main::$7
+char main::$8
+unsigned int main::$9
+__constant char main::ba[3] = { fill( 3, 0) }
+__constant char main::bb[main::sz+2] = { fill( main::sz+2, 0) }
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#2
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+__constant char main::sa[] = "camelot"
+__constant char main::sb[] = { 'a', 'b', 'c', 0 }
+__constant const char main::sz = 7
+__constant unsigned int main::wa[3] = { fill( 3, 0) }
+__constant unsigned int main::wb[] = { 1, 2, 3, 4 }
 
 Adding number conversion cast (unumber) 2 in 
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -233,6 +275,7 @@ Simplifying constant integer cast 8*SIZEOF_CHAR/SIZEOF_CHAR
 Simplifying constant integer cast 4*SIZEOF_CHAR/SIZEOF_CHAR
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -254,6 +297,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -273,8 +317,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the sizeof() operator on arrays
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-arrays.prg", type="prg", segments="Program"]
@@ -284,14 +326,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on arrays
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_UNSIGNED_INT = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sz = 7
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = '0'+3*SIZEOF_CHAR/SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+3*SIZEOF_CHAR/SIZEOF_CHAR
     sta SCREEN
@@ -316,7 +369,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -325,6 +379,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_CHAR = 1
+__constant char SIZEOF_UNSIGNED_INT = 2
+char main::idx
+__constant const char main::sz = 7
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -332,8 +391,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Tests the sizeof() operator on arrays
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sizeof-arrays.prg", type="prg", segments="Program"]
@@ -343,14 +400,25 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_CHAR = 1
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests the sizeof() operator on arrays
+  // Global constants and variables
+  // constants
+  .label SIZEOF_CHAR = 1
+  .label SIZEOF_UNSIGNED_INT = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sz = 7
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = '0'+(char)(sizeof(ba)/sizeof(byte))
     // [0] *SCREEN = '0'+3*SIZEOF_CHAR/SIZEOF_CHAR -- _deref_pbuc1=vbuc2 
     lda #'0'+3*SIZEOF_CHAR/SIZEOF_CHAR
@@ -380,10 +448,13 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

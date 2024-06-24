@@ -53,6 +53,17 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant const char *OUT = (char *)$8000
+__loadstore volatile char foo::a2
+__loadstore volatile char * volatile foo::v1
+__loadstore char * volatile foo::v2
+char *foo::x1
+char *foo::x1#0
+char *foo::x1#1
+char *foo::x2
+char *foo::x2#0
+__constant char main::a[] = { $80, $4f, 2, $d }
+__constant char main::b[] = { $80, $6e, $d9, $ec }
 
 Simplifying constant pointer cast (char *) 32768
 Successful SSA optimization PassNCastSimplification
@@ -79,6 +90,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to foo:1 
+Calls in [foo] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -114,6 +126,11 @@ foo::@return: scope:[foo]  from foo
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char foo::a2 // 5.5
+__loadstore volatile char * volatile foo::v1 // 11.0
+__loadstore char * volatile foo::v2 // 22.0
+char *foo::x1
+char *foo::x2
 
 Initial phi equivalence classes
 Added variable foo::v1 to live range equivalence class [ foo::v1 ]
@@ -123,9 +140,9 @@ Complete equivalence classes
 [ foo::v1 ]
 [ foo::v2 ]
 [ foo::a2 ]
-Allocated zp[2]:128 [ foo::v2 ]
-Allocated zp[2]:130 [ foo::v1 ]
-Allocated zp[1]:132 [ foo::a2 ]
+Allocated to zp[2]:128 (0x80) [ foo::v2 ] // 22.0
+Allocated to zp[2]:130 (0x82) [ foo::v1 ] // 11.0
+Allocated to zp[1]:132 (0x84) [ foo::a2 ] // 5.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] foo::v1 = (volatile char *) 0 [ ] ( foo:1 [ ] { }  ) always clobbers reg byte a 
 Statement [4] foo::v2 = (char *) 0 [ ] ( foo:1 [ ] { }  ) always clobbers reg byte a 
@@ -133,25 +150,22 @@ Statement [5] foo::a2 = 2 [ foo::a2 ] ( foo:1 [ foo::a2 ] { }  ) always clobbers
 Statement [6] foo::v1 = main::a [ foo::v1 foo::a2 ] ( foo:1 [ foo::v1 foo::a2 ] { }  ) always clobbers reg byte a 
 Statement [7] foo::v2 = &foo::a2 [ foo::v1 foo::v2 foo::a2 ] ( foo:1 [ foo::v1 foo::v2 foo::a2 ] { }  ) always clobbers reg byte a 
 Statement [9] *OUT = foo::a2 [ ] ( foo:1 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:130 [ foo::v1 ] : zp[2]:130 , 
-Potential registers zp[2]:128 [ foo::v2 ] : zp[2]:128 , 
-Potential registers zp[1]:132 [ foo::a2 ] : zp[1]:132 , 
+Potential registers zp[2]:130 (0x82) [ foo::v1 ] : zp[2]:130 (0x82) , 
+Potential registers zp[2]:128 (0x80) [ foo::v2 ] : zp[2]:128 (0x80) , 
+Potential registers zp[1]:132 (0x84) [ foo::a2 ] : zp[1]:132 (0x84) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [foo] 22: zp[2]:128 [ foo::v2 ] 11: zp[2]:130 [ foo::v1 ] 5.5: zp[1]:132 [ foo::a2 ] 
+Uplift Scope [foo] 22: zp[2]:128 (0x80) [ foo::v2 ] 11: zp[2]:130 (0x82) [ foo::v1 ] 5.5: zp[1]:132 (0x84) [ foo::a2 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [foo] best 332 combination zp[2]:128 [ foo::v2 ] zp[2]:130 [ foo::v1 ] zp[1]:132 [ foo::a2 ] 
+Uplifting [foo] best 332 combination zp[2]:128 (0x80) [ foo::v2 ] zp[2]:130 (0x82) [ foo::v1 ] zp[1]:132 (0x84) [ foo::a2 ] 
 Uplifting [main] best 332 combination 
 Uplifting [] best 332 combination 
-Attempting to uplift remaining variables inzp[1]:132 [ foo::a2 ]
-Uplifting [foo] best 332 combination zp[1]:132 [ foo::a2 ] 
+Attempting to uplift remaining variables inzp[1]:132 (0x84) [ foo::a2 ]
+Uplifting [foo] best 332 combination zp[1]:132 (0x84) [ foo::a2 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Variable used in inline kickasm must be __ma
-// See https://gitlab.com/camelot/kickc/-/issues/558
   // Upstart
   // Atari XL/XE executable XEX file with a single segment
 // https://www.atarimax.com/jindroush.atari.org/afmtexe.html
@@ -161,11 +175,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Program [segments="Code, Data"]
 .segmentdef Code [start=$2000]
 .segmentdef Data [startAfter="Code"]
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Variable used in inline kickasm must be __ma
+// See https://gitlab.com/camelot/kickc/-/issues/558
+  // Global constants and variables
+  // constants
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call foo
     jsr foo
     jmp __breturn
@@ -176,10 +202,14 @@ main: {
   .segment Data
     a: .byte $80, $4f, 2, $d
 }
+  // code segment
 .segment Code
   // foo
 // void foo(char *x1, char *x2)
 foo: {
+    // constants
+    // variables
+    // variables-zero-page
     .label v1 = $82
     .label v2 = $80
     .label a2 = $84
@@ -219,7 +249,8 @@ foo: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -234,6 +265,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant const char *OUT = (char *) 32768
+__loadstore volatile char foo::a2 // zp[1]:132 (0x84) 5.5
+__loadstore volatile char * volatile foo::v1 // zp[2]:130 (0x82) 11.0
+__loadstore char * volatile foo::v2 // zp[2]:128 (0x80) 22.0
+char *foo::x1
+char *foo::x2
+__constant char main::a[] = { $80, $4f, 2, $d }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -241,9 +279,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 320
 
-  // File Comments
-// Variable used in inline kickasm must be __ma
-// See https://gitlab.com/camelot/kickc/-/issues/558
   // Upstart
   // Atari XL/XE executable XEX file with a single segment
 // https://www.atarimax.com/jindroush.atari.org/afmtexe.html
@@ -253,11 +288,23 @@ Score: 320
 .segmentdef Program [segments="Code, Data"]
 .segmentdef Code [start=$2000]
 .segmentdef Data [startAfter="Code"]
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Variable used in inline kickasm must be __ma
+// See https://gitlab.com/camelot/kickc/-/issues/558
+  // Global constants and variables
+  // constants
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // foo(a, b)
     // [1] call foo
     jsr foo
@@ -268,10 +315,14 @@ main: {
   .segment Data
     a: .byte $80, $4f, 2, $d
 }
+  // code segment
 .segment Code
   // foo
 // void foo(char *x1, char *x2)
 foo: {
+    // constants
+    // variables
+    // variables-zero-page
     .label v1 = $82
     .label v2 = $80
     .label a2 = $84
@@ -314,13 +365,19 @@ foo: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char foo::a2 // zp[1]:132 (0x84) 5.5
+__loadstore volatile char * volatile foo::v1 // zp[2]:130 (0x82) 11.0
+__loadstore char * volatile foo::v2 // zp[2]:128 (0x80) 22.0
 
-zp[2]:130 [ foo::v1 ]
-zp[2]:128 [ foo::v2 ]
-zp[1]:132 [ foo::a2 ]
+zp[2]:130 (0x82) [ foo::v1 ]
+zp[2]:128 (0x80) [ foo::v2 ]
+zp[1]:132 (0x84) [ foo::a2 ]
 
 Maximum zeropage register consumed: 132 (0x84)
+
+

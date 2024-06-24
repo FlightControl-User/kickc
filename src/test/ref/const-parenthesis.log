@@ -21,6 +21,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant const char main::dy = $80
 
 Adding number conversion cast (unumber) main::dy-1/$10 in SCREEN[0] = main::dy-1/$10
 Adding number conversion cast (unumber) 1 in SCREEN[0] = ((unumber)) main::dy-1/$10
@@ -62,6 +64,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Consolidated array index constant in *(SCREEN+1)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -94,9 +97,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test parenthesising of constants
-// See https://gitlab.com/camelot/kickc/-/issues/470#note_356486132
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-parenthesis.prg", type="prg", segments="Program"]
@@ -106,12 +106,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test parenthesising of constants
+// See https://gitlab.com/camelot/kickc/-/issues/470#note_356486132
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const dy = $80
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = main::dy-1/$10 -- _deref_pbuc1=vbuc2 
     // A parenthesis should be added in the ASM to ensure operator precedence 
     lda #(dy-1)/$10
@@ -126,7 +138,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -135,6 +148,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant const char main::dy = $80
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -142,9 +157,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Test parenthesising of constants
-// See https://gitlab.com/camelot/kickc/-/issues/470#note_356486132
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-parenthesis.prg", type="prg", segments="Program"]
@@ -154,12 +166,24 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test parenthesising of constants
+// See https://gitlab.com/camelot/kickc/-/issues/470#note_356486132
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const dy = $80
+    // variables
+    // variables-zero-page
     // SCREEN[0] = (dy-1)/16
     // [0] *SCREEN = main::dy-1/$10 -- _deref_pbuc1=vbuc2 
     // A parenthesis should be added in the ASM to ensure operator precedence 
@@ -175,10 +199,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -92,6 +92,50 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_UNSIGNED_INT = 2
+number main::$4
+number main::$5
+__constant unsigned int *main::SCREEN = (char *)$400
+unsigned int w1
+unsigned int w1#0
+unsigned int w1#1
+unsigned int w1#10
+unsigned int w1#11
+unsigned int w1#12
+unsigned int w1#13
+unsigned int w1#14
+unsigned int w1#15
+unsigned int w1#16
+unsigned int w1#17
+unsigned int w1#18
+unsigned int w1#2
+unsigned int w1#3
+unsigned int w1#4
+unsigned int w1#5
+unsigned int w1#6
+unsigned int w1#7
+unsigned int w1#8
+unsigned int w1#9
+unsigned int w2
+unsigned int w2#0
+unsigned int w2#1
+unsigned int w2#10
+unsigned int w2#11
+unsigned int w2#12
+unsigned int w2#13
+unsigned int w2#14
+unsigned int w2#15
+unsigned int w2#16
+unsigned int w2#17
+unsigned int w2#18
+unsigned int w2#2
+unsigned int w2#3
+unsigned int w2#4
+unsigned int w2#5
+unsigned int w2#6
+unsigned int w2#7
+unsigned int w2#8
+unsigned int w2#9
 
 Adding number conversion cast (unumber) 0 in main::$4 = 0 * SIZEOF_UNSIGNED_INT
 Adding number conversion cast (unumber) main::$4 in main::$4 = (unumber)0 * SIZEOF_UNSIGNED_INT
@@ -161,6 +205,8 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to incw1:1 incw2:3 incw1:5 incw2:7 
+Calls in [incw1] to 
+Calls in [incw2] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [4] w1#19 = w1#13
@@ -218,6 +264,12 @@ incw2::@return: scope:[incw2]  from incw2
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int w1
+unsigned int w1#12 // 13.0
+unsigned int w1#13 // 1.6666666666666667
+unsigned int w2
+unsigned int w2#11 // 13.0
+unsigned int w2#12 // 1.875
 
 Initial phi equivalence classes
 [ w1#12 w1#13 ]
@@ -225,29 +277,26 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ w1#12 w1#13 ]
 [ w2#11 w2#12 ]
-Allocated zp[2]:2 [ w2#11 w2#12 ]
-Allocated zp[2]:4 [ w1#12 w1#13 ]
+Allocated to zp[2]:002 (0x02) [ w2#11 w2#12 ] // 14.875
+Allocated to zp[2]:004 (0x04) [ w1#12 w1#13 ] // 14.666666666666666
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [8] *main::SCREEN = w1#13 [ w2#12 ] (  [ w2#12 ] { }  ) always clobbers reg byte a 
 Statement [9] *(main::SCREEN+2*SIZEOF_UNSIGNED_INT) = w2#12 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:4 [ w1#12 w1#13 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ w2#11 w2#12 ] : zp[2]:2 , 
+Potential registers zp[2]:004 (0x04) [ w1#12 w1#13 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ w2#11 w2#12 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 14.88: zp[2]:2 [ w2#11 w2#12 ] 14.67: zp[2]:4 [ w1#12 w1#13 ] 
+Uplift Scope [] 14.88: zp[2]:002 (0x02) [ w2#11 w2#12 ] 14.67: zp[2]:004 (0x04) [ w1#12 w1#13 ] 
 Uplift Scope [main] 
 Uplift Scope [incw1] 
 Uplift Scope [incw2] 
 
-Uplifting [] best 135 combination zp[2]:2 [ w2#11 w2#12 ] zp[2]:4 [ w1#12 w1#13 ] 
+Uplifting [] best 135 combination zp[2]:002 (0x02) [ w2#11 w2#12 ] zp[2]:004 (0x04) [ w1#12 w1#13 ] 
 Uplifting [main] best 135 combination 
 Uplifting [incw1] best 135 combination 
 Uplifting [incw2] best 135 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Live ranges were not functioning properly, when multiple method calls were chained - each modifying different vars.
-// w1 and w2 ended up having the same zero-page register as their live range was not propagated properly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-call-problem.prg", type="prg", segments="Program"]
@@ -257,14 +306,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Live ranges were not functioning properly, when multiple method calls were chained - each modifying different vars.
+// w1 and w2 ended up having the same zero-page register as their live range was not propagated properly
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
   .label w1 = 4
   .label w2 = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] call incw1
     // [11] phi from main to incw1 [phi:main->incw1]
   incw1_from_main:
@@ -327,8 +388,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // incw1
+// void incw1()
 incw1: {
+    // constants
+    // variables
+    // variables-zero-page
     // [12] w1#13 = ++ w1#12 -- vwuz1=_inc_vwuz1 
     inc.z w1
     bne !+
@@ -340,8 +407,14 @@ incw1: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // incw2
+// void incw2()
 incw2: {
+    // constants
+    // variables
+    // variables-zero-page
     // [15] w2#12 = ++ w2#11 -- vwuz1=_inc_vwuz1 
     inc.z w2
     bne !+
@@ -353,7 +426,8 @@ incw2: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -385,6 +459,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant unsigned int *main::SCREEN = (char *) 1024
+unsigned int w1
+unsigned int w1#12 // w1 zp[2]:004 (0x04) 13.0
+unsigned int w1#13 // w1 zp[2]:004 (0x04) 1.6666666666666667
+unsigned int w2
+unsigned int w2#11 // w2 zp[2]:002 (0x02) 13.0
+unsigned int w2#12 // w2 zp[2]:002 (0x02) 1.875
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -392,9 +474,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 110
 
-  // File Comments
-// Live ranges were not functioning properly, when multiple method calls were chained - each modifying different vars.
-// w1 and w2 ended up having the same zero-page register as their live range was not propagated properly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-call-problem.prg", type="prg", segments="Program"]
@@ -404,14 +483,26 @@ Score: 110
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Live ranges were not functioning properly, when multiple method calls were chained - each modifying different vars.
+// w1 and w2 ended up having the same zero-page register as their live range was not propagated properly
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
   .label w1 = 4
   .label w2 = 2
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // incw1()
     // [1] call incw1
     // [11] phi from main to incw1 [phi:main->incw1]
@@ -462,8 +553,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // incw1
+// void incw1()
 incw1: {
+    // constants
+    // variables
+    // variables-zero-page
     // w1++;
     // [12] w1#13 = ++ w1#12 -- vwuz1=_inc_vwuz1 
     inc.z w1
@@ -475,8 +572,14 @@ incw1: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // incw2
+// void incw2()
 incw2: {
+    // constants
+    // variables
+    // variables-zero-page
     // w2++;
     // [15] w2#12 = ++ w2#11 -- vwuz1=_inc_vwuz1 
     inc.z w2
@@ -488,12 +591,19 @@ incw2: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int w1#12 // w1 zp[2]:004 (0x04) 13.0
+unsigned int w1#13 // w1 zp[2]:004 (0x04) 1.6666666666666667
+unsigned int w2#11 // w2 zp[2]:002 (0x02) 13.0
+unsigned int w2#12 // w2 zp[2]:002 (0x02) 1.875
 
-zp[2]:4 [ w1#12 w1#13 ]
-zp[2]:2 [ w2#11 w2#12 ]
+zp[2]:004 (0x04) [ w1#12 w1#13 ]
+zp[2]:002 (0x02) [ w2#11 w2#12 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

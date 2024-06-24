@@ -44,6 +44,19 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char MESSAGE[] = "hello
+world\"pm
+char chrout::c
+char chrout::c#0
+char chrout::c#1
+bool main::$1
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+__constant char * const memA = (char *)$ff
 
 Adding number conversion cast (unumber) 0 in main::$1 = 0 != MESSAGE[main::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -71,6 +84,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to chrout:5 
+Calls in [chrout] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#5 = main::i#1
@@ -109,6 +123,11 @@ chrout::@return: scope:[chrout]  from chrout
 
 
 VARIABLE REGISTER WEIGHTS
+char chrout::c
+char chrout::c#0 // 112.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -116,35 +135,33 @@ Added variable chrout::c#0 to live range equivalence class [ chrout::c#0 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ chrout::c#0 ]
-Allocated zp[1]:2 [ chrout::c#0 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ chrout::c#0 ] // 112.0
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 33.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(0!=MESSAGE[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement asm { ldamemA jsr$ffd2  } always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:3 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement [2] if(0!=MESSAGE[main::i#2]) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [4] chrout::c#0 = MESSAGE[main::i#2] [ main::i#2 chrout::c#0 ] (  [ main::i#2 chrout::c#0 ] { }  ) always clobbers reg byte y 
 Statement asm { ldamemA jsr$ffd2  } always clobbers reg byte a reg byte x reg byte y 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , 
-Potential registers zp[1]:2 [ chrout::c#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ chrout::c#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [chrout] 112: zp[1]:2 [ chrout::c#0 ] 
-Uplift Scope [main] 33: zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplift Scope [chrout] 112: zp[1]:002 (0x02) [ chrout::c#0 ] 
+Uplift Scope [main] 33: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [chrout] best 503 combination reg byte a [ chrout::c#0 ] 
-Uplifting [main] best 503 combination zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplifting [main] best 503 combination zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplifting [] best 503 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ main::i#2 main::i#1 ]
-Uplifting [main] best 503 combination zp[1]:3 [ main::i#2 main::i#1 ] 
-Allocated (was zp[1]:3) zp[1]:2 [ main::i#2 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Uplifting [main] best 503 combination zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 33.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test using some simple supported string escape characters in PETSCII
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-2.prg", type="prg", segments="Program"]
@@ -154,11 +171,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape characters in PETSCII
+  // Global constants and variables
+  // constants
   .label memA = $ff
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -195,9 +223,14 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__register(A) char c)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     // [7] *memA = chrout::c#0 -- _deref_pbuc1=vbuaa 
     sta.z memA
     // asm { ldamemA jsr$ffd2  }
@@ -209,11 +242,12 @@ chrout: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .encoding "petscii_mixed"
   MESSAGE: .text @"hello\nworld\\"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -231,6 +265,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char MESSAGE[] = "hello
+world\"pm
+char chrout::c
+char chrout::c#0 // reg byte a 112.0
+char main::i
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 11.0
+__constant char * const memA = (char *) 255
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -238,8 +280,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 406
 
-  // File Comments
-// Test using some simple supported string escape characters in PETSCII
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-2.prg", type="prg", segments="Program"]
@@ -249,11 +289,22 @@ Score: 406
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape characters in PETSCII
+  // Global constants and variables
+  // constants
   .label memA = $ff
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -287,9 +338,14 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // chrout
 // void chrout(__register(A) char c)
 chrout: {
+    // constants
+    // variables
+    // variables-zero-page
     // *memA = c
     // [7] *memA = chrout::c#0 -- _deref_pbuc1=vbuaa 
     sta.z memA
@@ -301,15 +357,21 @@ chrout: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 .encoding "petscii_mixed"
   MESSAGE: .text @"hello\nworld\\"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char chrout::c#0 // reg byte a 112.0
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 11.0
 
-zp[1]:2 [ main::i#2 main::i#1 ]
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

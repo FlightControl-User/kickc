@@ -27,6 +27,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -57,8 +58,6 @@ Uplifting [main] best 72 combination
 Uplifting [] best 72 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the different ASM addressing modes
   // Upstart
 .cpu _65c02
   // Commodore 64 PRG executable file
@@ -69,10 +68,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests the different ASM addressing modes
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { inx lda#$12 lda$12 lda$12,x ldx$12,y ora($12) lda($12,x) lda($12),y lda$1234 lda$1234,x lda$1234,y beqlbl1 bbr0$12,lbl2 lbl1: jmp($1234) lbl2: jmp($1234,x)  }
     inx
     lda #$12
@@ -97,7 +107,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -115,8 +126,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 63
 
-  // File Comments
-// Tests the different ASM addressing modes
   // Upstart
 .cpu _65c02
   // Commodore 64 PRG executable file
@@ -127,10 +136,21 @@ Score: 63
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests the different ASM addressing modes
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { inx lda#$12 lda$12 lda$12,x ldx$12,y ora($12) lda($12,x) lda($12),y lda$1234 lda$1234,x lda$1234,y beqlbl1 bbr0$12,lbl2 lbl1: jmp($1234) lbl2: jmp($1234,x)  }
     inx
@@ -154,10 +174,13 @@ main: {
     // }
     // [1] return 
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

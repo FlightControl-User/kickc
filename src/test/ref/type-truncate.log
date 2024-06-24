@@ -21,6 +21,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char main::b
+char main::b#0
+__constant char * const main::screen = (char *)$400
+__constant unsigned int main::w = $1388
 
 Adding number conversion cast (unumber) 0 in main::screen[0] = main::b#0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -41,6 +45,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -57,6 +62,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::b
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -71,8 +77,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Type match  bytes can be assigned from integers without issue
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="type-truncate.prg", type="prg", segments="Program"]
@@ -82,13 +86,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Type match  bytes can be assigned from integers without issue
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const w = $1388
     .const b = $ff&w
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::screen = main::b#0 -- _deref_pbuc1=vbuc2 
     lda #b
     sta screen
@@ -98,7 +113,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -107,6 +123,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char main::b
+__constant char main::b#0 = (char)main::w // b
+__constant char * const main::screen = (char *) 1024
+__constant unsigned int main::w = $1388
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -114,8 +134,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Type match  bytes can be assigned from integers without issue
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="type-truncate.prg", type="prg", segments="Program"]
@@ -125,13 +143,24 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Type match  bytes can be assigned from integers without issue
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const w = $1388
     .const b = $ff&w
     .label screen = $400
+    // variables
+    // variables-zero-page
     // screen[0] = b
     // [0] *main::screen = main::b#0 -- _deref_pbuc1=vbuc2 
     lda #b
@@ -141,10 +170,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

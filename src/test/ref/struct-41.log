@@ -72,6 +72,53 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct Point $0 = { x: 6, y: 7 }
+__constant char OFFSET_STRUCT_POINT_X = 0
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant char OFFSET_STRUCT_VECTOR_P = 0
+__constant char OFFSET_STRUCT_VECTOR_Q = 2
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_STRUCT_POINT = 2
+__constant char SIZEOF_STRUCT_VECTOR = 4
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#10
+char main::idx#11
+char main::idx#12
+char main::idx#13
+char main::idx#14
+char main::idx#15
+char main::idx#16
+char main::idx#17
+char main::idx#18
+char main::idx#19
+char main::idx#2
+char main::idx#20
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+char main::idx#7
+char main::idx#8
+char main::idx#9
+struct Point main::v1_p
+__constant char main::v1_p_x = 2
+__constant char main::v1_p_y = 3
+struct Point main::v1_q
+__constant char main::v1_q_x = 4
+__constant char main::v1_q_y = 5
+__loadstore struct Vector main::v2
+__loadstore struct Vector main::v3
+__loadstore struct Vector main::v4
+struct Point main::v5_p
+char main::v5_p_x
+char main::v5_p_x#0
+char main::v5_p_y
+char main::v5_p_y#0
+struct Point main::v5_q
+__constant char main::v5_q_x = 8
+__constant char main::v5_q_y = 9
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -286,6 +333,7 @@ Simplifying constant integer increment ++$11
 Simplifying constant integer increment ++$12
 Successful SSA optimization Pass2ConstantSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -330,6 +378,18 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::idx
+struct Point main::v1_p
+struct Point main::v1_q
+__loadstore struct Vector main::v2
+__loadstore struct Vector main::v3
+__loadstore struct Vector main::v4
+struct Point main::v5_p
+char main::v5_p_x
+char main::v5_p_x#0 // 0.2222222222222222
+char main::v5_p_y
+char main::v5_p_y#0 // 0.2222222222222222
+struct Point main::v5_q
 
 Initial phi equivalence classes
 Added variable main::v5_p_x#0 to live range equivalence class [ main::v5_p_x#0 ]
@@ -343,11 +403,11 @@ Complete equivalence classes
 [ main::v2 ]
 [ main::v3 ]
 [ main::v4 ]
-Allocated zp[1]:2 [ main::v5_p_x#0 ]
-Allocated zp[1]:3 [ main::v5_p_y#0 ]
-Allocated zp[4]:4 [ main::v2 ]
-Allocated zp[4]:8 [ main::v3 ]
-Allocated zp[4]:12 [ main::v4 ]
+Allocated to zp[1]:002 (0x02) [ main::v5_p_x#0 ] // 0.2222222222222222
+Allocated to zp[1]:003 (0x03) [ main::v5_p_y#0 ] // 0.2222222222222222
+Allocated to zp[4]:004 (0x04) [ main::v2 ] // 0.0
+Allocated to zp[4]:008 (0x08) [ main::v3 ] // 0.0
+Allocated to zp[4]:012 (0x0c) [ main::v4 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)(struct Point *)&main::v2) = main::v1_p_x [ main::v2 main::v3 main::v4 ] (  [ main::v2 main::v3 main::v4 ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)(struct Point *)&main::v2+OFFSET_STRUCT_POINT_Y) = main::v1_p_y [ main::v2 main::v3 main::v4 ] (  [ main::v2 main::v3 main::v4 ] { }  ) always clobbers reg byte a 
@@ -357,8 +417,8 @@ Statement [4] *((struct Point *)&main::v3) = memcpy(*((struct Point *)&main::v2)
 Statement [5] *((struct Point *)&main::v3+OFFSET_STRUCT_VECTOR_Q) = memcpy(*(&$0), struct Point, SIZEOF_STRUCT_POINT) [ main::v2 main::v3 main::v4 ] (  [ main::v2 main::v3 main::v4 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] *(&main::v4) = memcpy(*(&main::v3), struct Vector, SIZEOF_STRUCT_VECTOR) [ main::v2 main::v3 main::v4 ] (  [ main::v2 main::v3 main::v4 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [9] *SCREEN = main::v1_p_x [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] (  [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::v5_p_x#0 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::v5_p_y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::v5_p_x#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::v5_p_y#0 ]
 Statement [10] *(SCREEN+1) = main::v1_p_y [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] (  [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] { }  ) always clobbers reg byte a 
 Statement [11] *(SCREEN+2) = main::v1_q_x [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] (  [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] { }  ) always clobbers reg byte a 
 Statement [12] *(SCREEN+3) = main::v1_q_y [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] (  [ main::v2 main::v3 main::v4 main::v5_p_x#0 main::v5_p_y#0 ] { }  ) always clobbers reg byte a 
@@ -401,29 +461,27 @@ Statement [23] *(SCREEN+$e) = *((char *)(struct Point *)&main::v4+OFFSET_STRUCT_
 Statement [24] *(SCREEN+$f) = *((char *)(struct Point *)&main::v4+OFFSET_STRUCT_VECTOR_Q+OFFSET_STRUCT_POINT_Y) [ main::v5_p_x#0 main::v5_p_y#0 ] (  [ main::v5_p_x#0 main::v5_p_y#0 ] { }  ) always clobbers reg byte a 
 Statement [27] *(SCREEN+$12) = main::v5_q_x [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [28] *(SCREEN+$13) = main::v5_q_y [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::v5_p_x#0 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::v5_p_y#0 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[4]:4 [ main::v2 ] : zp[4]:4 , 
-Potential registers zp[4]:8 [ main::v3 ] : zp[4]:8 , 
-Potential registers zp[4]:12 [ main::v4 ] : zp[4]:12 , 
+Potential registers zp[1]:002 (0x02) [ main::v5_p_x#0 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::v5_p_y#0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[4]:004 (0x04) [ main::v2 ] : zp[4]:004 (0x04) , 
+Potential registers zp[4]:008 (0x08) [ main::v3 ] : zp[4]:008 (0x08) , 
+Potential registers zp[4]:012 (0x0c) [ main::v4 ] : zp[4]:012 (0x0c) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 0.22: zp[1]:2 [ main::v5_p_x#0 ] 0.22: zp[1]:3 [ main::v5_p_y#0 ] 0: zp[4]:4 [ main::v2 ] 0: zp[4]:8 [ main::v3 ] 0: zp[4]:12 [ main::v4 ] 
+Uplift Scope [main] 0.22: zp[1]:002 (0x02) [ main::v5_p_x#0 ] 0.22: zp[1]:003 (0x03) [ main::v5_p_y#0 ] 0: zp[4]:004 (0x04) [ main::v2 ] 0: zp[4]:008 (0x08) [ main::v3 ] 0: zp[4]:012 (0x0c) [ main::v4 ] 
 Uplift Scope [Point] 
 Uplift Scope [Vector] 
 Uplift Scope [] 
 
-Uplifting [main] best 211 combination reg byte y [ main::v5_p_x#0 ] reg byte x [ main::v5_p_y#0 ] zp[4]:4 [ main::v2 ] zp[4]:8 [ main::v3 ] zp[4]:12 [ main::v4 ] 
+Uplifting [main] best 211 combination reg byte y [ main::v5_p_x#0 ] reg byte x [ main::v5_p_y#0 ] zp[4]:004 (0x04) [ main::v2 ] zp[4]:008 (0x08) [ main::v3 ] zp[4]:012 (0x0c) [ main::v4 ] 
 Uplifting [Point] best 211 combination 
 Uplifting [Vector] best 211 combination 
 Uplifting [] best 211 combination 
-Allocated (was zp[4]:4) zp[4]:2 [ main::v2 ]
-Allocated (was zp[4]:8) zp[4]:6 [ main::v3 ]
-Allocated (was zp[4]:12) zp[4]:10 [ main::v4 ]
+Re-allocated zp[4]:004 (0x04) to zp[4]:002 (0x02) [ main::v2 ] // 0.0
+Re-allocated zp[4]:008 (0x08) to zp[4]:006 (0x06) [ main::v3 ] // 0.0
+Re-allocated zp[4]:012 (0x0c) to zp[4]:010 (0x0a) [ main::v4 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with Unwound behavior - struct containing struct copying
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-41.prg", type="prg", segments="Program"]
@@ -433,21 +491,32 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const OFFSET_STRUCT_VECTOR_Q = 2
-  .const SIZEOF_STRUCT_POINT = 2
-  .const SIZEOF_STRUCT_VECTOR = 4
+  // start-assembler
+  // File Comments
+// Minimal struct with Unwound behavior - struct containing struct copying
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label OFFSET_STRUCT_VECTOR_Q = 2
+  .label SIZEOF_STRUCT_POINT = 2
+  .label SIZEOF_STRUCT_VECTOR = 4
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const v1_p_x = 2
     .const v1_p_y = 3
     .const v1_q_x = 4
     .const v1_q_y = 5
     .const v5_q_x = 8
     .const v5_q_y = 9
+    // variables
+    // variables-zero-page
     .label v2 = 2
     .label v3 = 6
     .label v4 = $a
@@ -552,9 +621,10 @@ main: {
     // [29] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 6, 7
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -565,6 +635,30 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant struct Point $0 = { x: 6, y: 7 }
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant char OFFSET_STRUCT_VECTOR_Q = 2
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_STRUCT_POINT = 2
+__constant char SIZEOF_STRUCT_VECTOR = 4
+char main::idx
+struct Point main::v1_p
+__constant char main::v1_p_x = 2
+__constant char main::v1_p_y = 3
+struct Point main::v1_q
+__constant char main::v1_q_x = 4
+__constant char main::v1_q_y = 5
+__loadstore struct Vector main::v2 // zp[4]:002 (0x02)
+__loadstore struct Vector main::v3 // zp[4]:006 (0x06)
+__loadstore struct Vector main::v4 // zp[4]:010 (0x0a)
+struct Point main::v5_p
+char main::v5_p_x
+char main::v5_p_x#0 // reg byte y 0.2222222222222222
+char main::v5_p_y
+char main::v5_p_y#0 // reg byte x 0.2222222222222222
+struct Point main::v5_q
+__constant char main::v5_q_x = 8
+__constant char main::v5_q_y = 9
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -572,8 +666,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 206
 
-  // File Comments
-// Minimal struct with Unwound behavior - struct containing struct copying
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-41.prg", type="prg", segments="Program"]
@@ -583,21 +675,32 @@ Score: 206
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const OFFSET_STRUCT_VECTOR_Q = 2
-  .const SIZEOF_STRUCT_POINT = 2
-  .const SIZEOF_STRUCT_VECTOR = 4
+  // start-assembler
+  // File Comments
+// Minimal struct with Unwound behavior - struct containing struct copying
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label OFFSET_STRUCT_VECTOR_Q = 2
+  .label SIZEOF_STRUCT_POINT = 2
+  .label SIZEOF_STRUCT_VECTOR = 4
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const v1_p_x = 2
     .const v1_p_y = 3
     .const v1_q_x = 4
     .const v1_q_y = 5
     .const v5_q_x = 8
     .const v5_q_y = 9
+    // variables
+    // variables-zero-page
     .label v2 = 2
     .label v3 = 6
     .label v4 = $a
@@ -725,15 +828,23 @@ main: {
     // [29] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   __0: .byte 6, 7
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore struct Vector main::v2 // zp[4]:002 (0x02)
+__loadstore struct Vector main::v3 // zp[4]:006 (0x06)
+__loadstore struct Vector main::v4 // zp[4]:010 (0x0a)
+char main::v5_p_x#0 // reg byte y 0.2222222222222222
+char main::v5_p_y#0 // reg byte x 0.2222222222222222
 
-zp[4]:2 [ main::v2 ]
-zp[4]:6 [ main::v3 ]
-zp[4]:10 [ main::v4 ]
+zp[4]:002 (0x02) [ main::v2 ]
+zp[4]:006 (0x06) [ main::v3 ]
+zp[4]:010 (0x0a) [ main::v4 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+
+

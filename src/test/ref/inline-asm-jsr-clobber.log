@@ -32,6 +32,11 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
 
 Simple Condition main::$0 [5] if(main::i#1!=rangelast(0,$a)) goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
@@ -58,6 +63,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::i#3 = main::i#1
@@ -83,34 +89,35 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 11.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 27.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement asm { jsr$e544  } always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [4] if(main::i#1!=$b) goto main::@1 [ main::i#1 ] (  [ main::i#1 ] { }  ) always clobbers reg byte a 
 Statement asm { jsr$e544  } always clobbers reg byte a reg byte x reg byte y 
 Statement [4] if(main::i#1!=$b) goto main::@1 [ main::i#1 ] (  [ main::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 27.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 331 combination zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplifting [main] best 331 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplifting [] best 331 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i#2 main::i#1 ]
-Uplifting [main] best 331 combination zp[1]:2 [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Uplifting [main] best 331 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that inline ASM JSR clobbers all registers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-jsr-clobber.prg", type="prg", segments="Program"]
@@ -120,10 +127,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that inline ASM JSR clobbers all registers
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -151,7 +169,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -167,6 +186,9 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::i
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -174,8 +196,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 241
 
-  // File Comments
-// Tests that inline ASM JSR clobbers all registers
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-jsr-clobber.prg", type="prg", segments="Program"]
@@ -185,10 +205,21 @@ Score: 241
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that inline ASM JSR clobbers all registers
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -213,11 +244,16 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // i zp[1]:002 (0x02) 16.5
+char main::i#2 // i zp[1]:002 (0x02) 11.0
 
-zp[1]:2 [ main::i#2 main::i#1 ]
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

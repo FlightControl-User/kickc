@@ -51,6 +51,23 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
+__constant char OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
+__constant char OFFSET_STRUCT_EUI48_B = 0
+__constant char OFFSET_STRUCT_IP_HDR_SOURCE = $c
+__constant char OFFSET_STRUCT_IP_IP = 0
+__constant char OFFSET_STRUCT_IP_T = $14
+__constant char OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
+__constant char OFFSET_UNION_HEADER_ARP = 0
+__constant char OFFSET_UNION_HEADER_IP = 0
+__constant char OFFSET_UNION_IPV4_B = 0
+__constant char OFFSET_UNION_IPV4_D = 0
+__constant char OFFSET_UNION_T_TCP = 0
+__constant union HEADER * const SCREEN = (union HEADER *)$400
+__constant char SIZEOF_UNION_HEADER = $28
+__loadstore union HEADER header = {}
+number main::$0
+number main::$1
 
 Adding number conversion cast (unumber) $ff in ((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_UNION_HEADER_ARP+OFFSET_STRUCT_ARP_HDR_ORIG_HW+OFFSET_STRUCT_EUI48_B)[5] = $ff
 Adding number conversion cast (unumber) 5 in ((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_UNION_HEADER_ARP+OFFSET_STRUCT_ARP_HDR_ORIG_HW+OFFSET_STRUCT_EUI48_B)[5] = ((unumber)) $ff
@@ -140,6 +157,7 @@ Finalized unsigned number type (char) $28
 Finalized unsigned number type (char) $28
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -161,12 +179,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore union HEADER header = {}
 
 Initial phi equivalence classes
 Added variable header to live range equivalence class [ header ]
 Complete equivalence classes
 [ header ]
-Allocated mem[40] [ header ]
+Allocated to mem[40] [ header ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_STRUCT_ARP_HDR_ORIG_HW+5) = $ff [ header ] (  [ header ] { }  ) always clobbers reg byte a 
 Statement [1] *((char *)(union IPV4 *)(struct ARP_HDR *)&header+OFFSET_STRUCT_ARP_HDR_DEST_IP+3) = $ff [ header ] (  [ header ] { }  ) always clobbers reg byte a 
@@ -206,7 +225,6 @@ Uplifting [main] best 89 combination
 Uplifting [] best 89 combination mem[40] [ header ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="weeip-ipv4.prg", type="prg", segments="Program"]
@@ -216,17 +234,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_HEADER = $28
-  .const OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
-  .const OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
-  .const OFFSET_STRUCT_IP_HDR_SOURCE = $c
-  .const OFFSET_STRUCT_IP_T = $14
-  .const OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_HEADER = $28
+  .label OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
+  .label OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
+  .label OFFSET_STRUCT_IP_HDR_SOURCE = $c
+  .label OFFSET_STRUCT_IP_T = $14
+  .label OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_STRUCT_ARP_HDR_ORIG_HW+5) = $ff -- _deref_pbuc1=vbuc2 
     lda #$ff
     sta header+OFFSET_STRUCT_ARP_HDR_ORIG_HW+5
@@ -267,9 +295,10 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   header: .fill SIZEOF_UNION_HEADER, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -280,6 +309,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
+__constant char OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
+__constant char OFFSET_STRUCT_IP_HDR_SOURCE = $c
+__constant char OFFSET_STRUCT_IP_T = $14
+__constant char OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
+__constant union HEADER * const SCREEN = (union HEADER *) 1024
+__constant char SIZEOF_UNION_HEADER = $28
+__loadstore union HEADER header = {} // mem[40]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -287,7 +324,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 84
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="weeip-ipv4.prg", type="prg", segments="Program"]
@@ -297,17 +333,27 @@ Score: 84
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_HEADER = $28
-  .const OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
-  .const OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
-  .const OFFSET_STRUCT_IP_HDR_SOURCE = $c
-  .const OFFSET_STRUCT_IP_T = $14
-  .const OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_HEADER = $28
+  .label OFFSET_STRUCT_ARP_HDR_ORIG_HW = 8
+  .label OFFSET_STRUCT_ARP_HDR_DEST_IP = $18
+  .label OFFSET_STRUCT_IP_HDR_SOURCE = $c
+  .label OFFSET_STRUCT_IP_T = $14
+  .label OFFSET_STRUCT_TCP_HDR_CHECKSUM = $10
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // header.arp.orig_hw.b[5] = 0xff
     // [0] *((char *)(struct EUI48 *)(struct ARP_HDR *)&header+OFFSET_STRUCT_ARP_HDR_ORIG_HW+5) = $ff -- _deref_pbuc1=vbuc2 
     lda #$ff
@@ -352,12 +398,15 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   header: .fill SIZEOF_UNION_HEADER, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

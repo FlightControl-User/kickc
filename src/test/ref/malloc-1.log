@@ -72,6 +72,51 @@ __start::@return: scope:[__start]  from __start::@3
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *HEAP_TOP = (char *)$a000
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char SIZEOF_UNSIGNED_INT = 2
+unsigned int *WORDS
+unsigned int *WORDS#0
+unsigned int *WORDS#1
+unsigned int *WORDS#2
+unsigned int *WORDS#3
+unsigned int *WORDS#4
+unsigned int *WORDS#5
+char *heap_head
+char *heap_head#0
+char *heap_head#1
+char *heap_head#10
+char *heap_head#2
+char *heap_head#3
+char *heap_head#4
+char *heap_head#5
+char *heap_head#6
+char *heap_head#7
+char *heap_head#8
+char *heap_head#9
+bool main::$0
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+unsigned int *main::w
+unsigned int *main::w#0
+unsigned int *main::w#1
+unsigned int *main::w#2
+char *malloc::mem
+char *malloc::mem#0
+void *malloc::return
+void *malloc::return#0
+void *malloc::return#1
+void *malloc::return#2
+void *malloc::return#3
+void *malloc::return#4
+unsigned int malloc::size
+unsigned int malloc::size#0
+unsigned int malloc::size#1
 
 Adding number conversion cast (unumber) $200 in malloc::size#0 = $200
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -146,6 +191,8 @@ Adding NOP phi() at start of malloc
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [__start] to malloc:2 main:5 
+Calls in [malloc] to 
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [17] main::i#3 = main::i#1
@@ -204,6 +251,17 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int *WORDS
+char *heap_head
+char main::i
+char main::i#1 // 151.5
+char main::i#2 // 101.0
+unsigned int *main::w
+unsigned int *main::w#1 // 67.33333333333333
+unsigned int *main::w#2 // 151.5
+char *malloc::mem
+void *malloc::return
+unsigned int malloc::size
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -211,35 +269,33 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::w#2 main::w#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:3 [ main::w#2 main::w#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 252.5
+Allocated to zp[2]:003 (0x03) [ main::w#2 main::w#1 ] // 218.83333333333331
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [10] *main::w#2 = main::i#2 [ main::i#2 main::w#2 ] ( main:4 [ main::i#2 main::w#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [11] main::w#1 = main::w#2 + SIZEOF_UNSIGNED_INT [ main::i#2 main::w#1 ] ( main:4 [ main::i#2 main::w#1 ] { }  ) always clobbers reg byte a 
 Statement [10] *main::w#2 = main::i#2 [ main::i#2 main::w#2 ] ( main:4 [ main::i#2 main::w#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [11] main::w#1 = main::w#2 + SIZEOF_UNSIGNED_INT [ main::i#2 main::w#1 ] ( main:4 [ main::i#2 main::w#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , 
-Potential registers zp[2]:3 [ main::w#2 main::w#1 ] : zp[2]:3 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , 
+Potential registers zp[2]:003 (0x03) [ main::w#2 main::w#1 ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 252.5: zp[1]:2 [ main::i#2 main::i#1 ] 218.83: zp[2]:3 [ main::w#2 main::w#1 ] 
+Uplift Scope [main] 252.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 218.83: zp[2]:003 (0x03) [ main::w#2 main::w#1 ] 
 Uplift Scope [malloc] 
 Uplift Scope [RADIX] 
 Uplift Scope [__start] 
 Uplift Scope [] 
 
-Uplifting [main] best 719 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:3 [ main::w#2 main::w#1 ] 
+Uplifting [main] best 719 combination reg byte x [ main::i#2 main::i#1 ] zp[2]:003 (0x03) [ main::w#2 main::w#1 ] 
 Uplifting [malloc] best 719 combination 
 Uplifting [RADIX] best 719 combination 
 Uplifting [__start] best 719 combination 
 Uplifting [] best 719 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::w#2 main::w#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::w#2 main::w#1 ] // 218.83333333333331
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Experiments with malloc() - a word array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="malloc-1.prg", type="prg", segments="Program"]
@@ -249,14 +305,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Experiments with malloc() - a word array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label WORDS = malloc.return
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
   __init1_from___start:
     jmp __init1
@@ -281,22 +348,33 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
     .const size = $200
     .label mem = HEAP_TOP-size
     .label return = mem
+    // variables
+    // variables-zero-page
     jmp __breturn
     // malloc::@return
   __breturn:
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [9] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -341,7 +419,8 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -369,6 +448,27 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *HEAP_TOP = (char *) 40960
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char SIZEOF_UNSIGNED_INT = 2
+unsigned int *WORDS
+__constant unsigned int *WORDS#0 = (unsigned int *)malloc::return#0 // WORDS
+char *heap_head
+char main::i
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 101.0
+unsigned int *main::w
+unsigned int *main::w#1 // w zp[2]:002 (0x02) 67.33333333333333
+unsigned int *main::w#2 // w zp[2]:002 (0x02) 151.5
+char *malloc::mem
+__constant char *malloc::mem#0 = HEAP_TOP-malloc::size#0 // mem
+void *malloc::return
+__constant void *malloc::return#0 = (void *)malloc::mem#0 // return
+unsigned int malloc::size
+__constant unsigned int malloc::size#0 = $200 // size
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -376,8 +476,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 590
 
-  // File Comments
-// Experiments with malloc() - a word array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="malloc-1.prg", type="prg", segments="Program"]
@@ -387,14 +485,25 @@ Score: 590
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Experiments with malloc() - a word array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
   // Top of the heap used by malloc()
   .label HEAP_TOP = $a000
   .label WORDS = malloc.return
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
     // word* WORDS = malloc(0x200)
@@ -410,21 +519,32 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
 // void * malloc(unsigned int size)
 malloc: {
+    // constants
     .const size = $200
     .label mem = HEAP_TOP-size
     .label return = mem
+    // variables
+    // variables-zero-page
     // malloc::@return
     // }
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [9] phi from main to main::@1 [phi:main->main::@1]
     // [9] phi main::w#2 = WORDS#0 [phi:main->main::@1#0] -- pwuz1=pwuc1 
@@ -467,11 +587,18 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 151.5
+char main::i#2 // reg byte x 101.0
+unsigned int *main::w#1 // w zp[2]:002 (0x02) 67.33333333333333
+unsigned int *main::w#2 // w zp[2]:002 (0x02) 151.5
 
-zp[2]:2 [ main::w#2 main::w#1 ]
+zp[2]:002 (0x02) [ main::w#2 main::w#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

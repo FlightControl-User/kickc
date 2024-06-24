@@ -49,6 +49,17 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant int * const BGCOL = (int *)$d020
+int main::$0
+int main::$1
+int main::a
+int main::a#0
+int main::a#1
+int main::a#2
+int plus::$0
+__loadstore int plus::a
+__loadstore int plus::b
+__loadstore int plus::return
 
 Adding number conversion cast (snumber) $203 in plus::b = $203
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -79,6 +90,7 @@ Alias candidate removed (volatile)plus::return = plus::$0
 Alias candidate removed (volatile)plus::return = plus::$0 
 Alias candidate removed (volatile)plus::return = plus::$0 
 CALL GRAPH
+Calls in [plus] to 
 Calls in [main] to plus:6 plus:11 
 
 Created 0 initial phi equivalence classes
@@ -115,6 +127,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+int main::a
+int main::a#1 // 2.6666666666666665
+int main::a#2 // 4.0
+int plus::$0 // 22.0
+__loadstore int plus::a // 3.75
+__loadstore int plus::b // 7.5
+__loadstore int plus::return // 3.75
 
 Initial phi equivalence classes
 Added variable plus::$0 to live range equivalence class [ plus::$0 ]
@@ -130,48 +149,47 @@ Complete equivalence classes
 [ plus::b ]
 [ main::a#1 ]
 [ main::a#2 ]
-Allocated zp[2]:2 [ plus::$0 ]
-Allocated zp[2]:4 [ plus::b ]
-Allocated zp[2]:6 [ main::a#2 ]
-Allocated zp[2]:8 [ plus::return ]
-Allocated zp[2]:10 [ plus::a ]
-Allocated zp[2]:12 [ main::a#1 ]
+Allocated to zp[2]:002 (0x02) [ plus::$0 ] // 22.0
+Allocated to zp[2]:004 (0x04) [ plus::b ] // 7.5
+Allocated to zp[2]:006 (0x06) [ main::a#2 ] // 4.0
+Allocated to zp[2]:008 (0x08) [ plus::return ] // 3.75
+Allocated to zp[2]:010 (0x0a) [ plus::a ] // 3.75
+Allocated to zp[2]:012 (0x0c) [ main::a#1 ] // 2.6666666666666665
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] plus::$0 = plus::a + plus::b [ plus::$0 ] ( plus:6 [ plus::$0 ] { { main::a#1 = plus::a plus::b } }  plus:11 [ plus::$0 ] { { main::a#1 = plus::a plus::b } }  ) always clobbers reg byte a 
 Statement [1] plus::return = plus::$0 [ plus::return ] ( plus:6 [ plus::return ] { { main::a#1 = plus::a plus::b } }  plus:11 [ plus::return ] { { main::a#1 = plus::a plus::b } }  ) always clobbers reg byte a 
 Statement [3] *BGCOL = $102 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [4] plus::a = $102 [ plus::a ] (  [ plus::a ] { }  ) always clobbers reg byte a 
 Statement [5] plus::b = $203 [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [6] callexecute plus  [ plus::return ] (  [ plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [7] main::a#1 = plus::return [ main::a#1 ] (  [ main::a#1 ] { }  ) always clobbers reg byte a 
 Statement [8] *BGCOL = main::a#1 [ main::a#1 ] (  [ main::a#1 ] { }  ) always clobbers reg byte a 
 Statement [9] plus::a = main::a#1 [ plus::a main::a#1 ] (  [ plus::a main::a#1 ] { }  ) always clobbers reg byte a 
 Statement [10] plus::b = main::a#1 [ plus::a plus::b ] (  [ plus::a plus::b ] { }  ) always clobbers reg byte a 
+Statement [11] callexecute plus  [ plus::return ] (  [ plus::return ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [12] main::a#2 = plus::return [ main::a#2 ] (  [ main::a#2 ] { }  ) always clobbers reg byte a 
 Statement [13] *BGCOL = main::a#2 [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ plus::$0 ] : zp[2]:2 , 
-Potential registers zp[2]:8 [ plus::return ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ plus::a ] : zp[2]:10 , 
-Potential registers zp[2]:4 [ plus::b ] : zp[2]:4 , 
-Potential registers zp[2]:12 [ main::a#1 ] : zp[2]:12 , 
-Potential registers zp[2]:6 [ main::a#2 ] : zp[2]:6 , 
+Potential registers zp[2]:002 (0x02) [ plus::$0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:008 (0x08) [ plus::return ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ plus::a ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:004 (0x04) [ plus::b ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:012 (0x0c) [ main::a#1 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:006 (0x06) [ main::a#2 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plus] 22: zp[2]:2 [ plus::$0 ] 7.5: zp[2]:4 [ plus::b ] 3.75: zp[2]:8 [ plus::return ] 3.75: zp[2]:10 [ plus::a ] 
-Uplift Scope [main] 4: zp[2]:6 [ main::a#2 ] 2.67: zp[2]:12 [ main::a#1 ] 
+Uplift Scope [plus] 22: zp[2]:002 (0x02) [ plus::$0 ] 7.5: zp[2]:004 (0x04) [ plus::b ] 3.75: zp[2]:008 (0x08) [ plus::return ] 3.75: zp[2]:010 (0x0a) [ plus::a ] 
+Uplift Scope [main] 4: zp[2]:006 (0x06) [ main::a#2 ] 2.67: zp[2]:012 (0x0c) [ main::a#1 ] 
 Uplift Scope [] 
 
-Uplifting [plus] best 170 combination zp[2]:2 [ plus::$0 ] zp[2]:4 [ plus::b ] zp[2]:8 [ plus::return ] zp[2]:10 [ plus::a ] 
-Uplifting [main] best 170 combination zp[2]:6 [ main::a#2 ] zp[2]:12 [ main::a#1 ] 
+Uplifting [plus] best 170 combination zp[2]:002 (0x02) [ plus::$0 ] zp[2]:004 (0x04) [ plus::b ] zp[2]:008 (0x08) [ plus::return ] zp[2]:010 (0x0a) [ plus::a ] 
+Uplifting [main] best 170 combination zp[2]:006 (0x06) [ main::a#2 ] zp[2]:012 (0x0c) [ main::a#1 ] 
 Uplifting [] best 170 combination 
-Coalescing zero page register [ zp[2]:2 [ plus::$0 ] ] with [ zp[2]:8 [ plus::return ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ plus::$0 plus::return ] ] with [ zp[2]:10 [ plus::a ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ plus::b ] ] with [ zp[2]:12 [ main::a#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ plus::$0 plus::return plus::a ] ] with [ zp[2]:6 [ main::a#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plus::$0 ] ] with [ zp[2]:008 (0x08) [ plus::return ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plus::$0 plus::return ] ] with [ zp[2]:010 (0x0a) [ plus::a ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ plus::b ] ] with [ zp[2]:012 (0x0c) [ main::a#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plus::$0 plus::return plus::a ] ] with [ zp[2]:006 (0x06) [ main::a#2 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Larger type parameter & return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-3.prg", type="prg", segments="Program"]
@@ -181,12 +199,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Larger type parameter & return value
+  // Global constants and variables
+  // constants
   .label BGCOL = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // plus
 // __zp(2) int plus(__zp(2) int a, __zp(4) int b)
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     .label b = 4
     .label return = 2
@@ -206,8 +235,14 @@ plus: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 4
     .label a_1 = 2
     // [3] *BGCOL = $102 -- _deref_pwsc1=vwsc2 
@@ -257,7 +292,8 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -268,6 +304,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant int * const BGCOL = (int *) 53280
+int main::a
+int main::a#1 // a zp[2]:004 (0x04) 2.6666666666666665
+int main::a#2 // a_1 zp[2]:002 (0x02) 4.0
+int plus::$0 // zp[2]:002 (0x02) 22.0
+__loadstore int plus::a // zp[2]:002 (0x02) 3.75
+__loadstore int plus::b // zp[2]:004 (0x04) 7.5
+__loadstore int plus::return // zp[2]:002 (0x02) 3.75
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -275,9 +319,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 128
 
-  // File Comments
-// Test __varcall calling convention
-// Larger type parameter & return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-3.prg", type="prg", segments="Program"]
@@ -287,12 +328,23 @@ Score: 128
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Larger type parameter & return value
+  // Global constants and variables
+  // constants
   .label BGCOL = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // plus
 // __zp(2) int plus(__zp(2) int a, __zp(4) int b)
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     .label b = 4
     .label return = 2
@@ -313,8 +365,14 @@ plus: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 4
     .label a_1 = 2
     // *BGCOL = a
@@ -370,12 +428,21 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+int main::a#1 // a zp[2]:004 (0x04) 2.6666666666666665
+int main::a#2 // a_1 zp[2]:002 (0x02) 4.0
+int plus::$0 // zp[2]:002 (0x02) 22.0
+__loadstore int plus::a // zp[2]:002 (0x02) 3.75
+__loadstore int plus::b // zp[2]:004 (0x04) 7.5
+__loadstore int plus::return // zp[2]:002 (0x02) 3.75
 
-zp[2]:2 [ plus::$0 plus::return plus::a main::a#2 ]
-zp[2]:4 [ plus::b main::a#1 ]
+zp[2]:002 (0x02) [ plus::$0 plus::return plus::a main::a#2 ]
+zp[2]:004 (0x04) [ plus::b main::a#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

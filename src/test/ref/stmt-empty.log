@@ -30,6 +30,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+char *main::screen
+char *main::screen#0
+char *main::screen#1
+char *main::screen#2
+char *main::screen#3
 
 Adding number conversion cast (unumber) $400+$3e8 in main::$0 = main::screen#2 < $400+$3e8
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -56,6 +62,7 @@ Simplifying constant integer cast $400+$3e8
 Successful SSA optimization PassNCastSimplification
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::screen#4 = main::screen#1
@@ -82,27 +89,28 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::screen
+char *main::screen#1 // 22.0
+char *main::screen#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::screen#2 main::screen#1 ]
 Complete equivalence classes
 [ main::screen#2 main::screen#1 ]
-Allocated zp[2]:2 [ main::screen#2 main::screen#1 ]
+Allocated to zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ] // 36.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::screen#2<$400+$3e8) goto main::@2 [ main::screen#2 ] (  [ main::screen#2 ] { }  ) always clobbers reg byte a 
 Statement [4] *main::screen#2 = '*' [ main::screen#2 ] (  [ main::screen#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::screen#2 main::screen#1 ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 36.67: zp[2]:2 [ main::screen#2 main::screen#1 ] 
+Uplift Scope [main] 36.67: zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 596 combination zp[2]:2 [ main::screen#2 main::screen#1 ] 
+Uplifting [main] best 596 combination zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ] 
 Uplifting [] best 596 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test an empty statement ';'
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="stmt-empty.prg", type="prg", segments="Program"]
@@ -112,10 +120,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test an empty statement ';'
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -158,7 +177,8 @@ main: {
     // [1] phi main::screen#2 = main::screen#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -170,6 +190,9 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *main::screen
+char *main::screen#1 // screen zp[2]:002 (0x02) 22.0
+char *main::screen#2 // screen zp[2]:002 (0x02) 14.666666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -177,8 +200,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 536
 
-  // File Comments
-// Test an empty statement ';'
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="stmt-empty.prg", type="prg", segments="Program"]
@@ -188,10 +209,21 @@ Score: 536
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test an empty statement ';'
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::screen#2 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
@@ -233,11 +265,16 @@ main: {
     // [1] phi main::screen#2 = main::screen#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::screen#1 // screen zp[2]:002 (0x02) 22.0
+char *main::screen#2 // screen zp[2]:002 (0x02) 14.666666666666666
 
-zp[2]:2 [ main::screen#2 main::screen#1 ]
+zp[2]:002 (0x02) [ main::screen#2 main::screen#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

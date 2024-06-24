@@ -51,6 +51,20 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_MENU_ITEM_CODE = 2
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_STRUCT_MENU_ITEM = 4
+bool main::$0
+char main::$2
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+__constant struct MENU_ITEM menu[] = { { text: menu_item_text, code: &file }, { text: menu_item_text1, code: &exit } }
+__constant char menu_item_text[5] = "File"
+__constant char menu_item_text1[5] = "Exit"
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = 'f'
 Adding number conversion cast (unumber) 1 in SCREEN[1] = 'x'
@@ -90,6 +104,8 @@ Successful SSA optimization PassNEliminateUnusedVars
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to null:5 
+Calls in [exit] to 
+Calls in [file] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#5 = main::i#1
@@ -135,6 +151,10 @@ file::@return: scope:[file]  from file
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$2 // 110.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -142,14 +162,14 @@ Added variable main::$2 to live range equivalence class [ main::$2 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::$2 ]
-Allocated zp[1]:2 [ main::$2 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::$2 ] // 110.0
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 36.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] main::$2 = main::i#2 << 2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] callexecute *(((void (**)())menu+OFFSET_STRUCT_MENU_ITEM_CODE)[main::$2])  [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:3 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement [7] *(SCREEN+1) = 'x' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *SCREEN = 'f' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] if(main::i#2<2) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
@@ -157,27 +177,26 @@ Statement [4] main::$2 = main::i#2 << 2 [ ] (  [ ] { }  ) always clobbers reg by
 Statement [5] callexecute *(((void (**)())menu+OFFSET_STRUCT_MENU_ITEM_CODE)[main::$2])  [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [7] *(SCREEN+1) = 'x' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *SCREEN = 'f' [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , 
-Potential registers zp[1]:2 [ main::$2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , 
+Potential registers zp[1]:002 (0x02) [ main::$2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 110: zp[1]:2 [ main::$2 ] 36.67: zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 110: zp[1]:002 (0x02) [ main::$2 ] 36.67: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplift Scope [file] 
 Uplift Scope [exit] 
 Uplift Scope [MENU_ITEM] 
 Uplift Scope [] 
 
-Uplifting [main] best 651 combination reg byte a [ main::$2 ] zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplifting [main] best 651 combination reg byte a [ main::$2 ] zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplifting [file] best 651 combination 
 Uplifting [exit] best 651 combination 
 Uplifting [MENU_ITEM] best 651 combination 
 Uplifting [] best 651 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ main::i#2 main::i#1 ]
-Uplifting [main] best 651 combination zp[1]:3 [ main::i#2 main::i#1 ] 
-Allocated (was zp[1]:3) zp[1]:2 [ main::i#2 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Uplifting [main] best 651 combination zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 36.666666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-function.prg", type="prg", segments="Program"]
@@ -187,12 +206,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MENU_ITEM_CODE = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MENU_ITEM_CODE = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -235,8 +264,14 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // exit
+// void exit()
 exit: {
+    // constants
+    // variables
+    // variables-zero-page
     // [7] *(SCREEN+1) = 'x' -- _deref_pbuc1=vbuc2 
     lda #'x'
     sta SCREEN+1
@@ -246,8 +281,14 @@ exit: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // file
+// void file()
 file: {
+    // constants
+    // variables
+    // variables-zero-page
     // [9] *SCREEN = 'f' -- _deref_pbuc1=vbuc2 
     lda #'f'
     sta SCREEN
@@ -257,13 +298,16 @@ file: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   menu: .word menu_item_text, file, menu_item_text1, exit
+.segment Data
   menu_item_text: .text "File"
   .byte 0
+.segment Data
   menu_item_text1: .text "Exit"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -281,6 +325,15 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_MENU_ITEM_CODE = 2
+__constant char * const SCREEN = (char *) 1024
+char main::$2 // reg byte a 110.0
+char main::i
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 14.666666666666666
+__constant struct MENU_ITEM menu[] = { { text: menu_item_text, code: &file }, { text: menu_item_text1, code: &exit } }
+__constant char menu_item_text[5] = "File"
+__constant char menu_item_text1[5] = "Exit"
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -288,7 +341,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 555
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-function.prg", type="prg", segments="Program"]
@@ -298,12 +350,22 @@ Score: 555
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_MENU_ITEM_CODE = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_MENU_ITEM_CODE = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -343,8 +405,14 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // exit
+// void exit()
 exit: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[1] = 'x'
     // [7] *(SCREEN+1) = 'x' -- _deref_pbuc1=vbuc2 
     lda #'x'
@@ -354,8 +422,14 @@ exit: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // file
+// void file()
 file: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = 'f'
     // [9] *SCREEN = 'f' -- _deref_pbuc1=vbuc2 
     lda #'f'
@@ -365,17 +439,25 @@ file: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   menu: .word menu_item_text, file, menu_item_text1, exit
+.segment Data
   menu_item_text: .text "File"
   .byte 0
+.segment Data
   menu_item_text1: .text "Exit"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$2 // reg byte a 110.0
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 14.666666666666666
 
-zp[1]:2 [ main::i#2 main::i#1 ]
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

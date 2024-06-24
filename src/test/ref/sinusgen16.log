@@ -728,6 +728,520 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant const unsigned long PI2_u4f28 = $6487ed51
+__constant const unsigned long PI_HALF_u4f28 = $1921fb54
+__constant const unsigned long PI_u4f28 = $3243f6a9
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char SIZEOF_INT = 2
+unsigned int div32u16u::$0
+unsigned int div32u16u::$2
+unsigned long div32u16u::dividend
+unsigned long div32u16u::dividend#0
+unsigned long div32u16u::dividend#1
+unsigned long div32u16u::dividend#2
+unsigned int div32u16u::divisor
+unsigned int div32u16u::divisor#0
+unsigned int div32u16u::divisor#1
+unsigned int div32u16u::divisor#2
+unsigned long div32u16u::quotient
+unsigned long div32u16u::quotient#0
+unsigned int div32u16u::quotient_hi
+unsigned int div32u16u::quotient_hi#0
+unsigned int div32u16u::quotient_hi#1
+unsigned int div32u16u::quotient_lo
+unsigned int div32u16u::quotient_lo#0
+unsigned long div32u16u::return
+unsigned long div32u16u::return#0
+unsigned long div32u16u::return#1
+unsigned long div32u16u::return#2
+unsigned long div32u16u::return#3
+unsigned long div32u16u::return#4
+unsigned int divr16u::$0
+char divr16u::$1
+unsigned int divr16u::$10
+bool divr16u::$11
+number divr16u::$2
+bool divr16u::$3
+bool divr16u::$4
+number divr16u::$5
+unsigned int divr16u::$6
+unsigned int divr16u::$7
+bool divr16u::$8
+bool divr16u::$9
+unsigned int divr16u::dividend
+unsigned int divr16u::dividend#0
+unsigned int divr16u::dividend#1
+unsigned int divr16u::dividend#2
+unsigned int divr16u::dividend#3
+unsigned int divr16u::dividend#4
+unsigned int divr16u::dividend#5
+unsigned int divr16u::dividend#6
+unsigned int divr16u::dividend#7
+unsigned int divr16u::dividend#8
+unsigned int divr16u::divisor
+unsigned int divr16u::divisor#0
+unsigned int divr16u::divisor#1
+unsigned int divr16u::divisor#2
+unsigned int divr16u::divisor#3
+unsigned int divr16u::divisor#4
+unsigned int divr16u::divisor#5
+unsigned int divr16u::divisor#6
+unsigned int divr16u::divisor#7
+char divr16u::i
+char divr16u::i#0
+char divr16u::i#1
+char divr16u::i#2
+char divr16u::i#3
+char divr16u::i#4
+char divr16u::i#5
+char divr16u::i#6
+unsigned int divr16u::quotient
+unsigned int divr16u::quotient#0
+unsigned int divr16u::quotient#1
+unsigned int divr16u::quotient#2
+unsigned int divr16u::quotient#3
+unsigned int divr16u::quotient#4
+unsigned int divr16u::quotient#5
+unsigned int divr16u::quotient#6
+unsigned int divr16u::quotient#7
+unsigned int divr16u::quotient#8
+unsigned int divr16u::rem
+unsigned int divr16u::rem#0
+unsigned int divr16u::rem#1
+unsigned int divr16u::rem#10
+unsigned int divr16u::rem#11
+unsigned int divr16u::rem#2
+unsigned int divr16u::rem#3
+unsigned int divr16u::rem#4
+unsigned int divr16u::rem#5
+unsigned int divr16u::rem#6
+unsigned int divr16u::rem#7
+unsigned int divr16u::rem#8
+unsigned int divr16u::rem#9
+unsigned int divr16u::return
+unsigned int divr16u::return#0
+unsigned int divr16u::return#1
+unsigned int divr16u::return#2
+unsigned int divr16u::return#3
+unsigned int divr16u::return#4
+unsigned int divr16u::return#5
+unsigned int divr16u::return#6
+int *main::$2
+bool main::$3
+bool main::$4
+bool main::$5
+unsigned int main::$9
+__constant int main::sintab1[$78] = { fill( $78, 0) }
+int *main::st1
+int *main::st1#0
+int *main::st1#1
+int *main::st1#2
+int *main::st1#3
+int *main::st1#4
+int *main::st1#5
+int *main::st1#6
+int *main::st1#7
+int *main::st1#8
+__constant char main::str[4] = "   "
+__constant char main::str1[2] = " "
+int main::sw
+int main::sw#0
+int main::sw#1
+int main::sw#2
+int main::sw#3
+__constant unsigned int main::wavelength = $78
+bool memset::$0
+bool memset::$1
+bool memset::$3
+char *memset::$4
+char memset::c
+char memset::c#0
+char memset::c#1
+char memset::c#2
+char memset::c#3
+char memset::c#4
+char *memset::dst
+char *memset::dst#0
+char *memset::dst#1
+char *memset::dst#2
+char *memset::dst#3
+char *memset::end
+char *memset::end#0
+char *memset::end#1
+char *memset::end#2
+unsigned int memset::num
+unsigned int memset::num#0
+unsigned int memset::num#1
+unsigned int memset::num#2
+void *memset::return
+void *memset::return#0
+void *memset::return#1
+void *memset::return#2
+void *memset::return#3
+void *memset::str
+void *memset::str#0
+void *memset::str#1
+void *memset::str#2
+void *memset::str#3
+void *memset::str#4
+void *memset::str#5
+bool mul16u::$0
+number mul16u::$1
+bool mul16u::$2
+bool mul16u::$3
+unsigned long mul16u::$4
+unsigned int mul16u::$5
+unsigned long mul16u::$6
+unsigned int mul16u::a
+unsigned int mul16u::a#0
+unsigned int mul16u::a#1
+unsigned int mul16u::a#2
+unsigned int mul16u::a#3
+unsigned int mul16u::a#4
+unsigned int mul16u::a#5
+unsigned int mul16u::a#6
+unsigned int mul16u::b
+unsigned int mul16u::b#0
+unsigned int mul16u::b#1
+unsigned long mul16u::mb
+unsigned long mul16u::mb#0
+unsigned long mul16u::mb#1
+unsigned long mul16u::mb#2
+unsigned long mul16u::mb#3
+unsigned long mul16u::mb#4
+unsigned long mul16u::mb#5
+unsigned long mul16u::res
+unsigned long mul16u::res#0
+unsigned long mul16u::res#1
+unsigned long mul16u::res#2
+unsigned long mul16u::res#3
+unsigned long mul16u::res#4
+unsigned long mul16u::res#5
+unsigned long mul16u::res#6
+unsigned long mul16u::return
+unsigned long mul16u::return#0
+unsigned long mul16u::return#1
+unsigned long mul16u::return#2
+unsigned long mul16u::return#3
+unsigned long mul16u::return#4
+unsigned long mulu16_sel::$0
+unsigned long mulu16_sel::$1
+unsigned int mulu16_sel::$2
+unsigned int mulu16_sel::return
+unsigned int mulu16_sel::return#0
+unsigned int mulu16_sel::return#1
+unsigned int mulu16_sel::return#10
+unsigned int mulu16_sel::return#11
+unsigned int mulu16_sel::return#12
+unsigned int mulu16_sel::return#2
+unsigned int mulu16_sel::return#3
+unsigned int mulu16_sel::return#4
+unsigned int mulu16_sel::return#5
+unsigned int mulu16_sel::return#6
+unsigned int mulu16_sel::return#7
+unsigned int mulu16_sel::return#8
+unsigned int mulu16_sel::return#9
+char mulu16_sel::select
+char mulu16_sel::select#0
+char mulu16_sel::select#1
+char mulu16_sel::select#2
+char mulu16_sel::select#3
+char mulu16_sel::select#4
+char mulu16_sel::select#5
+char mulu16_sel::select#6
+unsigned int mulu16_sel::v1
+unsigned int mulu16_sel::v1#0
+unsigned int mulu16_sel::v1#1
+unsigned int mulu16_sel::v1#2
+unsigned int mulu16_sel::v1#3
+unsigned int mulu16_sel::v1#4
+unsigned int mulu16_sel::v1#5
+unsigned int mulu16_sel::v2
+unsigned int mulu16_sel::v2#0
+unsigned int mulu16_sel::v2#1
+unsigned int mulu16_sel::v2#2
+unsigned int mulu16_sel::v2#3
+unsigned int mulu16_sel::v2#4
+unsigned int mulu16_sel::v2#5
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char print_char::ch#2
+char print_char::ch#3
+char print_char::ch#4
+char print_char::ch#5
+char *print_char_cursor
+char *print_char_cursor#0
+char *print_char_cursor#1
+char *print_char_cursor#10
+char *print_char_cursor#11
+char *print_char_cursor#12
+char *print_char_cursor#13
+char *print_char_cursor#14
+char *print_char_cursor#15
+char *print_char_cursor#16
+char *print_char_cursor#17
+char *print_char_cursor#18
+char *print_char_cursor#19
+char *print_char_cursor#2
+char *print_char_cursor#20
+char *print_char_cursor#21
+char *print_char_cursor#22
+char *print_char_cursor#23
+char *print_char_cursor#24
+char *print_char_cursor#25
+char *print_char_cursor#26
+char *print_char_cursor#27
+char *print_char_cursor#28
+char *print_char_cursor#29
+char *print_char_cursor#3
+char *print_char_cursor#30
+char *print_char_cursor#31
+char *print_char_cursor#32
+char *print_char_cursor#33
+char *print_char_cursor#34
+char *print_char_cursor#35
+char *print_char_cursor#36
+char *print_char_cursor#37
+char *print_char_cursor#38
+char *print_char_cursor#39
+char *print_char_cursor#4
+char *print_char_cursor#40
+char *print_char_cursor#41
+char *print_char_cursor#42
+char *print_char_cursor#43
+char *print_char_cursor#44
+char *print_char_cursor#45
+char *print_char_cursor#46
+char *print_char_cursor#47
+char *print_char_cursor#48
+char *print_char_cursor#49
+char *print_char_cursor#5
+char *print_char_cursor#50
+char *print_char_cursor#51
+char *print_char_cursor#52
+char *print_char_cursor#53
+char *print_char_cursor#54
+char *print_char_cursor#55
+char *print_char_cursor#56
+char *print_char_cursor#57
+char *print_char_cursor#58
+char *print_char_cursor#59
+char *print_char_cursor#6
+char *print_char_cursor#60
+char *print_char_cursor#61
+char *print_char_cursor#7
+char *print_char_cursor#8
+char *print_char_cursor#9
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0
+char *print_line_cursor#1
+char *print_line_cursor#10
+char *print_line_cursor#11
+char *print_line_cursor#12
+char *print_line_cursor#13
+char *print_line_cursor#14
+char *print_line_cursor#15
+char *print_line_cursor#16
+char *print_line_cursor#17
+char *print_line_cursor#18
+char *print_line_cursor#19
+char *print_line_cursor#2
+char *print_line_cursor#20
+char *print_line_cursor#21
+char *print_line_cursor#3
+char *print_line_cursor#4
+char *print_line_cursor#5
+char *print_line_cursor#6
+char *print_line_cursor#7
+char *print_line_cursor#8
+char *print_line_cursor#9
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+char *print_screen#5
+char *print_screen#6
+char *print_screen#7
+char *print_screen#8
+bool print_sint::$0
+int print_sint::$4
+int print_sint::w
+int print_sint::w#0
+int print_sint::w#1
+int print_sint::w#2
+int print_sint::w#3
+int print_sint::w#4
+int print_sint::w#5
+int print_sint::w#6
+int print_sint::w#7
+bool print_str::$1
+char *print_str::str
+char *print_str::str#0
+char *print_str::str#1
+char *print_str::str#2
+char *print_str::str#3
+char *print_str::str#4
+char *print_str::str#5
+char *print_str::str#6
+char print_uchar::$0
+number print_uchar::$2
+char print_uchar::b
+char print_uchar::b#0
+char print_uchar::b#1
+char print_uchar::b#2
+char print_uchar::b#3
+char print_uint::$0
+char print_uint::$2
+unsigned int print_uint::w
+unsigned int print_uint::w#0
+unsigned int print_uint::w#1
+unsigned int print_uint::w#2
+unsigned int rem16u
+unsigned int rem16u#0
+unsigned int rem16u#1
+unsigned int rem16u#10
+unsigned int rem16u#11
+unsigned int rem16u#12
+unsigned int rem16u#13
+unsigned int rem16u#14
+unsigned int rem16u#15
+unsigned int rem16u#16
+unsigned int rem16u#17
+unsigned int rem16u#18
+unsigned int rem16u#19
+unsigned int rem16u#2
+unsigned int rem16u#20
+unsigned int rem16u#21
+unsigned int rem16u#22
+unsigned int rem16u#23
+unsigned int rem16u#24
+unsigned int rem16u#25
+unsigned int rem16u#26
+unsigned int rem16u#27
+unsigned int rem16u#28
+unsigned int rem16u#29
+unsigned int rem16u#3
+unsigned int rem16u#30
+unsigned int rem16u#31
+unsigned int rem16u#32
+unsigned int rem16u#33
+unsigned int rem16u#34
+unsigned int rem16u#35
+unsigned int rem16u#36
+unsigned int rem16u#4
+unsigned int rem16u#5
+unsigned int rem16u#6
+unsigned int rem16u#7
+unsigned int rem16u#8
+unsigned int rem16u#9
+bool sin16s::$0
+bool sin16s::$1
+unsigned int sin16s::$13
+bool sin16s::$14
+bool sin16s::$15
+unsigned long sin16s::$16
+unsigned long sin16s::$17
+int sin16s::$18
+bool sin16s::$2
+bool sin16s::$3
+unsigned long sin16s::$4
+char sin16s::isUpper
+char sin16s::isUpper#0
+char sin16s::isUpper#1
+char sin16s::isUpper#2
+char sin16s::isUpper#3
+char sin16s::isUpper#4
+char sin16s::isUpper#5
+char sin16s::isUpper#6
+char sin16s::isUpper#7
+char sin16s::isUpper#8
+char sin16s::isUpper#9
+int sin16s::return
+int sin16s::return#0
+int sin16s::return#1
+int sin16s::return#2
+int sin16s::return#3
+int sin16s::return#4
+int sin16s::sinx
+int sin16s::sinx#0
+int sin16s::sinx#1
+int sin16s::sinx#2
+unsigned int sin16s::usinx
+unsigned int sin16s::usinx#0
+unsigned int sin16s::usinx#1
+unsigned int sin16s::usinx#2
+unsigned int sin16s::usinx#3
+unsigned int sin16s::usinx#4
+unsigned long sin16s::x
+unsigned long sin16s::x#0
+unsigned long sin16s::x#1
+unsigned long sin16s::x#2
+unsigned long sin16s::x#3
+unsigned long sin16s::x#4
+unsigned long sin16s::x#5
+unsigned long sin16s::x#6
+unsigned long sin16s::x#7
+unsigned int sin16s::x1
+unsigned int sin16s::x1#0
+unsigned int sin16s::x1#1
+unsigned int sin16s::x1#2
+unsigned int sin16s::x1#3
+unsigned int sin16s::x1#4
+unsigned int sin16s::x2
+unsigned int sin16s::x2#0
+unsigned int sin16s::x3
+unsigned int sin16s::x3#0
+unsigned int sin16s::x3#1
+unsigned int sin16s::x3_6
+unsigned int sin16s::x3_6#0
+unsigned int sin16s::x4
+unsigned int sin16s::x4#0
+unsigned int sin16s::x5
+unsigned int sin16s::x5#0
+unsigned int sin16s::x5_128
+unsigned int sin16s::x5_128#0
+bool sin16s_gen::$1
+int sin16s_gen::$2
+unsigned long sin16s_gen::$3
+unsigned int sin16s_gen::i
+unsigned int sin16s_gen::i#0
+unsigned int sin16s_gen::i#1
+unsigned int sin16s_gen::i#2
+unsigned int sin16s_gen::i#3
+unsigned int sin16s_gen::i#4
+int *sin16s_gen::sintab
+int *sin16s_gen::sintab#0
+int *sin16s_gen::sintab#1
+int *sin16s_gen::sintab#2
+int *sin16s_gen::sintab#3
+int *sin16s_gen::sintab#4
+int *sin16s_gen::sintab#5
+int *sin16s_gen::sintab#6
+unsigned long sin16s_gen::step
+unsigned long sin16s_gen::step#0
+unsigned long sin16s_gen::step#1
+unsigned long sin16s_gen::step#2
+unsigned long sin16s_gen::step#3
+unsigned int sin16s_gen::wavelength
+unsigned int sin16s_gen::wavelength#0
+unsigned int sin16s_gen::wavelength#1
+unsigned int sin16s_gen::wavelength#2
+unsigned int sin16s_gen::wavelength#3
+unsigned int sin16s_gen::wavelength#4
+unsigned int sin16s_gen::wavelength#5
+unsigned long sin16s_gen::x
+unsigned long sin16s_gen::x#0
+unsigned long sin16s_gen::x#1
+unsigned long sin16s_gen::x#2
+unsigned long sin16s_gen::x#3
+unsigned long sin16s_gen::x#4
 
 Adding number conversion cast (unumber) 1 in sin16s::isUpper#1 = 1
 Adding number conversion cast (unumber) 3 in sin16s::$4 = sin16s::x#6 << 3
@@ -1215,9 +1729,13 @@ Calls in [print_str] to print_char:53
 Calls in [print_sint] to print_char:59 print_uint:63 print_char:67 
 Calls in [div32u16u] to divr16u:71 divr16u:76 
 Calls in [sin16s] to mulu16_sel:95 mulu16_sel:102 mulu16_sel:107 mulu16_sel:115 mulu16_sel:122 
+Calls in [memset] to 
+Calls in [print_char] to 
 Calls in [print_uint] to print_uchar:150 print_uchar:153 
+Calls in [divr16u] to 
 Calls in [mulu16_sel] to mul16u:189 
 Calls in [print_uchar] to print_char:200 print_char:205 
+Calls in [mul16u] to 
 
 Created 35 initial phi equivalence classes
 Coalesced [10] print_char_cursor#62 = print_char_cursor#20
@@ -1676,6 +2194,174 @@ mul16u::@3: scope:[mul16u]  from mul16u::@2 mul16u::@4
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned long div32u16u::dividend
+unsigned int div32u16u::divisor
+unsigned long div32u16u::quotient
+unsigned int div32u16u::quotient_hi
+unsigned int div32u16u::quotient_hi#0 // 40.4
+unsigned int div32u16u::quotient_lo
+unsigned int div32u16u::quotient_lo#0 // 202.0
+unsigned long div32u16u::return
+unsigned long div32u16u::return#0 // 22.0
+unsigned long div32u16u::return#1 // 37.33333333333333
+char divr16u::$1 // 20002.0
+char divr16u::$2 // 20002.0
+unsigned int divr16u::dividend
+unsigned int divr16u::dividend#0 // 2500.25
+unsigned int divr16u::dividend#3 // 4429.142857142857
+unsigned int divr16u::dividend#5 // 1001.0
+unsigned int divr16u::divisor
+char divr16u::i
+char divr16u::i#1 // 15001.5
+char divr16u::i#2 // 1538.6153846153845
+unsigned int divr16u::quotient
+unsigned int divr16u::quotient#1 // 15001.5
+unsigned int divr16u::quotient#2 // 10001.0
+unsigned int divr16u::quotient#3 // 2500.25
+unsigned int divr16u::rem
+unsigned int divr16u::rem#0 // 7500.75
+unsigned int divr16u::rem#1 // 20002.0
+unsigned int divr16u::rem#10 // 1102.0
+unsigned int divr16u::rem#11 // 10334.666666666666
+unsigned int divr16u::rem#2 // 20002.0
+unsigned int divr16u::rem#4 // 202.0
+unsigned int divr16u::rem#5 // 21003.0
+unsigned int divr16u::rem#6 // 10001.0
+unsigned int divr16u::return
+unsigned int divr16u::return#0 // 4315.0
+unsigned int divr16u::return#2 // 202.0
+unsigned int divr16u::return#3 // 202.0
+int *main::st1
+int *main::st1#1 // 22.0
+int *main::st1#2 // 4.0
+int main::sw
+int main::sw#0 // 6.6000000000000005
+char memset::c
+char *memset::dst
+char *memset::dst#1 // 2002.0
+char *memset::dst#2 // 1334.6666666666667
+char *memset::end
+unsigned int memset::num
+void *memset::return
+void *memset::str
+char mul16u::$1 // 2.0000002E7
+unsigned int mul16u::a
+unsigned int mul16u::a#0 // 36667.33333333333
+unsigned int mul16u::a#1 // 1.0000001E7
+unsigned int mul16u::a#2 // 6683334.166666666
+unsigned int mul16u::b
+unsigned int mul16u::b#0 // 10001.0
+unsigned long mul16u::mb
+unsigned long mul16u::mb#0 // 200002.0
+unsigned long mul16u::mb#1 // 2.0000002E7
+unsigned long mul16u::mb#2 // 4300000.571428571
+unsigned long mul16u::res
+unsigned long mul16u::res#1 // 2.0000002E7
+unsigned long mul16u::res#2 // 5001667.333333333
+unsigned long mul16u::res#6 // 1.0000001E7
+unsigned long mul16u::return
+unsigned long mul16u::return#0 // 20002.0
+unsigned long mulu16_sel::$0 // 20002.0
+unsigned long mulu16_sel::$1 // 20002.0
+unsigned int mulu16_sel::return
+unsigned int mulu16_sel::return#0 // 2002.0
+unsigned int mulu16_sel::return#1 // 2002.0
+unsigned int mulu16_sel::return#10 // 2002.0
+unsigned int mulu16_sel::return#11 // 2002.0
+unsigned int mulu16_sel::return#12 // 2143.714285714286
+unsigned int mulu16_sel::return#2 // 2002.0
+char mulu16_sel::select
+char mulu16_sel::select#5 // 1666.8333333333333
+unsigned int mulu16_sel::v1
+unsigned int mulu16_sel::v1#0 // 1001.0
+unsigned int mulu16_sel::v1#1 // 1001.0
+unsigned int mulu16_sel::v1#2 // 2002.0
+unsigned int mulu16_sel::v1#3 // 1001.0
+unsigned int mulu16_sel::v1#4 // 1001.0
+unsigned int mulu16_sel::v1#5 // 15006.0
+unsigned int mulu16_sel::v2
+unsigned int mulu16_sel::v2#0 // 2002.0
+unsigned int mulu16_sel::v2#1 // 2002.0
+unsigned int mulu16_sel::v2#3 // 2002.0
+unsigned int mulu16_sel::v2#4 // 2002.0
+unsigned int mulu16_sel::v2#5 // 7002.5
+char print_char::ch
+char print_char::ch#0 // 20002.0
+char print_char::ch#3 // 20002.0
+char print_char::ch#4 // 20002.0
+char print_char::ch#5 // 130004.0
+char *print_char_cursor
+char *print_char_cursor#1 // 2875.0
+char *print_char_cursor#12 // 5000.576923076923
+char *print_char_cursor#20 // 6.6000000000000005
+char *print_char_cursor#36 // 115103.5
+char *print_char_cursor#54 // 44.8
+char *print_char_cursor#58 // 123.0
+char *print_line_cursor
+char *print_screen
+int print_sint::w
+int print_sint::w#0 // 202.0
+int print_sint::w#1 // 52.33333333333333
+int print_sint::w#4 // 202.0
+char *print_str::str
+char *print_str::str#0 // 20002.0
+char *print_str::str#3 // 10026.25
+char *print_str::str#6 // 101.0
+char print_uchar::$0 // 20002.0
+char print_uchar::$2 // 20002.0
+char print_uchar::b
+char print_uchar::b#0 // 2002.0
+char print_uchar::b#1 // 2002.0
+char print_uchar::b#2 // 5501.0
+unsigned int print_uint::w
+unsigned int print_uint::w#0 // 701.0
+unsigned int rem16u
+unsigned int rem16u#14 // 220.39999999999998
+unsigned long sin16s::$4 // 2002.0
+char sin16s::isUpper
+char sin16s::isUpper#2 // 30.333333333333332
+int sin16s::return
+int sin16s::return#0 // 202.0
+int sin16s::return#1 // 701.0
+int sin16s::return#5 // 2002.0
+int sin16s::sinx
+int sin16s::sinx#1 // 2002.0
+unsigned int sin16s::usinx
+unsigned int sin16s::usinx#0 // 166.83333333333334
+unsigned int sin16s::usinx#1 // 500.5
+unsigned long sin16s::x
+unsigned long sin16s::x#0 // 1552.0
+unsigned long sin16s::x#1 // 2002.0
+unsigned long sin16s::x#2 // 2002.0
+unsigned long sin16s::x#4 // 2502.5
+unsigned long sin16s::x#6 // 3003.0
+unsigned int sin16s::x1
+unsigned int sin16s::x1#0 // 318.5
+unsigned int sin16s::x2
+unsigned int sin16s::x2#0 // 2002.0
+unsigned int sin16s::x3
+unsigned int sin16s::x3#0 // 500.5
+unsigned int sin16s::x3_6
+unsigned int sin16s::x3_6#0 // 2002.0
+unsigned int sin16s::x4
+unsigned int sin16s::x4#0 // 2002.0
+unsigned int sin16s::x5
+unsigned int sin16s::x5#0 // 2002.0
+unsigned int sin16s::x5_128
+unsigned int sin16s::x5_128#0 // 2002.0
+int sin16s_gen::$2 // 202.0
+unsigned int sin16s_gen::i
+unsigned int sin16s_gen::i#1 // 202.0
+unsigned int sin16s_gen::i#2 // 33.666666666666664
+int *sin16s_gen::sintab
+int *sin16s_gen::sintab#0 // 67.33333333333333
+int *sin16s_gen::sintab#2 // 43.285714285714285
+unsigned long sin16s_gen::step
+unsigned long sin16s_gen::step#0 // 10.181818181818182
+unsigned int sin16s_gen::wavelength
+unsigned long sin16s_gen::x
+unsigned long sin16s_gen::x#1 // 101.0
+unsigned long sin16s_gen::x#2 // 37.875
 
 Initial phi equivalence classes
 [ main::st1#2 main::st1#1 ]
@@ -1799,66 +2485,66 @@ Complete equivalence classes
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
 [ mul16u::$1 ]
-Allocated zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ]
-Allocated zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ]
-Allocated zp[1]:10 [ mul16u::$1 ]
-Allocated zp[2]:11 [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
-Allocated zp[1]:13 [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ]
-Allocated zp[2]:14 [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ]
-Allocated zp[2]:16 [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ]
-Allocated zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ]
-Allocated zp[2]:20 [ print_str::str#3 print_str::str#6 print_str::str#0 ]
-Allocated zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ]
-Allocated zp[1]:24 [ divr16u::$1 ]
-Allocated zp[1]:25 [ divr16u::$2 ]
-Allocated zp[4]:26 [ mul16u::return#0 ]
-Allocated zp[4]:30 [ mulu16_sel::$0 ]
-Allocated zp[4]:34 [ mulu16_sel::$1 ]
-Allocated zp[1]:38 [ print_uchar::$0 ]
-Allocated zp[1]:39 [ print_uchar::$2 ]
-Allocated zp[1]:40 [ divr16u::i#2 divr16u::i#1 ]
-Allocated zp[2]:41 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ]
-Allocated zp[4]:43 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ]
-Allocated zp[2]:47 [ mul16u::b#0 ]
-Allocated zp[1]:49 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[2]:50 [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ]
-Allocated zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ]
-Allocated zp[2]:54 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[2]:56 [ mulu16_sel::return#12 ]
-Allocated zp[4]:58 [ sin16s::$4 ]
-Allocated zp[2]:62 [ mulu16_sel::return#0 ]
-Allocated zp[2]:64 [ sin16s::x2#0 ]
-Allocated zp[2]:66 [ mulu16_sel::return#1 ]
-Allocated zp[2]:68 [ mulu16_sel::return#2 ]
-Allocated zp[2]:70 [ sin16s::x3_6#0 ]
-Allocated zp[2]:72 [ mulu16_sel::return#10 ]
-Allocated zp[2]:74 [ sin16s::x4#0 ]
-Allocated zp[2]:76 [ mulu16_sel::return#11 ]
-Allocated zp[2]:78 [ sin16s::x5#0 ]
-Allocated zp[2]:80 [ sin16s::x5_128#0 ]
-Allocated zp[1]:82 [ mulu16_sel::select#5 ]
-Allocated zp[2]:83 [ print_uint::w#0 ]
-Allocated zp[2]:85 [ sin16s::x3#0 ]
-Allocated zp[2]:87 [ sin16s::usinx#1 ]
-Allocated zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ]
-Allocated zp[2]:91 [ sin16s::x1#0 ]
-Allocated zp[2]:93 [ sin16s_gen::i#2 sin16s_gen::i#1 ]
-Allocated zp[2]:95 [ rem16u#14 ]
-Allocated zp[2]:97 [ sin16s::return#0 ]
-Allocated zp[2]:99 [ sin16s_gen::$2 ]
-Allocated zp[2]:101 [ divr16u::return#2 ]
-Allocated zp[2]:103 [ divr16u::return#3 ]
-Allocated zp[2]:105 [ div32u16u::quotient_lo#0 ]
-Allocated zp[2]:107 [ sin16s::usinx#0 ]
-Allocated zp[4]:109 [ sin16s_gen::x#2 sin16s_gen::x#1 ]
-Allocated zp[2]:113 [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ]
-Allocated zp[2]:115 [ div32u16u::quotient_hi#0 ]
-Allocated zp[4]:117 [ div32u16u::return#1 ]
-Allocated zp[1]:121 [ sin16s::isUpper#2 ]
-Allocated zp[2]:122 [ main::st1#2 main::st1#1 ]
-Allocated zp[4]:124 [ div32u16u::return#0 ]
-Allocated zp[4]:128 [ sin16s_gen::step#0 ]
-Allocated zp[2]:132 [ main::sw#0 ]
+Allocated to zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] // 3.500167033333333E7
+Allocated to zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] // 2.450000457142857E7
+Allocated to zp[1]:010 (0x0a) [ mul16u::$1 ] // 2.0000002E7
+Allocated to zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] // 1.67200025E7
+Allocated to zp[1]:013 (0x0d) [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] // 190010.0
+Allocated to zp[2]:014 (0x0e) [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] // 123153.47692307693
+Allocated to zp[2]:016 (0x10) [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] // 90147.41666666666
+Allocated to zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] // 31817.75
+Allocated to zp[2]:020 (0x14) [ print_str::str#3 print_str::str#6 print_str::str#0 ] // 30129.25
+Allocated to zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] // 21012.0
+Allocated to zp[1]:024 (0x18) [ divr16u::$1 ] // 20002.0
+Allocated to zp[1]:025 (0x19) [ divr16u::$2 ] // 20002.0
+Allocated to zp[4]:026 (0x1a) [ mul16u::return#0 ] // 20002.0
+Allocated to zp[4]:030 (0x1e) [ mulu16_sel::$0 ] // 20002.0
+Allocated to zp[4]:034 (0x22) [ mulu16_sel::$1 ] // 20002.0
+Allocated to zp[1]:038 (0x26) [ print_uchar::$0 ] // 20002.0
+Allocated to zp[1]:039 (0x27) [ print_uchar::$2 ] // 20002.0
+Allocated to zp[1]:040 (0x28) [ divr16u::i#2 divr16u::i#1 ] // 16540.115384615383
+Allocated to zp[2]:041 (0x29) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] // 15010.5
+Allocated to zp[4]:043 (0x2b) [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] // 11061.5
+Allocated to zp[2]:047 (0x2f) [ mul16u::b#0 ] // 10001.0
+Allocated to zp[1]:049 (0x31) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 9505.0
+Allocated to zp[2]:050 (0x32) [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] // 7930.392857142857
+Allocated to zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] // 4705.0
+Allocated to zp[2]:054 (0x36) [ memset::dst#2 memset::dst#1 ] // 3336.666666666667
+Allocated to zp[2]:056 (0x38) [ mulu16_sel::return#12 ] // 2143.714285714286
+Allocated to zp[4]:058 (0x3a) [ sin16s::$4 ] // 2002.0
+Allocated to zp[2]:062 (0x3e) [ mulu16_sel::return#0 ] // 2002.0
+Allocated to zp[2]:064 (0x40) [ sin16s::x2#0 ] // 2002.0
+Allocated to zp[2]:066 (0x42) [ mulu16_sel::return#1 ] // 2002.0
+Allocated to zp[2]:068 (0x44) [ mulu16_sel::return#2 ] // 2002.0
+Allocated to zp[2]:070 (0x46) [ sin16s::x3_6#0 ] // 2002.0
+Allocated to zp[2]:072 (0x48) [ mulu16_sel::return#10 ] // 2002.0
+Allocated to zp[2]:074 (0x4a) [ sin16s::x4#0 ] // 2002.0
+Allocated to zp[2]:076 (0x4c) [ mulu16_sel::return#11 ] // 2002.0
+Allocated to zp[2]:078 (0x4e) [ sin16s::x5#0 ] // 2002.0
+Allocated to zp[2]:080 (0x50) [ sin16s::x5_128#0 ] // 2002.0
+Allocated to zp[1]:082 (0x52) [ mulu16_sel::select#5 ] // 1666.8333333333333
+Allocated to zp[2]:083 (0x53) [ print_uint::w#0 ] // 701.0
+Allocated to zp[2]:085 (0x55) [ sin16s::x3#0 ] // 500.5
+Allocated to zp[2]:087 (0x57) [ sin16s::usinx#1 ] // 500.5
+Allocated to zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] // 456.3333333333333
+Allocated to zp[2]:091 (0x5b) [ sin16s::x1#0 ] // 318.5
+Allocated to zp[2]:093 (0x5d) [ sin16s_gen::i#2 sin16s_gen::i#1 ] // 235.66666666666666
+Allocated to zp[2]:095 (0x5f) [ rem16u#14 ] // 220.39999999999998
+Allocated to zp[2]:097 (0x61) [ sin16s::return#0 ] // 202.0
+Allocated to zp[2]:099 (0x63) [ sin16s_gen::$2 ] // 202.0
+Allocated to zp[2]:101 (0x65) [ divr16u::return#2 ] // 202.0
+Allocated to zp[2]:103 (0x67) [ divr16u::return#3 ] // 202.0
+Allocated to zp[2]:105 (0x69) [ div32u16u::quotient_lo#0 ] // 202.0
+Allocated to zp[2]:107 (0x6b) [ sin16s::usinx#0 ] // 166.83333333333334
+Allocated to zp[4]:109 (0x6d) [ sin16s_gen::x#2 sin16s_gen::x#1 ] // 138.875
+Allocated to zp[2]:113 (0x71) [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] // 110.61904761904762
+Allocated to zp[2]:115 (0x73) [ div32u16u::quotient_hi#0 ] // 40.4
+Allocated to zp[4]:117 (0x75) [ div32u16u::return#1 ] // 37.33333333333333
+Allocated to zp[1]:121 (0x79) [ sin16s::isUpper#2 ] // 30.333333333333332
+Allocated to zp[2]:122 (0x7a) [ main::st1#2 main::st1#1 ] // 26.0
+Allocated to zp[4]:124 (0x7c) [ div32u16u::return#0 ] // 22.0
+Allocated to zp[4]:128 (0x80) [ sin16s_gen::step#0 ] // 10.181818181818182
+Allocated to zp[2]:132 (0x84) [ main::sw#0 ] // 6.6000000000000005
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] if(main::st1#2<main::sintab1+main::wavelength*SIZEOF_INT) goto main::@2 [ main::st1#2 print_char_cursor#20 ] (  [ main::st1#2 print_char_cursor#20 ] { }  ) always clobbers reg byte a 
 Statement [7] main::sw#0 = *main::st1#2 [ main::st1#2 print_char_cursor#20 main::sw#0 ] (  [ main::st1#2 print_char_cursor#20 main::sw#0 ] { }  ) always clobbers reg byte a reg byte y 
@@ -1888,7 +2574,7 @@ Statement [60] div32u16u::return#1 = div32u16u::quotient_hi#0 dw= div32u16u::quo
 Statement [62] if(sin16s::x#0<PI_u4f28) goto sin16s::@1 [ sin16s::x#0 ] ( sin16s_gen:1::sin16s:25 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::x#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } }  ) always clobbers reg byte a 
 Statement [63] sin16s::x#1 = sin16s::x#0 - PI_u4f28 [ sin16s::x#1 ] ( sin16s_gen:1::sin16s:25 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::x#1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } }  ) always clobbers reg byte a 
 Statement [65] if(sin16s::x#4<PI_HALF_u4f28) goto sin16s::@2 [ sin16s::x#4 sin16s::isUpper#2 ] ( sin16s_gen:1::sin16s:25 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::x#4 sin16s::isUpper#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:121 [ sin16s::isUpper#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:121 (0x79) [ sin16s::isUpper#2 ]
 Statement [66] sin16s::x#2 = PI_u4f28 - sin16s::x#4 [ sin16s::isUpper#2 sin16s::x#2 ] ( sin16s_gen:1::sin16s:25 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } }  ) always clobbers reg byte a 
 Statement [68] sin16s::$4 = sin16s::x#6 << 3 [ sin16s::isUpper#2 sin16s::$4 ] ( sin16s_gen:1::sin16s:25 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::$4 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } }  ) always clobbers reg byte a 
 Statement [69] sin16s::x1#0 = word1  sin16s::$4 [ sin16s::isUpper#2 sin16s::x1#0 ] ( sin16s_gen:1::sin16s:25 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } }  ) always clobbers reg byte a 
@@ -1919,21 +2605,21 @@ Statement [101] sin16s::return#5 = (int)sin16s::usinx#1 [ sin16s::return#5 ] ( s
 Statement [104] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( print_cls:3::memset:33 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [106] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( print_cls:3::memset:33 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [109] *print_char_cursor#36 = print_char::ch#5 [ print_char_cursor#36 ] ( print_str:10::print_char:40 [ main::st1#2 main::sw#0 print_str::str#3 print_char_cursor#36 ] { { print_char_cursor#20 = print_char_cursor#58 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#36 } }  print_str:15::print_char:40 [ main::st1#2 print_str::str#3 print_char_cursor#36 ] { { print_char_cursor#12 = print_char_cursor#58 } { print_char::ch#0 = print_char::ch#5 } { print_char_cursor#1 = print_char_cursor#36 } }  print_sint:13::print_char:44 [ main::st1#2 print_sint::w#1 print_char_cursor#36 ] { { print_sint::w#1 = main::sw#0 } { print_char_cursor#36 = print_char_cursor#54 } }  print_sint:13::print_char:50 [ main::st1#2 print_sint::w#1 print_char_cursor#36 ] { { print_sint::w#1 = main::sw#0 } { print_char_cursor#36 = print_char_cursor#54 } }  print_sint:13::print_uint:47::print_uchar:113::print_char:147 [ main::st1#2 print_uint::w#0 print_uchar::b#2 print_char_cursor#36 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#3 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  print_sint:13::print_uint:47::print_uchar:115::print_char:147 [ main::st1#2 print_uchar::b#2 print_char_cursor#36 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#3 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  print_sint:13::print_uint:47::print_uchar:113::print_char:150 [ main::st1#2 print_uint::w#0 print_char_cursor#36 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  print_sint:13::print_uint:47::print_uchar:115::print_char:150 [ main::st1#2 print_char_cursor#36 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:49 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:049 (0x31) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [123] divr16u::rem#1 = divr16u::rem#0 | 1 [ divr16u::dividend#3 divr16u::quotient#3 divr16u::i#2 divr16u::rem#1 ] ( sin16s_gen:1::div32u16u:18::divr16u:53 [ divr16u::dividend#3 divr16u::quotient#3 divr16u::i#2 divr16u::rem#1 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::return#0 = divr16u::return#2 } }  sin16s_gen:1::div32u16u:18::divr16u:57 [ div32u16u::quotient_hi#0 divr16u::dividend#3 divr16u::quotient#3 divr16u::i#2 divr16u::rem#1 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::rem#10 = divr16u::rem#4 rem16u#14 } { divr16u::return#0 = divr16u::return#3 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:40 [ divr16u::i#2 divr16u::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:040 (0x28) [ divr16u::i#2 divr16u::i#1 ]
 Statement [127] if(divr16u::rem#6<main::wavelength) goto divr16u::@3 [ divr16u::i#2 divr16u::dividend#0 divr16u::rem#6 divr16u::quotient#1 ] ( sin16s_gen:1::div32u16u:18::divr16u:53 [ divr16u::i#2 divr16u::dividend#0 divr16u::rem#6 divr16u::quotient#1 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::return#0 = divr16u::return#2 } }  sin16s_gen:1::div32u16u:18::divr16u:57 [ div32u16u::quotient_hi#0 divr16u::i#2 divr16u::dividend#0 divr16u::rem#6 divr16u::quotient#1 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::rem#10 = divr16u::rem#4 rem16u#14 } { divr16u::return#0 = divr16u::return#3 } }  ) always clobbers reg byte a 
 Statement [129] divr16u::rem#2 = divr16u::rem#6 - main::wavelength [ divr16u::i#2 divr16u::dividend#0 divr16u::quotient#2 divr16u::rem#2 ] ( sin16s_gen:1::div32u16u:18::divr16u:53 [ divr16u::i#2 divr16u::dividend#0 divr16u::quotient#2 divr16u::rem#2 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::return#0 = divr16u::return#2 } }  sin16s_gen:1::div32u16u:18::divr16u:57 [ div32u16u::quotient_hi#0 divr16u::i#2 divr16u::dividend#0 divr16u::quotient#2 divr16u::rem#2 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::rem#10 = divr16u::rem#4 rem16u#14 } { divr16u::return#0 = divr16u::return#3 } }  ) always clobbers reg byte a 
 Statement [133] rem16u#14 = divr16u::rem#11 [ divr16u::return#0 rem16u#14 ] ( sin16s_gen:1::div32u16u:18::divr16u:53 [ divr16u::return#0 rem16u#14 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::return#0 = divr16u::return#2 } }  sin16s_gen:1::div32u16u:18::divr16u:57 [ div32u16u::quotient_hi#0 divr16u::return#0 rem16u#14 ] { { div32u16u::return#0 = div32u16u::return#1 } { divr16u::rem#10 = divr16u::rem#4 rem16u#14 } { divr16u::return#0 = divr16u::return#3 } }  ) always clobbers reg byte a 
 Statement [136] mul16u::a#0 = mulu16_sel::v1#5 [ mulu16_sel::v2#5 mulu16_sel::select#5 mul16u::a#0 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::v2#5 mulu16_sel::select#5 mul16u::a#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::v2#5 mulu16_sel::select#5 mul16u::a#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::v2#5 mulu16_sel::select#5 mul16u::a#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::v2#5 mulu16_sel::select#5 mul16u::a#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::v2#5 mulu16_sel::select#5 mul16u::a#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:82 [ mulu16_sel::select#5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:082 (0x52) [ mulu16_sel::select#5 ]
 Statement [137] mul16u::b#0 = mulu16_sel::v2#5 [ mulu16_sel::select#5 mul16u::a#0 mul16u::b#0 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::a#0 mul16u::b#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::a#0 mul16u::b#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::a#0 mul16u::b#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::a#0 mul16u::b#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::a#0 mul16u::b#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [139] mul16u::return#0 = mul16u::res#2 [ mulu16_sel::select#5 mul16u::return#0 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::return#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::return#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::return#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::return#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::return#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [140] mulu16_sel::$0 = mul16u::return#0 [ mulu16_sel::select#5 mulu16_sel::$0 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mulu16_sel::$0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mulu16_sel::$0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mulu16_sel::$0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mulu16_sel::$0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mulu16_sel::$0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } }  ) always clobbers reg byte a 
 Statement [141] mulu16_sel::$1 = mulu16_sel::$0 << mulu16_sel::select#5 [ mulu16_sel::$1 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } }  ) always clobbers reg byte a 
 Statement [142] mulu16_sel::return#12 = word1  mulu16_sel::$1 [ mulu16_sel::return#12 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::return#12 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::return#12 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::return#12 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::return#12 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::return#12 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } }  ) always clobbers reg byte a 
 Statement [145] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_char_cursor#12 print_uchar::b#2 print_uchar::$0 ] ( print_sint:13::print_uint:47::print_uchar:113 [ main::st1#2 print_uint::w#0 print_char_cursor#12 print_uchar::b#2 print_uchar::$0 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#3 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  print_sint:13::print_uint:47::print_uchar:115 [ main::st1#2 print_char_cursor#12 print_uchar::b#2 print_uchar::$0 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#3 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:49 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:049 (0x31) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [148] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#12 print_uchar::$2 ] ( print_sint:13::print_uint:47::print_uchar:113 [ main::st1#2 print_uint::w#0 print_char_cursor#12 print_uchar::$2 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  print_sint:13::print_uint:47::print_uchar:115 [ main::st1#2 print_char_cursor#12 print_uchar::$2 ] { { print_sint::w#1 = main::sw#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char::ch#4 = print_char::ch#5 } { print_char_cursor#12 = print_char_cursor#36 } }  ) always clobbers reg byte a 
 Statement [152] mul16u::mb#0 = (unsigned long)mul16u::b#0 [ mul16u::a#0 mul16u::mb#0 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::a#0 mul16u::mb#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::a#0 mul16u::mb#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::a#0 mul16u::mb#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::a#0 mul16u::mb#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::a#0 mul16u::mb#0 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [154] if(mul16u::a#2!=0) goto mul16u::@2 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
@@ -2013,161 +2699,152 @@ Statement [152] mul16u::mb#0 = (unsigned long)mul16u::b#0 [ mul16u::a#0 mul16u::
 Statement [154] if(mul16u::a#2!=0) goto mul16u::@2 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [156] mul16u::$1 = mul16u::a#2 & 1 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [158] mul16u::res#1 = mul16u::res#2 + mul16u::mb#2 [ mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] ( sin16s_gen:1::sin16s:25::mulu16_sel:72::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v2#0 = mulu16_sel::v2#5 mulu16_sel::v1#5 mulu16_sel::v1#0 sin16s::x1#0 mul16u::a#0 mul16u::b#0 } { mulu16_sel::return#0 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:77::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 mulu16_sel::select#5 mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#1 = mulu16_sel::v1#5 sin16s::x2#0 mul16u::a#0 } { mulu16_sel::v2#1 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#1 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:81::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::x3#0 mulu16_sel::select#5 mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#2 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::return#12 = mulu16_sel::return#2 } { mul16u::b#0 = mulu16_sel::v2#5 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:87::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::x1#0 sin16s::usinx#0 mulu16_sel::select#5 mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#3 = mulu16_sel::v1#5 sin16s::x3#0 mul16u::a#0 } { mulu16_sel::v2#3 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#10 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  sin16s_gen:1::sin16s:25::mulu16_sel:92::mul16u:138 [ sin16s_gen::step#0 sin16s_gen::i#2 sin16s_gen::x#2 sin16s_gen::sintab#2 sin16s::isUpper#2 sin16s::usinx#0 mulu16_sel::select#5 mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] { { sin16s::x#0 = sin16s_gen::x#2 } { sin16s::return#0 = sin16s::return#1 } { mulu16_sel::v1#4 = mulu16_sel::v1#5 sin16s::x4#0 mul16u::a#0 } { mulu16_sel::v2#4 = mulu16_sel::v2#5 sin16s::x1#0 mul16u::b#0 } { mulu16_sel::return#11 = mulu16_sel::return#12 } { mul16u::return#0 = mul16u::res#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:122 [ main::st1#2 main::st1#1 ] : zp[2]:122 , 
-Potential registers zp[2]:93 [ sin16s_gen::i#2 sin16s_gen::i#1 ] : zp[2]:93 , 
-Potential registers zp[4]:109 [ sin16s_gen::x#2 sin16s_gen::x#1 ] : zp[4]:109 , 
-Potential registers zp[2]:113 [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] : zp[2]:113 , 
-Potential registers zp[2]:20 [ print_str::str#3 print_str::str#6 print_str::str#0 ] : zp[2]:20 , 
-Potential registers zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] : zp[2]:89 , 
-Potential registers zp[1]:121 [ sin16s::isUpper#2 ] : zp[1]:121 , reg byte x , reg byte y , 
-Potential registers zp[4]:43 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] : zp[4]:43 , 
-Potential registers zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] : zp[2]:52 , 
-Potential registers zp[2]:54 [ memset::dst#2 memset::dst#1 ] : zp[2]:54 , 
-Potential registers zp[1]:13 [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:14 [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] : zp[2]:14 , 
-Potential registers zp[2]:16 [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] : zp[2]:16 , 
-Potential registers zp[2]:50 [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] : zp[2]:50 , 
-Potential registers zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] : zp[2]:18 , 
-Potential registers zp[1]:40 [ divr16u::i#2 divr16u::i#1 ] : zp[1]:40 , reg byte x , reg byte y , 
-Potential registers zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] : zp[2]:22 , 
-Potential registers zp[2]:41 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] : zp[2]:41 , 
-Potential registers zp[1]:82 [ mulu16_sel::select#5 ] : zp[1]:82 , reg byte x , reg byte y , 
-Potential registers zp[1]:49 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:49 , reg byte x , 
-Potential registers zp[2]:11 [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] : zp[2]:11 , 
-Potential registers zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] : zp[4]:2 , 
-Potential registers zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] : zp[4]:6 , 
-Potential registers zp[2]:132 [ main::sw#0 ] : zp[2]:132 , 
-Potential registers zp[4]:124 [ div32u16u::return#0 ] : zp[4]:124 , 
-Potential registers zp[4]:128 [ sin16s_gen::step#0 ] : zp[4]:128 , 
-Potential registers zp[2]:97 [ sin16s::return#0 ] : zp[2]:97 , 
-Potential registers zp[2]:99 [ sin16s_gen::$2 ] : zp[2]:99 , 
-Potential registers zp[2]:83 [ print_uint::w#0 ] : zp[2]:83 , 
-Potential registers zp[2]:101 [ divr16u::return#2 ] : zp[2]:101 , 
-Potential registers zp[2]:115 [ div32u16u::quotient_hi#0 ] : zp[2]:115 , 
-Potential registers zp[2]:103 [ divr16u::return#3 ] : zp[2]:103 , 
-Potential registers zp[2]:105 [ div32u16u::quotient_lo#0 ] : zp[2]:105 , 
-Potential registers zp[4]:117 [ div32u16u::return#1 ] : zp[4]:117 , 
-Potential registers zp[4]:58 [ sin16s::$4 ] : zp[4]:58 , 
-Potential registers zp[2]:91 [ sin16s::x1#0 ] : zp[2]:91 , 
-Potential registers zp[2]:62 [ mulu16_sel::return#0 ] : zp[2]:62 , 
-Potential registers zp[2]:64 [ sin16s::x2#0 ] : zp[2]:64 , 
-Potential registers zp[2]:66 [ mulu16_sel::return#1 ] : zp[2]:66 , 
-Potential registers zp[2]:85 [ sin16s::x3#0 ] : zp[2]:85 , 
-Potential registers zp[2]:68 [ mulu16_sel::return#2 ] : zp[2]:68 , 
-Potential registers zp[2]:70 [ sin16s::x3_6#0 ] : zp[2]:70 , 
-Potential registers zp[2]:107 [ sin16s::usinx#0 ] : zp[2]:107 , 
-Potential registers zp[2]:72 [ mulu16_sel::return#10 ] : zp[2]:72 , 
-Potential registers zp[2]:74 [ sin16s::x4#0 ] : zp[2]:74 , 
-Potential registers zp[2]:76 [ mulu16_sel::return#11 ] : zp[2]:76 , 
-Potential registers zp[2]:78 [ sin16s::x5#0 ] : zp[2]:78 , 
-Potential registers zp[2]:80 [ sin16s::x5_128#0 ] : zp[2]:80 , 
-Potential registers zp[2]:87 [ sin16s::usinx#1 ] : zp[2]:87 , 
-Potential registers zp[1]:24 [ divr16u::$1 ] : zp[1]:24 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:25 [ divr16u::$2 ] : zp[1]:25 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:95 [ rem16u#14 ] : zp[2]:95 , 
-Potential registers zp[2]:47 [ mul16u::b#0 ] : zp[2]:47 , 
-Potential registers zp[4]:26 [ mul16u::return#0 ] : zp[4]:26 , 
-Potential registers zp[4]:30 [ mulu16_sel::$0 ] : zp[4]:30 , 
-Potential registers zp[4]:34 [ mulu16_sel::$1 ] : zp[4]:34 , 
-Potential registers zp[2]:56 [ mulu16_sel::return#12 ] : zp[2]:56 , 
-Potential registers zp[1]:38 [ print_uchar::$0 ] : zp[1]:38 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:39 [ print_uchar::$2 ] : zp[1]:39 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ mul16u::$1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:122 (0x7a) [ main::st1#2 main::st1#1 ] : zp[2]:122 (0x7a) , 
+Potential registers zp[2]:093 (0x5d) [ sin16s_gen::i#2 sin16s_gen::i#1 ] : zp[2]:093 (0x5d) , 
+Potential registers zp[4]:109 (0x6d) [ sin16s_gen::x#2 sin16s_gen::x#1 ] : zp[4]:109 (0x6d) , 
+Potential registers zp[2]:113 (0x71) [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] : zp[2]:113 (0x71) , 
+Potential registers zp[2]:020 (0x14) [ print_str::str#3 print_str::str#6 print_str::str#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] : zp[2]:089 (0x59) , 
+Potential registers zp[1]:121 (0x79) [ sin16s::isUpper#2 ] : zp[1]:121 (0x79) , reg byte x , reg byte y , 
+Potential registers zp[4]:043 (0x2b) [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] : zp[4]:043 (0x2b) , 
+Potential registers zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] : zp[2]:052 (0x34) , 
+Potential registers zp[2]:054 (0x36) [ memset::dst#2 memset::dst#1 ] : zp[2]:054 (0x36) , 
+Potential registers zp[1]:013 (0x0d) [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:014 (0x0e) [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:016 (0x10) [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:050 (0x32) [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] : zp[2]:050 (0x32) , 
+Potential registers zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] : zp[2]:018 (0x12) , 
+Potential registers zp[1]:040 (0x28) [ divr16u::i#2 divr16u::i#1 ] : zp[1]:040 (0x28) , reg byte x , reg byte y , 
+Potential registers zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] : zp[2]:022 (0x16) , 
+Potential registers zp[2]:041 (0x29) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] : zp[2]:041 (0x29) , 
+Potential registers zp[1]:082 (0x52) [ mulu16_sel::select#5 ] : zp[1]:082 (0x52) , reg byte x , reg byte y , 
+Potential registers zp[1]:049 (0x31) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:049 (0x31) , reg byte x , 
+Potential registers zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] : zp[4]:002 (0x02) , 
+Potential registers zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] : zp[4]:006 (0x06) , 
+Potential registers zp[2]:132 (0x84) [ main::sw#0 ] : zp[2]:132 (0x84) , 
+Potential registers zp[4]:124 (0x7c) [ div32u16u::return#0 ] : zp[4]:124 (0x7c) , 
+Potential registers zp[4]:128 (0x80) [ sin16s_gen::step#0 ] : zp[4]:128 (0x80) , 
+Potential registers zp[2]:097 (0x61) [ sin16s::return#0 ] : zp[2]:097 (0x61) , 
+Potential registers zp[2]:099 (0x63) [ sin16s_gen::$2 ] : zp[2]:099 (0x63) , 
+Potential registers zp[2]:083 (0x53) [ print_uint::w#0 ] : zp[2]:083 (0x53) , 
+Potential registers zp[2]:101 (0x65) [ divr16u::return#2 ] : zp[2]:101 (0x65) , 
+Potential registers zp[2]:115 (0x73) [ div32u16u::quotient_hi#0 ] : zp[2]:115 (0x73) , 
+Potential registers zp[2]:103 (0x67) [ divr16u::return#3 ] : zp[2]:103 (0x67) , 
+Potential registers zp[2]:105 (0x69) [ div32u16u::quotient_lo#0 ] : zp[2]:105 (0x69) , 
+Potential registers zp[4]:117 (0x75) [ div32u16u::return#1 ] : zp[4]:117 (0x75) , 
+Potential registers zp[4]:058 (0x3a) [ sin16s::$4 ] : zp[4]:058 (0x3a) , 
+Potential registers zp[2]:091 (0x5b) [ sin16s::x1#0 ] : zp[2]:091 (0x5b) , 
+Potential registers zp[2]:062 (0x3e) [ mulu16_sel::return#0 ] : zp[2]:062 (0x3e) , 
+Potential registers zp[2]:064 (0x40) [ sin16s::x2#0 ] : zp[2]:064 (0x40) , 
+Potential registers zp[2]:066 (0x42) [ mulu16_sel::return#1 ] : zp[2]:066 (0x42) , 
+Potential registers zp[2]:085 (0x55) [ sin16s::x3#0 ] : zp[2]:085 (0x55) , 
+Potential registers zp[2]:068 (0x44) [ mulu16_sel::return#2 ] : zp[2]:068 (0x44) , 
+Potential registers zp[2]:070 (0x46) [ sin16s::x3_6#0 ] : zp[2]:070 (0x46) , 
+Potential registers zp[2]:107 (0x6b) [ sin16s::usinx#0 ] : zp[2]:107 (0x6b) , 
+Potential registers zp[2]:072 (0x48) [ mulu16_sel::return#10 ] : zp[2]:072 (0x48) , 
+Potential registers zp[2]:074 (0x4a) [ sin16s::x4#0 ] : zp[2]:074 (0x4a) , 
+Potential registers zp[2]:076 (0x4c) [ mulu16_sel::return#11 ] : zp[2]:076 (0x4c) , 
+Potential registers zp[2]:078 (0x4e) [ sin16s::x5#0 ] : zp[2]:078 (0x4e) , 
+Potential registers zp[2]:080 (0x50) [ sin16s::x5_128#0 ] : zp[2]:080 (0x50) , 
+Potential registers zp[2]:087 (0x57) [ sin16s::usinx#1 ] : zp[2]:087 (0x57) , 
+Potential registers zp[1]:024 (0x18) [ divr16u::$1 ] : zp[1]:024 (0x18) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:025 (0x19) [ divr16u::$2 ] : zp[1]:025 (0x19) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:095 (0x5f) [ rem16u#14 ] : zp[2]:095 (0x5f) , 
+Potential registers zp[2]:047 (0x2f) [ mul16u::b#0 ] : zp[2]:047 (0x2f) , 
+Potential registers zp[4]:026 (0x1a) [ mul16u::return#0 ] : zp[4]:026 (0x1a) , 
+Potential registers zp[4]:030 (0x1e) [ mulu16_sel::$0 ] : zp[4]:030 (0x1e) , 
+Potential registers zp[4]:034 (0x22) [ mulu16_sel::$1 ] : zp[4]:034 (0x22) , 
+Potential registers zp[2]:056 (0x38) [ mulu16_sel::return#12 ] : zp[2]:056 (0x38) , 
+Potential registers zp[1]:038 (0x26) [ print_uchar::$0 ] : zp[1]:038 (0x26) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:039 (0x27) [ print_uchar::$2 ] : zp[1]:039 (0x27) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ mul16u::$1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [mul16u] 35,001,670.33: zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] 24,500,004.57: zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] 20,000,002: zp[1]:10 [ mul16u::$1 ] 16,720,002.5: zp[2]:11 [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] 20,002: zp[4]:26 [ mul16u::return#0 ] 10,001: zp[2]:47 [ mul16u::b#0 ] 
-Uplift Scope [print_char] 190,010: zp[1]:13 [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] 
-Uplift Scope [divr16u] 90,147.42: zp[2]:16 [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] 31,817.75: zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] 20,002: zp[1]:24 [ divr16u::$1 ] 20,002: zp[1]:25 [ divr16u::$2 ] 16,540.12: zp[1]:40 [ divr16u::i#2 divr16u::i#1 ] 7,930.39: zp[2]:50 [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] 202: zp[2]:101 [ divr16u::return#2 ] 202: zp[2]:103 [ divr16u::return#3 ] 
-Uplift Scope [] 123,153.48: zp[2]:14 [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] 220.4: zp[2]:95 [ rem16u#14 ] 
-Uplift Scope [mulu16_sel] 21,012: zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] 20,002: zp[4]:30 [ mulu16_sel::$0 ] 20,002: zp[4]:34 [ mulu16_sel::$1 ] 15,010.5: zp[2]:41 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] 2,143.71: zp[2]:56 [ mulu16_sel::return#12 ] 2,002: zp[2]:62 [ mulu16_sel::return#0 ] 2,002: zp[2]:66 [ mulu16_sel::return#1 ] 2,002: zp[2]:68 [ mulu16_sel::return#2 ] 2,002: zp[2]:72 [ mulu16_sel::return#10 ] 2,002: zp[2]:76 [ mulu16_sel::return#11 ] 1,666.83: zp[1]:82 [ mulu16_sel::select#5 ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:38 [ print_uchar::$0 ] 20,002: zp[1]:39 [ print_uchar::$2 ] 9,505: zp[1]:49 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [print_str] 30,129.25: zp[2]:20 [ print_str::str#3 print_str::str#6 print_str::str#0 ] 
-Uplift Scope [sin16s] 11,061.5: zp[4]:43 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] 4,705: zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] 2,002: zp[4]:58 [ sin16s::$4 ] 2,002: zp[2]:64 [ sin16s::x2#0 ] 2,002: zp[2]:70 [ sin16s::x3_6#0 ] 2,002: zp[2]:74 [ sin16s::x4#0 ] 2,002: zp[2]:78 [ sin16s::x5#0 ] 2,002: zp[2]:80 [ sin16s::x5_128#0 ] 500.5: zp[2]:85 [ sin16s::x3#0 ] 500.5: zp[2]:87 [ sin16s::usinx#1 ] 318.5: zp[2]:91 [ sin16s::x1#0 ] 202: zp[2]:97 [ sin16s::return#0 ] 166.83: zp[2]:107 [ sin16s::usinx#0 ] 30.33: zp[1]:121 [ sin16s::isUpper#2 ] 
-Uplift Scope [memset] 3,336.67: zp[2]:54 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [print_uint] 701: zp[2]:83 [ print_uint::w#0 ] 
-Uplift Scope [sin16s_gen] 235.67: zp[2]:93 [ sin16s_gen::i#2 sin16s_gen::i#1 ] 202: zp[2]:99 [ sin16s_gen::$2 ] 138.88: zp[4]:109 [ sin16s_gen::x#2 sin16s_gen::x#1 ] 110.62: zp[2]:113 [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] 10.18: zp[4]:128 [ sin16s_gen::step#0 ] 
-Uplift Scope [print_sint] 456.33: zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] 
-Uplift Scope [div32u16u] 202: zp[2]:105 [ div32u16u::quotient_lo#0 ] 40.4: zp[2]:115 [ div32u16u::quotient_hi#0 ] 37.33: zp[4]:117 [ div32u16u::return#1 ] 22: zp[4]:124 [ div32u16u::return#0 ] 
-Uplift Scope [main] 26: zp[2]:122 [ main::st1#2 main::st1#1 ] 6.6: zp[2]:132 [ main::sw#0 ] 
+Uplift Scope [mul16u] 35,001,670.33: zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] 24,500,004.57: zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] 20,000,002: zp[1]:010 (0x0a) [ mul16u::$1 ] 16,720,002.5: zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] 20,002: zp[4]:026 (0x1a) [ mul16u::return#0 ] 10,001: zp[2]:047 (0x2f) [ mul16u::b#0 ] 
+Uplift Scope [print_char] 190,010: zp[1]:013 (0x0d) [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] 
+Uplift Scope [divr16u] 90,147.42: zp[2]:016 (0x10) [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] 31,817.75: zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] 20,002: zp[1]:024 (0x18) [ divr16u::$1 ] 20,002: zp[1]:025 (0x19) [ divr16u::$2 ] 16,540.12: zp[1]:040 (0x28) [ divr16u::i#2 divr16u::i#1 ] 7,930.39: zp[2]:050 (0x32) [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] 202: zp[2]:101 (0x65) [ divr16u::return#2 ] 202: zp[2]:103 (0x67) [ divr16u::return#3 ] 
+Uplift Scope [] 123,153.48: zp[2]:014 (0x0e) [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] 220.4: zp[2]:095 (0x5f) [ rem16u#14 ] 
+Uplift Scope [mulu16_sel] 21,012: zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] 20,002: zp[4]:030 (0x1e) [ mulu16_sel::$0 ] 20,002: zp[4]:034 (0x22) [ mulu16_sel::$1 ] 15,010.5: zp[2]:041 (0x29) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] 2,143.71: zp[2]:056 (0x38) [ mulu16_sel::return#12 ] 2,002: zp[2]:062 (0x3e) [ mulu16_sel::return#0 ] 2,002: zp[2]:066 (0x42) [ mulu16_sel::return#1 ] 2,002: zp[2]:068 (0x44) [ mulu16_sel::return#2 ] 2,002: zp[2]:072 (0x48) [ mulu16_sel::return#10 ] 2,002: zp[2]:076 (0x4c) [ mulu16_sel::return#11 ] 1,666.83: zp[1]:082 (0x52) [ mulu16_sel::select#5 ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:038 (0x26) [ print_uchar::$0 ] 20,002: zp[1]:039 (0x27) [ print_uchar::$2 ] 9,505: zp[1]:049 (0x31) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [print_str] 30,129.25: zp[2]:020 (0x14) [ print_str::str#3 print_str::str#6 print_str::str#0 ] 
+Uplift Scope [sin16s] 11,061.5: zp[4]:043 (0x2b) [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] 4,705: zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] 2,002: zp[4]:058 (0x3a) [ sin16s::$4 ] 2,002: zp[2]:064 (0x40) [ sin16s::x2#0 ] 2,002: zp[2]:070 (0x46) [ sin16s::x3_6#0 ] 2,002: zp[2]:074 (0x4a) [ sin16s::x4#0 ] 2,002: zp[2]:078 (0x4e) [ sin16s::x5#0 ] 2,002: zp[2]:080 (0x50) [ sin16s::x5_128#0 ] 500.5: zp[2]:085 (0x55) [ sin16s::x3#0 ] 500.5: zp[2]:087 (0x57) [ sin16s::usinx#1 ] 318.5: zp[2]:091 (0x5b) [ sin16s::x1#0 ] 202: zp[2]:097 (0x61) [ sin16s::return#0 ] 166.83: zp[2]:107 (0x6b) [ sin16s::usinx#0 ] 30.33: zp[1]:121 (0x79) [ sin16s::isUpper#2 ] 
+Uplift Scope [memset] 3,336.67: zp[2]:054 (0x36) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [print_uint] 701: zp[2]:083 (0x53) [ print_uint::w#0 ] 
+Uplift Scope [sin16s_gen] 235.67: zp[2]:093 (0x5d) [ sin16s_gen::i#2 sin16s_gen::i#1 ] 202: zp[2]:099 (0x63) [ sin16s_gen::$2 ] 138.88: zp[4]:109 (0x6d) [ sin16s_gen::x#2 sin16s_gen::x#1 ] 110.62: zp[2]:113 (0x71) [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] 10.18: zp[4]:128 (0x80) [ sin16s_gen::step#0 ] 
+Uplift Scope [print_sint] 456.33: zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] 
+Uplift Scope [div32u16u] 202: zp[2]:105 (0x69) [ div32u16u::quotient_lo#0 ] 40.4: zp[2]:115 (0x73) [ div32u16u::quotient_hi#0 ] 37.33: zp[4]:117 (0x75) [ div32u16u::return#1 ] 22: zp[4]:124 (0x7c) [ div32u16u::return#0 ] 
+Uplift Scope [main] 26: zp[2]:122 (0x7a) [ main::st1#2 main::st1#1 ] 6.6: zp[2]:132 (0x84) [ main::sw#0 ] 
 Uplift Scope [print_cls] 
 Uplift Scope [RADIX] 
 
-Uplifting [mul16u] best 23362 combination zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] reg byte a [ mul16u::$1 ] zp[2]:11 [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] zp[4]:26 [ mul16u::return#0 ] zp[2]:47 [ mul16u::b#0 ] 
+Uplifting [mul16u] best 23362 combination zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ] reg byte a [ mul16u::$1 ] zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] zp[4]:026 (0x1a) [ mul16u::return#0 ] zp[2]:047 (0x2f) [ mul16u::b#0 ] 
 Uplifting [print_char] best 23047 combination reg byte a [ print_char::ch#5 print_char::ch#0 print_char::ch#3 print_char::ch#4 ] 
-Uplifting [divr16u] best 22857 combination zp[2]:16 [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] reg byte a [ divr16u::$1 ] reg byte a [ divr16u::$2 ] reg byte x [ divr16u::i#2 divr16u::i#1 ] zp[2]:50 [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] zp[2]:101 [ divr16u::return#2 ] zp[2]:103 [ divr16u::return#3 ] 
-Uplifting [] best 22857 combination zp[2]:14 [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] zp[2]:95 [ rem16u#14 ] 
-Uplifting [mulu16_sel] best 22839 combination zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] zp[4]:30 [ mulu16_sel::$0 ] zp[4]:34 [ mulu16_sel::$1 ] zp[2]:41 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] zp[2]:56 [ mulu16_sel::return#12 ] zp[2]:62 [ mulu16_sel::return#0 ] zp[2]:66 [ mulu16_sel::return#1 ] zp[2]:68 [ mulu16_sel::return#2 ] zp[2]:72 [ mulu16_sel::return#10 ] zp[2]:76 [ mulu16_sel::return#11 ] reg byte x [ mulu16_sel::select#5 ] 
+Uplifting [divr16u] best 22857 combination zp[2]:016 (0x10) [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] reg byte a [ divr16u::$1 ] reg byte a [ divr16u::$2 ] reg byte x [ divr16u::i#2 divr16u::i#1 ] zp[2]:050 (0x32) [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] zp[2]:101 (0x65) [ divr16u::return#2 ] zp[2]:103 (0x67) [ divr16u::return#3 ] 
+Uplifting [] best 22857 combination zp[2]:014 (0x0e) [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] zp[2]:095 (0x5f) [ rem16u#14 ] 
+Uplifting [mulu16_sel] best 22839 combination zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] zp[4]:030 (0x1e) [ mulu16_sel::$0 ] zp[4]:034 (0x22) [ mulu16_sel::$1 ] zp[2]:041 (0x29) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] zp[2]:056 (0x38) [ mulu16_sel::return#12 ] zp[2]:062 (0x3e) [ mulu16_sel::return#0 ] zp[2]:066 (0x42) [ mulu16_sel::return#1 ] zp[2]:068 (0x44) [ mulu16_sel::return#2 ] zp[2]:072 (0x48) [ mulu16_sel::return#10 ] zp[2]:076 (0x4c) [ mulu16_sel::return#11 ] reg byte x [ mulu16_sel::select#5 ] 
 Uplifting [print_uchar] best 22821 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [print_str] best 22821 combination zp[2]:20 [ print_str::str#3 print_str::str#6 print_str::str#0 ] 
-Uplifting [sin16s] best 22814 combination zp[4]:43 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] zp[4]:58 [ sin16s::$4 ] zp[2]:64 [ sin16s::x2#0 ] zp[2]:70 [ sin16s::x3_6#0 ] zp[2]:74 [ sin16s::x4#0 ] zp[2]:78 [ sin16s::x5#0 ] zp[2]:80 [ sin16s::x5_128#0 ] zp[2]:85 [ sin16s::x3#0 ] zp[2]:87 [ sin16s::usinx#1 ] zp[2]:91 [ sin16s::x1#0 ] zp[2]:97 [ sin16s::return#0 ] zp[2]:107 [ sin16s::usinx#0 ] reg byte y [ sin16s::isUpper#2 ] 
-Uplifting [memset] best 22814 combination zp[2]:54 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [print_uint] best 22814 combination zp[2]:83 [ print_uint::w#0 ] 
-Uplifting [sin16s_gen] best 22814 combination zp[2]:93 [ sin16s_gen::i#2 sin16s_gen::i#1 ] zp[2]:99 [ sin16s_gen::$2 ] zp[4]:109 [ sin16s_gen::x#2 sin16s_gen::x#1 ] zp[2]:113 [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] zp[4]:128 [ sin16s_gen::step#0 ] 
-Uplifting [print_sint] best 22814 combination zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] 
-Uplifting [div32u16u] best 22814 combination zp[2]:105 [ div32u16u::quotient_lo#0 ] zp[2]:115 [ div32u16u::quotient_hi#0 ] zp[4]:117 [ div32u16u::return#1 ] zp[4]:124 [ div32u16u::return#0 ] 
-Uplifting [main] best 22814 combination zp[2]:122 [ main::st1#2 main::st1#1 ] zp[2]:132 [ main::sw#0 ] 
+Uplifting [print_str] best 22821 combination zp[2]:020 (0x14) [ print_str::str#3 print_str::str#6 print_str::str#0 ] 
+Uplifting [sin16s] best 22814 combination zp[4]:043 (0x2b) [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] zp[4]:058 (0x3a) [ sin16s::$4 ] zp[2]:064 (0x40) [ sin16s::x2#0 ] zp[2]:070 (0x46) [ sin16s::x3_6#0 ] zp[2]:074 (0x4a) [ sin16s::x4#0 ] zp[2]:078 (0x4e) [ sin16s::x5#0 ] zp[2]:080 (0x50) [ sin16s::x5_128#0 ] zp[2]:085 (0x55) [ sin16s::x3#0 ] zp[2]:087 (0x57) [ sin16s::usinx#1 ] zp[2]:091 (0x5b) [ sin16s::x1#0 ] zp[2]:097 (0x61) [ sin16s::return#0 ] zp[2]:107 (0x6b) [ sin16s::usinx#0 ] reg byte y [ sin16s::isUpper#2 ] 
+Uplifting [memset] best 22814 combination zp[2]:054 (0x36) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [print_uint] best 22814 combination zp[2]:083 (0x53) [ print_uint::w#0 ] 
+Uplifting [sin16s_gen] best 22814 combination zp[2]:093 (0x5d) [ sin16s_gen::i#2 sin16s_gen::i#1 ] zp[2]:099 (0x63) [ sin16s_gen::$2 ] zp[4]:109 (0x6d) [ sin16s_gen::x#2 sin16s_gen::x#1 ] zp[2]:113 (0x71) [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] zp[4]:128 (0x80) [ sin16s_gen::step#0 ] 
+Uplifting [print_sint] best 22814 combination zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] 
+Uplifting [div32u16u] best 22814 combination zp[2]:105 (0x69) [ div32u16u::quotient_lo#0 ] zp[2]:115 (0x73) [ div32u16u::quotient_hi#0 ] zp[4]:117 (0x75) [ div32u16u::return#1 ] zp[4]:124 (0x7c) [ div32u16u::return#0 ] 
+Uplifting [main] best 22814 combination zp[2]:122 (0x7a) [ main::st1#2 main::st1#1 ] zp[2]:132 (0x84) [ main::sw#0 ] 
 Uplifting [print_cls] best 22814 combination 
 Uplifting [RADIX] best 22814 combination 
-Coalescing zero page register [ zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] ] with [ zp[2]:87 [ sin16s::usinx#1 ] ] - score: 2
-Coalescing zero page register [ zp[2]:16 [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] ] with [ zp[2]:95 [ rem16u#14 ] ] - score: 2
-Coalescing zero page register [ zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] ] with [ zp[2]:85 [ sin16s::x3#0 ] ] - score: 2
-Coalescing zero page register [ zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] ] with [ zp[2]:132 [ main::sw#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 ] ] with [ zp[2]:83 [ print_uint::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 ] ] with [ zp[2]:97 [ sin16s::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] ] with [ zp[2]:101 [ divr16u::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 ] ] with [ zp[2]:103 [ divr16u::return#3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 ] ] with [ zp[2]:64 [ sin16s::x2#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 ] ] with [ zp[2]:74 [ sin16s::x4#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:41 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] ] with [ zp[2]:47 [ mul16u::b#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] ] with [ zp[4]:26 [ mul16u::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:124 [ div32u16u::return#0 ] ] with [ zp[4]:128 [ sin16s_gen::step#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:124 [ div32u16u::return#0 sin16s_gen::step#0 ] ] with [ zp[4]:117 [ div32u16u::return#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:62 [ mulu16_sel::return#0 ] ] with [ zp[2]:56 [ mulu16_sel::return#12 ] ] - score: 1
-Coalescing zero page register [ zp[2]:68 [ mulu16_sel::return#2 ] ] with [ zp[2]:70 [ sin16s::x3_6#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:76 [ mulu16_sel::return#11 ] ] with [ zp[2]:78 [ sin16s::x5#0 ] ] - score: 1
-Coalescing zero page register [ zp[4]:30 [ mulu16_sel::$0 ] ] with [ zp[4]:34 [ mulu16_sel::$1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 ] ] with [ zp[2]:99 [ sin16s_gen::$2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 ] ] with [ zp[2]:107 [ sin16s::usinx#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 ] ] with [ zp[2]:105 [ div32u16u::quotient_lo#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 ] ] with [ zp[2]:66 [ mulu16_sel::return#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 ] ] with [ zp[2]:72 [ mulu16_sel::return#10 ] ] - score: 1
-Coalescing zero page register [ zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 ] ] with [ zp[4]:30 [ mulu16_sel::$0 mulu16_sel::$1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:62 [ mulu16_sel::return#0 mulu16_sel::return#12 ] ] with [ zp[2]:68 [ mulu16_sel::return#2 sin16s::x3_6#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:62 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 ] ] with [ zp[2]:76 [ mulu16_sel::return#11 sin16s::x5#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:62 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 ] ] with [ zp[2]:80 [ sin16s::x5_128#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:20 [ print_str::str#3 print_str::str#6 print_str::str#0 ] ] with [ zp[2]:93 [ sin16s_gen::i#2 sin16s_gen::i#1 ] ]
-Coalescing zero page register [ zp[2]:89 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 ] ] with [ zp[2]:113 [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] ]
-Coalescing zero page register [ zp[2]:54 [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:52 [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ] ]
-Coalescing zero page register [ zp[2]:50 [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] ] with [ zp[2]:14 [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] ]
-Coalescing zero page register [ zp[2]:22 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 ] ] with [ zp[2]:16 [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ] ]
-Coalescing zero page register [ zp[2]:41 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 ] ] with [ zp[2]:18 [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ] ]
-Coalescing zero page register [ zp[2]:115 [ div32u16u::quotient_hi#0 ] ] with [ zp[2]:11 [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] ]
-Coalescing zero page register [ zp[4]:58 [ sin16s::$4 ] ] with [ zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ] ]
-Coalescing zero page register [ zp[2]:91 [ sin16s::x1#0 ] ] with [ zp[2]:50 [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] ]
-Coalescing zero page register [ zp[2]:62 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 ] ] with [ zp[2]:115 [ div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ] ]
-Allocated (was zp[4]:58) zp[4]:2 [ sin16s::$4 mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ]
-Allocated (was zp[2]:62) zp[2]:10 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
-Allocated (was zp[2]:91) zp[2]:12 [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ]
-Allocated (was zp[2]:22) zp[2]:14 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ]
-Allocated (was zp[2]:41) zp[2]:16 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ]
-Allocated (was zp[2]:20) zp[2]:18 [ print_str::str#3 print_str::str#6 print_str::str#0 sin16s_gen::i#2 sin16s_gen::i#1 ]
-Allocated (was zp[4]:43) zp[4]:20 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ]
-Allocated (was zp[2]:54) zp[2]:24 [ memset::dst#2 memset::dst#1 sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ]
-Allocated (was zp[2]:89) zp[2]:26 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 sin16s_gen::sintab#2 sin16s_gen::sintab#0 ]
-Allocated (was zp[4]:109) zp[4]:28 [ sin16s_gen::x#2 sin16s_gen::x#1 ]
-Allocated (was zp[4]:124) zp[4]:32 [ div32u16u::return#0 sin16s_gen::step#0 div32u16u::return#1 ]
-Allocated (was zp[2]:122) zp[2]:36 [ main::st1#2 main::st1#1 ]
+Coalescing zero page register [ zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 ] ] with [ zp[2]:087 (0x57) [ sin16s::usinx#1 ] ] - score: 2
+Coalescing zero page register [ zp[2]:016 (0x10) [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 ] ] with [ zp[2]:095 (0x5f) [ rem16u#14 ] ] - score: 2
+Coalescing zero page register [ zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 ] ] with [ zp[2]:085 (0x55) [ sin16s::x3#0 ] ] - score: 2
+Coalescing zero page register [ zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 ] ] with [ zp[2]:132 (0x84) [ main::sw#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 ] ] with [ zp[2]:083 (0x53) [ print_uint::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 ] ] with [ zp[2]:097 (0x61) [ sin16s::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 ] ] with [ zp[2]:101 (0x65) [ divr16u::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 ] ] with [ zp[2]:103 (0x67) [ divr16u::return#3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 ] ] with [ zp[2]:064 (0x40) [ sin16s::x2#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 ] ] with [ zp[2]:074 (0x4a) [ sin16s::x4#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:041 (0x29) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 ] ] with [ zp[2]:047 (0x2f) [ mul16u::b#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] ] with [ zp[4]:026 (0x1a) [ mul16u::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:124 (0x7c) [ div32u16u::return#0 ] ] with [ zp[4]:128 (0x80) [ sin16s_gen::step#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:124 (0x7c) [ div32u16u::return#0 sin16s_gen::step#0 ] ] with [ zp[4]:117 (0x75) [ div32u16u::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:062 (0x3e) [ mulu16_sel::return#0 ] ] with [ zp[2]:056 (0x38) [ mulu16_sel::return#12 ] ] - score: 1
+Coalescing zero page register [ zp[2]:068 (0x44) [ mulu16_sel::return#2 ] ] with [ zp[2]:070 (0x46) [ sin16s::x3_6#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:076 (0x4c) [ mulu16_sel::return#11 ] ] with [ zp[2]:078 (0x4e) [ sin16s::x5#0 ] ] - score: 1
+Coalescing zero page register [ zp[4]:030 (0x1e) [ mulu16_sel::$0 ] ] with [ zp[4]:034 (0x22) [ mulu16_sel::$1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 ] ] with [ zp[2]:099 (0x63) [ sin16s_gen::$2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 ] ] with [ zp[2]:107 (0x6b) [ sin16s::usinx#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 ] ] with [ zp[2]:105 (0x69) [ div32u16u::quotient_lo#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 ] ] with [ zp[2]:066 (0x42) [ mulu16_sel::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 ] ] with [ zp[2]:072 (0x48) [ mulu16_sel::return#10 ] ] - score: 1
+Coalescing zero page register [ zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 ] ] with [ zp[4]:030 (0x1e) [ mulu16_sel::$0 mulu16_sel::$1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:062 (0x3e) [ mulu16_sel::return#0 mulu16_sel::return#12 ] ] with [ zp[2]:068 (0x44) [ mulu16_sel::return#2 sin16s::x3_6#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:062 (0x3e) [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 ] ] with [ zp[2]:076 (0x4c) [ mulu16_sel::return#11 sin16s::x5#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:062 (0x3e) [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 ] ] with [ zp[2]:080 (0x50) [ sin16s::x5_128#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:020 (0x14) [ print_str::str#3 print_str::str#6 print_str::str#0 ] ] with [ zp[2]:093 (0x5d) [ sin16s_gen::i#2 sin16s_gen::i#1 ] ]
+Coalescing zero page register [ zp[2]:089 (0x59) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 ] ] with [ zp[2]:113 (0x71) [ sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] ]
+Coalescing zero page register [ zp[2]:054 (0x36) [ memset::dst#2 memset::dst#1 ] ] with [ zp[2]:052 (0x34) [ sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ] ]
+Coalescing zero page register [ zp[2]:050 (0x32) [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 ] ] with [ zp[2]:014 (0x0e) [ print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] ]
+Coalescing zero page register [ zp[2]:022 (0x16) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 ] ] with [ zp[2]:016 (0x10) [ divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ] ]
+Coalescing zero page register [ zp[2]:041 (0x29) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 ] ] with [ zp[2]:018 (0x12) [ divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ] ]
+Coalescing zero page register [ zp[2]:115 (0x73) [ div32u16u::quotient_hi#0 ] ] with [ zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 mul16u::a#1 ] ]
+Coalescing zero page register [ zp[4]:058 (0x3a) [ sin16s::$4 ] ] with [ zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ] ]
+Coalescing zero page register [ zp[2]:091 (0x5b) [ sin16s::x1#0 ] ] with [ zp[2]:050 (0x32) [ divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] ]
+Coalescing zero page register [ zp[2]:062 (0x3e) [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 ] ] with [ zp[2]:115 (0x73) [ div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ] ]
+Re-allocated zp[4]:058 (0x3a) to zp[4]:002 (0x02) [ sin16s::$4 mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ] // 3.506367833333333E7
+Re-allocated zp[2]:062 (0x3e) to zp[2]:010 (0x0a) [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ] // 1.6734198614285713E7
+Re-allocated zp[2]:091 (0x5b) to zp[2]:012 (0x0c) [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ] // 131402.3697802198
+Re-allocated zp[2]:022 (0x16) to zp[2]:014 (0x0e) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ] // 119888.31666666665
+Re-allocated zp[2]:041 (0x29) to zp[2]:016 (0x10) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ] // 57435.25
+Re-allocated zp[2]:020 (0x14) to zp[2]:018 (0x12) [ print_str::str#3 print_str::str#6 print_str::str#0 sin16s_gen::i#2 sin16s_gen::i#1 ] // 30364.916666666668
+Re-allocated zp[4]:043 (0x2b) to zp[4]:020 (0x14) [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ] // 11061.5
+Re-allocated zp[2]:054 (0x36) to zp[2]:024 (0x18) [ memset::dst#2 memset::dst#1 sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ] // 9113.000000000002
+Re-allocated zp[2]:089 (0x59) to zp[2]:026 (0x1a) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 sin16s_gen::sintab#2 sin16s_gen::sintab#0 ] // 1274.5523809523809
+Re-allocated zp[4]:109 (0x6d) to zp[4]:028 (0x1c) [ sin16s_gen::x#2 sin16s_gen::x#1 ] // 138.875
+Re-allocated zp[4]:124 (0x7c) to zp[4]:032 (0x20) [ div32u16u::return#0 sin16s_gen::step#0 div32u16u::return#1 ] // 69.5151515151515
+Re-allocated zp[2]:122 (0x7a) to zp[2]:036 (0x24) [ main::st1#2 main::st1#1 ] // 26.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Generates a 16-bit signed sine
-/// @file
-/// Sine Generator functions using only multiplication, addition and bit shifting
-///
-/// Uses a single division for converting the wavelength to a reciprocal.
-/// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
-/// Uses the approximation sin(x) = x - x^/6 + x^/128
-/// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sinusgen16.prg", type="prg", segments="Program"]
@@ -2177,22 +2854,40 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Generates a 16-bit signed sine
+/// @file
+/// Sine Generator functions using only multiplication, addition and bit shifting
+///
+/// Uses a single division for converting the wavelength to a reciprocal.
+/// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
+/// Uses the approximation sin(x) = x - x^/6 + x^/128
+/// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
+  // Global constants and variables
+  // constants
   // PI*2 in u[4.28] format
-  .const PI2_u4f28 = $6487ed51
+  .label PI2_u4f28 = $6487ed51
   // PI in u[4.28] format
-  .const PI_u4f28 = $3243f6a9
+  .label PI_u4f28 = $3243f6a9
   // PI/2 in u[4.28] format
-  .const PI_HALF_u4f28 = $1921fb54
-  .const SIZEOF_INT = 2
+  .label PI_HALF_u4f28 = $1921fb54
+  .label SIZEOF_INT = 2
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = $c
   // Remainder after unsigned 16-bit division
   .label rem16u = $e
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label wavelength = $78
+    // variables
+    // variables-zero-page
     .label sw = $1a
     .label st1 = $24
     // [1] call sin16s_gen
@@ -2307,11 +3002,14 @@ main: {
     jmp __b1
   .segment Data
     sintab1: .fill 2*$78, 0
+  .segment Data
     str: .text "   "
     .byte 0
+  .segment Data
     str1: .text " "
     .byte 0
 }
+  // code segment
 .segment Code
   // sin16s_gen
 // Generate signed (large) unsigned int sine table - on the full -$7fff - $7fff range
@@ -2319,6 +3017,9 @@ main: {
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
 // void sin16s_gen(__zp($1a) int *sintab, unsigned int wavelength)
 sin16s_gen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sin16s_gen__2 = $18
     .label step = $20
     .label sintab = $1a
@@ -2434,9 +3135,15 @@ sin16s_gen: {
     // [21] phi sin16s_gen::i#2 = sin16s_gen::i#1 [phi:sin16s_gen::@4->sin16s_gen::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // [33] call memset
     // [102] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
@@ -2447,10 +3154,15 @@ print_cls: {
     // [34] return 
     rts
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp($12) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = $12
     // [36] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   __b1_from_print_str:
@@ -2491,10 +3203,15 @@ print_str: {
   !:
     jmp __b1_from___b3
 }
+  // code segment
+.segment Code
   // print_sint
 // Print a signed int as HEX
 // void print_sint(__zp($1a) int w)
 print_sint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $1a
     // [42] if(print_sint::w#1<0) goto print_sint::@1 -- vwsz1_lt_0_then_la1 
     lda.z w+1
@@ -2551,11 +3268,16 @@ print_sint: {
     sta.z w+1
     jmp __b2_from___b4
 }
+  // code segment
+.segment Code
   // div32u16u
 // Divide unsigned 32-bit unsigned long dividend with a 16-bit unsigned int divisor
 // The 16-bit unsigned int remainder can be found in rem16u after the division
 // __zp($20) unsigned long div32u16u(unsigned long dividend, unsigned int divisor)
 div32u16u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = $20
     .label quotient_hi = $a
     .label quotient_lo = $10
@@ -2613,12 +3335,17 @@ div32u16u: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // sin16s
 // Calculate signed int sine sin(x)
 // x: unsigned long input u[4.28] in the interval $00000000 - PI2_u4f28
 // result: signed int sin(x) s[0.15] - using the full range  -$7fff - $7fff
 // __zp($18) int sin16s(__zp($14) unsigned long x)
 sin16s: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sin16s__4 = 2
     .label x = $14
     .label return = $18
@@ -2920,14 +3647,19 @@ sin16s: {
     // [101] sin16s::return#5 = (int)sin16s::usinx#1
     jmp __b3_from___b12
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = $18
     // [103] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -2967,10 +3699,15 @@ memset: {
     // [103] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [109] *print_char_cursor#36 = print_char::ch#5 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -2985,10 +3722,15 @@ print_char: {
     // [111] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp($1a) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $1a
     // [112] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -3013,6 +3755,8 @@ print_uint: {
     // [116] return 
     rts
 }
+  // code segment
+.segment Code
   // divr16u
 // Performs division on two 16 bit unsigned ints and an initial remainder
 // Returns the quotient dividend/divisor.
@@ -3020,6 +3764,9 @@ print_uint: {
 // Implemented using simple binary division
 // __zp($10) unsigned int divr16u(__zp($c) unsigned int dividend, unsigned int divisor, __zp($e) unsigned int rem)
 divr16u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label rem = $e
     .label dividend = $c
     .label quotient = $10
@@ -3123,11 +3870,16 @@ divr16u: {
     // [134] return 
     rts
 }
+  // code segment
+.segment Code
   // mulu16_sel
 // Calculate val*val for two unsigned int values - the result is 16 selected bits of the 32-bit result.
 // The select parameter indicates how many of the highest bits of the 32-bit result to skip
 // __zp($a) unsigned int mulu16_sel(__zp($e) unsigned int v1, __zp($10) unsigned int v2, __register(X) char select)
 mulu16_sel: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mulu16_sel__0 = 2
     .label mulu16_sel__1 = 2
     .label v1 = $e
@@ -3169,10 +3921,15 @@ mulu16_sel: {
     // [143] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [145] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -3209,10 +3966,15 @@ print_uchar: {
     // [151] return 
     rts
 }
+  // code segment
+.segment Code
   // mul16u
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
 // __zp(2) unsigned long mul16u(__zp($a) unsigned int a, __zp($10) unsigned int b)
 mul16u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = $a
     .label b = $10
     .label return = 2
@@ -3298,9 +4060,10 @@ mul16u: {
     // [153] phi mul16u::a#2 = mul16u::a#1 [phi:mul16u::@3->mul16u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b5
@@ -3490,6 +4253,192 @@ Removing unreachable instruction rts
 Succesful ASM optimization Pass5UnreachableCodeElimination
 
 FINAL SYMBOL TABLE
+__constant const unsigned long PI2_u4f28 = $6487ed51
+__constant const unsigned long PI_HALF_u4f28 = $1921fb54
+__constant const unsigned long PI_u4f28 = $3243f6a9
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char SIZEOF_INT = 2
+unsigned long div32u16u::dividend
+unsigned int div32u16u::divisor
+unsigned long div32u16u::quotient
+unsigned int div32u16u::quotient_hi
+unsigned int div32u16u::quotient_hi#0 // quotient_hi zp[2]:010 (0x0a) 40.4
+unsigned int div32u16u::quotient_lo
+unsigned int div32u16u::quotient_lo#0 // quotient_lo zp[2]:016 (0x10) 202.0
+unsigned long div32u16u::return
+unsigned long div32u16u::return#0 // return zp[4]:032 (0x20) 22.0
+unsigned long div32u16u::return#1 // return zp[4]:032 (0x20) 37.33333333333333
+char divr16u::$1 // reg byte a 20002.0
+char divr16u::$2 // reg byte a 20002.0
+unsigned int divr16u::dividend
+unsigned int divr16u::dividend#0 // dividend zp[2]:012 (0x0c) 2500.25
+unsigned int divr16u::dividend#3 // dividend zp[2]:012 (0x0c) 4429.142857142857
+unsigned int divr16u::dividend#5 // dividend zp[2]:012 (0x0c) 1001.0
+unsigned int divr16u::divisor
+char divr16u::i
+char divr16u::i#1 // reg byte x 15001.5
+char divr16u::i#2 // reg byte x 1538.6153846153845
+unsigned int divr16u::quotient
+unsigned int divr16u::quotient#1 // quotient zp[2]:016 (0x10) 15001.5
+unsigned int divr16u::quotient#2 // quotient zp[2]:016 (0x10) 10001.0
+unsigned int divr16u::quotient#3 // quotient zp[2]:016 (0x10) 2500.25
+unsigned int divr16u::rem
+unsigned int divr16u::rem#0 // rem zp[2]:014 (0x0e) 7500.75
+unsigned int divr16u::rem#1 // rem zp[2]:014 (0x0e) 20002.0
+unsigned int divr16u::rem#10 // rem zp[2]:014 (0x0e) 1102.0
+unsigned int divr16u::rem#11 // rem zp[2]:014 (0x0e) 10334.666666666666
+unsigned int divr16u::rem#2 // rem zp[2]:014 (0x0e) 20002.0
+unsigned int divr16u::rem#4 // rem zp[2]:014 (0x0e) 202.0
+unsigned int divr16u::rem#5 // rem zp[2]:014 (0x0e) 21003.0
+unsigned int divr16u::rem#6 // rem zp[2]:014 (0x0e) 10001.0
+unsigned int divr16u::return
+unsigned int divr16u::return#0 // return zp[2]:016 (0x10) 4315.0
+unsigned int divr16u::return#2 // return zp[2]:016 (0x10) 202.0
+unsigned int divr16u::return#3 // return zp[2]:016 (0x10) 202.0
+__constant int main::sintab1[$78] = { fill( $78, 0) }
+int *main::st1
+int *main::st1#1 // st1 zp[2]:036 (0x24) 22.0
+int *main::st1#2 // st1 zp[2]:036 (0x24) 4.0
+__constant char main::str[4] = "   "
+__constant char main::str1[2] = " "
+int main::sw
+int main::sw#0 // sw zp[2]:026 (0x1a) 6.6000000000000005
+__constant unsigned int main::wavelength = $78
+char memset::c
+__constant char memset::c#0 = ' ' // c
+char *memset::dst
+char *memset::dst#1 // dst zp[2]:024 (0x18) 2002.0
+char *memset::dst#2 // dst zp[2]:024 (0x18) 1334.6666666666667
+char *memset::end
+__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
+unsigned int memset::num
+__constant unsigned int memset::num#0 = $3e8 // num
+void *memset::return
+void *memset::str
+__constant void *memset::str#0 = (void *)print_screen#0 // str
+char mul16u::$1 // reg byte a 2.0000002E7
+unsigned int mul16u::a
+unsigned int mul16u::a#0 // a zp[2]:010 (0x0a) 36667.33333333333
+unsigned int mul16u::a#1 // a zp[2]:010 (0x0a) 1.0000001E7
+unsigned int mul16u::a#2 // a zp[2]:010 (0x0a) 6683334.166666666
+unsigned int mul16u::b
+unsigned int mul16u::b#0 // b zp[2]:016 (0x10) 10001.0
+unsigned long mul16u::mb
+unsigned long mul16u::mb#0 // mb zp[4]:006 (0x06) 200002.0
+unsigned long mul16u::mb#1 // mb zp[4]:006 (0x06) 2.0000002E7
+unsigned long mul16u::mb#2 // mb zp[4]:006 (0x06) 4300000.571428571
+unsigned long mul16u::res
+unsigned long mul16u::res#1 // res zp[4]:002 (0x02) 2.0000002E7
+unsigned long mul16u::res#2 // res zp[4]:002 (0x02) 5001667.333333333
+unsigned long mul16u::res#6 // res zp[4]:002 (0x02) 1.0000001E7
+unsigned long mul16u::return
+unsigned long mul16u::return#0 // return zp[4]:002 (0x02) 20002.0
+unsigned long mulu16_sel::$0 // zp[4]:002 (0x02) 20002.0
+unsigned long mulu16_sel::$1 // zp[4]:002 (0x02) 20002.0
+unsigned int mulu16_sel::return
+unsigned int mulu16_sel::return#0 // return zp[2]:010 (0x0a) 2002.0
+unsigned int mulu16_sel::return#1 // return_1 zp[2]:014 (0x0e) 2002.0
+unsigned int mulu16_sel::return#10 // return_1 zp[2]:014 (0x0e) 2002.0
+unsigned int mulu16_sel::return#11 // return zp[2]:010 (0x0a) 2002.0
+unsigned int mulu16_sel::return#12 // return zp[2]:010 (0x0a) 2143.714285714286
+unsigned int mulu16_sel::return#2 // return zp[2]:010 (0x0a) 2002.0
+char mulu16_sel::select
+char mulu16_sel::select#5 // reg byte x 1666.8333333333333
+unsigned int mulu16_sel::v1
+unsigned int mulu16_sel::v1#0 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#1 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#2 // v1 zp[2]:014 (0x0e) 2002.0
+unsigned int mulu16_sel::v1#3 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#4 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#5 // v1 zp[2]:014 (0x0e) 15006.0
+unsigned int mulu16_sel::v2
+unsigned int mulu16_sel::v2#0 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#1 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#3 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#4 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#5 // v2 zp[2]:016 (0x10) 7002.5
+char print_char::ch
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#3 // reg byte a 20002.0
+char print_char::ch#4 // reg byte a 20002.0
+char print_char::ch#5 // reg byte a 130004.0
+char *print_char_cursor
+char *print_char_cursor#1 // print_char_cursor zp[2]:012 (0x0c) 2875.0
+char *print_char_cursor#12 // print_char_cursor zp[2]:012 (0x0c) 5000.576923076923
+char *print_char_cursor#20 // print_char_cursor zp[2]:012 (0x0c) 6.6000000000000005
+char *print_char_cursor#36 // print_char_cursor zp[2]:012 (0x0c) 115103.5
+char *print_char_cursor#54 // print_char_cursor zp[2]:012 (0x0c) 44.8
+char *print_char_cursor#58 // print_char_cursor zp[2]:012 (0x0c) 123.0
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+int print_sint::w
+int print_sint::w#0 // w zp[2]:026 (0x1a) 202.0
+int print_sint::w#1 // w zp[2]:026 (0x1a) 52.33333333333333
+int print_sint::w#4 // w zp[2]:026 (0x1a) 202.0
+char *print_str::str
+char *print_str::str#0 // str zp[2]:018 (0x12) 20002.0
+char *print_str::str#3 // str zp[2]:018 (0x12) 10026.25
+char *print_str::str#6 // str zp[2]:018 (0x12) 101.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+unsigned int print_uint::w
+unsigned int print_uint::w#0 // w zp[2]:026 (0x1a) 701.0
+unsigned int rem16u
+unsigned int rem16u#14 // rem16u zp[2]:014 (0x0e) 220.39999999999998
+unsigned long sin16s::$4 // zp[4]:002 (0x02) 2002.0
+char sin16s::isUpper
+char sin16s::isUpper#2 // reg byte y 30.333333333333332
+int sin16s::return
+int sin16s::return#0 // return zp[2]:024 (0x18) 202.0
+int sin16s::return#1 // return zp[2]:024 (0x18) 701.0
+int sin16s::return#5 // return zp[2]:024 (0x18) 2002.0
+int sin16s::sinx
+int sin16s::sinx#1 // sinx zp[2]:024 (0x18) 2002.0
+unsigned int sin16s::usinx
+unsigned int sin16s::usinx#0 // usinx zp[2]:024 (0x18) 166.83333333333334
+unsigned int sin16s::usinx#1 // usinx zp[2]:024 (0x18) 500.5
+unsigned long sin16s::x
+unsigned long sin16s::x#0 // x zp[4]:020 (0x14) 1552.0
+unsigned long sin16s::x#1 // x zp[4]:020 (0x14) 2002.0
+unsigned long sin16s::x#2 // x zp[4]:020 (0x14) 2002.0
+unsigned long sin16s::x#4 // x zp[4]:020 (0x14) 2502.5
+unsigned long sin16s::x#6 // x zp[4]:020 (0x14) 3003.0
+unsigned int sin16s::x1
+unsigned int sin16s::x1#0 // x1 zp[2]:012 (0x0c) 318.5
+unsigned int sin16s::x2
+unsigned int sin16s::x2#0 // x2 zp[2]:014 (0x0e) 2002.0
+unsigned int sin16s::x3
+unsigned int sin16s::x3#0 // x3 zp[2]:014 (0x0e) 500.5
+unsigned int sin16s::x3_6
+unsigned int sin16s::x3_6#0 // x3_6 zp[2]:010 (0x0a) 2002.0
+unsigned int sin16s::x4
+unsigned int sin16s::x4#0 // x4 zp[2]:014 (0x0e) 2002.0
+unsigned int sin16s::x5
+unsigned int sin16s::x5#0 // x5 zp[2]:010 (0x0a) 2002.0
+unsigned int sin16s::x5_128
+unsigned int sin16s::x5_128#0 // x5_128 zp[2]:010 (0x0a) 2002.0
+int sin16s_gen::$2 // zp[2]:024 (0x18) 202.0
+unsigned int sin16s_gen::i
+unsigned int sin16s_gen::i#1 // i zp[2]:018 (0x12) 202.0
+unsigned int sin16s_gen::i#2 // i zp[2]:018 (0x12) 33.666666666666664
+int *sin16s_gen::sintab
+int *sin16s_gen::sintab#0 // sintab zp[2]:026 (0x1a) 67.33333333333333
+int *sin16s_gen::sintab#2 // sintab zp[2]:026 (0x1a) 43.285714285714285
+unsigned long sin16s_gen::step
+unsigned long sin16s_gen::step#0 // step zp[4]:032 (0x20) 10.181818181818182
+unsigned int sin16s_gen::wavelength
+unsigned long sin16s_gen::x
+unsigned long sin16s_gen::x#1 // x zp[4]:028 (0x1c) 101.0
+unsigned long sin16s_gen::x#2 // x zp[4]:028 (0x1c) 37.875
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -3497,15 +4446,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 19169
 
-  // File Comments
-// Generates a 16-bit signed sine
-/// @file
-/// Sine Generator functions using only multiplication, addition and bit shifting
-///
-/// Uses a single division for converting the wavelength to a reciprocal.
-/// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
-/// Uses the approximation sin(x) = x - x^/6 + x^/128
-/// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="sinusgen16.prg", type="prg", segments="Program"]
@@ -3515,22 +4455,40 @@ Score: 19169
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Generates a 16-bit signed sine
+/// @file
+/// Sine Generator functions using only multiplication, addition and bit shifting
+///
+/// Uses a single division for converting the wavelength to a reciprocal.
+/// Generates sine using the series sin(x) = x - x^/3! + x^-5! - x^7/7! ...
+/// Uses the approximation sin(x) = x - x^/6 + x^/128
+/// Optimization possibility: Use symmetries when generating sine tables. wavelength%2==0 -> mirror symmetry over PI, wavelength%4==0 -> mirror symmetry over PI/2.
+  // Global constants and variables
+  // constants
   // PI*2 in u[4.28] format
-  .const PI2_u4f28 = $6487ed51
+  .label PI2_u4f28 = $6487ed51
   // PI in u[4.28] format
-  .const PI_u4f28 = $3243f6a9
+  .label PI_u4f28 = $3243f6a9
   // PI/2 in u[4.28] format
-  .const PI_HALF_u4f28 = $1921fb54
-  .const SIZEOF_INT = 2
+  .label PI_HALF_u4f28 = $1921fb54
+  .label SIZEOF_INT = 2
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = $c
   // Remainder after unsigned 16-bit division
   .label rem16u = $e
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label wavelength = $78
+    // variables
+    // variables-zero-page
     .label sw = $1a
     .label st1 = $24
     // sin16s_gen(sintab1, wavelength)
@@ -3631,11 +4589,14 @@ main: {
     jmp __b1
   .segment Data
     sintab1: .fill 2*$78, 0
+  .segment Data
     str: .text "   "
     .byte 0
+  .segment Data
     str1: .text " "
     .byte 0
 }
+  // code segment
 .segment Code
   // sin16s_gen
 // Generate signed (large) unsigned int sine table - on the full -$7fff - $7fff range
@@ -3643,6 +4604,9 @@ main: {
 // wavelength - the number of sine points in a total sine wavelength (the size of the table)
 // void sin16s_gen(__zp($1a) int *sintab, unsigned int wavelength)
 sin16s_gen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sin16s_gen__2 = $18
     .label step = $20
     .label sintab = $1a
@@ -3755,9 +4719,15 @@ sin16s_gen: {
     // [21] phi sin16s_gen::i#2 = sin16s_gen::i#1 [phi:sin16s_gen::@4->sin16s_gen::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // memset(print_screen, ' ', 1000)
     // [33] call memset
     // [102] phi from print_cls to memset [phi:print_cls->memset]
@@ -3767,10 +4737,15 @@ print_cls: {
     // [34] return 
     rts
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp($12) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = $12
     // [36] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
     // [36] phi print_char_cursor#1 = print_char_cursor#58 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
@@ -3807,10 +4782,15 @@ print_str: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_sint
 // Print a signed int as HEX
 // void print_sint(__zp($1a) int w)
 print_sint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $1a
     // if(w<0)
     // [42] if(print_sint::w#1<0) goto print_sint::@1 -- vwsz1_lt_0_then_la1 
@@ -3859,11 +4839,16 @@ print_sint: {
     sta.z w+1
     jmp __b2
 }
+  // code segment
+.segment Code
   // div32u16u
 // Divide unsigned 32-bit unsigned long dividend with a 16-bit unsigned int divisor
 // The 16-bit unsigned int remainder can be found in rem16u after the division
 // __zp($20) unsigned long div32u16u(unsigned long dividend, unsigned int divisor)
 div32u16u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = $20
     .label quotient_hi = $a
     .label quotient_lo = $10
@@ -3918,12 +4903,17 @@ div32u16u: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // sin16s
 // Calculate signed int sine sin(x)
 // x: unsigned long input u[4.28] in the interval $00000000 - PI2_u4f28
 // result: signed int sin(x) s[0.15] - using the full range  -$7fff - $7fff
 // __zp($18) int sin16s(__zp($14) unsigned long x)
 sin16s: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sin16s__4 = 2
     .label x = $14
     .label return = $18
@@ -4214,14 +5204,19 @@ sin16s: {
     // sin16s::@12
     // [101] sin16s::return#5 = (int)sin16s::usinx#1
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = $18
     // [103] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [103] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -4260,10 +5255,15 @@ memset: {
     // [103] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [109] *print_char_cursor#36 = print_char::ch#5 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -4279,10 +5279,15 @@ print_char: {
     // [111] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp($1a) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = $1a
     // print_uchar(BYTE1(w))
     // [112] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
@@ -4304,6 +5309,8 @@ print_uint: {
     // [116] return 
     rts
 }
+  // code segment
+.segment Code
   // divr16u
 // Performs division on two 16 bit unsigned ints and an initial remainder
 // Returns the quotient dividend/divisor.
@@ -4311,6 +5318,9 @@ print_uint: {
 // Implemented using simple binary division
 // __zp($10) unsigned int divr16u(__zp($c) unsigned int dividend, unsigned int divisor, __zp($e) unsigned int rem)
 divr16u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label rem = $e
     .label dividend = $c
     .label quotient = $10
@@ -4408,11 +5418,16 @@ divr16u: {
     // [134] return 
     rts
 }
+  // code segment
+.segment Code
   // mulu16_sel
 // Calculate val*val for two unsigned int values - the result is 16 selected bits of the 32-bit result.
 // The select parameter indicates how many of the highest bits of the 32-bit result to skip
 // __zp($a) unsigned int mulu16_sel(__zp($e) unsigned int v1, __zp($10) unsigned int v2, __register(X) char select)
 mulu16_sel: {
+    // constants
+    // variables
+    // variables-zero-page
     .label mulu16_sel__0 = 2
     .label mulu16_sel__1 = 2
     .label v1 = $e
@@ -4454,10 +5469,15 @@ mulu16_sel: {
     // [143] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [145] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -4493,10 +5513,15 @@ print_uchar: {
     // [151] return 
     rts
 }
+  // code segment
+.segment Code
   // mul16u
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
 // __zp(2) unsigned long mul16u(__zp($a) unsigned int a, __zp($10) unsigned int b)
 mul16u: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = $a
     .label b = $10
     .label return = 2
@@ -4578,25 +5603,141 @@ mul16u: {
     // [153] phi mul16u::a#2 = mul16u::a#1 [phi:mul16u::@3->mul16u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int div32u16u::quotient_hi#0 // quotient_hi zp[2]:010 (0x0a) 40.4
+unsigned int div32u16u::quotient_lo#0 // quotient_lo zp[2]:016 (0x10) 202.0
+unsigned long div32u16u::return#0 // return zp[4]:032 (0x20) 22.0
+unsigned long div32u16u::return#1 // return zp[4]:032 (0x20) 37.33333333333333
+char divr16u::$1 // reg byte a 20002.0
+char divr16u::$2 // reg byte a 20002.0
+unsigned int divr16u::dividend#0 // dividend zp[2]:012 (0x0c) 2500.25
+unsigned int divr16u::dividend#3 // dividend zp[2]:012 (0x0c) 4429.142857142857
+unsigned int divr16u::dividend#5 // dividend zp[2]:012 (0x0c) 1001.0
+char divr16u::i#1 // reg byte x 15001.5
+char divr16u::i#2 // reg byte x 1538.6153846153845
+unsigned int divr16u::quotient#1 // quotient zp[2]:016 (0x10) 15001.5
+unsigned int divr16u::quotient#2 // quotient zp[2]:016 (0x10) 10001.0
+unsigned int divr16u::quotient#3 // quotient zp[2]:016 (0x10) 2500.25
+unsigned int divr16u::rem#0 // rem zp[2]:014 (0x0e) 7500.75
+unsigned int divr16u::rem#1 // rem zp[2]:014 (0x0e) 20002.0
+unsigned int divr16u::rem#10 // rem zp[2]:014 (0x0e) 1102.0
+unsigned int divr16u::rem#11 // rem zp[2]:014 (0x0e) 10334.666666666666
+unsigned int divr16u::rem#2 // rem zp[2]:014 (0x0e) 20002.0
+unsigned int divr16u::rem#4 // rem zp[2]:014 (0x0e) 202.0
+unsigned int divr16u::rem#5 // rem zp[2]:014 (0x0e) 21003.0
+unsigned int divr16u::rem#6 // rem zp[2]:014 (0x0e) 10001.0
+unsigned int divr16u::return#0 // return zp[2]:016 (0x10) 4315.0
+unsigned int divr16u::return#2 // return zp[2]:016 (0x10) 202.0
+unsigned int divr16u::return#3 // return zp[2]:016 (0x10) 202.0
+int *main::st1#1 // st1 zp[2]:036 (0x24) 22.0
+int *main::st1#2 // st1 zp[2]:036 (0x24) 4.0
+int main::sw#0 // sw zp[2]:026 (0x1a) 6.6000000000000005
+char *memset::dst#1 // dst zp[2]:024 (0x18) 2002.0
+char *memset::dst#2 // dst zp[2]:024 (0x18) 1334.6666666666667
+char mul16u::$1 // reg byte a 2.0000002E7
+unsigned int mul16u::a#0 // a zp[2]:010 (0x0a) 36667.33333333333
+unsigned int mul16u::a#1 // a zp[2]:010 (0x0a) 1.0000001E7
+unsigned int mul16u::a#2 // a zp[2]:010 (0x0a) 6683334.166666666
+unsigned int mul16u::b#0 // b zp[2]:016 (0x10) 10001.0
+unsigned long mul16u::mb#0 // mb zp[4]:006 (0x06) 200002.0
+unsigned long mul16u::mb#1 // mb zp[4]:006 (0x06) 2.0000002E7
+unsigned long mul16u::mb#2 // mb zp[4]:006 (0x06) 4300000.571428571
+unsigned long mul16u::res#1 // res zp[4]:002 (0x02) 2.0000002E7
+unsigned long mul16u::res#2 // res zp[4]:002 (0x02) 5001667.333333333
+unsigned long mul16u::res#6 // res zp[4]:002 (0x02) 1.0000001E7
+unsigned long mul16u::return#0 // return zp[4]:002 (0x02) 20002.0
+unsigned long mulu16_sel::$0 // zp[4]:002 (0x02) 20002.0
+unsigned long mulu16_sel::$1 // zp[4]:002 (0x02) 20002.0
+unsigned int mulu16_sel::return#0 // return zp[2]:010 (0x0a) 2002.0
+unsigned int mulu16_sel::return#1 // return_1 zp[2]:014 (0x0e) 2002.0
+unsigned int mulu16_sel::return#10 // return_1 zp[2]:014 (0x0e) 2002.0
+unsigned int mulu16_sel::return#11 // return zp[2]:010 (0x0a) 2002.0
+unsigned int mulu16_sel::return#12 // return zp[2]:010 (0x0a) 2143.714285714286
+unsigned int mulu16_sel::return#2 // return zp[2]:010 (0x0a) 2002.0
+char mulu16_sel::select#5 // reg byte x 1666.8333333333333
+unsigned int mulu16_sel::v1#0 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#1 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#2 // v1 zp[2]:014 (0x0e) 2002.0
+unsigned int mulu16_sel::v1#3 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#4 // v1 zp[2]:014 (0x0e) 1001.0
+unsigned int mulu16_sel::v1#5 // v1 zp[2]:014 (0x0e) 15006.0
+unsigned int mulu16_sel::v2#0 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#1 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#3 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#4 // v2 zp[2]:016 (0x10) 2002.0
+unsigned int mulu16_sel::v2#5 // v2 zp[2]:016 (0x10) 7002.5
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#3 // reg byte a 20002.0
+char print_char::ch#4 // reg byte a 20002.0
+char print_char::ch#5 // reg byte a 130004.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:012 (0x0c) 2875.0
+char *print_char_cursor#12 // print_char_cursor zp[2]:012 (0x0c) 5000.576923076923
+char *print_char_cursor#20 // print_char_cursor zp[2]:012 (0x0c) 6.6000000000000005
+char *print_char_cursor#36 // print_char_cursor zp[2]:012 (0x0c) 115103.5
+char *print_char_cursor#54 // print_char_cursor zp[2]:012 (0x0c) 44.8
+char *print_char_cursor#58 // print_char_cursor zp[2]:012 (0x0c) 123.0
+int print_sint::w#0 // w zp[2]:026 (0x1a) 202.0
+int print_sint::w#1 // w zp[2]:026 (0x1a) 52.33333333333333
+int print_sint::w#4 // w zp[2]:026 (0x1a) 202.0
+char *print_str::str#0 // str zp[2]:018 (0x12) 20002.0
+char *print_str::str#3 // str zp[2]:018 (0x12) 10026.25
+char *print_str::str#6 // str zp[2]:018 (0x12) 101.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+unsigned int print_uint::w#0 // w zp[2]:026 (0x1a) 701.0
+unsigned int rem16u#14 // rem16u zp[2]:014 (0x0e) 220.39999999999998
+unsigned long sin16s::$4 // zp[4]:002 (0x02) 2002.0
+char sin16s::isUpper#2 // reg byte y 30.333333333333332
+int sin16s::return#0 // return zp[2]:024 (0x18) 202.0
+int sin16s::return#1 // return zp[2]:024 (0x18) 701.0
+int sin16s::return#5 // return zp[2]:024 (0x18) 2002.0
+int sin16s::sinx#1 // sinx zp[2]:024 (0x18) 2002.0
+unsigned int sin16s::usinx#0 // usinx zp[2]:024 (0x18) 166.83333333333334
+unsigned int sin16s::usinx#1 // usinx zp[2]:024 (0x18) 500.5
+unsigned long sin16s::x#0 // x zp[4]:020 (0x14) 1552.0
+unsigned long sin16s::x#1 // x zp[4]:020 (0x14) 2002.0
+unsigned long sin16s::x#2 // x zp[4]:020 (0x14) 2002.0
+unsigned long sin16s::x#4 // x zp[4]:020 (0x14) 2502.5
+unsigned long sin16s::x#6 // x zp[4]:020 (0x14) 3003.0
+unsigned int sin16s::x1#0 // x1 zp[2]:012 (0x0c) 318.5
+unsigned int sin16s::x2#0 // x2 zp[2]:014 (0x0e) 2002.0
+unsigned int sin16s::x3#0 // x3 zp[2]:014 (0x0e) 500.5
+unsigned int sin16s::x3_6#0 // x3_6 zp[2]:010 (0x0a) 2002.0
+unsigned int sin16s::x4#0 // x4 zp[2]:014 (0x0e) 2002.0
+unsigned int sin16s::x5#0 // x5 zp[2]:010 (0x0a) 2002.0
+unsigned int sin16s::x5_128#0 // x5_128 zp[2]:010 (0x0a) 2002.0
+int sin16s_gen::$2 // zp[2]:024 (0x18) 202.0
+unsigned int sin16s_gen::i#1 // i zp[2]:018 (0x12) 202.0
+unsigned int sin16s_gen::i#2 // i zp[2]:018 (0x12) 33.666666666666664
+int *sin16s_gen::sintab#0 // sintab zp[2]:026 (0x1a) 67.33333333333333
+int *sin16s_gen::sintab#2 // sintab zp[2]:026 (0x1a) 43.285714285714285
+unsigned long sin16s_gen::step#0 // step zp[4]:032 (0x20) 10.181818181818182
+unsigned long sin16s_gen::x#1 // x zp[4]:028 (0x1c) 101.0
+unsigned long sin16s_gen::x#2 // x zp[4]:028 (0x1c) 37.875
 
-zp[2]:36 [ main::st1#2 main::st1#1 ]
-zp[4]:28 [ sin16s_gen::x#2 sin16s_gen::x#1 ]
-zp[2]:18 [ print_str::str#3 print_str::str#6 print_str::str#0 sin16s_gen::i#2 sin16s_gen::i#1 ]
-zp[2]:26 [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 sin16s_gen::sintab#2 sin16s_gen::sintab#0 ]
-zp[4]:20 [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ]
-zp[2]:24 [ memset::dst#2 memset::dst#1 sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ]
-zp[2]:14 [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ]
-zp[2]:16 [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ]
-zp[4]:6 [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ]
-zp[4]:32 [ div32u16u::return#0 sin16s_gen::step#0 div32u16u::return#1 ]
-zp[4]:2 [ sin16s::$4 mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ]
-zp[2]:12 [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ]
-zp[2]:10 [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
+zp[2]:036 (0x24) [ main::st1#2 main::st1#1 ]
+zp[4]:028 (0x1c) [ sin16s_gen::x#2 sin16s_gen::x#1 ]
+zp[2]:018 (0x12) [ print_str::str#3 print_str::str#6 print_str::str#0 sin16s_gen::i#2 sin16s_gen::i#1 ]
+zp[2]:026 (0x1a) [ print_sint::w#4 print_sint::w#0 print_sint::w#1 main::sw#0 print_uint::w#0 sin16s_gen::sintab#2 sin16s_gen::sintab#0 ]
+zp[4]:020 (0x14) [ sin16s::x#6 sin16s::x#4 sin16s::x#0 sin16s::x#1 sin16s::x#2 ]
+zp[2]:024 (0x18) [ memset::dst#2 memset::dst#1 sin16s::return#1 sin16s::return#5 sin16s::sinx#1 sin16s::usinx#1 sin16s::return#0 sin16s_gen::$2 sin16s::usinx#0 ]
+zp[2]:014 (0x0e) [ mulu16_sel::v1#5 mulu16_sel::v1#4 mulu16_sel::v1#0 mulu16_sel::v1#1 mulu16_sel::v1#2 mulu16_sel::v1#3 sin16s::x3#0 sin16s::x2#0 sin16s::x4#0 mulu16_sel::return#1 mulu16_sel::return#10 divr16u::rem#5 divr16u::rem#10 divr16u::rem#4 divr16u::rem#11 divr16u::rem#6 divr16u::rem#0 divr16u::rem#1 divr16u::rem#2 rem16u#14 ]
+zp[2]:016 (0x10) [ mulu16_sel::v2#5 mulu16_sel::v2#4 mulu16_sel::v2#0 mulu16_sel::v2#1 mulu16_sel::v2#3 mul16u::b#0 divr16u::quotient#3 divr16u::return#0 divr16u::quotient#1 divr16u::quotient#2 divr16u::return#2 divr16u::return#3 div32u16u::quotient_lo#0 ]
+zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#0 mul16u::mb#1 ]
+zp[4]:032 (0x20) [ div32u16u::return#0 sin16s_gen::step#0 div32u16u::return#1 ]
+zp[4]:002 (0x02) [ sin16s::$4 mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#0 mulu16_sel::$0 mulu16_sel::$1 ]
+zp[2]:012 (0x0c) [ sin16s::x1#0 divr16u::dividend#3 divr16u::dividend#5 divr16u::dividend#0 print_char_cursor#36 print_char_cursor#58 print_char_cursor#54 print_char_cursor#20 print_char_cursor#1 print_char_cursor#12 ]
+zp[2]:010 (0x0a) [ mulu16_sel::return#0 mulu16_sel::return#12 mulu16_sel::return#2 sin16s::x3_6#0 mulu16_sel::return#11 sin16s::x5#0 sin16s::x5_128#0 div32u16u::quotient_hi#0 mul16u::a#2 mul16u::a#0 mul16u::a#1 ]
 
 Maximum zeropage register consumed: 36 (0x24)
+
+

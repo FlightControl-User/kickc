@@ -85,6 +85,28 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *BG_COLOR = (char *)$d020
+__constant char *RASTER = (char *)$d012
+bool loop::$1
+char loop::i
+char loop::i#0
+char loop::i#1
+char loop::i#2
+bool main::$0
+bool main::$1
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+__constant char *main::zpCode = (char *)&zpLoop
+__constant char zpCodeData[] = kickasm {{ .segmentout [segments="ZpCode"]
+ }}
+bool zpLoop::$1
+char zpLoop::i
+char zpLoop::i#0
+char zpLoop::i#1
+char zpLoop::i#2
 
 Adding number conversion cast (unumber) $14 in main::$0 = main::i#2 < $14
 Adding number conversion cast (unumber) $ff in main::$1 = *RASTER != $ff
@@ -152,7 +174,9 @@ Adding NOP phi() at start of main::@5
 Adding NOP phi() at start of main::@6
 Adding NOP phi() at start of loop
 CALL GRAPH
+Calls in [zpLoop] to 
 Calls in [main] to loop:13 zpLoop:15 
+Calls in [loop] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [6] zpLoop::i#3 = zpLoop::i#1
@@ -231,6 +255,15 @@ loop::@return: scope:[loop]  from loop::@1
 null depth in calling loop Loop head: main::@3 tails: main::@6 blocks: main::@6 main::@5 main::@4 main::@3  in scope zpLoop
 
 VARIABLE REGISTER WEIGHTS
+char loop::i
+char loop::i#1 // 15001.5
+char loop::i#2 // 10001.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 18.333333333333332
+char zpLoop::i
+char zpLoop::i#1 // 1501.5
+char zpLoop::i#2 // 1001.0
 
 Initial phi equivalence classes
 [ zpLoop::i#2 zpLoop::i#1 ]
@@ -240,25 +273,25 @@ Complete equivalence classes
 [ zpLoop::i#2 zpLoop::i#1 ]
 [ main::i#2 main::i#1 ]
 [ loop::i#2 loop::i#1 ]
-Allocated zp[1]:2 [ loop::i#2 loop::i#1 ]
-Allocated zp[1]:3 [ zpLoop::i#2 zpLoop::i#1 ]
-Allocated zp[1]:4 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ loop::i#2 loop::i#1 ] // 25002.5
+Allocated to zp[1]:003 (0x03) [ zpLoop::i#2 zpLoop::i#1 ] // 2502.5
+Allocated to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 40.33333333333333
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [9] if(*RASTER!=$ff) goto main::@3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [14] *BG_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [15] main::zpCode[main::i#2] = zpCodeData[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
 Statement [9] if(*RASTER!=$ff) goto main::@3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [14] *BG_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [15] main::zpCode[main::i#2] = zpCodeData[main::i#2] [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:3 [ zpLoop::i#2 zpLoop::i#1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::i#2 main::i#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ loop::i#2 loop::i#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ zpLoop::i#2 zpLoop::i#1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::i#2 main::i#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ loop::i#2 loop::i#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [loop] 25,002.5: zp[1]:2 [ loop::i#2 loop::i#1 ] 
-Uplift Scope [zpLoop] 2,502.5: zp[1]:3 [ zpLoop::i#2 zpLoop::i#1 ] 
-Uplift Scope [main] 40.33: zp[1]:4 [ main::i#2 main::i#1 ] 
+Uplift Scope [loop] 25,002.5: zp[1]:002 (0x02) [ loop::i#2 loop::i#1 ] 
+Uplift Scope [zpLoop] 2,502.5: zp[1]:003 (0x03) [ zpLoop::i#2 zpLoop::i#1 ] 
+Uplift Scope [main] 40.33: zp[1]:004 (0x04) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [loop] best 4094 combination reg byte x [ loop::i#2 loop::i#1 ] 
@@ -267,10 +300,6 @@ Uplifting [main] best 3884 combination reg byte x [ main::i#2 main::i#1 ]
 Uplifting [] best 3884 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example showing how to use KickAsm segments to compile meant to be transfered to zeropage before execution.
-// The linker-file defines the ZpCode segment to be on zeropage and does not include it directly in the PRG-file (by excluding it from the Program segment).
-// Instead the compiled code is added as an array of chars in "normal" memory - and transferred to zeropage at the start of the program
   // Upstart
   .file [name="zpcode.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -283,12 +312,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Code
 
 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to use KickAsm segments to compile meant to be transfered to zeropage before execution.
+// The linker-file defines the ZpCode segment to be on zeropage and does not include it directly in the PRG-file (by excluding it from the Program segment).
+// Instead the compiled code is added as an array of chars in "normal" memory - and transferred to zeropage at the start of the program
+  // Global constants and variables
+  // constants
   .label RASTER = $d012
   .label BG_COLOR = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment ZpCode
   // zpLoop
+// void zpLoop()
 zpLoop: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from zpLoop to zpLoop::@1 [phi:zpLoop->zpLoop::@1]
   __b1_from_zpLoop:
     // [1] phi zpLoop::i#2 = 0 [phi:zpLoop->zpLoop::@1#0] -- vbuxx=vbuc1 
@@ -313,11 +355,16 @@ zpLoop: {
     // [5] return 
     rts
 }
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // Transfer ZP-code to zeropage
     .label zpCode = zpLoop
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [7] phi from main to main::@1 [phi:main->main::@1]
@@ -376,9 +423,15 @@ main: {
     // [7] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // loop
 // Code in "normal" memory
+// void loop()
 loop: {
+    // constants
+    // variables
+    // variables-zero-page
     // [18] phi from loop to loop::@1 [phi:loop->loop::@1]
   __b1_from_loop:
     // [18] phi loop::i#2 = 0 [phi:loop->loop::@1#0] -- vbuxx=vbuc1 
@@ -403,12 +456,13 @@ loop: {
     // [22] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // Array containing the zeropage code to be transferred to zeropage before execution
 zpCodeData:
 .segmentout [segments="ZpCode"]
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -445,6 +499,20 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *BG_COLOR = (char *) 53280
+__constant char *RASTER = (char *) 53266
+char loop::i
+char loop::i#1 // reg byte x 15001.5
+char loop::i#2 // reg byte x 10001.0
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
+__constant char *main::zpCode = (char *)&zpLoop
+__constant char zpCodeData[] = kickasm {{ .segmentout [segments="ZpCode"]
+ }}
+char zpLoop::i
+char zpLoop::i#1 // reg byte x 1501.5
+char zpLoop::i#2 // reg byte x 1001.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -452,10 +520,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 2771
 
-  // File Comments
-// Example showing how to use KickAsm segments to compile meant to be transfered to zeropage before execution.
-// The linker-file defines the ZpCode segment to be on zeropage and does not include it directly in the PRG-file (by excluding it from the Program segment).
-// Instead the compiled code is added as an array of chars in "normal" memory - and transferred to zeropage at the start of the program
   // Upstart
   .file [name="zpcode.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -468,12 +532,25 @@ Score: 2771
 .segment Code
 
 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to use KickAsm segments to compile meant to be transfered to zeropage before execution.
+// The linker-file defines the ZpCode segment to be on zeropage and does not include it directly in the PRG-file (by excluding it from the Program segment).
+// Instead the compiled code is added as an array of chars in "normal" memory - and transferred to zeropage at the start of the program
+  // Global constants and variables
+  // constants
   .label RASTER = $d012
   .label BG_COLOR = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment ZpCode
   // zpLoop
+// void zpLoop()
 zpLoop: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from zpLoop to zpLoop::@1 [phi:zpLoop->zpLoop::@1]
     // [1] phi zpLoop::i#2 = 0 [phi:zpLoop->zpLoop::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -495,11 +572,16 @@ zpLoop: {
     // [5] return 
     rts
 }
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     // Transfer ZP-code to zeropage
     .label zpCode = zpLoop
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -552,9 +634,15 @@ main: {
     // [7] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // loop
 // Code in "normal" memory
+// void loop()
 loop: {
+    // constants
+    // variables
+    // variables-zero-page
     // [18] phi from loop to loop::@1 [phi:loop->loop::@1]
     // [18] phi loop::i#2 = 0 [phi:loop->loop::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -576,15 +664,24 @@ loop: {
     // [22] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // Array containing the zeropage code to be transferred to zeropage before execution
 zpCodeData:
 .segmentout [segments="ZpCode"]
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char loop::i#1 // reg byte x 15001.5
+char loop::i#2 // reg byte x 10001.0
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 18.333333333333332
+char zpLoop::i#1 // reg byte x 1501.5
+char zpLoop::i#2 // reg byte x 1001.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

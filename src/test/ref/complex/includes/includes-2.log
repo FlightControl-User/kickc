@@ -42,6 +42,17 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char *STR = "camelot!"
+unsigned int main::$0
+unsigned int strlen::return
+unsigned int strlen::return#0
+unsigned int strlen::return#1
+unsigned int strlen::return#2
+unsigned int strlen::return#3
+unsigned int strlen::return#4
+char *strlen::str
+char *strlen::str#0
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = (char)main::$0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -83,6 +94,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of strlen
 CALL GRAPH
 Calls in [main] to strlen:1 
+Calls in [strlen] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -113,6 +125,8 @@ strlen::@return: scope:[strlen]  from strlen
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int strlen::return
+char *strlen::str
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -129,8 +143,6 @@ Uplifting [main] best 60 combination
 Uplifting [] best 60 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Includes a local file with the same name as a system library
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="includes-2.prg", type="prg", segments="Program"]
@@ -140,11 +152,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Includes a local file with the same name as a system library
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call strlen
     // [4] phi from main to strlen [phi:main->strlen]
   strlen_from_main:
@@ -161,18 +184,24 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // strlen
 // A local stdlib include file
 // unsigned int strlen(char *str)
 strlen: {
+    // constants
     .label return = 'x'
+    // variables
+    // variables-zero-page
     jmp __breturn
     // strlen::@return
   __breturn:
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -186,6 +215,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+unsigned int strlen::return
+__constant unsigned int strlen::return#0 = 'x' // return
+char *strlen::str
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -193,8 +226,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Includes a local file with the same name as a system library
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="includes-2.prg", type="prg", segments="Program"]
@@ -204,11 +235,22 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Includes a local file with the same name as a system library
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // strlen(STR)
     // [1] call strlen
     // [4] phi from main to strlen [phi:main->strlen]
@@ -223,19 +265,27 @@ main: {
     // [3] return 
     rts
 }
+  // code segment
+.segment Code
   // strlen
 // A local stdlib include file
 // unsigned int strlen(char *str)
 strlen: {
+    // constants
     .label return = 'x'
+    // variables
+    // variables-zero-page
     // strlen::@return
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

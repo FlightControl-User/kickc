@@ -84,6 +84,53 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d021
+__constant char * const BORDER_COLOR = (char *)$d020
+char main::$2
+char main::$3
+unsigned int main::kaputt
+unsigned int main::kaputt#0
+unsigned long main::result
+unsigned long main::result#0
+bool mul16u::$0
+number mul16u::$1
+bool mul16u::$2
+bool mul16u::$3
+unsigned long mul16u::$4
+unsigned int mul16u::$5
+unsigned long mul16u::$6
+unsigned int mul16u::a
+unsigned int mul16u::a#0
+unsigned int mul16u::a#1
+unsigned int mul16u::a#2
+unsigned int mul16u::a#3
+unsigned int mul16u::a#4
+unsigned int mul16u::a#5
+unsigned int mul16u::a#6
+unsigned int mul16u::b
+unsigned int mul16u::b#0
+unsigned int mul16u::b#1
+unsigned long mul16u::mb
+unsigned long mul16u::mb#0
+unsigned long mul16u::mb#1
+unsigned long mul16u::mb#2
+unsigned long mul16u::mb#3
+unsigned long mul16u::mb#4
+unsigned long mul16u::mb#5
+unsigned long mul16u::res
+unsigned long mul16u::res#0
+unsigned long mul16u::res#1
+unsigned long mul16u::res#2
+unsigned long mul16u::res#3
+unsigned long mul16u::res#4
+unsigned long mul16u::res#5
+unsigned long mul16u::res#6
+unsigned long mul16u::return
+unsigned long mul16u::return#0
+unsigned long mul16u::return#1
+unsigned long mul16u::return#2
+unsigned long mul16u::return#3
+unsigned long mul16u::return#4
 
 Adding number conversion cast (unumber) 0 in mul16u::$0 = mul16u::a#2 != 0
 Adding number conversion cast (unumber) 1 in mul16u::$1 = mul16u::a#3 & 1
@@ -159,6 +206,7 @@ Adding NOP phi() at start of mul16u
 Adding NOP phi() at start of mul16u::@3
 CALL GRAPH
 Calls in [main] to mul16u:1 
+Calls in [mul16u] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [18] mul16u::res#9 = mul16u::res#1
@@ -222,6 +270,26 @@ mul16u::@3: scope:[mul16u]  from mul16u::@2 mul16u::@4
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$2 // 4.0
+char main::$3 // 4.0
+unsigned int main::kaputt
+unsigned int main::kaputt#0 // 2.0
+unsigned long main::result
+unsigned long main::result#0 // 4.0
+char mul16u::$1 // 202.0
+unsigned int mul16u::a
+unsigned int mul16u::a#0 // 101.0
+unsigned int mul16u::a#2 // 67.33333333333333
+unsigned int mul16u::b
+unsigned long mul16u::mb
+unsigned long mul16u::mb#1 // 202.0
+unsigned long mul16u::mb#2 // 43.285714285714285
+unsigned long mul16u::res
+unsigned long mul16u::res#1 // 202.0
+unsigned long mul16u::res#2 // 50.83333333333333
+unsigned long mul16u::res#6 // 101.0
+unsigned long mul16u::return
+unsigned long mul16u::return#2 // 4.0
 
 Initial phi equivalence classes
 [ mul16u::a#2 mul16u::a#0 ]
@@ -243,15 +311,15 @@ Complete equivalence classes
 [ main::$2 ]
 [ main::$3 ]
 [ mul16u::$1 ]
-Allocated zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ]
-Allocated zp[4]:6 [ mul16u::mb#2 mul16u::mb#1 ]
-Allocated zp[1]:10 [ mul16u::$1 ]
-Allocated zp[2]:11 [ mul16u::a#2 mul16u::a#0 ]
-Allocated zp[4]:13 [ mul16u::return#2 ]
-Allocated zp[4]:17 [ main::result#0 ]
-Allocated zp[1]:21 [ main::$2 ]
-Allocated zp[1]:22 [ main::$3 ]
-Allocated zp[2]:23 [ main::kaputt#0 ]
+Allocated to zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] // 353.8333333333333
+Allocated to zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#1 ] // 245.28571428571428
+Allocated to zp[1]:010 (0x0a) [ mul16u::$1 ] // 202.0
+Allocated to zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 ] // 168.33333333333331
+Allocated to zp[4]:013 (0x0d) [ mul16u::return#2 ] // 4.0
+Allocated to zp[4]:017 (0x11) [ main::result#0 ] // 4.0
+Allocated to zp[1]:021 (0x15) [ main::$2 ] // 4.0
+Allocated to zp[1]:022 (0x16) [ main::$3 ] // 4.0
+Allocated to zp[2]:023 (0x17) [ main::kaputt#0 ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] mul16u::return#2 = mul16u::res#2 [ mul16u::return#2 ] (  [ mul16u::return#2 ] { { mul16u::return#2 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [3] main::result#0 = mul16u::return#2 [ main::result#0 ] (  [ main::result#0 ] { }  ) always clobbers reg byte a 
@@ -259,39 +327,36 @@ Statement [4] main::kaputt#0 = word0  main::result#0 [ main::kaputt#0 ] (  [ mai
 Statement [12] if(mul16u::a#2!=0) goto mul16u::@2 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] ( mul16u:1 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 ] { { mul16u::return#2 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [14] mul16u::$1 = mul16u::a#2 & 1 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] ( mul16u:1 [ mul16u::res#2 mul16u::a#2 mul16u::mb#2 mul16u::$1 ] { { mul16u::return#2 = mul16u::res#2 } }  ) always clobbers reg byte a 
 Statement [16] mul16u::res#1 = mul16u::res#2 + mul16u::mb#2 [ mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] ( mul16u:1 [ mul16u::a#2 mul16u::mb#2 mul16u::res#1 ] { { mul16u::return#2 = mul16u::res#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:11 [ mul16u::a#2 mul16u::a#0 ] : zp[2]:11 , 
-Potential registers zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] : zp[4]:2 , 
-Potential registers zp[4]:6 [ mul16u::mb#2 mul16u::mb#1 ] : zp[4]:6 , 
-Potential registers zp[4]:13 [ mul16u::return#2 ] : zp[4]:13 , 
-Potential registers zp[4]:17 [ main::result#0 ] : zp[4]:17 , 
-Potential registers zp[2]:23 [ main::kaputt#0 ] : zp[2]:23 , 
-Potential registers zp[1]:21 [ main::$2 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ main::$3 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ mul16u::$1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] : zp[4]:002 (0x02) , 
+Potential registers zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#1 ] : zp[4]:006 (0x06) , 
+Potential registers zp[4]:013 (0x0d) [ mul16u::return#2 ] : zp[4]:013 (0x0d) , 
+Potential registers zp[4]:017 (0x11) [ main::result#0 ] : zp[4]:017 (0x11) , 
+Potential registers zp[2]:023 (0x17) [ main::kaputt#0 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:021 (0x15) [ main::$2 ] : zp[1]:021 (0x15) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ main::$3 ] : zp[1]:022 (0x16) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ mul16u::$1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [mul16u] 353.83: zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] 245.29: zp[4]:6 [ mul16u::mb#2 mul16u::mb#1 ] 202: zp[1]:10 [ mul16u::$1 ] 168.33: zp[2]:11 [ mul16u::a#2 mul16u::a#0 ] 4: zp[4]:13 [ mul16u::return#2 ] 
-Uplift Scope [main] 4: zp[4]:17 [ main::result#0 ] 4: zp[1]:21 [ main::$2 ] 4: zp[1]:22 [ main::$3 ] 2: zp[2]:23 [ main::kaputt#0 ] 
+Uplift Scope [mul16u] 353.83: zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] 245.29: zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#1 ] 202: zp[1]:010 (0x0a) [ mul16u::$1 ] 168.33: zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 ] 4: zp[4]:013 (0x0d) [ mul16u::return#2 ] 
+Uplift Scope [main] 4: zp[4]:017 (0x11) [ main::result#0 ] 4: zp[1]:021 (0x15) [ main::$2 ] 4: zp[1]:022 (0x16) [ main::$3 ] 2: zp[2]:023 (0x17) [ main::kaputt#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
-Uplifting [mul16u] best 1620 combination zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] zp[4]:6 [ mul16u::mb#2 mul16u::mb#1 ] reg byte a [ mul16u::$1 ] zp[2]:11 [ mul16u::a#2 mul16u::a#0 ] zp[4]:13 [ mul16u::return#2 ] 
-Uplifting [main] best 1608 combination zp[4]:17 [ main::result#0 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] zp[2]:23 [ main::kaputt#0 ] 
+Uplifting [mul16u] best 1620 combination zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#1 ] reg byte a [ mul16u::$1 ] zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 ] zp[4]:013 (0x0d) [ mul16u::return#2 ] 
+Uplifting [main] best 1608 combination zp[4]:017 (0x11) [ main::result#0 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] zp[2]:023 (0x17) [ main::kaputt#0 ] 
 Uplifting [MOS6526_CIA] best 1608 combination 
 Uplifting [MOS6569_VICII] best 1608 combination 
 Uplifting [MOS6581_SID] best 1608 combination 
 Uplifting [] best 1608 combination 
-Coalescing zero page register [ zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] ] with [ zp[4]:13 [ mul16u::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#2 ] ] with [ zp[4]:17 [ main::result#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:23 [ main::kaputt#0 ] ] with [ zp[2]:11 [ mul16u::a#2 mul16u::a#0 ] ]
-Allocated (was zp[2]:23) zp[2]:10 [ main::kaputt#0 mul16u::a#2 mul16u::a#0 ]
+Coalescing zero page register [ zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 ] ] with [ zp[4]:013 (0x0d) [ mul16u::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#2 ] ] with [ zp[4]:017 (0x11) [ main::result#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:023 (0x17) [ main::kaputt#0 ] ] with [ zp[2]:011 (0x0b) [ mul16u::a#2 mul16u::a#0 ] ]
+Re-allocated zp[2]:023 (0x17) to zp[2]:010 (0x0a) [ main::kaputt#0 mul16u::a#2 mul16u::a#0 ] // 170.33333333333331
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Program where loop-head optimization produces wrong return value
-// Reported by Richard-William Loerakker
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loophead-problem-3.prg", type="prg", segments="Program"]
@@ -301,14 +366,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Program where loop-head optimization produces wrong return value
+// Reported by Richard-William Loerakker
+  // Global constants and variables
+  // constants
   /// $D020 Border Color
   .label BORDER_COLOR = $d020
   /// $D021 Background Color 0
   .label BG_COLOR = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label result = 2
     .label kaputt = $a
     // [1] call mul16u
@@ -339,11 +416,16 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // mul16u
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
 // __zp(2) unsigned long mul16u(__zp($a) unsigned int a, unsigned int b)
 mul16u: {
+    // constants
     .const b = $7b
+    // variables
+    // variables-zero-page
     .label a = $a
     .label mb = 6
     .label res = 2
@@ -432,7 +514,8 @@ mul16u: {
     // [11] phi mul16u::a#2 = mul16u::a#0 [phi:mul16u::@3->mul16u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -458,6 +541,29 @@ Removing instruction __b1_from___b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53281
+__constant char * const BORDER_COLOR = (char *) 53280
+char main::$2 // reg byte a 4.0
+char main::$3 // reg byte a 4.0
+unsigned int main::kaputt
+unsigned int main::kaputt#0 // kaputt zp[2]:010 (0x0a) 2.0
+unsigned long main::result
+unsigned long main::result#0 // result zp[4]:002 (0x02) 4.0
+char mul16u::$1 // reg byte a 202.0
+unsigned int mul16u::a
+unsigned int mul16u::a#0 // a zp[2]:010 (0x0a) 101.0
+unsigned int mul16u::a#2 // a zp[2]:010 (0x0a) 67.33333333333333
+unsigned int mul16u::b
+__constant unsigned int mul16u::b#0 = $7b // b
+unsigned long mul16u::mb
+unsigned long mul16u::mb#1 // mb zp[4]:006 (0x06) 202.0
+unsigned long mul16u::mb#2 // mb zp[4]:006 (0x06) 43.285714285714285
+unsigned long mul16u::res
+unsigned long mul16u::res#1 // res zp[4]:002 (0x02) 202.0
+unsigned long mul16u::res#2 // res zp[4]:002 (0x02) 50.83333333333333
+unsigned long mul16u::res#6 // res zp[4]:002 (0x02) 101.0
+unsigned long mul16u::return
+unsigned long mul16u::return#2 // return zp[4]:002 (0x02) 4.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -465,9 +571,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1414
 
-  // File Comments
-// Program where loop-head optimization produces wrong return value
-// Reported by Richard-William Loerakker
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loophead-problem-3.prg", type="prg", segments="Program"]
@@ -477,14 +580,26 @@ Score: 1414
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Program where loop-head optimization produces wrong return value
+// Reported by Richard-William Loerakker
+  // Global constants and variables
+  // constants
   /// $D020 Border Color
   .label BORDER_COLOR = $d020
   /// $D021 Background Color 0
   .label BG_COLOR = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label result = 2
     .label kaputt = $a
     // dword result = mul16u(4,123)
@@ -518,11 +633,16 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // mul16u
 // Perform binary multiplication of two unsigned 16-bit unsigned ints into a 32-bit unsigned long
 // __zp(2) unsigned long mul16u(__zp($a) unsigned int a, unsigned int b)
 mul16u: {
+    // constants
     .const b = $7b
+    // variables
+    // variables-zero-page
     .label a = $a
     .label mb = 6
     .label res = 2
@@ -607,13 +727,29 @@ mul16u: {
     // [11] phi mul16u::a#2 = mul16u::a#0 [phi:mul16u::@3->mul16u::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$2 // reg byte a 4.0
+char main::$3 // reg byte a 4.0
+unsigned int main::kaputt#0 // kaputt zp[2]:010 (0x0a) 2.0
+unsigned long main::result#0 // result zp[4]:002 (0x02) 4.0
+char mul16u::$1 // reg byte a 202.0
+unsigned int mul16u::a#0 // a zp[2]:010 (0x0a) 101.0
+unsigned int mul16u::a#2 // a zp[2]:010 (0x0a) 67.33333333333333
+unsigned long mul16u::mb#1 // mb zp[4]:006 (0x06) 202.0
+unsigned long mul16u::mb#2 // mb zp[4]:006 (0x06) 43.285714285714285
+unsigned long mul16u::res#1 // res zp[4]:002 (0x02) 202.0
+unsigned long mul16u::res#2 // res zp[4]:002 (0x02) 50.83333333333333
+unsigned long mul16u::res#6 // res zp[4]:002 (0x02) 101.0
+unsigned long mul16u::return#2 // return zp[4]:002 (0x02) 4.0
 
-zp[4]:2 [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#2 main::result#0 ]
-zp[4]:6 [ mul16u::mb#2 mul16u::mb#1 ]
-zp[2]:10 [ main::kaputt#0 mul16u::a#2 mul16u::a#0 ]
+zp[4]:002 (0x02) [ mul16u::res#2 mul16u::res#6 mul16u::res#1 mul16u::return#2 main::result#0 ]
+zp[4]:006 (0x06) [ mul16u::mb#2 mul16u::mb#1 ]
+zp[2]:010 (0x0a) [ main::kaputt#0 mul16u::a#2 mul16u::a#0 ]
 
 Maximum zeropage register consumed: 10 (0xa)
+
+

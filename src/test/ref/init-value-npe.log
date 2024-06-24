@@ -75,6 +75,35 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+char *bitmap_init::screen
+char *bitmap_init::screen#0
+char *bitmap_init::screen#1
+char *bitmap_screen
+char *bitmap_screen#0
+char *bitmap_screen#1
+char *bitmap_screen#10
+char *bitmap_screen#11
+char *bitmap_screen#12
+char *bitmap_screen#13
+char *bitmap_screen#14
+char *bitmap_screen#15
+char *bitmap_screen#16
+char *bitmap_screen#2
+char *bitmap_screen#3
+char *bitmap_screen#4
+char *bitmap_screen#5
+char *bitmap_screen#6
+char *bitmap_screen#7
+char *bitmap_screen#8
+char *bitmap_screen#9
+bool main::$1
+char *memset::dst
+char *memset::dst#0
+void *memset::str
+void *memset::str#0
+void *memset::str#1
+void *memset::str#2
+__constant char * const myscreen = (char *)$7000
 
 Adding number conversion cast (unumber) 0 in *memset::dst#0 = 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -137,55 +166,46 @@ Constant right-side identified [3] memset::dst#0 = (char *)memset::str#0
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant memset::dst#0 = (char *)memset::str#0
 Successful SSA optimization Pass2ConstantIdentification
-Adding NOP phi() at start of main
-Adding NOP phi() at start of main::@2
+Removing unused procedure main
+Removing unused procedure block main
+Removing unused procedure block main::@2
+Removing unused procedure block main::@return
+Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
-Calls in [main] to memset:1 
+Calls in [memset] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
-Culled Empty Block label main::@2
-Adding NOP phi() at start of main
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
-  [0] phi()
-  [1] call memset
-  to:main::@return
-main::@return: scope:[main]  from main
-  [2] return 
-  to:@return
-
 void memset(void *str)
-memset: scope:[memset]  from main
-  [3] *memset::dst#0 = 0
+memset: scope:[memset]  from
+  [0] *memset::dst#0 = 0
   to:memset::@return
 memset::@return: scope:[memset]  from memset
-  [4] return 
+  [1] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+char *bitmap_screen
+char *memset::dst
+void *memset::str
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [3] *memset::dst#0 = 0 [ ] ( memset:1 [ ] { }  ) always clobbers reg byte a 
+Statement [0] *memset::dst#0 = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 
 Uplift Scope [memset] 
 Uplift Scope [] 
 
-Uplifting [main] best 30 combination 
-Uplifting [memset] best 30 combination 
-Uplifting [] best 30 combination 
+Uplifting [memset] best 15 combination 
+Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/650
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="init-value-npe.prg", type="prg", segments="Program"]
@@ -194,54 +214,57 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(memset)
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/650
+  // Global constants and variables
+  // constants
   .label myscreen = $7000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // [1] call memset
-    jsr memset
-    jmp __breturn
-    // main::@return
-  __breturn:
-    // [2] return 
-    rts
-}
   // memset
 // void memset(void *str)
 memset: {
+    // constants
     .label str = myscreen
     .label dst = str
-    // [3] *memset::dst#0 = 0 -- _deref_pbuc1=vbuc2 
+    // variables
+    // variables-zero-page
+    // [0] *memset::dst#0 = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta dst
     jmp __breturn
     // memset::@return
   __breturn:
-    // [4] return 
+    // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
-Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *bitmap_screen
+char *memset::dst
+__constant char *memset::dst#0 = (char *)memset::str#0 // dst
+void *memset::str
+__constant void *memset::str#0 = (void *)myscreen // str
+__constant char * const myscreen = (char *) 28672
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 24
+Score: 12
 
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/650
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="init-value-npe.prg", type="prg", segments="Program"]
@@ -250,38 +273,41 @@ Score: 24
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(memset)
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/650
+  // Global constants and variables
+  // constants
   .label myscreen = $7000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // memset(myscreen)
-    // [1] call memset
-    jsr memset
-    // main::@return
-    // }
-    // [2] return 
-    rts
-}
   // memset
 // void memset(void *str)
 memset: {
+    // constants
     .label str = myscreen
     .label dst = str
+    // variables
+    // variables-zero-page
     // *dst = 0
-    // [3] *memset::dst#0 = 0 -- _deref_pbuc1=vbuc2 
+    // [0] *memset::dst#0 = 0 -- _deref_pbuc1=vbuc2 
     lda #0
     sta dst
     // memset::@return
     // }
-    // [4] return 
+    // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

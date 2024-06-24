@@ -1,4 +1,3 @@
-// Minimal struct - direct (constant) array access
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-7.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,37 +6,57 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const SIZEOF_STRUCT_POINT = 2
-  .const OFFSET_STRUCT_POINT_Y = 1
+    // File Comments
+// Minimal struct - direct (constant) array access
+  // Global constants and variables
+
+    // constants
+  .label SIZEOF_STRUCT_POINT = 2
+  .label OFFSET_STRUCT_POINT_Y = 1
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    // points[0].x = 2
-    lda #2
-    sta points
-    // points[0].y = 3
-    lda #3
-    sta points+OFFSET_STRUCT_POINT_Y
-    // points[1].x = 5
-    lda #5
-    sta points+1*SIZEOF_STRUCT_POINT
-    // points[1].y = 6
-    lda #6
-    sta points+1*SIZEOF_STRUCT_POINT+OFFSET_STRUCT_POINT_Y
-    // SCREEN[0] = points[0].x
-    lda points
-    sta SCREEN
-    // SCREEN[1] = points[0].y
-    lda points+OFFSET_STRUCT_POINT_Y
-    sta SCREEN+1
-    // SCREEN[3] = points[1].x
-    lda points+1*SIZEOF_STRUCT_POINT
-    sta SCREEN+3
-    // SCREEN[4] = points[1].y
-    lda points+1*SIZEOF_STRUCT_POINT+OFFSET_STRUCT_POINT_Y
-    sta SCREEN+4
-    // }
-    rts
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *((char *)points) = 2 -- _deref_pbuc1=vbuc2 
+  lda #2
+  sta points
+  // [1] *((char *)points+OFFSET_STRUCT_POINT_Y) = 3 -- _deref_pbuc1=vbuc2 
+  lda #3
+  sta points+OFFSET_STRUCT_POINT_Y
+  // [2] *((char *)points+1*SIZEOF_STRUCT_POINT) = 5 -- _deref_pbuc1=vbuc2 
+  lda #5
+  sta points+1*SIZEOF_STRUCT_POINT
+  // [3] *((char *)points+1*SIZEOF_STRUCT_POINT+OFFSET_STRUCT_POINT_Y) = 6 -- _deref_pbuc1=vbuc2 
+  lda #6
+  sta points+1*SIZEOF_STRUCT_POINT+OFFSET_STRUCT_POINT_Y
+  // [4] *main::SCREEN = *((char *)points) -- _deref_pbuc1=_deref_pbuc2 
+  lda points
+  sta SCREEN
+  // [5] *(main::SCREEN+1) = *((char *)points+OFFSET_STRUCT_POINT_Y) -- _deref_pbuc1=_deref_pbuc2 
+  lda points+OFFSET_STRUCT_POINT_Y
+  sta SCREEN+1
+  // [6] *(main::SCREEN+3) = *((char *)points+1*SIZEOF_STRUCT_POINT) -- _deref_pbuc1=_deref_pbuc2 
+  lda points+1*SIZEOF_STRUCT_POINT
+  sta SCREEN+3
+  // [7] *(main::SCREEN+4) = *((char *)points+1*SIZEOF_STRUCT_POINT+OFFSET_STRUCT_POINT_Y) -- _deref_pbuc1=_deref_pbuc2 
+  lda points+1*SIZEOF_STRUCT_POINT+OFFSET_STRUCT_POINT_Y
+  sta SCREEN+4
+  // main::@return
+  // [8] return 
+  rts
 }
+
+    // File Data Internal or Ignore
 .segment Data
   points: .fill 2*2, 0
+

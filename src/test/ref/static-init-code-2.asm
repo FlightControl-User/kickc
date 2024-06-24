@@ -1,5 +1,3 @@
-// Tests static initialization code
-// No initializer code should be needed (since all values are constant)
   // Commodore 64 PRG executable file
 .file [name="static-init-code-2.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -8,17 +6,38 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const c1 = 'o'
-  .const c2 = 'k'
+    // File Comments
+// Tests static initialization code
+// No initializer code should be needed (since all values are constant)
+  // Global constants and variables
+
+    // constants
+  .label c1 = 'o'
+  .label c2 = 'k'
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // SCREEN[0] = c1
-    lda #c1
-    sta SCREEN
-    // SCREEN[1] = c2
-    lda #c2
-    sta SCREEN+1
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *SCREEN = c1 -- _deref_pbuc1=vbuc2 
+  lda #c1
+  sta SCREEN
+  // [1] *(SCREEN+1) = c2 -- _deref_pbuc1=vbuc2 
+  lda #c2
+  sta SCREEN+1
+  // main::@return
+  // [2] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

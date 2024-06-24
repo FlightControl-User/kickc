@@ -54,6 +54,26 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+bool main::$0
+bool main::$1
+char main::$2
+char main::$3
+char main::a
+char main::a#0
+char main::a#1
+char main::a#2
+char main::a#3
+char main::a#4
+char main::a#5
+char main::a#6
+char main::b
+char main::b#0
+char main::b#1
+char main::b#2
+char main::b#3
+char main::b#4
+char main::b#5
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -82,6 +102,7 @@ Constant inlined main::b#0 = 2
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced (already) [7] main::a#8 = main::a#2
@@ -120,6 +141,12 @@ main::@4: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char main::a
+char main::a#1 // 22.0
+char main::a#2 // 19.75
+char main::b
+char main::b#1 // 22.0
+char main::b#2 // 19.25
 
 Initial phi equivalence classes
 [ main::a#2 main::a#1 ]
@@ -127,31 +154,28 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::a#2 main::a#1 ]
 [ main::b#2 main::b#1 ]
-Allocated zp[1]:2 [ main::a#2 main::a#1 ]
-Allocated zp[1]:3 [ main::b#2 main::b#1 ]
+Allocated to zp[1]:002 (0x02) [ main::a#2 main::a#1 ] // 41.75
+Allocated to zp[1]:003 (0x03) [ main::b#2 main::b#1 ] // 41.25
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [6] main::b#1 = main::b#2 - main::a#2 [ main::a#2 main::b#1 ] (  [ main::a#2 main::b#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::a#2 main::a#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::a#2 main::a#1 ]
 Statement [7] main::a#1 = main::a#2 - main::b#2 [ main::b#2 main::a#1 ] (  [ main::b#2 main::a#1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::b#2 main::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::b#2 main::b#1 ]
 Statement [6] main::b#1 = main::b#2 - main::a#2 [ main::a#2 main::b#1 ] (  [ main::a#2 main::b#1 ] { }  ) always clobbers reg byte a 
 Statement [7] main::a#1 = main::a#2 - main::b#2 [ main::b#2 main::a#1 ] (  [ main::b#2 main::a#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::a#2 main::a#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::b#2 main::b#1 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::a#2 main::a#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::b#2 main::b#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 41.75: zp[1]:2 [ main::a#2 main::a#1 ] 41.25: zp[1]:3 [ main::b#2 main::b#1 ] 
+Uplift Scope [main] 41.75: zp[1]:002 (0x02) [ main::a#2 main::a#1 ] 41.25: zp[1]:003 (0x03) [ main::b#2 main::b#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 556 combination zp[1]:2 [ main::a#2 main::a#1 ] reg byte x [ main::b#2 main::b#1 ] 
+Uplifting [main] best 556 combination zp[1]:002 (0x02) [ main::a#2 main::a#1 ] reg byte x [ main::b#2 main::b#1 ] 
 Uplifting [] best 556 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::a#2 main::a#1 ]
-Uplifting [main] best 556 combination zp[1]:2 [ main::a#2 main::a#1 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::a#2 main::a#1 ]
+Uplifting [main] best 556 combination zp[1]:002 (0x02) [ main::a#2 main::a#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Demonstrates a problem where wrong alive ranges result in clobbering an alive variable
-// The compiler does not realize that A is alive in the statement b=b-a - and thus can clobber it.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="euclid-problem.prg", type="prg", segments="Program"]
@@ -161,11 +185,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates a problem where wrong alive ranges result in clobbering an alive variable
+// The compiler does not realize that A is alive in the statement b=b-a - and thus can clobber it.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -220,7 +256,8 @@ main: {
     sta.z a
     jmp __b1_from___b4
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -244,6 +281,13 @@ Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char main::a
+char main::a#1 // a zp[1]:002 (0x02) 22.0
+char main::a#2 // a zp[1]:002 (0x02) 19.75
+char main::b
+char main::b#1 // reg byte x 22.0
+char main::b#2 // reg byte x 19.25
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -251,9 +295,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 463
 
-  // File Comments
-// Demonstrates a problem where wrong alive ranges result in clobbering an alive variable
-// The compiler does not realize that A is alive in the statement b=b-a - and thus can clobber it.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="euclid-problem.prg", type="prg", segments="Program"]
@@ -263,11 +304,23 @@ Score: 463
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Demonstrates a problem where wrong alive ranges result in clobbering an alive variable
+// The compiler does not realize that A is alive in the statement b=b-a - and thus can clobber it.
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = 2 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -318,11 +371,18 @@ main: {
     sta.z a
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::a#1 // a zp[1]:002 (0x02) 22.0
+char main::a#2 // a zp[1]:002 (0x02) 19.75
+char main::b#1 // reg byte x 22.0
+char main::b#2 // reg byte x 19.25
 
-zp[1]:2 [ main::a#2 main::a#1 ]
+zp[1]:002 (0x02) [ main::a#2 main::a#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

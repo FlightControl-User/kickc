@@ -24,6 +24,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+number main::$0
+number main::$1
+__constant char * const main::SCREEN = (char *)$400
+__constant char main::x = 7
 
 Adding number conversion cast (unumber) 2*1 in main::SCREEN[0] = 2*1
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = ((unumber)) 2*1
@@ -82,6 +86,7 @@ Simplifying constant integer cast 2*1
 Simplifying constant integer cast 2*2
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -116,10 +121,6 @@ Uplifting [main] best 27 combination
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the preprocessor
-// No whitespace allowed between macro name and parenthesis when defining function-like macro
-// http://www-tcad.stanford.edu/local/DOC/cpp_11.html
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-13.prg", type="prg", segments="Program"]
@@ -129,14 +130,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// No whitespace allowed between macro name and parenthesis when defining function-like macro
+// http://www-tcad.stanford.edu/local/DOC/cpp_11.html
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // Define FOO to take an argument and expand into double the argument
 // Define BAR to take no argument and always expand into (x) + 2 * (x).
+// void main()
 main: {
+    // constants
     .const x = 7
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = 2*1 -- _deref_pbuc1=vbuc2 
     // Call without spaces
     lda #2*1
@@ -155,7 +169,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -164,6 +179,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+__constant char main::x = 7
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -171,10 +188,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Test the preprocessor
-// No whitespace allowed between macro name and parenthesis when defining function-like macro
-// http://www-tcad.stanford.edu/local/DOC/cpp_11.html
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-13.prg", type="prg", segments="Program"]
@@ -184,14 +197,27 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// No whitespace allowed between macro name and parenthesis when defining function-like macro
+// http://www-tcad.stanford.edu/local/DOC/cpp_11.html
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // Define FOO to take an argument and expand into double the argument
 // Define BAR to take no argument and always expand into (x) + 2 * (x).
+// void main()
 main: {
+    // constants
     .const x = 7
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = FOO
     // [0] *main::SCREEN = 2*1 -- _deref_pbuc1=vbuc2 
     // Call without spaces
@@ -212,10 +238,13 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

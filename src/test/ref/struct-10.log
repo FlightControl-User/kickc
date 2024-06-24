@@ -24,6 +24,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
+__constant char SIZEOF_UNSIGNED_INT = 2
+number main::$0
+number main::$1
+number main::$2
+__constant unsigned int * const main::SCREEN = (unsigned int *)$400
+__constant unsigned int *main::info_values = RADIX_DECIMAL_VALUES
 
 Adding number conversion cast (unumber) 1 in main::$0 = 1 * SIZEOF_UNSIGNED_INT
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)1 * SIZEOF_UNSIGNED_INT
@@ -72,6 +79,7 @@ Consolidated array index constant in *(RADIX_DECIMAL_VALUES+1*SIZEOF_UNSIGNED_IN
 Consolidated array index constant in *(main::SCREEN+1*SIZEOF_UNSIGNED_INT)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -106,8 +114,6 @@ Uplifting [main] best 41 combination
 Uplifting [] best 41 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates a problem with pointer sizeof()-rewriting for pointers inside structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-10.prg", type="prg", segments="Program"]
@@ -117,12 +123,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Illustrates a problem with pointer sizeof()-rewriting for pointers inside structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = *(RADIX_DECIMAL_VALUES+1*SIZEOF_UNSIGNED_INT) -- _deref_pwuc1=_deref_pwuc2 
     lda RADIX_DECIMAL_VALUES+1*SIZEOF_UNSIGNED_INT
     sta SCREEN
@@ -139,9 +156,10 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   RADIX_DECIMAL_VALUES: .word $2710, $3e8, $64, $a
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -150,6 +168,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant unsigned int RADIX_DECIMAL_VALUES[] = { $2710, $3e8, $64, $a }
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant unsigned int * const main::SCREEN = (unsigned int *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -157,8 +178,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 38
 
-  // File Comments
-// Illustrates a problem with pointer sizeof()-rewriting for pointers inside structs
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-10.prg", type="prg", segments="Program"]
@@ -168,12 +187,23 @@ Score: 38
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Illustrates a problem with pointer sizeof()-rewriting for pointers inside structs
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = info.values[1]
     // [0] *main::SCREEN = *(RADIX_DECIMAL_VALUES+1*SIZEOF_UNSIGNED_INT) -- _deref_pwuc1=_deref_pwuc2 
     lda RADIX_DECIMAL_VALUES+1*SIZEOF_UNSIGNED_INT
@@ -191,12 +221,15 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   RADIX_DECIMAL_VALUES: .word $2710, $3e8, $64, $a
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

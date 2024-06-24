@@ -162,6 +162,101 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BORDER_COLOR = (char *)$d020
+__constant char * const CHUNKY = (char *)$8000
+__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
+__constant const char DTV_BADLINE_OFF = $20
+__constant const char DTV_CHUNKY = $40
+__constant const char DTV_COLORRAM_OFF = $10
+__constant char * const DTV_CONTROL = (char *)$d03c
+__constant char * const DTV_FEATURE = (char *)$d03f
+__constant const char DTV_FEATURE_ENABLE = 1
+__constant const char DTV_HIGHCOLOR = 4
+__constant const char DTV_LINEAR = 1
+__constant char * const DTV_PALETTE = (char *)$d200
+__constant char * const DTV_PLANEB_MODULO_HI = (char *)$d048
+__constant char * const DTV_PLANEB_MODULO_LO = (char *)$d047
+__constant char * const DTV_PLANEB_START_HI = (char *)$d04b
+__constant char * const DTV_PLANEB_START_LO = (char *)$d049
+__constant char * const DTV_PLANEB_START_MI = (char *)$d04a
+__constant char * const DTV_PLANEB_STEP = (char *)$d04c
+__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A = 0
+__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+__constant char * const PROCPORT = (char *)1
+__constant char * const PROCPORT_DDR = (char *)0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant char * const RASTER = (char *)$d012
+__constant char * const VICII_CONTROL1 = (char *)$d011
+__constant char * const VICII_CONTROL2 = (char *)$d016
+__constant const char VICII_CSEL = 8
+__constant const char VICII_DEN = $10
+__constant const char VICII_ECM = $40
+__constant const char VICII_MCM = $10
+__constant char * const VICII_MEMORY = (char *)$d018
+__constant const char VICII_RSEL = 8
+__constant char *dtvSetCpuBankSegment1::cpuBank = (char *)$ff
+char dtvSetCpuBankSegment1::cpuBankIdx
+char dtvSetCpuBankSegment1::cpuBankIdx#0
+char dtvSetCpuBankSegment1::cpuBankIdx#1
+char dtvSetCpuBankSegment1::cpuBankIdx#2
+char dtvSetCpuBankSegment1::cpuBankIdx#3
+bool gfx_init_chunky::$2
+bool gfx_init_chunky::$3
+unsigned int gfx_init_chunky::$5
+bool gfx_init_chunky::$6
+bool gfx_init_chunky::$7
+char gfx_init_chunky::c
+char gfx_init_chunky::c#0
+char *gfx_init_chunky::gfxb
+char *gfx_init_chunky::gfxb#0
+char *gfx_init_chunky::gfxb#1
+char *gfx_init_chunky::gfxb#2
+char *gfx_init_chunky::gfxb#3
+char *gfx_init_chunky::gfxb#4
+char *gfx_init_chunky::gfxb#5
+char *gfx_init_chunky::gfxb#6
+char gfx_init_chunky::gfxbCpuBank
+char gfx_init_chunky::gfxbCpuBank#0
+char gfx_init_chunky::gfxbCpuBank#1
+char gfx_init_chunky::gfxbCpuBank#2
+char gfx_init_chunky::gfxbCpuBank#3
+char gfx_init_chunky::gfxbCpuBank#4
+char gfx_init_chunky::gfxbCpuBank#5
+char gfx_init_chunky::gfxbCpuBank#6
+char gfx_init_chunky::gfxbCpuBank#7
+char gfx_init_chunky::gfxbCpuBank#8
+char gfx_init_chunky::gfxbCpuBank#9
+unsigned int gfx_init_chunky::x
+unsigned int gfx_init_chunky::x#0
+unsigned int gfx_init_chunky::x#1
+unsigned int gfx_init_chunky::x#2
+unsigned int gfx_init_chunky::x#3
+unsigned int gfx_init_chunky::x#4
+unsigned int gfx_init_chunky::x#5
+char gfx_init_chunky::y
+char gfx_init_chunky::y#0
+char gfx_init_chunky::y#1
+char gfx_init_chunky::y#2
+char gfx_init_chunky::y#3
+char gfx_init_chunky::y#4
+char gfx_init_chunky::y#5
+char gfx_init_chunky::y#6
+char gfx_init_chunky::y#7
+bool main::$1
+bool main::$2
+number main::$3
+number main::$4
+number main::$5
+bool main::$6
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::rst
+char main::rst#0
+char main::rst#1
+char main::rst#2
 
 Adding number conversion cast (unumber) VICII_DEN|VICII_ECM|VICII_RSEL|3 in *VICII_CONTROL1 = VICII_DEN|VICII_ECM|VICII_RSEL|3
 Adding number conversion cast (unumber) 3 in *VICII_CONTROL1 = ((unumber)) VICII_DEN|VICII_ECM|VICII_RSEL|3
@@ -384,6 +479,7 @@ Adding NOP phi() at start of gfx_init_chunky::@9
 CALL GRAPH
 Calls in [main] to gfx_init_chunky:3 
 Calls in [gfx_init_chunky] to dtvSetCpuBankSegment1:37 dtvSetCpuBankSegment1:46 dtvSetCpuBankSegment1:59 
+Calls in [dtvSetCpuBankSegment1] to 
 
 Created 10 initial phi equivalence classes
 Coalesced [35] main::j#3 = main::j#1
@@ -525,6 +621,36 @@ dtvSetCpuBankSegment1::@return: scope:[dtvSetCpuBankSegment1]  from dtvSetCpuBan
 
 
 VARIABLE REGISTER WEIGHTS
+char dtvSetCpuBankSegment1::cpuBankIdx
+char dtvSetCpuBankSegment1::cpuBankIdx#1 // 2002.0
+char dtvSetCpuBankSegment1::cpuBankIdx#3 // 11002.0
+unsigned int gfx_init_chunky::$5 // 1001.0
+char gfx_init_chunky::c
+char gfx_init_chunky::c#0 // 2002.0
+char *gfx_init_chunky::gfxb
+char *gfx_init_chunky::gfxb#1 // 420.59999999999997
+char *gfx_init_chunky::gfxb#3 // 1552.0
+char *gfx_init_chunky::gfxb#4 // 750.75
+char *gfx_init_chunky::gfxb#5 // 202.0
+char gfx_init_chunky::gfxbCpuBank
+char gfx_init_chunky::gfxbCpuBank#2 // 2002.0
+char gfx_init_chunky::gfxbCpuBank#4 // 1026.25
+char gfx_init_chunky::gfxbCpuBank#7 // 202.0
+char gfx_init_chunky::gfxbCpuBank#8 // 344.8888888888889
+unsigned int gfx_init_chunky::x
+unsigned int gfx_init_chunky::x#1 // 1501.5
+unsigned int gfx_init_chunky::x#2 // 300.29999999999995
+char gfx_init_chunky::y
+char gfx_init_chunky::y#1 // 151.5
+char gfx_init_chunky::y#6 // 92.53846153846155
+char main::$3 // 202.0
+char main::$4 // 202.0
+char main::$5 // 202.0
+char main::j
+char main::j#1 // 16.5
+char main::j#2 // 22.0
+char main::rst
+char main::rst#1 // 57.714285714285715
 
 Initial phi equivalence classes
 [ main::j#2 main::j#1 ]
@@ -552,18 +678,18 @@ Complete equivalence classes
 [ main::$5 ]
 [ gfx_init_chunky::$5 ]
 [ gfx_init_chunky::c#0 ]
-Allocated zp[1]:2 [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ]
-Allocated zp[1]:3 [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ]
-Allocated zp[2]:4 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ]
-Allocated zp[1]:6 [ gfx_init_chunky::c#0 ]
-Allocated zp[2]:7 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ]
-Allocated zp[2]:9 [ gfx_init_chunky::$5 ]
-Allocated zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
-Allocated zp[1]:12 [ main::$3 ]
-Allocated zp[1]:13 [ main::$4 ]
-Allocated zp[1]:14 [ main::$5 ]
-Allocated zp[1]:15 [ main::rst#1 ]
-Allocated zp[1]:16 [ main::j#2 main::j#1 ]
+Allocated to zp[1]:002 (0x02) [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ] // 13004.0
+Allocated to zp[1]:003 (0x03) [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] // 3575.1388888888887
+Allocated to zp[2]:004 (0x04) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] // 2925.35
+Allocated to zp[1]:006 (0x06) [ gfx_init_chunky::c#0 ] // 2002.0
+Allocated to zp[2]:007 (0x07) [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] // 1801.8
+Allocated to zp[2]:009 (0x09) [ gfx_init_chunky::$5 ] // 1001.0
+Allocated to zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] // 244.03846153846155
+Allocated to zp[1]:012 (0x0c) [ main::$3 ] // 202.0
+Allocated to zp[1]:013 (0x0d) [ main::$4 ] // 202.0
+Allocated to zp[1]:014 (0x0e) [ main::$5 ] // 202.0
+Allocated to zp[1]:015 (0x0f) [ main::rst#1 ] // 57.714285714285715
+Allocated to zp[1]:016 (0x10) [ main::j#2 main::j#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] *PROCPORT = PROCPORT_RAM_IO [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -585,15 +711,15 @@ Statement [22] *VICII_CONTROL1 = VICII_DEN|VICII_ECM|VICII_RSEL|3 [ ] (  [ ] { }
 Statement [23] *BORDER_COLOR = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [24] if(*RASTER!=$42) goto main::@3 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [28] main::$4 = VICII_DEN|VICII_ECM|VICII_RSEL | main::$3 [ main::rst#1 main::$4 ] (  [ main::rst#1 main::$4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:15 [ main::rst#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:015 (0x0f) [ main::rst#1 ]
 Statement [30] main::$5 = main::rst#1 << 4 [ main::rst#1 main::$5 ] (  [ main::rst#1 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [38] if(gfx_init_chunky::gfxb#3!=$8000) goto gfx_init_chunky::@3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxb#3 gfx_init_chunky::x#2 gfx_init_chunky::gfxbCpuBank#4 ] ( gfx_init_chunky:3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxb#3 gfx_init_chunky::x#2 gfx_init_chunky::gfxbCpuBank#4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ]
 Statement [43] gfx_init_chunky::$5 = gfx_init_chunky::x#2 + gfx_init_chunky::y#6 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#2 gfx_init_chunky::gfxb#4 gfx_init_chunky::$5 ] ( gfx_init_chunky:3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#2 gfx_init_chunky::gfxb#4 gfx_init_chunky::$5 ] { }  ) always clobbers reg byte a 
 Statement [45] *gfx_init_chunky::gfxb#4 = gfx_init_chunky::c#0 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#2 gfx_init_chunky::gfxb#4 ] ( gfx_init_chunky:3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#2 gfx_init_chunky::gfxb#4 ] { }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ]
 Statement [48] if(gfx_init_chunky::x#1!=$140) goto gfx_init_chunky::@2 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxb#1 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#1 ] ( gfx_init_chunky:3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxb#1 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#1 ] { }  ) always clobbers reg byte a 
 Statement asm { .byte$32,$dd lda$ff .byte$32,$00  } always clobbers reg byte a 
 Statement [1] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -623,54 +749,46 @@ Statement [43] gfx_init_chunky::$5 = gfx_init_chunky::x#2 + gfx_init_chunky::y#6
 Statement [45] *gfx_init_chunky::gfxb#4 = gfx_init_chunky::c#0 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#2 gfx_init_chunky::gfxb#4 ] ( gfx_init_chunky:3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#2 gfx_init_chunky::gfxb#4 ] { }  ) always clobbers reg byte y 
 Statement [48] if(gfx_init_chunky::x#1!=$140) goto gfx_init_chunky::@2 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxb#1 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#1 ] ( gfx_init_chunky:3 [ gfx_init_chunky::y#6 gfx_init_chunky::gfxb#1 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::x#1 ] { }  ) always clobbers reg byte a 
 Statement asm { .byte$32,$dd lda$ff .byte$32,$00  } always clobbers reg byte a 
-Potential registers zp[1]:16 [ main::j#2 main::j#1 ] : zp[1]:16 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] : zp[1]:11 , reg byte x , 
-Potential registers zp[2]:7 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] : zp[2]:7 , 
-Potential registers zp[1]:3 [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] : zp[1]:3 , reg byte x , 
-Potential registers zp[2]:4 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] : zp[2]:4 , 
-Potential registers zp[1]:2 [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:15 [ main::rst#1 ] : zp[1]:15 , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ main::$3 ] : zp[1]:12 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ main::$4 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:14 [ main::$5 ] : zp[1]:14 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:9 [ gfx_init_chunky::$5 ] : zp[2]:9 , 
-Potential registers zp[1]:6 [ gfx_init_chunky::c#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:016 (0x10) [ main::j#2 main::j#1 ] : zp[1]:016 (0x10) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] : zp[1]:011 (0x0b) , reg byte x , 
+Potential registers zp[2]:007 (0x07) [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:003 (0x03) [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] : zp[1]:003 (0x03) , reg byte x , 
+Potential registers zp[2]:004 (0x04) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:002 (0x02) [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:015 (0x0f) [ main::rst#1 ] : zp[1]:015 (0x0f) , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ main::$3 ] : zp[1]:012 (0x0c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ main::$4 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:014 (0x0e) [ main::$5 ] : zp[1]:014 (0x0e) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:009 (0x09) [ gfx_init_chunky::$5 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:006 (0x06) [ gfx_init_chunky::c#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [dtvSetCpuBankSegment1] 13,004: zp[1]:2 [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ] 
-Uplift Scope [gfx_init_chunky] 3,575.14: zp[1]:3 [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] 2,925.35: zp[2]:4 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] 2,002: zp[1]:6 [ gfx_init_chunky::c#0 ] 1,801.8: zp[2]:7 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] 1,001: zp[2]:9 [ gfx_init_chunky::$5 ] 244.04: zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] 
-Uplift Scope [main] 202: zp[1]:12 [ main::$3 ] 202: zp[1]:13 [ main::$4 ] 202: zp[1]:14 [ main::$5 ] 57.71: zp[1]:15 [ main::rst#1 ] 38.5: zp[1]:16 [ main::j#2 main::j#1 ] 
+Uplift Scope [dtvSetCpuBankSegment1] 13,004: zp[1]:002 (0x02) [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ] 
+Uplift Scope [gfx_init_chunky] 3,575.14: zp[1]:003 (0x03) [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] 2,925.35: zp[2]:004 (0x04) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] 2,002: zp[1]:006 (0x06) [ gfx_init_chunky::c#0 ] 1,801.8: zp[2]:007 (0x07) [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] 1,001: zp[2]:009 (0x09) [ gfx_init_chunky::$5 ] 244.04: zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] 
+Uplift Scope [main] 202: zp[1]:012 (0x0c) [ main::$3 ] 202: zp[1]:013 (0x0d) [ main::$4 ] 202: zp[1]:014 (0x0e) [ main::$5 ] 57.71: zp[1]:015 (0x0f) [ main::rst#1 ] 38.5: zp[1]:016 (0x10) [ main::j#2 main::j#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [] 
 
 Uplifting [dtvSetCpuBankSegment1] best 26156 combination reg byte a [ dtvSetCpuBankSegment1::cpuBankIdx#3 dtvSetCpuBankSegment1::cpuBankIdx#1 ] 
-Uplifting [gfx_init_chunky] best 25126 combination reg byte x [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] zp[2]:4 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] reg byte a [ gfx_init_chunky::c#0 ] zp[2]:7 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] zp[2]:9 [ gfx_init_chunky::$5 ] zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] 
-Uplifting [main] best 22526 combination reg byte a [ main::$3 ] reg byte a [ main::$4 ] reg byte a [ main::$5 ] reg byte x [ main::rst#1 ] zp[1]:16 [ main::j#2 main::j#1 ] 
+Uplifting [gfx_init_chunky] best 25126 combination reg byte x [ gfx_init_chunky::gfxbCpuBank#4 gfx_init_chunky::gfxbCpuBank#7 gfx_init_chunky::gfxbCpuBank#8 gfx_init_chunky::gfxbCpuBank#2 ] zp[2]:004 (0x04) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] reg byte a [ gfx_init_chunky::c#0 ] zp[2]:007 (0x07) [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] zp[2]:009 (0x09) [ gfx_init_chunky::$5 ] zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] 
+Uplifting [main] best 22526 combination reg byte a [ main::$3 ] reg byte a [ main::$4 ] reg byte a [ main::$5 ] reg byte x [ main::rst#1 ] zp[1]:016 (0x10) [ main::j#2 main::j#1 ] 
 Limited combination testing to 100 combinations of 768 possible.
 Uplifting [MOS6526_CIA] best 22526 combination 
 Uplifting [MOS6569_VICII] best 22526 combination 
 Uplifting [MOS6581_SID] best 22526 combination 
 Uplifting [] best 22526 combination 
-Attempting to uplift remaining variables inzp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
-Uplifting [gfx_init_chunky] best 22526 combination zp[1]:11 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ main::j#2 main::j#1 ]
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
+Uplifting [gfx_init_chunky] best 22526 combination zp[1]:011 (0x0b) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] 
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ main::j#2 main::j#1 ]
 Uplifting [main] best 22406 combination reg byte x [ main::j#2 main::j#1 ] 
-Allocated (was zp[2]:4) zp[2]:2 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ]
-Allocated (was zp[2]:7) zp[2]:4 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ]
-Allocated (was zp[2]:9) zp[2]:6 [ gfx_init_chunky::$5 ]
-Allocated (was zp[1]:11) zp[1]:8 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ] // 2925.35
+Re-allocated zp[2]:007 (0x07) to zp[2]:004 (0x04) [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ] // 1801.8
+Re-allocated zp[2]:009 (0x09) to zp[2]:006 (0x06) [ gfx_init_chunky::$5 ] // 1001.0
+Re-allocated zp[1]:011 (0x0b) to zp[1]:008 (0x08) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ] // 244.03846153846155
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// C64DTV 8bpp charmode stretcher
-/// @file
-/// C64 DTV version 2 Registers and Constants
-///
-/// Sources
-/// (J) https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide
-/// (H) http://dtvhacking.cbm8bit.com/dtv_wiki/images/d/d9/Dtv_registers_full.txt
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="c64dtv-8bppchunkystretch.prg", type="prg", segments="Program"]
@@ -680,36 +798,46 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// C64DTV 8bpp charmode stretcher
+/// @file
+/// C64 DTV version 2 Registers and Constants
+///
+/// Sources
+/// (J) https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide
+/// (H) http://dtvhacking.cbm8bit.com/dtv_wiki/images/d/d9/Dtv_registers_full.txt
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1 Bit#6: ECM Turn Extended Color Mode on/off
-  .const VICII_ECM = $40
+  .label VICII_ECM = $40
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
+  .label VICII_RSEL = 8
   /// $D016 Control register #2 Bit#4: MCM Turn Multicolor Mode on/off
-  .const VICII_MCM = $10
+  .label VICII_MCM = $10
   /// $D016 Control register #2 Bit#3: CSEL Switch betweem 40 or 38 visible columns
   ///           CSEL|   Display window width   | First X coo. | Last X coo.
   ///           ----+--------------------------+--------------+------------
   ///             0 | 38 characters/304 pixels |   31 ($1f)   |  334 ($14e)
   ///             1 | 40 characters/320 pixels |   24 ($18)   |  343 ($157)
-  .const VICII_CSEL = 8
+  .label VICII_CSEL = 8
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
-  .const DTV_FEATURE_ENABLE = 1
-  .const DTV_LINEAR = 1
-  .const DTV_HIGHCOLOR = 4
-  .const DTV_COLORRAM_OFF = $10
-  .const DTV_BADLINE_OFF = $20
-  .const DTV_CHUNKY = $40
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  .label PROCPORT_RAM_IO = 5
+  .label DTV_FEATURE_ENABLE = 1
+  .label DTV_LINEAR = 1
+  .label DTV_HIGHCOLOR = 4
+  .label DTV_COLORRAM_OFF = $10
+  .label DTV_BADLINE_OFF = $20
+  .label DTV_CHUNKY = $40
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D020 Border Color
@@ -765,9 +893,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label DTV_PLANEB_MODULO_HI = $d048
   // Plane with all pixels
   .label CHUNKY = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [1] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
@@ -968,9 +1103,15 @@ main: {
     bne __b5
     jmp __b2
 }
+  // code segment
+.segment Code
   // gfx_init_chunky
 // Initialize Plane with 8bpp chunky
+// void gfx_init_chunky()
 gfx_init_chunky: {
+    // constants
+    // variables
+    // variables-zero-page
     .label gfx_init_chunky__5 = 6
     .label gfxb = 2
     .label x = 4
@@ -1115,14 +1256,19 @@ gfx_init_chunky: {
     // [53] return 
     rts
 }
+  // code segment
+.segment Code
   // dtvSetCpuBankSegment1
 // Set the memory pointed to by CPU BANK 1 SEGMENT ($4000-$7fff)
 // This sets which actual memory is addressed when the CPU reads/writes to $4000-$7fff
 // The actual memory addressed will be $4000*cpuSegmentIdx
 // void dtvSetCpuBankSegment1(__register(A) char cpuBankIdx)
 dtvSetCpuBankSegment1: {
+    // constants
     // Move CPU BANK 1 SEGMENT ($4000-$7fff)
     .label cpuBank = $ff
+    // variables
+    // variables-zero-page
     // [55] *dtvSetCpuBankSegment1::cpuBank = dtvSetCpuBankSegment1::cpuBankIdx#3 -- _deref_pbuc1=vbuaa 
     sta.z cpuBank
     // asm { .byte$32,$dd lda$ff .byte$32,$00  }
@@ -1135,7 +1281,8 @@ dtvSetCpuBankSegment1: {
     // [57] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b6
@@ -1194,6 +1341,69 @@ Succesful ASM optimization Pass5NextJumpElimination
 Replacing instruction ldx #0 with TAX
 
 FINAL SYMBOL TABLE
+__constant char * const BORDER_COLOR = (char *) 53280
+__constant char * const CHUNKY = (char *) 32768
+__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
+__constant const char DTV_BADLINE_OFF = $20
+__constant const char DTV_CHUNKY = $40
+__constant const char DTV_COLORRAM_OFF = $10
+__constant char * const DTV_CONTROL = (char *) 53308
+__constant char * const DTV_FEATURE = (char *) 53311
+__constant const char DTV_FEATURE_ENABLE = 1
+__constant const char DTV_HIGHCOLOR = 4
+__constant const char DTV_LINEAR = 1
+__constant char * const DTV_PALETTE = (char *) 53760
+__constant char * const DTV_PLANEB_MODULO_HI = (char *) 53320
+__constant char * const DTV_PLANEB_MODULO_LO = (char *) 53319
+__constant char * const DTV_PLANEB_START_HI = (char *) 53323
+__constant char * const DTV_PLANEB_START_LO = (char *) 53321
+__constant char * const DTV_PLANEB_START_MI = (char *) 53322
+__constant char * const DTV_PLANEB_STEP = (char *) 53324
+__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+__constant char * const PROCPORT = (char *) 1
+__constant char * const PROCPORT_DDR = (char *) 0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant char * const RASTER = (char *) 53266
+__constant char * const VICII_CONTROL1 = (char *) 53265
+__constant char * const VICII_CONTROL2 = (char *) 53270
+__constant const char VICII_CSEL = 8
+__constant const char VICII_DEN = $10
+__constant const char VICII_ECM = $40
+__constant const char VICII_MCM = $10
+__constant char * const VICII_MEMORY = (char *) 53272
+__constant const char VICII_RSEL = 8
+__constant char *dtvSetCpuBankSegment1::cpuBank = (char *) 255
+char dtvSetCpuBankSegment1::cpuBankIdx
+char dtvSetCpuBankSegment1::cpuBankIdx#1 // reg byte a 2002.0
+char dtvSetCpuBankSegment1::cpuBankIdx#3 // reg byte a 11002.0
+unsigned int gfx_init_chunky::$5 // zp[2]:006 (0x06) 1001.0
+char gfx_init_chunky::c
+char gfx_init_chunky::c#0 // reg byte a 2002.0
+char *gfx_init_chunky::gfxb
+char *gfx_init_chunky::gfxb#1 // gfxb zp[2]:002 (0x02) 420.59999999999997
+char *gfx_init_chunky::gfxb#3 // gfxb zp[2]:002 (0x02) 1552.0
+char *gfx_init_chunky::gfxb#4 // gfxb zp[2]:002 (0x02) 750.75
+char *gfx_init_chunky::gfxb#5 // gfxb zp[2]:002 (0x02) 202.0
+char gfx_init_chunky::gfxbCpuBank
+char gfx_init_chunky::gfxbCpuBank#2 // reg byte x 2002.0
+char gfx_init_chunky::gfxbCpuBank#4 // reg byte x 1026.25
+char gfx_init_chunky::gfxbCpuBank#7 // reg byte x 202.0
+char gfx_init_chunky::gfxbCpuBank#8 // reg byte x 344.8888888888889
+unsigned int gfx_init_chunky::x
+unsigned int gfx_init_chunky::x#1 // x zp[2]:004 (0x04) 1501.5
+unsigned int gfx_init_chunky::x#2 // x zp[2]:004 (0x04) 300.29999999999995
+char gfx_init_chunky::y
+char gfx_init_chunky::y#1 // y zp[1]:008 (0x08) 151.5
+char gfx_init_chunky::y#6 // y zp[1]:008 (0x08) 92.53846153846155
+char main::$3 // reg byte a 202.0
+char main::$4 // reg byte a 202.0
+char main::$5 // reg byte a 202.0
+char main::j
+char main::j#1 // reg byte x 16.5
+char main::j#2 // reg byte x 22.0
+char main::rst
+char main::rst#1 // reg byte x 57.714285714285715
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1201,14 +1411,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 19879
 
-  // File Comments
-// C64DTV 8bpp charmode stretcher
-/// @file
-/// C64 DTV version 2 Registers and Constants
-///
-/// Sources
-/// (J) https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide
-/// (H) http://dtvhacking.cbm8bit.com/dtv_wiki/images/d/d9/Dtv_registers_full.txt
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="c64dtv-8bppchunkystretch.prg", type="prg", segments="Program"]
@@ -1218,36 +1420,46 @@ Score: 19879
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// C64DTV 8bpp charmode stretcher
+/// @file
+/// C64 DTV version 2 Registers and Constants
+///
+/// Sources
+/// (J) https://www.c64-wiki.com/wiki/C64DTV_Programming_Guide
+/// (H) http://dtvhacking.cbm8bit.com/dtv_wiki/images/d/d9/Dtv_registers_full.txt
+  // Global constants and variables
+  // constants
   /// $D011 Control Register #1 Bit#6: ECM Turn Extended Color Mode on/off
-  .const VICII_ECM = $40
+  .label VICII_ECM = $40
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
-  .const VICII_DEN = $10
+  .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
   ///          RSEL|  Display window height   | First line  | Last line
   ///          ----+--------------------------+-------------+----------
   ///            0 | 24 text lines/192 pixels |   55 ($37)  | 246 ($f6)
   ///            1 | 25 text lines/200 pixels |   51 ($33)  | 250 ($fa)
-  .const VICII_RSEL = 8
+  .label VICII_RSEL = 8
   /// $D016 Control register #2 Bit#4: MCM Turn Multicolor Mode on/off
-  .const VICII_MCM = $10
+  .label VICII_MCM = $10
   /// $D016 Control register #2 Bit#3: CSEL Switch betweem 40 or 38 visible columns
   ///           CSEL|   Display window width   | First X coo. | Last X coo.
   ///           ----+--------------------------+--------------+------------
   ///             0 | 38 characters/304 pixels |   31 ($1f)   |  334 ($14e)
   ///             1 | 40 characters/320 pixels |   24 ($18)   |  343 ($157)
-  .const VICII_CSEL = 8
+  .label VICII_CSEL = 8
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
-  .const DTV_FEATURE_ENABLE = 1
-  .const DTV_LINEAR = 1
-  .const DTV_HIGHCOLOR = 4
-  .const DTV_COLORRAM_OFF = $10
-  .const DTV_BADLINE_OFF = $20
-  .const DTV_CHUNKY = $40
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  .label PROCPORT_RAM_IO = 5
+  .label DTV_FEATURE_ENABLE = 1
+  .label DTV_LINEAR = 1
+  .label DTV_HIGHCOLOR = 4
+  .label DTV_COLORRAM_OFF = $10
+  .label DTV_BADLINE_OFF = $20
+  .label DTV_CHUNKY = $40
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D020 Border Color
@@ -1303,9 +1515,16 @@ Score: 19879
   .label DTV_PLANEB_MODULO_HI = $d048
   // Plane with all pixels
   .label CHUNKY = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -1525,9 +1744,15 @@ main: {
     bne __b5
     jmp __b2
 }
+  // code segment
+.segment Code
   // gfx_init_chunky
 // Initialize Plane with 8bpp chunky
+// void gfx_init_chunky()
 gfx_init_chunky: {
+    // constants
+    // variables
+    // variables-zero-page
     .label gfx_init_chunky__5 = 6
     .label gfxb = 2
     .label x = 4
@@ -1657,14 +1882,19 @@ gfx_init_chunky: {
     // [53] return 
     rts
 }
+  // code segment
+.segment Code
   // dtvSetCpuBankSegment1
 // Set the memory pointed to by CPU BANK 1 SEGMENT ($4000-$7fff)
 // This sets which actual memory is addressed when the CPU reads/writes to $4000-$7fff
 // The actual memory addressed will be $4000*cpuSegmentIdx
 // void dtvSetCpuBankSegment1(__register(A) char cpuBankIdx)
 dtvSetCpuBankSegment1: {
+    // constants
     // Move CPU BANK 1 SEGMENT ($4000-$7fff)
     .label cpuBank = $ff
+    // variables
+    // variables-zero-page
     // *cpuBank = cpuBankIdx
     // [55] *dtvSetCpuBankSegment1::cpuBank = dtvSetCpuBankSegment1::cpuBankIdx#3 -- _deref_pbuc1=vbuaa 
     sta.z cpuBank
@@ -1678,14 +1908,39 @@ dtvSetCpuBankSegment1: {
     // [57] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char dtvSetCpuBankSegment1::cpuBankIdx#1 // reg byte a 2002.0
+char dtvSetCpuBankSegment1::cpuBankIdx#3 // reg byte a 11002.0
+unsigned int gfx_init_chunky::$5 // zp[2]:006 (0x06) 1001.0
+char gfx_init_chunky::c#0 // reg byte a 2002.0
+char *gfx_init_chunky::gfxb#1 // gfxb zp[2]:002 (0x02) 420.59999999999997
+char *gfx_init_chunky::gfxb#3 // gfxb zp[2]:002 (0x02) 1552.0
+char *gfx_init_chunky::gfxb#4 // gfxb zp[2]:002 (0x02) 750.75
+char *gfx_init_chunky::gfxb#5 // gfxb zp[2]:002 (0x02) 202.0
+char gfx_init_chunky::gfxbCpuBank#2 // reg byte x 2002.0
+char gfx_init_chunky::gfxbCpuBank#4 // reg byte x 1026.25
+char gfx_init_chunky::gfxbCpuBank#7 // reg byte x 202.0
+char gfx_init_chunky::gfxbCpuBank#8 // reg byte x 344.8888888888889
+unsigned int gfx_init_chunky::x#1 // x zp[2]:004 (0x04) 1501.5
+unsigned int gfx_init_chunky::x#2 // x zp[2]:004 (0x04) 300.29999999999995
+char gfx_init_chunky::y#1 // y zp[1]:008 (0x08) 151.5
+char gfx_init_chunky::y#6 // y zp[1]:008 (0x08) 92.53846153846155
+char main::$3 // reg byte a 202.0
+char main::$4 // reg byte a 202.0
+char main::$5 // reg byte a 202.0
+char main::j#1 // reg byte x 16.5
+char main::j#2 // reg byte x 22.0
+char main::rst#1 // reg byte x 57.714285714285715
 
-zp[1]:8 [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
-zp[2]:4 [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ]
-zp[2]:2 [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ]
-zp[2]:6 [ gfx_init_chunky::$5 ]
+zp[1]:008 (0x08) [ gfx_init_chunky::y#6 gfx_init_chunky::y#1 ]
+zp[2]:004 (0x04) [ gfx_init_chunky::x#2 gfx_init_chunky::x#1 ]
+zp[2]:002 (0x02) [ gfx_init_chunky::gfxb#4 gfx_init_chunky::gfxb#3 gfx_init_chunky::gfxb#5 gfx_init_chunky::gfxb#1 ]
+zp[2]:006 (0x06) [ gfx_init_chunky::$5 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+
+

@@ -48,6 +48,27 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct Cols * const COLS = (struct Cols *)$d020
+__constant char OFFSET_STRUCT_COLS_BG = 1
+__constant char OFFSET_STRUCT_COLS_BORDER = 0
+__constant char main::a_bg = 2
+__constant char main::a_border = 1
+__constant char main::b_bg = 3
+__constant char main::b_border = 2
+struct Cols main::c
+char main::c_bg
+char main::c_bg#0
+char main::c_border
+char main::c_border#0
+char plus::$0
+char plus::$1
+__loadstore char plus::a_bg
+__loadstore char plus::a_border
+__loadstore char plus::b_bg
+__loadstore char plus::b_border
+__loadstore struct Cols plus::return
+__loadstore char plus::return_bg
+__loadstore char plus::return_border
 
 Simplifying constant pointer cast (struct Cols *) 53280
 Successful SSA optimization PassNCastSimplification
@@ -99,6 +120,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of plus
 CALL GRAPH
 Calls in [main] to plus:1 
+Calls in [plus] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -128,10 +150,14 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
+struct Cols main::c
+char main::c_bg
+char main::c_border
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [2] *((char *)COLS) = plus::return_border [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [3] *((char *)COLS+OFFSET_STRUCT_COLS_BG) = plus::return_bg [ ] (  [ ] { }  ) always clobbers reg byte a 
 
@@ -147,9 +173,6 @@ Uplifting [main] best 63 combination
 Uplifting [] best 63 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test __varcall calling convention
-// Struct parameter & return value - only a single call
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-7.prg", type="prg", segments="Program"]
@@ -159,16 +182,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct parameter & return value - only a single call
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label a_border = 1
     .label a_bg = 2
     .label b_border = 2
     .label b_bg = 3
+    // variables
+    // variables-zero-page
     // [1] callexecute plus  -- call_vprc1 
     jsr plus
     // [2] *((char *)COLS) = plus::return_border -- _deref_pbuc1=vbuc2 
@@ -183,17 +218,24 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // plus
+// struct Cols plus()
 plus: {
+    // constants
     .label return_border = main.a_border+main.b_border
     .label return_bg = main.a_bg+main.b_bg
+    // variables
+    // variables-zero-page
     jmp __breturn
     // plus::@return
   __breturn:
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -204,6 +246,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant struct Cols * const COLS = (struct Cols *) 53280
+__constant char OFFSET_STRUCT_COLS_BG = 1
+__constant char main::a_bg = 2
+__constant char main::a_border = 1
+__constant char main::b_bg = 3
+__constant char main::b_border = 2
+struct Cols main::c
+char main::c_bg
+char main::c_border
+__constant char plus::return_bg = main::a_bg+main::b_bg
+__constant char plus::return_border = main::a_border+main::b_border
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -211,9 +264,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Test __varcall calling convention
-// Struct parameter & return value - only a single call
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="varcall-7.prg", type="prg", segments="Program"]
@@ -223,16 +273,28 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const OFFSET_STRUCT_COLS_BG = 1
+  // start-assembler
+  // File Comments
+// Test __varcall calling convention
+// Struct parameter & return value - only a single call
+  // Global constants and variables
+  // constants
+  .label OFFSET_STRUCT_COLS_BG = 1
   .label COLS = $d020
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label a_border = 1
     .label a_bg = 2
     .label b_border = 2
     .label b_bg = 3
+    // variables
+    // variables-zero-page
     // struct Cols c = plus(a, b)
     // [1] callexecute plus  -- call_vprc1 
     jsr plus
@@ -248,18 +310,27 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // plus
+// struct Cols plus()
 plus: {
+    // constants
     .label return_border = main.a_border+main.b_border
     .label return_bg = main.a_bg+main.b_bg
+    // variables
+    // variables-zero-page
     // plus::@return
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -74,6 +74,43 @@ __start::@return: scope:[__start]  from __start::@4
   to:@return
 
 SYMBOL TABLE SSA
+char *MEM
+char *MEM#0
+char *MEM#1
+char *MEM#10
+char *MEM#11
+char *MEM#12
+char *MEM#2
+char *MEM#3
+char *MEM#4
+char *MEM#5
+char *MEM#6
+char *MEM#7
+char *MEM#8
+char *MEM#9
+char *SCREEN_1
+char *SCREEN_1#0
+char *SCREEN_1#1
+char *SCREEN_1#2
+char *SCREEN_1#3
+char *SCREEN_1#4
+char *SCREEN_1#5
+char *SCREEN_1#6
+char *SCREEN_2
+char *SCREEN_2#0
+char *SCREEN_2#1
+char *SCREEN_2#2
+char *SCREEN_2#3
+char *SCREEN_2#4
+char *SCREEN_2#5
+char *malloc::return
+char *malloc::return#0
+char *malloc::return#1
+char *malloc::return#2
+char *malloc::return#3
+char *malloc::return#4
+char *malloc::return#5
+char *malloc::return#6
 
 Adding number conversion cast (unumber) 0 in *SCREEN_1#2 = 0
 Adding number conversion cast (unumber) 0 in *SCREEN_2#2 = 0
@@ -113,6 +150,8 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@4
 CALL GRAPH
 Calls in [__start] to malloc:2 malloc:6 main:10 
+Calls in [malloc] to 
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [5] MEM#13 = MEM#0
@@ -170,6 +209,17 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char *MEM
+char *MEM#0 // 4.0
+char *MEM#6 // 13.0
+char *SCREEN_1
+char *SCREEN_1#0 // 2.6
+char *SCREEN_2
+char *SCREEN_2#0 // 4.333333333333333
+char *malloc::return
+char *malloc::return#0 // 3.75
+char *malloc::return#2 // 4.0
+char *malloc::return#3 // 4.0
 
 Initial phi equivalence classes
 [ MEM#6 MEM#0 ]
@@ -185,12 +235,12 @@ Complete equivalence classes
 [ malloc::return#3 ]
 [ SCREEN_2#0 ]
 [ malloc::return#0 ]
-Allocated zp[2]:2 [ MEM#6 MEM#0 ]
-Allocated zp[2]:4 [ SCREEN_2#0 ]
-Allocated zp[2]:6 [ malloc::return#2 ]
-Allocated zp[2]:8 [ malloc::return#3 ]
-Allocated zp[2]:10 [ malloc::return#0 ]
-Allocated zp[2]:12 [ SCREEN_1#0 ]
+Allocated to zp[2]:002 (0x02) [ MEM#6 MEM#0 ] // 17.0
+Allocated to zp[2]:004 (0x04) [ SCREEN_2#0 ] // 4.333333333333333
+Allocated to zp[2]:006 (0x06) [ malloc::return#2 ] // 4.0
+Allocated to zp[2]:008 (0x08) [ malloc::return#3 ] // 4.0
+Allocated to zp[2]:010 (0x0a) [ malloc::return#0 ] // 3.75
+Allocated to zp[2]:012 (0x0c) [ SCREEN_1#0 ] // 2.6
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] malloc::return#2 = malloc::return#0 [ malloc::return#2 MEM#0 ] (  [ malloc::return#2 MEM#0 ] { { malloc::return#0 = malloc::return#2 } }  ) always clobbers reg byte a 
 Statement [4] SCREEN_1#0 = malloc::return#2 [ SCREEN_1#0 MEM#0 ] (  [ SCREEN_1#0 MEM#0 ] { { MEM#0 = MEM#6 } { malloc::return#0 = malloc::return#3 } }  ) always clobbers reg byte a 
@@ -199,34 +249,29 @@ Statement [7] SCREEN_2#0 = malloc::return#3 [ SCREEN_1#0 SCREEN_2#0 ] (  [ SCREE
 Statement [13] malloc::return#0 = MEM#0 [ malloc::return#0 MEM#0 ] ( malloc:2 [ malloc::return#0 MEM#0 ] { { malloc::return#0 = malloc::return#2 } }  malloc:5 [ SCREEN_1#0 malloc::return#0 MEM#0 ] { { MEM#0 = MEM#6 } { malloc::return#0 = malloc::return#3 } }  ) always clobbers reg byte a 
 Statement [15] *SCREEN_1#0 = 0 [ SCREEN_2#0 ] ( main:9 [ SCREEN_2#0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [16] *SCREEN_2#0 = 0 [ ] ( main:9 [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ MEM#6 MEM#0 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ malloc::return#2 ] : zp[2]:6 , 
-Potential registers zp[2]:12 [ SCREEN_1#0 ] : zp[2]:12 , 
-Potential registers zp[2]:8 [ malloc::return#3 ] : zp[2]:8 , 
-Potential registers zp[2]:4 [ SCREEN_2#0 ] : zp[2]:4 , 
-Potential registers zp[2]:10 [ malloc::return#0 ] : zp[2]:10 , 
+Potential registers zp[2]:002 (0x02) [ MEM#6 MEM#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ malloc::return#2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:012 (0x0c) [ SCREEN_1#0 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:008 (0x08) [ malloc::return#3 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:004 (0x04) [ SCREEN_2#0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:010 (0x0a) [ malloc::return#0 ] : zp[2]:010 (0x0a) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 17: zp[2]:2 [ MEM#6 MEM#0 ] 4.33: zp[2]:4 [ SCREEN_2#0 ] 2.6: zp[2]:12 [ SCREEN_1#0 ] 
-Uplift Scope [malloc] 4: zp[2]:6 [ malloc::return#2 ] 4: zp[2]:8 [ malloc::return#3 ] 3.75: zp[2]:10 [ malloc::return#0 ] 
+Uplift Scope [] 17: zp[2]:002 (0x02) [ MEM#6 MEM#0 ] 4.33: zp[2]:004 (0x04) [ SCREEN_2#0 ] 2.6: zp[2]:012 (0x0c) [ SCREEN_1#0 ] 
+Uplift Scope [malloc] 4: zp[2]:006 (0x06) [ malloc::return#2 ] 4: zp[2]:008 (0x08) [ malloc::return#3 ] 3.75: zp[2]:010 (0x0a) [ malloc::return#0 ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [] best 159 combination zp[2]:2 [ MEM#6 MEM#0 ] zp[2]:4 [ SCREEN_2#0 ] zp[2]:12 [ SCREEN_1#0 ] 
-Uplifting [malloc] best 159 combination zp[2]:6 [ malloc::return#2 ] zp[2]:8 [ malloc::return#3 ] zp[2]:10 [ malloc::return#0 ] 
+Uplifting [] best 159 combination zp[2]:002 (0x02) [ MEM#6 MEM#0 ] zp[2]:004 (0x04) [ SCREEN_2#0 ] zp[2]:012 (0x0c) [ SCREEN_1#0 ] 
+Uplifting [malloc] best 159 combination zp[2]:006 (0x06) [ malloc::return#2 ] zp[2]:008 (0x08) [ malloc::return#3 ] zp[2]:010 (0x0a) [ malloc::return#0 ] 
 Uplifting [main] best 159 combination 
 Uplifting [__start] best 159 combination 
-Coalescing zero page register [ zp[2]:6 [ malloc::return#2 ] ] with [ zp[2]:12 [ SCREEN_1#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ malloc::return#3 ] ] with [ zp[2]:4 [ SCREEN_2#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ malloc::return#3 SCREEN_2#0 ] ] with [ zp[2]:10 [ malloc::return#0 ] ] - score: 1
-Allocated (was zp[2]:8) zp[2]:4 [ malloc::return#3 SCREEN_2#0 malloc::return#0 ]
+Coalescing zero page register [ zp[2]:006 (0x06) [ malloc::return#2 ] ] with [ zp[2]:012 (0x0c) [ SCREEN_1#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ malloc::return#3 ] ] with [ zp[2]:004 (0x04) [ SCREEN_2#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ malloc::return#3 SCREEN_2#0 ] ] with [ zp[2]:010 (0x0a) [ malloc::return#0 ] ] - score: 1
+Re-allocated zp[2]:008 (0x08) to zp[2]:004 (0x04) [ malloc::return#3 SCREEN_2#0 malloc::return#0 ] // 12.083333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Error where the compiler is reusing the same ZP for two byte* variables.
-// SCREEN_1 and SCREEN_2 are both allocated to ZP: 4
-// Problem is that outside main() scope statements have zero call-paths and then isStatementAllocationOverlapping() never checks liveranges
-// CallPath code must be rewritten to use @begin as the outermost call instead of main()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-problem-0.prg", type="prg", segments="Program"]
@@ -236,13 +281,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Error where the compiler is reusing the same ZP for two byte* variables.
+// SCREEN_1 and SCREEN_2 are both allocated to ZP: 4
+// Problem is that outside main() scope statements have zero call-paths and then isStatementAllocationOverlapping() never checks liveranges
+// CallPath code must be rewritten to use @begin as the outermost call instead of main()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label MEM = 2
   .label SCREEN_1 = 6
   .label SCREEN_2 = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
   __init1_from___start:
     jmp __init1
@@ -289,8 +348,14 @@ __start: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
+// __zp(4) char * malloc()
 malloc: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 4
     .label return_1 = 6
     // [12] MEM#0 = ++ MEM#6 -- pbuz1=_inc_pbuz1 
@@ -309,8 +374,14 @@ malloc: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [15] *SCREEN_1#0 = 0 -- _deref_pbuz1=vbuc1 
     lda #0
     ldy #0
@@ -325,7 +396,8 @@ main: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -355,6 +427,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *MEM
+char *MEM#0 // MEM zp[2]:002 (0x02) 4.0
+char *MEM#6 // MEM zp[2]:002 (0x02) 13.0
+char *SCREEN_1
+char *SCREEN_1#0 // SCREEN_1 zp[2]:006 (0x06) 2.6
+char *SCREEN_2
+char *SCREEN_2#0 // SCREEN_2 zp[2]:004 (0x04) 4.333333333333333
+char *malloc::return
+char *malloc::return#0 // return zp[2]:004 (0x04) 3.75
+char *malloc::return#2 // return_1 zp[2]:006 (0x06) 4.0
+char *malloc::return#3 // return zp[2]:004 (0x04) 4.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -362,11 +445,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 98
 
-  // File Comments
-// Error where the compiler is reusing the same ZP for two byte* variables.
-// SCREEN_1 and SCREEN_2 are both allocated to ZP: 4
-// Problem is that outside main() scope statements have zero call-paths and then isStatementAllocationOverlapping() never checks liveranges
-// CallPath code must be rewritten to use @begin as the outermost call instead of main()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="liverange-problem-0.prg", type="prg", segments="Program"]
@@ -376,13 +454,27 @@ Score: 98
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Error where the compiler is reusing the same ZP for two byte* variables.
+// SCREEN_1 and SCREEN_2 are both allocated to ZP: 4
+// Problem is that outside main() scope statements have zero call-paths and then isStatementAllocationOverlapping() never checks liveranges
+// CallPath code must be rewritten to use @begin as the outermost call instead of main()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   .label MEM = 2
   .label SCREEN_1 = 6
   .label SCREEN_2 = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from __start to __start::__init1 [phi:__start->__start::__init1]
     // __start::__init1
     // byte* SCREEN_1 = malloc()
@@ -419,8 +511,14 @@ __start: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // malloc
+// __zp(4) char * malloc()
 malloc: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 4
     .label return_1 = 6
     // return ++MEM;
@@ -439,8 +537,14 @@ malloc: {
     // [14] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *SCREEN_1 = 0
     // [15] *SCREEN_1#0 = 0 -- _deref_pbuz1=vbuc1 
     lda #0
@@ -454,13 +558,23 @@ main: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *MEM#0 // MEM zp[2]:002 (0x02) 4.0
+char *MEM#6 // MEM zp[2]:002 (0x02) 13.0
+char *SCREEN_1#0 // SCREEN_1 zp[2]:006 (0x06) 2.6
+char *SCREEN_2#0 // SCREEN_2 zp[2]:004 (0x04) 4.333333333333333
+char *malloc::return#0 // return zp[2]:004 (0x04) 3.75
+char *malloc::return#2 // return_1 zp[2]:006 (0x06) 4.0
+char *malloc::return#3 // return zp[2]:004 (0x04) 4.0
 
-zp[2]:2 [ MEM#6 MEM#0 ]
-zp[2]:6 [ malloc::return#2 SCREEN_1#0 ]
-zp[2]:4 [ malloc::return#3 SCREEN_2#0 malloc::return#0 ]
+zp[2]:002 (0x02) [ MEM#6 MEM#0 ]
+zp[2]:006 (0x06) [ malloc::return#2 SCREEN_1#0 ]
+zp[2]:004 (0x04) [ malloc::return#3 SCREEN_2#0 malloc::return#0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

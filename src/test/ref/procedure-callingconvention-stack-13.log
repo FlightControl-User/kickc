@@ -57,6 +57,23 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant unsigned int STACK_BASE = $103
+char main::$0
+bool pow2::$0
+number pow2::$1
+char pow2::$3
+__constant char pow2::OFFSET_STACK_N = 0
+__constant char pow2::OFFSET_STACK_RETURN_0 = 0
+char pow2::c
+char pow2::c#0
+char pow2::n
+char pow2::n#0
+char pow2::n#1
+char pow2::return
+char pow2::return#0
+char pow2::return#1
+char pow2::return#2
 
 Adding number conversion cast (unumber) 6 in stackpush(char) = 6
 Adding number conversion cast (unumber) 0 in pow2::$0 = pow2::n#0 == 0
@@ -138,6 +155,15 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 4.0
+char pow2::$1 // 22.0
+char pow2::c
+char pow2::c#0 // 33.0
+char pow2::n
+char pow2::n#0 // 16.5
+char pow2::return
+char pow2::return#1 // 22.0
+char pow2::return#2 // 22.0
 
 Initial phi equivalence classes
 [ pow2::return#2 pow2::return#1 ]
@@ -151,27 +177,29 @@ Complete equivalence classes
 [ pow2::$1 ]
 [ pow2::c#0 ]
 [ main::$0 ]
-Allocated zp[1]:2 [ pow2::return#2 pow2::return#1 ]
-Allocated zp[1]:3 [ pow2::c#0 ]
-Allocated zp[1]:4 [ pow2::$1 ]
-Allocated zp[1]:5 [ pow2::n#0 ]
-Allocated zp[1]:6 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ pow2::return#2 pow2::return#1 ] // 44.0
+Allocated to zp[1]:003 (0x03) [ pow2::c#0 ] // 33.0
+Allocated to zp[1]:004 (0x04) [ pow2::$1 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ pow2::n#0 ] // 16.5
+Allocated to zp[1]:006 (0x06) [ main::$0 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] pow2::n#0 = stackidx(char,pow2::OFFSET_STACK_N) [ pow2::n#0 ] ( pow2:11 [ pow2::n#0 ] { }  ) always clobbers reg byte a reg byte x 
+Statement [4] callexecute pow2  [ ] ( pow2:11 [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [5] pow2::c#0 = stackpull(char) [ pow2::c#0 ] ( pow2:11 [ pow2::c#0 ] { }  ) always clobbers reg byte a 
 Statement [6] pow2::return#1 = pow2::c#0 + pow2::c#0 [ pow2::return#1 ] ( pow2:11 [ pow2::return#1 ] { }  ) always clobbers reg byte a 
 Statement [8] stackidx(char,pow2::OFFSET_STACK_RETURN_0) = pow2::return#2 [ ] ( pow2:11 [ ] { }  ) always clobbers reg byte x 
 Statement [10] stackpush(char) = 6 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [11] callexecute pow2  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [12] main::$0 = stackpull(char) [ main::$0 ] (  [ main::$0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ pow2::return#2 pow2::return#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ pow2::n#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ pow2::$1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ pow2::c#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ pow2::return#2 pow2::return#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ pow2::n#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ pow2::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ pow2::c#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [pow2] 44: zp[1]:2 [ pow2::return#2 pow2::return#1 ] 33: zp[1]:3 [ pow2::c#0 ] 22: zp[1]:4 [ pow2::$1 ] 16.5: zp[1]:5 [ pow2::n#0 ] 
-Uplift Scope [main] 4: zp[1]:6 [ main::$0 ] 
+Uplift Scope [pow2] 44: zp[1]:002 (0x02) [ pow2::return#2 pow2::return#1 ] 33: zp[1]:003 (0x03) [ pow2::c#0 ] 22: zp[1]:004 (0x04) [ pow2::$1 ] 16.5: zp[1]:005 (0x05) [ pow2::n#0 ] 
+Uplift Scope [main] 4: zp[1]:006 (0x06) [ main::$0 ] 
 Uplift Scope [] 
 
 Uplifting [pow2] best 87 combination reg byte a [ pow2::return#2 pow2::return#1 ] reg byte a [ pow2::c#0 ] reg byte a [ pow2::$1 ] reg byte a [ pow2::n#0 ] 
@@ -180,9 +208,6 @@ Uplifting [main] best 81 combination reg byte a [ main::$0 ]
 Uplifting [] best 81 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a procedure with calling convention stack
-// Recursion that works (no local variables)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-callingconvention-stack-13.prg", type="prg", segments="Program"]
@@ -192,15 +217,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Test a procedure with calling convention stack
+// Recursion that works (no local variables)
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // pow2
 // __register(A) char pow2(__register(A) char n)
 pow2: {
+    // constants
     .const OFFSET_STACK_N = 0
     .const OFFSET_STACK_RETURN_0 = 0
+    // variables
+    // variables-zero-page
     // [0] pow2::n#0 = stackidx(char,pow2::OFFSET_STACK_N) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_N,x
@@ -238,8 +274,14 @@ pow2: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [10] stackpush(char) = 6 -- _stackpushbyte_=vbuc1 
     lda #6
     pha
@@ -255,7 +297,8 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -270,6 +313,19 @@ Relabelling long label __breturn_from_pow2 to __b1
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant unsigned int STACK_BASE = $103
+char main::$0 // reg byte a 4.0
+char pow2::$1 // reg byte a 22.0
+__constant char pow2::OFFSET_STACK_N = 0
+__constant char pow2::OFFSET_STACK_RETURN_0 = 0
+char pow2::c
+char pow2::c#0 // reg byte a 33.0
+char pow2::n
+char pow2::n#0 // reg byte a 16.5
+char pow2::return
+char pow2::return#1 // reg byte a 22.0
+char pow2::return#2 // reg byte a 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -277,9 +333,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 72
 
-  // File Comments
-// Test a procedure with calling convention stack
-// Recursion that works (no local variables)
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="procedure-callingconvention-stack-13.prg", type="prg", segments="Program"]
@@ -289,15 +342,26 @@ Score: 72
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Test a procedure with calling convention stack
+// Recursion that works (no local variables)
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // pow2
 // __register(A) char pow2(__register(A) char n)
 pow2: {
+    // constants
     .const OFFSET_STACK_N = 0
     .const OFFSET_STACK_RETURN_0 = 0
+    // variables
+    // variables-zero-page
     // [0] pow2::n#0 = stackidx(char,pow2::OFFSET_STACK_N) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_N,x
@@ -336,8 +400,14 @@ pow2: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // pow2(6)
     // [10] stackpush(char) = 6 -- _stackpushbyte_=vbuc1 
     lda #6
@@ -354,10 +424,19 @@ main: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 4.0
+char pow2::$1 // reg byte a 22.0
+char pow2::c#0 // reg byte a 33.0
+char pow2::n#0 // reg byte a 16.5
+char pow2::return#1 // reg byte a 22.0
+char pow2::return#2 // reg byte a 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

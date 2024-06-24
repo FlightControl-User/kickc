@@ -39,6 +39,10 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant void (** const KERNEL_IRQ)() = (void (**)())$314
+__constant char * const SCREEN = (char *)$400
+__loadstore volatile char col1
+__loadstore volatile char col2
 
 Adding number conversion cast (unumber) $28 in SCREEN[$28] = col1
 Adding number conversion cast (unumber) $29 in SCREEN[$29] = col2
@@ -59,6 +63,8 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:4 
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -105,6 +111,8 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char col1 // 8.0
+__loadstore volatile char col2 // 2.6666666666666665
 
 Initial phi equivalence classes
 Added variable col1 to live range equivalence class [ col1 ]
@@ -112,35 +120,33 @@ Added variable col2 to live range equivalence class [ col2 ]
 Complete equivalence classes
 [ col1 ]
 [ col2 ]
-Allocated zp[1]:2 [ col1 ]
-Allocated zp[1]:3 [ col2 ]
+Allocated to zp[1]:002 (0x02) [ col1 ] // 8.0
+Allocated to zp[1]:003 (0x03) [ col2 ] // 2.6666666666666665
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] col1 = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] col2 = 8 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] *(SCREEN+$28) = col1 [ col1 col2 ] (  [ col1 col2 ] { }  ) always clobbers reg byte a 
 Statement [8] *(SCREEN+$29) = col2 [ col2 ] (  [ col2 ] { }  ) always clobbers reg byte a 
 Statement [11] *KERNEL_IRQ = &irq [ ] ( main:4 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ col1 ] : zp[1]:2 , 
-Potential registers zp[1]:3 [ col2 ] : zp[1]:3 , 
+Potential registers zp[1]:002 (0x02) [ col1 ] : zp[1]:002 (0x02) , 
+Potential registers zp[1]:003 (0x03) [ col2 ] : zp[1]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 8: zp[1]:2 [ col1 ] 2.67: zp[1]:3 [ col2 ] 
+Uplift Scope [] 8: zp[1]:002 (0x02) [ col1 ] 2.67: zp[1]:003 (0x03) [ col2 ] 
 Uplift Scope [main] 
 Uplift Scope [irq] 
 Uplift Scope [__start] 
 
-Uplifting [] best 136 combination zp[1]:2 [ col1 ] zp[1]:3 [ col2 ] 
+Uplifting [] best 136 combination zp[1]:002 (0x02) [ col1 ] zp[1]:003 (0x03) [ col2 ] 
 Uplifting [main] best 136 combination 
 Uplifting [irq] best 136 combination 
 Uplifting [__start] best 136 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ col1 ]
-Uplifting [] best 136 combination zp[1]:2 [ col1 ] 
-Attempting to uplift remaining variables inzp[1]:3 [ col2 ]
-Uplifting [] best 136 combination zp[1]:3 [ col2 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ col1 ]
+Uplifting [] best 136 combination zp[1]:002 (0x02) [ col1 ] 
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ col2 ]
+Uplifting [] best 136 combination zp[1]:003 (0x03) [ col2 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates problem where volatiles reuse the same ZP addresses for multiple overlapping volatiles
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="interrupt-volatile-reuse-problem1.prg", type="prg", segments="Program"]
@@ -150,14 +156,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates problem where volatiles reuse the same ZP addresses for multiple overlapping volatiles
+  // Global constants and variables
+  // constants
   .label KERNEL_IRQ = $314
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label col1 = 2
   .label col2 = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -180,8 +197,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // [6] *(SCREEN+$28) = col1 -- _deref_pbuc1=vbuz1 
     lda.z col1
@@ -200,8 +223,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [11] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
     sta KERNEL_IRQ
@@ -213,7 +242,8 @@ main: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -232,6 +262,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
+__constant char * const SCREEN = (char *) 1024
+__loadstore volatile char col1 // zp[1]:002 (0x02) 8.0
+__loadstore volatile char col2 // zp[1]:003 (0x03) 2.6666666666666665
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -239,8 +273,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 94
 
-  // File Comments
-// Illustrates problem where volatiles reuse the same ZP addresses for multiple overlapping volatiles
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="interrupt-volatile-reuse-problem1.prg", type="prg", segments="Program"]
@@ -250,14 +282,25 @@ Score: 94
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates problem where volatiles reuse the same ZP addresses for multiple overlapping volatiles
+  // Global constants and variables
+  // constants
   .label KERNEL_IRQ = $314
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
   .label col1 = 2
   .label col2 = 3
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile byte col1 = 0
     // [1] col1 = 0 -- vbuz1=vbuc1 
@@ -275,8 +318,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // SCREEN[40] = col1++
     // [6] *(SCREEN+$28) = col1 -- _deref_pbuc1=vbuz1 
@@ -298,8 +347,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *KERNEL_IRQ = &irq
     // [11] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
@@ -311,12 +366,17 @@ main: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char col1 // zp[1]:002 (0x02) 8.0
+__loadstore volatile char col2 // zp[1]:003 (0x03) 2.6666666666666665
 
-zp[1]:2 [ col1 ]
-zp[1]:3 [ col2 ]
+zp[1]:002 (0x02) [ col1 ]
+zp[1]:003 (0x03) [ col2 ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

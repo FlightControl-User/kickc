@@ -48,6 +48,20 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant unsigned int STACK_BASE = $103
+char main::$0
+char plus::$0
+__constant char plus::OFFSET_STACK_A = 1
+__constant char plus::OFFSET_STACK_B = 0
+__constant char plus::OFFSET_STACK_RETURN_1 = 1
+char plus::a
+char plus::a#0
+char plus::b
+char plus::b#0
+char plus::return
+char plus::return#0
+char plus::return#1
 
 Adding number conversion cast (unumber) 7 in stackpush(char) = 7
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
@@ -73,6 +87,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Finalized unsigned number type (char) 1
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [plus] to 
 Calls in [main] to plus:7 
 
 Created 0 initial phi equivalence classes
@@ -106,6 +121,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 4.0
+char plus::a
+char plus::a#0 // 11.0
+char plus::b
+char plus::b#0 // 22.0
+char plus::return
+char plus::return#0 // 22.0
 
 Initial phi equivalence classes
 Added variable plus::a#0 to live range equivalence class [ plus::a#0 ]
@@ -117,19 +139,20 @@ Complete equivalence classes
 [ plus::b#0 ]
 [ plus::return#0 ]
 [ main::$0 ]
-Allocated zp[1]:2 [ plus::b#0 ]
-Allocated zp[1]:3 [ plus::return#0 ]
-Allocated zp[1]:4 [ plus::a#0 ]
-Allocated zp[1]:5 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ plus::b#0 ] // 22.0
+Allocated to zp[1]:003 (0x03) [ plus::return#0 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ plus::a#0 ] // 11.0
+Allocated to zp[1]:005 (0x05) [ main::$0 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) [ plus::a#0 ] ( plus:7 [ plus::a#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [1] plus::b#0 = stackidx(char,plus::OFFSET_STACK_B) [ plus::a#0 plus::b#0 ] ( plus:7 [ plus::a#0 plus::b#0 ] { }  ) always clobbers reg byte a reg byte x 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ plus::a#0 ]
-Removing always clobbered register reg byte x as potential for zp[1]:4 [ plus::a#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ plus::a#0 ]
+Removing always clobbered register reg byte x as potential for zp[1]:004 (0x04) [ plus::a#0 ]
 Statement [2] plus::return#0 = plus::a#0 + plus::b#0 [ plus::return#0 ] ( plus:7 [ plus::return#0 ] { }  ) always clobbers reg byte a 
 Statement [3] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( plus:7 [ ] { }  ) always clobbers reg byte x 
 Statement [5] stackpush(char) = '0' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] stackpush(char) = 7 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [9] main::$0 = stackpull(char) [ main::$0 ] (  [ main::$0 ] { }  ) always clobbers reg byte a 
 Statement [0] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) [ plus::a#0 ] ( plus:7 [ plus::a#0 ] { }  ) always clobbers reg byte a reg byte x 
@@ -138,26 +161,43 @@ Statement [2] plus::return#0 = plus::a#0 + plus::b#0 [ plus::return#0 ] ( plus:7
 Statement [3] stackidx(char,plus::OFFSET_STACK_RETURN_1) = plus::return#0 [ ] ( plus:7 [ ] { }  ) always clobbers reg byte x 
 Statement [5] stackpush(char) = '0' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [6] stackpush(char) = 7 [ ] (  [ ] { }  ) always clobbers reg byte a 
+Statement [7] callexecute plus  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [9] main::$0 = stackpull(char) [ main::$0 ] (  [ main::$0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ plus::a#0 ] : zp[1]:4 , reg byte y , 
-Potential registers zp[1]:2 [ plus::b#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ plus::return#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ plus::a#0 ] : zp[1]:004 (0x04) , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ plus::b#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ plus::return#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plus] 22: zp[1]:2 [ plus::b#0 ] 22: zp[1]:3 [ plus::return#0 ] 11: zp[1]:4 [ plus::a#0 ] 
-Uplift Scope [main] 4: zp[1]:5 [ main::$0 ] 
+Uplift Scope [plus] 22: zp[1]:002 (0x02) [ plus::b#0 ] 22: zp[1]:003 (0x03) [ plus::return#0 ] 11: zp[1]:004 (0x04) [ plus::a#0 ] 
+Uplift Scope [main] 4: zp[1]:005 (0x05) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [plus] best 79 combination reg byte a [ plus::b#0 ] reg byte a [ plus::return#0 ] zp[1]:4 [ plus::a#0 ] 
+Uplifting [plus] best 79 combination reg byte a [ plus::b#0 ] reg byte a [ plus::return#0 ] zp[1]:004 (0x04) [ plus::a#0 ] 
 Uplifting [main] best 73 combination reg byte a [ main::$0 ] 
 Uplifting [] best 73 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ plus::a#0 ]
-Uplifting [plus] best 73 combination zp[1]:4 [ plus::a#0 ] 
-Allocated (was zp[1]:4) zp[1]:2 [ plus::a#0 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ plus::a#0 ]
+Uplifting [plus] best 73 combination zp[1]:004 (0x04) [ plus::a#0 ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ plus::a#0 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  .file                               [name="call-banked-stack-case-2-close-0.prg", type="prg", segments="Program"]
+.segmentdef Program                 [segments="Basic, Code, Data"]
+.segmentdef Basic                   [start=$0801]
+.segmentdef Code                    [start=$80d]
+.segmentdef Data                    [startAfter="Code"]
+.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
+.segment Basic
+:BasicUpstart(main)
+.segment Code
+.segment Data
+
+
+  // start-assembler
   // File Comments
 /**
  * @file call-banked-stack-case-2-close-0.c
@@ -187,32 +227,24 @@ ASSEMBLER BEFORE OPTIMIZATION
  *   - far = case #5 
  * 
  */
-  // Upstart
-  .file                               [name="call-banked-stack-case-2-close-0.prg", type="prg", segments="Program"]
-.segmentdef Program                 [segments="Basic, Code, Data"]
-.segmentdef Basic                   [start=$0801]
-.segmentdef Code                    [start=$80d]
-.segmentdef Data                    [startAfter="Code"]
-.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
-.segment Basic
-:BasicUpstart(main)
-.segment Code
-.segment Data
-
-
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment RAM_Bank1
   // plus
 // __register(A) char plus(__zp(2) char a, __register(A) char b)
 // __bank(cx16_ram, 1) 
 plus: {
+    // constants
     .const OFFSET_STACK_A = 1
     .const OFFSET_STACK_B = 0
     .const OFFSET_STACK_RETURN_1 = 1
+    // variables
+    // variables-zero-page
     .label a = 2
     // [0] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
     tsx
@@ -233,9 +265,14 @@ plus: {
     // [4] return 
     rts
 }
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] stackpush(char) = '0' -- _stackpushbyte_=vbuc1 
     lda #'0'
     pha
@@ -256,7 +293,8 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -267,6 +305,18 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant unsigned int STACK_BASE = $103
+char main::$0 // reg byte a 4.0
+__constant char plus::OFFSET_STACK_A = 1
+__constant char plus::OFFSET_STACK_B = 0
+__constant char plus::OFFSET_STACK_RETURN_1 = 1
+char plus::a
+char plus::a#0 // a zp[1]:002 (0x02) 11.0
+char plus::b
+char plus::b#0 // reg byte a 22.0
+char plus::return
+char plus::return#0 // reg byte a 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -274,6 +324,22 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 67
 
+  // Upstart
+  .file                               [name="call-banked-stack-case-2-close-0.prg", type="prg", segments="Program"]
+.segmentdef Program                 [segments="Basic, Code, Data"]
+.segmentdef Basic                   [start=$0801]
+.segmentdef Code                    [start=$80d]
+.segmentdef Data                    [startAfter="Code"]
+.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
+.segment Basic
+:BasicUpstart(main)
+.segment Code
+.segment Data
+
+
+  // start-assembler
   // File Comments
 /**
  * @file call-banked-stack-case-2-close-0.c
@@ -303,32 +369,24 @@ Score: 67
  *   - far = case #5 
  * 
  */
-  // Upstart
-  .file                               [name="call-banked-stack-case-2-close-0.prg", type="prg", segments="Program"]
-.segmentdef Program                 [segments="Basic, Code, Data"]
-.segmentdef Basic                   [start=$0801]
-.segmentdef Code                    [start=$80d]
-.segmentdef Data                    [startAfter="Code"]
-.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
-.segment Basic
-:BasicUpstart(main)
-.segment Code
-.segment Data
-
-
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment RAM_Bank1
   // plus
 // __register(A) char plus(__zp(2) char a, __register(A) char b)
 // __bank(cx16_ram, 1) 
 plus: {
+    // constants
     .const OFFSET_STACK_A = 1
     .const OFFSET_STACK_B = 0
     .const OFFSET_STACK_RETURN_1 = 1
+    // variables
+    // variables-zero-page
     .label a = 2
     // [0] plus::a#0 = stackidx(char,plus::OFFSET_STACK_A) -- vbuz1=_stackidxbyte_vbuc1 
     tsx
@@ -349,9 +407,14 @@ plus: {
     // [4] return 
     rts
 }
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // plus('0', 7)
     // [5] stackpush(char) = '0' -- _stackpushbyte_=vbuc1 
     lda #'0'
@@ -373,11 +436,18 @@ main: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 4.0
+char plus::a#0 // a zp[1]:002 (0x02) 11.0
+char plus::b#0 // reg byte a 22.0
+char plus::return#0 // reg byte a 22.0
 
-zp[1]:2 [ plus::a#0 ]
+zp[1]:002 (0x02) [ plus::a#0 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

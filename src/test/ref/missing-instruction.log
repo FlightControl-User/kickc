@@ -21,6 +21,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__loadstore volatile char main::test
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -28,6 +29,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -45,27 +47,27 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char main::test // 2.0
 
 Initial phi equivalence classes
 Added variable main::test to live range equivalence class [ main::test ]
 Complete equivalence classes
 [ main::test ]
-Allocated zp[1]:2 [ main::test ]
+Allocated to zp[1]:002 (0x02) [ main::test ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::test = 0 [ main::test ] (  [ main::test ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::test ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ main::test ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 2: zp[1]:2 [ main::test ] 
+Uplift Scope [main] 2: zp[1]:002 (0x02) [ main::test ] 
 Uplift Scope [] 
 
-Uplifting [main] best 18 combination zp[1]:2 [ main::test ] 
+Uplifting [main] best 18 combination zp[1]:002 (0x02) [ main::test ] 
 Uplifting [] best 18 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::test ]
-Uplifting [main] best 18 combination zp[1]:2 [ main::test ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::test ]
+Uplifting [main] best 18 combination zp[1]:002 (0x02) [ main::test ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="missing-instruction.prg", type="prg", segments="Program"]
@@ -75,10 +77,20 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label test = 2
     // [0] main::test = 0 -- vbuz1=vbuc1 
     lda #0
@@ -91,7 +103,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -100,6 +113,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__loadstore volatile char main::test // zp[1]:002 (0x02) 2.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -107,7 +121,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 15
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="missing-instruction.prg", type="prg", segments="Program"]
@@ -117,10 +130,20 @@ Score: 15
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label test = 2
     // volatile unsigned char test
     // [0] main::test = 0 -- vbuz1=vbuc1 
@@ -134,11 +157,15 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char main::test // zp[1]:002 (0x02) 2.0
 
-zp[1]:2 [ main::test ]
+zp[1]:002 (0x02) [ main::test ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

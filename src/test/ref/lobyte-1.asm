@@ -6,13 +6,32 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+  // Global constants and variables
+
+    // constants
   .label VDP_REG = $a001
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .const addr = 3
-    // TMS_WRITE_CTRL_PORT
-    lda #<addr
-    sta VDP_REG
-    // }
-    rts
+
+    // constants
+  .const addr = 3
+
+    // variables
+
+    // [0] *VDP_REG = byte0 main::addr -- _deref_pbuc1=vbuc2 
+  lda #<addr
+  sta VDP_REG
+  // main::@return
+  // [1] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

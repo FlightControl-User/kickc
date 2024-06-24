@@ -28,6 +28,7 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__loadstore char *screen
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -36,6 +37,7 @@ Adding NOP phi() at start of __start::@1
 Adding NOP phi() at start of __start::@2
 CALL GRAPH
 Calls in [__start] to main:3 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -72,30 +74,29 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char *screen // 11.5
 
 Initial phi equivalence classes
 Added variable screen to live range equivalence class [ screen ]
 Complete equivalence classes
 [ screen ]
-Allocated zp[2]:2 [ screen ]
+Allocated to zp[2]:002 (0x02) [ screen ] // 11.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
 Statement [5] *screen = 'a' [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte a reg byte y 
 Statement [7] *screen = 'a' [ ] ( main:3 [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ screen ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ screen ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 11.5: zp[2]:2 [ screen ] 
+Uplift Scope [] 11.5: zp[2]:002 (0x02) [ screen ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [] best 99 combination zp[2]:2 [ screen ] 
+Uplifting [] best 99 combination zp[2]:002 (0x02) [ screen ] 
 Uplifting [main] best 99 combination 
 Uplifting [__start] best 99 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests that global variables with initializer gets their comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-comments-global.prg", type="prg", segments="Program"]
@@ -105,12 +106,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that global variables with initializer gets their comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   // The screen (should become a var-comment in ASM)
   .label screen = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -132,9 +144,15 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
 // The program entry point
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [5] *screen = 'a' -- _deref_pbuz1=vbuc1 
     // Put 'a' in screen
     lda #'a'
@@ -156,7 +174,8 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -173,6 +192,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__loadstore char *screen // zp[2]:002 (0x02) 11.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -180,8 +200,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 60
 
-  // File Comments
-// Tests that global variables with initializer gets their comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-comments-global.prg", type="prg", segments="Program"]
@@ -191,12 +209,23 @@ Score: 60
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests that global variables with initializer gets their comments
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
   // The screen (should become a var-comment in ASM)
   .label screen = 2
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // __ma char * screen = (char*)0x0400
     // [1] screen = (char *) 1024 -- pbuz1=pbuc1 
@@ -212,9 +241,15 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
 // The program entry point
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *screen = 'a'
     // [5] *screen = 'a' -- _deref_pbuz1=vbuc1 
     // Put 'a' in screen
@@ -238,11 +273,15 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char *screen // zp[2]:002 (0x02) 11.5
 
-zp[2]:2 [ screen ]
+zp[2]:002 (0x02) [ screen ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

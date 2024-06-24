@@ -12,6 +12,7 @@ import javax.json.stream.JsonGenerator;
 import javax.json.stream.JsonParsingException;
 import java.io.*;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 
 /**
@@ -273,6 +274,8 @@ public class LinkObjectFile extends LinkBase {
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
         procedureBuilder.add("zp", jsonScopeZeroPageUsage(scopeRef));
         procedureBuilder.add("exported", procedure.isAsmExportLibrary());
+        if(procedure.getInterruptType() != null)
+            procedureBuilder.add("interrupt", procedure.getInterruptType() != null);
         if (asmChunksBegin != null)
             procedureBuilder.add("asm_begin", asmChunksBegin.toString());
         if (asmChunkConstants != null)
@@ -298,6 +301,19 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
+     * Add all asm resources that need to be copied to make the library executable.
+     * These are asm files or other files that come part as resources supporting the library functionality.
+     */
+    public void addResources() {
+        JsonArrayBuilder resourceBuilder = Json.createArrayBuilder();
+
+        for(Path resourcePath : program.getAsmResourceFiles()) {
+            resourceBuilder.add(resourcePath.toString());
+        }
+        objectFileBuilder.add("resources", resourceBuilder);
+    }
+
+    /**
      * Generates the object file in JSON format.
      *
      * @param asm the assembly program
@@ -310,6 +326,7 @@ public class LinkObjectFile extends LinkBase {
         addCallGraph();
         addGlobals(asm);
         addProcedures(asm);
+        addResources();
 
         Map<String, Object> config = Map.of(JsonGenerator.PRETTY_PRINTING, true);
         JsonWriterFactory writerFactory = Json.createWriterFactory(config);
@@ -478,8 +495,11 @@ public class LinkObjectFile extends LinkBase {
             for (String procedureName : jsonProcedures.keySet()) {
                 final JsonObject jsonProcedure = jsonProcedures.getJsonObject(procedureName);
 
-                final boolean isExported = jsonProcedure.getBoolean("exported");
-                LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName(), isExported);
+                final boolean isExported = jsonProcedure.getBoolean("exported", false);
+                final boolean isInterrupt = jsonProcedure.getBoolean( "interrupt", false);
+                LinkProcedure linkProcedure = new LinkProcedure(procedureName, linkLibrary.getLibraryName());
+                linkProcedure.setExported(isExported);
+                linkProcedure.setInterrupt(isInterrupt);
 
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
                 linkProcedure.setZeroPageVariables(parseZpFields(jsonZp, linkLibrary));
@@ -519,6 +539,24 @@ public class LinkObjectFile extends LinkBase {
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing globals " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
+    }
+
+    /**
+     * Parse the resource files from the JSON object.
+     *
+     * @return the list of resource file paths.
+     */
+    public List<Path> parseResources() {
+        List<Path> linkResources = new ArrayList<>();
+        try {
+            final JsonArray jsonResources = jsonReadObject.getJsonArray("resources");
+            for(int i = 0; i < jsonResources.size(); i++) {
+                linkResources.add(Paths.get(jsonResources.getString(i)));
+            }
+        } catch (CompileError | JsonParsingException e) {
+            throw new CompileError("Error parsing resource files " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
+        }
+        return linkResources;
     }
 
     /**

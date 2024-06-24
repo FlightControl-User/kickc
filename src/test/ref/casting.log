@@ -92,6 +92,58 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+char *SCREEN2
+char *SCREEN2#0
+char *SCREEN2#1
+char *SCREEN2#2
+char *SCREEN2#3
+char *SCREEN2#4
+char *SCREEN2#5
+char *SCREEN2#6
+char *SCREEN3
+char *SCREEN3#0
+char *SCREEN3#1
+char *SCREEN3#2
+char *SCREEN3#3
+char *SCREEN3#4
+char *SCREEN3#5
+char *SCREEN3#6
+char *SCREEN3#7
+char *SCREEN3#8
+char *SCREEN3#9
+char *SCREEN4
+char *SCREEN4#0
+char *SCREEN4#1
+char *SCREEN4#2
+char *SCREEN4#3
+char *SCREEN4#4
+char *SCREEN4#5
+char *SCREEN4#6
+char *SCREEN4#7
+char *SCREEN4#8
+char *SCREEN4#9
+bool main::$3
+char main::b
+char main::b#0
+char main::b#1
+char main::b#2
+char main::b2
+char main::b2#0
+signed char main::sb
+signed char main::sb#0
+unsigned int w::$0
+bool w::$2
+char w::b
+char w::b#0
+char w::b2
+char w::b2#0
+char w::i
+char w::i#0
+char w::i#1
+char w::i#2
+__constant unsigned int w::w1 = $514
+__constant unsigned int w::w2 = $4e2
 
 Adding number conversion cast (unumber) $c8 in main::b2#0 = $c8 - main::b#2
 Adding number conversion cast (unumber) $578-$546 in w::b2#0 = $578-$546 + w::i#2
@@ -184,6 +236,7 @@ Adding NOP phi() at start of main::@3
 Adding NOP phi() at start of w
 CALL GRAPH
 Calls in [main] to w:9 
+Calls in [w] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [12] main::b#3 = main::b#1
@@ -237,6 +290,22 @@ w::@return: scope:[w]  from w::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *SCREEN2
+char *SCREEN3
+char *SCREEN4
+char main::b
+char main::b#1 // 16.5
+char main::b#2 // 11.0
+char main::b2
+char main::b2#0 // 22.0
+signed char main::sb
+signed char main::sb#0 // 11.0
+char w::b
+char w::b2
+char w::b2#0 // 101.0
+char w::i
+char w::i#1 // 151.5
+char w::i#2 // 126.25
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -250,33 +319,33 @@ Complete equivalence classes
 [ main::b2#0 ]
 [ main::sb#0 ]
 [ w::b2#0 ]
-Allocated zp[1]:2 [ w::i#2 w::i#1 ]
-Allocated zp[1]:3 [ w::b2#0 ]
-Allocated zp[1]:4 [ main::b#2 main::b#1 ]
-Allocated zp[1]:5 [ main::b2#0 ]
-Allocated zp[1]:6 [ main::sb#0 ]
+Allocated to zp[1]:002 (0x02) [ w::i#2 w::i#1 ] // 277.75
+Allocated to zp[1]:003 (0x03) [ w::b2#0 ] // 101.0
+Allocated to zp[1]:004 (0x04) [ main::b#2 main::b#1 ] // 27.5
+Allocated to zp[1]:005 (0x05) [ main::b2#0 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ main::sb#0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::b2#0 = $c8 - main::b#2 [ main::b#2 main::b2#0 ] (  [ main::b#2 main::b2#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::b#2 main::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::b#2 main::b#1 ]
 Statement [4] main::sb#0 = - (signed char)main::b#2 [ main::b#2 main::sb#0 ] (  [ main::b#2 main::sb#0 ] { }  ) always clobbers reg byte a 
 Statement [14] SCREEN3#0[w::i#2] = w::b#0 [ w::i#2 w::b2#0 ] ( w:9 [ w::i#2 w::b2#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ w::i#2 w::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ w::b2#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ w::i#2 w::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ w::b2#0 ]
 Statement [15] SCREEN4#0[w::i#2] = w::b2#0 [ w::i#2 ] ( w:9 [ w::i#2 ] { }  ) always clobbers reg byte a 
 Statement [2] main::b2#0 = $c8 - main::b#2 [ main::b#2 main::b2#0 ] (  [ main::b#2 main::b2#0 ] { }  ) always clobbers reg byte a 
 Statement [4] main::sb#0 = - (signed char)main::b#2 [ main::b#2 main::sb#0 ] (  [ main::b#2 main::sb#0 ] { }  ) always clobbers reg byte a 
 Statement [13] w::b2#0 = (char)$578-$546 + w::i#2 [ w::i#2 w::b2#0 ] ( w:9 [ w::i#2 w::b2#0 ] { }  ) always clobbers reg byte a 
 Statement [14] SCREEN3#0[w::i#2] = w::b#0 [ w::i#2 w::b2#0 ] ( w:9 [ w::i#2 w::b2#0 ] { }  ) always clobbers reg byte a 
 Statement [15] SCREEN4#0[w::i#2] = w::b2#0 [ w::i#2 ] ( w:9 [ w::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:4 [ main::b#2 main::b#1 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ w::i#2 w::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::b2#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::sb#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ w::b2#0 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::b#2 main::b#1 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ w::i#2 w::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::b2#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::sb#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ w::b2#0 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [w] 277.75: zp[1]:2 [ w::i#2 w::i#1 ] 101: zp[1]:3 [ w::b2#0 ] 
-Uplift Scope [main] 27.5: zp[1]:4 [ main::b#2 main::b#1 ] 22: zp[1]:5 [ main::b2#0 ] 11: zp[1]:6 [ main::sb#0 ] 
+Uplift Scope [w] 277.75: zp[1]:002 (0x02) [ w::i#2 w::i#1 ] 101: zp[1]:003 (0x03) [ w::b2#0 ] 
+Uplift Scope [main] 27.5: zp[1]:004 (0x04) [ main::b#2 main::b#1 ] 22: zp[1]:005 (0x05) [ main::b2#0 ] 11: zp[1]:006 (0x06) [ main::sb#0 ] 
 Uplift Scope [] 
 
 Uplifting [w] best 1074 combination reg byte y [ w::i#2 w::i#1 ] reg byte x [ w::b2#0 ] 
@@ -284,7 +353,6 @@ Uplifting [main] best 804 combination reg byte x [ main::b#2 main::b#1 ] reg byt
 Uplifting [] best 804 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="casting.prg", type="prg", segments="Program"]
@@ -294,14 +362,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label SCREEN2 = SCREEN+$28*3
   .label SCREEN3 = SCREEN+$28*6
   .label SCREEN4 = SCREEN+$28*9
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -349,11 +427,17 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // w
+// void w()
 w: {
+    // constants
     .const w1 = $514
     .const w2 = $4e2
     .const b = w1-w2
+    // variables
+    // variables-zero-page
     // [12] phi from w to w::@1 [phi:w->w::@1]
   __b1_from_w:
     // [12] phi w::i#2 = 0 [phi:w->w::@1#0] -- vbuyy=vbuc1 
@@ -386,7 +470,8 @@ w: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -413,6 +498,29 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char *SCREEN2
+__constant char *SCREEN2#0 = SCREEN+$28*3 // SCREEN2
+char *SCREEN3
+__constant char *SCREEN3#0 = SCREEN+$28*6 // SCREEN3
+char *SCREEN4
+__constant char *SCREEN4#0 = SCREEN+(unsigned int)$28*9 // SCREEN4
+char main::b
+char main::b#1 // reg byte x 16.5
+char main::b#2 // reg byte x 11.0
+char main::b2
+char main::b2#0 // reg byte a 22.0
+signed char main::sb
+signed char main::sb#0 // reg byte a 11.0
+char w::b
+__constant char w::b#0 = (char)w::w1-w::w2 // b
+char w::b2
+char w::b2#0 // reg byte x 101.0
+char w::i
+char w::i#1 // reg byte y 151.5
+char w::i#2 // reg byte y 126.25
+__constant unsigned int w::w1 = $514
+__constant unsigned int w::w2 = $4e2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -420,7 +528,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 648
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="casting.prg", type="prg", segments="Program"]
@@ -430,14 +537,24 @@ Score: 648
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label SCREEN2 = SCREEN+$28*3
   .label SCREEN3 = SCREEN+$28*6
   .label SCREEN4 = SCREEN+$28*9
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -482,11 +599,17 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // w
+// void w()
 w: {
+    // constants
     .const w1 = $514
     .const w2 = $4e2
     .const b = w1-w2
+    // variables
+    // variables-zero-page
     // [12] phi from w to w::@1 [phi:w->w::@1]
     // [12] phi w::i#2 = 0 [phi:w->w::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -518,10 +641,20 @@ w: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::b#1 // reg byte x 16.5
+char main::b#2 // reg byte x 11.0
+char main::b2#0 // reg byte a 22.0
+signed char main::sb#0 // reg byte a 11.0
+char w::b2#0 // reg byte x 101.0
+char w::i#1 // reg byte y 151.5
+char w::i#2 // reg byte y 126.25
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

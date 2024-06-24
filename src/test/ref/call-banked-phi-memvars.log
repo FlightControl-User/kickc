@@ -77,6 +77,43 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant int * const SCREEN = (int *)$400
+__constant char SIZEOF_INT = 2
+bool main::$0
+int main::$1
+number main::$2
+int main::$3
+char main::$4
+number main::$5
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+int plus::a
+int plus::a#0
+int plus::a#1
+int plus::a#2
+int plus::b
+int plus::b#0
+int plus::b#1
+int plus::b#2
+int plus::r
+int plus::r#0
+int plus::r#1
+int plus::r#2
+int plus::r#3
+int plus::r#4
+int plus::return
+int plus::return#0
+int plus::return#1
+int plus::return#2
+int plus::return#3
+int plus::return#4
+int plus::return#5
+int plus::return#6
 
 Adding number conversion cast (unumber) 5 in main::$0 = main::i#2 < 5
 Adding number conversion cast (snumber) $64 in plus::a#0 = $64
@@ -135,6 +172,7 @@ Successful SSA optimization PassNEliminateUnusedVars
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to plus:6 plus:14 
+Calls in [plus] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [5] plus::b#3 = plus::b#0
@@ -192,6 +230,28 @@ plus::@return: scope:[plus]  from plus
 
 
 VARIABLE REGISTER WEIGHTS
+int main::$1 // 11.0
+char main::$2 // 4.4
+int main::$3 // 11.0
+char main::$4 // 22.0
+char main::$5 // 22.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 3.6666666666666665
+int plus::a
+int plus::a#2 // 67.33333333333333
+int plus::b
+int plus::b#0 // 22.0
+int plus::b#1 // 22.0
+int plus::b#2 // 56.0
+int plus::r
+int plus::r#1 // 202.0
+int plus::r#2 // 202.0
+int plus::r#3 // 202.0
+int plus::return
+int plus::return#0 // 22.0
+int plus::return#1 // 22.0
+int plus::return#2 // 30.75
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -223,20 +283,20 @@ Complete equivalence classes
 [ plus::r#2 ]
 [ plus::r#3 ]
 [ plus::return#2 ]
-Allocated mem[2] [ plus::r#1 ]
-Allocated mem[2] [ plus::r#2 ]
-Allocated mem[2] [ plus::r#3 ]
-Allocated mem[2] [ plus::b#2 plus::b#0 plus::b#1 ]
-Allocated mem[2] [ plus::a#2 ]
-Allocated mem[2] [ plus::return#2 ]
-Allocated mem[1] [ main::i#2 main::i#1 ]
-Allocated mem[2] [ plus::return#0 ]
-Allocated mem[1] [ main::$4 ]
-Allocated mem[2] [ plus::return#1 ]
-Allocated mem[1] [ main::$5 ]
-Allocated mem[2] [ main::$1 ]
-Allocated mem[2] [ main::$3 ]
-Allocated mem[1] [ main::$2 ]
+Allocated to mem[2] [ plus::r#1 ] // 202.0
+Allocated to mem[2] [ plus::r#2 ] // 202.0
+Allocated to mem[2] [ plus::r#3 ] // 202.0
+Allocated to mem[2] [ plus::b#2 plus::b#0 plus::b#1 ] // 100.0
+Allocated to mem[2] [ plus::a#2 ] // 67.33333333333333
+Allocated to mem[2] [ plus::return#2 ] // 30.75
+Allocated to mem[1] [ main::i#2 main::i#1 ] // 25.666666666666668
+Allocated to mem[2] [ plus::return#0 ] // 22.0
+Allocated to mem[1] [ main::$4 ] // 22.0
+Allocated to mem[2] [ plus::return#1 ] // 22.0
+Allocated to mem[1] [ main::$5 ] // 22.0
+Allocated to mem[2] [ main::$1 ] // 11.0
+Allocated to mem[2] [ main::$3 ] // 11.0
+Allocated to mem[1] [ main::$2 ] // 4.4
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] plus::b#0 = (int)main::i#2 [ main::i#2 plus::b#0 ] (  [ main::i#2 plus::b#0 ] { { plus::b#0 = plus::b#2 } { plus::return#0 = plus::return#2 } }  ) always clobbers reg byte a 
 Removing always clobbered register reg byte a as potential for mem[1] [ main::i#2 main::i#1 ]
@@ -307,11 +367,6 @@ Coalescing zero page register [ mem[2] [ plus::b#2 plus::b#0 plus::b#1 plus::ret
 Coalescing zero page register [ mem[2] [ plus::r#1 plus::r#2 ] ] with [ mem[2] [ plus::r#3 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/**
- * Test banked calls with memory variables.
- * The parameters & return should end up in the shared/common bank.
- */
   // Upstart
   .file                               [name="call-banked-phi-memvars.prg", type="prg", segments="Program"]
 .segmentdef Program                 [segments="Basic, Code, Data"]
@@ -327,11 +382,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segment Data
 
 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/**
+ * Test banked calls with memory variables.
+ * The parameters & return should end up in the shared/common bank.
+ */
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -439,13 +508,18 @@ main: {
     jmp __b1
   .segment Data
     .label main__1 = plus.b
+  .segment Data
     .label main__3 = plus.b
 }
+  // code segment
 .segment RAM_Bank1
   // plus
 // __mem() int plus(__mem() int a, __mem() int b)
 // __bank(cx16_ram, 1) 
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     // [19] plus::r#1 = 2 + plus::a#2 -- vwsm1=vwsc1_plus_vwsm2 
     clc
     lda a
@@ -485,13 +559,15 @@ plus: {
     rts
   .segment Data
     b: .word 0
+  .segment Data
     .label return = b
   .segment RAM_Bank1
     r: .word 0
   .segment Data
     a: .word 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -511,6 +587,29 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant int * const SCREEN = (int *) 1024
+int main::$1 // mem[2] 11.0
+char main::$2 // reg byte x 4.4
+int main::$3 // mem[2] 11.0
+char main::$4 // reg byte x 22.0
+char main::$5 // reg byte x 22.0
+char main::i
+char main::i#1 // reg byte y 22.0
+char main::i#2 // reg byte y 3.6666666666666665
+int plus::a
+int plus::a#2 // a mem[2] 67.33333333333333
+int plus::b
+int plus::b#0 // b mem[2] 22.0
+int plus::b#1 // b mem[2] 22.0
+int plus::b#2 // b mem[2] 56.0
+int plus::r
+int plus::r#1 // r mem[2] 202.0
+int plus::r#2 // r mem[2] 202.0
+int plus::r#3 // r mem[2] 202.0
+int plus::return
+int plus::return#0 // return mem[2] 22.0
+int plus::return#1 // return mem[2] 22.0
+int plus::return#2 // return mem[2] 30.75
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -518,11 +617,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1103
 
-  // File Comments
-/**
- * Test banked calls with memory variables.
- * The parameters & return should end up in the shared/common bank.
- */
   // Upstart
   .file                               [name="call-banked-phi-memvars.prg", type="prg", segments="Program"]
 .segmentdef Program                 [segments="Basic, Code, Data"]
@@ -538,11 +632,25 @@ Score: 1103
 .segment Data
 
 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/**
+ * Test banked calls with memory variables.
+ * The parameters & return should end up in the shared/common bank.
+ */
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
     ldy #0
@@ -649,13 +757,18 @@ main: {
     jmp __b1
   .segment Data
     .label main__1 = plus.b
+  .segment Data
     .label main__3 = plus.b
 }
+  // code segment
 .segment RAM_Bank1
   // plus
 // __mem() int plus(__mem() int a, __mem() int b)
 // __bank(cx16_ram, 1) 
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     // r += a
     // [19] plus::r#1 = 2 + plus::a#2 -- vwsm1=vwsc1_plus_vwsm2 
     clc
@@ -698,16 +811,20 @@ plus: {
     rts
   .segment Data
     b: .word 0
+  .segment Data
     .label return = b
   .segment RAM_Bank1
     r: .word 0
   .segment Data
     a: .word 0
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

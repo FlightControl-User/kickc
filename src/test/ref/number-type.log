@@ -91,6 +91,37 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const testBytes::SCREEN = (char *)$400
+char testBytes::idx
+char testBytes::idx#0
+char testBytes::idx#1
+char testBytes::idx#10
+char testBytes::idx#11
+char testBytes::idx#12
+char testBytes::idx#13
+char testBytes::idx#2
+char testBytes::idx#3
+char testBytes::idx#4
+char testBytes::idx#5
+char testBytes::idx#6
+char testBytes::idx#7
+char testBytes::idx#8
+char testBytes::idx#9
+__constant signed char * const testSBytes::SCREEN = (signed char *)$428
+char testSBytes::idx
+char testSBytes::idx#0
+char testSBytes::idx#1
+char testSBytes::idx#10
+char testSBytes::idx#11
+char testSBytes::idx#12
+char testSBytes::idx#2
+char testSBytes::idx#3
+char testSBytes::idx#4
+char testSBytes::idx#5
+char testSBytes::idx#6
+char testSBytes::idx#7
+char testSBytes::idx#8
+char testSBytes::idx#9
 
 Adding number conversion cast (unumber) $c in testBytes::SCREEN[testBytes::idx#0] = $c
 Adding number conversion cast (unumber) 6+6 in testBytes::SCREEN[testBytes::idx#1] = 6+6
@@ -449,6 +480,8 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to testBytes:1 testSBytes:3 
+Calls in [testBytes] to 
+Calls in [testSBytes] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -512,6 +545,8 @@ testSBytes::@return: scope:[testSBytes]  from testSBytes
 
 
 VARIABLE REGISTER WEIGHTS
+char testBytes::idx
+char testSBytes::idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -554,8 +589,6 @@ Uplifting [testSBytes] best 192 combination
 Uplifting [] best 192 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests the number type used for constant expressions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-type.prg", type="prg", segments="Program"]
@@ -565,10 +598,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests the number type used for constant expressions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call testBytes
     jsr testBytes
     // [2] phi from main to main::@1 [phi:main->main::@1]
@@ -584,10 +628,16 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // testBytes
+// void testBytes()
 testBytes: {
+    // constants
     // Constant values resolvable to bytes
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [5] *testBytes::SCREEN = $c -- _deref_pbuc1=vbuc2 
     lda #$c
     sta SCREEN
@@ -633,10 +683,16 @@ testBytes: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // testSBytes
+// void testSBytes()
 testSBytes: {
+    // constants
     // Constant values resolvable to signed bytes
     .label SCREEN = $428
+    // variables
+    // variables-zero-page
     // [19] *testSBytes::SCREEN = -$c -- _deref_pbsc1=vbsc2 
     lda #-$c
     sta SCREEN
@@ -679,7 +735,8 @@ testSBytes: {
     // [31] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -696,6 +753,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const testBytes::SCREEN = (char *) 1024
+char testBytes::idx
+__constant signed char * const testSBytes::SCREEN = (signed char *) 1064
+char testSBytes::idx
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -703,8 +764,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 180
 
-  // File Comments
-// Tests the number type used for constant expressions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="number-type.prg", type="prg", segments="Program"]
@@ -714,10 +773,21 @@ Score: 180
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests the number type used for constant expressions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // testBytes()
     // [1] call testBytes
     jsr testBytes
@@ -731,10 +801,16 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // testBytes
+// void testBytes()
 testBytes: {
+    // constants
     // Constant values resolvable to bytes
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = 12
     // [5] *testBytes::SCREEN = $c -- _deref_pbuc1=vbuc2 
     lda #$c
@@ -792,10 +868,16 @@ testBytes: {
     // [18] return 
     rts
 }
+  // code segment
+.segment Code
   // testSBytes
+// void testSBytes()
 testSBytes: {
+    // constants
     // Constant values resolvable to signed bytes
     .label SCREEN = $428
+    // variables
+    // variables-zero-page
     // SCREEN[idx++] = -12
     // [19] *testSBytes::SCREEN = -$c -- _deref_pbsc1=vbsc2 
     lda #-$c
@@ -849,10 +931,13 @@ testSBytes: {
     // [31] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -56,6 +56,39 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char BYTEBOOZER[] = kickasm {{ .const B2_ZP_BASE = $fc
+    #import "byteboozer_decrunch.asm"
+ }}
+__constant char CRUNCHED_SPRITE[] = kickasm(  uses SPRITE) {{ .modify B2() {
+	    .pc = SPRITE
+        .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
+        .for (var y=0; y<21; y++)
+            .for (var x=0;x<3; x++)
+                .byte pic.getSinglecolorByte(x,y)
+    }
+ }}
+__constant char * const DEFAULT_SCREEN = (char *)$400
+__constant const char GREEN = 5
+__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
+__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+__constant char * const SPRITE = (char *)$2000
+__constant char * const SPRITES_COLOR = (char *)$d027
+__constant char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+__constant char * const SPRITES_XPOS = (char *)$d000
+__constant char * const SPRITES_YPOS = (char *)$d001
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
+__loadstore char * volatile byteboozer_decrunch::crunched
+char main::$1
+number main::toSpritePtr1_$0
+unsigned int main::toSpritePtr1_$1
+char main::toSpritePtr1_return
+char main::toSpritePtr1_return#0
+char main::toSpritePtr1_return#1
+char main::toSpritePtr1_return#2
+char main::toSpritePtr1_return#3
+char *main::toSpritePtr1_sprite
+char *main::toSpritePtr1_sprite#0
+char *main::toSpritePtr1_sprite#1
 
 Adding number conversion cast (unumber) 1 in *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1
 Adding number conversion cast (unumber) $40 in main::toSpritePtr1_$0 = main::toSpritePtr1_$1 / $40
@@ -127,6 +160,7 @@ Adding NOP phi() at start of main::toSpritePtr1
 Adding NOP phi() at start of main::toSpritePtr1_@return
 CALL GRAPH
 Calls in [main] to byteboozer_decrunch:1 
+Calls in [byteboozer_decrunch] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -166,12 +200,15 @@ byteboozer_decrunch::@return: scope:[byteboozer_decrunch]  from byteboozer_decru
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char * volatile byteboozer_decrunch::crunched // 2.0
+char main::toSpritePtr1_return
+char *main::toSpritePtr1_sprite
 
 Initial phi equivalence classes
 Added variable byteboozer_decrunch::crunched to live range equivalence class [ byteboozer_decrunch::crunched ]
 Complete equivalence classes
 [ byteboozer_decrunch::crunched ]
-Allocated zp[2]:2 [ byteboozer_decrunch::crunched ]
+Allocated to zp[2]:002 (0x02) [ byteboozer_decrunch::crunched ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] byteboozer_decrunch::crunched = CRUNCHED_SPRITE [ byteboozer_decrunch::crunched ] (  [ byteboozer_decrunch::crunched ] { }  ) always clobbers reg byte a 
 Statement [2] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -180,17 +217,17 @@ Statement [5] *SPRITES_COLOR = GREEN [ ] (  [ ] { }  ) always clobbers reg byte 
 Statement [6] *SPRITES_XPOS = $15 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [7] *SPRITES_YPOS = $33 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement asm { ldycrunched ldxcrunched+1 jsrb2.Decrunch  } always clobbers reg byte a reg byte x reg byte y 
-Potential registers zp[2]:2 [ byteboozer_decrunch::crunched ] : zp[2]:2 , 
+Potential registers zp[2]:002 (0x02) [ byteboozer_decrunch::crunched ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [byteboozer_decrunch] 2: zp[2]:2 [ byteboozer_decrunch::crunched ] 
+Uplift Scope [byteboozer_decrunch] 2: zp[2]:002 (0x02) [ byteboozer_decrunch::crunched ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [byteboozer_decrunch] best 114 combination zp[2]:2 [ byteboozer_decrunch::crunched ] 
+Uplifting [byteboozer_decrunch] best 114 combination zp[2]:002 (0x02) [ byteboozer_decrunch::crunched ] 
 Uplifting [MOS6526_CIA] best 114 combination 
 Uplifting [MOS6569_VICII] best 114 combination 
 Uplifting [MOS6581_SID] best 114 combination 
@@ -198,10 +235,6 @@ Uplifting [main] best 114 combination
 Uplifting [] best 114 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
-// ByteBoozer example
-// https://github.com/p-a/kickass-cruncher-plugins
   // Upstart
   // Commodore 64 PRG executable file - with the cruncher plugin enabled
 .plugin "se.triad.kickass.CruncherPlugins"
@@ -212,11 +245,17 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
+// ByteBoozer example
+// https://github.com/p-a/kickass-cruncher-plugins
+  // Global constants and variables
+  // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -231,10 +270,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label SPRITE = $2000
   // The sprite pointers
   .label SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = SPRITE/$40
+    // variables
+    // variables-zero-page
     // [0] byteboozer_decrunch::crunched = CRUNCHED_SPRITE -- pbuz1=pbuc1 
     lda #<CRUNCHED_SPRITE
     sta.z byteboozer_decrunch.crunched
@@ -276,11 +322,16 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // byteboozer_decrunch
 // Decrunch crunched data using ByteBoozer
 // - crunched: Pointer to the start of the crunched data
 // void byteboozer_decrunch(__zp(2) char * volatile crunched)
 byteboozer_decrunch: {
+    // constants
+    // variables
+    // variables-zero-page
     .label crunched = 2
     // asm { ldycrunched ldxcrunched+1 jsrb2.Decrunch  }
     ldy crunched
@@ -292,13 +343,14 @@ byteboozer_decrunch: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // The byteboozer decruncher
 BYTEBOOZER:
 .const B2_ZP_BASE = $fc
     #import "byteboozer_decrunch.asm"
 
+.segment Data
 // Array with crunched data created using inline kickasm
 CRUNCHED_SPRITE:
 .modify B2() {
@@ -309,6 +361,7 @@ CRUNCHED_SPRITE:
                 .byte pic.getSinglecolorByte(x,y)
     }
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b2
@@ -327,6 +380,31 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char BYTEBOOZER[] = kickasm {{ .const B2_ZP_BASE = $fc
+    #import "byteboozer_decrunch.asm"
+ }}
+__constant char CRUNCHED_SPRITE[] = kickasm(  uses SPRITE) {{ .modify B2() {
+	    .pc = SPRITE
+        .var pic = LoadPicture("sprite.png", List().add($000000, $ffffff))
+        .for (var y=0; y<21; y++)
+            .for (var x=0;x<3; x++)
+                .byte pic.getSinglecolorByte(x,y)
+    }
+ }}
+__constant char * const DEFAULT_SCREEN = (char *) 1024
+__constant const char GREEN = 5
+__constant const unsigned int OFFSET_SPRITE_PTRS = $3f8
+__constant char OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+__constant char * const SPRITE = (char *) 8192
+__constant char * const SPRITES_COLOR = (char *) 53287
+__constant char * const SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+__constant char * const SPRITES_XPOS = (char *) 53248
+__constant char * const SPRITES_YPOS = (char *) 53249
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+__loadstore char * volatile byteboozer_decrunch::crunched // zp[2]:002 (0x02) 2.0
+char main::toSpritePtr1_return
+__constant char main::toSpritePtr1_return#0 = (char)(unsigned int)SPRITE/$40 // toSpritePtr1_return
+char *main::toSpritePtr1_sprite
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -334,10 +412,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 72
 
-  // File Comments
-// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
-// ByteBoozer example
-// https://github.com/p-a/kickass-cruncher-plugins
   // Upstart
   // Commodore 64 PRG executable file - with the cruncher plugin enabled
 .plugin "se.triad.kickass.CruncherPlugins"
@@ -348,11 +422,17 @@ Score: 72
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example showing how to crunch and decrunch part of a file using the KickAss Cruncher Plugins
+// ByteBoozer example
+// https://github.com/p-a/kickass-cruncher-plugins
+  // Global constants and variables
+  // constants
   /// The offset of the sprite pointers from the screen start address
-  .const OFFSET_SPRITE_PTRS = $3f8
-  .const GREEN = 5
-  .const OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
+  .label OFFSET_SPRITE_PTRS = $3f8
+  .label GREEN = 5
+  .label OFFSET_STRUCT_MOS6569_VICII_SPRITES_ENABLE = $15
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -367,10 +447,17 @@ Score: 72
   .label SPRITE = $2000
   // The sprite pointers
   .label SPRITES_PTR = DEFAULT_SCREEN+OFFSET_SPRITE_PTRS
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = SPRITE/$40
+    // variables
+    // variables-zero-page
     // byteboozer_decrunch(CRUNCHED_SPRITE)
     // [0] byteboozer_decrunch::crunched = CRUNCHED_SPRITE -- pbuz1=pbuc1 
     lda #<CRUNCHED_SPRITE
@@ -410,11 +497,16 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // byteboozer_decrunch
 // Decrunch crunched data using ByteBoozer
 // - crunched: Pointer to the start of the crunched data
 // void byteboozer_decrunch(__zp(2) char * volatile crunched)
 byteboozer_decrunch: {
+    // constants
+    // variables
+    // variables-zero-page
     .label crunched = 2
     // asm
     // asm { ldycrunched ldxcrunched+1 jsrb2.Decrunch  }
@@ -426,13 +518,14 @@ byteboozer_decrunch: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // The byteboozer decruncher
 BYTEBOOZER:
 .const B2_ZP_BASE = $fc
     #import "byteboozer_decrunch.asm"
 
+.segment Data
 // Array with crunched data created using inline kickasm
 CRUNCHED_SPRITE:
 .modify B2() {
@@ -443,10 +536,14 @@ CRUNCHED_SPRITE:
                 .byte pic.getSinglecolorByte(x,y)
     }
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char * volatile byteboozer_decrunch::crunched // zp[2]:002 (0x02) 2.0
 
-zp[2]:2 [ byteboozer_decrunch::crunched ]
+zp[2]:002 (0x02) [ byteboozer_decrunch::crunched ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

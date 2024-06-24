@@ -49,6 +49,26 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char *first::$0
+char *first::msg
+char *first::msg#0
+char *first::msg#1
+char *first::msg#2
+char *first::return
+char *first::return#0
+char *first::return#1
+char *first::return#2
+char *first::return#3
+char *first::return#4
+char *first::return#5
+char *first::return#6
+char *main::$0
+char *main::$1
+char *main::$2
+char *main::$3
+__constant char * const main::SCREEN = (char *)$400
+__constant char msg1[] = "hello world!"
+__constant char msg2[] = "goodbye sky?"
 
 Adding number conversion cast (unumber) 0 in main::$1 = main::$0 + 0
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = *main::$1
@@ -105,6 +125,7 @@ Successful SSA optimization Pass2ConstantAdditionElimination
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to first:1 first:5 
+Calls in [first] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -142,6 +163,13 @@ first::@return: scope:[first]  from first
 
 
 VARIABLE REGISTER WEIGHTS
+char *first::msg
+char *first::return
+char *first::return#0 // 4.0
+char *first::return#1 // 4.0
+char *first::return#2 // 1.0
+char *main::$0 // 4.0
+char *main::$2 // 4.0
 
 Initial phi equivalence classes
 [ first::return#2 ]
@@ -155,11 +183,11 @@ Complete equivalence classes
 [ main::$0 ]
 [ first::return#1 ]
 [ main::$2 ]
-Allocated zp[2]:2 [ first::return#0 ]
-Allocated zp[2]:4 [ main::$0 ]
-Allocated zp[2]:6 [ first::return#1 ]
-Allocated zp[2]:8 [ main::$2 ]
-Allocated zp[2]:10 [ first::return#2 ]
+Allocated to zp[2]:002 (0x02) [ first::return#0 ] // 4.0
+Allocated to zp[2]:004 (0x04) [ main::$0 ] // 4.0
+Allocated to zp[2]:006 (0x06) [ first::return#1 ] // 4.0
+Allocated to zp[2]:008 (0x08) [ main::$2 ] // 4.0
+Allocated to zp[2]:010 (0x0a) [ first::return#2 ] // 1.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] first::return#0 = first::return#2 [ first::return#0 ] (  [ first::return#0 ] { { first::return#0 = first::return#2 } }  ) always clobbers reg byte a 
 Statement [3] main::$0 = first::return#0 [ main::$0 ] (  [ main::$0 ] { { first::return#1 = first::return#2 } }  ) always clobbers reg byte a 
@@ -167,29 +195,27 @@ Statement [4] *main::SCREEN = *main::$0 [ ] (  [ ] { { first::return#1 = first::
 Statement [6] first::return#1 = first::return#2 [ first::return#1 ] (  [ first::return#1 ] { { first::return#1 = first::return#2 } }  ) always clobbers reg byte a 
 Statement [7] main::$2 = first::return#1 [ main::$2 ] (  [ main::$2 ] { }  ) always clobbers reg byte a 
 Statement [8] *(main::SCREEN+1) = *main::$2 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:10 [ first::return#2 ] : zp[2]:10 , 
-Potential registers zp[2]:2 [ first::return#0 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$0 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ first::return#1 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ main::$2 ] : zp[2]:8 , 
+Potential registers zp[2]:010 (0x0a) [ first::return#2 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:002 (0x02) [ first::return#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ first::return#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ main::$2 ] : zp[2]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [first] 4: zp[2]:2 [ first::return#0 ] 4: zp[2]:6 [ first::return#1 ] 1: zp[2]:10 [ first::return#2 ] 
-Uplift Scope [main] 4: zp[2]:4 [ main::$0 ] 4: zp[2]:8 [ main::$2 ] 
+Uplift Scope [first] 4: zp[2]:002 (0x02) [ first::return#0 ] 4: zp[2]:006 (0x06) [ first::return#1 ] 1: zp[2]:010 (0x0a) [ first::return#2 ] 
+Uplift Scope [main] 4: zp[2]:004 (0x04) [ main::$0 ] 4: zp[2]:008 (0x08) [ main::$2 ] 
 Uplift Scope [] 
 
-Uplifting [first] best 153 combination zp[2]:2 [ first::return#0 ] zp[2]:6 [ first::return#1 ] zp[2]:10 [ first::return#2 ] 
-Uplifting [main] best 153 combination zp[2]:4 [ main::$0 ] zp[2]:8 [ main::$2 ] 
+Uplifting [first] best 153 combination zp[2]:002 (0x02) [ first::return#0 ] zp[2]:006 (0x06) [ first::return#1 ] zp[2]:010 (0x0a) [ first::return#2 ] 
+Uplifting [main] best 153 combination zp[2]:004 (0x04) [ main::$0 ] zp[2]:008 (0x08) [ main::$2 ] 
 Uplifting [] best 153 combination 
-Coalescing zero page register [ zp[2]:10 [ first::return#2 ] ] with [ zp[2]:2 [ first::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:10 [ first::return#2 first::return#0 ] ] with [ zp[2]:6 [ first::return#1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:10 [ first::return#2 first::return#0 first::return#1 ] ] with [ zp[2]:4 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:10 [ first::return#2 first::return#0 first::return#1 main::$0 ] ] with [ zp[2]:8 [ main::$2 ] ] - score: 1
-Allocated (was zp[2]:10) zp[2]:2 [ first::return#2 first::return#0 first::return#1 main::$0 main::$2 ]
+Coalescing zero page register [ zp[2]:010 (0x0a) [ first::return#2 ] ] with [ zp[2]:002 (0x02) [ first::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:010 (0x0a) [ first::return#2 first::return#0 ] ] with [ zp[2]:006 (0x06) [ first::return#1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:010 (0x0a) [ first::return#2 first::return#0 first::return#1 ] ] with [ zp[2]:004 (0x04) [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:010 (0x0a) [ first::return#2 first::return#0 first::return#1 main::$0 ] ] with [ zp[2]:008 (0x08) [ main::$2 ] ] - score: 1
+Re-allocated zp[2]:010 (0x0a) to zp[2]:002 (0x02) [ first::return#2 first::return#0 first::return#1 main::$0 main::$2 ] // 17.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests pointer plus 0 elimination
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-plus-0.prg", type="prg", segments="Program"]
@@ -199,11 +225,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests pointer plus 0 elimination
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 2
     .label main__2 = 2
     // [1] call first
@@ -248,9 +285,14 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // first
 // __zp(2) char * first(char *msg)
 first: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 2
     jmp __breturn
     // first::@return
@@ -258,12 +300,14 @@ first: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg1: .text "hello world!"
   .byte 0
+.segment Data
   msg2: .text "goodbye sky?"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -280,6 +324,16 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *first::msg
+char *first::return
+char *first::return#0 // return zp[2]:002 (0x02) 4.0
+char *first::return#1 // return zp[2]:002 (0x02) 4.0
+char *first::return#2 // return zp[2]:002 (0x02) 1.0
+char *main::$0 // zp[2]:002 (0x02) 4.0
+char *main::$2 // zp[2]:002 (0x02) 4.0
+__constant char * const main::SCREEN = (char *) 1024
+__constant char msg1[] = "hello world!"
+__constant char msg2[] = "goodbye sky?"
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -287,8 +341,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 66
 
-  // File Comments
-// Tests pointer plus 0 elimination
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-plus-0.prg", type="prg", segments="Program"]
@@ -298,11 +350,22 @@ Score: 66
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests pointer plus 0 elimination
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 2
     .label main__2 = 2
     // first(msg1)
@@ -346,24 +409,38 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // first
 // __zp(2) char * first(char *msg)
 first: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 2
     // first::@return
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg1: .text "hello world!"
   .byte 0
+.segment Data
   msg2: .text "goodbye sky?"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *first::return#0 // return zp[2]:002 (0x02) 4.0
+char *first::return#1 // return zp[2]:002 (0x02) 4.0
+char *first::return#2 // return zp[2]:002 (0x02) 1.0
+char *main::$0 // zp[2]:002 (0x02) 4.0
+char *main::$2 // zp[2]:002 (0x02) 4.0
 
-zp[2]:2 [ first::return#2 first::return#0 first::return#1 main::$0 main::$2 ]
+zp[2]:002 (0x02) [ first::return#2 first::return#0 first::return#1 main::$0 main::$2 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

@@ -626,6 +626,373 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant const char BLACK = 0
+__constant const char BLUE = 6
+__constant const char DARK_GREY = $b
+__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
+__constant const char DMA_COMMAND_FILL = 3
+__constant char GFX_BIT[8] = { $80, $40, $20, $10, 8, 4, 2, 1 }
+__constant unsigned int GFX_OFFSET[$140] = { fill( $140, 0) }
+__constant char * const GRAPHICS1 = (char *)$a000
+__constant char * const GRAPHICS2 = (char *)$7000
+__constant char MUSIC[] = kickasm {{ .const music = LoadSid("Thaw_5000.sid")
+    .fill music.size, music.getData(i)
+ }}
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRLSBTRIG = 0
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+__constant char OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
+__constant char OFFSET_STRUCT_MEGA65_VICIV_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI = $69
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO = $68
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT = $5e
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLA = $30
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+__constant char OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
+__constant char OFFSET_STRUCT_MEGA65_VICIV_RASTER = $12
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO = $62
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI = $61
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO = $60
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRITES_ENABLE = $15
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRITES_PRIORITY = $1b
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_HILO = $6e
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOHI = $6d
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOLO = $6c
+__constant char * const PROCPORT = (char *)1
+__constant char * const PROCPORT_DDR = (char *)0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant const char PURPLE = 4
+__constant char * const SCREEN = (char *)$c800
+__constant unsigned int SINX1[SINX1_SIZE+$100] = kickasm {{ .fillword 1613+256, round(98+98*sin(toRadians(360*i/1613)))
+ }}
+__constant const unsigned int SINX1_SIZE = $64d
+__constant unsigned int SINX2[SINX2_SIZE+$100] = kickasm {{ .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
+ }}
+__constant const unsigned int SINX2_SIZE = $223
+__constant char SINY1[SINY1_SIZE+$100] = kickasm {{ .fill 733+256, round(66.5+66.5*sin(toRadians(360*i/733)))
+ }}
+__constant const unsigned int SINY1_SIZE = $2dd
+__constant char SINY2[SINY2_SIZE+$100] = kickasm {{ .fill 317+256, round(33+33*sin(toRadians(360*i/317)))
+ }}
+__constant const unsigned int SINY2_SIZE = $13d
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char SPRITES[$c0] = kickasm {{ .var pic = LoadPicture("camelot-sprites.png", List().add($000000, $ffffff))
+    .for (var s=0; s<3; s++) {
+      .for (var y=0; y<21; y++) {
+          .for (var x=0;x<3; x++) {
+              .byte pic.getSinglecolorByte(s*3+x,y)
+          }
+      }
+      .byte 0
+    }       
+ }}
+__constant char * const SPRITES_COLOR = (char *)$d027
+__constant char * const SPRITES_XMSB = (char *)$d010
+__constant char * const SPRITES_XPOS = (char *)$d000
+__constant char * const SPRITES_YPOS = (char *)$d001
+__constant unsigned int SPRITE_PTRS[8] = { fill( 8, 0) }
+__constant struct MEGA65_VICIV * const VICIV = (struct MEGA65_VICIV *)$d000
+__constant const char VICIV_CHR16 = 1
+__constant const char VICIV_FAST = $40
+__constant const char VICIV_KEY_M65_A = $47
+__constant const char VICIV_KEY_M65_B = $53
+__constant const char VICIV_SPRPTR16 = $80
+__constant const char VICIV_VFAST = $40
+__constant const char WHITE = 1
+__loadstore volatile char buffer
+bool graphics_mode::$2
+bool graphics_mode::$3
+bool graphics_mode::$4
+number graphics_mode::$7
+char graphics_mode::$8
+unsigned int graphics_mode::ch
+unsigned int graphics_mode::ch#0
+unsigned int graphics_mode::ch#1
+unsigned int graphics_mode::ch#2
+unsigned int graphics_mode::ch#3
+unsigned int graphics_mode::ch#4
+unsigned int graphics_mode::ch#5
+unsigned int graphics_mode::ch#6
+unsigned int graphics_mode::ch_x
+unsigned int graphics_mode::ch_x#0
+unsigned int graphics_mode::ch_x#1
+unsigned int graphics_mode::ch_x#2
+unsigned int graphics_mode::ch_x#3
+unsigned long graphics_mode::cols
+unsigned long graphics_mode::cols#0
+unsigned long graphics_mode::cols#1
+unsigned long graphics_mode::cols#2
+unsigned long graphics_mode::cols#3
+unsigned long graphics_mode::cols#4
+unsigned long graphics_mode::cols#5
+unsigned long graphics_mode::cols#6
+unsigned int graphics_mode::i
+unsigned int graphics_mode::i#0
+unsigned int graphics_mode::i#1
+unsigned int graphics_mode::i#2
+unsigned int graphics_mode::i#3
+unsigned int graphics_mode::i#4
+unsigned int graphics_mode::i#5
+unsigned int *graphics_mode::screen
+unsigned int *graphics_mode::screen#0
+unsigned int *graphics_mode::screen#1
+unsigned int *graphics_mode::screen#2
+unsigned int *graphics_mode::screen#3
+unsigned int *graphics_mode::screen#4
+unsigned int *graphics_mode::screen#5
+unsigned int *graphics_mode::screen#6
+char graphics_mode::x
+char graphics_mode::x#0
+char graphics_mode::x#1
+char graphics_mode::x#2
+char graphics_mode::x#3
+char graphics_mode::y
+char graphics_mode::y#0
+char graphics_mode::y#1
+char graphics_mode::y#2
+char graphics_mode::y#3
+char graphics_mode::y#4
+char graphics_mode::y#5
+char graphics_mode::y#6
+__loadstore char * volatile graphics_render
+bool init_plot::$0
+number init_plot::$1
+bool init_plot::$2
+bool init_plot::$3
+unsigned int init_plot::$4
+unsigned int init_plot::gfx
+unsigned int init_plot::gfx#0
+unsigned int init_plot::gfx#1
+unsigned int init_plot::gfx#2
+unsigned int init_plot::gfx#3
+unsigned int init_plot::gfx#4
+unsigned int init_plot::gfx#5
+unsigned int init_plot::i
+unsigned int init_plot::i#0
+unsigned int init_plot::i#1
+unsigned int init_plot::i#2
+unsigned int init_plot::i#3
+unsigned int init_plot::i#4
+unsigned int init_plot::i#5
+__loadstore volatile unsigned long lpoke::addr
+__loadstore volatile char lpoke::val
+number main::$13
+number main::$14
+number main::$15
+char main::$3
+char main::$4
+char main::$5
+bool main::$8
+bool main::$9
+number main::toSpritePtr1_$0
+unsigned int main::toSpritePtr1_$1
+char main::toSpritePtr1_return
+char main::toSpritePtr1_return#0
+char main::toSpritePtr1_return#1
+char main::toSpritePtr1_return#2
+char main::toSpritePtr1_return#3
+char *main::toSpritePtr1_sprite
+char *main::toSpritePtr1_sprite#0
+char *main::toSpritePtr1_sprite#1
+number main::toSpritePtr2_$0
+unsigned int main::toSpritePtr2_$1
+char main::toSpritePtr2_return
+char main::toSpritePtr2_return#0
+char main::toSpritePtr2_return#1
+char main::toSpritePtr2_return#2
+char main::toSpritePtr2_return#3
+char *main::toSpritePtr2_sprite
+char *main::toSpritePtr2_sprite#0
+char *main::toSpritePtr2_sprite#1
+number main::toSpritePtr3_$0
+unsigned int main::toSpritePtr3_$1
+char main::toSpritePtr3_return
+char main::toSpritePtr3_return#0
+char main::toSpritePtr3_return#1
+char main::toSpritePtr3_return#2
+char main::toSpritePtr3_return#3
+char *main::toSpritePtr3_sprite
+char *main::toSpritePtr3_sprite#0
+char *main::toSpritePtr3_sprite#1
+char memoryRemap::$1
+char memoryRemap::$2
+number memoryRemap::$3
+number memoryRemap::$6
+char memoryRemap::$7
+number memoryRemap::$8
+__loadstore volatile char memoryRemap::aVal
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#0
+unsigned int memoryRemap::lowerPageOffset#1
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#0
+char memoryRemap::remapBlocks#1
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#0
+unsigned int memoryRemap::upperPageOffset#1
+__loadstore volatile char memoryRemap::xVal
+__loadstore volatile char memoryRemap::yVal
+__loadstore volatile char memoryRemap::zVal
+void *memset_dma::dest
+void *memset_dma::dest#0
+void *memset_dma::dest#1
+void *memset_dma::dest#2
+void *memset_dma::dest#3
+char memset_dma::dmaMode
+char memset_dma::dmaMode#0
+char memset_dma::fill
+char memset_dma::fill#0
+char memset_dma::fill#1
+char memset_dma::fill#2
+char memset_dma::fill#3
+unsigned int memset_dma::num
+unsigned int memset_dma::num#0
+unsigned int memset_dma::num#1
+unsigned int memset_dma::num#2
+unsigned int memset_dma::num#3
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+__constant void (* const musicInit)() = (void (*)())MUSIC
+__constant void (* const musicPlay)() = (void (*)())MUSIC+3
+char *plot::$0
+number plot::$2
+unsigned int plot::$3
+char *plot::gfx
+char *plot::gfx#0
+unsigned int plot::x
+unsigned int plot::x#0
+unsigned int plot::x#1
+char plot::y
+char plot::y#0
+char plot::y#1
+bool render_dots::$0
+bool render_dots::$1
+char render_dots::$10
+bool render_dots::$12
+bool render_dots::$13
+bool render_dots::$14
+bool render_dots::$15
+bool render_dots::$16
+bool render_dots::$17
+bool render_dots::$18
+bool render_dots::$19
+bool render_dots::$2
+unsigned int render_dots::$20
+unsigned int render_dots::$21
+bool render_dots::$3
+bool render_dots::$4
+bool render_dots::$5
+bool render_dots::$6
+bool render_dots::$7
+bool render_dots::$8
+unsigned int render_dots::$9
+unsigned int render_dots::i
+unsigned int render_dots::i#0
+unsigned int render_dots::i#1
+unsigned int render_dots::i#10
+unsigned int render_dots::i#11
+unsigned int render_dots::i#12
+unsigned int render_dots::i#2
+unsigned int render_dots::i#3
+unsigned int render_dots::i#4
+unsigned int render_dots::i#5
+unsigned int render_dots::i#6
+unsigned int render_dots::i#7
+unsigned int render_dots::i#8
+unsigned int render_dots::i#9
+unsigned int render_dots::idx_x1
+unsigned int render_dots::idx_x1#0
+unsigned int render_dots::idx_x1#1
+unsigned int render_dots::idx_x1#10
+unsigned int render_dots::idx_x1#11
+unsigned int render_dots::idx_x1#12
+unsigned int render_dots::idx_x1#13
+unsigned int render_dots::idx_x1#14
+unsigned int render_dots::idx_x1#15
+unsigned int render_dots::idx_x1#16
+unsigned int render_dots::idx_x1#17
+unsigned int render_dots::idx_x1#18
+unsigned int render_dots::idx_x1#19
+unsigned int render_dots::idx_x1#2
+unsigned int render_dots::idx_x1#20
+unsigned int render_dots::idx_x1#21
+unsigned int render_dots::idx_x1#3
+unsigned int render_dots::idx_x1#4
+unsigned int render_dots::idx_x1#5
+unsigned int render_dots::idx_x1#6
+unsigned int render_dots::idx_x1#7
+unsigned int render_dots::idx_x1#8
+unsigned int render_dots::idx_x1#9
+unsigned int render_dots::idx_x2
+unsigned int render_dots::idx_x2#0
+unsigned int render_dots::idx_x2#1
+unsigned int render_dots::idx_x2#10
+unsigned int render_dots::idx_x2#11
+unsigned int render_dots::idx_x2#12
+unsigned int render_dots::idx_x2#13
+unsigned int render_dots::idx_x2#14
+unsigned int render_dots::idx_x2#15
+unsigned int render_dots::idx_x2#16
+unsigned int render_dots::idx_x2#17
+unsigned int render_dots::idx_x2#18
+unsigned int render_dots::idx_x2#19
+unsigned int render_dots::idx_x2#2
+unsigned int render_dots::idx_x2#3
+unsigned int render_dots::idx_x2#4
+unsigned int render_dots::idx_x2#5
+unsigned int render_dots::idx_x2#6
+unsigned int render_dots::idx_x2#7
+unsigned int render_dots::idx_x2#8
+unsigned int render_dots::idx_x2#9
+unsigned int render_dots::idx_y1
+unsigned int render_dots::idx_y1#0
+unsigned int render_dots::idx_y1#1
+unsigned int render_dots::idx_y1#10
+unsigned int render_dots::idx_y1#11
+unsigned int render_dots::idx_y1#12
+unsigned int render_dots::idx_y1#13
+unsigned int render_dots::idx_y1#14
+unsigned int render_dots::idx_y1#15
+unsigned int render_dots::idx_y1#16
+unsigned int render_dots::idx_y1#17
+unsigned int render_dots::idx_y1#2
+unsigned int render_dots::idx_y1#3
+unsigned int render_dots::idx_y1#4
+unsigned int render_dots::idx_y1#5
+unsigned int render_dots::idx_y1#6
+unsigned int render_dots::idx_y1#7
+unsigned int render_dots::idx_y1#8
+unsigned int render_dots::idx_y1#9
+unsigned int render_dots::idx_y2
+unsigned int render_dots::idx_y2#0
+unsigned int render_dots::idx_y2#1
+unsigned int render_dots::idx_y2#10
+unsigned int render_dots::idx_y2#11
+unsigned int render_dots::idx_y2#12
+unsigned int render_dots::idx_y2#13
+unsigned int render_dots::idx_y2#14
+unsigned int render_dots::idx_y2#15
+unsigned int render_dots::idx_y2#2
+unsigned int render_dots::idx_y2#3
+unsigned int render_dots::idx_y2#4
+unsigned int render_dots::idx_y2#5
+unsigned int render_dots::idx_y2#6
+unsigned int render_dots::idx_y2#7
+unsigned int render_dots::idx_y2#8
+unsigned int render_dots::idx_y2#9
+__loadstore volatile unsigned int sin_x1_idx
+__loadstore volatile unsigned int sin_x2_idx
+__loadstore volatile unsigned int sin_y1_idx
+__loadstore volatile unsigned int sin_y2_idx
 
 Adding number conversion cast (unumber) 3 in 
 Adding number conversion cast (unumber) $100 in 
@@ -1267,8 +1634,13 @@ Adding NOP phi() at start of init_plot
 CALL GRAPH
 Calls in [__start] to main:8 
 Calls in [main] to memoryRemap:14 graphics_mode:22 init_plot:47 null:49 memset_dma:60 render_dots:62 null:64 
+Calls in [memoryRemap] to 
 Calls in [graphics_mode] to memset_dma:93 memset_dma:95 lpoke:100 lpoke:104 
+Calls in [init_plot] to 
+Calls in [memset_dma] to 
 Calls in [render_dots] to plot:183 
+Calls in [lpoke] to 
+Calls in [plot] to 
 
 Created 20 initial phi equivalence classes
 Coalesced [59] memset_dma::dest#4 = memset_dma::dest#0
@@ -1706,6 +2078,111 @@ plot::@return: scope:[plot]  from plot
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char buffer // 76.25
+char graphics_mode::$8 // 20002.0
+unsigned int graphics_mode::ch
+unsigned int graphics_mode::ch#1 // 1001.0
+unsigned int graphics_mode::ch#2 // 300.29999999999995
+unsigned int graphics_mode::ch_x
+unsigned int graphics_mode::ch_x#1 // 10001.0
+unsigned int graphics_mode::ch_x#2 // 7751.0
+unsigned int graphics_mode::ch_x#4 // 2002.0
+unsigned long graphics_mode::cols
+unsigned long graphics_mode::cols#1 // 750.75
+unsigned long graphics_mode::cols#2 // 1001.0
+unsigned long graphics_mode::cols#3 // 600.5999999999999
+unsigned int graphics_mode::i
+unsigned int graphics_mode::i#1 // 2002.0
+unsigned int graphics_mode::i#2 // 300.29999999999995
+unsigned int *graphics_mode::screen
+unsigned int *graphics_mode::screen#1 // 667.3333333333334
+unsigned int *graphics_mode::screen#5 // 1333.6666666666665
+char graphics_mode::x
+char graphics_mode::x#1 // 20002.0
+char graphics_mode::x#2 // 8000.8
+char graphics_mode::y
+char graphics_mode::y#1 // 2002.0
+char graphics_mode::y#2 // 273.0
+__loadstore char * volatile graphics_render // 17860.803571428572
+char init_plot::$1 // 2002.0
+unsigned int init_plot::$4 // 2002.0
+unsigned int *init_plot::$5 // 2002.0
+unsigned int init_plot::gfx
+unsigned int init_plot::gfx#1 // 2002.0
+unsigned int init_plot::gfx#2 // 572.0
+unsigned int init_plot::gfx#5 // 1501.5
+unsigned int init_plot::i
+unsigned int init_plot::i#1 // 2002.0
+unsigned int init_plot::i#2 // 556.1111111111111
+__loadstore volatile unsigned long lpoke::addr // 500.5
+__loadstore volatile char lpoke::val // 1001.0
+char main::toSpritePtr1_return
+char *main::toSpritePtr1_sprite
+char main::toSpritePtr2_return
+char *main::toSpritePtr2_sprite
+char main::toSpritePtr3_return
+char *main::toSpritePtr3_sprite
+__loadstore volatile char memoryRemap::aVal // 25.25
+unsigned int memoryRemap::lowerPageOffset
+char memoryRemap::remapBlocks
+unsigned int memoryRemap::upperPageOffset
+__loadstore volatile char memoryRemap::xVal // 33.666666666666664
+__loadstore volatile char memoryRemap::yVal // 50.5
+__loadstore volatile char memoryRemap::zVal // 101.0
+void *memset_dma::dest
+void *memset_dma::dest#0 // 202.0
+void *memset_dma::dest#3 // 25.25
+char memset_dma::dmaMode
+char memset_dma::dmaMode#0 // 222.44444444444446
+char memset_dma::fill
+unsigned int memset_dma::num
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+char *plot::$0 // 1500001.5
+char plot::$2 // 2000002.0
+unsigned int plot::$3 // 2000002.0
+unsigned int *plot::$4 // 2000002.0
+char *plot::gfx
+unsigned int plot::x
+unsigned int plot::x#0 // 300000.4285714285
+char plot::y
+char plot::y#0 // 420000.60000000003
+unsigned int render_dots::$20 // 100001.0
+unsigned int render_dots::$21 // 100001.0
+unsigned int *render_dots::$22 // 100001.0
+unsigned int *render_dots::$23 // 200002.0
+char *render_dots::$24 // 100001.0
+char *render_dots::$25 // 200002.0
+unsigned int render_dots::i
+unsigned int render_dots::i#1 // 200002.0
+unsigned int render_dots::i#10 // 11111.222222222223
+unsigned int render_dots::idx_x1
+unsigned int render_dots::idx_x1#0 // 187.6875
+unsigned int render_dots::idx_x1#1 // 200002.0
+unsigned int render_dots::idx_x1#11 // 21428.785714285714
+unsigned int render_dots::idx_x1#2 // 200002.0
+unsigned int render_dots::idx_x1#3 // 27455.0
+unsigned int render_dots::idx_x2
+unsigned int render_dots::idx_x2#0 // 250.25
+unsigned int render_dots::idx_x2#1 // 200002.0
+unsigned int render_dots::idx_x2#13 // 30000.300000000003
+unsigned int render_dots::idx_x2#2 // 200002.0
+unsigned int render_dots::idx_x2#3 // 20133.666666666668
+unsigned int render_dots::idx_y1
+unsigned int render_dots::idx_y1#0 // 375.375
+unsigned int render_dots::idx_y1#1 // 200002.0
+unsigned int render_dots::idx_y1#11 // 15895.0
+unsigned int render_dots::idx_y1#15 // 50000.5
+unsigned int render_dots::idx_y1#2 // 200002.0
+unsigned int render_dots::idx_y2
+unsigned int render_dots::idx_y2#0 // 750.75
+unsigned int render_dots::idx_y2#1 // 200002.0
+unsigned int render_dots::idx_y2#11 // 13130.652173913044
+unsigned int render_dots::idx_y2#2 // 200002.0
+unsigned int render_dots::idx_y2#9 // 150001.5
+__loadstore volatile unsigned int sin_x1_idx // 300.40000000000003
+__loadstore volatile unsigned int sin_x2_idx // 250.33333333333337
+__loadstore volatile unsigned int sin_y1_idx // 214.57142857142856
+__loadstore volatile unsigned int sin_y2_idx // 187.75
 
 Initial phi equivalence classes
 [ graphics_mode::y#2 graphics_mode::y#1 ]
@@ -1801,52 +2278,52 @@ Complete equivalence classes
 [ plot::$0 ]
 [ plot::$2 ]
 [ memset_dma_command ]
-Allocated zp[2]:2 [ plot::$3 ]
-Allocated zp[2]:4 [ plot::$4 ]
-Allocated zp[1]:6 [ plot::$2 ]
-Allocated zp[2]:7 [ plot::$0 ]
-Allocated zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ]
-Allocated zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ]
-Allocated zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ]
-Allocated zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ]
-Allocated zp[1]:17 [ plot::y#0 ]
-Allocated zp[2]:18 [ plot::x#0 ]
-Allocated zp[2]:20 [ render_dots::i#10 render_dots::i#1 ]
-Allocated zp[2]:22 [ render_dots::$23 ]
-Allocated zp[2]:24 [ render_dots::$25 ]
-Allocated zp[2]:26 [ render_dots::$20 ]
-Allocated zp[2]:28 [ render_dots::$21 ]
-Allocated zp[2]:30 [ render_dots::$22 ]
-Allocated zp[2]:32 [ render_dots::$24 ]
-Allocated zp[1]:34 [ graphics_mode::x#2 graphics_mode::x#1 ]
-Allocated zp[1]:35 [ graphics_mode::$8 ]
-Allocated zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ]
-Allocated zp[2]:38 [ graphics_render ]
-Allocated zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ]
-Allocated zp[2]:42 [ init_plot::i#2 init_plot::i#1 ]
-Allocated zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ]
-Allocated zp[1]:46 [ graphics_mode::y#2 graphics_mode::y#1 ]
-Allocated zp[2]:47 [ init_plot::$4 ]
-Allocated zp[2]:49 [ init_plot::$5 ]
-Allocated zp[1]:51 [ init_plot::$1 ]
-Allocated zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ]
-Allocated zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ]
-Allocated zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ]
-Allocated zp[1]:60 [ lpoke::val ]
-Allocated zp[4]:61 [ graphics_mode::cols#1 ]
-Allocated zp[4]:65 [ lpoke::addr ]
-Allocated zp[2]:69 [ sin_x1_idx ]
-Allocated zp[2]:71 [ sin_x2_idx ]
-Allocated zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ]
-Allocated zp[1]:75 [ memset_dma::dmaMode#0 ]
-Allocated zp[2]:76 [ sin_y1_idx ]
-Allocated zp[2]:78 [ sin_y2_idx ]
-Allocated zp[1]:80 [ memoryRemap::zVal ]
-Allocated zp[1]:81 [ buffer ]
-Allocated zp[1]:82 [ memoryRemap::yVal ]
-Allocated zp[1]:83 [ memoryRemap::xVal ]
-Allocated zp[1]:84 [ memoryRemap::aVal ]
-Allocated mem[12] [ memset_dma_command ]
+Allocated to zp[2]:002 (0x02) [ plot::$3 ] // 2000002.0
+Allocated to zp[2]:004 (0x04) [ plot::$4 ] // 2000002.0
+Allocated to zp[1]:006 (0x06) [ plot::$2 ] // 2000002.0
+Allocated to zp[2]:007 (0x07) [ plot::$0 ] // 1500001.5
+Allocated to zp[2]:009 (0x09) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] // 563886.9021739131
+Allocated to zp[2]:011 (0x0b) [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] // 466274.875
+Allocated to zp[2]:013 (0x0d) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] // 450388.2166666667
+Allocated to zp[2]:015 (0x0f) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] // 449075.4732142857
+Allocated to zp[1]:017 (0x11) [ plot::y#0 ] // 420000.60000000003
+Allocated to zp[2]:018 (0x12) [ plot::x#0 ] // 300000.4285714285
+Allocated to zp[2]:020 (0x14) [ render_dots::i#10 render_dots::i#1 ] // 211113.22222222222
+Allocated to zp[2]:022 (0x16) [ render_dots::$23 ] // 200002.0
+Allocated to zp[2]:024 (0x18) [ render_dots::$25 ] // 200002.0
+Allocated to zp[2]:026 (0x1a) [ render_dots::$20 ] // 100001.0
+Allocated to zp[2]:028 (0x1c) [ render_dots::$21 ] // 100001.0
+Allocated to zp[2]:030 (0x1e) [ render_dots::$22 ] // 100001.0
+Allocated to zp[2]:032 (0x20) [ render_dots::$24 ] // 100001.0
+Allocated to zp[1]:034 (0x22) [ graphics_mode::x#2 graphics_mode::x#1 ] // 28002.8
+Allocated to zp[1]:035 (0x23) [ graphics_mode::$8 ] // 20002.0
+Allocated to zp[2]:036 (0x24) [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] // 19754.0
+Allocated to zp[2]:038 (0x26) [ graphics_render ] // 17860.803571428572
+Allocated to zp[2]:040 (0x28) [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] // 4075.5
+Allocated to zp[2]:042 (0x2a) [ init_plot::i#2 init_plot::i#1 ] // 2558.1111111111113
+Allocated to zp[2]:044 (0x2c) [ graphics_mode::i#2 graphics_mode::i#1 ] // 2302.3
+Allocated to zp[1]:046 (0x2e) [ graphics_mode::y#2 graphics_mode::y#1 ] // 2275.0
+Allocated to zp[2]:047 (0x2f) [ init_plot::$4 ] // 2002.0
+Allocated to zp[2]:049 (0x31) [ init_plot::$5 ] // 2002.0
+Allocated to zp[1]:051 (0x33) [ init_plot::$1 ] // 2002.0
+Allocated to zp[2]:052 (0x34) [ graphics_mode::screen#5 graphics_mode::screen#1 ] // 2001.0
+Allocated to zp[4]:054 (0x36) [ graphics_mode::cols#3 graphics_mode::cols#2 ] // 1601.6
+Allocated to zp[2]:058 (0x3a) [ graphics_mode::ch#2 graphics_mode::ch#1 ] // 1301.3
+Allocated to zp[1]:060 (0x3c) [ lpoke::val ] // 1001.0
+Allocated to zp[4]:061 (0x3d) [ graphics_mode::cols#1 ] // 750.75
+Allocated to zp[4]:065 (0x41) [ lpoke::addr ] // 500.5
+Allocated to zp[2]:069 (0x45) [ sin_x1_idx ] // 300.40000000000003
+Allocated to zp[2]:071 (0x47) [ sin_x2_idx ] // 250.33333333333337
+Allocated to zp[2]:073 (0x49) [ memset_dma::dest#3 memset_dma::dest#0 ] // 227.25
+Allocated to zp[1]:075 (0x4b) [ memset_dma::dmaMode#0 ] // 222.44444444444446
+Allocated to zp[2]:076 (0x4c) [ sin_y1_idx ] // 214.57142857142856
+Allocated to zp[2]:078 (0x4e) [ sin_y2_idx ] // 187.75
+Allocated to zp[1]:080 (0x50) [ memoryRemap::zVal ] // 101.0
+Allocated to zp[1]:081 (0x51) [ buffer ] // 76.25
+Allocated to zp[1]:082 (0x52) [ memoryRemap::yVal ] // 50.5
+Allocated to zp[1]:083 (0x53) [ memoryRemap::xVal ] // 33.666666666666664
+Allocated to zp[1]:084 (0x54) [ memoryRemap::aVal ] // 25.25
+Allocated to mem[12] [ memset_dma_command ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] buffer = 0 [ memset_dma_command ] (  [ memset_dma_command ] { }  ) always clobbers reg byte z 
 Statement [2] graphics_render = GRAPHICS1 [ memset_dma_command ] (  [ memset_dma_command ] { }  ) always clobbers reg byte a 
@@ -1923,13 +2400,13 @@ Statement [95] lpoke::addr = graphics_mode::cols#1 [ graphics_mode::i#2 lpoke::a
 Statement [96] lpoke::val = WHITE [ graphics_mode::i#2 lpoke::addr lpoke::val graphics_mode::cols#1 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::i#2 lpoke::addr lpoke::val graphics_mode::cols#1 memset_dma_command ] { { graphics_mode::cols#1 = lpoke::addr } }  ) always clobbers reg byte z 
 Statement [98] graphics_mode::cols#2 = ++ graphics_mode::cols#1 [ graphics_mode::i#2 graphics_mode::cols#2 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::i#2 graphics_mode::cols#2 memset_dma_command ] { }  ) always clobbers reg byte a 
 Statement [100] graphics_mode::ch_x#4 = graphics_mode::ch#2 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::ch_x#4 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::ch_x#4 memset_dma_command ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:46 [ graphics_mode::y#2 graphics_mode::y#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:046 (0x2e) [ graphics_mode::y#2 graphics_mode::y#1 ]
 Statement [103] graphics_mode::screen#1 = graphics_mode::screen#5 + $28*SIZEOF_UNSIGNED_INT [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#1 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#1 memset_dma_command ] { }  ) always clobbers reg byte a 
 Statement [106] graphics_mode::$8 = graphics_mode::x#2 << 1 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::x#2 graphics_mode::ch_x#2 graphics_mode::$8 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::x#2 graphics_mode::ch_x#2 graphics_mode::$8 memset_dma_command ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:34 [ graphics_mode::x#2 graphics_mode::x#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:034 (0x22) [ graphics_mode::x#2 graphics_mode::x#1 ]
 Statement [107] graphics_mode::screen#5[graphics_mode::$8] = graphics_mode::ch_x#2 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::x#2 graphics_mode::ch_x#2 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::x#2 graphics_mode::ch_x#2 memset_dma_command ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:46 [ graphics_mode::y#2 graphics_mode::y#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:34 [ graphics_mode::x#2 graphics_mode::x#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:046 (0x2e) [ graphics_mode::y#2 graphics_mode::y#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:034 (0x22) [ graphics_mode::x#2 graphics_mode::x#1 ]
 Statement [108] graphics_mode::ch_x#1 = graphics_mode::ch_x#2 + $19 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::x#2 graphics_mode::ch_x#1 memset_dma_command ] ( main:8::graphics_mode:21 [ graphics_mode::y#2 graphics_mode::ch#2 graphics_mode::screen#5 graphics_mode::x#2 graphics_mode::ch_x#1 memset_dma_command ] { }  ) always clobbers reg byte a 
 Statement [112] if(init_plot::i#2<$140) goto init_plot::@2 [ init_plot::i#2 init_plot::gfx#2 ] ( main:8::init_plot:43 [ init_plot::i#2 init_plot::gfx#2 ] { }  ) always clobbers reg byte a 
 Statement [114] init_plot::$4 = init_plot::i#2 << 1 [ init_plot::i#2 init_plot::gfx#2 init_plot::$4 ] ( main:8::init_plot:43 [ init_plot::i#2 init_plot::gfx#2 init_plot::$4 ] { }  ) always clobbers reg byte a 
@@ -1938,11 +2415,11 @@ Statement [116] *init_plot::$5 = init_plot::gfx#2 [ init_plot::i#2 init_plot::gf
 Statement [117] init_plot::$1 = init_plot::i#2 & 7 [ init_plot::i#2 init_plot::gfx#2 init_plot::$1 ] ( main:8::init_plot:43 [ init_plot::i#2 init_plot::gfx#2 init_plot::$1 ] { }  ) always clobbers reg byte a 
 Statement [119] init_plot::gfx#1 = init_plot::gfx#2 + $c8 [ init_plot::i#2 init_plot::gfx#1 ] ( main:8::init_plot:43 [ init_plot::i#2 init_plot::gfx#1 ] { }  ) always clobbers reg byte a 
 Statement [124] *((unsigned int *)&memset_dma_command+OFFSET_STRUCT_DMA_LIST_F018B_COUNT) = (unsigned int)$28*$19*8 [ memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:75 [ memset_dma::dmaMode#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:075 (0x4b) [ memset_dma::dmaMode#0 ]
 Statement [125] *((char **)&memset_dma_command+OFFSET_STRUCT_DMA_LIST_F018B_SRC) = (char *)0 [ memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dest#3 memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte a 
 Statement [126] *((char **)&memset_dma_command+OFFSET_STRUCT_DMA_LIST_F018B_DEST) = (char *)memset_dma::dest#3 [ memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte a 
 Statement [127] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) = 1 [ memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte z 
-Removing always clobbered register reg byte z as potential for zp[1]:75 [ memset_dma::dmaMode#0 ]
+Removing always clobbered register reg byte z as potential for zp[1]:075 (0x4b) [ memset_dma::dmaMode#0 ]
 Statement [128] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB) = 0 [ memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte z 
 Statement [129] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK) = 0 [ memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte z 
 Statement [130] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB) = byte1 &memset_dma_command [ memset_dma::dmaMode#0 memset_dma_command ] ( main:8::memset_dma:55 [ graphics_render sin_x1_idx sin_x2_idx sin_y1_idx sin_y2_idx memset_dma::dmaMode#0 memset_dma_command ] { { memset_dma::dest#0 = memset_dma::dest#3 } }  main:8::graphics_mode:21::memset_dma:87 [ memset_dma::dmaMode#0 memset_dma_command ] { }  main:8::graphics_mode:21::memset_dma:89 [ memset_dma::dmaMode#0 memset_dma_command ] { }  ) always clobbers reg byte z 
@@ -1984,10 +2461,10 @@ Statement [175] if(render_dots::idx_y2#1<=SINY2_SIZE) goto render_dots::@13 [ gr
 Statement [176] render_dots::idx_y2#2 = render_dots::idx_y2#1 + SINY2_SIZE [ graphics_render render_dots::i#10 render_dots::idx_x1#11 render_dots::idx_x2#13 render_dots::idx_y1#15 render_dots::idx_y2#2 ] ( main:8::render_dots:57 [ graphics_render render_dots::i#10 render_dots::idx_x1#11 render_dots::idx_x2#13 render_dots::idx_y1#15 render_dots::idx_y2#2 ] { }  ) always clobbers reg byte a 
 Statement asm { ldz#0 ldaval sta((addr)),z  } always clobbers reg byte a reg byte z 
 Statement [181] plot::$3 = plot::x#0 << 1 [ graphics_render plot::x#0 plot::y#0 plot::$3 ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render plot::x#0 plot::y#0 plot::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:17 [ plot::y#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:017 (0x11) [ plot::y#0 ]
 Statement [182] plot::$4 = GFX_OFFSET + plot::$3 [ graphics_render plot::x#0 plot::y#0 plot::$4 ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render plot::x#0 plot::y#0 plot::$4 ] { }  ) always clobbers reg byte a 
 Statement [183] plot::$0 = graphics_render + *plot::$4 [ graphics_render plot::x#0 plot::y#0 plot::$0 ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render plot::x#0 plot::y#0 plot::$0 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:17 [ plot::y#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:017 (0x11) [ plot::y#0 ]
 Statement [184] plot::$2 = plot::x#0 & 7 [ graphics_render plot::y#0 plot::$0 plot::$2 ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render plot::y#0 plot::$0 plot::$2 ] { }  ) always clobbers reg byte a 
 Statement [185] plot::$0[plot::y#0] = plot::$0[plot::y#0] | GFX_BIT[plot::$2] [ graphics_render ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render ] { }  ) always clobbers reg byte a 
 Statement [1] buffer = 0 [ memset_dma_command ] (  [ memset_dma_command ] { }  ) always clobbers reg byte z 
@@ -2124,62 +2601,62 @@ Statement [182] plot::$4 = GFX_OFFSET + plot::$3 [ graphics_render plot::x#0 plo
 Statement [183] plot::$0 = graphics_render + *plot::$4 [ graphics_render plot::x#0 plot::y#0 plot::$0 ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render plot::x#0 plot::y#0 plot::$0 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [184] plot::$2 = plot::x#0 & 7 [ graphics_render plot::y#0 plot::$0 plot::$2 ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render plot::y#0 plot::$0 plot::$2 ] { }  ) always clobbers reg byte a 
 Statement [185] plot::$0[plot::y#0] = plot::$0[plot::y#0] | GFX_BIT[plot::$2] [ graphics_render ] ( main:8::render_dots:57::plot:161 [ render_dots::i#10 render_dots::idx_x1#3 render_dots::idx_x2#3 render_dots::idx_y1#11 render_dots::idx_y2#11 graphics_render ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:46 [ graphics_mode::y#2 graphics_mode::y#1 ] : zp[1]:46 , reg byte x , reg byte z , 
-Potential registers zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ] : zp[2]:58 , 
-Potential registers zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ] : zp[2]:52 , 
-Potential registers zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ] : zp[2]:44 , 
-Potential registers zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ] : zp[4]:54 , 
-Potential registers zp[1]:34 [ graphics_mode::x#2 graphics_mode::x#1 ] : zp[1]:34 , reg byte x , reg byte z , 
-Potential registers zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] : zp[2]:36 , 
-Potential registers zp[2]:42 [ init_plot::i#2 init_plot::i#1 ] : zp[2]:42 , 
-Potential registers zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] : zp[2]:40 , 
-Potential registers zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ] : zp[2]:73 , 
-Potential registers zp[2]:20 [ render_dots::i#10 render_dots::i#1 ] : zp[2]:20 , 
-Potential registers zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] : zp[2]:15 , 
-Potential registers zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] : zp[2]:13 , 
-Potential registers zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] : zp[2]:11 , 
-Potential registers zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] : zp[2]:9 , 
-Potential registers zp[1]:81 [ buffer ] : zp[1]:81 , 
-Potential registers zp[2]:38 [ graphics_render ] : zp[2]:38 , 
-Potential registers zp[2]:69 [ sin_x1_idx ] : zp[2]:69 , 
-Potential registers zp[2]:71 [ sin_x2_idx ] : zp[2]:71 , 
-Potential registers zp[2]:76 [ sin_y1_idx ] : zp[2]:76 , 
-Potential registers zp[2]:78 [ sin_y2_idx ] : zp[2]:78 , 
-Potential registers zp[1]:84 [ memoryRemap::aVal ] : zp[1]:84 , 
-Potential registers zp[1]:83 [ memoryRemap::xVal ] : zp[1]:83 , 
-Potential registers zp[1]:82 [ memoryRemap::yVal ] : zp[1]:82 , 
-Potential registers zp[1]:80 [ memoryRemap::zVal ] : zp[1]:80 , 
-Potential registers zp[4]:65 [ lpoke::addr ] : zp[4]:65 , 
-Potential registers zp[1]:60 [ lpoke::val ] : zp[1]:60 , 
-Potential registers zp[4]:61 [ graphics_mode::cols#1 ] : zp[4]:61 , 
-Potential registers zp[1]:35 [ graphics_mode::$8 ] : zp[1]:35 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:47 [ init_plot::$4 ] : zp[2]:47 , 
-Potential registers zp[2]:49 [ init_plot::$5 ] : zp[2]:49 , 
-Potential registers zp[1]:51 [ init_plot::$1 ] : zp[1]:51 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:75 [ memset_dma::dmaMode#0 ] : zp[1]:75 , reg byte x , reg byte y , 
-Potential registers zp[2]:26 [ render_dots::$20 ] : zp[2]:26 , 
-Potential registers zp[2]:28 [ render_dots::$21 ] : zp[2]:28 , 
-Potential registers zp[2]:30 [ render_dots::$22 ] : zp[2]:30 , 
-Potential registers zp[2]:22 [ render_dots::$23 ] : zp[2]:22 , 
-Potential registers zp[2]:18 [ plot::x#0 ] : zp[2]:18 , 
-Potential registers zp[2]:32 [ render_dots::$24 ] : zp[2]:32 , 
-Potential registers zp[2]:24 [ render_dots::$25 ] : zp[2]:24 , 
-Potential registers zp[1]:17 [ plot::y#0 ] : zp[1]:17 , reg byte x , reg byte z , 
-Potential registers zp[2]:2 [ plot::$3 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ plot::$4 ] : zp[2]:4 , 
-Potential registers zp[2]:7 [ plot::$0 ] : zp[2]:7 , 
-Potential registers zp[1]:6 [ plot::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:046 (0x2e) [ graphics_mode::y#2 graphics_mode::y#1 ] : zp[1]:046 (0x2e) , reg byte x , reg byte z , 
+Potential registers zp[2]:058 (0x3a) [ graphics_mode::ch#2 graphics_mode::ch#1 ] : zp[2]:058 (0x3a) , 
+Potential registers zp[2]:052 (0x34) [ graphics_mode::screen#5 graphics_mode::screen#1 ] : zp[2]:052 (0x34) , 
+Potential registers zp[2]:044 (0x2c) [ graphics_mode::i#2 graphics_mode::i#1 ] : zp[2]:044 (0x2c) , 
+Potential registers zp[4]:054 (0x36) [ graphics_mode::cols#3 graphics_mode::cols#2 ] : zp[4]:054 (0x36) , 
+Potential registers zp[1]:034 (0x22) [ graphics_mode::x#2 graphics_mode::x#1 ] : zp[1]:034 (0x22) , reg byte x , reg byte z , 
+Potential registers zp[2]:036 (0x24) [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] : zp[2]:036 (0x24) , 
+Potential registers zp[2]:042 (0x2a) [ init_plot::i#2 init_plot::i#1 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[2]:040 (0x28) [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] : zp[2]:040 (0x28) , 
+Potential registers zp[2]:073 (0x49) [ memset_dma::dest#3 memset_dma::dest#0 ] : zp[2]:073 (0x49) , 
+Potential registers zp[2]:020 (0x14) [ render_dots::i#10 render_dots::i#1 ] : zp[2]:020 (0x14) , 
+Potential registers zp[2]:015 (0x0f) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] : zp[2]:015 (0x0f) , 
+Potential registers zp[2]:013 (0x0d) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[2]:011 (0x0b) [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[2]:009 (0x09) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:081 (0x51) [ buffer ] : zp[1]:081 (0x51) , 
+Potential registers zp[2]:038 (0x26) [ graphics_render ] : zp[2]:038 (0x26) , 
+Potential registers zp[2]:069 (0x45) [ sin_x1_idx ] : zp[2]:069 (0x45) , 
+Potential registers zp[2]:071 (0x47) [ sin_x2_idx ] : zp[2]:071 (0x47) , 
+Potential registers zp[2]:076 (0x4c) [ sin_y1_idx ] : zp[2]:076 (0x4c) , 
+Potential registers zp[2]:078 (0x4e) [ sin_y2_idx ] : zp[2]:078 (0x4e) , 
+Potential registers zp[1]:084 (0x54) [ memoryRemap::aVal ] : zp[1]:084 (0x54) , 
+Potential registers zp[1]:083 (0x53) [ memoryRemap::xVal ] : zp[1]:083 (0x53) , 
+Potential registers zp[1]:082 (0x52) [ memoryRemap::yVal ] : zp[1]:082 (0x52) , 
+Potential registers zp[1]:080 (0x50) [ memoryRemap::zVal ] : zp[1]:080 (0x50) , 
+Potential registers zp[4]:065 (0x41) [ lpoke::addr ] : zp[4]:065 (0x41) , 
+Potential registers zp[1]:060 (0x3c) [ lpoke::val ] : zp[1]:060 (0x3c) , 
+Potential registers zp[4]:061 (0x3d) [ graphics_mode::cols#1 ] : zp[4]:061 (0x3d) , 
+Potential registers zp[1]:035 (0x23) [ graphics_mode::$8 ] : zp[1]:035 (0x23) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:047 (0x2f) [ init_plot::$4 ] : zp[2]:047 (0x2f) , 
+Potential registers zp[2]:049 (0x31) [ init_plot::$5 ] : zp[2]:049 (0x31) , 
+Potential registers zp[1]:051 (0x33) [ init_plot::$1 ] : zp[1]:051 (0x33) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:075 (0x4b) [ memset_dma::dmaMode#0 ] : zp[1]:075 (0x4b) , reg byte x , reg byte y , 
+Potential registers zp[2]:026 (0x1a) [ render_dots::$20 ] : zp[2]:026 (0x1a) , 
+Potential registers zp[2]:028 (0x1c) [ render_dots::$21 ] : zp[2]:028 (0x1c) , 
+Potential registers zp[2]:030 (0x1e) [ render_dots::$22 ] : zp[2]:030 (0x1e) , 
+Potential registers zp[2]:022 (0x16) [ render_dots::$23 ] : zp[2]:022 (0x16) , 
+Potential registers zp[2]:018 (0x12) [ plot::x#0 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:032 (0x20) [ render_dots::$24 ] : zp[2]:032 (0x20) , 
+Potential registers zp[2]:024 (0x18) [ render_dots::$25 ] : zp[2]:024 (0x18) , 
+Potential registers zp[1]:017 (0x11) [ plot::y#0 ] : zp[1]:017 (0x11) , reg byte x , reg byte z , 
+Potential registers zp[2]:002 (0x02) [ plot::$3 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ plot::$4 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:007 (0x07) [ plot::$0 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:006 (0x06) [ plot::$2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , reg byte z , 
 Potential registers mem[12] [ memset_dma_command ] : mem[12] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [plot] 2,000,002: zp[2]:2 [ plot::$3 ] 2,000,002: zp[2]:4 [ plot::$4 ] 2,000,002: zp[1]:6 [ plot::$2 ] 1,500,001.5: zp[2]:7 [ plot::$0 ] 420,000.6: zp[1]:17 [ plot::y#0 ] 300,000.43: zp[2]:18 [ plot::x#0 ] 
-Uplift Scope [render_dots] 563,886.9: zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] 466,274.88: zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] 450,388.22: zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] 449,075.47: zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] 211,113.22: zp[2]:20 [ render_dots::i#10 render_dots::i#1 ] 200,002: zp[2]:22 [ render_dots::$23 ] 200,002: zp[2]:24 [ render_dots::$25 ] 100,001: zp[2]:26 [ render_dots::$20 ] 100,001: zp[2]:28 [ render_dots::$21 ] 100,001: zp[2]:30 [ render_dots::$22 ] 100,001: zp[2]:32 [ render_dots::$24 ] 
-Uplift Scope [graphics_mode] 28,002.8: zp[1]:34 [ graphics_mode::x#2 graphics_mode::x#1 ] 20,002: zp[1]:35 [ graphics_mode::$8 ] 19,754: zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] 2,302.3: zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ] 2,275: zp[1]:46 [ graphics_mode::y#2 graphics_mode::y#1 ] 2,001: zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ] 1,601.6: zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ] 1,301.3: zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ] 750.75: zp[4]:61 [ graphics_mode::cols#1 ] 
-Uplift Scope [] 17,860.8: zp[2]:38 [ graphics_render ] 300.4: zp[2]:69 [ sin_x1_idx ] 250.33: zp[2]:71 [ sin_x2_idx ] 214.57: zp[2]:76 [ sin_y1_idx ] 187.75: zp[2]:78 [ sin_y2_idx ] 76.25: zp[1]:81 [ buffer ] 0: mem[12] [ memset_dma_command ] 
-Uplift Scope [init_plot] 4,075.5: zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] 2,558.11: zp[2]:42 [ init_plot::i#2 init_plot::i#1 ] 2,002: zp[2]:47 [ init_plot::$4 ] 2,002: zp[2]:49 [ init_plot::$5 ] 2,002: zp[1]:51 [ init_plot::$1 ] 
-Uplift Scope [lpoke] 1,001: zp[1]:60 [ lpoke::val ] 500.5: zp[4]:65 [ lpoke::addr ] 
-Uplift Scope [memset_dma] 227.25: zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ] 222.44: zp[1]:75 [ memset_dma::dmaMode#0 ] 
-Uplift Scope [memoryRemap] 101: zp[1]:80 [ memoryRemap::zVal ] 50.5: zp[1]:82 [ memoryRemap::yVal ] 33.67: zp[1]:83 [ memoryRemap::xVal ] 25.25: zp[1]:84 [ memoryRemap::aVal ] 
+Uplift Scope [plot] 2,000,002: zp[2]:002 (0x02) [ plot::$3 ] 2,000,002: zp[2]:004 (0x04) [ plot::$4 ] 2,000,002: zp[1]:006 (0x06) [ plot::$2 ] 1,500,001.5: zp[2]:007 (0x07) [ plot::$0 ] 420,000.6: zp[1]:017 (0x11) [ plot::y#0 ] 300,000.43: zp[2]:018 (0x12) [ plot::x#0 ] 
+Uplift Scope [render_dots] 563,886.9: zp[2]:009 (0x09) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] 466,274.88: zp[2]:011 (0x0b) [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] 450,388.22: zp[2]:013 (0x0d) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] 449,075.47: zp[2]:015 (0x0f) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] 211,113.22: zp[2]:020 (0x14) [ render_dots::i#10 render_dots::i#1 ] 200,002: zp[2]:022 (0x16) [ render_dots::$23 ] 200,002: zp[2]:024 (0x18) [ render_dots::$25 ] 100,001: zp[2]:026 (0x1a) [ render_dots::$20 ] 100,001: zp[2]:028 (0x1c) [ render_dots::$21 ] 100,001: zp[2]:030 (0x1e) [ render_dots::$22 ] 100,001: zp[2]:032 (0x20) [ render_dots::$24 ] 
+Uplift Scope [graphics_mode] 28,002.8: zp[1]:034 (0x22) [ graphics_mode::x#2 graphics_mode::x#1 ] 20,002: zp[1]:035 (0x23) [ graphics_mode::$8 ] 19,754: zp[2]:036 (0x24) [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] 2,302.3: zp[2]:044 (0x2c) [ graphics_mode::i#2 graphics_mode::i#1 ] 2,275: zp[1]:046 (0x2e) [ graphics_mode::y#2 graphics_mode::y#1 ] 2,001: zp[2]:052 (0x34) [ graphics_mode::screen#5 graphics_mode::screen#1 ] 1,601.6: zp[4]:054 (0x36) [ graphics_mode::cols#3 graphics_mode::cols#2 ] 1,301.3: zp[2]:058 (0x3a) [ graphics_mode::ch#2 graphics_mode::ch#1 ] 750.75: zp[4]:061 (0x3d) [ graphics_mode::cols#1 ] 
+Uplift Scope [] 17,860.8: zp[2]:038 (0x26) [ graphics_render ] 300.4: zp[2]:069 (0x45) [ sin_x1_idx ] 250.33: zp[2]:071 (0x47) [ sin_x2_idx ] 214.57: zp[2]:076 (0x4c) [ sin_y1_idx ] 187.75: zp[2]:078 (0x4e) [ sin_y2_idx ] 76.25: zp[1]:081 (0x51) [ buffer ] 0: mem[12] [ memset_dma_command ] 
+Uplift Scope [init_plot] 4,075.5: zp[2]:040 (0x28) [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] 2,558.11: zp[2]:042 (0x2a) [ init_plot::i#2 init_plot::i#1 ] 2,002: zp[2]:047 (0x2f) [ init_plot::$4 ] 2,002: zp[2]:049 (0x31) [ init_plot::$5 ] 2,002: zp[1]:051 (0x33) [ init_plot::$1 ] 
+Uplift Scope [lpoke] 1,001: zp[1]:060 (0x3c) [ lpoke::val ] 500.5: zp[4]:065 (0x41) [ lpoke::addr ] 
+Uplift Scope [memset_dma] 227.25: zp[2]:073 (0x49) [ memset_dma::dest#3 memset_dma::dest#0 ] 222.44: zp[1]:075 (0x4b) [ memset_dma::dmaMode#0 ] 
+Uplift Scope [memoryRemap] 101: zp[1]:080 (0x50) [ memoryRemap::zVal ] 50.5: zp[1]:082 (0x52) [ memoryRemap::yVal ] 33.67: zp[1]:083 (0x53) [ memoryRemap::xVal ] 25.25: zp[1]:084 (0x54) [ memoryRemap::aVal ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -2191,14 +2668,14 @@ Uplift Scope [DMA_LIST_F018B]
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [plot] best 59512 combination zp[2]:2 [ plot::$3 ] zp[2]:4 [ plot::$4 ] reg byte a [ plot::$2 ] zp[2]:7 [ plot::$0 ] reg byte z [ plot::y#0 ] zp[2]:18 [ plot::x#0 ] 
-Uplifting [render_dots] best 59512 combination zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] zp[2]:20 [ render_dots::i#10 render_dots::i#1 ] zp[2]:22 [ render_dots::$23 ] zp[2]:24 [ render_dots::$25 ] zp[2]:26 [ render_dots::$20 ] zp[2]:28 [ render_dots::$21 ] zp[2]:30 [ render_dots::$22 ] zp[2]:32 [ render_dots::$24 ] 
-Uplifting [graphics_mode] best 57822 combination reg byte z [ graphics_mode::x#2 graphics_mode::x#1 ] reg byte a [ graphics_mode::$8 ] zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ] reg byte x [ graphics_mode::y#2 graphics_mode::y#1 ] zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ] zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ] zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ] zp[4]:61 [ graphics_mode::cols#1 ] 
-Uplifting [] best 57822 combination zp[2]:38 [ graphics_render ] zp[2]:69 [ sin_x1_idx ] zp[2]:71 [ sin_x2_idx ] zp[2]:76 [ sin_y1_idx ] zp[2]:78 [ sin_y2_idx ] zp[1]:81 [ buffer ] mem[12] [ memset_dma_command ] 
-Uplifting [init_plot] best 57762 combination zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] zp[2]:42 [ init_plot::i#2 init_plot::i#1 ] zp[2]:47 [ init_plot::$4 ] zp[2]:49 [ init_plot::$5 ] reg byte a [ init_plot::$1 ] 
-Uplifting [lpoke] best 57762 combination zp[1]:60 [ lpoke::val ] zp[4]:65 [ lpoke::addr ] 
-Uplifting [memset_dma] best 57756 combination zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ] reg byte x [ memset_dma::dmaMode#0 ] 
-Uplifting [memoryRemap] best 57756 combination zp[1]:80 [ memoryRemap::zVal ] zp[1]:82 [ memoryRemap::yVal ] zp[1]:83 [ memoryRemap::xVal ] zp[1]:84 [ memoryRemap::aVal ] 
+Uplifting [plot] best 59512 combination zp[2]:002 (0x02) [ plot::$3 ] zp[2]:004 (0x04) [ plot::$4 ] reg byte a [ plot::$2 ] zp[2]:007 (0x07) [ plot::$0 ] reg byte z [ plot::y#0 ] zp[2]:018 (0x12) [ plot::x#0 ] 
+Uplifting [render_dots] best 59512 combination zp[2]:009 (0x09) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] zp[2]:011 (0x0b) [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] zp[2]:013 (0x0d) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] zp[2]:015 (0x0f) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] zp[2]:020 (0x14) [ render_dots::i#10 render_dots::i#1 ] zp[2]:022 (0x16) [ render_dots::$23 ] zp[2]:024 (0x18) [ render_dots::$25 ] zp[2]:026 (0x1a) [ render_dots::$20 ] zp[2]:028 (0x1c) [ render_dots::$21 ] zp[2]:030 (0x1e) [ render_dots::$22 ] zp[2]:032 (0x20) [ render_dots::$24 ] 
+Uplifting [graphics_mode] best 57822 combination reg byte z [ graphics_mode::x#2 graphics_mode::x#1 ] reg byte a [ graphics_mode::$8 ] zp[2]:036 (0x24) [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] zp[2]:044 (0x2c) [ graphics_mode::i#2 graphics_mode::i#1 ] reg byte x [ graphics_mode::y#2 graphics_mode::y#1 ] zp[2]:052 (0x34) [ graphics_mode::screen#5 graphics_mode::screen#1 ] zp[4]:054 (0x36) [ graphics_mode::cols#3 graphics_mode::cols#2 ] zp[2]:058 (0x3a) [ graphics_mode::ch#2 graphics_mode::ch#1 ] zp[4]:061 (0x3d) [ graphics_mode::cols#1 ] 
+Uplifting [] best 57822 combination zp[2]:038 (0x26) [ graphics_render ] zp[2]:069 (0x45) [ sin_x1_idx ] zp[2]:071 (0x47) [ sin_x2_idx ] zp[2]:076 (0x4c) [ sin_y1_idx ] zp[2]:078 (0x4e) [ sin_y2_idx ] zp[1]:081 (0x51) [ buffer ] mem[12] [ memset_dma_command ] 
+Uplifting [init_plot] best 57762 combination zp[2]:040 (0x28) [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] zp[2]:042 (0x2a) [ init_plot::i#2 init_plot::i#1 ] zp[2]:047 (0x2f) [ init_plot::$4 ] zp[2]:049 (0x31) [ init_plot::$5 ] reg byte a [ init_plot::$1 ] 
+Uplifting [lpoke] best 57762 combination zp[1]:060 (0x3c) [ lpoke::val ] zp[4]:065 (0x41) [ lpoke::addr ] 
+Uplifting [memset_dma] best 57756 combination zp[2]:073 (0x49) [ memset_dma::dest#3 memset_dma::dest#0 ] reg byte x [ memset_dma::dmaMode#0 ] 
+Uplifting [memoryRemap] best 57756 combination zp[1]:080 (0x50) [ memoryRemap::zVal ] zp[1]:082 (0x52) [ memoryRemap::yVal ] zp[1]:083 (0x53) [ memoryRemap::xVal ] zp[1]:084 (0x54) [ memoryRemap::aVal ] 
 Uplifting [MOS6526_CIA] best 57756 combination 
 Uplifting [MOS6569_VICII] best 57756 combination 
 Uplifting [MOS6581_SID] best 57756 combination 
@@ -2209,59 +2686,57 @@ Uplifting [DMA_LIST_F018A] best 57756 combination
 Uplifting [DMA_LIST_F018B] best 57756 combination 
 Uplifting [main] best 57756 combination 
 Uplifting [__start] best 57756 combination 
-Attempting to uplift remaining variables inzp[1]:60 [ lpoke::val ]
-Uplifting [lpoke] best 57756 combination zp[1]:60 [ lpoke::val ] 
-Attempting to uplift remaining variables inzp[1]:80 [ memoryRemap::zVal ]
-Uplifting [memoryRemap] best 57756 combination zp[1]:80 [ memoryRemap::zVal ] 
-Attempting to uplift remaining variables inzp[1]:81 [ buffer ]
-Uplifting [] best 57756 combination zp[1]:81 [ buffer ] 
-Attempting to uplift remaining variables inzp[1]:82 [ memoryRemap::yVal ]
-Uplifting [memoryRemap] best 57756 combination zp[1]:82 [ memoryRemap::yVal ] 
-Attempting to uplift remaining variables inzp[1]:83 [ memoryRemap::xVal ]
-Uplifting [memoryRemap] best 57756 combination zp[1]:83 [ memoryRemap::xVal ] 
-Attempting to uplift remaining variables inzp[1]:84 [ memoryRemap::aVal ]
-Uplifting [memoryRemap] best 57756 combination zp[1]:84 [ memoryRemap::aVal ] 
-Coalescing zero page register [ zp[4]:54 [ graphics_mode::cols#3 graphics_mode::cols#2 ] ] with [ zp[4]:61 [ graphics_mode::cols#1 ] ] - score: 2
-Coalescing zero page register [ zp[2]:47 [ init_plot::$4 ] ] with [ zp[2]:49 [ init_plot::$5 ] ] - score: 1
-Coalescing zero page register [ zp[2]:26 [ render_dots::$20 ] ] with [ zp[2]:30 [ render_dots::$22 ] ] - score: 1
-Coalescing zero page register [ zp[2]:28 [ render_dots::$21 ] ] with [ zp[2]:22 [ render_dots::$23 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ plot::$3 ] ] with [ zp[2]:4 [ plot::$4 ] ] - score: 1
-Coalescing zero page register [ zp[2]:26 [ render_dots::$20 render_dots::$22 ] ] with [ zp[2]:18 [ plot::x#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ plot::$3 plot::$4 ] ] with [ zp[2]:7 [ plot::$0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:42 [ init_plot::i#2 init_plot::i#1 ] ] with [ zp[2]:58 [ graphics_mode::ch#2 graphics_mode::ch#1 ] ]
-Coalescing zero page register [ zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] ] with [ zp[2]:52 [ graphics_mode::screen#5 graphics_mode::screen#1 ] ]
-Coalescing zero page register [ zp[2]:20 [ render_dots::i#10 render_dots::i#1 ] ] with [ zp[2]:44 [ graphics_mode::i#2 graphics_mode::i#1 ] ]
-Coalescing zero page register [ zp[2]:15 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] ] with [ zp[2]:36 [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] ]
-Coalescing zero page register [ zp[2]:13 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] ] with [ zp[2]:73 [ memset_dma::dest#3 memset_dma::dest#0 ] ]
-Coalescing zero page register [ zp[2]:47 [ init_plot::$4 init_plot::$5 ] ] with [ zp[2]:11 [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] ]
-Coalescing zero page register [ zp[2]:9 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] ] with [ zp[2]:42 [ init_plot::i#2 init_plot::i#1 graphics_mode::ch#2 graphics_mode::ch#1 ] ]
-Coalescing zero page register [ zp[2]:26 [ render_dots::$20 render_dots::$22 plot::x#0 ] ] with [ zp[2]:40 [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 graphics_mode::screen#5 graphics_mode::screen#1 ] ]
-Allocated (was zp[2]:9) zp[2]:4 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 init_plot::i#2 init_plot::i#1 graphics_mode::ch#2 graphics_mode::ch#1 ]
-Allocated (was zp[2]:26) zp[2]:6 [ render_dots::$20 render_dots::$22 plot::x#0 init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 graphics_mode::screen#5 graphics_mode::screen#1 ]
-Allocated (was zp[2]:47) zp[2]:8 [ init_plot::$4 init_plot::$5 render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ]
-Allocated (was zp[2]:15) zp[2]:10 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ]
-Allocated (was zp[2]:13) zp[2]:12 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 memset_dma::dest#3 memset_dma::dest#0 ]
-Allocated (was zp[2]:28) zp[2]:14 [ render_dots::$21 render_dots::$23 ]
-Allocated (was zp[2]:20) zp[2]:16 [ render_dots::i#10 render_dots::i#1 graphics_mode::i#2 graphics_mode::i#1 ]
-Allocated (was zp[2]:24) zp[2]:18 [ render_dots::$25 ]
-Allocated (was zp[2]:32) zp[2]:20 [ render_dots::$24 ]
-Allocated (was zp[2]:38) zp[2]:22 [ graphics_render ]
-Allocated (was zp[4]:54) zp[4]:24 [ graphics_mode::cols#3 graphics_mode::cols#2 graphics_mode::cols#1 ]
-Allocated (was zp[1]:60) zp[1]:28 [ lpoke::val ]
-Allocated (was zp[4]:65) zp[4]:29 [ lpoke::addr ]
-Allocated (was zp[2]:69) zp[2]:33 [ sin_x1_idx ]
-Allocated (was zp[2]:71) zp[2]:35 [ sin_x2_idx ]
-Allocated (was zp[2]:76) zp[2]:37 [ sin_y1_idx ]
-Allocated (was zp[2]:78) zp[2]:39 [ sin_y2_idx ]
-Allocated (was zp[1]:80) zp[1]:41 [ memoryRemap::zVal ]
-Allocated (was zp[1]:81) zp[1]:42 [ buffer ]
-Allocated (was zp[1]:82) zp[1]:43 [ memoryRemap::yVal ]
-Allocated (was zp[1]:83) zp[1]:44 [ memoryRemap::xVal ]
-Allocated (was zp[1]:84) zp[1]:45 [ memoryRemap::aVal ]
+Attempting to uplift remaining variables inzp[1]:060 (0x3c) [ lpoke::val ]
+Uplifting [lpoke] best 57756 combination zp[1]:060 (0x3c) [ lpoke::val ] 
+Attempting to uplift remaining variables inzp[1]:080 (0x50) [ memoryRemap::zVal ]
+Uplifting [memoryRemap] best 57756 combination zp[1]:080 (0x50) [ memoryRemap::zVal ] 
+Attempting to uplift remaining variables inzp[1]:081 (0x51) [ buffer ]
+Uplifting [] best 57756 combination zp[1]:081 (0x51) [ buffer ] 
+Attempting to uplift remaining variables inzp[1]:082 (0x52) [ memoryRemap::yVal ]
+Uplifting [memoryRemap] best 57756 combination zp[1]:082 (0x52) [ memoryRemap::yVal ] 
+Attempting to uplift remaining variables inzp[1]:083 (0x53) [ memoryRemap::xVal ]
+Uplifting [memoryRemap] best 57756 combination zp[1]:083 (0x53) [ memoryRemap::xVal ] 
+Attempting to uplift remaining variables inzp[1]:084 (0x54) [ memoryRemap::aVal ]
+Uplifting [memoryRemap] best 57756 combination zp[1]:084 (0x54) [ memoryRemap::aVal ] 
+Coalescing zero page register [ zp[4]:054 (0x36) [ graphics_mode::cols#3 graphics_mode::cols#2 ] ] with [ zp[4]:061 (0x3d) [ graphics_mode::cols#1 ] ] - score: 2
+Coalescing zero page register [ zp[2]:047 (0x2f) [ init_plot::$4 ] ] with [ zp[2]:049 (0x31) [ init_plot::$5 ] ] - score: 1
+Coalescing zero page register [ zp[2]:026 (0x1a) [ render_dots::$20 ] ] with [ zp[2]:030 (0x1e) [ render_dots::$22 ] ] - score: 1
+Coalescing zero page register [ zp[2]:028 (0x1c) [ render_dots::$21 ] ] with [ zp[2]:022 (0x16) [ render_dots::$23 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plot::$3 ] ] with [ zp[2]:004 (0x04) [ plot::$4 ] ] - score: 1
+Coalescing zero page register [ zp[2]:026 (0x1a) [ render_dots::$20 render_dots::$22 ] ] with [ zp[2]:018 (0x12) [ plot::x#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ plot::$3 plot::$4 ] ] with [ zp[2]:007 (0x07) [ plot::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:042 (0x2a) [ init_plot::i#2 init_plot::i#1 ] ] with [ zp[2]:058 (0x3a) [ graphics_mode::ch#2 graphics_mode::ch#1 ] ]
+Coalescing zero page register [ zp[2]:040 (0x28) [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 ] ] with [ zp[2]:052 (0x34) [ graphics_mode::screen#5 graphics_mode::screen#1 ] ]
+Coalescing zero page register [ zp[2]:020 (0x14) [ render_dots::i#10 render_dots::i#1 ] ] with [ zp[2]:044 (0x2c) [ graphics_mode::i#2 graphics_mode::i#1 ] ]
+Coalescing zero page register [ zp[2]:015 (0x0f) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 ] ] with [ zp[2]:036 (0x24) [ graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] ]
+Coalescing zero page register [ zp[2]:013 (0x0d) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 ] ] with [ zp[2]:073 (0x49) [ memset_dma::dest#3 memset_dma::dest#0 ] ]
+Coalescing zero page register [ zp[2]:047 (0x2f) [ init_plot::$4 init_plot::$5 ] ] with [ zp[2]:011 (0x0b) [ render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] ]
+Coalescing zero page register [ zp[2]:009 (0x09) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 ] ] with [ zp[2]:042 (0x2a) [ init_plot::i#2 init_plot::i#1 graphics_mode::ch#2 graphics_mode::ch#1 ] ]
+Coalescing zero page register [ zp[2]:026 (0x1a) [ render_dots::$20 render_dots::$22 plot::x#0 ] ] with [ zp[2]:040 (0x28) [ init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 graphics_mode::screen#5 graphics_mode::screen#1 ] ]
+Re-allocated zp[2]:009 (0x09) to zp[2]:004 (0x04) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 init_plot::i#2 init_plot::i#1 graphics_mode::ch#2 graphics_mode::ch#1 ] // 567746.3132850243
+Re-allocated zp[2]:026 (0x1a) to zp[2]:006 (0x06) [ render_dots::$20 render_dots::$22 plot::x#0 init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 graphics_mode::screen#5 graphics_mode::screen#1 ] // 506078.9285714285
+Re-allocated zp[2]:047 (0x2f) to zp[2]:008 (0x08) [ init_plot::$4 init_plot::$5 render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ] // 470278.875
+Re-allocated zp[2]:015 (0x0f) to zp[2]:010 (0x0a) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ] // 468829.4732142857
+Re-allocated zp[2]:013 (0x0d) to zp[2]:012 (0x0c) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 memset_dma::dest#3 memset_dma::dest#0 ] // 450615.4666666667
+Re-allocated zp[2]:028 (0x1c) to zp[2]:014 (0x0e) [ render_dots::$21 render_dots::$23 ] // 300003.0
+Re-allocated zp[2]:020 (0x14) to zp[2]:016 (0x10) [ render_dots::i#10 render_dots::i#1 graphics_mode::i#2 graphics_mode::i#1 ] // 213415.5222222222
+Re-allocated zp[2]:024 (0x18) to zp[2]:018 (0x12) [ render_dots::$25 ] // 200002.0
+Re-allocated zp[2]:032 (0x20) to zp[2]:020 (0x14) [ render_dots::$24 ] // 100001.0
+Re-allocated zp[2]:038 (0x26) to zp[2]:022 (0x16) [ graphics_render ] // 17860.803571428572
+Re-allocated zp[4]:054 (0x36) to zp[4]:024 (0x18) [ graphics_mode::cols#3 graphics_mode::cols#2 graphics_mode::cols#1 ] // 2352.35
+Re-allocated zp[1]:060 (0x3c) to zp[1]:028 (0x1c) [ lpoke::val ] // 1001.0
+Re-allocated zp[4]:065 (0x41) to zp[4]:029 (0x1d) [ lpoke::addr ] // 500.5
+Re-allocated zp[2]:069 (0x45) to zp[2]:033 (0x21) [ sin_x1_idx ] // 300.40000000000003
+Re-allocated zp[2]:071 (0x47) to zp[2]:035 (0x23) [ sin_x2_idx ] // 250.33333333333337
+Re-allocated zp[2]:076 (0x4c) to zp[2]:037 (0x25) [ sin_y1_idx ] // 214.57142857142856
+Re-allocated zp[2]:078 (0x4e) to zp[2]:039 (0x27) [ sin_y2_idx ] // 187.75
+Re-allocated zp[1]:080 (0x50) to zp[1]:041 (0x29) [ memoryRemap::zVal ] // 101.0
+Re-allocated zp[1]:081 (0x51) to zp[1]:042 (0x2a) [ buffer ] // 76.25
+Re-allocated zp[1]:082 (0x52) to zp[1]:043 (0x2b) [ memoryRemap::yVal ] // 50.5
+Re-allocated zp[1]:083 (0x53) to zp[1]:044 (0x2c) [ memoryRemap::xVal ] // 33.666666666666664
+Re-allocated zp[1]:084 (0x54) to zp[1]:045 (0x2d) [ memoryRemap::aVal ] // 25.25
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A pretty simple double sine plotter
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -2275,66 +2750,70 @@ ASSEMBLER BEFORE OPTIMIZATION
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(__start)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A pretty simple double sine plotter
+  // Global constants and variables
+  // constants
   /// $47, $53: MEGA65 personality
-  .const VICIV_KEY_M65_A = $47
-  .const VICIV_KEY_M65_B = $53
+  .label VICIV_KEY_M65_A = $47
+  .label VICIV_KEY_M65_B = $53
   /// 6    FAST  Enable C65 FAST mode (3 .5MHz)
-  .const VICIV_FAST = $40
+  .label VICIV_FAST = $40
   /// $D054 VIC-IV Control register C
   /// 0 CHR16 enable 16-bit character numbers (two screen bytes per character)
-  .const VICIV_CHR16 = 1
+  .label VICIV_CHR16 = 1
   /// 6 VIC-IV:VFAST C65GS FAST mode (48MHz)
-  .const VICIV_VFAST = $40
+  .label VICIV_VFAST = $40
   /// $D06E.0-6 SPRPTRADR sprite pointer address (bits 22 - 16)
   ///   7 SPRPTR16 16-bit sprite pointer mode (allows sprites to be located on any 64 byte boundary in chip RAM)
-  .const VICIV_SPRPTR16 = $80
+  .label VICIV_SPRPTR16 = $80
   /// DMA command fill
-  .const DMA_COMMAND_FILL = 3
+  .label DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
+  .label PROCPORT_RAM_IO = 5
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
-  .const PURPLE = 4
-  .const BLUE = 6
-  .const DARK_GREY = $b
+  .label BLACK = 0
+  .label WHITE = 1
+  .label PURPLE = 4
+  .label BLUE = 6
+  .label DARK_GREY = $b
   // Sine table
-  .const SINY1_SIZE = $2dd
-  .const SINY2_SIZE = $13d
-  .const SINX1_SIZE = $64d
-  .const SINX2_SIZE = $223
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLA = $30
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOLO = $6c
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOHI = $6d
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_HILO = $6e
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRITES_ENABLE = $15
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRITES_PRIORITY = $1b
-  .const OFFSET_STRUCT_MEGA65_VICIV_RASTER = $12
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO = $68
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI = $69
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
-  .const OFFSET_STRUCT_MEGA65_VICIV_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT = $5e
-  .const OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO = $60
-  .const OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI = $61
-  .const OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO = $62
-  .const OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
+  .label SINY1_SIZE = $2dd
+  .label SINY2_SIZE = $13d
+  .label SINX1_SIZE = $64d
+  .label SINX2_SIZE = $223
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLA = $30
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOLO = $6c
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOHI = $6d
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_HILO = $6e
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRITES_ENABLE = $15
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRITES_PRIORITY = $1b
+  .label OFFSET_STRUCT_MEGA65_VICIV_RASTER = $12
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO = $68
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI = $69
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
+  .label OFFSET_STRUCT_MEGA65_VICIV_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT = $5e
+  .label OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO = $60
+  .label OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI = $61
+  .label OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO = $62
+  .label OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -2361,6 +2840,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label musicInit = MUSIC
   // Pointer to the music play routine
   .label musicPlay = MUSIC+3
+  // variables
+  // variables-zero-page
   // 0: show GRAPHICS1, render to GRAPHICS2
   // 1: show GRAPHICS2, render to GRAPHICS1
   .label buffer = $2a
@@ -2371,9 +2852,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label sin_x2_idx = $23
   .label sin_y1_idx = $25
   .label sin_y2_idx = $27
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -2420,13 +2906,19 @@ __start: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = $ff&toSpritePtr1_sprite/$40
     .const toSpritePtr2_return = $ff&toSpritePtr2_sprite/$40
     .const toSpritePtr3_return = $ff&SPRITES/$40
     .label toSpritePtr1_sprite = SPRITES+$40
     .label toSpritePtr2_sprite = SPRITES+$80
+    // variables
+    // variables-zero-page
     jmp SEI1
     // main::SEI1
   SEI1:
@@ -2665,6 +3157,8 @@ main: {
     sta.z graphics_render+1
     jmp __b5
 }
+  // code segment
+.segment Code
   // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
@@ -2692,6 +3186,9 @@ main: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aVal = $2d
     .label xVal = $2c
     .label yVal = $2b
@@ -2725,8 +3222,14 @@ memoryRemap: {
     // [69] return 
     rts
 }
+  // code segment
+.segment Code
   // graphics_mode
+// void graphics_mode()
 graphics_mode: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ch_x = $a
     // Layout screen so that graphics data comes from $40000 -- $4FFFF
     // Each column is consequtive values
@@ -2965,8 +3468,14 @@ graphics_mode: {
     // [101] phi graphics_mode::x#2 = graphics_mode::x#1 [phi:graphics_mode::@4->graphics_mode::@3#1] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // init_plot
+// void init_plot()
 init_plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label init_plot__4 = 8
     .label i = 4
     .label gfx = 6
@@ -3056,6 +3565,8 @@ init_plot: {
     // [111] phi init_plot::i#2 = init_plot::i#1 [phi:init_plot::@3->init_plot::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset_dma
 // Fill a memory block within the first 64K memory space using MEGA65 DMagic DMA
 // Fills the values of num bytes at the destination with a single byte value.
@@ -3064,6 +3575,9 @@ init_plot: {
 // - num The number of bytes to copy
 // void memset_dma(__zp($c) void *dest, char fill, unsigned int num)
 memset_dma: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dest = $c
     // [123] memset_dma::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
     // Remember current F018 A/B mode
@@ -3111,8 +3625,14 @@ memset_dma: {
     // [133] return 
     rts
 }
+  // code segment
+.segment Code
   // render_dots
+// void render_dots()
 render_dots: {
+    // constants
+    // variables
+    // variables-zero-page
     .label render_dots__20 = 6
     .label render_dots__21 = $e
     .label idx_x1 = $a
@@ -3506,6 +4026,8 @@ render_dots: {
     // [150] phi render_dots::i#10 = render_dots::i#1 [phi:render_dots::@13->render_dots::@8#4] -- register_copy 
     jmp __b8
 }
+  // code segment
+.segment Code
   // lpoke
 // Get the low byte from a word/int
 // Get the high byte from a word/int
@@ -3516,6 +4038,9 @@ render_dots: {
 // - val: The value to poke
 // void lpoke(__zp($1d) volatile unsigned long addr, __zp($1c) volatile char val)
 lpoke: {
+    // constants
+    // variables
+    // variables-zero-page
     .label addr = $1d
     .label val = $1c
     // asm { ldz#0 ldaval sta((addr)),z  }
@@ -3529,10 +4054,15 @@ lpoke: {
     // [180] return 
     rts
 }
+  // code segment
+.segment Code
   // plot
 // Do a single plot on the canvas
 // void plot(__zp(6) unsigned int x, __register(Z) char y)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label plot__0 = 2
     .label plot__3 = 2
     .label x = 6
@@ -3580,7 +4110,7 @@ plot: {
     // [186] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   .align $40
 SPRITES:
@@ -3594,24 +4124,32 @@ SPRITES:
       .byte 0
     }       
 
+.segment Data
   // The sprite pointers
   SPRITE_PTRS: .fill 2*8, 0
+.segment Data
   // Graphics bit
   GFX_BIT: .byte $80, $40, $20, $10, 8, 4, 2, 1
+.segment Data
   // Offset to graphics for (x, 0)
   GFX_OFFSET: .fill 2*$140, 0
+.segment Data
 SINY1:
 .fill 733+256, round(66.5+66.5*sin(toRadians(360*i/733)))
 
+.segment Data
 SINY2:
 .fill 317+256, round(33+33*sin(toRadians(360*i/317)))
 
+.segment Data
 SINX1:
 .fillword 1613+256, round(98+98*sin(toRadians(360*i/1613)))
 
+.segment Data
 SINX2:
 .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
 
+.segment Data
   // DMA list entry for filling data
   memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
@@ -3619,12 +4157,14 @@ SINX2:
   .word 0
   .byte 0, 0
   .word 0
+.segment Data
 .pc = $5000 "MUSIC"
 // SID tune at an absolute address
 MUSIC:
 .const music = LoadSid("Thaw_5000.sid")
     .fill music.size, music.getData(i)
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -3806,6 +4346,200 @@ Succesful ASM optimization Pass5RelabelLongLabels
 Replacing instruction lda #<0 with TZA
 
 FINAL SYMBOL TABLE
+__constant const char BLACK = 0
+__constant const char BLUE = 6
+__constant const char DARK_GREY = $b
+__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
+__constant const char DMA_COMMAND_FILL = 3
+__constant char GFX_BIT[8] = { $80, $40, $20, $10, 8, 4, 2, 1 }
+__constant unsigned int GFX_OFFSET[$140] = { fill( $140, 0) }
+__constant char * const GRAPHICS1 = (char *) 40960
+__constant char * const GRAPHICS2 = (char *) 28672
+__constant char MUSIC[] = kickasm {{ .const music = LoadSid("Thaw_5000.sid")
+    .fill music.size, music.getData(i)
+ }}
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+__constant char OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
+__constant char OFFSET_STRUCT_MEGA65_VICIV_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI = $69
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO = $68
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT = $5e
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLA = $30
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+__constant char OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
+__constant char OFFSET_STRUCT_MEGA65_VICIV_RASTER = $12
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO = $62
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI = $61
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO = $60
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRITES_ENABLE = $15
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRITES_PRIORITY = $1b
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_HILO = $6e
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOHI = $6d
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOLO = $6c
+__constant char * const PROCPORT = (char *) 1
+__constant char * const PROCPORT_DDR = (char *) 0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant const char PURPLE = 4
+__constant char * const SCREEN = (char *) 51200
+__constant unsigned int SINX1[SINX1_SIZE+$100] = kickasm {{ .fillword 1613+256, round(98+98*sin(toRadians(360*i/1613)))
+ }}
+__constant const unsigned int SINX1_SIZE = $64d
+__constant unsigned int SINX2[SINX2_SIZE+$100] = kickasm {{ .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
+ }}
+__constant const unsigned int SINX2_SIZE = $223
+__constant char SINY1[SINY1_SIZE+$100] = kickasm {{ .fill 733+256, round(66.5+66.5*sin(toRadians(360*i/733)))
+ }}
+__constant const unsigned int SINY1_SIZE = $2dd
+__constant char SINY2[SINY2_SIZE+$100] = kickasm {{ .fill 317+256, round(33+33*sin(toRadians(360*i/317)))
+ }}
+__constant const unsigned int SINY2_SIZE = $13d
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant char SPRITES[$c0] = kickasm {{ .var pic = LoadPicture("camelot-sprites.png", List().add($000000, $ffffff))
+    .for (var s=0; s<3; s++) {
+      .for (var y=0; y<21; y++) {
+          .for (var x=0;x<3; x++) {
+              .byte pic.getSinglecolorByte(s*3+x,y)
+          }
+      }
+      .byte 0
+    }       
+ }}
+__constant char * const SPRITES_COLOR = (char *) 53287
+__constant char * const SPRITES_XMSB = (char *) 53264
+__constant char * const SPRITES_XPOS = (char *) 53248
+__constant char * const SPRITES_YPOS = (char *) 53249
+__constant unsigned int SPRITE_PTRS[8] = { fill( 8, 0) }
+__constant struct MEGA65_VICIV * const VICIV = (struct MEGA65_VICIV *) 53248
+__constant const char VICIV_CHR16 = 1
+__constant const char VICIV_FAST = $40
+__constant const char VICIV_KEY_M65_A = $47
+__constant const char VICIV_KEY_M65_B = $53
+__constant const char VICIV_SPRPTR16 = $80
+__constant const char VICIV_VFAST = $40
+__constant const char WHITE = 1
+__loadstore volatile char buffer // zp[1]:042 (0x2a) 76.25
+char graphics_mode::$8 // reg byte a 20002.0
+unsigned int graphics_mode::ch
+unsigned int graphics_mode::ch#1 // ch zp[2]:004 (0x04) 1001.0
+unsigned int graphics_mode::ch#2 // ch zp[2]:004 (0x04) 300.29999999999995
+unsigned int graphics_mode::ch_x
+unsigned int graphics_mode::ch_x#1 // ch_x zp[2]:010 (0x0a) 10001.0
+unsigned int graphics_mode::ch_x#2 // ch_x zp[2]:010 (0x0a) 7751.0
+unsigned int graphics_mode::ch_x#4 // ch_x zp[2]:010 (0x0a) 2002.0
+unsigned long graphics_mode::cols
+unsigned long graphics_mode::cols#1 // cols zp[4]:024 (0x18) 750.75
+unsigned long graphics_mode::cols#2 // cols zp[4]:024 (0x18) 1001.0
+unsigned long graphics_mode::cols#3 // cols zp[4]:024 (0x18) 600.5999999999999
+unsigned int graphics_mode::i
+unsigned int graphics_mode::i#1 // i zp[2]:016 (0x10) 2002.0
+unsigned int graphics_mode::i#2 // i zp[2]:016 (0x10) 300.29999999999995
+unsigned int *graphics_mode::screen
+unsigned int *graphics_mode::screen#1 // screen zp[2]:006 (0x06) 667.3333333333334
+unsigned int *graphics_mode::screen#5 // screen zp[2]:006 (0x06) 1333.6666666666665
+char graphics_mode::x
+char graphics_mode::x#1 // reg byte z 20002.0
+char graphics_mode::x#2 // reg byte z 8000.8
+char graphics_mode::y
+char graphics_mode::y#1 // reg byte x 2002.0
+char graphics_mode::y#2 // reg byte x 273.0
+__loadstore char * volatile graphics_render // zp[2]:022 (0x16) 17860.803571428572
+char init_plot::$1 // reg byte a 2002.0
+unsigned int init_plot::$4 // zp[2]:008 (0x08) 2002.0
+unsigned int *init_plot::$5 // zp[2]:008 (0x08) 2002.0
+unsigned int init_plot::gfx
+unsigned int init_plot::gfx#1 // gfx zp[2]:006 (0x06) 2002.0
+unsigned int init_plot::gfx#2 // gfx zp[2]:006 (0x06) 572.0
+unsigned int init_plot::gfx#5 // gfx zp[2]:006 (0x06) 1501.5
+unsigned int init_plot::i
+unsigned int init_plot::i#1 // i zp[2]:004 (0x04) 2002.0
+unsigned int init_plot::i#2 // i zp[2]:004 (0x04) 556.1111111111111
+__loadstore volatile unsigned long lpoke::addr // zp[4]:029 (0x1d) 500.5
+__loadstore volatile char lpoke::val // zp[1]:028 (0x1c) 1001.0
+char main::toSpritePtr1_return
+__constant char main::toSpritePtr1_return#0 = (char)(unsigned int)main::toSpritePtr1_sprite#0/$40 // toSpritePtr1_return
+char *main::toSpritePtr1_sprite
+__constant char *main::toSpritePtr1_sprite#0 = SPRITES+$40 // toSpritePtr1_sprite
+char main::toSpritePtr2_return
+__constant char main::toSpritePtr2_return#0 = (char)(unsigned int)main::toSpritePtr2_sprite#0/$40 // toSpritePtr2_return
+char *main::toSpritePtr2_sprite
+__constant char *main::toSpritePtr2_sprite#0 = SPRITES+$80 // toSpritePtr2_sprite
+char main::toSpritePtr3_return
+__constant char main::toSpritePtr3_return#0 = (char)(unsigned int)SPRITES/$40 // toSpritePtr3_return
+char *main::toSpritePtr3_sprite
+__loadstore volatile char memoryRemap::aVal // zp[1]:045 (0x2d) 25.25
+unsigned int memoryRemap::lowerPageOffset
+char memoryRemap::remapBlocks
+unsigned int memoryRemap::upperPageOffset
+__loadstore volatile char memoryRemap::xVal // zp[1]:044 (0x2c) 33.666666666666664
+__loadstore volatile char memoryRemap::yVal // zp[1]:043 (0x2b) 50.5
+__loadstore volatile char memoryRemap::zVal // zp[1]:041 (0x29) 101.0
+void *memset_dma::dest
+void *memset_dma::dest#0 // dest zp[2]:012 (0x0c) 202.0
+void *memset_dma::dest#3 // dest zp[2]:012 (0x0c) 25.25
+char memset_dma::dmaMode
+char memset_dma::dmaMode#0 // reg byte x 222.44444444444446
+char memset_dma::fill
+unsigned int memset_dma::num
+__loadstore volatile struct DMA_LIST_F018B memset_dma_command = { command: DMA_COMMAND_FILL, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
+__constant void (* const musicInit)() = (void (*)())MUSIC
+__constant void (* const musicPlay)() = (void (*)())MUSIC+3
+char *plot::$0 // zp[2]:002 (0x02) 1500001.5
+char plot::$2 // reg byte a 2000002.0
+unsigned int plot::$3 // zp[2]:002 (0x02) 2000002.0
+unsigned int *plot::$4 // zp[2]:002 (0x02) 2000002.0
+char *plot::gfx
+unsigned int plot::x
+unsigned int plot::x#0 // x zp[2]:006 (0x06) 300000.4285714285
+char plot::y
+char plot::y#0 // reg byte z 420000.60000000003
+unsigned int render_dots::$20 // zp[2]:006 (0x06) 100001.0
+unsigned int render_dots::$21 // zp[2]:014 (0x0e) 100001.0
+unsigned int *render_dots::$22 // zp[2]:006 (0x06) 100001.0
+unsigned int *render_dots::$23 // zp[2]:014 (0x0e) 200002.0
+char *render_dots::$24 // zp[2]:020 (0x14) 100001.0
+char *render_dots::$25 // zp[2]:018 (0x12) 200002.0
+unsigned int render_dots::i
+unsigned int render_dots::i#1 // i zp[2]:016 (0x10) 200002.0
+unsigned int render_dots::i#10 // i zp[2]:016 (0x10) 11111.222222222223
+unsigned int render_dots::idx_x1
+unsigned int render_dots::idx_x1#0 // idx_x1 zp[2]:010 (0x0a) 187.6875
+unsigned int render_dots::idx_x1#1 // idx_x1 zp[2]:010 (0x0a) 200002.0
+unsigned int render_dots::idx_x1#11 // idx_x1 zp[2]:010 (0x0a) 21428.785714285714
+unsigned int render_dots::idx_x1#2 // idx_x1 zp[2]:010 (0x0a) 200002.0
+unsigned int render_dots::idx_x1#3 // idx_x1 zp[2]:010 (0x0a) 27455.0
+unsigned int render_dots::idx_x2
+unsigned int render_dots::idx_x2#0 // idx_x2 zp[2]:012 (0x0c) 250.25
+unsigned int render_dots::idx_x2#1 // idx_x2 zp[2]:012 (0x0c) 200002.0
+unsigned int render_dots::idx_x2#13 // idx_x2 zp[2]:012 (0x0c) 30000.300000000003
+unsigned int render_dots::idx_x2#2 // idx_x2 zp[2]:012 (0x0c) 200002.0
+unsigned int render_dots::idx_x2#3 // idx_x2 zp[2]:012 (0x0c) 20133.666666666668
+unsigned int render_dots::idx_y1
+unsigned int render_dots::idx_y1#0 // idx_y1 zp[2]:008 (0x08) 375.375
+unsigned int render_dots::idx_y1#1 // idx_y1 zp[2]:008 (0x08) 200002.0
+unsigned int render_dots::idx_y1#11 // idx_y1 zp[2]:008 (0x08) 15895.0
+unsigned int render_dots::idx_y1#15 // idx_y1 zp[2]:008 (0x08) 50000.5
+unsigned int render_dots::idx_y1#2 // idx_y1 zp[2]:008 (0x08) 200002.0
+unsigned int render_dots::idx_y2
+unsigned int render_dots::idx_y2#0 // idx_y2 zp[2]:004 (0x04) 750.75
+unsigned int render_dots::idx_y2#1 // idx_y2 zp[2]:004 (0x04) 200002.0
+unsigned int render_dots::idx_y2#11 // idx_y2 zp[2]:004 (0x04) 13130.652173913044
+unsigned int render_dots::idx_y2#2 // idx_y2 zp[2]:004 (0x04) 200002.0
+unsigned int render_dots::idx_y2#9 // idx_y2 zp[2]:004 (0x04) 150001.5
+__loadstore volatile unsigned int sin_x1_idx // zp[2]:033 (0x21) 300.40000000000003
+__loadstore volatile unsigned int sin_x2_idx // zp[2]:035 (0x23) 250.33333333333337
+__loadstore volatile unsigned int sin_y1_idx // zp[2]:037 (0x25) 214.57142857142856
+__loadstore volatile unsigned int sin_y2_idx // zp[2]:039 (0x27) 187.75
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -3813,8 +4547,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 52074
 
-  // File Comments
-// A pretty simple double sine plotter
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -3828,66 +4560,70 @@ Score: 52074
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(__start)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A pretty simple double sine plotter
+  // Global constants and variables
+  // constants
   /// $47, $53: MEGA65 personality
-  .const VICIV_KEY_M65_A = $47
-  .const VICIV_KEY_M65_B = $53
+  .label VICIV_KEY_M65_A = $47
+  .label VICIV_KEY_M65_B = $53
   /// 6    FAST  Enable C65 FAST mode (3 .5MHz)
-  .const VICIV_FAST = $40
+  .label VICIV_FAST = $40
   /// $D054 VIC-IV Control register C
   /// 0 CHR16 enable 16-bit character numbers (two screen bytes per character)
-  .const VICIV_CHR16 = 1
+  .label VICIV_CHR16 = 1
   /// 6 VIC-IV:VFAST C65GS FAST mode (48MHz)
-  .const VICIV_VFAST = $40
+  .label VICIV_VFAST = $40
   /// $D06E.0-6 SPRPTRADR sprite pointer address (bits 22 - 16)
   ///   7 SPRPTR16 16-bit sprite pointer mode (allows sprites to be located on any 64 byte boundary in chip RAM)
-  .const VICIV_SPRPTR16 = $80
+  .label VICIV_SPRPTR16 = $80
   /// DMA command fill
-  .const DMA_COMMAND_FILL = 3
+  .label DMA_COMMAND_FILL = 3
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
+  .label PROCPORT_RAM_IO = 5
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
-  .const PURPLE = 4
-  .const BLUE = 6
-  .const DARK_GREY = $b
+  .label BLACK = 0
+  .label WHITE = 1
+  .label PURPLE = 4
+  .label BLUE = 6
+  .label DARK_GREY = $b
   // Sine table
-  .const SINY1_SIZE = $2dd
-  .const SINY2_SIZE = $13d
-  .const SINX1_SIZE = $64d
-  .const SINX2_SIZE = $223
-  .const SIZEOF_UNSIGNED_INT = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLA = $30
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOLO = $6c
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOHI = $6d
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_HILO = $6e
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRITES_ENABLE = $15
-  .const OFFSET_STRUCT_MEGA65_VICIV_SPRITES_PRIORITY = $1b
-  .const OFFSET_STRUCT_MEGA65_VICIV_RASTER = $12
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO = $68
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI = $69
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
-  .const OFFSET_STRUCT_MEGA65_VICIV_BORDER_COLOR = $20
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
-  .const OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT = $5e
-  .const OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO = $60
-  .const OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI = $61
-  .const OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO = $62
-  .const OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
+  .label SINY1_SIZE = $2dd
+  .label SINY2_SIZE = $13d
+  .label SINX1_SIZE = $64d
+  .label SINX2_SIZE = $223
+  .label SIZEOF_UNSIGNED_INT = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_MEGA65_VICIV_KEY = $2f
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLA = $30
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOLO = $6c
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_LOHI = $6d
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRPTRADR_HILO = $6e
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRITES_ENABLE = $15
+  .label OFFSET_STRUCT_MEGA65_VICIV_SPRITES_PRIORITY = $1b
+  .label OFFSET_STRUCT_MEGA65_VICIV_RASTER = $12
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOLO = $68
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_LOHI = $69
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARPTR_HILO = $6a
+  .label OFFSET_STRUCT_MEGA65_VICIV_BORDER_COLOR = $20
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_LO = $58
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHARSTEP_HI = $59
+  .label OFFSET_STRUCT_MEGA65_VICIV_CHRCOUNT = $5e
+  .label OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOLO = $60
+  .label OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_LOHI = $61
+  .label OFFSET_STRUCT_MEGA65_VICIV_SCRNPTR_HILO = $62
+  .label OFFSET_STRUCT_MEGA65_VICIV_BG_COLOR = $21
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -3914,6 +4650,8 @@ Score: 52074
   .label musicInit = MUSIC
   // Pointer to the music play routine
   .label musicPlay = MUSIC+3
+  // variables
+  // variables-zero-page
   // 0: show GRAPHICS1, render to GRAPHICS2
   // 1: show GRAPHICS2, render to GRAPHICS1
   .label buffer = $2a
@@ -3924,9 +4662,14 @@ Score: 52074
   .label sin_x2_idx = $23
   .label sin_y1_idx = $25
   .label sin_y2_idx = $27
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile char buffer = 0
     // [1] buffer = 0 -- vbuz1=vbuc1 
@@ -3964,13 +4707,19 @@ __start: {
     // [9] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
     .const toSpritePtr1_return = $ff&toSpritePtr1_sprite/$40
     .const toSpritePtr2_return = $ff&toSpritePtr2_sprite/$40
     .const toSpritePtr3_return = $ff&SPRITES/$40
     .label toSpritePtr1_sprite = SPRITES+$40
     .label toSpritePtr2_sprite = SPRITES+$80
+    // variables
+    // variables-zero-page
     // main::SEI1
     // asm
     // asm { sei  }
@@ -4214,6 +4963,8 @@ main: {
     sta.z graphics_render+1
     jmp __b5
 }
+  // code segment
+.segment Code
   // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
@@ -4241,6 +4992,9 @@ main: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(char remapBlocks, unsigned int lowerPageOffset, unsigned int upperPageOffset)
 memoryRemap: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aVal = $2d
     .label xVal = $2c
     .label yVal = $2b
@@ -4274,8 +5028,14 @@ memoryRemap: {
     // [69] return 
     rts
 }
+  // code segment
+.segment Code
   // graphics_mode
+// void graphics_mode()
 graphics_mode: {
+    // constants
+    // variables
+    // variables-zero-page
     .label ch_x = $a
     // Layout screen so that graphics data comes from $40000 -- $4FFFF
     // Each column is consequtive values
@@ -4516,8 +5276,14 @@ graphics_mode: {
     // [101] phi graphics_mode::x#2 = graphics_mode::x#1 [phi:graphics_mode::@4->graphics_mode::@3#1] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // init_plot
+// void init_plot()
 init_plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label init_plot__4 = 8
     .label i = 4
     .label gfx = 6
@@ -4601,6 +5367,8 @@ init_plot: {
     // [111] phi init_plot::i#2 = init_plot::i#1 [phi:init_plot::@3->init_plot::@1#1] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // memset_dma
 // Fill a memory block within the first 64K memory space using MEGA65 DMagic DMA
 // Fills the values of num bytes at the destination with a single byte value.
@@ -4609,6 +5377,9 @@ init_plot: {
 // - num The number of bytes to copy
 // void memset_dma(__zp($c) void *dest, char fill, unsigned int num)
 memset_dma: {
+    // constants
+    // variables
+    // variables-zero-page
     .label dest = $c
     // char dmaMode = DMA->EN018B
     // [123] memset_dma::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
@@ -4663,8 +5434,14 @@ memset_dma: {
     // [133] return 
     rts
 }
+  // code segment
+.segment Code
   // render_dots
+// void render_dots()
 render_dots: {
+    // constants
+    // variables
+    // variables-zero-page
     .label render_dots__20 = 6
     .label render_dots__21 = $e
     .label idx_x1 = $a
@@ -5047,6 +5824,8 @@ render_dots: {
     // [150] phi render_dots::i#10 = render_dots::i#1 [phi:render_dots::@13->render_dots::@8#4] -- register_copy 
     jmp __b8
 }
+  // code segment
+.segment Code
   // lpoke
 // Get the low byte from a word/int
 // Get the high byte from a word/int
@@ -5057,6 +5836,9 @@ render_dots: {
 // - val: The value to poke
 // void lpoke(__zp($1d) volatile unsigned long addr, __zp($1c) volatile char val)
 lpoke: {
+    // constants
+    // variables
+    // variables-zero-page
     .label addr = $1d
     .label val = $1c
     // asm
@@ -5070,10 +5852,15 @@ lpoke: {
     // [180] return 
     rts
 }
+  // code segment
+.segment Code
   // plot
 // Do a single plot on the canvas
 // void plot(__zp(6) unsigned int x, __register(Z) char y)
 plot: {
+    // constants
+    // variables
+    // variables-zero-page
     .label plot__0 = 2
     .label plot__3 = 2
     .label x = 6
@@ -5123,7 +5910,7 @@ plot: {
     // [186] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   .align $40
 SPRITES:
@@ -5137,24 +5924,32 @@ SPRITES:
       .byte 0
     }       
 
+.segment Data
   // The sprite pointers
   SPRITE_PTRS: .fill 2*8, 0
+.segment Data
   // Graphics bit
   GFX_BIT: .byte $80, $40, $20, $10, 8, 4, 2, 1
+.segment Data
   // Offset to graphics for (x, 0)
   GFX_OFFSET: .fill 2*$140, 0
+.segment Data
 SINY1:
 .fill 733+256, round(66.5+66.5*sin(toRadians(360*i/733)))
 
+.segment Data
 SINY2:
 .fill 317+256, round(33+33*sin(toRadians(360*i/317)))
 
+.segment Data
 SINX1:
 .fillword 1613+256, round(98+98*sin(toRadians(360*i/1613)))
 
+.segment Data
 SINX2:
 .fillword 547+256, round(60+60*sin(toRadians(360*i/547)))
 
+.segment Data
   // DMA list entry for filling data
   memset_dma_command: .byte DMA_COMMAND_FILL
   .word 0, 0
@@ -5162,38 +5957,116 @@ SINX2:
   .word 0
   .byte 0, 0
   .word 0
+.segment Data
 .pc = $5000 "MUSIC"
 // SID tune at an absolute address
 MUSIC:
 .const music = LoadSid("Thaw_5000.sid")
     .fill music.size, music.getData(i)
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char buffer // zp[1]:042 (0x2a) 76.25
+char graphics_mode::$8 // reg byte a 20002.0
+unsigned int graphics_mode::ch#1 // ch zp[2]:004 (0x04) 1001.0
+unsigned int graphics_mode::ch#2 // ch zp[2]:004 (0x04) 300.29999999999995
+unsigned int graphics_mode::ch_x#1 // ch_x zp[2]:010 (0x0a) 10001.0
+unsigned int graphics_mode::ch_x#2 // ch_x zp[2]:010 (0x0a) 7751.0
+unsigned int graphics_mode::ch_x#4 // ch_x zp[2]:010 (0x0a) 2002.0
+unsigned long graphics_mode::cols#1 // cols zp[4]:024 (0x18) 750.75
+unsigned long graphics_mode::cols#2 // cols zp[4]:024 (0x18) 1001.0
+unsigned long graphics_mode::cols#3 // cols zp[4]:024 (0x18) 600.5999999999999
+unsigned int graphics_mode::i#1 // i zp[2]:016 (0x10) 2002.0
+unsigned int graphics_mode::i#2 // i zp[2]:016 (0x10) 300.29999999999995
+unsigned int *graphics_mode::screen#1 // screen zp[2]:006 (0x06) 667.3333333333334
+unsigned int *graphics_mode::screen#5 // screen zp[2]:006 (0x06) 1333.6666666666665
+char graphics_mode::x#1 // reg byte z 20002.0
+char graphics_mode::x#2 // reg byte z 8000.8
+char graphics_mode::y#1 // reg byte x 2002.0
+char graphics_mode::y#2 // reg byte x 273.0
+__loadstore char * volatile graphics_render // zp[2]:022 (0x16) 17860.803571428572
+char init_plot::$1 // reg byte a 2002.0
+unsigned int init_plot::$4 // zp[2]:008 (0x08) 2002.0
+unsigned int *init_plot::$5 // zp[2]:008 (0x08) 2002.0
+unsigned int init_plot::gfx#1 // gfx zp[2]:006 (0x06) 2002.0
+unsigned int init_plot::gfx#2 // gfx zp[2]:006 (0x06) 572.0
+unsigned int init_plot::gfx#5 // gfx zp[2]:006 (0x06) 1501.5
+unsigned int init_plot::i#1 // i zp[2]:004 (0x04) 2002.0
+unsigned int init_plot::i#2 // i zp[2]:004 (0x04) 556.1111111111111
+__loadstore volatile unsigned long lpoke::addr // zp[4]:029 (0x1d) 500.5
+__loadstore volatile char lpoke::val // zp[1]:028 (0x1c) 1001.0
+__loadstore volatile char memoryRemap::aVal // zp[1]:045 (0x2d) 25.25
+__loadstore volatile char memoryRemap::xVal // zp[1]:044 (0x2c) 33.666666666666664
+__loadstore volatile char memoryRemap::yVal // zp[1]:043 (0x2b) 50.5
+__loadstore volatile char memoryRemap::zVal // zp[1]:041 (0x29) 101.0
+void *memset_dma::dest#0 // dest zp[2]:012 (0x0c) 202.0
+void *memset_dma::dest#3 // dest zp[2]:012 (0x0c) 25.25
+char memset_dma::dmaMode#0 // reg byte x 222.44444444444446
+char *plot::$0 // zp[2]:002 (0x02) 1500001.5
+char plot::$2 // reg byte a 2000002.0
+unsigned int plot::$3 // zp[2]:002 (0x02) 2000002.0
+unsigned int *plot::$4 // zp[2]:002 (0x02) 2000002.0
+unsigned int plot::x#0 // x zp[2]:006 (0x06) 300000.4285714285
+char plot::y#0 // reg byte z 420000.60000000003
+unsigned int render_dots::$20 // zp[2]:006 (0x06) 100001.0
+unsigned int render_dots::$21 // zp[2]:014 (0x0e) 100001.0
+unsigned int *render_dots::$22 // zp[2]:006 (0x06) 100001.0
+unsigned int *render_dots::$23 // zp[2]:014 (0x0e) 200002.0
+char *render_dots::$24 // zp[2]:020 (0x14) 100001.0
+char *render_dots::$25 // zp[2]:018 (0x12) 200002.0
+unsigned int render_dots::i#1 // i zp[2]:016 (0x10) 200002.0
+unsigned int render_dots::i#10 // i zp[2]:016 (0x10) 11111.222222222223
+unsigned int render_dots::idx_x1#0 // idx_x1 zp[2]:010 (0x0a) 187.6875
+unsigned int render_dots::idx_x1#1 // idx_x1 zp[2]:010 (0x0a) 200002.0
+unsigned int render_dots::idx_x1#11 // idx_x1 zp[2]:010 (0x0a) 21428.785714285714
+unsigned int render_dots::idx_x1#2 // idx_x1 zp[2]:010 (0x0a) 200002.0
+unsigned int render_dots::idx_x1#3 // idx_x1 zp[2]:010 (0x0a) 27455.0
+unsigned int render_dots::idx_x2#0 // idx_x2 zp[2]:012 (0x0c) 250.25
+unsigned int render_dots::idx_x2#1 // idx_x2 zp[2]:012 (0x0c) 200002.0
+unsigned int render_dots::idx_x2#13 // idx_x2 zp[2]:012 (0x0c) 30000.300000000003
+unsigned int render_dots::idx_x2#2 // idx_x2 zp[2]:012 (0x0c) 200002.0
+unsigned int render_dots::idx_x2#3 // idx_x2 zp[2]:012 (0x0c) 20133.666666666668
+unsigned int render_dots::idx_y1#0 // idx_y1 zp[2]:008 (0x08) 375.375
+unsigned int render_dots::idx_y1#1 // idx_y1 zp[2]:008 (0x08) 200002.0
+unsigned int render_dots::idx_y1#11 // idx_y1 zp[2]:008 (0x08) 15895.0
+unsigned int render_dots::idx_y1#15 // idx_y1 zp[2]:008 (0x08) 50000.5
+unsigned int render_dots::idx_y1#2 // idx_y1 zp[2]:008 (0x08) 200002.0
+unsigned int render_dots::idx_y2#0 // idx_y2 zp[2]:004 (0x04) 750.75
+unsigned int render_dots::idx_y2#1 // idx_y2 zp[2]:004 (0x04) 200002.0
+unsigned int render_dots::idx_y2#11 // idx_y2 zp[2]:004 (0x04) 13130.652173913044
+unsigned int render_dots::idx_y2#2 // idx_y2 zp[2]:004 (0x04) 200002.0
+unsigned int render_dots::idx_y2#9 // idx_y2 zp[2]:004 (0x04) 150001.5
+__loadstore volatile unsigned int sin_x1_idx // zp[2]:033 (0x21) 300.40000000000003
+__loadstore volatile unsigned int sin_x2_idx // zp[2]:035 (0x23) 250.33333333333337
+__loadstore volatile unsigned int sin_y1_idx // zp[2]:037 (0x25) 214.57142857142856
+__loadstore volatile unsigned int sin_y2_idx // zp[2]:039 (0x27) 187.75
 
-zp[4]:24 [ graphics_mode::cols#3 graphics_mode::cols#2 graphics_mode::cols#1 ]
-zp[2]:16 [ render_dots::i#10 render_dots::i#1 graphics_mode::i#2 graphics_mode::i#1 ]
-zp[2]:10 [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ]
-zp[2]:12 [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 memset_dma::dest#3 memset_dma::dest#0 ]
-zp[2]:4 [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 init_plot::i#2 init_plot::i#1 graphics_mode::ch#2 graphics_mode::ch#1 ]
-zp[1]:42 [ buffer ]
-zp[2]:22 [ graphics_render ]
-zp[2]:33 [ sin_x1_idx ]
-zp[2]:35 [ sin_x2_idx ]
-zp[2]:37 [ sin_y1_idx ]
-zp[2]:39 [ sin_y2_idx ]
-zp[1]:45 [ memoryRemap::aVal ]
-zp[1]:44 [ memoryRemap::xVal ]
-zp[1]:43 [ memoryRemap::yVal ]
-zp[1]:41 [ memoryRemap::zVal ]
-zp[4]:29 [ lpoke::addr ]
-zp[1]:28 [ lpoke::val ]
-zp[2]:8 [ init_plot::$4 init_plot::$5 render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ]
-zp[2]:6 [ render_dots::$20 render_dots::$22 plot::x#0 init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 graphics_mode::screen#5 graphics_mode::screen#1 ]
-zp[2]:14 [ render_dots::$21 render_dots::$23 ]
-zp[2]:20 [ render_dots::$24 ]
-zp[2]:18 [ render_dots::$25 ]
-zp[2]:2 [ plot::$3 plot::$4 plot::$0 ]
+zp[4]:024 (0x18) [ graphics_mode::cols#3 graphics_mode::cols#2 graphics_mode::cols#1 ]
+zp[2]:016 (0x10) [ render_dots::i#10 render_dots::i#1 graphics_mode::i#2 graphics_mode::i#1 ]
+zp[2]:010 (0x0a) [ render_dots::idx_x1#3 render_dots::idx_x1#11 render_dots::idx_x1#0 render_dots::idx_x1#2 render_dots::idx_x1#1 graphics_mode::ch_x#2 graphics_mode::ch_x#4 graphics_mode::ch_x#1 ]
+zp[2]:012 (0x0c) [ render_dots::idx_x2#3 render_dots::idx_x2#13 render_dots::idx_x2#0 render_dots::idx_x2#1 render_dots::idx_x2#2 memset_dma::dest#3 memset_dma::dest#0 ]
+zp[2]:004 (0x04) [ render_dots::idx_y2#11 render_dots::idx_y2#9 render_dots::idx_y2#0 render_dots::idx_y2#1 render_dots::idx_y2#2 init_plot::i#2 init_plot::i#1 graphics_mode::ch#2 graphics_mode::ch#1 ]
+zp[1]:042 (0x2a) [ buffer ]
+zp[2]:022 (0x16) [ graphics_render ]
+zp[2]:033 (0x21) [ sin_x1_idx ]
+zp[2]:035 (0x23) [ sin_x2_idx ]
+zp[2]:037 (0x25) [ sin_y1_idx ]
+zp[2]:039 (0x27) [ sin_y2_idx ]
+zp[1]:045 (0x2d) [ memoryRemap::aVal ]
+zp[1]:044 (0x2c) [ memoryRemap::xVal ]
+zp[1]:043 (0x2b) [ memoryRemap::yVal ]
+zp[1]:041 (0x29) [ memoryRemap::zVal ]
+zp[4]:029 (0x1d) [ lpoke::addr ]
+zp[1]:028 (0x1c) [ lpoke::val ]
+zp[2]:008 (0x08) [ init_plot::$4 init_plot::$5 render_dots::idx_y1#11 render_dots::idx_y1#15 render_dots::idx_y1#0 render_dots::idx_y1#1 render_dots::idx_y1#2 ]
+zp[2]:006 (0x06) [ render_dots::$20 render_dots::$22 plot::x#0 init_plot::gfx#2 init_plot::gfx#5 init_plot::gfx#1 graphics_mode::screen#5 graphics_mode::screen#1 ]
+zp[2]:014 (0x0e) [ render_dots::$21 render_dots::$23 ]
+zp[2]:020 (0x14) [ render_dots::$24 ]
+zp[2]:018 (0x12) [ render_dots::$25 ]
+zp[2]:002 (0x02) [ plot::$3 plot::$4 plot::$0 ]
 
 Maximum zeropage register consumed: 45 (0x2d)
+
+

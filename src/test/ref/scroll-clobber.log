@@ -48,6 +48,26 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+__constant char TEXT[] = "01234567"
+bool main::$0
+bool main::$1
+char main::c
+char main::c#0
+char main::c#1
+char main::c#2
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char *main::nxt
+char *main::nxt#0
+char *main::nxt#1
+char *main::nxt#2
+char *main::nxt#3
+char *main::nxt#4
 
 Adding number conversion cast (unumber) 0 in main::$0 = main::c#0 == 0
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -89,6 +109,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@4(between main::@1 and main::@2)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [5] main::c#4 = main::c#1
@@ -125,6 +146,17 @@ main::@2: scope:[main]  from main::@1 main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char main::c
+char main::c#0 // 16.5
+char main::c#1 // 22.0
+char main::c#2 // 16.5
+char main::i
+char main::i#1 // 11.0
+char main::i#2 // 4.4
+char *main::nxt
+char *main::nxt#1 // 22.0
+char *main::nxt#3 // 11.0
+char *main::nxt#4 // 7.333333333333333
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -134,28 +166,27 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::c#2 main::c#0 main::c#1 ]
 [ main::nxt#4 main::nxt#3 main::nxt#1 ]
-Allocated zp[1]:2 [ main::c#2 main::c#0 main::c#1 ]
-Allocated zp[2]:3 [ main::nxt#4 main::nxt#3 main::nxt#1 ]
-Allocated zp[1]:5 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] // 55.0
+Allocated to zp[2]:003 (0x03) [ main::nxt#4 main::nxt#3 main::nxt#1 ] // 40.33333333333333
+Allocated to zp[1]:005 (0x05) [ main::i#2 main::i#1 ] // 15.4
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::c#0 = *main::nxt#3 [ main::nxt#3 main::i#2 main::c#0 ] (  [ main::nxt#3 main::i#2 main::c#0 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
 Statement [2] main::c#0 = *main::nxt#3 [ main::nxt#3 main::i#2 main::c#0 ] (  [ main::nxt#3 main::i#2 main::c#0 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:5 [ main::i#2 main::i#1 ] : zp[1]:5 , reg byte x , 
-Potential registers zp[1]:2 [ main::c#2 main::c#0 main::c#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ main::nxt#4 main::nxt#3 main::nxt#1 ] : zp[2]:3 , 
+Potential registers zp[1]:005 (0x05) [ main::i#2 main::i#1 ] : zp[1]:005 (0x05) , reg byte x , 
+Potential registers zp[1]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ main::nxt#4 main::nxt#3 main::nxt#1 ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 55: zp[1]:2 [ main::c#2 main::c#0 main::c#1 ] 40.33: zp[2]:3 [ main::nxt#4 main::nxt#3 main::nxt#1 ] 15.4: zp[1]:5 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 55: zp[1]:002 (0x02) [ main::c#2 main::c#0 main::c#1 ] 40.33: zp[2]:003 (0x03) [ main::nxt#4 main::nxt#3 main::nxt#1 ] 15.4: zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 765 combination reg byte y [ main::c#2 main::c#0 main::c#1 ] zp[2]:3 [ main::nxt#4 main::nxt#3 main::nxt#1 ] reg byte x [ main::i#2 main::i#1 ] 
+Uplifting [main] best 765 combination reg byte y [ main::c#2 main::c#0 main::c#1 ] zp[2]:003 (0x03) [ main::nxt#4 main::nxt#3 main::nxt#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 765 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::nxt#4 main::nxt#3 main::nxt#1 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::nxt#4 main::nxt#3 main::nxt#1 ] // 40.33333333333333
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scroll-clobber.prg", type="prg", segments="Program"]
@@ -165,11 +196,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label nxt = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -227,10 +268,11 @@ main: {
     // [1] phi main::nxt#3 = main::nxt#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "01234567"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -249,6 +291,19 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+__constant char TEXT[] = "01234567"
+char main::c
+char main::c#0 // reg byte y 16.5
+char main::c#1 // reg byte y 22.0
+char main::c#2 // reg byte y 16.5
+char main::i
+char main::i#1 // reg byte x 11.0
+char main::i#2 // reg byte x 4.4
+char *main::nxt
+char *main::nxt#1 // nxt zp[2]:002 (0x02) 22.0
+char *main::nxt#3 // nxt zp[2]:002 (0x02) 11.0
+char *main::nxt#4 // nxt zp[2]:002 (0x02) 7.333333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -256,7 +311,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 645
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="scroll-clobber.prg", type="prg", segments="Program"]
@@ -266,11 +320,21 @@ Score: 645
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label nxt = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -325,14 +389,25 @@ main: {
     // [1] phi main::nxt#3 = main::nxt#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TEXT: .text "01234567"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::c#0 // reg byte y 16.5
+char main::c#1 // reg byte y 22.0
+char main::c#2 // reg byte y 16.5
+char main::i#1 // reg byte x 11.0
+char main::i#2 // reg byte x 4.4
+char *main::nxt#1 // nxt zp[2]:002 (0x02) 22.0
+char *main::nxt#3 // nxt zp[2]:002 (0x02) 11.0
+char *main::nxt#4 // nxt zp[2]:002 (0x02) 7.333333333333333
 
-zp[2]:2 [ main::nxt#4 main::nxt#3 main::nxt#1 ]
+zp[2]:002 (0x02) [ main::nxt#4 main::nxt#3 main::nxt#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

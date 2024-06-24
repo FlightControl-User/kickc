@@ -59,6 +59,34 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char a = 'a'
+char main::$0
+bool main::$1
+char main::b
+char main::b#0
+char main::b#1
+char main::b#2
+char main::b#3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char sum::a
+char sum::a#0
+char sum::a#1
+char sum::b
+char sum::b#0
+char sum::b#1
+char sum::r
+char sum::r#0
+char sum::return
+char sum::return#0
+char sum::return#1
+char sum::return#2
+char sum::return#3
+char sum::return#4
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -101,6 +129,7 @@ Added new block during phi lifting main::@3(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to sum:3 
+Calls in [sum] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [11] main::b#4 = main::b#1
@@ -143,6 +172,20 @@ sum::@return: scope:[sum]  from sum
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 22.0
+char main::b
+char main::b#1 // 16.5
+char main::b#2 // 4.714285714285714
+char main::i
+char main::i#1 // 7.333333333333333
+char main::i#2 // 5.5
+char sum::a
+char sum::b
+char sum::b#0 // 112.0
+char sum::r
+char sum::return
+char sum::return#0 // 22.0
+char sum::return#1 // 37.33333333333333
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -158,23 +201,23 @@ Complete equivalence classes
 [ sum::return#0 ]
 [ main::$0 ]
 [ sum::return#1 ]
-Allocated zp[1]:2 [ sum::b#0 ]
-Allocated zp[1]:3 [ sum::return#1 ]
-Allocated zp[1]:4 [ sum::return#0 ]
-Allocated zp[1]:5 [ main::$0 ]
-Allocated zp[1]:6 [ main::b#2 main::b#1 ]
-Allocated zp[1]:7 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ sum::b#0 ] // 112.0
+Allocated to zp[1]:003 (0x03) [ sum::return#1 ] // 37.33333333333333
+Allocated to zp[1]:004 (0x04) [ sum::return#0 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$0 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ main::b#2 main::b#1 ] // 21.214285714285715
+Allocated to zp[1]:007 (0x07) [ main::i#2 main::i#1 ] // 12.833333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:6 [ main::b#2 main::b#1 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::i#2 main::i#1 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ sum::b#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ sum::return#0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ sum::return#1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::b#2 main::b#1 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::i#2 main::i#1 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ sum::b#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ sum::return#0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ sum::return#1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [sum] 112: zp[1]:2 [ sum::b#0 ] 37.33: zp[1]:3 [ sum::return#1 ] 22: zp[1]:4 [ sum::return#0 ] 
-Uplift Scope [main] 22: zp[1]:5 [ main::$0 ] 21.21: zp[1]:6 [ main::b#2 main::b#1 ] 12.83: zp[1]:7 [ main::i#2 main::i#1 ] 
+Uplift Scope [sum] 112: zp[1]:002 (0x02) [ sum::b#0 ] 37.33: zp[1]:003 (0x03) [ sum::return#1 ] 22: zp[1]:004 (0x04) [ sum::return#0 ] 
+Uplift Scope [main] 22: zp[1]:005 (0x05) [ main::$0 ] 21.21: zp[1]:006 (0x06) [ main::b#2 main::b#1 ] 12.83: zp[1]:007 (0x07) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [sum] best 644 combination reg byte a [ sum::b#0 ] reg byte a [ sum::return#1 ] reg byte a [ sum::return#0 ] 
@@ -182,10 +225,6 @@ Uplifting [main] best 394 combination reg byte a [ main::$0 ] reg byte y [ main:
 Uplifting [] best 394 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/* Tests that block comments are compiled correctly
- * Has a bunch of comments that will be moved into the generated ASM
- */
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-comments-block.prg", type="prg", segments="Program"]
@@ -195,15 +234,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/* Tests that block comments are compiled correctly
+ * Has a bunch of comments that will be moved into the generated ASM
+ */
+  // Global constants and variables
+  // constants
   // One of the bytes used for addition
-  .const a = 'a'
+  .label a = 'a'
   // The C64 screen
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 /* The program entry point */
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -244,6 +296,8 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 /** Adds up two bytes and returns the result
  * a - the first byte
@@ -252,6 +306,9 @@ main: {
  */
 // __register(A) char sum(char a, __register(A) char b)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     // [11] sum::return#1 = a + sum::b#0 -- vbuaa=vbuc1_plus_vbuaa 
     // calculate the sum
     clc
@@ -262,7 +319,8 @@ sum: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -282,6 +340,22 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char a = 'a'
+char main::$0 // reg byte a 22.0
+char main::b
+char main::b#1 // reg byte y 16.5
+char main::b#2 // reg byte y 4.714285714285714
+char main::i
+char main::i#1 // reg byte x 7.333333333333333
+char main::i#2 // reg byte x 5.5
+char sum::a
+char sum::b
+char sum::b#0 // reg byte a 112.0
+char sum::r
+char sum::return
+char sum::return#0 // reg byte a 22.0
+char sum::return#1 // reg byte a 37.33333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -289,10 +363,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 271
 
-  // File Comments
-/* Tests that block comments are compiled correctly
- * Has a bunch of comments that will be moved into the generated ASM
- */
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-comments-block.prg", type="prg", segments="Program"]
@@ -302,15 +372,28 @@ Score: 271
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/* Tests that block comments are compiled correctly
+ * Has a bunch of comments that will be moved into the generated ASM
+ */
+  // Global constants and variables
+  // constants
   // One of the bytes used for addition
-  .const a = 'a'
+  .label a = 'a'
   // The C64 screen
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 /* The program entry point */
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -348,6 +431,8 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // sum
 /** Adds up two bytes and returns the result
  * a - the first byte
@@ -356,6 +441,9 @@ main: {
  */
 // __register(A) char sum(char a, __register(A) char b)
 sum: {
+    // constants
+    // variables
+    // variables-zero-page
     // byte r = a+b
     // [11] sum::return#1 = a + sum::b#0 -- vbuaa=vbuc1_plus_vbuaa 
     // calculate the sum
@@ -366,10 +454,21 @@ sum: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+char main::b#1 // reg byte y 16.5
+char main::b#2 // reg byte y 4.714285714285714
+char main::i#1 // reg byte x 7.333333333333333
+char main::i#2 // reg byte x 5.5
+char sum::b#0 // reg byte a 112.0
+char sum::return#0 // reg byte a 22.0
+char sum::return#1 // reg byte a 37.33333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

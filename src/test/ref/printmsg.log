@@ -156,6 +156,97 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char msg[] = "hello world! "
+__constant char msg2[] = "hello c64! "
+__constant char msg3[] = "hello 2017! "
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char *print_char_cursor
+char *print_char_cursor#0
+char *print_char_cursor#1
+char *print_char_cursor#10
+char *print_char_cursor#11
+char *print_char_cursor#12
+char *print_char_cursor#13
+char *print_char_cursor#14
+char *print_char_cursor#15
+char *print_char_cursor#16
+char *print_char_cursor#17
+char *print_char_cursor#18
+char *print_char_cursor#19
+char *print_char_cursor#2
+char *print_char_cursor#20
+char *print_char_cursor#21
+char *print_char_cursor#22
+char *print_char_cursor#23
+char *print_char_cursor#24
+char *print_char_cursor#25
+char *print_char_cursor#26
+char *print_char_cursor#27
+char *print_char_cursor#28
+char *print_char_cursor#29
+char *print_char_cursor#3
+char *print_char_cursor#30
+char *print_char_cursor#31
+char *print_char_cursor#32
+char *print_char_cursor#33
+char *print_char_cursor#34
+char *print_char_cursor#35
+char *print_char_cursor#36
+char *print_char_cursor#4
+char *print_char_cursor#5
+char *print_char_cursor#6
+char *print_char_cursor#7
+char *print_char_cursor#8
+char *print_char_cursor#9
+char *print_line_cursor
+char *print_line_cursor#0
+char *print_line_cursor#1
+char *print_line_cursor#10
+char *print_line_cursor#11
+char *print_line_cursor#12
+char *print_line_cursor#13
+char *print_line_cursor#14
+char *print_line_cursor#15
+char *print_line_cursor#16
+char *print_line_cursor#17
+char *print_line_cursor#18
+char *print_line_cursor#19
+char *print_line_cursor#2
+char *print_line_cursor#20
+char *print_line_cursor#21
+char *print_line_cursor#22
+char *print_line_cursor#23
+char *print_line_cursor#3
+char *print_line_cursor#4
+char *print_line_cursor#5
+char *print_line_cursor#6
+char *print_line_cursor#7
+char *print_line_cursor#8
+char *print_line_cursor#9
+char *print_ln::$0
+bool print_ln::$1
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+bool print_str::$1
+char *print_str::str
+char *print_str::str#0
+char *print_str::str#1
+char *print_str::str#2
+char *print_str::str#3
+char *print_str::str#4
+char *print_str::str#5
+char *print_str::str#6
+char *print_str::str#7
 
 Adding number conversion cast (unumber) 0 in print_str::$1 = 0 != *print_str::str#4
 Adding number conversion cast (unumber) $28 in print_ln::$0 = print_line_cursor#9 + $28
@@ -241,6 +332,8 @@ Adding NOP phi() at start of print_ln::@2
 CALL GRAPH
 Calls in [main] to print_str:1 print_ln:3 print_str:5 print_ln:7 print_str:9 print_ln:11 
 Calls in [print_str] to print_char:21 
+Calls in [print_ln] to 
+Calls in [print_char] to 
 
 Created 6 initial phi equivalence classes
 Not coalescing [4] print_char_cursor#37 = print_line_cursor#0
@@ -338,6 +431,23 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
+char print_char::ch
+char print_char::ch#0 // 1102.0
+char *print_char_cursor
+char *print_char_cursor#1 // 147.66666666666669
+char *print_char_cursor#21 // 275.5
+char *print_char_cursor#36 // 15.0
+char *print_char_cursor#37 // 4.0
+char *print_char_cursor#38 // 4.0
+char *print_line_cursor
+char *print_line_cursor#0 // 28.272727272727273
+char *print_line_cursor#18 // 15.0
+char *print_line_cursor#9 // 213.0
+char *print_screen
+char *print_str::str
+char *print_str::str#0 // 202.0
+char *print_str::str#4 // 103.75
+char *print_str::str#7 // 11.0
 
 Initial phi equivalence classes
 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
@@ -349,10 +459,10 @@ Complete equivalence classes
 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
 [ print_char::ch#0 ]
-Allocated zp[1]:2 [ print_char::ch#0 ]
-Allocated zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
-Allocated zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
-Allocated zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+Allocated to zp[1]:002 (0x02) [ print_char::ch#0 ] // 1102.0
+Allocated to zp[2]:003 (0x03) [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] // 446.1666666666667
+Allocated to zp[2]:005 (0x05) [ print_str::str#4 print_str::str#7 print_str::str#0 ] // 316.75
+Allocated to zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] // 256.27272727272725
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] print_char_cursor#37 = print_line_cursor#0 [ print_char_cursor#37 print_line_cursor#0 ] (  [ print_char_cursor#37 print_line_cursor#0 ] { { print_char_cursor#36 = print_char_cursor#37 } }  ) always clobbers reg byte a 
 Statement [8] print_char_cursor#38 = print_line_cursor#0 [ print_line_cursor#0 print_char_cursor#38 ] (  [ print_line_cursor#0 print_char_cursor#38 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte a 
@@ -361,35 +471,30 @@ Statement [17] print_char::ch#0 = *print_str::str#4 [ print_str::str#4 print_cha
 Statement [22] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#1 ] ( print_ln:3 [ print_line_cursor#0 print_char_cursor#1 ] { }  print_ln:7 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  print_ln:11 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  ) always clobbers reg byte a 
 Statement [23] if(print_line_cursor#0<print_char_cursor#1) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#1 ] ( print_ln:3 [ print_line_cursor#0 print_char_cursor#1 ] { }  print_ln:7 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  print_ln:11 [ print_line_cursor#0 print_char_cursor#1 ] { { print_line_cursor#0 = print_line_cursor#18 } }  ) always clobbers reg byte a 
 Statement [25] *print_char_cursor#1 = print_char::ch#0 [ print_char_cursor#1 ] ( print_str:1::print_char:18 [ print_str::str#4 print_char_cursor#1 ] { }  print_str:5::print_char:18 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#37 } }  print_str:9::print_char:18 [ print_line_cursor#0 print_str::str#4 print_char_cursor#1 ] { { print_char_cursor#36 = print_char_cursor#38 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] : zp[2]:5 , 
-Potential registers zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] : zp[2]:3 , 
-Potential registers zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] : zp[2]:7 , 
-Potential registers zp[1]:2 [ print_char::ch#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ print_str::str#4 print_str::str#7 print_str::str#0 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:003 (0x03) [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] : zp[2]:007 (0x07) , 
+Potential registers zp[1]:002 (0x02) [ print_char::ch#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char] 1,102: zp[1]:2 [ print_char::ch#0 ] 
-Uplift Scope [] 446.17: zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] 256.27: zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 
-Uplift Scope [print_str] 316.75: zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
+Uplift Scope [print_char] 1,102: zp[1]:002 (0x02) [ print_char::ch#0 ] 
+Uplift Scope [] 446.17: zp[2]:003 (0x03) [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] 256.27: zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 
+Uplift Scope [print_str] 316.75: zp[2]:005 (0x05) [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
 Uplift Scope [main] 
 
 Uplifting [print_char] best 1105 combination reg byte a [ print_char::ch#0 ] 
-Uplifting [] best 1105 combination zp[2]:3 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] zp[2]:7 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 
-Uplifting [print_str] best 1105 combination zp[2]:5 [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
+Uplifting [] best 1105 combination zp[2]:003 (0x03) [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] zp[2]:007 (0x07) [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] 
+Uplifting [print_str] best 1105 combination zp[2]:005 (0x05) [ print_str::str#4 print_str::str#7 print_str::str#0 ] 
 Uplifting [print_ln] best 1105 combination 
 Uplifting [RADIX] best 1105 combination 
 Uplifting [main] best 1105 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
-Allocated (was zp[2]:5) zp[2]:4 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
-Allocated (was zp[2]:7) zp[2]:6 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ] // 446.1666666666667
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ print_str::str#4 print_str::str#7 print_str::str#0 ] // 316.75
+Re-allocated zp[2]:007 (0x07) to zp[2]:006 (0x06) [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ] // 256.27272727272725
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="printmsg.prg", type="prg", segments="Program"]
@@ -399,13 +504,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
   .label print_line_cursor = 6
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print_str
     // [13] phi from main to print_str [phi:main->print_str]
   print_str_from_main:
@@ -496,10 +615,15 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(4) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 4
     // [14] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   __b1_from_print_str:
@@ -536,9 +660,15 @@ print_str: {
   !:
     jmp __b1_from___b3
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [21] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
   __b1_from_print_ln:
   __b1_from___b1:
@@ -569,10 +699,15 @@ print_ln: {
     // [24] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [25] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -587,14 +722,17 @@ print_char: {
     // [27] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg: .text "hello world! "
   .byte 0
+.segment Data
   msg2: .text "hello c64! "
   .byte 0
+.segment Data
   msg3: .text "hello 2017! "
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -640,6 +778,31 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char msg[] = "hello world! "
+__constant char msg2[] = "hello c64! "
+__constant char msg3[] = "hello 2017! "
+char print_char::ch
+char print_char::ch#0 // reg byte a 1102.0
+char *print_char_cursor
+char *print_char_cursor#1 // print_char_cursor zp[2]:002 (0x02) 147.66666666666669
+char *print_char_cursor#21 // print_char_cursor zp[2]:002 (0x02) 275.5
+char *print_char_cursor#36 // print_char_cursor zp[2]:002 (0x02) 15.0
+char *print_char_cursor#37 // print_char_cursor zp[2]:002 (0x02) 4.0
+char *print_char_cursor#38 // print_char_cursor zp[2]:002 (0x02) 4.0
+char *print_line_cursor
+char *print_line_cursor#0 // print_line_cursor zp[2]:006 (0x06) 28.272727272727273
+char *print_line_cursor#18 // print_line_cursor zp[2]:006 (0x06) 15.0
+char *print_line_cursor#9 // print_line_cursor zp[2]:006 (0x06) 213.0
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+char *print_str::str
+char *print_str::str#0 // str zp[2]:004 (0x04) 202.0
+char *print_str::str#4 // str zp[2]:004 (0x04) 103.75
+char *print_str::str#7 // str zp[2]:004 (0x04) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -647,11 +810,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 934
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="printmsg.prg", type="prg", segments="Program"]
@@ -661,13 +819,27 @@ Score: 934
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   .label print_char_cursor = 2
   .label print_line_cursor = 6
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print_str(msg)
     // [1] call print_str
     // [13] phi from main to print_str [phi:main->print_str]
@@ -744,10 +916,15 @@ main: {
     // [12] return 
     rts
 }
+  // code segment
+.segment Code
   // print_str
 // Print a zero-terminated string
 // void print_str(__zp(4) char *str)
 print_str: {
+    // constants
+    // variables
+    // variables-zero-page
     .label str = 4
     // [14] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
     // [14] phi print_char_cursor#1 = print_char_cursor#36 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
@@ -781,9 +958,15 @@ print_str: {
   !:
     jmp __b1
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [21] phi from print_ln print_ln::@1 to print_ln::@1 [phi:print_ln/print_ln::@1->print_ln::@1]
     // [21] phi print_line_cursor#9 = print_line_cursor#18 [phi:print_ln/print_ln::@1->print_ln::@1#0] -- register_copy 
     // print_ln::@1
@@ -812,10 +995,15 @@ print_ln: {
     // [24] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [25] *print_char_cursor#1 = print_char::ch#0 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -831,20 +1019,37 @@ print_char: {
     // [27] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   msg: .text "hello world! "
   .byte 0
+.segment Data
   msg2: .text "hello c64! "
   .byte 0
+.segment Data
   msg3: .text "hello 2017! "
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char print_char::ch#0 // reg byte a 1102.0
+char *print_char_cursor#1 // print_char_cursor zp[2]:002 (0x02) 147.66666666666669
+char *print_char_cursor#21 // print_char_cursor zp[2]:002 (0x02) 275.5
+char *print_char_cursor#36 // print_char_cursor zp[2]:002 (0x02) 15.0
+char *print_char_cursor#37 // print_char_cursor zp[2]:002 (0x02) 4.0
+char *print_char_cursor#38 // print_char_cursor zp[2]:002 (0x02) 4.0
+char *print_line_cursor#0 // print_line_cursor zp[2]:006 (0x06) 28.272727272727273
+char *print_line_cursor#18 // print_line_cursor zp[2]:006 (0x06) 15.0
+char *print_line_cursor#9 // print_line_cursor zp[2]:006 (0x06) 213.0
+char *print_str::str#0 // str zp[2]:004 (0x04) 202.0
+char *print_str::str#4 // str zp[2]:004 (0x04) 103.75
+char *print_str::str#7 // str zp[2]:004 (0x04) 11.0
 
-zp[2]:4 [ print_str::str#4 print_str::str#7 print_str::str#0 ]
-zp[2]:2 [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
-zp[2]:6 [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
+zp[2]:004 (0x04) [ print_str::str#4 print_str::str#7 print_str::str#0 ]
+zp[2]:002 (0x02) [ print_char_cursor#1 print_char_cursor#36 print_char_cursor#37 print_char_cursor#38 print_char_cursor#21 ]
+zp[2]:006 (0x06) [ print_line_cursor#9 print_line_cursor#18 print_line_cursor#0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

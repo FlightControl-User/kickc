@@ -50,6 +50,30 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char main::$0_x
+char main::$0_y
+__constant char * const main::SCREEN = (char *)$400
+char main::q_x
+char main::q_x#0
+char main::q_x#1
+char main::q_y
+char main::q_y#0
+char main::q_y#1
+__constant char point::p_x = 2
+__constant char point::p_y = 3
+struct Point point::return
+struct Point point::return#0
+struct Point point::return#1
+char point::return_x
+char point::return_x#0
+char point::return_x#1
+char point::return_x#2
+char point::return_x#3
+char point::return_y
+char point::return_y#0
+char point::return_y#1
+char point::return_y#2
+char point::return_y#3
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::q_x#1
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::q_y#1
@@ -104,6 +128,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of point
 CALL GRAPH
 Calls in [main] to point:1 
+Calls in [point] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -135,6 +160,11 @@ point::@return: scope:[point]  from point
 
 
 VARIABLE REGISTER WEIGHTS
+char main::q_x
+char main::q_y
+struct Point point::return
+char point::return_x
+char point::return_y
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -154,8 +184,6 @@ Uplifting [point] best 66 combination
 Uplifting [] best 66 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - struct return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-5.prg", type="prg", segments="Program"]
@@ -165,11 +193,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - struct return value
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] call point
     // [5] phi from main to point [phi:main->point]
   point_from_main:
@@ -189,17 +228,24 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // point
+// struct Point point()
 point: {
+    // constants
     .label p_x = 2
     .label p_y = 3
+    // variables
+    // variables-zero-page
     jmp __breturn
     // point::@return
   __breturn:
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -213,6 +259,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+char main::q_x
+char main::q_y
+__constant char point::p_x = 2
+__constant char point::p_y = 3
+struct Point point::return
+char point::return_x
+char point::return_y
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -220,8 +274,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 30
 
-  // File Comments
-// Minimal struct - struct return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-5.prg", type="prg", segments="Program"]
@@ -231,11 +283,22 @@ Score: 30
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - struct return value
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // point()
     // [1] call point
     // [5] phi from main to point [phi:main->point]
@@ -254,18 +317,27 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // point
+// struct Point point()
 point: {
+    // constants
     .label p_x = 2
     .label p_y = 3
+    // variables
+    // variables-zero-page
     // point::@return
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

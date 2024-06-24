@@ -29,6 +29,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_POINT_X = 0
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant char OFFSET_STRUCT_VECTOR_P = 0
+__constant char OFFSET_STRUCT_VECTOR_Q = 2
+__constant char * const SCREEN = (char *)$400
+__constant char SIZEOF_STRUCT_VECTOR = 4
+__loadstore struct Vector main::v
 
 Adding number conversion cast (unumber) 2 in *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_P+OFFSET_STRUCT_POINT_X) = 2
 Adding number conversion cast (unumber) 3 in *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_P+OFFSET_STRUCT_POINT_Y) = 3
@@ -86,6 +93,7 @@ Consolidated array index constant in *(SCREEN+2)
 Consolidated array index constant in *(SCREEN+3)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -110,12 +118,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore struct Vector main::v
 
 Initial phi equivalence classes
 Added variable main::v to live range equivalence class [ main::v ]
 Complete equivalence classes
 [ main::v ]
-Allocated zp[4]:2 [ main::v ]
+Allocated to zp[4]:002 (0x02) [ main::v ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::v) = memset(struct Vector, SIZEOF_STRUCT_VECTOR) [ main::v ] (  [ main::v ] { }  ) always clobbers reg byte a reg byte y 
 Statement [1] *((char *)(struct Point *)&main::v) = 2 [ main::v ] (  [ main::v ] { }  ) always clobbers reg byte a 
@@ -126,22 +135,20 @@ Statement [5] *SCREEN = *((char *)(struct Point *)&main::v) [ main::v ] (  [ mai
 Statement [6] *(SCREEN+1) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_POINT_Y) [ main::v ] (  [ main::v ] { }  ) always clobbers reg byte a 
 Statement [7] *(SCREEN+2) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q) [ main::v ] (  [ main::v ] { }  ) always clobbers reg byte a 
 Statement [8] *(SCREEN+3) = *((char *)(struct Point *)&main::v+OFFSET_STRUCT_VECTOR_Q+OFFSET_STRUCT_POINT_Y) [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[4]:2 [ main::v ] : zp[4]:2 , 
+Potential registers zp[4]:002 (0x02) [ main::v ] : zp[4]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [Point] 
 Uplift Scope [Vector] 
-Uplift Scope [main] 0: zp[4]:2 [ main::v ] 
+Uplift Scope [main] 0: zp[4]:002 (0x02) [ main::v ] 
 Uplift Scope [] 
 
 Uplifting [Point] best 70 combination 
 Uplifting [Vector] best 70 combination 
-Uplifting [main] best 70 combination zp[4]:2 [ main::v ] 
+Uplifting [main] best 70 combination zp[4]:002 (0x02) [ main::v ] 
 Uplifting [] best 70 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct with C-Standard behavior - struct containing struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-17.prg", type="prg", segments="Program"]
@@ -151,14 +158,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_VECTOR = 4
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const OFFSET_STRUCT_VECTOR_Q = 2
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - struct containing struct
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_VECTOR = 4
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label OFFSET_STRUCT_VECTOR_Q = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label v = 2
     // [0] *(&main::v) = memset(struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=_memset_vbuc2 
     ldy #SIZEOF_STRUCT_VECTOR
@@ -197,7 +215,8 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -206,6 +225,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_POINT_Y = 1
+__constant char OFFSET_STRUCT_VECTOR_Q = 2
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_STRUCT_VECTOR = 4
+__loadstore struct Vector main::v // zp[4]:002 (0x02)
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -213,8 +237,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 67
 
-  // File Comments
-// Minimal struct with C-Standard behavior - struct containing struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-17.prg", type="prg", segments="Program"]
@@ -224,14 +246,25 @@ Score: 67
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_VECTOR = 4
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const OFFSET_STRUCT_VECTOR_Q = 2
+  // start-assembler
+  // File Comments
+// Minimal struct with C-Standard behavior - struct containing struct
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_VECTOR = 4
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label OFFSET_STRUCT_VECTOR_Q = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label v = 2
     // __ma struct Vector v
     // [0] *(&main::v) = memset(struct Vector, SIZEOF_STRUCT_VECTOR) -- _deref_pssc1=_memset_vbuc2 
@@ -278,11 +311,15 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore struct Vector main::v // zp[4]:002 (0x02)
 
-zp[4]:2 [ main::v ]
+zp[4]:002 (0x02) [ main::v ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

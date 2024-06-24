@@ -6,34 +6,82 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
+    // File Comments
+  // Global constants and variables
+
+    // constants
   .label KERNEL_IRQ = $314
   .label BG_COLOR = $d020
+
+    // variables
+
   .label col = 2
+    // code segment
 .segment Code
-__start: {
-    // volatile byte col = 0
-    lda #0
-    sta.z col
-    jsr main
-    rts
-}
-irq: {
-    // asm
-    lda $dc0d
-    // *BG_COLOR = col
-    lda.z col
-    sta BG_COLOR
-    // }
-    jmp $ea81
-}
+  // main
+// void main()
 main: {
-    // *KERNEL_IRQ = &irq
-    lda #<irq
-    sta KERNEL_IRQ
-    lda #>irq
-    sta KERNEL_IRQ+1
-  __b1:
-    // col++;
-    inc.z col
-    jmp __b1
+
+    // constants
+
+    // variables
+
+    // [8] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
+  lda #<irq
+  sta KERNEL_IRQ
+  lda #>irq
+  sta KERNEL_IRQ+1
+  // main::@1
+__b1:
+  // [9] col = ++ col -- vbuz1=_inc_vbuz1 
+  inc.z col
+  jmp __b1
 }
+
+    // code segment
+.segment Code
+  // irq
+// void irq()
+irq: {
+
+    // constants
+
+    // variables
+
+    // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
+  // asm { lda$dc0d  }
+  lda $dc0d
+  // [6] *BG_COLOR = col -- _deref_pbuc1=vbuz1 
+  lda.z col
+  sta BG_COLOR
+  // irq::@return
+  // [7] return 
+  // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
+  jmp $ea81
+}
+
+    // code segment
+.segment Code
+  // __start
+// void __start()
+__start: {
+
+    // constants
+
+    // variables
+
+    // __start::__init1
+  // [1] col = 0 -- vbuz1=vbuc1 
+  lda #0
+  sta.z col
+  // [2] phi from __start::__init1 to __start::@1 [phi:__start::__init1->__start::@1]
+  // __start::@1
+  // [3] call main
+  jsr main
+  // __start::@return
+  // [4] return 
+  rts
+}
+
+    // File Data Internal or Ignore
+

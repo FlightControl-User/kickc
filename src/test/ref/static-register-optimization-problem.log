@@ -34,6 +34,18 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+int main::i
+int main::i#0
+int main::i#1
+int main::i#2
+int main::i#3
+int main::lasti
+int main::lasti#0
+int main::lasti#1
+int main::lasti#2
+int main::lasti#3
+__constant char *main::screen = (char *)$400
 
 Adding number conversion cast (snumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -71,6 +83,7 @@ Alias candidate removed (phi-usage) main::lasti#1 = main::i#2
 Alias candidate removed (phi-usage) main::lasti#1 = main::i#2 
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -101,6 +114,13 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::$1 // 22.0
+int main::i
+int main::i#1 // 22.0
+int main::i#2 // 11.0
+int main::lasti
+int main::lasti#1 // 11.0
+int main::lasti#2 // 3.6666666666666665
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -110,29 +130,26 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::lasti#2 main::lasti#1 ]
 [ main::$1 ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::$1 ]
-Allocated zp[2]:6 [ main::lasti#2 main::lasti#1 ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 33.0
+Allocated to zp[2]:004 (0x04) [ main::$1 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::lasti#2 main::lasti#1 ] // 14.666666666666666
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::i#2<$a) goto main::@2 [ main::i#2 main::lasti#2 ] (  [ main::i#2 main::lasti#2 ] { }  ) always clobbers reg byte a 
 Statement [4] main::$1 = main::screen + main::i#2 [ main::i#2 main::lasti#2 main::$1 ] (  [ main::i#2 main::lasti#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [5] *main::$1 = (char)main::lasti#2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] main::lasti#1 = main::i#2 [ main::i#2 main::lasti#1 ] (  [ main::i#2 main::lasti#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ main::lasti#2 main::lasti#1 ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ main::$1 ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ main::lasti#2 main::lasti#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ main::$1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::$1 ] 14.67: zp[2]:6 [ main::lasti#2 main::lasti#1 ] 
+Uplift Scope [main] 33: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::$1 ] 14.67: zp[2]:006 (0x06) [ main::lasti#2 main::lasti#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1031 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$1 ] zp[2]:6 [ main::lasti#2 main::lasti#1 ] 
+Uplifting [main] best 1031 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::$1 ] zp[2]:006 (0x06) [ main::lasti#2 main::lasti#1 ] 
 Uplifting [] best 1031 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// https://gitlab.com/camelot/kickc/issues/336
-// ASM Static Register Value analysis erronously believes >-1 == 0
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-register-optimization-problem.prg", type="prg", segments="Program"]
@@ -142,11 +159,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/issues/336
+// ASM Static Register Value analysis erronously believes >-1 == 0
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label lasti = 6
     .label i = 2
     .label main__1 = 4
@@ -210,7 +239,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -225,6 +255,14 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char *main::$1 // zp[2]:004 (0x04) 22.0
+int main::i
+int main::i#1 // i zp[2]:002 (0x02) 22.0
+int main::i#2 // i zp[2]:002 (0x02) 11.0
+int main::lasti
+int main::lasti#1 // lasti zp[2]:006 (0x06) 11.0
+int main::lasti#2 // lasti zp[2]:006 (0x06) 3.6666666666666665
+__constant char *main::screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -232,9 +270,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 931
 
-  // File Comments
-// https://gitlab.com/camelot/kickc/issues/336
-// ASM Static Register Value analysis erronously believes >-1 == 0
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="static-register-optimization-problem.prg", type="prg", segments="Program"]
@@ -244,11 +279,23 @@ Score: 931
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/issues/336
+// ASM Static Register Value analysis erronously believes >-1 == 0
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label lasti = 6
     .label i = 2
     .label main__1 = 4
@@ -310,13 +357,21 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::$1 // zp[2]:004 (0x04) 22.0
+int main::i#1 // i zp[2]:002 (0x02) 22.0
+int main::i#2 // i zp[2]:002 (0x02) 11.0
+int main::lasti#1 // lasti zp[2]:006 (0x06) 11.0
+int main::lasti#2 // lasti zp[2]:006 (0x06) 3.6666666666666665
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:6 [ main::lasti#2 main::lasti#1 ]
-zp[2]:4 [ main::$1 ]
+zp[2]:002 (0x02) [ main::i#2 main::i#1 ]
+zp[2]:006 (0x06) [ main::lasti#2 main::lasti#1 ]
+zp[2]:004 (0x04) [ main::$1 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

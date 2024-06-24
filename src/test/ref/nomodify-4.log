@@ -36,6 +36,11 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+const char print::c
+const char print::c#0
+const char print::c#1
+const char print::c#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -57,6 +62,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print:1 print:3 
+Calls in [print] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -90,17 +96,19 @@ print::@return: scope:[print]  from print
 
 
 VARIABLE REGISTER WEIGHTS
+const char print::c
+const char print::c#2 // 11.0
 
 Initial phi equivalence classes
 [ print::c#2 ]
 Complete equivalence classes
 [ print::c#2 ]
-Allocated zp[1]:2 [ print::c#2 ]
+Allocated to zp[1]:002 (0x02) [ print::c#2 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ print::c#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ print::c#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print] 11: zp[1]:2 [ print::c#2 ] 
+Uplift Scope [print] 11: zp[1]:002 (0x02) [ print::c#2 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
@@ -109,8 +117,6 @@ Uplifting [main] best 41 combination
 Uplifting [] best 41 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that a nomodify parameter works
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="nomodify-4.prg", type="prg", segments="Program"]
@@ -120,11 +126,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that a nomodify parameter works
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print
     // [5] phi from main to print [phi:main->print]
   print_from_main:
@@ -148,9 +165,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__register(A) const char c)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] *SCREEN = print::c#2 -- _deref_pbuc1=vbuaa 
     sta SCREEN
     jmp __breturn
@@ -159,7 +181,8 @@ print: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -176,6 +199,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+const char print::c
+const char print::c#2 // reg byte a 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -183,8 +209,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 32
 
-  // File Comments
-// Test that a nomodify parameter works
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="nomodify-4.prg", type="prg", segments="Program"]
@@ -194,11 +218,22 @@ Score: 32
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that a nomodify parameter works
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print('a')
     // [1] call print
     // [5] phi from main to print [phi:main->print]
@@ -218,9 +253,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print
 // void print(__register(A) const char c)
 print: {
+    // constants
+    // variables
+    // variables-zero-page
     // *SCREEN = c
     // [6] *SCREEN = print::c#2 -- _deref_pbuc1=vbuaa 
     sta SCREEN
@@ -229,10 +269,14 @@ print: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+const char print::c#2 // reg byte a 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

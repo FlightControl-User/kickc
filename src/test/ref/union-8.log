@@ -64,6 +64,30 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_UNION_DATA_B = 0
+__constant char OFFSET_UNION_DATA_W = 0
+__constant char * const SCREEN = (char *)$400
+unsigned int data::i
+unsigned int data::i#0
+unsigned int data::i#1
+unsigned int data::i#2
+__loadstore union Data data::return
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#2
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+__loadstore union Data main::d1
+__loadstore union Data main::d2
 
 Adding number conversion cast (unumber) $1234 in data::i#0 = $1234
 Adding number conversion cast (unumber) $5678 in data::i#1 = $5678
@@ -131,6 +155,7 @@ Removing C-classic struct-unwound assignment main::d2 = struct-unwound {*(&main:
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to data:1 data:4 
+Calls in [data] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -167,6 +192,12 @@ data::@return: scope:[data]  from data
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int data::i
+unsigned int data::i#2 // 11.0
+__loadstore union Data data::return
+char idx
+__loadstore union Data main::d1
+__loadstore union Data main::d2
 
 Initial phi equivalence classes
 [ data::i#2 ]
@@ -178,35 +209,33 @@ Complete equivalence classes
 [ main::d1 ]
 [ main::d2 ]
 [ data::return ]
-Allocated zp[2]:2 [ data::i#2 ]
-Allocated zp[2]:4 [ main::d1 ]
-Allocated zp[2]:6 [ main::d2 ]
-Allocated zp[2]:8 [ data::return ]
+Allocated to zp[2]:002 (0x02) [ data::i#2 ] // 11.0
+Allocated to zp[2]:004 (0x04) [ main::d1 ] // 0.0
+Allocated to zp[2]:006 (0x06) [ main::d2 ] // 0.0
+Allocated to zp[2]:008 (0x08) [ data::return ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] *(&main::d1) = memcpy(*(&data::return), union Data, SIZEOF_UNION_DATA) [ main::d1 data::return main::d2 ] (  [ main::d1 data::return main::d2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [3] *SCREEN = *((char *)&main::d1) [ data::return main::d2 ] (  [ data::return main::d2 ] { }  ) always clobbers reg byte a 
 Statement [5] *(&main::d2) = memcpy(*(&data::return), union Data, SIZEOF_UNION_DATA) [ main::d2 ] (  [ main::d2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [6] *(SCREEN+1) = *((char *)&main::d2) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *((unsigned int *)&data::return) = data::i#2 [ data::return ] ( data:1 [ main::d1 main::d2 data::return ] { }  data:4 [ main::d2 data::return ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ data::i#2 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::d1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ main::d2 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ data::return ] : zp[2]:8 , 
+Potential registers zp[2]:002 (0x02) [ data::i#2 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::d1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ main::d2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ data::return ] : zp[2]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [data] 11: zp[2]:2 [ data::i#2 ] 0: zp[2]:8 [ data::return ] 
+Uplift Scope [data] 11: zp[2]:002 (0x02) [ data::i#2 ] 0: zp[2]:008 (0x08) [ data::return ] 
 Uplift Scope [Data] 
-Uplift Scope [main] 0: zp[2]:4 [ main::d1 ] 0: zp[2]:6 [ main::d2 ] 
+Uplift Scope [main] 0: zp[2]:004 (0x04) [ main::d1 ] 0: zp[2]:006 (0x06) [ main::d2 ] 
 Uplift Scope [] 
 
-Uplifting [data] best 114 combination zp[2]:2 [ data::i#2 ] zp[2]:8 [ data::return ] 
+Uplifting [data] best 114 combination zp[2]:002 (0x02) [ data::i#2 ] zp[2]:008 (0x08) [ data::return ] 
 Uplifting [Data] best 114 combination 
-Uplifting [main] best 114 combination zp[2]:4 [ main::d1 ] zp[2]:6 [ main::d2 ] 
+Uplifting [main] best 114 combination zp[2]:004 (0x04) [ main::d1 ] zp[2]:006 (0x06) [ main::d2 ] 
 Uplifting [] best 114 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal union with C-Standard behavior - union return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-8.prg", type="prg", segments="Program"]
@@ -216,12 +245,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_DATA = 2
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union return value
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label d1 = 4
     .label d2 = 6
     // [1] call data
@@ -274,9 +314,14 @@ main: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // data
 // __zp(8) union Data data(__zp(2) unsigned int i)
 data: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 8
     .label i = 2
     // [9] *((unsigned int *)&data::return) = data::i#2 -- _deref_pwuc1=vwuz1 
@@ -290,7 +335,8 @@ data: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -307,6 +353,14 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char SIZEOF_UNION_DATA = 2
+unsigned int data::i
+unsigned int data::i#2 // i zp[2]:002 (0x02) 11.0
+__loadstore union Data data::return // zp[2]:008 (0x08)
+char idx
+__loadstore union Data main::d1 // zp[2]:004 (0x04)
+__loadstore union Data main::d2 // zp[2]:006 (0x06)
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -314,8 +368,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 102
 
-  // File Comments
-// Minimal union with C-Standard behavior - union return value
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-8.prg", type="prg", segments="Program"]
@@ -325,12 +377,23 @@ Score: 102
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNION_DATA = 2
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union return value
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNION_DATA = 2
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label d1 = 4
     .label d2 = 6
     // union Data d1 = data(0x1234)
@@ -382,9 +445,14 @@ main: {
     // [7] return 
     rts
 }
+  // code segment
+.segment Code
   // data
 // __zp(8) union Data data(__zp(2) unsigned int i)
 data: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 8
     .label i = 2
     // return { i };
@@ -398,14 +466,21 @@ data: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int data::i#2 // i zp[2]:002 (0x02) 11.0
+__loadstore union Data data::return // zp[2]:008 (0x08)
+__loadstore union Data main::d1 // zp[2]:004 (0x04)
+__loadstore union Data main::d2 // zp[2]:006 (0x06)
 
-zp[2]:2 [ data::i#2 ]
-zp[2]:4 [ main::d1 ]
-zp[2]:6 [ main::d2 ]
-zp[2]:8 [ data::return ]
+zp[2]:002 (0x02) [ data::i#2 ]
+zp[2]:004 (0x04) [ main::d1 ]
+zp[2]:006 (0x06) [ main::d2 ]
+zp[2]:008 (0x08) [ data::return ]
 
 Maximum zeropage register consumed: 8 (0x8)
+
+

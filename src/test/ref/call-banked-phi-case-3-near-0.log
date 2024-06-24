@@ -71,6 +71,39 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+char add::$0
+char add::a
+char add::a#0
+char add::a#1
+char add::b
+char add::b#0
+char add::b#1
+char add::return
+char add::return#0
+char add::return#1
+char add::return#2
+char add::return#3
+char add::return#4
+char main::$0
+char main::$1
+char plus::$0
+char plus::a
+char plus::a#0
+char plus::a#1
+char plus::a#2
+char plus::b
+char plus::b#0
+char plus::b#1
+char plus::b#2
+char plus::return
+char plus::return#0
+char plus::return#1
+char plus::return#2
+char plus::return#3
+char plus::return#4
+char plus::return#5
+char plus::return#6
 
 Adding number conversion cast (unumber) 7 in plus::b#0 = 7
 Adding number conversion cast (unumber) 0 in SCREEN[0] = main::$0
@@ -127,6 +160,7 @@ Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to plus:1 plus:5 
 Calls in [plus] to add:13 
+Calls in [add] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -180,6 +214,23 @@ add::@return: scope:[add]  from add
 
 
 VARIABLE REGISTER WEIGHTS
+char add::a
+char add::a#0 // 56.0
+char add::b
+char add::b#0 // 112.0
+char add::return
+char add::return#0 // 22.0
+char add::return#1 // 37.33333333333333
+char main::$0 // 4.0
+char main::$1 // 4.0
+char plus::a
+char plus::a#2 // 11.0
+char plus::b
+char plus::b#2 // 5.5
+char plus::return
+char plus::return#0 // 4.0
+char plus::return#1 // 4.0
+char plus::return#2 // 3.75
 
 Initial phi equivalence classes
 [ plus::a#2 ]
@@ -205,56 +256,72 @@ Complete equivalence classes
 [ add::return#0 ]
 [ plus::return#2 ]
 [ add::return#1 ]
-Allocated zp[1]:2 [ add::b#0 ]
-Allocated zp[1]:3 [ add::a#0 ]
-Allocated zp[1]:4 [ add::return#1 ]
-Allocated zp[1]:5 [ add::return#0 ]
-Allocated zp[1]:6 [ plus::a#2 ]
-Allocated zp[1]:7 [ plus::b#2 ]
-Allocated zp[1]:8 [ plus::return#0 ]
-Allocated zp[1]:9 [ main::$0 ]
-Allocated zp[1]:10 [ plus::return#1 ]
-Allocated zp[1]:11 [ main::$1 ]
-Allocated zp[1]:12 [ plus::return#2 ]
+Allocated to zp[1]:002 (0x02) [ add::b#0 ] // 112.0
+Allocated to zp[1]:003 (0x03) [ add::a#0 ] // 56.0
+Allocated to zp[1]:004 (0x04) [ add::return#1 ] // 37.33333333333333
+Allocated to zp[1]:005 (0x05) [ add::return#0 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ plus::a#2 ] // 11.0
+Allocated to zp[1]:007 (0x07) [ plus::b#2 ] // 5.5
+Allocated to zp[1]:008 (0x08) [ plus::return#0 ] // 4.0
+Allocated to zp[1]:009 (0x09) [ main::$0 ] // 4.0
+Allocated to zp[1]:010 (0x0a) [ plus::return#1 ] // 4.0
+Allocated to zp[1]:011 (0x0b) [ main::$1 ] // 4.0
+Allocated to zp[1]:012 (0x0c) [ plus::return#2 ] // 3.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] call plus [ plus::return#2 ] (  [ plus::return#2 ] { { plus::return#0 = plus::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ plus::return#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ plus::return#2 ]
 Statement [5] call plus [ plus::return#2 ] (  [ plus::return#2 ] { { plus::return#1 = plus::return#2 } }  ) always clobbers reg byte a 
 Statement [17] add::return#1 = add::a#0 + add::b#0 [ add::return#1 ] ( plus:1::add:13 [ add::return#1 ] { { plus::return#0 = plus::return#2 } { add::a#0 = plus::a#2 } { add::b#0 = plus::b#2 } { add::return#0 = add::return#1 } }  plus:5::add:13 [ add::return#1 ] { { plus::return#1 = plus::return#2 } { add::a#0 = plus::a#2 } { add::b#0 = plus::b#2 } { add::return#0 = add::return#1 } }  ) always clobbers reg byte a 
 Statement [1] call plus [ plus::return#2 ] (  [ plus::return#2 ] { { plus::return#0 = plus::return#2 } }  ) always clobbers reg byte a 
 Statement [5] call plus [ plus::return#2 ] (  [ plus::return#2 ] { { plus::return#1 = plus::return#2 } }  ) always clobbers reg byte a 
 Statement [17] add::return#1 = add::a#0 + add::b#0 [ add::return#1 ] ( plus:1::add:13 [ add::return#1 ] { { plus::return#0 = plus::return#2 } { add::a#0 = plus::a#2 } { add::b#0 = plus::b#2 } { add::return#0 = add::return#1 } }  plus:5::add:13 [ add::return#1 ] { { plus::return#1 = plus::return#2 } { add::a#0 = plus::a#2 } { add::b#0 = plus::b#2 } { add::return#0 = add::return#1 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:6 [ plus::a#2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ plus::b#2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ plus::return#0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:9 [ main::$0 ] : zp[1]:9 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ plus::return#1 ] : zp[1]:10 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:11 [ main::$1 ] : zp[1]:11 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ add::a#0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ add::b#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ add::return#0 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:12 [ plus::return#2 ] : zp[1]:12 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ add::return#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ plus::a#2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ plus::b#2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ plus::return#0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:009 (0x09) [ main::$0 ] : zp[1]:009 (0x09) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ plus::return#1 ] : zp[1]:010 (0x0a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:011 (0x0b) [ main::$1 ] : zp[1]:011 (0x0b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ add::a#0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ add::b#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ add::return#0 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:012 (0x0c) [ plus::return#2 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ add::return#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [add] 112: zp[1]:2 [ add::b#0 ] 56: zp[1]:3 [ add::a#0 ] 37.33: zp[1]:4 [ add::return#1 ] 22: zp[1]:5 [ add::return#0 ] 
-Uplift Scope [plus] 11: zp[1]:6 [ plus::a#2 ] 5.5: zp[1]:7 [ plus::b#2 ] 4: zp[1]:8 [ plus::return#0 ] 4: zp[1]:10 [ plus::return#1 ] 3.75: zp[1]:12 [ plus::return#2 ] 
-Uplift Scope [main] 4: zp[1]:9 [ main::$0 ] 4: zp[1]:11 [ main::$1 ] 
+Uplift Scope [add] 112: zp[1]:002 (0x02) [ add::b#0 ] 56: zp[1]:003 (0x03) [ add::a#0 ] 37.33: zp[1]:004 (0x04) [ add::return#1 ] 22: zp[1]:005 (0x05) [ add::return#0 ] 
+Uplift Scope [plus] 11: zp[1]:006 (0x06) [ plus::a#2 ] 5.5: zp[1]:007 (0x07) [ plus::b#2 ] 4: zp[1]:008 (0x08) [ plus::return#0 ] 4: zp[1]:010 (0x0a) [ plus::return#1 ] 3.75: zp[1]:012 (0x0c) [ plus::return#2 ] 
+Uplift Scope [main] 4: zp[1]:009 (0x09) [ main::$0 ] 4: zp[1]:011 (0x0b) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [add] best 189 combination reg byte a [ add::b#0 ] zp[1]:3 [ add::a#0 ] reg byte a [ add::return#1 ] reg byte a [ add::return#0 ] 
+Uplifting [add] best 189 combination reg byte a [ add::b#0 ] zp[1]:003 (0x03) [ add::a#0 ] reg byte a [ add::return#1 ] reg byte a [ add::return#0 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [plus] best 161 combination reg byte a [ plus::a#2 ] reg byte x [ plus::b#2 ] reg byte a [ plus::return#0 ] reg byte a [ plus::return#1 ] zp[1]:12 [ plus::return#2 ] 
+Uplifting [plus] best 161 combination reg byte a [ plus::a#2 ] reg byte x [ plus::b#2 ] reg byte a [ plus::return#0 ] reg byte a [ plus::return#1 ] zp[1]:012 (0x0c) [ plus::return#2 ] 
 Limited combination testing to 100 combinations of 768 possible.
 Uplifting [main] best 149 combination reg byte a [ main::$0 ] reg byte a [ main::$1 ] 
 Uplifting [] best 149 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ add::a#0 ]
-Uplifting [add] best 149 combination zp[1]:3 [ add::a#0 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ plus::return#2 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ add::a#0 ]
+Uplifting [add] best 149 combination zp[1]:003 (0x03) [ add::a#0 ] 
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ plus::return#2 ]
 Uplifting [plus] best 146 combination reg byte x [ plus::return#2 ] 
-Allocated (was zp[1]:3) zp[1]:2 [ add::a#0 ]
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ add::a#0 ] // 56.0
 
 ASSEMBLER BEFORE OPTIMIZATION
+  // Upstart
+  .file                               [name="call-banked-phi-case-3-near-0.prg", type="prg", segments="Program"]
+.segmentdef Program                 [segments="Basic, Code, Data"]
+.segmentdef Basic                   [start=$0801]
+.segmentdef Code                    [start=$80d]
+.segmentdef Data                    [startAfter="Code"]
+.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
+.segment Basic
+:BasicUpstart(main)
+.segment Code
+.segment Data
+
+
+  // start-assembler
   // File Comments
 /**
  * @file call-banked-phi-case-3-near-0.c
@@ -283,26 +350,19 @@ ASSEMBLER BEFORE OPTIMIZATION
  *   - far = case #5 
  * 
  */
-  // Upstart
-  .file                               [name="call-banked-phi-case-3-near-0.prg", type="prg", segments="Program"]
-.segmentdef Program                 [segments="Basic, Code, Data"]
-.segmentdef Basic                   [start=$0801]
-.segmentdef Code                    [start=$80d]
-.segmentdef Data                    [startAfter="Code"]
-.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
-.segment Basic
-:BasicUpstart(main)
-.segment Code
-.segment Data
-
-
-  // Global Constants & labels
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call plus
     // [10] phi from main to plus [phi:main->plus]
   plus_from_main:
@@ -362,11 +422,15 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
 .segment RAM_Bank1
   // plus
 // __register(X) char plus(__register(A) char a, __register(X) char b)
 // __bank(cx16_ram, 1) 
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     // [11] add::a#0 = plus::a#2 -- vbuz1=vbuaa 
     sta.z add.a
     // [12] add::b#0 = plus::b#2 -- vbuaa=vbuxx 
@@ -385,10 +449,14 @@ plus: {
     // [16] return 
     rts
 }
+  // code segment
 .segment Code
   // add
 // __register(A) char add(__zp(2) char a, __register(A) char b)
 add: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     // [17] add::return#1 = add::a#0 + add::b#0 -- vbuaa=vbuz1_plus_vbuaa 
     clc
@@ -399,7 +467,8 @@ add: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -420,6 +489,24 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char add::a
+char add::a#0 // a zp[1]:002 (0x02) 56.0
+char add::b
+char add::b#0 // reg byte a 112.0
+char add::return
+char add::return#0 // reg byte a 22.0
+char add::return#1 // reg byte a 37.33333333333333
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+char plus::a
+char plus::a#2 // reg byte a 11.0
+char plus::b
+char plus::b#2 // reg byte x 5.5
+char plus::return
+char plus::return#0 // reg byte a 4.0
+char plus::return#1 // reg byte a 4.0
+char plus::return#2 // reg byte x 3.75
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -427,6 +514,22 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 128
 
+  // Upstart
+  .file                               [name="call-banked-phi-case-3-near-0.prg", type="prg", segments="Program"]
+.segmentdef Program                 [segments="Basic, Code, Data"]
+.segmentdef Basic                   [start=$0801]
+.segmentdef Code                    [start=$80d]
+.segmentdef Data                    [startAfter="Code"]
+.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
+.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
+.segment Basic
+:BasicUpstart(main)
+.segment Code
+.segment Data
+
+
+  // start-assembler
   // File Comments
 /**
  * @file call-banked-phi-case-3-near-0.c
@@ -455,26 +558,19 @@ Score: 128
  *   - far = case #5 
  * 
  */
-  // Upstart
-  .file                               [name="call-banked-phi-case-3-near-0.prg", type="prg", segments="Program"]
-.segmentdef Program                 [segments="Basic, Code, Data"]
-.segmentdef Basic                   [start=$0801]
-.segmentdef Code                    [start=$80d]
-.segmentdef Data                    [startAfter="Code"]
-.segmentdef RAM_Bank1               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef RAM_Bank2               [start=$A000, min=$A000, max=$BFFF, align=$100]
-.segmentdef ROM_Bank1               [start=$C000, min=$C000, max=$FFFF, align=$100]
-.segment Basic
-:BasicUpstart(main)
-.segment Code
-.segment Data
-
-
-  // Global Constants & labels
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // plus('0', 7)
     // [1] call plus
     // [10] phi from main to plus [phi:main->plus]
@@ -533,11 +629,15 @@ main: {
     // [9] return 
     rts
 }
+  // code segment
 .segment RAM_Bank1
   // plus
 // __register(X) char plus(__register(A) char a, __register(X) char b)
 // __bank(cx16_ram, 1) 
 plus: {
+    // constants
+    // variables
+    // variables-zero-page
     // add(a, b)
     // [11] add::a#0 = plus::a#2 -- vbuz1=vbuaa 
     sta.z add.a
@@ -554,10 +654,14 @@ plus: {
     // [16] return 
     rts
 }
+  // code segment
 .segment Code
   // add
 // __register(A) char add(__zp(2) char a, __register(A) char b)
 add: {
+    // constants
+    // variables
+    // variables-zero-page
     .label a = 2
     // a+b
     // [17] add::return#1 = add::a#0 + add::b#0 -- vbuaa=vbuz1_plus_vbuaa 
@@ -568,11 +672,25 @@ add: {
     // [18] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char add::a#0 // a zp[1]:002 (0x02) 56.0
+char add::b#0 // reg byte a 112.0
+char add::return#0 // reg byte a 22.0
+char add::return#1 // reg byte a 37.33333333333333
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+char plus::a#2 // reg byte a 11.0
+char plus::b#2 // reg byte x 5.5
+char plus::return#0 // reg byte a 4.0
+char plus::return#1 // reg byte a 4.0
+char plus::return#2 // reg byte x 3.75
 
-zp[1]:2 [ add::a#0 ]
+zp[1]:002 (0x02) [ add::a#0 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

@@ -27,6 +27,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+bool main::$0
+__loadstore volatile char main::i
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -46,6 +49,7 @@ Successful SSA optimization PassNCastSimplification
 Finalized unsigned number type (char) $b
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -67,30 +71,29 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile char main::i // 8.75
 
 Initial phi equivalence classes
 Added variable main::i to live range equivalence class [ main::i ]
 Complete equivalence classes
 [ main::i ]
-Allocated zp[1]:2 [ main::i ]
+Allocated to zp[1]:002 (0x02) [ main::i ] // 8.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::i = 0 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
 Statement asm { lda#'a' ldxi staSCREEN,x  } always clobbers reg byte a reg byte x 
 Statement [3] if(main::i!=$b) goto main::@1 [ main::i ] (  [ main::i ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i ] : zp[1]:2 , 
+Potential registers zp[1]:002 (0x02) [ main::i ] : zp[1]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 8.75: zp[1]:2 [ main::i ] 
+Uplift Scope [main] 8.75: zp[1]:002 (0x02) [ main::i ] 
 Uplift Scope [] 
 
-Uplifting [main] best 279 combination zp[1]:2 [ main::i ] 
+Uplifting [main] best 279 combination zp[1]:002 (0x02) [ main::i ] 
 Uplifting [] best 279 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i ]
-Uplifting [main] best 279 combination zp[1]:2 [ main::i ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i ]
+Uplifting [main] best 279 combination zp[1]:002 (0x02) [ main::i ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates how inline assembler referencing variables is automatically converted to __ma
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-refout-var.prg", type="prg", segments="Program"]
@@ -100,11 +103,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates how inline assembler referencing variables is automatically converted to __ma
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // [0] main::i = 0 -- vbuz1=vbuc1 
     lda #0
@@ -128,7 +142,8 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -138,6 +153,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore volatile char main::i // zp[1]:002 (0x02) 8.75
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -145,8 +162,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 246
 
-  // File Comments
-// Illustrates how inline assembler referencing variables is automatically converted to __ma
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-refout-var.prg", type="prg", segments="Program"]
@@ -156,11 +171,22 @@ Score: 246
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates how inline assembler referencing variables is automatically converted to __ma
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // for(byte i: 0..10)
     // [0] main::i = 0 -- vbuz1=vbuc1 
@@ -185,11 +211,15 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile char main::i // zp[1]:002 (0x02) 8.75
 
-zp[1]:2 [ main::i ]
+zp[1]:002 (0x02) [ main::i ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

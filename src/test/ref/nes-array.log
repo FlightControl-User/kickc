@@ -60,6 +60,36 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_INT = 2
+int foo::$0
+char foo::$1
+int foo::return
+int foo::return#0
+int foo::return#1
+int foo::return#2
+int foo::return#3
+int foo::return#4
+int foo::return#5
+int foo::return#6
+char foo::x
+char foo::x#0
+char foo::x#1
+char foo::x#2
+int *foo::y
+int *foo::y#0
+int *foo::y#1
+int *foo::y#2
+int main::$0
+int main::$1
+int *main::SCREEN
+int *main::SCREEN#0
+int *main::SCREEN#1
+int *main::SCREEN#2
+int *main::SCREEN#3
+int *main::SCREEN#4
+__loadstore volatile int main::y1
+__loadstore volatile int main::y2
+__constant int wow[4] = { (int)$cafe, (int)$babe, $1234, $5678 }
 
 Adding number conversion cast (unumber) 1 in foo::x#0 = 1
 Adding number conversion cast (unumber) 2 in foo::x#1 = 2
@@ -116,6 +146,7 @@ Finalized unsigned number type (char) 4
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
 Calls in [main] to foo:2 foo:6 
+Calls in [foo] to 
 
 Created 2 initial phi equivalence classes
 Coalesced down to 2 phi equivalence classes
@@ -156,6 +187,20 @@ foo::@return: scope:[foo]  from foo
 
 
 VARIABLE REGISTER WEIGHTS
+char foo::$1 // 22.0
+int foo::return
+int foo::return#0 // 3.75
+int foo::return#2 // 4.0
+int foo::return#3 // 4.0
+char foo::x
+char foo::x#2 // 11.0
+int *foo::y
+int *foo::y#2 // 5.5
+int main::$0 // 4.0
+int main::$1 // 4.0
+int *main::SCREEN
+__loadstore volatile int main::y1 // 20.0
+__loadstore volatile int main::y2 // 20.0
 
 Initial phi equivalence classes
 [ foo::x#2 ]
@@ -179,16 +224,16 @@ Complete equivalence classes
 [ main::$1 ]
 [ foo::$1 ]
 [ foo::return#0 ]
-Allocated zp[1]:2 [ foo::$1 ]
-Allocated zp[2]:3 [ main::y1 ]
-Allocated zp[2]:5 [ main::y2 ]
-Allocated zp[1]:7 [ foo::x#2 ]
-Allocated zp[2]:8 [ foo::y#2 ]
-Allocated zp[2]:10 [ foo::return#2 ]
-Allocated zp[2]:12 [ main::$0 ]
-Allocated zp[2]:14 [ foo::return#3 ]
-Allocated zp[2]:16 [ main::$1 ]
-Allocated zp[2]:18 [ foo::return#0 ]
+Allocated to zp[1]:002 (0x02) [ foo::$1 ] // 22.0
+Allocated to zp[2]:003 (0x03) [ main::y1 ] // 20.0
+Allocated to zp[2]:005 (0x05) [ main::y2 ] // 20.0
+Allocated to zp[1]:007 (0x07) [ foo::x#2 ] // 11.0
+Allocated to zp[2]:008 (0x08) [ foo::y#2 ] // 5.5
+Allocated to zp[2]:010 (0x0a) [ foo::return#2 ] // 4.0
+Allocated to zp[2]:012 (0x0c) [ main::$0 ] // 4.0
+Allocated to zp[2]:014 (0x0e) [ foo::return#3 ] // 4.0
+Allocated to zp[2]:016 (0x10) [ main::$1 ] // 4.0
+Allocated to zp[2]:018 (0x12) [ foo::return#0 ] // 3.75
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::y1 = $1234 [ ] (  [ ] { { foo::return#0 = foo::return#2 } }  ) always clobbers reg byte a 
 Statement [1] main::y2 = $1234 [ ] (  [ ] { { foo::return#0 = foo::return#2 } }  ) always clobbers reg byte a 
@@ -200,38 +245,35 @@ Statement [8] main::$1 = foo::return#3 [ main::$1 ] (  [ main::$1 ] { }  ) alway
 Statement [9] *(main::SCREEN#0+SIZEOF_INT) = main::$1 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [12] foo::$1 = foo::x#2 << 1 [ foo::y#2 foo::$1 ] ( foo:2 [ foo::y#2 foo::$1 ] { { foo::return#0 = foo::return#2 } }  foo:6 [ foo::y#2 foo::$1 ] { { foo::return#0 = foo::return#3 } }  ) always clobbers reg byte a 
 Statement [13] foo::return#0 = wow[foo::$1] + *foo::y#2 [ foo::return#0 ] ( foo:2 [ foo::return#0 ] { { foo::return#0 = foo::return#2 } }  foo:6 [ foo::return#0 ] { { foo::return#0 = foo::return#3 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:7 [ foo::x#2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:8 [ foo::y#2 ] : zp[2]:8 , 
-Potential registers zp[2]:3 [ main::y1 ] : zp[2]:3 , 
-Potential registers zp[2]:5 [ main::y2 ] : zp[2]:5 , 
-Potential registers zp[2]:10 [ foo::return#2 ] : zp[2]:10 , 
-Potential registers zp[2]:12 [ main::$0 ] : zp[2]:12 , 
-Potential registers zp[2]:14 [ foo::return#3 ] : zp[2]:14 , 
-Potential registers zp[2]:16 [ main::$1 ] : zp[2]:16 , 
-Potential registers zp[1]:2 [ foo::$1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:18 [ foo::return#0 ] : zp[2]:18 , 
+Potential registers zp[1]:007 (0x07) [ foo::x#2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:008 (0x08) [ foo::y#2 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:003 (0x03) [ main::y1 ] : zp[2]:003 (0x03) , 
+Potential registers zp[2]:005 (0x05) [ main::y2 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:010 (0x0a) [ foo::return#2 ] : zp[2]:010 (0x0a) , 
+Potential registers zp[2]:012 (0x0c) [ main::$0 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:014 (0x0e) [ foo::return#3 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:016 (0x10) [ main::$1 ] : zp[2]:016 (0x10) , 
+Potential registers zp[1]:002 (0x02) [ foo::$1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:018 (0x12) [ foo::return#0 ] : zp[2]:018 (0x12) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [foo] 22: zp[1]:2 [ foo::$1 ] 11: zp[1]:7 [ foo::x#2 ] 5.5: zp[2]:8 [ foo::y#2 ] 4: zp[2]:10 [ foo::return#2 ] 4: zp[2]:14 [ foo::return#3 ] 3.75: zp[2]:18 [ foo::return#0 ] 
-Uplift Scope [main] 20: zp[2]:3 [ main::y1 ] 20: zp[2]:5 [ main::y2 ] 4: zp[2]:12 [ main::$0 ] 4: zp[2]:16 [ main::$1 ] 
+Uplift Scope [foo] 22: zp[1]:002 (0x02) [ foo::$1 ] 11: zp[1]:007 (0x07) [ foo::x#2 ] 5.5: zp[2]:008 (0x08) [ foo::y#2 ] 4: zp[2]:010 (0x0a) [ foo::return#2 ] 4: zp[2]:014 (0x0e) [ foo::return#3 ] 3.75: zp[2]:018 (0x12) [ foo::return#0 ] 
+Uplift Scope [main] 20: zp[2]:003 (0x03) [ main::y1 ] 20: zp[2]:005 (0x05) [ main::y2 ] 4: zp[2]:012 (0x0c) [ main::$0 ] 4: zp[2]:016 (0x10) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [foo] best 194 combination reg byte a [ foo::$1 ] reg byte x [ foo::x#2 ] zp[2]:8 [ foo::y#2 ] zp[2]:10 [ foo::return#2 ] zp[2]:14 [ foo::return#3 ] zp[2]:18 [ foo::return#0 ] 
-Uplifting [main] best 194 combination zp[2]:3 [ main::y1 ] zp[2]:5 [ main::y2 ] zp[2]:12 [ main::$0 ] zp[2]:16 [ main::$1 ] 
+Uplifting [foo] best 194 combination reg byte a [ foo::$1 ] reg byte x [ foo::x#2 ] zp[2]:008 (0x08) [ foo::y#2 ] zp[2]:010 (0x0a) [ foo::return#2 ] zp[2]:014 (0x0e) [ foo::return#3 ] zp[2]:018 (0x12) [ foo::return#0 ] 
+Uplifting [main] best 194 combination zp[2]:003 (0x03) [ main::y1 ] zp[2]:005 (0x05) [ main::y2 ] zp[2]:012 (0x0c) [ main::$0 ] zp[2]:016 (0x10) [ main::$1 ] 
 Uplifting [] best 194 combination 
-Coalescing zero page register [ zp[2]:8 [ foo::y#2 ] ] with [ zp[2]:18 [ foo::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:10 [ foo::return#2 ] ] with [ zp[2]:12 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:14 [ foo::return#3 ] ] with [ zp[2]:16 [ main::$1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ foo::y#2 foo::return#0 ] ] with [ zp[2]:10 [ foo::return#2 main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ foo::y#2 foo::return#0 foo::return#2 main::$0 ] ] with [ zp[2]:14 [ foo::return#3 main::$1 ] ] - score: 1
-Allocated (was zp[2]:8) zp[2]:2 [ foo::y#2 foo::return#0 foo::return#2 main::$0 foo::return#3 main::$1 ]
-Allocated (was zp[2]:3) zp[2]:4 [ main::y1 ]
-Allocated (was zp[2]:5) zp[2]:6 [ main::y2 ]
+Coalescing zero page register [ zp[2]:008 (0x08) [ foo::y#2 ] ] with [ zp[2]:018 (0x12) [ foo::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:010 (0x0a) [ foo::return#2 ] ] with [ zp[2]:012 (0x0c) [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:014 (0x0e) [ foo::return#3 ] ] with [ zp[2]:016 (0x10) [ main::$1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ foo::y#2 foo::return#0 ] ] with [ zp[2]:010 (0x0a) [ foo::return#2 main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ foo::y#2 foo::return#0 foo::return#2 main::$0 ] ] with [ zp[2]:014 (0x0e) [ foo::return#3 main::$1 ] ] - score: 1
+Re-allocated zp[2]:008 (0x08) to zp[2]:002 (0x02) [ foo::y#2 foo::return#0 foo::return#2 main::$0 foo::return#3 main::$1 ] // 25.25
+Re-allocated zp[2]:003 (0x03) to zp[2]:004 (0x04) [ main::y1 ] // 20.0
+Re-allocated zp[2]:005 (0x05) to zp[2]:006 (0x06) [ main::y2 ] // 20.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a bit of array code from the NES forum
-// https://forums.nesdev.com/viewtopic.php?f=2&t=18735
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="nes-array.prg", type="prg", segments="Program"]
@@ -241,12 +283,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_INT = 2
+  // start-assembler
+  // File Comments
+// Test a bit of array code from the NES forum
+// https://forums.nesdev.com/viewtopic.php?f=2&t=18735
+  // Global constants and variables
+  // constants
+  .label SIZEOF_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label y1 = 4
     .label y2 = 6
     .label main__0 = 2
@@ -309,9 +363,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // foo
 // __zp(2) int foo(__register(X) char x, __zp(2) int *y)
 foo: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 2
     .label y = 2
     // [12] foo::$1 = foo::x#2 << 1 -- vbuaa=vbuxx_rol_1 
@@ -336,9 +395,10 @@ foo: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   wow: .word $cafe, $babe, $1234, $5678
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -355,6 +415,23 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char SIZEOF_INT = 2
+char foo::$1 // reg byte a 22.0
+int foo::return
+int foo::return#0 // return zp[2]:002 (0x02) 3.75
+int foo::return#2 // return zp[2]:002 (0x02) 4.0
+int foo::return#3 // return zp[2]:002 (0x02) 4.0
+char foo::x
+char foo::x#2 // reg byte x 11.0
+int *foo::y
+int *foo::y#2 // y zp[2]:002 (0x02) 5.5
+int main::$0 // zp[2]:002 (0x02) 4.0
+int main::$1 // zp[2]:002 (0x02) 4.0
+int *main::SCREEN
+__constant int *main::SCREEN#0 = (int *) 1024 // SCREEN
+__loadstore volatile int main::y1 // zp[2]:004 (0x04) 20.0
+__loadstore volatile int main::y2 // zp[2]:006 (0x06) 20.0
+__constant int wow[4] = { $cafe, $babe, $1234, $5678 }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -362,9 +439,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 141
 
-  // File Comments
-// Test a bit of array code from the NES forum
-// https://forums.nesdev.com/viewtopic.php?f=2&t=18735
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="nes-array.prg", type="prg", segments="Program"]
@@ -374,12 +448,24 @@ Score: 141
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_INT = 2
+  // start-assembler
+  // File Comments
+// Test a bit of array code from the NES forum
+// https://forums.nesdev.com/viewtopic.php?f=2&t=18735
+  // Global constants and variables
+  // constants
+  .label SIZEOF_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label y1 = 4
     .label y2 = 6
     .label main__0 = 2
@@ -443,9 +529,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // foo
 // __zp(2) int foo(__register(X) char x, __zp(2) int *y)
 foo: {
+    // constants
+    // variables
+    // variables-zero-page
     .label return = 2
     .label y = 2
     // wow[x] + *y
@@ -470,15 +561,28 @@ foo: {
     // [14] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   wow: .word $cafe, $babe, $1234, $5678
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char foo::$1 // reg byte a 22.0
+int foo::return#0 // return zp[2]:002 (0x02) 3.75
+int foo::return#2 // return zp[2]:002 (0x02) 4.0
+int foo::return#3 // return zp[2]:002 (0x02) 4.0
+char foo::x#2 // reg byte x 11.0
+int *foo::y#2 // y zp[2]:002 (0x02) 5.5
+int main::$0 // zp[2]:002 (0x02) 4.0
+int main::$1 // zp[2]:002 (0x02) 4.0
+__loadstore volatile int main::y1 // zp[2]:004 (0x04) 20.0
+__loadstore volatile int main::y2 // zp[2]:006 (0x06) 20.0
 
-zp[2]:2 [ foo::y#2 foo::return#0 foo::return#2 main::$0 foo::return#3 main::$1 ]
-zp[2]:4 [ main::y1 ]
-zp[2]:6 [ main::y2 ]
+zp[2]:002 (0x02) [ foo::y#2 foo::return#0 foo::return#2 main::$0 foo::return#3 main::$1 ]
+zp[2]:004 (0x04) [ main::y1 ]
+zp[2]:006 (0x06) [ main::y2 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

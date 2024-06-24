@@ -304,6 +304,189 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__loadstore volatile signed char fmul8::aa
+__loadstore volatile signed char fmul8::bb
+__loadstore volatile signed char fmul8::cc
+signed char fmul8::return
+signed char fmul8::return#0
+signed char fmul8::return#1
+signed char fmul8::return#2
+signed char fmul8::return#3
+signed char fmul8::return#4
+bool init_screen::$1
+bool init_screen::$2
+char *init_screen::COLS
+char *init_screen::COLS#0
+char *init_screen::COLS#1
+char *init_screen::COLS#2
+char *init_screen::COLS#3
+char *init_screen::COLS#4
+__constant char init_screen::WHITE = 1
+char init_screen::l
+char init_screen::l#0
+char init_screen::l#1
+char init_screen::l#2
+char init_screen::m
+char init_screen::m#0
+char init_screen::m#1
+char init_screen::m#2
+bool main::$3
+bool main::$7
+bool main::$8
+char *main::at
+char *main::at#0
+char *main::at#1
+char *main::at#2
+char *main::at#3
+char *main::at#4
+char *main::at#5
+char *main::at#6
+char *main::at#7
+char *main::at#8
+char *main::at#9
+char *main::at_line
+char *main::at_line#0
+char *main::at_line#1
+char *main::at_line#10
+char *main::at_line#2
+char *main::at_line#3
+char *main::at_line#4
+char *main::at_line#5
+char *main::at_line#6
+char *main::at_line#7
+char *main::at_line#8
+char *main::at_line#9
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char main::i#6
+char main::i#7
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::j#3
+char main::j#4
+char main::k
+char main::k#0
+char main::k#1
+char main::k#2
+char main::k#3
+signed char main::r
+signed char main::r#0
+bool memset::$0
+bool memset::$1
+bool memset::$3
+char *memset::$4
+char memset::c
+char memset::c#0
+char memset::c#1
+char memset::c#2
+char memset::c#3
+char memset::c#4
+char *memset::dst
+char *memset::dst#0
+char *memset::dst#1
+char *memset::dst#2
+char *memset::dst#3
+char *memset::end
+char *memset::end#0
+char *memset::end#1
+char *memset::end#2
+unsigned int memset::num
+unsigned int memset::num#0
+unsigned int memset::num#1
+unsigned int memset::num#2
+void *memset::return
+void *memset::return#0
+void *memset::return#1
+void *memset::return#2
+void *memset::return#3
+void *memset::str
+void *memset::str#0
+void *memset::str#1
+void *memset::str#2
+void *memset::str#3
+void *memset::str#4
+void *memset::str#5
+__constant char mulf_sqr1[$200] = kickasm {{ .for(var i=0;i<$200;i++) {
+    	.if(i<=159) { .byte round((i*i)/256) }
+    	.if(i>159 && i<=351 ) { .byte round(((i-256)*(i-256))/256) }
+    	.if(i>351) { .byte round(((512-i)*(512-i))/256) }
+    }
+ }}
+__constant char mulf_sqr2[$200] = kickasm {{ .for(var i=0;i<$200;i++) {
+    	.if(i<=159) { .byte round((-i-1)*(-i-1)/256) }
+    	.if(i>159 && i<=351 ) { .byte round(((255-i)*(255-i))/256) }
+    	.if(i>351) { .byte round(((i-511)*(i-511))/256) }  
+    }
+ }}
+char *print_char_at::at
+char *print_char_at::at#0
+char *print_char_at::at#1
+char *print_char_at::at#2
+char *print_char_at::at#3
+char *print_char_at::at#4
+char print_char_at::ch
+char print_char_at::ch#0
+char print_char_at::ch#1
+char print_char_at::ch#2
+char print_char_at::ch#3
+char print_char_at::ch#4
+__constant const char print_hextab[] = "0123456789abcdef"z
+bool print_schar_at::$0
+char *print_schar_at::$1
+signed char print_schar_at::$5
+char *print_schar_at::at
+char *print_schar_at::at#0
+char *print_schar_at::at#1
+char *print_schar_at::at#2
+char *print_schar_at::at#3
+char *print_schar_at::at#4
+char *print_schar_at::at#5
+char *print_schar_at::at#6
+char *print_schar_at::at#7
+char *print_schar_at::at#8
+signed char print_schar_at::b
+signed char print_schar_at::b#0
+signed char print_schar_at::b#1
+signed char print_schar_at::b#2
+signed char print_schar_at::b#3
+signed char print_schar_at::b#4
+signed char print_schar_at::b#5
+signed char print_schar_at::b#6
+signed char print_schar_at::b#7
+signed char print_schar_at::b#8
+signed char print_schar_at::b#9
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+char *print_screen#5
+char *print_screen#6
+char *print_screen#7
+char print_uchar_at::$0
+number print_uchar_at::$2
+char *print_uchar_at::$3
+char *print_uchar_at::at
+char *print_uchar_at::at#0
+char *print_uchar_at::at#1
+char *print_uchar_at::at#2
+char print_uchar_at::b
+char print_uchar_at::b#0
+char print_uchar_at::b#1
+char print_uchar_at::b#2
+__constant signed char vals[] = { -$5f, -$40, -$20, -$10, 0, $10, $20, $40, $5f }
 
 Adding number conversion cast (snumber) 0 in print_schar_at::$0 = print_schar_at::b#4 < 0
 Adding number conversion cast (unumber) 1 in print_schar_at::$1 = print_schar_at::at#5 + 1
@@ -552,8 +735,11 @@ CALL GRAPH
 Calls in [main] to init_screen:1 print_schar_at:8 print_schar_at:19 fmul8:25 print_schar_at:32 
 Calls in [init_screen] to print_cls:45 
 Calls in [print_schar_at] to print_char_at:68 print_uchar_at:73 print_char_at:78 
+Calls in [fmul8] to 
 Calls in [print_cls] to memset:87 
+Calls in [print_char_at] to 
 Calls in [print_uchar_at] to print_char_at:98 print_char_at:104 
+Calls in [memset] to 
 
 Created 15 initial phi equivalence classes
 Coalesced [6] print_schar_at::b#10 = print_schar_at::b#1
@@ -787,6 +973,79 @@ memset::@2: scope:[memset]  from memset::@1
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile signed char fmul8::aa // 33.666666666666664
+__loadstore volatile signed char fmul8::bb // 50.5
+__loadstore volatile signed char fmul8::cc // 1001.0
+signed char fmul8::return
+signed char fmul8::return#0 // 202.0
+signed char fmul8::return#1 // 2002.0
+signed char fmul8::return#2 // 367.33333333333337
+char *init_screen::COLS
+char *init_screen::COLS#1 // 67.33333333333333
+char *init_screen::COLS#3 // 121.2
+char init_screen::l
+char init_screen::l#1 // 151.5
+char init_screen::l#2 // 151.5
+char init_screen::m
+char init_screen::m#1 // 151.5
+char init_screen::m#2 // 33.666666666666664
+char *main::at
+char *main::at#1 // 7.333333333333333
+char *main::at#12 // 22.0
+char *main::at#2 // 2.3157894736842106
+char *main::at#3 // 27.545454545454547
+char *main::at#4 // 8.25
+char *main::at#6 // 213.0
+char *main::at_line
+char *main::at_line#2 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 7.444444444444445
+char main::j
+char main::j#1 // 151.5
+char main::j#2 // 30.299999999999997
+char main::k
+char main::k#1 // 16.5
+char main::k#2 // 6.6000000000000005
+signed char main::r
+signed char main::r#0 // 202.0
+char memset::c
+char *memset::dst
+char *memset::dst#1 // 20002.0
+char *memset::dst#2 // 13334.666666666666
+char *memset::end
+unsigned int memset::num
+void *memset::return
+void *memset::str
+char *print_char_at::at
+char *print_char_at::at#0 // 2002.0
+char *print_char_at::at#1 // 2002.0
+char *print_char_at::at#2 // 20002.0
+char *print_char_at::at#3 // 10001.0
+char *print_char_at::at#4 // 122005.0
+char print_char_at::ch
+char print_char_at::ch#2 // 10001.0
+char print_char_at::ch#3 // 20002.0
+char print_char_at::ch#4 // 120003.0
+char *print_schar_at::at
+char *print_schar_at::at#0 // 22.0
+char *print_schar_at::at#1 // 22.0
+char *print_schar_at::at#2 // 202.0
+char *print_schar_at::at#3 // 390.75
+signed char print_schar_at::b
+signed char print_schar_at::b#0 // 2002.0
+signed char print_schar_at::b#1 // 11.0
+signed char print_schar_at::b#2 // 11.0
+signed char print_schar_at::b#3 // 101.0
+signed char print_schar_at::b#4 // 521.0
+signed char print_schar_at::b#6 // 1001.0
+char *print_screen
+char print_uchar_at::$0 // 20002.0
+char print_uchar_at::$2 // 10001.0
+char *print_uchar_at::at
+char *print_uchar_at::at#0 // 3000.4285714285716
+char print_uchar_at::b
+char print_uchar_at::b#0 // 4200.6
 
 Initial phi equivalence classes
 [ main::k#2 main::k#1 ]
@@ -840,50 +1099,50 @@ Complete equivalence classes
 [ fmul8::return#2 ]
 [ print_uchar_at::$0 ]
 [ print_uchar_at::$2 ]
-Allocated zp[2]:2 [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ]
-Allocated zp[1]:4 [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ]
-Allocated zp[2]:5 [ memset::dst#2 memset::dst#1 ]
-Allocated zp[1]:7 [ print_uchar_at::$0 ]
-Allocated zp[1]:8 [ print_uchar_at::$2 ]
-Allocated zp[1]:9 [ print_uchar_at::b#0 ]
-Allocated zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
-Allocated zp[2]:11 [ print_uchar_at::at#0 ]
-Allocated zp[1]:13 [ fmul8::return#1 ]
-Allocated zp[1]:14 [ fmul8::cc ]
-Allocated zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ]
-Allocated zp[1]:17 [ fmul8::return#2 ]
-Allocated zp[1]:18 [ init_screen::l#2 init_screen::l#1 ]
-Allocated zp[2]:19 [ main::at#6 main::at#3 main::at#12 ]
-Allocated zp[1]:21 [ fmul8::return#0 ]
-Allocated zp[1]:22 [ main::r#0 ]
-Allocated zp[2]:23 [ init_screen::COLS#3 init_screen::COLS#1 ]
-Allocated zp[1]:25 [ init_screen::m#2 init_screen::m#1 ]
-Allocated zp[1]:26 [ main::j#2 main::j#1 ]
-Allocated zp[1]:27 [ fmul8::bb ]
-Allocated zp[1]:28 [ fmul8::aa ]
-Allocated zp[2]:29 [ main::at_line#2 main::at#2 ]
-Allocated zp[1]:31 [ main::i#2 main::i#1 ]
-Allocated zp[1]:32 [ main::k#2 main::k#1 ]
-Allocated zp[2]:33 [ main::at#4 main::at#1 ]
+Allocated to zp[2]:002 (0x02) [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] // 156012.0
+Allocated to zp[1]:004 (0x04) [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] // 150006.0
+Allocated to zp[2]:005 (0x05) [ memset::dst#2 memset::dst#1 ] // 33336.666666666664
+Allocated to zp[1]:007 (0x07) [ print_uchar_at::$0 ] // 20002.0
+Allocated to zp[1]:008 (0x08) [ print_uchar_at::$2 ] // 10001.0
+Allocated to zp[1]:009 (0x09) [ print_uchar_at::b#0 ] // 4200.6
+Allocated to zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] // 3647.0
+Allocated to zp[2]:011 (0x0b) [ print_uchar_at::at#0 ] // 3000.4285714285716
+Allocated to zp[1]:013 (0x0d) [ fmul8::return#1 ] // 2002.0
+Allocated to zp[1]:014 (0x0e) [ fmul8::cc ] // 1001.0
+Allocated to zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] // 636.75
+Allocated to zp[1]:017 (0x11) [ fmul8::return#2 ] // 367.33333333333337
+Allocated to zp[1]:018 (0x12) [ init_screen::l#2 init_screen::l#1 ] // 303.0
+Allocated to zp[2]:019 (0x13) [ main::at#6 main::at#3 main::at#12 ] // 262.54545454545456
+Allocated to zp[1]:021 (0x15) [ fmul8::return#0 ] // 202.0
+Allocated to zp[1]:022 (0x16) [ main::r#0 ] // 202.0
+Allocated to zp[2]:023 (0x17) [ init_screen::COLS#3 init_screen::COLS#1 ] // 188.53333333333333
+Allocated to zp[1]:025 (0x19) [ init_screen::m#2 init_screen::m#1 ] // 185.16666666666666
+Allocated to zp[1]:026 (0x1a) [ main::j#2 main::j#1 ] // 181.8
+Allocated to zp[1]:027 (0x1b) [ fmul8::bb ] // 50.5
+Allocated to zp[1]:028 (0x1c) [ fmul8::aa ] // 33.666666666666664
+Allocated to zp[2]:029 (0x1d) [ main::at_line#2 main::at#2 ] // 24.315789473684212
+Allocated to zp[1]:031 (0x1f) [ main::i#2 main::i#1 ] // 23.944444444444443
+Allocated to zp[1]:032 (0x20) [ main::k#2 main::k#1 ] // 23.1
+Allocated to zp[2]:033 (0x21) [ main::at#4 main::at#1 ] // 15.583333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] print_schar_at::at#0 = main::at#4 [ main::k#2 main::at#4 print_schar_at::b#1 print_schar_at::at#0 ] (  [ main::k#2 main::at#4 print_schar_at::b#1 print_schar_at::at#0 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:32 [ main::k#2 main::k#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:032 (0x20) [ main::k#2 main::k#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
 Statement [6] main::at#1 = main::at#4 + 4 [ main::k#2 main::at#1 ] (  [ main::k#2 main::at#1 ] { }  ) always clobbers reg byte a 
 Statement [10] main::at#2 = main::at_line#2 + $28 [ main::i#2 main::at#2 ] (  [ main::i#2 main::at#2 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:31 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:031 (0x1f) [ main::i#2 main::i#1 ]
 Statement [12] print_schar_at::at#1 = main::at#2 [ main::i#2 main::at#2 print_schar_at::b#2 print_schar_at::at#1 ] (  [ main::i#2 main::at#2 print_schar_at::b#2 print_schar_at::at#1 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } }  ) always clobbers reg byte a 
 Statement [14] main::at#12 = main::at#2 [ main::i#2 main::at#2 main::at#12 ] (  [ main::i#2 main::at#2 main::at#12 ] { }  ) always clobbers reg byte a 
 Statement [16] main::at#3 = main::at#6 + 4 [ main::i#2 main::at#2 main::j#2 main::at#3 ] (  [ main::i#2 main::at#2 main::j#2 main::at#3 ] { { fmul8::return#0 = fmul8::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:26 [ main::j#2 main::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:026 (0x1a) [ main::j#2 main::j#1 ]
 Statement [17] fmul8::aa = vals[main::i#2] [ main::i#2 main::at#2 main::j#2 main::at#3 fmul8::aa ] (  [ main::i#2 main::at#2 main::j#2 main::at#3 fmul8::aa ] { { fmul8::return#0 = fmul8::return#2 } }  ) always clobbers reg byte a 
 Statement [18] fmul8::bb = vals[main::j#2] [ main::i#2 main::at#2 main::j#2 main::at#3 fmul8::aa fmul8::bb ] (  [ main::i#2 main::at#2 main::j#2 main::at#3 fmul8::aa fmul8::bb ] { { fmul8::return#0 = fmul8::return#2 } }  ) always clobbers reg byte a 
 Statement [23] print_schar_at::at#2 = main::at#3 [ main::i#2 main::at#2 main::j#2 main::at#3 print_schar_at::b#3 print_schar_at::at#2 ] (  [ main::i#2 main::at#2 main::j#2 main::at#3 print_schar_at::b#3 print_schar_at::at#2 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } }  ) always clobbers reg byte a 
 Statement [33] ((char *) 55296)[init_screen::l#2] = init_screen::WHITE [ init_screen::l#2 ] ( init_screen:1 [ init_screen::l#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:18 [ init_screen::l#2 init_screen::l#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:018 (0x12) [ init_screen::l#2 init_screen::l#1 ]
 Statement [37] *init_screen::COLS#3 = init_screen::WHITE [ init_screen::COLS#3 init_screen::m#2 ] ( init_screen:1 [ init_screen::COLS#3 init_screen::m#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte a as potential for zp[1]:25 [ init_screen::m#2 init_screen::m#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:25 [ init_screen::m#2 init_screen::m#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:025 (0x19) [ init_screen::m#2 init_screen::m#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:025 (0x19) [ init_screen::m#2 init_screen::m#1 ]
 Statement [38] init_screen::COLS#3[1] = init_screen::WHITE [ init_screen::COLS#3 init_screen::m#2 ] ( init_screen:1 [ init_screen::COLS#3 init_screen::m#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [39] init_screen::COLS#3[2] = init_screen::WHITE [ init_screen::COLS#3 init_screen::m#2 ] ( init_screen:1 [ init_screen::COLS#3 init_screen::m#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [40] init_screen::COLS#3[3] = init_screen::WHITE [ init_screen::COLS#3 init_screen::m#2 ] ( init_screen:1 [ init_screen::COLS#3 init_screen::m#2 ] { }  ) always clobbers reg byte a reg byte y 
@@ -894,21 +1153,21 @@ Statement [54] print_char_at::at#0 = print_schar_at::at#3 [ print_schar_at::b#4 
 Statement [56] print_schar_at::b#0 = - print_schar_at::b#4 [ print_schar_at::at#3 print_schar_at::b#0 ] ( print_schar_at:5 [ main::k#2 main::at#4 print_schar_at::at#3 print_schar_at::b#0 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } }  print_schar_at:13 [ main::i#2 main::at#2 print_schar_at::at#3 print_schar_at::b#0 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } }  print_schar_at:24 [ main::i#2 main::at#2 main::j#2 main::at#3 print_schar_at::at#3 print_schar_at::b#0 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } }  ) always clobbers reg byte a 
 Statement [57] fmul8::cc = 0 [ fmul8::aa fmul8::bb fmul8::cc ] ( fmul8:19 [ main::i#2 main::at#2 main::j#2 main::at#3 fmul8::aa fmul8::bb fmul8::cc ] { { fmul8::return#0 = fmul8::return#2 } }  ) always clobbers reg byte a 
 Statement asm { ldaaa staA1+1 eor#$ff staA2+1 ldxbb sec A1: ldamulf_sqr1,x A2: sbcmulf_sqr2,x stacc  } always clobbers reg byte a reg byte x 
-Removing always clobbered register reg byte x as potential for zp[1]:31 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:26 [ main::j#2 main::j#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:031 (0x1f) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:026 (0x1a) [ main::j#2 main::j#1 ]
 Statement [66] *print_char_at::at#4 = print_char_at::ch#4 [ ] ( print_schar_at:5::print_char_at:48 [ main::k#2 main::at#4 print_schar_at::b#4 print_schar_at::at#3 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_char_at::at#1 = print_char_at::at#4 print_schar_at::at#3 print_schar_at::at#0 main::at#4 } }  print_schar_at:13::print_char_at:48 [ main::i#2 main::at#2 print_schar_at::b#4 print_schar_at::at#3 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_char_at::at#1 = print_char_at::at#4 print_schar_at::at#3 print_schar_at::at#1 main::at#2 } }  print_schar_at:24::print_char_at:48 [ main::i#2 main::at#2 main::j#2 main::at#3 print_schar_at::b#4 print_schar_at::at#3 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_char_at::at#1 = print_char_at::at#4 print_schar_at::at#3 print_schar_at::at#2 main::at#3 } }  print_schar_at:5::print_char_at:55 [ main::k#2 main::at#4 print_schar_at::b#4 print_schar_at::at#3 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_char_at::at#0 = print_char_at::at#4 print_schar_at::at#3 print_schar_at::at#0 main::at#4 } }  print_schar_at:13::print_char_at:55 [ main::i#2 main::at#2 print_schar_at::b#4 print_schar_at::at#3 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_char_at::at#0 = print_char_at::at#4 print_schar_at::at#3 print_schar_at::at#1 main::at#2 } }  print_schar_at:24::print_char_at:55 [ main::i#2 main::at#2 main::j#2 main::at#3 print_schar_at::b#4 print_schar_at::at#3 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_char_at::at#0 = print_char_at::at#4 print_schar_at::at#3 print_schar_at::at#2 main::at#3 } }  print_schar_at:5::print_uchar_at:52::print_char_at:71 [ main::k#2 main::at#4 print_uchar_at::at#0 print_uchar_at::b#0 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:13::print_uchar_at:52::print_char_at:71 [ main::i#2 main::at#2 print_uchar_at::at#0 print_uchar_at::b#0 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:24::print_uchar_at:52::print_char_at:71 [ main::i#2 main::at#2 main::j#2 main::at#3 print_uchar_at::at#0 print_uchar_at::b#0 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:5::print_uchar_at:52::print_char_at:75 [ main::k#2 main::at#4 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:13::print_uchar_at:52::print_char_at:75 [ main::i#2 main::at#2 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:24::print_uchar_at:52::print_char_at:75 [ main::i#2 main::at#2 main::j#2 main::at#3 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:32 [ main::k#2 main::k#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
-Removing always clobbered register reg byte y as potential for zp[1]:31 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:26 [ main::j#2 main::j#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:9 [ print_uchar_at::b#0 ]
+Removing always clobbered register reg byte y as potential for zp[1]:032 (0x20) [ main::k#2 main::k#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
+Removing always clobbered register reg byte y as potential for zp[1]:031 (0x1f) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:026 (0x1a) [ main::j#2 main::j#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:009 (0x09) [ print_uchar_at::b#0 ]
 Statement [68] print_uchar_at::$0 = print_uchar_at::b#0 >> 4 [ print_uchar_at::at#0 print_uchar_at::b#0 print_uchar_at::$0 ] ( print_schar_at:5::print_uchar_at:52 [ main::k#2 main::at#4 print_uchar_at::at#0 print_uchar_at::b#0 print_uchar_at::$0 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:13::print_uchar_at:52 [ main::i#2 main::at#2 print_uchar_at::at#0 print_uchar_at::b#0 print_uchar_at::$0 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:24::print_uchar_at:52 [ main::i#2 main::at#2 main::j#2 main::at#3 print_uchar_at::at#0 print_uchar_at::b#0 print_uchar_at::$0 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:9 [ print_uchar_at::b#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:009 (0x09) [ print_uchar_at::b#0 ]
 Statement [70] print_char_at::at#2 = print_uchar_at::at#0 [ print_uchar_at::at#0 print_uchar_at::b#0 print_char_at::ch#2 print_char_at::at#2 ] ( print_schar_at:5::print_uchar_at:52 [ main::k#2 main::at#4 print_uchar_at::at#0 print_uchar_at::b#0 print_char_at::ch#2 print_char_at::at#2 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:13::print_uchar_at:52 [ main::i#2 main::at#2 print_uchar_at::at#0 print_uchar_at::b#0 print_char_at::ch#2 print_char_at::at#2 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  print_schar_at:24::print_uchar_at:52 [ main::i#2 main::at#2 main::j#2 main::at#3 print_uchar_at::at#0 print_uchar_at::b#0 print_char_at::ch#2 print_char_at::at#2 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#2 = print_char_at::ch#4 } { print_char_at::at#2 = print_char_at::at#4 print_uchar_at::at#0 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ]
 Statement [72] print_uchar_at::$2 = print_uchar_at::b#0 & $f [ print_uchar_at::at#0 print_uchar_at::$2 ] ( print_schar_at:5::print_uchar_at:52 [ main::k#2 main::at#4 print_uchar_at::at#0 print_uchar_at::$2 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:13::print_uchar_at:52 [ main::i#2 main::at#2 print_uchar_at::at#0 print_uchar_at::$2 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:24::print_uchar_at:52 [ main::i#2 main::at#2 main::j#2 main::at#3 print_uchar_at::at#0 print_uchar_at::$2 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  ) always clobbers reg byte a 
 Statement [73] print_char_at::at#3 = print_uchar_at::at#0 + 1 [ print_char_at::at#3 print_uchar_at::$2 ] ( print_schar_at:5::print_uchar_at:52 [ main::k#2 main::at#4 print_char_at::at#3 print_uchar_at::$2 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:13::print_uchar_at:52 [ main::i#2 main::at#2 print_char_at::at#3 print_uchar_at::$2 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:24::print_uchar_at:52 [ main::i#2 main::at#2 main::j#2 main::at#3 print_char_at::at#3 print_uchar_at::$2 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ print_uchar_at::$2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ print_uchar_at::$2 ]
 Statement [79] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( init_screen:1::print_cls:31::memset:63 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [81] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( init_screen:1::print_cls:31::memset:63 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [4] print_schar_at::at#0 = main::at#4 [ main::k#2 main::at#4 print_schar_at::b#1 print_schar_at::at#0 ] (  [ main::k#2 main::at#4 print_schar_at::b#1 print_schar_at::at#0 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } }  ) always clobbers reg byte a 
@@ -942,96 +1201,88 @@ Statement [72] print_uchar_at::$2 = print_uchar_at::b#0 & $f [ print_uchar_at::a
 Statement [73] print_char_at::at#3 = print_uchar_at::at#0 + 1 [ print_char_at::at#3 print_uchar_at::$2 ] ( print_schar_at:5::print_uchar_at:52 [ main::k#2 main::at#4 print_char_at::at#3 print_uchar_at::$2 ] { { print_schar_at::b#1 = print_schar_at::b#4 } { print_schar_at::at#0 = print_schar_at::at#3 main::at#4 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:13::print_uchar_at:52 [ main::i#2 main::at#2 print_char_at::at#3 print_uchar_at::$2 ] { { print_schar_at::b#2 = print_schar_at::b#4 } { print_schar_at::at#1 = print_schar_at::at#3 main::at#2 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  print_schar_at:24::print_uchar_at:52 [ main::i#2 main::at#2 main::j#2 main::at#3 print_char_at::at#3 print_uchar_at::$2 ] { { print_schar_at::b#3 = print_schar_at::b#4 main::r#0 } { print_schar_at::at#2 = print_schar_at::at#3 main::at#3 } { print_char_at::ch#3 = print_char_at::ch#4 } { print_char_at::at#3 = print_char_at::at#4 } }  ) always clobbers reg byte a 
 Statement [79] if(memset::dst#2!=memset::end#0) goto memset::@2 [ memset::dst#2 ] ( init_screen:1::print_cls:31::memset:63 [ memset::dst#2 ] { }  ) always clobbers reg byte a 
 Statement [81] *memset::dst#2 = memset::c#0 [ memset::dst#2 ] ( init_screen:1::print_cls:31::memset:63 [ memset::dst#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[1]:32 [ main::k#2 main::k#1 ] : zp[1]:32 , reg byte x , 
-Potential registers zp[2]:33 [ main::at#4 main::at#1 ] : zp[2]:33 , 
-Potential registers zp[2]:29 [ main::at_line#2 main::at#2 ] : zp[2]:29 , 
-Potential registers zp[1]:31 [ main::i#2 main::i#1 ] : zp[1]:31 , 
-Potential registers zp[2]:19 [ main::at#6 main::at#3 main::at#12 ] : zp[2]:19 , 
-Potential registers zp[1]:26 [ main::j#2 main::j#1 ] : zp[1]:26 , 
-Potential registers zp[1]:18 [ init_screen::l#2 init_screen::l#1 ] : zp[1]:18 , reg byte x , reg byte y , 
-Potential registers zp[2]:23 [ init_screen::COLS#3 init_screen::COLS#1 ] : zp[2]:23 , 
-Potential registers zp[1]:25 [ init_screen::m#2 init_screen::m#1 ] : zp[1]:25 , reg byte x , 
-Potential registers zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] : zp[2]:15 , 
-Potential registers zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] : zp[1]:10 , reg byte x , 
-Potential registers zp[1]:4 [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] : zp[2]:2 , 
-Potential registers zp[2]:5 [ memset::dst#2 memset::dst#1 ] : zp[2]:5 , 
-Potential registers zp[1]:28 [ fmul8::aa ] : zp[1]:28 , 
-Potential registers zp[1]:27 [ fmul8::bb ] : zp[1]:27 , 
-Potential registers zp[1]:21 [ fmul8::return#0 ] : zp[1]:21 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:22 [ main::r#0 ] : zp[1]:22 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:11 [ print_uchar_at::at#0 ] : zp[2]:11 , 
-Potential registers zp[1]:9 [ print_uchar_at::b#0 ] : zp[1]:9 , reg byte x , 
-Potential registers zp[1]:14 [ fmul8::cc ] : zp[1]:14 , 
-Potential registers zp[1]:13 [ fmul8::return#1 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:17 [ fmul8::return#2 ] : zp[1]:17 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ print_uchar_at::$0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ print_uchar_at::$2 ] : zp[1]:8 , reg byte x , reg byte y , 
+Potential registers zp[1]:032 (0x20) [ main::k#2 main::k#1 ] : zp[1]:032 (0x20) , reg byte x , 
+Potential registers zp[2]:033 (0x21) [ main::at#4 main::at#1 ] : zp[2]:033 (0x21) , 
+Potential registers zp[2]:029 (0x1d) [ main::at_line#2 main::at#2 ] : zp[2]:029 (0x1d) , 
+Potential registers zp[1]:031 (0x1f) [ main::i#2 main::i#1 ] : zp[1]:031 (0x1f) , 
+Potential registers zp[2]:019 (0x13) [ main::at#6 main::at#3 main::at#12 ] : zp[2]:019 (0x13) , 
+Potential registers zp[1]:026 (0x1a) [ main::j#2 main::j#1 ] : zp[1]:026 (0x1a) , 
+Potential registers zp[1]:018 (0x12) [ init_screen::l#2 init_screen::l#1 ] : zp[1]:018 (0x12) , reg byte x , reg byte y , 
+Potential registers zp[2]:023 (0x17) [ init_screen::COLS#3 init_screen::COLS#1 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:025 (0x19) [ init_screen::m#2 init_screen::m#1 ] : zp[1]:025 (0x19) , reg byte x , 
+Potential registers zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] : zp[2]:015 (0x0f) , 
+Potential registers zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] : zp[1]:010 (0x0a) , reg byte x , 
+Potential registers zp[1]:004 (0x04) [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:005 (0x05) [ memset::dst#2 memset::dst#1 ] : zp[2]:005 (0x05) , 
+Potential registers zp[1]:028 (0x1c) [ fmul8::aa ] : zp[1]:028 (0x1c) , 
+Potential registers zp[1]:027 (0x1b) [ fmul8::bb ] : zp[1]:027 (0x1b) , 
+Potential registers zp[1]:021 (0x15) [ fmul8::return#0 ] : zp[1]:021 (0x15) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:022 (0x16) [ main::r#0 ] : zp[1]:022 (0x16) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:011 (0x0b) [ print_uchar_at::at#0 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:009 (0x09) [ print_uchar_at::b#0 ] : zp[1]:009 (0x09) , reg byte x , 
+Potential registers zp[1]:014 (0x0e) [ fmul8::cc ] : zp[1]:014 (0x0e) , 
+Potential registers zp[1]:013 (0x0d) [ fmul8::return#1 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:017 (0x11) [ fmul8::return#2 ] : zp[1]:017 (0x11) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ print_uchar_at::$0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ print_uchar_at::$2 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_char_at] 156,012: zp[2]:2 [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] 150,006: zp[1]:4 [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] 
-Uplift Scope [print_uchar_at] 20,002: zp[1]:7 [ print_uchar_at::$0 ] 10,001: zp[1]:8 [ print_uchar_at::$2 ] 4,200.6: zp[1]:9 [ print_uchar_at::b#0 ] 3,000.43: zp[2]:11 [ print_uchar_at::at#0 ] 
-Uplift Scope [memset] 33,336.67: zp[2]:5 [ memset::dst#2 memset::dst#1 ] 
-Uplift Scope [print_schar_at] 3,647: zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] 636.75: zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] 
-Uplift Scope [fmul8] 2,002: zp[1]:13 [ fmul8::return#1 ] 1,001: zp[1]:14 [ fmul8::cc ] 367.33: zp[1]:17 [ fmul8::return#2 ] 202: zp[1]:21 [ fmul8::return#0 ] 50.5: zp[1]:27 [ fmul8::bb ] 33.67: zp[1]:28 [ fmul8::aa ] 
-Uplift Scope [main] 262.55: zp[2]:19 [ main::at#6 main::at#3 main::at#12 ] 202: zp[1]:22 [ main::r#0 ] 181.8: zp[1]:26 [ main::j#2 main::j#1 ] 24.32: zp[2]:29 [ main::at_line#2 main::at#2 ] 23.94: zp[1]:31 [ main::i#2 main::i#1 ] 23.1: zp[1]:32 [ main::k#2 main::k#1 ] 15.58: zp[2]:33 [ main::at#4 main::at#1 ] 
-Uplift Scope [init_screen] 303: zp[1]:18 [ init_screen::l#2 init_screen::l#1 ] 188.53: zp[2]:23 [ init_screen::COLS#3 init_screen::COLS#1 ] 185.17: zp[1]:25 [ init_screen::m#2 init_screen::m#1 ] 
+Uplift Scope [print_char_at] 156,012: zp[2]:002 (0x02) [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] 150,006: zp[1]:004 (0x04) [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] 
+Uplift Scope [print_uchar_at] 20,002: zp[1]:007 (0x07) [ print_uchar_at::$0 ] 10,001: zp[1]:008 (0x08) [ print_uchar_at::$2 ] 4,200.6: zp[1]:009 (0x09) [ print_uchar_at::b#0 ] 3,000.43: zp[2]:011 (0x0b) [ print_uchar_at::at#0 ] 
+Uplift Scope [memset] 33,336.67: zp[2]:005 (0x05) [ memset::dst#2 memset::dst#1 ] 
+Uplift Scope [print_schar_at] 3,647: zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] 636.75: zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] 
+Uplift Scope [fmul8] 2,002: zp[1]:013 (0x0d) [ fmul8::return#1 ] 1,001: zp[1]:014 (0x0e) [ fmul8::cc ] 367.33: zp[1]:017 (0x11) [ fmul8::return#2 ] 202: zp[1]:021 (0x15) [ fmul8::return#0 ] 50.5: zp[1]:027 (0x1b) [ fmul8::bb ] 33.67: zp[1]:028 (0x1c) [ fmul8::aa ] 
+Uplift Scope [main] 262.55: zp[2]:019 (0x13) [ main::at#6 main::at#3 main::at#12 ] 202: zp[1]:022 (0x16) [ main::r#0 ] 181.8: zp[1]:026 (0x1a) [ main::j#2 main::j#1 ] 24.32: zp[2]:029 (0x1d) [ main::at_line#2 main::at#2 ] 23.94: zp[1]:031 (0x1f) [ main::i#2 main::i#1 ] 23.1: zp[1]:032 (0x20) [ main::k#2 main::k#1 ] 15.58: zp[2]:033 (0x21) [ main::at#4 main::at#1 ] 
+Uplift Scope [init_screen] 303: zp[1]:018 (0x12) [ init_screen::l#2 init_screen::l#1 ] 188.53: zp[2]:023 (0x17) [ init_screen::COLS#3 init_screen::COLS#1 ] 185.17: zp[1]:025 (0x19) [ init_screen::m#2 init_screen::m#1 ] 
 Uplift Scope [print_cls] 
 Uplift Scope [RADIX] 
 Uplift Scope [] 
 
-Uplifting [print_char_at] best 14208 combination zp[2]:2 [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] reg byte x [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] 
-Uplifting [print_uchar_at] best 14200 combination reg byte a [ print_uchar_at::$0 ] reg byte y [ print_uchar_at::$2 ] zp[1]:9 [ print_uchar_at::b#0 ] zp[2]:11 [ print_uchar_at::at#0 ] 
-Uplifting [memset] best 14200 combination zp[2]:5 [ memset::dst#2 memset::dst#1 ] 
-Uplifting [print_schar_at] best 14200 combination zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] 
-Uplifting [fmul8] best 13291 combination reg byte a [ fmul8::return#1 ] zp[1]:14 [ fmul8::cc ] reg byte a [ fmul8::return#2 ] reg byte a [ fmul8::return#0 ] zp[1]:27 [ fmul8::bb ] zp[1]:28 [ fmul8::aa ] 
-Uplifting [main] best 12691 combination zp[2]:19 [ main::at#6 main::at#3 main::at#12 ] reg byte a [ main::r#0 ] zp[1]:26 [ main::j#2 main::j#1 ] zp[2]:29 [ main::at_line#2 main::at#2 ] zp[1]:31 [ main::i#2 main::i#1 ] zp[1]:32 [ main::k#2 main::k#1 ] zp[2]:33 [ main::at#4 main::at#1 ] 
-Uplifting [init_screen] best 12481 combination reg byte x [ init_screen::l#2 init_screen::l#1 ] zp[2]:23 [ init_screen::COLS#3 init_screen::COLS#1 ] reg byte x [ init_screen::m#2 init_screen::m#1 ] 
+Uplifting [print_char_at] best 14208 combination zp[2]:002 (0x02) [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] reg byte x [ print_char_at::ch#4 print_char_at::ch#2 print_char_at::ch#3 ] 
+Uplifting [print_uchar_at] best 14200 combination reg byte a [ print_uchar_at::$0 ] reg byte y [ print_uchar_at::$2 ] zp[1]:009 (0x09) [ print_uchar_at::b#0 ] zp[2]:011 (0x0b) [ print_uchar_at::at#0 ] 
+Uplifting [memset] best 14200 combination zp[2]:005 (0x05) [ memset::dst#2 memset::dst#1 ] 
+Uplifting [print_schar_at] best 14200 combination zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] 
+Uplifting [fmul8] best 13291 combination reg byte a [ fmul8::return#1 ] zp[1]:014 (0x0e) [ fmul8::cc ] reg byte a [ fmul8::return#2 ] reg byte a [ fmul8::return#0 ] zp[1]:027 (0x1b) [ fmul8::bb ] zp[1]:028 (0x1c) [ fmul8::aa ] 
+Uplifting [main] best 12691 combination zp[2]:019 (0x13) [ main::at#6 main::at#3 main::at#12 ] reg byte a [ main::r#0 ] zp[1]:026 (0x1a) [ main::j#2 main::j#1 ] zp[2]:029 (0x1d) [ main::at_line#2 main::at#2 ] zp[1]:031 (0x1f) [ main::i#2 main::i#1 ] zp[1]:032 (0x20) [ main::k#2 main::k#1 ] zp[2]:033 (0x21) [ main::at#4 main::at#1 ] 
+Uplifting [init_screen] best 12481 combination reg byte x [ init_screen::l#2 init_screen::l#1 ] zp[2]:023 (0x17) [ init_screen::COLS#3 init_screen::COLS#1 ] reg byte x [ init_screen::m#2 init_screen::m#1 ] 
 Uplifting [print_cls] best 12481 combination 
 Uplifting [RADIX] best 12481 combination 
 Uplifting [] best 12481 combination 
-Attempting to uplift remaining variables inzp[1]:9 [ print_uchar_at::b#0 ]
-Uplifting [print_uchar_at] best 12481 combination zp[1]:9 [ print_uchar_at::b#0 ] 
-Attempting to uplift remaining variables inzp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
-Uplifting [print_schar_at] best 12481 combination zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] 
-Attempting to uplift remaining variables inzp[1]:14 [ fmul8::cc ]
-Uplifting [fmul8] best 12481 combination zp[1]:14 [ fmul8::cc ] 
-Attempting to uplift remaining variables inzp[1]:26 [ main::j#2 main::j#1 ]
-Uplifting [main] best 12481 combination zp[1]:26 [ main::j#2 main::j#1 ] 
-Attempting to uplift remaining variables inzp[1]:27 [ fmul8::bb ]
-Uplifting [fmul8] best 12481 combination zp[1]:27 [ fmul8::bb ] 
-Attempting to uplift remaining variables inzp[1]:28 [ fmul8::aa ]
-Uplifting [fmul8] best 12481 combination zp[1]:28 [ fmul8::aa ] 
-Attempting to uplift remaining variables inzp[1]:31 [ main::i#2 main::i#1 ]
-Uplifting [main] best 12481 combination zp[1]:31 [ main::i#2 main::i#1 ] 
-Attempting to uplift remaining variables inzp[1]:32 [ main::k#2 main::k#1 ]
-Uplifting [main] best 12481 combination zp[1]:32 [ main::k#2 main::k#1 ] 
-Coalescing zero page register [ zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] ] with [ zp[2]:2 [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] ] - score: 2
-Coalescing zero page register [ zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] ] with [ zp[2]:11 [ print_uchar_at::at#0 ] ] - score: 1
-Coalescing zero page register [ zp[1]:10 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] ] with [ zp[1]:9 [ print_uchar_at::b#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:15 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 print_uchar_at::at#0 ] ] with [ zp[2]:23 [ init_screen::COLS#3 init_screen::COLS#1 ] ]
-Allocated (was zp[2]:15) zp[2]:2 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 print_uchar_at::at#0 init_screen::COLS#3 init_screen::COLS#1 ]
-Allocated (was zp[2]:5) zp[2]:4 [ memset::dst#2 memset::dst#1 ]
-Allocated (was zp[1]:10) zp[1]:6 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 print_uchar_at::b#0 ]
-Allocated (was zp[1]:14) zp[1]:7 [ fmul8::cc ]
-Allocated (was zp[2]:19) zp[2]:8 [ main::at#6 main::at#3 main::at#12 ]
-Allocated (was zp[1]:26) zp[1]:10 [ main::j#2 main::j#1 ]
-Allocated (was zp[1]:27) zp[1]:11 [ fmul8::bb ]
-Allocated (was zp[1]:28) zp[1]:12 [ fmul8::aa ]
-Allocated (was zp[2]:29) zp[2]:13 [ main::at_line#2 main::at#2 ]
-Allocated (was zp[1]:31) zp[1]:15 [ main::i#2 main::i#1 ]
-Allocated (was zp[1]:32) zp[1]:16 [ main::k#2 main::k#1 ]
-Allocated (was zp[2]:33) zp[2]:17 [ main::at#4 main::at#1 ]
+Attempting to uplift remaining variables inzp[1]:009 (0x09) [ print_uchar_at::b#0 ]
+Uplifting [print_uchar_at] best 12481 combination zp[1]:009 (0x09) [ print_uchar_at::b#0 ] 
+Attempting to uplift remaining variables inzp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ]
+Uplifting [print_schar_at] best 12481 combination zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] 
+Attempting to uplift remaining variables inzp[1]:014 (0x0e) [ fmul8::cc ]
+Uplifting [fmul8] best 12481 combination zp[1]:014 (0x0e) [ fmul8::cc ] 
+Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ main::j#2 main::j#1 ]
+Uplifting [main] best 12481 combination zp[1]:026 (0x1a) [ main::j#2 main::j#1 ] 
+Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ fmul8::bb ]
+Uplifting [fmul8] best 12481 combination zp[1]:027 (0x1b) [ fmul8::bb ] 
+Attempting to uplift remaining variables inzp[1]:028 (0x1c) [ fmul8::aa ]
+Uplifting [fmul8] best 12481 combination zp[1]:028 (0x1c) [ fmul8::aa ] 
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ main::i#2 main::i#1 ]
+Uplifting [main] best 12481 combination zp[1]:031 (0x1f) [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:032 (0x20) [ main::k#2 main::k#1 ]
+Uplifting [main] best 12481 combination zp[1]:032 (0x20) [ main::k#2 main::k#1 ] 
+Coalescing zero page register [ zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 ] ] with [ zp[2]:002 (0x02) [ print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] ] - score: 2
+Coalescing zero page register [ zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 ] ] with [ zp[2]:011 (0x0b) [ print_uchar_at::at#0 ] ] - score: 1
+Coalescing zero page register [ zp[1]:010 (0x0a) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 ] ] with [ zp[1]:009 (0x09) [ print_uchar_at::b#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:015 (0x0f) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 print_uchar_at::at#0 ] ] with [ zp[2]:023 (0x17) [ init_screen::COLS#3 init_screen::COLS#1 ] ]
+Re-allocated zp[2]:015 (0x0f) to zp[2]:002 (0x02) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 print_uchar_at::at#0 init_screen::COLS#3 init_screen::COLS#1 ] // 159837.71190476193
+Re-allocated zp[2]:005 (0x05) to zp[2]:004 (0x04) [ memset::dst#2 memset::dst#1 ] // 33336.666666666664
+Re-allocated zp[1]:010 (0x0a) to zp[1]:006 (0x06) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 print_uchar_at::b#0 ] // 7847.6
+Re-allocated zp[1]:014 (0x0e) to zp[1]:007 (0x07) [ fmul8::cc ] // 1001.0
+Re-allocated zp[2]:019 (0x13) to zp[2]:008 (0x08) [ main::at#6 main::at#3 main::at#12 ] // 262.54545454545456
+Re-allocated zp[1]:026 (0x1a) to zp[1]:010 (0x0a) [ main::j#2 main::j#1 ] // 181.8
+Re-allocated zp[1]:027 (0x1b) to zp[1]:011 (0x0b) [ fmul8::bb ] // 50.5
+Re-allocated zp[1]:028 (0x1c) to zp[1]:012 (0x0c) [ fmul8::aa ] // 33.666666666666664
+Re-allocated zp[2]:029 (0x1d) to zp[2]:013 (0x0d) [ main::at_line#2 main::at#2 ] // 24.315789473684212
+Re-allocated zp[1]:031 (0x1f) to zp[1]:015 (0x0f) [ main::i#2 main::i#1 ] // 23.944444444444443
+Re-allocated zp[1]:032 (0x20) to zp[1]:016 (0x10) [ main::k#2 main::k#1 ] // 23.1
+Re-allocated zp[2]:033 (0x21) to zp[2]:017 (0x11) [ main::at#4 main::at#1 ] // 15.583333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Seriously fast multiply 8-bit version (8bit*8bit=8bit)
-// Multiplies two signed 8-bit numbers and results in an 8-bit number
-// C=A*B, A in [-64;64], B in [-96;95], C in [-96;95] - 64 acts a 1 (X*64=X)
-// Uses the formula a*b = (a+b)^2/4 - (a-b)^2/4
-// See the following for information about the method
-// - http://codebase64.org/doku.php?id=base:seriously_fast_multiplication 
-// - http://codebase64.org/doku.php?id=magazines:chacking16
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fastmultiply8.prg", type="prg", segments="Program"]
@@ -1041,11 +1292,28 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Seriously fast multiply 8-bit version (8bit*8bit=8bit)
+// Multiplies two signed 8-bit numbers and results in an 8-bit number
+// C=A*B, A in [-64;64], B in [-96;95], C in [-96;95] - 64 acts a 1 (X*64=X)
+// Uses the formula a*b = (a+b)^2/4 - (a-b)^2/4
+// See the following for information about the method
+// - http://codebase64.org/doku.php?id=base:seriously_fast_multiplication 
+// - http://codebase64.org/doku.php?id=magazines:chacking16
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = $11
     .label k = $10
     .label at_1 = $d
@@ -1230,9 +1498,15 @@ main: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // init_screen
+// void init_screen()
 init_screen: {
+    // constants
     .const WHITE = 1
+    // variables
+    // variables-zero-page
     .label COLS = 2
     // [31] call print_cls
     // [62] phi from init_screen to print_cls [phi:init_screen->print_cls]
@@ -1309,10 +1583,15 @@ init_screen: {
     // [44] return 
     rts
 }
+  // code segment
+.segment Code
   // print_schar_at
 // Print a signed char as hex at a specific screen position
 // void print_schar_at(__zp(6) signed char b, __zp(2) char *at)
 print_schar_at: {
+    // constants
+    // variables
+    // variables-zero-page
     .label b = 6
     .label at = 2
     // [46] if(print_schar_at::b#4<0) goto print_schar_at::@1 -- vbsz1_lt_0_then_la1 
@@ -1370,9 +1649,14 @@ print_schar_at: {
     sta.z b
     jmp __b2_from___b4
 }
+  // code segment
+.segment Code
   // fmul8
 // __register(A) signed char fmul8(__zp($c) volatile signed char aa, __zp($b) volatile signed char bb)
 fmul8: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aa = $c
     .label bb = $b
     .label cc = 7
@@ -1400,9 +1684,15 @@ fmul8: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // [63] call memset
     // [77] phi from print_cls to memset [phi:print_cls->memset]
   memset_from_print_cls:
@@ -1413,10 +1703,15 @@ print_cls: {
     // [64] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char_at
 // Print a single char
 // void print_char_at(__register(X) char ch, __zp(2) char *at)
 print_char_at: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = 2
     // [66] *print_char_at::at#4 = print_char_at::ch#4 -- _deref_pbuz1=vbuxx 
     txa
@@ -1428,10 +1723,15 @@ print_char_at: {
     // [67] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar_at
 // Print a char as HEX at a specific position
 // void print_uchar_at(__zp(6) char b, __zp(2) char *at)
 print_uchar_at: {
+    // constants
+    // variables
+    // variables-zero-page
     .label b = 6
     .label at = 2
     // [68] print_uchar_at::$0 = print_uchar_at::b#0 >> 4 -- vbuaa=vbuz1_ror_4 
@@ -1477,14 +1777,19 @@ print_uchar_at: {
     // [76] return 
     rts
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [78] phi from memset to memset::@1 [phi:memset->memset::@1]
   __b1_from_memset:
@@ -1524,10 +1829,12 @@ memset: {
     // [78] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   vals: .byte -$5f, -$40, -$20, -$10, 0, $10, $20, $40, $5f
+.segment Data
   // mulf_sqr tables will contain f(x)=int(x*x) and g(x) = f(1-x).
   // f(x) = >(( x * x ))
   .align $100
@@ -1538,6 +1845,7 @@ mulf_sqr1:
     	.if(i>351) { .byte round(((512-i)*(512-i))/256) }
     }
 
+.segment Data
   // g(x) =  >((( 1 - x ) * ( 1 - x )))
   .align $100
 mulf_sqr2:
@@ -1547,6 +1855,7 @@ mulf_sqr2:
     	.if(i>351) { .byte round(((i-511)*(i-511))/256) }  
     }
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1636,6 +1945,103 @@ Removing instruction lda #9
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__loadstore volatile signed char fmul8::aa // zp[1]:012 (0x0c) 33.666666666666664
+__loadstore volatile signed char fmul8::bb // zp[1]:011 (0x0b) 50.5
+__loadstore volatile signed char fmul8::cc // zp[1]:007 (0x07) 1001.0
+signed char fmul8::return
+signed char fmul8::return#0 // reg byte a 202.0
+signed char fmul8::return#1 // reg byte a 2002.0
+signed char fmul8::return#2 // reg byte a 367.33333333333337
+char *init_screen::COLS
+char *init_screen::COLS#1 // COLS zp[2]:002 (0x02) 67.33333333333333
+char *init_screen::COLS#3 // COLS zp[2]:002 (0x02) 121.2
+__constant char init_screen::WHITE = 1
+char init_screen::l
+char init_screen::l#1 // reg byte x 151.5
+char init_screen::l#2 // reg byte x 151.5
+char init_screen::m
+char init_screen::m#1 // reg byte x 151.5
+char init_screen::m#2 // reg byte x 33.666666666666664
+char *main::at
+char *main::at#1 // at zp[2]:017 (0x11) 7.333333333333333
+char *main::at#12 // at_2 zp[2]:008 (0x08) 22.0
+char *main::at#2 // at_1 zp[2]:013 (0x0d) 2.3157894736842106
+char *main::at#3 // at_2 zp[2]:008 (0x08) 27.545454545454547
+char *main::at#4 // at zp[2]:017 (0x11) 8.25
+char *main::at#6 // at_2 zp[2]:008 (0x08) 213.0
+char *main::at_line
+char *main::at_line#2 // at_line zp[2]:013 (0x0d) 22.0
+char main::i
+char main::i#1 // i zp[1]:015 (0x0f) 16.5
+char main::i#2 // i zp[1]:015 (0x0f) 7.444444444444445
+char main::j
+char main::j#1 // j zp[1]:010 (0x0a) 151.5
+char main::j#2 // j zp[1]:010 (0x0a) 30.299999999999997
+char main::k
+char main::k#1 // k zp[1]:016 (0x10) 16.5
+char main::k#2 // k zp[1]:016 (0x10) 6.6000000000000005
+signed char main::r
+signed char main::r#0 // reg byte a 202.0
+char memset::c
+__constant char memset::c#0 = ' ' // c
+char *memset::dst
+char *memset::dst#1 // dst zp[2]:004 (0x04) 20002.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 13334.666666666666
+char *memset::end
+__constant char *memset::end#0 = (char *)memset::str#0+memset::num#0 // end
+unsigned int memset::num
+__constant unsigned int memset::num#0 = $3e8 // num
+void *memset::return
+void *memset::str
+__constant void *memset::str#0 = (void *)print_screen#0 // str
+__constant char mulf_sqr1[$200] = kickasm {{ .for(var i=0;i<$200;i++) {
+    	.if(i<=159) { .byte round((i*i)/256) }
+    	.if(i>159 && i<=351 ) { .byte round(((i-256)*(i-256))/256) }
+    	.if(i>351) { .byte round(((512-i)*(512-i))/256) }
+    }
+ }}
+__constant char mulf_sqr2[$200] = kickasm {{ .for(var i=0;i<$200;i++) {
+    	.if(i<=159) { .byte round((-i-1)*(-i-1)/256) }
+    	.if(i>159 && i<=351 ) { .byte round(((255-i)*(255-i))/256) }
+    	.if(i>351) { .byte round(((i-511)*(i-511))/256) }  
+    }
+ }}
+char *print_char_at::at
+char *print_char_at::at#0 // at zp[2]:002 (0x02) 2002.0
+char *print_char_at::at#1 // at zp[2]:002 (0x02) 2002.0
+char *print_char_at::at#2 // at zp[2]:002 (0x02) 20002.0
+char *print_char_at::at#3 // at zp[2]:002 (0x02) 10001.0
+char *print_char_at::at#4 // at zp[2]:002 (0x02) 122005.0
+char print_char_at::ch
+char print_char_at::ch#2 // reg byte x 10001.0
+char print_char_at::ch#3 // reg byte x 20002.0
+char print_char_at::ch#4 // reg byte x 120003.0
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_schar_at::at
+char *print_schar_at::at#0 // at zp[2]:002 (0x02) 22.0
+char *print_schar_at::at#1 // at zp[2]:002 (0x02) 22.0
+char *print_schar_at::at#2 // at zp[2]:002 (0x02) 202.0
+char *print_schar_at::at#3 // at zp[2]:002 (0x02) 390.75
+signed char print_schar_at::b
+signed char print_schar_at::b#0 // b zp[1]:006 (0x06) 2002.0
+signed char print_schar_at::b#1 // b zp[1]:006 (0x06) 11.0
+signed char print_schar_at::b#2 // b zp[1]:006 (0x06) 11.0
+signed char print_schar_at::b#3 // b zp[1]:006 (0x06) 101.0
+signed char print_schar_at::b#4 // b zp[1]:006 (0x06) 521.0
+signed char print_schar_at::b#6 // b zp[1]:006 (0x06) 1001.0
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+char print_uchar_at::$0 // reg byte a 20002.0
+char print_uchar_at::$2 // reg byte y 10001.0
+char *print_uchar_at::at
+char *print_uchar_at::at#0 // at zp[2]:002 (0x02) 3000.4285714285716
+char print_uchar_at::b
+char print_uchar_at::b#0 // b zp[1]:006 (0x06) 4200.6
+__constant signed char vals[] = { -$5f, -$40, -$20, -$10, 0, $10, $20, $40, $5f }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1643,14 +2049,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 10748
 
-  // File Comments
-// Seriously fast multiply 8-bit version (8bit*8bit=8bit)
-// Multiplies two signed 8-bit numbers and results in an 8-bit number
-// C=A*B, A in [-64;64], B in [-96;95], C in [-96;95] - 64 acts a 1 (X*64=X)
-// Uses the formula a*b = (a+b)^2/4 - (a-b)^2/4
-// See the following for information about the method
-// - http://codebase64.org/doku.php?id=base:seriously_fast_multiplication 
-// - http://codebase64.org/doku.php?id=magazines:chacking16
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="fastmultiply8.prg", type="prg", segments="Program"]
@@ -1660,11 +2058,28 @@ Score: 10748
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Seriously fast multiply 8-bit version (8bit*8bit=8bit)
+// Multiplies two signed 8-bit numbers and results in an 8-bit number
+// C=A*B, A in [-64;64], B in [-96;95], C in [-96;95] - 64 acts a 1 (X*64=X)
+// Uses the formula a*b = (a+b)^2/4 - (a-b)^2/4
+// See the following for information about the method
+// - http://codebase64.org/doku.php?id=base:seriously_fast_multiplication 
+// - http://codebase64.org/doku.php?id=magazines:chacking16
+  // Global constants and variables
+  // constants
   .label print_screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = $11
     .label k = $10
     .label at_1 = $d
@@ -1832,9 +2247,15 @@ main: {
     // [29] return 
     rts
 }
+  // code segment
+.segment Code
   // init_screen
+// void init_screen()
 init_screen: {
+    // constants
     .const WHITE = 1
+    // variables
+    // variables-zero-page
     .label COLS = 2
     // print_cls()
     // [31] call print_cls
@@ -1907,10 +2328,15 @@ init_screen: {
     // [44] return 
     rts
 }
+  // code segment
+.segment Code
   // print_schar_at
 // Print a signed char as hex at a specific screen position
 // void print_schar_at(__zp(6) signed char b, __zp(2) char *at)
 print_schar_at: {
+    // constants
+    // variables
+    // variables-zero-page
     .label b = 6
     .label at = 2
     // if(b<0)
@@ -1963,9 +2389,14 @@ print_schar_at: {
     sta.z b
     jmp __b2
 }
+  // code segment
+.segment Code
   // fmul8
 // __register(A) signed char fmul8(__zp($c) volatile signed char aa, __zp($b) volatile signed char bb)
 fmul8: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aa = $c
     .label bb = $b
     .label cc = 7
@@ -1994,9 +2425,15 @@ fmul8: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
 // Clear the screen. Also resets current line/char cursor.
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     // memset(print_screen, ' ', 1000)
     // [63] call memset
     // [77] phi from print_cls to memset [phi:print_cls->memset]
@@ -2006,10 +2443,15 @@ print_cls: {
     // [64] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char_at
 // Print a single char
 // void print_char_at(__register(X) char ch, __zp(2) char *at)
 print_char_at: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = 2
     // *(at) = ch
     // [66] *print_char_at::at#4 = print_char_at::ch#4 -- _deref_pbuz1=vbuxx 
@@ -2021,10 +2463,15 @@ print_char_at: {
     // [67] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar_at
 // Print a char as HEX at a specific position
 // void print_uchar_at(__zp(6) char b, __zp(2) char *at)
 print_uchar_at: {
+    // constants
+    // variables
+    // variables-zero-page
     .label b = 6
     .label at = 2
     // b>>4
@@ -2069,14 +2516,19 @@ print_uchar_at: {
     // [76] return 
     rts
 }
+  // code segment
+.segment Code
   // memset
 // Copies the character c (an unsigned char) to the first num characters of the object pointed to by the argument str.
 // void * memset(void *str, char c, unsigned int num)
 memset: {
+    // constants
     .const c = ' '
     .const num = $3e8
     .label str = print_screen
     .label end = str+num
+    // variables
+    // variables-zero-page
     .label dst = 4
     // [78] phi from memset to memset::@1 [phi:memset->memset::@1]
     // [78] phi memset::dst#2 = (char *)memset::str#0 [phi:memset->memset::@1#0] -- pbuz1=pbuc1 
@@ -2115,10 +2567,12 @@ memset: {
     // [78] phi memset::dst#2 = memset::dst#1 [phi:memset::@2->memset::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   vals: .byte -$5f, -$40, -$20, -$10, 0, $10, $20, $40, $5f
+.segment Data
   // mulf_sqr tables will contain f(x)=int(x*x) and g(x) = f(1-x).
   // f(x) = >(( x * x ))
   .align $100
@@ -2129,6 +2583,7 @@ mulf_sqr1:
     	.if(i>351) { .byte round(((512-i)*(512-i))/256) }
     }
 
+.segment Data
   // g(x) =  >((( 1 - x ) * ( 1 - x )))
   .align $100
 mulf_sqr2:
@@ -2138,21 +2593,74 @@ mulf_sqr2:
     	.if(i>351) { .byte round(((i-511)*(i-511))/256) }  
     }
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile signed char fmul8::aa // zp[1]:012 (0x0c) 33.666666666666664
+__loadstore volatile signed char fmul8::bb // zp[1]:011 (0x0b) 50.5
+__loadstore volatile signed char fmul8::cc // zp[1]:007 (0x07) 1001.0
+signed char fmul8::return#0 // reg byte a 202.0
+signed char fmul8::return#1 // reg byte a 2002.0
+signed char fmul8::return#2 // reg byte a 367.33333333333337
+char *init_screen::COLS#1 // COLS zp[2]:002 (0x02) 67.33333333333333
+char *init_screen::COLS#3 // COLS zp[2]:002 (0x02) 121.2
+char init_screen::l#1 // reg byte x 151.5
+char init_screen::l#2 // reg byte x 151.5
+char init_screen::m#1 // reg byte x 151.5
+char init_screen::m#2 // reg byte x 33.666666666666664
+char *main::at#1 // at zp[2]:017 (0x11) 7.333333333333333
+char *main::at#12 // at_2 zp[2]:008 (0x08) 22.0
+char *main::at#2 // at_1 zp[2]:013 (0x0d) 2.3157894736842106
+char *main::at#3 // at_2 zp[2]:008 (0x08) 27.545454545454547
+char *main::at#4 // at zp[2]:017 (0x11) 8.25
+char *main::at#6 // at_2 zp[2]:008 (0x08) 213.0
+char *main::at_line#2 // at_line zp[2]:013 (0x0d) 22.0
+char main::i#1 // i zp[1]:015 (0x0f) 16.5
+char main::i#2 // i zp[1]:015 (0x0f) 7.444444444444445
+char main::j#1 // j zp[1]:010 (0x0a) 151.5
+char main::j#2 // j zp[1]:010 (0x0a) 30.299999999999997
+char main::k#1 // k zp[1]:016 (0x10) 16.5
+char main::k#2 // k zp[1]:016 (0x10) 6.6000000000000005
+signed char main::r#0 // reg byte a 202.0
+char *memset::dst#1 // dst zp[2]:004 (0x04) 20002.0
+char *memset::dst#2 // dst zp[2]:004 (0x04) 13334.666666666666
+char *print_char_at::at#0 // at zp[2]:002 (0x02) 2002.0
+char *print_char_at::at#1 // at zp[2]:002 (0x02) 2002.0
+char *print_char_at::at#2 // at zp[2]:002 (0x02) 20002.0
+char *print_char_at::at#3 // at zp[2]:002 (0x02) 10001.0
+char *print_char_at::at#4 // at zp[2]:002 (0x02) 122005.0
+char print_char_at::ch#2 // reg byte x 10001.0
+char print_char_at::ch#3 // reg byte x 20002.0
+char print_char_at::ch#4 // reg byte x 120003.0
+char *print_schar_at::at#0 // at zp[2]:002 (0x02) 22.0
+char *print_schar_at::at#1 // at zp[2]:002 (0x02) 22.0
+char *print_schar_at::at#2 // at zp[2]:002 (0x02) 202.0
+char *print_schar_at::at#3 // at zp[2]:002 (0x02) 390.75
+signed char print_schar_at::b#0 // b zp[1]:006 (0x06) 2002.0
+signed char print_schar_at::b#1 // b zp[1]:006 (0x06) 11.0
+signed char print_schar_at::b#2 // b zp[1]:006 (0x06) 11.0
+signed char print_schar_at::b#3 // b zp[1]:006 (0x06) 101.0
+signed char print_schar_at::b#4 // b zp[1]:006 (0x06) 521.0
+signed char print_schar_at::b#6 // b zp[1]:006 (0x06) 1001.0
+char print_uchar_at::$0 // reg byte a 20002.0
+char print_uchar_at::$2 // reg byte y 10001.0
+char *print_uchar_at::at#0 // at zp[2]:002 (0x02) 3000.4285714285716
+char print_uchar_at::b#0 // b zp[1]:006 (0x06) 4200.6
 
-zp[1]:16 [ main::k#2 main::k#1 ]
-zp[2]:17 [ main::at#4 main::at#1 ]
-zp[2]:13 [ main::at_line#2 main::at#2 ]
-zp[1]:15 [ main::i#2 main::i#1 ]
-zp[2]:8 [ main::at#6 main::at#3 main::at#12 ]
-zp[1]:10 [ main::j#2 main::j#1 ]
-zp[2]:2 [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 print_uchar_at::at#0 init_screen::COLS#3 init_screen::COLS#1 ]
-zp[1]:6 [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 print_uchar_at::b#0 ]
-zp[2]:4 [ memset::dst#2 memset::dst#1 ]
-zp[1]:12 [ fmul8::aa ]
-zp[1]:11 [ fmul8::bb ]
-zp[1]:7 [ fmul8::cc ]
+zp[1]:016 (0x10) [ main::k#2 main::k#1 ]
+zp[2]:017 (0x11) [ main::at#4 main::at#1 ]
+zp[2]:013 (0x0d) [ main::at_line#2 main::at#2 ]
+zp[1]:015 (0x0f) [ main::i#2 main::i#1 ]
+zp[2]:008 (0x08) [ main::at#6 main::at#3 main::at#12 ]
+zp[1]:010 (0x0a) [ main::j#2 main::j#1 ]
+zp[2]:002 (0x02) [ print_schar_at::at#3 print_schar_at::at#0 print_schar_at::at#1 print_schar_at::at#2 print_char_at::at#4 print_char_at::at#0 print_char_at::at#1 print_char_at::at#2 print_char_at::at#3 print_uchar_at::at#0 init_screen::COLS#3 init_screen::COLS#1 ]
+zp[1]:006 (0x06) [ print_schar_at::b#6 print_schar_at::b#0 print_schar_at::b#4 print_schar_at::b#1 print_schar_at::b#2 print_schar_at::b#3 print_uchar_at::b#0 ]
+zp[2]:004 (0x04) [ memset::dst#2 memset::dst#1 ]
+zp[1]:012 (0x0c) [ fmul8::aa ]
+zp[1]:011 (0x0b) [ fmul8::bb ]
+zp[1]:007 (0x07) [ fmul8::cc ]
 
 Maximum zeropage register consumed: 17 (0x11)
+
+

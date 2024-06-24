@@ -25,6 +25,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant signed char * const SCREEN = (signed char *)$400
+signed char main::$0
+number main::$1
+signed char main::a
+signed char main::a#0
+signed char main::a#1
 
 Adding number conversion cast (unumber) 0 in main::a#0 = SCREEN[0]
 Adding number conversion cast (unumber) 1 in SCREEN[1] = main::a#1
@@ -59,6 +65,7 @@ Consolidated array index constant in *(SCREEN+1)
 Consolidated array index constant in *(SCREEN+2)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -79,6 +86,10 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+signed char main::$1 // 4.0
+signed char main::a
+signed char main::a#0 // 4.0
+signed char main::a#1 // 3.0
 
 Initial phi equivalence classes
 Added variable main::a#0 to live range equivalence class [ main::a#0 ]
@@ -88,18 +99,18 @@ Complete equivalence classes
 [ main::a#0 ]
 [ main::a#1 ]
 [ main::$1 ]
-Allocated zp[1]:2 [ main::a#0 ]
-Allocated zp[1]:3 [ main::$1 ]
-Allocated zp[1]:4 [ main::a#1 ]
+Allocated to zp[1]:002 (0x02) [ main::a#0 ] // 4.0
+Allocated to zp[1]:003 (0x03) [ main::$1 ] // 4.0
+Allocated to zp[1]:004 (0x04) [ main::a#1 ] // 3.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] main::a#1 = - main::a#0 [ main::a#1 ] (  [ main::a#1 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$1 = main::a#1 >> 2 [ main::$1 ] (  [ main::$1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::a#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:4 [ main::a#1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:3 [ main::$1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:002 (0x02) [ main::a#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:004 (0x04) [ main::a#1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:003 (0x03) [ main::$1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , reg byte z , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 4: zp[1]:2 [ main::a#0 ] 4: zp[1]:3 [ main::$1 ] 3: zp[1]:4 [ main::a#1 ] 
+Uplift Scope [main] 4: zp[1]:002 (0x02) [ main::a#0 ] 4: zp[1]:003 (0x03) [ main::$1 ] 3: zp[1]:004 (0x04) [ main::a#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 27 combination reg byte a [ main::a#0 ] reg byte a [ main::$1 ] reg byte a [ main::a#1 ] 
@@ -107,9 +118,6 @@ Limited combination testing to 100 combinations of 125 possible.
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the 65CE02 CPU
-// A program that uses 65CE02 instructions
   // Upstart
 .cpu _65ce02
   // Commodore 64 PRG executable file
@@ -120,11 +128,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the 65CE02 CPU
+// A program that uses 65CE02 instructions
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] main::a#0 = *SCREEN -- vbsaa=_deref_pbsc1 
     lda SCREEN
     // [1] main::a#1 = - main::a#0 -- vbsaa=_neg_vbsaa 
@@ -143,7 +163,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -152,6 +173,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant signed char * const SCREEN = (signed char *) 1024
+signed char main::$1 // reg byte a 4.0
+signed char main::a
+signed char main::a#0 // reg byte a 4.0
+signed char main::a#1 // reg byte a 3.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -159,9 +185,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Test the 65CE02 CPU
-// A program that uses 65CE02 instructions
   // Upstart
 .cpu _65ce02
   // Commodore 64 PRG executable file
@@ -172,11 +195,23 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the 65CE02 CPU
+// A program that uses 65CE02 instructions
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // signed char a = SCREEN[0]
     // [0] main::a#0 = *SCREEN -- vbsaa=_deref_pbsc1 
     lda SCREEN
@@ -199,10 +234,16 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+signed char main::$1 // reg byte a 4.0
+signed char main::a#0 // reg byte a 4.0
+signed char main::a#1 // reg byte a 3.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

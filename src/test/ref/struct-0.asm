@@ -1,4 +1,3 @@
-// Minimal struct - declaration, instantiation and usage
   // Commodore 64 PRG executable file
 .file [name="struct-0.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,25 +6,45 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const OFFSET_STRUCT_POINT_Y = 1
-  .const SIZEOF_STRUCT_POINT = 2
+    // File Comments
+// Minimal struct - declaration, instantiation and usage
+  // Global constants and variables
+
+    // constants
+  .label OFFSET_STRUCT_POINT_Y = 1
+  .label SIZEOF_STRUCT_POINT = 2
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label SCREEN = $400
-    // point.x = 2
-    lda #2
-    sta point
-    // point.y = 3
-    lda #3
-    sta point+OFFSET_STRUCT_POINT_Y
-    // SCREEN[0] = point.x
-    lda point
-    sta SCREEN
-    // SCREEN[1] = point.y
-    lda point+OFFSET_STRUCT_POINT_Y
-    sta SCREEN+1
-    // }
-    rts
+
+    // constants
+  .label SCREEN = $400
+
+    // variables
+
+    // [0] *((char *)&point) = 2 -- _deref_pbuc1=vbuc2 
+  lda #2
+  sta point
+  // [1] *((char *)&point+OFFSET_STRUCT_POINT_Y) = 3 -- _deref_pbuc1=vbuc2 
+  lda #3
+  sta point+OFFSET_STRUCT_POINT_Y
+  // [2] *main::SCREEN = *((char *)&point) -- _deref_pbuc1=_deref_pbuc2 
+  lda point
+  sta SCREEN
+  // [3] *(main::SCREEN+1) = *((char *)&point+OFFSET_STRUCT_POINT_Y) -- _deref_pbuc1=_deref_pbuc2 
+  lda point+OFFSET_STRUCT_POINT_Y
+  sta SCREEN+1
+  // main::@return
+  // [4] return 
+  rts
 }
+
+    // File Data Internal or Ignore
 .segment Data
   point: .fill SIZEOF_STRUCT_POINT, 0
+

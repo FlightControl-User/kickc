@@ -30,6 +30,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+char main::$0
+char main::$1
+char main::$2
+char main::$3
+__constant char *main::screen = (char *)$400
+__loadstore volatile unsigned int main::w
+__constant unsigned int *main::wp = &main::w
 
 Adding number conversion cast (unumber) 0 in main::screen[0] = main::$0
 Adding number conversion cast (unumber) 1 in main::screen[1] = main::$1
@@ -64,6 +71,7 @@ Consolidated array index constant in *(main::screen+2)
 Consolidated array index constant in *(main::screen+3)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -89,6 +97,11 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 4.0
+char main::$1 // 4.0
+char main::$2 // 4.0
+char main::$3 // 4.0
+__loadstore volatile unsigned int main::w // 20.0
 
 Initial phi equivalence classes
 Added variable main::w to live range equivalence class [ main::w ]
@@ -102,32 +115,29 @@ Complete equivalence classes
 [ main::$1 ]
 [ main::$2 ]
 [ main::$3 ]
-Allocated zp[2]:2 [ main::w ]
-Allocated zp[1]:4 [ main::$0 ]
-Allocated zp[1]:5 [ main::$1 ]
-Allocated zp[1]:6 [ main::$2 ]
-Allocated zp[1]:7 [ main::$3 ]
+Allocated to zp[2]:002 (0x02) [ main::w ] // 20.0
+Allocated to zp[1]:004 (0x04) [ main::$0 ] // 4.0
+Allocated to zp[1]:005 (0x05) [ main::$1 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ main::$2 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ main::$3 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::w = $d03 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [5] *main::wp = $210c [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::w ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ main::$0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$1 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ main::$2 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ main::$3 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ main::w ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ main::$0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$1 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ main::$2 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ main::$3 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 20: zp[2]:2 [ main::w ] 4: zp[1]:4 [ main::$0 ] 4: zp[1]:5 [ main::$1 ] 4: zp[1]:6 [ main::$2 ] 4: zp[1]:7 [ main::$3 ] 
+Uplift Scope [main] 20: zp[2]:002 (0x02) [ main::w ] 4: zp[1]:004 (0x04) [ main::$0 ] 4: zp[1]:005 (0x05) [ main::$1 ] 4: zp[1]:006 (0x06) [ main::$2 ] 4: zp[1]:007 (0x07) [ main::$3 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 57 combination zp[2]:2 [ main::w ] reg byte a [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] 
+Uplifting [main] best 57 combination zp[2]:002 (0x02) [ main::w ] reg byte a [ main::$0 ] reg byte a [ main::$1 ] reg byte a [ main::$2 ] reg byte a [ main::$3 ] 
 Limited combination testing to 100 combinations of 256 possible.
 Uplifting [] best 57 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a constant word pointers (pointing to a word placed on zeropage).
-// The result when running is "CML!" on the screen.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-word-pointer.prg", type="prg", segments="Program"]
@@ -137,12 +147,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a constant word pointers (pointing to a word placed on zeropage).
+// The result when running is "CML!" on the screen.
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
     .label wp = w
+    // variables
+    // variables-zero-page
     .label w = 2
     // [0] main::w = $d03 -- vwuz1=vwuc1 
     lda #<$d03
@@ -176,7 +198,8 @@ main: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -185,6 +208,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+char main::$2 // reg byte a 4.0
+char main::$3 // reg byte a 4.0
+__constant char *main::screen = (char *) 1024
+__loadstore volatile unsigned int main::w // zp[2]:002 (0x02) 20.0
+__constant unsigned int *main::wp = &main::w
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -192,9 +222,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 54
 
-  // File Comments
-// Test a constant word pointers (pointing to a word placed on zeropage).
-// The result when running is "CML!" on the screen.
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="const-word-pointer.prg", type="prg", segments="Program"]
@@ -204,12 +231,24 @@ Score: 54
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a constant word pointers (pointing to a word placed on zeropage).
+// The result when running is "CML!" on the screen.
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
     .label wp = w
+    // variables
+    // variables-zero-page
     .label w = 2
     // word w = $0d03
     // [0] main::w = $d03 -- vwuz1=vwuc1 
@@ -252,11 +291,19 @@ main: {
     // [10] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 4.0
+char main::$1 // reg byte a 4.0
+char main::$2 // reg byte a 4.0
+char main::$3 // reg byte a 4.0
+__loadstore volatile unsigned int main::w // zp[2]:002 (0x02) 20.0
 
-zp[2]:2 [ main::w ]
+zp[2]:002 (0x02) [ main::w ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

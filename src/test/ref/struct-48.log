@@ -57,6 +57,33 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct deviceslot $0 = { hostSlot: 'A', mode: 'R', file: "f1" }
+__constant struct deviceslot $1 = { hostSlot: 'B', mode: 'W', file: "f2" }
+__constant char OFFSET_STRUCT_DEVICESLOTSA_SLOT = 0
+__constant char OFFSET_STRUCT_DEVICESLOT_MODE = 1
+__constant char * const OUT = (char *)$8000
+__constant unsigned int SIZEOF_STRUCT_DEVICESLOT = $102
+__constant unsigned int SIZEOF_STRUCT_DEVICESLOTSA = $204
+char *main::$0
+bool main::$1
+struct deviceslot *main::$10
+number main::$2
+number main::$3
+unsigned int main::$4
+struct deviceslot *main::$5
+struct deviceslot *main::$6
+struct deviceslot *main::$7
+struct deviceslot *main::$8
+struct deviceslot *main::$9
+__loadstore struct deviceslot main::ds
+unsigned int main::i
+unsigned int main::i#0
+unsigned int main::i#1
+unsigned int main::i#2
+__loadstore struct deviceslot main::s1
+__loadstore struct deviceslot main::s2
+__constant struct deviceslotsA *main::slotsA = &main::ssA
+__loadstore volatile struct deviceslotsA main::ssA
 
 Adding number conversion cast (unumber) 0 in main::$2 = 0 * SIZEOF_STRUCT_DEVICESLOT
 Adding number conversion cast (unumber) main::$2 in main::$2 = (unumber)0 * SIZEOF_STRUCT_DEVICESLOT
@@ -145,6 +172,7 @@ Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [16] main::i#3 = main::i#1
@@ -179,6 +207,18 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::$0 // 22.0
+struct deviceslot *main::$13 // 11.0
+unsigned int main::$14 // 22.0
+unsigned int main::$15 // 22.0
+unsigned int main::$4 // 22.0
+__loadstore struct deviceslot main::ds
+unsigned int main::i
+unsigned int main::i#1 // 16.5
+unsigned int main::i#2 // 6.875
+__loadstore struct deviceslot main::s1
+__loadstore struct deviceslot main::s2
+__loadstore volatile struct deviceslotsA main::ssA
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -202,16 +242,16 @@ Complete equivalence classes
 [ main::s2 ]
 [ main::ssA ]
 [ main::ds ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::$14 ]
-Allocated zp[2]:6 [ main::$15 ]
-Allocated zp[2]:8 [ main::$4 ]
-Allocated zp[2]:10 [ main::$0 ]
-Allocated zp[2]:12 [ main::$13 ]
-Allocated mem[258] [ main::s1 ]
-Allocated mem[258] [ main::s2 ]
-Allocated mem[516] [ main::ssA ]
-Allocated mem[258] [ main::ds ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 23.375
+Allocated to zp[2]:004 (0x04) [ main::$14 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$15 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ main::$4 ] // 22.0
+Allocated to zp[2]:010 (0x0a) [ main::$0 ] // 22.0
+Allocated to zp[2]:012 (0x0c) [ main::$13 ] // 11.0
+Allocated to mem[258] [ main::s1 ] // 0.0
+Allocated to mem[258] [ main::s2 ] // 0.0
+Allocated to mem[516] [ main::ssA ] // 0.0
+Allocated to mem[258] [ main::ds ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::s2 main::ssA main::s1 main::ds ] (  [ main::s2 main::ssA main::s1 main::ds ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement [1] *(&main::s2) = memcpy(*(&$1), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) [ main::s2 main::ssA main::s1 main::ds ] (  [ main::s2 main::ssA main::s1 main::ds ] { }  ) always clobbers reg byte a reg byte x reg byte y 
@@ -226,38 +266,35 @@ Statement [10] *(&main::ds) = memcpy(*main::$13, struct deviceslot, SIZEOF_STRUC
 Statement [11] main::$0 = OUT + main::i#2 [ main::i#2 main::ds main::$0 ] (  [ main::i#2 main::ds main::$0 ] { }  ) always clobbers reg byte a 
 Statement [12] *main::$0 = *((char *)&main::ds+OFFSET_STRUCT_DEVICESLOT_MODE) [ main::i#2 main::ds ] (  [ main::i#2 main::ds ] { }  ) always clobbers reg byte a reg byte y 
 Statement [14] if(main::i#1!=2) goto main::@1 [ main::i#1 main::ds ] (  [ main::i#1 main::ds ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$14 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ main::$15 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ main::$4 ] : zp[2]:8 , 
-Potential registers zp[2]:12 [ main::$13 ] : zp[2]:12 , 
-Potential registers zp[2]:10 [ main::$0 ] : zp[2]:10 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$14 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ main::$15 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ main::$4 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:012 (0x0c) [ main::$13 ] : zp[2]:012 (0x0c) , 
+Potential registers zp[2]:010 (0x0a) [ main::$0 ] : zp[2]:010 (0x0a) , 
 Potential registers mem[258] [ main::s1 ] : mem[258] , 
 Potential registers mem[258] [ main::s2 ] : mem[258] , 
 Potential registers mem[516] [ main::ssA ] : mem[516] , 
 Potential registers mem[258] [ main::ds ] : mem[258] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 23.38: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::$14 ] 22: zp[2]:6 [ main::$15 ] 22: zp[2]:8 [ main::$4 ] 22: zp[2]:10 [ main::$0 ] 11: zp[2]:12 [ main::$13 ] 0: mem[258] [ main::s1 ] 0: mem[258] [ main::s2 ] 0: mem[516] [ main::ssA ] 0: mem[258] [ main::ds ] 
+Uplift Scope [main] 23.38: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::$14 ] 22: zp[2]:006 (0x06) [ main::$15 ] 22: zp[2]:008 (0x08) [ main::$4 ] 22: zp[2]:010 (0x0a) [ main::$0 ] 11: zp[2]:012 (0x0c) [ main::$13 ] 0: mem[258] [ main::s1 ] 0: mem[258] [ main::s2 ] 0: mem[516] [ main::ssA ] 0: mem[258] [ main::ds ] 
 Uplift Scope [deviceslot] 
 Uplift Scope [deviceslotsA] 
 Uplift Scope [] 
 
-Uplifting [main] best 2437 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$14 ] zp[2]:6 [ main::$15 ] zp[2]:8 [ main::$4 ] zp[2]:10 [ main::$0 ] zp[2]:12 [ main::$13 ] mem[258] [ main::s1 ] mem[258] [ main::s2 ] mem[516] [ main::ssA ] mem[258] [ main::ds ] 
+Uplifting [main] best 2437 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::$14 ] zp[2]:006 (0x06) [ main::$15 ] zp[2]:008 (0x08) [ main::$4 ] zp[2]:010 (0x0a) [ main::$0 ] zp[2]:012 (0x0c) [ main::$13 ] mem[258] [ main::s1 ] mem[258] [ main::s2 ] mem[516] [ main::ssA ] mem[258] [ main::ds ] 
 Uplifting [deviceslot] best 2437 combination 
 Uplifting [deviceslotsA] best 2437 combination 
 Uplifting [] best 2437 combination 
-Coalescing zero page register [ zp[2]:4 [ main::$14 ] ] with [ zp[2]:6 [ main::$15 ] ] - score: 1
-Coalescing zero page register [ zp[2]:8 [ main::$4 ] ] with [ zp[2]:12 [ main::$13 ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ main::$14 main::$15 ] ] with [ zp[2]:8 [ main::$4 main::$13 ] ] - score: 1
-Allocated (was zp[2]:4) zp[2]:2 [ main::$14 main::$15 main::$4 main::$13 ]
-Allocated (was zp[2]:2) zp[2]:4 [ main::i#2 main::i#1 ]
-Allocated (was zp[2]:10) zp[2]:6 [ main::$0 ]
+Coalescing zero page register [ zp[2]:004 (0x04) [ main::$14 ] ] with [ zp[2]:006 (0x06) [ main::$15 ] ] - score: 1
+Coalescing zero page register [ zp[2]:008 (0x08) [ main::$4 ] ] with [ zp[2]:012 (0x0c) [ main::$13 ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ main::$14 main::$15 ] ] with [ zp[2]:008 (0x08) [ main::$4 main::$13 ] ] - score: 1
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::$14 main::$15 main::$4 main::$13 ] // 77.0
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ main::i#2 main::i#1 ] // 23.375
+Re-allocated zp[2]:010 (0x0a) to zp[2]:006 (0x06) [ main::$0 ] // 22.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/590
-// This version with +256 bytes struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-48.prg", type="prg", segments="Program"]
@@ -267,15 +304,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_DEVICESLOT = $102
-  .const SIZEOF_STRUCT_DEVICESLOTSA = $204
-  .const OFFSET_STRUCT_DEVICESLOT_MODE = 1
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/590
+// This version with +256 bytes struct
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_DEVICESLOT = $102
+  .label SIZEOF_STRUCT_DEVICESLOTSA = $204
+  .label OFFSET_STRUCT_DEVICESLOT_MODE = 1
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label slotsA = ssA
+    // variables
+    // variables-zero-page
     .label main__0 = 6
     .label main__4 = 2
     .label i = 4
@@ -499,19 +548,25 @@ main: {
     rts
   .segment Data
     s1: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     s2: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     ssA: .fill SIZEOF_STRUCT_DEVICESLOTSA, 0
+  .segment Data
     ds: .fill SIZEOF_STRUCT_DEVICESLOT, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   __0: .byte 'A', 'R'
   .text "f1"
   .byte 0
   .fill $fd, 0
+.segment Data
   __1: .byte 'B', 'W'
   .text "f2"
   .byte 0
   .fill $fd, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -530,6 +585,25 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant struct deviceslot $0 = { hostSlot: 'A', mode: 'R', file: "f1" }
+__constant struct deviceslot $1 = { hostSlot: 'B', mode: 'W', file: "f2" }
+__constant char OFFSET_STRUCT_DEVICESLOT_MODE = 1
+__constant char * const OUT = (char *) 32768
+__constant unsigned int SIZEOF_STRUCT_DEVICESLOT = $102
+__constant unsigned int SIZEOF_STRUCT_DEVICESLOTSA = $204
+char *main::$0 // zp[2]:006 (0x06) 22.0
+struct deviceslot *main::$13 // zp[2]:002 (0x02) 11.0
+unsigned int main::$14 // zp[2]:002 (0x02) 22.0
+unsigned int main::$15 // zp[2]:002 (0x02) 22.0
+unsigned int main::$4 // zp[2]:002 (0x02) 22.0
+__loadstore struct deviceslot main::ds // mem[258]
+unsigned int main::i
+unsigned int main::i#1 // i zp[2]:004 (0x04) 16.5
+unsigned int main::i#2 // i zp[2]:004 (0x04) 6.875
+__loadstore struct deviceslot main::s1 // mem[258]
+__loadstore struct deviceslot main::s2 // mem[258]
+__constant struct deviceslotsA *main::slotsA = &main::ssA
+__loadstore volatile struct deviceslotsA main::ssA // mem[516]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -537,9 +611,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 2267
 
-  // File Comments
-// https://gitlab.com/camelot/kickc/-/issues/590
-// This version with +256 bytes struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-48.prg", type="prg", segments="Program"]
@@ -549,15 +620,27 @@ Score: 2267
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_DEVICESLOT = $102
-  .const SIZEOF_STRUCT_DEVICESLOTSA = $204
-  .const OFFSET_STRUCT_DEVICESLOT_MODE = 1
+  // start-assembler
+  // File Comments
+// https://gitlab.com/camelot/kickc/-/issues/590
+// This version with +256 bytes struct
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_DEVICESLOT = $102
+  .label SIZEOF_STRUCT_DEVICESLOTSA = $204
+  .label OFFSET_STRUCT_DEVICESLOT_MODE = 1
   .label OUT = $8000
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label slotsA = ssA
+    // variables
+    // variables-zero-page
     .label main__0 = 6
     .label main__4 = 2
     .label i = 4
@@ -784,25 +867,40 @@ main: {
     rts
   .segment Data
     s1: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     s2: .fill SIZEOF_STRUCT_DEVICESLOT, 0
+  .segment Data
     ssA: .fill SIZEOF_STRUCT_DEVICESLOTSA, 0
+  .segment Data
     ds: .fill SIZEOF_STRUCT_DEVICESLOT, 0
 }
-  // File Data
+  // File Data Internal or Ignore
+.segment Data
   __0: .byte 'A', 'R'
   .text "f1"
   .byte 0
   .fill $fd, 0
+.segment Data
   __1: .byte 'B', 'W'
   .text "f2"
   .byte 0
   .fill $fd, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::$0 // zp[2]:006 (0x06) 22.0
+struct deviceslot *main::$13 // zp[2]:002 (0x02) 11.0
+unsigned int main::$14 // zp[2]:002 (0x02) 22.0
+unsigned int main::$15 // zp[2]:002 (0x02) 22.0
+unsigned int main::$4 // zp[2]:002 (0x02) 22.0
+unsigned int main::i#1 // i zp[2]:004 (0x04) 16.5
+unsigned int main::i#2 // i zp[2]:004 (0x04) 6.875
 
-zp[2]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ main::$14 main::$15 main::$4 main::$13 ]
-zp[2]:6 [ main::$0 ]
+zp[2]:004 (0x04) [ main::i#2 main::i#1 ]
+zp[2]:002 (0x02) [ main::$14 main::$15 main::$4 main::$13 ]
+zp[2]:006 (0x06) [ main::$0 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

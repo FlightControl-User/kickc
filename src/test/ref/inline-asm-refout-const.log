@@ -20,6 +20,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char table[] = "cml!"z
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -29,6 +31,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -59,8 +62,6 @@ Uplifting [main] best 27 combination
 Uplifting [] best 27 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates how inline assembler can reference data from the outside program without the data being optimized away as unused
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-refout-const.prg", type="prg", segments="Program"]
@@ -70,11 +71,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates how inline assembler can reference data from the outside program without the data being optimized away as unused
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { ldx#0 !: ldatable,x staSCREEN+1,x inx cpx#4 bne!-  }
     ldx #0
   !:
@@ -89,9 +101,10 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   table: .text "cml!"
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -100,6 +113,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char table[] = "cml!"z
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -107,8 +122,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 24
 
-  // File Comments
-// Illustrates how inline assembler can reference data from the outside program without the data being optimized away as unused
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-asm-refout-const.prg", type="prg", segments="Program"]
@@ -118,11 +131,22 @@ Score: 24
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Illustrates how inline assembler can reference data from the outside program without the data being optimized away as unused
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { ldx#0 !: ldatable,x staSCREEN+1,x inx cpx#4 bne!-  }
     ldx #0
@@ -137,12 +161,15 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   table: .text "cml!"
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

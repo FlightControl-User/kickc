@@ -25,6 +25,17 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const main::SCREEN = (char *)$400
+struct Circle main::t_c1
+struct Point main::t_c1_center
+__constant char main::t_c1_center_x = 1
+__constant char main::t_c1_center_y = 2
+__constant char main::t_c1_radius = 3
+struct Circle main::t_c2
+struct Point main::t_c2_center
+__constant char main::t_c2_center_x = 4
+__constant char main::t_c2_center_y = 5
+__constant char main::t_c2_radius = 6
 
 Adding number conversion cast (unumber) 0 in main::SCREEN[0] = main::t_c1_center_x
 Adding number conversion cast (unumber) 1 in main::SCREEN[1] = main::t_c1_center_y
@@ -62,6 +73,7 @@ Consolidated array index constant in *(main::SCREEN+4)
 Consolidated array index constant in *(main::SCREEN+5)
 Successful SSA optimization Pass2ConstantAdditionElimination
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -83,6 +95,10 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+struct Circle main::t_c1
+struct Point main::t_c1_center
+struct Circle main::t_c2
+struct Point main::t_c2_center
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -108,8 +124,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal struct - nesting structs 3 levels
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-7.prg", type="prg", segments="Program"]
@@ -119,10 +133,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - nesting structs 3 levels
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const t_c1_radius = 3
     .const t_c2_radius = 6
     .const t_c1_center_x = 1
@@ -130,6 +153,8 @@ main: {
     .const t_c2_center_x = 4
     .const t_c2_center_y = 5
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [0] *main::SCREEN = main::t_c1_center_x -- _deref_pbuc1=vbuc2 
     lda #t_c1_center_x
     sta SCREEN
@@ -154,7 +179,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -163,6 +189,17 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+struct Circle main::t_c1
+struct Point main::t_c1_center
+__constant char main::t_c1_center_x = 1
+__constant char main::t_c1_center_y = 2
+__constant char main::t_c1_radius = 3
+struct Circle main::t_c2
+struct Point main::t_c2_center
+__constant char main::t_c2_center_x = 4
+__constant char main::t_c2_center_y = 5
+__constant char main::t_c2_radius = 6
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -170,8 +207,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Minimal struct - nesting structs 3 levels
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-7.prg", type="prg", segments="Program"]
@@ -181,10 +216,19 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal struct - nesting structs 3 levels
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const t_c1_radius = 3
     .const t_c2_radius = 6
     .const t_c1_center_x = 1
@@ -192,6 +236,8 @@ main: {
     .const t_c2_center_x = 4
     .const t_c2_center_y = 5
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // SCREEN[0] = t.c1.center.x
     // [0] *main::SCREEN = main::t_c1_center_x -- _deref_pbuc1=vbuc2 
     lda #t_c1_center_x
@@ -221,10 +267,13 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

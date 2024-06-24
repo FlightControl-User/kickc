@@ -49,6 +49,22 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+char v
+char v#0
+char v#1
+char v#10
+char v#11
+char v#12
+char v#13
+char v#2
+char v#3
+char v#4
+char v#5
+char v#6
+char v#7
+char v#8
+char v#9
 
 Adding number conversion cast (unumber) 0 in SCREEN[0] = v#0
 Adding number conversion cast (unumber) 7 in v#2 = 7
@@ -92,6 +108,7 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -112,6 +129,7 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char v
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -126,8 +144,6 @@ Uplifting [main] best 45 combination
 Uplifting [] best 45 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test removal of empty function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="empty-function-0.prg", type="prg", segments="Program"]
@@ -137,12 +153,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const v = 7
+  // start-assembler
+  // File Comments
+// Test removal of empty function
+  // Global constants and variables
+  // constants
+  .label v = 7
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -155,7 +182,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -166,6 +194,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char v
+__constant char v#2 = 7 // v
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -173,8 +204,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Test removal of empty function
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="empty-function-0.prg", type="prg", segments="Program"]
@@ -184,12 +213,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const v = 7
+  // start-assembler
+  // File Comments
+// Test removal of empty function
+  // Global constants and variables
+  // constants
+  .label v = 7
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
     // SCREEN[0] = v
     // [1] *SCREEN = v#2 -- _deref_pbuc1=vbuc2 
@@ -200,10 +240,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

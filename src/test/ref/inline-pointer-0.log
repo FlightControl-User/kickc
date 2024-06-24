@@ -20,6 +20,7 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *main::screen = (char *)4w=0
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -30,6 +31,7 @@ Finalized unsigned number type (char) 4
 Finalized unsigned number type (char) 0
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -60,8 +62,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating a literal pointer from two bytes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-pointer-0.prg", type="prg", segments="Program"]
@@ -71,11 +71,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating a literal pointer from two bytes
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = 4*$100+0
+    // variables
+    // variables-zero-page
     // [0] *main::screen = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
     sta screen
@@ -85,7 +96,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -94,6 +106,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::screen = (char *)4w=0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -101,8 +114,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Tests creating a literal pointer from two bytes
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-pointer-0.prg", type="prg", segments="Program"]
@@ -112,11 +123,22 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating a literal pointer from two bytes
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = 4*$100+0
+    // variables
+    // variables-zero-page
     // *screen = 'a'
     // [0] *main::screen = 'a' -- _deref_pbuc1=vbuc2 
     lda #'a'
@@ -126,10 +148,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

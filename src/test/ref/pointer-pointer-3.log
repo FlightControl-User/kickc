@@ -48,6 +48,17 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__loadstore char * volatile screen
+__constant char *screen1 = (char *)$400
+__constant char *screen2 = (char *)$400+$28
+char **setscreen::screen
+char **setscreen::screen#0
+char **setscreen::screen#1
+char **setscreen::screen#2
+char *setscreen::val
+char *setscreen::val#0
+char *setscreen::val#1
+char *setscreen::val#2
 
 Adding number conversion cast (unumber) $28 in 
 Adding number conversion cast (unumber) 0 in screen[0] = 'a'
@@ -90,6 +101,7 @@ Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [__start] to main:3 
 Calls in [main] to setscreen:7 setscreen:9 
+Calls in [setscreen] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -142,6 +154,10 @@ setscreen::@return: scope:[setscreen]  from setscreen
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char * volatile screen // 2.666666666666667
+char **setscreen::screen
+char *setscreen::val
+char *setscreen::val#2 // 101.0
 
 Initial phi equivalence classes
 [ setscreen::val#2 ]
@@ -149,30 +165,28 @@ Added variable screen to live range equivalence class [ screen ]
 Complete equivalence classes
 [ setscreen::val#2 ]
 [ screen ]
-Allocated zp[2]:2 [ setscreen::val#2 ]
-Allocated zp[2]:4 [ screen ]
+Allocated to zp[2]:002 (0x02) [ setscreen::val#2 ] // 101.0
+Allocated to zp[2]:004 (0x04) [ screen ] // 2.666666666666667
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] screen = (char *) 1024 [ screen ] (  [ screen ] { }  ) always clobbers reg byte a 
 Statement [7] *screen = 'a' [ screen ] ( main:3 [ screen ] { }  ) always clobbers reg byte a reg byte y 
 Statement [9] *screen = 'a' [ ] ( main:3 [ ] { }  ) always clobbers reg byte a reg byte y 
 Statement [12] *(&screen) = setscreen::val#2 [ screen ] ( main:3::setscreen:6 [ screen ] { }  main:3::setscreen:8 [ screen ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ setscreen::val#2 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ screen ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ setscreen::val#2 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ screen ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [setscreen] 101: zp[2]:2 [ setscreen::val#2 ] 
-Uplift Scope [] 2.67: zp[2]:4 [ screen ] 
+Uplift Scope [setscreen] 101: zp[2]:002 (0x02) [ setscreen::val#2 ] 
+Uplift Scope [] 2.67: zp[2]:004 (0x04) [ screen ] 
 Uplift Scope [main] 
 Uplift Scope [__start] 
 
-Uplifting [setscreen] best 146 combination zp[2]:2 [ setscreen::val#2 ] 
-Uplifting [] best 146 combination zp[2]:4 [ screen ] 
+Uplifting [setscreen] best 146 combination zp[2]:002 (0x02) [ setscreen::val#2 ] 
+Uplifting [] best 146 combination zp[2]:004 (0x04) [ screen ] 
 Uplifting [main] best 146 combination 
 Uplifting [__start] best 146 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests pointer to pointer in a more complex setup
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-pointer-3.prg", type="prg", segments="Program"]
@@ -182,13 +196,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests pointer to pointer in a more complex setup
+  // Global constants and variables
+  // constants
   .label screen1 = $400
   .label screen2 = $400+$28
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -212,8 +237,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] call setscreen
     // [11] phi from main to setscreen [phi:main->setscreen]
   setscreen_from_main:
@@ -252,9 +283,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // setscreen
 // void setscreen(char **screen, __zp(2) char *val)
 setscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label val = 2
     // [12] *(&screen) = setscreen::val#2 -- _deref_qbuc1=pbuz1 
     lda.z val
@@ -267,7 +303,8 @@ setscreen: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -293,6 +330,12 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__loadstore char * volatile screen // zp[2]:004 (0x04) 2.666666666666667
+__constant char *screen1 = (char *) 1024
+__constant char *screen2 = (char *) 1024+$28
+char **setscreen::screen
+char *setscreen::val
+char *setscreen::val#2 // val zp[2]:002 (0x02) 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -300,8 +343,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 98
 
-  // File Comments
-// Tests pointer to pointer in a more complex setup
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-pointer-3.prg", type="prg", segments="Program"]
@@ -311,13 +352,24 @@ Score: 98
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests pointer to pointer in a more complex setup
+  // Global constants and variables
+  // constants
   .label screen1 = $400
   .label screen2 = $400+$28
+  // variables
+  // variables-zero-page
   .label screen = 4
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // byte* screen = (char*)$400
     // [1] screen = (char *) 1024 -- pbuz1=pbuc1 
@@ -334,8 +386,14 @@ __start: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // setscreen(&screen, screen1)
     // [6] call setscreen
     // [11] phi from main to setscreen [phi:main->setscreen]
@@ -371,9 +429,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // setscreen
 // void setscreen(char **screen, __zp(2) char *val)
 setscreen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label val = 2
     // *screen = val
     // [12] *(&screen) = setscreen::val#2 -- _deref_qbuc1=pbuz1 
@@ -386,12 +449,17 @@ setscreen: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char * volatile screen // zp[2]:004 (0x04) 2.666666666666667
+char *setscreen::val#2 // val zp[2]:002 (0x02) 101.0
 
-zp[2]:2 [ setscreen::val#2 ]
-zp[2]:4 [ screen ]
+zp[2]:002 (0x02) [ setscreen::val#2 ]
+zp[2]:004 (0x04) [ screen ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

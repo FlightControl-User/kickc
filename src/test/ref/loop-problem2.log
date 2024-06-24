@@ -64,6 +64,17 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BORDER_COLOR = (char *)$d020
+__constant char * const SCREEN = (char *)$400
+bool mode_ctrl::$0
+char mode_ctrl::before
+char mode_ctrl::before#0
+bool print_cls::$0
+char *print_cls::sc
+char *print_cls::sc#0
+char *print_cls::sc#1
+char *print_cls::sc#2
+char *print_cls::sc#3
 
 Adding number conversion cast (unumber) $3e8 in print_cls::$0 = print_cls::sc#2 != SCREEN+$3e8
 Adding number conversion cast (unumber) $ff in mode_ctrl::$0 = mode_ctrl::before#0 == $ff
@@ -112,6 +123,8 @@ Adding NOP phi() at start of mode_ctrl
 Adding NOP phi() at start of mode_ctrl::@1
 CALL GRAPH
 Calls in [main] to print_cls:1 mode_ctrl:3 
+Calls in [print_cls] to 
+Calls in [mode_ctrl] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [12] print_cls::sc#4 = print_cls::sc#1
@@ -174,6 +187,11 @@ mode_ctrl::@2: scope:[mode_ctrl]  from mode_ctrl::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char mode_ctrl::before
+char mode_ctrl::before#0 // 202.0
+char *print_cls::sc
+char *print_cls::sc#1 // 202.0
+char *print_cls::sc#2 // 134.66666666666666
 
 Initial phi equivalence classes
 [ print_cls::sc#2 print_cls::sc#1 ]
@@ -181,29 +199,28 @@ Added variable mode_ctrl::before#0 to live range equivalence class [ mode_ctrl::
 Complete equivalence classes
 [ print_cls::sc#2 print_cls::sc#1 ]
 [ mode_ctrl::before#0 ]
-Allocated zp[2]:2 [ print_cls::sc#2 print_cls::sc#1 ]
-Allocated zp[1]:4 [ mode_ctrl::before#0 ]
+Allocated to zp[2]:002 (0x02) [ print_cls::sc#2 print_cls::sc#1 ] // 336.66666666666663
+Allocated to zp[1]:004 (0x04) [ mode_ctrl::before#0 ] // 202.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] if(print_cls::sc#2!=SCREEN+$3e8) goto print_cls::@2 [ print_cls::sc#2 ] ( print_cls:1 [ print_cls::sc#2 ] { }  ) always clobbers reg byte a 
 Statement [9] *print_cls::sc#2 = ' ' [ print_cls::sc#2 ] ( print_cls:1 [ print_cls::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [14] *BORDER_COLOR = 3 [ ] ( mode_ctrl:3 [ ] { }  ) always clobbers reg byte a 
 Statement [15] *BORDER_COLOR = 2 [ ] ( mode_ctrl:3 [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ print_cls::sc#2 print_cls::sc#1 ] : zp[2]:2 , 
-Potential registers zp[1]:4 [ mode_ctrl::before#0 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ print_cls::sc#2 print_cls::sc#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:004 (0x04) [ mode_ctrl::before#0 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_cls] 336.67: zp[2]:2 [ print_cls::sc#2 print_cls::sc#1 ] 
-Uplift Scope [mode_ctrl] 202: zp[1]:4 [ mode_ctrl::before#0 ] 
+Uplift Scope [print_cls] 336.67: zp[2]:002 (0x02) [ print_cls::sc#2 print_cls::sc#1 ] 
+Uplift Scope [mode_ctrl] 202: zp[1]:004 (0x04) [ mode_ctrl::before#0 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [print_cls] best 980 combination zp[2]:2 [ print_cls::sc#2 print_cls::sc#1 ] 
+Uplifting [print_cls] best 980 combination zp[2]:002 (0x02) [ print_cls::sc#2 print_cls::sc#1 ] 
 Uplifting [mode_ctrl] best 920 combination reg byte a [ mode_ctrl::before#0 ] 
 Uplifting [main] best 920 combination 
 Uplifting [] best 920 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-problem2.prg", type="prg", segments="Program"]
@@ -213,12 +230,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print_cls
     // [5] phi from main to print_cls [phi:main->print_cls]
   print_cls_from_main:
@@ -238,8 +265,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [6] phi from print_cls to print_cls::@1 [phi:print_cls->print_cls::@1]
   __b1_from_print_cls:
@@ -279,8 +312,14 @@ print_cls: {
     // [6] phi print_cls::sc#2 = print_cls::sc#1 [phi:print_cls::@2->print_cls::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // mode_ctrl
+// void mode_ctrl()
 mode_ctrl: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // mode_ctrl::@1
   __b1:
@@ -303,7 +342,8 @@ mode_ctrl: {
     sta BORDER_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -326,6 +366,13 @@ Removing instruction __b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BORDER_COLOR = (char *) 53280
+__constant char * const SCREEN = (char *) 1024
+char mode_ctrl::before
+char mode_ctrl::before#0 // reg byte a 202.0
+char *print_cls::sc
+char *print_cls::sc#1 // sc zp[2]:002 (0x02) 202.0
+char *print_cls::sc#2 // sc zp[2]:002 (0x02) 134.66666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -333,7 +380,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 794
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="loop-problem2.prg", type="prg", segments="Program"]
@@ -343,12 +389,22 @@ Score: 794
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label BORDER_COLOR = $d020
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print_cls()
     // [1] call print_cls
     // [5] phi from main to print_cls [phi:main->print_cls]
@@ -364,8 +420,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_cls
+// void print_cls()
 print_cls: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 2
     // [6] phi from print_cls to print_cls::@1 [phi:print_cls->print_cls::@1]
     // [6] phi print_cls::sc#2 = SCREEN [phi:print_cls->print_cls::@1#0] -- pbuz1=pbuc1 
@@ -404,8 +466,14 @@ print_cls: {
     // [6] phi print_cls::sc#2 = print_cls::sc#1 [phi:print_cls::@2->print_cls::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // mode_ctrl
+// void mode_ctrl()
 mode_ctrl: {
+    // constants
+    // variables
+    // variables-zero-page
     // mode_ctrl::@1
   __b1:
     // byte before = *BORDER_COLOR
@@ -429,11 +497,17 @@ mode_ctrl: {
     sta BORDER_COLOR
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char mode_ctrl::before#0 // reg byte a 202.0
+char *print_cls::sc#1 // sc zp[2]:002 (0x02) 202.0
+char *print_cls::sc#2 // sc zp[2]:002 (0x02) 134.66666666666666
 
-zp[2]:2 [ print_cls::sc#2 print_cls::sc#1 ]
+zp[2]:002 (0x02) [ print_cls::sc#2 print_cls::sc#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

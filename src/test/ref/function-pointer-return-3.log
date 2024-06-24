@@ -83,6 +83,37 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BACKGROUND = (char *)$d021
+__constant char * const BORDER = (char *)$d020
+__constant char OFFSET_STRUCT_TASK_HANDLER = 1
+__constant char OFFSET_STRUCT_TASK_PARAM = 0
+__constant char SIZEOF_STRUCT_TASK = 3
+__constant unsigned int STACK_BASE = $103
+unsigned int main::$0
+unsigned int main::$1
+bool main::$2
+struct Task *main::$3
+char main::$5
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+void (**run::$1)(char)
+char *run::$2
+void (**run::$3)(char)
+char *run::$4
+struct Task *run::task
+struct Task *run::task#0
+struct Task *run::task#1
+__constant char set_bg::OFFSET_STACK_COL = 0
+char set_bg::col
+char set_bg::col#0
+__constant char set_border::OFFSET_STACK_COL = 0
+char set_border::col
+char set_border::col#0
+__constant struct Task tasks[] = { { param: 0, handler: &set_border }, { param: 0, handler: &set_bg }, { param: 1, handler: &set_border }, { param: 2, handler: &set_bg } }
 
 Simplifying constant pointer cast (char *) 53280
 Simplifying constant pointer cast (char *) 53281
@@ -150,6 +181,8 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to run:7 
+Calls in [set_bg] to 
+Calls in [set_border] to 
 Calls in [run] to null:17 
 
 Created 1 initial phi equivalence classes
@@ -211,6 +244,17 @@ run::@return: scope:[run]  from run
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$5 // 61.5
+char main::$6 // 22.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 24.16666666666666
+struct Task *run::task
+struct Task *run::task#0 // 110.0
+char set_bg::col
+char set_bg::col#0 // 4.0
+char set_border::col
+char set_border::col#0 // 4.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -226,24 +270,24 @@ Complete equivalence classes
 [ run::task#0 ]
 [ set_bg::col#0 ]
 [ set_border::col#0 ]
-Allocated zp[2]:2 [ run::task#0 ]
-Allocated zp[1]:4 [ main::$5 ]
-Allocated zp[1]:5 [ main::i#2 main::i#1 ]
-Allocated zp[1]:6 [ main::$6 ]
-Allocated zp[1]:7 [ set_bg::col#0 ]
-Allocated zp[1]:8 [ set_border::col#0 ]
+Allocated to zp[2]:002 (0x02) [ run::task#0 ] // 110.0
+Allocated to zp[1]:004 (0x04) [ main::$5 ] // 61.5
+Allocated to zp[1]:005 (0x05) [ main::i#2 main::i#1 ] // 46.16666666666666
+Allocated to zp[1]:006 (0x06) [ main::$6 ] // 22.0
+Allocated to zp[1]:007 (0x07) [ set_bg::col#0 ] // 4.0
+Allocated to zp[1]:008 (0x08) [ set_border::col#0 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] main::$6 = main::i#2 << 1 [ main::i#2 main::$6 ] (  [ main::i#2 main::$6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
 Statement [4] main::$5 = main::$6 + main::i#2 [ main::i#2 main::$5 ] (  [ main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [5] run::task#0 = tasks + main::$5 [ main::i#2 main::$5 ] (  [ main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::$5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::$5 ]
 Statement [8] set_bg::col#0 = stackidx(char,set_bg::OFFSET_STACK_COL) [ set_bg::col#0 ] (  [ set_bg::col#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [11] set_border::col#0 = stackidx(char,set_border::OFFSET_STACK_COL) [ set_border::col#0 ] (  [ set_border::col#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [14] stackpush(char) = ((char *)tasks)[main::$5] [ ] ( run:6 [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [15] callexecute *(((void (**)(char))run::task#0)[OFFSET_STRUCT_TASK_HANDLER])  [ ] ( run:6 [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte x as potential for zp[1]:5 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:5 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:005 (0x05) [ main::i#2 main::i#1 ]
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [2] if(main::i#2<4*SIZEOF_STRUCT_TASK/SIZEOF_STRUCT_TASK) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$6 = main::i#2 << 1 [ main::i#2 main::$6 ] (  [ main::i#2 main::$6 ] { }  ) always clobbers reg byte a 
@@ -254,35 +298,32 @@ Statement [11] set_border::col#0 = stackidx(char,set_border::OFFSET_STACK_COL) [
 Statement [14] stackpush(char) = ((char *)tasks)[main::$5] [ ] ( run:6 [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [15] callexecute *(((void (**)(char))run::task#0)[OFFSET_STRUCT_TASK_HANDLER])  [ ] ( run:6 [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Potential registers zp[1]:5 [ main::i#2 main::i#1 ] : zp[1]:5 , 
-Potential registers zp[1]:6 [ main::$6 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$5 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ run::task#0 ] : zp[2]:2 , 
-Potential registers zp[1]:7 [ set_bg::col#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:8 [ set_border::col#0 ] : zp[1]:8 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::i#2 main::i#1 ] : zp[1]:005 (0x05) , 
+Potential registers zp[1]:006 (0x06) [ main::$6 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$5 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ run::task#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[1]:007 (0x07) [ set_bg::col#0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ set_border::col#0 ] : zp[1]:008 (0x08) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 61.5: zp[1]:4 [ main::$5 ] 46.17: zp[1]:5 [ main::i#2 main::i#1 ] 22: zp[1]:6 [ main::$6 ] 
-Uplift Scope [run] 110: zp[2]:2 [ run::task#0 ] 
-Uplift Scope [set_border] 4: zp[1]:8 [ set_border::col#0 ] 
-Uplift Scope [set_bg] 4: zp[1]:7 [ set_bg::col#0 ] 
+Uplift Scope [main] 61.5: zp[1]:004 (0x04) [ main::$5 ] 46.17: zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 22: zp[1]:006 (0x06) [ main::$6 ] 
+Uplift Scope [run] 110: zp[2]:002 (0x02) [ run::task#0 ] 
+Uplift Scope [set_border] 4: zp[1]:008 (0x08) [ set_border::col#0 ] 
+Uplift Scope [set_bg] 4: zp[1]:007 (0x07) [ set_bg::col#0 ] 
 Uplift Scope [Task] 
 Uplift Scope [] 
 
-Uplifting [main] best 2669 combination reg byte x [ main::$5 ] zp[1]:5 [ main::i#2 main::i#1 ] reg byte a [ main::$6 ] 
-Uplifting [run] best 2669 combination zp[2]:2 [ run::task#0 ] 
+Uplifting [main] best 2669 combination reg byte x [ main::$5 ] zp[1]:005 (0x05) [ main::i#2 main::i#1 ] reg byte a [ main::$6 ] 
+Uplifting [run] best 2669 combination zp[2]:002 (0x02) [ run::task#0 ] 
 Uplifting [set_border] best 2663 combination reg byte a [ set_border::col#0 ] 
 Uplifting [set_bg] best 2657 combination reg byte a [ set_bg::col#0 ] 
 Uplifting [Task] best 2657 combination 
 Uplifting [] best 2657 combination 
-Attempting to uplift remaining variables inzp[1]:5 [ main::i#2 main::i#1 ]
-Uplifting [main] best 2657 combination zp[1]:5 [ main::i#2 main::i#1 ] 
-Allocated (was zp[1]:5) zp[1]:4 [ main::i#2 main::i#1 ]
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ main::i#2 main::i#1 ]
+Uplifting [main] best 2657 combination zp[1]:005 (0x05) [ main::i#2 main::i#1 ] 
+Re-allocated zp[1]:005 (0x05) to zp[1]:004 (0x04) [ main::i#2 main::i#1 ] // 46.16666666666666
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Calling a function pointer with return value
-// Calling a function pointer inside a struct without *
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-return-3.prg", type="prg", segments="Program"]
@@ -292,15 +333,27 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_TASK = 3
-  .const OFFSET_STRUCT_TASK_HANDLER = 1
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Calling a function pointer with return value
+// Calling a function pointer inside a struct without *
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_TASK = 3
+  .label OFFSET_STRUCT_TASK_HANDLER = 1
+  .label STACK_BASE = $103
   .label BORDER = $d020
   .label BACKGROUND = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 4
     // [1] phi from main main::@1 to main::@1 [phi:main/main::@1->main::@1]
   __b1_from_main:
@@ -345,10 +398,15 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // set_bg
 // void set_bg(__register(A) char col)
 set_bg: {
+    // constants
     .const OFFSET_STACK_COL = 0
+    // variables
+    // variables-zero-page
     // [8] set_bg::col#0 = stackidx(char,set_bg::OFFSET_STACK_COL) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_COL,x
@@ -360,10 +418,15 @@ set_bg: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // set_border
 // void set_border(__register(A) char col)
 set_border: {
+    // constants
     .const OFFSET_STACK_COL = 0
+    // variables
+    // variables-zero-page
     // [11] set_border::col#0 = stackidx(char,set_border::OFFSET_STACK_COL) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_COL,x
@@ -375,9 +438,14 @@ set_border: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // run
 // void run(__zp(2) struct Task *task)
 run: {
+    // constants
+    // variables
+    // variables-zero-page
     .label task = 2
     // [14] stackpush(char) = ((char *)tasks)[main::$5] -- _stackpushbyte_=pbuc1_derefidx_vbuxx 
     lda tasks,x
@@ -399,7 +467,7 @@ run: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   tasks: .byte 0
   .word set_border
@@ -409,6 +477,7 @@ run: {
   .word set_border
   .byte 2
   .word set_bg
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -429,6 +498,25 @@ Relabelling long label __b1_from___b1 to __b3
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
+__constant char * const BACKGROUND = (char *) 53281
+__constant char * const BORDER = (char *) 53280
+__constant char OFFSET_STRUCT_TASK_HANDLER = 1
+__constant char SIZEOF_STRUCT_TASK = 3
+__constant unsigned int STACK_BASE = $103
+char main::$5 // reg byte x 61.5
+char main::$6 // reg byte a 22.0
+char main::i
+char main::i#1 // i zp[1]:004 (0x04) 22.0
+char main::i#2 // i zp[1]:004 (0x04) 24.16666666666666
+struct Task *run::task
+struct Task *run::task#0 // task zp[2]:002 (0x02) 110.0
+__constant char set_bg::OFFSET_STACK_COL = 0
+char set_bg::col
+char set_bg::col#0 // reg byte a 4.0
+__constant char set_border::OFFSET_STACK_COL = 0
+char set_border::col
+char set_border::col#0 // reg byte a 4.0
+__constant struct Task tasks[] = { { param: 0, handler: &set_border }, { param: 0, handler: &set_bg }, { param: 1, handler: &set_border }, { param: 2, handler: &set_bg } }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -436,9 +524,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 2318
 
-  // File Comments
-// Calling a function pointer with return value
-// Calling a function pointer inside a struct without *
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-return-3.prg", type="prg", segments="Program"]
@@ -448,15 +533,27 @@ Score: 2318
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_TASK = 3
-  .const OFFSET_STRUCT_TASK_HANDLER = 1
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Calling a function pointer with return value
+// Calling a function pointer inside a struct without *
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_TASK = 3
+  .label OFFSET_STRUCT_TASK_HANDLER = 1
+  .label STACK_BASE = $103
   .label BORDER = $d020
   .label BACKGROUND = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 4
     // [1] phi from main main::@1 to main::@1 [phi:main/main::@1->main::@1]
   __b3:
@@ -500,10 +597,15 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // set_bg
 // void set_bg(__register(A) char col)
 set_bg: {
+    // constants
     .const OFFSET_STACK_COL = 0
+    // variables
+    // variables-zero-page
     // [8] set_bg::col#0 = stackidx(char,set_bg::OFFSET_STACK_COL) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_COL,x
@@ -515,10 +617,15 @@ set_bg: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // set_border
 // void set_border(__register(A) char col)
 set_border: {
+    // constants
     .const OFFSET_STACK_COL = 0
+    // variables
+    // variables-zero-page
     // [11] set_border::col#0 = stackidx(char,set_border::OFFSET_STACK_COL) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_COL,x
@@ -530,9 +637,14 @@ set_border: {
     // [13] return 
     rts
 }
+  // code segment
+.segment Code
   // run
 // void run(__zp(2) struct Task *task)
 run: {
+    // constants
+    // variables
+    // variables-zero-page
     .label task = 2
     // task->handler(task->param)
     // [14] stackpush(char) = ((char *)tasks)[main::$5] -- _stackpushbyte_=pbuc1_derefidx_vbuxx 
@@ -554,7 +666,7 @@ run: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   tasks: .byte 0
   .word set_border
@@ -564,11 +676,21 @@ run: {
   .word set_border
   .byte 2
   .word set_bg
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$5 // reg byte x 61.5
+char main::$6 // reg byte a 22.0
+char main::i#1 // i zp[1]:004 (0x04) 22.0
+char main::i#2 // i zp[1]:004 (0x04) 24.16666666666666
+struct Task *run::task#0 // task zp[2]:002 (0x02) 110.0
+char set_bg::col#0 // reg byte a 4.0
+char set_border::col#0 // reg byte a 4.0
 
-zp[1]:4 [ main::i#2 main::i#1 ]
-zp[2]:2 [ run::task#0 ]
+zp[1]:004 (0x04) [ main::i#2 main::i#1 ]
+zp[2]:002 (0x02) [ run::task#0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

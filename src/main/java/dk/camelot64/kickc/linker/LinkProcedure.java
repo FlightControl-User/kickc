@@ -15,6 +15,9 @@ public class LinkProcedure {
     /** Indicates whether the procedure is exported. */
     boolean exported;
 
+    /** Indicates whether the procedure hosts an interrupt routine */
+    boolean interrupt;
+
     /** The allocated level of the procedure. */
     int allocatedLevel;
 
@@ -41,13 +44,13 @@ public class LinkProcedure {
      *
      * @param procedureName the name of the procedure
      * @param libraryName the name of the library containing the procedure
-     * @param exported indicates whether the procedure is exported
      */
-    public LinkProcedure(String procedureName, String libraryName, boolean exported) {
+    public LinkProcedure(String procedureName, String libraryName) {
         this.linkProcedureName = procedureName;
         this.linkLibraryName = libraryName;
         zpVariables = new LinkZeroPageVariables();
-        this.exported = exported;
+        this.exported = false;
+        this.interrupt = false;
         allocatedLevel = -1;
         called = false;
     }
@@ -274,6 +277,30 @@ public class LinkProcedure {
      */
     public boolean isExported() {
         return exported;
+    }
+
+    /**
+     * Sets the procedure flagged as exported.
+     * @param exported true indicates the procedure is exported.
+     */
+    public void setExported(boolean exported) {
+        this.exported = exported;
+    }
+
+    /**
+     * Checks if the procedure is an interrupt service routine.
+     * @return true indicates the procedure is an interrupt service routine.
+     */
+    public boolean isInterrupt() {
+        return interrupt;
+    }
+
+    /**
+     * Sets the procedure as an interrupt service routine.
+     * @param interrupt true indicates the procedure is an interrupt service routine.
+     */
+    public void setInterrupt(boolean interrupt) {
+        this.interrupt = interrupt;
     }
 
     /**

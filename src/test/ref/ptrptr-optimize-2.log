@@ -42,6 +42,15 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__loadstore char * volatile main::screen
+char sub::ch
+char sub::ch#0
+char sub::ch#1
+char sub::ch#2
+char **sub::dst
+char **sub::dst#0
+char **sub::dst#1
+char **sub::dst#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -70,6 +79,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to sub:1 sub:3 
+Calls in [sub] to 
 
 Created 1 initial phi equivalence classes
 Coalesced down to 1 phi equivalence classes
@@ -103,6 +113,10 @@ sub::@return: scope:[sub]  from sub
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore char * volatile main::screen // 0.2857142857142857
+char sub::ch
+char sub::ch#2 // 11.0
+char **sub::dst
 
 Initial phi equivalence classes
 [ sub::ch#2 ]
@@ -110,28 +124,25 @@ Added variable main::screen to live range equivalence class [ main::screen ]
 Complete equivalence classes
 [ sub::ch#2 ]
 [ main::screen ]
-Allocated zp[1]:2 [ sub::ch#2 ]
-Allocated zp[2]:3 [ main::screen ]
+Allocated to zp[1]:002 (0x02) [ sub::ch#2 ] // 11.0
+Allocated to zp[2]:003 (0x03) [ main::screen ] // 0.2857142857142857
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::screen = (char *) 1024 [ main::screen ] (  [ main::screen ] { }  ) always clobbers reg byte a 
 Statement [6] *(*(&main::screen)) = sub::ch#2 [ main::screen ] ( sub:1 [ main::screen ] { }  sub:3 [ main::screen ] { }  ) always clobbers reg byte y 
-Potential registers zp[1]:2 [ sub::ch#2 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:3 [ main::screen ] : zp[2]:3 , 
+Potential registers zp[1]:002 (0x02) [ sub::ch#2 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:003 (0x03) [ main::screen ] : zp[2]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [sub] 11: zp[1]:2 [ sub::ch#2 ] 
-Uplift Scope [main] 0.29: zp[2]:3 [ main::screen ] 
+Uplift Scope [sub] 11: zp[1]:002 (0x02) [ sub::ch#2 ] 
+Uplift Scope [main] 0.29: zp[2]:003 (0x03) [ main::screen ] 
 Uplift Scope [] 
 
 Uplifting [sub] best 79 combination reg byte a [ sub::ch#2 ] 
-Uplifting [main] best 79 combination zp[2]:3 [ main::screen ] 
+Uplifting [main] best 79 combination zp[2]:003 (0x03) [ main::screen ] 
 Uplifting [] best 79 combination 
-Allocated (was zp[2]:3) zp[2]:2 [ main::screen ]
+Re-allocated zp[2]:003 (0x03) to zp[2]:002 (0x02) [ main::screen ] // 0.2857142857142857
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests (non-)optimization of constant pointers to pointers
-// The two examples of &screen is not detected as identical leading to ASM that could be optimized more
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ptrptr-optimize-2.prg", type="prg", segments="Program"]
@@ -141,10 +152,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests (non-)optimization of constant pointers to pointers
+// The two examples of &screen is not detected as identical leading to ASM that could be optimized more
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // [0] main::screen = (char *) 1024 -- pbuz1=pbuc1 
     lda #<$400
@@ -174,9 +197,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // sub
 // void sub(__register(A) char ch, char **dst)
 sub: {
+    // constants
+    // variables
+    // variables-zero-page
     // [6] *(*(&main::screen)) = sub::ch#2 -- _deref_(_deref_qbuc1)=vbuaa 
     ldy.z main.screen
     sty.z $fe
@@ -195,7 +223,8 @@ sub: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -212,6 +241,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__loadstore char * volatile main::screen // zp[2]:002 (0x02) 0.2857142857142857
+char sub::ch
+char sub::ch#2 // reg byte a 11.0
+char **sub::dst
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -219,9 +252,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 70
 
-  // File Comments
-// Tests (non-)optimization of constant pointers to pointers
-// The two examples of &screen is not detected as identical leading to ASM that could be optimized more
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="ptrptr-optimize-2.prg", type="prg", segments="Program"]
@@ -231,10 +261,22 @@ Score: 70
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests (non-)optimization of constant pointers to pointers
+// The two examples of &screen is not detected as identical leading to ASM that could be optimized more
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 2
     // byte* screen = (char*)0x400
     // [0] main::screen = (char *) 1024 -- pbuz1=pbuc1 
@@ -261,9 +303,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // sub
 // void sub(__register(A) char ch, char **dst)
 sub: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(*dst)++ = ch
     // [6] *(*(&main::screen)) = sub::ch#2 -- _deref_(_deref_qbuc1)=vbuaa 
     ldy.z main.screen
@@ -283,11 +330,16 @@ sub: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore char * volatile main::screen // zp[2]:002 (0x02) 0.2857142857142857
+char sub::ch#2 // reg byte a 11.0
 
-zp[2]:2 [ main::screen ]
+zp[2]:002 (0x02) [ main::screen ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

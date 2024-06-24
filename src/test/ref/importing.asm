@@ -6,17 +6,36 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const RED = 2
+    // File Comments
+  // Global constants and variables
+
+    // constants
+  .label RED = 2
   .label BG_COLOR = $d021
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    .label screen = $400
-    // *screen = 1
-    lda #1
-    sta screen
-    // *BG_COLOR = RED
-    lda #RED
-    sta BG_COLOR
-    // }
-    rts
+
+    // constants
+  .label screen = $400
+
+    // variables
+
+    // [0] *main::screen = 1 -- _deref_pbuc1=vbuc2 
+  lda #1
+  sta screen
+  // [1] *BG_COLOR = RED -- _deref_pbuc1=vbuc2 
+  lda #RED
+  sta BG_COLOR
+  // main::@return
+  // [2] return 
+  rts
 }
+
+    // File Data Internal or Ignore
+

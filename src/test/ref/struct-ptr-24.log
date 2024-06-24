@@ -53,6 +53,21 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+bool PrintName::$0
+bool PrintName::$1
+struct fileentry *PrintName::file
+struct fileentry *PrintName::file#0
+struct fileentry *PrintName::file#1
+__constant char SIZEOF_STRUCT_FILEENTRY = 2
+__constant struct fileentry *dir = (struct fileentry *) 0
+__constant struct fileentry *filesEnd = (struct fileentry *) 0
+bool main::$0
+struct fileentry *main::file
+struct fileentry *main::file#0
+struct fileentry *main::file#1
+struct fileentry *main::file#2
+struct fileentry *main::file#3
+struct fileentry *main::file#4
 
 Adding number conversion cast (unumber) 1 in *((char *)$c7) = 1
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -87,6 +102,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to PrintName:5 
+Calls in [PrintName] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::file#5 = main::file#1
@@ -127,6 +143,11 @@ PrintName::@return: scope:[PrintName]  from PrintName PrintName::@1
 
 
 VARIABLE REGISTER WEIGHTS
+struct fileentry *PrintName::file
+struct fileentry *PrintName::file#0 // 112.0
+struct fileentry *main::file
+struct fileentry *main::file#1 // 22.0
+struct fileentry *main::file#2 // 11.0
 
 Initial phi equivalence classes
 [ main::file#2 main::file#1 ]
@@ -134,32 +155,31 @@ Added variable PrintName::file#0 to live range equivalence class [ PrintName::fi
 Complete equivalence classes
 [ main::file#2 main::file#1 ]
 [ PrintName::file#0 ]
-Allocated zp[2]:2 [ PrintName::file#0 ]
-Allocated zp[2]:4 [ main::file#2 main::file#1 ]
+Allocated to zp[2]:002 (0x02) [ PrintName::file#0 ] // 112.0
+Allocated to zp[2]:004 (0x04) [ main::file#2 main::file#1 ] // 33.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::file#2!=filesEnd) goto main::@2 [ main::file#2 ] (  [ main::file#2 ] { }  ) always clobbers reg byte a 
 Statement [4] PrintName::file#0 = main::file#2 [ main::file#2 PrintName::file#0 ] (  [ main::file#2 PrintName::file#0 ] { { PrintName::file#0 = main::file#2 } }  ) always clobbers reg byte a 
 Statement [6] main::file#1 = main::file#2 + SIZEOF_STRUCT_FILEENTRY [ main::file#1 ] (  [ main::file#1 ] { }  ) always clobbers reg byte a 
 Statement [7] if(PrintName::file#0!=dir) goto PrintName::@return [ ] ( PrintName:5 [ main::file#2 ] { { PrintName::file#0 = main::file#2 } }  ) always clobbers reg byte a 
 Statement [8] *((char *) 199) = 1 [ ] ( PrintName:5 [ main::file#2 ] { { PrintName::file#0 = main::file#2 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:4 [ main::file#2 main::file#1 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ PrintName::file#0 ] : zp[2]:2 , 
+Potential registers zp[2]:004 (0x04) [ main::file#2 main::file#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ PrintName::file#0 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [PrintName] 112: zp[2]:2 [ PrintName::file#0 ] 
-Uplift Scope [main] 33: zp[2]:4 [ main::file#2 main::file#1 ] 
+Uplift Scope [PrintName] 112: zp[2]:002 (0x02) [ PrintName::file#0 ] 
+Uplift Scope [main] 33: zp[2]:004 (0x04) [ main::file#2 main::file#1 ] 
 Uplift Scope [fileentry] 
 Uplift Scope [] 
 
-Uplifting [PrintName] best 763 combination zp[2]:2 [ PrintName::file#0 ] 
-Uplifting [main] best 763 combination zp[2]:4 [ main::file#2 main::file#1 ] 
+Uplifting [PrintName] best 763 combination zp[2]:002 (0x02) [ PrintName::file#0 ] 
+Uplifting [main] best 763 combination zp[2]:004 (0x04) [ main::file#2 main::file#1 ] 
 Uplifting [fileentry] best 763 combination 
 Uplifting [] best 763 combination 
-Coalescing zero page register [ zp[2]:4 [ main::file#2 main::file#1 ] ] with [ zp[2]:2 [ PrintName::file#0 ] ] - score: 1
-Allocated (was zp[2]:4) zp[2]:2 [ main::file#2 main::file#1 PrintName::file#0 ]
+Coalescing zero page register [ zp[2]:004 (0x04) [ main::file#2 main::file#1 ] ] with [ zp[2]:002 (0x02) [ PrintName::file#0 ] ] - score: 1
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::file#2 main::file#1 PrintName::file#0 ] // 145.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-24.prg", type="prg", segments="Program"]
@@ -169,13 +189,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_FILEENTRY = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_FILEENTRY = 2
   .label filesEnd = 0
   .label dir = 0
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label file = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -220,9 +250,14 @@ main: {
     // [1] phi main::file#2 = main::file#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // PrintName
 // void PrintName(__zp(2) struct fileentry *file)
 PrintName: {
+    // constants
+    // variables
+    // variables-zero-page
     .label file = 2
     // [7] if(PrintName::file#0!=dir) goto PrintName::@return -- pssz1_neq_pssc1_then_la1 
     lda.z file+1
@@ -243,7 +278,8 @@ PrintName: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -262,6 +298,14 @@ Removing instruction __b1:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+struct fileentry *PrintName::file
+struct fileentry *PrintName::file#0 // file zp[2]:002 (0x02) 112.0
+__constant char SIZEOF_STRUCT_FILEENTRY = 2
+__constant struct fileentry *dir = (struct fileentry *) 0
+__constant struct fileentry *filesEnd = (struct fileentry *) 0
+struct fileentry *main::file
+struct fileentry *main::file#1 // file zp[2]:002 (0x02) 22.0
+struct fileentry *main::file#2 // file zp[2]:002 (0x02) 11.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -269,7 +313,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 527
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-24.prg", type="prg", segments="Program"]
@@ -279,13 +322,23 @@ Score: 527
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_FILEENTRY = 2
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_FILEENTRY = 2
   .label filesEnd = 0
   .label dir = 0
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label file = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::file#2 = (struct fileentry *) 0 [phi:main->main::@1#0] -- pssz1=pssc1 
@@ -326,9 +379,14 @@ main: {
     // [1] phi main::file#2 = main::file#1 [phi:main::@3->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // PrintName
 // void PrintName(__zp(2) struct fileentry *file)
 PrintName: {
+    // constants
+    // variables
+    // variables-zero-page
     .label file = 2
     // if (file == dir)
     // [7] if(PrintName::file#0!=dir) goto PrintName::@return -- pssz1_neq_pssc1_then_la1 
@@ -349,11 +407,17 @@ PrintName: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+struct fileentry *PrintName::file#0 // file zp[2]:002 (0x02) 112.0
+struct fileentry *main::file#1 // file zp[2]:002 (0x02) 22.0
+struct fileentry *main::file#2 // file zp[2]:002 (0x02) 11.0
 
-zp[2]:2 [ main::file#2 main::file#1 PrintName::file#0 ]
+zp[2]:002 (0x02) [ main::file#2 main::file#1 PrintName::file#0 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

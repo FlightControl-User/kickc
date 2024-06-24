@@ -20,6 +20,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char main::b = (char)~$10
+__constant char * const main::screen = (char *)$400
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -33,6 +35,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying constant integer cast ~$10
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -63,8 +66,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test that bitwise NOT (~) is handled correctly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitwise-not-1.prg", type="prg", segments="Program"]
@@ -74,12 +75,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that bitwise NOT (~) is handled correctly
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const b = $10^$ff
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::screen = main::b -- _deref_pbuc1=vbuc2 
     lda #b
     sta screen
@@ -89,7 +101,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -98,6 +111,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char main::b = ~$10
+__constant char * const main::screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -105,8 +120,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Test that bitwise NOT (~) is handled correctly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="bitwise-not-1.prg", type="prg", segments="Program"]
@@ -116,12 +129,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test that bitwise NOT (~) is handled correctly
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const b = $10^$ff
     .label screen = $400
+    // variables
+    // variables-zero-page
     // *screen = b
     // [0] *main::screen = main::b -- _deref_pbuc1=vbuc2 
     lda #b
@@ -131,10 +155,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

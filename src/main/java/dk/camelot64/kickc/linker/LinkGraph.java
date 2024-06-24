@@ -16,7 +16,7 @@ public class LinkGraph {
     private final LinkProcedureCalls procedureCalls;
 
     /** A map of procedures to their corresponding nodes in the call graph. */
-    private final Map<LinkProcedure, LinkNode> nodeMap;
+    private Map<LinkProcedure, LinkNode> nodeMap;
 
     /**
      * Constructs a new LinkGraph instance with the specified program and libraries.
@@ -44,11 +44,21 @@ public class LinkGraph {
     /**
      * Builds the call graph starting from the root procedure.
      *
-     * @param rootProcedure the root procedure to start building the call graph from
-     * @return the root node of the call graph
+     * @param rootProcedures the set of root procedures to start building the call graph from
+     * @return the map of root nodes having each a the call graph, indexed by the root procedures.
      */
-    public LinkNode buildCallGraph(LinkProcedure rootProcedure) {
-        return buildCallGraphRecursive(rootProcedure);
+    public Map<LinkProcedure, LinkNode> buildCallGraphsFromRootProcedures(List<LinkProcedure> rootProcedures) {
+        Map<LinkProcedure, LinkNode> callGraphs = new HashMap<>();
+        Set<LinkProcedure> removeRootProcedures = new HashSet<>();
+        for(LinkProcedure rootProcedure : rootProcedures) {
+            LinkNode rootNode = buildCallGraphRecursive(rootProcedure);
+            if(rootNode != null && (rootProcedure.getLinkProcedureName().equals("main") || rootProcedure.getLinkProcedureName().equals("__start") || rootProcedure.isInterrupt()) )
+                callGraphs.put(rootProcedure, rootNode);
+            else
+                removeRootProcedures.add(rootProcedure);
+        }
+        rootProcedures.removeAll(removeRootProcedures);
+        return callGraphs;
     }
 
     /**
@@ -84,12 +94,55 @@ public class LinkGraph {
     }
 
     /**
+     * Identifies all root procedures (procedures that don't have a caller).
+     * This method is required because there are interrupts and other kind of procedures that
+     * are not directly called by the main function, but are "set" to a function pointer,
+     * using a function address reference and then later called through various means:
+     *   - interrupt vectors
+     *   - intrinsic procedures using pointer assigned procedures (like cputc).
+     *
+     * @return a list of root procedures
+     */
+    public List<LinkProcedure> getRootProcedures() {
+        List<LinkProcedure> allProcedures = new ArrayList<>(procedureCalls.getLinkProcedures());
+        List<LinkProcedure> calledProcedures = new ArrayList<>();
+
+        // Collect all called procedures
+        for (LinkProcedure caller : procedureCalls.getLinkProcedures()) {
+            LinkProcedures called = procedureCalls.getProceduresCalled(caller);
+            if (called != null) {
+                calledProcedures.addAll(called.getLinkProcedures());
+            }
+        }
+
+        // Root procedures are those that are not in the calledProcedures set
+        allProcedures.removeAll(calledProcedures);
+
+        return allProcedures;
+    }
+
+
+    /**
+     * Perform for each root procedures a level-order traversal of the root procedure call graph.
+     *
+     * @param rootProcedures the list of root procedures to build the levelled graph for.
+     */
+    public Map<LinkProcedure, List<LinkProcedures>> levelOrderTraversalRootProcedures(List<LinkProcedure> rootProcedures) {
+        Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs = new HashMap<>();
+        for(LinkProcedure rootProcedure : rootProcedures) {
+            List<LinkProcedures> levelledCallGraph = levelOrderTraversal(rootProcedure, levelledCallGraphs);
+            levelledCallGraphs.put(rootProcedure, levelledCallGraph);
+        }
+        return levelledCallGraphs;
+    }
+
+    /**
      * Performs a level-order traversal of the call graph starting from the specified procedure.
      *
      * @param linkProcedure the procedure to start the traversal from
      * @return a list of procedures at each level of the call graph
      */
-    public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure) {
+    public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure, Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs) {
         List<LinkProcedures> result = new LinkedList<>();
         if (linkProcedure == null || !nodeMap.containsKey(linkProcedure)) {
             return result;
@@ -107,11 +160,18 @@ public class LinkGraph {
 
             for (int i = 0; i < levelSize; i++) {
                 TraversalNode traversalNode = queue.poll(); // Get the next node in the queue
+                assert traversalNode != null;
+
                 LinkNode currentNode = traversalNode.node;
                 Set<LinkNode> currentPath = traversalNode.path;
 
+                // The below is are important checks.
+                //   - currentNode should not be null and
+                //   - We want to make sure that the procedure has not been seen yet
+                //     as part of the other (nested) call graphs!
                 assert currentNode != null;
-                currentLevel.addProcedure(currentNode.getProcedure()); // Add the procedure to the current level
+                if(!currentLevelVisited.contains(currentNode))
+                    currentLevel.addProcedure(currentNode.getProcedure()); // Add the procedure to the current level
                 currentLevelVisited.add(currentNode); // Mark the node as visited
 
                 // Add the child nodes to the queue if they haven't been visited in the current path

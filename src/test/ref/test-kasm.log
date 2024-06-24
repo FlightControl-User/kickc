@@ -26,6 +26,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char A[] = kickasm {{ .byte 1, 2, 3
+ }}
 
 if() condition always true - replacing block destination [0] if(true) goto main::@2
 Successful SSA optimization Pass2ConstantIfs
@@ -39,6 +41,7 @@ Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -72,8 +75,6 @@ Uplifting [main] best 2620 combination
 Uplifting [] best 2620 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test inline KickAssembler code
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-kasm.prg", type="prg", segments="Program"]
@@ -83,10 +84,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inline KickAssembler code
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __b1
     // main::@1
   __b1:
@@ -96,18 +108,21 @@ main: {
         
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // KickAsm data initializer
 A:
 .byte 1, 2, 3
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char A[] = kickasm {{ .byte 1, 2, 3
+ }}
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -115,8 +130,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 2590
 
-  // File Comments
-// Test inline KickAssembler code
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-kasm.prg", type="prg", segments="Program"]
@@ -126,10 +139,21 @@ Score: 2590
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inline KickAssembler code
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // main::@1
   __b1:
     // kickasm
@@ -139,15 +163,18 @@ main: {
         
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
 // KickAsm data initializer
 A:
 .byte 1, 2, 3
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

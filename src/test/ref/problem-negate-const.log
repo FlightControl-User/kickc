@@ -34,6 +34,12 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant signed char * const SCREEN = (signed char *)$400
+signed char printneg::$0
+signed char printneg::c
+signed char printneg::c#0
+signed char printneg::c#1
+signed char printneg::c#2
 
 Adding number conversion cast (snumber) -4 in printneg::c#0 = -4
 Adding number conversion cast (unumber) 0 in SCREEN[0] = printneg::c#1
@@ -60,7 +66,12 @@ Removing unused procedure block __start
 Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
-Constant right-side identified [2] printneg::c#1 = - printneg::c#0
+Removing unused procedure main
+Removing unused procedure block main
+Removing unused procedure block main::@1
+Removing unused procedure block main::@return
+Successful SSA optimization PassNEliminateEmptyStart
+Constant right-side identified [0] printneg::c#1 = - printneg::c#0
 Successful SSA optimization Pass2ConstantRValueConsolidation
 Constant printneg::c#1 = -printneg::c#0
 Successful SSA optimization Pass2ConstantIdentification
@@ -69,56 +80,39 @@ Inlining constant with different constant siblings printneg::c#1
 Constant inlined printneg::c#1 = --4
 Constant inlined printneg::c#0 = -4
 Successful SSA optimization Pass2ConstantInlining
-Adding NOP phi() at start of main
-Adding NOP phi() at start of main::@1
 CALL GRAPH
-Calls in [main] to printneg:1 
+Calls in [printneg] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
-Culled Empty Block label main::@1
-Adding NOP phi() at start of main
 
 FINAL CONTROL FLOW GRAPH
 
-void main()
-main: scope:[main]  from
-  [0] phi()
-  [1] call printneg
-  to:main::@return
-main::@return: scope:[main]  from main
-  [2] return 
-  to:@return
-
 void printneg(signed char c)
-printneg: scope:[printneg]  from main
-  [3] *SCREEN = --4
+printneg: scope:[printneg]  from
+  [0] *SCREEN = --4
   to:printneg::@return
 printneg::@return: scope:[printneg]  from printneg
-  [4] return 
+  [1] return 
   to:@return
 
 
 VARIABLE REGISTER WEIGHTS
+signed char printneg::c
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
-Statement [3] *SCREEN = --4 [ ] ( printneg:1 [ ] { }  ) always clobbers reg byte a 
+Statement [0] *SCREEN = --4 [ ] (  [ ] { }  ) always clobbers reg byte a 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 
 Uplift Scope [printneg] 
 Uplift Scope [] 
 
-Uplifting [main] best 30 combination 
-Uplifting [printneg] best 30 combination 
-Uplifting [] best 30 combination 
+Uplifting [printneg] best 15 combination 
+Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates problem with negating a constant negative number
-// KickAsm requires parenthesis for double negation to work
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="problem-negate-const.prg", type="prg", segments="Program"]
@@ -127,53 +121,52 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(printneg)
+  // start-assembler
+  // File Comments
+// Illustrates problem with negating a constant negative number
+// KickAsm requires parenthesis for double negation to work
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // [1] call printneg
-    jsr printneg
-    jmp __breturn
-    // main::@return
-  __breturn:
-    // [2] return 
-    rts
-}
   // printneg
 // void printneg(signed char c)
 printneg: {
-    // [3] *SCREEN = --4 -- _deref_pbsc1=vbsc2 
+    // constants
+    // variables
+    // variables-zero-page
+    // [0] *SCREEN = --4 -- _deref_pbsc1=vbsc2 
     lda #-(-4)
     sta SCREEN
     jmp __breturn
     // printneg::@return
   __breturn:
-    // [4] return 
+    // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
-Removing instruction jmp __breturn
 Succesful ASM optimization Pass5NextJumpElimination
-Removing instruction __breturn:
 Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant signed char * const SCREEN = (signed char *) 1024
+signed char printneg::c
 
 
 Maximum zeropage register consumed: 0 (0x0)
 
 FINAL ASSEMBLER
-Score: 24
+Score: 12
 
-  // File Comments
-// Illustrates problem with negating a constant negative number
-// KickAsm requires parenthesis for double negation to work
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="problem-negate-const.prg", type="prg", segments="Program"]
@@ -182,36 +175,40 @@ Score: 24
 .segmentdef Code [start=$80d]
 .segmentdef Data [startAfter="Code"]
 .segment Basic
-:BasicUpstart(main)
-  // Global Constants & labels
+:BasicUpstart(printneg)
+  // start-assembler
+  // File Comments
+// Illustrates problem with negating a constant negative number
+// KickAsm requires parenthesis for double negation to work
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
-  // main
-main: {
-    // printneg(-4)
-    // [1] call printneg
-    jsr printneg
-    // main::@return
-    // }
-    // [2] return 
-    rts
-}
   // printneg
 // void printneg(signed char c)
 printneg: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = c
-    // [3] *SCREEN = --4 -- _deref_pbsc1=vbsc2 
+    // [0] *SCREEN = --4 -- _deref_pbsc1=vbsc2 
     lda #-(-4)
     sta SCREEN
     // printneg::@return
     // }
-    // [4] return 
+    // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

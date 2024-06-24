@@ -44,6 +44,23 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+number main::$1
+char *main::$2
+bool main::$3
+__constant char *main::SCREEN = (char *)$400
+char main::line
+char main::line#0
+char main::line#1
+char main::line#2
+char main::line#3
+char main::x
+char main::x#0
+char main::x#1
+char main::x#2
+char main::x#3
+char main::x#4
+char main::x#5
 
 Adding number conversion cast (unumber) $19 in main::$0 = main::line#2 != $19
 Adding number conversion cast (unumber) $28 in main::$1 = main::line#3 * $28
@@ -692,6 +709,7 @@ Adding NOP phi() at start of main::@2_23
 Adding NOP phi() at start of main::@2_24
 Adding NOP phi() at start of main::@2_25
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [56] main::x#6 = main::x#1
@@ -821,25 +839,27 @@ main::@return: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char main::line
+char main::x
+char main::x#1 // 16.5
+char main::x#5 // 22.00000000000001
 
 Initial phi equivalence classes
 [ main::x#5 main::x#1 ]
 Complete equivalence classes
 [ main::x#5 main::x#1 ]
-Allocated zp[1]:2 [ main::x#5 main::x#1 ]
+Allocated to zp[1]:002 (0x02) [ main::x#5 main::x#1 ] // 38.500000000000014
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::x#5 main::x#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::x#5 main::x#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::x#5 main::x#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::x#5 main::x#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 2711 combination reg byte x [ main::x#5 main::x#1 ] 
 Uplifting [] best 2711 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Fills the screen using an unrolled inner while()-loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unroll-screenfill-while.prg", type="prg", segments="Program"]
@@ -849,11 +869,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Fills the screen using an unrolled inner while()-loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::x#5 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -1029,7 +1060,8 @@ main: {
     // [29] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1098,6 +1130,11 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::SCREEN = (char *) 1024
+char main::line
+char main::x
+char main::x#1 // reg byte x 16.5
+char main::x#5 // reg byte x 22.00000000000001
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1105,8 +1142,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1841
 
-  // File Comments
-// Fills the screen using an unrolled inner while()-loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unroll-screenfill-while.prg", type="prg", segments="Program"]
@@ -1116,11 +1151,22 @@ Score: 1841
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Fills the screen using an unrolled inner while()-loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::x#5 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -1241,10 +1287,15 @@ main: {
     // [29] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::x#1 // reg byte x 16.5
+char main::x#5 // reg byte x 22.00000000000001
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

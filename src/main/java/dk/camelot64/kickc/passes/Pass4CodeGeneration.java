@@ -111,7 +111,7 @@ public class Pass4CodeGeneration {
 
         asm.startChunk(currentScope, null, "Upstart");
 
-        asm.addImportOnce();
+//        asm.addImportOnce();
 
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 

@@ -34,6 +34,14 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400+$28*$a
+bool main::$1
+int main::i
+int main::i#0
+int main::i#1
+int main::i#2
+char *main::sc
+char *main::sc#0
 
 Adding number conversion cast (unumber) $28*$a in 
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -67,6 +75,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::i#3 = main::i#1
@@ -93,6 +102,11 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+int main::i
+int main::i#1 // 16.5
+int main::i#2 // 11.0
+char *main::sc
+char *main::sc#0 // 22.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -100,26 +114,23 @@ Added variable main::sc#0 to live range equivalence class [ main::sc#0 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::sc#0 ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::sc#0 ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 27.5
+Allocated to zp[2]:004 (0x04) [ main::sc#0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::sc#0 = SCREEN + main::i#2 [ main::i#2 main::sc#0 ] (  [ main::i#2 main::sc#0 ] { }  ) always clobbers reg byte a 
 Statement [3] *main::sc#0 = (char)main::i#2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [5] if(main::i#1!=$b) goto main::@1 [ main::i#1 ] (  [ main::i#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::sc#0 ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::sc#0 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::sc#0 ] 
+Uplift Scope [main] 27.5: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::sc#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 761 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::sc#0 ] 
+Uplifting [main] best 761 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::sc#0 ] 
 Uplifting [] best 761 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test adding a signed word to a pointer
-// Fragment pbuz1=pbuc1_plus_vwsz1.asm supplied by Richard-William Loerakker
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-plus-signed-word.prg", type="prg", segments="Program"]
@@ -129,11 +140,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test adding a signed word to a pointer
+// Fragment pbuz1=pbuc1_plus_vwsz1.asm supplied by Richard-William Loerakker
+  // Global constants and variables
+  // constants
   .label SCREEN = $400+$28*$a
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 4
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -180,7 +203,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -197,6 +221,12 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024+(unsigned int)$28*$a
+int main::i
+int main::i#1 // i zp[2]:002 (0x02) 16.5
+int main::i#2 // i zp[2]:002 (0x02) 11.0
+char *main::sc
+char *main::sc#0 // sc zp[2]:004 (0x04) 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -204,9 +234,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 671
 
-  // File Comments
-// Test adding a signed word to a pointer
-// Fragment pbuz1=pbuc1_plus_vwsz1.asm supplied by Richard-William Loerakker
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-plus-signed-word.prg", type="prg", segments="Program"]
@@ -216,11 +243,23 @@ Score: 671
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test adding a signed word to a pointer
+// Fragment pbuz1=pbuc1_plus_vwsz1.asm supplied by Richard-William Loerakker
+  // Global constants and variables
+  // constants
   .label SCREEN = $400+$28*$a
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 4
     .label i = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -265,12 +304,18 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+int main::i#1 // i zp[2]:002 (0x02) 16.5
+int main::i#2 // i zp[2]:002 (0x02) 11.0
+char *main::sc#0 // sc zp[2]:004 (0x04) 22.0
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:4 [ main::sc#0 ]
+zp[2]:002 (0x02) [ main::i#2 main::i#1 ]
+zp[2]:004 (0x04) [ main::sc#0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

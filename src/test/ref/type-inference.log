@@ -29,6 +29,15 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_UNSIGNED_INT = 2
+number main::$0
+bool main::$1
+char main::$2
+char main::b
+char main::b#0
+char main::b#1
+char main::b#2
+__constant unsigned int * const main::screen = (char *)$400
 
 Adding number conversion cast (unumber) -$30 in main::$0 = -$30 + main::b#2
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)-$30 + main::b#2
@@ -66,6 +75,7 @@ Successful SSA optimization PassNEliminateUnusedVars
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [8] main::b#3 = main::b#1
@@ -93,6 +103,11 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 11.0
+char main::$2 // 22.0
+char main::b
+char main::b#1 // 16.5
+char main::b#2 // 11.0
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -102,34 +117,32 @@ Complete equivalence classes
 [ main::b#2 main::b#1 ]
 [ main::$0 ]
 [ main::$2 ]
-Allocated zp[1]:2 [ main::b#2 main::b#1 ]
-Allocated zp[1]:3 [ main::$2 ]
-Allocated zp[1]:4 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ main::b#2 main::b#1 ] // 27.5
+Allocated to zp[1]:003 (0x03) [ main::$2 ] // 22.0
+Allocated to zp[1]:004 (0x04) [ main::$0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] main::$2 = main::b#2 << 1 [ main::b#2 main::$0 main::$2 ] (  [ main::b#2 main::$0 main::$2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::b#2 main::b#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::$0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::b#2 main::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::$0 ]
 Statement [4] main::screen[main::$2] = main::$0 [ main::b#2 ] (  [ main::b#2 ] { }  ) always clobbers reg byte a 
 Statement [2] main::$0 = -$30 + main::b#2 [ main::b#2 main::$0 ] (  [ main::b#2 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$2 = main::b#2 << 1 [ main::b#2 main::$0 main::$2 ] (  [ main::b#2 main::$0 main::$2 ] { }  ) always clobbers reg byte a 
 Statement [4] main::screen[main::$2] = main::$0 [ main::b#2 ] (  [ main::b#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::b#2 main::b#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$0 ] : zp[1]:4 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::b#2 main::b#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$0 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 27.5: zp[1]:2 [ main::b#2 main::b#1 ] 22: zp[1]:3 [ main::$2 ] 11: zp[1]:4 [ main::$0 ] 
+Uplift Scope [main] 27.5: zp[1]:002 (0x02) [ main::b#2 main::b#1 ] 22: zp[1]:003 (0x03) [ main::$2 ] 11: zp[1]:004 (0x04) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 481 combination reg byte y [ main::b#2 main::b#1 ] reg byte x [ main::$2 ] zp[1]:4 [ main::$0 ] 
+Uplifting [main] best 481 combination reg byte y [ main::b#2 main::b#1 ] reg byte x [ main::$2 ] zp[1]:004 (0x04) [ main::$0 ] 
 Uplifting [] best 481 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ main::$0 ]
-Uplifting [main] best 481 combination zp[1]:4 [ main::$0 ] 
-Allocated (was zp[1]:4) zp[1]:2 [ main::$0 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ main::$0 ]
+Uplifting [main] best 481 combination zp[1]:004 (0x04) [ main::$0 ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ main::$0 ] // 11.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test inference of integer types in expressions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="type-inference.prg", type="prg", segments="Program"]
@@ -139,11 +152,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inference of integer types in expressions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -181,7 +205,8 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -197,6 +222,12 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::$0 // zp[1]:002 (0x02) 11.0
+char main::$2 // reg byte x 22.0
+char main::b
+char main::b#1 // reg byte y 16.5
+char main::b#2 // reg byte y 11.0
+__constant unsigned int * const main::screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -204,8 +235,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 391
 
-  // File Comments
-// Test inference of integer types in expressions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="type-inference.prg", type="prg", segments="Program"]
@@ -215,11 +244,22 @@ Score: 391
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test inference of integer types in expressions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuyy=vbuc1 
@@ -255,11 +295,18 @@ main: {
     // [7] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // zp[1]:002 (0x02) 11.0
+char main::$2 // reg byte x 22.0
+char main::b#1 // reg byte y 16.5
+char main::b#2 // reg byte y 11.0
 
-zp[1]:2 [ main::$0 ]
+zp[1]:002 (0x02) [ main::$0 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

@@ -20,6 +20,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant signed char main::sb = (signed char)$ff
+__constant signed char * const main::sb_screen = (signed char *)$400
 
 Simplifying constant pointer cast (signed char *) 1024
 Simplifying constant integer cast $ff
@@ -30,6 +32,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -60,8 +63,6 @@ Uplifting [main] best 15 combination
 Uplifting [] best 15 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests casting pointer types to other pointer types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-cast-3.prg", type="prg", segments="Program"]
@@ -71,12 +72,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests casting pointer types to other pointer types
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sb = $ff
     .label sb_screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::sb_screen = main::sb -- _deref_pbsc1=vbsc2 
     lda #sb
     sta sb_screen
@@ -86,7 +98,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -95,6 +108,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant signed char main::sb = $ff
+__constant signed char * const main::sb_screen = (signed char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -102,8 +117,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 12
 
-  // File Comments
-// Tests casting pointer types to other pointer types
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="pointer-cast-3.prg", type="prg", segments="Program"]
@@ -113,12 +126,23 @@ Score: 12
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests casting pointer types to other pointer types
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const sb = $ff
     .label sb_screen = $400
+    // variables
+    // variables-zero-page
     // *sb_screen = sb
     // [0] *main::sb_screen = main::sb -- _deref_pbsc1=vbsc2 
     lda #sb
@@ -128,10 +152,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

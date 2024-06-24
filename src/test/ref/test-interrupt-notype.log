@@ -36,6 +36,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d020
+__constant char * const FGCOL = (char *)$d021
+__constant void (** const KERNEL_IRQ)() = (void (**)())$314
 
 Simplifying constant pointer cast (void (**)()) 788
 Simplifying constant pointer cast (char *) 53280
@@ -52,6 +55,8 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -96,7 +101,6 @@ Uplifting [irq] best 148 combination
 Uplifting [] best 148 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-interrupt-notype.prg", type="prg", segments="Program"]
@@ -106,13 +110,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label KERNEL_IRQ = $314
   .label BG_COLOR = $d020
   .label FGCOL = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -125,8 +139,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [3] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
     sta KERNEL_IRQ
@@ -139,7 +159,8 @@ main: {
     inc FGCOL
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -149,6 +170,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53280
+__constant char * const FGCOL = (char *) 53281
+__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -156,7 +180,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 142
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="test-interrupt-notype.prg", type="prg", segments="Program"]
@@ -166,13 +189,23 @@ Score: 142
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label KERNEL_IRQ = $314
   .label BG_COLOR = $d020
   .label FGCOL = $d021
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // (*BG_COLOR)++;
     // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
@@ -186,8 +219,14 @@ irq: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *KERNEL_IRQ = &irq
     // [3] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
     lda #<irq
@@ -201,10 +240,13 @@ main: {
     inc FGCOL
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

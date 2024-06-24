@@ -51,6 +51,30 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_UNSIGNED_INT = 2
+__constant unsigned int arr16[$80] = { fill( $80, 0) }
+number getValue::$0
+number getValue::$1
+number getValue::$2
+number getValue::$3
+unsigned int getValue::index
+unsigned int getValue::index#0
+unsigned int getValue::index#1
+unsigned int getValue::return
+unsigned int getValue::return#0
+unsigned int getValue::return#1
+unsigned int getValue::return#2
+unsigned int getValue::return#3
+unsigned int getValue::return#4
+unsigned int main::$0
+bool main::$1
+char main::$2
+__constant unsigned int *main::SCREEN = (unsigned int *)$400
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#2
+char main::idx#3
 
 Adding number conversion cast (unumber) $7f in getValue::$0 = getValue::index#1 & $7f
 Adding number conversion cast (unumber) getValue::$0 in getValue::$0 = getValue::index#1 & (unumber)$7f
@@ -111,6 +135,7 @@ Added new block during phi lifting main::@3(between main::@2 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to getValue:3 
+Calls in [getValue] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [11] main::idx#4 = main::idx#1
@@ -155,6 +180,20 @@ getValue::@return: scope:[getValue]  from getValue
 
 
 VARIABLE REGISTER WEIGHTS
+char getValue::$0 // 202.0
+char getValue::$1 // 202.0
+char getValue::$2 // 101.0
+char getValue::$3 // 202.0
+unsigned int getValue::index
+unsigned int getValue::index#0 // 112.0
+unsigned int getValue::return
+unsigned int getValue::return#0 // 22.0
+unsigned int getValue::return#1 // 37.33333333333333
+unsigned int main::$0 // 11.0
+char main::$2 // 22.0
+char main::idx
+char main::idx#1 // 16.5
+char main::idx#2 // 6.285714285714286
 
 Initial phi equivalence classes
 [ main::idx#2 main::idx#1 ]
@@ -178,19 +217,19 @@ Complete equivalence classes
 [ getValue::$1 ]
 [ getValue::$2 ]
 [ getValue::return#1 ]
-Allocated zp[1]:2 [ getValue::$0 ]
-Allocated zp[1]:3 [ getValue::$3 ]
-Allocated zp[1]:4 [ getValue::$1 ]
-Allocated zp[2]:5 [ getValue::index#0 ]
-Allocated zp[1]:7 [ getValue::$2 ]
-Allocated zp[2]:8 [ getValue::return#1 ]
-Allocated zp[1]:10 [ main::idx#2 main::idx#1 ]
-Allocated zp[2]:11 [ getValue::return#0 ]
-Allocated zp[1]:13 [ main::$2 ]
-Allocated zp[2]:14 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ getValue::$0 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ getValue::$3 ] // 202.0
+Allocated to zp[1]:004 (0x04) [ getValue::$1 ] // 202.0
+Allocated to zp[2]:005 (0x05) [ getValue::index#0 ] // 112.0
+Allocated to zp[1]:007 (0x07) [ getValue::$2 ] // 101.0
+Allocated to zp[2]:008 (0x08) [ getValue::return#1 ] // 37.33333333333333
+Allocated to zp[1]:010 (0x0a) [ main::idx#2 main::idx#1 ] // 22.785714285714285
+Allocated to zp[2]:011 (0x0b) [ getValue::return#0 ] // 22.0
+Allocated to zp[1]:013 (0x0d) [ main::$2 ] // 22.0
+Allocated to zp[2]:014 (0x0e) [ main::$0 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] getValue::index#0 = main::idx#2 [ main::idx#2 getValue::index#0 ] (  [ main::idx#2 getValue::index#0 ] { { getValue::index#0 = main::idx#2 } { getValue::return#0 = getValue::return#1 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ main::idx#2 main::idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ main::idx#2 main::idx#1 ]
 Statement [4] getValue::return#0 = getValue::return#1 [ main::idx#2 getValue::return#0 ] (  [ main::idx#2 getValue::return#0 ] { { getValue::index#0 = main::idx#2 } { getValue::return#0 = getValue::return#1 } }  ) always clobbers reg byte a 
 Statement [5] main::$0 = getValue::return#0 [ main::idx#2 main::$0 ] (  [ main::idx#2 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [6] main::$2 = main::idx#2 << 1 [ main::idx#2 main::$0 main::$2 ] (  [ main::idx#2 main::$0 main::$2 ] { }  ) always clobbers reg byte a 
@@ -210,35 +249,32 @@ Statement [12] getValue::$3 = getValue::$0 << 1 [ getValue::$3 ] ( getValue:3 [ 
 Statement [13] getValue::$1 = arr16[getValue::$3] & $ff [ getValue::$1 ] ( getValue:3 [ main::idx#2 getValue::$1 ] { { getValue::index#0 = main::idx#2 } { getValue::return#0 = getValue::return#1 } }  ) always clobbers reg byte a 
 Statement [14] getValue::$2 = getValue::$1 >> 1 [ getValue::$2 ] ( getValue:3 [ main::idx#2 getValue::$2 ] { { getValue::index#0 = main::idx#2 } { getValue::return#0 = getValue::return#1 } }  ) always clobbers reg byte a 
 Statement [15] getValue::return#1 = (unsigned int)getValue::$2 [ getValue::return#1 ] ( getValue:3 [ main::idx#2 getValue::return#1 ] { { getValue::index#0 = main::idx#2 } { getValue::return#0 = getValue::return#1 } }  ) always clobbers reg byte a 
-Potential registers zp[1]:10 [ main::idx#2 main::idx#1 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[2]:5 [ getValue::index#0 ] : zp[2]:5 , 
-Potential registers zp[2]:11 [ getValue::return#0 ] : zp[2]:11 , 
-Potential registers zp[2]:14 [ main::$0 ] : zp[2]:14 , 
-Potential registers zp[1]:13 [ main::$2 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ getValue::$0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ getValue::$3 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ getValue::$1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ getValue::$2 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:8 [ getValue::return#1 ] : zp[2]:8 , 
+Potential registers zp[1]:010 (0x0a) [ main::idx#2 main::idx#1 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[2]:005 (0x05) [ getValue::index#0 ] : zp[2]:005 (0x05) , 
+Potential registers zp[2]:011 (0x0b) [ getValue::return#0 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[2]:014 (0x0e) [ main::$0 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:013 (0x0d) [ main::$2 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ getValue::$0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ getValue::$3 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ getValue::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ getValue::$2 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:008 (0x08) [ getValue::return#1 ] : zp[2]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [getValue] 202: zp[1]:2 [ getValue::$0 ] 202: zp[1]:3 [ getValue::$3 ] 202: zp[1]:4 [ getValue::$1 ] 112: zp[2]:5 [ getValue::index#0 ] 101: zp[1]:7 [ getValue::$2 ] 37.33: zp[2]:8 [ getValue::return#1 ] 22: zp[2]:11 [ getValue::return#0 ] 
-Uplift Scope [main] 22.79: zp[1]:10 [ main::idx#2 main::idx#1 ] 22: zp[1]:13 [ main::$2 ] 11: zp[2]:14 [ main::$0 ] 
+Uplift Scope [getValue] 202: zp[1]:002 (0x02) [ getValue::$0 ] 202: zp[1]:003 (0x03) [ getValue::$3 ] 202: zp[1]:004 (0x04) [ getValue::$1 ] 112: zp[2]:005 (0x05) [ getValue::index#0 ] 101: zp[1]:007 (0x07) [ getValue::$2 ] 37.33: zp[2]:008 (0x08) [ getValue::return#1 ] 22: zp[2]:011 (0x0b) [ getValue::return#0 ] 
+Uplift Scope [main] 22.79: zp[1]:010 (0x0a) [ main::idx#2 main::idx#1 ] 22: zp[1]:013 (0x0d) [ main::$2 ] 11: zp[2]:014 (0x0e) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [getValue] best 1015 combination reg byte a [ getValue::$0 ] reg byte a [ getValue::$3 ] reg byte a [ getValue::$1 ] zp[2]:5 [ getValue::index#0 ] reg byte a [ getValue::$2 ] zp[2]:8 [ getValue::return#1 ] zp[2]:11 [ getValue::return#0 ] 
+Uplifting [getValue] best 1015 combination reg byte a [ getValue::$0 ] reg byte a [ getValue::$3 ] reg byte a [ getValue::$1 ] zp[2]:005 (0x05) [ getValue::index#0 ] reg byte a [ getValue::$2 ] zp[2]:008 (0x08) [ getValue::return#1 ] zp[2]:011 (0x0b) [ getValue::return#0 ] 
 Limited combination testing to 100 combinations of 256 possible.
-Uplifting [main] best 865 combination reg byte x [ main::idx#2 main::idx#1 ] reg byte a [ main::$2 ] zp[2]:14 [ main::$0 ] 
+Uplifting [main] best 865 combination reg byte x [ main::idx#2 main::idx#1 ] reg byte a [ main::$2 ] zp[2]:014 (0x0e) [ main::$0 ] 
 Uplifting [] best 865 combination 
-Coalescing zero page register [ zp[2]:11 [ getValue::return#0 ] ] with [ zp[2]:14 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:11 [ getValue::return#0 main::$0 ] ] with [ zp[2]:8 [ getValue::return#1 ] ] - score: 1
-Allocated (was zp[2]:5) zp[2]:2 [ getValue::index#0 ]
-Allocated (was zp[2]:11) zp[2]:4 [ getValue::return#0 main::$0 getValue::return#1 ]
+Coalescing zero page register [ zp[2]:011 (0x0b) [ getValue::return#0 ] ] with [ zp[2]:014 (0x0e) [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:011 (0x0b) [ getValue::return#0 main::$0 ] ] with [ zp[2]:008 (0x08) [ getValue::return#1 ] ] - score: 1
+Re-allocated zp[2]:005 (0x05) to zp[2]:002 (0x02) [ getValue::index#0 ] // 112.0
+Re-allocated zp[2]:011 (0x0b) to zp[2]:004 (0x04) [ getValue::return#0 main::$0 getValue::return#1 ] // 70.33333333333333
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test KickC performance for 16-bit array lookup function from article "Optimizing C array lookups for the 6502"
-// http://8bitworkshop.com/blog/compilers/2019/03/17/cc65-optimization.html
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="array-16bit-lookup.prg", type="prg", segments="Program"]
@@ -248,11 +284,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test KickC performance for 16-bit array lookup function from article "Optimizing C array lookups for the 6502"
+// http://8bitworkshop.com/blog/compilers/2019/03/17/cc65-optimization.html
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -297,9 +345,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // getValue
 // __zp(4) unsigned int getValue(__zp(2) unsigned int index)
 getValue: {
+    // constants
+    // variables
+    // variables-zero-page
     .label index = 2
     .label return = 4
     // [11] getValue::$0 = getValue::index#0 & $7f -- vbuaa=vwuz1_band_vbuc1 
@@ -323,9 +376,10 @@ getValue: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   arr16: .fill 2*$80, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -345,6 +399,22 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant unsigned int arr16[$80] = { fill( $80, 0) }
+char getValue::$0 // reg byte a 202.0
+char getValue::$1 // reg byte a 202.0
+char getValue::$2 // reg byte a 101.0
+char getValue::$3 // reg byte a 202.0
+unsigned int getValue::index
+unsigned int getValue::index#0 // index zp[2]:002 (0x02) 112.0
+unsigned int getValue::return
+unsigned int getValue::return#0 // return zp[2]:004 (0x04) 22.0
+unsigned int getValue::return#1 // return zp[2]:004 (0x04) 37.33333333333333
+unsigned int main::$0 // zp[2]:004 (0x04) 11.0
+char main::$2 // reg byte a 22.0
+__constant unsigned int *main::SCREEN = (unsigned int *) 1024
+char main::idx
+char main::idx#1 // reg byte x 16.5
+char main::idx#2 // reg byte x 6.285714285714286
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -352,9 +422,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 502
 
-  // File Comments
-// Test KickC performance for 16-bit array lookup function from article "Optimizing C array lookups for the 6502"
-// http://8bitworkshop.com/blog/compilers/2019/03/17/cc65-optimization.html
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="array-16bit-lookup.prg", type="prg", segments="Program"]
@@ -364,11 +431,23 @@ Score: 502
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test KickC performance for 16-bit array lookup function from article "Optimizing C array lookups for the 6502"
+// http://8bitworkshop.com/blog/compilers/2019/03/17/cc65-optimization.html
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::idx#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -409,9 +488,14 @@ main: {
     // [10] return 
     rts
 }
+  // code segment
+.segment Code
   // getValue
 // __zp(4) unsigned int getValue(__zp(2) unsigned int index)
 getValue: {
+    // constants
+    // variables
+    // variables-zero-page
     .label index = 2
     .label return = 4
     // index & 0x7f
@@ -438,14 +522,28 @@ getValue: {
     // [16] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   arr16: .fill 2*$80, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char getValue::$0 // reg byte a 202.0
+char getValue::$1 // reg byte a 202.0
+char getValue::$2 // reg byte a 101.0
+char getValue::$3 // reg byte a 202.0
+unsigned int getValue::index#0 // index zp[2]:002 (0x02) 112.0
+unsigned int getValue::return#0 // return zp[2]:004 (0x04) 22.0
+unsigned int getValue::return#1 // return zp[2]:004 (0x04) 37.33333333333333
+unsigned int main::$0 // zp[2]:004 (0x04) 11.0
+char main::$2 // reg byte a 22.0
+char main::idx#1 // reg byte x 16.5
+char main::idx#2 // reg byte x 6.285714285714286
 
-zp[2]:2 [ getValue::index#0 ]
-zp[2]:4 [ getValue::return#0 main::$0 getValue::return#1 ]
+zp[2]:002 (0x02) [ getValue::index#0 ]
+zp[2]:004 (0x04) [ getValue::return#0 main::$0 getValue::return#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

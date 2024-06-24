@@ -247,6 +247,125 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *)$dc00
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const DEFAULT_SCREEN = (char *)$800
+__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *)$d700
+__constant const char DMA_COMMAND_COPY = 0
+__constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
+__constant const char IRQ_RASTER = 1
+__constant char MUSIC[] = kickasm {{ .const music = LoadSid("Cybernoid_II_4000.sid")
+    .fill music.size, music.getData(i)
+ }}
+__constant char * const MUSIC_END = (char *)$5200
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRLSBTRIG = 0
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
+__constant char OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
+__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+__constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+__constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char * const PROCPORT = (char *)1
+__constant char * const PROCPORT_DDR = (char *)0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
+__constant struct MOS4569_VICIII * const VICIII = (struct MOS4569_VICIII *)$d000
+__constant struct MEGA65_VICIV * const VICIV = (struct MEGA65_VICIV *)$d000
+bool irq::$5
+char irq::raster
+char irq::raster#0
+char irq::raster#1
+unsigned int main::$1
+bool main::$7
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::mem_destroy_i
+char main::mem_destroy_i#0
+char main::mem_destroy_i#1
+char main::mem_destroy_i#2
+char main::mem_destroy_i#3
+char main::mem_destroy_i#4
+void *memcpy_dma4::dest
+void *memcpy_dma4::dest#0
+void *memcpy_dma4::dest#1
+char memcpy_dma4::dest_bank
+char memcpy_dma4::dest_bank#0
+char memcpy_dma4::dest_bank#1
+char memcpy_dma4::dmaMode
+char memcpy_dma4::dmaMode#0
+unsigned int memcpy_dma4::num
+unsigned int memcpy_dma4::num#0
+unsigned int memcpy_dma4::num#1
+void *memcpy_dma4::src
+void *memcpy_dma4::src#0
+void *memcpy_dma4::src#1
+char memcpy_dma4::src_bank
+char memcpy_dma4::src_bank#0
+char memcpy_dma4::src_bank#1
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+char memoryRemap::$1
+char memoryRemap::$2
+number memoryRemap::$3
+number memoryRemap::$6
+char memoryRemap::$7
+number memoryRemap::$8
+__loadstore volatile char memoryRemap::aVal
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#0
+unsigned int memoryRemap::lowerPageOffset#1
+unsigned int memoryRemap::lowerPageOffset#2
+unsigned int memoryRemap::lowerPageOffset#3
+unsigned int memoryRemap::lowerPageOffset#4
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#0
+char memoryRemap::remapBlocks#1
+char memoryRemap::remapBlocks#2
+char memoryRemap::remapBlocks#3
+char memoryRemap::remapBlocks#4
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#0
+unsigned int memoryRemap::upperPageOffset#1
+unsigned int memoryRemap::upperPageOffset#2
+unsigned int memoryRemap::upperPageOffset#3
+unsigned int memoryRemap::upperPageOffset#4
+__loadstore volatile char memoryRemap::xVal
+__loadstore volatile char memoryRemap::yVal
+__loadstore volatile char memoryRemap::zVal
+char memoryRemapBlock::block
+char memoryRemapBlock::block#0
+char memoryRemapBlock::blockBits
+char memoryRemapBlock::blockBits#0
+char memoryRemapBlock::blockPage
+char memoryRemapBlock::blockPage#0
+char memoryRemapBlock::blockPage#1
+char memoryRemapBlock::blockPage#2
+unsigned int memoryRemapBlock::memoryPage
+unsigned int memoryRemapBlock::memoryPage#0
+unsigned int memoryRemapBlock::memoryPage#1
+unsigned int memoryRemapBlock::memoryPage#2
+unsigned int memoryRemapBlock::pageOffset
+unsigned int memoryRemapBlock::pageOffset#0
+__constant void (*musicInit)() = (void (*)())MUSIC
+__constant void (*musicPlay)() = (void (*)())MUSIC+3
+__constant char upperCodeData[] = kickasm {{ .segmentout [segments="Banked"]
+ }}
 
 Adding number conversion cast (unumber) 3 in 
 Adding number conversion cast (unumber) 4 in memoryRemap::$1 = memoryRemap::remapBlocks#4 << 4
@@ -522,6 +641,8 @@ CALL GRAPH
 Calls in [irq] to memoryRemapBlock:2 null:4 memoryRemap:6 
 Calls in [main] to memoryRemap:12 memcpy_dma4:20 memoryRemapBlock:22 null:24 memoryRemap:26 
 Calls in [memoryRemapBlock] to memoryRemap:43 
+Calls in [memoryRemap] to 
+Calls in [memcpy_dma4] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [38] main::mem_destroy_i#5 = main::mem_destroy_i#1
@@ -664,6 +785,43 @@ memcpy_dma4::@return: scope:[memcpy_dma4]  from memcpy_dma4
 
 
 VARIABLE REGISTER WEIGHTS
+char irq::raster
+char irq::raster#0 // 6.5
+char main::i
+char main::i#1 // 202.0
+char main::i#2 // 168.33333333333331
+char main::mem_destroy_i
+char main::mem_destroy_i#1 // 22.4
+char main::mem_destroy_i#2 // 67.0
+void *memcpy_dma4::dest
+char memcpy_dma4::dest_bank
+char memcpy_dma4::dmaMode
+char memcpy_dma4::dmaMode#0 // 2.0
+unsigned int memcpy_dma4::num
+void *memcpy_dma4::src
+char memcpy_dma4::src_bank
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 }
+char memoryRemap::$1 // 67.33333333333333
+char memoryRemap::$2 // 202.0
+char memoryRemap::$3 // 202.0
+char memoryRemap::$6 // 67.33333333333333
+char memoryRemap::$7 // 202.0
+char memoryRemap::$8 // 202.0
+__loadstore volatile char memoryRemap::aVal // 10.1
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#4 // 67.33333333333333
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#4 // 28.857142857142858
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#4 // 25.25
+__loadstore volatile char memoryRemap::xVal // 16.833333333333332
+__loadstore volatile char memoryRemap::yVal // 20.2
+__loadstore volatile char memoryRemap::zVal // 101.0
+char memoryRemapBlock::block
+char memoryRemapBlock::blockBits
+char memoryRemapBlock::blockPage
+unsigned int memoryRemapBlock::memoryPage
+unsigned int memoryRemapBlock::pageOffset
 
 Initial phi equivalence classes
 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ]
@@ -703,24 +861,24 @@ Complete equivalence classes
 [ memoryRemap::zVal ]
 [ memcpy_dma4::dmaMode#0 ]
 [ memcpy_dma_command4 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[1]:3 [ memoryRemap::$2 ]
-Allocated zp[1]:4 [ memoryRemap::$3 ]
-Allocated zp[1]:5 [ memoryRemap::$7 ]
-Allocated zp[1]:6 [ memoryRemap::$8 ]
-Allocated zp[1]:7 [ memoryRemap::zVal ]
-Allocated zp[1]:8 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ]
-Allocated zp[2]:9 [ memoryRemap::lowerPageOffset#4 ]
-Allocated zp[1]:11 [ memoryRemap::$1 ]
-Allocated zp[1]:12 [ memoryRemap::$6 ]
-Allocated zp[1]:13 [ memoryRemap::remapBlocks#4 ]
-Allocated zp[2]:14 [ memoryRemap::upperPageOffset#4 ]
-Allocated zp[1]:16 [ memoryRemap::yVal ]
-Allocated zp[1]:17 [ memoryRemap::xVal ]
-Allocated zp[1]:18 [ memoryRemap::aVal ]
-Allocated zp[1]:19 [ irq::raster#0 ]
-Allocated zp[1]:20 [ memcpy_dma4::dmaMode#0 ]
-Allocated mem[12] [ memcpy_dma_command4 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 370.3333333333333
+Allocated to zp[1]:003 (0x03) [ memoryRemap::$2 ] // 202.0
+Allocated to zp[1]:004 (0x04) [ memoryRemap::$3 ] // 202.0
+Allocated to zp[1]:005 (0x05) [ memoryRemap::$7 ] // 202.0
+Allocated to zp[1]:006 (0x06) [ memoryRemap::$8 ] // 202.0
+Allocated to zp[1]:007 (0x07) [ memoryRemap::zVal ] // 101.0
+Allocated to zp[1]:008 (0x08) [ main::mem_destroy_i#2 main::mem_destroy_i#1 ] // 89.4
+Allocated to zp[2]:009 (0x09) [ memoryRemap::lowerPageOffset#4 ] // 67.33333333333333
+Allocated to zp[1]:011 (0x0b) [ memoryRemap::$1 ] // 67.33333333333333
+Allocated to zp[1]:012 (0x0c) [ memoryRemap::$6 ] // 67.33333333333333
+Allocated to zp[1]:013 (0x0d) [ memoryRemap::remapBlocks#4 ] // 28.857142857142858
+Allocated to zp[2]:014 (0x0e) [ memoryRemap::upperPageOffset#4 ] // 25.25
+Allocated to zp[1]:016 (0x10) [ memoryRemap::yVal ] // 20.2
+Allocated to zp[1]:017 (0x11) [ memoryRemap::xVal ] // 16.833333333333332
+Allocated to zp[1]:018 (0x12) [ memoryRemap::aVal ] // 10.1
+Allocated to zp[1]:019 (0x13) [ irq::raster#0 ] // 6.5
+Allocated to zp[1]:020 (0x14) [ memcpy_dma4::dmaMode#0 ] // 2.0
+Allocated to mem[12] [ memcpy_dma_command4 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS) = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [4] callexecute *musicPlay  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
@@ -740,22 +898,22 @@ Statement [29] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_CONTROL1) = *((char *
 Statement [30] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE) = IRQ_RASTER [ ] (  [ ] { }  ) always clobbers reg byte z 
 Statement [31] *HARDWARE_IRQ = &irq [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [38] DEFAULT_SCREEN[main::i#2] = MUSIC[main::i#2] [ main::mem_destroy_i#1 main::i#2 ] (  [ main::mem_destroy_i#1 main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::mem_destroy_i#2 main::mem_destroy_i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [44] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#4 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal ] ( memoryRemap:6 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal ] { }  memoryRemap:12 [ memcpy_dma_command4 memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal ] { }  memoryRemap:26 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal ] { }  memoryRemapBlock:2::memoryRemap:41 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal ] { }  memoryRemapBlock:22::memoryRemap:41 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ memoryRemap::remapBlocks#4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ memoryRemap::remapBlocks#4 ]
 Statement [45] memoryRemap::$1 = memoryRemap::remapBlocks#4 << 4 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 ] ( memoryRemap:6 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemap:12 [ memcpy_dma_command4 memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemap:26 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemapBlock:2::memoryRemap:41 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 ] { }  memoryRemapBlock:22::memoryRemap:41 [ memoryRemap::lowerPageOffset#4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 ] { }  ) always clobbers reg byte a 
 Statement [47] memoryRemap::$3 = memoryRemap::$2 & $f [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] ( memoryRemap:6 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemap:12 [ memcpy_dma_command4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemap:26 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemapBlock:2::memoryRemap:41 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  memoryRemapBlock:22::memoryRemap:41 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::$1 memoryRemap::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:11 [ memoryRemap::$1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:011 (0x0b) [ memoryRemap::$1 ]
 Statement [49] memoryRemap::yVal = byte0  memoryRemap::upperPageOffset#4 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] ( memoryRemap:6 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  memoryRemap:12 [ memcpy_dma_command4 memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  memoryRemap:26 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  memoryRemapBlock:2::memoryRemap:41 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  memoryRemapBlock:22::memoryRemap:41 [ memoryRemap::remapBlocks#4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal ] { }  ) always clobbers reg byte a 
 Statement [50] memoryRemap::$6 = memoryRemap::remapBlocks#4 & $f0 [ memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] ( memoryRemap:6 [ memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemap:12 [ memcpy_dma_command4 memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemap:26 [ memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemapBlock:2::memoryRemap:41 [ memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  memoryRemapBlock:22::memoryRemap:41 [ memoryRemap::upperPageOffset#4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 ] { }  ) always clobbers reg byte a 
 Statement [52] memoryRemap::$8 = memoryRemap::$7 & $f [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] ( memoryRemap:6 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemap:12 [ memcpy_dma_command4 memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemap:26 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemapBlock:2::memoryRemap:41 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  memoryRemapBlock:22::memoryRemap:41 [ memoryRemap::aVal memoryRemap::xVal memoryRemap::yVal memoryRemap::$6 memoryRemap::$8 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ memoryRemap::$6 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ memoryRemap::$6 ]
 Statement asm { ldaaVal ldxxVal ldyyVal ldzzVal map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [57] *((unsigned int *)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_COUNT) = memcpy_dma4::num#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ memcpy_dma4::dmaMode#0 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ memcpy_dma4::dmaMode#0 ]
 Statement [58] *((char *)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK) = memcpy_dma4::src_bank#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
-Removing always clobbered register reg byte z as potential for zp[1]:20 [ memcpy_dma4::dmaMode#0 ]
+Removing always clobbered register reg byte z as potential for zp[1]:020 (0x14) [ memcpy_dma4::dmaMode#0 ]
 Statement [59] *((char **)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_SRC) = (char *)memcpy_dma4::src#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte a 
 Statement [60] *((char *)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK) = memcpy_dma4::dest_bank#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
 Statement [61] *((char **)&memcpy_dma_command4+OFFSET_STRUCT_DMA_LIST_F018B_DEST) = (char *)memcpy_dma4::dest#0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte a 
@@ -799,30 +957,30 @@ Statement [63] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMB) = 0 [ memcpy_dma4
 Statement [64] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRBANK) = 0 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
 Statement [65] *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_ADDRMSB) = byte1 &memcpy_dma_command4 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 memcpy_dma_command4 ] { }  ) always clobbers reg byte z 
 Statement [66] *((char *)DMA) = byte0 &memcpy_dma_command4 [ memcpy_dma4::dmaMode#0 ] ( memcpy_dma4:20 [ memcpy_dma4::dmaMode#0 ] { }  ) always clobbers reg byte z 
-Potential registers zp[1]:8 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ] : zp[1]:8 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:9 [ memoryRemap::lowerPageOffset#4 ] : zp[2]:9 , 
-Potential registers zp[1]:13 [ memoryRemap::remapBlocks#4 ] : zp[1]:13 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[2]:14 [ memoryRemap::upperPageOffset#4 ] : zp[2]:14 , 
-Potential registers zp[1]:19 [ irq::raster#0 ] : zp[1]:19 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:18 [ memoryRemap::aVal ] : zp[1]:18 , 
-Potential registers zp[1]:11 [ memoryRemap::$1 ] : zp[1]:11 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:3 [ memoryRemap::$2 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:4 [ memoryRemap::$3 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:17 [ memoryRemap::xVal ] : zp[1]:17 , 
-Potential registers zp[1]:16 [ memoryRemap::yVal ] : zp[1]:16 , 
-Potential registers zp[1]:12 [ memoryRemap::$6 ] : zp[1]:12 , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:5 [ memoryRemap::$7 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:6 [ memoryRemap::$8 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , reg byte z , 
-Potential registers zp[1]:7 [ memoryRemap::zVal ] : zp[1]:7 , 
-Potential registers zp[1]:20 [ memcpy_dma4::dmaMode#0 ] : zp[1]:20 , reg byte x , reg byte y , 
+Potential registers zp[1]:008 (0x08) [ main::mem_destroy_i#2 main::mem_destroy_i#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:009 (0x09) [ memoryRemap::lowerPageOffset#4 ] : zp[2]:009 (0x09) , 
+Potential registers zp[1]:013 (0x0d) [ memoryRemap::remapBlocks#4 ] : zp[1]:013 (0x0d) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[2]:014 (0x0e) [ memoryRemap::upperPageOffset#4 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:019 (0x13) [ irq::raster#0 ] : zp[1]:019 (0x13) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:018 (0x12) [ memoryRemap::aVal ] : zp[1]:018 (0x12) , 
+Potential registers zp[1]:011 (0x0b) [ memoryRemap::$1 ] : zp[1]:011 (0x0b) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:003 (0x03) [ memoryRemap::$2 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:004 (0x04) [ memoryRemap::$3 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:017 (0x11) [ memoryRemap::xVal ] : zp[1]:017 (0x11) , 
+Potential registers zp[1]:016 (0x10) [ memoryRemap::yVal ] : zp[1]:016 (0x10) , 
+Potential registers zp[1]:012 (0x0c) [ memoryRemap::$6 ] : zp[1]:012 (0x0c) , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:005 (0x05) [ memoryRemap::$7 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:006 (0x06) [ memoryRemap::$8 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , reg byte z , 
+Potential registers zp[1]:007 (0x07) [ memoryRemap::zVal ] : zp[1]:007 (0x07) , 
+Potential registers zp[1]:020 (0x14) [ memcpy_dma4::dmaMode#0 ] : zp[1]:020 (0x14) , reg byte x , reg byte y , 
 Potential registers mem[12] [ memcpy_dma_command4 ] : mem[12] , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [memoryRemap] 202: zp[1]:3 [ memoryRemap::$2 ] 202: zp[1]:4 [ memoryRemap::$3 ] 202: zp[1]:5 [ memoryRemap::$7 ] 202: zp[1]:6 [ memoryRemap::$8 ] 101: zp[1]:7 [ memoryRemap::zVal ] 67.33: zp[2]:9 [ memoryRemap::lowerPageOffset#4 ] 67.33: zp[1]:11 [ memoryRemap::$1 ] 67.33: zp[1]:12 [ memoryRemap::$6 ] 28.86: zp[1]:13 [ memoryRemap::remapBlocks#4 ] 25.25: zp[2]:14 [ memoryRemap::upperPageOffset#4 ] 20.2: zp[1]:16 [ memoryRemap::yVal ] 16.83: zp[1]:17 [ memoryRemap::xVal ] 10.1: zp[1]:18 [ memoryRemap::aVal ] 
-Uplift Scope [main] 370.33: zp[1]:2 [ main::i#2 main::i#1 ] 89.4: zp[1]:8 [ main::mem_destroy_i#2 main::mem_destroy_i#1 ] 
-Uplift Scope [irq] 6.5: zp[1]:19 [ irq::raster#0 ] 
-Uplift Scope [memcpy_dma4] 2: zp[1]:20 [ memcpy_dma4::dmaMode#0 ] 
+Uplift Scope [memoryRemap] 202: zp[1]:003 (0x03) [ memoryRemap::$2 ] 202: zp[1]:004 (0x04) [ memoryRemap::$3 ] 202: zp[1]:005 (0x05) [ memoryRemap::$7 ] 202: zp[1]:006 (0x06) [ memoryRemap::$8 ] 101: zp[1]:007 (0x07) [ memoryRemap::zVal ] 67.33: zp[2]:009 (0x09) [ memoryRemap::lowerPageOffset#4 ] 67.33: zp[1]:011 (0x0b) [ memoryRemap::$1 ] 67.33: zp[1]:012 (0x0c) [ memoryRemap::$6 ] 28.86: zp[1]:013 (0x0d) [ memoryRemap::remapBlocks#4 ] 25.25: zp[2]:014 (0x0e) [ memoryRemap::upperPageOffset#4 ] 20.2: zp[1]:016 (0x10) [ memoryRemap::yVal ] 16.83: zp[1]:017 (0x11) [ memoryRemap::xVal ] 10.1: zp[1]:018 (0x12) [ memoryRemap::aVal ] 
+Uplift Scope [main] 370.33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 89.4: zp[1]:008 (0x08) [ main::mem_destroy_i#2 main::mem_destroy_i#1 ] 
+Uplift Scope [irq] 6.5: zp[1]:019 (0x13) [ irq::raster#0 ] 
+Uplift Scope [memcpy_dma4] 2: zp[1]:020 (0x14) [ memcpy_dma4::dmaMode#0 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -834,7 +992,7 @@ Uplift Scope [DMA_LIST_F018A]
 Uplift Scope [DMA_LIST_F018B] 
 Uplift Scope [] 0: mem[12] [ memcpy_dma_command4 ] 
 
-Uplifting [memoryRemap] best 4818 combination reg byte a [ memoryRemap::$2 ] reg byte a [ memoryRemap::$3 ] reg byte a [ memoryRemap::$7 ] zp[1]:6 [ memoryRemap::$8 ] zp[1]:7 [ memoryRemap::zVal ] zp[2]:9 [ memoryRemap::lowerPageOffset#4 ] zp[1]:11 [ memoryRemap::$1 ] zp[1]:12 [ memoryRemap::$6 ] zp[1]:13 [ memoryRemap::remapBlocks#4 ] zp[2]:14 [ memoryRemap::upperPageOffset#4 ] zp[1]:16 [ memoryRemap::yVal ] zp[1]:17 [ memoryRemap::xVal ] zp[1]:18 [ memoryRemap::aVal ] 
+Uplifting [memoryRemap] best 4818 combination reg byte a [ memoryRemap::$2 ] reg byte a [ memoryRemap::$3 ] reg byte a [ memoryRemap::$7 ] zp[1]:006 (0x06) [ memoryRemap::$8 ] zp[1]:007 (0x07) [ memoryRemap::zVal ] zp[2]:009 (0x09) [ memoryRemap::lowerPageOffset#4 ] zp[1]:011 (0x0b) [ memoryRemap::$1 ] zp[1]:012 (0x0c) [ memoryRemap::$6 ] zp[1]:013 (0x0d) [ memoryRemap::remapBlocks#4 ] zp[2]:014 (0x0e) [ memoryRemap::upperPageOffset#4 ] zp[1]:016 (0x10) [ memoryRemap::yVal ] zp[1]:017 (0x11) [ memoryRemap::xVal ] zp[1]:018 (0x12) [ memoryRemap::aVal ] 
 Limited combination testing to 100 combinations of 40000 possible.
 Uplifting [main] best 3528 combination reg byte y [ main::i#2 main::i#1 ] reg byte x [ main::mem_destroy_i#2 main::mem_destroy_i#1 ] 
 Uplifting [irq] best 3495 combination reg byte a [ irq::raster#0 ] 
@@ -849,37 +1007,33 @@ Uplifting [F018_DMAGIC] best 3489 combination
 Uplifting [DMA_LIST_F018A] best 3489 combination 
 Uplifting [DMA_LIST_F018B] best 3489 combination 
 Uplifting [] best 3489 combination mem[12] [ memcpy_dma_command4 ] 
-Attempting to uplift remaining variables inzp[1]:6 [ memoryRemap::$8 ]
+Attempting to uplift remaining variables inzp[1]:006 (0x06) [ memoryRemap::$8 ]
 Uplifting [memoryRemap] best 3483 combination reg byte a [ memoryRemap::$8 ] 
-Attempting to uplift remaining variables inzp[1]:7 [ memoryRemap::zVal ]
-Uplifting [memoryRemap] best 3483 combination zp[1]:7 [ memoryRemap::zVal ] 
-Attempting to uplift remaining variables inzp[1]:11 [ memoryRemap::$1 ]
-Uplifting [memoryRemap] best 3483 combination zp[1]:11 [ memoryRemap::$1 ] 
-Attempting to uplift remaining variables inzp[1]:12 [ memoryRemap::$6 ]
-Uplifting [memoryRemap] best 3483 combination zp[1]:12 [ memoryRemap::$6 ] 
-Attempting to uplift remaining variables inzp[1]:13 [ memoryRemap::remapBlocks#4 ]
+Attempting to uplift remaining variables inzp[1]:007 (0x07) [ memoryRemap::zVal ]
+Uplifting [memoryRemap] best 3483 combination zp[1]:007 (0x07) [ memoryRemap::zVal ] 
+Attempting to uplift remaining variables inzp[1]:011 (0x0b) [ memoryRemap::$1 ]
+Uplifting [memoryRemap] best 3483 combination zp[1]:011 (0x0b) [ memoryRemap::$1 ] 
+Attempting to uplift remaining variables inzp[1]:012 (0x0c) [ memoryRemap::$6 ]
+Uplifting [memoryRemap] best 3483 combination zp[1]:012 (0x0c) [ memoryRemap::$6 ] 
+Attempting to uplift remaining variables inzp[1]:013 (0x0d) [ memoryRemap::remapBlocks#4 ]
 Uplifting [memoryRemap] best 3467 combination reg byte z [ memoryRemap::remapBlocks#4 ] 
-Attempting to uplift remaining variables inzp[1]:16 [ memoryRemap::yVal ]
-Uplifting [memoryRemap] best 3467 combination zp[1]:16 [ memoryRemap::yVal ] 
-Attempting to uplift remaining variables inzp[1]:17 [ memoryRemap::xVal ]
-Uplifting [memoryRemap] best 3467 combination zp[1]:17 [ memoryRemap::xVal ] 
-Attempting to uplift remaining variables inzp[1]:18 [ memoryRemap::aVal ]
-Uplifting [memoryRemap] best 3467 combination zp[1]:18 [ memoryRemap::aVal ] 
-Allocated (was zp[1]:7) zp[1]:2 [ memoryRemap::zVal ]
-Allocated (was zp[2]:9) zp[2]:3 [ memoryRemap::lowerPageOffset#4 ]
-Allocated (was zp[1]:11) zp[1]:5 [ memoryRemap::$1 ]
-Allocated (was zp[1]:12) zp[1]:6 [ memoryRemap::$6 ]
-Allocated (was zp[2]:14) zp[2]:7 [ memoryRemap::upperPageOffset#4 ]
-Allocated (was zp[1]:16) zp[1]:9 [ memoryRemap::yVal ]
-Allocated (was zp[1]:17) zp[1]:10 [ memoryRemap::xVal ]
-Allocated (was zp[1]:18) zp[1]:11 [ memoryRemap::aVal ]
+Attempting to uplift remaining variables inzp[1]:016 (0x10) [ memoryRemap::yVal ]
+Uplifting [memoryRemap] best 3467 combination zp[1]:016 (0x10) [ memoryRemap::yVal ] 
+Attempting to uplift remaining variables inzp[1]:017 (0x11) [ memoryRemap::xVal ]
+Uplifting [memoryRemap] best 3467 combination zp[1]:017 (0x11) [ memoryRemap::xVal ] 
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ memoryRemap::aVal ]
+Uplifting [memoryRemap] best 3467 combination zp[1]:018 (0x12) [ memoryRemap::aVal ] 
+Re-allocated zp[1]:007 (0x07) to zp[1]:002 (0x02) [ memoryRemap::zVal ] // 101.0
+Re-allocated zp[2]:009 (0x09) to zp[2]:003 (0x03) [ memoryRemap::lowerPageOffset#4 ] // 67.33333333333333
+Re-allocated zp[1]:011 (0x0b) to zp[1]:005 (0x05) [ memoryRemap::$1 ] // 67.33333333333333
+Re-allocated zp[1]:012 (0x0c) to zp[1]:006 (0x06) [ memoryRemap::$6 ] // 67.33333333333333
+Re-allocated zp[2]:014 (0x0e) to zp[2]:007 (0x07) [ memoryRemap::upperPageOffset#4 ] // 25.25
+Re-allocated zp[1]:016 (0x10) to zp[1]:009 (0x09) [ memoryRemap::yVal ] // 20.2
+Re-allocated zp[1]:017 (0x11) to zp[1]:010 (0x0a) [ memoryRemap::xVal ] // 16.833333333333332
+Re-allocated zp[1]:018 (0x12) to zp[1]:011 (0x0b) [ memoryRemap::aVal ] // 10.1
 Interrupt procedure irq clobbers AXYZcnzvidePSB
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// SID music located in another bank being played in a raster IRQ using memory mapping on the MEGA65
-// Music is Cybernoid II by Jeroen Tel released in 1988 by Hewson https://csdb.dk/sid/?id=28140
-// SID relocated using http://www.linusakesson.net/software/sidreloc/index.php
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable with banked code and data starting in MEGA65 mode.
@@ -896,9 +1050,15 @@ ASSEMBLER BEFORE OPTIMIZATION
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// SID music located in another bank being played in a raster IRQ using memory mapping on the MEGA65
+// Music is Cybernoid II by Jeroen Tel released in 1988 by Hewson https://csdb.dk/sid/?id=28140
+// SID relocated using http://www.linusakesson.net/software/sidreloc/index.php
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -906,32 +1066,32 @@ ASSEMBLER BEFORE OPTIMIZATION
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
+  .label IRQ_RASTER = 1
   /// DMA command copy
-  .const DMA_COMMAND_COPY = 0
+  .label DMA_COMMAND_COPY = 0
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
-  .const OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label PROCPORT_RAM_IO = 5
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+  .label OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .label OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   /// Processor port data direction register
   .label PROCPORT_DDR = 0
   /// Processor Port Register controlling RAM/ROM configuration and the datasette
@@ -956,10 +1116,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label musicInit = MUSIC
   // Pointer to the music play routine
   .label musicPlay = MUSIC+3
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Raster IRQ routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     pha
     phx
@@ -1034,8 +1201,14 @@ irq: {
     pla
     rti
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     // Stop IRQ's
     sei
@@ -1196,6 +1369,8 @@ main: {
     // [36] phi main::i#2 = main::i#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // memoryRemapBlock
 // Remap a single 8K memory block in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // All the other 8K memory blocks will not be mapped and will point to their own address in the lowest 64K of the MEGA65 memory.
@@ -1204,11 +1379,14 @@ main: {
 // Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
 // void memoryRemapBlock(char blockPage, unsigned int memoryPage)
 memoryRemapBlock: {
+    // constants
     // Find the page offset (the number of pages to offset the block)
     .const pageOffset = $100-$40
     // Which block is being remapped? (0-7)
     .const block = $40>>5
     .const blockBits = 1<<block
+    // variables
+    // variables-zero-page
     // [41] call memoryRemap
     // [43] phi from memoryRemapBlock to memoryRemap [phi:memoryRemapBlock->memoryRemap]
   memoryRemap_from_memoryRemapBlock:
@@ -1231,6 +1409,8 @@ memoryRemapBlock: {
     // [42] return 
     rts
 }
+  // code segment
+.segment Code
   // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
@@ -1258,6 +1438,9 @@ memoryRemapBlock: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aVal = $b
     .label xVal = $a
     .label memoryRemap__1 = 5
@@ -1314,6 +1497,8 @@ memoryRemap: {
     // [55] return 
     rts
 }
+  // code segment
+.segment Code
   // memcpy_dma4
 // Copy a memory block anywhere in first 4MB memory space using MEGA65 DMagic DMA
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
@@ -1324,11 +1509,14 @@ memoryRemap: {
 // - num The number of bytes to copy
 // void memcpy_dma4(char dest_bank, void *dest, char src_bank, void *src, unsigned int num)
 memcpy_dma4: {
+    // constants
     .const num = MUSIC_END-MUSIC
     .const dest_bank = 1
     .const src_bank = 0
     .label dest = 0
     .label src = upperCodeData
+    // variables
+    // variables-zero-page
     // [56] memcpy_dma4::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
     // Remember current F018 A/B mode
     ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
@@ -1381,12 +1569,13 @@ memcpy_dma4: {
     // [68] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Array containing the banked upper memory code/data to be transferred to upper memory before execution
 upperCodeData:
 .segmentout [segments="Banked"]
 
+.segment Data
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
   .word 0, 0
@@ -1401,6 +1590,7 @@ MUSIC:
 .const music = LoadSid("Cybernoid_II_4000.sid")
     .fill music.size, music.getData(i)
 
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b4
@@ -1465,6 +1655,92 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant struct MOS6526_CIA * const CIA1 = (struct MOS6526_CIA *) 56320
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const DEFAULT_SCREEN = (char *) 2048
+__constant struct F018_DMAGIC * const DMA = (struct F018_DMAGIC *) 55040
+__constant const char DMA_COMMAND_COPY = 0
+__constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
+__constant const char IRQ_RASTER = 1
+__constant char MUSIC[] = kickasm {{ .const music = LoadSid("Cybernoid_II_4000.sid")
+    .fill music.size, music.getData(i)
+ }}
+__constant char * const MUSIC_END = (char *) 20992
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+__constant char OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+__constant char OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+__constant char OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+__constant char OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+__constant char OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
+__constant char OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
+__constant char OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+__constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+__constant char OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char * const PROCPORT = (char *) 1
+__constant char * const PROCPORT_DDR = (char *) 0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = 5
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+__constant struct MOS4569_VICIII * const VICIII = (struct MOS4569_VICIII *) 53248
+__constant struct MEGA65_VICIV * const VICIV = (struct MEGA65_VICIV *) 53248
+char irq::raster
+char irq::raster#0 // reg byte a 6.5
+char main::i
+char main::i#1 // reg byte y 202.0
+char main::i#2 // reg byte y 168.33333333333331
+char main::mem_destroy_i
+char main::mem_destroy_i#1 // reg byte x 22.4
+char main::mem_destroy_i#2 // reg byte x 67.0
+void *memcpy_dma4::dest
+__constant void *memcpy_dma4::dest#0 = (void *) 0 // dest
+char memcpy_dma4::dest_bank
+__constant char memcpy_dma4::dest_bank#0 = 1 // dest_bank
+char memcpy_dma4::dmaMode
+char memcpy_dma4::dmaMode#0 // reg byte x 2.0
+unsigned int memcpy_dma4::num
+__constant unsigned int memcpy_dma4::num#0 = MUSIC_END-MUSIC // num
+void *memcpy_dma4::src
+__constant void *memcpy_dma4::src#0 = (void *)upperCodeData // src
+char memcpy_dma4::src_bank
+__constant char memcpy_dma4::src_bank#0 = 0 // src_bank
+__loadstore volatile struct DMA_LIST_F018B memcpy_dma_command4 = { command: DMA_COMMAND_COPY, count: 0, src: 0, src_bank: 0, dest: 0, dest_bank: 0, sub_command: 0, modulo: 0 } // mem[12]
+char memoryRemap::$1 // zp[1]:005 (0x05) 67.33333333333333
+char memoryRemap::$2 // reg byte a 202.0
+char memoryRemap::$3 // reg byte a 202.0
+char memoryRemap::$6 // zp[1]:006 (0x06) 67.33333333333333
+char memoryRemap::$7 // reg byte a 202.0
+char memoryRemap::$8 // reg byte a 202.0
+__loadstore volatile char memoryRemap::aVal // zp[1]:011 (0x0b) 10.1
+unsigned int memoryRemap::lowerPageOffset
+unsigned int memoryRemap::lowerPageOffset#4 // lowerPageOffset zp[2]:003 (0x03) 67.33333333333333
+char memoryRemap::remapBlocks
+char memoryRemap::remapBlocks#4 // reg byte z 28.857142857142858
+unsigned int memoryRemap::upperPageOffset
+unsigned int memoryRemap::upperPageOffset#4 // upperPageOffset zp[2]:007 (0x07) 25.25
+__loadstore volatile char memoryRemap::xVal // zp[1]:010 (0x0a) 16.833333333333332
+__loadstore volatile char memoryRemap::yVal // zp[1]:009 (0x09) 20.2
+__loadstore volatile char memoryRemap::zVal // zp[1]:002 (0x02) 101.0
+char memoryRemapBlock::block
+__constant char memoryRemapBlock::block#0 = $40>>5 // block
+char memoryRemapBlock::blockBits
+__constant char memoryRemapBlock::blockBits#0 = 1<<memoryRemapBlock::block#0 // blockBits
+char memoryRemapBlock::blockPage
+unsigned int memoryRemapBlock::memoryPage
+unsigned int memoryRemapBlock::pageOffset
+__constant unsigned int memoryRemapBlock::pageOffset#0 = $100-$40 // pageOffset
+__constant void (*musicInit)() = (void (*)())MUSIC
+__constant void (*musicPlay)() = (void (*)())MUSIC+3
+__constant char upperCodeData[] = kickasm {{ .segmentout [segments="Banked"]
+ }}
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1472,10 +1748,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 3045
 
-  // File Comments
-// SID music located in another bank being played in a raster IRQ using memory mapping on the MEGA65
-// Music is Cybernoid II by Jeroen Tel released in 1988 by Hewson https://csdb.dk/sid/?id=28140
-// SID relocated using http://www.linusakesson.net/software/sidreloc/index.php
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable with banked code and data starting in MEGA65 mode.
@@ -1492,9 +1764,15 @@ Score: 3045
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// SID music located in another bank being played in a raster IRQ using memory mapping on the MEGA65
+// Music is Cybernoid II by Jeroen Tel released in 1988 by Hewson https://csdb.dk/sid/?id=28140
+// SID relocated using http://www.linusakesson.net/software/sidreloc/index.php
+  // Global constants and variables
+  // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .const CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -1502,32 +1780,32 @@ Score: 3045
   ///    |    | the VIC for the raster compare. The test for reaching the
   ///    |    | interrupt raster line is done in cycle 0 of every line (for line
   ///    |    | 0, in cycle 1).
-  .const IRQ_RASTER = 1
+  .label IRQ_RASTER = 1
   /// DMA command copy
-  .const DMA_COMMAND_COPY = 0
+  .label DMA_COMMAND_COPY = 0
   /// Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   /// RAM in 0xA000, 0xE000 I/O in 0xD000
-  .const PROCPORT_RAM_IO = 5
-  .const OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
-  .const OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
-  .const OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
-  .const OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
-  .const OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
-  .const OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
-  .const OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
-  .const OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
-  .const OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label PROCPORT_RAM_IO = 5
+  .label OFFSET_STRUCT_F018_DMAGIC_EN018B = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_COUNT = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC = 3
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST = 6
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMB = 4
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRBANK = 2
+  .label OFFSET_STRUCT_F018_DMAGIC_ADDRMSB = 1
+  .label OFFSET_STRUCT_DMA_LIST_F018B_SRC_BANK = 5
+  .label OFFSET_STRUCT_DMA_LIST_F018B_DEST_BANK = 8
+  .label OFFSET_STRUCT_MOS4569_VICIII_KEY = $2f
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLB = $31
+  .label OFFSET_STRUCT_MEGA65_VICIV_CONTROLC = $54
+  .label OFFSET_STRUCT_MEGA65_VICIV_SIDBDRWD_LO = $5c
+  .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_CONTROL1 = $11
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_ENABLE = $1a
+  .label OFFSET_STRUCT_MOS6569_VICII_IRQ_STATUS = $19
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   /// Processor port data direction register
   .label PROCPORT_DDR = 0
   /// Processor Port Register controlling RAM/ROM configuration and the datasette
@@ -1552,10 +1830,17 @@ Score: 3045
   .label musicInit = MUSIC
   // Pointer to the music play routine
   .label musicPlay = MUSIC+3
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Raster IRQ routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_clobber_entry) -- isr_hardware_all_entry 
     pha
     phx
@@ -1621,8 +1906,14 @@ irq: {
     pla
     rti
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     // Stop IRQ's
@@ -1780,6 +2071,8 @@ main: {
     // [36] phi main::i#2 = main::i#1 [phi:main::@4->main::@3#0] -- register_copy 
     jmp __b3
 }
+  // code segment
+.segment Code
   // memoryRemapBlock
 // Remap a single 8K memory block in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // All the other 8K memory blocks will not be mapped and will point to their own address in the lowest 64K of the MEGA65 memory.
@@ -1788,11 +2081,14 @@ main: {
 // Ie. the memory that will be pointed to is $100 * the passed page address. Only the lower 12bits of the passed value is used.
 // void memoryRemapBlock(char blockPage, unsigned int memoryPage)
 memoryRemapBlock: {
+    // constants
     // Find the page offset (the number of pages to offset the block)
     .const pageOffset = $100-$40
     // Which block is being remapped? (0-7)
     .const block = $40>>5
     .const blockBits = 1<<block
+    // variables
+    // variables-zero-page
     // memoryRemap(blockBits, pageOffset, pageOffset)
     // [41] call memoryRemap
     // [43] phi from memoryRemapBlock to memoryRemap [phi:memoryRemapBlock->memoryRemap]
@@ -1814,6 +2110,8 @@ memoryRemapBlock: {
     // [42] return 
     rts
 }
+  // code segment
+.segment Code
   // memoryRemap
 // Remap some of the eight 8K memory blocks in the 64K address space of the 6502 to point somewhere else in the first 1MB memory space of the MEGA65.
 // After the remapping the CPU will access the mapped memory whenever it uses instructions that access a remapped block.
@@ -1841,6 +2139,9 @@ memoryRemapBlock: {
 // - If block 7 ($e000-$ffff) is remapped it will point to upperPageOffset*$100 + $e000.
 // void memoryRemap(__register(Z) char remapBlocks, __zp(3) unsigned int lowerPageOffset, __zp(7) unsigned int upperPageOffset)
 memoryRemap: {
+    // constants
+    // variables
+    // variables-zero-page
     .label aVal = $b
     .label xVal = $a
     .label memoryRemap__1 = 5
@@ -1907,6 +2208,8 @@ memoryRemap: {
     // [55] return 
     rts
 }
+  // code segment
+.segment Code
   // memcpy_dma4
 // Copy a memory block anywhere in first 4MB memory space using MEGA65 DMagic DMA
 // Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
@@ -1917,11 +2220,14 @@ memoryRemap: {
 // - num The number of bytes to copy
 // void memcpy_dma4(char dest_bank, void *dest, char src_bank, void *src, unsigned int num)
 memcpy_dma4: {
+    // constants
     .const num = MUSIC_END-MUSIC
     .const dest_bank = 1
     .const src_bank = 0
     .label dest = 0
     .label src = upperCodeData
+    // variables
+    // variables-zero-page
     // char dmaMode = DMA->EN018B
     // [56] memcpy_dma4::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
     // Remember current F018 A/B mode
@@ -1984,12 +2290,13 @@ memcpy_dma4: {
     // [68] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   // Array containing the banked upper memory code/data to be transferred to upper memory before execution
 upperCodeData:
 .segmentout [segments="Banked"]
 
+.segment Data
   // DMA list entry for copying data in the 1MB memory space
   memcpy_dma_command4: .byte DMA_COMMAND_COPY
   .word 0, 0
@@ -2004,17 +2311,39 @@ MUSIC:
 .const music = LoadSid("Cybernoid_II_4000.sid")
     .fill music.size, music.getData(i)
 
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char irq::raster#0 // reg byte a 6.5
+char main::i#1 // reg byte y 202.0
+char main::i#2 // reg byte y 168.33333333333331
+char main::mem_destroy_i#1 // reg byte x 22.4
+char main::mem_destroy_i#2 // reg byte x 67.0
+char memcpy_dma4::dmaMode#0 // reg byte x 2.0
+char memoryRemap::$1 // zp[1]:005 (0x05) 67.33333333333333
+char memoryRemap::$2 // reg byte a 202.0
+char memoryRemap::$3 // reg byte a 202.0
+char memoryRemap::$6 // zp[1]:006 (0x06) 67.33333333333333
+char memoryRemap::$7 // reg byte a 202.0
+char memoryRemap::$8 // reg byte a 202.0
+__loadstore volatile char memoryRemap::aVal // zp[1]:011 (0x0b) 10.1
+unsigned int memoryRemap::lowerPageOffset#4 // lowerPageOffset zp[2]:003 (0x03) 67.33333333333333
+char memoryRemap::remapBlocks#4 // reg byte z 28.857142857142858
+unsigned int memoryRemap::upperPageOffset#4 // upperPageOffset zp[2]:007 (0x07) 25.25
+__loadstore volatile char memoryRemap::xVal // zp[1]:010 (0x0a) 16.833333333333332
+__loadstore volatile char memoryRemap::yVal // zp[1]:009 (0x09) 20.2
+__loadstore volatile char memoryRemap::zVal // zp[1]:002 (0x02) 101.0
 
-zp[2]:3 [ memoryRemap::lowerPageOffset#4 ]
-zp[2]:7 [ memoryRemap::upperPageOffset#4 ]
-zp[1]:11 [ memoryRemap::aVal ]
-zp[1]:5 [ memoryRemap::$1 ]
-zp[1]:10 [ memoryRemap::xVal ]
-zp[1]:9 [ memoryRemap::yVal ]
-zp[1]:6 [ memoryRemap::$6 ]
-zp[1]:2 [ memoryRemap::zVal ]
+zp[2]:003 (0x03) [ memoryRemap::lowerPageOffset#4 ]
+zp[2]:007 (0x07) [ memoryRemap::upperPageOffset#4 ]
+zp[1]:011 (0x0b) [ memoryRemap::aVal ]
+zp[1]:005 (0x05) [ memoryRemap::$1 ]
+zp[1]:010 (0x0a) [ memoryRemap::xVal ]
+zp[1]:009 (0x09) [ memoryRemap::yVal ]
+zp[1]:006 (0x06) [ memoryRemap::$6 ]
+zp[1]:002 (0x02) [ memoryRemap::zVal ]
 
 Maximum zeropage register consumed: 11 (0xb)
+
+

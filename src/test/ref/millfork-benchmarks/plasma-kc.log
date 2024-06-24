@@ -525,6 +525,375 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const CHARSET = (char *)$e800
+__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *)$dd00
+__constant char OFFSET_STRUCT_MOS6526_CIA_PORT_A = 0
+__constant const char PAGE1 = (char)(unsigned int)SCREEN1>>6&$f0|(unsigned int)CHARSET>>$a&$e
+__constant const char PAGE2 = (char)(unsigned int)SCREEN2>>6&$f0|(unsigned int)CHARSET>>$a&$e
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char * const SCREEN1 = (char *)$e000
+__constant char * const SCREEN2 = (char *)$e400
+unsigned int Ticks
+unsigned int Ticks#0
+unsigned int Ticks#1
+unsigned int Ticks#10
+unsigned int Ticks#11
+unsigned int Ticks#12
+unsigned int Ticks#13
+unsigned int Ticks#14
+unsigned int Ticks#15
+unsigned int Ticks#16
+unsigned int Ticks#17
+unsigned int Ticks#18
+unsigned int Ticks#19
+unsigned int Ticks#2
+unsigned int Ticks#20
+unsigned int Ticks#21
+unsigned int Ticks#22
+unsigned int Ticks#23
+unsigned int Ticks#24
+unsigned int Ticks#3
+unsigned int Ticks#4
+unsigned int Ticks#5
+unsigned int Ticks#6
+unsigned int Ticks#7
+unsigned int Ticks#8
+unsigned int Ticks#9
+__constant char * const VICII_MEMORY = (char *)$d018
+__constant const char bittab[] = { 1, 2, 4, 8, $10, $20, $40, $80 }
+bool doplasma::$0
+char doplasma::$1
+bool doplasma::$2
+char doplasma::$3
+bool doplasma::$4
+bool doplasma::$5
+char doplasma::$6
+char doplasma::c1A
+char doplasma::c1A#0
+char doplasma::c1A#1
+char doplasma::c1A#2
+char doplasma::c1A#3
+char doplasma::c1A#4
+char doplasma::c1B
+char doplasma::c1B#0
+char doplasma::c1B#1
+char doplasma::c1B#2
+char doplasma::c1B#3
+char doplasma::c1B#4
+char doplasma::c1a
+char doplasma::c1a#0
+char doplasma::c1a#1
+char doplasma::c1a#2
+char doplasma::c1a#3
+char doplasma::c1a#4
+char doplasma::c1b
+char doplasma::c1b#0
+char doplasma::c1b#1
+char doplasma::c1b#2
+char doplasma::c1b#3
+char doplasma::c1b#4
+char doplasma::c2A
+char doplasma::c2A#0
+char doplasma::c2A#1
+char doplasma::c2A#2
+char doplasma::c2A#3
+char doplasma::c2A#4
+char doplasma::c2A#5
+char doplasma::c2A#6
+char doplasma::c2A#7
+char doplasma::c2B
+char doplasma::c2B#0
+char doplasma::c2B#1
+char doplasma::c2B#2
+char doplasma::c2B#3
+char doplasma::c2B#4
+char doplasma::c2B#5
+char doplasma::c2B#6
+char doplasma::c2B#7
+char doplasma::c2a
+char doplasma::c2a#0
+char doplasma::c2a#1
+char doplasma::c2a#2
+char doplasma::c2a#3
+char doplasma::c2a#4
+char doplasma::c2b
+char doplasma::c2b#0
+char doplasma::c2b#1
+char doplasma::c2b#2
+char doplasma::c2b#3
+char doplasma::c2b#4
+char doplasma::i
+char doplasma::i#0
+char doplasma::i#1
+char doplasma::i#2
+char doplasma::i#3
+char doplasma::i#4
+char doplasma::ii
+char doplasma::ii#0
+char doplasma::ii#1
+char doplasma::ii#2
+char doplasma::ii#3
+char doplasma::ii#4
+char doplasma::j
+char doplasma::j#0
+char doplasma::j#1
+char doplasma::j#2
+char doplasma::j#3
+char doplasma::j#4
+char doplasma::jj
+char doplasma::jj#0
+char doplasma::jj#1
+char doplasma::jj#2
+char doplasma::jj#3
+char doplasma::jj#4
+char doplasma::jj#5
+char doplasma::jj#6
+char doplasma::jj#7
+char *doplasma::scrn
+char *doplasma::scrn#0
+char *doplasma::scrn#1
+char *doplasma::scrn#10
+char *doplasma::scrn#11
+char *doplasma::scrn#12
+char *doplasma::scrn#13
+char *doplasma::scrn#14
+char *doplasma::scrn#2
+char *doplasma::scrn#3
+char *doplasma::scrn#4
+char *doplasma::scrn#5
+char *doplasma::scrn#6
+char *doplasma::scrn#7
+char *doplasma::scrn#8
+char *doplasma::scrn#9
+__loadstore volatile unsigned int last_time
+number main::$2
+bool main::$6
+char main::block
+char main::block#0
+char main::block#1
+char main::block#2
+char main::block#3
+char main::block#4
+char main::block#5
+char main::block#6
+unsigned int main::count
+unsigned int main::count#0
+unsigned int main::count#1
+unsigned int main::count#2
+unsigned int main::count#3
+unsigned int main::count#4
+unsigned int main::count#5
+unsigned int main::count#6
+unsigned int main::count#7
+int main::return
+int main::return#0
+int main::return#1
+int main::return#2
+int main::return#3
+char main::tmp
+char main::tmp#0
+char main::tmp#1
+char main::tmp#2
+char main::v
+char main::v#0
+char main::v#1
+char main::v#2
+char main::v#3
+char main::v#4
+char main::v#5
+char main::v#6
+bool makechar::$0
+bool makechar::$1
+bool makechar::$2
+unsigned int makechar::$3
+number makechar::$4
+bool makechar::$5
+bool makechar::$6
+unsigned int makechar::$7
+unsigned int makechar::$8
+char makechar::$9
+char makechar::b
+char makechar::b#0
+char makechar::b#1
+char makechar::b#2
+char makechar::b#3
+char makechar::b#4
+char makechar::b#5
+char makechar::b#6
+char makechar::b#7
+char makechar::b#8
+unsigned int makechar::c
+unsigned int makechar::c#0
+unsigned int makechar::c#1
+unsigned int makechar::c#10
+unsigned int makechar::c#11
+unsigned int makechar::c#12
+unsigned int makechar::c#13
+unsigned int makechar::c#2
+unsigned int makechar::c#3
+unsigned int makechar::c#4
+unsigned int makechar::c#5
+unsigned int makechar::c#6
+unsigned int makechar::c#7
+unsigned int makechar::c#8
+unsigned int makechar::c#9
+char makechar::i
+char makechar::i#0
+char makechar::i#1
+char makechar::i#10
+char makechar::i#2
+char makechar::i#3
+char makechar::i#4
+char makechar::i#5
+char makechar::i#6
+char makechar::i#7
+char makechar::i#8
+char makechar::i#9
+char makechar::ii
+char makechar::ii#0
+char makechar::ii#1
+char makechar::ii#2
+char makechar::ii#3
+char makechar::ii#4
+char makechar::ii#5
+char makechar::ii#6
+char makechar::ii#7
+char makechar::s
+char makechar::s#0
+char makechar::s#1
+char makechar::s#2
+char makechar::s#3
+char makechar::s#4
+char makechar::s#5
+char makechar::s#6
+char makechar::s#7
+char makechar::s#8
+char makechar::s#9
+char print_char::ch
+char print_char::ch#0
+char print_char::ch#1
+char print_char::ch#2
+char *print_char_cursor
+char *print_char_cursor#0
+char *print_char_cursor#1
+char *print_char_cursor#10
+char *print_char_cursor#11
+char *print_char_cursor#12
+char *print_char_cursor#13
+char *print_char_cursor#14
+char *print_char_cursor#15
+char *print_char_cursor#16
+char *print_char_cursor#17
+char *print_char_cursor#18
+char *print_char_cursor#19
+char *print_char_cursor#2
+char *print_char_cursor#20
+char *print_char_cursor#21
+char *print_char_cursor#22
+char *print_char_cursor#23
+char *print_char_cursor#24
+char *print_char_cursor#25
+char *print_char_cursor#26
+char *print_char_cursor#27
+char *print_char_cursor#28
+char *print_char_cursor#29
+char *print_char_cursor#3
+char *print_char_cursor#30
+char *print_char_cursor#31
+char *print_char_cursor#32
+char *print_char_cursor#33
+char *print_char_cursor#34
+char *print_char_cursor#35
+char *print_char_cursor#36
+char *print_char_cursor#37
+char *print_char_cursor#38
+char *print_char_cursor#39
+char *print_char_cursor#4
+char *print_char_cursor#40
+char *print_char_cursor#41
+char *print_char_cursor#42
+char *print_char_cursor#43
+char *print_char_cursor#44
+char *print_char_cursor#45
+char *print_char_cursor#46
+char *print_char_cursor#47
+char *print_char_cursor#48
+char *print_char_cursor#5
+char *print_char_cursor#6
+char *print_char_cursor#7
+char *print_char_cursor#8
+char *print_char_cursor#9
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0
+char *print_line_cursor#1
+char *print_line_cursor#10
+char *print_line_cursor#11
+char *print_line_cursor#12
+char *print_line_cursor#13
+char *print_line_cursor#14
+char *print_line_cursor#15
+char *print_line_cursor#16
+char *print_line_cursor#17
+char *print_line_cursor#18
+char *print_line_cursor#19
+char *print_line_cursor#2
+char *print_line_cursor#20
+char *print_line_cursor#21
+char *print_line_cursor#22
+char *print_line_cursor#23
+char *print_line_cursor#24
+char *print_line_cursor#25
+char *print_line_cursor#26
+char *print_line_cursor#27
+char *print_line_cursor#28
+char *print_line_cursor#29
+char *print_line_cursor#3
+char *print_line_cursor#30
+char *print_line_cursor#4
+char *print_line_cursor#5
+char *print_line_cursor#6
+char *print_line_cursor#7
+char *print_line_cursor#8
+char *print_line_cursor#9
+char *print_ln::$0
+bool print_ln::$1
+char *print_screen
+char *print_screen#0
+char *print_screen#1
+char *print_screen#2
+char *print_screen#3
+char *print_screen#4
+char print_uchar::$0
+number print_uchar::$2
+char print_uchar::b
+char print_uchar::b#0
+char print_uchar::b#1
+char print_uchar::b#2
+char print_uchar::b#3
+char print_uint::$0
+char print_uint::$2
+unsigned int print_uint::w
+unsigned int print_uint::w#0
+unsigned int print_uint::w#1
+unsigned int print_uint::w#2
+unsigned int rand::$0
+unsigned int rand::$1
+unsigned int rand::$2
+unsigned int rand::return
+unsigned int rand::return#0
+unsigned int rand::return#1
+unsigned int rand::return#2
+unsigned int rand::return#3
+unsigned int rand::return#4
+__loadstore volatile unsigned int rand_state
+__constant const char sinetable[$100] = { $80, $7d, $7a, $77, $74, $70, $6d, $6a, $67, $64, $61, $5e, $5b, $58, $55, $52, $4f, $4d, $4a, $47, $44, $41, $3f, $3c, $39, $37, $34, $32, $2f, $2d, $2b, $28, $26, $24, $22, $20, $1e, $1c, $1a, $18, $16, $15, $13, $11, $10, $f, $d, $c, $b, $a, 8, 7, 6, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 6, 7, 8, $a, $b, $c, $d, $f, $10, $11, $13, $15, $16, $18, $1a, $1c, $1e, $20, $22, $24, $26, $28, $2b, $2d, $2f, $32, $34, $37, $39, $3c, $3f, $41, $44, $47, $4a, $4d, $4f, $52, $55, $58, $5b, $5e, $61, $64, $67, $6a, $6d, $70, $74, $77, $7a, $7d, $80, $83, $86, $89, $8c, $90, $93, $96, $99, $9c, $9f, $a2, $a5, $a8, $ab, $ae, $b1, $b3, $b6, $b9, $bc, $bf, $c1, $c4, $c7, $c9, $cc, $ce, $d1, $d3, $d5, $d8, $da, $dc, $de, $e0, $e2, $e4, $e6, $e8, $ea, $eb, $ed, $ef, $f0, $f1, $f3, $f4, $f5, $f6, $f8, $f9, $fa, $fa, $fb, $fc, $fd, $fd, $fe, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $fe, $fd, $fd, $fc, $fb, $fa, $fa, $f9, $f8, $f6, $f5, $f4, $f3, $f1, $f0, $ef, $ed, $eb, $ea, $e8, $e6, $e4, $e2, $e0, $de, $dc, $da, $d8, $d5, $d3, $d1, $ce, $cc, $c9, $c7, $c4, $c1, $bf, $bc, $b9, $b6, $b3, $b1, $ae, $ab, $a8, $a5, $a2, $9f, $9c, $99, $96, $93, $90, $8c, $89, $86, $83 }
+__constant unsigned int * const start::LAST_TIME = &last_time
+__constant char xbuf[$28] = { fill( $28, 0) }
+__constant char ybuf[$19] = { fill( $19, 0) }
 
 Adding number conversion cast (unumber) $f0 in 
 Adding number conversion cast (unumber) 6 in 
@@ -964,9 +1333,14 @@ CALL GRAPH
 Calls in [__start] to main:4 
 Calls in [main] to makechar:8 start:10 end:19 doplasma:23 doplasma:25 
 Calls in [makechar] to rand:49 
+Calls in [start] to 
 Calls in [end] to start:64 print_uint:68 print_ln:70 
+Calls in [doplasma] to 
+Calls in [rand] to 
 Calls in [print_uint] to print_uchar:120 print_uchar:124 
+Calls in [print_ln] to 
 Calls in [print_uchar] to print_char:139 print_char:144 
+Calls in [print_char] to 
 
 Created 21 initial phi equivalence classes
 Coalesced [28] main::count#8 = main::count#1
@@ -1289,6 +1663,103 @@ print_char::@return: scope:[print_char]  from print_char
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int Ticks
+unsigned int Ticks#0 // 101.0
+unsigned int Ticks#1 // 202.0
+char doplasma::$1 // 200002.0
+char doplasma::$3 // 200002.0
+char doplasma::$6 // 2000002.0
+char doplasma::c1A
+char doplasma::c1B
+char doplasma::c1a
+char doplasma::c1a#2 // 66667.33333333333
+char doplasma::c1a#3 // 75000.75
+char doplasma::c1b
+char doplasma::c1b#2 // 100001.0
+char doplasma::c1b#3 // 60000.600000000006
+char doplasma::c2A
+char doplasma::c2B
+char doplasma::c2a
+char doplasma::c2a#2 // 66667.33333333333
+char doplasma::c2a#3 // 75000.75
+char doplasma::c2b
+char doplasma::c2b#2 // 100001.0
+char doplasma::c2b#3 // 60000.600000000006
+char doplasma::i
+char doplasma::i#2 // 200002.0
+char doplasma::i#3 // 66667.33333333333
+char doplasma::ii
+char doplasma::ii#2 // 200002.0
+char doplasma::ii#3 // 66667.33333333333
+char doplasma::j
+char doplasma::j#2 // 2000002.0
+char doplasma::j#3 // 1250001.25
+char doplasma::jj
+char doplasma::jj#2 // 200002.0
+char doplasma::jj#3 // 162500.5
+char *doplasma::scrn
+char *doplasma::scrn#0 // 100001.0
+char *doplasma::scrn#13 // 6666.733333333334
+char *doplasma::scrn#6 // 185714.85714285713
+__loadstore volatile unsigned int last_time // 17.652173913043477
+char main::block
+char main::block#1 // 2.5384615384615383
+unsigned int main::count
+unsigned int main::count#1 // 202.0
+unsigned int main::count#2 // 43.285714285714285
+int main::return
+char main::tmp
+char main::tmp#1 // 22.0
+char main::v
+char main::v#1 // 2.4444444444444446
+char *makechar::$10 // 20002.0
+unsigned int makechar::$3 // 200002.0
+char makechar::$4 // 200002.0
+unsigned int makechar::$7 // 20002.0
+unsigned int makechar::$8 // 20002.0
+char makechar::$9 // 2002.0
+char makechar::b
+char makechar::b#2 // 200002.0
+char makechar::b#3 // 28182.181818181816
+char makechar::b#7 // 150001.5
+unsigned int makechar::c
+unsigned int makechar::c#2 // 2002.0
+unsigned int makechar::c#3 // 591.090909090909
+char makechar::i
+char makechar::i#2 // 20002.0
+char makechar::i#3 // 2353.176470588235
+char makechar::ii
+char makechar::ii#2 // 200002.0
+char makechar::ii#3 // 40000.4
+char makechar::s
+char makechar::s#1 // 5315.894736842105
+char print_char::ch
+char print_char::ch#0 // 20002.0
+char print_char::ch#1 // 20002.0
+char print_char::ch#2 // 120003.0
+char *print_char_cursor
+char *print_char_cursor#26 // 110002.0
+char *print_char_cursor#27 // 7117.882352941177
+char *print_char_cursor#37 // 3667.333333333333
+char *print_line_cursor
+char *print_line_cursor#0 // 15001.5
+char *print_line_cursor#9 // 20002.0
+char *print_screen
+char print_uchar::$0 // 20002.0
+char print_uchar::$2 // 20002.0
+char print_uchar::b
+char print_uchar::b#0 // 2002.0
+char print_uchar::b#1 // 2002.0
+char print_uchar::b#2 // 5501.0
+unsigned int print_uint::w
+unsigned int print_uint::w#0 // 701.0
+unsigned int rand::$0 // 2000002.0
+unsigned int rand::$1 // 2000002.0
+unsigned int rand::$2 // 2000002.0
+unsigned int rand::return
+unsigned int rand::return#0 // 366667.3333333334
+unsigned int rand::return#2 // 200002.0
+__loadstore volatile unsigned int rand_state // 277778.1111111111
 
 Initial phi equivalence classes
 [ main::count#2 main::count#1 ]
@@ -1378,70 +1849,70 @@ Complete equivalence classes
 [ rand::return#0 ]
 [ print_uchar::$0 ]
 [ print_uchar::$2 ]
-Allocated zp[1]:2 [ doplasma::j#3 doplasma::j#2 ]
-Allocated zp[1]:3 [ doplasma::$6 ]
-Allocated zp[2]:4 [ rand::$0 ]
-Allocated zp[2]:6 [ rand::$1 ]
-Allocated zp[2]:8 [ rand::$2 ]
-Allocated zp[1]:10 [ makechar::b#3 makechar::b#7 makechar::b#2 ]
-Allocated zp[2]:11 [ rand::return#0 ]
-Allocated zp[1]:13 [ doplasma::jj#3 doplasma::jj#2 ]
-Allocated zp[2]:14 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ]
-Allocated zp[2]:16 [ rand_state ]
-Allocated zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ]
-Allocated zp[1]:19 [ doplasma::i#3 doplasma::i#2 ]
-Allocated zp[1]:20 [ makechar::ii#3 makechar::ii#2 ]
-Allocated zp[2]:21 [ rand::return#2 ]
-Allocated zp[2]:23 [ makechar::$3 ]
-Allocated zp[1]:25 [ makechar::$4 ]
-Allocated zp[1]:26 [ doplasma::$3 ]
-Allocated zp[1]:27 [ doplasma::$1 ]
-Allocated zp[1]:28 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ]
-Allocated zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ]
-Allocated zp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ]
-Allocated zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ]
-Allocated zp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ]
-Allocated zp[2]:33 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
-Allocated zp[2]:35 [ print_line_cursor#9 print_line_cursor#0 ]
-Allocated zp[1]:37 [ makechar::i#3 makechar::i#2 ]
-Allocated zp[2]:38 [ makechar::$7 ]
-Allocated zp[2]:40 [ makechar::$8 ]
-Allocated zp[2]:42 [ makechar::$10 ]
-Allocated zp[1]:44 [ print_uchar::$0 ]
-Allocated zp[1]:45 [ print_uchar::$2 ]
-Allocated zp[1]:46 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
-Allocated zp[1]:47 [ makechar::s#1 ]
-Allocated zp[2]:48 [ makechar::c#3 makechar::c#2 ]
-Allocated zp[1]:50 [ makechar::$9 ]
-Allocated zp[2]:51 [ print_uint::w#0 ]
-Allocated zp[2]:53 [ main::count#2 main::count#1 ]
-Allocated zp[2]:55 [ Ticks#1 ]
-Allocated zp[2]:57 [ Ticks#0 ]
-Allocated zp[1]:59 [ main::tmp#1 ]
-Allocated zp[2]:60 [ last_time ]
-Allocated zp[1]:62 [ main::block#1 ]
-Allocated zp[1]:63 [ main::v#1 ]
+Allocated to zp[1]:002 (0x02) [ doplasma::j#3 doplasma::j#2 ] // 3250003.25
+Allocated to zp[1]:003 (0x03) [ doplasma::$6 ] // 2000002.0
+Allocated to zp[2]:004 (0x04) [ rand::$0 ] // 2000002.0
+Allocated to zp[2]:006 (0x06) [ rand::$1 ] // 2000002.0
+Allocated to zp[2]:008 (0x08) [ rand::$2 ] // 2000002.0
+Allocated to zp[1]:010 (0x0a) [ makechar::b#3 makechar::b#7 makechar::b#2 ] // 378185.6818181818
+Allocated to zp[2]:011 (0x0b) [ rand::return#0 ] // 366667.3333333334
+Allocated to zp[1]:013 (0x0d) [ doplasma::jj#3 doplasma::jj#2 ] // 362502.5
+Allocated to zp[2]:014 (0x0e) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] // 292382.5904761905
+Allocated to zp[2]:016 (0x10) [ rand_state ] // 277778.1111111111
+Allocated to zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ] // 266669.3333333333
+Allocated to zp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ] // 266669.3333333333
+Allocated to zp[1]:020 (0x14) [ makechar::ii#3 makechar::ii#2 ] // 240002.4
+Allocated to zp[2]:021 (0x15) [ rand::return#2 ] // 200002.0
+Allocated to zp[2]:023 (0x17) [ makechar::$3 ] // 200002.0
+Allocated to zp[1]:025 (0x19) [ makechar::$4 ] // 200002.0
+Allocated to zp[1]:026 (0x1a) [ doplasma::$3 ] // 200002.0
+Allocated to zp[1]:027 (0x1b) [ doplasma::$1 ] // 200002.0
+Allocated to zp[1]:028 (0x1c) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] // 160007.0
+Allocated to zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ] // 160001.6
+Allocated to zp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ] // 160001.6
+Allocated to zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ] // 141668.0833333333
+Allocated to zp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ] // 141668.0833333333
+Allocated to zp[2]:033 (0x21) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] // 120787.2156862745
+Allocated to zp[2]:035 (0x23) [ print_line_cursor#9 print_line_cursor#0 ] // 35003.5
+Allocated to zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ] // 22355.176470588234
+Allocated to zp[2]:038 (0x26) [ makechar::$7 ] // 20002.0
+Allocated to zp[2]:040 (0x28) [ makechar::$8 ] // 20002.0
+Allocated to zp[2]:042 (0x2a) [ makechar::$10 ] // 20002.0
+Allocated to zp[1]:044 (0x2c) [ print_uchar::$0 ] // 20002.0
+Allocated to zp[1]:045 (0x2d) [ print_uchar::$2 ] // 20002.0
+Allocated to zp[1]:046 (0x2e) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] // 9505.0
+Allocated to zp[1]:047 (0x2f) [ makechar::s#1 ] // 5315.894736842105
+Allocated to zp[2]:048 (0x30) [ makechar::c#3 makechar::c#2 ] // 2593.090909090909
+Allocated to zp[1]:050 (0x32) [ makechar::$9 ] // 2002.0
+Allocated to zp[2]:051 (0x33) [ print_uint::w#0 ] // 701.0
+Allocated to zp[2]:053 (0x35) [ main::count#2 main::count#1 ] // 245.28571428571428
+Allocated to zp[2]:055 (0x37) [ Ticks#1 ] // 202.0
+Allocated to zp[2]:057 (0x39) [ Ticks#0 ] // 101.0
+Allocated to zp[1]:059 (0x3b) [ main::tmp#1 ] // 22.0
+Allocated to zp[2]:060 (0x3c) [ last_time ] // 17.652173913043477
+Allocated to zp[1]:062 (0x3e) [ main::block#1 ] // 2.5384615384615383
+Allocated to zp[1]:063 (0x3f) [ main::v#1 ] // 2.4444444444444446
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] rand_state = 1 [ rand_state ] (  [ rand_state ] { }  ) always clobbers reg byte a 
 Statement [2] last_time = 0 [ rand_state last_time ] (  [ rand_state last_time ] { }  ) always clobbers reg byte a 
 Statement [15] if(0!=main::count#2) goto main::@2 [ last_time main::block#1 main::v#1 main::count#2 ] ( main:4 [ last_time main::block#1 main::v#1 main::count#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:62 [ main::block#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:63 [ main::v#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:062 (0x3e) [ main::block#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:063 (0x3f) [ main::v#1 ]
 Statement [22] *VICII_MEMORY = PAGE1 [ last_time main::block#1 main::v#1 main::count#2 ] ( main:4 [ last_time main::block#1 main::v#1 main::count#2 ] { }  ) always clobbers reg byte a 
 Statement [24] *VICII_MEMORY = PAGE2 [ last_time main::block#1 main::v#1 main::count#2 ] ( main:4 [ last_time main::block#1 main::v#1 main::count#2 ] { }  ) always clobbers reg byte a 
 Statement [25] main::count#1 = -- main::count#2 [ last_time main::block#1 main::v#1 main::count#1 ] ( main:4 [ last_time main::block#1 main::v#1 main::count#1 ] { }  ) always clobbers reg byte a 
 Statement [28] if(makechar::c#3<$100) goto makechar::@2 [ rand_state makechar::c#3 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 ] { }  ) always clobbers reg byte a 
 Statement [37] makechar::$7 = makechar::c#3 << 3 [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::b#3 makechar::$7 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::b#3 makechar::$7 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:47 [ makechar::s#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:37 [ makechar::i#3 makechar::i#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ makechar::b#3 makechar::b#7 makechar::b#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:047 (0x2f) [ makechar::s#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ makechar::b#3 makechar::b#7 makechar::b#2 ]
 Statement [38] makechar::$8 = makechar::$7 + makechar::i#3 [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::b#3 makechar::$8 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::b#3 makechar::$8 ] { }  ) always clobbers reg byte a 
 Statement [39] makechar::$10 = CHARSET + makechar::$8 [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::b#3 makechar::$10 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::b#3 makechar::$10 ] { }  ) always clobbers reg byte a 
 Statement [40] *makechar::$10 = makechar::b#3 [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:47 [ makechar::s#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:37 [ makechar::i#3 makechar::i#2 ]
+Removing always clobbered register reg byte y as potential for zp[1]:047 (0x2f) [ makechar::s#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ]
 Statement [44] rand::return#2 = rand::return#0 [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 rand::return#2 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 rand::return#2 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:20 [ makechar::ii#3 makechar::ii#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:020 (0x14) [ makechar::ii#3 makechar::ii#2 ]
 Statement [45] makechar::$3 = rand::return#2 [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 makechar::$3 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 makechar::$3 ] { }  ) always clobbers reg byte a 
 Statement [46] makechar::$4 = makechar::$3 & $ff [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 makechar::$4 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 makechar::$4 ] { }  ) always clobbers reg byte a 
 Statement [48] makechar::b#2 = makechar::b#3 | bittab[makechar::ii#3] [ rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#2 ] ( main:4::makechar:7 [ last_time rand_state makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#2 ] { }  ) always clobbers reg byte a 
@@ -1451,19 +1922,19 @@ Statement [55] last_time = last_time - Ticks#0 [ last_time ] ( main:4::end:18 [ 
 Statement [56] Ticks#1 = last_time [ Ticks#1 ] ( main:4::end:18 [ Ticks#1 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
 Statement [57] print_uint::w#0 = Ticks#1 [ print_uint::w#0 ] ( main:4::end:18 [ print_uint::w#0 ] { { Ticks#1 = print_uint::w#0 } }  ) always clobbers reg byte a 
 Statement [72] doplasma::scrn#0 = doplasma::scrn#6 + $28 [ doplasma::jj#3 doplasma::scrn#0 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::jj#3 doplasma::scrn#0 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::jj#3 doplasma::scrn#0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:13 [ doplasma::jj#3 doplasma::jj#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:013 (0x0d) [ doplasma::jj#3 doplasma::jj#2 ]
 Statement [74] doplasma::$6 = xbuf[doplasma::j#3] + ybuf[doplasma::jj#3] [ doplasma::jj#3 doplasma::scrn#6 doplasma::j#3 doplasma::$6 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::jj#3 doplasma::scrn#6 doplasma::j#3 doplasma::$6 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::jj#3 doplasma::scrn#6 doplasma::j#3 doplasma::$6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ doplasma::j#3 doplasma::j#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ doplasma::j#3 doplasma::j#2 ]
 Statement [77] doplasma::$3 = sinetable[doplasma::c2a#3] + sinetable[doplasma::c2b#3] [ doplasma::scrn#13 doplasma::i#3 doplasma::c2a#3 doplasma::c2b#3 doplasma::$3 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::i#3 doplasma::c2a#3 doplasma::c2b#3 doplasma::$3 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::i#3 doplasma::c2a#3 doplasma::c2b#3 doplasma::$3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:19 [ doplasma::i#3 doplasma::i#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ]
 Statement [79] doplasma::c2a#2 = doplasma::c2a#3 + 3 [ doplasma::scrn#13 doplasma::i#3 doplasma::c2b#3 doplasma::c2a#2 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::i#3 doplasma::c2b#3 doplasma::c2a#2 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::i#3 doplasma::c2b#3 doplasma::c2a#2 ] { }  ) always clobbers reg byte a 
 Statement [80] doplasma::c2b#2 = doplasma::c2b#3 + 7 [ doplasma::scrn#13 doplasma::i#3 doplasma::c2a#2 doplasma::c2b#2 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::i#3 doplasma::c2a#2 doplasma::c2b#2 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::i#3 doplasma::c2a#2 doplasma::c2b#2 ] { }  ) always clobbers reg byte a 
 Statement [82] doplasma::$1 = sinetable[doplasma::c1a#3] + sinetable[doplasma::c1b#3] [ doplasma::scrn#13 doplasma::ii#3 doplasma::c1a#3 doplasma::c1b#3 doplasma::$1 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::ii#3 doplasma::c1a#3 doplasma::c1b#3 doplasma::$1 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::ii#3 doplasma::c1a#3 doplasma::c1b#3 doplasma::$1 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ]
-Removing always clobbered register reg byte a as potential for zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ]
+Removing always clobbered register reg byte a as potential for zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ]
 Statement [84] doplasma::c1a#2 = doplasma::c1a#3 + 4 [ doplasma::scrn#13 doplasma::ii#3 doplasma::c1b#3 doplasma::c1a#2 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::ii#3 doplasma::c1b#3 doplasma::c1a#2 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::ii#3 doplasma::c1b#3 doplasma::c1a#2 ] { }  ) always clobbers reg byte a 
 Statement [85] doplasma::c1b#2 = doplasma::c1b#3 + 9 [ doplasma::scrn#13 doplasma::ii#3 doplasma::c1a#2 doplasma::c1b#2 ] ( main:4::doplasma:21 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::ii#3 doplasma::c1a#2 doplasma::c1b#2 ] { }  main:4::doplasma:23 [ last_time main::block#1 main::v#1 main::count#2 doplasma::scrn#13 doplasma::ii#3 doplasma::c1a#2 doplasma::c1b#2 ] { }  ) always clobbers reg byte a 
 Statement [87] rand::$0 = rand_state << 7 [ rand_state rand::$0 ] ( main:4::makechar:7::rand:43 [ last_time makechar::c#3 makechar::s#1 makechar::i#3 makechar::ii#3 makechar::b#3 rand_state rand::$0 ] { { rand::return#0 = rand::return#2 } }  ) always clobbers reg byte a 
@@ -1476,10 +1947,10 @@ Statement [93] rand::return#0 = rand_state [ rand_state rand::return#0 ] ( main:
 Statement [102] print_line_cursor#0 = print_line_cursor#9 + $28 [ print_line_cursor#0 print_char_cursor#27 ] ( main:4::end:18::print_ln:60 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
 Statement [103] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [ print_line_cursor#0 print_char_cursor#27 ] ( main:4::end:18::print_ln:60 [ print_line_cursor#0 print_char_cursor#27 ] { }  ) always clobbers reg byte a 
 Statement [106] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:4::end:18::print_uint:58::print_uchar:96 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:18::print_uint:58::print_uchar:98 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:46 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:046 (0x2e) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [109] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:4::end:18::print_uint:58::print_uchar:96 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:18::print_uint:58::print_uchar:98 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [114] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:4::end:18::print_uint:58::print_uchar:96::print_char:108 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:18::print_uint:58::print_uchar:98::print_char:108 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:4::end:18::print_uint:58::print_uchar:96::print_char:111 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:18::print_uint:58::print_uchar:98::print_char:111 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:46 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:046 (0x2e) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ]
 Statement [1] rand_state = 1 [ rand_state ] (  [ rand_state ] { }  ) always clobbers reg byte a 
 Statement [2] last_time = 0 [ rand_state last_time ] (  [ rand_state last_time ] { }  ) always clobbers reg byte a 
 Statement [11] main::tmp#1 = main::block#1 & $fc [ last_time main::block#1 main::tmp#1 ] ( main:4 [ last_time main::block#1 main::tmp#1 ] { }  ) always clobbers reg byte a 
@@ -1521,59 +1992,59 @@ Statement [103] if(print_line_cursor#0<print_char_cursor#27) goto print_ln::@1 [
 Statement [106] print_uchar::$0 = print_uchar::b#2 >> 4 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] ( main:4::end:18::print_uint:58::print_uchar:96 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:18::print_uint:58::print_uchar:98 [ print_uchar::b#2 print_char_cursor#37 print_uchar::$0 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [109] print_uchar::$2 = print_uchar::b#2 & $f [ print_char_cursor#27 print_uchar::$2 ] ( main:4::end:18::print_uint:58::print_uchar:96 [ print_uint::w#0 print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:18::print_uint:58::print_uchar:98 [ print_char_cursor#27 print_uchar::$2 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte a 
 Statement [114] *print_char_cursor#26 = print_char::ch#2 [ print_char_cursor#26 ] ( main:4::end:18::print_uint:58::print_uchar:96::print_char:108 [ print_uint::w#0 print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#0 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#37 } }  main:4::end:18::print_uint:58::print_uchar:98::print_char:108 [ print_uchar::b#2 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#0 = print_char::ch#2 } }  main:4::end:18::print_uint:58::print_uchar:96::print_char:111 [ print_uint::w#0 print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#0 = print_uchar::b#2 } { print_char::ch#1 = print_char::ch#2 } { print_char_cursor#26 = print_char_cursor#27 } }  main:4::end:18::print_uint:58::print_uchar:98::print_char:111 [ print_char_cursor#26 ] { { Ticks#1 = print_uint::w#0 } { print_uchar::b#1 = print_uchar::b#2 } { print_char_cursor#26 = print_char_cursor#37 print_char_cursor#27 } { print_char::ch#1 = print_char::ch#2 } }  ) always clobbers reg byte y 
-Potential registers zp[2]:53 [ main::count#2 main::count#1 ] : zp[2]:53 , 
-Potential registers zp[2]:48 [ makechar::c#3 makechar::c#2 ] : zp[2]:48 , 
-Potential registers zp[1]:37 [ makechar::i#3 makechar::i#2 ] : zp[1]:37 , reg byte x , 
-Potential registers zp[1]:20 [ makechar::ii#3 makechar::ii#2 ] : zp[1]:20 , reg byte x , reg byte y , 
-Potential registers zp[1]:10 [ makechar::b#3 makechar::b#7 makechar::b#2 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ] : zp[1]:18 , reg byte x , reg byte y , 
-Potential registers zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ] : zp[1]:31 , reg byte x , reg byte y , 
-Potential registers zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ] : zp[1]:29 , reg byte x , reg byte y , 
-Potential registers zp[1]:19 [ doplasma::i#3 doplasma::i#2 ] : zp[1]:19 , reg byte x , reg byte y , 
-Potential registers zp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ] : zp[1]:32 , reg byte x , reg byte y , 
-Potential registers zp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ] : zp[1]:30 , reg byte x , reg byte y , 
-Potential registers zp[1]:13 [ doplasma::jj#3 doplasma::jj#2 ] : zp[1]:13 , reg byte x , reg byte y , 
-Potential registers zp[2]:14 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] : zp[2]:14 , 
-Potential registers zp[1]:2 [ doplasma::j#3 doplasma::j#2 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[2]:35 [ print_line_cursor#9 print_line_cursor#0 ] : zp[2]:35 , 
-Potential registers zp[1]:46 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:46 , reg byte x , 
-Potential registers zp[1]:28 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:28 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:33 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] : zp[2]:33 , 
-Potential registers zp[2]:16 [ rand_state ] : zp[2]:16 , 
-Potential registers zp[2]:60 [ last_time ] : zp[2]:60 , 
-Potential registers zp[1]:62 [ main::block#1 ] : zp[1]:62 , reg byte x , reg byte y , 
-Potential registers zp[1]:59 [ main::tmp#1 ] : zp[1]:59 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:63 [ main::v#1 ] : zp[1]:63 , reg byte x , reg byte y , 
-Potential registers zp[1]:50 [ makechar::$9 ] : zp[1]:50 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:47 [ makechar::s#1 ] : zp[1]:47 , reg byte x , 
-Potential registers zp[2]:38 [ makechar::$7 ] : zp[2]:38 , 
-Potential registers zp[2]:40 [ makechar::$8 ] : zp[2]:40 , 
-Potential registers zp[2]:42 [ makechar::$10 ] : zp[2]:42 , 
-Potential registers zp[2]:21 [ rand::return#2 ] : zp[2]:21 , 
-Potential registers zp[2]:23 [ makechar::$3 ] : zp[2]:23 , 
-Potential registers zp[1]:25 [ makechar::$4 ] : zp[1]:25 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:57 [ Ticks#0 ] : zp[2]:57 , 
-Potential registers zp[2]:55 [ Ticks#1 ] : zp[2]:55 , 
-Potential registers zp[2]:51 [ print_uint::w#0 ] : zp[2]:51 , 
-Potential registers zp[1]:3 [ doplasma::$6 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:26 [ doplasma::$3 ] : zp[1]:26 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:27 [ doplasma::$1 ] : zp[1]:27 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[2]:4 [ rand::$0 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ rand::$1 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ rand::$2 ] : zp[2]:8 , 
-Potential registers zp[2]:11 [ rand::return#0 ] : zp[2]:11 , 
-Potential registers zp[1]:44 [ print_uchar::$0 ] : zp[1]:44 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:45 [ print_uchar::$2 ] : zp[1]:45 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:053 (0x35) [ main::count#2 main::count#1 ] : zp[2]:053 (0x35) , 
+Potential registers zp[2]:048 (0x30) [ makechar::c#3 makechar::c#2 ] : zp[2]:048 (0x30) , 
+Potential registers zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ] : zp[1]:037 (0x25) , reg byte x , 
+Potential registers zp[1]:020 (0x14) [ makechar::ii#3 makechar::ii#2 ] : zp[1]:020 (0x14) , reg byte x , reg byte y , 
+Potential registers zp[1]:010 (0x0a) [ makechar::b#3 makechar::b#7 makechar::b#2 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ] : zp[1]:018 (0x12) , reg byte x , reg byte y , 
+Potential registers zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ] : zp[1]:031 (0x1f) , reg byte x , reg byte y , 
+Potential registers zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ] : zp[1]:029 (0x1d) , reg byte x , reg byte y , 
+Potential registers zp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ] : zp[1]:019 (0x13) , reg byte x , reg byte y , 
+Potential registers zp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ] : zp[1]:032 (0x20) , reg byte x , reg byte y , 
+Potential registers zp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ] : zp[1]:030 (0x1e) , reg byte x , reg byte y , 
+Potential registers zp[1]:013 (0x0d) [ doplasma::jj#3 doplasma::jj#2 ] : zp[1]:013 (0x0d) , reg byte x , reg byte y , 
+Potential registers zp[2]:014 (0x0e) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[1]:002 (0x02) [ doplasma::j#3 doplasma::j#2 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[2]:035 (0x23) [ print_line_cursor#9 print_line_cursor#0 ] : zp[2]:035 (0x23) , 
+Potential registers zp[1]:046 (0x2e) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] : zp[1]:046 (0x2e) , reg byte x , 
+Potential registers zp[1]:028 (0x1c) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] : zp[1]:028 (0x1c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:033 (0x21) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] : zp[2]:033 (0x21) , 
+Potential registers zp[2]:016 (0x10) [ rand_state ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:060 (0x3c) [ last_time ] : zp[2]:060 (0x3c) , 
+Potential registers zp[1]:062 (0x3e) [ main::block#1 ] : zp[1]:062 (0x3e) , reg byte x , reg byte y , 
+Potential registers zp[1]:059 (0x3b) [ main::tmp#1 ] : zp[1]:059 (0x3b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:063 (0x3f) [ main::v#1 ] : zp[1]:063 (0x3f) , reg byte x , reg byte y , 
+Potential registers zp[1]:050 (0x32) [ makechar::$9 ] : zp[1]:050 (0x32) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:047 (0x2f) [ makechar::s#1 ] : zp[1]:047 (0x2f) , reg byte x , 
+Potential registers zp[2]:038 (0x26) [ makechar::$7 ] : zp[2]:038 (0x26) , 
+Potential registers zp[2]:040 (0x28) [ makechar::$8 ] : zp[2]:040 (0x28) , 
+Potential registers zp[2]:042 (0x2a) [ makechar::$10 ] : zp[2]:042 (0x2a) , 
+Potential registers zp[2]:021 (0x15) [ rand::return#2 ] : zp[2]:021 (0x15) , 
+Potential registers zp[2]:023 (0x17) [ makechar::$3 ] : zp[2]:023 (0x17) , 
+Potential registers zp[1]:025 (0x19) [ makechar::$4 ] : zp[1]:025 (0x19) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:057 (0x39) [ Ticks#0 ] : zp[2]:057 (0x39) , 
+Potential registers zp[2]:055 (0x37) [ Ticks#1 ] : zp[2]:055 (0x37) , 
+Potential registers zp[2]:051 (0x33) [ print_uint::w#0 ] : zp[2]:051 (0x33) , 
+Potential registers zp[1]:003 (0x03) [ doplasma::$6 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:026 (0x1a) [ doplasma::$3 ] : zp[1]:026 (0x1a) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:027 (0x1b) [ doplasma::$1 ] : zp[1]:027 (0x1b) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ rand::$0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ rand::$1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ rand::$2 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:011 (0x0b) [ rand::return#0 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[1]:044 (0x2c) [ print_uchar::$0 ] : zp[1]:044 (0x2c) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:045 (0x2d) [ print_uchar::$2 ] : zp[1]:045 (0x2d) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [doplasma] 3,250,003.25: zp[1]:2 [ doplasma::j#3 doplasma::j#2 ] 2,000,002: zp[1]:3 [ doplasma::$6 ] 362,502.5: zp[1]:13 [ doplasma::jj#3 doplasma::jj#2 ] 292,382.59: zp[2]:14 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] 266,669.33: zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ] 266,669.33: zp[1]:19 [ doplasma::i#3 doplasma::i#2 ] 200,002: zp[1]:26 [ doplasma::$3 ] 200,002: zp[1]:27 [ doplasma::$1 ] 160,001.6: zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ] 160,001.6: zp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ] 141,668.08: zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ] 141,668.08: zp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ] 
-Uplift Scope [rand] 2,000,002: zp[2]:4 [ rand::$0 ] 2,000,002: zp[2]:6 [ rand::$1 ] 2,000,002: zp[2]:8 [ rand::$2 ] 366,667.33: zp[2]:11 [ rand::return#0 ] 200,002: zp[2]:21 [ rand::return#2 ] 
-Uplift Scope [makechar] 378,185.68: zp[1]:10 [ makechar::b#3 makechar::b#7 makechar::b#2 ] 240,002.4: zp[1]:20 [ makechar::ii#3 makechar::ii#2 ] 200,002: zp[2]:23 [ makechar::$3 ] 200,002: zp[1]:25 [ makechar::$4 ] 22,355.18: zp[1]:37 [ makechar::i#3 makechar::i#2 ] 20,002: zp[2]:38 [ makechar::$7 ] 20,002: zp[2]:40 [ makechar::$8 ] 20,002: zp[2]:42 [ makechar::$10 ] 5,315.89: zp[1]:47 [ makechar::s#1 ] 2,593.09: zp[2]:48 [ makechar::c#3 makechar::c#2 ] 2,002: zp[1]:50 [ makechar::$9 ] 
-Uplift Scope [] 277,778.11: zp[2]:16 [ rand_state ] 120,787.22: zp[2]:33 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] 35,003.5: zp[2]:35 [ print_line_cursor#9 print_line_cursor#0 ] 202: zp[2]:55 [ Ticks#1 ] 101: zp[2]:57 [ Ticks#0 ] 17.65: zp[2]:60 [ last_time ] 
-Uplift Scope [print_char] 160,007: zp[1]:28 [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
-Uplift Scope [print_uchar] 20,002: zp[1]:44 [ print_uchar::$0 ] 20,002: zp[1]:45 [ print_uchar::$2 ] 9,505: zp[1]:46 [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplift Scope [print_uint] 701: zp[2]:51 [ print_uint::w#0 ] 
-Uplift Scope [main] 245.29: zp[2]:53 [ main::count#2 main::count#1 ] 22: zp[1]:59 [ main::tmp#1 ] 2.54: zp[1]:62 [ main::block#1 ] 2.44: zp[1]:63 [ main::v#1 ] 
+Uplift Scope [doplasma] 3,250,003.25: zp[1]:002 (0x02) [ doplasma::j#3 doplasma::j#2 ] 2,000,002: zp[1]:003 (0x03) [ doplasma::$6 ] 362,502.5: zp[1]:013 (0x0d) [ doplasma::jj#3 doplasma::jj#2 ] 292,382.59: zp[2]:014 (0x0e) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] 266,669.33: zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ] 266,669.33: zp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ] 200,002: zp[1]:026 (0x1a) [ doplasma::$3 ] 200,002: zp[1]:027 (0x1b) [ doplasma::$1 ] 160,001.6: zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ] 160,001.6: zp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ] 141,668.08: zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ] 141,668.08: zp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ] 
+Uplift Scope [rand] 2,000,002: zp[2]:004 (0x04) [ rand::$0 ] 2,000,002: zp[2]:006 (0x06) [ rand::$1 ] 2,000,002: zp[2]:008 (0x08) [ rand::$2 ] 366,667.33: zp[2]:011 (0x0b) [ rand::return#0 ] 200,002: zp[2]:021 (0x15) [ rand::return#2 ] 
+Uplift Scope [makechar] 378,185.68: zp[1]:010 (0x0a) [ makechar::b#3 makechar::b#7 makechar::b#2 ] 240,002.4: zp[1]:020 (0x14) [ makechar::ii#3 makechar::ii#2 ] 200,002: zp[2]:023 (0x17) [ makechar::$3 ] 200,002: zp[1]:025 (0x19) [ makechar::$4 ] 22,355.18: zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ] 20,002: zp[2]:038 (0x26) [ makechar::$7 ] 20,002: zp[2]:040 (0x28) [ makechar::$8 ] 20,002: zp[2]:042 (0x2a) [ makechar::$10 ] 5,315.89: zp[1]:047 (0x2f) [ makechar::s#1 ] 2,593.09: zp[2]:048 (0x30) [ makechar::c#3 makechar::c#2 ] 2,002: zp[1]:050 (0x32) [ makechar::$9 ] 
+Uplift Scope [] 277,778.11: zp[2]:016 (0x10) [ rand_state ] 120,787.22: zp[2]:033 (0x21) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] 35,003.5: zp[2]:035 (0x23) [ print_line_cursor#9 print_line_cursor#0 ] 202: zp[2]:055 (0x37) [ Ticks#1 ] 101: zp[2]:057 (0x39) [ Ticks#0 ] 17.65: zp[2]:060 (0x3c) [ last_time ] 
+Uplift Scope [print_char] 160,007: zp[1]:028 (0x1c) [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
+Uplift Scope [print_uchar] 20,002: zp[1]:044 (0x2c) [ print_uchar::$0 ] 20,002: zp[1]:045 (0x2d) [ print_uchar::$2 ] 9,505: zp[1]:046 (0x2e) [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
+Uplift Scope [print_uint] 701: zp[2]:051 (0x33) [ print_uint::w#0 ] 
+Uplift Scope [main] 245.29: zp[2]:053 (0x35) [ main::count#2 main::count#1 ] 22: zp[1]:059 (0x3b) [ main::tmp#1 ] 2.54: zp[1]:062 (0x3e) [ main::block#1 ] 2.44: zp[1]:063 (0x3f) [ main::v#1 ] 
 Uplift Scope [print_ln] 
 Uplift Scope [RADIX] 
 Uplift Scope [MOS6526_CIA] 
@@ -1583,16 +2054,16 @@ Uplift Scope [start]
 Uplift Scope [end] 
 Uplift Scope [__start] 
 
-Uplifting [doplasma] best 171020 combination reg byte y [ doplasma::j#3 doplasma::j#2 ] reg byte a [ doplasma::$6 ] reg byte x [ doplasma::jj#3 doplasma::jj#2 ] zp[2]:14 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ] zp[1]:19 [ doplasma::i#3 doplasma::i#2 ] zp[1]:26 [ doplasma::$3 ] zp[1]:27 [ doplasma::$1 ] zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ] zp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ] zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ] zp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ] 
+Uplifting [doplasma] best 171020 combination reg byte y [ doplasma::j#3 doplasma::j#2 ] reg byte a [ doplasma::$6 ] reg byte x [ doplasma::jj#3 doplasma::jj#2 ] zp[2]:014 (0x0e) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ] zp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ] zp[1]:026 (0x1a) [ doplasma::$3 ] zp[1]:027 (0x1b) [ doplasma::$1 ] zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ] zp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ] zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ] zp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ] 
 Limited combination testing to 100 combinations of 419904 possible.
-Uplifting [rand] best 171020 combination zp[2]:4 [ rand::$0 ] zp[2]:6 [ rand::$1 ] zp[2]:8 [ rand::$2 ] zp[2]:11 [ rand::return#0 ] zp[2]:21 [ rand::return#2 ] 
-Uplifting [makechar] best 153920 combination reg byte y [ makechar::b#3 makechar::b#7 makechar::b#2 ] reg byte x [ makechar::ii#3 makechar::ii#2 ] zp[2]:23 [ makechar::$3 ] zp[1]:25 [ makechar::$4 ] zp[1]:37 [ makechar::i#3 makechar::i#2 ] zp[2]:38 [ makechar::$7 ] zp[2]:40 [ makechar::$8 ] zp[2]:42 [ makechar::$10 ] zp[1]:47 [ makechar::s#1 ] zp[2]:48 [ makechar::c#3 makechar::c#2 ] zp[1]:50 [ makechar::$9 ] 
+Uplifting [rand] best 171020 combination zp[2]:004 (0x04) [ rand::$0 ] zp[2]:006 (0x06) [ rand::$1 ] zp[2]:008 (0x08) [ rand::$2 ] zp[2]:011 (0x0b) [ rand::return#0 ] zp[2]:021 (0x15) [ rand::return#2 ] 
+Uplifting [makechar] best 153920 combination reg byte y [ makechar::b#3 makechar::b#7 makechar::b#2 ] reg byte x [ makechar::ii#3 makechar::ii#2 ] zp[2]:023 (0x17) [ makechar::$3 ] zp[1]:025 (0x19) [ makechar::$4 ] zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ] zp[2]:038 (0x26) [ makechar::$7 ] zp[2]:040 (0x28) [ makechar::$8 ] zp[2]:042 (0x2a) [ makechar::$10 ] zp[1]:047 (0x2f) [ makechar::s#1 ] zp[2]:048 (0x30) [ makechar::c#3 makechar::c#2 ] zp[1]:050 (0x32) [ makechar::$9 ] 
 Limited combination testing to 100 combinations of 576 possible.
-Uplifting [] best 153920 combination zp[2]:16 [ rand_state ] zp[2]:33 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] zp[2]:35 [ print_line_cursor#9 print_line_cursor#0 ] zp[2]:55 [ Ticks#1 ] zp[2]:57 [ Ticks#0 ] zp[2]:60 [ last_time ] 
+Uplifting [] best 153920 combination zp[2]:016 (0x10) [ rand_state ] zp[2]:033 (0x21) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] zp[2]:035 (0x23) [ print_line_cursor#9 print_line_cursor#0 ] zp[2]:055 (0x37) [ Ticks#1 ] zp[2]:057 (0x39) [ Ticks#0 ] zp[2]:060 (0x3c) [ last_time ] 
 Uplifting [print_char] best 153911 combination reg byte a [ print_char::ch#2 print_char::ch#0 print_char::ch#1 ] 
 Uplifting [print_uchar] best 153893 combination reg byte a [ print_uchar::$0 ] reg byte x [ print_uchar::$2 ] reg byte x [ print_uchar::b#2 print_uchar::b#0 print_uchar::b#1 ] 
-Uplifting [print_uint] best 153893 combination zp[2]:51 [ print_uint::w#0 ] 
-Uplifting [main] best 153887 combination zp[2]:53 [ main::count#2 main::count#1 ] reg byte a [ main::tmp#1 ] zp[1]:62 [ main::block#1 ] zp[1]:63 [ main::v#1 ] 
+Uplifting [print_uint] best 153893 combination zp[2]:051 (0x33) [ print_uint::w#0 ] 
+Uplifting [main] best 153887 combination zp[2]:053 (0x35) [ main::count#2 main::count#1 ] reg byte a [ main::tmp#1 ] zp[1]:062 (0x3e) [ main::block#1 ] zp[1]:063 (0x3f) [ main::v#1 ] 
 Uplifting [print_ln] best 153887 combination 
 Uplifting [RADIX] best 153887 combination 
 Uplifting [MOS6526_CIA] best 153887 combination 
@@ -1601,71 +2072,66 @@ Uplifting [MOS6581_SID] best 153887 combination
 Uplifting [start] best 153887 combination 
 Uplifting [end] best 153887 combination 
 Uplifting [__start] best 153887 combination 
-Attempting to uplift remaining variables inzp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ]
-Uplifting [doplasma] best 153887 combination zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ] 
-Attempting to uplift remaining variables inzp[1]:19 [ doplasma::i#3 doplasma::i#2 ]
-Uplifting [doplasma] best 153887 combination zp[1]:19 [ doplasma::i#3 doplasma::i#2 ] 
-Attempting to uplift remaining variables inzp[1]:25 [ makechar::$4 ]
-Uplifting [makechar] best 153887 combination zp[1]:25 [ makechar::$4 ] 
-Attempting to uplift remaining variables inzp[1]:26 [ doplasma::$3 ]
+Attempting to uplift remaining variables inzp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ]
+Uplifting [doplasma] best 153887 combination zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ] 
+Attempting to uplift remaining variables inzp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ]
+Uplifting [doplasma] best 153887 combination zp[1]:019 (0x13) [ doplasma::i#3 doplasma::i#2 ] 
+Attempting to uplift remaining variables inzp[1]:025 (0x19) [ makechar::$4 ]
+Uplifting [makechar] best 153887 combination zp[1]:025 (0x19) [ makechar::$4 ] 
+Attempting to uplift remaining variables inzp[1]:026 (0x1a) [ doplasma::$3 ]
 Uplifting [doplasma] best 153287 combination reg byte a [ doplasma::$3 ] 
-Attempting to uplift remaining variables inzp[1]:27 [ doplasma::$1 ]
+Attempting to uplift remaining variables inzp[1]:027 (0x1b) [ doplasma::$1 ]
 Uplifting [doplasma] best 152687 combination reg byte a [ doplasma::$1 ] 
-Attempting to uplift remaining variables inzp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ]
-Uplifting [doplasma] best 152687 combination zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ] 
-Attempting to uplift remaining variables inzp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ]
-Uplifting [doplasma] best 152687 combination zp[1]:30 [ doplasma::c2b#3 doplasma::c2b#2 ] 
-Attempting to uplift remaining variables inzp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ]
-Uplifting [doplasma] best 152687 combination zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ] 
-Attempting to uplift remaining variables inzp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ]
-Uplifting [doplasma] best 152687 combination zp[1]:32 [ doplasma::c2a#3 doplasma::c2a#2 ] 
-Attempting to uplift remaining variables inzp[1]:37 [ makechar::i#3 makechar::i#2 ]
-Uplifting [makechar] best 152687 combination zp[1]:37 [ makechar::i#3 makechar::i#2 ] 
-Attempting to uplift remaining variables inzp[1]:47 [ makechar::s#1 ]
-Uplifting [makechar] best 152687 combination zp[1]:47 [ makechar::s#1 ] 
-Attempting to uplift remaining variables inzp[1]:50 [ makechar::$9 ]
+Attempting to uplift remaining variables inzp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ]
+Uplifting [doplasma] best 152687 combination zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ] 
+Attempting to uplift remaining variables inzp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ]
+Uplifting [doplasma] best 152687 combination zp[1]:030 (0x1e) [ doplasma::c2b#3 doplasma::c2b#2 ] 
+Attempting to uplift remaining variables inzp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ]
+Uplifting [doplasma] best 152687 combination zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ] 
+Attempting to uplift remaining variables inzp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ]
+Uplifting [doplasma] best 152687 combination zp[1]:032 (0x20) [ doplasma::c2a#3 doplasma::c2a#2 ] 
+Attempting to uplift remaining variables inzp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ]
+Uplifting [makechar] best 152687 combination zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ] 
+Attempting to uplift remaining variables inzp[1]:047 (0x2f) [ makechar::s#1 ]
+Uplifting [makechar] best 152687 combination zp[1]:047 (0x2f) [ makechar::s#1 ] 
+Attempting to uplift remaining variables inzp[1]:050 (0x32) [ makechar::$9 ]
 Uplifting [makechar] best 152627 combination reg byte x [ makechar::$9 ] 
-Attempting to uplift remaining variables inzp[1]:62 [ main::block#1 ]
-Uplifting [main] best 152627 combination zp[1]:62 [ main::block#1 ] 
-Attempting to uplift remaining variables inzp[1]:63 [ main::v#1 ]
-Uplifting [main] best 152627 combination zp[1]:63 [ main::v#1 ] 
-Coalescing zero page register [ zp[2]:38 [ makechar::$7 ] ] with [ zp[2]:40 [ makechar::$8 ] ] - score: 1
-Coalescing zero page register [ zp[2]:21 [ rand::return#2 ] ] with [ zp[2]:23 [ makechar::$3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:21 [ rand::return#2 makechar::$3 ] ] with [ zp[2]:11 [ rand::return#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:55 [ Ticks#1 ] ] with [ zp[2]:51 [ print_uint::w#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:38 [ makechar::$7 makechar::$8 ] ] with [ zp[2]:42 [ makechar::$10 ] ] - score: 1
-Coalescing zero page register [ zp[1]:18 [ doplasma::ii#3 doplasma::ii#2 ] ] with [ zp[1]:37 [ makechar::i#3 makechar::i#2 ] ]
-Coalescing zero page register [ zp[2]:14 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] ] with [ zp[2]:48 [ makechar::c#3 makechar::c#2 ] ]
-Coalescing zero page register [ zp[2]:35 [ print_line_cursor#9 print_line_cursor#0 ] ] with [ zp[2]:53 [ main::count#2 main::count#1 ] ]
-Coalescing zero page register [ zp[1]:47 [ makechar::s#1 ] ] with [ zp[1]:31 [ doplasma::c1a#3 doplasma::c1a#2 ] ]
-Coalescing zero page register [ zp[2]:38 [ makechar::$7 makechar::$8 makechar::$10 ] ] with [ zp[2]:33 [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] ]
-Coalescing zero page register [ zp[1]:25 [ makechar::$4 ] ] with [ zp[1]:29 [ doplasma::c1b#3 doplasma::c1b#2 ] ]
-Coalescing zero page register [ zp[2]:57 [ Ticks#0 ] ] with [ zp[2]:21 [ rand::return#2 makechar::$3 rand::return#0 ] ]
-Coalescing zero page register [ zp[2]:4 [ rand::$0 ] ] with [ zp[2]:55 [ Ticks#1 print_uint::w#0 ] ]
-Allocated (was zp[2]:4) zp[2]:2 [ rand::$0 Ticks#1 print_uint::w#0 ]
-Allocated (was zp[2]:6) zp[2]:4 [ rand::$1 ]
-Allocated (was zp[2]:8) zp[2]:6 [ rand::$2 ]
-Allocated (was zp[2]:57) zp[2]:8 [ Ticks#0 rand::return#2 makechar::$3 rand::return#0 ]
-Allocated (was zp[1]:25) zp[1]:10 [ makechar::$4 doplasma::c1b#3 doplasma::c1b#2 ]
-Allocated (was zp[2]:14) zp[2]:11 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 makechar::c#3 makechar::c#2 ]
-Allocated (was zp[1]:18) zp[1]:13 [ doplasma::ii#3 doplasma::ii#2 makechar::i#3 makechar::i#2 ]
-Allocated (was zp[2]:16) zp[2]:14 [ rand_state ]
-Allocated (was zp[1]:19) zp[1]:16 [ doplasma::i#3 doplasma::i#2 ]
-Allocated (was zp[2]:38) zp[2]:17 [ makechar::$7 makechar::$8 makechar::$10 print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
-Allocated (was zp[1]:30) zp[1]:19 [ doplasma::c2b#3 doplasma::c2b#2 ]
-Allocated (was zp[1]:47) zp[1]:20 [ makechar::s#1 doplasma::c1a#3 doplasma::c1a#2 ]
-Allocated (was zp[1]:32) zp[1]:21 [ doplasma::c2a#3 doplasma::c2a#2 ]
-Allocated (was zp[2]:35) zp[2]:22 [ print_line_cursor#9 print_line_cursor#0 main::count#2 main::count#1 ]
-Allocated (was zp[2]:60) zp[2]:24 [ last_time ]
-Allocated (was zp[1]:62) zp[1]:26 [ main::block#1 ]
-Allocated (was zp[1]:63) zp[1]:27 [ main::v#1 ]
+Attempting to uplift remaining variables inzp[1]:062 (0x3e) [ main::block#1 ]
+Uplifting [main] best 152627 combination zp[1]:062 (0x3e) [ main::block#1 ] 
+Attempting to uplift remaining variables inzp[1]:063 (0x3f) [ main::v#1 ]
+Uplifting [main] best 152627 combination zp[1]:063 (0x3f) [ main::v#1 ] 
+Coalescing zero page register [ zp[2]:038 (0x26) [ makechar::$7 ] ] with [ zp[2]:040 (0x28) [ makechar::$8 ] ] - score: 1
+Coalescing zero page register [ zp[2]:021 (0x15) [ rand::return#2 ] ] with [ zp[2]:023 (0x17) [ makechar::$3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:021 (0x15) [ rand::return#2 makechar::$3 ] ] with [ zp[2]:011 (0x0b) [ rand::return#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:055 (0x37) [ Ticks#1 ] ] with [ zp[2]:051 (0x33) [ print_uint::w#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:038 (0x26) [ makechar::$7 makechar::$8 ] ] with [ zp[2]:042 (0x2a) [ makechar::$10 ] ] - score: 1
+Coalescing zero page register [ zp[1]:018 (0x12) [ doplasma::ii#3 doplasma::ii#2 ] ] with [ zp[1]:037 (0x25) [ makechar::i#3 makechar::i#2 ] ]
+Coalescing zero page register [ zp[2]:014 (0x0e) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 ] ] with [ zp[2]:048 (0x30) [ makechar::c#3 makechar::c#2 ] ]
+Coalescing zero page register [ zp[2]:035 (0x23) [ print_line_cursor#9 print_line_cursor#0 ] ] with [ zp[2]:053 (0x35) [ main::count#2 main::count#1 ] ]
+Coalescing zero page register [ zp[1]:047 (0x2f) [ makechar::s#1 ] ] with [ zp[1]:031 (0x1f) [ doplasma::c1a#3 doplasma::c1a#2 ] ]
+Coalescing zero page register [ zp[2]:038 (0x26) [ makechar::$7 makechar::$8 makechar::$10 ] ] with [ zp[2]:033 (0x21) [ print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] ]
+Coalescing zero page register [ zp[1]:025 (0x19) [ makechar::$4 ] ] with [ zp[1]:029 (0x1d) [ doplasma::c1b#3 doplasma::c1b#2 ] ]
+Coalescing zero page register [ zp[2]:057 (0x39) [ Ticks#0 ] ] with [ zp[2]:021 (0x15) [ rand::return#2 makechar::$3 rand::return#0 ] ]
+Coalescing zero page register [ zp[2]:004 (0x04) [ rand::$0 ] ] with [ zp[2]:055 (0x37) [ Ticks#1 print_uint::w#0 ] ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ rand::$0 Ticks#1 print_uint::w#0 ] // 2000905.0
+Re-allocated zp[2]:006 (0x06) to zp[2]:004 (0x04) [ rand::$1 ] // 2000002.0
+Re-allocated zp[2]:008 (0x08) to zp[2]:006 (0x06) [ rand::$2 ] // 2000002.0
+Re-allocated zp[2]:057 (0x39) to zp[2]:008 (0x08) [ Ticks#0 rand::return#2 makechar::$3 rand::return#0 ] // 766772.3333333334
+Re-allocated zp[1]:025 (0x19) to zp[1]:010 (0x0a) [ makechar::$4 doplasma::c1b#3 doplasma::c1b#2 ] // 360003.6
+Re-allocated zp[2]:014 (0x0e) to zp[2]:011 (0x0b) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 makechar::c#3 makechar::c#2 ] // 294975.6813852814
+Re-allocated zp[1]:018 (0x12) to zp[1]:013 (0x0d) [ doplasma::ii#3 doplasma::ii#2 makechar::i#3 makechar::i#2 ] // 289024.50980392157
+Re-allocated zp[2]:016 (0x10) to zp[2]:014 (0x0e) [ rand_state ] // 277778.1111111111
+Re-allocated zp[1]:019 (0x13) to zp[1]:016 (0x10) [ doplasma::i#3 doplasma::i#2 ] // 266669.3333333333
+Re-allocated zp[2]:038 (0x26) to zp[2]:017 (0x11) [ makechar::$7 makechar::$8 makechar::$10 print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ] // 180793.21568627452
+Re-allocated zp[1]:030 (0x1e) to zp[1]:019 (0x13) [ doplasma::c2b#3 doplasma::c2b#2 ] // 160001.6
+Re-allocated zp[1]:047 (0x2f) to zp[1]:020 (0x14) [ makechar::s#1 doplasma::c1a#3 doplasma::c1a#2 ] // 146983.97807017545
+Re-allocated zp[1]:032 (0x20) to zp[1]:021 (0x15) [ doplasma::c2a#3 doplasma::c2a#2 ] // 141668.0833333333
+Re-allocated zp[2]:035 (0x23) to zp[2]:022 (0x16) [ print_line_cursor#9 print_line_cursor#0 main::count#2 main::count#1 ] // 35248.78571428572
+Re-allocated zp[2]:060 (0x3c) to zp[2]:024 (0x18) [ last_time ] // 17.652173913043477
+Re-allocated zp[1]:062 (0x3e) to zp[1]:026 (0x1a) [ main::block#1 ] // 2.5384615384615383
+Re-allocated zp[1]:063 (0x3f) to zp[1]:027 (0x1b) [ main::v#1 ] // 2.4444444444444446
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="plasma-kc.prg", type="prg", segments="Program"]
@@ -1675,9 +2141,16 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const PAGE1 = SCREEN1>>6&$f0|CHARSET>>$a&$e
-  .const PAGE2 = SCREEN2>>6&$f0|CHARSET>>$a&$e
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
+  .label PAGE1 = SCREEN1>>6&$f0|CHARSET>>$a&$e
+  .label PAGE2 = SCREEN2>>6&$f0|CHARSET>>$a&$e
   /// $D018 VIC-II base addresses
   /// - Bit#0: not used
   /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
@@ -1690,6 +2163,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label SCREEN2 = $e400
   .label CHARSET = $e800
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   // The random state variable
   .label rand_state = $e
   .label last_time = $18
@@ -1697,9 +2172,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label Ticks = 8
   .label Ticks_1 = 2
   .label print_char_cursor = $11
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     jmp __init1
     // __start::__init1
   __init1:
@@ -1728,8 +2208,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// int main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label block = $1a
     .label v = $1b
     .label count = $16
@@ -1838,8 +2324,14 @@ main: {
     // [14] phi main::count#2 = main::count#1 [phi:main::@7->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // makechar
+// void makechar()
 makechar: {
+    // constants
+    // variables
+    // variables-zero-page
     .label makechar__3 = 8
     .label makechar__4 = $a
     .label makechar__7 = $11
@@ -1997,9 +2489,15 @@ makechar: {
     // [35] phi makechar::ii#3 = makechar::ii#2 [phi:makechar::@8->makechar::@5#1] -- register_copy 
     jmp __b5
 }
+  // code segment
+.segment Code
   // start
+// void start()
 start: {
+    // constants
     .label LAST_TIME = last_time
+    // variables
+    // variables-zero-page
     // asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  }
     jsr $ffde
     sta LAST_TIME
@@ -2010,8 +2508,14 @@ start: {
     // [52] return 
     rts
 }
+  // code segment
+.segment Code
   // end
+// void end()
 end: {
+    // constants
+    // variables
+    // variables-zero-page
     // [53] Ticks#0 = last_time -- vwuz1=vwuz2 
     lda.z last_time
     sta.z Ticks
@@ -2053,11 +2557,16 @@ end: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // doplasma
 // void doplasma(__zp($b) char *scrn)
 doplasma: {
+    // constants
     .const c2A = 0
     .const c2B = 0
+    // variables
+    // variables-zero-page
     .label c1a = $14
     .label c1b = $a
     .label ii = $d
@@ -2214,12 +2723,18 @@ doplasma: {
     // [63] phi doplasma::ii#3 = doplasma::ii#2 [phi:doplasma::@2->doplasma::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // rand
 // Returns a pseudo-random number in the range of 0 to RAND_MAX (65535)
 // Uses an xorshift pseudorandom number generator that hits all different values
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
+// __zp(8) unsigned int rand()
 rand: {
+    // constants
+    // variables
+    // variables-zero-page
     .label rand__0 = 2
     .label rand__1 = 4
     .label rand__2 = 6
@@ -2276,10 +2791,15 @@ rand: {
     // [94] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(2) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // [95] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
     ldx.z w+1
@@ -2310,9 +2830,15 @@ print_uint: {
     // [99] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [101] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
   __b1_from_print_ln:
     // [101] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
@@ -2350,10 +2876,15 @@ print_ln: {
     // [104] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // [106] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
     lsr
@@ -2390,10 +2921,15 @@ print_uchar: {
     // [112] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // [114] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
     sta (print_char_cursor),y
@@ -2408,14 +2944,19 @@ print_char: {
     // [116] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   .align $100
   sinetable: .byte $80, $7d, $7a, $77, $74, $70, $6d, $6a, $67, $64, $61, $5e, $5b, $58, $55, $52, $4f, $4d, $4a, $47, $44, $41, $3f, $3c, $39, $37, $34, $32, $2f, $2d, $2b, $28, $26, $24, $22, $20, $1e, $1c, $1a, $18, $16, $15, $13, $11, $10, $f, $d, $c, $b, $a, 8, 7, 6, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 6, 7, 8, $a, $b, $c, $d, $f, $10, $11, $13, $15, $16, $18, $1a, $1c, $1e, $20, $22, $24, $26, $28, $2b, $2d, $2f, $32, $34, $37, $39, $3c, $3f, $41, $44, $47, $4a, $4d, $4f, $52, $55, $58, $5b, $5e, $61, $64, $67, $6a, $6d, $70, $74, $77, $7a, $7d, $80, $83, $86, $89, $8c, $90, $93, $96, $99, $9c, $9f, $a2, $a5, $a8, $ab, $ae, $b1, $b3, $b6, $b9, $bc, $bf, $c1, $c4, $c7, $c9, $cc, $ce, $d1, $d3, $d5, $d8, $da, $dc, $de, $e0, $e2, $e4, $e6, $e8, $ea, $eb, $ed, $ef, $f0, $f1, $f3, $f4, $f5, $f6, $f8, $f9, $fa, $fa, $fb, $fc, $fd, $fd, $fe, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $fe, $fd, $fd, $fc, $fb, $fa, $fa, $f9, $f8, $f6, $f5, $f4, $f3, $f1, $f0, $ef, $ed, $eb, $ea, $e8, $e6, $e4, $e2, $e0, $de, $dc, $da, $d8, $d5, $d3, $d1, $ce, $cc, $c9, $c7, $c4, $c1, $bf, $bc, $b9, $b6, $b3, $b1, $ae, $ab, $a8, $a5, $a2, $9f, $9c, $99, $96, $93, $90, $8c, $89, $86, $83
+.segment Data
   xbuf: .fill $28, 0
+.segment Data
   ybuf: .fill $19, 0
+.segment Data
   bittab: .byte 1, 2, 4, 8, $10, $20, $40, $80
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __init1
@@ -2538,6 +3079,123 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const CHARSET = (char *) 59392
+__constant struct MOS6526_CIA * const CIA2 = (struct MOS6526_CIA *) 56576
+__constant const char PAGE1 = (unsigned int)SCREEN1>>6&$f0|(unsigned int)CHARSET>>$a&$e
+__constant const char PAGE2 = (unsigned int)SCREEN2>>6&$f0|(unsigned int)CHARSET>>$a&$e
+__constant char RADIX::BINARY = 2
+__constant char RADIX::DECIMAL = $a
+__constant char RADIX::HEXADECIMAL = $10
+__constant char RADIX::OCTAL = 8
+__constant char * const SCREEN1 = (char *) 57344
+__constant char * const SCREEN2 = (char *) 58368
+unsigned int Ticks
+unsigned int Ticks#0 // Ticks zp[2]:008 (0x08) 101.0
+unsigned int Ticks#1 // Ticks_1 zp[2]:002 (0x02) 202.0
+__constant char * const VICII_MEMORY = (char *) 53272
+__constant const char bittab[] = { 1, 2, 4, 8, $10, $20, $40, $80 }
+char doplasma::$1 // reg byte a 200002.0
+char doplasma::$3 // reg byte a 200002.0
+char doplasma::$6 // reg byte a 2000002.0
+char doplasma::c1A
+char doplasma::c1B
+char doplasma::c1a
+char doplasma::c1a#2 // c1a zp[1]:020 (0x14) 66667.33333333333
+char doplasma::c1a#3 // c1a zp[1]:020 (0x14) 75000.75
+char doplasma::c1b
+char doplasma::c1b#2 // c1b zp[1]:010 (0x0a) 100001.0
+char doplasma::c1b#3 // c1b zp[1]:010 (0x0a) 60000.600000000006
+char doplasma::c2A
+__constant char doplasma::c2A#0 = 0 // c2A
+char doplasma::c2B
+__constant char doplasma::c2B#0 = 0 // c2B
+char doplasma::c2a
+char doplasma::c2a#2 // c2a zp[1]:021 (0x15) 66667.33333333333
+char doplasma::c2a#3 // c2a zp[1]:021 (0x15) 75000.75
+char doplasma::c2b
+char doplasma::c2b#2 // c2b zp[1]:019 (0x13) 100001.0
+char doplasma::c2b#3 // c2b zp[1]:019 (0x13) 60000.600000000006
+char doplasma::i
+char doplasma::i#2 // i zp[1]:016 (0x10) 200002.0
+char doplasma::i#3 // i zp[1]:016 (0x10) 66667.33333333333
+char doplasma::ii
+char doplasma::ii#2 // ii zp[1]:013 (0x0d) 200002.0
+char doplasma::ii#3 // ii zp[1]:013 (0x0d) 66667.33333333333
+char doplasma::j
+char doplasma::j#2 // reg byte y 2000002.0
+char doplasma::j#3 // reg byte y 1250001.25
+char doplasma::jj
+char doplasma::jj#2 // reg byte x 200002.0
+char doplasma::jj#3 // reg byte x 162500.5
+char *doplasma::scrn
+char *doplasma::scrn#0 // scrn zp[2]:011 (0x0b) 100001.0
+char *doplasma::scrn#13 // scrn zp[2]:011 (0x0b) 6666.733333333334
+char *doplasma::scrn#6 // scrn zp[2]:011 (0x0b) 185714.85714285713
+__loadstore volatile unsigned int last_time // zp[2]:024 (0x18) 17.652173913043477
+char main::block
+char main::block#1 // block zp[1]:026 (0x1a) 2.5384615384615383
+unsigned int main::count
+unsigned int main::count#1 // count zp[2]:022 (0x16) 202.0
+unsigned int main::count#2 // count zp[2]:022 (0x16) 43.285714285714285
+int main::return
+char main::tmp
+char main::tmp#1 // reg byte a 22.0
+char main::v
+char main::v#1 // v zp[1]:027 (0x1b) 2.4444444444444446
+char *makechar::$10 // zp[2]:017 (0x11) 20002.0
+unsigned int makechar::$3 // zp[2]:008 (0x08) 200002.0
+char makechar::$4 // zp[1]:010 (0x0a) 200002.0
+unsigned int makechar::$7 // zp[2]:017 (0x11) 20002.0
+unsigned int makechar::$8 // zp[2]:017 (0x11) 20002.0
+char makechar::$9 // reg byte x 2002.0
+char makechar::b
+char makechar::b#2 // reg byte y 200002.0
+char makechar::b#3 // reg byte y 28182.181818181816
+char makechar::b#7 // reg byte y 150001.5
+unsigned int makechar::c
+unsigned int makechar::c#2 // c zp[2]:011 (0x0b) 2002.0
+unsigned int makechar::c#3 // c zp[2]:011 (0x0b) 591.090909090909
+char makechar::i
+char makechar::i#2 // i zp[1]:013 (0x0d) 20002.0
+char makechar::i#3 // i zp[1]:013 (0x0d) 2353.176470588235
+char makechar::ii
+char makechar::ii#2 // reg byte x 200002.0
+char makechar::ii#3 // reg byte x 40000.4
+char makechar::s
+char makechar::s#1 // s zp[1]:020 (0x14) 5315.894736842105
+char print_char::ch
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#1 // reg byte a 20002.0
+char print_char::ch#2 // reg byte a 120003.0
+char *print_char_cursor
+char *print_char_cursor#26 // print_char_cursor zp[2]:017 (0x11) 110002.0
+char *print_char_cursor#27 // print_char_cursor zp[2]:017 (0x11) 7117.882352941177
+char *print_char_cursor#37 // print_char_cursor zp[2]:017 (0x11) 3667.333333333333
+__constant const char print_hextab[] = "0123456789abcdef"z
+char *print_line_cursor
+char *print_line_cursor#0 // print_line_cursor zp[2]:022 (0x16) 15001.5
+char *print_line_cursor#9 // print_line_cursor zp[2]:022 (0x16) 20002.0
+char *print_screen
+__constant char *print_screen#0 = (char *) 1024 // print_screen
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+unsigned int print_uint::w
+unsigned int print_uint::w#0 // w zp[2]:002 (0x02) 701.0
+unsigned int rand::$0 // zp[2]:002 (0x02) 2000002.0
+unsigned int rand::$1 // zp[2]:004 (0x04) 2000002.0
+unsigned int rand::$2 // zp[2]:006 (0x06) 2000002.0
+unsigned int rand::return
+unsigned int rand::return#0 // return zp[2]:008 (0x08) 366667.3333333334
+unsigned int rand::return#2 // return zp[2]:008 (0x08) 200002.0
+__loadstore volatile unsigned int rand_state // zp[2]:014 (0x0e) 277778.1111111111
+__constant const char sinetable[$100] = { $80, $7d, $7a, $77, $74, $70, $6d, $6a, $67, $64, $61, $5e, $5b, $58, $55, $52, $4f, $4d, $4a, $47, $44, $41, $3f, $3c, $39, $37, $34, $32, $2f, $2d, $2b, $28, $26, $24, $22, $20, $1e, $1c, $1a, $18, $16, $15, $13, $11, $10, $f, $d, $c, $b, $a, 8, 7, 6, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 6, 7, 8, $a, $b, $c, $d, $f, $10, $11, $13, $15, $16, $18, $1a, $1c, $1e, $20, $22, $24, $26, $28, $2b, $2d, $2f, $32, $34, $37, $39, $3c, $3f, $41, $44, $47, $4a, $4d, $4f, $52, $55, $58, $5b, $5e, $61, $64, $67, $6a, $6d, $70, $74, $77, $7a, $7d, $80, $83, $86, $89, $8c, $90, $93, $96, $99, $9c, $9f, $a2, $a5, $a8, $ab, $ae, $b1, $b3, $b6, $b9, $bc, $bf, $c1, $c4, $c7, $c9, $cc, $ce, $d1, $d3, $d5, $d8, $da, $dc, $de, $e0, $e2, $e4, $e6, $e8, $ea, $eb, $ed, $ef, $f0, $f1, $f3, $f4, $f5, $f6, $f8, $f9, $fa, $fa, $fb, $fc, $fd, $fd, $fe, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $fe, $fd, $fd, $fc, $fb, $fa, $fa, $f9, $f8, $f6, $f5, $f4, $f3, $f1, $f0, $ef, $ed, $eb, $ea, $e8, $e6, $e4, $e2, $e0, $de, $dc, $da, $d8, $d5, $d3, $d1, $ce, $cc, $c9, $c7, $c4, $c1, $bf, $bc, $b9, $b6, $b3, $b1, $ae, $ab, $a8, $a5, $a2, $9f, $9c, $99, $96, $93, $90, $8c, $89, $86, $83 }
+__constant unsigned int * const start::LAST_TIME = &last_time
+__constant char xbuf[$28] = { fill( $28, 0) }
+__constant char ybuf[$19] = { fill( $19, 0) }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -2545,11 +3203,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 102017
 
-  // File Comments
-/// @file
-/// A lightweight library for printing on the C64.
-///
-/// Printing with this library is done by calling print_ function for each element
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="plasma-kc.prg", type="prg", segments="Program"]
@@ -2559,9 +3212,16 @@ Score: 102017
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(__start)
-  // Global Constants & labels
-  .const PAGE1 = SCREEN1>>6&$f0|CHARSET>>$a&$e
-  .const PAGE2 = SCREEN2>>6&$f0|CHARSET>>$a&$e
+  // start-assembler
+  // File Comments
+/// @file
+/// A lightweight library for printing on the C64.
+///
+/// Printing with this library is done by calling print_ function for each element
+  // Global constants and variables
+  // constants
+  .label PAGE1 = SCREEN1>>6&$f0|CHARSET>>$a&$e
+  .label PAGE2 = SCREEN2>>6&$f0|CHARSET>>$a&$e
   /// $D018 VIC-II base addresses
   /// - Bit#0: not used
   /// - Bit#1-#3: CB Address Bits 11-13 of the Character Set (*2048)
@@ -2574,6 +3234,8 @@ Score: 102017
   .label SCREEN2 = $e400
   .label CHARSET = $e800
   .label print_screen = $400
+  // variables
+  // variables-zero-page
   // The random state variable
   .label rand_state = $e
   .label last_time = $18
@@ -2581,9 +3243,14 @@ Score: 102017
   .label Ticks = 8
   .label Ticks_1 = 2
   .label print_char_cursor = $11
+  // code segment
 .segment Code
   // __start
+// void __start()
 __start: {
+    // constants
+    // variables
+    // variables-zero-page
     // __start::__init1
     // volatile unsigned int rand_state = 1
     // [1] rand_state = 1 -- vwuz1=vwuc1 
@@ -2604,8 +3271,14 @@ __start: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// int main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label block = $1a
     .label v = $1b
     .label count = $16
@@ -2709,8 +3382,14 @@ main: {
     // [14] phi main::count#2 = main::count#1 [phi:main::@7->main::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // makechar
+// void makechar()
 makechar: {
+    // constants
+    // variables
+    // variables-zero-page
     .label makechar__3 = 8
     .label makechar__4 = $a
     .label makechar__7 = $11
@@ -2859,9 +3538,15 @@ makechar: {
     // [35] phi makechar::ii#3 = makechar::ii#2 [phi:makechar::@8->makechar::@5#1] -- register_copy 
     jmp __b5
 }
+  // code segment
+.segment Code
   // start
+// void start()
 start: {
+    // constants
     .label LAST_TIME = last_time
+    // variables
+    // variables-zero-page
     // asm
     // asm { jsr$FFDE staLAST_TIME stxLAST_TIME+1  }
     jsr $ffde
@@ -2872,8 +3557,14 @@ start: {
     // [52] return 
     rts
 }
+  // code segment
+.segment Code
   // end
+// void end()
 end: {
+    // constants
+    // variables
+    // variables-zero-page
     // Ticks = last_time
     // [53] Ticks#0 = last_time -- vwuz1=vwuz2 
     lda.z last_time
@@ -2914,11 +3605,16 @@ end: {
     // [61] return 
     rts
 }
+  // code segment
+.segment Code
   // doplasma
 // void doplasma(__zp($b) char *scrn)
 doplasma: {
+    // constants
     .const c2A = 0
     .const c2B = 0
+    // variables
+    // variables-zero-page
     .label c1a = $14
     .label c1b = $a
     .label ii = $d
@@ -3078,12 +3774,18 @@ doplasma: {
     // [63] phi doplasma::ii#3 = doplasma::ii#2 [phi:doplasma::@2->doplasma::@1#2] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // rand
 // Returns a pseudo-random number in the range of 0 to RAND_MAX (65535)
 // Uses an xorshift pseudorandom number generator that hits all different values
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
+// __zp(8) unsigned int rand()
 rand: {
+    // constants
+    // variables
+    // variables-zero-page
     .label rand__0 = 2
     .label rand__1 = 4
     .label rand__2 = 6
@@ -3145,10 +3847,15 @@ rand: {
     // [94] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uint
 // Print a unsigned int as HEX
 // void print_uint(__zp(2) unsigned int w)
 print_uint: {
+    // constants
+    // variables
+    // variables-zero-page
     .label w = 2
     // print_uchar(BYTE1(w))
     // [95] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
@@ -3176,9 +3883,15 @@ print_uint: {
     // [99] return 
     rts
 }
+  // code segment
+.segment Code
   // print_ln
 // Print a newline
+// void print_ln()
 print_ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [101] phi from print_ln to print_ln::@1 [phi:print_ln->print_ln::@1]
     // [101] phi print_line_cursor#9 = print_screen#0 [phi:print_ln->print_ln::@1#0] -- pbuz1=pbuc1 
     lda #<print_screen
@@ -3213,10 +3926,15 @@ print_ln: {
     // [104] return 
     rts
 }
+  // code segment
+.segment Code
   // print_uchar
 // Print a char as HEX
 // void print_uchar(__register(X) char b)
 print_uchar: {
+    // constants
+    // variables
+    // variables-zero-page
     // b>>4
     // [106] print_uchar::$0 = print_uchar::b#2 >> 4 -- vbuaa=vbuxx_ror_4 
     txa
@@ -3252,10 +3970,15 @@ print_uchar: {
     // [112] return 
     rts
 }
+  // code segment
+.segment Code
   // print_char
 // Print a single char
 // void print_char(__register(A) char ch)
 print_char: {
+    // constants
+    // variables
+    // variables-zero-page
     // *(print_char_cursor++) = ch
     // [114] *print_char_cursor#26 = print_char::ch#2 -- _deref_pbuz1=vbuaa 
     ldy #0
@@ -3271,34 +3994,107 @@ print_char: {
     // [116] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   print_hextab: .text "0123456789abcdef"
+.segment Data
   .align $100
   sinetable: .byte $80, $7d, $7a, $77, $74, $70, $6d, $6a, $67, $64, $61, $5e, $5b, $58, $55, $52, $4f, $4d, $4a, $47, $44, $41, $3f, $3c, $39, $37, $34, $32, $2f, $2d, $2b, $28, $26, $24, $22, $20, $1e, $1c, $1a, $18, $16, $15, $13, $11, $10, $f, $d, $c, $b, $a, 8, 7, 6, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 6, 7, 8, $a, $b, $c, $d, $f, $10, $11, $13, $15, $16, $18, $1a, $1c, $1e, $20, $22, $24, $26, $28, $2b, $2d, $2f, $32, $34, $37, $39, $3c, $3f, $41, $44, $47, $4a, $4d, $4f, $52, $55, $58, $5b, $5e, $61, $64, $67, $6a, $6d, $70, $74, $77, $7a, $7d, $80, $83, $86, $89, $8c, $90, $93, $96, $99, $9c, $9f, $a2, $a5, $a8, $ab, $ae, $b1, $b3, $b6, $b9, $bc, $bf, $c1, $c4, $c7, $c9, $cc, $ce, $d1, $d3, $d5, $d8, $da, $dc, $de, $e0, $e2, $e4, $e6, $e8, $ea, $eb, $ed, $ef, $f0, $f1, $f3, $f4, $f5, $f6, $f8, $f9, $fa, $fa, $fb, $fc, $fd, $fd, $fe, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $fe, $fd, $fd, $fc, $fb, $fa, $fa, $f9, $f8, $f6, $f5, $f4, $f3, $f1, $f0, $ef, $ed, $eb, $ea, $e8, $e6, $e4, $e2, $e0, $de, $dc, $da, $d8, $d5, $d3, $d1, $ce, $cc, $c9, $c7, $c4, $c1, $bf, $bc, $b9, $b6, $b3, $b1, $ae, $ab, $a8, $a5, $a2, $9f, $9c, $99, $96, $93, $90, $8c, $89, $86, $83
+.segment Data
   xbuf: .fill $28, 0
+.segment Data
   ybuf: .fill $19, 0
+.segment Data
   bittab: .byte 1, 2, 4, 8, $10, $20, $40, $80
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int Ticks#0 // Ticks zp[2]:008 (0x08) 101.0
+unsigned int Ticks#1 // Ticks_1 zp[2]:002 (0x02) 202.0
+char doplasma::$1 // reg byte a 200002.0
+char doplasma::$3 // reg byte a 200002.0
+char doplasma::$6 // reg byte a 2000002.0
+char doplasma::c1a#2 // c1a zp[1]:020 (0x14) 66667.33333333333
+char doplasma::c1a#3 // c1a zp[1]:020 (0x14) 75000.75
+char doplasma::c1b#2 // c1b zp[1]:010 (0x0a) 100001.0
+char doplasma::c1b#3 // c1b zp[1]:010 (0x0a) 60000.600000000006
+char doplasma::c2a#2 // c2a zp[1]:021 (0x15) 66667.33333333333
+char doplasma::c2a#3 // c2a zp[1]:021 (0x15) 75000.75
+char doplasma::c2b#2 // c2b zp[1]:019 (0x13) 100001.0
+char doplasma::c2b#3 // c2b zp[1]:019 (0x13) 60000.600000000006
+char doplasma::i#2 // i zp[1]:016 (0x10) 200002.0
+char doplasma::i#3 // i zp[1]:016 (0x10) 66667.33333333333
+char doplasma::ii#2 // ii zp[1]:013 (0x0d) 200002.0
+char doplasma::ii#3 // ii zp[1]:013 (0x0d) 66667.33333333333
+char doplasma::j#2 // reg byte y 2000002.0
+char doplasma::j#3 // reg byte y 1250001.25
+char doplasma::jj#2 // reg byte x 200002.0
+char doplasma::jj#3 // reg byte x 162500.5
+char *doplasma::scrn#0 // scrn zp[2]:011 (0x0b) 100001.0
+char *doplasma::scrn#13 // scrn zp[2]:011 (0x0b) 6666.733333333334
+char *doplasma::scrn#6 // scrn zp[2]:011 (0x0b) 185714.85714285713
+__loadstore volatile unsigned int last_time // zp[2]:024 (0x18) 17.652173913043477
+char main::block#1 // block zp[1]:026 (0x1a) 2.5384615384615383
+unsigned int main::count#1 // count zp[2]:022 (0x16) 202.0
+unsigned int main::count#2 // count zp[2]:022 (0x16) 43.285714285714285
+char main::tmp#1 // reg byte a 22.0
+char main::v#1 // v zp[1]:027 (0x1b) 2.4444444444444446
+char *makechar::$10 // zp[2]:017 (0x11) 20002.0
+unsigned int makechar::$3 // zp[2]:008 (0x08) 200002.0
+char makechar::$4 // zp[1]:010 (0x0a) 200002.0
+unsigned int makechar::$7 // zp[2]:017 (0x11) 20002.0
+unsigned int makechar::$8 // zp[2]:017 (0x11) 20002.0
+char makechar::$9 // reg byte x 2002.0
+char makechar::b#2 // reg byte y 200002.0
+char makechar::b#3 // reg byte y 28182.181818181816
+char makechar::b#7 // reg byte y 150001.5
+unsigned int makechar::c#2 // c zp[2]:011 (0x0b) 2002.0
+unsigned int makechar::c#3 // c zp[2]:011 (0x0b) 591.090909090909
+char makechar::i#2 // i zp[1]:013 (0x0d) 20002.0
+char makechar::i#3 // i zp[1]:013 (0x0d) 2353.176470588235
+char makechar::ii#2 // reg byte x 200002.0
+char makechar::ii#3 // reg byte x 40000.4
+char makechar::s#1 // s zp[1]:020 (0x14) 5315.894736842105
+char print_char::ch#0 // reg byte a 20002.0
+char print_char::ch#1 // reg byte a 20002.0
+char print_char::ch#2 // reg byte a 120003.0
+char *print_char_cursor#26 // print_char_cursor zp[2]:017 (0x11) 110002.0
+char *print_char_cursor#27 // print_char_cursor zp[2]:017 (0x11) 7117.882352941177
+char *print_char_cursor#37 // print_char_cursor zp[2]:017 (0x11) 3667.333333333333
+char *print_line_cursor#0 // print_line_cursor zp[2]:022 (0x16) 15001.5
+char *print_line_cursor#9 // print_line_cursor zp[2]:022 (0x16) 20002.0
+char print_uchar::$0 // reg byte a 20002.0
+char print_uchar::$2 // reg byte x 20002.0
+char print_uchar::b#0 // reg byte x 2002.0
+char print_uchar::b#1 // reg byte x 2002.0
+char print_uchar::b#2 // reg byte x 5501.0
+unsigned int print_uint::w#0 // w zp[2]:002 (0x02) 701.0
+unsigned int rand::$0 // zp[2]:002 (0x02) 2000002.0
+unsigned int rand::$1 // zp[2]:004 (0x04) 2000002.0
+unsigned int rand::$2 // zp[2]:006 (0x06) 2000002.0
+unsigned int rand::return#0 // return zp[2]:008 (0x08) 366667.3333333334
+unsigned int rand::return#2 // return zp[2]:008 (0x08) 200002.0
+__loadstore volatile unsigned int rand_state // zp[2]:014 (0x0e) 277778.1111111111
 
-zp[1]:13 [ doplasma::ii#3 doplasma::ii#2 makechar::i#3 makechar::i#2 ]
-zp[1]:16 [ doplasma::i#3 doplasma::i#2 ]
-zp[1]:21 [ doplasma::c2a#3 doplasma::c2a#2 ]
-zp[1]:19 [ doplasma::c2b#3 doplasma::c2b#2 ]
-zp[2]:11 [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 makechar::c#3 makechar::c#2 ]
-zp[2]:22 [ print_line_cursor#9 print_line_cursor#0 main::count#2 main::count#1 ]
-zp[2]:14 [ rand_state ]
-zp[2]:24 [ last_time ]
-zp[1]:26 [ main::block#1 ]
-zp[1]:27 [ main::v#1 ]
-zp[1]:20 [ makechar::s#1 doplasma::c1a#3 doplasma::c1a#2 ]
-zp[2]:17 [ makechar::$7 makechar::$8 makechar::$10 print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
-zp[1]:10 [ makechar::$4 doplasma::c1b#3 doplasma::c1b#2 ]
-zp[2]:8 [ Ticks#0 rand::return#2 makechar::$3 rand::return#0 ]
-zp[2]:2 [ rand::$0 Ticks#1 print_uint::w#0 ]
-zp[2]:4 [ rand::$1 ]
-zp[2]:6 [ rand::$2 ]
+zp[1]:013 (0x0d) [ doplasma::ii#3 doplasma::ii#2 makechar::i#3 makechar::i#2 ]
+zp[1]:016 (0x10) [ doplasma::i#3 doplasma::i#2 ]
+zp[1]:021 (0x15) [ doplasma::c2a#3 doplasma::c2a#2 ]
+zp[1]:019 (0x13) [ doplasma::c2b#3 doplasma::c2b#2 ]
+zp[2]:011 (0x0b) [ doplasma::scrn#6 doplasma::scrn#0 doplasma::scrn#13 makechar::c#3 makechar::c#2 ]
+zp[2]:022 (0x16) [ print_line_cursor#9 print_line_cursor#0 main::count#2 main::count#1 ]
+zp[2]:014 (0x0e) [ rand_state ]
+zp[2]:024 (0x18) [ last_time ]
+zp[1]:026 (0x1a) [ main::block#1 ]
+zp[1]:027 (0x1b) [ main::v#1 ]
+zp[1]:020 (0x14) [ makechar::s#1 doplasma::c1a#3 doplasma::c1a#2 ]
+zp[2]:017 (0x11) [ makechar::$7 makechar::$8 makechar::$10 print_char_cursor#26 print_char_cursor#37 print_char_cursor#27 ]
+zp[1]:010 (0x0a) [ makechar::$4 doplasma::c1b#3 doplasma::c1b#2 ]
+zp[2]:008 (0x08) [ Ticks#0 rand::return#2 makechar::$3 rand::return#0 ]
+zp[2]:002 (0x02) [ rand::$0 Ticks#1 print_uint::w#0 ]
+zp[2]:004 (0x04) [ rand::$1 ]
+zp[2]:006 (0x06) [ rand::$2 ]
 
 Maximum zeropage register consumed: 27 (0x1b)
+
+

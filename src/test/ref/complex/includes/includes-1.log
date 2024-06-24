@@ -59,6 +59,28 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant char *STR = "camelot!"
+unsigned int main::$0
+bool strlen::$0
+unsigned int strlen::len
+unsigned int strlen::len#0
+unsigned int strlen::len#1
+unsigned int strlen::len#2
+unsigned int strlen::len#3
+unsigned int strlen::len#4
+unsigned int strlen::return
+unsigned int strlen::return#0
+unsigned int strlen::return#1
+unsigned int strlen::return#2
+unsigned int strlen::return#3
+unsigned int strlen::return#4
+char *strlen::str
+char *strlen::str#0
+char *strlen::str#1
+char *strlen::str#2
+char *strlen::str#3
+char *strlen::str#4
 
 Adding number conversion cast (unumber) 0 in strlen::$0 = 0 != *strlen::str#2
 Adding number conversion cast (unumber) 0 in SCREEN[0] = (char)main::$0
@@ -100,6 +122,7 @@ Adding NOP phi() at start of strlen
 Adding NOP phi() at start of strlen::@3
 CALL GRAPH
 Calls in [main] to strlen:1 
+Calls in [strlen] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [13] strlen::str#5 = strlen::str#0
@@ -144,6 +167,15 @@ strlen::@2: scope:[strlen]  from strlen::@1
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int main::$0 // 2.0
+unsigned int strlen::len
+unsigned int strlen::len#1 // 101.0
+unsigned int strlen::len#2 // 51.0
+unsigned int strlen::return
+unsigned int strlen::return#2 // 4.0
+char *strlen::str
+char *strlen::str#0 // 202.0
+char *strlen::str#2 // 101.0
 
 Initial phi equivalence classes
 [ strlen::str#2 strlen::str#0 ]
@@ -155,34 +187,32 @@ Complete equivalence classes
 [ strlen::len#2 strlen::len#1 ]
 [ strlen::return#2 ]
 [ main::$0 ]
-Allocated zp[2]:2 [ strlen::str#2 strlen::str#0 ]
-Allocated zp[2]:4 [ strlen::len#2 strlen::len#1 ]
-Allocated zp[2]:6 [ strlen::return#2 ]
-Allocated zp[2]:8 [ main::$0 ]
+Allocated to zp[2]:002 (0x02) [ strlen::str#2 strlen::str#0 ] // 303.0
+Allocated to zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 ] // 152.0
+Allocated to zp[2]:006 (0x06) [ strlen::return#2 ] // 4.0
+Allocated to zp[2]:008 (0x08) [ main::$0 ] // 2.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] strlen::return#2 = strlen::len#2 [ strlen::return#2 ] (  [ strlen::return#2 ] { { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a 
 Statement [3] main::$0 = strlen::return#2 [ main::$0 ] (  [ main::$0 ] { }  ) always clobbers reg byte a 
 Statement [4] *SCREEN = (char)main::$0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [8] if(0!=*strlen::str#2) goto strlen::@2 [ strlen::len#2 strlen::str#2 ] ( strlen:1 [ strlen::len#2 strlen::str#2 ] { { strlen::return#2 = strlen::len#2 } }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ strlen::str#2 strlen::str#0 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ strlen::len#2 strlen::len#1 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ strlen::return#2 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ main::$0 ] : zp[2]:8 , 
+Potential registers zp[2]:002 (0x02) [ strlen::str#2 strlen::str#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ strlen::return#2 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ main::$0 ] : zp[2]:008 (0x08) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [strlen] 303: zp[2]:2 [ strlen::str#2 strlen::str#0 ] 152: zp[2]:4 [ strlen::len#2 strlen::len#1 ] 4: zp[2]:6 [ strlen::return#2 ] 
-Uplift Scope [main] 2: zp[2]:8 [ main::$0 ] 
+Uplift Scope [strlen] 303: zp[2]:002 (0x02) [ strlen::str#2 strlen::str#0 ] 152: zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 ] 4: zp[2]:006 (0x06) [ strlen::return#2 ] 
+Uplift Scope [main] 2: zp[2]:008 (0x08) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [strlen] best 715 combination zp[2]:2 [ strlen::str#2 strlen::str#0 ] zp[2]:4 [ strlen::len#2 strlen::len#1 ] zp[2]:6 [ strlen::return#2 ] 
-Uplifting [main] best 715 combination zp[2]:8 [ main::$0 ] 
+Uplifting [strlen] best 715 combination zp[2]:002 (0x02) [ strlen::str#2 strlen::str#0 ] zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 ] zp[2]:006 (0x06) [ strlen::return#2 ] 
+Uplifting [main] best 715 combination zp[2]:008 (0x08) [ main::$0 ] 
 Uplifting [] best 715 combination 
-Coalescing zero page register [ zp[2]:4 [ strlen::len#2 strlen::len#1 ] ] with [ zp[2]:6 [ strlen::return#2 ] ] - score: 1
-Coalescing zero page register [ zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 ] ] with [ zp[2]:8 [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 ] ] with [ zp[2]:006 (0x06) [ strlen::return#2 ] ] - score: 1
+Coalescing zero page register [ zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 strlen::return#2 ] ] with [ zp[2]:008 (0x08) [ main::$0 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Includes a system library - ignores the local file with the same name
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="includes-1.prg", type="prg", segments="Program"]
@@ -192,11 +222,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Includes a system library - ignores the local file with the same name
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     // [1] call strlen
     // [6] phi from main to strlen [phi:main->strlen]
@@ -216,10 +257,15 @@ main: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // strlen
 // Computes the length of the string str up to but not including the terminating null character.
 // __zp(4) unsigned int strlen(__zp(2) char *str)
 strlen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label len = 4
     .label str = 2
     .label return = 4
@@ -266,10 +312,11 @@ strlen: {
     // [7] phi strlen::str#2 = strlen::str#0 [phi:strlen::@2->strlen::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   STR: .text "camelot!"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -288,6 +335,17 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char *STR = "camelot!"
+unsigned int main::$0 // zp[2]:004 (0x04) 2.0
+unsigned int strlen::len
+unsigned int strlen::len#1 // len zp[2]:004 (0x04) 101.0
+unsigned int strlen::len#2 // len zp[2]:004 (0x04) 51.0
+unsigned int strlen::return
+unsigned int strlen::return#2 // return zp[2]:004 (0x04) 4.0
+char *strlen::str
+char *strlen::str#0 // str zp[2]:002 (0x02) 202.0
+char *strlen::str#2 // str zp[2]:002 (0x02) 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -295,8 +353,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 605
 
-  // File Comments
-// Includes a system library - ignores the local file with the same name
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="includes-1.prg", type="prg", segments="Program"]
@@ -306,11 +362,22 @@ Score: 605
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Includes a system library - ignores the local file with the same name
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     // strlen(STR)
     // [1] call strlen
@@ -329,10 +396,15 @@ main: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // strlen
 // Computes the length of the string str up to but not including the terminating null character.
 // __zp(4) unsigned int strlen(__zp(2) char *str)
 strlen: {
+    // constants
+    // variables
+    // variables-zero-page
     .label len = 4
     .label str = 2
     .label return = 4
@@ -377,15 +449,24 @@ strlen: {
     // [7] phi strlen::str#2 = strlen::str#0 [phi:strlen::@2->strlen::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   STR: .text "camelot!"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int main::$0 // zp[2]:004 (0x04) 2.0
+unsigned int strlen::len#1 // len zp[2]:004 (0x04) 101.0
+unsigned int strlen::len#2 // len zp[2]:004 (0x04) 51.0
+unsigned int strlen::return#2 // return zp[2]:004 (0x04) 4.0
+char *strlen::str#0 // str zp[2]:002 (0x02) 202.0
+char *strlen::str#2 // str zp[2]:002 (0x02) 101.0
 
-zp[2]:2 [ strlen::str#2 strlen::str#0 ]
-zp[2]:4 [ strlen::len#2 strlen::len#1 strlen::return#2 main::$0 ]
+zp[2]:002 (0x02) [ strlen::str#2 strlen::str#0 ]
+zp[2]:004 (0x04) [ strlen::len#2 strlen::len#1 strlen::return#2 main::$0 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

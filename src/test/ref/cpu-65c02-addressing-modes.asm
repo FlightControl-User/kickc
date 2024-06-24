@@ -1,6 +1,4 @@
-// Tests the different ASM addressing modes
-.cpu _65c02
-  // Commodore 64 PRG executable file
+  .cpu _65c02// Commodore 64 PRG executable file
 .file [name="cpu-65c02-addressing-modes.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
 .segmentdef Basic [start=$0801]
@@ -8,25 +6,45 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
+    // File Comments
+// Tests the different ASM addressing modes
+  // Global constants and variables
+
+    // constants
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // asm
-    inx
-    lda #$12
-    lda.z $12
-    lda.z $12,x
-    ldx.z $12,y
-    ora ($12)
-    lda ($12,x)
-    lda ($12),y
-    lda $1234
-    lda $1234,x
-    lda $1234,y
-    beq lbl1
-    bbr0 $12,lbl2
-  lbl1:
-    jmp ($1234)
-  lbl2:
-    jmp ($1234,x)
-    // }
+
+    // constants
+
+    // variables
+
+    // asm { inx lda#$12 lda$12 lda$12,x ldx$12,y ora($12) lda($12,x) lda($12),y lda$1234 lda$1234,x lda$1234,y beqlbl1 bbr0$12,lbl2 lbl1: jmp($1234) lbl2: jmp($1234,x)  }
+  inx
+  lda #$12
+  lda.z $12
+  lda.z $12,x
+  ldx.z $12,y
+  ora ($12)
+  lda ($12,x)
+  lda ($12),y
+  lda $1234
+  lda $1234,x
+  lda $1234,y
+  beq lbl1
+  bbr0 $12,lbl2
+lbl1:
+  jmp ($1234)
+lbl2:
+  jmp ($1234,x)
+  // main::@return
+  // [1] return 
 }
+
+    // File Data Internal or Ignore
+

@@ -1,3 +1,12 @@
+  // Commodore 64 PRG executable file
+.file [name="test-keyboard-space.prg", type="prg", segments="Program"]
+.segmentdef Program [segments="Basic, Code, Data"]
+.segmentdef Basic [start=$0801]
+.segmentdef Code [start=$80d]
+.segmentdef Data [startAfter="Code"]
+.segment Basic
+:BasicUpstart(main)
+    // File Comments
 // Test keyboard input - test the space bar
 /// @file
 /// Simple Keyboard Input Library
@@ -18,79 +27,51 @@
 /// |6.  | #%10111111 (191/$bf) |   /   ($2f)|   ^   ($1e)|   =   ($3d)|RGHT-SH($  )|  HOME ($  )|   ;   ($3b)|   *   ($2a)|   £   ($1c)|
 /// |7.  | #%01111111 (127/$7f) | STOP  ($  )|   q   ($11)|COMMODR($  )| SPACE ($20)|   2   ($32)|CONTROL($  )|  <-   ($1f)|   1   ($31)|
 /// +----+----------------------+------------+------------+------------+------------+------------+------------+------------+------------+
-  // Commodore 64 PRG executable file
-.file [name="test-keyboard-space.prg", type="prg", segments="Program"]
-.segmentdef Program [segments="Basic, Code, Data"]
-.segmentdef Basic [start=$0801]
-.segmentdef Code [start=$80d]
-.segmentdef Data [startAfter="Code"]
-.segment Basic
-:BasicUpstart(main)
-  .const KEY_SPACE = $3c
-  .const GREEN = 5
-  .const BLUE = 6
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
-  .const OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
+  // Global constants and variables
+
+    // constants
+  .label KEY_SPACE = $3c
+  .label GREEN = 5
+  .label BLUE = 6
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR = 2
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR = 3
+  .label OFFSET_STRUCT_MOS6526_CIA_PORT_B = 1
   /// $D012 RASTER Raster counter
   .label RASTER = $d012
   /// $D021 Background Color 0
   .label BG_COLOR = $d021
   /// The CIA#1: keyboard matrix, joystick #1/#2
   .label CIA1 = $dc00
+
+    // variables
+
+    // code segment
 .segment Code
-main: {
-    // keyboard_init()
-    jsr keyboard_init
-  __b1:
-    // while (*RASTER!=$ff)
-    lda #$ff
-    cmp RASTER
-    bne __b1
-    // keyboard_key_pressed(KEY_SPACE)
-    jsr keyboard_key_pressed
-    // keyboard_key_pressed(KEY_SPACE)
-    // if(keyboard_key_pressed(KEY_SPACE)!=0)
-    cmp #0
-    bne __b4
-    // *BG_COLOR = BLUE
-    lda #BLUE
-    sta BG_COLOR
-    jmp __b1
-  __b4:
-    // *BG_COLOR = GREEN
-    lda #GREEN
-    sta BG_COLOR
-    jmp __b1
-}
+  // keyboard_init
 // Initialize keyboard reading by setting CIA#1 Data Direction Registers
+// void keyboard_init()
 keyboard_init: {
-    // CIA1->PORT_A_DDR = $ff
-    // Keyboard Matrix Columns Write Mode
-    lda #$ff
-    sta CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR
-    // CIA1->PORT_B_DDR = $00
-    // Keyboard Matrix Columns Read Mode
-    lda #0
-    sta CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [10] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR) = $ff -- _deref_pbuc1=vbuc2 
+  // Keyboard Matrix Columns Write Mode
+  lda #$ff
+  sta CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_A_DDR
+  // [11] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR) = 0 -- _deref_pbuc1=vbuc2 
+  // Keyboard Matrix Columns Read Mode
+  lda #0
+  sta CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B_DDR
+  // keyboard_init::@return
+  // [12] return 
+  rts
 }
-// Determines whether a specific key is currently pressed by accessing the matrix directly
-// The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
-// All keys exist as as KEY_XXX constants.
-// Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
-// __register(A) char keyboard_key_pressed(char key)
-keyboard_key_pressed: {
-    .const colidx = KEY_SPACE&7
-    .label rowidx = KEY_SPACE>>3
-    // keyboard_matrix_read(rowidx)
-    jsr keyboard_matrix_read
-    // keyboard_matrix_read(rowidx) & keyboard_matrix_col_bitmask[colidx]
-    and keyboard_matrix_col_bitmask+colidx
-    // }
-    rts
-}
+
+    // code segment
+.segment Code
+  // keyboard_matrix_read
 // Read a single row of the keyboard matrix
 // The row ID (0-7) of the keyboard matrix row to read. See the C64 key matrix for row IDs.
 // Returns the keys pressed on the row as bits according to the C64 key matrix.
@@ -98,17 +79,97 @@ keyboard_key_pressed: {
 // leading to erroneous readings. You must disable the normal interrupt or sei/cli around calls to the keyboard matrix reader.
 // __register(A) char keyboard_matrix_read(char rowid)
 keyboard_matrix_read: {
-    // CIA1->PORT_A = keyboard_matrix_row_bitmask[rowid]
-    lda keyboard_matrix_row_bitmask+keyboard_key_pressed.rowidx
-    sta CIA1
-    // char row_pressed_bits = ~CIA1->PORT_B
-    lda CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B
-    eor #$ff
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [19] *((char *)CIA1) = *(keyboard_matrix_row_bitmask+keyboard_key_pressed::rowidx#0) -- _deref_pbuc1=_deref_pbuc2 
+  lda keyboard_matrix_row_bitmask+keyboard_key_pressed.rowidx
+  sta CIA1
+  // [20] keyboard_matrix_read::return#0 = ~ *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B) -- vbuaa=_bnot__deref_pbuc1 
+  lda CIA1+OFFSET_STRUCT_MOS6526_CIA_PORT_B
+  eor #$ff
+  // keyboard_matrix_read::@return
+  // [21] return 
+  rts
 }
+
+    // code segment
+.segment Code
+  // keyboard_key_pressed
+// Determines whether a specific key is currently pressed by accessing the matrix directly
+// The key is a keyboard code defined from the keyboard matrix by %00rrrccc, where rrr is the row ID (0-7) and ccc is the column ID (0-7)
+// All keys exist as as KEY_XXX constants.
+// Returns zero if the key is not pressed and a non-zero value if the key is currently pressed
+// __register(A) char keyboard_key_pressed(char key)
+keyboard_key_pressed: {
+
+    // constants
+  .const colidx = KEY_SPACE&7
+  .label rowidx = KEY_SPACE>>3
+
+    // variables
+
+    // [14] call keyboard_matrix_read
+  jsr keyboard_matrix_read
+  // [15] keyboard_matrix_read::return#2 = keyboard_matrix_read::return#0
+  // keyboard_key_pressed::@1
+  // [16] keyboard_key_pressed::$2 = keyboard_matrix_read::return#2
+  // [17] keyboard_key_pressed::return#0 = keyboard_key_pressed::$2 & *(keyboard_matrix_col_bitmask+keyboard_key_pressed::colidx#0) -- vbuaa=vbuaa_band__deref_pbuc1 
+  and keyboard_matrix_col_bitmask+colidx
+  // keyboard_key_pressed::@return
+  // [18] return 
+  rts
+}
+
+    // code segment
+.segment Code
+  // main
+// void main()
+main: {
+
+    // constants
+
+    // variables
+
+    // [1] call keyboard_init
+  jsr keyboard_init
+  // main::@1
+__b1:
+  // [2] if(*RASTER!=$ff) goto main::@1 -- _deref_pbuc1_neq_vbuc2_then_la1 
+  lda #$ff
+  cmp RASTER
+  bne __b1
+  // [3] phi from main::@1 to main::@2 [phi:main::@1->main::@2]
+  // main::@2
+  // [4] call keyboard_key_pressed
+  // [13] phi from main::@2 to keyboard_key_pressed [phi:main::@2->keyboard_key_pressed]
+  jsr keyboard_key_pressed
+  // [5] keyboard_key_pressed::return#2 = keyboard_key_pressed::return#0
+  // main::@5
+  // [6] main::$2 = keyboard_key_pressed::return#2
+  // [7] if(main::$2!=0) goto main::@4 -- vbuaa_neq_0_then_la1 
+  cmp #0
+  bne __b4
+  // main::@3
+  // [8] *BG_COLOR = BLUE -- _deref_pbuc1=vbuc2 
+  lda #BLUE
+  sta BG_COLOR
+  jmp __b1
+  // main::@4
+__b4:
+  // [9] *BG_COLOR = GREEN -- _deref_pbuc1=vbuc2 
+  lda #GREEN
+  sta BG_COLOR
+  jmp __b1
+}
+
+    // File Data Internal or Ignore
 .segment Data
   // Keyboard row bitmask as expected by CIA#1 Port A when reading a specific keyboard matrix row (rows are numbered 0-7)
   keyboard_matrix_row_bitmask: .byte $fe, $fd, $fb, $f7, $ef, $df, $bf, $7f
+.segment Data
   // Keyboard matrix column bitmasks for a specific keybooard matrix column when reading the keyboard. (columns are numbered 0-7)
   keyboard_matrix_col_bitmask: .byte 1, 2, 4, 8, $10, $20, $40, $80
+

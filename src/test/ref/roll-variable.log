@@ -28,6 +28,13 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+number main::$0
+bool main::$1
+char main::b
+char main::b#0
+char main::b#1
+char main::b#2
+__constant char *main::screen = (char *)$400
 
 Adding number conversion cast (unumber) $55 in main::$0 = $55 << main::b#2
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)$55 << main::b#2
@@ -61,6 +68,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [7] main::b#3 = main::b#1
@@ -87,6 +95,10 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$0 // 22.0
+char main::b
+char main::b#1 // 16.5
+char main::b#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::b#2 main::b#1 ]
@@ -94,27 +106,25 @@ Added variable main::$0 to live range equivalence class [ main::$0 ]
 Complete equivalence classes
 [ main::b#2 main::b#1 ]
 [ main::$0 ]
-Allocated zp[1]:2 [ main::b#2 main::b#1 ]
-Allocated zp[1]:3 [ main::$0 ]
+Allocated to zp[1]:002 (0x02) [ main::b#2 main::b#1 ] // 31.166666666666664
+Allocated to zp[1]:003 (0x03) [ main::$0 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$0 = $55 << main::b#2 [ main::b#2 main::$0 ] (  [ main::b#2 main::$0 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::b#2 main::b#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::b#2 main::b#1 ]
 Statement [2] main::$0 = $55 << main::b#2 [ main::b#2 main::$0 ] (  [ main::b#2 main::$0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::b#2 main::b#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::$0 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::b#2 main::b#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::$0 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 31.17: zp[1]:2 [ main::b#2 main::b#1 ] 22: zp[1]:3 [ main::$0 ] 
+Uplift Scope [main] 31.17: zp[1]:002 (0x02) [ main::b#2 main::b#1 ] 22: zp[1]:003 (0x03) [ main::$0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 511 combination zp[1]:2 [ main::b#2 main::b#1 ] reg byte a [ main::$0 ] 
+Uplifting [main] best 511 combination zp[1]:002 (0x02) [ main::b#2 main::b#1 ] reg byte a [ main::$0 ] 
 Uplifting [] best 511 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::b#2 main::b#1 ]
-Uplifting [main] best 511 combination zp[1]:2 [ main::b#2 main::b#1 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::b#2 main::b#1 ]
+Uplifting [main] best 511 combination zp[1]:002 (0x02) [ main::b#2 main::b#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Rolling constants by a variable amount
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="roll-variable.prg", type="prg", segments="Program"]
@@ -124,11 +134,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Rolling constants by a variable amount
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label b = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
@@ -167,7 +188,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -183,6 +205,11 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::$0 // reg byte a 22.0
+char main::b
+char main::b#1 // b zp[1]:002 (0x02) 16.5
+char main::b#2 // b zp[1]:002 (0x02) 14.666666666666666
+__constant char *main::screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -190,8 +217,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 421
 
-  // File Comments
-// Rolling constants by a variable amount
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="roll-variable.prg", type="prg", segments="Program"]
@@ -201,11 +226,22 @@ Score: 421
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Rolling constants by a variable amount
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     .label b = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::b#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
@@ -242,11 +278,17 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$0 // reg byte a 22.0
+char main::b#1 // b zp[1]:002 (0x02) 16.5
+char main::b#2 // b zp[1]:002 (0x02) 14.666666666666666
 
-zp[1]:2 [ main::b#2 main::b#1 ]
+zp[1]:002 (0x02) [ main::b#2 main::b#1 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

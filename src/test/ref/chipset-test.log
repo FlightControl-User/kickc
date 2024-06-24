@@ -21,6 +21,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_ATARI_PIA_PORTA = 0
+__constant char OFFSET_STRUCT___PIA_PORTA = 0
+__constant struct ATARI_PIA * const PIA2 = (struct ATARI_PIA *)$d300
 
 Adding number conversion cast (unumber) 7 in *((char *)(struct __pia *)$d300+OFFSET_STRUCT___PIA_PORTA) = 7
 Adding number conversion cast (unumber) 7 in *((char *)PIA2+OFFSET_STRUCT_ATARI_PIA_PORTA) = 7
@@ -48,6 +51,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -84,9 +88,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test ATARI chipset variations
-// Pointer to struct versus MAcro pointer to struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="chipset-test.prg", type="prg", segments="Program"]
@@ -96,11 +97,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test ATARI chipset variations
+// Pointer to struct versus MAcro pointer to struct
+  // Global constants and variables
+  // constants
   .label PIA2 = $d300
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *((char *)(struct __pia *) 54016) = 7 -- _deref_pbuc1=vbuc2 
     lda #7
     sta $d300
@@ -113,7 +126,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -124,6 +138,7 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant struct ATARI_PIA * const PIA2 = (struct ATARI_PIA *) 54016
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -131,9 +146,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 16
 
-  // File Comments
-// Test ATARI chipset variations
-// Pointer to struct versus MAcro pointer to struct
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="chipset-test.prg", type="prg", segments="Program"]
@@ -143,11 +155,23 @@ Score: 16
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test ATARI chipset variations
+// Pointer to struct versus MAcro pointer to struct
+  // Global constants and variables
+  // constants
   .label PIA2 = $d300
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // PIA1.porta = 7
     // [0] *((char *)(struct __pia *) 54016) = 7 -- _deref_pbuc1=vbuc2 
     lda #7
@@ -160,10 +184,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

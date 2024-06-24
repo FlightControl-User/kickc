@@ -56,6 +56,19 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+void (*funcPointer)()
+void (*funcPointer#0)()
+void (*funcPointer#1)()
+void (*funcPointer#2)()
+void (*funcPointer#3)()
+void (*funcPointer#4)()
+void (*funcPointer#5)()
+void (*funcPointer#6)()
+void (*funcPointer#7)()
+void (*funcPointer#8)()
+void (*funcPointer#9)()
+__constant char * const myFunc::BORDER_COLOR = (char *)$d020
+__constant char * const myFunc2::BG_COLOR = (char *)$d021
 
 Simplifying constant pointer cast (char *) 53280
 Simplifying constant pointer cast (char *) 53281
@@ -88,6 +101,8 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@1
 CALL GRAPH
 Calls in [main] to myFunc:1 myFunc2:3 
+Calls in [myFunc2] to 
+Calls in [myFunc] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -127,10 +142,13 @@ myFunc::@return: scope:[myFunc]  from myFunc
 
 
 VARIABLE REGISTER WEIGHTS
+void (*funcPointer)()
 
 Initial phi equivalence classes
 Complete equivalence classes
 REGISTER UPLIFT POTENTIAL REGISTERS
+Statement [1] callexecute myFunc  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Statement [3] callexecute myFunc2  [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 
 REGISTER UPLIFT SCOPES
 Uplift Scope [myFunc] 
@@ -144,8 +162,6 @@ Uplifting [main] best 54 combination
 Uplifting [] best 54 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests calling through pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call-11.prg", type="prg", segments="Program"]
@@ -155,10 +171,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests calling through pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] callexecute myFunc  -- call_vprc1 
     jsr myFunc
     // [2] phi from main to main::@1 [phi:main->main::@1]
@@ -174,9 +201,15 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // myFunc2
+// void myFunc2()
 myFunc2: {
+    // constants
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // [5] *myFunc2::BG_COLOR = ++ *myFunc2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
     jmp __breturn
@@ -185,9 +218,15 @@ myFunc2: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // myFunc
+// void myFunc()
 myFunc: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // [7] *myFunc::BORDER_COLOR = ++ *myFunc::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
     jmp __breturn
@@ -196,7 +235,8 @@ myFunc: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -213,6 +253,9 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+void (*funcPointer)()
+__constant char * const myFunc::BORDER_COLOR = (char *) 53280
+__constant char * const myFunc2::BG_COLOR = (char *) 53281
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -220,8 +263,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 42
 
-  // File Comments
-// Tests calling through pointers to non-args no-return functions
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-noarg-call-11.prg", type="prg", segments="Program"]
@@ -231,10 +272,21 @@ Score: 42
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests calling through pointers to non-args no-return functions
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // (*funcPointer)()
     // [1] callexecute myFunc  -- call_vprc1 
     jsr myFunc
@@ -248,9 +300,15 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // myFunc2
+// void myFunc2()
 myFunc2: {
+    // constants
     .label BG_COLOR = $d021
+    // variables
+    // variables-zero-page
     // (*BG_COLOR)++;
     // [5] *myFunc2::BG_COLOR = ++ *myFunc2::BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BG_COLOR
@@ -259,9 +317,15 @@ myFunc2: {
     // [6] return 
     rts
 }
+  // code segment
+.segment Code
   // myFunc
+// void myFunc()
 myFunc: {
+    // constants
     .label BORDER_COLOR = $d020
+    // variables
+    // variables-zero-page
     // (*BORDER_COLOR)++;
     // [7] *myFunc::BORDER_COLOR = ++ *myFunc::BORDER_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
     inc BORDER_COLOR
@@ -270,10 +334,13 @@ myFunc: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

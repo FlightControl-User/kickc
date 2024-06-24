@@ -47,6 +47,24 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+bool main::$1
+__constant unsigned long * const main::SCREEN = (unsigned int *)$400
+unsigned int main::hi
+unsigned int main::hi#0
+unsigned int main::hi#1
+unsigned int main::hi#2
+unsigned int main::hi#3
+unsigned long main::i
+unsigned long main::i#0
+unsigned int main::lo
+unsigned int main::lo#0
+unsigned int main::lo#1
+unsigned int main::lo#2
+unsigned int main::lo#3
+unsigned int main::lo#4
+unsigned int main::lo#5
+unsigned int main::lo#6
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::lo#2 < $64
 Adding number conversion cast (unumber) $64 in main::$1 = main::hi#2 < $64
@@ -83,6 +101,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [8] main::lo#7 = main::lo#1
@@ -122,6 +141,14 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int main::hi
+unsigned int main::hi#1 // 202.0
+unsigned int main::hi#2 // 101.0
+unsigned long main::i
+unsigned long main::i#0 // 202.0
+unsigned int main::lo
+unsigned int main::lo#1 // 22.0
+unsigned int main::lo#2 // 19.142857142857142
 
 Initial phi equivalence classes
 [ main::lo#2 main::lo#1 ]
@@ -131,28 +158,26 @@ Complete equivalence classes
 [ main::lo#2 main::lo#1 ]
 [ main::hi#2 main::hi#1 ]
 [ main::i#0 ]
-Allocated zp[2]:2 [ main::hi#2 main::hi#1 ]
-Allocated zp[4]:4 [ main::i#0 ]
-Allocated zp[2]:8 [ main::lo#2 main::lo#1 ]
+Allocated to zp[2]:002 (0x02) [ main::hi#2 main::hi#1 ] // 303.0
+Allocated to zp[4]:004 (0x04) [ main::i#0 ] // 202.0
+Allocated to zp[2]:008 (0x08) [ main::lo#2 main::lo#1 ] // 41.14285714285714
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(main::lo#2<$64) goto main::@2 [ main::lo#2 ] (  [ main::lo#2 ] { }  ) always clobbers reg byte a 
 Statement [5] if(main::hi#2<$64) goto main::@3 [ main::lo#2 main::hi#2 ] (  [ main::lo#2 main::hi#2 ] { }  ) always clobbers reg byte a 
 Statement [7] main::i#0 = main::hi#2 dw= main::lo#2 [ main::lo#2 main::hi#2 main::i#0 ] (  [ main::lo#2 main::hi#2 main::i#0 ] { }  ) always clobbers reg byte a 
 Statement [8] *main::SCREEN = main::i#0 [ main::lo#2 main::hi#2 ] (  [ main::lo#2 main::hi#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:8 [ main::lo#2 main::lo#1 ] : zp[2]:8 , 
-Potential registers zp[2]:2 [ main::hi#2 main::hi#1 ] : zp[2]:2 , 
-Potential registers zp[4]:4 [ main::i#0 ] : zp[4]:4 , 
+Potential registers zp[2]:008 (0x08) [ main::lo#2 main::lo#1 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:002 (0x02) [ main::hi#2 main::hi#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[4]:004 (0x04) [ main::i#0 ] : zp[4]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 303: zp[2]:2 [ main::hi#2 main::hi#1 ] 202: zp[4]:4 [ main::i#0 ] 41.14: zp[2]:8 [ main::lo#2 main::lo#1 ] 
+Uplift Scope [main] 303: zp[2]:002 (0x02) [ main::hi#2 main::hi#1 ] 202: zp[4]:004 (0x04) [ main::i#0 ] 41.14: zp[2]:008 (0x08) [ main::lo#2 main::lo#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 10101 combination zp[2]:2 [ main::hi#2 main::hi#1 ] zp[4]:4 [ main::i#0 ] zp[2]:8 [ main::lo#2 main::lo#1 ] 
+Uplifting [main] best 10101 combination zp[2]:002 (0x02) [ main::hi#2 main::hi#1 ] zp[4]:004 (0x04) [ main::i#0 ] zp[2]:008 (0x08) [ main::lo#2 main::lo#1 ] 
 Uplifting [] best 10101 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test MAKELONG()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="makelong-0.prg", type="prg", segments="Program"]
@@ -162,11 +187,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test MAKELONG()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label i = 4
     .label hi = 2
     .label lo = 8
@@ -251,7 +287,8 @@ main: {
     // [4] phi main::hi#2 = main::hi#1 [phi:main::@3->main::@2#0] -- register_copy 
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -272,6 +309,15 @@ Relabelling long label __b2_from___b1 to __b4
 Succesful ASM optimization Pass5RelabelLongLabels
 
 FINAL SYMBOL TABLE
+__constant unsigned long * const main::SCREEN = (unsigned int *) 1024
+unsigned int main::hi
+unsigned int main::hi#1 // hi zp[2]:002 (0x02) 202.0
+unsigned int main::hi#2 // hi zp[2]:002 (0x02) 101.0
+unsigned long main::i
+unsigned long main::i#0 // i zp[4]:004 (0x04) 202.0
+unsigned int main::lo
+unsigned int main::lo#1 // lo zp[2]:008 (0x08) 22.0
+unsigned int main::lo#2 // lo zp[2]:008 (0x08) 19.142857142857142
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -279,8 +325,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 9221
 
-  // File Comments
-// Test MAKELONG()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="makelong-0.prg", type="prg", segments="Program"]
@@ -290,11 +334,22 @@ Score: 9221
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test MAKELONG()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label i = 4
     .label hi = 2
     .label lo = 8
@@ -375,13 +430,21 @@ main: {
     // [4] phi main::hi#2 = main::hi#1 [phi:main::@3->main::@2#0] -- register_copy 
     jmp __b2
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int main::hi#1 // hi zp[2]:002 (0x02) 202.0
+unsigned int main::hi#2 // hi zp[2]:002 (0x02) 101.0
+unsigned long main::i#0 // i zp[4]:004 (0x04) 202.0
+unsigned int main::lo#1 // lo zp[2]:008 (0x08) 22.0
+unsigned int main::lo#2 // lo zp[2]:008 (0x08) 19.142857142857142
 
-zp[2]:8 [ main::lo#2 main::lo#1 ]
-zp[2]:2 [ main::hi#2 main::hi#1 ]
-zp[4]:4 [ main::i#0 ]
+zp[2]:008 (0x08) [ main::lo#2 main::lo#1 ]
+zp[2]:002 (0x02) [ main::hi#2 main::hi#1 ]
+zp[4]:004 (0x04) [ main::i#0 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+
+

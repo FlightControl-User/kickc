@@ -27,6 +27,9 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_UNION_IPV4_B = 0
+__constant char * const SCREEN = (char *)$400
+__loadstore union IPV4 ipv4 = { d: $12345678 }
 
 Adding number conversion cast (unumber) 3 in SCREEN[0] = ((char *)&ipv4+OFFSET_UNION_IPV4_B)[3]
 Adding number conversion cast (unumber) 0 in SCREEN[0] = ((char *)&ipv4+OFFSET_UNION_IPV4_B)[(unumber)3]
@@ -81,6 +84,7 @@ Finalized unsigned number type (char) 4
 Finalized unsigned number type (char) 4
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -100,12 +104,13 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore union IPV4 ipv4 = { d: $12345678 }
 
 Initial phi equivalence classes
 Added variable ipv4 to live range equivalence class [ ipv4 ]
 Complete equivalence classes
 [ ipv4 ]
-Allocated mem[4] [ ipv4 ]
+Allocated to mem[4] [ ipv4 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *SCREEN = *((char *)&ipv4+3) [ ipv4 ] (  [ ipv4 ] { }  ) always clobbers reg byte a 
 Statement [1] *(SCREEN+1) = *((char *)&ipv4+2) [ ipv4 ] (  [ ipv4 ] { }  ) always clobbers reg byte a 
@@ -123,8 +128,6 @@ Uplifting [main] best 41 combination
 Uplifting [] best 41 combination mem[4] [ ipv4 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Minimal union with C-Standard behavior - union initializer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-5.prg", type="prg", segments="Program"]
@@ -134,11 +137,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union initializer
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [0] *SCREEN = *((char *)&ipv4+3) -- _deref_pbuc1=_deref_pbuc2 
     lda ipv4+3
     sta SCREEN
@@ -157,9 +171,10 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   ipv4: .dword $12345678
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -168,6 +183,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__loadstore union IPV4 ipv4 = { d: $12345678 } // mem[4]
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -175,8 +192,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 38
 
-  // File Comments
-// Minimal union with C-Standard behavior - union initializer
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="union-5.prg", type="prg", segments="Program"]
@@ -186,11 +201,22 @@ Score: 38
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Minimal union with C-Standard behavior - union initializer
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SCREEN[0] = ipv4.b[3]
     // [0] *SCREEN = *((char *)&ipv4+3) -- _deref_pbuc1=_deref_pbuc2 
     lda ipv4+3
@@ -212,12 +238,15 @@ main: {
     // [4] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   ipv4: .dword $12345678
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -49,6 +49,31 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char OFFSET_STRUCT_PERSON_AGE = $e
+__constant char OFFSET_STRUCT_PERSON_ID = 0
+__constant char OFFSET_STRUCT_PERSON_NAME = 1
+__constant char SIZEOF_STRUCT_PERSON = $10
+number main::$0
+number main::$1
+unsigned int *main::$10
+unsigned int *main::$11
+char *main::$12
+char *main::$13
+char *main::$14
+char *main::$15
+number main::$2
+number main::$3
+number main::$4
+number main::$5
+char *main::$6
+char *main::$7
+char *main::$8
+char *main::$9
+__constant char * const main::SCREEN = (char *)$400
+struct Person *main::person
+struct Person *main::person#0
+struct Person *main::person#1
+__constant struct Person persons[2] = { fill( 2, 0) }
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_STRUCT_PERSON
 Adding number conversion cast (unumber) main::$0 in main::$0 = (unumber)0 * SIZEOF_STRUCT_PERSON
@@ -208,6 +233,7 @@ Finalized unsigned number type (char) 2
 Finalized unsigned number type (char) 2
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -231,6 +257,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+struct Person *main::person
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -254,8 +281,6 @@ Uplifting [main] best 73 combination
 Uplifting [] best 73 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-32.prg", type="prg", segments="Program"]
@@ -265,15 +290,26 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_PERSON = $10
-  .const OFFSET_STRUCT_PERSON_NAME = 1
-  .const OFFSET_STRUCT_PERSON_AGE = $e
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_PERSON = $10
+  .label OFFSET_STRUCT_PERSON_NAME = 1
+  .label OFFSET_STRUCT_PERSON_AGE = $e
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label person = persons+SIZEOF_STRUCT_PERSON
+    // variables
+    // variables-zero-page
     // [0] *((char *)persons) = 7 -- _deref_pbuc1=vbuc2 
     lda #7
     sta persons
@@ -308,9 +344,10 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   persons: .fill $10*2, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -319,6 +356,13 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char OFFSET_STRUCT_PERSON_AGE = $e
+__constant char OFFSET_STRUCT_PERSON_NAME = 1
+__constant char SIZEOF_STRUCT_PERSON = $10
+__constant char * const main::SCREEN = (char *) 1024
+struct Person *main::person
+__constant struct Person *main::person#1 = persons+SIZEOF_STRUCT_PERSON // person
+__constant struct Person persons[2] = { fill( 2, 0) }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -326,8 +370,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 70
 
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-ptr-32.prg", type="prg", segments="Program"]
@@ -337,15 +379,26 @@ Score: 70
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_STRUCT_PERSON = $10
-  .const OFFSET_STRUCT_PERSON_NAME = 1
-  .const OFFSET_STRUCT_PERSON_AGE = $e
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
+  .label SIZEOF_STRUCT_PERSON = $10
+  .label OFFSET_STRUCT_PERSON_NAME = 1
+  .label OFFSET_STRUCT_PERSON_AGE = $e
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
     .label person = persons+SIZEOF_STRUCT_PERSON
+    // variables
+    // variables-zero-page
     // persons[0].id = 7
     // [0] *((char *)persons) = 7 -- _deref_pbuc1=vbuc2 
     lda #7
@@ -387,12 +440,15 @@ main: {
     // [8] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   persons: .fill $10*2, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

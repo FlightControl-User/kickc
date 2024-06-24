@@ -37,6 +37,18 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+char idx
+char idx#0
+char idx#1
+char idx#2
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -63,6 +75,7 @@ Removing unused procedure block __start::@2
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -81,6 +94,7 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char idx
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -95,9 +109,6 @@ Uplifting [main] best 19 combination
 Uplifting [] best 19 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the preprocessor
-// Macro generating inline ASM
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-7.prg", type="prg", segments="Program"]
@@ -107,11 +118,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// Macro generating inline ASM
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [1] *SCREEN = 'x' -- _deref_pbuc1=vbuc2 
@@ -125,7 +148,8 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -134,6 +158,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char idx
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -141,9 +167,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 16
 
-  // File Comments
-// Test the preprocessor
-// Macro generating inline ASM
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="preprocessor-7.prg", type="prg", segments="Program"]
@@ -153,11 +176,23 @@ Score: 16
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the preprocessor
+// Macro generating inline ASM
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // SEI
     // asm { sei  }
     sei
@@ -173,10 +208,13 @@ main: {
     // [3] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

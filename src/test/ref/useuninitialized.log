@@ -47,6 +47,30 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+char b
+char b#0
+char b#1
+char b#2
+char b#3
+char b#4
+char b#5
+char b#6
+char b#7
+char b#8
+char b#9
+number main::$0
+char *main::$1
+__constant char *main::screen = (char *)$400
+char s
+char s#0
+char s#1
+char s#2
+char s#3
+char s#4
+char s#5
+char s#6
+char s#7
+char s#8
 
 Adding number conversion cast (unumber) 1 in main::$0 = b#5 + 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = b#5 + (unumber)1
@@ -100,6 +124,7 @@ Successful SSA optimization Pass2ConstantIdentification
 Constant inlined main::$1 = main::screen+1
 Successful SSA optimization Pass2ConstantInlining
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -117,6 +142,8 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+char b
+char s
 
 Initial phi equivalence classes
 Complete equivalence classes
@@ -132,8 +159,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Use an uninitialized variable - should use the default value (0)!
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="useuninitialized.prg", type="prg", segments="Program"]
@@ -143,13 +168,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const b = 3
-  .const s = 1
+  // start-assembler
+  // File Comments
+// Use an uninitialized variable - should use the default value (0)!
+  // Global constants and variables
+  // constants
+  .label b = 3
+  .label s = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::screen = b#0 -- _deref_pbuc1=vbuc2 
     lda #b
     sta screen
@@ -162,7 +198,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -171,6 +208,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+char b
+__constant char b#0 = 3 // b
+__constant char *main::screen = (char *) 1024
+char s
+__constant char s#0 = 1 // s
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -178,8 +220,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Use an uninitialized variable - should use the default value (0)!
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="useuninitialized.prg", type="prg", segments="Program"]
@@ -189,13 +229,24 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const b = 3
-  .const s = 1
+  // start-assembler
+  // File Comments
+// Use an uninitialized variable - should use the default value (0)!
+  // Global constants and variables
+  // constants
+  .label b = 3
+  .label s = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label screen = $400
+    // variables
+    // variables-zero-page
     // *screen = b
     // [0] *main::screen = b#0 -- _deref_pbuc1=vbuc2 
     lda #b
@@ -209,10 +260,13 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

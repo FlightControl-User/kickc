@@ -83,6 +83,46 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+number main::$0
+bool main::$1
+bool main::$10
+bool main::$11
+bool main::$12
+bool main::$13
+bool main::$14
+number main::$2
+bool main::$3
+number main::$4
+number main::$5
+bool main::$6
+bool main::$7
+number main::$8
+number main::$9
+char main::i
+char main::i#0
+char main::i#1
+char main::i#10
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char main::i#6
+char main::i#7
+char main::i#8
+char main::i#9
+char main::idx
+char main::idx#0
+char main::idx#1
+char main::idx#10
+char main::idx#2
+char main::idx#3
+char main::idx#4
+char main::idx#5
+char main::idx#6
+char main::idx#7
+char main::idx#8
+char main::idx#9
 
 Adding number conversion cast (unumber) 1 in main::$0 = main::i#2 & 1
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::i#2 & (unumber)1
@@ -224,6 +264,7 @@ Successful SSA optimization PassNCastSimplification
 Added new block during phi lifting main::@12(between main::@5 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [18] main::i#11 = main::i#1
@@ -283,6 +324,14 @@ main::@return: scope:[main]  from main::@5
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$4 // 4.888888888888889
+char main::$5 // 6.285714285714286
+char main::i
+char main::i#1 // 16.5
+char main::i#10 // 3.142857142857143
+char main::idx
+char main::idx#1 // 7.333333333333333
+char main::idx#10 // 5.076923076923077
 
 Initial phi equivalence classes
 [ main::i#10 main::i#1 ]
@@ -294,18 +343,18 @@ Complete equivalence classes
 [ main::idx#10 main::idx#1 ]
 [ main::$4 ]
 [ main::$5 ]
-Allocated zp[1]:2 [ main::i#10 main::i#1 ]
-Allocated zp[1]:3 [ main::idx#10 main::idx#1 ]
-Allocated zp[1]:4 [ main::$5 ]
-Allocated zp[1]:5 [ main::$4 ]
+Allocated to zp[1]:002 (0x02) [ main::i#10 main::i#1 ] // 19.642857142857142
+Allocated to zp[1]:003 (0x03) [ main::idx#10 main::idx#1 ] // 12.410256410256409
+Allocated to zp[1]:004 (0x04) [ main::$5 ] // 6.285714285714286
+Allocated to zp[1]:005 (0x05) [ main::$4 ] // 4.888888888888889
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [4] SCREEN[main::idx#10] = '+' [ main::i#10 main::idx#10 main::$4 ] (  [ main::i#10 main::idx#10 main::$4 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#10 main::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::idx#10 main::idx#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:5 [ main::$4 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#10 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::idx#10 main::idx#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:005 (0x05) [ main::$4 ]
 Statement [5] main::$5 = main::i#10 & 2 [ main::i#10 main::idx#10 main::$4 main::$5 ] (  [ main::i#10 main::idx#10 main::$4 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [7] (SCREEN+$28*1)[main::idx#10] = '+' [ main::i#10 main::idx#10 main::$4 main::$5 ] (  [ main::i#10 main::idx#10 main::$4 main::$5 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:4 [ main::$5 ]
+Removing always clobbered register reg byte a as potential for zp[1]:004 (0x04) [ main::$5 ]
 Statement [10] (SCREEN+$28*2)[main::idx#10] = '+' [ main::i#10 main::idx#10 main::$4 main::$5 ] (  [ main::i#10 main::idx#10 main::$4 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [13] (SCREEN+$28*3)[main::idx#10] = '+' [ main::i#10 main::idx#10 ] (  [ main::i#10 main::idx#10 ] { }  ) always clobbers reg byte a 
 Statement [2] main::$4 = main::i#10 & 1 [ main::i#10 main::idx#10 main::$4 ] (  [ main::i#10 main::idx#10 main::$4 ] { }  ) always clobbers reg byte a 
@@ -314,28 +363,25 @@ Statement [5] main::$5 = main::i#10 & 2 [ main::i#10 main::idx#10 main::$4 main:
 Statement [7] (SCREEN+$28*1)[main::idx#10] = '+' [ main::i#10 main::idx#10 main::$4 main::$5 ] (  [ main::i#10 main::idx#10 main::$4 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [10] (SCREEN+$28*2)[main::idx#10] = '+' [ main::i#10 main::idx#10 main::$4 main::$5 ] (  [ main::i#10 main::idx#10 main::$4 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [13] (SCREEN+$28*3)[main::idx#10] = '+' [ main::i#10 main::idx#10 ] (  [ main::i#10 main::idx#10 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#10 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::idx#10 main::idx#1 ] : zp[1]:3 , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$4 ] : zp[1]:5 , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$5 ] : zp[1]:4 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#10 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::idx#10 main::idx#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$4 ] : zp[1]:005 (0x05) , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$5 ] : zp[1]:004 (0x04) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 19.64: zp[1]:2 [ main::i#10 main::i#1 ] 12.41: zp[1]:3 [ main::idx#10 main::idx#1 ] 6.29: zp[1]:4 [ main::$5 ] 4.89: zp[1]:5 [ main::$4 ] 
+Uplift Scope [main] 19.64: zp[1]:002 (0x02) [ main::i#10 main::i#1 ] 12.41: zp[1]:003 (0x03) [ main::idx#10 main::idx#1 ] 6.29: zp[1]:004 (0x04) [ main::$5 ] 4.89: zp[1]:005 (0x05) [ main::$4 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1231 combination reg byte x [ main::i#10 main::i#1 ] reg byte y [ main::idx#10 main::idx#1 ] zp[1]:4 [ main::$5 ] zp[1]:5 [ main::$4 ] 
+Uplifting [main] best 1231 combination reg byte x [ main::i#10 main::i#1 ] reg byte y [ main::idx#10 main::idx#1 ] zp[1]:004 (0x04) [ main::$5 ] zp[1]:005 (0x05) [ main::$4 ] 
 Uplifting [] best 1231 combination 
-Attempting to uplift remaining variables inzp[1]:4 [ main::$5 ]
-Uplifting [main] best 1231 combination zp[1]:4 [ main::$5 ] 
-Attempting to uplift remaining variables inzp[1]:5 [ main::$4 ]
-Uplifting [main] best 1231 combination zp[1]:5 [ main::$4 ] 
-Allocated (was zp[1]:4) zp[1]:2 [ main::$5 ]
-Allocated (was zp[1]:5) zp[1]:3 [ main::$4 ]
+Attempting to uplift remaining variables inzp[1]:004 (0x04) [ main::$5 ]
+Uplifting [main] best 1231 combination zp[1]:004 (0x04) [ main::$5 ] 
+Attempting to uplift remaining variables inzp[1]:005 (0x05) [ main::$4 ]
+Uplifting [main] best 1231 combination zp[1]:005 (0x05) [ main::$4 ] 
+Re-allocated zp[1]:004 (0x04) to zp[1]:002 (0x02) [ main::$5 ] // 6.285714285714286
+Re-allocated zp[1]:005 (0x05) to zp[1]:003 (0x03) [ main::$4 ] // 4.888888888888889
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests using integer conditions in && and || operator
-// This should produce '01010101', '00110011', '00010001', '01110111' at the top of the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="condition-integer-4.prg", type="prg", segments="Program"]
@@ -345,11 +391,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests using integer conditions in && and || operator
+// This should produce '01010101', '00110011', '00010001', '01110111' at the top of the screen
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__4 = 3
     .label main__5 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -445,7 +503,8 @@ main: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -476,6 +535,15 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+char main::$4 // zp[1]:003 (0x03) 4.888888888888889
+char main::$5 // zp[1]:002 (0x02) 6.285714285714286
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#10 // reg byte x 3.142857142857143
+char main::idx
+char main::idx#1 // reg byte y 7.333333333333333
+char main::idx#10 // reg byte y 5.076923076923077
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -483,9 +551,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 841
 
-  // File Comments
-// Tests using integer conditions in && and || operator
-// This should produce '01010101', '00110011', '00010001', '01110111' at the top of the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="condition-integer-4.prg", type="prg", segments="Program"]
@@ -495,11 +560,23 @@ Score: 841
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests using integer conditions in && and || operator
+// This should produce '01010101', '00110011', '00010001', '01110111' at the top of the screen
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label main__4 = 3
     .label main__5 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
@@ -587,12 +664,21 @@ main: {
     // [17] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$4 // zp[1]:003 (0x03) 4.888888888888889
+char main::$5 // zp[1]:002 (0x02) 6.285714285714286
+char main::i#1 // reg byte x 16.5
+char main::i#10 // reg byte x 3.142857142857143
+char main::idx#1 // reg byte y 7.333333333333333
+char main::idx#10 // reg byte y 5.076923076923077
 
-zp[1]:3 [ main::$4 ]
-zp[1]:2 [ main::$5 ]
+zp[1]:003 (0x03) [ main::$4 ]
+zp[1]:002 (0x02) [ main::$5 ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

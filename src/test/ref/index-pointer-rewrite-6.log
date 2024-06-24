@@ -35,6 +35,16 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char fibs[$19] = { fill( $19, 0) }
+bool main::$0
+number main::$1
+number main::$2
+char main::$3
+unsigned int main::i
+unsigned int main::i#0
+unsigned int main::i#1
+unsigned int main::i#2
+unsigned int main::i#3
 
 Adding number conversion cast (unumber) 0 in fibs[0] = 0
 Adding number conversion cast (unumber) 0 in fibs[0] = ((unumber)) 0
@@ -99,6 +109,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Simplifying constant integer cast $19-2
 Successful SSA optimization PassNCastSimplification
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [11] main::i#4 = main::i#1
@@ -129,6 +140,13 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::$3 // 11.0
+char *main::$4 // 11.0
+char *main::$5 // 22.0
+char *main::$6 // 22.0
+unsigned int main::i
+unsigned int main::i#1 // 22.0
+unsigned int main::i#2 // 9.428571428571429
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -142,11 +160,11 @@ Complete equivalence classes
 [ main::$5 ]
 [ main::$3 ]
 [ main::$6 ]
-Allocated zp[2]:2 [ main::i#2 main::i#1 ]
-Allocated zp[2]:4 [ main::$5 ]
-Allocated zp[2]:6 [ main::$6 ]
-Allocated zp[2]:8 [ main::$4 ]
-Allocated zp[1]:10 [ main::$3 ]
+Allocated to zp[2]:002 (0x02) [ main::i#2 main::i#1 ] // 31.42857142857143
+Allocated to zp[2]:004 (0x04) [ main::$5 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$6 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ main::$4 ] // 11.0
+Allocated to zp[1]:010 (0x0a) [ main::$3 ] // 11.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] *fibs = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(fibs+1) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -155,7 +173,7 @@ Statement [5] main::$4 = fibs + main::i#2 [ main::i#2 main::$4 ] (  [ main::i#2 
 Statement [6] main::$5 = fibs+1 + main::i#2 [ main::i#2 main::$4 main::$5 ] (  [ main::i#2 main::$4 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [7] main::$3 = *main::$4 + *main::$5 [ main::i#2 main::$3 ] (  [ main::i#2 main::$3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] main::$6 = fibs+2 + main::i#2 [ main::i#2 main::$3 main::$6 ] (  [ main::i#2 main::$3 main::$6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:10 [ main::$3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:010 (0x0a) [ main::$3 ]
 Statement [9] *main::$6 = main::$3 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [0] *fibs = 0 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [1] *(fibs+1) = 1 [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -165,24 +183,20 @@ Statement [6] main::$5 = fibs+1 + main::i#2 [ main::i#2 main::$4 main::$5 ] (  [
 Statement [7] main::$3 = *main::$4 + *main::$5 [ main::i#2 main::$3 ] (  [ main::i#2 main::$3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [8] main::$6 = fibs+2 + main::i#2 [ main::i#2 main::$3 main::$6 ] (  [ main::i#2 main::$3 main::$6 ] { }  ) always clobbers reg byte a 
 Statement [9] *main::$6 = main::$3 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::i#2 main::i#1 ] : zp[2]:2 , 
-Potential registers zp[2]:8 [ main::$4 ] : zp[2]:8 , 
-Potential registers zp[2]:4 [ main::$5 ] : zp[2]:4 , 
-Potential registers zp[1]:10 [ main::$3 ] : zp[1]:10 , reg byte x , reg byte y , 
-Potential registers zp[2]:6 [ main::$6 ] : zp[2]:6 , 
+Potential registers zp[2]:002 (0x02) [ main::i#2 main::i#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:008 (0x08) [ main::$4 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:004 (0x04) [ main::$5 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:010 (0x0a) [ main::$3 ] : zp[1]:010 (0x0a) , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ main::$6 ] : zp[2]:006 (0x06) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 31.43: zp[2]:2 [ main::i#2 main::i#1 ] 22: zp[2]:4 [ main::$5 ] 22: zp[2]:6 [ main::$6 ] 11: zp[2]:8 [ main::$4 ] 11: zp[1]:10 [ main::$3 ] 
+Uplift Scope [main] 31.43: zp[2]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[2]:004 (0x04) [ main::$5 ] 22: zp[2]:006 (0x06) [ main::$6 ] 11: zp[2]:008 (0x08) [ main::$4 ] 11: zp[1]:010 (0x0a) [ main::$3 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1293 combination zp[2]:2 [ main::i#2 main::i#1 ] zp[2]:4 [ main::$5 ] zp[2]:6 [ main::$6 ] zp[2]:8 [ main::$4 ] reg byte x [ main::$3 ] 
+Uplifting [main] best 1293 combination zp[2]:002 (0x02) [ main::i#2 main::i#1 ] zp[2]:004 (0x04) [ main::$5 ] zp[2]:006 (0x06) [ main::$6 ] zp[2]:008 (0x08) [ main::$4 ] reg byte x [ main::$3 ] 
 Uplifting [] best 1293 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test array index pointer rewriting
-// 8bit array with 16bit index
-// Fibonacci calculation uses adjacent indices inside the loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="index-pointer-rewrite-6.prg", type="prg", segments="Program"]
@@ -192,10 +206,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test array index pointer rewriting
+// 8bit array with 16bit index
+// Fibonacci calculation uses adjacent indices inside the loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label main__4 = 8
     .label main__5 = 4
@@ -275,9 +302,10 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   fibs: .fill $19, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -293,6 +321,14 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char fibs[$19] = { fill( $19, 0) }
+char main::$3 // reg byte x 11.0
+char *main::$4 // zp[2]:008 (0x08) 11.0
+char *main::$5 // zp[2]:004 (0x04) 22.0
+char *main::$6 // zp[2]:006 (0x06) 22.0
+unsigned int main::i
+unsigned int main::i#1 // i zp[2]:002 (0x02) 22.0
+unsigned int main::i#2 // i zp[2]:002 (0x02) 9.428571428571429
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -300,10 +336,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1173
 
-  // File Comments
-// Test array index pointer rewriting
-// 8bit array with 16bit index
-// Fibonacci calculation uses adjacent indices inside the loop
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="index-pointer-rewrite-6.prg", type="prg", segments="Program"]
@@ -313,10 +345,23 @@ Score: 1173
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test array index pointer rewriting
+// 8bit array with 16bit index
+// Fibonacci calculation uses adjacent indices inside the loop
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     .label main__4 = 8
     .label main__5 = 4
@@ -395,16 +440,25 @@ main: {
     // [2] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   fibs: .fill $19, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::$3 // reg byte x 11.0
+char *main::$4 // zp[2]:008 (0x08) 11.0
+char *main::$5 // zp[2]:004 (0x04) 22.0
+char *main::$6 // zp[2]:006 (0x06) 22.0
+unsigned int main::i#1 // i zp[2]:002 (0x02) 22.0
+unsigned int main::i#2 // i zp[2]:002 (0x02) 9.428571428571429
 
-zp[2]:2 [ main::i#2 main::i#1 ]
-zp[2]:8 [ main::$4 ]
-zp[2]:4 [ main::$5 ]
-zp[2]:6 [ main::$6 ]
+zp[2]:002 (0x02) [ main::i#2 main::i#1 ]
+zp[2]:008 (0x08) [ main::$4 ]
+zp[2]:004 (0x04) [ main::$5 ]
+zp[2]:006 (0x06) [ main::$6 ]
 
 Maximum zeropage register consumed: 8 (0x8)
+
+

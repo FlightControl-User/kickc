@@ -2235,7 +2235,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testEnumErr0() throws IOException {
-      assertError("enum-err-0.c", "Symbol already declared");
+      assertError("enum-err-0.c", "Multiple assignments to variable");
    }
 
    @Test

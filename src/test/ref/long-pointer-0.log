@@ -22,6 +22,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__loadstore volatile unsigned long main::long_ptr
+__constant const char main::long_ptr_zp = (char)&main::long_ptr
 
 Removing unused procedure __start
 Removing unused procedure block __start
@@ -29,6 +31,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -46,27 +49,26 @@ main::@return: scope:[main]  from main
 
 
 VARIABLE REGISTER WEIGHTS
+__loadstore volatile unsigned long main::long_ptr // 20.0
 
 Initial phi equivalence classes
 Added variable main::long_ptr to live range equivalence class [ main::long_ptr ]
 Complete equivalence classes
 [ main::long_ptr ]
-Allocated zp[4]:2 [ main::long_ptr ]
+Allocated to zp[4]:002 (0x02) [ main::long_ptr ] // 20.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] main::long_ptr = $12345678 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement asm { nop lda(long_ptr_zp),y sta$ff  } always clobbers reg byte a 
-Potential registers zp[4]:2 [ main::long_ptr ] : zp[4]:2 , 
+Potential registers zp[4]:002 (0x02) [ main::long_ptr ] : zp[4]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 20: zp[4]:2 [ main::long_ptr ] 
+Uplift Scope [main] 20: zp[4]:002 (0x02) [ main::long_ptr ] 
 Uplift Scope [] 
 
-Uplifting [main] best 39 combination zp[4]:2 [ main::long_ptr ] 
+Uplifting [main] best 39 combination zp[4]:002 (0x02) [ main::long_ptr ] 
 Uplifting [] best 39 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests creating a long (32bit) pointer on zeropage for 45GS02 flat memory access
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="long-pointer-0.prg", type="prg", segments="Program"]
@@ -76,11 +78,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating a long (32bit) pointer on zeropage for 45GS02 flat memory access
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const long_ptr_zp = long_ptr
+    // variables
+    // variables-zero-page
     .label long_ptr = 2
     // [0] main::long_ptr = $12345678 -- vduz1=vduc1 
     lda #<$12345678
@@ -101,7 +114,8 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -110,6 +124,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__loadstore volatile unsigned long main::long_ptr // zp[4]:002 (0x02) 20.0
+__constant const char main::long_ptr_zp = (char)&main::long_ptr
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -117,8 +133,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 36
 
-  // File Comments
-// Tests creating a long (32bit) pointer on zeropage for 45GS02 flat memory access
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="long-pointer-0.prg", type="prg", segments="Program"]
@@ -128,11 +142,22 @@ Score: 36
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests creating a long (32bit) pointer on zeropage for 45GS02 flat memory access
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const long_ptr_zp = long_ptr
+    // variables
+    // variables-zero-page
     .label long_ptr = 2
     // __zp unsigned long long_ptr = 0x12345678
     // [0] main::long_ptr = $12345678 -- vduz1=vduc1 
@@ -154,11 +179,15 @@ main: {
     // [2] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+__loadstore volatile unsigned long main::long_ptr // zp[4]:002 (0x02) 20.0
 
-zp[4]:2 [ main::long_ptr ]
+zp[4]:002 (0x02) [ main::long_ptr ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

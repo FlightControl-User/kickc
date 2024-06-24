@@ -64,6 +64,26 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const COLORS = (char *)$d800
+__constant const char CRAM2K = 1
+__constant volatile char * const IO_BANK = (char *)$d030
+__constant volatile char * const IO_KEY = (char *)$d02f
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char * const SCREEN = (char *)$800
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *)$d000
+bool main::$0
+bool main::$1
+char *main::col
+char *main::col#0
+char *main::col#1
+char *main::col#2
+char *main::col#3
+char *main::sc
+char *main::sc#0
+char *main::sc#1
+char *main::sc#2
+char *main::sc#3
 
 Adding number conversion cast (unumber) $47 in *IO_KEY = $47
 Adding number conversion cast (unumber) $53 in *IO_KEY = $53
@@ -114,6 +134,7 @@ Finalized unsigned number type (char) 8
 Successful SSA optimization PassNFinalizeNumberTypeConversions
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [12] main::col#4 = main::col#1
@@ -155,6 +176,12 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::col
+char *main::col#1 // 22.0
+char *main::col#2 // 14.666666666666666
+char *main::sc
+char *main::sc#1 // 22.0
+char *main::sc#2 // 14.666666666666666
 
 Initial phi equivalence classes
 [ main::sc#2 main::sc#1 ]
@@ -162,8 +189,8 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::sc#2 main::sc#1 ]
 [ main::col#2 main::col#1 ]
-Allocated zp[2]:2 [ main::sc#2 main::sc#1 ]
-Allocated zp[2]:4 [ main::col#2 main::col#1 ]
+Allocated to zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] // 36.666666666666664
+Allocated to zp[2]:004 (0x04) [ main::col#2 main::col#1 ] // 36.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement asm { sei lda#0 tax tay taz map eom  } always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [1] *IO_KEY = $47 [ ] (  [ ] { }  ) always clobbers reg byte z 
@@ -174,11 +201,11 @@ Statement [7] if(main::col#2<COLORS+$7d0) goto main::@4 [ main::col#2 ] (  [ mai
 Statement [8] *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR) = *((char *)VICII+OFFSET_STRUCT_MOS6569_VICII_RASTER) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [9] *main::col#2 = (char)main::col#2 [ main::col#2 ] (  [ main::col#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [11] *main::sc#2 = '*' [ main::sc#2 ] (  [ main::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::sc#2 main::sc#1 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::col#2 main::col#1 ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::col#2 main::col#1 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 36.67: zp[2]:2 [ main::sc#2 main::sc#1 ] 36.67: zp[2]:4 [ main::col#2 main::col#1 ] 
+Uplift Scope [main] 36.67: zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] 36.67: zp[2]:004 (0x04) [ main::col#2 main::col#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
@@ -189,7 +216,7 @@ Uplift Scope [DMA_LIST_F018A]
 Uplift Scope [DMA_LIST_F018B] 
 Uplift Scope [] 
 
-Uplifting [main] best 1154 combination zp[2]:2 [ main::sc#2 main::sc#1 ] zp[2]:4 [ main::col#2 main::col#1 ] 
+Uplifting [main] best 1154 combination zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ] zp[2]:004 (0x04) [ main::col#2 main::col#1 ] 
 Uplifting [MOS6526_CIA] best 1154 combination 
 Uplifting [MOS6569_VICII] best 1154 combination 
 Uplifting [MOS6581_SID] best 1154 combination 
@@ -201,14 +228,6 @@ Uplifting [DMA_LIST_F018B] best 1154 combination
 Uplifting [] best 1154 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test a few VIC 3/4 features
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -222,11 +241,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a few VIC 3/4 features
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Map 2nd KB of colour RAM $DC00-$DFFF (hiding CIA's)
-  .const CRAM2K = 1
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label CRAM2K = 1
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   /// I/O Personality selection
   .label IO_KEY = $d02f
   /// C65 Banking Register
@@ -235,9 +264,16 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label VICII = $d000
   .label SCREEN = $800
   .label COLORS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 2
     .label col = 4
     // asm { sei lda#0 tax tay taz map eom  }
@@ -333,7 +369,8 @@ main: {
     // [4] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -347,6 +384,20 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const COLORS = (char *) 55296
+__constant const char CRAM2K = 1
+__constant volatile char * const IO_BANK = (char *) 53296
+__constant volatile char * const IO_KEY = (char *) 53295
+__constant char OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+__constant char OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+__constant char * const SCREEN = (char *) 2048
+__constant struct MOS6569_VICII * const VICII = (struct MOS6569_VICII *) 53248
+char *main::col
+char *main::col#1 // col zp[2]:004 (0x04) 22.0
+char *main::col#2 // col zp[2]:004 (0x04) 14.666666666666666
+char *main::sc
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 14.666666666666666
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -354,14 +405,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1064
 
-  // File Comments
-// Test a few VIC 3/4 features
-/// @file
-/// MEGA65 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
 .cpu _45gs02
   // MEGA65 platform PRG executable starting in MEGA65 mode.
@@ -375,11 +418,21 @@ Score: 1064
 .byte $15, $20, $14, $00, $9e, $20                      // 20 SYS 
 .text toIntString(main)                                   //         NNNN
 .byte $00, $00, $00                                     // 
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test a few VIC 3/4 features
+/// @file
+/// MEGA65 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
   /// Map 2nd KB of colour RAM $DC00-$DFFF (hiding CIA's)
-  .const CRAM2K = 1
-  .const OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
-  .const OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
+  .label CRAM2K = 1
+  .label OFFSET_STRUCT_MOS6569_VICII_RASTER = $12
+  .label OFFSET_STRUCT_MOS6569_VICII_BORDER_COLOR = $20
   /// I/O Personality selection
   .label IO_KEY = $d02f
   /// C65 Banking Register
@@ -388,9 +441,16 @@ Score: 1064
   .label VICII = $d000
   .label SCREEN = $800
   .label COLORS = $d800
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 2
     .label col = 4
     // asm
@@ -490,12 +550,19 @@ main: {
     // [4] phi main::sc#2 = main::sc#1 [phi:main::@2->main::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::col#1 // col zp[2]:004 (0x04) 22.0
+char *main::col#2 // col zp[2]:004 (0x04) 14.666666666666666
+char *main::sc#1 // sc zp[2]:002 (0x02) 22.0
+char *main::sc#2 // sc zp[2]:002 (0x02) 14.666666666666666
 
-zp[2]:2 [ main::sc#2 main::sc#1 ]
-zp[2]:4 [ main::col#2 main::col#1 ]
+zp[2]:002 (0x02) [ main::sc#2 main::sc#1 ]
+zp[2]:004 (0x04) [ main::col#2 main::col#1 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

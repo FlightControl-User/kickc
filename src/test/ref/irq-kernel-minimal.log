@@ -33,6 +33,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d021
+__constant const char BLACK = 0
+__constant void (** const KERNEL_IRQ)() = (void (**)())$314
+__constant const char WHITE = 1
 
 Simplifying constant pointer cast (char *) 53281
 Simplifying constant pointer cast (void (**)()) 788
@@ -43,6 +47,8 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -94,8 +100,6 @@ Uplifting [irq] best 70 combination
 Uplifting [] best 70 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A minimal working IRQ
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-kernel-minimal.prg", type="prg", segments="Program"]
@@ -105,18 +109,29 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A minimal working IRQ
+  // Global constants and variables
+  // constants
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
+  .label BLACK = 0
+  .label WHITE = 1
   /// $D021 Background Color 0
   .label BG_COLOR = $d021
   /// The vector used when the KERNAL serves IRQ interrupts
   .label KERNEL_IRQ = $314
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // The Interrupt Handler
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_sys_c64_entry) -- isr_rom_sys_c64_entry 
     // [0] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
     lda #WHITE
@@ -131,9 +146,15 @@ irq: {
     // interrupt(isr_rom_sys_c64_exit) -- isr_rom_sys_c64_exit 
     jmp $ea31
 }
+  // code segment
+.segment Code
   // main
 // Setup the IRQ routine
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [4] *KERNEL_IRQ = &irq -- _deref_qprc1=pprc2 
@@ -149,7 +170,8 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -160,6 +182,10 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53281
+__constant const char BLACK = 0
+__constant void (** const KERNEL_IRQ)() = (void (**)()) 788
+__constant const char WHITE = 1
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -167,8 +193,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 64
 
-  // File Comments
-// A minimal working IRQ
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="irq-kernel-minimal.prg", type="prg", segments="Program"]
@@ -178,18 +202,29 @@ Score: 64
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// A minimal working IRQ
+  // Global constants and variables
+  // constants
   /// The colors of the C64
-  .const BLACK = 0
-  .const WHITE = 1
+  .label BLACK = 0
+  .label WHITE = 1
   /// $D021 Background Color 0
   .label BG_COLOR = $d021
   /// The vector used when the KERNAL serves IRQ interrupts
   .label KERNEL_IRQ = $314
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // The Interrupt Handler
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_sys_c64_entry) -- isr_rom_sys_c64_entry 
     // *BG_COLOR = WHITE
     // [0] *BG_COLOR = WHITE -- _deref_pbuc1=vbuc2 
@@ -205,9 +240,15 @@ irq: {
     // interrupt(isr_rom_sys_c64_exit) -- isr_rom_sys_c64_exit 
     jmp $ea31
 }
+  // code segment
+.segment Code
   // main
 // Setup the IRQ routine
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -225,10 +266,13 @@ main: {
     // [6] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

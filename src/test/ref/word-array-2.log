@@ -37,6 +37,21 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_UNSIGNED_INT = 2
+number main::$0
+number main::$1
+bool main::$2
+unsigned int main::$3
+unsigned int main::$4
+number main::$5
+unsigned int main::$6
+unsigned int main::$7
+__constant unsigned int * const main::SCREEN = (unsigned int *)$400
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+__constant unsigned int words[$100] = { fill( $100, 0) }
 
 Adding number conversion cast (unumber) $100 in main::$0 = main::$6 * $100
 Adding number conversion cast (unumber) main::$0 in main::$0 = main::$6 * (unumber)$100
@@ -104,6 +119,7 @@ Successful SSA optimization PassNFinalizeNumberTypeConversions
 Added new block during phi lifting main::@3(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [13] main::i#3 = main::i#1
@@ -138,6 +154,15 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned int main::$0 // 22.0
+unsigned int main::$1 // 5.5
+unsigned int main::$3 // 22.0
+unsigned int main::$6 // 22.0
+unsigned int main::$7 // 22.0
+unsigned int *main::$8 // 22.0
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 4.125
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -155,23 +180,23 @@ Complete equivalence classes
 [ main::$7 ]
 [ main::$3 ]
 [ main::$8 ]
-Allocated zp[2]:2 [ main::$6 ]
-Allocated zp[2]:4 [ main::$0 ]
-Allocated zp[2]:6 [ main::$7 ]
-Allocated zp[2]:8 [ main::$3 ]
-Allocated zp[2]:10 [ main::$8 ]
-Allocated zp[1]:12 [ main::i#2 main::i#1 ]
-Allocated zp[2]:13 [ main::$1 ]
+Allocated to zp[2]:002 (0x02) [ main::$6 ] // 22.0
+Allocated to zp[2]:004 (0x04) [ main::$0 ] // 22.0
+Allocated to zp[2]:006 (0x06) [ main::$7 ] // 22.0
+Allocated to zp[2]:008 (0x08) [ main::$3 ] // 22.0
+Allocated to zp[2]:010 (0x0a) [ main::$8 ] // 22.0
+Allocated to zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] // 20.625
+Allocated to zp[2]:013 (0x0d) [ main::$1 ] // 5.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::$6 = (unsigned int)main::i#2 [ main::i#2 main::$6 ] (  [ main::i#2 main::$6 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:12 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:012 (0x0c) [ main::i#2 main::i#1 ]
 Statement [3] main::$0 = main::$6 << 8 [ main::i#2 main::$0 ] (  [ main::i#2 main::$0 ] { }  ) always clobbers reg byte a 
 Statement [4] main::$1 = main::$0 + main::i#2 [ main::i#2 main::$1 ] (  [ main::i#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [5] main::$7 = (unsigned int)main::i#2 [ main::i#2 main::$1 main::$7 ] (  [ main::i#2 main::$1 main::$7 ] { }  ) always clobbers reg byte a 
 Statement [6] main::$3 = main::$7 << 1 [ main::i#2 main::$1 main::$3 ] (  [ main::i#2 main::$1 main::$3 ] { }  ) always clobbers reg byte a 
 Statement [7] main::$8 = words + main::$3 [ main::i#2 main::$1 main::$8 ] (  [ main::i#2 main::$1 main::$8 ] { }  ) always clobbers reg byte a 
 Statement [8] *main::$8 = main::$1 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:12 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:012 (0x0c) [ main::i#2 main::i#1 ]
 Statement [11] *main::SCREEN = *(words+$ff*SIZEOF_UNSIGNED_INT) [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [2] main::$6 = (unsigned int)main::i#2 [ main::i#2 main::$6 ] (  [ main::i#2 main::$6 ] { }  ) always clobbers reg byte a 
 Statement [3] main::$0 = main::$6 << 8 [ main::i#2 main::$0 ] (  [ main::i#2 main::$0 ] { }  ) always clobbers reg byte a 
@@ -181,30 +206,28 @@ Statement [6] main::$3 = main::$7 << 1 [ main::i#2 main::$1 main::$3 ] (  [ main
 Statement [7] main::$8 = words + main::$3 [ main::i#2 main::$1 main::$8 ] (  [ main::i#2 main::$1 main::$8 ] { }  ) always clobbers reg byte a 
 Statement [8] *main::$8 = main::$1 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [11] *main::SCREEN = *(words+$ff*SIZEOF_UNSIGNED_INT) [ ] (  [ ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:12 [ main::i#2 main::i#1 ] : zp[1]:12 , reg byte x , 
-Potential registers zp[2]:2 [ main::$6 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::$0 ] : zp[2]:4 , 
-Potential registers zp[2]:13 [ main::$1 ] : zp[2]:13 , 
-Potential registers zp[2]:6 [ main::$7 ] : zp[2]:6 , 
-Potential registers zp[2]:8 [ main::$3 ] : zp[2]:8 , 
-Potential registers zp[2]:10 [ main::$8 ] : zp[2]:10 , 
+Potential registers zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] : zp[1]:012 (0x0c) , reg byte x , 
+Potential registers zp[2]:002 (0x02) [ main::$6 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::$0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:013 (0x0d) [ main::$1 ] : zp[2]:013 (0x0d) , 
+Potential registers zp[2]:006 (0x06) [ main::$7 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:008 (0x08) [ main::$3 ] : zp[2]:008 (0x08) , 
+Potential registers zp[2]:010 (0x0a) [ main::$8 ] : zp[2]:010 (0x0a) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 22: zp[2]:2 [ main::$6 ] 22: zp[2]:4 [ main::$0 ] 22: zp[2]:6 [ main::$7 ] 22: zp[2]:8 [ main::$3 ] 22: zp[2]:10 [ main::$8 ] 20.62: zp[1]:12 [ main::i#2 main::i#1 ] 5.5: zp[2]:13 [ main::$1 ] 
+Uplift Scope [main] 22: zp[2]:002 (0x02) [ main::$6 ] 22: zp[2]:004 (0x04) [ main::$0 ] 22: zp[2]:006 (0x06) [ main::$7 ] 22: zp[2]:008 (0x08) [ main::$3 ] 22: zp[2]:010 (0x0a) [ main::$8 ] 20.62: zp[1]:012 (0x0c) [ main::i#2 main::i#1 ] 5.5: zp[2]:013 (0x0d) [ main::$1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1250 combination zp[2]:2 [ main::$6 ] zp[2]:4 [ main::$0 ] zp[2]:6 [ main::$7 ] zp[2]:8 [ main::$3 ] zp[2]:10 [ main::$8 ] reg byte x [ main::i#2 main::i#1 ] zp[2]:13 [ main::$1 ] 
+Uplifting [main] best 1250 combination zp[2]:002 (0x02) [ main::$6 ] zp[2]:004 (0x04) [ main::$0 ] zp[2]:006 (0x06) [ main::$7 ] zp[2]:008 (0x08) [ main::$3 ] zp[2]:010 (0x0a) [ main::$8 ] reg byte x [ main::i#2 main::i#1 ] zp[2]:013 (0x0d) [ main::$1 ] 
 Uplifting [] best 1250 combination 
-Coalescing zero page register [ zp[2]:2 [ main::$6 ] ] with [ zp[2]:4 [ main::$0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ main::$7 ] ] with [ zp[2]:8 [ main::$3 ] ] - score: 1
-Coalescing zero page register [ zp[2]:2 [ main::$6 main::$0 ] ] with [ zp[2]:13 [ main::$1 ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ main::$7 main::$3 ] ] with [ zp[2]:10 [ main::$8 ] ] - score: 1
-Allocated (was zp[2]:6) zp[2]:2 [ main::$7 main::$3 main::$8 ]
-Allocated (was zp[2]:2) zp[2]:4 [ main::$6 main::$0 main::$1 ]
+Coalescing zero page register [ zp[2]:002 (0x02) [ main::$6 ] ] with [ zp[2]:004 (0x04) [ main::$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ main::$7 ] ] with [ zp[2]:008 (0x08) [ main::$3 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ main::$6 main::$0 ] ] with [ zp[2]:013 (0x0d) [ main::$1 ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ main::$7 main::$3 ] ] with [ zp[2]:010 (0x0a) [ main::$8 ] ] - score: 1
+Re-allocated zp[2]:006 (0x06) to zp[2]:002 (0x02) [ main::$7 main::$3 main::$8 ] // 66.0
+Re-allocated zp[2]:002 (0x02) to zp[2]:004 (0x04) [ main::$6 main::$0 main::$1 ] // 49.5
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a word-array with 128+ elements
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="word-array-2.prg", type="prg", segments="Program"]
@@ -214,12 +237,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests a word-array with 128+ elements
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     .label main__1 = 4
     .label main__3 = 2
@@ -297,9 +331,10 @@ main: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   words: .fill 2*$100, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -317,6 +352,18 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char SIZEOF_UNSIGNED_INT = 2
+unsigned int main::$0 // zp[2]:004 (0x04) 22.0
+unsigned int main::$1 // zp[2]:004 (0x04) 5.5
+unsigned int main::$3 // zp[2]:002 (0x02) 22.0
+unsigned int main::$6 // zp[2]:004 (0x04) 22.0
+unsigned int main::$7 // zp[2]:002 (0x02) 22.0
+unsigned int *main::$8 // zp[2]:002 (0x02) 22.0
+__constant unsigned int * const main::SCREEN = (unsigned int *) 1024
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 4.125
+__constant unsigned int words[$100] = { fill( $100, 0) }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -324,8 +371,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1092
 
-  // File Comments
-// Tests a word-array with 128+ elements
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="word-array-2.prg", type="prg", segments="Program"]
@@ -335,12 +380,23 @@ Score: 1092
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SIZEOF_UNSIGNED_INT = 2
+  // start-assembler
+  // File Comments
+// Tests a word-array with 128+ elements
+  // Global constants and variables
+  // constants
+  .label SIZEOF_UNSIGNED_INT = 2
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     .label main__0 = 4
     .label main__1 = 4
     .label main__3 = 2
@@ -416,14 +472,25 @@ main: {
     // [12] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   words: .fill 2*$100, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned int main::$0 // zp[2]:004 (0x04) 22.0
+unsigned int main::$1 // zp[2]:004 (0x04) 5.5
+unsigned int main::$3 // zp[2]:002 (0x02) 22.0
+unsigned int main::$6 // zp[2]:004 (0x04) 22.0
+unsigned int main::$7 // zp[2]:002 (0x02) 22.0
+unsigned int *main::$8 // zp[2]:002 (0x02) 22.0
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 4.125
 
-zp[2]:4 [ main::$6 main::$0 main::$1 ]
-zp[2]:2 [ main::$7 main::$3 main::$8 ]
+zp[2]:004 (0x04) [ main::$6 main::$0 main::$1 ]
+zp[2]:002 (0x02) [ main::$7 main::$3 main::$8 ]
 
 Maximum zeropage register consumed: 4 (0x4)
+
+

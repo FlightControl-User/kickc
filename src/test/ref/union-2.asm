@@ -1,4 +1,3 @@
-// Minimal union with C-Standard behavior - union nested inside struct
   // Commodore 64 PRG executable file
 .file [name="union-2.prg", type="prg", segments="Program"]
 .segmentdef Program [segments="Basic, Code, Data"]
@@ -7,28 +6,48 @@
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  .const WORD = 1
-  .const OFFSET_STRUCT_JIG_DATA = 1
-  .const SIZEOF_STRUCT_JIG = 3
+    // File Comments
+// Minimal union with C-Standard behavior - union nested inside struct
+  // Global constants and variables
+
+    // constants
+  .label WORD = 1
+  .label OFFSET_STRUCT_JIG_DATA = 1
+  .label SIZEOF_STRUCT_JIG = 3
   .label SCREEN = $400
+
+    // variables
+
+    // code segment
 .segment Code
+  // main
+// void main()
 main: {
-    // jig.type = WORD
-    lda #WORD
-    sta jig
-    // jig.data.w = 0x1234
-    lda #<$1234
-    sta jig+OFFSET_STRUCT_JIG_DATA
-    lda #>$1234
-    sta jig+OFFSET_STRUCT_JIG_DATA+1
-    // SCREEN[0] = jig.type
-    lda jig
-    sta SCREEN
-    // SCREEN[1] = jig.data.b
-    lda jig+OFFSET_STRUCT_JIG_DATA
-    sta SCREEN+1
-    // }
-    rts
+
+    // constants
+
+    // variables
+
+    // [0] *((char *)&jig) = WORD -- _deref_pbuc1=vbuc2 
+  lda #WORD
+  sta jig
+  // [1] *((unsigned int *)(union Data *)&jig+OFFSET_STRUCT_JIG_DATA) = $1234 -- _deref_pwuc1=vwuc2 
+  lda #<$1234
+  sta jig+OFFSET_STRUCT_JIG_DATA
+  lda #>$1234
+  sta jig+OFFSET_STRUCT_JIG_DATA+1
+  // [2] *SCREEN = *((char *)&jig) -- _deref_pbuc1=_deref_pbuc2 
+  lda jig
+  sta SCREEN
+  // [3] *(SCREEN+1) = *((char *)(union Data *)&jig+OFFSET_STRUCT_JIG_DATA) -- _deref_pbuc1=_deref_pbuc2 
+  lda jig+OFFSET_STRUCT_JIG_DATA
+  sta SCREEN+1
+  // main::@return
+  // [4] return 
+  rts
 }
+
+    // File Data Internal or Ignore
 .segment Data
   jig: .fill SIZEOF_STRUCT_JIG, 0
+

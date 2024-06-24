@@ -21,6 +21,10 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_UNSIGNED_INT = 2
+number main::$0
+__constant unsigned int *main::screen = (unsigned int *)$400
+__constant unsigned int main::w = 1w=2
 
 Adding number conversion cast (unumber) 1 in 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 * SIZEOF_UNSIGNED_INT
@@ -51,6 +55,7 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -81,8 +86,6 @@ Uplifting [main] best 21 combination
 Uplifting [] best 21 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests minimal inline word
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-word-2.prg", type="prg", segments="Program"]
@@ -92,12 +95,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests minimal inline word
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const w = 1*$100+2
     .label screen = $400
+    // variables
+    // variables-zero-page
     // [0] *main::screen = main::w -- _deref_pwuc1=vwuc2 
     lda #<w
     sta screen
@@ -109,7 +123,8 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -118,6 +133,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant unsigned int *main::screen = (unsigned int *) 1024
+__constant unsigned int main::w = 1w=2
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -125,8 +142,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 18
 
-  // File Comments
-// Tests minimal inline word
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inline-word-2.prg", type="prg", segments="Program"]
@@ -136,12 +151,23 @@ Score: 18
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests minimal inline word
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .const w = 1*$100+2
     .label screen = $400
+    // variables
+    // variables-zero-page
     // screen[0] = w
     // [0] *main::screen = main::w -- _deref_pwuc1=vwuc2 
     lda #<w
@@ -153,10 +179,13 @@ main: {
     // [1] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

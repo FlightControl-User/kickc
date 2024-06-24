@@ -79,6 +79,48 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant unsigned long henry_id = $4466d
+__constant char henry_initials[$40] = "hg"
+char idx
+char idx#0
+char idx#1
+char idx#10
+char idx#11
+char idx#12
+char idx#13
+char idx#14
+char idx#15
+char idx#16
+char idx#17
+char idx#18
+char idx#19
+char idx#2
+char idx#20
+char idx#3
+char idx#4
+char idx#5
+char idx#6
+char idx#7
+char idx#8
+char idx#9
+__constant unsigned long jesper_id = $1b244
+__constant char jesper_initials[$40] = "jg"
+bool print_person::$0
+char print_person::i
+char print_person::i#0
+char print_person::i#1
+char print_person::i#2
+char print_person::i#3
+unsigned long print_person::person_id
+unsigned long print_person::person_id#0
+unsigned long print_person::person_id#1
+char *print_person::person_initials
+char *print_person::person_initials#0
+char *print_person::person_initials#1
+char *print_person::person_initials#2
+char *print_person::person_initials#3
+char *print_person::person_initials#4
 
 Adding number conversion cast (unumber) 0 in print_person::$0 = 0 != print_person::person_initials#2[print_person::i#2]
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -140,6 +182,7 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print_person:1 print_person:3 
+Calls in [print_person] to 
 
 Created 4 initial phi equivalence classes
 Coalesced [2] idx#21 = idx#14
@@ -191,6 +234,17 @@ print_person::@2: scope:[print_person]  from print_person::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char idx
+char idx#12 // 84.0
+char idx#14 // 3.25
+char idx#20 // 13.0
+char idx#3 // 101.0
+char print_person::i
+char print_person::i#1 // 202.0
+char print_person::i#2 // 101.0
+unsigned long print_person::person_id
+char *print_person::person_initials
+char *print_person::person_initials#4 // 33.666666666666664
 
 Initial phi equivalence classes
 [ print_person::person_initials#4 ]
@@ -200,35 +254,33 @@ Complete equivalence classes
 [ print_person::person_initials#4 ]
 [ print_person::i#2 print_person::i#1 ]
 [ idx#12 idx#20 idx#14 idx#3 ]
-Allocated zp[1]:2 [ print_person::i#2 print_person::i#1 ]
-Allocated zp[1]:3 [ idx#12 idx#20 idx#14 idx#3 ]
-Allocated zp[2]:4 [ print_person::person_initials#4 ]
+Allocated to zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] // 303.0
+Allocated to zp[1]:003 (0x03) [ idx#12 idx#20 idx#14 idx#3 ] // 201.25
+Allocated to zp[2]:004 (0x04) [ print_person::person_initials#4 ] // 33.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] if(0!=print_person::person_initials#4[print_person::i#2]) goto print_person::@2 [ print_person::person_initials#4 print_person::i#2 idx#12 ] ( print_person:1 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { }  print_person:3 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { { idx#14 = idx#20 } }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ print_person::i#2 print_person::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ idx#12 idx#20 idx#14 idx#3 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ idx#12 idx#20 idx#14 idx#3 ]
 Statement [8] SCREEN[idx#12] = ' ' [ idx#12 ] ( print_person:1 [ idx#12 ] { }  print_person:3 [ idx#12 ] { { idx#14 = idx#20 } }  ) always clobbers reg byte a 
 Statement [11] SCREEN[idx#12] = print_person::person_initials#4[print_person::i#2] [ print_person::person_initials#4 print_person::i#2 idx#12 ] ( print_person:1 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { }  print_person:3 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { { idx#14 = idx#20 } }  ) always clobbers reg byte a 
 Statement [7] if(0!=print_person::person_initials#4[print_person::i#2]) goto print_person::@2 [ print_person::person_initials#4 print_person::i#2 idx#12 ] ( print_person:1 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { }  print_person:3 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { { idx#14 = idx#20 } }  ) always clobbers reg byte a 
 Statement [8] SCREEN[idx#12] = ' ' [ idx#12 ] ( print_person:1 [ idx#12 ] { }  print_person:3 [ idx#12 ] { { idx#14 = idx#20 } }  ) always clobbers reg byte a 
 Statement [11] SCREEN[idx#12] = print_person::person_initials#4[print_person::i#2] [ print_person::person_initials#4 print_person::i#2 idx#12 ] ( print_person:1 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { }  print_person:3 [ print_person::person_initials#4 print_person::i#2 idx#12 ] { { idx#14 = idx#20 } }  ) always clobbers reg byte a 
-Potential registers zp[2]:4 [ print_person::person_initials#4 ] : zp[2]:4 , 
-Potential registers zp[1]:2 [ print_person::i#2 print_person::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ idx#12 idx#20 idx#14 idx#3 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ print_person::person_initials#4 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ idx#12 idx#20 idx#14 idx#3 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print_person] 303: zp[1]:2 [ print_person::i#2 print_person::i#1 ] 33.67: zp[2]:4 [ print_person::person_initials#4 ] 
-Uplift Scope [] 201.25: zp[1]:3 [ idx#12 idx#20 idx#14 idx#3 ] 
+Uplift Scope [print_person] 303: zp[1]:002 (0x02) [ print_person::i#2 print_person::i#1 ] 33.67: zp[2]:004 (0x04) [ print_person::person_initials#4 ] 
+Uplift Scope [] 201.25: zp[1]:003 (0x03) [ idx#12 idx#20 idx#14 idx#3 ] 
 Uplift Scope [main] 
 
-Uplifting [print_person] best 488 combination reg byte y [ print_person::i#2 print_person::i#1 ] zp[2]:4 [ print_person::person_initials#4 ] 
+Uplifting [print_person] best 488 combination reg byte y [ print_person::i#2 print_person::i#1 ] zp[2]:004 (0x04) [ print_person::person_initials#4 ] 
 Uplifting [] best 419 combination reg byte x [ idx#12 idx#20 idx#14 idx#3 ] 
 Uplifting [main] best 419 combination 
-Allocated (was zp[2]:4) zp[2]:2 [ print_person::person_initials#4 ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ print_person::person_initials#4 ] // 33.666666666666664
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-11b.prg", type="prg", segments="Program"]
@@ -238,11 +290,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print_person
     // [5] phi from main to print_person [phi:main->print_person]
   print_person_from_main:
@@ -275,9 +338,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_person
 // void print_person(unsigned long person_id, __zp(2) char *person_initials)
 print_person: {
+    // constants
+    // variables
+    // variables-zero-page
     .label person_initials = 2
     // [6] phi from print_person to print_person::@1 [phi:print_person->print_person::@1]
   __b1_from_print_person:
@@ -319,14 +387,16 @@ print_person: {
     // [6] phi print_person::i#2 = print_person::i#1 [phi:print_person::@2->print_person::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   jesper_initials: .text "jg"
   .byte 0
   .fill $3d, 0
+.segment Data
   henry_initials: .text "hg"
   .byte 0
   .fill $3d, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -348,6 +418,20 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant char henry_initials[$40] = "hg"
+char idx
+char idx#12 // reg byte x 84.0
+char idx#14 // reg byte x 3.25
+char idx#20 // reg byte x 13.0
+char idx#3 // reg byte x 101.0
+__constant char jesper_initials[$40] = "jg"
+char print_person::i
+char print_person::i#1 // reg byte y 202.0
+char print_person::i#2 // reg byte y 101.0
+unsigned long print_person::person_id
+char *print_person::person_initials
+char *print_person::person_initials#4 // person_initials zp[2]:002 (0x02) 33.666666666666664
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -355,8 +439,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 350
 
-  // File Comments
-// Example of a struct containing an array
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="struct-11b.prg", type="prg", segments="Program"]
@@ -366,11 +448,22 @@ Score: 350
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Example of a struct containing an array
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print_person(jesper_id, jesper_initials)
     // [1] call print_person
     // [5] phi from main to print_person [phi:main->print_person]
@@ -399,9 +492,14 @@ main: {
     // [4] return 
     rts
 }
+  // code segment
+.segment Code
   // print_person
 // void print_person(unsigned long person_id, __zp(2) char *person_initials)
 print_person: {
+    // constants
+    // variables
+    // variables-zero-page
     .label person_initials = 2
     // [6] phi from print_person to print_person::@1 [phi:print_person->print_person::@1]
     // [6] phi idx#12 = idx#20 [phi:print_person->print_person::@1#0] -- register_copy 
@@ -443,18 +541,29 @@ print_person: {
     // [6] phi print_person::i#2 = print_person::i#1 [phi:print_person::@2->print_person::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   jesper_initials: .text "jg"
   .byte 0
   .fill $3d, 0
+.segment Data
   henry_initials: .text "hg"
   .byte 0
   .fill $3d, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char idx#12 // reg byte x 84.0
+char idx#14 // reg byte x 3.25
+char idx#20 // reg byte x 13.0
+char idx#3 // reg byte x 101.0
+char print_person::i#1 // reg byte y 202.0
+char print_person::i#2 // reg byte y 101.0
+char *print_person::person_initials#4 // person_initials zp[2]:002 (0x02) 33.666666666666664
 
-zp[2]:2 [ print_person::person_initials#4 ]
+zp[2]:002 (0x02) [ print_person::person_initials#4 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

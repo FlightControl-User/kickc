@@ -60,6 +60,33 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char MESSAGE[] = "hello
+world"
+bool main::$0
+char *main::cursor
+char *main::cursor#0
+char *main::cursor#1
+char *main::cursor#2
+char *main::cursor#3
+char *main::cursor#4
+char *main::cursor#5
+char *main::cursor#6
+char *main::line
+char *main::line#0
+char *main::line#1
+char *main::line#2
+char *main::line#3
+char *main::line#4
+char *main::line#5
+char *main::line#6
+char *main::msg
+char *main::msg#0
+char *main::msg#1
+char *main::msg#2
+char *main::msg#3
+char *main::msg#4
+char *main::msg#5
+char *main::msg#6
 
 Adding number conversion cast (unumber) 0 in main::$0 = 0 != *main::msg#2
 Adding number conversion cast (unumber) $28 in main::line#1 = main::line#2 + $28
@@ -98,6 +125,7 @@ Constant inlined main::msg#0 = MESSAGE
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 5 initial phi equivalence classes
 Coalesced [7] main::line#9 = main::line#2
@@ -145,6 +173,18 @@ main::@3: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char *main::cursor
+char *main::cursor#1 // 16.5
+char *main::cursor#2 // 22.0
+char *main::cursor#3 // 8.25
+char *main::cursor#6 // 16.5
+char *main::line
+char *main::line#2 // 6.6000000000000005
+char *main::line#5 // 16.5
+char *main::line#8 // 22.0
+char *main::msg
+char *main::msg#1 // 22.0
+char *main::msg#2 // 6.875
 
 Initial phi equivalence classes
 [ main::msg#2 main::msg#1 ]
@@ -154,9 +194,9 @@ Complete equivalence classes
 [ main::msg#2 main::msg#1 ]
 [ main::line#2 main::line#5 main::line#8 ]
 [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ]
-Allocated zp[2]:2 [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ]
-Allocated zp[2]:4 [ main::line#2 main::line#5 main::line#8 ]
-Allocated zp[2]:6 [ main::msg#2 main::msg#1 ]
+Allocated to zp[2]:002 (0x02) [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] // 63.25
+Allocated to zp[2]:004 (0x04) [ main::line#2 main::line#5 main::line#8 ] // 45.1
+Allocated to zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] // 28.875
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] if(0!=*main::msg#2) goto main::@2 [ main::msg#2 main::line#2 main::cursor#3 ] (  [ main::msg#2 main::line#2 main::cursor#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [4] if(*main::msg#2=='
@@ -164,20 +204,18 @@ Statement [4] if(*main::msg#2=='
 Statement [5] *main::cursor#3 = *main::msg#2 [ main::msg#2 main::line#2 main::cursor#3 ] (  [ main::msg#2 main::line#2 main::cursor#3 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [9] main::cursor#1 = main::line#2 + $28 [ main::msg#2 main::cursor#1 ] (  [ main::msg#2 main::cursor#1 ] { }  ) always clobbers reg byte a 
 Statement [10] main::line#8 = main::cursor#1 [ main::msg#2 main::line#8 main::cursor#1 ] (  [ main::msg#2 main::line#8 main::cursor#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:6 [ main::msg#2 main::msg#1 ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ main::line#2 main::line#5 main::line#8 ] : zp[2]:4 , 
-Potential registers zp[2]:2 [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] : zp[2]:2 , 
+Potential registers zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ main::line#2 main::line#5 main::line#8 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:002 (0x02) [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] : zp[2]:002 (0x02) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 63.25: zp[2]:2 [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] 45.1: zp[2]:4 [ main::line#2 main::line#5 main::line#8 ] 28.88: zp[2]:6 [ main::msg#2 main::msg#1 ] 
+Uplift Scope [main] 63.25: zp[2]:002 (0x02) [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] 45.1: zp[2]:004 (0x04) [ main::line#2 main::line#5 main::line#8 ] 28.88: zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1431 combination zp[2]:2 [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] zp[2]:4 [ main::line#2 main::line#5 main::line#8 ] zp[2]:6 [ main::msg#2 main::msg#1 ] 
+Uplifting [main] best 1431 combination zp[2]:002 (0x02) [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ] zp[2]:004 (0x04) [ main::line#2 main::line#5 main::line#8 ] zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ] 
 Uplifting [] best 1431 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test using some simple supported string escape \n in both string and char
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-1.prg", type="prg", segments="Program"]
@@ -187,10 +225,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape \n in both string and char
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cursor = 2
     .label msg = 6
     .label line = 4
@@ -280,10 +329,11 @@ main: {
     sta.z line+1
     jmp __b5_from___b3
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text @"hello\nworld"
   .byte 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -306,6 +356,20 @@ Removing instruction ldy #0
 Succesful ASM optimization Pass5UnnecesaryLoadElimination
 
 FINAL SYMBOL TABLE
+__constant char MESSAGE[] = "hello
+world"
+char *main::cursor
+char *main::cursor#1 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#2 // cursor zp[2]:002 (0x02) 22.0
+char *main::cursor#3 // cursor zp[2]:002 (0x02) 8.25
+char *main::cursor#6 // cursor zp[2]:002 (0x02) 16.5
+char *main::line
+char *main::line#2 // line zp[2]:004 (0x04) 6.6000000000000005
+char *main::line#5 // line zp[2]:004 (0x04) 16.5
+char *main::line#8 // line zp[2]:004 (0x04) 22.0
+char *main::msg
+char *main::msg#1 // msg zp[2]:006 (0x06) 22.0
+char *main::msg#2 // msg zp[2]:006 (0x06) 6.875
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -313,8 +377,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1271
 
-  // File Comments
-// Test using some simple supported string escape \n in both string and char
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-escapes-1.prg", type="prg", segments="Program"]
@@ -324,10 +386,21 @@ Score: 1271
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test using some simple supported string escape \n in both string and char
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label cursor = 2
     .label msg = 6
     .label line = 4
@@ -415,16 +488,28 @@ main: {
     sta.z line+1
     jmp __b5
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   MESSAGE: .text @"hello\nworld"
   .byte 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::cursor#1 // cursor zp[2]:002 (0x02) 16.5
+char *main::cursor#2 // cursor zp[2]:002 (0x02) 22.0
+char *main::cursor#3 // cursor zp[2]:002 (0x02) 8.25
+char *main::cursor#6 // cursor zp[2]:002 (0x02) 16.5
+char *main::line#2 // line zp[2]:004 (0x04) 6.6000000000000005
+char *main::line#5 // line zp[2]:004 (0x04) 16.5
+char *main::line#8 // line zp[2]:004 (0x04) 22.0
+char *main::msg#1 // msg zp[2]:006 (0x06) 22.0
+char *main::msg#2 // msg zp[2]:006 (0x06) 6.875
 
-zp[2]:6 [ main::msg#2 main::msg#1 ]
-zp[2]:4 [ main::line#2 main::line#5 main::line#8 ]
-zp[2]:2 [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ]
+zp[2]:006 (0x06) [ main::msg#2 main::msg#1 ]
+zp[2]:004 (0x04) [ main::line#2 main::line#5 main::line#8 ]
+zp[2]:002 (0x02) [ main::cursor#3 main::cursor#6 main::cursor#1 main::cursor#2 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

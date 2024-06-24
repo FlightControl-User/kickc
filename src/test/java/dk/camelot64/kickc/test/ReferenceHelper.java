@@ -100,11 +100,11 @@ abstract class ReferenceHelper {
 
    private List<String> loadReferenceLines(String fileName, String extension) throws URISyntaxException, IOException {
       URI refURI = loadReferenceFile(fileName, extension);
-      //System.out.println("Reference URI "+refURI.toString());
+      System.out.println("Reference URI "+refURI.toString());
       Path path = Paths.get(refURI);
-      //System.out.println("Reference URI path "+path.toString());
+      System.out.println("Reference URI path "+path.toString());
       List<String> allLines = Files.readAllLines(path);
-      //System.out.println("Read ref lines "+allLines.size());
+      System.out.println("Read ref lines "+allLines.size());
       return allLines;
    }
 

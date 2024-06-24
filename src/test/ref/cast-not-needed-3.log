@@ -50,6 +50,29 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char SIZEOF_POINTER = 2
+char *main::$0
+char main::$1
+__constant char *main::DSP = (char *)$400
+char main::getScreen1_$0
+char main::getScreen1_id
+char main::getScreen1_id#0
+char main::getScreen1_id#1
+char *main::getScreen1_return
+char *main::getScreen1_return#0
+char *main::getScreen1_return#1
+char *main::getScreen1_return#2
+char *main::getScreen1_return#3
+char *main::spritePtr1_$0
+char main::spritePtr1_return
+char main::spritePtr1_return#0
+char main::spritePtr1_return#1
+char main::spritePtr1_return#2
+char main::spritePtr1_return#3
+char *main::spritePtr1_screen
+char *main::spritePtr1_screen#0
+char *main::spritePtr1_screen#1
+__constant char *screens[] = { (char *)$400, (char *)$1400 }
 
 Adding number conversion cast (unumber) 0 in main::getScreen1_id#0 = 0
 Adding number conversion cast (unumber) $378 in main::spritePtr1_$0 = main::spritePtr1_screen#1 + $378
@@ -99,6 +122,7 @@ Adding NOP phi() at start of main::getScreen1_@return
 Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::spritePtr1_@return
 CALL GRAPH
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -130,6 +154,13 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::getScreen1_id
+char *main::getScreen1_return
+char *main::getScreen1_return#0 // 4.0
+char *main::spritePtr1_$0 // 4.0
+char main::spritePtr1_return
+char main::spritePtr1_return#0 // 4.0
+char *main::spritePtr1_screen
 
 Initial phi equivalence classes
 Added variable main::getScreen1_return#0 to live range equivalence class [ main::getScreen1_return#0 ]
@@ -139,28 +170,26 @@ Complete equivalence classes
 [ main::getScreen1_return#0 ]
 [ main::spritePtr1_$0 ]
 [ main::spritePtr1_return#0 ]
-Allocated zp[2]:2 [ main::getScreen1_return#0 ]
-Allocated zp[2]:4 [ main::spritePtr1_$0 ]
-Allocated zp[1]:6 [ main::spritePtr1_return#0 ]
+Allocated to zp[2]:002 (0x02) [ main::getScreen1_return#0 ] // 4.0
+Allocated to zp[2]:004 (0x04) [ main::spritePtr1_$0 ] // 4.0
+Allocated to zp[1]:006 (0x06) [ main::spritePtr1_return#0 ] // 4.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [1] main::getScreen1_return#0 = *screens [ main::getScreen1_return#0 ] (  [ main::getScreen1_return#0 ] { }  ) always clobbers reg byte a 
 Statement [2] main::spritePtr1_$0 = main::getScreen1_return#0 + $378 [ main::spritePtr1_$0 ] (  [ main::spritePtr1_$0 ] { }  ) always clobbers reg byte a 
 Statement [3] main::spritePtr1_return#0 = *main::spritePtr1_$0 [ main::spritePtr1_return#0 ] (  [ main::spritePtr1_return#0 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ main::getScreen1_return#0 ] : zp[2]:2 , 
-Potential registers zp[2]:4 [ main::spritePtr1_$0 ] : zp[2]:4 , 
-Potential registers zp[1]:6 [ main::spritePtr1_return#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ main::getScreen1_return#0 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:004 (0x04) [ main::spritePtr1_$0 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:006 (0x06) [ main::spritePtr1_return#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 4: zp[2]:2 [ main::getScreen1_return#0 ] 4: zp[2]:4 [ main::spritePtr1_$0 ] 4: zp[1]:6 [ main::spritePtr1_return#0 ] 
+Uplift Scope [main] 4: zp[2]:002 (0x02) [ main::getScreen1_return#0 ] 4: zp[2]:004 (0x04) [ main::spritePtr1_$0 ] 4: zp[1]:006 (0x06) [ main::spritePtr1_return#0 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 88 combination zp[2]:2 [ main::getScreen1_return#0 ] zp[2]:4 [ main::spritePtr1_$0 ] reg byte a [ main::spritePtr1_return#0 ] 
+Uplifting [main] best 88 combination zp[2]:002 (0x02) [ main::getScreen1_return#0 ] zp[2]:004 (0x04) [ main::spritePtr1_$0 ] reg byte a [ main::spritePtr1_return#0 ] 
 Uplifting [] best 88 combination 
-Coalescing zero page register [ zp[2]:2 [ main::getScreen1_return#0 ] ] with [ zp[2]:4 [ main::spritePtr1_$0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:002 (0x02) [ main::getScreen1_return#0 ] ] with [ zp[2]:004 (0x04) [ main::spritePtr1_$0 ] ] - score: 1
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests a cast that is not needed
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="cast-not-needed-3.prg", type="prg", segments="Program"]
@@ -170,11 +199,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a cast that is not needed
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label DSP = $400
+    // variables
+    // variables-zero-page
     .label spritePtr1_main__0 = 2
     .label getScreen1_return = 2
     jmp getScreen1
@@ -210,9 +250,10 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   screens: .word $400, $1400
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp getScreen1
@@ -227,6 +268,15 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::DSP = (char *) 1024
+char main::getScreen1_id
+char *main::getScreen1_return
+char *main::getScreen1_return#0 // getScreen1_return zp[2]:002 (0x02) 4.0
+char *main::spritePtr1_$0 // zp[2]:002 (0x02) 4.0
+char main::spritePtr1_return
+char main::spritePtr1_return#0 // reg byte a 4.0
+char *main::spritePtr1_screen
+__constant char *screens[] = { (char *) 1024, (char *) 5120 }
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -234,8 +284,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 49
 
-  // File Comments
-// Tests a cast that is not needed
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="cast-not-needed-3.prg", type="prg", segments="Program"]
@@ -245,11 +293,22 @@ Score: 49
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests a cast that is not needed
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label DSP = $400
+    // variables
+    // variables-zero-page
     .label spritePtr1_main__0 = 2
     .label getScreen1_return = 2
     // main::getScreen1
@@ -282,13 +341,19 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   screens: .word $400, $1400
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *main::getScreen1_return#0 // getScreen1_return zp[2]:002 (0x02) 4.0
+char *main::spritePtr1_$0 // zp[2]:002 (0x02) 4.0
+char main::spritePtr1_return#0 // reg byte a 4.0
 
-zp[2]:2 [ main::getScreen1_return#0 main::spritePtr1_$0 ]
+zp[2]:002 (0x02) [ main::getScreen1_return#0 main::spritePtr1_$0 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

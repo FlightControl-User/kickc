@@ -27,6 +27,14 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant const char SZ = $f
+__constant char items[SZ] = { fill( SZ, 0) }
+bool main::$0
+__constant char *main::cur_item = items
+char main::sub
+char main::sub#0
+char main::sub#1
+char main::sub#2
 
 Simple Condition main::$0 [5] if(main::sub#1!=rangelast(0,SZ)) goto main::@1
 Successful SSA optimization Pass2ConditionalJumpSimplification
@@ -54,6 +62,7 @@ Successful SSA optimization Pass2ConstantInlining
 Added new block during phi lifting main::@2(between main::@1 and main::@1)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [6] main::sub#3 = main::sub#1
@@ -79,25 +88,26 @@ main::@return: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::sub
+char main::sub#1 // 16.5
+char main::sub#2 // 22.0
 
 Initial phi equivalence classes
 [ main::sub#2 main::sub#1 ]
 Complete equivalence classes
 [ main::sub#2 main::sub#1 ]
-Allocated zp[1]:2 [ main::sub#2 main::sub#1 ]
+Allocated to zp[1]:002 (0x02) [ main::sub#2 main::sub#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ main::sub#2 main::sub#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::sub#2 main::sub#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::sub#2 main::sub#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::sub#2 main::sub#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 251 combination reg byte x [ main::sub#2 main::sub#1 ] 
 Uplifting [] best 251 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Illustrates symbolic array lengths
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="array-length-symbolic-min.prg", type="prg", segments="Program"]
@@ -107,12 +117,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SZ = $f
+  // start-assembler
+  // File Comments
+// Illustrates symbolic array lengths
+  // Global constants and variables
+  // constants
+  .label SZ = $f
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // Fills the array item by item with $is, where i is the item# and s is the sub#
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::sub#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -138,9 +159,10 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   items: .fill SZ, 0
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -156,6 +178,11 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant const char SZ = $f
+__constant char items[SZ] = { fill( SZ, 0) }
+char main::sub
+char main::sub#1 // reg byte x 16.5
+char main::sub#2 // reg byte x 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -163,8 +190,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 161
 
-  // File Comments
-// Illustrates symbolic array lengths
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="array-length-symbolic-min.prg", type="prg", segments="Program"]
@@ -174,12 +199,23 @@ Score: 161
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const SZ = $f
+  // start-assembler
+  // File Comments
+// Illustrates symbolic array lengths
+  // Global constants and variables
+  // constants
+  .label SZ = $f
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
 // Fills the array item by item with $is, where i is the item# and s is the sub#
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::sub#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -202,12 +238,17 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   items: .fill SZ, 0
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::sub#1 // reg byte x 16.5
+char main::sub#2 // reg byte x 22.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

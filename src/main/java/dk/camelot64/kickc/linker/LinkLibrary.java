@@ -2,7 +2,9 @@ package dk.camelot64.kickc.linker;
 
 import dk.camelot64.kickc.model.Program;
 
+import java.nio.file.Path;
 import java.util.Collection;
+import java.util.List;
 
 /**
  * Represents a link library in the linker.
@@ -21,6 +23,12 @@ public class LinkLibrary extends LinkBase {
 
     /** The reserved zero page within the link library. */
     private LinkZeroPageAddresses linkReservedZpAddresses;
+
+    /** The resources contained in the library to be copied
+     * These resources are bound to the link library.
+     * They are copied from the source location to the target location during linkage.
+     */
+    private List<Path> linkResources;
 
     /**
      * Constructs a new LinkLibrary instance with the specified library name and program.
@@ -118,5 +126,23 @@ public class LinkLibrary extends LinkBase {
      */
     public void setLinkReservedZpAddresses(LinkZeroPageAddresses linkReservedZpAddresses) {
         this.linkReservedZpAddresses = linkReservedZpAddresses;
+    }
+
+    /**
+     * Gets the list of resource Paths of the link library.
+     *
+     * @return the list of resource Paths
+     */
+    public List<Path> getLinkResources() {
+        return linkResources;
+    }
+
+    /**
+     * Sets the list of resource Paths.
+     *
+     * @param linkResources the list of resource Paths
+     */
+    public void setLinkResources(List<Path> linkResources) {
+        this.linkResources = linkResources;
     }
 }

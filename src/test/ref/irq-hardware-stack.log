@@ -45,6 +45,22 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const BG_COLOR = (char *)$d020
+__constant const char BLACK = 0
+__constant char * const CIA1_INTERRUPT = (char *)$dc0d
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const FGCOL = (char *)$d021
+__constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
+__constant char * const IRQ_ENABLE = (char *)$d01a
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *)$d019
+__constant char * const PROCPORT = (char *)1
+__constant char * const PROCPORT_DDR = (char *)0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = $35
+__constant char * const RASTER = (char *)$d012
+__constant char * const VICII_CONTROL1 = (char *)$d011
+__constant const char WHITE = 1
 
 Adding number conversion cast (unumber) $80 in *VICII_CONTROL1 = *VICII_CONTROL1 | $80
 Adding number conversion cast (unumber) 0 in *RASTER = 0
@@ -78,6 +94,8 @@ Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 Adding NOP phi() at start of main::@1
 CALL GRAPH
+Calls in [irq] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -140,8 +158,6 @@ Uplifting [irq] best 518 combination
 Uplifting [] best 518 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// A minimal working raster IRQ
   // Upstart
 .cpu _6502
   // Commodore 64 PRG executable file
@@ -152,15 +168,19 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+  // start-assembler
+  // File Comments
+// A minimal working raster IRQ
+  // Global constants and variables
+  // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR = $7f
   // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   // RAM in $A000, $E000 I/O in $D000
-  .const PROCPORT_RAM_IO = $35
+  .label PROCPORT_RAM_IO = $35
   .label HARDWARE_IRQ = $fffe
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -173,10 +193,17 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label PROCPORT_DDR = 0
   // Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_all_entry) -- isr_hardware_all_entry 
     pha
     txa
@@ -205,9 +232,15 @@ irq: {
     pla
     rti
 }
+  // code segment
+.segment Code
   // main
 // RAM in $A000, $E000 CHAR ROM in $D000
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm { sei  }
     sei
     // [5] *PROCPORT_DDR = PROCPORT_DDR_MEMORY_MASK -- _deref_pbuc1=vbuc2 
@@ -248,7 +281,8 @@ main: {
     inc FGCOL
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -258,6 +292,22 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const BG_COLOR = (char *) 53280
+__constant const char BLACK = 0
+__constant char * const CIA1_INTERRUPT = (char *) 56333
+__constant const char CIA_INTERRUPT_CLEAR = $7f
+__constant char * const FGCOL = (char *) 53281
+__constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
+__constant char * const IRQ_ENABLE = (char *) 53274
+__constant const char IRQ_RASTER = 1
+__constant char * const IRQ_STATUS = (char *) 53273
+__constant char * const PROCPORT = (char *) 1
+__constant char * const PROCPORT_DDR = (char *) 0
+__constant const char PROCPORT_DDR_MEMORY_MASK = 7
+__constant const char PROCPORT_RAM_IO = $35
+__constant char * const RASTER = (char *) 53266
+__constant char * const VICII_CONTROL1 = (char *) 53265
+__constant const char WHITE = 1
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -265,8 +315,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 512
 
-  // File Comments
-// A minimal working raster IRQ
   // Upstart
 .cpu _6502
   // Commodore 64 PRG executable file
@@ -277,15 +325,19 @@ Score: 512
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const IRQ_RASTER = 1
-  .const WHITE = 1
-  .const BLACK = 0
-  .const CIA_INTERRUPT_CLEAR = $7f
+  // start-assembler
+  // File Comments
+// A minimal working raster IRQ
+  // Global constants and variables
+  // constants
+  .label IRQ_RASTER = 1
+  .label WHITE = 1
+  .label BLACK = 0
+  .label CIA_INTERRUPT_CLEAR = $7f
   // Mask for PROCESSOR_PORT_DDR which allows only memory configuration to be written
-  .const PROCPORT_DDR_MEMORY_MASK = 7
+  .label PROCPORT_DDR_MEMORY_MASK = 7
   // RAM in $A000, $E000 I/O in $D000
-  .const PROCPORT_RAM_IO = $35
+  .label PROCPORT_RAM_IO = $35
   .label HARDWARE_IRQ = $fffe
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -298,10 +350,17 @@ Score: 512
   .label PROCPORT_DDR = 0
   // Processor Port Register controlling RAM/ROM configuration and the datasette
   .label PROCPORT = 1
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq
 // Interrupt Routine
+// void irq()
 irq: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_hardware_all_entry) -- isr_hardware_all_entry 
     pha
     txa
@@ -332,9 +391,15 @@ irq: {
     pla
     rti
 }
+  // code segment
+.segment Code
   // main
 // RAM in $A000, $E000 CHAR ROM in $D000
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // asm
     // asm { sei  }
     sei
@@ -384,10 +449,13 @@ main: {
     inc FGCOL
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

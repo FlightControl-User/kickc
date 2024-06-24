@@ -63,6 +63,32 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+char *main::$1
+__constant char *main::hello = "hello world!"
+bool print2::$0
+char *print2::at
+char *print2::at#0
+char *print2::at#1
+char *print2::at#2
+char *print2::at#3
+char *print2::at#4
+char print2::i
+char print2::i#0
+char print2::i#1
+char print2::i#2
+char print2::i#3
+char print2::j
+char print2::j#0
+char print2::j#1
+char print2::j#2
+char print2::j#3
+char *print2::msg
+char *print2::msg#0
+char *print2::msg#1
+char *print2::msg#2
+char *print2::msg#3
+char *print2::msg#4
+__constant char *screen = (char *)$400
 
 Adding number conversion cast (unumber) $50 in main::$1 = screen + $50
 Adding number conversion cast (unumber) 0 in print2::$0 = 0 != print2::msg#2[print2::i#2]
@@ -124,6 +150,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of main::@2
 CALL GRAPH
 Calls in [main] to print2:1 print2:3 
+Calls in [print2] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [13] print2::i#4 = print2::i#1
@@ -168,6 +195,15 @@ print2::@2: scope:[print2]  from print2::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *print2::at
+char *print2::at#4 // 16.833333333333332
+char print2::i
+char print2::i#1 // 202.0
+char print2::i#2 // 101.0
+char print2::j
+char print2::j#1 // 101.0
+char print2::j#2 // 101.0
+char *print2::msg
 
 Initial phi equivalence classes
 [ print2::at#4 ]
@@ -177,32 +213,31 @@ Complete equivalence classes
 [ print2::at#4 ]
 [ print2::i#2 print2::i#1 ]
 [ print2::j#2 print2::j#1 ]
-Allocated zp[1]:2 [ print2::i#2 print2::i#1 ]
-Allocated zp[1]:3 [ print2::j#2 print2::j#1 ]
-Allocated zp[2]:4 [ print2::at#4 ]
+Allocated to zp[1]:002 (0x02) [ print2::i#2 print2::i#1 ] // 303.0
+Allocated to zp[1]:003 (0x03) [ print2::j#2 print2::j#1 ] // 202.0
+Allocated to zp[2]:004 (0x04) [ print2::at#4 ] // 16.833333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [7] if(0!=main::hello[print2::i#2]) goto print2::@2 [ print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ print2::i#2 print2::i#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ print2::j#2 print2::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ print2::i#2 print2::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ print2::j#2 print2::j#1 ]
 Statement [9] print2::at#4[print2::j#2] = main::hello[print2::i#2] [ print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
 Statement [7] if(0!=main::hello[print2::i#2]) goto print2::@2 [ print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
 Statement [9] print2::at#4[print2::j#2] = main::hello[print2::i#2] [ print2::at#4 print2::i#2 print2::j#2 ] ( print2:1 [ print2::at#4 print2::i#2 print2::j#2 ] { }  print2:3 [ print2::at#4 print2::i#2 print2::j#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:4 [ print2::at#4 ] : zp[2]:4 , 
-Potential registers zp[1]:2 [ print2::i#2 print2::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ print2::j#2 print2::j#1 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[2]:004 (0x04) [ print2::at#4 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:002 (0x02) [ print2::i#2 print2::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ print2::j#2 print2::j#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [print2] 303: zp[1]:2 [ print2::i#2 print2::i#1 ] 202: zp[1]:3 [ print2::j#2 print2::j#1 ] 16.83: zp[2]:4 [ print2::at#4 ] 
+Uplift Scope [print2] 303: zp[1]:002 (0x02) [ print2::i#2 print2::i#1 ] 202: zp[1]:003 (0x03) [ print2::j#2 print2::j#1 ] 16.83: zp[2]:004 (0x04) [ print2::at#4 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [print2] best 435 combination reg byte x [ print2::i#2 print2::i#1 ] reg byte y [ print2::j#2 print2::j#1 ] zp[2]:4 [ print2::at#4 ] 
+Uplifting [print2] best 435 combination reg byte x [ print2::i#2 print2::i#1 ] reg byte y [ print2::j#2 print2::j#1 ] zp[2]:004 (0x04) [ print2::at#4 ] 
 Uplifting [main] best 435 combination 
 Uplifting [] best 435 combination 
-Allocated (was zp[2]:4) zp[2]:2 [ print2::at#4 ]
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ print2::at#4 ] // 16.833333333333332
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="helloworld2.prg", type="prg", segments="Program"]
@@ -212,11 +247,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call print2
     // [5] phi from main to print2 [phi:main->print2]
   print2_from_main:
@@ -249,10 +294,14 @@ main: {
     hello: .text "hello world!"
     .byte 0
 }
+  // code segment
 .segment Code
   // print2
 // void print2(__zp(2) char *at, char *msg)
 print2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = 2
     // [6] phi from print2 to print2::@1 [phi:print2->print2::@1]
   __b1_from_print2:
@@ -288,7 +337,8 @@ print2: {
     // [6] phi print2::i#2 = print2::i#1 [phi:print2::@2->print2::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -308,6 +358,17 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *main::hello = "hello world!"
+char *print2::at
+char *print2::at#4 // at zp[2]:002 (0x02) 16.833333333333332
+char print2::i
+char print2::i#1 // reg byte x 202.0
+char print2::i#2 // reg byte x 101.0
+char print2::j
+char print2::j#1 // reg byte y 101.0
+char print2::j#2 // reg byte y 101.0
+char *print2::msg
+__constant char *screen = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -315,7 +376,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 369
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="helloworld2.prg", type="prg", segments="Program"]
@@ -325,11 +385,21 @@ Score: 369
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label screen = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // print2(screen, hello)
     // [1] call print2
     // [5] phi from main to print2 [phi:main->print2]
@@ -358,10 +428,14 @@ main: {
     hello: .text "hello world!"
     .byte 0
 }
+  // code segment
 .segment Code
   // print2
 // void print2(__zp(2) char *at, char *msg)
 print2: {
+    // constants
+    // variables
+    // variables-zero-page
     .label at = 2
     // [6] phi from print2 to print2::@1 [phi:print2->print2::@1]
     // [6] phi print2::j#2 = 0 [phi:print2->print2::@1#0] -- vbuyy=vbuc1 
@@ -397,11 +471,19 @@ print2: {
     // [6] phi print2::i#2 = print2::i#1 [phi:print2::@2->print2::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *print2::at#4 // at zp[2]:002 (0x02) 16.833333333333332
+char print2::i#1 // reg byte x 202.0
+char print2::i#2 // reg byte x 101.0
+char print2::j#1 // reg byte y 101.0
+char print2::j#2 // reg byte y 101.0
 
-zp[2]:2 [ print2::at#4 ]
+zp[2]:002 (0x02) [ print2::at#4 ]
 
 Maximum zeropage register consumed: 2 (0x2)
+
+

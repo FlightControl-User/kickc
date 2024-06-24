@@ -59,6 +59,41 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+number main::$0
+bool main::$1
+number main::$2
+char *main::$3
+char *main::$4
+bool main::$5
+char main::color
+char main::color#0
+char main::color#1
+char main::color#2
+char main::color#3
+char main::color#4
+char main::color#5
+char *main::colors
+char *main::colors#0
+char *main::colors#1
+char *main::colors#2
+char *main::colors#3
+char *main::colors#4
+char main::column
+char main::column#0
+char main::column#1
+char main::column#2
+char main::row
+char main::row#0
+char main::row#1
+char main::row#2
+char main::row#3
+char main::row#4
+char *main::screen
+char *main::screen#0
+char *main::screen#1
+char *main::screen#2
+char *main::screen#3
+char *main::screen#4
 
 Adding number conversion cast (unumber) $a0 in main::screen#2[main::column#2] = $a0
 Adding number conversion cast (unumber) 1 in main::$0 = main::color#3 ^ 1
@@ -140,6 +175,7 @@ Added new block during phi lifting main::@4(between main::@3 and main::@1)
 Added new block during phi lifting main::@5(between main::@2 and main::@2)
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 6 initial phi equivalence classes
 Coalesced [2] main::color#7 = main::color#5
@@ -188,6 +224,23 @@ main::@return: scope:[main]  from main::@3
 
 
 VARIABLE REGISTER WEIGHTS
+char main::color
+char main::color#1 // 71.0
+char main::color#2 // 4.4
+char main::color#3 // 104.66666666666666
+char main::color#5 // 22.0
+char *main::colors
+char *main::colors#1 // 7.333333333333333
+char *main::colors#4 // 13.666666666666664
+char main::column
+char main::column#1 // 151.5
+char main::column#2 // 101.0
+char main::row
+char main::row#1 // 16.5
+char main::row#4 // 2.2
+char *main::screen
+char *main::screen#1 // 5.5
+char *main::screen#4 // 15.375
 
 Initial phi equivalence classes
 [ main::screen#4 main::screen#1 ]
@@ -201,16 +254,16 @@ Complete equivalence classes
 [ main::row#4 main::row#1 ]
 [ main::column#2 main::column#1 ]
 [ main::color#3 main::color#5 main::color#2 main::color#1 ]
-Allocated zp[1]:2 [ main::column#2 main::column#1 ]
-Allocated zp[1]:3 [ main::color#3 main::color#5 main::color#2 main::color#1 ]
-Allocated zp[2]:4 [ main::colors#4 main::colors#1 ]
-Allocated zp[2]:6 [ main::screen#4 main::screen#1 ]
-Allocated zp[1]:8 [ main::row#4 main::row#1 ]
+Allocated to zp[1]:002 (0x02) [ main::column#2 main::column#1 ] // 252.5
+Allocated to zp[1]:003 (0x03) [ main::color#3 main::color#5 main::color#2 main::color#1 ] // 202.06666666666666
+Allocated to zp[2]:004 (0x04) [ main::colors#4 main::colors#1 ] // 20.999999999999996
+Allocated to zp[2]:006 (0x06) [ main::screen#4 main::screen#1 ] // 20.875
+Allocated to zp[1]:008 (0x08) [ main::row#4 main::row#1 ] // 18.7
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] main::screen#4[main::column#2] = $a0 [ main::screen#4 main::colors#4 main::row#4 main::column#2 main::color#3 ] (  [ main::screen#4 main::colors#4 main::row#4 main::column#2 main::color#3 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ main::row#4 main::row#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::column#2 main::column#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::color#3 main::color#5 main::color#2 main::color#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ main::row#4 main::row#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::column#2 main::column#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::color#3 main::color#5 main::color#2 main::color#1 ]
 Statement [4] main::colors#4[main::column#2] = main::color#3 [ main::screen#4 main::colors#4 main::row#4 main::column#2 main::color#3 ] (  [ main::screen#4 main::colors#4 main::row#4 main::column#2 main::color#3 ] { }  ) always clobbers reg byte a 
 Statement [5] main::color#1 = main::color#3 ^ 1 [ main::screen#4 main::colors#4 main::row#4 main::column#2 main::color#1 ] (  [ main::screen#4 main::colors#4 main::row#4 main::column#2 main::color#1 ] { }  ) always clobbers reg byte a 
 Statement [8] main::color#2 = main::color#1 ^ 1 [ main::screen#4 main::colors#4 main::row#4 main::color#2 ] (  [ main::screen#4 main::colors#4 main::row#4 main::color#2 ] { }  ) always clobbers reg byte a 
@@ -222,27 +275,25 @@ Statement [5] main::color#1 = main::color#3 ^ 1 [ main::screen#4 main::colors#4 
 Statement [8] main::color#2 = main::color#1 ^ 1 [ main::screen#4 main::colors#4 main::row#4 main::color#2 ] (  [ main::screen#4 main::colors#4 main::row#4 main::color#2 ] { }  ) always clobbers reg byte a 
 Statement [9] main::screen#1 = main::screen#4 + $28 [ main::colors#4 main::row#4 main::screen#1 main::color#2 ] (  [ main::colors#4 main::row#4 main::screen#1 main::color#2 ] { }  ) always clobbers reg byte a 
 Statement [10] main::colors#1 = main::colors#4 + $28 [ main::row#4 main::screen#1 main::color#2 main::colors#1 ] (  [ main::row#4 main::screen#1 main::color#2 main::colors#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:6 [ main::screen#4 main::screen#1 ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ main::colors#4 main::colors#1 ] : zp[2]:4 , 
-Potential registers zp[1]:8 [ main::row#4 main::row#1 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ main::column#2 main::column#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::color#3 main::color#5 main::color#2 main::color#1 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[2]:006 (0x06) [ main::screen#4 main::screen#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ main::colors#4 main::colors#1 ] : zp[2]:004 (0x04) , 
+Potential registers zp[1]:008 (0x08) [ main::row#4 main::row#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::column#2 main::column#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::color#3 main::color#5 main::color#2 main::color#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 252.5: zp[1]:2 [ main::column#2 main::column#1 ] 202.07: zp[1]:3 [ main::color#3 main::color#5 main::color#2 main::color#1 ] 21: zp[2]:4 [ main::colors#4 main::colors#1 ] 20.88: zp[2]:6 [ main::screen#4 main::screen#1 ] 18.7: zp[1]:8 [ main::row#4 main::row#1 ] 
+Uplift Scope [main] 252.5: zp[1]:002 (0x02) [ main::column#2 main::column#1 ] 202.07: zp[1]:003 (0x03) [ main::color#3 main::color#5 main::color#2 main::color#1 ] 21: zp[2]:004 (0x04) [ main::colors#4 main::colors#1 ] 20.88: zp[2]:006 (0x06) [ main::screen#4 main::screen#1 ] 18.7: zp[1]:008 (0x08) [ main::row#4 main::row#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 4851 combination reg byte y [ main::column#2 main::column#1 ] reg byte x [ main::color#3 main::color#5 main::color#2 main::color#1 ] zp[2]:4 [ main::colors#4 main::colors#1 ] zp[2]:6 [ main::screen#4 main::screen#1 ] zp[1]:8 [ main::row#4 main::row#1 ] 
+Uplifting [main] best 4851 combination reg byte y [ main::column#2 main::column#1 ] reg byte x [ main::color#3 main::color#5 main::color#2 main::color#1 ] zp[2]:004 (0x04) [ main::colors#4 main::colors#1 ] zp[2]:006 (0x06) [ main::screen#4 main::screen#1 ] zp[1]:008 (0x08) [ main::row#4 main::row#1 ] 
 Uplifting [] best 4851 combination 
-Attempting to uplift remaining variables inzp[1]:8 [ main::row#4 main::row#1 ]
-Uplifting [main] best 4851 combination zp[1]:8 [ main::row#4 main::row#1 ] 
-Allocated (was zp[2]:4) zp[2]:2 [ main::colors#4 main::colors#1 ]
-Allocated (was zp[2]:6) zp[2]:4 [ main::screen#4 main::screen#1 ]
-Allocated (was zp[1]:8) zp[1]:6 [ main::row#4 main::row#1 ]
+Attempting to uplift remaining variables inzp[1]:008 (0x08) [ main::row#4 main::row#1 ]
+Uplifting [main] best 4851 combination zp[1]:008 (0x08) [ main::row#4 main::row#1 ] 
+Re-allocated zp[2]:004 (0x04) to zp[2]:002 (0x02) [ main::colors#4 main::colors#1 ] // 20.999999999999996
+Re-allocated zp[2]:006 (0x06) to zp[2]:004 (0x04) [ main::screen#4 main::screen#1 ] // 20.875
+Re-allocated zp[1]:008 (0x08) to zp[1]:006 (0x06) [ main::row#4 main::row#1 ] // 18.7
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Draws a chess board in the upper left corner of the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="chessboard.prg", type="prg", segments="Program"]
@@ -252,10 +303,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Draws a chess board in the upper left corner of the screen
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 4
     .label colors = 2
     .label row = 6
@@ -349,7 +411,8 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -372,6 +435,23 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+char main::color
+char main::color#1 // reg byte x 71.0
+char main::color#2 // reg byte x 4.4
+char main::color#3 // reg byte x 104.66666666666666
+char main::color#5 // reg byte x 22.0
+char *main::colors
+char *main::colors#1 // colors zp[2]:002 (0x02) 7.333333333333333
+char *main::colors#4 // colors zp[2]:002 (0x02) 13.666666666666664
+char main::column
+char main::column#1 // reg byte y 151.5
+char main::column#2 // reg byte y 101.0
+char main::row
+char main::row#1 // row zp[1]:006 (0x06) 16.5
+char main::row#4 // row zp[1]:006 (0x06) 2.2
+char *main::screen
+char *main::screen#1 // screen zp[2]:004 (0x04) 5.5
+char *main::screen#4 // screen zp[2]:004 (0x04) 15.375
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -379,8 +459,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 3861
 
-  // File Comments
-// Draws a chess board in the upper left corner of the screen
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="chessboard.prg", type="prg", segments="Program"]
@@ -390,10 +468,21 @@ Score: 3861
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Draws a chess board in the upper left corner of the screen
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label screen = 4
     .label colors = 2
     .label row = 6
@@ -484,13 +573,28 @@ main: {
     // [13] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::color#1 // reg byte x 71.0
+char main::color#2 // reg byte x 4.4
+char main::color#3 // reg byte x 104.66666666666666
+char main::color#5 // reg byte x 22.0
+char *main::colors#1 // colors zp[2]:002 (0x02) 7.333333333333333
+char *main::colors#4 // colors zp[2]:002 (0x02) 13.666666666666664
+char main::column#1 // reg byte y 151.5
+char main::column#2 // reg byte y 101.0
+char main::row#1 // row zp[1]:006 (0x06) 16.5
+char main::row#4 // row zp[1]:006 (0x06) 2.2
+char *main::screen#1 // screen zp[2]:004 (0x04) 5.5
+char *main::screen#4 // screen zp[2]:004 (0x04) 15.375
 
-zp[2]:4 [ main::screen#4 main::screen#1 ]
-zp[2]:2 [ main::colors#4 main::colors#1 ]
-zp[1]:6 [ main::row#4 main::row#1 ]
+zp[2]:004 (0x04) [ main::screen#4 main::screen#1 ]
+zp[2]:002 (0x02) [ main::colors#4 main::colors#1 ]
+zp[1]:006 (0x06) [ main::row#4 main::row#1 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

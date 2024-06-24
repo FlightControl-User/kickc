@@ -46,6 +46,24 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant unsigned long *SCREEN = (char *)$400
+bool main::$0
+unsigned long main::addend
+unsigned long main::addend#0
+unsigned long main::addend#1
+unsigned long main::addend#2
+unsigned long main::addend#3
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+unsigned long main::sum
+unsigned long main::sum#0
+unsigned long main::sum#1
+unsigned long main::sum#2
+unsigned long main::sum#3
+unsigned long main::sum#4
 
 Adding number conversion cast (unumber) $64 in main::$0 = main::i#2 < $64
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -80,6 +98,7 @@ Constant inlined main::sum#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [8] main::i#4 = main::i#1
@@ -114,6 +133,15 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+unsigned long main::addend
+unsigned long main::addend#1 // 11.0
+unsigned long main::addend#2 // 11.0
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 11.0
+unsigned long main::sum
+unsigned long main::sum#1 // 7.333333333333333
+unsigned long main::sum#2 // 12.0
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -123,38 +151,35 @@ Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::sum#2 main::sum#1 ]
 [ main::addend#2 main::addend#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated zp[4]:3 [ main::addend#2 main::addend#1 ]
-Allocated zp[4]:7 [ main::sum#2 main::sum#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 33.0
+Allocated to zp[4]:003 (0x03) [ main::addend#2 main::addend#1 ] // 22.0
+Allocated to zp[4]:007 (0x07) [ main::sum#2 main::sum#1 ] // 19.333333333333332
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] *SCREEN = main::sum#2 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [5] main::sum#1 = main::sum#2 + main::addend#2 [ main::i#2 main::addend#2 main::sum#1 ] (  [ main::i#2 main::addend#2 main::sum#1 ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte y as potential for zp[1]:2 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte z as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte y as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte z as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [6] main::addend#1 = main::addend#2 + main::i#2 [ main::i#2 main::sum#1 main::addend#1 ] (  [ main::i#2 main::sum#1 main::addend#1 ] { }  ) always clobbers reg byte a 
 Statement [2] if(main::i#2<$64) goto main::@2 [ main::i#2 main::sum#2 main::addend#2 ] (  [ main::i#2 main::sum#2 main::addend#2 ] { }  ) always clobbers reg byte a 
 Statement [3] *SCREEN = main::sum#2 [ ] (  [ ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [5] main::sum#1 = main::sum#2 + main::addend#2 [ main::i#2 main::addend#2 main::sum#1 ] (  [ main::i#2 main::addend#2 main::sum#1 ] { }  ) always clobbers reg byte a reg byte x reg byte y reg byte z 
 Statement [6] main::addend#1 = main::addend#2 + main::i#2 [ main::i#2 main::sum#1 main::addend#1 ] (  [ main::i#2 main::sum#1 main::addend#1 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , 
-Potential registers zp[4]:7 [ main::sum#2 main::sum#1 ] : zp[4]:7 , 
-Potential registers zp[4]:3 [ main::addend#2 main::addend#1 ] : zp[4]:3 , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , 
+Potential registers zp[4]:007 (0x07) [ main::sum#2 main::sum#1 ] : zp[4]:007 (0x07) , 
+Potential registers zp[4]:003 (0x03) [ main::addend#2 main::addend#1 ] : zp[4]:003 (0x03) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 33: zp[1]:2 [ main::i#2 main::i#1 ] 22: zp[4]:3 [ main::addend#2 main::addend#1 ] 19.33: zp[4]:7 [ main::sum#2 main::sum#1 ] 
+Uplift Scope [main] 33: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 22: zp[4]:003 (0x03) [ main::addend#2 main::addend#1 ] 19.33: zp[4]:007 (0x07) [ main::sum#2 main::sum#1 ] 
 Uplift Scope [] 
 
-Uplifting [main] best 1301 combination zp[1]:2 [ main::i#2 main::i#1 ] zp[4]:3 [ main::addend#2 main::addend#1 ] zp[4]:7 [ main::sum#2 main::sum#1 ] 
+Uplifting [main] best 1301 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] zp[4]:003 (0x03) [ main::addend#2 main::addend#1 ] zp[4]:007 (0x07) [ main::sum#2 main::sum#1 ] 
 Uplifting [] best 1301 combination 
-Attempting to uplift remaining variables inzp[1]:2 [ main::i#2 main::i#1 ]
-Uplifting [main] best 1301 combination zp[1]:2 [ main::i#2 main::i#1 ] 
+Attempting to uplift remaining variables inzp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+Uplifting [main] best 1301 combination zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test the 45GS02 CPU
-// A program that uses 45GS02 instructions
   // Upstart
 .cpu _45gs02
   // Commodore 64 PRG executable file
@@ -165,11 +190,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the 45GS02 CPU
+// A program that uses 45GS02 instructions
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sum = 7
     .label addend = 3
     .label i = 2
@@ -245,7 +282,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -261,6 +299,16 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant unsigned long *SCREEN = (char *) 1024
+unsigned long main::addend
+unsigned long main::addend#1 // addend zp[4]:003 (0x03) 11.0
+unsigned long main::addend#2 // addend zp[4]:003 (0x03) 11.0
+char main::i
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 11.0
+unsigned long main::sum
+unsigned long main::sum#1 // sum zp[4]:007 (0x07) 7.333333333333333
+unsigned long main::sum#2 // sum zp[4]:007 (0x07) 12.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -268,9 +316,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1218
 
-  // File Comments
-// Test the 45GS02 CPU
-// A program that uses 45GS02 instructions
   // Upstart
 .cpu _45gs02
   // Commodore 64 PRG executable file
@@ -281,11 +326,23 @@ Score: 1218
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test the 45GS02 CPU
+// A program that uses 45GS02 instructions
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sum = 7
     .label addend = 3
     .label i = 2
@@ -359,13 +416,22 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#2] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+unsigned long main::addend#1 // addend zp[4]:003 (0x03) 11.0
+unsigned long main::addend#2 // addend zp[4]:003 (0x03) 11.0
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 11.0
+unsigned long main::sum#1 // sum zp[4]:007 (0x07) 7.333333333333333
+unsigned long main::sum#2 // sum zp[4]:007 (0x07) 12.0
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-zp[4]:7 [ main::sum#2 main::sum#1 ]
-zp[4]:3 [ main::addend#2 main::addend#1 ]
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+zp[4]:007 (0x07) [ main::sum#2 main::sum#1 ]
+zp[4]:003 (0x03) [ main::addend#2 main::addend#1 ]
 
 Maximum zeropage register consumed: 7 (0x7)
+
+

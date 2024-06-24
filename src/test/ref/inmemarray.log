@@ -46,6 +46,23 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+__constant char TXT[] = { 3, 1, $d, 5, $c, $f, $14, $20 }
+bool main::$0
+bool main::$1
+bool main::$2
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::j#3
+char main::j#4
 
 Adding number conversion cast (unumber) 8 in main::$0 = main::j#1 == 8
 Adding number conversion cast (unumber) 0 in main::j#2 = 0
@@ -99,6 +116,7 @@ Added new block during phi lifting main::@5(between main::@1 and main::@2)
 Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@3
 CALL GRAPH
+Calls in [main] to 
 
 Created 3 initial phi equivalence classes
 Coalesced [10] main::j#5 = main::j#4
@@ -138,6 +156,13 @@ main::@return: scope:[main]  from main::@2
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 16.5
+char main::i#2 // 5.5
+char main::j
+char main::j#1 // 11.0
+char main::j#3 // 16.5
+char main::j#4 // 7.333333333333333
 
 Initial phi equivalence classes
 [ main::j#3 main::j#4 main::j#1 ]
@@ -145,25 +170,24 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::j#3 main::j#4 main::j#1 ]
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::j#3 main::j#4 main::j#1 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ] // 34.83333333333333
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 22.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] SCREEN[main::i#2] = TXT[main::j#3] [ main::j#3 main::i#2 ] (  [ main::j#3 main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::j#3 main::j#4 main::j#1 ]
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement [2] SCREEN[main::i#2] = TXT[main::j#3] [ main::j#3 main::i#2 ] (  [ main::j#3 main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::j#3 main::j#4 main::j#1 ] : zp[1]:2 , reg byte x , reg byte y , 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 34.83: zp[1]:2 [ main::j#3 main::j#4 main::j#1 ] 22: zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 34.83: zp[1]:002 (0x02) [ main::j#3 main::j#4 main::j#1 ] 22: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 471 combination reg byte y [ main::j#3 main::j#4 main::j#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 471 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inmemarray.prg", type="prg", segments="Program"]
@@ -173,11 +197,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
@@ -227,9 +261,10 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TXT: .byte 3, 1, $d, 5, $c, $f, $14, $20
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -253,6 +288,15 @@ Removing instruction jmp __b2
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+__constant char TXT[] = { 3, 1, $d, 5, $c, $f, $14, $20 }
+char main::i
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 5.5
+char main::j
+char main::j#1 // reg byte y 11.0
+char main::j#3 // reg byte y 16.5
+char main::j#4 // reg byte y 7.333333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -260,7 +304,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 291
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="inmemarray.prg", type="prg", segments="Program"]
@@ -270,11 +313,21 @@ Score: 291
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
     ldx #0
@@ -315,12 +368,20 @@ main: {
     // [9] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
 .segment Data
   TXT: .byte 3, 1, $d, 5, $c, $f, $14, $20
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 16.5
+char main::i#2 // reg byte x 5.5
+char main::j#1 // reg byte y 11.0
+char main::j#3 // reg byte y 16.5
+char main::j#4 // reg byte y 7.333333333333333
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

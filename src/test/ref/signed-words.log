@@ -217,6 +217,160 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const RASTER = (char *)$d012
+__constant char * const SCREEN = (char *)$400
+__constant char * const SPRITE = (char *)$2000
+__constant char * const SPRITES_COLOR = (char *)$d027
+__constant char * const SPRITES_ENABLE = (char *)$d015
+__constant char * const SPRITES_EXPAND_X = (char *)$d01d
+__constant char * const SPRITES_EXPAND_Y = (char *)$d017
+__constant char * const SPRITES_PTR = SCREEN+$3f8
+__constant char * const SPRITES_XMSB = (char *)$d010
+__constant char * const SPRITES_XPOS = (char *)$d000
+__constant char * const SPRITES_YPOS = (char *)$d001
+__constant const char WHITE = 1
+bool anim::$0
+bool anim::$1
+int anim::$10
+number anim::$11
+bool anim::$12
+bool anim::$13
+int anim::$2
+int anim::$3
+int anim::$4
+int anim::$5
+int anim::$7
+char anim::$9
+int anim::sprite_x
+int anim::sprite_x#0
+int anim::sprite_y
+int anim::sprite_y#0
+__constant const int g = -5
+bool init::$0
+bool init::$1
+char init::i
+char init::i#0
+char init::i#1
+char init::i#2
+char *init::sc
+char *init::sc#0
+char *init::sc#1
+char *init::sc#2
+char *init::sc#3
+bool main::$1
+int xpos
+int xpos#0
+int xpos#1
+int xpos#10
+int xpos#11
+int xpos#12
+int xpos#13
+int xpos#14
+int xpos#15
+int xpos#16
+int xpos#17
+int xpos#18
+int xpos#19
+int xpos#2
+int xpos#20
+int xpos#21
+int xpos#3
+int xpos#4
+int xpos#5
+int xpos#6
+int xpos#7
+int xpos#8
+int xpos#9
+int xvel
+int xvel#0
+int xvel#1
+int xvel#10
+int xvel#11
+int xvel#12
+int xvel#13
+int xvel#14
+int xvel#15
+int xvel#16
+int xvel#17
+int xvel#18
+int xvel#19
+int xvel#2
+int xvel#20
+int xvel#21
+int xvel#3
+int xvel#4
+int xvel#5
+int xvel#6
+int xvel#7
+int xvel#8
+int xvel#9
+int ypos
+int ypos#0
+int ypos#1
+int ypos#10
+int ypos#11
+int ypos#12
+int ypos#13
+int ypos#14
+int ypos#15
+int ypos#16
+int ypos#17
+int ypos#18
+int ypos#19
+int ypos#2
+int ypos#20
+int ypos#21
+int ypos#3
+int ypos#4
+int ypos#5
+int ypos#6
+int ypos#7
+int ypos#8
+int ypos#9
+int yvel
+int yvel#0
+int yvel#1
+int yvel#10
+int yvel#11
+int yvel#12
+int yvel#13
+int yvel#14
+int yvel#15
+int yvel#16
+int yvel#17
+int yvel#18
+int yvel#19
+int yvel#2
+int yvel#3
+int yvel#4
+int yvel#5
+int yvel#6
+int yvel#7
+int yvel#8
+int yvel#9
+int yvel_init
+int yvel_init#0
+int yvel_init#1
+int yvel_init#10
+int yvel_init#11
+int yvel_init#12
+int yvel_init#13
+int yvel_init#14
+int yvel_init#15
+int yvel_init#16
+int yvel_init#17
+int yvel_init#18
+int yvel_init#19
+int yvel_init#2
+int yvel_init#20
+int yvel_init#21
+int yvel_init#3
+int yvel_init#4
+int yvel_init#5
+int yvel_init#6
+int yvel_init#7
+int yvel_init#8
+int yvel_init#9
 
 Adding number conversion cast (unumber) $3f8 in 
 Adding number conversion cast (unumber) $ff in main::$1 = *RASTER != $ff
@@ -459,6 +613,8 @@ Adding NOP phi() at start of init::@3
 Adding NOP phi() at start of anim::@3
 CALL GRAPH
 Calls in [main] to init:1 anim:6 
+Calls in [init] to 
+Calls in [anim] to 
 
 Created 13 initial phi equivalence classes
 Coalesced [7] yvel#21 = yvel#11
@@ -585,6 +741,41 @@ anim::@return: scope:[anim]  from anim::@1
 
 
 VARIABLE REGISTER WEIGHTS
+int anim::$5 // 202.0
+int anim::$7 // 202.0
+char anim::$9 // 202.0
+int anim::sprite_x
+int anim::sprite_x#0 // 40.4
+int anim::sprite_y
+int anim::sprite_y#0 // 50.5
+char init::i
+char init::i#1 // 151.5
+char init::i#2 // 151.5
+char *init::sc
+char *init::sc#1 // 202.0
+char *init::sc#2 // 134.66666666666666
+int xpos
+int xpos#10 // 101.0
+int xpos#11 // 17.75
+int xpos#14 // 78.5
+int xvel
+int xvel#11 // 22.42857142857143
+int xvel#14 // 103.75
+int xvel#16 // 33.666666666666664
+int ypos
+int ypos#11 // 67.33333333333333
+int ypos#12 // 19.363636363636363
+int ypos#15 // 103.75
+int yvel
+int yvel#10 // 303.0
+int yvel#11 // 16.384615384615383
+int yvel#14 // 78.5
+int yvel#23 // 202.0
+int yvel#3 // 151.5
+int yvel_init
+int yvel_init#12 // 15.214285714285715
+int yvel_init#15 // 83.0
+int yvel_init#2 // 101.0
 
 Initial phi equivalence classes
 [ xvel#14 xvel#11 xvel#16 ]
@@ -612,18 +803,18 @@ Complete equivalence classes
 [ anim::$7 ]
 [ anim::sprite_y#0 ]
 [ anim::$9 ]
-Allocated zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ]
-Allocated zp[2]:4 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ]
-Allocated zp[2]:6 [ init::sc#2 init::sc#1 ]
-Allocated zp[1]:8 [ init::i#2 init::i#1 ]
-Allocated zp[2]:9 [ anim::$5 ]
-Allocated zp[2]:11 [ anim::$7 ]
-Allocated zp[1]:13 [ anim::$9 ]
-Allocated zp[2]:14 [ xpos#10 xpos#14 xpos#11 ]
-Allocated zp[2]:16 [ ypos#11 ypos#15 ypos#12 ]
-Allocated zp[2]:18 [ xvel#14 xvel#11 xvel#16 ]
-Allocated zp[2]:20 [ anim::sprite_y#0 ]
-Allocated zp[2]:22 [ anim::sprite_x#0 ]
+Allocated to zp[2]:002 (0x02) [ yvel#10 yvel#14 yvel#11 yvel#23 ] // 599.8846153846154
+Allocated to zp[2]:004 (0x04) [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] // 350.7142857142857
+Allocated to zp[2]:006 (0x06) [ init::sc#2 init::sc#1 ] // 336.66666666666663
+Allocated to zp[1]:008 (0x08) [ init::i#2 init::i#1 ] // 303.0
+Allocated to zp[2]:009 (0x09) [ anim::$5 ] // 202.0
+Allocated to zp[2]:011 (0x0b) [ anim::$7 ] // 202.0
+Allocated to zp[1]:013 (0x0d) [ anim::$9 ] // 202.0
+Allocated to zp[2]:014 (0x0e) [ xpos#10 xpos#14 xpos#11 ] // 197.25
+Allocated to zp[2]:016 (0x10) [ ypos#11 ypos#15 ypos#12 ] // 190.4469696969697
+Allocated to zp[2]:018 (0x12) [ xvel#14 xvel#11 xvel#16 ] // 159.8452380952381
+Allocated to zp[2]:020 (0x14) [ anim::sprite_y#0 ] // 50.5
+Allocated to zp[2]:022 (0x16) [ anim::sprite_x#0 ] // 40.4
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [3] if(*RASTER!=$ff) goto main::@1 [ yvel#14 xpos#14 ypos#15 xvel#14 yvel_init#15 ] (  [ yvel#14 xpos#14 ypos#15 xvel#14 yvel_init#15 ] { }  ) always clobbers reg byte a 
 Statement [6] *SPRITES_ENABLE = 1 [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
@@ -635,7 +826,7 @@ Statement [11] *SPRITES_COLOR = WHITE [ ] ( init:1 [ ] { }  ) always clobbers re
 Statement [12] *SPRITES_PTR = (char)SPRITE/$40 [ ] ( init:1 [ ] { }  ) always clobbers reg byte a 
 Statement [14] if(init::sc#2!=SCREEN+$3e8) goto init::@2 [ init::sc#2 ] ( init:1 [ init::sc#2 ] { }  ) always clobbers reg byte a 
 Statement [16] SPRITE[init::i#2] = $ff [ init::i#2 ] ( init:1 [ init::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:8 [ init::i#2 init::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:008 (0x08) [ init::i#2 init::i#1 ]
 Statement [20] *init::sc#2 = ' ' [ init::sc#2 ] ( init:1 [ init::sc#2 ] { }  ) always clobbers reg byte a reg byte y 
 Statement [22] if(ypos#15>=0) goto anim::@1 [ yvel#14 xpos#14 ypos#15 xvel#14 yvel_init#15 ] ( anim:5 [ yvel#14 xpos#14 ypos#15 xvel#14 yvel_init#15 ] { }  ) always clobbers reg byte a 
 Statement [23] xvel#16 = - xvel#14 [ yvel_init#15 xvel#16 ] ( anim:5 [ yvel_init#15 xvel#16 ] { }  ) always clobbers reg byte a 
@@ -676,53 +867,46 @@ Statement [35] anim::$7 = ypos#12 >> 5 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_in
 Statement [36] anim::sprite_y#0 = $e6 - anim::$7 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_init#12 anim::sprite_x#0 anim::sprite_y#0 ] ( anim:5 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_init#12 anim::sprite_x#0 anim::sprite_y#0 ] { }  ) always clobbers reg byte a 
 Statement [37] *SPRITES_XPOS = (char)anim::sprite_x#0 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_init#12 anim::sprite_x#0 anim::sprite_y#0 ] ( anim:5 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_init#12 anim::sprite_x#0 anim::sprite_y#0 ] { }  ) always clobbers reg byte a 
 Statement [38] *SPRITES_YPOS = (char)anim::sprite_y#0 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_init#12 anim::sprite_x#0 ] ( anim:5 [ yvel#11 xpos#11 ypos#12 xvel#11 yvel_init#12 anim::sprite_x#0 ] { }  ) always clobbers reg byte a 
-Potential registers zp[2]:18 [ xvel#14 xvel#11 xvel#16 ] : zp[2]:18 , 
-Potential registers zp[2]:4 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] : zp[2]:4 , 
-Potential registers zp[2]:6 [ init::sc#2 init::sc#1 ] : zp[2]:6 , 
-Potential registers zp[1]:8 [ init::i#2 init::i#1 ] : zp[1]:8 , reg byte x , reg byte y , 
-Potential registers zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ] : zp[2]:2 , 
-Potential registers zp[2]:14 [ xpos#10 xpos#14 xpos#11 ] : zp[2]:14 , 
-Potential registers zp[2]:16 [ ypos#11 ypos#15 ypos#12 ] : zp[2]:16 , 
-Potential registers zp[2]:9 [ anim::$5 ] : zp[2]:9 , 
-Potential registers zp[2]:22 [ anim::sprite_x#0 ] : zp[2]:22 , 
-Potential registers zp[2]:11 [ anim::$7 ] : zp[2]:11 , 
-Potential registers zp[2]:20 [ anim::sprite_y#0 ] : zp[2]:20 , 
-Potential registers zp[1]:13 [ anim::$9 ] : zp[1]:13 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[2]:018 (0x12) [ xvel#14 xvel#11 xvel#16 ] : zp[2]:018 (0x12) , 
+Potential registers zp[2]:004 (0x04) [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] : zp[2]:004 (0x04) , 
+Potential registers zp[2]:006 (0x06) [ init::sc#2 init::sc#1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[1]:008 (0x08) [ init::i#2 init::i#1 ] : zp[1]:008 (0x08) , reg byte x , reg byte y , 
+Potential registers zp[2]:002 (0x02) [ yvel#10 yvel#14 yvel#11 yvel#23 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:014 (0x0e) [ xpos#10 xpos#14 xpos#11 ] : zp[2]:014 (0x0e) , 
+Potential registers zp[2]:016 (0x10) [ ypos#11 ypos#15 ypos#12 ] : zp[2]:016 (0x10) , 
+Potential registers zp[2]:009 (0x09) [ anim::$5 ] : zp[2]:009 (0x09) , 
+Potential registers zp[2]:022 (0x16) [ anim::sprite_x#0 ] : zp[2]:022 (0x16) , 
+Potential registers zp[2]:011 (0x0b) [ anim::$7 ] : zp[2]:011 (0x0b) , 
+Potential registers zp[2]:020 (0x14) [ anim::sprite_y#0 ] : zp[2]:020 (0x14) , 
+Potential registers zp[1]:013 (0x0d) [ anim::$9 ] : zp[1]:013 (0x0d) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 599.88: zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ] 350.71: zp[2]:4 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] 197.25: zp[2]:14 [ xpos#10 xpos#14 xpos#11 ] 190.45: zp[2]:16 [ ypos#11 ypos#15 ypos#12 ] 159.85: zp[2]:18 [ xvel#14 xvel#11 xvel#16 ] 
-Uplift Scope [anim] 202: zp[2]:9 [ anim::$5 ] 202: zp[2]:11 [ anim::$7 ] 202: zp[1]:13 [ anim::$9 ] 50.5: zp[2]:20 [ anim::sprite_y#0 ] 40.4: zp[2]:22 [ anim::sprite_x#0 ] 
-Uplift Scope [init] 336.67: zp[2]:6 [ init::sc#2 init::sc#1 ] 303: zp[1]:8 [ init::i#2 init::i#1 ] 
+Uplift Scope [] 599.88: zp[2]:002 (0x02) [ yvel#10 yvel#14 yvel#11 yvel#23 ] 350.71: zp[2]:004 (0x04) [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] 197.25: zp[2]:014 (0x0e) [ xpos#10 xpos#14 xpos#11 ] 190.45: zp[2]:016 (0x10) [ ypos#11 ypos#15 ypos#12 ] 159.85: zp[2]:018 (0x12) [ xvel#14 xvel#11 xvel#16 ] 
+Uplift Scope [anim] 202: zp[2]:009 (0x09) [ anim::$5 ] 202: zp[2]:011 (0x0b) [ anim::$7 ] 202: zp[1]:013 (0x0d) [ anim::$9 ] 50.5: zp[2]:020 (0x14) [ anim::sprite_y#0 ] 40.4: zp[2]:022 (0x16) [ anim::sprite_x#0 ] 
+Uplift Scope [init] 336.67: zp[2]:006 (0x06) [ init::sc#2 init::sc#1 ] 303: zp[1]:008 (0x08) [ init::i#2 init::i#1 ] 
 Uplift Scope [MOS6526_CIA] 
 Uplift Scope [MOS6569_VICII] 
 Uplift Scope [MOS6581_SID] 
 Uplift Scope [main] 
 
-Uplifting [] best 7871 combination zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ] zp[2]:4 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] zp[2]:14 [ xpos#10 xpos#14 xpos#11 ] zp[2]:16 [ ypos#11 ypos#15 ypos#12 ] zp[2]:18 [ xvel#14 xvel#11 xvel#16 ] 
-Uplifting [anim] best 7865 combination zp[2]:9 [ anim::$5 ] zp[2]:11 [ anim::$7 ] reg byte a [ anim::$9 ] zp[2]:20 [ anim::sprite_y#0 ] zp[2]:22 [ anim::sprite_x#0 ] 
-Uplifting [init] best 7745 combination zp[2]:6 [ init::sc#2 init::sc#1 ] reg byte x [ init::i#2 init::i#1 ] 
+Uplifting [] best 7871 combination zp[2]:002 (0x02) [ yvel#10 yvel#14 yvel#11 yvel#23 ] zp[2]:004 (0x04) [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] zp[2]:014 (0x0e) [ xpos#10 xpos#14 xpos#11 ] zp[2]:016 (0x10) [ ypos#11 ypos#15 ypos#12 ] zp[2]:018 (0x12) [ xvel#14 xvel#11 xvel#16 ] 
+Uplifting [anim] best 7865 combination zp[2]:009 (0x09) [ anim::$5 ] zp[2]:011 (0x0b) [ anim::$7 ] reg byte a [ anim::$9 ] zp[2]:020 (0x14) [ anim::sprite_y#0 ] zp[2]:022 (0x16) [ anim::sprite_x#0 ] 
+Uplifting [init] best 7745 combination zp[2]:006 (0x06) [ init::sc#2 init::sc#1 ] reg byte x [ init::i#2 init::i#1 ] 
 Uplifting [MOS6526_CIA] best 7745 combination 
 Uplifting [MOS6569_VICII] best 7745 combination 
 Uplifting [MOS6581_SID] best 7745 combination 
 Uplifting [main] best 7745 combination 
-Coalescing zero page register [ zp[2]:9 [ anim::$5 ] ] with [ zp[2]:22 [ anim::sprite_x#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:11 [ anim::$7 ] ] with [ zp[2]:20 [ anim::sprite_y#0 ] ] - score: 1
-Coalescing zero page register [ zp[2]:6 [ init::sc#2 init::sc#1 ] ] with [ zp[2]:18 [ xvel#14 xvel#11 xvel#16 ] ]
-Allocated (was zp[2]:6) zp[2]:4 [ init::sc#2 init::sc#1 xvel#14 xvel#11 xvel#16 ]
-Allocated (was zp[2]:4) zp[2]:6 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ]
-Allocated (was zp[2]:11) zp[2]:8 [ anim::$7 anim::sprite_y#0 ]
-Allocated (was zp[2]:9) zp[2]:10 [ anim::$5 anim::sprite_x#0 ]
-Allocated (was zp[2]:14) zp[2]:12 [ xpos#10 xpos#14 xpos#11 ]
-Allocated (was zp[2]:16) zp[2]:14 [ ypos#11 ypos#15 ypos#12 ]
+Coalescing zero page register [ zp[2]:009 (0x09) [ anim::$5 ] ] with [ zp[2]:022 (0x16) [ anim::sprite_x#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:011 (0x0b) [ anim::$7 ] ] with [ zp[2]:020 (0x14) [ anim::sprite_y#0 ] ] - score: 1
+Coalescing zero page register [ zp[2]:006 (0x06) [ init::sc#2 init::sc#1 ] ] with [ zp[2]:018 (0x12) [ xvel#14 xvel#11 xvel#16 ] ]
+Re-allocated zp[2]:006 (0x06) to zp[2]:004 (0x04) [ init::sc#2 init::sc#1 xvel#14 xvel#11 xvel#16 ] // 496.51190476190476
+Re-allocated zp[2]:004 (0x04) to zp[2]:006 (0x06) [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ] // 350.7142857142857
+Re-allocated zp[2]:011 (0x0b) to zp[2]:008 (0x08) [ anim::$7 anim::sprite_y#0 ] // 252.5
+Re-allocated zp[2]:009 (0x09) to zp[2]:010 (0x0a) [ anim::$5 anim::sprite_x#0 ] // 242.4
+Re-allocated zp[2]:014 (0x0e) to zp[2]:012 (0x0c) [ xpos#10 xpos#14 xpos#11 ] // 197.25
+Re-allocated zp[2]:016 (0x10) to zp[2]:014 (0x0e) [ ypos#11 ypos#15 ypos#12 ] // 190.4469696969697
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="signed-words.prg", type="prg", segments="Program"]
@@ -732,9 +916,18 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const WHITE = 1
-  .const g = -5
+  // start-assembler
+  // File Comments
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
+  .label WHITE = 1
+  .label g = -5
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -754,6 +947,8 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label SCREEN = $400
   .label SPRITES_PTR = SCREEN+$3f8
   .label SPRITE = $2000
+  // variables
+  // variables-zero-page
   // Reset y velocity
   .label yvel_init = 6
   .label yvel = 6
@@ -762,9 +957,14 @@ ASSEMBLER BEFORE OPTIMIZATION
   .label xpos = $c
   .label ypos = $e
   .label xvel = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call init
     jsr init
     // [2] phi from main to main::@1 [phi:main->main::@1]
@@ -819,9 +1019,15 @@ main: {
     jsr anim
     jmp __b1_from___b2
 }
+  // code segment
+.segment Code
   // init
 // Fill and show a sprite, clear the screen
+// void init()
 init: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 4
     // [6] *SPRITES_ENABLE = 1 -- _deref_pbuc1=vbuc2 
     lda #1
@@ -901,8 +1107,14 @@ init: {
     // [13] phi init::sc#2 = init::sc#1 [phi:init::@2->init::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // anim
+// void anim()
 anim: {
+    // constants
+    // variables
+    // variables-zero-page
     .label anim__5 = $a
     .label anim__7 = 8
     .label sprite_x = $a
@@ -1076,7 +1288,8 @@ anim: {
     // [41] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -1131,6 +1344,54 @@ Removing instruction jmp __b1
 Succesful ASM optimization Pass5NextJumpElimination
 
 FINAL SYMBOL TABLE
+__constant char * const RASTER = (char *) 53266
+__constant char * const SCREEN = (char *) 1024
+__constant char * const SPRITE = (char *) 8192
+__constant char * const SPRITES_COLOR = (char *) 53287
+__constant char * const SPRITES_ENABLE = (char *) 53269
+__constant char * const SPRITES_EXPAND_X = (char *) 53277
+__constant char * const SPRITES_EXPAND_Y = (char *) 53271
+__constant char * const SPRITES_PTR = SCREEN+$3f8
+__constant char * const SPRITES_XMSB = (char *) 53264
+__constant char * const SPRITES_XPOS = (char *) 53248
+__constant char * const SPRITES_YPOS = (char *) 53249
+__constant const char WHITE = 1
+int anim::$5 // zp[2]:010 (0x0a) 202.0
+int anim::$7 // zp[2]:008 (0x08) 202.0
+char anim::$9 // reg byte a 202.0
+int anim::sprite_x
+int anim::sprite_x#0 // sprite_x zp[2]:010 (0x0a) 40.4
+int anim::sprite_y
+int anim::sprite_y#0 // sprite_y zp[2]:008 (0x08) 50.5
+__constant const int g = -5
+char init::i
+char init::i#1 // reg byte x 151.5
+char init::i#2 // reg byte x 151.5
+char *init::sc
+char *init::sc#1 // sc zp[2]:004 (0x04) 202.0
+char *init::sc#2 // sc zp[2]:004 (0x04) 134.66666666666666
+int xpos
+int xpos#10 // xpos zp[2]:012 (0x0c) 101.0
+int xpos#11 // xpos zp[2]:012 (0x0c) 17.75
+int xpos#14 // xpos zp[2]:012 (0x0c) 78.5
+int xvel
+int xvel#11 // xvel zp[2]:004 (0x04) 22.42857142857143
+int xvel#14 // xvel zp[2]:004 (0x04) 103.75
+int xvel#16 // xvel zp[2]:004 (0x04) 33.666666666666664
+int ypos
+int ypos#11 // ypos zp[2]:014 (0x0e) 67.33333333333333
+int ypos#12 // ypos zp[2]:014 (0x0e) 19.363636363636363
+int ypos#15 // ypos zp[2]:014 (0x0e) 103.75
+int yvel
+int yvel#10 // yvel_1 zp[2]:002 (0x02) 303.0
+int yvel#11 // yvel_1 zp[2]:002 (0x02) 16.384615384615383
+int yvel#14 // yvel_1 zp[2]:002 (0x02) 78.5
+int yvel#23 // yvel_1 zp[2]:002 (0x02) 202.0
+int yvel#3 // yvel zp[2]:006 (0x06) 151.5
+int yvel_init
+int yvel_init#12 // yvel_init zp[2]:006 (0x06) 15.214285714285715
+int yvel_init#15 // yvel_init zp[2]:006 (0x06) 83.0
+int yvel_init#2 // yvel_init zp[2]:006 (0x06) 101.0
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -1138,13 +1399,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 6364
 
-  // File Comments
-/// @file
-/// Commodore 64 Registers and Constants
-/// @file
-/// The MOS 6526 Complex Interface Adapter (CIA)
-///
-/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="signed-words.prg", type="prg", segments="Program"]
@@ -1154,9 +1408,18 @@ Score: 6364
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const WHITE = 1
-  .const g = -5
+  // start-assembler
+  // File Comments
+/// @file
+/// Commodore 64 Registers and Constants
+/// @file
+/// The MOS 6526 Complex Interface Adapter (CIA)
+///
+/// http://archive.6502.org/datasheets/mos_6526_cia_recreated.pdf
+  // Global constants and variables
+  // constants
+  .label WHITE = 1
+  .label g = -5
   /// Sprite X position register for sprite #0
   .label SPRITES_XPOS = $d000
   /// Sprite Y position register for sprite #0
@@ -1176,6 +1439,8 @@ Score: 6364
   .label SCREEN = $400
   .label SPRITES_PTR = SCREEN+$3f8
   .label SPRITE = $2000
+  // variables
+  // variables-zero-page
   // Reset y velocity
   .label yvel_init = 6
   .label yvel = 6
@@ -1184,9 +1449,14 @@ Score: 6364
   .label xpos = $c
   .label ypos = $e
   .label xvel = 4
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // init()
     // [1] call init
     jsr init
@@ -1233,9 +1503,15 @@ main: {
     jsr anim
     jmp __b1
 }
+  // code segment
+.segment Code
   // init
 // Fill and show a sprite, clear the screen
+// void init()
 init: {
+    // constants
+    // variables
+    // variables-zero-page
     .label sc = 4
     // *SPRITES_ENABLE = %00000001
     // [6] *SPRITES_ENABLE = 1 -- _deref_pbuc1=vbuc2 
@@ -1317,8 +1593,14 @@ init: {
     // [13] phi init::sc#2 = init::sc#1 [phi:init::@2->init::@1#0] -- register_copy 
     jmp __b1
 }
+  // code segment
+.segment Code
   // anim
+// void anim()
 anim: {
+    // constants
+    // variables
+    // variables-zero-page
     .label anim__5 = $a
     .label anim__7 = 8
     .label sprite_x = $a
@@ -1490,17 +1772,46 @@ anim: {
     // [41] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+int anim::$5 // zp[2]:010 (0x0a) 202.0
+int anim::$7 // zp[2]:008 (0x08) 202.0
+char anim::$9 // reg byte a 202.0
+int anim::sprite_x#0 // sprite_x zp[2]:010 (0x0a) 40.4
+int anim::sprite_y#0 // sprite_y zp[2]:008 (0x08) 50.5
+char init::i#1 // reg byte x 151.5
+char init::i#2 // reg byte x 151.5
+char *init::sc#1 // sc zp[2]:004 (0x04) 202.0
+char *init::sc#2 // sc zp[2]:004 (0x04) 134.66666666666666
+int xpos#10 // xpos zp[2]:012 (0x0c) 101.0
+int xpos#11 // xpos zp[2]:012 (0x0c) 17.75
+int xpos#14 // xpos zp[2]:012 (0x0c) 78.5
+int xvel#11 // xvel zp[2]:004 (0x04) 22.42857142857143
+int xvel#14 // xvel zp[2]:004 (0x04) 103.75
+int xvel#16 // xvel zp[2]:004 (0x04) 33.666666666666664
+int ypos#11 // ypos zp[2]:014 (0x0e) 67.33333333333333
+int ypos#12 // ypos zp[2]:014 (0x0e) 19.363636363636363
+int ypos#15 // ypos zp[2]:014 (0x0e) 103.75
+int yvel#10 // yvel_1 zp[2]:002 (0x02) 303.0
+int yvel#11 // yvel_1 zp[2]:002 (0x02) 16.384615384615383
+int yvel#14 // yvel_1 zp[2]:002 (0x02) 78.5
+int yvel#23 // yvel_1 zp[2]:002 (0x02) 202.0
+int yvel#3 // yvel zp[2]:006 (0x06) 151.5
+int yvel_init#12 // yvel_init zp[2]:006 (0x06) 15.214285714285715
+int yvel_init#15 // yvel_init zp[2]:006 (0x06) 83.0
+int yvel_init#2 // yvel_init zp[2]:006 (0x06) 101.0
 
-zp[2]:6 [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ]
-zp[2]:4 [ init::sc#2 init::sc#1 xvel#14 xvel#11 xvel#16 ]
-zp[2]:2 [ yvel#10 yvel#14 yvel#11 yvel#23 ]
-zp[2]:12 [ xpos#10 xpos#14 xpos#11 ]
-zp[2]:14 [ ypos#11 ypos#15 ypos#12 ]
-zp[2]:10 [ anim::$5 anim::sprite_x#0 ]
-zp[2]:8 [ anim::$7 anim::sprite_y#0 ]
+zp[2]:006 (0x06) [ yvel_init#15 yvel_init#12 yvel#3 yvel_init#2 ]
+zp[2]:004 (0x04) [ init::sc#2 init::sc#1 xvel#14 xvel#11 xvel#16 ]
+zp[2]:002 (0x02) [ yvel#10 yvel#14 yvel#11 yvel#23 ]
+zp[2]:012 (0x0c) [ xpos#10 xpos#14 xpos#11 ]
+zp[2]:014 (0x0e) [ ypos#11 ypos#15 ypos#12 ]
+zp[2]:010 (0x0a) [ anim::$5 anim::sprite_x#0 ]
+zp[2]:008 (0x08) [ anim::$7 anim::sprite_y#0 ]
 
 Maximum zeropage register consumed: 14 (0xe)
+
+

@@ -105,6 +105,39 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const SCREEN = (char *)$400
+__constant unsigned int STACK_BASE = $103
+__constant char fn1::OFFSET_STACK_C = 0
+char fn1::c
+char fn1::c#0
+__constant char fn2::OFFSET_STACK_D = 0
+char fn2::d
+char fn2::d#0
+__constant char fn3::OFFSET_STACK_E = 0
+char fn3::e
+char fn3::e#0
+bool main::$0
+number main::$1
+bool main::$2
+bool main::$3
+number main::$5
+bool main::$6
+void (*main::f)(char)
+void (*main::f#0)(char)
+void (*main::f#1)(char)
+void (*main::f#2)(char)
+void (*main::f#3)(char)
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::i#4
+char main::i#5
+char main::i#6
+char main::i#7
+char main::i#8
+char main::i#9
 
 Adding number conversion cast (unumber) $a0 in main::$0 = main::i#2 < $a0
 Adding number conversion cast (unumber) 1 in main::$1 = main::i#3 & 1
@@ -167,6 +200,9 @@ Adding NOP phi() at start of main
 Adding NOP phi() at start of main::@8
 Adding NOP phi() at start of main::@5
 CALL GRAPH
+Calls in [fn3] to 
+Calls in [fn2] to 
+Calls in [fn1] to 
 Calls in [main] to fn3:16 null:25 
 
 Created 2 initial phi equivalence classes
@@ -245,6 +281,19 @@ main::@6: scope:[main]  from main::@3 main::@5
 null depth in calling loop Loop head: main::@1 tails: main::@4 blocks: main::@4 main::@6 main::@7 main::@3 main::@5 main::@2 main::@1  in scope fn3
 
 VARIABLE REGISTER WEIGHTS
+char fn1::c
+char fn1::c#0 // 4.0
+char fn2::d
+char fn2::d#0 // 4.0
+char fn3::e
+char fn3::e#0 // 202.0
+char main::$1 // 22.0
+char main::$5 // 22.0
+void (*main::f)(char)
+void (*main::f#3)(char)
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 5.9230769230769225
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -262,17 +311,17 @@ Complete equivalence classes
 [ fn1::c#0 ]
 [ main::$1 ]
 [ main::$5 ]
-Allocated zp[1]:2 [ fn3::e#0 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
-Allocated zp[1]:4 [ main::$1 ]
-Allocated zp[1]:5 [ main::$5 ]
-Allocated zp[1]:6 [ fn2::d#0 ]
-Allocated zp[1]:7 [ fn1::c#0 ]
-Allocated zp[2]:8 [ main::f#3 ]
+Allocated to zp[1]:002 (0x02) [ fn3::e#0 ] // 202.0
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 27.923076923076923
+Allocated to zp[1]:004 (0x04) [ main::$1 ] // 22.0
+Allocated to zp[1]:005 (0x05) [ main::$5 ] // 22.0
+Allocated to zp[1]:006 (0x06) [ fn2::d#0 ] // 4.0
+Allocated to zp[1]:007 (0x07) [ fn1::c#0 ] // 4.0
+Allocated to zp[2]:008 (0x08) [ main::f#3 ] // 0.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [0] fn3::e#0 = stackidx(char,fn3::OFFSET_STACK_E) [ fn3::e#0 ] ( fn3:16 [ main::i#2 fn3::e#0 ] { }  ) always clobbers reg byte a reg byte x 
-Removing always clobbered register reg byte a as potential for zp[1]:3 [ main::i#2 main::i#1 ]
-Removing always clobbered register reg byte x as potential for zp[1]:3 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte x as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement [1] SCREEN[fn3::e#0] = 'c' [ ] ( fn3:16 [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [3] fn2::d#0 = stackidx(char,fn2::OFFSET_STACK_D) [ fn2::d#0 ] (  [ fn2::d#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [4] SCREEN[fn2::d#0] = 'b' [ ] (  [ ] { }  ) always clobbers reg byte a 
@@ -280,11 +329,12 @@ Statement [6] fn1::c#0 = stackidx(char,fn1::OFFSET_STACK_C) [ fn1::c#0 ] (  [ fn
 Statement [7] SCREEN[fn1::c#0] = 'a' [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [13] main::$1 = main::i#2 & 1 [ main::i#2 main::$1 ] (  [ main::i#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [15] stackpush(char) = main::i#2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
+Statement [16] callexecute fn3  [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
+Removing always clobbered register reg byte y as potential for zp[1]:003 (0x03) [ main::i#2 main::i#1 ]
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [19] main::$5 = main::i#2 & 3 [ main::i#2 main::$5 ] (  [ main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [23] stackpush(char) = main::i#2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [24] callexecute *main::f#3  [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
-Removing always clobbered register reg byte y as potential for zp[1]:3 [ main::i#2 main::i#1 ]
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [0] fn3::e#0 = stackidx(char,fn3::OFFSET_STACK_E) [ fn3::e#0 ] ( fn3:16 [ main::i#2 fn3::e#0 ] { }  ) always clobbers reg byte a reg byte x 
 Statement [1] SCREEN[fn3::e#0] = 'c' [ ] ( fn3:16 [ main::i#2 ] { }  ) always clobbers reg byte a 
@@ -295,40 +345,38 @@ Statement [7] SCREEN[fn1::c#0] = 'a' [ ] (  [ ] { }  ) always clobbers reg byte 
 Statement [11] if(main::i#2<$a0) goto main::@2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
 Statement [13] main::$1 = main::i#2 & 1 [ main::i#2 main::$1 ] (  [ main::i#2 main::$1 ] { }  ) always clobbers reg byte a 
 Statement [15] stackpush(char) = main::i#2 [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
+Statement [16] callexecute fn3  [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
 Statement [19] main::$5 = main::i#2 & 3 [ main::i#2 main::$5 ] (  [ main::i#2 main::$5 ] { }  ) always clobbers reg byte a 
 Statement [23] stackpush(char) = main::i#2 [ ] (  [ ] { }  ) always clobbers reg byte a 
 Statement [24] callexecute *main::f#3  [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a reg byte x reg byte y 
 Statement sideeffect stackpullpadding(1) always clobbers reg byte a 
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , 
-Potential registers zp[2]:8 [ main::f#3 ] : zp[2]:8 , 
-Potential registers zp[1]:2 [ fn3::e#0 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:6 [ fn2::d#0 ] : zp[1]:6 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:7 [ fn1::c#0 ] : zp[1]:7 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:4 [ main::$1 ] : zp[1]:4 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:5 [ main::$5 ] : zp[1]:5 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , 
+Potential registers zp[2]:008 (0x08) [ main::f#3 ] : zp[2]:008 (0x08) , 
+Potential registers zp[1]:002 (0x02) [ fn3::e#0 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:006 (0x06) [ fn2::d#0 ] : zp[1]:006 (0x06) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:007 (0x07) [ fn1::c#0 ] : zp[1]:007 (0x07) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:004 (0x04) [ main::$1 ] : zp[1]:004 (0x04) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:005 (0x05) [ main::$5 ] : zp[1]:005 (0x05) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [fn3] 202: zp[1]:2 [ fn3::e#0 ] 
-Uplift Scope [main] 27.92: zp[1]:3 [ main::i#2 main::i#1 ] 22: zp[1]:4 [ main::$1 ] 22: zp[1]:5 [ main::$5 ] 0: zp[2]:8 [ main::f#3 ] 
-Uplift Scope [fn1] 4: zp[1]:7 [ fn1::c#0 ] 
-Uplift Scope [fn2] 4: zp[1]:6 [ fn2::d#0 ] 
+Uplift Scope [fn3] 202: zp[1]:002 (0x02) [ fn3::e#0 ] 
+Uplift Scope [main] 27.92: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 22: zp[1]:004 (0x04) [ main::$1 ] 22: zp[1]:005 (0x05) [ main::$5 ] 0: zp[2]:008 (0x08) [ main::f#3 ] 
+Uplift Scope [fn1] 4: zp[1]:007 (0x07) [ fn1::c#0 ] 
+Uplift Scope [fn2] 4: zp[1]:006 (0x06) [ fn2::d#0 ] 
 Uplift Scope [] 
 
 Uplifting [fn3] best 1391 combination reg byte a [ fn3::e#0 ] 
-Uplifting [main] best 1291 combination zp[1]:3 [ main::i#2 main::i#1 ] reg byte a [ main::$1 ] reg byte a [ main::$5 ] zp[2]:8 [ main::f#3 ] 
+Uplifting [main] best 1291 combination zp[1]:003 (0x03) [ main::i#2 main::i#1 ] reg byte a [ main::$1 ] reg byte a [ main::$5 ] zp[2]:008 (0x08) [ main::f#3 ] 
 Uplifting [fn1] best 1287 combination reg byte a [ fn1::c#0 ] 
 Uplifting [fn2] best 1283 combination reg byte a [ fn2::d#0 ] 
 Uplifting [] best 1283 combination 
-Attempting to uplift remaining variables inzp[1]:3 [ main::i#2 main::i#1 ]
-Uplifting [main] best 1283 combination zp[1]:3 [ main::i#2 main::i#1 ] 
-Allocated (was zp[1]:3) zp[1]:2 [ main::i#2 main::i#1 ]
-Allocated (was zp[2]:8) zp[2]:3 [ main::f#3 ]
+Attempting to uplift remaining variables inzp[1]:003 (0x03) [ main::i#2 main::i#1 ]
+Uplifting [main] best 1283 combination zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
+Re-allocated zp[1]:003 (0x03) to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 27.923076923076923
+Re-allocated zp[2]:008 (0x08) to zp[2]:003 (0x03) [ main::f#3 ] // 0.0
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test function pointers with parameters
-// Currently the parameter is not transferred properly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-param-0.prg", type="prg", segments="Program"]
@@ -338,14 +386,25 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Test function pointers with parameters
+// Currently the parameter is not transferred properly
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn3
 // void fn3(__register(A) char e)
 fn3: {
+    // constants
     .const OFFSET_STACK_E = 0
+    // variables
+    // variables-zero-page
     // [0] fn3::e#0 = stackidx(char,fn3::OFFSET_STACK_E) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_E,x
@@ -359,10 +418,15 @@ fn3: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // fn2
 // void fn2(__register(A) char d)
 fn2: {
+    // constants
     .const OFFSET_STACK_D = 0
+    // variables
+    // variables-zero-page
     // [3] fn2::d#0 = stackidx(char,fn2::OFFSET_STACK_D) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_D,x
@@ -376,10 +440,15 @@ fn2: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
 // void fn1(__register(A) char c)
 fn1: {
+    // constants
     .const OFFSET_STACK_C = 0
+    // variables
+    // variables-zero-page
     // [6] fn1::c#0 = stackidx(char,fn1::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_C,x
@@ -393,8 +462,14 @@ fn1: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // A pointer to a function taking a single char param
     .label f = 3
@@ -481,11 +556,11 @@ main: {
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
     jmp __b4
-    // Outside Flow
   icall2:
     jmp (f)
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -513,6 +588,24 @@ Removing instruction __b6_from___b3:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const SCREEN = (char *) 1024
+__constant unsigned int STACK_BASE = $103
+__constant char fn1::OFFSET_STACK_C = 0
+char fn1::c
+char fn1::c#0 // reg byte a 4.0
+__constant char fn2::OFFSET_STACK_D = 0
+char fn2::d
+char fn2::d#0 // reg byte a 4.0
+__constant char fn3::OFFSET_STACK_E = 0
+char fn3::e
+char fn3::e#0 // reg byte a 202.0
+char main::$1 // reg byte a 22.0
+char main::$5 // reg byte a 22.0
+void (*main::f)(char)
+void (*main::f#3)(char) // f zp[2]:003 (0x03)
+char main::i
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 5.9230769230769225
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -520,9 +613,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 1094
 
-  // File Comments
-// Test function pointers with parameters
-// Currently the parameter is not transferred properly
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="function-pointer-param-0.prg", type="prg", segments="Program"]
@@ -532,14 +622,25 @@ Score: 1094
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
-  .const STACK_BASE = $103
+  // start-assembler
+  // File Comments
+// Test function pointers with parameters
+// Currently the parameter is not transferred properly
+  // Global constants and variables
+  // constants
+  .label STACK_BASE = $103
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // fn3
 // void fn3(__register(A) char e)
 fn3: {
+    // constants
     .const OFFSET_STACK_E = 0
+    // variables
+    // variables-zero-page
     // [0] fn3::e#0 = stackidx(char,fn3::OFFSET_STACK_E) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_E,x
@@ -553,10 +654,15 @@ fn3: {
     // [2] return 
     rts
 }
+  // code segment
+.segment Code
   // fn2
 // void fn2(__register(A) char d)
 fn2: {
+    // constants
     .const OFFSET_STACK_D = 0
+    // variables
+    // variables-zero-page
     // [3] fn2::d#0 = stackidx(char,fn2::OFFSET_STACK_D) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_D,x
@@ -570,10 +676,15 @@ fn2: {
     // [5] return 
     rts
 }
+  // code segment
+.segment Code
   // fn1
 // void fn1(__register(A) char c)
 fn1: {
+    // constants
     .const OFFSET_STACK_C = 0
+    // variables
+    // variables-zero-page
     // [6] fn1::c#0 = stackidx(char,fn1::OFFSET_STACK_C) -- vbuaa=_stackidxbyte_vbuc1 
     tsx
     lda STACK_BASE+OFFSET_STACK_C,x
@@ -587,8 +698,14 @@ fn1: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     .label i = 2
     // A pointer to a function taking a single char param
     .label f = 3
@@ -671,16 +788,26 @@ main: {
     // sideeffect stackpullpadding(1) -- _stackpullpadding_1 
     pla
     jmp __b4
-    // Outside Flow
   icall2:
     jmp (f)
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char fn1::c#0 // reg byte a 4.0
+char fn2::d#0 // reg byte a 4.0
+char fn3::e#0 // reg byte a 202.0
+char main::$1 // reg byte a 22.0
+char main::$5 // reg byte a 22.0
+void (*main::f#3)(char) // f zp[2]:003 (0x03)
+char main::i#1 // i zp[1]:002 (0x02) 22.0
+char main::i#2 // i zp[1]:002 (0x02) 5.9230769230769225
 
-zp[1]:2 [ main::i#2 main::i#1 ]
-zp[2]:3 [ main::f#3 ]
+zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
+zp[2]:003 (0x03) [ main::f#3 ]
 
 Maximum zeropage register consumed: 3 (0x3)
+
+

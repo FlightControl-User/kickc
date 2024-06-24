@@ -37,6 +37,8 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant void (** const HARDWARE_IRQ)() = (void (**)())$fffe
+__constant char * const SCREEN = (char *)$400
 
 Simplifying constant pointer cast (char *) 1024
 Simplifying constant pointer cast (void (**)()) 65534
@@ -47,6 +49,9 @@ Removing unused procedure block __start::@1
 Removing unused procedure block __start::@return
 Successful SSA optimization PassNEliminateEmptyStart
 CALL GRAPH
+Calls in [irq2] to 
+Calls in [irq1] to 
+Calls in [main] to 
 
 Created 0 initial phi equivalence classes
 Coalesced down to 0 phi equivalence classes
@@ -99,8 +104,6 @@ Uplifting [irq2] best 105 combination
 Uplifting [] best 105 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Unused interrupts pointing to each other but never used from main loop - should be optimized away
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unused-irq.prg", type="prg", segments="Program"]
@@ -110,13 +113,24 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Unused interrupts pointing to each other but never used from main loop - should be optimized away
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label HARDWARE_IRQ = $fffe
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq2
 // Unused Interrupt Routine
+// void irq2()
 irq2: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // [0] *HARDWARE_IRQ = &irq1 -- _deref_qprc1=pprc2 
     lda #<irq1
@@ -130,9 +144,15 @@ irq2: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // irq1
 // Unused Interrupt Routine
+// void irq1()
 irq1: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // [2] *HARDWARE_IRQ = &irq2 -- _deref_qprc1=pprc2 
     lda #<irq2
@@ -146,8 +166,14 @@ irq1: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [4] *SCREEN = 'x' -- _deref_pbuc1=vbuc2 
     lda #'x'
     sta SCREEN
@@ -157,7 +183,8 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -170,6 +197,8 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant void (** const HARDWARE_IRQ)() = (void (**)()) 65534
+__constant char * const SCREEN = (char *) 1024
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -177,8 +206,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 96
 
-  // File Comments
-// Unused interrupts pointing to each other but never used from main loop - should be optimized away
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="unused-irq.prg", type="prg", segments="Program"]
@@ -188,13 +215,24 @@ Score: 96
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Unused interrupts pointing to each other but never used from main loop - should be optimized away
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
   .label HARDWARE_IRQ = $fffe
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // irq2
 // Unused Interrupt Routine
+// void irq2()
 irq2: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // *HARDWARE_IRQ = &irq1
     // [0] *HARDWARE_IRQ = &irq1 -- _deref_qprc1=pprc2 
@@ -208,9 +246,15 @@ irq2: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // irq1
 // Unused Interrupt Routine
+// void irq1()
 irq1: {
+    // constants
+    // variables
+    // variables-zero-page
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
     // *HARDWARE_IRQ = &irq2
     // [2] *HARDWARE_IRQ = &irq2 -- _deref_qprc1=pprc2 
@@ -224,8 +268,14 @@ irq1: {
     // interrupt(isr_rom_min_c64_exit) -- isr_rom_min_c64_exit 
     jmp $ea81
 }
+  // code segment
+.segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // *SCREEN = 'x'
     // [4] *SCREEN = 'x' -- _deref_pbuc1=vbuc2 
     lda #'x'
@@ -235,10 +285,13 @@ main: {
     // [5] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

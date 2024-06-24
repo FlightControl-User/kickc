@@ -25,6 +25,11 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+__constant char * const main::SCREEN = (char *)$400
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
 
 Simplifying constant pointer cast (char *) 1024
 Successful SSA optimization PassNCastSimplification
@@ -42,6 +47,7 @@ Constant inlined main::i#0 = 0
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [4] main::i#3 = main::i#1
@@ -62,29 +68,29 @@ main::repeat: scope:[main]  from main main::repeat
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 22.0
+char main::i#2 // 16.5
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
-Allocated zp[1]:2 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::i#2 main::i#1 ] // 38.5
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [2] main::SCREEN[main::i#2] = '*' [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Removing always clobbered register reg byte a as potential for zp[1]:2 [ main::i#2 main::i#1 ]
+Removing always clobbered register reg byte a as potential for zp[1]:002 (0x02) [ main::i#2 main::i#1 ]
 Statement [2] main::SCREEN[main::i#2] = '*' [ main::i#2 ] (  [ main::i#2 ] { }  ) always clobbers reg byte a 
-Potential registers zp[1]:2 [ main::i#2 main::i#1 ] : zp[1]:2 , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::i#2 main::i#1 ] : zp[1]:002 (0x02) , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 38.5: zp[1]:2 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 38.5: zp[1]:002 (0x02) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 170 combination reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 170 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test labels/goto
-// an infinite loop using goto
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="labelgoto-3.prg", type="prg", segments="Program"]
@@ -94,11 +100,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test labels/goto
+// an infinite loop using goto
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::repeat [phi:main->main::repeat]
   repeat_from_main:
     // [1] phi main::i#2 = 0 [phi:main->main::repeat#0] -- vbuxx=vbuc1 
@@ -116,7 +134,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::repeat->main::repeat#0] -- register_copy 
     jmp repeat
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp repeat
@@ -126,6 +145,10 @@ Removing instruction repeat_from_repeat:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+char main::i
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -133,9 +156,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 140
 
-  // File Comments
-// Test labels/goto
-// an infinite loop using goto
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="labelgoto-3.prg", type="prg", segments="Program"]
@@ -145,11 +165,23 @@ Score: 140
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test labels/goto
+// an infinite loop using goto
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::repeat [phi:main->main::repeat]
     // [1] phi main::i#2 = 0 [phi:main->main::repeat#0] -- vbuxx=vbuc1 
     ldx #0
@@ -166,10 +198,15 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::repeat->main::repeat#0] -- register_copy 
     jmp repeat
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 22.0
+char main::i#2 // reg byte x 16.5
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

@@ -34,6 +34,18 @@ __start::@return: scope:[__start]  from __start::@1
   to:@return
 
 SYMBOL TABLE SSA
+bool main::$0
+__constant char * const main::SCREEN = (char *)$400
+char main::i
+char main::i#0
+char main::i#1
+char main::i#2
+char main::i#3
+char main::j
+char main::j#0
+char main::j#1
+char main::j#2
+char main::j#3
 
 Adding number conversion cast (unumber) $a in main::$0 = main::i#2 < $a
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -62,6 +74,7 @@ Constant inlined main::j#0 = 'g'
 Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
+Calls in [main] to 
 
 Created 2 initial phi equivalence classes
 Coalesced [7] main::i#4 = main::i#1
@@ -91,6 +104,12 @@ main::@2: scope:[main]  from main::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char main::i
+char main::i#1 // 11.0
+char main::i#2 // 14.666666666666666
+char main::j
+char main::j#1 // 22.0
+char main::j#2 // 8.25
 
 Initial phi equivalence classes
 [ main::i#2 main::i#1 ]
@@ -98,22 +117,20 @@ Initial phi equivalence classes
 Complete equivalence classes
 [ main::i#2 main::i#1 ]
 [ main::j#2 main::j#1 ]
-Allocated zp[1]:2 [ main::j#2 main::j#1 ]
-Allocated zp[1]:3 [ main::i#2 main::i#1 ]
+Allocated to zp[1]:002 (0x02) [ main::j#2 main::j#1 ] // 30.25
+Allocated to zp[1]:003 (0x03) [ main::i#2 main::i#1 ] // 25.666666666666664
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:3 [ main::i#2 main::i#1 ] : zp[1]:3 , reg byte a , reg byte x , reg byte y , 
-Potential registers zp[1]:2 [ main::j#2 main::j#1 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:003 (0x03) [ main::i#2 main::i#1 ] : zp[1]:003 (0x03) , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ main::j#2 main::j#1 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [main] 30.25: zp[1]:2 [ main::j#2 main::j#1 ] 25.67: zp[1]:3 [ main::i#2 main::i#1 ] 
+Uplift Scope [main] 30.25: zp[1]:002 (0x02) [ main::j#2 main::j#1 ] 25.67: zp[1]:003 (0x03) [ main::i#2 main::i#1 ] 
 Uplift Scope [] 
 
 Uplifting [main] best 291 combination reg byte a [ main::j#2 main::j#1 ] reg byte x [ main::i#2 main::i#1 ] 
 Uplifting [] best 291 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Tests comma-separated declarations inside for()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="comma-decl-for.prg", type="prg", segments="Program"]
@@ -123,11 +140,22 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests comma-separated declarations inside for()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
   __b1_from_main:
     // [1] phi main::j#2 = 'g' [phi:main->main::@1#0] -- vbuaa=vbuc1 
@@ -160,7 +188,8 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -172,6 +201,13 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char * const main::SCREEN = (char *) 1024
+char main::i
+char main::i#1 // reg byte x 11.0
+char main::i#2 // reg byte x 14.666666666666666
+char main::j
+char main::j#1 // reg byte a 22.0
+char main::j#2 // reg byte a 8.25
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -179,8 +215,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 231
 
-  // File Comments
-// Tests comma-separated declarations inside for()
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="comma-decl-for.prg", type="prg", segments="Program"]
@@ -190,11 +224,22 @@ Score: 231
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Tests comma-separated declarations inside for()
+  // Global constants and variables
+  // constants
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
     .label SCREEN = $400
+    // variables
+    // variables-zero-page
     // [1] phi from main to main::@1 [phi:main->main::@1]
     // [1] phi main::j#2 = 'g' [phi:main->main::@1#0] -- vbuaa=vbuc1 
     lda #'g'
@@ -226,10 +271,17 @@ main: {
     // [1] phi main::i#2 = main::i#1 [phi:main::@2->main::@1#1] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char main::i#1 // reg byte x 11.0
+char main::i#2 // reg byte x 14.666666666666666
+char main::j#1 // reg byte a 22.0
+char main::j#2 // reg byte a 8.25
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+

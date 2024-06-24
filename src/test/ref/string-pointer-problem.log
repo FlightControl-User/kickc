@@ -49,6 +49,19 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char main::name[9] = "keyboard"
+__constant char *process_name = (char *)$400
+bool set_process_name::$0
+int set_process_name::j
+int set_process_name::j#0
+int set_process_name::j#1
+int set_process_name::j#2
+int set_process_name::j#3
+char *set_process_name::name
+char *set_process_name::name#0
+char *set_process_name::name#1
+char *set_process_name::name#2
+char *set_process_name::name#3
 
 Adding number conversion cast (snumber) $11 in set_process_name::$0 = set_process_name::j#2 < $11
 Successful SSA optimization PassNAddNumberTypeConversions
@@ -87,6 +100,7 @@ Adding NOP phi() at start of main::@1
 Adding NOP phi() at start of set_process_name
 CALL GRAPH
 Calls in [main] to set_process_name:1 
+Calls in [set_process_name] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [12] set_process_name::j#4 = set_process_name::j#1
@@ -126,6 +140,12 @@ set_process_name::@2: scope:[set_process_name]  from set_process_name::@1
 
 
 VARIABLE REGISTER WEIGHTS
+char *set_process_name::$1 // 101.0
+char *set_process_name::$2 // 202.0
+int set_process_name::j
+int set_process_name::j#1 // 202.0
+int set_process_name::j#2 // 101.0
+char *set_process_name::name
 
 Initial phi equivalence classes
 [ set_process_name::j#2 set_process_name::j#1 ]
@@ -135,31 +155,28 @@ Complete equivalence classes
 [ set_process_name::j#2 set_process_name::j#1 ]
 [ set_process_name::$1 ]
 [ set_process_name::$2 ]
-Allocated zp[2]:2 [ set_process_name::j#2 set_process_name::j#1 ]
-Allocated zp[2]:4 [ set_process_name::$2 ]
-Allocated zp[2]:6 [ set_process_name::$1 ]
+Allocated to zp[2]:002 (0x02) [ set_process_name::j#2 set_process_name::j#1 ] // 303.0
+Allocated to zp[2]:004 (0x04) [ set_process_name::$2 ] // 202.0
+Allocated to zp[2]:006 (0x06) [ set_process_name::$1 ] // 101.0
 REGISTER UPLIFT POTENTIAL REGISTERS
 Statement [5] if(set_process_name::j#2<$11) goto set_process_name::@2 [ set_process_name::j#2 ] ( set_process_name:1 [ set_process_name::j#2 ] { }  ) always clobbers reg byte a 
 Statement [7] set_process_name::$1 = main::name + set_process_name::j#2 [ set_process_name::j#2 set_process_name::$1 ] ( set_process_name:1 [ set_process_name::j#2 set_process_name::$1 ] { }  ) always clobbers reg byte a 
 Statement [8] set_process_name::$2 = process_name + set_process_name::j#2 [ set_process_name::j#2 set_process_name::$1 set_process_name::$2 ] ( set_process_name:1 [ set_process_name::j#2 set_process_name::$1 set_process_name::$2 ] { }  ) always clobbers reg byte a 
 Statement [9] *set_process_name::$2 = *set_process_name::$1 [ set_process_name::j#2 ] ( set_process_name:1 [ set_process_name::j#2 ] { }  ) always clobbers reg byte a reg byte y 
-Potential registers zp[2]:2 [ set_process_name::j#2 set_process_name::j#1 ] : zp[2]:2 , 
-Potential registers zp[2]:6 [ set_process_name::$1 ] : zp[2]:6 , 
-Potential registers zp[2]:4 [ set_process_name::$2 ] : zp[2]:4 , 
+Potential registers zp[2]:002 (0x02) [ set_process_name::j#2 set_process_name::j#1 ] : zp[2]:002 (0x02) , 
+Potential registers zp[2]:006 (0x06) [ set_process_name::$1 ] : zp[2]:006 (0x06) , 
+Potential registers zp[2]:004 (0x04) [ set_process_name::$2 ] : zp[2]:004 (0x04) , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [set_process_name] 303: zp[2]:2 [ set_process_name::j#2 set_process_name::j#1 ] 202: zp[2]:4 [ set_process_name::$2 ] 101: zp[2]:6 [ set_process_name::$1 ] 
+Uplift Scope [set_process_name] 303: zp[2]:002 (0x02) [ set_process_name::j#2 set_process_name::j#1 ] 202: zp[2]:004 (0x04) [ set_process_name::$2 ] 101: zp[2]:006 (0x06) [ set_process_name::$1 ] 
 Uplift Scope [main] 
 Uplift Scope [] 
 
-Uplifting [set_process_name] best 1051 combination zp[2]:2 [ set_process_name::j#2 set_process_name::j#1 ] zp[2]:4 [ set_process_name::$2 ] zp[2]:6 [ set_process_name::$1 ] 
+Uplifting [set_process_name] best 1051 combination zp[2]:002 (0x02) [ set_process_name::j#2 set_process_name::j#1 ] zp[2]:004 (0x04) [ set_process_name::$2 ] zp[2]:006 (0x06) [ set_process_name::$1 ] 
 Uplifting [main] best 1051 combination 
 Uplifting [] best 1051 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
-// Test adding integer index to a pointer that is a literal string
-// https://gitlab.com/camelot/kickc/issues/315
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-pointer-problem.prg", type="prg", segments="Program"]
@@ -169,11 +186,23 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test adding integer index to a pointer that is a literal string
+// https://gitlab.com/camelot/kickc/issues/315
+  // Global constants and variables
+  // constants
   .label process_name = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call set_process_name
     // [3] phi from main to set_process_name [phi:main->set_process_name]
   set_process_name_from_main:
@@ -187,10 +216,14 @@ main: {
     name: .text "keyboard"
     .byte 0
 }
+  // code segment
 .segment Code
   // set_process_name
 // void set_process_name(char *name)
 set_process_name: {
+    // constants
+    // variables
+    // variables-zero-page
     .label j = 2
     .label set_process_name__1 = 6
     .label set_process_name__2 = 4
@@ -252,7 +285,8 @@ set_process_name: {
     // [4] phi set_process_name::j#2 = set_process_name::j#1 [phi:set_process_name::@2->set_process_name::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __breturn
@@ -270,6 +304,14 @@ Removing instruction __b1_from___b2:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char main::name[9] = "keyboard"
+__constant char *process_name = (char *) 1024
+char *set_process_name::$1 // zp[2]:006 (0x06) 101.0
+char *set_process_name::$2 // zp[2]:004 (0x04) 202.0
+int set_process_name::j
+int set_process_name::j#1 // j zp[2]:002 (0x02) 202.0
+int set_process_name::j#2 // j zp[2]:002 (0x02) 101.0
+char *set_process_name::name
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -277,9 +319,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 948
 
-  // File Comments
-// Test adding integer index to a pointer that is a literal string
-// https://gitlab.com/camelot/kickc/issues/315
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="string-pointer-problem.prg", type="prg", segments="Program"]
@@ -289,11 +328,23 @@ Score: 948
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+// Test adding integer index to a pointer that is a literal string
+// https://gitlab.com/camelot/kickc/issues/315
+  // Global constants and variables
+  // constants
   .label process_name = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // set_process_name("keyboard")
     // [1] call set_process_name
     // [3] phi from main to set_process_name [phi:main->set_process_name]
@@ -306,10 +357,14 @@ main: {
     name: .text "keyboard"
     .byte 0
 }
+  // code segment
 .segment Code
   // set_process_name
 // void set_process_name(char *name)
 set_process_name: {
+    // constants
+    // variables
+    // variables-zero-page
     .label j = 2
     .label set_process_name__1 = 6
     .label set_process_name__2 = 4
@@ -368,13 +423,20 @@ set_process_name: {
     // [4] phi set_process_name::j#2 = set_process_name::j#1 [phi:set_process_name::@2->set_process_name::@1#0] -- register_copy 
     jmp __b1
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char *set_process_name::$1 // zp[2]:006 (0x06) 101.0
+char *set_process_name::$2 // zp[2]:004 (0x04) 202.0
+int set_process_name::j#1 // j zp[2]:002 (0x02) 202.0
+int set_process_name::j#2 // j zp[2]:002 (0x02) 101.0
 
-zp[2]:2 [ set_process_name::j#2 set_process_name::j#1 ]
-zp[2]:6 [ set_process_name::$1 ]
-zp[2]:4 [ set_process_name::$2 ]
+zp[2]:002 (0x02) [ set_process_name::j#2 set_process_name::j#1 ]
+zp[2]:006 (0x06) [ set_process_name::$1 ]
+zp[2]:004 (0x04) [ set_process_name::$2 ]
 
 Maximum zeropage register consumed: 6 (0x6)
+
+

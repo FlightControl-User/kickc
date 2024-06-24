@@ -83,6 +83,50 @@ __start::@return: scope:[__start]  from __start::@2
   to:@return
 
 SYMBOL TABLE SSA
+__constant char *SCREEN = (char *)$400
+char ch
+char ch#0
+char ch#1
+char ch#10
+char ch#11
+char ch#12
+char ch#13
+char ch#14
+char ch#15
+char ch#16
+char ch#17
+char ch#18
+char ch#19
+char ch#2
+char ch#3
+char ch#4
+char ch#5
+char ch#6
+char ch#7
+char ch#8
+char ch#9
+char line
+char line#0
+char line#1
+char line#10
+char line#11
+char line#12
+char line#13
+char line#14
+char line#15
+char line#16
+char line#17
+char line#18
+char line#2
+char line#3
+char line#4
+char line#5
+char line#6
+char line#7
+char line#8
+char line#9
+number ln::$0
+char *main::$3
 
 Adding number conversion cast (unumber) $28 in main::$3 = SCREEN + $28
 Adding number conversion cast (unumber) 2 in ln::$0 = line#13 + 2
@@ -140,6 +184,7 @@ Successful SSA optimization Pass2ConstantInlining
 Adding NOP phi() at start of main
 CALL GRAPH
 Calls in [main] to ln:1 ln:3 ln:5 
+Calls in [ln] to 
 
 Created 1 initial phi equivalence classes
 Coalesced [2] line#19 = line#14
@@ -183,17 +228,21 @@ ln::@return: scope:[ln]  from ln
 
 
 VARIABLE REGISTER WEIGHTS
+char ch
+char line
+char line#13 // 15.0
+char line#14 // 2.375
 
 Initial phi equivalence classes
 [ line#13 line#14 ]
 Complete equivalence classes
 [ line#13 line#14 ]
-Allocated zp[1]:2 [ line#13 line#14 ]
+Allocated to zp[1]:002 (0x02) [ line#13 line#14 ] // 17.375
 REGISTER UPLIFT POTENTIAL REGISTERS
-Potential registers zp[1]:2 [ line#13 line#14 ] : zp[1]:2 , reg byte a , reg byte x , reg byte y , 
+Potential registers zp[1]:002 (0x02) [ line#13 line#14 ] : zp[1]:002 (0x02) , reg byte a , reg byte x , reg byte y , 
 
 REGISTER UPLIFT SCOPES
-Uplift Scope [] 17.38: zp[1]:2 [ line#13 line#14 ] 
+Uplift Scope [] 17.38: zp[1]:002 (0x02) [ line#13 line#14 ] 
 Uplift Scope [main] 
 Uplift Scope [ln] 
 
@@ -202,7 +251,6 @@ Uplifting [main] best 59 combination
 Uplifting [ln] best 59 combination 
 
 ASSEMBLER BEFORE OPTIMIZATION
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="print-problem.prg", type="prg", segments="Program"]
@@ -212,11 +260,21 @@ ASSEMBLER BEFORE OPTIMIZATION
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // [1] call ln
     // [9] phi from main to ln [phi:main->ln]
   ln_from_main:
@@ -256,8 +314,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // ln
+// void ln()
 ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // [10] line#14 = line#13 + 2 -- vbuaa=vbuaa_plus_2 
     clc
     adc #2
@@ -267,7 +331,8 @@ ln: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 ASSEMBLER OPTIMIZATIONS
 Removing instruction jmp __b1
@@ -290,6 +355,11 @@ Removing instruction __breturn:
 Succesful ASM optimization Pass5UnusedLabelElimination
 
 FINAL SYMBOL TABLE
+__constant char *SCREEN = (char *) 1024
+char ch
+char line
+char line#13 // reg byte a 15.0
+char line#14 // reg byte a 2.375
 
 
 Maximum zeropage register consumed: 0 (0x0)
@@ -297,7 +367,6 @@ Maximum zeropage register consumed: 0 (0x0)
 FINAL ASSEMBLER
 Score: 44
 
-  // File Comments
   // Upstart
   // Commodore 64 PRG executable file
 .file [name="print-problem.prg", type="prg", segments="Program"]
@@ -307,11 +376,21 @@ Score: 44
 .segmentdef Data [startAfter="Code"]
 .segment Basic
 :BasicUpstart(main)
-  // Global Constants & labels
+  // start-assembler
+  // File Comments
+  // Global constants and variables
+  // constants
   .label SCREEN = $400
+  // variables
+  // variables-zero-page
+  // code segment
 .segment Code
   // main
+// void main()
 main: {
+    // constants
+    // variables
+    // variables-zero-page
     // ln()
     // [1] call ln
     // [9] phi from main to ln [phi:main->ln]
@@ -344,8 +423,14 @@ main: {
     // [8] return 
     rts
 }
+  // code segment
+.segment Code
   // ln
+// void ln()
 ln: {
+    // constants
+    // variables
+    // variables-zero-page
     // line + $2
     // [10] line#14 = line#13 + 2 -- vbuaa=vbuaa_plus_2 
     clc
@@ -355,10 +440,15 @@ ln: {
     // [11] return 
     rts
 }
-  // File Data
+  // File Data Internal or Ignore
+  // end-assembler
 
 
 ZERO PAGE TABLE
+char line#13 // reg byte a 15.0
+char line#14 // reg byte a 2.375
 
 
 Maximum zeropage register consumed: 0 (0x0)
+
+
