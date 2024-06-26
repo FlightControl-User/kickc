@@ -1123,13 +1123,13 @@ public class Pass4CodeGeneration {
                     ProgramScope scope = getScope();
                     Procedure toProcedure = scope.getProcedure(procedureRef);
                     Procedure fromProcedure = program.getProcedure(block); // We obtain from where the procedure is called, to validate the bank equality.
-                    RValue procedureRVal = call.getProcedureRVal();
+//                    RValue procedureRVal = call.getProcedureRVal();
                     // Same as PHI
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
-//                    if (Bank.CallingDistance.FAR.equals(callingDistance)) {
-////                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
-//                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
-//                    } else {
+                    if (Bank.CallingDistance.FAR.equals(callingDistance)) {
+//                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
+                        throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
+                    } else {
                         if (toProcedure.getAsmLibrary() == null) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
@@ -1141,8 +1141,8 @@ public class Pass4CodeGeneration {
                             //asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getLibrary() + "." + call.getProcedure().getFullName(), false);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
-//                    }
-//                    RValue procedureRVal = call.getProcedureRVal();
+                    }
+                    RValue procedureRVal = call.getProcedureRVal();
                     if (!(procedureRVal instanceof ProcedureRef)) {
                         asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                     }

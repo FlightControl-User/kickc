@@ -433,7 +433,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testInlineAsmUsesProblem2() throws IOException {
-      compileAndCompare("inline-asm-uses-problem-2.c");
+      assertError("inline-asm-uses-problem-2.c", "This zero page variable is conflicting with an already allocated zero page address", false);
    }
 
    @Test
@@ -448,7 +448,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testZpReserveCoalesceProblem() throws IOException {
-      compileAndCompare("zp-reserve-coalesce-problem.c");
+      assertError("zp-reserve-coalesce-problem.c", "This zero page variable is conflicting", false);
    }
 
    @Test
@@ -2235,7 +2235,7 @@ public class TestProgramsFast extends TestPrograms {
 
    @Test
    public void testEnumErr0() throws IOException {
-      assertError("enum-err-0.c", "Multiple assignments to variable");
+      assertError("enum-err-0.c", "Symbol already declared");
    }
 
    @Test

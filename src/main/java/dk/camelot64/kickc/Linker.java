@@ -243,7 +243,7 @@ public class Linker {
                     allocatedZps.add(address + i);
                 }
             } else {
-                getLog().append("This zero page variable is conflicting with an other hardcoded zero page address in an other library: " + zpVariable.getFullLabel());
+                throw new CompileError("This zero page variable is conflicting with an already allocated zero page address in an other library: " + zpVariable.getFullLabel());
             }
         } else {
             throw new CompileError("This zero page variable does not have a hardcoded zero page address: " + zpVariable.getFullLabel());

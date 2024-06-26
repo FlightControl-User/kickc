@@ -146,9 +146,9 @@ plexSort: {
 
     // variables
 
-  .label nxt_y = 9
-  .label nxt_idx = $a
-  .label m = $b
+  .label nxt_y = $b
+  .label nxt_idx = $c
+  .label m = $d
     // [102] phi from plexSort to plexSort::@1 [phi:plexSort->plexSort::@1]
   // [102] phi plexSort::m#2 = 0 [phi:plexSort->plexSort::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -252,7 +252,7 @@ plexShowSprite: {
 
     // variables
 
-  .label plex_sprite_idx2 = $f
+  .label plex_sprite_idx2 = 9
     // [31] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 -- vbuz1=vbuz2_rol_1 
   lda.z plex_sprite_idx
   asl
@@ -377,7 +377,7 @@ init: {
 
     // variables
 
-  .label xp = $c
+  .label xp = $e
     // [56] *D011 = VICII_DEN|VICII_RSEL|3 -- _deref_pbuc1=vbuc2 
   lda #VICII_DEN|VICII_RSEL|3
   sta D011
@@ -484,7 +484,7 @@ plex_irq: {
 
     // variables
 
-  .label plex_irq__4 = $10
+  .label plex_irq__4 = $a
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
   // asm { sei  }
   sei
@@ -559,7 +559,7 @@ loop: {
 
     // variables
 
-  .label sin_idx = $e
+  .label sin_idx = $10
     // [80] phi from loop to loop::@1 [phi:loop->loop::@1]
   // [80] phi loop::sin_idx#6 = 0 [phi:loop->loop::@1#0] -- vbuz1=vbuc1 
   lda #0
