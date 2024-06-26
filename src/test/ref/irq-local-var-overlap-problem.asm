@@ -34,9 +34,9 @@ main: {
 
     // variables
 
-  .label i = 3
-  .label j = 4
-  .label k = 5
+  .label i = 7
+  .label j = 8
+  .label k = 9
     // asm { sei  }
   sei
   // [18] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
@@ -134,9 +134,9 @@ irq: {
 
     // variables
 
-  .label i = 7
-  .label j = 8
-  .label k = 9
+  .label i = 3
+  .label j = 4
+  .label k = 5
     // interrupt(isr_rom_min_c64_entry) -- isr_rom_min_c64_entry 
   // [0] *BG_COLOR = ++ *BG_COLOR -- _deref_pbuc1=_inc__deref_pbuc1 
   inc BG_COLOR
@@ -217,7 +217,7 @@ sub_main: {
 
     // variables
 
-  .label i = 2
+  .label i = 6
     // [53] phi from sub_main to sub_main::@1 [phi:sub_main->sub_main::@1]
   // [53] phi sub_main::i#6 = 0 [phi:sub_main->sub_main::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -283,7 +283,7 @@ sub_irq: {
 
     // variables
 
-  .label i = 6
+  .label i = 2
     // [39] phi from sub_irq to sub_irq::@1 [phi:sub_irq->sub_irq::@1]
   // [39] phi sub_irq::i#6 = 0 [phi:sub_irq->sub_irq::@1#0] -- vbuz1=vbuc1 
   lda #0
