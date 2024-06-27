@@ -1,9 +1,6 @@
 package dk.camelot64.kickc.linker;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Manages the collection of link libraries.
@@ -54,7 +51,7 @@ public class LinkLibraries {
      *
      * @return the set of all link libraries
      */
-    public Set<LinkLibrary> getLibraries() {
-        return new HashSet<>(libraries.values());
+    public List<LinkLibrary> getLibraries() {
+        return new ArrayList<>(libraries.values());
     }
 }

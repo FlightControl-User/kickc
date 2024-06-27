@@ -49,7 +49,7 @@ public class LinkGraph {
      */
     public Map<LinkProcedure, LinkNode> buildCallGraphsFromRootProcedures(List<LinkProcedure> rootProcedures) {
         Map<LinkProcedure, LinkNode> callGraphs = new HashMap<>();
-        Set<LinkProcedure> removeRootProcedures = new HashSet<>();
+        List<LinkProcedure> removeRootProcedures = new ArrayList<>();
         for(LinkProcedure rootProcedure : rootProcedures) {
             LinkNode rootNode = buildCallGraphRecursive(rootProcedure);
             if(rootNode != null && (rootProcedure.getLinkProcedureName().equals("main") || rootProcedure.getLinkProcedureName().equals("__start") || rootProcedure.isInterrupt()) )
@@ -151,19 +151,19 @@ public class LinkGraph {
         Queue<TraversalNode> queue = new LinkedList<>();
         LinkNode startNode = nodeMap.get(linkProcedure);
 
-        queue.add(new TraversalNode(startNode, new HashSet<>())); // Start the traversal with the root node
+        queue.add(new TraversalNode(startNode, new ArrayList<>())); // Start the traversal with the root node
 
         while (!queue.isEmpty()) {
             int levelSize = queue.size(); // Get the number of nodes at the current level
             LinkProcedures currentLevel = new LinkProcedures(program); // Create a new set for the current level
-            Set<LinkNode> currentLevelVisited = new HashSet<>(); // Track visited nodes at the current level
+            List<LinkNode> currentLevelVisited = new ArrayList<>(); // Track visited nodes at the current level
 
             for (int i = 0; i < levelSize; i++) {
                 TraversalNode traversalNode = queue.poll(); // Get the next node in the queue
                 assert traversalNode != null;
 
                 LinkNode currentNode = traversalNode.node;
-                Set<LinkNode> currentPath = traversalNode.path;
+                List<LinkNode> currentPath = traversalNode.path;
 
                 // The below is are important checks.
                 //   - currentNode should not be null and
@@ -177,7 +177,7 @@ public class LinkGraph {
                 // Add the child nodes to the queue if they haven't been visited in the current path
                 for (LinkNode calledNode : currentNode.getCalledProcedures()) {
                     if (!currentPath.contains(calledNode)) {
-                        Set<LinkNode> newPath = new HashSet<>(currentPath);
+                        List<LinkNode> newPath = new ArrayList<>(currentPath);
                         newPath.add(currentNode); // Add the current node to the path
                         queue.add(new TraversalNode(calledNode, newPath)); // Add the child node to the queue
                     }
@@ -198,7 +198,7 @@ public class LinkGraph {
         LinkNode node;
 
         /** The path of nodes leading to the current node. */
-        Set<LinkNode> path;
+        List<LinkNode> path;
 
         /**
          * Constructs a new TraversalNode with the specified node and path.
@@ -206,7 +206,7 @@ public class LinkGraph {
          * @param node the current node
          * @param path the path of nodes leading to the current node
          */
-        TraversalNode(LinkNode node, Set<LinkNode> path) {
+        TraversalNode(LinkNode node, List<LinkNode> path) {
             this.node = node;
             this.path = path;
         }

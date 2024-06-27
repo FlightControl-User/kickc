@@ -27,7 +27,7 @@ public class Linker {
 
     private static final int ZP_START = 0;
     private static final int ZP_END = 255;
-    private final Set<Integer> allocatedZps;
+    private final List<Integer> allocatedZps;
 
     /**
      * Constructs a new Linker instance with the specified program.
@@ -39,7 +39,7 @@ public class Linker {
         this.linkLibraries = new LinkLibraries();
         this.linkJson = new LinkJson(program);
         this.linkProcedures = new LinkProcedures(program);
-        this.allocatedZps = new HashSet<>();
+        this.allocatedZps = new ArrayList<>();
     }
 
     /**
@@ -104,7 +104,7 @@ public class Linker {
         int currentLevel = levels.size() - 1;
         for (LinkProcedures level : levels) {
             // Temporary zero-page usage set for the current level
-            Set<Integer> tempUsedZeroPages = new HashSet<>(allocatedZps);
+            List<Integer> tempUsedZeroPages = new ArrayList<>(allocatedZps);
             for (LinkLibrary linkLibrary : linkLibraries.getLibraries()) {
                 Map<Integer, Integer> linkLibraryZeroPageAllocations = allZeroPageAllocations.get(linkLibrary);
                 for (LinkProcedure proc : level.getLinkProcedures()) {
@@ -132,7 +132,7 @@ public class Linker {
      * @param linkLibraryZpAllocations the zero-page allocations for the link library
      * @param libraryZpsUsed           the temporary set of used zero pages for the current level
      */
-    private void updateZeroPageAllocationsForProcedure(LinkProcedure proc, Map<Integer, Integer> linkLibraryZpAllocations, Set<Integer> libraryZpsUsed) {
+    private void updateZeroPageAllocationsForProcedure(LinkProcedure proc, Map<Integer, Integer> linkLibraryZpAllocations, List<Integer> libraryZpsUsed) {
 
         // Iterate over each zero-page variable in the procedure
         for (LinkZeroPageVariable zpVariable : proc.getZeroPageVariables().getLinkZeroPageVariables().values()) {
@@ -182,7 +182,7 @@ public class Linker {
      * @param tempUsedZeroPages the temporary set of used zero pages
      * @return the starting address of the allocated zero-page memory
      */
-    private int findFreeZeroPage(int requiredBytes, Set<Integer> tempUsedZeroPages) {
+    private int findFreeZeroPage(int requiredBytes, List<Integer> tempUsedZeroPages) {
         for (int address = ZP_START; address + requiredBytes - 1 <= ZP_END; address++) {
             boolean isFree = true;
             for (int i = 0; i < requiredBytes; i++) {
@@ -216,7 +216,7 @@ public class Linker {
     private void allocateZeroPageVariable(LinkZeroPageVariable zpVariable) {
         if (!zpVariable.isHardcoded()) {
             int requiredBytes = zpVariable.getSize();
-            int address = findFreeZeroPage(requiredBytes, new HashSet<>());
+            int address = findFreeZeroPage(requiredBytes, new ArrayList<>());
             zpVariable.setAddress(address);
 
             // Mark the allocated addresses as used

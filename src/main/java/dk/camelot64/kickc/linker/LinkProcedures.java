@@ -3,9 +3,7 @@ package dk.camelot64.kickc.linker;
 import dk.camelot64.kickc.model.Program;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Manages the collection of link procedures.
@@ -92,9 +90,9 @@ public class LinkProcedures extends LinkBase {
      * @param procedureCalls the LinkProcedureCalls instance containing the procedure call information
      * @return the set of root procedures
      */
-    public Set<LinkProcedure> getRootProcedures(LinkProcedureCalls procedureCalls) {
-        Set<LinkProcedure> allProcedures = new HashSet<>(procedures);
-        Set<LinkProcedure> calledProcedures = new HashSet<>();
+    public List<LinkProcedure> getRootProcedures(LinkProcedureCalls procedureCalls) {
+        List<LinkProcedure> allProcedures = new ArrayList<>(procedures);
+        List<LinkProcedure> calledProcedures = new ArrayList<>();
 
         for (LinkProcedure caller : procedureCalls.getLinkProcedures()) {
             LinkProcedures called = procedureCalls.getProceduresCalled(caller);

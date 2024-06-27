@@ -156,7 +156,7 @@ public class LinkObjectFile extends LinkBase {
         JsonObjectBuilder jsonZPFields = Json.createObjectBuilder();
 
         Scope scope = program.getScope().getScope(scopeRef);
-        Set<String> added = new LinkedHashSet<>();
+        List<String> added = new ArrayList<>();
         Collection<Variable> scopeVars = scope.getAllVariables(false);
         for (Variable scopeVar : scopeVars) {
             Registers.Register register = scopeVar.getAllocation();
