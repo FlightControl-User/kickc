@@ -432,7 +432,7 @@ public class LinkObjectFile extends LinkBase {
                             throw new CompileError("Error parsing procedure calls. Called procedure not found: " + calledProcedureName + ", library =" + linkLibrary.getLibraryName() + "\n");
                         }
                     }
-                    procedureCalls.addProcedureCalls(callerProcedure, calledProcedures);
+                    procedureCalls.addProcedureCalls(callerProcedure.getLinkProcedureLibraryName(), calledProcedures);
                 } else {
                     throw new CompileError("Error parsing procedure calls. Caller procedure not found:" + procedureName + ", library =" + linkLibrary.getLibraryName() + "\n");
                 }

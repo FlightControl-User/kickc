@@ -463,20 +463,20 @@ public class Linker {
         }
 
         // Retrieve the set of procedures that are the root of a call graph (not called by anything).
-        List<LinkProcedure> rootProcedures = linkGraph.getRootProcedures();
+        List<LinkProcedure> rootProcedures = linkGraph.getRootProcedures(linkLibraries);
 
         // For this set, build the call graph(s), that is, return for each root procedure it's root Node.
         Map<LinkProcedure, LinkNode> callGraphs = linkGraph.buildCallGraphsFromRootProcedures(rootProcedures);
 
         // Get the flattened and levelled call graphs for all root procedures.
-        Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs = linkGraph.levelOrderTraversalRootProcedures(rootProcedures);
+        TreeMap<String, List<LinkProcedures>> levelledCallGraphs = linkGraph.levelOrderTraversalRootProcedures(rootProcedures);
 
         // Allocate the zero page addresses.
         allocateReservedZeroPages(); // Reserved zero page (using #pragma zp_reserve).
         allocateHardcodedZeroPages(); // Any variable on zero page that have hardcoded addresses (using __address directive).
         allocateGlobalVariablesZeroPages(); // All global variables on zero page.
 
-        // Log thee allocated zero page addresses.
+        // Log the allocated zero page addresses.
         logGlobalZeroPageUsage();
 
 
