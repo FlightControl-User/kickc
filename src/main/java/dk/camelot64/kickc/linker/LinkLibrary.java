@@ -21,8 +21,8 @@ public class LinkLibrary extends LinkBase {
     /** The procedures for the link library. */
     private LinkProcedures linkProcedures;
 
-    /** The reserved zero page within the link library. */
-    private LinkZeroPageAddresses linkReservedZpAddresses;
+    /** The reserved zero-page within the link library. */
+    private LinkZpAddresses linkReservedZpAddresses;
 
     /** The resources contained in the library to be copied
      * These resources are bound to the link library.
@@ -82,12 +82,12 @@ public class LinkLibrary extends LinkBase {
     }
 
     /**
-     * Gets the list of zero pages for the link library.
+     * Gets the list of zero-pages for the link library.
      *
-     * @return the list of zero pages for the link library.
+     * @return the list of zero-pages for the link library.
      */
-    public Collection<LinkZeroPageVariable> getLinkGlobalsZeroPages() {
-        return linkGlobals.getLinkZeroPages().getLinkZeroPageVariables().values();
+    public Collection<LinkZpVariable> getLinkGlobalsZpVariables() {
+        return linkGlobals.getLinkZpVariables().getLinkZpVariables().values();
     }
 
 
@@ -111,20 +111,20 @@ public class LinkLibrary extends LinkBase {
         this.linkProcedures = linkProcedures;
     }
 
-    /** Gets the reserved zero page addresses for the link library.
+    /** Gets the reserved zero-page addresses for the link library.
      *
-     * @return the reserved zero page addresses for the link libray.
+     * @return the reserved zero-page addresses for the link libray.
      */
-    public LinkZeroPageAddresses getLinkReservedZpAddresses() {
+    public LinkZpAddresses getLinkReservedZpAddresses() {
         return linkReservedZpAddresses;
     }
 
     /**
-     * Sets the reserved zero page addresses for the link library.
+     * Sets the reserved zero-page addresses for the link library.
      *
-     * @param linkReservedZpAddresses the reserved zero page addresses.
+     * @param linkReservedZpAddresses the reserved zero-page addresses.
      */
-    public void setLinkReservedZpAddresses(LinkZeroPageAddresses linkReservedZpAddresses) {
+    public void setLinkReservedZpAddresses(LinkZpAddresses linkReservedZpAddresses) {
         this.linkReservedZpAddresses = linkReservedZpAddresses;
     }
 

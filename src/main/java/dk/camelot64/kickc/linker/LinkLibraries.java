@@ -9,7 +9,7 @@ import java.util.*;
 public class LinkLibraries {
 
     /** A map of library names to their corresponding link libraries. */
-    private Map<String, LinkLibrary> libraries;
+    private final Map<String, LinkLibrary> libraries;
 
     /**
      * Constructs a new LinkLibraries instance.

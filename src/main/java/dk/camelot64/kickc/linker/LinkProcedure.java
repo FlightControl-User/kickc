@@ -2,42 +2,42 @@ package dk.camelot64.kickc.linker;
 
 /**
  * Represents a procedure in the linker.
- * This class manages the attributes and zero page information for a procedure.
+ * This class manages the attributes and zero-page information for a procedure.
  */
 public class LinkProcedure {
 
     /** The name of the procedure. */
-    String linkProcedureName;
+    private final String linkProcedureName;
 
     /** The name of the library containing the procedure. */
-    String linkLibraryName;
+    private final String linkLibraryName;
 
     /** Indicates whether the procedure is exported. */
-    boolean exported;
+    private boolean exported;
 
     /** Indicates whether the procedure hosts an interrupt routine */
-    boolean interrupt;
+    private boolean interrupt;
 
     /** The allocated level of the procedure. */
-    int allocatedLevel;
+    private int allocatedLevel;
 
-    /** The zero page variables, which are parameters, local values, and return values for the procedure using zero page. */
-    LinkZeroPageVariables zpVariables;
+    /** The zero-page variables, which are parameters, local values, and return values for the procedure using zero-page. */
+    private LinkZpVariables zpVariables;
 
     /** The assembly code to be executed at the beginning of the procedure. */
-    String asmBegin;
+    private String asmBegin;
 
     /** The assembly constants used in the procedure. */
-    String asmConstants;
+    private String asmConstants;
 
     /** The assembly variables used in the procedure. */
-    String asmVariables;
+    private String asmVariables;
 
     /** The assembly code to be executed at the end of the procedure. */
-    String asmEnd;
+    private String asmEnd;
 
     /** Indicates whether the procedure is called. */
-    boolean called;
+    private boolean called;
 
     /**
      * Constructs a new LinkProcedure instance with the specified name, library name, and export status.
@@ -48,7 +48,7 @@ public class LinkProcedure {
     public LinkProcedure(String procedureName, String libraryName) {
         this.linkProcedureName = procedureName;
         this.linkLibraryName = libraryName;
-        zpVariables = new LinkZeroPageVariables();
+        zpVariables = new LinkZpVariables();
         this.exported = false;
         this.interrupt = false;
         allocatedLevel = -1;
@@ -74,55 +74,55 @@ public class LinkProcedure {
     }
 
     /**
-     * Adds a zero page variable to this procedure.
+     * Adds a zero-page variable to this procedure.
      *
-     * @param label the label of the zero page variable
-     * @param zpVariable the zero page variable to add
+     * @param label the label of the zero-page variable
+     * @param zpVariable the zero-page variable to add
      */
-    public void addZeroPageVariable(String label, LinkZeroPageVariable zpVariable) {
-        zpVariables.addLinkZeroPageVariable(label, zpVariable);
+    public void addZpVariable(String label, LinkZpVariable zpVariable) {
+        zpVariables.addLinkZpVariable(label, zpVariable);
     }
 
     /**
-     * Updates a zero page variable for this procedure.
+     * Updates a zero-page variable for this procedure.
      *
-     * @param oldZpVariable the old zero page variable to be replaced.
-     * @param address the address of the zero page variable
+     * @param oldZpVariable the old zero-page variable to be replaced.
+     * @param address the address of the zero-page variable
      */
-    public void updateZeroPageVariableAddress(LinkZeroPageVariable oldZpVariable, int address) {
+    public void updateZpVariableAddress(LinkZpVariable oldZpVariable, int address) {
         int size = oldZpVariable.getSize();
         boolean hardcoded = oldZpVariable.isHardcoded();
         LinkLibrary oldZpVariableLinkLibrary = oldZpVariable.getLinkLibrary();
         String oldZpVariableLabel = oldZpVariable.getLabel();
-        LinkZeroPageVariable newZpVariable = new LinkZeroPageVariable(oldZpVariableLinkLibrary, oldZpVariableLabel, address, size, hardcoded);
-        addZeroPageVariable(oldZpVariableLabel, newZpVariable);
+        LinkZpVariable newZpVariable = new LinkZpVariable(oldZpVariableLinkLibrary, oldZpVariableLabel, address, size, hardcoded);
+        addZpVariable(oldZpVariableLabel, newZpVariable);
     }
 
     /**
-     * Sets the zero page variables for this procedure.
+     * Sets the zero-page variables for this procedure.
      *
-     * @param linkZpVariables the zero page variables to set
+     * @param linkZpVariables the zero-page variables to set
      */
-    public void setZeroPageVariables(LinkZeroPageVariables linkZpVariables) {
+    public void setZpVariables(LinkZpVariables linkZpVariables) {
         this.zpVariables = linkZpVariables;
     }
 
     /**
-     * Gets a zero page variable by its label.
+     * Gets a zero-page variable by its label.
      *
-     * @param linkZpVariableLabel the label of the zero page variable
-     * @return the zero page variable with the specified label
+     * @param linkZpVariableLabel the label of the zero-page variable
+     * @return the zero-page variable with the specified label
      */
-    public LinkZeroPageVariable getZeroPageVariable(String linkZpVariableLabel) {
-        return this.zpVariables.getLinkZeroPage(linkZpVariableLabel);
+    public LinkZpVariable getZpVariable(String linkZpVariableLabel) {
+        return this.zpVariables.getLinkZpVariable(linkZpVariableLabel);
     }
 
     /**
-     * Gets the zero page variables for this procedure.
+     * Gets the zero-page variables for this procedure.
      *
-     * @return the zero page variables
+     * @return the zero-page variables
      */
-    public LinkZeroPageVariables getZeroPageVariables() {
+    public LinkZpVariables getZpVariables() {
         return zpVariables;
     }
 
@@ -306,12 +306,12 @@ public class LinkProcedure {
     /**
      * Returns a string representation of the link procedure.
      *
-     * @return the full name of the procedure including the library name and zero page information
+     * @return the full name of the procedure including the library name and zero-page information
      */
     @Override
     public String toString() {
         return (linkLibraryName != null ? (linkLibraryName + ".") : "") + linkProcedureName +
                 " " +
-                getZeroPageVariables().toString();
+                getZpVariables().toString();
     }
 }

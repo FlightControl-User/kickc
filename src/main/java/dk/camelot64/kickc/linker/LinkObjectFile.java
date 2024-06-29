@@ -21,23 +21,14 @@ import java.util.*;
  */
 public class LinkObjectFile extends LinkBase {
 
-    /** The current scope reference. */
-    ScopeRef currentScope = ScopeRef.ROOT;
-
     /** The path to the object file. */
-    Path objectFile;
-
-    /** The JSON reader for reading the object file. */
-    JsonReader jsonReader;
+    private final Path objectFile;
 
     /** The JSON object read from the object file. */
-    JsonObject jsonReadObject;
+    private JsonObject jsonReadObject;
 
     /** The JSON object builder for creating the object file. */
-    JsonObjectBuilder objectFileBuilder;
-
-    /** The JSON object builder for creating the procedures section. */
-    JsonObjectBuilder proceduresBuilder;
+    private final JsonObjectBuilder objectFileBuilder;
 
     /**
      * Constructs a new LinkObjectFile instance with the specified program and object file path.
@@ -48,7 +39,6 @@ public class LinkObjectFile extends LinkBase {
     public LinkObjectFile(Program program, Path objectFile) {
         super(program);
         this.objectFile = objectFile;
-        this.proceduresBuilder = Json.createObjectBuilder();
         this.objectFileBuilder = Json.createObjectBuilder();
     }
 
@@ -57,7 +47,6 @@ public class LinkObjectFile extends LinkBase {
      */
     public void addTargetPlatform() {
         final JsonObjectBuilder jsonPlatformBuilder = Json.createObjectBuilder();
-        final JsonArrayBuilder jsonZPBuilder = Json.createArrayBuilder();
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
         jsonPlatformBuilder.add("platform", targetPlatform.getName());
@@ -96,64 +85,23 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
-     * Generates the JSON object for the live range equivalence classes.
+     * Generates the JSON object for the reserved zero-page within the object file.
      *
-     * @return the JSON object builder for the live range equivalence classes
+     * @return the JSON object builder for the reserved zero-page.
      */
-    public JsonObjectBuilder jsonLiveRangeEquivalenceClasses() {
-        JsonObjectBuilder jsonLrecBuilder = Json.createObjectBuilder();
-
-        LiveRangeEquivalenceClassSet liveRangeEquivalenceClassSet = program.getLiveRangeEquivalenceClassSet();
-        if (liveRangeEquivalenceClassSet != null) {
-            for (LiveRangeEquivalenceClass liveRangeEquivalenceClass : liveRangeEquivalenceClassSet.getEquivalenceClasses()) {
-                Registers.Register register = liveRangeEquivalenceClass.getRegister();
-                if (register != null && Registers.RegisterType.ZP_MEM == register.getType()) {
-                    List<VariableRef> lrecVarsRef = liveRangeEquivalenceClass.getVariables();
-                    Map<String, ArrayList<String>> procedureVars = new HashMap<>();
-                    JsonObjectBuilder jsonProcedureBuilder = Json.createObjectBuilder();
-                    for (VariableRef variableRef : lrecVarsRef) {
-                        String procedureName = variableRef.getScopeNames();
-                        if (procedureVars.get(procedureName) == null) {
-                            procedureVars.put(procedureName, new ArrayList<>());
-                        }
-                        ArrayList<String> fieldList = procedureVars.get(procedureName);
-                        String fieldName = variableRef.getLocalNameUnversioned();
-                        if (!fieldList.contains(fieldName))
-                            fieldList.add(fieldName);
-                    }
-                    for (String procedureName : procedureVars.keySet()) {
-                        JsonArrayBuilder jsonLrecArray = Json.createArrayBuilder();
-                        for (String fieldName : procedureVars.get(procedureName)) {
-                            jsonLrecArray.add(AsmFormat.asmFix2(fieldName, procedureName));
-                        }
-                        jsonProcedureBuilder.add(procedureName, jsonLrecArray);
-                    }
-                    Integer ZP = ((Registers.RegisterZpMem) register).getZp();
-                    jsonLrecBuilder.add(ZP.toString(), jsonProcedureBuilder);
-                }
-            }
-        }
-        return jsonLrecBuilder;
-    }
-
-    /**
-     * Generates the JSON object for the reserved zero page within the object file.
-     *
-     * @return the JSON object builder for the reserved zero page.
-     */
-    public JsonArrayBuilder jsonZeroPageReserved() {
+    public JsonArrayBuilder jsonZpReserved() {
         return Json.createArrayBuilder(program.getReservedZps());
     }
 
     /**
-     * Generates the JSON object for the zero page variables in the specified scope.
+     * Generates the JSON object for the zero-page variables in the specified scope.
      *
      * @param scopeRef the reference to the scope
-     * @return the JSON object builder for the zero page variables
+     * @return the JSON object builder for the zero-page variables
      */
-    public JsonObjectBuilder jsonScopeZeroPageUsage(ScopeRef scopeRef) {
-        JsonObjectBuilder jsonZPBuilder = Json.createObjectBuilder();
-        JsonObjectBuilder jsonZPFields = Json.createObjectBuilder();
+    public JsonObjectBuilder jsonScopeZpUsage(ScopeRef scopeRef) {
+        JsonObjectBuilder jsonZpBuilder = Json.createObjectBuilder();
+        JsonObjectBuilder jsonZpFields = Json.createObjectBuilder();
 
         Scope scope = program.getScope().getScope(scopeRef);
         List<String> added = new ArrayList<>();
@@ -170,14 +118,14 @@ public class LinkObjectFile extends LinkBase {
                         jsonZpProperties.add(registerZp.getZp());
                         jsonZpProperties.add(registerZp.getBytes());
                         jsonZpProperties.add(register.isAddressHardcoded());
-                        jsonZPFields.add(asmName.replace("$", scopeVar.getScope().getLocalName() + "__"), jsonZpProperties);
+                        jsonZpFields.add(asmName.replace("$", scopeVar.getScope().getLocalName() + "__"), jsonZpProperties);
                     }
                 }
             }
         }
 
-        jsonZPBuilder.add("zp_fields", jsonZPFields);
-        return jsonZPBuilder;
+        jsonZpBuilder.add("zp_fields", jsonZpFields);
+        return jsonZpBuilder;
     }
 
     /**
@@ -217,18 +165,10 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
-     * Adds reserved zero page to the JSON object.
+     * Adds reserved zero-page to the JSON object.
      */
     public void addReservedZps() {
-        objectFileBuilder.add("zp_reserved", jsonZeroPageReserved());
-    }
-
-
-    /**
-     * Adds the live range equivalence classes to the JSON object.
-     */
-    public void addLiveRangeEquivalenceClasses() {
-        objectFileBuilder.add("LREC", jsonLiveRangeEquivalenceClasses());
+        objectFileBuilder.add("zp_reserved", jsonZpReserved());
     }
 
     /**
@@ -245,7 +185,7 @@ public class LinkObjectFile extends LinkBase {
 
         JsonObjectBuilder zpBuilder = Json.createObjectBuilder();
 
-        zpBuilder.add("zp", jsonScopeZeroPageUsage(ScopeRef.ROOT));
+        zpBuilder.add("zp", jsonScopeZpUsage(ScopeRef.ROOT));
         if (asmChunksBegin != null)
             zpBuilder.add("asm_begin", asmChunksBegin.toString());
         if (asmChunkConstants != null)
@@ -264,7 +204,7 @@ public class LinkObjectFile extends LinkBase {
      * @param scopeRef the reference to the scope of the procedure
      * @param procedure the procedure to add
      */
-    public void addProcedure(AsmProgram asm, ScopeRef scopeRef, Procedure procedure) {
+    public void addProcedure(JsonObjectBuilder proceduresBuilder, AsmProgram asm, ScopeRef scopeRef, Procedure procedure) {
         AsmChunks asmChunksProcedure = new AsmChunks(asm.getChunks()).getChunksScope(scopeRef);
         AsmChunks asmChunksBegin = asmChunksProcedure.getChunksTillSource("constants");
         AsmChunk asmChunkConstants = asmChunksProcedure.getChunkSource("constants");
@@ -272,7 +212,7 @@ public class LinkObjectFile extends LinkBase {
         AsmChunks asmChunksEnd = asmChunksProcedure.getChunksFromSourceExclusive("variables-zero-page");
 
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
-        procedureBuilder.add("zp", jsonScopeZeroPageUsage(scopeRef));
+        procedureBuilder.add("zp", jsonScopeZpUsage(scopeRef));
         procedureBuilder.add("exported", procedure.isAsmExportLibrary());
         if(procedure.getInterruptType() != null)
             procedureBuilder.add("interrupt", procedure.getInterruptType() != null);
@@ -293,9 +233,10 @@ public class LinkObjectFile extends LinkBase {
      * @param asm the assembly program
      */
     private void addProcedures(AsmProgram asm) {
+        JsonObjectBuilder proceduresBuilder = Json.createObjectBuilder();
         for (Procedure procedure : program.getScope().getAllProcedures(false)) {
             if (!procedure.isDeclaredExtern())
-                addProcedure(asm, procedure.getRef(), procedure);
+                addProcedure(proceduresBuilder, asm, procedure.getRef(), procedure);
         }
         objectFileBuilder.add("procedures", proceduresBuilder);
     }
@@ -351,19 +292,6 @@ public class LinkObjectFile extends LinkBase {
             return new LinkLibrary(jsonReadObject.getString("library", null), program);
         } catch (CompileError | JsonParsingException e) {
             throw new CompileError("Error parsing target platform " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
-        }
-    }
-
-    /**
-     * Parses the initialization code from the JSON object.
-     *
-     * @return the link initialization code
-     */
-    public LinkInit parseInit() {
-        try {
-            return new LinkInit(jsonReadObject.getString("asm_init", null));
-        } catch (CompileError | JsonParsingException e) {
-            throw new CompileError("Error parsing init section " + objectFile.toFile().getAbsolutePath() + "\n" + e.getMessage());
         }
     }
 
@@ -444,29 +372,29 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
-     * Parses the zero page variables from the JSON object.
+     * Parses the zero-page variables from the JSON object.
      *
-     * @param jsonZp the JSON object for zero page variables
-     * @return the link zero pages
+     * @param jsonZp the JSON object for zero-page variables
+     * @return the link zero-pages
      */
-    public LinkZeroPageVariables parseZpFields(JsonObject jsonZp, LinkLibrary linkLibrary) {
-        LinkZeroPageVariables linkZeroPageVariables = new LinkZeroPageVariables();
+    public LinkZpVariables parseZpFields(JsonObject jsonZp, LinkLibrary linkLibrary) {
+        LinkZpVariables linkZpVariables = new LinkZpVariables();
         final JsonObject jsonZpFields = jsonZp.getJsonObject("zp_fields");
         for (String zpName : jsonZpFields.keySet()) {
             JsonArray jsonZpProperties = jsonZpFields.getJsonArray(zpName);
             int address = jsonZpProperties.getInt(0);
             int bytes = jsonZpProperties.getInt(1);
             boolean hardcoded = jsonZpProperties.getBoolean(2);
-            linkZeroPageVariables.addLinkZeroPageVariable(zpName, new LinkZeroPageVariable(linkLibrary, zpName, address, bytes, hardcoded));
+            linkZpVariables.addLinkZpVariable(zpName, new LinkZpVariable(linkLibrary, zpName, address, bytes, hardcoded));
         }
-        return linkZeroPageVariables;
+        return linkZpVariables;
     }
 
     /**
-     * Parses reserved zero page
+     * Parses reserved zero-page
      */
-    private LinkZeroPageAddresses parseZeroPageAddresses(JsonArray jsonZpAddresses) {
-        LinkZeroPageAddresses linkZpAddresses = new LinkZeroPageAddresses();
+    private LinkZpAddresses parseZpAddresses(JsonArray jsonZpAddresses) {
+        LinkZpAddresses linkZpAddresses = new LinkZpAddresses();
         for(int i = 0; i < jsonZpAddresses.size(); i++) {
             linkZpAddresses.addLinkZpAddress(jsonZpAddresses.getInt(i));
         }
@@ -474,12 +402,12 @@ public class LinkObjectFile extends LinkBase {
     }
 
     /**
-     * Returns the reserved zero page addresses from the zp_reserved json array.
-     * @return the link  reserved zero page addresses
+     * Returns the reserved zero-page addresses from the zp_reserved json array.
+     * @return the link  reserved zero-page addresses
      */
-    public LinkZeroPageAddresses parseReservedZeroPageAddresses() {
+    public LinkZpAddresses parseReservedZpAddresses() {
         final JsonArray jsonReservedZpAddresses = jsonReadObject.getJsonArray("zp_reserved");
-        return parseZeroPageAddresses(jsonReservedZpAddresses);
+        return parseZpAddresses(jsonReservedZpAddresses);
     }
 
     /**
@@ -502,7 +430,7 @@ public class LinkObjectFile extends LinkBase {
                 linkProcedure.setInterrupt(isInterrupt);
 
                 final JsonObject jsonZp = jsonProcedure.getJsonObject("zp");
-                linkProcedure.setZeroPageVariables(parseZpFields(jsonZp, linkLibrary));
+                linkProcedure.setZpVariables(parseZpFields(jsonZp, linkLibrary));
 
                 linkProcedure.setAsmBegin(jsonProcedure.getString("asm_begin", ""));
                 linkProcedure.setAsmConstants(jsonProcedure.getString("asm_constants", ""));
@@ -529,7 +457,7 @@ public class LinkObjectFile extends LinkBase {
             final JsonObject jsonGlobals = jsonReadObject.getJsonObject("globals");
 
             final JsonObject jsonZp = jsonGlobals.getJsonObject("zp");
-            globals.setLinkZeroPages(parseZpFields(jsonZp, linkLibrary));
+            globals.setLinkZpVariables(parseZpFields(jsonZp, linkLibrary));
 
             globals.setAsmBegin(jsonGlobals.getString("asm_begin", ""));
             globals.setAsmConstants(jsonGlobals.getString("asm_constants", ""));
@@ -566,7 +494,7 @@ public class LinkObjectFile extends LinkBase {
         try {
             File objectFileFound = SourceLoader.loadFile(objectFile.toFile().toString(), null, null);
             if (objectFileFound != null) {
-                jsonReader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)));
+                JsonReader jsonReader = Json.createReader(new BufferedInputStream(new FileInputStream(objectFileFound)));
                 jsonReadObject = jsonReader.readObject();
             } else {
                 throw new CompileError("Error object file not found! " + objectFile.toFile().getName() + "\n");

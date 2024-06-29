@@ -16,7 +16,7 @@ public class LinkGraph {
     private final LinkProcedureCalls procedureCalls;
 
     /** A map of procedures to their corresponding nodes in the call graph. */
-    private Map<LinkProcedure, LinkNode> nodeMap;
+    private final Map<LinkProcedure, LinkProcedureNode> nodeMap;
 
     /**
      * Constructs a new LinkGraph instance with the specified program and libraries.
@@ -47,11 +47,11 @@ public class LinkGraph {
      * @param rootProcedures the set of root procedures to start building the call graph from
      * @return the map of root nodes having each a the call graph, indexed by the root procedures.
      */
-    public Map<LinkProcedure, LinkNode> buildCallGraphsFromRootProcedures(List<LinkProcedure> rootProcedures) {
-        Map<LinkProcedure, LinkNode> callGraphs = new HashMap<>();
+    public Map<LinkProcedure, LinkProcedureNode> buildCallGraphsFromRootProcedures(List<LinkProcedure> rootProcedures) {
+        Map<LinkProcedure, LinkProcedureNode> callGraphs = new HashMap<>();
         List<LinkProcedure> removeRootProcedures = new ArrayList<>();
         for(LinkProcedure rootProcedure : rootProcedures) {
-            LinkNode rootNode = buildCallGraphRecursive(rootProcedure);
+            LinkProcedureNode rootNode = buildCallGraphRecursive(rootProcedure);
             if(rootNode != null && (rootProcedure.getLinkProcedureName().equals("main") || rootProcedure.getLinkProcedureName().equals("__start") || rootProcedure.isInterrupt()) )
                 callGraphs.put(rootProcedure, rootNode);
             else
@@ -67,7 +67,7 @@ public class LinkGraph {
      * @param linkProcedure the procedure to build the call graph for
      * @return the node representing the procedure in the call graph
      */
-    private LinkNode buildCallGraphRecursive(LinkProcedure linkProcedure) {
+    private LinkProcedureNode buildCallGraphRecursive(LinkProcedure linkProcedure) {
         // Check if the procedure is already in the node map
         if (nodeMap.containsKey(linkProcedure)) {
             return nodeMap.get(linkProcedure);
@@ -76,7 +76,7 @@ public class LinkGraph {
         // If the procedure is not null, add it to the node map
         if(linkProcedure != null) {
             linkProcedure.setCalled(true); // Mark the procedure as called
-            LinkNode node = new LinkNode(linkProcedure); // Create a new node for the procedure
+            LinkProcedureNode node = new LinkProcedureNode(linkProcedure); // Create a new node for the procedure
             nodeMap.put(linkProcedure, node); // Add the procedure and its node to the node map
 
             // Get the procedures called by this procedure
@@ -85,8 +85,8 @@ public class LinkGraph {
             if (called != null) {
                 // Recursively add each called procedure to the call graph
                 for (LinkProcedure calledLinkProcedure : called.getLinkProcedures()) {
-                    LinkNode childNode = buildCallGraphRecursive(calledLinkProcedure);
-                    node.addCalledFunction(childNode); // Add the child node to the current node
+                    LinkProcedureNode childNode = buildCallGraphRecursive(calledLinkProcedure);
+                    node.addCalledProcedure(childNode); // Add the child node to the current node
                 }
             }
             return node;
@@ -96,8 +96,9 @@ public class LinkGraph {
 
     /**
      * Identifies all root procedures (procedures that don't have a caller).
+     *
      * This method is required because there are interrupts and other kind of procedures that
-     * are not directly called by the main function, but are "set" to a function pointer,
+     * are not directly called by the main() C function, but are "set" to a function pointer,
      * using a function address reference and then later called through various means:
      *   - interrupt vectors
      *   - intrinsic procedures using pointer assigned procedures (like cputc).
@@ -151,21 +152,21 @@ public class LinkGraph {
         }
 
         Queue<TraversalNode> queue = new LinkedList<>();
-        LinkNode startNode = nodeMap.get(linkProcedure);
+        LinkProcedureNode startNode = nodeMap.get(linkProcedure);
 
         queue.add(new TraversalNode(startNode, new ArrayList<>())); // Start the traversal with the root node
 
         while (!queue.isEmpty()) {
             int levelSize = queue.size(); // Get the number of nodes at the current level
             LinkProcedures currentLevel = new LinkProcedures(program); // Create a new set for the current level
-            List<LinkNode> currentLevelVisited = new ArrayList<>(); // Track visited nodes at the current level
+            List<LinkProcedureNode> currentLevelVisited = new ArrayList<>(); // Track visited nodes at the current level
 
             for (int i = 0; i < levelSize; i++) {
                 TraversalNode traversalNode = queue.poll(); // Get the next node in the queue
                 assert traversalNode != null;
 
-                LinkNode currentNode = traversalNode.node;
-                List<LinkNode> currentPath = traversalNode.path;
+                LinkProcedureNode currentNode = traversalNode.node;
+                List<LinkProcedureNode> currentPath = traversalNode.path;
 
                 // The below is are important checks.
                 //   - currentNode should not be null and
@@ -177,9 +178,9 @@ public class LinkGraph {
                 currentLevelVisited.add(currentNode); // Mark the node as visited
 
                 // Add the child nodes to the queue if they haven't been visited in the current path
-                for (LinkNode calledNode : currentNode.getCalledProcedures()) {
+                for (LinkProcedureNode calledNode : currentNode.getCalledProcedures()) {
                     if (!currentPath.contains(calledNode)) {
-                        List<LinkNode> newPath = new ArrayList<>(currentPath);
+                        List<LinkProcedureNode> newPath = new ArrayList<>(currentPath);
                         newPath.add(currentNode); // Add the current node to the path
                         queue.add(new TraversalNode(calledNode, newPath)); // Add the child node to the queue
                     }
@@ -197,10 +198,10 @@ public class LinkGraph {
      */
     private static class TraversalNode {
         /** The current node being traversed. */
-        LinkNode node;
+        LinkProcedureNode node;
 
         /** The path of nodes leading to the current node. */
-        List<LinkNode> path;
+        List<LinkProcedureNode> path;
 
         /**
          * Constructs a new TraversalNode with the specified node and path.
@@ -208,7 +209,7 @@ public class LinkGraph {
          * @param node the current node
          * @param path the path of nodes leading to the current node
          */
-        TraversalNode(LinkNode node, List<LinkNode> path) {
+        TraversalNode(LinkProcedureNode node, List<LinkProcedureNode> path) {
             this.node = node;
             this.path = path;
         }

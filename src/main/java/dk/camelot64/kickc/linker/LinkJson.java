@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class LinkJson extends LinkBase {
 
     /** A list of linked object files. */
-    ArrayList<LinkObjectFile> linkObjectFileMap;
+    private final ArrayList<LinkObjectFile> linkObjectFileMap;
 
     /**
      * Constructs a new LinkJson instance with the specified program.

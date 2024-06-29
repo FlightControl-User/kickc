@@ -4,33 +4,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a node in the call graph of procedures.
- * This class is used to manage the procedures and their called functions in the call graph.
+ * Represents a procedure node in the call graph of procedures.
+ *
+ * This class is used to manage the procedures and their called procedures in the call graph.
  */
-public class LinkNode {
+public class LinkProcedureNode {
 
     /** The procedure represented by this node. */
-    private LinkProcedure linkProcedure;
+    private final LinkProcedure linkProcedure;
 
     /** The list of nodes representing the procedures called by this procedure. */
-    private List<LinkNode> calledProcedures;
+    private final List<LinkProcedureNode> calledProcedures;
 
     /**
      * Constructs a new LinkNode instance with the specified procedure.
      *
      * @param linkProcedure the procedure represented by this node
      */
-    public LinkNode(LinkProcedure linkProcedure) {
+    public LinkProcedureNode(LinkProcedure linkProcedure) {
         this.linkProcedure = linkProcedure;
         this.calledProcedures = new ArrayList<>();
     }
 
     /**
-     * Adds a called function to this node.
+     * Adds a called procedure to this node.
      *
      * @param node the node representing the called function to add
      */
-    public void addCalledFunction(LinkNode node) {
+    public void addCalledProcedure(LinkProcedureNode node) {
         calledProcedures.add(node);
     }
 
@@ -39,7 +40,7 @@ public class LinkNode {
      *
      * @return the list of nodes representing the called procedures
      */
-    public List<LinkNode> getCalledProcedures() {
+    public List<LinkProcedureNode> getCalledProcedures() {
         return calledProcedures;
     }
 

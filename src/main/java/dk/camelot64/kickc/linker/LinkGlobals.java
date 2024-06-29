@@ -8,23 +8,23 @@ import dk.camelot64.kickc.model.Program;
  */
 public class LinkGlobals extends LinkBase {
 
-    /** The zero page variables for the linker. */
-    LinkZeroPageVariables linkZpVariables;
+    /** The zero-page variables for the linker. */
+    LinkZpVariables linkZpVariables;
 
-    /** The size of the zero page. */
-    int ZPSize;
+    /** The size of the zero-page. */
+    private int zpSize;
 
     /** Assembly code to be executed at the beginning of the linking process. */
-    String asmBegin;
+    private String asmBegin;
 
     /** Assembly constants used in the linking process. */
-    String asmConstants;
+    private String asmConstants;
 
     /** Assembly variables used in the linking process. */
-    String asmVariables;
+    private String asmVariables;
 
     /** Assembly code to be executed at the end of the linking process. */
-    String asmEnd;
+    private String asmEnd;
 
     /**
      * Constructs a new LinkGlobals instance with the specified program.
@@ -33,63 +33,63 @@ public class LinkGlobals extends LinkBase {
      */
     public LinkGlobals(Program program) {
         super(program);
-        this.linkZpVariables = new LinkZeroPageVariables();
+        this.linkZpVariables = new LinkZpVariables();
     }
 
     /**
-     * Adds a zero page variable to the global variables.
+     * Adds a zero-page variable to the global variables.
      *
-     * @param globalLabel the label for the zero page variable
-     * @param Zp the zero page variable to add
+     * @param globalLabel the label for the zero-page variable
+     * @param Zp the zero-page variable to add
      */
-    public void addZp(String globalLabel, LinkZeroPageVariable Zp) {
-        linkZpVariables.addLinkZeroPageVariable(globalLabel, Zp);
+    public void addZpVariable(String globalLabel, LinkZpVariable Zp) {
+        linkZpVariables.addLinkZpVariable(globalLabel, Zp);
     }
 
     /**
-     * Gets a zero page variable by its label.
+     * Gets a zero-page variable by its label.
      *
-     * @param globalLabel the label of the zero page variable
-     * @return the zero page variable
+     * @param globalLabel the label of the zero-page variable
+     * @return the zero-page variable
      */
-    public LinkZeroPageVariable getZp(String globalLabel) {
-        return linkZpVariables.getLinkZeroPage(globalLabel);
+    public LinkZpVariable getZpVariable(String globalLabel) {
+        return linkZpVariables.getLinkZpVariable(globalLabel);
     }
 
     /**
-     * Gets all zero page variables.
+     * Gets all zero-page variables.
      *
-     * @return the zero page variables
+     * @return the zero-page variables
      */
-    public LinkZeroPageVariables getLinkZeroPages() {
+    public LinkZpVariables getLinkZpVariables() {
         return linkZpVariables;
     }
 
     /**
-     * Sets the zero page variables.
+     * Sets the zero-page variables.
      *
-     * @param linkZeroPageVariables the zero page variables to set
+     * @param linkZpVariables the zero-page variables to set
      */
-    public void setLinkZeroPages(LinkZeroPageVariables linkZeroPageVariables) {
-        this.linkZpVariables = linkZeroPageVariables;
+    public void setLinkZpVariables(LinkZpVariables linkZpVariables) {
+        this.linkZpVariables = linkZpVariables;
     }
 
     /**
-     * Gets the size of the zero page.
+     * Gets the size of the zero-page.
      *
-     * @return the size of the zero page
+     * @return the size of the zero-page
      */
-    public int getZPSize() {
-        return ZPSize;
+    public int getZpSize() {
+        return zpSize;
     }
 
     /**
-     * Sets the size of the zero page.
+     * Sets the size of the zero-page.
      *
-     * @param ZPSize the size to set
+     * @param zpSize the size to set
      */
-    public void setZPSize(int ZPSize) {
-        this.ZPSize = ZPSize;
+    public void setZpSize(int zpSize) {
+        this.zpSize = zpSize;
     }
 
 /**

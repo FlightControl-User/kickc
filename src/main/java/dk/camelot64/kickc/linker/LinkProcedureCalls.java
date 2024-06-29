@@ -11,7 +11,7 @@ import java.util.TreeMap;
 public class LinkProcedureCalls {
 
     /** A map of caller procedures to the procedures they call. */
-    TreeMap<String, LinkProcedures> calls;
+    private final TreeMap<String, LinkProcedures> calls;
 
     /**
      * Constructs a new LinkProcedureCalls instance.
