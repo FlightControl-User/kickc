@@ -25,11 +25,11 @@ main: {
 
     // variables
 
-  .label clobbers = 2
-  .label resource = 3
-  .label bytes = 4
+  .label bytes = 2
+  .label clobbers = 3
+  .label cycles = 4
   .label i = 5
-  .label cycles = 6
+  .label resource = 6
   .label uses = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::resource#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 

@@ -2,21 +2,23 @@ package dk.camelot64.kickc.linker;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * Manages the collection of zero page variable allocations.
  * This class is used to add, retrieve, and manage zero page variable allocations.
  */
-public class LinkZeroPageVariables {
+public class LinkZeroPageVariables extends TreeMap<String, LinkZeroPageVariable> {
 
     /** A map of zero page labels to their corresponding zero page memory allocations. */
-    Map<String, LinkZeroPageVariable> linkZeroPageVariables;
+//    Map<String, LinkZeroPageVariable> linkZeroPageVariables;
 
     /**
      * Constructs a new LinkZeroPages instance with an empty collection of zero pages.
      */
     public LinkZeroPageVariables() {
-        this.linkZeroPageVariables = new HashMap<>();
+        super();
+//        this.linkZeroPageVariables = new HashMap<>();
     }
 
 
@@ -27,7 +29,7 @@ public class LinkZeroPageVariables {
      * @param linkZeroPageVariable the zero page memory allocation to add
      */
     public void addLinkZeroPageVariable(String linkZeroPageLabel, LinkZeroPageVariable linkZeroPageVariable) {
-        linkZeroPageVariables.put(linkZeroPageLabel, linkZeroPageVariable);
+        put(linkZeroPageLabel, linkZeroPageVariable);
     }
 
     /**
@@ -37,7 +39,7 @@ public class LinkZeroPageVariables {
      * @return the zero page variable allocation with the specified label, or null if not found
      */
     public LinkZeroPageVariable getLinkZeroPage(String linkZeroPageLabel) {
-        return linkZeroPageVariables.get(linkZeroPageLabel);
+        return get(linkZeroPageLabel);
     }
 
     /**
@@ -46,16 +48,7 @@ public class LinkZeroPageVariables {
      * @return the collection of zero page variable allocations
      */
     public Map<String, LinkZeroPageVariable> getLinkZeroPageVariables() {
-        return linkZeroPageVariables;
-    }
-
-    /**
-     * Sets the collection of zero page variable allocations.
-     *
-     * @param linkZeroPageVariables the collection of zero page variable allocations to set
-     */
-    public void setLinkZeroPageVariables(HashMap<String, LinkZeroPageVariable> linkZeroPageVariables) {
-        this.linkZeroPageVariables = linkZeroPageVariables;
+        return this;
     }
 
     /**
@@ -68,7 +61,7 @@ public class LinkZeroPageVariables {
         StringBuilder str = new StringBuilder();
         String sep = "";
         str.append("(");
-        for (LinkZeroPageVariable linkZeroPageVariable : linkZeroPageVariables.values()) {
+        for (LinkZeroPageVariable linkZeroPageVariable : values()) {
             str.append(sep).append(linkZeroPageVariable.toString());
             if (sep.isEmpty()) sep = ",";
         }

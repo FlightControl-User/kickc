@@ -321,8 +321,8 @@ assert_byte: {
 
     // variables
 
-  .label msg = 6
   .label c = 8
+  .label msg = 6
     // [35] print_str::str#1 = assert_byte::msg#3
   // [36] call print_str
   // [61] phi from assert_byte to print_str [phi:assert_byte->print_str]
@@ -495,8 +495,8 @@ assert_sbyte: {
 
     // variables
 
-  .label msg = 6
   .label c = 8
+  .label msg = 6
     // [48] print_str::str#5 = assert_sbyte::msg#5
   // [49] print_char_cursor#92 = print_line_cursor#0 -- pbuz1=pbuz2 
   lda.z print_line_cursor

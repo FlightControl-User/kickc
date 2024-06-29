@@ -25,10 +25,10 @@ main: {
 
     // variables
 
-  .label main__4 = 6
   .label i = 3
-  .label j = 8
-  .label k = 6
+  .label j = 6
+  .label k = 8
+  .label main__4 = 8
     // [0] main::i = 0 -- vbuz1=vbuc1 
   lda #0
   sta.z i

@@ -99,14 +99,14 @@ circle: {
 
     // variables
 
+  .label circle__10 = $e
+  .label circle__5 = 8
+  .label circle__6 = 8
+  .label circle__7 = $e
   .label circle__9 = 4
   .label p = $e
-  .label circle__10 = $e
-  .label y = $c
-  .label x1 = $a
-  .label circle__5 = 8
-  .label circle__7 = $e
-  .label circle__6 = 8
+  .label x1 = $c
+  .label y = $a
     // [17] phi from circle to circle::@1 [phi:circle->circle::@1]
   // [17] phi circle::p#3 = 3-circle::r#0<<1 [phi:circle->circle::@1#0] -- vwsz1=vwsc1 
   lda #<3-(r<<1)
@@ -412,14 +412,14 @@ plot: {
 
     // variables
 
-  .label plot__8 = 2
-  .label plot__7 = 2
-  .label plot__3 = 2
+  .label location = 2
+  .label plot__0 = 2
   .label plot__2 = 4
-  .label plot__0 = 6
+  .label plot__3 = 6
+  .label plot__7 = 6
+  .label plot__8 = 6
   .label x = 8
   .label y = 4
-  .label location = 6
     // [56] plot::$0 = plot::x#8 & $fff8 -- vwsz1=vwsz2_band_vdsc1 
   lda.z x
   and #<$fff8
@@ -523,9 +523,9 @@ fill: {
 
     // variables
 
-  .label size = $a
-  .label end = $a
-  .label addr = $c
+  .label addr = $a
+  .label end = $c
+  .label size = $c
     // [10] fill::end#0 = fill::addr#0 + fill::size#2 -- pbuz1=pbuz2_plus_vwsz1 
   clc
   lda.z end

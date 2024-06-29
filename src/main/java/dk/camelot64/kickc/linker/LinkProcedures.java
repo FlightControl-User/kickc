@@ -94,8 +94,8 @@ public class LinkProcedures extends LinkBase {
         List<LinkProcedure> allProcedures = new ArrayList<>(procedures);
         List<LinkProcedure> calledProcedures = new ArrayList<>();
 
-        for (LinkProcedure caller : procedureCalls.getLinkProcedures()) {
-            LinkProcedures called = procedureCalls.getProceduresCalled(caller);
+        for (String callerName : procedureCalls.getCallerNames()) {
+            LinkProcedures called = procedureCalls.getProceduresCalled(callerName);
             if (called != null) {
                 calledProcedures.addAll(called.getLinkProcedures());
             }

@@ -30,11 +30,11 @@
 
     // variables
 
-  .label conio_cursor_y = 0
-  .label conio_cursor_x = 1
-  .label conio_textcolor = 2
-  .label conio_line_text = 3
-  .label conio_line_color = 5
+  .label conio_cursor_x = 0
+  .label conio_cursor_y = 1
+  .label conio_line_color = 2
+  .label conio_line_text = 4
+  .label conio_textcolor = 6
     // code segment
 .segment Code
   // memcpy
@@ -47,11 +47,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $d
-  .label dst = $f
-  .label src = $11
-  .label destination = $f
-  .label source = $11
+  .label destination = $d
+  .label dst = $d
+  .label source = $f
+  .label src = $f
+  .label src_end = $11
     // [91] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$50-$50 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -101,9 +101,9 @@ memset: {
 
     // variables
 
-  .label str = $11
-  .label dst = $11
-  .label end = $f
+  .label dst = $f
+  .label end = $d
+  .label str = $f
     // memset::@1
   // [101] memset::end#0 = (char *)memset::str#3 + $50 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$50
@@ -150,12 +150,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = 7
-  .label gotoxy__6 = 7
-  .label gotoxy__5 = 9
-  .label line_offset = 7
-  .label gotoxy__9 = 7
+  .label gotoxy__5 = 7
+  .label gotoxy__6 = 9
+  .label gotoxy__7 = 9
   .label gotoxy__8 = $b
+  .label gotoxy__9 = 9
+  .label line_offset = 9
     // [45] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuaa_lt_vbuc1_then_la1 
   cmp #$19+1
   bcc __b2
@@ -352,9 +352,9 @@ memoryRemap: {
 
     // variables
 
-  .label yVal = $13
-  .label aVal = $14
-  .label xVal = $15
+  .label aVal = $13
+  .label xVal = $14
+  .label yVal = $15
   .label zVal = $16
     // [38] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
   // lower blocks offset page low

@@ -26,9 +26,9 @@ main: {
 
     // variables
 
-  .label i = 2
-  .label sum = 3
-  .label addend = 7
+  .label addend = 2
+  .label i = 6
+  .label sum = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::addend#2 = $1e240 [phi:main->main::@1#0] -- vduz1=vduc1 
   lda #<$1e240

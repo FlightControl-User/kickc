@@ -20,8 +20,8 @@
     // variables
 
   .label conio_cursor_y = 2
-  .label conio_line_text = 3
-  .label conio_line_color = 5
+  .label conio_line_color = 3
+  .label conio_line_text = 5
     // code segment
 .segment Code
   // clrscr
@@ -33,8 +33,8 @@ clrscr: {
 
     // variables
 
-  .label line_cols = 9
-  .label line_text = $b
+  .label line_cols = 7
+  .label line_text = 9
     // [45] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
   // [45] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
   lda #<COLORRAM
@@ -116,9 +116,9 @@ gotoxy: {
     // variables
 
   .label gotoxy__7 = $d
-  .label line_offset = $d
-  .label gotoxy__9 = $d
   .label gotoxy__8 = $f
+  .label gotoxy__9 = $d
+  .label line_offset = $d
     // [33] if(gotoxy::y#4<$19+1) goto gotoxy::@3 -- vbuaa_lt_vbuc1_then_la1 
   cmp #$19+1
   bcc __b2
@@ -286,11 +286,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = 7
-  .label dst = 9
-  .label src = $b
-  .label destination = 9
-  .label source = $b
+  .label destination = 7
+  .label dst = 7
+  .label source = 9
+  .label src = 9
+  .label src_end = $b
     // [93] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -346,9 +346,9 @@ memset: {
 
     // variables
 
-  .label str = 7
-  .label dst = 7
-  .label end = $b
+  .label dst = $b
+  .label end = 9
+  .label str = $b
     // memset::@1
   // [103] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28

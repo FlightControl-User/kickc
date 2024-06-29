@@ -24,9 +24,9 @@ main: {
 
     // variables
 
-  .label screen = 2
+  .label colors = 2
   .label row = 4
-  .label colors = 5
+  .label screen = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::row#4 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0

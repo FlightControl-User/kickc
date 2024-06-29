@@ -68,9 +68,9 @@ memoryRemap: {
 
     // variables
 
-  .label yVal = 0
-  .label aVal = 1
-  .label xVal = 2
+  .label aVal = 0
+  .label xVal = 1
+  .label yVal = 2
   .label zVal = 3
     // [9] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
   // lower blocks offset page low

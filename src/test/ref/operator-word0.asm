@@ -26,20 +26,20 @@ main: {
 
     // variables
 
-  .label ds = 2
-  .label ptr = 6
-  .label main__1 = 8
-  .label bs = $a
-  .label du = $b
-  .label main__2 = $f
-  .label main__3 = $11
-  .label bu = $13
+  .label bs = 2
+  .label bu = 3
+  .label ds = 4
+  .label du = 8
+  .label main__0 = $c
+  .label main__1 = $e
+  .label main__2 = $10
+  .label main__3 = $12
   .label main__4 = $14
   .label main__5 = $16
   .label main__6 = $18
-  .label ws = $1a
-  .label wu = $1c
-  .label main__0 = $1e
+  .label ptr = $1a
+  .label ws = $1c
+  .label wu = $1e
     // [0] main::bu = 7 -- vbuz1=vbuc1 
   lda #7
   sta.z bu

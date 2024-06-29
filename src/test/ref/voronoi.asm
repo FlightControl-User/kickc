@@ -280,12 +280,12 @@ findcol: {
 
     // variables
 
-  .label mindiff = 2
-  .label yp = 3
+  .label i = 2
+  .label mindiff = 3
   .label x = 4
   .label xp = 5
   .label y = 6
-  .label i = 7
+  .label yp = 7
     // [54] phi from findcol to findcol::@1 [phi:findcol->findcol::@1]
   // [54] phi findcol::mindiff#10 = $ff [phi:findcol->findcol::@1#0] -- vbuz1=vbuc1 
   lda #$ff

@@ -28,8 +28,8 @@ main: {
     // variables
 
   .label msg = 2
-  .label txt = 4
-  .label screen = 6
+  .label screen = 4
+  .label txt = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::screen#6 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<$400

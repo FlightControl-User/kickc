@@ -108,8 +108,8 @@ print_circle: {
 
     // variables
 
-  .label c_center_y = 9
-  .label c_center_x = $b
+  .label c_center_x = 9
+  .label c_center_y = $b
   .label c_color = 8
   .label c_radius = 6
     // [14] call print_str

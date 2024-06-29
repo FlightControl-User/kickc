@@ -27,8 +27,8 @@ main: {
 
     // variables
 
-  .label main__1 = 6
   .label main__0 = 6
+  .label main__1 = 6
     // [1] call mul16u
   // [10] phi from main to mul16u [phi:main->mul16u]
   // [10] phi mul16u::a#2 = $a [phi:main->mul16u#0] -- vwuz1=vwuc1 

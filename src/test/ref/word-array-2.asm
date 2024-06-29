@@ -26,12 +26,12 @@ main: {
 
     // variables
 
+  .label main__0 = 2
   .label main__1 = 2
   .label main__3 = 4
   .label main__6 = 2
   .label main__7 = 4
   .label main__8 = 4
-  .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
   ldx #0

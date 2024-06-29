@@ -26,14 +26,14 @@ plus: {
 
     // variables
 
-  .label b_error_bg = 2
-  .label b_normal_border = 3
-  .label b_normal_bg = 4
-  .label b_error_border = 5
-  .label a_error_border = 6
-  .label a_error_bg = 7
-  .label a_normal_border = 8
-  .label a_normal_bg = 9
+  .label a_error_bg = 2
+  .label a_error_border = 3
+  .label a_normal_bg = 4
+  .label a_normal_border = 5
+  .label b_error_bg = 6
+  .label b_error_border = 7
+  .label b_normal_bg = 8
+  .label b_normal_border = 9
   .label return = $a
     // [23] plus::$0 = plus::a_normal_border + plus::b_normal_border -- vbuaa=vbuz1_plus_vbuz2 
   lda.z a_normal_border

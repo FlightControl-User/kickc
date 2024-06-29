@@ -28,9 +28,9 @@ make: {
 
     // variables
 
-  .label v = 2
-  .label return_bg = 3
-  .label return_border = 4
+  .label return_bg = 2
+  .label return_border = 3
+  .label v = 4
     // [15] make::c_border#1 = make::v -- vbuxx=vbuz1 
   ldx.z v
   // [16] make::$0 = make::v + make::v -- vbuaa=vbuz1_plus_vbuz1 

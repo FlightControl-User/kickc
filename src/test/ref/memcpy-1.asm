@@ -27,12 +27,12 @@ memcpy: {
 
     // variables
 
-  .label src_end = 2
-  .label dst = 4
-  .label src = 6
-  .label num = 2
-  .label destination = 4
+  .label destination = 2
+  .label dst = 2
+  .label num = 4
   .label source = 6
+  .label src = 6
+  .label src_end = 4
     // [19] memcpy::src_end#0 = (char *)memcpy::source#2 + memcpy::num#2 -- pbuz1=pbuz2_plus_vwuz1 
   clc
   lda.z src_end
@@ -87,10 +87,10 @@ main: {
 
     // variables
 
-  .label sc = 8
-  .label sc2 = $a
-  .label camelot = $c
-  .label reigns = $e
+  .label camelot = 8
+  .label reigns = $a
+  .label sc = $c
+  .label sc2 = $e
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
   ldx #0

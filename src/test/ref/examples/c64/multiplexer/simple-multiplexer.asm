@@ -53,11 +53,11 @@
 
     // variables
 
-  .label plex_sprite_idx = 2
-  .label plex_sprite_msb = 3
+  .label PLEX_SCREEN_PTR = 2
   .label plex_free_next = 4
-  .label PLEX_SCREEN_PTR = 5
-  .label plex_show_idx = 7
+  .label plex_show_idx = 5
+  .label plex_sprite_idx = 6
+  .label plex_sprite_msb = 7
     // code segment
 .segment Code
   // plexInit
@@ -114,9 +114,9 @@ plexSort: {
 
     // variables
 
-  .label nxt_y = 8
+  .label m = 8
   .label nxt_idx = 9
-  .label m = $a
+  .label nxt_y = $a
     // [62] phi from plexSort to plexSort::@1 [phi:plexSort->plexSort::@1]
   // [62] phi plexSort::m#2 = 0 [phi:plexSort->plexSort::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -220,7 +220,7 @@ plexShowSprite: {
 
     // variables
 
-  .label plex_sprite_idx2 = $a
+  .label plex_sprite_idx2 = 8
     // [86] plexShowSprite::plex_sprite_idx2#0 = plex_sprite_idx << 1 -- vbuz1=vbuz2_rol_1 
   lda.z plex_sprite_idx
   asl
@@ -427,8 +427,8 @@ loop: {
 
     // variables
 
-  .label ss = $d
-  .label sin_idx = $e
+  .label sin_idx = $d
+  .label ss = $e
     // [30] phi from loop to loop::@1 [phi:loop->loop::@1]
   // [30] phi loop::sin_idx#6 = 0 [phi:loop->loop::@1#0] -- vbuz1=vbuc1 
   lda #0

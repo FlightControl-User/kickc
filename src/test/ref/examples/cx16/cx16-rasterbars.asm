@@ -57,10 +57,10 @@
 
     // variables
 
-  .label sin_idx = $22
-  .label hstop = $23
-  .label hstart = $24
-  .label cnt = $25
+  .label cnt = $22
+  .label hstart = $23
+  .label hstop = $24
+  .label sin_idx = $25
   .label vstart = $26
   .label vstop = $27
     // code segment

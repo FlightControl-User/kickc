@@ -17,9 +17,9 @@
 
     // variables
 
-  .label SCREEN_2 = 2
+  .label MEM = 2
   .label SCREEN_1 = 4
-  .label MEM = 6
+  .label SCREEN_2 = 6
     // code segment
 .segment Code
   // malloc
@@ -30,8 +30,8 @@ malloc: {
 
     // variables
 
-  .label return_1 = 8
-  .label return = $a
+  .label return = 8
+  .label return_1 = $a
     // [12] MEM#0 = ++ MEM#6 -- pbuz1=_inc_pbuz1 
   inc.z MEM
   bne !+

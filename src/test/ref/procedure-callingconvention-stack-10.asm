@@ -30,8 +30,8 @@ main: {
 
     // variables
 
-  .label p = 7
   .label i = 9
+  .label p = 7
     // [19] phi from main to main::@1 [phi:main->main::@1]
   // [19] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0

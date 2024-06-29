@@ -22,8 +22,8 @@
 
     // variables
 
-  .label _b16_1 = 2
-  .label _b16 = 4
+  .label _b16 = 2
+  .label _b16_1 = 4
     // code segment
 .segment Code
   // add_checksum
@@ -40,10 +40,10 @@ add_checksum: {
 
     // variables
 
-  .label add_checksum__6 = 6
-  .label add_checksum__14 = 8
-  .label add_checksum__15 = 6
-  .label add_checksum__3 = 8
+  .label add_checksum__14 = 6
+  .label add_checksum__15 = 8
+  .label add_checksum__3 = 6
+  .label add_checksum__6 = 8
   .label v = $a
     // [9] _a#0 = *((char *)&chks) -- vbuaa=_deref_pbuc1 
   /*

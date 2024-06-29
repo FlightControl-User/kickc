@@ -29,8 +29,8 @@ main: {
 
     // variables
 
-  .label main__1_y = 2
-  .label main__1_x = 3
+  .label main__1_x = 2
+  .label main__1_y = 3
     // [1] call get
   // [21] phi from main to get [phi:main->get]
   // [21] phi get::i#2 = 0 [phi:main->get#0] -- vbuaa=vbuc1 

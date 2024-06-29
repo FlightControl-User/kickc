@@ -26,8 +26,8 @@ main: {
 
     // variables
 
-  .label sc = 2
-  .label cc = 4
+  .label cc = 2
+  .label sc = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::sc#2 = main::screen [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<screen

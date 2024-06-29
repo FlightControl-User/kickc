@@ -40,12 +40,12 @@ memcpy: {
 
     // variables
 
-  .label src_end = 2
-  .label dst = 4
-  .label src = 6
-  .label num = 2
-  .label destination = 4
+  .label destination = 2
+  .label dst = 2
+  .label num = 4
   .label source = 6
+  .label src = 6
+  .label src_end = 4
     // [11] memcpy::src_end#0 = (char *)memcpy::source#2 + memcpy::num#2 -- pbuz1=pbuz2_plus_vwuz1 
   clc
   lda.z src_end

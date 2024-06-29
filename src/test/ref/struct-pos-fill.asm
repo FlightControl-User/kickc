@@ -18,10 +18,10 @@
 
     // variables
 
-  .label line = 2
-  .label x = 3
-  .label y = 4
-  .label idx = 5
+  .label idx = 2
+  .label line = 3
+  .label x = 4
+  .label y = 5
     // code segment
 .segment Code
   // main

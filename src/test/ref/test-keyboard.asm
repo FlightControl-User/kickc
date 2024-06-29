@@ -191,11 +191,11 @@ main: {
 
     // variables
 
-  .label sc = 2
-  .label ch = 4
-  .label screen = 5
-  .label i = 7
-  .label row = 8
+  .label ch = 2
+  .label i = 3
+  .label row = 4
+  .label sc = 5
+  .label screen = 7
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::sc#2 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<$400

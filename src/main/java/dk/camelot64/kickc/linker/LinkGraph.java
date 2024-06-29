@@ -36,8 +36,8 @@ public class LinkGraph {
      * @param procedureCalls the procedure calls to add
      */
     public void addProcedureCalls(LinkProcedureCalls procedureCalls) {
-        for (LinkProcedure linkProcedure : procedureCalls.getLinkProcedures()) {
-            this.procedureCalls.addProcedureCalls(linkProcedure, procedureCalls.getProceduresCalled(linkProcedure));
+        for (String callerName : procedureCalls.getCallerNames()) {
+            this.procedureCalls.addProcedureCalls(callerName, procedureCalls.getProceduresCalled(callerName));
         }
     }
 
@@ -80,7 +80,8 @@ public class LinkGraph {
             nodeMap.put(linkProcedure, node); // Add the procedure and its node to the node map
 
             // Get the procedures called by this procedure
-            LinkProcedures called = procedureCalls.getProceduresCalled(linkProcedure);
+            // TODO: check on potential name conflicts.
+            LinkProcedures called = procedureCalls.getProceduresCalled(linkProcedure.getLinkProcedureLibraryName());
             if (called != null) {
                 // Recursively add each called procedure to the call graph
                 for (LinkProcedure calledLinkProcedure : called.getLinkProcedures()) {
@@ -103,13 +104,14 @@ public class LinkGraph {
      *
      * @return a list of root procedures
      */
-    public List<LinkProcedure> getRootProcedures() {
-        List<LinkProcedure> allProcedures = new ArrayList<>(procedureCalls.getLinkProcedures());
+    public List<LinkProcedure> getRootProcedures(LinkLibraries linkLibraries) {
+        LinkedList<LinkProcedure> linkRootProcedures = procedureCalls.getCallerLinkProcedures(linkLibraries);
+        List<LinkProcedure> allProcedures = new ArrayList<>(linkRootProcedures);
         List<LinkProcedure> calledProcedures = new ArrayList<>();
 
         // Collect all called procedures
-        for (LinkProcedure caller : procedureCalls.getLinkProcedures()) {
-            LinkProcedures called = procedureCalls.getProceduresCalled(caller);
+        for (String callerName : procedureCalls.getCallerNames()) {
+            LinkProcedures called = procedureCalls.getProceduresCalled(callerName);
             if (called != null) {
                 calledProcedures.addAll(called.getLinkProcedures());
             }
@@ -127,11 +129,11 @@ public class LinkGraph {
      *
      * @param rootProcedures the list of root procedures to build the levelled graph for.
      */
-    public Map<LinkProcedure, List<LinkProcedures>> levelOrderTraversalRootProcedures(List<LinkProcedure> rootProcedures) {
-        Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs = new HashMap<>();
+    public TreeMap<String, List<LinkProcedures>> levelOrderTraversalRootProcedures(List<LinkProcedure> rootProcedures) {
+        TreeMap<String, List<LinkProcedures>> levelledCallGraphs = new TreeMap<>();
         for(LinkProcedure rootProcedure : rootProcedures) {
             List<LinkProcedures> levelledCallGraph = levelOrderTraversal(rootProcedure, levelledCallGraphs);
-            levelledCallGraphs.put(rootProcedure, levelledCallGraph);
+            levelledCallGraphs.put(rootProcedure.getLinkProcedureLibraryName(), levelledCallGraph);
         }
         return levelledCallGraphs;
     }
@@ -142,7 +144,7 @@ public class LinkGraph {
      * @param linkProcedure the procedure to start the traversal from
      * @return a list of procedures at each level of the call graph
      */
-    public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure, Map<LinkProcedure, List<LinkProcedures>> levelledCallGraphs) {
+    public List<LinkProcedures> levelOrderTraversal(LinkProcedure linkProcedure, TreeMap<String, List<LinkProcedures>> levelledCallGraphs) {
         List<LinkProcedures> result = new LinkedList<>();
         if (linkProcedure == null || !nodeMap.containsKey(linkProcedure)) {
             return result;

@@ -39,10 +39,10 @@ divr16u: {
 
     // variables
 
-  .label quotient = 8
-  .label dividend = $a
+  .label dividend = 8
+  .label quotient = $a
   .label rem = $c
-  .label return = 8
+  .label return = $a
     // [108] phi from divr16u to divr16u::@1 [phi:divr16u->divr16u::@1]
   // [108] phi divr16u::i#2 = 0 [phi:divr16u->divr16u::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -133,7 +133,7 @@ print_str: {
 
     // variables
 
-  .label str = $a
+  .label str = 8
     // [82] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   // [82] phi print_char_cursor#1 = print_char_cursor#89 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
   // [82] phi print_str::str#10 = print_str::str#13 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 
@@ -214,7 +214,7 @@ print_uint: {
 
     // variables
 
-  .label w = $14
+  .label w = $12
     // [89] print_uchar::b#0 = byte1  print_uint::w#10 -- vbuxx=_byte1_vwuz1 
   ldx.z w+1
   // [90] call print_uchar
@@ -729,16 +729,16 @@ lin16u_gen: {
 
     // variables
 
-  .label stepf = 8
-  .label val = $10
-  .label lintab = $e
-  .label min = $14
-  .label ampl = $a
-  .label max = $a
-  .label stepi = $16
-  .label i = $18
-  .label step = $1a
+  .label ampl = 8
+  .label i = $10
   .label lin16u_gen__8 = $c
+  .label lintab = $e
+  .label max = 8
+  .label min = $12
+  .label step = $14
+  .label stepf = $a
+  .label stepi = $18
+  .label val = $1a
     // [59] lin16u_gen::ampl#0 = lin16u_gen::max#3 - lin16u_gen::min#3 -- vwuz1=vwuz1_minus_vwuz2 
   lda.z ampl
   sec

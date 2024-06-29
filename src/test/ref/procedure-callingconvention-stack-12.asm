@@ -83,8 +83,8 @@ print: {
 
     // variables
 
-  .label str = 3
-  .label spacing = 5
+  .label spacing = 3
+  .label str = 4
     // [5] print::str#0 = stackidx(char *,print::OFFSET_STACK_STR) -- pbuz1=_stackidxptr_vbuc1 
   tsx
   lda STACK_BASE+OFFSET_STACK_STR,x

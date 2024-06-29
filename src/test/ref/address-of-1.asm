@@ -25,9 +25,9 @@ main: {
 
     // variables
 
-  .label b2 = 4
-  .label b3 = 5
-  .label b1 = 6
+  .label b1 = 4
+  .label b2 = 5
+  .label b3 = 6
     // [0] main::b1 = 0 -- vbuz1=vbuc1 
   lda #0
   sta.z b1

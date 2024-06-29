@@ -118,7 +118,7 @@ print_uint_at: {
 
     // variables
 
-  .label at = 5
+  .label at = 4
   .label w = 7
     // [26] print_uchar_at::b#0 = byte1  print_uint_at::w#2 -- vbuz1=_byte1_vwuz2 
   lda.z w+1
@@ -208,8 +208,8 @@ print_uchar_at: {
 
     // variables
 
-  .label b = 4
-  .label at = 5
+  .label at = 4
+  .label b = 6
     // [34] print_uchar_at::$0 = print_uchar_at::b#2 >> 4 -- vbuaa=vbuz1_ror_4 
   lda.z b
   lsr
@@ -286,8 +286,8 @@ main: {
 
     // variables
 
-  .label main__1 = 9
   .label cyclecount = 9
+  .label main__1 = 9
     // [1] phi from main main::@3 to main::@1 [phi:main/main::@3->main::@1]
   // main::@1
 __b1:

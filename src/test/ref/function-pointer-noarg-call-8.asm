@@ -15,8 +15,8 @@
 
     // variables
 
-  .label msg = 2
-  .label idx = 4
+  .label idx = 2
+  .label msg = 3
     // code segment
 .segment Code
   // do10

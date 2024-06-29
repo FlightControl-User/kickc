@@ -20,8 +20,8 @@
 
     // variables
 
-  .label idx = 2
-  .label PLEX_SCREEN_PTR1 = 3
+  .label PLEX_SCREEN_PTR1 = 2
+  .label idx = 4
     // code segment
 .segment Code
   // main

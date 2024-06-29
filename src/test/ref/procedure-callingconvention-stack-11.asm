@@ -31,8 +31,8 @@ main: {
 
     // variables
 
-  .label v = $d
   .label i = $11
+  .label v = $d
     // [29] phi from main to main::@1 [phi:main->main::@1]
   // [29] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -102,8 +102,8 @@ get: {
 
   .label get__0 = 3
   .label get__2 = 4
-  .label v = 5
-  .label return = 9
+  .label return = 5
+  .label v = 9
     // [17] get::i#0 = stackidx(char,get::OFFSET_STACK_I) -- vbuyy=_stackidxbyte_vbuc1 
   tsx
   lda STACK_BASE+OFFSET_STACK_I,x

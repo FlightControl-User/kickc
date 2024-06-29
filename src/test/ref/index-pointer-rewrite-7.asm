@@ -27,16 +27,16 @@ main: {
 
     // variables
 
-  .label main__1 = 2
-  .label main__2 = 4
-  .label main__3 = 4
-  .label main__6 = 6
-  .label main__7 = 4
-  .label main__8 = 2
-  .label main__9 = 6
-  .label i = 8
-  .label main__10 = 4
-  .label main__11 = 2
+  .label i = 2
+  .label main__1 = 4
+  .label main__10 = 6
+  .label main__11 = 4
+  .label main__2 = 6
+  .label main__3 = 6
+  .label main__6 = 8
+  .label main__7 = 6
+  .label main__8 = 4
+  .label main__9 = 8
     // [0] *fibs = 0 -- _deref_pwuc1=vbuc2 
   lda #<0
   sta fibs

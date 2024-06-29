@@ -40,12 +40,12 @@
 
     // variables
 
-  .label ypos = 2
-  .label xpos = 4
-  .label yvel_init = 6
+  .label xpos = 2
+  .label xvel = 4
+  .label ypos = 6
   .label yvel = 8
-  .label xvel = $a
-  .label yvel_1 = $c
+  .label yvel_1 = $a
+  .label yvel_init = $c
     // code segment
 .segment Code
   // main
@@ -191,9 +191,9 @@ anim: {
     // variables
 
   .label anim__5 = $10
-  .label sprite_y = $12
-  .label sprite_x = $10
   .label anim__7 = $12
+  .label sprite_x = $10
+  .label sprite_y = $12
     // [22] if(ypos#15>=0) goto anim::@1 -- vwsz1_ge_0_then_la1 
   lda.z ypos+1
   bpl __b1

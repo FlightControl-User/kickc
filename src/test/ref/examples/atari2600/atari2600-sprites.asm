@@ -41,8 +41,8 @@
 
     // variables
 
-  .label idx2 = $80
-  .label idx = $81
+  .label idx = $80
+  .label idx2 = $81
   .label p0_xpos = $82
   .label p0_ypos = $83
     // code segment

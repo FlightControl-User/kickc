@@ -121,10 +121,10 @@ plot: {
     // variables
 
   .label plotter = 2
-  .label x = 4
-  .label y = 5
-  .label plotter_y = 6
   .label plotter_x = 2
+  .label plotter_y = 4
+  .label x = 6
+  .label y = 7
     // [54] plot::$6 = plot_xhi[plot::x#0] -- vbuaa=pbuc1_derefidx_vbuz1 
   ldy.z x
   lda plot_xhi,y
@@ -178,8 +178,8 @@ init_plot_tables: {
 
     // variables
 
-  .label yoffs = 6
-  .label init_plot_tables__9 = 4
+  .label init_plot_tables__9 = 6
+  .label yoffs = 4
     // [22] phi from init_plot_tables to init_plot_tables::@1 [phi:init_plot_tables->init_plot_tables::@1]
   // [22] phi init_plot_tables::bits#3 = $80 [phi:init_plot_tables->init_plot_tables::@1#0] -- vbuyy=vbuc1 
   ldy #$80
@@ -284,7 +284,7 @@ init_screen: {
 
     // variables
 
-  .label b = 6
+  .label b = 4
   .label c = 2
     // [12] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
   // [12] phi init_screen::b#2 = BITMAP [phi:init_screen->init_screen::@1#0] -- pbuz1=pbuc1 

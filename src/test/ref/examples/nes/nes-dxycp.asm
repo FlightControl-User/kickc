@@ -87,8 +87,8 @@
     // variables
 
   .label x_sin_idx = 0
-  .label y_sin_idx = 1
-  .label x_sin_idx_2 = 2
+  .label x_sin_idx_2 = 1
+  .label y_sin_idx = 2
     // code segment
 .segment Code
   // readJoy1
@@ -109,7 +109,7 @@ readJoy1: {
 
     // variables
 
-  .label readJoy1__1 = 3
+  .label readJoy1__1 = 9
     // [87] *((char *)APU+OFFSET_STRUCT_RICOH_2A03_JOY1) = 1 -- _deref_pbuc1=vbuc2 
   // Latch the controller buttons
   lda #1
@@ -160,9 +160,9 @@ ppuDataFill: {
 
     // variables
 
-  .label size = $b
-  .label i = $d
-  .label ppuDataPrepare1_ppuData = 9
+  .label i = 7
+  .label ppuDataPrepare1_ppuData = 5
+  .label size = 3
     // ppuDataFill::ppuDataPrepare1
   // [107] ppuDataFill::ppuDataPrepare1_$0 = byte1  ppuDataFill::ppuDataPrepare1_ppuData#0 -- vbuaa=_byte1_pvoz1 
   lda.z ppuDataPrepare1_ppuData+1
@@ -224,8 +224,8 @@ ppuDataTransfer: {
 
     // variables
 
-  .label i = 9
-  .label cpuSrc = $b
+  .label cpuSrc = 3
+  .label i = 5
     // ppuDataTransfer::ppuDataPrepare1
   // [97] *((char *)PPU+OFFSET_STRUCT_RICOH_2C02_PPUADDR) = byte1 ppuDataTransfer::ppuData#0 -- _deref_pbuc1=vbuc2 
   lda #>ppuData
@@ -464,15 +464,15 @@ vblank: {
 
     // variables
 
-  .label x_idx = 4
-  .label vblank__23 = 5
-  .label y_idx = 6
-  .label s = 7
-  .label x_idx_2 = 5
-  .label vblank__17 = 4
-  .label vblank__28 = 8
-  .label vblank__19 = 4
-  .label vblank__25 = 5
+  .label s = $a
+  .label vblank__17 = $b
+  .label vblank__19 = $b
+  .label vblank__23 = $c
+  .label vblank__25 = $c
+  .label vblank__28 = $d
+  .label x_idx = $b
+  .label x_idx_2 = $c
+  .label y_idx = $e
     // interrupt(isr_hardware_all_entry) -- isr_hardware_all_entry 
   pha
   txa

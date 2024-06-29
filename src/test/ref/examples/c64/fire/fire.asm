@@ -165,10 +165,10 @@ fire: {
 
     // variables
 
+  .label buffer = 4
   .label buffer_1 = $c
-  .label screen = 8
-  .label screen_1 = 4
-  .label buffer = 2
+  .label screen = $a
+  .label screen_1 = 2
     // [61] fire::screen#12 = fire::screen#0 -- pbuz1=pbuz2 
   lda.z screen
   sta.z screen_1
@@ -313,16 +313,16 @@ makecharset: {
 
     // variables
 
-  .label makecharset__13 = 6
-  .label ii = 7
-  .label makecharset__15 = 8
-  .label makecharset__16 = 8
-  .label font1 = 4
-  .label c = $a
-  .label makecharset__17 = 8
-  .label makecharset__18 = 8
-  .label i = $b
-  .label font = 2
+  .label c = 6
+  .label font = 4
+  .label font1 = 2
+  .label i = 7
+  .label ii = 8
+  .label makecharset__13 = 9
+  .label makecharset__15 = $a
+  .label makecharset__16 = $a
+  .label makecharset__17 = $a
+  .label makecharset__18 = $a
     // [29] phi from makecharset to makecharset::@1 [phi:makecharset->makecharset::@1]
   // [29] phi makecharset::font#2 = CHARSET [phi:makecharset->makecharset::@1#0] -- pbuz1=pbuc1 
   lda #<CHARSET
@@ -530,8 +530,8 @@ fillscreen: {
 
     // variables
 
-  .label screen = 2
-  .label i = 4
+  .label i = 2
+  .label screen = 4
     // [22] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
   // [22] phi fillscreen::i#2 = 0 [phi:fillscreen->fillscreen::@1#0] -- vwuz1=vwuc1 
   lda #<0

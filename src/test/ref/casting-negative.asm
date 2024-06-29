@@ -23,12 +23,12 @@
 
     // variables
 
-  .label conio_cursor_y = 2
-  .label conio_cursor_x = 3
-  .label conio_scroll_enable = 4
-  .label conio_textcolor = 5
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
   .label conio_line_text = 6
-  .label conio_line_color = 8
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
     // code segment
 .segment Code
   // clrscr
@@ -40,8 +40,8 @@ clrscr: {
 
     // variables
 
-  .label line_cols = $16
-  .label line_text = $1a
+  .label line_cols = $1a
+  .label line_text = $18
     // [58] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
   // [58] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
   lda #<COLORRAM
@@ -138,12 +138,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = $a
-  .label gotoxy__6 = $a
-  .label gotoxy__5 = $c
-  .label line_offset = $a
-  .label gotoxy__9 = $a
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
   .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
     // [37] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19+1
   bcc __b2
@@ -321,11 +321,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $10
-  .label dst = $12
-  .label src = $14
-  .label destination = $12
-  .label source = $14
+  .label destination = $10
+  .label dst = $10
+  .label source = $12
+  .label src = $12
+  .label src_end = $14
     // [114] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -381,9 +381,9 @@ memset: {
 
     // variables
 
-  .label str = $14
-  .label dst = $14
-  .label end = $12
+  .label dst = $12
+  .label end = $10
+  .label str = $12
     // memset::@1
   // [124] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -582,10 +582,10 @@ utoa: {
 
     // variables
 
-  .label digit_value = $16
-  .label buffer = $18
-  .label value = $1a
+  .label buffer = $16
   .label digit = $1c
+  .label digit_value = $1a
+  .label value = $18
     // [132] phi from utoa to utoa::@1 [phi:utoa->utoa::@1]
   // [132] phi utoa::buffer#11 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:utoa->utoa::@1#0] -- pbuz1=pbuc1 
   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -702,10 +702,10 @@ utoa_append: {
 
     // variables
 
-  .label sub = $16
-  .label buffer = $18
-  .label value = $1a
-  .label return = $1a
+  .label buffer = $16
+  .label return = $18
+  .label sub = $1a
+  .label value = $18
     // [161] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [161] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -758,8 +758,8 @@ printf_str: {
 
     // variables
 
-  .label putc = $16
-  .label s = $18
+  .label putc = $1a
+  .label s = $16
     // [105] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   // [105] phi printf_str::s#3 = printf_str::s#4 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
   // printf_str::@1
@@ -803,7 +803,7 @@ printf_sint: {
 
     // variables
 
-  .label value = $1a
+  .label value = $18
     // [94] *((char *)&printf_buffer) = 0 -- _deref_pbuc1=vbuc2 
   // Handle any sign
   lda #0
@@ -900,7 +900,7 @@ test_casting: {
 
     // variables
 
-  .label signed_short_value = $1a
+  .label signed_short_value = $18
     // [73] printf_sint::value#1 = test_casting::signed_short_value#0
   // [74] call printf_sint
   jsr printf_sint

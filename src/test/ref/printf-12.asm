@@ -27,12 +27,12 @@
 
     // variables
 
-  .label conio_cursor_y = 2
-  .label conio_cursor_x = 3
-  .label conio_scroll_enable = 4
-  .label conio_textcolor = 5
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
   .label conio_line_text = 6
-  .label conio_line_color = 8
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
     // code segment
 .segment Code
   // memcpy
@@ -45,11 +45,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $10
-  .label dst = $12
-  .label src = $14
-  .label destination = $12
-  .label source = $14
+  .label destination = $10
+  .label dst = $10
+  .label source = $12
+  .label src = $12
+  .label src_end = $14
     // [301] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -105,9 +105,9 @@ memset: {
 
     // variables
 
-  .label str = $14
-  .label dst = $14
-  .label end = $12
+  .label dst = $12
+  .label end = $10
+  .label str = $12
     // memset::@1
   // [311] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -157,9 +157,9 @@ strlen: {
 
     // variables
 
-  .label str = $18
-  .label len = $16
-  .label return = $16
+  .label len = $1a
+  .label return = $1a
+  .label str = $16
     // [326] phi from strlen to strlen::@1 [phi:strlen->strlen::@1]
   // [326] phi strlen::len#2 = 0 [phi:strlen->strlen::@1#0] -- vwuz1=vwuc1 
   lda #<0
@@ -244,7 +244,7 @@ strupr: {
 
     // variables
 
-  .label src = $18
+  .label src = $16
     // [340] phi from strupr to strupr::@1 [phi:strupr->strupr::@1]
   // [340] phi strupr::src#2 = strupr::str#0 [phi:strupr->strupr::@1#0] -- pbuz1=pbuc1 
   lda #<str
@@ -299,12 +299,12 @@ utoa: {
 
     // variables
 
+  .label buffer = $16
+  .label digit = $29
+  .label digit_value = $1a
   .label digit_values = $1f
-  .label digit_value = $16
-  .label buffer = $18
-  .label value = $1a
-  .label max_digits = $29
-  .label digit = $2a
+  .label max_digits = $2a
+  .label value = $18
     // [189] if(utoa::radix#2==DECIMAL) goto utoa::@1 -- vbuxx_eq_vbuc1_then_la1 
   cpx #DECIMAL
   beq __b2
@@ -498,10 +498,10 @@ ultoa: {
 
     // variables
 
-  .label digit_value = $21
   .label buffer = $1f
-  .label value = $25
-  .label digit = $2b
+  .label digit = $2d
+  .label digit_value = $25
+  .label value = $21
     // [280] phi from ultoa to ultoa::@1 [phi:ultoa->ultoa::@1]
   // [280] phi ultoa::buffer#10 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:ultoa->ultoa::@1#0] -- pbuz1=pbuc1 
   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -630,10 +630,10 @@ uctoa: {
 
     // variables
 
+  .label buffer = $18
+  .label digit = $2b
   .label digit_value = $1d
   .label started = $2c
-  .label buffer = $1a
-  .label digit = $2d
     // [261] phi from uctoa to uctoa::@1 [phi:uctoa->uctoa::@1]
   // [261] phi uctoa::buffer#10 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:uctoa->uctoa::@1#0] -- pbuz1=pbuc1 
   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -739,8 +739,8 @@ uctoa_append: {
 
     // variables
 
+  .label buffer = $18
   .label sub = $1d
-  .label buffer = $1a
     // [350] phi from uctoa_append to uctoa_append::@1 [phi:uctoa_append->uctoa_append::@1]
   // [350] phi uctoa_append::digit#2 = 0 [phi:uctoa_append->uctoa_append::@1#0] -- vbuyy=vbuc1 
   ldy #0
@@ -791,10 +791,10 @@ utoa_append: {
 
     // variables
 
-  .label sub = $16
-  .label buffer = $18
-  .label value = $1a
-  .label return = $1a
+  .label buffer = $16
+  .label return = $18
+  .label sub = $1a
+  .label value = $18
     // [319] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [319] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -854,10 +854,10 @@ ultoa_append: {
 
     // variables
 
-  .label sub = $21
   .label buffer = $1f
-  .label value = $25
-  .label return = $25
+  .label return = $21
+  .label sub = $25
+  .label value = $21
     // [357] phi from ultoa_append to ultoa_append::@1 [phi:ultoa_append->ultoa_append::@1]
   // [357] phi ultoa_append::digit#2 = 0 [phi:ultoa_append->ultoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -925,7 +925,7 @@ clrscr: {
     // variables
 
   .label line_cols = $1f
-  .label line_text = $1a
+  .label line_text = $18
     // [107] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
   // [107] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
   lda #<COLORRAM
@@ -1022,12 +1022,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = $a
-  .label gotoxy__6 = $a
-  .label gotoxy__5 = $c
-  .label line_offset = $a
-  .label gotoxy__9 = $a
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
   .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
     // [86] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19+1
   bcc __b2
@@ -1348,7 +1348,7 @@ printf_str: {
 
     // variables
 
-  .label putc = $1a
+  .label putc = $18
   .label s = $1f
     // [123] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   // [123] phi printf_str::s#20 = printf_str::s#21 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
@@ -1392,10 +1392,10 @@ printf_padding: {
 
     // variables
 
-  .label putc = $1a
-  .label pad = $1c
+  .label i = $1c
   .label length = $1d
-  .label i = $1e
+  .label pad = $1e
+  .label putc = $18
     // [332] phi from printf_padding to printf_padding::@1 [phi:printf_padding->printf_padding::@1]
   // [332] phi printf_padding::i#2 = 0 [phi:printf_padding->printf_padding::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -1643,7 +1643,7 @@ printf_uint: {
 
     // variables
 
-  .label uvalue = $1a
+  .label uvalue = $18
     // printf_uint::@1
   // [132] *((char *)&printf_buffer) = 0 -- _deref_pbuc1=vbuc2 
   // void printf_uint(void (*putc)(char), unsigned int uvalue, struct printf_format_number format) {
@@ -1820,13 +1820,13 @@ printf_number_buffer: {
 
     // variables
 
-  .label putc = $1a
-  .label padding = $2b
-  .label printf_number_buffer__19 = $16
+  .label buffer_sign = $2b
+  .label format_justify_left = $2a
   .label format_upper_case = $2c
-  .label format_justify_left = $29
-  .label format_zero_padding = $2a
-  .label buffer_sign = $2d
+  .label format_zero_padding = $29
+  .label padding = $2d
+  .label printf_number_buffer__19 = $1a
+  .label putc = $18
     // [220] if(0==printf_number_buffer::format_min_length#10) goto printf_number_buffer::@1 -- 0_eq_vbuxx_then_la1 
   cpx #0
   beq __b6

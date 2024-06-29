@@ -35,13 +35,13 @@ init_font_hex: {
 
     // variables
 
-  .label proto_lo = 2
+  .label c = 2
+  .label c1 = 3
   .label charset = 4
-  .label proto_hi = 6
-  .label init_font_hex__0 = 8
-  .label c = 9
-  .label idx = $a
-  .label c1 = $b
+  .label idx = 6
+  .label init_font_hex__0 = 7
+  .label proto_hi = 8
+  .label proto_lo = $a
     // [23] phi from init_font_hex to init_font_hex::@1 [phi:init_font_hex->init_font_hex::@1]
   // [23] phi init_font_hex::c#6 = 0 [phi:init_font_hex->init_font_hex::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -183,16 +183,16 @@ atan2_16: {
 
     // variables
 
-  .label yi = 6
-  .label xi = 4
-  .label x = $c
-  .label angle = 2
-  .label y = $e
+  .label angle = $a
+  .label atan2_16__2 = 8
   .label atan2_16__7 = 4
-  .label yd = $10
-  .label xd = $12
-  .label atan2_16__2 = 6
-  .label return = 2
+  .label return = $a
+  .label x = $c
+  .label xd = $e
+  .label xi = 4
+  .label y = $10
+  .label yd = $12
+  .label yi = 8
     // [45] if(atan2_16::y#0>=0) goto atan2_16::@1 -- vwsz1_ge_0_then_la1 
   lda.z y+1
   bmi !__b1+
@@ -466,13 +466,13 @@ main: {
 
     // variables
 
-  .label main__5 = 2
-  .label angle_w = 2
-  .label x = $14
-  .label screen = $15
-  .label y = $17
-  .label yw = $e
+  .label angle_w = $a
+  .label main__5 = $a
+  .label screen = $14
+  .label x = $16
   .label xw = $c
+  .label y = $17
+  .label yw = $10
     // [1] call init_font_hex
   // [22] phi from main to init_font_hex [phi:main->init_font_hex]
   jsr init_font_hex

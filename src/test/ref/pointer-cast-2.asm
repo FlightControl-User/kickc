@@ -28,8 +28,8 @@ main: {
 
     // variables
 
-  .label ub = 2
-  .label sb = 3
+  .label sb = 2
+  .label ub = 3
     // [0] main::ub = $ff -- vbuz1=vbuc1 
   lda #$ff
   sta.z ub

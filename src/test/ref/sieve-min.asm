@@ -183,12 +183,12 @@ main: {
 
     // variables
 
-  .label s = 8
-  .label sieve_i = $a
-  .label i = $c
-  .label j = $e
+  .label i = 8
   .label i_1 = 6
+  .label j = $a
   .label main__16 = 4
+  .label s = $c
+  .label sieve_i = $e
     // [1] call memset
 // Fill sieve with zeros
   // [25] phi from main to memset [phi:main->memset]

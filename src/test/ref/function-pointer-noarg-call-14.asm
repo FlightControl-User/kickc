@@ -19,12 +19,12 @@
 
     // variables
 
-  .label conio_cursor_y = 2
-  .label conio_cursor_x = 3
-  .label conio_scroll_enable = 4
-  .label conio_textcolor = 5
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
   .label conio_line_text = 6
-  .label conio_line_color = 8
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
     // code segment
 .segment Code
   // memcpy
@@ -37,11 +37,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = 6
-  .label dst = 4
-  .label src = 2
   .label destination = 4
+  .label dst = 4
   .label source = 2
+  .label src = 2
+  .label src_end = 6
     // [89] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -97,9 +97,9 @@ memset: {
 
     // variables
 
-  .label str = 2
   .label dst = 2
   .label end = 4
+  .label str = 2
     // memset::@1
   // [99] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -149,12 +149,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = $a
-  .label gotoxy__6 = $a
-  .label gotoxy__5 = $c
-  .label line_offset = $a
-  .label gotoxy__9 = $a
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
   .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
     // [49] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19+1
   bcc __b2

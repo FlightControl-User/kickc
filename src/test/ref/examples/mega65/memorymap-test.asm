@@ -65,13 +65,13 @@ memoryRemap: {
 
     // variables
 
-  .label yVal = 0
-  .label memoryRemap__1 = 1
-  .label memoryRemap__6 = 2
-  .label upperPageOffset = 3
-  .label aVal = 5
-  .label xVal = 6
-  .label lowerPageOffset = 7
+  .label aVal = 0
+  .label lowerPageOffset = 1
+  .label memoryRemap__1 = 3
+  .label memoryRemap__6 = 4
+  .label upperPageOffset = 5
+  .label xVal = 7
+  .label yVal = 8
   .label zVal = 9
     // [34] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#2 -- vbuz1=_byte0_vwuz2 
   // lower blocks offset page low
@@ -135,7 +135,7 @@ memoryRemapBlock: {
 
     // variables
 
-  .label pageOffset = 7
+  .label pageOffset = 1
     // [25] memoryRemapBlock::pageOffset#0 = $100 - memoryRemapBlock::blockPage#2 -- vwuz1=vwuc1_minus_vbuxx 
   // Find the page offset (the number of pages to offset the block)
   stx.z $ff
@@ -218,14 +218,14 @@ memoryRemap256M: {
 
     // variables
 
-  .label lMb = $a
-  .label yVal = $b
-  .label memoryRemap256M__5 = 1
-  .label uMb = $c
-  .label aVal = $d
-  .label memoryRemap256M__0 = $e
-  .label xVal = $12
-  .label lowerPageOffset = $13
+  .label aVal = $a
+  .label lMb = $b
+  .label lowerPageOffset = $c
+  .label memoryRemap256M__0 = $10
+  .label memoryRemap256M__5 = 3
+  .label uMb = $14
+  .label xVal = $15
+  .label yVal = $16
   .label zVal = $17
     // [47] memoryRemap256M::$0 = memoryRemap256M::lowerPageOffset#2 >> 4 -- vduz1=vduz2_ror_4 
   lda.z lowerPageOffset+3

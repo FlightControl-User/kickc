@@ -339,10 +339,10 @@ gfx_init_chunky: {
 
     // variables
 
-  .label x = 2
+  .label gfx_init_chunky__5 = 2
   .label gfxb = 4
-  .label y = 6
-  .label gfx_init_chunky__5 = 7
+  .label x = 6
+  .label y = 8
     // [35] call dtvSetCpuBankSegment1
   // [54] phi from gfx_init_chunky to dtvSetCpuBankSegment1 [phi:gfx_init_chunky->dtvSetCpuBankSegment1]
   // [54] phi dtvSetCpuBankSegment1::cpuBankIdx#3 = (char)CHUNKY/$4000 [phi:gfx_init_chunky->dtvSetCpuBankSegment1#0] -- vbuaa=vbuc1 

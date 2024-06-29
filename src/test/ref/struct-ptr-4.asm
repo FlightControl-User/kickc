@@ -30,8 +30,8 @@ main: {
     // variables
 
   .label i1 = 2
-  .label points_1 = 3
-  .label points = 5
+  .label points = 3
+  .label points_1 = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
   ldx #0

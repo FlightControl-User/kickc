@@ -36,13 +36,13 @@ init_font_hex: {
 
     // variables
 
-  .label proto_lo = 2
-  .label charset = $10
-  .label proto_hi = $12
-  .label init_font_hex__0 = $14
-  .label c = $15
-  .label idx = $16
-  .label c1 = $17
+  .label c = $10
+  .label c1 = $11
+  .label charset = $12
+  .label idx = $14
+  .label init_font_hex__0 = $15
+  .label proto_hi = $16
+  .label proto_lo = 4
     // [11] phi from init_font_hex to init_font_hex::@1 [phi:init_font_hex->init_font_hex::@1]
   // [11] phi init_font_hex::c#6 = 0 [phi:init_font_hex->init_font_hex::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -184,16 +184,16 @@ atan2_16: {
 
     // variables
 
-  .label yi = 2
-  .label xi = 4
-  .label x = 6
-  .label angle = 8
-  .label y = $a
-  .label atan2_16__7 = 4
-  .label yd = $c
-  .label xd = $e
-  .label atan2_16__2 = 2
-  .label return = 8
+  .label angle = 2
+  .label atan2_16__2 = 4
+  .label atan2_16__7 = 6
+  .label return = 2
+  .label x = 8
+  .label xd = $a
+  .label xi = 6
+  .label y = $c
+  .label yd = $e
+  .label yi = 4
     // [63] if(atan2_16::y#0>=0) goto atan2_16::@1 -- vwsz1_ge_0_then_la1 
   lda.z y+1
   bmi !__b1+
@@ -529,16 +529,16 @@ init_angle_screen: {
 
     // variables
 
-  .label screen_bottomline = $10
-  .label init_angle_screen__9 = 8
-  .label angle_w = 8
-  .label ang_w = $14
-  .label x = $17
-  .label y = $15
-  .label xb = $16
-  .label screen_topline = $12
-  .label yw = $a
-  .label xw = 6
+  .label ang_w = $15
+  .label angle_w = 2
+  .label init_angle_screen__9 = 2
+  .label screen_bottomline = $12
+  .label screen_topline = $16
+  .label x = $11
+  .label xb = $14
+  .label xw = 8
+  .label y = $10
+  .label yw = $c
     // [34] phi from init_angle_screen to init_angle_screen::@1 [phi:init_angle_screen->init_angle_screen::@1]
   // [34] phi init_angle_screen::screen_bottomline#6 = SCREEN+(unsigned int)$28*$c [phi:init_angle_screen->init_angle_screen::@1#0] -- pbuz1=pbuc1 
   lda #<SCREEN+$28*$c

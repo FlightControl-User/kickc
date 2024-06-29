@@ -27,8 +27,8 @@ main: {
 
     // variables
 
-  .label charset = 3
   .label c = 7
+  .label charset = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::charset#2 = CHARSET+8 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<CHARSET+8
@@ -95,8 +95,8 @@ gen_char3: {
 
     // variables
 
-  .label r = 2
-  .label dst = 3
+  .label dst = 2
+  .label r = 4
   .label spec = 5
     // [12] phi from gen_char3 to gen_char3::@1 [phi:gen_char3->gen_char3::@1]
   // [12] phi gen_char3::r#6 = 0 [phi:gen_char3->gen_char3::@1#0] -- vbuz1=vbuc1 

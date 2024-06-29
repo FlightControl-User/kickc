@@ -57,8 +57,8 @@ bitmap_init: {
 
     // variables
 
-  .label yoffs = $c
   .label bitmap_init__7 = $1a
+  .label yoffs = $c
     // [12] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   // [12] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -205,9 +205,9 @@ bitmap_plot: {
 
     // variables
 
-  .label plotter = 4
-  .label x = 8
-  .label bitmap_plot__1 = $a
+  .label bitmap_plot__1 = 8
+  .label plotter = 6
+  .label x = $a
     // [129] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
   lda bitmap_plot_yhi,x
   sta.z plotter+1
@@ -253,16 +253,16 @@ bitmap_line: {
 
   .label dx = $e
   .label dy = 2
-  .label sx = $10
   .label e = $c
-  .label sy = 6
-  .label x = 8
-  .label y1 = $12
-  .label y = $12
-  .label x1 = 8
-  .label y2 = $14
-  .label x2 = $16
-  .label e1 = $18
+  .label e1 = $10
+  .label sx = $12
+  .label sy = 4
+  .label x = $a
+  .label x1 = $a
+  .label x2 = $14
+  .label y = $16
+  .label y1 = $16
+  .label y2 = $18
     // [63] abs_u16::w#0 = bitmap_line::x2#0 - bitmap_line::x1#0 -- vwuz1=vwuz2_minus_vwuz3 
   lda.z x2
   sec
@@ -549,10 +549,10 @@ memset: {
 
     // variables
 
-  .label str = 8
-  .label dst = 8
-  .label num = $c
+  .label dst = $a
   .label end = $c
+  .label num = $c
+  .label str = $a
     // [55] if(memset::num#2<=0) goto memset::@return -- vwuz1_le_0_then_la1 
   lda.z num
   bne !+
@@ -609,8 +609,8 @@ abs_u16: {
 
     // variables
 
-  .label w = 2
   .label return = 2
+  .label w = 2
     // [115] abs_u16::$0 = byte1  abs_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [116] abs_u16::$1 = abs_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 
@@ -648,8 +648,8 @@ sgn_u16: {
 
     // variables
 
-  .label w = 4
-  .label return = 6
+  .label return = 4
+  .label w = 6
     // [122] sgn_u16::$0 = byte1  sgn_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [123] sgn_u16::$1 = sgn_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 

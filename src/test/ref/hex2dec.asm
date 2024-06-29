@@ -27,8 +27,8 @@ main: {
 
     // variables
 
-  .label main__1 = 9
-  .label time_start = 8
+  .label main__1 = 7
+  .label time_start = 6
     // asm { sei  }
   sei
   // [1] call cls
@@ -227,10 +227,10 @@ utoa10w: {
 
     // variables
 
-  .label dst = 6
-  .label bStarted = 8
+  .label bStarted = 6
+  .label digit = 7
+  .label dst = 8
   .label value = 2
-  .label digit = 9
     // [59] phi from utoa10w to utoa10w::@1 [phi:utoa10w->utoa10w::@1]
   // [59] phi utoa10w::dst#11 = (char *) 1024+$28+$28+$28+$28+$50 [phi:utoa10w->utoa10w::@1#0] -- pbuz1=pbuc1 
   lda #<$400+$28+$28+$28+$28+$50

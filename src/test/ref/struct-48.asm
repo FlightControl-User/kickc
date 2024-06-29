@@ -30,12 +30,12 @@ main: {
 
     // variables
 
-  .label main__4 = 2
-  .label main__14 = 2
-  .label i = 4
-  .label main__15 = 2
-  .label main__0 = 6
-  .label main__13 = 2
+  .label i = 2
+  .label main__0 = 4
+  .label main__13 = 6
+  .label main__14 = 6
+  .label main__15 = 6
+  .label main__4 = 6
     // [0] *(&main::s1) = memcpy(*(&$0), struct deviceslot, SIZEOF_STRUCT_DEVICESLOT) -- _deref_pssc1=_deref_pssc2_memcpy_vwuc3 
   lda #<@__0
   sta.z $fc

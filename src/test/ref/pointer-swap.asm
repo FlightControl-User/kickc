@@ -13,12 +13,12 @@
 
     // variables
 
-  .label tempbuffer_1 = 2
-  .label oldbuffer = 4
-  .label newbuffer_1 = 6
-  .label tempbuffer = 8
-  .label screen = $a
-  .label newbuffer = $c
+  .label newbuffer = 2
+  .label newbuffer_1 = 4
+  .label oldbuffer = 6
+  .label screen = 8
+  .label tempbuffer = $a
+  .label tempbuffer_1 = $c
     // code segment
 .segment Code
   // print

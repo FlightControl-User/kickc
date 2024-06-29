@@ -29,8 +29,8 @@ main: {
 
     // variables
 
-  .label main__1 = 6
   .label main__0 = 4
+  .label main__1 = 6
     // sideeffect stackpushpadding(2) -- _stackpushpadding_2 
   pha
   pha

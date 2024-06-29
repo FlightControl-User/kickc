@@ -26,9 +26,9 @@ strlen: {
 
     // variables
 
-  .label str = 2
-  .label len = 4
-  .label return = 4
+  .label len = 2
+  .label return = 2
+  .label str = 4
     // [7] phi from strlen to strlen::@1 [phi:strlen->strlen::@1]
   // [7] phi strlen::len#2 = 0 [phi:strlen->strlen::@1#0] -- vwuz1=vwuc1 
   lda #<0
@@ -77,7 +77,7 @@ main: {
 
     // variables
 
-  .label main__0 = 4
+  .label main__0 = 2
     // [1] call strlen
   // [6] phi from main to strlen [phi:main->strlen]
   jsr strlen

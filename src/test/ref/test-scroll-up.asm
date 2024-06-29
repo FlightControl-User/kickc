@@ -54,9 +54,9 @@ scrollup1: {
     // variables
 
   .label line = 2
-  .label scrollup1__6 = 4
-  .label scrollup1__5 = 6
   .label scrollup1__4 = 4
+  .label scrollup1__5 = 6
+  .label scrollup1__6 = 4
     // [8] phi from scrollup1 to scrollup1::@1 [phi:scrollup1->scrollup1::@1]
   // [8] phi scrollup1::line#2 = 0 [phi:scrollup1->scrollup1::@1#0] -- vwuz1=vwuc1 
   lda #<0
@@ -145,8 +145,8 @@ scrollup2: {
     // variables
 
   .label l = 8
-  .label line2 = 2
   .label line1 = 9
+  .label line2 = 2
     // [20] phi from scrollup2 to scrollup2::@1 [phi:scrollup2->scrollup2::@1]
   // [20] phi scrollup2::l#4 = 0 [phi:scrollup2->scrollup2::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -219,10 +219,10 @@ scrollup3: {
 
     // variables
 
-  .label scrollup3__3 = 6
-  .label scrollup3__4 = 2
   .label l2 = 4
   .label line = 9
+  .label scrollup3__3 = 6
+  .label scrollup3__4 = 2
     // [31] phi from scrollup3 to scrollup3::@1 [phi:scrollup3->scrollup3::@1]
   // [31] phi scrollup3::line#2 = 0 [phi:scrollup3->scrollup3::@1#0] -- vwuz1=vwuc1 
   lda #<0

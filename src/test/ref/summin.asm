@@ -24,8 +24,8 @@ main: {
 
     // variables
 
-  .label s3 = 2
-  .label s1 = 3
+  .label s1 = 2
+  .label s3 = 3
     // [1] call sum
   // [14] phi from main to sum [phi:main->sum]
   // [14] phi sum::b#3 = 2 [phi:main->sum#0] -- vbuaa=vbuc1 

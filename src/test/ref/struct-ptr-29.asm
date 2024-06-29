@@ -63,8 +63,8 @@ print_person: {
 
     // variables
 
-  .label person = 2
-  .label i = 4
+  .label i = 2
+  .label person = 3
     // [6] SCREEN[idx#14] = DIGIT[*((char *)print_person::person#2)] -- pbuc1_derefidx_vbuxx=pbuc2_derefidx_(_deref_pbuz1) 
   ldy #0
   lda (person),y

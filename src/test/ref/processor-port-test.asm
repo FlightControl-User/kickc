@@ -643,8 +643,8 @@ testProcport: {
 
     // variables
 
-  .label port = 8
-  .label ddr2 = 9
+  .label ddr2 = 8
+  .label port = 9
     // [80] *PROCPORT_DDR = $ff -- _deref_pbuc1=vbuc2 
   lda #$ff
   sta.z PROCPORT_DDR

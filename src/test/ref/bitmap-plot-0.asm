@@ -98,8 +98,8 @@ bitmap_init: {
 
     // variables
 
-  .label yoffs = 5
   .label bitmap_init__7 = 7
+  .label yoffs = 5
     // [35] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   // [35] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -246,9 +246,9 @@ bitmap_plot: {
 
     // variables
 
+  .label bitmap_plot__1 = 5
   .label plotter = 3
   .label x = 8
-  .label bitmap_plot__1 = 5
     // [71] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#0] w= bitmap_plot_ylo[bitmap_plot::y#0] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
   lda bitmap_plot_yhi,x
   sta.z plotter+1
@@ -292,10 +292,10 @@ memset: {
 
     // variables
 
-  .label str = 3
   .label dst = 3
-  .label num = 5
   .label end = 5
+  .label num = 5
+  .label str = 3
     // [78] if(memset::num#2<=0) goto memset::@return -- vwuz1_le_0_then_la1 
   lda.z num
   bne !+

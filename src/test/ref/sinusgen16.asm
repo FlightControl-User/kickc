@@ -44,11 +44,11 @@ sin16s_gen: {
 
     // variables
 
+  .label i = $22
   .label sin16s_gen__2 = $1a
   .label sintab = $20
-  .label x = $22
-  .label i = $26
   .label step = $16
+  .label x = $24
     // [18] call div32u16u
 // u[4.28] step = PI*2/wavelength
   // [52] phi from sin16s_gen to div32u16u [phi:sin16s_gen->div32u16u]
@@ -159,18 +159,18 @@ sin16s: {
 
     // variables
 
-  .label usinx = $1a
-  .label x3_6 = 6
+  .label return = $1a
+  .label sin16s__4 = $e
   .label sinx = $1a
+  .label usinx = $1a
   .label x = $1c
   .label x1 = $12
-  .label x5_128 = 6
   .label x2 = $14
   .label x3 = $14
-  .label sin16s__4 = 8
+  .label x3_6 = 6
   .label x4 = $14
   .label x5 = 6
-  .label return = $1a
+  .label x5_128 = 6
     // [62] if(sin16s::x#0<PI_u4f28) goto sin16s::@1 -- vduz1_lt_vduc1_then_la1 
   lda.z x+3
   cmp #>PI_u4f28>>$10
@@ -440,12 +440,12 @@ mulu16_sel: {
 
     // variables
 
-  .label mulu16_sel__0 = 8
+  .label mulu16_sel__0 = $e
+  .label mulu16_sel__1 = $e
+  .label return = 6
   .label return_1 = $14
   .label v1 = $14
-  .label v2 = $c
-  .label mulu16_sel__1 = 8
-  .label return = 6
+  .label v2 = 8
     // [136] mul16u::a#0 = mulu16_sel::v1#5 -- vwuz1=vwuz2 
   lda.z v1
   sta.z mul16u.a
@@ -492,10 +492,10 @@ divr16u: {
 
     // variables
 
-  .label quotient = $c
   .label dividend = $12
+  .label quotient = 8
   .label rem = $14
-  .label return = $c
+  .label return = 8
     // [118] phi from divr16u to divr16u::@1 [phi:divr16u->divr16u::@1]
   // [118] phi divr16u::i#2 = 0 [phi:divr16u->divr16u::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -590,7 +590,7 @@ div32u16u: {
     // variables
 
   .label quotient_hi = 6
-  .label quotient_lo = $c
+  .label quotient_lo = 8
   .label return = $16
     // [53] call divr16u
   // [117] phi from div32u16u to divr16u [phi:div32u16u->divr16u]
@@ -650,10 +650,10 @@ mul16u: {
     // variables
 
   .label a = 6
-  .label res = 8
-  .label b = $c
-  .label mb = $e
-  .label return = 8
+  .label b = 8
+  .label mb = $a
+  .label res = $e
+  .label return = $e
     // [152] mul16u::mb#0 = (unsigned long)mul16u::b#0 -- vduz1=_dword_vwuz2 
   lda.z b
   sta.z mb
@@ -734,7 +734,7 @@ print_str: {
 
     // variables
 
-  .label str = $26
+  .label str = $22
     // [36] phi from print_str print_str::@3 to print_str::@1 [phi:print_str/print_str::@3->print_str::@1]
   // [36] phi print_char_cursor#1 = print_char_cursor#58 [phi:print_str/print_str::@3->print_str::@1#0] -- register_copy 
   // [36] phi print_str::str#3 = print_str::str#6 [phi:print_str/print_str::@3->print_str::@1#1] -- register_copy 

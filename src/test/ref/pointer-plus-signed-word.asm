@@ -26,8 +26,8 @@ main: {
 
     // variables
 
-  .label sc = 2
-  .label i = 4
+  .label i = 2
+  .label sc = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = -$a [phi:main->main::@1#0] -- vwsz1=vwsc1 
   lda #<-$a

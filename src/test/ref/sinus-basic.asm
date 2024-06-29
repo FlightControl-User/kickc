@@ -170,8 +170,8 @@ setFAC: {
 
     // variables
 
-  .label w = 6
   .label prepareMEM1_mem = 6
+  .label w = 6
     // setFAC::prepareMEM1
   // [35] setFAC::prepareMEM1_$0 = byte0  setFAC::prepareMEM1_mem#0 -- vbuaa=_byte0_vwuz1 
   lda.z prepareMEM1_mem

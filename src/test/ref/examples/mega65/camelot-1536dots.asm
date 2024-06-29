@@ -102,12 +102,12 @@
 
     // variables
 
-  .label graphics_render = 0
-  .label sin_y2_idx = 2
-  .label sin_y1_idx = 4
-  .label buffer = 6
-  .label sin_x1_idx = 7
-  .label sin_x2_idx = 9
+  .label buffer = 0
+  .label graphics_render = 1
+  .label sin_x1_idx = 3
+  .label sin_x2_idx = 5
+  .label sin_y1_idx = 7
+  .label sin_y2_idx = 9
     // code segment
 .segment Code
   // memoryRemap
@@ -142,9 +142,9 @@ memoryRemap: {
 
     // variables
 
-  .label yVal = $16
-  .label aVal = $17
-  .label xVal = $18
+  .label aVal = $16
+  .label xVal = $17
+  .label yVal = $18
   .label zVal = $19
     // [64] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
   // lower blocks offset page low
@@ -246,8 +246,8 @@ lpoke: {
 
     // variables
 
-  .label val = $d
-  .label addr = $e
+  .label addr = $d
+  .label val = $11
     // asm { ldz#0 ldaval sta((addr)),z  }
   // Use the 45GS02 32-bit addressing mode
   ldz #0
@@ -480,7 +480,7 @@ init_plot: {
     // variables
 
   .label gfx = $14
-  .label i = $1c
+  .label i = $1a
   .label init_plot__4 = $24
   .label init_plot__5 = $24
     // [111] phi from init_plot to init_plot::@1 [phi:init_plot->init_plot::@1]
@@ -567,9 +567,9 @@ plot: {
 
     // variables
 
-  .label plot__4 = $12
-  .label plot__3 = $12
   .label plot__0 = $12
+  .label plot__3 = $12
+  .label plot__4 = $12
   .label x = $14
     // [181] plot::$3 = plot::x#0 << 1 -- vwuz1=vwuz2_rol_1 
   lda.z x
@@ -623,17 +623,17 @@ render_dots: {
 
     // variables
 
-  .label render_dots__25 = $26
-  .label render_dots__24 = $28
-  .label render_dots__23 = $2a
-  .label render_dots__22 = $14
-  .label render_dots__21 = $2a
-  .label render_dots__20 = $14
-  .label i = $1e
+  .label i = $22
+  .label idx_x1 = $1c
   .label idx_x2 = $b
   .label idx_y1 = $24
-  .label idx_x1 = $1a
-  .label idx_y2 = $1c
+  .label idx_y2 = $1a
+  .label render_dots__20 = $14
+  .label render_dots__21 = $26
+  .label render_dots__22 = $14
+  .label render_dots__23 = $26
+  .label render_dots__24 = $28
+  .label render_dots__25 = $2a
     // [134] render_dots::idx_x1#0 = sin_x1_idx -- vwuz1=vwuz2 
   // Plot some dots
   lda.z sin_x1_idx
@@ -983,11 +983,11 @@ graphics_mode: {
 
     // variables
 
-  .label ch_x = $1a
-  .label ch = $1c
+  .label ch = $1a
+  .label ch_x = $1c
+  .label cols = $1e
+  .label i = $22
   .label screen = $14
-  .label i = $1e
-  .label cols = $20
     // [70] *((char *)VICIV+OFFSET_STRUCT_MEGA65_VICIV_CONTROLC) = VICIV_CHR16|VICIV_VFAST -- _deref_pbuc1=vbuc2 
   // 16-bit text mode
   ldz #VICIV_CHR16|VICIV_VFAST

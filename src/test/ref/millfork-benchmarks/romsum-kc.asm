@@ -19,11 +19,11 @@
 
     // variables
 
-  .label print_char_cursor = 2
-  .label print_line_cursor = 4
-  .label Ticks_1 = 6
-  .label last_time = 8
-  .label Ticks = $a
+  .label Ticks = 2
+  .label Ticks_1 = 4
+  .label last_time = 6
+  .label print_char_cursor = 8
+  .label print_line_cursor = $a
     // code segment
 .segment Code
   // print_str
@@ -35,7 +35,7 @@ print_str: {
 
     // variables
 
-  .label str = $c
+  .label str = $10
     // [80] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
   // [80] phi print_char_cursor#1 = print_char_cursor#54 [phi:print_str->print_str::@1#0] -- register_copy 
   // [80] phi print_str::str#2 = decimal_digits [phi:print_str->print_str::@1#1] -- pbuz1=pbuc1 
@@ -123,7 +123,7 @@ print_uint: {
 
     // variables
 
-  .label w = $10
+  .label w = $e
     // [53] print_uchar::b#0 = byte1  print_uint::w#0 -- vbuxx=_byte1_vwuz1 
   ldx.z w+1
   // [54] call print_uchar
@@ -155,7 +155,7 @@ print_uint_decimal: {
 
     // variables
 
-  .label w = $10
+  .label w = $e
     // [43] utoa::value#0 = print_uint_decimal::w#0
   // [44] call utoa
   // [58] phi from print_uint_decimal to utoa [phi:print_uint_decimal->utoa]
@@ -252,10 +252,10 @@ utoa: {
 
     // variables
 
-  .label digit_value = $c
-  .label buffer = $e
-  .label value = $10
+  .label buffer = $c
   .label digit = $12
+  .label digit_value = $10
+  .label value = $e
     // [59] phi from utoa to utoa::@1 [phi:utoa->utoa::@1]
   // [59] phi utoa::buffer#11 = decimal_digits [phi:utoa->utoa::@1#0] -- pbuz1=pbuc1 
   lda #<decimal_digits
@@ -372,10 +372,10 @@ utoa_append: {
 
     // variables
 
-  .label sub = $c
-  .label buffer = $e
-  .label value = $10
-  .label return = $10
+  .label buffer = $c
+  .label return = $e
+  .label sub = $10
+  .label value = $e
     // [95] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [95] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -492,9 +492,9 @@ sum: {
 
     // variables
 
-  .label p = $e
-  .label s = $10
-  .label return = $10
+  .label p = $c
+  .label return = $e
+  .label s = $e
     // [33] phi from sum to sum::@1 [phi:sum->sum::@1]
   // [33] phi sum::p#5 = rom [phi:sum->sum::@1#0] -- pbuz1=pbuc1 
   lda #<rom

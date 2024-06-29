@@ -21,8 +21,8 @@
 
     // variables
 
-  .label idx2 = 2
-  .label idx1 = 3
+  .label idx1 = 2
+  .label idx2 = 3
     // code segment
 .segment Code
   // fn1
@@ -145,10 +145,10 @@ main: {
 
     // variables
 
-  .label param_char = 4
-  .label f = 5
-  .label i = 7
-  .label j = 8
+  .label f = 4
+  .label i = 6
+  .label j = 7
+  .label param_char = 8
     // [33] phi from main to main::@1 [phi:main->main::@1]
   // [33] phi main::i#2 = 'a' [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #'a'

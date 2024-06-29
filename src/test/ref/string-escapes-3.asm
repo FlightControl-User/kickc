@@ -29,8 +29,8 @@ main: {
     // variables
 
   .label cursor = 2
-  .label msg = 4
-  .label line = 6
+  .label line = 4
+  .label msg = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::cursor#4 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<$400

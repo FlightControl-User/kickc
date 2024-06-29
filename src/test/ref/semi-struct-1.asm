@@ -283,8 +283,8 @@ init_points: {
 
     // variables
 
-  .label pos = 8
-  .label getPoint1_return = 9
+  .label getPoint1_return = 8
+  .label pos = $a
     // [6] phi from init_points to init_points::@1 [phi:init_points->init_points::@1]
   // [6] phi init_points::pos#10 = $a [phi:init_points->init_points::@1#0] -- vbuz1=vbuc1 
   lda #$a
@@ -350,7 +350,7 @@ print_points: {
 
     // variables
 
-  .label i = 8
+  .label i = $a
   .label point = $b
     // [19] call print_cls
   // [37] phi from print_points to print_cls [phi:print_points->print_cls]

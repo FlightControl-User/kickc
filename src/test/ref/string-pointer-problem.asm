@@ -47,9 +47,9 @@ set_process_name: {
 
     // variables
 
-  .label set_process_name__2 = 2
+  .label j = 2
   .label set_process_name__1 = 4
-  .label j = 6
+  .label set_process_name__2 = 6
     // [4] phi from set_process_name to set_process_name::@1 [phi:set_process_name->set_process_name::@1]
   // [4] phi set_process_name::j#2 = 0 [phi:set_process_name->set_process_name::@1#0] -- vwsz1=vwsc1 
   lda #<0

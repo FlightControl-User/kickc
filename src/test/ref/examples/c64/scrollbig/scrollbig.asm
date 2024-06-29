@@ -30,9 +30,9 @@
 
     // variables
 
-  .label current_chargen = 2
-  .label nxt = 4
-  .label current_bit = 6
+  .label current_bit = 2
+  .label current_chargen = 3
+  .label nxt = 5
     // code segment
 .segment Code
   // main
@@ -140,9 +140,9 @@ scroll_bit: {
 
     // variables
 
-  .label sc = 7
-  .label c = 9
-  .label scroll_bit__7 = 9
+  .label c = 7
+  .label sc = 9
+  .label scroll_bit__7 = 7
     // [21] current_bit#4 = current_bit#30 >> 1 -- vbuz1=vbuz1_ror_1 
   lsr.z current_bit
   // [22] if(current_bit#4!=0) goto scroll_bit::@1 -- vbuz1_neq_0_then_la1 
@@ -366,7 +366,7 @@ fillscreen: {
 
     // variables
 
-  .label cursor = 9
+  .label cursor = 7
     // [9] phi from fillscreen to fillscreen::@1 [phi:fillscreen->fillscreen::@1]
   // [9] phi fillscreen::cursor#2 = SCREEN [phi:fillscreen->fillscreen::@1#0] -- pbuz1=pbuc1 
   lda #<SCREEN

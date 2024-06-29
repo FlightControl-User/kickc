@@ -30,32 +30,32 @@
 
     // variables
 
-  .label tu = 2
-  .label conio_textcolor = 4
-  .label hiscore = 5
-  .label conio_line_text = 7
-  .label score = 9
-  .label conio_cursor_y = $b
-  .label conio_cursor_x = $c
-  .label duck = $d
-  .label j_2 = $f
-  .label j_1 = $10
-  .label j_3 = $11
-  .label rem8u = $12
-  .label duck_1 = $13
-  .label j = $15
-  .label y_1 = $16
-  .label k = $18
-  .label l = $19
-  .label m = $1a
-  .label conio_line_color = $1b
-  .label z_1 = $1d
-  .label peephole = $1f
-  .label n = $21
-  .label hiscore_1 = $22
-  .label y = $24
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
+  .label conio_line_text = 6
+  .label conio_textcolor = 8
+  .label duck = 9
+  .label duck_1 = $b
+  .label hiscore = $d
+  .label hiscore_1 = $f
+  .label j = $11
+  .label j_1 = $12
+  .label j_2 = $13
+  .label j_3 = $14
+  .label k = $15
+  .label l = $16
+  .label m = $17
+  .label n = $18
+  .label peephole = $19
+  .label rem8u = $1b
+  .label score = $1c
+  .label time = $1e
+  .label tu = $20
+  .label y = $22
+  .label y_1 = $24
   .label z = $26
-  .label time = $28
+  .label z_1 = $28
     // code segment
 .segment Code
   // memcpy
@@ -68,11 +68,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $2a
-  .label dst = $2c
-  .label src = $2e
-  .label destination = $2c
-  .label source = $2e
+  .label destination = $2a
+  .label dst = $2a
+  .label source = $2c
+  .label src = $2c
+  .label src_end = $2e
     // [479] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -128,10 +128,10 @@ memset: {
 
     // variables
 
-  .label str = $2c
   .label c = $30
-  .label dst = $2c
+  .label dst = $2a
   .label end = $31
+  .label str = $2a
     // memset::@1
   // [489] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -185,13 +185,13 @@ utoa: {
 
     // variables
 
-  .label utoa__11 = $3f
-  .label utoa__10 = $36
-  .label digit_value = $2a
+  .label buffer = $2c
+  .label digit = $36
+  .label digit_value = $2e
   .label started = $30
-  .label buffer = $2e
-  .label value = $33
-  .label digit = $37
+  .label utoa__10 = $37
+  .label utoa__11 = $3f
+  .label value = $34
     // [383] phi from utoa to utoa::@1 [phi:utoa->utoa::@1]
   // [383] phi utoa::buffer#10 = buffer [phi:utoa->utoa::@1#0] -- pbuz1=pbuc1 
   lda #<@buffer
@@ -313,11 +313,11 @@ utoa_append: {
 
     // variables
 
-  .label sub = $2a
-  .label buffer = $2e
-  .label value = $33
-  .label return = $33
-  .label digit = $35
+  .label buffer = $2c
+  .label digit = $33
+  .label return = $34
+  .label sub = $2e
+  .label value = $34
     // [426] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [426] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -373,10 +373,10 @@ gotoxy: {
     // variables
 
   .label gotoxy__7 = $39
-  .label y = $3b
-  .label line_offset = $39
+  .label gotoxy__8 = $3b
   .label gotoxy__9 = $39
-  .label gotoxy__8 = $3c
+  .label line_offset = $39
+  .label y = $3d
     // [300] if(gotoxy::y#4<$19+1) goto gotoxy::@3 -- vbuz1_lt_vbuc1_then_la1 
   lda.z y
   cmp #$19+1
@@ -554,7 +554,7 @@ cputs: {
     // variables
 
   .label c = $3f
-  .label s = $33
+  .label s = $34
     // [330] phi from cputs cputs::@2 to cputs::@1 [phi:cputs/cputs::@2->cputs::@1]
   // [330] phi conio_cursor_y#42 = conio_cursor_y#91 [phi:cputs/cputs::@2->cputs::@1#0] -- register_copy 
   // [330] phi conio_cursor_x#10 = conio_cursor_x#89 [phi:cputs/cputs::@2->cputs::@1#1] -- register_copy 
@@ -719,7 +719,7 @@ conio_c64_init: {
 
     // variables
 
-  .label line = $3b
+  .label line = $3d
     // [7] conio_c64_init::line#0 = *conio_c64_init::BASIC_CURSOR_LINE -- vbuz1=_deref_pbuc1 
   lda.z BASIC_CURSOR_LINE
   sta.z line
@@ -760,10 +760,10 @@ divr8u: {
 
     // variables
 
+  .label dividend = $36
+  .label divr8u__1 = $37
+  .label i = $33
   .label quotient = $30
-  .label divr8u__1 = $36
-  .label dividend = $37
-  .label i = $35
   .label rem = $38
   .label return = $30
     // [449] phi from divr8u to divr8u::@1 [phi:divr8u->divr8u::@1]
@@ -842,9 +842,9 @@ div16u8u: {
 
     // variables
 
+  .label dividend = $31
   .label quotient_hi = $3f
   .label quotient_lo = $30
-  .label dividend = $31
   .label return = $40
     // [432] divr8u::dividend#1 = byte1  div16u8u::dividend#0 -- vbuz1=_byte1_vwuz2 
   lda.z dividend+1
@@ -893,9 +893,9 @@ clear_screen: {
 
     // variables
 
-  .label clear_screen__5 = $2a
-  .label n = $42
   .label clear_screen__4 = $31
+  .label clear_screen__5 = $2e
+  .label n = $42
     // [314] phi from clear_screen to clear_screen::@1 [phi:clear_screen->clear_screen::@1]
   // [314] phi z#2 = 0 [phi:clear_screen->clear_screen::@1#0] -- vwuz1=vbuc1 
   lda #<0
@@ -976,9 +976,9 @@ random: {
 
     // variables
 
-  .label k = $37
-  .label random__3 = $3f
+  .label k = $36
   .label n = $42
+  .label random__3 = $3f
     // random::@1
 __b1:
   // [338] m = *((char *) 37140) -- vbuz1=_deref_pbuc1 
@@ -1165,7 +1165,7 @@ wait: {
 
     // variables
 
-  .label n = $37
+  .label n = $36
     // [374] m = 0 -- vbuz1=vbuc1 
   lda #0
   sta.z m
@@ -1243,8 +1243,8 @@ read_chrono: {
 
     // variables
 
-  .label read_chrono__5 = $2a
   .label read_chrono__0 = $31
+  .label read_chrono__5 = $2e
     // asm { jsr$ffde stal stxm  }
   jsr $ffde
   sta l
@@ -1307,53 +1307,53 @@ main: {
 
     // variables
 
-  .label main__107 = $43
-  .label main__128 = $45
-  .label main__127 = $45
-  .label main__104 = $47
-  .label main__125 = $49
-  .label main__124 = $4b
-  .label main__145 = $4d
-  .label main__122 = $4f
-  .label main__144 = $4d
-  .label main__120 = $51
-  .label main__142 = $53
-  .label main__141 = $53
-  .label main__180 = $55
-  .label main__61 = $2e
-  .label main__84 = $37
-  .label main__81 = $35
-  .label main__69 = $57
-  .label main__26 = $42
-  .label main__66 = $2c
-  .label main__88 = $59
-  .label main__119 = $4b
-  .label main__139 = $5a
-  .label main__138 = $5a
-  .label main__29 = $33
-  .label main__136 = $5c
-  .label main__179 = $55
-  .label main__134 = $5e
-  .label main__156 = $60
-  .label main__133 = $5e
-  .label main__155 = $60
+  .label main__104 = $43
+  .label main__107 = $45
+  .label main__110 = $47
+  .label main__119 = $49
+  .label main__120 = $4b
+  .label main__122 = $4d
+  .label main__124 = $49
+  .label main__125 = $4f
+  .label main__127 = $51
+  .label main__128 = $51
+  .label main__130 = $53
+  .label main__131 = $53
+  .label main__133 = $55
+  .label main__134 = $55
+  .label main__136 = $57
+  .label main__138 = $59
+  .label main__139 = $59
+  .label main__141 = $5b
+  .label main__142 = $5b
+  .label main__144 = $5d
+  .label main__145 = $5d
+  .label main__150 = $5f
+  .label main__151 = $61
+  .label main__152 = $61
+  .label main__153 = $63
+  .label main__154 = $63
+  .label main__155 = $65
+  .label main__156 = $65
   .label main__177 = $42
-  .label main__110 = $62
-  .label main__154 = $64
-  .label main__131 = $66
-  .label main__153 = $64
-  .label main__130 = $66
-  .label main__152 = $68
-  .label main__151 = $68
-  .label main__150 = $6a
-  .label main__72 = $6c
-  .label main__3 = $6e
-  .label main__96 = $40
-  .label main__97 = $55
-  .label main__92 = $70
+  .label main__179 = $67
+  .label main__180 = $67
+  .label main__26 = $42
+  .label main__29 = $34
+  .label main__3 = $69
+  .label main__35 = $6b
+  .label main__57 = $6d
+  .label main__61 = $2c
+  .label main__66 = $2a
+  .label main__69 = $6f
+  .label main__72 = $71
   .label main__78 = $30
-  .label main__35 = $71
-  .label main__57 = $73
+  .label main__81 = $33
+  .label main__84 = $36
+  .label main__88 = $73
+  .label main__92 = $74
+  .label main__96 = $40
+  .label main__97 = $67
     // [14] *((char *) 36879) = 8 -- _deref_pbuc1=vbuc2 
   lda #8
   sta $900f

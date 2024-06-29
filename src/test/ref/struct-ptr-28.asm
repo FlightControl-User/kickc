@@ -29,8 +29,8 @@ main: {
 
     // variables
 
-  .label jesper = 8
-  .label henriette = $19
+  .label henriette = 8
+  .label jesper = $19
     // [0] *(&main::jesper) = memcpy(*(&$0), struct Person, SIZEOF_STRUCT_PERSON) -- _deref_pssc1=_deref_pssc2_memcpy_vbuc3 
   ldy #SIZEOF_STRUCT_PERSON
 !:
@@ -81,8 +81,8 @@ print_person: {
     // variables
 
   .label person = 2
-  .label print_person__2 = 4
-  .label print_person__1 = 6
+  .label print_person__1 = 4
+  .label print_person__2 = 6
     // [6] SCREEN[idx#14] = DIGIT[*((char *)print_person::person#2)] -- pbuc1_derefidx_vbuxx=pbuc2_derefidx_(_deref_pbuz1) 
   ldy #0
   lda (person),y

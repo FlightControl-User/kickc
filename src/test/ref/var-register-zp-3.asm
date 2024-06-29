@@ -74,9 +74,9 @@ print2: {
 
     // variables
 
-  .label msg = 4
   .label at = 2
-  .label i = 6
+  .label i = 4
+  .label msg = 5
     // [6] phi from print2 to print2::@1 [phi:print2->print2::@1]
   // [6] phi print2::j#2 = 0 [phi:print2->print2::@1#0] -- vbuxx=vbuc1 
   ldx #0

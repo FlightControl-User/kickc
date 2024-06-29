@@ -390,9 +390,9 @@ gfx_init_screen0: {
 
     // variables
 
-  .label gfx_init_screen0__1 = 2
-  .label ch = 3
-  .label cy = 5
+  .label ch = 2
+  .label cy = 4
+  .label gfx_init_screen0__1 = 5
     // [46] phi from gfx_init_screen0 to gfx_init_screen0::@1 [phi:gfx_init_screen0->gfx_init_screen0::@1]
   // [46] phi gfx_init_screen0::ch#3 = SCREEN [phi:gfx_init_screen0->gfx_init_screen0::@1#0] -- pbuz1=pbuc1 
   lda #<SCREEN
@@ -468,12 +468,12 @@ gfx_init_plane_charset8: {
 
     // variables
 
-  .label col = 6
-  .label ch = 5
-  .label chargen = 3
-  .label bits = 7
+  .label bits = 6
+  .label ch = 4
+  .label chargen = 2
+  .label col = 7
+  .label cr = 5
   .label gfxa = 8
-  .label cr = 2
     // [60] call dtvSetCpuBankSegment1
   // [84] phi from gfx_init_plane_charset8 to dtvSetCpuBankSegment1 [phi:gfx_init_plane_charset8->dtvSetCpuBankSegment1]
   // [84] phi dtvSetCpuBankSegment1::cpuBankIdx#2 = gfx_init_plane_charset8::gfxbCpuBank#0 [phi:gfx_init_plane_charset8->dtvSetCpuBankSegment1#0] -- vbuaa=vbuc1 

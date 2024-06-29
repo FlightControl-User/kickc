@@ -223,12 +223,12 @@ mulf_init: {
     // variables
 
   .label c = 6
-  .label sqr = 7
-  .label sqr2_lo = 9
+  .label dir = 7
+  .label sqr = 8
+  .label sqr1_hi = $a
   .label sqr1_lo = 4
-  .label sqr2_hi = $b
-  .label dir = $d
-  .label sqr1_hi = $e
+  .label sqr2_hi = $c
+  .label sqr2_lo = $e
     // [13] phi from mulf_init to mulf_init::@1 [phi:mulf_init->mulf_init::@1]
   // [13] phi mulf_init::x_2#3 = 0 [phi:mulf_init->mulf_init::@1#0] -- vbuxx=vbuc1 
   ldx #0

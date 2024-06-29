@@ -19,8 +19,8 @@
     // variables
 
   .label print_char_cursor = 2
-  .label print_line_cursor = 4
-  .label print_char_cursor_1 = 6
+  .label print_char_cursor_1 = 4
+  .label print_line_cursor = 6
   .label print_line_cursor_1 = 8
     // code segment
 .segment Code
@@ -286,12 +286,12 @@ main: {
 
     // variables
 
-  .label main__3 = $c
   .label dw = $12
-  .label main__29 = $16
-  .label main__6 = $16
-  .label main__28 = $c
   .label dw2 = $e
+  .label main__28 = $c
+  .label main__29 = $16
+  .label main__3 = $c
+  .label main__6 = $16
     // [1] call print_cls
   // [41] phi from main to print_cls [phi:main->print_cls]
   jsr print_cls

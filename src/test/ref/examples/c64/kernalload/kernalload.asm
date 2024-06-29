@@ -49,9 +49,9 @@ strlen: {
 
     // variables
 
-  .label str = 2
-  .label len = 4
-  .label return = 4
+  .label len = 2
+  .label return = 2
+  .label str = 4
     // [42] phi from strlen to strlen::@1 [phi:strlen->strlen::@1]
   // [42] phi strlen::len#2 = 0 [phi:strlen->strlen::@1#0] -- vwuz1=vwuc1 
   lda #<0
@@ -226,7 +226,7 @@ setnam: {
 
   .label filename = 6
   .label filename_len = 8
-  .label setnam__0 = 4
+  .label setnam__0 = 2
     // [27] strlen::str#1 = setnam::filename -- pbuz1=pbuz2 
   lda.z filename
   sta.z strlen.str
@@ -287,8 +287,8 @@ load: {
     // variables
 
   .label address = $a
-  .label verify = $c
-  .label status = $d
+  .label status = $c
+  .label verify = $d
     // [36] load::status = 0 -- vbuz1=vbuc1 
   lda #0
   sta.z status

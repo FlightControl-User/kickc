@@ -105,9 +105,9 @@ memoryRemap: {
 
     // variables
 
-  .label yVal = 0
-  .label aVal = 1
-  .label xVal = 2
+  .label aVal = 0
+  .label xVal = 1
+  .label yVal = 2
   .label zVal = 3
     // [54] memoryRemap::aVal = 0 -- vbuz1=vbuc1 
   // lower blocks offset page low
@@ -148,8 +148,8 @@ memset_dma: {
 
     // variables
 
-  .label num = 4
-  .label dest = 6
+  .label dest = 4
+  .label num = 6
     // [61] memset_dma::dmaMode#0 = *((char *)DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B) -- vbuxx=_deref_pbuc1 
   // Remember current F018 A/B mode
   ldx DMA+OFFSET_STRUCT_F018_DMAGIC_EN018B
@@ -276,9 +276,9 @@ main: {
 
     // variables
 
-  .label logo_dest = 8
-  .label c = $a
-  .label erow = $c
+  .label c = 8
+  .label erow = $a
+  .label logo_dest = $c
   .label logo_src = $e
     // main::SEI1
   // asm { sei  }

@@ -25,9 +25,9 @@ mul8u: {
 
     // variables
 
-  .label res = 2
-  .label mb = 4
-  .label return = 2
+  .label mb = 2
+  .label res = 4
+  .label return = 4
     // [16] mul8u::mb#0 = (unsigned int)mul8u::b#0 -- vwuz1=_word_vbuaa 
   sta.z mb
   lda #0
@@ -94,7 +94,7 @@ main: {
 
   .label a = 6
   .label i = 7
-  .label main__0 = 2
+  .label main__0 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#4 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0

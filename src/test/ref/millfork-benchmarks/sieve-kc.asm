@@ -20,11 +20,11 @@
 
     // variables
 
-  .label print_char_cursor = 2
-  .label print_line_cursor = 4
-  .label Ticks_1 = 6
-  .label last_time = 8
-  .label Ticks = $a
+  .label Ticks = 2
+  .label Ticks_1 = 4
+  .label last_time = 6
+  .label print_char_cursor = 8
+  .label print_line_cursor = $a
     // code segment
 .segment Code
   // print_ln
@@ -244,8 +244,8 @@ round: {
 
     // variables
 
-  .label p = $e
-  .label S = $10
+  .label S = $e
+  .label p = $10
     // [33] phi from round to round::@1 [phi:round->round::@1]
   // [33] phi round::p#2 = Sieve [phi:round->round::@1#0] -- pbuz1=pbuc1 
   lda #<Sieve

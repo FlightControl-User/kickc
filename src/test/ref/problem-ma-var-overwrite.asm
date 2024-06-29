@@ -28,10 +28,10 @@ test: {
 
     // variables
 
-  .label dst = 4
-  .label test__1 = 6
-  .label diff = 6
-  .label videoMem = 6
+  .label diff = 4
+  .label dst = 6
+  .label test__1 = 4
+  .label videoMem = 4
     // [8] test::dst = (char *) 0 -- pbuz1=pbuc1 
   lda #<0
   sta.z dst

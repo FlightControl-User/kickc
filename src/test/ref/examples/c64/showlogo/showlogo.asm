@@ -57,9 +57,9 @@ memset: {
 
     // variables
 
-  .label str = 2
   .label dst = 2
   .label end = 4
+  .label str = 2
     // memset::@1
   // [17] memset::end#0 = (char *)memset::str#3 + (unsigned int)$28*$19 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z str

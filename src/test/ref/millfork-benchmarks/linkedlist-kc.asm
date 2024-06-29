@@ -19,12 +19,12 @@
 
     // variables
 
-  .label print_char_cursor = 2
-  .label free_ = 4
-  .label print_line_cursor = 6
-  .label Ticks_1 = 8
-  .label last_time = $a
-  .label Ticks = $c
+  .label Ticks = 2
+  .label Ticks_1 = 4
+  .label free_ = 6
+  .label last_time = 8
+  .label print_char_cursor = $a
+  .label print_line_cursor = $c
   .label root = $e
     // code segment
 .segment Code
@@ -320,8 +320,8 @@ sum: {
     // variables
 
   .label current = $16
-  .label s = $18
   .label return = $18
+  .label s = $18
     // [34] sum::current#1 = root#12
   // [35] phi from sum to sum::@1 [phi:sum->sum::@1]
   // [35] phi sum::s#3 = 0 [phi:sum->sum::@1#0] -- vwuz1=vbuc1 
@@ -378,8 +378,8 @@ main: {
 
     // variables
 
-  .label main__5 = $18
   .label i = $14
+  .label main__5 = $18
     // [6] call start
   jsr start
   // [7] phi from main to main::@1 [phi:main->main::@1]

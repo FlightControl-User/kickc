@@ -31,11 +31,11 @@
 
     // variables
 
-  .label print_char_cursor = 2
-  .label print_line_cursor = 4
-  .label Ticks_1 = 6
-  .label last_time = 8
-  .label Ticks = $a
+  .label Ticks = 2
+  .label Ticks_1 = 4
+  .label last_time = 6
+  .label print_char_cursor = 8
+  .label print_line_cursor = $a
   .label rand_state = $c
     // code segment
 .segment Code
@@ -197,8 +197,8 @@ rand: {
     // variables
 
   .label rand__0 = $e
-  .label rand__2 = $10
-  .label rand__1 = $12
+  .label rand__1 = $10
+  .label rand__2 = $12
   .label return = $14
     // [87] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
   lda.z rand_state+1
@@ -326,13 +326,13 @@ doplasma: {
 
     // variables
 
-  .label ii = $1c
-  .label c1a = $19
-  .label c2b = $1d
-  .label c2a = $1e
-  .label c1b = $18
+  .label c1a = $1c
+  .label c1b = $1b
+  .label c2a = $1d
+  .label c2b = $1e
   .label i = $1f
-  .label scrn = $1a
+  .label ii = $18
+  .label scrn = $16
     // [63] phi from doplasma to doplasma::@1 [phi:doplasma->doplasma::@1]
   // [63] phi doplasma::c1b#3 = 0 [phi:doplasma->doplasma::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -476,14 +476,14 @@ makechar: {
 
     // variables
 
-  .label makechar__7 = $16
-  .label makechar__10 = $16
-  .label makechar__4 = $18
-  .label s = $19
-  .label c = $1a
-  .label makechar__8 = $16
-  .label i = $1c
+  .label c = $16
+  .label i = $18
+  .label makechar__10 = $19
   .label makechar__3 = $14
+  .label makechar__4 = $1b
+  .label makechar__7 = $19
+  .label makechar__8 = $19
+  .label s = $1c
     // [27] phi from makechar to makechar::@1 [phi:makechar->makechar::@1]
   // [27] phi makechar::c#3 = 0 [phi:makechar->makechar::@1#0] -- vwuz1=vbuc1 
   lda #<0
@@ -620,9 +620,9 @@ main: {
 
     // variables
 
-  .label v = $20
+  .label block = $20
   .label count = $21
-  .label block = $23
+  .label v = $23
     // [7] call makechar
   // [26] phi from main to makechar [phi:main->makechar]
   jsr makechar

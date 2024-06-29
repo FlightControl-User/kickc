@@ -27,12 +27,12 @@ plus: {
 
     // variables
 
-  .label a_border = 2
-  .label b_border = 3
-  .label return_bg = 4
-  .label return_border = 5
-  .label a_bg = 6
-  .label b_bg = 7
+  .label a_bg = 2
+  .label a_border = 3
+  .label b_bg = 4
+  .label b_border = 5
+  .label return_bg = 6
+  .label return_border = 7
     // [19] plus::$0 = plus::a_border + plus::b_border -- vbuxx=vbuz1_plus_vbuz2 
   lda.z a_border
   clc

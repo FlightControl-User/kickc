@@ -26,12 +26,12 @@ main: {
     // variables
 
   .label bs = 2
-  .label du = 3
-  .label bu = 7
-  .label ws = 8
-  .label wu = $a
-  .label ds = $c
-  .label ptr = $10
+  .label bu = 3
+  .label ds = 4
+  .label du = 8
+  .label ptr = $c
+  .label ws = $e
+  .label wu = $10
     // [0] main::bu = 7 -- vbuz1=vbuc1 
   lda #7
   sta.z bu

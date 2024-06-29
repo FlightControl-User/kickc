@@ -27,8 +27,8 @@ main: {
 
     // variables
 
-  .label sc = 2
-  .label bits = 4
+  .label bits = 2
+  .label sc = 3
   .label y = 5
     // asm { sei  }
   sei

@@ -18,11 +18,11 @@
 
     // variables
 
-  .label print_char_cursor = 2
-  .label test_last = 4
-  .label test_idx = 5
-  .label prime_idx = 6
-  .label potential = 8
+  .label potential = 2
+  .label prime_idx = 4
+  .label print_char_cursor = 6
+  .label test_idx = 8
+  .label test_last = 9
     // code segment
 .segment Code
   // print_str
@@ -34,7 +34,7 @@ print_str: {
 
     // variables
 
-  .label str = $c
+  .label str = $a
     // [100] phi from print_str to print_str::@1 [phi:print_str->print_str::@1]
   // [100] phi print_char_cursor#1 = print_char_cursor#34 [phi:print_str->print_str::@1#0] -- register_copy 
   // [100] phi print_str::str#2 = decimal_digits [phi:print_str->print_str::@1#1] -- pbuz1=pbuc1 
@@ -143,10 +143,10 @@ utoa: {
 
     // variables
 
-  .label digit_value = $a
-  .label buffer = $c
-  .label value = $e
+  .label buffer = $a
   .label digit = $13
+  .label digit_value = $e
+  .label value = $c
     // [79] phi from utoa to utoa::@1 [phi:utoa->utoa::@1]
   // [79] phi utoa::buffer#11 = decimal_digits [phi:utoa->utoa::@1#0] -- pbuz1=pbuc1 
   lda #<decimal_digits
@@ -263,10 +263,10 @@ utoa_append: {
 
     // variables
 
-  .label sub = $a
-  .label buffer = $c
-  .label value = $e
-  .label return = $e
+  .label buffer = $a
+  .label return = $c
+  .label sub = $e
+  .label value = $c
     // [107] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [107] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -319,8 +319,8 @@ mul8u: {
 
     // variables
 
+  .label mb = $c
   .label res = $14
-  .label mb = $e
   .label return = $14
     // [34] mul8u::mb#0 = (unsigned int)mul8u::b#0 -- vwuz1=_word_vbuaa 
   sta.z mb
@@ -389,10 +389,10 @@ divr8u: {
 
     // variables
 
-  .label quotient = $10
+  .label dividend = $10
   .label divisor = $11
-  .label dividend = $12
-  .label return = $10
+  .label quotient = $12
+  .label return = $12
     // [62] phi from divr8u to divr8u::@1 [phi:divr8u->divr8u::@1]
   // [62] phi divr8u::i#2 = 0 [phi:divr8u->divr8u::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -471,8 +471,8 @@ div16u8u: {
 
     // variables
 
-  .label divisor = $11
   .label dividend = $16
+  .label divisor = $11
     // [44] divr8u::dividend#1 = byte1  div16u8u::dividend#0 -- vbuz1=_byte1_vwuz2 
   lda.z dividend+1
   sta.z divr8u.dividend
@@ -511,9 +511,9 @@ main: {
 
     // variables
 
-  .label main__14 = $e
-  .label main__15 = $e
   .label main__0 = $14
+  .label main__14 = $c
+  .label main__15 = $c
     // [0] *(PRIMES+1*SIZEOF_UNSIGNED_INT) = 2 -- _deref_pwuc1=vbuc2 
   lda #<2
   sta PRIMES+1*SIZEOF_UNSIGNED_INT

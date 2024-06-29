@@ -25,11 +25,11 @@ main: {
 
     // variables
 
-  .label du = 2
-  .label ws = 6
-  .label wu = 8
-  .label ds = $a
-  .label ptr = $e
+  .label ds = 2
+  .label du = 6
+  .label ptr = $a
+  .label ws = $c
+  .label wu = $e
     // [0] main::wu = $4e20 -- vwuz1=vwuc1 
   lda #<$4e20
   sta.z wu

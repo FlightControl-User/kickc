@@ -21,12 +21,12 @@
 
     // variables
 
-  .label conio_cursor_y = 2
-  .label conio_cursor_x = 3
-  .label conio_scroll_enable = 4
-  .label conio_textcolor = 5
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
   .label conio_line_text = 6
-  .label conio_line_color = 8
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
     // code segment
 .segment Code
   // memcpy
@@ -39,11 +39,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $10
-  .label dst = $12
-  .label src = $14
-  .label destination = $12
-  .label source = $14
+  .label destination = $10
+  .label dst = $10
+  .label source = $12
+  .label src = $12
+  .label src_end = $14
     // [98] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -99,9 +99,9 @@ memset: {
 
     // variables
 
-  .label str = $12
-  .label dst = $12
-  .label end = $10
+  .label dst = $10
+  .label end = $14
+  .label str = $10
     // memset::@1
   // [108] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -151,7 +151,7 @@ clrscr: {
 
     // variables
 
-  .label line_cols = $14
+  .label line_cols = $12
   .label line_text = $16
     // [57] phi from clrscr to clrscr::@1 [phi:clrscr->clrscr::@1]
   // [57] phi clrscr::line_cols#5 = COLORRAM [phi:clrscr->clrscr::@1#0] -- pbuz1=pbuc1 
@@ -249,12 +249,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = $a
-  .label gotoxy__6 = $a
-  .label gotoxy__5 = $c
-  .label line_offset = $a
-  .label gotoxy__9 = $a
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
   .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
     // [36] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19+1
   bcc __b2

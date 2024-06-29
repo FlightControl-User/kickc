@@ -24,8 +24,8 @@ main: {
 
     // variables
 
-  .label screen = 2
-  .label cols = 4
+  .label cols = 2
+  .label screen = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::cols#2 = (char *) 55296 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<$d800

@@ -68,9 +68,9 @@ memset: {
 
     // variables
 
-  .label str = 2
   .label dst = 2
   .label end = 4
+  .label str = 2
     // memset::@1
   // [67] memset::end#0 = (char *)memset::str#3 + $3e8 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z str
@@ -121,8 +121,8 @@ mul8u: {
 
     // variables
 
-  .label res = 2
   .label mb = 6
+  .label res = 2
   .label return = 2
     // [75] phi from mul8u to mul8u::@1 [phi:mul8u->mul8u::@1]
   // [75] phi mul8u::mb#2 = (unsigned int)mul8u::b#0 [phi:mul8u->mul8u::@1#0] -- vwuz1=vwuc1 
@@ -354,7 +354,6 @@ draw_block: {
 
     // variables
 
-  .label z_1 = 4
   .label draw_block__10 = 4
   .label draw_block__11 = 6
   .label draw_block__12 = 8
@@ -363,12 +362,13 @@ draw_block: {
   .label draw_block__15 = $e
   .label draw_block__16 = $10
   .label draw_block__17 = $12
-  .label draw_block__6 = $c
-  .label y = $14
-  .label x1 = 4
   .label draw_block__18 = 4
-  .label z = 2
+  .label draw_block__6 = $c
   .label draw_block__8 = $10
+  .label x1 = 4
+  .label y = $14
+  .label z = 2
+  .label z_1 = 4
     // [30] draw_block::tileno#1 = draw_block::tileno#0 << 2 -- vbuyy=vbuyy_rol_2 
   tya
   asl

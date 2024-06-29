@@ -27,8 +27,8 @@ main: {
 
     // variables
 
-  .label msg = 2
-  .label c = 4
+  .label c = 2
+  .label msg = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#4 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
   ldx #0

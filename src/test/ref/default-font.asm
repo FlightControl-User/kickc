@@ -76,8 +76,8 @@ main: {
     // variables
 
   .label ch = 4
-  .label x = 5
-  .label screen = 6
+  .label screen = 5
+  .label x = 7
     // [1] call memset
   // [13] phi from main to memset [phi:main->memset]
   jsr memset

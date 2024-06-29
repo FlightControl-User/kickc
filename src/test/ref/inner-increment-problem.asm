@@ -24,8 +24,8 @@ main: {
 
     // variables
 
-  .label screen = 2
-  .label i = 4
+  .label i = 2
+  .label screen = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
   lda #<0

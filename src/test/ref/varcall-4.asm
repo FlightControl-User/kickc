@@ -99,13 +99,13 @@ fg_sum: {
 
     // variables
 
-  .label a_fg = 2
-  .label b_fg = 3
-  .label a_border = 4
-  .label b_border = 5
-  .label return = 6
-  .label a_bg = 7
-  .label b_bg = 8
+  .label a_bg = 2
+  .label a_border = 3
+  .label a_fg = 4
+  .label b_bg = 5
+  .label b_border = 6
+  .label b_fg = 7
+  .label return = 8
     // [0] fg_sum::$0 = fg_sum::a_fg + fg_sum::b_fg -- vbuaa=vbuz1_plus_vbuz2 
   lda.z a_fg
   clc

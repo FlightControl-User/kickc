@@ -115,7 +115,7 @@ print_uint_at: {
 
     // variables
 
-  .label at = 5
+  .label at = 4
   .label w = 7
     // [23] print_uchar_at::b#0 = byte1  print_uint_at::w#2 -- vbuz1=_byte1_vwuz2 
   lda.z w+1
@@ -205,8 +205,8 @@ print_uchar_at: {
 
     // variables
 
-  .label b = 4
-  .label at = 5
+  .label at = 4
+  .label b = 6
     // [31] print_uchar_at::$0 = print_uchar_at::b#2 >> 4 -- vbuaa=vbuz1_ror_4 
   lda.z b
   lsr

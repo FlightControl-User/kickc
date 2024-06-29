@@ -36,13 +36,13 @@ init_font_hex: {
 
     // variables
 
-  .label proto_lo = 2
+  .label c = 2
+  .label c1 = 3
   .label charset = 4
-  .label proto_hi = 6
-  .label init_font_hex__0 = 8
-  .label c = 9
-  .label idx = $a
-  .label c1 = $b
+  .label idx = 6
+  .label init_font_hex__0 = 7
+  .label proto_hi = 8
+  .label proto_lo = $a
     // [10] phi from init_font_hex to init_font_hex::@1 [phi:init_font_hex->init_font_hex::@1]
   // [10] phi init_font_hex::c#6 = 0 [phi:init_font_hex->init_font_hex::@1#0] -- vbuz1=vbuc1 
   lda #0

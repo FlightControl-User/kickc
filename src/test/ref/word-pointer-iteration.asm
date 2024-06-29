@@ -26,9 +26,9 @@ main: {
 
     // variables
 
-  .label w = 2
-  .label wp = 4
-  .label idx = 6
+  .label idx = 2
+  .label w = 3
+  .label wp = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vbuxx=vbuc1 
   ldx #0

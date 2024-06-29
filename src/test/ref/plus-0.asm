@@ -61,9 +61,9 @@ fill: {
 
     // variables
 
-  .label fill__7 = 2
-  .label screen = 4
-  .label fill__5 = 6
+  .label fill__5 = 2
+  .label fill__7 = 4
+  .label screen = 6
     // [6] phi from fill to fill::@1 [phi:fill->fill::@1]
   // [6] phi fill::i#4 = 0 [phi:fill->fill::@1#0] -- vbuyy=vbuc1 
   ldy #0

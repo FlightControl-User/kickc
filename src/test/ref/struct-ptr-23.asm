@@ -65,8 +65,8 @@ print_person: {
     // variables
 
   .label person = 2
-  .label print_person__4 = 2
   .label print_person__3 = 4
+  .label print_person__4 = 2
     // [6] print_person::$0 = '0' + *((char *)print_person::person#2) -- vbuaa=vbuc1_plus__deref_pbuz1 
   lda #'0'
   clc

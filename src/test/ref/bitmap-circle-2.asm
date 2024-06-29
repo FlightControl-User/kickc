@@ -152,16 +152,16 @@ circle: {
 
     // variables
 
-  .label circle__9 = 8
-  .label p = $e
-  .label circle__10 = $e
-  .label r = $c
   .label circle__0 = $e
-  .label y = $c
-  .label x1 = $a
-  .label circle__5 = 4
+  .label circle__10 = $e
+  .label circle__5 = 8
+  .label circle__6 = 8
   .label circle__7 = $e
-  .label circle__6 = 4
+  .label circle__9 = 4
+  .label p = $e
+  .label r = $a
+  .label x1 = $c
+  .label y = $a
     // [20] circle::$0 = circle::r#0 << 1 -- vwsz1=vwsz2_rol_1 
   lda.z r
   asl
@@ -474,14 +474,14 @@ plot: {
 
     // variables
 
-  .label plot__8 = 2
-  .label x = 4
-  .label plot__15 = 6
-  .label y = 8
   .label location = 2
-  .label plot__16 = 6
-  .label plot__11 = 8
+  .label plot__11 = 4
   .label plot__12 = 6
+  .label plot__15 = 6
+  .label plot__16 = 6
+  .label plot__8 = 2
+  .label x = 8
+  .label y = 4
     // [61] if(plot::x#8<0) goto plot::@return -- vwsz1_lt_0_then_la1 
   lda.z x+1
   bpl !__breturn+
@@ -622,9 +622,9 @@ fill: {
 
     // variables
 
-  .label size = $a
-  .label end = $a
-  .label addr = $c
+  .label addr = $a
+  .label end = $c
+  .label size = $c
     // [14] fill::end#0 = fill::addr#0 + fill::size#2 -- pbuz1=pbuz2_plus_vwsz1 
   clc
   lda.z end

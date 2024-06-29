@@ -25,8 +25,8 @@ main: {
 
     // variables
 
-  .label du = 2
-  .label ds = 6
+  .label ds = 2
+  .label du = 6
     // [0] main::du = $1e8480 -- vduz1=vduc1 
   lda #<$1e8480
   sta.z du

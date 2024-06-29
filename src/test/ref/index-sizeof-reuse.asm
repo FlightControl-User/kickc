@@ -29,9 +29,9 @@ main: {
 
     // variables
 
-  .label v = 2
+  .label i1 = 2
   .label line = 3
-  .label i1 = 5
+  .label v = 5
     // asm { sei  }
   sei
   // [1] phi from main to main::@1 [phi:main->main::@1]

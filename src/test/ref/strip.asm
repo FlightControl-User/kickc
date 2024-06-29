@@ -88,9 +88,9 @@ strip: {
 
     // variables
 
-  .label p = 4
-  .label p_1 = 6
-  .label dest = 8
+  .label dest = 4
+  .label p = 6
+  .label p_1 = 8
     // [10] strip::p#7 = strip::dest#0 -- pbuz1=pbuz2 
   lda.z dest
   sta.z p_1
@@ -155,7 +155,7 @@ print: {
 
     // variables
 
-  .label msg = 6
+  .label msg = 8
     // [21] phi from print print::@1 to print::@1 [phi:print/print::@1->print::@1]
   // [21] phi screen#11 = screen#17 [phi:print/print::@1->print::@1#0] -- register_copy 
   // [21] phi print::msg#3 = print::msg#4 [phi:print/print::@1->print::@1#1] -- register_copy 

@@ -29,9 +29,9 @@ main: {
 
     // variables
 
-  .label to_x = 2
-  .label to_y = 4
-  .label j = 6
+  .label j = 2
+  .label to_x = 3
+  .label to_y = 5
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::j#3 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0

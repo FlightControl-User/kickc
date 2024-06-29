@@ -85,8 +85,8 @@ main: {
 
     // variables
 
-  .label y = 2
-  .label row = 3
+  .label row = 2
+  .label y = 4
     // asm { sei  }
   sei
   // [1] call memset

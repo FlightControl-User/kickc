@@ -24,13 +24,13 @@
 
     // variables
 
-  .label psp1 = 2
-  .label print_char_cursor = 4
-  .label psp2 = 6
-  .label print_line_cursor = 8
-  .label zr = $a
+  .label print_char_cursor = 2
+  .label print_line_cursor = 4
+  .label psp1 = 6
+  .label psp2 = 8
+  .label xr = $a
   .label yr = $b
-  .label xr = $c
+  .label zr = $c
     // code segment
 .segment Code
   // print_str
@@ -546,9 +546,9 @@ mulf_init: {
 
     // variables
 
-  .label val = $11
   .label add = $f
   .label sqr = $d
+  .label val = $11
     // [18] phi from mulf_init to mulf_init::@1 [phi:mulf_init->mulf_init::@1]
   // [18] phi mulf_init::add#2 = 1 [phi:mulf_init->mulf_init::@1#0] -- vwsz1=vwsc1 
   lda #<1

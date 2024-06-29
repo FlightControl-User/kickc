@@ -19,8 +19,8 @@
     // variables
 
   .label print_char_cursor = 2
-  .label print_line_cursor = 4
-  .label print_char_cursor_1 = 6
+  .label print_char_cursor_1 = 4
+  .label print_line_cursor = 6
   .label print_line_cursor_1 = 8
     // code segment
 .segment Code
@@ -33,7 +33,7 @@ print_str: {
 
     // variables
 
-  .label str = $e
+  .label str = $a
     // [59] print_char_cursor#42 = print_char_cursor#13 -- pbuz1=pbuz2 
   lda.z print_char_cursor_1
   sta.z print_char_cursor
@@ -130,7 +130,7 @@ print_ulong_decimal: {
 
     // variables
 
-  .label w = $10
+  .label w = $c
     // [21] ultoa::value#0 = print_ulong_decimal::w#0
   // [22] call ultoa
   // [38] phi from print_ulong_decimal to ultoa [phi:print_ulong_decimal->ultoa]
@@ -253,10 +253,10 @@ ultoa: {
 
     // variables
 
-  .label digit_value = $a
-  .label buffer = $e
-  .label value = $10
+  .label buffer = $a
   .label digit = $16
+  .label digit_value = $10
+  .label value = $c
     // [39] phi from ultoa to ultoa::@1 [phi:ultoa->ultoa::@1]
   // [39] phi ultoa::buffer#11 = decimal_digits_long [phi:ultoa->ultoa::@1#0] -- pbuz1=pbuc1 
   lda #<decimal_digits_long
@@ -388,10 +388,10 @@ ultoa_append: {
 
     // variables
 
-  .label sub = $a
-  .label buffer = $e
-  .label value = $10
-  .label return = $10
+  .label buffer = $a
+  .label return = $c
+  .label sub = $10
+  .label value = $c
     // [67] phi from ultoa_append to ultoa_append::@1 [phi:ultoa_append->ultoa_append::@1]
   // [67] phi ultoa_append::digit#2 = 0 [phi:ultoa_append->ultoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -457,14 +457,14 @@ main: {
 
     // variables
 
-  .label main__5 = $10
-  .label main__6 = $10
-  .label main__7 = $10
-  .label main__8 = $10
-  .label main__9 = $10
   .label i = $17
-  .label main__10 = $10
-  .label main__11 = $10
+  .label main__10 = $c
+  .label main__11 = $c
+  .label main__5 = $c
+  .label main__6 = $c
+  .label main__7 = $c
+  .label main__8 = $c
+  .label main__9 = $c
     // [1] call print_cls
   // [18] phi from main to print_cls [phi:main->print_cls]
   jsr print_cls

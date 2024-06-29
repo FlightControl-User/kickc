@@ -24,10 +24,10 @@ main: {
 
     // variables
 
-  .label zpptr2 = 2
+  .label i = 2
+  .label j = 3
   .label w = 4
-  .label i = 6
-  .label j = 7
+  .label zpptr2 = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::j#6 = 0 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #0

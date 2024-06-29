@@ -47,9 +47,9 @@ memset: {
 
     // variables
 
-  .label str = 2
   .label dst = 2
   .label end = 4
+  .label str = 2
     // memset::@1
   // [50] memset::end#0 = (char *)memset::str#4 + $3e8 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z str
@@ -103,8 +103,8 @@ rand: {
     // variables
 
   .label rand__0 = 4
-  .label rand__2 = 6
-  .label rand__1 = 8
+  .label rand__1 = 6
+  .label rand__2 = 8
   .label return = $a
     // [57] rand::$0 = rand_state << 7 -- vwuz1=vwuz2_rol_7 
   lda.z rand_state+1
@@ -166,15 +166,15 @@ main: {
 
     // variables
 
-  .label main__3 = 2
-  .label main__30 = 2
-  .label offset = 2
-  .label main__29 = $c
-  .label main__6 = $e
-  .label main__8 = 2
-  .label y = $10
   .label main__10 = $a
   .label main__24 = 2
+  .label main__29 = $c
+  .label main__3 = 2
+  .label main__30 = 2
+  .label main__6 = $e
+  .label main__8 = 2
+  .label offset = 2
+  .label y = $10
     // [6] call memset
   // [49] phi from main to memset [phi:main->memset]
   // [49] phi memset::c#5 = $a0 [phi:main->memset#0] -- vbuxx=vbuc1 

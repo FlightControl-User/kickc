@@ -283,11 +283,11 @@ main: {
 
     // variables
 
-  .label op = $d
-  .label s = $e
-  .label i = $f
-  .label w1 = $10
-  .label j = $12
+  .label i = $d
+  .label j = $e
+  .label op = $f
+  .label s = $10
+  .label w1 = $11
   .label w2 = $b
     // [1] call print_cls
   // [26] phi from main to print_cls [phi:main->print_cls]
@@ -439,8 +439,8 @@ compare: {
 
     // variables
 
-  .label r = $a
   .label ops = 6
+  .label r = $a
   .label w1 = 8
   .label w2 = $b
     // [29] if(compare::op#0==0) goto compare::@1 -- vbuaa_eq_0_then_la1 

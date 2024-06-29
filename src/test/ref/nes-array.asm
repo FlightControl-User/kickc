@@ -26,8 +26,8 @@ foo: {
 
     // variables
 
-  .label y = 2
   .label return = 2
+  .label y = 2
     // [12] foo::$1 = foo::x#2 << 1 -- vbuaa=vbuxx_rol_1 
   txa
   asl
@@ -60,10 +60,10 @@ main: {
 
     // variables
 
+  .label main__0 = 2
   .label main__1 = 2
   .label y1 = 4
   .label y2 = 6
-  .label main__0 = 2
     // [0] main::y1 = $1234 -- vwsz1=vwsc1 
   lda #<$1234
   sta.z y1

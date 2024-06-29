@@ -26,9 +26,9 @@ main: {
 
     // variables
 
-  .label main__1 = 2
-  .label i = 4
-  .label lasti = 6
+  .label i = 2
+  .label lasti = 4
+  .label main__1 = 6
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::lasti#2 = -1 [phi:main->main::@1#0] -- vwsz1=vwsc1 
   lda #<-1

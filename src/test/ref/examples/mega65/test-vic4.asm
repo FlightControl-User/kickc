@@ -45,8 +45,8 @@ main: {
 
     // variables
 
-  .label sc = 0
-  .label col = 2
+  .label col = 0
+  .label sc = 2
     // asm { sei lda#0 tax tay taz map eom  }
   // Map memory to BANK 0 : 0x00XXXX - giving access to I/O
   sei

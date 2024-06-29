@@ -28,13 +28,13 @@ main: {
 
     // variables
 
-  .label main__1 = 2
-  .label main__30 = 3
-  .label charset4 = 4
-  .label chargen = 6
-  .label main__21 = 8
+  .label chargen = 2
+  .label chargen1 = 4
+  .label charset4 = 6
+  .label main__1 = 8
   .label main__11 = 9
-  .label chargen1 = $a
+  .label main__21 = $a
+  .label main__30 = $b
     // asm { sei  }
   sei
   // [1] *PROCPORT = $32 -- _deref_pbuc1=vbuc2 

@@ -28,10 +28,10 @@ main: {
 
     // variables
 
-  .label x = 2
-  .label i = 3
-  .label main__28 = 4
-  .label ptr = 6
+  .label i = 2
+  .label main__28 = 3
+  .label ptr = 5
+  .label x = 7
     // [0] *((char *)(struct Point *)circles+OFFSET_STRUCT_CIRCLE_CENTER) = 2 -- _deref_pbuc1=vbuc2 
   lda #2
   sta circles+OFFSET_STRUCT_CIRCLE_CENTER

@@ -27,8 +27,8 @@ main: {
 
     // variables
 
-  .label line = 2
-  .label i = 4
+  .label i = 2
+  .label line = 3
   .label main__11 = 5
     // asm { sei  }
   sei

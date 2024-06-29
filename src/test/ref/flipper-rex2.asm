@@ -107,8 +107,8 @@ flip: {
 
     // variables
 
-  .label r = 2
-  .label c = 3
+  .label c = 2
+  .label r = 3
     // [18] phi from flip to flip::@1 [phi:flip->flip::@1]
   // [18] phi flip::r#4 = $10 [phi:flip->flip::@1#0] -- vbuz1=vbuc1 
   lda #$10
@@ -188,7 +188,7 @@ plot: {
     // variables
 
   .label line = 4
-  .label y = 2
+  .label y = 3
     // [34] phi from plot to plot::@1 [phi:plot->plot::@1]
   // [34] phi plot::y#4 = $10 [phi:plot->plot::@1#0] -- vbuz1=vbuc1 
   lda #$10

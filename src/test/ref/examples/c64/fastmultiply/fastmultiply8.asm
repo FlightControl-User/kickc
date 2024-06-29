@@ -32,8 +32,8 @@ print_schar_at: {
 
     // variables
 
-  .label b = 6
   .label at = 4
+  .label b = 6
     // [46] if(print_schar_at::b#4<0) goto print_schar_at::@1 -- vbsz1_lt_0_then_la1 
   lda.z b
   bmi __b1
@@ -90,8 +90,8 @@ print_uchar_at: {
 
     // variables
 
-  .label b = 6
   .label at = 4
+  .label b = 6
     // [68] print_uchar_at::$0 = print_uchar_at::b#0 >> 4 -- vbuaa=vbuz1_ror_4 
   lda.z b
   lsr
@@ -232,11 +232,11 @@ main: {
 
   .label at = $a
   .label at_1 = $c
-  .label i = $e
-  .label j = $f
-  .label k = $10
-  .label at_2 = $11
+  .label at_2 = $e
   .label at_line = $c
+  .label i = $10
+  .label j = $11
+  .label k = $12
     // [1] call init_screen
   // [30] phi from main to init_screen [phi:main->init_screen]
   jsr init_screen

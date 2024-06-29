@@ -53,8 +53,8 @@ bitmap_init: {
 
     // variables
 
-  .label yoffs = $f
-  .label bitmap_init__7 = $11
+  .label bitmap_init__7 = $f
+  .label yoffs = $10
     // [14] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   // [14] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -201,9 +201,9 @@ bitmap_plot: {
 
     // variables
 
-  .label plotter = 9
-  .label x = 3
   .label bitmap_plot__1 = $d
+  .label plotter = $b
+  .label x = 3
     // [118] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
   lda bitmap_plot_yhi,x
   sta.z plotter+1
@@ -252,13 +252,13 @@ bitmap_line: {
 
   .label dx = $12
   .label dy = 7
-  .label sx = $14
   .label e = 5
-  .label sy = $b
+  .label e1 = $14
+  .label sx = $16
+  .label sy = 9
   .label x = 3
-  .label y = $f
-  .label x2 = $16
-  .label e1 = $18
+  .label x2 = $18
+  .label y = $10
     // [46] abs_u16::w#0 = bitmap_line::x2#0 -- vwuz1=vwuz2 
   lda.z x2
   sta.z abs_u16.w
@@ -558,10 +558,10 @@ memset: {
 
     // variables
 
-  .label str = 3
   .label dst = 3
-  .label num = 5
   .label end = 5
+  .label num = 5
+  .label str = 3
     // [95] if(memset::num#2<=0) goto memset::@return -- vwuz1_le_0_then_la1 
   lda.z num
   bne !+
@@ -618,8 +618,8 @@ abs_u16: {
 
     // variables
 
-  .label w = 7
   .label return = 7
+  .label w = 7
     // [104] abs_u16::$0 = byte1  abs_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [105] abs_u16::$1 = abs_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 
@@ -657,8 +657,8 @@ sgn_u16: {
 
     // variables
 
-  .label w = 9
-  .label return = $b
+  .label return = 9
+  .label w = $b
     // [111] sgn_u16::$0 = byte1  sgn_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [112] sgn_u16::$1 = sgn_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 
@@ -751,7 +751,7 @@ init_screen: {
 
     // variables
 
-  .label c = $f
+  .label c = $10
     // [41] phi from init_screen to init_screen::@1 [phi:init_screen->init_screen::@1]
   // [41] phi init_screen::c#2 = SCREEN [phi:init_screen->init_screen::@1#0] -- pbuz1=pbuc1 
   lda #<SCREEN

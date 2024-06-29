@@ -25,9 +25,9 @@ main: {
 
     // variables
 
-  .label main__2 = 2
-  .label main__3 = 4
-  .label i = 6
+  .label i = 2
+  .label main__2 = 4
+  .label main__3 = 6
     // [0] *(&main::b) = memset(bug, SIZEOF_STRUCT_BUG) -- _deref_pssc1=_memset_vwuc2 
   lda #<b
   sta.z $fe

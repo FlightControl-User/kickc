@@ -16,8 +16,8 @@
 
     // variables
 
-  .label col2 = 2
-  .label col1 = 3
+  .label col1 = 2
+  .label col2 = 3
     // code segment
 .segment Code
   // main

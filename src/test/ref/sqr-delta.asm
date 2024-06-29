@@ -25,10 +25,10 @@ ifunc: {
 
     // variables
 
-  .label xsqr = 2
-  .label x = 6
-  .label delta = $a
+  .label delta = 2
   .label return = 6
+  .label x = 6
+  .label xsqr = $a
     // [7] phi from ifunc to ifunc::@1 [phi:ifunc->ifunc::@1]
   // [7] phi ifunc::delta#2 = 3 [phi:ifunc->ifunc::@1#0] -- vduz1=vduc1 
   lda #<3

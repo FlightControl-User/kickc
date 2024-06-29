@@ -184,13 +184,13 @@ show: {
 
     // variables
 
-  .label show__7 = 7
   .label c = $10
-  .label show__8 = 2
-  .label show__9 = 7
+  .label ptr = 7
   .label show__0 = 7
   .label show__1 = 7
-  .label ptr = 7
+  .label show__7 = 7
+  .label show__8 = 5
+  .label show__9 = 7
     // [91] show::$7 = (unsigned int)show::y#0 -- vwuz1=_word_vbuaa 
   sta.z show__7
   lda #0
@@ -280,18 +280,18 @@ font_2x2: {
 
     // variables
 
-  .label next_2x2_right = 5
-  .label glyph_bits_2x2 = 7
   .label c = 4
   .label font_2x2__5 = 7
-  .label l2 = 9
   .label font_2x2__7 = 7
-  .label next_original = $a
+  .label glyph_bits = 9
+  .label glyph_bits_2x2 = 7
+  .label l = $a
+  .label l2 = $b
+  .label next_2x2 = 5
+  .label next_2x2_left = 5
   .label next_2x2_left_1 = $c
-  .label next_2x2 = 2
-  .label l = $e
-  .label glyph_bits = $f
-  .label next_2x2_left = 2
+  .label next_2x2_right = 2
+  .label next_original = $e
     // [23] phi from font_2x2 to font_2x2::@1 [phi:font_2x2->font_2x2::@1]
   // [23] phi font_2x2::c#11 = 0 [phi:font_2x2->font_2x2::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -507,10 +507,10 @@ font_compress: {
 
     // variables
 
-  .label next_compressed = $a
   .label font_size = 4
-  .label next_original = 2
-  .label i = $e
+  .label i = $a
+  .label next_compressed = $e
+  .label next_original = 5
     // [63] phi from font_compress to font_compress::@1 [phi:font_compress->font_compress::@1]
   // [63] phi font_compress::next_compressed#4 = FONT_COMPRESSED [phi:font_compress->font_compress::@1#0] -- pbuz1=pbuc1 
   lda #<FONT_COMPRESSED
@@ -627,9 +627,9 @@ font_find: {
 
     // variables
 
-  .label glyph = 2
+  .label font = 2
   .label font_size = 4
-  .label font = 5
+  .label glyph = 5
     // [107] phi from font_find to font_find::@1 [phi:font_find->font_find::@1]
   // [107] phi font_find::font#4 = FONT_COMPRESSED [phi:font_find->font_find::@1#0] -- pbuz1=pbuc1 
   lda #<FONT_COMPRESSED

@@ -27,9 +27,9 @@ mul8u: {
 
     // variables
 
-  .label res = 2
-  .label mb = 4
-  .label return = 2
+  .label mb = 2
+  .label res = 4
+  .label return = 4
     // [17] phi from mul8u to mul8u::@1 [phi:mul8u->mul8u::@1]
   // [17] phi mul8u::mb#2 = $28 [phi:mul8u->mul8u::@1#0] -- vwuz1=vwuc1 
   lda #<$28
@@ -94,10 +94,10 @@ main: {
 
     // variables
 
-  .label z1 = 2
-  .label z2 = 2
   .label screen = 6
   .label y = 8
+  .label z1 = 4
+  .label z2 = 4
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::screen#1 = (char *) 1024 [phi:main->main::@1#0] -- pwuz1=pbuc1 
   lda #<$400

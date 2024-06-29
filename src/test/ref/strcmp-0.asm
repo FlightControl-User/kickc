@@ -21,12 +21,12 @@
 
     // variables
 
-  .label conio_cursor_y = 2
-  .label conio_cursor_x = 3
-  .label conio_scroll_enable = 4
-  .label conio_textcolor = 5
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
   .label conio_line_text = 6
-  .label conio_line_color = 8
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
     // code segment
 .segment Code
   // memcpy
@@ -39,11 +39,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $10
-  .label dst = $12
-  .label src = $14
-  .label destination = $12
-  .label source = $14
+  .label destination = $10
+  .label dst = $10
+  .label source = $12
+  .label src = $12
+  .label src_end = $14
     // [244] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -99,9 +99,9 @@ memset: {
 
     // variables
 
-  .label str = $14
-  .label dst = $14
-  .label end = $12
+  .label dst = $12
+  .label end = $10
+  .label str = $12
     // memset::@1
   // [254] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -157,12 +157,12 @@ memcmp: {
 
     // variables
 
-  .label str1 = $1f
-  .label str2 = $17
   .label n = $19
-  .label s1 = $1f
   .label return = $1b
-  .label s2 = $17
+  .label s1 = $1f
+  .label s2 = $16
+  .label str1 = $1f
+  .label str2 = $16
     // [191] memcmp::s1#6 = (char *)memcmp::str1#4
   // [192] memcmp::s2#6 = (char *)memcmp::str2#4
   // [193] phi from memcmp memcmp::@3 to memcmp::@1 [phi:memcmp/memcmp::@3->memcmp::@1]
@@ -242,8 +242,8 @@ strcmp: {
 
     // variables
 
-  .label s1 = $1f
   .label return = $1b
+  .label s1 = $1f
   .label s2 = $19
     // [136] phi from strcmp strcmp::@4 to strcmp::@1 [phi:strcmp/strcmp::@4->strcmp::@1]
   // [136] phi strcmp::s2#2 = strcmp::s2#0 [phi:strcmp/strcmp::@4->strcmp::@1#0] -- register_copy 
@@ -317,9 +317,9 @@ strncmp: {
 
     // variables
 
-  .label s1 = $19
   .label n = $1f
-  .label return = $17
+  .label return = $16
+  .label s1 = $19
   .label s2 = $1b
     // [179] phi from strncmp strncmp::@4 to strncmp::@1 [phi:strncmp/strncmp::@4->strncmp::@1]
   // [179] phi strncmp::n#6 = strncmp::n#8 [phi:strncmp/strncmp::@4->strncmp::@1#0] -- register_copy 
@@ -403,10 +403,10 @@ uctoa: {
 
     // variables
 
-  .label digit_value = $16
-  .label started = $1d
-  .label buffer = $17
-  .label digit = $1e
+  .label buffer = $16
+  .label digit = $1d
+  .label digit_value = $18
+  .label started = $1e
     // [262] phi from uctoa to uctoa::@1 [phi:uctoa->uctoa::@1]
   // [262] phi uctoa::buffer#11 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:uctoa->uctoa::@1#0] -- pbuz1=pbuc1 
   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -512,8 +512,8 @@ uctoa_append: {
 
     // variables
 
-  .label sub = $16
-  .label buffer = $17
+  .label buffer = $16
+  .label sub = $18
     // [289] phi from uctoa_append to uctoa_append::@1 [phi:uctoa_append->uctoa_append::@1]
   // [289] phi uctoa_append::digit#2 = 0 [phi:uctoa_append->uctoa_append::@1#0] -- vbuyy=vbuc1 
   ldy #0
@@ -557,12 +557,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = $a
-  .label gotoxy__6 = $a
-  .label gotoxy__5 = $c
-  .label line_offset = $a
-  .label gotoxy__9 = $a
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
   .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
     // [115] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19+1
   bcc __b2

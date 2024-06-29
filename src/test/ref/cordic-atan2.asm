@@ -35,13 +35,13 @@ init_font_hex: {
 
     // variables
 
-  .label proto_lo = 2
+  .label c = 2
+  .label c1 = 3
   .label charset = 4
-  .label proto_hi = 6
-  .label init_font_hex__0 = 8
-  .label c = 9
-  .label idx = $a
-  .label c1 = $b
+  .label idx = 6
+  .label init_font_hex__0 = 7
+  .label proto_hi = 8
+  .label proto_lo = $a
     // [19] phi from init_font_hex to init_font_hex::@1 [phi:init_font_hex->init_font_hex::@1]
   // [19] phi init_font_hex::c#6 = 0 [phi:init_font_hex->init_font_hex::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -183,13 +183,13 @@ atan2_8: {
 
     // variables
 
-  .label atan2_8__7 = 9
-  .label xi = 9
+  .label angle = 6
+  .label atan2_8__7 = 2
+  .label i = 3
   .label x = $c
-  .label angle = $a
-  .label i = $b
+  .label xd = 7
+  .label xi = 2
   .label y = $d
-  .label xd = 8
     // [41] if(atan2_8::y#0>0) goto atan2_8::@1 -- vbsz1_gt_0_then_la1 
   lda.z y
   cmp #0
@@ -392,8 +392,8 @@ main: {
 
     // variables
 
-  .label x = $c
   .label screen = $e
+  .label x = $c
   .label y = $d
     // [1] call init_font_hex
   // [18] phi from main to init_font_hex [phi:main->init_font_hex]

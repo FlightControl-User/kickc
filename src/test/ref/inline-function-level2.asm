@@ -34,9 +34,9 @@ main: {
 
     // variables
 
-  .label sc = 6
-  .label line1_pos = 8
-  .label line2_pos = $a
+  .label line1_pos = 6
+  .label line2_pos = 8
+  .label sc = $a
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::sc#2 = (char *) 1024 [phi:main->main::@1#0] -- pbuz1=pbuc1 
   lda #<$400

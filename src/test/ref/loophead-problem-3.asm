@@ -32,9 +32,9 @@ mul16u: {
     // variables
 
   .label a = 2
-  .label res = 4
-  .label mb = 8
-  .label return = 4
+  .label mb = 4
+  .label res = 8
+  .label return = 8
     // [11] phi from mul16u to mul16u::@1 [phi:mul16u->mul16u::@1]
   // [11] phi mul16u::mb#2 = (unsigned long)mul16u::b#0 [phi:mul16u->mul16u::@1#0] -- vduz1=vduc1 
   lda #<b
@@ -119,8 +119,8 @@ main: {
 
     // variables
 
-  .label result = 4
   .label kaputt = 2
+  .label result = 8
     // [1] call mul16u
   // [10] phi from main to mul16u [phi:main->mul16u]
   jsr mul16u

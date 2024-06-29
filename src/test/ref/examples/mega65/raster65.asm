@@ -97,11 +97,11 @@
 
     // variables
 
-  .label sin_idx = 0
-  .label scroll_ptr = 1
-  .label greet_zoomx = 3
+  .label greet_idx = 0
+  .label greet_zoomx = 1
+  .label scroll_ptr = 2
   .label scroll_soft = 4
-  .label greet_idx = 5
+  .label sin_idx = 5
     // code segment
 .segment Code
   // memset

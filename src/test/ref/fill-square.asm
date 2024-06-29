@@ -25,12 +25,12 @@ main: {
 
     // variables
 
+  .label line = 2
+  .label main__0 = 2
   .label main__5 = 2
   .label main__6 = 4
-  .label line = 2
   .label main__7 = 2
   .label y = 6
-  .label main__0 = 2
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::y#2 = 5 [phi:main->main::@1#0] -- vbuz1=vbuc1 
   lda #5

@@ -53,8 +53,8 @@ fgetc: {
 
     // variables
 
-  .label ret = 2
-  .label channel = 3
+  .label channel = 2
+  .label ret = 3
     // [6] fgetc::ret = 0 -- vbuz1=vbuc1 
   lda #0
   sta.z ret

@@ -26,8 +26,8 @@ main: {
 
     // variables
 
-  .label buf1 = 6
-  .label buf2 = 4
+  .label buf1 = 4
+  .label buf2 = 6
     // [1] call malloc
   // [12] phi from main to malloc [phi:main->malloc]
   // [12] phi heap_head#11 = (char *) 49152 [phi:main->malloc#0] -- pbuz1=pbuc1 
@@ -78,8 +78,8 @@ malloc: {
 
     // variables
 
-  .label return_1 = 4
-  .label return = 6
+  .label return = 4
+  .label return_1 = 6
     // [13] heap_head#12 = ++ heap_head#11 -- pbuz1=_inc_pbuz1 
   inc.z heap_head
   bne !+

@@ -35,9 +35,9 @@ strlen: {
 
     // variables
 
+  .label len = 6
+  .label return = 6
   .label str = $c
-  .label len = 8
-  .label return = 8
     // [187] phi from strlen to strlen::@1 [phi:strlen->strlen::@1]
   // [187] phi strlen::len#2 = 0 [phi:strlen->strlen::@1#0] -- vwuz1=vwuc1 
   lda #<0
@@ -122,7 +122,7 @@ strupr: {
 
     // variables
 
-  .label src = 6
+  .label src = $a
     // [201] phi from strupr to strupr::@1 [phi:strupr->strupr::@1]
   // [201] phi strupr::src#2 = strupr::str#0 [phi:strupr->strupr::@1#0] -- pbuz1=pbuc1 
   lda #<str
@@ -177,12 +177,12 @@ utoa: {
 
     // variables
 
+  .label buffer = 6
+  .label digit = $11
+  .label digit_value = $a
   .label digit_values = $c
-  .label digit_value = 6
-  .label buffer = 8
-  .label value = $a
-  .label max_digits = $11
-  .label digit = $12
+  .label max_digits = $12
+  .label value = 8
     // [108] if(utoa::radix#2==DECIMAL) goto utoa::@1 -- vbuxx_eq_vbuc1_then_la1 
   cpx #DECIMAL
   beq __b2
@@ -379,10 +379,10 @@ utoa_append: {
 
     // variables
 
-  .label sub = 6
-  .label buffer = 8
-  .label value = $a
-  .label return = $a
+  .label buffer = 6
+  .label return = 8
+  .label sub = $a
+  .label value = 8
     // [180] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [180] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -435,7 +435,7 @@ printf_str: {
 
     // variables
 
-  .label putc = $a
+  .label putc = 8
   .label s = $c
     // [71] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   // [71] phi printf_str::s#11 = printf_str::s#12 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
@@ -479,10 +479,10 @@ printf_padding: {
 
     // variables
 
-  .label putc = $a
-  .label pad = $e
+  .label i = $e
   .label length = $f
-  .label i = $10
+  .label pad = $10
+  .label putc = 8
     // [193] phi from printf_padding to printf_padding::@1 [phi:printf_padding->printf_padding::@1]
   // [193] phi printf_padding::i#2 = 0 [phi:printf_padding->printf_padding::@1#0] -- vbuz1=vbuc1 
   lda #0
@@ -526,7 +526,7 @@ printf_sint: {
 
     // variables
 
-  .label value = $a
+  .label value = 8
     // [91] *((char *)&printf_buffer) = 0 -- _deref_pbuc1=vbuc2 
   // Handle any sign
   lda #0
@@ -664,13 +664,13 @@ printf_number_buffer: {
 
     // variables
 
-  .label putc = $a
-  .label padding = $13
-  .label printf_number_buffer__19 = 8
+  .label buffer_sign = $13
+  .label format_justify_left = $12
   .label format_upper_case = $14
-  .label format_justify_left = $11
-  .label format_zero_padding = $12
-  .label buffer_sign = $15
+  .label format_zero_padding = $11
+  .label padding = $15
+  .label printf_number_buffer__19 = 6
+  .label putc = 8
     // [139] if(0==printf_number_buffer::format_min_length#2) goto printf_number_buffer::@1 -- 0_eq_vbuxx_then_la1 
   cpx #0
   beq __b6
@@ -881,7 +881,7 @@ snprintf_init: {
 
     // variables
 
-  .label n = $a
+  .label n = 8
     // [66] __snprintf_capacity = snprintf_init::n#4 -- vwum1=vwuz2 
   lda.z n
   sta __snprintf_capacity

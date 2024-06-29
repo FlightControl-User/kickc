@@ -62,8 +62,8 @@ scan_for_lowest: {
 
     // variables
 
-  .label lowest = 2
-  .label height = 3
+  .label height = 2
+  .label lowest = 4
     // [12] phi from scan_for_lowest to scan_for_lowest::@1 [phi:scan_for_lowest->scan_for_lowest::@1]
   // [12] phi scan_for_lowest::lowest#2 = $ff [phi:scan_for_lowest->scan_for_lowest::@1#0] -- vbuz1=vbuc1 
   lda #$ff

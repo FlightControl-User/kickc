@@ -38,8 +38,8 @@
     // variables
 
   .label conio_cursor_y = 2
-  .label conio_line_text = 3
-  .label conio_line_color = 5
+  .label conio_line_color = 3
+  .label conio_line_text = 5
     // code segment
 .segment Code
   // gotoxy
@@ -52,9 +52,9 @@ gotoxy: {
     // variables
 
   .label gotoxy__7 = $d
-  .label line_offset = $d
-  .label gotoxy__9 = $d
   .label gotoxy__8 = $f
+  .label gotoxy__9 = $d
+  .label line_offset = $d
     // [34] if(gotoxy::y#4<$19+1) goto gotoxy::@3 -- vbuaa_lt_vbuc1_then_la1 
   cmp #$19+1
   bcc __b2
@@ -279,11 +279,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = 7
-  .label dst = 9
-  .label src = $b
-  .label destination = 9
-  .label source = $b
+  .label destination = 7
+  .label dst = 7
+  .label source = 9
+  .label src = 9
+  .label src_end = $b
     // [121] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -339,9 +339,9 @@ memset: {
 
     // variables
 
-  .label str = $b
-  .label dst = $b
-  .label end = 9
+  .label dst = 9
+  .label end = 7
+  .label str = 9
     // memset::@1
   // [131] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -567,8 +567,8 @@ tod_read: {
 
     // variables
 
-  .label return_MIN = $12
   .label return_HOURS = $13
+  .label return_MIN = $12
     // [52] tod_read::return_HOURS#0 = *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS) -- vbuz1=_deref_pbuc1 
   // Reading sequence is important. TOD latches on reading hours until 10ths is read.
   lda CIA1+OFFSET_STRUCT_MOS6526_CIA_TOD_HOURS

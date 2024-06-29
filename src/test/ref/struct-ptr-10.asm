@@ -27,13 +27,13 @@ main: {
 
     // variables
 
-  .label main__2 = 2
-  .label main__3 = 4
-  .label main__5 = 2
-  .label main__6 = 6
-  .label main__7 = 4
-  .label i1 = 8
-  .label i = $a
+  .label i = 2
+  .label i1 = 4
+  .label main__2 = 6
+  .label main__3 = 8
+  .label main__5 = 6
+  .label main__6 = $a
+  .label main__7 = 8
     // [1] phi from main to main::@1 [phi:main->main::@1]
   // [1] phi main::i#2 = 0 [phi:main->main::@1#0] -- vwuz1=vwuc1 
   lda #<0

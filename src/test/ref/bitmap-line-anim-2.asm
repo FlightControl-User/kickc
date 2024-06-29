@@ -54,8 +54,8 @@ bitmap_init: {
 
     // variables
 
-  .label yoffs = $10
-  .label bitmap_init__7 = $12
+  .label bitmap_init__7 = $10
+  .label yoffs = $11
     // [15] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   // [15] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -202,9 +202,9 @@ bitmap_plot: {
 
     // variables
 
-  .label plotter = $a
-  .label x = 4
   .label bitmap_plot__1 = $e
+  .label plotter = $c
+  .label x = 4
     // [113] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
   lda bitmap_plot_yhi,x
   sta.z plotter+1
@@ -253,13 +253,13 @@ bitmap_line: {
 
   .label dx = $13
   .label dy = 8
-  .label sx = $15
   .label e = 6
-  .label sy = $c
+  .label e1 = $15
+  .label sx = $17
+  .label sy = $a
   .label x = 4
-  .label y = $17
-  .label x2 = $10
-  .label e1 = $19
+  .label x2 = $11
+  .label y = $19
     // [41] abs_u16::w#0 = bitmap_line::x2#0 -- vwuz1=vwuz2 
   lda.z x2
   sta.z abs_u16.w
@@ -559,10 +559,10 @@ memset: {
 
     // variables
 
-  .label str = 4
   .label dst = 4
-  .label num = 6
   .label end = 6
+  .label num = 6
+  .label str = 4
     // [90] if(memset::num#2<=0) goto memset::@return -- vwuz1_le_0_then_la1 
   lda.z num
   bne !+
@@ -619,8 +619,8 @@ abs_u16: {
 
     // variables
 
-  .label w = 8
   .label return = 8
+  .label w = 8
     // [99] abs_u16::$0 = byte1  abs_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [100] abs_u16::$1 = abs_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 
@@ -658,8 +658,8 @@ sgn_u16: {
 
     // variables
 
-  .label w = $a
-  .label return = $c
+  .label return = $a
+  .label w = $c
     // [106] sgn_u16::$0 = byte1  sgn_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [107] sgn_u16::$1 = sgn_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 

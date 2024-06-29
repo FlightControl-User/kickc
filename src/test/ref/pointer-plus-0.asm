@@ -25,8 +25,8 @@ main: {
 
     // variables
 
-  .label main__2 = 2
   .label main__0 = 2
+  .label main__2 = 2
     // [1] call first
   // [10] phi from main to first [phi:main->first]
   // [10] phi first::return#2 = msg1 [phi:main->first#0] -- pbuz1=pbuc1 

@@ -52,8 +52,8 @@ bitmap_init: {
 
     // variables
 
-  .label yoffs = $10
-  .label bitmap_init__7 = $12
+  .label bitmap_init__7 = $10
+  .label yoffs = $11
     // [20] phi from bitmap_init to bitmap_init::@1 [phi:bitmap_init->bitmap_init::@1]
   // [20] phi bitmap_init::x#2 = 0 [phi:bitmap_init->bitmap_init::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -200,9 +200,9 @@ bitmap_plot: {
 
     // variables
 
-  .label plotter = 8
-  .label x = $c
-  .label bitmap_plot__1 = $e
+  .label bitmap_plot__1 = $c
+  .label plotter = $a
+  .label x = $e
     // [121] bitmap_plot::plotter#0 = bitmap_plot_yhi[bitmap_plot::y#4] w= bitmap_plot_ylo[bitmap_plot::y#4] -- vwuz1=pbuc1_derefidx_vbuxx_word_pbuc2_derefidx_vbuxx 
   lda bitmap_plot_yhi,x
   sta.z plotter+1
@@ -248,16 +248,16 @@ bitmap_line: {
 
   .label dx = $13
   .label dy = 6
-  .label sx = $15
-  .label e = $10
-  .label sy = $a
-  .label x = $c
-  .label y1 = 4
-  .label y = 4
-  .label x1 = $c
-  .label y2 = $17
-  .label x2 = $19
+  .label e = $11
   .label e1 = 2
+  .label sx = $15
+  .label sy = 8
+  .label x = $e
+  .label x1 = $e
+  .label x2 = $17
+  .label y = 4
+  .label y1 = 4
+  .label y2 = $19
     // [46] abs_u16::w#0 = bitmap_line::x2#0 - bitmap_line::x1#0 -- vwuz1=vwuz2_minus_vwuz3 
   lda.z x2
   sec
@@ -544,10 +544,10 @@ memset: {
 
     // variables
 
-  .label str = 2
   .label dst = 2
-  .label num = 4
   .label end = 4
+  .label num = 4
+  .label str = 2
     // [98] if(memset::num#2<=0) goto memset::@return -- vwuz1_le_0_then_la1 
   lda.z num
   bne !+
@@ -604,8 +604,8 @@ abs_u16: {
 
     // variables
 
-  .label w = 6
   .label return = 6
+  .label w = 6
     // [107] abs_u16::$0 = byte1  abs_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [108] abs_u16::$1 = abs_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 
@@ -643,8 +643,8 @@ sgn_u16: {
 
     // variables
 
-  .label w = 8
-  .label return = $a
+  .label return = 8
+  .label w = $a
     // [114] sgn_u16::$0 = byte1  sgn_u16::w#2 -- vbuaa=_byte1_vwuz1 
   lda.z w+1
   // [115] sgn_u16::$1 = sgn_u16::$0 & $80 -- vbuaa=vbuaa_band_vbuc1 
@@ -684,9 +684,9 @@ main: {
     // variables
 
   .label a = $1b
-  .label main__14 = $19
   .label i = $1c
-  .label main__13 = $c
+  .label main__13 = $e
+  .label main__14 = $17
     // [1] call bitmap_init
   // [19] phi from main to bitmap_init [phi:main->bitmap_init]
   jsr bitmap_init

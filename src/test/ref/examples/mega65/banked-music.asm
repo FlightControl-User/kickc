@@ -115,13 +115,13 @@ memoryRemap: {
 
     // variables
 
-  .label yVal = 0
-  .label memoryRemap__1 = 1
-  .label memoryRemap__6 = 2
-  .label upperPageOffset = 3
-  .label aVal = 5
-  .label xVal = 6
-  .label lowerPageOffset = 7
+  .label aVal = 0
+  .label lowerPageOffset = 1
+  .label memoryRemap__1 = 3
+  .label memoryRemap__6 = 4
+  .label upperPageOffset = 5
+  .label xVal = 7
+  .label yVal = 8
   .label zVal = 9
     // [44] memoryRemap::aVal = byte0  memoryRemap::lowerPageOffset#4 -- vbuz1=_byte0_vwuz2 
   // lower blocks offset page low

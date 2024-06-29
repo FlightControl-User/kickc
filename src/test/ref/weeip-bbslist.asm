@@ -27,12 +27,12 @@
 
     // variables
 
-  .label conio_cursor_y = 2
-  .label conio_cursor_x = 3
-  .label conio_scroll_enable = 4
-  .label conio_textcolor = 5
+  .label conio_cursor_x = 2
+  .label conio_cursor_y = 3
+  .label conio_line_color = 4
   .label conio_line_text = 6
-  .label conio_line_color = 8
+  .label conio_scroll_enable = 8
+  .label conio_textcolor = 9
     // code segment
 .segment Code
   // memcpy
@@ -45,11 +45,11 @@ memcpy: {
 
     // variables
 
-  .label src_end = $10
-  .label dst = $12
-  .label src = $14
-  .label destination = $12
-  .label source = $14
+  .label destination = $10
+  .label dst = $10
+  .label source = $12
+  .label src = $12
+  .label src_end = $14
     // [132] memcpy::src_end#0 = (char *)memcpy::source#2 + (unsigned int)$19*$28-$28 -- pbuz1=pbuz2_plus_vwuc1 
   lda.z source
   clc
@@ -105,9 +105,9 @@ memset: {
 
     // variables
 
-  .label str = $14
-  .label dst = $14
-  .label end = $12
+  .label dst = $12
+  .label end = $10
+  .label str = $12
     // memset::@1
   // [142] memset::end#0 = (char *)memset::str#3 + $28 -- pbuz1=pbuz2_plus_vbuc1 
   lda #$28
@@ -162,10 +162,10 @@ utoa: {
 
     // variables
 
-  .label digit_value = $16
-  .label buffer = $18
-  .label value = $1a
+  .label buffer = $16
   .label digit = $1c
+  .label digit_value = $1a
+  .label value = $18
     // [103] phi from utoa to utoa::@1 [phi:utoa->utoa::@1]
   // [103] phi utoa::buffer#11 = (char *)&printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS [phi:utoa->utoa::@1#0] -- pbuz1=pbuc1 
   lda #<printf_buffer+OFFSET_STRUCT_PRINTF_BUFFER_NUMBER_DIGITS
@@ -282,10 +282,10 @@ utoa_append: {
 
     // variables
 
-  .label sub = $16
-  .label buffer = $18
-  .label value = $1a
-  .label return = $1a
+  .label buffer = $16
+  .label return = $18
+  .label sub = $1a
+  .label value = $18
     // [150] phi from utoa_append to utoa_append::@1 [phi:utoa_append->utoa_append::@1]
   // [150] phi utoa_append::digit#2 = 0 [phi:utoa_append->utoa_append::@1#0] -- vbuxx=vbuc1 
   ldx #0
@@ -338,12 +338,12 @@ gotoxy: {
 
     // variables
 
-  .label gotoxy__7 = $a
-  .label gotoxy__6 = $a
-  .label gotoxy__5 = $c
-  .label line_offset = $a
-  .label gotoxy__9 = $a
+  .label gotoxy__5 = $a
+  .label gotoxy__6 = $c
+  .label gotoxy__7 = $c
   .label gotoxy__8 = $e
+  .label gotoxy__9 = $c
+  .label line_offset = $c
     // [46] if(gotoxy::y#3<$19+1) goto gotoxy::@3 -- vbuxx_lt_vbuc1_then_la1 
   cpx #$19+1
   bcc __b2
@@ -664,8 +664,8 @@ printf_str: {
 
     // variables
 
-  .label putc = $18
-  .label s = $1a
+  .label putc = $16
+  .label s = $18
     // [71] phi from printf_str printf_str::@2 to printf_str::@1 [phi:printf_str/printf_str::@2->printf_str::@1]
   // [71] phi printf_str::s#6 = printf_str::s#7 [phi:printf_str/printf_str::@2->printf_str::@1#0] -- register_copy 
   // printf_str::@1
@@ -709,7 +709,7 @@ printf_uint: {
 
     // variables
 
-  .label uvalue = $1a
+  .label uvalue = $18
     // printf_uint::@1
   // [80] *((char *)&printf_buffer) = 0 -- _deref_pbuc1=vbuc2 
   // void printf_uint(void (*putc)(char), unsigned int uvalue, struct printf_format_number format) {
@@ -790,7 +790,7 @@ printf_string: {
 
     // variables
 
-  .label str = $1a
+  .label str = $18
     // printf_string::@1
   // [67] printf_str::s#2 = printf_string::str#2
   // [68] call printf_str

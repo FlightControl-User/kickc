@@ -16,8 +16,8 @@
 
     // variables
 
-  .label line = 2
-  .label idx = 4
+  .label idx = 2
+  .label line = 3
     // code segment
 .segment Code
   // sum
@@ -256,8 +256,8 @@ exec: {
 
     // variables
 
-  .label i = 6
-  .label collect = 7
+  .label collect = 6
+  .label i = 8
   .label out = 5
     // [57] call cout
   // [84] phi from exec to cout [phi:exec->cout]
