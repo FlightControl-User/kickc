@@ -176,9 +176,9 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                // Mark the constructor procedure
                constructorProc.setConstructor(true);
                // #820/41 - Export the constructor_for procedure(s) so that when imported, they are not generated.
-               AsmExportLibrary asmExportLibrary = program.getAsmExportLibraries().get(program.getAsmLibraryName());
+               AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
                if(asmExportLibrary != null) {
-                  program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
+                  program.addAsmExportProcedure(Procedure.CallingConvention.VAR_CALL, constructorProc.getLocalName());
                   constructorProc.setAsmExportLibrary(program.getAsmLibraryName());
                }
             }
@@ -208,8 +208,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          program.getScope().add(startProcedure);
          final ProcedureCompilation startProcedureCompilation = program.createProcedureCompilation(startProcedure.getRef());
          if(program.getAsmLibraryName() != null) {
-            AsmExportLibrary asmExportLibrary = program.getAsmExportLibraries().get(program.getAsmLibraryName());
-            program.addAsmExportProcedure(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, startProcedureName);
+            AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
+            program.addAsmExportProcedure(Procedure.CallingConvention.VAR_CALL, startProcedureName);
             startProcedure.setAsmExportLibrary(program.getAsmLibraryName());
          }
          final StatementSequence startSequence = startProcedureCompilation.getStatementSequence();
@@ -371,7 +371,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             if(asmLibraryName != null) {
                if(!program.hasAsmImportLibrary(asmLibraryName)) {
                   program.setAsmLibraryName(asmLibraryName);
-                  program.addAsmExportLibrary(asmLibraryName, exportAll);
+                  program.setAsmExportLibrary(asmLibraryName, exportAll);
                   // The scope of the program needs to have a reference to the name of the .asm library.
                   // For use in AsmFormat!
                   program.getScope().setAsmLibraryName(asmLibraryName);
@@ -386,8 +386,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                // Otherwise ignore the asm_export #pragma.
                Procedure.CallingConvention callingConvention = currentCallingConvention;
                List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
-               AsmExportLibrary asmExportLibrary = program.addAsmExportLibrary(asmExportLibraryName, false);
-               program.addAsmExportProcedures(asmExportLibrary, currentCallingConvention, procedures);
+               program.setAsmExportLibrary(asmExportLibraryName, false);
+               program.addAsmExportProcedures(currentCallingConvention, procedures);
                // TODO: #820/2 - Ensure that an export can be done with a calling convention tagged.
                // Versus the current currentCallingConvention implementation.
                //program.addAsmExportProcedures(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, procedures);
@@ -781,7 +781,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          AsmExportLibrary asmExport = this.program.getAsmExportLibraryFromSymbol(procedure);
          if(asmExport != null) {
             if(!program.isProcedureAsmExport(procedure.getFullName()) && asmExport.isExportAll()) {
-               program.addAsmExportProcedure(asmExport, currentCallingConvention, procedure.getFullName());
+               program.addAsmExportProcedure(currentCallingConvention, procedure.getFullName());
             }
             this.program.setProcedureAsAsmExport(procedure, asmExport);
          }

@@ -1,5 +1,6 @@
 package dk.camelot64.kickc;
 
+import dk.camelot64.kickc.asm.AsmExportLibrary;
 import dk.camelot64.kickc.asm.AsmLibrary;
 import dk.camelot64.kickc.asm.AsmProgram;
 import dk.camelot64.kickc.fragment.AsmFragmentTemplateCache;
@@ -18,10 +19,8 @@ import picocli.CommandLine;
 
 import java.io.*;
 import java.nio.file.FileSystems;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.attribute.FileTime;
 import java.util.*;
 import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
@@ -488,8 +487,9 @@ public class KickC implements Callable<Integer> {
                      // In case of asm library exports, we generate the exported procedure prototypes,
                      // to be imported into the C program. These prototypes set the register and zeropage usages.
                      // TODO: I need to add an assert function to validate that each exported procedure is also declared and defined!
-                     for (AsmLibrary asmLibrary : program.getAsmExportLibraries().values()) {
-                        String headers = asmLibrary.generateHeaders(program);
+                     AsmExportLibrary asmExportLibrary = program.getAsmExportLibrary();
+                     if(asmExportLibrary != null) {
+                        String headers = program.getAsmExportLibrary().generateHeaders(program);
                         Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
                         System.out.println("Writing asm export header file " + asmExportHeaderPath);
                         FileOutputStream asmExportOutputStream = new FileOutputStream(asmExportHeaderPath.toFile());
