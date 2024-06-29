@@ -14,7 +14,7 @@
 
     // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .label CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   .label SAMPLE_SIZE = $6100
   .label OFFSET_STRUCT_MOS6526_CIA_INTERRUPT = $d
   .label OFFSET_STRUCT_MOS6526_CIA_TIMER_A = 4
@@ -58,8 +58,8 @@ main: {
   sta $d412
   // asm { sei  }
   sei
-  // [25] *((char *)CIA2+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
-  lda #CIA_INTERRUPT_CLEAR
+  // [25] *((char *)CIA2+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
+  lda #CIA_INTERRUPT_CLEAR_ALL
   sta CIA2+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
   // [26] *KERNEL_NMI = &nmi -- _deref_qprc1=pprc2 
   lda #<nmi

@@ -18,7 +18,7 @@
 
     // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .label CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// VICII IRQ Status/Enable Raster
   // @see #IRQ_ENABLE #IRQ_STATUS
   ///  0 | RST| Reaching a certain raster line. The line is specified by writing
@@ -71,9 +71,9 @@ main: {
 
     // asm { sei  }
   sei
-  // [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+  // [19] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
   // Disable CIA 1 Timer IRQ
-  lda #CIA_INTERRUPT_CLEAR
+  lda #CIA_INTERRUPT_CLEAR_ALL
   sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
   // [20] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
   // Set raster line to $60

@@ -13,7 +13,7 @@
 
     // constants
   .label IRQ_RASTER = 1
-  .label CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   .label KERNEL_IRQ = $314
   .label RASTER = $d012
   .label VICII_CONTROL1 = $d011
@@ -36,9 +36,9 @@ main: {
 
     // asm { sei  }
   sei
-  // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
+  // [7] *CIA1_INTERRUPT = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
   // Disable CIA 1 Timer IRQ
-  lda #CIA_INTERRUPT_CLEAR
+  lda #CIA_INTERRUPT_CLEAR_ALL
   sta CIA1_INTERRUPT
   // [8] *VICII_CONTROL1 = *VICII_CONTROL1 & $7f -- _deref_pbuc1=_deref_pbuc1_band_vbuc2 
   // Set raster line to $0fd

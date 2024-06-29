@@ -18,7 +18,7 @@
 
     // constants
   /// Value that disables all CIA interrupts when stored to the CIA Interrupt registers
-  .label CIA_INTERRUPT_CLEAR = $7f
+  .label CIA_INTERRUPT_CLEAR_ALL = $7f
   /// $D011 Control Register #1  Bit#4: DEN Switch VIC-II output on/off
   .label VICII_DEN = $10
   /// $D011 Control Register #1  Bit#3: RSEL Switch betweem 25 or 24 visible rows
@@ -447,8 +447,8 @@ __b3:
   // asm { sei  }
   // enable the interrupt
   sei
-  // [71] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR -- _deref_pbuc1=vbuc2 
-  lda #CIA_INTERRUPT_CLEAR
+  // [71] *((char *)CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT) = CIA_INTERRUPT_CLEAR_ALL -- _deref_pbuc1=vbuc2 
+  lda #CIA_INTERRUPT_CLEAR_ALL
   sta CIA1+OFFSET_STRUCT_MOS6526_CIA_INTERRUPT
   // [72] *IRQ_ENABLE = IRQ_RASTER -- _deref_pbuc1=vbuc2 
   lda #IRQ_RASTER
