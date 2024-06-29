@@ -265,7 +265,7 @@ public class Pass4CodeGeneration {
             asm.addNamespaceEnd(program);
         }
 
-        // #820/25 - .asm library #import stub code.
+        // #820/25 - object library assembler stub code.
         generateImportAsmLibraries(asm, program);
 
 
@@ -395,10 +395,11 @@ public class Pass4CodeGeneration {
     }
 
     /**
-     * 820/25 - Generate the #import stub kickasm pre-processor code,
-     * to #import any .asm library used in the main program.
-     * Inside the .asm library code, the #define will be #undef-ined to ensure
-     * the .asm library is #import-ed only once.
+     * 820/25 - Generate the stub kickasm pre-processor code,
+     * to be able to get the assembler library code compiled, including any external reference
+     * to other assembler library procedures and/or .labels.
+     * Therefore, assembler stub .labels for zero-page variables
+     * and stub empty procedures are defined as a temporary compile replacement.
      *
      * @param asm The assembler source code being generated.
      * @param program The main program.

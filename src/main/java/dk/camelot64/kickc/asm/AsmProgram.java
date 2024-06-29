@@ -167,8 +167,6 @@ public class AsmProgram {
       addLine(new AsmScopeEnd());
    }
 
-   public void addImportOnce() { addLine( new AsmImportOnce());}
-
    public void addAsmImportLibrary(AsmImportLibrary asmImportLibrary) { addLine(asmImportLibrary); }
 
    public AsmInstruction addInstruction(String mnemonic, CpuAddressingMode addressingMode, String operand1, boolean isOperandZp) {

@@ -31,7 +31,6 @@ public class TestPrograms {
    final String stdIncludePath = "src/main/kc/include";
    final String stdLibPath = "src/main/kc/lib";
    final String stdPlatformPath = "src/main/kc/target";
-   final String stdAsmPath = "src/test/kc";
    final String testPath = "src/test/kc";
    final String refPath = "src/test/ref/";
 
@@ -152,7 +151,6 @@ public class TestPrograms {
       program.addIncludePath(stdIncludePath);
       program.addLibraryPath(stdLibPath);
       program.addTargetPlatformPath(stdPlatformPath);
-      program.addAsmLibraryPath(stdAsmPath);
       if(upliftCombinations != null) {
          compiler.setUpliftCombinations(upliftCombinations);
       }
@@ -215,8 +213,8 @@ public class TestPrograms {
 
          String baseFileName = FileNameUtils.removeExtension(files.get(0).getFileName().toString());
          Path objectFilePath = getBinFile(baseFileName, ".o").toPath();
-         program.addAsmLibraryPath(objectFilePath.getParent().toString());
-         linker.link(objectFiles, program.getAsmLibraryPaths());
+         program.addLibraryPath(objectFilePath.getParent().toString());
+         linker.link(objectFiles, program.getLibraryPaths());
       }
 
 

@@ -77,7 +77,7 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-I", "-includedir"}, description = "Path to an include folder, where the compiler looks for included files. This option can be repeated to add multiple include folders.")
    private List<Path> includeDir = null;
 
-   @CommandLine.Option(names = {"-L", "-libdir"}, description = "Path to a library folder, where the compiler looks for library files. This option can be repeated to add multiple library folders.")
+   @CommandLine.Option(names = {"-L", "-libdir"}, description = "Path to a library folder, where the compiler looks for library (.c) or object (.o) files. This option can be repeated to add multiple library folders.")
    private List<Path> libDir = null;
 
    @CommandLine.Option(names = {"-F", "-fragmentdir"}, description = "Path to the ASM fragment folder, where the compiler looks for ASM fragments.")
@@ -85,9 +85,6 @@ public class KickC implements Callable<Integer> {
 
    @CommandLine.Option(names = {"-P", "-platformdir", "-targetdir"}, description = "Path to a target platform folder, where the compiler looks for target platform files. This option can be repeated to add multiple target platform folders.")
    private List<Path> targetPlatformDir = null;
-
-   @CommandLine.Option(names = {"-A", "-asmlibdir"}, description = "Path to an asm library folder, where the compiler looks for .asm and _asm.h files. This option can be repeated to add multiple include folders.")
-   private List<Path> asmLibDir = null;
 
    @CommandLine.Option(names = {"-Ouplift"}, description = "Optimization Option. Number of combinations to test when uplifting variables to registers in a scope. By default 100 combinations are tested.")
    private Integer optimizeUpliftCombinations = null;
@@ -243,12 +240,6 @@ public class KickC implements Callable<Integer> {
       if(targetPlatformDir != null) {
          for(Path platformPath : targetPlatformDir) {
             program.addTargetPlatformPath(platformPath.toString());
-         }
-      }
-
-      if(asmLibDir != null) {
-         for(Path asmLibPath : asmLibDir) {
-            program.addAsmLibraryPath(asmLibPath.toString());
          }
       }
 
@@ -527,7 +518,7 @@ public class KickC implements Callable<Integer> {
             configVerbosity(linker);
 
             System.out.println("Linking " + objectFiles);
-            linker.link(objectFiles, program.getAsmLibraryPaths());
+            linker.link(objectFiles, program.getLibraryPaths());
 
             asmPath = program.getOutputFileManager().getAsmOutputFile();
             System.out.println("Writing asm file " + asmPath);

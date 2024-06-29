@@ -140,7 +140,7 @@ public class Compiler {
       // If the timestamp is smaller than any c file that is modified, then a compilation is required!
       Instant lastModifiedTimeStamp = Instant.MIN;
       Path objectPath = FileNameUtils.replaceExtension(cFiles.get(0), ".o");
-      File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getAsmLibraryPaths());
+      File objectFile = SourceLoader.loadFile(objectPath.toFile().getName(), currentPath, program.getLibraryPaths());
       if(objectFile != null) {
          lastModifiedTimeStamp = FileNameUtils.getFileLastModifiedTime(objectFile.toPath());
          cParser.setLastModifiedTimeStamp(lastModifiedTimeStamp);

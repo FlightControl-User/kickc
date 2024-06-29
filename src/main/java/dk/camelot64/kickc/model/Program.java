@@ -444,14 +444,6 @@ public class Program {
         getTargetPlatformPaths().add(path);
     }
 
-    public List<String> getAsmLibraryPaths() {
-        return asmLibraryPaths;
-    }
-
-    public void addAsmLibraryPath(String path) {
-        getAsmLibraryPaths().add(path);
-    }
-
     public List<String> getLoadedFiles() {
         return loadedFiles;
     }
