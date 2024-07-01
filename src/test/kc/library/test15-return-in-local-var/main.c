@@ -1,7 +1,7 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(mem)
 
-#include "calc_lib_asm.h"
+#include <calc_lib.p>
 
 void calc(unsigned char a, unsigned char b, unsigned char p) {
 

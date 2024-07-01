@@ -124,9 +124,18 @@ public abstract class Scope implements Symbol {
 
 
    public <T extends Symbol> T add(T symbol) {
-      if(symbols.get(symbol.getLocalName()) != null) {
-         throw new CompileError("Symbol already declared " + symbol.getLocalName());
-//         symbols.remove(symbol.getLocalName());
+      String symbolName = symbol.getLocalName();
+      if(symbols.get(symbolName) != null) {
+         // Structure definition forwards, which have been defined earlier, have no elements and can be overwritten.
+         if(symbol instanceof StructDefinition symbolStructDef) {
+            if(symbolStructDef.getAllSymbols().isEmpty()) {
+               symbols.remove(symbol.getLocalName());
+            } else {
+               throw new CompileError("Symbol already declared " + symbolName);
+            }
+         } else {
+            throw new CompileError("Symbol already declared " + symbolName);
+         }
       }
       symbols.put(symbol.getLocalName(), symbol);
       return symbol;

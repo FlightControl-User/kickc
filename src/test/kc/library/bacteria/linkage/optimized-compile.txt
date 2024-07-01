@@ -1,0 +1,38 @@
+Global variables zero-page usage:
+
+  [2]:seed
+  [4]:seed_1
+  [6]:seed_2
+
+
+
+Procedures zero-page usage: [$zp(-$zp)]:(library.)procedure - ([$zp(-$zp)]:parameters})
+
+Procedures level 0:
+(0) [0-0]:main
+
+Procedures level 1:
+  (1) [8-$15]:initialize_grid - [$10-$11]:i [8-9]:initialize_grid__1 [$14-$15]:initialize_grid__5 [$12-$13]:initialize_grid__6 [$14-$15]:initialize_grid__7 [8-9]:r
+  (1) [8-$19]:debug_print_grid - [$a-$b]:debug_print_grid__12 [8-9]:debug_print_grid__13 [$c-$d]:debug_print_grid__14 [$14-$15]:debug_print_grid__15 [$14-$15]:debug_print_grid__16 [$12-$13]:debug_print_grid__17 [8-9]:debug_print_grid__2 [$18-$19]:i [8-9]:index [$e-$f]:screen_index [$16-$17]:x [8-9]:x1 [$10-$11]:y
+  (1) [$18-$19]:main_loop - [$18-$19]:i
+
+Procedures level 2:
+    (4) [8-$d]:rand - [8-9]:rand__0 [$a-$b]:rand__1 [$c-$d]:rand__2 [8-9]:return
+    (2) [8-$17]:apply_rules - [$12-$13]:apply_rules__10 [8-9]:apply_rules__11 [$16-$17]:i [$e-$f]:live_neighbors
+    (2) [8-$13]:update_grid - [$e-$f]:i [8-9]:update_grid__1 [$12-$13]:update_grid__2
+    (2) [8-$17]:render_screen - [$c-$d]:grid_index [8-9]:i [$e-$f]:i1 [$16-$17]:render_screen__10 [$e-$f]:render_screen__11 [$12-$13]:render_screen__12 [$c-$d]:render_screen__13 [$12-$13]:render_screen__14 [$12-$13]:render_screen__15 [$14-$15]:render_screen__16 [$a-$b]:render_screen__17 [$12-$13]:render_screen__18 [$12-$13]:render_screen__19 [$c-$d]:render_screen__3 [$12-$13]:render_screen__5 [$12-$13]:screen_index [$14-$15]:x [$10-$11]:y
+
+Procedures level 3:
+      (3) [8-$15]:count_neighbors - [$e-$f]:count [$c-$d]:count_neighbors__10 [8-9]:count_neighbors__13 [8-9]:count_neighbors__16 [$c-$d]:count_neighbors__23 [$c-$d]:count_neighbors__9 [$10-$11]:i [$12-$13]:index [$14-$15]:j [$c-$d]:neighbor_index [$c-$d]:nx [8-9]:ny [$e-$f]:return [$a-$b]:x [$12-$13]:y
+      (3) [$e-$15]:reproduction - [$14-$15]:index [$e-$f]:live_neighbors [$12-$13]:reproduction__4 [$14-$15]:reproduction__5
+      (3) [$e-$15]:basic_survival - [$14-$15]:basic_survival__3 [$e-$f]:basic_survival__4 [$14-$15]:basic_survival__5 [$14-$15]:index [$e-$f]:live_neighbors
+      (3) [8-$13]:environmental_influence - [8-9]:environmental_influence__0 [$12-$13]:environmental_influence__4 [$12-$13]:index
+      (3) [8-$15]:mutation - [$14-$15]:index [8-9]:mutation__0 [$14-$15]:mutation__4
+
+Procedures level 4:
+        (4) [8-9]:wrap_y - [8-9]:return [8-9]:y
+        (4) [8-$d]:rand - [8-9]:rand__0 [$a-$b]:rand__1 [$c-$d]:rand__2 [8-9]:return
+Writing asm file C:\Users\svenv\OneDrive\Documents\GitHub\kickc\.target\src\test\kc\library\bacteria\pet\bacteria-simple.asm
+Assembling to C:\Users\svenv\OneDrive\Documents\GitHub\kickc\.target\src\test\kc\library\bacteria\pet\bacteria-simple.prg
+
+Process finished with exit code 0

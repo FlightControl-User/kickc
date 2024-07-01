@@ -241,14 +241,6 @@ public class AsmProgram {
    }
 
    /**
-    * Add ignored kick assembler code when imported (but not when exported) an .asm library.
-    *
-    */
-   public void addIgnoredImportInlinedKickAsm(String identifier, String kickAsmCode, Long bytes, Long cycles, CpuClobber cpuClobber) {
-      addLine(new AsmIgnoredImportInlinedKickAsm(identifier, new AsmInlineKickAsm(kickAsmCode, bytes, cycles, cpuClobber)));
-   }
-
-   /**
     * Add data array initialized with inline kick assembler code
     *
     * @param label Name of the data

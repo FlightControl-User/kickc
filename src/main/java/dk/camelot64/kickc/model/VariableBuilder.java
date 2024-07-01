@@ -1,6 +1,7 @@
 package dk.camelot64.kickc.model;
 
 import dk.camelot64.kickc.asm.AsmExportLibrary;
+import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeConversion;
@@ -10,7 +11,6 @@ import dk.camelot64.kickc.model.values.ConstantValue;
 import dk.camelot64.kickc.model.values.ScopeRef;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * Used for creating a {@link Variable} with the right properties based on the declaration incl. all directives and configuration.
@@ -46,7 +46,13 @@ public class VariableBuilder {
    /** Reference to the program, to capture program-level configurations */
    private Program program;
 
-   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, VariableBuilderConfig config, Program program) {
+   /** Asm Import Library  */
+   private AsmImportLibrary asmImportLibrary;
+
+   /** Asm Export Library */
+   private AsmExportLibrary asmExportLibrary;
+
+   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, AsmImportLibrary asmImportLibrary, AsmExportLibrary asmExportLibrary, VariableBuilderConfig config, Program program) {
       this.varName = varName;
       this.scope = scope;
       this.isIntermediate = isIntermediate;
@@ -54,6 +60,8 @@ public class VariableBuilder {
       this.type = type;
       this.directives = directives;
       this.dataSegment = dataSegment;
+      this.asmImportLibrary = asmImportLibrary;
+      this.asmExportLibrary = asmExportLibrary;
       this.config = config;
       this.program = program;
    }
@@ -68,7 +76,7 @@ public class VariableBuilder {
     * @return The new intermediate variable
     */
    public static Variable createIntermediate(Scope scope, SymbolType type, Program program) {
-      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), program.getTargetPlatform().getVariableBuilderConfig(), program);
+      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), null, null, program.getTargetPlatform().getVariableBuilderConfig(), program);
       return builder.build();
    }
 
@@ -95,7 +103,7 @@ public class VariableBuilder {
 
       // Set the Export and Import and associated variable flags.
       // (note that these are set inside these procedures).
-      variable.setAsmExportLibrary(this.getAsmExportLibrary(variable));
+      variable.setAsmExportLibrary(this.getAsmExportLibrary());
       variable.setAsmImportLibrary(this.getAsmImportLibrary());
 
       // Check if the symbol has already been declared
@@ -466,22 +474,30 @@ public class VariableBuilder {
     *
     * @return The .asm export library
     */
-   public String getAsmExportLibrary(Variable variable) {
-      Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
-      if(asmLibraryDirective != null) {
-         return asmLibraryDirective.getAsmLibrary();
-      }
-      AsmExportLibrary asmExportLibrary = this.program.getAsmExportLibraryFromSymbol(variable);
+   public String getAsmExportLibrary() {
       if(asmExportLibrary != null) {
          return asmExportLibrary.getAsmLibraryName();
+      } else {
+         Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
+         if (asmLibraryDirective != null) {
+            return asmLibraryDirective.getAsmLibraryName();
+         }
+//         AsmExportLibrary asmExportLibrary = this.program.getAsmExportLibraryFromSymbol(variable);
+//         if (asmExportLibrary != null) {
+//            return asmExportLibrary.getAsmLibraryName();
+//         }
       }
       return null;
    }
 
    public String getAsmImportLibrary() {
-      Directive.AsmImportDirective asmLibraryDirective = findDirective(Directive.AsmImportDirective.class, directives);
-      if(asmLibraryDirective != null) {
-         return asmLibraryDirective.getAsmLibrary();
+      if(asmImportLibrary != null){
+         return asmImportLibrary.getAsmLibraryName();
+      } else {
+         Directive.AsmImportDirective asmLibraryDirective = findDirective(Directive.AsmImportDirective.class, directives);
+         if (asmLibraryDirective != null) {
+            return asmLibraryDirective.getAsmLibraryName();
+         }
       }
       return null;
    }
@@ -504,7 +520,7 @@ public class VariableBuilder {
             return new Registers.RegisterZpMem(addressDirective.addressLiteral.intValue(), -1, true);
          } else {
             // TODO: Fix VariableRef for the hard-coded register
-            return new Registers.RegisterMainMem(null, -1, addressDirective.addressLiteral, true, false);
+            return new Registers.RegisterMainMem(null, -1, addressDirective.addressLiteral, true);
          }
       }
 

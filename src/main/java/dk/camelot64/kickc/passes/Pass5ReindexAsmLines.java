@@ -23,10 +23,6 @@ public class Pass5ReindexAsmLines extends Pass5AsmOptimization {
                asmLine.setIndex(nextIndex);
                AsmInlineKickAsm inlineKickAsm = (AsmInlineKickAsm) asmLine;
                nextIndex += inlineKickAsm.getLineCount();
-            } else if(asmLine instanceof AsmIgnoredImportInlinedKickAsm) {
-               asmLine.setIndex(nextIndex);
-               AsmIgnoredImportInlinedKickAsm ignoredImportInlineKickAsm = (AsmIgnoredImportInlinedKickAsm) asmLine;
-               nextIndex += ignoredImportInlineKickAsm.getLineCount();
             } else if(asmLine instanceof AsmDataKickAsm) {
                asmLine.setIndex(nextIndex);
                AsmDataKickAsm inlineKickAsm = (AsmDataKickAsm) asmLine;

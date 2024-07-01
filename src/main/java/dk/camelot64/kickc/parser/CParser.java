@@ -376,6 +376,7 @@ public class CParser {
             }
             final CharStream fileStream = CharStreams.fromPath(filePath);
             included.add(filePath.toString());
+            System.out.println("Including " + filePath.toString());
             if (program.getLog().isVerboseParse()) {
                 program.getLog().append("PARSING " + filePath.toString().replace("\\", "/"));
                 program.getLog().append(fileStream.toString());

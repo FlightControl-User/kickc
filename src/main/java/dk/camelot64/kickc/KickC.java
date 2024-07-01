@@ -200,7 +200,7 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-calling"}, description = "Configure calling convention. Default is __phicall. See #pragma calling")
    private String calling = null;
 
-   @CommandLine.Option(names = "-makefile", description = "Path to make file, containing file paths")
+   @CommandLine.Option(names = {"-m", "-make"}, description = "Path to a file containing a list of the .c or .o files to be compiled. Each line contains a .c or .o file, or starts with # for comments.")
    private String makefile = null;
 
    /** Program Exit Code signaling a compile error. */
@@ -248,13 +248,21 @@ public class KickC implements Callable<Integer> {
          try (BufferedReader reader = new BufferedReader(new FileReader(makefile))) {
             String line;
             while ((line = reader.readLine()) != null) {
-               Path path = Paths.get(line);
-               if(processFiles == null)
-                  processFiles = new ArrayList<>();
-               processFiles.add(path);
+               // TODO: Some rudimentary makefile parsing. Can be improved later.
+               if(!line.isEmpty() && !line.isBlank() && !line.startsWith("#")) {
+                  if(line.toLowerCase().endsWith(".c") || line.toLowerCase().endsWith(".o")) {
+                     Path path = Paths.get(line);
+                     if (processFiles == null)
+                        processFiles = new ArrayList<>();
+                     processFiles.add(path);
+                  } else {
+                     System.err.println("Unsupported make file " + makefile);
+                     return 1;
+                  }
+               }
             }
          } catch (IOException e) {
-            System.err.println("Error reading makefile: " + e.getMessage());
+            System.err.println("Error reading make file " + makefile + ", " + e.getMessage());
             return 1;
          }
       }
@@ -459,9 +467,16 @@ public class KickC implements Callable<Integer> {
                      return COMPILE_ERROR;
                   }
                   if(compiled) {
+
                      program.getOutputFileManager().setPrimaryCFile(compileFile.get(0));
-                     asmPath = program.getOutputFileManager().getAsmOutputFile();
-                     System.out.println("Writing asm file " + asmPath);
+
+                     Path objectFilePath = program.getOutputFileManager().getObjectFile("");
+                     System.out.println("Writing object library file " + objectFilePath);
+                     LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
+                     objectFile.generateObjectFile(program.getAsm());
+
+                     asmPath = program.getOutputFileManager().getAsmObjectFile();
+                     System.out.println("Writing object library assembler file " + asmPath);
                      FileOutputStream asmOutputStream = new FileOutputStream(asmPath.toFile());
                      OutputStreamWriter asmWriter = new OutputStreamWriter(asmOutputStream);
                      String asmCodeString = program.getAsm().toString(new AsmProgram.AsmPrintState(interleaveSourceFile, interleaveSourceCode, interleaveIclFile, false), program);
@@ -469,11 +484,6 @@ public class KickC implements Callable<Integer> {
                      asmWriter.close();
                      asmOutputStream.close();
 
-                     // #834/x
-                     Path objectFilePath = program.getOutputFileManager().getObjectFile("");
-                     System.out.println("Writing object file " + objectFilePath);
-                     LinkObjectFile objectFile = new LinkObjectFile(program, objectFilePath);
-                     objectFile.generateObjectFile(program.getAsm());
 
                      // In case of asm library exports, we generate the exported procedure prototypes,
                      // to be imported into the C program. These prototypes set the register and zeropage usages.
@@ -482,7 +492,7 @@ public class KickC implements Callable<Integer> {
                      if(asmExportLibrary != null) {
                         String headers = program.getAsmExportLibrary().generateHeaders(program);
                         Path asmExportHeaderPath = program.getOutputFileManager().getAsmExportHeaderFile();
-                        System.out.println("Writing asm export header file " + asmExportHeaderPath);
+                        System.out.println("Writing object library header file " + asmExportHeaderPath);
                         FileOutputStream asmExportOutputStream = new FileOutputStream(asmExportHeaderPath.toFile());
                         OutputStreamWriter asmExportWriter = new OutputStreamWriter(asmExportOutputStream);
                         asmExportWriter.write(headers);

@@ -116,19 +116,28 @@ public class OutputFileManager {
       return getOutputFile(getOutputDirectory(), getAsmExtension());
    }
 
+   /**
+    * Get the object file name with a specific extension
+    *
+    * @return The output file with the specified extension
+    */
+   public Path getAsmObjectFile() {
+      return getOutputFile(getOutputDirectory(), "a");
+   }
+
 
    /**
-    * #820/8
-    * When creating an .asm export library, a C header file is created with the C function
-    * parameter and return prototypes and library import directives.
-    * The name of the header file is the name of the library + `_asm.h`.
-    * The header file is allocated to be written in the output directory of the KICKC
-    * compiler setting `-odir` to ensure that as a result of compilation, the .asm file and the .h
-    * file can be found and used at the same output location.
-    * @return The path to the header file that is generated when creating an .asm export library.
+    * #820/8 - When creating an object library, an object library header file is created with the
+    * C function parameter and return {@code prototypes} with appropriate object library import directives!
+    *
+    * The name of the object library prototype file is the base name of the object library file + `.p`.
+    * The header file is written in the output directory, specified by the KickC
+    * compiler setting {@code -odir}, to ensure that as a result of compilation,
+    * the {@code .o} and the {@code .p} files can be included from the same location.
+    * @return The path to the library prototype file {@code .p} that is generated.
     */
    public Path getAsmExportHeaderFile() {
-      return getOutputFile(getOutputDirectory(), "_asm", "h");
+      return getOutputFile(getOutputDirectory(), "", "p");
    }
 
    /**

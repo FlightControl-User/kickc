@@ -111,8 +111,6 @@ public class Pass4CodeGeneration {
 
         asm.startChunk(currentScope, null, "Upstart");
 
-//        asm.addImportOnce();
-
         final TargetPlatform targetPlatform = program.getTargetPlatform();
 
         // Add Target CPU - if it is not the default
@@ -140,11 +138,7 @@ public class Pass4CodeGeneration {
                     "   .segmentdef Code\n" +
                     "   .segmentdef Data\n";
         }
-        if(asmLibraryName != null) {
-            asm.addIgnoredImportInlinedKickAsm(asmLibraryName, linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
-        } else {
-            asm.addInlinedKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
-        }
+        asm.addInlinedKickAsm(linkScriptBody, 0L, 0L, CpuClobber.CLOBBER_ALL);
 
         // !! This is a placeholder to indicate the start of the object (.o) file assembler.
         asm.startChunk(currentScope, null, "start-assembler");

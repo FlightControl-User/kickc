@@ -149,4 +149,41 @@ public class LiveRangeEquivalenceClass {
       }
       return false;
    }
+
+   /**
+    * Returns whether any variable in the equivalence class is declared as imported.
+    * @return true if there is an imported variable
+    */
+   public boolean hasImport(Program program) {
+      for(VariableRef varRef: variables) {
+         Variable variable = program.getScope().getVariable(varRef);
+         if(variable.isAsmLibraryImport()) {
+            return true;
+         }
+      }
+      return false;
+   }
+
+   /**
+    * Returns whether any variable in the equivalence class is declared as exported.
+    * Exported variables are variables that are parameters or return values of exported procedures in an .asm library.
+    * @return the procedure name, if there is an exported variable
+    */
+   public String hasExport(Program program) {
+      String sameProcedure = null;
+      for(VariableRef varRef : variables) {
+         Variable variable = program.getScope().getVariable(varRef);
+         if(variable.isAsmLibraryExport()) {
+            if (sameProcedure == null) {
+               sameProcedure = varRef.getScopeNames();
+            } else {
+               if (!varRef.getScopeNames().equals(sameProcedure)) {
+                  return null;
+               }
+            }
+         }
+      }
+      // All variables had the same full name
+      return sameProcedure;
+   }
 }

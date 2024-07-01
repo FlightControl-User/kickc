@@ -253,6 +253,7 @@ public class Program {
         this.asmLibraryNamespace = false;
         this.asmLibraryNamespaceSymbols = new HashMap<>();
         this.asmLibraryName = null;
+        this.asmExportLibrary = null;
     }
 
     /**
@@ -854,6 +855,21 @@ public class Program {
             AsmImportLibrary library = asmImports.get(asmImportKey);
             if (library.hasSymbol(procedureName)) {
                 return library;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * #820/20 - Evaluate if the procedure is an .asm exported library interface, based on the name.
+     *
+     * @param procedureName The name of the procedure to be evaluated.
+     * @return the asmExportLibrary, if the procedure is part of an .asm export library.
+     */
+    public AsmExportLibrary getProcedureAsmExportLibrary(String procedureName) {
+        if(asmExportLibrary !=  null) {
+            if (asmExportLibrary.hasSymbol(procedureName)) {
+                return asmExportLibrary;
             }
         }
         return null;

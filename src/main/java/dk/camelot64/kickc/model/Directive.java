@@ -184,15 +184,15 @@ public class Directive {
 
    /** Indicates the location is in an asm library. */
    public static class AsmLibraryDirective extends Directive {
-      public String getAsmLibrary() {
-         return asmLibrary;
+      public String getAsmLibraryName() {
+         return asmLibraryName;
       }
 
-      public void setAsmLibrary(String asmLibrary) {
-         this.asmLibrary = asmLibrary;
+      public void setAsmLibraryName(String asmLibraryName) {
+         this.asmLibraryName = asmLibraryName;
       }
 
-      private String asmLibrary;
+      private String asmLibraryName;
 
       public AsmLibraryDirective(String name) {
          super(name);
@@ -203,7 +203,7 @@ public class Directive {
    public static class AsmImportDirective extends AsmLibraryDirective {
       public AsmImportDirective(String asmImportLibrary) {
          super("__asm_import");
-         this.setAsmLibrary(asmImportLibrary);
+         this.setAsmLibraryName(asmImportLibrary);
       }
    }
 
@@ -211,7 +211,7 @@ public class Directive {
    public static class AsmExportDirective extends AsmLibraryDirective {
       public AsmExportDirective(String asmExportLibrary) {
          super("__asm_export");
-         this.setAsmLibrary(asmExportLibrary);
+         this.setAsmLibraryName(asmExportLibrary);
       }
    }
 

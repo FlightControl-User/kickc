@@ -64,7 +64,7 @@ public class Pass4RegistersFinalize extends Pass2Base {
                   Long address = ((Registers.RegisterMainMem) declaredRegister).getAddress();
                   VariableRef varRef = ((Registers.RegisterMainMem) declaredRegister).getVariableRef();
                   int bytes = variable.getType().getSizeBytes();
-                  register = new Registers.RegisterMainMem(varRef, bytes, address, true, variable.isAsmLibraryImport());
+                  register = new Registers.RegisterMainMem(varRef, bytes, address, true);
                } else if(equivalenceClass.getRegister()!=null && !declaredRegister.equals(equivalenceClass.getRegister())) {
                   throw new CompileError("Equivalence class has variables with different declared registers \n" +
                         " - equivalence class: " + equivalenceClass.toString(true) + "\n" +
@@ -178,7 +178,7 @@ public class Pass4RegistersFinalize extends Pass2Base {
             VariableRef variableRef = equivalenceClass.getVariables().get(0);
             Variable variable = getProgram().getSymbolInfos().getVariable(variableRef);
             if(variable.isMemoryAreaMain()) {
-               register = new Registers.RegisterMainMem(variableRef, variable.getType().getSizeBytes(), null, false, variable.isAsmLibraryImport());
+               register = new Registers.RegisterMainMem(variableRef, variable.getType().getSizeBytes(), null, false);
             }  else {
                register = allocateNewRegisterZp(variable);
                int zp = ((Registers.RegisterZpMem) register).getZp();
@@ -186,7 +186,7 @@ public class Pass4RegistersFinalize extends Pass2Base {
                if(overflowToMainMem) {
                   if (zp + sizeBytes > 0x100) {
                      // Zero-page exhausted - move to main memory instead (TODO: prioritize!) SVEN: I AGREE
-                     register = new Registers.RegisterMainMem(variableRef, variable.getType().getSizeBytes(), null, false, variable.isAsmLibraryImport());
+                     register = new Registers.RegisterMainMem(variableRef, variable.getType().getSizeBytes(), null, false);
                      //getLog().append("Zero-page exhausted. Moving allocation to main memory " + variable.toString());
                   }
                }

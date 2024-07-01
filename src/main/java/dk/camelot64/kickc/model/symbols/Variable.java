@@ -171,6 +171,8 @@ public class Variable implements Symbol {
       version.setExport(phiMaster.isExport());
       version.setComments(phiMaster.getComments());
       version.setStructUnwind(phiMaster.isStructUnwind());
+      version.asmImportLibrary = phiMaster.asmImportLibrary;
+      version.asmExportLibrary = phiMaster.asmExportLibrary;
       return version;
    }
 
@@ -236,6 +238,8 @@ public class Variable implements Symbol {
       copy.setRegister(original.getRegister());
       copy.setComments(original.getComments());
       copy.setStructUnwind(original.isStructUnwind());
+      copy.asmImportLibrary = original.asmImportLibrary;
+      copy.asmExportLibrary = original.asmExportLibrary;
       return copy;
    }
 

@@ -1,0 +1,40 @@
+Global variables zero-page usage:
+
+  [2]:bacteria_rand.seed
+
+
+
+Procedures zero-page usage: [$zp(-$zp)]:(library.)procedure - ([$zp(-$zp)]:parameters})
+
+Procedures level 0:
+(0) [0-0]:__start
+
+Procedures level 1:
+  (1) [0-0]:bacteria_rand.__bacteria_rand_start
+  (1) [0-0]:main
+
+Procedures level 2:
+    (2) [4-$19]:initialize_grid - [$12-$13]:i [4-5]:initialize_grid__1 [$10-$11]:initialize_grid__5 [$18-$19]:initialize_grid__6 [$16-$17]:initialize_grid__7 [4-5]:r
+    (2) [4-$4a]:debug_print_grid - [$48]:c [$3e-$3f]:debug_print_grid__12 [$14-$15]:debug_print_grid__13 [$40-$41]:debug_print_grid__14 [$10-$11]:debug_print_grid__15 [$16-$17]:debug_print_grid__16 [$18-$19]:debug_print_grid__17 [$14-$15]:debug_print_grid__2 [$49-$4a]:i [$14-$15]:index [$e-$f]:screen_index [$42-$43]:x [4-5]:x1 [$12-$13]:y
+    (2) [$49-$4a]:main_loop - [$49-$4a]:i
+
+Procedures level 3:
+      (5) [6-$d]:bacteria_rand.rand - [6-7]:rand__0 [8-9]:rand__1 [$a-$b]:rand__2 [$c-$d]:return
+      (3) [$e-$43]:apply_rules - [$3e-$3f]:apply_rules__10 [$40-$41]:apply_rules__11 [$42-$43]:i [$e-$f]:live_neighbors
+      (3) [$e-$19]:update_grid - [$e-$f]:i [$18-$19]:update_grid__1 [$10-$11]:update_grid__2
+      (3) [4-$47]:render_screen - [$44-$45]:grid_index [4-5]:i [$e-$f]:i1 [$3e-$3f]:render_screen__10 [$42-$43]:render_screen__11 [$46-$47]:render_screen__12 [$44-$45]:render_screen__13 [$46-$47]:render_screen__14 [$46-$47]:render_screen__15 [$18-$19]:render_screen__16 [$10-$11]:render_screen__17 [$46-$47]:render_screen__18 [$46-$47]:render_screen__19 [$44-$45]:render_screen__3 [$46-$47]:render_screen__5 [$46-$47]:screen_index [$16-$17]:x [$12-$13]:y
+
+Procedures level 4:
+        (4) [4-$19]:count_neighbors - [$e-$f]:count [$10-$11]:count_neighbors__10 [4-5]:count_neighbors__13 [4-5]:count_neighbors__16 [$10-$11]:count_neighbors__23 [$10-$11]:count_neighbors__9 [$12-$13]:i [$14-$15]:index [$16-$17]:j [$10-$11]:neighbor_index [$10-$11]:nx [4-5]:ny [$e-$f]:return [$18-$19]:x [$14-$15]:y
+        (4) [$2c-$35]:bacteria_reproduction.reproduction - [$2c-$2d]:grid [$2e-$2f]:index [$30-$31]:live_neighbors [$32-$33]:new_grid [$34-$35]:reproduction__4 [$32-$33]:reproduction__5
+        (4) [$36-$3d]:bacteria_survival.basic_survival - [$36-$37]:basic_survival__3 [$38-$39]:basic_survival__4 [$3a-$3b]:basic_survival__5 [$38-$39]:grid [$36-$37]:index [$3c-$3d]:live_neighbors [$3a-$3b]:new_grid
+        (4) [$1a-$24]:bacteria_environmental.environmental_influence - [$1a-$1b]:environmental_influence__0 [$1c]:environmental_influence__1 [$1d-$1e]:environmental_influence__4 [$1f-$20]:index [$21-$22]:index_1 [$23-$24]:new_grid [$1d-$1e]:new_grid_1
+        (4) [$25-$2b]:bacteria_mutation.mutation - [$25-$26]:index [$27-$28]:mutation__0 [$29]:mutation__1 [$2a-$2b]:mutation__4 [$2a-$2b]:new_grid
+
+Procedures level 5:
+          (5) [4-5]:wrap_y - [4-5]:return [4-5]:y
+          (5) [6-$d]:bacteria_rand.rand - [6-7]:rand__0 [8-9]:rand__1 [$a-$b]:rand__2 [$c-$d]:return
+Writing asm file C:\Users\svenv\OneDrive\Documents\GitHub\kickc\.target\src\test\kc\library\bacteria\pet\bacteria-library.asm
+Assembling to C:\Users\svenv\OneDrive\Documents\GitHub\kickc\.target\src\test\kc\library\bacteria\pet\bacteria-library.prg
+
+Process finished with exit code 0
