@@ -4,12 +4,15 @@ import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.VariableRef;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 /**
  * A live range equivalence class contains a set of variables with non-overlapping live ranges.
  **/
 public class LiveRangeEquivalenceClass {
+
+   private Program program;
 
    /** The containing set. */
    private LiveRangeEquivalenceClassSet set;
@@ -23,11 +26,32 @@ public class LiveRangeEquivalenceClass {
    /** A register allocated to hold all variables of the equivalence class. (null if no register is currently allocated) */
    private Registers.Register register;
 
-   public LiveRangeEquivalenceClass(LiveRangeEquivalenceClassSet set) {
+   /* --- META-DATA established for performance improvements, to speed up nested CPU eating queries */
+
+   /** Indicates the single variable base name, if any */
+   private ArrayList<String> baseNameVariables;
+
+   /** Indicates the equivalence class holds volatile variables */
+   private HashSet<VariableRef> volatileVariables;
+
+   /** Indicating the equivalence class holds imported variables */
+   private HashSet<VariableRef> asmImportLibraryVariables;
+
+   /** Indicating the equivalence class holds exported variables */
+   private HashSet<VariableRef> asmExportLibraryVariables;
+
+   /* -- END META DATA */
+
+   public LiveRangeEquivalenceClass(LiveRangeEquivalenceClassSet set, Program program) {
+      this.program = program;
       this.set = set;
       this.variables = new ArrayList<>();
       this.liveRange = new LiveRange();
       this.register = null;
+      this.volatileVariables = new HashSet<>();
+      this.asmExportLibraryVariables = new HashSet<>();
+      this.asmImportLibraryVariables = new HashSet<>();
+      this.baseNameVariables = new ArrayList<>();
    }
 
    public Registers.Register getRegister() {
@@ -39,24 +63,35 @@ public class LiveRangeEquivalenceClass {
    }
 
    /**
-    * Add a variable to the equivalence class
+    * Add a variable reference to the equivalence class
     *
-    * @param variable The variable to add
+    * @param varRef The variable reference to add
     */
-   public void addVariable(VariableRef variable) {
-      if(variables.contains(variable)) {
+   public void addVariable(VariableRef varRef) {
+      if(variables.contains(varRef)) {
          return;
       }
       LiveRangeVariables liveRanges = set.getProgram().getLiveRangeVariables();
-      LiveRange varLiveRange = liveRanges.getLiveRange(variable);
+      LiveRange varLiveRange = liveRanges.getLiveRange(varRef);
       if(varLiveRange!=null) {
          if(liveRange.overlaps(varLiveRange)) {
-            throw new RuntimeException("Compilation error! Variable live range overlaps live range equivalence class live range. " + variable);
+            throw new RuntimeException("Compilation error! Variable live range overlaps live range equivalence class live range. " + varRef);
          }
          liveRange.add(varLiveRange);
       }
-      variables.add(variable);
-      set.setVarClass(variable, this);
+      variables.add(varRef);
+
+      // Performance optimization. Keep sets of volatile, imported and exported variables contained in the EC.
+      baseNameVariables.add(varRef.getFullNameUnversioned());
+      Variable variable = program.getScope().getVariable(varRef);
+      if(variable.isVolatile())
+         volatileVariables.add(varRef);
+      if(variable.isAsmLibraryImport())
+         asmImportLibraryVariables.add(varRef);
+      if(variable.isAsmLibraryExport())
+         asmExportLibraryVariables.add(varRef);
+
+      set.setVarClass(varRef, this);
    }
 
    public List<VariableRef> getVariables() {
@@ -77,11 +112,24 @@ public class LiveRangeEquivalenceClass {
       return liveRange;
    }
 
+   /**
+    * This is used for LiveRangeEquivalenceClass consolidation.
+    * It ensures that the meta-data is also merged when consolidating.
+    * The other LREC is removed once consolidated.
+    * */
    public void addAll(LiveRangeEquivalenceClass other) {
       liveRange.add(other.liveRange);
       variables.addAll(other.variables);
-      for(VariableRef variable : other.variables) {
-         set.setVarClass(variable, this);
+      for(VariableRef varRef : other.variables) {
+         baseNameVariables.add(varRef.getFullNameUnversioned());
+         Variable variable = program.getScope().getVariable(varRef);
+         if(variable.isVolatile())
+            volatileVariables.add(varRef);
+         if(variable.isAsmLibraryImport())
+            asmImportLibraryVariables.add(varRef);
+         if(variable.isAsmLibraryExport())
+            asmExportLibraryVariables.add(varRef);
+         set.setVarClass(varRef, this);
       }
    }
 
@@ -122,18 +170,11 @@ public class LiveRangeEquivalenceClass {
     * If all the variables in the equivalence class is versions of the same variable this method returns it.
     */
    public Variable getSingleVariableBase(Program program) {
-      String fullNameUnversioned = null;
-      for(VariableRef variable : variables) {
-         if(fullNameUnversioned ==null) {
-            fullNameUnversioned = variable.getFullNameUnversioned();
-         } else {
-            if(!variable.getFullNameUnversioned().equals(fullNameUnversioned)) {
-               return null;
-            }
-         }
-      }
-      // All variables had the same full name
-      return program.getScope().getVariable(new VariableRef(fullNameUnversioned));
+      if(baseNameVariables.size() == 1)
+         // All variables (versions) have the same base name
+         return program.getScope().getVariable(new VariableRef(baseNameVariables.get(0)));
+      else
+         return null;
    }
 
    /**
@@ -141,13 +182,7 @@ public class LiveRangeEquivalenceClass {
     * @return true if there is a volatile variable
     */
    public boolean hasVolatile(Program program) {
-      for(VariableRef varRef : variables) {
-         Variable variable = program.getScope().getVariable(varRef);
-         if(variable.isVolatile()) {
-            return true;
-         }
-      }
-      return false;
+      return !volatileVariables.isEmpty();
    }
 
    /**
@@ -155,13 +190,7 @@ public class LiveRangeEquivalenceClass {
     * @return true if there is an imported variable
     */
    public boolean hasImport(Program program) {
-      for(VariableRef varRef: variables) {
-         Variable variable = program.getScope().getVariable(varRef);
-         if(variable.isAsmLibraryImport()) {
-            return true;
-         }
-      }
-      return false;
+      return !asmImportLibraryVariables.isEmpty();
    }
 
    /**
@@ -170,20 +199,9 @@ public class LiveRangeEquivalenceClass {
     * @return the procedure name, if there is an exported variable
     */
    public String hasExport(Program program) {
-      String sameProcedure = null;
-      for(VariableRef varRef : variables) {
-         Variable variable = program.getScope().getVariable(varRef);
-         if(variable.isAsmLibraryExport()) {
-            if (sameProcedure == null) {
-               sameProcedure = varRef.getScopeNames();
-            } else {
-               if (!varRef.getScopeNames().equals(sameProcedure)) {
-                  return null;
-               }
-            }
-         }
+      for (VariableRef varRef : asmExportLibraryVariables) {
+         return varRef.getScopeNames();
       }
-      // All variables had the same full name
-      return sameProcedure;
+      return null;
    }
 }

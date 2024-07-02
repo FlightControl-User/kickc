@@ -55,10 +55,10 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
         boolean resultCoalesceSegments = resultCoalesceCompatible && canCoalesceSegments(ec1, ec2, program);
         boolean resultCoalesceVolatile = resultCoalesceSegments && canCoalesceVolatile(ec1, ec2, program);
         boolean resultCoalesceImport = resultCoalesceSegments && canCoalesceImport(ec1, ec2, program);
-//        boolean resultCoalesceExport = resultCoalesceSegments && canCoalesceExport(ec1, ec2, program);
+        boolean resultCoalesceExport = resultCoalesceSegments && canCoalesceExport(ec1, ec2, program);
         boolean resultCoalesceThreads = resultCoalesceVolatile && canCoalesceThreads(ec1, ec2, threadHeads, program);
         boolean resultCoalesceClobber = resultCoalesceThreads && canCoalesceClobber(ec1, ec2, unknownFragments, program);
-        return resultCoalesceNotEqual && resultCoalesceCompatible && resultCoalesceSegments && resultCoalesceVolatile && resultCoalesceImport /*&& resultCoalesceExport*/ && resultCoalesceThreads && resultCoalesceClobber;
+        return resultCoalesceNotEqual && resultCoalesceCompatible && resultCoalesceSegments && resultCoalesceVolatile && resultCoalesceImport && resultCoalesceExport && resultCoalesceThreads && resultCoalesceClobber;
     }
 
     /**
@@ -274,35 +274,40 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * @return True if the two equivalence classes can be coalesced into one without problems with imports.
      */
     private static boolean canCoalesceImport(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
-        // If any variable inside is imported, reject the coalesce.
-        if (ec1.hasImport(program) || ec2.hasImport(program)) {
-            return false;
-        }
-        return true;
+        // If any variable inside is imported, reject to coalesce.
+        return !ec1.hasImport(program) && !ec2.hasImport(program);
     }
 
     /**
      * Determines if any library exported procedure variables prevents coalescing two equivalence classes.
-     * #820/46 - Don't coalesce if one of the registers represents a return value or a parameter from an exported asm library procedure.
-     *
+     * #820/46 - Variables with main memory registers should not coalesce when exported cross exported procedures!
+     * Variables with zero-page registers SHOULD coalesce when exported cross exported procedures!
      * @param ec1     One equivalence class
      * @param ec2     Another equivalence class
      * @param program The program
      * @return True if the two equivalence classes can be coalesced into one without problems with exports.
      */
     private static boolean canCoalesceExport(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
-        // If any variable inside is imported, reject the coalesce.
+        Registers.Register register1 = ec1.getRegister();
+        Registers.Register register2 = ec2.getRegister();
+
+        if(!(register1 instanceof Registers.RegisterMainMem mem1)) {
+            return true;
+        }
+        if(!(register2 instanceof Registers.RegisterMainMem mem2)) {
+            return true;
+        }
+
         String proc1 = ec1.hasExport(program);
         String proc2 = ec2.hasExport(program);
-        if (proc1 == null || proc2 == null) {
-            // One of the equivalence classes have no or different exported different procedure
-            return false;
+        if (proc1 != null && proc2 != null) {
+            // We can only coalesce exported with exported procedures, there is no mix possible.
+            // And the name of the procedure must be the same!
+            return proc1.equals(proc2);
         }
-        if(!proc1.equals(proc2)) {
-            // Although the equivalence classes are from the same procedure, the procedures differ!
-            return false;
-        }
-        return true;
+
+        // Otherwise, if there aren't any exports, coalesce can also happen.
+        return proc1 == null && proc2 == null;
     }
 
     /**

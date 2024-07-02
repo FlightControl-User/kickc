@@ -203,8 +203,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                   // procedure usage within the procedure block ... But we need to propagate the
                   // variables manually to ensure that in the next iteration the callers get proper
                   // alive variable awareness ...
-                  for (Variable parameter : procedure.getAllVariables(false)) {
-//                  for (Variable parameter : procedure.getParameters()) {
+                  for (Variable parameter : procedure.getParameters()) {
                      boolean added = liveRanges.addAlive(parameter.getVariableRef(),
                              previousStmt.getStatementIdx());
                      modified |= added;

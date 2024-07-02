@@ -54,7 +54,7 @@ public class LiveRangeEquivalenceClassSet {
          return equivalenceClass;
       }
       // Not found - create it
-      equivalenceClass = new LiveRangeEquivalenceClass(this);
+      equivalenceClass = new LiveRangeEquivalenceClass(this, program);
       equivalenceClasses.add(equivalenceClass);
       equivalenceClass.addVariable(variable);
       return equivalenceClass;
