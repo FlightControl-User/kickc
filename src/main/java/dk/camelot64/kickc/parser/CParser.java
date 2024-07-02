@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.parser;
 
+import dk.camelot64.kickc.CompileLog;
 import dk.camelot64.kickc.FileNameUtils;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.model.*;
@@ -135,6 +136,9 @@ public class CParser {
      */
     private Program program;
 
+    /** The log, taken from program */
+    private CompileLog log;
+
     /**
      * The (single) parser.
      */
@@ -198,6 +202,8 @@ public class CParser {
 
     public CParser(Program program) {
         this.program = program;
+        if(program != null)
+            this.log = program.getLog();
         this.cFiles = new LinkedHashMap<>();
         this.cTokenSource = new CTokenSource();
         this.preprocessor = new CPreprocessor(this, cTokenSource, new HashMap<>());
@@ -376,11 +382,9 @@ public class CParser {
             }
             final CharStream fileStream = CharStreams.fromPath(filePath);
             included.add(filePath.toString());
-            System.out.println("Including " + filePath.toString());
-            if (program.getLog().isVerboseParse()) {
-                program.getLog().append("PARSING " + filePath.toString().replace("\\", "/"));
-                program.getLog().append(fileStream.toString());
-            }
+            log.appendIf(log::isVerboseInclude, () -> "Including " + filePath.toString().replace("\\", "/"));
+            log.appendIf(log::isVerboseParse, () -> "Parsing   " + filePath.toString().replace("\\", "/"));
+            log.appendIf(log::isVerboseParse, fileStream::toString);
             KickCLexer lexer = makeLexer(fileStream);
             CFile cFile = new CFile(file, lexer);
             cFiles.put(filePath.toString(), cFile);

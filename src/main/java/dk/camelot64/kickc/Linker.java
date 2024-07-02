@@ -399,7 +399,7 @@ public class Linker {
             File oFileFound = SourceLoader.loadFile(oFile.toFile().toString(), currentPath, searchPaths);
             if (oFileFound != null) {
                 oLinkFiles.add(oFileFound.toPath().toAbsolutePath());
-                System.out.println("Linking " + oFileFound.toPath().toAbsolutePath());
+                System.out.println("Linking " + oFileFound.toPath().toAbsolutePath().toString().replace("\\", "/"));
             } else {
                 throw new CompileError("Error object file not found: " + oFile.toFile().getName() + "\nSearch paths: " + searchPaths + "\n");
             }
