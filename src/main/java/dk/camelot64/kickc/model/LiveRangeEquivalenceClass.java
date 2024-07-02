@@ -1,5 +1,6 @@
 package dk.camelot64.kickc.model;
 
+import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Variable;
 import dk.camelot64.kickc.model.values.VariableRef;
 
@@ -37,8 +38,8 @@ public class LiveRangeEquivalenceClass {
    /** Indicating the equivalence class holds imported variables */
    private HashSet<VariableRef> asmImportLibraryVariables;
 
-   /** Indicating the equivalence class holds exported variables */
-   private HashSet<VariableRef> asmExportLibraryVariables;
+   /** Indicating the equivalence class holds an exported procedure */
+   private Procedure asmExportLibraryProcedure;
 
    /* -- END META DATA */
 
@@ -49,7 +50,7 @@ public class LiveRangeEquivalenceClass {
       this.liveRange = new LiveRange();
       this.register = null;
       this.volatileVariables = new HashSet<>();
-      this.asmExportLibraryVariables = new HashSet<>();
+      this.asmExportLibraryProcedure = null;
       this.asmImportLibraryVariables = new HashSet<>();
       this.baseNameVariables = new ArrayList<>();
    }
@@ -88,8 +89,12 @@ public class LiveRangeEquivalenceClass {
          volatileVariables.add(varRef);
       if(variable.isAsmLibraryImport())
          asmImportLibraryVariables.add(varRef);
-      if(variable.isAsmLibraryExport())
-         asmExportLibraryVariables.add(varRef);
+      if(variable.isAsmLibraryExport()) {
+         if (asmExportLibraryProcedure == null)
+            asmExportLibraryProcedure = variable.getContainingProcedure();
+         else
+            throw new RuntimeException("Compilation error! The exported procedure overlap for variable " + varRef + ", EC exported procedure: " + asmExportLibraryProcedure.getFullName());
+      }
 
       set.setVarClass(varRef, this);
    }
@@ -121,14 +126,6 @@ public class LiveRangeEquivalenceClass {
       liveRange.add(other.liveRange);
       variables.addAll(other.variables);
       for(VariableRef varRef : other.variables) {
-         baseNameVariables.add(varRef.getFullNameUnversioned());
-         Variable variable = program.getScope().getVariable(varRef);
-         if(variable.isVolatile())
-            volatileVariables.add(varRef);
-         if(variable.isAsmLibraryImport())
-            asmImportLibraryVariables.add(varRef);
-         if(variable.isAsmLibraryExport())
-            asmExportLibraryVariables.add(varRef);
          set.setVarClass(varRef, this);
       }
    }
@@ -198,10 +195,7 @@ public class LiveRangeEquivalenceClass {
     * Exported variables are variables that are parameters or return values of exported procedures in an .asm library.
     * @return the procedure name, if there is an exported variable
     */
-   public String hasExport(Program program) {
-      for (VariableRef varRef : asmExportLibraryVariables) {
-         return varRef.getScopeNames();
-      }
-      return null;
+   public Procedure hasExport(Program program) {
+      return asmExportLibraryProcedure;
    }
 }

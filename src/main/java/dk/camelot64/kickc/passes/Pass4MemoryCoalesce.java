@@ -50,15 +50,31 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * @return True if the two equivalence classes can be coalesced into one without problems.
      */
     static boolean canCoalesce(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Collection<ScopeRef> threadHeads, Set<String> unknownFragments, Program program) {
-        boolean resultCoalesceNotEqual = canCoalesceNotEqual(ec1, ec2);
-        boolean resultCoalesceCompatible = resultCoalesceNotEqual && canCoalesceCompatible(ec1, ec2, program);
-        boolean resultCoalesceSegments = resultCoalesceCompatible && canCoalesceSegments(ec1, ec2, program);
-        boolean resultCoalesceVolatile = resultCoalesceSegments && canCoalesceVolatile(ec1, ec2, program);
-        boolean resultCoalesceImport = resultCoalesceSegments && canCoalesceImport(ec1, ec2, program);
-        boolean resultCoalesceExport = resultCoalesceSegments && canCoalesceExport(ec1, ec2, program);
-        boolean resultCoalesceThreads = resultCoalesceVolatile && canCoalesceThreads(ec1, ec2, threadHeads, program);
-        boolean resultCoalesceClobber = resultCoalesceThreads && canCoalesceClobber(ec1, ec2, unknownFragments, program);
-        return resultCoalesceNotEqual && resultCoalesceCompatible && resultCoalesceSegments && resultCoalesceVolatile && resultCoalesceImport && resultCoalesceExport && resultCoalesceThreads && resultCoalesceClobber;
+        if(!canCoalesceNotEqual(ec1, ec2))
+            return false;
+
+        if(!canCoalesceCompatible(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceSegments(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceVolatile(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceThreads(ec1, ec2, threadHeads, program))
+            return false;
+
+        if(!canCoalesceImport(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceExport(ec1, ec2, program))
+            return false;
+
+        if(!canCoalesceClobber(ec1, ec2, unknownFragments, program))
+            return false;
+
+        return true;
     }
 
     /**
@@ -288,26 +304,25 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * @return True if the two equivalence classes can be coalesced into one without problems with exports.
      */
     private static boolean canCoalesceExport(LiveRangeEquivalenceClass ec1, LiveRangeEquivalenceClass ec2, Program program) {
-        Registers.Register register1 = ec1.getRegister();
-        Registers.Register register2 = ec2.getRegister();
-
-        if(!(register1 instanceof Registers.RegisterMainMem mem1)) {
-            return true;
-        }
-        if(!(register2 instanceof Registers.RegisterMainMem mem2)) {
+        // If any of the registers are not in main memory, coalesce is possible.
+        if (!(ec1.getRegister() instanceof Registers.RegisterMainMem) || !(ec2.getRegister() instanceof Registers.RegisterMainMem)) {
             return true;
         }
 
-        String proc1 = ec1.hasExport(program);
-        String proc2 = ec2.hasExport(program);
+        Procedure proc1 = ec1.hasExport(program);
+        Procedure proc2 = ec2.hasExport(program);
+
+        // Otherwise, if there aren't any exports, coalesce can also happen.
+        if(proc1 == null && proc2 == null)
+            return true;
+
         if (proc1 != null && proc2 != null) {
             // We can only coalesce exported with exported procedures, there is no mix possible.
             // And the name of the procedure must be the same!
             return proc1.equals(proc2);
         }
 
-        // Otherwise, if there aren't any exports, coalesce can also happen.
-        return proc1 == null && proc2 == null;
+        return false;
     }
 
     /**
