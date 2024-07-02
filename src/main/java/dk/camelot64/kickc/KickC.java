@@ -122,7 +122,10 @@ public class KickC implements Callable<Integer> {
    @CommandLine.Option(names = {"-vasmout"}, description = "Verbosity Option. Show KickAssembler standard output during compilation.")
    private boolean verboseAsmOut = false;
 
-   @CommandLine.Option(names = {"-vparse"}, description = "Verbosity Option. File Parsing.")
+   @CommandLine.Option(names = {"-vinclude"}, description = "Verbosity Option. Show file include sequence. Use to debug what gets included.")
+   private boolean verboseInclude = false;
+
+   @CommandLine.Option(names = {"-vparse"}, description = "Verbosity Option. File parsing.")
    private boolean verboseParse = false;
 
    @CommandLine.Option(names = {"-vcreate"}, description = "Verbosity Option. Creation of the Single Static Assignment Control Flow Graph.")
@@ -458,7 +461,7 @@ public class KickC implements Callable<Integer> {
                   }
 
                   boolean compiled = false;
-                  System.out.println("Compiling " + CFileNames);
+                  System.out.println("Compiling " + CFileNames.toString().replace("\\", "/"));
                   try {
                      compiled = compiler.compile(compileFile, effectiveDefines);
                   } catch (CompileError e) {
@@ -527,7 +530,6 @@ public class KickC implements Callable<Integer> {
             Linker linker = new Linker(program);
             configVerbosity(linker);
 
-            System.out.println("Linking " + objectFiles);
             linker.link(objectFiles, program.getLibraryPaths());
 
             asmPath = program.getOutputFileManager().getAsmOutputFile();
@@ -655,6 +657,10 @@ public class KickC implements Callable<Integer> {
          compiler.getLog().setSysOut(true);
       }
 
+      if (verboseInclude) {
+         compiler.getLog().setVerboseInclude(true);
+         compiler.getLog().setSysOut(true);
+      }
       if (verboseParse) {
          compiler.getLog().setVerboseParse(true);
          compiler.getLog().setSysOut(true);

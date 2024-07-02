@@ -376,9 +376,11 @@ public class CParser {
             }
             final CharStream fileStream = CharStreams.fromPath(filePath);
             included.add(filePath.toString());
-            System.out.println("Including " + filePath.toString());
+            if(program.getLog().isVerboseInclude()) {
+                program.getLog().append("Including " + filePath.toString().replace("\\", "/"));
+            }
             if (program.getLog().isVerboseParse()) {
-                program.getLog().append("PARSING " + filePath.toString().replace("\\", "/"));
+                program.getLog().append("Parsing   " + filePath.toString().replace("\\", "/"));
                 program.getLog().append(fileStream.toString());
             }
             KickCLexer lexer = makeLexer(fileStream);

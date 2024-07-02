@@ -64,6 +64,11 @@ public class CompileLog {
    private boolean verboseSequencePlan = false;
 
    /**
+    * Should the file include sequence be verbose.
+    */
+   private boolean verboseInclude = false;
+
+   /**
     * Should the parsing be verbose.
     */
    private boolean verboseParse = false;
@@ -232,6 +237,10 @@ public class CompileLog {
       return this;
    }
 
+   public void setVerboseInclude(boolean verboseInclude) {
+      this.verboseInclude = verboseInclude;
+   }
+
    public void setVerboseParse(boolean verboseParse) {
       this.verboseParse = verboseParse;
    }
@@ -326,6 +335,10 @@ public class CompileLog {
 
    public boolean isVerboseSequencePlan() {
       return verboseSequencePlan;
+   }
+
+   public boolean isVerboseInclude() {
+      return verboseInclude;
    }
 
    public boolean isVerboseParse() {
