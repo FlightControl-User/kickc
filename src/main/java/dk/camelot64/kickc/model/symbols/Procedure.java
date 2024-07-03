@@ -3,6 +3,7 @@ package dk.camelot64.kickc.model.symbols;
 import dk.camelot64.kickc.asm.AsmIdentifier;
 import dk.camelot64.kickc.model.Comment;
 import dk.camelot64.kickc.model.Directive;
+import dk.camelot64.kickc.model.InternalError;
 import dk.camelot64.kickc.model.Program;
 import dk.camelot64.kickc.model.statements.StatementSource;
 import dk.camelot64.kickc.model.types.SymbolType;
@@ -49,19 +50,16 @@ public class Procedure extends Scope {
    private StatementSource definitionSource;
 
    /** The .asm library where the procedure resides in compiled form. */
-   private AsmIdentifier asmLibrary;
-   private boolean asmImportLibrary;
-   private boolean asmExportLibrary;
+   private AsmIdentifier asmLibraryIdentifier;
+   private boolean isAsmImportLibrary;
+   private boolean isAsmExportLibrary;
 
-   public String getAsmLibrary() {
-      return asmLibrary != null ? asmLibrary.toString() : null;
+   public String getAsmLibraryName() {
+      return asmLibraryIdentifier != null ? asmLibraryIdentifier.toString() : null;
    }
 
    public String getAsmLibraryLabel() {
-      if(asmLibrary != null)
-         return asmLibrary.getAsm();
-      else
-         return null;
+      return asmLibraryIdentifier != null ? asmLibraryIdentifier.getAsm() : null;
    }
 
    /**
@@ -73,8 +71,11 @@ public class Procedure extends Scope {
     */
    public void setAsmImportLibrary(String asmLibraryName) {
       if(asmLibraryName != null)
-         this.asmLibrary = new AsmIdentifier(asmLibraryName);
-      this.asmImportLibrary = true;
+         asmLibraryIdentifier = new AsmIdentifier(asmLibraryName);
+      if(!isAsmExportLibrary)
+         isAsmImportLibrary = true;
+      else
+         throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
    }
 
    /**
@@ -83,10 +84,14 @@ public class Procedure extends Scope {
     * Through #pragma asm_import or using the __asm_import() procedure directive.
     */
    public boolean isAsmImportLibrary() {
-      return this.asmLibrary != null && this.asmImportLibrary;
+      if(asmLibraryIdentifier != null && isAsmImportLibrary)
+         return true;
+      if(asmLibraryIdentifier == null && !isAsmImportLibrary || isAsmExportLibrary)
+         return false;
+      throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
    }
 
-   public String getCallFullName() {
+   public String getProcedureLibraryAndFullName() {
       if(this.isAsmImportLibrary()) {
          return this.getAsmLibraryLabel() + "." + this.getFullName();
       } else {
@@ -103,8 +108,11 @@ public class Procedure extends Scope {
     */
    public void setAsmExportLibrary(String asmLibraryName) {
       if(asmLibraryName != null)
-         this.asmLibrary = new AsmIdentifier(asmLibraryName);
-      this.asmExportLibrary = true;
+         asmLibraryIdentifier = new AsmIdentifier(asmLibraryName);
+      if(!isAsmImportLibrary)
+         isAsmExportLibrary = true;
+      else
+         throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
    }
 
    /**
@@ -113,11 +121,19 @@ public class Procedure extends Scope {
     * Through #pragma asm_export or using the __asm_export() procedure directive.
     */
    public boolean isAsmExportLibrary() {
-      return this.asmLibrary != null && this.asmExportLibrary;
+      if(asmLibraryIdentifier != null && isAsmExportLibrary)
+         return true;
+      if(asmLibraryIdentifier == null && !isAsmExportLibrary || isAsmImportLibrary)
+         return false;
+      throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
    }
 
-   public boolean isAsmLibrary() {
-      return this.asmLibrary != null;
+   public boolean isAsmLibraryProcedure() {
+      if(asmLibraryIdentifier != null && ((!isAsmImportLibrary && isAsmExportLibrary) || (isAsmImportLibrary && !isAsmExportLibrary)))
+         return true;
+      if(asmLibraryIdentifier == null && !isAsmImportLibrary && !isAsmExportLibrary)
+         return false;
+      throw new InternalError("Inconsistency of library configuration for procedure=" + this.getFullName() + ", library=" + asmLibraryIdentifier.getIdentifier() + ", is import=" + isAsmImportLibrary + ", is export=" + isAsmExportLibrary);
    }
 
 
@@ -197,7 +213,7 @@ public class Procedure extends Scope {
       this.callingConvention = callingConvention;
       this.constructorRefs = new ArrayList<>();
       this.isConstructor = false;
-      this.asmLibrary = null;
+      this.asmLibraryIdentifier = null;
    }
 
    public StatementSource getDefinitionSource() {

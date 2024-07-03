@@ -144,7 +144,7 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
             LValue lValue = assignment.getlValue();
             if(lValue instanceof VariableRef varRef) {
                Variable var = getProgramScope().getVariable(varRef);
-               if(var.isVolatile() || var.isKindLoadStore() || var.isAsmExportLibraryParameter())
+               if(var.isVolatile() || var.isKindLoadStore() || var.isAsmLibraryProcedureParameter())
                   // Do not examine volatiles and non-versioned variables
                   continue;
                if(var.getRegister() != null && var.getRegister().isMem())
@@ -175,7 +175,7 @@ public class Pass2ConstantIdentification extends Pass2SsaOptimization {
 
       // Look for constants among non-versioned variables
       for(Variable variable : getProgramScope().getAllVariables(true)) {
-         if(variable.isVolatile() || !variable.isKindLoadStore() || variable.isAsmExportLibraryParameter()) // #828 - Added
+         if(variable.isVolatile() || !variable.isKindLoadStore() || variable.isAsmLibraryProcedureParameter()) // #828 - Added
             // Do not examine volatiles, non-constants or versioned variables
             continue;
          if(variable.getRegister() != null && variable.getRegister().isMem())

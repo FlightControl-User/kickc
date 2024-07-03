@@ -73,7 +73,7 @@ public class LinkObjectFile extends LinkBase {
                         ProcedureRef procedureRefCalled = call.getProcedure();
                         if (procedureRefCalled != null) {
                             Procedure procedureCalled = program.getScope().getProcedure(procedureRefCalled);
-                            String procedureNameCalled = procedureCalled.getCallFullName();
+                            String procedureNameCalled = procedureCalled.getProcedureLibraryAndFullName();
                             callBuilder.add(procedureNameCalled);
                         }
                     }

@@ -165,7 +165,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                          aliveVar)) {
                         // #828/26 - We check if the last is not a return of an imported .asm libraries routines.
                         Variable var = getProgram().getSymbolInfos().getVariable(aliveVar);
-                        if(!var.isAsmExportLibraryReturn()) { // #820/26 - if it is a return, we skip ...
+                        if(!var.isAsmLibraryProcedureReturn()) { // #820/26 - if it is a return, we skip ...
                            boolean added = liveRanges.addAlive(aliveVar,
                                    previousStmt.getStatementIdx());
                            modified |= added;

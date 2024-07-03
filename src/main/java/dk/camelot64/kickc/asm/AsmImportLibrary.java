@@ -5,7 +5,6 @@ import dk.camelot64.kickc.model.symbols.Procedure;
 import dk.camelot64.kickc.model.symbols.Symbol;
 import dk.camelot64.kickc.model.symbols.Variable;
 
-import java.nio.file.Path;
 import java.util.Collection;
 
 public class AsmImportLibrary extends AsmLibrary {
@@ -38,7 +37,7 @@ public class AsmImportLibrary extends AsmLibrary {
         // Loop each procedure and when imported from an asm library, create a dummy procedure.
         for(Procedure procedure : allProcedures) {
             if(procedure.isAsmImportLibrary()) {
-                if(procedure.getAsmLibrary().equals(getAsmLibraryName())) {
+                if(procedure.getAsmLibraryName().equals(getAsmLibraryName())) {
                     asm.append(procedure.getLocalName()).append(": {").append(System.lineSeparator());
                     for (Variable parameter : procedure.getParameters()) {
                         asm.append("  .label " + parameter.getAsmName()).append(" = 0").append(System.lineSeparator());

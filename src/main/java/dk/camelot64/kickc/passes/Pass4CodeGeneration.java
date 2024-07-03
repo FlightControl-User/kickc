@@ -414,8 +414,8 @@ public class Pass4CodeGeneration {
             }
         } else {
         boolean isImportAsmLibraryGlobal = constantVar.isAsmImportLibraryGlobal();
-        boolean isExportAsmLibraryParameter = constantVar.isAsmExportLibraryParameter();
-        boolean isExportAsmLibraryReturn = constantVar.isAsmExportLibraryReturn();
+        boolean isExportAsmLibraryParameter = constantVar.isAsmLibraryProcedureParameter();
+        boolean isExportAsmLibraryReturn = constantVar.isAsmLibraryProcedureReturn();
         return ( varExportAsmLibraryName == null || isExportAsmLibraryParameter || isExportAsmLibraryReturn )
                 && !isImportAsmLibraryGlobal;
     }
@@ -1092,19 +1092,19 @@ public class Pass4CodeGeneration {
                     }
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getCallFullName(), false);
+                        asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getProcedureLibraryAndFullName(), false);
                     }  else {
                         AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.callBanked(toProcedure, callingDistance, program), program);
                     }
                 } else if (Procedure.CallingConvention.STACK_CALL.equals(toProcedure.getCallingConvention())) {
                     final Bank.CallingDistance callingDistance = Bank.CallingDistance.forCall(fromProcedure.getBank(), toProcedure.getBank());
                     if(Bank.CallingDistance.NEAR.equals(callingDistance)) {
-                        if(toProcedure.getAsmLibrary() == null) {
+                        if(!toProcedure.isAsmLibraryProcedure()) {
                             asm.addInstruction("jsr", CpuAddressingMode.ABS, call.getProcedure().getFullName(), false);
                         } else {
                             // Call the library routine and clobber all registers.
                             // Possibly an option to be given that specific routines only clobber specific registers.
-                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getCallFullName(), false);
+                            asm.addInstruction("jsr", CpuAddressingMode.ABS, toProcedure.getProcedureLibraryAndFullName(), false);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         }
                     } else {
@@ -1125,7 +1125,7 @@ public class Pass4CodeGeneration {
 //                    if (toProcedure.isDeclaredBanked() && fromProcedure.getBank() != toProcedure.getBank()) {
                         throw new CompileError("Stack Call procedure not supported in banked mode " + toProcedure.toString(program));
                     } else {
-                        if (toProcedure.getAsmLibrary() == null) {
+                        if (!toProcedure.isAsmLibraryProcedure()) {
                             AsmFragmentCodeGenerator.generateAsm(asm, AsmFragmentInstanceSpecBuilder.call(call, indirectCallCount++, program), program);
                             asm.getCurrentChunk().setClobberOverwrite(CpuClobber.CLOBBER_ALL);
                         } else {
