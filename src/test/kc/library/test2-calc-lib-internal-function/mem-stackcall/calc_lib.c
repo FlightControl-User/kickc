@@ -1,10 +1,7 @@
-#pragma encoding(screencode_mixed)
-#pragma var_model(mem)
+#include "deploy_model.h"
 
-#pragma calling(__stackcall)
 #pragma asm_library
 #pragma asm_export(plus, min)
-
 #pragma calling(__phicall)
 
 char plus(char a, char b) {

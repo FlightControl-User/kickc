@@ -1,9 +1,8 @@
 #pragma encoding(screencode_mixed)
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
-
 #pragma var_model(zp)
 
-#include "print.h"
+#include "printf_lib.p"
 
 char char_test = 'T';
 

@@ -3,7 +3,6 @@
 #pragma asm_library
 #pragma calling(__varcall)
 #pragma asm_export(cbm_plot)
-#pragma calling(__phicall)
 
 // Define the base address for the screen
 #define SCREEN_BASE 0x0400

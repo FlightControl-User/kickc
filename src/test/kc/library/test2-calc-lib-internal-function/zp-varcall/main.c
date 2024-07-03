@@ -1,5 +1,4 @@
-#pragma encoding(screencode_mixed)
-#pragma var_model(zp)
+#include "deploy_model.h"
 
 #include "calc_lib.p"
 

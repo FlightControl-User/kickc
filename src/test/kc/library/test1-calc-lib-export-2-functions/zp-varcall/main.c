@@ -1,9 +1,4 @@
-// Prints OK! at the top of the screen on a Commodore 64.
-// Uses calc_lib library to calculate the letters and symbols.
-// Consult the readme.md for details.
-
-#pragma encoding(screencode_mixed)
-#pragma var_model(zp)
+#include "deploy_model.h"
 
 #include "calc_lib.p"
 

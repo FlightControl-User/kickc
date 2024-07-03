@@ -1,8 +1,8 @@
+#include "deploy_model.h"
+
 #pragma asm_library
 #pragma asm_export(cbm_clear, cbm_plot, cbm_line)
 #pragma calling(__phicall)
-
-#include "deploy_model.h"
 
 // Define the base address for the screen
 #define SCREEN_BASE 0x0400

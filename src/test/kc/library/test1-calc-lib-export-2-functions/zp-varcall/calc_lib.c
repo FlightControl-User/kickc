@@ -1,9 +1,6 @@
-#pragma encoding(screencode_mixed)
-#pragma var_model(zp)
+#include "deploy_model.h"
 
-#pragma asm_library("calc")
-
-#pragma calling(__varcall)
+#pragma asm_library
 #pragma asm_export(plus, min)
 
 #pragma calling(__phicall)

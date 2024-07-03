@@ -1,6 +1,4 @@
 // Plots a dot character on the screen on a Commodore 64.
-// Uses plot_lib library to draw the characters.
-// Consult the readme.md for details.
 
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
@@ -21,5 +19,5 @@ void main() {
 
     screen = SCREEN_BASE;
 
-    cbm_plot(4,7,0x51);
+    cbm_plot(0x51, 4, 7);
 }
