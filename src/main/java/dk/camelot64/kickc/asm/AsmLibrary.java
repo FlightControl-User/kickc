@@ -11,7 +11,6 @@ import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeStruct;
 import dk.camelot64.kickc.model.values.*;
 
-import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -349,7 +348,7 @@ public class AsmLibrary extends AsmLine {
       for(String procedureName: this.getSymbols()) {
          Procedure procedure = program.getScope().getProcedure(new ProcedureRef(procedureName));
          if(procedure != null) {
-            if(procedure.isAsmExportLibrary())
+            if(procedure.isAsmExportLibraryProcedure())
                headers.append(generateProcedureHeader(procedure, program));
                structs.append(generateProcedureStructForwards(procedure, program));
          }

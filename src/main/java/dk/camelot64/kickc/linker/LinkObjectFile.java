@@ -67,7 +67,7 @@ public class LinkObjectFile extends LinkBase {
             ProcedureRef procedureRef = new ProcedureRef(procedureName);
             CallGraph.CallBlock callBlock = callGraph.getCallBlock(procedureRef);
             Procedure procedure = program.getScope().getProcedure(procedureRef);
-            if (!procedure.isAsmImportLibrary()) {
+            if (!procedure.isAsmImportLibraryProcedure()) {
                 if (callBlock != null) {
                     for (CallGraph.CallBlock.Call call : callBlock.getCalls()) {
                         ProcedureRef procedureRefCalled = call.getProcedure();
@@ -213,7 +213,7 @@ public class LinkObjectFile extends LinkBase {
 
         JsonObjectBuilder procedureBuilder = Json.createObjectBuilder();
         procedureBuilder.add("zp", jsonScopeZpUsage(scopeRef));
-        procedureBuilder.add("exported", procedure.isAsmExportLibrary());
+        procedureBuilder.add("exported", procedure.isAsmExportLibraryProcedure());
         if(procedure.getInterruptType() != null)
             procedureBuilder.add("interrupt", procedure.getInterruptType() != null);
         if (asmChunksBegin != null)

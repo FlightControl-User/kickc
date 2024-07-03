@@ -20,7 +20,7 @@ public class PassNFixIntermediateMemoryArea extends Pass2SsaOptimization {
       final VariableBuilderConfig variableBuilderConfig = getProgram().getTargetPlatform().getVariableBuilderConfig();
       for(Variable var : getProgramScope().getAllVars(true)) {
          if(var.isKindIntermediate()) {
-            final VariableBuilder builder = new VariableBuilder(var.getLocalName(), var.getScope(), false, true, var.getType(), null, var.getDataSegment(), null, null, variableBuilderConfig, getProgram());
+            final VariableBuilder builder = new VariableBuilder(var.getLocalName(), var.getScope(), false, true, var.getType(), null, var.getDataSegment(), variableBuilderConfig, getProgram());
             final Variable.MemoryArea memoryArea = builder.getMemoryArea();
             if(!memoryArea.equals(var.getMemoryArea())) {
                // Update the variable memory area

@@ -139,7 +139,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
       */
         Procedure proc1 = program.getScope().getProcedure((ProcedureRef) threads1.toArray()[0]);
         Procedure proc2 = program.getScope().getProcedure((ProcedureRef) threads2.toArray()[0]);
-        if (proc1.isAsmExportLibrary() && proc2.isAsmExportLibrary()) {
+        if (proc1.isAsmExportLibraryProcedure() && proc2.isAsmExportLibraryProcedure()) {
             return true;
         } else {
             // #820/27 - Otherwise it is a normal equivalence test.

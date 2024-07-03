@@ -5,6 +5,8 @@
 #include "deploy_model.h"
 #include "plot_lib.p"
 
+#pragma calling(__phicall)
+
 #define SCREEN_WIDTH 40
 #define SCREEN_HEIGHT 25
 

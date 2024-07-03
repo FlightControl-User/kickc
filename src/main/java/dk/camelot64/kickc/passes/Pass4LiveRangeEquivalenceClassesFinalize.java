@@ -72,7 +72,7 @@ public class Pass4LiveRangeEquivalenceClassesFinalize extends Pass2Base {
                }
             }
             // #820/11 - .asm imported return values to be allocated in equivalence classes.
-            if(procedure.isAsmImportLibrary()) {
+            if(procedure.isAsmImportLibraryProcedure()) {
                if(procedure.isReturn(variable) || procedure.isParameter(variable)) {
                   addToEquivalenceClassSet(variable.getVariableRef(), new ArrayList<>(), liveRangeEquivalenceClassSet);
                }

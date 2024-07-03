@@ -83,7 +83,7 @@ public class Procedure extends Scope {
     * @return true if the procedure is an .asm imported library procedure.
     * Through #pragma asm_import or using the __asm_import() procedure directive.
     */
-   public boolean isAsmImportLibrary() {
+   public boolean isAsmImportLibraryProcedure() {
       if(asmLibraryIdentifier != null && isAsmImportLibrary)
          return true;
       if(asmLibraryIdentifier == null && !isAsmImportLibrary || isAsmExportLibrary)
@@ -92,7 +92,7 @@ public class Procedure extends Scope {
    }
 
    public String getProcedureLibraryAndFullName() {
-      if(this.isAsmImportLibrary()) {
+      if(this.isAsmImportLibraryProcedure()) {
          return this.getAsmLibraryLabel() + "." + this.getFullName();
       } else {
          return this.getFullName();
@@ -120,7 +120,7 @@ public class Procedure extends Scope {
     * @return true if the procedure is an .asm exported library procedure.
     * Through #pragma asm_export or using the __asm_export() procedure directive.
     */
-   public boolean isAsmExportLibrary() {
+   public boolean isAsmExportLibraryProcedure() {
       if(asmLibraryIdentifier != null && isAsmExportLibrary)
          return true;
       if(asmLibraryIdentifier == null && !isAsmExportLibrary || isAsmImportLibrary)

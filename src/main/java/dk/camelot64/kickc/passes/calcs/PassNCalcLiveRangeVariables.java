@@ -102,7 +102,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
             Graph.Block procBlock = getProgram().getStatementInfos().getBlock(nextStmt);
             Procedure procedure = (Procedure) getProgram().getScope()
                     .getSymbol(procBlock.getLabel());
-            if (procedure.isAsmExportLibrary()) {
+            if (procedure.isAsmExportLibraryProcedure()) {
                // #820/26 - For .asm exported library procedures,
                // propagate the parameters as alive, as there are no callers.
                for (Variable parameter : procedure.getParameters()) {
@@ -183,7 +183,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                Graph.Block procBlock = getProgram().getStatementInfos().getBlock(nextStmt);
                Procedure procedure = (Procedure) getProgram().getScope()
                        .getSymbol(procBlock.getLabel());
-               if(procedure.isAsmExportLibrary()) {
+               if(procedure.isAsmExportLibraryProcedure()) {
                   // #820/26 - For .asm exported library procedures,
                   // propagate the parameters as alive, as there are no callers.
                   for (Variable parameter : procedure.getParameters()) {
@@ -198,7 +198,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                      }
                   }
                }
-               if (procedure.isAsmImportLibrary()) {
+               if (procedure.isAsmImportLibraryProcedure()) {
                   // #820/26 - If the procedure is an imported .asm library, there won't be any
                   // procedure usage within the procedure block ... But we need to propagate the
                   // variables manually to ensure that in the next iteration the callers get proper

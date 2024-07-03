@@ -89,7 +89,8 @@ public class LiveRangeEquivalenceClass {
          volatileVariables.add(varRef);
       if(variable.isAsmLibraryImport())
          asmImportLibraryVariables.add(varRef);
-      if(variable.isAsmLibraryExport()) {
+      Procedure proc = variable.getContainingProcedure();
+      if(proc != null && proc.isAsmExportLibraryProcedure()) {
          if (asmExportLibraryProcedure == null)
             asmExportLibraryProcedure = variable.getContainingProcedure();
          else

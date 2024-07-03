@@ -36,7 +36,7 @@ public class AsmImportLibrary extends AsmLibrary {
 
         // Loop each procedure and when imported from an asm library, create a dummy procedure.
         for(Procedure procedure : allProcedures) {
-            if(procedure.isAsmImportLibrary()) {
+            if(procedure.isAsmImportLibraryProcedure()) {
                 if(procedure.getAsmLibraryName().equals(getAsmLibraryName())) {
                     asm.append(procedure.getLocalName()).append(": {").append(System.lineSeparator());
                     for (Variable parameter : procedure.getParameters()) {

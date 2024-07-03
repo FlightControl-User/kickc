@@ -1,7 +1,5 @@
 package dk.camelot64.kickc.model;
 
-import dk.camelot64.kickc.asm.AsmExportLibrary;
-import dk.camelot64.kickc.asm.AsmImportLibrary;
 import dk.camelot64.kickc.model.symbols.*;
 import dk.camelot64.kickc.model.types.SymbolType;
 import dk.camelot64.kickc.model.types.SymbolTypeConversion;
@@ -46,13 +44,7 @@ public class VariableBuilder {
    /** Reference to the program, to capture program-level configurations */
    private Program program;
 
-   /** Asm Import Library  */
-   private AsmImportLibrary asmImportLibrary;
-
-   /** Asm Export Library */
-   private AsmExportLibrary asmExportLibrary;
-
-   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, AsmImportLibrary asmImportLibrary, AsmExportLibrary asmExportLibrary, VariableBuilderConfig config, Program program) {
+   public VariableBuilder(String varName, Scope scope, boolean isParameter, boolean isIntermediate, SymbolType type, List<Directive> directives, String dataSegment, VariableBuilderConfig config, Program program) {
       this.varName = varName;
       this.scope = scope;
       this.isIntermediate = isIntermediate;
@@ -60,8 +52,6 @@ public class VariableBuilder {
       this.type = type;
       this.directives = directives;
       this.dataSegment = dataSegment;
-      this.asmImportLibrary = asmImportLibrary;
-      this.asmExportLibrary = asmExportLibrary;
       this.config = config;
       this.program = program;
    }
@@ -76,8 +66,8 @@ public class VariableBuilder {
     * @return The new intermediate variable
     */
    public static Variable createIntermediate(Scope scope, SymbolType type, Program program) {
-      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), null, null, program.getTargetPlatform().getVariableBuilderConfig(), program);
-      return builder.build();
+      VariableBuilder builder = new VariableBuilder(scope.allocateIntermediateVariableName(), scope, false, true, type, null, scope.getSegmentData(), program.getTargetPlatform().getVariableBuilderConfig(), program);
+      return builder.build(true);
    }
 
    /**
@@ -85,7 +75,7 @@ public class VariableBuilder {
     *
     * @return The variable
     */
-   public Variable build() {
+   public Variable build(boolean handleLibrary) {
 
       Variable variable = new Variable(this.varName, getKind(), this.type, scope, getMemoryArea(), this.dataSegment, null);
       variable.setExport(this.isExport());
@@ -103,8 +93,10 @@ public class VariableBuilder {
 
       // Set the Export and Import and associated variable flags.
       // (note that these are set inside these procedures).
-      variable.setAsmExportLibrary(this.getAsmExportLibrary());
-      variable.setAsmImportLibrary(this.getAsmImportLibrary());
+      if(handleLibrary && !isIntermediate) {
+         variable.setAsmExportLibrary(this.getAsmExportLibrary());
+         variable.setAsmImportLibrary(this.getAsmImportLibrary());
+      }
 
       // Check if the symbol has already been declared
       Symbol declaredSymbol = this.scope.getLocalSymbol(this.varName);
@@ -475,8 +467,8 @@ public class VariableBuilder {
     * @return The .asm export library
     */
    public String getAsmExportLibrary() {
-      if(asmExportLibrary != null) {
-         return asmExportLibrary.getAsmLibraryName();
+      if(scope instanceof Procedure proc && proc.isAsmExportLibraryProcedure()) {
+         return proc.getAsmLibraryName();
       } else {
          Directive.AsmExportDirective asmLibraryDirective = findDirective(Directive.AsmExportDirective.class, directives);
          if (asmLibraryDirective != null) {
@@ -491,8 +483,8 @@ public class VariableBuilder {
    }
 
    public String getAsmImportLibrary() {
-      if(asmImportLibrary != null){
-         return asmImportLibrary.getAsmLibraryName();
+      if(scope instanceof Procedure proc && proc.isAsmImportLibraryProcedure()) {
+         return proc.getAsmLibraryName();
       } else {
          Directive.AsmImportDirective asmLibraryDirective = findDirective(Directive.AsmImportDirective.class, directives);
          if (asmLibraryDirective != null) {
