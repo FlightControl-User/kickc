@@ -372,9 +372,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                if(!program.hasAsmImportLibrary(asmLibraryName)) {
                   program.setAsmLibraryName(asmLibraryName);
                   program.setAsmExportLibrary(asmLibraryName, exportAll);
-                  // The scope of the program needs to have a reference to the name of the .asm library.
-                  // For use in AsmFormat!
-                  program.getScope().setAsmLibraryName(asmLibraryName);
                }
             }
          }
@@ -720,7 +717,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
 
             VariableBuilder varBuilder = new VariableBuilder(parameter.name, getCurrentScope(), true, false, parameter.type, parameter.directives, currentSegmentData, program.getProcedureAsmImportLibrary(procedure.getFullName()), program.getProcedureAsmExportLibrary(procedure.getFullName()), program.getTargetPlatform().getVariableBuilderConfig(), program);
             final Variable paramVar = varBuilder.build();
-            paramVar.setAsmImportLibrary(procedure.getAsmLibraryName()); // This is key to indicate the parameters are from an asm import library for coalesce.
             parameterList.add(paramVar);
          }
          procedure.setParameters(parameterList);

@@ -20,7 +20,6 @@ public abstract class Scope implements Symbol {
 
    protected String name;
 
-   protected AsmIdentifier asmLibraryIdentifier;
    private HashMap<String, Symbol> symbols;
    private int intermediateVarCount = 0;
    private int intermediateLabelCount = 1;
@@ -31,7 +30,6 @@ public abstract class Scope implements Symbol {
 
    public Scope(String name, Scope parentScope, String segmentData) {
       this.name = name;
-      this.asmLibraryIdentifier = new AsmIdentifier("");
       this.parentScope = parentScope;
       this.symbols = new LinkedHashMap<>();
       this.segmentData = Objects.requireNonNull(segmentData);
@@ -483,14 +481,4 @@ public abstract class Scope implements Symbol {
       return result;
    }
 
-   public String getAsmLibraryName() {
-      if(asmLibraryIdentifier != null)
-         return asmLibraryIdentifier.getAsm();
-      else
-         return null;
-   }
-
-   public void setAsmLibraryName(String asmLibraryName) {
-      this.asmLibraryIdentifier.setIdentifier(asmLibraryName);
-   }
 }
