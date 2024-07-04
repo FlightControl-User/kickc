@@ -342,7 +342,7 @@ public class CParser {
             fileName = fileName.substring(1, fileName.length() - 1);
         }
         final Path currentSourceFolderPath = isSystem ? null : getCurrentSourceFolderPath();
-        TokenSource fileTokens = loadCFile(fileName, currentSourceFolderPath, program.getIncludePaths(), false);
+        final TokenSource fileTokens = loadCFile(fileName, currentSourceFolderPath, program.getIncludePaths(), false);
         if (fileName.endsWith(".h")) {
             // The included file was a H-file - attempt to find the matching library C-file
             String libFileName = FileNameUtils.removeExtension(fileName) + ".c";

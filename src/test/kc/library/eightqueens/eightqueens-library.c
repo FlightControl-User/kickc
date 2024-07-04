@@ -1,5 +1,6 @@
 #include "deploy_model.h"
 #pragma struct_model(classic) // This is important or kickc messes up the parameters ...
+#pragma calling(__phicall)
 
 // N Queens Problem in C Using Backtracking, now implemented with a core library of conio functions.
 //

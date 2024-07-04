@@ -396,8 +396,12 @@ public class Linker {
         Path currentPath = new File(".").toPath();
         List<Path> oLinkFiles = new ArrayList<>();
         for (Path oFile : oFiles) {
-            oFile = oFile.getFileName();
             File oFileFound = SourceLoader.loadFile(oFile.toFile().toString(), currentPath, searchPaths);
+            if (oFileFound == null) {
+                // If the file, which included potentially a path, is not found, try searching without the path for linkage.
+                oFile = oFile.getFileName();
+                oFileFound = SourceLoader.loadFile(oFile.toFile().toString(), currentPath, searchPaths);
+            }
             if (oFileFound != null) {
                 oLinkFiles.add(oFileFound.toPath().toAbsolutePath());
                 System.out.println("Linking " + oFileFound.toPath().toAbsolutePath().toString().replace("\\", "/"));

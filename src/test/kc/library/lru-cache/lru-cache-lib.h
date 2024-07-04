@@ -10,7 +10,7 @@
  * 
  */
 
-#include "lru-cache-lib.t"
+#include "lru-cache-lib-typedef.h"
 
 void lru_cache_init();
 

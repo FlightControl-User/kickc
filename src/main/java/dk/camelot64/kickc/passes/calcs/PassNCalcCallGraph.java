@@ -33,18 +33,18 @@ public class PassNCalcCallGraph extends PassNCalcBase<CallGraph> {
 //               CallGraph.CallBlock callBlock = callGraph.getOrCreateCallBlock(scopeRef);
                callBlock.addCall(procedure, (StatementCalling) statement);
             }
-            if(statement instanceof StatementCallExecute) {
-               RValue rVal = ((StatementCallExecute) statement).getProcedureRVal();
-               if(rVal instanceof PointerDereferenceSimple ptrDefRefSimple) {
-                   RValue ptr = ptrDefRefSimple.getPointer();
-                   if(ptr instanceof VariableRef varRef) {
-                      String ptrName = varRef.getLocalName();
-                      if(ptrName.startsWith("putc")) {
-                        callBlock.addCall(new ProcedureRef("cputc"), (StatementCalling) statement);
-                      }
-                   }
-               }
-            }
+//            if(statement instanceof StatementCallExecute) {
+//               RValue rVal = ((StatementCallExecute) statement).getProcedureRVal();
+//               if(rVal instanceof PointerDereferenceSimple ptrDefRefSimple) {
+//                   RValue ptr = ptrDefRefSimple.getPointer();
+//                   if(ptr instanceof VariableRef varRef) {
+//                      String ptrName = varRef.getLocalName();
+//                      if(ptrName.startsWith("putc")) {
+//                        callBlock.addCall(new ProcedureRef("cputc"), (StatementCalling) statement);
+//                      }
+//                   }
+//               }
+//            }
          }
       }
       return callGraph;

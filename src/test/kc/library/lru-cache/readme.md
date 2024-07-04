@@ -1,80 +1,173 @@
-A demo program implementing and demonstrating an LRU (Least Recently Used) cache. 
+Here is the revised README file with explanations of what each source does and important snippets included:
 
-### `lru-cache-lib.c`
+---
 
-This file contains the implementation of the LRU cache library. It includes:
+# LRU Cache Library Compilation Briefing
 
-Here's a detailed list and description of the functions found in `lru-cache-lib.c`, based on the content provided:
+## Overview
 
-### Functions in `lru-cache-lib.c`
+This set of sources is designed to demonstrate the KickC library functionality by implementing a Least Recently Used (
+LRU) cache using a hash table and a doubly linked list. The project consists of several C source files that work
+together to create an efficient LRU cache mechanism, allowing for fast storage, retrieval, and deletion of elements. The
+purpose is to demonstrate how the KickC compiler can handle different memory models and calling conventions, and to show
+the resulting assembler and linker operations.
 
-1. **`void lru_cache_init()`**
-    - **Description**: Initializes the LRU cache. It sets up the key, data, next, prev, and link arrays, and initializes the `first`, `last`, `count`, and `size` attributes to their respective starting values.
-    - **Usage**: Call this function to prepare the LRU cache for use.
+### File Descriptions
 
-2. **`lru_cache_index_t lru_cache_hash(lru_cache_key_t key)`**
-    - **Description**: Computes a hash for a given key to determine its index in the cache. The hash function is typically a modulo operation with the cache size.
-    - **Usage**: Used internally to map a key to a cache index.
+#### lru-cache-lib-typedef.h
 
-3. **`void lru_cache_insert(lru_cache_key_t key, lru_cache_data_t data)`**
-    - **Description**: Inserts a new key-data pair into the cache. If the cache is full, it will remove the least recently used item before inserting the new item.
-    - **Usage**: Call this function to add a new item to the cache.
+This file specifies the constants and types for the LRU cache, including the cache size, keys, data, and linked list
+indices. It sets up the basic structure and configuration for the LRU cache.
 
-4. **`void lru_cache_delete(lru_cache_key_t key)`**
-    - **Description**: Removes the key-data pair associated with the given key from the cache.
-    - **Usage**: Call this function to delete an item from the cache based on its key.
+```c
+#ifndef LRU_CACHE_SIZE
+    #define LRU_CACHE_SIZE 128
+#endif
 
-5. **`lru_cache_data_t lru_cache_get(lru_cache_index_t index)`**
-    - **Description**: Retrieves the data associated with the given index from the cache. It also updates the access order to reflect the recent use of the retrieved item.
-    - **Usage**: Call this function to get the data for a specific key (after computing its index).
+#ifndef LRU_CACHE_MAX
+    #define LRU_CACHE_MAX 96
+#endif
 
-6. **`void lru_cache_set(lru_cache_index_t index, lru_cache_data_t data)`**
-    - **Description**: Updates the data for the key at the given index. This function ensures the cache's access order is updated to reflect the recent use of the updated item.
-    - **Usage**: Call this function to set or update the data for a specific key (after computing its index).
+#define LRU_CACHE_NOTHING 0xFFFF
+#define LRU_CACHE_USED 0xFFFE
+#define LRU_CACHE_INDEX_NULL 0xFF
 
-7. **`lru_cache_index_t lru_cache_find_last()`**
-    - **Description**: Finds the index of the least recently used item in the cache.
-    - **Usage**: Used internally to determine which item to remove when the cache is full.
+typedef unsigned int lru_cache_key_t;
+typedef unsigned int lru_cache_data_t;
+typedef unsigned char lru_cache_index_t;
 
-8. **`int lru_cache_is_max()`**
-    - **Description**: Checks if the cache has reached its maximum capacity.
-    - **Usage**: Call this function to check if the cache is full before inserting a new item.
+typedef struct lru_cache_table_s {
+    lru_cache_key_t key[LRU_CACHE_SIZE];
+    lru_cache_data_t data[LRU_CACHE_SIZE];
+    lru_cache_index_t prev[LRU_CACHE_SIZE];
+    lru_cache_index_t next[LRU_CACHE_SIZE];
+    lru_cache_index_t link[LRU_CACHE_SIZE];
+    lru_cache_index_t count;
+    lru_cache_index_t first;
+    lru_cache_index_t last;
+    lru_cache_index_t size;
+} lru_cache_table_t;
+```
 
-9. **`void lru_cache_display(int x, int y)`**
-    - **Description**: Displays the current state of the cache. It is primarily used for debugging and visualization purposes.
-    - **Usage**: Call this function to print the cache's contents to the screen.
+#### lru-cache-lib.c
 
-### Additional Details
+This file contains the core implementation of the LRU cache functions, including logic for initializing, adding,
+accessing, and evicting cache entries based on the least recently used policy. It includes key functions such as:
 
-- **Data Structures**: The LRU cache uses arrays for keys, data, next pointers, and previous pointers. These arrays help in maintaining the order of access and implementing the LRU policy.
-- **Macros and Definitions**: Various macros are defined, including `LRU_CACHE_MAX` and `LRU_CACHE_SIZE`, which set the maximum size of the cache and the actual size used, respectively.
+- **Initialization:** Initializes the cache structure and sets up initial values.
+    ```c
+    void lru_cache_init() {
+        memset_fast(lru_cache.key, 0xFF, sizeof(lru_cache_key_t) * LRU_CACHE_SIZE);
+        memset_fast(lru_cache.data, 0xFF, sizeof(lru_cache_data_t) * LRU_CACHE_SIZE);
+        memset_fast(lru_cache.next, 0xFF, sizeof(lru_cache_index_t) * LRU_CACHE_SIZE);
+        memset_fast(lru_cache.prev, 0xFF, sizeof(lru_cache_index_t) * LRU_CACHE_SIZE);
+        memset_fast(lru_cache.link, 0xFF, sizeof(lru_cache_index_t) * LRU_CACHE_SIZE);
+        lru_cache.first = 0xFF;
+        lru_cache.last = 0xFF;
+        lru_cache.count = 0;
+        lru_cache.size = LRU_CACHE_SIZE;
+    }
+    ```
 
-### Summary
+- **Hashing:** Computes the index in the cache for a given key.
+    ```c
+    lru_cache_index_t lru_cache_hash(lru_cache_key_t key) {
+        return (lru_cache_index_t)(key % LRU_CACHE_SIZE);
+    }
+    ```
 
-The functions in `lru-cache-lib.c` provide the core functionality for an LRU cache, including initialization, insertion, deletion, retrieval, updating, and displaying of cache items. They ensure that the least recently used items are efficiently managed and removed when the cache reaches its capacity.
-### `lru-demo.c`
+- **Insertion:** Adds a new entry to the cache, managing the doubly linked list.
+    ```c
+    lru_cache_index_t lru_cache_insert(lru_cache_key_t key, lru_cache_data_t data) {
+        lru_cache_index_t index = lru_cache_hash(key);
+        // Additional insertion logic...
+        return index;
+    }
+    ```
 
-This file is the demo program that uses the LRU cache library to demonstrate its functionality. It contains:
+- **Deletion:** Removes an entry from the cache.
+    ```c
+    lru_cache_data_t lru_cache_delete(lru_cache_key_t key) {
+        lru_cache_index_t index = lru_cache_hash(key);
+        // Additional deletion logic...
+        return LRU_CACHE_NOTHING;
+    }
+    ```
 
-- **Utility Functions**:
-    - `wait_key()`: Waits for a key press (commented out in the code).
-    - `display()`: Calls `lru_cache_display` to show the current state of the cache.
+#### lru-cache-library.c
 
-- **Cache Operations**:
-    - `get(lru_cache_key_t key)`: Retrieves the data for the given key and displays the result.
-    - `set(lru_cache_key_t key, lru_cache_data_t data)`: Updates the data for the given key and displays the result.
-    - `insert(lru_cache_key_t key, lru_cache_data_t data)`: Inserts a new key-data pair into the cache and displays the result.
-    - `delete(lru_cache_key_t key)`: Deletes the key-data pair from the cache and displays the result.
+This file contains the main program that demonstrates the use of the LRU cache library. It initializes the cache and
+performs various operations such as insertion, deletion, and retrieval to demonstrate the functionality of the LRU
+cache.
 
-- **Main Function**: The `main()` function initializes the cache, clears the screen, and then enters a loop where it:
-    - Checks if the cache is full using `lru_cache_is_max()`.
-    - If the cache is full, it finds and deletes the least recently used key.
-    - Otherwise, it generates a random key and retrieves its data.
-    - If the data exists and is less than a certain threshold, it increments and updates the data.
-    - If the data is not found, it inserts the key with initial data.
-    - This loop continues until the character `'x'` is detected (commented out in the provided code).
+- **Main Function:** Initializes the cache and runs a loop to demonstrate cache operations.
+    ```c
+    void main() {
+        SEI();
+        lru_cache_init();
+        clrscr();
+        scroll(0);
 
-### Summary
+        int cache[128];
+        char ch = 0;
+        do {
+            if (lru_cache_is_max()) {
+                lru_cache_key_t last = lru_cache_find_last();
+                delete(last);
+            } else {
+                lru_cache_key_t key = rand() % 0x20;
+                lru_cache_data_t data = get(key);
+                if (data != LRU_CACHE_NOTHING) {
+                    data += 1;
+                    if (data < 20) {
+                        set(key, data);
+                    } else {
+                        delete(key);
+                    }
+                } else {
+                    insert(key, 0);
+                }
+            }
+        } while (ch != 'x');
 
-The demo program (`lru-demo.c`) demonstrates the usage of the LRU cache implemented in `lru-cache-lib.c`. It performs a series of cache operations, including inserting, updating, retrieving, and deleting key-data pairs while displaying the cache's state after each operation. The main loop simulates cache usage and management, showing how the LRU policy is enforced by removing the least recently used elements when the cache is full.
-Enjoy!
+        CLI();
+    }
+    ```
+
+- **Helper Functions:** Functions for inserting, setting, getting, and deleting cache entries.
+    ```c
+    void insert(lru_cache_key_t key, lru_cache_data_t data) {
+        gotoxy(0, 0);
+        printf("add: %04x:%04x  ", key, data);
+        lru_cache_insert(key, data);
+        display();
+    }
+
+    void delete(lru_cache_key_t key) {
+        gotoxy(0, 0);
+        printf("del: %04x      ", key);
+        lru_cache_delete(key);
+        display();
+    }
+    ```
+
+### Specific Deployment Models
+
+Consult the directories `mem_stackcall`, `mem_varcall`, `zp_stackcall`, and `zp_varcall`. Each directory's purpose is to
+demonstrate how KickC can handle the different memory models and calling conventions, and to show the resulting
+assembler optimizations:
+
+1. **Main Memory using Var Call**
+2. **Main Memory using Stack Call**
+3. **Zero-Page Memory using Var Call**
+4. **Zero-Page Memory using Stack Call**
+
+Each directory contains a makefile ending with the extension `.m` and a `deploy_model.h` file. The makefile includes
+compilation instructions and lists the path/files being compiled. The `deploy-model.h` file specifies the memory model
+and calling convention using KickC compiler directives. For details on the compiler directives being used, consult the
+KickC manual.
+
+---
+
+This README provides an overview of the files and their purposes, demonstrating the capabilities of the KickC compiler
+through the implementation of an LRU cache.
