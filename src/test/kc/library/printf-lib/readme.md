@@ -1,42 +1,52 @@
-### The printf library:
+# Printf Library Demonstration Compilation Briefing
 
-The library `print_lib` is a comprehensive KickC C library that contains `printf`
-functions pre-compiles and packaged as a library, built on top of `concio`.
-Using this library save a lot of compile time, as the printf functions and conio functions
-are readily available in assembler and are linked into your program.
+## Overview
 
-### The following functions are contained:
+This source file is designed to demonstrate the usage of the `printf` library within the KickC environment. The program
+showcases various formatting options provided by the `printf` function, including different data types and formatting
+specifiers.
 
-#### conio functions:
+### File Descriptions
 
-- **`void clrscr()`** - Clears the screen.
-- **`void gotoxy(char x, char y)`** - Puts the cursor position at the x- and y-axis coordinates.
-- **`char wherex()`** - Returns the current x-axis coordinate of the cursor.
-- **`char wherey()`** - Returns the current y-axis coordinate of the cursor.
-- **`void screensize(char *x, char *y)`** - Returns the screen size using the x- and y-axis char pointers.
-- **`void cputln()`** - Puts a newline.
-- **`void cputcxy(char x, char y, char c)`** - Prints a character c at the x- and y-axis coordinate.
-- **`void cputs(const char *s)`** - Prints a character string.
-- **`void cputsxy(char x, char y, const char *s)`** - Prints a character string at the x- and y-axis coordinate.
-- **`char textcolor(char color)`** - Sets the text color.
-- **`char bgcolor(char color)`** - Sets the background color.
-- **`char bordercolor(char color)`** - Sets the border color.;
-- **`char kbhit()`** - Returns the character of the keyboard key pressed. Does not wait for a key pressed.
-- **`char cursor(char onoff)`** - Switches the cursor image.
-- **`char scroll(char onoff)`** - Switches scrolling of the screen of an out-of-bounds cursor.
-- **`void cputc(char c)`** - Prints a character at the cursor position.
+#### printf_test.c
 
-#### printf functions:
+This file contains a demonstration program that uses the `printf` library to print formatted output to the screen. The
+key features demonstrated include:
 
-- void printf_str(__zp void (*putc)(char), __zp const char *s);
-extern __varcall __lib_import("printf_lib") void printf_uint(__zp void (*putc)(char), __zp unsigned int uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __lib_import("printf_lib") void printf_sint(__zp void (*putc)(char), __zp int value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __lib_import("printf_lib") void printf_ulong(__zp void (*putc)(char), __zp unsigned long uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __lib_import("printf_lib") void printf_slong(__zp void (*putc)(char), __zp long value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __lib_import("printf_lib") void printf_uchar(__zp void (*putc)(char), __zp char uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __lib_import("printf_lib") void printf_schar(__zp void (*putc)(char), __zp signed char value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __phicall __lib_import("printf_lib") void conio_c64_init();
-extern __phicall __lib_import("printf_lib") void __printf_lib_start();
+- **Character Printing:** Shows how to print individual characters using the `%c` format specifier.
+- **Unsigned Integer Printing:** Demonstrates printing unsigned integers using the `%u` format specifier, including the
+  range from 0 to the maximum value of an unsigned 16-bit integer.
+- **Signed Integer Printing:** Demonstrates printing signed integers using the `%i` format specifier, including the
+  range from the minimum to the maximum value of a signed 16-bit integer.
+- **Unsigned Long Integer Printing:** Demonstrates printing unsigned long integers using the `%lu` format specifier.
+- **Signed Long Integer Printing:** Demonstrates printing signed long integers using the `%li` format specifier.
+- **Unsigned Character Printing:** Demonstrates printing unsigned characters using the `%hhu` format specifier.
+- **Signed Character Printing:** Demonstrates printing signed characters using the `%hhi` format specifier.
+- **Pointer Address Printing:** Demonstrates printing pointer addresses using the `%p` format specifier.
+- **Hexadecimal Printing:** Shows how to print values in hexadecimal format using the `%x` format specifier.
 
+### Compilation Instructions
 
-Enjoy!
+To compile this source file using the KickC compiler, follow these steps:
+
+1. Ensure all source files and necessary library files are in the same directory.
+2. Use the appropriate `makefile` to compile the source code.
+3. Run the compiled program to see the `printf` library demonstration in action.
+
+### Specific Deployment Models
+
+Consult the directories `mem_stackcall`, `mem_varcall`, `zp_stackcall`, and `zp_varcall` for specific deployment models.
+Each directory's purpose is to demonstrate how KickC can handle different memory models and calling conventions, and to
+show the resulting assembler optimizations:
+
+1. **Main Memory using Var Call**
+2. **Main Memory using Stack Call**
+3. **Zero-Page Memory using Var Call**
+4. **Zero-Page Memory using Stack Call**
+
+Each directory contains a makefile ending with the extension `.m` and a `deploy_model.h` file. The makefile includes
+compilation instructions and lists the path/files being compiled. The `deploy_model.h` file specifies the memory model
+and calling convention using KickC compiler directives. For details on the compiler directives being used, consult the
+KickC manual.
+
+---
