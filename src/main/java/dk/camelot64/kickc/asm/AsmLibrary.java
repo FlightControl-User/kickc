@@ -168,10 +168,10 @@ public class AsmLibrary extends AsmLine {
    }
 
    /**
-    * Generate a header for a C function prototype for .asm library import.
+    * Generate a header for a C function prototype for library import.
     * It defines the signature of each procedure in terms of the registers used,
     * which can be __mem, __zp, __register for the procedure parameters and return value.
-    * Local variables, when allocated to __zp within the pre-compiled .asm library,
+    * Local variables, when allocated to __zp within the pre-compiled library,
     * are reserved using __zp_reserve directive.
     * __stackcall procedures don't produce __mem, __zp, __register directives.
     * @param procedure The procedure to generate the header for.
@@ -185,7 +185,7 @@ public class AsmLibrary extends AsmLine {
       signature.append(callingConvention.getName()).append(" ");
 
       // Add asm import directive.
-      signature.append("__asm_import(\"").append(this.getAsmLibraryName()).append("\") ");
+      signature.append("__lib_import(\"").append(this.getAsmLibraryName()).append("\") ");
 
       // Add banking directive, if any.
       if(!procedure.getBank().bankArea().isEmpty()) {
@@ -221,7 +221,7 @@ public class AsmLibrary extends AsmLine {
    }
 
    /**
-    * Generate struct forward declarations for C function prototypes for .asm library import,
+    * Generate struct forward declarations for C function prototypes for library import,
     * that use structs in the parameters or return values.
     * @param procedure The procedure to generate the struct forward for.
     * @return A String with the generated function prototype.
@@ -287,7 +287,7 @@ public class AsmLibrary extends AsmLine {
    private String generateVariableHeader(Variable variable, Program program) {
       StringBuilder signature = new StringBuilder();
       signature.append("extern ");
-      signature.append("__asm_import(\"").append(this.getAsmLibraryName()).append("\") ");
+      signature.append("__lib_import(\"").append(this.getAsmLibraryName()).append("\") ");
       generatePrototypeVar(variable, signature);
 //      signature.append(variable.getType().toCDecl());
 //      signature.append(variable.getLocalName()).append(" ");
@@ -302,13 +302,13 @@ public class AsmLibrary extends AsmLine {
 
    }
       /**
-       * Generate a header file for an .asm library import.
-       * This is to be used by the main program to import an .asm library.
+       * Generate a header file for a library import.
+       * This is to be used by the main program to import a library.
        * It defines for each the registers used, which can be `__mem`, `__zp`, `__register`:
-       * - the extern declaration of each exported global variable in the .asm library.
-       * - the extern declaration of each exported procedure in the .asm library,
+       * - the extern declaration of each exported global variable in the library.
+       * - the extern declaration of each exported procedure in the library,
        *   in terms of the registers used, for the procedure parameters and return value.
-       *   Local variables, when allocated to `__zp` within the pre-compiled .asm library,
+       *   Local variables, when allocated to `__zp` within the pre-compiled library,
        *   are reserved using `__zp_reserve` directive.
        * @param program The program
        * @return A string with the generated function prototypes for import.
@@ -332,7 +332,7 @@ public class AsmLibrary extends AsmLine {
                    }
                }
             }
-            // TODO: #820/50 - Declaration of global variables only when they are exported using asm_export pragma.
+            // TODO: #820/50 - Declaration of global variables only when they are exported using lib_export pragma.
             // This requires rework. It is a challenge to generate only those global var
             // By default at this moment, all global variables in libraries are encapsulated in the asm namespace.
             // This prevents any conflict of global variables.

@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(local_zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(get_x)
+#pragma lib_export(get_x)
 #pragma calling(__phicall)
 
 struct data {

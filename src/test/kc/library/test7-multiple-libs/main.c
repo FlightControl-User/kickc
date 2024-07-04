@@ -4,7 +4,7 @@
 #include "min.h"
 #include "plus.h"
 #include "plus2.h"
-#include <print_lib_asm.h>
+#include <print_lib.p>
 
 __export unsigned long r2 = 0;
 

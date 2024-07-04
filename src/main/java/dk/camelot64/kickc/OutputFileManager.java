@@ -142,7 +142,7 @@ public class OutputFileManager {
 
    /**
     * #834/x
-    * @return The path to the object (.o) file that is generated when creating an .asm export library.
+    * @return The path to the object (.o) file that is generated when creating an export library.
     */
    public Path getObjectFile(String suffix) {
       return getOutputFile(getOutputDirectory(), suffix, "o");
@@ -181,7 +181,7 @@ public class OutputFileManager {
    /**
     * Get a file name in a specific directory with a specific extension.
     * This has been added to facilitate the creation of files other than the base file name
-    * of the compilation result. Mainly used for .asm export libraries for the moment.
+    * of the compilation result. Mainly used for export libraries for the moment.
     *
     * @return The file with the specified directory and extension
     */

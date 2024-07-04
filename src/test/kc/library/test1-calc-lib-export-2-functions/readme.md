@@ -17,7 +17,7 @@ When the calc_lib is compiled with uplift, the parameters to this function will 
 Compile the library calc_lib.c and use it with the main.c using the makefile:  
 `java KickC.jar -t=C64 -a -Ouplift=100 -Ocoalesce -v -vinclude -vlink -odir=./.target/c64 -make="makefile"`
 
-- Validate the resulting calc_lib.asm and calc_lib.p files. Observe the calling convention used.
+- Validate the resulting calc_lib.a and calc_lib.p files. Observe the calling convention used.
 - Check the resulting calc_lib.o object file.
 - Check the resulting calc_lib.a intermediary assembler file.
 - Check the resulting main.asm final assembler.

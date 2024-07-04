@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(local_zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(get_f1, get_f2)
+#pragma lib_export(get_f1, get_f2)
 #pragma calling(__phicall)
 
 #include "struct_lib_types.h"

@@ -1,8 +1,8 @@
 #pragma encoding(screencode_mixed)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(get)
+#pragma lib_export(get)
 
 #include "typedef_lib.h"
 

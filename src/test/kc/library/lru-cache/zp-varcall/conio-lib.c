@@ -1,27 +1,27 @@
 
-// Create an .asm library of important conio functions.
+// Create a library of important conio functions.
 
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#pragma asm_library
+#pragma lib_configure
 
 #pragma calling(__stackcall)
-#pragma asm_export(cputc)
+#pragma lib_export(cputc)
 
 #pragma calling(__varcall)
-#pragma asm_export(__conio_lib_start, conio_x16_init)
-#pragma asm_export(clrscr)
-#pragma asm_export(gotoxy)
-#pragma asm_export(wherex, wherey)
-#pragma asm_export(screensize, screensizex, screensizey, cputln)
-#pragma asm_export(cputcxy, cputs, cputsxy, textcolor, bgcolor, bordercolor)
-#pragma asm_export(kbhit, cursor, scroll)
-#pragma asm_export(screenlayer1, screenlayer2)
-#pragma asm_export(cpeekc, cpeekcxy)
+#pragma lib_export(__conio_lib_start, conio_x16_init)
+#pragma lib_export(clrscr)
+#pragma lib_export(gotoxy)
+#pragma lib_export(wherex, wherey)
+#pragma lib_export(screensize, screensizex, screensizey, cputln)
+#pragma lib_export(cputcxy, cputs, cputsxy, textcolor, bgcolor, bordercolor)
+#pragma lib_export(kbhit, cursor, scroll)
+#pragma lib_export(screenlayer1, screenlayer2)
+#pragma lib_export(cpeekc, cpeekcxy)
 
-#pragma asm_export(conio_cursor_x, conio_cursor_y, conio_line_text, conio_line_color)
-#pragma asm_export(conio_textcolor, conio_display_cursor, conio_scroll_enable)
+#pragma lib_export(conio_cursor_x, conio_cursor_y, conio_line_text, conio_line_color)
+#pragma lib_export(conio_textcolor, conio_display_cursor, conio_scroll_enable)
 
 #pragma calling(__phicall)
 

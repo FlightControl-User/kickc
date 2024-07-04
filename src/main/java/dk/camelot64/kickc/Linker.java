@@ -396,6 +396,7 @@ public class Linker {
         Path currentPath = new File(".").toPath();
         List<Path> oLinkFiles = new ArrayList<>();
         for (Path oFile : oFiles) {
+            oFile = oFile.getFileName();
             File oFileFound = SourceLoader.loadFile(oFile.toFile().toString(), currentPath, searchPaths);
             if (oFileFound != null) {
                 oLinkFiles.add(oFileFound.toPath().toAbsolutePath());

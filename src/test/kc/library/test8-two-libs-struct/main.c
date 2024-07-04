@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include <cx_lib_asm.h>
-#include <cy_lib_asm.h>
-#include <print_lib_asm.h>
+#include <cx_lib.p>
+#include <cy_lib.p>
+#include <print_lib.p>
 
 #include <stdio.h>
 

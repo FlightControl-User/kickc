@@ -1,4 +1,4 @@
-#include "bacteria.t"
+#include "bacteria-typedefs.h"
 #include <bacteria-survival.p>
 #include <bacteria-environmental.p>
 #include <bacteria-mutation.p>

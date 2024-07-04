@@ -1,8 +1,8 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(cbm_plot)
+#pragma lib_export(cbm_plot)
 
 // Define the base address for the screen
 #define SCREEN_BASE 0x0400

@@ -109,8 +109,8 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
      * Determines if two live range equivalence classes can be coalesced without cross-thread clobber.
      * This is possible if they are both only called from the same thread head.
      * <p>
-     * Added #820/27 - Ensure that .asm exported libraries are coalesced together, even if their threads differ.
-     * Variables are coalesced if both first functions of the equivalent classes are an .asm exported procedure.
+     * Added #820/27 - Ensure that export libraries are coalesced together, even if their threads differ.
+     * Variables are coalesced if both first functions of the equivalent classes are an export library procedure.
      *
      * @param ec1         One equivalence class
      * @param ec2         Another equivalence class
@@ -126,14 +126,14 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
         Collection<ScopeRef> threads1 = getEquivalenceClassThreads(ec1, program, threadHeads, callGraph);
         Collection<ScopeRef> threads2 = getEquivalenceClassThreads(ec2, program, threadHeads, callGraph);
         if (threads1.isEmpty() || threads2.isEmpty()) {
-            // Global variables in .asm libraries are not linked to main because it is not there!
+            // Global variables in libraries are not linked to main because it is not there!
             // Therefore, the threads can be empty if the equivalence class concerns a global variable.
             // In this case, never coalesce with a global variable (those zero-pages should stay persistent)!
             return false;
         }
 
 
-      /* #820/27 - We allow the coalesce if the thread heads are both an .asm export library
+      /* #820/27 - We allow the coalesce if the thread heads are both an export library
          for the equivalence class1 and class2. We want to coalesce the parameters of all exported procedures in the same
          zero-page allocations as much as possible.
       */
@@ -163,7 +163,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
             ScopeRef scopeRef = variable.getScope().getRef();
             if (scopeRef.equals(ScopeRef.ROOT)) {
                 Procedure localProcedure = program.getScope().getLocalProcedure(SymbolRef.MAIN_PROC_NAME);
-                // Global variables in .asm libraries are not linked to main because it is not there!
+                // Global variables in libraries are not linked to main because it is not there!
                 if (localProcedure != null && program.getAsmLibraryName() != null) {
                     ProcedureRef mainThreadHead = localProcedure.getRef();
                     if (!threads.contains(mainThreadHead)) {
@@ -224,7 +224,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
                 return false;
         }
 
-        // #820/27 - Check for imported .asm libraries if the register memory areas are hardcoded.
+        // #820/27 - Check for imported libraries if the register memory areas are hardcoded.
         // And coalesce only when these hardcoded memory areas are equal.
         if (register1 instanceof Registers.RegisterZpMem && register2 instanceof Registers.RegisterZpMem) {
             int zp1 = ((Registers.RegisterZpMem) register1).getZp();
@@ -282,7 +282,7 @@ public abstract class Pass4MemoryCoalesce extends Pass2Base {
 
     /**
      * Determines if any library imported variables prevents coalescing two equivalence classes.
-     * #820/46 - Don't coalesce if one of the registers represents a return value or a parameter from an imported asm library.
+     * #820/46 - Don't coalesce if one of the registers represents a return value or a parameter from an imported library.
      *
      * @param ec1     One equivalence class
      * @param ec2     Another equivalence class

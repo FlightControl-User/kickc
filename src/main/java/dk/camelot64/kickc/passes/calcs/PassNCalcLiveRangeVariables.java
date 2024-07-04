@@ -76,7 +76,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
     * Calls to methods are also given special consideration.
     * Variables used inside the method must be propagated back to all callers while variables not used inside the method must skip the method entirely back to the statement before the call.
     *
-    * #820/26 - Ensure that in pass3, .asm export library procedure parameters are registered as "alive",
+    * #820/26 - Ensure that in pass3, export library procedure parameters are registered as "alive",
     *           so that during further pass4 calculations, the coalesce or uplift of these parameters are
     *           considered as interfering when there are multiple input parameters within the procedure to be
     *           coalesced. This to ensure that these input parameters are not simply allocated to one ZP!
@@ -103,7 +103,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
             Procedure procedure = (Procedure) getProgram().getScope()
                     .getSymbol(procBlock.getLabel());
             if (procedure.isAsmExportLibraryProcedure()) {
-               // #820/26 - For .asm exported library procedures,
+               // #820/26 - For export library procedures,
                // propagate the parameters as alive, as there are no callers.
                for (Variable parameter : procedure.getParameters()) {
                   // We only propagate all parameters, even when they aren't used!
@@ -163,7 +163,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                      // Add all variables to previous that are not used inside the method
                      if (!procReferenced.contains(aliveVar) && !definedNextStmt.contains(
                          aliveVar)) {
-                        // #828/26 - We check if the last is not a return of an imported .asm libraries routines.
+                        // #828/26 - We check if the last is not a return of imported library routines.
                         Variable var = getProgram().getSymbolInfos().getVariable(aliveVar);
                         if(!var.isAsmLibraryProcedureReturn()) { // #820/26 - if it is a return, we skip ...
                            boolean added = liveRanges.addAlive(aliveVar,
@@ -184,7 +184,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                Procedure procedure = (Procedure) getProgram().getScope()
                        .getSymbol(procBlock.getLabel());
                if(procedure.isAsmExportLibraryProcedure()) {
-                  // #820/26 - For .asm exported library procedures,
+                  // #820/26 - For export library procedures,
                   // propagate the parameters as alive, as there are no callers.
                   for (Variable parameter : procedure.getParameters()) {
                      // We only propagate all parameters, even when they aren't used!
@@ -199,7 +199,7 @@ public class PassNCalcLiveRangeVariables extends PassNCalcBase<LiveRangeVariable
                   }
                }
                if (procedure.isAsmImportLibraryProcedure()) {
-                  // #820/26 - If the procedure is an imported .asm library, there won't be any
+                  // #820/26 - If the procedure is an imported library, there won't be any
                   // procedure usage within the procedure block ... But we need to propagate the
                   // variables manually to ensure that in the next iteration the callers get proper
                   // alive variable awareness ...

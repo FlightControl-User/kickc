@@ -2,8 +2,8 @@
 #pragma var_model(zp)
 
 #pragma calling(__varcall)
-#pragma asm_library
-#pragma asm_export(plus, min)
+#pragma lib_configure
+#pragma lib_export(plus, min)
 
 #pragma calling(__phicall)
 

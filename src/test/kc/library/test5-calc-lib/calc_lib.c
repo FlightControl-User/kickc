@@ -1,22 +1,22 @@
 /*
 Generate a calculation library that is implemented through zero-page allocation:
 
-    - No function is exported using #pragma asm_export, so ALL functions are
+    - No function is exported using #pragma lib_export, so ALL functions are
       exported in the library!
 
     - The 3 exported functions do some calculations.
       The function parameters are allocated on zero-page, following the __varcall
       calling convention.
 
-   - Validate the resulting calc_lib.asm and calc_lib_asm.h files.
+   - Validate the resulting calc_lib.a and calc_lib.p files.
 */
 
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(plus1, plus2, plus3)
+#pragma lib_export(plus1, plus2, plus3)
 #pragma calling(__phicall)
 
 

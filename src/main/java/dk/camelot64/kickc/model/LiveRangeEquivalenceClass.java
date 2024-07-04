@@ -193,7 +193,7 @@ public class LiveRangeEquivalenceClass {
 
    /**
     * Returns whether any variable in the equivalence class is declared as exported.
-    * Exported variables are variables that are parameters or return values of exported procedures in an .asm library.
+    * Exported variables are variables that are parameters or return values of exported procedures in a library.
     * @return the procedure name, if there is an exported variable
     */
    public Procedure hasExport(Program program) {

@@ -33,16 +33,16 @@ Note: There are some specifics with KickC C language.
 
 #pragma var_model(zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(cbm_plot)
+#pragma lib_export(cbm_plot)
 
 #pragma calling(__phicall)
 ```
 
 - Don't list the main() function. It is a library, there is no main().
 
-- The #pragma asm_export(cbm_plot, cbm_line) exports the functions defined.
+- The #pragma lib_export(cbm_plot, cbm_line) exports the functions defined.
   Ensure all functions are listed between the brackets you create.
 
 - KickC cannot convert a char to an int. A char is unsigned and an int is signed.

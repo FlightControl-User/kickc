@@ -3,8 +3,8 @@
 
 #include "struct_lib_types.h"
 
-#include <struct_lib_asm.h>
-#include <print_lib_asm.h>
+#include <struct_lib.p>
+#include <print_lib.p>
 
 #include <stdio.h>
 

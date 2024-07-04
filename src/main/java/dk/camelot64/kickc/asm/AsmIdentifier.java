@@ -3,7 +3,7 @@ package dk.camelot64.kickc.asm;
 /**
  * Provide a string and handle the bridge between kickasm and the external world.
  * This class was created to support file names (.c and .h file names) to
- * be used to define .asm library names. For this, the file names may not contain any
+ * be used to define library names. For this, the file names may not contain any
  * illegal kickasm characters!
  */
 public class AsmIdentifier extends AsmLine {

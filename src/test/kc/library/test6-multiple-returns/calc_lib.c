@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(plus, min, check)
+#pragma lib_export(plus, min, check)
 #pragma calling(__phicall)
 
 char plus(char a, char b) {

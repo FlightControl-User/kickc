@@ -29,14 +29,14 @@ are readily available in assembler and are linked into your program.
 #### printf functions:
 
 - void printf_str(__zp void (*putc)(char), __zp const char *s);
-extern __varcall __asm_import("printf_lib") void printf_uint(__zp void (*putc)(char), __zp unsigned int uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __asm_import("printf_lib") void printf_sint(__zp void (*putc)(char), __zp int value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __asm_import("printf_lib") void printf_ulong(__zp void (*putc)(char), __zp unsigned long uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __asm_import("printf_lib") void printf_slong(__zp void (*putc)(char), __zp long value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __asm_import("printf_lib") void printf_uchar(__zp void (*putc)(char), __zp char uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __varcall __asm_import("printf_lib") void printf_schar(__zp void (*putc)(char), __zp signed char value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
-extern __phicall __asm_import("printf_lib") void conio_c64_init();
-extern __phicall __asm_import("printf_lib") void __printf_lib_start();
+extern __varcall __lib_import("printf_lib") void printf_uint(__zp void (*putc)(char), __zp unsigned int uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
+extern __varcall __lib_import("printf_lib") void printf_sint(__zp void (*putc)(char), __zp int value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
+extern __varcall __lib_import("printf_lib") void printf_ulong(__zp void (*putc)(char), __zp unsigned long uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
+extern __varcall __lib_import("printf_lib") void printf_slong(__zp void (*putc)(char), __zp long value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
+extern __varcall __lib_import("printf_lib") void printf_uchar(__zp void (*putc)(char), __zp char uvalue, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
+extern __varcall __lib_import("printf_lib") void printf_schar(__zp void (*putc)(char), __zp signed char value, __zp char format_min_length, __zp char format_justify_left, __zp char format_sign_always, __zp char format_zero_padding, __zp char format_upper_case, __zp char format_radix);
+extern __phicall __lib_import("printf_lib") void conio_c64_init();
+extern __phicall __lib_import("printf_lib") void __printf_lib_start();
 
 
 Enjoy!

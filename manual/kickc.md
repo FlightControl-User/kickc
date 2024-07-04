@@ -1190,8 +1190,8 @@ export char MESSAGE[] = "Hello World!";
 
 ### 2.8.8 Libraries
 
-See the [libraries](#6-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__asm_import`
-and `__asm_export` variable directives.
+See the [libraries](#6-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
+and `__lib_export` variable directives.
 
 ## 2.9 Function Directives
 
@@ -1445,8 +1445,8 @@ __address(0xc00) char SPRITE[] = kickasm(resource "balloon.png") {{
 
 ### 2.9.6 Libraries
 
-See the [libraries](#6-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__asm_import`
-and `__asm_export` function directives.
+See the [libraries](#6-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
+and `__lib_export` function directives.
 
 # 3 Controlling the Compilation
 
@@ -2465,7 +2465,7 @@ to be fully optimized when used within your library assembler code!
 ### 6.1.1 Benefits of Using Code Libraries
 
 - **Faster Compilation**: Reusing pre-compiled code significantly reduces the time needed to compile large programs.
-- **Code Reuse**: .asm libraries enable code reuse across multiple projects, promoting modularity and reducing
+- **Code Reuse**: libraries encourage code reuse across multiple projects, promoting modularity and reducing
   redundancy.
 - **Reduced Zero-Page Footprint**: Careful management of zero-page usage optimizes memory usage and avoids conflicts in
   your programs.
@@ -2492,70 +2492,70 @@ KickC provides several powerful pre-compiler level features for building and usi
 
 ### 6.2.1 Create libraries and export functions
 
-1. **Create assembler libraries using `#pragma asm_library [("library_name")]`**:
+1. **Create assembler libraries using `#pragma lib_configure [("library_name")]`**:
 
-- **Purpose**: Use `#pragma asm_library` to create an assembler library from a .c source file.
+- **Purpose**: Use `#pragma lib_configure` to create an assembler library from a .c source file.
   Indicates that the output of the compilation should result in an object file (.o)
   and a library assembly source file (.asm).
 - **Variations**:
-    - `#pragma asm_library`: The resulting assembler library has the same name as the (first) .c source base file
+    - `#pragma lib_configure`: The resulting assembler library has the same name as the (first) .c source base file
       name.
-    - `#pragma asm_library [("library_name")]`: The resulting assembler library has the name  `library_name`.
+    - `#pragma lib_configure [("library_name")]`: The resulting assembler library has the name  `library_name`.
 - **Examples**:
   ```c
   // Create an assembler library my_asm_lib
-  #pragma asm_library("my_asm_lib")
+  #pragma lib_configure("my_asm_lib")
    
   // Create an assembler library with the same name as the source file
-  #pragma asm_library
+  #pragma lib_configure
   ```
 - **Notes:**:
     - The name of the assembly library `"library_name"` can optionally be specified as a string between brackets,
       and must be one word (with optional underscores).
-    - Compilation of .c source files containing `#pragma asm_library` result in an object file being created
-      that contains the assembler that will be used by the linker. Additionally, an .asm source file is created that
+    - Compilation of .c source files containing `#pragma lib_configure` result in an object file being created
+      that contains the assembler that will be used by the linker. Additionally, an `.a` source file is created that
       contains the assembler of the library, for manual inspection in readable format.
-      This .asm file is not used by the linker.
-    - Compilation of .c source files containing `#pragma asm_library` do not result a final program .prg.
-      However, the resulting assembler library .asm file is compiled by KickAsm to ensure that
+      This `.a` file is not used by the linker.
+    - Compilation of .c source files containing `#pragma lib_configure` do not result a final program .prg.
+      However, the resulting assembler library `.a` file is compiled by KickAsm to ensure that
       the generated assembler is syntactically correct.
-    - If `#pragma asm_library` is specified in a C source and no functions are exported either using
-      `#pragma asm_export` or `__asm_export`, then all functions within this assembler library are exported,
+    - If `#pragma lib_configure` is specified in a C source and no functions are exported either using
+      `#pragma lib_export` or `__lib_export`, then all functions within this assembler library are exported,
       resulting in less efficient code. It is important to only export those functions of the library
       that define the "interface" of the library.
 
-2. **Export functions and variables using`#pragma asm_export` or `__asm_export`**:
+2. **Export functions and variables using`#pragma lib_export` or `__lib_export`**:
 
 - **Purpose**: Specifies which functions should be exported to the assembly library as the "interface" functions
   of the assembler library. Local variables, parameters and return values are automatically exported.
 - **Variations**:
-    - `#pragma asm_export(calling_convention, foo1, foo2, ...)`: Exports for the declared assembler library the
+    - `#pragma lib_export(calling_convention, foo1, foo2, ...)`: Exports for the declared assembler library the
       functions. However, the first parameter is the `calling_convention` used by the functions, which can be
       `__stackcall` or `__varcall`.
-    - `#pragma asm_export(var1, var2, ...)`: Exports for the declared library the global variables. Only
+    - `#pragma lib_export(var1, var2, ...)`: Exports for the declared library the global variables. Only
       global variables can be specified.
-    - `__asm_export`: Used at function definition level to indicate the function or global variable is to be
+    - `__lib_export`: Used at function definition level to indicate the function or global variable is to be
       exported.
 - **Examples**:
   ```c
-  #pragma asm_library
+  #pragma lib_configure
     
   // Export a function sum_list() which needs to be called using the __varcall calling convention.
-  #pragma asm_export(__varcall, sum_list)
+  #pragma lib_export(__varcall, sum_list)
     
   // Exports functions add_to_list(), remove_from_list(), update_list() using the current calling convention.
   #pragma calling(__varcall)
-  #pragma asm_export(add_to_list, remove_from_list, update_list)
+  #pragma lib_export(add_to_list, remove_from_list, update_list)
     
   // Export the global variable list_count
-  __asm_export char list_count = 0;
+  __lib_export char list_count = 0;
     
   // Export the global variable list_variance.
-  #pragma asm_export(list_variance)
+  #pragma lib_export(list_variance)
   char list_variance = 0;
     
   // Export the function create_list
-  __asm_export char create_list(char c) { ... }
+  __lib_export char create_list(char c) { ... }
     
   unsigned int sum_list(unsigned int a, unsigned int b) { ... }
   void add_to_list(list* node) { ... }
@@ -2565,37 +2565,37 @@ KickC provides several powerful pre-compiler level features for building and usi
 
 ### 6.3.2 Import (use) libraries in your programs
 
-1. **Import Functions and Variables Using `#pragma asm_import` or `__asm_import`**:
+1. **Import Functions and Variables Using `#pragma lib_import` or `__lib_import`**:
     - **Purpose**: Specifies which functions and variables should be imported from an external assembly library,
       allowing them to be used in your .C code without requiring the source definition.
     - **Variations**:
-    - `#pragma asm_import("library_name", calling_convention, foo1, foo2, ...)`: Imports functions from the
+    - `#pragma lib_import("library_name", calling_convention, foo1, foo2, ...)`: Imports functions from the
       specified assembly library. The first parameter is the `library_name` from which functions are
       imported,
       and the second is the `calling_convention` (such as `__stackcall` or `__varcall`) used by the
       functions.
-    - `#pragma asm_import("library_name", var1, var2, ...)`: Imports global variables from the
+    - `#pragma lib_import("library_name", var1, var2, ...)`: Imports global variables from the
       specified assembly library. Only global variables can be specified.
-        - `__asm_import("library_name")`: Used at the function or variable declaration level to indicate that
+        - `__lib_import("library_name")`: Used at the function or variable declaration level to indicate that
           the function or global variable is to be imported from the specified library.
         - **Examples**:
    ```c
    // Import a function sum_list() from the "my_asm_lib" library,
    // which is called using the __varcall calling convention.
-   #pragma asm_import("my_asm_lib", __varcall, sum_list)
+   #pragma lib_import("my_asm_lib", __varcall, sum_list)
   
    // Imports functions add_to_list(), remove_from_list(), update_list() 
    // from the "my_asm_lib" library, using the __varcall calling convention.
-   #pragma asm_import("my_asm_lib", __varcall, add_to_list, remove_from_list, update_list)
+   #pragma lib_import("my_asm_lib", __varcall, add_to_list, remove_from_list, update_list)
   
    // Import the global variable list_count from the "my_asm_lib" library.
-   #pragma asm_import("my_asm_lib", list_count)
+   #pragma lib_import("my_asm_lib", list_count)
   
    // Declare and import the global variable list_variance.
-   __asm_import("my_asm_lib") char list_variance;
+   __lib_import("my_asm_lib") char list_variance;
   
    // Declare and import the function create_list() from the "my_asm_lib" library.
-   __asm_import("my_asm_lib") char create_list(char c);
+   __lib_import("my_asm_lib") char create_list(char c);
    
    void main() {
        // Use the imported function sum_list
@@ -2616,17 +2616,17 @@ KickC provides several powerful pre-compiler level features for building and usi
    }
    ```
 
-2. **Use the generated _asm.h file to `#include` the assembler library interface definitions**:
+2. **Use the generated .p file to `#include` the assembler library interface definitions**:
     - **Purpose**: Lets the compiler create a header file containing the assembler library import definitions of
       functions and global variables, making it easy to import and use the library in other programs
       as an `#include` file.
     - **Example**:
       ```c
-      // mylib_asm.h
-      extern __asm_import("mylib") void myFunction();
+      // mylib.p
+      extern __lib_import("mylib") void myFunction();
     
       // program.c
-      #include mylib_asm.h
+      #include mylib.p
  
       int main() { ... }
       ```

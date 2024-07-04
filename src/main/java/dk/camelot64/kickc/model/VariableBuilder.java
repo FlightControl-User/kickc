@@ -462,9 +462,9 @@ public class VariableBuilder {
    }
 
    /**
-    * Get the .asm export library of the variables data
+    * Get the export library of the variables data
     *
-    * @return The .asm export library
+    * @return The export library
     */
    public String getAsmExportLibrary() {
       if(scope instanceof Procedure proc && proc.isAsmExportLibraryProcedure()) {

@@ -1,6 +1,6 @@
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(rand)
+#pragma lib_export(rand)
 
 unsigned int seed = 12345; // Seed for our pseudo-random number generator
 

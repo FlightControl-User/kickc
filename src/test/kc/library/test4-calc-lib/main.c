@@ -1,7 +1,7 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include "calc_lib_asm.h"
+#include "calc_lib.p"
 
 #include <stdio.h>
 #include <printf.h>

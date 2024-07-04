@@ -12,15 +12,15 @@ Generate a calculation library that is implemented through main memory allocatio
      when compiled with uplift, the parameters to this function will be
      uplifted to A, X or Y registers, including local variables etc.
 
-   - Validate the resulting calc_lib.asm and calc_lib_asm.h files.
+   - Validate the resulting calc_lib.a and calc_lib.p files.
 */
 
 #pragma encoding(screencode_mixed)
 #pragma var_model(mem)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(plus_min)
+#pragma lib_export(plus_min)
 #pragma calling(__phicall)
 
 char plus(char a, char b) {

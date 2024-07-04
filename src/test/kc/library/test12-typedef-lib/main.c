@@ -3,8 +3,8 @@
 
 #include "typedef_lib_types.h"
 
-#include <typedef_lib_asm.h>
-#include <print_lib_asm.h>
+#include <typedef_lib.p>
+#include <print_lib.p>
 
 #include <stdio.h>
 

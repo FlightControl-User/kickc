@@ -117,19 +117,19 @@ public class CParser {
      */
     public static final String PRAGMA_NOBANK = "nobank";
 
-    /** #pragma library Indicates that the source file is resulting in an .asm file that
-     * is meant to be included as part of an other compilation as a library of assembler-level routines to be
+    /**
+     * `#pragma lib_configure` indicates that the source file is resulting in an library file that
+     * is meant to be included as part of other compilation as a library of assembler-level routines to be
      * included during linkage.
-     * The library takes on parameter that specifies the name of the library .asm source file.
-     * Library .asm files do not contain a main() function, and are contained in a .namespace with the
-     * same name as the #prama library( libraryname ) specifies.
-     * In this way, all generated assets as part of the library are contained within this namespace
-     * and can be called or used by other routines.
+     * Libraries do not contain a main() function, and are contained in an Kick Assembler namespace with the
+     * same name as the #prama `lib_configure( libraryname )` specifies.
+     * In this way, all resulting Kick Assembler of the library (encapsulated within this
+     * assembler namespace) can be called or used by other source files without interference.
      */
-    public static final String PRAGMA_ASM_LIBRARY = "asm_library";
+    public static final String PRAGMA_ASM_LIBRARY = "lib_configure";
 
-    public static final String PRAGMA_ASM_IMPORT = "asm_import";
-    public static final String PRAGMA_ASM_EXPORT = "asm_export";
+    public static final String PRAGMA_ASM_IMPORT = "lib_import";
+    public static final String PRAGMA_ASM_EXPORT = "lib_export";
 
     /**
      * The Program.
@@ -342,7 +342,7 @@ public class CParser {
             fileName = fileName.substring(1, fileName.length() - 1);
         }
         final Path currentSourceFolderPath = isSystem ? null : getCurrentSourceFolderPath();
-        final TokenSource fileTokens = loadCFile(fileName, currentSourceFolderPath, program.getIncludePaths(), false);
+        TokenSource fileTokens = loadCFile(fileName, currentSourceFolderPath, program.getIncludePaths(), false);
         if (fileName.endsWith(".h")) {
             // The included file was a H-file - attempt to find the matching library C-file
             String libFileName = FileNameUtils.removeExtension(fileName) + ".c";

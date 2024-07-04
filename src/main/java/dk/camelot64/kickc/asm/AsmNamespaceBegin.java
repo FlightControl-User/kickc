@@ -1,6 +1,6 @@
 package dk.camelot64.kickc.asm;
 
-/** The beginning of a namespace scope (for an .asm library and other assembler level encapsulation purposes) */
+/** The beginning of a namespace scope (for a library and other assembler level encapsulation purposes) */
 public class AsmNamespaceBegin extends AsmLine {
 
    private String namespace;

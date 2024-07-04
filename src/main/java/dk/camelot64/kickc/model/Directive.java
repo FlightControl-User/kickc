@@ -202,7 +202,7 @@ public class Directive {
    /** Indicates the item is imported from an asm library during compilation. */
    public static class AsmImportDirective extends AsmLibraryDirective {
       public AsmImportDirective(String asmImportLibrary) {
-         super("__asm_import");
+         super("__lib_import");
          this.setAsmLibraryName(asmImportLibrary);
       }
    }
@@ -210,7 +210,7 @@ public class Directive {
    /** Indicates the item is exported to an asm library during compilation. */
    public static class AsmExportDirective extends AsmLibraryDirective {
       public AsmExportDirective(String asmExportLibrary) {
-         super("__asm_export");
+         super("__lib_export");
          this.setAsmLibraryName(asmExportLibrary);
       }
    }

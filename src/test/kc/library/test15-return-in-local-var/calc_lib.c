@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(mem)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
-#pragma asm_export(plus, min, check)
+#pragma lib_export(plus, min, check)
 
 char plus(char a, char b) {
     char plus_return = a+b;

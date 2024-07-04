@@ -1,10 +1,10 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include <print_lib_asm.h>
+#include <print_lib.p>
 
-#include <plus_lib_asm.h>
-#include <min_lib_asm.h>
+#include <plus_lib.p>
+#include <min_lib.p>
 
 #include <printf.h>
 

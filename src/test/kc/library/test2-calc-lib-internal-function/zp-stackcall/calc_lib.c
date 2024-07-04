@@ -1,7 +1,7 @@
 #include "deploy_model.h"
 
-#pragma asm_library
-#pragma asm_export(plus, min)
+#pragma lib_configure
+#pragma lib_export(plus, min)
 #pragma calling(__phicall)
 
 char plus(char a, char b) {

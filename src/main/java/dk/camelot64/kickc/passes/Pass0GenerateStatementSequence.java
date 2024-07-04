@@ -2,6 +2,7 @@ package dk.camelot64.kickc.passes;
 
 import dk.camelot64.cpufamily6502.CpuClobber;
 import dk.camelot64.kickc.FileNameUtils;
+import dk.camelot64.kickc.KickC;
 import dk.camelot64.kickc.NumberParser;
 import dk.camelot64.kickc.SourceLoader;
 import dk.camelot64.kickc.asm.AsmExportLibrary;
@@ -217,8 +218,8 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          if(initCompilation != null)
             startSequence.addStatement(new StatementCall(null, SymbolRef.INIT_PROC_NAME, new ArrayList<>(), StatementSource.NONE, Comment.NO_COMMENTS));
 
-         // Only check for a main function if the compilation is not for a library of .asm functions to be included during linkage.
-         // Libraries are activated using the #pragma library( library_name ) option.
+         // Only check for a main function if the compilation is not for a library.
+         // Libraries are activated using the #pragma lib_configure( library_name ) option.
          if (program.getAsmLibraryName() == null) {
             // 820/17 - For each imported library, call the start procedure of the library.
             for(AsmLibrary importedLibrary: program.getAsmImportLibraries().values()) {
@@ -366,7 +367,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                asmLibraryName = pragmaParamString(pragmaParamSingle(ctx));
                exportAll = true;
             } else {
-               throw new CompileError("#pragma asm_library: too many parameters!", new StatementSource(ctx));
+               throw new CompileError("#pragma lib_configure: too many parameters!", new StatementSource(ctx));
             }
             if(asmLibraryName != null) {
                if(!program.hasAsmImportLibrary(asmLibraryName)) {
@@ -375,19 +376,36 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
                }
             }
          }
-         case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the asm_library.
+         case CParser.PRAGMA_ASM_EXPORT -> { // Defines that an C routine is exported into the lib_configure.
             String asmExportLibraryName = program.getAsmLibraryName();
 
             if(asmExportLibraryName != null) {
+
                // Only export the procedures when there is a library declared in the main program!
-               // Otherwise ignore the asm_export #pragma.
-               Procedure.CallingConvention callingConvention = currentCallingConvention;
-               List<String> procedures = pragmaParamAsmExportProcedures(ctx.pragmaParam());
+               // Otherwise ignore the lib_export #pragma.
                program.setAsmExportLibrary(asmExportLibraryName, false);
-               program.addAsmExportProcedures(currentCallingConvention, procedures);
-               // TODO: #820/2 - Ensure that an export can be done with a calling convention tagged.
-               // Versus the current currentCallingConvention implementation.
-               //program.addAsmExportProcedures(asmExportLibrary, Procedure.CallingConvention.VAR_CALL, procedures);
+
+               // Use the current calling convention for the exported procedures, unless specfied within
+               // the #pragma lib_export using __stackcall or __varcall directives.
+               Procedure.CallingConvention callingConvention = currentCallingConvention;
+
+               List<KickCParser.PragmaParamContext> libraryParams = ctx.pragmaParam();
+               Procedure.CallingConvention exportCallingConvention = callingConvention;
+               for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(0, libraryParams.size())) {
+                  if(reserveCtx instanceof KickCParser.PragmaParamCallingConventionContext) {
+                     final String callingConventionName = ((KickCParser.PragmaParamCallingConventionContext) reserveCtx).CALLINGCONVENTION().getText();
+                     exportCallingConvention = Procedure.CallingConvention.getCallingConvention(callingConventionName);
+                  } else {
+                     if (reserveCtx instanceof KickCParser.PragmaParamNameContext) {
+                        final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
+                        // Only a single reserved address
+                        String procedureName = name.getText();
+                        program.addAsmExportProcedure(exportCallingConvention, procedureName);
+                     } else {
+                        throw new CompileError("Expected a function name or a calling convention parameter. Found '" + reserveCtx.getText() + "'.", new StatementSource(reserveCtx.getParent()));
+                     }
+                  }
+               }
             }
          }
          case CParser.PRAGMA_ASM_IMPORT -> { // Defines that an asm routine or capability library is imported into the program.
@@ -541,26 +559,6 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
       return procedures;
    }
 
-   /**
-    * Parse all the function names from the library export function list, delimited by comma.
-    *
-    * @param libraryParams The library function params
-    * @return The list of parsed function parameters
-    */
-   private List<String> pragmaParamAsmExportProcedures(List<KickCParser.PragmaParamContext> libraryParams) {
-      List<String> procedures = new ArrayList<>();
-      for(KickCParser.PragmaParamContext reserveCtx : libraryParams.subList(0, libraryParams.size())) {
-         if(reserveCtx instanceof KickCParser.PragmaParamNameContext) {
-            final TerminalNode name = ((KickCParser.PragmaParamNameContext) reserveCtx).NAME();
-            // Only a single reserved address
-            String procedureName = name.getText();
-            procedures.add(procedureName);
-         } else {
-            throw new CompileError("Expected a NAME parameter. Found '" + reserveCtx.getText() + "'.", new StatementSource(reserveCtx.getParent()));
-         }
-      }
-      return procedures;
-   }
 
    /** The current calling convention for procedures. */
    private Procedure.CallingConvention currentCallingConvention;
@@ -771,7 +769,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
          procedure.setComments(ensureUnusedComments(getCommentsSymbol(ctx)));
          procedure.setDefinitionSource(statementSource);
 
-         // Export the procedure to an .asm export library when either the source is flagged as a library
+         // Export the procedure to an export library when either the source is flagged as a library
          // and/or specific procedures are flagged as a library.
          // TODO: remove the library dependency and rework to one routine call.
          AsmExportLibrary asmExport = this.program.getAsmExportLibraryFromSymbol(procedure);
@@ -1535,7 +1533,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
    public Object visitDirectiveAsmExport(KickCParser.DirectiveAsmExportContext ctx) {
       String asmExport = program.getAsmLibraryName();
 //      if(asmExport == null) {
-//         throw new CompileError("__asm_export directive used before #pragma asm_library declaration.", new StatementSource(ctx));
+//         throw new CompileError("__lib_export directive used before #pragma lib_configure declaration.", new StatementSource(ctx));
 //      }
 
       return new Directive.AsmExportDirective(asmExport);

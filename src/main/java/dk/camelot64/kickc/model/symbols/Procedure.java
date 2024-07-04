@@ -49,7 +49,7 @@ public class Procedure extends Scope {
    /** The source of the procedure definition. */
    private StatementSource definitionSource;
 
-   /** The .asm library where the procedure resides in compiled form. */
+   /** The library where the procedure resides in compiled form. */
    private AsmIdentifier asmLibraryIdentifier;
    private boolean isAsmImportLibrary;
    private boolean isAsmExportLibrary;
@@ -63,11 +63,11 @@ public class Procedure extends Scope {
    }
 
    /**
-    * Attaches the .asm library that is imported to a procedure.
+    * Attaches the library that is imported to a procedure.
     * Note that the boolean this.asmImportLibrary of the procedure keeps the identity of the
     * library for later enquiries!
     *
-    * @param asmLibraryName The .asm library name that is imported.
+    * @param asmLibraryName The library name that is imported.
     */
    public void setAsmImportLibrary(String asmLibraryName) {
       if(asmLibraryName != null)
@@ -79,9 +79,9 @@ public class Procedure extends Scope {
    }
 
    /**
-    * #820/19 - Enquire if the procedure is an .asm import library procedure.
-    * @return true if the procedure is an .asm imported library procedure.
-    * Through #pragma asm_import or using the __asm_import() procedure directive.
+    * #820/19 - Enquire if the procedure is an import library procedure.
+    * @return true if the procedure is an import library procedure.
+    * Through #pragma lib_import or using the __lib_import() procedure directive.
     */
    public boolean isAsmImportLibraryProcedure() {
       if(asmLibraryIdentifier != null && isAsmImportLibrary)
@@ -100,11 +100,11 @@ public class Procedure extends Scope {
    }
 
    /**
-    * #820/19 - Attaches the .asm library that is exported to a procedure.
+    * #820/19 - Attaches the library that is exported to a procedure.
     * Note that the boolean this.asmExportLibrary of the procedure keeps the identity of the
     * library for later enquiries!
     *
-    * @param asmLibraryName The .asm library name that is exported.
+    * @param asmLibraryName The library name that is exported.
     */
    public void setAsmExportLibrary(String asmLibraryName) {
       if(asmLibraryName != null)
@@ -116,9 +116,9 @@ public class Procedure extends Scope {
    }
 
    /**
-    * #820/19 - Enquire if the procedure is an .asm export library procedure.
-    * @return true if the procedure is an .asm exported library procedure.
-    * Through #pragma asm_export or using the __asm_export() procedure directive.
+    * #820/19 - Enquire if the procedure is an export library procedure.
+    * @return true if the procedure is an export library procedure.
+    * Through #pragma lib_export or using the __lib_export() procedure directive.
     */
    public boolean isAsmExportLibraryProcedure() {
       if(asmLibraryIdentifier != null && isAsmExportLibrary)

@@ -141,7 +141,7 @@ public class AsmProgram {
    }
 
 
-   /** #820/1 - Handle begin namespace for the .asm library.
+   /** #820/1 - Handle begin namespace for the library.
     *
     * @param program
     */
@@ -150,7 +150,7 @@ public class AsmProgram {
       addLine(new AsmNamespaceBegin(namespace));
    }
 
-   /** #820/1 - Handle end namespace for the .asm library.
+   /** #820/1 - Handle end namespace for the library.
     *
     * @param program
     */

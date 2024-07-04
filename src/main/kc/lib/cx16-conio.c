@@ -49,7 +49,7 @@ struct cx16_conio_s {
     unsigned int offsets[61];           ///< Calculated offsets per line according the mapbase and the row width (scale).
 };
 
-__mem __asm_export struct cx16_conio_s __conio;
+__mem __lib_export struct cx16_conio_s __conio;
 
 
 /// Initializer for conio.h on X16 Commander.

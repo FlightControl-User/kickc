@@ -1,7 +1,7 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
 
 // The plus functions

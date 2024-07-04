@@ -1,6 +1,6 @@
 #pragma calling(__varcall)
-#pragma asm_library
-#pragma asm_export(letter_d)
+#pragma lib_configure
+#pragma lib_export(letter_d)
 
 char letter_a(char c) {
     return c+1;

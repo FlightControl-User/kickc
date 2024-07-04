@@ -103,7 +103,7 @@ public class Pass4CodeGeneration {
 
         ScopeRef currentScope = ScopeRef.ROOT;
 
-        // #820/24 - Create a namespace if the output of the compile is an .asm library instead of a program.
+        // #820/24 - Create a namespace if the output of the compile is a library instead of a program.
         if (program.getAsmLibraryName() != null) {
             asm.startChunk(currentScope, null, "Library");
             asm.addNamespaceBegin(program, program.getAsmLibraryLabel());
@@ -131,7 +131,7 @@ public class Pass4CodeGeneration {
             if (startAddress != null)
                 linkScriptBody = linkScriptBody.replace("%P", AsmFormat.getAsmNumber(startAddress));
         } else {
-            // #820/31 - Generate Code and Data segment stub for .asm libraries,
+            // #820/31 - Generate Code and Data segment stub for libraries,
             // to have a Code and Data segment defined when exporting, but not when importing.
             // This standard import will only get executed when there isn't a link script.
             linkScriptBody += "\n" +
@@ -243,9 +243,9 @@ public class Pass4CodeGeneration {
             addData(asm, ScopeRef.ROOT, null);
             addAbsoluteAddressData(asm, ScopeRef.ROOT, null);
         } else {
-            // #820/34 - Export the global data, but when the compilation is an .asm export library.
+            // #820/34 - Export the global data, but when the compilation is an export library.
             asm.startChunk(ScopeRef.ROOT, null, "Exported Global Data");
-            // Add the global data elements for the ROOT scope of the .asm library.
+            // Add the global data elements for the ROOT scope of the library.
             addData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
             addAbsoluteAddressData(asm, ScopeRef.ROOT, program.getAsmLibraryName());
         }
@@ -752,7 +752,7 @@ public class Pass4CodeGeneration {
                 // Skip if address is absolute
                 if (constantVar.getMemoryAddress() != null) continue;
                 // Set segment
-                // We use a dummy segment if an .asm library for data to be ignored during import.
+                // We use a dummy segment if a library for data to be ignored during import.
                 String dataSegment = constantVar.getDataSegment();
 //                if(exportAsmLibrary == null && scopeRef == ScopeRef.ROOT) {
 //                    dataSegment = "Default";

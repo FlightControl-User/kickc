@@ -1,10 +1,10 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(local_zp)
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
 
-#pragma asm_export(global1d)
+#pragma lib_export(global1d)
 
 #pragma var_model(zp)
 

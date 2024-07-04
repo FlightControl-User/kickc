@@ -1,9 +1,9 @@
 #pragma encoding(screencode_mixed)
 #pragma var_model(zp)
 
-#include <print_lib_asm.h>
+#include <print_lib.p>
 
-#pragma asm_library
+#pragma lib_configure
 #pragma calling(__varcall)
 
 #include <stdio.h>

@@ -21,7 +21,7 @@ Generate a calculation library that based on test2, adds the following:
 - When the calc_lib is compiled with uplift, the parameters to this function will be
   uplifted to A, X or Y registers, including local variables etc.
 
-- Validate the resulting calc_lib.asm and calc_lib.p files.
+- Validate the resulting calc_lib.a and calc_lib.p files.
 
 - Check the resulting calc_lib.o object file.
 
