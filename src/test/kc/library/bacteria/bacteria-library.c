@@ -5,6 +5,7 @@
 #include <bacteria-reproduction.p>
 #include <bacteria-rand.p>
 
+#pragma calling(__phicall)
 
 // Define the memory array starting at 0x8000
 unsigned char *memory = (unsigned char *)SCREEN_START;
@@ -33,9 +34,9 @@ void debug_print_grid() {
             unsigned int index = y * GRID_WIDTH + x;
             unsigned char c;
             if (grid[index] == ALIVE) {
-                c = 'O';
+                c = 'o';
             } else if (grid[index] == MUTATED) {
-                c = 'X';
+                c = 'x';
             } else {
                 c = '.';
             }
@@ -110,18 +111,21 @@ void render_screen() {
     }
 
     // Render the grid onto the screen buffer
-    for (unsigned int y = 0; y < GRID_HEIGHT; y++) {
-        for (unsigned int x = 0; x < GRID_WIDTH; x++) {
-            unsigned int grid_index = y * GRID_WIDTH + x;
-            unsigned int screen_index = y * SCREEN_WIDTH + x;
+    unsigned int grid_index = 0;
+    unsigned int screen_index = 0;
+    for (unsigned char y = 0; y < GRID_HEIGHT; y++) {
+        for (unsigned char x = 0; x < GRID_WIDTH; x++) {
             if (grid[grid_index] == ALIVE) {
-                screen[screen_index] = 'O';
+                screen[screen_index] = 'o';
             } else if (grid[grid_index] == MUTATED) {
-                screen[screen_index] = 'X';
+                screen[screen_index] = 'x';
             } else {
                 screen[screen_index] = '.';
             }
+            grid_index++;
+            screen_index++;
         }
+        screen_index += 40-GRID_WIDTH;
     }
 
     // Copy the screen buffer to the simulated memory starting at 0x8000

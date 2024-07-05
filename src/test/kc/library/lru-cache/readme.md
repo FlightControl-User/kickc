@@ -1,9 +1,3 @@
-Here is the revised README file with explanations of what each source does and important snippets included:
-
----
-
-# LRU Cache Library Compilation Briefing
-
 ## Overview
 
 This set of sources is designed to demonstrate the KickC library functionality by implementing a Least Recently Used (
@@ -166,8 +160,3 @@ Each directory contains a makefile ending with the extension `.m` and a `deploy_
 compilation instructions and lists the path/files being compiled. The `deploy-model.h` file specifies the memory model
 and calling convention using KickC compiler directives. For details on the compiler directives being used, consult the
 KickC manual.
-
----
-
-This README provides an overview of the files and their purposes, demonstrating the capabilities of the KickC compiler
-through the implementation of an LRU cache.

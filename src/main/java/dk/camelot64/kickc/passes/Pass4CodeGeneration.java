@@ -318,7 +318,7 @@ public class Pass4CodeGeneration {
         signature.append(" ");
         generateSignatureVar(procedure.getLocalVar("return"), procedure, signature);
         signature.append(procedure.getReturnType().toCDecl());
-        signature.append(" ").append(procedure.getLocalName()).append("(");
+        signature.append(" ").append(procedure.getProcedureLibraryAndFullName()).append("(");
         int i = 0;
         for (Variable parameter : procedure.getParameters()) {
             if (i++ > 0) signature.append(", ");

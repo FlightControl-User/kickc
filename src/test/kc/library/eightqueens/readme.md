@@ -1,9 +1,3 @@
-Here is the revised README file, including relevant fragments of the sources to explain their functionality:
-
----
-
-# Eight Queens Problem Compilation Briefing
-
 ## Overview
 
 This set of sources is designed to demonstrate the KickC library functionality.
@@ -113,5 +107,3 @@ Consult the directories `mem_stackcall`, `mem_varcall`, `zp_stackcall`, and `zp_
 4. **Zero-Page Memory using Stack Call**
 
 Each directory contains a makefile ending with the extension `.m` and a `deploy_model.h` file. The makefile includes compilation instructions and lists the path/files being compiled. The `deploy_model.h` file specifies the memory model and calling convention using KickC compiler directives. For details on the compiler directives being used, consult the KickC manual.
-
----

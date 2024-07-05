@@ -1,3 +1,5 @@
+# KickC, an optimizing compiler for the 6502 CPU family.
+
 <!-- TOC -->
 * [BETA](#beta)
 * [1 What is KickC?](#1-what-is-kickc)
@@ -1497,12 +1499,12 @@ functions or passed as parameters within functions.
 
 KickC applies 2 distinct **memory optimization techniques**: Single Static Assignment (SSA) or Multiple-Assignment (MA).
 SAA is the most beneficial, and results in the most optimial code, but may have certain draw-backs, where MA brings
-other benefits. For more information on SSA or MA, consult the [appendix](#91-KickC-Memory-Optimization-Techniques).
+other benefits. For more information on SSA or MA, consult the [appendix](#91-kickc-memory-optimization-techniques).
 
 KickC requires the **location of variables** to be specified as part of memory optimization: variables are either to be
 stored in zero-page memory or in main memory.
 Variables stored in zero-page is the fastest, but storage space is limited. For more information on
-the usage of zero-page memory or main memory, consult the [appendix](#92-Memory-Locations).
+the usage of zero-page memory or main memory, consult the [appendix](#92-memory-locations).
 
 KickC has **default memory optimization settings** configured, which is perfect for small programs.
 As your program grows, or you develop libraries and other complex code, trade-offs become more important.

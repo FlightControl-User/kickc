@@ -1,83 +1,95 @@
-Plot is a small KickC C library that contains functions to draw characters on the screen
-of the Commodore 64, which is an 8-bit computer.
-The screen starts at 0x0400 and is 40x25 characters.
-It contains small functions that can plot a characters using the screen address.
+## Overview
 
-The following functions are contained in the plot library:
+This set of sources is designed to demonstrate the functionality of a plot library within the KickC environment. The project consists of a library file that implements basic plotting functions and a demonstration file that utilizes these functions to create a simple snake game. The purpose is to demonstrate how the KickC compiler can handle library functions for graphical plotting, hiding the complexity of the overall program.
 
-- cbm_clear() - Fills the screen with spaces (0x20).
+#### plot-lib.c
 
-- cbm_plot(unsigned char c, unsigned char x, unsigned char y) - plots a character c at the specific x and y.
+This file contains the implementation of a plot library with basic graphical functions. It demonstrates how to define and export library functions using KickC directives, including internal function calls within the library.
 
-- cbm_line(unsigned char c, unsigned char x1, unsigned char y1, unsigned char x2, unsigned char y2) - draws a line from the x1,y1 coordinate to the x2,y2 coordinate using the given character c.
+- **cbm_clear:** Clears the screen by filling it with spaces (0x20).
+    ```c
+    void cbm_clear() {
+        unsigned char y, x;
+        char* screen_addr = (char*) SCREEN_BASE;
+        for (y = 0; y < 25; y++) {
+            for (x = 0; x < 40; x++) {
+                *screen_addr++ = 0x20;
+            }
+        }
+    }
+    ```
 
+- **cbm_plot:** Plots a character on the screen at (x, y).
+    ```c
+    void cbm_plot(unsigned char c, unsigned char x, unsigned char y) {
+        if (x >= 40 || y >= 25) {
+            return; // Out of bounds, do nothing
+        }
+        char* screen_addr = (char*) (SCREEN_BASE + (unsigned int) y * 40 + (unsigned int) x);
+        *screen_addr = c;
+    }
+    ```
 
+- **cbm_line:** Draws a line from (x1, y1) to (x2, y2) using the character c.
+    ```c
+    void cbm_line(unsigned char c, unsigned char x1, unsigned char y1, unsigned char x2, unsigned char y2) {
+        // Bresenham's line algorithm implementation
+        // Details omitted for brevity
+    }
+    ```
 
+The `cbm_clear`, `cbm_plot`, and `cbm_line` functions are exported using the `#pragma lib_export` directive to make them available for use in other programs.
 
+#### snake-library.c
 
-Note: There are some specifics with KickC C language.
+This file contains a demonstration program that uses the functions exported from the plot library. It implements a simple snake game, plotting characters on the screen to represent the snake.
 
-- A calculation of type char always returns a char as a result. Not an int.
-  When a calculation requires a result broader than a char, ensure that the result
-  is stored in an int or an unsigned int.
+- **Random Number Generation:** Uses an LFSR (Linear Feedback Shift Register) to generate random numbers.
+    ```c
+    unsigned char get_random() {
+        bit = ((lfsr) ^ (lfsr >> 2) ^ (lfsr >> 3) ^ (lfsr >> 4)) & 1;
+        lfsr = (lfsr >> 1) | (bit << 7);
+        return lfsr;
+    }
+    ```
 
-- Don't include c64.h.
+- **Snake Game Logic:** Handles the movement, growth, and collision detection for the snake.
+    ```c
+    void snake_game() {
+        unsigned char x = SCREEN_WIDTH / 2;
+        unsigned char y = SCREEN_HEIGHT / 2;
+        unsigned char snake_x[100];
+        unsigned char snake_y[100];
+        unsigned char direction = 0;  // 0=right, 1=down, 2=left, 3=up
+        unsigned char new_direction;
+        snake_x[0] = x;
+        snake_y[0] = y;
+        cbm_plot(0x51, x, y);
 
-- Don't use conio.h or stdio.h.
+        while (1) {
+            // Get random new direction and update snake position
+            // Details omitted for brevity
+        }
+    }
+    ```
 
-- Don't use any header files!
+The program demonstrates how to include and use the functions from the `plot-lib.c` library, including internal function calls within the library to manage graphical plotting and game logic.
 
-- Always add the following at the top of the program:
-```
-#pragma encoding(screencode_mixed)
+### Compilation Instructions
 
-#pragma var_model(zp)
+To compile these source files using the KickC compiler, follow these steps:
 
-#pragma lib_configure
-#pragma calling(__varcall)
-#pragma lib_export(cbm_plot)
+1. Ensure all source files and necessary library files are in the same directory.
+2. Use the appropriate `makefile` to compile the source code.
+3. Run the compiled program to see the demonstration of the plot library in action.
 
-#pragma calling(__phicall)
-```
+### Specific Deployment Models
 
-- Don't list the main() function. It is a library, there is no main().
+Consult the directories `mem_stackcall`, `mem_varcall`, `zp_stackcall`, and `zp_varcall` for specific deployment models. Each directory's purpose is to demonstrate how KickC can handle different memory models and calling conventions, and to show the resulting assembler optimizations:
 
-- The #pragma lib_export(cbm_plot, cbm_line) exports the functions defined.
-  Ensure all functions are listed between the brackets you create.
+1. **Main Memory using Var Call**
+2. **Main Memory using Stack Call**
+3. **Zero-Page Memory using Var Call**
+4. **Zero-Page Memory using Stack Call**
 
-- KickC cannot convert a char to an int. A char is unsigned and an int is signed.
-  Ensure that you use unsigned int where possible. Otherwise you must do explicit type casting.
-
-- This is an 8 bit computer, avoid using loops with unsigned int.
-  Try to use unsigned char where possible and nest one or more loops to achieve the desired result.
-
-- KickC supports pointers of type char*.
-
-- KickC support *screen++ = value.
-
-----
-
-Using the cbm_plot function of the plot library, create a snake that walks over the screen at at random intervals changes direction.
-The snake gets longer and longer (every 4 steps). When the snake hits its own
-tail, the logic stops.
-A point is hex 0x51 and use a space 0x20 is to clean the point.
-
-
-Concerning the plot library, ensure to add the following:
-
-- cbm_width() - Returns the screen width.
-- cbm_height() - Returns the screen height.
-
-
-Remarks:
-
-- There are no include files.
-- Simulate rand() using bit shifts on an 8 bit computer.
-- Multiple dimension arrays are not supported, only single dimension arrays.
-- Define SCREEN_HEIGHT and SCREEN_WIDTH
-- error: Runtime modulo not supported. % $28. Only module % 2, %4, % 8, % 16, % 32, % 64, % 128 etc are supported.
-- Use a loop for Delay(). Remember, this is an 8 bit computer running at 1Mhz.
-- The snake cannot turn 180 degrees (back) from the direction where it came from.
-- The plot library is defined in an other source code. Don't list those functions in the snake logic.
-- The snake must "move" over the screen. Every cycle, the top moves one further and the back of the snake also.
-- main.c:83:9: error: Type inference case not handled number & bool
+Each directory contains a makefile ending with the extension `.m` and a `deploy_model.h` file. The makefile includes compilation instructions and lists the path/files being compiled. The `deploy_model.h` file specifies the memory model and calling convention using KickC compiler directives. For details on the compiler directives being used, consult the KickC manual.

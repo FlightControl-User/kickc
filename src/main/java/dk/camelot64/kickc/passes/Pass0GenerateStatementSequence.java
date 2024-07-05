@@ -1301,7 +1301,7 @@ public class Pass0GenerateStatementSequence extends KickCParserBaseVisitor<Objec
             varDecl.exitVar();
             Scope currentScope = getCurrentScope();
             VariableBuilder varBuilder = new VariableBuilder(varName, currentScope, false, false, effectiveType, effectiveDirectives, currentSegmentData, program.getTargetPlatform().getVariableBuilderConfig(), program);
-            Variable variable = varBuilder.build(false);
+            Variable variable = varBuilder.build(true);
             if(isStructMember && (initializer != null))
                throw new CompileError("Initializer not supported inside structs " + effectiveType.toCDecl(), declSource);
             if(variable.isDeclarationOnly()) {

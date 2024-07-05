@@ -92,7 +92,7 @@ public class Procedure extends Scope {
    }
 
    public String getProcedureLibraryAndFullName() {
-      if(this.isAsmImportLibraryProcedure()) {
+      if(this.isAsmImportLibraryProcedure() || this.isAsmExportLibraryProcedure()) {
          return this.getAsmLibraryLabel() + "." + this.getFullName();
       } else {
          return this.getFullName();
