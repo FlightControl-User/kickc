@@ -1,131 +1,144 @@
 <!-- TOC -->
-
 * [BETA](#beta)
 * [1 What is KickC?](#1-what-is-kickc)
-    * [1.1 The KickC Language](#11-the-kickc-language)
-    * [1.2 Supported 6502-based platforms](#12-supported-6502-based-platforms)
-    * [1.3 Optimized and Readable Assembler Code](#13-optimized-and-readable-assembler-code)
+  * [1.1 The KickC Language](#11-the-kickc-language)
+  * [1.2 Supported 6502-based platforms](#12-supported-6502-based-platforms)
+  * [1.3 Optimized and Readable Assembler Code](#13-optimized-and-readable-assembler-code)
 * [1.4 Getting Started](#14-getting-started)
 * [2 KickC Language Reference](#2-kickc-language-reference)
-    * [2.1 Variables](#21-variables)
-    * [2.2 Data Types](#22-data-types)
-        * [2.2.1 Integers](#221-integers)
-        * [2.2.1 Booleans](#221-booleans)
-        * [2.2.2 Pointers](#222-pointers)
-        * [2.2.3 Arrays](#223-arrays)
-        * [2.2.4 Constants](#224-constants)
-        * [2.2.5 No Floating Point Types](#225-no-floating-point-types)
-        * [2.3 Expressions](#23-expressions)
-        * [2.3.1 Arithmetic Operators](#231-arithmetic-operators)
-        * [2.3.2 Bitwise Operators](#232-bitwise-operators)
-        * [2.3.3 Relational Operators](#233-relational-operators)
-        * [2.3.4 Logical Operators](#234-logical-operators)
-        * [2.3.5 Conditional Operator](#235-conditional-operator)
-        * [2.3.6 Comma Operator](#236-comma-operator)
-        * [2.3.7 Assignment Operators](#237-assignment-operators)
-        * [2.3.8 Increment/decrement Operators](#238-incrementdecrement-operators)
-        * [2.3.9 Pointer and Array Operators](#239-pointer-and-array-operators)
-        * [2.3.10 Low/High Operators](#2310-lowhigh-operators)
-        * [2.3.11 Function Calls](#2311-function-calls)
-        * [2.3.12 Automatic Type Conversion and Type Casting](#2312-automatic-type-conversion-and-type-casting)
-        * [2.3.13 Operator Precedence and Parenthesis](#2313-operator-precedence-and-parenthesis)
-    * [2.4 Statements](#24-statements)
-        * [2.4.1 Expressions and Assignments](#241-expressions-and-assignments)
-        * [2.4.2 If](#242-if)
-        * [2.4.3 Switch](#243-switch)
-        * [2.4.4 While](#244-while)
-        * [2.4.5 Do-While](#245-do-while)
-        * [2.4.6 For](#246-for)
-        * [2.4.7 Break and Continue](#247-break-and-continue)
-    * [2.5 Functions](#25-functions)
-        * [2.5.1 Calling functions](#251-calling-functions)
-        * [2.5.2 Creating functions](#252-creating-functions)
-        * [2.5.3 The main() function](#253-the-main-function)
-    * [2.6 Comments](#26-comments)
-    * [2.7 Splitting code into multiple files](#27-splitting-code-into-multiple-files)
-    * [2.8 Variables Directives](#28-variables-directives)
-        * [2.8.1 Const](#281-const)
-        * [2.8.2 Register](#282-register)
-        * [2.8.3 Align](#283-align)
-        * [2.8.4 Address](#284-address)
-        * [2.8.5 Volatile](#285-volatile)
-        * [2.8.6 Extern](#286-extern)
-        * [2.8.7 Export](#287-export)
-    * [2.9 Function Directives](#29-function-directives)
-        * [2.9.1 Inline](#291-inline)
-        * [2.9.2 Interrupt](#292-interrupt)
-        * [2.9.3 Inline Assembler Code](#293-inline-assembler-code)
-        * [2.9.4 Inline KickAssembler Code](#294-inline-kickassembler-code)
-        * [2.9.5 Inline KickAssembler data array initialization](#295-inline-kickassembler-data-array-initialization)
+  * [2.1 Variables](#21-variables)
+  * [2.2 Data Types](#22-data-types)
+    * [2.2.1 Integers](#221-integers)
+    * [2.2.1 Booleans](#221-booleans)
+    * [2.2.2 Pointers](#222-pointers)
+    * [2.2.3 Arrays](#223-arrays)
+    * [2.2.4 Constants](#224-constants)
+    * [2.2.5 No Floating Point Types](#225-no-floating-point-types)
+    * [2.3 Expressions](#23-expressions)
+    * [2.3.1 Arithmetic Operators](#231-arithmetic-operators)
+    * [2.3.2 Bitwise Operators](#232-bitwise-operators)
+    * [2.3.3 Relational Operators](#233-relational-operators)
+    * [2.3.4 Logical Operators](#234-logical-operators)
+    * [2.3.5 Conditional Operator](#235-conditional-operator)
+    * [2.3.6 Comma Operator](#236-comma-operator)
+    * [2.3.7 Assignment Operators](#237-assignment-operators)
+    * [2.3.8 Increment/decrement Operators](#238-incrementdecrement-operators)
+    * [2.3.9 Pointer and Array Operators](#239-pointer-and-array-operators)
+    * [2.3.10 Low/High Operators](#2310-lowhigh-operators)
+    * [2.3.11 Function Calls](#2311-function-calls)
+    * [2.3.12 Automatic Type Conversion and Type Casting](#2312-automatic-type-conversion-and-type-casting)
+    * [2.3.13 Operator Precedence and Parenthesis](#2313-operator-precedence-and-parenthesis)
+  * [2.4 Statements](#24-statements)
+    * [2.4.1 Expressions and Assignments](#241-expressions-and-assignments)
+    * [2.4.2 If](#242-if)
+    * [2.4.3 Switch](#243-switch)
+    * [2.4.4 While](#244-while)
+    * [2.4.5 Do-While](#245-do-while)
+    * [2.4.6 For](#246-for)
+    * [2.4.7 Break and Continue](#247-break-and-continue)
+  * [2.5 Functions](#25-functions)
+    * [2.5.1 Calling functions](#251-calling-functions)
+    * [2.5.2 Creating functions](#252-creating-functions)
+    * [2.5.3 The main() function](#253-the-main-function)
+  * [2.6 Comments](#26-comments)
+  * [2.7 Splitting code into multiple files](#27-splitting-code-into-multiple-files)
+  * [2.8 Variables Directives](#28-variables-directives)
+    * [2.8.1 Const](#281-const)
+    * [2.8.2 Register](#282-register)
+    * [2.8.3 Align](#283-align)
+    * [2.8.4 Address](#284-address)
+    * [2.8.5 Volatile](#285-volatile)
+    * [2.8.6 Extern](#286-extern)
+    * [2.8.7 Export](#287-export)
+    * [2.8.8 Libraries](#288-libraries)
+  * [2.9 Function Directives](#29-function-directives)
+    * [2.9.1 Inline](#291-inline)
+    * [2.9.2 Interrupt](#292-interrupt)
+    * [2.9.3 Inline Assembler Code](#293-inline-assembler-code)
+    * [2.9.4 Inline KickAssembler Code](#294-inline-kickassembler-code)
+    * [2.9.5 Inline KickAssembler data array initialization](#295-inline-kickassembler-data-array-initialization)
+    * [2.9.6 Libraries](#296-libraries)
 * [3 Controlling the Compilation](#3-controlling-the-compilation)
-    * [3.1 Memory optimization](#31-memory-optimization)
-        * [3.1.1 Key Concepts](#311-key-concepts)
-            * [Single Static Assignment (SSA) Optimization](#single-static-assignment-ssa-optimization)
-            * [Multiple-Assignment (MA) Optimization](#multiple-assignment-ma-optimization)
-            * [Zero-Page Memory](#zero-page-memory)
-            * [Main Memory](#main-memory)
-        * [3.1.2 The `#pragma var_model` directive](#312-the-pragma-var_model-directive)
-            * [3.1.3.1 Parameters](#3131-parameters)
-            * [3.1.3.2 Default Settings](#3132-default-settings)
-            * [3.1.3.3 Examples](#3133-examples)
-    * [3.3 Combining Memory Optimization and Calling Convention](#33-combining-memory-optimization-and-calling-convention)
-        * [3.3.1 Memory Models](#331-memory-models)
-        * [3.3.2 Calling Conventions](#332-calling-conventions)
-        * [3.3.3 Example Configurations](#333-example-configurations)
-        * [3.3.4 Choosing Memory Models and Calling Conventions](#334-choosing-memory-models-and-calling-conventions)
-            * [3.3.4.1 Memory Models](#3341-memory-models)
-            * [3.3.4.2 Calling Conventions](#3342-calling-conventions)
-        * [3.3.5 6502 CPU Cycle Times for Instructions](#335-6502-cpu-cycle-times-for-instructions)
-            * [3.3.5.1 Zero-Page Instructions](#3351-zero-page-instructions)
-            * [3.3.5.2 Main Memory Instructions](#3352-main-memory-instructions)
-            * [3.3.5.3 Stack Instructions](#3353-stack-instructions)
-        * [3.3.6 Important Considerations](#336-important-considerations)
-            * [3.3.6.1 Memory Coalescing](#3361-memory-coalescing)
-            * [3.3.6.2 Register Uplift](#3362-register-uplift)
-            * [3.3.6.3 Stack Management](#3363-stack-management)
-    * [3.4 Target Platform](#34-target-platform)
-    * [3.5 Linker Specification](#35-linker-specification)
-    * [3.6 Code and Data Segments](#36-code-and-data-segments)
-    * [3.7 Target CPU](#37-target-cpu)
-    * [3.8 Character Encoding](#38-character-encoding)
-    * [3.9 Interrupt Type](#39-interrupt-type)
-    * [3.10 Program Start Address](#310-program-start-address)
-    * [3.11 Zeropage Address Reservations](#311-zeropage-address-reservations)
-    * [3.12 Emulator](#312-emulator)
-    * [3.13 Binary Output File Extension](#313-binary-output-file-extension)
-    * [3.14 Library Init Code](#314-library-init-code)
-* [3 Working with KickC](#3-working-with-kickc)
-    * [3.1 Comparison with Standard C99](#31-comparison-with-standard-c99)
-        * [3.1.1 Not Supported/Implemented](#311-not-supportedimplemented)
-        * [3.1.2 Limitations/Modifications](#312-limitationsmodifications)
-        * [3.1.3 Extensions](#313-extensions)
-        * [3.1.4 Tips for Optimizing KickC Code](#314-tips-for-optimizing-kickc-code)
-    * [3.2 Controlling Output Files](#32-controlling-output-files)
-    * [3.3 KickC Command Line Reference](#33-kickc-command-line-reference)
-        * [3.3.1 Description:](#331-description)
-        * [3.3.2 Parameters:](#332-parameters)
-        * [3.3.3 Options:](#333-options)
-* [4 The Compiler Architecture](#4-the-compiler-architecture)
-    * [4.1 Loading and Parsing](#41-loading-and-parsing)
-    * [4.2 Creating Control Flow Graph and Symbol Table](#42-creating-control-flow-graph-and-symbol-table)
-    * [4.3 Optimizing the SSA Control Flow Graph](#43-optimizing-the-ssa-control-flow-graph)
-    * [4.4 Control Flow Graph Analysis](#44-control-flow-graph-analysis)
-    * [4.5 Register Allocation](#45-register-allocation)
-    * [4.6 Assembler Code Generation using Assembler Fragments](#46-assembler-code-generation-using-assembler-fragments)
-    * [4.7 Assembler Code Optimization](#47-assembler-code-optimization)
-* [5 Assembler Fragment Sub System](#5-assembler-fragment-sub-system)
-    * [5.1 Fragment File Name](#51-fragment-file-name)
-    * [5.2 Adding Missing Fragments](#52-adding-missing-fragments)
-        * [5.3 Handling Clobbered Registers](#53-handling-clobbered-registers)
-* [6 Build and use object libraries in KickC](#6-build-and-use-object-libraries-in-kickc)
-    * [6.1 Introduction](#61-introduction)
-        * [6.1.1 Benefits of Using Code Libraries](#611-benefits-of-using-code-libraries)
-        * [6.1.2 Object library examples](#612-object-library-examples)
-    * [6.2 Object library compiler directives](#62-object-library-compiler-directives)
-        * [6.2.1 Create libraries and export functions](#621-create-libraries-and-export-functions)
-        * [6.3.2 Import (use) libraries in your programs](#632-import-use-libraries-in-your-programs)
-    * [6.3. Compile libraries](#63-compile-libraries)
-
+  * [3.1 Memory optimization](#31-memory-optimization)
+    * [3.1.1 Key Concepts](#311-key-concepts)
+    * [3.1.2 Configuring Memory Optimization](#312-configuring-memory-optimization)
+      * [3.1.2.1 Program-Level Memory Optimization](#3121-program-level-memory-optimization)
+        * [Program-Level Directive Parameters](#program-level-directive-parameters)
+        * [Default Settings](#default-settings)
+        * [Examples](#examples)
+      * [3.1.2.1 Variable-Level Memory Optimization](#3121-variable-level-memory-optimization)
+        * [Variable-Level Directives](#variable-level-directives)
+        * [Default Settings](#default-settings-1)
+        * [Examples](#examples-1)
+  * [3.2 Calling Convention](#32-calling-convention)
+    * [3.2.1 Calling Convention Types](#321-calling-convention-types)
+      * [3.2.1.1 Phi call](#3211-phi-call)
+      * [3.2.1.2 Var call](#3212-var-call)
+      * [3.2.1.3 Stack call](#3213-stack-call)
+    * [3.2.2 Program-Level Directives](#322-program-level-directives)
+      * [Program-Level Directive Parameters](#program-level-directive-parameters-1)
+      * [Examples](#examples-2)
+    * [3.2.3 Function-Level Directives](#323-function-level-directives)
+      * [Examples](#examples-3)
+  * [3.3 Using Memory Optimization combined with Calling Convention](#33-using-memory-optimization-combined-with-calling-convention)
+    * [3.3.1 Memory Models](#331-memory-models)
+    * [3.3.2 Calling Conventions](#332-calling-conventions)
+    * [3.3.3 Example Configurations](#333-example-configurations)
+    * [3.3.4 6502 CPU Cycle Times for Instructions](#334-6502-cpu-cycle-times-for-instructions)
+      * [3.3.5.1 Zero-Page Instructions](#3351-zero-page-instructions)
+      * [3.3.5.2 Main Memory Instructions](#3352-main-memory-instructions)
+      * [3.3.5.3 Stack Instructions](#3353-stack-instructions)
+  * [3.4 Memory Coalescing](#34-memory-coalescing)
+  * [3.5 Register Uplift](#35-register-uplift)
+  * [3.6 Target Platform](#36-target-platform)
+  * [3.7 Linker Specification](#37-linker-specification)
+  * [3.8 Code and Data Segments](#38-code-and-data-segments)
+  * [3.9 Target CPU](#39-target-cpu)
+  * [3.10 Character Encoding](#310-character-encoding)
+  * [3.11 Interrupt Type](#311-interrupt-type)
+  * [3.12 Program Start Address](#312-program-start-address)
+  * [3.13 Zeropage Address Reservations](#313-zeropage-address-reservations)
+  * [3.14 Emulator](#314-emulator)
+  * [3.15 Binary Output File Extension](#315-binary-output-file-extension)
+  * [3.16 Library Init Code](#316-library-init-code)
+* [4 Working with KickC](#4-working-with-kickc)
+  * [4.1 Comparison with Standard C99](#41-comparison-with-standard-c99)
+    * [4.1.1 Not Supported/Implemented](#411-not-supportedimplemented)
+    * [4.1.2 Limitations/Modifications](#412-limitationsmodifications)
+    * [4.1.3 Extensions](#413-extensions)
+    * [4.1.4 Tips for Optimizing KickC Code](#414-tips-for-optimizing-kickc-code)
+  * [4.2 Controlling Output Files](#42-controlling-output-files)
+  * [4.3 KickC Command Line Reference](#43-kickc-command-line-reference)
+    * [4.3.1 Description:](#431-description)
+    * [4.3.2 Parameters:](#432-parameters)
+    * [4.3.3 Options:](#433-options)
+* [5 The Compiler Architecture](#5-the-compiler-architecture)
+  * [5.1 Loading and Parsing](#51-loading-and-parsing)
+  * [5.2 Creating Control Flow Graph and Symbol Table](#52-creating-control-flow-graph-and-symbol-table)
+  * [5.3 Optimizing the SSA Control Flow Graph](#53-optimizing-the-ssa-control-flow-graph)
+  * [5.4 Control Flow Graph Analysis](#54-control-flow-graph-analysis)
+  * [5.5 Register Allocation](#55-register-allocation)
+  * [5.6 Assembler Code Generation using Assembler Fragments](#56-assembler-code-generation-using-assembler-fragments)
+  * [5.7 Assembler Code Optimization](#57-assembler-code-optimization)
+* [6 Assembler Fragment Sub System](#6-assembler-fragment-sub-system)
+  * [6.1 Fragment File Name](#61-fragment-file-name)
+  * [6.2 Adding Missing Fragments](#62-adding-missing-fragments)
+    * [6.3 Handling Clobbered Registers](#63-handling-clobbered-registers)
+* [7 Build and use object libraries in KickC](#7-build-and-use-object-libraries-in-kickc)
+  * [7.1 Introduction](#71-introduction)
+    * [7.1.1 Benefits of Using Code Libraries](#711-benefits-of-using-code-libraries)
+    * [7.1.2 Object library examples](#712-object-library-examples)
+  * [7.2 Object library compiler directives](#72-object-library-compiler-directives)
+    * [7.2.1 Create libraries and export functions](#721-create-libraries-and-export-functions)
+    * [7.3.2 Import (use) libraries in your programs](#732-import-use-libraries-in-your-programs)
+  * [7.3. Compile libraries](#73-compile-libraries)
+* [9 Appendix](#9-appendix)
+  * [9.1 KickC Memory Optimization Techniques](#91-kickc-memory-optimization-techniques)
+    * [9.1.1 Single Static Assignment (SSA) Optimization](#911-single-static-assignment-ssa-optimization)
+    * [9.1.2 Multiple-Assignment (MA) Optimization](#912-multiple-assignment-ma-optimization)
+  * [9.2 Memory Locations](#92-memory-locations)
+    * [9.2.1 Zero-Page Memory](#921-zero-page-memory)
+    * [9.2.2 Main Memory](#922-main-memory)
 <!-- TOC -->
 
 # BETA
@@ -723,24 +736,24 @@ multiplication `(a+b)*c`.
 
 The following table shows KickC operator precedences. Operators at the top of the table binds most tightly.
 
-| Precedence | Operators | Associativity |
-| --- | --- | --- |
-| 1 | `a++` `a--` `f( )` `a[b]` | Left-to-right |
-| 2 | `++a` `--a` `+a` `~a` `!a` `(t)a` `*a` `&a` | Right-to-left |
-| 3 | `a*b` `a/b` `a%b` | Left-to-right |
-| 4 | `a+b` `a-b` | Left-to-right |
-| 5 | `a<<b` `a>>b` | Left-to-right |
-| 6 | `<a` `>a` | Left-to-right |
-| 7 | `a<b` `a<=b` `a>b` `a>=b` | Left-to-right |
-| 8 | `a==b` `a!=b` | Left-to-right |
-| 9 | `a&b` | Left-to-right |
-| 10 | `a^b` | Left-to-right |
-| 11 | `a\|b` | Left-to-right |
-| 12 | `a&&b` | Left-to-right |
-| 13 | `a\|\|b` | Left-to-right |
-| 14 | `a?b:c` | Right-to-left |
-| 15 | `a=b` `a+=b` `a-=b` `a*=b` `a/=b` `a%=b` `a<<=b` `a>>=b` `a&=b` `a^=b` `a\|=b` | Right-to-left
-| 16 |    `a,b` | Left-to-right |
+| Precedence | Operators                                                                      | Associativity |
+|------------|--------------------------------------------------------------------------------|---------------|
+| 1          | `a++` `a--` `f( )` `a[b]`                                                      | Left-to-right |
+| 2          | `++a` `--a` `+a` `~a` `!a` `(t)a` `*a` `&a`                                    | Right-to-left |
+| 3          | `a*b` `a/b` `a%b`                                                              | Left-to-right |
+| 4          | `a+b` `a-b`                                                                    | Left-to-right |
+| 5          | `a<<b` `a>>b`                                                                  | Left-to-right |
+| 6          | `<a` `>a`                                                                      | Left-to-right |
+| 7          | `a<b` `a<=b` `a>b` `a>=b`                                                      | Left-to-right |
+| 8          | `a==b` `a!=b`                                                                  | Left-to-right |
+| 9          | `a&b`                                                                          | Left-to-right |
+| 10         | `a^b`                                                                          | Left-to-right |
+| 11         | `a\|b`                                                                         | Left-to-right |
+| 12         | `a&&b`                                                                         | Left-to-right |
+| 13         | `a\|\|b`                                                                       | Left-to-right |
+| 14         | `a?b:c`                                                                        | Right-to-left |
+| 15         | `a=b` `a+=b` `a-=b` `a*=b` `a/=b` `a%=b` `a<<=b` `a>>=b` `a&=b` `a^=b` `a\|=b` | Right-to-left 
+| 16         | `a,b`                                                                          | Left-to-right |
 
 ## 2.4 Statements
 
@@ -1190,7 +1203,7 @@ export char MESSAGE[] = "Hello World!";
 
 ### 2.8.8 Libraries
 
-See the [libraries](#6-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
+See the [libraries](#7-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
 and `__lib_export` variable directives.
 
 ## 2.9 Function Directives
@@ -1445,15 +1458,22 @@ __address(0xc00) char SPRITE[] = kickasm(resource "balloon.png") {{
 
 ### 2.9.6 Libraries
 
-See the [libraries](#6-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
+See the [libraries](#7-Build-and-use-object-libraries-in-KickC) chapter for the usage of `__lib_import`
 and `__lib_export` function directives.
 
 # 3 Controlling the Compilation
 
+KickC is a C language compiler designed for the 6502 family of CPUs, focusing on efficient memory usage and performance
+optimization. Unlike other compilers, KickC does not implement a heap; instead, it relies on memory (either zero-page or
+main memory) for passing parameters and return values in function calls. Understanding how KickC optimizes memory usage
+is crucial for writing efficient programs.
+
 KickC offers a number of ways for you to tell the compiler how to perform the compilation.
 This can either be done through #pragma commands in the source code or through command line options.
-The pre-processor `#pragma` command provides various **directives** that offer the advantage
-that your compilation options are documented directly in the source code.
+The pre-processor `#pragma` command provides **program-level directives** that offer the advantage
+that your compilation options are defined globally covering your complete program.
+Additionally, KickC provides the programmer with **variable-level or function-level directives** to specify compilation
+options for specific variables or functions, overriding the program-level directives.
 
 ## 3.1 Memory optimization
 
@@ -1463,140 +1483,87 @@ zero-page or main memory) for passing parameters and return values in function c
 
 Memory is optimized using the `#pragma var_model` directive. Before we get into the mechanisms of using this directive,
 it is essential to first understand some key concepts on memory optimization techniques used by KickC. Understanding how
-KickC appoptimizes memory usage is crucial for writing efficient programs using KickC.
+KickC optimizes memory usage, is crucial for writing efficient programs using KickC.
 
 ### 3.1.1 Key Concepts
 
 Memory optimization is all about how KickC manages variables defined within your program or within libraries, and how
 KickC optimizes how these variables are allocated, where they are stored, how they are accessed and so on.
 
-KickC supports variables of 4 different **types**: scalar types, pointers, structures or unions, arrays.
+KickC supports variables of 4 different **types**: integers (or scalar), pointers, structures or unions, and arrays.
 
 These variables can be allocated or used in 3 distrinct **scopes**: globally within your program, locally within
-functions
-or passed as parameters within functions.
+functions or passed as parameters within functions.
 
-In order to optimize memory for these variable types and scopes, KickC uses 2 distinct **memory optimization techniques
-**:
-Single Static Assignment (SSA) or Multiple-Assignment (MA). SAA is the most beneficial, and results in the most optimial
-code, but may have certain draw-backs, where MA
-brings other benefits.
+KickC applies 2 distinct **memory optimization techniques**: Single Static Assignment (SSA) or Multiple-Assignment (MA).
+SAA is the most beneficial, and results in the most optimial code, but may have certain draw-backs, where MA brings
+other benefits. For more information on SSA or MA, consult the [appendix](#91-KickC-Memory-Optimization-Techniques).
 
-These optimizations can be configured to be applied either in zero-page memory or in main memory, or in both.
+KickC requires the **location of variables** to be specified as part of memory optimization: variables are either to be
+stored in zero-page memory or in main memory.
+Variables stored in zero-page is the fastest, but storage space is limited. For more information on
+the usage of zero-page memory or main memory, consult the [appendix](#92-Memory-Locations).
 
-That being said, KickC has default memory optimization settings configured, which is perfect for small programs.
+KickC has **default memory optimization settings** configured, which is perfect for small programs.
 As your program grows, or you develop libraries and other complex code, trade-offs become more important.
-To ensure KickC generates the most efficient code, a choice has to be made, evaluating
-the trade-offs between the two optimzation techniques, for the various variable types and scopes that KickC supports.
-
-#### Single Static Assignment (SSA) Optimization
-
-Single Static Assignment (SSA) is a property of an intermediate representation (IR), which requires that each variable
-is assigned exactly once and is defined before it is used. In SSA form, each variable is assigned a value only once, and
-new values are assigned to new variables. This transformation makes the code easier to analyze and optimize. Here are
-the key benefits of using SSA:
-
-- **Simplifies Data Flow Analysis:** Since each variable is assigned exactly once, it becomes easier for the compiler to
-  track the flow of data and the dependencies between variables.
-- **Enhances Optimization:** SSA allows the compiler to perform more aggressive optimizations such as constant
-  propagation, dead code elimination, and register allocation.
-- **Improves Register Allocation:** By reducing the number of variables that need to be stored and loaded from memory,
-  SSA can help in making better use of the limited registers available in the 6502 CPU.
-- **Facilitates Code Generation:** SSA form can make the code generation phase more straightforward, as the
-  relationships between variables are more explicit.
-
-In the context of KickC, using SSA optimization means that variables will be managed in a way that leverages these
-advantages, particularly important given the 6502 CPU's limited resources.
-
-#### Multiple-Assignment (MA) Optimization
-
-Multiple-Assignment (MA) optimization allows variables to be assigned multiple times throughout their lifetime. This
-approach is suitable for scenarios where variable values change frequently, such as in loops or iterative calculations.
-Here are the key aspects of MA optimization:
-
-- **Flexibility:** MA enables more dynamic and flexible code, where variables can be updated as needed.
-- **Suitability for Iterative Processes:** This optimization is particularly useful in loops and iterative processes
-  where the same variable needs to be updated repeatedly.
-- **Potentially Higher Memory Access:** Since variables can be reassigned multiple times, this might lead to increased
-  memory access operations, especially if the variables are stored in main memory.
-
-In the context of KickC, MA optimization is used to handle cases where the single assignment constraint of SSA is too
-restrictive. By allowing multiple assignments, the compiler can generate code that more naturally fits the typical
-patterns of C programming, such as updating counters, accumulators, and other variables that change over the course of
-the program.
-
-#### Zero-Page Memory
-
-Zero-page memory refers to the first 256 bytes of memory in the 6502 CPU's address space. It has special significance
-because instructions that use zero-page addressing modes are faster and require fewer cycles than those accessing other
-memory locations.
-
-- **Advantages:**
-    - **Fast Access:** Instructions using zero-page addressing take fewer CPU cycles (2 to 4 cycles).
-    - **Efficient Instruction Encoding:** Zero-page addressing modes use fewer bytes, leading to more compact code.
-
-- **Disadvantages:**
-    - **Limited Space:** Only 256 bytes are available, and part of this is typically reserved for system use.
-    - **High Contention:** Many parts of the program might compete for this limited space, making it crucial to allocate
-      wisely.
-
-#### Main Memory
-
-Main memory refers to the larger memory space available in the system, beyond the zero-page.
-
-- **Advantages:**
-    - **More Abundant:** Offers significantly more space than the zero-page, suitable for larger data structures and
-      less frequently accessed variables.
-
-- **Disadvantages:**
-    - **Slower Access:** Instructions accessing main memory take more CPU cycles (4 to 6 cycles).
-    - **Larger Instruction Encoding:** Uses more bytes for addressing, leading to less compact code.
+To ensure KickC generates the most efficient code, a choice has to be made, evaluating the trade-offs between the two
+optimzation techniques, for the various variable types and scopes that KickC supports.
 
 ### 3.1.2 Configuring Memory Optimization
 
-The `#pragma var_model` directive in KickC allows you to specify how different variables should be compiled. The
-parameters for this directive are combined using an underscore character, allowing for multiple configurations to
-optimize memory usage. This flexibility enables developers to fine-tune performance by defining how variables are
-optimized and where they are stored.
+Memory optimization can be specified globally using the `#pragma var_model` directive for larger categories of variable
+scopes or types, or by specifying variable directives `__ma`, `__ssa`, `__zp`, `__mem` for specific variable
+declarations.
 
-#### 3.1.3.1 Parameters
+This flexibility enables developers to fine-tune performance by defining how variables are optimized and where they are
+stored.
 
-1. **Scope**
+#### 3.1.2.1 Program-Level Memory Optimization
 
-   The scope specifies the context in which the variable is defined.
+```c
+#pragma var_model(scope_type_optimization_area)
+```
 
-    - **global**: Applies to all variables defined globally in the program.
-    - **local**: Applies to all variables defined locally within a function.
-    - **parameter**: Applies to all variables provided as parameters to a function.
+The `#pragma var_model(scope_type_optimization_area)` directive has specific parameters between the parentheses,
+combined using an underscore character, allowing for multiple configurations or combinations to optimize memory usage
+**globally, for the whole program**.
 
-2. **Type**
+##### Program-Level Directive Parameters
 
-   The type expresses the kind of variable the optimization is applied to.
+1. **`scope`**
 
-    - **struct**: Applies to structures or unions.
-    - **array**: Applies to arrays.
-    - **integer**: Applies to scalar numbers.
-    - **pointer**: Applies to pointers.
+   The scope specifies the **context** in which the variable is defined for the optimization to be applied.
 
-3. **Optimization**
+    - `global`: Applies to all variables defined globally in the program.
+    - `local`: Applies to all variables defined locally within a function.
+    - `parameter`: Applies to all variables provided as parameters to a function.
 
-   The optimization specifies the method used to handle the variables.
+2. **`type`**
 
-    - **ma**: Multiple-assignment or load/store optimization. This allows variables to be assigned multiple times
-      throughout
-      their lifetime, making it suitable for scenarios where values change frequently.
-    - **ssa**: Single-static-assignment optimization. SSA ensures that each variable is assigned exactly once, allowing
-      for
-      more efficient use of registers and easier optimization by the compiler.
+   The type specifies **what** kind of variable must be optimized.
 
-4. **Memory Area**
+    - `struct`: Applies to structures or unions.
+    - `array`: Applies to arrays.
+    - `integer`: Applies to scalar numbers.
+    - `pointer`: Applies to pointers.
 
-   The memory area specifies where the variables will be stored.
+3. **`optimization`**
 
-    - **zp**: Zero-page memory.
-    - **mem**: Main memory.
+   The optimization specifies **how** the memory is optimized for the `scope` and `type` of variables.
 
-#### 3.1.3.2 Default Settings
+    - `ma`: Multiple-assignment or load/store optimization. This allows variables to be assigned multiple times
+      throughout their lifetime, making it suitable for scenarios where values change frequently.
+    - `ssa`: Single-static-assignment optimization. SSA ensures that each variable is assigned exactly once, allowing
+      for more efficient use of registers and easier optimization by the compiler.
+
+4. **`area`**
+
+   The memory area specifies **where** the variables will be stored.
+
+    - `zp`: Zero-page memory, stored at the first 256 bytes of memory.
+    - `mem`: Main memory stored over the large main memory area.
+
+##### Default Settings
 
 If the first parameter is `full`, no default settings are applied, and parameters must configure all scopes/types. If
 the first parameter is not `full`, default settings are automatically added before and after the specified parameters.
@@ -1615,7 +1582,7 @@ not specify every possible configuration. The system starts with a baseline conf
 configurations, and then ensures that any remaining variables are properly optimized with additional default settings.
 This layered approach guarantees comprehensive coverage and efficient memory usage.
 
-#### 3.1.3.3 Examples
+##### Examples
 
 1. **Single Parameter Configurations:**
 
@@ -1633,69 +1600,308 @@ This layered approach guarantees comprehensive coverage and efficient memory usa
       SSA-optimized
       and placed on zero-page.
 
-## 3.3 Combining Memory Optimization and Calling Convention
+#### 3.1.2.1 Variable-Level Memory Optimization
 
-KickC is a C language compiler designed for the 6502 family of CPUs, focusing on efficient memory usage and performance
-optimization. Unlike other compilers, KickC does not implement a heap; instead, it relies on memory (either zero-page or
-main memory) for passing parameters and return values in function calls. Understanding how KickC optimizes memory usage
-is crucial for writing efficient programs.
+By specifying variable directives `__ma`, `__ssa`, `__zp`, `__mem` at specific variable
+declarations, it is possible to define memory optimization to be applied at specific variables only.
+Because a declaration or usage of a variable has already the scope of the variable and the type of the variable implied,
+memory optimization can be further specified for the memory optimization and the memory area.
 
-KickC provides several pragma directives to configure memory models and calling conventions, directly influencing memory
-optimization and performance.
+##### Variable-Level Directives
 
-1. **#pragma var_model(model)**
+1. **`optimization`**
 
-    - Configures the memory model for variables.
-    - `model` options:
-        - `mem`: Variables are stored in main memory.
-        - `zp`: Variables are stored in zero-page memory for faster access.
+   Specifies **how** the memory is optimized for the variable.
 
-2. **#pragma calling(convention)**
+    - `__ma`: Multiple-assignment or load/store optimization. This allows variables to be assigned multiple times
+      throughout their lifetime, making it suitable for scenarios where values change frequently.
+    - `__ssa`: Single-static-assignment optimization. SSA ensures that each variable is assigned exactly once, allowing
+      for more efficient use of registers and easier optimization by the compiler.
 
-    - Sets the calling convention.
-    - `convention` options:
-        - `__varcall`: Uses memory-based conventions for calls.
-        - `__stackcall`: Uses stack-based conventions. While beneficial for fast access and recursion, it must be used
-          carefully due to the limited stack size.
+2. **`area`**
 
-The combination of these pragma directives directly influences the performance of your KickC programs:
+   Specifies **where** the variable will be stored.
+
+    - `__zp`: Zero-page memory, stored at the first 256 bytes of memory.
+    - `__mem`: Main memory, stored over the large main memory area.
+
+##### Default Settings
+
+If no variable-level memory optimization directives are specified,
+then the program-level memory optimization directives are applied for
+the specfic variable scope and types.
+
+##### Examples
+
+1. **At Global or Local Variables:**
+
+   The following examples for variable `count`, defined globally within the program, or locally within a function:
+
+    - `__ma char count`: Apply multiple-access memory optimization to variable `count` globally, but use the
+      program-level defined memory location.
+    - `__ssa unsigned int count`: Apply single-static-assignment memory optimization to variable `count` globally, but
+      use the program-level defined memory location.
+    - `__mem char count`: Store variable `count` in main memory and apply the program-level
+      memory optimization.
+    - `__zp char count`: Store variable `count` in zero-page memory and apply the program-level
+      memory optimization.
+    - `__ssa __mem unsigned long count`: Apply single-static-assignment memory optimization to variable `count`
+      globally, and store in main memory.
+    - `__ma __zp signed char count`: Apply multiple-assignment memory optimization to variable `count` globally, and
+      store in zero-page memory.
+
+2. **At Function Parameters:**
+
+   The following examples for variable `count`, defined as a parameter to function `foo()`:
+
+    - `foo(__ma char count) {}`: Apply multiple-access memory optimization to variable parameter `count` and
+      apply the program-level defined memory location.
+    - `foo(__ssa char count) {}`: Apply single-static-assignment memory optimization to variable parameter `count`
+      and apply the program-level defined memory location.
+    - `foo(__mem char count) {}`: Store variable parameter `count` in main memory and apply the program-level
+      memory optimization.
+    - `foo(__zp char count) {}`: Store variable parameter `count` in zero-page memory and apply the program-level
+      memory optimization.
+    - `foo(__ssa __mem char count) {}`: Apply single-static-assignment memory optimization to variable parameter
+      `count` and store in main memory.
+    - `foo(__ma __zp char count) {}`: Apply multiple-assignment memory optimization to variable parameter
+      `count` globally and store in zero-page memory.
+
+## 3.2 Calling Convention
+
+KickC implements phi, var or stack calling conventions. Each of these calling conventions has advantages and
+disadvantages. The default in KickC is the phi calling convention.
+Calling conventions can be specified using the `#pragma calling` program-level directive or through function-level
+directives using literals `__phicall`,  `__varcall`,  `__stackcall`.
+
+### 3.2.1 Calling Convention Types
+
+#### 3.2.1.1 Phi call
+
+The `__phicall` calling convention implements function calls as follows:
+
+- **Parameter Passing**: Parameters are passed through pre-designated memory addresses (either zero-page or main memory)
+  with full memory optimization, allowing quick access and efficient memory usage when memory can be fully optimized.
+- **Return Value**: The return value is typically stored in a specific memory address.
+- **Stack Cleanup**: Not applicable as parameters are not pushed onto the stack.
+- **Recursion**: Does not support recursion because the parameters and local variables are stored in fixed memory
+  locations.
+- **Usage**: This convention is highly efficient for small functions that can operate entirely within optimized memory,
+  minimizing memory access times and maximizing speed.
+
+#### 3.2.1.2 Var call
+
+The `__varcall` calling convention implements function calls as follows:
+
+- **Parameter Passing**: Parameters are specified in memory using load/store operations. This method explicitly handles
+  parameters in memory without full memory optimization.
+- **Return Value**: The return value is stored in a designated memory location.
+- **Stack Cleanup**: Not applicable as parameters are not pushed onto the stack.
+- **Recursion**: Does not support recursion because the parameters and local variables are stored in fixed memory
+  locations.
+- **Usage**: Suitable for functions that require parameters to be explicitly managed in memory, allowing for flexible
+  memory usage but with less optimization compared to phi call.
+
+#### 3.2.1.3 Stack call
+
+The `__stackcall` calling convention implements function calls as follows:
+
+- **Parameter Passing**: Parameters are pushed onto the stack. This is the traditional method and allows for passing a
+  large number of parameters.
+- **Return Value**: The return value is placed in the accumulator (A register) or a designated memory location.
+- **Stack Cleanup**: The caller or callee is responsible for cleaning up the stack, depending on the specific
+  implementation.
+- **Recursion**: Supports recursion because each function call gets its own stack frame, allowing parameters and local
+  variables to be stored uniquely for each call.
+- **Usage**: This convention is used when a large number of parameters need to be passed, or when the function calls are
+  deeply nested, requiring standard stack-based parameter passing. It is essential for recursive functions due to its
+  stack-based nature.
+
+Choosing the appropriate calling convention depends on the function's complexity, the number of parameters, the need for
+recursion, and the performance requirements of the application.
+
+### 3.2.2 Program-Level Directives
+
+The calliing convention directives in KickC are used to specify the calling convention for functions at the program
+level. This allows you to set a default calling convention for all functions within a file or a section of code,
+ensuring consistency and making it easier to manage your codebase.
+
+#### Program-Level Directive Parameters
+
+```c
+#pragma calling(convention)
+```
+
+Where `convention` can be one of the supported calling conventions: `__phicall`, `__varcall`, or `__stackcall`.
+
+During compilation, a **current calling convention** is maintained.
+
+When during compilation is meets with a `#pragma calling` directive, KickC changes the current calling convention, and
+the new convention is applied for the rest of the compilation process. The current calling convention is applied across
+files, meaning it affects all subsequent files being compiled after the directive is encountered.
+
+#### Examples
+
+1. **Setting a Default Calling Convention**
+
+   To set a default calling convention for all functions starting from a specific point in your project, you can specify
+   it at the beginning of your file or at the point where you want the convention to change:
+
+   ```c
+   #pragma calling(__phicall)
+   
+   void functionA(int param) {
+       // Function implementation
+   }
+
+   void functionB(int param) {
+       // Function implementation
+   }
+   ```
+
+   In this example, both `functionA` and `functionB` will use the `__phicall` calling convention, and this convention
+   will be applied to all subsequent files unless changed.
+
+2. **Changing the Calling Convention Mid-Compilation**
+
+   You can change the calling convention for a specific section of your code by using the `#pragma calling` directive
+   before that section:
+
+   ```c
+   #pragma calling(__phicall)
+
+   void functionA(int param) {
+       // Function implementation
+   }
+
+   #pragma calling(__varcall)
+
+   void functionB(int param) {
+       // Function implementation
+   }
+
+   #pragma calling(__stackcall)
+
+   void functionC(int param) {
+       // Function implementation
+   }
+   ```
+
+   In this example:
+    - `functionA` uses the `__phicall` calling convention.
+    - `functionB` uses the `__varcall` calling convention.
+    - `functionC` uses the `__stackcall` calling convention.
+
+   These conventions will be applied to all subsequent files unless changed again.
+
+### 3.2.3 Function-Level Directives
+
+KickC supports specifying calling conventions for individual functions directly in the function declaration. The calling
+convention can be one of the following: `__phicall`, `__varcall`, or `__stackcall`.
+
+```c
+__phicall foo();
+__varcall foo();
+__stackcall foo();
+```
+
+This directive applies to the specific function only and does not influence the current calling convention at the
+program level.
+
+#### Examples
+
+1. **Setting a Calling Convention for a Specific Function**
+
+   To set a specific calling convention for a function, include the desired convention keyword in the function
+   declaration:
+
+   ```c
+   __phicall void functionA(int param) {
+       // Function implementation
+   }
+
+   __varcall void functionB(int param) {
+       // Function implementation
+   }
+
+   __stackcall void functionC(int param) {
+       // Function implementation
+   }
+   ```
+
+   In this example:
+    - `functionA` uses the `__phicall` calling convention.
+    - `functionB` uses the `__varcall` calling convention.
+    - `functionC` uses the `__stackcall` calling convention.
+
+## 3.3 Using Memory Optimization combined with Calling Convention
+
+Programmers can fine-tune performance and memory usage by using the [memory optimization](#31-memory-optimization) and
+the [calling convention](#32-calling-convention) directives.
+
+By combining memory optimization directives with calling convention directives, programmers can achieve significant
+performance and memory usage optimizations. For example, critical variables can be placed in fast-access memory while
+functions that benefit from quick access to parameters can use the `__phicall` convention. More complex functions that
+handle multiple parameters can use `__varcall` or `__stackcall`, depending on the specific needs.
+
+1. **Maximizing Performance**: Placing critical variables in fast-access memory and using efficient calling conventions
+   ensures the program runs as quickly as possible, which is essential for time-sensitive applications.
+
+2. **Optimizing Resource Use**: Efficient memory and calling convention management helps make the most out of limited
+   memory resources, which is crucial for embedded systems and other resource-constrained environments.
+
+3. **Enhanced Control**: Combining these tools gives programmers precise control over the compilation process, allowing
+   them to tailor their code to specific hardware configurations and performance requirements.
+
+4. **Maintaining Flexibility**: The ability to override program-level settings at the function level allows for flexible
+   optimization strategies without compromising the overall structure of the program.
+
+By leveraging these tools in KickC, programmers can create highly optimized, efficient, and maintainable code tailored
+to the specific needs of their projects. This level of control is especially important in environments with limited
+resources, ensuring that the application performs optimally while maintaining efficient memory usage.
 
 ### 3.3.1 Memory Models
 
-- **Zero Page (`var_model(zp)`):**
-    - **Advantages:**
-        - Fastest access due to shorter instruction cycles (2 to 4 CPU cycles).
-        - Ideal for performance-critical variables.
-    - **Disadvantages:**
-        - Limited in size (only 256 bytes total, with some already reserved for system use).
-    - **Usage:** Best for frequently accessed variables and those critical to performance. KickC tries to identify which
-      variables should be placed in zero-page, but manual selection by the programmer ensures optimal performance.
+**Access Speed:**
 
-- **Main Memory (`var_model(mem)`):**
-    - **Advantages:**
-        - More abundant space compared to zero-page.
-    - **Disadvantages:**
-        - Slower access times (4 to 6 CPU cycles).
-    - **Usage:** Suitable for less performance-critical variables. Necessary when zero-page memory is exhausted.
+- **Zero Page:** Offers the fastest access with instruction cycles ranging from 2 to 4 CPU cycles, making it ideal for
+  performance-critical variables.
+- **Main Memory:** Has slower access times, typically between 4 to 6 CPU cycles, making it less suitable for
+  performance-critical variables.
+
+**Memory Size:**
+
+- **Zero Page:** Limited to 256 bytes, with some reserved for system use. The small size necessitates careful selection
+  of variables to be placed here.
+- **Main Memory:** Provides a much larger space compared to Zero Page, allowing for the storage of a greater number of
+  variables.
+
+**Overall Usage:**
+
+- **Zero Page:** Best for frequently accessed and performance-critical variables. KickC attempts to automatically
+  optimize variable placement in Zero Page, but manual selection by the programmer can further enhance performance.
+- **Main Memory:** Suitable for less performance-critical variables and necessary when Zero Page memory is exhausted. It
+  complements Zero Page by storing variables that do not need the fastest access times, thus optimizing overall memory
+  utilization.
+
+By understanding and utilizing the strengths of both Zero Page and Main Memory, programmers can strategically place
+variables to optimize both performance and memory usage in KickC. This balanced approach ensures that critical
+operations are executed swiftly while maximizing available memory resources.
 
 ### 3.3.2 Calling Conventions
 
-- **Memory-based Calls (`calling(__varcall)`):**
-    - **Advantages:**
-        - Generally faster than stack-based calls.
-        - Uses memory locations directly for parameter passing and return values.
-    - **Disadvantages:**
-        - Slower than register-based operations.
-    - **Usage:** Preferable when function recursion is not required and stack space is limited.
-
-- **Stack-based Calls (`calling(__stackcall)`):**
-    - **Advantages:**
-        - Allows for recursion and dynamic function calling.
-        - Fast access (as parameters and return addresses are stored in the stack).
-    - **Disadvantages:**
-        - Limited stack space (256 bytes).
-        - Risk of stack overflow if not managed carefully.
-    - **Usage:** Best for recursive functions and where stack space can be managed effectively.
+- **Parameter Passing Mechanism**: `phi call` uses pre-designated memory addresses with full memory optimization,
+  while `var call` uses explicit load/store operations in memory. `stack call` uses the stack.
+- **Efficiency**: `phi call` is the most efficient for small functions due to full memory optimization and minimal
+  memory access times. `var call` allows for explicit memory management but is less optimized. `stack call` is flexible
+  and suitable for complex functions with many parameters.
+- **Return Value Handling**: `phi call` and `var call` return values via designated memory locations,
+  whereas `stack call` may use the accumulator or memory locations.
+- **Memory Access**: `phi call` is optimized for speed with efficient memory access, `var call` uses explicit memory
+  load/store operations, and `stack call` relies on stack operations.
+- **Recursion**: `stack call` supports recursion due to its use of the stack, enabling each call to maintain its own
+  unique stack frame. `phi call` and `var call` do not support recursion because they use fixed memory locations for
+  parameters and local variables.
 
 ### 3.3.3 Example Configurations
 
@@ -1723,37 +1929,7 @@ The combination of these pragma directives directly influences the performance o
    #pragma calling(__varcall)
    ```
 
-### 3.3.4 Choosing Memory Models and Calling Conventions
-
-#### 3.3.4.1 Memory Models
-
-- **Zero Page (`var_model(zp)`):**
-    - Use for performance-critical variables.
-    - Faster access (2 to 4 CPU cycles).
-    - Limited in size.
-    - Programmer intervention is recommended to manually select the most critical variables for zero-page.
-
-- **Main Memory (`var_model(mem)`):**
-    - Use for general-purpose variables.
-    - Slower access (4 to 6 CPU cycles).
-    - More abundant than zero-page.
-    - KickC attempts to optimize, but manual selection helps ensure the best performance.
-
-#### 3.3.4.2 Calling Conventions
-
-- **Stack-based Calls (`calling(__stackcall)`):**
-    - Preferred for fast access and function recursion.
-    - Limited stack size (256 bytes) on 6502 CPU.
-    - Careful management required to avoid overflow.
-    - Suitable for functions requiring recursion and dynamic calls.
-
-- **Memory-based Calls (`calling(__varcall)`):**
-    - Useful for certain low-level programming scenarios.
-    - Relies on memory for passing parameters and return values.
-    - Faster than stack calls when recursion is not needed.
-    - Best when stack space is a constraint.
-
-### 3.3.5 6502 CPU Cycle Times for Instructions
+### 3.3.4 6502 CPU Cycle Times for Instructions
 
 Understanding the CPU cycle times for various instructions on the 6502 is critical for optimizing performance.
 
@@ -1793,19 +1969,7 @@ Understanding the CPU cycle times for various instructions on the 6502 is critic
 - **JSR (Jump to Subroutine):** 6 cycles
 - **RTS (Return from Subroutine):** 6 cycles
 
-### 3.3.6 Important Considerations
-
-- **Stack Management:** Given the limited stack size on the 6502 CPU, careful management is essential to avoid stack
-  overflow, especially when using `__stackcall`.
-- **Performance Trade-offs:** While zero-page memory offers the fastest access, it is limited in size. Use it
-  judiciously for performance-critical variables.
-- **Memory Constraints:** The lack of a heap in KickC means dynamic memory allocation is not supported as in other
-  compilers (e.g., cc65). Plan memory usage accordingly, leveraging KickC's optimization strategies.
-
-By configuring these pragmas appropriately and understanding the underlying optimization techniques, you can effectively
-utilize KickC to develop efficient programs for the 6502 architecture.
-
-#### 3.3.6.1 Memory Coalescing
+## 3.4 Memory Coalescing
 
 The compiler minimizes memory access by reusing memory locations efficiently. KickC employs this technique to optimize
 the use of variables in function calls, parameter passing, calculations, and return values. This approach reduces the
@@ -1816,19 +1980,14 @@ number of memory accesses, enhancing performance and reducing execution time.
 - **Main Memory:** While main memory provides more space, it is slower, with access times of about 4 to 6 CPU cycles.
   KickC uses main memory for less performance-critical variables.
 
-#### 3.3.6.2 Register Uplift
+## 3.5 Register Uplift
 
 The 6502 CPU has three registers: the accumulator (A), and the X and Y index registers. KickC uses these registers as
 much as possible for passing function parameters, executing function logic, and returning values. This is known as
 register uplift. Since registers provide the fastest access, this optimization significantly enhances performance.
 However, due to the limited number of registers, KickC resorts to memory (load/store operations) when necessary.
 
-#### 3.3.6.3 Stack Management
-
-KickC also allows for stack-based function calls, beneficial for fast access and enabling function recursion. However,
-the 6502 CPU's stack size is limited to 256 bytes, requiring careful management to avoid overflow.
-
-## 3.4 Target Platform
+## 3.6 Target Platform
 
 You can specify which target platform the compiler should compile for by using #pragma target(name) or the command line
 options -t name or -p name.
@@ -1851,7 +2010,7 @@ The KickC-compiler includes the following target platforms out-of-the-box:
 - MEGA65
 - Commander X16
 
-## 3.5 Linker Specification
+## 3.7 Linker Specification
 
 You can create your own linker specification describing exactly how to generate a binary file from the code and data of
 your program.
@@ -1879,7 +2038,7 @@ the target folder. These can be used as a starting point for your own linker spe
 Some of the included example programs demonstrate how to use custom linker files. For instance, the example program
 kernalload.c uses a custom linker file for generating a binary D64 disk image.
 
-## 3.6 Code and Data Segments
+## 3.8 Code and Data Segments
 
 By default, your code is compiled into the segment named "Code," and your data is compiled into the segment named "
 Data."
@@ -1892,7 +2051,7 @@ Similarly, you can specify which named segment the data should be compiled into 
 #pragmas can be used multiple times in your source code. They take effect when encountered and are used for all
 following code and data until you instruct the compiler to use another named segment using the #pragma once more.
 
-## 3.7 Target CPU
+## 3.9 Target CPU
 
 You can specify which CPU the compiler should create assembler code for by using #pragma cpu(name) or the command line
 option -cpu name.
@@ -1911,7 +2070,7 @@ Support for the 65CE02 and 45GS02 CPUs is achieved by using a modified version o
 KickAssembler will be retired when the KickAssembler officially adds support for these CPUs. It is
 available [here](https://gitlab.com/jespergravgaard/kickassembler65ce02).
 
-## 3.8 Character Encoding
+## 3.10 Character Encoding
 
 You can specify which character encoding the compiler uses to find the numerical value of a character or string by using
 #pragma encoding(name).
@@ -1926,19 +2085,19 @@ The following character encodings are supported:
 - screencode_atari: ATARI screen codes (Default for Atari XL).
 - ascii: American Standard Code for Information Interchange.
 
-## 3.9 Interrupt Type
+## 3.11 Interrupt Type
 
 You can specify the interrupt type that is used for functions with the __interrupt directive by using #pragma interrupt(
 type). This instructs the compiler what interrupt type to use for a function with an __interrupt directive without a
 parenthesis. You can see the available interrupt types in the section "Interrupt" above.
 
-## 3.10 Program Start Address
+## 3.12 Program Start Address
 
 You can specify the program start address in memory by using #pragma start_address(number). The program start address is
 passed on to the linker script, which uses it to place the program in memory. The default start address for each target
 platform is specified in the tgt-file.
 
-## 3.11 Zeropage Address Reservations
+## 3.13 Zeropage Address Reservations
 
 If you want the compiler to avoid using some parts of the zeropage because you plan to use them for other purposes, then
 you can specify this using #pragma zp_reserve(number, number, ...). If you want to avoid a whole range of zeropage
@@ -1949,7 +2108,7 @@ instructs the compiler to not use zeropage addresses 2, 7, and 0x10-0x1f.
 #pragma zp_reserve(2, 7, 0x10..0x1f)
 ```
 
-## 3.12 Emulator
+## 3.14 Emulator
 
 You can specify which emulator to use for running the compiled binary program by using #pragma emulator("command"). When
 the program is compiled with the -e command line option, KickC will run the emulator command and pass it
@@ -1957,12 +2116,12 @@ the program is compiled with the -e command line option, KickC will run the emul
 the generated binary program. The target platform tgt-files define the default emulator command for each platform, so
 you only need to use the pragma if you want to override the default.
 
-## 3.13 Binary Output File Extension
+## 3.15 Binary Output File Extension
 
 You can override the filename extension used for binary output files by using #pragma extension("ext"). The default
 extension for the binary output files is specified in the target platform tgt-file.
 
-## 3.14 Library Init Code
+## 3.16 Library Init Code
 
 If you are coding a compile-time embedded library, you can specify that a function is init-code that needs to run before
 the main() program is started. If you specify the following, then the compiler will automatically add a call to the
@@ -1975,11 +2134,11 @@ function init() before calling main() to any program that uses the functions pro
 If proc1, proc2, or proc3 are never used, then the init function is not called, and the KickC optimizer will delete it
 unless it is explicitly called elsewhere.
 
-# 3 Working with KickC
+# 4 Working with KickC
 
-## 3.1 Comparison with Standard C99
+## 4.1 Comparison with Standard C99
 
-### 3.1.1 Not Supported/Implemented
+### 4.1.1 Not Supported/Implemented
 
 - Floating point types: `float`, `double`
 - Runtime multiplication: `a * b` (except constants)
@@ -1993,7 +2152,7 @@ unless it is explicitly called elsewhere.
 - Alignof operator: `char s = alignof(word);`
 - Variadic functions: `sum(int i1, ...)` (except `printf`)
 
-### 3.1.2 Limitations/Modifications
+### 4.1.2 Limitations/Modifications
 
 - Multiplication, division, and modulo have limited support.
     - Multiplication is supported for constant values.
@@ -2007,14 +2166,14 @@ unless it is explicitly called elsewhere.
 - Inline assembler: `asm { SEI CLD };`
 - Main function: `void main() { ... }`
 
-### 3.1.3 Extensions
+### 4.1.3 Extensions
 
 - Forward referencing variables in the outer scope
 - Ranged for-loops: `for( char i: 0.. 10) { }`
 - Word operator: `unsigned int w = { hi, lo };`
 - Lo/hi-byte operator: `char lo = <w; <w = 12;`
 
-### 3.1.4 Tips for Optimizing KickC Code
+### 4.1.4 Tips for Optimizing KickC Code
 
 - Use `char`/`byte` anywhere possible. They are faster than `int`/`word`.
 - Use unsigned types whenever possible; they are faster than signed types.
@@ -2028,7 +2187,7 @@ unless it is explicitly called elsewhere.
 - Create arrays for lookup instead of repeating a calculation many times.
 - Unroll loops (manually).
 
-## 3.2 Controlling Output Files
+## 4.2 Controlling Output Files
 
 Running the compiler will generate a number of output files. The directory and name of the output files all have
 sensible defaults and can be controlled through configuration or command-line options.
@@ -2078,7 +2237,7 @@ finds the output extension:
   -e, or -d), then the extension of the passed file name is used.
 - Otherwise, the extension "asm" is used.
 
-## 3.3 KickC Command Line Reference
+## 4.3 KickC Command Line Reference
 
 ```
 kickc [-adeEhSvV] [-Ocoalesce] [-Oliverangecallpath] [-Oloophead] [-Onocache]
@@ -2094,18 +2253,18 @@ kickc [-adeEhSvV] [-Ocoalesce] [-Oliverangecallpath] [-Oloophead] [-Onocache]
         [-Xassembler=<assemblerOptions>]... [<cFiles>...]
 ```
 
-### 3.3.1 Description:
+### 4.3.1 Description:
 
 Compiles C source files. KickC is a C-compiler creating optimized and readable
 6502 assembler code.
 
 See [KickC Repository](https://gitlab.com/camelot/kickc) for detailed information about KickC.
 
-### 3.3.2 Parameters:
+### 4.3.2 Parameters:
 
 - `<cFiles>...`: The C source files to compile.
 
-### 3.3.3 Options:
+### 4.3.3 Options:
 
 - `-a`: Assemble the output file using KickAssembler. Produces a binary file.
 - `-calling=<calling>`: Configure calling convention. Default is __phicall. See #pragma calling.
@@ -2173,16 +2332,16 @@ See [KickC Repository](https://gitlab.com/camelot/kickc) for detailed informatio
 - `-Xassembler=<assemblerOptions>`: Passes the next option to the assembler. The option should generally be quoted. This
   option can be repeated to pass multiple options.
 
-# 4 The Compiler Architecture
+# 5 The Compiler Architecture
 
 The KickC compiler utilizes the following phases during compilation:
 
-## 4.1 Loading and Parsing
+## 5.1 Loading and Parsing
 
 Loads the main source file and recursively loads all imported source files. Parses the files creating a parse tree
 representation.
 
-## 4.2 Creating Control Flow Graph and Symbol Table
+## 5.2 Creating Control Flow Graph and Symbol Table
 
 Converts the parse tree to a symbol table containing all variables and functions and a control flow graph in static
 single assignment form (SSA form). SSA form consists of a control flow graph which models all possible execution paths.
@@ -2193,20 +2352,20 @@ the entire program. Finally transitions between blocks are handled through so ca
 variable versions are mapped when execution flows from one block to another. SSA form has huge advantages in making a
 lot of optimizations easier to program.
 
-## 4.3 Optimizing the SSA Control Flow Graph
+## 5.3 Optimizing the SSA Control Flow Graph
 
 Optimizes the control flow graph by repeatedly calling 20+ micro-passes. Each micro-pass examines the control flow graph
 and can perform a specific type of optimization by modifying the graph. The optimizer keeps cycling through the
 micro-passes until none of them can perform any more optimizations.
 
-## 4.4 Control Flow Graph Analysis
+## 5.4 Control Flow Graph Analysis
 
 Performs several analyses of the program in preparation of register allocation. This includes call graph analysis (which
 functions call each other), variable live range analysis (where is a variable defined, where is it used and where is it
 alive, meaning that it will be used at a later point) and loop analysis (which loops exist in the code, which loops nest
 each other, how deep is each loop).
 
-## 4.5 Register Allocation
+## 5.5 Register Allocation
 
 Allocates registers and memory locations to all variables. Initially in this phase the SSA variables are grouped
 together into groups that will benefit from having the same register allocation. The technique used for this is called
@@ -2214,7 +2373,7 @@ PhiLifting and PhiMemCoalesce. The allocation is then essentially done by trying
 combinations and choosing the one that generates the best assembler code (uses fewest cycles). The number of different
 combinations tested can be controlled by the compiler option -Ouplift=nnnn
 
-## 4.6 Assembler Code Generation using Assembler Fragments
+## 5.6 Assembler Code Generation using Assembler Fragments
 
 6502 Assembler code is generated by converting each SSA statement to assembler code using the chosen register
 allocation. Because SSA statements can only express pretty simple operations ASM generation is essentially done by
@@ -2226,7 +2385,7 @@ compiler still occasionally runs into SSA statements it does not know how to cre
 problem you can fix it yourself by adding the right fragment-file in the fragments-folder. The fragment sub-system is
 described in more detail below to help you do this in case you need to.
 
-## 4.7 Assembler Code Optimization
+## 5.7 Assembler Code Optimization
 
 Finally, the compiler performs optimization of the generated assembler code. This is also done by repeatedly calling a
 bunch of micro-passes that each knows how to perform a simple Assembler Code Optimization. The optimizer keeps cycling
@@ -2234,9 +2393,9 @@ through the micro-passes until none of them can perform any more optimizations. 
 eliminating redundant register loads (eg.LDA #0 when A is already zero), replacing double jumps with jumps straight to
 the destination, removing unused labels, eliminating etc.
 
-# 5 Assembler Fragment Sub System
+# 6 Assembler Fragment Sub System
 
-## 5.1 Fragment File Name
+## 6.1 Fragment File Name
 
 The format for values in a fragment name is always 5 letters, which describe the type and the value and where it is
 stored. An example is vbuz1, which is an unsigned byte value stored in zero-page memory.
@@ -2284,7 +2443,7 @@ variable on zeropage {z2}.
 kickc.sh -vfragment -fragment vbuz1=pbuc1_derefidx_vbuz2 
 ```
 
-## 5.2 Adding Missing Fragments
+## 6.2 Adding Missing Fragments
 
 The following is my recipe for adding a fragment. Say, for instance, that the
 fragment `vbuz1=pbuz2_derefidx_vbuc1_minus_vbuxx` is missing. I start by calling the following command to see what
@@ -2356,7 +2515,7 @@ actual ASM.
   adc ({z2}),y
   sta {z1}
 
-### 5.3 Handling Clobbered Registers
+### 6.3 Handling Clobbered Registers
 
 You do not need to restore any register values in fragments. In fact, part of the optimizer's strength is that it keeps
 track of which registers are modified by which fragments.
@@ -2435,9 +2594,9 @@ sta {z1}
 
 Finally, the resulting ASM is optimized using peephole optimization.
 
-# 6 Build and use object libraries in KickC
+# 7 Build and use object libraries in KickC
 
-## 6.1 Introduction
+## 7.1 Introduction
 
 KickC now supports building multiple pre-compiled object files, containing the compiled assembler and meta-data,
 that can combined into a functional program, very similar to the functionality of the GCC compiler.
@@ -2462,7 +2621,7 @@ result in compiles with acceptable fast assembler code after linkage! For exampl
 export the function ´memcpy(char* dst, char* src)´ in your library, as you want this function
 to be fully optimized when used within your library assembler code!
 
-### 6.1.1 Benefits of Using Code Libraries
+### 7.1.1 Benefits of Using Code Libraries
 
 - **Faster Compilation**: Reusing pre-compiled code significantly reduces the time needed to compile large programs.
 - **Code Reuse**: libraries encourage code reuse across multiple projects, promoting modularity and reducing
@@ -2474,7 +2633,7 @@ to be fully optimized when used within your library assembler code!
 - **Linker Usage**: Utilize the linker to link multiple object (.o) files without re-compilation, streamlining the
   development process.
 
-### 6.1.2 Object library examples
+### 7.1.2 Object library examples
 
 The test folder structure of KickC provides some good examples how libraries are defined and used.
 Learn by example and doing, it is the fastest way to learn how libraries work and its use cases.
@@ -2486,11 +2645,11 @@ I've tried to keep the target platforms generic, like the Commodore 64 or the PE
 
 Over time, I have a strategy to create more .o files from the standard KickC library repository.
 
-## 6.2 Object library compiler directives
+## 7.2 Object library compiler directives
 
 KickC provides several powerful pre-compiler level features for building and using libraries:
 
-### 6.2.1 Create libraries and export functions
+### 7.2.1 Create libraries and export functions
 
 1. **Create assembler libraries using `#pragma lib_configure [("library_name")]`**:
 
@@ -2563,7 +2722,7 @@ KickC provides several powerful pre-compiler level features for building and usi
   void update_list(list* node, char value) { ... }
   ```
 
-### 6.3.2 Import (use) libraries in your programs
+### 7.3.2 Import (use) libraries in your programs
 
 1. **Import Functions and Variables Using `#pragma lib_import` or `__lib_import`**:
     - **Purpose**: Specifies which functions and variables should be imported from an external assembly library,
@@ -2631,7 +2790,7 @@ KickC provides several powerful pre-compiler level features for building and usi
       int main() { ... }
       ```
 
-## 6.3. Compile libraries
+## 7.3. Compile libraries
 
 You can compile a simple sample KickC program by doing the following:
 
@@ -2695,6 +2854,76 @@ Note that KICKC will skip the compilation of the `helloworld_lib.c` and will use
 
 The compilation will result in helloworld_main.prg being created, because `helloworld_main.c` is not a library and
 contains a main() function.
+
+# 9 Appendix
+
+## 9.1 KickC Memory Optimization Techniques
+
+### 9.1.1 Single Static Assignment (SSA) Optimization
+
+Single Static Assignment (SSA) is a property of an intermediate representation (IR), which requires that each variable
+is assigned exactly once and is defined before it is used. In SSA form, each variable is assigned a value only once, and
+new values are assigned to new variables. This transformation makes the code easier to analyze and optimize. Here are
+the key benefits of using SSA:
+
+- **Simplifies Data Flow Analysis:** Since each variable is assigned exactly once, it becomes easier for the compiler to
+  track the flow of data and the dependencies between variables.
+- **Enhances Optimization:** SSA allows the compiler to perform more aggressive optimizations such as constant
+  propagation, dead code elimination, and register allocation.
+- **Improves Register Allocation:** By reducing the number of variables that need to be stored and loaded from memory,
+  SSA can help in making better use of the limited registers available in the 6502 CPU.
+- **Facilitates Code Generation:** SSA form can make the code generation phase more straightforward, as the
+  relationships between variables are more explicit.
+
+In the context of KickC, using SSA optimization means that variables will be managed in a way that leverages these
+advantages, particularly important given the 6502 CPU's limited resources.
+
+### 9.1.2 Multiple-Assignment (MA) Optimization
+
+Multiple-Assignment (MA) optimization allows variables to be assigned multiple times throughout their lifetime. This
+approach is suitable for scenarios where variable values change frequently, such as in loops or iterative calculations.
+Here are the key aspects of MA optimization:
+
+- **Flexibility:** MA enables more dynamic and flexible code, where variables can be updated as needed.
+- **Suitability for Iterative Processes:** This optimization is particularly useful in loops and iterative processes
+  where the same variable needs to be updated repeatedly.
+- **Potentially Higher Memory Access:** Since variables can be reassigned multiple times, this might lead to increased
+  memory access operations, especially if the variables are stored in main memory.
+
+In the context of KickC, MA optimization is used to handle cases where the single assignment constraint of SSA is too
+restrictive. By allowing multiple assignments, the compiler can generate code that more naturally fits the typical
+patterns of C programming, such as updating counters, accumulators, and other variables that change over the course of
+the program.
+
+## 9.2 Memory Locations
+
+### 9.2.1 Zero-Page Memory
+
+Zero-page memory refers to the first 256 bytes of memory in the 6502 CPU's address space. It has special significance
+because instructions that use zero-page addressing modes are faster and require fewer cycles than those accessing other
+memory locations.
+
+- **Advantages:**
+    - **Fast Access:** Instructions using zero-page addressing take fewer CPU cycles (2 to 4 cycles).
+    - **Efficient Instruction Encoding:** Zero-page addressing modes use fewer bytes, leading to more compact code.
+
+- **Disadvantages:**
+    - **Limited Space:** Only 256 bytes are available, and part of this is typically reserved for system use.
+    - **High Contention:** Many parts of the program might compete for this limited space, making it crucial to allocate
+      wisely.
+
+### 9.2.2 Main Memory
+
+Main memory refers to the larger memory space available in the system, beyond the zero-page.
+
+- **Advantages:**
+    - **More Abundant:** Offers significantly more space than the zero-page, suitable for larger data structures and
+      less frequently accessed variables.
+
+- **Disadvantages:**
+    - **Slower Access:** Instructions accessing main memory take more CPU cycles (4 to 6 cycles).
+    - **Larger Instruction Encoding:** Uses more bytes for addressing, leading to less compact code.
+
 
 
 
